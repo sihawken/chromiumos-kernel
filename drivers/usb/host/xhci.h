@@ -610,6 +610,17 @@ struct xhci_slot_ctx {
 	__le32	reserved[4];
 };
 
+/* Port Bandwidth Context
+ * xHCI Spec 6.2.6
+ */
+struct xhci_port_bw_ctx {
+	int ports;
+	dma_addr_t dma;
+
+	u8	*bytes;
+};
+
+
 /* dev_info bitmasks */
 /* Route String - 0:19 */
 #define ROUTE_STRING_MASK	(0xfffff)
@@ -1179,6 +1190,11 @@ enum xhci_setup_dev {
 /* Port ID - bits 31:24 */
 #define GET_PORT_ID(p)		(((p) & (0xff << 24)) >> 24)
 
+/* Get Port Bandwidth Command TRB fields */
+/* Dev Speed - bits 19:16 */
+#define DEV_SPEED_FOR_TRB(p)		(((p) & 0x0f) << 16)
+
+
 /* Normal TRB fields */
 /* transfer_len bitmasks - bits 0:16 */
 #define	TRB_LEN(p)		((p) & 0x1ffff)
@@ -1579,6 +1595,7 @@ struct xhci_hcd {
 	struct dma_pool	*segment_pool;
 	struct dma_pool	*small_streams_pool;
 	struct dma_pool	*medium_streams_pool;
+	struct dma_pool	*port_bw_pool;
 
 	/* Host controller watchdog timer structures */
 	unsigned int		xhc_state;
@@ -1818,6 +1835,9 @@ struct xhci_command *xhci_alloc_command(struct xhci_hcd *xhci,
 void xhci_urb_free_priv(struct urb_priv *urb_priv);
 void xhci_free_command(struct xhci_hcd *xhci,
 		struct xhci_command *command);
+struct xhci_port_bw_ctx *xhci_port_bw_ctx_alloc(struct xhci_hcd *xhci,
+		 gfp_t flags);
+void xhci_port_bw_ctx_free(struct xhci_hcd *xhci, struct xhci_port_bw_ctx *ctx);
 
 /* xHCI host controller glue */
 typedef void (*xhci_get_quirks_t)(struct device *, struct xhci_hcd *);
@@ -1902,6 +1922,8 @@ int xhci_queue_get_port_bandwidth(struct xhci_hcd *xhci,
 		struct xhci_command *cmd, dma_addr_t in_ctx_ptr, u32 slot_id);
 int xhci_queue_evaluate_context(struct xhci_hcd *xhci, struct xhci_command *cmd,
 		dma_addr_t in_ctx_ptr, u32 slot_id, bool command_must_succeed);
+int xhci_queue_get_port_bw(struct xhci_hcd *xhci, struct xhci_command *cmd, dma_addr_t port_bw_ctx_ptr,
+		int dev_speed);
 int xhci_queue_reset_ep(struct xhci_hcd *xhci, struct xhci_command *cmd,
 		int slot_id, unsigned int ep_index);
 int xhci_queue_reset_device(struct xhci_hcd *xhci, struct xhci_command *cmd,

@@ -1417,6 +1417,8 @@ static void handle_cmd_completion(struct xhci_hcd *xhci,
 		if (cmd->status == COMP_CMD_STOP)
 			cmd_comp_code = COMP_CMD_STOP;
 		break;
+	case TRB_TYPE(TRB_GET_BW):
+		break;
 	case TRB_RESET_EP:
 		WARN_ON(slot_id != TRB_TO_SLOT_ID(
 				le32_to_cpu(cmd_trb->generic.field[3])));
@@ -4250,4 +4252,14 @@ int xhci_queue_reset_ep(struct xhci_hcd *xhci, struct xhci_command *cmd,
 
 	return queue_command(xhci, cmd, 0, 0, 0,
 			trb_slot_id | trb_ep_index | type, false);
+}
+
+/* Queue an get port bandwidth command TRB */
+int xhci_queue_get_port_bw(struct xhci_hcd *xhci, struct xhci_command *cmd, dma_addr_t port_bw_ctx_ptr,
+		int dev_speed)
+{
+	return queue_command(xhci, cmd, lower_32_bits(port_bw_ctx_ptr),
+			upper_32_bits(port_bw_ctx_ptr), 0,
+			TRB_TYPE(TRB_GET_BW) | DEV_SPEED_FOR_TRB(dev_speed),
+			false);
 }

@@ -74,6 +74,52 @@ static void xhci_segment_free(struct xhci_hcd *xhci, struct xhci_segment *seg)
 	kfree(seg);
 }
 
+struct xhci_port_bw_ctx *xhci_port_bw_ctx_alloc(struct xhci_hcd *xhci,
+		 gfp_t flags)
+{
+	struct xhci_port_bw_ctx	*ctx;
+	dma_addr_t	dma;
+	int ports, size;
+
+	ctx = kzalloc(sizeof(*ctx), flags);
+	if (!ctx)
+		return NULL;
+
+	ctx->bytes = dma_pool_alloc(xhci->port_bw_pool, flags, &dma);
+	if (!ctx->bytes) {
+		kfree(ctx);
+		return NULL;
+	}
+
+	ports = HCS_MAX_PORTS(xhci->hcs_params1);
+	if (ports <= 0) {
+		xhci_dbg(xhci, "ERROR: no ports?\n");
+		return NULL;
+	}
+	ctx->dma = dma;
+	ctx->ports = ports;
+	size = (1 + ports / 4) * 4;
+
+	memset(ctx->bytes, 0, size);
+
+	return ctx;
+}
+
+void xhci_port_bw_ctx_free(struct xhci_hcd *xhci, struct xhci_port_bw_ctx *ctx)
+{
+	if (!ctx)
+		return;
+	if (ctx->bytes) {
+		xhci_dbg(xhci, "Freeing DMA segment at %p (virtual) 0x%llx"
+			       " (DMA)\n",
+				ctx->bytes, (unsigned long long)ctx->dma);
+		dma_pool_free(xhci->port_bw_pool, ctx->bytes, ctx->dma);
+		ctx->bytes = NULL;
+	}
+	xhci_dbg(xhci, "Freeing priv port bw context structure at %p\n", ctx);
+	kfree(ctx);
+}
+
 static void xhci_free_segments_for_ring(struct xhci_hcd *xhci,
 				struct xhci_segment *first)
 {
@@ -1876,6 +1922,11 @@ void xhci_mem_cleanup(struct xhci_hcd *xhci)
 	xhci->device_pool = NULL;
 	xhci_dbg_trace(xhci, trace_xhci_dbg_init, "Freed device context pool");
 
+	if (xhci->port_bw_pool)
+		dma_pool_destroy(xhci->port_bw_pool);
+	xhci->port_bw_pool = NULL;
+	xhci_err(xhci, "Freed port bandwidth context pool\n");
+
 	dma_pool_destroy(xhci->small_streams_pool);
 	xhci->small_streams_pool = NULL;
 	xhci_dbg_trace(xhci, trace_xhci_dbg_init,
@@ -2394,7 +2445,7 @@ int xhci_mem_init(struct xhci_hcd *xhci, gfp_t flags)
 	u64		val_64;
 	struct xhci_segment	*seg;
 	u32 page_size, temp;
-	int i;
+	int i, ports, size;
 
 	INIT_LIST_HEAD(&xhci->cmd_list);
 
@@ -2462,7 +2513,13 @@ int xhci_mem_init(struct xhci_hcd *xhci, gfp_t flags)
 	/* See Table 46 and Note on Figure 55 */
 	xhci->device_pool = dma_pool_create("xHCI input/output contexts", dev,
 			2112, 64, xhci->page_size);
-	if (!xhci->segment_pool || !xhci->device_pool)
+
+	ports = HCS_MAX_PORTS(xhci->hcs_params1);
+	size = (1 + ports / 4) * 4;
+	xhci->port_bw_pool = dma_pool_create("xHCI port bandwidth contexts",
+			dev, size, 32, xhci->page_size);
+
+	if (!xhci->segment_pool || !xhci->device_pool || !xhci->port_bw_pool)
 		goto fail;
 
 	/* Linear stream context arrays don't have any boundary restrictions,

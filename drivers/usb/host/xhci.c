@@ -1863,6 +1863,8 @@ static void xhci_zero_in_ctx(struct xhci_hcd *xhci, struct xhci_virt_device *vir
 	}
 }
 
+static void xhci_get_port_bandwidth(struct xhci_hcd *xhci, int speed);
+
 static int xhci_configure_endpoint_result(struct xhci_hcd *xhci,
 		struct usb_device *udev, u32 *cmd_status)
 {
@@ -1884,6 +1886,34 @@ static int xhci_configure_endpoint_result(struct xhci_hcd *xhci,
 	case COMP_2ND_BW_ERR:
 		dev_warn(&udev->dev,
 			 "Not enough bandwidth for new device state.\n");
+		/* Get port bandwidth when a Bandwidth Error occurs */
+		switch (udev->speed) {
+		case USB_SPEED_FULL:
+			xhci_err(xhci, "xHCI: get port bandwidth for "
+					"Full speed device:\n");
+			xhci_get_port_bandwidth(xhci, 1);
+			break;
+		case USB_SPEED_LOW:
+			xhci_err(xhci, "xHCI: get port bandwidth for "
+					"Low speed device:\n");
+			xhci_get_port_bandwidth(xhci, 2);
+			break;
+		case USB_SPEED_HIGH:
+			xhci_err(xhci, "xHCI: get port bandwidth for "
+					"High speed device:\n");
+			xhci_get_port_bandwidth(xhci, 3);
+			break;
+		case USB_SPEED_SUPER:
+			xhci_err(xhci, "xHCI: get port bandwidth for "
+					"Super speed device:\n");
+			xhci_get_port_bandwidth(xhci, 4);
+			break;
+		default:
+			/* Unknown speed? */
+			xhci_info(xhci, "xHCI: cannot get port bandwidth for "
+					"unknown speed device.\n");
+			break;
+		}
 		ret = -ENOSPC;
 		/* FIXME: can we go back to the old state? */
 		break;
@@ -4865,6 +4895,71 @@ int xhci_get_frame(struct usb_hcd *hcd)
 	/* EHCI mods by the periodic size.  Why? */
 	return readl(&xhci->run_regs->microframe_index) >> 3;
 }
+
+/*
+ * Get port bandwidth information.
+ */
+static void xhci_get_port_bandwidth(struct xhci_hcd *xhci, int speed)
+{
+	struct xhci_port_bw_ctx	*port_bw_ctx;
+	unsigned long flags = GFP_KERNEL;
+	dma_addr_t port_bw_ctx_ptr;
+	int ret, i;
+	int ports;
+	struct xhci_command *command;
+	struct xhci_input_control_ctx *ctrl_ctx;
+
+	command = xhci_alloc_command(xhci, true, true, GFP_KERNEL);
+	if (!command)
+		return;
+
+	ctrl_ctx = xhci_get_input_control_ctx(command->in_ctx);
+	if (!ctrl_ctx) {
+		xhci_warn(xhci, "%s: Could not get input context, bad type.\n",
+				__func__);
+		goto command_cleanup;
+	}
+
+	port_bw_ctx = xhci_port_bw_ctx_alloc(xhci, flags);
+	if (!port_bw_ctx) {
+		xhci_err(xhci, "failed to allocate a port bandwidth context\n");
+		return;
+	}
+
+	port_bw_ctx_ptr = port_bw_ctx->dma;
+	ports = port_bw_ctx->ports;
+
+	spin_lock_irqsave(&xhci->lock, flags);
+	ret = xhci_queue_get_port_bw(xhci, command, port_bw_ctx_ptr, speed);
+	if (ret) {
+		spin_unlock_irqrestore(&xhci->lock, flags);
+		xhci_port_bw_ctx_free(xhci, port_bw_ctx);
+		xhci_err(xhci, "get port bandwidth command issue error\n");
+		return;
+	}
+	xhci_ring_cmd_db(xhci);
+	spin_unlock_irqrestore(&xhci->lock, flags);
+
+	wait_for_completion(command->completion);
+	if (command->status != COMP_SUCCESS) {
+		xhci_err(xhci,
+			"ERROR: unexpected setup command completion code 0x%x.\n",
+			command->status);
+		goto command_cleanup;
+	}
+
+	for (i = 1; i <= ports; i++) {
+		xhci_err(xhci, "xHCI: port %d bandwidth: 0x%x\n", i,
+				port_bw_ctx->bytes[i]);
+	}
+
+	xhci_port_bw_ctx_free(xhci, port_bw_ctx);
+
+command_cleanup:
+	kfree(command->completion);
+	kfree(command);
+}
+
 
 int xhci_gen_setup(struct usb_hcd *hcd, xhci_get_quirks_t get_quirks)
 {
