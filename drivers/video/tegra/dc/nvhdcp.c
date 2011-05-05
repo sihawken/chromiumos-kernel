@@ -23,6 +23,7 @@
 #include <linux/uaccess.h>
 #include <linux/wait.h>
 #include <linux/workqueue.h>
+#include <linux/stat.h>
 #include <asm/atomic.h>
 
 #include <mach/dc.h>
@@ -36,6 +37,11 @@
 #include "hdmi_reg.h"
 #include "hdmi.h"
 
+#ifdef CONFIG_DEBUG_FS
+#include <linux/io.h>
+#include <linux/debugfs.h>
+#include <linux/seq_file.h>
+#endif /* CONFIG_DEBUG_FS */
 /* for 0x40 Bcaps */
 #define BCAPS_REPEATER (1 << 6)
 #define BCAPS_READY (1 << 5)
@@ -98,7 +104,12 @@ struct tegra_nvhdcp {
 	u32				num_bksv_list;
 	u64				bksv_list[TEGRA_NVHDCP_MAX_DEVS];
 	int				fail_count;
+	struct dentry			*debug_dir;
+	struct dentry			*debug_file;
 };
+
+static void nvhdcp_debuginit(struct tegra_nvhdcp *nvhdcp);
+static void nvhdcp_debug_remove(struct tegra_nvhdcp *nvhdcp);
 
 static inline bool nvhdcp_is_plugged(struct tegra_nvhdcp *nvhdcp)
 {
@@ -1159,7 +1170,7 @@ struct tegra_nvhdcp *tegra_nvhdcp_create(struct tegra_dc_hdmi_data *hdmi,
 {
 	static struct tegra_nvhdcp *nvhdcp; /* prevent multiple calls */
 	struct i2c_adapter *adapter;
-	int e;
+	int e = 0;
 
 	if (nvhdcp)
 		return ERR_PTR(-EMFILE);
@@ -1210,6 +1221,8 @@ struct tegra_nvhdcp *tegra_nvhdcp_create(struct tegra_dc_hdmi_data *hdmi,
 
 	nvhdcp_vdbg("%s(): created misc device %s\n", __func__, nvhdcp->name);
 
+	nvhdcp_debuginit(nvhdcp);
+
 	return nvhdcp;
 free_workqueue:
 	destroy_workqueue(nvhdcp->downstream_wq);
@@ -1222,9 +1235,119 @@ free_nvhdcp:
 
 void tegra_nvhdcp_destroy(struct tegra_nvhdcp *nvhdcp)
 {
+	nvhdcp_debug_remove(nvhdcp);
 	misc_deregister(&nvhdcp->miscdev);
 	tegra_nvhdcp_off(nvhdcp);
 	destroy_workqueue(nvhdcp->downstream_wq);
 	i2c_release_client(nvhdcp->client);
 	kfree(nvhdcp);
 }
+
+#ifdef CONFIG_DEBUG_FS
+static int nvhdcp_diagnostics(struct seq_file *s, void *data)
+{
+	struct tegra_nvhdcp *nvhdcp = s->private;
+	struct clk *hdmi_clk = NULL;
+	int e = 0;
+	u64 a_ksv = 0, d_ksv = 0;
+	u32 res;
+
+	if (!nvhdcp)
+		goto failure;
+
+	hdmi_clk = clk_get_sys("hdmi", "hdmi");
+	if (IS_ERR(hdmi_clk))
+		return PTR_ERR(hdmi_clk);
+
+	e = clk_enable(hdmi_clk);
+	if (e)
+		return e;
+
+	mutex_lock(&nvhdcp->lock);
+	e = load_kfuse(nvhdcp->hdmi);
+	if (e)
+		goto failure;
+
+	hdcp_ctrl_run(nvhdcp->hdmi, 1);
+	e = wait_hdcp_ctrl(nvhdcp->hdmi, AN_VALID | SROM_ERR, &res);
+	if (e)
+		goto failure;
+
+	mutex_unlock(&nvhdcp->lock);
+	msleep(25);
+	mutex_lock(&nvhdcp->lock);
+
+	a_ksv = get_aksv(nvhdcp->hdmi);
+	if (verify_ksv(a_ksv))
+		goto failure;
+
+	/* set cn */
+	set_cn(nvhdcp->hdmi, 1);
+
+	tegra_hdmi_writel(nvhdcp->hdmi, TMDS0_LINK0 | READ_S,
+					HDMI_NV_PDISP_RG_HDCP_CMODE);
+
+	/* need to write cksv */
+#define CKSV_TEST	0xFFFFF
+	set_cksv(nvhdcp->hdmi, CKSV_TEST);
+
+	e = wait_hdcp_ctrl(nvhdcp->hdmi, SPRIME_VALID, NULL);
+	if (e)
+		goto failure;
+
+	mutex_unlock(&nvhdcp->lock);
+	msleep(50);
+	mutex_lock(&nvhdcp->lock);
+
+	d_ksv = get_dksv(nvhdcp->hdmi);
+	if (verify_ksv(d_ksv))
+		goto failure;
+
+	mutex_unlock(&nvhdcp->lock);
+	clk_disable(hdmi_clk);
+	seq_printf(s, "A ksv = 0x%010llx\nD ksv = 0x%010llx\npass:1\n",
+		a_ksv, d_ksv);
+
+	return 0;
+
+failure:
+	nvhdcp_err("diagnostic failure!\n");
+	mutex_unlock(&nvhdcp->lock);
+	if (hdmi_clk)
+		clk_disable(hdmi_clk);
+
+	seq_printf(s, "A ksv = 0x%010llx\nD ksv = 0x%010llx\npass:0\n",
+		a_ksv, d_ksv);
+
+	return e;
+
+}
+
+static int nvhdcp_diagnostics_open(struct inode *inode, struct file *file)
+{
+	return single_open(file, nvhdcp_diagnostics, inode->i_private);
+}
+
+static const struct file_operations nvhdcp_debug_fops = {
+	.open		= nvhdcp_diagnostics_open,
+	.read		= seq_read,
+	.llseek		= seq_lseek,
+	.release	= single_release,
+};
+
+static void nvhdcp_debuginit(struct tegra_nvhdcp *nvhdcp)
+{
+	nvhdcp->debug_dir = debugfs_create_dir("nvhdcp", NULL);
+	nvhdcp->debug_file = debugfs_create_file("diagnostics", S_IRUSR|S_IRGRP,
+				nvhdcp->debug_dir, nvhdcp, &nvhdcp_debug_fops);
+}
+
+static void nvhdcp_debug_remove(struct tegra_nvhdcp *nvhdcp)
+{
+	debugfs_remove(nvhdcp->debug_file);
+	debugfs_remove(nvhdcp->debug_dir);
+}
+#else
+static void nvhdcp_debuginit(struct tegra_nvhdcp *nvhdcp) {}
+static void nvhdcp_debug_remove(struct tegra_nvhdcp *nvhdcp) {}
+#endif /* CONFIG_DEBUG_FS */
