@@ -91,8 +91,17 @@ static int __init hlt_setup(char *__unused)
 __setup("nohlt", nohlt_setup);
 __setup("hlt", hlt_setup);
 
+void (*pm_power_cycle)() = NULL;
+
 void arm_machine_restart(char mode, const char *cmd)
 {
+	/* On some platforms we have to power cycle to reset the TPM. */
+	if (pm_power_cycle) {
+		pm_power_cycle();
+		printk(KERN_WARNING
+		       "power-cycling failed or delayed, trying soft reboot\n");
+	}
+
 	/* Disable interrupts first */
 	local_irq_disable();
 	local_fiq_disable();

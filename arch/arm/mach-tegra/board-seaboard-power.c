@@ -283,7 +283,7 @@ static void reg_off(const char *reg)
 	rc = regulator_force_disable(regulator);
 	if (rc)
 		pr_err("%s: regulator_force_disable returned %d\n", __func__,
-			rc);
+		       rc);
 	regulator_put(regulator);
 }
 
@@ -299,6 +299,26 @@ static void seaboard_power_off(void)
 	}
 }
 
+/*
+ * TODO(semenzato): fix this.  Code-wise, this workaround is a total hack
+ * (never mind the actual implications of power-cycling at soft reboot).
+ */
+#define TPS6586X_SUPPLYENE 0x14
+
+static void seaboard_power_cycle(void)
+{
+	int err;
+	struct device *dev;
+	dev = bus_find_device_by_name(&i2c_bus_type, NULL, "4-0034");
+	if (dev) {
+		pr_warning("power-cycling tps6586x");
+		err = tps6586x_set_bits(dev, TPS6586X_SUPPLYENE, 0x1);
+		if (err)
+			pr_warning("error %d asserting tps6586x SOFT_RST", err);
+	} else
+		pr_warning("cannot find tps6586x mfd\n");
+}
+
 int __init seaboard_power_init(void)
 {
 	int err;
@@ -311,6 +331,7 @@ int __init seaboard_power_init(void)
 	if (err < 0)
 		pr_warning("Unable to initialize ac power\n");
 
+	pm_power_cycle = seaboard_power_cycle;
 	pm_power_off = seaboard_power_off;
 
 	return 0;
