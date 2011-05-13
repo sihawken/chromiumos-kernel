@@ -192,7 +192,7 @@ static int tegra_tear_down_cpu1(void)
 	/* TODO: any way not to poll here? Use the LP2 timer to wfi? */
 	/* takes ~80 us */
 	while (!tegra_cpu_in_reset(1) &&
-	       tegra_legacy_force_irq_status(TEGRA_CPUIDLE_BOTH_IDLE))
+		tegra_legacy_force_irq_status(TEGRA_CPUIDLE_BOTH_IDLE))
 		cpu_relax();
 
 	tegra_legacy_force_irq_clr(TEGRA_CPUIDLE_TEAR_DOWN);
@@ -604,7 +604,14 @@ static int __init tegra_cpuidle_init(void)
 
 	return 0;
 }
+
+static void __exit tegra_cpuidle_exit(void)
+{
+	cpuidle_unregister_driver(&tegra_idle);
+}
+
 module_init(tegra_cpuidle_init);
+module_exit(tegra_cpuidle_exit);
 
 #ifdef CONFIG_DEBUG_FS
 static int tegra_lp2_debug_show(struct seq_file *s, void *data)
