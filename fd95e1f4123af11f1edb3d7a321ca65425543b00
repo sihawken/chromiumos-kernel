@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAC3///tA\u003d",
+        "filename": "arch/arm/mach-tegra/board-seaboard-memory.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 846,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2011-05-16T23:12:56Z",
+      "side": 1,
+      "message": "The data should be ifdeffed too, and it probably makes sense to move the functions per-board right below the corresponding data to do it as one block per board.",
+      "revId": "fd95e1f4123af11f1edb3d7a321ca65425543b00",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
