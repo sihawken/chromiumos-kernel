@@ -34,6 +34,24 @@
       "revId": "e095eb61b6c4683601f747ffa0043c735c7fb659",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAC3///ho\u003d",
+        "filename": "arch/arm/mach-tegra/board-kaen-sensors.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2011-05-17T02:49:21Z",
+      "side": 1,
+      "message": "Ok, I think I would appreciate a 1-line comment saying powerdown is active low (either that, or redefine the gpio #define to be PWDN_N, but that won\u0027t work if other boards have it with the other polarity).",
+      "parentUuid": "AAAAC3///hw\u003d",
+      "revId": "e095eb61b6c4683601f747ffa0043c735c7fb659",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
