@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAADH///zs\u003d",
+        "filename": "arch/arm/mach-tegra/board-kaen-sensors.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2011-05-17T17:28:49Z",
+      "side": 1,
+      "message": "Wait, now I am confused. It\u0027s set to 0 when enabling the camera, and 0 when disabling. One of them is wrong.",
+      "revId": "d5734bf86fa5e7e5002022aadc2ca13ef4860e0d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
