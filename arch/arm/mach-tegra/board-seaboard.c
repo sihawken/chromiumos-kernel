@@ -775,9 +775,9 @@ static void __init arthur_i2c_register_devices(void)
 	i2c_register_board_info(4, &nct1008_device, 1);
 }
 
-static void __init seaboard_common_init(void)
+static void __init tegra2_common_init(void (*board_pinmux_init)(void))
 {
-	seaboard_pinmux_init();
+	board_pinmux_init();
 
 	tegra_clk_init_from_table(seaboard_clk_init_table);
 
@@ -807,6 +807,16 @@ static void __init seaboard_common_init(void)
 	gpio_request(TEGRA_GPIO_WP_STATUS, "wp_status");
 	gpio_direction_input(TEGRA_GPIO_WP_STATUS);
 	gpio_export(TEGRA_GPIO_WP_STATUS, false);
+}
+
+static void __init seaboard_common_init(void)
+{
+	tegra2_common_init(seaboard_pinmux_init);
+}
+
+static void __init kaen_common_init(void)
+{
+	tegra2_common_init(kaen_pinmux_init);
 }
 
 static struct tegra_suspend_platform_data seaboard_suspend = {

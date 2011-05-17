@@ -72,9 +72,11 @@ int seaboard_sensors_init(void);
 void seaboard_emc_init(void);
 
 #ifdef CONFIG_MACH_KAEN
+void kaen_pinmux_init(void);
 int kaen_sensors_init(void);
 void kaen_emc_init(void);
 #else
+static inline void kaen_pinmux_init(void) { return; }
 static inline int kaen_sensors_init(void) { return 0; }
 static inline void kaen_emc_init(void) { return; }
 #endif
