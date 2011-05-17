@@ -16,6 +16,24 @@
       "revId": "d5734bf86fa5e7e5002022aadc2ca13ef4860e0d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAADH///vc\u003d",
+        "filename": "arch/arm/mach-tegra/board-kaen-sensors.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1000315
+      },
+      "writtenOn": "2011-05-17T19:52:44Z",
+      "side": 1,
+      "message": "Yes, that was the reason I suggested just removing this.  It\u0027s active low.  When the camera subsystem is shut down, this GPIO is redundant.  So while technically, we should set it to 1 to disable, we set it to 0 instead to save a tiny bit of power consumed by the GPIO.",
+      "parentUuid": "AAAADH///zs\u003d",
+      "revId": "d5734bf86fa5e7e5002022aadc2ca13ef4860e0d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
