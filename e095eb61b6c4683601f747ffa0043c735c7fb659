@@ -16,6 +16,24 @@
       "revId": "e095eb61b6c4683601f747ffa0043c735c7fb659",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAC3///hw\u003d",
+        "filename": "arch/arm/mach-tegra/board-kaen-sensors.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1000315
+      },
+      "writtenOn": "2011-05-17T02:47:46Z",
+      "side": 1,
+      "message": "Yeah, seems for kaen, powerdown is active low.  But I think cutting power to LDO-6 powers down the camera board, so this gpio is kind of redundant.",
+      "parentUuid": "AAAAC3///h4\u003d",
+      "revId": "e095eb61b6c4683601f747ffa0043c735c7fb659",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
