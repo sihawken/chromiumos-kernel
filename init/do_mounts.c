@@ -85,11 +85,14 @@ no_match:
 
 /**
  * devt_from_partuuid - looks up the dev_t of a partition by its UUID
- * @uuid:	36 byte char array containing a hex ascii UUID
+ * @uuid:	min 36 byte char array containing a hex ascii UUID
  *
  * The function will return the first partition which contains a matching
  * UUID value in its partition_meta_info struct.  This does not search
  * by filesystem UUIDs.
+ *
+ * If @uuid is of the format UUID+%u, then the partition offset from the
+ * found partition will be returned.
  *
  * Returns the matching dev_t on success or 0 on failure.
  */
@@ -98,6 +101,11 @@ static dev_t devt_from_partuuid(char *uuid_str)
 	dev_t res = 0;
 	struct device *dev = NULL;
 	u8 uuid[16];
+	unsigned int offset = 0;
+	u8 op = 0;
+
+	if (uuid_str[36])
+		sscanf(&uuid_str[36], "%c%u", &op, &offset);
 
 	/* Pack the requested UUID in the expected format. */
 	part_pack_uuid(uuid_str, uuid);
@@ -108,6 +116,22 @@ static dev_t devt_from_partuuid(char *uuid_str)
 
 	res = dev->devt;
 	put_device(dev);
+
+	/* Attempt to find the partition by offset. */
+	if (offset) {
+		struct gendisk *disk = part_to_disk(dev_to_part(dev));
+		struct hd_struct *part = NULL;
+		if (op == '+')
+			part = disk_get_part(disk,
+					     dev_to_part(dev)->partno + offset);
+		else if (op == '-')
+			part = disk_get_part(disk,
+					     dev_to_part(dev)->partno - offset);
+		if (part) {
+			res = part_devt(part);
+			put_device(part_to_dev(part));
+		}
+	}
 
 done:
 	return res;
@@ -143,7 +167,7 @@ dev_t name_to_dev_t(char *name)
 #ifdef CONFIG_BLOCK
 	if (strncmp(name, "PARTUUID=", 9) == 0) {
 		name += 9;
-		if (strlen(name) != 36)
+		if (strlen(name) < 36)
 			goto fail;
 		res = devt_from_partuuid(name);
 		if (!res)
