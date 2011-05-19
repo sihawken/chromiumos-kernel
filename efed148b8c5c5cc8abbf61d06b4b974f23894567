@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAADH//+Yk\u003d",
+        "filename": "drivers/staging/brcm80211/brcmfmac/wl_cfg80211.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 2454,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2011-05-19T21:54:43Z",
+      "side": 1,
+      "message": "This doesn\u0027t compile against our kernel, it fails with too many arguments. Our ieee80211 header does not accept the band argument, just the channel.\n\nI\u0027ve been removing the band argument in my builds.",
+      "revId": "efed148b8c5c5cc8abbf61d06b4b974f23894567",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
