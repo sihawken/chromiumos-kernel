@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAADH//+lU\u003d",
+        "filename": "arch/arm/mach-tegra/tegra2_emc.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 200,
+      "author": {
+        "id": 1000402
+      },
+      "writtenOn": "2011-05-19T18:08:43Z",
+      "side": 1,
+      "message": "The max_rate for each shared bus user is first set during clock init with value of their parent\u0027s max rate in which is emc. Since emc\u0027s max rate at that moment is set to 190MHz for T25 (set by BootROM with value from 190MHz BCT), we may set incorrect max rate for bus user. The change here is to update the max_rate with max rate from emc dvfs table.",
+      "revId": "c42f22a520a9c82aea937990488fd7d90f4fb665",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
