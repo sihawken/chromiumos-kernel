@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAADH//+3I\u003d",
+        "filename": "arch/arm/mach-tegra/board-seaboard-memory.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 266,
+      "author": {
+        "id": 1000315
+      },
+      "writtenOn": "2011-05-19T02:25:45Z",
+      "side": 1,
+      "message": "This seems like the only functional change.  But this is an error condition, right? (So, should never happen.)  Danny, you mentioned, that this patch set is needed for emc scaling.  Can you explain why?",
+      "revId": "b4d5a8f77cc6412ed0695bb59505804af049d78c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAADH//+28\u003d",
+        "filename": "arch/arm/mach-tegra/board-seaboard-memory.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 732,
+      "author": {
+        "id": 1000315
+      },
+      "writtenOn": "2011-05-19T02:25:45Z",
+      "side": 1,
+      "message": "See previous comment.",
+      "revId": "b4d5a8f77cc6412ed0695bb59505804af049d78c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
