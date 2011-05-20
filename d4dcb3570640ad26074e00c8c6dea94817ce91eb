@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAADH//+Dc\u003d",
+        "filename": "arch/arm/mach-tegra/board-seaboard.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 967,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2011-05-20T16:50:19Z",
+      "side": 1,
+      "message": "Please use #defined symbolic name for the gpio (it would go in the board-seaboard.h header file).\n\nI would say move this to -pinmux.c, but it can\u0027t be shared with the other boards. I think we need to do per-board sub-tables there as well to make that scale.",
+      "revId": "d4dcb3570640ad26074e00c8c6dea94817ce91eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAADH//+DQ\u003d",
+        "filename": "arch/arm/mach-tegra/board-seaboard.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 969,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2011-05-20T16:50:19Z",
+      "side": 1,
+      "message": "BUG_ON here is a bit harsh. The kernel will work fine even if backlight setup failed, so crashing it at error is a bit drastic. WARN_ON(), or printk an error would be more appropriate.",
+      "revId": "d4dcb3570640ad26074e00c8c6dea94817ce91eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
