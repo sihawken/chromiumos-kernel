@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAADH//9+4\u003d",
+        "filename": "arch/arm/mach-tegra/board-seaboard.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 966,
+      "author": {
+        "id": 1000186
+      },
+      "writtenOn": "2011-05-20T17:58:27Z",
+      "side": 1,
+      "message": "Since you\u0027ve got a TODO here, is this code going to be away or be reconstructed differently?\n\nIf the whole block is going away, then you could wrap it all in a \u0027{ }\u0027 block and move the declaration of \u0027err\u0027 into that block.  That way, if you delete the whole block, the \u0027err\u0027 is cleaned up too.\n\nIf the block is not going away, ignore.",
+      "revId": "ab81013eb0bd2f3507330b7b5638256939cf1677",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
