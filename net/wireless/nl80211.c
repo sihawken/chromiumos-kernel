@@ -131,6 +131,7 @@ static const struct nla_policy nl80211_policy[NL80211_ATTR_MAX+1] = {
 	[NL80211_ATTR_MGMT_SUBTYPE] = { .type = NLA_U8 },
 	[NL80211_ATTR_IE] = { .type = NLA_BINARY,
 			      .len = IEEE80211_MAX_DATA_LEN },
+	[NL80211_ATTR_SCAN_FLAGS] = { .type = NLA_U8 },
 	[NL80211_ATTR_SCAN_FREQUENCIES] = { .type = NLA_NESTED },
 	[NL80211_ATTR_SCAN_SSIDS] = { .type = NLA_NESTED },
 
@@ -3273,6 +3274,13 @@ static int nl80211_trigger_scan(struct sk_buff *skb, struct genl_info *info)
 		       request->ie_len);
 	}
 
+	if (info->attrs[NL80211_ATTR_SCAN_FLAGS]) {
+		u8 flags = nla_get_u8(info->attrs[NL80211_ATTR_SCAN_FLAGS]);
+
+		if (flags & NL80211_SCAN_FLAG_TX_ABORT)
+			request->flags |= CFG80211_SCAN_FLAG_TX_ABORT;
+	}
+
 	request->dev = dev;
 	request->wiphy = &rdev->wiphy;
 
@@ -5351,6 +5359,8 @@ static int nl80211_add_scan_req(struct sk_buff *msg,
 
 	if (req->ie)
 		NLA_PUT(msg, NL80211_ATTR_IE, req->ie_len, req->ie);
+
+	NLA_PUT_U8(msg, NL80211_ATTR_SCAN_FLAGS, req->flags);
 
 	return 0;
  nla_put_failure:
