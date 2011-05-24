@@ -29,6 +29,7 @@
 #include <mach/dc.h>
 #include <mach/nvmap.h>
 #include <mach/tegra_dc_ext.h>
+#include <mach/fb.h>
 
 /* XXX ew */
 #include "../dc_priv.h"
@@ -221,6 +222,34 @@ static int tegra_dc_ext_set_windowattr(struct tegra_dc_ext *ext,
 	return 0;
 }
 
+static void postprocess_disable_changes(struct tegra_dc_ext *ext,
+				       int num_disable_changes)
+{
+	mutex_lock(&ext->enable_change_lock);
+
+	ext->num_enabled_windows -= num_disable_changes;
+	BUG_ON(ext->num_enabled_windows < 0);
+
+	/* When disabling, transition FB on last */
+	if (!ext->num_enabled_windows)
+		tegra_fb_transition(ext->dc->fb, true);
+
+	mutex_unlock(&ext->enable_change_lock);
+}
+
+static void preprocess_enable_change(struct tegra_dc_ext *ext)
+{
+	mutex_lock(&ext->enable_change_lock);
+
+	/* When enabling, transition FB off first */
+	if (!ext->num_enabled_windows)
+		tegra_fb_transition(ext->dc->fb, false);
+
+	ext->num_enabled_windows++;
+
+	mutex_unlock(&ext->enable_change_lock);
+}
+
 static void tegra_dc_ext_flip_worker(struct work_struct *work)
 {
 	struct tegra_dc_ext_flip_data *data =
@@ -229,12 +258,14 @@ static void tegra_dc_ext_flip_worker(struct work_struct *work)
 	struct tegra_dc_win *wins[DC_N_WINDOWS];
 	struct nvmap_handle_ref *unpin_handles[DC_N_WINDOWS];
 	int i, nr_unpin = 0, nr_win = 0;
+	int num_disable_changes = 0;
 
 	for (i = 0; i < DC_N_WINDOWS; i++) {
 		struct tegra_dc_ext_flip_win *flip_win = &data->win[i];
 		int index = flip_win->attr.index;
 		struct tegra_dc_win *win;
 		struct tegra_dc_ext_win *ext_win;
+		bool currently_enabled, to_be_enabled;
 
 		if (index < 0)
 			continue;
@@ -242,8 +273,17 @@ static void tegra_dc_ext_flip_worker(struct work_struct *work)
 		win = tegra_dc_get_window(ext->dc, index);
 		ext_win = &ext->win[index];
 
-		if ((win->flags & TEGRA_WIN_FLAG_ENABLED) &&
-		    ext_win->cur_handle)
+		currently_enabled = ext->win[index].enabled;
+		to_be_enabled = !!(flip_win->handle != NULL);
+		if (currently_enabled != to_be_enabled) {
+			if (to_be_enabled)
+				preprocess_enable_change(ext);
+			else
+				num_disable_changes++;
+		}
+		ext->win[index].enabled = to_be_enabled;
+
+		if (currently_enabled && ext_win->cur_handle)
 			unpin_handles[nr_unpin++] = ext_win->cur_handle;
 
 		tegra_dc_ext_set_windowattr(ext, win, &data->win[i]);
@@ -270,6 +310,8 @@ static void tegra_dc_ext_flip_worker(struct work_struct *work)
 		nvmap_unpin(ext->nvmap, unpin_handles[i]);
 		nvmap_free(ext->nvmap, unpin_handles[i]);
 	}
+
+	postprocess_disable_changes(ext, num_disable_changes);
 
 	kfree(data);
 }
@@ -714,6 +756,7 @@ struct tegra_dc_ext *tegra_dc_ext_register(struct nvhost_device *ndev,
 		goto cleanup_nvmap;
 
 	mutex_init(&ext->cursor.lock);
+	mutex_init(&ext->enable_change_lock);
 
 	head_count++;
 
