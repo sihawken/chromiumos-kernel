@@ -89,6 +89,26 @@ struct cyapa_hardware_ver {
 	__u8 minor_ver;
 };
 
+struct cyapa_trackpad_run_mode {
+	__u8 run_mode;
+	__u8 bootloader_state;
+	/*
+	 *rev_cmd is only use it when sending run mode switch command.
+	 * in other situation, this field should be resereved and set to 0.
+	 */
+	__u8 rev_cmd;
+};
+#define CYAPA_OPERATIONAL_MODE 0x00
+#define CYAPA_BOOTLOADER_MODE  0x01
+#define CYAPA_BOOTLOADER_IDLE_STATE  0x00
+#define CYAPA_BOOTLOADER_ACTIVE_STATE 0x01
+
+/* trackpad run mode switch command. */
+#define CYAPA_CMD_APP_TO_IDLE	0x10
+#define CYAPA_CMD_IDLE_TO_ACTIVE	0x20
+#define CYAPA_CMD_ACTIVE_TO_IDLE	0x30
+#define CYAPA_CMD_IDLE_TO_APP	0x40
+
 /*
  * Macro codes for misc device ioctl functions.
  ***********************************************************
@@ -110,8 +130,10 @@ struct cyapa_hardware_ver {
 #define CYAPA_GET_DRIVER_VER  CYAPA_IOC_R(0x01, 3)
 #define CYAPA_GET_FIRMWARE_VER  CYAPA_IOC_R(0x02, 2)
 #define CYAPA_GET_HARDWARE_VER  CYAPA_IOC_R(0x03, 2)
+#define CYAPA_GET_PROTOCOL_VER  CYAPA_IOC_R(0x04, 1)
 
-#define CYAPA_SET_BOOTLOADER_MODE  CYAPA_IOC(0x40)
-#define CYAPA_SET_STREAM_MODE  CYAPA_IOC(0x41)
+#define CYAPA_GET_TRACKPAD_RUN_MODE CYAPA_IOC_R(0x40, 2)
+#define CAYA_SEND_MODE_SWITCH_CMD CYAPA_IOC(0x50)
 
 #endif  /* #ifndef _CYAPA_H */
+
