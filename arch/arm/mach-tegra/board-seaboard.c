@@ -1013,6 +1013,10 @@ static void __init tegra_arthur_init(void)
 	seaboard_i2c_init();
 }
 
+static const char *tegra_dt_board_compat[] = {
+	"nvidia,seaboard",
+	NULL
+};
 
 MACHINE_START(SEABOARD, "seaboard")
 	.boot_params    = 0x00000100,
@@ -1021,7 +1025,13 @@ MACHINE_START(SEABOARD, "seaboard")
 	.init_irq       = tegra_init_irq,
 	.timer          = &tegra_timer,
 	.init_machine   = tegra_seaboard_init,
+	.dt_compat	= tegra_dt_board_compat,
 MACHINE_END
+
+static const char *tegra_dt_board_compat[] = {
+	"nvidia,kaen",
+	NULL
+};
 
 MACHINE_START(KAEN, "kaen")
 	.boot_params    = 0x00000100,
@@ -1032,6 +1042,11 @@ MACHINE_START(KAEN, "kaen")
 	.init_machine   = tegra_kaen_init,
 MACHINE_END
 
+static const char *tegra_dt_board_compat[] = {
+	"nvidia,aebl",
+	NULL
+};
+
 MACHINE_START(AEBL, "aebl")
 	.boot_params    = 0x00000100,
 	.map_io         = tegra_map_common_io,
@@ -1041,6 +1056,11 @@ MACHINE_START(AEBL, "aebl")
 	.init_machine   = tegra_aebl_init,
 MACHINE_END
 
+static const char *tegra_dt_board_compat[] = {
+	"nvidia,wario",
+	NULL
+};
+
 MACHINE_START(WARIO, "wario")
 	.boot_params    = 0x00000100,
 	.map_io         = tegra_map_common_io,
@@ -1049,6 +1069,11 @@ MACHINE_START(WARIO, "wario")
 	.timer          = &tegra_timer,
 	.init_machine   = tegra_wario_init,
 MACHINE_END
+
+static const char *tegra_dt_board_compat[] = {
+	"nvidia,arthur",
+	NULL
+};
 
 MACHINE_START(ARTHUR, "arthur")
 	.boot_params    = 0x00000100,
