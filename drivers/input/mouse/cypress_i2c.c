@@ -26,6 +26,7 @@
 #include <linux/uaccess.h>
 #include <linux/miscdevice.h>
 #include <linux/fs.h>
+#include <linux/proc_fs.h>
 
 #include <linux/cyapa.h>
 
@@ -782,11 +783,135 @@ static void cyapa_update_firmware_dispatch(struct cyapa_i2c *touch)
 	/* do something here to update trackpad firmware. */
 }
 
+
 /*
  ***************************************************************
  * Cypress i2c trackpad input device driver.
  ***************************************************************
+ *******************************************************************
+ * below routines export interfaces to /proc file system.
+ * so user can get firmware/driver/hardware information using cat command.
+ * e.g.: use "cat /proc/cyapa/firmware_version" to get firmware version.
+ *******************************************************************
  */
+int cyapa_proc_read_firmware_version(char *buf, char **start,
+		off_t offset, int count, int *eof, void *data)
+{
+	int ret;
+	struct cyapa_i2c *touch = (struct cyapa_i2c *)data;
+
+	/* max memory needed is strlen("255.255") + 1('\0') */
+	if (count < 8)
+		return -EINVAL;
+
+	ret = cyapa_get_query_data(touch);
+	if (ret < 0)
+		return ret;
+
+	sprintf(buf, "%d.%d\n", touch->fw_maj_ver, touch->fw_min_ver);
+
+	return strlen(buf) + 1;
+}
+
+int cyapa_proc_read_driver_version(char *buf, char **start,
+		off_t offset, int count, int *eof, void *data)
+{
+	/* max memory needed is strlen("255.255.255") + 1('\0') */
+	if (count < 12)
+		return -EINVAL;
+
+	sprintf(buf, "%d.%d.%d\n",
+		CYAPA_MAJOR_VER,
+		CYAPA_MINOR_VER,
+		CYAPA_REVISION_VER);
+
+	return strlen(buf) + 1;
+}
+
+int cyapa_proc_read_hardware_version(char *buf, char **start,
+		off_t offset, int count, int *eof, void *data)
+{
+	int ret;
+	struct cyapa_i2c *touch = (struct cyapa_i2c *)data;
+
+	/* max memory needed is strlen("255.255") + 1('\0') */
+	if (count < 8)
+		return -EINVAL;
+
+	ret = cyapa_get_query_data(touch);
+	if (ret < 0)
+		return ret;
+
+	sprintf(buf, "%d.%d\n", touch->hw_maj_ver, touch->hw_min_ver);
+
+	return strlen(buf) + 1;
+}
+
+int cyapa_proc_read_product_id(char *buf, char **start,
+		off_t offset, int count, int *eof, void *data)
+{
+	int ret;
+	struct cyapa_i2c *touch = (struct cyapa_i2c *)data;
+
+	/* max memory needed is strlen("CYTRA-XXXXXX-XXX") + 1('\0') */
+	if (count < 17)
+		return -EINVAL;
+
+	ret = cyapa_get_query_data(touch);
+	if (ret < 0)
+		return ret;
+
+	sprintf(buf, "%s\n", touch->product_id);
+
+	return strlen(buf) + 1;
+}
+
+int cyapa_proc_read_protocol_version(char *buf, char **start,
+		off_t offset, int count, int *eof, void *data)
+{
+	struct cyapa_i2c *touch = (struct cyapa_i2c *)data;
+
+	/* max memory needed is strlen("255") + 1('\0') */
+	if (count < 4)
+		return -EINVAL;
+
+	if (cyapa_determine_firmware_gen(touch) < 0)
+		return -EINVAL;
+	cyapa_get_reg_offset(touch);
+
+	sprintf(buf, "%d\n", touch->pdata->gen);
+
+	return strlen(buf) + 1;
+}
+
+/* export interfaces to /proc file system. */
+static void cyapa_init_proc_entries(struct cyapa_i2c *touch)
+{
+	struct proc_dir_entry *parent;
+
+	parent = proc_mkdir("cyapa", NULL);
+	create_proc_read_entry("firmware_version", 0444, parent,
+		cyapa_proc_read_firmware_version, touch);
+	create_proc_read_entry("driver_version", 0444, parent,
+		cyapa_proc_read_driver_version, touch);
+	create_proc_read_entry("hardware_version", 0444, parent,
+		cyapa_proc_read_hardware_version, touch);
+	create_proc_read_entry("product_id", 0444, parent,
+		cyapa_proc_read_product_id, touch);
+	create_proc_read_entry("protocol_version", 0444, parent,
+		cyapa_proc_read_protocol_version, touch);
+}
+
+/* remove interfaces from /proc file system. */
+static void cyapa_remove_proc_entires(void)
+{
+	remove_proc_entry("firmware_version", NULL);
+	remove_proc_entry("driver_version", NULL);
+	remove_proc_entry("hardware_version", NULL);
+	remove_proc_entry("product_id", NULL);
+	remove_proc_entry("protocol_version", NULL);
+	remove_proc_entry("cyapa", NULL);
+}
 
 #define REG_OFFSET_DATA_BASE     0x0000
 #define REG_OFFSET_CONTROL_BASE  0x0029
@@ -1427,6 +1552,8 @@ static int __devinit cyapa_i2c_probe(struct i2c_client *client,
 
 	i2c_set_clientdata(client, touch);
 
+	cyapa_init_proc_entries(touch);
+
 	return 0;
 
 err_mem_free:
@@ -1535,6 +1662,8 @@ static int __init cyapa_i2c_init(void)
 static void __exit cyapa_i2c_exit(void)
 {
 	cyapa_misc_exit();
+
+	cyapa_remove_proc_entires();
 
 	i2c_del_driver(&cypress_i2c_driver);
 }
