@@ -524,9 +524,13 @@ static inline u32 compute_dda_inc(fixed20_12 in, unsigned out_int,
 	 * For V_DDA_INCREMENT: 15.0 (0xF000)
 	 * For H_DDA_INCREMENT:  4.0 (0x4000) for 4 Bytes/pix formats.
 	 *			 8.0 (0x8000) for 2 Bytes/pix formats.
+	 *
+	 * Note that the round(f(x) - 0.5) operation above is achieved in
+	 * integer math for the linear function f() as f(2 * x) / 2.  The
+	 * truncating nature of the divide takes care of the -0.5.
 	 */
 
-	fixed20_12 tmp, out = dfixed_init(out_int);
+	fixed20_12 out = dfixed_init(out_int);
 	u32 dda_inc;
 	int max;
 
@@ -549,12 +553,13 @@ static inline u32 compute_dda_inc(fixed20_12 in, unsigned out_int,
 	out.full = max_t(u32, out.full - dfixed_const(1), dfixed_const(1));
 	if (filter)
 		in.full -= dfixed_const(1);
-	else {
-		tmp.full = dfixed_const_half(0);
-		in.full -= dfixed_div(tmp, out);
-	}
+	else
+		in.full *= 2;
 
 	dda_inc = dfixed_div(in, out);
+
+	if (!filter)
+		dda_inc /= 2;
 
 	dda_inc = min_t(u32, dda_inc, dfixed_const(max));
 
