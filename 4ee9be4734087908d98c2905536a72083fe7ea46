@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAADH//4Dc\u003d",
+        "filename": "arch/arm/kernel/head-common.S",
+        "patchSetId": 1
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1000039
+      },
+      "writtenOn": "2011-06-03T22:51:12Z",
+      "side": 1,
+      "message": "OF_DT_HEADER is already defined in include/linux/of_fdt.h\n\nthe little endian represenation could be derived from it using ntohl() or something like that.",
+      "revId": "4ee9be4734087908d98c2905536a72083fe7ea46",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
