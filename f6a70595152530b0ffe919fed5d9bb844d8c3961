@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAADH//4Bo\u003d",
+        "filename": "arch/powerpc/platforms/52xx/mpc52xx_common.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1000039
+      },
+      "writtenOn": "2011-06-03T23:13:58Z",
+      "side": 1,
+      "message": "this line should not have been changed",
+      "revId": "f6a70595152530b0ffe919fed5d9bb844d8c3961",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAADH//4Bk\u003d",
+        "filename": "arch/powerpc/platforms/52xx/mpc52xx_common.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1000039
+      },
+      "writtenOn": "2011-06-03T23:13:58Z",
+      "side": 1,
+      "message": "This line should not have changed either.",
+      "revId": "f6a70595152530b0ffe919fed5d9bb844d8c3961",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
