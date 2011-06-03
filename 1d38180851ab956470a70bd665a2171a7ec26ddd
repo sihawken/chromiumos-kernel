@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAADH//4Ck\u003d",
+        "filename": "arch/arm/include/asm/setup.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 225,
+      "author": {
+        "id": 1000039
+      },
+      "writtenOn": "2011-06-03T23:04:52Z",
+      "side": 1,
+      "message": "Just curious, why not to use early_printk() name and extern from include/linux/printk.h ?",
+      "revId": "1d38180851ab956470a70bd665a2171a7ec26ddd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
