@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAADH//3/Y\u003d",
+        "filename": "arch/arm/boot/dts/tegra-harmony.dts",
+        "patchSetId": 1
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1000039
+      },
+      "writtenOn": "2011-06-04T00:39:27Z",
+      "side": 1,
+      "message": "should be filled by u-boot, this way this field can be abstracted into a higher level device tree template.",
+      "revId": "3b5c0431900d7d2f9b2ac4e56af818169979a775",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAADH//3/U\u003d",
+        "filename": "arch/arm/boot/dts/tegra-harmony.dts",
+        "patchSetId": 1
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1000039
+      },
+      "writtenOn": "2011-06-04T00:39:27Z",
+      "side": 1,
+      "message": "how do we match gpio numbers with functions?\n\nThese fields also could be coming from u-boot.",
+      "revId": "3b5c0431900d7d2f9b2ac4e56af818169979a775",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAADH//3/E\u003d",
+        "filename": "arch/arm/mach-tegra/Kconfig",
+        "patchSetId": 1
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1000039
+      },
+      "writtenOn": "2011-06-04T00:39:27Z",
+      "side": 1,
+      "message": "Just out of curiosity - why a separate flag is needed for TEGRA_DT, isn\u0027t there a system wide option for this?",
+      "revId": "3b5c0431900d7d2f9b2ac4e56af818169979a775",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
