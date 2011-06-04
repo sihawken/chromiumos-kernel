@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "AAAADH//39w\u003d",
+        "filename": "arch/arm/boot/dts/tegra-harmony.dts",
+        "patchSetId": 1
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2011-06-04T00:52:53Z",
+      "side": 1,
+      "message": "Yeah, agreed. That will require u-boot changes that need to be coordinated though -- until then this will mean serial still works. :)",
+      "parentUuid": "AAAADH//3/Y\u003d",
+      "revId": "3b5c0431900d7d2f9b2ac4e56af818169979a775",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAADH//3/U\u003d",
         "filename": "arch/arm/boot/dts/tegra-harmony.dts",
         "patchSetId": 1
@@ -36,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "AAAADH//39s\u003d",
+        "filename": "arch/arm/boot/dts/tegra-harmony.dts",
+        "patchSetId": 1
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2011-06-04T00:52:53Z",
+      "side": 1,
+      "message": "Not from u-boot -- it\u0027s part of hardware definition and not a runtime thing, i.e. it comes from schematics.\n\nThe gpio bindings are somewhat in flight right now, but there\u0027s a table with translations in the kernel (arch/arm/mach-tegra/gpio-names.h) that can be used to look up from name to the flat gpio numbering scheme.",
+      "parentUuid": "AAAADH//3/U\u003d",
+      "revId": "3b5c0431900d7d2f9b2ac4e56af818169979a775",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAADH//3/E\u003d",
         "filename": "arch/arm/mach-tegra/Kconfig",
         "patchSetId": 1
@@ -47,6 +83,24 @@
       "writtenOn": "2011-06-04T00:39:27Z",
       "side": 1,
       "message": "Just out of curiosity - why a separate flag is needed for TEGRA_DT, isn\u0027t there a system wide option for this?",
+      "revId": "3b5c0431900d7d2f9b2ac4e56af818169979a775",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAADH//39k\u003d",
+        "filename": "arch/arm/mach-tegra/Kconfig",
+        "patchSetId": 1
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2011-06-04T00:52:53Z",
+      "side": 1,
+      "message": "This is actually for a \"board port\" that probes 100% with device-tree instead of using just the passed in model to do traditional platform_device hardware configuration. We\u0027re not using it yet though, but it\u0027s the model we\u0027re going to move over to over time.",
+      "parentUuid": "AAAADH//3/E\u003d",
       "revId": "3b5c0431900d7d2f9b2ac4e56af818169979a775",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
