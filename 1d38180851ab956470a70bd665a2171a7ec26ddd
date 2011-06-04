@@ -16,6 +16,24 @@
       "revId": "1d38180851ab956470a70bd665a2171a7ec26ddd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAADH//3+I\u003d",
+        "filename": "arch/arm/include/asm/setup.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 225,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2011-06-04T00:46:42Z",
+      "side": 1,
+      "message": "It\u0027s too early to get that on the console, this is done before platform is probed. This is more or less a wrapper around printascii() for debug_ll.",
+      "parentUuid": "AAAADH//4Ck\u003d",
+      "revId": "1d38180851ab956470a70bd665a2171a7ec26ddd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
