@@ -72,6 +72,24 @@
     },
     {
       "key": {
+        "uuid": "AAAADH//39E\u003d",
+        "filename": "arch/arm/boot/dts/tegra-harmony.dts",
+        "patchSetId": 1
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1000039
+      },
+      "writtenOn": "2011-06-04T00:55:57Z",
+      "side": 1,
+      "message": "I understand that this is hard wired. What I was trying to say is that this information is available to u-boot, so it should fill it up, this way the same kernel image and the same device tree could be used on multiple platforms, the hw properties are filled up in one place.",
+      "parentUuid": "AAAADH//39s\u003d",
+      "revId": "3b5c0431900d7d2f9b2ac4e56af818169979a775",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAADH//3/E\u003d",
         "filename": "arch/arm/mach-tegra/Kconfig",
         "patchSetId": 1
