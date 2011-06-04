@@ -16,6 +16,24 @@
       "revId": "4ee9be4734087908d98c2905536a72083fe7ea46",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAADH//3+k\u003d",
+        "filename": "arch/arm/kernel/head-common.S",
+        "patchSetId": 1
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2011-06-04T00:44:27Z",
+      "side": 1,
+      "message": "For assembly code executed very very early during boot? Not sure doing it at runtime is worth it here. Maybe some preprocessor magic to do the equivalent with a constant at compile time. This code has been merged upstream now so I guess it could be followed up with a patch to do that.",
+      "parentUuid": "AAAADH//4Dc\u003d",
+      "revId": "4ee9be4734087908d98c2905536a72083fe7ea46",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
