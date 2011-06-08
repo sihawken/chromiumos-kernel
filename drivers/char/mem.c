@@ -25,6 +25,7 @@
 #include <linux/backing-dev.h>
 #include <linux/bootmem.h>
 #include <linux/splice.h>
+#include <linux/file.h>
 #include <linux/pfn.h>
 
 #include <asm/uaccess.h>
@@ -680,6 +681,64 @@ static int mmap_zero(struct file *file, struct vm_area_struct *vma)
 	return 0;
 }
 
+#ifdef CONFIG_DEVREZERO
+struct rezero_state {
+	struct file *vm_file;
+	unsigned long vm_flags;
+	const struct vm_operations_struct *vm_ops;
+};
+
+static int mmap_rezero(struct file *file, struct vm_area_struct *vma)
+{
+	int ret = -ENOSYS;
+	struct rezero_state *state = file->private_data;
+#ifndef CONFIG_MMU
+	goto out;
+#endif
+	ret = 0;
+	if ((vma->vm_flags & VM_SHARED) == 0)
+		goto out;
+
+	if (!state) {
+		state = kzalloc(sizeof(struct rezero_state), GFP_KERNEL);
+		ret = -ENOMEM;
+		if (!state)
+			goto out;
+
+		ret = shmem_zero_setup(vma);
+		if (ret)
+			goto out;
+		vma->vm_flags |= VM_MAYEXEC;
+
+		get_file(vma->vm_file);  /* for the life of @state */
+		state->vm_file = vma->vm_file;
+		state->vm_ops = vma->vm_ops;
+		state->vm_flags = vma->vm_flags;
+		file->private_data = state;
+		goto out;
+	}
+	get_file(state->vm_file);  /* for the life of the mapping */
+	vma->vm_file = state->vm_file;
+	vma->vm_ops = state->vm_ops;
+	/* Enforce sharing of the original flags except permissions */
+	vma->vm_flags = (state->vm_flags & (~(VM_READ|VM_WRITE|VM_EXEC))) |
+			(vma->vm_flags & (VM_READ|VM_WRITE|VM_EXEC));
+out:
+	if (ret)
+		kfree(state);
+	return ret;
+}
+
+static int release_rezero(struct inode *inode, struct file *file)
+{
+	struct rezero_state *state = file->private_data;
+	if (state)
+		fput(state->vm_file);
+	kfree(state);
+	return 0;
+}
+#endif  /* CONFIG_DEVREZERO */
+
 static ssize_t write_full(struct file *file, const char __user *buf,
 			  size_t count, loff_t *ppos)
 {
@@ -785,6 +844,16 @@ static const struct file_operations zero_fops = {
 	.mmap		= mmap_zero,
 };
 
+#ifdef CONFIG_DEVREZERO
+static const struct file_operations rezero_fops = {
+	.llseek		= zero_lseek,
+	.read		= read_zero,
+	.write		= write_zero,
+	.mmap		= mmap_rezero,
+	.release	= release_rezero,
+};
+#endif
+
 /*
  * capabilities for /dev/zero
  * - permits private mappings, "copies" are taken of the source of zeros
@@ -856,6 +925,9 @@ static const struct memdev {
 	[11] = { "kmsg", 0, &kmsg_fops, NULL },
 #ifdef CONFIG_CRASH_DUMP
 	[12] = { "oldmem", 0, &oldmem_fops, NULL },
+#endif
+#ifdef CONFIG_DEVREZERO
+	[13] = { "rezero", 0, &rezero_fops, &zero_bdi },
 #endif
 };
 

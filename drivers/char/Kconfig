@@ -97,6 +97,17 @@ config DEVKMEM
 	  kind of kernel debugging operations.
 	  When in doubt, say "N".
 
+config DEVREZERO
+	bool "/dev/rezero virtual device support"
+	default y
+	help
+	  Say Y here if you want to support the /dev/rezero device. The
+	  /dev/rezero device provides a remappable, PROT_EXEC-able, virtual
+	  device.  This is usually only needed if there are no writable,
+	  executable mountpoints on disk and a userland application requires
+	  a remappable, executable in-memory file.
+	  When in doubt, say "N".
+
 config BFIN_JTAG_COMM
 	tristate "Blackfin JTAG Communication"
 	depends on BLACKFIN
