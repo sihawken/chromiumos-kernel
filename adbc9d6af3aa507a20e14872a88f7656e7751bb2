@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAADH//2TQ\u003d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2011-06-08T22:41:58Z",
+      "side": 1,
+      "message": "Please prefix by \"CHROMIUM: config: \u003c...\u003e\"",
+      "revId": "adbc9d6af3aa507a20e14872a88f7656e7751bb2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAADH//2TM\u003d",
+        "filename": "chromeos/config/armel/config.common.armel",
+        "patchSetId": 1
+      },
+      "lineNbr": 524,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2011-06-08T22:41:58Z",
+      "side": 1,
+      "message": "There\u0027s no reason to keep this local to ARM. Please enable everywhere.",
+      "revId": "adbc9d6af3aa507a20e14872a88f7656e7751bb2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
