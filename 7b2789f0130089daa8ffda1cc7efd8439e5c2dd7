@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAADH//2nE\u003d",
+        "filename": "drivers/net/usb/gobi/qcusbnet.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 531,
+      "author": {
+        "id": 1000020
+      },
+      "writtenOn": "2011-06-08T15:54:25Z",
+      "side": 1,
+      "message": "Is this every cleaned up?  You need to call destroy_workqueue",
+      "revId": "7b2789f0130089daa8ffda1cc7efd8439e5c2dd7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
