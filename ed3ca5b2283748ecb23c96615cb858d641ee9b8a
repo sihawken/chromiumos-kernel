@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "AAAADH//2tI\u003d",
+        "filename": "arch/arm/mach-tegra/board-seaboard-panel.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 230,
+      "author": {
+        "id": 1000398
+      },
+      "writtenOn": "2011-06-08T06:32:58Z",
+      "side": 1,
+      "message": "Yes, I would like to separate them to be independent.\nWe can easily to change these settings and it doesn\u0027t affect the other platforms.",
+      "parentUuid": "AAAADH//2t4\u003d",
+      "revId": "ed3ca5b2283748ecb23c96615cb858d641ee9b8a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAADH//2tw\u003d",
         "filename": "arch/arm/mach-tegra/board-seaboard-panel.c",
         "patchSetId": 1
