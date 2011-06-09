@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "AAAADH//2AQ\u003d",
+        "filename": "kernel/preserved.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 372,
+      "author": {
+        "id": 1000072
+      },
+      "writtenOn": "2011-06-09T03:46:30Z",
+      "side": 1,
+      "message": "I considered that. The problem is that flush_cache_range requires a vma. I don\u0027t think there is a vma for a kernel address. Doesn\u0027t show up in /proc/\u003cpid\u003e/maps, anyway.",
+      "parentUuid": "AAAADH//2IM\u003d",
+      "revId": "43decf25ce20d8b1c4001113e6d4ad4f1af09801",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAADH//2IQ\u003d",
         "filename": "kernel/preserved.c",
         "patchSetId": 2
@@ -30,6 +48,24 @@
       "writtenOn": "2011-06-09T01:37:50Z",
       "side": 1,
       "message": "Is this flush not done in machine_emergency_restart? I think it is on ARM",
+      "revId": "43decf25ce20d8b1c4001113e6d4ad4f1af09801",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAADH//2AI\u003d",
+        "filename": "kernel/preserved.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 389,
+      "author": {
+        "id": 1000072
+      },
+      "writtenOn": "2011-06-09T03:46:30Z",
+      "side": 1,
+      "message": "There is but I wanted to the code to work on all platforms including ARM. I also don\u0027t want to rely on the current arch/arm implementation of machine_emergency_restart() lest it change in the future.",
+      "parentUuid": "AAAADH//2IQ\u003d",
       "revId": "43decf25ce20d8b1c4001113e6d4ad4f1af09801",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
