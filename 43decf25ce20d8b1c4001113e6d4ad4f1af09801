@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAADH//2IM\u003d",
+        "filename": "kernel/preserved.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 372,
+      "author": {
+        "id": 1000294
+      },
+      "writtenOn": "2011-06-09T01:37:50Z",
+      "side": 1,
+      "message": "You could use flush_cache_range() here perhaps",
+      "revId": "43decf25ce20d8b1c4001113e6d4ad4f1af09801",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAADH//2IQ\u003d",
+        "filename": "kernel/preserved.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 389,
+      "author": {
+        "id": 1000294
+      },
+      "writtenOn": "2011-06-09T01:37:50Z",
+      "side": 1,
+      "message": "Is this flush not done in machine_emergency_restart? I think it is on ARM",
+      "revId": "43decf25ce20d8b1c4001113e6d4ad4f1af09801",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
