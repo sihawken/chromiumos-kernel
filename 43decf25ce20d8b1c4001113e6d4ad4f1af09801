@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "AAAADH//1/c\u003d",
+        "filename": "kernel/preserved.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 372,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2011-06-09T03:55:26Z",
+      "side": 1,
+      "message": "Should the memory just be marked uncached from the get-go? It will make accessing it a bit slower but it\u0027s not a performance critical path.",
+      "parentUuid": "AAAADH//2AQ\u003d",
+      "revId": "43decf25ce20d8b1c4001113e6d4ad4f1af09801",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAADH//2IQ\u003d",
         "filename": "kernel/preserved.c",
         "patchSetId": 2
@@ -66,6 +84,24 @@
       "side": 1,
       "message": "There is but I wanted to the code to work on all platforms including ARM. I also don\u0027t want to rely on the current arch/arm implementation of machine_emergency_restart() lest it change in the future.",
       "parentUuid": "AAAADH//2IQ\u003d",
+      "revId": "43decf25ce20d8b1c4001113e6d4ad4f1af09801",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAADH//1/g\u003d",
+        "filename": "kernel/preserved.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 389,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2011-06-09T03:55:26Z",
+      "side": 1,
+      "message": "Agreed, I actually prefer for it to be here instead of modifying core ARM code (i.e. that can be removed at a later time since this is now done here).",
+      "parentUuid": "AAAADH//2AI\u003d",
       "revId": "43decf25ce20d8b1c4001113e6d4ad4f1af09801",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
