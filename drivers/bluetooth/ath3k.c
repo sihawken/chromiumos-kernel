@@ -52,12 +52,12 @@ MODULE_DEVICE_TABLE(usb, ath3k_table);
 #define USB_REQ_DFU_DNLOAD	1
 #define BULK_SIZE		4096
 
-static int ath3k_load_firmware(struct usb_device *udev,
-				const struct firmware *firmware)
+static void ath3k_load_firmware(const struct firmware *firmware, void *context)
 {
 	u8 *send_buf;
 	int err, pipe, len, size, sent = 0;
 	int count = firmware->size;
+	struct usb_device *udev = context;
 
 	BT_DBG("udev %p", udev);
 
@@ -66,7 +66,13 @@ static int ath3k_load_firmware(struct usb_device *udev,
 	send_buf = kmalloc(BULK_SIZE, GFP_ATOMIC);
 	if (!send_buf) {
 		BT_ERR("Can't allocate memory chunk for firmware");
-		return -ENOMEM;
+		release_firmware(firmware);
+		return;
+	}
+
+	if (!firmware) {
+		BT_ERR("No firmware image");
+		goto error;
 	}
 
 	memcpy(send_buf, firmware->data, 20);
@@ -98,18 +104,14 @@ static int ath3k_load_firmware(struct usb_device *udev,
 		count -= size;
 	}
 
-	kfree(send_buf);
-	return 0;
-
 error:
 	kfree(send_buf);
-	return err;
+	release_firmware(firmware);
 }
 
 static int ath3k_probe(struct usb_interface *intf,
 			const struct usb_device_id *id)
 {
-	const struct firmware *firmware;
 	struct usb_device *udev = interface_to_usbdev(intf);
 
 	BT_DBG("intf %p id %p", intf, id);
@@ -117,15 +119,10 @@ static int ath3k_probe(struct usb_interface *intf,
 	if (intf->cur_altsetting->desc.bInterfaceNumber != 0)
 		return -ENODEV;
 
-	if (request_firmware(&firmware, "ath3k-1.fw", &udev->dev) < 0) {
+	if (request_firmware_nowait(THIS_MODULE, 1, "ath3k-1.fw", &udev->dev,
+				GFP_KERNEL, udev, ath3k_load_firmware) < 0) {
 		return -EIO;
 	}
-
-	if (ath3k_load_firmware(udev, firmware)) {
-		release_firmware(firmware);
-		return -EIO;
-	}
-	release_firmware(firmware);
 
 	return 0;
 }
