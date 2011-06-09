@@ -109,6 +109,42 @@
     },
     {
       "key": {
+        "uuid": "AAAADH//1gw\u003d",
+        "filename": "kernel/preserved.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 372,
+      "author": {
+        "id": 1000294
+      },
+      "writtenOn": "2011-06-09T22:15:57Z",
+      "side": 1,
+      "message": "Not that I know of, but you could add one using the device tree if you like.",
+      "parentUuid": "AAAADH//1ng\u003d",
+      "revId": "43decf25ce20d8b1c4001113e6d4ad4f1af09801",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAADH//1gs\u003d",
+        "filename": "kernel/preserved.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 372,
+      "author": {
+        "id": 1000294
+      },
+      "writtenOn": "2011-06-09T22:15:57Z",
+      "side": 1,
+      "message": "OK fine - I\u0027m pretty sure you can call flush_cache_range with this address on ARM...",
+      "parentUuid": "AAAADH//1nY\u003d",
+      "revId": "43decf25ce20d8b1c4001113e6d4ad4f1af09801",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAADH//2IQ\u003d",
         "filename": "kernel/preserved.c",
         "patchSetId": 2
@@ -192,6 +228,24 @@
       "side": 1,
       "message": "Do you see any problems/bugs that could be caused by a cache flush here or are you just worried about the redundancy of an extra cache flush?\n\nMy objective here is to use as little platform-specific code here to make preserved RAM work correctly on all (ARM, MIPS, PowerPC, etc) architectures.\n\nLong term, I\u0027d like to move to a completely upstream solution for preserving crashes (move features we like in PRESERVED into RAM_OOPS). I hope to have this work (me or intern project) started very soon.",
       "parentUuid": "AAAADH//1/M\u003d",
+      "revId": "43decf25ce20d8b1c4001113e6d4ad4f1af09801",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAADH//1gk\u003d",
+        "filename": "kernel/preserved.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 389,
+      "author": {
+        "id": 1000294
+      },
+      "writtenOn": "2011-06-09T22:15:57Z",
+      "side": 1,
+      "message": "machine_emergency_restart is a good place for the cache flush in the sense that it is already machine-specific.\n\nBut yes it\u0027s fine to take this approach. LGTM",
+      "parentUuid": "AAAADH//1nM\u003d",
       "revId": "43decf25ce20d8b1c4001113e6d4ad4f1af09801",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
