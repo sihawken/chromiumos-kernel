@@ -73,6 +73,42 @@
     },
     {
       "key": {
+        "uuid": "AAAADH//1ng\u003d",
+        "filename": "kernel/preserved.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 372,
+      "author": {
+        "id": 1000072
+      },
+      "writtenOn": "2011-06-09T20:06:03Z",
+      "side": 1,
+      "message": "Is there a platform-independent kernel API for marking memory un-cacheable ?",
+      "parentUuid": "AAAADH//1/c\u003d",
+      "revId": "43decf25ce20d8b1c4001113e6d4ad4f1af09801",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAADH//1nY\u003d",
+        "filename": "kernel/preserved.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 372,
+      "author": {
+        "id": 1000072
+      },
+      "writtenOn": "2011-06-09T20:06:03Z",
+      "side": 1,
+      "message": "VMA \u003d virtual memory area\n\npreserved is a kernel virtual address in the kernel part of the address space. There is no vma for the kernel part of the address space.\n\nI double-checked just to be sure.\n\nTest:\n\n        vma \u003d find_vma_intersection(current-\u003emm,\n                                    (unsigned long)preserved,\n                                    (unsigned long)preserved + 1);\n\n        printk(\"Mandeep: vma is %p\\n\", vma);\n\nOutput:\n\n[  228.823307] Mandeep: vma is   (null)\n\nI could hack and create a fake vma (or add a new API) but is it OK to handle moving to a range_flush in a later patch?",
+      "parentUuid": "AAAADH//1/U\u003d",
+      "revId": "43decf25ce20d8b1c4001113e6d4ad4f1af09801",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAADH//2IQ\u003d",
         "filename": "kernel/preserved.c",
         "patchSetId": 2
@@ -138,6 +174,24 @@
       "side": 1,
       "message": "I wonder whether it is \u0027correct\u0027 behavior to flush the cache before a restart. Olof didn\u0027t this change in 2.6.38?",
       "parentUuid": "AAAADH//1/g\u003d",
+      "revId": "43decf25ce20d8b1c4001113e6d4ad4f1af09801",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAADH//1nM\u003d",
+        "filename": "kernel/preserved.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 389,
+      "author": {
+        "id": 1000072
+      },
+      "writtenOn": "2011-06-09T20:06:03Z",
+      "side": 1,
+      "message": "Do you see any problems/bugs that could be caused by a cache flush here or are you just worried about the redundancy of an extra cache flush?\n\nMy objective here is to use as little platform-specific code here to make preserved RAM work correctly on all (ARM, MIPS, PowerPC, etc) architectures.\n\nLong term, I\u0027d like to move to a completely upstream solution for preserving crashes (move features we like in PRESERVED into RAM_OOPS). I hope to have this work (me or intern project) started very soon.",
+      "parentUuid": "AAAADH//1/M\u003d",
       "revId": "43decf25ce20d8b1c4001113e6d4ad4f1af09801",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
