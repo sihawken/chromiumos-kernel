@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAADH//1qU\u003d",
+        "filename": "arch/arm/mach-tegra/board-harmony-power.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2011-06-09T18:52:35Z",
+      "side": 1,
+      "message": "OK, I guess this is fine.\r\n* This matches seaboard, which has had more testing, so this presumably works OK.\r\n* The TPS6586x driver in this branch appears to only support NORMAL and FAST modes for the SMs, so this matches that better.\r\n* The TPS6586x driver in this branch appears not to support setting modes for the LDOs/DVMs, so this value is ignored and the change is a no-op.\r\n* I think the original NORMAL|STANDBY was picked up from the old 2.6.36 branches, and the TPS6586x driver there doesn\u0027t appear to support different modes at all on anything, so the value was just ignored.",
+      "revId": "45272a0efa82ccb9c2393fd38653efb8f5e0dc89",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
