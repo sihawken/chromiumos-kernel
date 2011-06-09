@@ -417,6 +417,24 @@ int __init seaboard_panel_init(void)
 	return seaboard_panel_register_devices();
 }
 
+#ifdef CONFIG_MACH_KAEN
+int __init kaen_panel_init(void)
+{
+	seaboard_panel_gpio_init();
+	seaboard_panel_modes[0].pclk = 70600000;
+	return seaboard_panel_register_devices();
+}
+#endif
+
+#ifdef CONFIG_MACH_AEBL
+int __init aebl_panel_init(void)
+{
+	seaboard_panel_gpio_init();
+	seaboard_panel_modes[0].pclk = 70600000;
+	return seaboard_panel_register_devices();
+}
+#endif
+
 #ifdef CONFIG_MACH_WARIO
 int __init wario_panel_init(void)
 {
