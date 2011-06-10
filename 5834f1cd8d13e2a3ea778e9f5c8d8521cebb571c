@@ -50,6 +50,24 @@
       "revId": "5834f1cd8d13e2a3ea778e9f5c8d8521cebb571c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAADH//1MU\u003d",
+        "filename": "drivers/input/mouse/cypress_i2c.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1115,
+      "author": {
+        "id": 1000425
+      },
+      "writtenOn": "2011-06-10T08:54:05Z",
+      "side": 1,
+      "message": "No, this function will be supported later.",
+      "parentUuid": "AAAADH//1Mg\u003d",
+      "revId": "5834f1cd8d13e2a3ea778e9f5c8d8521cebb571c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
