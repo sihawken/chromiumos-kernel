@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAADH//1Hk\u003d",
+        "filename": "drivers/input/mouse/cypress_i2c.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1123,
+      "author": {
+        "id": 1000489
+      },
+      "writtenOn": "2011-06-10T15:53:24Z",
+      "side": 1,
+      "message": "i think these parens are now just filler, so should be removed",
+      "revId": "50dc172702c5ed4421e8ea6db93137c0dec50597",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
