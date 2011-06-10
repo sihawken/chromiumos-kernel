@@ -587,6 +587,7 @@ static int write_sync(struct qcusbnet *dev, struct buffer *buf, u16 cid)
 		if (result == -EPERM) {
 			qc_suspend(dev->iface, PMSG_SUSPEND);
 		}
+		usb_free_urb(urb);
 		buffer_put(buf);
 		return result;
 	}
