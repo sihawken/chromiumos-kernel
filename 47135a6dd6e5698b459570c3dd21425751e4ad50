@@ -16,6 +16,24 @@
       "revId": "47135a6dd6e5698b459570c3dd21425751e4ad50",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAADH//0og\u003d",
+        "filename": "arch/x86/mm/init_32.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 773,
+      "author": {
+        "id": 1000153
+      },
+      "writtenOn": "2011-06-11T01:24:19Z",
+      "side": 1,
+      "message": "Yeah, I was debating taking it out... there\u0027s the off chance someone might be parsing that line and expecting that field to be there so I left it in for that reason.",
+      "parentUuid": "AAAADH//0pM\u003d",
+      "revId": "47135a6dd6e5698b459570c3dd21425751e4ad50",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
