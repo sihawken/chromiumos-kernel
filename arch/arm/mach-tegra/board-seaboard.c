@@ -929,6 +929,11 @@ static void __init tegra_kaen_init(void)
 
 	__init_debug_uart_B();
 
+	/* Power up WWAN */
+	tegra_gpio_enable(TEGRA_GPIO_PU4);
+	gpio_request(TEGRA_GPIO_PU4, "wwan_pwr_en");
+	gpio_direction_output(TEGRA_GPIO_PU4, 1);
+
 	audio_pdata.gpio_hp_mute = TEGRA_GPIO_KAEN_HP_MUTE;
 	tegra_gpio_enable(TEGRA_GPIO_KAEN_HP_MUTE);
 
