@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAADX//+bc\u003d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2011-06-16T10:34:47Z",
+      "side": 1,
+      "message": "This test will still fail.  The firmware still does not support non-conductive clicks.\n\nI think you mean:\nVerify button click events are generated when clicking the physical button with a finger.",
+      "revId": "b0b1e463c16efe2ec9373055bbd4c9d979d50ff3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
