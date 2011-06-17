@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAADX//92g\u003d",
+        "filename": "drivers/input/mouse/cypress_i2c.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 1968,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2011-06-17T09:46:02Z",
+      "side": 1,
+      "message": "ret is unitialized for gen \u003e\u003d CYAPA_GEN2 \n\nCheck ret inside the if () { }",
+      "revId": "f1c47dff3366acd808299ad3bce24f8d9faac1e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAADX//92c\u003d",
+        "filename": "drivers/input/mouse/cypress_i2c.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 2152,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2011-06-17T09:46:02Z",
+      "side": 1,
+      "message": "return 0 even if create_group fails?",
+      "revId": "f1c47dff3366acd808299ad3bce24f8d9faac1e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
