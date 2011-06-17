@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAADX//97c\u003d",
+        "filename": "drivers/input/mouse/cypress_i2c.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 598,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2011-06-17T05:48:12Z",
+      "side": 1,
+      "message": "Please move to its own patch",
+      "revId": "81796503ad3745eab785ac2e53ab4d977448c1ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAADX//97g\u003d",
+        "filename": "drivers/input/mouse/cypress_i2c.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 1009,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2011-06-17T05:48:12Z",
+      "side": 1,
+      "message": "Please move to its own ioctl patch",
+      "revId": "81796503ad3745eab785ac2e53ab4d977448c1ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAADX//97k\u003d",
+        "filename": "drivers/input/mouse/cypress_i2c.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 1835,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2011-06-17T05:48:12Z",
+      "side": 1,
+      "message": "Please move to the bootloader patch",
+      "revId": "81796503ad3745eab785ac2e53ab4d977448c1ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAADX//97Y\u003d",
+        "filename": "drivers/input/mouse/cypress_i2c.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 2175,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2011-06-17T05:48:12Z",
+      "side": 1,
+      "message": "Please move to its own patch...\n\nOr, add to a related dwork patch?",
+      "revId": "81796503ad3745eab785ac2e53ab4d977448c1ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
