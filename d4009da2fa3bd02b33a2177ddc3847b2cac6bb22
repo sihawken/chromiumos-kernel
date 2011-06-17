@@ -1,0 +1,123 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAADX//924\u003d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 9
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2011-06-17T09:20:45Z",
+      "side": 1,
+      "message": "input: cyapa: cleanup variable initialization\n\nDon\u0027t initialize return value unnecessarily.",
+      "revId": "d4009da2fa3bd02b33a2177ddc3847b2cac6bb22",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAADX//920\u003d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 9
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2011-06-17T09:20:45Z",
+      "side": 1,
+      "message": "replace with above.",
+      "revId": "d4009da2fa3bd02b33a2177ddc3847b2cac6bb22",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAADX//93Q\u003d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 9
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2011-06-17T09:20:45Z",
+      "side": 1,
+      "message": "./scripts/   ...    multitouch",
+      "revId": "d4009da2fa3bd02b33a2177ddc3847b2cac6bb22",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAADX//93I\u003d",
+        "filename": "drivers/input/mouse/cypress_i2c.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 540,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2011-06-17T09:20:45Z",
+      "side": 1,
+      "message": "ret",
+      "revId": "d4009da2fa3bd02b33a2177ddc3847b2cac6bb22",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAADX//93E\u003d",
+        "filename": "drivers/input/mouse/cypress_i2c.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 595,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2011-06-17T09:20:45Z",
+      "side": 1,
+      "message": "ret",
+      "revId": "d4009da2fa3bd02b33a2177ddc3847b2cac6bb22",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAADX//93A\u003d",
+        "filename": "drivers/input/mouse/cypress_i2c.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 1928,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2011-06-17T09:20:45Z",
+      "side": 1,
+      "message": "int ret; \nno init?",
+      "revId": "d4009da2fa3bd02b33a2177ddc3847b2cac6bb22",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAADX//928\u003d",
+        "filename": "drivers/input/mouse/cypress_i2c.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 2051,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2011-06-17T09:20:45Z",
+      "side": 1,
+      "message": "ret",
+      "revId": "d4009da2fa3bd02b33a2177ddc3847b2cac6bb22",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
