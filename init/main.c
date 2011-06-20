@@ -75,6 +75,8 @@
 #include <asm/sections.h>
 #include <asm/cacheflush.h>
 
+#include <linux/bootstage.h>
+
 #ifdef CONFIG_X86_LOCAL_APIC
 #include <asm/smp.h>
 #endif
@@ -458,6 +460,7 @@ static noinline void __init_refok rest_init(void)
 	preempt_enable_no_resched();
 	schedule();
 	preempt_disable();
+	bootstage_mark(THREAD1_DONE, "thread 1 become idle");
 
 	/* Call into cpu_idle with preempt disabled */
 	cpu_idle();
@@ -574,6 +577,7 @@ asmlinkage void __init start_kernel(void)
 	page_address_init();
 	printk(KERN_NOTICE "%s", linux_banner);
 	setup_arch(&command_line);
+	bootstage_mark(POST_SETUP_ARCH, "setup arch");
 	mm_init_owner(&init_mm, &init_task);
 	setup_command_line(command_line);
 	setup_nr_cpu_ids();
@@ -708,6 +712,7 @@ asmlinkage void __init start_kernel(void)
 	sfi_init_late();
 
 	ftrace_init();
+	bootstage_mark(PRE_REST_INIT, "before rest_init");
 
 	/* Do the rest non-__init'ed, we're now alive */
 	rest_init();
@@ -800,9 +805,11 @@ static void __init do_basic_setup(void)
 	cpuset_init_smp();
 	usermodehelper_init();
 	init_tmpfs();
+	bootstage_mark(POST_INIT_TMPFS, "after init_tmpfs");
 	driver_init();
 	init_irq_proc();
 	do_ctors();
+	bootstage_mark(PRE_INITCALLS, "before initcalls");
 	do_initcalls();
 }
 
@@ -867,6 +874,7 @@ static int __init kernel_init(void * unused)
 	 * Wait until kthreadd is all set-up.
 	 */
 	wait_for_completion(&kthreadd_done);
+	bootstage_mark(KTHREADD_INIT, "kthreadd started");
 	/*
 	 * init can allocate pages on any node
 	 */
@@ -894,8 +902,10 @@ static int __init kernel_init(void * unused)
 
 	smp_init();
 	sched_init_smp();
+	bootstage_mark(INIT_SMP, "after initialize SMP");
 
 	do_basic_setup();
+	bootstage_mark(POST_BASIC_SETUP, "after basic setup");
 
 	/* Open the /dev/console on the rootfs, this should never fail */
 	if (sys_open((const char __user *) "/dev/console", O_RDWR, 0) < 0)
@@ -922,6 +932,7 @@ static int __init kernel_init(void * unused)
 	 * initmem segments and start the user-mode stuff..
 	 */
 
+	bootstage_mark(PRE_INIT_POST, "before init_post");
 	init_post();
 	return 0;
 }
