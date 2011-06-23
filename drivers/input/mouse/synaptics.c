@@ -641,11 +641,19 @@ static void synaptics_report_mt_data(struct input_dev *dev,
 		num_fingers = 1;
 	else if (sgm->w == 0)
 		num_fingers = 2;
-	else if (sgm->w == 1)
-		num_fingers = 3;
+	else if (sgm->w == 1) {
+		if (agm->finger_count > 3)
+			num_fingers = agm->finger_count;
+		else
+			num_fingers = 3;
+	}
 
 	if (num_fingers == 0) {
 		synaptics_update_slots(priv, 0, 0, 0);
+		/* Reset AGM-CONTACT finger state */
+		agm->finger_count = 0;
+		agm->finger_sgm = 0;
+		agm->finger_agm = 0;
 		goto report_mt_data_done;
 	}
 
@@ -655,6 +663,10 @@ static void synaptics_report_mt_data(struct input_dev *dev,
 	 */
 	if ((priv->agm_pending) && (agm->z == 0)) {
 		synaptics_update_slots(priv, 1, 0, 0);
+		/* Reset AGM-CONTACT finger state */
+		agm->finger_count = 0;
+		agm->finger_sgm = 0;
+		agm->finger_agm = 0;
 		goto report_mt_data_done;
 	}
 
@@ -710,6 +722,11 @@ static void synaptics_report_mt_data(struct input_dev *dev,
 			 */
 			synaptics_update_slots(priv, 0, 0, 0);
 			break;
+
+		case 4:
+		case 5:
+			synaptics_update_slots(priv, 1, agm->finger_sgm, 0);
+			break;
 		}
 		break;
 
@@ -751,6 +768,12 @@ static void synaptics_report_mt_data(struct input_dev *dev,
 			 */
 			synaptics_update_slots(priv, 0, 0, 0);
 			break;
+
+		case 4:
+		case 5:
+			synaptics_update_slots(priv, 2, agm->finger_sgm,
+					       agm->finger_agm);
+			break;
 		}
 		break;
 
@@ -790,7 +813,19 @@ static void synaptics_report_mt_data(struct input_dev *dev,
 				slot_agm = slot_sgm + 2;
 			synaptics_update_slots(priv, 3, slot_sgm, slot_agm);
 			break;
+
+		case 4:
+		case 5:
+			synaptics_update_slots(priv, 3, agm->finger_sgm,
+					       agm->finger_agm);
+			break;
 		}
+		break;
+
+	case 4:
+	case 5:
+		synaptics_update_slots(priv, agm->finger_count, agm->finger_sgm,
+				       agm->finger_agm);
 		break;
 	}
 
