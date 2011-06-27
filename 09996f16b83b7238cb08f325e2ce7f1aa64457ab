@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAADn//8gI\u003d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2011-06-27T17:55:24Z",
+      "side": 1,
+      "message": "bounding",
+      "revId": "09996f16b83b7238cb08f325e2ce7f1aa64457ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
