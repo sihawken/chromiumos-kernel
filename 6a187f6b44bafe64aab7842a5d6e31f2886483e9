@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAADn//8m8\u003d",
+        "filename": "arch/arm/mach-tegra/board-seaboard-pinmux.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 230,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2011-06-27T15:58:37Z",
+      "side": 1,
+      "message": "It\u0027s a little weird that you say it contains two pins but then list 3 things.  I had to read it twice to realize that PX3 was listed twice.\n\noptional: Might be worth it to just rename this pin AUDIO_CODEC_IRQ so that it can be the same?",
+      "revId": "6a187f6b44bafe64aab7842a5d6e31f2886483e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
