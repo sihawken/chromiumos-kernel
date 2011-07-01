@@ -434,6 +434,83 @@ static int upgrade_mode(struct dm_dev_internal *dd, fmode_t new_mode,
 	return 0;
 }
 
+static int isdevuuid(const char *str, u8 *uuid, int *offset)
+{
+	/* str: PARTUUID=<uuid>[/PARTNROFF=<int>] */
+	int i;
+	long lv;
+	int multiplier = 1;
+	if (strncmp(str, "PARTUUID=", 9))
+		return 0;
+	str += 9;	/* str: <uuid>[/PARTNROFF=<int>] */
+	for (i = 0; i < 36; i++) {
+		if (i == 8 || i == 13 || i == 18 || i == 23) {
+			if (str[i] != '-')
+				return 0;
+		} else if (!isxdigit(str[i])) {
+			return 0;
+		}
+	}
+	part_pack_uuid(str, uuid);
+	str += 36;	/* str: [/PARTNROFF=<int>] */
+	if (!*str)
+		return 1;
+	if (strncmp(str, "/PARTNROFF=", 11))
+		return 0;
+	str += 11;	/* str: <int> */
+	if (strict_strtol(str, 10, &lv))
+		return 0;
+	*offset = multiplier * lv;
+	return 1;
+}
+
+static int match_dev_by_uuid(struct device *dev, void *data)
+{
+	u8 *uuid = data;
+	struct hd_struct *part = dev_to_part(dev);
+
+	if (!part->info)
+		goto no_match;
+
+	if (memcmp(uuid, part->info->uuid, sizeof(part->info->uuid)))
+		goto no_match;
+
+	return 1;
+no_match:
+	return 0;
+}
+
+/* Duplicated from /init/do_mounts.c. */
+static dev_t devt_from_partuuid(u8 *uuid, int offset)
+{
+	dev_t res = 0;
+	struct device *dev = NULL;
+	struct gendisk *disk;
+	struct hd_struct *part;
+
+	dev = class_find_device(&block_class, NULL, uuid, &match_dev_by_uuid);
+	if (!dev)
+		goto done;
+
+	res = dev->devt;
+
+	if (!offset)
+		goto no_offset;
+
+	res = 0;
+	disk = part_to_disk(dev_to_part(dev));
+	part = disk_get_part(disk, dev_to_part(dev)->partno + offset);
+	if (part) {
+		res = part_devt(part);
+		put_device(part_to_dev(part));
+	}
+
+no_offset:
+	put_device(dev);
+done:
+	return res;
+}
+
 /*
  * Add a device to the list, or just increment the usage count if
  * it's already present.
@@ -445,6 +522,8 @@ static int __table_get_device(struct dm_table *t, struct dm_target *ti,
 	dev_t uninitialized_var(dev);
 	struct dm_dev_internal *dd;
 	unsigned int major, minor;
+	u8 uuid[16];
+	int offset;
 
 	BUG_ON(!t);
 
@@ -453,6 +532,11 @@ static int __table_get_device(struct dm_table *t, struct dm_target *ti,
 		dev = MKDEV(major, minor);
 		if (MAJOR(dev) != major || MINOR(dev) != minor)
 			return -EOVERFLOW;
+	} else if (isdevuuid(path, uuid, &offset)) {
+		printk(KERN_INFO "devuuid: '%s'", path);
+		dev = devt_from_partuuid(uuid, offset);
+		if (!dev)
+			DMWARN("get-device: bogus uuid '%s'", path);
 	} else {
 		/* convert the path to a device */
 		struct block_device *bdev = lookup_bdev(path);
