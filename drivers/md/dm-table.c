@@ -434,6 +434,97 @@ static int upgrade_mode(struct dm_dev_internal *dd, fmode_t new_mode,
 	return 0;
 }
 
+static int ishex(char c)
+{
+	return (c >= '0' && c <= '9') ||
+	       (c >= 'a' && c <= 'f') ||
+	       (c >= 'A' && c <= 'F');
+}
+
+static int isdevuuid(const char *str)
+{
+	/* xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx+y... */
+	int i;
+	unsigned long lv;
+	if (strlen(str) < 37)
+		return 0;
+	for (i = 0; i < 36; i++) {
+		if (i == 8 || i == 13 || i == 18 || i == 23) {
+			if (str[i] != '-')
+				return 0;
+		} else if (!ishex(str[i])) {
+			return 0;
+		}
+	}
+	if (str[36] != '+')
+		return 0;
+	if (strict_strtoul(str + 37, 10, &lv))
+		return 0;
+	return 1;
+}
+
+static int match_dev_by_uuid(struct device *dev, void *data)
+{
+	u8 *uuid = data;
+	struct hd_struct *part = dev_to_part(dev);
+
+	if (!part->info)
+		goto no_match;
+
+	if (memcmp(uuid, part->info->uuid, sizeof(part->info->uuid)))
+		goto no_match;
+
+	return 1;
+no_match:
+	return 0;
+}
+
+/* Duplicated from /init/do_mounts.c.
+ * TODO(wad,ellyjones): if this goes upstream, change to PARTUUID/PARTNROFF
+ */
+static dev_t devt_from_partuuid(const char *uuid_str)
+{
+	dev_t res = 0;
+	struct device *dev = NULL;
+	u8 uuid[16];
+	struct gendisk *disk;
+	struct hd_struct *part;
+	int offset = 0;
+
+	if (uuid_str[36]) {
+		if (sscanf(uuid_str + 37, "%d", &offset) != 1) {
+			printk(KERN_ERR "dm-table: expected integer offset");
+			goto done;
+		}
+	}
+
+	part_pack_uuid(uuid_str, uuid);
+
+	dev = class_find_device(&block_class, NULL, uuid, &match_dev_by_uuid);
+	if (!dev) {
+		printk(KERN_WARNING "from-partuuid: no device '%s'", uuid_str);
+		goto done;
+	}
+
+	res = dev->devt;
+
+	if (!offset)
+		goto no_offset;
+
+	res = 0;
+	disk = part_to_disk(dev_to_part(dev));
+	part = disk_get_part(disk, dev_to_part(dev)->partno + offset);
+	if (part) {
+		res = part_devt(part);
+		put_device(part_to_dev(part));
+	}
+
+no_offset:
+	put_device(dev);
+done:
+	return res;
+}
+
 /*
  * Add a device to the list, or just increment the usage count if
  * it's already present.
@@ -453,6 +544,8 @@ static int __table_get_device(struct dm_table *t, struct dm_target *ti,
 		dev = MKDEV(major, minor);
 		if (MAJOR(dev) != major || MINOR(dev) != minor)
 			return -EOVERFLOW;
+	} else if (isdevuuid(path)) {
+		dev = devt_from_partuuid(path);
 	} else {
 		/* convert the path to a device */
 		struct block_device *bdev = lookup_bdev(path);
