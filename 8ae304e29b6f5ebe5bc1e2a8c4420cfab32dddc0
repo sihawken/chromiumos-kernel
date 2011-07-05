@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAADn//4sM\u003d",
+        "filename": "drivers/input/mouse/cypress_i2c.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 2013,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2011-07-05T17:46:55Z",
+      "side": 1,
+      "message": "No need to do an \u0027else\u0027 here -- if you\u0027ve taken the path through the if body you have returned.",
+      "revId": "8ae304e29b6f5ebe5bc1e2a8c4420cfab32dddc0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAADn//4sI\u003d",
+        "filename": "drivers/input/mouse/cypress_i2c.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 2057,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2011-07-05T17:46:55Z",
+      "side": 1,
+      "message": "EINVAL for a timeout? Seems odd. Please pick something more logical to return here.",
+      "revId": "8ae304e29b6f5ebe5bc1e2a8c4420cfab32dddc0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
