@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "AAAADn//4uQ\u003d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1000425
+      },
+      "writtenOn": "2011-07-05T10:29:20Z",
+      "side": 1,
+      "message": "I test it by removing the trackpad device from Kaen board, left the I2C port on Kaen board not connected with I2C lines.",
+      "parentUuid": "AAAADn//4vI\u003d",
+      "revId": "2b160a11ed3070166dce728b6d3587a81607c280",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAADn//4vE\u003d",
         "filename": "drivers/input/mouse/cypress_i2c.c",
         "patchSetId": 1
@@ -30,6 +48,24 @@
       "writtenOn": "2011-07-05T09:17:39Z",
       "side": 1,
       "message": "Must you really attempt 5 times before determining that the reg_read_block() is failing?\n\nCould you do a smaller \"is i2c available and cyapa device present\" check first in a separate function that is called earlier during initialization, before cyapa_get_trackpad_run_mode()?",
+      "revId": "2b160a11ed3070166dce728b6d3587a81607c280",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAADn//4uI\u003d",
+        "filename": "drivers/input/mouse/cypress_i2c.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 858,
+      "author": {
+        "id": 1000425
+      },
+      "writtenOn": "2011-07-05T10:29:20Z",
+      "side": 1,
+      "message": "No.\nIndeed, We don\u0027t really know the trackpad is not connected, or I2C bus error or failures on Trackpad device firmware.\nWe just know, we can\u0027t communicate with Trackpad based on the errors.",
+      "parentUuid": "AAAADn//4vE\u003d",
       "revId": "2b160a11ed3070166dce728b6d3587a81607c280",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
