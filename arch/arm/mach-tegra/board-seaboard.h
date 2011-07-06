@@ -108,4 +108,32 @@ static inline void arthur_emc_init(void) { return; }
 static inline int arthur_panel_init(void) { return 0; }
 #endif
 
+#ifdef CONFIG_MACH_VENTANA
+/*
+ * GPIO differences between Ventana and Seaboard:
+ *
+ *			Ventana	Seaboard	Comment
+ * TS_RESET:		PQ7	PV7		not used
+ * DISABLE_CHARGER:	PR6	PX2		extra but no harm
+ * CAM_IO_INT:		PR7	PK5		not used
+ * WI_HOST_WAKE:	PS0	PW1		not used
+ * EN_MIC_EXT:		PX1	none		ext mic.
+ * HEAD_DET:		PW2	PX1		not used
+ */
+#define TEGRA_GPIO_VENTANA_TS_RST		TEGRA_GPIO_PQ7
+#define	TEGRA_GPIO_VENTANA_DISABLE_CHARGER	TEGRA_GPIO_PR6
+#define	TEGRA_GPIO_VENTANA_CAM_IO_INT		TEGRA_GPIO_PR7
+#define	TEGRA_GPIO_VENTANA_WI_HOST_WAKE		TEGRA_GPIO_PS0
+#define	TEGRA_GPIO_VENTANA_EN_MIC_EXT		TEGRA_GPIO_PX1
+#define	TEGRA_GPIO_VENTANA_HEAD_DET		TEGRA_GPIO_PW2
+
+void ventana_pinmux_amend(void);
+void ventana_emc_init(void);
+int ventana_charge_init(void);
+#else /* CONFIG_MACH_VENTANA */
+static inline void ventana_pinmux_amend(void) { return; }
+static inline void ventana_emc_init(void) { return; }
+static inline int ventana_charge_init(void) { return 0; }
+#endif /* CONFIG_MACH_VENTANA */
+
 #endif

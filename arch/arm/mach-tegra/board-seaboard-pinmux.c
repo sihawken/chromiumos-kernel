@@ -257,10 +257,9 @@ static void __init max98095_gpio_init(void)
 
 static void __init wm8903_gpio_init(void)
 {
-	BUG_ON(!machine_is_seaboard() &&
-	       !machine_is_kaen()     &&
-	       !machine_is_aebl());
-	sound_codec_gpio_init(TEGRA_GPIO_WM8903_IRQ, "wm8903");
+	if (machine_is_seaboard() || machine_is_kaen() ||
+	    machine_is_aebl() || machine_is_ventana())
+		sound_codec_gpio_init(TEGRA_GPIO_WM8903_IRQ, "wm8903");
 }
 
 static void __init seaboard_common_pinmux_init(void)
@@ -343,3 +342,43 @@ void __init arthur_pinmux_init(void)
 	max98095_gpio_init();
 	seaboard_common_pinmux_init();
 }
+
+#ifdef CONFIG_MACH_VENTANA
+static __initdata struct tegra_pingroup_config ventana_pinmux[] = {
+	{TEGRA_PINGROUP_DAP3, TEGRA_MUX_DAP3,     TEGRA_PUPD_NORMAL,	TEGRA_TRI_TRISTATE},
+	{TEGRA_PINGROUP_DDC,  TEGRA_MUX_RSVD2,    TEGRA_PUPD_NORMAL,	TEGRA_TRI_NORMAL},
+	{TEGRA_PINGROUP_DTA,  TEGRA_MUX_VI,       TEGRA_PUPD_PULL_DOWN, TEGRA_TRI_NORMAL},
+	{TEGRA_PINGROUP_DTB,  TEGRA_MUX_VI,       TEGRA_PUPD_PULL_DOWN, TEGRA_TRI_NORMAL},
+	{TEGRA_PINGROUP_DTC,  TEGRA_MUX_VI,       TEGRA_PUPD_PULL_DOWN, TEGRA_TRI_NORMAL},
+	{TEGRA_PINGROUP_DTD,  TEGRA_MUX_VI,       TEGRA_PUPD_PULL_DOWN, TEGRA_TRI_NORMAL},
+	{TEGRA_PINGROUP_GMD,  TEGRA_MUX_SFLASH,   TEGRA_PUPD_NORMAL,	TEGRA_TRI_TRISTATE},
+	{TEGRA_PINGROUP_LPW0, TEGRA_MUX_RSVD4,    TEGRA_PUPD_NORMAL,	TEGRA_TRI_NORMAL},
+	{TEGRA_PINGROUP_LPW2, TEGRA_MUX_RSVD4,    TEGRA_PUPD_NORMAL,	TEGRA_TRI_NORMAL},
+	{TEGRA_PINGROUP_LSC1, TEGRA_MUX_RSVD4,    TEGRA_PUPD_NORMAL,	TEGRA_TRI_NORMAL},
+	{TEGRA_PINGROUP_LSCK, TEGRA_MUX_RSVD4,    TEGRA_PUPD_NORMAL,	TEGRA_TRI_TRISTATE},
+	{TEGRA_PINGROUP_LSDA, TEGRA_MUX_RSVD4,    TEGRA_PUPD_NORMAL,	TEGRA_TRI_TRISTATE},
+	{TEGRA_PINGROUP_PTA,  TEGRA_MUX_RSVD2,    TEGRA_PUPD_NORMAL,	TEGRA_TRI_NORMAL},
+	{TEGRA_PINGROUP_SLXC, TEGRA_MUX_SDIO3,    TEGRA_PUPD_NORMAL,	TEGRA_TRI_NORMAL},
+	{TEGRA_PINGROUP_SLXK, TEGRA_MUX_SDIO3,    TEGRA_PUPD_NORMAL,	TEGRA_TRI_NORMAL},
+	{TEGRA_PINGROUP_SPIA, TEGRA_MUX_GMI,      TEGRA_PUPD_NORMAL,	TEGRA_TRI_TRISTATE},
+	{TEGRA_PINGROUP_SPIC, TEGRA_MUX_GMI,      TEGRA_PUPD_NORMAL,	TEGRA_TRI_TRISTATE},
+	{TEGRA_PINGROUP_SPIG, TEGRA_MUX_SPI2_ALT, TEGRA_PUPD_NORMAL,	TEGRA_TRI_TRISTATE},
+};
+
+void __init ventana_pinmux_amend(void)
+{
+	int ix, jx;
+	struct tegra_pingroup_config *vpgp, *spgp;
+
+	for (ix = 0; ix < ARRAY_SIZE(ventana_pinmux); ix++) {
+		vpgp = &ventana_pinmux[ix];
+		for (jx = 0; jx < ARRAY_SIZE(seaboard_pinmux); jx++) {
+			spgp = &seaboard_pinmux[jx];
+			if (vpgp->pingroup == spgp->pingroup) {
+				*spgp = *vpgp;
+				break;
+			}
+		}
+	}
+}
+#endif /* CONFIG_MACH_VENTANA */
