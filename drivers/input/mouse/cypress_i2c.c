@@ -855,6 +855,11 @@ int cyapa_get_trackpad_run_mode(struct cyapa_i2c *touch,
 		}
 	} while (tries-- > 0);
 
+	if (ret < 0) {
+		pr_err("cyapa I2C bus read/write operation failed.\n");
+		return -EIO;
+	}
+
 	if (tries < 0) {
 		/* firmware may be in an unknown state. */
 		pr_err("cyapa unknown trackpad firmware state.\n");
@@ -1996,8 +2001,17 @@ static int cyapa_check_exit_bootloader(struct cyapa_i2c *touch)
 	struct cyapa_trackpad_run_mode run_mode;
 
 	do {
-		if ((cyapa_get_trackpad_run_mode(touch, &run_mode) < 0) &&
-			(tries > 0)) {
+		ret = cyapa_get_trackpad_run_mode(touch, &run_mode);
+		if (ret == -EIO) {
+			/*
+			 * IO error caused by physical device or bus.
+			 * e.g.: no trackpad device connected,
+			 *       or I2C physical bus line was broken.
+			 */
+			return -EIO;
+		}
+
+		if ((ret < 0) && (tries > 0)) {
 			msleep(300);
 			continue;
 		}
@@ -2041,7 +2055,7 @@ static int cyapa_check_exit_bootloader(struct cyapa_i2c *touch)
 	} while (tries--);
 
 	if (tries < 0)
-		return -EIO;
+		return -EPERM;
 
 	return 0;
 }
