@@ -19,6 +19,9 @@
  *  Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA  02111-1307  USA
  */
 
+#define DEBUG
+#define pr_fmt(fmt) "chromeos_arm: " fmt
+
 #include <asm/io.h>
 #include <asm/setup.h>
 #include <linux/chromeos_platform.h>
@@ -26,6 +29,8 @@
 #include <linux/module.h>
 #include <linux/seq_file.h>
 #include <linux/ide.h>
+#include <linux/of.h>
+
 #include "../chromeos.h"
 
 /* TODO:
@@ -33,12 +38,14 @@
  * or structured ATAGS
  */
 
-#define FIRMWARE_SHARED_PHYSICAL_SIZE (1024 * 1024)
 #define BLKNV_MAJOR MMC_BLOCK_MAJOR
 #define BLKNV_MINOR 0
-#define MODULE_NAME "chromeos_arm"
-#define SHARED_MEM_VERSION 1
 
+#define CHROMEOS_LEGACY
+
+#ifdef CHROMEOS_LEGACY
+#define FIRMWARE_SHARED_PHYSICAL_SIZE (1024 * 1024)
+#define SHARED_MEM_VERSION 1
 /*
  * This structure must match the head of the structure in
  * u-boot-next:files/lib/chromeos/os_storage.c
@@ -55,23 +62,29 @@ struct shared_data {
 static struct dentry *debugfs_entry;
 static struct shared_data *firmware_shared_data;
 static u64 phys_window_base = 0x3ff00000;
+#endif /* CHROMEOS_LEGACY */
+
+static struct device_node *fw_dn;
 
 /* location where the nvram data blends into the sector on the MMC device */
 static u16 nv_offset, nv_size;
+u64 nv_lba;
+char *nvcontext_cache;
 
-static int verify_shared_memory(void)
+#ifdef CHROMEOS_LEGACY
+static int verify_legacy_shared_memory(void)
 {
 	const char signature[] = "CHROMEOS";
 
 	if (firmware_shared_data->version != SHARED_MEM_VERSION) {
-		pr_err(MODULE_NAME ": version mismatch: %d != %d\n",
+		pr_err("version mismatch: %d != %d\n",
 		       firmware_shared_data->version, SHARED_MEM_VERSION);
 		return -EINVAL;
 	}
 
 	if(memcmp(firmware_shared_data->signature, signature,
 		  sizeof(signature))) {
-		pr_err(MODULE_NAME ": signature mismatch\n");
+		pr_err("signature mismatch\n");
 		return -EINVAL;
 	}
 
@@ -80,7 +93,7 @@ static int verify_shared_memory(void)
 	    ((nv_offset + nv_size) > SECTOR_SIZE) ||
 	    (nv_size > MAX_NVRAM_BUFFER_SIZE)) {
 		/* nvram block won't fit into a sector */
-		pr_err(MODULE_NAME ": bad nvram location: %d:%d!\n",
+		pr_err("bad nvram location: %d:%d!\n",
 		       nv_offset, nv_size);
 		return -EINVAL;
 	}
@@ -97,6 +110,8 @@ static int debugfs_open(struct inode *inode, struct file *file)
 {
 	return single_open(file, chromeos_arm_show, inode->i_private);
 }
+
+#endif /* CHROMEOS_LEGACY */
 
 /*
  * Functions to support nvram on block device. The actual device used is minor
@@ -133,7 +148,7 @@ static int chromeos_access_nvram_block(struct page *page,
 	mdev = MKDEV(BLKNV_MAJOR, BLKNV_MINOR);
 	bdev = blkdev_get_by_dev(mdev, devmode, NULL);
 	if (IS_ERR(bdev)) {
-		pr_err(MODULE_NAME ": could not open dev=[%d:%d]\n",
+		pr_err("could not open dev=[%d:%d]\n",
 		       BLKNV_MAJOR, BLKNV_MINOR);
 		ret = -EFAULT;
 		goto out;
@@ -197,18 +212,18 @@ static int _chromeos_write(const u8 *data)
 
 	page = alloc_page(GFP_NOIO);
 	if (!page) {
-		pr_err(MODULE_NAME ": page allocation failed\n");
+		pr_err("page allocation failed\n");
 		return -ENOMEM;
 	}
 
 	virtual_addr = page_address(page);
 	if (!virtual_addr) {
-		pr_err(MODULE_NAME ": page not mapped!\n");
+		pr_err("page not mapped!\n");
 		__free_page(page);
 		return -EFAULT;
 	}
 
-	rv = chromeos_read_nvram_block(page, firmware_shared_data->nvcxt_lba);
+	rv = chromeos_read_nvram_block(page, nv_lba);
 	if (rv)
 		goto unwind;
 
@@ -216,9 +231,8 @@ static int _chromeos_write(const u8 *data)
 	 * sector containing the NVRAM. Note that on a running system the
 	 * NVRAM block will include its CRC.
 	 */
-	if (memcmp(virtual_addr + nv_offset,
-		   firmware_shared_data->nvcxt_cache, nv_size)) {
-		pr_err(MODULE_NAME ": cached contents mismatch!\n");
+	if (memcmp(virtual_addr + nv_offset, nvcontext_cache, nv_size)) {
+		pr_err("cached contents mismatch!\n");
 		rv = -EFAULT;
 		goto unwind;
 	}
@@ -230,12 +244,10 @@ static int _chromeos_write(const u8 *data)
 	 */
 	memcpy(virtual_addr + nv_offset, data, nv_size);
 
-	rv = chromeos_write_nvram_block(page, firmware_shared_data->nvcxt_lba);
+	rv = chromeos_write_nvram_block(page, nv_lba);
 	if (!rv) {
 		/* Write was successful, now update the local cache */
-		memcpy(firmware_shared_data->nvcxt_cache,
-		       virtual_addr + nv_offset,
-		       nv_size);
+		memcpy(nvcontext_cache, virtual_addr + nv_offset, nv_size);
 		rv = nv_size;
 	}
 
@@ -244,6 +256,45 @@ unwind:
 	return rv;
 }
 
+/*
+ * Read the nvram buffer contents into the user provided space.
+ *
+ * retrun number of bytes copied, or -1 on any error.
+ */
+int chromeos_platform_read_nvram(u8 *nvram_buffer, int buf_size)
+{
+	if (!nv_size) {
+		pr_err("%s nonvolatile context not configured!\n", __func__);
+		return -1;
+	}
+
+	if (buf_size < nv_size) {
+		pr_err("not enough room to read nvram (%d < %d)\n",
+		       buf_size, nv_size);
+		return -1;
+	}
+
+	memcpy(nvram_buffer, nvcontext_cache, nv_size);
+	return nv_size;
+}
+
+int chromeos_platform_write_nvram(u8 *nvram_buffer, int buf_size)
+{
+	if (!nv_size) {
+		pr_err("%sw nonvolatile context not configured!\n", __func__);
+		return -1;
+	}
+
+	if (buf_size != nv_size) {
+		pr_err("wrong write buffer size (%d != %d)\n",
+		       buf_size, nv_size);
+		return -1;
+	}
+
+	return _chromeos_write(nvram_buffer);
+}
+
+#ifdef CHROMEOS_LEGACY
 static int chromeos_write(struct file *unused1, const char __user *data,
 			  size_t len, loff_t *unused2)
 {
@@ -253,13 +304,13 @@ static int chromeos_write(struct file *unused1, const char __user *data,
 		return -EFAULT;
 
 	if (len != nv_size) {
-		pr_err(MODULE_NAME ": %d != %d, invalid block size\n",
+		pr_err("%d != %d, invalid block size\n",
 		       len, nv_size);
 		return -EINVAL;
 	}
 
 	if (copy_from_user(local_copy, data, len)) {
-		pr_err(MODULE_NAME ": copy failed!\n");
+		pr_err("copy failed!\n");
 		return -EFAULT;
 	}
 	return _chromeos_write(local_copy);
@@ -272,68 +323,37 @@ static const struct file_operations dbg_fops = {
 	.llseek		= seq_lseek,
 	.release	= single_release,
 };
+#endif /* CHROMEOS_LEGACY */
 
-
-/*
- * Read the nvram buffer contents into the user provided space.
- *
- * retrun number of bytes copied, or -1 on any error.
- */
-int chromeos_platform_read_nvram(u8 *nvram_buffer, int buf_size)
-{
-	if (!firmware_shared_data) {
-		pr_err(MODULE_NAME ": %s NVRAM not configured!\n", __func__);
-		return -1;
-	}
-
-	if (buf_size < nv_size) {
-		pr_err(MODULE_NAME
-		       ": not enough room to read nvram (%d < %d)\n",
-		       buf_size, nv_size);
-		return -1;
-	}
-
-	memcpy(nvram_buffer, firmware_shared_data->nvcxt_cache, nv_size);
-	return nv_size;
-}
-
-int chromeos_platform_write_nvram(u8 *nvram_buffer, int buf_size)
-{
-	if (!firmware_shared_data) {
-		pr_err(MODULE_NAME ": %sw NVRAM not configured!\n", __func__);
-		return -1;
-	}
-
-	if (buf_size != nv_size) {
-		pr_err(MODULE_NAME ": wrong write buffer size (%d != %d)\n",
-		       buf_size, nv_size);
-		return -1;
-	}
-
-	return _chromeos_write(nvram_buffer);
-}
 
 static void __init chromeos_arm_shutdown(void)
 {
-	if (debugfs_entry) {
+#ifdef CHROMEOS_LEGACY
+	if (debugfs_entry)
 		debugfs_remove(debugfs_entry);
-		debugfs_entry = NULL;
-	}
 
-	if (firmware_shared_data) {
+	if (firmware_shared_data && !fw_dn)
 		iounmap(firmware_shared_data);
-		firmware_shared_data = NULL;
-	}
+
+	debugfs_entry = NULL;
+	firmware_shared_data = NULL;
+#endif /* CHROMEOS_LEGACY */
+
+	if (fw_dn)
+		of_node_put(fw_dn);
+
+	fw_dn = NULL;
 }
 
-static int __init chromeos_arm_init(void)
+#ifdef CHROMEOS_LEGACY
+static int __init chromeos_arm_init_legacy(void)
 {
 	if (!phys_window_base) {
-		pr_err(MODULE_NAME ": memory window base undefined\n");
+		pr_err("memory window base undefined\n");
 		return -ENODEV;
 	}
 
-	pr_info(MODULE_NAME ": memory window base at %llx\n", phys_window_base);
+	pr_info("memory window base at %llx\n", phys_window_base);
 
 	/*
 	 * TODO(vbendeb): FIXME: we are getting a pointer to some memory which
@@ -348,7 +368,7 @@ static int __init chromeos_arm_init(void)
 	firmware_shared_data = ioremap(phys_window_base,
 				       FIRMWARE_SHARED_PHYSICAL_SIZE);
 	if (!firmware_shared_data) {
-		pr_err(MODULE_NAME ": failed to map address %llx\n",
+		pr_err("failed to map address %llx\n",
 		       phys_window_base);
 		return -EINVAL;
 	}
@@ -356,25 +376,87 @@ static int __init chromeos_arm_init(void)
 	nv_offset = firmware_shared_data->vbnv[0];
 	nv_size = firmware_shared_data->vbnv[1];
 
-	if (verify_shared_memory()) {
+	nv_lba = firmware_shared_data->nvcxt_lba;
+	nvcontext_cache = firmware_shared_data->nvcxt_cache;
+
+	if (verify_legacy_shared_memory()) {
 		chromeos_arm_shutdown();
 		return -EINVAL;
 	}
 
-
-	debugfs_entry = debugfs_create_file(MODULE_NAME, S_IRUGO | S_IWUSR,
-					    NULL, NULL, &dbg_fops);
-	if (!debugfs_entry) {
-		pr_err(MODULE_NAME ": failed to create a debugfs file!\n");
-		chromeos_arm_shutdown();
-		return -EINVAL;
-	}
-	pr_debug(MODULE_NAME ": firmware cookie lba = %llx\n",
-		 firmware_shared_data->nvcxt_lba);
 	return 0;
+}
+#else
+static int __init chromeos_arm_init_legacy(void)
+{
+	return -ENODEV;
+}
+#endif /* CHROMEOS_LEGACY */
+
+static int __init chromeos_arm_init(void)
+{
+	int proplen;
+	const int *prop;
+	int err;
+
+	fw_dn = of_find_compatible_node(NULL, NULL, "chromeos-firmware");
+	if (!fw_dn)
+		return chromeos_arm_init_legacy();
+
+	prop = of_get_property(fw_dn, "firmware-offset", &proplen);
+	if (!prop) {
+		pr_err("can't find firmware offset\n");
+		return -ENODEV;
+	}
+
+	prop = of_get_property(fw_dn, "vboot-nvstore-cache", &proplen);
+	if (!prop) {
+		pr_err("can't find boot copy of nvstore\n");
+		return -ENODEV;
+	}
+	nv_size = proplen;
+	nvcontext_cache = kmalloc(nv_size, GFP_KERNEL);
+	if (!nvcontext_cache) {
+		pr_err("failed to allocate %d bytes for context cache\n",
+			nv_size);
+		return -ENOMEM;
+	}
+	memcpy(nvcontext_cache, prop, nv_size);
+
+	if ((nv_offset > SECTOR_SIZE) || !nv_size ||
+	    ((nv_offset + nv_size) > SECTOR_SIZE) ||
+	    (nv_size > MAX_NVRAM_BUFFER_SIZE)) {
+		/* nvram block won't fit into a sector */
+		pr_err("bad nvram location: %d:%d!\n", nv_offset, nv_size);
+		chromeos_arm_shutdown();
+		err = -EINVAL;
+		goto err;
+	}
+
+	prop = of_get_property(fw_dn, "nonvolatile-context-lba", &proplen);
+	if (!prop) {
+		pr_err("can't find nvcontext lba\n");
+		return -ENODEV;
+	}
+	nv_lba = *prop;
+
+	pr_info("chromeos system detected\n");
+
+	return 0;
+err:
+	if (fw_dn) {
+		of_node_put(fw_dn);
+		fw_dn = NULL;
+	}
+
+	kfree(nvcontext_cache);
+	nvcontext_cache = NULL;
+
+	return err;
 }
 subsys_initcall(chromeos_arm_init);
 
+#ifdef CHROMEOS_LEGACY
 static int __init get_mem_base(char *p)
 {
 	char *endptr;   /* local pointer to end of parsed string */
@@ -382,12 +464,12 @@ static int __init get_mem_base(char *p)
 
 	/* rudimentary sanity check */
 	if (base & ((1 << 20) - 1)) {
-		pr_err(MODULE_NAME ": unaligned window base 0x%llx\n", base);
+		pr_err("unaligned window base 0x%llx\n", base);
 		return -1;
 	}
 
 	phys_window_base = base;
 	return 0;
 }
-
 early_param("cros_shared_mem", get_mem_base);
+#endif /* CHROMEOS_LEGACY */
