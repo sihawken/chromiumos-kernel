@@ -26,6 +26,8 @@
 #include <linux/module.h>
 #include <linux/seq_file.h>
 #include <linux/ide.h>
+#include <linux/of.h>
+
 #include "../chromeos.h"
 
 /* TODO:
@@ -55,6 +57,7 @@ struct shared_data {
 static struct dentry *debugfs_entry;
 static struct shared_data *firmware_shared_data;
 static u64 phys_window_base = 0x3ff00000;
+static struct device_node *fw_dn;
 
 /* location where the nvram data blends into the sector on the MMC device */
 static u16 nv_offset, nv_size;
@@ -315,18 +318,21 @@ int chromeos_platform_write_nvram(u8 *nvram_buffer, int buf_size)
 
 static void __init chromeos_arm_shutdown(void)
 {
-	if (debugfs_entry) {
+	if (debugfs_entry)
 		debugfs_remove(debugfs_entry);
-		debugfs_entry = NULL;
-	}
 
-	if (firmware_shared_data) {
+	if (firmware_shared_data && !fw_dn)
 		iounmap(firmware_shared_data);
-		firmware_shared_data = NULL;
-	}
+
+	if (fw_dn)
+		of_node_put(fw_dn);
+
+	debugfs_entry = NULL;
+	firmware_shared_data = NULL;
+	fw_dn = NULL;
 }
 
-static int __init chromeos_arm_init(void)
+static int __init chromeos_arm_init_legacy(void)
 {
 	if (!phys_window_base) {
 		pr_err(MODULE_NAME ": memory window base undefined\n");
@@ -372,6 +378,48 @@ static int __init chromeos_arm_init(void)
 	pr_debug(MODULE_NAME ": firmware cookie lba = %llx\n",
 		 firmware_shared_data->nvcxt_lba);
 	return 0;
+}
+
+static int __init chromeos_arm_init(void)
+{
+	int proplen;
+	int err;
+
+	fw_dn = of_find_compatible_node(NULL, NULL, "chromeos-firmware");
+	if (!fw_dn)
+		return chromeos_arm_init_legacy();
+
+	firmware_shared_data = of_get_property(fw_dn, "vboot-shared-data",
+					       &proplen);
+	if (!firmware_shared_data) {
+		pr_err("chromeos_platform: missing firmware data\n");
+		err = -ENODEV;
+		goto err;
+	}
+
+	if (proplen != sizeof(*firmware_shared_data)) {
+		pr_err("chromeos_platform: firmware data size mismatch. " \
+		       "Expected %d, got %d\n",
+		       sizeof(*firmware_shared_data), proplen);
+		firmware_shared_data = NULL;
+		err = -EINVAL;
+		goto err;
+	}
+
+	if (verify_shared_memory()) {
+		chromeos_arm_shutdown();
+		err = -EINVAL;
+		goto err;
+	}
+
+	return 0;
+
+
+err:
+	if (fw_dn)
+		of_node_put(fw_dn);
+	fw_dn = NULL;
+	return err;
 }
 subsys_initcall(chromeos_arm_init);
 
