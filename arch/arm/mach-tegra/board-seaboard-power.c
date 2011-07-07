@@ -339,3 +339,17 @@ int __init seaboard_power_init(void)
 
 	return 0;
 }
+
+#ifdef CONFIG_MACH_VENTANA
+int __init ventana_charge_init(void)
+{
+	/* Seaboard_ac_power_init initializes TEGRA_GPIO_DISABLE_CHARGER,
+	 * which is TEGRA_GPIO_PX2, and that is harmless since it belongs
+	 * to keyboard key space in ventana.
+	 */
+	gpio_request(TEGRA_GPIO_VENTANA_DISABLE_CHARGER, "chg_disable");
+	gpio_direction_output(TEGRA_GPIO_VENTANA_DISABLE_CHARGER, 0);
+	tegra_gpio_enable(TEGRA_GPIO_VENTANA_DISABLE_CHARGER);
+	return 0;
+}
+#endif /* CONFIG_MACH_VENTANA */
