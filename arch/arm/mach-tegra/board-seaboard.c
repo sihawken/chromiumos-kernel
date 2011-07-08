@@ -48,6 +48,7 @@
 #include <mach/system.h>
 #include <mach/seaboard_audio.h>
 #include <mach/clk.h>
+#include <mach/powergate.h>
 
 #include <asm/cacheflush.h>
 #include <asm/mach-types.h>
@@ -959,6 +960,8 @@ static void __init __seaboard_common_init(void)
 	gpio_request(TEGRA_GPIO_WP_STATUS, "wp_status");
 	gpio_direction_input(TEGRA_GPIO_WP_STATUS);
 	gpio_export(TEGRA_GPIO_WP_STATUS, false);
+
+	tegra_powergate_power_off(TEGRA_POWERGATE_PCIE);
 }
 
 static void __init tegra_set_clock_readskew(const char *clk_name, int skew)
