@@ -42,6 +42,7 @@ struct dm_setup_target {
 static struct {
 	int minor;
 	int ro;
+	int wait;
 	char name[DM_MAX_NAME];
 	char uuid[DM_MAX_UUID];
 	char *targets;
@@ -88,6 +89,7 @@ static int __init dm_setup_args_init(void)
 	dm_setup_args.ro = 0;
 	dm_setup_args.target = NULL;
 	dm_setup_args.target_count = 0;
+	dm_setup_args.wait = 0;
 	return 0;
 }
 
@@ -142,6 +144,10 @@ static char * __init dm_setup_parse_device_args(char *str)
 		goto parse_fail;
 	}
 	str = skip_spaces(str + 3);
+	if (!strncmp("wait,", str, 5)) {
+		dm_setup_args.wait = 1;
+		str = skip_spaces(str + 5);
+	}
 
 	return str;
 
@@ -325,6 +331,8 @@ static void __init dm_setup_drive(void)
 	struct dm_setup_target *target;
 	char *uuid = dm_setup_args.uuid;
 	fmode_t fmode = FMODE_READ;
+	int ret;
+	int i;
 
 	/* Finish parsing the targets. */
 	if (dm_setup_parse_targets(dm_setup_args.targets))
@@ -349,12 +357,39 @@ static void __init dm_setup_drive(void)
 
 	target = dm_setup_args.target;
 	while (target) {
-		DMINFO("adding target '%llu %llu %s %s'",
+		char *params = kstrdup(target->params, GFP_KERNEL);
+		if (!params) {
+			DMERR("out of memory copying parameters");
+			break;
+		}
+		DMINFO("adding target '%llu %llu %s %s'%s",
 		       (unsigned long long) target->begin,
 		       (unsigned long long) target->length, target->type,
-		       target->params);
-		if (dm_table_add_target(table, target->type, target->begin,
-					target->length, target->params)) {
+		       target->params, dm_setup_args.wait ? " [waiting]" : "");
+
+		ret = dm_table_add_target(table, target->type,
+		                          target->begin,
+		                          target->length,
+		                          params);
+		kfree(params);
+		i = 0;
+		while (ret && dm_setup_args.wait && i < 10) {
+			msleep(500);
+			DMINFO("retrying...");
+			params = kstrdup(target->params, GFP_KERNEL);
+			if (!params) {
+				DMERR("out of memory copying parameters");
+				break;
+			}
+			ret = dm_table_add_target(table, target->type,
+			                          target->begin,
+			                          target->length,
+			                          params);
+			kfree(params);
+			i++;
+		}
+
+		if (ret) {
 			DMDEBUG("failed to add the target to the table");
 			goto add_target_fail;
 		}

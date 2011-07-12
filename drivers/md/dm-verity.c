@@ -526,22 +526,13 @@ static int verity_get_device(struct dm_target *ti, const char *devname,
 			     sector_t dev_start, sector_t dev_len,
 			     struct dm_dev **dm_dev)
 {
-	do {
-		/* Try the normal path first since if everything is ready, it
-		 * will be the fastest.
-		 */
-		if (!dm_get_device(ti, devname,
-				   dm_table_get_mode(ti->table), dm_dev))
-			return 0;
+	if (!dm_get_device(ti, devname, dm_table_get_mode(ti->table), dm_dev))
+		return 0;
 
-		/* Try the device by partition UUID */
-		if (!dm_get_device_by_uuid(ti, devname, dev_start, dev_len,
-					   dm_dev))
-			return 0;
+	/* Try the device by partition UUID */
+	if (!dm_get_device_by_uuid(ti, devname, dev_start, dev_len, dm_dev))
+		return 0;
 
-		/* No need to be too aggressive since this is a slow path. */
-		msleep(500);
-	} while (dev_wait && (driver_probe_done() != 0 || *dm_dev == NULL));
 	async_synchronize_full();
 	return -1;
 }
