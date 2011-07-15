@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "AAAADn//038\u003d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1000398
+      },
+      "writtenOn": "2011-07-15T01:06:14Z",
+      "side": 1,
+      "message": "Sorry for the confusion, I am going to fix it.",
+      "parentUuid": "AAAADn//1So\u003d",
+      "revId": "77dbde97d69f4edbd9787c8e8acd78dc2c0a865b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAADn//1S4\u003d",
         "filename": "drivers/video/tegra/dc/hdmi.c",
         "patchSetId": 1
@@ -30,6 +48,24 @@
       "writtenOn": "2011-07-14T16:47:07Z",
       "side": 1,
       "message": "s/in acending order/sorted by pclk/",
+      "revId": "77dbde97d69f4edbd9787c8e8acd78dc2c0a865b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAADn//030\u003d",
+        "filename": "drivers/video/tegra/dc/hdmi.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 146,
+      "author": {
+        "id": 1000398
+      },
+      "writtenOn": "2011-07-15T01:06:14Z",
+      "side": 1,
+      "message": "Sorry, I don\u0027t know what you want to do.",
+      "parentUuid": "AAAADn//1S4\u003d",
       "revId": "77dbde97d69f4edbd9787c8e8acd78dc2c0a865b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "AAAADn//04M\u003d",
+        "filename": "drivers/video/tegra/dc/hdmi.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1000398
+      },
+      "writtenOn": "2011-07-15T01:06:14Z",
+      "side": 1,
+      "message": "I will fix it.",
+      "parentUuid": "AAAADn//1Ss\u003d",
+      "revId": "77dbde97d69f4edbd9787c8e8acd78dc2c0a865b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAADn//1Sk\u003d",
         "filename": "drivers/video/tegra/dc/hdmi.c",
         "patchSetId": 1
@@ -64,6 +118,24 @@
       "writtenOn": "2011-07-14T16:47:07Z",
       "side": 1,
       "message": "If I\u0027m reading this correctly, all three .drive_current values are identical; they can be moved out of the table.",
+      "revId": "77dbde97d69f4edbd9787c8e8acd78dc2c0a865b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAADn//04A\u003d",
+        "filename": "drivers/video/tegra/dc/hdmi.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1000398
+      },
+      "writtenOn": "2011-07-15T01:06:14Z",
+      "side": 1,
+      "message": "I am not sure if it will be changed for different projects by customer.\nI suggest that leaving them here.",
+      "parentUuid": "AAAADn//1Sk\u003d",
       "revId": "77dbde97d69f4edbd9787c8e8acd78dc2c0a865b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
