@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAADn//0uU\u003d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2011-07-15T07:38:15Z",
+      "side": 1,
+      "message": "How can this happen?\n\nIs it:\n  (1) trackpad was already in bootloader when system enters sleep?\n  (2) trackpad switches from run mode -\u003e bootloader mode?",
+      "revId": "e2d22c9f4caa2675470c6a8d50174af324b60b32",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAADn//0uY\u003d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2011-07-15T07:38:15Z",
+      "side": 1,
+      "message": "So, when resuming system, cyapa driver resume routine first checks trackpad device status. If device is in bootloader mode, the driver immediately sends a command to switch to operational mode.",
+      "revId": "e2d22c9f4caa2675470c6a8d50174af324b60b32",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAADn//0uI\u003d",
+        "filename": "drivers/input/mouse/cypress_i2c.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 2229,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2011-07-15T07:38:15Z",
+      "side": 1,
+      "message": "/* If trackpad is in bootloader mode when system awakes, switch to operational mode immediately. */",
+      "revId": "e2d22c9f4caa2675470c6a8d50174af324b60b32",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAADn//0uE\u003d",
+        "filename": "drivers/input/mouse/cypress_i2c.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 2233,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2011-07-15T07:38:15Z",
+      "side": 1,
+      "message": "This seems like it could block \u0027resume\u0027 for a long time.\nI\u0027d definitely rather see this busy waiting as a background task.\nPlease don\u0027t make the whole system wait for the trackpad to finish switching modes.",
+      "revId": "e2d22c9f4caa2675470c6a8d50174af324b60b32",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
