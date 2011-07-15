@@ -517,6 +517,22 @@ static struct platform_device *seaboard_devices[] __initdata = {
 };
 
 static struct platform_device *arthur_devices[] __initdata = {
+	&debug_uart,
+	&tegra_uartc_device,
+	&tegra_pmu_device,
+	&tegra_rtc_device,
+	&tegra_gart_device,
+	&tegra_sdhci_device4,
+	&tegra_sdhci_device3,
+	&tegra_sdhci_device1,
+	&seaboard_gpio_keys_device,
+	&tegra_avp_device,
+	&tegra_i2s_device1,
+	&tegra_das_device,
+	&tegra_pcm_device,
+	&tegra_spdif_device,
+	&spdif_dit_device,
+	&bt_rfkill_device,
 	&tegra_pwfm1_device,
 	&arthur_leds_pwm,
 };
@@ -934,7 +950,8 @@ static void __init arthur_i2c_register_devices(void)
 	i2c_register_board_info(4, &nct1008_device, 1);
 }
 
-static void __init __seaboard_common_init(void)
+static void __init __seaboard_common_init(struct platform_device **devices,
+					  int num_devices)
 {
 	struct clk *clk;
 
@@ -955,7 +972,7 @@ static void __init __seaboard_common_init(void)
 	tegra_sdhci_device3.dev.platform_data = &sdhci_pdata3;
 	tegra_sdhci_device4.dev.platform_data = &sdhci_pdata4;
 
-	platform_add_devices(seaboard_devices, ARRAY_SIZE(seaboard_devices));
+	platform_add_devices(devices, num_devices);
 
 	seaboard_power_init();
 	seaboard_ehci_init();
@@ -987,25 +1004,25 @@ static void __init tegra_set_clock_readskew(const char *clk_name, int skew)
 static void __init seaboard_common_init(void)
 {
 	seaboard_pinmux_init();
-	__seaboard_common_init();
+	__seaboard_common_init(seaboard_devices, ARRAY_SIZE(seaboard_devices));
 }
 
 static void __init kaen_common_init(void)
 {
 	kaen_pinmux_init();
-	__seaboard_common_init();
+	__seaboard_common_init(seaboard_devices, ARRAY_SIZE(seaboard_devices));
 }
 
 static void __init aebl_common_init(void)
 {
 	aebl_pinmux_init();
-	__seaboard_common_init();
+	__seaboard_common_init(seaboard_devices, ARRAY_SIZE(seaboard_devices));
 }
 
 static void __init arthur_common_init(void)
 {
 	arthur_pinmux_init();
-	__seaboard_common_init();
+	__seaboard_common_init(arthur_devices, ARRAY_SIZE(arthur_devices));
 }
 
 static void __init ventana_common_init(void)
@@ -1205,10 +1222,6 @@ static void __init tegra_arthur_init(void)
 	tegra_init_suspend(&seaboard_suspend);
 
 	__init_debug_uart_B();
-
-	/* Register arthur specific platform devices. */
-	err = platform_add_devices(arthur_devices, ARRAY_SIZE(arthur_devices));
-	WARN_ON(err);
 
 	/* Set up the GPIO and pingroup controlling the camera's power. */
 	tegra_gpio_enable(TEGRA_GPIO_PV4);
