@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "AAAADn//zdY\u003d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1000425
+      },
+      "writtenOn": "2011-07-19T02:39:21Z",
+      "side": 1,
+      "message": "When system enters sleep, normally trackpad won\u0027t get into bootloader mode normally. And this phenomenon has been tested yet.\n\nI modify it just for the purpose of making it more safer in logically.",
+      "parentUuid": "AAAADn//0uU\u003d",
+      "revId": "e2d22c9f4caa2675470c6a8d50174af324b60b32",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAADn//0uY\u003d",
         "filename": "/COMMIT_MSG",
         "patchSetId": 1
