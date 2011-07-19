@@ -124,6 +124,24 @@
     },
     {
       "key": {
+        "uuid": "AAAADn//zZk\u003d",
+        "filename": "drivers/video/tegra/dc/hdmi.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2011-07-19T06:57:52Z",
+      "side": 1,
+      "message": "Not following. I asked you to make sure you indent the structure definition properly:\n\nstatic const struct foo[] \u003d {\n        {\n                .pclk \u003d ...\n                .bar \u003d ...\n        },\n        {\n                 .....\n        }",
+      "parentUuid": "AAAADn//zZs\u003d",
+      "revId": "dd3511760f45a16920b993ab3c7ad394990c7418",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAADn//zbE\u003d",
         "filename": "drivers/video/tegra/dc/hdmi.c",
         "patchSetId": 2
