@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAADn//xy4\u003d",
+        "filename": "drivers/video/tegra/dc/hdmi.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2011-07-21T02:41:08Z",
+      "side": 1,
+      "message": "please wrap before 80 characters here and the two other below.",
+      "revId": "f23cb4c363f0a0229ce7073898100099dcfbdc28",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAADn//xy0\u003d",
+        "filename": "drivers/video/tegra/dc/hdmi.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 1127,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2011-07-21T02:41:08Z",
+      "side": 1,
+      "message": "no braces needed for the for loop",
+      "revId": "f23cb4c363f0a0229ce7073898100099dcfbdc28",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
