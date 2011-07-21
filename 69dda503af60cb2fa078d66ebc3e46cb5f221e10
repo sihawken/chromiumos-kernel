@@ -33,6 +33,24 @@
       "revId": "69dda503af60cb2fa078d66ebc3e46cb5f221e10",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAADn//xnI\u003d",
+        "filename": "drivers/md/dm-verity.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1000072
+      },
+      "writtenOn": "2011-07-21T15:52:51Z",
+      "side": 1,
+      "message": "Good catch! sector_t was u64. Maybe make it a u64?",
+      "parentUuid": "AAAADn//xow\u003d",
+      "revId": "69dda503af60cb2fa078d66ebc3e46cb5f221e10",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
