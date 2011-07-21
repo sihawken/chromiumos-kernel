@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "AAAADn//xRM\u003d",
+        "filename": "drivers/md/dm-verity.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 274,
+      "author": {
+        "id": 1000072
+      },
+      "writtenOn": "2011-07-21T21:32:50Z",
+      "side": 1,
+      "message": "generic_make_request calls bio_check_eod so we\u0027re guaranteed that the bio is with the range of the block device.\n\n/*                                                                               \n * Check whether this bio extends beyond the end of the device.                  \n */\nstatic inline int bio_check_eod(struct bio *bio, unsigned int nr_sectors)",
+      "parentUuid": "AAAADn//xaY\u003d",
+      "revId": "c194dc9cddb8ceb1274a8e5843520f4bdf98613c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAADn//xbA\u003d",
         "filename": "drivers/md/dm-verity.c",
         "patchSetId": 2
@@ -30,6 +48,24 @@
       "writtenOn": "2011-07-21T18:44:04Z",
       "side": 1,
       "message": "I\u0027m surprised the compiler didn\u0027t complain.  Probably this shoild be  \"u64 block \u003d ~0;\"  but it doesn\u0027t really matter because it is only used if block isn\u0027t set (and then ~0 will be emitted).\n\nOr not initialize it at all and change the error at the bottom to not list the block if (!io).",
+      "revId": "c194dc9cddb8ceb1274a8e5843520f4bdf98613c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAADn//xRI\u003d",
+        "filename": "drivers/md/dm-verity.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 312,
+      "author": {
+        "id": 1000072
+      },
+      "writtenOn": "2011-07-21T21:32:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "AAAADn//xbA\u003d",
       "revId": "c194dc9cddb8ceb1274a8e5843520f4bdf98613c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "AAAADn//xRE\u003d",
+        "filename": "drivers/md/dm-verity.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 575,
+      "author": {
+        "id": 1000072
+      },
+      "writtenOn": "2011-07-21T21:32:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "AAAADn//xao\u003d",
+      "revId": "c194dc9cddb8ceb1274a8e5843520f4bdf98613c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAADn//xag\u003d",
         "filename": "drivers/md/dm-verity.c",
         "patchSetId": 2
@@ -64,6 +118,24 @@
       "writtenOn": "2011-07-21T18:44:04Z",
       "side": 1,
       "message": "%llu and ULL(block)?",
+      "revId": "c194dc9cddb8ceb1274a8e5843520f4bdf98613c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAADn//xRA\u003d",
+        "filename": "drivers/md/dm-verity.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 643,
+      "author": {
+        "id": 1000072
+      },
+      "writtenOn": "2011-07-21T21:32:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "AAAADn//xag\u003d",
       "revId": "c194dc9cddb8ceb1274a8e5843520f4bdf98613c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
