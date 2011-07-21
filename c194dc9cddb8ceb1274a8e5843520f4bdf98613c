@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAADn//xaY\u003d",
+        "filename": "drivers/md/dm-verity.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 274,
+      "author": {
+        "id": 1000019
+      },
+      "writtenOn": "2011-07-21T18:44:04Z",
+      "side": 1,
+      "message": "Do you know if the bio will already be safe for use such that io-\u003eblock + io-\u003ecount won\u0027t overflow?",
+      "revId": "c194dc9cddb8ceb1274a8e5843520f4bdf98613c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAADn//xbA\u003d",
+        "filename": "drivers/md/dm-verity.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 312,
+      "author": {
+        "id": 1000019
+      },
+      "writtenOn": "2011-07-21T18:44:04Z",
+      "side": 1,
+      "message": "I\u0027m surprised the compiler didn\u0027t complain.  Probably this shoild be  \"u64 block \u003d ~0;\"  but it doesn\u0027t really matter because it is only used if block isn\u0027t set (and then ~0 will be emitted).\n\nOr not initialize it at all and change the error at the bottom to not list the block if (!io).",
+      "revId": "c194dc9cddb8ceb1274a8e5843520f4bdf98613c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAADn//xao\u003d",
+        "filename": "drivers/md/dm-verity.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 575,
+      "author": {
+        "id": 1000019
+      },
+      "writtenOn": "2011-07-21T18:44:04Z",
+      "side": 1,
+      "message": "These changes mean we need ot make sure we don\u0027t craft and overflow-able count+block io struct. I think we\u0027re safe, but worth asking (see other comment during io creation).",
+      "revId": "c194dc9cddb8ceb1274a8e5843520f4bdf98613c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAADn//xag\u003d",
+        "filename": "drivers/md/dm-verity.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 643,
+      "author": {
+        "id": 1000019
+      },
+      "writtenOn": "2011-07-21T18:44:04Z",
+      "side": 1,
+      "message": "%llu and ULL(block)?",
+      "revId": "c194dc9cddb8ceb1274a8e5843520f4bdf98613c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
