@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAADn//whU\u003d",
+        "filename": "drivers/net/usb/gobi/qcusbnet.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 205,
+      "author": {
+        "id": 1000016
+      },
+      "writtenOn": "2011-07-22T21:15:18Z",
+      "side": 1,
+      "message": "this is also done in the core code (cf usb_unbind_interface in drivers/usb/core/driver.c) when returning from this callback.\nBy the way, other drivers seem to do it also and it\u0027s harmless.",
+      "revId": "fd2ba400f52211432ee20202a64229135d867b0f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAADn//whs\u003d",
+        "filename": "drivers/net/usb/gobi/qcusbnet.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 547,
+      "author": {
+        "id": 1000016
+      },
+      "writtenOn": "2011-07-22T21:15:18Z",
+      "side": 1,
+      "message": "maybe you want to do it before qc_register (as it sends URB there)\nI\u0027m not sure whether suspend is disabled here or not.",
+      "revId": "fd2ba400f52211432ee20202a64229135d867b0f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
