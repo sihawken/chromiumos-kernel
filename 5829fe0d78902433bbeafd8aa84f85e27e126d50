@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAADn//waY\u003d",
+        "filename": "drivers/net/wireless/ath/ath9k/main.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 970,
+      "author": {
+        "id": 1000652
+      },
+      "writtenOn": "2011-07-22T23:30:30Z",
+      "side": 1,
+      "message": "This would be a smaller change if you did something like this:\n1.  Change the name of this function to ath_reset_nolock and remove the locking as you do on lines 977 and 1019.\n\n2.  Create a new function ath_reset(...) {\n  spin_lock_bh(\u0026sc-\u003esc_pcu_lock);\n  ath_reset_nolock(...);\n  spin_unlock_bh(\u0026sc-\u003esc_pcu_lock);\n}\n\n3.  Change xmit.c:ath_tx_complete_aggr() to call ath_reset_nolock().\n\n4.  Leave the other callers of ath_reset unchanged.\n\nRequiring all callers to remember to lock before calling ath_reset() can lead to bugs when callers forget.\n\nOn the other hand, if this code is expected to have a very short life, then this current structure is OK.",
+      "revId": "5829fe0d78902433bbeafd8aa84f85e27e126d50",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAADn//wZM\u003d",
+        "filename": "drivers/net/wireless/ath/ath9k/main.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 980,
+      "author": {
+        "id": 1000652
+      },
+      "writtenOn": "2011-07-22T23:30:30Z",
+      "side": 1,
+      "message": "This change causes some functions to be called under the sc_pcu_lock when they weren\u0027t before.  For example, ath9k_ps_wakeup on line 980, ath_start_ani on line 1024, and so forth.  Could this cause deadlocks?\n\nFor example, ath9k_ps_wakeup acquires lock sc_pm_lock.  And so now, with this change, locks sc_pcu_lock and sc_pm_lock have a specific order that must always be followed in order to prevent a deadlock.  That lock order is not documented anywhere.  It is only a matter of time until someone makes a change that breaks it.\n\nIf this code is expected to have a short life, then this may not be an issue.",
+      "revId": "5829fe0d78902433bbeafd8aa84f85e27e126d50",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
