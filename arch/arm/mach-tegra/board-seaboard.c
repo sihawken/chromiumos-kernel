@@ -461,11 +461,25 @@ static struct seaboard_audio_platform_data seaboard_audio_pdata = {
 	.gpio_hp_mute = -1,
 };
 
+static struct seaboard_audio_platform_data arthur_audio_pdata = {
+	.gpio_spkr_en = -1,
+	.gpio_hp_det = TEGRA_GPIO_HP_DET,
+	.gpio_hp_mute = -1,
+};
+
 static struct platform_device seaboard_audio_device = {
 	.name = "tegra-snd-seaboard", /* must match DRV_NAME in seaboard.c */
 	.id   = 0,
 	.dev  = {
 		.platform_data = &seaboard_audio_pdata,
+	},
+};
+
+static struct platform_device arthur_audio_device = {
+	.name = "tegra-snd-seaboard", /* must match DRV_NAME in seaboard.c */
+	.id   = 0,
+	.dev  = {
+		.platform_data = &arthur_audio_pdata,
 	},
 };
 
@@ -520,6 +534,7 @@ static struct platform_device *seaboard_specific_devices[] __initdata = {
 };
 
 static struct platform_device *arthur_specific_devices[] __initdata = {
+	&arthur_audio_device,
 	&tegra_pwfm1_device,
 	&arthur_leds_pwm,
 };
@@ -955,7 +970,7 @@ static void __init arthur_i2c_register_devices(void)
 	i2c_register_board_info(2, &bq20z75_device, 1);
 
 	i2c_register_board_info(3, &isl29018_device, 1);
-
+	i2c_register_board_info(0, &max98095_device, 1);
 	i2c_register_board_info(4, &nct1008_device, 1);
 }
 

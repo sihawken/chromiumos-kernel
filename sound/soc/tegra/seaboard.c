@@ -76,7 +76,7 @@ static int seaboard_get_mclk(int srate)
 	}
 }
 
-static int seaboard_set_rate(struct snd_pcm_substream *substream,
+static int set_rate_seaboard(struct snd_pcm_substream *substream,
 			     struct snd_pcm_hw_params *params,
 			     int *mclk_out)
 {
@@ -106,6 +106,44 @@ static int seaboard_set_rate(struct snd_pcm_substream *substream,
 	}
 	*mclk_out = mclk;
 	return 0;
+}
+
+static int set_rate_arthur(struct snd_pcm_substream *substream,
+			   struct snd_pcm_hw_params *params,
+			   int *mclk_out)
+{
+	struct snd_soc_pcm_runtime *rtd = substream->private_data;
+	struct snd_soc_codec *codec = rtd->codec;
+	struct snd_soc_card *card = codec->card;
+	struct tegra_seaboard *seaboard = snd_soc_card_get_drvdata(card);
+	int srate, mclk, mclk_change;
+	int err;
+
+	BUG_ON(!machine_is_arthur()); /* MAX98095 clock setting. */
+
+	srate = params_rate(params);
+	mclk = seaboard_get_mclk(srate);
+	/* Set board PLLs */
+	err = tegra_asoc_utils_set_rate(&seaboard->util_data, srate, mclk,
+					&mclk_change);
+	if (err) {
+		dev_err(card->dev, "Can't configure clocks\n");
+		return err;
+	}
+
+	*mclk_out = mclk;
+	return 0;
+}
+
+static int seaboard_set_rate(struct snd_pcm_substream *substream,
+			     struct snd_pcm_hw_params *params,
+			     int *mclk)
+{
+	if (machine_is_arthur()) {
+		return set_rate_arthur(substream, params, mclk);
+	} else {
+		return set_rate_seaboard(substream, params, mclk);
+	}
 }
 
 static int seaboard_asoc_hw_params(struct snd_pcm_substream *substream,
@@ -343,13 +381,61 @@ static int seaboard_init_jacks(struct snd_soc_codec *codec)
 	if (ret)
 		return ret;
 
-	BUG_ON(!machine_is_seaboard() && /* Only systems w/ WM8903. */
-	       !machine_is_aebl()     &&
-	       !machine_is_kaen()     &&
-	       !machine_is_asymptote());
-	wm8903_mic_detect(codec, &mic, SND_JACK_MICROPHONE, 0);
-	snd_soc_dapm_force_enable_pin(dapm, "Mic Bias");
+	if (machine_is_arthur()) {
+		snd_soc_dapm_force_enable_pin(dapm, "MICBIAS1");
+		snd_soc_dapm_force_enable_pin(dapm, "MICBIAS2");
+	} else {
+		BUG_ON(!machine_is_seaboard() && /* Only systems w/ WM8903. */
+		       !machine_is_aebl()     &&
+		       !machine_is_kaen());
+		wm8903_mic_detect(codec, &mic, SND_JACK_MICROPHONE, 0);
+		snd_soc_dapm_force_enable_pin(dapm, "Mic Bias");
+	}
 	return 0;
+}
+
+static int arthur_asoc_init(struct snd_soc_pcm_runtime *rtd)
+{
+	struct snd_soc_codec *codec = rtd->codec;
+	struct snd_soc_dapm_context *dapm = &codec->dapm;
+	struct snd_soc_card *card = codec->card;
+	struct tegra_seaboard *arthur = snd_soc_card_get_drvdata(card);
+	int ret;
+
+	ret = seaboard_request_gpio_hp_mute(card, arthur);
+	if (ret < 0)
+		return ret;
+
+	ret = snd_soc_add_controls(codec, seaboard_controls,
+				   ARRAY_SIZE(seaboard_controls));
+	if (ret < 0)
+		return ret;
+
+	ret = snd_soc_dapm_new_controls(dapm, seaboard_dapm_widgets,
+					ARRAY_SIZE(seaboard_dapm_widgets));
+	if (ret < 0)
+		return ret;
+
+	/* The following pins are not connected; this information
+	 * determined by looking at the schematic.
+	 */
+	snd_soc_dapm_nc_pin(dapm, "MIC2");
+	snd_soc_dapm_nc_pin(dapm, "INA1");
+	snd_soc_dapm_nc_pin(dapm, "INA2");
+	snd_soc_dapm_nc_pin(dapm, "INB1");
+	snd_soc_dapm_nc_pin(dapm, "INB2");
+	snd_soc_dapm_nc_pin(dapm, "OUT1");
+	snd_soc_dapm_nc_pin(dapm, "OUT2");
+	snd_soc_dapm_nc_pin(dapm, "OUT3");
+	snd_soc_dapm_nc_pin(dapm, "OUT4");
+	snd_soc_dapm_nc_pin(dapm, "RCV");
+
+	ret = seaboard_init_jacks(codec);
+	if (ret)
+		return ret;
+
+	snd_soc_dapm_sync(dapm);
+	return ret;
 }
 
 static int seaboard_asoc_init(struct snd_soc_pcm_runtime *rtd)
@@ -416,6 +502,25 @@ static int seaboard_asoc_init(struct snd_soc_pcm_runtime *rtd)
 	return 0;
 }
 
+static struct snd_soc_dai_link arthur_links[] = {
+	{
+		.name		= "MAX98095",
+		.stream_name	= "MAX98095 PCM",
+		.codec_name	= "max98095.0-0010",
+		.platform_name	= "tegra-pcm-audio",
+		.cpu_dai_name	= "tegra-i2s.0",
+		.codec_dai_name = "HiFi",
+		.init		= arthur_asoc_init,
+		.ops		= &seaboard_asoc_ops,
+	},
+};
+
+static struct snd_soc_card snd_soc_arthur = {
+	.name      = "tegra-arthur",
+	.dai_link  = arthur_links,
+	.num_links = ARRAY_SIZE(arthur_links),
+};
+
 static struct snd_soc_dai_link seaboard_links[] = {
 	{
 		.name = "WM8903",
@@ -446,14 +551,21 @@ static struct snd_soc_card snd_soc_seaboard = {
 
 static __devinit int tegra_snd_seaboard_probe(struct platform_device *pdev)
 {
-	struct snd_soc_card *card = &snd_soc_seaboard;
+	struct snd_soc_card *card;
 	struct tegra_seaboard *seaboard;
 	struct seaboard_audio_platform_data *pdata;
 	int ret;
 
-	if (!machine_is_seaboard() && !machine_is_kaen() &&
-	    !machine_is_aebl() && !machine_is_asymptote()) {
-		dev_err(&pdev->dev, "Not running on a supported board!\n");
+	if (machine_is_seaboard() ||
+	    machine_is_kaen()     ||
+	    machine_is_aebl()) {
+		card = &snd_soc_seaboard;
+	} else if (machine_is_arthur()) {
+		card = &snd_soc_arthur;
+	} else {
+		dev_err(&pdev->dev,
+			"Not running on a supported board "
+			"(neither seaboard, kaen, aebl, nor arthur).\n");
 		return -ENODEV;
 	}
 
