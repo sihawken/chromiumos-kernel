@@ -156,11 +156,35 @@ const struct tegra_hdmi_audio_config tegra_hdmi_audio_48k[] = {
 	{0,		0,	0},
 };
 
+static int tegra_hdmi_calc_audio_cts_n(unsigned fs,
+				       unsigned pll_rate, unsigned pll_div,
+				       unsigned *cts_out, unsigned *n_out)
+{
+	unsigned n_min = (128 * fs) / 1500;
+	unsigned n_max = (128 * fs) / 300;
+	unsigned n;
+
+	for (n = n_min; n <= n_max; n++) {
+		u32 rem;
+		u64 cts = div_u64_rem((int64_t)pll_rate * (int64_t)n,
+				      128 * fs * pll_div, &rem);
+		if (!rem && (cts < (1 << 20))) {
+			*cts_out = cts;
+			*n_out = n;
+			return 0;
+		}
+	}
+
+	return -EINVAL;
+}
+
 static int tegra_hdmi_get_audio_config(unsigned audio_freq,
-				       unsigned pix_clock,
+				       unsigned pll_rate, unsigned pll_div,
 				       unsigned *cts, unsigned *n)
 {
 	const struct tegra_hdmi_audio_config *table;
+	unsigned pix_clock = pll_rate / pll_div;
+	unsigned remainder = pll_rate % pll_div;
 
 	switch (audio_freq) {
 	case 32000:
@@ -179,16 +203,19 @@ static int tegra_hdmi_get_audio_config(unsigned audio_freq,
 		return -EINVAL;
 	}
 
-	while (table->pix_clock) {
-		if (table->pix_clock == pix_clock) {
-			*cts = table->cts;
-			*n = table->n;
-			return 0;
+	if (!remainder) {
+		while (table->pix_clock) {
+			if (table->pix_clock == pix_clock) {
+				*cts = table->cts;
+				*n = table->n;
+				return 0;
+			}
+			table++;
 		}
-		table++;
 	}
 
-	return -EINVAL;
+	return tegra_hdmi_calc_audio_cts_n(audio_freq, pll_rate, pll_div,
+					   cts, n);
 }
 
 
@@ -724,7 +751,8 @@ static int tegra_dc_hdmi_setup_audio(struct tegra_dc *dc, unsigned audio_freq)
 			  AUDIO_CNTRL0_SOURCE_SELECT_AUTO,
 			  HDMI_NV_PDISP_AUDIO_CNTRL0);
 
-	ret = tegra_hdmi_get_audio_config(audio_freq, dc->mode.pclk, &cts, &n);
+	ret = tegra_hdmi_get_audio_config(audio_freq, dc->pll_rate,
+					  dc->divider, &cts, &n);
 	if (ret < 0) {
 		dev_err(&dc->ndev->dev,
 			"hdmi: can't set audio to %d at %d pix_clock",
