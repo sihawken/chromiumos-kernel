@@ -17,6 +17,9 @@
  * tiny-shmem:
  * Copyright (c) 2004, 2008 Matt Mackall <mpm@selenic.com>
  *
+ * shmem excl:
+ * Copyright (c) 2011, The Chromium OS Authors <chromium-os-dev@chromium.org>
+ *
  * This file is released under the GPL.
  */
 
@@ -1676,6 +1679,17 @@ shmem_write_end(struct file *file, struct address_space *mapping,
 	return copied;
 }
 
+static int shmem_file_open(struct inode *inode, struct file *file)
+{
+	struct shmem_sb_info *sb_info = SHMEM_SB(inode->i_sb);
+	if (!sb_info)
+		return -EFAULT;
+	if (sb_info->excl)
+		if ((file->f_flags & (O_CREAT|O_EXCL)) != (O_CREAT|O_EXCL))
+			return -EACCES;
+	return 0;
+}
+
 static void do_shmem_file_read(struct file *filp, loff_t *ppos, read_descriptor_t *desc, read_actor_t actor)
 {
 	struct inode *inode = filp->f_path.dentry->d_inode;
@@ -2201,6 +2215,9 @@ static int shmem_parse_options(char *options, struct shmem_sb_info *sbinfo,
 			continue;
 		if ((value = strchr(this_char,'=')) != NULL) {
 			*value++ = 0;
+		} else if (!strcmp(this_char,"excl")) {
+			sbinfo->excl = 1;
+			continue;
 		} else {
 			printk(KERN_ERR
 			    "tmpfs: No value for mount option '%s'\n",
@@ -2319,6 +2336,8 @@ static int shmem_show_options(struct seq_file *seq, struct vfsmount *vfs)
 		seq_printf(seq, ",uid=%u", sbinfo->uid);
 	if (sbinfo->gid != 0)
 		seq_printf(seq, ",gid=%u", sbinfo->gid);
+	if (sbinfo->excl)
+		seq_printf(seq, ",excl");
 	shmem_show_mpol(seq, sbinfo->mpol);
 	return 0;
 }
@@ -2466,6 +2485,7 @@ static const struct address_space_operations shmem_aops = {
 static const struct file_operations shmem_file_operations = {
 	.mmap		= shmem_mmap,
 #ifdef CONFIG_TMPFS
+	.open		= shmem_file_open,
 	.llseek		= generic_file_llseek,
 	.read		= do_sync_read,
 	.write		= do_sync_write,
