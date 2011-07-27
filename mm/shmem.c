@@ -1676,6 +1676,16 @@ shmem_write_end(struct file *file, struct address_space *mapping,
 	return copied;
 }
 
+static int shmem_file_open(struct inode *inode, struct file *file)
+{
+	struct shmem_sb_info *sb_info =
+		(inode->i_sb ? SHMEM_SB(inode->i_sb) : NULL);
+	if (sb_info && sb_info->excl)
+		if (!(file->f_flags & (O_CREAT|O_EXCL)))
+			return -EACCES;
+	return 0;
+}
+
 static void do_shmem_file_read(struct file *filp, loff_t *ppos, read_descriptor_t *desc, read_actor_t actor)
 {
 	struct inode *inode = filp->f_path.dentry->d_inode;
@@ -2250,6 +2260,10 @@ static int shmem_parse_options(char *options, struct shmem_sb_info *sbinfo,
 		} else if (!strcmp(this_char,"mpol")) {
 			if (mpol_parse_str(value, &sbinfo->mpol, 1))
 				goto bad_val;
+		} else if (!strcmp(this_char,"excl")) {
+			sbinfo->excl = simple_strtoul(value, &rest, 0);
+			if (*rest || (sbinfo->excl && sbinfo->excl != 1))
+				goto bad_val;
 		} else {
 			printk(KERN_ERR "tmpfs: Bad mount option %s\n",
 			       this_char);
@@ -2319,6 +2333,8 @@ static int shmem_show_options(struct seq_file *seq, struct vfsmount *vfs)
 		seq_printf(seq, ",uid=%u", sbinfo->uid);
 	if (sbinfo->gid != 0)
 		seq_printf(seq, ",gid=%u", sbinfo->gid);
+	if (sbinfo->excl != 0)
+		seq_printf(seq, ",excl=%d", sbinfo->excl);
 	shmem_show_mpol(seq, sbinfo->mpol);
 	return 0;
 }
@@ -2466,6 +2482,7 @@ static const struct address_space_operations shmem_aops = {
 static const struct file_operations shmem_file_operations = {
 	.mmap		= shmem_mmap,
 #ifdef CONFIG_TMPFS
+	.open		= shmem_file_open,
 	.llseek		= generic_file_llseek,
 	.read		= do_sync_read,
 	.write		= do_sync_write,
