@@ -11,6 +11,8 @@
  *
  */
 
+#define DEBUG 1
+
 #include <linux/module.h>
 #include <linux/init.h>
 #include <linux/delay.h>
@@ -20,6 +22,9 @@
 #include <linux/input/mt.h>
 #include <linux/interrupt.h>
 #include <linux/slab.h>
+#include <linux/kthread.h>
+#include <linux/fs.h>
+#include <asm/uaccess.h>
 
 /* Version */
 #define MXT_VER_20		20
@@ -50,7 +55,7 @@
 /* Object types */
 #define MXT_DEBUG_DIAGNOSTIC_T37	37
 #define MXT_GEN_MESSAGE_T5		5
-#define MXT_GEN_COMMAND_T6		6
+#define MXT_GEN_COMMAND_T6      6	
 #define MXT_GEN_POWER_T7		7
 #define MXT_GEN_ACQUIRE_T8		8
 #define MXT_GEN_DATASOURCE_T53		53
@@ -260,6 +265,10 @@ struct mxt_data {
 	unsigned int max_y;
 };
 
+static struct task_struct* log_thread = NULL;
+static int log_thread_quit = 0;
+static int start_logging = 0;
+
 static bool mxt_object_readable(unsigned int type)
 {
 	switch (type) {
@@ -328,15 +337,16 @@ static bool mxt_object_writable(unsigned int type)
 static void mxt_dump_message(struct device *dev,
 				  struct mxt_message *message)
 {
-	dev_dbg(dev, "reportid:\t0x%x\n", message->reportid);
-	dev_dbg(dev, "message1:\t0x%x\n", message->message[0]);
-	dev_dbg(dev, "message2:\t0x%x\n", message->message[1]);
-	dev_dbg(dev, "message3:\t0x%x\n", message->message[2]);
-	dev_dbg(dev, "message4:\t0x%x\n", message->message[3]);
-	dev_dbg(dev, "message5:\t0x%x\n", message->message[4]);
-	dev_dbg(dev, "message6:\t0x%x\n", message->message[5]);
-	dev_dbg(dev, "message7:\t0x%x\n", message->message[6]);
-	dev_dbg(dev, "checksum:\t0x%x\n", message->checksum);
+  if(message->reportid == 0xff) return;
+	dev_err(dev, "reportid:\t0x%x\n", message->reportid);
+	dev_err(dev, "message1:\t0x%x\n", message->message[0]);
+	dev_err(dev, "message2:\t0x%x\n", message->message[1]);
+	dev_err(dev, "message3:\t0x%x\n", message->message[2]);
+	dev_err(dev, "message4:\t0x%x\n", message->message[3]);
+	dev_err(dev, "message5:\t0x%x\n", message->message[4]);
+	dev_err(dev, "message6:\t0x%x\n", message->message[5]);
+	dev_err(dev, "message7:\t0x%x\n", message->message[6]);
+	dev_err(dev, "checksum:\t0x%x\n", message->checksum);
 }
 
 static int mxt_check_bootloader(struct i2c_client *client,
@@ -606,6 +616,112 @@ static void mxt_input_touchevent(struct mxt_data *data,
 	mxt_input_report(data, id);
 }
 
+static int debug_timer(void* d) {
+
+	struct mxt_data* data = (struct mxt_data*)d;
+	struct device *dev = &data->client->dev;
+	struct file* fp = NULL;
+	mm_segment_t fs;
+	u8 val = 1;
+	int cur_page = 0;
+	int error;
+	int ret = 0;
+	int i, j;
+	int count = 0;
+	u8 delta[4+2*64];
+	u8* p;
+
+	while(1) {
+		if(log_thread_quit) {
+			if(fp) {
+				filp_close(fp, NULL);
+				fp = NULL;
+			}
+			break;
+		}
+
+		if(start_logging == 0) {
+			if(fp) {
+				if(fp) filp_close(fp, NULL);
+			}
+			fp = NULL;
+			msleep(100);
+			continue;
+		}
+
+		if(!fp) {
+			fp = filp_open("/usr/local/tmp/delta", O_RDWR, O_CREAT);
+			if(IS_ERR(fp)) {
+				dev_dbg(dev, "open file fail");
+				msleep(1000);
+				continue;
+			}
+		}
+
+		mxt_write_object(data, MXT_GEN_COMMAND_T6, 5, 0x10);
+
+		while(1) {
+			mxt_read_object(data, MXT_GEN_COMMAND_T6, 5, &val);
+			if(val == 0) break;
+			else msleep(2);
+		}
+
+		mxt_read_object(data, MXT_DEBUG_DIAGNOSTIC_T37, 0, &val);
+		if(val != 0x10) continue;
+
+		while(1) {
+			p = delta;
+			*((int*)p) = jiffies*1000/HZ;
+			p = p + 4;
+			mxt_read_object(data, MXT_DEBUG_DIAGNOSTIC_T37, 1, &val);
+
+			if(!(val == 7 || val == 15 || val == 23)) {
+				for(i = 0 ; i < 64; i++) {
+					mxt_read_object(data, MXT_DEBUG_DIAGNOSTIC_T37, (i+1)*2, &p[i*2]);
+					mxt_read_object(data, MXT_DEBUG_DIAGNOSTIC_T37, (i+1)*2+1, &p[i*2+1]);
+				}
+			} else if(val == 7 || val == 15 || val == 23) {
+				for(i = 0 ; i < 64; i++) {
+					p[i*2] = 0;
+					p[i*2+1] = 0;
+				}
+			}
+
+			fs = get_fs();
+			set_fs(KERNEL_DS);
+			vfs_write(fp, delta, 4+2*64, &fp->f_pos);
+			set_fs(fs);
+
+			mxt_write_object(data, MXT_GEN_COMMAND_T6, 5, 0x01);
+
+			while(1) {
+				mxt_read_object(data, MXT_GEN_COMMAND_T6, 5, &val);
+				if(val == 0) {
+					mxt_read_object(data, MXT_DEBUG_DIAGNOSTIC_T37, 1, &val);
+					cur_page = val;
+					break;
+				}
+				else msleep(2);
+			}
+
+			if(cur_page > 23) {
+				mxt_write_object(data, MXT_GEN_COMMAND_T6, 5, 0x11);
+
+				while(1) {
+					mxt_read_object(data, MXT_GEN_COMMAND_T6, 5, &val);
+					if(val == 0) break;
+					else msleep(2);
+				}
+				break;
+			}
+		}
+
+	}
+
+	return 0;
+
+}
+
 static irqreturn_t mxt_interrupt(int irq, void *dev_id)
 {
 	struct mxt_data *data = dev_id;
@@ -655,6 +771,16 @@ static int mxt_check_reg_init(struct mxt_data *data)
 	if (!pdata->config) {
 		dev_dbg(dev, "No cfg data defined, skipping reg init\n");
 		return 0;
+	}
+
+	for (i = 0; i < data->info.object_num; i++) {
+		object = data->object_table + i;
+
+		if (!mxt_object_writable(object->type))
+			continue;
+
+		dev_err(dev, "Object %d, Size %d, Inst %d", object->type,
+				object->size + 1, object->instances + 1);
 	}
 
 	for (i = 0; i < data->info.object_num; i++) {
@@ -848,6 +974,9 @@ static int mxt_initialize(struct mxt_data *data)
 
 	mxt_handle_pdata(data);
 
+	mxt_write_object(data, MXT_GEN_COMMAND_T6, 5, 0x10);
+	mxt_write_object(data, MXT_GEN_COMMAND_T6, 5, 0x11);
+
 	/* Backup to memory */
 	mxt_write_object(data, MXT_GEN_COMMAND_T6,
 			MXT_COMMAND_BACKUPNV,
@@ -895,6 +1024,84 @@ static void mxt_calc_resolution(struct mxt_data *data)
 		data->max_x = max_x;
 		data->max_y = max_y;
 	}
+}
+
+static ssize_t mxt_logging_delta(struct device *dev,
+								 struct device_attribute *attr, const char *buf, size_t count)
+{
+	if(count != 2) {
+		dev_err(dev, "wrong format: 1 to start logging, 0 to stop logging");
+		return count;
+	}
+
+	if(buf[0] == '1') {
+		dev_err(dev, "start logging delta at /usr/local/tmp/delta");
+		start_logging = 1;
+	} else if (buf[0] == '0') {
+		dev_err(dev, "stop logging delta at /usr/local/tmp/delta");
+		start_logging = 0;
+	}
+
+	return count;
+
+}
+
+
+static ssize_t mxt_object_set(struct device *dev,
+                              struct device_attribute *attr, const char *buf, size_t count)
+{
+
+  int error;
+
+  if(count != 8) {
+    dev_err(dev, "wrong format");
+  } else {
+    u8 type = (buf[0] - '0') * 10 + (buf[1] - '0');
+    u8 pos = (buf[2] - '0') * 10 + (buf[3] - '0');
+    u8 val = (buf[4] - '0') * 100 + (buf[5] - '0') * 10 + (buf[6] - '0');
+    dev_err(dev, "Setting object %d pos %d to %d", type, pos, val);
+
+	if(val > 255) {
+		dev_err(dev, "error : value to be set larger than 255");
+		return count;
+	}
+
+    //    return count;
+
+    struct mxt_data *data = dev_get_drvdata(dev);
+    struct mxt_object *object = mxt_get_object(data, type);
+	struct input_dev *input_dev = data->input_dev;
+
+	disable_irq(data->irq);
+
+	mutex_lock(&input_dev->mutex);
+	mxt_write_object(data, type, pos, val);
+
+	/* Backup to memory */
+	mxt_write_object(data, MXT_GEN_COMMAND_T6,
+			MXT_COMMAND_BACKUPNV,
+			MXT_BACKUP_VALUE);
+	msleep(MXT_BACKUP_TIME);
+
+	/* Soft reset */
+	mxt_write_object(data, MXT_GEN_COMMAND_T6,
+			MXT_COMMAND_RESET, 1);
+	msleep(MXT_RESET_TIME);
+
+	mutex_unlock(&input_dev->mutex);
+
+	enable_irq(data->irq);
+
+	//	error = mxt_make_highchg(data);
+	//	if (error)
+	//		return error;
+
+	//    print_ctrl(data);
+
+  }
+
+  return count;
+
 }
 
 static ssize_t mxt_object_show(struct device *dev,
@@ -1040,12 +1247,14 @@ static ssize_t mxt_update_fw_store(struct device *dev,
 	return count;
 }
 
-static DEVICE_ATTR(object, 0444, mxt_object_show, NULL);
+static DEVICE_ATTR(object, 0666, mxt_object_show, mxt_object_set);
+static DEVICE_ATTR(logging_delta, 0666, NULL, mxt_logging_delta);
 static DEVICE_ATTR(update_fw, 0664, NULL, mxt_update_fw_store);
 
 static struct attribute *mxt_attrs[] = {
 	&dev_attr_object.attr,
 	&dev_attr_update_fw.attr,
+	&dev_attr_logging_delta.attr,
 	NULL
 };
 
@@ -1082,6 +1291,7 @@ static void mxt_input_close(struct input_dev *dev)
 
 	mxt_stop(data);
 }
+
 
 static int __devinit mxt_probe(struct i2c_client *client,
 		const struct i2c_device_id *id)
@@ -1156,6 +1366,8 @@ static int __devinit mxt_probe(struct i2c_client *client,
 	if (error)
 		goto err_free_irq;
 
+	log_thread = kthread_run(debug_timer, (void*)data, "logging thread");
+
 	error = input_register_device(input_dev);
 	if (error)
 		goto err_free_irq;
@@ -1182,6 +1394,8 @@ err_free_mem:
 static int __devexit mxt_remove(struct i2c_client *client)
 {
 	struct mxt_data *data = i2c_get_clientdata(client);
+	log_thread_quit = 1;
+	ssleep(1);
 
 	sysfs_remove_group(&client->dev.kobj, &mxt_attr_group);
 	free_irq(data->irq, data);
