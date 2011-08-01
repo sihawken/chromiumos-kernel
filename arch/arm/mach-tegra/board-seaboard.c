@@ -939,8 +939,10 @@ static void __init __seaboard_common_init(struct platform_device **devices,
 	clk = clk_get_sys(NULL, "blink");
 	if (IS_ERR(clk))
 		WARN_ON(1);
-	else
+	else {
 		clk_enable(clk);
+		clk_set_rate(clk, 32768);
+	}
 
 	/* Power up WLAN */
 	gpio_request(TEGRA_GPIO_PK6, "wlan_pwr_rst");
