@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAD3//+lE\u003d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2011-08-02T20:33:03Z",
+      "side": 1,
+      "message": "Should add CHROMIUM: prefix too, unless we actually get a cherry-pick from upstream (which should have a different prefix).",
+      "revId": "8a2fb298bf80ee7707dce3182e669b6ae51940d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAD3//+k8\u003d",
+        "filename": "drivers/regulator/tps6586x-regulator.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 422,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2011-08-02T20:33:03Z",
+      "side": 1,
+      "message": "Following style of other functions in this module, I would have expected this (and the other two \"return 0\" statements) to print an error message with dev_err() and return -EINVAL.  Is there a reason why you don\u0027t do that?  ...are these really not error conditions?",
+      "revId": "8a2fb298bf80ee7707dce3182e669b6ae51940d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAD3//+k4\u003d",
+        "filename": "drivers/regulator/tps6586x-regulator.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 424,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2011-08-02T20:33:03Z",
+      "side": 1,
+      "message": "Can you explain why is setting to DEFAULT a no-op?  That seems wrong.  Specifically, if you set the slew rate to \u00271760UV\u0027 first and then set to \u0027DEFAULT\u0027 second, you\u0027d have the incorrect behavior, right?",
+      "revId": "8a2fb298bf80ee7707dce3182e669b6ae51940d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAD3//+lQ\u003d",
+        "filename": "include/linux/mfd/tps6586x.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2011-08-02T20:33:03Z",
+      "side": 1,
+      "message": "It\u0027s generally bad karma to use enums directly in well-defined data types.  enums are funny in that the compiler can change how much space is allocated to them based in the values in the enum.  This can cause some confusion.\n\nI\u0027d suggest following other conventions in this file: use \u0027int\u0027 in the structure and remove the tps6586x_slew_rate_settings tag from the enum.",
+      "revId": "8a2fb298bf80ee7707dce3182e669b6ae51940d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
