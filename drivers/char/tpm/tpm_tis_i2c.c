@@ -83,35 +83,67 @@ static int iic_tpm_read(u8 addr, u8 *buffer, size_t len)
 	struct i2c_msg msg1 = { tpm_dev.client->addr, 0, 1, &addr };
 	struct i2c_msg msg2 = { tpm_dev.client->addr, I2C_M_RD, len, buffer };
 
+	unsigned long orig_jiffies;
+	int try;
 	int rc;
 	int count;
 
-	for (count = 0; count < MAX_COUNT; count++) {
-		rc = i2c_transfer(tpm_dev.client->adapter, &msg1, 1);
-		if (rc > 0)
-			break; /* break here to skip sleep */
+	if (tpm_dev.client->adapter->algo->master_xfer) {
+		i2c_lock_adapter(tpm_dev.client->adapter);
 
-		usleep_range(SLEEP_DURATION_LOW, SLEEP_DURATION_HI);
+		for (count = 0; count < MAX_COUNT; count++) {
+			orig_jiffies = jiffies;
+			// i2c_transfer from i2c-core.c start
+			for (rc = 0, try = 0; try <= tpm_dev.client->adapter->retries; try++) {
+				rc = tpm_dev.client->adapter->algo->master_xfer(tpm_dev.client->adapter, &msg1, 1);
+				if (rc != -EAGAIN)
+					break;
+				if (time_after(jiffies, orig_jiffies + tpm_dev.client->adapter->timeout))
+					break;
+			}
+			// i2c_transfer from i2c-core.c end
+
+			if (rc > 0)
+				break; /* break here to skip sleep */
+
+			usleep_range(SLEEP_DURATION_LOW, SLEEP_DURATION_HI);
+		}
+
+		if (rc <= 0) {
+			rc=-EIO;
+			goto out;
+		}
+
+		/* After the TPM has successfully received the register address it needs
+		 * some time, thus we're sleeping here again, before retrieving the data
+		 */
+		for (count = 0; count < MAX_COUNT; count++) {
+			usleep_range(SLEEP_DURATION_LOW, SLEEP_DURATION_HI);
+			// i2c_transfer from i2c-core.c start
+			orig_jiffies = jiffies;
+			for (rc = 0, try = 0; try <= tpm_dev.client->adapter->retries; try++) {
+				rc = tpm_dev.client->adapter->algo->master_xfer(tpm_dev.client->adapter, &msg2, 1);
+				if (rc != -EAGAIN)
+					break;
+				if (time_after(jiffies, orig_jiffies + tpm_dev.client->adapter->timeout))
+					break;
+			}
+			// i2c_transfer from i2c-core.c end
+			if (rc > 0)
+				break;
+		}
+
+		if (rc <= 0) {
+			rc= -EIO;
+			goto out;
+		}
+		rc=0;
+	} else {
+		return -EOPNOTSUPP;
 	}
-
-	if (rc <= 0)
-		return -EIO;
-
-	/* After the TPM has successfully received the register address it needs
-	 * some time, thus we're sleeping here again, before retrieving the data
-	 */
-	for (count = 0; count < MAX_COUNT; count++) {
-		usleep_range(SLEEP_DURATION_LOW, SLEEP_DURATION_HI);
-		rc = i2c_transfer(tpm_dev.client->adapter, &msg2, 1);
-		if (rc > 0)
-			break;
-
-	}
-
-	if (rc <= 0)
-		return -EIO;
-
-	return 0;
+out:
+	i2c_unlock_adapter(tpm_dev.client->adapter);
+	return rc;
 }
 
 static int iic_tpm_write_generic(u8 addr, u8 *buffer, size_t len,
@@ -121,20 +153,36 @@ static int iic_tpm_write_generic(u8 addr, u8 *buffer, size_t len,
 {
 	int rc = -1;
 	int count;
+	unsigned long orig_jiffies;
+	int try;
 
 	struct i2c_msg msg1 = { tpm_dev.client->addr, 0, len + 1, tpm_dev.buf };
 
 	tpm_dev.buf[0] = addr;
 	memcpy(&(tpm_dev.buf[1]), buffer, len);
 
-	for (count = 0; count < max_count; count++) {
-		rc = i2c_transfer(tpm_dev.client->adapter, &msg1, 1);
-		if (rc > 0)
-			break;
+	if (tpm_dev.client->adapter->algo->master_xfer) {
+		i2c_lock_adapter(tpm_dev.client->adapter);
 
-		usleep_range(sleep_low, sleep_hi);
+		for (count = 0; count < MAX_COUNT; count++) {
+			orig_jiffies = jiffies;
+			for (rc = 0, try = 0; try <= tpm_dev.client->adapter->retries; try++) {
+				rc = tpm_dev.client->adapter->algo->master_xfer(tpm_dev.client->adapter, &msg1, 1);
+				if (rc != -EAGAIN)
+					break;
+				if (time_after(jiffies, orig_jiffies + tpm_dev.client->adapter->timeout))
+					break;
+			}
+			if (rc > 0)
+				break;
+
+			usleep_range(sleep_low, sleep_hi);
+		}
+	} else {
+		return -EOPNOTSUPP;
 	}
 
+	i2c_unlock_adapter(tpm_dev.client->adapter);
 	if (rc <= 0)
 		return -EIO;
 
@@ -417,7 +465,7 @@ static int tpm_tis_i2c_send(struct tpm_chip *chip, u8 *buf, size_t len)
 	while (count < len - 1) {
 		burstcnt = get_burstcount(chip);
 		dev_dbg(chip->dev,
-			"send(): count=%zd, len=%zd, burstcount=%d (plain)\n",
+			"send(): count=%zd, len=%zd, burstcount=%zd (plain)\n",
 			count, len, burstcnt);
 
 		/* burstcnt < 0 = tpm is busy */
@@ -427,7 +475,7 @@ static int tpm_tis_i2c_send(struct tpm_chip *chip, u8 *buf, size_t len)
 		if (burstcnt > (len-1-count))
 			burstcnt = len-1-count;
 
-		dev_dbg(chip->dev, "send(): burstcount=%d\n", burstcnt);
+		dev_dbg(chip->dev, "send(): burstcount=%zd\n", burstcnt);
 
 		rc = iic_tpm_write(TPM_DATA_FIFO(chip->vendor.locality),
 				   &(buf[count]), burstcnt);
@@ -653,6 +701,7 @@ static int __init init_tis_i2c(void)
 
 	int rc = 0;
 	info.addr = addr;
+	printk(KERN_ERR "TPM I2C compile time %s", __TIME__);
 
 
 	if (tpm_dev.client != NULL)
@@ -713,5 +762,5 @@ module_init(init_tis_i2c);
 module_exit(cleanup_tis_i2c);
 MODULE_AUTHOR("Peter Huewe <huewe.external@infineon.com>");
 MODULE_DESCRIPTION("TPM TIS I2C Driver");
-MODULE_VERSION("2.1.2");
+MODULE_VERSION("2.1.3.99-prototype");
 MODULE_LICENSE("GPL");
