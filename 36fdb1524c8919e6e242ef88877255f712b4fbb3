@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAD3//+ic\u003d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2011-08-02T21:08:12Z",
+      "side": 1,
+      "message": "If there is really no bug describing the issue that you\u0027re fixing, can you create one and then list it here?\n\nSpecifically: please describe what problems were you seeing that this CL is fixing in the bug.",
+      "revId": "36fdb1524c8919e6e242ef88877255f712b4fbb3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAD3//+is\u003d",
+        "filename": "arch/arm/mach-tegra/board-seaboard.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 938,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2011-08-02T21:08:12Z",
+      "side": 1,
+      "message": "Given that you\u0027re initting all parts of blink here, it really should go back up in the table as:\n\n { \"blink\",      \"clk_32k\",      32768,          true},\n\n...and then this whole section of turning \"blink\" on should be removed.  There is no benefit of it living here (instead of the table) that I can see.\n\nThere was a whole lot of discussion about \"blink\" in the comments of \u003chttp://gerrit.chromium.org/gerrit/3390\u003e, which caused Olof to create \u003chttp://gerrit.chromium.org/gerrit/4332\u003e.  It sounds like Olof thought that we _shouldn\u0027t_ be setting the clock rate for blink, since it should have already been 32k.  That was why he originally moved blink down here and removed it from the table.  Was Olof wrong about that?  Do you know why he thought that it should have already been initted?\n\nI will confirm that if I look at the clock tree (before this CL), blink does seem to be wrong.  Specifically, the relevant section:\n\n clk_32k                        on     4            32768     \n    rtc                         on     2   1        32768     \n    kbc                         on     1   1        32768     \n    blink                       on     1   393208   0         \n   *pll_s                       off    0   1        32768     \n\n...shows \"blink\" at a totally wrong value.",
+      "revId": "36fdb1524c8919e6e242ef88877255f712b4fbb3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
