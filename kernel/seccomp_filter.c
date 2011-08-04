@@ -31,7 +31,6 @@
 #include <linux/slab.h>
 #include <linux/uaccess.h>
 
-#include <asm/syscall.h>
 #include <trace/syscall.h>
 
 /* Pull in *just* to access event_filter->filter_string. */
@@ -88,6 +87,7 @@ static struct syscall_metadata *syscall_nr_to_meta(int nr)
  */
 
 #if defined(CONFIG_FTRACE_SYSCALLS) && defined(CONFIG_PERF_EVENTS)
+#include <asm/syscall.h>
 
 /* Fix up buffer creation to allow the ftrace filter engine to
  * work with seccomp filter events.
