@@ -396,6 +396,7 @@
 #define __NR_fanotify_init		(__NR_SYSCALL_BASE+367)
 #define __NR_fanotify_mark		(__NR_SYSCALL_BASE+368)
 #define __NR_prlimit64			(__NR_SYSCALL_BASE+369)
+#define __NR_syscall_max		369
 
 /*
  * The following SWIs are ARM private.
@@ -474,6 +475,10 @@
  */
 #define __IGNORE_fadvise64_64		1
 #define __IGNORE_migrate_pages		1
+
+#ifndef __ASSEMBLY__
+#define NR_syscalls (__NR_syscall_max + 1)
+#endif
 
 #endif /* __KERNEL__ */
 #endif /* __ASM_ARM_UNISTD_H */
