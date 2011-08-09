@@ -28,6 +28,8 @@ struct squashfs_decompressor {
 	void	(*free)(void *);
 	int	(*decompress)(struct squashfs_sb_info *, void **,
 		struct buffer_head **, int, int, int, int, int);
+	int (*decompress_page)(struct super_block *, void **,
+			int, int, int, int, int);
 	int	id;
 	char	*name;
 	int	supported;
