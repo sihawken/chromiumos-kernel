@@ -1,0 +1,123 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAD3//554\u003d",
+        "filename": "drivers/input/mouse/elantech.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 478,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2011-08-10T16:00:49Z",
+      "side": 1,
+      "message": "No need for rc; just return -1 immediately on error, and return 0 on exit.",
+      "revId": "45df490953adf2b319cbb602417575824987a3c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAD3//56Q\u003d",
+        "filename": "drivers/input/mouse/elantech.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 495,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2011-08-10T16:00:49Z",
+      "side": 1,
+      "message": "align with psmouse",
+      "revId": "45df490953adf2b319cbb602417575824987a3c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAD3//55o\u003d",
+        "filename": "drivers/input/mouse/elantech.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 497,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2011-08-10T16:00:49Z",
+      "side": 1,
+      "message": "return -1;\n\nNo { }",
+      "revId": "45df490953adf2b319cbb602417575824987a3c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAD3//550\u003d",
+        "filename": "drivers/input/mouse/elantech.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 510,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2011-08-10T16:00:49Z",
+      "side": 1,
+      "message": "no label",
+      "revId": "45df490953adf2b319cbb602417575824987a3c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAD3//54s\u003d",
+        "filename": "drivers/input/mouse/elantech.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 553,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2011-08-10T16:00:49Z",
+      "side": 1,
+      "message": "I am confused.  \"If firmware reports resolution, set min to 0\"?\n\nIt looks like you don\u0027t actually read or set the resolution using:\n input_set_abs_res()\n\nPerhaps you mean that the firmware reports the touchpad \"range\" [pixels], not resolution [pixel/mm]?",
+      "revId": "45df490953adf2b319cbb602417575824987a3c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAD3//54E\u003d",
+        "filename": "drivers/input/mouse/elantech.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 565,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2011-08-10T16:00:49Z",
+      "side": 1,
+      "message": "Use local vars, y_min, x_min.",
+      "revId": "45df490953adf2b319cbb602417575824987a3c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAD3//55g\u003d",
+        "filename": "drivers/input/mouse/elantech.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 566,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2011-08-10T16:00:49Z",
+      "side": 1,
+      "message": "align with dev",
+      "revId": "45df490953adf2b319cbb602417575824987a3c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
