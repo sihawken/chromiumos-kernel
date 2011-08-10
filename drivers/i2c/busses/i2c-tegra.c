@@ -148,7 +148,7 @@ struct tegra_i2c_dev {
 	struct completion msg_complete;
 	int msg_err;
 	u8 *msg_buf;
-	size_t msg_buf_remaining;
+	atomic_t msg_buf_remaining;
 	int msg_read;
 	int msg_transfer_complete;
 	bool is_suspended;
@@ -247,38 +247,41 @@ static int tegra_i2c_empty_rx_fifo(struct tegra_i2c_dev *i2c_dev)
 	u32 val;
 	int rx_fifo_avail;
 	u8 *buf = i2c_dev->msg_buf;
-	size_t buf_remaining = i2c_dev->msg_buf_remaining;
 	int words_to_transfer;
+	int bytes_to_transfer;
 
 	val = i2c_readl(i2c_dev, I2C_FIFO_STATUS);
 	rx_fifo_avail = (val & I2C_FIFO_STATUS_RX_MASK) >>
 		I2C_FIFO_STATUS_RX_SHIFT;
 
 	/* Rounds down to not include partial word at the end of buf */
-	words_to_transfer = buf_remaining / BYTES_PER_FIFO_WORD;
+	words_to_transfer = atomic_read(&i2c_dev->msg_buf_remaining) /
+		BYTES_PER_FIFO_WORD;
 	if (words_to_transfer > rx_fifo_avail)
 		words_to_transfer = rx_fifo_avail;
 
+	atomic_sub(words_to_transfer * BYTES_PER_FIFO_WORD,
+		&i2c_dev->msg_buf_remaining);
 	i2c_readsl(i2c_dev, buf, I2C_RX_FIFO, words_to_transfer);
 
 	buf += words_to_transfer * BYTES_PER_FIFO_WORD;
-	buf_remaining -= words_to_transfer * BYTES_PER_FIFO_WORD;
 	rx_fifo_avail -= words_to_transfer;
 
 	/*
 	 * If there is a partial word at the end of buf, handle it manually to
 	 * prevent overwriting past the end of buf
 	 */
-	if (rx_fifo_avail > 0 && buf_remaining > 0) {
-		BUG_ON(buf_remaining > 3);
+	bytes_to_transfer = atomic_read(&i2c_dev->msg_buf_remaining);
+	if (rx_fifo_avail > 0 && bytes_to_transfer > 0) {
+		BUG_ON(bytes_to_transfer > 3);
+		atomic_set(&i2c_dev->msg_buf_remaining, 0);
 		val = i2c_readl(i2c_dev, I2C_RX_FIFO);
-		memcpy(buf, &val, buf_remaining);
-		buf_remaining = 0;
+		memcpy(buf, &val, bytes_to_transfer);
 		rx_fifo_avail--;
 	}
 
-	BUG_ON(rx_fifo_avail > 0 && buf_remaining > 0);
-	i2c_dev->msg_buf_remaining = buf_remaining;
+	BUG_ON(rx_fifo_avail > 0 &&
+		atomic_read(&i2c_dev->msg_buf_remaining) > 0);
 	i2c_dev->msg_buf = buf;
 	return 0;
 }
@@ -288,22 +291,24 @@ static int tegra_i2c_fill_tx_fifo(struct tegra_i2c_dev *i2c_dev)
 	u32 val;
 	int tx_fifo_avail;
 	u8 *buf = i2c_dev->msg_buf;
-	size_t buf_remaining = i2c_dev->msg_buf_remaining;
 	int words_to_transfer;
+	int bytes_to_transfer;
 
 	val = i2c_readl(i2c_dev, I2C_FIFO_STATUS);
 	tx_fifo_avail = (val & I2C_FIFO_STATUS_TX_MASK) >>
 		I2C_FIFO_STATUS_TX_SHIFT;
 
 	/* Rounds down to not include partial word at the end of buf */
-	words_to_transfer = buf_remaining / BYTES_PER_FIFO_WORD;
+	words_to_transfer = atomic_read(&i2c_dev->msg_buf_remaining) /
+		BYTES_PER_FIFO_WORD;
 	if (words_to_transfer > tx_fifo_avail)
 		words_to_transfer = tx_fifo_avail;
 
+	atomic_sub(words_to_transfer * BYTES_PER_FIFO_WORD,
+		&i2c_dev->msg_buf_remaining);
 	i2c_writesl(i2c_dev, buf, I2C_TX_FIFO, words_to_transfer);
 
 	buf += words_to_transfer * BYTES_PER_FIFO_WORD;
-	buf_remaining -= words_to_transfer * BYTES_PER_FIFO_WORD;
 	tx_fifo_avail -= words_to_transfer;
 
 	/*
@@ -311,16 +316,17 @@ static int tegra_i2c_fill_tx_fifo(struct tegra_i2c_dev *i2c_dev)
 	 * prevent reading past the end of buf, which could cross a page
 	 * boundary and fault.
 	 */
-	if (tx_fifo_avail > 0 && buf_remaining > 0) {
-		BUG_ON(buf_remaining > 3);
-		memcpy(&val, buf, buf_remaining);
+	bytes_to_transfer = atomic_read(&i2c_dev->msg_buf_remaining);
+	if (tx_fifo_avail > 0 && bytes_to_transfer > 0) {
+		BUG_ON(bytes_to_transfer > 3);
+		memcpy(&val, buf, bytes_to_transfer);
+		atomic_set(&i2c_dev->msg_buf_remaining, 0);
 		i2c_writel(i2c_dev, val, I2C_TX_FIFO);
-		buf_remaining = 0;
 		tx_fifo_avail--;
 	}
 
-	BUG_ON(tx_fifo_avail > 0 && buf_remaining > 0);
-	i2c_dev->msg_buf_remaining = buf_remaining;
+	BUG_ON(tx_fifo_avail > 0 &&
+		atomic_read(&i2c_dev->msg_buf_remaining) > 0);
 	i2c_dev->msg_buf = buf;
 	return 0;
 }
@@ -448,21 +454,21 @@ static irqreturn_t tegra_i2c_isr(int irq, void *dev_id)
 	}
 
 	if (i2c_dev->msg_read && (status & I2C_INT_RX_FIFO_DATA_REQ)) {
-		if (i2c_dev->msg_buf_remaining)
+		if (atomic_read(&i2c_dev->msg_buf_remaining))
 			tegra_i2c_empty_rx_fifo(i2c_dev);
 		else
 			BUG();
 	}
 
 	if (!i2c_dev->msg_read && (status & I2C_INT_TX_FIFO_DATA_REQ)) {
-		if (i2c_dev->msg_buf_remaining)
+		if (atomic_read(&i2c_dev->msg_buf_remaining))
 			tegra_i2c_fill_tx_fifo(i2c_dev);
 		else
 			tegra_i2c_mask_irq(i2c_dev, I2C_INT_TX_FIFO_DATA_REQ);
 	}
 
 	if ((status & I2C_INT_PACKET_XFER_COMPLETE) &&
-			!i2c_dev->msg_buf_remaining)
+			!atomic_read(&i2c_dev->msg_buf_remaining))
 		complete(&i2c_dev->msg_complete);
 
 	i2c_writel(i2c_dev, status, I2C_INT_STATUS);
@@ -495,7 +501,7 @@ static int tegra_i2c_xfer_msg(struct tegra_i2c_bus *i2c_bus,
 		return -EINVAL;
 
 	i2c_dev->msg_buf = msg->buf;
-	i2c_dev->msg_buf_remaining = msg->len;
+	atomic_set(&i2c_dev->msg_buf_remaining, msg->len);
 	i2c_dev->msg_err = I2C_ERR_NONE;
 	i2c_dev->msg_transfer_complete = 0;
 	i2c_dev->msg_read = (msg->flags & I2C_M_RD);
@@ -528,7 +534,7 @@ static int tegra_i2c_xfer_msg(struct tegra_i2c_bus *i2c_bus,
 	int_mask = I2C_INT_NO_ACK | I2C_INT_ARBITRATION_LOST;
 	if (msg->flags & I2C_M_RD)
 		int_mask |= I2C_INT_RX_FIFO_DATA_REQ;
-	else if (i2c_dev->msg_buf_remaining)
+	else if (atomic_read(&i2c_dev->msg_buf_remaining))
 		int_mask |= I2C_INT_TX_FIFO_DATA_REQ;
 	tegra_i2c_unmask_irq(i2c_dev, int_mask);
 	dev_dbg(i2c_dev->dev, "unmasked irq: %02x\n",
