@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAD3//38U\u003d",
+        "filename": "Documentation/input/elantech.txt",
+        "patchSetId": 2
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2011-08-12T06:39:47Z",
+      "side": 1,
+      "message": "While you are changing this file, you can create a new patch that updates the Contents to include the new chapter \"Differentiating hardware versions\"",
+      "revId": "06d2d395092fe0b0c24f529ad2f954881441d88a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
