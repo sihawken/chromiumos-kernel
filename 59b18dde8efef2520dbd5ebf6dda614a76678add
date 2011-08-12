@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAD3//3sY\u003d",
+        "filename": "arch/arm/kernel/asm-exports.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1000016
+      },
+      "writtenOn": "2011-08-12T16:15:09Z",
+      "side": 1,
+      "message": "I\u0027m not sure all those restrictions are useful for your use case.\nbtw the kernel doesn\u0027t compile with older 3.x gc, so this is not really important.",
+      "revId": "59b18dde8efef2520dbd5ebf6dda614a76678add",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAD3//3uM\u003d",
+        "filename": "arch/arm/kernel/calls.S",
+        "patchSetId": 3
+      },
+      "lineNbr": 382,
+      "author": {
+        "id": 1000016
+      },
+      "writtenOn": "2011-08-12T16:15:09Z",
+      "side": 1,
+      "message": "as the padded syscalls are filled with sys_ni_syscall, I\u0027m not sure this is really needed.\nThere is probably no security impact if the filtering system has a few more not implemented syscall in its bitmaps.",
+      "revId": "59b18dde8efef2520dbd5ebf6dda614a76678add",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
