@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAD3//3qo\u003d",
+        "filename": "arch/arm/kernel/asm-exports.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1000019
+      },
+      "writtenOn": "2011-08-12T16:29:13Z",
+      "side": 1,
+      "message": "Cool - I can drop it. I took it from asm-offsets.c :)",
+      "parentUuid": "AAAAD3//3sY\u003d",
+      "revId": "59b18dde8efef2520dbd5ebf6dda614a76678add",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAD3//3uM\u003d",
         "filename": "arch/arm/kernel/calls.S",
         "patchSetId": 3
@@ -30,6 +48,24 @@
       "writtenOn": "2011-08-12T16:15:09Z",
       "side": 1,
       "message": "as the padded syscalls are filled with sys_ni_syscall, I\u0027m not sure this is really needed.\nThere is probably no security impact if the filtering system has a few more not implemented syscall in its bitmaps.",
+      "revId": "59b18dde8efef2520dbd5ebf6dda614a76678add",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAD3//3q8\u003d",
+        "filename": "arch/arm/kernel/calls.S",
+        "patchSetId": 3
+      },
+      "lineNbr": 382,
+      "author": {
+        "id": 1000019
+      },
+      "writtenOn": "2011-08-12T16:29:13Z",
+      "side": 1,
+      "message": "Thanks - yeah the problem is that I can\u0027t #include this file with .rept and .endr in it.  I can\u0027t easily hide the impact of those when included in a C file :/\n\nOtherwise, I think padding the number is fine since anything up to the padded value may be passed into the kernel",
+      "parentUuid": "AAAAD3//3uM\u003d",
       "revId": "59b18dde8efef2520dbd5ebf6dda614a76678add",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
