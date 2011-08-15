@@ -5,4 +5,9 @@
 / {
         model = "Google Aebl";
         compatible = "google,aebl", "nvidia,tegra250";
+
+	wifi@0 {
+		compatible = "atheros,ath6kl";
+		board-id = "SD32";
+	};
 };
