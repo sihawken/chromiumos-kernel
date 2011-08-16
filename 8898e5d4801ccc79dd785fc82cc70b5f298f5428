@@ -50,6 +50,24 @@
       "revId": "8898e5d4801ccc79dd785fc82cc70b5f298f5428",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAD3//3zM\u003d",
+        "filename": "drivers/input/mouse/elantech.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 499,
+      "author": {
+        "id": 1000769
+      },
+      "writtenOn": "2011-08-16T10:17:54Z",
+      "side": 1,
+      "message": "Thanks for the advice. I will do this accordingly along with v4 hardware patch.",
+      "parentUuid": "AAAAD3//31I\u003d",
+      "revId": "8898e5d4801ccc79dd785fc82cc70b5f298f5428",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
