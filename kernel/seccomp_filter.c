@@ -365,6 +365,22 @@ fail:
 	return ERR_PTR(err);
 }
 
+static void seccomp_filters_drop(struct seccomp_filters *filters, int nr)
+{
+	struct event_filter *filter = btree_remove32(&filters->tree, nr);
+	free_event_filter(filter);
+}
+
+static void seccomp_filters_drop_exec(struct seccomp_filters *filters)
+{
+	if (capable(CAP_SYS_ADMIN))
+		return;
+	seccomp_filters_drop(filters, __NR_execve);
+#ifdef CONFIG_COMPAT
+	seccomp_filters_drop(filters, __NR_seccomp_execve_32);
+#endif
+}
+
 /**
  * seccomp_filters_copy - copies filters from src to dst.
  *
@@ -378,8 +394,7 @@ fail:
  * If @skip is < 0, it is ignored.
  */
 static int seccomp_filters_copy(struct seccomp_filters *dst,
-				struct seccomp_filters *src,
-				int skip)
+				struct seccomp_filters *src)
 {
 	int ret = 0, nr;
 	struct event_filter *ef;
@@ -387,8 +402,6 @@ static int seccomp_filters_copy(struct seccomp_filters *dst,
 
 	btree_for_each_safe32(&src->tree, nr, ef) {
 		struct event_filter *filter = ERR_PTR(-ENOENT);
-		if (nr == skip)
-			continue;
 		if (!IS_ERR(ef)) {
 			filter = alloc_event_filter(nr, get_filter_string(ef));
 			if (IS_ERR(filter)) {
@@ -647,10 +660,6 @@ int seccomp_test_filters(int syscall)
 		goto out;
 	}
 
-	/* execve is never allowed. */
-	if (syscall_is_execve(syscall))
-		goto out;
-
 	filter = btree_lookup32(&filters->tree, syscall);
 	if (!filter)
 		goto out;
@@ -780,9 +789,11 @@ long seccomp_clear_filter(int syscall_nr)
 	}
 
 	/* Copy, but drop the requested entry. */
-	ret = seccomp_filters_copy(filters, orig_filters, syscall_nr);
+	ret = seccomp_filters_copy(filters, orig_filters);
 	if (ret)
 		goto out;
+	seccomp_filters_drop(filters, syscall_nr);
+	seccomp_filters_drop_exec(filters);
 	get_seccomp_filters(filters);  /* simplify the out: path */
 
 	current->seccomp.filters = filters;
@@ -813,9 +824,14 @@ long seccomp_set_filter(int syscall_nr, char *filter)
 {
 	struct seccomp_filters *filters = NULL, *orig_filters = NULL;
 	struct event_filter *ef = NULL;
-	long ret = -EINVAL;
+	long ret = -EACCES;
+
+	/* execve is only allowed for privileged processes. */
+	if (!capable(CAP_SYS_ADMIN) && syscall_is_execve(syscall_nr))
+		goto out;
 
 	mutex_lock(&current->seccomp.filters_guard);
+	ret = -EINVAL;
 	if (!filter)
 		goto out;
 
@@ -849,9 +865,10 @@ long seccomp_set_filter(int syscall_nr, char *filter)
 
 	filters_set_compat(filters);
 	if (orig_filters) {
-		ret = seccomp_filters_copy(filters, orig_filters, -1);
+		ret = seccomp_filters_copy(filters, orig_filters);
 		if (ret)
 			goto out;
+		seccomp_filters_drop_exec(filters);
 	}
 
 	if (!ef)
