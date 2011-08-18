@@ -1,0 +1,140 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAEH//9cs\u003d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1000294
+      },
+      "writtenOn": "2011-08-18T17:15:35Z",
+      "side": 1,
+      "message": "together with the timings",
+      "revId": "c16c3363ee86348517b3069f62b7cf26ed59411b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAEH//9co\u003d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1000294
+      },
+      "writtenOn": "2011-08-18T17:15:35Z",
+      "side": 1,
+      "message": "need bug number",
+      "revId": "c16c3363ee86348517b3069f62b7cf26ed59411b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAEH//9cg\u003d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1000294
+      },
+      "writtenOn": "2011-08-18T17:15:35Z",
+      "side": 1,
+      "message": "what does this mean?\n\nIf manual testing, what did you do and how can someone repeat your steps. This will likely be a few sentences explaining the procedure and what you saw at the end.",
+      "revId": "c16c3363ee86348517b3069f62b7cf26ed59411b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAEH//9cU\u003d",
+        "filename": "arch/arm/lib/bootstage_dt.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1000294
+      },
+      "writtenOn": "2011-08-18T17:15:35Z",
+      "side": 1,
+      "message": "You could simplify this by having\n\nchar *end \u003d buf + size;\n\n (see below also)\n\nAlternatively if you don\u0027t like the \u0027return\u0027 I suggest at the end, you could create a pointer char *ptr \u003d buf and then increment that each time\n\nAt the moment you have three variables to update in the loop - it really shuold be one, or two at the most.",
+      "revId": "c16c3363ee86348517b3069f62b7cf26ed59411b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAEH//9b0\u003d",
+        "filename": "arch/arm/lib/bootstage_dt.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1000294
+      },
+      "writtenOn": "2011-08-18T17:15:35Z",
+      "side": 1,
+      "message": "Better to pass NULL as the last parameter here - is that supported?",
+      "revId": "c16c3363ee86348517b3069f62b7cf26ed59411b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAEH//9cY\u003d",
+        "filename": "arch/arm/lib/bootstage_dt.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1000294
+      },
+      "writtenOn": "2011-08-18T17:15:35Z",
+      "side": 1,
+      "message": "buf +\u003d snprintf(buf, end - buf, ...",
+      "revId": "c16c3363ee86348517b3069f62b7cf26ed59411b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAEH//9cQ\u003d",
+        "filename": "arch/arm/lib/bootstage_dt.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1000294
+      },
+      "writtenOn": "2011-08-18T17:15:35Z",
+      "side": 1,
+      "message": "if (buf \u003e\u003d end)\n   break;",
+      "revId": "c16c3363ee86348517b3069f62b7cf26ed59411b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAEH//9cE\u003d",
+        "filename": "arch/arm/lib/bootstage_dt.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1000294
+      },
+      "writtenOn": "2011-08-18T17:15:35Z",
+      "side": 1,
+      "message": "return size - (end - buf);",
+      "revId": "c16c3363ee86348517b3069f62b7cf26ed59411b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
