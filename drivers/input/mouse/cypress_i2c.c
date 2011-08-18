@@ -1887,15 +1887,22 @@ static int cyapa_i2c_open(struct input_dev *input)
 {
 	struct cyapa_i2c *touch = input_get_drvdata(input);
 	int ret;
+	unsigned long flags;
 
+	spin_lock_irqsave(&touch->lock, flags);
 	if (0 == touch->open_count) {
+		spin_unlock_irqrestore(&touch->lock, flags);
 		ret = cyapa_i2c_reset_config(touch);
 		if (ret < 0) {
 			pr_err("reset i2c trackpad error code, %d.\n", ret);
 			return ret;
 		}
 	}
+	spin_unlock_irqrestore(&touch->lock, flags);
+
+	spin_lock_irqsave(&touch->lock, flags);
 	touch->open_count++;
+	spin_unlock_irqrestore(&touch->lock, flags);
 
 	if (touch->polling_mode_enabled) {
 		/*
@@ -1916,13 +1923,17 @@ static void cyapa_i2c_close(struct input_dev *input)
 	unsigned long flags;
 	struct cyapa_i2c *touch = input_get_drvdata(input);
 
+	spin_lock_irqsave(&touch->lock, flags);
 	touch->open_count--;
-
-	if (0 == touch->open_count) {
-		spin_lock_irqsave(&touch->lock, flags);
-		cancel_delayed_work_sync(&touch->dwork);
+	if (touch->open_count != 0) {
+		if (touch->open_count < 0)
+			touch->open_count = 0;
 		spin_unlock_irqrestore(&touch->lock, flags);
+		return;
 	}
+	spin_unlock_irqrestore(&touch->lock, flags);
+
+	cancel_delayed_work_sync(&touch->dwork);
 }
 
 static struct cyapa_i2c *cyapa_i2c_touch_create(struct i2c_client *client)
