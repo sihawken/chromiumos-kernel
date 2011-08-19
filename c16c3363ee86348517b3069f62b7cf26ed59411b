@@ -124,6 +124,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAEH//84c\u003d",
+        "filename": "arch/arm/lib/bootstage_dt.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1000574
+      },
+      "writtenOn": "2011-08-19T01:30:29Z",
+      "side": 1,
+      "message": "We need to keep checking the remaining size, which is used by snprintf/scnprintf. If you hate I use tot_len and has it updated in each iteration, I can use a pointer to the beginning of the buffer, but I don\u0027t feel much difference.",
+      "parentUuid": "AAAAEH//9cU\u003d",
+      "revId": "c16c3363ee86348517b3069f62b7cf26ed59411b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAEH//9b0\u003d",
         "filename": "arch/arm/lib/bootstage_dt.c",
         "patchSetId": 3
@@ -135,6 +153,24 @@
       "writtenOn": "2011-08-18T17:15:35Z",
       "side": 1,
       "message": "Better to pass NULL as the last parameter here - is that supported?",
+      "revId": "c16c3363ee86348517b3069f62b7cf26ed59411b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAEH//848\u003d",
+        "filename": "arch/arm/lib/bootstage_dt.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1000574
+      },
+      "writtenOn": "2011-08-19T01:30:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "AAAAEH//9b0\u003d",
       "revId": "c16c3363ee86348517b3069f62b7cf26ed59411b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
