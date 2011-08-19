@@ -69,6 +69,24 @@
       "revId": "6fc9113a5f29759ceb60113369b06ba25aea21dd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAEH//82c\u003d",
+        "filename": "init/bootstage.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1000574
+      },
+      "writtenOn": "2011-08-19T02:08:10Z",
+      "side": 1,
+      "message": "If the array is static at the beginning, I can\u0027t simply move all bootstages read from the device tree to the array. It\u0027s possible that u-boot has quite a few bootstages. or I use another array to store the bootstages from device tree. Otherwise, the order of bootstages will be messed up.",
+      "parentUuid": "AAAAEH//824\u003d",
+      "revId": "6fc9113a5f29759ceb60113369b06ba25aea21dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
