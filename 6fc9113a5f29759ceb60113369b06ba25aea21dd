@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAEH//84Q\u003d",
+        "filename": "arch/arm/lib/bootstage_dt.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1000153
+      },
+      "writtenOn": "2011-08-19T01:35:34Z",
+      "side": 1,
+      "message": "I don\u0027t see a corresponding of_node_put(node); anywhere which I\u0027m pretty sure you need. You should probably put it after the for_each loop",
+      "revId": "6fc9113a5f29759ceb60113369b06ba25aea21dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAEH//84g\u003d",
+        "filename": "init/bootstage.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1000153
+      },
+      "writtenOn": "2011-08-19T01:35:34Z",
+      "side": 1,
+      "message": "Since all platforms don\u0027t have a dt why is this going into what I think is the architecture neutral part of the bootstage code?  Or will this function suceed even on architectures which don\u0027t use dt?  In any case I\u0027m not sure I understand why it\u0027s in the bootstage_read function.. why not bootstage_init?",
+      "revId": "6fc9113a5f29759ceb60113369b06ba25aea21dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
