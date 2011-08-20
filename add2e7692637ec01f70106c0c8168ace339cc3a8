@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAEH//8H4\u003d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1000393
+      },
+      "writtenOn": "2011-08-20T00:51:54Z",
+      "side": 1,
+      "message": "Are you worrying that since lp0_vec is currently inside that hole, kernel may start using it before tegra_reserve()?\nIt is a concern, but in reality, tegra_reserve() is called very early in kernel, and I am testing an u-boot that sets \"mem\u003d1024M@0M\", and lp0_vec is not been destroyed before tegra_reserve() is called.",
+      "parentUuid": "AAAAEH//8I0\u003d",
+      "revId": "add2e7692637ec01f70106c0c8168ace339cc3a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAEH//8Iw\u003d",
         "filename": "arch/arm/mach-tegra/common.c",
         "patchSetId": 2
@@ -30,6 +48,24 @@
       "writtenOn": "2011-08-20T00:25:31Z",
       "side": 1,
       "message": "why are all the other sizes parameters to this function, but this one isn\u0027t?",
+      "revId": "add2e7692637ec01f70106c0c8168ace339cc3a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAEH//8Ic\u003d",
+        "filename": "arch/arm/mach-tegra/common.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 283,
+      "author": {
+        "id": 1000393
+      },
+      "writtenOn": "2011-08-20T00:51:54Z",
+      "side": 1,
+      "message": "tegra_lp0_vec_size and tegra_lp0_vec_stare are from cmdline \"lp0_vec\u003d0x2000@0x1c406000\", from the current u-boot.\n\nThe lp0_vec_size can only be specified by u-boot, because it creates the warm_boot code.",
+      "parentUuid": "AAAAEH//8Iw\u003d",
       "revId": "add2e7692637ec01f70106c0c8168ace339cc3a8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
