@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAEH//8I0\u003d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1000262
+      },
+      "writtenOn": "2011-08-20T00:25:31Z",
+      "side": 1,
+      "message": "If you don\u0027t leave a hole in the memory map, how can you guarnatee the kernel doesn\u0027t start using that memory before tegra_reserve() gets called?",
+      "revId": "add2e7692637ec01f70106c0c8168ace339cc3a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAEH//8Iw\u003d",
+        "filename": "arch/arm/mach-tegra/common.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 283,
+      "author": {
+        "id": 1000262
+      },
+      "writtenOn": "2011-08-20T00:25:31Z",
+      "side": 1,
+      "message": "why are all the other sizes parameters to this function, but this one isn\u0027t?",
+      "revId": "add2e7692637ec01f70106c0c8168ace339cc3a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
