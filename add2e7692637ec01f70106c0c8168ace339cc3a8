@@ -37,6 +37,57 @@
     },
     {
       "key": {
+        "uuid": "AAAAEH//7dw\u003d",
+        "filename": "arch/arm/mach-tegra/board-seaboard-panel.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 521,
+      "author": {
+        "id": 1000195
+      },
+      "writtenOn": "2011-08-22T22:32:53Z",
+      "side": 1,
+      "message": "Check if res is NULL before dereferencing it, and you can probably stick this in the (!err) block below",
+      "revId": "add2e7692637ec01f70106c0c8168ace339cc3a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAEH//7dc\u003d",
+        "filename": "arch/arm/mach-tegra/board-seaboard.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1371,
+      "author": {
+        "id": 1000195
+      },
+      "writtenOn": "2011-08-22T22:32:53Z",
+      "side": 1,
+      "message": "I never understood what this is about; can you flesh out the comment please?  Why does this increase \"safety\"?",
+      "revId": "add2e7692637ec01f70106c0c8168ace339cc3a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAEH//7dg\u003d",
+        "filename": "arch/arm/mach-tegra/board-seaboard.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1373,
+      "author": {
+        "id": 1000195
+      },
+      "writtenOn": "2011-08-22T22:32:53Z",
+      "side": 1,
+      "message": "10MB is wasteful.  We currently use 0x97f680 (1368 x 910 * 4 * 2).  That could probably be changed to just 0x4bfb40 now that we don\u0027t arbitrarily bloat y_virtual by 2, but 0x97f680 is probably good for this change.  If tegra_reserve() doesn\u0027t like non-page-aligned sizes, it can round up (as a separate precursor change to this one).",
+      "revId": "add2e7692637ec01f70106c0c8168ace339cc3a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAEH//8Iw\u003d",
         "filename": "arch/arm/mach-tegra/common.c",
         "patchSetId": 2
@@ -66,6 +117,40 @@
       "side": 1,
       "message": "tegra_lp0_vec_size and tegra_lp0_vec_stare are from cmdline \"lp0_vec\u003d0x2000@0x1c406000\", from the current u-boot.\n\nThe lp0_vec_size can only be specified by u-boot, because it creates the warm_boot code.",
       "parentUuid": "AAAAEH//8Iw\u003d",
+      "revId": "add2e7692637ec01f70106c0c8168ace339cc3a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAEH//7eo\u003d",
+        "filename": "arch/arm/mach-tegra/common.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 291,
+      "author": {
+        "id": 1000195
+      },
+      "writtenOn": "2011-08-22T22:32:53Z",
+      "side": 1,
+      "message": "Also check if carveout_size \u003c memblock_end_of_DRAM()?\n\n(same for the rest)",
+      "revId": "add2e7692637ec01f70106c0c8168ace339cc3a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAEH//7b0\u003d",
+        "filename": "arch/arm/mach-tegra/common.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 349,
+      "author": {
+        "id": 1000195
+      },
+      "writtenOn": "2011-08-22T22:32:53Z",
+      "side": 1,
+      "message": "I think this would be more legible if it were split out into 6 separate pr_info()s with if () conditionals instead of ternary operators.",
       "revId": "add2e7692637ec01f70106c0c8168ace339cc3a8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
