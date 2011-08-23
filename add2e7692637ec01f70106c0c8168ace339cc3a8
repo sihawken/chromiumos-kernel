@@ -55,6 +55,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAEH//67w\u003d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1000393
+      },
+      "writtenOn": "2011-08-23T18:01:57Z",
+      "side": 1,
+      "message": "Kernel will not use carveout (@0x38000000, as it is removed from physical memory). Also, it will not use lp0_vec (as it is reserved), and FB (@0x37600000, as it is removed from the bottom of physical memory).\n\nFrom the kernel log (based on 10MB of FB):\n[    0.000000] Tegra reserved memory:\n[    0.000000] LP0:                    1c406000 - 1c407fff\n[    0.000000] Bootloader framebuffer: 00000000 - 00000000\n[    0.000000] Framebuffer:            37600000 - 37ffffff\n[    0.000000] 2nd Framebuffer:        00000000 - 00000000\n[    0.000000] Carveout:               38000000 - 3fffffff\n\nAnd, the memblock with u-boot of \"mem\u003d384M@0M, nvmem\u003d128M@384M, mem\u003d512M@512M\":\n# cat /sys/kernel/debug/memblock/memory\n   0: 0x00000000..0x17ffffff\n   1: 0x20000000..0x375fffff\n# cat /sys/kernel/debug/memblock/reserved\n   0: 0x00000000..0x00000fff\n   1: 0x00004000..0x0067023b\n   2: 0x1c406000..0x1c407fff\n   3: 0x35ff4000..0x35ffffff\n\nThe memblock with \"mem\u003d1024M@0M\" u-boot:\n# cat /sys/kernel/debug/memblock/memory\n   0: 0x00000000..0x375fffff\n# cat /sys/kernel/debug/memblock/reserved\n   0: 0x00000000..0x00000fff\n   1: 0x00004000..0x0067023b\n   2: 0x1c406000..0x1c407fff\n   3: 0x35ff4000..0x35ffffff",
+      "parentUuid": "AAAAEH//6/4\u003d",
+      "revId": "add2e7692637ec01f70106c0c8168ace339cc3a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAEH//7dw\u003d",
         "filename": "arch/arm/mach-tegra/board-seaboard-panel.c",
         "patchSetId": 2
@@ -100,6 +118,24 @@
       "writtenOn": "2011-08-22T22:32:53Z",
       "side": 1,
       "message": "10MB is wasteful.  We currently use 0x97f680 (1368 x 910 * 4 * 2).  That could probably be changed to just 0x4bfb40 now that we don\u0027t arbitrarily bloat y_virtual by 2, but 0x97f680 is probably good for this change.  If tegra_reserve() doesn\u0027t like non-page-aligned sizes, it can round up (as a separate precursor change to this one).",
+      "revId": "add2e7692637ec01f70106c0c8168ace339cc3a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAEH//7Ss\u003d",
+        "filename": "arch/arm/mach-tegra/board-seaboard.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1373,
+      "author": {
+        "id": 1000393
+      },
+      "writtenOn": "2011-08-23T18:01:57Z",
+      "side": 1,
+      "message": "Robert,\nShould it be 1366, not 1368?",
+      "parentUuid": "AAAAEH//7dg\u003d",
       "revId": "add2e7692637ec01f70106c0c8168ace339cc3a8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
