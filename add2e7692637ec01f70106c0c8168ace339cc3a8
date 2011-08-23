@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAEH//6/4\u003d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1000262
+      },
+      "writtenOn": "2011-08-23T16:42:12Z",
+      "side": 1,
+      "message": "I would love to get rid of the requirement that u-boot and kernel need to be in sync about size and location of carveout.  I just want to make sure that we do the due diligence to make sure the tegra_reserve() is called before the kernel initializes the rest of the address space.  Can you dump the address map of a running system to make sure the kernel doesn\u0027t see the carveout region as regular memory?",
+      "parentUuid": "AAAAEH//8H4\u003d",
+      "revId": "add2e7692637ec01f70106c0c8168ace339cc3a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAEH//7dw\u003d",
         "filename": "arch/arm/mach-tegra/board-seaboard-panel.c",
         "patchSetId": 2
