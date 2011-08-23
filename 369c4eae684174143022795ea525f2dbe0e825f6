@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAEH//7G4\u003d",
+        "filename": "drivers/input/mouse/elantech.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2011-08-23T07:30:13Z",
+      "side": 1,
+      "message": "I would leave ETP_XMIN_V2 \u0026 ETP_YXMIN_V2.\n\nAlso, if fuzz is useful, the recommended way to use it is to set the fuzz parameter when calling input_set_abs_params().",
+      "revId": "369c4eae684174143022795ea525f2dbe0e825f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
