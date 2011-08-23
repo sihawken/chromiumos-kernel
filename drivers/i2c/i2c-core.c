@@ -42,6 +42,8 @@
 
 #include "i2c-core.h"
 
+#define CREATE_TRACE_POINTS
+#include <trace/events/i2c.h>
 
 /* core_lock protects i2c_adapter_idr, and guarantees
    that device detection, deletion of detected devices, and attach_adapter
@@ -2060,6 +2062,40 @@ static s32 i2c_smbus_xfer_emulated(struct i2c_adapter *adapter, u16 addr,
 	return 0;
 }
 
+/* Log all transactions with ftrace */
+void i2c_trace_smbus_xfer(struct i2c_adapter *adapter, u16 addr,
+			  unsigned short flags, char read_write,
+			  u8 command, int protocol,
+			  union i2c_smbus_data *data, s32 result)
+{
+	switch (protocol) {
+	case I2C_SMBUS_QUICK:
+		trace_i2c_smbus_quick(adapter->nr, addr, read_write, result);
+		break;
+	case I2C_SMBUS_BYTE:
+		trace_i2c_smbus_byte(adapter->nr, addr, read_write,
+				     command, result);
+		break;
+	case I2C_SMBUS_BYTE_DATA:
+		trace_i2c_smbus_byte_data(adapter->nr, addr, command,
+					  read_write, data->byte, result);
+		break;
+	case I2C_SMBUS_WORD_DATA:
+		trace_i2c_smbus_word_data(adapter->nr, addr, command,
+					  read_write, data->word, result);
+		break;
+	case I2C_SMBUS_BLOCK_DATA:
+		trace_i2c_smbus_block_data(adapter->nr, addr, command,
+					   read_write, data->block, result);
+		break;
+	case I2C_SMBUS_I2C_BLOCK_DATA:
+		trace_i2c_smbus_i2c_block_data(adapter->nr, addr, command,
+					       read_write, data->block, result);
+		break;
+	}
+}
+EXPORT_SYMBOL(i2c_trace_smbus_xfer);
+
 /**
  * i2c_smbus_xfer - execute SMBus protocol operations
  * @adapter: Handle to I2C bus
@@ -2102,6 +2138,9 @@ s32 i2c_smbus_xfer(struct i2c_adapter *adapter, u16 addr, unsigned short flags,
 	} else
 		res = i2c_smbus_xfer_emulated(adapter, addr, flags, read_write,
 					      command, protocol, data);
+
+	i2c_trace_smbus_xfer(adapter, addr, flags, read_write,
+			     command, protocol, data, res);
 
 	return res;
 }
