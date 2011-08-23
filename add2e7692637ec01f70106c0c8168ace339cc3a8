@@ -90,6 +90,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAEH//6to\u003d",
+        "filename": "arch/arm/mach-tegra/board-seaboard-panel.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 521,
+      "author": {
+        "id": 1000393
+      },
+      "writtenOn": "2011-08-23T21:23:41Z",
+      "side": 1,
+      "message": "Will do in the next patchset.",
+      "parentUuid": "AAAAEH//7dw\u003d",
+      "revId": "add2e7692637ec01f70106c0c8168ace339cc3a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAEH//7dc\u003d",
         "filename": "arch/arm/mach-tegra/board-seaboard.c",
         "patchSetId": 2
@@ -101,6 +119,24 @@
       "writtenOn": "2011-08-22T22:32:53Z",
       "side": 1,
       "message": "I never understood what this is about; can you flesh out the comment please?  Why does this increase \"safety\"?",
+      "revId": "add2e7692637ec01f70106c0c8168ace339cc3a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAEH//6tU\u003d",
+        "filename": "arch/arm/mach-tegra/board-seaboard.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1371,
+      "author": {
+        "id": 1000393
+      },
+      "writtenOn": "2011-08-23T21:23:41Z",
+      "side": 1,
+      "message": "This is copied from Ventana\u0027s code.\nI think this is because that the first 4k bytes are used by ARM\u0027s reset/interrupt vectors. By reserving the 4k, it is safer that kernel won\u0027t step into this range.",
+      "parentUuid": "AAAAEH//7dc\u003d",
       "revId": "add2e7692637ec01f70106c0c8168ace339cc3a8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -194,6 +230,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAEH//6tQ\u003d",
+        "filename": "arch/arm/mach-tegra/common.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 291,
+      "author": {
+        "id": 1000393
+      },
+      "writtenOn": "2011-08-23T21:23:41Z",
+      "side": 1,
+      "message": "Will do in the next patchset.",
+      "parentUuid": "AAAAEH//7eo\u003d",
+      "revId": "add2e7692637ec01f70106c0c8168ace339cc3a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAEH//7b0\u003d",
         "filename": "arch/arm/mach-tegra/common.c",
         "patchSetId": 2
@@ -205,6 +259,24 @@
       "writtenOn": "2011-08-22T22:32:53Z",
       "side": 1,
       "message": "I think this would be more legible if it were split out into 6 separate pr_info()s with if () conditionals instead of ternary operators.",
+      "revId": "add2e7692637ec01f70106c0c8168ace339cc3a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAEH//6tI\u003d",
+        "filename": "arch/arm/mach-tegra/common.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 349,
+      "author": {
+        "id": 1000393
+      },
+      "writtenOn": "2011-08-23T21:23:41Z",
+      "side": 1,
+      "message": "Will do in the next patch set.",
+      "parentUuid": "AAAAEH//7b0\u003d",
       "revId": "add2e7692637ec01f70106c0c8168ace339cc3a8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
