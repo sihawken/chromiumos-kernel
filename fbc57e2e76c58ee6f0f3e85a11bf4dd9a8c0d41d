@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAEH//7MA\u003d",
+        "filename": "init/bootstage.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1000294
+      },
+      "writtenOn": "2011-08-23T05:17:18Z",
+      "side": 1,
+      "message": "*/ on new line",
+      "revId": "fbc57e2e76c58ee6f0f3e85a11bf4dd9a8c0d41d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAEH//7L0\u003d",
+        "filename": "init/bootstage.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1000294
+      },
+      "writtenOn": "2011-08-23T05:17:18Z",
+      "side": 1,
+      "message": "Should you not use a single memmove() for this, rather than a for loop?",
+      "revId": "fbc57e2e76c58ee6f0f3e85a11bf4dd9a8c0d41d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAEH//7Lw\u003d",
+        "filename": "init/bootstage.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 243,
+      "author": {
+        "id": 1000294
+      },
+      "writtenOn": "2011-08-23T05:17:18Z",
+      "side": 1,
+      "message": "What is this actually for? Need to expand the comment I think.",
+      "revId": "fbc57e2e76c58ee6f0f3e85a11bf4dd9a8c0d41d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAEH//7Ls\u003d",
+        "filename": "init/bootstage.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 247,
+      "author": {
+        "id": 1000294
+      },
+      "writtenOn": "2011-08-23T05:17:18Z",
+      "side": 1,
+      "message": "Remove this printk now/",
+      "revId": "fbc57e2e76c58ee6f0f3e85a11bf4dd9a8c0d41d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
