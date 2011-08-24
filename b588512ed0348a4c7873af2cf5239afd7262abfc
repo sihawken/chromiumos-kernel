@@ -36,6 +36,23 @@
     },
     {
       "key": {
+        "uuid": "AAAAEH//5ws\u003d",
+        "filename": "arch/arm/mach-tegra/board-seaboard.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1379,
+      "author": {
+        "id": 1000066
+      },
+      "writtenOn": "2011-08-24T23:57:58Z",
+      "side": 1,
+      "message": "Here we use 1366*910, but the board-seaboard-panel.c used 1368*910.  Our particular systems have 1366*768 pixels.  At least kaen and aebl do.",
+      "revId": "b588512ed0348a4c7873af2cf5239afd7262abfc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAEH//564\u003d",
         "filename": "arch/arm/mach-tegra/common.c",
         "patchSetId": 3

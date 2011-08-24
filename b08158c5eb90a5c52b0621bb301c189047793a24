@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAEH//5xE\u003d",
+        "filename": "arch/arm/mach-tegra/board-seaboard-panel.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 248,
+      "author": {
+        "id": 1000066
+      },
+      "writtenOn": "2011-08-24T23:57:58Z",
+      "side": 0,
+      "message": "I am not sure where this comes from, but the 1368*910 here changes to 1366*910 in board-seaboard.c.  Our particular systems have 1366*768 pixels.",
+      "revId": "b08158c5eb90a5c52b0621bb301c189047793a24",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
