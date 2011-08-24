@@ -143,6 +143,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAEH//5xg\u003d",
+        "filename": "arch/arm/mach-tegra/board-seaboard.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1371,
+      "author": {
+        "id": 1000195
+      },
+      "writtenOn": "2011-08-24T23:48:55Z",
+      "side": 1,
+      "message": "Thanks.  It would be awesome if that were in a comment.",
+      "parentUuid": "AAAAEH//6tU\u003d",
+      "revId": "add2e7692637ec01f70106c0c8168ace339cc3a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAEH//7dg\u003d",
         "filename": "arch/arm/mach-tegra/board-seaboard.c",
         "patchSetId": 2
@@ -172,6 +190,24 @@
       "side": 1,
       "message": "Robert,\nShould it be 1366, not 1368?",
       "parentUuid": "AAAAEH//7dg\u003d",
+      "revId": "add2e7692637ec01f70106c0c8168ace339cc3a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAEH//5xY\u003d",
+        "filename": "arch/arm/mach-tegra/board-seaboard.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1373,
+      "author": {
+        "id": 1000195
+      },
+      "writtenOn": "2011-08-24T23:48:55Z",
+      "side": 1,
+      "message": "We\u0027ve been using 1368, due to it being divisible by 8 (a traditional restriction for display hardware).",
+      "parentUuid": "AAAAEH//7Ss\u003d",
       "revId": "add2e7692637ec01f70106c0c8168ace339cc3a8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
