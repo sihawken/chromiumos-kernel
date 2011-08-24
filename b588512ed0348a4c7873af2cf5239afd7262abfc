@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAEH//57Y\u003d",
+        "filename": "arch/arm/mach-tegra/board-seaboard-panel.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 522,
+      "author": {
+        "id": 1000262
+      },
+      "writtenOn": "2011-08-24T21:13:08Z",
+      "side": 1,
+      "message": "The logic flow is really hard to follow here, with the reuse of err and the return under the nested ifs.  Can you change it to have a fail: label at the end of the function and use goto?  That will eliminate much of the unnecessary indentation too.",
+      "revId": "b588512ed0348a4c7873af2cf5239afd7262abfc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAEH//57I\u003d",
+        "filename": "arch/arm/mach-tegra/board-seaboard.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 739,
+      "author": {
+        "id": 1000262
+      },
+      "writtenOn": "2011-08-24T21:13:08Z",
+      "side": 1,
+      "message": "Why did this change in the latest patch?",
+      "revId": "b588512ed0348a4c7873af2cf5239afd7262abfc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAEH//564\u003d",
+        "filename": "arch/arm/mach-tegra/common.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 297,
+      "author": {
+        "id": 1000262
+      },
+      "writtenOn": "2011-08-24T21:13:08Z",
+      "side": 1,
+      "message": "way too much indentation here and this function is already too long.  Please split out into helper functions.",
+      "revId": "b588512ed0348a4c7873af2cf5239afd7262abfc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
