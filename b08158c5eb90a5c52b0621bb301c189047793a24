@@ -16,6 +16,24 @@
       "revId": "b08158c5eb90a5c52b0621bb301c189047793a24",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAEH//5vg\u003d",
+        "filename": "arch/arm/mach-tegra/board-seaboard-panel.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 248,
+      "author": {
+        "id": 1000393
+      },
+      "writtenOn": "2011-08-25T00:09:03Z",
+      "side": 0,
+      "message": "I think we want to allocate a big enough framebuffer for all boards. Arthur has the most pixels (1366 * 910),so it is used for the formula. And, Robert just responded to my question about 1366 vs. 1368. His answer is that 1368 is divisible by8.\nSo I will change the equation to be 1368*910*4*2 in board-seaboard.c",
+      "parentUuid": "AAAAEH//5xE\u003d",
+      "revId": "b08158c5eb90a5c52b0621bb301c189047793a24",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
