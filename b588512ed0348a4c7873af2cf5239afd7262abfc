@@ -124,6 +124,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAEH//5Ik\u003d",
+        "filename": "arch/arm/mach-tegra/common.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 285,
+      "author": {
+        "id": 1000393
+      },
+      "writtenOn": "2011-08-25T22:23:30Z",
+      "side": 1,
+      "message": "On the 2nd thought, I can not use memblock_remove. The lp0_vec is specified by u-boot, I can only reserve it, so the area won\u0027t be used by kernel.",
+      "parentUuid": "AAAAEH//5Qk\u003d",
+      "revId": "b588512ed0348a4c7873af2cf5239afd7262abfc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAEH//564\u003d",
         "filename": "arch/arm/mach-tegra/common.c",
         "patchSetId": 3
