@@ -89,6 +89,23 @@
     },
     {
       "key": {
+        "uuid": "AAAAEH//5UM\u003d",
+        "filename": "arch/arm/mach-tegra/common.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 285,
+      "author": {
+        "id": 1000066
+      },
+      "writtenOn": "2011-08-25T20:10:24Z",
+      "side": 1,
+      "message": "From what I see of memblock_reserve(), it adds this region to the reserved list, but it does _not_ remove it from the memory list.  I therefore suspect it will get eventually corrupted as regular system memory.\nSo do we want to instead memblock_remove() as we do with the other regions?",
+      "revId": "b588512ed0348a4c7873af2cf5239afd7262abfc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAEH//564\u003d",
         "filename": "arch/arm/mach-tegra/common.c",
         "patchSetId": 3
