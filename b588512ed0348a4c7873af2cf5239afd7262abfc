@@ -36,6 +36,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAEH//5vQ\u003d",
+        "filename": "arch/arm/mach-tegra/board-seaboard.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 739,
+      "author": {
+        "id": 1000393
+      },
+      "writtenOn": "2011-08-25T00:16:14Z",
+      "side": 1,
+      "message": "I did a rebase before the patchset #3.\nAnd this is from the result of that rebase.",
+      "parentUuid": "AAAAEH//57I\u003d",
+      "revId": "b588512ed0348a4c7873af2cf5239afd7262abfc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAEH//5ws\u003d",
         "filename": "arch/arm/mach-tegra/board-seaboard.c",
         "patchSetId": 3
