@@ -103,6 +103,74 @@
       "revId": "b588512ed0348a4c7873af2cf5239afd7262abfc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAEH//5cE\u003d",
+        "filename": "arch/arm/mach-tegra/common.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 300,
+      "author": {
+        "id": 1000066
+      },
+      "writtenOn": "2011-08-25T17:30:23Z",
+      "side": 1,
+      "message": "tegra_grhost_aperture \u003d tegra_carveout_start \u003d mem_start;\nSee explanation below.",
+      "revId": "b588512ed0348a4c7873af2cf5239afd7262abfc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAEH//5cM\u003d",
+        "filename": "arch/arm/mach-tegra/common.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 317,
+      "author": {
+        "id": 1000066
+      },
+      "writtenOn": "2011-08-25T17:30:23Z",
+      "side": 1,
+      "message": "tegra_grhost_aperture \u003d tegra_fb2_start \u003d mem_start;",
+      "revId": "b588512ed0348a4c7873af2cf5239afd7262abfc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAEH//5cQ\u003d",
+        "filename": "arch/arm/mach-tegra/common.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 335,
+      "author": {
+        "id": 1000066
+      },
+      "writtenOn": "2011-08-25T17:30:23Z",
+      "side": 1,
+      "message": "tegra_grhost_aperture \u003d tegra_fb_start \u003d mem_start;",
+      "revId": "b588512ed0348a4c7873af2cf5239afd7262abfc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAEH//5cU\u003d",
+        "filename": "arch/arm/mach-tegra/common.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 352,
+      "author": {
+        "id": 1000066
+      },
+      "writtenOn": "2011-08-25T17:30:23Z",
+      "side": 1,
+      "message": "This tegra_grhost_aperture logic is a bit convoluted.\nI do not see where this variable is used.\nBut if we are trying to set it to the lowest of tegra_*_start, it can more clearly be set in each of the \"success\" cases above.",
+      "revId": "b588512ed0348a4c7873af2cf5239afd7262abfc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
