@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAEH//4UA\u003d",
+        "filename": "arch/arm/mach-tegra/board-seaboard-panel.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 532,
+      "author": {
+        "id": 1000066
+      },
+      "writtenOn": "2011-08-26T23:50:15Z",
+      "side": 1,
+      "message": "nit: the resource settings immediately below are related to disp1, not disp2.  So move them up to immediately below this \"}\", and place the blank line above the disp2 work below.",
+      "revId": "c171b88cf074056544dd90285be80a771ca7459f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAEH//4Tg\u003d",
+        "filename": "arch/arm/mach-tegra/common.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 310,
+      "author": {
+        "id": 1000066
+      },
+      "writtenOn": "2011-08-26T23:50:15Z",
+      "side": 1,
+      "message": "Still not sure this is adequate.\nIt seems to me this adds it to the reserved heap, but it does not remove it from the memory heap.  Doesn\u0027t that mean it will still be used?\nI will investigate more next week.",
+      "revId": "c171b88cf074056544dd90285be80a771ca7459f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAEH//4To\u003d",
+        "filename": "arch/arm/mach-tegra/common.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 323,
+      "author": {
+        "id": 1000066
+      },
+      "writtenOn": "2011-08-26T23:50:15Z",
+      "side": 1,
+      "message": "Fine.  I still do not see tegra_grhost_aperture used anywhere.  But I am ok leaving it here since removing it is a separate issue.",
+      "revId": "c171b88cf074056544dd90285be80a771ca7459f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
