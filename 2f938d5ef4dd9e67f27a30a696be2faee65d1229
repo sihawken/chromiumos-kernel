@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAEX///Q8\u003d",
+        "filename": "drivers/input/mouse/elantech.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 420,
+      "author": {
+        "id": 1000759
+      },
+      "writtenOn": "2011-08-30T14:12:27Z",
+      "side": 1,
+      "message": "if (etd-\u003eparitycheck \u0026\u0026 !elantech_packet_check_v1(psmouse)){\n            elantech_packet_dump(psmouse-\u003epacket, psmouse-\u003epktsize);\n            return PSMOUSE_BAD_DATA;\n}\n\n\nIf data type is PSMOUSE_BAD_DATA, here the data could dump detail data. Is this a good idea?",
+      "revId": "2f938d5ef4dd9e67f27a30a696be2faee65d1229",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
