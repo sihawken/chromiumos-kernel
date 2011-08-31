@@ -29,8 +29,17 @@ struct preserved_ftr {
 	unsigned int	ksize;
 	unsigned int	usize;
 };
+
+#define KEYSTASH_LEN	32
+
+struct keystash {
+	unsigned int magic;
+	unsigned char buf[KEYSTASH_LEN];
+};
+
 static struct preserved *preserved;
 static struct preserved_ftr *preserved_ftr;
+static struct keystash *stash;
 
 static bool preserved_was_reserved;
 static DEFINE_MUTEX(preserved_mutex);
@@ -42,6 +51,8 @@ static DEFINE_MUTEX(preserved_mutex);
  *  CONFIG_PRESERVED_RAM_START - default 0x00f00000 on x86 (15MB)
  *  CONFIG_PRESERVED_RAM_SIZE  - default 0x00100000 (1MB)
  *
+ *  Layout:
+ *  | preserved ... ... ... ... ... preserved_ftr keystash |
  */
 static unsigned long preserved_start = CONFIG_PRESERVED_RAM_START;
 static unsigned long preserved_size = CONFIG_PRESERVED_RAM_SIZE;
@@ -78,6 +89,14 @@ static bool preserved_is_valid(void)
 		preserved_bufsize)
 		return true;
 
+	return false;
+}
+
+static bool keystash_is_valid(void)
+{
+	if (preserved_was_reserved &&
+	    stash->magic == DEBUGFS_MAGIC)
+		return true;
 	return false;
 }
 
@@ -311,6 +330,59 @@ static const struct file_operations utrace_operations = {
 	.write	= utrace_write,
 };
 
+
+static ssize_t keystash_read(struct file *file, char __user *buf,
+                             size_t count, loff_t *ppos)
+{
+	loff_t pos = *ppos;
+	size_t n;
+	int error = -ENOSYS;
+	mutex_lock(&preserved_mutex);
+	if (!keystash_is_valid()) {
+		error = -ENXIO;
+		goto out;
+	}
+
+	error = -EINVAL;
+	n = min(count, sizeof(stash->buf));
+	if (pos > sizeof(stash->buf))
+		/* No way this is valid */
+		goto out;
+	n = min(n, sizeof(stash->buf) - pos);
+
+	error = -EFAULT;
+	if (copy_to_user(buf, stash->buf, n))
+		goto out;
+
+	pos += n;
+	*ppos = pos;
+	error = n;
+out:
+	mutex_unlock(&preserved_mutex);
+	return error;
+}
+
+static ssize_t keystash_write(struct file *file, const char __user *buf,
+                              size_t count, loff_t *ppos)
+{
+	size_t n = min(count, sizeof(stash->buf));
+	int error = -EFAULT;
+	mutex_lock(&preserved_mutex);
+	if (copy_from_user(stash->buf, buf, n))
+		goto out;
+	stash->magic = DEBUGFS_MAGIC;
+
+	error = n;
+out:
+	mutex_unlock(&preserved_mutex);
+	return error;
+}
+
+static const struct file_operations keystash_ops = {
+	.read  = keystash_read,
+	.write = keystash_write,
+};
+
 static void kcrash_append(unsigned int log_size)
 {
 	int excess = preserved_ftr->usize + preserved_ftr->ksize +
@@ -438,7 +510,7 @@ static bool __init preserved_is_reserved(void)
 		return 0;
 	}
 	kcrash_res.start = preserved_start;
-	kcrash_res.end = preserved_start + preserved_size - 1;
+	kcrash_res.end = preserved_start + preserved_size - 1 - sizeof(*stash);
 	insert_resource(&iomem_resource, &kcrash_res);
 #elif defined CONFIG_X86
 	/* On x86 this memory is assumed already reserved, so check it */
@@ -497,15 +569,19 @@ static int __init preserved_init(void)
 						dir, NULL, &kcrash_operations);
 			debugfs_create_file("utrace", S_IFREG|S_IRUSR|S_IWUGO,
 						dir, NULL, &utrace_operations);
+			debugfs_create_file("keystash", S_IFREG|S_IRUSR|S_IWUSR,
+			                        dir, NULL, &keystash_ops);
 		}
 
 		/* get our pointers set up, now we know where the area is */
 		/* FIXME(sjg): change to use ioremap() and accessors */
 		preserved = __va(preserved_start);
 		preserved_ftr = __va(preserved_start + preserved_size -
-			sizeof(*preserved_ftr));
+			sizeof(*preserved_ftr) - sizeof(*stash));
+		stash = __va(preserved_start + preserved_size -
+		        sizeof(*stash));
 		preserved_bufsize = preserved_size - sizeof(preserved) -
-			sizeof(*preserved_ftr);
+			sizeof(*preserved_ftr) - sizeof(*stash);
 
 		pr_info("preserved: reserved %luMB at %#lx (virtual %p)\n",
 		       preserved_size >> 20, preserved_start, preserved);
