@@ -16,6 +16,24 @@
       "revId": "6bbc22465c1b7633ac0a8b9ac25d38a0770f698c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAEX//+U0\u003d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1000291
+      },
+      "writtenOn": "2011-08-31T20:40:07Z",
+      "side": 1,
+      "message": "Yes, will amend commit msg.",
+      "parentUuid": "AAAAEX//+cY\u003d",
+      "revId": "6bbc22465c1b7633ac0a8b9ac25d38a0770f698c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
