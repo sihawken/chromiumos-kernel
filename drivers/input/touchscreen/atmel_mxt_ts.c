@@ -1,4 +1,5 @@
 //hello
+//hello2
 /*
  * Atmel maXTouch Touchscreen driver
  *
