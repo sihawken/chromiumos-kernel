@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAEX//9K8\u003d",
+        "filename": "drivers/net/usb/gobi/qcusbnet.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 208,
+      "author": {
+        "id": 1000022
+      },
+      "writtenOn": "2011-09-02T16:12:38Z",
+      "side": 1,
+      "message": "you can just say \u0027missing endpoint(s) %u %u\u0027 or whatever",
+      "revId": "d5d5dfa9b35c0e913fadcbd04a9ec8a94279ff0c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
