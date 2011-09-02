@@ -16,6 +16,24 @@
       "revId": "d5d5dfa9b35c0e913fadcbd04a9ec8a94279ff0c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAEX//9H4\u003d",
+        "filename": "drivers/net/usb/gobi/qcusbnet.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 208,
+      "author": {
+        "id": 1000516
+      },
+      "writtenOn": "2011-09-02T17:04:29Z",
+      "side": 1,
+      "message": "No, I can\u0027t.  I will be printing in-\u003edesc.bEndpointAddress.  If in is NULL, that will segfault.",
+      "parentUuid": "AAAAEX//9K8\u003d",
+      "revId": "d5d5dfa9b35c0e913fadcbd04a9ec8a94279ff0c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
