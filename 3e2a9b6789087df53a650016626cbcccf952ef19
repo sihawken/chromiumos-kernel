@@ -16,6 +16,40 @@
       "revId": "3e2a9b6789087df53a650016626cbcccf952ef19",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAEX//8so\u003d",
+        "filename": "include/linux/netdevice.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 905,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2011-09-03T00:07:15Z",
+      "side": 1,
+      "message": "This doesn\u0027t seem right. Adding a define that the rest of the system doesn\u0027t use could cause problems (if another driver is backported that relies on it).\n\nIt\u0027s better to remove the use of this define in the driver.",
+      "revId": "3e2a9b6789087df53a650016626cbcccf952ef19",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAEX//8sc\u003d",
+        "filename": "include/linux/netdevice.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 926,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2011-09-03T00:07:15Z",
+      "side": 1,
+      "message": "I guess this is more harmless since it doesn\u0027t add new values, but it would still be safer to just change the driver.",
+      "revId": "3e2a9b6789087df53a650016626cbcccf952ef19",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
