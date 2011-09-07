@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAEX//7u8\u003d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000291
+      },
+      "writtenOn": "2011-09-07T17:20:57Z",
+      "side": 1,
+      "message": "convention is to prefix kernel config changes with \"CHROMIUM: config: \"; please check git log for examples\n\nas Will said, please explain why this is being added (especially to all platforms)",
+      "revId": "af37d7789df93ef47565a9aa731720e6b921105f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
