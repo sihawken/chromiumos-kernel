@@ -1449,15 +1449,15 @@ static void _tegra_dc_disable(struct tegra_dc *dc)
 
 	disable_irq(dc->irq);
 
+	if (dc->out && dc->out->disable)
+		dc->out->disable();
+
 	if (dc->out_ops && dc->out_ops->disable)
 		dc->out_ops->disable(dc);
 
 	clk_disable(dc->emc_clk);
 	clk_disable(dc->clk);
 	tegra_dvfs_set_rate(dc->clk, 0);
-
-	if (dc->out && dc->out->disable)
-		dc->out->disable();
 
 	/* flush any pending syncpt waits */
 	for (i = 0; i < dc->n_windows; i++) {
