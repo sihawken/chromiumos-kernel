@@ -38,6 +38,7 @@
 #include "board-seaboard.h"
 #include "power.h"
 
+static bool rgb_is_enabled;
 static int panel_is_enabled;
 static u64 rtc_ms_at_panel_off;
 /**
@@ -147,7 +148,8 @@ static void seaboard_bl_notify_after(struct device *unused, int brightness)
 		panel_is_enabled = 0;
 	} else if (!panel_is_enabled && brightness) {
 		tegra_msleep(panel_timings.en_pwm_en_bl_ms);
-		gpio_set_value(TEGRA_GPIO_BACKLIGHT, 1);
+		if (rgb_is_enabled)
+			gpio_set_value(TEGRA_GPIO_BACKLIGHT, 1);		
 		panel_is_enabled = 1;
 	}
 }
@@ -174,6 +176,24 @@ static struct platform_device seaboard_backlight_device = {
 		.platform_data = &seaboard_backlight_data,
 	},
 };
+
+static int seaboard_panel_enable(void)
+{
+	if (panel_is_enabled) {
+		msleep(300);
+		gpio_set_value(TEGRA_GPIO_BACKLIGHT, 1);
+	}	
+	rgb_is_enabled = true;
+	return 0;
+}
+
+static int seaboard_panel_disable(void)
+{
+	rgb_is_enabled = false;
+	gpio_set_value(TEGRA_GPIO_BACKLIGHT, 0);
+	msleep(200);
+	return 0;
+}
 
 static int seaboard_set_hdmi_power(bool enable)
 {
@@ -379,6 +399,8 @@ static struct tegra_dc_out seaboard_disp1_out = {
 
 	.modes		= seaboard_panel_modes,
 	.n_modes	= ARRAY_SIZE(seaboard_panel_modes),
+	.enable		= seaboard_panel_enable,
+	.disable	= seaboard_panel_disable,
 };
 
 static struct tegra_dc_out seaboard_disp2_out = {

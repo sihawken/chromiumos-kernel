@@ -74,6 +74,8 @@ void tegra_dc_rgb_enable(struct tegra_dc *dc)
 			DC_CMD_DISPLAY_POWER_CONTROL);
 
 	tegra_dc_writel(dc, DISP_CTRL_MODE_C_DISPLAY, DC_CMD_DISPLAY_COMMAND);
+	tegra_dc_writel(dc, GENERAL_ACT_REQ << 8, DC_CMD_STATE_CONTROL);
+	tegra_dc_writel(dc, GENERAL_ACT_REQ, DC_CMD_STATE_CONTROL);
 
 	tegra_dc_write_table(dc, tegra_dc_rgb_enable_pintable);
 }
