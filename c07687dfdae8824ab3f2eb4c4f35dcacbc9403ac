@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAFn//+Q8\u003d",
+        "filename": "arch/arm/mach-tegra/board-seaboard-panel.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1000214
+      },
+      "writtenOn": "2011-09-22T14:42:20Z",
+      "side": 1,
+      "message": "As this is a noop on asymptote, might it be better to just do a conditional on board here?\nolof - thoughts?  I know you don\u0027t like device-specific code but I\u0027m worried that someone looking later will see this code and assume it does something on asymptote when it just toggles an unconnected gpio line",
+      "revId": "c07687dfdae8824ab3f2eb4c4f35dcacbc9403ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
