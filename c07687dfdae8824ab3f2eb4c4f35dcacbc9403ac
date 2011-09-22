@@ -34,6 +34,24 @@
       "revId": "c07687dfdae8824ab3f2eb4c4f35dcacbc9403ac",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAFn//930\u003d",
+        "filename": "arch/arm/mach-tegra/board-seaboard-panel.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2011-09-22T20:57:22Z",
+      "side": 1,
+      "message": "As a middle-of-the-road approach, a comment saying this is a nop on asymptote could be argued, but this is ok either way.",
+      "parentUuid": "AAAAFn//938\u003d",
+      "revId": "c07687dfdae8824ab3f2eb4c4f35dcacbc9403ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
