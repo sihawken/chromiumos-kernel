@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAFn//+Jw\u003d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2011-09-22T17:11:24Z",
+      "side": 1,
+      "message": "Last nit: Since we made improvements, it\u0027s not a clean cherry pick.  Still good to reference the orignal, but shouldn\u0027t use this syntax.\n\n...one other thing is that you could have avoided some of the abandon / recreation by reusing the old change ID (I8c4cf5ff077922c3a9dac4d9110912756576f067).  That would have caused gerrit to re-use the original CL.",
+      "revId": "a98bf4ea66650968e14e839d484245bf94bb3d11",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
