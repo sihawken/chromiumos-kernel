@@ -296,7 +296,7 @@ struct cyapa_i2c {
 	spinlock_t miscdev_spinlock;
 	/* synchronize accessing and updating file->f_pos. */
 	struct mutex misc_mutex;
-	int misc_open_count;
+	atomic_t misc_open_count;
 	/* indicate interrupt enabled by cyapa driver. */
 	bool irq_enabled;
 	/* indicate interrupt enabled by trackpad device. */
@@ -313,7 +313,7 @@ struct cyapa_i2c {
 	spinlock_t lock;
 	int no_data_count;
 	int scan_ms;
-	int open_count;
+	atomic_t open_count;
 
 	int irq;
 	/* driver using polling mode if failed to request irq. */
@@ -659,34 +659,25 @@ error:
  */
 static int cyapa_misc_open(struct inode *inode, struct file *file)
 {
-	int count;
-	unsigned long flags;
 	struct cyapa_i2c *touch = global_touch;
 
 	if (touch == NULL)
 		return -ENODEV;
 	file->private_data = (void *)touch;
 
-	spin_lock_irqsave(&touch->miscdev_spinlock, flags);
-	if (touch->misc_open_count) {
-		spin_unlock_irqrestore(&touch->miscdev_spinlock, flags);
+	if (atomic_inc_return(&touch->misc_open_count) > 1) {
+		atomic_dec(&touch->misc_open_count);
 		return -EBUSY;
 	}
-	count = ++touch->misc_open_count;
-	spin_unlock_irqrestore(&touch->miscdev_spinlock, flags);
 
 	return 0;
 }
 
 static int cyapa_misc_close(struct inode *inode, struct file *file)
 {
-	int count;
-	unsigned long flags;
 	struct cyapa_i2c *touch = (struct cyapa_i2c *)file->private_data;
 
-	spin_lock_irqsave(&touch->miscdev_spinlock, flags);
-	count = --touch->misc_open_count;
-	spin_unlock_irqrestore(&touch->miscdev_spinlock, flags);
+	atomic_dec(&touch->misc_open_count);
 
 	return 0;
 }
@@ -1885,17 +1876,18 @@ static irqreturn_t cyapa_i2c_irq(int irq, void *dev_id)
 
 static int cyapa_i2c_open(struct input_dev *input)
 {
-	struct cyapa_i2c *touch = input_get_drvdata(input);
 	int ret;
+	struct cyapa_i2c *touch = input_get_drvdata(input);
 
-	if (0 == touch->open_count) {
+	/* do reset config only when opened for the first time. */
+	if (atomic_inc_return(&touch->open_count) == 1) {
 		ret = cyapa_i2c_reset_config(touch);
 		if (ret < 0) {
+			atomic_dec(&touch->open_count);
 			pr_err("reset i2c trackpad error code, %d.\n", ret);
 			return ret;
 		}
 	}
-	touch->open_count++;
 
 	if (touch->polling_mode_enabled) {
 		/*
@@ -1913,16 +1905,10 @@ static int cyapa_i2c_open(struct input_dev *input)
 
 static void cyapa_i2c_close(struct input_dev *input)
 {
-	unsigned long flags;
 	struct cyapa_i2c *touch = input_get_drvdata(input);
 
-	touch->open_count--;
-
-	if (0 == touch->open_count) {
-		spin_lock_irqsave(&touch->lock, flags);
+	if (atomic_dec_and_test(&touch->open_count))
 		cancel_delayed_work_sync(&touch->dwork);
-		spin_unlock_irqrestore(&touch->lock, flags);
-	}
 }
 
 static struct cyapa_i2c *cyapa_i2c_touch_create(struct i2c_client *client)
@@ -1937,12 +1923,12 @@ static struct cyapa_i2c *cyapa_i2c_touch_create(struct i2c_client *client)
 
 	touch->scan_ms = touch->pdata->report_rate ?
 		(1000 / touch->pdata->report_rate) : 0;
-	touch->open_count = 0;
 	touch->client = client;
 	touch->polling_mode_enabled = false;
 	global_touch = touch;
 	touch->fw_work_mode = CYAPA_BOOTLOAD_MODE;
-	touch->misc_open_count = 0;
+	atomic_set(&touch->misc_open_count, 0);
+	atomic_set(&touch->open_count, 0);
 	sema_init(&touch->reg_io_sem, 1);
 	spin_lock_init(&touch->miscdev_spinlock);
 	mutex_init(&touch->misc_mutex);
