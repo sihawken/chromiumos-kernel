@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAFn//6oo\u003d",
+        "filename": "drivers/net/wireless/ath/ath9k/rc.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 820,
+      "author": {
+        "id": 1000291
+      },
+      "writtenOn": "2011-09-29T00:56:38Z",
+      "side": 1,
+      "message": "this comment isn\u0027t correct; but then again the commit msg doesn\u0027t jibe w/ the code either",
+      "revId": "ffb5254db5a59d29a34312cd4cb496109e504f36",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAFn//6ok\u003d",
+        "filename": "drivers/net/wireless/ath/ath9k/rc.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 824,
+      "author": {
+        "id": 1000291
+      },
+      "writtenOn": "2011-09-29T00:56:38Z",
+      "side": 1,
+      "message": "not sure per \u003e 45 corresponds to what the commit msg says is intended but this all heuristic anyway; what really matters is that we drop down to CCK when we\u0027re having trouble",
+      "revId": "ffb5254db5a59d29a34312cd4cb496109e504f36",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
