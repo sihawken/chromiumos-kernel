@@ -1403,8 +1403,9 @@ static bool _tegra_dc_enable(struct tegra_dc *dc)
 
 	tegra_dc_io_start(dc);
 
-	if (dc->out && dc->out->enable)
-		dc->out->enable();
+	if (dc->out->type == TEGRA_DC_OUT_HDMI)
+		if (dc->out && dc->out->enable)
+			dc->out->enable();
 
 	tegra_dc_setup_clk(dc, dc->clk);
 
@@ -1419,6 +1420,10 @@ static bool _tegra_dc_enable(struct tegra_dc *dc)
 
 	if (dc->out_ops && dc->out_ops->enable)
 		dc->out_ops->enable(dc);
+
+	if (dc->out->type == TEGRA_DC_OUT_RGB)
+		if (dc->out && dc->out->enable)
+			dc->out->enable();
 
 	/* force a full blending update */
 	dc->blend.z[0] = -1;
