@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAFn//5wY\u003d",
+        "filename": "arch/arm/mach-tegra/board-seaboard.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1000393
+      },
+      "writtenOn": "2011-09-30T20:44:20Z",
+      "side": 1,
+      "message": "Nit: You do not need to purposely set this field to 0.\nSame for the following xcvr_effect line.",
+      "revId": "9db8f3c73e714e6b8bfa1fff15a3d406b00147c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAFn//5wU\u003d",
+        "filename": "arch/arm/mach-tegra/board-seaboard.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1176,
+      "author": {
+        "id": 1000393
+      },
+      "writtenOn": "2011-09-30T20:44:20Z",
+      "side": 1,
+      "message": "Could you put some comments here for setting it to 13?",
+      "revId": "9db8f3c73e714e6b8bfa1fff15a3d406b00147c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAFn//5wQ\u003d",
+        "filename": "arch/arm/mach-tegra/usb_phy.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 198,
+      "author": {
+        "id": 1000393
+      },
+      "writtenOn": "2011-09-30T20:44:20Z",
+      "side": 1,
+      "message": "Nit: You do not need to purposely set this field to 0. Same for the following xcvr_effect line.",
+      "revId": "9db8f3c73e714e6b8bfa1fff15a3d406b00147c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
