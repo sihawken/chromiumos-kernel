@@ -1382,7 +1382,7 @@ static int cyapa_determine_firmware_gen(struct cyapa_i2c *touch)
 static int cyapa_get_query_data(struct cyapa_i2c *touch)
 {
 	unsigned long flags;
-	char query_data[40];
+	unsigned char query_data[40];
 	int query_bytes;
 	int ret_read_size;
 	int i;
