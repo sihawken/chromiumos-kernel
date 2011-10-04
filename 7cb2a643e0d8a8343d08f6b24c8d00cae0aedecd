@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAFn//4uo\u003d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2011-10-04T16:17:04Z",
+      "side": 1,
+      "message": "CHROMIUM: efi: \u003c..\u003e",
+      "revId": "7cb2a643e0d8a8343d08f6b24c8d00cae0aedecd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
