@@ -313,12 +313,10 @@ struct cyapa_i2c {
 	/* synchronize access to dwork. */
 	spinlock_t lock;
 	int no_data_count;
-	int scan_ms;
 	int open_count;
 
 	int irq;
-	/* driver using polling mode if failed to request irq. */
-	bool polling_mode_enabled;
+
 	struct cyapa_platform_data *pdata;
 	unsigned short data_base_offset;
 	unsigned short control_base_offset;
@@ -430,8 +428,7 @@ static void cyapa_enable_irq(struct cyapa_i2c *touch)
 	unsigned long flags;
 
 	spin_lock_irqsave(&touch->miscdev_spinlock, flags);
-	if (!touch->polling_mode_enabled &&
-		touch->bl_irq_enable &&
+	if (touch->bl_irq_enable &&
 		!touch->irq_enabled) {
 		touch->irq_enabled = true;
 		enable_irq(touch->irq);
@@ -444,8 +441,7 @@ static void cyapa_disable_irq(struct cyapa_i2c *touch)
 	unsigned long flags;
 
 	spin_lock_irqsave(&touch->miscdev_spinlock, flags);
-	if (!touch->polling_mode_enabled &&
-		touch->bl_irq_enable &&
+	if (touch->bl_irq_enable &&
 		touch->irq_enabled) {
 		touch->irq_enabled = false;
 		disable_irq(touch->irq);
@@ -458,16 +454,11 @@ static void cyapa_bl_enable_irq(struct cyapa_i2c *touch)
 	unsigned long flags;
 
 	spin_lock_irqsave(&touch->miscdev_spinlock, flags);
-	if (touch->polling_mode_enabled)
-		goto out;
-
 	touch->bl_irq_enable = true;
 	if (!touch->irq_enabled) {
 		touch->irq_enabled = true;
 		enable_irq(touch->irq);
 	}
-
-out:
 	spin_unlock_irqrestore(&touch->miscdev_spinlock, flags);
 }
 
@@ -476,16 +467,11 @@ static void cyapa_bl_disable_irq(struct cyapa_i2c *touch)
 	unsigned long flags;
 
 	spin_lock_irqsave(&touch->miscdev_spinlock, flags);
-	if (touch->polling_mode_enabled)
-		goto out;
-
 	touch->bl_irq_enable = false;
 	if (touch->irq_enabled) {
 		touch->irq_enabled = false;
 		disable_irq(touch->irq);
 	}
-
-out:
 	spin_unlock_irqrestore(&touch->miscdev_spinlock, flags);
 }
 
@@ -1786,27 +1772,8 @@ static bool cyapa_i2c_get_input(struct cyapa_i2c *touch)
 static unsigned long cyapa_i2c_adjust_delay(struct cyapa_i2c *touch,
 		bool have_data)
 {
-	unsigned long delay, nodata_count_thres;
-
-	if (!touch->polling_mode_enabled) {
-		delay = msecs_to_jiffies(CYAPA_THREAD_IRQ_SLEEP_MSECS);
-		return round_jiffies_relative(delay);
-	}
-
-	if (touch->scan_ms <= 0)
-		touch->scan_ms = CYAPA_POLLING_REPORTRATE_DEFAULT;
-	delay = touch->pdata->polling_interval_time_active;
-	if (have_data) {
-		touch->no_data_count = 0;
-	} else {
-		nodata_count_thres =
-			CYAPA_NO_DATA_THRES / touch->scan_ms;
-		if (touch->no_data_count < nodata_count_thres)
-			touch->no_data_count++;
-		else
-			delay = CYAPA_NO_DATA_SLEEP_MSECS;
-	}
-	return msecs_to_jiffies(delay);
+	unsigned long delay = msecs_to_jiffies(CYAPA_THREAD_IRQ_SLEEP_MSECS);
+	return round_jiffies_relative(delay);
 }
 
 /* Work Handler */
@@ -1845,8 +1812,6 @@ static void cyapa_i2c_work_handler(struct work_struct *work)
 		 * we try to reset and reconfigure the trackpad.
 		 */
 		delay = cyapa_i2c_adjust_delay(touch, have_data);
-		if (touch->polling_mode_enabled)
-			cyapa_i2c_reschedule_work(touch, delay);
 	}
 
 	return;
@@ -1869,7 +1834,7 @@ static void cyapa_i2c_reschedule_work(struct cyapa_i2c *touch,
 	 * when switching from operational mode
 	 * to bootloader mode.
 	 */
-	if (touch->polling_mode_enabled || touch->bl_irq_enable)
+	if (touch->bl_irq_enable)
 		schedule_delayed_work(&touch->dwork, delay);
 
 	spin_unlock_irqrestore(&touch->lock, flags);
@@ -1898,17 +1863,6 @@ static int cyapa_i2c_open(struct input_dev *input)
 	}
 	touch->open_count++;
 
-	if (touch->polling_mode_enabled) {
-		/*
-		 * In polling mode, by default, initialize the polling interval
-		 * to CYAPA_NO_DATA_SLEEP_MSECS,
-		 * Once data is read, the polling rate will be automatically
-		 * increased.
-		 */
-		cyapa_i2c_reschedule_work(touch,
-			msecs_to_jiffies(CYAPA_NO_DATA_SLEEP_MSECS));
-	}
-
 	return 0;
 }
 
@@ -1936,11 +1890,8 @@ static struct cyapa_i2c *cyapa_i2c_touch_create(struct i2c_client *client)
 
 	touch->pdata = (struct cyapa_platform_data *)client->dev.platform_data;
 
-	touch->scan_ms = touch->pdata->report_rate ?
-		(1000 / touch->pdata->report_rate) : 0;
 	touch->open_count = 0;
 	touch->client = client;
-	touch->polling_mode_enabled = false;
 	global_touch = touch;
 	touch->fw_work_mode = CYAPA_BOOTLOAD_MODE;
 	touch->misc_open_count = 0;
@@ -2145,22 +2096,15 @@ static void cyapa_probe_detect_work_handler(struct work_struct *work)
 			CYAPA_I2C_NAME,
 			touch);
 	if (ret) {
-		pr_warning("IRQ request failed: %d, "
-			"falling back to polling mode.\n", ret);
-
-		spin_lock_irqsave(&touch->miscdev_spinlock, flags);
-		touch->polling_mode_enabled = true;
-		touch->bl_irq_enable = false;
-		touch->irq_enabled = false;
-		spin_unlock_irqrestore(&touch->miscdev_spinlock, flags);
-	} else {
-		spin_lock_irqsave(&touch->miscdev_spinlock, flags);
-		touch->polling_mode_enabled = false;
-		touch->bl_irq_enable = false;
-		touch->irq_enabled = true;
-		enable_irq_wake(touch->irq);
-		spin_unlock_irqrestore(&touch->miscdev_spinlock, flags);
+		pr_err("IRQ request failed: %d\n, ", ret);
+		goto out_probe_err;
 	}
+
+	spin_lock_irqsave(&touch->miscdev_spinlock, flags);
+	touch->bl_irq_enable = false;
+	touch->irq_enabled = true;
+	enable_irq_wake(touch->irq);
+	spin_unlock_irqrestore(&touch->miscdev_spinlock, flags);
 
 	/*
 	 * reconfig trackpad depending on platform setting.
@@ -2310,13 +2254,14 @@ static int __devinit cyapa_i2c_probe(struct i2c_client *client,
 
 	touch->detect_wq = create_singlethread_workqueue("cyapa_detect_wq");
 	if (!touch->detect_wq) {
-		pr_err("failed to create cyapa trackpad detect workqueue.\n");
+		ret = -ENOMEM;
+		pr_err("cyapa: failed to create trackpad detect workqueue.\n");
 		goto err_mem_free;
 	}
 
 	ret = cyapa_probe_detect(touch);
 	if (ret < 0) {
-		pr_err("cyapa i2c trackpad device detect failed, %d\n", ret);
+		pr_err("cyapa: trackpad device detect failed, %d\n", ret);
 		goto err_mem_free;
 	}
 
@@ -2339,10 +2284,8 @@ static int __devexit cyapa_i2c_remove(struct i2c_client *client)
 
 	cancel_delayed_work_sync(&touch->dwork);
 
-	if (!touch->polling_mode_enabled) {
-		disable_irq_wake(touch->irq);
-		free_irq(touch->irq, touch);
-	}
+	disable_irq_wake(touch->irq);
+	free_irq(touch->irq, touch);
 
 	if (touch->input) {
 		if (touch->input->mt)
