@@ -75,6 +75,11 @@ int pwm_config(struct pwm_device *pwm, int duty_ns, int period_ns)
 	 * ticks per (1 << PWM_DUTY_WIDTH) cycles.
 	 */
 	c = duty_ns * ((1 << PWM_DUTY_WIDTH) - 1);
+
+	/* Be sure to round to the nearest integer after dividing by period.
+	 * Adjust by adding divisor/2.
+	 */
+	c += (period_ns / 2);
 	do_div(c, period_ns);
 
 	val = (u32)c << PWM_DUTY_SHIFT;
