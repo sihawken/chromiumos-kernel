@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAFn//vIQ\u003d",
+        "filename": "chromeos/scripts/kernelconfig",
+        "patchSetId": 1
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2011-10-21T00:03:52Z",
+      "side": 1,
+      "message": "The indentation above looks to be off since you took away an if statement but didn\u0027t un-indent the body of it.",
+      "revId": "71e3d85fc4d5c1b21a139976991b3d0667454ebf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAFn//vIg\u003d",
+        "filename": "chromeos/scripts/kernelconfig",
+        "patchSetId": 1
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2011-10-21T00:03:52Z",
+      "side": 1,
+      "message": "If you do cp here the common.config will be around in case someone aborts the script. It\u0027s probably better to mv it.",
+      "revId": "71e3d85fc4d5c1b21a139976991b3d0667454ebf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAFn//vIM\u003d",
+        "filename": "chromeos/scripts/prepareconfig",
+        "patchSetId": 1
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2011-10-21T00:03:52Z",
+      "side": 1,
+      "message": "nit: having arch here is redundant, really. Maybe just an ${archconfdir}/common.config would be sufficient?",
+      "revId": "71e3d85fc4d5c1b21a139976991b3d0667454ebf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
