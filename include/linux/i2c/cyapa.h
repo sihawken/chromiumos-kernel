@@ -37,6 +37,7 @@ enum cyapa_gen {
 struct cyapa_platform_data {
 	enum cyapa_gen gen;  /* trackpad firmware generation. */
 
+	__u8 smbus;
 	/* the gpio id used for interrupt to notify host data is ready. */
 	__s16 irq_gpio;
 };
