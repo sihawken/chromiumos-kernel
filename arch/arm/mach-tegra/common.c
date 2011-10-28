@@ -378,4 +378,22 @@ void __init tegra_reserve(unsigned long carveout_size, unsigned long fb_size,
 		pr_info("Carveout:               %08lx - %08lx\n",
 			tegra_carveout_start,
 			tegra_carveout_start + tegra_carveout_size - 1);
+
+	/*
+	 * reserve memory for RAMOOPS if configured.
+	 */
+#if defined(CONFIG_CHROMEOS_RAMOOPS_RAM_START) && \
+    defined(CONFIG_CHROMEOS_RAMOOPS_RAM_SIZE)
+	if (memblock_reserve(CONFIG_CHROMEOS_RAMOOPS_RAM_START,
+			     CONFIG_CHROMEOS_RAMOOPS_RAM_SIZE)) {
+		pr_err("Failed to reserve ramoops %08x@%08x from memory\n",
+			CONFIG_CHROMEOS_RAMOOPS_RAM_SIZE,
+			CONFIG_CHROMEOS_RAMOOPS_RAM_START);
+	} else {
+		pr_info("Ramoops:                %08x - %08x\n",
+			CONFIG_CHROMEOS_RAMOOPS_RAM_START, 
+			CONFIG_CHROMEOS_RAMOOPS_RAM_START +
+			CONFIG_CHROMEOS_RAMOOPS_RAM_SIZE - 1);
+	}
+#endif
 }
