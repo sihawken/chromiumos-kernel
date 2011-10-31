@@ -2197,6 +2197,18 @@ static void cyapa_probe_detect_work_handler(struct work_struct *work)
 		dev_err(dev, "check and exit bootloader failed.\n");
 		goto out_probe_err;
 	}
+	if (cyapa->smbus) {
+		struct cyapa_trackpad_run_mode run_mode;
+		/*
+		 * smbus trackpads may initially come up in bootloader mode
+		 * and thus only support i2c commands. Switch to
+		 * operational mode at probe.
+		 */
+		run.rev_cmd = CYAPA_CMD_IDLE_TO_APP;
+		ret = cyapa_send_mode_switch_cmd(cyapa, &run_mode);
+		if (ret)
+			dev_warn(dev, "failed to switch to app mode.\n");
+	}
 
 	/*
 	 * set irq number for interrupt mode.
