@@ -1,0 +1,89 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAGH//+08\u003d",
+        "filename": "drivers/input/mouse/cyapa.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 542,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2011-10-31T14:48:22Z",
+      "side": 1,
+      "message": "Is this actually used?",
+      "revId": "b9c6bce69ed1b36485699f7bc40ad6d2c6af5f4a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAGH//+04\u003d",
+        "filename": "drivers/input/mouse/cyapa.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 575,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2011-10-31T14:48:22Z",
+      "side": 1,
+      "message": "Is this actually used?",
+      "revId": "b9c6bce69ed1b36485699f7bc40ad6d2c6af5f4a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAGH//+1w\u003d",
+        "filename": "drivers/input/mouse/cyapa.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 781,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2011-10-31T14:48:22Z",
+      "side": 1,
+      "message": "I\u0027d rather see this move inside a function that hides the stream/bl \u0026 smbus/gen2/gen3 complexity:\n  ret \u003d cyapa_read_tp_status(cyapa, \u0026status);",
+      "revId": "b9c6bce69ed1b36485699f7bc40ad6d2c6af5f4a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAGH//+1s\u003d",
+        "filename": "drivers/input/mouse/cyapa.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 846,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2011-10-31T14:48:22Z",
+      "side": 1,
+      "message": "Convert to a function:\n  cyapa_soft_reset(cyapa)",
+      "revId": "b9c6bce69ed1b36485699f7bc40ad6d2c6af5f4a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAGH//+0s\u003d",
+        "filename": "drivers/input/mouse/cyapa.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1203,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2011-10-31T14:48:22Z",
+      "side": 1,
+      "message": "This shouldn\u0027t need length, either.",
+      "revId": "b9c6bce69ed1b36485699f7bc40ad6d2c6af5f4a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
