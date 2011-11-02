@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAGH//9vw\u003d",
+        "filename": "drivers/input/mouse/cyapa.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 542,
+      "author": {
+        "id": 1000298
+      },
+      "writtenOn": "2011-11-02T01:20:50Z",
+      "side": 1,
+      "message": "Read byte and write byte may be used for set_power_mode. I have not converted these to using these functions yet as the power mode command hasn\u0027t been put into the table yet. Save for a future CL.",
+      "parentUuid": "AAAAGH//+08\u003d",
+      "revId": "b9c6bce69ed1b36485699f7bc40ad6d2c6af5f4a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAGH//+04\u003d",
         "filename": "drivers/input/mouse/cyapa.c",
         "patchSetId": 2
@@ -30,6 +48,24 @@
       "writtenOn": "2011-10-31T14:48:22Z",
       "side": 1,
       "message": "Is this actually used?",
+      "revId": "b9c6bce69ed1b36485699f7bc40ad6d2c6af5f4a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAGH//9v0\u003d",
+        "filename": "drivers/input/mouse/cyapa.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 575,
+      "author": {
+        "id": 1000298
+      },
+      "writtenOn": "2011-11-02T01:20:50Z",
+      "side": 1,
+      "message": "We can potential use this function in place of reg_write_block in send_mode_switch_cmd. I haven\u0027t gotten to cleaning those up yet. Save for a future CL.",
+      "parentUuid": "AAAAGH//+04\u003d",
       "revId": "b9c6bce69ed1b36485699f7bc40ad6d2c6af5f4a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAGH//9vk\u003d",
+        "filename": "drivers/input/mouse/cyapa.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 781,
+      "author": {
+        "id": 1000298
+      },
+      "writtenOn": "2011-11-02T01:20:50Z",
+      "side": 1,
+      "message": "I can do this in another CL.",
+      "parentUuid": "AAAAGH//+1w\u003d",
+      "revId": "b9c6bce69ed1b36485699f7bc40ad6d2c6af5f4a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAGH//+1s\u003d",
         "filename": "drivers/input/mouse/cyapa.c",
         "patchSetId": 2
@@ -70,6 +124,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAGH//9vs\u003d",
+        "filename": "drivers/input/mouse/cyapa.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 846,
+      "author": {
+        "id": 1000298
+      },
+      "writtenOn": "2011-11-02T01:20:50Z",
+      "side": 1,
+      "message": "I can do this in another CL. Lets just replace",
+      "parentUuid": "AAAAGH//+1s\u003d",
+      "revId": "b9c6bce69ed1b36485699f7bc40ad6d2c6af5f4a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAGH//+0s\u003d",
         "filename": "drivers/input/mouse/cyapa.c",
         "patchSetId": 2
@@ -81,6 +153,24 @@
       "writtenOn": "2011-10-31T14:48:22Z",
       "side": 1,
       "message": "This shouldn\u0027t need length, either.",
+      "revId": "b9c6bce69ed1b36485699f7bc40ad6d2c6af5f4a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAGH//+VU\u003d",
+        "filename": "drivers/input/mouse/cyapa.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1203,
+      "author": {
+        "id": 1000298
+      },
+      "writtenOn": "2011-11-02T01:20:50Z",
+      "side": 1,
+      "message": "Agreed. Actually, both of the functions above cyapa_read/write_block() don\u0027t need length as the length comes from the cmds anyway.",
+      "parentUuid": "AAAAGH//+0s\u003d",
       "revId": "b9c6bce69ed1b36485699f7bc40ad6d2c6af5f4a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
