@@ -206,10 +206,6 @@ struct cyapa {
 	/* synchronize accessing and updating file->f_pos. */
 	struct mutex misc_mutex;
 	int misc_open_count;
-	/* indicate interrupt enabled by cyapa driver. */
-	bool irq_enabled;
-	/* indicate interrupt enabled by trackpad device. */
-	bool bl_irq_enable;
 	bool in_bootloader;
 
 	struct i2c_client	*client;
@@ -364,32 +360,6 @@ void cyapa_dump_data(struct cyapa *cyapa, size_t length, const u8 *data)
 	}
 }
 #undef BYTE_PER_LINE
-
-static void cyapa_bl_enable_irq(struct cyapa *cyapa)
-{
-	unsigned long flags;
-
-	spin_lock_irqsave(&cyapa->miscdev_spinlock, flags);
-	cyapa->bl_irq_enable = true;
-	if (!cyapa->irq_enabled) {
-		cyapa->irq_enabled = true;
-		enable_irq(cyapa->irq);
-	}
-	spin_unlock_irqrestore(&cyapa->miscdev_spinlock, flags);
-}
-
-static void cyapa_bl_disable_irq(struct cyapa *cyapa)
-{
-	unsigned long flags;
-
-	spin_lock_irqsave(&cyapa->miscdev_spinlock, flags);
-	cyapa->bl_irq_enable = false;
-	if (cyapa->irq_enabled) {
-		cyapa->irq_enabled = false;
-		disable_irq(cyapa->irq);
-	}
-	spin_unlock_irqrestore(&cyapa->miscdev_spinlock, flags);
-}
 
 /*
  * cyapa_i2c_reg_read_block - read a block of data from trackpad registers
@@ -869,19 +839,20 @@ static int cyapa_send_mode_switch_cmd(struct cyapa *cyapa,
 
 	switch (run_mode->rev_cmd) {
 	case CYAPA_CMD_APP_TO_IDLE:
-		/* do reset operation to switch to bootloader idle mode. */
-		cyapa_bl_disable_irq(cyapa);
+		/* Grab lock to ensure input workqueue is done reading regs. */
+		spin_lock_irqsave(&cyapa->miscdev_spinlock, flags);
+		cyapa->in_bootloader = true;
+		spin_unlock_irqrestore(&cyapa->miscdev_spinlock, flags);
 
 		ret = cyapa_write_byte(cyapa, CYAPA_CMD_SOFT_RESET, 0x01);
 		if (ret < 0) {
 			dev_err(dev, "firmware reset cmd failed, %d\n", ret);
-			cyapa_bl_enable_irq(cyapa);
+			cyapa->in_bootloader = false;
 			return -EIO;
 		}
 		break;
 
 	case CYAPA_CMD_IDLE_TO_ACTIVE:
-		cyapa_bl_disable_irq(cyapa);
 		/* send switch to active command. */
 		ret = cyapa_i2c_reg_write_block(cyapa, 0,
 				sizeof(bl_switch_active), bl_switch_active);
@@ -892,7 +863,6 @@ static int cyapa_send_mode_switch_cmd(struct cyapa *cyapa,
 		break;
 
 	case CYAPA_CMD_ACTIVE_TO_IDLE:
-		cyapa_bl_disable_irq(cyapa);
 		/* send switch to idle command.*/
 		ret = cyapa_i2c_reg_write_block(cyapa, 0,
 				sizeof(bl_switch_idle), bl_switch_idle);
@@ -917,7 +887,7 @@ static int cyapa_send_mode_switch_cmd(struct cyapa *cyapa,
 		 * be disabled.
 		 *
 		 * NOTES:
-		 * When trackpad boots for the first time after being
+		 * When device boots for the first time after being
 		 * updating to new firmware, it must first calibrate
 		 * its sensors.
 		 * This sensor calibration takes about 2 seconds to complete.
@@ -932,30 +902,17 @@ static int cyapa_send_mode_switch_cmd(struct cyapa *cyapa,
 		msleep(300);
 
 		/* update firmware working mode state in driver. */
-		spin_lock_irqsave(&cyapa->miscdev_spinlock, flags);
 		cyapa->in_bootloader = false;
 		if (cyapa->smbus)
 			cyapa->touchpad_protocol = CYTP_SMBUS;
-		spin_unlock_irqrestore(&cyapa->miscdev_spinlock, flags);
 
 		/* reconfig and update firmware information. */
 		cyapa_reconfig(cyapa, 0);
 
-		cyapa_bl_enable_irq(cyapa);
-
 		break;
 
-	default:
-		/* unknown command. */
+	default: /* unknown command. */
 		return -EINVAL;
-	}
-
-	/* update firmware working mode state in driver. */
-	if (run_mode->rev_cmd != CYAPA_CMD_IDLE_TO_APP) {
-		spin_lock_irqsave(&cyapa->miscdev_spinlock, flags);
-		cyapa->in_bootloader = true;
-		cyapa->touchpad_protocol = CYTP_I2C;
-		spin_unlock_irqrestore(&cyapa->miscdev_spinlock, flags);
 	}
 
 	return 0;
@@ -1557,8 +1514,6 @@ static void cyapa_probe_detect_work_handler(struct work_struct *work)
 	}
 
 	spin_lock_irqsave(&cyapa->miscdev_spinlock, flags);
-	cyapa->bl_irq_enable = false;
-	cyapa->irq_enabled = true;
 	enable_irq_wake(cyapa->irq);
 	spin_unlock_irqrestore(&cyapa->miscdev_spinlock, flags);
 
@@ -1584,12 +1539,6 @@ static void cyapa_probe_detect_work_handler(struct work_struct *work)
 	ret = sysfs_create_group(&client->dev.kobj, &cyapa_sysfs_group);
 	if (ret)
 		dev_warn(dev, "error creating sysfs entries.\n");
-
-	spin_lock_irqsave(&cyapa->miscdev_spinlock, flags);
-	cyapa->detect_status = CYAPA_DETECT_DONE_SUCCESS;
-	if (cyapa->irq_enabled)
-		cyapa->bl_irq_enable = true;
-	spin_unlock_irqrestore(&cyapa->miscdev_spinlock, flags);
 
 	return;
 
@@ -1635,12 +1584,6 @@ static void cyapa_resume_detect_work_handler(struct work_struct *work)
 		goto out_resume_err;
 	}
 
-	/* re-enable interrupt work handler routine. */
-	spin_lock_irqsave(&cyapa->miscdev_spinlock, flags);
-	if (cyapa->irq_enabled)
-		cyapa->bl_irq_enable = true;
-	spin_unlock_irqrestore(&cyapa->miscdev_spinlock, flags);
-
 out_resume_err:
 	/* trackpad device resumed from sleep state successfully. */
 	spin_lock_irqsave(&cyapa->miscdev_spinlock, flags);
@@ -1654,7 +1597,6 @@ static int cyapa_resume_detect(struct cyapa *cyapa)
 	unsigned long flags;
 
 	spin_lock_irqsave(&cyapa->miscdev_spinlock, flags);
-	cyapa->bl_irq_enable = false;
 	cyapa->in_bootloader = true;
 	spin_unlock_irqrestore(&cyapa->miscdev_spinlock, flags);
 
