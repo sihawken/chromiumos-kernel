@@ -143,16 +143,6 @@
 #define SET_POWER_MODE_DELAY   10000  /* unit: us */
 
 /*
- * Status of the cyapa device detection worker.
- * The worker is started at driver initialization and
- * resume from system sleep.
- */
-enum cyapa_detect_status {
-	CYAPA_DETECT_DONE_SUCCESS,
-	CYAPA_DETECT_DONE_FAILED,
-};
-
-/*
  * CYAPA trackpad device states.
  * Used in register 0x00, bit1-0, DeviceStatus field.
  * After trackpad boots, and can report data, it sets this value.
@@ -212,7 +202,6 @@ struct cyapa {
 	struct input_dev	*input;
 	struct work_struct detect_work;
 	struct workqueue_struct *detect_wq;
-	enum cyapa_detect_status detect_status;
 	int irq;
 	u8 adapter_func;
 	bool smbus;
@@ -1539,14 +1528,9 @@ static void cyapa_probe_detect_work_handler(struct work_struct *work)
 	ret = sysfs_create_group(&client->dev.kobj, &cyapa_sysfs_group);
 	if (ret)
 		dev_warn(dev, "error creating sysfs entries.\n");
-
 	return;
 
 out_probe_err:
-	spin_lock_irqsave(&cyapa->miscdev_spinlock, flags);
-	cyapa->detect_status = CYAPA_DETECT_DONE_FAILED;
-	spin_unlock_irqrestore(&cyapa->miscdev_spinlock, flags);
-
 	/* release previous allocated input_dev instances. */
 	if (cyapa->input) {
 		if (cyapa->input->mt)
@@ -1561,8 +1545,6 @@ out_probe_err:
 
 static void cyapa_resume_detect_work_handler(struct work_struct *work)
 {
-	int ret;
-	unsigned long flags;
 	struct cyapa *cyapa = container_of(work, struct cyapa, detect_work);
 	struct device *dev = &cyapa->client->dev;
 
@@ -1574,22 +1556,11 @@ static void cyapa_resume_detect_work_handler(struct work_struct *work)
 	 * is working in bootloader mode, so do not check the return
 	 * result here.
 	 */
-	ret = cyapa_set_power_mode(cyapa, PWR_MODE_FULL_ACTIVE);
-	if (ret < 0)
+	if (cyapa_set_power_mode(cyapa, PWR_MODE_FULL_ACTIVE))
 		dev_warn(dev, "set wake up power mode to trackpad failed\n");
 
-	ret = cyapa_check_exit_bootloader(cyapa);
-	if (ret < 0) {
+	if (cyapa_check_exit_bootloader(cyapa))
 		dev_err(dev, "check and exit bootloader failed.\n");
-		goto out_resume_err;
-	}
-
-out_resume_err:
-	/* trackpad device resumed from sleep state successfully. */
-	spin_lock_irqsave(&cyapa->miscdev_spinlock, flags);
-	cyapa->detect_status = ret ? CYAPA_DETECT_DONE_FAILED :
-					CYAPA_DETECT_DONE_SUCCESS;
-	spin_unlock_irqrestore(&cyapa->miscdev_spinlock, flags);
 }
 
 static int cyapa_resume_detect(struct cyapa *cyapa)
