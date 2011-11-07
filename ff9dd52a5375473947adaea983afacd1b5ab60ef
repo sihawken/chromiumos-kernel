@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAGX///s0\u003d",
+        "filename": "drivers/input/mouse/cyapa.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 854,
+      "author": {
+        "id": 1000298
+      },
+      "writtenOn": "2011-11-07T05:29:10Z",
+      "side": 1,
+      "message": "Is it possible to issue a soft reset from within bootloader mode using CYAPA_CMD_APP_TO_IDLE? I\u0027m not sure if the command is exactly the same in bootloader mode as in operational mode.\n\nIf it is the same command, then we have to be careful here. If such a case will never happen, then your change is alright.",
+      "parentUuid": "AAAAGX///xA\u003d",
+      "revId": "ff9dd52a5375473947adaea983afacd1b5ab60ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAGX///5I\u003d",
         "filename": "drivers/input/mouse/cyapa.c",
         "patchSetId": 3
