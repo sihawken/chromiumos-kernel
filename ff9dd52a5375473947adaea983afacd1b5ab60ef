@@ -55,6 +55,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAGX///sA\u003d",
+        "filename": "drivers/input/mouse/cyapa.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 854,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2011-11-07T06:11:03Z",
+      "side": 1,
+      "message": "No.  Op mode commands only make sense in Op mode, and BL commands in BL mode.  AFAICT, there is no reset register in to write in BL mode, and, if there is one it isn\u0027t used.",
+      "parentUuid": "AAAAGX///s0\u003d",
+      "revId": "ff9dd52a5375473947adaea983afacd1b5ab60ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAGX///5I\u003d",
         "filename": "drivers/input/mouse/cyapa.c",
         "patchSetId": 3
