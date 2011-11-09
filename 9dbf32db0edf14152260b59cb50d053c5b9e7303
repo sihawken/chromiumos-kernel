@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAGX//+BM\u003d",
+        "filename": "drivers/input/mouse/cyapa.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 550,
+      "author": {
+        "id": 1000298
+      },
+      "writtenOn": "2011-11-09T19:18:06Z",
+      "side": 1,
+      "message": "This isn\u0027t just slow on SMBus. This breaks warm boot SMBus when the trackpad is already in Operational mode.\n\nDudley and my previous implementation would fall back to using cyapa_read_block (using smbus commands) if the  first i2c command fails. Before, the driver would fail at most once and then switch over to smbus. Yours will never switch over.",
+      "revId": "9dbf32db0edf14152260b59cb50d053c5b9e7303",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
