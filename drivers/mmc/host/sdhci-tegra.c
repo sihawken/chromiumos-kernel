@@ -18,6 +18,7 @@
 #include <linux/clk.h>
 #include <linux/io.h>
 #include <linux/gpio.h>
+#include <linux/delay.h>
 #include <linux/mmc/card.h>
 #include <linux/mmc/host.h>
 
@@ -34,6 +35,10 @@ static u32 tegra_sdhci_readl(struct sdhci_host *host, int reg)
 	if (unlikely(reg == SDHCI_PRESENT_STATE)) {
 		/* Use wp_gpio here instead? */
 		val = readl(host->ioaddr + reg);
+		if (!(val & SDHCI_CARD_PRESENT)) {
+			mdelay(40);
+			val = readl(host->ioaddr + reg);
+		}
 		return val | SDHCI_WRITE_PROTECT;
 	}
 
