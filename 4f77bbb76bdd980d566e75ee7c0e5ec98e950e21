@@ -1,0 +1,429 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAGX//82o\u003d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2011-11-11T09:47:23Z",
+      "side": 1,
+      "message": "do not have a numlock key.",
+      "revId": "4f77bbb76bdd980d566e75ee7c0e5ec98e950e21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAGX//82k\u003d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2011-11-11T09:47:23Z",
+      "side": 1,
+      "message": "accomlpish",
+      "revId": "4f77bbb76bdd980d566e75ee7c0e5ec98e950e21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAGX//81E\u003d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2011-11-11T09:47:23Z",
+      "side": 1,
+      "message": "I\u0027m not actually able to figure out exactly what this does.\nIn particular, what does this mean: \"report inverted relative to expected reports\"",
+      "revId": "4f77bbb76bdd980d566e75ee7c0e5ec98e950e21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAGX//82Q\u003d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2011-11-11T09:47:23Z",
+      "side": 1,
+      "message": "Can we just send the normal number key codes?  These would then be interpreted w/ shift key modifiers as per the normal number key actions.  For example:\n\nShift + KP3 \u003d\u003e \"#\" on a US layout.",
+      "revId": "4f77bbb76bdd980d566e75ee7c0e5ec98e950e21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAGX//82c\u003d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2011-11-11T09:47:23Z",
+      "side": 1,
+      "message": "I agree.  Please implement in usbhid and upstream separately.",
+      "revId": "4f77bbb76bdd980d566e75ee7c0e5ec98e950e21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAGX//82Y\u003d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2011-11-11T09:47:23Z",
+      "side": 1,
+      "message": "I don\u0027t think this is correct for (USB-HID?) keyboards in Linux.\n\nGo to VT1 (console).  Enable NumLock.  Press KP4.\n  You see 4.\n\nHold LeftShift, press KP6:\n  You see... 6\n\nHold LeftShift+RightShift, press KP4, KP5, KP6:\n  You see... nothing\nTry again with KP1..3 or KP7..9:\n  You see 1..3 or 7..9\n\nI can\u0027t explain why 4..6 act different, but that\u0027s what I see.\n\nAFAICT, the observed shift \u003d invert NumLock behavior is globally applied to all keyboards by XKB, not in the kernel.",
+      "revId": "4f77bbb76bdd980d566e75ee7c0e5ec98e950e21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAGX//81I\u003d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2011-11-11T09:47:23Z",
+      "side": 1,
+      "message": "Space before A",
+      "revId": "4f77bbb76bdd980d566e75ee7c0e5ec98e950e21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAGX//81Q\u003d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2011-11-11T09:47:23Z",
+      "side": 1,
+      "message": "shift",
+      "revId": "4f77bbb76bdd980d566e75ee7c0e5ec98e950e21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAGX//81M\u003d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2011-11-11T09:47:23Z",
+      "side": 1,
+      "message": "both",
+      "revId": "4f77bbb76bdd980d566e75ee7c0e5ec98e950e21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAGX//85g\u003d",
+        "filename": "drivers/hid/hid-primax.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2011-11-11T09:47:23Z",
+      "side": 1,
+      "message": "first tab should be a space",
+      "revId": "4f77bbb76bdd980d566e75ee7c0e5ec98e950e21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAGX//834\u003d",
+        "filename": "drivers/hid/hid-primax.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2011-11-11T09:47:23Z",
+      "side": 1,
+      "message": "static const u8 ...",
+      "revId": "4f77bbb76bdd980d566e75ee7c0e5ec98e950e21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAGX//84I\u003d",
+        "filename": "drivers/hid/hid-primax.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2011-11-11T09:47:23Z",
+      "side": 1,
+      "message": "bool shift\n\nreturn zap, instead of passing by reference.  That way you can use this function for constant KeyCodes.  Also, check if zap is in range, and if not, just return it:\n\nstatic u8 xlate_map(u8 c, bool shift) {\n  return (c \u003e\u003d 0x59 \u0026\u0026 c \u003c\u003d 0x63) ?\n    numpad_remap[shift ? 1 : 0][c - 0x59] : c;\n}",
+      "revId": "4f77bbb76bdd980d566e75ee7c0e5ec98e950e21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAGX//84A\u003d",
+        "filename": "drivers/hid/hid-primax.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2011-11-11T09:47:23Z",
+      "side": 1,
+      "message": "Does this work:\n  u8 numpad_data[size] \u003d { 0 };",
+      "revId": "4f77bbb76bdd980d566e75ee7c0e5ec98e950e21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAGX//83s\u003d",
+        "filename": "drivers/hid/hid-primax.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2011-11-11T09:47:23Z",
+      "side": 1,
+      "message": "maybe call this px?  or primax_sc?",
+      "revId": "4f77bbb76bdd980d566e75ee7c0e5ec98e950e21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAGX//830\u003d",
+        "filename": "drivers/hid/hid-primax.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2011-11-11T09:47:23Z",
+      "side": 1,
+      "message": "Outer () is not needed",
+      "revId": "4f77bbb76bdd980d566e75ee7c0e5ec98e950e21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAGX//83Q\u003d",
+        "filename": "drivers/hid/hid-primax.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2011-11-11T09:47:23Z",
+      "side": 1,
+      "message": "s/MAXREPORT/sizeof(hid_data-\u003enumpadkeys)",
+      "revId": "4f77bbb76bdd980d566e75ee7c0e5ec98e950e21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAGX//824\u003d",
+        "filename": "drivers/hid/hid-primax.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2011-11-11T09:47:23Z",
+      "side": 1,
+      "message": "hid_data-\u003equirks \u0026 Q_NO_NUMLOCK",
+      "revId": "4f77bbb76bdd980d566e75ee7c0e5ec98e950e21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAGX//83w\u003d",
+        "filename": "drivers/hid/hid-primax.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2011-11-11T09:47:23Z",
+      "side": 1,
+      "message": "Something funny with indentation here.\n\nThis is actually a lot of indents, refactor this whole block to a helper function for Q_ODD_NUMLOCK.",
+      "revId": "4f77bbb76bdd980d566e75ee7c0e5ec98e950e21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAGX//820\u003d",
+        "filename": "drivers/hid/hid-primax.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 203,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2011-11-11T09:47:23Z",
+      "side": 1,
+      "message": "hid_data-\u003equirks \u0026 Q_NO_NUMLOCK",
+      "revId": "4f77bbb76bdd980d566e75ee7c0e5ec98e950e21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAGX//83M\u003d",
+        "filename": "drivers/hid/hid-primax.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 220,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2011-11-11T09:47:23Z",
+      "side": 1,
+      "message": "translating",
+      "revId": "4f77bbb76bdd980d566e75ee7c0e5ec98e950e21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAGX//82s\u003d",
+        "filename": "drivers/hid/hid-primax.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 225,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2011-11-11T09:47:23Z",
+      "side": 1,
+      "message": "Doesn\u0027t this require that the same numpad key will always appear at the same idx within data[] in subsequent packets?\n\nWhat if the collection of keys in the current cord changes?\nThe numpad keys will get new indexes...",
+      "revId": "4f77bbb76bdd980d566e75ee7c0e5ec98e950e21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAGX//82w\u003d",
+        "filename": "drivers/hid/hid-primax.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 228,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2011-11-11T09:47:23Z",
+      "side": 1,
+      "message": "Only assign to xlatekeys if hid_data-\u003equirks \u0026 Q_NO_NUMLOCK",
+      "revId": "4f77bbb76bdd980d566e75ee7c0e5ec98e950e21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAGX//810\u003d",
+        "filename": "drivers/hid/hid-primax.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 239,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2011-11-11T09:47:23Z",
+      "side": 1,
+      "message": "Hold Shift.\nHold \u0027a\u0027.\nPress \u0027KP7\u0027.\nWill this send:\n  \u0027Shift+a\u0027\n  \u0027Shift+a\u0027\n  \u0027a+7\u0027?\n\nIf so, this doesn\u0027t seem correct.",
+      "revId": "4f77bbb76bdd980d566e75ee7c0e5ec98e950e21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAGX//83o\u003d",
+        "filename": "drivers/hid/hid-primax.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 268,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2011-11-11T09:47:23Z",
+      "side": 1,
+      "message": "These two should not be necessary, since you kzalloc\u0027ed the whole struct.",
+      "revId": "4f77bbb76bdd980d566e75ee7c0e5ec98e950e21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAGX//83U\u003d",
+        "filename": "drivers/hid/hid-primax.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 273,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2011-11-11T09:47:23Z",
+      "side": 1,
+      "message": "Parse first then alloc?",
+      "revId": "4f77bbb76bdd980d566e75ee7c0e5ec98e950e21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
