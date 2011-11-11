@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAGX//8+A\u003d",
+        "filename": "drivers/input/mouse/cyapa.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 561,
+      "author": {
+        "id": 1000298
+      },
+      "writtenOn": "2011-11-11T00:48:23Z",
+      "side": 1,
+      "message": "I think you might want CYAPA_SMBUS_BLK_HEAD instead of CYAPA_SMBUS_BL_HEAD.\n\nThe commands that are issued are subtly different on the Smbus side (0x2 for BL_HEAD and 0x6 for BLK_HEAD). I will try on my lumpy with your patch.",
+      "revId": "daaba658673544dbeb78ac567324cd1594422fe8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
