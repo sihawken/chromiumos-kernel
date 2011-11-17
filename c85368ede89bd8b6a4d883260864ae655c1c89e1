@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAGX//5ho\u003d",
+        "filename": "drivers/usb/serial/qcserial.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1000020
+      },
+      "writtenOn": "2011-11-17T21:09:33Z",
+      "side": 0,
+      "message": "Removed, because always true.",
+      "revId": "c85368ede89bd8b6a4d883260864ae655c1c89e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

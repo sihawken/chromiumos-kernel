@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAGX//5hs\u003d",
+        "filename": "drivers/usb/serial/qcserial.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1000020
+      },
+      "writtenOn": "2011-11-17T21:09:33Z",
+      "side": 1,
+      "message": "Added because used upstream.  Should be harmless.",
+      "revId": "0062747cf1f2448e7f4645e1a3c37ff0d13fb938",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAGX//5hw\u003d",
+        "filename": "drivers/usb/serial/qcserial.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 1000020
+      },
+      "writtenOn": "2011-11-17T21:09:33Z",
+      "side": 1,
+      "message": "Fixed to be consistent.",
+      "revId": "0062747cf1f2448e7f4645e1a3c37ff0d13fb938",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
