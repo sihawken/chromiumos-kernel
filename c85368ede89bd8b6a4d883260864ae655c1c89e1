@@ -69,6 +69,24 @@
       "revId": "c85368ede89bd8b6a4d883260864ae655c1c89e1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAGX//5dk\u003d",
+        "filename": "drivers/usb/serial/qcserial.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 273,
+      "author": {
+        "id": 1000516
+      },
+      "writtenOn": "2011-11-17T22:35:46Z",
+      "side": 0,
+      "message": "Okay, it\u0027s fine.",
+      "parentUuid": "AAAAGX//5hE\u003d",
+      "revId": "c85368ede89bd8b6a4d883260864ae655c1c89e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
