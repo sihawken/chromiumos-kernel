@@ -126,7 +126,7 @@ int yama_task_prctl(int option, unsigned long arg2, unsigned long arg3,
 	case PR_SET_PTRACER:
 		rcu_read_lock();
 		if (!thread_group_leader(myself))
-			myself = myself->group_leader;
+			myself = rcu_dereference(myself->group_leader);
 		get_task_struct(myself);
 		rcu_read_unlock();
 
@@ -175,10 +175,10 @@ static int task_is_descendant(struct task_struct *parent,
 
 	rcu_read_lock();
 	if (!thread_group_leader(parent))
-		parent = parent->group_leader;
+		parent = rcu_dereference(parent->group_leader);
 	while (walker->pid > 0) {
 		if (!thread_group_leader(walker))
-			walker = walker->group_leader;
+			walker = rcu_dereference(walker->group_leader);
 		if (walker == parent) {
 			rc = 1;
 			break;
@@ -208,7 +208,7 @@ static int ptracer_exception_found(struct task_struct *tracer,
 
 	rcu_read_lock();
 	if (!thread_group_leader(tracee))
-		tracee = tracee->group_leader;
+		tracee = rcu_dereference(tracee->group_leader);
 	list_for_each_entry(relation, &ptracer_relations, node)
 		if (relation->tracee == tracee) {
 			parent = relation->tracer;
