@@ -1,0 +1,157 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAGX//16k\u003d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2011-11-30T10:14:38Z",
+      "side": 1,
+      "message": "Please add a little more describing how and why userspace will use this interface",
+      "revId": "9ae6382836e7d89d79aff46395714f25a4144082",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAGX//16U\u003d",
+        "filename": "drivers/input/touchscreen/atmel_mxt_ts.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 224,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2011-11-30T10:14:38Z",
+      "side": 1,
+      "message": "Is this really a constant, or queryable from the device?",
+      "revId": "9ae6382836e7d89d79aff46395714f25a4144082",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAGX//16g\u003d",
+        "filename": "drivers/input/touchscreen/atmel_mxt_ts.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 225,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2011-11-30T10:14:38Z",
+      "side": 1,
+      "message": "Note:  SMBus only supports 32 bytes, even for emulated i2c transactions.\n\nThis might become a consideration if/when someone wants to hook one of these things up to an x86 machine.",
+      "revId": "9ae6382836e7d89d79aff46395714f25a4144082",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAGX//16A\u003d",
+        "filename": "drivers/input/touchscreen/atmel_mxt_ts.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1169,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2011-11-30T10:14:38Z",
+      "side": 1,
+      "message": "Always use memcpy().  It is usually smart - it can take advantage of platform alignment rules, special instructions and other tricks to speed up byte copies.",
+      "revId": "9ae6382836e7d89d79aff46395714f25a4144082",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAGX//16E\u003d",
+        "filename": "drivers/input/touchscreen/atmel_mxt_ts.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1171,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2011-11-30T10:14:38Z",
+      "side": 1,
+      "message": "The tabs are not right here.  Only the copy loop should be indented twice",
+      "revId": "9ae6382836e7d89d79aff46395714f25a4144082",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAGX//158\u003d",
+        "filename": "drivers/input/touchscreen/atmel_mxt_ts.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1175,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2011-11-30T10:14:38Z",
+      "side": 1,
+      "message": "don\u0027t need inner ()\n\nreturn (i \u003d\u003d length + 2) ? 0 : -EIO;\n\nreusing \u0027i\u0027 as the loop counter \u0026 return value is a bit ugly :)",
+      "revId": "9ae6382836e7d89d79aff46395714f25a4144082",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAGX//15k\u003d",
+        "filename": "drivers/input/touchscreen/atmel_mxt_ts.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1188,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2011-11-30T10:14:38Z",
+      "side": 1,
+      "message": "You could refactor these three checks into a utility function used by both write \u0026 read",
+      "revId": "9ae6382836e7d89d79aff46395714f25a4144082",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAGX//16c\u003d",
+        "filename": "drivers/input/touchscreen/atmel_mxt_ts.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1336,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2011-11-30T10:14:38Z",
+      "side": 1,
+      "message": "80 chars, and elsewhere",
+      "revId": "9ae6382836e7d89d79aff46395714f25a4144082",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAGX//16Y\u003d",
+        "filename": "drivers/input/touchscreen/atmel_mxt_ts.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1344,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2011-11-30T10:14:38Z",
+      "side": 1,
+      "message": "tab",
+      "revId": "9ae6382836e7d89d79aff46395714f25a4144082",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
