@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAGX//2Bw\u003d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2011-11-30T09:46:51Z",
+      "side": 1,
+      "message": "Please explain when/how this will be used.\n\nWhy can\u0027t userspace just open/close the device file?",
+      "revId": "b53ed4b52d9e0fbeb5e8f0211faed16dde874fa4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAGX//2Bs\u003d",
+        "filename": "drivers/input/touchscreen/atmel_mxt_ts.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 270,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2011-11-30T09:46:51Z",
+      "side": 1,
+      "message": "bool",
+      "revId": "b53ed4b52d9e0fbeb5e8f0211faed16dde874fa4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAGX//2Bo\u003d",
+        "filename": "drivers/input/touchscreen/atmel_mxt_ts.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1126,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2011-11-30T09:46:51Z",
+      "side": 1,
+      "message": "return -EINVAL ?",
+      "revId": "b53ed4b52d9e0fbeb5e8f0211faed16dde874fa4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAGX//16w\u003d",
+        "filename": "drivers/input/touchscreen/atmel_mxt_ts.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1133,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2011-11-30T09:46:51Z",
+      "side": 1,
+      "message": "checkpatch.pl will probably flag this with:\n          WARNING: Exporting world writable files is usually an error. Consider more restrictive permissions.",
+      "revId": "b53ed4b52d9e0fbeb5e8f0211faed16dde874fa4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
