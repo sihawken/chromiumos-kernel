@@ -1302,6 +1302,9 @@ static irqreturn_t cyapa_irq(int irq, void *dev_id)
 	int num_fingers;
 	unsigned int mask;
 
+	if (!cyapa->input)
+		return IRQ_HANDLED;
+
 	/*
 	 * Don't read input while already in or switching to bootloader.
 	 * Note in particular:
