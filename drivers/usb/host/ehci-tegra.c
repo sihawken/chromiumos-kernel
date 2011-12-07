@@ -368,6 +368,18 @@ static int tegra_usb_resume(struct usb_hcd *hcd)
 	tegra_ehci_power_up(hcd);
 
 	if (tegra->port_speed > TEGRA_USB_PHY_PORT_SPEED_HIGH) {
+		/* USB2, enable Port Power after resuming from LP0 */
+		if (tegra->phy->instance+1 == 2 && !readl(&hw->async_next)) {
+			/* Enable host mode */
+			tdi_reset(ehci);
+
+			val = readl(&hw->port_status[0]);
+			if (!(val & PORT_POWER)) {
+				val |= PORT_POWER;
+				writel(val, &hw->port_status[0]);
+			}
+		}
+
 		/* Wait for the phy to detect new devices
 		 * before we restart the controller */
 		msleep(10);
