@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAGX//yTg\u003d",
+        "filename": "drivers/net/wireless/ath/ath9k/init.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 297,
+      "author": {
+        "id": 1002363
+      },
+      "writtenOn": "2011-12-07T18:16:23Z",
+      "side": 1,
+      "message": "Don\u0027t know how often this happens, but if we get called more than once with ah-\u003ecurchan \u003d\u003d NULL, we just keep ratcheting up txpowlimit by a factor of 2.",
+      "revId": "d96e5d06d985ed8561a7788c0d9950a19c23ff12",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
