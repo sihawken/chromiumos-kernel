@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAGX//tf4\u003d",
+        "filename": "drivers/net/wireless/ath/ath9k/ar9003_calib.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 938,
+      "author": {
+        "id": 1000291
+      },
+      "writtenOn": "2011-12-19T19:58:53Z",
+      "side": 1,
+      "message": "do you need to check if rx 0 chain is enabled?  is there a way to manually disable chains for testing (in which case I\u0027m not sure what this will do).  if not then this seems to warrant a comment",
+      "revId": "be1b55a4cc76e68ee5dcf5bf7fde42d598832c9d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
