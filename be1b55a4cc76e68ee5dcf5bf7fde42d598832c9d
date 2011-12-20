@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "AAAAGX//tGM\u003d",
+        "filename": "drivers/net/wireless/ath/ath9k/ar9003_calib.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 194,
+      "author": {
+        "id": 1001082
+      },
+      "writtenOn": "2011-12-20T13:36:50Z",
+      "side": 1,
+      "message": "I prefer to revert the above changes as it doesn\u0027t make change to the existing functionality and also to avoid unnecessary code change.",
+      "revId": "be1b55a4cc76e68ee5dcf5bf7fde42d598832c9d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAGX//tf4\u003d",
         "filename": "drivers/net/wireless/ath/ath9k/ar9003_calib.c",
         "patchSetId": 2
@@ -13,6 +30,24 @@
       "writtenOn": "2011-12-19T19:58:53Z",
       "side": 1,
       "message": "do you need to check if rx 0 chain is enabled?  is there a way to manually disable chains for testing (in which case I\u0027m not sure what this will do).  if not then this seems to warrant a comment",
+      "revId": "be1b55a4cc76e68ee5dcf5bf7fde42d598832c9d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAGX//tGI\u003d",
+        "filename": "drivers/net/wireless/ath/ath9k/ar9003_calib.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 938,
+      "author": {
+        "id": 1001082
+      },
+      "writtenOn": "2011-12-20T13:36:50Z",
+      "side": 1,
+      "message": "\"iw set antenna\" allows to change tx/rx chainmask but chain 0.",
+      "parentUuid": "AAAAGX//tf4\u003d",
       "revId": "be1b55a4cc76e68ee5dcf5bf7fde42d598832c9d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
