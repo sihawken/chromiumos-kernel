@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "AAAAGX//rKE\u003d",
+        "filename": "drivers/usb/core/hcd.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 2551,
+      "author": {
+        "id": 1000294
+      },
+      "writtenOn": "2011-12-23T17:31:52Z",
+      "side": 1,
+      "message": "I am thinking now that it might be OK to just put the work thing in usb_hcd rather than creating a new one, since we call usb_add_hcd() only once for each hcd.",
+      "revId": "0b8ecad00c9ba744a9f1037bd848571fe75a1e4c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAGX//rR0\u003d",
         "filename": "drivers/usb/core/hcd.c",
         "patchSetId": 2
@@ -13,6 +30,24 @@
       "writtenOn": "2011-12-23T01:57:05Z",
       "side": 1,
       "message": "This seems to need to be conditional, as the above?  Can you simulate an allocation failure and see if this is needed?",
+      "revId": "0b8ecad00c9ba744a9f1037bd848571fe75a1e4c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAGX//rKI\u003d",
+        "filename": "drivers/usb/core/hcd.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 2645,
+      "author": {
+        "id": 1000294
+      },
+      "writtenOn": "2011-12-23T17:31:52Z",
+      "side": 1,
+      "message": "I figured that it wouldn\u0027t be called if usb_hcd_init() failed. Have not tested this though.",
+      "parentUuid": "AAAAGX//rR0\u003d",
       "revId": "0b8ecad00c9ba744a9f1037bd848571fe75a1e4c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
