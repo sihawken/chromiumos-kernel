@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAGX//rR0\u003d",
+        "filename": "drivers/usb/core/hcd.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 2645,
+      "author": {
+        "id": 1000054
+      },
+      "writtenOn": "2011-12-23T01:57:05Z",
+      "side": 1,
+      "message": "This seems to need to be conditional, as the above?  Can you simulate an allocation failure and see if this is needed?",
+      "revId": "0b8ecad00c9ba744a9f1037bd848571fe75a1e4c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
