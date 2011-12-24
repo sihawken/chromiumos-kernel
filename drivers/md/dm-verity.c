@@ -22,6 +22,8 @@
 #include <linux/kernel.h>
 #include <linux/mempool.h>
 #include <linux/module.h>
+#include <linux/proc_fs.h>
+#include <linux/seq_file.h>
 #include <linux/slab.h>
 #include <linux/workqueue.h>
 #include <asm/atomic.h>
@@ -163,10 +165,12 @@ struct verity_config {
 
 	struct verity_stats stats;
 	char *name;				/* name for this config */
+	struct proc_dir_entry *proc_dir;	/* /proc dir for this config */
 };
 
 static struct kmem_cache *_verity_io_pool;
 static struct workqueue_struct *kveritydq, *kverityd_ioq;
+static struct proc_dir_entry *proc_dir; /* top-level /proc dir for verity */
 
 static void kverityd_verify(struct work_struct *work);
 static void kverityd_io(struct work_struct *work);
@@ -952,6 +956,60 @@ static int verity_map(struct dm_target *ti, struct bio *bio,
 	return DM_MAPIO_SUBMITTED;
 }
 
+static int verity_stats_seq_show(struct seq_file *seq, void *offset)
+{
+	struct verity_config *vc = seq->private;
+	struct verity_stats *stats = &vc->stats;
+	unsigned long long running_total;
+	int i;
+
+	seq_printf(seq, "%d\tI/O queue pending\n", (int)stats->io_queue);
+	seq_printf(seq, "%u\tVerify queue pending\n", stats->verify_queue);
+	seq_printf(seq, "%llu\tTotal re-queues\n", stats->total_requeues);
+	seq_printf(seq, "%llu\tTotal requests\n", stats->total_requests);
+
+	return 0;
+}
+
+static int verity_stats_open_fs(struct inode *inode, struct file *file)
+{
+	return single_open(file, verity_stats_seq_show, PDE(inode)->data);
+}
+
+static const struct file_operations verity_stats_fops = {
+	.owner = THIS_MODULE,
+	.open = verity_stats_open_fs,
+	.read = seq_read,
+	.llseek = seq_lseek,
+	.release = single_release,
+};
+
+static int verity_init_proc(struct verity_config *vc)
+{
+	struct proc_dir_entry *entry;
+
+	vc->proc_dir = proc_mkdir(vc->name, proc_dir);
+	if (!vc->proc_dir)
+		return -ENODEV;
+
+	entry = proc_create_data("stats", S_IRUGO, vc->proc_dir,
+			    &verity_stats_fops, vc);
+	if (!entry)
+		goto cant_create_stats;
+
+	return 0;
+
+cant_create_stats:
+	remove_proc_entry(vc->name, proc_dir);
+	return -ENODEV;
+}
+
+static void verity_cleanup_proc(struct verity_config *vc)
+{
+	remove_proc_entry("stats", vc->proc_dir);
+	remove_proc_entry(vc->name, proc_dir);
+}
+
 static void splitarg(char *arg, char **key, char **val) {
 	*key = strsep(&arg, "=");
 	*val = strsep(&arg, "");
@@ -1106,6 +1164,9 @@ static int verity_ctr(struct dm_target *ti, unsigned int argc, char **argv)
 			*str = '_';
 	}
 
+	if (verity_init_proc(vc))
+		goto bad_proc;
+
 	/* Calculate the blocks from the given device size */
 	vc->size = ti->len;
 	blocks = to_bytes(vc->size) >> VERITY_BLOCK_SHIFT;
@@ -1216,6 +1277,8 @@ bad_hash_start:
 bad_bht:
 bad_root_hexdigest:
 bad_verity_dev:
+	verity_cleanup_proc(vc);
+bad_proc:
 	kfree(vc->name);
 no_string:
 	kfree(vc);   /* hash is not secret so no need to zero */
@@ -1239,6 +1302,9 @@ static void verity_dtr(struct dm_target *ti)
 
 	DMDEBUG("Putting dev");
 	dm_put_device(ti, vc->dev);
+
+	DMDEBUG("Removing /proc dir");
+	verity_cleanup_proc(vc);
 	DMDEBUG("Destroying config");
 	kfree(vc->name);
 	kfree(vc);
@@ -1329,6 +1395,13 @@ static int __init dm_verity_init(void)
 {
 	int r = -ENOMEM;
 
+	proc_dir = proc_mkdir("dm-verity", NULL);
+	if (!proc_dir) {
+		DMERR("failed to create /proc directory");
+		r = -ENODEV;
+		goto bad_proc_dir;
+	}
+
 	_verity_io_pool = KMEM_CACHE(dm_verity_io, 0);
 	if (!_verity_io_pool) {
 		DMERR("failed to allocate pool dm_verity_io");
@@ -1365,6 +1438,8 @@ bad_verify_queue:
 bad_io_queue:
 	kmem_cache_destroy(_verity_io_pool);
 bad_io_pool:
+	remove_proc_entry("dm-verity", NULL);
+bad_proc_dir:
 	return r;
 }
 
@@ -1375,6 +1450,7 @@ static void __exit dm_verity_exit(void)
 
 	dm_unregister_target(&verity_target);
 	kmem_cache_destroy(_verity_io_pool);
+	remove_proc_entry("dm-verity", NULL);
 }
 
 module_init(dm_verity_init);
