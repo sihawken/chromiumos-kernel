@@ -158,6 +158,7 @@ struct verity_config {
 	int error_behavior;
 
 	struct verity_stats stats;
+	char *name;			/* name for this config */
 };
 
 static struct kmem_cache *_verity_io_pool;
@@ -1004,6 +1005,7 @@ static int verity_ctr(struct dm_target *ti, unsigned int argc, char **argv)
 	const char *root_hexdigest = NULL;
 	const char *dev_error_behavior = error_behavior;
 	const char *hexsalt = NULL;
+	char *str;
 	int i;
 
 	if (argc >= 6 && !strchr(argv[3], '=')) {
@@ -1087,6 +1089,17 @@ static int verity_ctr(struct dm_target *ti, unsigned int argc, char **argv)
 		 * need to have this call the error handler.
 		 */
 		return -EINVAL;
+	}
+
+	/* For the name, use the payload default with / changed to _ */
+	vc->name = kstrdup(*payload == '/' ? payload + 1 : payload,
+			   GFP_KERNEL);
+	if (!vc->name)
+		goto no_string;
+
+	for (str = vc->name; *str; str++) {
+		if (*str == '/')
+			*str = '_';
 	}
 
 	/* Calculate the blocks from the given device size */
@@ -1199,6 +1212,8 @@ bad_hash_start:
 bad_bht:
 bad_root_hexdigest:
 bad_verity_dev:
+	kfree(vc->name);
+no_string:
 	kfree(vc);   /* hash is not secret so no need to zero */
 	return -EINVAL;
 }
@@ -1221,6 +1236,7 @@ static void verity_dtr(struct dm_target *ti)
 	DMDEBUG("Putting dev");
 	dm_put_device(ti, vc->dev);
 	DMDEBUG("Destroying config");
+	kfree(vc->name);
 	kfree(vc);
 }
 
