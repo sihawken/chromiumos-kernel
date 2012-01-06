@@ -212,14 +212,27 @@ static bool serio_raw_write_byte(struct serio_raw_client *client,
 	return true;
 }
 
+static bool serio_raw_write_buffer(struct serio_raw_client *client,
+				   const char *buffer, size_t count)
+{
+	bool wakeup = false;
+
+	while (count--)
+		wakeup |= serio_raw_write_byte(client, *buffer++);
+
+	return wakeup;
+}
+
 static ssize_t serio_raw_write(struct file *file, const char __user *buffer,
 			       size_t count, loff_t *ppos)
 {
-	struct serio_raw_client *client = file->private_data;
+	struct serio_raw_client *client = file->private_data, *other;
 	struct serio_raw *serio_raw = client->serio_raw;
 	ssize_t written = 0;
+	size_t i;
 	int retval;
 	unsigned char c;
+	bool wakeup;
 
 	retval = mutex_lock_interruptible(&serio_raw_mutex);
 	if (retval)
@@ -232,14 +245,14 @@ static ssize_t serio_raw_write(struct file *file, const char __user *buffer,
 
 	if (serio_raw_ignore_dev) {
 		written = count;  /* Ignore all data */
-		goto out;
+		goto to_clients;
 	}
 
 	if (count > 32)
 		count = 32;
 
-	while (count--) {
-		if (get_user(c, buffer++)) {
+	for (i = 0; i < count; i++) {
+		if (get_user(c, buffer + i)) {
 			retval = -EFAULT;
 			goto out;
 		}
@@ -249,6 +262,14 @@ static ssize_t serio_raw_write(struct file *file, const char __user *buffer,
 		}
 		written++;
 	}
+
+to_clients:
+	wakeup = false;
+	list_for_each_entry(other, &serio_raw->client_list, node)
+		if (other != client)
+			wakeup |= serio_raw_write_buffer(other, buffer, count);
+	if (wakeup)
+		wake_up_interruptible(&serio_raw->wait);
 
 out:
 	mutex_unlock(&serio_raw_mutex);
