@@ -30,9 +30,6 @@ MODULE_LICENSE("GPL");
 
 #define SERIO_RAW_QUEUE_LEN	64
 struct serio_raw {
-	unsigned char queue[SERIO_RAW_QUEUE_LEN];
-	unsigned int tail, head;
-
 	char name[16];
 	struct kref kref;
 	struct serio *serio;
@@ -44,6 +41,9 @@ struct serio_raw {
 };
 
 struct serio_raw_client {
+	unsigned char queue[SERIO_RAW_QUEUE_LEN];
+	unsigned int tail, head;
+
 	struct fasync_struct *fasync;
 	struct serio_raw *serio_raw;
 	struct list_head node;
@@ -141,16 +141,17 @@ static int serio_raw_release(struct inode *inode, struct file *file)
 	return 0;
 }
 
-static bool serio_raw_fetch_byte(struct serio_raw *serio_raw, char *c)
+static bool serio_raw_fetch_byte(struct serio_raw_client *client, char *c)
 {
+	struct serio_raw *serio_raw = client->serio_raw;
 	bool empty;
 
 	serio_pause_rx(serio_raw->serio);
 
-	empty = serio_raw->head == serio_raw->tail;
+	empty = client->head == client->tail;
 	if (!empty) {
-		*c = serio_raw->queue[serio_raw->tail];
-		serio_raw->tail = (serio_raw->tail + 1) % SERIO_RAW_QUEUE_LEN;
+		*c = client->queue[client->tail];
+		client->tail = (client->tail + 1) % SERIO_RAW_QUEUE_LEN;
 	}
 
 	serio_continue_rx(serio_raw->serio);
@@ -169,24 +170,42 @@ static ssize_t serio_raw_read(struct file *file, char __user *buffer,
 	if (serio_raw->dead)
 		return -ENODEV;
 
-	if (serio_raw->head == serio_raw->tail && (file->f_flags & O_NONBLOCK))
+	if (client->head == client->tail && (file->f_flags & O_NONBLOCK))
 		return -EAGAIN;
 
 	retval = wait_event_interruptible(serio_raw->wait,
-			serio_raw->head != serio_raw->tail || serio_raw->dead);
+			client->head != client->tail || serio_raw->dead);
 	if (retval)
 		return retval;
 
 	if (serio_raw->dead)
 		return -ENODEV;
 
-	while (retval < count && serio_raw_fetch_byte(serio_raw, &c)) {
+	while (retval < count && serio_raw_fetch_byte(client, &c)) {
 		if (put_user(c, buffer++))
 			return -EFAULT;
 		retval++;
 	}
 
 	return retval;
+}
+
+static bool serio_raw_write_byte(struct serio_raw_client *client,
+				 unsigned char data)
+{
+	unsigned int head;
+
+	head = client->head;
+	client->queue[head] = data;
+
+	head = (head + 1) % SERIO_RAW_QUEUE_LEN;
+	if (head == client->tail)
+		return false;
+
+	client->head = head;
+	kill_fasync(&client->fasync, SIGIO, POLL_IN);
+
+	return true;
 }
 
 static ssize_t serio_raw_write(struct file *file, const char __user *buffer,
@@ -234,7 +253,7 @@ static unsigned int serio_raw_poll(struct file *file, poll_table *wait)
 
 	poll_wait(file, &serio_raw->wait, wait);
 
-	if (serio_raw->head != serio_raw->tail)
+	if (client->head != client->tail)
 		return POLLIN | POLLRDNORM;
 
 	return 0;
@@ -261,17 +280,13 @@ static irqreturn_t serio_raw_interrupt(struct serio *serio, unsigned char data,
 {
 	struct serio_raw *serio_raw = serio_get_drvdata(serio);
 	struct serio_raw_client *client;
-	unsigned int head = serio_raw->head;
+	bool wakeup = false;
 
 	/* we are holding serio->lock here so we are protected */
-	serio_raw->queue[head] = data;
-	head = (head + 1) % SERIO_RAW_QUEUE_LEN;
-	if (likely(head != serio_raw->tail)) {
-		serio_raw->head = head;
-		list_for_each_entry(client, &serio_raw->client_list, node)
-			kill_fasync(&client->fasync, SIGIO, POLL_IN);
+	list_for_each_entry(client, &serio_raw->client_list, node)
+		wakeup |= serio_raw_write_byte(client, data);
+	if (wakeup)
 		wake_up_interruptible(&serio_raw->wait);
-	}
 
 	return IRQ_HANDLED;
 }
