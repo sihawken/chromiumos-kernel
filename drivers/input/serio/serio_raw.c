@@ -28,6 +28,10 @@ MODULE_AUTHOR("Dmitry Torokhov <dtor@mail.ru>");
 MODULE_DESCRIPTION(DRIVER_DESC);
 MODULE_LICENSE("GPL");
 
+static bool serio_raw_ignore_dev;
+module_param_named(ignore_dev, serio_raw_ignore_dev, bool, 0600);
+MODULE_PARM_DESC(ignore_dev, "Set serio_raw to ignore data to/from the device");
+
 #define SERIO_RAW_QUEUE_LEN	64
 struct serio_raw {
 	char name[16];
@@ -226,6 +230,11 @@ static ssize_t serio_raw_write(struct file *file, const char __user *buffer,
 		goto out;
 	}
 
+	if (serio_raw_ignore_dev) {
+		written = count;  /* Ignore all data */
+		goto out;
+	}
+
 	if (count > 32)
 		count = 32;
 
@@ -283,6 +292,10 @@ static irqreturn_t serio_raw_interrupt(struct serio *serio, unsigned char data,
 	bool wakeup = false;
 
 	/* we are holding serio->lock here so we are protected */
+
+	if (serio_raw_ignore_dev)
+		return IRQ_HANDLED;
+
 	list_for_each_entry(client, &serio_raw->client_list, node)
 		wakeup |= serio_raw_write_byte(client, data);
 	if (wakeup)
