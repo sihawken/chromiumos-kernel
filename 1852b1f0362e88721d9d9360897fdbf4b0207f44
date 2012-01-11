@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAG3//67g\u003d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1001082
+      },
+      "writtenOn": "2012-01-11T05:37:25Z",
+      "side": 1,
+      "message": "Please updated the commit log and subject as follows as mentioned in v2 patch\n\n    ath9k: Fix regression in channelwidth switch at the same channel\n\n    The commit \"ath9k: Fix invalid noisefloor reading due to channel update\"\n    preserves the current channel noisefloor readings before updating\n    channel type at the same channel index. It is also updating the curchan\n    pointer. As survey updation is also referring curchan pointer to fetch\n    the appropriate index, which might leads to invalid memory access. This\n    patch partially reverts the change and stores the noise floor history\n    buffer before updating channel type w/o updating curchan.\n\n    Cc: stable@kernel.org\n    Cc: Gary Morain \u003cgmorain@google.com\u003e\n    Cc: Paul Stewart \u003cpstew@google.com\u003e\n    Reported-by: Mohammed Shafi Shajakhan \u003cmohammed@qca.qualcomm.com\u003e\n    Signed-off-by: Rajkumar Manoharan \u003crmanohar@qca.qualcomm.com\u003e",
+      "revId": "1852b1f0362e88721d9d9360897fdbf4b0207f44",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
