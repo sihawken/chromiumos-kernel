@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAG3//5nM\u003d",
+        "filename": "chromeos/config/i386/chromiumos-i386.flavour.config",
+        "patchSetId": 3
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2012-01-13T06:01:41Z",
+      "side": 1,
+      "message": "Please keep the virtio options on here, we use them on the buildbots during BVT.",
+      "revId": "1570836e0b3cd131214c3d3527f92e6114d4ca3c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAG3//5nI\u003d",
+        "filename": "chromeos/config/i386/chromiumos-i386.flavour.config",
+        "patchSetId": 3
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2012-01-13T06:01:41Z",
+      "side": 1,
+      "message": "And please don\u0027t disable PAE here, you can do that in the -lime config instead if you want. Not sure if the two vmsplit options above come from the disablement of PAE; if they didn\u0027t then that\u0027s also not a change we want right now I think.",
+      "revId": "1570836e0b3cd131214c3d3527f92e6114d4ca3c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAG3//5nE\u003d",
+        "filename": "chromeos/config/i386/common.config",
+        "patchSetId": 3
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2012-01-13T06:01:41Z",
+      "side": 1,
+      "message": "Looks like you disabled nouveau on x86-generic with this change; we don\u0027t want that. Please keep it enabled.",
+      "revId": "1570836e0b3cd131214c3d3527f92e6114d4ca3c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAG3//5nA\u003d",
+        "filename": "chromeos/config/i386/common.config",
+        "patchSetId": 3
+      },
+      "lineNbr": 175,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2012-01-13T06:01:41Z",
+      "side": 1,
+      "message": "radeon too...",
+      "revId": "1570836e0b3cd131214c3d3527f92e6114d4ca3c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
