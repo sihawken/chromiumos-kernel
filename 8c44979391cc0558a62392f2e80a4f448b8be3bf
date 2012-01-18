@@ -1,0 +1,106 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAHn//+zc\u003d",
+        "filename": "drivers/input/serio/serio_raw.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2012-01-18T12:18:26Z",
+      "side": 1,
+      "message": "unsigned char",
+      "revId": "8c44979391cc0558a62392f2e80a4f448b8be3bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAHn//+y8\u003d",
+        "filename": "drivers/input/serio/serio_raw.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2012-01-18T12:18:26Z",
+      "side": 1,
+      "message": "This is redundant if you have _empty()",
+      "revId": "8c44979391cc0558a62392f2e80a4f448b8be3bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAHn//+zU\u003d",
+        "filename": "drivers/input/serio/serio_raw.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2012-01-18T12:18:26Z",
+      "side": 1,
+      "message": "Perhaps:  queue_wait_not_empty() ?\n\nAlso, I think wait_event_interruptible() is a macro that technically returns an \u0027int\u0027, not ssize_t ...",
+      "revId": "8c44979391cc0558a62392f2e80a4f448b8be3bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAHn//+zM\u003d",
+        "filename": "drivers/input/serio/serio_raw.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2012-01-18T12:18:26Z",
+      "side": 1,
+      "message": "No need to initialize retval",
+      "revId": "8c44979391cc0558a62392f2e80a4f448b8be3bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAHn//+zQ\u003d",
+        "filename": "drivers/input/serio/serio_raw.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2012-01-18T12:18:26Z",
+      "side": 1,
+      "message": "Can this function ever be called with dead \u003d\u003d NULL?\n\nIf not, no need to check dead everytime.\nPerhaps just check it once and abort.\nSame with queue_wait().",
+      "revId": "8c44979391cc0558a62392f2e80a4f448b8be3bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAHn//+zE\u003d",
+        "filename": "drivers/input/serio/serio_raw.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2012-01-18T12:18:26Z",
+      "side": 1,
+      "message": "I know retval \u003d\u003d 0 here because otherwise you would have aborted after queue_wait().\nHowever, that seems a little fragile (a new patch might come later between these and re-use retval for something else).\n\nPerhaps you could define a new variable for counting bytes, and initialize it to 0 before the loop:\n\n  for (byte_count \u003d 0; byte_count \u003c count \u0026\u0026 fetch_byte(queue, \u0026c); byte_count++)\n    if (put_user(c, buffer++))\n      return -EFAULT;\n\n   return byte_count;",
+      "revId": "8c44979391cc0558a62392f2e80a4f448b8be3bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
