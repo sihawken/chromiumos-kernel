@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAHn//834\u003d",
+        "filename": "drivers/input/serio/serio_raw.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1000146
+      },
+      "writtenOn": "2012-01-20T11:24:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "AAAAHn//+zc\u003d",
+      "revId": "8c44979391cc0558a62392f2e80a4f448b8be3bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAHn//+y8\u003d",
         "filename": "drivers/input/serio/serio_raw.c",
         "patchSetId": 1
@@ -30,6 +48,24 @@
       "writtenOn": "2012-01-18T12:18:26Z",
       "side": 1,
       "message": "This is redundant if you have _empty()",
+      "revId": "8c44979391cc0558a62392f2e80a4f448b8be3bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAHn//830\u003d",
+        "filename": "drivers/input/serio/serio_raw.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1000146
+      },
+      "writtenOn": "2012-01-20T11:24:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "AAAAHn//+y8\u003d",
       "revId": "8c44979391cc0558a62392f2e80a4f448b8be3bf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAHn//83w\u003d",
+        "filename": "drivers/input/serio/serio_raw.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1000146
+      },
+      "writtenOn": "2012-01-20T11:24:38Z",
+      "side": 1,
+      "message": "Just found out that queue_wait() only called once, so removed it.",
+      "parentUuid": "AAAAHn//+zU\u003d",
+      "revId": "8c44979391cc0558a62392f2e80a4f448b8be3bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAHn//+zM\u003d",
         "filename": "drivers/input/serio/serio_raw.c",
         "patchSetId": 1
@@ -64,6 +118,24 @@
       "writtenOn": "2012-01-18T12:18:26Z",
       "side": 1,
       "message": "No need to initialize retval",
+      "revId": "8c44979391cc0558a62392f2e80a4f448b8be3bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAHn//83s\u003d",
+        "filename": "drivers/input/serio/serio_raw.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1000146
+      },
+      "writtenOn": "2012-01-20T11:24:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "AAAAHn//+zM\u003d",
       "revId": "8c44979391cc0558a62392f2e80a4f448b8be3bf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -87,6 +159,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAHn//83o\u003d",
+        "filename": "drivers/input/serio/serio_raw.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1000146
+      },
+      "writtenOn": "2012-01-20T11:24:38Z",
+      "side": 1,
+      "message": "It shouldn\u0027t. But dead could turn into NULL after it wakes up from wait queue I guess.",
+      "parentUuid": "AAAAHn//+zQ\u003d",
+      "revId": "8c44979391cc0558a62392f2e80a4f448b8be3bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAHn//+zE\u003d",
         "filename": "drivers/input/serio/serio_raw.c",
         "patchSetId": 1
@@ -98,6 +188,24 @@
       "writtenOn": "2012-01-18T12:18:26Z",
       "side": 1,
       "message": "I know retval \u003d\u003d 0 here because otherwise you would have aborted after queue_wait().\nHowever, that seems a little fragile (a new patch might come later between these and re-use retval for something else).\n\nPerhaps you could define a new variable for counting bytes, and initialize it to 0 before the loop:\n\n  for (byte_count \u003d 0; byte_count \u003c count \u0026\u0026 fetch_byte(queue, \u0026c); byte_count++)\n    if (put_user(c, buffer++))\n      return -EFAULT;\n\n   return byte_count;",
+      "revId": "8c44979391cc0558a62392f2e80a4f448b8be3bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAHn//83k\u003d",
+        "filename": "drivers/input/serio/serio_raw.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1000146
+      },
+      "writtenOn": "2012-01-20T11:24:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "AAAAHn//+zE\u003d",
       "revId": "8c44979391cc0558a62392f2e80a4f448b8be3bf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
