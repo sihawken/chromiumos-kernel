@@ -1601,12 +1601,90 @@ static ssize_t cyapa_update_fw_store(struct device *dev,
 	return ret ? ret : count;
 }
 
+static ssize_t cyapa_show_power_mode(struct device *dev,
+				     struct device_attribute *attr, char *buf)
+{
+	struct cyapa *cyapa = dev_get_drvdata(dev);
+	unsigned char power_mode;
+	int len = 0;
+
+	power_mode = cyapa_read_byte(cyapa, CYAPA_CMD_DEV_STATUS);
+	power_mode &= PWR_STATUS_MASK;
+	switch (power_mode) {
+	case PWR_STATUS_ACTIVE:
+		len = sprintf(buf, "%s\n", "active");
+		break;
+	case PWR_STATUS_IDLE:
+		len = sprintf(buf, "%s\n", "idle");
+		break;
+	case PWR_STATUS_BTN_ONLY:
+		len = sprintf(buf, "%s\n", "buttononly");
+		break;
+	case PWR_STATUS_OFF:
+		len = sprintf(buf, "%s\n", "off");
+		break;
+	}
+
+	return len;
+}
+
+static ssize_t cyapa_update_power_mode(struct device *dev,
+				     struct device_attribute *attr,
+				     const char *buf, size_t count)
+{
+	struct cyapa *cyapa = dev_get_drvdata(dev);
+	int ret;
+	u8 pwr_cmd;
+	u16 sleep_time;
+	size_t len;
+
+	if (buf == NULL || count == 0)
+		goto invalidparam;
+
+	len = (buf[count - 1] == '\n') ? count - 1 : count;
+
+	if (len == 6 && !strncasecmp(buf, "active", 6)) {
+		pwr_cmd = PWR_MODE_FULL_ACTIVE;
+	} else if (len == 10 && !strncasecmp(buf, "buttononly", 10)) {
+		pwr_cmd = PWR_MODE_BTN_ONLY;
+	} else if (len == 3 && !strncasecmp(buf, "off", 3)) {
+		pwr_cmd = PWR_MODE_OFF;
+	} else if (len == 4 && !strncasecmp(buf, "idle", 4)) {
+		pwr_cmd = PWR_MODE_IDLE;
+	} else if (kstrtou16(buf, 10, &sleep_time) == 0) {
+		if (sleep_time < 20)
+			sleep_time = 20;     /* minimal sleep time. */
+		else if (sleep_time > 1000)
+			sleep_time = 1000;   /* maximal sleep time. */
+
+		if (sleep_time < 100)
+			pwr_cmd = ((sleep_time / 10) << 2) & PWR_MODE_MASK;
+		else
+			pwr_cmd = ((sleep_time / 20 + 5) << 2) & PWR_MODE_MASK;
+	} else {
+		goto invalidparam;
+	}
+
+	ret = cyapa_set_power_mode(cyapa, pwr_cmd);
+	if (ret)
+		dev_err(dev, "set power mode failed, %d\n", ret);
+	else
+		dev_dbg(dev, "set power mode succeeded\n");
+
+	return ret ?: count;
+
+invalidparam:
+	dev_err(dev, "invalid set power mode parameters\n");
+	return -EINVAL;
+}
 
 static DEVICE_ATTR(firmware_version, S_IRUGO, cyapa_show_fm_ver, NULL);
 static DEVICE_ATTR(hardware_version, S_IRUGO, cyapa_show_hw_ver, NULL);
 static DEVICE_ATTR(product_id, S_IRUGO, cyapa_show_product_id, NULL);
 static DEVICE_ATTR(protocol_version, S_IRUGO, cyapa_show_protocol_version, NULL);
 static DEVICE_ATTR(update_fw, S_IWUSR, NULL, cyapa_update_fw_store);
+static DEVICE_ATTR(power_mode, S_IRUGO|S_IWUSR, cyapa_show_power_mode,
+		   cyapa_update_power_mode);
 
 static struct attribute *cyapa_sysfs_entries[] = {
 	&dev_attr_firmware_version.attr,
@@ -1619,6 +1697,16 @@ static struct attribute *cyapa_sysfs_entries[] = {
 
 static const struct attribute_group cyapa_sysfs_group = {
 	.attrs = cyapa_sysfs_entries,
+};
+
+static struct attribute *cyapa_power_entries[] = {
+	&dev_attr_power_mode.attr,
+	NULL,
+};
+
+static const struct attribute_group cyapa_power_group = {
+	.name = power_group_name,
+	.attrs = cyapa_power_entries,
 };
 
 /*
@@ -1996,6 +2084,9 @@ static int __devinit cyapa_probe(struct i2c_client *client,
 
 	if (cyapa_debugfs_init(cyapa))
 		dev_warn(dev, "error creating debugfs entries.\n");
+
+	if (sysfs_merge_group(&client->dev.kobj, &cyapa_power_group))
+		dev_warn(dev, "error creating power mode entries.\n");
 
 	cyapa_detect(cyapa);
 
