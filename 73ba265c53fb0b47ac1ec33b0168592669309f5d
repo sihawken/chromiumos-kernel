@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAHn//4fY\u003d",
+        "filename": "drivers/input/serio/serio_raw.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2012-01-27T13:46:19Z",
+      "side": 1,
+      "message": "Move to queue patch.",
+      "revId": "73ba265c53fb0b47ac1ec33b0168592669309f5d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
