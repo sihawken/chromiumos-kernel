@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAHn//4nw\u003d",
+        "filename": "drivers/input/serio/serio_raw.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2012-01-27T04:30:05Z",
+      "side": 1,
+      "message": "Is \u0027return error only if read \u003d\u003d 0\u0027 logic true for \u0027read\u0027 operations, or just for \u0027writes\u0027?\n\nIn fact, the original serio_raw_read() returned error, not \u0027number read so far\u0027.",
+      "revId": "4cda3211ddd1ae91ef786bdbb9ea763952b7dae2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
