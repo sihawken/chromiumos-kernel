@@ -131,6 +131,7 @@ struct verity_stats {
 	unsigned long long total_size;	/* total blocks read */
 
 	unsigned long bht_requests;	/* number of hash blocks read */
+	unsigned max_io_queue;		/* maximum depth of io queue */
 
 	/* number of reads for each block size (log2) */
 	unsigned long io_by_block_size[sizeof(uint64_t) * 8];
@@ -200,6 +201,8 @@ static BLOCKING_NOTIFIER_HEAD(verity_error_notifier);
 void verity_stats_io_queue_inc(struct verity_config *vc)
 {
 	vc->stats.io_queue++;
+	if ((int)vc->stats.io_queue > (int)vc->stats.max_io_queue)
+		vc->stats.max_io_queue = vc->stats.io_queue;
 }
 
 void verity_stats_verify_queue_inc(struct verity_config *vc)
@@ -985,10 +988,13 @@ static int verity_stats_seq_show(struct seq_file *seq, void *offset)
 	int i;
 
 	seq_printf(seq, "%d\tI/O queue pending\n", (int)stats->io_queue);
+	seq_printf(seq, "%u\tI/O queue max pending\n", stats->max_io_queue);
 	seq_printf(seq, "%u\tVerify queue pending\n", stats->verify_queue);
-	seq_printf(seq, "%lu\tHash block requests\n", stats->bht_requests);
 	seq_printf(seq, "%llu\tTotal re-queues\n", stats->total_requeues);
-	seq_printf(seq, "%llu\tTotal requests\n", stats->total_requests);
+	seq_printf(seq, "%lu\tHash block requests\n", stats->bht_requests);
+	seq_printf(seq, "%llu\tData requests\n", stats->total_requests);
+	seq_printf(seq, "%llu\tAll requests\n", stats->bht_requests +
+			stats->total_requests);
 	seq_printf(seq, "%lluMB\tTotal size\n", stats->total_size >> 20);
 	seq_printf(seq, "%llu\tTotal blocks\n", stats->total_blocks);
 	for (running_total = i = 0; i < 30; i++) {
