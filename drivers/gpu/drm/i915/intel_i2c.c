@@ -238,11 +238,14 @@ gmbus_xfer(struct i2c_adapter *adapter,
 	int i, reg_offset;
 
 
-	if ((bus->reg0 & 0xff) == 0x2 && num == 1) {
-		pr_info("bitbang write\n");
-		bus->force_bit = bus->quirkadapter;
-	} else
-		bus->force_bit = NULL;
+	if ((bus->reg0 & 0xff) == 0x2) {
+		if (num == 1) {
+			pr_info("bitbang write\n");
+			bus->force_bit = bus->quirkadapter;
+		} else {
+			bus->force_bit = NULL;
+		}
+	}
 	if (bus->force_bit)
 		return intel_i2c_quirk_xfer(dev_priv,
 					    bus->force_bit, msgs, num);
@@ -414,7 +417,10 @@ int intel_setup_gmbus(struct drm_device *dev)
 
 		/* XXX force bit banging until GMBUS is fully debugged */
 //		bus->force_bit = intel_gpio_create(dev_priv, i);
-		bus->quirkadapter = intel_gpio_create(dev_priv, i);
+		if (i == 2)
+			bus->quirkadapter = intel_gpio_create(dev_priv, i);
+  		else
+			bus->force_bit = intel_gpio_create(dev_priv, i);
 	}
 
 	intel_i2c_reset(dev_priv->dev);
