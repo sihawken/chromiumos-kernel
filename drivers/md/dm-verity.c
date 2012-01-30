@@ -712,14 +712,14 @@ static void kverityd_verify(struct work_struct *work)
  */
 static void kverityd_io_bht_populate_end(struct bio *bio, int error)
 {
-	struct dm_bht_entry *entry = (struct dm_bht_entry *) bio->bi_private;
-	struct dm_verity_io *io = (struct dm_verity_io *) entry->io_context;
+	struct dm_bht_entry *bht_entry = bio->bi_private;
+	struct dm_verity_io *io = bht_entry->io_context;
 
-	DMDEBUG("kverityd_io_bht_populate_end (io:%p, entry:%p)", io, entry);
-	/* Tell the tree to atomically update now that we've populated
-	 * the given entry.
+	/*
+	 * Tell the tree to atomically update now that we've populated
+	 * the given bht_entry.
 	 */
-	dm_bht_read_completed(entry, error);
+	dm_bht_read_completed(bht_entry, error);
 
 	/* Clean up for reuse when reading data to be checked */
 	bio->bi_vcnt = 0;
@@ -746,32 +746,32 @@ static void kverityd_io_bht_populate_end(struct bio *bio, int error)
  */
 static int kverityd_bht_read_callback(void *ctx, sector_t start, u8 *dst,
 				      sector_t count,
-				      struct dm_bht_entry *entry)
+				      struct dm_bht_entry *bht_entry)
 {
 	struct dm_verity_io *io = ctx;  /* I/O for this batch */
 	struct verity_config *vc;
 	struct bio *bio;
 	/* Explicitly catches these so we can use a custom bug route */
 	VERITY_BUG_ON(!io || !dst || !io->target || !io->target->private);
-	VERITY_BUG_ON(!entry);
+	VERITY_BUG_ON(!bht_entry);
 	VERITY_BUG_ON(count != to_sector(VERITY_BLOCK_SIZE));
 
 	vc = io->target->private;
 
-	/* The I/O context is nested inside the entry so that we don't need one
-	 * io context per page read.
+	/* The I/O context is nested inside the bht_entry so that we don't
+	 * need one io context per page read.
 	 */
-	entry->io_context = ctx;
+	bht_entry->io_context = ctx;
 
 	/* We should only get page size requests at present. */
 	verity_inc_pending(io);
 	bio = verity_alloc_bioset(vc, GFP_NOIO, 1);
 	if (unlikely(!bio)) {
 		DMCRIT("Out of memory at bio_alloc_bioset");
-		dm_bht_read_completed(entry, -ENOMEM);
+		dm_bht_read_completed(bht_entry, -ENOMEM);
 		return -ENOMEM;
 	}
-	bio->bi_private = (void *) entry;
+	bio->bi_private = (void *) bht_entry;
 	bio->bi_idx = 0;
 	bio->bi_size = VERITY_BLOCK_SIZE;
 	bio->bi_sector = vc->hash_start + start;
@@ -788,7 +788,7 @@ static int kverityd_bht_read_callback(void *ctx, sector_t start, u8 *dst,
 	/* Track that this I/O is in use.  There should be no risk of the io
 	 * being removed prior since this is called synchronously.
 	 */
-	DMDEBUG("Submitting bht io %p (entry:%p)", io, entry);
+	DMDEBUG("Submitting bht io %p (bht_entry:%p)", io, bht_entry);
 	vc->stats.bht_requests++;
 	generic_make_request(bio);
 	return 0;
