@@ -154,7 +154,7 @@ static int lumpy_add_devices(void)
 	if (lumpy_tp)
 		return 0;
 
-	dev = bus_find_device(&i2c_bus_type, NULL, "i915 gmbus vga", __find_i2c_adap);
+	dev = bus_find_device(&i2c_bus_type, NULL, "SMBus I801 adapter", __find_i2c_adap);
 	if (!dev) {
 		pr_info("%s: no adapter found on system.\n", __func__);
 		return -ENXIO;
@@ -167,6 +167,15 @@ static int lumpy_add_devices(void)
 	if (!lumpy_tp)
 		pr_err("%s failed to register device %d-%02x\n",
 		       __func__, bus, 0x4b);
+
+	/*  add cyapa */
+	lumpy_tp = add_smbus_device(adapter, "trackpad", &cyapa_device);
+	if (!lumpy_tp)
+		pr_err("%s failed to register device %d-%02x\n",
+		       __func__, bus, LUMPY_TOUCHPAD_I2C_ADDR);
+
+
+
 	i2c_put_adapter(adapter);
 
 	return 0;

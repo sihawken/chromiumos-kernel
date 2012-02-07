@@ -384,7 +384,7 @@ static ssize_t cyapa_i2c_reg_read_block(struct cyapa *cyapa, u8 reg, size_t len,
 	ssize_t ret;
 
 	ret = i2c_smbus_read_i2c_block_data(cyapa->client, reg, len, values);
-	dev_dbg(dev, "i2c read block reg: 0x%02x len: %d ret: %d\n",
+	dev_info(dev, "i2c read block reg: 0x%02x len: %d ret: %d\n",
 		reg, len, ret);
 	if (ret > 0)
 		cyapa_dump_data(cyapa, ret, values);

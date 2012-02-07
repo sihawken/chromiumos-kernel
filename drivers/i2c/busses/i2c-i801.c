@@ -64,6 +64,8 @@
   See the file Documentation/i2c/busses/i2c-i801 for details.
 */
 
+#define DEBUG 1
+
 #include <linux/interrupt.h>
 #include <linux/module.h>
 #include <linux/pci.h>
@@ -292,6 +294,8 @@ static int i801_transaction(struct i801_priv *priv, int xact)
 	int result;
 	int timeout = 0;
 
+	pr_info("i801_transaction\n");
+
 	result = i801_check_pre(priv);
 	if (result < 0)
 		return result;
@@ -407,7 +411,8 @@ static irqreturn_t i801_isr(int irq, void *dev_id)
 	if (hststs & SMBHSTSTS_BYTE_DONE) {
 		if (priv->is_read) {
 			priv->data[priv->count++] = inb(SMBBLKDAT(priv));
-
+			dev_dbg(&priv->pci_dev->dev, "irq: data byte = 0x%x\n",
+				priv->data[priv->count - 1]);
 			/* Set LAST_BYTE for last byte of read transaction */
 			cmd = priv->cmd;
 			if (priv->count == priv->len - 1)
@@ -454,6 +459,9 @@ static int i801_block_transaction_byte_by_byte(struct i801_priv *priv,
 	int result;
 	int timeout;
 
+
+	//pr_info("i801_block_transaction_byte_by_byte\n");
+
 	result = i801_check_pre(priv);
 	if (result < 0)
 		return result;
@@ -480,6 +488,8 @@ static int i801_block_transaction_byte_by_byte(struct i801_priv *priv,
 		priv->count = 0;
 		priv->data = &data->block[1];
 
+		pr_info("i801_block_transaction_byte_by_byte. cmd = 0x%x, val = 0x%x data =0x%x read = %d\n",
+			priv->cmd | I801_START, SMBHSTCNT(priv), *priv->data, priv->is_read);
 		outb(priv->cmd | I801_START, SMBHSTCNT(priv));
 		wait_event(priv->waitq, (status = priv->status));
 		priv->status = 0;
@@ -563,6 +573,8 @@ static int i801_block_transaction(struct i801_priv *priv,
 {
 	int result = 0;
 	unsigned char hostc;
+
+	pr_info("i801_block_transaction\n");
 
 	if (command == I2C_SMBUS_I2C_BLOCK_DATA) {
 		if (read_write == I2C_SMBUS_WRITE) {
@@ -663,12 +675,15 @@ static s32 i801_access(struct i2c_adapter *adap, u16 addr,
 		block = 1;
 		break;
 	case I2C_SMBUS_I2C_BLOCK_DATA:
+		pr_info("I2C_SMBUS_I2C_BLOCK_DATA!\n");
 		/* NB: page 240 of ICH5 datasheet shows that the R/#W
 		 * bit should be cleared here, even when reading */
 		outb_p((addr & 0x7f) << 1, SMBHSTADD(priv));
 		if (read_write == I2C_SMBUS_READ) {
 			/* NB: page 240 of ICH5 datasheet also shows
 			 * that DATA1 is the cmd field when reading */
+			pr_info("reading. outb command = 0x%x val = 0x%x\n",
+				command, SMBHSTDAT1(priv));
 			outb_p(command, SMBHSTDAT1(priv));
 		} else
 			outb_p(command, SMBHSTCMD(priv));

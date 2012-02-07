@@ -421,6 +421,7 @@ static int mxt_fw_write(struct i2c_client *client,
 static int __mxt_read_reg(struct i2c_client *client,
 			       u16 reg, u16 len, void *val)
 {
+#if 0
 	struct i2c_msg xfer[2];
 	u8 buf[2];
 
@@ -443,7 +444,25 @@ static int __mxt_read_reg(struct i2c_client *client,
 		dev_err(&client->dev, "%s: i2c transfer failed\n", __func__);
 		return -EIO;
 	}
+#endif
+	ssize_t ret;
+#if 0
+	if (len == 1) {
+		pr_info("one byte. reg = 0x%x len = %d\n", reg, len);
+		ret = i2c_smbus_read_byte_data(client, (u8)reg);
+		*(u8*)val = ret;
+		pr_info("val = 0x%x\n", ret);
+		return 0;
 
+	}
+
+#endif
+	pr_info("reg = 0x%x len = %d\n", reg, len);
+	ret = i2c_smbus_read_i2c_block_data(client, (u8)reg, len, val);
+	if (ret < 0) {
+		dev_err(&client->dev, "%s: i2c transfer failed ret = %d\n", __func__, ret);
+		return ret;
+	}
 	return 0;
 }
 
@@ -455,6 +474,8 @@ static int mxt_read_reg(struct i2c_client *client, u16 reg, u8 *val)
 static int mxt_write_reg(struct i2c_client *client, u16 reg, u8 val)
 {
 	u8 buf[3];
+
+	pr_info("mxt_write_reg\n");
 
 	buf[0] = reg & 0xff;
 	buf[1] = (reg >> 8) & 0xff;
@@ -939,15 +960,15 @@ static int mxt_get_info(struct mxt_data *data)
 	int error;
 	u8 val;
 
-	error = mxt_read_reg(client, MXT_FAMILY_ID, &val);
-	if (error)
-		return error;
-	info->family_id = val;
-
 	error = mxt_read_reg(client, MXT_VARIANT_ID, &val);
 	if (error)
 		return error;
 	info->variant_id = val;
+
+	error = mxt_read_reg(client, MXT_FAMILY_ID, &val);
+	if (error)
+		return error;
+	info->family_id = val;
 
 	error = mxt_read_reg(client, MXT_VERSION, &val);
 	if (error)
@@ -974,6 +995,8 @@ static int mxt_get_object_table(struct mxt_data *data)
 	u16 reg;
 	u8 reportid = 0;
 	u8 buf[MXT_OBJECT_SIZE];
+
+	pr_info("mxt_get_object_table\n");
 
 	for (i = 0; i < data->info.object_num; i++) {
 		struct mxt_object *object = data->object_table + i;
@@ -1006,9 +1029,13 @@ static int mxt_initialize(struct mxt_data *data)
 	int error;
 	u8 val;
 
+	pr_info("mxt_initialize\n");
+
 	error = mxt_get_info(data);
 	if (error)
 		return error;
+
+	return -EINVAL;
 
 	data->object_table = kcalloc(info->object_num,
 				     sizeof(struct mxt_object),
@@ -1020,8 +1047,10 @@ static int mxt_initialize(struct mxt_data *data)
 
 	/* Get object table information */
 	error = mxt_get_object_table(data);
-	if (error)
+	if (error) {
+		pr_info("error in mxt_get_object_table\n");
 		return error;
+	}
 
 	/* Check register init values */
 	error = mxt_check_reg_init(data);
