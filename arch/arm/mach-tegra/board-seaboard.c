@@ -19,32 +19,36 @@
 #include <linux/platform_device.h>
 #include <linux/serial_8250.h>
 #include <linux/i2c.h>
+#include <linux/i2c-tegra.h>
+#include <linux/i2c/atmel_mxt_ts.h>
 #include <linux/delay.h>
 #include <linux/input.h>
 #include <linux/io.h>
 #include <linux/gpio.h>
 #include <linux/gpio_keys.h>
-#include <linux/i2c-tegra.h>
-#include <linux/i2c/atmel_mxt_ts.h>
-#include <linux/i2c/cyapa.h>
-#include <linux/clk.h>
-#include <linux/power/bq20z75.h>
-#include <linux/rfkill-gpio.h>
+#include <mach/usb_phy.h>
 #include <linux/platform_data/tegra_usb.h>
+#include <linux/nct1008.h>
+#include <linux/power/bq20z75.h>
+#include <linux/cyapa.h>
+#include <linux/rfkill-gpio.h>
+#include <linux/leds.h>
+#include <linux/leds_pwm.h>
 #include <linux/memblock.h>
 
+#include <sound/max98095.h>
 #include <sound/wm8903.h>
 
 #include <mach/iomap.h>
 #include <mach/irqs.h>
 #include <mach/sdhci.h>
-#include <mach/tegra_wm8903_pdata.h>
 #include <mach/pinmux.h>
 #include <mach/pinmux-t2.h>
 #include <mach/kbc.h>
+#include <mach/suspend.h>
 #include <mach/system.h>
+#include <mach/seaboard_audio.h>
 #include <mach/clk.h>
-#include <mach/usb_phy.h>
 
 #include <asm/cacheflush.h>
 #include <asm/mach-types.h>
@@ -55,7 +59,6 @@
 #include "clock.h"
 #include "devices.h"
 #include "gpio-names.h"
-#include "pm.h"
 
 extern void tegra_throttling_enable(bool);
 
@@ -64,8 +67,7 @@ static void (*legacy_arm_pm_restart)(char mode, const char *cmd);
 static struct plat_serial8250_port debug_uart_platform_data[] = {
 	{
 		/* Memory and IRQ filled in before registration */
-		.flags		= UPF_BOOT_AUTOCONF | UPF_FIXED_TYPE,
-		.type		= PORT_TEGRA,
+		.flags		= UPF_BOOT_AUTOCONF,
 		.iotype		= UPIO_MEM,
 		.regshift	= 2,
 		.uartclk	= 216000000,
@@ -84,58 +86,121 @@ static struct platform_device debug_uart = {
 
 static __initdata struct tegra_clk_init_table seaboard_clk_init_table[] = {
 	/* name		parent		rate		enabled */
-	{ "pll_p_out4",	"pll_p",	24000000,	true},
+	{ "pll_p_out4", "pll_p",        24000000,       true},
 	{ "pll_a",      "pll_p_out1",   56448000,       true},
 	{ "pll_a_out0", "pll_a",        11289600,       true},
-	{ "cdev1",      NULL,           0,              true},
+	{ "cdev1",      "pll_a_out0",   11289600,       true},
 	{ "i2s1",       "pll_a_out0",   11289600,       false},
 	{ "audio",      "pll_a_out0",   11289600,       false},
 	{ "audio_2x",   "audio",        22579200,       false},
 	{ "spdif_out",  "pll_a_out0",   11289600,       false},
-	{ "vi_sensor",  "pll_m",        24000000,       false},
 	{ "uartb",      "pll_p",        216000000,      false},
-	{ "uartc",      "pll_c",        600000000,      false},
 	{ "uartd",      "pll_p",        216000000,      false},
 	{ "pwm",        "clk_m",        12000000,       false},
 	{ "blink",      "clk_32k",      32768,          true},
 	{ NULL,		NULL,		0,		0},
 };
 
+static struct tegra_utmip_config utmi_phy_config[] = {
+	[0] = {
+		.hssync_start_delay = 0,
+		.idle_wait_delay = 17,
+		.elastic_limit = 16,
+		.term_range_adj = 6,
+		.xcvr_setup = 15,
+		.xcvr_lsfslew = 2,
+		.xcvr_lsrslew = 2,
+		.vbus_gpio = TEGRA_GPIO_USB1,
+	},
+	[1] = {
+		.hssync_start_delay = 0,
+		.idle_wait_delay = 17,
+		.elastic_limit = 16,
+		.term_range_adj = 6,
+		.xcvr_setup = 8,
+		.xcvr_lsfslew = 2,
+		.xcvr_lsrslew = 2,
+		.vbus_gpio = TEGRA_GPIO_USB3,
+		.shared_pin_vbus_en_oc = true,
+	},
+};
+
+static struct tegra_ulpi_config ulpi_phy_config = {
+	.reset_gpio = TEGRA_GPIO_PV1,
+	.clk = "cdev2",
+};
+
+static struct tegra_ehci_platform_data tegra_ehci_pdata[] = {
+	[0] = {
+		.phy_config = &utmi_phy_config[0],
+		.operating_mode = TEGRA_USB_HOST,
+		.power_down_on_bus_suspend = 1,
+		.keep_clock_in_bus_suspend = 1,
+	},
+	[1] = {
+		.phy_config = &ulpi_phy_config,
+		.operating_mode = TEGRA_USB_HOST,
+		.power_down_on_bus_suspend = 1,
+		.keep_clock_in_bus_suspend = 1,
+	},
+	[2] = {
+		.phy_config = &utmi_phy_config[1],
+		.operating_mode = TEGRA_USB_HOST,
+		.power_down_on_bus_suspend = 1,
+		.keep_clock_in_bus_suspend = 1,
+	},
+};
+
+static struct cyapa_platform_data cyapa_i2c_platform_data = {
+	.flag				= 0,
+	.gen				= CYAPA_GEN2,
+	.power_state			= CYAPA_PWR_ACTIVE,
+	.polling_interval_time_active	= CYAPA_POLLING_INTERVAL_TIME_ACTIVE,
+	.polling_interval_time_lowpower	= CYAPA_POLLING_INTERVAL_TIME_LOWPOWER,
+	.active_touch_timeout		= CYAPA_ACTIVE_TOUCH_TIMEOUT,
+	.name				= CYAPA_I2C_NAME,
+	.irq_gpio			= TEGRA_GPIO_CYTP_INT,
+	.report_rate			= CYAPA_REPORT_RATE,
+};
+
 static struct tegra_i2c_platform_data seaboard_i2c1_platform_data = {
-	.adapter_nr	= 0,
-	.bus_count	= 1,
-	.bus_clk_rate	= { 400000, 0 },
+        .adapter_nr     = 0,
+        .bus_count      = 1,
+        .bus_clk_rate   = { 400000, 0 },
+	.slave_addr	= 0xfc,
 };
 
 static const struct tegra_pingroup_config i2c2_ddc = {
-	.pingroup	= TEGRA_PINGROUP_DDC,
-	.func		= TEGRA_MUX_I2C2,
+        .pingroup       = TEGRA_PINGROUP_DDC,
+        .func           = TEGRA_MUX_I2C2,
 };
 
 static const struct tegra_pingroup_config i2c2_gen2 = {
-	.pingroup	= TEGRA_PINGROUP_PTA,
-	.func		= TEGRA_MUX_I2C2,
+        .pingroup       = TEGRA_PINGROUP_PTA,
+        .func           = TEGRA_MUX_I2C2,
 };
 
 static struct tegra_i2c_platform_data seaboard_i2c2_platform_data = {
-	.adapter_nr	= 1,
-	.bus_count	= 2,
-	.bus_clk_rate	= { 100000, 100000 },
-	.bus_mux	= { &i2c2_ddc, &i2c2_gen2 },
-	.bus_mux_len	= { 1, 1 },
+        .adapter_nr     = 1,
+        .bus_count      = 2,
+        .bus_clk_rate   = { 100000, 100000 },
+        .bus_mux        = { &i2c2_ddc, &i2c2_gen2 },
+        .bus_mux_len    = { 1, 1 },
+	.slave_addr	= 0xfc,
 };
 
 static struct tegra_i2c_platform_data seaboard_i2c3_platform_data = {
-	.adapter_nr	= 3,
-	.bus_count	= 1,
-	.bus_clk_rate	= { 400000, 0 },
+        .adapter_nr     = 3,
+        .bus_count      = 1,
+        .bus_clk_rate   = { 400000, 0 },
+	.slave_addr	= 0xfc,
 };
 
 static struct tegra_i2c_platform_data seaboard_dvc_platform_data = {
-	.adapter_nr	= 4,
-	.bus_count	= 1,
-	.bus_clk_rate	= { 400000, 0 },
-	.is_dvc		= true,
+        .adapter_nr     = 4,
+        .bus_count      = 1,
+        .bus_clk_rate   = { 400000, 0 },
+        .is_dvc         = true,
 };
 
 static struct gpio_keys_button seaboard_gpio_keys_buttons[] = {
@@ -267,8 +332,8 @@ static const u32 cros_kbd_keymap[] = {
 };
 
 static const struct matrix_keymap_data cros_keymap_data = {
-	.keymap		= cros_kbd_keymap,
-	.keymap_size	= ARRAY_SIZE(cros_kbd_keymap),
+        .keymap         = cros_kbd_keymap,
+        .keymap_size    = ARRAY_SIZE(cros_kbd_keymap),
 };
 
 static struct tegra_kbc_platform_data seaboard_kbc_platform_data = {
@@ -280,26 +345,26 @@ static struct tegra_kbc_platform_data seaboard_kbc_platform_data = {
 
 static void seaboard_kbc_init(void)
 {
-	struct tegra_kbc_platform_data *data = &seaboard_kbc_platform_data;
-	int i, j;
+       struct tegra_kbc_platform_data *data = &seaboard_kbc_platform_data;
+       int i, j;
 
-	BUG_ON((KBC_MAX_ROW + KBC_MAX_COL) > KBC_MAX_GPIO);
-	/*
-	 * Setup the pin configuration information.
-	 */
-	for (i = 0; i < KBC_MAX_ROW; i++) {
-		data->pin_cfg[i].num = i;
-		data->pin_cfg[i].is_row = true;
-	}
+       BUG_ON((KBC_MAX_ROW + KBC_MAX_COL) > KBC_MAX_GPIO);
+       /*
+        * Setup the pin configuration information.
+        */
+       for (i = 0; i < KBC_MAX_ROW; i++) {
+               data->pin_cfg[i].num = i;
+               data->pin_cfg[i].is_row = true;
+       }
 
-	for (j = 0; j < KBC_MAX_COL; j++) {
-		data->pin_cfg[i + j].num = j;
-		data->pin_cfg[i + j].is_row = false;
-	}
+       for (j = 0; j < KBC_MAX_COL; j++) {
+               data->pin_cfg[i + j].num = j;
+               data->pin_cfg[i + j].is_row = false;
+       }
 
-	tegra_kbc_device.dev.platform_data = data;
+       tegra_kbc_device.dev.platform_data = data;
 
-	platform_device_register(&tegra_kbc_device);
+       platform_device_register(&tegra_kbc_device);
 }
 
 static struct rfkill_gpio_platform_data bt_rfkill_platform_data = {
@@ -337,26 +402,45 @@ static struct tegra_sdhci_platform_data sdhci_pdata4 = {
 	.is_8bit	= 1,
 };
 
-static struct tegra_wm8903_platform_data seaboard_audio_pdata = {
-	.gpio_spkr_en		= TEGRA_GPIO_SPKR_EN,
-	.gpio_hp_det		= TEGRA_GPIO_HP_DET,
-	.gpio_hp_mute		= -1,
-	.gpio_int_mic_en	= -1,
-	.gpio_ext_mic_en	= -1,
-	.gpio_hp_invert		= 1,
+static struct seaboard_audio_platform_data seaboard_audio_pdata = {
+	.gpio_spkr_en = TEGRA_GPIO_SPKR_EN,
+	.gpio_hp_det = TEGRA_GPIO_HP_DET,
+	.gpio_hp_mute = -1,
 };
 
 static struct platform_device seaboard_audio_device = {
-	.name	= "tegra-snd-wm8903",
-	.id	= 0,
-	.dev	= {
-		.platform_data  = &seaboard_audio_pdata,
+	.name = "tegra-snd-seaboard", /* must match DRV_NAME in seaboard.c */
+	.id   = 0,
+	.dev  = {
+		.platform_data = &seaboard_audio_pdata,
 	},
 };
 
 static struct platform_device spdif_dit_device = {
 	.name   = "spdif-dit",
 	.id     = -1,
+};
+
+static struct led_pwm arthur_pwm_leds[] = {
+	{
+		.name		= "tegra::kbd_backlight",
+		.pwm_id		= 1,
+		.max_brightness	= 255,
+		.pwm_period_ns	= 1000000,
+	},
+};
+
+static struct led_pwm_platform_data arthur_pwm_data = {
+	.leds		= arthur_pwm_leds,
+	.num_leds	= ARRAY_SIZE(arthur_pwm_leds),
+};
+
+static struct platform_device arthur_leds_pwm = {
+	.name	= "leds_pwm",
+	.id	= -1,
+	.dev	= {
+		.platform_data = &arthur_pwm_data,
+	},
 };
 
 static struct platform_device *seaboard_devices[] __initdata = {
@@ -369,28 +453,31 @@ static struct platform_device *seaboard_devices[] __initdata = {
 	&tegra_sdhci_device3,
 	&tegra_sdhci_device1,
 	&seaboard_gpio_keys_device,
+	&tegra_avp_device,
 	&tegra_i2s_device1,
 	&tegra_das_device,
 	&tegra_pcm_device,
-	&seaboard_audio_device,
 	&tegra_spdif_device,
 	&spdif_dit_device,
 	&bt_rfkill_device,
-	&tegra_avp_device,
+	&seaboard_audio_device,
 };
 
-static struct i2c_board_info __initdata isl29018_device = {
-	I2C_BOARD_INFO("isl29018", 0x44),
-	.irq = TEGRA_GPIO_TO_IRQ(TEGRA_GPIO_ISL29018_IRQ),
+static struct platform_device *arthur_specific_devices[] __initdata = {
+	&tegra_pwfm1_device,
+	&arthur_leds_pwm,
 };
 
-static struct i2c_board_info __initdata tsl2563_device = {
-	I2C_BOARD_INFO("tsl2563", 0x29),
-	.irq = TEGRA_GPIO_TO_IRQ(ASYMPTOTE_GPIO_TSL2563_IRQ),
-};
-
-static struct i2c_board_info __initdata adt7461_device = {
-	I2C_BOARD_INFO("adt7461", 0x4c),
+static struct nct1008_platform_data nct1008_pdata = {
+	.supported_hwrev	= true,
+	.ext_range		= false,
+	.conv_rate		= 0x08,
+	.offset			= 0,
+	.hysteresis		= 0,
+	.shutdown_ext_limit	= 115,
+	.shutdown_local_limit	= 120,
+	.throttling_ext_limit	= 90,
+	.alarm_fn		= tegra_throttling_enable,
 };
 
 static struct wm8903_platform_data wm8903_pdata = {
@@ -408,10 +495,126 @@ static struct wm8903_platform_data wm8903_pdata = {
 	},
 };
 
+static struct max98095_eq_cfg max98095_eq_cfg[] = {
+	{ /* Flat response */
+		.name = "FLAT",
+		.rate = 44100,
+		.band1 = { 0x2000, 0xC002, 0x4000, 0x00E9, 0x0000 },
+		.band2 = { 0x2000, 0xC00F, 0x4000, 0x02BC, 0x0000 },
+		.band3 = { 0x2000, 0xC0A7, 0x4000, 0x0916, 0x0000 },
+		.band4 = { 0x2000, 0xC5C2, 0x4000, 0x1A87, 0x0000 },
+		.band5 = { 0x2000, 0xF6B0, 0x4000, 0x3F51, 0x0000 },
+	},
+	{ /* Low pass Fc=1KHz */
+		.name = "LOWPASS1K",
+		.rate = 44100,
+		.band1 = { 0x205D, 0xC001, 0x3FEF, 0x002E, 0x02E0 },
+		.band2 = { 0x5B9A, 0xC093, 0x3AB2, 0x088B, 0x1981 },
+		.band3 = { 0x0D22, 0xC170, 0x26EA, 0x0D79, 0x32CF },
+		.band4 = { 0x0894, 0xC612, 0x01B3, 0x1B34, 0x3FFA },
+		.band5 = { 0x0815, 0x3FFF, 0xCF78, 0x0000, 0x29B7 },
+	},
+	{ /* BASS=-12dB, TREBLE=+9dB, Fc=5KHz */
+		.name = "HIBOOST",
+		.rate = 44100,
+		.band1 = { 0x0815, 0xC001, 0x3AA4, 0x0003, 0x19A2 },
+		.band2 = { 0x0815, 0xC103, 0x092F, 0x0B55, 0x3F56 },
+		.band3 = { 0x0E0A, 0xC306, 0x1E5C, 0x136E, 0x3856 },
+		.band4 = { 0x2459, 0xF665, 0x0CAA, 0x3F46, 0x3EBB },
+		.band5 = { 0x5BBB, 0x3FFF, 0xCEB0, 0x0000, 0x28CA },
+	},
+	{ /* BASS=12dB, TREBLE=+12dB */
+		.name = "LOUD12DB",
+		.rate = 44100,
+		.band1 = { 0x7FC1, 0xC001, 0x3EE8, 0x0020, 0x0BC7 },
+		.band2 = { 0x51E9, 0xC016, 0x3C7C, 0x033F, 0x14E9 },
+		.band3 = { 0x1745, 0xC12C, 0x1680, 0x0C2F, 0x3BE9 },
+		.band4 = { 0x4536, 0xD7E2, 0x0ED4, 0x31DD, 0x3E42 },
+		.band5 = { 0x7FEF, 0x3FFF, 0x0BAB, 0x0000, 0x3EED },
+	},
+	{
+		.name = "FLAT",
+		.rate = 16000,
+		.band1 = { 0x2000, 0xC004, 0x4000, 0x0141, 0x0000 },
+		.band2 = { 0x2000, 0xC033, 0x4000, 0x0505, 0x0000 },
+		.band3 = { 0x2000, 0xC268, 0x4000, 0x115F, 0x0000 },
+		.band4 = { 0x2000, 0xDA62, 0x4000, 0x33C6, 0x0000 },
+		.band5 = { 0x2000, 0x4000, 0x4000, 0x0000, 0x0000 },
+	},
+	{
+		.name = "LOWPASS1K",
+		.rate = 16000,
+		.band1 = { 0x2000, 0xC004, 0x4000, 0x0141, 0x0000 },
+		.band2 = { 0x5BE8, 0xC3E0, 0x3307, 0x15ED, 0x26A0 },
+		.band3 = { 0x0F71, 0xD15A, 0x08B3, 0x2BD0, 0x3F67 },
+		.band4 = { 0x0815, 0x3FFF, 0xCF78, 0x0000, 0x29B7 },
+		.band5 = { 0x0815, 0x3FFF, 0xCF78, 0x0000, 0x29B7 },
+	},
+	{ /* BASS=-12dB, TREBLE=+9dB, Fc=2KHz */
+		.name = "HIBOOST",
+		.rate = 16000,
+		.band1 = { 0x0815, 0xC001, 0x3BD2, 0x0009, 0x16BF },
+		.band2 = { 0x080E, 0xC17E, 0xF653, 0x0DBD, 0x3F43 },
+		.band3 = { 0x0F80, 0xDF45, 0xEE33, 0x36FE, 0x3D79 },
+		.band4 = { 0x590B, 0x3FF0, 0xE882, 0x02BD, 0x3B87 },
+		.band5 = { 0x4C87, 0xF3D0, 0x063F, 0x3ED4, 0x3FB1 },
+	},
+	{ /* BASS=12dB, TREBLE=+12dB */
+		.name = "LOUD12DB",
+		.rate = 16000,
+		.band1 = { 0x7FC1, 0xC001, 0x3D07, 0x0058, 0x1344 },
+		.band2 = { 0x2DA6, 0xC013, 0x3CF1, 0x02FF, 0x138B },
+		.band3 = { 0x18F1, 0xC08E, 0x244D, 0x0863, 0x34B5 },
+		.band4 = { 0x2BE0, 0xF385, 0x04FD, 0x3EC5, 0x3FCE },
+		.band5 = { 0x7FEF, 0x4000, 0x0BAB, 0x0000, 0x3EED },
+	},
+};
+
+static struct max98095_biquad_cfg max98095_bq_cfg[] = {
+	{
+		.name = "LP4K",
+		.rate = 44100,
+		.band1 = { 0x5019, 0xe0de, 0x03c2, 0x0784, 0x03c2 },
+		.band2 = { 0x5013, 0xe0e5, 0x03c1, 0x0783, 0x03c1 },
+	},
+	{
+		.name = "HP4K",
+		.rate = 44100,
+		.band1 = { 0x5019, 0xe0de, 0x2e4b, 0xa36a, 0x2e4b },
+		.band2 = { 0x5013, 0xe0e5, 0x2e47, 0xa371, 0x2e47 },
+	},
+};
+
+static struct max98095_pdata max98095_pdata = {
+	.eq_cfg		   = max98095_eq_cfg,
+	.eq_cfgcnt	   = ARRAY_SIZE(max98095_eq_cfg),
+	.bq_cfg		   = max98095_bq_cfg,
+	.bq_cfgcnt	   = ARRAY_SIZE(max98095_bq_cfg),
+	.digmic_left_mode  = 0, /* 0 -> analog, 1 -> digital mic */
+	.digmic_right_mode = 0, /* 0 -> analog, 1 -> digital mic */
+};
+
+static struct i2c_board_info __initdata max98095_device = {
+	I2C_BOARD_INFO("max98095", 0x10),
+	.platform_data = &max98095_pdata,
+	.irq = TEGRA_GPIO_TO_IRQ(TEGRA_GPIO_MAX98095_IRQ),
+};
+
 static struct i2c_board_info __initdata wm8903_device = {
 	I2C_BOARD_INFO("wm8903", 0x1a),
 	.platform_data = &wm8903_pdata,
-	.irq = TEGRA_GPIO_TO_IRQ(TEGRA_GPIO_CDC_IRQ),
+	.irq = TEGRA_GPIO_TO_IRQ(TEGRA_GPIO_WM8903_IRQ),
+};
+
+static struct i2c_board_info __initdata isl29018_device = {
+	I2C_BOARD_INFO("isl29018", 0x44),
+	.irq = TEGRA_GPIO_TO_IRQ(TEGRA_GPIO_ISL29018_IRQ),
+};
+
+static struct i2c_board_info __initdata nct1008_device = {
+	I2C_BOARD_INFO("nct1008", 0x4c),
+	.irq = TEGRA_GPIO_TO_IRQ(TEGRA_GPIO_NCT1008_THERM2_IRQ),
+	.platform_data = &nct1008_pdata,
 };
 
 static struct bq20z75_platform_data bq20z75_pdata = {
@@ -428,6 +631,12 @@ static struct i2c_board_info __initdata bq20z75_device = {
 static struct i2c_board_info __initdata ak8975_device = {
 	I2C_BOARD_INFO("ak8975", 0x0c),
 	.irq		= TEGRA_GPIO_TO_IRQ(TEGRA_GPIO_MAGNETOMETER),
+};
+
+static struct i2c_board_info __initdata cyapa_device = {
+	I2C_BOARD_INFO("cypress_i2c_apa", 0x67),
+	.irq		= TEGRA_GPIO_TO_IRQ(TEGRA_GPIO_CYTP_INT),
+	.platform_data	= &cyapa_i2c_platform_data,
 };
 
 static struct i2c_board_info __initdata mpu3050_device = {
@@ -484,7 +693,7 @@ static struct mxt_platform_data seaboard_mxt_platform_data = {
 	.blen			= 0x16,
 	.threshold		= 0x28,
 	.voltage		= 3300000,	/* 3.3V */
-	.orient			= MXT_ROTATED_90,
+	.orient			= MXT_DIAGONAL,
 	.irqflags		= IRQF_TRIGGER_FALLING,
 	.config			= seaboard_mxt_config_data,
 	.config_length		= sizeof(seaboard_mxt_config_data),
@@ -504,7 +713,7 @@ static const u8 asymptote_mxt_config_data[] = {
 	/* MXT_GEN_ACQUIRE(8) */
 	0x0a, 0x00, 0x14, 0x14, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
 	/* MXT_TOUCH_MULTI(9) */
-	0x0F, 0x00, 0x00, 0x20, 0x2a, 0x00, 0x10, 0x1e, 0x02, 0x05,
+	0x0F, 0x00, 0x00, 0x20, 0x2a, 0x00, 0x10, 0x50, 0x03, 0x05,
 	0x00, 0x02, 0x01, 0x00, 0x0a, 0x0a, 0x0a, 0x0a, 0x00, 0x03,
 	0x00, 0x04, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
 	0x0a, 0x00, 0x00, 0x00,
@@ -517,8 +726,8 @@ static const u8 asymptote_mxt_config_data[] = {
 	/* MXT_SPT_COMMSCONFIG(18) */
 	0x00, 0x00,
 	/* MXT_PROCG_NOISE(22) */
-	0x81, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x23, 0x00,
-	0x00, 0x0d, 0x05, 0x0a, 0x14, 0x1e, 0x00,
+	0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x23, 0x00,
+	0x00, 0x00, 0x05, 0x0a, 0x14, 0x1e, 0x00,
 	/* MXT_PROCI_ONETOUCH(24) */
 	0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
 	0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
@@ -528,7 +737,7 @@ static const u8 asymptote_mxt_config_data[] = {
 	/* MXT_PROCI_TWOTOUCH(27) */
 	0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
 	/* MXT_SPT_CTECONFIG(28) */
-	0x00, 0x00, 0x00, 0x14, 0x14, 0x00,
+	0x00, 0x00, 0x00, 0x28, 0x28, 0x00,
 	/* MXT_PROCI_GRIP(40) */
 	0x00, 0x00, 0x00, 0x00, 0x00,
 	/* MXT_PROCI_PALM(41) */
@@ -542,10 +751,10 @@ static struct mxt_platform_data asymptote_mxt_platform_data = {
 	.y_line			= 42,
 	.x_size			= 768,
 	.y_size			= 1024,
-	.blen			= 0x00,
-	.threshold		= 0x1e,
+	.blen			= 0x16,
+	.threshold		= 0x3c,
 	.voltage		= 3300000,	/* 3.3V */
-	.orient			= MXT_ROTATED_90,
+	.orient			= MXT_DIAGONAL,
 	.irqflags		= IRQF_TRIGGER_FALLING,
 	.config			= asymptote_mxt_config_data,
 	.config_length		= sizeof(asymptote_mxt_config_data),
@@ -557,78 +766,96 @@ static struct i2c_board_info __initdata asymptote_mxt_device = {
 	.irq = TEGRA_GPIO_TO_IRQ(TEGRA_GPIO_MXT_IRQ),
 };
 
+static const u8 arthur_mxt_config_data[] = {
+	/* MXT_GEN_COMMAND(6) */
+	0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+	/* MXT_GEN_POWERCONFIG(7) */
+	0x20, 0x0C, 0x32,
+	/* MXT_GEN_ACQUIRE(8) */
+	0x0a, 0x00, 0x14, 0x14, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+	/* MXT_TOUCH_MULTI(9) */
+	0x0F, 0x00, 0x00, 0x12, 0x0C, 0x00, 0x20, 0x14, 0x02, 0x02,
+	0x00, 0x02, 0x01, 0x00, 0x04, 0x0a, 0x0a, 0x0a, 0x00, 0x03,
+	0x00, 0x04, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+	0x0a, 0x00, 0x00, 0x00, 0x00,
+	/* MXT_TOUCH_KEYARRAY(15) */
+	0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+	0x00,
+	/* MXT_SPT_COMMSCONFIG(18) */
+	0x00, 0x00,
+	/* MXT_SPT_GPIOPWM(19) */
+	0x03, 0xF7, 0x00, 0x00, 0x00, 0x08, 0x00, 0x00, 0x00, 0x00,
+	0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+	/* MXT_TOUCH_PROXIMITY(23) */
+	0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+	0x00, 0x00, 0x00, 0x00, 0x00,
+	/* MXT_SPT_SELFTEST(25)  */
+	0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+	0x00, 0x00, 0x00, 0x00,
+	/* MXT_PROCI_GRIPSUPPRESSION(40) */
+	0x00, 0x00, 0x00, 0x00, 0x00,
+	/* MXT_PROCI_TOUCHSUPPRESSION(42)  */
+	0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+	/* MXT_SPT_CTECONFIG(46) */
+	0x00, 0x02, 0x14, 0x14, 0x00, 0x00, 0x00, 0x00, 0x00,
+	/* MXT_PROCI_STYLUS(47) */
+	0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+	/* MXT_PROCG_NOISESUPPRESSION(48) */
+	0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+	0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+	0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+	0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+	0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+	0x00, 0x00, 0x00, 0x00
+};
+
+static struct mxt_platform_data arthur_mxt_platform_data = {
+	.x_line			= 18,
+	.y_line			= 12,
+	.x_size			= 102*20,
+	.y_size			= 68*20,
+	.blen			= 0x02,
+	.threshold		= 0x14,
+	.voltage		= 0,	/* 3.3V */
+	.orient			= MXT_HORIZONTAL_FLIP,
+	.irqflags		= IRQF_TRIGGER_FALLING,
+	.config			= arthur_mxt_config_data,
+	.config_length		= sizeof(arthur_mxt_config_data),
+};
+
+static struct i2c_board_info __initdata arthur_mxt_device = {
+	I2C_BOARD_INFO("atmel_mxt_ts", 0x4a),
+	.platform_data = &arthur_mxt_platform_data,
+	.irq = TEGRA_GPIO_TO_IRQ(ARTHUR_GPIO_MXT_IRQ),
+};
+
 
 static __initdata struct tegra_pingroup_config mxt_pinmux_config[] = {
 	{TEGRA_PINGROUP_LVP0,  TEGRA_MUX_RSVD4,         TEGRA_PUPD_NORMAL,    TEGRA_TRI_NORMAL},
 };
 
-static struct i2c_board_info __initdata cyapa_device = {
-	I2C_BOARD_INFO(CYAPA_I2C_NAME, 0x67),
-	.irq		= TEGRA_GPIO_TO_IRQ(TEGRA_GPIO_CYTP_INT),
-	.flags		= I2C_CLIENT_WAKE,
-};
-
-static struct tegra_utmip_config usb1_phy_config = {
-	.hssync_start_delay = 0,
-	.idle_wait_delay = 17,
-	.elastic_limit = 16,
-	.term_range_adj = 6,
-	.xcvr_setup = 15,
-	.xcvr_lsfslew = 2,
-	.xcvr_lsrslew = 2,
-	.vbus_gpio = TEGRA_GPIO_USB1,
-};
-
-static struct tegra_utmip_config usb3_phy_config = {
-	.hssync_start_delay = 0,
-	.idle_wait_delay = 17,
-	.elastic_limit = 16,
-	.term_range_adj = 6,
-	.xcvr_setup = 8,
-	.xcvr_lsfslew = 2,
-	.xcvr_lsrslew = 2,
-	.vbus_gpio = TEGRA_GPIO_USB3,
-	.shared_pin_vbus_en_oc = true,
-};
-
-static struct tegra_ulpi_config ulpi_phy_config = {
-	.reset_gpio = TEGRA_GPIO_PV1,
-	.clk = "cdev2",
-};
+static void register_ehci_device(struct platform_device *pdev)
+{
+	if (pdev->dev.platform_data)
+		platform_device_register(pdev);
+}
 
 static int seaboard_ehci_init(void)
 {
-	int gpio_status;
-	struct tegra_ehci_platform_data *pdata;
+	/* If we ever have a derivative that doesn't use USB1, make the code
+	 * below conditional
+	 */
+	BUG_ON(!tegra_ehci1_device.dev.platform_data);
 
-	gpio_status = gpio_request(TEGRA_GPIO_USB1, "VBUS_USB1");
-	if (gpio_status < 0) {
-		pr_err("VBUS_USB1 request GPIO FAILED\n");
-		WARN_ON(1);
-	}
+	if (utmi_phy_config[0].vbus_gpio)
+		tegra_usb_phy_utmi_vbus_init(&utmi_phy_config[0], "VBUS_USB1");
 
-	gpio_status = gpio_direction_output(TEGRA_GPIO_USB1, 1);
-	if (gpio_status < 0) {
-		pr_err("VBUS_USB1 request GPIO DIRECTION FAILED\n");
-		WARN_ON(1);
-	}
-	gpio_set_value(TEGRA_GPIO_USB1, 1);
+	if (utmi_phy_config[1].vbus_gpio)
+		tegra_usb_phy_utmi_vbus_init(&utmi_phy_config[1], "VBUS_USB3");
 
-	pdata = tegra_ehci1_device.dev.platform_data;
-	pdata->keep_clock_in_bus_suspend = 1;
-	pdata->phy_config = &usb1_phy_config;
-
-	pdata = tegra_ehci2_device.dev.platform_data;
-	pdata->keep_clock_in_bus_suspend = 1;
-	pdata->phy_config = &ulpi_phy_config;
-
-	pdata = tegra_ehci3_device.dev.platform_data;
-	pdata->keep_clock_in_bus_suspend = 1;
-	pdata->phy_config = &usb3_phy_config;
-
-	platform_device_register(&tegra_ehci1_device);
-	platform_device_register(&tegra_ehci2_device);
-	platform_device_register(&tegra_ehci3_device);
+	register_ehci_device(&tegra_ehci1_device);
+	register_ehci_device(&tegra_ehci2_device);
+	register_ehci_device(&tegra_ehci3_device);
 
 	return 0;
 }
@@ -676,7 +903,7 @@ static void __init seaboard_i2c_register_devices(void)
 
 	i2c_register_board_info(2, &bq20z75_device, 1);
 
-	i2c_register_board_info(4, &adt7461_device, 1);
+	i2c_register_board_info(4, &nct1008_device, 1);
 	i2c_register_board_info(4, &ak8975_device, 1);
 }
 
@@ -696,12 +923,12 @@ static void __init kaen_i2c_register_devices(void)
 
 	i2c_register_board_info(0, &wm8903_device, 1);
 	i2c_register_board_info(0, &isl29018_device, 1);
-	i2c_register_board_info(0, &mpu3050_device, 1);
 	i2c_register_board_info(0, &cyapa_device, 1);
+	i2c_register_board_info(0, &mpu3050_device, 1);
 
 	i2c_register_board_info(2, &bq20z75_device, 1);
 
-	i2c_register_board_info(4, &adt7461_device, 1);
+	i2c_register_board_info(4, &nct1008_device, 1);
 	i2c_register_board_info(4, &ak8975_device, 1);
 }
 
@@ -721,12 +948,12 @@ static void __init wario_i2c_register_devices(void)
 
 	i2c_register_board_info(0, &wm8903_device, 1);
 	i2c_register_board_info(0, &isl29018_device, 1);
-	i2c_register_board_info(0, &mpu3050_device, 1);
 	i2c_register_board_info(0, &cyapa_device, 1);
+	i2c_register_board_info(0, &mpu3050_device, 1);
 
 	i2c_register_board_info(2, &bq20z75_device, 1);
 
-	i2c_register_board_info(4, &adt7461_device, 1);
+	i2c_register_board_info(4, &nct1008_device, 1);
 	i2c_register_board_info(4, &ak8975_device, 1);
 }
 
@@ -746,12 +973,12 @@ static void __init aebl_i2c_register_devices(void)
 
 	i2c_register_board_info(0, &wm8903_device, 1);
 	i2c_register_board_info(0, &isl29018_device, 1);
-	i2c_register_board_info(0, &mpu3050_device, 1);
 	i2c_register_board_info(0, &cyapa_device, 1);
+	i2c_register_board_info(0, &mpu3050_device, 1);
 
 	i2c_register_board_info(2, &bq20z75_device, 1);
 
-	i2c_register_board_info(4, &adt7461_device, 1);
+	i2c_register_board_info(4, &nct1008_device, 1);
 	i2c_register_board_info(4, &ak8975_device, 1);
 }
 
@@ -763,9 +990,22 @@ static void __init arthur_i2c_register_devices(void)
 	gpio_request(TEGRA_GPIO_NCT1008_THERM2_IRQ, "temp_alert");
 	gpio_direction_input(TEGRA_GPIO_NCT1008_THERM2_IRQ);
 
-	i2c_register_board_info(0, &isl29018_device, 1);
+	i2c_register_board_info(0, &cyapa_device, 1);
 
-	i2c_register_board_info(4, &adt7461_device, 1);
+	gpio_request(TEGRA_GPIO_CYTP_INT, "gpio_cytp_int");
+	gpio_direction_input(TEGRA_GPIO_CYTP_INT);
+
+	i2c_register_board_info(0, &arthur_mxt_device, 1);
+
+	gpio_request(ARTHUR_GPIO_MXT_IRQ, "TSP_INT");
+	tegra_gpio_enable(ARTHUR_GPIO_MXT_IRQ);
+	gpio_direction_input(ARTHUR_GPIO_MXT_IRQ);
+
+	i2c_register_board_info(2, &bq20z75_device, 1);
+
+	i2c_register_board_info(3, &isl29018_device, 1);
+	i2c_register_board_info(0, &max98095_device, 1);
+	i2c_register_board_info(4, &nct1008_device, 1);
 }
 
 static void __init asymptote_i2c_register_devices(void)
@@ -793,18 +1033,15 @@ static void __init asymptote_i2c_register_devices(void)
 	gpio_request(TEGRA_GPIO_NCT1008_THERM2_IRQ, "temp_alert");
 	gpio_direction_input(TEGRA_GPIO_NCT1008_THERM2_IRQ);
 
-	gpio_request(TEGRA_GPIO_ISL29018_IRQ, "tsl2563");
-	gpio_direction_input(ASYMPTOTE_GPIO_TSL2563_IRQ);
-
 	i2c_register_board_info(0, &wm8903_device, 1);
 	i2c_register_board_info(0, &mpu3050_device, 1);
-	i2c_register_board_info(0, &tsl2563_device, 1);
 	i2c_register_board_info(2, &bq20z75_device, 1);
 	i2c_register_board_info(3, &asymptote_mxt_device, 1);
-	i2c_register_board_info(4, &adt7461_device, 1);
+	i2c_register_board_info(4, &nct1008_device, 1);
 }
 
-static void __init __seaboard_common_init(void)
+static void __init __seaboard_common_init(struct platform_device **devices,
+					  int num_devices)
 {
 	tegra_clk_init_from_table(seaboard_clk_init_table);
 
@@ -821,10 +1058,11 @@ static void __init __seaboard_common_init(void)
 	tegra_sdhci_device4.dev.platform_data = &sdhci_pdata4;
 
 	platform_add_devices(seaboard_devices, ARRAY_SIZE(seaboard_devices));
+	if (devices)		/* Add board-specific devices. */
+		platform_add_devices(devices, num_devices);
 
 	seaboard_power_init();
 	seaboard_ehci_init();
-	seaboard_panel_init();
 	seaboard_kbc_init();
 
 	gpio_request(TEGRA_GPIO_RECOVERY_SWITCH, "recovery_switch");
@@ -853,31 +1091,38 @@ static void __init tegra_set_clock_readskew(const char *clk_name, int skew)
 static void __init seaboard_common_init(void)
 {
 	seaboard_pinmux_init();
-	__seaboard_common_init();
+	__seaboard_common_init(NULL, 0);
 }
 
 static void __init kaen_common_init(void)
 {
 	kaen_pinmux_init();
-	__seaboard_common_init();
+	__seaboard_common_init(NULL, 0);
 }
 
 static void __init aebl_common_init(void)
 {
 	aebl_pinmux_init();
-	__seaboard_common_init();
+	__seaboard_common_init(NULL, 0);
+}
+
+static void __init arthur_common_init(void)
+{
+	arthur_pinmux_init();
+	__seaboard_common_init(arthur_specific_devices,
+			       ARRAY_SIZE(arthur_specific_devices));
 }
 
 static void __init ventana_common_init(void)
 {
 	ventana_pinmux_init();
-	__seaboard_common_init();
+	__seaboard_common_init(NULL, 0);
 }
 
 static void __init asymptote_common_init(void)
 {
 	asymptote_pinmux_init();
-	__seaboard_common_init();
+	__seaboard_common_init(NULL, 0);
 }
 
 static struct tegra_suspend_platform_data seaboard_suspend = {
@@ -885,6 +1130,7 @@ static struct tegra_suspend_platform_data seaboard_suspend = {
 	.cpu_off_timer = 5000,
 	.core_timer = 0x7e7e,
 	.core_off_timer = 0x7f,
+	.separate_req = true,
 	.corereq_high = false,
 	.sysclkreq_high = true,
 	.suspend_mode = TEGRA_SUSPEND_LP0,
@@ -920,8 +1166,12 @@ static void __init tegra_seaboard_init(void)
 
 	__init_debug_uart_D();
 
-	seaboard_common_init();
+	tegra_ehci1_device.dev.platform_data = &tegra_ehci_pdata[0];
+	tegra_ehci2_device.dev.platform_data = &tegra_ehci_pdata[1];
+	tegra_ehci3_device.dev.platform_data = &tegra_ehci_pdata[2];
 
+	seaboard_common_init();
+	seaboard_panel_init();
 	seaboard_emc_init();
 
 	seaboard_i2c_register_devices();
@@ -941,10 +1191,8 @@ static void __init tegra_seaboard_init(void)
  * On boards that don't implement the reset hardware we fall back to the old
  * method.
  */
-static void gpio_machine_restart(char mode, const char *cmd)
+static void kaen_machine_restart(char mode, const char *cmd)
 {
-	tegra_pm_flush_console();
-
 	/* Disable interrupts first */
 	local_irq_disable();
 	local_fiq_disable();
@@ -956,13 +1204,9 @@ static void gpio_machine_restart(char mode, const char *cmd)
 	flush_cache_all();
 
 	/* Reboot by resetting CPU and TPM via GPIO */
+	printk(KERN_INFO "restart: issuing GPIO reset\n");
 	gpio_set_value(TEGRA_GPIO_RESET, 0);
 
-	/*
-	 * printk should still work with interrupts disabled, but since we've
-	 * already flushed this isn't guaranteed to actually make it out.  We'll
-	 * print it anyway just in case.
-	 */
 	printk(KERN_INFO "restart: trying legacy reboot\n");
 	legacy_arm_pm_restart(mode, cmd);
 }
@@ -991,15 +1235,12 @@ static void __init tegra_kaen_init(void)
 	/* setting skew makes WIFI stable when sdmmc1 runs 48MHz. */
 	tegra_set_clock_readskew("sdmmc1", 8);
 
-	/* change xcvr_setup to 13 to adjust USB driving to pass eye
-	 * diagram test.
-	 * xcvr_effect is only for USB1 to set FUSE_SETUP_SEL to zero
-	 */
-	usb1_phy_config.xcvr_effect = 1;
-	usb1_phy_config.xcvr_setup = 13;
-	usb3_phy_config.xcvr_setup = 13;
+	tegra_ehci1_device.dev.platform_data = &tegra_ehci_pdata[0];
+	tegra_ehci2_device.dev.platform_data = &tegra_ehci_pdata[1];
+	tegra_ehci3_device.dev.platform_data = &tegra_ehci_pdata[2];
 
 	kaen_common_init();
+	kaen_panel_init();
 	kaen_emc_init();
 
 	kaen_i2c_register_devices();
@@ -1007,7 +1248,7 @@ static void __init tegra_kaen_init(void)
 
 	kaen_sensors_init();
 	legacy_arm_pm_restart = arm_pm_restart;
-	arm_pm_restart = gpio_machine_restart;
+	arm_pm_restart = kaen_machine_restart;
 }
 
 static void __init tegra_aebl_init(void)
@@ -1031,15 +1272,18 @@ static void __init tegra_aebl_init(void)
 	/* setting skew makes WIFI stable when sdmmc1 runs 48MHz. */
 	tegra_set_clock_readskew("sdmmc1", 8);
 
+	tegra_ehci1_device.dev.platform_data = &tegra_ehci_pdata[0];
+	tegra_ehci2_device.dev.platform_data = &tegra_ehci_pdata[1];
+	tegra_ehci3_device.dev.platform_data = &tegra_ehci_pdata[2];
+
 	aebl_common_init();
+	seaboard_panel_init();
 	aebl_emc_init();
 
 	aebl_i2c_register_devices();
 	seaboard_i2c_init();
 
 	aebl_sensors_init();
-	legacy_arm_pm_restart = arm_pm_restart;
-	arm_pm_restart = gpio_machine_restart;
 }
 
 static void __init tegra_wario_init(void)
@@ -1052,8 +1296,12 @@ static void __init tegra_wario_init(void)
 
 	seaboard_kbc_platform_data.keymap_data = &cros_keymap_data;
 
-	seaboard_common_init();
+	tegra_ehci1_device.dev.platform_data = &tegra_ehci_pdata[0];
+	tegra_ehci2_device.dev.platform_data = &tegra_ehci_pdata[1];
+	tegra_ehci3_device.dev.platform_data = &tegra_ehci_pdata[2];
 
+	seaboard_common_init();
+	wario_panel_init();
 	/* wario has same memory config as seaboard */
 	seaboard_emc_init();
 
@@ -1072,13 +1320,43 @@ static void __init tegra_wario_init(void)
 
 static void __init tegra_arthur_init(void)
 {
+	int err;
+	struct clk *c, *p;
+
 	tegra_init_suspend(&seaboard_suspend);
 
 	__init_debug_uart_B();
 
+	seaboard_audio_pdata.gpio_spkr_en = -1; /* No spkr_en on max98095. */
+	/* Set up the GPIO and pingroup controlling the camera's power. */
+	tegra_gpio_enable(TEGRA_GPIO_PV4);
+	err = gpio_request(TEGRA_GPIO_PV4, "cam_3v3_pwr_en");
+	WARN_ON(err);
+	err = gpio_direction_output(TEGRA_GPIO_PV4, 1);
+	WARN_ON(err);
+	tegra_pinmux_set_tristate(TEGRA_PINGROUP_GPV, TEGRA_TRI_NORMAL);
+	/* Export this GPIO so power can be controlled from userspace. */
+	err = gpio_export(TEGRA_GPIO_PV4, false);
+	WARN_ON(err);
+
 	seaboard_kbc_platform_data.keymap_data = &cros_keymap_data;
 
-	seaboard_common_init();
+	tegra_ehci1_device.dev.platform_data = &tegra_ehci_pdata[0];
+	tegra_ehci3_device.dev.platform_data = &tegra_ehci_pdata[2];
+	arthur_common_init();
+	arthur_panel_init();
+	arthur_emc_init();
+
+	/* Temporary hack to keep SDIO for wifi capped at 43.2MHz due to
+	 * stability issues with brcmfmac at 48MHz.
+	 */
+	c = tegra_get_clock_by_name("sdmmc1");
+	p = tegra_get_clock_by_name("pll_p");
+	if (c && p) {
+		clk_set_parent(c, p);
+		clk_set_rate(c, 43200000);
+		clk_enable(c);
+	}
 
 	arthur_i2c_register_devices();
 	seaboard_i2c_init();
@@ -1088,14 +1366,18 @@ static void __init tegra_asymptote_init(void)
 {
 	struct clk *c, *p;
 
-	seaboard_audio_pdata.gpio_hp_invert = 0;
 	tegra_init_suspend(&seaboard_suspend);
 
 	__init_debug_uart_B();
 
 	seaboard_kbc_platform_data.keymap_data = &cros_keymap_data;
 
+	tegra_ehci1_device.dev.platform_data = &tegra_ehci_pdata[0];
+	tegra_ehci2_device.dev.platform_data = &tegra_ehci_pdata[1];
+	tegra_ehci3_device.dev.platform_data = &tegra_ehci_pdata[2];
+
 	asymptote_common_init();
+	asymptote_panel_init();
 	/* asymptote has same memory config as seaboard (for now) */
 	seaboard_emc_init();
 
@@ -1109,9 +1391,6 @@ static void __init tegra_asymptote_init(void)
 	}
 
 	asymptote_i2c_register_devices();
-
-	/* The tsl2563 ALS on Asymptote doesn't play nice with a 400kHz bus */
-	seaboard_i2c1_platform_data.bus_clk_rate[0] = 100000;
 	seaboard_i2c_init();
 }
 
@@ -1148,6 +1427,10 @@ void __init tegra_ventana_init(void)
 
 	seaboard_gpio_keys_device.dev.platform_data = &ventana_keys_data;
 
+	tegra_ehci1_device.dev.platform_data = &tegra_ehci_pdata[0];
+	tegra_ehci2_device.dev.platform_data = &tegra_ehci_pdata[1];
+	tegra_ehci3_device.dev.platform_data = &tegra_ehci_pdata[2];
+
 	ventana_common_init();
 	seaboard_panel_init();
 	ventana_emc_init();
@@ -1155,33 +1438,6 @@ void __init tegra_ventana_init(void)
 	seaboard_i2c_register_devices();
 	seaboard_i2c_init();
 }
-
-/*
- * reserve memory for RAMOOPS if configured.
- */
-#if defined(CONFIG_CHROMEOS_RAMOOPS_RAM_START) && \
-	defined(CONFIG_CHROMEOS_RAMOOPS_RAM_SIZE)
-void __init ramoops_reserve(void)
-{
-	unsigned long size = CONFIG_CHROMEOS_RAMOOPS_RAM_SIZE;
-	unsigned long start = CONFIG_CHROMEOS_RAMOOPS_RAM_START;
-
-	/* If necessary, lower start and raise size to align to 1M. */
-	start = round_down(start, SZ_1M);
-	size += CONFIG_CHROMEOS_RAMOOPS_RAM_START - start;
-	size = round_up(size, SZ_1M);
-
-	if (memblock_remove(start, size)) {
-		pr_err("Failed to remove ramoops %08lx@%08lx from memory\n",
-			size, start);
-	} else {
-		pr_info("Ramoops:                %08lx - %08lx\n",
-			start, start + size - 1);
-	}
-}
-#else
-#define ramoops_reserve()
-#endif
 
 void __init tegra_common_reserve(void)
 {
@@ -1199,9 +1455,7 @@ void __init tegra_common_reserve(void)
 	 * and 0 for fb2_size.
 	 */
 	fb_size = round_up((1368 * 910 * 4 * 2), PAGE_SIZE);
-	tegra_reserve(256 * 1024 * 1024, fb_size, 0);
-
-	ramoops_reserve();
+	tegra_reserve(SZ_128M, fb_size, 0);
 }
 
 static const char *seaboard_dt_board_compat[] = {

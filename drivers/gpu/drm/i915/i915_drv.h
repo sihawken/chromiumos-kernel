@@ -278,6 +278,8 @@ typedef struct drm_i915_private {
 
 	const struct intel_device_info *info;
 
+  struct mutex gmbus_mutex;
+
 	int has_gem;
 	int relative_constants_mode;
 
@@ -293,6 +295,7 @@ typedef struct drm_i915_private {
 	struct intel_gmbus {
 		struct i2c_adapter adapter;
 		struct i2c_adapter *force_bit;
+		struct i2c_adapter *quirkadapter;
 		u32 reg0;
 	} *gmbus;
 
