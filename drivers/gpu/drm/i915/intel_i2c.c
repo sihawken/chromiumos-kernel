@@ -38,6 +38,7 @@
 
 #define I2C_RISEFALL_TIME 20
 
+
 static inline struct intel_gmbus *
 to_intel_gmbus(struct i2c_adapter *i2c)
 {
@@ -207,6 +208,8 @@ intel_i2c_quirk_xfer(struct drm_i915_private *dev_priv,
 					       adapter);
 	int ret;
 
+	pr_info("quirk_xfer\n");
+
 	intel_i2c_reset(dev_priv->dev);
 
 	intel_i2c_quirk_set(dev_priv, true);
@@ -219,7 +222,6 @@ intel_i2c_quirk_xfer(struct drm_i915_private *dev_priv,
 	set_data(gpio, 1);
 	set_clock(gpio, 1);
 	intel_i2c_quirk_set(dev_priv, false);
-
 	return ret;
 }
 
@@ -228,15 +230,24 @@ gmbus_xfer(struct i2c_adapter *adapter,
 	   struct i2c_msg *msgs,
 	   int num)
 {
+	struct i2c_adapter * adap;
 	struct intel_gmbus *bus = container_of(adapter,
 					       struct intel_gmbus,
 					       adapter);
 	struct drm_i915_private *dev_priv = adapter->algo_data;
-	int i, reg_offset;
+	int i, reg_offset, ret;
 
-	if (bus->force_bit)
-		return intel_i2c_quirk_xfer(dev_priv,
+	if ((bus->reg0 & 0xff) == 0x2 && msgs[0].addr != 0x4b)
+      return -1;
+
+    mutex_lock(&dev_priv->gmbus_mutex);
+
+	if (bus->force_bit) {
+		ret = intel_i2c_quirk_xfer(dev_priv,
 					    bus->force_bit, msgs, num);
+        mutex_unlock(&dev_priv->gmbus_mutex);
+        return ret;
+    }
 
 	reg_offset = HAS_PCH_SPLIT(dev_priv->dev) ? PCH_GMBUS0 - GMBUS0 : 0;
 
@@ -325,6 +336,7 @@ done:
 	if (wait_for((I915_READ(GMBUS2 + reg_offset) & GMBUS_ACTIVE) == 0, 10))
 		DRM_INFO("GMBUS timed out waiting for idle\n");
 	I915_WRITE(GMBUS0 + reg_offset, 0);
+    mutex_unlock(&dev_priv->gmbus_mutex);
 	return i;
 
 timeout:
@@ -334,10 +346,15 @@ timeout:
 
 	/* Hardware may not support GMBUS over these pins? Try GPIO bitbanging instead. */
 	bus->force_bit = intel_gpio_create(dev_priv, bus->reg0 & 0xff);
-	if (!bus->force_bit)
+	if (!bus->force_bit) {
+        mutex_unlock(&dev_priv->gmbus_mutex);
 		return -ENOMEM;
-
-	return intel_i2c_quirk_xfer(dev_priv, bus->force_bit, msgs, num);
+    }
+quirk_xfer:
+	adap = (bus->force_bit) ? bus->force_bit : bus->quirkadapter;
+	ret = intel_i2c_quirk_xfer(dev_priv, adap, msgs, num);
+    mutex_unlock(&dev_priv->gmbus_mutex);
+    return ret;
 }
 
 static u32 gmbus_func(struct i2c_adapter *adapter)
@@ -384,6 +401,8 @@ int intel_setup_gmbus(struct drm_device *dev)
 	if (dev_priv->gmbus == NULL)
 		return -ENOMEM;
 
+    mutex_init(&dev_priv->gmbus_mutex);
+
 	for (i = 0; i < GMBUS_NUM_PORTS; i++) {
 		struct intel_gmbus *bus = &dev_priv->gmbus[i];
 
@@ -403,10 +422,12 @@ int intel_setup_gmbus(struct drm_device *dev)
 			goto err;
 
 		/* By default use a conservative clock rate */
-		bus->reg0 = i | GMBUS_RATE_100KHZ;
+		bus->reg0 = i | GMBUS_RATE_400KHZ;
 
 		/* XXX force bit banging until GMBUS is fully debugged */
-		bus->force_bit = intel_gpio_create(dev_priv, i);
+//		bus->force_bit = intel_gpio_create(dev_priv, i);
+		if (i != 2)
+			bus->force_bit = intel_gpio_create(dev_priv, i);
 	}
 
 	intel_i2c_reset(dev_priv->dev);
