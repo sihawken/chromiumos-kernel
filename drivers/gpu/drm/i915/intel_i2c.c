@@ -242,16 +242,6 @@ gmbus_xfer(struct i2c_adapter *adapter,
 
     mutex_lock(&dev_priv->gmbus_mutex);
 
-
-	if ((bus->reg0 & 0xff) == 0x2) {
-		if (num == 1) {
-			pr_info("bitbang write\n");
-			bus->force_bit = bus->quirkadapter;
-		} else {
-			bus->force_bit = NULL;
-		}
-	}
-
 	if (bus->force_bit) {
 		ret = intel_i2c_quirk_xfer(dev_priv,
 					    bus->force_bit, msgs, num);
@@ -298,7 +288,7 @@ gmbus_xfer(struct i2c_adapter *adapter,
 
 			I915_WRITE(GMBUS3 + reg_offset, val);
 			I915_WRITE(GMBUS1 + reg_offset,
-				   (i + 1 == num ? GMBUS_CYCLE_STOP : GMBUS_CYCLE_WAIT) |
+				   GMBUS_CYCLE_WAIT | (i + 1 == num ? GMBUS_CYCLE_STOP : 0) |
 				   (msgs[i].len << GMBUS_BYTE_COUNT_SHIFT) |
 				   (msgs[i].addr << GMBUS_SLAVE_ADDR_SHIFT) |
 				   GMBUS_SLAVE_WRITE | GMBUS_SW_RDY);
@@ -337,9 +327,12 @@ clear_err:
 	I915_WRITE(GMBUS1 + reg_offset, 0);
 
 done:
-	/* Mark the GMBUS interface as disabled. We will re-enable it at the
-	 * start of the next xfer, till then let it sleep.
+	/* Mark the GMBUS interface as disabled after waiting for idle.
+	 * We will re-enable it at the start of the next xfer,
+	 * till then let it sleep.
 	 */
+	if (wait_for((I915_READ(GMBUS2 + reg_offset) & GMBUS_ACTIVE) == 0, 10))
+		DRM_INFO("GMBUS timed out waiting for idle\n");
 	I915_WRITE(GMBUS0 + reg_offset, 0);
     mutex_unlock(&dev_priv->gmbus_mutex);
 	return i;
