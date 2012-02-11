@@ -20,11 +20,15 @@
  */
 #include <linux/dmi.h>
 #include <linux/i2c.h>
+#include <linux/i2c/atmel_mxt_ts.h>
 #include <linux/i2c/cyapa.h>
+#include <linux/interrupt.h>
 #include <linux/module.h>
 
-#define LUMPY_TOUCHPAD_I2C_ADDR    0x67 /* I2C address */
+ /* I2C addresses */
+#define LUMPY_TOUCHPAD_I2C_ADDR    0x67
 #define LUMPY_ALS_I2C_ADDR         0x44
+#define LUMPY_ATMEL_TP_I2C_ADDR    0x4b
 static struct i2c_client *lumpy_tp;
 static struct i2c_client *lumpy_als;
 
@@ -45,6 +49,69 @@ static const struct dmi_system_id lumpy[] = {
 		},
 	},
 	{ }
+};
+
+static const u8 lumpy_mxt_config_data[] = {
+	/* MXT_GEN_COMMAND(6) */
+	0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+	/* MXT_GEN_POWERCONFIG(7) */
+	0xff, 0xff, 0x32,
+	/* MXT_GEN_ACQUIRE(8) */
+	0x06, 0x00, 0x14, 0x14, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+	/* MXT_TOUCH_MULTI(9) */
+	0x0F, 0x00, 0x00, 0x12, 0x0C, 0x00, 0x20, 0x19, 0x01, 0x02,
+	0x00, 0x02, 0x01, 0x00, 0x04, 0x03, 0x03, 0x0a, 0x00, 0x03,
+	0x00, 0x04, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+	0x20, 0x00, 0x00, 0x00, 0x00,
+	/* MXT_TOUCH_KEYARRAY(15) */
+	0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+	0x00,
+	/* MXT_SPT_COMMSCONFIG(18) */
+	0x00, 0x00,
+	/* MXT_SPT_GPIOPWM(19) */
+	0x03, 0xDF, 0x00, 0x20, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+	0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+	/* MXT_TOUCH_PROXIMITY(23) */
+	0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+	0x00, 0x00, 0x00, 0x00, 0x00,
+	/* MXT_SPT_SELFTEST(25)  */
+	0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+	0x00, 0x00, 0x00, 0x00,
+	/* MXT_PROCI_GRIPSUPPRESSION(40) */
+	0x00, 0x00, 0x00, 0x00, 0x00,
+	/* MXT_PROCI_TOUCHSUPPRESSION(42)  */
+	0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+	/* MXT_SPT_CTECONFIG(46) */
+	0x00, 0x02, 0x0a, 0x0a, 0x00, 0x00, 0x00, 0x00, 0x00,
+	/* MXT_PROCI_STYLUS(47) */
+	0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+	/* MXT_PROCG_NOISESUPPRESSION(48) */
+	0x01, 0x00, 0x00, 0x05, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+	0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+	0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+	0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+	0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+	0x00, 0x00, 0x00, 0x00
+};
+
+static struct mxt_platform_data lumpy_mxt_platform_data = {
+	.x_line			= 18,
+	.y_line			= 12,
+	.x_size			= 102*20,
+	.y_size			= 68*20,
+	.blen			= 0x02,
+	.threshold		= 0x14,
+	.voltage		= 0,	/* 3.3V */
+	.orient			= MXT_HORIZONTAL_FLIP,
+	.irqflags		= IRQF_TRIGGER_FALLING,
+	.config			= lumpy_mxt_config_data,
+	.config_length		= sizeof(lumpy_mxt_config_data),
+};
+
+static struct i2c_board_info __initdata lumpy_mxt_device = {
+	I2C_BOARD_INFO("atmel_mxt_tp", LUMPY_ATMEL_TP_I2C_ADDR),
+	.platform_data = &lumpy_mxt_platform_data,
+	.irq = -1,
 };
 
 static int __find_i2c_adap(struct device *dev, void *data)
@@ -76,6 +143,7 @@ static struct i2c_client *add_smbus_device(struct i2c_adapter *adap,
 		return NULL;
 	}
 	info->irq = dev_data->instance;
+	pr_info("device irq # = %d\n", info->irq);
 	return i2c_new_device(adap, info);
 }
 
@@ -84,30 +152,29 @@ static int lumpy_add_devices(void)
 	struct i2c_adapter *adapter;
 	struct device *dev = NULL;
 	int bus;
+	const char *name;
 
-	/* find the SMBus adapter */
-	dev = bus_find_device(&i2c_bus_type, NULL, "SMBus I801 adapter",
+	if (lumpy_tp)
+		return 0;
+
+	name = "i915 gmbus vga";
+	dev = bus_find_device(&i2c_bus_type, NULL, (void *)name,
 			      __find_i2c_adap);
 	if (!dev) {
-		pr_err("%s: no SMBus adapter found on system.\n", __func__);
+		pr_err("%s: adapter \"%s\" not found\n", __func__, name);
 		return -ENXIO;
 	}
 	adapter = to_i2c_adapter(dev);
 	bus = adapter->nr;
 
-	/*  add cyapa */
-	lumpy_tp = add_smbus_device(adapter, "trackpad", &cyapa_device);
+	/* add atmel */
+	lumpy_tp = add_smbus_device(adapter, "trackpad", &lumpy_mxt_device);
 	if (!lumpy_tp)
 		pr_err("%s failed to register device %d-%02x\n",
-		       __func__, bus, LUMPY_TOUCHPAD_I2C_ADDR);
-
-	/* add isl light sensor */
-	lumpy_als = add_smbus_device(adapter, "lightsensor", &als_device);
-	if (!lumpy_als)
-		pr_err("%s failed to register device %d-%02x\n",
-		       __func__, bus, LUMPY_ALS_I2C_ADDR);
+		       __func__, bus, LUMPY_ATMEL_TP_I2C_ADDR);
 
 	i2c_put_adapter(adapter);
+
 	return 0;
 }
 
