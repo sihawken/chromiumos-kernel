@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAHn//tvI\u003d",
+        "filename": "drivers/md/dm-verity.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 199,
+      "author": {
+        "id": 1000019
+      },
+      "writtenOn": "2012-02-15T19:22:47Z",
+      "side": 0,
+      "message": "Just saw this change randomly (didnt see the review mail initially).  I don\u0027t know why you got rid of the wrap check. A ULL still wraps, just at a higher value.  It\u0027s not like these values matter for much, just that this change only makes a little sense.  Bad requeue bugs can still wrap a ull.",
+      "revId": "59eaa2ca6ec2b046f267e0073734954d247baf38",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
