@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAHn//sW4\u003d",
+        "filename": "drivers/input/mouse/cyapa.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1000298
+      },
+      "writtenOn": "2012-02-16T23:54:23Z",
+      "side": 1,
+      "message": "This is more of a question for Dudley.",
+      "parentUuid": "AAAAHn//s2k\u003d",
+      "revId": "d6279e6dafa03c38420b7eed27e7367b112dbf76",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAHn//s3Q\u003d",
         "filename": "drivers/input/mouse/cyapa.c",
         "patchSetId": 3
@@ -30,6 +48,24 @@
       "writtenOn": "2012-02-16T12:18:18Z",
       "side": 1,
       "message": "You could keep the old names...\n\n  #define PWR_MODE_FULL_ACTIVE\n  #define PWR_MODE_LIGHT_SLEEP\n  #define PWR_MODE_BTN_ONLY\n  #define PWR_MODE_OFF",
+      "revId": "d6279e6dafa03c38420b7eed27e7367b112dbf76",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAHn//sWY\u003d",
+        "filename": "drivers/input/mouse/cyapa.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1000298
+      },
+      "writtenOn": "2012-02-16T23:54:23Z",
+      "side": 1,
+      "message": "If i\u0027m going to get rid of Deep sleep, i\u0027m going to get rid of light sleep. It\u0027s become IDLE instead to be consistent with the status bits.",
+      "parentUuid": "AAAAHn//s3Q\u003d",
       "revId": "d6279e6dafa03c38420b7eed27e7367b112dbf76",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAHn//sV8\u003d",
+        "filename": "drivers/input/mouse/cyapa.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1000298
+      },
+      "writtenOn": "2012-02-16T23:54:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "AAAAHn//s3k\u003d",
+      "revId": "d6279e6dafa03c38420b7eed27e7367b112dbf76",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAHn//s3Y\u003d",
         "filename": "drivers/input/mouse/cyapa.c",
         "patchSetId": 3
@@ -64,6 +118,24 @@
       "writtenOn": "2012-02-16T12:18:18Z",
       "side": 1,
       "message": "Shift these constants to align them with the mask so you don\u0027t have a random \"\u003e\u003e 2\" floating at line 1365",
+      "revId": "d6279e6dafa03c38420b7eed27e7367b112dbf76",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAHn//sV4\u003d",
+        "filename": "drivers/input/mouse/cyapa.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1000298
+      },
+      "writtenOn": "2012-02-16T23:54:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "AAAAHn//s3Y\u003d",
       "revId": "d6279e6dafa03c38420b7eed27e7367b112dbf76",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -87,6 +159,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAHn//sV0\u003d",
+        "filename": "drivers/input/mouse/cyapa.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 750,
+      "author": {
+        "id": 1000298
+      },
+      "writtenOn": "2012-02-16T23:54:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "AAAAHn//s3M\u003d",
+      "revId": "d6279e6dafa03c38420b7eed27e7367b112dbf76",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAHn//s3U\u003d",
         "filename": "drivers/input/mouse/cyapa.c",
         "patchSetId": 3
@@ -98,6 +188,24 @@
       "writtenOn": "2012-02-16T12:18:18Z",
       "side": 1,
       "message": "No ()",
+      "revId": "d6279e6dafa03c38420b7eed27e7367b112dbf76",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAHn//sVw\u003d",
+        "filename": "drivers/input/mouse/cyapa.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 764,
+      "author": {
+        "id": 1000298
+      },
+      "writtenOn": "2012-02-16T23:54:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "AAAAHn//s3U\u003d",
       "revId": "d6279e6dafa03c38420b7eed27e7367b112dbf76",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -121,6 +229,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAHn//sXU\u003d",
+        "filename": "drivers/input/mouse/cyapa.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1361,
+      "author": {
+        "id": 1000298
+      },
+      "writtenOn": "2012-02-16T23:54:23Z",
+      "side": 1,
+      "message": "I\u0027ll remove it and put it back when I implement runtime.",
+      "parentUuid": "AAAAHn//s3A\u003d",
+      "revId": "d6279e6dafa03c38420b7eed27e7367b112dbf76",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAHn//s20\u003d",
         "filename": "drivers/input/mouse/cyapa.c",
         "patchSetId": 3
@@ -132,6 +258,24 @@
       "writtenOn": "2012-02-16T12:18:18Z",
       "side": 1,
       "message": "Should we do this before enabling irq?\n\nThat looks like a bug in the original driver.",
+      "revId": "d6279e6dafa03c38420b7eed27e7367b112dbf76",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAHn//sTs\u003d",
+        "filename": "drivers/input/mouse/cyapa.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1669,
+      "author": {
+        "id": 1000298
+      },
+      "writtenOn": "2012-02-16T23:54:23Z",
+      "side": 1,
+      "message": "I don\u0027t see an advantage to doing it this way versus the other. Where is the bug?",
+      "parentUuid": "AAAAHn//s20\u003d",
       "revId": "d6279e6dafa03c38420b7eed27e7367b112dbf76",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
