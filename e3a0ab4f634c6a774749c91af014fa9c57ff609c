@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAHn//s3w\u003d",
+        "filename": "drivers/input/mouse/cyapa.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1634,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2012-02-16T11:58:34Z",
+      "side": 1,
+      "message": "DEEP_SLEEP will still cause interrupts upon touch.\n\nThis implementation leaves the touchpad as an enabled wakeup source even if the wakeup has been explicitly disabled via power/wakeup.\n\nI think we should only call enable_irq_wake() if device_may_wakeup().  This is tested and works on tegra2 systems.\n\nSetting the device power mode is independent of this.",
+      "revId": "e3a0ab4f634c6a774749c91af014fa9c57ff609c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
