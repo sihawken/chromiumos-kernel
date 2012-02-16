@@ -16,6 +16,24 @@
       "revId": "e3a0ab4f634c6a774749c91af014fa9c57ff609c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAHn//s3g\u003d",
+        "filename": "drivers/input/mouse/cyapa.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1634,
+      "author": {
+        "id": 1000298
+      },
+      "writtenOn": "2012-02-16T12:03:24Z",
+      "side": 1,
+      "message": "Maybe i should move this patchset to after i\u0027ve introduced the other patches for OFF power mode. We cannot call enable_irq_wake and disable_irq_wake at suspend/resume time on the x86 platform because it will cause errors.\n\nWe will also need a firmware for the tegra2 trackpads that support the Off state of course.",
+      "parentUuid": "AAAAHn//s3w\u003d",
+      "revId": "e3a0ab4f634c6a774749c91af014fa9c57ff609c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
