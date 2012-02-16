@@ -133,6 +133,7 @@
 
 #define REG_OFFSET_POWER_MODE (REG_OFFSET_COMMAND_BASE + 1)
 #define SET_POWER_MODE_DELAY   10000  /* unit: us */
+#define SET_POWER_MODE_TRIES   3
 
 #define PWR_MODE_MASK   0xFC
 #define PWR_FULL_ACTIVE (0x3F << 2)
@@ -750,8 +751,10 @@ static int cyapa_bl_exit(struct cyapa *cyapa)
  */
 static int cyapa_set_multi_power_mode(struct cyapa *cyapa, u8 power_mode)
 {
+	struct device *dev = &cyapa->client->dev;
 	int ret;
 	u8 power;
+	int tries = SET_POWER_MODE_TRIES;
 
 	if (cyapa->state != CYAPA_STATE_OP)
 		return 0;
@@ -761,9 +764,19 @@ static int cyapa_set_multi_power_mode(struct cyapa *cyapa, u8 power_mode)
 		return ret;
 
 	power = ret;
-	power &= ~PWR_MODE_MASK;
-	power |= (power_mode & PWR_MODE_MASK);
-	return cyapa_write_byte(cyapa, CYAPA_CMD_POWER_MODE, power);
+	do {
+		power &= ~PWR_MODE_MASK;
+		power |= (power_mode & PWR_MODE_MASK);
+		ret = cyapa_write_byte(cyapa, CYAPA_CMD_POWER_MODE, power);
+		if (ret == 0)
+			break;
+		dev_dbg(dev, "set power mode retry. tries left = %d\n", tries);
+		usleep_range(SET_POWER_MODE_DELAY, 2 * SET_POWER_MODE_DELAY);
+	} while ((ret != 0) && (tries-- > 0));
+	if (ret < 0)
+		dev_err(dev, "failed to set power_mode 0x%x err = %d\n",
+			power_mode, ret);
+	return ret;
 }
 
 static int cyapa_get_query_data(struct cyapa *cyapa)
