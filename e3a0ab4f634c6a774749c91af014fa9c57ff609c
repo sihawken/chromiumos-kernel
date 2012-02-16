@@ -52,6 +52,24 @@
       "revId": "e3a0ab4f634c6a774749c91af014fa9c57ff609c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAHn//sP0\u003d",
+        "filename": "drivers/input/mouse/cyapa.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1634,
+      "author": {
+        "id": 1000298
+      },
+      "writtenOn": "2012-02-16T23:44:29Z",
+      "side": 1,
+      "message": "Hey Dan,\n\nSee this : https://code.google.com/p/chrome-os-partner/issues/detail?id\u003d7652\n\nIt causes errors because the way we set up this irq is sort of a hack, and we added an additional hack to enable the wakeup. The wakeup and the irq are on two separate lines, and the wakeup cannot be disabled through the irq wake disable of the line that we use for interrupts in S0. Duncan added a way to disable the wakeup via acpi, but i would prefer NOT to add a special layer specific to x86 in this driver.\n\nI would prefer that we simply don\u0027t mess with irq disable, since just disabling the irq still wastes power, where setting the power mode is the right thing to do.",
+      "parentUuid": "AAAAHn//s2s\u003d",
+      "revId": "e3a0ab4f634c6a774749c91af014fa9c57ff609c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
