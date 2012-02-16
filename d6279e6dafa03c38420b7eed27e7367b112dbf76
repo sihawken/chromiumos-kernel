@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "AAAAHn//s2k\u003d",
+        "filename": "drivers/input/mouse/cyapa.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2012-02-16T12:43:16Z",
+      "side": 1,
+      "message": "This looks like it should more or less work with all existing firmwares, pre 11.8.  Am I parsing it correctly?\n\nold code, old firmware:\n  FULL \u003d 0xC0\n  DEEP \u003d 0x00\n\nold code, new firmware:\n  FULL \u003d 0xC0 \u003d\u003e something inbetween FULL \u0026 IDLE\n  DEEP \u003d 0x00\n\nnew code, new firmware:\n  FULL \u003d 0xFC \u003d\u003d OLD_FULL | 0x3C // what does setting these bits do?\n  OFF \u003d 0x00\n\nnew code, new firmware:\n  FULL \u003d 0xFC\n  OFF \u003d 0x00",
+      "revId": "d6279e6dafa03c38420b7eed27e7367b112dbf76",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAHn//s3Q\u003d",
         "filename": "drivers/input/mouse/cyapa.c",
         "patchSetId": 3
