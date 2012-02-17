@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAHn//ruk\u003d",
+        "filename": "drivers/input/mouse/cyapa.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 766,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2012-02-17T11:30:47Z",
+      "side": 1,
+      "message": "From xihu\u0027s comment:\n\"after receiving the command of power off, the chip is on the process of entering sleep. during the process, if more commands send,  the address will be missed. as result, there is no feedback of the slave to the host.\"\n\nMaybe always have a delay after writing the power mode, even on success?",
+      "revId": "e98eae6c1eb8de3f1f9cd454bcb195fafde14d91",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
