@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAHn//r1k\u003d",
+        "filename": "drivers/input/mouse/cyapa.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 770,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2012-02-17T06:11:27Z",
+      "side": 1,
+      "message": "// Compute power outside the loop.\n\ntries \u003d SET_POWER_MODE_TRIES;\nwhile (true) {\n  ret \u003d write()\n  if (ret || --tries \u003c 1)\n    break;\n  dev_dbg();\n  usleep_range()\n}",
+      "revId": "3fad360110629c141b6244af7e30d84eb6fef5ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAHn//r1o\u003d",
+        "filename": "drivers/input/mouse/cyapa.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 781,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2012-02-17T06:11:27Z",
+      "side": 1,
+      "message": "0x%02x ?",
+      "revId": "3fad360110629c141b6244af7e30d84eb6fef5ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
