@@ -97,7 +97,7 @@ EXPORT_SYMBOL(low_mem_notify_fops);
 		       low_mem_##_name##_store)
 
 static ssize_t low_mem_margin_show(struct kobject *kobj,
-				  struct kobj_attribute *attr, char *buf)
+				   struct kobj_attribute *attr, char *buf)
 {
 	return sprintf(buf, "%u\n", low_mem_margin_percent);
 }
@@ -126,8 +126,26 @@ static ssize_t low_mem_margin_store(struct kobject *kobj,
 }
 LOW_MEM_ATTR(margin);
 
+static ssize_t low_mem_test_show(struct kobject *kobj,
+				 struct kobj_attribute *attr, char *buf)
+{
+	return sprintf(buf, "write anything to this file "
+		       "to trigger a notification\n");
+}
+
+static ssize_t low_mem_test_store(struct kobject *kobj,
+				  struct kobj_attribute *attr,
+				  const char *buf, size_t count)
+{
+	/* Writing anything to this file fires a single notification. */
+	low_mem_notify();
+	return count;
+}
+LOW_MEM_ATTR(test);
+
 static struct attribute *low_mem_attrs[] = {
 	&low_mem_margin_attr.attr,
+	&low_mem_test_attr.attr,
 	NULL,
 };
 
