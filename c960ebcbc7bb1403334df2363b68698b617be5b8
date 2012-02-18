@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAHn//qrU\u003d",
+        "filename": "drivers/input/mouse/cyapa.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 219,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2012-02-18T11:15:13Z",
+      "side": 1,
+      "message": "why \"suspend_wake_mode\", and not suspend_power_mode?",
+      "revId": "c960ebcbc7bb1403334df2363b68698b617be5b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAHn//qrY\u003d",
+        "filename": "drivers/input/mouse/cyapa.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1282,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2012-02-18T11:15:13Z",
+      "side": 1,
+      "message": "I think it is ok to require \"echo -n \", like other sysfs entries.\nJust keep the kernel simple by checking strcasecmp().",
+      "revId": "c960ebcbc7bb1403334df2363b68698b617be5b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
