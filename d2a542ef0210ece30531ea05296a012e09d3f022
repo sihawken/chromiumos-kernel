@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAHn//qn0\u003d",
+        "filename": "include/linux/i2c/cyapa.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2012-02-19T11:20:08Z",
+      "side": 1,
+      "message": "I think this whole file can go away?\nIs anything here used elsewhere in the kernel or userspace?\nJust replace this define in device instantiation instances with the raw string.",
+      "revId": "d2a542ef0210ece30531ea05296a012e09d3f022",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
