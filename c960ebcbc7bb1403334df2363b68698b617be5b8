@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAHn//qp4\u003d",
+        "filename": "drivers/input/mouse/cyapa.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 219,
+      "author": {
+        "id": 1000298
+      },
+      "writtenOn": "2012-02-19T05:54:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "AAAAHn//qrU\u003d",
+      "revId": "c960ebcbc7bb1403334df2363b68698b617be5b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAHn//qrY\u003d",
         "filename": "drivers/input/mouse/cyapa.c",
         "patchSetId": 2
@@ -30,6 +48,24 @@
       "writtenOn": "2012-02-18T11:15:13Z",
       "side": 1,
       "message": "I think it is ok to require \"echo -n \", like other sysfs entries.\nJust keep the kernel simple by checking strcasecmp().",
+      "revId": "c960ebcbc7bb1403334df2363b68698b617be5b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAHn//qp8\u003d",
+        "filename": "drivers/input/mouse/cyapa.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1282,
+      "author": {
+        "id": 1000298
+      },
+      "writtenOn": "2012-02-19T05:54:15Z",
+      "side": 1,
+      "message": "The kstrtou16 used below for converting numbers already allows for a trailing \\n, so for consistency, we should also support this this for buttononly.\nhttp://docs.blackfin.uclinux.org/kernel/generated/kernel-api/re42.html\n\n\nOther sysfs entries do not require echo -n and do basically the same thing I\u0027ve done here for properties that take words. For example : http://lxr.linux.no/linux+v3.0.13/kernel/power/main.c#L103",
+      "parentUuid": "AAAAHn//qrY\u003d",
       "revId": "c960ebcbc7bb1403334df2363b68698b617be5b8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
