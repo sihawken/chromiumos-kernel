@@ -104,7 +104,21 @@ struct ieee80211_bss {
 	 */
 	bool has_erp_value;
 	u8 erp_value;
+
+	/* Keep track of the corruption of the last beacon/probe response. */
+	u8 corrupt_data;
+
+	/* Keep track of what bits of information we have valid info for. */
+	u8 valid_data;
 };
+
+#define IEEE80211_BSS_CORRUPT_BEACON		BIT(0)
+#define IEEE80211_BSS_CORRUPT_PROBE_RESP	BIT(1)
+
+#define IEEE80211_BSS_VALID_DTIM		BIT(0)
+#define IEEE80211_BSS_VALID_WMM			BIT(1)
+#define IEEE80211_BSS_VALID_RATES		BIT(2)
+#define IEEE80211_BSS_VALID_ERP			BIT(3)
 
 static inline u8 *bss_mesh_cfg(struct ieee80211_bss *bss)
 {
@@ -1060,6 +1074,9 @@ struct ieee802_11_elems {
 	u8 quiet_elem_len;
 	u8 num_of_quiet_elem;	/* can be more the one */
 	u8 timeout_int_len;
+
+	/* whether a parse error occurred while retrieving these elements */
+	bool parse_error;
 };
 
 static inline struct ieee80211_local *hw_to_local(
