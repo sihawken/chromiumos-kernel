@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAHn//nMw\u003d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2012-02-24T01:13:30Z",
+      "side": 1,
+      "message": "Missing TEST\u003d statement.",
+      "revId": "cc895e14b1711de4bd42cf40239d4f77f57a901a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAHn//nM0\u003d",
+        "filename": "chromeos/config/i386/chromiumos-i386.flavour.config",
+        "patchSetId": 1
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2012-02-24T01:13:30Z",
+      "side": 1,
+      "message": "Config changes have to be done in a separate commit, and should probably also be done for 64-bit kernels?",
+      "revId": "cc895e14b1711de4bd42cf40239d4f77f57a901a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
