@@ -69,6 +69,24 @@
       "revId": "31d4a4a880f86d9884a2a9caf275f863b00a1d00",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAHn//jMQ\u003d",
+        "filename": "drivers/input/serio/serio_raw.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 345,
+      "author": {
+        "id": 1000337
+      },
+      "writtenOn": "2012-02-29T02:37:56Z",
+      "side": 1,
+      "message": "If some process/thread has consumed some data, the tail would be updated which makes space available again. Would the queue be woken up then? I do not see the code for waking up the queue in this case.",
+      "parentUuid": "AAAAHn//jOk\u003d",
+      "revId": "31d4a4a880f86d9884a2a9caf275f863b00a1d00",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
