@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAHn//jOo\u003d",
+        "filename": "drivers/input/serio/serio_raw.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1000146
+      },
+      "writtenOn": "2012-02-29T01:57:09Z",
+      "side": 1,
+      "message": "Yes, if may_write is false (meaning, no space available), then when the next interrupt is coming, the current byte will be overwritten.",
+      "parentUuid": "AAAAHn//jPA\u003d",
+      "revId": "31d4a4a880f86d9884a2a9caf275f863b00a1d00",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAHn//jO8\u003d",
         "filename": "drivers/input/serio/serio_raw.c",
         "patchSetId": 3
@@ -30,6 +48,24 @@
       "writtenOn": "2012-02-29T01:42:32Z",
       "side": 1,
       "message": "What if queue_write_byte returns false? The queue would not be woken up? What would be done to wake up the queue?",
+      "revId": "31d4a4a880f86d9884a2a9caf275f863b00a1d00",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAHn//jOk\u003d",
+        "filename": "drivers/input/serio/serio_raw.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 345,
+      "author": {
+        "id": 1000146
+      },
+      "writtenOn": "2012-02-29T01:57:09Z",
+      "side": 1,
+      "message": "queue_write_byte() return false if it did not write to the queue. And in that case, we should not wake up any processes that are waiting on the queue.",
+      "parentUuid": "AAAAHn//jO8\u003d",
       "revId": "31d4a4a880f86d9884a2a9caf275f863b00a1d00",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
