@@ -33,6 +33,24 @@
       "revId": "a1ac483347d9c58e74456c68658a515edba4612a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAHn//XI8\u003d",
+        "filename": "chromeos/config/base.config",
+        "patchSetId": 1
+      },
+      "lineNbr": 319,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2012-03-13T18:34:38Z",
+      "side": 1,
+      "message": "Yeah, we should switch that over at some point too, but that\u0027ll take a bit of performance measurements so I\u0027m not ready to do it right now.",
+      "parentUuid": "AAAAHn//XOk\u003d",
+      "revId": "a1ac483347d9c58e74456c68658a515edba4612a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
