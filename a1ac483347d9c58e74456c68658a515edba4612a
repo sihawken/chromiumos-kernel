@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAHn//XOw\u003d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2012-03-13T17:43:31Z",
+      "side": 1,
+      "message": "did you have a sense of how slower it is ?",
+      "revId": "a1ac483347d9c58e74456c68658a515edba4612a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAHn//XOk\u003d",
+        "filename": "chromeos/config/base.config",
+        "patchSetId": 1
+      },
+      "lineNbr": 319,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2012-03-13T17:43:31Z",
+      "side": 1,
+      "message": "guess we still need this for the kernel itself ?",
+      "revId": "a1ac483347d9c58e74456c68658a515edba4612a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
