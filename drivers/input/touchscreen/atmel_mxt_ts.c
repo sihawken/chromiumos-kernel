@@ -11,6 +11,8 @@
  *
  */
 
+#define DEBUG 1
+
 #include <linux/module.h>
 #include <linux/init.h>
 #include <linux/delay.h>
@@ -75,6 +77,9 @@
 #define MXT_SPT_DIGITIZER_T43		43
 #define MXT_SPT_MESSAGECOUNT_T44	44
 #define MXT_SPT_CTECONFIG_T46		46
+#define MXT_ADAPTIVE_THRESHOLD_T55	55
+#define MXT_SHIELDLESS_T56		56
+#define MXT_EXTRA_TOUCH_DATA_T57	57
 
 /* MXT_GEN_COMMAND_T6 field */
 #define MXT_COMMAND_RESET	0
@@ -325,6 +330,9 @@ static bool mxt_object_writable(unsigned int type)
 	case MXT_SPT_CTECONFIG_T28:
 	case MXT_SPT_DIGITIZER_T43:
 	case MXT_SPT_CTECONFIG_T46:
+//	case MXT_ADAPTIVE_THRESHOLD_T55:
+//	case MXT_SHIELDLESS_T56:
+//	case MXT_EXTRA_TOUCH_DATA_T57:
 		return true;
 	default:
 		return false;
@@ -669,7 +677,7 @@ static int mxt_check_reg_init(struct mxt_data *data)
 		dev_dbg(dev, "No cfg data defined, skipping reg init\n");
 		return 0;
 	}
-
+	return 0;
 	for (offset = 0, i = 0; i < data->info.object_num; i++) {
 		struct mxt_object *object = &data->object_table[i];
 		size_t config_size;
@@ -679,7 +687,7 @@ static int mxt_check_reg_init(struct mxt_data *data)
 
 		config_size = object->size * object->instances;
 		if (offset + config_size > pdata->config_length) {
-			dev_err(dev, "Not enough config data!\n");
+			dev_err(dev, "Not enough config data! i=%d\n",i);
 			return -EINVAL;
 		}
 
@@ -826,18 +834,22 @@ static int mxt_initialize(struct mxt_data *data)
 	if (error)
 		return error;
 
-	mxt_handle_pdata(data);
+//	mxt_handle_pdata(data);
 
 	/* Backup to memory */
-	mxt_write_object(data, MXT_GEN_COMMAND_T6,
-			MXT_COMMAND_BACKUPNV,
-			MXT_BACKUP_VALUE);
-	msleep(MXT_BACKUP_TIME);
+	//mxt_write_object(data, MXT_GEN_COMMAND_T6,
+//			MXT_COMMAND_BACKUPNV,
+//			MXT_BACKUP_VALUE);
+//	msleep(MXT_BACKUP_TIME);
 
 	/* Soft reset */
-	mxt_write_object(data, MXT_GEN_COMMAND_T6,
-			MXT_COMMAND_RESET, 1);
-	msleep(MXT_RESET_TIME);
+//	mxt_write_object(data, MXT_GEN_COMMAND_T6,
+//			MXT_COMMAND_RESET, 1);
+//	msleep(MXT_RESET_TIME);
+
+	/* Calibrate */
+//	mxt_write_object(data, MXT_GEN_COMMAND_T6,
+//			 MXT_COMMAND_CALIBRATE, 1);
 
 	/* Update matrix size, since it may have been modified by pdata */
 	error = mxt_read_reg(client, MXT_MATRIX_X_SIZE, 2,
