@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAHn//R3A\u003d",
+        "filename": "drivers/platform/x86/chromeos_laptop.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2012-03-19T09:49:01Z",
+      "side": 1,
+      "message": "need another tab?",
+      "revId": "8564b9e0b40dfc84728d11317c7dbdccf8cdc32c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAHn//R2o\u003d",
+        "filename": "drivers/platform/x86/chromeos_laptop.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2012-03-19T09:49:01Z",
+      "side": 1,
+      "message": "!strcmp(-\u003ename, name)",
+      "revId": "8564b9e0b40dfc84728d11317c7dbdccf8cdc32c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
