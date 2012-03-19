@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAHn//Ryo\u003d",
+        "filename": "drivers/input/touchscreen/atmel_mxt_ts.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 842,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2012-03-19T11:40:15Z",
+      "side": 1,
+      "message": "blindly calibrating just once, at boot could cause miscalibration if the surface is being touched at that moment.",
+      "revId": "90ca2212d762441a422c58f3bf22b836294242cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
