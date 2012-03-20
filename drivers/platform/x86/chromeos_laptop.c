@@ -134,6 +134,7 @@ static struct i2c_client *__add_i2c_device(const char *name, int bus,
 	const struct dmi_dev_onboard *dev_data;
 	struct i2c_adapter *adapter;
 	struct i2c_client *client;
+	const unsigned short addr_list[] = { info->addr, I2C_CLIENT_END };
 
 	if (bus < 0)
 		return NULL;
@@ -161,7 +162,7 @@ static struct i2c_client *__add_i2c_device(const char *name, int bus,
 	adapter = i2c_get_adapter(bus);
 
 	/* add the i2c device */
-	client = i2c_new_device(adapter, info);
+	client = i2c_new_probed_device(adapter, info, addr_list, NULL);
 	if (!client)
 		pr_err("%s failed to register device %d-%02x\n",
 		       __func__, bus, info->addr);
@@ -228,6 +229,14 @@ static int setup_cyapa_tp(const struct dmi_system_id *id)
 	return 0;
 }
 
+static int setup_lumpy_tp(const struct dmi_system_id *id)
+{
+	setup_atmel_tp(id);
+	if (!tp)
+		setup_cyapa_tp(id);
+	return 0;
+}
+
 static int setup_isl29018_als(const struct dmi_system_id *id)
 {
 	/* add isl29018 light sensor */
@@ -251,11 +260,11 @@ static int setup_tsl2563_als(const struct dmi_system_id *id)
 
 static const struct dmi_system_id chromeos_laptop_dmi_table[] = {
 	{
-		.ident = "cyapa - Touchpad",
+		.ident = "lumpy - Touchpad",
 		.matches = {
 			DMI_MATCH(DMI_PRODUCT_NAME, "Lumpy"),
 		},
-		.callback = setup_cyapa_tp,
+		.callback = setup_lumpy_tp,
 	},
 	{
 		.ident = "atmel_ts - Touchpad",
