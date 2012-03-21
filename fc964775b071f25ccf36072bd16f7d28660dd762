@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAHn//PVk\u003d",
+        "filename": "drivers/net/usb/gobi/qmidevice.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 883,
+      "author": {
+        "id": 1000516
+      },
+      "writtenOn": "2012-03-21T18:45:10Z",
+      "side": 1,
+      "message": "Yes, because cid_alloc does not use the clients list.  (Besides, it\u0027s not going to succeed if the device is disconnected, since it can\u0027t write the request.)",
+      "parentUuid": "AAAAHn//Psg\u003d",
+      "revId": "fc964775b071f25ccf36072bd16f7d28660dd762",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAHn//Psc\u003d",
         "filename": "drivers/net/usb/gobi/qmidevice.c",
         "patchSetId": 1
@@ -30,6 +48,24 @@
       "writtenOn": "2012-03-21T13:27:00Z",
       "side": 1,
       "message": "Please use kernel style,\n\n/*\n * message\n * more message\n */",
+      "revId": "fc964775b071f25ccf36072bd16f7d28660dd762",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAHn//PUc\u003d",
+        "filename": "drivers/net/usb/gobi/qmidevice.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 916,
+      "author": {
+        "id": 1000516
+      },
+      "writtenOn": "2012-03-21T18:45:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "AAAAHn//Psc\u003d",
       "revId": "fc964775b071f25ccf36072bd16f7d28660dd762",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAHn//PUU\u003d",
+        "filename": "drivers/net/usb/gobi/qmidevice.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 934,
+      "author": {
+        "id": 1000516
+      },
+      "writtenOn": "2012-03-21T18:45:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "AAAAHn//Psk\u003d",
+      "revId": "fc964775b071f25ccf36072bd16f7d28660dd762",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAHn//PsU\u003d",
         "filename": "drivers/net/usb/gobi/qmidevice.c",
         "patchSetId": 1
@@ -64,6 +118,24 @@
       "writtenOn": "2012-03-21T13:27:00Z",
       "side": 1,
       "message": "Why do we need to do this check?  I assume that if you call client_free_unlocked, that if dev is not valid the list will be empty and you will not find a client that matches cid.",
+      "revId": "fc964775b071f25ccf36072bd16f7d28660dd762",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAHn//PVY\u003d",
+        "filename": "drivers/net/usb/gobi/qmidevice.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 968,
+      "author": {
+        "id": 1000516
+      },
+      "writtenOn": "2012-03-21T18:45:10Z",
+      "side": 1,
+      "message": "Hmm.  Yeah, I guess there\u0027s no harm in looking at the list after we\u0027ve emptied it, as long as we don\u0027t add anything new.",
+      "parentUuid": "AAAAHn//PsU\u003d",
       "revId": "fc964775b071f25ccf36072bd16f7d28660dd762",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
