@@ -26,6 +26,7 @@
 #include <linux/irq.h>
 #include <linux/module.h>
 #include <linux/mutex.h>
+#include <linux/pm_runtime.h>
 #include <linux/semaphore.h>
 #include <linux/slab.h>
 #include <linux/uaccess.h>
@@ -225,6 +226,7 @@ struct cyapa {
 
 	/* power mode settings */
 	u8 suspend_power_mode;
+	u8 autosuspend_power_mode;
 
 	/* read from query data region. */
 	char product_id[16];
@@ -772,23 +774,35 @@ static int cyapa_set_power_mode(struct cyapa *cyapa, u8 power_mode)
 	if (cyapa->state != CYAPA_STATE_OP)
 		return 0;
 
-	ret = cyapa_read_byte(cyapa, CYAPA_CMD_POWER_MODE);
-	if (ret < 0)
+	while (true) {
+		ret = cyapa_read_byte(cyapa, CYAPA_CMD_POWER_MODE);
+		if (ret >= 0 || --tries < 1)
+			break;
+		dev_info(dev, "set power mode read retry. ret = %d tries left = %d\n",
+			 ret, tries);
+		usleep_range(SET_POWER_MODE_DELAY, 2 * SET_POWER_MODE_DELAY);
+	}
+	if (ret < 0) {
+		dev_info(dev, "failed to read power mode %d\n", ret);
 		return ret;
+	}
 
 	power = ret;
 	power &= ~PWR_MODE_MASK;
 	power |= power_mode & PWR_MODE_MASK;
+	tries = SET_POWER_MODE_TRIES;
 	while (true) {
 		ret = cyapa_write_byte(cyapa, CYAPA_CMD_POWER_MODE, power);
 		if (!ret || --tries < 1)
 			break;
-		dev_dbg(dev, "set power mode retry. tries left = %d\n", tries);
+		dev_info(dev, "set power mode retry. tries left = %d\n", tries);
 		usleep_range(SET_POWER_MODE_DELAY, 2 * SET_POWER_MODE_DELAY);
 	}
 	if (ret < 0)
 		dev_err(dev, "failed to set power_mode 0x%02x err = %d\n",
 			power_mode, ret);
+	dev_info(dev, "succeded set power_mode 0x%02x err = %d\n",
+		power_mode, ret);
 	return ret;
 }
 
@@ -1461,16 +1475,28 @@ static irqreturn_t cyapa_irq(int irq, void *dev_id)
 	if (!input)
 		return IRQ_HANDLED;
 
+	pm_runtime_get_sync(dev);
+	dev_info(dev, "%s: get sync cnt %d\n", __func__,
+		 atomic_read(&dev->power.usage_count));
+
+	pm_runtime_mark_last_busy(dev);
+
 	if (device_may_wakeup(dev))
 		pm_wakeup_event(dev, 0);
 
 	ret = cyapa_read_block(cyapa, CYAPA_CMD_GROUP_DATA, (u8 *)&data);
-	if (ret != sizeof(data))
+	if (ret != sizeof(data)) {
+		dev_info(dev, "cyapa_read_block bail\n");
+		pm_runtime_put_sync_autosuspend(dev);
+		dev_info(dev, "%s: put sync cnt %d\n", __func__,
+			 atomic_read(&dev->power.usage_count));
 		return IRQ_HANDLED;
+	}
 
 	if ((data.device_status & OP_STATUS_SRC) != OP_STATUS_SRC ||
 	    (data.device_status & OP_STATUS_DEV) != CYAPA_DEV_NORMAL ||
 	    (data.finger_btn & OP_DATA_VALID) != OP_DATA_VALID) {
+		dev_info(dev, "not operational mode!\n");
 		return IRQ_HANDLED;
 	}
 
@@ -1502,6 +1528,9 @@ static irqreturn_t cyapa_irq(int irq, void *dev_id)
 	input_mt_report_pointer_emulation(input, true);
 	input_report_key(input, BTN_LEFT, data.finger_btn & OP_DATA_BTN_MASK);
 	input_sync(input);
+	pm_runtime_put_sync_autosuspend(dev);
+	dev_info(dev, "%s: put sync cnt %d\n", __func__,
+		 atomic_read(&dev->power.usage_count));
 
 	return IRQ_HANDLED;
 }
@@ -1679,6 +1708,7 @@ static int __devinit cyapa_probe(struct i2c_client *client,
 		cyapa->smbus = true;
 	cyapa->state = CYAPA_STATE_NO_DEVICE;
 	cyapa->suspend_power_mode = PWR_MODE_IDLE;
+	cyapa->autosuspend_power_mode = PWR_MODE_IDLE;
 
 	mutex_init(&cyapa->debugfs_mutex);
 
@@ -1713,6 +1743,11 @@ static int __devinit cyapa_probe(struct i2c_client *client,
 
 	cyapa_detect(cyapa);
 
+	pm_runtime_enable(dev);
+	pm_runtime_set_active(dev);
+	pm_runtime_use_autosuspend(dev);
+	pm_runtime_set_autosuspend_delay(&client->dev, 1000);
+
 	return 0;
 
 err_mem_free:
@@ -1725,6 +1760,7 @@ static int __devexit cyapa_remove(struct i2c_client *client)
 {
 	struct cyapa *cyapa = i2c_get_clientdata(client);
 
+	pm_runtime_disable(&client->dev);
 	sysfs_remove_group(&client->dev.kobj, &cyapa_sysfs_group);
 
 	free_irq(cyapa->irq, cyapa);
@@ -1750,6 +1786,7 @@ static int cyapa_suspend(struct device *dev)
 	u8 power_mode;
 	struct cyapa *cyapa = dev_get_drvdata(dev);
 
+	dev_info(dev, "cyapa_suspend\n");
 	/* set trackpad device to idle mode if wakeup is allowed
 	 * otherwise turn off. */
 	power_mode = device_may_wakeup(dev) ? cyapa->suspend_power_mode
@@ -1784,7 +1821,41 @@ static int cyapa_resume(struct device *dev)
 }
 #endif
 
-static SIMPLE_DEV_PM_OPS(cyapa_pm_ops, cyapa_suspend, cyapa_resume);
+#ifdef CONFIG_PM_RUNTIME
+static int cyapa_runtime_suspend(struct device *dev)
+{
+	int ret;
+	struct cyapa *cyapa = dev_get_drvdata(dev);
+
+	dev_info(dev, "cyapa runtime suspend!\n");
+
+	/* set trackpad device to idle mode */
+	ret = cyapa_set_power_mode(cyapa, cyapa->autosuspend_power_mode);
+	if (ret < 0)
+		dev_err(dev, "runtime suspend failed, %d\n", ret);
+
+	return 0;
+}
+
+static int cyapa_runtime_resume(struct device *dev)
+{
+	int ret;
+	struct cyapa *cyapa = dev_get_drvdata(dev);
+
+	dev_info(dev, "cyapa_runtime_resume! Isn't it great!\n");
+	ret = cyapa_set_power_mode(cyapa, PWR_MODE_FULL_ACTIVE);
+	if (ret)
+		dev_warn(dev, "runtime resume failed, %d\n", ret);
+
+	return 0;
+}
+#endif
+
+static const struct dev_pm_ops cyapa_pm_ops = {
+	.suspend = cyapa_suspend,
+	.resume = cyapa_resume,
+	SET_RUNTIME_PM_OPS(cyapa_runtime_suspend, cyapa_runtime_resume, NULL)
+};
 
 static const struct i2c_device_id cyapa_id_table[] = {
 	{ "cyapa", 0 },
