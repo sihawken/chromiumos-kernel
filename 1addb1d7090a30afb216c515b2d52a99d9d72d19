@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAHn//PPo\u003d",
+        "filename": "drivers/net/usb/gobi/qmidevice.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 921,
+      "author": {
+        "id": 1000022
+      },
+      "writtenOn": "2012-03-21T19:23:37Z",
+      "side": 1,
+      "message": "assert that we hold the lock?",
+      "revId": "1addb1d7090a30afb216c515b2d52a99d9d72d19",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
