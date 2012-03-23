@@ -11,8 +11,14 @@
  * the boot path.
  *
  * This file is released under the GPL.
+ */
+
+/*
+ * TODO(sjg)
  *
- * TODO(sjg) Document theory of operation.
+ * cache_get_valid_entry_count() should exclude blocks that haven't had
+ * their data written yet
+ * allocate cache memory at start to avoid running out
  */
 
 #include <linux/dm-bht.h>
@@ -283,6 +289,15 @@ static int atomic_add_elements(atomic_t *atom, int inc, int max_count,
 	*first = value;
 	return 0;
 }
+
+/*
+static void verity_dump_page(const char *name, struct page *page)
+{
+	printk("dump page '%s' page %p @ %p\n", name, page, page_address(page));
+	print_hex_dump(KERN_INFO, "   ", DUMP_PREFIX_OFFSET, 16, 1,
+			     page_address(page), 256, true);
+}
+*/
 
 /**
  * Cache data that we read from the block device.

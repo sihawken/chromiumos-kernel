@@ -137,7 +137,9 @@ struct verity_stats {
 
 	/*
 	 * Number of times a data block was ready but we didn't have the hash
-	 * blocks for it yet */
+	 * blocks for it yet
+	 * TODO(sjg): I can't see why these work without being atomic
+	 */
 	unsigned long long total_requeues;
 	unsigned long long total_requests;	/* number of reads */
 	unsigned long long total_cached_requests;	/* number of reads */
@@ -1161,10 +1163,16 @@ static int verity_stats_seq_show(struct seq_file *seq, void *offset)
 	seq_printf(seq, "%u\tI/O queue max pending\n", stats->max_io_queue);
 	seq_printf(seq, "%u\tVerify queue pending\n", stats->verify_queue);
 	seq_printf(seq, "%llu\tTotal re-queues\n", stats->total_requeues);
-	seq_printf(seq, "%lu\tHash block requests\n", stats->bht_requests);
 	seq_printf(seq, "%llu\tData requests\n", stats->total_requests);
+	seq_printf(seq, "%llu\tData requests cached\n",
+		   stats->total_cached_requests);
+	seq_printf(seq, "%lu\tHash block requests\n", stats->bht_requests);
+	seq_printf(seq, "%lu\tHash block requests cached\n",
+		   stats->bht_cached_requests);
 	seq_printf(seq, "%llu\tAll requests\n", stats->bht_requests +
-			stats->total_requests);
+			stats->total_requests +
+			stats->bht_cached_requests +
+			stats->total_cached_requests);
 	seq_printf(seq, "%lluMB\tTotal size\n", stats->total_size >> 20);
 	seq_printf(seq, "%llu\tTotal blocks\n", stats->total_blocks);
 	for (running_total = i = 0; i < 30; i++) {
