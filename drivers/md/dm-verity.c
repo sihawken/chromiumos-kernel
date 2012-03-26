@@ -615,7 +615,7 @@ static int verity_record_io(struct verity_cache *cache,
 	/* Record information about the IO */
 	entry = dmvcache_record_io(vc->record, io->entrynum, io->bio,
 			io->block, io->count, 0, io->io_queue,
-			&io->start_time);
+			&io->start_time, vc->play);
 	if (!entry)
 		return -ENOSPC;
 
@@ -627,12 +627,13 @@ static int verity_record_io(struct verity_cache *cache,
 static int verity_record_hash_io(struct verity_cache *cache,
 			    struct dm_verity_io *io, struct bio *bio)
 {
+	struct verity_config *vc = io->target->private;
 	struct verity_entry *entry;
 
 	entry = dmvcache_record_io(cache,
 		dmvcache_claim_next_entry(cache), bio,
 		to_blocks(bio->bi_sector), 1, DMVCACHE_ENTRYF_HASH,
-		io->io_queue, &io->start_time);
+		io->io_queue, &io->start_time, vc->play);
 	if (!entry)
 		return -ENOSPC;
 
@@ -853,7 +854,8 @@ static int kverityd_bht_read_callback(void *ctx, sector_t start, u8 *dst,
 	if (vc->play) {
 		int err;
 
-		err = dmvcache_single_read(vc->play, dst, block, io->io_queue);
+		err = dmvcache_single_read(vc->play, dst, block, io->io_queue,
+					   vc->play);
 		if (err == -EAGAIN) {
 			dm_bht_read_completed(bht_entry, DM_BHT_ENTRY_CACHE);
 			return 0;

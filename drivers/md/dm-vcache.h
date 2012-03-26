@@ -70,7 +70,7 @@ void dmvcache_set_active(struct verity_cache *cache, int active);
 struct verity_entry *dmvcache_record_io(struct verity_cache *cache,
 		unsigned entrynum, struct bio *bio, unsigned long long block,
 		unsigned long count, unsigned flags, unsigned int io_queue,
-		struct timespec *start_time);
+		struct timespec *start_time, struct verity_cache *play_cache);
 
 void dmvcache_update_entry_times(struct verity_entry *entry,
 			struct timespec *start_time,
@@ -88,7 +88,8 @@ int dmvcache_init_debugfs(struct verity_cache *cache,
 void dmvcache_seq_show(struct verity_cache *cache, struct seq_file *seq);
 
 int dmvcache_single_read(struct verity_cache *cache, u8 *dst,
-			 unsigned long long block, unsigned io_queue);
+			 unsigned long long block, unsigned io_queue,
+			 struct verity_cache *play_cache);
 int dmvcache_handle_bio(struct verity_cache *cache, struct bio *bio);
 
 /**

@@ -391,7 +391,8 @@ static int cache_entry_is_loaded(const struct verity_cache *cache,
 }
 
 int dmvcache_single_read(struct verity_cache *cache, u8 *dst,
-			 unsigned long long block, unsigned io_queue)
+			 unsigned long long block, unsigned io_queue,
+			 struct verity_cache *play_cache)
 {
 	struct verity_entry *entry;
 	struct page *src_page;
@@ -426,7 +427,7 @@ int dmvcache_single_read(struct verity_cache *cache, u8 *dst,
 	dmvcache_record_io(cache,
 		dmvcache_claim_next_entry(cache), NULL,
 		block, 1, DMVCACHE_ENTRYF_HASH | DMVCACHE_ENTRYF_CACHED,
-		io_queue, &now);
+		io_queue, &now, play_cache);
 
 	/* Mark the entry as used */
 	entry->flags |= DMVCACHE_ENTRYF_USED;
@@ -504,10 +505,64 @@ int dmvcache_handle_bio(struct verity_cache *cache, struct bio *bio)
 	return 0;
 }
 
+static int compare_against_playcache(struct verity_cache *cache,
+		struct verity_cache *playcache, struct verity_entry *entry)
+{
+	struct verity_entry *pentry;
+	unsigned i;
+	int ok = true;
+
+	/* Find the entry */
+	pentry = cache_find(playcache, entry->block, entry->count);
+	if (!pentry) {
+		DMCACHE("compare: cache_find failed");
+		return -ENOENT;
+	}
+
+	/* Give up if the playcache doesn't have the data */
+	BUG_ON(pentry->block != entry->block);
+	BUG_ON(pentry->count != entry->count);
+	if (pentry->cache_pos == -1) {
+		DMCACHE("compare: cache_pos == -1");
+		return -ENOENT;
+	}
+
+	/* Check each block */
+	for (i = 0; ok && i < entry->count; i++) {
+		struct page *page = cache->page[entry->cache_pos];
+		struct page *playpage = playcache->page[pentry->cache_pos];
+		char *buff;
+		char *playbuff;
+
+		if (!page || !playpage)
+			continue;
+
+		/* If we got it out of the cache, it might be the same page */
+		if (page == playpage)
+			continue;
+		buff = kmap_atomic(page, KM_USER0);
+		playbuff = kmap_atomic(playpage, KM_USER1);
+		BUG_ON(!buff);
+		BUG_ON(!playbuff);
+		ok = !memcmp(buff, playbuff, cache->block_size);
+		kunmap_atomic(buff, KM_USER0);
+		kunmap_atomic(playbuff, KM_USER1);
+	}
+
+	if (!ok) {
+		pr_info("compare fail: block=%llu, count=%lu, offset=%d, "
+			"pos=%lu, playpos=%lu\n",
+		       entry->block, entry->count, i,
+			entry->cache_pos, pentry->cache_pos);
+	}
+
+	return ok;
+}
+
 struct verity_entry *dmvcache_record_io(struct verity_cache *cache,
 		unsigned entrynum, struct bio *bio, unsigned long long block,
 		unsigned long count, unsigned flags, unsigned int io_queue,
-		struct timespec *start_time)
+		struct timespec *start_time, struct verity_cache *play_cache)
 {
 	if (cache->recording_active && entrynum < cache->entry_alloced) {
 		struct verity_entry *entry;
@@ -538,8 +593,7 @@ struct verity_entry *dmvcache_record_io(struct verity_cache *cache,
 		if (!err) {
 			/*
 			 * Compare if required
-			 * compare_against_playcache(cache,
-			 *	&cache->vc->playcache, entry);
+			 * compare_against_playcache(cache, play_cache, entry);
 			 */
 		}
 #endif
