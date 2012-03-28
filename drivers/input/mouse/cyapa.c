@@ -1300,6 +1300,8 @@ static ssize_t cyapa_update_rt_suspend_scanrate(struct device *dev,
 		goto invalidparam;
 
 	cyapa->runtime_suspend_power_mode = pwr_cmd;
+	pm_runtime_get_sync(dev);
+	pm_runtime_put_sync_autosuspend(dev);
 	return count;
 
 invalidparam:
