@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAHn//JCU\u003d",
+        "filename": "drivers/input/mouse/cyapa.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 1490,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2012-03-29T06:08:28Z",
+      "side": 1,
+      "message": "Please leave the { }.  Dmitry prefers {}, even for 1-liners, if the if condition is very large and complicated.",
+      "revId": "4a21cfba248b33cc3317f01e70c8ac5a0beabe6e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAHn//JCI\u003d",
+        "filename": "drivers/input/mouse/cyapa.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 1819,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2012-03-29T06:08:28Z",
+      "side": 1,
+      "message": "what about irqs?  Should they be throttled when changing power modes?  Is there a race here during the \"i2c comm may be flaky\" period?",
+      "revId": "4a21cfba248b33cc3317f01e70c8ac5a0beabe6e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAHn//JCQ\u003d",
+        "filename": "drivers/input/mouse/cyapa.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 1820,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2012-03-29T06:08:28Z",
+      "side": 1,
+      "message": "This could probably be \"if (ret)\".\nSimilarly, you could cleanup other write_byte() checks, but in a different patch.",
+      "revId": "4a21cfba248b33cc3317f01e70c8ac5a0beabe6e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAHn//JCM\u003d",
+        "filename": "drivers/input/mouse/cyapa.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 1832,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2012-03-29T06:08:28Z",
+      "side": 1,
+      "message": "At least be consistent :)",
+      "revId": "4a21cfba248b33cc3317f01e70c8ac5a0beabe6e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
