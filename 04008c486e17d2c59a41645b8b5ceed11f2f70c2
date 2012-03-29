@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAHn//JCg\u003d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2012-03-29T05:54:00Z",
+      "side": 1,
+      "message": "Do the power modes transition automatically?  How could the read fail?  It seems like it could only fail if the device was in a low-power states, and in these low power states, i2c communications is flaky.  Is this true?\n\nAlso, since in resume(), we enable irq before changing power modes, is it possible that the irq handler read will fail for the same reason?",
+      "revId": "04008c486e17d2c59a41645b8b5ceed11f2f70c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
