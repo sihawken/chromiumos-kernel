@@ -36,6 +36,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAHn//ITg\u003d",
+        "filename": "drivers/input/mouse/cyapa.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 1819,
+      "author": {
+        "id": 1000425
+      },
+      "writtenOn": "2012-03-30T10:49:16Z",
+      "side": 1,
+      "message": "Is i2c adapter will sync each read/write operation, right?",
+      "parentUuid": "AAAAHn//JCI\u003d",
+      "revId": "4a21cfba248b33cc3317f01e70c8ac5a0beabe6e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAHn//JCQ\u003d",
         "filename": "drivers/input/mouse/cyapa.c",
         "patchSetId": 5
