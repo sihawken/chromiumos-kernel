@@ -16,6 +16,24 @@
       "revId": "04008c486e17d2c59a41645b8b5ceed11f2f70c2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAHn//ITw\u003d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1000425
+      },
+      "writtenOn": "2012-03-30T10:45:16Z",
+      "side": 1,
+      "message": "Hi Benson,\nFor the reason why read byte may failed, I think maybe:\nIf the logic in the I2C block detects a start condition just before going to sleep, the bit remains set while asleep. When the device wakes up, the I2C block will erroneously detect an I2C start condition and the state machine will execute incorrectly.\nAlso you can refer to Comment 6 in issue 8070 that added by XIHU.\nhttps://code.google.com/p/chrome-os-partner/issues/detail?id\u003d8070",
+      "parentUuid": "AAAAHn//JCg\u003d",
+      "revId": "04008c486e17d2c59a41645b8b5ceed11f2f70c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
