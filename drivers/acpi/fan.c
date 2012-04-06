@@ -101,6 +101,8 @@ fan_set_cur_state(struct thermal_cooling_device *cdev, unsigned long state)
 	struct acpi_device *device = cdev->devdata;
 	int result;
 
+	printk(KERN_INFO PREFIX " Fan %d to %d\n", cdev->id, state);
+
 	if (!device || (state != 0 && state != 1))
 		return -EINVAL;
 
