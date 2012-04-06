@@ -165,6 +165,31 @@ mode_store(struct device *dev, struct device_attribute *attr,
 	return count;
 }
 
+static ssize_t fan_on_delay_show(struct device *dev,
+				 struct device_attribute *attr, char *buf)
+{
+	struct thermal_zone_device *tz = to_thermal_zone(dev);
+
+	/* fan_on_delay is stored internally in jiffies */
+	return sprintf(buf, "%d\n", jiffies_to_msecs(tz->fan_on_delay) / 1000);
+}
+
+static ssize_t fan_on_delay_store(struct device *dev,
+				  struct device_attribute *attr,
+				  const char *buf, size_t count)
+{
+	struct thermal_zone_device *tz = to_thermal_zone(dev);
+	int value;
+
+	if (!sscanf(buf, "%d\n", &value))
+		return -EINVAL;
+	if (value < 0)
+		return -EINVAL;
+	/* fan_on_delay is stored internally in jiffies */
+	tz->fan_on_delay = msecs_to_jiffies(value * 1000);
+	return count;
+}
+
 static ssize_t
 trip_point_type_show(struct device *dev, struct device_attribute *attr,
 		     char *buf)
@@ -285,6 +310,8 @@ static DEVICE_ATTR(temp, 0444, temp_show, NULL);
 static DEVICE_ATTR(mode, 0644, mode_show, mode_store);
 static DEVICE_ATTR(passive, S_IRUGO | S_IWUSR, passive_show, \
 		   passive_store);
+static DEVICE_ATTR(fan_on_delay, 0644, fan_on_delay_show, \
+		   fan_on_delay_store);
 
 static struct device_attribute trip_point_attrs[] = {
 	__ATTR(trip_point_0_type, 0444, trip_point_type_show, NULL),
@@ -936,6 +963,7 @@ struct thermal_cooling_device *thermal_cooling_device_register(
 	cdev->ops = ops;
 	cdev->device.class = &thermal_class;
 	cdev->devdata = devdata;
+	cdev->triggered_at = 0;
 	dev_set_name(&cdev->device, "cooling_device%d", cdev->id);
 	result = device_register(&cdev->device);
 	if (result) {
@@ -1027,6 +1055,27 @@ void thermal_cooling_device_unregister(struct
 
 EXPORT_SYMBOL(thermal_cooling_device_unregister);
 
+static unsigned long update_cdev(struct thermal_zone_device *tz,
+				 struct thermal_cooling_device *cdev,
+				 long temp, long trip_temp)
+{
+	unsigned long wait_until;
+	if (temp >= trip_temp) {
+		if (!cdev->triggered_at)
+			cdev->triggered_at = jiffies;
+		wait_until = (long) cdev->triggered_at +
+			(long) tz->fan_on_delay;
+		if (time_before_eq(wait_until, jiffies))
+			cdev->ops->set_cur_state(cdev, 1);
+		else
+			return (long) wait_until - (long) jiffies;
+	} else {
+		cdev->triggered_at = 0;
+		cdev->ops->set_cur_state(cdev, 0);
+	}
+	return 0;
+}
+
 /**
  * thermal_zone_device_update - force an update of a thermal zone's state
  * @ttz:	the thermal zone to update
@@ -1035,10 +1084,10 @@ EXPORT_SYMBOL(thermal_cooling_device_unregister);
 void thermal_zone_device_update(struct thermal_zone_device *tz)
 {
 	int count, ret = 0;
+	unsigned long poll_delay = 0;
 	long temp, trip_temp;
 	enum thermal_trip_type trip_type;
 	struct thermal_cooling_device_instance *instance;
-	struct thermal_cooling_device *cdev;
 
 	mutex_lock(&tz->lock);
 
@@ -1075,15 +1124,20 @@ void thermal_zone_device_update(struct thermal_zone_device *tz)
 		case THERMAL_TRIP_ACTIVE:
 			list_for_each_entry(instance, &tz->cooling_devices,
 					    node) {
+				unsigned long poll_request;
+
 				if (instance->trip != count)
 					continue;
-
-				cdev = instance->cdev;
-
-				if (temp >= trip_temp)
-					cdev->ops->set_cur_state(cdev, 1);
-				else
-					cdev->ops->set_cur_state(cdev, 0);
+				poll_request = update_cdev(tz, instance->cdev,
+							   temp, trip_temp);
+				/* If poll_request is non-zero, set poll_delay
+				 * to the minimum of the two values.
+				 */
+				if (poll_request &&
+				    (time_before(poll_request, poll_delay) ||
+				     poll_delay == 0)) {
+					poll_delay = poll_request;
+				}
 			}
 			break;
 		case THERMAL_TRIP_PASSIVE:
@@ -1101,12 +1155,21 @@ void thermal_zone_device_update(struct thermal_zone_device *tz)
 	tz->last_temperature = temp;
 
       leave:
-	if (tz->passive)
+	if (tz->passive) {
 		thermal_zone_device_set_polling(tz, tz->passive_delay);
-	else if (tz->polling_delay)
-		thermal_zone_device_set_polling(tz, tz->polling_delay);
-	else
+	} else if (tz->polling_delay) {
+		int poll_delay_msecs;
+		if (poll_delay) {
+			poll_delay_msecs =
+				min((int) jiffies_to_msecs(poll_delay),
+				    tz->polling_delay);
+		} else {
+			poll_delay_msecs = tz->polling_delay;
+		}
+		thermal_zone_device_set_polling(tz, poll_delay_msecs);
+	} else {
 		thermal_zone_device_set_polling(tz, 0);
+	}
 	mutex_unlock(&tz->lock);
 }
 EXPORT_SYMBOL(thermal_zone_device_update);
@@ -1172,6 +1235,7 @@ struct thermal_zone_device *thermal_zone_device_register(char *type,
 	tz->tc2 = tc2;
 	tz->passive_delay = passive_delay;
 	tz->polling_delay = polling_delay;
+	tz->fan_on_delay = 0;
 
 	dev_set_name(&tz->device, "thermal_zone%d", tz->id);
 	result = device_register(&tz->device);
@@ -1197,6 +1261,10 @@ struct thermal_zone_device *thermal_zone_device_register(char *type,
 		if (result)
 			goto unregister;
 	}
+
+	result = device_create_file(&tz->device, &dev_attr_fan_on_delay);
+	if (result)
+		goto unregister;
 
 	for (count = 0; count < trips; count++) {
 		TRIP_POINT_ATTR_ADD(&tz->device, count, result);
@@ -1278,6 +1346,7 @@ void thermal_zone_device_unregister(struct thermal_zone_device *tz)
 	device_remove_file(&tz->device, &dev_attr_temp);
 	if (tz->ops->get_mode)
 		device_remove_file(&tz->device, &dev_attr_mode);
+	device_remove_file(&tz->device, &dev_attr_fan_on_delay);
 
 	for (count = 0; count < tz->trips; count++)
 		TRIP_POINT_ATTR_REMOVE(&tz->device, count);
