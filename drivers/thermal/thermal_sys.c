@@ -165,6 +165,27 @@ mode_store(struct device *dev, struct device_attribute *attr,
 	return count;
 }
 
+static ssize_t polling_divisor_show(struct device *dev,
+				    struct device_attribute *attr, char *buf)
+{
+	struct thermal_zone_device *tz = to_thermal_zone(dev);
+
+	return sprintf(buf, "%d\n", tz->polling_divisor);
+}
+
+static ssize_t polling_divisor_store(struct device *dev,
+				     struct device_attribute *attr,
+				     const char *buf, size_t count)
+{
+	struct thermal_zone_device *tz = to_thermal_zone(dev);
+	int value;
+
+	if (!sscanf(buf, "%d\n", &value))
+		return -EINVAL;
+	tz->polling_divisor = value;
+	return count;
+}
+
 static ssize_t
 trip_point_type_show(struct device *dev, struct device_attribute *attr,
 		     char *buf)
@@ -285,6 +306,8 @@ static DEVICE_ATTR(temp, 0444, temp_show, NULL);
 static DEVICE_ATTR(mode, 0644, mode_show, mode_store);
 static DEVICE_ATTR(passive, S_IRUGO | S_IWUSR, passive_show, \
 		   passive_store);
+static DEVICE_ATTR(polling_divisor, 0644, polling_divisor_show, \
+		   polling_divisor_store);
 
 static struct device_attribute trip_point_attrs[] = {
 	__ATTR(trip_point_0_type, 0444, trip_point_type_show, NULL),
@@ -936,6 +959,7 @@ struct thermal_cooling_device *thermal_cooling_device_register(
 	cdev->ops = ops;
 	cdev->device.class = &thermal_class;
 	cdev->devdata = devdata;
+	cdev->last_poll_state = 0;
 	dev_set_name(&cdev->device, "cooling_device%d", cdev->id);
 	result = device_register(&cdev->device);
 	if (result) {
@@ -1027,6 +1051,28 @@ void thermal_cooling_device_unregister(struct
 
 EXPORT_SYMBOL(thermal_cooling_device_unregister);
 
+static void thermal_zone_device_update_cdev(struct thermal_zone_device *tz,
+					    struct thermal_cooling_device *cdev,
+					    long temp, long trip_temp,
+					    int *poll_divisor)
+{
+	if (!tz || !cdev || !poll_divisor)
+		return;
+
+	if (temp >= trip_temp) {
+		if (!tz->polling_divisor || cdev->last_poll_state == 1) {
+			cdev->last_poll_state = 1;
+			cdev->ops->set_cur_state(cdev, 1);
+		} else {
+			cdev->last_poll_state = 1;
+			*poll_divisor = tz->polling_divisor;
+		}
+	} else {
+		cdev->last_poll_state = 0;
+		cdev->ops->set_cur_state(cdev, 0);
+	}
+}
+
 /**
  * thermal_zone_device_update - force an update of a thermal zone's state
  * @ttz:	the thermal zone to update
@@ -1035,10 +1081,10 @@ EXPORT_SYMBOL(thermal_cooling_device_unregister);
 void thermal_zone_device_update(struct thermal_zone_device *tz)
 {
 	int count, ret = 0;
+	int poll_divisor = 1;
 	long temp, trip_temp;
 	enum thermal_trip_type trip_type;
 	struct thermal_cooling_device_instance *instance;
-	struct thermal_cooling_device *cdev;
 
 	mutex_lock(&tz->lock);
 
@@ -1078,12 +1124,12 @@ void thermal_zone_device_update(struct thermal_zone_device *tz)
 				if (instance->trip != count)
 					continue;
 
-				cdev = instance->cdev;
+				thermal_zone_device_update_cdev(tz,
+								instance->cdev,
+								temp, trip_temp,
+								&poll_divisor);
 
-				if (temp >= trip_temp)
-					cdev->ops->set_cur_state(cdev, 1);
-				else
-					cdev->ops->set_cur_state(cdev, 0);
+
 			}
 			break;
 		case THERMAL_TRIP_PASSIVE:
@@ -1104,7 +1150,9 @@ void thermal_zone_device_update(struct thermal_zone_device *tz)
 	if (tz->passive)
 		thermal_zone_device_set_polling(tz, tz->passive_delay);
 	else if (tz->polling_delay)
-		thermal_zone_device_set_polling(tz, tz->polling_delay);
+		thermal_zone_device_set_polling(tz,
+						tz->polling_delay /
+						poll_divisor);
 	else
 		thermal_zone_device_set_polling(tz, 0);
 	mutex_unlock(&tz->lock);
@@ -1172,6 +1220,7 @@ struct thermal_zone_device *thermal_zone_device_register(char *type,
 	tz->tc2 = tc2;
 	tz->passive_delay = passive_delay;
 	tz->polling_delay = polling_delay;
+	tz->polling_divisor = 0;
 
 	dev_set_name(&tz->device, "thermal_zone%d", tz->id);
 	result = device_register(&tz->device);
@@ -1197,6 +1246,10 @@ struct thermal_zone_device *thermal_zone_device_register(char *type,
 		if (result)
 			goto unregister;
 	}
+
+	result = device_create_file(&tz->device, &dev_attr_polling_divisor);
+	if (result)
+		goto unregister;
 
 	for (count = 0; count < trips; count++) {
 		TRIP_POINT_ATTR_ADD(&tz->device, count, result);
@@ -1278,6 +1331,7 @@ void thermal_zone_device_unregister(struct thermal_zone_device *tz)
 	device_remove_file(&tz->device, &dev_attr_temp);
 	if (tz->ops->get_mode)
 		device_remove_file(&tz->device, &dev_attr_mode);
+	device_remove_file(&tz->device, &dev_attr_polling_divisor);
 
 	for (count = 0; count < tz->trips; count++)
 		TRIP_POINT_ATTR_REMOVE(&tz->device, count);
