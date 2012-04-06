@@ -673,6 +673,7 @@ static void thermal_zone_device_set_polling(struct thermal_zone_device *tz,
 					    int delay)
 {
 	cancel_delayed_work(&(tz->poll_queue));
+	printk(KERN_INFO PREFIX "Setting polling %d\n", delay);
 
 	if (!delay)
 		return;
@@ -936,6 +937,7 @@ struct thermal_cooling_device *thermal_cooling_device_register(
 	cdev->ops = ops;
 	cdev->device.class = &thermal_class;
 	cdev->devdata = devdata;
+	cdev->last_poll_state = 0;
 	dev_set_name(&cdev->device, "cooling_device%d", cdev->id);
 	result = device_register(&cdev->device);
 	if (result) {
@@ -1035,6 +1037,7 @@ EXPORT_SYMBOL(thermal_cooling_device_unregister);
 void thermal_zone_device_update(struct thermal_zone_device *tz)
 {
 	int count, ret = 0;
+	int poll_divisor = 1;
 	long temp, trip_temp;
 	enum thermal_trip_type trip_type;
 	struct thermal_cooling_device_instance *instance;
@@ -1080,10 +1083,18 @@ void thermal_zone_device_update(struct thermal_zone_device *tz)
 
 				cdev = instance->cdev;
 
-				if (temp >= trip_temp)
-					cdev->ops->set_cur_state(cdev, 1);
-				else
+				if (temp >= trip_temp) {
+					if (cdev->last_poll_state == 1) {
+						cdev->ops->set_cur_state(cdev, 1);
+					} else {
+						printk(KERN_INFO PREFIX " Setting Fan %d to check again\n", cdev->id);
+						cdev->last_poll_state = 1;
+						poll_divisor = 5;
+					}
+				} else {
+					cdev->last_poll_state = 0;
 					cdev->ops->set_cur_state(cdev, 0);
+				}
 			}
 			break;
 		case THERMAL_TRIP_PASSIVE:
@@ -1104,7 +1115,7 @@ void thermal_zone_device_update(struct thermal_zone_device *tz)
 	if (tz->passive)
 		thermal_zone_device_set_polling(tz, tz->passive_delay);
 	else if (tz->polling_delay)
-		thermal_zone_device_set_polling(tz, tz->polling_delay);
+		thermal_zone_device_set_polling(tz, tz->polling_delay / poll_divisor);
 	else
 		thermal_zone_device_set_polling(tz, 0);
 	mutex_unlock(&tz->lock);
