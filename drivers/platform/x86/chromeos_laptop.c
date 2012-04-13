@@ -24,6 +24,7 @@
 #include <linux/i2c/atmel_mxt_ts.h>
 #include <linux/interrupt.h>
 #include <linux/module.h>
+#include "chromeos_laptop.h"
 
 #define ATMEL_TP_I2C_ADDR	0x4b
 #define CYAPA_TP_I2C_ADDR	0x67
@@ -32,19 +33,6 @@
 
 static struct i2c_client *als;
 static struct i2c_client *tp;
-
-const char *i2c_adapter_names[] = {
-	"SMBus I801 adapter",
-	"i915 gmbus vga",
-	"i915 gmbus panel",
-};
-
-enum i2c_adapter_type {
-	I2C_ADAPTER_SMBUS = 0,
-	I2C_ADAPTER_VGADDC,
-	I2C_ADAPTER_PANEL,
-};
-
 static struct i2c_board_info __initdata cyapa_device = {
 	I2C_BOARD_INFO("cyapa", CYAPA_TP_I2C_ADDR),
 	.irq		= -1,
@@ -205,13 +193,13 @@ static struct i2c_board_info __initdata atmel_224s_tp_device = {
 };
 
 static struct i2c_client *__add_i2c_device(const char *name, int bus,
-					   struct i2c_board_info *info)
+					   struct i2c_board_info *info,
+					   const unsigned short *addr_list)
 {
 	const struct dmi_device *dmi_dev;
 	const struct dmi_dev_onboard *dev_data;
 	struct i2c_adapter *adapter;
 	struct i2c_client *client;
-	const unsigned short addr_list[] = { info->addr, I2C_CLIENT_END };
 
 	if (bus < 0)
 		return NULL;
@@ -267,7 +255,7 @@ static int find_i2c_adapter_num(enum i2c_adapter_type type)
 	struct device *dev = NULL;
 	struct i2c_adapter *adapter;
 	const char *name = i2c_adapter_names[type];
-	/* find the SMBus adapter */
+	/* find the adapter by name */
 	dev = bus_find_device(&i2c_bus_type, NULL, (void *)name,
 			      __find_i2c_adap);
 	if (!dev) {
@@ -279,12 +267,29 @@ static int find_i2c_adapter_num(enum i2c_adapter_type type)
 	return adapter->nr;
 }
 
+static struct i2c_client *add_probed_i2c_device(const char *name,
+						enum i2c_adapter_type type,
+						struct i2c_board_info *info,
+						const unsigned short *addr_list)
+{
+	return __add_i2c_device(name,
+				find_i2c_adapter_num(type),
+				info,
+				addr_list);
+}
+EXPORT_SYMBOL(add_probed_i2c_device);
+
 static struct i2c_client *add_i2c_device(const char *name,
 					 enum i2c_adapter_type type,
 					 struct i2c_board_info *info)
 {
-	return __add_i2c_device(name, find_i2c_adapter_num(type), info);
+	const unsigned short addr_list[] = { info->addr, I2C_CLIENT_END };
+	return __add_i2c_device(name,
+				find_i2c_adapter_num(type),
+				info,
+				addr_list);
 }
+EXPORT_SYMBOL(add_i2c_device);
 
 static struct i2c_client *add_smbus_device(const char *name,
 					   struct i2c_board_info *info)
