@@ -908,6 +908,9 @@ asmlinkage int syscall_trace(int why, struct pt_regs *regs, int scno)
 {
 	unsigned long ip;
 
+	/* Only check seccomp on entry. */
+	if (why == 0 && secure_computing(scno) == -1)
+		return -1;
 	if (!test_thread_flag(TIF_SYSCALL_TRACE))
 		return scno;
 	if (!(current->ptrace & PT_PTRACED))
