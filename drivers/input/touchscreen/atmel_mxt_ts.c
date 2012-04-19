@@ -990,6 +990,33 @@ static ssize_t mxt_config_csum_show(struct device *dev,
 	return scnprintf(buf, PAGE_SIZE, "%06x\n", data->config_csum);
 }
 
+static ssize_t mxt_info_block_show(struct device *dev,
+				   struct device_attribute *attr, char *buf)
+{
+	struct mxt_data *data = dev_get_drvdata(dev);
+	int count = 0;
+	int i;
+	u8 reportid;
+
+	reportid = 1;
+	for (i = 0; i < data->info.object_num && count < PAGE_SIZE - 1; i++) {
+		struct mxt_object *object = &data->object_table[i];
+		u8 num_ids, min_id, max_id;
+
+		num_ids = object->num_report_ids * object->instances;
+		min_id = num_ids ? reportid : 0;
+		max_id = num_ids ? reportid + num_ids - 1 : 0;
+		reportid += num_ids;
+
+		count += scnprintf(&buf[count], PAGE_SIZE - count,
+				   "Type %2d Start %3d Size %3d Instances %2d ReportIDs %3u : %3u\n",
+				   object->type, object->start_address,
+				   object->size, object->instances, min_id,
+				   max_id);
+	}
+
+	return count;
+}
 static ssize_t mxt_object_show(struct device *dev,
 			       struct device_attribute *attr, char *buf)
 {
@@ -1101,6 +1128,7 @@ static ssize_t mxt_update_fw_store(struct device *dev,
 
 static DEVICE_ATTR(backupnv, S_IWUSR, NULL, mxt_backupnv_store);
 static DEVICE_ATTR(config_csum, S_IRUGO, mxt_config_csum_show, NULL);
+static DEVICE_ATTR(info_block, S_IRUGO, mxt_info_block_show, NULL);
 static DEVICE_ATTR(object, S_IRUGO | S_IWUSR, mxt_object_show,
 		   mxt_object_store);
 static DEVICE_ATTR(update_fw, S_IWUSR, NULL, mxt_update_fw_store);
@@ -1108,6 +1136,7 @@ static DEVICE_ATTR(update_fw, S_IWUSR, NULL, mxt_update_fw_store);
 static struct attribute *mxt_attrs[] = {
 	&dev_attr_backupnv.attr,
 	&dev_attr_config_csum.attr,
+	&dev_attr_info_block.attr,
 	&dev_attr_object.attr,
 	&dev_attr_update_fw.attr,
 	NULL
