@@ -35,6 +35,10 @@
 /* Firmware */
 #define MXT_FW_NAME		"maxtouch.fw"
 
+/* Configuration Data */
+#define MXT_CONFIG_NAME		"maxtouch.cfg"
+#define MXT_CFG_VERSION_STRING	"OBP_RAW V1"
+
 /* Registers */
 #define MXT_INFO		0x00
 #define MXT_FAMILY_ID		0x00
@@ -505,7 +509,7 @@ static struct mxt_object *mxt_get_object(struct mxt_data *data, u8 type)
 			return object;
 	}
 
-	dev_err(&data->client->dev, "Invalid object type\n");
+	dev_err(&data->client->dev, "Invalid object type (%d)\n", type);
 	return NULL;
 }
 
@@ -965,6 +969,194 @@ static void mxt_calc_resolution(struct mxt_data *data)
 	}
 }
 
+/*
+ * Atmel Raw Config File Format
+ *
+ * The first four lines of the raw config file contain:
+ *  1) Version
+ *  2) Chip ID Information (first 7 bytes of device memory)
+ *  3) Chip Information Block 24-bit CRC Checksum
+ *  4) Chip Configuration 24-bit CRC Checksum
+ *
+ * The rest of the file consists of one line per object instance:
+ *   <TYPE> <INSTANCE> <SIZE> <CONTENTS>
+ *
+ *  <TYPE> - 2-byte object type as hex
+ *  <INSTANCE> - 2-byte object instance number as hex
+ *  <SIZE> - 2-byte object size as hex
+ *  <CONTENTS> - array of <SIZE> 1-byte hex values
+ */
+static int mxt_verify_cfg_file_hdr(struct mxt_data *data, char **config)
+{
+	struct i2c_client *client = data->client;
+	struct device *dev = &client->dev;
+	struct mxt_info *info = &data->info;
+	char *token;
+	char *str = NULL;
+	int ret = 0;
+
+	/* Process the first four lines of the file*/
+	/* 1) Version */
+	token = strsep(config, "\n");
+	dev_info(dev, "Config Version = %s\n", token ?: "<null>");
+	if (!token || strcmp(token, MXT_CFG_VERSION_STRING)) {
+		dev_err(dev, "Invalid config file: Bad Version\n");
+		ret = -EINVAL;
+		goto out;
+	}
+
+	/* 2) Chip ID */
+	str = kasprintf(GFP_KERNEL, "%02X %02X %02X %02X %02X %02X %02X",
+			info->family_id, info->variant_id,
+			info->version, info->build, info->matrix_xsize,
+			info->matrix_ysize, info->object_num);
+	if (!str)
+		return -ENOMEM;
+	dev_info(dev, "Chip ID = %s\n", str);
+	token = strsep(config, "\n");
+	dev_info(dev, "Config File: Chip ID = %s\n", token ?: "<null>");
+	if (!token || strcmp(token, str)) {
+		dev_err(dev, "Invalid config file: Bad Chip ID\n");
+		ret = -EINVAL;
+		goto out;
+	}
+	kfree(str);
+
+	/* 3) Info Block CRC */
+	str = kasprintf(GFP_KERNEL, "%06X", data->info_csum);
+	if (!str)
+		return -ENOMEM;
+	dev_info(dev, "Info Block CRC = %s\n", str);
+	token = strsep(config, "\n");
+	dev_info(dev, "Config File: Info Block CRC = %s\n", token ?: "<null>");
+	if (!token || strcmp(token, str)) {
+		dev_err(dev, "Invalid config file: Bad Info Block CRC\n");
+		ret = -EINVAL;
+		goto out;
+	}
+	kfree(str);
+
+	/* 4) Config CRC */
+	str = kasprintf(GFP_KERNEL, "%06X", data->config_csum);
+	if (!str)
+		return -ENOMEM;
+	dev_info(dev, "Config CRC = %s\n", str);
+	token = strsep(config, "\n");
+	dev_info(dev, "Config File: Config CRC = %s\n", token ?: "<null>");
+	if (!token || strcmp(token, str)) {
+		dev_err(dev, "Invalid config file: Bad Config CRC\n");
+		ret = -EINVAL;
+		goto out;
+	}
+
+out:
+	kfree(str);
+	return ret;
+}
+
+static int mxt_process_cfg_file_data(struct mxt_data *data, char **config)
+{
+	struct i2c_client *client = data->client;
+	struct device *dev = &client->dev;
+	char *line;
+
+	while ((line = strsep(config, "\n")) != NULL) {
+		int ret;
+		size_t i;
+		struct mxt_object *object;
+		u16 type;
+		u16 instance;
+		u16 size;
+		u8 *content = NULL;
+		int len;
+
+		ret = sscanf(line, "%hx %hx %hx%n",
+			     &type, &instance, &size, &len);
+		dev_info(dev, "ret = %d, %u %u %u, len = %d\n",
+			 ret, type, instance, size, len);
+		if (ret < 0)
+			return ret;
+		if (ret != 4 || type > 0xff)
+			return -EINVAL;
+		object = mxt_get_object(data, type);
+		if (!object ||
+		    instance > object->instances ||
+		    size > object->size)
+			return -EINVAL;
+
+		content = krealloc(content, size, GFP_KERNEL);
+		if (!content)
+			return -ENOMEM;
+
+		for (i = 0; i < size; i++) {
+			line += len;
+			ret = sscanf(line, "%hhx%n", &content[i], &len);
+			if (ret < 0)
+				return ret;
+			if (ret != 2)
+				return -EINVAL;
+		}
+
+		dev_info(dev, "Type = %u Instance = %u Size = %u\n",
+			 type, instance, size);
+		for (i = 0; i < size; i++)
+			dev_info(dev, "\t[%zu] = %02x\n", i, content[i]);
+#if 0
+		ret = mxt_object_write(data, object, content);
+		if (ret)
+			return ret;
+#endif
+	}
+
+	kfree(data);
+	return 0;
+}
+
+static int mxt_load_config(struct mxt_data *data, const char *fn)
+{
+	struct i2c_client *client = data->client;
+	struct device *dev = &client->dev;
+	const struct firmware *fw = NULL;
+	int ret;
+	char *cfg_copy = NULL;
+
+	ret = request_firmware(&fw, fn, dev);
+	if (ret) {
+		dev_err(dev, "Unable to open config file %s\n", fn);
+		return ret;
+	}
+
+	dev_info(dev, "Using config file %s (size = %zu)\n", fn, fw->size);
+
+	/* Make a mutable, '\0'-terminated copy of the config file */
+	cfg_copy = kmalloc(fw->size + 1, GFP_KERNEL);
+	if (!cfg_copy) {
+		ret = -ENOMEM;
+		goto err_alloc_copy;
+	}
+	memcpy(cfg_copy, fw->data, fw->size);
+	cfg_copy[fw->size] = '\0';
+
+	/* Verify config file header (after which cfg_copy points to data) */
+	ret = mxt_verify_cfg_file_hdr(data, &cfg_copy);
+	if (ret)
+		goto out;
+	/* Write configuration */
+	ret = mxt_process_cfg_file_data(data, &cfg_copy);
+	if (ret) {
+		dev_err(dev, "Error parsing config file (%d)\n", ret);
+		goto out;
+	}
+	/* Backup nvram */
+	/* Reset device */
+
+out:
+	kfree(cfg_copy);
+err_alloc_copy:
+	release_firmware(fw);
+	return ret;
+}
+
 static int mxt_load_fw(struct device *dev, const char *fn)
 {
 	struct mxt_data *data = dev_get_drvdata(dev);
@@ -1174,6 +1366,32 @@ static ssize_t mxt_object_store(struct device *dev,
 
 	return count;
 }
+
+static ssize_t mxt_update_config_store(struct device *dev,
+				       struct device_attribute *attr,
+				       const char *buf, size_t count)
+{
+	struct mxt_data *data = dev_get_drvdata(dev);
+	ssize_t error;
+
+	disable_irq(data->irq);
+
+	error = mxt_load_config(data, MXT_CONFIG_NAME);
+	if (error) {
+		dev_err(dev, "The config update failed (%zd)\n", error);
+	} else {
+		dev_dbg(dev, "The config update succeeded\n");
+
+		/* TODO: mxt_initialize() */
+	}
+
+	/* TODO: mxt_handle_messages()? */
+
+	enable_irq(data->irq);
+
+	return error ?: count;
+}
+
 static ssize_t mxt_update_fw_store(struct device *dev,
 					struct device_attribute *attr,
 					const char *buf, size_t count)
@@ -1214,6 +1432,7 @@ static DEVICE_ATTR(info_block, S_IRUGO, mxt_info_block_show, NULL);
 static DEVICE_ATTR(info_csum, S_IRUGO, mxt_info_csum_show, NULL);
 static DEVICE_ATTR(object, S_IRUGO | S_IWUSR, mxt_object_show,
 		   mxt_object_store);
+static DEVICE_ATTR(update_config, S_IWUSR, NULL, mxt_update_config_store);
 static DEVICE_ATTR(update_fw, S_IWUSR, NULL, mxt_update_fw_store);
 
 static struct attribute *mxt_attrs[] = {
@@ -1222,6 +1441,7 @@ static struct attribute *mxt_attrs[] = {
 	&dev_attr_info_block.attr,
 	&dev_attr_info_csum.attr,
 	&dev_attr_object.attr,
+	&dev_attr_update_config.attr,
 	&dev_attr_update_fw.attr,
 	NULL
 };
