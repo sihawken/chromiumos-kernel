@@ -1,0 +1,140 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAKn//7ys\u003d",
+        "filename": "drivers/input/touchscreen/atmel_mxt_ts.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1000356
+      },
+      "writtenOn": "2012-04-20T00:46:33Z",
+      "side": 1,
+      "message": "Can we read in the config file name when the update_config is requested ? There might be the case different Atmel chips are on the same system (e.g. trackpad and touchscreen) and need different configuration file.",
+      "revId": "b6873848bec621565a6bd8872655e4db01b0bc06",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAKn//7yg\u003d",
+        "filename": "drivers/input/touchscreen/atmel_mxt_ts.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1002,
+      "author": {
+        "id": 1000356
+      },
+      "writtenOn": "2012-04-20T00:46:33Z",
+      "side": 1,
+      "message": "I found that the config file is generated from Windows machine so it has both LF and CR as new line. So the token\nwill have one more char LF at the end. Maybe using\nstrncmp(token, str, strlen(str))   instead ?",
+      "revId": "b6873848bec621565a6bd8872655e4db01b0bc06",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAKn//7yc\u003d",
+        "filename": "drivers/input/touchscreen/atmel_mxt_ts.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1018,
+      "author": {
+        "id": 1000356
+      },
+      "writtenOn": "2012-04-20T00:46:33Z",
+      "side": 1,
+      "message": "ditto",
+      "revId": "b6873848bec621565a6bd8872655e4db01b0bc06",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAKn//7yY\u003d",
+        "filename": "drivers/input/touchscreen/atmel_mxt_ts.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1030,
+      "author": {
+        "id": 1000356
+      },
+      "writtenOn": "2012-04-20T00:46:33Z",
+      "side": 1,
+      "message": "ditto",
+      "revId": "b6873848bec621565a6bd8872655e4db01b0bc06",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAKn//7yk\u003d",
+        "filename": "drivers/input/touchscreen/atmel_mxt_ts.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1039,
+      "author": {
+        "id": 1000356
+      },
+      "writtenOn": "2012-04-20T00:46:33Z",
+      "side": 1,
+      "message": "Don\u0027t check the config file CRC against the current config CRC of the chip. We might need to do it after the config file is written to the device.",
+      "revId": "b6873848bec621565a6bd8872655e4db01b0bc06",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAKn//7xg\u003d",
+        "filename": "drivers/input/touchscreen/atmel_mxt_ts.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1063,
+      "author": {
+        "id": 1000356
+      },
+      "writtenOn": "2012-04-20T00:46:33Z",
+      "side": 1,
+      "message": "how about \n\nwhile ((line \u003d strsep(config, \"\\n\")) \u0026\u0026 *config !\u003d NULL) \n\nwhen no delim is found, *config will be made NULL.",
+      "revId": "b6873848bec621565a6bd8872655e4db01b0bc06",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAKn//7xQ\u003d",
+        "filename": "drivers/input/touchscreen/atmel_mxt_ts.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1080,
+      "author": {
+        "id": 1000356
+      },
+      "writtenOn": "2012-04-20T00:46:33Z",
+      "side": 1,
+      "message": "Matching of %n  does not increment the return value. So should be  \"ret !\u003d 3\".",
+      "revId": "b6873848bec621565a6bd8872655e4db01b0bc06",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAKn//7xM\u003d",
+        "filename": "drivers/input/touchscreen/atmel_mxt_ts.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1097,
+      "author": {
+        "id": 1000356
+      },
+      "writtenOn": "2012-04-20T00:46:33Z",
+      "side": 1,
+      "message": "ditto",
+      "revId": "b6873848bec621565a6bd8872655e4db01b0bc06",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
