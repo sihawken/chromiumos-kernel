@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAKn//5jU\u003d",
+        "filename": "drivers/input/touchscreen/atmel_mxt_ts.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1054,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2012-04-24T03:30:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "AAAAKn//5lo\u003d",
+      "revId": "24b2c9401b7a64cb40164f1a19666ec253c746f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAKn//5ls\u003d",
         "filename": "drivers/input/touchscreen/atmel_mxt_ts.c",
         "patchSetId": 2
@@ -66,6 +84,24 @@
       "side": 1,
       "message": "I suppose that\u0027s true. The documentation, though, has bytes listed in its tables as decimal.\n\nWe should make it more clear when we\u0027re using hex with 0x ahead of hex, by the way... so the other part of this string should be 0x%02x (%d)\\n",
       "parentUuid": "AAAAKn//5lc\u003d",
+      "revId": "24b2c9401b7a64cb40164f1a19666ec253c746f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAKn//5jY\u003d",
+        "filename": "drivers/input/touchscreen/atmel_mxt_ts.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1059,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2012-04-24T03:30:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "AAAAKn//5lQ\u003d",
       "revId": "24b2c9401b7a64cb40164f1a19666ec253c746f0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
