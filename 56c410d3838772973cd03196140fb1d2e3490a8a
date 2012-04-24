@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAKn//5Xc\u003d",
+        "filename": "drivers/input/touchscreen/atmel_mxt_ts.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 913,
+      "author": {
+        "id": 1000298
+      },
+      "writtenOn": "2012-04-24T09:26:15Z",
+      "side": 1,
+      "message": "The same comment from the previous CL applies. If the object table can be null, we need to null check mxt_object_show, among other places that may be called that accesses the object_table.",
+      "revId": "56c410d3838772973cd03196140fb1d2e3490a8a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
