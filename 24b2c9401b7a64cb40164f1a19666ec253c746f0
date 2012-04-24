@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAKn//5lo\u003d",
+        "filename": "drivers/input/touchscreen/atmel_mxt_ts.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1054,
+      "author": {
+        "id": 1000298
+      },
+      "writtenOn": "2012-04-24T02:11:26Z",
+      "side": 1,
+      "message": "If you break here, won\u0027t you keep going around the outside for loop?",
+      "revId": "24b2c9401b7a64cb40164f1a19666ec253c746f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAKn//5ls\u003d",
+        "filename": "drivers/input/touchscreen/atmel_mxt_ts.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1059,
+      "author": {
+        "id": 1000298
+      },
+      "writtenOn": "2012-04-24T02:11:26Z",
+      "side": 1,
+      "message": "Any reason why you changed from decimal to hex here?",
+      "revId": "24b2c9401b7a64cb40164f1a19666ec253c746f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
