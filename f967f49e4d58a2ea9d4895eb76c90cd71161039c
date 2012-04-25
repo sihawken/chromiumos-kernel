@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAKn//3Jw\u003d",
+        "filename": "drivers/input/touchscreen/atmel_mxt_ts.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 915,
+      "author": {
+        "id": 1000298
+      },
+      "writtenOn": "2012-04-25T23:57:14Z",
+      "side": 1,
+      "message": "This disable_irq needs to happen before we send the command to reset to bootloader mode, otherwise mxt_interrupt will still try to read from message objects that don\u0027t exist anymore in bootloader mode.",
+      "revId": "f967f49e4d58a2ea9d4895eb76c90cd71161039c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
