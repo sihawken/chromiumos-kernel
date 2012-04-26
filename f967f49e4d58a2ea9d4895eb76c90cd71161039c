@@ -34,6 +34,24 @@
       "revId": "f967f49e4d58a2ea9d4895eb76c90cd71161039c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAKn//22c\u003d",
+        "filename": "drivers/input/touchscreen/atmel_mxt_ts.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 915,
+      "author": {
+        "id": 1000298
+      },
+      "writtenOn": "2012-04-26T06:39:24Z",
+      "side": 1,
+      "message": "I don\u0027t think a delay is necessary. We just have to do it in the right order.\n\nI think this will fix it : https://gerrit.chromium.org/gerrit/21172\nWe can squash that change into this one.",
+      "parentUuid": "AAAAKn//3II\u003d",
+      "revId": "f967f49e4d58a2ea9d4895eb76c90cd71161039c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
