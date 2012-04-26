@@ -16,6 +16,24 @@
       "revId": "f967f49e4d58a2ea9d4895eb76c90cd71161039c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAKn//3II\u003d",
+        "filename": "drivers/input/touchscreen/atmel_mxt_ts.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 915,
+      "author": {
+        "id": 1000356
+      },
+      "writtenOn": "2012-04-26T00:14:18Z",
+      "side": 1,
+      "message": "So I am seeing first there is mxt_read_reg() failed to read message count, then the \"mxt_check_bootloader: i2c recv failed\",  if as benson@ mentioned that the reading non-exist message count object confuses the i2c bus, we may need to sleep a little bit between we disable irq and switch address, since mxt_interrupt() is called async and we want to make sure all the queued irq are handled before we switch addr.",
+      "parentUuid": "AAAAKn//3Jw\u003d",
+      "revId": "f967f49e4d58a2ea9d4895eb76c90cd71161039c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
