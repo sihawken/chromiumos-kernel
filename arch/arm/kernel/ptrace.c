@@ -907,6 +907,12 @@ long arch_ptrace(struct task_struct *child, long request,
 asmlinkage int syscall_trace(int why, struct pt_regs *regs, int scno)
 {
 	unsigned long ip;
+	/*
+	 * This function is called for enter and leave behavior. If
+	 * a return value was staged by seccomp filter or an executed
+	 * system call, don't clobber it just because the tracer detached.
+	 */
+	int ret = why == 0 ? scno : regs->ARM_r0;
 
 	current_thread_info()->syscall = scno;
 
@@ -914,9 +920,9 @@ asmlinkage int syscall_trace(int why, struct pt_regs *regs, int scno)
 	if (why == 0 && secure_computing(scno) == -1)
 		return -1;
 	if (!test_thread_flag(TIF_SYSCALL_TRACE))
-		return scno;
+		return ret;
 	if (!(current->ptrace & PT_PTRACED))
-		return scno;
+		return ret;
 
 	/*
 	 * Save IP.  IP is used to denote syscall entry/exit:
@@ -940,5 +946,5 @@ asmlinkage int syscall_trace(int why, struct pt_regs *regs, int scno)
 	}
 	regs->ARM_ip = ip;
 
-	return current_thread_info()->syscall;
+	return ret;
 }
