@@ -917,18 +917,53 @@ static int mxt_get_object_table(struct mxt_data *data)
 	return 0;
 }
 
-static void mxt_calc_resolution(struct mxt_data *data)
+static int mxt_calc_resolution(struct mxt_data *data)
 {
-	unsigned int max_x = data->pdata->x_size - 1;
-	unsigned int max_y = data->pdata->y_size - 1;
+	struct i2c_client *client = data->client;
+	u8 orient;
+	u8 x_lsb, x_msb, y_lsb, y_msb;
+	unsigned int max_x, max_y;
+	int ret;
 
-	if (data->pdata->orient & MXT_XY_SWITCH) {
+	struct mxt_object *T9 = mxt_get_object(data, MXT_TOUCH_MULTI_T9);
+	if (T9 == NULL)
+		return -EINVAL;
+
+	/* Get touchscreen resolution */
+	ret = mxt_read_reg(client, T9->start_address + MXT_TOUCH_XRANGE_LSB,
+				1, &x_lsb);
+	if (ret)
+		return ret;
+	ret = mxt_read_reg(client, T9->start_address + MXT_TOUCH_XRANGE_MSB,
+				1, &x_msb);
+	if (ret)
+		return ret;
+	ret = mxt_read_reg(client, T9->start_address + MXT_TOUCH_YRANGE_LSB,
+				1, &y_lsb);
+	if (ret)
+		return ret;
+	ret = mxt_read_reg(client, T9->start_address + MXT_TOUCH_YRANGE_MSB,
+				1, &y_msb);
+	if (ret)
+		return ret;
+
+	ret = mxt_read_reg(client, T9->start_address + MXT_TOUCH_ORIENT,
+				1, &orient);
+	if (ret)
+		return ret;
+
+	max_x = (x_msb << 8) | x_lsb;
+	max_y = (y_msb << 8) | y_lsb;
+
+	if (orient & MXT_XY_SWITCH) {
 		data->max_x = max_y;
 		data->max_y = max_x;
 	} else {
 		data->max_x = max_x;
 		data->max_y = max_y;
 	}
+
+	return 0;
 }
 
 static int mxt_load_fw(struct device *dev, const char *fn)
@@ -1389,8 +1424,6 @@ static int __devinit mxt_probe(struct i2c_client *client,
 	data->pdata = pdata;
 	data->irq = client->irq;
 
-	mxt_calc_resolution(data);
-
 	if (client->addr == MXT_APP_LOW || client->addr == MXT_APP_HIGH) {
 		error = mxt_initialize(data);
 		if (error)
@@ -1398,6 +1431,10 @@ static int __devinit mxt_probe(struct i2c_client *client,
 	} else {
 		dev_info(&client->dev, "device came up in bootloader mode.\n");
 	}
+
+	error = mxt_calc_resolution(data);
+	if (error)
+		goto err_free_object;
 
 	error = mxt_input_dev_create(data);
 	if (error)
