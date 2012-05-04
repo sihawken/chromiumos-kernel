@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAKn//u24\u003d",
+        "filename": "drivers/input/touchscreen/atmel_mxt_ts.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1178,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2012-05-04T03:49:26Z",
+      "side": 1,
+      "message": "This is why I returned the T37 stuff as binary.  It\u0027s hard to know how big a file you will need in advance to print strings.\n\nThis is just a hack, where you are relying on the whole table to fit in two PAGE_SIZE instead of one, and doesn\u0027t really solve the problem.\n\nI\u0027d prefer adding object/TN sysfs entries for each object, instead of using debugfs, which might not even be present in the kernel.\n\n\nIf you really want to use a single debugfs entry, then you probably want to use snprintf() instead, check the \"count\" value returned, and if you detect that there was, in fact, not enough room in the buffer, then realloc() more space, and try again.\n\n\nI believe that internally asprintf() already does something like this, by passing NULL to sprintf(), which returns the number of bytes that *would* have been written to the destination, without actually copying them.\n\nThere might even be a *printf() function that already does this for you!",
+      "revId": "2ff030f521502fb197b76ddef404970ca94f86b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAKn//u2o\u003d",
+        "filename": "drivers/input/touchscreen/atmel_mxt_ts.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1587,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2012-05-04T03:49:26Z",
+      "side": 1,
+      "message": "refactor to mxt_debugfs_remove() ?",
+      "revId": "2ff030f521502fb197b76ddef404970ca94f86b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
