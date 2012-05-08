@@ -24,6 +24,7 @@
  */
 
 #include <linux/module.h>
+#include <linux/debugfs.h>
 #include <linux/device.h>
 #include <linux/err.h>
 #include <linux/slab.h>
@@ -61,6 +62,8 @@ static LIST_HEAD(thermal_cdev_list);
 static DEFINE_MUTEX(thermal_list_lock);
 
 static unsigned int thermal_event_seqnum;
+
+static struct dentry *debugfs_root;
 
 static int get_idr(struct idr *idr, struct mutex *lock, int *id)
 {
@@ -1076,6 +1079,7 @@ EXPORT_SYMBOL(thermal_cooling_device_unregister);
 void thermal_zone_device_update(struct thermal_zone_device *tz)
 {
 	int count, ret = 0;
+	int num_tripped = 0;
 	long temp, trip_temp;
 	enum thermal_trip_type trip_type;
 	struct thermal_cooling_device_instance *instance;
@@ -1121,8 +1125,10 @@ void thermal_zone_device_update(struct thermal_zone_device *tz)
 				cdev = instance->cdev;
 
 				if (temp < trip_temp) {
-					if (cdev->cur_state == 2)
+					if (cdev->cur_state == 2) {
 						tz->cdevs_in_delay--;
+						tz->aborted_turn_on++;
+					}
 					cdev->cur_state = 0;
 					cdev->ops->set_cur_state(cdev, 0);
 					continue;
@@ -1132,6 +1138,7 @@ void thermal_zone_device_update(struct thermal_zone_device *tz)
 					continue;
 
 				if (cdev->cur_state == 0) {
+					num_tripped++;
 					tz->cdevs_in_delay++;
 					cdev->cur_state = 2;
 					cdev->delay_until = jiffies +
@@ -1139,6 +1146,7 @@ void thermal_zone_device_update(struct thermal_zone_device *tz)
 				}
 
 				if (time_after_eq(jiffies, cdev->delay_until)) {
+					tz->fan_turn_on++;
 					tz->cdevs_in_delay--;
 					cdev->cur_state = 1;
 					cdev->ops->set_cur_state(cdev, 1);
@@ -1152,6 +1160,9 @@ void thermal_zone_device_update(struct thermal_zone_device *tz)
 			break;
 		}
 	}
+
+	if (num_tripped > 1)
+		tz->multiple_trips++;
 
 	if (tz->forced_passive)
 		thermal_zone_device_passive(tz, temp, tz->forced_passive,
@@ -1282,6 +1293,38 @@ struct thermal_zone_device *thermal_zone_device_register(char *type,
 	if (result)
 		goto unregister;
 
+	if (!debugfs_root) {
+		debugfs_root = debugfs_create_dir("thermal", NULL);
+		if (IS_ERR(debugfs_root)) {
+			if (debugfs_root != ERR_PTR(-ENODEV))
+				dev_err(&tz->device,
+					"Could not create debugfs entry %ld\n",
+					PTR_ERR(debugfs_root));
+			debugfs_root = NULL;
+		}
+	}
+	tz->aborted_turn_on = 0;
+	tz->fan_turn_on = 0;
+	tz->multiple_trips = 0;
+	tz->debugfs_dir = NULL;
+	if (debugfs_root) {
+		tz->debugfs_dir = debugfs_create_dir(dev_name(&tz->device),
+						     debugfs_root);
+		if (tz->debugfs_dir && !IS_ERR(tz->debugfs_dir)) {
+			debugfs_create_u32("aborted_turn_on", 0444,
+					   tz->debugfs_dir,
+					   &tz->aborted_turn_on);
+			debugfs_create_u32("cdevs_in_delay", 0444,
+					   tz->debugfs_dir,
+					   &tz->cdevs_in_delay);
+			debugfs_create_u32("fan_turn_on", 0444,
+					   tz->debugfs_dir,
+					   &tz->fan_turn_on);
+			debugfs_create_u32("multiple_trips", 0444,
+					   tz->debugfs_dir,
+					   &tz->multiple_trips);
+		}
+	}
 	mutex_lock(&thermal_list_lock);
 	list_add_tail(&tz->node, &thermal_tz_list);
 	if (ops->bind)
@@ -1348,6 +1391,10 @@ void thermal_zone_device_unregister(struct thermal_zone_device *tz)
 		TRIP_POINT_ATTR_REMOVE(&tz->device, count);
 
 	thermal_remove_hwmon_sysfs(tz);
+
+	if (tz->debugfs_dir)
+		debugfs_remove_recursive(tz->debugfs_dir);
+
 	release_idr(&thermal_tz_idr, &thermal_idr_lock, tz->id);
 	idr_destroy(&tz->idr);
 	mutex_destroy(&tz->lock);
