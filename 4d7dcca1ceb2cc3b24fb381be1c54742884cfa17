@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAKn//rtM\u003d",
+        "filename": "drivers/input/touchscreen/atmel_mxt_ts.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 289,
+      "author": {
+        "id": 1000356
+      },
+      "writtenOn": "2012-05-08T18:32:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "AAAAKn//r4E\u003d",
+      "revId": "4d7dcca1ceb2cc3b24fb381be1c54742884cfa17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAKn//r4A\u003d",
         "filename": "drivers/input/touchscreen/atmel_mxt_ts.c",
         "patchSetId": 5
@@ -30,6 +48,24 @@
       "writtenOn": "2012-05-08T16:11:02Z",
       "side": 1,
       "message": "object_str_size",
+      "revId": "4d7dcca1ceb2cc3b24fb381be1c54742884cfa17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAKn//rtI\u003d",
+        "filename": "drivers/input/touchscreen/atmel_mxt_ts.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 290,
+      "author": {
+        "id": 1000356
+      },
+      "writtenOn": "2012-05-08T18:32:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "AAAAKn//r4A\u003d",
       "revId": "4d7dcca1ceb2cc3b24fb381be1c54742884cfa17",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAKn//rrU\u003d",
+        "filename": "drivers/input/touchscreen/atmel_mxt_ts.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 1178,
+      "author": {
+        "id": 1000356
+      },
+      "writtenOn": "2012-05-08T18:32:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "AAAAKn//r2Q\u003d",
+      "revId": "4d7dcca1ceb2cc3b24fb381be1c54742884cfa17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAKn//r30\u003d",
         "filename": "drivers/input/touchscreen/atmel_mxt_ts.c",
         "patchSetId": 5
@@ -64,6 +118,24 @@
       "writtenOn": "2012-05-08T16:11:02Z",
       "side": 1,
       "message": "Why alloc\u0027ing in a loop of 4096 chunks?\n\nWhy not always realloc offset + len + 1?\n\nOr, max(*str_size + 4096, offset + len + 1)?\n\nOr, even better, DIV_ROUND_UP(offset + len + 1, 4096)",
+      "revId": "4d7dcca1ceb2cc3b24fb381be1c54742884cfa17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAKn//rrY\u003d",
+        "filename": "drivers/input/touchscreen/atmel_mxt_ts.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 1191,
+      "author": {
+        "id": 1000356
+      },
+      "writtenOn": "2012-05-08T18:32:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "AAAAKn//r30\u003d",
       "revId": "4d7dcca1ceb2cc3b24fb381be1c54742884cfa17",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -87,6 +159,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAKn//rko\u003d",
+        "filename": "drivers/input/touchscreen/atmel_mxt_ts.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 1294,
+      "author": {
+        "id": 1000356
+      },
+      "writtenOn": "2012-05-08T18:32:02Z",
+      "side": 1,
+      "message": "the write access is now totally removed",
+      "parentUuid": "AAAAKn//r1w\u003d",
+      "revId": "4d7dcca1ceb2cc3b24fb381be1c54742884cfa17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAKn//r14\u003d",
         "filename": "drivers/input/touchscreen/atmel_mxt_ts.c",
         "patchSetId": 5
@@ -104,6 +194,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAKn//rnE\u003d",
+        "filename": "drivers/input/touchscreen/atmel_mxt_ts.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 1333,
+      "author": {
+        "id": 1000356
+      },
+      "writtenOn": "2012-05-08T18:32:02Z",
+      "side": 1,
+      "message": "so *ppos is of type long long and count is of type unsigned int, min() will issue a warning on the type mismatch. I would prefer to keep the code as is to avoid the warning.",
+      "parentUuid": "AAAAKn//r14\u003d",
+      "revId": "4d7dcca1ceb2cc3b24fb381be1c54742884cfa17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAKn//r1o\u003d",
         "filename": "drivers/input/touchscreen/atmel_mxt_ts.c",
         "patchSetId": 5
@@ -115,6 +223,24 @@
       "writtenOn": "2012-05-08T16:11:02Z",
       "side": 1,
       "message": "Perhaps you can find a new way to support writes.  This doesn\u0027t really match the debugfs generic file access semantics that well.",
+      "revId": "4d7dcca1ceb2cc3b24fb381be1c54742884cfa17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAKn//rp0\u003d",
+        "filename": "drivers/input/touchscreen/atmel_mxt_ts.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 1384,
+      "author": {
+        "id": 1000356
+      },
+      "writtenOn": "2012-05-08T18:32:02Z",
+      "side": 1,
+      "message": "keep the write access at sysfs as you suggested.",
+      "parentUuid": "AAAAKn//r1o\u003d",
       "revId": "4d7dcca1ceb2cc3b24fb381be1c54742884cfa17",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
