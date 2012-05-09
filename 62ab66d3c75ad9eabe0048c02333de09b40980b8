@@ -36,6 +36,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAKn//qQo\u003d",
+        "filename": "drivers/thermal/thermal_sys.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1305,
+      "author": {
+        "id": 1000214
+      },
+      "writtenOn": "2012-05-09T18:08:16Z",
+      "side": 1,
+      "message": "Done.  I\u0027d actually like to move the debugfs_root initialization out of this but couldn\u0027t find a more \"global\" spot to put it.",
+      "parentUuid": "AAAAKn//qXI\u003d",
+      "revId": "62ab66d3c75ad9eabe0048c02333de09b40980b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAKn//qW8\u003d",
         "filename": "drivers/thermal/thermal_sys.c",
         "patchSetId": 2
@@ -47,6 +65,24 @@
       "writtenOn": "2012-05-09T17:52:13Z",
       "side": 1,
       "message": "nit: add a newline here for clarity.",
+      "revId": "62ab66d3c75ad9eabe0048c02333de09b40980b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAKn//qQc\u003d",
+        "filename": "drivers/thermal/thermal_sys.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1309,
+      "author": {
+        "id": 1000214
+      },
+      "writtenOn": "2012-05-09T18:08:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "AAAAKn//qW8\u003d",
       "revId": "62ab66d3c75ad9eabe0048c02333de09b40980b8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -70,6 +106,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAKn//qQQ\u003d",
+        "filename": "drivers/thermal/thermal_sys.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1325,
+      "author": {
+        "id": 1000214
+      },
+      "writtenOn": "2012-05-09T18:08:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "AAAAKn//qSo\u003d",
+      "revId": "62ab66d3c75ad9eabe0048c02333de09b40980b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAKn//qW4\u003d",
         "filename": "drivers/thermal/thermal_sys.c",
         "patchSetId": 2
@@ -81,6 +135,24 @@
       "writtenOn": "2012-05-09T17:52:13Z",
       "side": 1,
       "message": "nit: add a newline here for clarity.",
+      "revId": "62ab66d3c75ad9eabe0048c02333de09b40980b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAKn//qQU\u003d",
+        "filename": "drivers/thermal/thermal_sys.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1327,
+      "author": {
+        "id": 1000214
+      },
+      "writtenOn": "2012-05-09T18:08:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "AAAAKn//qW4\u003d",
       "revId": "62ab66d3c75ad9eabe0048c02333de09b40980b8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
