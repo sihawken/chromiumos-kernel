@@ -16,6 +16,74 @@
       "revId": "62ab66d3c75ad9eabe0048c02333de09b40980b8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAKn//qXI\u003d",
+        "filename": "drivers/thermal/thermal_sys.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1305,
+      "author": {
+        "id": 1000030
+      },
+      "writtenOn": "2012-05-09T17:52:13Z",
+      "side": 1,
+      "message": "nit: add a newline here for clarity.",
+      "revId": "62ab66d3c75ad9eabe0048c02333de09b40980b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAKn//qW8\u003d",
+        "filename": "drivers/thermal/thermal_sys.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1309,
+      "author": {
+        "id": 1000030
+      },
+      "writtenOn": "2012-05-09T17:52:13Z",
+      "side": 1,
+      "message": "nit: add a newline here for clarity.",
+      "revId": "62ab66d3c75ad9eabe0048c02333de09b40980b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAKn//qSo\u003d",
+        "filename": "drivers/thermal/thermal_sys.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1325,
+      "author": {
+        "id": 1000030
+      },
+      "writtenOn": "2012-05-09T17:52:13Z",
+      "side": 1,
+      "message": "Can you make the debugfs names more consistent -- maybe prepend cdevs to the names?",
+      "revId": "62ab66d3c75ad9eabe0048c02333de09b40980b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAKn//qW4\u003d",
+        "filename": "drivers/thermal/thermal_sys.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1327,
+      "author": {
+        "id": 1000030
+      },
+      "writtenOn": "2012-05-09T17:52:13Z",
+      "side": 1,
+      "message": "nit: add a newline here for clarity.",
+      "revId": "62ab66d3c75ad9eabe0048c02333de09b40980b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
