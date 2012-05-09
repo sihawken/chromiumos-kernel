@@ -16,6 +16,24 @@
       "revId": "3327aa5a3af253a1f3e98b1da194f7ab390f0e31",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAKn//qNI\u003d",
+        "filename": "drivers/thermal/thermal_sys.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1319,
+      "author": {
+        "id": 1000214
+      },
+      "writtenOn": "2012-05-09T18:27:07Z",
+      "side": 1,
+      "message": "This one is actually different - its not a counter, just exposing an internal state variable to help with debugging.",
+      "parentUuid": "AAAAKn//qOM\u003d",
+      "revId": "3327aa5a3af253a1f3e98b1da194f7ab390f0e31",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
