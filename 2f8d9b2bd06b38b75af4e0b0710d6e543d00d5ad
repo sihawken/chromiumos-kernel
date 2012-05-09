@@ -16,6 +16,24 @@
       "revId": "2f8d9b2bd06b38b75af4e0b0710d6e543d00d5ad",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAKn//p9Q\u003d",
+        "filename": "drivers/input/touchscreen/atmel_mxt_ts.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 720,
+      "author": {
+        "id": 1000298
+      },
+      "writtenOn": "2012-05-09T21:07:58Z",
+      "side": 1,
+      "message": "Fixed. Reenables interrupts.",
+      "parentUuid": "AAAAKn//qyM\u003d",
+      "revId": "2f8d9b2bd06b38b75af4e0b0710d6e543d00d5ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
