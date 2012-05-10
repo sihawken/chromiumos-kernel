@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAKn//pD4\u003d",
+        "filename": "drivers/input/touchscreen/atmel_mxt_ts.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 1280,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2012-05-10T16:03:22Z",
+      "side": 1,
+      "message": "Move this into mxt_exit_bl(), too?\nIt seems kind of lonely out here.  Especially since if it is here it will always get called, even in all error paths.",
+      "revId": "60f74a96f9541fb0a9f6de285b7fae55d1c26de0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
