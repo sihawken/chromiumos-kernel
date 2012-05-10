@@ -1,0 +1,89 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAKn//pAc\u003d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2012-05-10T17:06:56Z",
+      "side": 1,
+      "message": "As a future note, for kernel changes, I always try to put the \"Signed-off-by\" line here, above BUG\u003d.\n\nThis makes it easier to upstream the patch later, since we only need to strip off the stuff starting with BUG.",
+      "revId": "f768385492b6059bb406c6de8e46468f83a4e499",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAKn//o+A\u003d",
+        "filename": "drivers/input/touchscreen/atmel_mxt_ts.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 1223,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2012-05-10T17:06:56Z",
+      "side": 1,
+      "message": "If you always allocated exactly what you need, then this code would be simpler, and you wouldn\u0027t need separate str_size \u0026 offset variables.\n\nI don\u0027t think it matters much that you will be doing slightly more krealloc\u0027s in a debugfs handler.  In fact, allocating 4096 byte entries like this is probably counter productive.  Most of krealloc\u0027s will be pretty trivial anyway, since they will just update the usage count of a slab entry.  Just let slab handle memory allocation chunk sizing as it sees fit.",
+      "revId": "f768385492b6059bb406c6de8e46468f83a4e499",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAKn//o/c\u003d",
+        "filename": "drivers/input/touchscreen/atmel_mxt_ts.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 1264,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2012-05-10T17:06:56Z",
+      "side": 1,
+      "message": "If this happens for i \u003e 0, you just leaked obuf :).",
+      "revId": "f768385492b6059bb406c6de8e46468f83a4e499",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAKn//o9M\u003d",
+        "filename": "drivers/input/touchscreen/atmel_mxt_ts.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 1291,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2012-05-10T17:06:56Z",
+      "side": 1,
+      "message": "int ret \u003d 0;\n  char *str \u003d NULL;\n\n  for () {\n    ...\n    // on all errors...\n      goto err;\n\n    // build the string in str and track str length in count\n    ...\n  }\n  goto done;\n\nerr_free_object_str:\n  kfree(str);\n  str \u003d NULL;\n  count \u003d 0;\ndone:\n  data-\u003eobject_str \u003d str;\n  data-\u003eobject_str_size \u003d count;\n  kfree(obuf);\n  return ret;\n}",
+      "revId": "f768385492b6059bb406c6de8e46468f83a4e499",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAKn//o9E\u003d",
+        "filename": "drivers/input/touchscreen/atmel_mxt_ts.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 1400,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2012-05-10T17:06:56Z",
+      "side": 1,
+      "message": "Allow readable by all?",
+      "revId": "f768385492b6059bb406c6de8e46468f83a4e499",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
