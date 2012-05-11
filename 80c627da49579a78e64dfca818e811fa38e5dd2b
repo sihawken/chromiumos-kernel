@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAKn//nmM\u003d",
+        "filename": "drivers/input/touchscreen/atmel_mxt_ts.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 1408,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2012-05-11T16:30:35Z",
+      "side": 1,
+      "message": "Oops.  This error should never occur, but if it did, we would leak str_tmp, our newly allocated string buffer.  I would just set *str \u003d str_tmp immediately after you determine that it isn\u0027t NULL.  But, only update the length on success.",
+      "revId": "80c627da49579a78e64dfca818e811fa38e5dd2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
