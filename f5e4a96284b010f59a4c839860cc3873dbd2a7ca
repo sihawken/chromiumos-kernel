@@ -36,6 +36,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAKn//nnc\u003d",
+        "filename": "drivers/input/touchscreen/atmel_mxt_ts.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 1442,
+      "author": {
+        "id": 1000356
+      },
+      "writtenOn": "2012-05-11T16:08:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "AAAAKn//nyY\u003d",
+      "revId": "f5e4a96284b010f59a4c839860cc3873dbd2a7ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAKn//ny4\u003d",
         "filename": "drivers/input/touchscreen/atmel_mxt_ts.c",
         "patchSetId": 7
@@ -47,6 +65,24 @@
       "writtenOn": "2012-05-11T07:33:55Z",
       "side": 1,
       "message": "No else.",
+      "revId": "f5e4a96284b010f59a4c839860cc3873dbd2a7ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAKn//nnY\u003d",
+        "filename": "drivers/input/touchscreen/atmel_mxt_ts.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 1443,
+      "author": {
+        "id": 1000356
+      },
+      "writtenOn": "2012-05-11T16:08:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "AAAAKn//ny4\u003d",
       "revId": "f5e4a96284b010f59a4c839860cc3873dbd2a7ca",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -70,6 +106,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAKn//nnQ\u003d",
+        "filename": "drivers/input/touchscreen/atmel_mxt_ts.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 1470,
+      "author": {
+        "id": 1000356
+      },
+      "writtenOn": "2012-05-11T16:08:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "AAAAKn//nyU\u003d",
+      "revId": "f5e4a96284b010f59a4c839860cc3873dbd2a7ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAKn//nxQ\u003d",
         "filename": "drivers/input/touchscreen/atmel_mxt_ts.c",
         "patchSetId": 7
@@ -81,6 +135,24 @@
       "writtenOn": "2012-05-11T07:33:55Z",
       "side": 1,
       "message": "object_str \u0026 object_str_size are both already 0.  No need to set to 0 again.",
+      "revId": "f5e4a96284b010f59a4c839860cc3873dbd2a7ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAKn//nnI\u003d",
+        "filename": "drivers/input/touchscreen/atmel_mxt_ts.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 1666,
+      "author": {
+        "id": 1000356
+      },
+      "writtenOn": "2012-05-11T16:08:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "AAAAKn//nxQ\u003d",
       "revId": "f5e4a96284b010f59a4c839860cc3873dbd2a7ca",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
