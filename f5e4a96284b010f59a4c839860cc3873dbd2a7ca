@@ -1,0 +1,89 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAKn//ny0\u003d",
+        "filename": "drivers/input/touchscreen/atmel_mxt_ts.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 1440,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2012-05-11T07:33:55Z",
+      "side": 1,
+      "message": "Nice catch.  In krealloc(), if the old ksize is too small, and a kmalloc was needed, but it fails, then NULL is returned, but the old obuf is not kfree()\u0027ed.\n\nI bet this subtle leak is present all over the kernel.\n\n\nOf course, maybe it is just easier to do a single kmalloc(256) for obuf (outside the loop), since the max object size is fixed at 256.",
+      "revId": "f5e4a96284b010f59a4c839860cc3873dbd2a7ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAKn//nyY\u003d",
+        "filename": "drivers/input/touchscreen/atmel_mxt_ts.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 1442,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2012-05-11T07:33:55Z",
+      "side": 1,
+      "message": "ret \u003d -ENOMEM;",
+      "revId": "f5e4a96284b010f59a4c839860cc3873dbd2a7ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAKn//ny4\u003d",
+        "filename": "drivers/input/touchscreen/atmel_mxt_ts.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 1443,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2012-05-11T07:33:55Z",
+      "side": 1,
+      "message": "No else.",
+      "revId": "f5e4a96284b010f59a4c839860cc3873dbd2a7ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAKn//nyU\u003d",
+        "filename": "drivers/input/touchscreen/atmel_mxt_ts.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 1470,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2012-05-11T07:33:55Z",
+      "side": 1,
+      "message": "err:  (since this doesn\u0027t actually free object_str anymore...)",
+      "revId": "f5e4a96284b010f59a4c839860cc3873dbd2a7ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAKn//nxQ\u003d",
+        "filename": "drivers/input/touchscreen/atmel_mxt_ts.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 1666,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2012-05-11T07:33:55Z",
+      "side": 1,
+      "message": "object_str \u0026 object_str_size are both already 0.  No need to set to 0 again.",
+      "revId": "f5e4a96284b010f59a4c839860cc3873dbd2a7ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
