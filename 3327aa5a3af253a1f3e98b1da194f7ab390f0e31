@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAKn//mGU\u003d",
+        "filename": "drivers/thermal/thermal_sys.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1305,
+      "author": {
+        "id": 1000214
+      },
+      "writtenOn": "2012-05-14T21:24:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "AAAAKn//nQE\u003d",
+      "revId": "3327aa5a3af253a1f3e98b1da194f7ab390f0e31",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAKn//nQI\u003d",
         "filename": "drivers/thermal/thermal_sys.c",
         "patchSetId": 3
@@ -30,6 +48,24 @@
       "writtenOn": "2012-05-11T22:03:42Z",
       "side": 1,
       "message": "No need to initialize all these to 0. kzalloc does it for you.",
+      "revId": "3327aa5a3af253a1f3e98b1da194f7ab390f0e31",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAKn//mGQ\u003d",
+        "filename": "drivers/thermal/thermal_sys.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1310,
+      "author": {
+        "id": 1000214
+      },
+      "writtenOn": "2012-05-14T21:24:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "AAAAKn//nQI\u003d",
       "revId": "3327aa5a3af253a1f3e98b1da194f7ab390f0e31",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAKn//mGM\u003d",
+        "filename": "drivers/thermal/thermal_sys.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1314,
+      "author": {
+        "id": 1000214
+      },
+      "writtenOn": "2012-05-14T21:24:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "AAAAKn//nP0\u003d",
+      "revId": "3327aa5a3af253a1f3e98b1da194f7ab390f0e31",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAKn//nQA\u003d",
         "filename": "drivers/thermal/thermal_sys.c",
         "patchSetId": 3
@@ -64,6 +118,24 @@
       "writtenOn": "2012-05-11T22:03:42Z",
       "side": 1,
       "message": "NULL should never be returned here, so no need to check for it. IS_ERR() is all you need.",
+      "revId": "3327aa5a3af253a1f3e98b1da194f7ab390f0e31",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAKn//mCE\u003d",
+        "filename": "drivers/thermal/thermal_sys.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1315,
+      "author": {
+        "id": 1000214
+      },
+      "writtenOn": "2012-05-14T21:24:38Z",
+      "side": 1,
+      "message": "Documentation/filesystems/debugfs.txt and the function comments in fs/debugfs/inode.c both say that a NULL can be returned.  Looking in the code there is a path for a NULL return",
+      "parentUuid": "AAAAKn//nQA\u003d",
       "revId": "3327aa5a3af253a1f3e98b1da194f7ab390f0e31",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
