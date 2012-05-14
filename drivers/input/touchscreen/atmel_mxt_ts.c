@@ -905,6 +905,39 @@ static int mxt_apply_pdata_config(struct mxt_data *data)
 	return 0;
 }
 
+static int mxt_reset_device(struct mxt_data *data, bool backup_nvram,
+			    bool reset, bool calibrate)
+{
+	int error;
+
+	if (backup_nvram) {
+		error = mxt_write_object(data, MXT_GEN_COMMAND_T6, 0,
+					 MXT_COMMAND_BACKUPNV,
+					 MXT_BACKUP_VALUE);
+		if (error)
+			return error;
+		msleep(MXT_BACKUP_TIME);
+	}
+
+	if (reset) {
+		error = mxt_write_object(data, MXT_GEN_COMMAND_T6, 0,
+					 MXT_COMMAND_RESET, 1);
+		if (error)
+			return error;
+		msleep(MXT_RESET_TIME);
+	}
+
+	if (calibrate) {
+		error = mxt_write_object(data, MXT_GEN_COMMAND_T6, 0,
+					 MXT_COMMAND_CALIBRATE, 1);
+		if (error)
+			return error;
+		msleep(MXT_CAL_TIME);
+	}
+
+	return 0;
+}
+
 static int mxt_handle_pdata(struct mxt_data *data)
 {
 	const struct mxt_platform_data *pdata = data->pdata;
@@ -961,6 +994,13 @@ static int mxt_handle_pdata(struct mxt_data *data)
 
 		mxt_write_object(data, MXT_SPT_CTECONFIG_T28, 0,
 				 MXT_CTE_VOLTAGE, voltage);
+	}
+
+	/* Backup to NVRAM and soft reset */
+	ret = mxt_reset_device(data, true, true, false);
+	if (ret) {
+		dev_err(dev, "Error in device reset after pdata config\n");
+		return ret;
 	}
 
 	return 0;
@@ -1353,13 +1393,8 @@ static ssize_t mxt_backupnv_store(struct device *dev,
 	int ret;
 
 	/* Backup non-volatile memory */
-	ret = mxt_write_object(data, MXT_GEN_COMMAND_T6, 0,
-			       MXT_COMMAND_BACKUPNV, MXT_BACKUP_VALUE);
-	if (ret)
-		return ret;
-	msleep(MXT_BACKUP_TIME);
-
-	return count;
+	ret = mxt_reset_device(data, true, false, false);
+	return ret ? ret : count;
 }
 
 static ssize_t mxt_calibrate_store(struct device *dev,
@@ -1372,15 +1407,12 @@ static ssize_t mxt_calibrate_store(struct device *dev,
 	disable_irq(data->irq);
 
 	/* Perform touch surface recalibration */
-	ret = mxt_write_object(data, MXT_GEN_COMMAND_T6, 0,
-			       MXT_COMMAND_CALIBRATE, 1);
-	if (ret)
-		return ret;
-	msleep(MXT_CAL_TIME);
+	ret = mxt_reset_device(data, false, false, true);
 
 	enable_irq(data->irq);
 
-	return count;
+	return ret ? ret : count;
+
 }
 
 static ssize_t mxt_config_csum_show(struct device *dev,
@@ -1459,7 +1491,6 @@ static ssize_t mxt_update_fw_store(struct device *dev,
 					struct device_attribute *attr,
 					const char *buf, size_t count)
 {
-	struct mxt_data *data = dev_get_drvdata(dev);
 	int error;
 
 	error = mxt_load_fw(dev, MXT_FW_NAME);
@@ -1967,20 +1998,6 @@ static int mxt_initialize(struct mxt_data *data)
 	error = mxt_handle_pdata(data);
 	if (error)
 		return error;
-
-	/* Backup to memory */
-	error = mxt_write_object(data, MXT_GEN_COMMAND_T6, 0,
-				 MXT_COMMAND_BACKUPNV, MXT_BACKUP_VALUE);
-	if (error)
-		return error;
-	msleep(MXT_BACKUP_TIME);
-
-	/* Soft reset */
-	error = mxt_write_object(data, MXT_GEN_COMMAND_T6, 0,
-				 MXT_COMMAND_RESET, 1);
-	if (error)
-		return error;
-	msleep(MXT_RESET_TIME);
 
 	dev_info(dev, "Family ID: %d Variant ID: %d Major.Minor.Build: %d.%d.%d\n",
 		 info->family_id, info->variant_id, info->version >> 4,
