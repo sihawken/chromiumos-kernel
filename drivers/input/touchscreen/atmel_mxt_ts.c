@@ -871,12 +871,39 @@ static irqreturn_t mxt_interrupt(int irq, void *dev_id)
 	return IRQ_HANDLED;
 }
 
+
+static int mxt_reset_device(struct mxt_data *data, bool backup_nvram,
+			    bool reset)
+{
+	int error;
+
+	if (backup_nvram) {
+		error = mxt_write_object(data, MXT_GEN_COMMAND_T6, 0,
+					 MXT_COMMAND_BACKUPNV,
+					 MXT_BACKUP_VALUE);
+		if (error)
+			return error;
+		msleep(MXT_BACKUP_TIME);
+	}
+
+	if (reset) {
+		error = mxt_write_object(data, MXT_GEN_COMMAND_T6, 0,
+				 MXT_COMMAND_RESET, 1);
+		if (error)
+			return error;
+		msleep(MXT_RESET_TIME);
+	}
+
+	return 0;
+}
+
 static int mxt_handle_pdata(struct mxt_data *data)
 {
 	const struct mxt_platform_data *pdata = data->pdata;
 	struct device *dev = &data->client->dev;
 	int i, offset;
 	int ret;
+	int error;
 
 	if (!pdata) {
 		dev_info(dev, "No platform data provided\n");
@@ -894,7 +921,8 @@ static int mxt_handle_pdata(struct mxt_data *data)
 			config_size = object->size * object->instances;
 			if (offset + config_size > pdata->config_length) {
 				dev_err(dev, "Not enough config data!\n");
-				return -EINVAL;
+				ret = -EINVAL;
+				goto error_reset;
 			}
 
 			ret = mxt_write_reg(data->client,
@@ -902,7 +930,8 @@ static int mxt_handle_pdata(struct mxt_data *data)
 					    config_size,
 					    &pdata->config[offset]);
 			if (ret)
-				return ret;
+				goto error_reset;
+
 			offset += config_size;
 		}
 	} else {
@@ -911,21 +940,21 @@ static int mxt_handle_pdata(struct mxt_data *data)
 
 	mxt_apply_pdata_config(data);
 
-	/* Backup to memory */
-	error = mxt_write_object(data, MXT_GEN_COMMAND_T6, 0,
-				 MXT_COMMAND_BACKUPNV, MXT_BACKUP_VALUE);
-	if (error)
-		return error;
-	msleep(MXT_BACKUP_TIME);
+	/* After a successful config, backup to the NVRAM and reset */
+	ret = mxt_reset_device(data, true, true);
 
-	/* Soft reset */
-	error = mxt_write_object(data, MXT_GEN_COMMAND_T6, 0,
-				 MXT_COMMAND_RESET, 1);
-	if (error)
-		return error;
-	msleep(MXT_RESET_TIME);
+	if (ret)
+		dev_err(dev, "Can't reset device after init config!\n");
 
-	return 0;
+	return ret;
+
+error_reset:
+	/* Failed to apply config, reset but not backup to the NVRAM*/
+	error = mxt_reset_device(data, false, true);
+	if (error)
+		dev_err(dev, "Can't reset device after init config fails!\n");
+
+	return ret;
 }
 
 static void mxt_apply_pdata_config(struct mxt_data *data)
