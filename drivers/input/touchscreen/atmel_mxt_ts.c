@@ -328,6 +328,7 @@ struct mxt_data {
 static struct dentry *mxt_debugfs_root;
 
 static int mxt_initialize(struct mxt_data *data);
+static void mxt_apply_pdata_config(struct mxt_data *data);
 
 static bool mxt_object_readable(unsigned int type)
 {
@@ -870,42 +871,64 @@ static irqreturn_t mxt_interrupt(int irq, void *dev_id)
 	return IRQ_HANDLED;
 }
 
-static int mxt_check_reg_init(struct mxt_data *data)
+static int mxt_handle_pdata(struct mxt_data *data)
 {
 	const struct mxt_platform_data *pdata = data->pdata;
 	struct device *dev = &data->client->dev;
 	int i, offset;
 	int ret;
 
-	if (!pdata->config) {
-		dev_dbg(dev, "No cfg data defined, skipping reg init\n");
+	if (!pdata) {
+		dev_info(dev, "No platform data provided\n");
 		return 0;
 	}
 
-	for (offset = 0, i = 0; i < data->info.object_num; i++) {
-		struct mxt_object *object = &data->object_table[i];
-		size_t config_size;
+	if (pdata->config) {
+		for (offset = 0, i = 0; i < data->info.object_num; i++) {
+			struct mxt_object *object = &data->object_table[i];
+			size_t config_size;
 
-		if (!mxt_object_writable(object->type))
-			continue;
+			if (!mxt_object_writable(object->type))
+				continue;
 
-		config_size = object->size * object->instances;
-		if (offset + config_size > pdata->config_length) {
-			dev_err(dev, "Not enough config data!\n");
-			return -EINVAL;
+			config_size = object->size * object->instances;
+			if (offset + config_size > pdata->config_length) {
+				dev_err(dev, "Not enough config data!\n");
+				return -EINVAL;
+			}
+
+			ret = mxt_write_reg(data->client,
+					    object->start_address,
+					    config_size,
+					    &pdata->config[offset]);
+			if (ret)
+				return ret;
+			offset += config_size;
 		}
-
-		ret = mxt_write_reg(data->client, object->start_address,
-				    config_size, &pdata->config[offset]);
-		if (ret)
-			return ret;
-		offset += config_size;
+	} else {
+		dev_info(dev, "No cfg data defined, skipping reg init\n");
 	}
+
+	mxt_apply_pdata_config(data);
+
+	/* Backup to memory */
+	error = mxt_write_object(data, MXT_GEN_COMMAND_T6, 0,
+				 MXT_COMMAND_BACKUPNV, MXT_BACKUP_VALUE);
+	if (error)
+		return error;
+	msleep(MXT_BACKUP_TIME);
+
+	/* Soft reset */
+	error = mxt_write_object(data, MXT_GEN_COMMAND_T6, 0,
+				 MXT_COMMAND_RESET, 1);
+	if (error)
+		return error;
+	msleep(MXT_RESET_TIME);
 
 	return 0;
 }
 
-static void mxt_handle_pdata(struct mxt_data *data)
+static void mxt_apply_pdata_config(struct mxt_data *data)
 {
 	const struct mxt_platform_data *pdata = data->pdata;
 	u8 voltage;
@@ -1950,26 +1973,10 @@ static int mxt_initialize(struct mxt_data *data)
 	if (error)
 		return error;
 
-	/* Check register init values */
-	error = mxt_check_reg_init(data);
+	/* Apply config from platform data */
+	error = mxt_handle_pdata(data);
 	if (error)
 		return error;
-
-	mxt_handle_pdata(data);
-
-	/* Backup to memory */
-	error = mxt_write_object(data, MXT_GEN_COMMAND_T6, 0,
-				 MXT_COMMAND_BACKUPNV, MXT_BACKUP_VALUE);
-	if (error)
-		return error;
-	msleep(MXT_BACKUP_TIME);
-
-	/* Soft reset */
-	error = mxt_write_object(data, MXT_GEN_COMMAND_T6, 0,
-				 MXT_COMMAND_RESET, 1);
-	if (error)
-		return error;
-	msleep(MXT_RESET_TIME);
 
 	dev_info(dev, "Family ID: %d Variant ID: %d Major.Minor.Build: %d.%d.%d\n",
 		 info->family_id, info->variant_id, info->version >> 4,
@@ -1992,9 +1999,6 @@ static int __devinit mxt_probe(struct i2c_client *client,
 	struct mxt_data *data;
 	unsigned long irqflags;
 	int error;
-
-	if (!pdata)
-		return -EINVAL;
 
 	data = kzalloc(sizeof(struct mxt_data), GFP_KERNEL);
 	if (!data) {
