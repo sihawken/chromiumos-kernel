@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAKn//lAM\u003d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2012-05-15T20:07:12Z",
+      "side": 1,
+      "message": "function",
+      "revId": "6b7c663c6d14b315b8bb6838166c84e6b9edc3d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAKn//lAA\u003d",
+        "filename": "drivers/input/touchscreen/atmel_mxt_ts.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 914,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2012-05-15T20:07:12Z",
+      "side": 1,
+      "message": "You only use this 3 times; twice you only set one of the 3 functions to true.  For the third you felt the need to add an explicit comment to say what you are doing.\n\nI\u0027m not sure what it is saving to have all of these together.  There really isn\u0027t much that is common between them.\n\nI recommend just creating the three named helper functions and call them as needed:  mxt_backupnv()  mxt_reset()  mxt_calibrate().",
+      "revId": "6b7c663c6d14b315b8bb6838166c84e6b9edc3d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAKn//lAE\u003d",
+        "filename": "drivers/input/touchscreen/atmel_mxt_ts.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 1414,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2012-05-15T20:07:12Z",
+      "side": 1,
+      "message": "I\u0027d prefer you fix the \u0027left irqs disabled\u0027 bug in a separate patch.",
+      "revId": "6b7c663c6d14b315b8bb6838166c84e6b9edc3d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAKn//lAI\u003d",
+        "filename": "drivers/input/touchscreen/atmel_mxt_ts.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 1415,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2012-05-15T20:07:12Z",
+      "side": 1,
+      "message": "extra line.",
+      "revId": "6b7c663c6d14b315b8bb6838166c84e6b9edc3d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
