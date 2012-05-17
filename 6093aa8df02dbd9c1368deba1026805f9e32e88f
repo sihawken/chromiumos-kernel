@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAKn//h9g\u003d",
+        "filename": "drivers/thermal/thermal_sys.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 1298,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2012-05-17T23:12:45Z",
+      "side": 1,
+      "message": "Technically, you could use !IS_ERR_OR_NULL() here then, but it\u0027s no big deal. LGTM as is.",
+      "revId": "6093aa8df02dbd9c1368deba1026805f9e32e88f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
