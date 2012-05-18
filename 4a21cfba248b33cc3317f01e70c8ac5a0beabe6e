@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAKn//hLg\u003d",
+        "filename": "drivers/input/mouse/cyapa.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 1490,
+      "author": {
+        "id": 1000298
+      },
+      "writtenOn": "2012-05-18T22:59:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "AAAAHn//JCU\u003d",
+      "revId": "4a21cfba248b33cc3317f01e70c8ac5a0beabe6e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAHn//JCI\u003d",
         "filename": "drivers/input/mouse/cyapa.c",
         "patchSetId": 5
@@ -54,6 +72,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAKn//hJk\u003d",
+        "filename": "drivers/input/mouse/cyapa.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 1819,
+      "author": {
+        "id": 1000298
+      },
+      "writtenOn": "2012-05-18T22:59:15Z",
+      "side": 1,
+      "message": "I believe we should be ok here because the irq handler calls pm_runtime_get_sync, which invokes runtime suspend, and blocks in case we in the process of changing power modes.",
+      "parentUuid": "AAAAHn//ITg\u003d",
+      "revId": "4a21cfba248b33cc3317f01e70c8ac5a0beabe6e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAHn//JCQ\u003d",
         "filename": "drivers/input/mouse/cyapa.c",
         "patchSetId": 5
@@ -71,6 +107,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAKn//hK4\u003d",
+        "filename": "drivers/input/mouse/cyapa.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 1820,
+      "author": {
+        "id": 1000298
+      },
+      "writtenOn": "2012-05-18T22:59:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "AAAAHn//JCQ\u003d",
+      "revId": "4a21cfba248b33cc3317f01e70c8ac5a0beabe6e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAHn//JCM\u003d",
         "filename": "drivers/input/mouse/cyapa.c",
         "patchSetId": 5
@@ -82,6 +136,24 @@
       "writtenOn": "2012-03-29T06:08:28Z",
       "side": 1,
       "message": "At least be consistent :)",
+      "revId": "4a21cfba248b33cc3317f01e70c8ac5a0beabe6e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAKn//hK0\u003d",
+        "filename": "drivers/input/mouse/cyapa.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 1832,
+      "author": {
+        "id": 1000298
+      },
+      "writtenOn": "2012-05-18T22:59:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "AAAAHn//JCM\u003d",
       "revId": "4a21cfba248b33cc3317f01e70c8ac5a0beabe6e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
