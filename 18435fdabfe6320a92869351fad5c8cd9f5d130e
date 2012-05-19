@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAKn//gz0\u003d",
+        "filename": "drivers/platform/x86/chromeos_laptop.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 311,
+      "author": {
+        "id": 1000016
+      },
+      "writtenOn": "2012-05-19T00:23:32Z",
+      "side": 1,
+      "message": "all those constants will be soon in include/linux/mfd/ec_commands.h\non exynos kernel :\nhttps://gerrit-int.chromium.org/#patch,sidebyside,17855,1,include/linux/mfd/ec_commands.h\n\nyou can probably include the header in this CL.",
+      "revId": "18435fdabfe6320a92869351fad5c8cd9f5d130e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAKn//gzw\u003d",
+        "filename": "drivers/platform/x86/chromeos_laptop.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 341,
+      "author": {
+        "id": 1000016
+      },
+      "writtenOn": "2012-05-19T00:23:32Z",
+      "side": 1,
+      "message": "not sure if we want to do a MFD driver for it (as we are doing on ARM)",
+      "revId": "18435fdabfe6320a92869351fad5c8cd9f5d130e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
