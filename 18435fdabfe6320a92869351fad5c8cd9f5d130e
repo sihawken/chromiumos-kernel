@@ -51,6 +51,24 @@
       "revId": "18435fdabfe6320a92869351fad5c8cd9f5d130e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAKn//gpM\u003d",
+        "filename": "drivers/platform/x86/chromeos_laptop.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 341,
+      "author": {
+        "id": 1000298
+      },
+      "writtenOn": "2012-05-20T03:36:08Z",
+      "side": 1,
+      "message": "Agree with Olof. I think this goes beyond the role of this file, which is to instantiate platform devices.",
+      "parentUuid": "AAAAKn//gu8\u003d",
+      "revId": "18435fdabfe6320a92869351fad5c8cd9f5d130e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
