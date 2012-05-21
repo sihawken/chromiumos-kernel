@@ -53,6 +53,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAKn//f4M\u003d",
+        "filename": "drivers/video/backlight/keyboard_bl.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1000329
+      },
+      "writtenOn": "2012-05-21T23:58:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "AAAAKn//f5s\u003d",
+      "revId": "6979402469854bf26844eb56992eda7f83ecd367",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAKn//f50\u003d",
         "filename": "drivers/video/backlight/keyboard_bl.c",
         "patchSetId": 2
@@ -64,6 +82,24 @@
       "writtenOn": "2012-05-21T23:47:10Z",
       "side": 1,
       "message": "ec_response_Xxx not ec_params_",
+      "revId": "6979402469854bf26844eb56992eda7f83ecd367",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAKn//f4E\u003d",
+        "filename": "drivers/video/backlight/keyboard_bl.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1000329
+      },
+      "writtenOn": "2012-05-21T23:58:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "AAAAKn//f50\u003d",
       "revId": "6979402469854bf26844eb56992eda7f83ecd367",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
