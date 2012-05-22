@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAKn//e2c\u003d",
+        "filename": "drivers/video/backlight/keyboard_bl.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1000298
+      },
+      "writtenOn": "2012-05-22T21:28:50Z",
+      "side": 1,
+      "message": "Can you use the full form? See the one I used for drivers/platform/x86/chromeos_laptop.c",
+      "revId": "3042521e63ab09c85339dec996875e25307c83eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAKn//e24\u003d",
+        "filename": "drivers/video/backlight/keyboard_bl.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 178,
+      "author": {
+        "id": 1000298
+      },
+      "writtenOn": "2012-05-22T21:28:50Z",
+      "side": 1,
+      "message": "SIMPLE_DEV_PM_OPS doesn\u0027t need to be inside the #ifdef. It will just create an empty struct dev_pm_ops if CONFIG_PM_SLEEP is not defined.",
+      "revId": "3042521e63ab09c85339dec996875e25307c83eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAKn//e20\u003d",
+        "filename": "drivers/video/backlight/keyboard_bl.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 1000298
+      },
+      "writtenOn": "2012-05-22T21:28:50Z",
+      "side": 1,
+      "message": "No need for this.",
+      "revId": "3042521e63ab09c85339dec996875e25307c83eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAKn//e2s\u003d",
+        "filename": "drivers/video/backlight/keyboard_bl.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 189,
+      "author": {
+        "id": 1000298
+      },
+      "writtenOn": "2012-05-22T21:28:50Z",
+      "side": 1,
+      "message": ".pm \u003d \u0026keyboard_backlight_pm",
+      "revId": "3042521e63ab09c85339dec996875e25307c83eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
