@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAKn//ff0\u003d",
+        "filename": "drivers/input/touchscreen/atmel_mxt_ts.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 638,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2012-05-22T16:48:51Z",
+      "side": 1,
+      "message": "unrelated change",
+      "revId": "453f5db552da4a45388913043f9be546c404e573",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAKn//fek\u003d",
+        "filename": "drivers/input/touchscreen/atmel_mxt_ts.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 1812,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2012-05-22T16:48:51Z",
+      "side": 1,
+      "message": "Hasn\u0027t this part been refactored by bleung?",
+      "revId": "453f5db552da4a45388913043f9be546c404e573",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAKn//few\u003d",
+        "filename": "drivers/input/touchscreen/atmel_mxt_ts.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 1820,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2012-05-22T16:48:51Z",
+      "side": 1,
+      "message": "goto err;",
+      "revId": "453f5db552da4a45388913043f9be546c404e573",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
