@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAKn//fLE\u003d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000329
+      },
+      "writtenOn": "2012-05-22T19:03:31Z",
+      "side": 1,
+      "message": "Add \"CHROMIUM:\"?",
+      "revId": "ee7576981148654eea978a6f38928b7681122be0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAKn//fLA\u003d",
+        "filename": "drivers/platform/x86/chromeos_laptop.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 369,
+      "author": {
+        "id": 1000329
+      },
+      "writtenOn": "2012-05-22T19:03:31Z",
+      "side": 1,
+      "message": "Should this be declared earlier?",
+      "revId": "ee7576981148654eea978a6f38928b7681122be0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
