@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAKn//e/U\u003d",
+        "filename": "drivers/input/touchscreen/atmel_mxt_ts.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 638,
+      "author": {
+        "id": 1000356
+      },
+      "writtenOn": "2012-05-22T20:50:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "AAAAKn//ff0\u003d",
+      "revId": "453f5db552da4a45388913043f9be546c404e573",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAKn//fek\u003d",
         "filename": "drivers/input/touchscreen/atmel_mxt_ts.c",
         "patchSetId": 6
@@ -54,6 +72,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAKn//e+Q\u003d",
+        "filename": "drivers/input/touchscreen/atmel_mxt_ts.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 1812,
+      "author": {
+        "id": 1000356
+      },
+      "writtenOn": "2012-05-22T20:50:18Z",
+      "side": 1,
+      "message": "So I feel that (re)creating the input_dev can be reused, on initial load, fw/cfg_update, so I put mxt_input_dev_create() call after each of them. As for backup-to-nvram and reset, I am not sure it can be refactored. initial load and fw_upate calls mxt_initialize() which 1) read object table 2) apply pdata 3) backup-to-nvram and reset. In the case of cfg_update, we don\u0027t need to re-read object table and apply pdata. And reusing backup-to-nvram and reset does not seem to have much gain here. (and we don\u0027t backup-to-nvram if we fail in loading config data but still do a reset to put the device back into a known working state).",
+      "parentUuid": "AAAAKn//fck\u003d",
+      "revId": "453f5db552da4a45388913043f9be546c404e573",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAKn//few\u003d",
         "filename": "drivers/input/touchscreen/atmel_mxt_ts.c",
         "patchSetId": 6
@@ -65,6 +101,24 @@
       "writtenOn": "2012-05-22T16:48:51Z",
       "side": 1,
       "message": "goto err;",
+      "revId": "453f5db552da4a45388913043f9be546c404e573",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAKn//e/Q\u003d",
+        "filename": "drivers/input/touchscreen/atmel_mxt_ts.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 1820,
+      "author": {
+        "id": 1000356
+      },
+      "writtenOn": "2012-05-22T20:50:18Z",
+      "side": 1,
+      "message": "calling mxt_input_dev_create() instead, which will call max_cal_resolution() and (re)create the input device.",
+      "parentUuid": "AAAAKn//few\u003d",
       "revId": "453f5db552da4a45388913043f9be546c404e573",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
