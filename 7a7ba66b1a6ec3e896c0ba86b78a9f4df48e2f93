@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAKn//e7s\u003d",
+        "filename": "drivers/video/backlight/keyboard_bl.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 1000298
+      },
+      "writtenOn": "2012-05-22T21:01:31Z",
+      "side": 1,
+      "message": "Shouldn\u0027t be necessary to define these as NULL if you use SIMPLE_DEV_PM_OPS for example.",
+      "revId": "7a7ba66b1a6ec3e896c0ba86b78a9f4df48e2f93",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAKn//e74\u003d",
+        "filename": "drivers/video/backlight/keyboard_bl.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 1000298
+      },
+      "writtenOn": "2012-05-22T21:01:31Z",
+      "side": 1,
+      "message": "Use .pm here to point to a dev_pm_ops structure.",
+      "revId": "7a7ba66b1a6ec3e896c0ba86b78a9f4df48e2f93",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAKn//e8U\u003d",
+        "filename": "drivers/video/backlight/keyboard_bl.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 1000298
+      },
+      "writtenOn": "2012-05-22T21:01:31Z",
+      "side": 1,
+      "message": "Please use dev_pm_ops instead of .suspend and .resume.",
+      "revId": "7a7ba66b1a6ec3e896c0ba86b78a9f4df48e2f93",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
