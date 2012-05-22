@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAKn//euk\u003d",
+        "filename": "drivers/video/backlight/keyboard_bl.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1000298
+      },
+      "writtenOn": "2012-05-22T22:23:00Z",
+      "side": 1,
+      "message": "It would be nice to parse the possible return values and return the appropriate error.",
+      "revId": "5a60b858688385f94dd62921bf796ef146242a62",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAKn//eu0\u003d",
+        "filename": "drivers/video/backlight/keyboard_bl.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1000298
+      },
+      "writtenOn": "2012-05-22T22:23:00Z",
+      "side": 1,
+      "message": "Can we handle the error conditions?",
+      "revId": "5a60b858688385f94dd62921bf796ef146242a62",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAKn//eug\u003d",
+        "filename": "drivers/video/backlight/keyboard_bl.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1000298
+      },
+      "writtenOn": "2012-05-22T22:23:00Z",
+      "side": 1,
+      "message": "handle and return errors?",
+      "revId": "5a60b858688385f94dd62921bf796ef146242a62",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
