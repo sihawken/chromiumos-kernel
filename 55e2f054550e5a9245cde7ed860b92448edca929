@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAK3//+tc\u003d",
+        "filename": "drivers/input/mouse/cyapa.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 231,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2012-05-24T15:40:17Z",
+      "side": 1,
+      "message": "#ifdef CONFIG_PM_RUNTIME\n\nif you are feeling very anal about saving 1 byte...",
+      "revId": "55e2f054550e5a9245cde7ed860b92448edca929",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAK3//+uE\u003d",
+        "filename": "drivers/input/mouse/cyapa.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 1280,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2012-05-24T15:40:17Z",
+      "side": 1,
+      "message": "All of these functions are already conditional; no need for #ifdef",
+      "revId": "55e2f054550e5a9245cde7ed860b92448edca929",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAK3//+tg\u003d",
+        "filename": "drivers/input/mouse/cyapa.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 1719,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2012-05-24T15:40:17Z",
+      "side": 1,
+      "message": "set inside cyapa_start_runtime() ?",
+      "revId": "55e2f054550e5a9245cde7ed860b92448edca929",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAK3//+t8\u003d",
+        "filename": "drivers/input/mouse/cyapa.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 1754,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2012-05-24T15:40:17Z",
+      "side": 1,
+      "message": "No need for #ifdef\n\nAlso, I\u0027d rather you pass cyapa, and resolve dev inside the function.",
+      "revId": "55e2f054550e5a9245cde7ed860b92448edca929",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
