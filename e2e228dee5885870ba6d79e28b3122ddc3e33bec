@@ -34,6 +34,24 @@
       "revId": "e2e228dee5885870ba6d79e28b3122ddc3e33bec",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAK3//9Ko\u003d",
+        "filename": "drivers/video/backlight/keyboard_bl.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1000329
+      },
+      "writtenOn": "2012-05-25T19:46:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "AAAAK3///Wg\u003d",
+      "revId": "e2e228dee5885870ba6d79e28b3122ddc3e33bec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
