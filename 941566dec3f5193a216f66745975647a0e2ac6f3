@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAK3//8j0\u003d",
+        "filename": "drivers/video/backlight/keyboard_bl.c",
+        "patchSetId": 12
+      },
+      "lineNbr": 179,
+      "author": {
+        "id": 1000298
+      },
+      "writtenOn": "2012-05-26T01:09:34Z",
+      "side": 1,
+      "message": "Should we turn off the keyboard backlight when the module is removed?",
+      "revId": "941566dec3f5193a216f66745975647a0e2ac6f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
