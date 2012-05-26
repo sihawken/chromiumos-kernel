@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAK3//8kQ\u003d",
+        "filename": "drivers/platform/x86/chromeos_laptop.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 378,
+      "author": {
+        "id": 1000298
+      },
+      "writtenOn": "2012-05-26T01:02:06Z",
+      "side": 1,
+      "message": "Since there is no error returned in this function, can you pr_err so that something is logged in dmesg for the error paths in this function?",
+      "revId": "618b4575124a9746ec2f578cff8ec63884672347",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
