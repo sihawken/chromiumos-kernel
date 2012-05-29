@@ -16,6 +16,24 @@
       "revId": "941566dec3f5193a216f66745975647a0e2ac6f3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAK3//6+A\u003d",
+        "filename": "drivers/video/backlight/keyboard_bl.c",
+        "patchSetId": 12
+      },
+      "lineNbr": 179,
+      "author": {
+        "id": 1000329
+      },
+      "writtenOn": "2012-05-29T22:40:20Z",
+      "side": 1,
+      "message": "Not sure, I\u0027d like to get Olof\u0027s input.",
+      "parentUuid": "AAAAK3//8j0\u003d",
+      "revId": "941566dec3f5193a216f66745975647a0e2ac6f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
