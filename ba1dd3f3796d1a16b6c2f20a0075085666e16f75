@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAK3//4LU\u003d",
+        "filename": "drivers/input/touchscreen/atmel_mxt_ts.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 1266,
+      "author": {
+        "id": 1000298
+      },
+      "writtenOn": "2012-05-31T23:43:40Z",
+      "side": 1,
+      "message": "Does this CRC include things like T9 byte 0? That depends on whether we have called mxt_start or mxt_stop.",
+      "revId": "ba1dd3f3796d1a16b6c2f20a0075085666e16f75",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAK3//4js\u003d",
+        "filename": "drivers/input/touchscreen/atmel_mxt_ts.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 1810,
+      "author": {
+        "id": 1000298
+      },
+      "writtenOn": "2012-05-31T23:43:40Z",
+      "side": 1,
+      "message": "Can we move the backup to nvram into mxt_load_config?",
+      "revId": "ba1dd3f3796d1a16b6c2f20a0075085666e16f75",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
