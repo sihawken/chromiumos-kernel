@@ -16,6 +16,24 @@
       "revId": "618b4575124a9746ec2f578cff8ec63884672347",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAK3//5Lc\u003d",
+        "filename": "drivers/platform/x86/chromeos_laptop.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 378,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2012-05-31T02:24:48Z",
+      "side": 1,
+      "message": "Actually, why not use platform_device_register_simple() here? It\u0027ll do all you need in just one call.",
+      "parentUuid": "AAAAK3//8kQ\u003d",
+      "revId": "618b4575124a9746ec2f578cff8ec63884672347",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
