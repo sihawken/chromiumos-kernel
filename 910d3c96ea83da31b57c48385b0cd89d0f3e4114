@@ -1,0 +1,208 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAK3//5OE\u003d",
+        "filename": "drivers/video/backlight/chromeos_keyboard_bl.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2012-05-31T02:18:48Z",
+      "side": 1,
+      "message": "/*\n * multi-line comments in the kernel\n * are formatted like this.\n */",
+      "revId": "910d3c96ea83da31b57c48385b0cd89d0f3e4114",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAK3//5L0\u003d",
+        "filename": "drivers/video/backlight/chromeos_keyboard_bl.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2012-05-31T02:18:48Z",
+      "side": 1,
+      "message": "See below about using structs for this...",
+      "revId": "910d3c96ea83da31b57c48385b0cd89d0f3e4114",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAK3//5OA\u003d",
+        "filename": "drivers/video/backlight/chromeos_keyboard_bl.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2012-05-31T02:18:48Z",
+      "side": 1,
+      "message": "opening brace on new line",
+      "revId": "910d3c96ea83da31b57c48385b0cd89d0f3e4114",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAK3//5N4\u003d",
+        "filename": "drivers/video/backlight/chromeos_keyboard_bl.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2012-05-31T02:18:48Z",
+      "side": 1,
+      "message": "u8 is the preferred kernel type here and elsewhere",
+      "revId": "910d3c96ea83da31b57c48385b0cd89d0f3e4114",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAK3//5NI\u003d",
+        "filename": "drivers/video/backlight/chromeos_keyboard_bl.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2012-05-31T02:18:48Z",
+      "side": 1,
+      "message": "Are these all constant? If so, don\u0027t reassign to a variable, it\u0027s just one more indirection when trying to read the driver.\n\nAlso, feel free to use shorter constant names.",
+      "revId": "910d3c96ea83da31b57c48385b0cd89d0f3e4114",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAK3//5NE\u003d",
+        "filename": "drivers/video/backlight/chromeos_keyboard_bl.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2012-05-31T02:18:48Z",
+      "side": 1,
+      "message": "Is it ever not waiting at cmd_addr? Probably doesn\u0027t make sense to always pass in that address, or even the timeout since it\u0027s also always the same.",
+      "revId": "910d3c96ea83da31b57c48385b0cd89d0f3e4114",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAK3//5Nc\u003d",
+        "filename": "drivers/video/backlight/chromeos_keyboard_bl.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2012-05-31T02:18:48Z",
+      "side": 1,
+      "message": "outb(d[i], param_addr + i);  means one less variable to update in the loop.\n\nWhy not just take the indata as an u8 * and not have to cast it?",
+      "revId": "910d3c96ea83da31b57c48385b0cd89d0f3e4114",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAK3//5M4\u003d",
+        "filename": "drivers/video/backlight/chromeos_keyboard_bl.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2012-05-31T02:18:48Z",
+      "side": 1,
+      "message": "Same here, using d[i] would be cleaner",
+      "revId": "910d3c96ea83da31b57c48385b0cd89d0f3e4114",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAK3//5M0\u003d",
+        "filename": "drivers/video/backlight/chromeos_keyboard_bl.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2012-05-31T02:18:48Z",
+      "side": 1,
+      "message": "No need to initialize ret",
+      "revId": "910d3c96ea83da31b57c48385b0cd89d0f3e4114",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAK3//5Mw\u003d",
+        "filename": "drivers/video/backlight/chromeos_keyboard_bl.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2012-05-31T02:18:48Z",
+      "side": 1,
+      "message": "I would much prefer to not use structs here, just do a byte array that you fill by hand. Structs to represent register layouts on hardware is frowned upon in the kernel.",
+      "revId": "910d3c96ea83da31b57c48385b0cd89d0f3e4114",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAK3//5Ms\u003d",
+        "filename": "drivers/video/backlight/chromeos_keyboard_bl.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2012-05-31T02:18:48Z",
+      "side": 1,
+      "message": "Static initializer instead. Could do max_brightness and type at the same time.",
+      "revId": "910d3c96ea83da31b57c48385b0cd89d0f3e4114",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAK3//5MI\u003d",
+        "filename": "drivers/video/backlight/chromeos_keyboard_bl.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 228,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2012-05-31T02:18:48Z",
+      "side": 1,
+      "message": "Use module_platform_driver() here",
+      "revId": "910d3c96ea83da31b57c48385b0cd89d0f3e4114",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
