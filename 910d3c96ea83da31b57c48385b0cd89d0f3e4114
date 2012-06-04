@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAK3//2u4\u003d",
+        "filename": "drivers/video/backlight/chromeos_keyboard_bl.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1000329
+      },
+      "writtenOn": "2012-06-04T22:14:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "AAAAK3//5OE\u003d",
+      "revId": "910d3c96ea83da31b57c48385b0cd89d0f3e4114",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAK3//5L0\u003d",
         "filename": "drivers/video/backlight/chromeos_keyboard_bl.c",
         "patchSetId": 13
@@ -53,6 +71,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAK3//2u0\u003d",
+        "filename": "drivers/video/backlight/chromeos_keyboard_bl.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1000329
+      },
+      "writtenOn": "2012-06-04T22:14:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "AAAAK3//5OA\u003d",
+      "revId": "910d3c96ea83da31b57c48385b0cd89d0f3e4114",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAK3//5N4\u003d",
         "filename": "drivers/video/backlight/chromeos_keyboard_bl.c",
         "patchSetId": 13
@@ -70,6 +106,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAK3//2uw\u003d",
+        "filename": "drivers/video/backlight/chromeos_keyboard_bl.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1000329
+      },
+      "writtenOn": "2012-06-04T22:14:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "AAAAK3//5N4\u003d",
+      "revId": "910d3c96ea83da31b57c48385b0cd89d0f3e4114",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAK3//5NI\u003d",
         "filename": "drivers/video/backlight/chromeos_keyboard_bl.c",
         "patchSetId": 13
@@ -81,6 +135,24 @@
       "writtenOn": "2012-05-31T02:18:48Z",
       "side": 1,
       "message": "Are these all constant? If so, don\u0027t reassign to a variable, it\u0027s just one more indirection when trying to read the driver.\n\nAlso, feel free to use shorter constant names.",
+      "revId": "910d3c96ea83da31b57c48385b0cd89d0f3e4114",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAK3//2us\u003d",
+        "filename": "drivers/video/backlight/chromeos_keyboard_bl.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1000329
+      },
+      "writtenOn": "2012-06-04T22:14:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "AAAAK3//5NI\u003d",
       "revId": "910d3c96ea83da31b57c48385b0cd89d0f3e4114",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -121,6 +193,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAK3//2uo\u003d",
+        "filename": "drivers/video/backlight/chromeos_keyboard_bl.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1000329
+      },
+      "writtenOn": "2012-06-04T22:14:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "AAAAK3//5Nc\u003d",
+      "revId": "910d3c96ea83da31b57c48385b0cd89d0f3e4114",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAK3//5M4\u003d",
         "filename": "drivers/video/backlight/chromeos_keyboard_bl.c",
         "patchSetId": 13
@@ -132,6 +222,24 @@
       "writtenOn": "2012-05-31T02:18:48Z",
       "side": 1,
       "message": "Same here, using d[i] would be cleaner",
+      "revId": "910d3c96ea83da31b57c48385b0cd89d0f3e4114",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAK3//2uk\u003d",
+        "filename": "drivers/video/backlight/chromeos_keyboard_bl.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1000329
+      },
+      "writtenOn": "2012-06-04T22:14:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "AAAAK3//5M4\u003d",
       "revId": "910d3c96ea83da31b57c48385b0cd89d0f3e4114",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -155,6 +263,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAK3//2ug\u003d",
+        "filename": "drivers/video/backlight/chromeos_keyboard_bl.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1000329
+      },
+      "writtenOn": "2012-06-04T22:14:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "AAAAK3//5M0\u003d",
+      "revId": "910d3c96ea83da31b57c48385b0cd89d0f3e4114",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAK3//5Mw\u003d",
         "filename": "drivers/video/backlight/chromeos_keyboard_bl.c",
         "patchSetId": 13
@@ -166,6 +292,24 @@
       "writtenOn": "2012-05-31T02:18:48Z",
       "side": 1,
       "message": "I would much prefer to not use structs here, just do a byte array that you fill by hand. Structs to represent register layouts on hardware is frowned upon in the kernel.",
+      "revId": "910d3c96ea83da31b57c48385b0cd89d0f3e4114",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAK3//2uY\u003d",
+        "filename": "drivers/video/backlight/chromeos_keyboard_bl.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1000329
+      },
+      "writtenOn": "2012-06-04T22:14:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "AAAAK3//5Mw\u003d",
       "revId": "910d3c96ea83da31b57c48385b0cd89d0f3e4114",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -189,6 +333,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAK3//2uQ\u003d",
+        "filename": "drivers/video/backlight/chromeos_keyboard_bl.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1000329
+      },
+      "writtenOn": "2012-06-04T22:14:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "AAAAK3//5Ms\u003d",
+      "revId": "910d3c96ea83da31b57c48385b0cd89d0f3e4114",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAK3//5MI\u003d",
         "filename": "drivers/video/backlight/chromeos_keyboard_bl.c",
         "patchSetId": 13
@@ -200,6 +362,24 @@
       "writtenOn": "2012-05-31T02:18:48Z",
       "side": 1,
       "message": "Use module_platform_driver() here",
+      "revId": "910d3c96ea83da31b57c48385b0cd89d0f3e4114",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAK3//2t0\u003d",
+        "filename": "drivers/video/backlight/chromeos_keyboard_bl.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 228,
+      "author": {
+        "id": 1000329
+      },
+      "writtenOn": "2012-06-04T22:14:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "AAAAK3//5MI\u003d",
       "revId": "910d3c96ea83da31b57c48385b0cd89d0f3e4114",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
