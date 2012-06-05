@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAK3//2IQ\u003d",
+        "filename": "drivers/video/backlight/chromeos_keyboard_bl.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2012-06-05T05:48:17Z",
+      "side": 1,
+      "message": "This and the struct below can now be removed; it\u0027s not used in this file.",
+      "revId": "fda0c92e3ad089b915312c67a0dd92d4e3215139",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAK3//2IM\u003d",
+        "filename": "drivers/video/backlight/chromeos_keyboard_bl.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2012-06-05T05:48:17Z",
+      "side": 1,
+      "message": "Comment remains here, I think you can just do a wait_for_ec(void) since you always pass in the same arguments?",
+      "revId": "fda0c92e3ad089b915312c67a0dd92d4e3215139",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
