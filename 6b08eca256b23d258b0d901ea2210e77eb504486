@@ -16,6 +16,24 @@
       "revId": "6b08eca256b23d258b0d901ea2210e77eb504486",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAALH///e0\u003d",
+        "filename": "drivers/platform/x86/chromeos_laptop.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 500,
+      "author": {
+        "id": 1000298
+      },
+      "writtenOn": "2012-06-15T18:15:27Z",
+      "side": 1,
+      "message": "Static pointers are always NULL initialized.\n\nhttp://stackoverflow.com/questions/2617196/c-static-variables-and-intialization\n\nSee §6.7.8/10 of the C99 standard : http://www.open-std.org/jtc1/sc22/wg14/www/docs/n1124.pdf\n\nIf an object that has automatic storage duration is not initialized explicitly, its value is\nindeterminate. If an object that has static storage duration is not initialized explicitly,\nthen:\n— if it has pointer type, it is initialized to a null pointer;\n— if it has arithmetic type, it is initialized to (positive or unsigned) zero;\n— if it is an aggregate, every member is initialized (recursively) according to these rules;\n— if it is a union, the ﬁrst named member is initialized (recursively) according to these\nrules.",
+      "parentUuid": "AAAALH///tI\u003d",
+      "revId": "6b08eca256b23d258b0d901ea2210e77eb504486",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
