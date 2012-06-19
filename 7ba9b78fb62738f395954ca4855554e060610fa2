@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAALH//9HQ\u003d",
+        "filename": "kernel/irq/manage.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 790,
+      "author": {
+        "id": 1000016
+      },
+      "writtenOn": "2012-06-19T16:10:07Z",
+      "side": 1,
+      "message": "why are you not using directly \"action-\u003eirq\" as the rest of the code ?\n(it\u0027s hot in the cache, here we are doing irq-\u003edesc-\u003eirq)",
+      "revId": "7ba9b78fb62738f395954ca4855554e060610fa2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
