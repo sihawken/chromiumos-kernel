@@ -31,36 +31,6 @@
 #include "exynos_drm.h"
 #include <linux/dma-buf.h>
 
-static struct sg_table *exynos_pages_to_sg(struct page **pages, int nr_pages,
-		unsigned int page_size)
-{
-	struct sg_table *sgt = NULL;
-	struct scatterlist *sgl;
-	int i, ret;
-
-	sgt = kzalloc(sizeof(*sgt), GFP_KERNEL);
-	if (!sgt)
-		goto out;
-
-	ret = sg_alloc_table(sgt, nr_pages, GFP_KERNEL);
-	if (ret)
-		goto err_free_sgt;
-
-	if (page_size < PAGE_SIZE)
-		page_size = PAGE_SIZE;
-
-	for_each_sg(sgt->sgl, sgl, nr_pages, i)
-		sg_set_page(sgl, pages[i], page_size, 0);
-
-	return sgt;
-
-err_free_sgt:
-	kfree(sgt);
-	sgt = NULL;
-out:
-	return NULL;
-}
-
 static struct sg_table *
 		exynos_gem_map_dma_buf(struct dma_buf_attachment *attach,
 					enum dma_data_direction dir)
@@ -69,8 +39,7 @@ static struct sg_table *
 	struct drm_device *dev = gem_obj->base.dev;
 	struct exynos_drm_gem_buf *buf;
 	struct sg_table *sgt = NULL;
-	unsigned int npages;
-	int nents;
+	int ret;
 
 	DRM_DEBUG_PRIME("%s\n", __FILE__);
 
@@ -78,27 +47,40 @@ static struct sg_table *
 
 	buf = gem_obj->buffer;
 
-	/* there should always be pages allocated. */
-	if (!buf->pages) {
-		DRM_ERROR("pages is null.\n");
-		goto err_unlock;
+	/* there should always be sgt allocated. */
+	if (!buf->sgt) {
+		DRM_ERROR("sgt is null.\n");
+		goto err_alloc;
 	}
 
-	npages = buf->size / buf->page_size;
-
-	sgt = exynos_pages_to_sg(buf->pages, npages, buf->page_size);
+	sgt = kzalloc(sizeof(*sgt), GFP_KERNEL);
 	if (!sgt) {
-		DRM_DEBUG_PRIME("exynos_pages_to_sg returned NULL!\n");
-		goto err_unlock;
+		DRM_ERROR("failed to allocate sgt\n");
+		goto err_alloc;
 	}
-	nents = dma_map_sg(attach->dev, sgt->sgl, sgt->nents, dir);
 
-	DRM_DEBUG_PRIME("npages = %d buffer size = 0x%lx page_size = 0x%lx\n",
-			npages, buf->size, buf->page_size);
+	ret = sg_clone_table(buf->sgt, sgt, GFP_KERNEL);
+	if (ret < 0) {
+		DRM_ERROR("failed to clone sgt\n");
+		goto err_clone;
+	}
 
-err_unlock:
+	ret = dma_map_sg(attach->dev, sgt->sgl, sgt->nents, dir);
+	if (ret == 0) {
+		DRM_ERROR("failed to map sgt\n");
+		goto err_map;
+	}
+
 	mutex_unlock(&dev->struct_mutex);
 	return sgt;
+
+err_map:
+	sg_free_table(sgt);
+err_clone:
+	kfree(sgt);
+err_alloc:
+	mutex_unlock(&dev->struct_mutex);
+	return NULL;
 }
 
 static void exynos_gem_unmap_dma_buf(struct dma_buf_attachment *attach,
