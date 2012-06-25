@@ -221,6 +221,7 @@ struct cyapa {
 
 	struct i2c_client	*client;
 	struct input_dev	*input;
+	char phys[64];	/* device physical location */
 	int irq;
 	u8 adapter_func;
 	bool irq_wake;  /* irq wake is enabled */
@@ -1610,7 +1611,9 @@ static int cyapa_create_input_dev(struct cyapa *cyapa)
 	}
 
 	input->name = cyapa->client->name;
-	input->phys = cyapa->client->adapter->name;
+	snprintf(cyapa->phys, sizeof(cyapa->phys), "i2c-%d-%04x/input0",
+		 cyapa->client->adapter->nr, cyapa->client->addr);
+	input->phys = cyapa->phys;
 	input->id.bustype = BUS_I2C;
 	input->id.version = 1;
 	input->id.product = 0;  /* means any product in eventcomm. */
