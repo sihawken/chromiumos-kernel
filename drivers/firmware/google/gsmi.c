@@ -26,7 +26,9 @@
 #include <linux/dmi.h>
 #include <linux/kdebug.h>
 #include <linux/reboot.h>
+#ifdef CONFIG_EFI_VARS
 #include <linux/efi.h>
+#endif
 #include <linux/module.h>
 
 #define GSMI_SHUTDOWN_CLEAN	0	/* Clean Shutdown */
@@ -94,6 +96,7 @@ struct gsmi_device {
 	struct dma_pool *dma_pool;	/* DMA buffer pool */
 } gsmi_dev;
 
+#ifdef CONFIG_EFI_VARS
 /* Packed structures for communicating with the firmware */
 struct gsmi_nvram_var_param {
 	efi_guid_t	guid;
@@ -108,6 +111,7 @@ struct gsmi_get_next_var_param {
 	u32	name_ptr;
 	u32	name_len;
 } __packed;
+#endif
 
 struct gsmi_set_eventlog_param {
 	u32	data_ptr;
@@ -287,6 +291,10 @@ static int gsmi_exec(u8 func, u8 sub)
 
 	return rc;
 }
+
+#ifdef CONFIG_EFI_VARS
+
+static struct efivars efivars;
 
 /* Return the number of unicode characters in data */
 static size_t
@@ -475,6 +483,8 @@ static const struct efivar_operations efivar_ops = {
 	.set_variable = gsmi_set_variable,
 	.get_next_variable = gsmi_get_next_variable,
 };
+
+#endif /* CONFIG_EFI_VARS */
 
 static ssize_t eventlog_write(struct file *filp, struct kobject *kobj,
 			       struct bin_attribute *bin_attr,
@@ -777,7 +787,6 @@ static __init int gsmi_system_valid(void)
 }
 
 static struct kobject *gsmi_kobj;
-static struct efivars efivars;
 
 static __init int gsmi_init(void)
 {
@@ -898,11 +907,13 @@ static __init int gsmi_init(void)
 		goto out_remove_bin_file;
 	}
 
+#ifdef CONFIG_EFI_VARS
 	ret = register_efivars(&efivars, &efivar_ops, gsmi_kobj);
 	if (ret) {
 		printk(KERN_INFO "gsmi: Failed to register efivars\n");
 		goto out_remove_sysfs_files;
 	}
+#endif
 
 	register_reboot_notifier(&gsmi_reboot_notifier);
 	register_die_notifier(&gsmi_die_notifier);
@@ -913,8 +924,10 @@ static __init int gsmi_init(void)
 
 	return 0;
 
+#ifdef CONFIG_EFI_VARS
 out_remove_sysfs_files:
 	sysfs_remove_files(gsmi_kobj, gsmi_attrs);
+#endif
 out_remove_bin_file:
 	sysfs_remove_bin_file(gsmi_kobj, &eventlog_bin_attr);
 out_err:
@@ -935,7 +948,9 @@ static void __exit gsmi_exit(void)
 	unregister_die_notifier(&gsmi_die_notifier);
 	atomic_notifier_chain_unregister(&panic_notifier_list,
 					 &gsmi_panic_notifier);
+#ifdef CONFIG_EFI_VARS
 	unregister_efivars(&efivars);
+#endif
 
 	sysfs_remove_files(gsmi_kobj, gsmi_attrs);
 	sysfs_remove_bin_file(gsmi_kobj, &eventlog_bin_attr);
