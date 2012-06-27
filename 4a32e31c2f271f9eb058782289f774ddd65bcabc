@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAALH//2rw\u003d",
+        "filename": "drivers/input/mouse/cyapa.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 668,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2012-06-27T12:26:55Z",
+      "side": 1,
+      "message": "/**\n * input_free_device - free memory occupied by input_dev structure\n * @dev: input device to free\n *\n * This function should only be used if input_register_device()\n * was not called yet or if it failed. Once device was registered\n * use input_unregister_device() and memory will be freed once last\n * reference to the device is dropped.\n *\n * Device should be allocated by input_allocate_device().\n *\n * NOTE: If there are references to the input device then memory\n * will not be freed until last reference is dropped.\n */\nvoid input_free_device(struct input_dev *dev)",
+      "revId": "4a32e31c2f271f9eb058782289f774ddd65bcabc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
