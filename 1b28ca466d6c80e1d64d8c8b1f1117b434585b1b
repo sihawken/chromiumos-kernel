@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAALH//1fA\u003d",
+        "filename": "drivers/firmware/google/gsmi.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2012-06-28T05:41:06Z",
+      "side": 1,
+      "message": "Always including is harmless here, no need for ifdefs",
+      "revId": "1b28ca466d6c80e1d64d8c8b1f1117b434585b1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAALH//1e8\u003d",
+        "filename": "drivers/firmware/google/gsmi.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2012-06-28T05:41:06Z",
+      "side": 1,
+      "message": "Same here, types are still OK to include, IMHO",
+      "revId": "1b28ca466d6c80e1d64d8c8b1f1117b434585b1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
