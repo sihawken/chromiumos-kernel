@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "AAAALH//1ek\u003d",
+        "filename": "drivers/input/touchscreen/atmel_mxt_ts.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 2315,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2012-06-28T05:40:30Z",
+      "side": 1,
+      "message": "This should not be here, either.",
+      "revId": "7373430504563cddc9d76e796e8700afb4d9024d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAALH//2ds\u003d",
         "filename": "drivers/input/touchscreen/atmel_mxt_ts.c",
         "patchSetId": 1
@@ -13,6 +30,24 @@
       "writtenOn": "2012-06-27T17:55:33Z",
       "side": 1,
       "message": "how about setting data-\u003einput_dev \u003d NULL after this ? so it will consistent with the error handing in mxt_input_dev_create() : unregister first, then free, then set to NULL.",
+      "revId": "7373430504563cddc9d76e796e8700afb4d9024d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAALH//1eg\u003d",
+        "filename": "drivers/input/touchscreen/atmel_mxt_ts.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 2514,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2012-06-28T05:40:30Z",
+      "side": 1,
+      "message": "The NULL is not necessary, since you are just freeing data immediately, anyway.  In the error mxt_input_dev_create() case, \"data\" isn\u0027t freed immediately, so input_dev is set to NULL.",
+      "parentUuid": "AAAALH//2ds\u003d",
       "revId": "7373430504563cddc9d76e796e8700afb4d9024d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
