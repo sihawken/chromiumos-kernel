@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAALH//1ao\u003d",
+        "filename": "chromeos/config/armel/chromeos-exynos5.flavour.config",
+        "patchSetId": 3
+      },
+      "lineNbr": 237,
+      "author": {
+        "id": 1000153
+      },
+      "writtenOn": "2012-06-28T06:18:37Z",
+      "side": 1,
+      "message": "any particular reason this and the other options below changed from built-in to modules?",
+      "revId": "f5c2dfe7f01e983fc33ad4a222ada10efbd69daf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
