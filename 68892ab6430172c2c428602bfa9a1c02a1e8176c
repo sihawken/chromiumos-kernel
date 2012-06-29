@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAALH//z14\u003d",
+        "filename": "arch/arm/mach-exynos/mach-exynos5-dt.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 190,
+      "author": {
+        "id": 1001505
+      },
+      "writtenOn": "2012-06-29T17:56:52Z",
+      "side": 1,
+      "message": "If these always need to be the same, can you specify these constants only once so updates don\u0027t need to be replicated?",
+      "revId": "68892ab6430172c2c428602bfa9a1c02a1e8176c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
