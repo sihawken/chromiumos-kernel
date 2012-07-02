@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAALn///oo\u003d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2012-07-02T16:22:30Z",
+      "side": 1,
+      "message": "Generally it\u0027s considered good form to use \u0027git cherry-pick -x\u0027 to make it easier for others to find the upstream commit.  If this isn\u0027t from the main linux or linux-next trees it\u0027s also good form to specify what tree it\u0027s in.\n\nIn this case it was easy to find in linux-next/master git://git.kernel.org/pub/scm/linux/kernel/git/next/linux-next.git as (c8dd5110dead436b178bb2d8976290fd5f77a2ee), so not going to block.\n\n\nAlso note that I didn\u0027t understand the CL description and what SYSRAM was.  I\u0027m not the only one, since the upstream list contained a question.  The response (from Boojin Kim) answered my questions:\n\n Yes, the latency configuration of L2 cache is located on IROM or BL1 code.\n It can remove the overhead about cache reset and cache flush.\n And, Kernel enables L2 cache.\n Thanks.",
+      "revId": "bd213335adc3280724e1a572fc92c27fe06b664a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
