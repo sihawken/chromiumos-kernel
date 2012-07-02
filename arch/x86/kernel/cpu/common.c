@@ -18,6 +18,7 @@
 #include <asm/archrandom.h>
 #include <asm/hypervisor.h>
 #include <asm/processor.h>
+#include <asm/virtext.h>
 #include <asm/debugreg.h>
 #include <asm/sections.h>
 #include <linux/topology.h>
@@ -1162,6 +1163,45 @@ static void dbg_restore_debug_regs(void)
 #define dbg_restore_debug_regs()
 #endif /* ! CONFIG_KGDB */
 
+static int disablevmx;
+static int __init setdisablevmx(char *ignored)
+{
+	disablevmx = 1;
+	return 0;
+}
+early_param("disablevmx", setdisablevmx);
+
+void chromeos_setup_vmx(int cpu)
+{
+	u64 msr;
+	/* ChromeOS currently requires a disablevmx option
+	 * in the cmdline that will make a reasonable
+	 * attempt to set the IA32 FEATURE register to
+	 * 1, meaning vmx disabled and locked out.
+	 */
+	if (!cpu_has_vmx())
+		return;
+
+	if (!disablevmx)
+		return;
+
+	rdmsrl(MSR_IA32_FEATURE_CONTROL, msr);
+	/* if it's locked, there's really nothing we can do. */
+	if (msr & FEATURE_CONTROL_LOCKED) {
+		/* But only warn them if it can not be disabled */
+		if (msr  & (FEATURE_CONTROL_VMXON_ENABLED_INSIDE_SMX|
+			FEATURE_CONTROL_VMXON_ENABLED_OUTSIDE_SMX))
+			printk(KERN_WARNING
+				"Can not disable VMX on CPU%d\n", cpu);
+		return;
+	}
+
+	printk(KERN_INFO "Disabling VMX on cpu %d\n", cpu);
+	msr &= ~(FEATURE_CONTROL_VMXON_ENABLED_INSIDE_SMX|
+		FEATURE_CONTROL_VMXON_ENABLED_OUTSIDE_SMX);
+	msr |= FEATURE_CONTROL_LOCKED;
+	wrmsrl(MSR_IA32_FEATURE_CONTROL, msr);
+}
 /*
  * cpu_init() initializes state that is per-CPU. Some data is already
  * initialized (naturally) in the bootstrap process, such as the GDT
@@ -1264,6 +1304,8 @@ void __cpuinit cpu_init(void)
 
 	if (is_uv_system())
 		uv_cpu_init();
+
+	chromeos_setup_vmx(cpu);
 }
 
 #else
@@ -1314,5 +1356,6 @@ void __cpuinit cpu_init(void)
 
 	fpu_init();
 	xsave_init();
+	chromeos_setup_vmx(cpu);
 }
 #endif
