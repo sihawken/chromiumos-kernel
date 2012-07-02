@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAALn///mI\u003d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2012-07-02T17:07:23Z",
+      "side": 1,
+      "message": "nit: no space after \u003d\n\nDid HDMI not work before this change and it started working only after this change?  That\u0027s what this TEST\u003d is implying.\n\nGiven the change, I\u0027d imagine that only DDC was failing before this change.  Does DDC work after this change?  Can you explain how you tested in a way that I\u0027d be able to reproduce your test?",
+      "revId": "094a98b3822982a1eda538afcda627679fb636a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
