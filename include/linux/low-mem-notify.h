@@ -1,8 +1,9 @@
 #ifndef _LINUX_LOW_MEM_NOTIFY_H
 #define _LINUX_LOW_MEM_NOTIFY_H
 
-#include <linux/stddef.h>
 #include <linux/mm.h>
+#include <linux/stddef.h>
+#include <linux/swap.h>
 
 extern unsigned low_mem_margin_percent;
 extern unsigned long low_mem_minfree;
@@ -13,17 +14,12 @@ extern unsigned long low_mem_lowest_seen_anon_mem;
 extern const unsigned long low_mem_anon_mem_delta;
 
 /*
- * Return TRUE if we are in a low memory state.
+ * Compute "available" memory, that is either free memory or memory that can be
+ * reclaimed quickly.
  */
-static inline bool _is_low_mem_situation(void)
+static inline unsigned long get_available_mem(int lru_base)
 {
-	const int lru_base = NR_LRU_BASE - LRU_BASE;
-	static bool was_low_mem;	/* style guide prohibits "= false" */
-	/*
-	 * We declare a low-memory condition when free memory plus easily
-	 * reclaimable memory is low.
-	 *
-	 * free_mem is completely unallocated; clean file-backed memory
+	/* free_mem is completely unallocated; clean file-backed memory
 	 * (file_mem - dirty_mem) is easy to reclaim, except for the last
 	 * min_filelist_kbytes.
 	 */
@@ -35,6 +31,22 @@ static inline bool _is_low_mem_situation(void)
 	unsigned long min_file_mem = min_filelist_kbytes >> (PAGE_SHIFT - 10);
 	unsigned long available_file_mem = file_mem - dirty_mem - min_file_mem;
 	unsigned long available_mem = free_mem + available_file_mem;
+	return available_mem;
+}
+
+/*
+ * Return TRUE if we are in a low memory state.
+ */
+static inline bool _is_low_mem_situation(void)
+{
+	const int lru_base = NR_LRU_BASE - LRU_BASE;
+	static bool was_low_mem;	/* style guide prohibits "= false" */
+	/*
+	 * We declare a low-memory condition when swap is low, if we are using
+	 * swap.  Otherwise, when available RAM is low.
+	 */
+	unsigned long available_mem = total_swap_pages == 0 ?
+		get_available_mem(lru_base) : nr_swap_pages;
 	bool is_low_mem = available_mem < low_mem_minfree;
 
 	if (unlikely(is_low_mem && !was_low_mem)) {
