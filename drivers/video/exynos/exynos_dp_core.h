@@ -33,6 +33,10 @@ struct exynos_dp_device {
 
 	struct video_info	*video_info;
 	struct link_train	link_train;
+
+	enum link_training_type	training_type;
+	void (*phy_init)(void);
+	void (*phy_exit)(void);
 };
 
 /* exynos_dp_reg.c */

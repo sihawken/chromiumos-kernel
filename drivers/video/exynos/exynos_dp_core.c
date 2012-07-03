@@ -985,8 +985,11 @@ static int __devinit exynos_dp_probe(struct platform_device *pdev)
 	}
 
 	dp->video_info = pdata->video_info;
-	if (pdata->phy_init)
-		pdata->phy_init();
+
+	dp->phy_init = pdata->phy_init;
+	dp->phy_exit = pdata->phy_exit;
+	if (dp->phy_init)
+		dp->phy_init();
 
 	exynos_dp_init_dp(dp);
 
@@ -1005,7 +1008,8 @@ static int __devinit exynos_dp_probe(struct platform_device *pdev)
 
 	exynos_dp_handle_edid(dp);
 
-	if (pdata->training_type == SW_LINK_TRAINING)
+	dp->training_type = pdata->training_type;
+	if (dp->training_type == SW_LINK_TRAINING)
 		ret = exynos_dp_set_link_train(dp, dp->video_info->lane_count,
 						dp->video_info->link_rate);
 	else
@@ -1050,11 +1054,10 @@ err_dp:
 
 static int __devexit exynos_dp_remove(struct platform_device *pdev)
 {
-	struct exynos_dp_platdata *pdata = pdev->dev.platform_data;
 	struct exynos_dp_device *dp = platform_get_drvdata(pdev);
 
-	if (pdata && pdata->phy_exit)
-		pdata->phy_exit();
+	if (dp->phy_exit)
+		dp->phy_exit();
 
 	free_irq(dp->irq, dp);
 	iounmap(dp->reg_base);
@@ -1073,11 +1076,10 @@ static int __devexit exynos_dp_remove(struct platform_device *pdev)
 static int exynos_dp_suspend(struct device *dev)
 {
 	struct platform_device *pdev = to_platform_device(dev);
-	struct exynos_dp_platdata *pdata = pdev->dev.platform_data;
 	struct exynos_dp_device *dp = platform_get_drvdata(pdev);
 
-	if (pdata && pdata->phy_exit)
-		pdata->phy_exit();
+	if (dp->phy_exit)
+		dp->phy_exit();
 
 	clk_disable(dp->clock);
 
@@ -1087,11 +1089,10 @@ static int exynos_dp_suspend(struct device *dev)
 static int exynos_dp_resume(struct device *dev)
 {
 	struct platform_device *pdev = to_platform_device(dev);
-	struct exynos_dp_platdata *pdata = pdev->dev.platform_data;
 	struct exynos_dp_device *dp = platform_get_drvdata(pdev);
 
-	if (pdata && pdata->phy_init)
-		pdata->phy_init();
+	if (dp->phy_init)
+		dp->phy_init();
 
 	clk_enable(dp->clock);
 
@@ -1100,7 +1101,7 @@ static int exynos_dp_resume(struct device *dev)
 	exynos_dp_detect_hpd(dp);
 	exynos_dp_handle_edid(dp);
 
-	if (pdata->training_type == SW_LINK_TRAINING)
+	if (dp->training_type == SW_LINK_TRAINING)
 		exynos_dp_set_link_train(dp, dp->video_info->lane_count,
 						dp->video_info->link_rate);
 	else
