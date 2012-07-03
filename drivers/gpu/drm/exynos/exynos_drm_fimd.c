@@ -816,6 +816,38 @@ static int iommu_init(struct platform_device *pdev)
 	return 0;
 }
 #endif
+
+static void __devinit fimd_set_dither(struct fimd_context *ctx,
+				      struct exynos_drm_fimd_pdata *pdata)
+{
+	u32 reg = 0;
+	int i;
+
+	for (i = 0; i < 3; i++) {
+		switch (pdata->dither_pos[i]) {
+		case 5:
+			reg |= 2;
+			break;
+		case 6:
+			reg |= 1;
+			break;
+		case 8:
+			break;
+		default:
+			return;
+		}
+		reg <<= 2;
+	}
+
+	reg <<= 1;
+	reg |= DITHMODE_DITHEN_F;
+
+	printk("Setting dither 0x%08x\n", reg);
+
+	writel(reg, ctx->regs + DITHMODE);
+}
+
+
 static int __devinit fimd_probe(struct platform_device *pdev)
 {
 	struct device *dev = &pdev->dev;
@@ -942,6 +974,8 @@ static int __devinit fimd_probe(struct platform_device *pdev)
 
 	ctx->clkdiv = fimd_calc_clkdiv(ctx, &panel->timing);
 	panel->timing.pixclock = clk_get_rate(ctx->lcd_clk) / ctx->clkdiv;
+
+	fimd_set_dither(ctx, pdata);
 
 	DRM_DEBUG_KMS("pixel clock = %d, clkdiv = %d\n",
 			panel->timing.pixclock, ctx->clkdiv);

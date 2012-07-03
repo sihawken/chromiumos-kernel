@@ -436,6 +436,20 @@
 #define WPALCON_W0PAL_16BPP_A555		(0x5 << 0)
 #define WPALCON_W0PAL_16BPP_565			(0x6 << 0)
 
+/* Dither mode */
+#define DITHMODE				(0x170)
+#define DITHMODE_POSMASK			(0x7e)
+#define DITHMODE_RDITHPOS_8BIT			(0x3 << 5)
+#define DITHMODE_RDITHPOS_6BIT			(0x1 << 5)
+#define DITHMODE_RDITHPOS_5BIT			(0x0 << 5)
+#define DITHMODE_GDITHPOS_8BIT			(0x3 << 3)
+#define DITHMODE_GDITHPOS_6BIT			(0x1 << 3)
+#define DITHMODE_GDITHPOS_5BIT			(0x0 << 3)
+#define DITHMODE_BDITHPOS_8BIT			(0x3 << 1)
+#define DITHMODE_BDITHPOS_6BIT			(0x1 << 1)
+#define DITHMODE_BDITHPOS_5BIT			(0x0 << 1)
+#define DITHMODE_DITHEN_F			(0x1 << 0)
+
 /* Clock gate mode control */
 #define REG_CLKGATE_MODE			(0x1b0)
 #define REG_CLKGATE_MODE_AUTO_CLOCK_GATE	(0 << 0)

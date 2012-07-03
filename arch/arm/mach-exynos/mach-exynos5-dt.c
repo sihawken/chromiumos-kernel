@@ -777,6 +777,9 @@ static void __init exynos5250_dt_machine_init(void)
 		smdk5250_lcd1_pdata.panel.timing.xres = 1366;
 		smdk5250_lcd1_pdata.panel.timing.yres = 768;
 		smdk5250_lcd1_pdata.panel_type = MIPI_LCD;
+		smdk5250_lcd1_pdata.dither_pos[0] = 6;
+		smdk5250_lcd1_pdata.dither_pos[1] = 6;
+		smdk5250_lcd1_pdata.dither_pos[2] = 6;
 #else
 		smdk5250_fb_win0.win_mode.xres = 1366;
 		smdk5250_fb_win0.win_mode.yres = 768;
@@ -801,6 +804,9 @@ static void __init exynos5250_dt_machine_init(void)
 		smdk5250_lcd1_pdata.panel_type = DP_LCD;
 		smdk5250_lcd1_pdata.clock_rate = 267 * 1000 * 1000;
 		smdk5250_lcd1_pdata.vidcon1 = 0;
+		smdk5250_lcd1_pdata.dither_pos[0] = 6;
+		smdk5250_lcd1_pdata.dither_pos[1] = 6;
+		smdk5250_lcd1_pdata.dither_pos[2] = 6;
 #endif
 		ret = gpio_request_one(EXYNOS5_GPX1(5), GPIOF_OUT_INIT_HIGH,
 					"DP_PD_N");

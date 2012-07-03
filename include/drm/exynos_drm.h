@@ -157,6 +157,7 @@ struct exynos_drm_fimd_pdata {
 	unsigned int			bpp;
 	unsigned int			clock_rate;
 	enum disp_panel_type		panel_type;
+	int				dither_pos[3];
 };
 
 /**
