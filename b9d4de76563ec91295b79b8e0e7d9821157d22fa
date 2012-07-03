@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAALn//+hE\u003d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2012-07-03T16:39:59Z",
+      "side": 1,
+      "message": "Patch subject should be of the format:\n\nCHROMIUM: ARM: exynos: [...]",
+      "revId": "b9d4de76563ec91295b79b8e0e7d9821157d22fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
