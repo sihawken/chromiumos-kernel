@@ -34,6 +34,24 @@
       "revId": "43e77ba6e345142cfe6159ebd1dc5fbdd586d44a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAALn//+SA\u003d",
+        "filename": "net/mac80211/mlme.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 298,
+      "author": {
+        "id": 1000233
+      },
+      "writtenOn": "2012-07-03T18:57:28Z",
+      "side": 1,
+      "message": "Thanks, Rajkumar.\n\nPaul and I walked through the code and I think I understand now why this keys off rx_channel_type instead of tx_channel_type.\n\nThe actual hardware config is based of local (line 315 in patched version), and local is set from rx_channel_type (line 289). The tx_channel_type variable is not used for ieee80211_hw_config -- just for rate_control (line 321 in patched version).\n\nSo we should indeed stop queues based on rx_channel_type. And given that, the rest of the patch makes sense.",
+      "parentUuid": "AAAALn//+Wg\u003d",
+      "revId": "43e77ba6e345142cfe6159ebd1dc5fbdd586d44a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
