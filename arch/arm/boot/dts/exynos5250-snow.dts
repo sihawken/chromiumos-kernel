@@ -32,4 +32,13 @@
 			gpio-key,wakeup;
 		};
 	};
+	i2c@12CA0000 {
+		samsung,slew-delay-us = <10>;
+		samsung,wait-retry-us = <2000>;
+		samsung,wait-free-ms = <50000>;
+		gpios = <&gpa2 0 3 3 0>,
+			<&gpa2 1 3 3 0>,
+			<&gpf0 3 1 3 0>,
+			<&gpe0 4 0 0 0>;
+	};
 };
