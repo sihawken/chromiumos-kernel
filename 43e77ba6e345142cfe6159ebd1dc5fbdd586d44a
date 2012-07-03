@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAALn//+gI\u003d",
+        "filename": "net/mac80211/mlme.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 298,
+      "author": {
+        "id": 1000233
+      },
+      "writtenOn": "2012-07-03T16:55:47Z",
+      "side": 1,
+      "message": "rajkumar: could this line be the problem? The comment talks about stopping the tx queue, but the condition here looks for a change in the rx_channel_type. Should the condition be looking for a change in tx_channel_type instead?\n\nIf that is the case, then we can make that fix and discard this patch. (queues_stopped, at line 327, will be set whenever the condition checked by this if is true. With the condition based on tx_channel_type instead, queues_stopped will be true exactly when prev_chantype !\u003d tx_channel_type \u0026\u0026 beacon_htcap_ie, which would be the condition in this if.)",
+      "revId": "43e77ba6e345142cfe6159ebd1dc5fbdd586d44a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
