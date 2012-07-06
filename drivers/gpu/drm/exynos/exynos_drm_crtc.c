@@ -247,6 +247,8 @@ exynos_drm_crtc_mode_fixup(struct drm_crtc *crtc,
 			    struct drm_display_mode *adjusted_mode)
 {
 	DRM_DEBUG_KMS("%s\n", __FILE__);
+	exynos_drm_fn_encoder(crtc, &crtc,
+			exynos_drm_disable_vblank);
 
 	/* drm framework doesn't check NULL */
 	return true;
