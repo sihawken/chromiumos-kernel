@@ -81,7 +81,7 @@ struct fimd_context {
 	struct resource			*regs_res;
 	void __iomem			*regs;
 	struct fimd_win_data		win_data[WINDOWS_NR];
-	unsigned int			clkdiv;
+	unsigned int			clkdiv[MAX_NR_PANELS];
 	unsigned int			default_win;
 	unsigned long			irq_flags;
 	u32				vidcon0;
@@ -92,6 +92,19 @@ struct fimd_context {
 	struct exynos_drm_panel_info *panel;
 };
 
+static int check_timing(struct fb_videomode *check_timing)
+{
+
+	if (1280 == check_timing->xres && (800 == check_timing->yres || 720 == check_timing->yres))
+			return 0;
+
+	if (1366 == check_timing->xres && (768 == check_timing->yres))
+			return 0;
+
+	/* TODO */
+
+	return -EINVAL;
+}
 static bool fimd_display_is_connected(struct device *dev)
 {
 	DRM_DEBUG_KMS("%s\n", __FILE__);
@@ -115,8 +128,8 @@ static int fimd_check_timing(struct device *dev, void *timing)
 	DRM_DEBUG_KMS("%s\n", __FILE__);
 
 	/* TODO. */
+	return check_timing(timing);
 
-	return 0;
 }
 
 static int fimd_display_power_on(struct device *dev, int mode)
@@ -141,7 +154,11 @@ static void fimd_dpms(struct device *subdrv_dev, int mode)
 	struct fimd_context *ctx = get_fimd_context(subdrv_dev);
 
 	DRM_DEBUG_KMS("%s, %d\n", __FILE__, mode);
-
+	/* HACK:
+	* For Mode Switching, the FIMD need not be turned off, need
+	* to find another way to DPMS off FIMD
+	*/
+	return;
 	mutex_lock(&ctx->lock);
 
 	switch (mode) {
@@ -189,11 +206,11 @@ static void fimd_apply(struct device *subdrv_dev)
 	if (mgr_ops && mgr_ops->commit)
 		mgr_ops->commit(subdrv_dev);
 }
-
+int idx;
 static void fimd_commit(struct device *dev)
 {
 	struct fimd_context *ctx = get_fimd_context(dev);
-	struct exynos_drm_panel_info *panel = ctx->panel;
+	struct exynos_drm_panel_info *panel = &ctx->panel[idx];
 	struct fb_videomode *timing = &panel->timing;
 	u32 val;
 
@@ -226,8 +243,8 @@ static void fimd_commit(struct device *dev)
 	val = ctx->vidcon0;
 	val &= ~(VIDCON0_CLKVAL_F_MASK | VIDCON0_CLKDIR);
 
-	if (ctx->clkdiv > 1)
-		val |= VIDCON0_CLKVAL_F(ctx->clkdiv - 1) | VIDCON0_CLKDIR;
+	if (ctx->clkdiv[idx] > 1)
+		val |= VIDCON0_CLKVAL_F(ctx->clkdiv[idx] - 1) | VIDCON0_CLKDIR;
 	else
 		val &= ~VIDCON0_CLKDIR;	/* 1:1 clock */
 
@@ -315,6 +332,10 @@ static void fimd_win_mode_set(struct device *dev,
 
 	if (win < 0 || win > WINDOWS_NR)
 		return;
+	if (overlay->fb_height == 720)
+		idx = 1;
+	else
+		idx = 0;
 
 	offset = overlay->fb_x * (overlay->bpp >> 3);
 	offset += overlay->fb_y * overlay->pitch;
@@ -543,6 +564,8 @@ static void fimd_win_disable(struct device *dev, int zpos)
 	u32 val;
 
 	DRM_DEBUG_KMS("%s\n", __FILE__);
+	if (ctx->suspended == true)
+		return;
 
 	if (win == DEFAULT_ZPOS)
 		win = ctx->default_win;
@@ -805,7 +828,7 @@ static int iommu_init(struct platform_device *pdev)
 
 	platform_set_sysmmu(&pds->dev, &pdev->dev);
 	exynos_drm_common_mapping = s5p_create_iommu_mapping(&pdev->dev,
-					0x20000000, SZ_256M, 4,
+					0x20000000, SZ_128M, 4,
 					exynos_drm_common_mapping);
 
 	if (!exynos_drm_common_mapping) {
@@ -843,7 +866,7 @@ static int __devinit fimd_probe(struct platform_device *pdev)
 		return -EINVAL;
 	}
 
-	panel = &pdata->panel;
+	panel = pdata->panel;
 	if (!panel) {
 		dev_err(dev, "panel is null.\n");
 		return -EINVAL;
@@ -940,11 +963,16 @@ static int __devinit fimd_probe(struct platform_device *pdev)
 	pm_runtime_enable(dev);
 	pm_runtime_get_sync(dev);
 
-	ctx->clkdiv = fimd_calc_clkdiv(ctx, &panel->timing);
-	panel->timing.pixclock = clk_get_rate(ctx->lcd_clk) / ctx->clkdiv;
+	ctx->clkdiv[0] = fimd_calc_clkdiv(ctx, &panel[0].timing);
+	panel[0].timing.pixclock = clk_get_rate(ctx->lcd_clk) / ctx->clkdiv[0];
+
+	ctx->clkdiv[1] = fimd_calc_clkdiv(ctx, &panel[1].timing);
+	panel[1].timing.pixclock = clk_get_rate(ctx->lcd_clk) / ctx->clkdiv[1];
 
 	DRM_DEBUG_KMS("pixel clock = %d, clkdiv = %d\n",
-			panel->timing.pixclock, ctx->clkdiv);
+			panel[0].timing.pixclock, ctx->clkdiv[0]);
+	DRM_DEBUG_KMS("pixel clock = %d, clkdiv = %d\n",
+			panel[1].timing.pixclock, ctx->clkdiv[1]);
 
 	for (win = 0; win < WINDOWS_NR; win++)
 		fimd_clear_win(ctx, win);
