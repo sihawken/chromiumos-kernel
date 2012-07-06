@@ -123,8 +123,8 @@ static int exynos_drm_connector_get_modes(struct drm_connector *connector)
 	 * is called to get edid data through i2c interface else
 	 * get timing from the FIMD driver(display controller).
 	 *
-	 * P.S. in case of lcd panel, count is always 1 if success
-	 * because lcd panel has only one mode.
+	 * P.S. For Xrandr in chromium an extra panel is added to
+	 * FIMD, hence the count increased to 2.
 	 */
 	if (display_ops->get_edid) {
 		int ret;
@@ -152,6 +152,7 @@ static int exynos_drm_connector_get_modes(struct drm_connector *connector)
 		connector->display_info.raw_edid = edid;
 	} else {
 		struct drm_display_mode *mode = drm_mode_create(connector->dev);
+		struct drm_display_mode *mode_tv = drm_mode_create(connector->dev);
 		struct exynos_drm_panel_info *panel;
 
 		if (display_ops->get_panel)
@@ -161,15 +162,19 @@ static int exynos_drm_connector_get_modes(struct drm_connector *connector)
 			return 0;
 		}
 
-		convert_to_display_mode(mode, panel);
+		convert_to_display_mode(mode, &panel[0]);
 		connector->display_info.width_mm = mode->width_mm;
 		connector->display_info.height_mm = mode->height_mm;
 
 		mode->type = DRM_MODE_TYPE_DRIVER | DRM_MODE_TYPE_PREFERRED;
 		drm_mode_set_name(mode);
 		drm_mode_probed_add(connector, mode);
+		convert_to_display_mode(mode_tv, &panel[1]);
+		mode_tv->type = DRM_MODE_TYPE_DRIVER | DRM_MODE_TYPE_USERDEF;
+		drm_mode_set_name(mode_tv);
+		drm_mode_probed_add(connector, mode_tv);
 
-		count = 1;
+	count = 2;
 	}
 
 	return count;
