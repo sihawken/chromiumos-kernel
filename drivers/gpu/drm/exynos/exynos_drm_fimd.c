@@ -107,13 +107,13 @@ static const struct fimd_conf fimd_confs[] = {
 	{ 1920, 1080, 60 },
 };
 
-static int get_panel_idx(struct fimd_win_data *win_data)
+static int get_panel_idx(struct exynos_drm_overlay *overlay)
 {
 	int i;
 
 	for (i = 0; i < ARRAY_SIZE(fimd_confs); i++)
-		if (fimd_confs[i].width == win_data->fb_width &&
-			fimd_confs[i].height == win_data->fb_height)
+		if (fimd_confs[i].width == overlay->fb_width &&
+			fimd_confs[i].height == overlay->fb_height)
 			return i;
 
        return -EINVAL;
@@ -368,6 +368,11 @@ static void fimd_win_mode_set(struct device *dev,
 	if (win < 0 || win > WINDOWS_NR)
 		return;
 
+	if(win == ctx->default_win) {
+		ctx->idx = get_panel_idx(overlay);
+		if(ctx->idx < 0)
+			DRM_ERROR(" with and height not in panel");
+	}
 
 	offset = overlay->fb_x * (overlay->bpp >> 3);
 	offset += overlay->fb_y * overlay->pitch;
@@ -375,12 +380,6 @@ static void fimd_win_mode_set(struct device *dev,
 	DRM_DEBUG_KMS("offset = 0x%lx, pitch = %x\n", offset, overlay->pitch);
 
 	win_data = &ctx->win_data[win];
-
-	if(win == ctx->default_win) {
-		ctx->idx = get_panel_idx(win_data);
-		if(ctx->idx < 0)
-			DRM_ERROR(" with and height not in panel");
-	}
 
 	win_data->offset_x = overlay->crtc_x;
 	win_data->offset_y = overlay->crtc_y;

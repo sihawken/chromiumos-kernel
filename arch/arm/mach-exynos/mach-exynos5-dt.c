@@ -133,15 +133,27 @@ static struct s3c_fb_pd_win smdk5250_fb_win2 = {
 	.default_bpp		= 24,
 };
 
-static struct fb_videomode snow_fb_window = {
-	.left_margin    = 0x80,
-	.right_margin   = 0x48,
-	.upper_margin   = 14,
-	.lower_margin   = 3,
-	.hsync_len      = 5,
-	.vsync_len      = 32,
-	.xres           = 1366,
-	.yres           = 768,
+static struct fb_videomode snow_fb_window[] = {
+	[0] = { /* Only LCD Connected */
+		.left_margin    = 0x80,
+		.right_margin   = 0x48,
+		.upper_margin   = 14,
+		.lower_margin   = 3,
+		.hsync_len      = 5,
+		.vsync_len      = 32,
+		.xres           = 1366,
+		.yres           = 768,
+	},
+	[1] = { /* TV & LCD Connected */
+		.left_margin    = 0x80,
+		.right_margin   = 0x48,
+		.upper_margin   = 14,
+		.lower_margin   = 3,
+		.hsync_len      = 5,
+		.vsync_len      = 32,
+		.xres           = 1280,
+		.yres           = 720,
+}
 };
 
 static void exynos_fimd_gpio_setup_24bpp(void)
@@ -202,9 +214,20 @@ static struct exynos_drm_hdmi_pdata drm_hdmi_pdata = {
 
 #ifdef CONFIG_DRM_EXYNOS_FIMD
 static struct exynos_drm_fimd_pdata smdk5250_lcd1_pdata = {
-	.panel.timing   = {
+	.panel[0].timing   = {
 		.xres           = 1280,
 		.yres           = 800,
+		.hsync_len      = 4,
+		.left_margin    = 0x4,
+		.right_margin   = 0x4,
+		.vsync_len      = 4,
+		.upper_margin   = 4,
+		.lower_margin   = 4,
+		.refresh        = 60,
+	},
+	.panel[1].timing   = {
+		.xres           = 1280,
+		.yres           = 720,
 		.hsync_len      = 4,
 		.left_margin    = 0x4,
 		.right_margin   = 0x4,
@@ -814,8 +837,10 @@ static void __init exynos5250_dt_machine_init(void)
 
 	if (of_machine_is_compatible("google,daisy")) {
 #ifdef CONFIG_DRM_EXYNOS_FIMD
-		smdk5250_lcd1_pdata.panel.timing.xres = 1366;
-		smdk5250_lcd1_pdata.panel.timing.yres = 768;
+		smdk5250_lcd1_pdata.panel[0].timing.xres = 1366;
+		smdk5250_lcd1_pdata.panel[0].timing.yres = 768;
+		smdk5250_lcd1_pdata.panel[1].timing.xres = 1280;
+		smdk5250_lcd1_pdata.panel[1].timing.yres = 720;
 		smdk5250_lcd1_pdata.panel_type = MIPI_LCD;
 #else
 		smdk5250_fb_win0.win_mode.xres = 1366;
@@ -837,7 +862,8 @@ static void __init exynos5250_dt_machine_init(void)
 		dsim_lcd_info.lcd_size.height = 768;
 	} else if (of_machine_is_compatible("google,snow")) {
 #ifdef CONFIG_DRM_EXYNOS_FIMD
-		smdk5250_lcd1_pdata.panel.timing = snow_fb_window;
+		smdk5250_lcd1_pdata.panel[0].timing = snow_fb_window[0];
+		smdk5250_lcd1_pdata.panel[1].timing = snow_fb_window[1];
 		smdk5250_lcd1_pdata.panel_type = DP_LCD;
 		smdk5250_lcd1_pdata.clock_rate = 267 * 1000 * 1000;
 		smdk5250_lcd1_pdata.vidcon1 = 0;
