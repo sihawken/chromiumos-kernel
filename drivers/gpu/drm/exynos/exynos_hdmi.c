@@ -1377,7 +1377,58 @@ static void hdmi_reg_acr(struct hdmi_context *hdata, u8 *acr)
 		hdmi_reg_writeb(hdata, HDMI_ACR_CON, 4);
 }
 
-static void hdmi_audio_init(struct hdmi_context *hdata)
+static void hdmi_audio_init(struct hdmi_context *hdev);
+
+static void hdmi_reg_spdif_audio_init(struct hdmi_context *hdev)
+{
+	u32 val;
+	int bps, rep_time;
+	enum HDMI_AUDIO_CODEC audio_codec = HDMI_AUDIO_PCM;
+	unsigned int bits_per_sample = 16;
+	u8 acr[7];
+	unsigned sample_rate = 44100;
+
+	hdmi_set_acr(sample_rate, acr);
+	hdmi_reg_acr(hdev, acr);
+
+	hdmi_reg_writeb(hdev, HDMI_I2S_CLK_CON, 1);
+
+	val = HDMI_SPDIFIN_CFG_NOISE_FILTER_2_SAMPLE |
+		HDMI_SPDIFIN_CFG_PCPD_MANUAL |
+		HDMI_SPDIFIN_CFG_WORD_LENGTH_MANUAL |
+		HDMI_SPDIFIN_CFG_UVCP_REPORT |
+		HDMI_SPDIFIN_CFG_HDMI_2_BURST |
+		HDMI_SPDIFIN_CFG_DATA_ALIGN_32;
+	hdmi_reg_writeb(hdev, HDMI_SPDIFIN_CONFIG_1, val);
+	hdmi_reg_writeb(hdev, HDMI_SPDIFIN_CONFIG_2, 0);
+
+	bps = audio_codec == HDMI_AUDIO_PCM ? bits_per_sample : 16;
+	rep_time = audio_codec == HDMI_AUDIO_AC3 ? 1536 * 2 - 1 : 0;
+	val = HDMI_SPDIFIN_USER_VAL_REPETITION_TIME_LOW(rep_time) |
+		HDMI_SPDIFIN_USER_VAL_WORD_LENGTH_24;
+	hdmi_reg_writeb(hdev, HDMI_SPDIFIN_USER_VALUE_1, val);
+	val = HDMI_SPDIFIN_USER_VAL_REPETITION_TIME_HIGH(rep_time);
+	hdmi_reg_writeb(hdev, HDMI_SPDIFIN_USER_VALUE_2, val);
+	hdmi_reg_writeb(hdev, HDMI_SPDIFIN_USER_VALUE_3, 0);
+	hdmi_reg_writeb(hdev, HDMI_SPDIFIN_USER_VALUE_4, 0);
+
+	val = HDMI_I2S_IN_ENABLE | HDMI_I2S_AUD_SPDIF | HDMI_I2S_MUX_ENABLE;
+	hdmi_reg_writeb(hdev, HDMI_I2S_MUX_CON, val);
+
+	hdmi_reg_writeb(hdev, HDMI_I2S_MUX_CH, HDMI_I2S_CH_ALL_EN);
+	hdmi_reg_writeb(hdev, HDMI_I2S_MUX_CUV, HDMI_I2S_CUV_RL_EN);
+
+	hdmi_reg_writemask(hdev, HDMI_SPDIFIN_CLK_CTRL, 0, HDMI_SPDIFIN_CLK_ON);
+	hdmi_reg_writemask(hdev, HDMI_SPDIFIN_CLK_CTRL, ~0,
+							HDMI_SPDIFIN_CLK_ON);
+
+	hdmi_reg_writeb(hdev, HDMI_SPDIFIN_OP_CTRL,
+			HDMI_SPDIFIN_STATUS_CHECK_MODE);
+	hdmi_reg_writeb(hdev, HDMI_SPDIFIN_OP_CTRL,
+			HDMI_SPDIFIN_STATUS_CHECK_MODE_HDMI);
+}
+
+static void hdmi_reg_i2s_audio_init(struct hdmi_context *hdata)
 {
 	u32 sample_rate, bits_per_sample, frame_size_code;
 	u32 data_num, bit_ch, sample_frq;
@@ -1472,6 +1523,15 @@ static void hdmi_audio_control(struct hdmi_context *hdata, bool onoff)
 	hdmi_reg_writeb(hdata, HDMI_AUI_CON, onoff ? 2 : 0);
 	hdmi_reg_writemask(hdata, HDMI_CON_0, onoff ?
 			HDMI_ASP_EN : HDMI_ASP_DIS, HDMI_ASP_MASK);
+}
+
+static void hdmi_audio_init(struct hdmi_context *hdev)
+{
+#if defined(CONFIG_DRM_EXYNOS_HDMI_AUDIO_I2S)
+	hdmi_reg_i2s_audio_init(hdev);
+#elif defined(CONFIG_DRM_EXYNOS_HDMI_AUDIO_SPDIF)
+	hdmi_reg_spdif_audio_init(hdev);
+#endif
 }
 
 static void hdmi_conf_reset(struct hdmi_context *hdata)

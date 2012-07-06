@@ -28,6 +28,12 @@
 #ifndef _EXYNOS_HDMI_H_
 #define _EXYNOS_HDMI_H_
 
+enum HDMI_AUDIO_CODEC {
+	HDMI_AUDIO_PCM,
+	HDMI_AUDIO_AC3,
+	HDMI_AUDIO_MP3
+};
+
 void hdmi_attach_ddc_client(struct i2c_client *ddc);
 void hdmi_attach_hdmiphy_client(struct i2c_client *hdmiphy);
 

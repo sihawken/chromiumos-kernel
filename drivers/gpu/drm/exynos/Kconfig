@@ -28,6 +28,28 @@ config DRM_EXYNOS_HDMI
 	help
 	  Choose this option if you want to use Exynos HDMI for DRM.
 
+config DRM_EXYNOS_HDMI_AUDIO
+	bool "Exynos DRM HDMI AUDIO"
+	depends on DRM_EXYNOS_HDMI
+	help
+	  Choose this option if you want to enable Exynos HDMI AUDIO.
+
+config DRM_EXYNOS_HDMI_AUDIO_I2S
+	bool "Enable HDMI audio using I2S path"
+	depends on DRM_EXYNOS
+	depends on DRM_EXYNOS_HDMI && DRM_EXYNOS_HDMI_AUDIO
+	default n
+	help
+	  Enables HDMI audio through I2S path.
+
+config DRM_EXYNOS_HDMI_AUDIO_SPDIF
+	bool "Enable HDMI audio using SPDIF path"
+	depends on DRM_EXYNOS
+	depends on DRM_EXYNOS_HDMI && DRM_EXYNOS_HDMI_AUDIO
+	default n
+	help
+	  Enables HDMI audio through SPDIF path.
+
 config DRM_EXYNOS_VIDI
 	bool "Exynos DRM Virtual Display"
 	depends on DRM_EXYNOS
