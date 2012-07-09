@@ -31,6 +31,7 @@
 #include <mach/sysmmu.h>
 #include <mach/ohci.h>
 #include <mach/regs-audss.h>
+#include <mach/regs-pmu.h>
 
 #include <plat/audio.h>
 #include <plat/cpu.h>
@@ -43,6 +44,7 @@
 #include <plat/regs-srom.h>
 #include <plat/backlight.h>
 #include <plat/devs.h>
+#include <plat/adc.h>
 #include <plat/usb-phy.h>
 #include <plat/ehci.h>
 #include <plat/dp.h>
@@ -691,6 +693,7 @@ static const struct of_dev_auxdata exynos5250_auxdata_lookup[] __initconst = {
 };
 
 static struct platform_device *smdk5250_devices[] __initdata = {
+	&s3c_device_adc,
 	&smdk5250_lcd, /* for platform_lcd device */
 	&exynos_device_md0, /* for media device framework */
 	&exynos_device_md1, /* for media device framework */
@@ -861,6 +864,8 @@ static void __init exynos5250_dt_machine_init(void)
 		exynos_fimd_gpio_setup_24bpp();
 #endif
 	s5p_tv_setup();
+
+	__raw_writel(0x1, S5P_ADC_PHY_CONTROL);
 
 	s3c_adc_ntc_init(0, 3); /* NTC Thermistor 0 uses ADC port 3 */
 	s3c_adc_ntc_init(1, 4); /* NTC Thermistor 1 uses ADC port 4 */

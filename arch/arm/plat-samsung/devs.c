@@ -206,19 +206,19 @@ struct platform_device s3c_device_adc_ntc_thermistor3 = {
 	},
 };
 
-#if defined(CONFIG_SAMSUNG_DEV_ADC)
 static struct resource s3c_adc_resource[] = {
-	[0] = DEFINE_RES_MEM(SAMSUNG_PA_ADC, SZ_256),
-	[1] = DEFINE_RES_IRQ(IRQ_TC),
-	[2] = DEFINE_RES_IRQ(IRQ_ADC),
+	[0] = DEFINE_RES_MEM(0x12d10000, SZ_256),
+	[1] = DEFINE_RES_IRQ(EXYNOS4_IRQ_PEN0),
+	[2] = DEFINE_RES_IRQ(EXYNOS5_IRQ_ADC0),
 };
 
 struct platform_device s3c_device_adc = {
-	.name		= "samsung-adc",
+	.name		= "samsung-adc-v4",
 	.id		= -1,
 	.num_resources	= ARRAY_SIZE(s3c_adc_resource),
 	.resource	= s3c_adc_resource,
 };
+#if defined(CONFIG_SAMSUNG_DEV_ADC)
 #endif /* CONFIG_SAMSUNG_DEV_ADC */
 
 /* Camif Controller */
