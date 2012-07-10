@@ -25,6 +25,9 @@
 #include <linux/device.h>
 #include "input-compat.h"
 
+#define CREATE_TRACE_POINTS
+#include "evdev.h"
+
 struct evdev {
 	int open;
 	int minor;
@@ -58,8 +61,10 @@ static void evdev_pass_event(struct evdev_client *client,
 			     struct input_event *event,
 			     ktime_t mono, ktime_t real)
 {
-	event->time = ktime_to_timeval(client->clkid == CLOCK_MONOTONIC ?
-					mono : real);
+	ktime_t time = client->clkid == CLOCK_MONOTONIC ? mono : real;
+	event->time = ktime_to_timeval(time);
+
+	trace_evdev_event_begin(time.tv64);
 
 	/* Interrupts are disabled, just acquire the lock. */
 	spin_lock(&client->buffer_lock);
@@ -88,6 +93,8 @@ static void evdev_pass_event(struct evdev_client *client,
 	}
 
 	spin_unlock(&client->buffer_lock);
+
+	trace_evdev_event_end(time.tv64);
 }
 
 /*

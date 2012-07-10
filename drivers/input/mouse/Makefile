@@ -3,6 +3,8 @@
 #
 
 # Each configuration option enables a list of files.
+ 
+CFLAGS_cyapa.o := -I$(src)
 
 obj-$(CONFIG_MOUSE_AMIGA)		+= amimouse.o
 obj-$(CONFIG_MOUSE_APPLETOUCH)		+= appletouch.o

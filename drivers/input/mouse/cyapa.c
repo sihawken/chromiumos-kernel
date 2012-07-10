@@ -28,6 +28,9 @@
 #include <linux/slab.h>
 #include <linux/uaccess.h>
 
+#define CREATE_TRACE_POINTS
+#include "cyapa.h"
+
 /* APA trackpad firmware generation */
 enum cyapa_gen {
 	CYAPA_GEN1 = 0x01,  /* only one finger supported. */
@@ -1558,12 +1561,16 @@ static irqreturn_t cyapa_irq(int irq, void *dev_id)
 	 * initially disabled.
 	 */
 	if (!input)
-		goto irqhandled;
+		goto noinput;
+
+	trace_cyapa_input_irq_begin(irq);
 
 	if (device_may_wakeup(dev))
 		pm_wakeup_event(dev, 0);
 
+	trace_cyapa_input_irq_reading_begin(irq);
 	ret = cyapa_read_block(cyapa, CYAPA_CMD_GROUP_DATA, (u8 *)&data);
+	trace_cyapa_input_irq_reading_end(irq);
 	if (ret != sizeof(data))
 		goto irqhandled;
 
@@ -1573,6 +1580,7 @@ static irqreturn_t cyapa_irq(int irq, void *dev_id)
 		goto irqhandled;
 	}
 
+	trace_cyapa_input_irq_reporting_begin(irq);
 	mask = 0;
 	num_fingers = (data.finger_btn >> 4) & 0x0f;
 	for (i = 0; i < num_fingers; i++) {
@@ -1601,8 +1609,12 @@ static irqreturn_t cyapa_irq(int irq, void *dev_id)
 	input_mt_report_pointer_emulation(input, true);
 	input_report_key(input, BTN_LEFT, data.finger_btn & OP_DATA_BTN_MASK);
 	input_sync(input);
+	trace_cyapa_input_irq_reporting_end(irq);
 
 irqhandled:
+	trace_cyapa_input_irq_end(irq, data.device_status, data.finger_btn);
+
+noinput:
 	pm_runtime_put_sync_autosuspend(dev);
 	return IRQ_HANDLED;
 }
