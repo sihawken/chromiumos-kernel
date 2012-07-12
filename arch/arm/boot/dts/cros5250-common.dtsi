@@ -334,6 +334,7 @@
 		supports-highspeed;
 		card-detection-broken;
 		no-write-protect;
+		supports-sdio-pm-caps;
 		fifo-depth = <0x80>;
 		card-detect-delay = <200>;
 		samsung,dw-mshc-sdr-timing = <2 3 3>;
