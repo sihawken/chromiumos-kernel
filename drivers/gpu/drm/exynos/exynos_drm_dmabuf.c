@@ -29,6 +29,7 @@
 #include "exynos_drm_gem.h"
 
 #include "exynos_drm.h"
+#include <asm-generic/dma-mapping-common.h>
 #include <linux/dma-buf.h>
 
 static struct sg_table *exynos_pages_to_sg(struct page **pages, int nr_pages,
@@ -69,6 +70,7 @@ static struct sg_table *
 	struct drm_device *dev = gem_obj->base.dev;
 	struct exynos_drm_gem_buf *buf;
 	struct sg_table *sgt = NULL;
+	DEFINE_DMA_ATTRS(attrs);
 	unsigned int npages;
 	int nents;
 
@@ -91,7 +93,9 @@ static struct sg_table *
 		DRM_DEBUG_PRIME("exynos_pages_to_sg returned NULL!\n");
 		goto err_unlock;
 	}
-	nents = dma_map_sg(attach->dev, sgt->sgl, sgt->nents, dir);
+	dma_set_attr(DMA_ATTR_SKIP_CPU_SYNC, &attrs);
+	nents = dma_map_sg_attrs(attach->dev, sgt->sgl,
+				sgt->nents, dir, &attrs);
 
 	DRM_DEBUG_PRIME("npages = %d buffer size = 0x%lx page_size = 0x%lx\n",
 			npages, buf->size, buf->page_size);
@@ -105,7 +109,9 @@ static void exynos_gem_unmap_dma_buf(struct dma_buf_attachment *attach,
 						struct sg_table *sgt,
 						enum dma_data_direction dir)
 {
-	dma_unmap_sg(attach->dev, sgt->sgl, sgt->nents, dir);
+	DEFINE_DMA_ATTRS(attrs);
+	dma_set_attr(DMA_ATTR_SKIP_CPU_SYNC, &attrs);
+	dma_unmap_sg_attrs(attach->dev, sgt->sgl, sgt->nents, dir, &attrs);
 	sg_free_table(sgt);
 	kfree(sgt);
 	sgt = NULL;
