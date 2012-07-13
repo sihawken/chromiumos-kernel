@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAALn//3yM\u003d",
+        "filename": "Documentation/devicetree/bindings/mmc/synposis-dw-mshc.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1000214
+      },
+      "writtenOn": "2012-07-13T04:50:55Z",
+      "side": 1,
+      "message": "I think this should go in your other CL.  This way you have one CL that introduces the change fully contained (new code + documentation).\n\nAnd then this CL on its own that enables the config.\n\nMinor nit:\nI\u0027m not sure I like the name of the flag either (should have mentioned this in the other CL).  This name implies it supports the use of pm caps but not which.  And not sure if the two capabilities should be tied together.  Maybe \u0027pm-keep-power\u0027 and \u0027pm-wake-sdio-irq\u0027 as two separate flags?  But I don\u0027t feel strongly so probably fine to leave this (just something to think on)",
+      "revId": "3e8c8e964bb4669d37b5b387480775c32b9ad148",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
