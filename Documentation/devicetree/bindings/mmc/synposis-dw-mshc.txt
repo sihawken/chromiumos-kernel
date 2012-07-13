@@ -57,6 +57,9 @@ Optional properties:
 * no-write-protect: The write protect pad of the controller is not connected
   to the write protect pin on the slot.
 
+* supports-sdio-pm-caps: Enables the SDIO PM capabilities - MMC_PM_KEEP_POWER
+  and MMC_PM_WAKE_SDIO_IRQ.
+
 Samsung Exynos5250 specific properties:
 
 * samsung,dw-mshc-sdr-timing: Specifies the value of CUI clock divider, CIU
