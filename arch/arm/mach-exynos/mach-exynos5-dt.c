@@ -857,6 +857,26 @@ static void __init exynos5250_dt_machine_init(void)
 #endif
 	s5p_tv_setup();
 
+        /* HACK: Reset WiFi for stable FW download - crosbug.com/p/11366 */
+	ret |= gpio_request_one(EXYNOS5_GPX0(1), GPIOF_OUT_INIT_HIGH,
+				"WIFI_EN");
+	mdelay(10);
+	ret |= gpio_request_one(EXYNOS5_GPX0(2), GPIOF_OUT_INIT_HIGH,
+				"WIFI_RST_L");
+	ret |= gpio_request_one(EXYNOS5_GPX3(1), GPIOF_OUT_INIT_HIGH,
+				"BT_RESET_L");
+	WARN_ON(ret);
+	mdelay(10);
+	gpio_set_value(EXYNOS5_GPX0(2), 0);
+	mdelay(10);
+	gpio_set_value(EXYNOS5_GPX3(1), 0);
+	mdelay(10);
+	gpio_set_value(EXYNOS5_GPX0(2), 1);
+	mdelay(10);
+	gpio_set_value(EXYNOS5_GPX3(1), 1);
+	mdelay(10);
+	/* End WiFi hack */
+
 	platform_add_devices(smdk5250_devices, ARRAY_SIZE(smdk5250_devices));
 out:
 	of_node_put(srom_np);
