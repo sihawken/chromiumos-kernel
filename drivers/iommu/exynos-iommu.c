@@ -679,8 +679,10 @@ static int exynos_pm_resume(struct device *dev)
 
 	data = dev_get_drvdata(dev);
 
-	if (is_sysmmu_active(data))
+	if (is_sysmmu_active(data)) {
+		set_sysmmu_inactive(data);
 		__exynos_sysmmu_enable(data, data->pgtable, NULL);
+	}
 
 	return 0;
 }
