@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAALn//2aI\u003d",
+        "filename": "drivers/gpu/drm/exynos/exynos_mixer.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 690,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2012-07-16T18:05:12Z",
+      "side": 0,
+      "message": "Just change this to:\n\nif (!res-\u003esoc_exynos5 \u0026\u0026 win \u003e 1)",
+      "revId": "c1e40d14d59da70dc73b4a618dfe649d6616c5d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
