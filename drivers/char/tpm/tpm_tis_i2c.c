@@ -58,6 +58,7 @@ struct tpm_inf_dev {
 	struct i2c_client *client;
 	u8 buf[TPM_BUFSIZE+sizeof(u8)]; /* max. buffer size + addr */
 	struct tpm_chip *chip;
+	int powered_during_suspend;
 };
 
 static struct tpm_inf_dev tpm_dev;
@@ -553,6 +554,7 @@ static int tpm_tis_i2c_init(struct device *dev)
 	u32 vendor;
 	int rc = 0;
 	struct tpm_chip *chip;
+	struct device_node *dn;
 
 	chip = tpm_register_hardware(dev, &tpm_tis_i2c);
 	if (!chip) {
@@ -609,6 +611,16 @@ static int tpm_tis_i2c_init(struct device *dev)
 		goto out_release;
 	}
 
+	dn = of_find_node_by_name(NULL, "tpm");
+	if (dn) {
+		tpm_dev.powered_while_suspended =
+			of_get_property(dn, "powered-while-suspended", NULL);
+		of_node_put(dn);
+	} else {
+		dev_dbg(dev, "No device node for tpm\n");
+		tpm_dev.powered_while_suspended = false;
+	}
+
 	return 0;
 
 out_release:
@@ -641,11 +653,15 @@ MODULE_DEVICE_TABLE(i2c, tpm_i2c_id);
  */
 static int tpm_tis_i2c_suspend(struct device *dev)
 {
+	if (tpm_dev.powered_during_suspend)
+		return 0;
 	return tpm_pm_suspend(dev, dev->power.power_state);
 }
 
 static int tpm_tis_i2c_resume(struct device *dev)
 {
+	if (tpm_dev.powered_during_suspend)
+		return 0;
 	return tpm_pm_resume(dev);
 }
 
