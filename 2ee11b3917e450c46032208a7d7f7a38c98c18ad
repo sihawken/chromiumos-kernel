@@ -52,6 +52,24 @@
       "revId": "2ee11b3917e450c46032208a7d7f7a38c98c18ad",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAALn//2YE\u003d",
+        "filename": "arch/arm/mach-exynos/mach-exynos5-dt.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 187,
+      "author": {
+        "id": 1001577
+      },
+      "writtenOn": "2012-07-16T18:13:45Z",
+      "side": 1,
+      "message": "Ok will fix the dependancy.",
+      "parentUuid": "AAAALn//2Zs\u003d",
+      "revId": "2ee11b3917e450c46032208a7d7f7a38c98c18ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
