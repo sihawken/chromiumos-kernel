@@ -676,16 +676,63 @@ err_alloc:
 static int exynos_pm_resume(struct device *dev)
 {
 	struct sysmmu_drvdata *data;
+	unsigned long flags;
+	int i;
 
 	data = dev_get_drvdata(dev);
 
-	if (is_sysmmu_active(data))
-		__exynos_sysmmu_enable(data, data->pgtable, NULL);
+	if (is_sysmmu_active(data)) {
+		write_lock_irqsave(&data->lock, flags);
 
+		if (data->clk[0])
+			clk_enable(data->clk[0]);
+		if (data->clk[1])
+			clk_enable(data->clk[1]);
+
+		for (i = 0; i < data->nsfrs; i++) {
+			__sysmmu_set_ptbase(data->sfrbases[i], data->pgtable);
+
+			if ((readl(data->sfrbases[i] + REG_MMU_VERSION)
+								> 28) == 3) {
+				/* System MMU version is 3.x */
+				__raw_writel((1 << 12) | (2 << 28),
+					data->sfrbases[i] + REG_MMU_CFG);
+				__sysmmu_set_prefbuf(data->sfrbases[i],
+								0, -1, 0);
+				__sysmmu_set_prefbuf(data->sfrbases[i],
+								0, -1, 1);
+			}
+
+			__raw_writel(CTRL_ENABLE, data->sfrbases[i]
+							+ REG_MMU_CTRL);
+		}
+
+		write_unlock_irqrestore(&data->lock, flags);
+	}
+	return 0;
+}
+static int exynos_pm_suspend(struct device *dev)
+{
+	struct sysmmu_drvdata *data;
+	unsigned long flags;
+
+	data = dev_get_drvdata(dev);
+
+	if (is_sysmmu_active(data)) {
+		write_lock_irqsave(&data->lock, flags);
+
+		if (data->clk[1])
+			clk_disable(data->clk[1]);
+		if (data->clk[0])
+			clk_disable(data->clk[0]);
+
+		write_unlock_irqrestore(&data->lock, flags);
+	}
 	return 0;
 }
 
 const struct dev_pm_ops exynos_pm_ops = {
+	.suspend = &exynos_pm_suspend,
 	.resume = &exynos_pm_resume,
 };
 
