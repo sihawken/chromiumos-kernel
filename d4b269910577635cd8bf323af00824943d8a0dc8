@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAALn//2Xk\u003d",
+        "filename": "drivers/gpu/drm/exynos/exynos_mixer.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 801,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2012-07-16T18:17:10Z",
+      "side": 1,
+      "message": "if (res-\u003esoc_exynos5)",
+      "revId": "d4b269910577635cd8bf323af00824943d8a0dc8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
