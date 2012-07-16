@@ -34,6 +34,24 @@
       "revId": "2ee11b3917e450c46032208a7d7f7a38c98c18ad",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAALn//2Zs\u003d",
+        "filename": "arch/arm/mach-exynos/mach-exynos5-dt.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 187,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2012-07-16T18:07:42Z",
+      "side": 1,
+      "message": "The dependency is satisfied in \"drm/exynos: added soc info for HDMI,exynos5 series of processor.\"\n\nAs it stands right now, Gerrit will submit this patch before that patch, which will cause a compilation error.\n\nPlease fix the dependencies so that \"drm/exynos: added soc info for HDMI,exynos5 series of processor.\" comes before this patch.",
+      "parentUuid": "AAAALn//2ak\u003d",
+      "revId": "2ee11b3917e450c46032208a7d7f7a38c98c18ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
