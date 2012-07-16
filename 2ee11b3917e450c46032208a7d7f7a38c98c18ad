@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAALn//2eQ\u003d",
+        "filename": "arch/arm/mach-exynos/mach-exynos5-dt.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 187,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2012-07-16T17:29:53Z",
+      "side": 1,
+      "message": "soc_exynos5 is not defined in ToT, in a patch that this one depends on, or this patch itself. Please fix your dependencies.",
+      "revId": "2ee11b3917e450c46032208a7d7f7a38c98c18ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
