@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAALn//0/4\u003d",
+        "filename": "drivers/gpu/drm/exynos/exynos_mixer.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 941,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2012-07-17T20:02:32Z",
+      "side": 1,
+      "message": "mixer_res-\u003eis_soc_exynos5 is type unsigned int, please don\u0027t mix types. Also, soc is a bad name, please be more descriptive (is_soc_exynos5)",
+      "revId": "b3e0a40619bc55e7dc474b329f7bb4cf2005031b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAALn//0/M\u003d",
+        "filename": "drivers/gpu/drm/exynos/exynos_mixer.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1111,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2012-07-17T20:02:32Z",
+      "side": 1,
+      "message": "Please just get rid of this and pass pdata-\u003eis_soc_exynos5 directly into mixer_resources_init_exynos",
+      "revId": "b3e0a40619bc55e7dc474b329f7bb4cf2005031b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
