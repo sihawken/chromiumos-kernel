@@ -1599,7 +1599,9 @@ static irqreturn_t cyapa_irq(int irq, void *dev_id)
 	}
 
 	input_mt_report_pointer_emulation(input, true);
-	input_report_key(input, BTN_LEFT, data.finger_btn & OP_DATA_BTN_MASK);
+	input_report_key(input, BTN_LEFT, data.finger_btn & OP_DATA_LEFT_BTN);
+	input_report_key(input, BTN_RIGHT, data.finger_btn & OP_DATA_RIGHT_BTN);
+	input_report_key(input, BTN_MIDDLE, data.finger_btn & OP_DATA_MIDDLE_BTN);
 	input_sync(input);
 
 irqhandled:
@@ -1699,6 +1701,8 @@ static int cyapa_create_input_dev(struct cyapa *cyapa)
 	__set_bit(BTN_TOOL_QUINTTAP, input->keybit);
 
 	__set_bit(BTN_LEFT, input->keybit);
+	__set_bit(BTN_RIGHT, input->keybit);
+	__set_bit(BTN_MIDDLE, input->keybit);
 
 	__set_bit(INPUT_PROP_POINTER, input->propbit);
 	__set_bit(INPUT_PROP_BUTTONPAD, input->propbit);
