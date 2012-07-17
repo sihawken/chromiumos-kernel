@@ -413,25 +413,23 @@
 		compatible = "regulator-fixed";
 		regulator-name = "wifi-en";
 		gpio = <&gpx0 1 0 0 0>;
+		startup-delay-us = <1500>;
 		enable-active-high;
-		regulator-boot-on;
-		regulator-always-on;
+		clock-supply = <&en32khz_ap>;
 	};
 	wifi-rst {
 		compatible = "regulator-fixed";
 		regulator-name = "wifi-rst-l";
 		gpio = <&gpx0 2 0 0 0>;
 		enable-active-high;
-		regulator-boot-on;
-		regulator-always-on;
+		clock-supply = <&en32khz_ap>;
 	};
 	bt-rst {
 		compatible = "regulator-fixed";
 		regulator-name = "bt-reset-l";
 		gpio = <&gpx3 1 0 0 0>;
 		enable-active-high;
-		regulator-boot-on;
-		regulator-always-on;
+		clock-supply = <&en32khz_ap>;
 	};
 	wwan-en {
 		compatible = "regulator-fixed";

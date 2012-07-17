@@ -340,6 +340,50 @@ static struct platform_device exynos_drm_device = {
 	}
 };
 
+static bool exynos_enable_wifi(void)
+{
+	struct regulator *wifi_en, *wifi_rst;
+	bool ok;
+
+	wifi_en = regulator_get(NULL, "wifi-en");
+	wifi_rst = regulator_get(NULL, "wifi-rst-l");
+	ok = !IS_ERR(wifi_en) && !IS_ERR(wifi_rst);
+	if (ok) {
+		regulator_enable(wifi_rst);
+		/* NB: this assumes startup-delay is in the DT */
+		regulator_enable(wifi_en);
+	} else
+		pr_err("%s: missing wifi-en and/or wifi-rst-l\n", __func__);
+
+	if (!IS_ERR(wifi_rst))
+		regulator_put(wifi_rst);
+	if (!IS_ERR(wifi_en))
+		regulator_put(wifi_en);
+	return ok;
+}
+
+static void exynos_enable_bt(void)
+{
+	struct regulator *bt_rst = regulator_get(NULL, "bt-reset-l");
+
+	if (!IS_ERR(bt_rst)) {
+		regulator_enable(bt_rst);
+		regulator_put(bt_rst);
+	} else
+		pr_err("%s: missing bt-reset-l\n", __func__);
+}
+
+static void exynos_wifi_bt_setup(void)
+{
+
+	if (!of_machine_is_compatible("google,snow"))
+		return;
+	if (exynos_enable_wifi()) {
+		/* NB: BT must be enabled after wifi */
+		exynos_enable_bt();
+	}
+}
+
 static void lcd_set_power(struct plat_lcd_data *pd,
 			unsigned int power)
 {
@@ -388,6 +432,7 @@ static void lcd_set_power(struct plat_lcd_data *pd,
 		/* Wait 10 ms between regulator on and PWM start per spec */
 		mdelay(10);
 	}
+	exynos_wifi_bt_setup();/*XXX*/
 }
 
 static int smdk5250_match_fb(struct plat_lcd_data *pd, struct fb_info *info)
