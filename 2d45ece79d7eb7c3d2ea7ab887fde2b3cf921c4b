@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "AAAALn//2Ek\u003d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1001577
+      },
+      "writtenOn": "2012-07-17T18:12:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "AAAALn//2cw\u003d",
+      "revId": "2d45ece79d7eb7c3d2ea7ab887fde2b3cf921c4b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAALn//2as\u003d",
         "filename": "drivers/gpu/drm/exynos/exynos_mixer.c",
         "patchSetId": 2
@@ -30,6 +48,24 @@
       "writtenOn": "2012-07-16T18:05:12Z",
       "side": 1,
       "message": "Please change this, and all subsequent checks to:\n\nif (!res-\u003esoc_exynos5)",
+      "revId": "2d45ece79d7eb7c3d2ea7ab887fde2b3cf921c4b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAALn//2IA\u003d",
+        "filename": "drivers/gpu/drm/exynos/exynos_mixer.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 254,
+      "author": {
+        "id": 1001577
+      },
+      "writtenOn": "2012-07-17T18:12:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "AAAALn//2as\u003d",
       "revId": "2d45ece79d7eb7c3d2ea7ab887fde2b3cf921c4b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "AAAALn//2E0\u003d",
+        "filename": "drivers/gpu/drm/exynos/exynos_mixer.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 948,
+      "author": {
+        "id": 1001577
+      },
+      "writtenOn": "2012-07-17T18:12:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "AAAALn//2aA\u003d",
+      "revId": "2d45ece79d7eb7c3d2ea7ab887fde2b3cf921c4b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAALn//2XI\u003d",
         "filename": "drivers/gpu/drm/exynos/exynos_mixer.c",
         "patchSetId": 2
@@ -64,6 +118,24 @@
       "writtenOn": "2012-07-16T18:16:30Z",
       "side": 1,
       "message": "s/true/1/",
+      "revId": "2d45ece79d7eb7c3d2ea7ab887fde2b3cf921c4b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAALn//2Ew\u003d",
+        "filename": "drivers/gpu/drm/exynos/exynos_mixer.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 950,
+      "author": {
+        "id": 1001577
+      },
+      "writtenOn": "2012-07-17T18:12:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "AAAALn//2XI\u003d",
       "revId": "2d45ece79d7eb7c3d2ea7ab887fde2b3cf921c4b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
