@@ -485,6 +485,17 @@ static u8 nibble(unsigned char c)
 	return 0;
 }
 
+static bool is_all_zero(const char *buf, int bufsize)
+{
+	int i;
+
+	for (i = 0; i < bufsize; ++i)
+		if (buf[i] != '0')
+			return false;
+
+	return true;
+}
+
 static int discover_endpoints(struct qcusbnet *dev)
 {
 	int numends;
@@ -578,6 +589,7 @@ int qcnet_probe(struct usb_interface *iface, const struct usb_device_id *vidpids
 	struct net_device_ops *netdevops;
 	int i;
 	u8 *addr;
+	const char *id;
 
 	status = usbnet_probe(iface, vidpids);
 	if (status < 0) {
@@ -639,7 +651,8 @@ int qcnet_probe(struct usb_interface *iface, const struct usb_device_id *vidpids
 
 	memset(&(dev->usbnet->net->stats), 0, sizeof(struct net_device_stats));
 
-	memset(&(dev->meid), '0', 14);
+	memset(dev->meid, '0', MEID_SIZE);
+	memset(dev->imei, '0', IMEI_SIZE);
 
 	dev->valid = false;
 	memset(&dev->qmi, 0, sizeof(dev->qmi));
@@ -677,11 +690,11 @@ int qcnet_probe(struct usb_interface *iface, const struct usb_device_id *vidpids
 	list_add(&dev->node, &qcusbnet_list);
 	mutex_unlock(&qcusbnet_lock);
 
-	/* After calling qc_register, MEID is valid */
+	/* After calling qc_register, either MEID or IMEI is valid */
+	id = is_all_zero(dev->meid, MEID_SIZE) ? dev->imei : dev->meid;
 	addr = &usbnet->net->dev_addr[0];
 	for (i = 0; i < 6; i++)
-		addr[i] = (nibble(dev->meid[i*2+2]) << 4)+
-			nibble(dev->meid[i*2+3]);
+		addr[i] = (nibble(id[i*2+2]) << 4) + nibble(id[i*2+3]);
 	addr[0] &= 0xfe;		/* clear multicast bit */
 	addr[0] |= 0x02;		/* set local assignment bit (IEEE802) */
 
