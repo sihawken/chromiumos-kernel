@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAALn//zp0\u003d",
+        "filename": "drivers/base/dma-buf.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2012-07-18T18:01:43Z",
+      "side": 1,
+      "message": "It feels as if this function should be part of the kds.c/kds.h files. There is nothing dma_buf specific in it, it could just be called \"kds_check\".",
+      "revId": "8b17c463c1115005f14848b4863054a9af28aff5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
