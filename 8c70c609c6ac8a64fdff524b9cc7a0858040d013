@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAALn//0Gc\u003d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2012-07-18T05:52:08Z",
+      "side": 1,
+      "message": "The above paragraph is hard to read. I think what you mean is:\n\nCurrently DPCLKCON is enabled only in probe. It also needs to be done at resume, so add it to fimd_power_on().",
+      "revId": "8c70c609c6ac8a64fdff524b9cc7a0858040d013",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
