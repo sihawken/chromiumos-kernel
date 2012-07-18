@@ -216,6 +216,7 @@ struct dma_buf_attachment *dma_buf_attach(struct dma_buf *dmabuf,
 
 	attach->dev = dev;
 	attach->dmabuf = dmabuf;
+	mutex_init(&attach->mapping.lock);
 
 	mutex_lock(&dmabuf->lock);
 
@@ -270,20 +271,56 @@ EXPORT_SYMBOL_GPL(dma_buf_detach);
  *
  */
 struct sg_table *dma_buf_map_attachment(struct dma_buf_attachment *attach,
-					enum dma_data_direction direction)
+			enum dma_data_direction direction, bool *changed)
 {
 	struct sg_table *sg_table = ERR_PTR(-EINVAL);
-
-	might_sleep();
 
 	if (WARN_ON(!attach || !attach->dmabuf))
 		return ERR_PTR(-EINVAL);
 
-	sg_table = attach->dmabuf->ops->map_dma_buf(attach, direction);
+	if (likely(atomic_inc_not_zero(&attach->mapping.refcount))) {
+		/* TODO need to sync cache */
+		*changed = false;
+		return attach->mapping.sgt;
+	}
 
+	might_sleep();
+
+	mutex_lock(&attach->mapping.lock);
+	if (atomic_read(&attach->mapping.refcount) == 0) {
+		sg_table = attach->dmabuf->ops->map_dma_buf(attach, direction);
+		if (IS_ERR_OR_NULL(sg_table)) {
+			attach->mapping.sgt = NULL;
+			goto end;
+		}
+		attach->mapping.sgt = sg_table;
+		atomic_inc(&attach->mapping.refcount);
+	}
+	WARN_ON(!attach->mapping.sgt);
+	atomic_inc(&attach->mapping.refcount);
+	sg_table = attach->mapping.sgt;
+end:
+	mutex_unlock(&attach->mapping.lock);
+	*changed = true;
 	return sg_table;
+
 }
 EXPORT_SYMBOL_GPL(dma_buf_map_attachment);
+
+static int __unmap_if_no_users(struct dma_buf_attachment *attach,
+				enum dma_data_direction direction)
+{
+	int ret = -EBUSY;
+	mutex_lock(&attach->mapping.lock);
+	if (atomic_read(&attach->mapping.refcount) == 0) {
+		attach->dmabuf->ops->unmap_dma_buf(attach, attach->mapping.sgt,
+				direction);
+		attach->mapping.sgt = NULL;
+		ret = 0;
+	}
+	mutex_unlock(&attach->mapping.lock);
+	return ret;
+}
 
 /**
  * dma_buf_unmap_attachment - unmaps and decreases usecount of the buffer;might
@@ -294,18 +331,30 @@ EXPORT_SYMBOL_GPL(dma_buf_map_attachment);
  * @direction:  [in]    direction of DMA transfer
  *
  */
+/* TODO remove direction as well? */
 void dma_buf_unmap_attachment(struct dma_buf_attachment *attach,
 				struct sg_table *sg_table,
 				enum dma_data_direction direction)
 {
-	if (WARN_ON(!attach || !attach->dmabuf || !sg_table))
+	if (WARN_ON(!attach || !attach->dmabuf))// || !sg_table))
 		return;
-
-	attach->dmabuf->ops->unmap_dma_buf(attach, sg_table,
-						direction);
+	/*
+	 * If exporter requested invalidation, unmap, otherwise keep
+	 * the mapping for later.
+	 */
+	/* TODO need to sync cache */
+	if (atomic_dec_and_test(&attach->mapping.refcount))
+		__unmap_if_no_users(attach, direction);
 }
 EXPORT_SYMBOL_GPL(dma_buf_unmap_attachment);
 
+int dma_buf_invalidate_mapping(struct dma_buf_attachment *attach)
+{
+	if (atomic_dec_and_test(&attach->mapping.refcount))
+		return __unmap_if_no_users(attach, DMA_NONE);
+	/* TODO above is a hack, need proper sync */
+	return -EBUSY;
+}
 
 /**
  * dma_buf_begin_cpu_access - Must be called before accessing a dma_buf from the

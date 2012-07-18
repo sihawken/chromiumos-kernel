@@ -224,6 +224,7 @@ static int vb2_dc_mmap(void *buf_priv, struct vm_area_struct *vma)
 struct vb2_dc_attachment {
 	struct sg_table sgt;
 	enum dma_data_direction dir;
+	struct dma_buf_attachment *attach;
 };
 
 static int vb2_dc_dmabuf_ops_attach(struct dma_buf *dbuf, struct device *dev,
@@ -259,6 +260,7 @@ static int vb2_dc_dmabuf_ops_attach(struct dma_buf *dbuf, struct device *dev,
 	}
 
 	attach->dir = DMA_NONE;
+	attach->attach = dbuf_attach;
 	dbuf_attach->priv = attach;
 
 	return 0;
@@ -269,9 +271,18 @@ static void vb2_dc_dmabuf_ops_detach(struct dma_buf *dbuf,
 {
 	struct vb2_dc_attachment *attach = db_attach->priv;
 	struct sg_table *sgt;
+	int ret;
 
 	if (!attach)
 		return;
+
+	/* TODO technically not required here, maybe on put?
+	 * But then there is no attachment anymore potentially */
+	ret = dma_buf_invalidate_mapping(attach->attach);
+	if (ret) {
+		printk(KERN_ERR "Buffer in use when attempting to detach\n");
+		WARN_ON(1);
+	}
 
 	sgt = &attach->sgt;
 
@@ -621,6 +632,7 @@ static int vb2_dc_map_dmabuf(void *mem_priv)
 	struct vb2_dc_buf *buf = mem_priv;
 	struct sg_table *sgt;
 	unsigned long contig_size;
+	bool changed;
 
 	if (WARN_ON(!buf->db_attach)) {
 		printk(KERN_ERR "trying to pin a non attached buffer\n");
@@ -633,11 +645,14 @@ static int vb2_dc_map_dmabuf(void *mem_priv)
 	}
 
 	/* get the associated scatterlist for this buffer */
-	sgt = dma_buf_map_attachment(buf->db_attach, buf->dma_dir);
+	sgt = dma_buf_map_attachment(buf->db_attach, buf->dma_dir, &changed);
 	if (IS_ERR_OR_NULL(sgt)) {
 		printk(KERN_ERR "Error getting dmabuf scatterlist\n");
 		return -EINVAL;
 	}
+
+	if (buf->dma_sgt && !changed)
+		return 0;
 
 	/* checking if dmabuf is big enough to store contiguous chunk */
 	contig_size = vb2_dc_get_contiguous_size(sgt);

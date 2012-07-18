@@ -148,14 +148,22 @@ static mali_error kbase_jd_umm_map(struct kbase_context * kctx, struct kbase_va_
 	int i;
 	osk_phy_addr * pa;
 	mali_error err;
+	bool changed;
 
-	OSK_ASSERT(NULL == reg->imported_metadata.umm.st);
-	st = dma_buf_map_attachment(reg->imported_metadata.umm.dma_attachment, DMA_BIDIRECTIONAL);
+	/*OSK_ASSERT(NULL == reg->imported_metadata.umm.st);*/
+	st = dma_buf_map_attachment(reg->imported_metadata.umm.dma_attachment, DMA_BIDIRECTIONAL, &changed);
 
 	if (IS_ERR_OR_NULL(st))
 	{
 		return MALI_ERROR_FUNCTION_FAILED;
 	}
+
+	if (reg->imported_metadata.umm.st && !changed)
+	{
+		return MALI_ERROR_NONE;
+	}
+	if (reg->imported_metadata.umm.st)
+		kbase_mmu_teardown_pages(kctx, reg->start_pfn, reg->nr_alloc_pages);
 
 	/* save for later */
 	reg->imported_metadata.umm.st = st;
@@ -189,9 +197,9 @@ static void kbase_jd_umm_unmap(struct kbase_context * kctx, struct kbase_va_regi
 	OSK_ASSERT(reg);
 	OSK_ASSERT(reg->imported_metadata.umm.dma_attachment);
 	OSK_ASSERT(reg->imported_metadata.umm.st);
-	kbase_mmu_teardown_pages(kctx, reg->start_pfn, reg->nr_alloc_pages);
+	/*kbase_mmu_teardown_pages(kctx, reg->start_pfn, reg->nr_alloc_pages);*/
 	dma_buf_unmap_attachment(reg->imported_metadata.umm.dma_attachment, reg->imported_metadata.umm.st, DMA_BIDIRECTIONAL);
-	reg->imported_metadata.umm.st = NULL;
+	/*reg->imported_metadata.umm.st = NULL;*/
 }
 #endif /* MALI_USE_DMA_SHARED_BUFFER */
 

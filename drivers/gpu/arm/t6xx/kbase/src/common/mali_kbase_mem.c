@@ -2116,6 +2116,10 @@ void kbase_free_phy_pages(struct kbase_va_region *reg)
 #ifdef MALI_USE_DMA_SHARED_BUFFER
 		case BASE_TMEM_IMPORT_TYPE_UMM:
 		{
+			if (reg->imported_metadata.umm.st)
+			{
+				kbase_mmu_teardown_pages(reg->kctx, reg->start_pfn, reg->nr_alloc_pages);
+			}
 			dma_buf_detach(reg->imported_metadata.umm.dma_buf, reg->imported_metadata.umm.dma_attachment);
 			dma_buf_put(reg->imported_metadata.umm.dma_buf);
 			break;

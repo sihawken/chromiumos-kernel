@@ -124,6 +124,13 @@ struct dma_buf {
 	void *priv;
 };
 
+struct dma_buf_mapping {
+	struct mutex lock;
+	atomic_t refcount;
+	struct sg_table *sgt;
+	enum dma_data_direction dir;
+};
+
 /**
  * struct dma_buf_attachment - holds device-buffer attachment data
  * @dmabuf: buffer for this attachment.
@@ -139,6 +146,7 @@ struct dma_buf_attachment {
 	struct dma_buf *dmabuf;
 	struct device *dev;
 	struct list_head node;
+	struct dma_buf_mapping mapping;
 	void *priv;
 };
 
@@ -168,9 +176,10 @@ struct dma_buf *dma_buf_get(int fd);
 void dma_buf_put(struct dma_buf *dmabuf);
 
 struct sg_table *dma_buf_map_attachment(struct dma_buf_attachment *,
-					enum dma_data_direction);
+				enum dma_data_direction, bool *changed);
 void dma_buf_unmap_attachment(struct dma_buf_attachment *, struct sg_table *,
 				enum dma_data_direction);
+int dma_buf_invalidate_mapping(struct dma_buf_attachment *attach);
 int dma_buf_begin_cpu_access(struct dma_buf *dma_buf, size_t start, size_t len,
 			     enum dma_data_direction dir);
 void dma_buf_end_cpu_access(struct dma_buf *dma_buf, size_t start, size_t len,
