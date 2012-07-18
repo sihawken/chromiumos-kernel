@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAALn//zeY\u003d",
+        "filename": "drivers/gpu/drm/drm_stub.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1000329
+      },
+      "writtenOn": "2012-07-18T18:50:25Z",
+      "side": 1,
+      "message": "Why this change?",
+      "revId": "09f1fd49b3e1ef0f074e2582f0528140650799c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
