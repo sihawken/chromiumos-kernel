@@ -74,6 +74,14 @@ static const struct wm8958_micd_rate jackdet_rates[] = {
 	{ 44100 * 256, false, 7, 10 },
 };
 
+struct hdmi_audio_params {
+	unsigned int	sampling_freq;
+	unsigned int	bits_per_sample;
+	unsigned int	chan_count;
+};
+
+struct hdmi_audio_params audio_params;
+
 static void wm8958_micd_set_rate(struct snd_soc_codec *codec)
 {
 	struct wm8994_priv *wm8994 = snd_soc_codec_get_drvdata(codec);
@@ -2643,17 +2651,21 @@ static int wm8994_hw_params(struct snd_pcm_substream *substream,
 	bclk_rate = params_rate(params) * 2;
 	switch (params_format(params)) {
 	case SNDRV_PCM_FORMAT_S16_LE:
+		audio_params.bits_per_sample = 16;
 		bclk_rate *= 16;
 		break;
 	case SNDRV_PCM_FORMAT_S20_3LE:
+		audio_params.bits_per_sample = 20;
 		bclk_rate *= 20;
 		aif1 |= 0x20;
 		break;
 	case SNDRV_PCM_FORMAT_S24_LE:
+		audio_params.bits_per_sample = 24;
 		bclk_rate *= 24;
 		aif1 |= 0x40;
 		break;
 	case SNDRV_PCM_FORMAT_S32_LE:
+		audio_params.bits_per_sample = 32;
 		bclk_rate *= 32;
 		aif1 |= 0x60;
 		break;
@@ -2665,6 +2677,9 @@ static int wm8994_hw_params(struct snd_pcm_substream *substream,
 	for (i = 0; i < ARRAY_SIZE(srs); i++)
 		if (srs[i].rate == params_rate(params))
 			break;
+
+	audio_params.sampling_freq = params_rate(params);
+
 	if (i == ARRAY_SIZE(srs))
 		return -EINVAL;
 	rate_val |= srs[i].val << WM8994_AIF1_SR_SHIFT;
@@ -2676,6 +2691,7 @@ static int wm8994_hw_params(struct snd_pcm_substream *substream,
 	if (params_channels(params) == 1 &&
 	    (snd_soc_read(codec, aif1_reg) & 0x18) == 0x18)
 		aif2 |= WM8994_AIF1_MONO;
+	audio_params.chan_count = params_channels(params);
 
 	if (wm8994->aifclk[id] == 0) {
 		dev_err(dai->dev, "AIF%dCLK not configured\n", dai->id);

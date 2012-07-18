@@ -28,10 +28,17 @@
 #ifndef _EXYNOS_HDMI_H_
 #define _EXYNOS_HDMI_H_
 
+struct hdmi_audio_params {
+	unsigned int	sampling_freq;
+	unsigned int	bits_per_sample;
+	unsigned int	chan_count;
+};
+
 void hdmi_attach_ddc_client(struct i2c_client *ddc);
 void hdmi_attach_hdmiphy_client(struct i2c_client *hdmiphy);
 
 extern struct i2c_driver hdmiphy_driver;
 extern struct i2c_driver ddc_driver;
+extern struct hdmi_audio_params audio_params;
 
 #endif

@@ -42,6 +42,7 @@
 
 #define MAX_WIDTH		1920
 #define MAX_HEIGHT		1080
+#define AUDIO_UPDATE_EVT_INTERVAL 100
 #define get_hdmi_context(dev)	platform_get_drvdata(to_platform_device(dev))
 
 struct hdmi_resources {
@@ -52,6 +53,8 @@ struct hdmi_resources {
 	struct clk			*hdmiphy;
 	struct regulator_bulk_data	*regul_bulk;
 	int				regul_count;
+	struct timer_list	audio_timer;
+	spinlock_t		sync_slock;
 };
 
 struct hdmi_context {
@@ -63,6 +66,7 @@ struct hdmi_context {
 	unsigned int			default_bpp;
 	bool				hpd_handle;
 	bool				enabled;
+	bool				audio_upadte_enabled;
 
 	struct resource			*regs_res;
 	void __iomem			*regs;
@@ -77,8 +81,13 @@ struct hdmi_context {
 	int cur_conf;
 
 	struct hdmi_resources		res;
+	struct hdmi_audio_params			audio_params;
 	void				*parent_ctx;
 };
+
+static void hdmi_audio_update_reschedule(struct hdmi_context *hdata);
+static void hdmi_audio_update_control(struct hdmi_context *hdata, bool onoff);
+static void hdmi_audio_init(struct hdmi_context *hdata);
 
 /* HDMI Version 1.3 */
 static const u8 hdmiphy_v13_conf27[32] = {
@@ -1381,18 +1390,22 @@ static void hdmi_reg_acr(struct hdmi_context *hdata, u8 *acr)
 		hdmi_reg_writeb(hdata, HDMI_ACR_CON, 4);
 }
 
-static void hdmi_audio_init(struct hdmi_context *hdata)
+static void hdmi_reg_i2s_audio_init(struct hdmi_context *hdata)
 {
 	u32 sample_rate, bits_per_sample, frame_size_code;
 	u32 data_num, bit_ch, sample_frq;
 	u32 val;
-	u8 acr[7];
+	u8 acr[7] = {0};
 
-	sample_rate = 44100;
-	bits_per_sample = 16;
+	sample_rate = hdata->audio_params.sampling_freq;
+	bits_per_sample = hdata->audio_params.bits_per_sample;
 	frame_size_code = 0;
 
 	switch (bits_per_sample) {
+	case 16:
+		data_num = 1;
+		bit_ch = 0;
+		break;
 	case 20:
 		data_num = 2;
 		bit_ch  = 1;
@@ -1400,6 +1413,10 @@ static void hdmi_audio_init(struct hdmi_context *hdata)
 	case 24:
 		data_num = 3;
 		bit_ch  = 1;
+		break;
+	case 32:
+		data_num = 1;
+		bit_ch  = 2;
 		break;
 	default:
 		data_num = 1;
@@ -1420,9 +1437,12 @@ static void hdmi_audio_init(struct hdmi_context *hdata)
 	hdmi_reg_writeb(hdata, HDMI_I2S_MUX_CUV, HDMI_I2S_CUV_RL_EN);
 
 	sample_frq = (sample_rate == 44100) ? 0 :
+			(sample_rate == 88200) ? 8 :
+			(sample_rate == 176400) ? 0xc :
 			(sample_rate == 48000) ? 2 :
 			(sample_rate == 32000) ? 3 :
-			(sample_rate == 96000) ? 0xa : 0x0;
+			(sample_rate == 96000) ? 0xa :
+			(sample_rate == 192000) ? 0xe : 0x1;
 
 	hdmi_reg_writeb(hdata, HDMI_I2S_CLK_CON, HDMI_I2S_CLK_DIS);
 	hdmi_reg_writeb(hdata, HDMI_I2S_CLK_CON, HDMI_I2S_CLK_EN);
@@ -1476,6 +1496,66 @@ static void hdmi_audio_control(struct hdmi_context *hdata, bool onoff)
 	hdmi_reg_writeb(hdata, HDMI_AUI_CON, onoff ? 2 : 0);
 	hdmi_reg_writemask(hdata, HDMI_CON_0, onoff ?
 			HDMI_ASP_EN : HDMI_ASP_DIS, HDMI_ASP_MASK);
+}
+
+static void hdmi_audio_update(unsigned long param)
+{
+	struct hdmi_context *hdata = (struct hdmi_context *)param;
+
+	if (hdata->audio_params.bits_per_sample ==
+			audio_params.bits_per_sample &&
+		hdata->audio_params.chan_count ==
+			audio_params.chan_count &&
+		hdata->audio_params.sampling_freq ==
+			audio_params.sampling_freq){
+		goto exit;
+	}
+
+	hdata->audio_params.bits_per_sample = audio_params.bits_per_sample;
+	hdata->audio_params.chan_count = audio_params.chan_count;
+	hdata->audio_params.sampling_freq = audio_params.sampling_freq;
+
+	hdmi_audio_control(hdata, false);
+	hdmi_audio_init(hdata);
+	hdmi_audio_control(hdata, true);
+
+exit:
+	spin_lock(&hdata->res.sync_slock);
+
+	if (hdata->audio_upadte_enabled)
+		hdmi_audio_update_reschedule(hdata);
+
+	spin_unlock(&hdata->res.sync_slock);
+}
+
+static void hdmi_audio_update_control(struct hdmi_context *hdata, bool onoff)
+{
+	if (onoff) {
+		if (!hdata->audio_upadte_enabled) {
+			hdata->audio_upadte_enabled = true;
+			mod_timer(&hdata->res.audio_timer, jiffies+1);
+		}
+	} else {
+		if (hdata->audio_upadte_enabled) {
+			spin_lock_bh(&hdata->res.sync_slock);
+
+			hdata->audio_upadte_enabled = false;
+			del_timer_sync(&hdata->res.audio_timer);
+
+			spin_unlock_bh(&hdata->res.sync_slock);
+		}
+	}
+}
+
+static void hdmi_audio_update_reschedule(struct hdmi_context *hdata)
+{
+	u32 interval = msecs_to_jiffies(AUDIO_UPDATE_EVT_INTERVAL);
+	mod_timer(&hdata->res.audio_timer, jiffies + interval);
+}
+
+static void hdmi_audio_init(struct hdmi_context *hdata)
+{
+	hdmi_reg_i2s_audio_init(hdata);
 }
 
 static void hdmi_conf_reset(struct hdmi_context *hdata)
@@ -1901,6 +1981,7 @@ static void hdmi_conf_apply(struct hdmi_context *hdata)
 	/* setting core registers */
 	hdmi_timing_apply(hdata);
 	hdmi_audio_control(hdata, true);
+	hdmi_audio_update_control(hdata, true);
 
 	hdmi_regs_dump(hdata, "start");
 }
@@ -2004,6 +2085,7 @@ static void hdmi_disable(void *ctx)
 	DRM_DEBUG_KMS("[%d] %s\n", __LINE__, __func__);
 
 	if (hdata->enabled) {
+		hdmi_audio_update_control(hdata, false);
 		hdmi_audio_control(hdata, false);
 		hdmiphy_conf_reset(hdata);
 		hdmi_conf_reset(hdata);
@@ -2081,6 +2163,8 @@ static int __devinit hdmi_resources_init(struct hdmi_context *hdata)
 
 	memset(res, 0, sizeof *res);
 
+	spin_lock_init(&res->sync_slock);
+
 	/* get clocks, power */
 	res->hdmi = clk_get(dev, "hdmi");
 	if (IS_ERR_OR_NULL(res->hdmi)) {
@@ -2109,6 +2193,9 @@ static int __devinit hdmi_resources_init(struct hdmi_context *hdata)
 	}
 
 	clk_set_parent(res->sclk_hdmi, res->sclk_pixel);
+
+	setup_timer(&res->audio_timer, hdmi_audio_update,
+		(unsigned long)hdata);
 
 #ifndef CONFIG_ARCH_EXYNOS5
 	res->regul_bulk = kzalloc(ARRAY_SIZE(supply) *
@@ -2273,6 +2360,7 @@ static int __devinit hdmi_probe(struct platform_device *pdev)
 	hdata->default_timing = &pdata->timing;
 	hdata->default_bpp = pdata->bpp;
 	hdata->dev = dev;
+	hdata->audio_upadte_enabled = false;
 
 	ret = hdmi_resources_init(hdata);
 	if (ret) {
