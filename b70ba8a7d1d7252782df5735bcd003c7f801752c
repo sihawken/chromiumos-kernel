@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAALn//zTU\u003d",
+        "filename": "drivers/gpu/drm/drm_edid.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 390,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2012-07-18T20:30:19Z",
+      "side": 1,
+      "message": "I would do:\n\n  int ret;\n\n  do {\n      ret \u003d drm_do_probe_ddc_edid(adapter, \u0026out, 0, 1) \n  } while (ret \u0026\u0026 --tries);\n\n  return ret \u003d\u003d 0;",
+      "revId": "b70ba8a7d1d7252782df5735bcd003c7f801752c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
