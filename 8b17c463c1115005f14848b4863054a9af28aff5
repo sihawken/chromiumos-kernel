@@ -16,6 +16,24 @@
       "revId": "8b17c463c1115005f14848b4863054a9af28aff5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAALn//zjA\u003d",
+        "filename": "drivers/base/dma-buf.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1001590
+      },
+      "writtenOn": "2012-07-19T00:24:54Z",
+      "side": 1,
+      "message": "I don\u0027t think it should go in KDS, it would just add confusion to the API by implying that it does some special behavior. As it is it is a simple KDS client, using the existing API.\n\nI guess it could be considered a \"KDS utility\", but I\u0027m not sure it is worth creating an maintaining such an abstraction until the direction of KDS is more stable.",
+      "parentUuid": "AAAALn//zp0\u003d",
+      "revId": "8b17c463c1115005f14848b4863054a9af28aff5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
