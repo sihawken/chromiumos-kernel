@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAL3//+UI\u003d",
+        "filename": "drivers/media/video/v4l2-ctrls.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 497,
+      "author": {
+        "id": 1001104
+      },
+      "writtenOn": "2012-07-20T16:30:37Z",
+      "side": 1,
+      "message": "Do we need to add this here? I don\u0027t see any other custom controls here, normally that string is in the driver file.",
+      "revId": "3d4041400e56e7fbe417f813b76de1b35fda851e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
