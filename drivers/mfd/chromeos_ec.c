@@ -30,9 +30,16 @@
 #include <linux/mfd/chromeos_ec_commands.h>
 #include <linux/platform_device.h>
 #include <linux/slab.h>
-
+#include <linux/delay.h>
+#include <linux/wait.h>
 
 #define COMMAND_MAX_TRIES 3
+
+static inline struct chromeos_ec_device *to_ec_dev(struct device *dev)
+{
+	struct i2c_client *client = to_i2c_client(dev);
+	return i2c_get_clientdata(client);
+}
 
 static int cros_ec_command_xfer_noretry(struct chromeos_ec_device *ec_dev,
 					struct chromeos_ec_msg *msg)
@@ -92,7 +99,8 @@ static int cros_ec_command_xfer_noretry(struct chromeos_ec_device *ec_dev,
 	/* send command to EC and read answer */
 	ret = i2c_transfer(ec_dev->client->adapter, i2c_msg, 2);
 	if (ret < 0) {
-		dev_err(ec_dev->dev, "i2c transfer failed: %d\n", ret);
+		if (!ec_dev->suspended)
+			dev_err(ec_dev->dev, "i2c transfer failed: %d\n", ret);
 		goto done;
 	} else if (ret != 2) {
 		dev_err(ec_dev->dev, "failed to get response: %d\n", ret);
@@ -148,8 +156,9 @@ static int cros_ec_command_xfer(struct chromeos_ec_device *ec_dev,
 		if (ret >= 0)
 			return ret;
 	}
-	dev_err(ec_dev->dev, "mkbp_command failed with %d (%d tries)\n",
-		ret, tries);
+	if (!ec_dev->suspended)
+		dev_err(ec_dev->dev, "ec_command failed with %d (%d tries)\n",
+			ret, tries);
 	return ret;
 }
 
@@ -190,6 +199,14 @@ static int cros_ec_command_send(struct chromeos_ec_device *ec_dev,
 static irqreturn_t ec_irq_thread(int irq, void *data)
 {
 	struct chromeos_ec_device *ec = data;
+
+	/* This is racy w.r.t suspended going 0->1, but we only care
+	 * about the case of suspended 1->0, and for that case it's a
+	 * safe thing to do. We don't want to wait_event() on every
+	 * interrupt.
+	 */
+	if (ec->suspended)
+		wait_event(ec->resume_wait, !ec->suspended);
 
 	blocking_notifier_call_chain(&ec->event_notifier, 1, ec);
 
@@ -251,6 +268,7 @@ static int __devinit cros_ec_probe(struct i2c_client *client,
 	ec_dev->command_recv = cros_ec_command_recv;
 	ec_dev->command_xfer = cros_ec_command_xfer;
 	ec_dev->command_raw  = cros_ec_command_raw;
+	init_waitqueue_head(&ec_dev->resume_wait);
 
 	BLOCKING_INIT_NOTIFIER_HEAD(&ec_dev->event_notifier);
 
@@ -261,6 +279,9 @@ static int __devinit cros_ec_probe(struct i2c_client *client,
 		dev_err(dev, "request irq %d: error %d\n", ec_dev->irq, err);
 		goto fail;
 	}
+
+	if (device_may_wakeup(dev))
+		enable_irq_wake(ec_dev->irq);
 
 	err = check_protocol_version(ec_dev);
 	if (err < 0) {
@@ -285,12 +306,33 @@ fail:
 #ifdef CONFIG_PM_SLEEP
 static int cros_ec_suspend(struct device *dev)
 {
+	struct chromeos_ec_device *ec = to_ec_dev(dev);
+
+	ec->suspended = true;
 	return 0;
 }
 
 static int cros_ec_resume(struct device *dev)
 {
-	return 0;
+	struct chromeos_ec_device *ec = to_ec_dev(dev);
+	int err, i;
+
+	/* Make sure we can talk to the EC, i.e. that i2c controllers are up */
+	for (i = 0; i < 5; i++) {
+		err = check_protocol_version(ec);
+		if (err >= 0)
+			break;
+		msleep(50);
+	}
+
+	if (err < 0)
+		dev_err(dev, "failed to resume");
+
+	ec->suspended = false;
+	smp_wmb();
+	wake_up(&ec->resume_wait);
+
+	return err < 0 ? err : 0;
 }
 #endif
 
