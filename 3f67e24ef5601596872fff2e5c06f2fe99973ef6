@@ -16,6 +16,24 @@
       "revId": "3f67e24ef5601596872fff2e5c06f2fe99973ef6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAL3//9Js\u003d",
+        "filename": "drivers/gpu/arm/t6xx/kbase/src/common/mali_kbase_pm.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 874,
+      "author": {
+        "id": 1001223
+      },
+      "writtenOn": "2012-07-22T06:36:10Z",
+      "side": 1,
+      "message": "It is not necessary to have it under the define. Added a comment block for each prototype.",
+      "parentUuid": "AAAAL3//+R8\u003d",
+      "revId": "3f67e24ef5601596872fff2e5c06f2fe99973ef6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
