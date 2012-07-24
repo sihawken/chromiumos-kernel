@@ -130,6 +130,13 @@ void kbasep_pm_metrics_term(kbase_device *kbdev)
 }
 KBASE_EXPORT_TEST_API(kbasep_pm_metrics_term)
 
+bool kbasep_pm_metrics_isactive(kbase_device *kbdev)
+{
+	OSK_ASSERT(kbdev != NULL);
+	return kbdev->pm.metrics.timer_active == MALI_TRUE;
+}
+KBASE_EXPORT_TEST_API(kbasep_pm_metrics_isactive)
+
 void kbasep_pm_record_gpu_idle(kbase_device *kbdev)
 {
 	osk_ticks now = osk_time_now();
