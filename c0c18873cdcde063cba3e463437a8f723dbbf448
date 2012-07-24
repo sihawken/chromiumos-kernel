@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAMH//+34\u003d",
+        "filename": "drivers/gpu/arm/t6xx/kbase/src/common/mali_kbase_pm_metrics.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2012-07-24T22:22:04Z",
+      "side": 1,
+      "message": "Note that we\u0027re going to be calling this all the time even if if MALI_DVFS_DEBUG is not defined.  It doesn\u0027t seem like a super lightweight operation.  Is that what we want?",
+      "revId": "c0c18873cdcde063cba3e463437a8f723dbbf448",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
