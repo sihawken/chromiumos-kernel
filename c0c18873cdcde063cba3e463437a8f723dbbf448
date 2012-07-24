@@ -16,6 +16,24 @@
       "revId": "c0c18873cdcde063cba3e463437a8f723dbbf448",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAMX///+A\u003d",
+        "filename": "drivers/gpu/arm/t6xx/kbase/src/common/mali_kbase_pm_metrics.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1000153
+      },
+      "writtenOn": "2012-07-24T23:16:54Z",
+      "side": 1,
+      "message": "I admit, i\u0027m not sure what this driver is actually doing, given the switch statement below which does nothing.  But it looks like kbase_platform_dvfs_event() is taking a spinlock  to record some utilization and then queuing up some work in a workqueue which actually does the work of changing the frequency.  So this seems like an important function because it queues up that work.",
+      "parentUuid": "AAAAMH//+34\u003d",
+      "revId": "c0c18873cdcde063cba3e463437a8f723dbbf448",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
