@@ -140,12 +140,12 @@ static struct s3c_fb_pd_win smdk5250_fb_win2 = {
 
 static struct fb_videomode snow_fb_window[] = {
 	[0] = { /* Only LCD Connected */
-		.left_margin    = 0,
-		.right_margin   = 0,
-		.upper_margin   = 4,
-		.lower_margin   = 4,
-		.hsync_len      = 5,
-		.vsync_len      = 32,
+		.left_margin    = 80,
+		.right_margin   = 48,
+		.upper_margin   = 35,
+		.lower_margin   = 20,
+		.hsync_len      = 32,
+		.vsync_len      = 5,
 		.xres           = 1366,
 		.yres           = 768,
 	},
@@ -940,7 +940,7 @@ static void __init exynos5250_dt_machine_init(void)
 			smdk5250_lcd1_pdata.panel[i].timing = snow_fb_window[i];
 
 		smdk5250_lcd1_pdata.panel_type = DP_LCD;
-		smdk5250_lcd1_pdata.clock_rate = 267 * 1000 * 1000;
+		smdk5250_lcd1_pdata.clock_rate = 76.30 * 1000 * 1000;
 		smdk5250_lcd1_pdata.vidcon1 = 0;
 #endif
 
