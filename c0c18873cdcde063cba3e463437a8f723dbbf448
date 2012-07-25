@@ -52,6 +52,24 @@
       "revId": "c0c18873cdcde063cba3e463437a8f723dbbf448",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAMX///ws\u003d",
+        "filename": "drivers/gpu/arm/t6xx/kbase/src/common/mali_kbase_pm_metrics.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1001223
+      },
+      "writtenOn": "2012-07-25T02:09:27Z",
+      "side": 1,
+      "message": "Sonny, the patch enables GPIO DVFS along with an earlier arch side clock related patch. I will modify the misleading commit message. Doug, I\u0027ll remove the comment and repost. Thanks.",
+      "parentUuid": "AAAAMX///6A\u003d",
+      "revId": "c0c18873cdcde063cba3e463437a8f723dbbf448",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
