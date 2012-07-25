@@ -2,6 +2,57 @@
   "comments": [
     {
       "key": {
+        "uuid": "AAAAMX///t4\u003d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2012-07-25T03:26:41Z",
+      "side": 1,
+      "message": "OK, this needs to change then.  This commit message implies that this CL is _only_ for debugging purposes.\n\nPlease update commit message and summary.",
+      "revId": "c0c18873cdcde063cba3e463437a8f723dbbf448",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAMX///tk\u003d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2012-07-25T03:26:41Z",
+      "side": 1,
+      "message": "OK, filed bug chrome-os-partner:11795 for this.",
+      "revId": "c0c18873cdcde063cba3e463437a8f723dbbf448",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAMX///tc\u003d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2012-07-25T03:26:41Z",
+      "side": 1,
+      "message": "Ideally should also include test about measuring power, but we can do that separately.",
+      "revId": "c0c18873cdcde063cba3e463437a8f723dbbf448",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAMH//+34\u003d",
         "filename": "drivers/gpu/arm/t6xx/kbase/src/common/mali_kbase_pm_metrics.c",
         "patchSetId": 3
