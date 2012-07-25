@@ -935,7 +935,7 @@ static int __devinit fimd_probe(struct platform_device *pdev)
 		goto err_bus_clk;
 	}
 
-	clk_parent = clk_get(NULL, "mout_mpll_user");
+	clk_parent = clk_get(NULL, "sclk_vpll");
 	if (IS_ERR(clk_parent)) {
 		ret = PTR_ERR(clk_parent);
 		goto err_clk;
@@ -952,6 +952,9 @@ static int __devinit fimd_probe(struct platform_device *pdev)
 	}
 
 	clk_put(clk_parent);
+	/* For Debug purpose, to be removed */
+	printk("sclk_fimd=%u\n", clk_get_rate(ctx->lcd_clk));
+	printk("sclk_vpll=%u\n", clk_get_rate(clk_parent));
 
 	res = platform_get_resource(pdev, IORESOURCE_MEM, 0);
 	if (!res) {
