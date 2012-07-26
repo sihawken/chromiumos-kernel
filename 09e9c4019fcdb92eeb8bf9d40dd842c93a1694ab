@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAMX//9zs\u003d",
+        "filename": "drivers/gpu/arm/t6xx/kbase/Kconfig",
+        "patchSetId": 2
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1000291
+      },
+      "writtenOn": "2012-07-26T17:15:08Z",
+      "side": 1,
+      "message": "The code has two pieces: the freq lock support that is independent of sysfs and the sysfs knobs that let you r/w the locked values.  So this feature doesn\u0027t depend on T6XXX_DEBUG_SYS; only the bit that ties into sysfs that I handled conditionally in the code.  I could add another config knob just for the sysfs bits but that\u0027s not how the original code worked.",
+      "parentUuid": "AAAAMX//+so\u003d",
+      "revId": "09e9c4019fcdb92eeb8bf9d40dd842c93a1694ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAMX//+q8\u003d",
         "filename": "drivers/gpu/arm/t6xx/kbase/src/linux/config/tpip/mali_kbase_config_exynos5.c",
         "patchSetId": 2
@@ -30,6 +48,24 @@
       "writtenOn": "2012-07-26T00:12:28Z",
       "side": 1,
       "message": "optional: For debugfs functions could we put something in the name?  I got confused and assumed this was the right function to use for all DVFS changes.\n\nI\u0027m also very surprised that there isn\u0027t a function already that sets the voltage and clock correctly.",
+      "revId": "09e9c4019fcdb92eeb8bf9d40dd842c93a1694ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAMX//9yc\u003d",
+        "filename": "drivers/gpu/arm/t6xx/kbase/src/linux/config/tpip/mali_kbase_config_exynos5.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 589,
+      "author": {
+        "id": 1000291
+      },
+      "writtenOn": "2012-07-26T17:15:08Z",
+      "side": 1,
+      "message": "I wasn\u0027t going to do it but since you prodded I\u0027ve renamed the functions with a mali_sysfs_ prefix, put the DEVICE_ATTR definitions next to the functions (normal practice) and extended the scope of CONFIG_T6XX_DEBUG_SYS to improve readability.  The sysfs code actually belongs in it\u0027s own file but my goal here was really just to make stuff usable so trying to apply some restraint.",
+      "parentUuid": "AAAAMX//+q8\u003d",
       "revId": "09e9c4019fcdb92eeb8bf9d40dd842c93a1694ab",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAMX//9yY\u003d",
+        "filename": "drivers/gpu/arm/t6xx/kbase/src/linux/config/tpip/mali_kbase_config_exynos5.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 609,
+      "author": {
+        "id": 1000291
+      },
+      "writtenOn": "2012-07-26T17:15:08Z",
+      "side": 1,
+      "message": "As above, I\u0027m trying to not make wholesale changes.",
+      "parentUuid": "AAAAMX//+rs\u003d",
+      "revId": "09e9c4019fcdb92eeb8bf9d40dd842c93a1694ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAMX//+qU\u003d",
         "filename": "drivers/gpu/arm/t6xx/kbase/src/linux/config/tpip/mali_kbase_config_exynos5.c",
         "patchSetId": 2
@@ -64,6 +118,24 @@
       "writtenOn": "2012-07-26T00:12:28Z",
       "side": 1,
       "message": "Thinking about this code it seems like a recipe asking for a crash.\n\nIf you\u0027re currently running at 533, you\u0027re going to _first_ set the voltage to .9375V and _then_ lower the frequency?  That seems like a very bad idea.\n\nIt seems like code should be figuring out whether we\u0027re moving voltage up or down.  Up-voltage should be done before the frequency change and down-voltage should be done after.",
+      "revId": "09e9c4019fcdb92eeb8bf9d40dd842c93a1694ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAMX//9yI\u003d",
+        "filename": "drivers/gpu/arm/t6xx/kbase/src/linux/config/tpip/mali_kbase_config_exynos5.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 625,
+      "author": {
+        "id": 1000291
+      },
+      "writtenOn": "2012-07-26T17:15:08Z",
+      "side": 1,
+      "message": "I don\u0027t know but it seems more likely there is a single routine somewhere that does this work correctly and we should be calling it instead of duplicating logic.  I didn\u0027t change the existing logic so maybe just add a comment for now?",
+      "parentUuid": "AAAAMX//+qU\u003d",
       "revId": "09e9c4019fcdb92eeb8bf9d40dd842c93a1694ab",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -87,6 +159,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAMX//9yU\u003d",
+        "filename": "drivers/gpu/arm/t6xx/kbase/src/linux/config/tpip/mali_kbase_config_exynos5.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 631,
+      "author": {
+        "id": 1000291
+      },
+      "writtenOn": "2012-07-26T17:15:08Z",
+      "side": 1,
+      "message": "Yes, noted in commit msg.",
+      "parentUuid": "AAAAMX//+qI\u003d",
+      "revId": "09e9c4019fcdb92eeb8bf9d40dd842c93a1694ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAMX//+sU\u003d",
         "filename": "drivers/gpu/arm/t6xx/kbase/src/linux/config/tpip/mali_kbase_config_exynos5.c",
         "patchSetId": 2
@@ -98,6 +188,24 @@
       "writtenOn": "2012-07-26T00:12:28Z",
       "side": 1,
       "message": "Did you really mean to print aclk400 here?",
+      "revId": "09e9c4019fcdb92eeb8bf9d40dd842c93a1694ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAMX//9x4\u003d",
+        "filename": "drivers/gpu/arm/t6xx/kbase/src/linux/config/tpip/mali_kbase_config_exynos5.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 632,
+      "author": {
+        "id": 1000291
+      },
+      "writtenOn": "2012-07-26T17:15:08Z",
+      "side": 1,
+      "message": "Yes, I wanted some confirmation the work was done so copied this from kbase_platform_dvfs_set_clock (which is #ifdef MALI_DVFS_DEBUG there).",
+      "parentUuid": "AAAAMX//+sU\u003d",
       "revId": "09e9c4019fcdb92eeb8bf9d40dd842c93a1694ab",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -121,6 +229,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAMX//9xM\u003d",
+        "filename": "drivers/gpu/arm/t6xx/kbase/src/linux/config/tpip/mali_kbase_config_exynos5.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1015,
+      "author": {
+        "id": 1000291
+      },
+      "writtenOn": "2012-07-26T17:15:08Z",
+      "side": 1,
+      "message": "Since there\u0027s only one possible value I just changed the code to always set_clkout_for_3d if possible.",
+      "parentUuid": "AAAAMX//+po\u003d",
+      "revId": "09e9c4019fcdb92eeb8bf9d40dd842c93a1694ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAMX//+rY\u003d",
         "filename": "drivers/gpu/arm/t6xx/kbase/src/linux/config/tpip/mali_kbase_config_exynos5.c",
         "patchSetId": 2
@@ -132,6 +258,24 @@
       "writtenOn": "2012-07-26T00:12:28Z",
       "side": 1,
       "message": "nit: technically all of these should be static, right?",
+      "revId": "09e9c4019fcdb92eeb8bf9d40dd842c93a1694ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAMX//9xE\u003d",
+        "filename": "drivers/gpu/arm/t6xx/kbase/src/linux/config/tpip/mali_kbase_config_exynos5.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1408,
+      "author": {
+        "id": 1000291
+      },
+      "writtenOn": "2012-07-26T17:15:08Z",
+      "side": 1,
+      "message": "Done for this and related functions.  OTOH a bunch of this stuff is dead code...",
+      "parentUuid": "AAAAMX//+rY\u003d",
       "revId": "09e9c4019fcdb92eeb8bf9d40dd842c93a1694ab",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
