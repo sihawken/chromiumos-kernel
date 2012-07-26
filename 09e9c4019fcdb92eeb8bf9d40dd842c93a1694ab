@@ -1,0 +1,140 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAMX//+so\u003d",
+        "filename": "drivers/gpu/arm/t6xx/kbase/Kconfig",
+        "patchSetId": 2
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2012-07-26T00:12:28Z",
+      "side": 1,
+      "message": "I\u0027m pretty sure you want to depend on T6XX_DEBUG_SYS.  That should simplify some logic in the .c file.\n\nIf you want this even without T6XX_DEBUG_SYS, maybe you want to change the \u0027default\u0027 to:\n\n default y if T6XX_DEBUG_SYS\n default n if !T6XX_DEBUG_SYS",
+      "revId": "09e9c4019fcdb92eeb8bf9d40dd842c93a1694ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAMX//+q8\u003d",
+        "filename": "drivers/gpu/arm/t6xx/kbase/src/linux/config/tpip/mali_kbase_config_exynos5.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 589,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2012-07-26T00:12:28Z",
+      "side": 1,
+      "message": "optional: For debugfs functions could we put something in the name?  I got confused and assumed this was the right function to use for all DVFS changes.\n\nI\u0027m also very surprised that there isn\u0027t a function already that sets the voltage and clock correctly.",
+      "revId": "09e9c4019fcdb92eeb8bf9d40dd842c93a1694ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAMX//+rs\u003d",
+        "filename": "drivers/gpu/arm/t6xx/kbase/src/linux/config/tpip/mali_kbase_config_exynos5.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 609,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2012-07-26T00:12:28Z",
+      "side": 1,
+      "message": "optional: I find it very annoying that this data is duplicated from mali_dvfs_infotbl.  Wouldn\u0027t it be better to use \"atoi\" and then do a for loop over that table?\n\nOptional in this CL since this isn\u0027t new code.",
+      "revId": "09e9c4019fcdb92eeb8bf9d40dd842c93a1694ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAMX//+qU\u003d",
+        "filename": "drivers/gpu/arm/t6xx/kbase/src/linux/config/tpip/mali_kbase_config_exynos5.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 625,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2012-07-26T00:12:28Z",
+      "side": 1,
+      "message": "Thinking about this code it seems like a recipe asking for a crash.\n\nIf you\u0027re currently running at 533, you\u0027re going to _first_ set the voltage to .9375V and _then_ lower the frequency?  That seems like a very bad idea.\n\nIt seems like code should be figuring out whether we\u0027re moving voltage up or down.  Up-voltage should be done before the frequency change and down-voltage should be done after.",
+      "revId": "09e9c4019fcdb92eeb8bf9d40dd842c93a1694ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAMX//+qI\u003d",
+        "filename": "drivers/gpu/arm/t6xx/kbase/src/linux/config/tpip/mali_kbase_config_exynos5.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 631,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2012-07-26T00:12:28Z",
+      "side": 1,
+      "message": "I guess old code waiting for clock stable wasn\u0027t needed?",
+      "revId": "09e9c4019fcdb92eeb8bf9d40dd842c93a1694ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAMX//+sU\u003d",
+        "filename": "drivers/gpu/arm/t6xx/kbase/src/linux/config/tpip/mali_kbase_config_exynos5.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 632,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2012-07-26T00:12:28Z",
+      "side": 1,
+      "message": "Did you really mean to print aclk400 here?",
+      "revId": "09e9c4019fcdb92eeb8bf9d40dd842c93a1694ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAMX//+po\u003d",
+        "filename": "drivers/gpu/arm/t6xx/kbase/src/linux/config/tpip/mali_kbase_config_exynos5.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1015,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2012-07-26T00:12:28Z",
+      "side": 1,
+      "message": "nit: shouldn\u0027t you be returning 0?",
+      "revId": "09e9c4019fcdb92eeb8bf9d40dd842c93a1694ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAMX//+rY\u003d",
+        "filename": "drivers/gpu/arm/t6xx/kbase/src/linux/config/tpip/mali_kbase_config_exynos5.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1408,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2012-07-26T00:12:28Z",
+      "side": 1,
+      "message": "nit: technically all of these should be static, right?",
+      "revId": "09e9c4019fcdb92eeb8bf9d40dd842c93a1694ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
