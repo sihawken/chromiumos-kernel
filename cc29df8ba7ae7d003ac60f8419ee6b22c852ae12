@@ -16,6 +16,24 @@
       "revId": "cc29df8ba7ae7d003ac60f8419ee6b22c852ae12",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAMX//9w8\u003d",
+        "filename": "drivers/input/keyboard/gpio_keys.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 335,
+      "author": {
+        "id": 1000298
+      },
+      "writtenOn": "2012-07-26T16:57:31Z",
+      "side": 1,
+      "message": "I think the ultimate solution would be a field to configure the wake edge-trigger (rising or falling) or even level that is separate from the run mode irq trigger.\n\nThat way, at run mode, you could still be interrupted for switch close and open, but in suspend (or for the pm_wakeup_event case)  only count the rising edge ones.\n\nRight now this driver (and I think the irq subsystem) doesn\u0027t support changing the edge trigger on the fly like that (we\u0027d have to change it from both trigger, to rising edge trigger in at driver suspend.\n\nAnyway, all of that probably is a completely separate patch.\n\nI haven\u0027t tested this too extensively just yet... Just did the test case described in the summary (without an actual suspend) will try this morning.",
+      "parentUuid": "AAAAMX//94M\u003d",
+      "revId": "cc29df8ba7ae7d003ac60f8419ee6b22c852ae12",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
