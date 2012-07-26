@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAMX//94M\u003d",
+        "filename": "drivers/input/keyboard/gpio_keys.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 335,
+      "author": {
+        "id": 1000214
+      },
+      "writtenOn": "2012-07-26T15:30:07Z",
+      "side": 1,
+      "message": "Should we consider the button state?  drivers/acpi/button.c checks the lid state is open and only sends a wake event for that.  Although i realize this is a more generic function which also covers other events than lid.\n\nWhile I believe sending a wake event on lid close is safe (the wake event gets generated before powerd starts processing so it will get the wakeup_count after its been incremented.  In your test case of open/close of the lid did the device suspend in between and then wake?",
+      "revId": "cc29df8ba7ae7d003ac60f8419ee6b22c852ae12",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
