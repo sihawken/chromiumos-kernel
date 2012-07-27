@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAMX//8N0\u003d",
+        "filename": "drivers/gpu/arm/t6xx/kbase/src/linux/config/tpip/mali_kbase_config_exynos5.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 644,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2012-07-27T21:35:00Z",
+      "side": 1,
+      "message": "still think it\u0027s bizarre that you\u0027re printing sclk_g3d and calling at aclk400 (a whole different thing), but I guess it\u0027s OK?",
+      "revId": "c79ea46f401d909684c0ed603de671e0167f5189",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAMX//8OQ\u003d",
+        "filename": "drivers/gpu/arm/t6xx/kbase/src/linux/config/tpip/mali_kbase_config_exynos5.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 1162,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2012-07-27T21:35:00Z",
+      "side": 1,
+      "message": "Where is this called?",
+      "revId": "c79ea46f401d909684c0ed603de671e0167f5189",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAMX//8OI\u003d",
+        "filename": "drivers/gpu/arm/t6xx/kbase/src/linux/config/tpip/mali_kbase_config_exynos5.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 1206,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2012-07-27T21:35:00Z",
+      "side": 1,
+      "message": "optional nit: to make things cleaner, could move:\n\n #endif /* CONFIG_T6XX_DVFS */\n\nto just guard \"dev_attr_dvfs\".  That makes function definitions.",
+      "revId": "c79ea46f401d909684c0ed603de671e0167f5189",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAMX//8O4\u003d",
+        "filename": "drivers/gpu/arm/t6xx/kbase/src/linux/config/tpip/mali_kbase_config_exynos5.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 1416,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2012-07-27T21:35:00Z",
+      "side": 1,
+      "message": "nit: didn\u0027t fix this unsigned?",
+      "revId": "c79ea46f401d909684c0ed603de671e0167f5189",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
