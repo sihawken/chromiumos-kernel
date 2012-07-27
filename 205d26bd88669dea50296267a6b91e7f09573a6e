@@ -1,0 +1,140 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAMX//8bU\u003d",
+        "filename": "drivers/gpu/arm/t6xx/kbase/src/linux/config/tpip/mali_kbase_config_exynos5.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 603,
+      "author": {
+        "id": 1000153
+      },
+      "writtenOn": "2012-07-27T19:11:21Z",
+      "side": 1,
+      "message": "maybe KERN_DEBUG ?  also want some indication of what function is printing these error messages (use __func__) ?",
+      "revId": "205d26bd88669dea50296267a6b91e7f09573a6e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAMX//8YY\u003d",
+        "filename": "drivers/gpu/arm/t6xx/kbase/src/linux/config/tpip/mali_kbase_config_exynos5.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 641,
+      "author": {
+        "id": 1000153
+      },
+      "writtenOn": "2012-07-27T19:11:21Z",
+      "side": 1,
+      "message": "same as above KERN_DEBUG and want function name",
+      "revId": "205d26bd88669dea50296267a6b91e7f09573a6e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAMX//8Yc\u003d",
+        "filename": "drivers/gpu/arm/t6xx/kbase/src/linux/config/tpip/mali_kbase_config_exynos5.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1016,
+      "author": {
+        "id": 1000153
+      },
+      "writtenOn": "2012-07-27T19:11:21Z",
+      "side": 1,
+      "message": "KERN_DEBUG",
+      "revId": "205d26bd88669dea50296267a6b91e7f09573a6e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAMX//8Yw\u003d",
+        "filename": "drivers/gpu/arm/t6xx/kbase/src/linux/config/tpip/mali_kbase_config_exynos5.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1062,
+      "author": {
+        "id": 1000153
+      },
+      "writtenOn": "2012-07-27T19:11:21Z",
+      "side": 1,
+      "message": "KERN_INFO",
+      "revId": "205d26bd88669dea50296267a6b91e7f09573a6e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAMX//8Y0\u003d",
+        "filename": "drivers/gpu/arm/t6xx/kbase/src/linux/config/tpip/mali_kbase_config_exynos5.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1068,
+      "author": {
+        "id": 1000153
+      },
+      "writtenOn": "2012-07-27T19:11:21Z",
+      "side": 1,
+      "message": "KERN_DEBUG or maybe KERN_WARN",
+      "revId": "205d26bd88669dea50296267a6b91e7f09573a6e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAMX//8Yk\u003d",
+        "filename": "drivers/gpu/arm/t6xx/kbase/src/linux/config/tpip/mali_kbase_config_exynos5.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1071,
+      "author": {
+        "id": 1000153
+      },
+      "writtenOn": "2012-07-27T19:11:21Z",
+      "side": 1,
+      "message": "KERN_INFO",
+      "revId": "205d26bd88669dea50296267a6b91e7f09573a6e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAMX//8Yg\u003d",
+        "filename": "drivers/gpu/arm/t6xx/kbase/src/linux/config/tpip/mali_kbase_config_exynos5.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1074,
+      "author": {
+        "id": 1000153
+      },
+      "writtenOn": "2012-07-27T19:11:21Z",
+      "side": 1,
+      "message": "KERN_DEBUG",
+      "revId": "205d26bd88669dea50296267a6b91e7f09573a6e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAMX//8Zw\u003d",
+        "filename": "drivers/gpu/arm/t6xx/kbase/src/linux/config/tpip/mali_kbase_config_exynos5.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1088,
+      "author": {
+        "id": 1000153
+      },
+      "writtenOn": "2012-07-27T19:11:21Z",
+      "side": 1,
+      "message": "unnecessary initialization? mali_get_dvfs_upper_locked_freq should return -1 if it\u0027s disabled",
+      "revId": "205d26bd88669dea50296267a6b91e7f09573a6e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

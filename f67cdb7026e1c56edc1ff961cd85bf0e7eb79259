@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAMX//8cQ\u003d",
+        "filename": "drivers/gpu/arm/t6xx/kbase/src/linux/config/tpip/mali_kbase_config_exynos5.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1000153
+      },
+      "writtenOn": "2012-07-27T19:11:21Z",
+      "side": 0,
+      "message": "It doesn\u0027t look like these two functions ever get called or referenced anywhere, should we just remove the implementations along with these prototypes?",
+      "revId": "f67cdb7026e1c56edc1ff961cd85bf0e7eb79259",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
