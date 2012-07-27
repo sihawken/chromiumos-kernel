@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAMX//8G8\u003d",
+        "filename": "arch/arm/boot/dts/cros5250-common.dtsi",
+        "patchSetId": 2
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1000214
+      },
+      "writtenOn": "2012-07-27T22:44:18Z",
+      "side": 1,
+      "message": "We\u0027ll still need to send the savestate command on suspend either way.  Without risking resume delays (send and receive a response on i2c during resume path) I\u0027m not sure if there\u0027s a way to find out what state it ended up in.  It will make the resume logic more complicated but if we want to have one set of code do both we can.  However I\u0027d recommend that as a later CL",
+      "parentUuid": "AAAAMX//8TA\u003d",
+      "revId": "2ed3a5355ae68482fe98d0accda3c7266a58ee63",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAMX//8S8\u003d",
         "filename": "drivers/char/tpm/tpm.c",
         "patchSetId": 2
@@ -36,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAMX//8Go\u003d",
+        "filename": "drivers/char/tpm/tpm.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1387,
+      "author": {
+        "id": 1000214
+      },
+      "writtenOn": "2012-07-27T22:44:18Z",
+      "side": 1,
+      "message": "yup.  will fix.",
+      "parentUuid": "AAAAMX//8S8\u003d",
+      "revId": "2ed3a5355ae68482fe98d0accda3c7266a58ee63",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAMX//8SY\u003d",
         "filename": "drivers/char/tpm/tpm.c",
         "patchSetId": 2
@@ -47,6 +83,24 @@
       "writtenOn": "2012-07-27T22:27:02Z",
       "side": 1,
       "message": "It\u0027s possible that we might want a dev_warn() in the _opposite_ side of the \"if\" statement.  I was hoping for something like:\n\nTry to restore state.  \n* If it succeeds, give a warning that you\u0027re running an insecure device.\n* If it fails, that\u0027s great!  It means that the device was locked.  Keep going.\n\nIs that possible?",
+      "revId": "2ed3a5355ae68482fe98d0accda3c7266a58ee63",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAMX//8Gg\u003d",
+        "filename": "drivers/char/tpm/tpm.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1392,
+      "author": {
+        "id": 1000214
+      },
+      "writtenOn": "2012-07-27T22:44:18Z",
+      "side": 1,
+      "message": "There could be other way the command might fail, but we can assume it\u0027d failed due to not having slept for now and try that.\n\nI\u0027m not really sure what a dev_warn about insecure device would mean.  Who would actually see that message and react to it?",
+      "parentUuid": "AAAAMX//8SY\u003d",
       "revId": "2ed3a5355ae68482fe98d0accda3c7266a58ee63",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
