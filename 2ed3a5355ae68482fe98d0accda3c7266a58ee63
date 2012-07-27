@@ -55,6 +55,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAMX//8BU\u003d",
+        "filename": "arch/arm/boot/dts/cros5250-common.dtsi",
+        "patchSetId": 2
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1000214
+      },
+      "writtenOn": "2012-07-27T23:13:33Z",
+      "side": 1,
+      "message": "Yes but not tonight.",
+      "parentUuid": "AAAAMX//8Fw\u003d",
+      "revId": "2ed3a5355ae68482fe98d0accda3c7266a58ee63",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAMX//8S8\u003d",
         "filename": "drivers/char/tpm/tpm.c",
         "patchSetId": 2
