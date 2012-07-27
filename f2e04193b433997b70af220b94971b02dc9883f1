@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAMX//8IM\u003d",
+        "filename": "sound/soc/samsung/hdmi_audio.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 404,
+      "author": {
+        "id": 1000994
+      },
+      "writtenOn": "2012-07-27T22:29:28Z",
+      "side": 1,
+      "message": "This limits \"plugin\" to hdmi_plugin?  If each plugin was responsible for setting this then how would you add a second?",
+      "revId": "f2e04193b433997b70af220b94971b02dc9883f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
