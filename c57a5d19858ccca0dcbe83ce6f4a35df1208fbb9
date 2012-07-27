@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAMX///Os\u003d",
+        "filename": "drivers/gpu/arm/t6xx/kbase/src/linux/config/tpip/mali_kbase_config_exynos5.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 1868,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2012-07-27T22:30:31Z",
+      "side": 1,
+      "message": "I was talking about removing this comment here, since we\u0027re not actually replacing the \"action\" line with this one anymore...",
+      "revId": "c57a5d19858ccca0dcbe83ce6f4a35df1208fbb9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
