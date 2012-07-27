@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAMX//8PE\u003d",
+        "filename": "drivers/gpu/drm/exynos/exynos_hdmi.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 2277,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2012-07-27T21:17:17Z",
+      "side": 1,
+      "message": "This can be derived from the device tree, don\u0027t require it to come from platform_data.\n\nSince exynos5 only does device tree, you can fill it in from there (of_machine_is_compatible(\"samsung,exynos5250\"))",
+      "revId": "c399e3461e2c33f01c9442cdacb9720bc648ee1d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
