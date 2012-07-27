@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAMX//8Fw\u003d",
+        "filename": "arch/arm/boot/dts/cros5250-common.dtsi",
+        "patchSetId": 2
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2012-07-27T22:55:14Z",
+      "side": 1,
+      "message": "Can it be done asynchronously in the resume case?  It seems like bringing the TPM out of resume isn\u0027t time critical, is it?",
+      "parentUuid": "AAAAMX//8G8\u003d",
+      "revId": "2ed3a5355ae68482fe98d0accda3c7266a58ee63",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAMX//8S8\u003d",
         "filename": "drivers/char/tpm/tpm.c",
         "patchSetId": 2
@@ -101,6 +119,24 @@
       "side": 1,
       "message": "There could be other way the command might fail, but we can assume it\u0027d failed due to not having slept for now and try that.\n\nI\u0027m not really sure what a dev_warn about insecure device would mean.  Who would actually see that message and react to it?",
       "parentUuid": "AAAAMX//8SY\u003d",
+      "revId": "2ed3a5355ae68482fe98d0accda3c7266a58ee63",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAMX//8Fo\u003d",
+        "filename": "drivers/char/tpm/tpm.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1392,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2012-07-27T22:55:14Z",
+      "side": 1,
+      "message": "Who sees any warning?\n\nIn this case it would just be nice for someone to be able to see that their system was in an unexpected state when debugging, I guess...",
+      "parentUuid": "AAAAMX//8Gg\u003d",
       "revId": "2ed3a5355ae68482fe98d0accda3c7266a58ee63",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
