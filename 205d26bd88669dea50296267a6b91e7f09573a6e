@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAMX//8U4\u003d",
+        "filename": "drivers/gpu/arm/t6xx/kbase/src/linux/config/tpip/mali_kbase_config_exynos5.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 603,
+      "author": {
+        "id": 1000291
+      },
+      "writtenOn": "2012-07-27T20:45:20Z",
+      "side": 1,
+      "message": "switched to pr_* throughout",
+      "parentUuid": "AAAAMX//8bU\u003d",
+      "revId": "205d26bd88669dea50296267a6b91e7f09573a6e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAMX//8YY\u003d",
         "filename": "drivers/gpu/arm/t6xx/kbase/src/linux/config/tpip/mali_kbase_config_exynos5.c",
         "patchSetId": 3
@@ -30,6 +48,24 @@
       "writtenOn": "2012-07-27T19:11:21Z",
       "side": 1,
       "message": "same as above KERN_DEBUG and want function name",
+      "revId": "205d26bd88669dea50296267a6b91e7f09573a6e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAMX//8TU\u003d",
+        "filename": "drivers/gpu/arm/t6xx/kbase/src/linux/config/tpip/mali_kbase_config_exynos5.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 641,
+      "author": {
+        "id": 1000291
+      },
+      "writtenOn": "2012-07-27T20:45:20Z",
+      "side": 1,
+      "message": "used pr_info but don\u0027t want function name as this is printed in response to echo xxx \u003e clock so should be clearly a confirmation.",
+      "parentUuid": "AAAAMX//8YY\u003d",
       "revId": "205d26bd88669dea50296267a6b91e7f09573a6e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAMX//8Uk\u003d",
+        "filename": "drivers/gpu/arm/t6xx/kbase/src/linux/config/tpip/mali_kbase_config_exynos5.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1016,
+      "author": {
+        "id": 1000291
+      },
+      "writtenOn": "2012-07-27T20:45:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "AAAAMX//8Yc\u003d",
+      "revId": "205d26bd88669dea50296267a6b91e7f09573a6e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAMX//8Yw\u003d",
         "filename": "drivers/gpu/arm/t6xx/kbase/src/linux/config/tpip/mali_kbase_config_exynos5.c",
         "patchSetId": 3
@@ -64,6 +118,24 @@
       "writtenOn": "2012-07-27T19:11:21Z",
       "side": 1,
       "message": "KERN_INFO",
+      "revId": "205d26bd88669dea50296267a6b91e7f09573a6e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAMX//8Ug\u003d",
+        "filename": "drivers/gpu/arm/t6xx/kbase/src/linux/config/tpip/mali_kbase_config_exynos5.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1062,
+      "author": {
+        "id": 1000291
+      },
+      "writtenOn": "2012-07-27T20:45:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "AAAAMX//8Yw\u003d",
       "revId": "205d26bd88669dea50296267a6b91e7f09573a6e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -87,6 +159,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAMX//8Uc\u003d",
+        "filename": "drivers/gpu/arm/t6xx/kbase/src/linux/config/tpip/mali_kbase_config_exynos5.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1068,
+      "author": {
+        "id": 1000291
+      },
+      "writtenOn": "2012-07-27T20:45:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "AAAAMX//8Y0\u003d",
+      "revId": "205d26bd88669dea50296267a6b91e7f09573a6e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAMX//8Yk\u003d",
         "filename": "drivers/gpu/arm/t6xx/kbase/src/linux/config/tpip/mali_kbase_config_exynos5.c",
         "patchSetId": 3
@@ -98,6 +188,24 @@
       "writtenOn": "2012-07-27T19:11:21Z",
       "side": 1,
       "message": "KERN_INFO",
+      "revId": "205d26bd88669dea50296267a6b91e7f09573a6e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAMX//8UY\u003d",
+        "filename": "drivers/gpu/arm/t6xx/kbase/src/linux/config/tpip/mali_kbase_config_exynos5.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1071,
+      "author": {
+        "id": 1000291
+      },
+      "writtenOn": "2012-07-27T20:45:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "AAAAMX//8Yk\u003d",
       "revId": "205d26bd88669dea50296267a6b91e7f09573a6e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -121,6 +229,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAMX//8UU\u003d",
+        "filename": "drivers/gpu/arm/t6xx/kbase/src/linux/config/tpip/mali_kbase_config_exynos5.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1074,
+      "author": {
+        "id": 1000291
+      },
+      "writtenOn": "2012-07-27T20:45:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "AAAAMX//8Yg\u003d",
+      "revId": "205d26bd88669dea50296267a6b91e7f09573a6e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAMX//8Zw\u003d",
         "filename": "drivers/gpu/arm/t6xx/kbase/src/linux/config/tpip/mali_kbase_config_exynos5.c",
         "patchSetId": 3
@@ -132,6 +258,24 @@
       "writtenOn": "2012-07-27T19:11:21Z",
       "side": 1,
       "message": "unnecessary initialization? mali_get_dvfs_upper_locked_freq should return -1 if it\u0027s disabled",
+      "revId": "205d26bd88669dea50296267a6b91e7f09573a6e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAMX//8UQ\u003d",
+        "filename": "drivers/gpu/arm/t6xx/kbase/src/linux/config/tpip/mali_kbase_config_exynos5.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1088,
+      "author": {
+        "id": 1000291
+      },
+      "writtenOn": "2012-07-27T20:45:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "AAAAMX//8Zw\u003d",
       "revId": "205d26bd88669dea50296267a6b91e7f09573a6e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
