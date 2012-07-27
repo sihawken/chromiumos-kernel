@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAMX//8TA\u003d",
+        "filename": "arch/arm/boot/dts/cros5250-common.dtsi",
+        "patchSetId": 2
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2012-07-27T22:27:02Z",
+      "side": 1,
+      "message": "So removing this will break things once we get the hardware fix in, right?  is there any way to be more dynamic about this?  ...just re-init the TPM if we notice that it needs it?",
+      "revId": "2ed3a5355ae68482fe98d0accda3c7266a58ee63",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAMX//8S8\u003d",
+        "filename": "drivers/char/tpm/tpm.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1387,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2012-07-27T22:27:02Z",
+      "side": 1,
+      "message": "Confusing string.  Isn\u0027t this the resume path.  paste-o?",
+      "revId": "2ed3a5355ae68482fe98d0accda3c7266a58ee63",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAMX//8SY\u003d",
+        "filename": "drivers/char/tpm/tpm.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1392,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2012-07-27T22:27:02Z",
+      "side": 1,
+      "message": "It\u0027s possible that we might want a dev_warn() in the _opposite_ side of the \"if\" statement.  I was hoping for something like:\n\nTry to restore state.  \n* If it succeeds, give a warning that you\u0027re running an insecure device.\n* If it fails, that\u0027s great!  It means that the device was locked.  Keep going.\n\nIs that possible?",
+      "revId": "2ed3a5355ae68482fe98d0accda3c7266a58ee63",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
