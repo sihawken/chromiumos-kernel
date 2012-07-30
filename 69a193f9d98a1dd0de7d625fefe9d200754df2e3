@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAOn///no\u003d",
+        "filename": "drivers/char/tpm/tpm_tis_i2c.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 685,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2012-07-30T17:17:27Z",
+      "side": 1,
+      "message": "Shouldn\u0027t you be checking the error code here?",
+      "revId": "69a193f9d98a1dd0de7d625fefe9d200754df2e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAOn///mQ\u003d",
+        "filename": "drivers/char/tpm/tpm_tis_i2c.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 688,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2012-07-30T17:17:27Z",
+      "side": 1,
+      "message": "I\u0027d anticipate that we\u0027ll have a period when we\u0027ll need to support both new boards (that don\u0027t accidentally reset the TPM during sleep) and old boards for a little while.  Might want to remove this error case, then?\n\nIf we wanted to make this code more permanent (and wanted it to not screw up any other ARM boards), I guess we could add a quirk that the tpm might get reset during suspend and we could turn that on.  ...but probably not worth it at this point...",
+      "revId": "69a193f9d98a1dd0de7d625fefe9d200754df2e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
