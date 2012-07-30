@@ -2,6 +2,40 @@
   "comments": [
     {
       "key": {
+        "uuid": "AAAAOn///ws\u003d",
+        "filename": "drivers/gpu/arm/t6xx/kbase/Kconfig",
+        "patchSetId": 4
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1001590
+      },
+      "writtenOn": "2012-07-30T13:50:39Z",
+      "side": 1,
+      "message": "Probably should depend on MALI_EXPERT?",
+      "revId": "c79ea46f401d909684c0ed603de671e0167f5189",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAOn///wo\u003d",
+        "filename": "drivers/gpu/arm/t6xx/kbase/Kconfig",
+        "patchSetId": 4
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1001590
+      },
+      "writtenOn": "2012-07-30T13:50:39Z",
+      "side": 1,
+      "message": "This may need to be more precise - there are a number of sysfs files created by the core kbase code that this CONFIG option does not affect - this only affects the platform specific file.",
+      "revId": "c79ea46f401d909684c0ed603de671e0167f5189",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAMX//8N0\u003d",
         "filename": "drivers/gpu/arm/t6xx/kbase/src/linux/config/tpip/mali_kbase_config_exynos5.c",
         "patchSetId": 4
