@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAOn///lw\u003d",
+        "filename": "drivers/char/tpm/tpm_tis_i2c.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 685,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2012-07-30T17:25:59Z",
+      "side": 1,
+      "message": "Still would be better to add the test since the other code could change.\n\n...but as you said: this code is temporary so not worth spinning.",
+      "parentUuid": "AAAAOn///mE\u003d",
+      "revId": "69a193f9d98a1dd0de7d625fefe9d200754df2e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAOn///mQ\u003d",
         "filename": "drivers/char/tpm/tpm_tis_i2c.c",
         "patchSetId": 4
@@ -66,6 +84,24 @@
       "side": 1,
       "message": "I\u0027m inclined to leave this in for the short term and take it out once we get later versions in.  As this is new code, its most at risk now of there being an error in logic or functionality and I\u0027d like us to not visibly fail.  This way if someone reports an error we\u0027ll have some log messages to use while debugging and we can suppress later.",
       "parentUuid": "AAAAOn///mQ\u003d",
+      "revId": "69a193f9d98a1dd0de7d625fefe9d200754df2e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAOn///ls\u003d",
+        "filename": "drivers/char/tpm/tpm_tis_i2c.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 688,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2012-07-30T17:25:59Z",
+      "side": 1,
+      "message": "Fair enough.",
+      "parentUuid": "AAAAOn///l8\u003d",
       "revId": "69a193f9d98a1dd0de7d625fefe9d200754df2e3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
