@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAOn///k8\u003d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2012-07-30T17:44:20Z",
+      "side": 1,
+      "message": "BUG\u003dchrome-os-partner:11688",
+      "revId": "8540c114e20f1252f7a4baf4f2afaf220a4c4f2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAOn///k0\u003d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2012-07-30T17:44:20Z",
+      "side": 1,
+      "message": "TEST\u003d only works with future CLs too...",
+      "revId": "8540c114e20f1252f7a4baf4f2afaf220a4c4f2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
