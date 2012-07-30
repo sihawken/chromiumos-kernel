@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAOn///mE\u003d",
+        "filename": "drivers/char/tpm/tpm_tis_i2c.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 685,
+      "author": {
+        "id": 1000214
+      },
+      "writtenOn": "2012-07-30T17:23:44Z",
+      "side": 1,
+      "message": "Technically probably.  However the only case that function returns non-zero is if dev_get_drvdata(dev) returns NULL and we already checked for that.  I can add the check in but given the hacky and specific nature of this code didn\u0027t seem necessary.\n\ntpm_continue_selftest_nocheck is a void function so no check needed for it.  I can add a check here but it should never actually execute unless the main tpm driver gets modified.",
+      "parentUuid": "AAAAOn///no\u003d",
+      "revId": "69a193f9d98a1dd0de7d625fefe9d200754df2e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAOn///mQ\u003d",
         "filename": "drivers/char/tpm/tpm_tis_i2c.c",
         "patchSetId": 4
@@ -30,6 +48,24 @@
       "writtenOn": "2012-07-30T17:17:27Z",
       "side": 1,
       "message": "I\u0027d anticipate that we\u0027ll have a period when we\u0027ll need to support both new boards (that don\u0027t accidentally reset the TPM during sleep) and old boards for a little while.  Might want to remove this error case, then?\n\nIf we wanted to make this code more permanent (and wanted it to not screw up any other ARM boards), I guess we could add a quirk that the tpm might get reset during suspend and we could turn that on.  ...but probably not worth it at this point...",
+      "revId": "69a193f9d98a1dd0de7d625fefe9d200754df2e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAOn///l8\u003d",
+        "filename": "drivers/char/tpm/tpm_tis_i2c.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 688,
+      "author": {
+        "id": 1000214
+      },
+      "writtenOn": "2012-07-30T17:23:44Z",
+      "side": 1,
+      "message": "I\u0027m inclined to leave this in for the short term and take it out once we get later versions in.  As this is new code, its most at risk now of there being an error in logic or functionality and I\u0027d like us to not visibly fail.  This way if someone reports an error we\u0027ll have some log messages to use while debugging and we can suppress later.",
+      "parentUuid": "AAAAOn///mQ\u003d",
       "revId": "69a193f9d98a1dd0de7d625fefe9d200754df2e3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
