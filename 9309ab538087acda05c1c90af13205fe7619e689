@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAO3///hU\u003d",
+        "filename": "drivers/i2c/busses/i2c-s3c2410.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 687,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2012-07-31T16:40:48Z",
+      "side": 1,
+      "message": "I\u0027m not convinced that you\u0027re right here.  From my reading of the manual, it says that the special bit for HDMI is that you\u0027re supposed to set bit 4 to 0 when you\u0027re done.  Here it looks like you\u0027re clearing bit 5.  What did I miss?",
+      "revId": "9309ab538087acda05c1c90af13205fe7619e689",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
