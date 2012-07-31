@@ -821,10 +821,6 @@ static int exynos_iommu_attach_device(struct iommu_domain *domain,
 		return 0;
 	}
 
-	ret = pm_runtime_get_sync(data->sysmmu);
-	if (ret < 0)
-		return ret;
-
 	ret = 0;
 
 	spin_lock_irqsave(&priv->lock, flags);
