@@ -55,6 +55,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAPH///MI\u003d",
+        "filename": "drivers/gpu/arm/t6xx/kbase/Kconfig",
+        "patchSetId": 4
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1001783
+      },
+      "writtenOn": "2012-08-01T11:13:10Z",
+      "side": 1,
+      "message": "I think it is right to have T6XX_DEBUG_SYS here.\nMALI_EXPERT is only intended for features that go beyond the standard user needs",
+      "parentUuid": "AAAAPH///M8\u003d",
+      "revId": "c79ea46f401d909684c0ed603de671e0167f5189",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAOn///wo\u003d",
         "filename": "drivers/gpu/arm/t6xx/kbase/Kconfig",
         "patchSetId": 4
@@ -102,6 +120,41 @@
       "side": 1,
       "message": "Sure, I see your point. Perhaps we could look at adding such a config value for kbase, again a point for Gabriele. Obviously such an addition is a change of interface as far as we are concerned (by which I count the platform config as *using* the interface, as it is not our code).\n\nFor now though I would have thought it\u0027d be better making it clear it only affects a very limited set of sysfs that affect the integration.",
       "parentUuid": "AAAAOn///mU\u003d",
+      "revId": "c79ea46f401d909684c0ed603de671e0167f5189",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAPH///Lw\u003d",
+        "filename": "drivers/gpu/arm/t6xx/kbase/Kconfig",
+        "patchSetId": 4
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1001783
+      },
+      "writtenOn": "2012-08-01T11:13:10Z",
+      "side": 1,
+      "message": "I think David is right here for now. I also see Sam point and I think it could be useful to have a common option for all sysfs support. I\u0027ve added Ronald to let him comment about feasibility and priority of this option",
+      "parentUuid": "AAAAPH///M4\u003d",
+      "revId": "c79ea46f401d909684c0ed603de671e0167f5189",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAPH///Ls\u003d",
+        "filename": "drivers/gpu/arm/t6xx/kbase/src/common/mali_kbase_pm_metrics.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1001783
+      },
+      "writtenOn": "2012-08-01T11:13:10Z",
+      "side": 1,
+      "message": "BUG: you cannot retrieve this state without calling\nosk_spinlock_irq_lock(\u0026kbdev-\u003epm.metrics.lock);",
       "revId": "c79ea46f401d909684c0ed603de671e0167f5189",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
