@@ -16,6 +16,24 @@
       "revId": "438a70174063dbd967b6b102bfbeb512630c2a2e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAPH///Co\u003d",
+        "filename": "arch/arm/mach-exynos/mach-exynos5-dt.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 620,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2012-08-01T15:48:56Z",
+      "side": 1,
+      "message": "Grmbl, no there is no guarantee we just seem to have lucked out.\n\nDo we need a full 90ms sleep here, or can we do with less? It\u0027s directly on critical boot path which is why I tried to avoid actually waiting for it.\n\nWhat parts of the DP driver init needs this to be up?",
+      "parentUuid": "AAAAPH///DQ\u003d",
+      "revId": "438a70174063dbd967b6b102bfbeb512630c2a2e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
