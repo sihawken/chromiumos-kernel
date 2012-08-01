@@ -770,6 +770,13 @@ int security_kernel_module_request(char *kmod_name)
 	return security_ops->kernel_module_request(kmod_name);
 }
 
+int security_kernel_module_init(void __user *umod,
+				      unsigned long len,
+				      const char __user *uargs)
+{
+	return security_ops->kernel_module_init(umod, len, uargs);
+}
+
 int security_task_fix_setuid(struct cred *new, const struct cred *old,
 			     int flags)
 {

@@ -30,6 +30,8 @@
 #define EIOCBQUEUED	529	/* iocb queued, will get completion event */
 #define EIOCBRETRY	530	/* iocb queued, will trigger a retry */
 
+#define ECHROMEOS	600	/* ChromeOS magic error code */
+
 #endif
 
 #endif
