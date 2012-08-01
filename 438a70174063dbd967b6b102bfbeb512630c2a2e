@@ -34,6 +34,24 @@
       "revId": "438a70174063dbd967b6b102bfbeb512630c2a2e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAPH///CU\u003d",
+        "filename": "arch/arm/mach-exynos/mach-exynos5-dt.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 620,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2012-08-01T16:02:53Z",
+      "side": 1,
+      "message": "Strictly speaking, this is the smallest delay we can tolerate. Since the HPD line on the bridge is unreliable (it glitches for some number of ms before the bridge is up), we need to wait for the maximum time it can take for the bridge to initialize.\n\nIf the bridge is not up, the hotplug detection will fail, it\u0027s pretty early in the init.\n\nI think the right way to do this is to initialize DP driver without a panel (it just goes away on init if nothing is connected right now). Then we can move all of the bridge code into a separate driver. To handle the HPD unreliability in this setup, we\u0027d need to move the 90ms delay into the DP driver as a de-glitching step when we detect a panel has been attached.",
+      "parentUuid": "AAAAPH///Co\u003d",
+      "revId": "438a70174063dbd967b6b102bfbeb512630c2a2e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
