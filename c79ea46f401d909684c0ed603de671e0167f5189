@@ -144,6 +144,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAPH//+6M\u003d",
+        "filename": "drivers/gpu/arm/t6xx/kbase/Kconfig",
+        "patchSetId": 4
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1001992
+      },
+      "writtenOn": "2012-08-01T17:28:14Z",
+      "side": 1,
+      "message": "A global sysfs knob sounds reasonable to me.",
+      "parentUuid": "AAAAPH///Lw\u003d",
+      "revId": "c79ea46f401d909684c0ed603de671e0167f5189",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAPH///Ls\u003d",
         "filename": "drivers/gpu/arm/t6xx/kbase/src/common/mali_kbase_pm_metrics.c",
         "patchSetId": 4
