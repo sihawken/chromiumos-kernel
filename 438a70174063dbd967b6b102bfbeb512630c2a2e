@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAPH///DQ\u003d",
+        "filename": "arch/arm/mach-exynos/mach-exynos5-dt.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 620,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2012-08-01T15:43:11Z",
+      "side": 1,
+      "message": "This needs to happen before the dp driver runs its init, is that still guaranteed?",
+      "revId": "438a70174063dbd967b6b102bfbeb512630c2a2e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
