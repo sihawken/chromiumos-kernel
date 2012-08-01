@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAPH///M8\u003d",
+        "filename": "drivers/gpu/arm/t6xx/kbase/Kconfig",
+        "patchSetId": 4
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1001590
+      },
+      "writtenOn": "2012-08-01T09:59:54Z",
+      "side": 1,
+      "message": "The T6XX_* naming seems to be what used by the config values for the platform abstraction.  As I understand it MALI_EXPERT is designed to classify the mali options that aren\u0027t useful for a \u0027normal\u0027 end user, such as MALI_DEBUG.\n\nBut I\u0027ll let Gabriele have a say on this :).",
+      "parentUuid": "AAAAOn///mo\u003d",
+      "revId": "c79ea46f401d909684c0ed603de671e0167f5189",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAOn///wo\u003d",
         "filename": "drivers/gpu/arm/t6xx/kbase/Kconfig",
         "patchSetId": 4
@@ -66,6 +84,24 @@
       "side": 1,
       "message": "I see more sysfs support mali_kbase_core_linux.c; is that what you\u0027re referring to?  There should be one config knob that enables all sysfs support; if that\u0027s not the case then it would be good to fix that but it can be done separately.  I intentionally left the specifics out here to simplify adding/removing sysfs files.  I suspect most people reading this description won\u0027t care about the difference between kbase and other parts of the driver and if all sysfs support is unified under a single config knob kbase will be irrelevant.\n\nRemember all these changes came about because I turned on T6XX_DEBUG_SYS and found the code didn\u0027t compile, then didn\u0027t work right.  I\u0027m just trying to get it into usable form.",
       "parentUuid": "AAAAOn///wo\u003d",
+      "revId": "c79ea46f401d909684c0ed603de671e0167f5189",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAPH///M4\u003d",
+        "filename": "drivers/gpu/arm/t6xx/kbase/Kconfig",
+        "patchSetId": 4
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1001590
+      },
+      "writtenOn": "2012-08-01T09:59:54Z",
+      "side": 1,
+      "message": "Sure, I see your point. Perhaps we could look at adding such a config value for kbase, again a point for Gabriele. Obviously such an addition is a change of interface as far as we are concerned (by which I count the platform config as *using* the interface, as it is not our code).\n\nFor now though I would have thought it\u0027d be better making it clear it only affects a very limited set of sysfs that affect the integration.",
+      "parentUuid": "AAAAOn///mU\u003d",
       "revId": "c79ea46f401d909684c0ed603de671e0167f5189",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
