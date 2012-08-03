@@ -646,9 +646,17 @@ void arm_dma_free(struct device *dev, size_t size, void *cpu_addr,
 
 	if (arch_is_coherent() || nommu()) {
 		__dma_free_buffer(page, size);
+
+/* FIXME : if __dma_alloc() is called with GFP_ATOMIC flag , then memory is
+ * allocated by __alloc_from_pool() , later when arm_dma_free() is called
+ * and if CMA is not enabled ( which is our case )then __dma_free_remap()
+ * will be called INSTEAD of __free_from_pool() because of which
+ * there is a crash in  Xhxi_mem_cleanup() */
+#if 0
 	} else if (!IS_ENABLED(CONFIG_CMA)) {
 		__dma_free_remap(cpu_addr, size);
 		__dma_free_buffer(page, size);
+#endif
 	} else {
 		if (__free_from_pool(cpu_addr, size))
 			return;
