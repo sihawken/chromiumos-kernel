@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAPH//7Tc\u003d",
+        "filename": "drivers/video/exynos/exynos_dp_core.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 908,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2012-08-06T21:19:50Z",
+      "side": 1,
+      "message": "The rest of the file abstracts all exynos register twiddling to exynos_dp_reg.c. In fact, the bitmasks for HOTPLUG_CHG, HPD_LOST, \u0026 PLUG are defined in exynos_dp_reg.h which is inaccessible from here.\n\nShould I move things around to facilitate this?",
+      "parentUuid": "AAAAPH//7fA\u003d",
+      "revId": "d921b657adc94878f341bbb13416947bf5db83cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAPH//7fM\u003d",
         "filename": "drivers/video/exynos/exynos_dp_core.c",
         "patchSetId": 3
