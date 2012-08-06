@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAPH//79I\u003d",
+        "filename": "drivers/tty/serial/samsung.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 991,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2012-08-06T03:32:11Z",
+      "side": 1,
+      "message": "Ideally it would be nice to have a comment here why this isn\u0027t done with CONFIG_SAMSUNG_PM_DEBUG. Please add such a one-liner when upstreaming.",
+      "revId": "a5472a8a4ac7dda719e5bc961bb190a4e0a03c50",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
