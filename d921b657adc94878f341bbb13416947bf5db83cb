@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAPH//7H4\u003d",
+        "filename": "drivers/video/exynos/exynos_dp_core.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 908,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2012-08-06T22:39:57Z",
+      "side": 1,
+      "message": "No, I guess it makes more sense to go with current overabstraction.",
+      "parentUuid": "AAAAPH//7Tc\u003d",
+      "revId": "d921b657adc94878f341bbb13416947bf5db83cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAPH//7fM\u003d",
         "filename": "drivers/video/exynos/exynos_dp_core.c",
         "patchSetId": 3
