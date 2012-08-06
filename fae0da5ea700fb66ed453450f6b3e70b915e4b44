@@ -1,0 +1,106 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAPH//7e0\u003d",
+        "filename": "drivers/auxdisplay/Kconfig",
+        "patchSetId": 2
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2012-08-06T18:58:49Z",
+      "side": 1,
+      "message": "n is the default by default, no need to specify it.",
+      "revId": "fae0da5ea700fb66ed453450f6b3e70b915e4b44",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAPH//7eo\u003d",
+        "filename": "drivers/auxdisplay/ptn3460.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2012-08-06T18:58:49Z",
+      "side": 1,
+      "message": "We normally add regular google copyright to kernel files, since \"The Chromium OS Authors\" don\u0027t exist outside of our project.",
+      "revId": "fae0da5ea700fb66ed453450f6b3e70b915e4b44",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAPH//7eg\u003d",
+        "filename": "drivers/auxdisplay/ptn3460.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2012-08-06T18:58:49Z",
+      "side": 1,
+      "message": "That\u0027s supposed to be the normal case when the device is registered on a legacy board. Just use that, and in case it\u0027s not set, call a function that allocates and initializes it.",
+      "revId": "fae0da5ea700fb66ed453450f6b3e70b915e4b44",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAPH//7eQ\u003d",
+        "filename": "drivers/auxdisplay/ptn3460.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2012-08-06T18:58:49Z",
+      "side": 1,
+      "message": "These bindings need to be documented under Documentation/devicetre/bindings/\n\nIt also should have a more human-readable name. powerdown-gpio and reset-gpio below is more like it.",
+      "revId": "fae0da5ea700fb66ed453450f6b3e70b915e4b44",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAPH//7eY\u003d",
+        "filename": "drivers/auxdisplay/ptn3460.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2012-08-06T18:58:49Z",
+      "side": 1,
+      "message": "\u003e 0",
+      "revId": "fae0da5ea700fb66ed453450f6b3e70b915e4b44",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAPH//7eU\u003d",
+        "filename": "drivers/auxdisplay/ptn3460.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2012-08-06T18:58:49Z",
+      "side": 1,
+      "message": "\u003e 0",
+      "revId": "fae0da5ea700fb66ed453450f6b3e70b915e4b44",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
