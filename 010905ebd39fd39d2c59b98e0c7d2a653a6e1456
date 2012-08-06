@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAPH//79A\u003d",
+        "filename": "arch/arm/plat-samsung/pm.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2012-08-06T03:33:52Z",
+      "side": 1,
+      "message": "#include \u003clinux/console.h\u003e instead",
+      "revId": "010905ebd39fd39d2c59b98e0c7d2a653a6e1456",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAPH//788\u003d",
+        "filename": "arch/arm/plat-samsung/pm.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2012-08-06T03:33:52Z",
+      "side": 1,
+      "message": "if (console_suspend_enabled)\n    return;\n\n[old function]",
+      "revId": "010905ebd39fd39d2c59b98e0c7d2a653a6e1456",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
