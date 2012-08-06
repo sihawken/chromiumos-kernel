@@ -1,0 +1,123 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAPH//6/U\u003d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2012-08-06T23:39:41Z",
+      "side": 1,
+      "message": "Is this upstream? If not, CHROMIUM: prefix",
+      "revId": "1a7d8ed1f43ec1d986f38c647d7aca054683e1bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAPH//6/Y\u003d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2012-08-06T23:39:41Z",
+      "side": 1,
+      "message": "Please add BUG/TEST",
+      "revId": "1a7d8ed1f43ec1d986f38c647d7aca054683e1bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAPH//6+w\u003d",
+        "filename": "drivers/gpu/drm/i915/intel_adaptive_backlight.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2012-08-06T23:39:41Z",
+      "side": 1,
+      "message": "On kernel code, copyright Google makes more sense.",
+      "revId": "1a7d8ed1f43ec1d986f38c647d7aca054683e1bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAPH//6+c\u003d",
+        "filename": "drivers/gpu/drm/i915/intel_adaptive_backlight.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2012-08-06T23:39:41Z",
+      "side": 1,
+      "message": "I\u0027d rather have a variable assignment instead of two write call sites.\n\nI.e.\n\n  u32 reg;\n\n  reg \u003d ENH_HIST_ENABLE | ENH_MODIF_TBL_ENABLE | ENH_PIPE(pipe) | HIST_MODE_YUV | ENH_MODE_ADDITIVE;\n\n  if (INTEL_INFO(dev)-\u003egen \u003d\u003d 7)\n    reg \u0026\u003d ~ENH_MODE_TBL_ENABLE;\n\n...\n\nOr should you do a RMW on the register instead of reconstructing it?",
+      "revId": "1a7d8ed1f43ec1d986f38c647d7aca054683e1bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAPH//69c\u003d",
+        "filename": "drivers/gpu/drm/i915/intel_adaptive_backlight.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2012-08-06T23:39:41Z",
+      "side": 1,
+      "message": "A quick note why you need these workarounds would be nice btw",
+      "revId": "1a7d8ed1f43ec1d986f38c647d7aca054683e1bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAPH//69k\u003d",
+        "filename": "drivers/gpu/drm/i915/intel_adaptive_backlight.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2012-08-06T23:39:41Z",
+      "side": 1,
+      "message": "do return here and save a level of indentation on the else side.",
+      "revId": "1a7d8ed1f43ec1d986f38c647d7aca054683e1bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAPH//69I\u003d",
+        "filename": "drivers/gpu/drm/i915/intel_adaptive_backlight.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 218,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2012-08-06T23:39:41Z",
+      "side": 1,
+      "message": "Looks like the block above should be broken out to a helper function instead",
+      "revId": "1a7d8ed1f43ec1d986f38c647d7aca054683e1bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
