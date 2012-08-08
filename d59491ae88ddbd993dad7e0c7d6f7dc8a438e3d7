@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAPH//4no\u003d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1000356
+      },
+      "writtenOn": "2012-08-08T23:39:11Z",
+      "side": 1,
+      "message": "Again, why is this necessary ?",
+      "revId": "d59491ae88ddbd993dad7e0c7d6f7dc8a438e3d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
