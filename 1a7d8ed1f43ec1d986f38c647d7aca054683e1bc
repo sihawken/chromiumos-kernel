@@ -53,6 +53,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAPH//5eE\u003d",
+        "filename": "drivers/gpu/drm/i915/intel_adaptive_backlight.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2012-08-08T22:41:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "AAAAPH//6+w\u003d",
+      "revId": "1a7d8ed1f43ec1d986f38c647d7aca054683e1bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAPH//6+c\u003d",
         "filename": "drivers/gpu/drm/i915/intel_adaptive_backlight.c",
         "patchSetId": 2
@@ -64,6 +82,24 @@
       "writtenOn": "2012-08-06T23:39:41Z",
       "side": 1,
       "message": "I\u0027d rather have a variable assignment instead of two write call sites.\n\nI.e.\n\n  u32 reg;\n\n  reg \u003d ENH_HIST_ENABLE | ENH_MODIF_TBL_ENABLE | ENH_PIPE(pipe) | HIST_MODE_YUV | ENH_MODE_ADDITIVE;\n\n  if (INTEL_INFO(dev)-\u003egen \u003d\u003d 7)\n    reg \u0026\u003d ~ENH_MODE_TBL_ENABLE;\n\n...\n\nOr should you do a RMW on the register instead of reconstructing it?",
+      "revId": "1a7d8ed1f43ec1d986f38c647d7aca054683e1bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAPH//5eI\u003d",
+        "filename": "drivers/gpu/drm/i915/intel_adaptive_backlight.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2012-08-08T22:41:59Z",
+      "side": 1,
+      "message": "Done. No RMW, as the writes/reads have very subtle side effects :)",
+      "parentUuid": "AAAAPH//6+c\u003d",
       "revId": "1a7d8ed1f43ec1d986f38c647d7aca054683e1bc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -87,6 +123,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAPH//5eM\u003d",
+        "filename": "drivers/gpu/drm/i915/intel_adaptive_backlight.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2012-08-08T22:41:59Z",
+      "side": 1,
+      "message": "The explanation is at the top of the file. I expanded it.",
+      "parentUuid": "AAAAPH//69c\u003d",
+      "revId": "1a7d8ed1f43ec1d986f38c647d7aca054683e1bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAPH//69k\u003d",
         "filename": "drivers/gpu/drm/i915/intel_adaptive_backlight.c",
         "patchSetId": 2
@@ -98,6 +152,24 @@
       "writtenOn": "2012-08-06T23:39:41Z",
       "side": 1,
       "message": "do return here and save a level of indentation on the else side.",
+      "revId": "1a7d8ed1f43ec1d986f38c647d7aca054683e1bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAPH//5dI\u003d",
+        "filename": "drivers/gpu/drm/i915/intel_adaptive_backlight.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2012-08-08T22:41:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "AAAAPH//69k\u003d",
       "revId": "1a7d8ed1f43ec1d986f38c647d7aca054683e1bc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -121,6 +193,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAPH//5b0\u003d",
+        "filename": "drivers/gpu/drm/i915/intel_adaptive_backlight.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 218,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2012-08-08T22:41:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "AAAAPH//69I\u003d",
+      "revId": "1a7d8ed1f43ec1d986f38c647d7aca054683e1bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAPH//6YA\u003d",
         "filename": "drivers/gpu/drm/i915/intel_adaptive_backlight.c",
         "patchSetId": 2
@@ -132,6 +222,24 @@
       "writtenOn": "2012-08-07T17:00:06Z",
       "side": 1,
       "message": "Can this be called only if the backlight_correction_level has changed instead of on every interrupt?",
+      "revId": "1a7d8ed1f43ec1d986f38c647d7aca054683e1bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAPH//4sI\u003d",
+        "filename": "drivers/gpu/drm/i915/intel_adaptive_backlight.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 285,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2012-08-08T22:41:59Z",
+      "side": 1,
+      "message": "Did that, plus a bit of extra refactoring. It\u0027s more readable now.",
+      "parentUuid": "AAAAPH//6YA\u003d",
       "revId": "1a7d8ed1f43ec1d986f38c647d7aca054683e1bc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
