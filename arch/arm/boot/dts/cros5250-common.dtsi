@@ -460,4 +460,12 @@
 			gpio-key,wakeup;
 		};
 	};
+
+	charger-detect {
+		compatible = "gpio-charger";
+		gpio-charger,name = "gpio-charger";
+		gpio-charger,type = "MAINS";
+		gpio-charger,active_low;
+		gpio = <&gpb3 2 0 0x10000 0>;
+	};
 };

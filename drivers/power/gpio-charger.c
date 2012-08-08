@@ -68,6 +68,78 @@ static enum power_supply_property gpio_charger_properties[] = {
 	POWER_SUPPLY_PROP_ONLINE,
 };
 
+#if defined(CONFIG_OF)
+
+#include <linux/of_device.h>
+#include <linux/of_gpio.h>
+
+static const struct of_device_id gpio_charger_dt_ids[] = {
+	{ .compatible = "gpio-charger" },
+	{ }
+};
+MODULE_DEVICE_TABLE(of, gpio_charger_dt_ids);
+
+#else
+#define gpio_charger_dt_ids NULL
+#endif
+
+struct gpio_charger_platform_data *gpio_of_read_pdata(
+		struct platform_device *pdev)
+{
+	struct device_node *of_node = pdev->dev.of_node;
+	struct gpio_charger_platform_data *pdata = pdev->dev.platform_data;
+	u32 prop;
+	const char *prop_str;
+
+	/* If platform data is already set, use it. */
+	if (pdata)
+		return pdata;
+
+	/* Verify this driver matches this device. */
+	if (!of_node)
+		return NULL;
+
+	/* Check for essential properties. */
+	if (!of_get_property(of_node, "gpio", NULL))
+		goto of_out;
+
+	pdata = devm_kzalloc(&pdev->dev,
+			     sizeof(struct gpio_charger_platform_data),
+			     GFP_KERNEL);
+	if (!pdata)
+		goto of_out;
+
+	if (!of_property_read_string(of_node, "gpio-charger,name", &prop_str))
+		pdata->name = prop_str;
+	else
+		pdata->name = "gpio-charger";
+
+	if (!of_property_read_string(of_node, "gpio-charger,type", &prop_str)) {
+		if (strstr(prop_str, "BATTERY"))
+			pdata->type = POWER_SUPPLY_TYPE_BATTERY;
+		else if (strstr(prop_str, "UPS"))
+			pdata->type = POWER_SUPPLY_TYPE_UPS;
+		else if (strstr(prop_str, "MAINS"))
+			pdata->type = POWER_SUPPLY_TYPE_MAINS;
+		else if (strstr(prop_str, "USB"))
+			pdata->type = POWER_SUPPLY_TYPE_USB;
+		else if (strstr(prop_str, "USB_DCP"))
+			pdata->type = POWER_SUPPLY_TYPE_USB_DCP;
+		else if (strstr(prop_str, "USB_CDP"))
+			pdata->type = POWER_SUPPLY_TYPE_USB_CDP;
+		else if (strstr(prop_str, "USB_ACA"))
+			pdata->type = POWER_SUPPLY_TYPE_USB_ACA;
+		else
+			pdata->type = POWER_SUPPLY_TYPE_UNKNOWN;
+	}
+	pdata->gpio = of_get_named_gpio(of_node, "gpio", 0);
+	if (!of_property_read_u32(of_node, "gpio-charger,active_low", &prop))
+		pdata->gpio_active_low = prop;
+
+of_out:
+	return pdata;
+}
+
 static int __devinit gpio_charger_probe(struct platform_device *pdev)
 {
 	const struct gpio_charger_platform_data *pdata = pdev->dev.platform_data;
@@ -75,6 +147,9 @@ static int __devinit gpio_charger_probe(struct platform_device *pdev)
 	struct power_supply *charger;
 	int ret;
 	int irq;
+
+	if (gpio_charger_dt_ids)
+		pdata = gpio_of_read_pdata(pdev);
 
 	if (!pdata) {
 		dev_err(&pdev->dev, "No platform data\n");
