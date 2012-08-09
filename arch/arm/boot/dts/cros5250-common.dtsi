@@ -460,4 +460,10 @@
 			gpio-key,wakeup;
 		};
 	};
+
+	charger-detect {
+		compatible = "gpio-charger";
+		gpio-charger,type = <3>;
+		gpio = <&gpf0 2 0 0 0>;
+	};
 };
