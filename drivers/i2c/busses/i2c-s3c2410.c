@@ -46,7 +46,7 @@
 
 /* Treat S3C2410 as baseline hardware, anything else is supported via quirks */
 #define QUIRK_S3C2440		(1 << 0)
-#define QUIRK_HDMIPHY		(1 << 1)
+#define QUIRK_STOP_IRQ		(1 << 1)
 #define QUIRK_NO_GPIO		(1 << 2)
 
 /* i2c controller state */
@@ -110,7 +110,8 @@ static struct platform_device_id s3c24xx_driver_ids[] = {
 		.driver_data	= QUIRK_S3C2440,
 	}, {
 		.name		= "s3c2440-hdmiphy-i2c",
-		.driver_data	= QUIRK_S3C2440 | QUIRK_HDMIPHY | QUIRK_NO_GPIO,
+		.driver_data	= QUIRK_S3C2440 | QUIRK_STOP_IRQ |
+				  QUIRK_NO_GPIO,
 	}, { },
 };
 MODULE_DEVICE_TABLE(platform, s3c24xx_driver_ids);
@@ -120,7 +121,7 @@ static const struct of_device_id s3c24xx_i2c_match[] = {
 	{ .compatible = "samsung,s3c2410-i2c", .data = (void *)0 },
 	{ .compatible = "samsung,s3c2440-i2c", .data = (void *)QUIRK_S3C2440 },
 	{ .compatible = "samsung,s3c2440-hdmiphy-i2c",
-	  .data = (void *)(QUIRK_S3C2440 | QUIRK_HDMIPHY | QUIRK_NO_GPIO) },
+	  .data = (void *)(QUIRK_S3C2440 | QUIRK_STOP_IRQ | QUIRK_NO_GPIO) },
 	{},
 };
 MODULE_DEVICE_TABLE(of, s3c24xx_i2c_match);
@@ -335,8 +336,8 @@ static inline void s3c24xx_i2c_stop(struct s3c24xx_i2c *i2c, int ret)
 
 	i2c->state = STATE_STOP;
 
-	/* For QUIRK_HDMIPHY, leave interrupts enabled to detect end of STOP */
-	if (!(i2c->quirks & QUIRK_HDMIPHY)) {
+	/* For QUIRK_STOP_IRQ, leave interrupts enabled to detect end of STOP */
+	if (!(i2c->quirks & QUIRK_STOP_IRQ)) {
 		s3c24xx_i2c_master_complete(i2c, ret);
 		s3c24xx_i2c_disable_irq(i2c);
 	}
@@ -394,10 +395,10 @@ static int i2c_s3c_irq_nextbyte(struct s3c24xx_i2c *i2c, unsigned long iicstat)
 
 	case STATE_STOP:
 		/*
-		 * When a QUIRK_HDMIPHY i2c is done generating a STOP, it emits
+		 * When a QUIRK_STOP_IRQ i2c is done generating a STOP, it emits
 		 * another irq to be used for disabling the bus.
 		 */
-		if (i2c->quirks & QUIRK_HDMIPHY) {
+		if (i2c->quirks & QUIRK_STOP_IRQ) {
 			s3c24xx_i2c_disable_bus(i2c);
 			s3c24xx_i2c_master_complete(i2c, ret);
 		} else {
@@ -597,13 +598,6 @@ static int s3c24xx_i2c_set_master(struct s3c24xx_i2c *i2c)
 	unsigned long iicstat;
 	int timeout = 400;
 
-	/* the timeout for HDMIPHY is reduced to 10 ms because
-	 * the hangup is expected to happen, so waiting 400 ms
-	 * causes only unnecessary system hangup
-	 */
-	if (i2c->quirks & QUIRK_HDMIPHY)
-		timeout = 10;
-
 	while (timeout-- > 0) {
 		iicstat = readl(i2c->regs + S3C2410_IICSTAT);
 
@@ -611,15 +605,6 @@ static int s3c24xx_i2c_set_master(struct s3c24xx_i2c *i2c)
 			return 0;
 
 		msleep(1);
-	}
-
-	/* hang-up of bus dedicated for HDMIPHY occurred, resetting */
-	if (i2c->quirks & QUIRK_HDMIPHY) {
-		writel(0, i2c->regs + S3C2410_IICCON);
-		writel(0, i2c->regs + S3C2410_IICSTAT);
-		writel(0, i2c->regs + S3C2410_IICDS);
-
-		return 0;
 	}
 
 	return -ETIMEDOUT;
