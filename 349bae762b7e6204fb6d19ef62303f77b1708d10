@@ -1,0 +1,106 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAPH//2Fc\u003d",
+        "filename": "drivers/gpu/drm/exynos/exynos_hdmi.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 837,
+      "author": {
+        "id": 1000094
+      },
+      "writtenOn": "2012-08-11T03:58:06Z",
+      "side": 1,
+      "message": "Do we understand the .conf bundle for the phy config?\n\nAre you sure that the pixel_clock is good enough to make the entries unique (or that the magic values only depend on the pixel clock)? This is certainly the case for what is currently defined, but looking in the video/modedb.c vesa and cea modes I see several modes that share a pixel clock even though the x and y sizes differ.\n\nProbably ok for now, but something to think about.",
+      "revId": "349bae762b7e6204fb6d19ef62303f77b1708d10",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAPH//2FY\u003d",
+        "filename": "drivers/gpu/drm/exynos/exynos_hdmi.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 841,
+      "author": {
+        "id": 1000094
+      },
+      "writtenOn": "2012-08-11T03:58:06Z",
+      "side": 1,
+      "message": "Should this be -EINVAL? (Or you need to change hdmi_v14_check_timing)",
+      "revId": "349bae762b7e6204fb6d19ef62303f77b1708d10",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAPH//2FI\u003d",
+        "filename": "drivers/gpu/drm/exynos/exynos_hdmi.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 848,
+      "author": {
+        "id": 1000094
+      },
+      "writtenOn": "2012-08-11T03:58:06Z",
+      "side": 1,
+      "message": "Should this have a comment on eventual removal (like the code below)?",
+      "revId": "349bae762b7e6204fb6d19ef62303f77b1708d10",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAPH//2FU\u003d",
+        "filename": "drivers/gpu/drm/exynos/exynos_hdmi.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 852,
+      "author": {
+        "id": 1000094
+      },
+      "writtenOn": "2012-08-11T03:58:06Z",
+      "side": 1,
+      "message": "If you don\u0027t change find_hdmiphy_conf, I think this should be\n\nreturn ret \u003c 0 ? -EINVAL : 0;",
+      "revId": "349bae762b7e6204fb6d19ef62303f77b1708d10",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAPH//2FM\u003d",
+        "filename": "drivers/gpu/drm/exynos/exynos_hdmi.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1544,
+      "author": {
+        "id": 1000094
+      },
+      "writtenOn": "2012-08-11T03:58:06Z",
+      "side": 1,
+      "message": "Check or assert that num_bytes \u003c\u003d 4 before the loop?",
+      "revId": "349bae762b7e6204fb6d19ef62303f77b1708d10",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAPH//2FE\u003d",
+        "filename": "drivers/gpu/drm/exynos/exynos_hdmi.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1609,
+      "author": {
+        "id": 1000094
+      },
+      "writtenOn": "2012-08-11T03:58:06Z",
+      "side": 1,
+      "message": "Any idea why 0x233 for all modes?",
+      "revId": "349bae762b7e6204fb6d19ef62303f77b1708d10",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
