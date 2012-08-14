@@ -27,6 +27,8 @@
 #include <plat/regs-adc.h>
 #include <plat/adc.h>
 
+#include "../iio.h"
+
 /* This driver is designed to control the usage of the ADC block between
  * the touchscreen and any other drivers that may need to use it, such as
  * the hwmon driver.
@@ -78,6 +80,7 @@ struct adc_device {
 
 	int			 irq;
 	struct regulator	*vdd;
+	struct s3c_adc_client	*iio_client;
 
 	enum s3c_cpu_type	cpu;
 };
@@ -254,6 +257,26 @@ err:
 }
 EXPORT_SYMBOL_GPL(s3c_adc_read);
 
+static int s3c_read_raw(struct iio_dev *indio_dev,
+				struct iio_chan_spec const *chan,
+				int *val,
+				int *val2,
+				long mask)
+{
+	struct adc_device *adc = iio_priv(indio_dev);
+
+	if (mask == 0) {
+
+		mutex_lock(&indio_dev->mlock);
+		*val = s3c_adc_read(adc->iio_client, chan->channel);
+		mutex_unlock(&indio_dev->mlock);
+
+		return IIO_VAL_INT;
+	}
+
+	return -EINVAL;
+}
+
 static void s3c_adc_default_select(struct s3c_adc_client *client,
 				   unsigned select)
 {
@@ -389,19 +412,46 @@ static enum s3c_cpu_type s3c_adc_get_cpu(struct platform_device *pdev)
 	return platform_get_device_id(pdev)->driver_data;
 }
 
+static const struct iio_info s3c_adc_iio_info = {
+	.read_raw = &s3c_read_raw,
+	.driver_module = THIS_MODULE,
+};
+
+#define S3C_ADC_CHANNEL(_index) {		\
+	.type = IIO_VOLTAGE,			\
+	.indexed = 1,				\
+	.channel = _index,			\
+	.address = _index,			\
+	.scan_index = _index,			\
+}
+
+static struct iio_chan_spec s3c_adc_iio_channels[] = {
+	S3C_ADC_CHANNEL(0),
+	S3C_ADC_CHANNEL(1),
+	S3C_ADC_CHANNEL(2),
+	S3C_ADC_CHANNEL(3),
+	S3C_ADC_CHANNEL(4),
+	S3C_ADC_CHANNEL(5),
+	S3C_ADC_CHANNEL(6),
+	S3C_ADC_CHANNEL(7),
+};
+
 static int s3c_adc_probe(struct platform_device *pdev)
 {
 	struct device *dev = &pdev->dev;
 	struct adc_device *adc;
 	struct resource *regs;
+	struct iio_dev *iodev = NULL;
 	int ret;
 	unsigned tmp;
 
-	adc = kzalloc(sizeof(struct adc_device), GFP_KERNEL);
-	if (adc == NULL) {
-		dev_err(dev, "failed to allocate adc_device\n");
+	iodev = iio_allocate_device(sizeof(struct adc_device));
+	if (!iodev) {
+		dev_err(&pdev->dev, "failed allocating iio device\n");
 		return -ENOMEM;
 	}
+
+	adc = iio_priv(iodev);
 
 	spin_lock_init(&adc->lock);
 
@@ -476,10 +526,32 @@ static int s3c_adc_probe(struct platform_device *pdev)
 	dev_info(dev, "attached adc driver\n");
 
 	platform_set_drvdata(pdev, adc);
+
+	adc->iio_client = s3c_adc_register(pdev, NULL, NULL, 0);
+	if (IS_ERR(adc->iio_client)) {
+		ret = PTR_ERR(adc->iio_client);
+		goto err_clkenable;
+	}
+
+	iodev->name = pdev->name;
+	iodev->dev.parent = &pdev->dev;
+	iodev->info = &s3c_adc_iio_info;
+	iodev->modes = INDIO_DIRECT_MODE;
+	iodev->channels = s3c_adc_iio_channels;
+	iodev->num_channels = ARRAY_SIZE(s3c_adc_iio_channels);
+
+	ret = iio_device_register(iodev);
+	if (ret)
+		goto err_iioclient;
+
 	adc_dev = adc;
 
 	return 0;
 
+ err_iioclient:
+	s3c_adc_release(adc->iio_client);
+ err_clkenable:
+	clk_disable(adc->clk);
  err_ioremap:
 	iounmap(adc->regs);
  err_clk:
