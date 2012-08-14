@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAPH//0lM\u003d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2012-08-14T14:55:30Z",
+      "side": 1,
+      "message": "Could the EC still talk to the battery during suspend?  AKA: I want to make sure that the CPU isn\u0027t driving this this line when you use this mode.",
+      "revId": "e0b0cca1ddba54174192b85f4eb8778f8583f2ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
