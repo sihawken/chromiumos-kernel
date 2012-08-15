@@ -2,6 +2,74 @@
   "comments": [
     {
       "key": {
+        "uuid": "AAAAPH//zeA\u003d",
+        "filename": "arch/arm/boot/dts/cros5250-common.dtsi",
+        "patchSetId": 2
+      },
+      "lineNbr": 251,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2012-08-15T05:19:36Z",
+      "side": 1,
+      "message": "I think this should be VBAT instead.",
+      "revId": "1f5cd8c0eaf6a5f7155c30da1db076bbf6aa8d75",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAPH//zd8\u003d",
+        "filename": "arch/arm/boot/dts/cros5250-common.dtsi",
+        "patchSetId": 2
+      },
+      "lineNbr": 253,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2012-08-15T05:19:36Z",
+      "side": 1,
+      "message": "what\u0027s vinchg, and where is it used?",
+      "revId": "1f5cd8c0eaf6a5f7155c30da1db076bbf6aa8d75",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAPH//zd4\u003d",
+        "filename": "arch/arm/boot/dts/cros5250-common.dtsi",
+        "patchSetId": 2
+      },
+      "lineNbr": 254,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2012-08-15T05:19:36Z",
+      "side": 1,
+      "message": "don\u0027t abbreviate property names like this.\n\nActually, the interrupt specifier should not be on the charger node like this, it should be on the tps65090 node, since there\u0027s only one line from the MFD to the AP.\n\nYou might have to implement an interrupt controller in the MFD if you need different subdrivers to register separate interrupt sources based on the source bits.",
+      "revId": "1f5cd8c0eaf6a5f7155c30da1db076bbf6aa8d75",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAPH//zeE\u003d",
+        "filename": "drivers/power/tps65090-charger.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2012-08-15T05:19:36Z",
+      "side": 1,
+      "message": "As I said in the PSA last week, please use Google copyright.",
+      "revId": "1f5cd8c0eaf6a5f7155c30da1db076bbf6aa8d75",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAPH//znk\u003d",
         "filename": "drivers/power/tps65090-charger.c",
         "patchSetId": 2
