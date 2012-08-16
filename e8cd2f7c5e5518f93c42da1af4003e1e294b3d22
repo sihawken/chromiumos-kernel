@@ -121,6 +121,40 @@
     },
     {
       "key": {
+        "uuid": "AAAAPH//yQE\u003d",
+        "filename": "arch/arm/mach-exynos/asv-5250.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2012-08-16T04:57:07Z",
+      "side": 1,
+      "message": "So, this one lot is how many chips, and do we even have any of them in our products? Do we need this check here in our code base or is this just something left over from bringup?\n\nWill there be other lots in the future with the same problem?",
+      "revId": "e8cd2f7c5e5518f93c42da1af4003e1e294b3d22",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAPH//yPw\u003d",
+        "filename": "arch/arm/mach-exynos/asv-5250.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 167,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2012-08-16T04:57:07Z",
+      "side": 1,
+      "message": "This variable is never used outside of this one test. It\u0027s a file-global variable. Get rid of it and just add the call here.",
+      "revId": "e8cd2f7c5e5518f93c42da1af4003e1e294b3d22",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAPH//z94\u003d",
         "filename": "arch/arm/mach-exynos/asv.c",
         "patchSetId": 2
@@ -132,6 +166,74 @@
       "writtenOn": "2012-08-14T22:17:36Z",
       "side": 1,
       "message": "what\u0027s the point in allocating a static struct that\u0027s not exposed outside this file and only exists for the duration of exynos4_asvi_init?",
+      "revId": "e8cd2f7c5e5518f93c42da1af4003e1e294b3d22",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAPH//yPY\u003d",
+        "filename": "arch/arm/mach-exynos/asv.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2012-08-16T04:57:07Z",
+      "side": 1,
+      "message": "If this is shared between exynos 4 and 5, don\u0027t name it 4, just call things exynos_*.",
+      "revId": "e8cd2f7c5e5518f93c42da1af4003e1e294b3d22",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAPH//yPQ\u003d",
+        "filename": "arch/arm/mach-exynos/asv.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2012-08-16T04:57:07Z",
+      "side": 1,
+      "message": "So, it\u0027s hardcoded to 5250 now? This is sloppy, given the name of the function.",
+      "revId": "e8cd2f7c5e5518f93c42da1af4003e1e294b3d22",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAPH//yOs\u003d",
+        "filename": "arch/arm/mach-exynos/asv.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2012-08-16T04:57:07Z",
+      "side": 1,
+      "message": "This whole file makes no sense at all. It\u0027s just a wrapper that calls the 5250 driver, and then calls each function that it fills in in that driver.\n\nInstead, just do all these things in an initcall in the 5250 module instead. This is just a useless extra layer.",
+      "revId": "e8cd2f7c5e5518f93c42da1af4003e1e294b3d22",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAPH//yOo\u003d",
+        "filename": "arch/arm/mach-exynos/include/mach/asv.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2012-08-16T04:57:07Z",
+      "side": 1,
+      "message": "If the driver moves to be a single-file driver, then there is no need to keep this include file separate. Just add the struct definition to the C file.",
       "revId": "e8cd2f7c5e5518f93c42da1af4003e1e294b3d22",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -166,6 +268,24 @@
       "writtenOn": "2012-08-14T22:17:36Z",
       "side": 1,
       "message": "why are these globals and not part of struct samsung_asv or some other struct that\u0027s returned by exynos5250_asv_*?",
+      "revId": "e8cd2f7c5e5518f93c42da1af4003e1e294b3d22",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAPH//yN0\u003d",
+        "filename": "arch/arm/mach-exynos/include/mach/asv.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2012-08-16T04:57:07Z",
+      "side": 1,
+      "message": "See my comments on the next patch in the series as well.\n\nWhat is exynos_lot_id encoding? I\u0027ve seen it set to \"1\", but no actual lot number.\n\nWhat does HPM and IDS mean? Please provide small comments with descriptions for someone generally familiar with the technology but not Samsung\u0027s terms.",
+      "parentUuid": "AAAAPH//z+M\u003d",
       "revId": "e8cd2f7c5e5518f93c42da1af4003e1e294b3d22",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
