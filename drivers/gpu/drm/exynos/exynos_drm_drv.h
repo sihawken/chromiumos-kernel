@@ -342,6 +342,7 @@ struct exynos_drm_crtc {
 	struct exynos_drm_overlay	overlay;
 	unsigned int			pipe;
 	unsigned int			dpms;
+	atomic_t			flip_pending;
 };
 
 #define to_exynos_fb(x)	container_of(x, struct exynos_drm_fb, fb)
