@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAPH//yzQ\u003d",
+        "filename": "arch/arm/boot/dts/cros5250-common.dtsi",
+        "patchSetId": 2
+      },
+      "lineNbr": 251,
+      "author": {
+        "id": 1000329
+      },
+      "writtenOn": "2012-08-16T21:49:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "AAAAPH//zeA\u003d",
+      "revId": "1f5cd8c0eaf6a5f7155c30da1db076bbf6aa8d75",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAPH//zd8\u003d",
         "filename": "arch/arm/boot/dts/cros5250-common.dtsi",
         "patchSetId": 2
@@ -30,6 +48,24 @@
       "writtenOn": "2012-08-15T05:19:36Z",
       "side": 1,
       "message": "what\u0027s vinchg, and where is it used?",
+      "revId": "1f5cd8c0eaf6a5f7155c30da1db076bbf6aa8d75",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAPH//yzU\u003d",
+        "filename": "arch/arm/boot/dts/cros5250-common.dtsi",
+        "patchSetId": 2
+      },
+      "lineNbr": 253,
+      "author": {
+        "id": 1000329
+      },
+      "writtenOn": "2012-08-16T21:49:59Z",
+      "side": 1,
+      "message": "Used by tps65090-regulator driver.",
+      "parentUuid": "AAAAPH//zd8\u003d",
       "revId": "1f5cd8c0eaf6a5f7155c30da1db076bbf6aa8d75",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAPH//yzk\u003d",
+        "filename": "arch/arm/boot/dts/cros5250-common.dtsi",
+        "patchSetId": 2
+      },
+      "lineNbr": 254,
+      "author": {
+        "id": 1000329
+      },
+      "writtenOn": "2012-08-16T21:49:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "AAAAPH//zd4\u003d",
+      "revId": "1f5cd8c0eaf6a5f7155c30da1db076bbf6aa8d75",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAPH//zeE\u003d",
         "filename": "drivers/power/tps65090-charger.c",
         "patchSetId": 2
@@ -70,6 +124,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAPH//yzM\u003d",
+        "filename": "drivers/power/tps65090-charger.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1000329
+      },
+      "writtenOn": "2012-08-16T21:49:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "AAAAPH//zeE\u003d",
+      "revId": "1f5cd8c0eaf6a5f7155c30da1db076bbf6aa8d75",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAPH//znk\u003d",
         "filename": "drivers/power/tps65090-charger.c",
         "patchSetId": 2
@@ -81,6 +153,24 @@
       "writtenOn": "2012-08-15T01:39:16Z",
       "side": 1,
       "message": "It\u0027s odd that this is called battery in a charger driver. Shouldn\u0027t this be \"charger\" ?",
+      "revId": "1f5cd8c0eaf6a5f7155c30da1db076bbf6aa8d75",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAPH//xWs\u003d",
+        "filename": "drivers/power/tps65090-charger.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1000329
+      },
+      "writtenOn": "2012-08-16T21:49:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "AAAAPH//znk\u003d",
       "revId": "1f5cd8c0eaf6a5f7155c30da1db076bbf6aa8d75",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
