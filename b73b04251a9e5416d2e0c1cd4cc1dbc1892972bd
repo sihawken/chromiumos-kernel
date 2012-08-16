@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAPH//x1M\u003d",
+        "filename": "drivers/platform/arm/chromeos_arm.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 274,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2012-08-16T16:40:57Z",
+      "side": 1,
+      "message": "This should use of_get_named_gpio_flags() and not a separate property (see comment on the dtsi change)",
+      "revId": "b73b04251a9e5416d2e0c1cd4cc1dbc1892972bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
