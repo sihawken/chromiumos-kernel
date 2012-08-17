@@ -16,6 +16,23 @@
       "revId": "d53c524249b538d3584773a4033bca9e5a151384",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAPX//+es\u003d",
+        "filename": "arch/arm/boot/dts/cros5250-common.dtsi",
+        "patchSetId": 3
+      },
+      "lineNbr": 467,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2012-08-17T20:12:33Z",
+      "side": 0,
+      "message": "This is still not fixed",
+      "revId": "d53c524249b538d3584773a4033bca9e5a151384",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
