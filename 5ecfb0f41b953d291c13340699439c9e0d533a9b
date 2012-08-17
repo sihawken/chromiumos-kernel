@@ -16,6 +16,24 @@
       "revId": "5ecfb0f41b953d291c13340699439c9e0d533a9b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAPX///Ag\u003d",
+        "filename": "drivers/mmc/host/dw_mmc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 865,
+      "author": {
+        "id": 1001369
+      },
+      "writtenOn": "2012-08-17T15:36:51Z",
+      "side": 1,
+      "message": "yet to check that if cd_gpio is always set to low when card is detected in general.\nolof, any comment on this?",
+      "parentUuid": "AAAAPX///Ew\u003d",
+      "revId": "5ecfb0f41b953d291c13340699439c9e0d533a9b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
