@@ -19,6 +19,57 @@
     },
     {
       "key": {
+        "uuid": "AAAAPX///cI\u003d",
+        "filename": "drivers/power/tps65090-charger.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2012-08-17T05:23:34Z",
+      "side": 1,
+      "message": "This is not really a charger irq.  It\u0027s a generic TPS65090 IRQ.  We only use it for charging, but it could be used for FET overload detection, etc.\n\nI think the IRQ belongs in the overall TPS65090 code.",
+      "revId": "0710705d6301dad6d9fdd337c851e76bcf735238",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAPX///cQ\u003d",
+        "filename": "drivers/power/tps65090-charger.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2012-08-17T05:23:34Z",
+      "side": 1,
+      "message": "Nit: no braces for single line if.  Did you run checkpatch?",
+      "revId": "0710705d6301dad6d9fdd337c851e76bcf735238",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAPX///cM\u003d",
+        "filename": "drivers/power/tps65090-charger.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2012-08-17T05:23:34Z",
+      "side": 1,
+      "message": "...so what happens if there\u0027s no entry in the device tree.  I think irq_gpio will be 0, right?  That\u0027s not good because I think 0 is a valid GPIO.  Should really be assigned to something that\u0027s an actual invalid GPIO.\n\nIf the GPIO is really optional need to handle that better.",
+      "revId": "0710705d6301dad6d9fdd337c851e76bcf735238",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAPX///cY\u003d",
         "filename": "include/linux/mfd/tps65090-private.h",
         "patchSetId": 3
