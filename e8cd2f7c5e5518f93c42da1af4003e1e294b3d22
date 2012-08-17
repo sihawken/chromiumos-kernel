@@ -155,6 +155,23 @@
     },
     {
       "key": {
+        "uuid": "AAAAPX///aM\u003d",
+        "filename": "arch/arm/mach-exynos/asv-5250.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1000066
+      },
+      "writtenOn": "2012-08-17T06:12:54Z",
+      "side": 1,
+      "message": "My daisy happens to have a chip from lot NZVPU, but its IDS value (high byte of 0x1000_0004 according to the code) is 10.  So this line changes it to -6.  Is this intended?",
+      "revId": "e8cd2f7c5e5518f93c42da1af4003e1e294b3d22",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAPH//yPw\u003d",
         "filename": "arch/arm/mach-exynos/asv-5250.c",
         "patchSetId": 2
