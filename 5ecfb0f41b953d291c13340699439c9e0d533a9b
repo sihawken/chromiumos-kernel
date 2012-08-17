@@ -34,6 +34,24 @@
       "revId": "5ecfb0f41b953d291c13340699439c9e0d533a9b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAPX//+8o\u003d",
+        "filename": "drivers/mmc/host/dw_mmc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 865,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2012-08-17T16:00:26Z",
+      "side": 1,
+      "message": "Given that the GPIO is called \"card detect\" I\u0027d agree with Jon.  AKA if it\u0027s active low then that should be specified in the DTS file and not here.  That means that if someone ever comes up with a board where it\u0027s convenient to invert card detect then it can be handled in the DTS.",
+      "parentUuid": "AAAAPX///Ag\u003d",
+      "revId": "5ecfb0f41b953d291c13340699439c9e0d533a9b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
