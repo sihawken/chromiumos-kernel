@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAPX//+JQ\u003d",
+        "filename": "arch/arm/boot/dts/cros5250-common.dtsi",
+        "patchSetId": 3
+      },
+      "lineNbr": 197,
+      "author": {
+        "id": 1000329
+      },
+      "writtenOn": "2012-08-17T23:55:35Z",
+      "side": 1,
+      "message": "What does the \u003c22 0\u003e mean?",
+      "parentUuid": "AAAAPX///dQ\u003d",
+      "revId": "0710705d6301dad6d9fdd337c851e76bcf735238",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAPX///cI\u003d",
         "filename": "drivers/power/tps65090-charger.c",
         "patchSetId": 3
@@ -71,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAPX//+W0\u003d",
+        "filename": "drivers/power/tps65090-charger.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1000329
+      },
+      "writtenOn": "2012-08-17T23:55:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "AAAAPX//+eI\u003d",
+      "revId": "0710705d6301dad6d9fdd337c851e76bcf735238",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAPX///cQ\u003d",
         "filename": "drivers/power/tps65090-charger.c",
         "patchSetId": 3
@@ -105,6 +141,42 @@
     },
     {
       "key": {
+        "uuid": "AAAAPX//+Ks\u003d",
+        "filename": "drivers/power/tps65090-charger.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1000329
+      },
+      "writtenOn": "2012-08-17T23:55:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "AAAAPX///cQ\u003d",
+      "revId": "0710705d6301dad6d9fdd337c851e76bcf735238",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAPX//+Ko\u003d",
+        "filename": "drivers/power/tps65090-charger.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1000329
+      },
+      "writtenOn": "2012-08-17T23:55:35Z",
+      "side": 1,
+      "message": "This is for a separate patch?",
+      "parentUuid": "AAAAPX//+d8\u003d",
+      "revId": "0710705d6301dad6d9fdd337c851e76bcf735238",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAPX///cM\u003d",
         "filename": "drivers/power/tps65090-charger.c",
         "patchSetId": 3
@@ -122,6 +194,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAPX//+Jk\u003d",
+        "filename": "drivers/power/tps65090-charger.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1000329
+      },
+      "writtenOn": "2012-08-17T23:55:35Z",
+      "side": 1,
+      "message": "Done.  Setting irq_gpio to -1 if it\u0027s not defined.",
+      "parentUuid": "AAAAPX///cM\u003d",
+      "revId": "0710705d6301dad6d9fdd337c851e76bcf735238",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAPX///cY\u003d",
         "filename": "include/linux/mfd/tps65090-private.h",
         "patchSetId": 3
@@ -133,6 +223,24 @@
       "writtenOn": "2012-08-17T05:14:53Z",
       "side": 1,
       "message": "Is this file from upstream?  Did you cherry-pick an upstream patch directly to get it?  It seems like grabbing a file from upstream should be a separate CL.",
+      "revId": "0710705d6301dad6d9fdd337c851e76bcf735238",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAPX//+XI\u003d",
+        "filename": "include/linux/mfd/tps65090-private.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1000329
+      },
+      "writtenOn": "2012-08-17T23:55:35Z",
+      "side": 1,
+      "message": "I got this from sjg.",
+      "parentUuid": "AAAAPX///cY\u003d",
       "revId": "0710705d6301dad6d9fdd337c851e76bcf735238",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
