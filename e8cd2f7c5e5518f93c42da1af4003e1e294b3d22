@@ -19,6 +19,23 @@
     },
     {
       "key": {
+        "uuid": "AAAAPH//xRU\u003d",
+        "filename": "arch/arm/mach-exynos/asv-5250.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1000066
+      },
+      "writtenOn": "2012-08-17T00:48:47Z",
+      "side": 1,
+      "message": "Do we have any documentation on these registers?  I see Product ID (PRO_ID) at 0x1000_0000, but these registers are +0x4 and +0x14.  Without documentation, we can only trust the code above to define the right offsets and bitmask for us.",
+      "revId": "e8cd2f7c5e5518f93c42da1af4003e1e294b3d22",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAPH//z9U\u003d",
         "filename": "arch/arm/mach-exynos/asv-5250.c",
         "patchSetId": 2
@@ -155,6 +172,41 @@
     },
     {
       "key": {
+        "uuid": "AAAAPX////0\u003d",
+        "filename": "arch/arm/mach-exynos/asv-5250.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 167,
+      "author": {
+        "id": 1000066
+      },
+      "writtenOn": "2012-08-17T00:48:47Z",
+      "side": 1,
+      "message": "It is also used in exynos5250-cpufreq.c.  It looks like there are 2 lots (NZVPU and NZVR7) that are considered special enough to require a different voltage tables.",
+      "parentUuid": "AAAAPH//yPw\u003d",
+      "revId": "e8cd2f7c5e5518f93c42da1af4003e1e294b3d22",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAPX///6k\u003d",
+        "filename": "arch/arm/mach-exynos/asv-5250.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 224,
+      "author": {
+        "id": 1000066
+      },
+      "writtenOn": "2012-08-17T00:48:47Z",
+      "side": 1,
+      "message": "This whole section returns -EEXIST which causes exynos4_asv_init() to return -EEXIST as well.  Is that intended?",
+      "revId": "e8cd2f7c5e5518f93c42da1af4003e1e294b3d22",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAPH//z94\u003d",
         "filename": "arch/arm/mach-exynos/asv.c",
         "patchSetId": 2
@@ -166,6 +218,24 @@
       "writtenOn": "2012-08-14T22:17:36Z",
       "side": 1,
       "message": "what\u0027s the point in allocating a static struct that\u0027s not exposed outside this file and only exists for the duration of exynos4_asvi_init?",
+      "revId": "e8cd2f7c5e5518f93c42da1af4003e1e294b3d22",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAPX///40\u003d",
+        "filename": "arch/arm/mach-exynos/asv.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1000066
+      },
+      "writtenOn": "2012-08-17T00:48:47Z",
+      "side": 1,
+      "message": "Right.  With my comments below about moving the function calls into exynos5250_asv_init(), exynos4_asv_init() really becomes { return exynos5250_asv_init(); }.\nUnless the goal is to allow future architectures (eg, exynos6_asv_init()) call exynos5250_asv_init() and then selectively skip some of the function calls it sets up, then this function (exynos4_asv_init) provides no additional functionality.",
+      "parentUuid": "AAAAPH//z94\u003d",
       "revId": "e8cd2f7c5e5518f93c42da1af4003e1e294b3d22",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -206,6 +276,23 @@
     },
     {
       "key": {
+        "uuid": "AAAAPX///6I\u003d",
+        "filename": "arch/arm/mach-exynos/asv.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1000066
+      },
+      "writtenOn": "2012-08-17T00:48:47Z",
+      "side": 1,
+      "message": "These 4 function pointers (check_vdd_arm, get_hpm, get_ids, and store_result) are only set in asv-5250.c by the exynos5250_asv_init() call above, and they are only used here.  I think we should remove them all and put the calls directly in exynos5250_asv_init().",
+      "revId": "e8cd2f7c5e5518f93c42da1af4003e1e294b3d22",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAPH//yOs\u003d",
         "filename": "arch/arm/mach-exynos/asv.c",
         "patchSetId": 2
@@ -217,6 +304,24 @@
       "writtenOn": "2012-08-16T04:57:07Z",
       "side": 1,
       "message": "This whole file makes no sense at all. It\u0027s just a wrapper that calls the 5250 driver, and then calls each function that it fills in in that driver.\n\nInstead, just do all these things in an initcall in the 5250 module instead. This is just a useless extra layer.",
+      "revId": "e8cd2f7c5e5518f93c42da1af4003e1e294b3d22",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAPX///4w\u003d",
+        "filename": "arch/arm/mach-exynos/asv.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1000066
+      },
+      "writtenOn": "2012-08-17T00:48:47Z",
+      "side": 1,
+      "message": "I concur.",
+      "parentUuid": "AAAAPH//yOs\u003d",
       "revId": "e8cd2f7c5e5518f93c42da1af4003e1e294b3d22",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -251,6 +356,23 @@
       "writtenOn": "2012-08-14T22:17:36Z",
       "side": 1,
       "message": "package",
+      "revId": "e8cd2f7c5e5518f93c42da1af4003e1e294b3d22",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAPX////I\u003d",
+        "filename": "arch/arm/mach-exynos/include/mach/asv.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1000066
+      },
+      "writtenOn": "2012-08-17T00:48:47Z",
+      "side": 1,
+      "message": "check_vdd_arm() appears not to be used.\nThe function pointers below are used, but not this one.\nWe need to remove it or justify it.",
       "revId": "e8cd2f7c5e5518f93c42da1af4003e1e294b3d22",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
