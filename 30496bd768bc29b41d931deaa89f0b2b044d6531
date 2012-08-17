@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAPX//+yU\u003d",
+        "filename": "drivers/base/dma-buf.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1000291
+      },
+      "writtenOn": "2012-08-17T17:23:29Z",
+      "side": 1,
+      "message": "\"long unsigned int\" makes my head hurt; please use \"unsigned long\" as that\u0027s the type signature used by kds_waitall etc.",
+      "revId": "30496bd768bc29b41d931deaa89f0b2b044d6531",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
