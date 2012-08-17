@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAPX///dQ\u003d",
+        "filename": "arch/arm/boot/dts/cros5250-common.dtsi",
+        "patchSetId": 3
+      },
+      "lineNbr": 197,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2012-08-17T05:14:53Z",
+      "side": 1,
+      "message": "I would have expected:\n\n interrupts \u003d \u003c22 0\u003e;\n interrupt-parent \u003d \u003c\u0026wakeup_eint\u003e;\n\nThis line is hooked up to the IRQ like on TPS65090.  The schematic may call it charger-int but it\u0027s the generic interrupt line.\n\nAs far as specifying this as a GPIO and looking up the interrupt vs. specifying it as an interrupt and looking up the GPIO, I would specify it as an interrupt since that\u0027s what everything else in this file seems to do.",
+      "revId": "0710705d6301dad6d9fdd337c851e76bcf735238",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAPX///cY\u003d",
+        "filename": "include/linux/mfd/tps65090-private.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2012-08-17T05:14:53Z",
+      "side": 1,
+      "message": "Is this file from upstream?  Did you cherry-pick an upstream patch directly to get it?  It seems like grabbing a file from upstream should be a separate CL.",
+      "revId": "0710705d6301dad6d9fdd337c851e76bcf735238",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
