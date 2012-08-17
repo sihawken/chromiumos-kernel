@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAPX///tw\u003d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1000298
+      },
+      "writtenOn": "2012-08-17T01:21:46Z",
+      "side": 1,
+      "message": "Could you put a test here?\nSomething like.. try\nDISPLAY\u003d:0 xrandr --output eDP-1 --off\nMake sure display turns off.\nAlso, try waiting 6 minutes on battery power. Ensure the screen turns off. (previously the backlight would turn off, but the screen would still be on)",
+      "revId": "aa092d6c751a0b62f60f1640ad987e9a186258fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
