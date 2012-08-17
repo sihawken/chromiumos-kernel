@@ -155,6 +155,23 @@
     },
     {
       "key": {
+        "uuid": "AAAAPX///Zo\u003d",
+        "filename": "arch/arm/mach-exynos/asv-5250.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1000066
+      },
+      "writtenOn": "2012-08-17T06:27:21Z",
+      "side": 1,
+      "message": "Two spaces before *, should be just one.",
+      "revId": "e8cd2f7c5e5518f93c42da1af4003e1e294b3d22",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAPX///aM\u003d",
         "filename": "arch/arm/mach-exynos/asv-5250.c",
         "patchSetId": 2
@@ -166,6 +183,24 @@
       "writtenOn": "2012-08-17T06:12:54Z",
       "side": 1,
       "message": "My daisy happens to have a chip from lot NZVPU, but its IDS value (high byte of 0x1000_0004 according to the code) is 10.  So this line changes it to -6.  Is this intended?",
+      "revId": "e8cd2f7c5e5518f93c42da1af4003e1e294b3d22",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAPX///aE\u003d",
+        "filename": "arch/arm/mach-exynos/asv-5250.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1000066
+      },
+      "writtenOn": "2012-08-17T06:27:21Z",
+      "side": 1,
+      "message": "This seems doubly wrong since this field is unsigned.",
+      "parentUuid": "AAAAPX///aM\u003d",
       "revId": "e8cd2f7c5e5518f93c42da1af4003e1e294b3d22",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -201,6 +236,23 @@
       "side": 1,
       "message": "It is also used in exynos5250-cpufreq.c.  It looks like there are 2 lots (NZVPU and NZVR7) that are considered special enough to require a different voltage tables.",
       "parentUuid": "AAAAPH//yPw\u003d",
+      "revId": "e8cd2f7c5e5518f93c42da1af4003e1e294b3d22",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAPX///Z8\u003d",
+        "filename": "arch/arm/mach-exynos/asv-5250.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1000066
+      },
+      "writtenOn": "2012-08-17T06:27:21Z",
+      "side": 1,
+      "message": "I cannot fully review this code unless I understand what the IDS and HPM limits are.  Can you share documentation or simply describe these items?\nSame thing for the MIF limit below.",
       "revId": "e8cd2f7c5e5518f93c42da1af4003e1e294b3d22",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
