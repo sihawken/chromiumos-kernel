@@ -207,6 +207,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAPX///XQ\u003d",
+        "filename": "arch/arm/mach-exynos/asv-5250.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1001223
+      },
+      "writtenOn": "2012-08-17T07:21:11Z",
+      "side": 1,
+      "message": "With the documentation I have we should be -16ing only in case Wafer No is  2-6. So the following code needed to be added here:\nunsigned int wno;\nwno \u003d (rev_lid \u003e\u003e 6) \u0026 0x1f;\nif (wno \u003e\u003d 2 \u0026\u0026 wno \u003c\u003d 6)\n           asv_info-\u003eids_result -\u003d 16;\nDoes this change it for Daisy ?",
+      "parentUuid": "AAAAPX///aE\u003d",
+      "revId": "e8cd2f7c5e5518f93c42da1af4003e1e294b3d22",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAPH//yPw\u003d",
         "filename": "arch/arm/mach-exynos/asv-5250.c",
         "patchSetId": 2
