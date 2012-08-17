@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAPX///Ew\u003d",
+        "filename": "drivers/mmc/host/dw_mmc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 865,
+      "author": {
+        "id": 1000214
+      },
+      "writtenOn": "2012-08-17T14:37:43Z",
+      "side": 1,
+      "message": "Is this always low?  Or specific to one board?\n\nWould using the OF_GPIO_ACTIVE_LOW flag and setting that in the devicetree be a more generic way to handle this?  And then in dw_mci_of_setup_bus set if the GPIO is active high or low?",
+      "revId": "5ecfb0f41b953d291c13340699439c9e0d533a9b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
