@@ -36,6 +36,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAPX///K0\u003d",
+        "filename": "arch/arm/mach-exynos/asv-5250.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1001223
+      },
+      "writtenOn": "2012-08-19T16:07:36Z",
+      "side": 1,
+      "message": "Undocumented registers, information received from the h/w team.",
+      "parentUuid": "AAAAPH//xRU\u003d",
+      "revId": "e8cd2f7c5e5518f93c42da1af4003e1e294b3d22",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAPH//z9U\u003d",
         "filename": "arch/arm/mach-exynos/asv-5250.c",
         "patchSetId": 2
@@ -47,6 +65,24 @@
       "writtenOn": "2012-08-14T22:17:36Z",
       "side": 1,
       "message": "looks like these structs can be const.  if not I\u0027d be worried if code outside here is altering them",
+      "revId": "e8cd2f7c5e5518f93c42da1af4003e1e294b3d22",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAPX///LI\u003d",
+        "filename": "arch/arm/mach-exynos/asv-5250.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1001223
+      },
+      "writtenOn": "2012-08-19T16:07:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "AAAAPH//z9U\u003d",
       "revId": "e8cd2f7c5e5518f93c42da1af4003e1e294b3d22",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -70,6 +106,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAPX///LE\u003d",
+        "filename": "arch/arm/mach-exynos/asv-5250.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1001223
+      },
+      "writtenOn": "2012-08-19T16:07:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "AAAAPH//z/M\u003d",
+      "revId": "e8cd2f7c5e5518f93c42da1af4003e1e294b3d22",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAPH//z/I\u003d",
         "filename": "arch/arm/mach-exynos/asv-5250.c",
         "patchSetId": 2
@@ -81,6 +135,24 @@
       "writtenOn": "2012-08-14T22:17:36Z",
       "side": 1,
       "message": "static",
+      "revId": "e8cd2f7c5e5518f93c42da1af4003e1e294b3d22",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAPX///LA\u003d",
+        "filename": "arch/arm/mach-exynos/asv-5250.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1001223
+      },
+      "writtenOn": "2012-08-19T16:07:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "AAAAPH//z/I\u003d",
       "revId": "e8cd2f7c5e5518f93c42da1af4003e1e294b3d22",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -104,6 +176,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAPX///K8\u003d",
+        "filename": "arch/arm/mach-exynos/asv-5250.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1001223
+      },
+      "writtenOn": "2012-08-19T16:07:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "AAAAPH//z/A\u003d",
+      "revId": "e8cd2f7c5e5518f93c42da1af4003e1e294b3d22",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAPH//z7s\u003d",
         "filename": "arch/arm/mach-exynos/asv-5250.c",
         "patchSetId": 2
@@ -115,6 +205,24 @@
       "writtenOn": "2012-08-14T22:17:36Z",
       "side": 1,
       "message": "this seems odd to calculate a value from an existing public value (pkg_id) and then stuff it back into the public data structure; why not just expose this in a public inline or return the value directly?",
+      "revId": "e8cd2f7c5e5518f93c42da1af4003e1e294b3d22",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAPX//90k\u003d",
+        "filename": "arch/arm/mach-exynos/asv-5250.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1001223
+      },
+      "writtenOn": "2012-08-19T16:07:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "AAAAPH//z7s\u003d",
       "revId": "e8cd2f7c5e5518f93c42da1af4003e1e294b3d22",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -138,6 +246,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAPX//90g\u003d",
+        "filename": "arch/arm/mach-exynos/asv-5250.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1001223
+      },
+      "writtenOn": "2012-08-19T16:07:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "AAAAPH//z7g\u003d",
+      "revId": "e8cd2f7c5e5518f93c42da1af4003e1e294b3d22",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAPH//yQE\u003d",
         "filename": "arch/arm/mach-exynos/asv-5250.c",
         "patchSetId": 2
@@ -155,6 +281,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAPX///Jc\u003d",
+        "filename": "arch/arm/mach-exynos/asv-5250.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1001223
+      },
+      "writtenOn": "2012-08-19T16:07:36Z",
+      "side": 1,
+      "message": "We are using both the listed lots on our evt1 based boards. I am not sure if future lots may have the same issue.",
+      "parentUuid": "AAAAPH//yQE\u003d",
+      "revId": "e8cd2f7c5e5518f93c42da1af4003e1e294b3d22",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAPX///Zo\u003d",
         "filename": "arch/arm/mach-exynos/asv-5250.c",
         "patchSetId": 2
@@ -166,6 +310,24 @@
       "writtenOn": "2012-08-17T06:27:21Z",
       "side": 1,
       "message": "Two spaces before *, should be just one.",
+      "revId": "e8cd2f7c5e5518f93c42da1af4003e1e294b3d22",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAPX///Kw\u003d",
+        "filename": "arch/arm/mach-exynos/asv-5250.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1001223
+      },
+      "writtenOn": "2012-08-19T16:07:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "AAAAPX///Zo\u003d",
       "revId": "e8cd2f7c5e5518f93c42da1af4003e1e294b3d22",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -243,6 +405,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAPX///J0\u003d",
+        "filename": "arch/arm/mach-exynos/asv-5250.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1001223
+      },
+      "writtenOn": "2012-08-19T16:07:36Z",
+      "side": 1,
+      "message": "Added the missing check for wafer number",
+      "parentUuid": "AAAAPX///Vk\u003d",
+      "revId": "e8cd2f7c5e5518f93c42da1af4003e1e294b3d22",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAPH//yPw\u003d",
         "filename": "arch/arm/mach-exynos/asv-5250.c",
         "patchSetId": 2
@@ -295,6 +475,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAPX///KA\u003d",
+        "filename": "arch/arm/mach-exynos/asv-5250.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1001223
+      },
+      "writtenOn": "2012-08-19T16:07:36Z",
+      "side": 1,
+      "message": "I dont have any either, these are based on inputs from the h/w team.",
+      "parentUuid": "AAAAPX///Z8\u003d",
+      "revId": "e8cd2f7c5e5518f93c42da1af4003e1e294b3d22",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAPX///6k\u003d",
         "filename": "arch/arm/mach-exynos/asv-5250.c",
         "patchSetId": 2
@@ -306,6 +504,24 @@
       "writtenOn": "2012-08-17T00:48:47Z",
       "side": 1,
       "message": "This whole section returns -EEXIST which causes exynos4_asv_init() to return -EEXIST as well.  Is that intended?",
+      "revId": "e8cd2f7c5e5518f93c42da1af4003e1e294b3d22",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAPX//90c\u003d",
+        "filename": "arch/arm/mach-exynos/asv-5250.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 224,
+      "author": {
+        "id": 1001223
+      },
+      "writtenOn": "2012-08-19T16:07:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "AAAAPX///6k\u003d",
       "revId": "e8cd2f7c5e5518f93c42da1af4003e1e294b3d22",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
