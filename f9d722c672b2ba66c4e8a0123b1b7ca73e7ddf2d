@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAPX//82o\u003d",
+        "filename": "arch/arm/boot/dts/cros5250-common.dtsi",
+        "patchSetId": 4
+      },
+      "lineNbr": 197,
+      "author": {
+        "id": 1000329
+      },
+      "writtenOn": "2012-08-20T21:37:40Z",
+      "side": 1,
+      "message": "I see elsewhere in this file:\ninterrupts \u003d \u003c26 0\u003e;\n\nWhat do the \"26\" and \"0\" mean?",
+      "parentUuid": "AAAAPX//85U\u003d",
+      "revId": "f9d722c672b2ba66c4e8a0123b1b7ca73e7ddf2d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAPX//85E\u003d",
         "filename": "drivers/power/tps65090-charger.c",
         "patchSetId": 4
