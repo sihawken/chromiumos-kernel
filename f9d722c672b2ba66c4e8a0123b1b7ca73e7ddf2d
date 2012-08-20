@@ -54,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAPX//8q0\u003d",
+        "filename": "drivers/power/tps65090-charger.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1000329
+      },
+      "writtenOn": "2012-08-20T23:41:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "AAAAPX//85E\u003d",
+      "revId": "f9d722c672b2ba66c4e8a0123b1b7ca73e7ddf2d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAPX//85A\u003d",
         "filename": "drivers/power/tps65090-charger.c",
         "patchSetId": 4
@@ -65,6 +83,24 @@
       "writtenOn": "2012-08-20T21:31:10Z",
       "side": 1,
       "message": "Same here",
+      "revId": "f9d722c672b2ba66c4e8a0123b1b7ca73e7ddf2d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAPX//8qw\u003d",
+        "filename": "drivers/power/tps65090-charger.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1000329
+      },
+      "writtenOn": "2012-08-20T23:41:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "AAAAPX//85A\u003d",
       "revId": "f9d722c672b2ba66c4e8a0123b1b7ca73e7ddf2d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
