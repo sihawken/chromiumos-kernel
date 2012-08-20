@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAPX//9qk\u003d",
+        "filename": "drivers/gpu/arm/t6xx/kbase/src/common/mali_kbase_pm_metrics.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1001589
+      },
+      "writtenOn": "2012-08-20T06:26:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "AAAAPH//z6c\u003d",
+      "revId": "2acfe1214d64fefc03ec70e264c0f1fedb6e8fb7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAPH//z6I\u003d",
         "filename": "drivers/gpu/arm/t6xx/kbase/src/common/mali_kbase_pm_metrics.c",
         "patchSetId": 6
@@ -36,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAPX//9qg\u003d",
+        "filename": "drivers/gpu/arm/t6xx/kbase/src/common/mali_kbase_pm_metrics.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1001589
+      },
+      "writtenOn": "2012-08-20T06:26:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "AAAAPH//z6I\u003d",
+      "revId": "2acfe1214d64fefc03ec70e264c0f1fedb6e8fb7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAPH//z6w\u003d",
         "filename": "drivers/gpu/arm/t6xx/kbase/src/common/mali_kbase_pm_metrics.c",
         "patchSetId": 6
@@ -47,6 +83,24 @@
       "writtenOn": "2012-08-14T22:26:43Z",
       "side": 1,
       "message": "the action logic is a noop; why is it present?  there are two different algorithms: one here and one in the kbase code and the right thing is to structure the code so the kbase code replaces/overrides the default code--or ditch the stuff that\u0027s not going to be used so we\u0027re not carrying around dead code",
+      "revId": "2acfe1214d64fefc03ec70e264c0f1fedb6e8fb7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAPX//9qQ\u003d",
+        "filename": "drivers/gpu/arm/t6xx/kbase/src/common/mali_kbase_pm_metrics.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1001589
+      },
+      "writtenOn": "2012-08-20T06:26:37Z",
+      "side": 1,
+      "message": "removed the dead code.",
+      "parentUuid": "AAAAPH//z6w\u003d",
       "revId": "2acfe1214d64fefc03ec70e264c0f1fedb6e8fb7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
