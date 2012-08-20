@@ -16,6 +16,24 @@
       "revId": "b9ada4b9e493269f3ac3572fc2a89223bee3db87",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAPX//9fE\u003d",
+        "filename": "arch/arm/boot/dts/cros5250-common.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 368,
+      "author": {
+        "id": 1001369
+      },
+      "writtenOn": "2012-08-20T10:11:33Z",
+      "side": 1,
+      "message": "Thanks Doug, we add active low flag here",
+      "parentUuid": "AAAAPX//9sI\u003d",
+      "revId": "b9ada4b9e493269f3ac3572fc2a89223bee3db87",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
