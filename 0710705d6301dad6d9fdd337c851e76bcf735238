@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAPX//8yQ\u003d",
+        "filename": "arch/arm/boot/dts/cros5250-common.dtsi",
+        "patchSetId": 3
+      },
+      "lineNbr": 197,
+      "author": {
+        "id": 1000329
+      },
+      "writtenOn": "2012-08-20T23:41:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "AAAAPX//+JQ\u003d",
+      "revId": "0710705d6301dad6d9fdd337c851e76bcf735238",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAPX///cI\u003d",
         "filename": "drivers/power/tps65090-charger.c",
         "patchSetId": 3
