@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAPX//9sg\u003d",
+        "filename": "drivers/mmc/host/dw_mmc.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 865,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2012-08-20T04:32:46Z",
+      "side": 1,
+      "message": "I believe the rule is that if one \"else\" in an if statement has braces that they all should.",
+      "revId": "328bda8067c7b4635e0dafbaedc64aedf079bcc3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAPX//9sU\u003d",
+        "filename": "drivers/mmc/host/dw_mmc.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 866,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2012-08-20T04:32:46Z",
+      "side": 1,
+      "message": "Nit: Documented to return \"/* return zero or nonzero */\".  Shouldn\u0027t be assuming 0 or 1.",
+      "revId": "328bda8067c7b4635e0dafbaedc64aedf079bcc3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAPX//9sQ\u003d",
+        "filename": "drivers/mmc/host/dw_mmc.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 867,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2012-08-20T04:32:46Z",
+      "side": 1,
+      "message": "With your current code active low is 0 and active high is 1, right?\n\n...so if we are active low and the value is 0, shouldn\u0027t the card be present?  ...but won\u0027t your code be doing 0 ^ 0 \u003d 0?\n\nI\u0027m sure you tested this so I must be messing up somewhere.  Sorry!  Can you point out the error in my logic, though?",
+      "revId": "328bda8067c7b4635e0dafbaedc64aedf079bcc3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAPX//9sk\u003d",
+        "filename": "drivers/mmc/host/dw_mmc.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1887,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2012-08-20T04:32:46Z",
+      "side": 1,
+      "message": "Status is too confusing.  Doing a grep of linux source for other people checking this flag indicates that a better name is:\n\n cd_active_low\n\nIf you do this don\u0027t forget to invert logic.",
+      "revId": "328bda8067c7b4635e0dafbaedc64aedf079bcc3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
