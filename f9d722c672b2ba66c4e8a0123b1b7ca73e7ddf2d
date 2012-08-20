@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAPX//85U\u003d",
+        "filename": "arch/arm/boot/dts/cros5250-common.dtsi",
+        "patchSetId": 4
+      },
+      "lineNbr": 197,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2012-08-20T21:31:10Z",
+      "side": 1,
+      "message": "This needs to be an interrupts property.",
+      "revId": "f9d722c672b2ba66c4e8a0123b1b7ca73e7ddf2d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAPX//85E\u003d",
+        "filename": "drivers/power/tps65090-charger.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2012-08-20T21:31:10Z",
+      "side": 1,
+      "message": "Not needed if you convert to a regular interrupt source for the MFD and get the interrupt from that i2c device.",
+      "revId": "f9d722c672b2ba66c4e8a0123b1b7ca73e7ddf2d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAPX//85A\u003d",
+        "filename": "drivers/power/tps65090-charger.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2012-08-20T21:31:10Z",
+      "side": 1,
+      "message": "Same here",
+      "revId": "f9d722c672b2ba66c4e8a0123b1b7ca73e7ddf2d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
