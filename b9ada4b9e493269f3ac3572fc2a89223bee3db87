@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAPX//9sI\u003d",
+        "filename": "arch/arm/boot/dts/cros5250-common.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 368,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2012-08-20T04:36:50Z",
+      "side": 1,
+      "message": "Needs to be specifying as active low.  See \"Documentation/devicetree/bindings/gpio/gpio-samsung.txt\"\n\nAKA:\n\n cd-gpios \u003d \u003c\u0026gpc3 2 2 0x10003 3\u003e;",
+      "revId": "b9ada4b9e493269f3ac3572fc2a89223bee3db87",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
