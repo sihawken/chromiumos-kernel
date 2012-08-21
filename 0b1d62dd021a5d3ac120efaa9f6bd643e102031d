@@ -36,6 +36,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAPX//8Lk\u003d",
+        "filename": "drivers/mmc/host/dw_mmc.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 867,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2012-08-21T15:49:11Z",
+      "side": 1,
+      "message": "Using the !! as per above.  Overly clever, but it appears to be convention in the kernel and once you learn that \"!!\" means \"make this 1 or 0\" then you can stop thinking about it.",
+      "parentUuid": "AAAAPX//8NI\u003d",
+      "revId": "0b1d62dd021a5d3ac120efaa9f6bd643e102031d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAPX//8M8\u003d",
         "filename": "drivers/mmc/host/dw_mmc.c",
         "patchSetId": 3
@@ -47,6 +65,24 @@
       "writtenOn": "2012-08-21T15:21:09Z",
       "side": 1,
       "message": "2 nits:\n\nThis should go in the else clause.\n\nI\u0027d recommend a name with \u0027gpio\u0027 in it - there\u0027s a get_cd function above that isn\u0027t affected by this value.\n\n  cd_gpio_active_low",
+      "revId": "0b1d62dd021a5d3ac120efaa9f6bd643e102031d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAPX//8Lg\u003d",
+        "filename": "drivers/mmc/host/dw_mmc.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1888,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2012-08-21T15:49:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "AAAAPX//8M8\u003d",
       "revId": "0b1d62dd021a5d3ac120efaa9f6bd643e102031d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
