@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAPX//8eo\u003d",
+        "filename": "drivers/mmc/host/dw_mmc.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 865,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2012-08-21T16:44:45Z",
+      "side": 1,
+      "message": "You could just squash the code down to one statement as well.",
+      "parentUuid": "AAAAPX//9fA\u003d",
+      "revId": "328bda8067c7b4635e0dafbaedc64aedf079bcc3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAPX//9sU\u003d",
         "filename": "drivers/mmc/host/dw_mmc.c",
         "patchSetId": 2
@@ -66,6 +84,24 @@
       "side": 1,
       "message": "This i didnt get....gpio_get_value will return the value of gpio 0 or 1.",
       "parentUuid": "AAAAPX//9sU\u003d",
+      "revId": "328bda8067c7b4635e0dafbaedc64aedf079bcc3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAPX//8ek\u003d",
+        "filename": "drivers/mmc/host/dw_mmc.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 866,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2012-08-21T16:44:45Z",
+      "side": 1,
+      "message": "Yes but per documentation it could return 0 and 42 if it wanted to.",
+      "parentUuid": "AAAAPX//9e8\u003d",
       "revId": "328bda8067c7b4635e0dafbaedc64aedf079bcc3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -107,6 +143,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAPX//8eU\u003d",
+        "filename": "drivers/mmc/host/dw_mmc.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 867,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2012-08-21T16:44:45Z",
+      "side": 1,
+      "message": "present \u003d slot-\u003ecd_invert ?\n                 !gpio_get_value(slot-\u003ecd_gpio) :\n                  gpio_get_value(slot-\u003ecd_gpio);",
+      "parentUuid": "AAAAPX//9e4\u003d",
+      "revId": "328bda8067c7b4635e0dafbaedc64aedf079bcc3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAPX//9sk\u003d",
         "filename": "drivers/mmc/host/dw_mmc.c",
         "patchSetId": 2
@@ -136,6 +190,24 @@
       "side": 1,
       "message": "ok will change the name and logic here. thanks",
       "parentUuid": "AAAAPX//9sk\u003d",
+      "revId": "328bda8067c7b4635e0dafbaedc64aedf079bcc3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAPX//8eQ\u003d",
+        "filename": "drivers/mmc/host/dw_mmc.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1887,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2012-08-21T16:44:45Z",
+      "side": 1,
+      "message": "cd_invert is even shorter and used in mmci.c.\n\nSo:\n\n  host-\u003eslot[slot]-\u003ecd_invert \u003d flags \u0026 OF_GPIO_ACTIVE_LOW;",
+      "parentUuid": "AAAAPX//9e0\u003d",
       "revId": "328bda8067c7b4635e0dafbaedc64aedf079bcc3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
