@@ -26,6 +26,7 @@
 #include <linux/module.h>
 #include <linux/delay.h>
 #include <linux/dmi.h>
+#include <linux/firmware.h>
 #include <linux/input/mt.h>
 #include <linux/serio.h>
 #include <linux/libps2.h>
@@ -354,6 +355,15 @@ static int synaptics_set_mode(struct psmouse *psmouse)
 static void synaptics_set_rate(struct psmouse *psmouse, unsigned int rate)
 {
 	struct synaptics_data *priv = psmouse->private;
+
+	/*
+	 * Ignore when entering bootloader.
+	 * Instead, just awaken the waiting bl_enter routine.
+	 */
+	if (priv->bl_entering) {
+		up(&priv->bl_sem);
+		return;
+	}
 
 	if (rate >= 80) {
 		priv->mode |= SYN_BIT_HIGH_RATE;
@@ -1365,8 +1375,1123 @@ static void set_input_params(struct input_dev *dev, struct synaptics_data *priv)
 }
 
 /*****************************************************************************
+ *	PS/2 access routines
+ ****************************************************************************/
+/*
+ * read 3 consecutive 8-bit registers using an e9 command.
+ * buf must point to 3 byte buffer.
+ */
+static int synaptics_read_e9(struct psmouse *psmouse, u8* buf)
+{
+	return ps2_command(&psmouse->ps2dev, buf, PSMOUSE_CMD_GETINFO);
+}
+
+/* write byte to PS/2 */
+static int synaptics_write(struct psmouse *psmouse, u8 data)
+{
+	return ps2_command(&psmouse->ps2dev, NULL, data);
+}
+
+
+/* write e7 to trackpad*/
+static int synaptics_write_e7(struct psmouse *psmouse)
+{
+	return ps2_command(&psmouse->ps2dev, NULL, PSMOUSE_CMD_SETSCALE21);
+}
+
+/* write f3 to trackpad*/
+static int synaptics_write_f3(struct psmouse *psmouse, u8 buf)
+{
+	return ps2_command(&psmouse->ps2dev, &buf, PSMOUSE_CMD_SETRATE);
+}
+
+/* enable data reporting */
+static int synaptics_enable(struct psmouse *psmouse)
+{
+	return ps2_command(&psmouse->ps2dev, NULL, PSMOUSE_CMD_ENABLE);
+}
+
+/* disable data reporting */
+static int synaptics_disable(struct psmouse *psmouse)
+{
+	return ps2_command(&psmouse->ps2dev, NULL, PSMOUSE_CMD_DISABLE);
+}
+
+/*****************************************************************************
+ *	RMI (Register Mapped Interface)
+ ****************************************************************************/
+static int synaptics_rmi_write(struct psmouse *psmouse, u8 addr, size_t len,
+			       const u8 *data)
+{
+	int rc;
+	int i;
+
+	rc = synaptics_write_e7(psmouse);
+	if (rc)
+		return rc;
+	rc = synaptics_write_f3(psmouse, addr);
+	if (rc)
+		return rc;
+	for (i = 0; i < len; i++) {
+		rc = synaptics_write_f3(psmouse, data[i]);
+		if (rc)
+			return rc;
+	}
+	return rc;
+}
+
+static int synaptics_rmi_write_byte(struct psmouse *psmouse, u8 addr, u8 data)
+{
+	return synaptics_rmi_write(psmouse, addr, 1, &data);
+}
+
+static int synaptics_rmi_read(struct psmouse *psmouse, u8 addr, size_t len,
+			      u8 *data)
+{
+	int rc;
+	u8 regs[3];
+	size_t i;
+
+	rc = synaptics_write_e7(psmouse);
+	if (rc)
+		return rc;
+	rc = synaptics_write_f3(psmouse, addr);
+	if (rc)
+		return rc;
+	for (i = 0; i < len; i += 3) {
+		rc = synaptics_read_e9(psmouse, regs);
+		if (rc)
+			return rc;
+		memcpy(&data[i], regs, (len - i <= 3) ? (len - i) : 3);
+	}
+
+	return 0;
+}
+
+static int synaptics_rmi_read_byte(struct psmouse *psmouse, u8 addr, u8 *data)
+{
+	return synaptics_rmi_read(psmouse, addr, 1, data);
+}
+
+/* enter RMI mode, and optionally store previous mode */
+static int synaptics_rmi_enter(struct psmouse *psmouse, u8 *mode)
+{
+	int rc;
+	u8 reg[3];
+
+	rc = synaptics_disable(psmouse);
+	if (rc)
+		return rc;
+
+	/* save starting mode */
+	rc = synaptics_send_cmd(psmouse, SYN_QUE_MODES, reg);
+	if (rc)
+		return rc;
+	printk(KERN_DEBUG "%s: current mode = %02x\n", __func__, reg[0]);
+
+	if (reg[0] != 0x7f) {
+		/* enable RMI mode ? */
+		rc = synaptics_mode_cmd(psmouse, 0x7f);
+		if (rc)
+			return rc;
+	}
+
+	if (mode)
+		*mode = reg[0];
+
+	/* select page 00 */
+	return synaptics_rmi_write_byte(psmouse, 0xff, 0x00);
+}
+
+/* exit RMI mode, and restore mode */
+static int synaptics_rmi_exit(struct psmouse *psmouse, u8 mode)
+{
+	int rc;
+
+	if (mode != 0x7f) {
+		rc = synaptics_mode_cmd(psmouse, mode);
+		if (rc)
+			return rc;
+	}
+
+	return synaptics_enable(psmouse);
+}
+
+static int synaptics_read_query(struct psmouse *psmouse,
+				struct synaptics_fn *fn)
+{
+	size_t query_size;
+
+	switch (fn->desc.function) {
+	case 0x01:
+		query_size = sizeof(struct synaptics_fn01_query);
+		break;
+	case 0x11:
+		query_size = sizeof(struct synaptics_fn11_query);
+		break;
+	case 0x34:
+		query_size = sizeof(struct synaptics_fn34_query);
+		break;
+	default:
+		return 0;
+	}
+
+	fn->query = kzalloc(query_size, GFP_KERNEL);
+	if (!fn->query)
+		return -ENOMEM;
+
+	return synaptics_rmi_read(psmouse, fn->desc.query, query_size,
+				  (u8 *)fn->query);
+}
+
+static struct synaptics_fn *synaptics_find_fn(struct psmouse *psmouse, u8 f)
+{
+	struct synaptics_data *priv = psmouse->private;
+	struct synaptics_fn *fn;
+
+	list_for_each_entry(fn, &priv->fn_list, list)
+		if (fn->desc.function == f)
+			return fn;
+
+	return NULL;
+}
+
+static void synaptics_free_fn_table(struct psmouse *psmouse)
+{
+	struct synaptics_data *priv = psmouse->private;
+	struct synaptics_fn *fn, *next;
+
+	list_for_each_entry_safe(fn, next, &priv->fn_list, list) {
+		list_del(&fn->list);
+		kfree(fn->query);
+		kfree(fn);
+	}
+}
+
+static int synaptics_read_fn_table(struct psmouse *psmouse)
+{
+	struct synaptics_data *priv = psmouse->private;
+	struct synaptics_fn_desc desc;
+	struct synaptics_fn *fn;
+	int rc;
+	u8 mode;
+	u8 addr;
+
+	synaptics_free_fn_table(psmouse);
+
+	rc = synaptics_rmi_enter(psmouse, &mode);
+	if (rc)
+		return rc;
+
+	/* Walk back through the function table, stopping at function 0x00. */
+	for (addr = 0xe9; addr >= sizeof(desc); addr -= sizeof(desc)) {
+		rc = synaptics_rmi_read(psmouse, addr, sizeof(desc),
+					(u8 *)&desc);
+		if (rc)
+			return rc;
+		if (desc.function == 0x00)
+			break;
+
+		fn = kzalloc(sizeof(*fn), GFP_KERNEL);
+		if (!fn)
+			return -ENOMEM;
+		fn->desc = desc;
+		list_add_tail(&fn->list, &priv->fn_list);
+
+		rc = synaptics_read_query(psmouse, fn);
+		if (rc)
+			return rc;
+	}
+
+	return synaptics_rmi_exit(psmouse, mode);
+}
+
+/* write Bootloader Key to F34_Flash_Data0,1 */
+static int synaptics_bl_unlock(struct psmouse *psmouse, struct synaptics_fn *f)
+{
+	struct synaptics_fn34_query *fn34_q = f->query;
+	return synaptics_rmi_write(psmouse, SYN_F34_D2(f, 0), 2, fn34_q->id);
+}
+
+static int synaptics_bl_enter(struct psmouse *psmouse, struct synaptics_fn *fn)
+{
+	struct synaptics_data *priv = psmouse->private;
+	int rc;
+	u8 status;
+
+	printk(KERN_DEBUG "%s\n", __func__);
+
+	rc = synaptics_rmi_read(psmouse, SYN_F34_D3(fn), 1, &status);
+	printk(KERN_DEBUG "%s: status = %02x\n", __func__, status);
+
+	/* Check if already in bootloader */
+	if (status & SYN_F34_PROG_ENABLED)
+		return 0;
+
+	printk(KERN_DEBUG "%s: sending bl enter\n", __func__);
+	rc = synaptics_bl_unlock(psmouse, fn);
+	if (rc)
+		return rc;
+
+	/*
+	 * Send command to enter bootloader mode.  Device will immediately
+	 * send "0xaa 0x00", which causes psmouse-base to first call our
+	 * reconnect(), and then call set_rate().
+	 * We set bl_entering here, which causes reconnect to do nothing, and
+	 * set_rate() to up(&bl_sem).
+	 */
+	priv->bl_entering = true;
+	rc = synaptics_rmi_write_byte(psmouse, SYN_F34_D3(fn),
+				      SYN_F34_CMD_ENABLE_PROG);
+	if (rc) {
+		priv->bl_entering = false;
+		return rc;
+	}
+	rc = down_interruptible(&priv->bl_sem);
+	priv->bl_entering = false;
+	if (rc)
+		return rc;
+
+	/* Device has rebooted into bl mode. Now restore RMI mode. */
+	rc = synaptics_rmi_enter(psmouse, NULL);
+	if (rc)
+		return rc;
+
+	rc = synaptics_rmi_read_byte(psmouse, SYN_F34_D3(fn), &status);
+	printk(KERN_DEBUG "%s: status = %02x\n", __func__, status);
+	return rc;
+}
+
+static int synaptics_bl_exit(struct psmouse *psmouse)
+{
+	struct synaptics_fn *fn = synaptics_find_fn(psmouse, 0x01);
+
+	if (!fn || !fn->query)
+		return -EINVAL;
+
+	/*
+	 * Note: This command always fails since device does not immediately
+	 * ACK the reset request, so we ignore the result.
+	 *
+	 * After a 500 ms or so, the device will respond with 'aa 00',
+	 * which will kick off a complete reconnect of the device.
+	 */
+	synaptics_rmi_write_byte(psmouse, SYN_F01_CMD0(fn), SYN_F01_CMD_RESET);
+
+	return 0;
+}
+
+static int synaptics_bl_write_block(struct psmouse *psmouse,
+				    struct synaptics_fn *fn, u8 cmd,
+				    u16 block, const u8 *data)
+{
+	struct synaptics_fn34_query *fn34_q = fn->query;
+	int rc;
+	u8 reg[3 + SYN_FN34_BLOCK_SIZE(fn34_q)];
+	u8 status;
+
+	/* BlockNum in F34_Flash_Data0,1 */
+	reg[0] = block & 0xff;
+	reg[1] = block >> 8;
+	/* Data in F34_Flash_Data2.* */
+	memcpy(&reg[2], data, SYN_FN34_BLOCK_SIZE(fn34_q));
+	/* FlashCommand in F34_Flash_Data3 */
+	reg[2 + SYN_FN34_BLOCK_SIZE(fn34_q)] = cmd;
+
+	rc = synaptics_rmi_write(psmouse, SYN_F34_D0(fn), sizeof(reg), reg);
+	if (rc)
+		return rc;
+
+	rc = synaptics_rmi_read(psmouse, SYN_F34_D3(fn), 1, &status);
+	printk(KERN_DEBUG "%s: status = %02x\n", __func__, status);
+	return rc;
+}
+
+static int synaptics_bl_write_cfg_block(struct psmouse *psmouse,
+				       struct synaptics_fn *fn, u16 block,
+				       const u8 *data)
+{
+	printk(KERN_DEBUG "%s(%u)\n", __func__, block);
+	return synaptics_bl_write_block(psmouse, fn, SYN_F34_CMD_WRITE_CONFIG,
+					block, data);
+}
+
+static int synaptics_bl_write_fw_block(struct psmouse *psmouse,
+				       struct synaptics_fn *fn, u16 block,
+				       const u8 *data)
+{
+	printk(KERN_DEBUG "%s(%u)\n", __func__, block);
+	return synaptics_bl_write_block(psmouse, fn, SYN_F34_CMD_WRITE_FW,
+					block, data);
+}
+
+static int synaptics_bl_erase(struct psmouse *psmouse,
+			      struct synaptics_fn *fn, u8 cmd)
+{
+	int rc;
+	u8 status;
+
+	/* BootloaderID as key in F34_Flash_Data0 */
+	rc = synaptics_bl_unlock(psmouse, fn);
+	if (rc)
+		return rc;
+
+	/* FlashCommand in F34_Flash_Data3 */
+	rc = synaptics_rmi_write_byte(psmouse, SYN_F34_D3(fn), cmd);
+
+	/* Erasing all can take awhile.  Give it 1.3 seconds. */
+	if (cmd == SYN_F34_CMD_ERASE_ALL)
+		msleep(1300);
+	else if (rc)
+		return rc;
+
+	rc = synaptics_rmi_read_byte(psmouse, SYN_F34_D3(fn), &status);
+	printk(KERN_DEBUG "%s: status = %02x\n", __func__, status);
+	return rc;
+}
+
+static int synaptics_bl_erase_cfg(struct psmouse *psmouse,
+				  struct synaptics_fn *fn)
+{
+	printk(KERN_DEBUG "%s\n", __func__);
+	return synaptics_bl_erase(psmouse, fn, SYN_F34_CMD_ERASE_CONFIG);
+}
+
+static int synaptics_bl_erase_all(struct psmouse *psmouse,
+				  struct synaptics_fn *fn)
+{
+	printk(KERN_DEBUG "%s\n", __func__);
+	return synaptics_bl_erase(psmouse, fn, SYN_F34_CMD_ERASE_ALL);
+}
+
+static int synaptics_bl_read_cfg_block(struct psmouse *psmouse,
+				       struct synaptics_fn *fn, u16 block,
+				       u8 *data)
+{
+	struct synaptics_fn34_query *fn34_q = fn->query;
+	int rc;
+	u8 reg[] = { block & 0xff, block >> 8 };
+	u8 status;
+
+	printk(KERN_DEBUG "%s: read config block %u\n", __func__, block);
+
+	/* BlockNum in F34_Flash_Data0,1 */
+	rc = synaptics_rmi_write(psmouse, SYN_F34_D0(fn), 2, reg);
+	if (rc)
+		return rc;
+
+	/* FlashCommand in F34_Flash_Data3 */
+	rc = synaptics_rmi_write_byte(psmouse, SYN_F34_D3(fn),
+				      SYN_F34_CMD_READ_CONFIG);
+	if (rc)
+		return rc;
+
+	rc = synaptics_rmi_read_byte(psmouse, SYN_F34_D3(fn), &status);
+	printk(KERN_DEBUG "%s: status = %02x\n", __func__, status);
+	if (rc)
+		return rc;
+
+	return synaptics_rmi_read(psmouse, SYN_F34_D2(fn, 0),
+				  SYN_FN34_BLOCK_SIZE(fn34_q), data);
+}
+
+static int synaptics_read_config(struct psmouse *psmouse,
+				 struct synaptics_fn *fn, u8 *data, int start,
+				 int count)
+{
+	struct synaptics_fn34_query *fn34_q = fn->query;
+	int rc;
+	int i;
+	u8 mode;
+
+	if (start + count > SYN_FN34_BLOCK_COUNT_CFG(fn34_q))
+		return -EINVAL;
+
+	rc = synaptics_rmi_enter(psmouse, &mode);
+	if (rc)
+		return rc;
+
+	rc = synaptics_bl_enter(psmouse, fn);
+	if (rc)
+		return rc;
+
+	for (i = 0; i < count; i++) {
+		int b = start + i;
+		u8 *p = &data[SYN_FN34_BLOCK_SIZE(fn34_q) * i];
+
+		rc = synaptics_bl_read_cfg_block(psmouse, fn, b, p);
+		if (rc)
+			return rc;
+	}
+
+	return synaptics_bl_exit(psmouse);
+}
+
+/*****************************************************************************
+ *	firmware update
+ ****************************************************************************/
+/*
+ * See http://en.wikipedia.org/wiki/Fletcher's_checksum
+ * Notes:
+ *
+ * This reduces to the range 1..65535 rather than 0..65534.
+ * Modulo 65535, the values 65535 = 0xffff and 0 are equivalent, but it is
+ * easier to detect overflow if the former convention is used.
+ *
+ * This also provides the guarantee that the resultant checksum will never be
+ * zero, so that value is available for a special flag, such as "checksum not
+ * yet computed".
+ * 65536 ≡ 1 mod 65535, so the end-around carry expression:
+ *  (x & 0xffff) + (x >> 16)
+ * reduces x modulo 65535. Only doing it once is not guaranteed to be complete,
+ * but it will be in the range 1..0x1fffe. A second repetition guarantees a
+ * fully reduced sum in the range of 1..0xffff.
+ *
+ * This uses a 32-bit accumulator to perform a number of sums before doing any
+ * modular reduction. The magic value 360 is the largest number of sums that
+ * can be performed without numeric overflow. Any smaller value is also
+ * permissible; 256 may be convenient in many cases.
+ *
+ * For 8 bit checksums (with 16 bit accumulators) the maximum number of sums
+ * that can be performed before doing the modular reduction is 21.
+ */
+static u32 fletcher32(const u8 *data, size_t len)
+{
+	u32 sum1 = 0xffff;
+	u32 sum2 = 0xffff;
+	u16 value;
+
+	while (len) {
+		size_t tlen = len > 360 ? 360 : len;
+		len -= tlen;
+		do {
+			/* data is little-endian */
+			value = data[0] + (data[1] << 8);
+			data += 2;
+			sum1 += value;
+			sum2 += sum1;
+			tlen -= sizeof(u16);
+		} while (tlen);
+		sum1 = (sum1 & 0xffff) + (sum1 >> 16);
+		sum2 = (sum2 & 0xffff) + (sum2 >> 16);
+	}
+	/* Second reduction step to reduce sums to 16 bits */
+	sum1 = (sum1 & 0xffff) + (sum1 >> 16);
+	sum2 = (sum2 & 0xffff) + (sum2 >> 16);
+	return sum2 << 16 | sum1;
+}
+
+
+static int synaptics_check_config(struct psmouse *psmouse,
+				  const struct firmware *fw,
+				  u16 start, u16 size)
+{
+	struct device *dev = &psmouse->ps2dev.serio->dev;
+	u32 csum, csum_computed;
+
+	if (fw->size != start + size) {
+		dev_err(dev, "Invalid firmware size = %zu, should be %u\n",
+			fw->size, start + size);
+		return -EINVAL;
+	}
+
+	/*
+	 * Confirm Fletcher-32 checksum over config region.
+	 * Checksum is little-endian encoded in last four bytes of config block
+	 */
+	csum = (fw->data[start + size - 4] |
+		fw->data[start + size - 3] << 8 |
+		fw->data[start + size - 2] << 16 |
+		fw->data[start + size - 1] << 24);
+	csum_computed = fletcher32(&fw->data[start], size - 4);
+	dev_dbg(dev, "Checksum: Computed = %08x Actual = %08x\n",
+		csum_computed, csum);
+	if (csum != csum_computed) {
+		dev_err(dev, "Checksum mismatch. Computed = %08x Actual = %08x\n",
+			csum_computed, csum);
+		return -EINVAL;
+	}
+
+	return 0;
+}
+
+static int synaptics_check_header(struct psmouse *psmouse,
+				  const struct firmware *fw)
+{
+	/* Confirm checksum in first 4 bytes */
+	/* Confirm target board @ 0x10 */
+	/* Confirm PS2 @ 0xa0 */
+	return 0;
+}
+
+static int synaptics_config_update(struct psmouse *psmouse)
+{
+	struct device *dev = &psmouse->ps2dev.serio->dev;
+	int rc;
+	const struct firmware *fw;
+	struct synaptics_fn *fn;
+	struct synaptics_fn34_query *q;
+	int start, size;
+	int i;
+
+	rc = synaptics_read_fn_table(psmouse);
+	if (rc)
+		return rc;
+
+	fn = synaptics_find_fn(psmouse, 0x34);
+	if (!fn || !fn->query)
+		return -EINVAL;
+
+	q = fn->query;
+	start = SYN_FN34_BLOCK_COUNT_FW(q) * SYN_FN34_BLOCK_SIZE(q) +
+			SYN_FW_HDR_SIZE;
+	size = SYN_FN34_BLOCK_COUNT_CFG(q) * SYN_FN34_BLOCK_SIZE(q);
+	printk(KERN_DEBUG "%s: cfg: start = %u size = %u\n", __func__, start,
+	       size);
+
+	rc = request_firmware(&fw, SYNAPTICS_FW_NAME, dev);
+	if (rc) {
+		dev_err(dev, "Could not load firmware from %s, %d\n",
+			SYNAPTICS_FW_NAME, rc);
+		return rc;
+	}
+
+	rc = synaptics_check_config(psmouse, fw, start, size);
+	if (rc)
+		goto done;
+
+	rc = synaptics_rmi_enter(psmouse, NULL);
+	if (rc)
+		goto done;
+
+	rc = synaptics_bl_enter(psmouse, fn);
+	if (rc)
+		goto done;
+
+	rc = synaptics_bl_erase_cfg(psmouse, fn);
+	if (rc)
+		goto exit_bl;
+
+	for (i = 0; i < SYN_FN34_BLOCK_COUNT_CFG(q); i++) {
+		const u8 *p = &fw->data[start + SYN_FN34_BLOCK_SIZE(q) * i];
+		rc = synaptics_bl_write_cfg_block(psmouse, fn, i, p);
+		if (rc)
+			goto exit_bl;
+	}
+
+exit_bl:
+	rc = synaptics_bl_exit(psmouse);
+	if (rc)
+		goto done;
+
+done:
+	release_firmware(fw);
+	return rc;
+}
+
+
+static int synaptics_fw_update(struct psmouse *psmouse)
+{
+	struct device *dev = &psmouse->ps2dev.serio->dev;
+	int rc;
+	const struct firmware *fw;
+	struct synaptics_fn *fn;
+	struct synaptics_fn34_query *q;
+	int fw_start, fw_size;
+	int cfg_start, cfg_size;
+	int i;
+
+	rc = synaptics_read_fn_table(psmouse);
+	if (rc)
+		return rc;
+
+	fn = synaptics_find_fn(psmouse, 0x34);
+	if (!fn || !fn->query)
+		return -EINVAL;
+
+	rc = request_firmware(&fw, SYNAPTICS_FW_NAME, dev);
+	if (rc) {
+		dev_err(dev, "Could not load firmware from %s, %d\n",
+			SYNAPTICS_FW_NAME, rc);
+		return rc;
+	}
+
+	rc = synaptics_check_header(psmouse, fw);
+	if (rc)
+		goto done;
+
+	q = fn->query;
+	fw_start = SYN_FW_HDR_SIZE;
+	fw_size = SYN_FN34_BLOCK_COUNT_FW(q) * SYN_FN34_BLOCK_SIZE(q);
+	printk(KERN_DEBUG "%s: fw: start = %u size = %u\n", __func__,
+	       fw_start, fw_size);
+	cfg_start = fw_start + fw_size;
+	cfg_size = SYN_FN34_BLOCK_COUNT_CFG(q) * SYN_FN34_BLOCK_SIZE(q);
+	printk(KERN_DEBUG "%s: cfg: start = %u size = %u\n", __func__,
+	       cfg_start, cfg_size);
+
+	rc = synaptics_check_config(psmouse, fw, cfg_start, cfg_size);
+	if (rc)
+		goto done;
+
+	rc = synaptics_rmi_enter(psmouse, NULL);
+	if (rc)
+		goto done;
+
+	rc = synaptics_bl_enter(psmouse, fn);
+	if (rc)
+		goto done;
+
+	rc = synaptics_bl_erase_all(psmouse, fn);
+	if (rc)
+		goto exit_bl;
+
+	/* First write firmware */
+	for (i = 0; i < SYN_FN34_BLOCK_COUNT_FW(q); i++) {
+		const u8 *p = &fw->data[fw_start + SYN_FN34_BLOCK_SIZE(q) * i];
+		rc = synaptics_bl_write_fw_block(psmouse, fn, i, p);
+		if (rc)
+			goto exit_bl;
+	}
+
+	/* Next write config */
+	for (i = 0; i < SYN_FN34_BLOCK_COUNT_CFG(q); i++) {
+		const u8 *p = &fw->data[cfg_start + SYN_FN34_BLOCK_SIZE(q) * i];
+		rc = synaptics_bl_write_cfg_block(psmouse, fn, i, p);
+		if (rc)
+			goto exit_bl;
+	}
+
+exit_bl:
+	rc = synaptics_bl_exit(psmouse);
+	if (rc)
+		goto done;
+
+done:
+	release_firmware(fw);
+	return rc;
+}
+
+
+/*****************************************************************************
+ *	snprintf helpers for sysf entries
+ ****************************************************************************/
+static int snprintf_query_fn01(char *buf, int len,
+			       const struct synaptics_fn01_query *q)
+{
+	return snprintf(buf, len,
+			"\tFunction $01 RMI device control:\n"
+			"\t\tManufacturer ID 0x%02x\n"
+			"\t\tHasSensorID     %d\n"
+			"\t\tNonCompliant    %d\n"
+			"\t\tCustomMap       %d\n"
+			"\t\tDate Code       20%u/%u/%u\n"
+			"\t\tTester          %u\n"
+			"\t\tSerial Number   %u\n"
+			"\t\tProduct ID      \"%.10s\"\n"
+			"\t\tSensor ID       0x%02x\n",
+			q->id,
+			SYN_FN01_HAS_SENSOR_ID(q),
+			SYN_FN01_NONCOMPLIANT(q),
+			SYN_FN01_CUSTOM_MAP(q),
+			SYN_FN01_DATECODE_YEAR(q),
+			SYN_FN01_DATECODE_MONTH(q),
+			SYN_FN01_DATECODE_DAY(q),
+			SYN_FN01_TESTER_ID(q),
+			SYN_FN01_SERIAL_NUM(q),
+			q->product_id,
+			SYN_FN01_HAS_SENSOR_ID(q) ? q->sensor_id : 0x00);
+}
+
+static int snprintf_query_fn11(char *buf, int total,
+			       const struct synaptics_fn11_query *q)
+{
+	int i;
+	int num_sensors;
+	int len = 0;
+
+	len += snprintf(&buf[len], total - len,
+		       "\tFunction $11 2-D Sensors:\n"
+		       "\t\tSensor Count    %u\n",
+		       SYN_FN11_NUM_SENSORS(q));
+
+	num_sensors = (SYN_FN11_NUM_SENSORS(q) > 1) ? 1 :
+			SYN_FN11_NUM_SENSORS(q);
+
+	for (i = 0; i < num_sensors; i++)
+		len += snprintf(&buf[len], total - len,
+				"\t\tSensor #%u\n"
+				"\t\t\tSensor Info       0x%02x\n"
+				"\t\t\tNum Fingers       %d\n"
+				"\t\t\tHas [ %s%s%s%s]\n"
+				"\t\t\tIs Configurable   %d\n"
+				"\t\t\tNum X Electrodes  %u\n"
+				"\t\t\tNum Y Electrodes  %u\n"
+				"\t\t\tMax Electrodes    %u\n"
+				"\t\t\tABS data source   0x%02x\n"
+				"\t\t\tREL data source   0x%02x\n"
+				"\t\t\tGesture info      0x%04x\n"
+				"\t\t\tNum Touch Shapes  %u\n",
+				i,
+				q->sensor[i].info,
+				SYN_FN11_NUM_FINGERS(q, i),
+				SYN_FN11_HAS_REL(q, i) ? "REL " : "",
+				SYN_FN11_HAS_ABS(q, i) ? "ABS " : "",
+				SYN_FN11_HAS_GEST(q, i) ? "GEST " : "",
+				SYN_FN11_HAS_ADJ(q, i) ? "SENSE ADJ " : "",
+				SYN_FN11_CONFIGURABLE(q, i),
+				q->sensor[i].x_electrodes,
+				q->sensor[i].y_electrodes,
+				q->sensor[i].max_electrodes,
+				q->sensor[i].abs_info,
+				q->sensor[i].rel_info,
+				SYN_FN11_GESTURE_INFO(q, i),
+				SYN_FN11_HAS_TOUCHSHAPES(q, i) ?
+						SYN_FN11_NUM_TOUCHSHAPES(q, i)
+						: 0);
+
+	return len;
+}
+
+static int snprintf_query_fn34(char *buf, int len,
+			       const struct synaptics_fn34_query *q)
+{
+	return snprintf(buf, len,
+			"\tFunction $34 Flash memory management:\n"
+			"\t\tBootloader ID       \"%.2s\"\n"
+			"\t\tUnlocked            %u\n"
+			"\t\tRegMap              %u\n"
+			"\t\tBlock Size          %u\n"
+			"\t\tFW Block Count      %u\n"
+			"\t\tConfig Block Count  %u\n",
+			q->id,
+			SYN_FN34_UNLOCKED(q),
+			SYN_FN34_REGMAP(q),
+			SYN_FN34_BLOCK_SIZE(q),
+			SYN_FN34_BLOCK_COUNT_FW(q),
+			SYN_FN34_BLOCK_COUNT_CFG(q));
+}
+
+static int snprintf_fn_desc(char *buf, int len,
+			       const struct synaptics_fn_desc *fn)
+{
+	return snprintf(buf, len,
+			"\tfunction: %02x\n"
+			"\tversion: %01x\tIRQ count: %d\n"
+			"\tdata base:\t%02x\n"
+			"\tcontrol base:\t%02x\n"
+			"\tcommand base:\t%02x\n"
+			"\tquery base:\t%02x\n",
+			fn->function,
+			SYN_FN_DESC_VERSION(fn->version_irq),
+			SYN_FN_DESC_IRQ_COUNT(fn->version_irq),
+			fn->data, fn->control, fn->command, fn->query);
+}
+
+static int snprintf_fn(char *buf, int total,
+			  const struct synaptics_fn *fn)
+{
+	int len = 0;
+
+	len += snprintf_fn_desc(&buf[len], total - len, &fn->desc);
+
+	switch (fn->desc.function) {
+	case 0x01:
+		len += snprintf_query_fn01(&buf[len], total - len, fn->query);
+		break;
+	case 0x11:
+		len += snprintf_query_fn11(&buf[len], total - len, fn->query);
+		break;
+	case 0x34:
+		len += snprintf_query_fn34(&buf[len], total - len, fn->query);
+		break;
+	default:
+		break;
+	}
+
+	return len;
+}
+
+static int snprintf_data(char *buf, int total, const u8* data, int count)
+{
+	int i;
+	int len = 0;
+
+	printk(KERN_DEBUG "%s: count = %u\n", __func__, count);
+
+	/* hex print 16 bytes per line */
+	for (i = 0; i < count; i++) {
+		if (i % 16 == 0)
+			len += snprintf(&buf[len], total - len, "%04x\t", i);
+		len += snprintf(&buf[len], total - len, "%02x", data[i]);
+		len += snprintf(&buf[len], total - len,
+				(i % 16 == 15) ? "\n" : " ");
+	}
+	if (i % 16 != 15)
+		len += snprintf(&buf[len], total - len, "\n");
+	return len;
+}
+
+/*****************************************************************************
  *	sysfs interface
  ****************************************************************************/
+/* Sysfs entry to read 3 consecutive 8-bit registers using an e9 command */
+static ssize_t synaptics_attr_show_read_e9(struct psmouse *psmouse, void *data,
+					   char *buf)
+{
+	int rc;
+	u8 reg[3];
+
+	rc = synaptics_read_e9(psmouse, reg);
+	if (rc)
+		return rc;
+
+	printk(KERN_DEBUG "%s: [ %02x %02x %02x ]\n", __func__,
+	       reg[0], reg[1], reg[2]);
+
+	return sprintf(buf, "0x%02x 0x%02x 0x%02x\n", reg[0], reg[1], reg[2]);
+}
+
+/* Sysfs entry to write 1 raw byte  */
+static ssize_t synaptics_attr_set_write_raw(struct psmouse *psmouse,
+					    void *data, const char *buf,
+					    size_t count)
+{
+	int rc;
+	u8 value;
+
+	rc = kstrtou8(buf, 16, &value);
+	if (rc)
+		return rc;
+
+	printk(KERN_DEBUG "%s(%02x)\n", __func__, value);
+	rc = synaptics_write(psmouse, value);
+	if (rc)
+		return rc;
+
+	return count;
+}
+
+/* Sysfs entry to write 1 byte using a sliced command */
+static ssize_t synaptics_attr_set_write_sliced(struct psmouse *psmouse,
+					       void *data, const char *buf,
+					       size_t count)
+{
+	int rc;
+	u8 value;
+
+	rc = kstrtou8(buf, 16, &value);
+	if (rc)
+		return rc;
+
+	printk(KERN_DEBUG "%s(%02x)\n", __func__, value);
+	rc = psmouse_sliced_command(psmouse, value);
+	if (rc)
+		return rc;
+
+	return count;
+}
+
+/* Sysfs entry to write 1 byte using an 0xf3 command */
+static ssize_t synaptics_attr_set_write_f3(struct psmouse *psmouse, void *data,
+					   const char *buf, size_t count)
+{
+	int rc;
+	u8 value;
+
+	rc = kstrtou8(buf, 16, &value);
+	if (rc)
+		return rc;
+
+	printk(KERN_DEBUG "%s(%02x)\n", __func__, value);
+	rc = synaptics_write_f3(psmouse, value);
+	if (rc)
+		return rc;
+
+	return count;
+}
+
+/* Sysfs entry to write 0xe7 */
+static ssize_t synaptics_attr_set_write_e7(struct psmouse *psmouse, void *data,
+					   const char *buf, size_t count)
+{
+	int rc;
+
+	printk(KERN_DEBUG "%s\n", __func__);
+	rc = synaptics_write_e7(psmouse);
+	if (rc)
+		return rc;
+
+	return count;
+}
+
+/* Sysfs entry to enable/disable data reporting */
+static ssize_t synaptics_attr_set_enable(struct psmouse *psmouse, void *data,
+					 const char *buf, size_t count)
+{
+	int rc;
+	u8 value;
+
+	rc = kstrtou8(buf, 16, &value);
+	if (rc)
+		return rc;
+
+	printk(KERN_DEBUG "%s(%02x)\n", __func__, value);
+	rc = (value) ? synaptics_enable(psmouse) : synaptics_disable(psmouse);
+	if (rc)
+		return rc;
+
+	return count;
+}
+
+/* Sysfs entry to read mode bytes */
+static ssize_t synaptics_attr_show_mode(struct psmouse *psmouse, void *data,
+					char *buf)
+{
+	int rc;
+	u8 reg[3];
+
+	rc = synaptics_send_cmd(psmouse, SYN_QUE_MODES, reg);
+	if (rc)
+		return rc;
+
+	printk(KERN_DEBUG "%s: [ %02x %02x %02x ]\n", __func__,
+	       reg[0], reg[1], reg[2]);
+
+	return sprintf(buf, "0x%02x 0x%02x 0x%02x\n", reg[0], reg[1], reg[2]);
+}
+
+/* Sysfs entry to set mode byte */
+static ssize_t synaptics_attr_set_mode(struct psmouse *psmouse, void *data,
+				       const char *buf, size_t count)
+{
+	int rc;
+	u8 mode;
+
+	rc = kstrtou8(buf, 16, &mode);
+	if (rc)
+		return rc;
+
+	printk(KERN_DEBUG "%s(%02x)\n", __func__, mode);
+	rc = synaptics_mode_cmd(psmouse, mode);
+	if (rc)
+		return rc;
+
+	return count;
+}
+
+/* Sysfs entry to read mode bytes */
+static ssize_t synaptics_attr_show_function_table(struct psmouse *psmouse,
+						  void *data, char *buf)
+{
+	struct synaptics_data *priv = psmouse->private;
+	struct synaptics_fn *fn;
+	int rc;
+	int total = PAGE_SIZE;
+	int len = 0;
+
+	rc = synaptics_read_fn_table(psmouse);
+	if (rc)
+		return rc;
+
+	len += snprintf(&buf[len], total - len, "Function Descriptor Table\n");
+
+	list_for_each_entry(fn, &priv->fn_list, list)
+		len += snprintf_fn(&buf[len], total - len, fn);
+
+	return len;
+}
+
+/* Sysfs entry to read mode bytes */
+static ssize_t synaptics_attr_show_config(struct psmouse *psmouse,
+					  void *data, char *buf)
+{
+	struct synaptics_fn *fn;
+	struct synaptics_fn34_query *fn34_q;
+	int rc;
+	int total = PAGE_SIZE;
+	int len = 0;
+	int size;
+	u8 *config;
+
+	rc = synaptics_read_fn_table(psmouse);
+	if (rc)
+		return rc;
+
+	fn = synaptics_find_fn(psmouse, 0x34);
+	if (!fn || !fn->query)
+		return -EINVAL;
+
+	fn34_q = fn->query;
+	size = SYN_FN34_BLOCK_COUNT_CFG(fn34_q) * SYN_FN34_BLOCK_SIZE(fn34_q);
+	printk(KERN_DEBUG "%s: cfg size = %u\n", __func__, size);
+
+	config = kzalloc(size, GFP_KERNEL);
+	if (!config)
+		return -ENOMEM;
+
+	rc = synaptics_read_config(psmouse, fn, config, 0,
+				   SYN_FN34_BLOCK_COUNT_CFG(fn34_q));
+	printk(KERN_DEBUG "%s: read_config = %d\n", __func__, rc);
+	if (rc)
+		goto err_free_config;
+
+	len += snprintf(&buf[len], total - len, "Configuration Bytes:\n");
+	len += snprintf_data(&buf[len], total - len, config, size);
+
+err_free_config:
+	kfree(config);
+	return rc ? rc : len;
+}
+
+/* Sysfs entry to update firmware */
+static ssize_t synaptics_attr_show_update_fw(struct psmouse *psmouse,
+					     void *data, char *buf)
+{
+	struct device *dev = &psmouse->ps2dev.serio->dev;
+	int rc;
+	struct timespec start, end, elapsed;
+
+	printk(KERN_DEBUG "%s\n", __func__);
+
+	getrawmonotonic(&start);
+	rc = synaptics_fw_update(psmouse);
+	getrawmonotonic(&end);
+	elapsed = timespec_sub(end, start);
+	dev_dbg(dev, "elapsed: %ld.%09lu\n", elapsed.tv_sec, elapsed.tv_nsec);
+
+	if (rc)
+		dev_err(dev, "synaptics firmware update failed, %d\n", rc);
+	else
+		dev_dbg(dev, "synaptics firmware update succeeded\n");
+
+	return rc ? rc : 0;
+}
+
+/* Sysfs entry to update config data */
+static ssize_t synaptics_attr_show_update_config(struct psmouse *psmouse,
+						 void *data, char *buf)
+{
+	struct device *dev = &psmouse->ps2dev.serio->dev;
+	int rc;
+	struct timespec start, end, elapsed;
+
+	printk(KERN_DEBUG "%s\n", __func__);
+
+	getrawmonotonic(&start);
+	rc = synaptics_config_update(psmouse);
+	getrawmonotonic(&end);
+	elapsed = timespec_sub(end, start);
+	dev_dbg(dev, "elapsed: %ld.%09lu\n", elapsed.tv_sec, elapsed.tv_nsec);
+
+	if (rc)
+		dev_err(dev, "synaptics config update failed, %d\n", rc);
+	else
+		dev_dbg(dev, "synaptics config update succeeded\n");
+
+	return rc ? rc : 0;
+}
+
 /* Sysfs entry for board ID */
 static ssize_t synaptics_show_board_id(struct psmouse *psmouse, void *data,
 				       char *buf)
@@ -1421,22 +2546,63 @@ static ssize_t synaptics_show_firmware_id(struct psmouse *psmouse, void *data,
 	return scnprintf(buf, PAGE_SIZE, "%lu\n", priv->firmware_id);
 }
 
+/*
+ * The PSMOUSE attributes disable the interface before executing the handler.
+ * The SYNAPTICS attributes do not, which is useful for stringing multiple
+ * sysfs commands together.
+ */
 PSMOUSE_DEFINE_RO_ATTR(board_id, S_IRUGO, NULL, synaptics_show_board_id);
+SYNAPTICS_DEFINE_RO_ATTR(config, S_IRUGO, NULL, synaptics_attr_show_config);
 PSMOUSE_DEFINE_ATTR(disable_gesture, S_IWUSR | S_IRUGO, NULL,
 		    synaptics_show_disable_gesture,
 		    synaptics_set_disable_gesture);
+SYNAPTICS_DEFINE_WO_ATTR(enable, S_IWUGO, NULL, synaptics_attr_set_enable);
 PSMOUSE_DEFINE_RO_ATTR(firmware_id, S_IRUGO, NULL, synaptics_show_firmware_id);
+SYNAPTICS_DEFINE_RO_ATTR(function_table, S_IRUGO, NULL,
+			 synaptics_attr_show_function_table);
+SYNAPTICS_DEFINE_ATTR(mode, S_IRUGO | S_IWUGO, NULL, synaptics_attr_show_mode,
+		      synaptics_attr_set_mode);
+SYNAPTICS_DEFINE_RO_ATTR(read_e9, S_IRUGO, NULL, synaptics_attr_show_read_e9);
+
+/*
+ * These are 'show' attributes because the psmouse-base set attribute helper
+ * grabs the psmouse_mutex.
+ * This causes deadlock when waiting to reboot into bootloader mode, since
+ * reconnect() and therefore set_mode() are never called, so bl_sem is never
+ * up'ed.
+ */
+SYNAPTICS_DEFINE_RO_ATTR(update_config, S_IRUGO | S_IWUGO, NULL,
+			 synaptics_attr_show_update_config);
+SYNAPTICS_DEFINE_RO_ATTR(update_fw, S_IRUGO | S_IWUGO, NULL,
+			 synaptics_attr_show_update_fw);
+
+SYNAPTICS_DEFINE_WO_ATTR(write_e7, S_IWUGO, NULL, synaptics_attr_set_write_e7);
+SYNAPTICS_DEFINE_WO_ATTR(write_f3, S_IWUGO, NULL, synaptics_attr_set_write_f3);
+SYNAPTICS_DEFINE_WO_ATTR(write_raw, S_IWUGO, NULL,
+			 synaptics_attr_set_write_raw);
+SYNAPTICS_DEFINE_WO_ATTR(write_sliced, S_IWUGO, NULL,
+			 synaptics_attr_set_write_sliced);
 
 static struct attribute *synaptics_attrs[] = {
 	&psmouse_attr_board_id.dattr.attr,
+	&psmouse_attr_config.dattr.attr,
+	&psmouse_attr_enable.dattr.attr,
 	&psmouse_attr_firmware_id.dattr.attr,
+	&psmouse_attr_function_table.dattr.attr,
+	&psmouse_attr_mode.dattr.attr,
+	&psmouse_attr_read_e9.dattr.attr,
+	&psmouse_attr_update_config.dattr.attr,
+	&psmouse_attr_update_fw.dattr.attr,
+	&psmouse_attr_write_e7.dattr.attr,
+	&psmouse_attr_write_f3.dattr.attr,
+	&psmouse_attr_write_raw.dattr.attr,
+	&psmouse_attr_write_sliced.dattr.attr,
 	NULL
 };
 
 static struct attribute_group synaptics_attr_group = {
 	.attrs = synaptics_attrs,
 };
-
 
 static void synaptics_disconnect(struct psmouse *psmouse)
 {
@@ -1450,7 +2616,8 @@ static void synaptics_disconnect(struct psmouse *psmouse)
 			   &synaptics_attr_group);
 
 	synaptics_reset(psmouse);
-	kfree(priv);
+	synaptics_free_fn_table(psmouse);
+	kfree(psmouse->private);
 	psmouse->private = NULL;
 }
 
@@ -1460,6 +2627,10 @@ static int synaptics_reconnect(struct psmouse *psmouse)
 	struct synaptics_data old_priv = *priv;
 	int retry = 0;
 	int error;
+
+	/* Ignore reconnect() when entering bootloader. */
+	if (priv->bl_entering)
+		return 0;
 
 	do {
 		psmouse_reset(psmouse);
@@ -1602,6 +2773,9 @@ static int __synaptics_init(struct psmouse *psmouse, bool absolute_mode)
 	psmouse->private = priv = kzalloc(sizeof(struct synaptics_data), GFP_KERNEL);
 	if (!priv)
 		return -ENOMEM;
+
+	INIT_LIST_HEAD(&priv->fn_list);
+	sema_init(&priv->bl_sem, 0);
 
 	psmouse_reset(psmouse);
 

@@ -9,6 +9,8 @@
 #ifndef _SYNAPTICS_H
 #define _SYNAPTICS_H
 
+#define SYNAPTICS_FW_NAME	"synaptics.bin"
+
 /* synaptics queries */
 #define SYN_QUE_IDENTIFY		0x00
 #define SYN_QUE_MODES			0x01
@@ -116,6 +118,132 @@
 /* amount to fuzz position data when touchpad reports reduced filtering */
 #define SYN_REDUCED_FILTER_FUZZ		8
 
+#define SYN_FN_DESC_VERSION(virq)	(((virq) & 0x60) >> 5)
+#define SYN_FN_DESC_IRQ_COUNT(virq)	(((virq) & 0x07) >> 0)
+
+#define SYN_FN01_HAS_SENSOR_ID(q)	(((q)->props >> 3) & 0x01)
+#define SYN_FN01_NONCOMPLIANT(q)	(((q)->props >> 1) & 0x01)
+#define SYN_FN01_CUSTOM_MAP(q)		(((q)->props >> 0) & 0x01)
+#define SYN_FN01_DATECODE_YEAR(q)	((q)->serial[0] & 0x1f)
+#define SYN_FN01_DATECODE_MONTH(q)	((q)->serial[1] & 0x0f)
+#define SYN_FN01_DATECODE_DAY(q)	((q)->serial[2] & 0x1f)
+#define SYN_FN01_TESTER_ID(q)		((((q)->serial[3] & 0x7f) << 7) | \
+					 ((q)->serial[4] & 0x7f))
+#define SYN_FN01_SERIAL_NUM(q)		((((q)->serial[5] & 0x7f) << 7) | \
+					 ((q)->serial[6] & 0x7f))
+
+#define SYN_F01_CMD0(fn)		((fn)->desc.command + 0)
+
+#define SYN_F01_CMD_RESET		0x01
+
+#define SYN_FN11_NUM_SENSORS(q)		(((q)->num_sensors & 0x07) + 1)
+#define SYN_FN11_NUM_FINGERS(q, n)	(((q)->sensor[n].info & 0x07) + 1)
+#define SYN_FN11_HAS_REL(q, n)		(((q)->sensor[n].info >> 3) & 0x01)
+#define SYN_FN11_HAS_ABS(q, n)		(((q)->sensor[n].info >> 4) & 0x01)
+#define SYN_FN11_HAS_GEST(q, n)		(((q)->sensor[n].info >> 5) & 0x01)
+#define SYN_FN11_HAS_ADJ(q, n)		(((q)->sensor[n].info >> 6) & 0x01)
+#define SYN_FN11_CONFIGURABLE(q, n)	(((q)->sensor[n].info >> 7) & 0x01)
+#define SYN_FN11_GESTURE_INFO(q, n)	(((q)->sensor[n].gesture_info[1] << 8)\
+					 | ((q)->sensor[n].gesture_info[0]))
+#define SYN_FN11_HAS_TOUCHSHAPES(q, n)	((SYN_FN11_GESTURE_INFO(q, n) >> 10) \
+					 & 0x01)
+#define SYN_FN11_NUM_TOUCHSHAPES(q, n)	(((q)->sensor[n].touch_shape & 0x1f) \
+					 + 1)
+
+#define SYN_FN34_UNLOCKED(q)		(((q)->props >> 1) & 0x01)
+#define SYN_FN34_REGMAP(q)		(((q)->props >> 0) & 0x01)
+#define SYN_FN34_BLOCK_SIZE(q)		(((q)->block_size[1] << 8) | \
+					 (q)->block_size[0])
+#define SYN_FN34_BLOCK_COUNT_FW(q)	(((q)->block_count_fw[1] << 8) | \
+					 (q)->block_count_fw[0])
+#define SYN_FN34_BLOCK_COUNT_CFG(q)	(((q)->block_count_cfg[1] << 8) | \
+					 (q)->block_count_cfg[0])
+
+/* $F34 Flash Programming command values */
+#define SYN_F34_CMD_IDLE		0x00
+#define SYN_F34_CMD_READ_FW		0x01	/* Maybe? */
+#define SYN_F34_CMD_WRITE_FW		0x02
+#define SYN_F34_CMD_ERASE_ALL		0x03
+#define SYN_F34_CMD_WRITE_LOCKDOWN	0x04
+#define SYN_F34_CMD_READ_CONFIG		0x05
+#define SYN_F34_CMD_WRITE_CONFIG	0x06
+#define SYN_F34_CMD_ERASE_CONFIG	0x07
+#define SYN_F34_CMD_ENABLE_PROG		0x0F
+
+#define SYN_F34_STATUS_MASK		0x70
+#define SYN_F34_STATUS_SUCCESS		0x00
+#define SYN_F34_STATUS_BUSY		0x10	/* undocumented? */
+#define SYN_F34_STATUS_BAD_CMD		0x20
+#define SYN_F34_STATUS_BAD_BLOCK	0x30
+#define SYN_F34_STATUS_BLOCK_NOT_ERASED	0x40
+#define SYN_F34_STATUS_BAD_KEY		0x50
+#define SYN_F34_STATUS_FAIL		0x60
+#define SYN_F34_STATUS_DEV_RESET	0x70
+#define SYN_F34_PROG_ENABLED		0x80
+
+#define SYN_F34_QUERY(fn)	(struct synaptics_fn34_query *)((fn)->query)
+
+#define SYN_F34_D0(fn)			((fn)->desc.data + 0)
+#define SYN_F34_D1(fn)			((fn)->desc.data + 1)
+#define SYN_F34_D2(fn, i)		((fn)->desc.data + 2 + (i))
+#define SYN_F34_D3(fn)		((fn)->desc.data + 2 + \
+				 SYN_FN34_BLOCK_SIZE(SYN_F34_QUERY(fn)))
+
+
+#define SYN_FW_HDR_SIZE			256
+
+struct synaptics_fn_desc {
+	u8 query;
+	u8 command;
+	u8 control;
+	u8 data;
+	u8 version_irq;
+	u8 function;
+};
+
+struct synaptics_fn01_query {
+	u8 id;
+	u8 props;
+	u8 product_info[2];
+	u8 serial[7];
+	u8 product_id[10];
+	u8 rsvd;
+	u8 sensor_id;
+};
+
+struct synaptics_fn11_sensor {
+	u8 info;
+	u8 x_electrodes;
+	u8 y_electrodes;
+	u8 max_electrodes;
+	u8 abs_info;
+	u8 rel_info;
+	u8 gesture_info[2];
+	u8 rsvd;
+	u8 touch_shape;
+};
+
+/* Assuming only 1 sensor */
+struct synaptics_fn11_query {
+	u8 num_sensors;
+	/* TODO kmalloc the correct number of these */
+	struct synaptics_fn11_sensor sensor[1];
+};
+
+struct synaptics_fn34_query {
+	u8 id[2];
+	u8 props;
+	u8 block_size[2];
+	u8 block_count_fw[2];
+	u8 block_count_cfg[2];
+};
+
+struct synaptics_fn {
+	struct list_head list;
+	struct synaptics_fn_desc desc;
+	void *query;
+};
+
 /*
  * A structure to describe which internal touchpad finger slots are being
  * reported in raw packets.
@@ -177,7 +305,15 @@ struct synaptics_data {
 	 */
 	struct synaptics_hw_state agm;
 	bool agm_pending;			/* new AGM packet received */
+
+	/* RMI4 function descriptors */
+	struct list_head fn_list;
+
+	bool bl_entering;
+	/* TODO: use a completion */
+	struct semaphore bl_sem;
 };
+
 
 void synaptics_module_init(void);
 int synaptics_detect(struct psmouse *psmouse, bool set_properties);
@@ -185,5 +321,21 @@ int synaptics_init(struct psmouse *psmouse);
 int synaptics_init_relative(struct psmouse *psmouse);
 void synaptics_reset(struct psmouse *psmouse);
 bool synaptics_supported(void);
+
+/*
+ *  We explicitly do NOT want to protection, since we need to string commands
+ * together
+ */
+
+#define SYNAPTICS_DEFINE_ATTR(_name, _mode, _data, _show, _set) \
+	__PSMOUSE_DEFINE_ATTR(_name, _mode, _data, _show, _set, false)
+
+#define SYNAPTICS_DEFINE_RO_ATTR(_name, _mode, _data, _show) \
+	static ssize_t _show(struct psmouse *, void *, char *); \
+	__PSMOUSE_DEFINE_ATTR_VAR(_name, _mode, _data, _show, NULL, false)
+
+#define SYNAPTICS_DEFINE_WO_ATTR(_name, _mode, _data, _set) \
+	static ssize_t _set(struct psmouse *, void *, const char *, size_t); \
+	__PSMOUSE_DEFINE_ATTR_VAR(_name, _mode, _data, NULL, _set, false)
 
 #endif /* _SYNAPTICS_H */
