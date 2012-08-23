@@ -2630,6 +2630,13 @@ static int mxt_suspend(struct device *dev)
 		/* Enable wake from IRQ */
 		data->irq_wake = (enable_irq_wake(data->irq) == 0);
 	} else if (input_dev->users) {
+		/* Save 1 byte T9 Ctrl config */
+		ret = mxt_save_regs(data, MXT_TOUCH_MULTI_T9, 0, 0,
+				    &data->T9_ctrl, 1);
+		if (ret)
+			dev_err(dev, "Save T9 ctrl config failed, %d\n", ret);
+		data->T9_ctrl_valid = (ret == 0);
+		dev_info(dev, "saved T9_ctrl of 0x%x\n", data->T9_ctrl);
 		mxt_stop(data);
 	}
 
@@ -2665,8 +2672,12 @@ static int mxt_resume(struct device *dev)
 				   &data->T9_ctrl, 1);
 		if (ret)
 			dev_err(dev, "Set T9 ctrl config failed, %d\n", ret);
-	} else if (input_dev->users) {
-		mxt_start(data);
+	} else if (input_dev->users && data->T9_ctrl_valid) {
+		ret = mxt_set_regs(data, MXT_TOUCH_MULTI_T9, 0, 0,
+				   &data->T9_ctrl, 1);
+		if (ret)
+			dev_err(dev, "Set T9 ctrl config failed, %d\n", ret);
+		dev_info(dev, "restored T9_ctrl of 0x%x\n", data->T9_ctrl);
 	}
 
 	/* Restore the T7 Power config to before-suspend value */
