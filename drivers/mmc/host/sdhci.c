@@ -1072,6 +1072,7 @@ static void sdhci_set_clock(struct sdhci_host *host, unsigned int clock)
 	int div = 0; /* Initialized for compiler warning */
 	int real_div = div, clk_mul = 1;
 	u16 clk = 0;
+	u16 ctrl;
 	unsigned long timeout;
 
 	if (clock && clock == host->clock)
@@ -1085,6 +1086,23 @@ static void sdhci_set_clock(struct sdhci_host *host, unsigned int clock)
 			return;
 	}
 
+	if (host->quirks2 & SDHCI_QUIRK2_BROADCOM_REGISTERS) {
+		u32 tmp;
+
+		tmp = sdhci_readl(host, 0x198);
+		tmp &= ~0x3000;
+		sdhci_writel(host, tmp, 0x198);
+
+		tmp = sdhci_readl(host, 0x19c);
+		tmp &= ~(0x1f03f30);
+		tmp |= (5<<20);
+
+		ctrl = sdhci_readw(host, SDHCI_HOST_CONTROL2);
+		if (ctrl & SDHCI_CTRL_VDD_180 && clock >= 200000000)
+			tmp |= (1<<24);
+		sdhci_writel(host, tmp, 0x19c);
+	}
+
 	sdhci_writew(host, 0, SDHCI_CLOCK_CONTROL);
 
 	if (clock == 0)
@@ -1096,7 +1114,6 @@ static void sdhci_set_clock(struct sdhci_host *host, unsigned int clock)
 		 * Mode.
 		 */
 		if (host->clk_mul) {
-			u16 ctrl;
 
 			/*
 			 * We need to figure out whether the Host Driver needs
@@ -1444,9 +1461,13 @@ static void sdhci_do_set_ios(struct sdhci_host *host, struct mmc_ios *ios)
 			ctrl_2 &= ~SDHCI_CTRL_UHS_MASK;
 			if (ios->timing == MMC_TIMING_MMC_HS200)
 				ctrl_2 |= SDHCI_CTRL_HS_SDR200;
-			else if (ios->timing == MMC_TIMING_UHS_SDR12)
+			else if ((ios->timing == MMC_TIMING_UHS_SDR12) &&
+				    /* Also is MMC_TIMING_LEGACY */
+				    (host->mmc->caps & MMC_CAP_UHS_SDR12))
 				ctrl_2 |= SDHCI_CTRL_UHS_SDR12;
-			else if (ios->timing == MMC_TIMING_UHS_SDR25)
+			else if ((ios->timing == MMC_TIMING_UHS_SDR25) &&
+				    /* Also is MMC_TIMING_SD_HS */
+				    (host->mmc->caps & MMC_CAP_UHS_SDR25))
 				ctrl_2 |= SDHCI_CTRL_UHS_SDR25;
 			else if (ios->timing == MMC_TIMING_UHS_SDR50)
 				ctrl_2 |= SDHCI_CTRL_UHS_SDR50;
@@ -1700,8 +1721,10 @@ static int sdhci_execute_tuning(struct mmc_host *mmc, u32 opcode)
 	unsigned long timeout;
 	int err = 0;
 	bool requires_tuning_nonuhs = false;
+	int oflags;
 
 	host = mmc_priv(mmc);
+	oflags = host->flags;
 
 	sdhci_runtime_pm_get(host);
 	disable_irq(host->irq);
@@ -1754,6 +1777,9 @@ static int sdhci_execute_tuning(struct mmc_host *mmc, u32 opcode)
 	do {
 		struct mmc_command cmd = {0};
 		struct mmc_request mrq = {NULL};
+		struct mmc_data data;
+		struct scatterlist sg;
+		u8 buf[64];
 
 		if (!tuning_loop_counter && !timeout)
 			break;
@@ -1793,7 +1819,25 @@ static int sdhci_execute_tuning(struct mmc_host *mmc, u32 opcode)
 		 */
 		sdhci_writew(host, SDHCI_TRNS_READ, SDHCI_TRANSFER_MODE);
 
+		if ((opcode == MMC_SEND_TUNING_BLOCK_HS200) ||
+			    (opcode == MMC_SEND_TUNING_BLOCK)) {
+			host->flags &= ~(SDHCI_USE_SDMA | SDHCI_USE_ADMA |
+				    SDHCI_REQ_USE_DMA);
+			memset(&data, 0, sizeof(data));
+			data.sg = &sg;
+			data.sg_len = 1;
+			sg_init_one(data.sg, buf, sizeof(buf));
+			data.blksz = 64;
+			data.blocks = 1;
+			data.timeout_ns = 1000000000;
+			data.flags = MMC_DATA_READ;
+			cmd.data = &data;
+		}
 		sdhci_send_command(host, &cmd);
+		if ((opcode == MMC_SEND_TUNING_BLOCK_HS200) ||
+			    (opcode == MMC_SEND_TUNING_BLOCK))
+			host->flags |= oflags&(SDHCI_USE_SDMA | SDHCI_USE_ADMA |
+				    SDHCI_REQ_USE_DMA);
 
 		host->cmd = NULL;
 		host->mrq = NULL;
@@ -1818,6 +1862,10 @@ static int sdhci_execute_tuning(struct mmc_host *mmc, u32 opcode)
 			ctrl &= ~SDHCI_CTRL_EXEC_TUNING;
 			sdhci_writew(host, ctrl, SDHCI_HOST_CONTROL2);
 
+			if ((host->data) &&
+				((opcode == MMC_SEND_TUNING_BLOCK_HS200) ||
+				 (opcode == MMC_SEND_TUNING_BLOCK)))
+				sdhci_finish_data(host);
 			err = -EIO;
 			goto out;
 		}
@@ -2175,6 +2223,8 @@ static void sdhci_data_irq(struct sdhci_host *host, u32 intmask)
 		if (command == MMC_SEND_TUNING_BLOCK ||
 		    command == MMC_SEND_TUNING_BLOCK_HS200) {
 			host->tuning_done = 1;
+			sdhci_transfer_pio(host);
+			sdhci_finish_data(host);
 			wake_up(&host->buf_ready_int);
 			return;
 		}
@@ -2613,9 +2663,14 @@ int sdhci_add_host(struct sdhci_host *host)
 
 	caps[0] = (host->quirks & SDHCI_QUIRK_MISSING_CAPS) ? host->caps :
 		sdhci_readl(host, SDHCI_CAPABILITIES);
+	if (host->quirks2 & SDHCI_QUIRK2_BROKEN_UHS)
+		caps[0] &= ~(SDHCI_CAN_VDD_180);
 
 	caps[1] = (host->version >= SDHCI_SPEC_300) ?
 		sdhci_readl(host, SDHCI_CAPABILITIES_1) : 0;
+	if (host->quirks2 & SDHCI_QUIRK2_BROKEN_UHS)
+		caps[1] &= ~(SDHCI_SUPPORT_SDR50 | SDHCI_SUPPORT_SDR104 |
+			    SDHCI_SUPPORT_DDR50 | SDHCI_USE_SDR50_TUNING);
 
 	if (host->quirks & SDHCI_QUIRK_FORCE_DMA)
 		host->flags |= SDHCI_USE_SDMA;
