@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAPn//9Ks\u003d",
+        "filename": "drivers/input/touchscreen/atmel_mxt_ts.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 2633,
+      "author": {
+        "id": 1000356
+      },
+      "writtenOn": "2012-08-24T03:41:37Z",
+      "side": 1,
+      "message": "I feel it is better to refactor the saving T9 code with above case of wakeup enabled. So always saving T9 first, then if wakeup enabled, then mxt_suspend_enable_T9 and enable irq_wake, if wakeup disabled, mxt_stop(data)",
+      "revId": "3573f2345b2c322fd1ddd7c35b2050628d1b09f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAPn//9Kk\u003d",
+        "filename": "drivers/input/touchscreen/atmel_mxt_ts.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 2676,
+      "author": {
+        "id": 1000356
+      },
+      "writtenOn": "2012-08-24T03:41:37Z",
+      "side": 1,
+      "message": "duplicate code as in the \"if\" case",
+      "revId": "3573f2345b2c322fd1ddd7c35b2050628d1b09f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
