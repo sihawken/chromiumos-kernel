@@ -1984,6 +1984,33 @@ static int dma_convert_to_hda_format(
 	return 0;
 }
 
+/* We use an extra substream for uploading dsp images. This is because the
+real substream may be occupied by a user process during resume. */
+static struct snd_pcm_substream *dma_substream;
+
+static struct snd_pcm_substream *dma_init_substream(
+	struct hda_codec *codec, struct snd_pcm *pcm) {
+	struct snd_pcm_substream *substream;
+	struct snd_pcm_runtime *runtime;
+	if (dma_substream != NULL)
+		return dma_substream;
+
+	/* We start from the second substream, leaving the first for user */
+	substream = pcm->streams[SNDRV_PCM_STREAM_PLAYBACK].substream->next;
+	for (; substream; substream = substream->next) {
+		if (codec->pcm_info->pcm_type == HDA_PCM_TYPE_SPDIF)
+			continue;
+
+		if (!SUBSTREAM_BUSY(substream)) {
+			dma_substream = substream;
+			dma_substream->ref_count = 1;
+			break;
+		}
+	}
+
+	return dma_substream;
+}
+
 static int dma_init(
 		struct hda_codec *codec,
 		struct dma_engine **pp_dma,
@@ -1992,11 +2019,11 @@ static int dma_init(
 		unsigned int req_size)
 {
 	struct dma_engine *dma;
-	struct snd_pcm_substream *substream;
 	struct snd_pcm *pcm;
 	struct snd_pcm_runtime *runtime;
 	unsigned int bits;
 	snd_pcm_uframes_t frames;
+	int status = 0;
 
 	*pp_dma = NULL;
 	dma = kzalloc(sizeof(*dma), GFP_KERNEL);
@@ -2007,17 +2034,7 @@ static int dma_init(
 
 	dma->substream = NULL;
 	pcm = codec->pcm_info->pcm;
-	for (substream = pcm->streams[SNDRV_PCM_STREAM_PLAYBACK].substream;
-				substream; substream = substream->next) {
-		if (codec->pcm_info->pcm_type == HDA_PCM_TYPE_SPDIF)
-			continue;
-
-		if (!SUBSTREAM_BUSY(substream)) {
-			dma->substream = substream;
-			break;
-		}
-	}
-
+	dma->substream = dma_init_substream(codec, pcm);
 	if (NULL == dma->substream) {
 		kfree(dma);
 		return -1;
@@ -2028,7 +2045,14 @@ static int dma_init(
 	dma->substream->runtime = runtime;
 	dma->substream->private_data = pcm->private_data;
 
-	azx_pcm_open(dma->substream);
+	status = azx_pcm_open(dma->substream);
+	if (status < 0) {
+		pr_err("azx_pcm_open failed: %d\n", status);
+		kfree(runtime);
+		kfree(dma);
+		return -1;
+	}
+
 	req_size = req_size * 2;
 	snd_pcm_lib_malloc_pages(dma->substream, req_size);
 
@@ -3897,7 +3921,7 @@ static int ca0132_build_controls(struct hda_codec *codec)
  * PCM
  */
 static struct hda_pcm_stream ca0132_pcm_analog_playback = {
-	.substreams = 1,
+	.substreams = 2,
 	.channels_min = 2,
 	.channels_max = 6,
 	.ops = {
@@ -4525,6 +4549,8 @@ static int __init patch_ca0132_init(void)
 static void __exit patch_ca0132_exit(void)
 {
 	release_cached_firmware();
+	if (dma_substream != NULL)
+		dma_substream->ref_count = 0;
 	snd_hda_delete_codec_preset(&ca0132_list);
 }
 
