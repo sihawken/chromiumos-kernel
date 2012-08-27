@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAPn//7Uo\u003d",
+        "filename": "drivers/net/wireless/mwifiex/sta_cmd.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 1188,
+      "author": {
+        "id": 1001428
+      },
+      "writtenOn": "2012-08-27T23:05:45Z",
+      "side": 1,
+      "message": "This is for \"./checkpatch.pl --strict\" check:\r\n\r\nmemset(\u0026priv-\u003easync_subsc_evt_storage, 0x00,\r\n       sizeof(struct mwifiex_ds_misc_subsc_evt));\r\n\r\n2nd line alignment should match open parenthesis.",
+      "revId": "ef17019a471df0b78062ae76a0fd0c62ba55e185",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
