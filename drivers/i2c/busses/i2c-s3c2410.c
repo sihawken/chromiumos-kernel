@@ -44,6 +44,10 @@
 #include <plat/regs-iic.h>
 #include <plat/iic.h>
 
+#ifdef CONFIG_CPU_FREQ
+#undef CONFIG_CPU_FREQ
+#endif
+
 /* Treat S3C2410 as baseline hardware, anything else is supported via quirks */
 #define QUIRK_S3C2440		(1 << 0)
 #define QUIRK_HDMIPHY		(1 << 1)
