@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAPn//7cw\u003d",
+        "filename": "drivers/net/wireless/mwifiex/cfg80211.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 780,
+      "author": {
+        "id": 1001505
+      },
+      "writtenOn": "2012-08-27T22:24:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "AAAAPn//7iw\u003d",
+      "revId": "a8a047cbd31460c42183b20cf3a4fb16bb9be92c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAPn//7iY\u003d",
         "filename": "drivers/net/wireless/mwifiex/cfg80211.c",
         "patchSetId": 3
@@ -30,6 +48,24 @@
       "writtenOn": "2012-08-27T20:04:15Z",
       "side": 1,
       "message": "This block is good for debugging purpose.\r\nIf submit to upstream, this block should be removed.",
+      "revId": "a8a047cbd31460c42183b20cf3a4fb16bb9be92c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAPn//7bY\u003d",
+        "filename": "drivers/net/wireless/mwifiex/cfg80211.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 785,
+      "author": {
+        "id": 1001505
+      },
+      "writtenOn": "2012-08-27T22:24:51Z",
+      "side": 1,
+      "message": "As discussed:  switched to BUG_ON",
+      "parentUuid": "AAAAPn//7iY\u003d",
       "revId": "a8a047cbd31460c42183b20cf3a4fb16bb9be92c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAPn//7XU\u003d",
+        "filename": "drivers/net/wireless/mwifiex/sta_cmd.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1192,
+      "author": {
+        "id": 1001505
+      },
+      "writtenOn": "2012-08-27T22:24:51Z",
+      "side": 1,
+      "message": "That would mean it has an undefined state prior to being used.  As I have it written now, it is either explicitly in use or explicitly zero-filled.  The big question I have is whether or not the \"explicitly in use\" window is big enough - I don\u0027t see any problems when using the device but I need to make sure I am not missing something.",
+      "parentUuid": "AAAAPn//7iM\u003d",
+      "revId": "a8a047cbd31460c42183b20cf3a4fb16bb9be92c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAPn//7iE\u003d",
         "filename": "drivers/net/wireless/mwifiex/sta_cmdresp.c",
         "patchSetId": 3
@@ -70,6 +124,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAPn//7bM\u003d",
+        "filename": "drivers/net/wireless/mwifiex/sta_cmdresp.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1001505
+      },
+      "writtenOn": "2012-08-27T22:24:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "AAAAPn//7iE\u003d",
+      "revId": "a8a047cbd31460c42183b20cf3a4fb16bb9be92c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAPn//7iA\u003d",
         "filename": "drivers/net/wireless/mwifiex/sta_cmdresp.c",
         "patchSetId": 3
@@ -81,6 +153,24 @@
       "writtenOn": "2012-08-27T20:04:15Z",
       "side": 1,
       "message": "The comment in mwifiex_cfg80211_set_cqm_rssi_config() line 785 applies here too.",
+      "revId": "a8a047cbd31460c42183b20cf3a4fb16bb9be92c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAPn//7bI\u003d",
+        "filename": "drivers/net/wireless/mwifiex/sta_cmdresp.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 146,
+      "author": {
+        "id": 1001505
+      },
+      "writtenOn": "2012-08-27T22:24:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "AAAAPn//7iA\u003d",
       "revId": "a8a047cbd31460c42183b20cf3a4fb16bb9be92c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
