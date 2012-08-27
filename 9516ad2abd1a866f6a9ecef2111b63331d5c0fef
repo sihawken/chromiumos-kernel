@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAPn//73U\u003d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2012-08-27T15:54:28Z",
+      "side": 1,
+      "message": "Needs a bug to be merged into r22",
+      "revId": "9516ad2abd1a866f6a9ecef2111b63331d5c0fef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAPn//73g\u003d",
+        "filename": "drivers/gpu/drm/exynos/exynos_hdmi.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 798,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2012-08-27T15:54:28Z",
+      "side": 1,
+      "message": "This is a bad place to put this. I think it\u0027s functionally correct, but it\u0027s sloppy. The intel drivers put this in the drm detect callback, which seems more natural, but unfortunately it\u0027s not plumbed in exynos. For now, can you please add a TODO to clean this up?\n\nI\u0027d also like a has_audio flag here that calls drm_detect_monitor_audio.",
+      "revId": "9516ad2abd1a866f6a9ecef2111b63331d5c0fef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAPn//73c\u003d",
+        "filename": "drivers/gpu/drm/exynos/exynos_hdmi.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 1052,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2012-08-27T15:54:28Z",
+      "side": 1,
+      "message": "!hdata-\u003ehas_audio",
+      "revId": "9516ad2abd1a866f6a9ecef2111b63331d5c0fef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
