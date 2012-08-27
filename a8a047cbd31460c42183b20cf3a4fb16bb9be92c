@@ -1,0 +1,89 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAPn//7iw\u003d",
+        "filename": "drivers/net/wireless/mwifiex/cfg80211.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 780,
+      "author": {
+        "id": 1001428
+      },
+      "writtenOn": "2012-08-27T20:04:15Z",
+      "side": 1,
+      "message": "For coding style, change it to:\r\n\r\n struct mwifiex_ds_misc_subsc_evt *subsc_evt \u003d\r\n\t \t\t\t\t\t\u0026priv-\u003easync_subsc_evt_storage;\r\n\r\nThe 2nd line is right hand side aligned.",
+      "revId": "a8a047cbd31460c42183b20cf3a4fb16bb9be92c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAPn//7iY\u003d",
+        "filename": "drivers/net/wireless/mwifiex/cfg80211.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 785,
+      "author": {
+        "id": 1001428
+      },
+      "writtenOn": "2012-08-27T20:04:15Z",
+      "side": 1,
+      "message": "This block is good for debugging purpose.\r\nIf submit to upstream, this block should be removed.",
+      "revId": "a8a047cbd31460c42183b20cf3a4fb16bb9be92c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAPn//7iM\u003d",
+        "filename": "drivers/net/wireless/mwifiex/sta_cmd.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1192,
+      "author": {
+        "id": 1001428
+      },
+      "writtenOn": "2012-08-27T20:04:15Z",
+      "side": 1,
+      "message": "Can this memset be moved to the place where we clear the stack variable?",
+      "revId": "a8a047cbd31460c42183b20cf3a4fb16bb9be92c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAPn//7iE\u003d",
+        "filename": "drivers/net/wireless/mwifiex/sta_cmdresp.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1001428
+      },
+      "writtenOn": "2012-08-27T20:04:15Z",
+      "side": 1,
+      "message": "The comment in mwifiex_cfg80211_set_cqm_rssi_config() line 780 applies here too.",
+      "revId": "a8a047cbd31460c42183b20cf3a4fb16bb9be92c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAPn//7iA\u003d",
+        "filename": "drivers/net/wireless/mwifiex/sta_cmdresp.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 146,
+      "author": {
+        "id": 1001428
+      },
+      "writtenOn": "2012-08-27T20:04:15Z",
+      "side": 1,
+      "message": "The comment in mwifiex_cfg80211_set_cqm_rssi_config() line 785 applies here too.",
+      "revId": "a8a047cbd31460c42183b20cf3a4fb16bb9be92c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
