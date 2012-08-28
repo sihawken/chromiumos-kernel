@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAPn//7Ds\u003d",
+        "filename": "drivers/gpu/drm/exynos/exynos_hdmi.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1001577
+      },
+      "writtenOn": "2012-08-28T02:42:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "AAAAPn//7GQ\u003d",
+      "revId": "794121d9b2ec0fb91d1f829b5a77ee5a8cebd7b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAPn//7Gg\u003d",
         "filename": "drivers/gpu/drm/exynos/exynos_hdmi.c",
         "patchSetId": 5
@@ -36,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAPn//7Dw\u003d",
+        "filename": "drivers/gpu/drm/exynos/exynos_hdmi.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 798,
+      "author": {
+        "id": 1001577
+      },
+      "writtenOn": "2012-08-28T02:42:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "AAAAPn//7Gg\u003d",
+      "revId": "794121d9b2ec0fb91d1f829b5a77ee5a8cebd7b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAPn//7GM\u003d",
         "filename": "drivers/gpu/drm/exynos/exynos_hdmi.c",
         "patchSetId": 5
@@ -47,6 +83,24 @@
       "writtenOn": "2012-08-28T01:28:23Z",
       "side": 1,
       "message": "Please don\u0027t put that here. Instead, in exynos_drm_connector.c, do a drm_get_edid to get the edid and then call drm_detect_hdmi_monitor.",
+      "revId": "794121d9b2ec0fb91d1f829b5a77ee5a8cebd7b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAPn//7D0\u003d",
+        "filename": "drivers/gpu/drm/exynos/exynos_hdmi.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 799,
+      "author": {
+        "id": 1001577
+      },
+      "writtenOn": "2012-08-28T02:42:16Z",
+      "side": 1,
+      "message": "this is a upstream patch available in drm-next, i shall put forth this to the author. But for now is suggest let the code be as it is!",
+      "parentUuid": "AAAAPn//7GM\u003d",
       "revId": "794121d9b2ec0fb91d1f829b5a77ee5a8cebd7b2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
