@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAPn//6n0\u003d",
+        "filename": "drivers/leds/leds-chromeos-keyboard.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1000100
+      },
+      "writtenOn": "2012-08-28T16:06:41Z",
+      "side": 1,
+      "message": "Needs renamed to leds-chromeos-keyboard.c",
+      "revId": "2301f0a5add02bfa1d099ebbf8ec0fe3710d093b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAPn//6no\u003d",
+        "filename": "drivers/leds/leds-chromeos-keyboard.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1000100
+      },
+      "writtenOn": "2012-08-28T16:06:41Z",
+      "side": 1,
+      "message": "Olof recently asked to use \"Google, Inc.\" as the copyright holder: https://sites.google.com/a/chromium.org/dev/chromium-os/how-tos-and-troubleshooting/kernel-faq#TOC-Which-copyright-header-should-I-use-",
+      "revId": "2301f0a5add02bfa1d099ebbf8ec0fe3710d093b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
