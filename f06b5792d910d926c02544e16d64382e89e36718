@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAPn//63k\u003d",
+        "filename": "drivers/gpu/drm/exynos/exynos_hdmi.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 801,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2012-08-28T06:55:40Z",
+      "side": 1,
+      "message": "You should do this properly instead of adding a todo item.",
+      "revId": "f06b5792d910d926c02544e16d64382e89e36718",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
