@@ -371,6 +371,7 @@ struct mxt_data {
 /* global root node of the atmel_mxt_ts debugfs directory. */
 static struct dentry *mxt_debugfs_root;
 
+static void mxt_start(struct mxt_data *data);
 static int mxt_initialize(struct mxt_data *data);
 static int mxt_input_dev_create(struct mxt_data *data);
 
@@ -524,7 +525,8 @@ recheck:
 	}
 
 	if (val != state) {
-		dev_err(&client->dev, "Invalid bootloader mode state\n");
+		dev_err(&client->dev, "Invalid bootloader mode state %d, %d\n",
+			val, state);
 		return -EINVAL;
 	}
 
@@ -1906,6 +1908,9 @@ static ssize_t mxt_update_fw_store(struct device *dev,
 	} else {
 		dev_dbg(dev, "The firmware update succeeded\n");
 	}
+
+	mxt_start(data);
+
 	return count;
 }
 
@@ -2309,7 +2314,8 @@ static int mxt_input_open(struct input_dev *dev)
 {
 	struct mxt_data *data = input_get_drvdata(dev);
 
-	mxt_start(data);
+	if (!mxt_in_bootloader(data))
+		mxt_start(data);
 
 	return 0;
 }
@@ -2317,8 +2323,8 @@ static int mxt_input_open(struct input_dev *dev)
 static void mxt_input_close(struct input_dev *dev)
 {
 	struct mxt_data *data = input_get_drvdata(dev);
-
-	mxt_stop(data);
+	if (!mxt_in_bootloader(data))
+		mxt_stop(data);
 }
 
 static int mxt_input_dev_create(struct mxt_data *data)
