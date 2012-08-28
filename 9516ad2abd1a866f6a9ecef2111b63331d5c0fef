@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAPn//7I8\u003d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1001577
+      },
+      "writtenOn": "2012-08-28T01:02:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "AAAAPn//73U\u003d",
+      "revId": "9516ad2abd1a866f6a9ecef2111b63331d5c0fef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAPn//73g\u003d",
         "filename": "drivers/gpu/drm/exynos/exynos_hdmi.c",
         "patchSetId": 4
@@ -36,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAPn//7JQ\u003d",
+        "filename": "drivers/gpu/drm/exynos/exynos_hdmi.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 798,
+      "author": {
+        "id": 1001577
+      },
+      "writtenOn": "2012-08-28T01:02:22Z",
+      "side": 1,
+      "message": "done, the audio part will come in another patch.",
+      "parentUuid": "AAAAPn//73g\u003d",
+      "revId": "9516ad2abd1a866f6a9ecef2111b63331d5c0fef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAPn//73c\u003d",
         "filename": "drivers/gpu/drm/exynos/exynos_hdmi.c",
         "patchSetId": 4
@@ -47,6 +83,24 @@
       "writtenOn": "2012-08-27T15:54:28Z",
       "side": 1,
       "message": "!hdata-\u003ehas_audio",
+      "revId": "9516ad2abd1a866f6a9ecef2111b63331d5c0fef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAPn//7JE\u003d",
+        "filename": "drivers/gpu/drm/exynos/exynos_hdmi.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 1052,
+      "author": {
+        "id": 1001577
+      },
+      "writtenOn": "2012-08-28T01:02:22Z",
+      "side": 1,
+      "message": "will be done in another patch specific for audio.\nAs you know, this is upstream patch so just to keep it as it is with very less additions.",
+      "parentUuid": "AAAAPn//73c\u003d",
       "revId": "9516ad2abd1a866f6a9ecef2111b63331d5c0fef",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
