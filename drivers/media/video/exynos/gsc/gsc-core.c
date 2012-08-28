@@ -33,7 +33,7 @@
 #include <mach/sysmmu.h>
 #include <linux/of_platform.h>
 #endif
-#define GSC_CLOCK_GATE_NAME		"gscl"
+#define GSC_CLOCK_GATE_NAME		"aclk_266_gscl"
 
 int gsc_dbg = 6;
 module_param(gsc_dbg, int, 0644);
