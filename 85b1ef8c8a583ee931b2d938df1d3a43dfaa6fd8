@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAPn//6oU\u003d",
+        "filename": "drivers/gpu/drm/exynos/exynos_hdmi.c",
+        "patchSetId": 12
+      },
+      "lineNbr": 801,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2012-08-28T15:56:25Z",
+      "side": 1,
+      "message": "Still TODO...",
+      "revId": "85b1ef8c8a583ee931b2d938df1d3a43dfaa6fd8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
