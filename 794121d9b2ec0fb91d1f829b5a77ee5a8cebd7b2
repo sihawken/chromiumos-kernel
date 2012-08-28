@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAPn//7GQ\u003d",
+        "filename": "drivers/gpu/drm/exynos/exynos_hdmi.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2012-08-28T01:28:23Z",
+      "side": 1,
+      "message": "Please don\u0027t call this dvi_mode. The real name is something like \"is_hdmi_monitor\" or better \"has_hdmi_sink\" (of course you need to reverse the meaning).",
+      "revId": "794121d9b2ec0fb91d1f829b5a77ee5a8cebd7b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAPn//7Gg\u003d",
+        "filename": "drivers/gpu/drm/exynos/exynos_hdmi.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 798,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2012-08-28T01:28:23Z",
+      "side": 1,
+      "message": "Dead space",
+      "revId": "794121d9b2ec0fb91d1f829b5a77ee5a8cebd7b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAPn//7GM\u003d",
+        "filename": "drivers/gpu/drm/exynos/exynos_hdmi.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 799,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2012-08-28T01:28:23Z",
+      "side": 1,
+      "message": "Please don\u0027t put that here. Instead, in exynos_drm_connector.c, do a drm_get_edid to get the edid and then call drm_detect_hdmi_monitor.",
+      "revId": "794121d9b2ec0fb91d1f829b5a77ee5a8cebd7b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
