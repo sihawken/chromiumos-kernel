@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAPn//7Bo\u003d",
+        "filename": "drivers/gpu/drm/exynos/exynos_hdmi.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1001577
+      },
+      "writtenOn": "2012-08-28T06:01:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "AAAAPn//7C8\u003d",
+      "revId": "7c519243df932af62979eafd038adbc24cf41b74",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAPn//7C4\u003d",
         "filename": "drivers/gpu/drm/exynos/exynos_hdmi.c",
         "patchSetId": 6
@@ -36,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAPn//7Bk\u003d",
+        "filename": "drivers/gpu/drm/exynos/exynos_hdmi.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1001577
+      },
+      "writtenOn": "2012-08-28T06:01:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "AAAAPn//7C4\u003d",
+      "revId": "7c519243df932af62979eafd038adbc24cf41b74",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAPn//7C0\u003d",
         "filename": "drivers/gpu/drm/exynos/exynos_hdmi.c",
         "patchSetId": 6
@@ -47,6 +83,24 @@
       "writtenOn": "2012-08-28T02:56:39Z",
       "side": 1,
       "message": "Remove this last line \"As this is an upstream patch, need to convey this to author.\"",
+      "revId": "7c519243df932af62979eafd038adbc24cf41b74",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAPn//66E\u003d",
+        "filename": "drivers/gpu/drm/exynos/exynos_hdmi.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 803,
+      "author": {
+        "id": 1001577
+      },
+      "writtenOn": "2012-08-28T06:01:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "AAAAPn//7C0\u003d",
       "revId": "7c519243df932af62979eafd038adbc24cf41b74",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
