@@ -105,9 +105,9 @@ MODULE_PARM_DESC(error_behavior, "Behavior on error "
 				 "(eio, panic, none, notify)");
 
 /* Controls whether verity_get_device will wait forever for a device. */
-static int dev_wait;
-module_param(dev_wait, int, 0444);
-MODULE_PARM_DESC(dev_wait, "Wait forever for a backing device");
+int dm_verity_dev_wait;
+module_param_named(dev_wait, dm_verity_dev_wait, int, 0444);
+MODULE_PARM_DESC(dm_verity_dev_wait, "Wait forever for a backing device");
 
 /* Used for tracking pending bios as well as for exporting information via
  * STATUSTYPE_INFO.
@@ -552,7 +552,8 @@ static int verity_get_device(struct dm_target *ti, const char *devname,
 
 		/* No need to be too aggressive since this is a slow path. */
 		msleep(500);
-	} while (dev_wait && (driver_probe_done() != 0 || *dm_dev == NULL));
+	} while (dm_verity_dev_wait && (driver_probe_done() != 0 ||
+					*dm_dev == NULL));
 	async_synchronize_full();
 	return -1;
 }
