@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAPn//0Ig\u003d",
+        "filename": "sound/pci/hda/hda_codec.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 2313,
+      "author": {
+        "id": 1000994
+      },
+      "writtenOn": "2012-09-06T06:01:06Z",
+      "side": 1,
+      "message": "let\u0027s not do this here since it isn\u0027t related and can later generate merge conflicts.",
+      "revId": "f517243f8c79637467d85924759dc45760efb720",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
