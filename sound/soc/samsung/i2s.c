@@ -652,6 +652,12 @@ static int i2s_startup(struct snd_pcm_substream *substream,
 
 	spin_lock_irqsave(&lock, flags);
 
+	/* Check not already running. */
+	if (this_active(i2s)) {
+		spin_unlock_irqrestore(&lock, flags);
+		return 0;
+	}
+
 	i2s->mode |= DAI_OPENED;
 
 	if (is_manager(other))
