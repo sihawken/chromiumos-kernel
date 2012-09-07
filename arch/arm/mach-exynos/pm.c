@@ -84,12 +84,8 @@ static int exynos_cpu_suspend(unsigned long arg)
 #ifdef CONFIG_CACHE_L2X0
 	outer_flush_all();
 #endif
-	/*
-	 * To enter suspend mode, GPS LPI register must be set.
-	 */
-	if (soc_is_exynos5250())
-		__raw_writel(0x10000, EXYNOS5_GPS_LPI);
 
+	exynos_reset_assert_ctrl(false);
 	/* issue the standby signal into the pm unit. */
 	cpu_do_idle();
 
@@ -101,6 +97,11 @@ static void exynos_pm_prepare(void)
 {
 	unsigned int tmp;
 
+	/* Do not use retention capability in SLEEP mode */
+	tmp = __raw_readl(S5P_ARM_L2_0_OPTION);
+	tmp &= ~EXYNOS5_OPTION_USE_RETENTION;
+	__raw_writel(tmp, S5P_ARM_L2_0_OPTION);
+
 	s3c_pm_do_save(exynos_core_save, ARRAY_SIZE(exynos_core_save));
 
 	if (!soc_is_exynos5250()) {
@@ -110,10 +111,6 @@ static void exynos_pm_prepare(void)
 				ARRAY_SIZE(exynos4_vpll_save));
 	} else {
 		s3c_pm_do_save(exynos5_sys_save, ARRAY_SIZE(exynos5_sys_save));
-		/* Disable USE_RETENTION of JPEG_MEM_OPTION */
-		tmp = __raw_readl(EXYNOS5_JPEG_MEM_OPTION);
-		tmp &= ~EXYNOS5_OPTION_USE_RETENTION;
-		__raw_writel(tmp, EXYNOS5_JPEG_MEM_OPTION);
 	}
 
 	/* Set value of power down register for sleep mode */
@@ -255,7 +252,8 @@ static int exynos_pm_suspend(void)
 	__raw_writel(tmp, S5P_CENTRAL_SEQ_CONFIGURATION);
 
 	/* Setting SEQ_OPTION register */
-	tmp = (S5P_USE_STANDBY_WFI0 | S5P_USE_STANDBY_WFE0);
+	tmp = (S5P_USE_STANDBY_WFI0 | S5P_USE_STANDBY_WFE0 |
+	       S5P_USE_STANDBY_WFI1 | S5P_USE_STANDBY_WFE1);
 	__raw_writel(tmp, S5P_CENTRAL_SEQ_OPTION);
 
 	if (!soc_is_exynos5250()) {
@@ -275,6 +273,8 @@ static int exynos_pm_suspend(void)
 static void exynos_pm_resume(void)
 {
 	unsigned long tmp;
+
+	exynos_reset_assert_ctrl(true);
 
 	/*
 	 * If PMU failed while entering sleep mode, WFI will be
