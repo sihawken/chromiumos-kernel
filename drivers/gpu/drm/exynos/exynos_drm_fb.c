@@ -96,30 +96,11 @@ static int exynos_drm_fb_unmap(struct drm_framebuffer *fb)
 	return 0;
 }
 
-void exynos_drm_wait_for_vsync(struct drm_device *drm_dev)
-{
-	struct exynos_drm_private *dev_priv = drm_dev->dev_private;
-
-	atomic_set(&dev_priv->wait_vsync_event, 1);
-
-	/*
-	 * wait for FIMD to signal VSYNC interrupt or return after
-	 * timeout which is set to 50ms (refresh rate of 20)
-	 * Cannot use DRM_WAIT_ON or wait_event_interruptible_timeout
-	 * here since they exit if there is a signal pending. This
-	 * happens when X is killed and DRM release is called which
-	 * makes these functions return without waiting.
-	 */
-	wait_event_timeout(dev_priv->wait_vsync_queue,
-				!atomic_read(&dev_priv->wait_vsync_event),
-				DRM_HZ/20);
-
-	/* TODO: Add wait for vsync for HDMI*/
-}
-
 static void exynos_drm_fb_destroy(struct drm_framebuffer *fb)
 {
 	struct exynos_drm_fb *exynos_fb = to_exynos_fb(fb);
+	struct exynos_drm_private *private = fb->dev->dev_private;
+	int crtc;
 
 	DRM_DEBUG_KMS("%s\n", __FILE__);
 
@@ -128,8 +109,14 @@ static void exynos_drm_fb_destroy(struct drm_framebuffer *fb)
 #endif
 	drm_framebuffer_cleanup(fb);
 
-	/* wait for vsync from CRTC to safely remove a FB*/
-	exynos_drm_wait_for_vsync(fb->dev);
+	/* wait for flips from CRTCs using this FB for scanout */
+	for (crtc = 0; crtc < MAX_CRTC; crtc++) {
+		struct exynos_drm_crtc *exynos_crtc;
+
+		exynos_crtc = to_exynos_crtc(private->crtc[crtc]);
+		wait_event(exynos_crtc->pending_flip_queue,
+			   exynos_crtc->fb != fb);
+	}
 
 	if (exynos_drm_fb_unmap(fb))
 		DRM_ERROR("Couldn't unmap buffer\n");

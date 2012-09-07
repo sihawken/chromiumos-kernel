@@ -223,14 +223,6 @@ struct exynos_drm_private {
 	struct drm_fb_helper *fb_helper;
 
 	/*
-	 * wait_vsync_event is set to zero by crtc whenever a VSYNC interrupt
-	 * is received. After setting wait_vsync_event to 0, wait_vsync_queue
-	 * is woken up.
-	 */
-	wait_queue_head_t wait_vsync_queue;
-	atomic_t wait_vsync_event;
-
-	/*
 	 * created crtc object would be contained at this array and
 	 * this array is used to be aware of which crtc did it request vblank.
 	 */
@@ -322,6 +314,8 @@ struct exynos_drm_fb {
  * @drm_crtc: crtc object.
  * @overlay: contain information common to display controller and hdmi and
  *	contents of this overlay object would be copied to sub driver size.
+ * @pending_flip_queue: queue for waiting for a buffer to be flipped out
+ * @fb: fb that is currently being scanned out, vblank synced
  * @event: vblank event that is currently queued for flip
  * @pipe: a crtc index created at load() with a new crtc object creation
  *	and the crtc object would be set to private->crtc array
@@ -336,6 +330,8 @@ struct exynos_drm_fb {
 struct exynos_drm_crtc {
 	struct drm_crtc			drm_crtc;
 	struct exynos_drm_overlay	overlay;
+	wait_queue_head_t		pending_flip_queue;
+	struct drm_framebuffer		*fb;
 #ifdef CONFIG_DMA_SHARED_BUFFER_USES_KDS
 	struct drm_pending_vblank_event *event;
 #endif

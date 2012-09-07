@@ -178,6 +178,7 @@ static void exynos_drm_crtc_disable(struct drm_crtc *crtc)
 
 	exynos_drm_fn_encoder(crtc, &win,
 		exynos_drm_encoder_crtc_disable);
+	exynos_crtc->fb = NULL;
 }
 
 static void exynos_drm_crtc_prepare(struct drm_crtc *crtc)
@@ -249,15 +250,36 @@ exynos_drm_crtc_mode_set(struct drm_crtc *crtc, struct drm_display_mode *mode,
 static int exynos_drm_crtc_mode_set_base(struct drm_crtc *crtc, int x, int y,
 					  struct drm_framebuffer *old_fb)
 {
+	struct drm_device *dev = crtc->dev;
+	struct exynos_drm_crtc *exynos_crtc = to_exynos_crtc(crtc);
 	int ret;
 
 	DRM_DEBUG_KMS("%s\n", __FILE__);
 
-	ret = exynos_drm_crtc_update(crtc);
+	mutex_lock(&dev->struct_mutex);
+
+	/* wait for any pending flips */
+	wait_event(exynos_crtc->pending_flip_queue, !exynos_crtc->event);
+
+	ret = drm_vblank_get(dev, exynos_crtc->pipe);
 	if (ret)
 		return ret;
 
+	ret = exynos_drm_crtc_update(crtc);
+	if (ret) {
+		drm_vblank_put(dev, exynos_crtc->pipe);
+		return ret;
+	}
+
 	exynos_drm_crtc_apply(crtc);
+
+	atomic_set(&exynos_crtc->flip_pending, 1);
+
+	/* wait for mode set to be complete */
+	wait_event(exynos_crtc->pending_flip_queue,
+		   exynos_crtc->fb == crtc->fb);
+
+	mutex_unlock(&dev->struct_mutex);
 
 	return ret;
 }
@@ -414,10 +436,6 @@ void exynos_drm_crtc_finish_pageflip(struct drm_device *drm_dev, int crtc_idx)
 	struct timeval now;
 	unsigned long flags;
 
-	/* set wait vsync event to zero and wake up queue. */
-	atomic_set(&dev_priv->wait_vsync_event, 0);
-	DRM_WAKEUP(&dev_priv->wait_vsync_queue);
-
 	if (!atomic_cmpxchg(&exynos_crtc->flip_pending, 1, 0))
 		return;
 
@@ -437,7 +455,8 @@ void exynos_drm_crtc_finish_pageflip(struct drm_device *drm_dev, int crtc_idx)
 	spin_unlock_irqrestore(&drm_dev->event_lock, flags);
 
 	drm_vblank_put(drm_dev, crtc_idx);
-
+	exynos_crtc->fb = crtc->fb;
+	wake_up(&exynos_crtc->pending_flip_queue);
 }
 
 static void exynos_drm_crtc_destroy(struct drm_crtc *crtc)
@@ -487,6 +506,8 @@ int exynos_drm_crtc_create(struct drm_device *dev, unsigned int nr)
 	crtc = &exynos_crtc->drm_crtc;
 
 	private->crtc[nr] = crtc;
+
+	init_waitqueue_head(&exynos_crtc->pending_flip_queue);
 
 	drm_crtc_init(dev, crtc, &exynos_crtc_funcs);
 	drm_crtc_helper_add(crtc, &exynos_crtc_helper_funcs);
