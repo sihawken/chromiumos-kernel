@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAPn//zHM\u003d",
+        "filename": "sound/soc/samsung/i2s.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 661,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2012-09-07T03:54:06Z",
+      "side": 1,
+      "message": "So, if something else has already started the DAI, won\u0027t it also stop it when it\u0027s done, so you\u0027ll need refcounting instead of just an open flag? Or will higher layers handle that for you (I don\u0027t know ASoC well enough, sorry :).",
+      "revId": "301516bed42bc715f5c6f1f21f76c9aff4e51318",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
