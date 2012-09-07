@@ -156,7 +156,7 @@ static int fimd_display_power_on(struct device *dev, int mode)
 		break;
 	default:
 		DRM_DEBUG_KMS("unspecified mode %d\n", mode);
-		break;
+		return -EINVAL;
 	}
 
 	fimd_power_on(ctx, enable);
@@ -820,12 +820,9 @@ static int fimd_power_on(struct fimd_context *ctx, bool enable)
 	struct exynos_drm_subdrv *subdrv = &ctx->subdrv;
 	struct device *dev = subdrv->dev;
 	struct exynos_drm_fimd_pdata *pdata = dev->platform_data;
+	int i;
 
 	DRM_DEBUG_KMS("%s\n", __FILE__);
-
-	if (enable != false && enable != true)
-		return -EINVAL;
-
 	if (enable) {
 		int ret;
 
@@ -850,6 +847,9 @@ static int fimd_power_on(struct fimd_context *ctx, bool enable)
 		if (pdata->panel_type == DP_LCD)
 			writel(MIE_CLK_ENABLE, ctx->regs + DPCLKCON);
 	} else {
+		for (i = 0; i < WINDOWS_NR; i++)
+			fimd_win_disable(dev, i);
+
 		clk_disable(ctx->lcd_clk);
 		clk_disable(ctx->bus_clk);
 
