@@ -16,6 +16,7 @@
 #include <linux/of.h>
 #include <linux/platform_device.h>
 #include <linux/of_gpio.h>
+#include <linux/pm_runtime.h>
 #include <plat/ehci.h>
 #include <plat/usb-phy.h>
 
@@ -33,6 +34,7 @@ struct s5p_ehci_hcd {
 	struct usb_hcd *hcd;
 	struct clk *clk;
 	int vbus_gpio;
+	int hsichub_reset_gpio;
 };
 
 static const struct hc_driver s5p_ehci_hc_driver = {
@@ -89,6 +91,28 @@ static int s5p_ehci_setup_gpio(struct platform_device *pdev)
 	return gpio;
 }
 
+static int hsichub_reset_get_gpio(struct platform_device *pdev)
+{
+	struct device_node *hsic_reset;
+	int gpio;
+
+	if (!pdev->dev.of_node)
+		return -ENODEV;
+
+	hsic_reset = of_find_compatible_node(pdev->dev.of_node, NULL,
+					 "samsung,exynos-hsichub");
+	if (hsic_reset == NULL)
+		return -ENODEV;
+
+	gpio = of_get_named_gpio(hsic_reset, "reset-l-gpio", 0);
+	if (!gpio_is_valid(gpio))
+		return -ENODEV;
+
+	dev_dbg(&pdev->dev, "hsichub_reset_gpio = %d\n", gpio);
+
+	return gpio;
+}
+
 static u64 ehci_s5p_dma_mask = DMA_BIT_MASK(32);
 static int __devinit s5p_ehci_probe(struct platform_device *pdev)
 {
@@ -116,6 +140,10 @@ static int __devinit s5p_ehci_probe(struct platform_device *pdev)
 	s5p_ehci->vbus_gpio = s5p_ehci_setup_gpio(pdev);
 	if (!gpio_is_valid(s5p_ehci->vbus_gpio))
 		dev_warn(&pdev->dev, "Failed to setup vbus gpio\n");
+
+	s5p_ehci->hsichub_reset_gpio = hsichub_reset_get_gpio(pdev);
+	if (!gpio_is_valid(s5p_ehci->hsichub_reset_gpio))
+		dev_warn(&pdev->dev, "Can't get hsic-reset-l gpio\n");
 
 	s5p_ehci->dev = &pdev->dev;
 
@@ -182,6 +210,9 @@ static int __devinit s5p_ehci_probe(struct platform_device *pdev)
 
 	ehci_reset(ehci);
 
+	pm_runtime_set_active(&pdev->dev);
+	pm_runtime_enable(&pdev->dev);
+
 	err = usb_add_hcd(hcd, irq, IRQF_SHARED);
 	if (err) {
 		dev_err(&pdev->dev, "Failed to add USB HCD\n");
@@ -194,6 +225,7 @@ static int __devinit s5p_ehci_probe(struct platform_device *pdev)
 
 fail:
 	iounmap(hcd->regs);
+	pm_runtime_disable(&pdev->dev);
 fail_io:
 	clk_disable(s5p_ehci->clk);
 fail_clken:
@@ -210,6 +242,8 @@ static int __devexit s5p_ehci_remove(struct platform_device *pdev)
 	struct s5p_ehci_platdata *pdata = pdev->dev.platform_data;
 	struct s5p_ehci_hcd *s5p_ehci = platform_get_drvdata(pdev);
 	struct usb_hcd *hcd = s5p_ehci->hcd;
+
+	pm_runtime_disable(&pdev->dev);
 
 	usb_remove_hcd(hcd);
 
@@ -331,11 +365,56 @@ static int s5p_ehci_resume(struct device *dev)
 
 	ehci->rh_state = EHCI_RH_SUSPENDED;
 
+	pm_runtime_disable(dev);
+	pm_runtime_set_active(dev);
+	pm_runtime_enable(dev);
+
 	return 0;
 }
 #else
 #define s5p_ehci_suspend	NULL
 #define s5p_ehci_resume		NULL
+#endif
+
+#if CONFIG_USB_SUSPEND
+static int s5p_ehci_runtime_suspend(struct device *dev)
+{
+	struct s5p_ehci_hcd *s5p_ehci = dev_get_drvdata(dev);
+	struct platform_device *pdev = to_platform_device(dev);
+	struct s5p_ehci_platdata *pdata = pdev->dev.platform_data;
+
+	if (pdata && pdata->phy_suspend)
+		pdata->phy_suspend(pdev);
+
+	if (gpio_is_valid(s5p_ehci->hsichub_reset_gpio))
+		gpio_set_value(s5p_ehci->hsichub_reset_gpio, 0);
+
+	clk_disable(s5p_ehci->clk);
+
+	return 0;
+}
+static int s5p_ehci_runtime_resume(struct device *dev)
+{
+	struct s5p_ehci_hcd *s5p_ehci = dev_get_drvdata(dev);
+	struct platform_device *pdev = to_platform_device(dev);
+	struct s5p_ehci_platdata *pdata = pdev->dev.platform_data;
+
+	if (dev->power.is_suspended)
+		return 0;
+
+	clk_enable(s5p_ehci->clk);
+
+	if (gpio_is_valid(s5p_ehci->hsichub_reset_gpio))
+		gpio_set_value(s5p_ehci->hsichub_reset_gpio, 1);
+
+	if (pdata && pdata->phy_resume)
+		pdata->phy_resume(pdev);
+
+	return 0;
+}
+#else
+#define s5p_ehci_runtime_suspend	NULL
+#define s5p_ehci_runtime_resume		NULL
 #endif
 
 #ifdef CONFIG_OF
@@ -349,6 +428,8 @@ MODULE_DEVICE_TABLE(of, exynos_ehci_match);
 static const struct dev_pm_ops s5p_ehci_pm_ops = {
 	.suspend	= s5p_ehci_suspend,
 	.resume		= s5p_ehci_resume,
+	.runtime_suspend = s5p_ehci_runtime_suspend,
+	.runtime_resume = s5p_ehci_runtime_resume,
 };
 
 static struct platform_driver s5p_ehci_driver = {

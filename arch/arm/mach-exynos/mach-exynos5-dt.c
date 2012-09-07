@@ -546,6 +546,8 @@ static struct exynos4_ohci_platdata smdk5250_ohci_pdata = {
 static struct s5p_ehci_platdata smdk5250_ehci_pdata = {
 	.phy_init = s5p_usb_phy_init,
 	.phy_exit = s5p_usb_phy_exit,
+	.phy_suspend = exynos5_usb_phy20_suspend,
+	.phy_resume = exynos5_usb_phy20_resume,
 };
 
 static struct dwc3_exynos_data smdk5250_xhci_pdata = {

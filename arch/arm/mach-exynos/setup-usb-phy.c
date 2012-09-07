@@ -344,6 +344,60 @@ static int exynos5_usb_phy30_exit(struct platform_device *pdev)
 	return 0;
 }
 
+int exynos5_usb_phy20_suspend(struct platform_device *pdev)
+{
+	u32 hsic_ctrl;
+	struct clk *host_clk = NULL;
+
+	host_clk = exynos_usb_phy_clock_enable(pdev);
+	if (!host_clk) {
+		dev_err(&pdev->dev, "Failed to enable USB2.0 host clock\n");
+		return -ENODEV;
+	}
+
+	/* suspending HSIC 1 and 2 */
+	hsic_ctrl = readl(EXYNOS5_PHY_HSIC_CTRL1);
+	hsic_ctrl |= (HSIC_CTRL_FORCESUSPEND | HSIC_CTRL_SIDDQ
+			| HSIC_CTRL_FORCESLEEP);
+	writel(hsic_ctrl, EXYNOS5_PHY_HSIC_CTRL1);
+
+	hsic_ctrl = readl(EXYNOS5_PHY_HSIC_CTRL2);
+	hsic_ctrl |= (HSIC_CTRL_FORCESUSPEND | HSIC_CTRL_SIDDQ
+			| HSIC_CTRL_FORCESLEEP);
+	writel(hsic_ctrl, EXYNOS5_PHY_HSIC_CTRL2);
+
+	exynos_usb_phy_clock_disable(host_clk);
+
+	return 0;
+}
+
+int exynos5_usb_phy20_resume(struct platform_device *pdev)
+{
+	u32 hsic_ctrl;
+	struct clk *host_clk = NULL;
+
+	host_clk = exynos_usb_phy_clock_enable(pdev);
+	if (!host_clk) {
+		dev_err(&pdev->dev, "Failed to enable USB2.0 host clock\n");
+		return -ENODEV;
+	}
+
+	/* resuming HSIC 1 and 2 */
+	hsic_ctrl = readl(EXYNOS5_PHY_HSIC_CTRL1);
+	hsic_ctrl &= ~(HSIC_CTRL_FORCESUSPEND | HSIC_CTRL_SIDDQ
+			| HSIC_CTRL_FORCESLEEP);
+	writel(hsic_ctrl, EXYNOS5_PHY_HSIC_CTRL1);
+
+	hsic_ctrl = readl(EXYNOS5_PHY_HSIC_CTRL2);
+	hsic_ctrl &= ~(HSIC_CTRL_FORCESUSPEND | HSIC_CTRL_SIDDQ
+			| HSIC_CTRL_FORCESLEEP);
+	writel(hsic_ctrl, EXYNOS5_PHY_HSIC_CTRL2);
+
+	exynos_usb_phy_clock_disable(host_clk);
+
+	return 0;
+}
+
 static int exynos5_usb_phy20_init(struct platform_device *pdev)
 {
 	u32 refclk_freq;
