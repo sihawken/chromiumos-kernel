@@ -313,11 +313,16 @@ void exynos_drm_subdrv_close(struct drm_device *dev, struct drm_file *file);
 struct exynos_drm_fb {
 	struct drm_framebuffer		fb;
 	struct exynos_drm_gem_obj	*exynos_gem_obj[MAX_FB_BUFFER];
+};
+
 #ifdef CONFIG_DMA_SHARED_BUFFER_USES_KDS
+struct exynos_drm_release_work {
+	struct work_struct work;
+	struct drm_framebuffer *fb;
 	struct kds_resource_set		*kds_res_set;
 	struct dma_buf			*dma_buf;
-#endif
 };
+#endif
 
 /*
  * Exynos specific crtc structure.
@@ -341,9 +346,12 @@ struct exynos_drm_crtc {
 	struct exynos_drm_overlay	overlay;
 #ifdef CONFIG_DMA_SHARED_BUFFER_USES_KDS
 	struct drm_pending_vblank_event *event;
+	struct exynos_drm_release_work	*work;
+	struct exynos_drm_release_work	*future_work;
 #endif
 	unsigned int			pipe;
 	unsigned int			dpms;
+	unsigned int			flip_in_flight;
 	atomic_t			flip_pending;
 };
 

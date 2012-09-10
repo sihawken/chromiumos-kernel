@@ -120,12 +120,41 @@ void exynos_drm_wait_for_vsync(struct drm_device *drm_dev)
 static void exynos_drm_fb_destroy(struct drm_framebuffer *fb)
 {
 	struct exynos_drm_fb *exynos_fb = to_exynos_fb(fb);
+	struct exynos_drm_private *private = fb->dev->dev_private;
+	struct exynos_drm_release_work	*work = NULL;
+	unsigned long flags;
+	int crtc;
 
 	DRM_DEBUG_KMS("%s\n", __FILE__);
+
+	DRM_ERROR("destroying fb %p\n", fb);
+
+	spin_lock_irqsave(&fb->dev->event_lock, flags);
+	for (crtc = 0; crtc < MAX_CRTC; crtc++) {
+		struct exynos_drm_crtc *exynos_crtc;
+
+		exynos_crtc = to_exynos_crtc(private->crtc[crtc]);
+
+		if (exynos_crtc->work && exynos_crtc->work->fb == fb) {
+			work = exynos_crtc->work;
+			exynos_crtc->work = NULL;
+			break;
+		}
+		if (exynos_crtc->future_work && exynos_crtc->future_work->fb == fb) {
+			work = exynos_crtc->future_work;
+			exynos_crtc->future_work = NULL;
+			break;
+		}
+	}
+	spin_unlock_irqrestore(&fb->dev->event_lock, flags);
+
+	if (work)
+		work->work.func(&work->work);
 
 	drm_framebuffer_cleanup(fb);
 
 	/* wait for vsync from CRTC to safely remove a FB*/
+	exynos_drm_wait_for_vsync(fb->dev);
 	exynos_drm_wait_for_vsync(fb->dev);
 
 	if (exynos_drm_fb_unmap(fb))

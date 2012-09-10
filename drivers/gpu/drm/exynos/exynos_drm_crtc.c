@@ -306,28 +306,58 @@ static struct drm_crtc_helper_funcs exynos_crtc_helper_funcs = {
 };
 
 #ifdef CONFIG_DMA_SHARED_BUFFER_USES_KDS
+static void exynos_drm_release_work_fn(struct work_struct *__work)
+{
+	struct exynos_drm_release_work *work =
+		container_of(__work, struct exynos_drm_release_work, work);
+
+	if (work->kds_res_set)
+		kds_resource_set_release(&work->kds_res_set);
+	if (work->dma_buf)
+		dma_buf_put(work->dma_buf);
+
+	kfree(work);
+}
+
 void exynos_drm_kds_callback(void *callback_parameter, void *callback_extra_parameter)
 {
 	struct drm_crtc *crtc = (struct drm_crtc *)callback_parameter;
 	struct exynos_drm_crtc *exynos_crtc = to_exynos_crtc(crtc);
-	struct drm_framebuffer *fb = callback_extra_parameter;
-	struct exynos_drm_fb *exynos_fb = to_exynos_fb(fb);
-
-	if (exynos_fb->kds_res_set) {
-		kds_resource_set_release(&exynos_fb->kds_res_set);
-		exynos_fb->kds_res_set = NULL;
-	}
-	if (exynos_fb->dma_buf) {
-		dma_buf_put(exynos_fb->dma_buf);
-		exynos_fb->dma_buf = NULL;
-	}
+	struct drm_device *dev = crtc->dev;
+	struct exynos_drm_release_work *work = callback_extra_parameter;
+	struct exynos_drm_release_work *prev_work;
+	unsigned long flags;
 
 	exynos_drm_crtc_page_flip_apply(crtc);
 
-	BUG_ON(atomic_read(&exynos_crtc->flip_pending));
-	atomic_set(&exynos_crtc->flip_pending, 1);
+	spin_lock_irqsave(&dev->event_lock, flags);
+	prev_work = exynos_crtc->future_work;
+	exynos_crtc->future_work = work;
+	if (prev_work)
+		exynos_crtc->flip_in_flight--;
+	spin_unlock_irqrestore(&dev->event_lock, flags);
+
+	if (prev_work) {
+		DRM_ERROR("previous work detected\n");
+		exynos_drm_release_work_fn(&prev_work->work);
+	} else {
+		BUG_ON(atomic_read(&exynos_crtc->flip_pending));
+		atomic_set(&exynos_crtc->flip_pending, 1);
+	}
 }
 #endif
+
+static void exynos_drm_crtc_send_vblank(struct drm_pending_vblank_event *e)
+{
+	struct timeval now;
+
+	do_gettimeofday(&now);
+	e->event.sequence = 0;
+	e->event.tv_sec = now.tv_sec;
+	e->event.tv_usec = now.tv_usec;
+	list_add_tail(&e->base.link, &e->base.file_priv->event_list);
+	wake_up_interruptible(&e->base.file_priv->event_wait);
+}
 
 static int exynos_drm_crtc_page_flip(struct drm_crtc *crtc,
 				     struct drm_framebuffer *fb,
@@ -339,6 +369,7 @@ static int exynos_drm_crtc_page_flip(struct drm_crtc *crtc,
 	int ret = -EINVAL;
 	unsigned long flags;
 #ifdef CONFIG_DMA_SHARED_BUFFER_USES_KDS
+	struct exynos_drm_release_work *work;
 	struct exynos_drm_fb *exynos_fb = to_exynos_fb(fb);
 	struct exynos_drm_gem_obj *gem_ob = (struct exynos_drm_gem_obj *)exynos_fb->exynos_gem_obj[0];
 #endif
@@ -355,17 +386,11 @@ static int exynos_drm_crtc_page_flip(struct drm_crtc *crtc,
 		return -EINVAL;
 	}
 
-#ifdef CONFIG_DMA_SHARED_BUFFER_USES_KDS
-	spin_lock_irqsave(&dev->event_lock, flags);
-	if (exynos_crtc->event) {
-		spin_unlock_irqrestore(&dev->event_lock, flags);
-
-		DRM_DEBUG_DRIVER("flip queue: crtc already busy\n");
-		return -EBUSY;
-	}
-	exynos_crtc->event = event;
-	spin_unlock_irqrestore(&dev->event_lock, flags);
-#endif
+	work = kzalloc(sizeof *work, GFP_KERNEL);
+	if (work == NULL)
+		return -ENOMEM;
+	INIT_WORK(&work->work, exynos_drm_release_work_fn);
+	work->fb = fb;
 
 	/*
 	 * the pipe from user always is 0 so we can set pipe number
@@ -373,9 +398,32 @@ static int exynos_drm_crtc_page_flip(struct drm_crtc *crtc,
 	 */
 	event->pipe = exynos_crtc->pipe;
 
+#ifdef CONFIG_DMA_SHARED_BUFFER_USES_KDS
+	spin_lock_irqsave(&dev->event_lock, flags);
+	if (exynos_crtc->flip_in_flight > 1) {
+		spin_unlock_irqrestore(&dev->event_lock, flags);
+
+		DRM_DEBUG_DRIVER("flip queue: crtc already busy\n");
+		kfree(work);
+		return -EBUSY;
+	}
+	/* Signal event for previous flip or current if no other in flight */
+	if (exynos_crtc->flip_in_flight == 0) {
+		exynos_crtc->event = event;
+		event = NULL;
+	}
+	if (exynos_crtc->event)
+		exynos_drm_crtc_send_vblank(exynos_crtc->event);
+	exynos_crtc->event = event;
+	exynos_crtc->flip_in_flight++;
+	spin_unlock_irqrestore(&dev->event_lock, flags);
+#endif
+
 	ret = drm_vblank_get(dev, exynos_crtc->pipe);
-	if (ret)
+	if (ret) {
+		DRM_ERROR("Unable to get vblank\n");
 		goto fail_vblank;
+	}
 
 	mutex_lock(&dev->struct_mutex);
 
@@ -386,25 +434,26 @@ static int exynos_drm_crtc_page_flip(struct drm_crtc *crtc,
 #ifdef CONFIG_DMA_SHARED_BUFFER_USES_KDS
 	if (gem_ob->base.export_dma_buf) {
 		struct dma_buf *buf = gem_ob->base.export_dma_buf;
-		unsigned long shared[1] = {0};
+		unsigned long shared[1] = {~0UL};
 		struct kds_resource *resource_list[1] = {get_dma_buf_kds_resource(buf)};
 
 		get_dma_buf(buf);
-		exynos_fb->dma_buf = buf;
+		work->dma_buf = buf;
 
 		/* Waiting for the KDS resource*/
-		kds_async_waitall(&exynos_fb->kds_res_set, KDS_FLAG_LOCKED_WAIT,
-				  &dev_priv->kds_cb, crtc, fb, 1, shared,
+		kds_async_waitall(&work->kds_res_set, KDS_FLAG_LOCKED_WAIT,
+				  &dev_priv->kds_cb, crtc, work, 1, shared,
 				  resource_list);
 	} else {
 		DRM_ERROR("flipping a non-kds buffer\n");
-		exynos_drm_kds_callback(crtc, fb);
+		exynos_drm_kds_callback(crtc, work);
 	}
 #endif
 	trace_exynos_flip_complete(exynos_crtc->pipe);
 	return ret;
 
 fail_vblank:
+	kfree(work);
 #ifdef CONFIG_DMA_SHARED_BUFFER_USES_KDS
 	exynos_crtc->event = NULL;
 #endif
@@ -417,8 +466,7 @@ void exynos_drm_crtc_finish_pageflip(struct drm_device *drm_dev, int crtc_idx)
 	struct exynos_drm_private *dev_priv = drm_dev->dev_private;
 	struct drm_crtc *crtc = dev_priv->crtc[crtc_idx];
 	struct exynos_drm_crtc *exynos_crtc = to_exynos_crtc(crtc);
-	struct drm_pending_vblank_event *e;
-	struct timeval now;
+	struct exynos_drm_release_work *work;
 	unsigned long flags;
 
 	/* set wait vsync event to zero and wake up queue. */
@@ -430,21 +478,19 @@ void exynos_drm_crtc_finish_pageflip(struct drm_device *drm_dev, int crtc_idx)
 
 	spin_lock_irqsave(&drm_dev->event_lock, flags);
 	if (exynos_crtc->event) {
-		e = exynos_crtc->event;
+		exynos_drm_crtc_send_vblank(exynos_crtc->event);
 		exynos_crtc->event = NULL;
-		do_gettimeofday(&now);
-		e->event.sequence = 0;
-		e->event.tv_sec = now.tv_sec;
-		e->event.tv_usec = now.tv_usec;
-
-		list_add_tail(&e->base.link,
-			      &e->base.file_priv->event_list);
-		wake_up_interruptible(&e->base.file_priv->event_wait);
 	}
+	work = exynos_crtc->work;
+	exynos_crtc->work = exynos_crtc->future_work;
+	exynos_crtc->future_work = NULL;
+	exynos_crtc->flip_in_flight--;
 	spin_unlock_irqrestore(&drm_dev->event_lock, flags);
 
-	drm_vblank_put(drm_dev, crtc_idx);
+	if (work)
+		work->work.func(&work->work);
 
+	drm_vblank_put(drm_dev, crtc_idx);
 }
 
 static void exynos_drm_crtc_destroy(struct drm_crtc *crtc)
