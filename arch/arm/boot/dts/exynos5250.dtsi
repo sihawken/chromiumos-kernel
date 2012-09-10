@@ -148,15 +148,6 @@
 		interrupts = <0 42 0>;
 	};
 
-	mfc {
-		compatible = "samsung,s5p-mfc-v6";
-		reg = <0x11000000 0x10000>;
-		interrupts = <0 96 0>;
-		sysmmu_l = <&sysmmu_3>;
-		sysmmu_r = <&sysmmu_4>;
-		samsung,pd = <&mfc_pd>;
-	};
-
 	ohci {
 		compatible = "samsung,exynos-ohci";
 		reg = <0x12120000 0x100>;
@@ -350,6 +341,15 @@
 		interrupts = <2 6>;
                 interrupt-parent = <&combiner>;
 		samsung,pd = <&gsc_pd>;
+	};
+
+	mfc {
+		compatible = "samsung,s5p-mfc-v6";
+		reg = <0x11000000 0x10000>;
+		interrupts = <0 96 0>;
+		sysmmu_l = <&sysmmu_3>;
+		sysmmu_r = <&sysmmu_4>;
+		samsung,pd = <&mfc_pd>;
 	};
 
 	mshc_0: dwmmc0@12200000 {
