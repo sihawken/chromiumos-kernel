@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAPn//xIg\u003d",
+        "filename": "arch/arm/boot/dts/exynos5250.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 346,
+      "author": {
+        "id": 1001027
+      },
+      "writtenOn": "2012-09-10T21:45:02Z",
+      "side": 1,
+      "message": "Not a big expert on DT, but perhaps we should put it together with other multimedia devices at the very bottom (gsc, g2d, etc.)?",
+      "revId": "5e47c48b89899f3c28551d68a764e15ed5082ae5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
