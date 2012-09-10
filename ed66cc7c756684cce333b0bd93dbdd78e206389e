@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAPn//xh0\u003d",
+        "filename": "chromeos/config/armel/chromeos-exynos5.flavour.config",
+        "patchSetId": 1
+      },
+      "lineNbr": 305,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2012-09-10T17:29:43Z",
+      "side": 0,
+      "message": "Bubbled up to arm common.",
+      "revId": "ed66cc7c756684cce333b0bd93dbdd78e206389e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

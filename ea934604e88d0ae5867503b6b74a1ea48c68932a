@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAPn//xhw\u003d",
+        "filename": "chromeos/config/armel/common.config",
+        "patchSetId": 1
+      },
+      "lineNbr": 239,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2012-09-10T17:29:43Z",
+      "side": 1,
+      "message": "New debugging option that Olof brought from upstream.  I think off is fine.",
+      "revId": "ea934604e88d0ae5867503b6b74a1ea48c68932a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAPn//xhs\u003d",
+        "filename": "chromeos/config/base.config",
+        "patchSetId": 1
+      },
+      "lineNbr": 368,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2012-09-10T17:29:43Z",
+      "side": 1,
+      "message": "As per Paul, this shouldn\u0027t be on yet.",
+      "revId": "ea934604e88d0ae5867503b6b74a1ea48c68932a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAPn//xho\u003d",
+        "filename": "chromeos/config/i386/common.config",
+        "patchSetId": 1
+      },
+      "lineNbr": 839,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2012-09-10T17:29:43Z",
+      "side": 1,
+      "message": "New option from Chih-Chung Chang.  Default was yes.",
+      "revId": "ea934604e88d0ae5867503b6b74a1ea48c68932a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
