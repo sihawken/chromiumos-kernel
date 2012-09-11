@@ -781,7 +781,7 @@ static void exynos_iommu_domain_destroy(struct iommu_domain *domain)
 
 	for (i = 0; i < NUM_LV1ENTRIES; i++)
 		if (lv1ent_page(priv->pgtable + i))
-			kfree(__va(lv2table_base(priv->pgtable + i)));
+			free_page(lv2table_base(priv->pgtable + i));
 
 	free_pages((unsigned long)priv->pgtable, 2);
 	free_pages((unsigned long)priv->lv2entcnt, 1);
@@ -876,13 +876,18 @@ static unsigned long *alloc_lv2entry(unsigned long *sent, unsigned long iova,
 {
 	if (lv1ent_fault(sent)) {
 		unsigned long *pent;
+		struct page *page;
 
-		pent = kzalloc(LV2TABLE_SIZE, GFP_ATOMIC);
-		BUG_ON((unsigned long)pent & (LV2TABLE_SIZE - 1));
+		/*
+		 * TODO: This will overallocate, since LV2TABLE_SIZE is only 1K.
+		 */
+		BUG_ON(PAGE_SIZE < LV2TABLE_SIZE);
+		page = alloc_page(GFP_ATOMIC);
+		pent = page_address(page);
 		if (!pent)
 			return NULL;
 
-		*sent = mk_lv1ent_page(__pa(pent));
+		*sent = mk_lv1ent_page(page_to_phys(page));
 		*pgcounter = NUM_LV2ENTRIES;
 		pgtable_flush(pent, pent + NUM_LV2ENTRIES);
 		pgtable_flush(sent, sent + 1);
