@@ -822,8 +822,8 @@ static void anx7808_update_hdcp_property(struct anx7808_data *anx7808,
 	else if (anx7808->hdcp_desired)
 		val = DRM_MODE_CONTENT_PROTECTION_DESIRED;
 
-	drm_object_property_set_value(&anx7808->connector.base,
-			dev->mode_config.content_protection_property, val);
+	drm_object_property_set_value(&anx7808->connector.base, NULL,
+			dev->mode_config.content_protection_property, val, NULL);
 }
 
 static int anx7808_power_on_hdcp(struct anx7808_data *anx7808)
