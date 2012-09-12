@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAPn//ubw\u003d",
+        "filename": "sound/soc/samsung/i2s.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 655,
+      "author": {
+        "id": 1001379
+      },
+      "writtenOn": "2012-09-12T21:56:14Z",
+      "side": 1,
+      "message": "I will submit a patch to remove pm_runtime_ctrl(put_sync,get\n_sync) as it is already handled in soc-pcm.c(open and close).",
+      "revId": "1b7a9cd02471ad0fed291fa7efef9e311c22610b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
