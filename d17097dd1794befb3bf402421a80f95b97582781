@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAPn//uTs\u003d",
+        "filename": "drivers/net/wireless/mwifiex/sta_cmdresp.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 801,
+      "author": {
+        "id": 1000652
+      },
+      "writtenOn": "2012-09-13T00:42:23Z",
+      "side": 1,
+      "message": "This comment is no longer correct.  This function does not return the set of subscribed events.",
+      "revId": "d17097dd1794befb3bf402421a80f95b97582781",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
