@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAPn//tms\u003d",
+        "filename": "arch/arm/boot/dts/exynos5250.dtsi",
+        "patchSetId": 3
+      },
+      "lineNbr": 860,
+      "author": {
+        "id": 1001104
+      },
+      "writtenOn": "2012-09-13T17:40:57Z",
+      "side": 1,
+      "message": "Typo, \"to\" twice.",
+      "revId": "0786a4bcd285e244e27d812729f81df4155e816b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
