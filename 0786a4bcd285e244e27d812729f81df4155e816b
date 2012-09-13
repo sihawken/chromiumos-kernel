@@ -16,6 +16,24 @@
       "revId": "0786a4bcd285e244e27d812729f81df4155e816b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAPn//tjM\u003d",
+        "filename": "arch/arm/boot/dts/exynos5250.dtsi",
+        "patchSetId": 3
+      },
+      "lineNbr": 860,
+      "author": {
+        "id": 1000214
+      },
+      "writtenOn": "2012-09-13T18:21:48Z",
+      "side": 1,
+      "message": "Thanks.",
+      "parentUuid": "AAAAPn//tms\u003d",
+      "revId": "0786a4bcd285e244e27d812729f81df4155e816b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
