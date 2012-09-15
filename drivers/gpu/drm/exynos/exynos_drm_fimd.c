@@ -817,6 +817,9 @@ static int fimd_power_on(struct fimd_context *ctx, bool enable)
 		for (i = 0; i < WINDOWS_NR; i++)
 			fimd_win_disable(dev, i);
 
+		if (subdrv->drm_dev)
+			exynos_drm_wait_for_vsync(subdrv->drm_dev);
+
 		clk_disable(ctx->lcd_clk);
 		clk_disable(ctx->bus_clk);
 

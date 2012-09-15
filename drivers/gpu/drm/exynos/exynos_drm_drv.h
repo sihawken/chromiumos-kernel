@@ -297,6 +297,7 @@ int exynos_drm_subdrv_unregister(struct exynos_drm_subdrv *drm_subdrv);
 
 int exynos_drm_subdrv_open(struct drm_device *dev, struct drm_file *file);
 void exynos_drm_subdrv_close(struct drm_device *dev, struct drm_file *file);
+void exynos_drm_wait_for_vsync(struct drm_device *drm_dev);
 
 /*
  * exynos specific framebuffer structure.
