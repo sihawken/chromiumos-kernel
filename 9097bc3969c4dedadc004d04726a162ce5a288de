@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAPn//r1c\u003d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2012-09-16T21:52:13Z",
+      "side": 1,
+      "message": "Don\u0027t use this bug number for this fix.\n\nThe bug was for unexplained crashes.  If a clock value was NULL we\u0027d have gotten a very clear and obvious failure.  We never saw that.",
+      "revId": "9097bc3969c4dedadc004d04726a162ce5a288de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
