@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAPn//r1A\u003d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2012-09-16T22:03:14Z",
+      "side": 1,
+      "message": "Nit: for things that come from upstream we usually use UPSTREAM or BACKPORT (depending on how cleanly it applied?)\n\nIt seems like we use CHERRY-PICK more for branch cherry-picks locally.  I don\u0027t know if that\u0027s written down anywhere, though...",
+      "revId": "e0b2c5d1da86cb48debd96f2981d3a39ba213f6b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAPn//r1E\u003d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2012-09-16T22:03:14Z",
+      "side": 1,
+      "message": "nit: Weird that the BUG\u003d and TEST\u003d are midway through the last paragraph.  Move them up?",
+      "revId": "e0b2c5d1da86cb48debd96f2981d3a39ba213f6b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
