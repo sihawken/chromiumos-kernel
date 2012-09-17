@@ -2080,7 +2080,7 @@ static int __devinit hdmi_probe(struct platform_device *pdev)
 			goto err_iomap;
 		}
 
-		ret = platform_device_add_resources(hdmi_audio_device, res, 1);
+		ret = platform_device_add_resources(hdmi_audio_device, res, 2);
 		if (ret) {
 			ret = -ENOMEM;
 			goto err_iomap;
@@ -2130,8 +2130,8 @@ static int __devinit hdmi_probe(struct platform_device *pdev)
 	INIT_WORK(&hdata->hotplug_work, hdmi_hotplug_func);
 
 	/* register hpd interrupt */
-	ret = request_irq(res->start, hdmi_irq_handler, 0, "drm_hdmi",
-				drm_hdmi_ctx);
+	ret = request_irq(res->start, hdmi_irq_handler, IRQF_SHARED,
+			"drm_hdmi", drm_hdmi_ctx);
 	if (ret) {
 		DRM_ERROR("request interrupt failed.\n");
 		goto err_workqueue;
