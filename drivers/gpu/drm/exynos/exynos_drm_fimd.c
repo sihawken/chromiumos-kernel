@@ -872,7 +872,7 @@ static void iommu_deinit(struct platform_device *pdev)
 #endif
 
 #ifdef CONFIG_PM_SLEEP
-static int exynos_fimd_suspend(struct device *dev)
+static int fimd_suspend(struct device *dev)
 {
 	struct fimd_context *ctx = get_fimd_context(dev);
 
@@ -887,7 +887,7 @@ static int exynos_fimd_suspend(struct device *dev)
 	return fimd_power_on(ctx, false);
 }
 
-static int exynos_fimd_resume(struct device *dev)
+static int fimd_resume(struct device *dev)
 {
 	struct fimd_context *ctx = get_fimd_context(dev);
 
@@ -1047,8 +1047,8 @@ static int __devinit fimd_probe(struct platform_device *pdev)
 	subdrv->probe = fimd_subdrv_probe;
 	subdrv->remove = fimd_subdrv_remove;
 #ifdef CONFIG_PM_SLEEP
-	subdrv->suspend = exynos_fimd_suspend;
-	subdrv->resume = exynos_fimd_resume;
+	subdrv->suspend = fimd_suspend;
+	subdrv->resume = fimd_resume;
 #endif
 #ifdef CONFIG_PM_RUNTIME
 	subdrv->runtime_suspend = fimd_runtime_suspend;
