@@ -201,6 +201,9 @@ int s3c_adc_start(struct s3c_adc_client *client,
 	if (client->is_ts && adc->ts_pend)
 		return -EAGAIN;
 
+	if (nr_samples == 0)
+		return -EINVAL;
+
 	spin_lock_irqsave(&adc->lock, flags);
 
 	client->channel = channel;
@@ -340,7 +343,8 @@ static irqreturn_t s3c_adc_irq(int irq, void *pw)
 
 	adc_dbg(adc, "read %d: 0x%04x, 0x%04x\n", client->nr_samples, data0, data1);
 
-	client->nr_samples--;
+	if (client->nr_samples > 0)
+		client->nr_samples--;
 
 	if (cpu == TYPE_ADCV1 || cpu == TYPE_ADCV11) {
 		data0 &= 0x3ff;
