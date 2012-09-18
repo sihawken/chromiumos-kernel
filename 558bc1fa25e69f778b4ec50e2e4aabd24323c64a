@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAPn//qyM\u003d",
+        "filename": "arch/arm/plat-samsung/adc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 229,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2012-09-18T15:11:14Z",
+      "side": 1,
+      "message": "I\u0027m not convinced that this works right if an interrupt is actually happening _right now_ on the other CPU.  I don\u0027t think it\u0027s worth fixing that right now, though, since I think that this driver needs to be rewritten as an IIO driver and cleaned up then.  ...and this patch currently matches what was in the android tree.",
+      "revId": "558bc1fa25e69f778b4ec50e2e4aabd24323c64a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAPn//qyI\u003d",
+        "filename": "arch/arm/plat-samsung/adc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 274,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2012-09-18T15:11:14Z",
+      "side": 1,
+      "message": "In a follow-on patch can you please add a dev_warn() here?",
+      "revId": "558bc1fa25e69f778b4ec50e2e4aabd24323c64a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
