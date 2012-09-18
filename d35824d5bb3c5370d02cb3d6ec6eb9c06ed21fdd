@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAPn//rJo\u003d",
+        "filename": "drivers/base/kds.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1001476
+      },
+      "writtenOn": "2012-09-18T00:06:16Z",
+      "side": 1,
+      "message": "Can move all the lines up to the for loop outside the lock",
+      "revId": "d35824d5bb3c5370d02cb3d6ec6eb9c06ed21fdd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAPn//rJw\u003d",
+        "filename": "drivers/base/kds.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 250,
+      "author": {
+        "id": 1001476
+      },
+      "writtenOn": "2012-09-18T00:06:16Z",
+      "side": 1,
+      "message": "Better do the kfree after dropping the lock",
+      "revId": "d35824d5bb3c5370d02cb3d6ec6eb9c06ed21fdd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
