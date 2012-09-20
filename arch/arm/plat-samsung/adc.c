@@ -270,6 +270,8 @@ int s3c_adc_read(struct s3c_adc_client *client, unsigned int ch)
 
 	ret = wait_event_timeout(wake, client->result >= 0, HZ / 2);
 	if (client->result < 0) {
+		dev_warn(&client->pdev->dev,
+			"adc read timeout. Stopping the client request\n");
 		s3c_adc_stop(client);
 		ret = -ETIMEDOUT;
 		goto err;
