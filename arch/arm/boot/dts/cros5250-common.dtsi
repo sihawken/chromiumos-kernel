@@ -214,8 +214,8 @@
 			<&gpb3 3 2 3 0>;
 
 		trackpad {
-			reg = <0x67>;
-			compatible = "cypress,cyapa";
+			reg = <0x15>;
+			compatible = "elan,elan_i2c";
 			interrupts = <10 0>;
 			interrupt-parent = <&wakeup_eint>;
 			wakeup-source;
