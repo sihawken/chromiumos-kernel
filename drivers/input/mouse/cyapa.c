@@ -1671,7 +1671,7 @@ static int cyapa_create_input_dev(struct cyapa *cyapa)
 		 cyapa->max_abs_x, cyapa->max_abs_y,
 		 cyapa->physical_size_x, cyapa->physical_size_y);
 
-	input = cyapa->input = input_allocate_device();
+	input = input_allocate_device();
 	if (!input) {
 		dev_err(dev, "allocate memory for input device failed\n");
 		return -ENOMEM;
@@ -1744,6 +1744,8 @@ static int cyapa_create_input_dev(struct cyapa *cyapa)
 		dev_err(dev, "input device register failed, %d\n", ret);
 		goto err_free_device;
 	}
+
+	cyapa->input = input;
 
 	enable_irq(cyapa->irq);
 	return 0;
