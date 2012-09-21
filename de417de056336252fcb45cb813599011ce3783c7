@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAPn//oVk\u003d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2012-09-21T06:27:17Z",
+      "side": 1,
+      "message": "Bug is about a race.  This bug doesn\u0027t appear to do anything about fixing the race.  It detects an invalid parameter.",
+      "revId": "de417de056336252fcb45cb813599011ce3783c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAPn//oWA\u003d",
+        "filename": "arch/arm/plat-samsung/adc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 204,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2012-09-21T06:27:17Z",
+      "side": 1,
+      "message": "I am OK with this.  ...but I\u0027m about 99.9999999999% certain that we never call this with 0 samples in our code.",
+      "revId": "de417de056336252fcb45cb813599011ce3783c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAPn//oV8\u003d",
+        "filename": "arch/arm/plat-samsung/adc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 346,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2012-09-21T06:27:17Z",
+      "side": 1,
+      "message": "Don\u0027t see how this could happen with the check above.\n\nIf you want to put a BUG_ON you could do that.",
+      "revId": "de417de056336252fcb45cb813599011ce3783c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
