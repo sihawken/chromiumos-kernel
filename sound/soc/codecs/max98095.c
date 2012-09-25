@@ -51,6 +51,7 @@ struct max98095_priv {
 	u8 lin_state;
 	unsigned int mic1pre;
 	unsigned int mic2pre;
+	struct max98095_eq_cfg *curr_eq_cfg;
 };
 
 static const u8 max98095_reg_def[M98095_REG_CNT] = {
@@ -1899,6 +1900,10 @@ static int max98095_put_eq_enum(struct snd_kcontrol *kcontrol,
 		pdata->eq_cfg[best].rate, fs);
 
 	coef_set = &pdata->eq_cfg[best];
+
+	if (max98095->curr_eq_cfg == coef_set)
+		return 0;
+	max98095->curr_eq_cfg = coef_set;
 
 	regmask = (channel == 0) ? M98095_EQ1EN : M98095_EQ2EN;
 
