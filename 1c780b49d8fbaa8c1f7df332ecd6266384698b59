@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAPn//kzU\u003d",
+        "filename": "arch/arm/plat-samsung/pm.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1000214
+      },
+      "writtenOn": "2012-09-26T17:20:53Z",
+      "side": 1,
+      "message": "This means that any s3c_pm_dbg commands sent after the console suspends would get thrown out?\n\nIs there a way to prevent that?  I\u0027m ok with it waiting until a future patch but it\u0027d be good to know that we failed to print data.\n\nA simple counter here we print at resume for \"xxx messages discarded due to console suspend\" would at least let people know messages were thrown out.  Instead of thinking that their debug message didn\u0027t print because they didn\u0027t hit the right code path.",
+      "revId": "1c780b49d8fbaa8c1f7df332ecd6266384698b59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAPn//kzc\u003d",
+        "filename": "arch/arm/plat-samsung/pm.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1000214
+      },
+      "writtenOn": "2012-09-26T17:20:53Z",
+      "side": 1,
+      "message": "I know this isn\u0027t part of the CL, but I\u0027d feel much safer with this as a vsnprintf(...)",
+      "revId": "1c780b49d8fbaa8c1f7df332ecd6266384698b59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAPn//kzI\u003d",
+        "filename": "arch/arm/plat-samsung/pm.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1000214
+      },
+      "writtenOn": "2012-09-26T17:20:53Z",
+      "side": 1,
+      "message": "Add debug data for the new values being saved as well?",
+      "revId": "1c780b49d8fbaa8c1f7df332ecd6266384698b59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAPn//kzQ\u003d",
+        "filename": "arch/arm/plat-samsung/pm.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1000214
+      },
+      "writtenOn": "2012-09-26T17:20:53Z",
+      "side": 1,
+      "message": "I\u0027m ok with leaving this in for this CL, but from your change description it sounds like other soc\u0027s should be included here.  Is this restricted because you haven\u0027t tested elsewhere yet?",
+      "revId": "1c780b49d8fbaa8c1f7df332ecd6266384698b59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
