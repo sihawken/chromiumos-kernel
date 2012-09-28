@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAQH///jU\u003d",
+        "filename": "drivers/input/keyboard/mkbp.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 252,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2012-09-28T14:45:04Z",
+      "side": 1,
+      "message": "I wonder if there\u0027s a better place to provide this data than in the kernel log buffer? Should we export it through sysfs or debugfs instead?\n\nI guess kernel log is ok, since we can get that when someone files feedback about keyboard issues. But it\u0027s not really a scalable interface to use for these kind of things longer-term. Good enough for now though.",
+      "revId": "c7921afbe089f8315c52d27a6764f34be3d5b3d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAQH///jQ\u003d",
+        "filename": "include/linux/mfd/chromeos_ec.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2012-09-28T14:45:04Z",
+      "side": 1,
+      "message": "I wonder if the second member is better kept local to the keyboard driver.",
+      "revId": "c7921afbe089f8315c52d27a6764f34be3d5b3d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
