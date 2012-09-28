@@ -52,6 +52,7 @@
 #include <kbase/src/linux/mali_kbase_mem_linux.h>
 #include <kbase/src/common/mali_kbase_defs.h>
 #include <kbase/src/linux/mali_kbase_config_linux.h>
+#include <kbase/src/common/mali_kbase_runtime_pm.h>
 
 #define	CREATE_TRACE_POINTS
 #include <trace/events/mali.h>
@@ -114,15 +115,6 @@ void kbase_platform_term(struct kbase_device *kbdev);
 static int kbase_platform_create_sysfs_file(struct device *dev);
 #endif /* CONFIG_T6XX_DEBUG_SYS */
 
-struct exynos_context
-{
-	/** Indicator if system clock to mail-t604 is active */
-	int cmu_pmu_status;
-	/** cmd & pmu lock */
-	spinlock_t cmu_pmu_lock;
-	struct clk *sclk_g3d;
-};
-
 static kbase_io_resources io_resources =
 {
 	.job_irq_number   = EXYNOS5_JOB_IRQ_NUMBER,
@@ -156,7 +148,11 @@ int get_cpu_clock_speed(u32* cpu_clock)
 static int pm_callback_power_on(kbase_device *kbdev)
 {
 #ifdef CONFIG_PM_RUNTIME
-	pm_runtime_resume(kbdev->osdev.dev);
+	/* Nothing is needed on VExpress, but we may have destroyed GPU state
+	 * (if the below HARD_RESET code is active)
+	 */
+	struct kbase_os_device *osdev = &kbdev->osdev;
+	kbase_device_runtime_get_sync(osdev->dev);
 #endif /* CONFIG_PM_RUNTIME */
 	return 0;
 }
@@ -167,14 +163,15 @@ static int pm_callback_power_on(kbase_device *kbdev)
 static void pm_callback_power_off(kbase_device *kbdev)
 {
 #ifdef CONFIG_PM_RUNTIME
-	pm_schedule_suspend(kbdev->osdev.dev, RUNTIME_PM_DELAY_TIME);
+	struct kbase_os_device *osdev = &kbdev->osdev;
+	kbase_device_runtime_put_sync(osdev->dev);
 #endif /* CONFIG_PM_RUNTIME */
 }
 
+#ifdef CONFIG_PM_RUNTIME
 /**
  * Power Management callback - runtime power ON
  */
-#ifdef CONFIG_PM_RUNTIME
 static int pm_callback_runtime_power_on(kbase_device *kbdev)
 {
 #if MALI_RTPM_DEBUG
@@ -182,12 +179,10 @@ static int pm_callback_runtime_power_on(kbase_device *kbdev)
 #endif /* MALI_RTPM_DEBUG */
 	return kbase_platform_cmu_pmu_control(kbdev, 1);
 }
-#endif /* CONFIG_PM_RUNTIME */
 
 /**
  * Power Management callback - runtime power OFF
  */
-#ifdef CONFIG_PM_RUNTIME
 static void pm_callback_runtime_power_off(kbase_device *kbdev)
 {
 #if MALI_RTPM_DEBUG
@@ -201,6 +196,17 @@ static kbase_pm_callback_conf pm_callbacks =
 {
 	.power_on_callback = pm_callback_power_on,
 	.power_off_callback = pm_callback_power_off,
+#ifdef CONFIG_T6XX_RT_PM
+	.power_runtime_init_callback = kbase_device_runtime_init,
+	.power_runtime_term_callback = kbase_device_runtime_disable,
+	.power_runtime_on_callback = NULL,
+	.power_runtime_off_callback = NULL,
+#else
+	.power_runtime_init_callback = NULL,
+	.power_runtime_term_callback = NULL,
+	.power_runtime_on_callback = NULL,
+	.power_runtime_off_callback = NULL,
+#endif /* CONFIG_T6XX_RT_PM */
 };
 
 /**
@@ -376,7 +382,7 @@ out:
 /**
  * Enable GPU clocks
  */
-static int kbase_platform_clock_on(struct kbase_device *kbdev)
+int kbase_platform_clock_on(struct kbase_device *kbdev)
 {
 	struct exynos_context *platform;
 	if (!kbdev)
@@ -403,7 +409,7 @@ static int kbase_platform_clock_on(struct kbase_device *kbdev)
 /**
  * Disable GPU clocks
  */
-static int kbase_platform_clock_off(struct kbase_device *kbdev)
+int kbase_platform_clock_off(struct kbase_device *kbdev)
 {
 	struct exynos_context *platform;
 	if (!kbdev)

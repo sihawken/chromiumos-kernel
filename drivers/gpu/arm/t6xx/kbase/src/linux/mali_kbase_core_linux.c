@@ -2646,7 +2646,6 @@ static int __init kbase_driver_init(void)
 	{
 		return -ENOMEM;
 	}
-
 	kbasep_config_parse_io_resources(config->io_resources, resources);
 	err = platform_device_add_resources(mali_device, resources, PLATFORM_CONFIG_RESOURCE_COUNT);
 	if (err)

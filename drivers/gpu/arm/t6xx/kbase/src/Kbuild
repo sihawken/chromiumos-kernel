@@ -120,6 +120,11 @@ ifeq ($(CONFIG_MALI_QA_RESFAIL),y)
 	SRC += ../osk/src/common/mali_osk_failure.c
 endif
 
+ifeq ($(CONFIG_T6XX_RT_PM),y)
+	#runtime power management
+	SRC += common/mali_kbase_runtime_pm.c
+endif
+
 ifeq ($(need_mem_track_file),1)
 	SRC += common/mali_kbase_mem_track.c
 endif

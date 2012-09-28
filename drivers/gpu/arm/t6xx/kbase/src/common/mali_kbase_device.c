@@ -76,9 +76,6 @@ mali_error kbase_device_init(kbase_device *kbdev)
 		goto fail;
 	}
 
-	/* Ensure we can access the GPU registers */
-	kbase_pm_register_access_enable(kbdev);
-
 	/* Get the list of workarounds for issues on the current HW (identified by the GPU_ID register) */
 	if (MALI_ERROR_NONE != kbase_hw_set_issues_mask(kbdev))
 	{
@@ -90,9 +87,6 @@ mali_error kbase_device_init(kbase_device *kbdev)
 	kbase_gpuprops_set(kbdev);
 
 	kbdev->nr_hw_address_spaces = kbdev->gpu_props.num_address_spaces;
-
-	/* We're done accessing the GPU registers for now. */
-	kbase_pm_register_access_disable(kbdev);
 
 	for (i = 0; i < kbdev->nr_hw_address_spaces; i++)
 	{
