@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAQH///m8\u003d",
+        "filename": "drivers/input/mouse/synaptics.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1612,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2012-09-28T13:35:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "AAAAPn//wp0\u003d",
+      "revId": "552e29ab25228d8afee35610381b0ed3b9f198ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAPn//wnA\u003d",
         "filename": "drivers/input/mouse/synaptics.c",
         "patchSetId": 2
@@ -47,6 +65,24 @@
       "writtenOn": "2012-09-11T03:39:38Z",
       "side": 1,
       "message": "is it RO_ATTR?",
+      "revId": "552e29ab25228d8afee35610381b0ed3b9f198ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAQH///mk\u003d",
+        "filename": "drivers/input/mouse/synaptics.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 2595,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2012-09-28T13:35:11Z",
+      "side": 1,
+      "message": "S_IRUGO only",
+      "parentUuid": "AAAAPn//wpU\u003d",
       "revId": "552e29ab25228d8afee35610381b0ed3b9f198ce",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
