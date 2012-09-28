@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAP3///ds\u003d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1000066
+      },
+      "writtenOn": "2012-09-28T00:02:22Z",
+      "side": 1,
+      "message": "That is not what I see, and that is not what your change appears to do.\nWhat I see in the datasheet is, \"Before software reset using SW_RST, you should channel off\".  That appears to be what you are doing.",
+      "revId": "aecce90393fa31804bf0200613c9a8f45a2ba3ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAP3///dk\u003d",
+        "filename": "drivers/spi/spi-s3c64xx.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 259,
+      "author": {
+        "id": 1000066
+      },
+      "writtenOn": "2012-09-28T00:02:22Z",
+      "side": 1,
+      "message": "It is not clear to me that the PACKET_CNT write should be moved here.",
+      "revId": "aecce90393fa31804bf0200613c9a8f45a2ba3ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
