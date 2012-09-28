@@ -429,6 +429,18 @@ config MACH_EXYNOS5_DT
 	  Machine support for Samsung Exynos4 machine with device tree enabled.
 	  Select this if a fdt blob is available for the EXYNOS4 SoC based board.
 
+config MACH_DAISY_ID
+	tristate "Enable to export ADC0 chan7 as SystemID in /sys"
+	default m
+	depends on SOC_EXYNOS5250
+	select S3C_ADC
+	---help---
+	To disambiguate different builds of Daisy and other Exynos5 systems,
+	we can export "raw" Analog to Digital converter, channel 7 value.
+	A pair of pull up resistors on ADC0.7 line determine which production
+	run. Module is primarily intended for factory testing.
+
+
 if ARCH_EXYNOS4
 
 comment "Configuration for HSMMC 8-bit bus width"

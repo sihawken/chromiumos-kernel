@@ -28,7 +28,8 @@ ifeq ($(CONFIG_BUSFREQ_OPP),y)
 obj-$(CONFIG_ARCH_EXYNOS5)	+= busfreq_opp_exynos5.o busfreq_opp_5250.o
 endif
 
-obj-$(CONFIG_ARCH_EXYNOS)	+= pmu.o
+obj-$(CONFIG_ARCH_EXYNOS)	+= pmu.o clock-audss.o
+obj-$(CONFIG_ARCH_EXYNOS)	+= pmu.o clock-audss.o
 
 obj-$(CONFIG_SMP)		+= platsmp.o headsmp.o
 
@@ -36,7 +37,6 @@ obj-$(CONFIG_EXYNOS4_MCT)	+= mct.o
 
 obj-$(CONFIG_HOTPLUG_CPU)	+= hotplug.o
 
-obj-$(CONFIG_ARCH_EXYNOS)	+= clock-audss.o
 
 # machine support
 
@@ -47,11 +47,14 @@ obj-$(CONFIG_MACH_UNIVERSAL_C210)	+= mach-universal_c210.o
 obj-$(CONFIG_MACH_NURI)			+= mach-nuri.o
 obj-$(CONFIG_MACH_ORIGEN)		+= mach-origen.o
 
+
 obj-$(CONFIG_MACH_SMDK4212)		+= mach-smdk4x12.o
 obj-$(CONFIG_MACH_SMDK4412)		+= mach-smdk4x12.o
 
 obj-$(CONFIG_MACH_EXYNOS4_DT)		+= mach-exynos4-dt.o
 obj-$(CONFIG_MACH_EXYNOS5_DT)		+= mach-exynos5-dt.o
+
+obj-$(CONFIG_MACH_DAISY_ID)	+= mach-daisy-id.o
 
 # device support
 
