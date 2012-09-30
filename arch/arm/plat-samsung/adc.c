@@ -251,8 +251,29 @@ static void s3c_adc_stop(struct s3c_adc_client *client)
 static void s3c_convert_done(struct s3c_adc_client *client,
 			     unsigned v, unsigned u, unsigned *left)
 {
+	spin_lock(&adc_dev->lock);
+
 	client->result = v;
 	wake_up(client->wait);
+
+	spin_unlock(&adc_dev->lock);
+}
+
+/* Get the result out of the client with locking.
+ *
+ * It's expected that the irq is filling in the result of the client, so we
+ * should be locking access to it.
+ */
+static int s3c_get_result(struct s3c_adc_client *client)
+{
+	unsigned long flags;
+	int result;
+
+	spin_lock_irqsave(&adc_dev->lock, flags);
+	result = client->result;
+	spin_unlock_irqrestore(&adc_dev->lock, flags);
+
+	return result;
 }
 
 int s3c_adc_read(struct s3c_adc_client *client, unsigned int ch)
@@ -264,16 +285,20 @@ int s3c_adc_read(struct s3c_adc_client *client, unsigned int ch)
 	client->wait = &wake;
 	client->result = -1;
 
+	smp_wmb();
+
 	ret = s3c_adc_start(client, ch, 1);
 	if (ret < 0)
 		goto err;
 
-	ret = wait_event_timeout(wake, client->result >= 0, HZ / 2);
+	wait_event_timeout(wake, s3c_get_result(client) >= 0, HZ / 2);
 	if (client->result < 0) {
 		s3c_adc_stop(client);
 		ret = -ETIMEDOUT;
 		goto err;
 	}
+	/*client->old_wait = client->wait;*/
+	client->wait = 0x00000bbb;
 
 	client->convert_cb = NULL;
 	return client->result;
@@ -331,9 +356,20 @@ EXPORT_SYMBOL_GPL(s3c_adc_release);
 static irqreturn_t s3c_adc_irq(int irq, void *pw)
 {
 	struct adc_device *adc = pw;
-	struct s3c_adc_client *client = adc->cur;
+	struct s3c_adc_client *client;
 	enum s3c_cpu_type cpu = adc->cpu;
 	unsigned data0, data1 = 0;
+	struct s3c_adc_client *client_copy;
+	wait_queue_head_t     *wait_copy;
+
+	client_copy = adc->cur;
+	wait_copy = client_copy->wait;
+
+	smp_rmb();
+
+	client = adc->cur;
+
+	BUG_ON ((client != client_copy) || (client->wait != wait_copy));
 
 	if (!client) {
 		dev_warn(&adc->pdev->dev, "%s: no adc pending\n", __func__);
