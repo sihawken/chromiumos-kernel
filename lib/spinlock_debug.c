@@ -65,6 +65,7 @@ static void spin_dump(raw_spinlock_t *lock, const char *msg)
 		owner ? task_pid_nr(owner) : -1,
 		lock->owner_cpu);
 	dump_stack();
+	panic("BUG!");
 }
 
 static void spin_bug(raw_spinlock_t *lock, const char *msg)
