@@ -19,6 +19,40 @@
     },
     {
       "key": {
+        "uuid": "AAAAQH//8PE\u003d",
+        "filename": "drivers/input/mouse/synaptics.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 2010,
+      "author": {
+        "id": 1001126
+      },
+      "writtenOn": "2012-10-04T09:55:21Z",
+      "side": 1,
+      "message": "same here",
+      "revId": "ab323ece91d38d843f83bcf094a917bd84b4e639",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAQH//8PI\u003d",
+        "filename": "drivers/input/mouse/synaptics.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 2093,
+      "author": {
+        "id": 1001126
+      },
+      "writtenOn": "2012-10-04T09:55:21Z",
+      "side": 1,
+      "message": "do not override rc",
+      "revId": "ab323ece91d38d843f83bcf094a917bd84b4e639",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAQH//8Z0\u003d",
         "filename": "drivers/input/mouse/synaptics.c",
         "patchSetId": 3
