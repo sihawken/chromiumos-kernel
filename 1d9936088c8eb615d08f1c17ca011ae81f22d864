@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAQH//7Zw\u003d",
+        "filename": "drivers/input/keyboard/mkbp.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1000187
+      },
+      "writtenOn": "2012-10-04T22:54:11Z",
+      "side": 1,
+      "message": "Style nit: shouldn\u0027t #defined constants be uppercase?",
+      "revId": "1d9936088c8eb615d08f1c17ca011ae81f22d864",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAQH//7Zs\u003d",
+        "filename": "drivers/input/keyboard/mkbp.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 255,
+      "author": {
+        "id": 1000187
+      },
+      "writtenOn": "2012-10-04T22:54:11Z",
+      "side": 1,
+      "message": "min() / MIN()?",
+      "revId": "1d9936088c8eb615d08f1c17ca011ae81f22d864",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
