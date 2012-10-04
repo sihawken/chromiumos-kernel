@@ -81,6 +81,7 @@ static unsigned int save_arm_register[2];
 
 static int exynos_cpu_suspend(unsigned long arg)
 {
+	unsigned long tmp;
 #ifdef CONFIG_CACHE_L2X0
 	outer_flush_all();
 #endif
@@ -91,10 +92,14 @@ static int exynos_cpu_suspend(unsigned long arg)
 		__raw_writel(0x10000, EXYNOS5_GPS_LPI);
 
 	/*
-	 * Disable all interrupts.  eints will still be active during
+	 * Disable all GIC interrupts.  eints will still be active during
 	 * suspend so its ok to mask everything here
 	 */
 	__raw_writel(0x0, S5P_VA_GIC_DIST + GIC_DIST_CTRL);
+	tmp = __raw_readl(S5P_VA_GIC_CPU + GIC_CPU_CTRL);
+	tmp |= 0x01E0;	/* Disable IRQ/FIQ bypass */
+	tmp &= ~0x0003;	/* Clear EnableGrpx flags */
+	__raw_writel(tmp, S5P_VA_GIC_CPU + GIC_CPU_CTRL);
 
 	/* issue the standby signal into the pm unit. */
 	cpu_do_idle();
