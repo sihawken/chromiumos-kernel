@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "AAAAQH//8YE\u003d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1001126
+      },
+      "writtenOn": "2012-10-04T08:22:25Z",
+      "side": 1,
+      "message": "firmware",
+      "revId": "ab323ece91d38d843f83bcf094a917bd84b4e639",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAQH//8Z0\u003d",
         "filename": "drivers/input/mouse/synaptics.c",
         "patchSetId": 3
@@ -30,6 +47,41 @@
       "writtenOn": "2012-10-04T03:55:46Z",
       "side": 1,
       "message": "can not find psmouse_lock_interruptible",
+      "revId": "ab323ece91d38d843f83bcf094a917bd84b4e639",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAQH//8Xs\u003d",
+        "filename": "drivers/input/mouse/synaptics.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 2355,
+      "author": {
+        "id": 1001126
+      },
+      "writtenOn": "2012-10-04T08:22:25Z",
+      "side": 1,
+      "message": "do not rewrite the original rc",
+      "parentUuid": "AAAAQH//8Zw\u003d",
+      "revId": "ab323ece91d38d843f83bcf094a917bd84b4e639",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAQH//8Xo\u003d",
+        "filename": "drivers/input/mouse/synaptics.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 2389,
+      "author": {
+        "id": 1001126
+      },
+      "writtenOn": "2012-10-04T08:22:25Z",
+      "side": 1,
+      "message": "same here",
       "revId": "ab323ece91d38d843f83bcf094a917bd84b4e639",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
