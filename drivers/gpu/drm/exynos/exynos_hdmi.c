@@ -1822,6 +1822,12 @@ static void hdmi_v14_mode_set(struct hdmi_context *hdata,
 		hdmi_set_reg(tg->hact_st, 2, m->htotal - m->hdisplay - 0xe0);
 		hdmi_set_reg(tg->hact_sz, 2, m->hdisplay + 0xe0);
 	}
+
+	/* Workaround 3 implementation for 800x600 resolution support */
+	if (m->hdisplay == 800 && m->vdisplay == 600 && m->clock == 40000) {
+		hdmi_set_reg(tg->hact_st, 2, m->htotal - m->hdisplay - 0x20);
+		hdmi_set_reg(tg->hact_sz, 2, m->hdisplay + 0x20);
+	}
 }
 
 static void hdmi_mode_set(void *ctx, void *mode)

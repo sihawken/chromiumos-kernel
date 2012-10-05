@@ -94,6 +94,7 @@ struct mixer_context {
 	struct hdmi_win_data	win_data[MIXER_WIN_NR];
 	unsigned long		event_flags;
 	int			previous_dxy;
+	bool			is_800x600_initialized;
 };
 
 /* event flags used  */
@@ -323,6 +324,26 @@ static void mixer_set_layer_offset(struct mixer_context *mctx, u32 width, u32 he
 
 		mixer_reg_write(res, MXR_GRAPHIC0_DXY, MXR_GRP_DXY_DX(0xe0));
 	}
+
+	/* Workaround 3 implementation for 800x600 resolution support */
+	if (width == 800 && height == 600) {
+		int current_dxy = mixer_reg_read(res, MXR_GRAPHIC1_DXY);
+
+		if (mctx->previous_dxy != current_dxy) {
+			current_dxy += (0x20 << 16);
+			mixer_reg_write(res, MXR_GRAPHIC1_DXY, current_dxy);
+			mctx->previous_dxy = current_dxy;
+		}
+
+		if (mctx->is_800x600_initialized)
+			mixer_reg_write(res, MXR_TVOUT_CFG, 0x13);
+		else
+			mixer_reg_write(res, MXR_TVOUT_CFG, 0x17);
+
+		mctx->is_800x600_initialized = true;
+		mixer_reg_write(res, MXR_GRAPHIC0_DXY, MXR_GRP_DXY_DX(0x20));
+	} else
+		mctx->is_800x600_initialized = false;
 }
 
 static void mixer_cfg_rgb_fmt(struct mixer_context *mctx, unsigned int height)
