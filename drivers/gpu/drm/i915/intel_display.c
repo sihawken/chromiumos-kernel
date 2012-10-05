@@ -5084,14 +5084,14 @@ static int i9xx_get_refclk(struct drm_crtc *crtc, int num_connectors)
 	if (intel_pipe_has_type(crtc, INTEL_OUTPUT_LVDS) &&
 	    intel_panel_use_ssc(dev_priv) && num_connectors < 2) {
 		refclk = dev_priv->lvds_ssc_freq * 1000;
-		DRM_DEBUG_KMS("using SSC reference clock of %d MHz\n",
-			      refclk / 1000);
 	} else if (!IS_GEN2(dev)) {
 		refclk = 96000;
 	} else {
 		refclk = 48000;
 	}
 
+	DRM_DEBUG_KMS("using SSC reference clock of %d MHz\n",
+		      refclk / 1000);
 	return refclk;
 }
 
@@ -5635,6 +5635,7 @@ static int ironlake_get_refclk(struct drm_crtc *crtc)
 	struct intel_encoder *edp_encoder = NULL;
 	int num_connectors = 0;
 	bool is_lvds = false;
+	int refclk = 120000;
 
 	list_for_each_entry(encoder, &mode_config->encoder_list, base.head) {
 		if (encoder->base.crtc != crtc)
@@ -5652,12 +5653,11 @@ static int ironlake_get_refclk(struct drm_crtc *crtc)
 	}
 
 	if (is_lvds && intel_panel_use_ssc(dev_priv) && num_connectors < 2) {
-		DRM_DEBUG_KMS("using SSC reference clock of %d MHz\n",
-			      dev_priv->lvds_ssc_freq);
-		return dev_priv->lvds_ssc_freq * 1000;
+		refclk = dev_priv->lvds_ssc_freq * 1000;
 	}
 
-	return 120000;
+	DRM_DEBUG_KMS("using SSC reference clock of %d MHz\n", refclk/1000);
+	return refclk;
 }
 
 static int ironlake_crtc_mode_set(struct drm_crtc *crtc,
