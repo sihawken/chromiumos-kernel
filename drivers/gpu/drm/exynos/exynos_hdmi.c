@@ -2023,6 +2023,91 @@ static int hdmi_resources_cleanup(struct hdmi_context *hdata)
 	return 0;
 }
 
+static int hdmiphy_ctrl(struct i2c_client *client, u8 reg, u8 bit,
+		u8 *recv_buffer, int en)
+{
+	int ret;
+	u8 buffer[2];
+
+	buffer[0] = reg;
+	buffer[1] = en ? (recv_buffer[reg] & (~(1 << bit))) :
+			(recv_buffer[reg] | (1 << bit));
+	recv_buffer[reg] = buffer[1];
+
+	ret = i2c_master_send(client, buffer, 2);
+	if (ret != 2) {
+		DRM_ERROR("failed to turn %s HDMIPHY via I2C\n",
+				en ? "on" : "off");
+		return -EIO;
+	}
+
+	return 0;
+}
+
+static int hdmiphy_enable_oscpad(struct i2c_client *client, int on,
+		u8 *recv_buffer)
+{
+	int ret;
+	u8 buffer[2];
+
+	buffer[0] = 0x0b;
+	if (on)
+		buffer[1] = 0xd8;
+	else
+		buffer[1] = 0x18;
+	recv_buffer[0x0b] = buffer[1];
+
+	ret = i2c_master_send(client, buffer, 2);
+	if (ret != 2) {
+		DRM_ERROR("failed to %s osc pad\n",
+				on ? "enable" : "disable");
+		return -EIO;
+	}
+
+	return 0;
+}
+
+static int hdmiphy_s_power(struct i2c_client *client, int on)
+{
+	u8 recv_buffer[32];
+	u8 buffer[2];
+	int ret;
+
+	memset(recv_buffer, 0, sizeof(recv_buffer));
+
+	DRM_INFO("%s: hdmiphy is %s\n", __func__, on ? "on" : "off");
+
+	buffer[0] = 0x1;
+	i2c_master_send(client, buffer, 1);
+	i2c_master_recv(client, recv_buffer, 32);
+
+	/* going to/from configuration from/to operation mode */
+	buffer[0] = 0x1f;
+	buffer[1] = on ? 0x80 : 0x00;
+
+	ret = i2c_master_send(client, buffer, 2);
+	if (ret != 2) {
+		DRM_ERROR("stream (%d) failed\n", on);
+		return -EIO;
+	}
+
+	if (!on)
+		hdmiphy_enable_oscpad(client, 0, recv_buffer);
+
+	hdmiphy_ctrl(client, 0x1d, 0x7, recv_buffer, on);
+	hdmiphy_ctrl(client, 0x1d, 0x0, recv_buffer, on);
+	hdmiphy_ctrl(client, 0x1d, 0x1, recv_buffer, on);
+	hdmiphy_ctrl(client, 0x1d, 0x2, recv_buffer, on);
+	hdmiphy_ctrl(client, 0x1d, 0x4, recv_buffer, on);
+	hdmiphy_ctrl(client, 0x1d, 0x5, recv_buffer, on);
+	hdmiphy_ctrl(client, 0x1d, 0x6, recv_buffer, on);
+
+	if (!on)
+		hdmiphy_ctrl(client, 0x4, 0x3, recv_buffer, 0);
+
+	return 0;
+}
+
 static void hdmi_resource_poweron(struct hdmi_context *hdata)
 {
 	struct hdmi_resources *res = &hdata->res;
@@ -2046,6 +2131,7 @@ static void hdmi_resource_poweron(struct hdmi_context *hdata)
 	/* power-on hdmi clocks */
 	clk_enable(res->hdmiphy);
 
+	hdmiphy_s_power(hdata->hdmiphy_port, 1);
 	hdmiphy_conf_reset(hdata);
 	hdmi_conf_reset(hdata);
 	hdmi_conf_init(hdata);
@@ -2068,6 +2154,7 @@ static void hdmi_resource_poweroff(struct hdmi_context *hdata)
 	enable_irq(hdata->curr_irq);
 	hdata->is_hdmi_powered_on = false;
 
+	hdmiphy_s_power(hdata->hdmiphy_port, 0);
 	hdmiphy_conf_reset(hdata);
 
 	/* power-off hdmi clocks */
