@@ -36,6 +36,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAQX///8A\u003d",
+        "filename": "drivers/gpu/drm/exynos/exynos_hdmi.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 2082,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2012-10-10T15:12:05Z",
+      "side": 1,
+      "message": "Confirmed my BUG statement above.  You\u0027ve got an off-by-one in your register cache.  See below for test.",
+      "parentUuid": "AAAAQX///+g\u003d",
+      "revId": "9a4a70618836dd9954a9ef012011692d9d032914",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAQX///+w\u003d",
         "filename": "drivers/gpu/drm/exynos/exynos_hdmi.c",
         "patchSetId": 2
@@ -64,6 +82,23 @@
       "writtenOn": "2012-10-10T14:44:21Z",
       "side": 1,
       "message": "You really need 7 separate writes?  You can\u0027t do this all with a single i2c write?",
+      "revId": "9a4a70618836dd9954a9ef012011692d9d032914",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAQX///78\u003d",
+        "filename": "drivers/gpu/drm/exynos/exynos_hdmi.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 2104,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2012-10-10T15:12:05Z",
+      "side": 1,
+      "message": "I added a test here to confirm my off-by-one.\n\n       buffer[0] \u003d 0x1;\n       i2c_master_send(client, buffer, 1);\n       i2c_master_recv(client, recv_buffer2, 32);\n       for (i \u003d 0; i \u003c 32; i++) {\n               printk(\"DOUG: %02x: %02x vs %02x%s\\n\", i, recv_buffer[i], recv_buffer2[i],\n                      (recv_buffer[i] \u003d\u003d recv_buffer2[i]) ? \"\" : \" diff!\");\n       }\n\nWhen I did that I saw the following differences:\n\nWith hdmiphy_s_power 1:\n\n [    1.774184] DOUG: 1d: 00 vs 01 diff!\n\nWith hdmiphy_s_power 0:\n\n [    1.872945] DOUG: 0a: d8 vs 18 diff!\n [    1.876518] DOUG: 0b: 18 vs 45 diff!\n [    1.928670] DOUG: 1c: 00 vs f7 diff!\n [    1.932243] DOUG: 1d: f7 vs 01 diff!\n [    1.935803] DOUG: 1e: 80 vs 00 diff!",
       "revId": "9a4a70618836dd9954a9ef012011692d9d032914",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
