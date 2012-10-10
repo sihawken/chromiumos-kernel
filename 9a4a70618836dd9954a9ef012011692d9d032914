@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAQX///+c\u003d",
+        "filename": "drivers/gpu/drm/exynos/exynos_hdmi.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 2081,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2012-10-10T14:44:21Z",
+      "side": 1,
+      "message": "error check these?",
+      "revId": "9a4a70618836dd9954a9ef012011692d9d032914",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAQX///+g\u003d",
+        "filename": "drivers/gpu/drm/exynos/exynos_hdmi.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 2082,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2012-10-10T14:44:21Z",
+      "side": 1,
+      "message": "OK, so recv_buffer is acting as a register cache starting at register 1.\n\nMaybe would be better to call it reg_cache?\n\nBUG (?): Your register cache starts at 1 and goes for 32 bytes, so it caches 0x01 - 0x20.  ...but registers only go to 0x1f.  Also: you index it assuming it starts at 0 below.\n\nPlease confirm my understanding.",
+      "revId": "9a4a70618836dd9954a9ef012011692d9d032914",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAQX///+w\u003d",
+        "filename": "drivers/gpu/drm/exynos/exynos_hdmi.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 2095,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2012-10-10T14:44:21Z",
+      "side": 1,
+      "message": "Can you explain why hdmiphy_enable_oscpad() takes an \"on\" parameter, yet you only call it in the off case  Please add a comment about why this is correct.",
+      "revId": "9a4a70618836dd9954a9ef012011692d9d032914",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAQX///+Y\u003d",
+        "filename": "drivers/gpu/drm/exynos/exynos_hdmi.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 2097,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2012-10-10T14:44:21Z",
+      "side": 1,
+      "message": "You really need 7 separate writes?  You can\u0027t do this all with a single i2c write?",
+      "revId": "9a4a70618836dd9954a9ef012011692d9d032914",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
