@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAQH//4N8\u003d",
+        "filename": "drivers/input/keyboard/mkbp.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 257,
+      "author": {
+        "id": 1000253
+      },
+      "writtenOn": "2012-10-10T01:34:29Z",
+      "side": 1,
+      "message": "Shouldn\u0027t matter for us, but to be more proper you can subtract from (sizeof(clipped_latency) * CHAR_BIT) instead of 32. Or make clipped_latency a uint32_t or smaller since the max value is 255.",
+      "revId": "e0feae836f02cfea9b502760c8b5b4bd7c3b00b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
