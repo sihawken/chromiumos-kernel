@@ -1,0 +1,89 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAQX///KM\u003d",
+        "filename": "drivers/gpu/drm/exynos/exynos_hdmi.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 2027,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2012-10-10T23:26:07Z",
+      "side": 1,
+      "message": "Borrowed structure of this from regmap.  It seems like we might be able to just use regmap directly, but maybe in a future CL.",
+      "revId": "143eccd68a2c1ab0410ca910f2b2858bea551375",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAQX///KI\u003d",
+        "filename": "drivers/gpu/drm/exynos/exynos_hdmi.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 2052,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2012-10-10T23:26:07Z",
+      "side": 1,
+      "message": "Changed to read starting at (undocumented) register 0.  We could also start at register 1 and just read 31 bytes starting at reg_cache[1] if this makes people uncomfortable.",
+      "revId": "143eccd68a2c1ab0410ca910f2b2858bea551375",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAQX///KA\u003d",
+        "filename": "drivers/gpu/drm/exynos/exynos_hdmi.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 2071,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2012-10-10T23:26:07Z",
+      "side": 1,
+      "message": "As far as I can tell it\u0027s only the top two bits that control \"oscpad\", so change to do that.\n\nWriting 0x18 and 0xd8 directly seemed a little wrong since register 0x0b only contains 0xd8 for the 27MHz pixel clock ratio.  Better to clear only the bits needed, I think.\n\nAlso: I believe I understand why you only do this for (!on) so I\u0027ve documented that.  Hopefully my documentation is right.",
+      "revId": "143eccd68a2c1ab0410ca910f2b2858bea551375",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAQX///J4\u003d",
+        "filename": "drivers/gpu/drm/exynos/exynos_hdmi.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 2080,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2012-10-10T23:26:07Z",
+      "side": 1,
+      "message": "Assuming I can write all of these bits at once.  If that\u0027s not true we can change this back to 7 separate writes (or maybe 2)?",
+      "revId": "143eccd68a2c1ab0410ca910f2b2858bea551375",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAQX///Js\u003d",
+        "filename": "drivers/gpu/drm/exynos/exynos_hdmi.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 2087,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2012-10-10T23:26:07Z",
+      "side": 1,
+      "message": "I couldn\u0027t find any docs for this bit.  Any clues?",
+      "revId": "143eccd68a2c1ab0410ca910f2b2858bea551375",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
