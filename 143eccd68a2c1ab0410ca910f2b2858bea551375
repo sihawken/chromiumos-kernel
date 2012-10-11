@@ -36,6 +36,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAQn///4k\u003d",
+        "filename": "drivers/gpu/drm/exynos/exynos_hdmi.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 2043,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2012-10-11T15:30:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "AAAAQX//+2E\u003d",
+      "revId": "143eccd68a2c1ab0410ca910f2b2858bea551375",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAQX///KI\u003d",
         "filename": "drivers/gpu/drm/exynos/exynos_hdmi.c",
         "patchSetId": 3
@@ -81,6 +99,24 @@
       "writtenOn": "2012-10-10T23:26:07Z",
       "side": 1,
       "message": "Assuming I can write all of these bits at once.  If that\u0027s not true we can change this back to 7 separate writes (or maybe 2)?",
+      "revId": "143eccd68a2c1ab0410ca910f2b2858bea551375",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAQn///4Y\u003d",
+        "filename": "drivers/gpu/drm/exynos/exynos_hdmi.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 2080,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2012-10-11T15:30:03Z",
+      "side": 1,
+      "message": "Just because I want to be paranoid, I moved into two separate writes.  I\u0027m pretty confident that merging those two together was OK but doing two separate writes is safer.",
+      "parentUuid": "AAAAQX///J4\u003d",
       "revId": "143eccd68a2c1ab0410ca910f2b2858bea551375",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
