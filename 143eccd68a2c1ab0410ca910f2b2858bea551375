@@ -19,6 +19,23 @@
     },
     {
       "key": {
+        "uuid": "AAAAQX//+2E\u003d",
+        "filename": "drivers/gpu/drm/exynos/exynos_hdmi.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 2043,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2012-10-11T03:56:23Z",
+      "side": 1,
+      "message": "nitpick but everything else uses bool for enable/disable",
+      "revId": "143eccd68a2c1ab0410ca910f2b2858bea551375",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAQX///KI\u003d",
         "filename": "drivers/gpu/drm/exynos/exynos_hdmi.c",
         "patchSetId": 3
