@@ -2043,8 +2043,12 @@ static int hdmiphy_update_bits(struct i2c_client *client, u8 *reg_cache,
 static int hdmiphy_s_power(struct i2c_client *client, bool on)
 {
 	u8 reg_cache[32] = { 0 };
+	u8 reg_cache_2[32] = { 0 };
+	int i;
 	u8 buffer[2];
 	int ret;
+
+	printk("DOUG: %s (%d)\n", __func__, (int) on);
 
 	DRM_INFO("%s: hdmiphy is %s\n", __func__, on ? "on" : "off");
 
@@ -2059,6 +2063,11 @@ static int hdmiphy_s_power(struct i2c_client *client, bool on)
 	if (ret != 32) {
 		ret = -EIO;
 		goto exit;
+	}
+	memcpy(reg_cache_2, reg_cache, sizeof(reg_cache));
+
+	for (i = 0; i < 32; i++) {
+		printk("DOUG: (before) %02x: %02x\n", i, reg_cache[i]);
 	}
 
 	/* Go to/from configuration from/to operation mode */
@@ -2096,6 +2105,36 @@ static int hdmiphy_s_power(struct i2c_client *client, bool on)
 			goto exit;
 
 exit:
+	/* Show diffs */
+	for (i = 0; i < 32; i++) {
+		if (reg_cache[i] != reg_cache_2[i]) {
+			printk("DOUG: %02x: %02x >= %02x\n", i, reg_cache_2[i], reg_cache[i]);
+		}
+	}
+	/* Re-buffer and check cache */
+	buffer[0] = 0x0;
+	ret = i2c_master_send(client, buffer, 1);
+	if (ret != 1) {
+		ret = -EIO;
+		goto exit;
+	}
+	ret = i2c_master_recv(client, reg_cache_2, 32);
+	if (ret != 32) {
+		ret = -EIO;
+		goto exit;
+	}
+	ret = 0;
+	for (i = 0; i < 32; i++) {
+		if (reg_cache[i] != reg_cache_2[i]) {
+			printk("DOUG: ERR: %02x: %02x != %02x\n", i, reg_cache_2[i], reg_cache[i]);
+		}
+	}
+	/* Print full dump */
+	for (i = 0; i < 32; i++) {
+		printk("DOUG: (after) %02x: %02x\n", i, reg_cache[i]);
+	}
+
+
 	/* Don't expect any errors so just do a single warn */
 	WARN_ON(ret);
 
