@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAQX//+48\u003d",
+        "filename": "arch/arm/plat-samsung/pm.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1002034
+      },
+      "writtenOn": "2012-10-11T02:21:23Z",
+      "side": 1,
+      "message": "I don\u0027t understand why this function is needed. It\u0027s confusing to use printascii() because that skips the syslog buffer.\n\nI\u0027m now using a local patch to remove this function, instead always defining S3C_PMDBG to printk. That way, the syslog buffer is complete and the messages get timestamps (PRINTK_TIME).\n\nIf we do that then console suspend will be handled transparently...",
+      "parentUuid": "AAAAPn//kzU\u003d",
+      "revId": "1c780b49d8fbaa8c1f7df332ecd6266384698b59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAPn//kzc\u003d",
         "filename": "arch/arm/plat-samsung/pm.c",
         "patchSetId": 3
