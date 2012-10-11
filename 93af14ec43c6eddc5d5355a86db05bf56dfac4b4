@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAQn///34\u003d",
+        "filename": "drivers/gpu/drm/exynos/exynos_hdmi.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 2080,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2012-10-11T15:49:17Z",
+      "side": 1,
+      "message": "OK, one more spin coming.  Back to a single combined write.  Just found the bit of the users manual that confirms this (51.3.4):\n\n If User doesn\u0027t use HDMI, PHY should be power down mode.  User\n should set Reg 1D of I2C Register for PHY to 0x1f",
+      "revId": "93af14ec43c6eddc5d5355a86db05bf56dfac4b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
