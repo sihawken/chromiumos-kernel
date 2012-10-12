@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAQn//+ho\u003d",
+        "filename": "drivers/input/keyboard/mkbp.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 258,
+      "author": {
+        "id": 1000028
+      },
+      "writtenOn": "2012-10-12T20:23:34Z",
+      "side": 1,
+      "message": "\"Keyboard\" is redundant here.",
+      "revId": "2ee3c31c642640246f9477dddfb4bcdee4c29cf0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAQn//+hQ\u003d",
+        "filename": "drivers/mfd/chromeos_ec.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 239,
+      "author": {
+        "id": 1000028
+      },
+      "writtenOn": "2012-10-12T20:23:34Z",
+      "side": 1,
+      "message": "I thought we decided that we want to keep the current behavior of passing all keys typed when waking up the device via the keyboard.  To do that, the call to blocking_notifier_call_chain must be in the ELSE part of this conditional.",
+      "revId": "2ee3c31c642640246f9477dddfb4bcdee4c29cf0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
