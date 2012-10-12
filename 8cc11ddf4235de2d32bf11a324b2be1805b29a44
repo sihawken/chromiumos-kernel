@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAQn//+SQ\u003d",
+        "filename": "mm/vmscan.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1908,
+      "author": {
+        "id": 1000045
+      },
+      "writtenOn": "2012-10-12T22:53:29Z",
+      "side": 1,
+      "message": "Consider putting 100 \u003c\u003c 20 \u003e\u003e PAGE_SHIFT in a constant?",
+      "revId": "8cc11ddf4235de2d32bf11a324b2be1805b29a44",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAQn//+Ro\u003d",
+        "filename": "mm/vmscan.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 3209,
+      "author": {
+        "id": 1000045
+      },
+      "writtenOn": "2012-10-12T22:53:29Z",
+      "side": 1,
+      "message": "Is this code supposed to have identical behavior to the prior code if total_swap_pages is 0?  I\u0027m not sure it does.",
+      "revId": "8cc11ddf4235de2d32bf11a324b2be1805b29a44",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAQn//+SU\u003d",
+        "filename": "mm/vmscan.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 3219,
+      "author": {
+        "id": 1000045
+      },
+      "writtenOn": "2012-10-12T22:53:29Z",
+      "side": 1,
+      "message": "This is unused.",
+      "revId": "8cc11ddf4235de2d32bf11a324b2be1805b29a44",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
