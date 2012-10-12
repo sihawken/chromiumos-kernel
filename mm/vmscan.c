@@ -161,6 +161,11 @@ long vm_total_pages;	/* The total number of pages which the VM controls */
  */
 int min_filelist_kbytes;
 
+/*
+ * Minimum number of free swap pages, to prevent thrashing.
+ */
+int min_free_swap_pages = 100 << 20 >> PAGE_SHIFT;
+
 static LIST_HEAD(shrinker_list);
 static DECLARE_RWSEM(shrinker_rwsem);
 
@@ -1892,6 +1897,7 @@ static unsigned long shrink_list(enum lru_list lru, unsigned long nr_to_scan,
 				 struct scan_control *sc, int priority)
 {
 	int file = is_file_lru(lru);
+	unsigned long x;
 
 	if (file && file_is_low(mz))
 		return 0;
@@ -1902,7 +1908,12 @@ static unsigned long shrink_list(enum lru_list lru, unsigned long nr_to_scan,
 		return 0;
 	}
 
-	return shrink_inactive_list(nr_to_scan, mz, sc, priority, file);
+	x = shrink_inactive_list(nr_to_scan, mz, sc, priority, file);
+
+	if (total_swap_pages && nr_swap_pages <= min_free_swap_pages)
+		return 0;
+	else
+		return x;
 }
 
 static int vmscan_swappiness(struct mem_cgroup_zone *mz,
@@ -3188,35 +3199,50 @@ void wakeup_kswapd(struct zone *zone, int order, enum zone_type classzone_idx)
  */
 unsigned long global_reclaimable_pages(void)
 {
-	int nr;
+	unsigned long file_pages;
+	unsigned long anon_pages;
 
-	nr = global_page_state(NR_ACTIVE_FILE) +
-	     global_page_state(NR_INACTIVE_FILE);
+	file_pages = global_page_state(NR_ACTIVE_FILE) +
+		     global_page_state(NR_INACTIVE_FILE);
 
-	if (nr_swap_pages > 0)
-		nr += global_page_state(NR_ACTIVE_ANON) +
-		      global_page_state(NR_INACTIVE_ANON);
+	anon_pages = global_page_state(NR_ACTIVE_ANON) +
+		     global_page_state(NR_INACTIVE_ANON);
 
-	return nr;
+	/* Don't count on more anon pages than we can swap out. */
+	anon_pages = min(anon_pages, nr_swap_pages);
+
+	/* Leave some swap unused to work around zram problem */
+	if (anon_pages <= min_free_swap_pages)
+		anon_pages = 0;
+
+	return file_pages + anon_pages;
 }
 
 unsigned long zone_reclaimable_pages(struct zone *zone)
 {
-	unsigned long pages_min;
-	int nr;
+	unsigned long min_file_pages;
+	unsigned long file_pages;
+	unsigned long anon_pages;
 
-	nr = zone_page_state(zone, NR_ACTIVE_FILE) +
-	     zone_page_state(zone, NR_INACTIVE_FILE);
+	file_pages = zone_page_state(zone, NR_ACTIVE_FILE) +
+		     zone_page_state(zone, NR_INACTIVE_FILE);
 
-	pages_min = min_filelist_kbytes >> (PAGE_SHIFT - 10);
-	if (nr < pages_min)
-		nr = 0;
+	min_file_pages = min_filelist_kbytes >> (PAGE_SHIFT - 10);
 
-	if (nr_swap_pages > 0)
-		nr += zone_page_state(zone, NR_ACTIVE_ANON) +
-		      zone_page_state(zone, NR_INACTIVE_ANON);
+	if (file_pages < min_file_pages)
+		file_pages = 0;
 
-	return nr;
+	anon_pages = zone_page_state(zone, NR_ACTIVE_ANON) +
+		     zone_page_state(zone, NR_INACTIVE_ANON);
+
+	/* Don't count on more anon pages than we can swap out. */
+	anon_pages = min(anon_pages, nr_swap_pages);
+
+	/* Leave some swap unused to work around zram problem */
+	if (anon_pages <= min_free_swap_pages)
+		anon_pages = 0;
+
+	return file_pages + anon_pages;
 }
 
 #ifdef CONFIG_HIBERNATION

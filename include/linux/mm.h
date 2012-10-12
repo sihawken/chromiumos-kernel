@@ -41,6 +41,7 @@ extern int sysctl_legacy_va_layout;
 #endif
 
 extern int min_filelist_kbytes;
+extern int min_free_swap_pages;
 
 #include <asm/page.h>
 #include <asm/pgtable.h>

@@ -1381,6 +1381,13 @@ static struct ctl_table vm_table[] = {
 		.mode		= 0644,
 		.proc_handler	= proc_dointvec,
 	},
+	{
+		.procname	= "min_free_swap_pages",
+		.data		= &min_free_swap_pages,
+		.maxlen		= sizeof(min_free_swap_pages),
+		.mode		= 0644,
+		.proc_handler	= proc_dointvec,
+	},
 	{ }
 };
 
