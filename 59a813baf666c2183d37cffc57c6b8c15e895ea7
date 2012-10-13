@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAQn//+Eo\u003d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2012-10-13T04:08:13Z",
+      "side": 1,
+      "message": "You didn\u0027t zap it with 100kEV to tst the WDOG?",
+      "revId": "59a813baf666c2183d37cffc57c6b8c15e895ea7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
