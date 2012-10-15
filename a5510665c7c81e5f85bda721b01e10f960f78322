@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAQn//9j4\u003d",
+        "filename": "sound/pci/hda/patch_ca0132.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 3366,
+      "author": {
+        "id": 1000994
+      },
+      "writtenOn": "2012-10-15T17:25:38Z",
+      "side": 1,
+      "message": "unnecessary braces.",
+      "revId": "a5510665c7c81e5f85bda721b01e10f960f78322",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
