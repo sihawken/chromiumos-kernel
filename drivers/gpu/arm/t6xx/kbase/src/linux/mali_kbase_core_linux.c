@@ -2628,7 +2628,7 @@ static struct platform_driver kbase_platform_driver =
 };
 
 #ifdef CONFIG_MALI_PLATFORM_FAKE
-static struct platform_device *mali_device;
+struct platform_device *mali_device;
 #endif /* CONFIG_MALI_PLATFORM_FAKE */
 
 static int __init kbase_driver_init(void)

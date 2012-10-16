@@ -149,6 +149,7 @@ static __maybe_unused __init void exynos_pm_add_dev_to_genpd(
 
 EXYNOS_GPD(exynos4_pd_mfc, S5P_PMU_MFC_CONF, "pd-mfc");
 EXYNOS_GPD(exynos4_pd_g3d, S5P_PMU_G3D_CONF, "pd-g3d");
+EXYNOS_GPD(exynos5_pd_g3d, EXYNOS5_G3D_CONFIGURATION, "pd-g3d");
 EXYNOS_GPD(exynos4_pd_lcd0, S5P_PMU_LCD0_CONF, "pd-lcd0");
 EXYNOS_GPD(exynos4_pd_lcd1, S5P_PMU_LCD1_CONF, "pd-lcd1");
 EXYNOS_GPD(exynos4_pd_tv, S5P_PMU_TV_CONF, "pd-tv");
@@ -165,10 +166,16 @@ static struct exynos_pm_domain *exynos4_pm_domains[] = {
 	&exynos4_pd_gps,
 };
 
+static struct exynos_pm_domain *exynos5_pm_domains[] = {
+	&exynos5_pd_g3d,
+};
+
 static __init int exynos4_pm_init_power_domain(void)
 {
 	int idx;
 
+	pm_genpd_init(&exynos5_pm_domains[0]->pd, NULL,
+				exynos5_pm_domains[0]->is_off);
 	if (of_have_populated_dt())
 		return exynos_pm_dt_parse_domains();
 
@@ -216,6 +223,7 @@ arch_initcall(exynos4_pm_init_power_domain);
 
 static __init int exynos_pm_late_initcall(void)
 {
+	exynos_pm_add_dev_to_genpd(mali_device, &exynos5_pd_g3d);
 	pm_genpd_poweroff_unused();
 	return 0;
 }
