@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAQn//8hs\u003d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000165
+      },
+      "writtenOn": "2012-10-16T20:40:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "AAAAQn//8t4\u003d",
+      "revId": "2490565eb89b49c763d077e9d6bfb60ce2893a68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAQn//8pI\u003d",
         "filename": "/COMMIT_MSG",
         "patchSetId": 1
@@ -30,6 +48,24 @@
       "writtenOn": "2012-10-16T18:43:29Z",
       "side": 1,
       "message": "In addition to Olof\u0027s comments. This bug is not related to fixing defects. Please open a new bug.",
+      "revId": "2490565eb89b49c763d077e9d6bfb60ce2893a68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAQn//8h0\u003d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1000165
+      },
+      "writtenOn": "2012-10-16T20:40:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "AAAAQn//8pI\u003d",
       "revId": "2490565eb89b49c763d077e9d6bfb60ce2893a68",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
