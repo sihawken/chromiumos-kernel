@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAQn//8t4\u003d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2012-10-16T17:47:18Z",
+      "side": 1,
+      "message": "This isn\u0027t a correctly formatted patch subject for the kernel. We use a prefix format. look at some other patches to get a feel for how it\u0027s structured.\n\nAlso, each patch should fix one bug, and the bug should be described in the commit message.",
+      "revId": "2490565eb89b49c763d077e9d6bfb60ce2893a68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
