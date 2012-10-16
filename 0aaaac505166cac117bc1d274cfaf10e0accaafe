@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAQn//8w4\u003d",
+        "filename": "drivers/input/keyboard/mkbp.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 257,
+      "author": {
+        "id": 1000294
+      },
+      "writtenOn": "2012-10-16T17:03:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "AAAAQn//9EM\u003d",
+      "revId": "0aaaac505166cac117bc1d274cfaf10e0accaafe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAQn//9EA\u003d",
         "filename": "drivers/mfd/chromeos_ec.c",
         "patchSetId": 5
@@ -30,6 +48,24 @@
       "writtenOn": "2012-10-16T04:01:27Z",
       "side": 1,
       "message": "Up to you, but it wouldn\u0027t hurt to add a comment or two to explain what goes on (wakeup by opening lid vs. pressing a key).",
+      "revId": "0aaaac505166cac117bc1d274cfaf10e0accaafe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAQn//8wg\u003d",
+        "filename": "drivers/mfd/chromeos_ec.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 234,
+      "author": {
+        "id": 1000294
+      },
+      "writtenOn": "2012-10-16T17:03:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "AAAAQn//9EA\u003d",
       "revId": "0aaaac505166cac117bc1d274cfaf10e0accaafe",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
