@@ -231,6 +231,7 @@ struct cyapa_reg_data {
 /* The main device structure */
 struct cyapa {
 	enum cyapa_state state;
+	u8 status[BL_STATUS_SIZE];
 
 	struct i2c_client	*client;
 	struct input_dev	*input;
@@ -592,7 +593,6 @@ static ssize_t cyapa_read_block(struct cyapa *cyapa, u8 cmd_idx, u8 *values)
 static int cyapa_get_state(struct cyapa *cyapa)
 {
 	int ret;
-	u8 status[BL_STATUS_SIZE];
 
 	cyapa->state = CYAPA_STATE_NO_DEVICE;
 
@@ -605,7 +605,7 @@ static int cyapa_get_state(struct cyapa *cyapa)
 	 * TODO(djkurtz): make it fast on SMBus!
 	 */
 	ret = cyapa_i2c_reg_read_block(cyapa, BL_HEAD_OFFSET, BL_STATUS_SIZE,
-				       status);
+				       cyapa->status);
 
 	/*
 	 * On smbus systems in OP mode, the i2c_reg_read will fail with
@@ -614,23 +614,31 @@ static int cyapa_get_state(struct cyapa *cyapa)
 	 */
 	if (cyapa->smbus && (ret == -ETIMEDOUT || ret == -ENXIO)) {
 		cyapa_dbg(cyapa, "smbus: probing with BL_STATUS command\n");
-		ret = cyapa_read_block(cyapa, CYAPA_CMD_BL_STATUS, status);
+		ret = cyapa_read_block(cyapa, CYAPA_CMD_BL_STATUS,
+				       cyapa->status);
 	}
 
 	if (ret != BL_STATUS_SIZE)
 		return (ret < 0) ? ret : -EAGAIN;
 
-	if ((status[REG_OP_STATUS] & OP_STATUS_DEV) == CYAPA_DEV_NORMAL) {
+	if ((cyapa->status[REG_OP_STATUS] & OP_STATUS_DEV) ==
+	    CYAPA_DEV_NORMAL) {
 		cyapa_dbg(cyapa, "device state: operational mode\n");
 		cyapa->state = CYAPA_STATE_OP;
-	} else if (status[REG_BL_STATUS] & BL_STATUS_BUSY) {
+	} else if (cyapa->status[REG_BL_STATUS] & BL_STATUS_BUSY) {
 		cyapa_dbg(cyapa, "device state: bootloader busy\n");
 		cyapa->state = CYAPA_STATE_BL_BUSY;
-	} else if (status[REG_BL_ERROR] & BL_ERROR_BOOTLOADING) {
+	} else if (cyapa->status[REG_BL_ERROR] & BL_ERROR_BOOTLOADING) {
 		cyapa_dbg(cyapa, "device state: bootloader active\n");
 		cyapa->state = CYAPA_STATE_BL_ACTIVE;
 	} else {
 		cyapa_dbg(cyapa, "device state: bootloader idle\n");
+		cyapa_dbg(cyapa, "status[REG_OP_STATUS] = 0x%02x\n",
+			  cyapa->status[REG_OP_STATUS]);
+		cyapa_dbg(cyapa, "status[REG_BL_STATUS] = 0x%02x\n",
+			  cyapa->status[REG_BL_STATUS]);
+		cyapa_dbg(cyapa, "status[REG_BL_ERROR] = 0x%02x\n",
+			  cyapa->status[REG_BL_ERROR]);
 		cyapa->state = CYAPA_STATE_BL_IDLE;
 	}
 
@@ -830,6 +838,12 @@ static int cyapa_bl_exit(struct cyapa *cyapa)
 		cyapa->debug = true;
 		cyapa_dbg(cyapa, "bl_exit failed. Now in state %s.\n",
 			  cyapa_state_to_string(cyapa));
+		cyapa_dbg(cyapa, "status[REG_OP_STATUS] = 0x%02x\n",
+			  cyapa->status[REG_OP_STATUS]);
+		cyapa_dbg(cyapa, "status[REG_BL_STATUS] = 0x%02x\n",
+			  cyapa->status[REG_BL_STATUS]);
+		cyapa_dbg(cyapa, "status[REG_BL_ERROR] = 0x%02x\n",
+			  cyapa->status[REG_BL_ERROR]);
 		return -EAGAIN;
 	}
 
@@ -1067,7 +1081,6 @@ static int cyapa_write_fw_block(struct cyapa *cyapa, u16 block, const u8 *data)
 {
 	int ret;
 	u8 cmd[78];
-	u8 status[BL_STATUS_SIZE];
 	int tries = 3;
 
 	/* set write command and security key bytes. */
@@ -1097,10 +1110,11 @@ static int cyapa_write_fw_block(struct cyapa *cyapa, u16 block, const u8 *data)
 
 		/* check block write command result status. */
 		ret = cyapa_i2c_reg_read_block(cyapa, BL_HEAD_OFFSET,
-					       BL_STATUS_SIZE, status);
+					       BL_STATUS_SIZE, cyapa->status);
 		if (ret != BL_STATUS_SIZE)
 			return (ret < 0) ? ret : -EIO;
-		ret = (status[1] == 0x10 && status[2] == 0x20) ? 0 : -EIO;
+		ret = (cyapa->status[1] == 0x10 &&
+		       cyapa->status[2] == 0x20) ? 0 : -EIO;
 	} while (--tries && ret);
 
 	return ret;
@@ -1214,7 +1228,7 @@ static int cyapa_firmware(struct cyapa *cyapa)
 
 	ret = cyapa_bl_activate(cyapa);
 	if (ret) {
-		dev_err(dev, "Error in bl_enter\n");
+		dev_err(dev, "Error in bl_activate\n");
 		goto err_detect;
 	}
 
