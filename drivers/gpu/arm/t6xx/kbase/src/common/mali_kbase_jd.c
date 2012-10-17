@@ -163,14 +163,20 @@ out:
 
 void kbase_cancel_kds_wait_job(kbase_jd_atom *katom)
 {
-	/* Wait was cancelled - zap the atom */
-	katom->event_code = BASE_JD_EVENT_JOB_CANCELLED;
+	OSK_ASSERT(katom);
 
-	if (jd_done_nolock(katom))
+	/* Prevent job_done_nolock from being called twice on an atom when
+	 *  there is a race between job completion and cancellation */
+
+	if ( katom->status == KBASE_JD_ATOM_STATE_QUEUED )
 	{
-		kbasep_js_try_schedule_head_ctx( katom->kctx->kbdev );
+		/* Wait was cancelled - zap the atom */
+		katom->event_code = BASE_JD_EVENT_JOB_CANCELLED;
+		if (jd_done_nolock(katom))
+		{
+			kbasep_js_try_schedule_head_ctx( katom->kctx->kbdev );
+		}
 	}
-
 }
 #endif /* CONFIG_KDS */
 
