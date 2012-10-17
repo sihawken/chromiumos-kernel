@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "AAAAQn//7m4\u003d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000072
+      },
+      "writtenOn": "2012-10-17T18:43:43Z",
+      "side": 1,
+      "message": "CHROMIUM: mm: ...",
+      "revId": "8cc11ddf4235de2d32bf11a324b2be1805b29a44",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAQn//+SQ\u003d",
         "filename": "mm/vmscan.c",
         "patchSetId": 1
@@ -36,6 +53,40 @@
     },
     {
       "key": {
+        "uuid": "AAAAQn//7lo\u003d",
+        "filename": "mm/vmscan.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 3217,
+      "author": {
+        "id": 1000072
+      },
+      "writtenOn": "2012-10-17T18:43:43Z",
+      "side": 1,
+      "message": "We are counting pages using an int, unsigned long, and long.",
+      "revId": "8cc11ddf4235de2d32bf11a324b2be1805b29a44",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAQn//7lk\u003d",
+        "filename": "mm/vmscan.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 3218,
+      "author": {
+        "id": 1000072
+      },
+      "writtenOn": "2012-10-17T18:43:43Z",
+      "side": 1,
+      "message": "For readability: maybe have two variable: anon_pages and file_pages.",
+      "revId": "8cc11ddf4235de2d32bf11a324b2be1805b29a44",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAQn//+SU\u003d",
         "filename": "mm/vmscan.c",
         "patchSetId": 1
@@ -47,6 +98,57 @@
       "writtenOn": "2012-10-12T22:53:29Z",
       "side": 1,
       "message": "This is unused.",
+      "revId": "8cc11ddf4235de2d32bf11a324b2be1805b29a44",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAQn//7lw\u003d",
+        "filename": "mm/vmscan.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 3233,
+      "author": {
+        "id": 1000072
+      },
+      "writtenOn": "2012-10-17T18:43:43Z",
+      "side": 1,
+      "message": "100 \u003c\u003c 20 \u003e\u003e PAGE_SHIFT needs to a constant",
+      "revId": "8cc11ddf4235de2d32bf11a324b2be1805b29a44",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAQn//7lc\u003d",
+        "filename": "mm/vmscan.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 3234,
+      "author": {
+        "id": 1000072
+      },
+      "writtenOn": "2012-10-17T18:43:43Z",
+      "side": 1,
+      "message": "What if we have reclaimable file pages?",
+      "revId": "8cc11ddf4235de2d32bf11a324b2be1805b29a44",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAQn//7lY\u003d",
+        "filename": "mm/vmscan.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 3236,
+      "author": {
+        "id": 1000072
+      },
+      "writtenOn": "2012-10-17T18:43:43Z",
+      "side": 1,
+      "message": "We shouldn\u0027t be counting anon_pages if we don\u0027t have swap.",
       "revId": "8cc11ddf4235de2d32bf11a324b2be1805b29a44",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
