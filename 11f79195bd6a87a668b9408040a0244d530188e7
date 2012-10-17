@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAQn//8EA\u003d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2012-10-17T03:59:06Z",
+      "side": 1,
+      "message": "I generally prefer SOB here, between the commit message body  \u0026 BUG\u003d",
+      "revId": "11f79195bd6a87a668b9408040a0244d530188e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
