@@ -41,12 +41,29 @@
 		};
 	};
 
-	dwmmc2@12220000 {
+	dwmmc1@12210000 {
+		/* MMC1 port is used for external Wifi card SDIO connection */
+		status = "okay";
 		disable-mmc;
 	};
 
+	dwmmc2@12220000 {
+		/* MMC2 pins are used as GPIO for eDP bridge control */
+		status = "disabled";
+	};
+
 	dwmmc3@12230000 {
-		disable-mmc;
+		/* nothing is connected on MMC3 port */
+		status = "disabled";
+	};
+
+	i2c@12CD0000 {
+		ps8622-bridge@20 {
+			compatible = "parade,ps8622";
+			reg = <0x48>;
+			sleep-gpio = <&gpc3 6 1 0 0>;
+			reset-gpio = <&gpc3 1 1 0 0>;
+		};
 	};
 
 	sound {
