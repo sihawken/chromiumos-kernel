@@ -53,6 +53,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAQn//7V8\u003d",
+        "filename": "mm/vmscan.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 3209,
+      "author": {
+        "id": 1000028
+      },
+      "writtenOn": "2012-10-18T00:26:17Z",
+      "side": 1,
+      "message": "In the prior code, if nr_swap_pages is 0, nr is not changed.  Here it is also not changed, because we add 0 to nr.  (When there is no swap, total_swap_pages is also zero).\n\nI am changing this to make it clearer.",
+      "parentUuid": "AAAAQn//+Ro\u003d",
+      "revId": "8cc11ddf4235de2d32bf11a324b2be1805b29a44",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAQn//7lo\u003d",
         "filename": "mm/vmscan.c",
         "patchSetId": 1
@@ -64,6 +82,24 @@
       "writtenOn": "2012-10-17T18:43:43Z",
       "side": 1,
       "message": "We are counting pages using an int, unsigned long, and long.",
+      "revId": "8cc11ddf4235de2d32bf11a324b2be1805b29a44",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAQn//7VM\u003d",
+        "filename": "mm/vmscan.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 3217,
+      "author": {
+        "id": 1000028
+      },
+      "writtenOn": "2012-10-18T00:26:17Z",
+      "side": 1,
+      "message": "Fixed.  (Not the old code.)",
+      "parentUuid": "AAAAQn//7lo\u003d",
       "revId": "8cc11ddf4235de2d32bf11a324b2be1805b29a44",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -87,6 +123,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAQn//7Ss\u003d",
+        "filename": "mm/vmscan.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 3218,
+      "author": {
+        "id": 1000028
+      },
+      "writtenOn": "2012-10-18T00:26:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "AAAAQn//7lk\u003d",
+      "revId": "8cc11ddf4235de2d32bf11a324b2be1805b29a44",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAQn//+SU\u003d",
         "filename": "mm/vmscan.c",
         "patchSetId": 1
@@ -98,6 +152,24 @@
       "writtenOn": "2012-10-12T22:53:29Z",
       "side": 1,
       "message": "This is unused.",
+      "revId": "8cc11ddf4235de2d32bf11a324b2be1805b29a44",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAQn//7So\u003d",
+        "filename": "mm/vmscan.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 3219,
+      "author": {
+        "id": 1000028
+      },
+      "writtenOn": "2012-10-18T00:26:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "AAAAQn//+SU\u003d",
       "revId": "8cc11ddf4235de2d32bf11a324b2be1805b29a44",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -121,6 +193,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAQn//7Sk\u003d",
+        "filename": "mm/vmscan.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 3233,
+      "author": {
+        "id": 1000028
+      },
+      "writtenOn": "2012-10-18T00:26:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "AAAAQn//7lw\u003d",
+      "revId": "8cc11ddf4235de2d32bf11a324b2be1805b29a44",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAQn//7lc\u003d",
         "filename": "mm/vmscan.c",
         "patchSetId": 1
@@ -138,6 +228,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAQn//7Sg\u003d",
+        "filename": "mm/vmscan.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 3234,
+      "author": {
+        "id": 1000028
+      },
+      "writtenOn": "2012-10-18T00:26:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "AAAAQn//7lc\u003d",
+      "revId": "8cc11ddf4235de2d32bf11a324b2be1805b29a44",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAQn//7lY\u003d",
         "filename": "mm/vmscan.c",
         "patchSetId": 1
@@ -149,6 +257,24 @@
       "writtenOn": "2012-10-17T18:43:43Z",
       "side": 1,
       "message": "We shouldn\u0027t be counting anon_pages if we don\u0027t have swap.",
+      "revId": "8cc11ddf4235de2d32bf11a324b2be1805b29a44",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAQn//7SY\u003d",
+        "filename": "mm/vmscan.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 3236,
+      "author": {
+        "id": 1000028
+      },
+      "writtenOn": "2012-10-18T00:26:17Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "AAAAQn//7lY\u003d",
       "revId": "8cc11ddf4235de2d32bf11a324b2be1805b29a44",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
