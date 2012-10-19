@@ -16,6 +16,24 @@
       "revId": "436086dd5962b523c8ca37ad2ee0a018218abec8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAQn//48g\u003d",
+        "filename": "net/netlink/af_netlink.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1096,
+      "author": {
+        "id": 1002133
+      },
+      "writtenOn": "2012-10-19T22:35:09Z",
+      "side": 1,
+      "message": "delivery_failure is essentially an aggregate between failure and congested, so it won\u0027t tell us anything we don\u0027t already know. Also, it is only conditionally used in presence of some flags on the packet (which I didn\u0027t really look into that much).\n\nnit#1: Done.\nnit#2: Done.",
+      "parentUuid": "AAAAQn//4+0\u003d",
+      "revId": "436086dd5962b523c8ca37ad2ee0a018218abec8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
