@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAQn//4+c\u003d",
+        "filename": "drivers/media/video/s5p-mfc/s5p_mfc_pm.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1000256
+      },
+      "writtenOn": "2012-10-19T22:36:51Z",
+      "side": 1,
+      "message": "Is it ok to lose the error checking?  Please explain.",
+      "revId": "90ef20f2df8aa3b325ed7a1fc79d6df908bf1fa7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
