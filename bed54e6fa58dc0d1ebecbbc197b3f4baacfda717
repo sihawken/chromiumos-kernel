@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAQn//56M\u003d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000072
+      },
+      "writtenOn": "2012-10-19T20:53:24Z",
+      "side": 1,
+      "message": "CHROMIUM: mm: prevent ...",
+      "revId": "bed54e6fa58dc0d1ebecbbc197b3f4baacfda717",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAQn//5FY\u003d",
+        "filename": "mm/vmscan.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 1911,
+      "author": {
+        "id": 1000072
+      },
+      "writtenOn": "2012-10-19T20:53:24Z",
+      "side": 1,
+      "message": "We should avoid trying to shrink the anon lists, if there is no free space on swap.\n\nHow about:\n\nif (total_swap_pages \u0026\u0026 !file \u0026\u0026 nr_swap_pages \u003c\u003d min_free_swap_pages)\n  return 0;\n\nif (is_active_lru(lru)) {\n...",
+      "revId": "bed54e6fa58dc0d1ebecbbc197b3f4baacfda717",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
