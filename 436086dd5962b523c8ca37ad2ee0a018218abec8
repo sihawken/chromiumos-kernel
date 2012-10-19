@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAQn//4+0\u003d",
+        "filename": "net/netlink/af_netlink.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1096,
+      "author": {
+        "id": 1000030
+      },
+      "writtenOn": "2012-10-19T21:58:10Z",
+      "side": 1,
+      "message": "Is delivery_failure not interesting for the case we care about?\nnit: instead of putting parenthesis around the fields you are printing maybe put a \":\" in place of the opening parenthesis and remove the closing one.\nnit#2: good to prepend 0x to %X, so: flags\u003d0x%X.  Prevents confusion when the hex numbers being printed contain only decimal digits.",
+      "revId": "436086dd5962b523c8ca37ad2ee0a018218abec8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
