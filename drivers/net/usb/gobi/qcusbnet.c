@@ -698,10 +698,10 @@ int qcnet_probe(struct usb_interface *iface, const struct usb_device_id *vidpids
 
 fail_destroy:
 	destroy_workqueue(dev->workqueue);
-fail_free:
-	kfree(dev);
 fail_disconnect:
 	usbnet_disconnect(iface);
+fail_free:
+	kfree(dev);
 fail:
 	return status;
 }
@@ -725,8 +725,8 @@ static void qcnet_disconnect(struct usb_interface *intf)
 		list_del(&urb->urb_list);
 		free_urb_with_skb(urb);
 	}
-	qcusbnet_put(dev);
 	usbnet_disconnect(intf);
+	qcusbnet_put(dev);
 }
 
 static struct usb_driver qcusbnet = {
