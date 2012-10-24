@@ -16,6 +16,24 @@
       "revId": "58c80c9f67de81627155256892cfb30971a067af",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAQn//1yg\u003d",
+        "filename": "drivers/input/mouse/cyapa.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 721,
+      "author": {
+        "id": 1000298
+      },
+      "writtenOn": "2012-10-24T19:27:22Z",
+      "side": 1,
+      "message": "Fixed in : https://gerrit.chromium.org/gerrit/36452\n\nThanks for the catch.",
+      "parentUuid": "AAAAQn//1y0\u003d",
+      "revId": "58c80c9f67de81627155256892cfb30971a067af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
