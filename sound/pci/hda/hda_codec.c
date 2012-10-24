@@ -5543,7 +5543,16 @@ int snd_hda_resume(struct hda_bus *bus)
 	list_for_each_entry(codec, &bus->codec_list, list) {
 		if (codec->patch_ops.pre_resume)
 			codec->patch_ops.pre_resume(codec);
-		hda_call_codec_resume(codec);
+		if (codec->power_count)
+			hda_call_codec_resume(codec);
+		else {
+			hda_keep_power_on(codec);
+			hda_set_power_state(codec,
+					codec->afg ? codec->afg : codec->mfg,
+					AC_PWRST_D0);
+			snd_hda_codec_resume_cache(codec);
+			snd_hda_power_down(codec); /* flag down before returning */
+		}
 	}
 	return 0;
 }
