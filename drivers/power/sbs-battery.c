@@ -201,12 +201,11 @@ static int sbs_read_string_data(struct i2c_client *client, u8 address,
 {
 	struct sbs_info *chip = i2c_get_clientdata(client);
 	s32 ret = 0, block_length = 0;
-	int retries_length = 1, retries_block = 1;
+	int retries = 1;
 	u8 block_buffer[I2C_SMBUS_BLOCK_MAX + 1];
 
 	if (chip->pdata) {
-		retries_length = max(chip->pdata->i2c_retry_count + 1, 1);
-		retries_block = max(chip->pdata->i2c_retry_count + 1, 1);
+		retries = max(chip->pdata->i2c_retry_count + 1, 1);
 	}
 
 	/* Adapter needs to support these two functions */
@@ -216,38 +215,28 @@ static int sbs_read_string_data(struct i2c_client *client, u8 address,
 		return -ENODEV;
 	}
 
-	/* Get the length of block data */
-	while (retries_length > 0) {
+	while (retries > 0) {
+		/* Get the length of block data */
 		ret = i2c_smbus_read_byte_data(client, address);
-		if (ret >= 0)
-			break;
-		retries_length--;
-	}
-
-	if (ret < 0) {
-		dev_dbg(&client->dev,
-			"%s: i2c read at address 0x%x failed\n",
-			__func__, address);
-		return ret;
-	}
-
-	/* block_length does not include NULL terminator */
-	block_length = ret;
-	if (block_length > I2C_SMBUS_BLOCK_MAX) {
-		dev_err(&client->dev,
-			"%s: Returned block_length is longer than 0x%x\n",
-			__func__, I2C_SMBUS_BLOCK_MAX);
-		return -EINVAL;
-	}
-
-	/* Get the block data */
-	while (retries_block > 0) {
+		if (ret < 0) {
+			retries--;
+			continue;
+		}
+		/* block_length does not include NULL terminator */
+		block_length = ret;
+		if (block_length > I2C_SMBUS_BLOCK_MAX) {
+			retries--;
+			continue;
+		}
+		/* Get the block data */
 		ret = i2c_smbus_read_i2c_block_data(
 				client, address,
 				block_length + 1, block_buffer);
-		if (ret >= 0)
+		if (ret < 0) {
+			retries--;
+			continue;
+		} else
 			break;
-		retries_block--;
 	}
 
 	if (ret < 0) {
