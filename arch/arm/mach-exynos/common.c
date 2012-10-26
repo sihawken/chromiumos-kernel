@@ -482,11 +482,15 @@ static int combiner_set_affinity(struct irq_data *data, const struct
 				 cpumask *dest, bool force)
 {
 	struct combiner_chip_data *chip_data = data->chip_data;
+	struct irq_data *gic_data;
+	struct irq_chip *gic;
 
 	if (!chip_data)
 		return -EINVAL;
 
-	return irq_set_affinity(chip_data->gic_irq, dest);
+	gic_data = irq_get_irq_data(chip_data->gic_irq);
+	gic = irq_data_get_irq_chip(gic_data);
+	return gic->irq_set_affinity(gic_data, dest, force);
 }
 
 static void combiner_handle_cascade_irq(unsigned int irq, struct irq_desc *desc)
