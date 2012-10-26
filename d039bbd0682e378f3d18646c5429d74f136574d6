@@ -142,6 +142,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAQ3///zs\u003d",
+        "filename": "drivers/gpu/arm/t6xx/kbase/src/linux/config/tpip/mali_kbase_config_exynos5.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 2672,
+      "author": {
+        "id": 1000291
+      },
+      "writtenOn": "2012-10-26T17:11:58Z",
+      "side": 1,
+      "message": "strtobool accepts Y/N and 1/0 (and y/n) so gonna leave it as 1/0 for now",
+      "parentUuid": "AAAAQn//0kk\u003d",
+      "revId": "d039bbd0682e378f3d18646c5429d74f136574d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAQn//0jY\u003d",
         "filename": "drivers/gpu/drm/drm_irq.c",
         "patchSetId": 1
