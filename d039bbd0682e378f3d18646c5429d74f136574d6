@@ -178,6 +178,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAQ3//+ls\u003d",
+        "filename": "drivers/gpu/arm/t6xx/kbase/src/linux/config/tpip/mali_kbase_config_exynos5.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 2672,
+      "author": {
+        "id": 1000291
+      },
+      "writtenOn": "2012-10-29T21:11:49Z",
+      "side": 1,
+      "message": "Correct, this is orthogonal so it sounds like tracer won\u0027t work.\n\nAs to systrace.sh the current hack is here: https://gerrit.chromium.org/gerrit/#/c/36567/ but I\u0027m not sure I can commit that w/o cleanup--possibly adding ui on the chrome side to enable hwc collection.",
+      "parentUuid": "AAAAQ3//+uQ\u003d",
+      "revId": "d039bbd0682e378f3d18646c5429d74f136574d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAQn//0jY\u003d",
         "filename": "drivers/gpu/drm/drm_irq.c",
         "patchSetId": 1
