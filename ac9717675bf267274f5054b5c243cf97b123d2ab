@@ -16,6 +16,24 @@
       "revId": "ac9717675bf267274f5054b5c243cf97b123d2ab",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAQ3//+YA\u003d",
+        "filename": "drivers/usb/host/ohci-exynos.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1000016
+      },
+      "writtenOn": "2012-10-29T22:38:38Z",
+      "side": 1,
+      "message": "it\u0027s just calling ohci_init, but maybe\nupdated",
+      "parentUuid": "AAAAQ3//+co\u003d",
+      "revId": "ac9717675bf267274f5054b5c243cf97b123d2ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
