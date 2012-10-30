@@ -159,6 +159,11 @@
 /* .data section */
 #define DATA_DATA							\
 	*(.data)							\
+	. = ALIGN(8192);						\
+	VMLINUX_SYMBOL(__start_printkdata) = .;				\
+	*(.printk.data)							\
+	. = ALIGN(8192);						\
+	VMLINUX_SYMBOL(__stop_printkdata) = .;				\
 	*(.ref.data)							\
 	*(.data..shared_aligned) /* percpu related */			\
 	DEV_KEEP(init.data)						\
