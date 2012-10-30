@@ -828,6 +828,8 @@ static const char recursion_bug_msg [] =
 static int recursion_bug;
 static int new_text_line = 1;
 static char printk_buf[1024];
+char *pm_printk_buf = printk_buf;
+unsigned pm_printk_buf_size = ARRAY_SIZE(printk_buf);
 
 int printk_delay_msec __read_mostly;
 

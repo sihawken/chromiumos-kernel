@@ -25,6 +25,8 @@
 
 #include <plat/pm.h>
 
+#include <mach/bitfix-snow.h>
+
 #if CONFIG_SAMSUNG_PM_CHECK_CHUNKSIZE < 1
 #error CONFIG_SAMSUNG_PM_CHECK_CHUNKSIZE must be a positive non-zero value
 #endif
@@ -41,7 +43,7 @@
 
 static bool pm_check_use_xor = 1;
 static bool pm_check_enabled = 1;
-static bool pm_check_should_panic = 1;
+static bool pm_check_should_panic = 0/* = 1*/;
 static bool pm_check_print_skips;
 static bool pm_check_print_timings;
 static int pm_check_chunksize = CONFIG_SAMSUNG_PM_CHECK_CHUNKSIZE * 1024;
@@ -96,7 +98,7 @@ static u32 s3c_pm_xor_mem(u32 val, const u32 *ptr, size_t len)
  * page is mapped.  Use either crc32 or xor checksum and return
  * back.
  */
-static inline u32 s3c_pm_process_mem(u32 val, u32 addr, size_t len)
+static inline u32 s3c_pm_process_mem(u32 val, u32 addr, size_t len, bool for_save)
 {
 	size_t processed = 0;
 
@@ -124,6 +126,10 @@ static inline u32 s3c_pm_process_mem(u32 val, u32 addr, size_t len)
 		else
 			val = crc32_le(val, virt, left);
 		kunmap_atomic(virt);
+
+		if (for_save)
+			bitfix_process_page(addr + processed);
+
 		processed += left;
 	}
 	return val;
@@ -189,6 +195,7 @@ void s3c_pm_check_prepare(void)
 	/* Timing code generates warnings at this point in suspend */
 	if (pm_check_print_timings)
 		start = ktime_get();
+	bitfix_prepare();
 	s3c_pm_run_sysram(s3c_pm_countram, &crc_size);
 	if (pm_check_print_timings) {
 		stop = ktime_get();
@@ -205,18 +212,121 @@ void s3c_pm_check_prepare(void)
 		printk(KERN_ERR "Cannot allocated CRC save area\n");
 }
 
+/* in_region
+ *
+ * return TRUE if the area defined by ptr..ptr+size contains the
+ * what..what+whatsz
+ */
+
+static inline int in_region(phys_addr_t ptr, int size,
+			    phys_addr_t what, size_t whatsz)
+{
+	if ((what+whatsz) <= ptr)
+		return 0;
+
+	if (what >= (ptr+size))
+		return 0;
+
+	return 1;
+}
+
+static inline void s3c_pm_printskip(char *desc, unsigned long addr)
+{
+	if (!pm_check_print_skips)
+		return;
+	S3C_PMDBG("s3c_pm_check: skipping %08lx, has %s in\n", addr, desc);
+}
+
+/* externs from printk.c and sleep.S */
+extern u32 *sleep_save_sp;
+extern char *pm_check_log_buf;
+extern int *pm_check_log_buf_len;
+extern unsigned *pm_check_logged_chars;
+extern char *pm_printk_buf;
+extern unsigned pm_printk_buf_size;
+
+static void print_all_skips(void)
+{
+	void *stkbase = current_thread_info();
+
+	pr_info("%p p=%08x %08x\n", stkbase,
+		virt_to_phys(stkbase),
+		THREAD_SIZE);
+	pr_info("%p p=%08x %08x\n", crcs,
+		virt_to_phys(crcs),
+		crc_size);
+	pr_info("%p p=%08x %08x\n", &crc_err_cnt,
+		virt_to_phys(&crc_err_cnt),
+		sizeof(crc_err_cnt));
+	pr_info("%p p=%08x %08x\n", pm_check_logged_chars,
+		virt_to_phys(pm_check_logged_chars),
+		sizeof(pm_check_logged_chars));
+	pr_info("%p p=%08x %08x\n", pm_check_log_buf,
+		virt_to_phys(pm_check_log_buf),
+		*pm_check_log_buf_len);
+	pr_info("%p p=%08x %08x\n", pm_printk_buf,
+		virt_to_phys(pm_printk_buf),
+		pm_printk_buf_size);
+	pr_info("%p p=%08x %08x\n", &sleep_save_sp,
+		virt_to_phys(&sleep_save_sp),
+		sizeof(u32 *));
+}
+
+static bool s3c_pm_should_skip(phys_addr_t addr, u32 size)
+{
+	void *stkbase = current_thread_info();
+
+	if (in_region(addr, size, virt_to_phys(stkbase), THREAD_SIZE)) {
+		s3c_pm_printskip("stack", addr);
+		return true;
+	}
+	if (in_region(addr, size, virt_to_phys(crcs), crc_size)) {
+		s3c_pm_printskip("crc block", addr);
+		return true;
+	}
+	if (in_region(addr, size, virt_to_phys(&crc_err_cnt), sizeof(crc_err_cnt))) {
+		s3c_pm_printskip("crc_err_cnt", addr);
+		return true;
+	}
+	if (in_region(addr, size, virt_to_phys(pm_check_logged_chars),
+			sizeof(pm_check_logged_chars))) {
+		s3c_pm_printskip("logged_chars", addr);
+		return true;
+	}
+	if (in_region(addr, size, virt_to_phys(pm_check_log_buf),
+			*pm_check_log_buf_len)) {
+		s3c_pm_printskip("log_buf", addr);
+		return true;
+	}
+	if (in_region(addr, size, virt_to_phys(pm_printk_buf), pm_printk_buf_size)) {
+		s3c_pm_printskip("printk_buf", addr);
+		return true;
+	}
+	if (in_region(addr, size, virt_to_phys(&sleep_save_sp),
+			sizeof(u32 *))) {
+		s3c_pm_printskip("sleep_save_sp", addr);
+		return true;
+	}
+	if (bitfix_in_region(addr, size)) {
+		s3c_pm_printskip("bitfix", addr);
+		return true;
+	}
+
+	return false;
+}
+
 static u32 *s3c_pm_makecheck(struct resource *res, u32 *val)
 {
 	unsigned long addr, left;
 
 	for (addr = res->start; addr <= res->end;
-	     addr += pm_check_chunksize) {
+	     addr += pm_check_chunksize, val++) {
 		left = res->end - addr + 1;
 		if (left > pm_check_chunksize)
 			left = pm_check_chunksize;
 
-		*val = s3c_pm_process_mem(~0, addr, left);
-		val++;
+		if (!s3c_pm_should_skip(addr, left))
+			*val = s3c_pm_process_mem(~0, addr, left, true);
 	}
 
 	return val;
@@ -235,6 +345,11 @@ void s3c_pm_check_store(void)
 	if (crcs == NULL)
 		return;
 
+	if (0) {
+		pr_info("DOUG: before\n");
+		print_all_skips();
+	}
+
 	if (pm_check_print_timings)
 		start = ktime_get();
 	s3c_pm_run_sysram(s3c_pm_makecheck, crcs);
@@ -245,36 +360,6 @@ void s3c_pm_check_store(void)
 			(unsigned long long)ktime_to_ns(delta) >> 10);
 	}
 }
-
-/* in_region
- *
- * return TRUE if the area defined by ptr..ptr+size contains the
- * what..what+whatsz
-*/
-
-static inline int in_region(void *ptr, int size, void *what, size_t whatsz)
-{
-	if ((what+whatsz) < ptr)
-		return 0;
-
-	if (what > (ptr+size))
-		return 0;
-
-	return 1;
-}
-
-static inline void s3c_pm_printskip(char *desc, unsigned long addr)
-{
-	if (!pm_check_print_skips)
-		return;
-	S3C_PMDBG("s3c_pm_check: skipping %08lx, has %s in\n", addr, desc);
-}
-
-/* externs from printk.c and sleep.S */
-extern u32 *sleep_save_sp;
-extern char *pm_check_log_buf;
-extern int *pm_check_log_buf_len;
-extern unsigned *pm_check_logged_chars;
 
 /**
  * s3c_pm_runcheck() - helper to check a resource on restore.
@@ -290,65 +375,47 @@ static u32 *s3c_pm_runcheck(struct resource *res, u32 *val)
 {
 	unsigned long addr;
 	unsigned long left;
-	void *stkbase;
-	void *virt;
 	u32 calc;
 
-	stkbase = current_thread_info();
 	for (addr = res->start; addr <= res->end;
-	     addr += pm_check_chunksize) {
-		virt = phys_to_virt(addr);
+	     addr += pm_check_chunksize, val++) {
 		left = res->end - addr + 1;
 
 		if (left > pm_check_chunksize)
 			left = pm_check_chunksize;
 
-		if (in_region(virt, left, stkbase, THREAD_SIZE)) {
-			s3c_pm_printskip("stack", addr);
-			goto skip_check;
-		}
-		if (in_region(virt, left, crcs, crc_size)) {
-			s3c_pm_printskip("crc block", addr);
-			goto skip_check;
-		}
-		if (in_region(virt, left, &crc_err_cnt, sizeof(crc_err_cnt))) {
-			s3c_pm_printskip("crc_err_cnt", addr);
-			goto skip_check;
-		}
-		if (in_region(virt, left, pm_check_logged_chars,
-				sizeof(unsigned))) {
-			s3c_pm_printskip("logged_chars", addr);
-			goto skip_check;
-		}
-		if (in_region(virt, left, pm_check_log_buf,
-				*pm_check_log_buf_len)) {
-			s3c_pm_printskip("log_buf", addr);
-			goto skip_check;
-		}
-		if (in_region(virt, left, &sleep_save_sp,
-				sizeof(u32 *))) {
-			s3c_pm_printskip("sleep_save_sp", addr);
-			goto skip_check;
-		}
-		if (in_region(virt, left,
-			      sleep_save_sp - (PAGE_SIZE / sizeof(u32)),
-			      PAGE_SIZE * 2)) {
-			s3c_pm_printskip("*sleep_save_sp", addr);
-			goto skip_check;
-		}
+		if (s3c_pm_should_skip(addr, left))
+			continue;
 
 		/* calculate and check the checksum */
 
-		calc = s3c_pm_process_mem(~0, addr, left);
+		calc = s3c_pm_process_mem(~0, addr, left, false);
 		if (calc != *val) {
-			crc_err_cnt++;
 			S3C_PMDBG("s3c_pm_check: Restore CRC error at %08lx "
-				"(%08x vs %08x)\n",
-				addr, calc, *val);
-		}
+				"va=%p (%08x vs %08x)\n",
+				addr, phys_to_virt(addr), calc, *val);
 
-	skip_check:
-		val++;
+			bitfix_recover_chunk(addr, s3c_pm_should_skip);
+			calc = s3c_pm_process_mem(~0, addr, left, false);
+			if (calc != *val) {
+				crc_err_cnt++;
+				S3C_PMDBG("s3c_pm_check: Failed!\n");
+
+				{
+					int i;
+					u32 *virt = phys_to_virt(addr);
+
+					for (i = 0; i < pm_check_chunksize/4; i++)
+					{
+						if (virt[i] != 0) {
+							printk("%p: %08x\n", virt, virt[i]);
+						}
+					}
+				}
+			} else {
+				S3C_PMDBG("s3c_pm_check: Recovered\n");
+			}
+		}
 	}
 
 	return val;
@@ -363,6 +430,15 @@ static u32 *s3c_pm_runcheck(struct resource *res, u32 *val)
 void s3c_pm_check_restore(void)
 {
 	ktime_t start, stop, delta;
+
+	if (0)
+	{
+		u32 *to_corrupt = phys_to_virt(0x71735644);
+		*to_corrupt = 0xBADC0DE1;
+
+		pr_info("DOUG: after\n");
+		print_all_skips();
+	}
 
 	crc_err_cnt = 0;
 	if (pm_check_print_timings)
@@ -393,4 +469,5 @@ void s3c_pm_check_cleanup(void)
 {
 	kfree(crcs);
 	crcs = NULL;
+	bitfix_finish();
 }
