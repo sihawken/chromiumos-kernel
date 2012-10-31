@@ -153,6 +153,7 @@ static inline void s3c_pm_debug_smdkled(u32 set, u32 clear) { }
 /* suspend memory checking */
 
 #ifdef CONFIG_SAMSUNG_PM_CHECK
+extern void s3c_pm_check_set_enable(bool enabled);
 extern void s3c_pm_check_prepare(void);
 extern void s3c_pm_check_restore(void);
 extern void s3c_pm_check_cleanup(void);
