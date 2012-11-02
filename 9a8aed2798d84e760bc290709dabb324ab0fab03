@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAQ3//6D8\u003d",
+        "filename": "drivers/gpu/drm/exynos/exynos_drm_dmabuf.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1000072
+      },
+      "writtenOn": "2012-11-02T17:47:40Z",
+      "side": 1,
+      "message": "Why not DRM_ERROR?",
+      "revId": "9a8aed2798d84e760bc290709dabb324ab0fab03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAQ3//6D0\u003d",
+        "filename": "drivers/gpu/drm/exynos/exynos_drm_dmabuf.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1000072
+      },
+      "writtenOn": "2012-11-02T17:47:40Z",
+      "side": 1,
+      "message": "Maybe add a new label err_clone and put this logic there.",
+      "revId": "9a8aed2798d84e760bc290709dabb324ab0fab03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAQ3//6DY\u003d",
+        "filename": "drivers/gpu/drm/exynos/exynos_drm_dmabuf.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1000072
+      },
+      "writtenOn": "2012-11-02T17:47:40Z",
+      "side": 1,
+      "message": "Maybe BUG_ON if dma_map_sg fails?",
+      "revId": "9a8aed2798d84e760bc290709dabb324ab0fab03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAQ3//6Dw\u003d",
+        "filename": "drivers/gpu/drm/exynos/exynos_drm_dmabuf.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1000072
+      },
+      "writtenOn": "2012-11-02T17:47:40Z",
+      "side": 1,
+      "message": "Rename to err_alloc?",
+      "revId": "9a8aed2798d84e760bc290709dabb324ab0fab03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
