@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAQ3//4O0\u003d",
+        "filename": "drivers/md/dm-bootcache.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1000072
+      },
+      "writtenOn": "2012-11-06T18:13:46Z",
+      "side": 1,
+      "message": "Hmm. I don\u0027t really like having bytes_to_sectors() and to_sector(). I realize the implementation are different. Maybe just remove this function and call round_up() inline?\n\nShould we just enforce that cache_start needs to be sector aligned and then just call to_sector?",
+      "revId": "c15f9d6e8567cdec68a27c3f817397c9abe91e4f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
