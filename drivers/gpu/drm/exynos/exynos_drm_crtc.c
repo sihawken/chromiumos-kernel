@@ -208,6 +208,9 @@ static void exynos_drm_crtc_commit(struct drm_crtc *crtc)
 
 	exynos_drm_fn_encoder(crtc, &exynos_crtc->pipe,
 			exynos_drm_encoder_crtc_commit);
+
+	/* acquired in exynos_drm_crtc_mode_set */
+	mutex_unlock(&exynos_crtc->flip_lock);
 }
 
 static bool
@@ -226,6 +229,7 @@ exynos_drm_crtc_mode_set(struct drm_crtc *crtc, struct drm_display_mode *mode,
 			  struct drm_display_mode *adjusted_mode, int x, int y,
 			  struct drm_framebuffer *old_fb)
 {
+	struct exynos_drm_crtc *exynos_crtc = to_exynos_crtc(crtc);
 	struct drm_framebuffer *fb = crtc->fb;
 
 	DRM_DEBUG_KMS("%s\n", __FILE__);
@@ -239,6 +243,9 @@ exynos_drm_crtc_mode_set(struct drm_crtc *crtc, struct drm_display_mode *mode,
 	 */
 	memcpy(&crtc->mode, adjusted_mode, sizeof(*adjusted_mode));
 
+	/* releaseed in exynos_drm_crtc_commit */
+	mutex_lock(&exynos_crtc->flip_lock);
+
 	exynos_drm_crtc_update(crtc, fb);
 
 	return 0;
@@ -247,6 +254,7 @@ exynos_drm_crtc_mode_set(struct drm_crtc *crtc, struct drm_display_mode *mode,
 static int exynos_drm_crtc_mode_set_base(struct drm_crtc *crtc, int x, int y,
 					  struct drm_framebuffer *old_fb)
 {
+	struct exynos_drm_crtc *exynos_crtc = to_exynos_crtc(crtc);
 	struct drm_framebuffer *fb = crtc->fb;
 
 	DRM_DEBUG_KMS("%s\n", __FILE__);
@@ -254,8 +262,12 @@ static int exynos_drm_crtc_mode_set_base(struct drm_crtc *crtc, int x, int y,
 	if (!fb)
 		return -EINVAL;
 
+	mutex_lock(&exynos_crtc->flip_lock);
+
 	exynos_drm_crtc_update(crtc, fb);
 	exynos_drm_crtc_apply(crtc);
+
+	mutex_unlock(&exynos_crtc->flip_lock);
 
 	return 0;
 }
@@ -353,6 +365,8 @@ static int exynos_drm_crtc_page_flip(struct drm_crtc *crtc,
 		return -EINVAL;
 	}
 
+	mutex_lock(&exynos_crtc->flip_lock);
+
 #ifdef CONFIG_DMA_SHARED_BUFFER_USES_KDS
 	spin_lock_irqsave(&dev->event_lock, flags);
 	if (exynos_crtc->flip_in_flight > 1) {
@@ -421,6 +435,8 @@ static int exynos_drm_crtc_page_flip(struct drm_crtc *crtc,
 	}
 #endif
 
+	mutex_unlock(&exynos_crtc->flip_lock);
+
 	trace_exynos_flip_request(exynos_crtc->pipe);
 
 	return 0;
@@ -431,6 +447,7 @@ fail_kds:
 	exynos_crtc->flip_in_flight--;
 	spin_unlock_irqrestore(&dev->event_lock, flags);
 fail_max_in_flight:
+	mutex_unlock(&exynos_crtc->flip_lock);
 	drm_vblank_put(dev, exynos_crtc->pipe);
 	return ret;
 }
@@ -509,6 +526,8 @@ int exynos_drm_crtc_create(struct drm_device *dev, unsigned int nr)
 		DRM_ERROR("failed to allocate exynos crtc\n");
 		return -ENOMEM;
 	}
+
+	mutex_init(&exynos_crtc->flip_lock);
 
 	exynos_crtc->pipe = nr;
 	exynos_crtc->dpms = DRM_MODE_DPMS_OFF;

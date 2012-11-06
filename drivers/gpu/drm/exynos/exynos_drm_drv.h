@@ -356,6 +356,7 @@ struct exynos_drm_crtc {
 	unsigned int			dpms;
 	unsigned int			flip_in_flight;
 	atomic_t			flip_pending;
+	struct mutex			flip_lock;
 };
 
 #define to_exynos_fb(x)	container_of(x, struct exynos_drm_fb, fb)
