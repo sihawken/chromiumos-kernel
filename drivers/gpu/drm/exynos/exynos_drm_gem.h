@@ -63,6 +63,9 @@ struct exynos_drm_gem_buf {
  *	by user request or at framebuffer creation.
  *	continuous memory region allocated by user request
  *	or at framebuffer creation.
+ * @resource_set: the KDS resource set hold by the currently outstanding CPU
+ *	acquire (if any).
+ *	- number of outstanding CPU acquires on this buffer.
  * @size: total memory size to physically non-continuous memory region.
  * @flags: indicate memory type to allocated buffer and cache attruibute.
  *
@@ -72,6 +75,7 @@ struct exynos_drm_gem_buf {
 struct exynos_drm_gem_obj {
 	struct drm_gem_object		base;
 	struct exynos_drm_gem_buf	*buffer;
+	struct kds_resource_set         *resource_set;
 	unsigned long			size;
 	unsigned int			flags;
 };
@@ -126,6 +130,17 @@ int exynos_drm_gem_map_offset_ioctl(struct drm_device *dev, void *data,
  */
 int exynos_drm_gem_mmap_ioctl(struct drm_device *dev, void *data,
 			      struct drm_file *file_priv);
+
+/*
+ * acquire gem object for CPU access.
+ */
+int exynos_drm_gem_cpu_acquire(struct drm_device *dev, void* data,
+			       struct drm_file *file_priv);
+/*
+ * release gem object after CPU access.
+ */
+int exynos_drm_gem_cpu_release(struct drm_device *dev, void* data,
+			       struct drm_file *file_priv);
 
 /* initialize gem object. */
 int exynos_drm_gem_init_object(struct drm_gem_object *obj);

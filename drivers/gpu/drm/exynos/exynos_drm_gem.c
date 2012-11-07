@@ -26,6 +26,8 @@
 #include "drmP.h"
 #include "drm.h"
 
+#include <linux/completion.h>
+#include <linux/kds.h>
 #include <linux/shmem_fs.h>
 #include <drm/exynos_drm.h>
 
@@ -570,6 +572,125 @@ int exynos_drm_gem_mmap_ioctl(struct drm_device *dev, void *data,
 	DRM_DEBUG_KMS("mapped = 0x%lx\n", (unsigned long)args->mapped);
 
 	return 0;
+}
+
+static void cpu_acquire_kds_cb_fn(void *param1, void *param2)
+{
+	struct completion* completion = (struct completion *)param1;
+	complete(completion);
+}
+
+int exynos_drm_gem_cpu_acquire(struct drm_device *dev, void *data,
+				struct drm_file *file_priv)
+{
+	struct drm_exynos_gem_cpu_acquire *args = data;
+	struct drm_gem_object *obj;
+	struct exynos_drm_gem_obj *exynos_gem_obj;
+	struct kds_resource *kds;
+	struct kds_resource_set *rset;
+	unsigned long exclusive = 1ul;
+	struct kds_callback callback;
+	DECLARE_COMPLETION_ONSTACK(completion);
+	int ret = 0;
+
+	DRM_DEBUG_KMS("%s\n", __FILE__);
+
+	mutex_lock(&dev->struct_mutex);
+
+	if (!(dev->driver->driver_features & DRIVER_GEM)) {
+		DRM_ERROR("does not support GEM.\n");
+		ret = -ENODEV;
+		goto out;
+	}
+
+	obj = drm_gem_object_lookup(dev, file_priv, args->handle);
+	if (!obj) {
+		DRM_ERROR("failed to lookup gem object.\n");
+		ret = -EINVAL;
+		goto out;
+	}
+
+	exynos_gem_obj = to_exynos_gem_obj(obj);
+	if (exynos_gem_obj->base.export_dma_buf == NULL) {
+		/* If there is no dmabuf present, there is no cross-process/
+		 * cross-device sharing and sync is unnecessary.
+		 */
+		ret = 0;
+		goto out;
+	}
+
+	kds = &exynos_gem_obj->base.export_dma_buf->kds;
+	callback.user_cb = &cpu_acquire_kds_cb_fn;
+	callback.direct = 1;
+	callback.wq = NULL;
+	ret = kds_async_waitall(&rset, KDS_FLAG_LOCKED_WAIT, &callback,
+		&completion, NULL, 1, &exclusive, &kds);
+	if (IS_ERR_VALUE(ret))
+		goto out;
+	exynos_gem_obj->resource_set = rset;
+
+	mutex_unlock(&dev->struct_mutex);
+
+	/* TODO: cache coherency? */
+	wait_for_completion_interruptible(&completion);
+	return 0;
+
+out:
+	mutex_unlock(&dev->struct_mutex);
+	return ret;
+}
+
+int exynos_drm_gem_cpu_release(struct drm_device *dev, void* data,
+				struct drm_file *file_priv)
+{
+	struct drm_exynos_gem_cpu_acquire *args = data;
+	struct drm_gem_object *obj;
+	struct exynos_drm_gem_obj *exynos_gem_obj;
+	int ret = 0;
+
+	DRM_DEBUG_KMS("%s\n", __FILE__);
+
+	mutex_lock(&dev->struct_mutex);
+
+	if (!(dev->driver->driver_features & DRIVER_GEM)) {
+		DRM_ERROR("does not support GEM.\n");
+		ret = -ENODEV;
+		goto out;
+	}
+
+	obj = drm_gem_object_lookup(dev, file_priv, args->handle);
+	if (!obj) {
+		DRM_ERROR("failed to lookup gem object.\n");
+		ret = -EINVAL;
+		goto out;
+	}
+
+
+	exynos_gem_obj = to_exynos_gem_obj(obj);
+	if (exynos_gem_obj->base.export_dma_buf == NULL) {
+		/* If there is no dmabuf present, there is no cross-process/
+		 * cross-device sharing and sync is unnecessary.
+		 */
+		ret = 0;
+		goto out;
+	}
+
+	if (exynos_gem_obj->resource_set == NULL) {
+		ret = -EINVAL;
+		goto out;
+	}
+
+	/* kds_resource_set_release_sync will NULL the pointer */
+	kds_resource_set_release_sync(&exynos_gem_obj->resource_set);
+
+	mutex_unlock(&dev->struct_mutex);
+
+	/* TODO: cache coherency? */
+	return 0;
+
+out:
+	mutex_unlock(&dev->struct_mutex);
+	return ret;
 }
 
 int exynos_drm_gem_init_object(struct drm_gem_object *obj)
