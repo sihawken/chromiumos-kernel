@@ -74,7 +74,7 @@ static u32 (*checksum_func)(u32 val, unsigned char const *ptr, size_t len);
 static __suspend_volatile_bss u32 crc_err_cnt;
 
 
-typedef u32 *(run_fn_t)(struct resource *ptr, u32 *arg);
+typedef u32 *(run_fn_t)(const struct resource *ptr, u32 *arg);
 
 module_param(pm_check_checksum_type, charp, S_IRUGO | S_IWUSR);
 MODULE_PARM_DESC(pm_check_checksum_type, "Checksum type (crc, xor, or sum)");
@@ -209,7 +209,7 @@ static inline u32 s3c_pm_process_mem(u32 val, u32 addr, size_t len,
  * go through the given resource list, and look for system ram
 */
 
-static void s3c_pm_run_res(struct resource *ptr, run_fn_t fn, u32 *arg)
+static void s3c_pm_run_res(const struct resource *ptr, run_fn_t fn, u32 *arg)
 {
 	while (ptr != NULL) {
 		if (ptr->child != NULL)
@@ -233,7 +233,7 @@ static void s3c_pm_run_sysram(run_fn_t fn, u32 *arg)
 	s3c_pm_run_res(&iomem_resource, fn, arg);
 }
 
-static u32 *s3c_pm_countram(struct resource *res, u32 *val)
+static u32 *s3c_pm_countram(const struct resource *res, u32 *val)
 {
 	u32 size = (u32)resource_size(res);
 
@@ -315,7 +315,37 @@ static void zero_temp_memory(void)
 	sleep_save_sp = 0;
 }
 
-static u32 *s3c_pm_makecheck(struct resource *res, u32 *val)
+#define SKIP_SIZE	0x10000
+
+static u32 *s3c_pm_makecheck(const struct resource *res, u32 *val)
+{
+	const unsigned long total = res->end - res->start + 1;
+	unsigned long lower_offset = 0;
+	unsigned long upper_offset = 0;
+	unsigned long offset = 0;
+
+	BUG_ON((SKIP_SIZE % pm_check_chunksize) != 0);
+	BUG_ON((total % pm_check_chunksize) != 0);
+
+	while ((offset < total) && (lower_offset < SKIP_SIZE)) {
+		unsigned long addr = res->start + offset;
+
+		val[offset / pm_check_chunksize] =
+			s3c_pm_process_mem(~0, addr, pm_check_chunksize, true);
+
+		upper_offset += SKIP_SIZE;
+		offset = upper_offset + lower_offset;
+		if (offset >= total) {
+			upper_offset = 0;
+			lower_offset += pm_check_chunksize;
+			offset = upper_offset + lower_offset;
+		}
+	}
+	return val + (total / pm_check_chunksize);
+}
+
+/*
+static u32 *s3c_pm_makecheck_old(const struct resource *res, u32 *val)
 {
 	unsigned long addr, left;
 
@@ -329,6 +359,7 @@ static u32 *s3c_pm_makecheck(struct resource *res, u32 *val)
 	}
 	return val;
 }
+*/
 
 /* s3c_pm_check_store
  *
@@ -366,7 +397,7 @@ void s3c_pm_check_store(void)
  * CRC to ensure that memory is restored. The function tries to skip as
  * many of the areas used during the suspend process.
  */
-static u32 *s3c_pm_runcheck(struct resource *res, u32 *val)
+static u32 *s3c_pm_runcheck(const struct resource *res, u32 *val)
 {
 	unsigned long addr;
 	unsigned long left;
