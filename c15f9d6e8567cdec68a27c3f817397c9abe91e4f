@@ -16,6 +16,24 @@
       "revId": "c15f9d6e8567cdec68a27c3f817397c9abe91e4f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAQ3//2eM\u003d",
+        "filename": "drivers/md/dm-bootcache.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1000165
+      },
+      "writtenOn": "2012-11-08T15:56:26Z",
+      "side": 1,
+      "message": "One of the two places where this is used, is almost always not sector aligned and there is no way to change that.\n\nTrue, could use round_up, but that is not consistent with the rest of the code and is slightly more obscure.",
+      "parentUuid": "AAAAQ3//4O0\u003d",
+      "revId": "c15f9d6e8567cdec68a27c3f817397c9abe91e4f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
