@@ -180,11 +180,14 @@ static unsigned long highmem_dirtyable_memory(unsigned long total)
 	unsigned long x = 0;
 
 	for_each_node_state(node, N_HIGH_MEMORY) {
+		unsigned long y;
 		struct zone *z =
 			&NODE_DATA(node)->node_zones[ZONE_HIGHMEM];
 
-		x += zone_page_state(z, NR_FREE_PAGES) +
-		     zone_reclaimable_pages(z) - z->dirty_balance_reserve;
+		y = zone_page_state(z, NR_FREE_PAGES) +
+		  zone_reclaimable_pages(z);
+		y -= min(y, z->dirty_balance_reserve);
+		x += y;
 	}
 	/*
 	 * Make sure that the number of highmem pages is never larger
@@ -206,13 +209,13 @@ static unsigned long highmem_dirtyable_memory(unsigned long total)
  */
 unsigned long global_dirtyable_memory(void)
 {
-	unsigned long x;
+	unsigned long x = 0;
 
-	x = global_page_state(NR_FREE_PAGES) + global_reclaimable_pages() -
-	    dirty_balance_reserve;
+	x = global_page_state(NR_FREE_PAGES) + global_reclaimable_pages();
+	x -= min(x, dirty_balance_reserve);
 
 	if (!vm_highmem_is_dirtyable)
-		x -= highmem_dirtyable_memory(x);
+		x -= min(x, highmem_dirtyable_memory(fpages));
 
 	return x + 1;	/* Ensure that we never return 0 */
 }
