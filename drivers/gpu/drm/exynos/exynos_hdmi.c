@@ -1879,7 +1879,7 @@ static void hdmi_apply(void *ctx)
 	hdmi_commit(ctx);
 }
 
-static int hdmi_power_on(void *ctx, int mode)
+static int hdmi_power(void *ctx, int mode)
 {
 	struct hdmi_context *hdata = ctx;
 
@@ -1921,7 +1921,7 @@ static struct exynos_panel_ops hdmi_ops = {
 	.is_connected	= hdmi_is_connected,
 	.get_edid	= hdmi_get_edid,
 	.check_timing	= hdmi_check_timing,
-	.power		= hdmi_power_on,
+	.power		= hdmi_power,
 
 	/* manager */
 	.mode_fixup	= hdmi_mode_fixup,

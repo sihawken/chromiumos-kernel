@@ -101,7 +101,7 @@ static void exynos_drm_display_power(struct drm_encoder *encoder, int mode)
 	}
 }
 
-static void exynos_drm_encoder_dpms(struct drm_encoder *encoder, int mode)
+void exynos_drm_encoder_dpms(struct drm_encoder *encoder, int mode)
 {
 	struct drm_device *dev = encoder->dev;
 	struct exynos_drm_display *display = exynos_drm_get_display(encoder);
