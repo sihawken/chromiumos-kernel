@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAQ3//1hw\u003d",
+        "filename": "drivers/mfd/chromeos_ec_i2c.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1000294
+      },
+      "writtenOn": "2012-11-09T21:09:50Z",
+      "side": 1,
+      "message": "Would be great to have a follow-up commit to remove this malloc. We should just have a buffer kept around I think.",
+      "revId": "75ca35b64b4399f7550619312985a5988240c9a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAQ3//1h0\u003d",
+        "filename": "drivers/mfd/chromeos_ec_i2c.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1000294
+      },
+      "writtenOn": "2012-11-09T21:09:50Z",
+      "side": 1,
+      "message": "There is an assumption here that we know the packet length we expect to receive. I suppose that is the way it works now, and in your testing you presumably would have found any problems. So it seems ok to me.",
+      "revId": "75ca35b64b4399f7550619312985a5988240c9a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
