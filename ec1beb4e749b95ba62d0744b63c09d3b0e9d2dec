@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAQ3//1qA\u003d",
+        "filename": "arch/arm/plat-samsung/pm-check.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 352,
+      "author": {
+        "id": 1000214
+      },
+      "writtenOn": "2012-11-09T18:54:19Z",
+      "side": 1,
+      "message": "move the division outside the loop?\n\nDo you plan on moving pm_check_chunksize to a define once you\u0027ve tested different sizes?  We probably don\u0027t need to dynamically check it and making it a #define will let the compiler optimize a bit more.",
+      "revId": "ec1beb4e749b95ba62d0744b63c09d3b0e9d2dec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
