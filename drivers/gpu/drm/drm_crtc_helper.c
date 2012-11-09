@@ -62,6 +62,53 @@ static void drm_mode_validate_flag(struct drm_connector *connector,
 	return;
 }
 
+static struct drm_display_mode *get_mode_from_modeline(struct drm_device *dev,
+						       const char *modeline)
+{
+	int count;
+	struct drm_display_mode *mode = drm_mode_create(dev);
+
+	count = sscanf(modeline,
+		"%s %d %d %d %d %d %d %d %d %d %d %d %d 0x%x 0x%x",
+		mode->name, &mode->vrefresh, &mode->clock,
+		&mode->hdisplay, &mode->hsync_start,
+		&mode->hsync_end, &mode->htotal,
+		&mode->vdisplay, &mode->vsync_start,
+		&mode->vsync_end, &mode->vtotal,
+		&mode->width_mm, &mode->height_mm, &mode->type, &mode->flags);
+
+	return mode;
+}
+
+static bool is_internal_connector(const struct drm_connector *connector)
+{
+	return connector->connector_type == DRM_MODE_CONNECTOR_eDP ||
+	       connector->connector_type == DRM_MODE_CONNECTOR_LVDS;
+}
+
+static bool is_available_connector(const struct drm_connector *connector)
+{
+	return is_internal_connector(connector) ||
+	       connector->connector_type == DRM_MODE_CONNECTOR_DisplayPort ||
+	       connector->connector_type == DRM_MODE_CONNECTOR_HDMIA ||
+	       connector->connector_type == DRM_MODE_CONNECTOR_HDMIB;
+}
+
+static bool skip_connector_detect(const struct drm_connector *connector)
+{
+	struct drm_device *dev = connector->dev;
+	int retval = false;
+
+	if ((drm_fast_boot_options & DRM_FAST_BOOT_BASIC) &&
+	    (!dev->driver_initialized ||
+	     is_internal_connector(connector) ||
+	     !is_available_connector(connector))) {
+		retval = true;
+	}
+
+	return retval;
+}
+
 /**
  * drm_helper_probe_single_connector_modes - get complete set of display modes
  * @dev: DRM device
@@ -100,7 +147,12 @@ int drm_helper_probe_single_connector_modes(struct drm_connector *connector,
 	list_for_each_entry(mode, &connector->modes, head)
 		mode->status = MODE_UNVERIFIED;
 
-	if (connector->force) {
+	if (skip_connector_detect(connector)) {
+		if (is_internal_connector(connector))
+			connector->status = connector_status_connected;
+		else
+			connector->status = connector_status_disconnected;
+	} else if (connector->force) {
 		if (connector->force == DRM_FORCE_ON)
 			connector->status = connector_status_connected;
 		else
@@ -121,9 +173,20 @@ int drm_helper_probe_single_connector_modes(struct drm_connector *connector,
 
 #ifdef CONFIG_DRM_LOAD_EDID_FIRMWARE
 	count = drm_load_edid_firmware(connector);
-	if (count == 0)
 #endif
-		count = (*connector_funcs->get_modes)(connector);
+	if (count == 0) {
+		if ((drm_fast_boot_options & DRM_FAST_BOOT_BASIC) &&
+		    is_internal_connector(connector) && drm_modeline) {
+			struct drm_display_mode *mode =
+				get_mode_from_modeline(dev, drm_modeline);
+			drm_mode_probed_add(connector, mode);
+			connector->display_info.width_mm = mode->width_mm;
+			connector->display_info.height_mm = mode->height_mm;
+			count = 1;
+		} else {
+			count = (*connector_funcs->get_modes)(connector);
+		}
+	}
 
 	if (count == 0 && connector->status == connector_status_connected)
 		count = drm_add_modes_noedid(connector, 1024, 768);
@@ -242,6 +305,9 @@ void drm_helper_disable_unused_functions(struct drm_device *dev)
 	struct drm_encoder *encoder;
 	struct drm_connector *connector;
 	struct drm_crtc *crtc;
+
+	if (drm_fast_boot_options & DRM_FAST_BOOT_BASIC)
+		return;
 
 	list_for_each_entry(connector, &dev->mode_config.connector_list, head) {
 		if (!connector->encoder)
@@ -400,6 +466,10 @@ bool drm_crtc_helper_set_mode(struct drm_crtc *crtc,
 
 		if (encoder->crtc != crtc)
 			continue;
+		if ((drm_fast_boot_options & DRM_FAST_BOOT_BASIC) &&
+		    !dev->driver_initialized) {
+			continue;
+		}
 		encoder_funcs = encoder->helper_private;
 		/* Disable the encoders as the first thing we do. */
 		encoder_funcs->prepare(encoder);
@@ -435,6 +505,10 @@ bool drm_crtc_helper_set_mode(struct drm_crtc *crtc,
 
 		if (encoder->crtc != crtc)
 			continue;
+		if ((drm_fast_boot_options & DRM_FAST_BOOT_BASIC) &&
+		    !dev->driver_initialized) {
+			continue;
+		}
 
 		encoder_funcs = encoder->helper_private;
 		encoder_funcs->commit(encoder);
@@ -949,7 +1023,16 @@ static void output_poll_execute(struct work_struct *work)
 		    !(connector->polled & DRM_CONNECTOR_POLL_HPD))
 			continue;
 
-		connector->status = connector->funcs->detect(connector, false);
+		if (skip_connector_detect(connector)) {
+			if (is_internal_connector(connector))
+				connector->status = connector_status_connected;
+			else
+				connector->status =
+				    connector_status_disconnected;
+		} else {
+			connector->status = connector->funcs->detect(connector,
+								     false);
+		}
 		DRM_DEBUG_KMS("[CONNECTOR:%d:%s] status updated from %d to %d\n",
 			      connector->base.id,
 			      drm_get_connector_name(connector),

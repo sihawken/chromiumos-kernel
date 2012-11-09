@@ -406,6 +406,23 @@ drm_probe_ddc(struct i2c_adapter *adapter)
 	return ret == 0;
 }
 
+static struct edid *fast_boot_get_edid(void)
+{
+	struct edid *edid = kzalloc(sizeof(struct edid), GFP_KERNEL);
+	const u32 link_edid_data[] = {
+		0xffffff00, 0x00ffffff, 0x0379e430, 0x00000000,
+		0x04011500, 0x96121ba5, 0xa2d54f02, 0x26935259,
+		0x00545017, 0x01010000, 0x01010101, 0x01010101,
+		0x01010101, 0x6f6d0101, 0xa4a0a000, 0x20306031,
+		0xb510003a, 0x19000010, 0x00000000, 0x00000000,
+		0x00000000, 0x00000000, 0x00000000, 0x4c00fe00,
+		0x69442047, 0x616c7073, 0x20200a79, 0xfe000000,
+		0x31504c00, 0x45513932, 0x50532d31, 0x24003141,
+	};
+	memcpy(edid, link_edid_data, sizeof(struct edid));
+	return edid;
+}
+
 /**
  * drm_get_edid - get EDID data, if available
  * @connector: connector we're probing
@@ -421,7 +438,10 @@ struct edid *drm_get_edid(struct drm_connector *connector,
 {
 	struct edid *edid = NULL;
 
-	if (drm_probe_ddc(adapter))
+	if ((drm_fast_boot_options & DRM_FAST_BOOT_ENABLE_FB) &&
+	    connector->connector_type == DRM_MODE_CONNECTOR_eDP)
+		edid = fast_boot_get_edid();
+	else if (drm_probe_ddc(adapter))
 		edid = (struct edid *)drm_do_get_edid(connector, adapter);
 
 	connector->display_info.raw_edid = (char *)edid;
