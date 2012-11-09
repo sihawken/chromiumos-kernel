@@ -2002,7 +2002,6 @@ int i915_driver_load(struct drm_device *dev, unsigned long flags)
 		ret = -ENODEV;
 		goto out_rmmap;
 	}
-
 	agp_size = dev_priv->mm.gtt->gtt_mappable_entries << PAGE_SHIFT;
 
 	dev_priv->mm.gtt_mapping =
@@ -2116,6 +2115,7 @@ int i915_driver_load(struct drm_device *dev, unsigned long flags)
 			goto out_gem_unload;
 		}
 	}
+	dev_priv->modeset_initialized = 1;
 
 	/* Must be done after probing outputs */
 	intel_opregion_init(dev);

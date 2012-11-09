@@ -1280,6 +1280,10 @@ static void intel_dp_sink_dpms(struct intel_dp *intel_dp, int mode)
 static void intel_dp_prepare(struct drm_encoder *encoder)
 {
 	struct intel_dp *intel_dp = enc_to_intel_dp(encoder);
+	struct drm_i915_private *dev_priv = encoder->dev->dev_private;
+
+	if (!dev_priv->modeset_initialized)
+		return;
 
 	/*
 	 * We don't call edp_backlight off and edp_panel off
@@ -1305,6 +1309,12 @@ static void intel_dp_commit(struct drm_encoder *encoder)
 	struct intel_dp *intel_dp = enc_to_intel_dp(encoder);
 	struct drm_device *dev = encoder->dev;
 	struct intel_crtc *intel_crtc = to_intel_crtc(intel_dp->base.base.crtc);
+	struct drm_i915_private *dev_priv = dev->dev_private;
+
+	if (!dev_priv->modeset_initialized) {
+		intel_dp->dpms_mode = DRM_MODE_DPMS_ON;
+		return;
+	}
 
 	ironlake_edp_panel_vdd_on(intel_dp);
 	intel_dp_sink_dpms(intel_dp, DRM_MODE_DPMS_ON);
@@ -1313,8 +1323,6 @@ static void intel_dp_commit(struct drm_encoder *encoder)
 	ironlake_edp_panel_vdd_off(intel_dp, true);
 	intel_dp_complete_link_train(intel_dp);
 	ironlake_edp_backlight_on(intel_dp);
-
-	intel_dp->dpms_mode = DRM_MODE_DPMS_ON;
 
 	if (HAS_PCH_CPT(dev))
 		intel_cpt_verify_modeset(dev, intel_crtc->pipe);
@@ -1330,6 +1338,10 @@ intel_dp_dpms(struct drm_encoder *encoder, int mode)
 
 	if (intel_dp->dpms_mode == mode)
 		return;
+	if (!dev_priv->modeset_initialized) {
+		intel_dp->dpms_mode = mode;
+		return;
+	}
 
 	if (mode != DRM_MODE_DPMS_ON) {
 		ironlake_edp_backlight_off(intel_dp);
