@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAQ3//1Zg\u003d",
+        "filename": "drivers/tty/serial/samsung.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1008,
+      "author": {
+        "id": 1000214
+      },
+      "writtenOn": "2012-11-09T23:50:07Z",
+      "side": 0,
+      "message": "This is also called from init_port - does this cause any potential problems/race conditions here?",
+      "revId": "e2f537380cadb36f37dc27afe781cbd0d10849af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
