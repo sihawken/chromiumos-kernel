@@ -16,6 +16,24 @@
       "revId": "ec1beb4e749b95ba62d0744b63c09d3b0e9d2dec",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAQ3//1dQ\u003d",
+        "filename": "arch/arm/plat-samsung/pm-check.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 352,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2012-11-09T22:24:01Z",
+      "side": 1,
+      "message": "Move how?  Offset changes through the loop.  I could keep two counters, but I\u0027m not sure that helps.  I could put in a temp variable, though.  Would that make it more readable?\n\nNot planning to make this into a #define.  I was trying to keep some abstraction between bitfix and pm-check.",
+      "parentUuid": "AAAAQ3//1qA\u003d",
+      "revId": "ec1beb4e749b95ba62d0744b63c09d3b0e9d2dec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
