@@ -46,6 +46,7 @@
 #define DEV_MODE		FMODE_READ
 #define SECTOR_SIZE		(1 << SECTOR_SHIFT)
 #define SECTORS_PER_PAGE	(PAGE_SIZE / SECTOR_SIZE)
+#define MAX_DEVICE_NAME		(1 << 8)
 
 
 enum bc_state {
@@ -63,10 +64,10 @@ struct bootcache_waiter {
 
 struct bootcache_args {
 	/* Device being cached. The boot cache also stores its cache here. */
-	const char *device;
+	char device[MAX_DEVICE_NAME];
 
 	/* Identifies the data on the device. eg root hex digest from verity */
-	const char *signature;
+	char signature[MAX_SIGNATURE];
 
 	/* Sector start of cache on device */
 	u64 cache_start;
@@ -135,6 +136,11 @@ struct bootcache {
 static inline u64 bytes_to_pages(u64 bytes)
 {
 	return (bytes + PAGE_SIZE - 1) >> PAGE_SHIFT;
+}
+
+static inline u64 bytes_to_sectors(u64 bytes)
+{
+	return (bytes + SECTOR_SIZE - 1) >> SECTOR_SHIFT;
 }
 
 static inline u64 sectors_to_pages(u64 sectors)
@@ -738,10 +744,10 @@ static int is_valid_hdr(struct bootcache *cache, struct bootcache_hdr *hdr)
 	 * Can't have any more meta sectors than it takes to map
 	 * the remaining parition space for bootcache.
 	 */
-	max_sectors = to_sector(i_size_read(cache->dev->bdev->bd_inode))
+	max_sectors = bytes_to_sectors(i_size_read(cache->dev->bdev->bd_inode))
 			- cache->args.cache_start;
-	max_meta_sectors = to_sector(round_up(
-		sectors_to_pages(max_sectors) * sizeof(u64), SECTOR_SIZE));
+	max_meta_sectors = bytes_to_sectors(sectors_to_pages(max_sectors)
+						* sizeof(u64));
 	if (hdr->sectors_meta > max_meta_sectors) {
 		DMERR("too many meta sectors %lld", (u64)hdr->sectors_meta);
 		return 0;
@@ -1091,8 +1097,9 @@ static int bootcache_ctr(struct dm_target *ti, unsigned argc, char **argv)
 	init_completion(&cache->init_complete);
 	cache->ti = ti;
 
-	cache->args.device = device;
-	cache->args.signature = signature;
+	strlcpy(cache->args.device, device, sizeof(cache->args.device));
+	strlcpy(cache->args.signature, signature,
+		sizeof(cache->args.signature));
 	cache->args.cache_start = cache_start;
 	cache->args.max_pages = max_pages;
 	cache->args.size_limit = size_limit;
