@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAQ3//1xc\u003d",
+        "filename": "drivers/base/dma-buf.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 275,
+      "author": {
+        "id": 1001783
+      },
+      "writtenOn": "2012-11-09T15:46:42Z",
+      "side": 1,
+      "message": "In this there is a mistake about \"for istance we can compare the returned sg table with the previously stored one.\". Apart from this I still don\u0027t like this API change",
+      "parentUuid": "AAAAQ3//2c0\u003d",
+      "revId": "3ad0d1d1a94d8899d4db0fe6e93b3637e682406d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAQ3//2cg\u003d",
         "filename": "drivers/gpu/arm/t6xx/kbase/src/common/mali_kbase_jd.c",
         "patchSetId": 4
@@ -30,6 +48,24 @@
       "writtenOn": "2012-11-08T16:55:31Z",
       "side": 1,
       "message": "here just:\nif (reg-\u003eimported_metadata.umm.st \u003d\u003d st) {\n         retun MALI_ERROR_NONE;\n} else if (reg-\u003eimported_metadata.umm.st) {\n          kbase_mmu_teardown_pages(kctx, reg-\u003estart_pfn, reg-\u003enr_alloc_pages);\n}",
+      "revId": "3ad0d1d1a94d8899d4db0fe6e93b3637e682406d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAQ3//1xg\u003d",
+        "filename": "drivers/gpu/arm/t6xx/kbase/src/common/mali_kbase_jd.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 1001783
+      },
+      "writtenOn": "2012-11-09T15:46:42Z",
+      "side": 1,
+      "message": "Forget my previous comment, I must have been tired. Obviously the sg table can be updated even if the pointer is the same. So this is not a good way to implement it",
+      "parentUuid": "AAAAQ3//2cg\u003d",
       "revId": "3ad0d1d1a94d8899d4db0fe6e93b3637e682406d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
