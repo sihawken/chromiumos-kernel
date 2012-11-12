@@ -16,6 +16,24 @@
       "revId": "e2f537380cadb36f37dc27afe781cbd0d10849af",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAQ3//03g\u003d",
+        "filename": "drivers/tty/serial/samsung.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1008,
+      "author": {
+        "id": 1001794
+      },
+      "writtenOn": "2012-11-12T16:24:08Z",
+      "side": 0,
+      "message": "init_port has this exact code, so this has no effect in that path.",
+      "parentUuid": "AAAAQ3//1Zg\u003d",
+      "revId": "e2f537380cadb36f37dc27afe781cbd0d10849af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
