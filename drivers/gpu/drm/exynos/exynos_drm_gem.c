@@ -33,6 +33,24 @@
 #include "exynos_drm_gem.h"
 #include "exynos_drm_buf.h"
 
+#ifdef CONFIG_DEBUG_FS
+static void exynos_gem_info_add_obj(struct drm_gem_object *obj)
+{
+	struct exynos_drm_private *dev_priv = obj->dev->dev_private;
+
+	dev_priv->mm.object_count++;
+	dev_priv->mm.object_memory += obj->size;
+}
+
+static void exynos_gem_info_remove_obj(struct drm_gem_object *obj)
+{
+	struct exynos_drm_private *dev_priv = obj->dev->dev_private;
+
+	dev_priv->mm.object_count--;
+	dev_priv->mm.object_memory -= obj->size;
+}
+#endif
+
 static unsigned int convert_to_vm_err_msg(int msg)
 {
 	unsigned int out_msg;
@@ -99,6 +117,8 @@ struct page **exynos_gem_get_pages(struct drm_gem_object *obj,
 		pages[i] = p;
 	}
 
+	exynos_gem_info_add_obj(obj);
+
 	return pages;
 
 fail:
@@ -113,6 +133,8 @@ static void exynos_gem_put_pages(struct drm_gem_object *obj,
 					struct page **pages)
 {
 	int i, npages;
+
+	exynos_gem_info_remove_obj(obj);
 
 	npages = obj->size >> PAGE_SHIFT;
 
