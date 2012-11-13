@@ -16,6 +16,24 @@
       "revId": "160c1af049767278869a471b8c7ad926914b5363",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAQ3//zW8\u003d",
+        "filename": "drivers/mfd/chromeos_ec.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1000294
+      },
+      "writtenOn": "2012-11-13T23:31:46Z",
+      "side": 1,
+      "message": "I thought you meant that! I figured it would work.",
+      "parentUuid": "AAAAQ3//zmk\u003d",
+      "revId": "160c1af049767278869a471b8c7ad926914b5363",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
