@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAQ3//zcw\u003d",
+        "filename": "drivers/staging/rts_pstor/rtsx.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 423,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2012-11-13T22:21:46Z",
+      "side": 1,
+      "message": "Now you have moved chip init above, what happens if this fails, do you need to undo any of the init?",
+      "revId": "82df4e5f815f05c9b2a5a2011eb71132d1b30534",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
