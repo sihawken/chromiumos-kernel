@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAQ3//zmk\u003d",
+        "filename": "drivers/mfd/chromeos_ec.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1000146
+      },
+      "writtenOn": "2012-11-13T20:33:56Z",
+      "side": 1,
+      "message": "I swear I was thinking \u0027\u0026\u0027 but typed \u0027%\u0027...",
+      "revId": "160c1af049767278869a471b8c7ad926914b5363",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
