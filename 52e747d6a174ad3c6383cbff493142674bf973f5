@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAQ3//zN4\u003d",
+        "filename": "drivers/net/usb/gobi/qmidevice.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1211,
+      "author": {
+        "id": 1000016
+      },
+      "writtenOn": "2012-11-14T01:10:16Z",
+      "side": 1,
+      "message": "That\u0027s probably not fully correct :\n we are using unlocked_ioctl callback,\nso we still have a race condition if userspace is multi-threaded, one thread can call IOCTL_QMI_CLOSE and another a random IOCTL_QMI one.  the latter thread might pass this test , than the \"QMI_CLOSE\" one will free the memory under its feet.",
+      "revId": "52e747d6a174ad3c6383cbff493142674bf973f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
