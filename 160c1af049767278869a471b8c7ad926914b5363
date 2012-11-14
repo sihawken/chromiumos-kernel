@@ -34,6 +34,24 @@
       "revId": "160c1af049767278869a471b8c7ad926914b5363",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAQ3//zQE\u003d",
+        "filename": "drivers/mfd/chromeos_ec.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1000146
+      },
+      "writtenOn": "2012-11-14T00:38:36Z",
+      "side": 1,
+      "message": "either cmd \u0026 0xff or cmd % 0x100, but not cmd % 0xff.",
+      "parentUuid": "AAAAQ3//zW8\u003d",
+      "revId": "160c1af049767278869a471b8c7ad926914b5363",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
