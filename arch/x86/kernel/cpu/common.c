@@ -1178,7 +1178,7 @@ static int __init dodisablevmx(char *value)
 }
 early_param("disablevmx", dodisablevmx);
 
-void cpu_disable_vmx(int cpu)
+void cpu_control_vmx(int cpu)
 {
 	u64 msr;
 	/* ChromeOS currently requires a disablevmx option
@@ -1186,7 +1186,7 @@ void cpu_disable_vmx(int cpu)
 	 * attempt to set the IA32 FEATURE register to
 	 * 1, meaning vmx disabled and locked out.
 	 */
-	if (!cpu_has_vmx())
+	if (!disablevmx || !cpu_has_vmx())
 		return;
 
 	rdmsrl(MSR_IA32_FEATURE_CONTROL, msr);
@@ -1309,8 +1309,7 @@ void __cpuinit cpu_init(void)
 	if (is_uv_system())
 		uv_cpu_init();
 
-	if (disablevmx)
-		cpu_disable_vmx(cpu);
+	cpu_control_vmx(cpu);
 }
 
 #else
@@ -1361,7 +1360,6 @@ void __cpuinit cpu_init(void)
 
 	fpu_init();
 	xsave_init();
-	if (disablevmx)
-		cpu_disable_vmx(cpu);
+	cpu_control_vmx(cpu);
 }
 #endif
