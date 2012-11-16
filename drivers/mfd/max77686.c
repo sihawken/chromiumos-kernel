@@ -221,6 +221,38 @@ static int __devinit max77686_i2c_probe(struct i2c_client *i2c,
 	} else
 		dev_info(max77686->dev, "device found\n");
 
+	/* Emit the current setting for 32KHZ */
+	if (max77686_read_reg(i2c, MAX77686_REG_32KHZ_, &data) < 0) {
+		dev_err(max77686->dev, "%s: failed to read 32KHZ reg\n",
+			__func__);
+	} else {
+		dev_info(max77686->dev, "%s: 32KHz reg is 0x%hhx\n",
+			__func__, data);
+	}
+
+	/*
+	 * Enable low jitter mode (bit 3) to minimize flaky behavior on clock
+	 * lines when updates are made.
+	 * Ref: http://crosbug.com/p/15785
+	 * XXX: use a module parameter or compile-time flag.
+	 */
+	ret = max77686_update_reg(i2c, MAX77686_REG_32KHZ_, (1 << 3), (1 << 3));
+	if (ret < 0) {
+		dev_err(max77686->dev, "%s: failed to enter low-jitter mode: %d\n",
+			__func__, ret);
+		ret = -EIO;
+		goto err_mfd;
+	}
+
+	/* Make sure it was set. */
+	if (max77686_read_reg(i2c, MAX77686_REG_32KHZ_, &data) < 0) {
+		dev_err(max77686->dev, "%s: failed to read 32KHz reg(%d)\n",
+			__func__, ret);
+	} else {
+		dev_info(max77686->dev, "%s: 32KHz reg is 0x%hhx\n",
+				__func__, data);
+	}
+
 	return ret;
 
  err_mfd:
