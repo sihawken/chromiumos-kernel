@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAQ3//wCk\u003d",
+        "filename": "drivers/gpu/drm/exynos/exynos_dp_core.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 981,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2012-11-17T13:17:29Z",
+      "side": 1,
+      "message": "It is probably ok, but one thing that disable_irq() did for us was guarantee that any pending IRQ handlers for this interrupt to complete (ie, on another CPU) before returning.\n\nWithout this, we have a bit of a race between the turning off of the DP core \u0026 clock and a pending / running irq handler.",
+      "revId": "c885869c8d71bff4622b0aebe123a485a0190883",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
