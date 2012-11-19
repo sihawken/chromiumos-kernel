@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAQ3//v3g\u003d",
+        "filename": "sound/soc/samsung/hdmi_audio.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 371,
+      "author": {
+        "id": 1000994
+      },
+      "writtenOn": "2012-11-19T06:55:00Z",
+      "side": 1,
+      "message": "Sorry, I have no idea why you\u0027d need this here.  You\u0027re still getting an irq whenever the gpio changes state right?\n\nAnything you do here that is required for START or STOP to work must also end up in the set_enable path. Since you don\u0027t know which will happen first.",
+      "revId": "4e0b699111fac8a292166e3b88aa68812f118186",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAQ3//v3c\u003d",
+        "filename": "sound/soc/samsung/hdmi_audio.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 468,
+      "author": {
+        "id": 1000994
+      },
+      "writtenOn": "2012-11-19T06:55:00Z",
+      "side": 1,
+      "message": "Why did this time go up by such a huge amount?",
+      "revId": "4e0b699111fac8a292166e3b88aa68812f118186",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
