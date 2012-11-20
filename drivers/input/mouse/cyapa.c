@@ -177,6 +177,7 @@
  * Other values indicate device is in an abnormal state and must be reset.
  */
 #define CYAPA_DEV_NORMAL  0x03
+#define CYAPA_DEV_BUSY    0x01
 
 enum cyapa_state {
 	CYAPA_STATE_OP,
@@ -585,6 +586,9 @@ static int cyapa_get_state(struct cyapa *cyapa)
 	cyapa->status[REG_BL_ERROR] = status[REG_BL_ERROR];
 	if ((status[REG_OP_STATUS] & OP_STATUS_DEV) == CYAPA_DEV_NORMAL) {
 		cyapa_dbg(cyapa, "device state: operational mode\n");
+		cyapa->state = CYAPA_STATE_OP;
+	} else if ((status[REG_OP_STATUS] & OP_STATUS_DEV) == CYAPA_DEV_BUSY) {
+		cyapa_dbg(cyapa, "device state: operational mode - busy\n");
 		cyapa->state = CYAPA_STATE_OP;
 	} else if (status[REG_BL_STATUS] & BL_STATUS_BUSY) {
 		cyapa_dbg(cyapa, "device state: bootloader busy\n");
