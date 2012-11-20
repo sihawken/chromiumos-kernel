@@ -17,6 +17,7 @@
 #include <linux/module.h>
 #include <linux/platform_device.h>
 #include <linux/clk.h>
+#include <linux/delay.h>
 
 #include <drm/exynos_drm.h>
 #include <plat/regs-fb-v4.h>
@@ -722,6 +723,38 @@ static void fimd_clear_win(struct fimd_context *ctx, int win)
 	writel(val, ctx->regs + SHADOWCON);
 }
 
+static void fimd_clear_channel(struct fimd_context *ctx)
+{
+	u32 val, timeout;
+	int win;
+
+	DRM_DEBUG_KMS("%s\n", __FILE__);
+
+	for (win = 0; win < WINDOWS_NR; win++) {
+		val = readl(ctx->regs + SHADOWCON);
+		val &= ~SHADOWCON_CHx_ENABLE(win);
+		writel(val, ctx->regs + SHADOWCON);
+	}
+
+	/* Wait for vsync, as disable channel takes affect
+	 * at next vsync.
+	 */
+	fimd_enable_vblank(ctx, -1);
+
+	/* Wait max 17ms*/
+	timeout = 170;
+	while (!(readl(ctx->regs + VIDINTCON1) & VIDINTCON1_INT_FRAME)) {
+		if (!timeout)
+			break;
+		timeout--;
+		cpu_relax();
+		usleep_range(80, 100);
+	}
+	writel(VIDINTCON1_INT_FRAME, ctx->regs + VIDINTCON1);
+
+	fimd_disable_vblank(ctx);
+}
+
 /*
  * Disables all windows for suspend, keeps track of which ones were enabled.
  */
@@ -857,13 +890,6 @@ static int __devinit fimd_probe(struct platform_device *pdev)
 	int win,i;
 	int ret = -EINVAL;
 
-#ifdef CONFIG_EXYNOS_IOMMU
-	ret = iommu_init(pdev);
-	if (ret < 0) {
-		dev_err(dev, "failed to initialize IOMMU\n");
-		return -ENODEV;
-	}
-#endif
 	DRM_DEBUG_KMS("%s\n", __FILE__);
 
 	pdata = pdev->dev.platform_data;
@@ -952,15 +978,6 @@ static int __devinit fimd_probe(struct platform_device *pdev)
 		goto err_req_region_irq;
 	}
 
-	fimd_ctx->irq = res->start;
-
-	ret = request_irq(fimd_ctx->irq, fimd_irq_handler, 0, "drm_fimd",
-			fimd_ctx);
-	if (ret < 0) {
-		dev_err(dev, "irq request failed.\n");
-		goto err_req_irq;
-	}
-
 	fimd_ctx->vidcon0 = pdata->vidcon0;
 	fimd_ctx->vidcon1 = pdata->vidcon1;
 	fimd_ctx->default_win = pdata->default_win;
@@ -990,6 +1007,25 @@ static int __devinit fimd_probe(struct platform_device *pdev)
 
 	if (fimd_ctx->panel_type == DP_LCD)
 		writel(MIE_CLK_ENABLE, fimd_ctx->regs + DPCLKCON);
+
+	fimd_clear_channel(fimd_ctx);
+
+#ifdef CONFIG_EXYNOS_IOMMU
+	ret = iommu_init(pdev);
+	if (ret < 0) {
+		dev_err(dev, "failed to initialize IOMMU\n");
+		return -ENODEV;
+	}
+#endif
+
+	fimd_ctx->irq = res->start;
+
+	ret = request_irq(fimd_ctx->irq, fimd_irq_handler, 0, "drm_fimd",
+			fimd_ctx);
+	if (ret < 0) {
+		dev_err(dev, "irq request failed.\n");
+		goto err_req_irq;
+	}
 
 	exynos_display_attach_controller(EXYNOS_DRM_DISPLAY_TYPE_FIMD,
 			&fimd_controller_ops, fimd_ctx);
