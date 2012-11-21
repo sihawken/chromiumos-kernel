@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAQ3//uLs\u003d",
+        "filename": "drivers/gpu/drm/exynos/exynos_drm_fimd.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2012-11-21T00:07:13Z",
+      "side": 1,
+      "message": "That doesn\u0027t look like it\u0027s per-window. Should it be in the context instead?",
+      "revId": "f53905f2af77cbc91de5d71bf2086106a6618d64",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
