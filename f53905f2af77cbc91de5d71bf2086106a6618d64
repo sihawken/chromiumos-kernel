@@ -16,6 +16,24 @@
       "revId": "f53905f2af77cbc91de5d71bf2086106a6618d64",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAQ3//tw0\u003d",
+        "filename": "drivers/gpu/drm/exynos/exynos_drm_fimd.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2012-11-21T15:26:23Z",
+      "side": 1,
+      "message": "Yep, good point.",
+      "parentUuid": "AAAAQ3//uLs\u003d",
+      "revId": "f53905f2af77cbc91de5d71bf2086106a6618d64",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
