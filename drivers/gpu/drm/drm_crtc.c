@@ -62,6 +62,12 @@ static struct drm_prop_enum_list drm_dpms_enum_list[] =
 
 DRM_ENUM_NAME_FN(drm_get_dpms_name, drm_dpms_enum_list)
 
+static struct drm_prop_enum_list drm_cp_desired_enum_list[] = {
+	{ DRM_MODE_CP_DESIRED_ON, "Desired" },
+	{ DRM_MODE_CP_DESIRED_OFF, "Undesired" },
+};
+DRM_ENUM_NAME_FN(drm_get_cp_desired_name, drm_cp_desired_enum_list)
+
 /*
  * Optional properties
  */
@@ -706,6 +712,7 @@ static int drm_mode_create_standard_connector_properties(struct drm_device *dev)
 {
 	struct drm_property *edid;
 	struct drm_property *dpms;
+	struct drm_property *cp_desired;
 
 	/*
 	 * Standard properties (apply to all connectors)
@@ -719,6 +726,11 @@ static int drm_mode_create_standard_connector_properties(struct drm_device *dev)
 				   "DPMS", drm_dpms_enum_list,
 				   ARRAY_SIZE(drm_dpms_enum_list));
 	dev->mode_config.dpms_property = dpms;
+
+	cp_desired = drm_property_create_enum(dev, 0,
+			"Content Protection Desired", drm_cp_desired_enum_list,
+			ARRAY_SIZE(drm_cp_desired_enum_list));
+	dev->mode_config.content_protection_desired = cp_desired;
 
 	return 0;
 }
