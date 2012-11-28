@@ -12,7 +12,9 @@
  * Trademarks are the property of their respective owners.
  */
 
+#include <linux/delay.h>
 #include <linux/device.h>
+#include <linux/firmware.h>
 #include <linux/i2c.h>
 #include <linux/init.h>
 #include <linux/input/mt.h>
@@ -36,19 +38,46 @@
 
 #define HID_CMD_REGISTER	0x0005
 #define ETP_CMD_REGISTER	0x0300
+#define ETP_CTRL_REGISTER	0x0301
+#define ETP_IAP_CTRL_REGISTER	0x0310
+#define ETP_IAP_REGISTER	0x0311
+#define ETP_PROG_INDEX_REGISTER	0x0312
 
 #define CMD_RESET		0x0100
 #define CMD_WAKE_UP		0x0800
 #define CMD_SLEEP		0x0801
 #define CMD_ENABLE_ABS		0x0001
+#define CMD_DISABLE_PROTECTION	0x0000
+#define CMD_ENABLE_FW_UPDATE	0xe15a
 
 #define REG_DESC		0x0001
 #define REG_REPORT_DESC		0x0002
+#define REG_UNIQUE_ID		0x0101
 #define REG_FW_VERSION		0x0102
 #define REG_XY_TRACE_NUM	0x0105
 #define REG_X_AXIS_MAX		0x0106
 #define REG_Y_AXIS_MAX		0x0107
 #define REG_RESOLUTION		0x0108
+#define REG_IAP_VERSION		0x0110
+
+/* below: IAP F/W updater related #define's */
+#define ETP_FW_NAME		"elan_i2c.bin"
+#define ETP_FW_IAP_REG_L	0x01
+#define ETP_FW_IAP_REG_H	0x06
+#define ETP_FW_UPDATE_TIME	30
+/* VERSION address */
+#define ETP_IAP_VERSION_ADDR	0x0082
+#define ETP_UNIQUE_ID_ADDR	0x0084
+#define ETP_FW_IAP_START_ADDR	0x0640
+/* IAP IAP ROM start address */
+#define ETP_IAP_ROM_ADDR	0x0580
+#define ETP_FW_IAP_MODE_ON	(1 << 0)
+#define ETP_FW_IAP_PAGE_ERR	(1 << 5)
+/* 1 Page = 128byte */
+#define ETP_FW_PAGE_SIZE	128
+/* IAP Controls Register address */
+#define ETP_FW_PAGE_COUNT	256
+#define ETP_FW_SIZE		(ETP_FW_PAGE_SIZE * ETP_FW_PAGE_COUNT)
 
 /* The main device structure */
 struct elan_i2c_data {
@@ -59,6 +88,12 @@ struct elan_i2c_data {
 	unsigned int		width_x;
 	unsigned int		width_y;
 	unsigned int		irq;
+
+	/* fields required for IAP firmware updater */
+	u16			unique_id;
+	u16			fw_version;
+	u16			iap_version;
+	bool			updated_fw;
 };
 
 static int __elan_i2c_read_reg(struct i2c_client *client, u16 reg,
@@ -150,6 +185,12 @@ static int elan_i2c_enable_absolute_mode(struct i2c_client *client)
 					CMD_ENABLE_ABS);
 }
 
+static int elan_i2c_disable_protection(struct i2c_client *client)
+{
+	return elan_i2c_write_reg_cmd(client, ETP_CTRL_REGISTER,
+					CMD_DISABLE_PROTECTION);
+}
+
 static int elan_i2c_get_desc(struct i2c_client *client, u8 *val)
 {
 	return __elan_i2c_read_reg(client, REG_DESC, val,
@@ -160,6 +201,14 @@ static int elan_i2c_get_report_desc(struct i2c_client *client, u8 *val)
 {
 	return __elan_i2c_read_reg(client, REG_REPORT_DESC, val,
 				   ETP_REPORT_DESC_LENGTH);
+}
+
+/*
+ * This is the only "get" command which returns 3-byte data.
+ */
+static int elan_i2c_get_iap_version(struct i2c_client *client, u8 *val)
+{
+	return __elan_i2c_read_reg(client, REG_IAP_VERSION, val, 3);
 }
 
 static int elan_i2c_get_x_max(struct i2c_client *client, u8 *val)
@@ -182,10 +231,302 @@ static int elan_i2c_get_fw_version(struct i2c_client *client, u8 *val)
 	return elan_i2c_read_reg(client, REG_FW_VERSION, val);
 }
 
+static int elan_i2c_get_unique_id(struct i2c_client *client, u8 *val)
+{
+	return elan_i2c_read_reg(client, REG_UNIQUE_ID, val);
+}
+
 static int elan_i2c_get_resolution(struct i2c_client *client, u8 *val)
 {
 	return elan_i2c_read_reg(client, REG_RESOLUTION, val);
 }
+
+static bool elan_i2c_not_iap_mode(struct i2c_client *client)
+{
+	u8 val[2];
+	u16 constant;
+	int retval;
+
+	retval = elan_i2c_read_reg(client, ETP_IAP_CTRL_REGISTER, val);
+	if (retval < 0)
+		return false;
+
+	constant = le16_to_cpup((__le16 *)val);
+	dev_dbg(&client->dev, "StartIAP_B: 0x%04x.\n", constant);
+	if (constant && ETP_FW_IAP_MODE_ON)
+		return false;
+
+	return true;
+}
+
+static bool elan_i2c_iap_page_write_ok(struct i2c_client *client)
+{
+	u8 val[2];
+	u16 constant;
+	int retval;
+
+	retval = elan_i2c_read_reg(client, ETP_IAP_CTRL_REGISTER, val);
+	if (retval < 0)
+		return false;
+
+	constant = le16_to_cpup((__le16 *)val);
+	dev_dbg(&client->dev, "IAP_PageError_B: 0x%04x.\n", constant);
+	if (constant && ETP_FW_IAP_PAGE_ERR)
+		return false;
+
+	return true;
+}
+
+static int elan_i2c_enable_fw_update(struct i2c_client *client)
+{
+	u8 val[2];
+	int retval;
+
+	retval = elan_i2c_write_reg_cmd(client, ETP_IAP_REGISTER,
+					  CMD_ENABLE_FW_UPDATE);
+	if (retval < 0)
+		return retval;
+
+	/* read back to check we actually enabled successfully. */
+	retval = elan_i2c_read_reg(client, ETP_IAP_REGISTER, val);
+	if (retval < 0)
+		return retval;
+
+	if (le16_to_cpup((__le16 *)val) != CMD_ENABLE_FW_UPDATE)
+		return -1;
+
+	return retval;
+}
+
+/**********************************************************
+ * IAP firmware updater related routines                  *
+ **********************************************************/
+
+static int elan_i2c_check_fw(struct elan_i2c_data *data,
+			     const struct firmware *fw)
+{
+	struct device *dev = &data->client->dev;
+
+	/* Firmware must match exact 32768 bytes = 256 128-byte blocks */
+	if (fw->size != ETP_FW_SIZE) {
+		dev_err(dev, "invalid firmware size = %zu, expected %d.\n",
+			fw->size, ETP_FW_SIZE);
+		return -EBADF;
+	}
+
+	/* Check between FW and Touchpad, whether FW mateches the Touch pad */
+	if (memcmp(&fw->data[ETP_UNIQUE_ID_ADDR * 2],
+		   &data->unique_id, 2)) {
+		dev_err(dev, "Unique ID does not match. Aborting.");
+		return -EBADF;
+	}
+
+	if (!memcmp(&fw->data[ETP_FW_IAP_START_ADDR * 2],
+		    &data->iap_version, 2)) {
+		dev_err(dev, "In-Application Programming F/W updating "
+			     "version does not match. Aborting.");
+		return -EEXIST;
+	}
+
+	return 0;
+}
+
+static int elan_i2c_prepare_fw_update(struct elan_i2c_data *data)
+{
+	struct i2c_client *client = data->client;
+	struct device *dev = &data->client->dev;
+
+	/*
+	 * some regs used by IAP firmware updater are not writable until
+	 * we disable the protection.
+	 */
+	if (elan_i2c_disable_protection(client)) {
+		dev_err(dev, "failed disabling protection.\n");
+		return -1;
+	}
+
+	if (elan_i2c_enable_fw_update(client)) {
+		dev_err(dev, "failed enabling IAP firmware update.\n");
+		return -1;
+	}
+
+	/* Wait 30 ms for F/W IAP initialization */
+	msleep(ETP_FW_UPDATE_TIME);
+
+	if (elan_i2c_not_iap_mode(client)) {
+		dev_err(dev, "status wrong.\n");
+		return -1;
+	}
+
+	return 0;
+}
+
+static int elan_i2c_write_fw_block(struct elan_i2c_data *data,
+				   u16 block, const u8 *page)
+{
+	struct device *dev = &data->client->dev;
+	int ret;
+	int repeat = 3;
+	u8 page_store[ETP_FW_PAGE_SIZE + 2];
+
+	page_store[0] = ETP_FW_IAP_REG_L;
+	page_store[1] = ETP_FW_IAP_REG_H;
+	memcpy(&page_store[2], page, ETP_FW_PAGE_SIZE);
+
+	do {
+		ret = i2c_master_send(data->client, page_store,
+					ETP_FW_PAGE_SIZE + 2);
+
+		/*
+		 * Wait 30ms for F/W to update one page ROM data.
+		 */
+		msleep(ETP_FW_UPDATE_TIME);
+
+		if (elan_i2c_iap_page_write_ok(data->client))
+			break;
+
+		dev_err(dev, "IAP retry PAGE address = %04x\n",
+			block + ETP_FW_IAP_START_ADDR);
+
+		repeat--;
+	} while (repeat == 0);
+
+	if (repeat > 0)
+		return 0;
+	else
+		return -1;
+
+}
+
+static int elan_i2c_firmware(struct elan_i2c_data *data)
+{
+	struct device *dev = &data->client->dev;
+	const struct firmware *fw;
+	const char *fw_name = ETP_FW_NAME;
+	int i, j, ret;
+	u16 boot_page_count;
+	u16 checksum;
+
+	ret = request_firmware(&fw, ETP_FW_NAME, dev);
+	if (ret) {
+		dev_err(dev, "Could not load firmware from %s, %d\n",
+			fw_name, ret);
+		return ret;
+	}
+
+	ret = elan_i2c_check_fw(data, fw);
+	if (ret) {
+		dev_err(dev, "Invalid Elan firmware from %s, %d\n",
+			fw_name, ret);
+		goto done;
+	}
+
+	if (elan_i2c_not_iap_mode(data->client)) {
+		ret = elan_i2c_prepare_fw_update(data);
+		if (ret)
+			goto done;
+	}
+
+	checksum = 0;
+	boot_page_count = ETP_FW_IAP_START_ADDR * 2 / ETP_FW_PAGE_SIZE;
+	for (i = 0 ; i < ETP_FW_PAGE_COUNT ; i++) {
+		size_t block = i;
+		size_t addr  = i * ETP_FW_PAGE_SIZE;
+		const u8 *page = &fw->data[addr];
+
+		if (i >= boot_page_count) {
+			ret = elan_i2c_write_fw_block(data, block, page);
+			if (ret)
+				return -1;
+		}
+
+		for (j = 0; j < ETP_FW_PAGE_SIZE ; j += 2)
+			checksum += ((page[j + 1] << 8) | page[j]);
+
+	}
+
+	dev_info(dev, "F/W checksum %04X\n", checksum);
+	ret = 0;
+
+done:
+	release_firmware(fw);
+	return ret;
+}
+
+/********************************************************************
+ * below routines export interfaces to sysfs file system.
+ * so user can get firmware/driver/hardware information using cat command.
+ * e.g.: use below command to get firmware version
+ *      cat /sys/bus/i2c/drivers/elan_i2c/1-0015/firmware_version
+ *******************************************************************
+ */
+static ssize_t elan_i2c_read_unique_id(struct device *dev,
+					struct device_attribute *attr,
+					char *buf)
+{
+	struct elan_i2c_data *data = dev_get_drvdata(dev);
+
+	return sprintf(buf, "0x%04x\n", data->unique_id);
+}
+
+static ssize_t elan_i2c_read_fw_ver(struct device *dev,
+				    struct device_attribute *attr,
+				    char *buf)
+{
+	struct elan_i2c_data *data = dev_get_drvdata(dev);
+
+	return sprintf(buf, "0x%04x\n", data->fw_version);
+}
+
+static ssize_t elan_i2c_read_iap_ver(struct device *dev,
+				     struct device_attribute *attr,
+				     char *buf)
+{
+	struct elan_i2c_data *data = dev_get_drvdata(dev);
+
+	return sprintf(buf, "0x%04x\n", data->iap_version);
+}
+
+static ssize_t elan_i2c_update_fw(struct device *dev,
+				  struct device_attribute *attr,
+				  const char *buf, size_t count)
+{
+	struct elan_i2c_data *data = dev_get_drvdata(dev);
+	int ret;
+
+	ret = elan_i2c_firmware(data);
+	if (ret)
+		dev_err(dev, "firmware update failed.\n");
+	else {
+		dev_info(dev, "firmware update succeeded.\n");
+		data->updated_fw = true;
+	}
+
+	return ret ? ret : count;
+}
+
+static DEVICE_ATTR(unique_id, S_IRUGO, elan_i2c_read_unique_id, NULL);
+static DEVICE_ATTR(firmware_version, S_IRUGO, elan_i2c_read_fw_ver, NULL);
+static DEVICE_ATTR(iap_version, S_IRUGO, elan_i2c_read_iap_ver, NULL);
+static DEVICE_ATTR(update_fw, S_IWUSR, NULL, elan_i2c_update_fw);
+
+static struct attribute *elan_i2c_sysfs_entries[] = {
+	&dev_attr_unique_id.attr,
+	&dev_attr_firmware_version.attr,
+	&dev_attr_iap_version.attr,
+	&dev_attr_update_fw.attr,
+	NULL,
+};
+
+static const struct attribute_group elan_i2c_sysfs_group = {
+	.attrs = elan_i2c_sysfs_entries,
+};
+
+/*
+*******************************************************************************
+* Elan HID over i2c trackpad input device driver
+*******************************************************************************
+*/
 
 static int elan_i2c_initialize(struct i2c_client *client)
 {
@@ -265,7 +606,7 @@ static void elan_i2c_report_absolute(struct elan_i2c_data *data,
 
 static int elan_i2c_check_packet(u8 *packet)
 {
-	u16 length = le16_to_cpu(packet[0]);
+	u16 length = le16_to_cpup((__le16 *)packet);
 	u8 report_id = packet[HID_REPORT_ID_OFFSET];
 
 	if (length != ETP_REPORT_LENGTH ||
@@ -280,6 +621,21 @@ static irqreturn_t elan_i2c_isr(int irq, void *dev_id)
 	struct elan_i2c_data *data = dev_id;
 	u8 packet[ETP_REPORT_LENGTH];
 	int retval;
+
+	if (data->updated_fw) {
+		retval = i2c_master_recv(data->client, packet, ETP_INF_LENGTH);
+
+		if (retval == 2 && !le16_to_cpup((__le16 *)packet)) {
+			dev_info(&data->client->dev,
+				 "reinitializing after F/W update...");
+			data->updated_fw = false;
+			elan_i2c_initialize(data->client);
+			elan_i2c_enable_absolute_mode(data->client);
+			elan_i2c_wake_up(data->client);
+		}
+
+		goto elan_isr_end;
+	}
 
 	retval = i2c_master_recv(data->client, packet, ETP_REPORT_LENGTH);
 	if (retval != ETP_REPORT_LENGTH || elan_i2c_check_packet(packet)) {
@@ -346,16 +702,29 @@ static int elan_i2c_input_dev_create(struct elan_i2c_data *data)
 	x_res = elan_i2c_convert_res(val[0]);
 	y_res = elan_i2c_convert_res(val[1]);
 
+	elan_i2c_get_unique_id(client, val);
+	data->unique_id = le16_to_cpup((__le16 *)val);
+
 	elan_i2c_get_fw_version(client, val);
+	data->fw_version = le16_to_cpup((__le16 *)val);
+
+	elan_i2c_get_iap_version(client, val);
+	data->iap_version = le16_to_cpup((__le16 *)val);
+
 	dev_info(&client->dev,
 		"Elan I2C Trackpad Information:\n" \
-		"    Firmware Version:  0x%02x%02x\n" \
+		"    Module unique ID:  0x%04x\n" \
+		"    Firmware Version:  0x%04x\n" \
+		"    IAP Version:  0x%04x\n" \
 		"    Max ABS X,Y:   %d,%d\n" \
 		"    Width X,Y:   %d,%d\n" \
 		"    Resolution X,Y:   %d,%d (dots/mm)\n",
-		val[1], val[0],
-		data->max_x, data->max_y, data->width_x,
-		data->width_y, x_res, y_res);
+		data->unique_id,
+		data->fw_version,
+		data->iap_version,
+		data->max_x, data->max_y,
+		data->width_x, data->width_y,
+		x_res, y_res);
 
 	input_set_abs_params(input, ABS_X, 0, data->max_x, 0, 0);
 	input_set_abs_params(input, ABS_Y, 0, data->max_y, 0, 0);
@@ -435,6 +804,13 @@ static int __devinit elan_i2c_probe(struct i2c_client *client,
 	i2c_set_clientdata(client, data);
 	device_init_wakeup(&client->dev, 1);
 
+	ret = sysfs_create_group(&client->dev.kobj, &elan_i2c_sysfs_group);
+	if (ret < 0) {
+		dev_err(&client->dev, "Cannot register Elan I2C dev attribute %d",
+					ret);
+		goto err_switch_mode;
+	}
+
 	return 0;
 
 err_switch_mode:
@@ -454,6 +830,7 @@ static int __devexit elan_i2c_remove(struct i2c_client *client)
 	free_irq(data->irq, data);
 	input_unregister_device(data->input);
 	kfree(data);
+	sysfs_remove_group(&client->dev.kobj, &elan_i2c_sysfs_group);
 
 	return 0;
 }
