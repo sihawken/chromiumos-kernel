@@ -34,6 +34,24 @@
       "revId": "aafb4d3f48685f259b9e3cd162163f3bb17f12d5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAARH//+bE\u003d",
+        "filename": "drivers/platform/chromeos_vbc_blk.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 238,
+      "author": {
+        "id": 1000294
+      },
+      "writtenOn": "2012-11-29T00:40:27Z",
+      "side": 1,
+      "message": "OK yes I see, just confused by all the code being added fresh.",
+      "parentUuid": "AAAARH//+cA\u003d",
+      "revId": "aafb4d3f48685f259b9e3cd162163f3bb17f12d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
