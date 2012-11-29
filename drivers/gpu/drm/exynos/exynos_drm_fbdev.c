@@ -82,7 +82,8 @@ static int exynos_drm_fbdev_update(struct drm_fb_helper *helper,
 	unsigned int size = fb->width * fb->height * (fb->bits_per_pixel >> 3);
 	unsigned long offset;
 
-	DRM_DEBUG_KMS("%s\n", __FILE__);
+	DRM_DEBUG_KMS("[FB:%d] [NEW FB:%d]\n", DRM_BASE_ID(helper->fb),
+			DRM_BASE_ID(fb));
 
 	drm_fb_helper_fill_fix(fbi, fb->pitches[0], fb->depth);
 	drm_fb_helper_fill_var(fbi, helper, fb->width, fb->height);
@@ -118,9 +119,9 @@ static int exynos_drm_fbdev_create(struct drm_fb_helper *helper,
 	unsigned long size;
 	int ret;
 
-	DRM_DEBUG_KMS("%s\n", __FILE__);
-
-	DRM_DEBUG_KMS("surface width(%d), height(%d) and bpp(%d\n",
+	DRM_DEBUG_KMS("[FB:%d]: %dx%d surface: %dx%d bpp: %d\n",
+			DRM_BASE_ID(helper->fb),
+			sizes->fb_width, sizes->fb_height,
 			sizes->surface_width, sizes->surface_height,
 			sizes->surface_bpp);
 
@@ -191,10 +192,14 @@ static int exynos_drm_fbdev_probe(struct drm_fb_helper *helper,
 {
 	int ret = 0;
 
-	DRM_DEBUG_KMS("%s\n", __FILE__);
+	DRM_DEBUG_KMS("[FB:%d]: %dx%d surface: %dx%d bpp: %d\n",
+			DRM_BASE_ID(helper->fb),
+			sizes->fb_width, sizes->fb_height,
+			sizes->surface_width, sizes->surface_height,
+			sizes->surface_bpp);
 
 	/*
-	 * with !helper->fb, it means that this funcion is called first time
+	 * with !helper->fb, it means that this function is called first time
 	 * and after that, the helper->fb would be used as clone mode.
 	 */
 	if (!helper->fb) {
@@ -226,7 +231,7 @@ int exynos_drm_fbdev_init(struct drm_device *dev)
 	unsigned int num_crtc;
 	int ret;
 
-	DRM_DEBUG_KMS("%s\n", __FILE__);
+	DRM_DEBUG_KMS("[DEV:%s]\n", dev->devname);
 
 	if (!dev->mode_config.num_crtc || !dev->mode_config.num_connector)
 		return 0;
@@ -278,6 +283,9 @@ static void exynos_drm_fbdev_destroy(struct drm_device *dev,
 {
 	struct drm_framebuffer *fb;
 
+	DRM_DEBUG_KMS("[DEV:%s] [FB:%d]\n", dev->devname,
+			fb_helper ? DRM_BASE_ID(fb_helper->fb) : -1);
+
 	/* release drm framebuffer and real buffer */
 	if (fb_helper->fb && fb_helper->fb->funcs) {
 		fb = fb_helper->fb;
@@ -309,6 +317,8 @@ void exynos_drm_fbdev_fini(struct drm_device *dev)
 	struct exynos_drm_private *private = dev->dev_private;
 	struct exynos_drm_fbdev *fbdev;
 
+	DRM_DEBUG_KMS("[DEV:%s]\n", dev->devname);
+
 	if (!private || !private->fb_helper)
 		return;
 
@@ -325,6 +335,8 @@ void exynos_drm_fbdev_fini(struct drm_device *dev)
 void exynos_drm_fbdev_restore_mode(struct drm_device *dev)
 {
 	struct exynos_drm_private *private = dev->dev_private;
+
+	DRM_DEBUG_KMS("[DEV:%s]\n", dev->devname);
 
 	if (!private || !private->fb_helper)
 		return;

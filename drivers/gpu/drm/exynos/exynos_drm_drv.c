@@ -56,7 +56,7 @@ static int exynos_drm_load(struct drm_device *dev, unsigned long flags)
 	int ret;
 	int nr;
 
-	DRM_DEBUG_DRIVER("%s\n", __FILE__);
+	DRM_DEBUG("[DEV:%s] flags: 0x%lx\n", dev->devname, flags);
 
 	private = kzalloc(sizeof(struct exynos_drm_private), GFP_KERNEL);
 	if (!private) {
@@ -158,7 +158,7 @@ static int exynos_drm_unload(struct drm_device *dev)
 {
 	struct exynos_drm_private *private = dev->dev_private;
 
-	DRM_DEBUG_DRIVER("%s\n", __FILE__);
+	DRM_DEBUG("[DEV:%s]\n", dev->devname);
 
 	exynos_drm_fbdev_fini(dev);
 	exynos_drm_device_unregister(dev);
@@ -177,7 +177,7 @@ static int exynos_drm_unload(struct drm_device *dev)
 
 static int exynos_drm_open(struct drm_device *dev, struct drm_file *file)
 {
-	DRM_DEBUG_DRIVER("%s\n", __FILE__);
+	DRM_DEBUG("[DEV:%s]\n", dev->devname);
 
 	return exynos_drm_subdrv_open(dev, file);
 }
@@ -185,14 +185,14 @@ static int exynos_drm_open(struct drm_device *dev, struct drm_file *file)
 static void exynos_drm_preclose(struct drm_device *dev,
 					struct drm_file *file)
 {
-	DRM_DEBUG_DRIVER("%s\n", __FILE__);
+	DRM_DEBUG("[DEV:%s]\n", dev->devname);
 
 	exynos_drm_subdrv_close(dev, file);
 }
 
 static void exynos_drm_postclose(struct drm_device *dev, struct drm_file *file)
 {
-	DRM_DEBUG_DRIVER("%s\n", __FILE__);
+	DRM_DEBUG("[DEV:%s]\n", dev->devname);
 
 	if (!file->driver_priv)
 		return;
@@ -203,7 +203,7 @@ static void exynos_drm_postclose(struct drm_device *dev, struct drm_file *file)
 
 static void exynos_drm_lastclose(struct drm_device *dev)
 {
-	DRM_DEBUG_DRIVER("%s\n", __FILE__);
+	DRM_DEBUG("[DEV:%s]\n", dev->devname);
 
 	exynos_drm_fbdev_restore_mode(dev);
 }
@@ -314,7 +314,7 @@ static int exynos_drm_platform_probe(struct platform_device *pdev)
 {
 	struct device *dev = &pdev->dev;
 
-	DRM_DEBUG_DRIVER("%s\n", __FILE__);
+	DRM_DEBUG("[PDEV:%s]\n", pdev->name);
 
 #ifdef CONFIG_EXYNOS_IOMMU
 	if (iommu_init(pdev)) {
@@ -335,7 +335,7 @@ static int __devexit exynos_drm_platform_remove(struct platform_device *pdev)
 {
 	struct device *dev = &pdev->dev;
 
-	DRM_DEBUG_DRIVER("%s\n", __FILE__);
+	DRM_DEBUG("[PDEV:%s]\n", pdev->name);
 
 	pm_runtime_disable(dev);
 
@@ -356,6 +356,21 @@ static int __devexit exynos_drm_platform_remove(struct platform_device *pdev)
  * For now, we'll use a global to keep track of things.
  */
 static struct exynos_drm_display *displays[EXYNOS_DRM_DISPLAY_NUM_DISPLAYS];
+
+const char *exynos_display_type_name(const struct exynos_drm_display *display)
+{
+	switch (display->display_type) {
+	case EXYNOS_DRM_DISPLAY_TYPE_FIMD:
+		return "FIMD";
+	case EXYNOS_DRM_DISPLAY_TYPE_MIXER:
+		return "MIXER";
+	case EXYNOS_DRM_DISPLAY_TYPE_VIDI:
+		return "VIDI";
+	default:
+		return "?";
+	}
+}
+
 
 void exynos_display_attach_panel(enum exynos_drm_display_type type,
 		struct exynos_panel_ops *ops, void *ctx)
@@ -522,7 +537,7 @@ static int __init exynos_drm_init(void)
 {
 	int ret, i;
 
-	DRM_DEBUG_DRIVER("%s\n", __FILE__);
+	DRM_DEBUG_DRIVER("\n");
 
 	for (i = 0; i < EXYNOS_DRM_DISPLAY_NUM_DISPLAYS; i++) {
 		displays[i] = kzalloc(sizeof(*displays[i]), GFP_KERNEL);
@@ -603,7 +618,7 @@ static void __exit exynos_drm_exit(void)
 {
 	int i;
 
-	DRM_DEBUG_DRIVER("%s\n", __FILE__);
+	DRM_DEBUG_DRIVER("\n");
 
 	platform_driver_unregister(&exynos_drm_platform_driver);
 

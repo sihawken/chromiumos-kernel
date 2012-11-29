@@ -144,7 +144,7 @@ static void exynos_drm_fb_destroy(struct drm_framebuffer *fb)
 	struct exynos_drm_fb *exynos_fb = to_exynos_fb(fb);
 	struct exynos_drm_private *dev_priv = fb->dev->dev_private;
 
-	DRM_DEBUG_KMS("%s\n", __FILE__);
+	DRM_DEBUG_KMS("[FB:%d]\n", DRM_BASE_ID(fb));
 
 	drm_framebuffer_cleanup(fb);
 
@@ -183,11 +183,15 @@ static int exynos_drm_fb_create_handle(struct drm_framebuffer *fb,
 					unsigned int *handle)
 {
 	struct exynos_drm_fb *exynos_fb = to_exynos_fb(fb);
+	int ret;
 
-	DRM_DEBUG_KMS("%s\n", __FILE__);
+	DRM_DEBUG_KMS("[FB:%d]\n", DRM_BASE_ID(fb));
 
-	return drm_gem_handle_create(file_priv,
+	ret = drm_gem_handle_create(file_priv,
 			&exynos_fb->exynos_gem_obj[0]->base, handle);
+	if (!ret)
+		DRM_DEBUG_KMS("[FB:%d] == %u\n", DRM_BASE_ID(fb), *handle);
+	return ret;
 }
 
 static int exynos_drm_fb_dirty(struct drm_framebuffer *fb,
@@ -195,7 +199,8 @@ static int exynos_drm_fb_dirty(struct drm_framebuffer *fb,
 				unsigned color, struct drm_clip_rect *clips,
 				unsigned num_clips)
 {
-	DRM_DEBUG_KMS("%s\n", __FILE__);
+	DRM_DEBUG_KMS("[FB:%d] flags: 0x%x color: %u num_clips: %u\n",
+			DRM_BASE_ID(fb), flags, color, num_clips);
 
 	/* TODO */
 
@@ -214,6 +219,10 @@ exynos_drm_framebuffer_init(struct drm_device *dev,
 {
 	struct exynos_drm_fb *exynos_fb;
 	int ret;
+
+	DRM_DEBUG_KMS("[DEV:%s] fb: %d %dx%d\n",
+			dev->devname, mode_cmd->fb_id, mode_cmd->width,
+			mode_cmd->height);
 
 	exynos_fb = kzalloc(sizeof(*exynos_fb), GFP_KERNEL);
 	if (!exynos_fb) {
@@ -245,7 +254,9 @@ exynos_user_fb_create(struct drm_device *dev, struct drm_file *file_priv,
 	struct exynos_drm_fb *exynos_fb;
 	int i, nr, ret = 0;
 
-	DRM_DEBUG_KMS("%s\n", __FILE__);
+	DRM_DEBUG_KMS("[DEV:%s] fb: %d %dx%d\n",
+			dev->devname, mode_cmd->fb_id, mode_cmd->width,
+			mode_cmd->height);
 
 	fb = exynos_drm_framebuffer_init(dev, mode_cmd);
 	if (IS_ERR(fb))
@@ -288,7 +299,7 @@ struct exynos_drm_gem_buf *exynos_drm_fb_buffer(struct drm_framebuffer *fb,
 	struct exynos_drm_fb *exynos_fb = to_exynos_fb(fb);
 	struct exynos_drm_gem_buf *buffer;
 
-	DRM_DEBUG_KMS("%s\n", __FILE__);
+	DRM_DEBUG_KMS("[FB:%d] index: %d\n", DRM_BASE_ID(fb), index);
 
 	if (index >= MAX_FB_BUFFER)
 		return NULL;
@@ -309,6 +320,8 @@ static void exynos_drm_output_poll_changed(struct drm_device *dev)
 	struct exynos_drm_private *private = dev->dev_private;
 	struct drm_fb_helper *fb_helper = private->fb_helper;
 
+	DRM_DEBUG_KMS("[DEV:%s]\n", dev->devname);
+
 	if (fb_helper)
 		drm_fb_helper_hotplug_event(fb_helper);
 }
@@ -320,6 +333,8 @@ static struct drm_mode_config_funcs exynos_drm_mode_config_funcs = {
 
 void exynos_drm_mode_config_init(struct drm_device *dev)
 {
+	DRM_DEBUG_KMS("[DEV:%s]\n", dev->devname);
+
 	dev->mode_config.min_width = 0;
 	dev->mode_config.min_height = 0;
 
