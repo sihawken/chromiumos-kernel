@@ -16,6 +16,24 @@
       "revId": "aafb4d3f48685f259b9e3cd162163f3bb17f12d5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAARH//+cA\u003d",
+        "filename": "drivers/platform/chromeos_vbc_blk.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 238,
+      "author": {
+        "id": 1000146
+      },
+      "writtenOn": "2012-11-29T00:28:55Z",
+      "side": 1,
+      "message": "This is due to the order of CLs. I factor out vbc_blk first and then do the API-abstraction.",
+      "parentUuid": "AAAARH//+eU\u003d",
+      "revId": "aafb4d3f48685f259b9e3cd162163f3bb17f12d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
