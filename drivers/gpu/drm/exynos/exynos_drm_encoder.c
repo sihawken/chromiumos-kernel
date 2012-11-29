@@ -58,12 +58,17 @@ static void exynos_drm_display_power(struct drm_encoder *encoder, int mode)
 	struct exynos_drm_display *display = exynos_drm_get_display(encoder);
 	struct exynos_drm_encoder *exynos_encoder = to_exynos_encoder(encoder);
 
+	DRM_DEBUG_KMS("[ENCODER:%d:%s] [DPMS:%s]\n", DRM_BASE_ID(encoder),
+			drm_get_encoder_name(encoder), drm_get_dpms_name(mode));
+
 	list_for_each_entry(connector, &dev->mode_config.connector_list, head) {
 		if (connector->encoder != encoder)
 			continue;
 
-		DRM_DEBUG_KMS("connector[%d] dpms[%d]\n", connector->base.id,
-				mode);
+		DRM_DEBUG_KMS("[CONNECTOR:%d:%s] [DPMS:%s]\n",
+				DRM_BASE_ID(connector),
+				drm_get_connector_name(connector),
+				drm_get_dpms_name(mode));
 
 		/* We want to make sure we order things correctly here. When
 		 * turning on, start the controller, then the panel. When
@@ -120,7 +125,8 @@ void exynos_drm_encoder_dpms(struct drm_encoder *encoder, int mode)
 	struct exynos_drm_display *display = exynos_drm_get_display(encoder);
 	struct exynos_drm_encoder *exynos_encoder = to_exynos_encoder(encoder);
 
-	DRM_DEBUG_KMS("%s, encoder dpms: %d\n", __FILE__, mode);
+	DRM_DEBUG_KMS("[ENCODER:%d:%s] [DPMS:%s]\n", DRM_BASE_ID(encoder),
+			drm_get_encoder_name(encoder), drm_get_dpms_name(mode));
 
 	mutex_lock(&dev->struct_mutex);
 
@@ -162,7 +168,9 @@ exynos_drm_encoder_mode_fixup(struct drm_encoder *encoder,
 	struct drm_connector *connector;
 	struct exynos_drm_display *display = exynos_drm_get_display(encoder);
 
-	DRM_DEBUG_KMS("%s\n", __FILE__);
+	DRM_DEBUG_KMS("[ENCODER:%d:%s] [MODE:%d:%s]\n", DRM_BASE_ID(encoder),
+			drm_get_encoder_name(encoder), DRM_BASE_ID(mode),
+			mode->name);
 
 	list_for_each_entry(connector, &dev->mode_config.connector_list, head) {
 		if (connector->encoder != encoder)
@@ -186,7 +194,9 @@ static void exynos_drm_encoder_mode_set(struct drm_encoder *encoder,
 	struct exynos_drm_overlay *overlay = get_exynos_drm_overlay(dev,
 						encoder->crtc);
 
-	DRM_DEBUG_KMS("%s\n", __FILE__);
+	DRM_DEBUG_KMS("[ENCODER:%d:%s] [MODE:%d:%s]\n", DRM_BASE_ID(encoder),
+			drm_get_encoder_name(encoder), DRM_BASE_ID(mode),
+			mode->name);
 
 	list_for_each_entry(connector, &dev->mode_config.connector_list, head) {
 		if (connector->encoder != encoder)
@@ -204,7 +214,8 @@ static void exynos_drm_encoder_mode_set(struct drm_encoder *encoder,
 
 static void exynos_drm_encoder_prepare(struct drm_encoder *encoder)
 {
-	DRM_DEBUG_KMS("%s\n", __FILE__);
+	DRM_DEBUG_KMS("[ENCODER:%d:%s]\n", DRM_BASE_ID(encoder),
+			drm_get_encoder_name(encoder));
 
 	/* drm framework doesn't check NULL. */
 }
@@ -213,7 +224,9 @@ static void exynos_drm_encoder_commit(struct drm_encoder *encoder)
 {
 	struct exynos_drm_display *display = exynos_drm_get_display(encoder);
 
-	DRM_DEBUG_KMS("%s\n", __FILE__);
+	DRM_DEBUG_KMS("[ENCODER:%d:%s]\n", DRM_BASE_ID(encoder),
+			drm_get_encoder_name(encoder));
+
 	if (display->controller_ops->commit)
 		display->controller_ops->commit(display->controller_ctx);
 
@@ -240,7 +253,8 @@ static void exynos_drm_encoder_destroy(struct drm_encoder *encoder)
 {
 	struct exynos_drm_encoder *exynos_encoder = to_exynos_encoder(encoder);
 
-	DRM_DEBUG_KMS("%s\n", __FILE__);
+	DRM_DEBUG_KMS("[ENCODER:%d:%s]\n", DRM_BASE_ID(encoder),
+			drm_get_encoder_name(encoder));
 
 	exynos_encoder->display->pipe = -1;
 
@@ -279,7 +293,7 @@ void exynos_drm_encoder_setup(struct drm_device *dev)
 {
 	struct drm_encoder *encoder;
 
-	DRM_DEBUG_KMS("%s\n", __FILE__);
+	DRM_DEBUG_KMS("[DEV:%s]\n", dev->devname);
 
 	list_for_each_entry(encoder, &dev->mode_config.encoder_list, head)
 		encoder->possible_clones = exynos_drm_encoder_clones(encoder);
@@ -293,7 +307,9 @@ exynos_drm_encoder_create(struct drm_device *dev,
 	struct drm_encoder *encoder;
 	struct exynos_drm_encoder *exynos_encoder;
 
-	DRM_DEBUG_KMS("%s\n", __FILE__);
+	DRM_DEBUG_KMS("[DEV:%s] display_type: %s possible_crtcs: 0x%x\n",
+			dev->devname, exynos_display_type_name(display),
+			possible_crtcs);
 
 	if (!display || !possible_crtcs)
 		return NULL;
@@ -309,14 +325,13 @@ exynos_drm_encoder_create(struct drm_device *dev,
 	encoder = &exynos_encoder->drm_encoder;
 	encoder->possible_crtcs = possible_crtcs;
 
-	DRM_DEBUG_KMS("possible_crtcs = 0x%x\n", encoder->possible_crtcs);
-
 	drm_encoder_init(dev, encoder, &exynos_encoder_funcs,
 			DRM_MODE_ENCODER_TMDS);
 
 	drm_encoder_helper_add(encoder, &exynos_encoder_helper_funcs);
 
-	DRM_DEBUG_KMS("encoder has been created\n");
+	DRM_DEBUG_KMS("[ENCODER:%d:%s] has been created\n",
+			DRM_BASE_ID(encoder), drm_get_encoder_name(encoder));
 
 	return encoder;
 }
@@ -357,6 +372,10 @@ void exynos_drm_enable_vblank(struct drm_encoder *encoder, void *data)
 	struct exynos_drm_display *display = exynos_drm_get_display(encoder);
 	int crtc = *(int *)data;
 
+	DRM_DEBUG_KMS("[ENCODER:%d:%s] crtc: %d\n",
+			DRM_BASE_ID(encoder), drm_get_encoder_name(encoder),
+			crtc);
+
 	if (display->pipe == -1)
 		display->pipe = crtc;
 
@@ -370,6 +389,10 @@ void exynos_drm_disable_vblank(struct drm_encoder *encoder, void *data)
 {
 	struct exynos_drm_display *display = exynos_drm_get_display(encoder);
 	int crtc = *(int *)data;
+
+	DRM_DEBUG_KMS("[ENCODER:%d:%s] crtc: %d\n",
+			DRM_BASE_ID(encoder), drm_get_encoder_name(encoder),
+			crtc);
 
 	/*
 	 * TODO(seanpaul): This seems like a hack. I don't think it's actually
@@ -396,6 +419,10 @@ void exynos_drm_encoder_crtc_plane_commit(struct drm_encoder *encoder,
 	if (data)
 		zpos = *(int *)data;
 
+	DRM_DEBUG_KMS("[ENCODER:%d:%s] zpos: %d\n",
+			DRM_BASE_ID(encoder), drm_get_encoder_name(encoder),
+			zpos);
+
 	if (display->controller_ops->win_commit)
 		display->controller_ops->win_commit(display->controller_ctx,
 				zpos);
@@ -407,7 +434,8 @@ void exynos_drm_encoder_crtc_commit(struct drm_encoder *encoder, void *data)
 	int crtc = *(int *)data;
 	int zpos = DEFAULT_ZPOS;
 
-	DRM_DEBUG_KMS("%s\n", __FILE__);
+	DRM_DEBUG_KMS("[ENCODER:%d:%s] crtc: %d\n", DRM_BASE_ID(encoder),
+			drm_get_encoder_name(encoder), crtc);
 
 	/*
 	 * when crtc is detached from encoder, this pipe is used
@@ -422,7 +450,9 @@ void exynos_drm_encoder_dpms_from_crtc(struct drm_encoder *encoder, void *data)
 {
 	int mode = *(int *)data;
 
-	DRM_DEBUG_KMS("%s\n", __FILE__);
+	DRM_DEBUG_KMS("[ENCODER:%d:%s] [DPMS:%s]\n",
+			DRM_BASE_ID(encoder), drm_get_encoder_name(encoder),
+			drm_get_dpms_name(mode));
 
 	exynos_drm_encoder_dpms(encoder, mode);
 }
@@ -435,7 +465,9 @@ void exynos_drm_encoder_crtc_dpms(struct drm_encoder *encoder, void *data)
 	struct drm_connector *connector;
 	int mode = *(int *)data;
 
-	DRM_DEBUG_KMS("%s\n", __FILE__);
+	DRM_DEBUG_KMS("[ENCODER:%d:%s] [DPMS:%s]\n",
+			DRM_BASE_ID(encoder), drm_get_encoder_name(encoder),
+			drm_get_dpms_name(mode));
 
 	/* We want to make sure we order things correctly here. When turning on,
 	 * start the controller, then the panel. When turning off, do the
@@ -490,6 +522,17 @@ void exynos_drm_encoder_crtc_mode_set(struct drm_encoder *encoder, void *data)
 	struct exynos_drm_display *display = exynos_drm_get_display(encoder);
 	struct exynos_drm_overlay *overlay = data;
 
+	DRM_DEBUG_KMS("[ENCODER:%d:%s] fb: %dx%d+%d+%d crtc: %dx%d+%d+%d\n",
+			DRM_BASE_ID(encoder), drm_get_encoder_name(encoder),
+			overlay ? overlay->fb_width : -1,
+			overlay ? overlay->fb_height : -1,
+			overlay ? overlay->fb_x : -1,
+			overlay ? overlay->fb_y : -1,
+			overlay ? overlay->crtc_width : -1,
+			overlay ? overlay->crtc_height : -1,
+			overlay ? overlay->crtc_x : -1,
+			overlay ? overlay->crtc_y : -1);
+
 	if (display->controller_ops->mode_set)
 		display->controller_ops->mode_set(display->controller_ctx,
 				overlay);
@@ -500,10 +543,12 @@ void exynos_drm_encoder_crtc_disable(struct drm_encoder *encoder, void *data)
 	struct exynos_drm_display *display = exynos_drm_get_display(encoder);
 	int zpos = DEFAULT_ZPOS;
 
-	DRM_DEBUG_KMS("\n");
-
 	if (data)
 		zpos = *(int *)data;
+
+	DRM_DEBUG_KMS("[ENCODER:%d:%s] zpos: %d\n",
+			DRM_BASE_ID(encoder), drm_get_encoder_name(encoder),
+			zpos);
 
 	if (display->controller_ops->win_disable)
 		display->controller_ops->win_disable(display->controller_ctx,
