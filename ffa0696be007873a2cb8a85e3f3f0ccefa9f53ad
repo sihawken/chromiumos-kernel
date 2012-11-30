@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAARH///Ks\u003d",
+        "filename": "drivers/tty/serial/samsung.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1340,
+      "author": {
+        "id": 1001223
+      },
+      "writtenOn": "2012-11-30T04:46:32Z",
+      "side": 1,
+      "message": "nit - place brace on the next line.",
+      "revId": "ffa0696be007873a2cb8a85e3f3f0ccefa9f53ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAARH///Ko\u003d",
+        "filename": "drivers/tty/serial/samsung.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1371,
+      "author": {
+        "id": 1001223
+      },
+      "writtenOn": "2012-11-30T04:46:32Z",
+      "side": 1,
+      "message": "nit - re-arrange to avoid braces",
+      "revId": "ffa0696be007873a2cb8a85e3f3f0ccefa9f53ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAARH///Kk\u003d",
+        "filename": "drivers/tty/serial/samsung.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1388,
+      "author": {
+        "id": 1001223
+      },
+      "writtenOn": "2012-11-30T04:46:32Z",
+      "side": 1,
+      "message": "same comment as above",
+      "revId": "ffa0696be007873a2cb8a85e3f3f0ccefa9f53ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
