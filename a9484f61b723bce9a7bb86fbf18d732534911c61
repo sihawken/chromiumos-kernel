@@ -16,6 +16,24 @@
       "revId": "a9484f61b723bce9a7bb86fbf18d732534911c61",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAARX//+z4\u003d",
+        "filename": "drivers/input/touchscreen/atmel_mxt_ts.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 2704,
+      "author": {
+        "id": 1000298
+      },
+      "writtenOn": "2012-12-01T06:14:00Z",
+      "side": 1,
+      "message": "The indentation is fine. Check it in a text editor.",
+      "parentUuid": "AAAARX//+1U\u003d",
+      "revId": "a9484f61b723bce9a7bb86fbf18d732534911c61",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
