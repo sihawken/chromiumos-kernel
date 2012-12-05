@@ -2593,7 +2593,7 @@ static void mxt_initialize_async(void *closure, async_cookie_t cookie)
 		goto error_free_object;
 
 	/* Default to falling edge if no platform data provided */
-	irqflags = data->pdata ? data->pdata->irqflags : IRQF_TRIGGER_FALLING;
+	irqflags = data->pdata ? data->pdata->irqflags : IRQF_TRIGGER_LOW;
 	error = request_threaded_irq(client->irq,
 				     NULL,
 				     mxt_interrupt,
