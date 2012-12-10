@@ -211,6 +211,23 @@ exynos5_int_volt[ASV_GROUP_12][LV_INT_END] = {
 };
 
 static unsigned int
+exynos5_int_volt_lock[ASV_GROUP_12][LV_INT_END] = {
+	/* L0        L1       L2       L3 */
+	{1062500, 1025000, 1000000, 975000}, /* ASV0 */
+	{1050000, 1000000,  987500, 962500}, /* ASV1 */
+	{1050000, 1012500, 1000000, 975000}, /* ASV2 */
+	{1037500, 1000000,  987500, 962500}, /* ASV3 */
+	{1025000,  987500,  975000, 950000}, /* ASV4 */
+	{1012500,  975000,  962500, 937500}, /* ASV5 */
+	{1000000,  962500,  950000, 925000}, /* ASV6 */
+	{ 987500,  950000,  937500, 925000}, /* ASV7 */
+	{ 987500,  950000,  937500, 925000}, /* ASV8 */
+	{ 975000,  937500,  925000, 925000}, /* ASV9 */
+	{ 975000,  937500,  925000, 925000}, /* ASV10 */
+	{ 962500,  925000,  925000, 912500}, /* ASV11 */
+};
+
+static unsigned int
 exynos5_int_volt_orig[ASV_GROUP_10+1][LV_INT_END] = {
 	/* L0        L1       L2       L3 */
 	{      0,      0,      0,      0}, /* ASV0 */
@@ -487,9 +504,14 @@ static void exynos5250_set_bus_volt(void)
 		else if (exynos_lot_id)
 			exynos5_busfreq_table_int[i].volt =
 				exynos5_int_volt_orig[asv_group_index][i];
-		else
-			exynos5_busfreq_table_int[i].volt =
-				exynos5_int_volt[asv_group_index][i];
+		else {
+			if (int_vol_lock)
+				exynos5_busfreq_table_int[i].volt =
+                                        exynos5_int_volt_lock[asv_group_index][i];
+			else
+				exynos5_busfreq_table_int[i].volt =
+					exynos5_int_volt[asv_group_index][i];
+		}
 	}
 
 	printk(KERN_INFO "VDD_INT Voltage table set with %d Group\n",
