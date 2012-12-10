@@ -20,6 +20,7 @@
 #include <linux/of_irq.h>
 #include <linux/io.h>
 
+#include <asm/mach/time.h>
 #include <asm/cputype.h>
 #include <asm/delay.h>
 #include <asm/localtimer.h>
@@ -274,6 +275,7 @@ static int arch_timer_available(void)
 		return -ENXIO;
 
 	if (arch_timer_rate == 0) {
+		arch_timer_reg_write(ARCH_TIMER_PHYS_ACCESS, ARCH_TIMER_REG_CTRL, 0);
 		freq = arch_timer_reg_read(ARCH_TIMER_PHYS_ACCESS,
 					   ARCH_TIMER_REG_FREQ);
 
@@ -522,3 +524,13 @@ int __init arch_timer_sched_clock_init(void)
 	setup_sched_clock(cnt32, 32, arch_timer_rate);
 	return 0;
 }
+
+static void __init arch_timer_init(void)
+{
+	arch_timer_of_register();
+	arch_timer_sched_clock_init();
+}
+
+struct sys_timer arch_generic_timer = {
+	.init		= arch_timer_init,
+};
