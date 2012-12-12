@@ -61,13 +61,6 @@ enum s3c24xx_i2c_state {
 	STATE_STOP
 };
 
-enum {
-	I2C_ARB_GPIO_AP,		/* AP claims i2c bus */
-	I2C_ARB_GPIO_EC,		/* EC claims i2c bus */
-
-	I2C_ARB_GPIO_COUNT,
-};
-
 struct s3c24xx_i2c {
 	wait_queue_head_t	wait;
 	unsigned int            quirks;
@@ -92,15 +85,9 @@ struct s3c24xx_i2c {
 
 	struct s3c2410_platform_i2c	*pdata;
 	int			gpios[2];
-	int			arb_gpios[I2C_ARB_GPIO_COUNT];
 #ifdef CONFIG_CPU_FREQ
 	struct notifier_block	freq_transition;
 #endif
-	/* Arbitration parameters */
-	bool			arbitrate;
-	unsigned int		slew_delay_us;
-	unsigned int		wait_retry_us;
-	unsigned int		wait_free_us;
 };
 
 static struct platform_device_id s3c24xx_driver_ids[] = {
@@ -127,61 +114,6 @@ static const struct of_device_id s3c24xx_i2c_match[] = {
 };
 MODULE_DEVICE_TABLE(of, s3c24xx_i2c_match);
 #endif
-
-/*
- * If we have enabled arbitration on this bus, claim the i2c bus, using
- * the GPIO-based signalling protocol.
- */
-int s3c24xx_i2c_claim(struct s3c24xx_i2c *i2c)
-{
-	unsigned long stop_retry, stop_time;
-
-	if (!i2c->arbitrate)
-		return 0;
-
-	/* Start a round of trying to claim the bus */
-	stop_time = jiffies + usecs_to_jiffies(i2c->wait_free_us) + 1;
-	do {
-		/* Indicate that we want to claim the bus */
-		gpio_set_value(i2c->arb_gpios[I2C_ARB_GPIO_AP], 0);
-		udelay(i2c->slew_delay_us);
-
-		/* Wait for the EC to release it */
-		stop_retry = jiffies + usecs_to_jiffies(i2c->wait_retry_us) + 1;
-		while (time_before(jiffies, stop_retry)) {
-			if (gpio_get_value(i2c->arb_gpios[I2C_ARB_GPIO_EC])) {
-				/* We got it, so return */
-				return 0;
-			}
-
-			usleep_range(50, 200);
-		}
-
-		/* It didn't release, so give up, wait, and try again */
-		gpio_set_value(i2c->arb_gpios[I2C_ARB_GPIO_AP], 1);
-
-		usleep_range(i2c->wait_retry_us, i2c->wait_retry_us * 2);
-	} while (time_before(jiffies, stop_time));
-
-	/* Give up, release our claim */
-	gpio_set_value(i2c->arb_gpios[I2C_ARB_GPIO_AP], 1);
-	udelay(i2c->slew_delay_us);
-	dev_err(i2c->dev, "I2C: Could not claim bus, timeout\n");
-	return -EBUSY;
-}
-
-/*
- * If we have enabled arbitration on this bus, release the i2c bus, using
- * the GPIO-based signalling protocol.
- */
-void s3c24xx_i2c_release(struct s3c24xx_i2c *i2c)
-{
-	if (i2c->arbitrate) {
-		/* Release the bus and wait for the EC to notice */
-		gpio_set_value(i2c->arb_gpios[I2C_ARB_GPIO_AP], 1);
-		udelay(i2c->slew_delay_us);
-	}
-}
 
 /* s3c24xx_get_device_quirks
  *
@@ -693,9 +625,6 @@ static int s3c24xx_i2c_doxfer(struct s3c24xx_i2c *i2c,
 	if (i2c->suspended)
 		return -EIO;
 
-	if (s3c24xx_i2c_claim(i2c))
-		return -EBUSY;
-
 	ret = s3c24xx_i2c_set_master(i2c);
 	if (ret != 0) {
 		dev_err(i2c->dev, "cannot get bus (error %d)\n", ret);
@@ -734,9 +663,6 @@ static int s3c24xx_i2c_doxfer(struct s3c24xx_i2c *i2c,
 
  out:
 	i2c->state = STATE_IDLE;
-
-	/* Release the bus if needed */
-	s3c24xx_i2c_release(i2c);
 
 	return ret;
 }
@@ -950,7 +876,7 @@ static inline void s3c24xx_i2c_deregister_cpufreq(struct s3c24xx_i2c *i2c)
  *
  * This might be better as of_gpio_get_array() one day.
  *
- * @param i2c		i2c driver data
+ * @param dev		i2c device
  * @param name		name of property to read from
  * @param gpios		returns an array of GPIOs
  * @param count		number of GPIOs to read
@@ -960,11 +886,11 @@ static inline void s3c24xx_i2c_deregister_cpufreq(struct s3c24xx_i2c *i2c)
  * @return 0 on success, -ve on error, in which case no GPIOs remain
  * requested
  */
-static int s3c24xx_i2c_parse_gpio(struct s3c24xx_i2c *i2c, const char *name,
+static int s3c24xx_i2c_parse_gpio(struct device *dev, const char *name,
 		int gpios[], size_t count, bool required)
 {
-	struct device_node *dn = i2c->dev->of_node;
-	int idx, gpio, ret;
+	struct device_node *dn = dev->of_node;
+	int idx, gpio;
 
 	/*
 	 * It would be nice if there were an of function to return a list
@@ -973,37 +899,19 @@ static int s3c24xx_i2c_parse_gpio(struct s3c24xx_i2c *i2c, const char *name,
 	for (idx = 0; idx < count; idx++) {
 		gpio = of_get_named_gpio(dn, name, idx);
 		if (!gpio_is_valid(gpio)) {
-			if (idx || required) {
-				dev_err(i2c->dev, "invalid gpio[%d]: %d\n",
-					idx, gpio);
-			}
-			goto free_gpio;
+			if (idx || required)
+				dev_err(dev, "invalid gpio[%d]: %d\n",
+								idx, gpio);
+			return -EINVAL;
 		}
 		gpios[idx] = gpio;
 
-		ret = gpio_request(gpio, "i2c-bus");
-		if (ret) {
-			dev_err(i2c->dev, "gpio [%d] request failed\n", gpio);
-			goto free_gpio;
+		if (devm_gpio_request(dev, gpio, "i2c-bus")) {
+			dev_err(dev, "gpio [%d] request failed\n", gpio);
+			return -EINVAL;
 		}
 	}
 	return 0;
-
-free_gpio:
-	while (--idx >= 0)
-		gpio_free(gpios[idx]);
-	return -EINVAL;
-}
-
-/* Free a list of GPIOs */
-static void s3c24xx_i2c_free_gpios(int gpios[], int count)
-{
-	int idx;
-
-	for (idx = 0; idx < count; idx++) {
-		if (gpio_is_valid(gpios[idx]))
-			gpio_free(gpios[idx]);
-	}
 }
 
 static int s3c24xx_i2c_parse_dt_gpio(struct s3c24xx_i2c *i2c)
@@ -1011,36 +919,22 @@ static int s3c24xx_i2c_parse_dt_gpio(struct s3c24xx_i2c *i2c)
 	if (i2c->quirks & QUIRK_NO_GPIO)
 		return 0;
 
-	if (s3c24xx_i2c_parse_gpio(i2c, "gpios", i2c->gpios, 2, true))
+	if (s3c24xx_i2c_parse_gpio(i2c->dev, "gpios", i2c->gpios, 2, true))
 		return -EINVAL;
 
-	if (!s3c24xx_i2c_parse_gpio(i2c, "samsung,arbitration-gpios",
-			i2c->arb_gpios, I2C_ARB_GPIO_COUNT, false)) {
-		i2c->arbitrate = 1;
+	if (!s3c24xx_i2c_parse_gpio(i2c->dev, "bus-arbitration-gpios",
+		i2c->adap.gpio_arbit->arb_gpios, I2C_ARB_GPIO_COUNT, false)) {
+		i2c->adap.gpio_arbit->arbitrate = 1;
 		dev_warn(i2c->dev, "GPIO-based arbitration enabled");
 	}
 
 	return 0;
 
 }
-
-static void s3c24xx_i2c_dt_gpio_free(struct s3c24xx_i2c *i2c)
-{
-	if (i2c->quirks & QUIRK_NO_GPIO)
-		return;
-
-	s3c24xx_i2c_free_gpios(i2c->gpios, 2);
-	if (i2c->arbitrate)
-		s3c24xx_i2c_free_gpios(i2c->arb_gpios, I2C_ARB_GPIO_COUNT);
-}
 #else
 static int s3c24xx_i2c_parse_dt_gpio(struct s3c24xx_i2c *i2c)
 {
 	return 0;
-}
-
-static void s3c24xx_i2c_dt_gpio_free(struct s3c24xx_i2c *i2c)
-{
 }
 #endif
 
@@ -1051,20 +945,8 @@ static void s3c24xx_i2c_dt_gpio_free(struct s3c24xx_i2c *i2c)
 
 static int s3c24xx_i2c_init(struct s3c24xx_i2c *i2c)
 {
-	struct s3c2410_platform_i2c *pdata;
+	struct s3c2410_platform_i2c *pdata = i2c->pdata;
 	unsigned int freq;
-
-	/* get the plafrom data */
-
-	pdata = i2c->pdata;
-
-	/* inititalise the gpio */
-
-	if (pdata->cfg_gpio)
-		pdata->cfg_gpio(to_platform_device(i2c->dev));
-	else
-		if (s3c24xx_i2c_parse_dt_gpio(i2c))
-			return -EINVAL;
 
 	/* write slave address */
 
@@ -1119,15 +1001,19 @@ s3c24xx_i2c_parse_dt(struct device_node *np, struct s3c24xx_i2c *i2c)
 				(u32 *)&pdata->frequency);
 
 	/* Arbitration parameters */
-	if (of_property_read_u32(np, "samsung,slew-delay-us",
-				 &i2c->slew_delay_us))
-		i2c->slew_delay_us = 10;
-	if (of_property_read_u32(np, "samsung,wait-retry-us",
-				 &i2c->wait_retry_us))
-		i2c->wait_retry_us = 2000;
-	if (of_property_read_u32(np, "samsung,wait-free-us",
-				 &i2c->wait_free_us))
-		i2c->wait_free_us = 50000;
+	if (of_get_property(np, "bus-needs-gpio-arbitration", NULL)) {
+		i2c->adap.gpio_arbit->arbitrate = 1;
+		if (of_property_read_u32(np, "bus-arbitration-slew-delay-us",
+				&i2c->adap.gpio_arbit->slew_delay_us))
+			i2c->adap.gpio_arbit->slew_delay_us = 10;
+		if (of_property_read_u32(np, "bus-arbitration-wait-retry-us",
+				&i2c->adap.gpio_arbit->wait_retry_us))
+			i2c->adap.gpio_arbit->wait_retry_us = 2000;
+		if (of_property_read_u32(np, "bus-arbitration-wait-free-us",
+				&i2c->adap.gpio_arbit->wait_free_us))
+			i2c->adap.gpio_arbit->wait_free_us = 50000;
+	} else
+		i2c->adap.gpio_arbit->arbitrate = 0;
 }
 #else
 static void
@@ -1146,6 +1032,7 @@ static int s3c24xx_i2c_probe(struct platform_device *pdev)
 {
 	struct s3c24xx_i2c *i2c;
 	struct s3c2410_platform_i2c *pdata = NULL;
+	struct i2c_gpio_arbit *arbit = NULL;
 	struct resource *res;
 	int ret;
 
@@ -1169,11 +1056,12 @@ static int s3c24xx_i2c_probe(struct platform_device *pdev)
 		goto err_noclk;
 	}
 
-	i2c->quirks = s3c24xx_get_device_quirks(pdev);
-	if (pdata)
-		memcpy(i2c->pdata, pdata, sizeof(*pdata));
-	else
-		s3c24xx_i2c_parse_dt(pdev->dev.of_node, i2c);
+	/* Arbitration parameters */
+	arbit = devm_kzalloc(&pdev->dev, sizeof(*arbit), GFP_KERNEL);
+	if (!arbit) {
+		ret = -ENOMEM;
+		goto err_noclk;
+	}
 
 	strlcpy(i2c->adap.name, "s3c2410-i2c", sizeof(i2c->adap.name));
 	i2c->adap.owner   = THIS_MODULE;
@@ -1181,6 +1069,13 @@ static int s3c24xx_i2c_probe(struct platform_device *pdev)
 	i2c->adap.retries = 2;
 	i2c->adap.class   = I2C_CLASS_HWMON | I2C_CLASS_SPD;
 	i2c->tx_setup     = 50;
+	i2c->adap.gpio_arbit = arbit;
+
+	i2c->quirks = s3c24xx_get_device_quirks(pdev);
+	if (pdata)
+		memcpy(i2c->pdata, pdata, sizeof(*pdata));
+	else
+		s3c24xx_i2c_parse_dt(pdev->dev.of_node, i2c);
 
 	init_waitqueue_head(&i2c->wait);
 
@@ -1231,6 +1126,13 @@ static int s3c24xx_i2c_probe(struct platform_device *pdev)
 
 	i2c->adap.algo_data = i2c;
 	i2c->adap.dev.parent = &pdev->dev;
+
+	/* inititalise the gpio */
+	if (i2c->pdata->cfg_gpio)
+		i2c->pdata->cfg_gpio(to_platform_device(i2c->dev));
+	else
+		if (s3c24xx_i2c_parse_dt_gpio(i2c))
+			return -EINVAL;
 
 	/* initialise the i2c controller */
 
@@ -1331,7 +1233,6 @@ static int s3c24xx_i2c_remove(struct platform_device *pdev)
 	iounmap(i2c->regs);
 
 	release_resource(i2c->ioarea);
-	s3c24xx_i2c_dt_gpio_free(i2c);
 	kfree(i2c->ioarea);
 
 	return 0;
@@ -1344,7 +1245,6 @@ static int s3c24xx_i2c_suspend_noirq(struct device *dev)
 	struct s3c24xx_i2c *i2c = platform_get_drvdata(pdev);
 
 	i2c->suspended = 1;
-	s3c24xx_i2c_dt_gpio_free(i2c);
 
 	return 0;
 }
