@@ -1161,7 +1161,6 @@ static int __devinit exynos_dp_probe(struct platform_device *pdev)
 			"exynos-dp", dp);
 	if (ret) {
 		dev_err(&pdev->dev, "failed to request irq\n");
-		goto err_gpio;
 	}
 
 	platform_set_drvdata(pdev, dp);
@@ -1170,6 +1169,9 @@ static int __devinit exynos_dp_probe(struct platform_device *pdev)
 
 	exynos_display_attach_panel(EXYNOS_DRM_DISPLAY_TYPE_FIMD, &dp_panel_ops,
 			dp);
+
+	if (exynos_dp_detect_hpd(dp))
+		schedule_work(&dp->hotplug_work);
 
 	return 0;
 
