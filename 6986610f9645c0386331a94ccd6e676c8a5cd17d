@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAASH///qM\u003d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2012-12-13T23:03:04Z",
+      "side": 1,
+      "message": "This should be on the format:\n\nSigned-off-by: Full Name \u003cemail@address.com\u003e",
+      "revId": "6986610f9645c0386331a94ccd6e676c8a5cd17d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
