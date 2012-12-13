@@ -987,7 +987,8 @@ static void exynos_dp_hotplug(struct work_struct *work)
 	exynos_dp_config_video(dp);
 
 out:
-	drm_helper_hpd_irq_event(dp->drm_dev);
+	if (dp->drm_dev)
+		drm_helper_hpd_irq_event(dp->drm_dev);
 }
 
 static int exynos_dp_power_off(struct exynos_dp_device *dp)
@@ -1012,6 +1013,9 @@ static int exynos_dp_power_on(struct exynos_dp_device *dp)
 	clk_enable(dp->clock);
 
 	exynos_dp_init_dp(dp);
+
+	if (dp->irq < 0 && !exynos_dp_detect_hpd(dp))
+		schedule_work(&dp->hotplug_work);
 
 	return 0;
 }
@@ -1140,12 +1144,6 @@ static int __devinit exynos_dp_probe(struct platform_device *pdev)
 		irqflags = 0;
 	}
 
-	if (dp->irq < 0) {
-		dev_err(&pdev->dev, "failed to get irq\n");
-		ret = -ENODEV;
-		goto err_gpio;
-	}
-
 	dp->training_type = pdata->training_type;
 	dp->video_info = pdata->video_info;
 	if (pdata->phy_init) {
@@ -1157,11 +1155,13 @@ static int __devinit exynos_dp_probe(struct platform_device *pdev)
 
 	INIT_WORK(&dp->hotplug_work, exynos_dp_hotplug);
 
-	ret = request_irq(dp->irq, exynos_dp_irq_handler, irqflags,
-			"exynos-dp", dp);
-	if (ret) {
-		dev_err(&pdev->dev, "failed to request irq\n");
-		goto err_gpio;
+	if (dp->irq > 0) {
+		ret = request_irq(dp->irq, exynos_dp_irq_handler, irqflags,
+				"exynos-dp", dp);
+		if (ret) {
+			dev_err(&pdev->dev, "failed to request irq\n");
+			goto err_gpio;
+		}
 	}
 
 	platform_set_drvdata(pdev, dp);
