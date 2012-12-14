@@ -194,6 +194,7 @@ static int exynos5250_check_lot_id(struct samsung_asv *asv_info)
 	char lot_id[6];
 
 	lid_reg = __raw_readl(LOT_ID_REG);
+	pr_info("ASV: LOT_ID_REG reports %08x\n", lid_reg);
 
 	for (i = 0; i < 32; i++) {
 		tmp = (lid_reg >> i) & 0x1;
@@ -381,6 +382,7 @@ static int exynos5250_asv_init(void)
 		return -ENOMEM;
 
 	chip_id = __raw_readl(CHIP_ID_REG);
+	pr_info("ASV: CHIP_ID (0x10000004) reports %08x\n", chip_id);
 	exynos_asv->package_id = chip_id; /* Store PKG_ID */
 
 	/* If Speed group is fused then retrieve it from there */
@@ -389,6 +391,9 @@ static int exynos5250_asv_init(void)
 		u32 exynos_mod_sp;
 		s32 exynos_cal_asv;
 		u32 mif_id;
+
+		/* HACK: check lot ID just to get the printout */
+		exynos5250_check_lot_id(exynos_asv);
 
 		/* Get the main ASV speed group */
 		exynos_orig_sp = (chip_id >> ORIG_SG_OFFSET) & ORIG_SG_MASK;
@@ -405,6 +410,7 @@ static int exynos5250_asv_init(void)
 
 		/* Get the MIF ASV speed group */
 		mif_id = __raw_readl(MIF_ID_REG);
+		pr_info("ASV: MIF_ID (0x10000008) reports %08x\n", mif_id);
 
 		exynos_orig_sp = (mif_id >> MIF_ORIG_SG_OFFSET) & MIF_ORIG_SG_MASK;
 		exynos_mod_sp = (mif_id >> MIF_MOD_SG_OFFSET) & MIF_MOD_SG_MASK;
