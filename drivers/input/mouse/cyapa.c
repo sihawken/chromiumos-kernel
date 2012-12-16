@@ -1196,15 +1196,27 @@ static int cyapa_check_fw(struct cyapa *cyapa, const struct firmware *fw)
 	return 0;
 }
 
-static int cyapa_firmware(struct cyapa *cyapa)
+static int cyapa_firmware(struct cyapa *cyapa, const char *buf)
 {
 	struct device *dev = &cyapa->client->dev;
 	int ret;
 	const struct firmware *fw;
-	const char *fw_name = CYAPA_FW_NAME;
+	const char *fw_name = buf;
 	int i;
 
-	ret = request_firmware(&fw, CYAPA_FW_NAME, dev);
+	/* Do not allow paths that step out of /lib/firmware  */
+	if (strstr(buf, "../") != NULL)
+		return -EINVAL;
+
+	ret = request_firmware(&fw, fw_name, dev);
+
+	if (ret) {
+		dev_warn(dev, "Could not load firmware from %s %d\n",
+			 fw_name, ret);
+		fw_name = CYAPA_FW_NAME;
+		ret = request_firmware(&fw, fw_name, dev);
+	}
+
 	if (ret) {
 		dev_err(dev, "Could not load firmware from %s, %d\n",
 			  fw_name, ret);
@@ -1344,7 +1356,7 @@ static ssize_t cyapa_update_fw_store(struct device *dev,
 	struct cyapa *cyapa = dev_get_drvdata(dev);
 	int ret;
 
-	ret = cyapa_firmware(cyapa);
+	ret = cyapa_firmware(cyapa, buf);
 	if (ret)
 		dev_err(dev, "firmware update failed, %d\n", ret);
 	else
