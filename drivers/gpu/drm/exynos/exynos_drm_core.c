@@ -42,14 +42,13 @@ struct dma_iommu_mapping *exynos_drm_common_mapping;
 static int exynos_drm_subdrv_probe(struct drm_device *dev,
 					struct exynos_drm_subdrv *subdrv)
 {
+	int ret;
 	struct drm_encoder *encoder;
 	struct drm_connector *connector;
 
 	DRM_DEBUG_DRIVER("%s\n", __FILE__);
 
 	if (subdrv->probe) {
-		int ret;
-
 		/*
 		 * this probe callback would be called by sub driver
 		 * after setting of all resources to this sub driver,
@@ -87,6 +86,15 @@ static int exynos_drm_subdrv_probe(struct drm_device *dev,
 
 	subdrv->encoder = encoder;
 	subdrv->connector = connector;
+
+	if (subdrv->display->panel_ops->attach_connector) {
+		ret = subdrv->display->panel_ops->attach_connector(
+				subdrv->display->panel_ctx, connector);
+		if (ret) {
+			DRM_ERROR("Attach connector to panel failed %d\n", ret);
+			return ret;
+		}
+	}
 
 	return 0;
 }

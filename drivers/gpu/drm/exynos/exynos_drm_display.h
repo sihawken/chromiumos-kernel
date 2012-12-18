@@ -18,6 +18,7 @@
  * Callbacks used to manipulate the panel (DP/HDMI/MIPI)
  *
  * @subdrv_probe: Used to associate drm_dev with panel context
+ * @attach_connector: Attaches the connector to the panel context
  * @is_connected: Returns true if the panel is connected
  * @get_edid: Returns an edid with mode data from the panel
  * @check_timing: Returns 0 if the given timing is valid for the panel
@@ -28,9 +29,11 @@
  * @commit: Commits changes to the panel from mode_set
  * @apply: Same as commit in most cases
  * @get_max_res: Returns the maximum resolution in width/height
+ * @set_property: Sets a connector property on the panel
  */
 struct exynos_panel_ops {
 	int (*subdrv_probe)(void *ctx, struct drm_device *drm_dev);
+	int (*attach_connector)(void *ctx, struct drm_connector *connector);
 	bool (*is_connected)(void *ctx);
 	struct edid *(*get_edid)(void *ctx, struct drm_connector *connector);
 	int (*check_timing)(void *ctx, void *timing);
@@ -44,6 +47,7 @@ struct exynos_panel_ops {
 	void (*apply)(void *ctx);
 	void (*get_max_res)(void *ctx, unsigned int *width,
 				unsigned int *height);
+	int (*set_property)(void *ctx, struct drm_property *prop, uint64_t val);
 };
 
 /*
