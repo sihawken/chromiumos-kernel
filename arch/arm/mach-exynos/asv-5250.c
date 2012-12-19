@@ -36,6 +36,15 @@
 #define MOD_SG_OFFSET		21
 #define MOD_SG_MASK		0x7
 
+#define FUSED_MIF_VOL_LOCK_OFFSET       7
+#define FUSED_INT_VOL_LOCK_OFFSET       8
+#define FUSED_G3D_VOL_LOCK_OFFSET       9
+#define FUSED_ARM_VOL_LOCK_OFFSET       10
+
+#define FUSED_ARM_800_LOCK_INDEX	9
+#define FUSED_ARM_1000_LOCK_INDEX	7
+#define FUSED_ARM_1100_LOCK_INDEX	6
+
 #define DEFAULT_MIF_ASV_GROUP	0
 
 #define ABB_MODE_BYPASS		255
@@ -72,6 +81,11 @@ unsigned int exynos_result_of_asv;
 unsigned int exynos_result_mif_asv;
 bool exynos_lot_id;
 bool exynos_lot_is_nzvpu;
+bool int_vol_lock;
+bool g3d_vol_lock;
+static bool arm_800_vol_lock;
+static bool arm_1000_vol_lock;
+static bool arm_1100_vol_lock;
 
 /* ASV group voltage table */
 #define CPUFREQ_LEVEL_END	(16)
@@ -164,8 +178,19 @@ const unsigned int exynos5250_cpufreq_get_asv(unsigned int index)
 	unsigned int asv_group = exynos_result_of_asv;
 	if (exynos_lot_id)
 		return asv_voltage_special[index][asv_group];
-	else
+	else {
+		if (arm_800_vol_lock)
+			index = min_t(unsigned int, index,
+				FUSED_ARM_800_LOCK_INDEX);
+		else if (arm_1000_vol_lock)
+				index = min_t(unsigned int, index,
+					FUSED_ARM_1000_LOCK_INDEX);
+		else if (arm_1100_vol_lock)
+				index = min_t(unsigned int, index,
+					FUSED_ARM_1100_LOCK_INDEX);
+
 		return asv_voltage[index][asv_group];
+	}
 }
 
 char *special_lot_id_list[] = {
@@ -366,6 +391,9 @@ static int exynos5250_asv_init(void)
 
 	printk(KERN_INFO  "EXYNOS5250: Adaptive Support Voltage init\n");
 
+	int_vol_lock = false;
+	g3d_vol_lock = false;
+
 	exynos_asv = kzalloc(sizeof(struct samsung_asv), GFP_KERNEL);
 	if (!exynos_asv)
 		return -ENOMEM;
@@ -391,6 +419,19 @@ static int exynos5250_asv_init(void)
 		exynos_result_of_asv = exynos_cal_asv;
 		pr_info("EXYNOS5250: ORIG: %d MOD: %d RESULT: %d\n",
 			exynos_orig_sp, exynos_mod_sp, exynos_result_of_asv);
+
+		if ((chip_id >> FUSED_INT_VOL_LOCK_OFFSET) & 0x1)
+			int_vol_lock = true;
+
+		if ((chip_id >> FUSED_G3D_VOL_LOCK_OFFSET) & 0x1)
+			g3d_vol_lock = true;
+
+		if (((chip_id >> FUSED_ARM_VOL_LOCK_OFFSET) & 0x3) == 0x1)
+			arm_800_vol_lock = true;
+		else if (((chip_id >> FUSED_ARM_VOL_LOCK_OFFSET) & 0x3) == 0x2)
+				arm_1000_vol_lock = true;
+		else if (((chip_id >> FUSED_ARM_VOL_LOCK_OFFSET) & 0x3) == 0x3)
+				arm_1100_vol_lock = true;
 
 		/* Always use the default MIF ASV GROUP */
 		exynos_result_mif_asv = DEFAULT_MIF_ASV_GROUP;
