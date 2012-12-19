@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "AAAATH//+Eo\u003d",
+        "filename": "arch/arm/mach-exynos/asv-5250.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 406,
+      "author": {
+        "id": 1001223
+      },
+      "writtenOn": "2012-12-19T07:42:01Z",
+      "side": 1,
+      "message": "Will do",
+      "parentUuid": "AAAATH//+88\u003d",
+      "revId": "d44e7153f75b0cad8ed54f5876b5caca53e838d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAATH//+9M\u003d",
         "filename": "arch/arm/mach-exynos/asv-5250.c",
         "patchSetId": 2
@@ -36,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "AAAATH//+Eg\u003d",
+        "filename": "arch/arm/mach-exynos/asv-5250.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 416,
+      "author": {
+        "id": 1001223
+      },
+      "writtenOn": "2012-12-19T07:42:01Z",
+      "side": 1,
+      "message": "For the LPDDR3 I probably should. But for the DDR3 shouldn\u0027t matter. I will initialize it.\n\nThere are only 2 MIF groups 0 and 1. I\u0027ll add a WARN_ON.",
+      "parentUuid": "AAAATH//+9M\u003d",
+      "revId": "d44e7153f75b0cad8ed54f5876b5caca53e838d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAATH//++E\u003d",
         "filename": "arch/arm/mach-exynos/asv-5250.c",
         "patchSetId": 2
@@ -47,6 +83,24 @@
       "writtenOn": "2012-12-18T17:44:47Z",
       "side": 1,
       "message": "Ugh, I really don\u0027t like this code for a few reasons.\n\n* We\u0027re actually _raising_ the voltage for ASV rather than lowering it.  That means that up until the point that this code is running that the voltage is wrong, isn\u0027t it?  I\u0027ll file a bug for this.\n* The reason we need the regulator code here is confusing.  I think it\u0027s because the rest of the ASV code only ever adjusts the voltage when it changes the clock and we never change the memory clock.  Let\u0027s move regulator bit to its own function with a good description.  See overall changelist comments.",
+      "revId": "d44e7153f75b0cad8ed54f5876b5caca53e838d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAATH//+EY\u003d",
+        "filename": "arch/arm/mach-exynos/asv-5250.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 418,
+      "author": {
+        "id": 1001223
+      },
+      "writtenOn": "2012-12-19T07:42:01Z",
+      "side": 1,
+      "message": "1) DMC h/w engineer is going to confirm if it is OK to change the MIF voltage at early kernel bootup (within 5 secs).\n2) I\u0027ll create a separate function.",
+      "parentUuid": "AAAATH//++E\u003d",
       "revId": "d44e7153f75b0cad8ed54f5876b5caca53e838d0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
