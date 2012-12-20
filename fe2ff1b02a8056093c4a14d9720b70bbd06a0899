@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAT3///m4\u003d",
+        "filename": "drivers/gpu/drm/exynos/exynos_drm_crtc.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2012-12-20T20:01:46Z",
+      "side": 1,
+      "message": "I don\u0027t think you should do this work yourself. IMO a linked list would be more future safe.",
+      "revId": "fe2ff1b02a8056093c4a14d9720b70bbd06a0899",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAT3///ng\u003d",
+        "filename": "drivers/gpu/drm/exynos/exynos_drm_crtc.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 560,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2012-12-20T20:01:46Z",
+      "side": 1,
+      "message": "You lost me a bit here. Shouldn\u0027t this just be a simple shift of all elements. It seems like you\u0027re skipping the middle element and going right to the end.",
+      "revId": "fe2ff1b02a8056093c4a14d9720b70bbd06a0899",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
