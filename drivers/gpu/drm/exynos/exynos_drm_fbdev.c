@@ -41,11 +41,6 @@
 #define to_exynos_fbdev(x)	container_of(x, struct exynos_drm_fbdev,\
 				drm_fb_helper)
 
-struct exynos_drm_fbdev {
-	struct drm_fb_helper		drm_fb_helper;
-	struct exynos_drm_gem_obj	*exynos_gem_obj;
-};
-
 static int
 exynos_drm_fb_mmap(struct fb_info *info, struct vm_area_struct * vma)
 {
@@ -100,7 +95,6 @@ static void exynos_drm_fbdev_update(struct drm_fb_helper *helper,
 static int exynos_drm_fbdev_create(struct drm_fb_helper *helper,
 				    struct drm_fb_helper_surface_size *sizes)
 {
-	struct exynos_drm_fbdev *exynos_fbdev = to_exynos_fbdev(helper);
 	struct exynos_drm_gem_obj *exynos_gem_obj;
 	struct exynos_drm_fb *exynos_fb;
 	struct drm_device *dev = helper->dev;
@@ -139,8 +133,6 @@ static int exynos_drm_fbdev_create(struct drm_fb_helper *helper,
 		ret = PTR_ERR(exynos_gem_obj);
 		goto out;
 	}
-
-	exynos_fbdev->exynos_gem_obj = exynos_gem_obj;
 
 	/* RGB formats use only one buffer */
 	exynos_fb = exynos_drm_fb_init(dev, &mode_cmd, &exynos_gem_obj);
@@ -210,7 +202,6 @@ static struct drm_fb_helper_funcs exynos_drm_fb_helper_funcs = {
 
 int exynos_drm_fbdev_init(struct drm_device *dev)
 {
-	struct exynos_drm_fbdev *fbdev;
 	struct exynos_drm_private *private = dev->dev_private;
 	struct drm_fb_helper *helper;
 	unsigned int num_crtc;
@@ -221,13 +212,12 @@ int exynos_drm_fbdev_init(struct drm_device *dev)
 	if (!dev->mode_config.num_crtc || !dev->mode_config.num_connector)
 		return 0;
 
-	fbdev = kzalloc(sizeof(*fbdev), GFP_KERNEL);
-	if (!fbdev) {
+	helper = kzalloc(sizeof(*helper), GFP_KERNEL);
+	if (!helper) {
 		DRM_ERROR("failed to allocate drm fbdev.\n");
 		return -ENOMEM;
 	}
 
-	private->fb_helper = helper = &fbdev->drm_fb_helper;
 	helper->funcs = &exynos_drm_fb_helper_funcs;
 
 	num_crtc = dev->mode_config.num_crtc;
@@ -251,14 +241,15 @@ int exynos_drm_fbdev_init(struct drm_device *dev)
 		goto err_setup;
 	}
 
+	private->fb_helper = helper;
+
 	return 0;
 
 err_setup:
 	drm_fb_helper_fini(helper);
 
 err_init:
-	private->fb_helper = NULL;
-	kfree(fbdev);
+	kfree(helper);
 
 	return ret;
 }
@@ -297,18 +288,12 @@ static void exynos_drm_fbdev_destroy(struct drm_device *dev,
 void exynos_drm_fbdev_fini(struct drm_device *dev)
 {
 	struct exynos_drm_private *private = dev->dev_private;
-	struct exynos_drm_fbdev *fbdev;
 
 	if (!private || !private->fb_helper)
 		return;
 
-	fbdev = to_exynos_fbdev(private->fb_helper);
-
-	if (fbdev->exynos_gem_obj)
-		exynos_drm_gem_destroy(fbdev->exynos_gem_obj);
-
 	exynos_drm_fbdev_destroy(dev, private->fb_helper);
-	kfree(fbdev);
+	kfree(private->fb_helper);
 	private->fb_helper = NULL;
 }
 
