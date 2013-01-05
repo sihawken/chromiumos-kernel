@@ -16,6 +16,24 @@
       "revId": "2523a4d83e2a97115a85351b65c23b9a17edeeeb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAVH//+Z4\u003d",
+        "filename": "drivers/gpu/drm/exynos/exynos_drm_fbdev.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2013-01-05T08:43:38Z",
+      "side": 1,
+      "message": "Can we leave it for now?  This is going away in a later patch anyway.",
+      "parentUuid": "AAAAVH//+nE\u003d",
+      "revId": "2523a4d83e2a97115a85351b65c23b9a17edeeeb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
