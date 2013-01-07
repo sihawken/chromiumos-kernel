@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAVH//94g\u003d",
+        "filename": "drivers/gpu/drm/exynos/exynos_drm_crtc.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2013-01-07T21:31:05Z",
+      "side": 1,
+      "message": "I really think you\u0027d be better off using a list or kfifo instead of reinventing the wheel.",
+      "revId": "e4eee81e37c4da455908965bb573b69ba2137298",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
