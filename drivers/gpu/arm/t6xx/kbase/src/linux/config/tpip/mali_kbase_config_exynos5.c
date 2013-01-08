@@ -55,6 +55,8 @@
 
 #include <kbase/src/linux/mali_linux_dvfs_trace.h>
 
+#undef CONFIG_PM_RUNTIME /* HACK: mali PM_RUNTIME is not yet turned on */
+
 #if CONFIG_MALI_UNCACHED == 0
 #error CONFIG_MALI_UNCACHED should equal 1 for Exynos5 support, your scons commandline should contain 'no_syncsets=1'
 #endif
