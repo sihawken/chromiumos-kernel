@@ -31,6 +31,7 @@
 #include "drm_crtc_helper.h"
 #include "drm_fb_helper.h"
 
+#include "exynos_drm.h"
 #include "exynos_drm_drv.h"
 #include "exynos_drm_fb.h"
 #include "exynos_drm_gem.h"
@@ -42,6 +43,10 @@ static int exynos_drm_fb_gem_map(struct exynos_drm_gem_obj *gem_ob)
 	struct drm_gem_object *obj = &gem_ob->base;
 	struct exynos_drm_gem_buf *buf;
 	int ret;
+
+	/* CONTIG object is mapped during gem obj creation */
+	if (!(gem_ob->flags & EXYNOS_BO_NONCONTIG))
+		return 0;
 
 	buf = gem_ob->buffer;
 
@@ -63,6 +68,10 @@ static void exynos_drm_fb_gem_unmap(struct exynos_drm_gem_obj *gem_ob)
 {
 	struct drm_gem_object *obj = &gem_ob->base;
 	struct exynos_drm_gem_buf *buf;
+
+	/* CONTIG object is unmapped at gem obj destruction */
+	if (!(gem_ob->flags & EXYNOS_BO_NONCONTIG))
+		return;
 
 	buf = gem_ob->buffer;
 
