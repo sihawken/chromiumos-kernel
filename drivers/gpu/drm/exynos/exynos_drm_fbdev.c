@@ -142,13 +142,13 @@ static int exynos_drm_fbdev_create(struct drm_fb_helper *helper,
 
 	exynos_fbdev->exynos_gem_obj = exynos_gem_obj;
 
-	exynos_fb = exynos_drm_fb_init(dev, &mode_cmd);
+	/* RGB formats use only one buffer */
+	exynos_fb = exynos_drm_fb_init(dev, &mode_cmd, &exynos_gem_obj);
 	if (IS_ERR_OR_NULL(exynos_fb)) {
 		DRM_ERROR("failed to create drm framebuffer.\n");
 		ret = PTR_ERR(exynos_fb);
 		goto out;
 	}
-	exynos_fb->exynos_gem_obj[0] = exynos_gem_obj;
 
 	helper->fb = &exynos_fb->fb;
 	helper->fbdev = fbi;
@@ -163,7 +163,6 @@ static int exynos_drm_fbdev_create(struct drm_fb_helper *helper,
 		goto out;
 	}
 
-	/* RGB formats use only one buffer */
 	exynos_drm_fbdev_update(helper, helper->fb, exynos_gem_obj,
 			sizes->fb_width, sizes->fb_height);
 

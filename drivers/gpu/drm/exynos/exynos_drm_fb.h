@@ -42,7 +42,9 @@ static inline int exynos_drm_format_num_buffers(uint32_t format)
 }
 
 struct exynos_drm_fb *
-exynos_drm_fb_init(struct drm_device *dev, struct drm_mode_fb_cmd2 *mode_cmd);
+exynos_drm_fb_init(struct drm_device *dev,
+		struct drm_mode_fb_cmd2 *mode_cmd,
+		struct exynos_drm_gem_obj *exynos_gem_obj[]);
 
 /* get memory information of a drm framebuffer */
 struct exynos_drm_gem_buf *

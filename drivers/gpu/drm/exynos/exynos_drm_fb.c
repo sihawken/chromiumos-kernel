@@ -163,10 +163,21 @@ static struct drm_framebuffer_funcs exynos_drm_fb_funcs = {
 	.dirty		= exynos_drm_fb_dirty,
 };
 
+/*
+ * Create and an initialize an exynos_drm_fb.
+ *
+ * The number of gem objects passed must match the number of buffers required
+ * per mode_cmd->pixel_format (as given by exynos_drm_format_num_buffers()).
+ * The caller must take a reference to these gem objects, and these reference
+ * will now be owned by the new exynos_drm_fb.
+ */
 struct exynos_drm_fb *
-exynos_drm_fb_init(struct drm_device *dev, struct drm_mode_fb_cmd2 *mode_cmd)
+exynos_drm_fb_init(struct drm_device *dev,
+		struct drm_mode_fb_cmd2 *mode_cmd,
+		struct exynos_drm_gem_obj *exynos_gem_obj[])
 {
 	struct exynos_drm_fb *exynos_fb;
+	int i, nr;
 	int ret;
 
 	exynos_fb = kzalloc(sizeof(*exynos_fb), GFP_KERNEL);
@@ -178,17 +189,30 @@ exynos_drm_fb_init(struct drm_device *dev, struct drm_mode_fb_cmd2 *mode_cmd)
 	kref_init(&exynos_fb->refcount);
 	INIT_WORK(&exynos_fb->release_work, exynos_drm_fb_release_work_fn);
 
+	nr = exynos_drm_format_num_buffers(mode_cmd->pixel_format);
+	for (i = 0; i < nr; i++) {
+		ret = exynos_drm_fb_gem_map(exynos_gem_obj[i]);
+		if (ret) {
+			DRM_ERROR("Failed to map gem object\n");
+			goto err;
+		}
+
+		exynos_fb->exynos_gem_obj[i] = exynos_gem_obj[i];
+	}
+
 	ret = drm_framebuffer_init(dev, &exynos_fb->fb, &exynos_drm_fb_funcs);
 	if (ret) {
 		DRM_ERROR("failed to initialize framebuffer\n");
-		goto err_init;
+		goto err;
 	}
 
 	drm_helper_mode_fill_fb_struct(&exynos_fb->fb, mode_cmd);
 
 	return exynos_fb;
 
-err_init:
+err:
+	while (--i >= 0)
+		exynos_drm_fb_gem_unmap(exynos_gem_obj[i]);
 	kfree(exynos_fb);
 	return ERR_PTR(ret);
 }
@@ -199,14 +223,10 @@ exynos_user_fb_create(struct drm_device *dev, struct drm_file *file_priv,
 {
 	struct drm_gem_object *obj;
 	struct exynos_drm_fb *exynos_fb;
-	struct exynos_drm_gem_obj *exynos_gem_obj;
+	struct exynos_drm_gem_obj *exynos_gem_obj[MAX_FB_BUFFER];
 	int i, nr, ret = 0;
 
 	DRM_DEBUG_KMS("%s\n", __FILE__);
-
-	exynos_fb = exynos_drm_fb_init(dev, mode_cmd);
-	if (IS_ERR(exynos_fb))
-		return ERR_CAST(exynos_fb);
 
 	nr = exynos_drm_format_num_buffers(mode_cmd->pixel_format);
 	for (i = 0; i < nr; i++) {
@@ -215,35 +235,22 @@ exynos_user_fb_create(struct drm_device *dev, struct drm_file *file_priv,
 		if (!obj) {
 			DRM_ERROR("failed to lookup gem object\n");
 			ret = -ENOENT;
-			goto err_lookup;
+			goto err;
 		}
-		exynos_gem_obj = to_exynos_gem_obj(obj);
+		exynos_gem_obj[i] = to_exynos_gem_obj(obj);
+	}
 
-		ret = exynos_drm_fb_gem_map(exynos_gem_obj);
-		if (ret) {
-			DRM_ERROR("Failed to map gem object\n");
-			goto err_map;
-		}
-
-		/*
-		 * We keep the reference which came from drm_gem_object_lookup.
-		 * It is used to ensure the bo's lifetime is >= the framebuffer.
-		 */
-		exynos_fb->exynos_gem_obj[i] = exynos_gem_obj;
+	exynos_fb = exynos_drm_fb_init(dev, mode_cmd, exynos_gem_obj);
+	if (IS_ERR(exynos_fb)) {
+		ret = PTR_ERR(exynos_fb);
+		goto err;
 	}
 
 	return &exynos_fb->fb;
 
-err_map:
-	drm_gem_object_unreference_unlocked(obj);
-err_lookup:
-	while (--i >= 0) {
-		exynos_gem_obj = exynos_fb->exynos_gem_obj[i];
-		exynos_drm_fb_gem_unmap(exynos_gem_obj);
-		obj = &exynos_gem_obj->base;
-		drm_gem_object_unreference_unlocked(obj);
-	}
-	kfree(exynos_fb);
+err:
+	while (--i >= 0)
+		drm_gem_object_unreference_unlocked(&exynos_gem_obj[i]->base);
 	return ERR_PTR(ret);
 }
 
