@@ -31,6 +31,7 @@
 #include "drm_fb_helper.h"
 #include "drm_crtc_helper.h"
 
+#include "exynos_drm.h"
 #include "exynos_drm_drv.h"
 #include "exynos_drm_fb.h"
 #include "exynos_drm_gem.h"
@@ -44,11 +45,14 @@
 static int
 exynos_drm_fb_mmap(struct fb_info *info, struct vm_area_struct * vma)
 {
+	struct drm_fb_helper *helper = info->par;
+	struct drm_framebuffer *fb = helper->fb;
+	struct exynos_drm_fb *exynos_fb = to_exynos_fb(fb);
+	struct exynos_drm_gem_obj *exynos_gem_obj =
+			exynos_fb->exynos_gem_obj[0];
 	int ret;
 
-	vma->vm_pgoff = 0;
-	ret = dma_mmap_writecombine(info->device, vma, info->screen_base,
-			info->fix.smem_start, vma->vm_end - vma->vm_start);
+	ret = exynos_drm_fb_gem_mmap(exynos_gem_obj, vma);
 	if (ret)
 		printk(KERN_ERR "Remapping memory failed, error: %d\n", ret);
 
@@ -127,8 +131,8 @@ static int exynos_drm_fbdev_create(struct drm_fb_helper *helper,
 
 	size = mode_cmd.pitches[0] * mode_cmd.height;
 
-	/* 0 means to allocate physically continuous memory */
-	exynos_gem_obj = exynos_drm_gem_create(dev, 0, size);
+	/* Allocate physically noncontiguous memory */
+	exynos_gem_obj = exynos_drm_gem_create(dev, EXYNOS_BO_NONCONTIG, size);
 	if (IS_ERR(exynos_gem_obj)) {
 		ret = PTR_ERR(exynos_gem_obj);
 		goto out;

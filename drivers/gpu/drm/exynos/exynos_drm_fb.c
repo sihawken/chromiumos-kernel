@@ -37,6 +37,30 @@
 #include "exynos_drm_gem.h"
 #include "exynos_drm_crtc.h"
 
+static const struct vm_operations_struct exynos_drm_fbdev_vm_ops = {
+	.fault = exynos_drm_gem_fault,
+};
+
+int
+exynos_drm_fb_gem_mmap(struct exynos_drm_gem_obj *exynos_gem_obj,
+		struct vm_area_struct *vma)
+{
+	struct drm_gem_object *gem_obj = &exynos_gem_obj->base;
+	int ret = 0;
+
+	/* Check for valid size. */
+	if (gem_obj->size < vma->vm_end - vma->vm_start)
+		return -EINVAL;
+
+	vma->vm_flags |= VM_RESERVED | VM_IO | VM_MIXEDMAP | VM_DONTEXPAND;
+	vma->vm_ops = &exynos_drm_fbdev_vm_ops;
+	vma->vm_private_data = gem_obj;
+	vma->vm_page_prot =
+			pgprot_writecombine(vm_get_page_prot(vma->vm_flags));
+
+	return ret;
+}
+
 /* Helper functions to push things in/out of the iommu. */
 static int exynos_drm_fb_gem_map(struct exynos_drm_gem_obj *gem_ob)
 {
@@ -59,6 +83,7 @@ static int exynos_drm_fb_gem_map(struct exynos_drm_gem_obj *gem_ob)
 		return -ENOMEM;
 	}
 
+	/* TODO: Use sg_dma_address(sgl) */
 	buf->dma_addr = buf->sgt->sgl->dma_address;
 
 	return 0;
