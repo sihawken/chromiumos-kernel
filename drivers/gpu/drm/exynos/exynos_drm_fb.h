@@ -52,4 +52,8 @@ exynos_drm_fb_buffer(struct exynos_drm_fb *exynos_fb, int index);
 
 void exynos_drm_mode_config_init(struct drm_device *dev);
 
+int
+exynos_drm_fb_gem_mmap(struct exynos_drm_gem_obj *exynos_gem_obj,
+		struct vm_area_struct *vma);
+
 #endif
