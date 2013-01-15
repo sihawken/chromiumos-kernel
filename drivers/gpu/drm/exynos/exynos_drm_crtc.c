@@ -568,11 +568,33 @@ static void exynos_drm_crtc_destroy(struct drm_crtc *crtc)
 {
 	struct exynos_drm_crtc *exynos_crtc = to_exynos_crtc(crtc);
 	struct exynos_drm_private *private = crtc->dev->dev_private;
+	struct drm_framebuffer *fb;
+	struct kds_resource_set *kds;
+	unsigned long flags;
 
 	DRM_DEBUG_KMS("%s\n", __FILE__);
 
-	private->crtc[exynos_crtc->pipe] = NULL;
+	if (atomic_cmpxchg(&exynos_crtc->flip_pending, 1, 0)) {
+		trace_exynos_flip_complete(exynos_crtc->pipe);
 
+		spin_lock_irqsave(&crtc->dev->event_lock, flags);
+		if (exynos_crtc->event) {
+			exynos_drm_crtc_flip_complete(exynos_crtc->event);
+			exynos_crtc->event = NULL;
+		}
+
+		fb = exynos_crtc->current_fb;
+		kds = exynos_crtc->current_kds;
+		spin_unlock_irqrestore(&crtc->dev->event_lock, flags);
+
+		if (fb)
+			exynos_drm_fb_put(to_exynos_fb(fb));
+
+		if (kds)
+			kds_resource_set_release(&kds);
+	}
+
+	private->crtc[exynos_crtc->pipe] = NULL;
 	drm_crtc_cleanup(crtc);
 	kfree(exynos_crtc);
 }
