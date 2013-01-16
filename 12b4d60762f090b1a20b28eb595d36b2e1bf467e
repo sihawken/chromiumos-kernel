@@ -53,6 +53,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAVH//30g\u003d",
+        "filename": "drivers/gpu/drm/exynos/exynos_drm_crtc.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 520,
+      "author": {
+        "id": 1000072
+      },
+      "writtenOn": "2013-01-16T22:02:46Z",
+      "side": 1,
+      "message": "The check above is an optimization to avoid grabbing a spin_lock on every vblank. On most vblanks we don\u0027t have a flip_pending. I can remove it if its confusing.",
+      "parentUuid": "AAAAVH//37I\u003d",
+      "revId": "12b4d60762f090b1a20b28eb595d36b2e1bf467e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAVH//364\u003d",
         "filename": "drivers/gpu/drm/exynos/exynos_drm_crtc.c",
         "patchSetId": 7
@@ -64,6 +82,24 @@
       "writtenOn": "2013-01-16T20:11:51Z",
       "side": 1,
       "message": "I\u0027m not sure why this isn\u0027t a trylock. If it is locked, don\u0027t you want to wait?\n\nI think you might end up delaying frames here since you set flip_pending to false above and then gate re-entrants on flip_pending. So AFAICT, you wont update the image on screen until you get another flip from userspace.",
+      "revId": "12b4d60762f090b1a20b28eb595d36b2e1bf467e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAVH//3y4\u003d",
+        "filename": "drivers/gpu/drm/exynos/exynos_drm_crtc.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 541,
+      "author": {
+        "id": 1000072
+      },
+      "writtenOn": "2013-01-16T22:02:46Z",
+      "side": 1,
+      "message": "This code is here to catch the following scenario:\n\nTwo flips in flight with one flip pending and one flip in the callback.\n\nThe callback can\u0027t update the shadow registers since there is already a pending flip in flight ahead of it. So we do the update here in finish_page_flip.\n\nSo once we\u0027ve flipped the pending fb that is ahead, we update the shadow registers for the next fb.\n\nThis is a rare case but it needs to be handled. It also opens up the chance of some races so we need locks. I think I can reduce the locking.\n\nWorking on next version.",
+      "parentUuid": "AAAAVH//364\u003d",
       "revId": "12b4d60762f090b1a20b28eb595d36b2e1bf467e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
