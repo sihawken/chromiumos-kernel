@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAVH//37o\u003d",
+        "filename": "drivers/gpu/drm/exynos/exynos_drm_crtc.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2013-01-16T20:11:51Z",
+      "side": 1,
+      "message": "Protect with CONFIG_DMA_SHARED_BUFFER_USES_KDS?",
+      "revId": "12b4d60762f090b1a20b28eb595d36b2e1bf467e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAVH//37U\u003d",
+        "filename": "drivers/gpu/drm/exynos/exynos_drm_crtc.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 380,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2013-01-16T20:11:51Z",
+      "side": 1,
+      "message": "I worry about crtc_update/apply taking too long now that the atomic_set has been replaced with the spinlock. I think it might be better to do this outside of the lock.",
+      "revId": "12b4d60762f090b1a20b28eb595d36b2e1bf467e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAVH//37I\u003d",
+        "filename": "drivers/gpu/drm/exynos/exynos_drm_crtc.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 520,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2013-01-16T20:11:51Z",
+      "side": 1,
+      "message": "You check flip_pending unlocked right above this.",
+      "revId": "12b4d60762f090b1a20b28eb595d36b2e1bf467e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAVH//364\u003d",
+        "filename": "drivers/gpu/drm/exynos/exynos_drm_crtc.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 541,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2013-01-16T20:11:51Z",
+      "side": 1,
+      "message": "I\u0027m not sure why this isn\u0027t a trylock. If it is locked, don\u0027t you want to wait?\n\nI think you might end up delaying frames here since you set flip_pending to false above and then gate re-entrants on flip_pending. So AFAICT, you wont update the image on screen until you get another flip from userspace.",
+      "revId": "12b4d60762f090b1a20b28eb595d36b2e1bf467e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
