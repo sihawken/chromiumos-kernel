@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAVH//02o\u003d",
+        "filename": "security/chromiumos/lsm.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2013-01-22T23:25:31Z",
+      "side": 1,
+      "message": "report_load_module might call kmalloc(). You probably want a mutex here instead, or unlock early?",
+      "revId": "2a4c2f151ca5c3a93f9142b244f378b48ecf60c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
