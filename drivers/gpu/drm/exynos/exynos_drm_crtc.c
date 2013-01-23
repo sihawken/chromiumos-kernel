@@ -170,6 +170,102 @@ static void exynos_drm_crtc_update(struct drm_crtc *crtc,
 	exynos_drm_overlay_update(overlay, fb, mode, &pos);
 }
 
+#ifdef CONFIG_DMA_SHARED_BUFFER_USES_KDS
+static void exynos_drm_crtc_wait_and_release_kds(
+		struct exynos_drm_flip_desc *desc)
+{
+	struct exynos_drm_fb *exynos_fb;
+	struct exynos_drm_gem_obj *gem_ob;
+	struct dma_buf *buf;
+	unsigned long shared = 0UL;
+	struct kds_resource *resource_list;
+	struct kds_resource_set *resource_set;
+
+	/* Release the asynchronous kds resource set straight away */
+	if (desc->kds)
+		kds_resource_set_release(&desc->kds);
+
+	if (!desc->fb)
+		return;
+
+	exynos_fb = to_exynos_fb(desc->fb);
+	gem_ob = (struct exynos_drm_gem_obj *)exynos_fb->exynos_gem_obj[0];
+	buf = gem_ob->base.export_dma_buf;
+
+	if (!buf)
+		return;
+
+	/* It's unlikely, but grab a reference to dma_buf if there isn't one */
+	if (!exynos_fb->dma_buf) {
+		get_dma_buf(buf);
+		exynos_fb->dma_buf = buf;
+	}
+	BUG_ON(exynos_fb->dma_buf !=  buf);
+
+	/* Synchronously wait for the frame to render */
+	resource_list = get_dma_buf_kds_resource(buf);
+	resource_set = kds_waitall(1, &shared, &resource_list,
+			msecs_to_jiffies(1000));
+	if (IS_ERR(resource_set)) {
+		DRM_ERROR("kds_waitall failed with ret=%ld\n",
+				PTR_ERR(resource_set));
+		return;
+	} else if (!resource_set) {
+		DRM_ERROR("kds_waitall timed out\n");
+		return;
+	}
+
+	/* Clean up the remaining resource so we're not holding onto anything */
+	kds_resource_set_release(&resource_set);
+}
+
+static void exynos_drm_crtc_release_flips(struct drm_crtc *crtc)
+{
+	struct exynos_drm_crtc *exynos_crtc = to_exynos_crtc(crtc);
+	struct exynos_drm_flip_desc *cur_desc = &exynos_crtc->scanout_desc;
+	struct exynos_drm_flip_desc next_desc;
+
+	/* Release the kds resource set on the current frame */
+	if (cur_desc->kds)
+		kds_resource_set_release(&cur_desc->kds);
+
+	/* If there aren't any pending frames, be merry and exit */
+	if (!kfifo_len(&exynos_crtc->flip_fifo))
+		return;
+
+	/* Loop through the fifo and drop all frames except the last */
+	while (kfifo_len(&exynos_crtc->flip_fifo) > 1) {
+		BUG_ON(!kfifo_get(&exynos_crtc->flip_fifo, &next_desc));
+
+		if (next_desc.fb)
+			exynos_drm_fb_put(to_exynos_fb(next_desc.fb));
+		if (next_desc.kds)
+			kds_resource_set_release(&next_desc.kds);
+	}
+
+	/* Now we'll promote the pending frame to front */
+	BUG_ON(!kfifo_get(&exynos_crtc->flip_fifo, &next_desc));
+	BUG_ON(kfifo_len(&exynos_crtc->flip_fifo));
+
+	atomic_xchg(&exynos_crtc->flip_pending, 0);
+
+	exynos_drm_crtc_wait_and_release_kds(&next_desc);
+
+	if (next_desc.fb) {
+		to_exynos_fb(next_desc.fb)->rendered = true;
+		exynos_drm_crtc_update(crtc, next_desc.fb);
+		exynos_drm_crtc_apply(crtc);
+		to_exynos_fb(next_desc.fb)->prepared = true;
+	}
+
+	/* Purge the current frame, we don't need it any longer */
+	if (cur_desc->fb)
+		exynos_drm_fb_put(to_exynos_fb(cur_desc->fb));
+
+	*cur_desc = next_desc;
+}
+#endif
+
 static void exynos_drm_crtc_dpms(struct drm_crtc *crtc, int mode)
 {
 	struct drm_device *dev = crtc->dev;
@@ -195,6 +291,9 @@ static void exynos_drm_crtc_dpms(struct drm_crtc *crtc, int mode)
 	case DRM_MODE_DPMS_OFF:
 		exynos_drm_fn_encoder(crtc, &mode,
 				exynos_drm_encoder_crtc_dpms);
+#ifdef CONFIG_DMA_SHARED_BUFFER_USES_KDS
+		exynos_drm_crtc_release_flips(crtc);
+#endif
 		exynos_crtc->dpms = mode;
 		break;
 	default:
