@@ -467,6 +467,33 @@ static void sysrq_handle_cros_xkey(int key)
 	}
 }
 
+static void sysrq_handle_cros_ykey(int key)
+{
+	struct task_struct *g, *t;
+	pr_warn("================ DUMP ALL THREADS ==============\n");
+	do_each_thread(g, t) {
+		unsigned long bp;
+	        unsigned long stack;
+
+	        //bp = stack_frame(t, NULL);
+		pr_warn("#### %d/%d/%s parent %d/%s state %d ####\n", t->pid, t->tgid, t->comm,t->parent->pid,t->parent->comm,t->state);
+		sched_show_task(t);
+		touch_all_softlockup_watchdogs();
+	} while_each_thread(g, t);
+
+	pr_warn("================ DUMP DONE ==============\n");
+	/* Delay for a bit to give time for sync to complete */
+	mdelay(1000);
+	panic("ChromeOS Y Key");
+}
+
+static struct sysrq_key_op sysrq_cros_ykey = {
+	.handler	= sysrq_handle_cros_ykey,
+	.help_msg	= "Cros-dump-all",
+	.action_msg	= "Cros dump all threads and panic",
+	.enable_mask	= SYSRQ_ENABLE_CROS_YKEY,
+};
+
 static struct sysrq_key_op sysrq_cros_xkey = {
 	.handler	= sysrq_handle_cros_xkey,
 	.help_msg	= "Cros-dump-and-crash",
@@ -532,8 +559,7 @@ static struct sysrq_key_op *sysrq_key_table[36] = {
 	 * is the dump and crash key.
 	 */
 	&sysrq_cros_xkey,		/* x */
-	/* y: May be registered on sparc64 for global register dump */
-	NULL,				/* y */
+	&sysrq_cros_ykey,		/* y */
 	&sysrq_ftrace_dump_op,		/* z */
 };
 
