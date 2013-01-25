@@ -45,18 +45,47 @@ static int exynos_pd_power(struct generic_pm_domain *domain, bool power_on)
 	pd = container_of(domain, struct exynos_pm_domain, pd);
 	base = pd->base;
 
-	/*
-	 * TODO: It is found that the CLK SRC register gets modified when
-	 * we power off the pd of gsc/mfc/isp/disp1. This happens only after
-	 * the system is suspended and resumed and not before that. The
-	 * following fix is a temporary workaround which will be removed
-	 * once the exact issue is found and fixed in the hardware.
-	 */
 	if (!power_on) {
-		/*  save clock source register */
+		/*
+		 * According to suggested power down sequence we must set
+		 * EXYNOS5_CMU_RESET_ISP_SYS_PWR_REG before turning off the
+		 * isp_pd (AKA ISP Block Power Off).  It apperas that if we
+		 * don't do this some units will hang on the final instruction
+		 * during suspend.
+		 *
+		 * TODO: This is a bit nasty since registers in this range
+		 * are supposed to be setup by exynos4_sys_powerdown_conf() and
+		 * their values depend on the mode (AFTR vs. LSA. vs SLEEP).
+		 * Luckily we only ever use SLEEP at the moment.
+		 *
+		 * It looks like we need a more complicated system of handling
+		 * registers relating to the ISP that handles whether the ISP
+		 * is actually in use.  Currently the ISP is never in use.
+		 */
+		if (soc_is_exynos5250() && (base == EXYNOS5_ISP_CONFIGURATION))
+			__raw_writel(0x0, EXYNOS5_CMU_RESET_ISP_SYS_PWR_REG);
+
+		/*
+		 * save clock source register
+		 *
+		 * TODO: It is found that the CLK SRC register gets modified
+		 * when we power off the pd of gsc/mfc/isp/disp1. This happens
+		 * only after the system is suspended and resumed and not
+		 * before that. The following fix is a temporary workaround
+		 * which will be removed once the exact issue is found and
+		 * fixed in the hardware.
+		 */
 		tmp = __raw_readl(EXYNOS5_CLKSRC_TOP3);
 	}
 
+	/*
+	 * TODO: It seems unlikely that this is right for all power domains.
+	 * The value of S5P_INT_LOCAL_PWR_EN is 0x07 but many registers (like
+	 * ISP_ARM_CONFIGURATION) are documented to only have a single bit or
+	 * two bits (so the correct value would be 0x01 or 0x03 for those
+	 * registers).  I guess this works because we don't turn many power
+	 * domains back on (?).
+	 */
 	pwr = power_on ? S5P_INT_LOCAL_PWR_EN : 0;
 	__raw_writel(pwr, base);
 
