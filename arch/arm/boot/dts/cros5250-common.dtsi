@@ -394,10 +394,6 @@
 		status = "disabled";
 	};
 
-	adc@12D10000 {
-		vdd-supply = <&buck5_reg>;
-	};
-
 	dwmmc0@12200000 {
 		supports-highspeed;
 		card-detection-broken;
