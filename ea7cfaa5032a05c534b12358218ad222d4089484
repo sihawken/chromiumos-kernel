@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAVH//wrk\u003d",
+        "filename": "Makefile",
+        "patchSetId": 1
+      },
+      "lineNbr": 624,
+      "author": {
+        "id": 1000072
+      },
+      "writtenOn": "2013-01-28T20:09:01Z",
+      "side": 1,
+      "message": "You shouldn\u0027t be using cc-option here. Just add -Werror directly.\n\nSee Documentation/kbuild/makefiles.txt",
+      "revId": "ea7cfaa5032a05c534b12358218ad222d4089484",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
