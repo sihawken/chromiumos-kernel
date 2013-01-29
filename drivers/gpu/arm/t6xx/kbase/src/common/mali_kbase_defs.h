@@ -454,6 +454,12 @@ typedef struct kbase_trace
 	u8              flags;
 } kbase_trace;
 
+typedef struct kbasep_kctx_list_element
+{
+	struct list_head link;
+	kbase_context    *kctx;
+} kbasep_kctx_list_element;
+
 struct kbase_device {
 	/** jm_slots is protected by kbasep_js_device_data::runpool_irq::lock */
 	kbase_jm_slot           jm_slots[BASE_JM_MAX_NR_SLOTS];
@@ -585,6 +591,11 @@ struct kbase_device {
 
 	/* Platform specific private data to be accessed by mali_kbase_config_xxx.c only */
 	void                    *platform_context;
+
+	/* List of kbase_contexts created */
+	struct list_head        kctx_list;
+	struct mutex            kctx_list_lock;
+
 #ifdef CONFIG_MALI_T6XX_RT_PM
 	struct delayed_work runtime_pm_workqueue;
 #endif
