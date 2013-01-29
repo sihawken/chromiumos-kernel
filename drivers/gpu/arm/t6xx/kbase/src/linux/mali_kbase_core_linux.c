@@ -954,6 +954,7 @@ static int kbase_open(struct inode *inode, struct file *filp)
 {
 	struct kbase_device *kbdev = NULL;
 	kbase_context *kctx;
+	kbasep_kctx_list_element *element;
 	int ret = 0;
 
 	/* Enforce that the driver is opened with O_CLOEXEC so that execve() automatically
@@ -988,6 +989,20 @@ static int kbase_open(struct inode *inode, struct file *filp)
 	filp->private_data = kctx;
 
 	dev_dbg(kbdev->osdev.dev, "created base context\n");
+
+	element = kzalloc( sizeof(kbasep_kctx_list_element), GFP_KERNEL );
+	if(element)
+	{
+		mutex_lock(&kbdev->kctx_list_lock);
+		element->kctx = kctx;
+		list_add(&element->link, &kbdev->kctx_list);
+		mutex_unlock(&kbdev->kctx_list_lock);
+	}
+	else
+	{
+		/* we don't treat this as a fail - just warn about it */
+		printk(KERN_WARNING KBASE_DRV_NAME "couldn't add kctx to kctx_list\n");
+	}
 	return 0;
 
 out:
@@ -999,6 +1014,24 @@ static int kbase_release(struct inode *inode, struct file *filp)
 {
 	kbase_context *kctx = filp->private_data;
 	struct kbase_device *kbdev = kctx->kbdev;
+	kbasep_kctx_list_element *element, *tmp;
+	mali_bool found_element = MALI_FALSE;
+
+	mutex_lock(&kbdev->kctx_list_lock);
+	list_for_each_entry_safe(element, tmp, &kbdev->kctx_list, link)
+	{
+		if (element->kctx == kctx)
+		{
+			list_del(&element->link);
+			kfree(element);
+			found_element = MALI_TRUE;
+		}
+	}
+	mutex_unlock(&kbdev->kctx_list_lock);
+	if (!found_element)
+	{
+		printk(KERN_WARNING KBASE_DRV_NAME "kctx not in kctx_list\n");
+	}
 
 	ukk_session_term(&kctx->ukk_session);
 	filp->private_data = NULL;
@@ -1586,6 +1619,70 @@ void kbase_synchronize_irqs(kbase_device *kbdev)
 
 #endif /* CONFIG_MALI_NO_MALI */
 
+/** Show callback for the @c gpu_memory sysfs file.
+ *
+ * This function is called to get the contents of the @c gpu_memory sysfs
+ * file. This is a report of current gpu memory usage.
+ *
+ * @param dev  The device this sysfs file is for
+ * @param attr The attributes of the sysfs file
+ * @param buf  The output buffer for the sysfs file contents
+ *
+ * @return The number of bytes output to @c buf.
+ */
+static ssize_t show_gpu_memory(struct device *dev, struct device_attribute *attr, char *buf)
+{
+	ssize_t ret = 0;
+	struct list_head *entry;
+
+	ret += scnprintf(buf+ret, PAGE_SIZE - ret, "Name              cap(pages) usage(pages)\n"
+	                                           "=========================================\n");
+	down(&kbase_dev_list_lock);
+	list_for_each(entry, &kbase_dev_list)
+	{
+		struct kbase_device *kbdev = NULL;
+		kbasep_kctx_list_element *element;
+
+		kbdev = list_entry(entry, struct kbase_device, osdev.entry);
+		/* output the total memory usage and cap for this device */
+		ret += scnprintf(buf+ret, PAGE_SIZE - ret,
+		                 "%-16s  %10u   %10u\n",
+		                 kbdev->osdev.devname,
+		                 kbdev->memdev.usage.max_pages,
+		                 atomic_read(&(kbdev->memdev.usage.cur_pages))
+		                 );
+		mutex_lock(&kbdev->kctx_list_lock);
+		list_for_each_entry( element, &kbdev->kctx_list, link )
+		{
+			/* output the memory usage and cap for each kctx opened on this device */
+			ret += scnprintf(buf+ret, PAGE_SIZE - ret,
+			                 "  %s-0x%p %10u   %10u\n",
+			                 "kctx",
+			                 element->kctx,
+			                 element->kctx->usage.max_pages,
+			                 atomic_read(&(element->kctx->usage.cur_pages))
+			                 );
+		}
+		mutex_unlock(&kbdev->kctx_list_lock);
+	}
+	up(&kbase_dev_list_lock);
+	if( PAGE_SIZE == ret )
+	{
+		/* we attempted to write more than a page full - truncate */
+		buf[PAGE_SIZE-2] = '\n';
+		buf[PAGE_SIZE-1] = '\0';
+		ret = PAGE_SIZE-1;
+	}
+	return ret;
+}
+
+/** The sysfs file @c gpu_memory.
+ *
+ * This is used for obtaining a report of current gpu memory usage.
+ */
+DEVICE_ATTR(gpu_memory, S_IRUGO, show_gpu_memory, NULL );
+
+
 /** Show callback for the @c power_policy sysfs file.
  *
  * This function is called to get the contents of the @c power_policy sysfs
@@ -2088,6 +2185,7 @@ static int kbase_common_device_init(kbase_device *kbdev)
 		/* BASE_HW_ISSUE_8401 */
 		,inited_workaround  = (1u << 8)
 		,inited_pm_runtime_init = (1u << 9)
+		,inited_gpu_memory      = (1u << 10)
 	};
 
 	int inited = 0;
@@ -2164,6 +2262,13 @@ static int kbase_common_device_init(kbase_device *kbdev)
 	}
 	inited |= inited_irqs;
 
+	if (device_create_file(osdev->dev, &dev_attr_gpu_memory))
+	{
+		dev_err(osdev->dev, "Couldn't create gpu_memory sysfs file\n");
+		goto out_partial;
+	}
+	inited |= inited_gpu_memory;
+
 #ifdef CONFIG_MALI_DEBUG
 	if (device_create_file(osdev->dev, &dev_attr_debug_command))
 	{
@@ -2210,6 +2315,9 @@ static int kbase_common_device_init(kbase_device *kbdev)
 		}
 #endif /* CONFIG_MALI_NO_MALI */
 #endif /* CONFIG_MALI_DEBUG */
+		/* intialise the kctx list */
+		mutex_init(&kbdev->kctx_list_lock);
+		INIT_LIST_HEAD(&kbdev->kctx_list);
 		return 0;
 	}
 
@@ -2239,6 +2347,10 @@ out_partial:
 		device_remove_file(kbdev->osdev.dev, &dev_attr_debug_command);
 	}
 #endif /* CONFIG_MALI_DEBUG */
+	if (inited & inited_gpu_memory)
+	{
+		device_remove_file(kbdev->osdev.dev, &dev_attr_gpu_memory);
+	}
 
 	if (inited & inited_js)
 	{
@@ -2449,6 +2561,7 @@ static int kbase_common_device_remove(struct kbase_device *kbdev)
 	device_remove_file(kbdev->osdev.dev, &dev_attr_js_softstop_always);
 	device_remove_file(kbdev->osdev.dev, &dev_attr_debug_command);
 #endif /* CONFIG_MALI_DEBUG */
+	device_remove_file(kbdev->osdev.dev, &dev_attr_gpu_memory);
 
 	kbasep_js_devdata_halt(kbdev);
 	kbase_job_slot_halt(kbdev);

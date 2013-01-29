@@ -34,8 +34,6 @@
 #include <linux/mempool.h>
 #include <linux/mm.h>
 
-atomic_t mali_memory_pages;
-
 struct kbase_page_metadata
 {
 	struct list_head list;
@@ -206,7 +204,7 @@ mali_error kbase_mem_allocator_alloc(kbase_mem_allocator *allocator, u32 nr_page
 	}
 
 	if (i == nr_pages)
-		goto out;
+		return MALI_ERROR_NONE;
 
 	for (; i < nr_pages; i++)
 	{
@@ -228,10 +226,7 @@ mali_error kbase_mem_allocator_alloc(kbase_mem_allocator *allocator, u32 nr_page
 		pages[i] = PFN_PHYS(page_to_pfn(p));
 	}
 
-out:
-	atomic_add(nr_pages, &mali_memory_pages);
 	return MALI_ERROR_NONE;
-
 
 err_out_roll_back:
 	while (i--)
@@ -304,8 +299,6 @@ void kbase_mem_allocator_free(kbase_mem_allocator *allocator, u32 nr_pages, osk_
 			page_count++;
 		}
 	}
-
-	atomic_sub(nr_pages, &mali_memory_pages);
 
 	mutex_lock(&allocator->free_list_lock);
 	list_splice(&new_free_list_items, &allocator->free_list_head);
@@ -875,7 +868,17 @@ mali_error kbase_region_tracker_init(kbase_context *kctx)
 
 mali_error kbase_mem_init(kbase_device * kbdev)
 {
-	CSTD_UNUSED(kbdev);
+	kbasep_mem_device *memdev;
+	u32 max_shared_memory;
+	OSK_ASSERT(kbdev);
+
+	memdev = &kbdev->memdev;
+
+	max_shared_memory = (u32) kbasep_get_config_value(kbdev, kbdev->config_attributes, KBASE_CONFIG_ATTR_MEMORY_OS_SHARED_MAX);
+
+	if (MALI_ERROR_NONE != kbase_mem_usage_init(&memdev->usage, max_shared_memory >> PAGE_SHIFT)) {
+		return MALI_ERROR_FUNCTION_FAILED;
+	}
 
 	if (OSK_SIMULATE_FAILURE(OSK_BASE_MEM))
 	{
@@ -1696,11 +1699,18 @@ mali_error kbase_alloc_phy_pages_helper(struct kbase_va_region *reg, u32 nr_page
 		return MALI_ERROR_OUT_OF_MEMORY;
 	}
 
+	if (MALI_ERROR_NONE != kbase_mem_usage_request_pages(&kctx->kbdev->memdev.usage, nr_pages_requested))
+	{
+		kbase_mem_usage_release_pages(&kctx->usage, nr_pages_requested);
+		return MALI_ERROR_OUT_OF_MEMORY;
+	}
+
 	page_array = kbase_get_phy_pages(reg);
 
 	if (MALI_ERROR_NONE != kbase_mem_allocator_alloc(&kctx->osalloc, nr_pages_requested, page_array + reg->nr_alloc_pages, reg->flags))
 	{
 		kbase_mem_usage_release_pages(&kctx->usage, nr_pages_requested);
+		kbase_mem_usage_release_pages(&kctx->kbdev->memdev.usage, nr_pages_requested);
 		return MALI_ERROR_OUT_OF_MEMORY;
 	}
 
@@ -1747,6 +1757,7 @@ void kbase_free_phy_pages_helper(struct kbase_va_region * reg, u32 nr_pages_to_f
 		kbase_process_page_usage_dec(reg->kctx, nr_pages_to_free);
 	}
 	kbase_mem_usage_release_pages(&reg->kctx->usage, nr_pages_to_free);
+	kbase_mem_usage_release_pages(&reg->kctx->kbdev->memdev.usage, nr_pages_to_free);
 }
 
 /* Frees all allocated pages of a region */

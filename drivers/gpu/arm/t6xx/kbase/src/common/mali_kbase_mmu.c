@@ -267,9 +267,17 @@ osk_phy_addr kbase_mmu_alloc_pgd(kbase_context *kctx)
 	{
 		return 0;
 	}
+	if (MALI_ERROR_NONE != kbase_mem_usage_request_pages(&kctx->kbdev->memdev.usage, 1))
+	{
+		kbase_mem_usage_release_pages(&kctx->usage, 1);
+		return 0;
+	}
+
+
 	if (MALI_ERROR_NONE != kbase_mem_allocator_alloc(kctx->pgd_allocator, 1, &pgd, 0))
 	{
 		kbase_mem_usage_release_pages(&kctx->usage, 1);
+		kbase_mem_usage_release_pages(&kctx->kbdev->memdev.usage, 1);
 		return 0;
 	}
 
@@ -278,6 +286,7 @@ osk_phy_addr kbase_mmu_alloc_pgd(kbase_context *kctx)
 	{
 		kbase_mem_allocator_free(kctx->pgd_allocator, 1, &pgd);
 		kbase_mem_usage_release_pages(&kctx->usage, 1);
+		kbase_mem_usage_release_pages(&kctx->kbdev->memdev.usage, 1);
 		return 0;
 	}
 
@@ -758,6 +767,7 @@ static void mmu_teardown_level(kbase_context *kctx, osk_phy_addr pgd, int level,
 				kbase_mem_allocator_free(kctx->pgd_allocator, 1, &target_pgd);
 				kbase_process_page_usage_dec(kctx, 1);
 				kbase_mem_usage_release_pages(&kctx->usage, 1);
+				kbase_mem_usage_release_pages(&kctx->kbdev->memdev.usage, 1);
 			}
 		}
 	}
@@ -805,6 +815,7 @@ void kbase_mmu_free_pgd(kbase_context *kctx)
 	kbase_mem_allocator_free(kctx->pgd_allocator, 1, &kctx->pgd);
 	kbase_process_page_usage_dec(kctx, 1 );
 	kbase_mem_usage_release_pages(&kctx->usage, 1);
+	kbase_mem_usage_release_pages(&kctx->kbdev->memdev.usage, 1);
 }
 KBASE_EXPORT_TEST_API(kbase_mmu_free_pgd)
 
