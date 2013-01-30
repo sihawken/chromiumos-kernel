@@ -612,7 +612,6 @@ struct kbase_context
 	kbase_os_context        osctx;
 	kbase_jd_context        jctx;
 	kbasep_mem_usage        usage;
-	atomic_t                nonmapped_pages;
 	ukk_session             ukk_session;
 	kbase_mem_allocator     osalloc;
 	kbase_mem_allocator *   pgd_allocator;
@@ -642,9 +641,6 @@ struct kbase_context
 	 * Mutable flags *must* be accessed under jctx.sched_info.ctx.jsctx_mutex
 	 *
 	 * All other flags must be added there */
-
-	spinlock_t         mm_update_lock;
-	struct mm_struct * process_mm;
 };
 
 typedef enum kbase_reg_access_type

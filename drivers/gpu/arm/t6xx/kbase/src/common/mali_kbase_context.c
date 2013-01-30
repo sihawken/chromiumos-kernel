@@ -53,10 +53,6 @@ kbase_context *kbase_create_context(kbase_device *kbdev)
 	atomic_set(&kctx->setup_in_progress, 0);
 	kctx->keep_gpu_powered = MALI_FALSE;
 
-	spin_lock_init(&kctx->mm_update_lock);
-	kctx->process_mm = NULL;
-	atomic_set(&kctx->nonmapped_pages, 0);
-
 	if (MALI_ERROR_NONE != kbase_mem_allocator_init(&kctx->osalloc, MEMPOOL_PAGES))
 	{
 		goto free_kctx;
@@ -187,7 +183,6 @@ void kbase_destroy_context(kbase_context *kctx)
 	{
 		kbase_pm_context_idle(kbdev);
 	}
-	WARN_ON(atomic_read(&kctx->nonmapped_pages) != 0);
 
 	kbase_mem_allocator_term(&kctx->osalloc);
 	vfree(kctx);

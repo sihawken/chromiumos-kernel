@@ -141,13 +141,14 @@ void kbase_mem_allocator_term(kbase_mem_allocator *allocator)
 
 mali_error kbase_mem_allocator_alloc(kbase_mem_allocator *allocator, u32 nr_pages, osk_phy_addr *pages, int flags)
 {
-	struct kbase_page_metadata * md;
-	struct kbase_page_metadata * tmp;
-	struct page * p;
-	void * mp;
+	struct kbase_page_metadata *md;
+	struct kbase_page_metadata *tmp;
+	struct page *p;
+	void *mp;
 	int i;
 	int num_from_free_list;
 	struct list_head from_free_list = LIST_HEAD_INIT(from_free_list);
+	struct mm_struct *mm;
 
 	might_sleep();
 
@@ -205,9 +206,6 @@ mali_error kbase_mem_allocator_alloc(kbase_mem_allocator *allocator, u32 nr_page
 		i++;
 	}
 
-	if (i == nr_pages)
-		goto out;
-
 	for (; i < nr_pages; i++)
 	{
 		p = alloc_page(GFP_HIGHUSER);
@@ -230,6 +228,13 @@ mali_error kbase_mem_allocator_alloc(kbase_mem_allocator *allocator, u32 nr_page
 
 out:
 	atomic_add(nr_pages, &mali_memory_pages);
+	mm = get_task_mm(current);
+	if (mm != NULL)
+	{
+		add_mm_counter(mm, MM_FILEPAGES, nr_pages);
+		mmput(mm);
+	}
+
 	return MALI_ERROR_NONE;
 
 
@@ -250,6 +255,7 @@ void kbase_mem_allocator_free(kbase_mem_allocator *allocator, u32 nr_pages, osk_
 	int page_count = 0;
 	int tofree;
 	LIST_HEAD(new_free_list_items);
+	struct mm_struct *mm;
 
 	OSK_ASSERT(NULL != allocator);
 
@@ -306,6 +312,12 @@ void kbase_mem_allocator_free(kbase_mem_allocator *allocator, u32 nr_pages, osk_
 	}
 
 	atomic_sub(nr_pages, &mali_memory_pages);
+	mm = get_task_mm(current);
+	if (mm != NULL)
+	{
+		add_mm_counter(mm, MM_FILEPAGES, -nr_pages);
+		mmput(mm);
+	}
 
 	mutex_lock(&allocator->free_list_lock);
 	list_splice(&new_free_list_items, &allocator->free_list_head);
@@ -1316,12 +1328,6 @@ mali_error kbase_cpu_free_mapping(struct kbase_va_region *reg, const void *ptr)
 		goto out;
 	}
 
-	/* As the tmem is being unmapped we need to update the pages used by the process */
-	if ( (reg->flags & KBASE_REG_ZONE_MASK) == KBASE_REG_ZONE_TMEM )
-	{
-		kbase_process_page_usage_inc(reg->kctx, map->nr_pages);
-	}
-
 	OSK_DLIST_REMOVE(&reg->map_list, map, link);
 	kfree(map);
 
@@ -1706,11 +1712,6 @@ mali_error kbase_alloc_phy_pages_helper(struct kbase_va_region *reg, u32 nr_page
 
 	reg->nr_alloc_pages += nr_pages_requested;
 
-	if ( (reg->flags & KBASE_REG_ZONE_MASK) == KBASE_REG_ZONE_TMEM)
-	{
-		kbase_process_page_usage_inc(kctx, nr_pages_requested);
-	}
-
 	return MALI_ERROR_NONE;
 }
 
@@ -1742,10 +1743,6 @@ void kbase_free_phy_pages_helper(struct kbase_va_region * reg, u32 nr_pages_to_f
 
 	reg->nr_alloc_pages -= nr_pages_to_free;
 
-	if ( (reg->flags & KBASE_REG_ZONE_MASK) == KBASE_REG_ZONE_TMEM )
-	{
-		kbase_process_page_usage_dec(reg->kctx, nr_pages_to_free);
-	}
 	kbase_mem_usage_release_pages(&reg->kctx->usage, nr_pages_to_free);
 }
 
