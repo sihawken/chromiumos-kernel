@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAVH//t5o\u003d",
+        "filename": "drivers/usb/host/xhci.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 786,
+      "author": {
+        "id": 1002133
+      },
+      "writtenOn": "2013-01-31T18:18:16Z",
+      "side": 1,
+      "message": "I have no idea what this is and whether I should actually have it in this path. Does anyone know?",
+      "revId": "c8f711c64be602eb7786cc92733d9f19b78302d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
