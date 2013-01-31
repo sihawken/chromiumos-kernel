@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "AAAAVH//t04\u003d",
+        "filename": "drivers/usb/host/xhci-pci.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1000016
+      },
+      "writtenOn": "2013-01-31T19:51:46Z",
+      "side": 1,
+      "message": "it would be way nicer to use DMI information to activate that quirk by using dmi_check_system with DMI_MATCH(DMI_PRODUCT_NAME, \"Stout\")\n\nas in drivers/platform/x86/chromeos_laptop.c\nor drivers/usb/host/pci-quirks.c",
+      "revId": "c8f711c64be602eb7786cc92733d9f19b78302d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAVH//t5o\u003d",
         "filename": "drivers/usb/host/xhci.c",
         "patchSetId": 1
