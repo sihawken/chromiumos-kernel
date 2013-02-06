@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAVH//rFg\u003d",
+        "filename": "arch/arm/plat-samsung/adc.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 453,
+      "author": {
+        "id": 1000256
+      },
+      "writtenOn": "2013-02-06T00:12:59Z",
+      "side": 1,
+      "message": "Tried (and failed) a bunch of other ways to do this but this  was the only one I could get to work reliably.  Definitely feels a little hacky to me ... but I wasn\u0027t sure whether I should altogether deprecate the\n\n  vdd-supply \u003d \u0026buck5_reg; \n\nnode and instead just look for \u0027vdd_1v8\u0027 from the top.  Another possible solution might be to name (alias) the pmic to be exynos_pmic and do a regulator_get(pmic_dev, \u0027vdd_1v8\u0027) but I\u0027m not sure if the alias piece will work in this instance?",
+      "revId": "ffcf663d7ab5f80cf0f33c20cb3a804b41f194f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
