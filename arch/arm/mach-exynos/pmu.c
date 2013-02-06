@@ -15,6 +15,7 @@
 #include <linux/bug.h>
 #include <linux/delay.h>
 #include <linux/pm.h>
+#include <linux/watchdog.h>	/* for WDIOF_CARDRESET */
 
 #include <mach/regs-clock.h>
 #include <mach/pmu.h>
@@ -331,6 +332,17 @@ void __iomem *exynos5_list_diable_wfi_wfe[] = {
 	EXYNOS5_FSYS_ARM_OPTION,
 };
 
+#define EXYNOS4_RST_STAT	(S3C_ADDR(0x10020000) + 0x0404)
+#define EXYNOS5_RST_STAT	(S3C_ADDR(0x02180000) + 0x0404)
+#define EXYNOS_WDTRESET		(1 << 20)
+
+/*
+ * exynos_bootstatus is referenced by drivers/watchdog/s3c2410_wdt.c
+ * to support generic WDIOC_GETBOOTSTATUS ioctl.
+ * See Documentation/watchdog/watchdog-api.txt for user API.
+ */
+unsigned int exynos_bootstatus;
+
 static void exynos5_power_off(void)
 {
 	unsigned int tmp;
@@ -450,6 +462,24 @@ static void exynos5250_disable_isp(void)
 	WARN_ON(i == ISP_DISABLE_TRIES);
 }
 
+static void __init exynos_set_bootstatus(const void __iomem *rst_stat_reg)
+{
+	unsigned int rst_stat;
+
+	rst_stat = readl(rst_stat_reg);
+	/* power-on boot  will set bit 16 */
+	/* Watchdog reset will set bit 20 */
+	/* "warm" reboot  will set bit 29 */
+	if (rst_stat & EXYNOS_WDTRESET) {
+		exynos_bootstatus |= WDIOF_CARDRESET;
+		pr_warning("EXYNOS Watchdog timed out - caused last reboot!"
+				"(RST_STAT %#0x)\n", rst_stat);
+
+	}
+
+	/* TODO: are other bits in bootstatus set? (e.g. WDIOF_OVERHEAT) */
+}
+
 static int __init exynos4_pmu_init(void)
 {
 	exynos4_pmu_config = exynos4210_pmu_config;
@@ -457,15 +487,19 @@ static int __init exynos4_pmu_init(void)
 	if (soc_is_exynos4210()) {
 		exynos4_pmu_config = exynos4210_pmu_config;
 		pr_info("EXYNOS4210 PMU Initialize\n");
+		exynos_set_bootstatus(EXYNOS4_RST_STAT);
 	} else if (soc_is_exynos4212()) {
 		exynos4_pmu_config = exynos4212_pmu_config;
 		pr_info("EXYNOS4212 PMU Initialize\n");
+		exynos_set_bootstatus(EXYNOS4_RST_STAT);
 	} else if (soc_is_exynos5250()) {
 		exynos5250_disable_isp();
 
 		exynos4_pmu_config = exynos5250_pmu_config;
 		pm_power_off = exynos5_power_off;
 		pr_info("EXYNOS5250 PMU Initialize\n");
+
+		exynos_set_bootstatus(EXYNOS5_RST_STAT);
 	} else {
 		pr_info("EXYNOS4: PMU not supported\n");
 	}
