@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAVH//qAU\u003d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000016
+      },
+      "writtenOn": "2013-02-06T23:20:25Z",
+      "side": 1,
+      "message": "the bikeshedding minute : add \"dts:\" prefix",
+      "revId": "9e445bb2c1691c6863028141095e0cfcb500a015",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAVH//qAA\u003d",
+        "filename": "arch/arm/boot/dts/exynos5250-spring.dts",
+        "patchSetId": 1
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1000016
+      },
+      "writtenOn": "2013-02-06T23:20:25Z",
+      "side": 1,
+      "message": "probably not ...\nby the way, as the goal of this is probably to hardcode the base IRQ of the sub irqchip instantied by the PMIC, that probably won\u0027t fly.\nWe need to declare a proper interrupt-controller and consult DT gurus.",
+      "revId": "9e445bb2c1691c6863028141095e0cfcb500a015",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
