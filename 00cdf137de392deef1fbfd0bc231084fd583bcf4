@@ -36,6 +36,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAVH//pR0\u003d",
+        "filename": "drivers/mfd/s5m-core.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1000256
+      },
+      "writtenOn": "2013-02-07T23:10:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "AAAAVH//pVg\u003d",
+      "revId": "00cdf137de392deef1fbfd0bc231084fd583bcf4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAVH//pVo\u003d",
         "filename": "drivers/mfd/s5m-core.c",
         "patchSetId": 5
@@ -47,6 +65,24 @@
       "writtenOn": "2013-02-07T18:03:59Z",
       "side": 1,
       "message": "that\u0027s an interrupt, so it should be parsed from DT with something similar to irq_of_parse_and_map() \n(but as we already an interrupts node, either we need a specialized version of this function for another node or do it in a sub-node)\nwe can postpone this as a TODO",
+      "revId": "00cdf137de392deef1fbfd0bc231084fd583bcf4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAVH//pG0\u003d",
+        "filename": "drivers/mfd/s5m-core.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1000256
+      },
+      "writtenOn": "2013-02-07T23:10:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "AAAAVH//pVo\u003d",
       "revId": "00cdf137de392deef1fbfd0bc231084fd583bcf4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -70,6 +106,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAVH//pGw\u003d",
+        "filename": "drivers/mfd/s5m-core.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 175,
+      "author": {
+        "id": 1000256
+      },
+      "writtenOn": "2013-02-07T23:10:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "AAAAVH//pV8\u003d",
+      "revId": "00cdf137de392deef1fbfd0bc231084fd583bcf4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAVH//pU0\u003d",
         "filename": "drivers/regulator/s5m8767.c",
         "patchSetId": 5
@@ -81,6 +135,24 @@
       "writtenOn": "2013-02-07T18:03:59Z",
       "side": 1,
       "message": "remove this ifdef ?\nyou can do \"\u003d iodev-\u003epdata\"  in all cases since s5m-core has already done pdata \u003d platdata from the i2c device ?",
+      "revId": "00cdf137de392deef1fbfd0bc231084fd583bcf4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAVH//pGk\u003d",
+        "filename": "drivers/regulator/s5m8767.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 621,
+      "author": {
+        "id": 1000256
+      },
+      "writtenOn": "2013-02-07T23:10:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "AAAAVH//pU0\u003d",
       "revId": "00cdf137de392deef1fbfd0bc231084fd583bcf4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -104,6 +176,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAVH//pGg\u003d",
+        "filename": "drivers/regulator/s5m8767.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 835,
+      "author": {
+        "id": 1000256
+      },
+      "writtenOn": "2013-02-07T23:10:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "AAAAVH//pVM\u003d",
+      "revId": "00cdf137de392deef1fbfd0bc231084fd583bcf4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAVH//pVU\u003d",
         "filename": "include/linux/mfd/s5m87xx/s5m-pmic.h",
         "patchSetId": 5
@@ -115,6 +205,24 @@
       "writtenOn": "2013-02-07T18:03:59Z",
       "side": 1,
       "message": "I would remove this ifdef and always define those fields.\nI think \"struct device_node\" always exists else you can replace it by a void*",
+      "revId": "00cdf137de392deef1fbfd0bc231084fd583bcf4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAVH//pGQ\u003d",
+        "filename": "include/linux/mfd/s5m87xx/s5m-pmic.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1000256
+      },
+      "writtenOn": "2013-02-07T23:10:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "AAAAVH//pVU\u003d",
       "revId": "00cdf137de392deef1fbfd0bc231084fd583bcf4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
