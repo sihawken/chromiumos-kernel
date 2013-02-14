@@ -66,7 +66,14 @@ void of_i2c_register_devices(struct i2c_adapter *adap)
 
 		request_module("%s%s", I2C_MODULE_PREFIX, info.type);
 
-		result = i2c_new_device(adap, &info);
+		if (of_get_property(node, "probed", NULL)) {
+			const unsigned short addrs[] = { info.addr,
+							 I2C_CLIENT_END };
+			result = i2c_new_probed_device(adap, &info,
+						       addrs, NULL);
+		} else {
+			result = i2c_new_device(adap, &info);
+		}
 		if (result == NULL) {
 			dev_err(&adap->dev, "of_i2c: Failure registering %s\n",
 			        node->full_name);
