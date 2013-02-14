@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAVH//kx4\u003d",
+        "filename": "drivers/auxdisplay/ps8622.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 234,
+      "author": {
+        "id": 1000256
+      },
+      "writtenOn": "2013-02-14T23:19:52Z",
+      "side": 1,
+      "message": "Looks like you need to mask bl-\u003eprops.state w/ \u0026 (BL_CORE_SUSPENDED | BL_CORE_FBBLANK) as bits \u003c31:28\u003e may be used for driver specific signalling that won\u0027t justify zeroing the backlight.  Having said that, as a power guy zero backlight is quite nice :)",
+      "revId": "f11ecd4285b735dd6a15ff764310d324b939b2cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAVH//k0s\u003d",
+        "filename": "drivers/auxdisplay/ps8622.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 257,
+      "author": {
+        "id": 1000256
+      },
+      "writtenOn": "2013-02-14T23:19:52Z",
+      "side": 1,
+      "message": "Nit, why not devm_kzalloc?  Remove kfree\u0027s below if you agree",
+      "revId": "f11ecd4285b735dd6a15ff764310d324b939b2cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
