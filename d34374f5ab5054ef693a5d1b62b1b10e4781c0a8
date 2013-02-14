@@ -1,0 +1,123 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAVH//lcU\u003d",
+        "filename": "drivers/gpu/drm/exynos/exynos_drm_crtc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2013-02-14T16:32:51Z",
+      "side": 1,
+      "message": "Can we just make this function a noop if we don\u0027t have any crtc specific dpms work to do?",
+      "revId": "d34374f5ab5054ef693a5d1b62b1b10e4781c0a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAVH//lcI\u003d",
+        "filename": "drivers/gpu/drm/exynos/exynos_drm_crtc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2013-02-14T16:32:51Z",
+      "side": 1,
+      "message": "Won\u0027t this already be done by the encoder_dpms?",
+      "revId": "d34374f5ab5054ef693a5d1b62b1b10e4781c0a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAVH//ldU\u003d",
+        "filename": "drivers/gpu/drm/exynos/exynos_drm_crtc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 208,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2013-02-14T16:32:51Z",
+      "side": 1,
+      "message": "Can you update this comment... or remove it?\n\nAlso, this doesn\u0027t seem to be the proper time to be doing DPMS changes?",
+      "revId": "d34374f5ab5054ef693a5d1b62b1b10e4781c0a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAVH//lcw\u003d",
+        "filename": "drivers/gpu/drm/exynos/exynos_drm_display.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2013-02-14T16:32:51Z",
+      "side": 1,
+      "message": "Can we get rid of \u0027power\u0027 and just use \u0027dpms\u0027 everywhere?",
+      "revId": "d34374f5ab5054ef693a5d1b62b1b10e4781c0a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAVH//ldA\u003d",
+        "filename": "drivers/gpu/drm/exynos/exynos_drm_encoder.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2013-02-14T16:32:51Z",
+      "side": 1,
+      "message": "Can you just embed this down in exynos_drm_encoder_dpms ?",
+      "revId": "d34374f5ab5054ef693a5d1b62b1b10e4781c0a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAVH//lcs\u003d",
+        "filename": "drivers/gpu/drm/exynos/exynos_drm_encoder.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2013-02-14T16:32:51Z",
+      "side": 1,
+      "message": "BTW: This mutex looks pointless?",
+      "revId": "d34374f5ab5054ef693a5d1b62b1b10e4781c0a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAVH//lcg\u003d",
+        "filename": "drivers/gpu/drm/exynos/exynos_drm_encoder.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2013-02-14T16:32:51Z",
+      "side": 1,
+      "message": "?  Isn\u0027t this propagating dpms the wrong way?  I thought the helpers sent\n  dpms_off-\u003eon: connector -\u003e encoder -\u003e crtc\n  dpms_on-\u003eoff: connector -\u003e crtc -\u003e encoder",
+      "revId": "d34374f5ab5054ef693a5d1b62b1b10e4781c0a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
