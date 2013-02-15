@@ -1,3 +1,4 @@
+#define DEBUG
 /*
  *  Copyright (C) 2012 Google, Inc
  *

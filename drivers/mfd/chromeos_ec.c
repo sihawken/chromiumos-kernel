@@ -142,6 +142,10 @@ static struct mfd_cell cros_devs[] = {
 		.name = "chromeos_vbc_ec",
 		.id = 4,
 	},
+	{
+		.name = "cros_ec-tps65090",
+		.id = 5,
+	},
 };
 
 int __devinit cros_ec_register(struct chromeos_ec_device *ec_dev)
