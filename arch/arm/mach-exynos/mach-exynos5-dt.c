@@ -1121,9 +1121,14 @@ static void __init exynos5250_dt_machine_init(void)
 		struct device_node *node =
 			of_find_compatible_node(NULL, NULL, "parade,ps8622");
 		if (node) {
+			int gpio = of_get_named_gpio(node, "hpd-gpio", 0);
+
 			smdk5250_dp_data.video_info = &ps8622_dp_config;
-			smdk5250_dp_data.hpd_gpio =
-				of_get_named_gpio(node, "hpd-gpio", 0);
+			smdk5250_dp_data.hpd_gpio = gpio;
+			if (gpio) {
+				s5p_register_gpio_interrupt(gpio);
+				s3c_gpio_cfgpin(gpio, S3C_GPIO_SFN(0xf));
+			}
 		}
 	}
 
