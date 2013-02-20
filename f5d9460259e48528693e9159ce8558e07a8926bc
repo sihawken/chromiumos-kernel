@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAVH//hcw\u003d",
+        "filename": "drivers/gpu/drm/exynos/exynos_drm_fimd.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 789,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2013-02-20T22:44:04Z",
+      "side": 1,
+      "message": "I think we want this in the opposite order from enable? Enable does:\n\nbus_clk\nlcd_clk\nvblank\nwindow_resume\n\nSo disable should go:\n\nwindow_suspend\nvblank\nlcd clk\nbus_clk",
+      "revId": "f5d9460259e48528693e9159ce8558e07a8926bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
