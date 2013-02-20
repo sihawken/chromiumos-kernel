@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAVH//h1w\u003d",
+        "filename": "fs/exec.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1960,
+      "author": {
+        "id": 1002124
+      },
+      "writtenOn": "2013-02-20T17:15:31Z",
+      "side": 1,
+      "message": "Why can\u0027t we use lock_task_sighand() here? I know it does some more careful checking, but that shouldn\u0027t be an issue, right?",
+      "revId": "3c2fe83e671be49d5c834830fe3a14418b1c8670",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
