@@ -16,6 +16,24 @@
       "revId": "3c2fe83e671be49d5c834830fe3a14418b1c8670",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAVH//hz0\u003d",
+        "filename": "fs/exec.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1960,
+      "author": {
+        "id": 1000072
+      },
+      "writtenOn": "2013-02-20T17:43:46Z",
+      "side": 1,
+      "message": "lock_task_sighand() protects you from racing with exit_signal. You don\u0027t have that race to worry about here.",
+      "parentUuid": "AAAAVH//h1w\u003d",
+      "revId": "3c2fe83e671be49d5c834830fe3a14418b1c8670",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
