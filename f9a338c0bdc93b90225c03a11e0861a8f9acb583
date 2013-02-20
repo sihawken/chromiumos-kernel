@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAVH//iDg\u003d",
+        "filename": "drivers/gpu/drm/exynos/exynos_drm_encoder.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2013-02-20T04:59:14Z",
+      "side": 1,
+      "message": "Ok, it feels a bit dirty that the encoder dpms function changes the connector\u0027s dpms state. Shouldn\u0027t that go through the connector code instead?",
+      "revId": "f9a338c0bdc93b90225c03a11e0861a8f9acb583",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAVH//iDc\u003d",
+        "filename": "drivers/gpu/drm/exynos/exynos_mixer.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1040,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2013-02-20T04:59:14Z",
+      "side": 1,
+      "message": "What\u0027s that fixing?",
+      "revId": "f9a338c0bdc93b90225c03a11e0861a8f9acb583",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
