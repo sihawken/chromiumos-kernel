@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAVH//g9s\u003d",
+        "filename": "drivers/gpu/drm/exynos/exynos_drm_connector.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 345,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2013-02-21T04:50:57Z",
+      "side": 1,
+      "message": "Why the double init of -\u003edpms?",
+      "revId": "621dc3990e21c170543de866eaa37f2c9c92a144",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
