@@ -117,6 +117,9 @@ enum {
 
 #define MWIFIEX_EVENT_HEADER_LEN           4
 
+/* Threshold for num_tx_timeout before we trigger a card reset */
+#define TX_TIMEOUT_THRESHOLD	6
+
 struct mwifiex_dbg {
 	u32 num_cmd_host_to_card_failure;
 	u32 num_cmd_sleep_cfm_host_to_card_failure;
