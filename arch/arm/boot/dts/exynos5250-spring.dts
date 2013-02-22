@@ -297,6 +297,54 @@
 					sbs,poll-retry-count = <1>;
 				};
 			};
+
+			power-regulator {
+				compatible = "ti,cros_ec-tps65090";
+
+				voltage-regulators {
+					VFET1 {
+						regulator-name = "vcd_led";
+						regulator-min-microvolt = <12000000>;
+						regulator-max-microvolt = <12000000>;
+					};
+					VFET2 {
+						regulator-name = "video_mid";
+						regulator-min-microvolt = <5000000>;
+						regulator-max-microvolt = <5000000>;
+						regulator-always-on;
+					};
+					VFET3 {
+						regulator-name = "wwan_r";
+						regulator-min-microvolt = <3300000>;
+						regulator-max-microvolt = <3300000>;
+						regulator-always-on;
+					};
+					VFET4 {
+						regulator-name = "sdcard";
+						regulator-min-microvolt = <3300000>;
+						regulator-max-microvolt = <3300000>;
+					};
+					VFET5 {
+						regulator-name = "camout";
+						regulator-min-microvolt = <3300000>;
+						regulator-max-microvolt = <3300000>;
+						regulator-always-on;
+					};
+					VFET6 {
+						regulator-name = "lcd_vdd";
+						regulator-min-microvolt = <3300000>;
+						regulator-max-microvolt = <3300000>;
+					};
+					VFET7 {
+						regulator-name = "ts";
+						regulator-min-microvolt = <5000000>;
+						regulator-max-microvolt = <5000000>;
+					};
+					VBAT: charger {
+						regulator-name = "vinchg";
+					};
+				};
+			};
 		};
 	};
 
