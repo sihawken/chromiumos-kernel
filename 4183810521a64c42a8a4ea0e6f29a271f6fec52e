@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAVH//fE0\u003d",
+        "filename": "drivers/power/charger-manager.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1202,
+      "author": {
+        "id": 1000298
+      },
+      "writtenOn": "2013-02-23T01:09:18Z",
+      "side": 1,
+      "message": "Where does cm-\u003epsy_name get assigned? I only see the one use of it here.\n\nAlso, you should probably still keep the behavior that checks to see if !desc-\u003epsy_name and assigns a default name if it\u0027s null...",
+      "revId": "4183810521a64c42a8a4ea0e6f29a271f6fec52e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
