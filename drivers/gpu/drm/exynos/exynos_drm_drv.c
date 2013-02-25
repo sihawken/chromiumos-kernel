@@ -48,6 +48,9 @@
 #ifdef CONFIG_DRM_PTN3460
 #include <drm/bridge/ptn3460.h>
 #endif
+#ifdef CONFIG_DRM_PS8622
+#include <drm/bridge/ps8622.h>
+#endif
 
 #define DRIVER_NAME	"exynos"
 #define DRIVER_DESC	"Samsung SoC DRM"
@@ -90,6 +93,9 @@ static int exynos_drm_load(struct drm_device *dev, unsigned long flags)
 	int nr;
 #ifdef CONFIG_DRM_PTN3460
 	struct i2c_client *ptn3460_client;
+#endif
+#ifdef CONFIG_DRM_PS8622
+	struct i2c_client *ps8622_client;
 #endif
 
 	DRM_DEBUG_DRIVER("%s\n", __FILE__);
@@ -151,6 +157,21 @@ static int exynos_drm_load(struct drm_device *dev, unsigned long flags)
 		ret = ptn3460_init(dev, ptn3460_client);
 		if (ret) {
 			DRM_ERROR("Failed to initialize the ptn bridge\n");
+			goto err_kds;
+		}
+	}
+#endif
+#ifdef CONFIG_DRM_PS8622
+	ps8622_client = get_bridge_client("ps8622-bridge");
+	if (IS_ERR(ps8622_client)) {
+		DRM_ERROR("Could not get PS8622 bridge client %ld\n",
+				PTR_ERR(ps8622_client));
+		goto err_kds;
+
+	} else if (ps8622_client) {
+		ret = ps8622_init(dev, ps8622_client);
+		if (ret) {
+			DRM_ERROR("Failed to initialize the ps bridge\n");
 			goto err_kds;
 		}
 	}
