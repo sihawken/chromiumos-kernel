@@ -1,0 +1,89 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAVH//eAI\u003d",
+        "filename": "arch/arm/boot/dts/exynos5250-spring.dts",
+        "patchSetId": 3
+      },
+      "lineNbr": 311,
+      "author": {
+        "id": 1000016
+      },
+      "writtenOn": "2013-02-25T22:48:48Z",
+      "side": 1,
+      "message": "this one is unused, that\u0027s misleading ?",
+      "revId": "17061d9bd5b8d67cc13269a30356e6b5176d5781",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAVH//eAE\u003d",
+        "filename": "arch/arm/boot/dts/exynos5250-spring.dts",
+        "patchSetId": 3
+      },
+      "lineNbr": 314,
+      "author": {
+        "id": 1000016
+      },
+      "writtenOn": "2013-02-25T22:48:48Z",
+      "side": 1,
+      "message": "no",
+      "revId": "17061d9bd5b8d67cc13269a30356e6b5176d5781",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAVH//d/8\u003d",
+        "filename": "arch/arm/boot/dts/exynos5250-spring.dts",
+        "patchSetId": 3
+      },
+      "lineNbr": 323,
+      "author": {
+        "id": 1000016
+      },
+      "writtenOn": "2013-02-25T22:48:48Z",
+      "side": 1,
+      "message": "we no longer have a sdcard.",
+      "revId": "17061d9bd5b8d67cc13269a30356e6b5176d5781",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAVH//eAA\u003d",
+        "filename": "arch/arm/boot/dts/exynos5250-spring.dts",
+        "patchSetId": 3
+      },
+      "lineNbr": 328,
+      "author": {
+        "id": 1000016
+      },
+      "writtenOn": "2013-02-25T22:48:48Z",
+      "side": 1,
+      "message": "the camera is no longer connected here",
+      "revId": "17061d9bd5b8d67cc13269a30356e6b5176d5781",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAVH//eAM\u003d",
+        "filename": "arch/arm/boot/dts/exynos5250-spring.dts",
+        "patchSetId": 3
+      },
+      "lineNbr": 343,
+      "author": {
+        "id": 1000016
+      },
+      "writtenOn": "2013-02-25T22:48:48Z",
+      "side": 1,
+      "message": "you cannot control such a thing through the EC ?",
+      "revId": "17061d9bd5b8d67cc13269a30356e6b5176d5781",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
