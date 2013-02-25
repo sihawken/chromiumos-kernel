@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAVH//d8U\u003d",
+        "filename": "drivers/power/charger-manager.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1203,
+      "author": {
+        "id": 1000298
+      },
+      "writtenOn": "2013-02-25T23:11:26Z",
+      "side": 1,
+      "message": "Do we still want the else branch here that assigns psy_default.name if no psy_name was provided?",
+      "revId": "1c8d74f2e08721e5aed69d737f1125eff62d19d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
