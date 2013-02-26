@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAVH//dtw\u003d",
+        "filename": "arch/arm/boot/dts/exynos5250-spring.dts",
+        "patchSetId": 6
+      },
+      "lineNbr": 306,
+      "author": {
+        "id": 1000016
+      },
+      "writtenOn": "2013-02-26T01:31:42Z",
+      "side": 1,
+      "message": "nit: I prefer hex value here as in the datasheet",
+      "revId": "9fbb005e04a3cc9ef15244d7b3ab53aabe533cd1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
