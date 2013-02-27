@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAVH//bZw\u003d",
+        "filename": "net/wireless/lib80211.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1000053
+      },
+      "writtenOn": "2013-02-27T20:10:25Z",
+      "side": 1,
+      "message": "Ah, I see -- you can actually move this condition up into the if above and then the code below (outside the if) will simply convert [ and ] to octal ASCII just like it does with the non-printable characters. Either way, it\u0027s fine.",
+      "revId": "858b54635dd191291f9e0826b40686dfc3676496",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
