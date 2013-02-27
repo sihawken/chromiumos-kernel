@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAVH//cNE\u003d",
+        "filename": "drivers/net/wireless/mwifiex/scan.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1716,
+      "author": {
+        "id": 1000053
+      },
+      "writtenOn": "2013-02-27T02:18:15Z",
+      "side": 1,
+      "message": "Does this escape \u0027[\u0027 and \u0027]\u0027 characters in the SSID? If not, the SSID may not be anonymized fully if it contains these characters.",
+      "revId": "85167e337be3bf6a5007335c8671e84a87e1a5f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
