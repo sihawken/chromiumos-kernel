@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAVH//bdo\u003d",
+        "filename": "drivers/net/wireless/mwifiex/scan.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1714,
+      "author": {
+        "id": 1002255
+      },
+      "writtenOn": "2013-02-27T19:45:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "AAAAVH//blg\u003d",
+      "revId": "d6e71d7fadff1ecd2c6781b04bf52c1f38d330f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAVH//blo\u003d",
         "filename": "net/wireless/lib80211.c",
         "patchSetId": 2
@@ -36,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAVH//bdw\u003d",
+        "filename": "net/wireless/lib80211.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1002255
+      },
+      "writtenOn": "2013-02-27T19:45:03Z",
+      "side": 1,
+      "message": "We would still need to do s++ otherwise we would not print entire SSID. Say for eg: SSID\u003dabc[test]this we would only print until abc. My idea here is to remove \u0027[\u0027 and \u0027]\u0027 and so the ssid would be printed as abctestthis. I tested with both these changes and verified we would need to split these conditions.",
+      "parentUuid": "AAAAVH//blo\u003d",
+      "revId": "d6e71d7fadff1ecd2c6781b04bf52c1f38d330f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAVH//blk\u003d",
         "filename": "net/wireless/lib80211.c",
         "patchSetId": 2
@@ -47,6 +83,24 @@
       "writtenOn": "2013-02-27T18:56:00Z",
       "side": 1,
       "message": "s++",
+      "revId": "d6e71d7fadff1ecd2c6781b04bf52c1f38d330f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAVH//bds\u003d",
+        "filename": "net/wireless/lib80211.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1002255
+      },
+      "writtenOn": "2013-02-27T19:45:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "AAAAVH//blk\u003d",
       "revId": "d6e71d7fadff1ecd2c6781b04bf52c1f38d330f3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
