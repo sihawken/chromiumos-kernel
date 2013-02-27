@@ -1,0 +1,89 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAVH//bpM\u003d",
+        "filename": "fs/ecryptfs/miscdev.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1000019
+      },
+      "writtenOn": "2013-02-27T18:19:56Z",
+      "side": 1,
+      "message": "\u003d NULL?",
+      "revId": "b933d771437a2adb66bc9ac96450257be1077bb3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAVH//bpQ\u003d",
+        "filename": "fs/ecryptfs/miscdev.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1000019
+      },
+      "writtenOn": "2013-02-27T18:19:56Z",
+      "side": 1,
+      "message": "does ecryptfs_find_daemon_by_euid guarantee a NULL daemon on failure?",
+      "revId": "b933d771437a2adb66bc9ac96450257be1077bb3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAVH//bpI\u003d",
+        "filename": "fs/ecryptfs/miscdev.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1000019
+      },
+      "writtenOn": "2013-02-27T18:19:56Z",
+      "side": 1,
+      "message": "Looks like it was needed here...",
+      "revId": "b933d771437a2adb66bc9ac96450257be1077bb3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAVH//bpE\u003d",
+        "filename": "fs/ecryptfs/miscdev.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 265,
+      "author": {
+        "id": 1000019
+      },
+      "writtenOn": "2013-02-27T18:19:56Z",
+      "side": 1,
+      "message": "rinse and repeat.",
+      "revId": "b933d771437a2adb66bc9ac96450257be1077bb3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAVH//bo8\u003d",
+        "filename": "fs/ecryptfs/miscdev.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 282,
+      "author": {
+        "id": 1000019
+      },
+      "writtenOn": "2013-02-27T18:19:56Z",
+      "side": 1,
+      "message": "I don\u0027t see a problem with this explicitly, but it makes my skin crawl a bit.",
+      "revId": "b933d771437a2adb66bc9ac96450257be1077bb3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
