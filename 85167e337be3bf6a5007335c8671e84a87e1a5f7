@@ -52,6 +52,24 @@
       "revId": "85167e337be3bf6a5007335c8671e84a87e1a5f7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAVH//cI4\u003d",
+        "filename": "drivers/net/wireless/mwifiex/scan.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1716,
+      "author": {
+        "id": 1002255
+      },
+      "writtenOn": "2013-02-27T03:52:46Z",
+      "side": 1,
+      "message": "sure. I decided to go with removing the \"[\" \"]\" characters and verified that the corresponding SSID is anonymized.",
+      "parentUuid": "AAAAVH//cJE\u003d",
+      "revId": "85167e337be3bf6a5007335c8671e84a87e1a5f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
