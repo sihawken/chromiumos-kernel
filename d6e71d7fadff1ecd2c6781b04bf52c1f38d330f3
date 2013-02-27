@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAVH//blg\u003d",
+        "filename": "drivers/net/wireless/mwifiex/scan.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1714,
+      "author": {
+        "id": 1000053
+      },
+      "writtenOn": "2013-02-27T18:56:00Z",
+      "side": 1,
+      "message": "The double quotes around [SSID\u003d...] seem redundant.",
+      "revId": "d6e71d7fadff1ecd2c6781b04bf52c1f38d330f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAVH//blo\u003d",
+        "filename": "net/wireless/lib80211.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1000053
+      },
+      "writtenOn": "2013-02-27T18:56:00Z",
+      "side": 1,
+      "message": "Why not add this condition to the if above? Then there\u0027s no need for any other changes to the code (like s +\u003d 1).",
+      "revId": "d6e71d7fadff1ecd2c6781b04bf52c1f38d330f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAVH//blk\u003d",
+        "filename": "net/wireless/lib80211.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1000053
+      },
+      "writtenOn": "2013-02-27T18:56:00Z",
+      "side": 1,
+      "message": "s++",
+      "revId": "d6e71d7fadff1ecd2c6781b04bf52c1f38d330f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
