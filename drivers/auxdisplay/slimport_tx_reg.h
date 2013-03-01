@@ -15,7 +15,7 @@
 #ifndef __SP_TX_REG_DEF_H
 #define __SP_TX_REG_DEF_H
 
-#define TX_P0 0x78
+#define TX_P0 0x70
 #define TX_P1 0x7A
 #define TX_P2 0x72
 

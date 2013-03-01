@@ -147,13 +147,15 @@ void sp_tx_eye_diagram_test(void);
 void sp_tx_phy_auto_test(void);
 void sp_tx_enable_video_input(unchar enable);
 
+void sp_tx_set_link_bw(void);
+
 /* ***************************************************************** */
 /* Functions protoype for HDMI Input */
 /* ***************************************************************** */
 
 void sp_tx_config_hdmi_input(void);
 void hdmi_rx_set_hpd(unchar enable);
-void hdmi_rx_initialization(void);
+void hdmi_rx_initialization(int control);
 void hdmi_rx_int_irq_handler(void);
 void hdmi_rx_set_termination(unchar enable);
 
