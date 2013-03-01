@@ -877,6 +877,10 @@ static int hdmi_v13_conf_index(struct drm_display_mode *mode)
 static bool hdmi_is_connected(void *ctx)
 {
 	struct hdmi_context *hdata = ctx;
+
+	DRM_DEBUG_KMS("hdmi is artifically connected\n");
+	return true;
+
 	if (hdata->is_hdmi_powered_on) {
 		if (!hdmi_reg_read(hdata, HDMI_HPD_STATUS)) {
 			DRM_DEBUG_KMS("hdmi is not connected\n");
