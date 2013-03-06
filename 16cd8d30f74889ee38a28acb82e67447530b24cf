@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAVX//7jI\u003d",
+        "filename": "drivers/gpu/drm/drm_edid.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2013-03-06T21:41:54Z",
+      "side": 1,
+      "message": "That\u0027s definitely not the right file to place this; the right way to do it is through the drm infrastructure.",
+      "revId": "16cd8d30f74889ee38a28acb82e67447530b24cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAVX//7jA\u003d",
+        "filename": "drivers/gpu/drm/drm_stub.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2013-03-06T21:41:54Z",
+      "side": 1,
+      "message": "Probably don\u0027t want this",
+      "revId": "16cd8d30f74889ee38a28acb82e67447530b24cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
