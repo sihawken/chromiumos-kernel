@@ -68,6 +68,12 @@ struct inodes_stat_t {
 /* called from RCU mode, don't block */
 #define MAY_NOT_BLOCK		0x00000080
 
+/* internal open flags */
+#define O_KERN_NONOTIFY		0x01000000
+#define O_KERN_SWAP		0x02000000
+
+#define O_KERN_FLAGS		(O_KERN_NONOTIFY|O_KERN_SWAP)
+
 /*
  * flags in file.f_mode.  Note that FMODE_READ and FMODE_WRITE must correspond
  * to O_WRONLY and O_RDWR via the strange trick in __dentry_open()
@@ -115,7 +121,10 @@ struct inodes_stat_t {
 #define FMODE_PATH		((__force fmode_t)0x4000)
 
 /* File was opened by fanotify and shouldn't generate fanotify events */
-#define FMODE_NONOTIFY		((__force fmode_t)0x1000000)
+#define FMODE_NONOTIFY		((__force fmode_t)O_KERN_NONOTIFY)
+
+/* File is used for swap and may need to block userspace access */
+#define FMODE_SWAP		((__force fmode_t)O_KERN_SWAP)
 
 /*
  * The below are the various read and write types that we support. Some of
@@ -679,6 +688,10 @@ struct block_device {
 	void *			bd_holder;
 	int			bd_holders;
 	bool			bd_write_holder;
+#ifdef CONFIG_STRICT_SWAP
+	int			bd_normal_openers;
+	int			bd_swap_openers;
+#endif
 #ifdef CONFIG_SYSFS
 	struct list_head	bd_holder_disks;
 #endif

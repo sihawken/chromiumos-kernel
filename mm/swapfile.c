@@ -1561,6 +1561,12 @@ SYSCALL_DEFINE1(swapoff, const char __user *, specialfile)
 	if (!capable(CAP_SYS_ADMIN))
 		return -EPERM;
 
+#ifdef CONFIG_STRICT_SWAP
+	/* To allow this, the swap device must be wiped clean first */
+	printk(KERN_ERR "swapoff: not implemented with CONFIG_STRICT_SWAP\n");
+	return -ENOSYS;
+#endif
+
 	BUG_ON(!current->mm);
 
 	pathname = getname(specialfile);
@@ -1568,7 +1574,7 @@ SYSCALL_DEFINE1(swapoff, const char __user *, specialfile)
 	if (IS_ERR(pathname))
 		goto out;
 
-	victim = filp_open(pathname, O_RDWR|O_LARGEFILE, 0);
+	victim = filp_open(pathname, O_RDWR|O_LARGEFILE|O_KERN_SWAP, 0);
 	putname(pathname);
 	err = PTR_ERR(victim);
 	if (IS_ERR(victim))
@@ -1663,7 +1669,8 @@ SYSCALL_DEFINE1(swapoff, const char __user *, specialfile)
 	if (S_ISBLK(inode->i_mode)) {
 		struct block_device *bdev = I_BDEV(inode);
 		set_blocksize(bdev, p->old_block_size);
-		blkdev_put(bdev, FMODE_READ | FMODE_WRITE | FMODE_EXCL);
+		blkdev_put(bdev, FMODE_READ | FMODE_WRITE |
+			   FMODE_EXCL | FMODE_SWAP);
 	} else {
 		mutex_lock(&inode->i_mutex);
 		inode->i_flags &= ~S_SWAPFILE;
@@ -1867,7 +1874,8 @@ static int claim_swapfile(struct swap_info_struct *p, struct inode *inode)
 	if (S_ISBLK(inode->i_mode)) {
 		p->bdev = bdgrab(I_BDEV(inode));
 		error = blkdev_get(p->bdev,
-				   FMODE_READ | FMODE_WRITE | FMODE_EXCL,
+				   FMODE_READ | FMODE_WRITE |
+				   FMODE_EXCL | FMODE_SWAP,
 				   sys_swapon);
 		if (error < 0) {
 			p->bdev = NULL;
@@ -1879,10 +1887,14 @@ static int claim_swapfile(struct swap_info_struct *p, struct inode *inode)
 			return error;
 		p->flags |= SWP_BLKDEV;
 	} else if (S_ISREG(inode->i_mode)) {
+#ifdef CONFIG_STRICT_SWAP
+		return -ENOSYS;
+#else
 		p->bdev = inode->i_sb->s_bdev;
 		mutex_lock(&inode->i_mutex);
 		if (IS_SWAPFILE(inode))
 			return -EBUSY;
+#endif
 	} else
 		return -EINVAL;
 
@@ -2038,7 +2050,7 @@ SYSCALL_DEFINE2(swapon, const char __user *, specialfile, int, swap_flags)
 		name = NULL;
 		goto bad_swap;
 	}
-	swap_file = filp_open(name, O_RDWR|O_LARGEFILE, 0);
+	swap_file = filp_open(name, O_RDWR|O_LARGEFILE|O_KERN_SWAP, 0);
 	if (IS_ERR(swap_file)) {
 		error = PTR_ERR(swap_file);
 		swap_file = NULL;

@@ -1259,6 +1259,54 @@ static int __blkdev_get(struct block_device *bdev, fmode_t mode, int for_part)
 	return ret;
 }
 
+/* Lets only one of user level or swap subsystem hold the device. */
+static inline int bd_segregate(struct block_device *bdev, fmode_t mode)
+{
+	int res = 0;
+#ifdef CONFIG_STRICT_SWAP
+	int is_swap = mode & FMODE_SWAP;
+
+	mutex_lock(&bdev->bd_mutex);
+	if ((bdev->bd_swap_openers && !is_swap) ||
+	    (bdev->bd_normal_openers && is_swap)) {
+		printk(KERN_WARN "segregating block device: swap request %d, "
+		       "normal opens %d, swap opens %d\n", is_swap,
+		       bdev->bd_swap_openers, bdev->bd_normal_openers);
+		res = -EBUSY;
+		goto unlock;
+	}
+	if (is_swap)
+		bdev->bd_swap_openers++;
+	else
+		bdev->bd_normal_openers++;
+unlock:
+	mutex_unlock(&bdev->bd_mutex);
+#endif
+	return res;
+}
+
+/* Must hold bdev->bd_mutex when calling this. */
+static inline void __bd_desegregate(struct block_device *bdev, fmode_t mode)
+{
+#ifdef CONFIG_STRICT_SWAP
+	int is_swap = mode & FMODE_SWAP;
+	if (is_swap)
+		bdev->bd_swap_openers++;
+	else
+		bdev->bd_normal_openers++;
+#endif
+}
+
+/* Undo bd_segregate. */
+static inline void bd_desegregate(struct block_device *bdev, fmode_t mode)
+{
+#ifdef CONFIG_STRICT_SWAP
+	mutex_lock(&bdev->bd_mutex);
+	__bd_desegregate(bdev, mode);
+	mutex_unlock(&bdev->bd_mutex);
+#endif
+}
+
 /**
  * blkdev_get - open a block device
  * @bdev: block_device to open
@@ -1268,6 +1316,8 @@ static int __blkdev_get(struct block_device *bdev, fmode_t mode, int for_part)
  * Open @bdev with @mode.  If @mode includes %FMODE_EXCL, @bdev is
  * open with exclusive access.  Specifying %FMODE_EXCL with %NULL
  * @holder is invalid.  Exclusive opens may nest for the same @holder.
+ *
+ * If bd_is_swap_device is true, fail unless mode include %FMODE_SWAP.
  *
  * On success, the reference count of @bdev is unchanged.  On failure,
  * @bdev is put.
@@ -1285,12 +1335,26 @@ int blkdev_get(struct block_device *bdev, fmode_t mode, void *holder)
 
 	WARN_ON_ONCE((mode & FMODE_EXCL) && !holder);
 
+	res = bd_segregate(bdev, mode);
+	if (res < 0)
+		return res;
 	if ((mode & FMODE_EXCL) && holder) {
 		whole = bd_start_claiming(bdev, holder);
 		if (IS_ERR(whole)) {
+			bd_desegregate(bdev, mode);
 			bdput(bdev);
 			return PTR_ERR(whole);
 		}
+#ifdef CONFIG_STRICT_SWAP
+		/* With STRICT_SWAP, require that the swap partition be the
+		 * entire device.
+		 */
+		if (whole != bdev) {
+			bd_desegregate(bdev, mode);
+			bdput(bdev);
+			return -ENOSYS;
+		}
+#endif
 	}
 
 	res = __blkdev_get(bdev, mode, 0);
@@ -1441,6 +1505,8 @@ static int blkdev_open(struct inode * inode, struct file * filp)
 		filp->f_mode |= FMODE_EXCL;
 	if ((filp->f_flags & O_ACCMODE) == 3)
 		filp->f_mode |= FMODE_WRITE_IOCTL;
+	if (filp->f_flags & O_KERN_SWAP)
+		filp->f_mode |= FMODE_SWAP;
 
 	bdev = bd_acquire(inode);
 	if (bdev == NULL)
@@ -1530,6 +1596,7 @@ int blkdev_put(struct block_device *bdev, fmode_t mode)
 		}
 	}
 
+	__bd_desegregate(bdev, mode);
 	/*
 	 * Trigger event checking and tell drivers to flush MEDIA_CHANGE
 	 * event.  This is to ensure detection of media removal commanded

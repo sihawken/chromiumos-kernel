@@ -407,3 +407,12 @@ config LOW_MEM_NOTIFY
          is meant to be used in systems with no or very little swap space.  In
          the presence of large swap space, the system is likely to become
          unusable before the OOM killer is triggered.
+
+config STRICT_SWAP
+	bool "Prevent user level from accessing swap block device content"
+	default n
+	help
+	 When configured, user processes (including root-owned ones) cannot
+	 access the swap device data after the device has been configured
+	 for swap (with swapon(2)).  This only works when swapping to a block
+	 device; it does not work when swapping to a regular file.
