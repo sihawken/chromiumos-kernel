@@ -21,12 +21,11 @@
 #include <linux/module.h>
 #include <linux/workqueue.h>
 #include <linux/kds.h>
-#include <linux/kallsyms.h>
+
 
 #define KDS_LINK_TRIGGERED (1u << 0)
 #define KDS_LINK_EXCLUSIVE (1u << 1)
 
-#define KDS_IGNORED NULL
 #define KDS_INVALID (void *)-2
 #define KDS_RESOURCE (void *)-1
 
@@ -34,7 +33,6 @@ struct kds_resource_set
 {
 	unsigned long         num_resources;
 	unsigned long         pending;
-	unsigned long         locked_resources;
 	struct kds_callback  *cb;
 	void                 *callback_parameter;
 	void                 *callback_extra_parameter;
@@ -112,7 +110,7 @@ static void kds_callback_perform(struct kds_resource_set *rset)
 	}
 }
 
-void kds_resource_init(struct kds_resource *res)
+void kds_resource_init(struct kds_resource * const res)
 {
 	BUG_ON(!res);
 	INIT_LIST_HEAD(&res->waiters.link);
@@ -134,8 +132,7 @@ int kds_resource_term(struct kds_resource *res)
 EXPORT_SYMBOL(kds_resource_term);
 
 int kds_async_waitall(
-		struct kds_resource_set **pprset,
-		unsigned long             flags,
+		struct kds_resource_set ** const pprset,
 		struct kds_callback      *cb,
 		void                     *callback_parameter,
 		void                     *callback_extra_parameter,
@@ -162,7 +159,6 @@ int kds_async_waitall(
 
 	rset->num_resources = number_resources;
 	rset->pending = number_resources;
-	rset->locked_resources = 0;
 	rset->cb = cb;
 	rset->callback_parameter = callback_parameter;
 	rset->callback_extra_parameter = callback_extra_parameter;
@@ -173,22 +169,9 @@ int kds_async_waitall(
 	{
 		INIT_LIST_HEAD(&rset->resources[i].link);
 		rset->resources[i].parent = rset;
-
 	}
 
 	spin_lock_irqsave(&kds_lock, lflags);
-
-	if ((flags & KDS_FLAG_LOCKED_ACTION) == KDS_FLAG_LOCKED_FAIL)
-	{
-		for (i = 0; i < number_resources; i++)
-		{
-			if (resource_list[i]->lock_count)
-			{
-				err = -EBUSY;
-				goto errout;
-			}
-		}
-	}
 
 	for (i = 0; i < number_resources; i++)
 	{
@@ -211,13 +194,6 @@ int kds_async_waitall(
 		{
 			link_state |= KDS_LINK_TRIGGERED;
 			rset->pending--;
-		}
-		/* locked & ignore locked? */
-		else if ((resource_list[i]->lock_count) && ((flags & KDS_FLAG_LOCKED_ACTION) == KDS_FLAG_LOCKED_IGNORE))
-		{
-			link_state |= KDS_LINK_TRIGGERED;
-			rset->pending--;
-			rset->resources[i].parent = KDS_IGNORED; /* to disable decrementing the pending count when we get the ignored resource */
 		}
 		rset->resources[i].state = link_state;
 
@@ -255,7 +231,7 @@ roll_back:
 		list_del(&rset->resources[i].link);
 	}
 	err = -EINVAL;
-errout:
+
 	spin_unlock_irqrestore(&kds_lock, lflags);
 	kfree(rset);
 	return err;
@@ -282,9 +258,10 @@ struct kds_resource_set *kds_waitall(
 		unsigned long         jiffies_timeout)
 {
 	struct kds_resource_set *rset;
-	unsigned long flags;
+	unsigned long lflags;
 	int i;
 	int triggered = 0;
+	DECLARE_WAIT_QUEUE_HEAD_ONSTACK(wake);
 
 	rset = kmalloc(sizeof(*rset) + number_resources * sizeof(struct kds_link), GFP_KERNEL);
 	if (!rset)
@@ -292,21 +269,15 @@ struct kds_resource_set *kds_waitall(
 
 	rset->num_resources = number_resources;
 	rset->pending = number_resources;
-	rset->locked_resources = 1;
 	init_waitqueue_head(&rset->wake);
 	INIT_LIST_HEAD(&rset->callback_link);
 	INIT_WORK(&rset->callback_work, kds_queued_callback);
 
-	spin_lock_irqsave(&kds_lock, flags);
+	spin_lock_irqsave(&kds_lock, lflags);
 
 	for (i = 0; i < number_resources; i++)
 	{
 		unsigned long link_state = 0;
-
-		if (likely(resource_list[i]->lock_count < ULONG_MAX))
-			resource_list[i]->lock_count++;
-		else
-			goto roll_back;
 
 		if (test_bit(i, exclusive_access_bitmap))
 		{
@@ -352,7 +323,7 @@ struct kds_resource_set *kds_waitall(
 		rset->callback_extra_parameter = NULL;
 	}
 
-	spin_unlock_irqrestore(&kds_lock, flags);
+	spin_unlock_irqrestore(&kds_lock, lflags);
 
 	if (!triggered)
 	{
@@ -380,10 +351,9 @@ roll_back:
 	while (i-- > 0)
 	{
 		list_del(&rset->resources[i].link);
-		resource_list[i]->lock_count--;
 	}
 
-	spin_unlock_irqrestore(&kds_lock, flags);
+	spin_unlock_irqrestore(&kds_lock, lflags);
 	kfree(rset);
 	return ERR_PTR(-EINVAL);
 }
@@ -393,10 +363,10 @@ static void __kds_resource_set_release_common(struct kds_resource_set *rset)
 {
 	struct list_head triggered = LIST_HEAD_INIT(triggered);
 	struct kds_resource_set *it;
-	unsigned long flags;
+	unsigned long lflags;
 	int i;
 
-	spin_lock_irqsave(&kds_lock, flags);
+	spin_lock_irqsave(&kds_lock, lflags);
 
 	for (i = 0; i < rset->num_resources; i++)
 	{
@@ -418,10 +388,10 @@ static void __kds_resource_set_release_common(struct kds_resource_set *rset)
 			if ((it->state & KDS_LINK_TRIGGERED) && !(it->state & KDS_LINK_EXCLUSIVE) )
 			{
 				/*
-				* previous was triggered and not exclusive, so we
-				* trigger non-exclusive until end-of-list or first
-				* exclusive
-				*/
+				 * previous was triggered and not exclusive, so we
+				 * trigger non-exclusive until end-of-list or first
+				 * exclusive
+				 */
 
 				struct kds_link *it_waiting = it;
 
@@ -433,7 +403,7 @@ static void __kds_resource_set_release_common(struct kds_resource_set *rset)
 
 					it->state |= KDS_LINK_TRIGGERED;
 					/* a parent to update? */
-					if ( (it->parent != KDS_IGNORED) && (it->parent != KDS_RESOURCE) )
+					if ( it->parent != KDS_RESOURCE )
 					{
 						if (0 == --it->parent->pending)
 						{
@@ -445,13 +415,9 @@ static void __kds_resource_set_release_common(struct kds_resource_set *rset)
 			}
 			continue;
 		}
+
 		/* we were the head, find the kds_resource */
 		resource = container_of(it, struct kds_resource, waiters);
-
-		if (rset->locked_resources)
-		{
-			resource->lock_count--;
-		}
 
 		/* we know there is someone waiting from the any-waiters test above */
 
@@ -464,13 +430,10 @@ static void __kds_resource_set_release_common(struct kds_resource_set *rset)
 			/* link now triggered */
 			it->state |= KDS_LINK_TRIGGERED;
 			/* a parent to update? */
-			if (it->parent != KDS_IGNORED)
+			if (0 == --it->parent->pending)
 			{
-				if (0 == --it->parent->pending)
-				{
-					/* new owner now triggered, track for callback later */
-					list_add(&it->parent->callback_link, &triggered);
-				}
+				/* new owner now triggered, track for callback later */
+				list_add(&it->parent->callback_link, &triggered);
 			}
 		}
 		/* exclusive releasing ? */
@@ -485,20 +448,16 @@ static void __kds_resource_set_release_common(struct kds_resource_set *rset)
 
 				it->state |= KDS_LINK_TRIGGERED;
 				/* a parent to update? */
-				if (it->parent != KDS_IGNORED)
+				if (0 == --it->parent->pending)
 				{
-					if (0 == --it->parent->pending)
-					{
-						/* new owner now triggered, track for callback later */
-						list_add(&it->parent->callback_link, &triggered);
-					}
+					/* new owner now triggered, track for callback later */
+					list_add(&it->parent->callback_link, &triggered);
 				}
 			}
 		}
-
 	}
 
-	spin_unlock_irqrestore(&kds_lock, flags);
+	spin_unlock_irqrestore(&kds_lock, lflags);
 
 	while (!list_empty(&triggered))
 	{
@@ -512,8 +471,14 @@ void kds_resource_set_release(struct kds_resource_set **pprset)
 {
 	struct kds_resource_set *rset;
 
-	rset = *pprset;
-	*pprset = NULL;
+	rset = cmpxchg(pprset,*pprset,NULL);
+
+	if (!rset)
+	{
+		/* caught a race between a cancelation
+		 * and a completion, nothing to do */
+		return;
+	}
 
 	__kds_resource_set_release_common(rset);
 
@@ -531,18 +496,8 @@ EXPORT_SYMBOL(kds_resource_set_release);
 void kds_resource_set_release_sync(struct kds_resource_set **pprset)
 {
 	struct kds_resource_set *rset;
-	unsigned long flags;
 
-	spin_lock_irqsave(&kds_lock, flags);
-
-	rset = *pprset;
-
-	/* clear user pointer so we'll be the only
-	 * thread handling the release */
-	*pprset = NULL;
-
-	spin_unlock_irqrestore(&kds_lock, flags);
-
+	rset = cmpxchg(pprset,*pprset,NULL);
 	if (!rset)
 	{
 		/* caught a race between a cancelation

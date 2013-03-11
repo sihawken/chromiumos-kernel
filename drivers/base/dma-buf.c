@@ -132,7 +132,7 @@ static unsigned int dma_buf_poll(struct file *file,
 			exclusive = 0;
 		}
 		poll_wait(file, wq, wait);
-		ret = kds_async_waitall(rset_ptr, KDS_FLAG_LOCKED_WAIT,
+		ret = kds_async_waitall(rset_ptr,
 				&dmabuf->kds_cb, rset_ptr, wq, 1, &exclusive,
 				&kds);
 

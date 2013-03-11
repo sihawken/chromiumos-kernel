@@ -30,9 +30,7 @@ u32 kbase_cache_enabled(u32 flags, u32 nr_pages)
 	CSTD_UNUSED(nr_pages);
 
 	if (flags & BASE_MEM_CACHED_CPU)
-	{
 		cache_flags |= KBASE_REG_CPU_CACHED;
-	}
 
 	return cache_flags;
 }
