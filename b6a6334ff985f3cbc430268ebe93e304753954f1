@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAWX///KE\u003d",
+        "filename": "drivers/usb/core/Kconfig",
+        "patchSetId": 3
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1002133
+      },
+      "writtenOn": "2013-03-13T22:49:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "AAAAWX///LE\u003d",
+      "revId": "b6a6334ff985f3cbc430268ebe93e304753954f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAWX///K8\u003d",
         "filename": "drivers/usb/core/Kconfig",
         "patchSetId": 3
@@ -30,6 +48,24 @@
       "writtenOn": "2013-03-13T22:44:32Z",
       "side": 1,
       "message": "lose, not loose.",
+      "revId": "b6a6334ff985f3cbc430268ebe93e304753954f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAWX///KI\u003d",
+        "filename": "drivers/usb/core/Kconfig",
+        "patchSetId": 3
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1002133
+      },
+      "writtenOn": "2013-03-13T22:49:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "AAAAWX///K8\u003d",
       "revId": "b6a6334ff985f3cbc430268ebe93e304753954f1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
