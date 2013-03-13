@@ -52,6 +52,24 @@
       "revId": "bc7fc277f8c3f8c057534b25c90c42d0f89501e2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAWX///bg\u003d",
+        "filename": "drivers/usb/core/quirks.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1002133
+      },
+      "writtenOn": "2013-03-13T19:38:25Z",
+      "side": 1,
+      "message": "Nope... the \u0027#if 0\u0027 is actually part of stable upstream. See here: http://git.kernel.org/cgit/linux/kernel/git/torvalds/linux.git/commit/?id\u003d9214d1d80",
+      "parentUuid": "AAAAWX///fQ\u003d",
+      "revId": "bc7fc277f8c3f8c057534b25c90c42d0f89501e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
