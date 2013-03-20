@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAWX//49I\u003d",
+        "filename": "arch/arm/mach-exynos/bitfix-snow.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 496,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2013-03-20T17:29:38Z",
+      "side": 1,
+      "message": "Done.\n\nI\u0027ve also fixed the pm-check code that I copied from.  Code is copied between here and pm-check because that seemed cleaner than adding another whole interface to tell if a page was skipped because it\u0027s unused.",
+      "parentUuid": "AAAAWX//49w\u003d",
+      "revId": "96aaf34610b84a6b2c9a1701578745387e4f1ae1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAWX//49o\u003d",
         "filename": "arch/arm/mach-exynos/bitfix-snow.c",
         "patchSetId": 1
@@ -30,6 +48,24 @@
       "writtenOn": "2013-03-20T16:21:30Z",
       "side": 1,
       "message": "Using pr_info() here might get spammy in some cases?",
+      "revId": "96aaf34610b84a6b2c9a1701578745387e4f1ae1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAWX//49A\u003d",
+        "filename": "arch/arm/mach-exynos/bitfix-snow.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 497,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2013-03-20T17:29:38Z",
+      "side": 1,
+      "message": "We\u0027re already using pr_info() to print info about bitfixes and that is much more spammy.\n\nIn general I think that the spam is OK and appreciated here.  We\u0027ll only get into this code path when we\u0027ve found a CRC error and that should be ~1 in 50 suspend/resume cycles on affected devices.  ...and we shouldn\u0027t have too many pages that are skipped (although the code is general, we run with 2 pages per chunk so could skip at most 1).\n\nAn example log (including the Skip) of bit errors:\n\n [ 6639.989770] s3c_pm_check: Restore CRC error at 4e938000 (5718e6bf vs 4a6de5cc)\n [ 6639.989770] bitfix_recover_chunk: Attempting recovery at 4e938000\n [ 6639.989770] bitfix_recover_chunk: Skip unused page at 4e938000\n [ 6639.989770] ...fixed 0x4e939724 from 0x1a2bd8ca to 0x1a29d8ca\n [ 6639.989770] ...fixed 0x4e939f1c from 0x25a10003 to 0x25a00003\n [ 6639.989770] s3c_pm_check: Recovered\n [ 6639.989770] s3c_pm_check: Restore CRC error at 4e93e000 (712e2862 vs b493f214)\n [ 6639.989770] bitfix_recover_chunk: Attempting recovery at 4e93e000\n [ 6639.989770] ...fixed 0x4e93f850 from 0xa4a746d6 to 0xa4a546d6\n [ 6639.989770] s3c_pm_check: Recovered\n [ 6639.989770] s3c_pm_check: Restore CRC error at 6e938000 (61b796b1 vs 3926c1da)\n [ 6639.989770] bitfix_recover_chunk: Attempting recovery at 6e938000\n [ 6639.989770] ...fixed 0x6e938d34 from 0x00010000 to 0x00000000\n [ 6639.989770] s3c_pm_check: Recovered\n [ 6639.989770] s3c_pm_check: Restore CRC error at ae938000 (84108f98 vs a91c2892)\n [ 6639.989770] bitfix_recover_chunk: Attempting recovery at ae938000\n [ 6639.989770] ...fixed 0xae939644 from 0x00020000 to 0x00000000\n [ 6639.989770] s3c_pm_check: Recovered\n [ 6639.989770] s3c_pm_check: Restore CRC error at ae93e000 (6c8bb27f vs d5ecd316)\n [ 6639.989770] bitfix_recover_chunk: Attempting recovery at ae93e000\n [ 6639.989770] ...fixed 0xae93fa7c from 0x00080000 to 0x00000000\n [ 6639.989770] s3c_pm_check: Recovered\n\nThe above logging has been very helpful in diagnosing bitfix problems and I\u0027d rather not eliminate it.",
+      "parentUuid": "AAAAWX//49o\u003d",
       "revId": "96aaf34610b84a6b2c9a1701578745387e4f1ae1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
