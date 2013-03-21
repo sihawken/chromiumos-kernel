@@ -696,7 +696,20 @@ static void zram_slot_free_notify(struct block_device *bdev,
 	zram_stat64_inc(zram, &zram->stats.notify_free);
 }
 
+static int zram_open(struct block_device *bdev, fmode_t mode)
+{
+	struct zram *zram = bdev->bd_disk->private_data;
+	/* Do not allow zram to be opened if it is held (e.g., sys_swapon). */
+	if (bdev->bd_holder != NULL) {
+		pr_warning("open attempted while zram%d claimed.\n",
+				zram->disk->first_minor);
+		return -EBUSY;
+	}
+	return 0;
+}
+
 static const struct block_device_operations zram_devops = {
+	.open = zram_open,
 	.swap_slot_free_notify = zram_slot_free_notify,
 	.owner = THIS_MODULE
 };
