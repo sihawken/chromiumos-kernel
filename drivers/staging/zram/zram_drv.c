@@ -696,7 +696,44 @@ static void zram_slot_free_notify(struct block_device *bdev,
 	zram_stat64_inc(zram, &zram->stats.notify_free);
 }
 
+static int zram_release(struct gendisk *disk, fmode_t mode)
+{
+	struct zram *zram = disk->private_data;
+	atomic_dec(&zram->nr_opens);
+	return 0;
+}
+
+static int zram_open(struct block_device *bdev, fmode_t mode)
+{
+	struct zram *zram = bdev->bd_disk->private_data;
+	/*
+	 * swapon(8) opens the block device, then swapon(2) opens it and holds
+	 * it. Allowing a maximum open count of 2 makes this possible.
+	 * (Note, kzalloc ensures nr_opens starts at 0.)
+	 */
+	int open_count = atomic_inc_return(&zram->nr_opens);
+	pr_debug("open_count: %d\n", open_count);
+	if (open_count > 2)
+		goto busy;
+
+	/*
+	 * swapon(2) claims the block device after setup.  If a zram is claimed
+	 * (by sys_swapon), then we do not allow new openers, even
+	 */
+	if (bdev->bd_holder != NULL) {
+		pr_warning("open attempted while zram%d claimed.\n",
+				zram->disk->first_minor);
+		goto busy;
+	}
+	return 0;
+busy:
+	atomic_dec(&zram->nr_opens);
+	return -EBUSY;
+}
+
 static const struct block_device_operations zram_devops = {
+	.open = zram_open,
+	.release = zram_release,
 	.swap_slot_free_notify = zram_slot_free_notify,
 	.owner = THIS_MODULE
 };
