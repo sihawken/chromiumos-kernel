@@ -137,6 +137,7 @@ static dev_t get_boot_dev_from_root_dev(struct block_device *root_bdev)
 	return MKDEV(MAJOR(root_bdev->bd_dev), MINOR(root_bdev->bd_dev) - 1);
 }
 
+/* get_boot_dev is bassed on dm_get_device_by_uuid in dm_bootcache. */
 static dev_t get_boot_dev(void)
 {
 	const char *uuid_str;

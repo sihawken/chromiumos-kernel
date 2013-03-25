@@ -413,7 +413,7 @@ static int verity_verify_level(struct dm_verity_io *io, sector_t block,
 			DMERR_LIMIT("metadata block %llu is corrupted",
 				(unsigned long long)hash_block);
 			v->hash_failed = 1;
-			r = -EIO;
+			r = -EACCES;
 			goto release_ret_r;
 		} else
 			aux->hash_verified = 1;
@@ -534,7 +534,7 @@ test_block_hash:
 			DMERR_LIMIT("data block %llu is corrupted",
 				(unsigned long long)(io->block + b));
 			v->hash_failed = 1;
-			return -EIO;
+			return -EACCES;
 		}
 	}
 	BUG_ON(vector != io->io_vec_size);
@@ -551,6 +551,8 @@ static void verity_finish_io(struct dm_verity_io *io, int error)
 	struct bio *bio = io->bio;
 	struct dm_verity *v = io->v;
 
+	if (error)
+		verity_error(v, io, error);
 	bio->bi_end_io = io->orig_bi_end_io;
 	bio->bi_private = io->orig_bi_private;
 
@@ -574,7 +576,6 @@ static void verity_end_io(struct bio *bio, int error)
 	struct dm_verity_io *io = bio->bi_private;
 
 	if (error) {
-		verity_error(io->v, io, error);
 		verity_finish_io(io, error);
 		return;
 	}
