@@ -59,6 +59,9 @@ static ssize_t write_breakme(struct file *file, const char __user *buf,
 			while (1)
 				;
 		}
+		/* warning */
+		else if (!strcmp(kbuf, "warn"))
+			WARN(1, "warning test");
 	}
 	return count;
 }

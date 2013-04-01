@@ -24,6 +24,7 @@
 #include <linux/nmi.h>
 #include <linux/dmi.h>
 #include <linux/pm.h>
+#include <linux/warn_hash.h>
 
 #define PANIC_TIMER_STEP 100
 #define PANIC_BLINK_SPD 18
@@ -423,6 +424,7 @@ static void warn_slowpath_common(const char *file, int line, void *caller,
 	dump_stack();
 	print_oops_end_marker();
 	add_taint(taint);
+	warn_hash_report(file, line, args->fmt);
 }
 
 void warn_slowpath_fmt(const char *file, int line, const char *fmt, ...)
