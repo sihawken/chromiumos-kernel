@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAW3//4ww\u003d",
+        "filename": "drivers/usb/host/xhci-ring.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 2098,
+      "author": {
+        "id": 1002133
+      },
+      "writtenOn": "2013-04-02T18:11:26Z",
+      "side": 1,
+      "message": "This changes the behavior in a weird way even if the quirk is not active (will cause a -EREMOTEIO response if URB_SHORT_NOT_OK, but still don\u0027t use the short transfer code path below). Can\u0027t say I like that, but let\u0027s put this in for now and worry about details later.",
+      "revId": "dd585af9a3b4cb97efcc8975aebba4d9871309fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
