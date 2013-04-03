@@ -16,6 +16,23 @@
       "revId": "a405c7e9000676801a20d281f50ecf2a1a44dd8e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAW3//4DA\u003d",
+        "filename": "arch/arm/mach-exynos/asv-5250.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 466,
+      "author": {
+        "id": 1000868
+      },
+      "writtenOn": "2013-04-03T00:20:30Z",
+      "side": 1,
+      "message": "If we are certain that -2 and below are of concern than LGTM (I bumped the bug to clarify that point). \n\nOne thought if this is something that we will treat as a constant maybe it would make sense to have it as a #define at the top (#define WORST_CASE_ASV_GROUP -1)?",
+      "revId": "a405c7e9000676801a20d281f50ecf2a1a44dd8e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
