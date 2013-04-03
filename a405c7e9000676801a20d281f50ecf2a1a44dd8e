@@ -51,6 +51,24 @@
       "revId": "a405c7e9000676801a20d281f50ecf2a1a44dd8e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAXH///38\u003d",
+        "filename": "arch/arm/mach-exynos/asv-5250.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 466,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2013-04-03T15:53:33Z",
+      "side": 1,
+      "message": "Katie pointed out a mistake in the above (thanks!).  SLSI says that they have no plans to ship something worse than \"original\" group 1.  ...and max shift is 3.  ...so that means that the expected \"worst\" result is -2.\n\n...but removing the warning still seems like it makes sense just in case.",
+      "parentUuid": "AAAAXH///40\u003d",
+      "revId": "a405c7e9000676801a20d281f50ecf2a1a44dd8e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
