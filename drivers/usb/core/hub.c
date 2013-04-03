@@ -24,6 +24,7 @@
 #include <linux/kthread.h>
 #include <linux/mutex.h>
 #include <linux/freezer.h>
+#include <linux/pm_dark_resume.h>
 
 #include <asm/uaccess.h>
 #include <asm/byteorder.h>
@@ -2036,6 +2037,8 @@ int usb_new_device(struct usb_device *udev)
 	(void) usb_create_ep_devs(&udev->dev, &udev->ep0, udev);
 	usb_mark_last_busy(udev);
 	pm_runtime_put_sync_autosuspend(&udev->dev);
+	dev_dark_resume_init(&udev->dev, NULL);
+	dev_dark_resume_expose(&udev->dev);
 	return err;
 
 fail:

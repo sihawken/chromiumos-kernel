@@ -13,6 +13,7 @@
 #include <linux/ctype.h>
 #include <linux/err.h>
 #include <linux/fb.h>
+#include <linux/pm_dark_resume.h>
 #include <linux/slab.h>
 
 #ifdef CONFIG_PMAC_BACKLIGHT
@@ -262,7 +263,7 @@ static int backlight_resume(struct device *dev)
 {
 	struct backlight_device *bd;
 
-	if (dpm_is_dark_resume()) {
+	if (dev_dark_resume_active(dev)) {
 		dev_info(dev, "disabled for dark resume\n");
 		return 0;
 	}
@@ -378,6 +379,8 @@ struct backlight_device *backlight_device_register(const char *name,
 		device_unregister(&new_bd->dev);
 		return ERR_PTR(rc);
 	}
+	dev_dark_resume_init(&new_bd->dev, NULL);
+	dev_dark_resume_expose(&new_bd->dev);
 
 	new_bd->ops = ops;
 
