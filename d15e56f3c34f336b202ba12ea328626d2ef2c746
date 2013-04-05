@@ -1,0 +1,157 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAXH//+uY\u003d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000030
+      },
+      "writtenOn": "2013-04-05T20:53:21Z",
+      "side": 1,
+      "message": "Prepend \"CHROMIUM:\" to patch title.",
+      "revId": "d15e56f3c34f336b202ba12ea328626d2ef2c746",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAXH//+uU\u003d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1000030
+      },
+      "writtenOn": "2013-04-05T20:53:21Z",
+      "side": 1,
+      "message": "This needs to describe how QA should test the change.",
+      "revId": "d15e56f3c34f336b202ba12ea328626d2ef2c746",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAXH//+sY\u003d",
+        "filename": "drivers/base/power/dark_resume.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1000030
+      },
+      "writtenOn": "2013-04-05T20:53:21Z",
+      "side": 1,
+      "message": "a printk here would be useful.",
+      "revId": "d15e56f3c34f336b202ba12ea328626d2ef2c746",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAXH//9Po\u003d",
+        "filename": "drivers/base/power/dark_resume.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1000030
+      },
+      "writtenOn": "2013-04-05T20:53:21Z",
+      "side": 1,
+      "message": "Add comment block describing what this function does.",
+      "revId": "d15e56f3c34f336b202ba12ea328626d2ef2c746",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAXH//+so\u003d",
+        "filename": "drivers/base/power/dark_resume.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1000030
+      },
+      "writtenOn": "2013-04-05T20:53:21Z",
+      "side": 1,
+      "message": "Merge this into dark_resume_init?  Or are there cases where dark resume is init\u0027ed but the sysfs file is not being created?",
+      "revId": "d15e56f3c34f336b202ba12ea328626d2ef2c746",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAXH//+t0\u003d",
+        "filename": "drivers/rtc/rtc-cmos.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1000030
+      },
+      "writtenOn": "2013-04-05T20:53:21Z",
+      "side": 1,
+      "message": "can you choose a different mnemonic than ddr since it is easy to confuse it with DDR RAM?  using dark_resume is probably ok too.",
+      "revId": "d15e56f3c34f336b202ba12ea328626d2ef2c746",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAXH//9PA\u003d",
+        "filename": "drivers/rtc/rtc-cmos.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 770,
+      "author": {
+        "id": 1000030
+      },
+      "writtenOn": "2013-04-05T20:53:21Z",
+      "side": 1,
+      "message": "merge this into dev_dark_resume_init? or add the callback function as a field int the dev_dark_resume struct.\n\nBreaking the initialization into multiple steps makes it harder on the callers -- they need to remember the order, can miss a step etc.",
+      "revId": "d15e56f3c34f336b202ba12ea328626d2ef2c746",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAXH//9O8\u003d",
+        "filename": "drivers/rtc/rtc-cmos.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 771,
+      "author": {
+        "id": 1000030
+      },
+      "writtenOn": "2013-04-05T20:53:21Z",
+      "side": 1,
+      "message": "merge this into dev_dark_resume_init as well?",
+      "revId": "d15e56f3c34f336b202ba12ea328626d2ef2c746",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAXH//9NY\u003d",
+        "filename": "drivers/rtc/rtc-cmos.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 817,
+      "author": {
+        "id": 1000030
+      },
+      "writtenOn": "2013-04-05T20:53:21Z",
+      "side": 1,
+      "message": "change this call to a dev dark resume deinit/remove so that it is symmetrical with initialization?",
+      "revId": "d15e56f3c34f336b202ba12ea328626d2ef2c746",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
