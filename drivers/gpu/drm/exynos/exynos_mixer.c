@@ -99,6 +99,7 @@ struct mixer_context {
 	struct hdmi_win_data	win_data[MIXER_WIN_NR];
 	unsigned long		event_flags;
 	int			previous_dxy;
+	enum toggle_3d_workaround_state	mixer_state;
 };
 
 struct mixer_scan_range {
@@ -155,6 +156,11 @@ struct mixer_scan_range scan_ranges[] = {
 		.min_res = { 464, 481 },
 		.max_res = { 720, 576 },
 		.mode_type = EXYNOS_MIXER_MODE_SD_PAL,
+	},
+	{
+		.min_res = { 800, 600 },
+		.max_res = { 800, 600 },
+		.mode_type = EXYNOS_MIXER_MODE_HD_1080,
 	},
 	{
 		.min_res = { 1024, 0 },
@@ -771,10 +777,14 @@ static void mixer_graph_buffer(struct mixer_context *mctx, int win)
 
 	mixer_cfg_scan(mctx, mode_width, mode_height);
 
-	/* Workaround 4 implementation for 1440x900 resolution support */
-	if (res->is_soc_exynos5) {
+	if (res->is_soc_exynos5 && win == MIXER_DEFAULT_WIN) {
+		/* Workaround 4 implementation for 1440x900 resolution support */
 		if (mode_width == 1440 && mode_height == 900)
 			mixer_set_layer_offset(mctx, 224);
+
+		/* Workaround 3 implementation for 800x600 resolution support */
+		if (mode_width == 800 && mode_height == 600)
+			mixer_set_layer_offset(mctx, 32);
 	}
 
 	mixer_cfg_rgb_fmt(mctx, mode_height);
@@ -786,6 +796,7 @@ static void mixer_graph_buffer(struct mixer_context *mctx, int win)
 		mixer_layer_update(mctx);
 
 	win_data->updated = true;
+
 	mixer_run(mctx);
 
 	mixer_vsync_set_update(mctx, true);
@@ -862,10 +873,10 @@ static void mixer_win_mode_set(void *ctx,
 	}
 
 	DRM_DEBUG_KMS("set [%d]x[%d] at (%d,%d) to [%d]x[%d] at (%d,%d)\n",
-				 overlay->fb_width, overlay->fb_height,
-				 overlay->fb_x, overlay->fb_y,
-				 overlay->crtc_width, overlay->crtc_height,
-				 overlay->crtc_x, overlay->crtc_y);
+				overlay->fb_width, overlay->fb_height,
+				overlay->fb_x, overlay->fb_y,
+				overlay->crtc_width, overlay->crtc_height,
+				overlay->crtc_x, overlay->crtc_y);
 
 	win = overlay->zpos;
 	if (win == DEFAULT_ZPOS)
@@ -892,6 +903,11 @@ static void mixer_win_mode_set(void *ctx,
 	win_data->fb_y = overlay->fb_y;
 	win_data->fb_width = overlay->fb_pitch / (overlay->bpp >> 3);
 	win_data->fb_height = overlay->fb_height;
+
+	if (win_data->mode_width == 800 &&
+			win_data->mode_height == 600 &&
+			mctx->mixer_state != TOGGLE_3D_STATE_ESTABLISHED)
+		mctx->mixer_state = TOGGLE_3D_STATE_ACTIVE;
 
 	win_data->mode_width = overlay->mode_width;
 	win_data->mode_height = overlay->mode_height;
@@ -987,6 +1003,7 @@ static irqreturn_t mixer_irq_handler(int irq, void *arg)
 	bool flip_complete = false;
 	int i;
 
+
 	spin_lock(&res->reg_slock);
 
 	WARN_ON(!mctx->is_mixer_powered_on);
@@ -996,6 +1013,10 @@ static irqreturn_t mixer_irq_handler(int irq, void *arg)
 
 	/* handling VSYNC */
 	if (val & MXR_INT_STATUS_VSYNC) {
+		if (mctx->mixer_state != TOGGLE_3D_STATE_DISABLED)
+			mixer_reg_writemask(res, MXR_TVOUT_CFG, mctx->mixer_state ?
+				MXR_STATUS_3D_ONE_PATH : MXR_STATUS_3D_TWO_PATH, MXR_TVOUT_CFG_MASK);
+
 		/* interlace scan need to check shadow register */
 		if (mctx->interlace && !res->is_soc_exynos5) {
 			base = mixer_reg_read(res, MXR_GRAPHIC_BASE(0));
@@ -1014,6 +1035,9 @@ static irqreturn_t mixer_irq_handler(int irq, void *arg)
 		/* Bail out if a layer update is pending */
 		if (mixer_get_layer_update_count(mctx))
 			goto out;
+
+		if (mctx->mixer_state == TOGGLE_3D_STATE_ACTIVE)
+			mctx->mixer_state = TOGGLE_3D_STATE_ESTABLISHED;
 
 		for (i = 0; i < MIXER_WIN_NR; i++)
 			mctx->win_data[i].updated = false;
@@ -1147,6 +1171,7 @@ static void mixer_resource_poweroff(struct mixer_context *mctx)
 		clk_disable(res->sclk_mixer);
 	}
 	mixer_win_reset(mctx);
+	mctx->mixer_state = TOGGLE_3D_STATE_DISABLED;
 	mctx->is_mixer_powered_on = false;
 }
 
@@ -1420,6 +1445,11 @@ static int __devinit mixer_probe(struct platform_device *pdev)
 		goto fail;
 
 	mctx->is_mixer_powered_on = false;
+	/* Initialize the mixer state as disabled
+	 * It shall be updated in the mode set
+	 */
+	mctx->mixer_state = TOGGLE_3D_STATE_DISABLED;
+
 	pm_runtime_enable(dev);
 
 	exynos_display_attach_controller(EXYNOS_DRM_DISPLAY_TYPE_MIXER,

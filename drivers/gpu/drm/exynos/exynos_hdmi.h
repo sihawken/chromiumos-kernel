@@ -62,4 +62,9 @@ enum exynos_mixer_mode_type {
 
 enum exynos_mixer_mode_type exynos_mixer_get_mode_type(int width, int height);
 
+enum toggle_3d_workaround_state {
+	TOGGLE_3D_STATE_ACTIVE,
+	TOGGLE_3D_STATE_ESTABLISHED,
+	TOGGLE_3D_STATE_DISABLED,
+};
 #endif
