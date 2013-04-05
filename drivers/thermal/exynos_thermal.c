@@ -766,7 +766,7 @@ static struct exynos_tmu_platform_data const exynos4_default_tmu_data = {
 
 #if defined(CONFIG_SOC_EXYNOS5250)
 static struct exynos_tmu_platform_data const exynos5_default_tmu_data = {
-	.trigger_levels[0] = 85,	/* slow e.g. 800Mhz */
+	.trigger_levels[0] = 100,	/* slow e.g. 800Mhz */
 	.trigger_levels[1] = 103,	/* very slow e.g. 200Mhz */
 	.trigger_levels[2] = 108,	/* kernel issues shutdown */
 	.trigger_levels[3] = 110,	/* HW poweroff trigger */
@@ -781,11 +781,11 @@ static struct exynos_tmu_platform_data const exynos5_default_tmu_data = {
 	.efuse_value = 55,
 	.freq_tab[0] = {
 
-		.freq_clip_max = 800 * 1000,
-		.temp_level = 85,
+		.freq_clip_max = 1400 * 1000,
+		.temp_level = 100,
 	},
 	.freq_tab[1] = {
-		.freq_clip_max = 200 * 1000,
+		.freq_clip_max = 800 * 1000,
 		.temp_level = 103,
 	},
 	.freq_tab_count = 2,
