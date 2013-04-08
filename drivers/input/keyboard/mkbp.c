@@ -122,7 +122,7 @@ static bool mkbp_has_ghosting(struct device *dev, uint8_t *buf)
 	int col, row;
 	int mask;
 	int pressed_in_row[MKBP_NUM_ROWS];
-	int row_has_teeth[MKBP_NUM_ROWS];
+	int pressed_in_col[MKBP_NUM_COLS];
 
 	memset(pressed_in_row, 0, sizeof(pressed_in_row));
 	memset(row_has_teeth, 0, sizeof(row_has_teeth));
@@ -139,15 +139,13 @@ static bool mkbp_has_ghosting(struct device *dev, uint8_t *buf)
 	 * In this case only X, Y, and Z are pressed, but g appears to be
 	 * pressed too (see Wikipedia).
 	 *
-	 * We can detect ghosting in a single pass (*) over the keyboard state
-	 * by maintaining two arrays.  pressed_in_row counts how many pressed
-	 * keys we have found in a row.  row_has_teeth is true if any of the
-	 * pressed keys for this row has other pressed keys in its column.  If
-	 * at any point of the scan we find that a row has multiple pressed
-	 * keys, and at least one of them is at the intersection with a column
-	 * with multiple pressed keys, we're sure there is ghosting.
-	 * Conversely, if there is ghosting, we will detect such situation for
-	 * at least one key during the pass.
+	 * We could do this in one pass but it's messy.  So we use two passes.
+	 * In the first pass we compute the number of keys pressed at each row
+	 * and each column.  In the second pass we see if for any pressed key
+	 * its row and column both have more than 1 pressed key.
+	 *
+	 * Keys whose keycode is 0 are not wired and thus cannot produce
+	 * ghosting.  We simply skip them.
 	 *
 	 * (*) This looks linear in the number of keys, but it's not.  We can
 	 * cheat because the number of rows is small.
@@ -155,16 +153,24 @@ static bool mkbp_has_ghosting(struct device *dev, uint8_t *buf)
 	for (row = 0; row < MKBP_NUM_ROWS; row++) {
 		mask = 1 << row;
 		for (col = 0; col < MKBP_NUM_COLS; col++) {
-			if (buf[col] & mask) {
+			if (buf[col] & mask & valid_keys[col]) {
 				pressed_in_row[row] += 1;
-				row_has_teeth[row] |= buf[col] & ~mask;
+				pressed_in_col[col] += 1;
+			}
+		}
+	}
+	for (row = 0; row < MKBP_NUM_ROWS; row++) {
+		mask = 1 << row;
+		for (col = 0; col < MKBP_NUM_COLS; col++) {
+			if (buf[col] & mask & valid_keys[col]) {
 				if (pressed_in_row[row] > 1 &&
-				    row_has_teeth[row]) {
+				    pressed_in_col[col] > 1) {
 					/* ghosting */
 					dev_dbg(dev, "ghost found at: r%d c%d,"
-						" pressed %d, teeth 0x%x\n",
+						" pressed in row %d, ",
+						" pressed in col %d, ",
 						row, col, pressed_in_row[row],
-						row_has_teeth[row]);
+						pressed_in_col[col]);
 					return true;
 				}
 			}
