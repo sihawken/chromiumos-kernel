@@ -53,6 +53,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAXH//8Oc\u003d",
+        "filename": "drivers/base/power/dark_resume.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1001880
+      },
+      "writtenOn": "2013-04-08T22:44:30Z",
+      "side": 1,
+      "message": "Should I put a comment here instead? This is mostly to let drivers that user dark resume, but are not sources set that pointer to NULL without setting it behind a config flag.",
+      "parentUuid": "AAAAXH//+sY\u003d",
+      "revId": "d15e56f3c34f336b202ba12ea328626d2ef2c746",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAXH//9Po\u003d",
         "filename": "drivers/base/power/dark_resume.c",
         "patchSetId": 1
@@ -87,6 +105,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAXH//8PE\u003d",
+        "filename": "drivers/base/power/dark_resume.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1001880
+      },
+      "writtenOn": "2013-04-08T22:44:30Z",
+      "side": 1,
+      "message": "There aren\u0027t any such cases, but there is an ordering issue. The dark_resume_init function can be called at pretty much any time. The expose function needs to be called after dpm_sysfs_add though (I need to add code to check that).\n\nI can still role this all into the init function, but I was just following how things were done in qos.c (unless that\u0027s different).",
+      "parentUuid": "AAAAXH//+so\u003d",
+      "revId": "d15e56f3c34f336b202ba12ea328626d2ef2c746",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAXH//+t0\u003d",
         "filename": "drivers/rtc/rtc-cmos.c",
         "patchSetId": 1
@@ -104,6 +140,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAXH//8Iw\u003d",
+        "filename": "drivers/rtc/rtc-cmos.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1001880
+      },
+      "writtenOn": "2013-04-08T22:44:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "AAAAXH//+t0\u003d",
+      "revId": "d15e56f3c34f336b202ba12ea328626d2ef2c746",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAXH//9PA\u003d",
         "filename": "drivers/rtc/rtc-cmos.c",
         "patchSetId": 1
@@ -115,6 +169,24 @@
       "writtenOn": "2013-04-05T20:53:21Z",
       "side": 1,
       "message": "merge this into dev_dark_resume_init? or add the callback function as a field int the dev_dark_resume struct.\n\nBreaking the initialization into multiple steps makes it harder on the callers -- they need to remember the order, can miss a step etc.",
+      "revId": "d15e56f3c34f336b202ba12ea328626d2ef2c746",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAXH//72w\u003d",
+        "filename": "drivers/rtc/rtc-cmos.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 770,
+      "author": {
+        "id": 1001880
+      },
+      "writtenOn": "2013-04-08T22:44:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "AAAAXH//9PA\u003d",
       "revId": "d15e56f3c34f336b202ba12ea328626d2ef2c746",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
