@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAXH//4Q8\u003d",
+        "filename": "drivers/base/power/dark_resume.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1001880
+      },
+      "writtenOn": "2013-04-11T19:50:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "AAAAXH//6Qk\u003d",
+      "revId": "248d4b8b15952f00523f83b1ecfdd34a201ac10c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAXH//6Qg\u003d",
         "filename": "drivers/base/power/dark_resume.c",
         "patchSetId": 2
@@ -30,6 +48,24 @@
       "writtenOn": "2013-04-10T03:22:41Z",
       "side": 1,
       "message": "s/seemless/seamless",
+      "revId": "248d4b8b15952f00523f83b1ecfdd34a201ac10c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAXH//4RA\u003d",
+        "filename": "drivers/base/power/dark_resume.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1001880
+      },
+      "writtenOn": "2013-04-11T19:50:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "AAAAXH//6Qg\u003d",
       "revId": "248d4b8b15952f00523f83b1ecfdd34a201ac10c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAXH//4Q4\u003d",
+        "filename": "drivers/base/power/dark_resume.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1001880
+      },
+      "writtenOn": "2013-04-11T19:50:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "AAAAXH//6QA\u003d",
+      "revId": "248d4b8b15952f00523f83b1ecfdd34a201ac10c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAXH//6Qc\u003d",
         "filename": "drivers/base/power/dark_resume.c",
         "patchSetId": 2
@@ -70,6 +124,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAXH//4Q0\u003d",
+        "filename": "drivers/base/power/dark_resume.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1001880
+      },
+      "writtenOn": "2013-04-11T19:50:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "AAAAXH//6Qc\u003d",
+      "revId": "248d4b8b15952f00523f83b1ecfdd34a201ac10c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAXH//6QI\u003d",
         "filename": "drivers/rtc/rtc-cmos.c",
         "patchSetId": 2
@@ -81,6 +153,24 @@
       "writtenOn": "2013-04-10T03:22:41Z",
       "side": 1,
       "message": "did this sneak in due to a rebase? we will want it in a separate patch otherwise.",
+      "revId": "248d4b8b15952f00523f83b1ecfdd34a201ac10c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAXH//5Ew\u003d",
+        "filename": "drivers/rtc/rtc-cmos.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 848,
+      "author": {
+        "id": 1001880
+      },
+      "writtenOn": "2013-04-11T19:50:37Z",
+      "side": 1,
+      "message": "This code has been like this for a while. The patch you are referring to changes this, but it is separate.",
+      "parentUuid": "AAAAXH//6QI\u003d",
       "revId": "248d4b8b15952f00523f83b1ecfdd34a201ac10c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
