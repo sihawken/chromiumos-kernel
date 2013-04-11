@@ -89,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAXH//4RM\u003d",
+        "filename": "drivers/base/power/dark_resume.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1001880
+      },
+      "writtenOn": "2013-04-11T19:50:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "AAAAXH//6QQ\u003d",
+      "revId": "d15e56f3c34f336b202ba12ea328626d2ef2c746",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAXH//9Po\u003d",
         "filename": "drivers/base/power/dark_resume.c",
         "patchSetId": 1
@@ -100,6 +118,24 @@
       "writtenOn": "2013-04-05T20:53:21Z",
       "side": 1,
       "message": "Add comment block describing what this function does.",
+      "revId": "d15e56f3c34f336b202ba12ea328626d2ef2c746",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAXH//4RI\u003d",
+        "filename": "drivers/base/power/dark_resume.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1001880
+      },
+      "writtenOn": "2013-04-11T19:50:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "AAAAXH//9Po\u003d",
       "revId": "d15e56f3c34f336b202ba12ea328626d2ef2c746",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -153,6 +189,24 @@
       "side": 1,
       "message": "I would prefer rolling it into  dark_resume_init function, unless the check that makes sure it is called after dpm_sysfs_add makes the code convoluted.",
       "parentUuid": "AAAAXH//8PE\u003d",
+      "revId": "d15e56f3c34f336b202ba12ea328626d2ef2c746",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAXH//4RE\u003d",
+        "filename": "drivers/base/power/dark_resume.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1001880
+      },
+      "writtenOn": "2013-04-11T19:50:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "AAAAXH//6Ps\u003d",
       "revId": "d15e56f3c34f336b202ba12ea328626d2ef2c746",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -246,6 +300,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAXH//4Qc\u003d",
+        "filename": "drivers/rtc/rtc-cmos.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 771,
+      "author": {
+        "id": 1001880
+      },
+      "writtenOn": "2013-04-11T19:50:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "AAAAXH//9O8\u003d",
+      "revId": "d15e56f3c34f336b202ba12ea328626d2ef2c746",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAXH//9NY\u003d",
         "filename": "drivers/rtc/rtc-cmos.c",
         "patchSetId": 1
@@ -257,6 +329,24 @@
       "writtenOn": "2013-04-05T20:53:21Z",
       "side": 1,
       "message": "change this call to a dev dark resume deinit/remove so that it is symmetrical with initialization?",
+      "revId": "d15e56f3c34f336b202ba12ea328626d2ef2c746",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAXH//4QI\u003d",
+        "filename": "drivers/rtc/rtc-cmos.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 817,
+      "author": {
+        "id": 1001880
+      },
+      "writtenOn": "2013-04-11T19:50:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "AAAAXH//9NY\u003d",
       "revId": "d15e56f3c34f336b202ba12ea328626d2ef2c746",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
