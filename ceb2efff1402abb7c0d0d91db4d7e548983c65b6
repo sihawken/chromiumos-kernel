@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAXX//+H4\u003d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 8
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2013-04-17T18:51:07Z",
+      "side": 1,
+      "message": "I was hoping for something a little more convincing, like \"builds for daisy, passes trybots\"",
+      "revId": "ceb2efff1402abb7c0d0d91db4d7e548983c65b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAXX//+Hw\u003d",
+        "filename": "chromeos/config/base.config",
+        "patchSetId": 8
+      },
+      "lineNbr": 370,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2013-04-17T18:51:07Z",
+      "side": 1,
+      "message": "This is incorrect due to the KDS badness",
+      "revId": "ceb2efff1402abb7c0d0d91db4d7e548983c65b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAXX//+H0\u003d",
+        "filename": "chromeos/config/base.config",
+        "patchSetId": 8
+      },
+      "lineNbr": 852,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2013-04-17T18:51:07Z",
+      "side": 1,
+      "message": "Hmm, this seems wrong. KDS should only be enabled for exynos.",
+      "revId": "ceb2efff1402abb7c0d0d91db4d7e548983c65b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
