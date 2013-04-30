@@ -21,6 +21,7 @@
 #include <linux/of_gpio.h>
 #include <linux/regulator/consumer.h>
 #include <linux/slab.h>
+#include <linux/workqueue.h>
 #include "drmP.h"
 #include "anx7808regs.h"
 
@@ -38,6 +39,9 @@ struct anx7808_data {
 	struct i2c_client *tx_p2_dummy;
 	struct i2c_client *rx_p0_dummy;
 	struct i2c_client *rx_p1_dummy;
+	struct work_struct work;
+
+	int working;
 };
 
 static struct anx7808_data *anx7808;
@@ -156,6 +160,24 @@ static int anx7808_chip_located(void)
 	return 0;
 }
 
+static int anx7808_vbus_power_on(void)
+{
+	uint8_t status;
+
+	anx7808_set_bits(SP_TX_PLL_FILTER_CTRL6,
+			 P5V_PROTECT_PD | SHORT_PROTECT_PD);
+	anx7808_clear_bits(SP_TX_PLL_FILTER_CTRL11, V33_SWITCH_ON);
+	anx7808_set_bits(SP_TX_PLL_FILTER_CTRL11, V33_SWITCH_ON);
+
+	anx7808_read_reg(SP_TX_PLL_FILTER_CTRL6, &status);
+	if (status & 0xc0) {
+		DRM_ERROR("Failed to enable VBUS: 0x%02x.\n", status);
+		return -EIO;
+	}
+	DRM_INFO("Enabled VBUS.\n");
+	return 0;
+}
+
 static void anx7808_aux_reset(void)
 {
 	DRM_INFO("Resetting AUX channel.\n");
@@ -222,21 +244,221 @@ static int anx7808_aux_dpcd_read(uint8_t addrh, uint8_t addrm,
 	return anx7808_aux_read(addrh, addrm, addrl, 0x09, count, pBuf);
 }
 
-static irqreturn_t anx7808_cable_det_isr(int irq, void *data)
+void anx7808_rx_initialization(void)
 {
-	uint8_t version;
+	DRM_INFO("Initializing ANX7808 receiver.\n");
 
-	if (gpio_get_value(anx7808->cable_det_gpio))
-		DRM_INFO("Detected cable insertion.\n");
-	else
-		DRM_INFO("Detected cable removal.\n");
+	anx7808_write_reg(HDMI_RX_HDMI_MUTE_CTRL_REG, AUD_MUTE | VID_MUTE);
+	anx7808_set_bits(HDMI_RX_CHIP_CTRL_REG,
+			 MAN_HDMI5V_DET | PLLLOCK_CKDT_EN | DIGITAL_CKDT_EN);
+	anx7808_set_bits(HDMI_RX_AEC_CTRL_REG, AVC_OE);
+	anx7808_set_bits(HDMI_RX_SRST_REG, HDCP_MAN_RST);
+	usleep_range(1000, 2000);
+	anx7808_clear_bits(HDMI_RX_SRST_REG, HDCP_MAN_RST);
+	anx7808_set_bits(HDMI_RX_SRST_REG, SW_MAN_RST);
+	usleep_range(1000, 2000);
+	anx7808_clear_bits(HDMI_RX_SRST_REG, SW_MAN_RST);
+	anx7808_set_bits(HDMI_RX_SRST_REG, TMDS_RST);
+	anx7808_write_reg(HDMI_RX_AEC_EN0_REG,
+			  AEC_EN07 | AEC_EN06 | AEC_EN05 | AEC_EN02);
+	anx7808_write_reg(HDMI_RX_AEC_EN1_REG,
+			  AEC_EN12 | AEC_EN10 | AEC_EN09 | AEC_EN08);
+	anx7808_write_reg(HDMI_RX_AEC_EN2_REG,
+			  AEC_EN23 | AEC_EN22 | AEC_EN21 | AEC_EN20);
+	anx7808_set_bits(HDMI_RX_AEC_CTRL_REG, AVC_EN);
+	anx7808_clear_bits(HDMI_RX_SYS_PWDN1_REG, PWDN_CTRL);
+
+	anx7808_write_reg(HDMI_RX_INT_MASK1_REG, 0x00);
+	anx7808_write_reg(HDMI_RX_INT_MASK2_REG, 0x00);
+	anx7808_write_reg(HDMI_RX_INT_MASK3_REG, 0x00);
+	anx7808_write_reg(HDMI_RX_INT_MASK4_REG, 0x00);
+	anx7808_write_reg(HDMI_RX_INT_MASK5_REG, 0x00);
+	anx7808_write_reg(HDMI_RX_INT_MASK6_REG, 0x00);
+	anx7808_write_reg(HDMI_RX_INT_MASK7_REG, 0x00);
+
+	DRM_INFO("Setting ange limitation for RGB input.\n");
+	anx7808_set_bits(HDMI_RX_VID_DATA_RNG_CTRL_REG, R2Y_INPUT_LIMIT);
+	anx7808_write_reg(HDMI_RX_CEC_CTRL_REG, CEC_RST);
+	anx7808_write_reg(HDMI_RX_CEC_SPEED_CTRL_REG, CEC_SPEED_27M);
+	anx7808_write_reg(HDMI_RX_CEC_CTRL_REG, CEC_RX_EN);
+
+	DRM_INFO("Initializaing TMDS Phy.\n");
+	anx7808_write_reg(HDMI_RX_TMDS_CTRL_REG2, 0x00);
+	anx7808_write_reg(HDMI_RX_TMDS_CTRL_REG4, 0x28);
+	anx7808_write_reg(HDMI_RX_TMDS_CTRL_REG5, 0xe3);
+	anx7808_write_reg(HDMI_RX_TMDS_CTRL_REG7, 0x70);
+	anx7808_write_reg(HDMI_RX_TMDS_CTRL_REG19, 0x00);
+	anx7808_write_reg(HDMI_RX_TMDS_CTRL_REG21, 0x04);
+	anx7808_write_reg(HDMI_RX_TMDS_CTRL_REG22, 0x38);
+
+	DRM_INFO("Issuing HPD low.\n");
+	anx7808_clear_bits(SP_TX_VID_CTRL3_REG, HPD_OUT);
+
+	DRM_INFO("Issuing termination low.\n");
+	anx7808_set_bits(HDMI_RX_TMDS_CTRL_REG6, TERM_PD);
+}
+
+void anx7808_tx_initialization(void)
+{
+	DRM_INFO("Initializing ANX7808 transmitter.\n");
+
+	anx7808_set_bits(SP_TX_EXTRA_ADDR_REG, I2C_EXTRA_ADDR);
+	anx7808_clear_bits(SP_TX_EXTRA_ADDR_REG, I2C_STRETCH_DISABLE);
+	anx7808_set_bits(SP_TX_HDCP_CTRL, LINK_POLLING);
+	anx7808_clear_bits(SP_TX_HDCP_CTRL, AUTO_START | AUTO_EN);
+	anx7808_set_bits(SP_TX_LINK_DEBUG_REG, M_VID_DEBUG);
+	anx7808_set_bits(SP_TX_DEBUG_REG1,
+			 FORCE_HPD | FORCE_PLL_LOCK | POLLING_EN);
+	anx7808_set_bits(SP_TX_PLL_FILTER_CTRL11, AUX_TERM_50OHM);
+	anx7808_clear_bits(SP_TX_PLL_FILTER_CTRL6,
+			   P5V_PROTECT_PD | SHORT_PROTECT_PD);
+	anx7808_set_bits(SP_TX_ANALOG_DEBUG_REG2, POWERON_TIME_1P5MS);
+	anx7808_set_bits(SP_TX_HDCP_CTRL0_REG, BKSV_SRM_PASS | KSVLIST_VLD);
+
+	anx7808_write_reg(SP_TX_ANALOG_CTRL, 0xC5);
+	anx7808_write_reg(I2C_GEN_10US_TIMER0, 0x0e);
+	anx7808_write_reg(I2C_GEN_10US_TIMER1, 0x01);
+
+	anx7808_write_reg(SP_TX_DP_POLLING_CTRL_REG, AUTO_POLLING_DISABLE);
+	anx7808_write_reg(SP_TX_LINK_CHK_TIMER, 0x1D);
+
+	anx7808_set_bits(SP_TX_MISC_CTRL_REG, EQ_TRAINING_LOOP);
+
+	anx7808_write_reg(SP_COMMON_INT_MASK1, 0x00);
+	anx7808_write_reg(SP_COMMON_INT_MASK2, 0x00);
+	anx7808_write_reg(SP_COMMON_INT_MASK3, 0x00);
+	anx7808_write_reg(SP_COMMON_INT_MASK4, 0x00);
+	anx7808_write_reg(SP_INT_MASK, 0x90);
+	anx7808_write_reg(SP_TX_INT_CTRL_REG, 0x01);
+	anx7808_write_reg(0x7020, 0xa2);
+	anx7808_write_reg(0x7021, 0x7e);
+	anx7808_write_reg(0x701f, 0x04);
+
+	anx7808_write_reg(SP_TX_LT_CTRL_REG0, 0x19);
+	anx7808_write_reg(SP_TX_LT_CTRL_REG4, 0x1b);
+	anx7808_write_reg(SP_TX_LT_CTRL_REG7, 0x22);
+	anx7808_write_reg(SP_TX_LT_CTRL_REG9, 0x23);
+	anx7808_write_reg(SP_TX_LT_CTRL_REG14, 0x09);
+	anx7808_write_reg(SP_TX_LT_CTRL_REG17, 0x16);
+	anx7808_write_reg(SP_TX_LT_CTRL_REG19, 0x1F);
+	anx7808_write_reg(SP_TX_LT_CTRL_REG1, 0x26);
+	anx7808_write_reg(SP_TX_LT_CTRL_REG5, 0x28);
+	anx7808_write_reg(SP_TX_LT_CTRL_REG8, 0x2F);
+	anx7808_write_reg(SP_TX_LT_CTRL_REG15, 0x10);
+	anx7808_write_reg(SP_TX_LT_CTRL_REG18, 0x1F);
+	anx7808_write_reg(SP_TX_LT_CTRL_REG2, 0x36);
+	anx7808_write_reg(SP_TX_LT_CTRL_REG6, 0x3c);
+	anx7808_write_reg(SP_TX_LT_CTRL_REG16, 0x18);
+	anx7808_write_reg(SP_TX_LT_CTRL_REG3, 0x3F);
+}
+
+static void anx7808_set_hpd(void)
+{
+	DRM_INFO("Issuing HPD high.\n");
+	anx7808_set_bits(SP_TX_VID_CTRL3_REG, HPD_OUT);
+
+	DRM_INFO("Issuing termination high.\n");
+	anx7808_clear_bits(HDMI_RX_TMDS_CTRL_REG6, TERM_PD);
+}
+
+static int anx7808_config_hdmi_input(void)
+{
+	int i;
+	uint8_t sys_status, hresl, hresh, vresl, vresh;
+	uint16_t hres, vres;
+
+	for (i = 0; i < 16; i++) {
+		anx7808_read_reg(HDMI_RX_SYS_STATUS_REG, &sys_status);
+		if (sys_status & TMDS_CLOCK_DET)
+			break;
+		DRM_ERROR("Waiting for HDMI clock.\n");
+		msleep(500);
+	}
+	if (i == 16) {
+		DRM_ERROR("Failed to detect HDMI clock.\n");
+		return -EFAULT;
+	}
+
+	for (i = 0; i < 16; i++) {
+		anx7808_read_reg(HDMI_RX_SYS_STATUS_REG, &sys_status);
+
+		if (sys_status & TMDS_DE_DET)
+			break;
+		DRM_ERROR("Waiting for HDMI signal.\n");
+		msleep(500);
+	}
+	if (i == 16) {
+		DRM_ERROR("Failed to detect HDMI signal.\n");
+		return -EFAULT;
+	}
+
+	anx7808_read_reg(HDMI_RX_HTOTAL_LOW, &hresl);
+	anx7808_read_reg(HDMI_RX_HTOTAL_HIGH, &hresh);
+	anx7808_read_reg(HDMI_RX_VTOTAL_LOW, &vresl);
+	anx7808_read_reg(HDMI_RX_VTOTAL_HIGH, &vresh);
+	hres = hresl | (hresh << 8);
+	vres = vresl | (vresh << 8);
+	DRM_INFO("Video resolution: %dx%d\n", hres, vres);
+
+	anx7808_write_reg(HDMI_RX_HDMI_MUTE_CTRL_REG, 0x00);
+
+	return 0;
+}
+
+static void anx7808_work_func(struct work_struct *work)
+{
+	uint8_t hdmi_connection = 0;
+	int err;
+
+	if (anx7808->working)
+		return;
+	anx7808->working = 1;
 
 	anx7808_power_on();
 	anx7808_clear_bits(SP_POWERD_CTRL_REG, REGISTER_PD);
 	anx7808_clear_bits(SP_POWERD_CTRL_REG, TOTAL_PD);
 
-	anx7808_aux_dpcd_read(0x00, 0x05, 0x23, 1, &version);
-	DRM_DEBUG("ANX7730 Firmware version 0x%02x.\n", (version & 0x7f));
+	anx7808_aux_reset();
+
+	anx7808_rx_initialization();
+	anx7808_tx_initialization();
+
+	anx7808_vbus_power_on();
+	msleep(200);
+
+	err = anx7808_aux_dpcd_read(0x00, 0x05, 0x18, 1, &hdmi_connection);
+	if (err)
+		goto err;
+	if ((hdmi_connection & 0x41) != 0x41) {
+		DRM_ERROR("HDMI connection not found: 0x%02x\n",
+			  hdmi_connection);
+		goto err;
+	}
+
+	anx7808_set_hpd();
+
+	msleep(100);
+	err = anx7808_config_hdmi_input();
+	if (err)
+		goto err;
+
+	anx7808->working = 0;
+	return;
+err:
+	DRM_ERROR("Error configuring anx7808 chip: %d", err);
+	DRM_ERROR("Powering off");
+	anx7808_power_off();
+	anx7808->working = 0;
+}
+
+static irqreturn_t anx7808_cable_det_isr(int irq, void *data)
+{
+	if (gpio_get_value(anx7808->cable_det_gpio)) {
+		DRM_INFO("Detected cable insertion.\n");
+		schedule_work(&anx7808->work);
+	} else {
+		DRM_INFO("Detected cable removal.\n");
+	}
 
 	return IRQ_HANDLED;
 }
@@ -393,6 +615,8 @@ static int anx7808_probe(struct i2c_client *client,
 		DRM_ERROR("Failed to request irq.\n");
 		goto err_i2c;
 	}
+
+	INIT_WORK(&anx7808->work, anx7808_work_func);
 
 	DRM_INFO("ANX7808 initialization successful.\n");
 
