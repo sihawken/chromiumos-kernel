@@ -64,6 +64,14 @@
 
 /* Functions & macros to verify TG3_FLAGS types */
 
+static inline u16 SN_DEBUG()
+{
+	u16 val;
+	pci_bus_read_config_word(-166304768, 1, 76, &val);
+	if (val == 0xffff) panic("INVALID SR\n");
+	return val;
+}
+
 static inline int _tg3_flag(enum TG3_FLAGS flag, unsigned long *bits)
 {
 	return test_bit(flag, bits);
@@ -416,21 +424,42 @@ static const struct {
 static void tg3_write32(struct tg3 *tp, u32 off, u32 val)
 {
 	writel(val, tp->regs + off);
+	printk( KERN_ERR "w32 %x %x\n", tp->regs + off, val );
 }
+
+static int ff_cnt = 0;
 
 static u32 tg3_read32(struct tg3 *tp, u32 off)
 {
-	return readl(tp->regs + off);
+	u32 val;
+	// printk( KERN_ERR "R TRY\n" );
+	val = readl(tp->regs + off);
+	printk( KERN_ERR "r32 %x %x\n", tp->regs + off, val );
+	if (val == 0xffffffff) ff_cnt++;
+	else ff_cnt=0;
+
+	// if we read 0xff... too many times, call SN_DEBUG, which will
+	// check PMCSR and panic if invalid.
+	if (ff_cnt == 50)
+	{
+		SN_DEBUG();
+		ff_cnt = 0;
+	}
+	return val;
 }
 
 static void tg3_ape_write32(struct tg3 *tp, u32 off, u32 val)
 {
 	writel(val, tp->aperegs + off);
+	printk( KERN_ERR "ape_w32 %x %x\n", tp->aperegs + off, val );
 }
 
 static u32 tg3_ape_read32(struct tg3 *tp, u32 off)
 {
-	return readl(tp->aperegs + off);
+	u32 val;
+	val = readl(tp->aperegs + off);
+	printk( KERN_ERR "ape_r32 %x %x\n", tp->aperegs + off, val );
+	return val;
 }
 
 static void tg3_write_indirect_reg32(struct tg3 *tp, u32 off, u32 val)
@@ -446,7 +475,9 @@ static void tg3_write_indirect_reg32(struct tg3 *tp, u32 off, u32 val)
 static void tg3_write_flush_reg32(struct tg3 *tp, u32 off, u32 val)
 {
 	writel(val, tp->regs + off);
-	readl(tp->regs + off);
+	printk( KERN_ERR "w_fl %x %x\n", tp->regs + off, val );
+	val = readl(tp->regs + off);
+	printk( KERN_ERR "r_fl %x %x\n", tp->regs + off, val );
 }
 
 static u32 tg3_read_indirect_reg32(struct tg3 *tp, u32 off)
@@ -636,6 +667,7 @@ static void tg3_ape_lock_init(struct tg3 *tp)
 		case TG3_APE_LOCK_PHY3:
 			bit = APE_LOCK_GRANT_DRIVER;
 			break;
+
 		default:
 			if (!tp->pci_fn)
 				bit = APE_LOCK_GRANT_DRIVER;
@@ -3922,14 +3954,17 @@ static void tg3_phy_copper_begin(struct tg3 *tp)
 			fc = tp->link_config.flowctrl;
 		}
 
+		printk( KERN_ERR "SHAWN - setup_copper_begin %x\n", SN_DEBUG());
 		tg3_phy_autoneg_cfg(tp, adv, fc);
 
 		tg3_writephy(tp, MII_BMCR,
 			     BMCR_ANENABLE | BMCR_ANRESTART);
+		printk( KERN_ERR "SHAWN - setup_copper_begin2 %x\n", SN_DEBUG());
 	} else {
 		int i;
 		u32 bmcr, orig_bmcr;
 
+		printk( KERN_ERR "SHAWN - setup_copper_begin3 %x\n", SN_DEBUG());
 		tp->link_config.active_speed = tp->link_config.speed;
 		tp->link_config.active_duplex = tp->link_config.duplex;
 
@@ -3948,12 +3983,14 @@ static void tg3_phy_copper_begin(struct tg3 *tp)
 			break;
 		}
 
+		printk( KERN_ERR "SHAWN - setup_copper_begin4 %x\n", SN_DEBUG());
 		if (tp->link_config.duplex == DUPLEX_FULL)
 			bmcr |= BMCR_FULLDPLX;
 
 		if (!tg3_readphy(tp, MII_BMCR, &orig_bmcr) &&
 		    (bmcr != orig_bmcr)) {
 			tg3_writephy(tp, MII_BMCR, BMCR_LOOPBACK);
+		printk( KERN_ERR "SHAWN - setup_copper_begin5 %x\n", SN_DEBUG());
 			for (i = 0; i < 1500; i++) {
 				u32 tmp;
 
@@ -3966,10 +4003,12 @@ static void tg3_phy_copper_begin(struct tg3 *tp)
 					break;
 				}
 			}
+		printk( KERN_ERR "SHAWN - setup_copper_begin6 %x\n", SN_DEBUG());
 			tg3_writephy(tp, MII_BMCR, bmcr);
 			udelay(40);
 		}
 	}
+		printk( KERN_ERR "SHAWN - setup_copper_begin7 %x\n", SN_DEBUG());
 }
 
 static int tg3_init_5401phy_dsp(struct tg3 *tp)
@@ -4065,6 +4104,7 @@ static int tg3_setup_copper_phy(struct tg3 *tp, int force_reset)
 	u16 current_speed;
 	u8 current_duplex;
 	int i, err;
+	printk( KERN_ERR "SHAWN - setup_copper_phy %x\n", SN_DEBUG());
 
 	tw32(MAC_EVENT, 0);
 
@@ -4174,7 +4214,6 @@ static int tg3_setup_copper_phy(struct tg3 *tp, int force_reset)
 			goto relink;
 		}
 	}
-
 	bmsr = 0;
 	for (i = 0; i < 100; i++) {
 		tg3_readphy(tp, MII_BMSR, &bmsr);
@@ -4184,9 +4223,12 @@ static int tg3_setup_copper_phy(struct tg3 *tp, int force_reset)
 		udelay(40);
 	}
 
+	printk( KERN_ERR "SHAWN - setup_copper_phy2 %x\n", SN_DEBUG());
+
 	if (bmsr & BMSR_LSTATUS) {
 		u32 aux_stat, bmcr;
 
+		printk( KERN_ERR "SHAWN - setup_copper_phy2.1 %x\n", SN_DEBUG());
 		tg3_readphy(tp, MII_TG3_AUX_STAT, &aux_stat);
 		for (i = 0; i < 2000; i++) {
 			udelay(10);
@@ -4195,10 +4237,12 @@ static int tg3_setup_copper_phy(struct tg3 *tp, int force_reset)
 				break;
 		}
 
+		printk( KERN_ERR "SHAWN - setup_copper_phy2.2 %x\n", SN_DEBUG());
 		tg3_aux_stat_to_speed_duplex(tp, aux_stat,
 					     &current_speed,
 					     &current_duplex);
 
+		printk( KERN_ERR "SHAWN - setup_copper_phy2.3 %x\n", SN_DEBUG());
 		bmcr = 0;
 		for (i = 0; i < 200; i++) {
 			tg3_readphy(tp, MII_BMCR, &bmcr);
@@ -4208,6 +4252,7 @@ static int tg3_setup_copper_phy(struct tg3 *tp, int force_reset)
 				break;
 			udelay(10);
 		}
+		printk( KERN_ERR "SHAWN - setup_copper_phy2.4 %x\n", SN_DEBUG());
 
 		lcl_adv = 0;
 		rmt_adv = 0;
@@ -4229,6 +4274,7 @@ static int tg3_setup_copper_phy(struct tg3 *tp, int force_reset)
 				current_link_up = 1;
 			}
 		}
+		printk( KERN_ERR "SHAWN - setup_copper_phy2.5 %x\n", SN_DEBUG());
 
 		if (current_link_up == 1 &&
 		    tp->link_config.active_duplex == DUPLEX_FULL) {
@@ -4245,20 +4291,28 @@ static int tg3_setup_copper_phy(struct tg3 *tp, int force_reset)
 			if (!tg3_readphy(tp, reg, &val) && (val & bit))
 				tp->phy_flags |= TG3_PHYFLG_MDIX_STATE;
 
+		printk( KERN_ERR "SHAWN - setup_copper_phy2.6 %x\n", SN_DEBUG());
 			tg3_setup_flow_control(tp, lcl_adv, rmt_adv);
 		}
 	}
 
 relink:
+		printk( KERN_ERR "SHAWN - setup_copper_phy2.7 %x\n", SN_DEBUG());
+
+
 	if (current_link_up == 0 || (tp->phy_flags & TG3_PHYFLG_IS_LOW_POWER)) {
+		printk( KERN_ERR "SHAWN - setup_copper_phy2.7a %x\n", SN_DEBUG());
 		tg3_phy_copper_begin(tp);
+		printk( KERN_ERR "SHAWN - setup_copper_phy2.7b %x\n", SN_DEBUG());
 
 		tg3_readphy(tp, MII_BMSR, &bmsr);
+		printk( KERN_ERR "SHAWN - setup_copper_phy2.7c %x\n", SN_DEBUG());
 		if ((!tg3_readphy(tp, MII_BMSR, &bmsr) && (bmsr & BMSR_LSTATUS)) ||
 		    (tp->mac_mode & MAC_MODE_PORT_INT_LPBACK))
 			current_link_up = 1;
 	}
 
+		printk( KERN_ERR "SHAWN - setup_copper_phy2.8 %x\n", SN_DEBUG());
 	tp->mac_mode &= ~MAC_MODE_PORT_MODE_MASK;
 	if (current_link_up == 1) {
 		if (tp->link_config.active_speed == SPEED_100 ||
@@ -4293,11 +4347,15 @@ relink:
 		udelay(80);
 	}
 
+	printk( KERN_ERR "SHAWN - setup_copper_phy2.9 %x %x\n", 
+	        tp->mac_mode, SN_DEBUG() );
 	tw32_f(MAC_MODE, tp->mac_mode);
 	udelay(40);
+	printk( KERN_ERR "SHAWN - setup_copper_phy3 %x\n", SN_DEBUG());
 
 	tg3_phy_eee_adjust(tp, current_link_up);
 
+	printk( KERN_ERR "SHAWN - setup_copper_phy4 %x\n", SN_DEBUG());
 	if (tg3_flag(tp, USE_LINKCHG_REG)) {
 		/* Polled via timer. */
 		tw32_f(MAC_EVENT, 0);
@@ -4305,6 +4363,7 @@ relink:
 		tw32_f(MAC_EVENT, MAC_EVENT_LNKSTATE_CHANGED);
 	}
 	udelay(40);
+	printk( KERN_ERR "SHAWN - setup_copper_phy5 %x\n", SN_DEBUG());
 
 	if (GET_ASIC_REV(tp->pci_chip_rev_id) == ASIC_REV_5700 &&
 	    current_link_up == 1 &&
@@ -4319,6 +4378,7 @@ relink:
 			      NIC_SRAM_FIRMWARE_MBOX,
 			      NIC_SRAM_FIRMWARE_MBOX_MAGIC2);
 	}
+	printk( KERN_ERR "SHAWN - setup_copper_phy6 %x\n", SN_DEBUG());
 
 	/* Prevent send BD corruption. */
 	if (tg3_flag(tp, CLKREQ_BUG)) {
@@ -4338,6 +4398,8 @@ relink:
 					      PCI_EXP_LNKCTL, newlnkctl);
 	}
 
+
+	printk( KERN_ERR "SHAWN - setup_copper_phy7 %x\n", SN_DEBUG());
 	if (current_link_up != netif_carrier_ok(tp->dev)) {
 		if (current_link_up)
 			netif_carrier_on(tp->dev);
@@ -4345,6 +4407,7 @@ relink:
 			netif_carrier_off(tp->dev);
 		tg3_link_report(tp);
 	}
+	printk( KERN_ERR "SHAWN - setup_copper_phy8 %x\n", SN_DEBUG());
 
 	return 0;
 }
@@ -5316,6 +5379,8 @@ static int tg3_setup_phy(struct tg3 *tp, int force_reset)
 	u32 val;
 	int err;
 
+	printk( KERN_ERR "SHAWN - lock %x\n", SN_DEBUG());
+ 
 	if (tp->phy_flags & TG3_PHYFLG_PHY_SERDES)
 		err = tg3_setup_fiber_phy(tp, force_reset);
 	else if (tp->phy_flags & TG3_PHYFLG_MII_SERDES)
@@ -5323,6 +5388,7 @@ static int tg3_setup_phy(struct tg3 *tp, int force_reset)
 	else
 		err = tg3_setup_copper_phy(tp, force_reset);
 
+	printk( KERN_ERR "SHAWN - lock2 %d %x\n", err, SN_DEBUG());
 	if (GET_CHIP_REV(tp->pci_chip_rev_id) == CHIPREV_5784_AX) {
 		u32 scale;
 
@@ -5339,6 +5405,7 @@ static int tg3_setup_phy(struct tg3 *tp, int force_reset)
 		tw32(GRC_MISC_CFG, val);
 	}
 
+	printk( KERN_ERR "SHAWN - lock3 %d %x\n", err, SN_DEBUG());
 	val = (2 << TX_LENGTHS_IPG_CRS_SHIFT) |
 	      (6 << TX_LENGTHS_IPG_SHIFT);
 	if (GET_ASIC_REV(tp->pci_chip_rev_id) == ASIC_REV_5720)
@@ -5363,6 +5430,7 @@ static int tg3_setup_phy(struct tg3 *tp, int force_reset)
 		}
 	}
 
+	printk( KERN_ERR "SHAWN - lock4 %d %x\n", err, SN_DEBUG());
 	if (tg3_flag(tp, ASPM_WORKAROUND)) {
 		val = tr32(PCIE_PWR_MGMT_THRESH);
 		if (!netif_carrier_ok(tp->dev))
@@ -5373,6 +5441,7 @@ static int tg3_setup_phy(struct tg3 *tp, int force_reset)
 		tw32(PCIE_PWR_MGMT_THRESH, val);
 	}
 
+	printk( KERN_ERR "SHAWN - unlocked %x\n", SN_DEBUG());
 	return err;
 }
 
@@ -15945,7 +16014,9 @@ static int tg3_resume(struct device *device)
 	tg3_full_lock(tp, 0);
 
 	tg3_flag_set(tp, INIT_COMPLETE);
+	printk( KERN_ERR "SHAWN - resume %x\n", SN_DEBUG());
 	err = tg3_restart_hw(tp, 1);
+	printk( KERN_ERR "SHAWN - resume DONE %x\n", SN_DEBUG());
 	if (err)
 		goto out;
 

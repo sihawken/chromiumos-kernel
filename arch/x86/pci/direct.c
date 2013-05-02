@@ -43,6 +43,8 @@ static int pci_conf1_read(unsigned int seg, unsigned int bus,
 		break;
 	}
 
+	if (bus == 2)
+		printk( KERN_ERR "R %x %x %x\n", devfn, reg, *value );
 	raw_spin_unlock_irqrestore(&pci_config_lock, flags);
 
 	return 0;
@@ -72,6 +74,8 @@ static int pci_conf1_write(unsigned int seg, unsigned int bus,
 		break;
 	}
 
+	if (bus == 2)
+		printk( KERN_ERR "W %x %x %x\n", devfn, reg, value );
 	raw_spin_unlock_irqrestore(&pci_config_lock, flags);
 
 	return 0;
