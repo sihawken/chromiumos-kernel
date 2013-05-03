@@ -1,0 +1,327 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAXn//9H4\u003d",
+        "filename": "drivers/mfd/s5m-core.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1000016
+      },
+      "writtenOn": "2013-05-03T15:37:31Z",
+      "side": 1,
+      "message": "don\u0027t forget this one.",
+      "revId": "abcaff7ec1035cf0f4062dcc15d0a38ccf242ddf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAXn//9Hw\u003d",
+        "filename": "drivers/mfd/s5m-core.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1000016
+      },
+      "writtenOn": "2013-05-03T15:37:31Z",
+      "side": 1,
+      "message": "those functions are now plain useless ?",
+      "revId": "abcaff7ec1035cf0f4062dcc15d0a38ccf242ddf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAXn//9Hk\u003d",
+        "filename": "drivers/mfd/s5m-irq.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1000016
+      },
+      "writtenOn": "2013-05-03T15:37:31Z",
+      "side": 1,
+      "message": "no...",
+      "revId": "abcaff7ec1035cf0f4062dcc15d0a38ccf242ddf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAXn//9HU\u003d",
+        "filename": "drivers/rtc/Kconfig",
+        "patchSetId": 3
+      },
+      "lineNbr": 397,
+      "author": {
+        "id": 1000016
+      },
+      "writtenOn": "2013-05-03T15:37:31Z",
+      "side": 1,
+      "message": "S5M *PMIC* would help",
+      "revId": "abcaff7ec1035cf0f4062dcc15d0a38ccf242ddf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAXn//9HM\u003d",
+        "filename": "drivers/rtc/rtc-s5m.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1000016
+      },
+      "writtenOn": "2013-05-03T15:37:31Z",
+      "side": 1,
+      "message": "No, please use ffs() function from \u003clinux/bitops.h\u003e header\non ARM, this will be compiled as an optimized CLZ instruction.",
+      "revId": "abcaff7ec1035cf0f4062dcc15d0a38ccf242ddf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAXn//9FU\u003d",
+        "filename": "drivers/rtc/rtc-s5m.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1000016
+      },
+      "writtenOn": "2013-05-03T15:37:31Z",
+      "side": 1,
+      "message": "according to the datasheet YEAR2 register is only valid in BCD mode and we are in BIN mode",
+      "revId": "abcaff7ec1035cf0f4062dcc15d0a38ccf242ddf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAXn//9FY\u003d",
+        "filename": "drivers/rtc/rtc-s5m.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1000016
+      },
+      "writtenOn": "2013-05-03T15:37:31Z",
+      "side": 1,
+      "message": "according to the datasheet YEAR2 register is only valid in BCD mode and we are in BIN mode",
+      "revId": "abcaff7ec1035cf0f4062dcc15d0a38ccf242ddf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAXn//9FM\u003d",
+        "filename": "drivers/rtc/rtc-s5m.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1000016
+      },
+      "writtenOn": "2013-05-03T15:37:31Z",
+      "side": 1,
+      "message": "we are supposed to poll the UDR bit (which is auto-cleared by hw)",
+      "revId": "abcaff7ec1035cf0f4062dcc15d0a38ccf242ddf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAXn//9FQ\u003d",
+        "filename": "drivers/rtc/rtc-s5m.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1000016
+      },
+      "writtenOn": "2013-05-03T15:37:31Z",
+      "side": 1,
+      "message": "we are supposed to poll the UDR bit (which is auto-cleared by hw)",
+      "revId": "abcaff7ec1035cf0f4062dcc15d0a38ccf242ddf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAXn//9GM\u003d",
+        "filename": "drivers/rtc/rtc-s5m.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 441,
+      "author": {
+        "id": 1000016
+      },
+      "writtenOn": "2013-05-03T15:37:31Z",
+      "side": 1,
+      "message": "20 lines of code to write :\ns5m_reg_update(info-\u003ertc, 5M87XX_WTSR_SMPL_CNTL, enable ?WTSR_ENABLE_MASK:0 , WTSR_ENABLE_MASK);\n\nmaybe that\u0027s too much ?",
+      "revId": "abcaff7ec1035cf0f4062dcc15d0a38ccf242ddf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAXn//9Gc\u003d",
+        "filename": "drivers/rtc/rtc-s5m.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 453,
+      "author": {
+        "id": 1000016
+      },
+      "writtenOn": "2013-05-03T15:37:31Z",
+      "side": 1,
+      "message": "dev_dbg or remove it",
+      "revId": "abcaff7ec1035cf0f4062dcc15d0a38ccf242ddf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAXn//9GU\u003d",
+        "filename": "drivers/rtc/rtc-s5m.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 460,
+      "author": {
+        "id": 1000016
+      },
+      "writtenOn": "2013-05-03T15:37:31Z",
+      "side": 1,
+      "message": "mouahahahahaahahah",
+      "revId": "abcaff7ec1035cf0f4062dcc15d0a38ccf242ddf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAXn//9Gg\u003d",
+        "filename": "drivers/rtc/rtc-s5m.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 476,
+      "author": {
+        "id": 1000016
+      },
+      "writtenOn": "2013-05-03T15:37:31Z",
+      "side": 1,
+      "message": "dev_dbg or remove it",
+      "revId": "abcaff7ec1035cf0f4062dcc15d0a38ccf242ddf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAXn//9Fs\u003d",
+        "filename": "drivers/rtc/rtc-s5m.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 487,
+      "author": {
+        "id": 1000016
+      },
+      "writtenOn": "2013-05-03T15:37:31Z",
+      "side": 1,
+      "message": "is that ony for debug or the read is necessary for debug ?",
+      "revId": "abcaff7ec1035cf0f4062dcc15d0a38ccf242ddf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAXn//9Gk\u003d",
+        "filename": "drivers/rtc/rtc-s5m.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 518,
+      "author": {
+        "id": 1000016
+      },
+      "writtenOn": "2013-05-03T15:37:31Z",
+      "side": 1,
+      "message": "dev_dbg or remove it",
+      "revId": "abcaff7ec1035cf0f4062dcc15d0a38ccf242ddf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAXn//9Gs\u003d",
+        "filename": "drivers/rtc/rtc-s5m.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 536,
+      "author": {
+        "id": 1000016
+      },
+      "writtenOn": "2013-05-03T15:37:31Z",
+      "side": 1,
+      "message": "the return here and on the line below are somewhat redundant.",
+      "revId": "abcaff7ec1035cf0f4062dcc15d0a38ccf242ddf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAXn//9G4\u003d",
+        "filename": "drivers/rtc/rtc-s5m.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 620,
+      "author": {
+        "id": 1000016
+      },
+      "writtenOn": "2013-05-03T15:37:31Z",
+      "side": 1,
+      "message": "no ? it\u0027s a devm_kzalloc, you don\u0027t need to kfree ?",
+      "revId": "abcaff7ec1035cf0f4062dcc15d0a38ccf242ddf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAXn//9HA\u003d",
+        "filename": "drivers/rtc/rtc-s5m.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 635,
+      "author": {
+        "id": 1000016
+      },
+      "writtenOn": "2013-05-03T15:37:31Z",
+      "side": 1,
+      "message": "probably not pr_info\npr_debug ?",
+      "revId": "abcaff7ec1035cf0f4062dcc15d0a38ccf242ddf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAXn//9HE\u003d",
+        "filename": "drivers/rtc/rtc-s5m.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 663,
+      "author": {
+        "id": 1000016
+      },
+      "writtenOn": "2013-05-03T15:37:31Z",
+      "side": 1,
+      "message": "please replace those 10 lines of boilerplate by\nmodule_platform_driver(s5m_rtc_driver);",
+      "revId": "abcaff7ec1035cf0f4062dcc15d0a38ccf242ddf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
