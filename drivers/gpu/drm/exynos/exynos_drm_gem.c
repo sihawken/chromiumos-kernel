@@ -26,8 +26,10 @@
 #include "drmP.h"
 #include "drm.h"
 
+#ifdef CONFIG_DMA_SHARED_BUFFER_USES_KDS
 #include <linux/completion.h>
 #include <linux/kds.h>
+#endif
 #include <linux/shmem_fs.h>
 #include <drm/exynos_drm.h>
 
@@ -291,10 +293,12 @@ void exynos_drm_gem_destroy(struct exynos_drm_gem_obj *exynos_gem_obj)
 
 	DRM_DEBUG_KMS("handle count = %d\n", atomic_read(&obj->handle_count));
 
+#ifdef CONFIG_DMA_SHARED_BUFFER_USES_KDS
 	if (exynos_gem_obj->resource_set != NULL) {
 		/* kds_resource_set_release NULLs the pointer */
 		kds_resource_set_release(&exynos_gem_obj->resource_set);
 	}
+#endif
 
 	if ((exynos_gem_obj->flags & EXYNOS_BO_NONCONTIG) &&
 			exynos_gem_obj->buffer->pages)
@@ -553,11 +557,13 @@ int exynos_drm_gem_mmap_ioctl(struct drm_device *dev, void *data,
 	return 0;
 }
 
+#ifdef CONFIG_DMA_SHARED_BUFFER_USES_KDS
 static void cpu_acquire_kds_cb_fn(void *param1, void *param2)
 {
 	struct completion* completion = (struct completion *)param1;
 	complete(completion);
 }
+#endif
 
 int exynos_drm_gem_cpu_acquire_ioctl(struct drm_device *dev, void *data,
 				struct drm_file *file)
@@ -643,9 +649,9 @@ int exynos_drm_gem_cpu_acquire_ioctl(struct drm_device *dev, void *data,
 release_rset:
 #ifdef CONFIG_DMA_SHARED_BUFFER_USES_KDS
 	kds_resource_set_release_sync(&rset);
-#endif
 
 unref_obj:
+#endif
 	drm_gem_object_unreference(obj);
 
 unlock:

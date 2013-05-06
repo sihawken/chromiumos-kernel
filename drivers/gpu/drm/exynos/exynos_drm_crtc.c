@@ -378,11 +378,13 @@ exynos_drm_crtc_mode_set(struct drm_crtc *crtc, struct drm_display_mode *mode,
 			  struct drm_display_mode *adjusted_mode, int x, int y,
 			  struct drm_framebuffer *old_fb)
 {
-	struct exynos_drm_private *dev_priv = crtc->dev->dev_private;
 	struct exynos_drm_crtc *exynos_crtc = to_exynos_crtc(crtc);
 	struct exynos_drm_display *display = exynos_crtc->display;
 	struct drm_framebuffer *fb = crtc->fb;
+#ifdef CONFIG_DMA_SHARED_BUFFER_USES_KDS
+	struct exynos_drm_private *dev_priv = crtc->dev->dev_private;
 	int ret;
+#endif
 
 	DRM_DEBUG_KMS("[CRTC:%d] [MODE:%d:%s] @ (%d, %d) [OLD_FB:%d]\n",
 			DRM_BASE_ID(crtc), DRM_BASE_ID(mode), mode->name, x, y,
@@ -397,12 +399,14 @@ exynos_drm_crtc_mode_set(struct drm_crtc *crtc, struct drm_display_mode *mode,
 	 */
 	memcpy(&crtc->mode, adjusted_mode, sizeof(*adjusted_mode));
 
+#ifdef CONFIG_DMA_SHARED_BUFFER_USES_KDS
 	/* We should never timeout here. */
 	ret = wait_event_timeout(dev_priv->wait_vsync_queue,
 				 kfifo_is_empty(&exynos_crtc->flip_fifo),
 				 DRM_HZ/20);
 	if (!ret)
 		DRM_ERROR("Timed out waiting for flips to complete\n");
+#endif
 
 	exynos_drm_crtc_update(crtc, fb);
 
@@ -416,8 +420,10 @@ exynos_drm_crtc_mode_set(struct drm_crtc *crtc, struct drm_display_mode *mode,
 static int exynos_drm_crtc_mode_set_base(struct drm_crtc *crtc, int x, int y,
 					  struct drm_framebuffer *old_fb)
 {
+#ifdef CONFIG_DMA_SHARED_BUFFER_USES_KDS
 	struct exynos_drm_private *dev_priv = crtc->dev->dev_private;
 	struct exynos_drm_crtc *exynos_crtc = to_exynos_crtc(crtc);
+#endif
 	struct drm_framebuffer *fb = crtc->fb;
 	int ret;
 
@@ -427,12 +433,14 @@ static int exynos_drm_crtc_mode_set_base(struct drm_crtc *crtc, int x, int y,
 	if (!fb)
 		return -EINVAL;
 
+#ifdef CONFIG_DMA_SHARED_BUFFER_USES_KDS
 	/* We should never timeout here. */
 	ret = wait_event_timeout(dev_priv->wait_vsync_queue,
 				 kfifo_is_empty(&exynos_crtc->flip_fifo),
 				 DRM_HZ/20);
 	if (!ret)
 		DRM_ERROR("Timed out waiting for flips to complete\n");
+#endif
 
 	ret = exynos_drm_crtc_page_flip(crtc, fb, NULL);
 	if (ret)
@@ -492,12 +500,12 @@ static int exynos_drm_crtc_page_flip(struct drm_crtc *crtc,
 				     struct drm_pending_vblank_event *event)
 {
 	struct drm_device *dev = crtc->dev;
-	struct exynos_drm_private *dev_priv = dev->dev_private;
 	struct exynos_drm_crtc *exynos_crtc = to_exynos_crtc(crtc);
 	struct exynos_drm_flip_desc flip_desc;
 	bool send_event = false;
 	int ret;
 #ifdef CONFIG_DMA_SHARED_BUFFER_USES_KDS
+	struct exynos_drm_private *dev_priv = dev->dev_private;
 	struct exynos_drm_fb *exynos_fb = to_exynos_fb(fb);
 	struct exynos_drm_gem_obj *gem_ob = (struct exynos_drm_gem_obj *)exynos_fb->exynos_gem_obj[0];
 #endif
@@ -528,9 +536,9 @@ static int exynos_drm_crtc_page_flip(struct drm_crtc *crtc,
 	if (kfifo_is_empty(&exynos_crtc->flip_fifo))
 		send_event = true;
 
+#ifdef CONFIG_DMA_SHARED_BUFFER_USES_KDS
 	exynos_drm_fb_get(exynos_fb);
 
-#ifdef CONFIG_DMA_SHARED_BUFFER_USES_KDS
 	flip_desc.fb = fb;
 	exynos_fb->rendered = false;
 	exynos_fb->prepared = false;
@@ -582,8 +590,10 @@ static int exynos_drm_crtc_page_flip(struct drm_crtc *crtc,
 
 	return 0;
 
+#ifdef CONFIG_DMA_SHARED_BUFFER_USES_KDS
 fail_kds:
 	exynos_drm_fb_put(exynos_fb);
+#endif
 fail_queue_full:
 	drm_vblank_put(dev, exynos_crtc->pipe);
 	return ret;
@@ -613,8 +623,10 @@ void exynos_drm_crtc_finish_pageflip(struct drm_device *drm_dev, int crtc_idx)
 
 	if (cur_descp->fb)
 		exynos_drm_fb_put(to_exynos_fb(cur_descp->fb));
+#ifdef CONFIG_DMA_SHARED_BUFFER_USES_KDS
 	if (cur_descp->kds)
 		kds_resource_set_release(&cur_descp->kds);
+#endif
 	*cur_descp = next_desc;
 	kfifo_skip(&exynos_crtc->flip_fifo);
 
