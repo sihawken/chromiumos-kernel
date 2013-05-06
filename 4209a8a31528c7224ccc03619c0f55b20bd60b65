@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAXn//7n0\u003d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000627
+      },
+      "writtenOn": "2013-05-06T16:39:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "AAAAXX//wvE\u003d",
+      "revId": "4209a8a31528c7224ccc03619c0f55b20bd60b65",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAXX//wu0\u003d",
         "filename": "/COMMIT_MSG",
         "patchSetId": 3
@@ -30,6 +48,24 @@
       "writtenOn": "2013-04-30T23:34:43Z",
       "side": 1,
       "message": "please cherry-pick the upstream patch with \"git cherry-pick -x\" or some equivalent mechanism to keep the original description.\nand just add your TEST\u003d and BUG\u003d lines\n(and which tree you picked it from if it is not the Linus tree but some wireless maintainer tree)",
+      "revId": "4209a8a31528c7224ccc03619c0f55b20bd60b65",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAXn//7nw\u003d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1000627
+      },
+      "writtenOn": "2013-05-06T16:39:52Z",
+      "side": 1,
+      "message": "Seems the patch is still lying in the maintainer\u0027s patch box. Shall I have to wait for its submission then do the cherry pick?",
+      "parentUuid": "AAAAXX//wu0\u003d",
       "revId": "4209a8a31528c7224ccc03619c0f55b20bd60b65",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
