@@ -310,7 +310,9 @@ static void kbase_jd_post_external_resources(kbase_jd_atom * katom)
 #endif /* defined(CONFIG_DMA_SHARED_BUFFER) || defined(CONFIG_MALI_DEBUG) */
 }
 
-#if defined(CONFIG_DMA_SHARED_BUFFER_USES_KDS) || defined(CONFIG_KDS)
+#if ((defined(CONFIG_KDS) && defined(CONFIG_UMP)) || \
+		(defined(CONFIG_DMA_SHARED_BUFFER) && \
+				defined(CONFIG_DMA_SHARED_BUFFER_USES_KDS)))
 static void add_kds_resource(struct kds_resource *kds_res, struct kds_resource ** kds_resources, u32 *kds_res_count,
                              unsigned long * kds_access_bitmap, mali_bool exclusive)
 {
@@ -330,7 +332,9 @@ static void add_kds_resource(struct kds_resource *kds_res, struct kds_resource *
 		osk_bitarray_set_bit(*kds_res_count, kds_access_bitmap);
 	(*kds_res_count)++;
 }
-#endif /* defined(CONFIG_DMA_SHARED_BUFFER_USES_KDS) || defined(CONFIG_KDS) */
+#endif /* ((defined(CONFIG_KDS) && defined(CONFIG_UMP)) || \
+		(defined(CONFIG_DMA_SHARED_BUFFER) && \
+				defined(CONFIG_DMA_SHARED_BUFFER_USES_KDS))) */
 
 static mali_error kbase_jd_pre_external_resources(kbase_jd_atom * katom, const base_jd_atom_v2 *user_atom)
 {
