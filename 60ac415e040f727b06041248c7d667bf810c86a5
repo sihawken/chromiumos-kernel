@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAXn//5uw\u003d",
+        "filename": "drivers/gpu/drm/bridge/anx7808.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 189,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2013-05-07T20:37:11Z",
+      "side": 1,
+      "message": "Usually this kind of loop relies on a timeout. Otherwise depending on your platform\u0027s speed you can hide problems. Or the other way, if each iteration takes 1s because of a bug in the lower layers you can get stuck in there for a while.",
+      "revId": "60ac415e040f727b06041248c7d667bf810c86a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAXn//5j4\u003d",
+        "filename": "drivers/gpu/drm/bridge/anx7808.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 203,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2013-05-07T20:37:11Z",
+      "side": 1,
+      "message": "Could you pass one uint32_t for the address, and slice it in this function?",
+      "revId": "60ac415e040f727b06041248c7d667bf810c86a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
