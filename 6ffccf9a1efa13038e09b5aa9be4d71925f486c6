@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAXn//44M\u003d",
+        "filename": "drivers/gpu/drm/bridge/anx7808.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 254,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2013-05-08T00:37:16Z",
+      "side": 1,
+      "message": "Can you #define DPCD_BLAHBLAH 0x523 somewhere? I have no idea what DPCD command 0x523 is.",
+      "revId": "6ffccf9a1efa13038e09b5aa9be4d71925f486c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
