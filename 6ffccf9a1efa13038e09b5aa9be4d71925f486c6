@@ -36,6 +36,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAXn//36Q\u003d",
+        "filename": "drivers/gpu/drm/bridge/anx7808.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1002234
+      },
+      "writtenOn": "2013-05-08T19:21:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "AAAAXn//4LE\u003d",
+      "revId": "6ffccf9a1efa13038e09b5aa9be4d71925f486c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAXn//4Kw\u003d",
         "filename": "drivers/gpu/drm/bridge/anx7808.c",
         "patchSetId": 6
@@ -70,6 +88,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAXn//3z0\u003d",
+        "filename": "drivers/gpu/drm/bridge/anx7808.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 190,
+      "author": {
+        "id": 1002234
+      },
+      "writtenOn": "2013-05-08T19:21:19Z",
+      "side": 1,
+      "message": "Yep, that\u0027s nicer.",
+      "parentUuid": "AAAAXn//4K8\u003d",
+      "revId": "6ffccf9a1efa13038e09b5aa9be4d71925f486c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAXn//4Ko\u003d",
         "filename": "drivers/gpu/drm/bridge/anx7808.c",
         "patchSetId": 6
@@ -81,6 +117,24 @@
       "writtenOn": "2013-05-08T14:10:53Z",
       "side": 1,
       "message": "You should have a sleep here instead of the tight spin.",
+      "revId": "6ffccf9a1efa13038e09b5aa9be4d71925f486c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAXn//3zw\u003d",
+        "filename": "drivers/gpu/drm/bridge/anx7808.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 191,
+      "author": {
+        "id": 1002234
+      },
+      "writtenOn": "2013-05-08T19:21:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "AAAAXn//4Ko\u003d",
       "revId": "6ffccf9a1efa13038e09b5aa9be4d71925f486c6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -104,6 +158,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAXn//3zs\u003d",
+        "filename": "drivers/gpu/drm/bridge/anx7808.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 194,
+      "author": {
+        "id": 1002234
+      },
+      "writtenOn": "2013-05-08T19:21:19Z",
+      "side": 1,
+      "message": "This was really for debugging.  It\u0027s gone now.",
+      "parentUuid": "AAAAXn//4K4\u003d",
+      "revId": "6ffccf9a1efa13038e09b5aa9be4d71925f486c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAXn//4K0\u003d",
         "filename": "drivers/gpu/drm/bridge/anx7808.c",
         "patchSetId": 6
@@ -115,6 +187,24 @@
       "writtenOn": "2013-05-08T14:10:53Z",
       "side": 1,
       "message": "0x0F is magic. I\u0027d prefer it was pulled out like you pull out AUX_BUSY above.",
+      "revId": "6ffccf9a1efa13038e09b5aa9be4d71925f486c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAXn//3zo\u003d",
+        "filename": "drivers/gpu/drm/bridge/anx7808.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 197,
+      "author": {
+        "id": 1002234
+      },
+      "writtenOn": "2013-05-08T19:21:19Z",
+      "side": 1,
+      "message": "Any bit of this register is actually an error, so I just removed the mask.",
+      "parentUuid": "AAAAXn//4K0\u003d",
       "revId": "6ffccf9a1efa13038e09b5aa9be4d71925f486c6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -155,6 +245,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAXn//3zk\u003d",
+        "filename": "drivers/gpu/drm/bridge/anx7808.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 226,
+      "author": {
+        "id": 1002234
+      },
+      "writtenOn": "2013-05-08T19:21:19Z",
+      "side": 1,
+      "message": "This made sense before the aux reset logic was removed (crosbug.com/p/18395).  I just removed the retry logic from here.",
+      "parentUuid": "AAAAXn//4Kk\u003d",
+      "revId": "6ffccf9a1efa13038e09b5aa9be4d71925f486c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAXn//4Kg\u003d",
         "filename": "drivers/gpu/drm/bridge/anx7808.c",
         "patchSetId": 6
@@ -183,6 +291,24 @@
       "writtenOn": "2013-05-08T14:10:53Z",
       "side": 1,
       "message": "Pls pull 0x9 into something descriptive.",
+      "revId": "6ffccf9a1efa13038e09b5aa9be4d71925f486c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAXn//3zg\u003d",
+        "filename": "drivers/gpu/drm/bridge/anx7808.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 239,
+      "author": {
+        "id": 1002234
+      },
+      "writtenOn": "2013-05-08T19:21:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "AAAAXn//4KU\u003d",
       "revId": "6ffccf9a1efa13038e09b5aa9be4d71925f486c6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -253,6 +379,24 @@
       "side": 1,
       "message": "What is anx7730, any why do we care about the firmware version?\n\nI think it\u0027s pretty obvious from the variable name and the DEBUG statement below that the register is firmware version :). I don\u0027t think anyone is going to get upset if you name 0x523 appropriately.",
       "parentUuid": "AAAAXn//43Y\u003d",
+      "revId": "6ffccf9a1efa13038e09b5aa9be4d71925f486c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAXn//3zU\u003d",
+        "filename": "drivers/gpu/drm/bridge/anx7808.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 254,
+      "author": {
+        "id": 1002234
+      },
+      "writtenOn": "2013-05-08T19:21:19Z",
+      "side": 1,
+      "message": "Okay, I\u0027ve pulled these into anx7808regs.h.",
+      "parentUuid": "AAAAXn//4LI\u003d",
       "revId": "6ffccf9a1efa13038e09b5aa9be4d71925f486c6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
