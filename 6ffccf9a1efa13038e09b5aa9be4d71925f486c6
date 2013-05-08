@@ -121,6 +121,23 @@
     },
     {
       "key": {
+        "uuid": "AAAAXn//4JQ\u003d",
+        "filename": "drivers/gpu/drm/bridge/anx7808.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 219,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2013-05-08T14:19:36Z",
+      "side": 1,
+      "message": "Return values",
+      "revId": "6ffccf9a1efa13038e09b5aa9be4d71925f486c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAXn//4Kk\u003d",
         "filename": "drivers/gpu/drm/bridge/anx7808.c",
         "patchSetId": 6
@@ -166,6 +183,23 @@
       "writtenOn": "2013-05-08T14:10:53Z",
       "side": 1,
       "message": "Pls pull 0x9 into something descriptive.",
+      "revId": "6ffccf9a1efa13038e09b5aa9be4d71925f486c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAXn//4JM\u003d",
+        "filename": "drivers/gpu/drm/bridge/anx7808.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 252,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2013-05-08T14:19:36Z",
+      "side": 1,
+      "message": "Return values for all of these too",
       "revId": "6ffccf9a1efa13038e09b5aa9be4d71925f486c6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
