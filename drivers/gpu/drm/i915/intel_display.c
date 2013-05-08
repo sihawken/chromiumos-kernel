@@ -2335,7 +2335,7 @@ intel_pipe_set_base(struct drm_crtc *crtc, int x, int y,
 		return 0;
 
 	master_priv = dev->primary->master->driver_priv;
-	if (!master_priv->sarea_priv)
+	if (!master_priv || !master_priv->sarea_priv)
 		return 0;
 
 	if (intel_crtc->pipe) {
@@ -3367,7 +3367,7 @@ static void intel_crtc_dpms(struct drm_crtc *crtc, int mode)
 		return;
 
 	master_priv = dev->primary->master->driver_priv;
-	if (!master_priv->sarea_priv)
+	if (!master_priv || !master_priv->sarea_priv)
 		return;
 
 	enabled = crtc->enabled && mode != DRM_MODE_DPMS_OFF;

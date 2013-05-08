@@ -494,7 +494,7 @@ static irqreturn_t ivybridge_irq_handler(DRM_IRQ_ARGS)
 
 	if (dev->primary->master) {
 		master_priv = dev->primary->master->driver_priv;
-		if (master_priv->sarea_priv)
+		if (master_priv && master_priv->sarea_priv)
 			master_priv->sarea_priv->last_dispatch =
 				READ_BREADCRUMB(dev_priv);
 	}
@@ -598,7 +598,7 @@ static irqreturn_t ironlake_irq_handler(DRM_IRQ_ARGS)
 
 	if (dev->primary->master) {
 		master_priv = dev->primary->master->driver_priv;
-		if (master_priv->sarea_priv)
+		if (master_priv && master_priv->sarea_priv)
 			master_priv->sarea_priv->last_dispatch =
 				READ_BREADCRUMB(dev_priv);
 	}
@@ -1362,7 +1362,7 @@ static irqreturn_t i915_driver_irq_handler(DRM_IRQ_ARGS)
 
 		if (dev->primary->master) {
 			master_priv = dev->primary->master->driver_priv;
-			if (master_priv->sarea_priv)
+			if (master_priv && master_priv->sarea_priv)
 				master_priv->sarea_priv->last_dispatch =
 					READ_BREADCRUMB(dev_priv);
 		}
