@@ -19,6 +19,57 @@
     },
     {
       "key": {
+        "uuid": "AAAAX3///Gg\u003d",
+        "filename": "drivers/gpu/drm/bridge/anx7808.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 184,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2013-05-09T17:31:16Z",
+      "side": 1,
+      "message": "Here |status| isn\u0027t initialized...",
+      "revId": "1b4b016de2c0d4361b23a4e9e6e8aa61b641af2c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAX3///Gc\u003d",
+        "filename": "drivers/gpu/drm/bridge/anx7808.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 189,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2013-05-09T17:31:16Z",
+      "side": 1,
+      "message": "...and here you don\u0027t test the return value from anx7808_read_reg so if it fails, whatever was in |status| remains. It can happen that the AUX_BUSY is set or not randomly, making anx7808_aux_wait randomly succeed even when it really failed.",
+      "revId": "1b4b016de2c0d4361b23a4e9e6e8aa61b641af2c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAX3///GY\u003d",
+        "filename": "drivers/gpu/drm/bridge/anx7808.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 224,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2013-05-09T17:31:16Z",
+      "side": 1,
+      "message": "Same problem with pBuf here, as above. Since you don\u0027t test the return value for anx7808_read_reg you don\u0027t know if its contents are valid at all. However you still return 0 and the contents is interpreted as valid from there on.",
+      "revId": "1b4b016de2c0d4361b23a4e9e6e8aa61b641af2c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAX3///cE\u003d",
         "filename": "drivers/gpu/drm/bridge/anx7808.c",
         "patchSetId": 7
