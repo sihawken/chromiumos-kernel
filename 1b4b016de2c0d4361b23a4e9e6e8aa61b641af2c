@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "AAAAX3///Ns\u003d",
+        "filename": "drivers/gpu/drm/bridge/anx7808.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2013-05-09T16:20:52Z",
+      "side": 1,
+      "message": "Space nit still here.",
+      "revId": "1b4b016de2c0d4361b23a4e9e6e8aa61b641af2c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAX3///cE\u003d",
         "filename": "drivers/gpu/drm/bridge/anx7808.c",
         "patchSetId": 7
@@ -13,6 +30,23 @@
       "writtenOn": "2013-05-09T06:17:06Z",
       "side": 1,
       "message": "DRM_DEBUG_KMS",
+      "revId": "1b4b016de2c0d4361b23a4e9e6e8aa61b641af2c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAX3///M0\u003d",
+        "filename": "drivers/gpu/drm/bridge/anx7808regs.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 798,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2013-05-09T16:20:52Z",
+      "side": 1,
+      "message": "These are already defined (with masks) in include/drm/drm_dp_helper.h",
       "revId": "1b4b016de2c0d4361b23a4e9e6e8aa61b641af2c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
