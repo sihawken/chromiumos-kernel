@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAX3//9z0\u003d",
+        "filename": "drivers/gpu/drm/bridge/anx7808.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1002234
+      },
+      "writtenOn": "2013-05-10T13:05:40Z",
+      "side": 1,
+      "message": "ok",
+      "parentUuid": "AAAAX3///Ns\u003d",
+      "revId": "1b4b016de2c0d4361b23a4e9e6e8aa61b641af2c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAX3///Gg\u003d",
         "filename": "drivers/gpu/drm/bridge/anx7808.c",
         "patchSetId": 7
@@ -30,6 +48,24 @@
       "writtenOn": "2013-05-09T17:31:16Z",
       "side": 1,
       "message": "Here |status| isn\u0027t initialized...",
+      "revId": "1b4b016de2c0d4361b23a4e9e6e8aa61b641af2c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAX3///Fo\u003d",
+        "filename": "drivers/gpu/drm/bridge/anx7808.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 184,
+      "author": {
+        "id": 1002234
+      },
+      "writtenOn": "2013-05-10T13:05:40Z",
+      "side": 1,
+      "message": "Of course.",
+      "parentUuid": "AAAAX3///Gg\u003d",
       "revId": "1b4b016de2c0d4361b23a4e9e6e8aa61b641af2c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAX3///GI\u003d",
+        "filename": "drivers/gpu/drm/bridge/anx7808.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 189,
+      "author": {
+        "id": 1002234
+      },
+      "writtenOn": "2013-05-10T13:05:40Z",
+      "side": 1,
+      "message": "The behavior is actually perfect in this case (status is initialized regardless of whether the read succeeded).  If the read fails, I log the error and break out of the function immediately.  What do you want to happen?",
+      "parentUuid": "AAAAX3///Gc\u003d",
+      "revId": "1b4b016de2c0d4361b23a4e9e6e8aa61b641af2c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAX3///GY\u003d",
         "filename": "drivers/gpu/drm/bridge/anx7808.c",
         "patchSetId": 7
@@ -64,6 +118,24 @@
       "writtenOn": "2013-05-09T17:31:16Z",
       "side": 1,
       "message": "Same problem with pBuf here, as above. Since you don\u0027t test the return value for anx7808_read_reg you don\u0027t know if its contents are valid at all. However you still return 0 and the contents is interpreted as valid from there on.",
+      "revId": "1b4b016de2c0d4361b23a4e9e6e8aa61b641af2c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAX3///Fw\u003d",
+        "filename": "drivers/gpu/drm/bridge/anx7808.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 224,
+      "author": {
+        "id": 1002234
+      },
+      "writtenOn": "2013-05-10T13:05:40Z",
+      "side": 1,
+      "message": "This behavior is perfectly reasonable.  Errors are logged and zeros are returned.",
+      "parentUuid": "AAAAX3///GY\u003d",
       "revId": "1b4b016de2c0d4361b23a4e9e6e8aa61b641af2c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -87,6 +159,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAX3//9z4\u003d",
+        "filename": "drivers/gpu/drm/bridge/anx7808.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 248,
+      "author": {
+        "id": 1002234
+      },
+      "writtenOn": "2013-05-10T13:05:40Z",
+      "side": 1,
+      "message": "ok",
+      "parentUuid": "AAAAX3///cE\u003d",
+      "revId": "1b4b016de2c0d4361b23a4e9e6e8aa61b641af2c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAX3///M0\u003d",
         "filename": "drivers/gpu/drm/bridge/anx7808regs.h",
         "patchSetId": 7
@@ -98,6 +188,24 @@
       "writtenOn": "2013-05-09T16:20:52Z",
       "side": 1,
       "message": "These are already defined (with masks) in include/drm/drm_dp_helper.h",
+      "revId": "1b4b016de2c0d4361b23a4e9e6e8aa61b641af2c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAX3//9zs\u003d",
+        "filename": "drivers/gpu/drm/bridge/anx7808regs.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 798,
+      "author": {
+        "id": 1002234
+      },
+      "writtenOn": "2013-05-10T13:05:40Z",
+      "side": 1,
+      "message": "Okay, I would be happy to use that.",
+      "parentUuid": "AAAAX3///M0\u003d",
       "revId": "1b4b016de2c0d4361b23a4e9e6e8aa61b641af2c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
