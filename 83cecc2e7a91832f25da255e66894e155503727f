@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "AAAAX3//75U\u003d",
+        "filename": "drivers/gpu/drm/bridge/anx7808.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2013-05-13T21:29:37Z",
+      "side": 1,
+      "message": "Weird spacing",
+      "revId": "83cecc2e7a91832f25da255e66894e155503727f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAX3//7yg\u003d",
         "filename": "drivers/gpu/drm/bridge/anx7808.c",
         "patchSetId": 8
@@ -13,6 +30,40 @@
       "writtenOn": "2013-05-13T20:24:41Z",
       "side": 1,
       "message": "Gyah.  I expected this to be fixed.  Must have missed this again.",
+      "revId": "83cecc2e7a91832f25da255e66894e155503727f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAX3//75A\u003d",
+        "filename": "drivers/gpu/drm/bridge/anx7808.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 190,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2013-05-13T21:29:37Z",
+      "side": 1,
+      "message": "Relying on anx7808_read_reg to set status even in failure seems like a bad idea.",
+      "revId": "83cecc2e7a91832f25da255e66894e155503727f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAX3//75M\u003d",
+        "filename": "drivers/gpu/drm/bridge/anx7808.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 193,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2013-05-13T21:29:37Z",
+      "side": 1,
+      "message": "This could be implemented using intp",
       "revId": "83cecc2e7a91832f25da255e66894e155503727f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -36,6 +87,57 @@
     },
     {
       "key": {
+        "uuid": "AAAAX3//744\u003d",
+        "filename": "drivers/gpu/drm/bridge/anx7808.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 198,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2013-05-13T21:29:37Z",
+      "side": 1,
+      "message": "Lastly, this could be implemented using an INTP interrupt in a future CL.",
+      "revId": "83cecc2e7a91832f25da255e66894e155503727f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAX3//748\u003d",
+        "filename": "drivers/gpu/drm/bridge/anx7808.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 217,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2013-05-13T21:29:37Z",
+      "side": 1,
+      "message": "Should really check error messages",
+      "revId": "83cecc2e7a91832f25da255e66894e155503727f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAX3//74s\u003d",
+        "filename": "drivers/gpu/drm/bridge/anx7808.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 224,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2013-05-13T21:29:37Z",
+      "side": 1,
+      "message": "It probably wouldn\u0027t hurt to bound check count against the number of data registers we have.",
+      "revId": "83cecc2e7a91832f25da255e66894e155503727f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAX3//7sA\u003d",
         "filename": "drivers/gpu/drm/bridge/anx7808.c",
         "patchSetId": 8
@@ -47,6 +149,57 @@
       "writtenOn": "2013-05-13T20:57:37Z",
       "side": 1,
       "message": "Another example here: if anx7808_read_reg fails here, you get a 0 in your buffer, but you don\u0027t know if it was a legitimate 0 or an error.",
+      "revId": "83cecc2e7a91832f25da255e66894e155503727f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAX3//7yo\u003d",
+        "filename": "drivers/gpu/drm/bridge/anx7808.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 228,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2013-05-13T21:29:37Z",
+      "side": 1,
+      "message": "I don\u0027t think any of this (read/write/wait) is needed. In the next CL, you set SP_TX_EXTRA_ADDR_REG to the default 0x50.\n\nAccording to the description, the chip should translate all communication with to/from device with address 0x50 to aux channel communication. So in theory, you should be able to create a new dummy client with address I2C_EXTRA_ADDR and just do smbus.",
+      "revId": "83cecc2e7a91832f25da255e66894e155503727f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAX3//74o\u003d",
+        "filename": "drivers/gpu/drm/bridge/anx7808.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 248,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2013-05-13T21:29:37Z",
+      "side": 1,
+      "message": "Should use drm_dp_helper.h defines",
+      "revId": "83cecc2e7a91832f25da255e66894e155503727f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAX3//74k\u003d",
+        "filename": "drivers/gpu/drm/bridge/anx7808.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 249,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2013-05-13T21:29:37Z",
+      "side": 1,
+      "message": "I\u0027m still unsure what ANX7730 has to do with anything",
       "revId": "83cecc2e7a91832f25da255e66894e155503727f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
