@@ -16,6 +16,40 @@
       "revId": "83cecc2e7a91832f25da255e66894e155503727f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAX3//7uw\u003d",
+        "filename": "drivers/gpu/drm/bridge/anx7808.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 198,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2013-05-13T20:57:37Z",
+      "side": 1,
+      "message": "So I think there\u0027s an issue here. Imagine the following:\n- anx7808_read_reg fails, returns a negative value, sets status to 0 (because of *value \u003d 0 in anx7808_read_reg)\n- if (status) {DRM_ERROR/return -EIO;} fails so we fall through\n- we return 0 as if everything went well\n\nSo here, if anx7808_read_reg fails, we make it look like everything went fine.",
+      "revId": "83cecc2e7a91832f25da255e66894e155503727f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAX3//7sA\u003d",
+        "filename": "drivers/gpu/drm/bridge/anx7808.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 225,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2013-05-13T20:57:37Z",
+      "side": 1,
+      "message": "Another example here: if anx7808_read_reg fails here, you get a 0 in your buffer, but you don\u0027t know if it was a legitimate 0 or an error.",
+      "revId": "83cecc2e7a91832f25da255e66894e155503727f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
