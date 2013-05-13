@@ -152,6 +152,10 @@
 		};
 	};
 
+	dwmmc0@12220000 {
+		supports-hs200;
+	};
+
 	dwmmc2@12220000 {
 		disable-mmc;
 	};
