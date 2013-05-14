@@ -648,8 +648,10 @@ bool pm_wakeup_pending(void)
 		events_check_enabled = !ret;
 	}
 	spin_unlock_irqrestore(&events_lock, flags);
-	if (ret)
+	if (ret) {
 		pm_wakeup_update_hit_counts();
+		printk(KERN_INFO "PM: Premature wake event detected.");
+	}
 	return ret;
 }
 
