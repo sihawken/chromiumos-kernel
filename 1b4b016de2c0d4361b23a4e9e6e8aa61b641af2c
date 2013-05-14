@@ -209,6 +209,24 @@
       "revId": "1b4b016de2c0d4361b23a4e9e6e8aa61b641af2c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAX3//8Ng\u003d",
+        "filename": "drivers/gpu/drm/bridge/anx7808regs.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 798,
+      "author": {
+        "id": 1002234
+      },
+      "writtenOn": "2013-05-14T02:11:04Z",
+      "side": 1,
+      "message": "However, it turns out that include/drm/drm_dp_helper.h contains only some of the registers of the anx 7730.  Some of the registers that I am using, for example US_COMM_2 (0x00523) are not included there, so I cannot replace this.",
+      "parentUuid": "AAAAX3//9zs\u003d",
+      "revId": "1b4b016de2c0d4361b23a4e9e6e8aa61b641af2c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
