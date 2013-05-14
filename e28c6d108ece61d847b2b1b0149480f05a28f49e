@@ -16,6 +16,24 @@
       "revId": "e28c6d108ece61d847b2b1b0149480f05a28f49e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAX3//6Js\u003d",
+        "filename": "arch/arm/mach-exynos/clock-exynos5.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1991,
+      "author": {
+        "id": 1001369
+      },
+      "writtenOn": "2013-05-14T16:45:47Z",
+      "side": 1,
+      "message": "yes, /w ccf this will go.",
+      "parentUuid": "AAAAX3//7Q4\u003d",
+      "revId": "e28c6d108ece61d847b2b1b0149480f05a28f49e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
