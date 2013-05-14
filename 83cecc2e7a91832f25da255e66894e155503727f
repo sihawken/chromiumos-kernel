@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAX3//7MY\u003d",
+        "filename": "drivers/gpu/drm/bridge/anx7808.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1002234
+      },
+      "writtenOn": "2013-05-14T02:03:43Z",
+      "side": 1,
+      "message": "Should have been fixed already.  Will figure out and fix.",
+      "parentUuid": "AAAAX3//75U\u003d",
+      "revId": "83cecc2e7a91832f25da255e66894e155503727f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAX3//7yg\u003d",
         "filename": "drivers/gpu/drm/bridge/anx7808.c",
         "patchSetId": 8
@@ -53,6 +71,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAX3//7UA\u003d",
+        "filename": "drivers/gpu/drm/bridge/anx7808.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 190,
+      "author": {
+        "id": 1002234
+      },
+      "writtenOn": "2013-05-14T02:03:43Z",
+      "side": 1,
+      "message": "Fixing.",
+      "parentUuid": "AAAAX3//75A\u003d",
+      "revId": "83cecc2e7a91832f25da255e66894e155503727f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAX3//75M\u003d",
         "filename": "drivers/gpu/drm/bridge/anx7808.c",
         "patchSetId": 8
@@ -64,6 +100,24 @@
       "writtenOn": "2013-05-13T21:29:37Z",
       "side": 1,
       "message": "This could be implemented using intp",
+      "revId": "83cecc2e7a91832f25da255e66894e155503727f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAX3//7VA\u003d",
+        "filename": "drivers/gpu/drm/bridge/anx7808.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 193,
+      "author": {
+        "id": 1002234
+      },
+      "writtenOn": "2013-05-14T02:03:43Z",
+      "side": 1,
+      "message": "Yes it could.  It is at a minimum blocked by crosbug/p/19400",
+      "parentUuid": "AAAAX3//75M\u003d",
       "revId": "83cecc2e7a91832f25da255e66894e155503727f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -104,6 +158,42 @@
     },
     {
       "key": {
+        "uuid": "AAAAX3//7SQ\u003d",
+        "filename": "drivers/gpu/drm/bridge/anx7808.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 198,
+      "author": {
+        "id": 1002234
+      },
+      "writtenOn": "2013-05-14T02:03:43Z",
+      "side": 1,
+      "message": "I talked to Stephane about this.  We came up with the strategy of logging and propagating errors in case of any of the \"library\" functions (including anx7808_aux_read, anx_aux_dpcd_read, anx7808_aux_wait, etc).  We still swallow errors In \"application specific\" functions, since the low-level logging is considered to be sufficient.\n\nWill implement this before checking in.",
+      "parentUuid": "AAAAX3//7uw\u003d",
+      "revId": "83cecc2e7a91832f25da255e66894e155503727f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAX3//7Ro\u003d",
+        "filename": "drivers/gpu/drm/bridge/anx7808.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 198,
+      "author": {
+        "id": 1002234
+      },
+      "writtenOn": "2013-05-14T02:03:43Z",
+      "side": 1,
+      "message": "Yes, it seems to be possible according to the docs.",
+      "parentUuid": "AAAAX3//744\u003d",
+      "revId": "83cecc2e7a91832f25da255e66894e155503727f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAX3//748\u003d",
         "filename": "drivers/gpu/drm/bridge/anx7808.c",
         "patchSetId": 8
@@ -115,6 +205,24 @@
       "writtenOn": "2013-05-13T21:29:37Z",
       "side": 1,
       "message": "Should really check error messages",
+      "revId": "83cecc2e7a91832f25da255e66894e155503727f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAX3//7Rg\u003d",
+        "filename": "drivers/gpu/drm/bridge/anx7808.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 217,
+      "author": {
+        "id": 1002234
+      },
+      "writtenOn": "2013-05-14T02:03:43Z",
+      "side": 1,
+      "message": "Will do this.",
+      "parentUuid": "AAAAX3//748\u003d",
       "revId": "83cecc2e7a91832f25da255e66894e155503727f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -138,6 +246,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAX3//7PM\u003d",
+        "filename": "drivers/gpu/drm/bridge/anx7808.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 224,
+      "author": {
+        "id": 1002234
+      },
+      "writtenOn": "2013-05-14T02:03:43Z",
+      "side": 1,
+      "message": "Yeah, that\u0027s nicer.  Will fix.",
+      "parentUuid": "AAAAX3//74s\u003d",
+      "revId": "83cecc2e7a91832f25da255e66894e155503727f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAX3//7sA\u003d",
         "filename": "drivers/gpu/drm/bridge/anx7808.c",
         "patchSetId": 8
@@ -149,6 +275,24 @@
       "writtenOn": "2013-05-13T20:57:37Z",
       "side": 1,
       "message": "Another example here: if anx7808_read_reg fails here, you get a 0 in your buffer, but you don\u0027t know if it was a legitimate 0 or an error.",
+      "revId": "83cecc2e7a91832f25da255e66894e155503727f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAX3//7PU\u003d",
+        "filename": "drivers/gpu/drm/bridge/anx7808.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 225,
+      "author": {
+        "id": 1002234
+      },
+      "writtenOn": "2013-05-14T02:03:43Z",
+      "side": 1,
+      "message": "Will fix, per our conversation.",
+      "parentUuid": "AAAAX3//7sA\u003d",
       "revId": "83cecc2e7a91832f25da255e66894e155503727f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -172,6 +316,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAX3//7NE\u003d",
+        "filename": "drivers/gpu/drm/bridge/anx7808.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 228,
+      "author": {
+        "id": 1002234
+      },
+      "writtenOn": "2013-05-14T02:03:43Z",
+      "side": 1,
+      "message": "It sounds like the suggestion is to use DDC bus (i2c-2 in our case) instead of this way through the driver\u0027s i2c bus (i2c-7 in our case.)\n\nI will go ahead and investigate this, but there may be showstoppers.  For example, how would it be possible to read/write 0xFFF01?  I also don\u0027t immediately see what to do with device tree.  Who gets responsibility for i2c-2:0x50?",
+      "parentUuid": "AAAAX3//7yo\u003d",
+      "revId": "83cecc2e7a91832f25da255e66894e155503727f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAX3//74o\u003d",
         "filename": "drivers/gpu/drm/bridge/anx7808.c",
         "patchSetId": 8
@@ -189,6 +351,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAX3//7O0\u003d",
+        "filename": "drivers/gpu/drm/bridge/anx7808.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 248,
+      "author": {
+        "id": 1002234
+      },
+      "writtenOn": "2013-05-14T02:03:43Z",
+      "side": 1,
+      "message": "I understand this comment, but prefer the way it is, since the ANX7730 registers are sufficient, but drm_dp_helper is not.  If both were sufficient, I would use that one.",
+      "parentUuid": "AAAAX3//74o\u003d",
+      "revId": "83cecc2e7a91832f25da255e66894e155503727f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAX3//74k\u003d",
         "filename": "drivers/gpu/drm/bridge/anx7808.c",
         "patchSetId": 8
@@ -200,6 +380,24 @@
       "writtenOn": "2013-05-13T21:29:37Z",
       "side": 1,
       "message": "I\u0027m still unsure what ANX7730 has to do with anything",
+      "revId": "83cecc2e7a91832f25da255e66894e155503727f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAX3//7O8\u003d",
+        "filename": "drivers/gpu/drm/bridge/anx7808.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 249,
+      "author": {
+        "id": 1002234
+      },
+      "writtenOn": "2013-05-14T02:03:43Z",
+      "side": 1,
+      "message": "In the most common case, 7808 is talking to 7730 chip inside an attached dongle. (ironically this is a DP to HDMI bridge).  In some cases, that second chip locks up, and the Analogix field support engineers ask us what the firmware version of the 7730 is.\n\nIn this case, it also functions as one of the simplest tests of the AUX channel.",
+      "parentUuid": "AAAAX3//74k\u003d",
       "revId": "83cecc2e7a91832f25da255e66894e155503727f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
