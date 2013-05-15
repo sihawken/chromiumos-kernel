@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAYH///CM\u003d",
+        "filename": "drivers/hid/hid-logitech-wtp.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1001564
+      },
+      "writtenOn": "2013-05-15T17:27:02Z",
+      "side": 1,
+      "message": "I removed it in this CL because this is relevant only to T400.",
+      "parentUuid": "AAAAX3//5rc\u003d",
+      "revId": "760cffa1ce846bb0f24f3fc0f72a4b84326e3c2f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAX3//5rI\u003d",
         "filename": "drivers/hid/hid-logitech-wtp.c",
         "patchSetId": 3
@@ -30,6 +48,24 @@
       "writtenOn": "2013-05-14T22:26:17Z",
       "side": 1,
       "message": "comment that this is only for certain logitech hardware",
+      "revId": "760cffa1ce846bb0f24f3fc0f72a4b84326e3c2f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAYH///CI\u003d",
+        "filename": "drivers/hid/hid-logitech-wtp.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 179,
+      "author": {
+        "id": 1001564
+      },
+      "writtenOn": "2013-05-15T17:27:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "AAAAX3//5rI\u003d",
       "revId": "760cffa1ce846bb0f24f3fc0f72a4b84326e3c2f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAYH///CA\u003d",
+        "filename": "drivers/hid/hid-logitech-wtp.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 1001564
+      },
+      "writtenOn": "2013-05-15T17:27:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "AAAAX3//5rE\u003d",
+      "revId": "760cffa1ce846bb0f24f3fc0f72a4b84326e3c2f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAX3//5q8\u003d",
         "filename": "drivers/hid/hid-logitech-wtp.c",
         "patchSetId": 3
@@ -64,6 +118,24 @@
       "writtenOn": "2013-05-14T22:26:17Z",
       "side": 1,
       "message": "will this still run on T651? We don\u0027t want it to, right?",
+      "revId": "760cffa1ce846bb0f24f3fc0f72a4b84326e3c2f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAYH///zo\u003d",
+        "filename": "drivers/hid/hid-logitech-wtp.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 223,
+      "author": {
+        "id": 1001564
+      },
+      "writtenOn": "2013-05-15T17:27:02Z",
+      "side": 1,
+      "message": "For T651 we call this with params \u003d 0x4, which is enhanced sensitivity and raw\u003dfalse. I don\u0027t know if this has any effect, but I thought it might be a good idea to \u0027set\u0027 the rawmode to false in case the device was in raw mode for whatever reason.",
+      "parentUuid": "AAAAX3//5q8\u003d",
       "revId": "760cffa1ce846bb0f24f3fc0f72a4b84326e3c2f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -87,6 +159,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAYH///B8\u003d",
+        "filename": "drivers/hid/hid-logitech-wtp.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 230,
+      "author": {
+        "id": 1001564
+      },
+      "writtenOn": "2013-05-15T17:27:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "AAAAX3//5q4\u003d",
+      "revId": "760cffa1ce846bb0f24f3fc0f72a4b84326e3c2f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAX3//5qQ\u003d",
         "filename": "drivers/hid/hid-logitech-wtp.c",
         "patchSetId": 3
@@ -98,6 +188,24 @@
       "writtenOn": "2013-05-14T22:26:17Z",
       "side": 1,
       "message": "can you make \u00272\u0027 into a #define so it\u0027s clear what it is? Like T651_MAX_FINGERS_PER_FRAME or something?",
+      "revId": "760cffa1ce846bb0f24f3fc0f72a4b84326e3c2f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAYH///Bg\u003d",
+        "filename": "drivers/hid/hid-logitech-wtp.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 281,
+      "author": {
+        "id": 1001564
+      },
+      "writtenOn": "2013-05-15T17:27:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "AAAAX3//5qQ\u003d",
       "revId": "760cffa1ce846bb0f24f3fc0f72a4b84326e3c2f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -121,6 +229,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAYH///Bc\u003d",
+        "filename": "drivers/hid/hid-logitech-wtp.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 312,
+      "author": {
+        "id": 1001564
+      },
+      "writtenOn": "2013-05-15T17:27:02Z",
+      "side": 1,
+      "message": "Done. Used same #define as above.",
+      "parentUuid": "AAAAX3//5pw\u003d",
+      "revId": "760cffa1ce846bb0f24f3fc0f72a4b84326e3c2f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAX3//5pg\u003d",
         "filename": "drivers/hid/hid-logitech-wtp.c",
         "patchSetId": 3
@@ -132,6 +258,24 @@
       "writtenOn": "2013-05-14T22:26:17Z",
       "side": 1,
       "message": "explain 2",
+      "revId": "760cffa1ce846bb0f24f3fc0f72a4b84326e3c2f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAYH///BY\u003d",
+        "filename": "drivers/hid/hid-logitech-wtp.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 325,
+      "author": {
+        "id": 1001564
+      },
+      "writtenOn": "2013-05-15T17:27:02Z",
+      "side": 1,
+      "message": "Done. Used same #define as above.",
+      "parentUuid": "AAAAX3//5pg\u003d",
       "revId": "760cffa1ce846bb0f24f3fc0f72a4b84326e3c2f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -155,6 +299,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAYH///BQ\u003d",
+        "filename": "drivers/hid/hid-logitech-wtp.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 412,
+      "author": {
+        "id": 1001564
+      },
+      "writtenOn": "2013-05-15T17:27:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "AAAAX3//5pQ\u003d",
+      "revId": "760cffa1ce846bb0f24f3fc0f72a4b84326e3c2f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAX3//5pY\u003d",
         "filename": "drivers/hid/hid-logitech-wtp.c",
         "patchSetId": 3
@@ -166,6 +328,24 @@
       "writtenOn": "2013-05-14T22:26:17Z",
       "side": 1,
       "message": "s/4/ARRAYSIZE(event-\u003efingers)/ or something along these lines",
+      "revId": "760cffa1ce846bb0f24f3fc0f72a4b84326e3c2f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAYH///BA\u003d",
+        "filename": "drivers/hid/hid-logitech-wtp.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 416,
+      "author": {
+        "id": 1001564
+      },
+      "writtenOn": "2013-05-15T17:27:02Z",
+      "side": 1,
+      "message": "Done. I had to implement arraysize as a macro however.",
+      "parentUuid": "AAAAX3//5pY\u003d",
       "revId": "760cffa1ce846bb0f24f3fc0f72a4b84326e3c2f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -189,6 +369,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAYH///Ag\u003d",
+        "filename": "drivers/hid/hid-logitech-wtp.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 430,
+      "author": {
+        "id": 1001564
+      },
+      "writtenOn": "2013-05-15T17:27:02Z",
+      "side": 1,
+      "message": "I suggest we keep those dbg_hid statements. They are only visible if the debug flag is set and help in identifying what the output of this driver looks like. (looking at libevdev logs hides some possible issues).",
+      "parentUuid": "AAAAYH////M\u003d",
+      "revId": "760cffa1ce846bb0f24f3fc0f72a4b84326e3c2f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAYH////E\u003d",
         "filename": "drivers/hid/hid-logitech-wtp.c",
         "patchSetId": 3
@@ -200,6 +398,24 @@
       "writtenOn": "2013-05-14T22:26:17Z",
       "side": 1,
       "message": "remove?",
+      "revId": "760cffa1ce846bb0f24f3fc0f72a4b84326e3c2f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAYH//+9A\u003d",
+        "filename": "drivers/hid/hid-logitech-wtp.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 466,
+      "author": {
+        "id": 1001564
+      },
+      "writtenOn": "2013-05-15T17:27:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "AAAAYH////E\u003d",
       "revId": "760cffa1ce846bb0f24f3fc0f72a4b84326e3c2f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -223,6 +439,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAYH//+88\u003d",
+        "filename": "drivers/hid/hid-logitech-wtp.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 538,
+      "author": {
+        "id": 1001564
+      },
+      "writtenOn": "2013-05-15T17:27:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "AAAAYH////A\u003d",
+      "revId": "760cffa1ce846bb0f24f3fc0f72a4b84326e3c2f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAYH///+8\u003d",
         "filename": "drivers/hid/hid-logitech-wtp.c",
         "patchSetId": 3
@@ -234,6 +468,24 @@
       "writtenOn": "2013-05-14T22:26:17Z",
       "side": 1,
       "message": "Feature found at index:",
+      "revId": "760cffa1ce846bb0f24f3fc0f72a4b84326e3c2f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAYH//+84\u003d",
+        "filename": "drivers/hid/hid-logitech-wtp.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 547,
+      "author": {
+        "id": 1001564
+      },
+      "writtenOn": "2013-05-15T17:27:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "AAAAYH///+8\u003d",
       "revId": "760cffa1ce846bb0f24f3fc0f72a4b84326e3c2f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
