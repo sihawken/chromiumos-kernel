@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAYH//9ik\u003d",
+        "filename": "drivers/hid/hid-logitech-wtp.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1002906
+      },
+      "writtenOn": "2013-05-16T10:20:43Z",
+      "side": 1,
+      "message": "You should use ARRAY_SIZE from linux/kernel.h",
+      "revId": "ab25983c9032807d33f510ff3e9f79bd636b6994",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
