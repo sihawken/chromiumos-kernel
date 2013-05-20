@@ -98,6 +98,7 @@ static void exynos_drm_fb_release_work_fn(struct work_struct *work)
 {
 	struct drm_framebuffer *fb;
 	struct exynos_drm_fb *exynos_fb;
+	struct drm_device *drm_dev;
 	int i, nr;
 
 	exynos_fb = container_of(work, struct exynos_drm_fb, release_work);
@@ -110,6 +111,8 @@ static void exynos_drm_fb_release_work_fn(struct work_struct *work)
 		dma_buf_put(exynos_fb->dma_buf);
 #endif
 
+	drm_dev = fb->dev;
+	mutex_lock(&drm_dev->struct_mutex);
 	drm_framebuffer_cleanup(fb);
 
 	exynos_drm_fb_unmap(exynos_fb);
@@ -120,8 +123,9 @@ static void exynos_drm_fb_release_work_fn(struct work_struct *work)
 		struct drm_gem_object *obj;
 
 		obj = &exynos_fb->exynos_gem_obj[i]->base;
-		drm_gem_object_unreference_unlocked(obj);
+		drm_gem_object_unreference(obj);
 	}
+	mutex_unlock(&drm_dev->struct_mutex);
 
 	kfree(exynos_fb);
 }
