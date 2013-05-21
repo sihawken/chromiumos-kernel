@@ -142,6 +142,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAYH//9io\u003d",
+        "filename": "drivers/hid/hid-logitech-wtp.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 223,
+      "author": {
+        "id": 1002906
+      },
+      "writtenOn": "2013-05-21T08:49:08Z",
+      "side": 1,
+      "message": "Good call Dennis.",
+      "parentUuid": "AAAAYH///zo\u003d",
+      "revId": "760cffa1ce846bb0f24f3fc0f72a4b84326e3c2f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAX3//5q4\u003d",
         "filename": "drivers/hid/hid-logitech-wtp.c",
         "patchSetId": 3
