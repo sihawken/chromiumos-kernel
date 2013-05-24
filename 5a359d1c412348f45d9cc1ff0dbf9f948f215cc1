@@ -16,6 +16,24 @@
       "revId": "5a359d1c412348f45d9cc1ff0dbf9f948f215cc1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAZH///J8\u003d",
+        "filename": "drivers/usb/host/xhci-hub.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 300,
+      "author": {
+        "id": 1002133
+      },
+      "writtenOn": "2013-05-24T17:04:27Z",
+      "side": 0,
+      "message": "Exactly. The problem is that this is already trying to put the device back in the unconfigured default state. The only way to do that is through XHCI commands.\n\nAlso, this is kinda pointless. XHCI commands should never really take more than a millisecond unless the whole controller is broken (only Address Device can really time out under normal operation, and I think that is only run from khubd anyway). The USB stack already uses uninterruptible sleeps for device communication in many other places, too.",
+      "parentUuid": "AAAAZH///RU\u003d",
+      "revId": "5a359d1c412348f45d9cc1ff0dbf9f948f215cc1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
