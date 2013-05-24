@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAZH///H8\u003d",
+        "filename": "drivers/usb/host/xhci.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 2481,
+      "author": {
+        "id": 1002133
+      },
+      "writtenOn": "2013-05-24T17:25:09Z",
+      "side": 1,
+      "message": "These were intentional since it didn\u0027t fit the 80 char line anymore in one case. Means the same, really...",
+      "parentUuid": "AAAAZH///JQ\u003d",
+      "revId": "f2864f12e9fd5d4b7f9dca93666f187598b6fd48",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAZH///JU\u003d",
         "filename": "drivers/usb/host/xhci.c",
         "patchSetId": 1
