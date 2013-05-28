@@ -16,6 +16,24 @@
       "revId": "b6e74d439ac18219230406de265d5833813b108e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAZX//9tA\u003d",
+        "filename": "drivers/gpu/drm/exynos/exynos_hdmi.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1645,
+      "author": {
+        "id": 1001921
+      },
+      "writtenOn": "2013-05-28T22:06:11Z",
+      "side": 1,
+      "message": "1. An error is printed in find_hdmiphy_conf(), do you see a need for an additional error here?\n\n2. Failing out will be inconsistent with \"if (hdata-\u003eis_v13)\" case, which just uses hdmi_v13_confs[0] in hdmi_probe() scenario.\n\n3. Failing out will leave HDMI PHY in configuration mode, as it will skip switching into operation mode. I am not sure if this has any implication, but it might. Not calling hdmi_resource_poweron() in hdmi_probe(), as you initially suggested, caused hot plugging not to work. If you insist on failing out, can you think of everything that should be tested not to break for this behavior change?",
+      "parentUuid": "AAAAZX//9uY\u003d",
+      "revId": "b6e74d439ac18219230406de265d5833813b108e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
