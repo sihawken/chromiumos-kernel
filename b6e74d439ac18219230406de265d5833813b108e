@@ -52,6 +52,24 @@
       "revId": "b6e74d439ac18219230406de265d5833813b108e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAZX//9iM\u003d",
+        "filename": "drivers/gpu/drm/exynos/exynos_hdmi.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1645,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2013-05-28T22:58:31Z",
+      "side": 1,
+      "message": "All said, this is better than the previous solution, so if it\u0027s too much to properly handle errors from this function, let\u0027s land this.",
+      "parentUuid": "AAAAZX//9iw\u003d",
+      "revId": "b6e74d439ac18219230406de265d5833813b108e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
