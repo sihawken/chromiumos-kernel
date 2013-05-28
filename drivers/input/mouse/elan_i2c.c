@@ -30,6 +30,7 @@
 #define HID_REPORT_ID_OFFSET	2
 #define ETP_PALM_SIZE		80
 #define ETP_MIN_TAP_PRESSURE	20
+#define ELAN_DRIVER_VERSION	"1.2"
 
 /* Length of Elan touchpad information */
 #define ETP_INF_LENGTH		2
@@ -612,15 +613,28 @@ static ssize_t elan_i2c_read_unique_id(struct device *dev,
 					struct device_attribute *attr,
 					char *buf)
 {
+	u8 val[2];
 	struct elan_i2c_data *data = dev_get_drvdata(dev);
+	elan_i2c_get_unique_id(data->client, val);
+	data->unique_id = le16_to_cpup((__le16 *)val);
 	return sprintf(buf, "0x%04x\n", data->unique_id);
+}
+
+static ssize_t elan_i2c_read_driver_ver(struct device *dev,
+					struct device_attribute *attr,
+					char *buf)
+{
+	return sprintf(buf, "%s\n", ELAN_DRIVER_VERSION);
 }
 
 static ssize_t elan_i2c_read_fw_ver(struct device *dev,
 				    struct device_attribute *attr,
 				    char *buf)
 {
+	u8 val[2];
 	struct elan_i2c_data *data = dev_get_drvdata(dev);
+	elan_i2c_get_fw_version(data->client, val);
+	data->fw_version = le16_to_cpup((__le16 *)val);
 	return sprintf(buf, "0x%04x\n", data->fw_version);
 }
 
@@ -628,7 +642,10 @@ static ssize_t elan_i2c_read_iap_ver(struct device *dev,
 				     struct device_attribute *attr,
 				     char *buf)
 {
+	u8 val[2];
 	struct elan_i2c_data *data = dev_get_drvdata(dev);
+	elan_i2c_get_iap_version(data->client, val);
+	data->iap_version = le16_to_cpup((__le16 *)val);
 	return sprintf(buf, "0x%04x\n", data->iap_version);
 }
 
@@ -649,12 +666,14 @@ static ssize_t elan_i2c_update_fw(struct device *dev,
 
 static DEVICE_ATTR(unique_id, S_IRUGO, elan_i2c_read_unique_id, NULL);
 static DEVICE_ATTR(firmware_version, S_IRUGO, elan_i2c_read_fw_ver, NULL);
+static DEVICE_ATTR(driver_version, S_IRUGO, elan_i2c_read_driver_ver, NULL);
 static DEVICE_ATTR(iap_version, S_IRUGO, elan_i2c_read_iap_ver, NULL);
 static DEVICE_ATTR(update_fw, S_IWUSR, NULL, elan_i2c_update_fw);
 
 static struct attribute *elan_i2c_sysfs_entries[] = {
 	&dev_attr_unique_id.attr,
 	&dev_attr_firmware_version.attr,
+	&dev_attr_driver_version.attr,
 	&dev_attr_iap_version.attr,
 	&dev_attr_update_fw.attr,
 	NULL,
@@ -696,8 +715,6 @@ static int elan_i2c_initialize(struct i2c_client *client)
 		dev_err(dev, "couldn't get device descriptor.\n");
 		return -1;
 	}
-
-	/* data->fw_version = (val[24] | (val[25]<<8));*/
 
 	rc = elan_i2c_get_report_desc(client, val);
 	if (rc < 0) {
