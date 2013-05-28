@@ -1640,6 +1640,9 @@ static void hdmiphy_conf_apply(struct hdmi_context *hdata)
 		hdmiphy_data = hdmi_v13_confs[hdata->cur_conf].hdmiphy_data;
 	} else {
 		i = find_hdmiphy_conf(hdata->mode_conf.pixel_clock);
+		/* If conf is not found, it should be safe to use 0 index. */
+		if (i < 0)
+			i = 0;
 		hdmiphy_data = phy_configs[i].conf;
 	}
 
