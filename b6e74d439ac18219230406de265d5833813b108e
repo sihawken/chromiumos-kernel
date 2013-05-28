@@ -70,6 +70,24 @@
       "revId": "b6e74d439ac18219230406de265d5833813b108e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAZX//9go\u003d",
+        "filename": "drivers/gpu/drm/exynos/exynos_hdmi.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1645,
+      "author": {
+        "id": 1001921
+      },
+      "writtenOn": "2013-05-28T23:09:11Z",
+      "side": 1,
+      "message": "1. OK\n\n2. This is not possible, as we can\u0027t distinguish between hdata-\u003ecur_conf \u003d\u003d 0 because we want conf 0, or because hdmi_context was 0 initialized when allocated.\n\n3. I am not sure that we want to fail out of everything. In my opinion, choosing conf 0 might indeed be the desired behavior. My reasoning is that if we fail here, something will end up being uninitialized, and then things like hotplugging won\u0027t work. Choosing arbitrary conf might be what we want here, as we are going to re-configure it later anyway, so we don\u0027t really care how it is initialized at the first time, as long as it is powered on, and the clock is propagated further. Perhaps a cleaner solution would be to decide up ahead what is the configuration we want to use in hdmi_probe(), like 640x480, which should be supported by all displays. Then, we can assume that this function should always receive valid arguments, and fail (with reboot) when it doesn\u0027t.\n\n4. Agree.",
+      "parentUuid": "AAAAZX//9iw\u003d",
+      "revId": "b6e74d439ac18219230406de265d5833813b108e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
