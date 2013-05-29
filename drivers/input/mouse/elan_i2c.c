@@ -29,8 +29,14 @@
 #define HID_DESC_LENGTH		30
 #define HID_REPORT_ID_OFFSET	2
 #define ETP_PALM_SIZE		80
-#define ETP_MIN_TAP_PRESSURE	20
+#define ETP_MIN_TAP_PRESSURE	25
 #define ELAN_DRIVER_VERSION	"1.2"
+#define ETP_DEF_MAX_X		2690
+#define ETP_DEF_MAX_Y		1628
+#define ETP_DEF_TRACENUM_X	21
+#define ETP_DEF_TRACENUM_Y	12
+#define ETP_DEF_RES_X		3
+#define	ETP_DEF_RES_Y		6
 
 /* Length of Elan touchpad information */
 #define ETP_INF_LENGTH		2
@@ -244,7 +250,6 @@ static int elan_i2c_get_resolution(struct i2c_client *client, u8 *val)
 {
 	return elan_i2c_read_reg(client, REG_RESOLUTION, val);
 }
-
 
 /*
  **************************************************************
@@ -736,7 +741,7 @@ static int elan_i2c_sqrt(int hvalue)
 	return retval;
 }
 
-static int elan_i2c_check_click(struct elan_i2c_data *data,
+/*static int elan_i2c_check_click(struct elan_i2c_data *data,
 					 int pos_x, int pos_y)
 {
 	int gap_x = data->max_x / 2;
@@ -749,7 +754,7 @@ static int elan_i2c_check_click(struct elan_i2c_data *data,
 			return BTN_RIGHT;
 	}
 	return 0;
-}
+}*/
 
 static void elan_i2c_report_absolute(struct elan_i2c_data *data, u8 *packet)
 {
@@ -760,8 +765,8 @@ static void elan_i2c_report_absolute(struct elan_i2c_data *data, u8 *packet)
 	int pressure, mk_x, mk_y;
 	int i;
 	int area_x, area_y, major, minor, new_pressure, mk;
-	int nClickRightCnt = 0;
-	int nClickLeftCnt = 0;
+	/*int nClickRightCnt = 0;
+	int nClickLeftCnt = 0;*/
 
 	for (i = 0 ; i < ETP_MAX_FINGERS ; i++) {
 		finger_on = (packet[3] >> (3 + i)) & 0x01;
@@ -775,8 +780,8 @@ static void elan_i2c_report_absolute(struct elan_i2c_data *data, u8 *packet)
 			pressure = finger_data[4];
 
 			mk = elan_i2c_sqrt(pressure);
-			area_x = mk_x * (data->width_x - 70);
-			area_y = mk_y * (data->width_y - 70);
+			area_x = mk_x * (data->width_x - 90);
+			area_y = mk_y * (data->width_y - 90);
 
 			major = max(area_x, area_y);
 			minor = min(area_x, area_y);
@@ -795,7 +800,7 @@ static void elan_i2c_report_absolute(struct elan_i2c_data *data, u8 *packet)
 			input_report_abs(input, ABS_MT_TOUCH_MINOR, minor);
 
 			/* check click trigger */
-			if ((packet[3] & 0x01) == 1) {
+			/*if ((packet[3] & 0x01) == 1) {
 				switch (elan_i2c_check_click(data,
 							     pos_x, pos_y)) {
 				case BTN_LEFT:
@@ -807,7 +812,7 @@ static void elan_i2c_report_absolute(struct elan_i2c_data *data, u8 *packet)
 					nClickRightCnt++;
 					break;
 				}
-			}
+			}*/
 		} else {
 			input_mt_slot(input, i);
 			input_mt_report_slot_state(input,
@@ -816,13 +821,13 @@ static void elan_i2c_report_absolute(struct elan_i2c_data *data, u8 *packet)
 		finger_data += ETP_FINGER_DATA_LEN;
 	}
 
-	input_mt_report_pointer_emulation(input, true);
-
 	/* if no click , report 0*/
-	if (nClickLeftCnt == 0)
+	/*if (nClickLeftCnt == 0)
 		input_report_key(input, BTN_LEFT, 0);
 	if (nClickRightCnt == 0)
-		input_report_key(input, BTN_RIGHT, 0);
+		input_report_key(input, BTN_RIGHT, 0);*/
+	input_report_key(input, BTN_LEFT, ((packet[3] & 0x01) == 1));
+	input_mt_report_pointer_emulation(input, true);
 	input_sync(input);
 }
 
@@ -903,8 +908,7 @@ static int elan_i2c_input_dev_create(struct elan_i2c_data *data)
 	__set_bit(EV_ABS, input->evbit);
 
 	__set_bit(BTN_LEFT, input->keybit);
-	__set_bit(BTN_RIGHT, input->keybit);
-	__set_bit(BTN_MIDDLE, input->keybit);
+	/*__set_bit(BTN_RIGHT, input->keybit);*/
 
 	__set_bit(BTN_TOUCH, input->keybit);
 	__set_bit(BTN_TOOL_FINGER, input->keybit);
@@ -912,20 +916,6 @@ static int elan_i2c_input_dev_create(struct elan_i2c_data *data)
 	__set_bit(BTN_TOOL_TRIPLETAP, input->keybit);
 	__set_bit(BTN_TOOL_QUADTAP, input->keybit);
 	__set_bit(BTN_TOOL_QUINTTAP, input->keybit);
-
-	elan_i2c_get_x_max(client, val);
-	data->max_x = (0x0f & val[1]) << 8 | val[0];
-
-	elan_i2c_get_y_max(client, val);
-	data->max_y = (0x0f & val[1]) << 8 | val[0];
-
-	elan_i2c_get_trace_num(client, val);
-	data->width_x = data->max_x / (val[0] - 1);
-	data->width_y = data->max_y / (val[1] - 1);
-
-	elan_i2c_get_resolution(client, val);
-	x_res = elan_i2c_convert_res(val[0]);
-	y_res = elan_i2c_convert_res(val[1]);
 
 	elan_i2c_get_unique_id(client, val);
 	data->unique_id = le16_to_cpup((__le16 *)val);
@@ -935,6 +925,30 @@ static int elan_i2c_input_dev_create(struct elan_i2c_data *data)
 
 	elan_i2c_get_iap_version(client, val);
 	data->iap_version = le16_to_cpup((__le16 *)val);
+
+	if (data->fw_version == -1 && data->iap_version == -1) {
+		data->max_x = ETP_DEF_MAX_X;
+		data->max_y = ETP_DEF_MAX_Y;
+		data->width_x = data->max_x / (ETP_DEF_TRACENUM_X - 1);
+		data->width_y = data->max_y / (ETP_DEF_TRACENUM_Y - 1);
+		x_res = elan_i2c_convert_res(ETP_DEF_RES_X);
+		y_res = elan_i2c_convert_res(ETP_DEF_RES_Y);
+	} else {
+
+		elan_i2c_get_x_max(client, val);
+		data->max_x = (0x0f & val[1]) << 8 | val[0];
+
+		elan_i2c_get_y_max(client, val);
+		data->max_y = (0x0f & val[1]) << 8 | val[0];
+
+		elan_i2c_get_trace_num(client, val);
+		data->width_x = data->max_x / (val[0] - 1);
+		data->width_y = data->max_y / (val[1] - 1);
+
+		elan_i2c_get_resolution(client, val);
+		x_res = elan_i2c_convert_res(val[0]);
+		y_res = elan_i2c_convert_res(val[1]);
+	}
 
 	dev_info(&client->dev,
 		"Elan I2C Trackpad Information:\n" \
