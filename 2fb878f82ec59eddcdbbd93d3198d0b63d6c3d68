@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAZn//+00\u003d",
+        "filename": "drivers/rtc/rtc-cmos.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 607,
+      "author": {
+        "id": 1000030
+      },
+      "writtenOn": "2013-05-30T21:41:00Z",
+      "side": 1,
+      "message": "move this right after line 603 to keep both the ~RTC_AIE next to each other, unless there are races that are a concern?  If races are a concern, please add a comment explaining that.",
+      "revId": "2fb878f82ec59eddcdbbd93d3198d0b63d6c3d68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
