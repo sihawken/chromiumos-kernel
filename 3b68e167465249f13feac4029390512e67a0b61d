@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAZn///K4\u003d",
+        "filename": "drivers/media/video/s5p-mfc/s5p_mfc_dec.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 338,
+      "author": {
+        "id": 1001226
+      },
+      "writtenOn": "2013-05-30T18:16:27Z",
+      "side": 1,
+      "message": "VIDIOC_G_CROP is implemented for the decoder; see about line 755.",
+      "parentUuid": "AAAAZX//9Eo\u003d",
+      "revId": "3b68e167465249f13feac4029390512e67a0b61d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAZX//9D8\u003d",
         "filename": "drivers/media/video/s5p-mfc/s5p_mfc_enc.c",
         "patchSetId": 1
@@ -30,6 +48,41 @@
       "writtenOn": "2013-05-29T05:22:32Z",
       "side": 1,
       "message": "I am not getting these conditions! Is there a possibility of left \u003d img_width and right \u003d 0? Is this an image flip?",
+      "revId": "3b68e167465249f13feac4029390512e67a0b61d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAZn///KY\u003d",
+        "filename": "drivers/media/video/s5p-mfc/s5p_mfc_enc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1563,
+      "author": {
+        "id": 1001226
+      },
+      "writtenOn": "2013-05-30T18:16:27Z",
+      "side": 1,
+      "message": "These conditional are to make sure that we don\u0027t set a crop rectangle bigger than the actual image.\n\n\"left\", \"right\", \"top\", and \"bottom\" are all offsets from the borders of the image.  If left \u003d img_width and right \u003d 0, that means the left border is img_width and right border is 0 -- basically this would be a crop rectangle with an x-offset that starts at the right border of the image, with a width of 0.\n\nLeft offset of negative means off the the crop x-offset is negative (disallowed); right offset of negative means the crop x-offset + width is greater than the width of the image, also disallowed.",
+      "parentUuid": "AAAAZX//9D8\u003d",
+      "revId": "3b68e167465249f13feac4029390512e67a0b61d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAZX//9gc\u003d",
+        "filename": "drivers/media/video/s5p-mfc/s5p_mfc_opr_v6.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 551,
+      "author": {
+        "id": 1001226
+      },
+      "writtenOn": "2013-05-30T18:16:27Z",
+      "side": 1,
+      "message": "I don\u0027t know if this is the proper way to write to S5P_FIMV_E_FRAME_CROP_OFFSET_V6 -- it isn\u0027t documented anywhere.",
       "revId": "3b68e167465249f13feac4029390512e67a0b61d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
