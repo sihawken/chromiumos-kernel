@@ -4,7 +4,7 @@
  * Copyright (c) 2013 ELAN Microelectronics Corp.
  *
  * Author: 林政維 (Cheng Wei Lin) <dusonlin@emc.com.tw>
- * Version: 1.2 (2013.05.23)
+ * Version: 1.3 (2013.05.31)
  *
  * This program is free software; you can redistribute it and/or modify it
  * under the terms of the GNU General Public License version 2 as published
@@ -30,7 +30,7 @@
 #define HID_REPORT_ID_OFFSET	2
 #define ETP_PALM_SIZE		80
 #define ETP_MIN_TAP_PRESSURE	25
-#define ELAN_DRIVER_VERSION	"1.2"
+#define ELAN_DRIVER_VERSION	"1.3"
 #define ETP_DEF_MAX_X		2690
 #define ETP_DEF_MAX_Y		1628
 #define ETP_DEF_TRACENUM_X	21
@@ -105,6 +105,8 @@ struct elan_i2c_data {
 	u16			iap_version;
 	bool			updated_fw;
 	u16			iap_start_addr;
+	/* irq wake is enabled */
+	bool			irq_wake;
 
 	/* fields required for debug fs */
 	struct mutex debugfs_mutex;
@@ -730,32 +732,6 @@ static int elan_i2c_initialize(struct i2c_client *client)
 	return 0;
 }
 
-static int elan_i2c_sqrt(int hvalue)
-{
-	int i, retval = 0;
-	for (i = 1 ; i < 30 ; i++) {
-		if ((i * i) >= hvalue)
-			break;
-		retval = i;
-	}
-	return retval;
-}
-
-/*static int elan_i2c_check_click(struct elan_i2c_data *data,
-					 int pos_x, int pos_y)
-{
-	int gap_x = data->max_x / 2;
-	int gap_y = (data->max_y / 4) * 3;
-
-	if (pos_y >= gap_y) {
-		if (pos_x <= gap_x)
-			return BTN_LEFT;
-		else
-			return BTN_RIGHT;
-	}
-	return 0;
-}*/
-
 static void elan_i2c_report_absolute(struct elan_i2c_data *data, u8 *packet)
 {
 	struct input_dev *input = data->input;
@@ -764,9 +740,7 @@ static void elan_i2c_report_absolute(struct elan_i2c_data *data, u8 *packet)
 	int pos_x, pos_y;
 	int pressure, mk_x, mk_y;
 	int i;
-	int area_x, area_y, major, minor, new_pressure, mk;
-	/*int nClickRightCnt = 0;
-	int nClickLeftCnt = 0;*/
+	int area_x, area_y, major, minor, new_pressure;
 
 	for (i = 0 ; i < ETP_MAX_FINGERS ; i++) {
 		finger_on = (packet[3] >> (3 + i)) & 0x01;
@@ -779,7 +753,6 @@ static void elan_i2c_report_absolute(struct elan_i2c_data *data, u8 *packet)
 			mk_y = (finger_data[3] >> 4);
 			pressure = finger_data[4];
 
-			mk = elan_i2c_sqrt(pressure);
 			area_x = mk_x * (data->width_x - 90);
 			area_y = mk_y * (data->width_y - 90);
 
@@ -795,24 +768,10 @@ static void elan_i2c_report_absolute(struct elan_i2c_data *data, u8 *packet)
 			input_report_abs(input, ABS_MT_POSITION_X, pos_x);
 			input_report_abs(input, ABS_MT_POSITION_Y, pos_y);
 			input_report_abs(input, ABS_MT_PRESSURE, new_pressure);
-			input_report_abs(input, ABS_TOOL_WIDTH, mk);
+			input_report_abs(input, ABS_TOOL_WIDTH, mk_x);
 			input_report_abs(input, ABS_MT_TOUCH_MAJOR, major);
 			input_report_abs(input, ABS_MT_TOUCH_MINOR, minor);
 
-			/* check click trigger */
-			/*if ((packet[3] & 0x01) == 1) {
-				switch (elan_i2c_check_click(data,
-							     pos_x, pos_y)) {
-				case BTN_LEFT:
-					input_report_key(input, BTN_LEFT, 1);
-					nClickLeftCnt++;
-					break;
-				case BTN_RIGHT:
-					input_report_key(input, BTN_RIGHT, 1);
-					nClickRightCnt++;
-					break;
-				}
-			}*/
 		} else {
 			input_mt_slot(input, i);
 			input_mt_report_slot_state(input,
@@ -821,11 +780,6 @@ static void elan_i2c_report_absolute(struct elan_i2c_data *data, u8 *packet)
 		finger_data += ETP_FINGER_DATA_LEN;
 	}
 
-	/* if no click , report 0*/
-	/*if (nClickLeftCnt == 0)
-		input_report_key(input, BTN_LEFT, 0);
-	if (nClickRightCnt == 0)
-		input_report_key(input, BTN_RIGHT, 0);*/
 	input_report_key(input, BTN_LEFT, ((packet[3] & 0x01) == 1));
 	input_mt_report_pointer_emulation(input, true);
 	input_sync(input);
@@ -908,8 +862,6 @@ static int elan_i2c_input_dev_create(struct elan_i2c_data *data)
 	__set_bit(EV_ABS, input->evbit);
 
 	__set_bit(BTN_LEFT, input->keybit);
-	/*__set_bit(BTN_RIGHT, input->keybit);*/
-
 	__set_bit(BTN_TOUCH, input->keybit);
 	__set_bit(BTN_TOOL_FINGER, input->keybit);
 	__set_bit(BTN_TOOL_DOUBLETAP, input->keybit);
@@ -1090,28 +1042,42 @@ static int __devexit elan_i2c_remove(struct i2c_client *client)
 #ifdef CONFIG_PM_SLEEP
 static int elan_i2c_suspend(struct device *dev)
 {
-	struct i2c_client *client = to_i2c_client(dev);
+	int ret;
+	struct elan_i2c_data *data = dev_get_drvdata(dev);
+	disable_irq(data->irq);
 
-	if (device_may_wakeup(&client->dev))
-		enable_irq_wake(client->irq);
+	ret = elan_i2c_sleep(data->client);
+	if (ret < 0)
+		dev_err(dev, "suspend mode failed, %d\n", ret);
+	else
+		dev_info(dev, "Elan tp going to suspend!\n");
 
-	elan_i2c_sleep(client);
+	if (device_may_wakeup(dev)) {
+		data->irq_wake = (enable_irq_wake(data->irq) == 0);
+		dev_info(dev, "Elan TP enable irq wakeup\n");
+	}
 
 	return 0;
 }
 
 static int elan_i2c_resume(struct device *dev)
 {
-	struct i2c_client *client = to_i2c_client(dev);
 	int ret;
+	struct elan_i2c_data *data = dev_get_drvdata(dev);
 
-	ret = elan_i2c_wake_up(client);
+	if (device_may_wakeup(dev) && data->irq_wake) {
+		disable_irq_wake(data->irq);
+		dev_info(dev, "Elan TP disable irq wakeup\n");
+	}
+	elan_i2c_initialize(data->client);
+	elan_i2c_enable_absolute_mode(data->client);
+	ret = elan_i2c_wake_up(data->client);
 	if (ret < 0)
-		return ret;
+		dev_info(dev, "resume active power failed, %d\n", ret);
+	else
+		dev_info(dev, "Elan tp wakeup.\n");
 
-	if (device_may_wakeup(&client->dev))
-		enable_irq_wake(client->irq);
-
+	enable_irq(data->irq);
 	return 0;
 }
 #endif
@@ -1165,7 +1131,6 @@ static void __exit elan_exit(void)
 
 module_init(elan_init);
 module_exit(elan_exit);
-/* module_i2c_driver(elan_i2c_driver); */
 
 MODULE_AUTHOR("Duson Lin <dusonlin@emc.com.tw>");
 MODULE_DESCRIPTION("Elan I2C Touchpad driver");
