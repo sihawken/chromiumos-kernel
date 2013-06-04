@@ -442,10 +442,10 @@ static int tmrtp_parse_other_event(struct wtp_data *wtp,
 	if (report->report_id == GENERIC_EVENT_MOUSE) {
 		generic_parse_mouse_rel(&raw[3], event);
 		generic_parse_mouse_button(raw[1], event);
-	} else if (report->report_id == TMRTP_EVENT_STATUS_CHANGED) {
-		u8 *raw = (u8 *)report;
+	} else if (report->report_id == 1) {
+		// In some cases T400 sends keyboard events for middle buttons
 		event->has_buttons = BUTTON_MIDDLE_ALT_MASK;
-		event->buttons = get_bit(raw[1], 3) ? event->has_buttons : 0;
+		event->buttons = raw[1] & BUTTON_MIDDLE_ALT_MASK;
 	} else {
 		return -1;
 	}
@@ -459,6 +459,10 @@ static int tmrtp_parse_feature_event(struct wtp_data *wtp,
 	u8 *buf = &report->rap.params[0];
 
 	dbg_hid("%s\n", __func__);
+
+	if (high_nib(report->fap.funcindex_clientid) !=
+			TMRTP_EVENT_TOUCH_MOUSE_RAW_TOUCH_POINTS)
+		return 0;
 
 	for (i = 0; i < ARRAYSIZE(event->fingers); ++i) {
 		u8 *raw = buf + i * 4;
@@ -721,7 +725,7 @@ static int wtp_hidpp_event_handler(struct hidpp_device *hidpp_device,
 	memset(&event, 0, sizeof(event));
 
 	if (report->report_id == REPORT_ID_HIDPP_LONG &&
-			report->rap.sub_id == fd->feature.index) {
+			report->fap.feature_index == fd->feature.index) {
 		ret = (*fd->feature.parse_feature_event)(fd, report, &event);
 	} else {
 		ret = (*fd->feature.parse_other_event)(fd, report, &event);
