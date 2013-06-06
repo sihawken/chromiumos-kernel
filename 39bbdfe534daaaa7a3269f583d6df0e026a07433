@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAZ3//4po\u003d",
+        "filename": "drivers/hid/hid-logitech-wtp.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 440,
+      "author": {
+        "id": 1000489
+      },
+      "writtenOn": "2013-06-06T18:59:53Z",
+      "side": 1,
+      "message": "s/1/GENERIC_EVENT_KEYBOARD/ ?",
+      "revId": "39bbdfe534daaaa7a3269f583d6df0e026a07433",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
