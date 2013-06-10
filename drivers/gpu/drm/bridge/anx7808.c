@@ -33,6 +33,7 @@
 
 enum anx7808_state {
 	STATE_INIT,
+	STATE_HPD_DETECTED,
 	STATE_CABLE_DETECTED,
 	STATE_HDMI_OK,
 	STATE_DP_OK,
@@ -408,10 +409,19 @@ static void anx7808_init_pipeline(struct anx7808_data *anx7808)
 
 	anx7808_vbus_power_on(anx7808);
 	msleep(20);
+}
 
-	DRM_DEBUG_KMS("Issuing HPD high.\n");
-	anx7808_set_bits(anx7808, SP_TX_VID_CTRL3_REG, HPD_OUT);
-	anx7808_clear_bits(anx7808, HDMI_RX_TMDS_CTRL_REG6, TERM_PD);
+static int anx7808_detect_dp_hotplug(struct anx7808_data *anx7808)
+{
+	uint8_t status;
+
+	if (anx7808_aux_dpcd_read(anx7808, DOWN_STREAM_STATUS_1, 1, &status))
+		return -EAGAIN;
+	if (!(status & DOWN_STRM_HPD)) {
+		DRM_INFO("Waiting for downstream HPD.\n");
+		return -EAGAIN;
+	}
+	return 0;
 }
 
 static int anx7808_detect_hdmi_input(struct anx7808_data *anx7808)
@@ -567,8 +577,15 @@ static void anx7808_play_video(struct work_struct *work)
 		/* Make progress towards playback state. */
 		switch (state) {
 		case STATE_CABLE_DETECTED:
-			ret = anx7808_detect_hdmi_input(anx7808);
-			if (ret)
+			if (anx7808_detect_dp_hotplug(anx7808))
+				break;
+			anx7808_set_bits(anx7808, SP_TX_VID_CTRL3_REG, HPD_OUT);
+			anx7808_clear_bits(anx7808, HDMI_RX_TMDS_CTRL_REG6,
+					   TERM_PD);
+			state = STATE_HPD_DETECTED;
+
+		case STATE_HPD_DETECTED:
+			if (anx7808_detect_hdmi_input(anx7808))
 				break;
 			state = STATE_HDMI_OK;
 
@@ -588,6 +605,10 @@ static void anx7808_play_video(struct work_struct *work)
 		}
 
 		/* Check for failures */
+		ret = anx7808_detect_dp_hotplug(anx7808);
+		if (ret)
+			state = STATE_CABLE_DETECTED;
+
 		ret = anx7808_check_polling_err(anx7808);
 		if (ret) {
 			DRM_INFO("Polling error: %02x", ret);
