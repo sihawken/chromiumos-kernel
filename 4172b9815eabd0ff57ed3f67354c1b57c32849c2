@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAZ3//zLU\u003d",
+        "filename": "drivers/gpu/drm/bridge/anx7808.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 1002234
+      },
+      "writtenOn": "2013-06-11T22:37:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "AAAAZ3//zX8\u003d",
+      "revId": "4172b9815eabd0ff57ed3f67354c1b57c32849c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAZ3//zYQ\u003d",
         "filename": "drivers/gpu/drm/bridge/anx7808.c",
         "patchSetId": 2
@@ -30,6 +48,24 @@
       "writtenOn": "2013-06-11T20:22:52Z",
       "side": 1,
       "message": "In the other reg read/write utility functions, you return the result. I think you should do the same here, even if you aren\u0027t going to check it.",
+      "revId": "4172b9815eabd0ff57ed3f67354c1b57c32849c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAZ3//zLY\u003d",
+        "filename": "drivers/gpu/drm/bridge/anx7808.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1002234
+      },
+      "writtenOn": "2013-06-11T22:37:34Z",
+      "side": 1,
+      "message": "That\u0027s reasonable.",
+      "parentUuid": "AAAAZ3//zYQ\u003d",
       "revId": "4172b9815eabd0ff57ed3f67354c1b57c32849c2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAZ3//zI4\u003d",
+        "filename": "drivers/gpu/drm/bridge/anx7808.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 512,
+      "author": {
+        "id": 1002234
+      },
+      "writtenOn": "2013-06-11T22:37:34Z",
+      "side": 1,
+      "message": "That\u0027s reasonable.  I went ahead and cleared each bit as its function is handled.",
+      "parentUuid": "AAAAZ3//zYo\u003d",
+      "revId": "4172b9815eabd0ff57ed3f67354c1b57c32849c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAZ3//zYs\u003d",
         "filename": "drivers/gpu/drm/bridge/anx7808.c",
         "patchSetId": 2
@@ -64,6 +118,24 @@
       "writtenOn": "2013-06-11T20:22:52Z",
       "side": 1,
       "message": "Probably best to pull these hardcoded values out into PPVs",
+      "revId": "4172b9815eabd0ff57ed3f67354c1b57c32849c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAZ3//zLQ\u003d",
+        "filename": "drivers/gpu/drm/bridge/anx7808.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 520,
+      "author": {
+        "id": 1002234
+      },
+      "writtenOn": "2013-06-11T22:37:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "AAAAZ3//zYs\u003d",
       "revId": "4172b9815eabd0ff57ed3f67354c1b57c32849c2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
