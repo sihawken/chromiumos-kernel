@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAZ3//zX8\u003d",
+        "filename": "drivers/gpu/drm/bridge/anx7808.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2013-06-11T20:22:52Z",
+      "side": 1,
+      "message": "I think you should at least check these return values",
+      "revId": "4172b9815eabd0ff57ed3f67354c1b57c32849c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAZ3//zYQ\u003d",
+        "filename": "drivers/gpu/drm/bridge/anx7808.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2013-06-11T20:22:52Z",
+      "side": 1,
+      "message": "In the other reg read/write utility functions, you return the result. I think you should do the same here, even if you aren\u0027t going to check it.",
+      "revId": "4172b9815eabd0ff57ed3f67354c1b57c32849c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAZ3//zYo\u003d",
+        "filename": "drivers/gpu/drm/bridge/anx7808.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 512,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2013-06-11T20:22:52Z",
+      "side": 1,
+      "message": "Would it make sense to ACK after you\u0027ve copied over the infoframe?",
+      "revId": "4172b9815eabd0ff57ed3f67354c1b57c32849c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAZ3//zYs\u003d",
+        "filename": "drivers/gpu/drm/bridge/anx7808.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 520,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2013-06-11T20:22:52Z",
+      "side": 1,
+      "message": "Probably best to pull these hardcoded values out into PPVs",
+      "revId": "4172b9815eabd0ff57ed3f67354c1b57c32849c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
