@@ -33,6 +33,24 @@
       "revId": "fc937bcd7f1f4a1291daa155f543a8c1c447c0e9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAZ3//xR8\u003d",
+        "filename": "drivers/gpu/drm/bridge/anx7808.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 591,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2013-06-12T22:55:54Z",
+      "side": 1,
+      "message": "Also you might not want to blindly send infoframes when you\u0027re not sure it\u0027s hdmi. Is this the case here?",
+      "parentUuid": "AAAAZ3//xS0\u003d",
+      "revId": "fc937bcd7f1f4a1291daa155f543a8c1c447c0e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
