@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAZ3//x9Q\u003d",
+        "filename": "drivers/gpu/drm/bridge/anx7808.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2013-06-12T17:33:55Z",
+      "side": 1,
+      "message": "I was hoping these might be individually checked with an early exit returning the proper error code.",
+      "revId": "fc937bcd7f1f4a1291daa155f543a8c1c447c0e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
