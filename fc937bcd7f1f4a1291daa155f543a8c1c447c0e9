@@ -16,6 +16,23 @@
       "revId": "fc937bcd7f1f4a1291daa155f543a8c1c447c0e9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAZ3//xS0\u003d",
+        "filename": "drivers/gpu/drm/bridge/anx7808.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 591,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2013-06-12T22:51:29Z",
+      "side": 1,
+      "message": "Do you really need to copy the infoframes again every 300ms? I think it should be a one time thing only...",
+      "revId": "fc937bcd7f1f4a1291daa155f543a8c1c447c0e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
