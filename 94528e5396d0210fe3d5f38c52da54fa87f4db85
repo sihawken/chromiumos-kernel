@@ -16,6 +16,24 @@
       "revId": "94528e5396d0210fe3d5f38c52da54fa87f4db85",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAaH///vc\u003d",
+        "filename": "drivers/media/video/s5p-mfc/s5p_mfc_opr_v6.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 547,
+      "author": {
+        "id": 1001931
+      },
+      "writtenOn": "2013-06-17T11:59:22Z",
+      "side": 1,
+      "message": "The offset is in the number of macroblocks.",
+      "parentUuid": "AAAAZ3//ugM\u003d",
+      "revId": "94528e5396d0210fe3d5f38c52da54fa87f4db85",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
