@@ -52,6 +52,58 @@
       "revId": "5ecbbfe3943eb4b7f71a9d140f3adf0354bc4637",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAaH//9nc\u003d",
+        "filename": "drivers/media/video/s5p-mfc/s5p_mfc_enc.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 1553,
+      "author": {
+        "id": 1001498
+      },
+      "writtenOn": "2013-06-18T11:48:49Z",
+      "side": 1,
+      "message": "crop width and crop height can be any arbitrary number. But not the left and top offsets, they need to be multiple of 16. That is a HW requirement.",
+      "parentUuid": "AAAAaH//+x0\u003d",
+      "revId": "5ecbbfe3943eb4b7f71a9d140f3adf0354bc4637",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAaH//9nk\u003d",
+        "filename": "drivers/media/video/s5p-mfc/s5p_mfc_enc.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 1554,
+      "author": {
+        "id": 1001498
+      },
+      "writtenOn": "2013-06-18T11:48:49Z",
+      "side": 1,
+      "message": "right \u003d ctx-\u003eimg_width - (left + a-\u003ec.width);\n\nright rounding is not needed, as crop_width need not be multiple of 16. Only left_offset and top_offset need to be multiple of 16.",
+      "revId": "5ecbbfe3943eb4b7f71a9d140f3adf0354bc4637",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAaH//9ng\u003d",
+        "filename": "drivers/media/video/s5p-mfc/s5p_mfc_enc.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 1556,
+      "author": {
+        "id": 1001498
+      },
+      "writtenOn": "2013-06-18T11:48:49Z",
+      "side": 1,
+      "message": "bottom \u003d ctx-\u003eimg_height - (top + a-\u003ec.height);\n\nrounding is not needed here as well.",
+      "revId": "5ecbbfe3943eb4b7f71a9d140f3adf0354bc4637",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
