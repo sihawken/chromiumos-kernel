@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAaH//9cw\u003d",
+        "filename": "drivers/media/video/s5p-mfc/regs-mfc-v6.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 379,
+      "author": {
+        "id": 1001027
+      },
+      "writtenOn": "2013-06-18T16:32:44Z",
+      "side": 1,
+      "message": "imw+127 / 64 seems very weird to me. This is not simply div rounding up to 64, but also always adding an additional 64 bytes, which I\u0027m guessing the firmware needs for some additional data.\nI think you could say DIV_ROUND_UP(imw, 64) + 64 instead though?\nAlso, (imh + 63) / 64 is still DIV_ROUND_UP(imh, 64) too, so I don\u0027t see why change this.\nDitto for mbw*mbh below.\nUnless I\u0027m really misreading something :)",
+      "revId": "ed9b7ecd2a4a5ed069f0fe3729f93976aab89520",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
