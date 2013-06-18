@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAaH//+EA\u003d",
+        "filename": "chromeos/config/armel/chromeos-exynos5.flavour.config",
+        "patchSetId": 2
+      },
+      "lineNbr": 264,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2013-06-18T00:55:34Z",
+      "side": 1,
+      "message": "Remove these 2 older CONFIGs:\nCONFIG_T6XX_DEBUG_SYS\nCONFIG_T6XX_DVFS",
+      "revId": "15e75a7d3af0c100c6b8e3509d4b1a278f4727e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
