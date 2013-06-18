@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "AAAAaH//9mo\u003d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1001498
+      },
+      "writtenOn": "2013-06-18T12:53:53Z",
+      "side": 1,
+      "message": "VIDIOC_{G,S}_CROP instead of VIDIOC_{G,S}_FMT ?",
+      "revId": "5ecbbfe3943eb4b7f71a9d140f3adf0354bc4637",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAaH///NM\u003d",
         "filename": "drivers/media/video/s5p-mfc/s5p_mfc_enc.c",
         "patchSetId": 6
