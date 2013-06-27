@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAbn//71w\u003d",
+        "filename": "drivers/gpu/drm/bridge/ps8622.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 210,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2013-06-27T01:55:32Z",
+      "side": 1,
+      "message": "Could we name the delays that we implement here? Something like \"Wait for t2+t5\". I\u0027m asking for a name, in case we ever need to support panel-specific timings. Then it\u0027ll be way easier to  support if we already know which timings this is.",
+      "revId": "974ca8372f1cb4d76a53ef9105a727fc6675174f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAbn//710\u003d",
+        "filename": "drivers/gpu/drm/bridge/ps8622.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 233,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2013-06-27T01:55:32Z",
+      "side": 1,
+      "message": "There are two set of panel timings:\n- the default from the eDP spec\n- the panel-specific values.\n\nWe should explain somewhere that we only use the former, and that the latter is ignored.",
+      "revId": "974ca8372f1cb4d76a53ef9105a727fc6675174f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAbn//718\u003d",
+        "filename": "drivers/gpu/drm/bridge/ps8622.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 239,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2013-06-27T01:55:32Z",
+      "side": 1,
+      "message": "Can you name which delay this is?",
+      "revId": "974ca8372f1cb4d76a53ef9105a727fc6675174f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
