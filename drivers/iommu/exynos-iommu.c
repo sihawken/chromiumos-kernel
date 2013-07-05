@@ -176,6 +176,7 @@ struct sysmmu_drvdata {
 	struct iommu_domain *domain;
 	sysmmu_fault_handler_t fault_handler;
 	unsigned long pgtable;
+	bool runtime_active;
 };
 
 static bool set_sysmmu_active(struct sysmmu_drvdata *data)
@@ -409,6 +410,7 @@ static void __exynos_sysmmu_enable(struct sysmmu_drvdata *data,
 	}
 
 	data->domain = domain;
+	data->runtime_active = true;
 
 	dev_dbg(data->sysmmu, "(%s) Enabled\n", data->dbgname);
 
@@ -459,7 +461,7 @@ static void sysmmu_tlb_invalidate_entry(struct device *dev, unsigned long iova)
 
 	read_lock_irqsave(&data->lock, flags);
 
-	if (is_sysmmu_active(data)) {
+	if (is_sysmmu_active(data) && data->runtime_active) {
 		int i;
 		for (i = 0; i < data->nsfrs; i++) {
 			sysmmu_block(data->sfrbases[i]);
@@ -601,11 +603,12 @@ err_alloc:
 
 static int exynos_runtime_suspend(struct device *dev)
 {
-	struct sysmmu_drvdata *data;
-	data = dev_get_drvdata(dev);
+	struct sysmmu_drvdata *data = dev_get_drvdata(dev);
 
-	if (!is_sysmmu_active(data))
+	if (!is_sysmmu_active(data) || !data->runtime_active)
 		return 0;
+
+	data->runtime_active = false;
 
 	if (data->clk[1])
 		clk_disable(data->clk[1]);
@@ -616,21 +619,9 @@ static int exynos_runtime_suspend(struct device *dev)
 
 static int exynos_runtime_resume(struct device *dev)
 {
-	struct sysmmu_drvdata *data;
-	data = dev_get_drvdata(dev);
+	struct sysmmu_drvdata *data = dev_get_drvdata(dev);
 
-	if (is_sysmmu_active(data))
-		__exynos_sysmmu_enable(data, data->pgtable, NULL);
-	return 0;
-}
-
-static int exynos_pm_resume(struct device *dev)
-{
-	struct sysmmu_drvdata *data;
-
-	data = dev_get_drvdata(dev);
-
-	if (is_sysmmu_active(data))
+	if (is_sysmmu_active(data) && !data->runtime_active)
 		__exynos_sysmmu_enable(data, data->pgtable, NULL);
 
 	return 0;
@@ -639,7 +630,8 @@ static int exynos_pm_resume(struct device *dev)
 const struct dev_pm_ops exynos_pm_ops = {
 	.runtime_suspend = &exynos_runtime_suspend,
 	.runtime_resume = &exynos_runtime_resume,
-	.resume = &exynos_pm_resume,
+	.suspend = &exynos_runtime_suspend,
+	.resume = &exynos_runtime_resume,
 };
 
 #ifdef CONFIG_OF
