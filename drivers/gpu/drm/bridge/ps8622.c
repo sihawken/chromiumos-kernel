@@ -142,6 +142,7 @@ static int ps8622_send_config(struct ps8622_bridge *bridge)
 						  * revision '01' */
 	err |= ps8622_set(cl, 0x01, 0xcb, 0x05); /* DPCD40B, Initial Code minor
 						  * revision '05' */
+	err |= ps8622_set(cl, 0x01, 0xcc, 0x30); /* DPCD40C, SSC 1% */
 	err |= ps8622_set(cl, 0x01, 0xa5, 0xa0); /* DPCD720, internal PWM */
 	err |= ps8622_set(cl, 0x01, 0xa7, bridge->bl->props.brightness);
 						 /* FFh for 100% brightness,
