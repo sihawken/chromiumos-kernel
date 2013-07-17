@@ -226,7 +226,7 @@ static int anx7808_chip_located(struct anx7808_data *anx7808)
 		DRM_ERROR("ANX7808 not found.  ID reg contains: %04x\n", id);
 		return -ENODEV;
 	}
-	DRM_INFO("ANX7808 found.\n");
+	DRM_DEBUG("ANX7808 found.\n");
 	return 0;
 }
 
@@ -461,7 +461,7 @@ static int anx7808_detect_dp_hotplug(struct anx7808_data *anx7808)
 	if (err)
 		return err;
 	if (!(status & DOWN_STRM_HPD)) {
-		DRM_INFO("Waiting for downstream HPD.\n");
+		DRM_DEBUG("Waiting for downstream HPD.\n");
 		return -EAGAIN;
 	}
 	return 0;
@@ -473,11 +473,11 @@ static int anx7808_detect_hdmi_input(struct anx7808_data *anx7808)
 
 	anx7808_read_reg(anx7808, HDMI_RX_SYS_STATUS_REG, &sys_status);
 	if (!(sys_status & TMDS_CLOCK_DET)) {
-		DRM_INFO("Waiting for HDMI clock.\n");
+		DRM_DEBUG("Waiting for HDMI clock.\n");
 		return -EAGAIN;
 	}
 	if (!(sys_status & TMDS_DE_DET)) {
-		DRM_INFO("Waiting for HDMI signal.\n");
+		DRM_DEBUG("Waiting for HDMI signal.\n");
 		return -EAGAIN;
 	}
 
@@ -495,7 +495,7 @@ static int anx7808_check_dp_link(struct anx7808_data *anx7808)
 	if (err)
 		return err;
 	if ((status & LANE0_1_STATUS_SUCCESS) != LANE0_1_STATUS_SUCCESS) {
-		DRM_INFO("Waiting for DP Lane 0 to train: %02x\n", status);
+		DRM_DEBUG("Waiting for DP Lane 0 to train: %02x\n", status);
 		return -EAGAIN;
 	}
 
@@ -518,7 +518,7 @@ static int anx7808_dp_link_training(struct anx7808_data *anx7808)
 	case BW_NULL:
 	case BW_OVER:
 	default:
-		DRM_INFO("Waiting to read DP bandwidth.");
+		DRM_DEBUG("Waiting to read DP bandwidth.\n");
 		return -EAGAIN;
 	}
 
@@ -620,7 +620,7 @@ static int anx7808_check_polling_err(struct anx7808_data *anx7808)
 	anx7808_read_reg(anx7808, SP_TX_INT_STATUS1, &tx_int_status);
 	anx7808_write_reg(anx7808, SP_TX_INT_STATUS1, tx_int_status);
 	if (tx_int_status & POLLING_ERR) {
-		DRM_INFO("Polling error: %02x", tx_int_status);
+		DRM_DEBUG("Polling error: %02x", tx_int_status);
 		return -EFAULT;
 	}
 	return 0;
@@ -655,7 +655,7 @@ static int anx7808_get_cable_type(struct anx7808_data *anx7808)
 		break;
 	default:
 		anx7808->ds_type = DOWNSTREAM_UNKNOWN;
-		DRM_INFO("Unknown downstream type.\n");
+		DRM_ERROR("Unknown downstream type.\n");
 		break;
 	}
 
@@ -724,13 +724,13 @@ static void anx7808_play_video(struct work_struct *work)
 
 		/* Check for failures */
 		if (anx7808_check_polling_err(anx7808)) {
-			DRM_INFO("Cable connection lost.\n");
+			DRM_DEBUG("Cable connection lost.\n");
 			break;
 		}
 
 		if (state > STATE_CABLE_DETECTED) {
 			if (anx7808_detect_dp_hotplug(anx7808)) {
-				DRM_INFO("Hotplug detection lost.\n");
+				DRM_DEBUG("Hotplug detection lost.\n");
 				anx7808_set_hpd(anx7808, 0);
 				state = STATE_CABLE_DETECTED;
 			}
@@ -745,7 +745,7 @@ static void anx7808_play_video(struct work_struct *work)
 static void anx7808_cable_det_timer(unsigned long data)
 {
 	struct anx7808_data *anx7808 = (struct anx7808_data *)data;
-	DRM_INFO("anx7808_cable_det_timer");
+	DRM_DEBUG("anx7808_cable_det_timer called.\n");
 	queue_delayed_work(anx7808->wq, &anx7808->play_video, 0);
 }
 
@@ -753,11 +753,11 @@ static irqreturn_t anx7808_cable_det_isr(int irq, void *data)
 {
 	struct anx7808_data *anx7808 = data;
 	if (gpio_get_value(anx7808->cable_det_gpio)) {
-		DRM_INFO("Cable detected; Setting cable_det_timer.\n");
+		DRM_DEBUG("Cable detected; Setting cable_det_timer.\n");
 		mod_timer(&anx7808->cable_det_timer,
 			  jiffies + msecs_to_jiffies(CABLE_DET_TIME_MS));
 	} else {
-		DRM_INFO("Cable unplugged; Deleting cable_det_timer.\n");
+		DRM_DEBUG("Cable unplugged; Deleting cable_det_timer.\n");
 		del_timer(&anx7808->cable_det_timer);
 	}
 	return IRQ_HANDLED;
