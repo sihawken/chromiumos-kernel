@@ -4,7 +4,7 @@
  * Copyright (c) 2013 ELAN Microelectronics Corp.
  *
  * Author: 林政維 (Cheng Wei Lin) <dusonlin@emc.com.tw>
- * Version: 1.3 (2013.05.31)
+ * Version: 1.4 (2013.07.04)
  *
  * This program is free software; you can redistribute it and/or modify it
  * under the terms of the GNU General Public License version 2 as published
@@ -23,14 +23,20 @@
 #include <linux/module.h>
 #include <linux/slab.h>
 #include <linux/debugfs.h>
+#include <linux/cdev.h>
+#include <linux/kernel.h>
+#include <linux/major.h>
+#include <linux/sched.h>
+#include <linux/input.h>
+#include <linux/uaccess.h>
+#include <linux/jiffies.h>
 
-#define ELAN_DEBUGFS_READ_FW	"read_fw"
 #define DRIVER_NAME		"elan_i2c"
 #define HID_DESC_LENGTH		30
 #define HID_REPORT_ID_OFFSET	2
 #define ETP_PALM_SIZE		80
 #define ETP_MIN_TAP_PRESSURE	25
-#define ELAN_DRIVER_VERSION	"1.3"
+#define ELAN_DRIVER_VERSION	"1.4"
 #define ETP_DEF_MAX_X		2690
 #define ETP_DEF_MAX_Y		1628
 #define ETP_DEF_TRACENUM_X	21
@@ -56,12 +62,12 @@
 #define ETP_PROG_INDEX_REGISTER	0x0312
 #define ETF_IAP_RESET_REGISTER	0x0314
 #define ETP_IAP_CHECKSUM_REGISTER 0x0315
+#define ETP_FW_CHECKSUM_REGISTER  0x030F
 
 #define CMD_RESET		0x0100
 #define CMD_WAKE_UP		0x0800
 #define CMD_SLEEP		0x0801
 #define CMD_ENABLE_ABS		0x0001
-#define CMD_DISABLE_PROTECTION	0x0000
 #define CMD_ENABLE_FW_UPDATE	0x1EA5
 #define CMD_IAP_RESET		0xF0F0
 
@@ -69,6 +75,7 @@
 #define REG_REPORT_DESC		0x0002
 #define REG_UNIQUE_ID		0x0101
 #define REG_FW_VERSION		0x0102
+#define REG_SM_VERSION		0x0103
 #define REG_XY_TRACE_NUM	0x0105
 #define REG_X_AXIS_MAX		0x0106
 #define REG_Y_AXIS_MAX		0x0107
@@ -90,6 +97,11 @@
 
 enum {IAP_MODE = 0, MAIN_MODE};
 /* The main device structure */
+struct debugfs_data {
+	bool	bfetch;
+	u8	buffer[ETP_REPORT_LENGTH - 2];
+};
+
 struct elan_i2c_data {
 	struct i2c_client	*client;
 	struct input_dev	*input;
@@ -98,6 +110,7 @@ struct elan_i2c_data {
 	unsigned int		width_x;
 	unsigned int		width_y;
 	unsigned int		irq;
+	bool			enable_detail_info;
 
 	/* fields required for IAP firmware updater */
 	u16			unique_id;
@@ -110,13 +123,9 @@ struct elan_i2c_data {
 
 	/* fields required for debug fs */
 	struct mutex debugfs_mutex;
-	/* per-instance debugfs root */
-	struct dentry *dentry_dev;
+	struct dentry *debugfs_root;
+	struct debugfs_data debugfs_buffer;
 };
-
-/* global root node of the cyapa debugfs directory. */
-static struct dentry *elan_debugfs_root;
-
 
 static int __elan_i2c_read_reg(struct i2c_client *client,
 				 u16 reg, u8 *val, u16 len)
@@ -253,6 +262,11 @@ static int elan_i2c_get_resolution(struct i2c_client *client, u8 *val)
 	return elan_i2c_read_reg(client, REG_RESOLUTION, val);
 }
 
+static int elan_i2c_get_fw_checksum(struct i2c_client *client, u8 *val)
+{
+	return elan_i2c_read_reg(client, ETP_FW_CHECKSUM_REGISTER, val);
+}
+
 /*
  **************************************************************
  * debugfs interface
@@ -260,80 +274,122 @@ static int elan_i2c_get_resolution(struct i2c_client *client, u8 *val)
 */
 static int elan_debugfs_open(struct inode *inode, struct file *file)
 {
-	int ret;
+	int retval;
 	struct elan_i2c_data *data = inode->i_private;
 
 	if (!data)
 		return -ENODEV;
 
-	ret = mutex_lock_interruptible(&data->debugfs_mutex);
-	if (ret)
-		return ret;
+	retval = mutex_lock_interruptible(&data->debugfs_mutex);
+	if (retval)
+		return retval;
 
 	if (!kobject_get(&data->client->dev.kobj)) {
-		ret = -ENODEV;
+		retval = -ENODEV;
 		goto out;
 	}
 
 	file->private_data = data;
-
+	dev_info(&data->client->dev, "now you open elantp debugfs success.\n");
 out:
 	mutex_unlock(&data->debugfs_mutex);
-	return ret;
+	return 0;
 }
 
 static int elan_debugfs_release(struct inode *inode, struct file *file)
 {
 	struct elan_i2c_data *data = file->private_data;
-	int ret;
-
+	int retval;
 	if (!data)
-		return 0;
+		return -ENODEV;
 
-	ret = mutex_lock_interruptible(&data->debugfs_mutex);
-	if (ret)
-		return ret;
+	retval = mutex_lock_interruptible(&data->debugfs_mutex);
+	if (retval)
+		return retval;
 	file->private_data = NULL;
 	kobject_put(&data->client->dev.kobj);
 	mutex_unlock(&data->debugfs_mutex);
+	dev_info(&data->client->dev, "now you close elantp debugfs success.\n");
 	return 0;
 }
 
 
-static ssize_t elan_debugfs_read_fw(struct file *file,
+static ssize_t elan_debugfs_read(struct file *file,
 		char __user *buffer, size_t count, loff_t *ppos)
 {
-	/*now reserved*/
-	return 0;
+	struct elan_i2c_data *data = file->private_data;
+	int retval;
+	if (!data)
+		return -ENODEV;
+
+	retval = mutex_lock_interruptible(&data->debugfs_mutex);
+	if (retval)
+		return -EFAULT;
+	if (data->debugfs_buffer.bfetch == false) {
+		if (!copy_to_user(buffer, data->debugfs_buffer.buffer, count)) {
+			data->debugfs_buffer.bfetch = true;
+			retval = count;
+		} else {
+			retval = -2;
+		}
+	} else {
+		retval = -4;
+	}
+	mutex_unlock(&data->debugfs_mutex);
+	return retval;
+}
+
+static ssize_t elan_debugfs_write(struct file *file,
+		const char __user *buffer, size_t count, loff_t *ppos)
+{
+	struct elan_i2c_data *data = file->private_data;
+	int retval;
+	if (!data)
+		return -ENODEV;
+
+	retval = mutex_lock_interruptible(&data->debugfs_mutex);
+	if (retval)
+		return -EFAULT;
+	retval = count;
+	mutex_unlock(&data->debugfs_mutex);
+	return retval;
+}
+
+static long elan_debugfs_ioctrl(struct file *file,
+		unsigned int cmd, unsigned long arg)
+{
+	int retval = 0;
+	struct elan_i2c_data *data = file->private_data;
+
+	retval = mutex_lock_interruptible(&data->debugfs_mutex);
+	if (retval)
+		return retval;
+	mutex_unlock(&data->debugfs_mutex);
+	return retval;
 }
 
 static const struct file_operations elan_debug_fops = {
 	.open = elan_debugfs_open,
 	.release = elan_debugfs_release,
-	.read = elan_debugfs_read_fw
+	.read = elan_debugfs_read,
+	.write = elan_debugfs_write,
+	.unlocked_ioctl = elan_debugfs_ioctrl
 };
 
 static int elan_debugfs_init(struct elan_i2c_data *data)
 {
-	struct device *dev = &data->client->dev;
-
-	if (!elan_debugfs_root) {
-		dev_info(&data->client->dev, "cannot find elan_debugfs_root.\n");
+	/* Create a global debugfs root for all elan devices */
+	/* sys/kernel/debug/elan */
+	data->debugfs_root = debugfs_create_dir("elan", NULL);
+	if (!data->debugfs_root) {
+		dev_info(&data->client->dev, "cannot create debugfs_root.\n");
 		return -ENODEV;
 	}
-
-	data->dentry_dev = debugfs_create_dir(kobject_name(&dev->kobj),
-						 elan_debugfs_root);
-
-	if (!data->dentry_dev) {
-		dev_info(&data->client->dev, "cannot create dentry_dev.\n");
-		return -ENODEV;
-	}
-
 	mutex_init(&data->debugfs_mutex);
 
-	debugfs_create_file(ELAN_DEBUGFS_READ_FW, S_IRUSR,
-				data->dentry_dev, data, &elan_debug_fops);
+	debugfs_create_file(DRIVER_NAME, 0777,
+				data->debugfs_root, data, &elan_debug_fops);
+	data->debugfs_buffer.bfetch = false;
 	return 0;
 }
 
@@ -443,7 +499,7 @@ static int elan_i2c_check_fw(struct elan_i2c_data *data,
 	/* Check IAP Version */
 	if (!memcmp(&fw->data[ETP_IAP_VERSION_ADDR * 2],
 				&data->iap_version, 2)) {
-		dev_err(dev, "In-Application Programming F/W updating version does not match. Aborting.");
+		dev_err(dev, "IAP F/W updating version does not match.");
 		return -EEXIST;
 	}
 
@@ -616,6 +672,30 @@ done:
  *      cat /sys/bus/i2c/drivers/elan_i2c/1-0015/firmware_version
  *******************************************************************
  */
+static ssize_t elan_i2c_enable_detailinfo(struct device *dev,
+					struct device_attribute *attr,
+					char *buf)
+{
+	struct elan_i2c_data *data = dev_get_drvdata(dev);
+	data->enable_detail_info = true;
+	return sprintf(buf, "open\n");
+}
+
+static ssize_t elan_i2c_read_fw_checksum(struct device *dev,
+					struct device_attribute *attr,
+					char *buf)
+{
+	u8 val[2];
+	unsigned int checksum = 0;
+	struct elan_i2c_data *data = dev_get_drvdata(dev);
+	if (data->enable_detail_info == true) {
+		elan_i2c_get_fw_checksum(data->client, val);
+		checksum = le16_to_cpup((__le16 *)val);
+		data->enable_detail_info = false;
+	}
+	return sprintf(buf, "0x%04x\n", checksum);
+}
+
 static ssize_t elan_i2c_read_unique_id(struct device *dev,
 					struct device_attribute *attr,
 					char *buf)
@@ -649,7 +729,7 @@ static ssize_t elan_i2c_read_iap_ver(struct device *dev,
 				     struct device_attribute *attr,
 				     char *buf)
 {
-	u8 val[2];
+	u8 val[3];
 	struct elan_i2c_data *data = dev_get_drvdata(dev);
 	elan_i2c_get_iap_version(data->client, val);
 	data->iap_version = le16_to_cpup((__le16 *)val);
@@ -676,6 +756,8 @@ static DEVICE_ATTR(firmware_version, S_IRUGO, elan_i2c_read_fw_ver, NULL);
 static DEVICE_ATTR(driver_version, S_IRUGO, elan_i2c_read_driver_ver, NULL);
 static DEVICE_ATTR(iap_version, S_IRUGO, elan_i2c_read_iap_ver, NULL);
 static DEVICE_ATTR(update_fw, S_IWUSR, NULL, elan_i2c_update_fw);
+static DEVICE_ATTR(fw_checksum, S_IRUGO, elan_i2c_read_fw_checksum, NULL);
+static DEVICE_ATTR(open_info, S_IRUGO, elan_i2c_enable_detailinfo, NULL);
 
 static struct attribute *elan_i2c_sysfs_entries[] = {
 	&dev_attr_unique_id.attr,
@@ -683,6 +765,8 @@ static struct attribute *elan_i2c_sysfs_entries[] = {
 	&dev_attr_driver_version.attr,
 	&dev_attr_iap_version.attr,
 	&dev_attr_update_fw.attr,
+	&dev_attr_fw_checksum.attr,
+	&dev_attr_open_info.attr,
 	NULL,
 };
 
@@ -742,6 +826,7 @@ static void elan_i2c_report_absolute(struct elan_i2c_data *data, u8 *packet)
 	int i;
 	int area_x, area_y, major, minor, new_pressure;
 
+
 	for (i = 0 ; i < ETP_MAX_FINGERS ; i++) {
 		finger_on = (packet[3] >> (3 + i)) & 0x01;
 
@@ -771,17 +856,15 @@ static void elan_i2c_report_absolute(struct elan_i2c_data *data, u8 *packet)
 			input_report_abs(input, ABS_TOOL_WIDTH, mk_x);
 			input_report_abs(input, ABS_MT_TOUCH_MAJOR, major);
 			input_report_abs(input, ABS_MT_TOUCH_MINOR, minor);
-
+			finger_data += ETP_FINGER_DATA_LEN;
 		} else {
 			input_mt_slot(input, i);
 			input_mt_report_slot_state(input,
 						MT_TOOL_FINGER, false);
 		}
-		finger_data += ETP_FINGER_DATA_LEN;
 	}
-
 	input_report_key(input, BTN_LEFT, ((packet[3] & 0x01) == 1));
-	input_mt_report_pointer_emulation(input, true);
+	/* input_mt_report_pointer_emulation(input, true); */
 	input_sync(input);
 }
 
@@ -799,11 +882,16 @@ static int elan_i2c_check_packet(struct elan_i2c_data *data, u8 *packet)
 	return 0;
 }
 
+
 static irqreturn_t elan_i2c_isr(int irq, void *dev_id)
 {
 	struct elan_i2c_data *data = dev_id;
 	u8 packet[ETP_REPORT_LENGTH];
 	int retval;
+
+	retval = mutex_lock_interruptible(&data->debugfs_mutex);
+	if (retval)
+		return IRQ_HANDLED;
 
 	if (data->updated_fw) {
 		retval = i2c_master_recv(data->client, packet, ETP_INF_LENGTH);
@@ -827,6 +915,12 @@ static irqreturn_t elan_i2c_isr(int irq, void *dev_id)
 
 	elan_i2c_report_absolute(data, packet);
 
+	data->debugfs_buffer.bfetch = false;
+	memcpy(data->debugfs_buffer.buffer, (packet + 2),
+				(ETP_REPORT_LENGTH - 2));
+
+	mutex_unlock(&data->debugfs_mutex);
+
 elan_isr_end:
 	return IRQ_HANDLED;
 }
@@ -845,7 +939,7 @@ static int elan_i2c_input_dev_create(struct elan_i2c_data *data)
 	struct i2c_client *client = data->client;
 	struct input_dev *input;
 	unsigned int x_res, y_res;
-	u8 val[2];
+	u8 val[3];
 	int ret;
 
 	data->input = input = input_allocate_device();
@@ -868,6 +962,11 @@ static int elan_i2c_input_dev_create(struct elan_i2c_data *data)
 	__set_bit(BTN_TOOL_TRIPLETAP, input->keybit);
 	__set_bit(BTN_TOOL_QUADTAP, input->keybit);
 	__set_bit(BTN_TOOL_QUINTTAP, input->keybit);
+
+	__set_bit(ABS_MT_TOUCH_MAJOR, input->absbit);
+	__set_bit(ABS_MT_TOUCH_MINOR, input->absbit);
+	__set_bit(ABS_MT_POSITION_X, input->absbit);
+	__set_bit(ABS_MT_POSITION_Y, input->absbit);
 
 	elan_i2c_get_unique_id(client, val);
 	data->unique_id = le16_to_cpup((__le16 *)val);
@@ -963,6 +1062,7 @@ static int __devinit elan_i2c_probe(struct i2c_client *client,
 	data->client = client;
 	data->irq = client->irq;
 	data->updated_fw = false;
+	data->enable_detail_info = false;
 
 	ret = elan_i2c_initialize(client);
 	if (ret < 0)
@@ -971,6 +1071,11 @@ static int __devinit elan_i2c_probe(struct i2c_client *client,
 	ret = elan_i2c_input_dev_create(data);
 	if (ret < 0)
 		goto err_input_dev;
+
+	if (elan_debugfs_init(data)) {
+		dev_info(&client->dev, "error creating elan debugfs entries.\n");
+		goto err_input_dev;
+	}
 
 	ret = request_threaded_irq(client->irq, NULL, elan_i2c_isr,
 				   IRQF_TRIGGER_FALLING | IRQF_ONESHOT,
@@ -1003,9 +1108,6 @@ static int __devinit elan_i2c_probe(struct i2c_client *client,
 		goto err_switch_mode;
 	}
 
-	if (elan_debugfs_init(data))
-		dev_info(&client->dev, "error creating elan debugfs entries.\n");
-
 	dev_info(&client->dev, "Elan I2C Trackpad probe and initial success.\n");
 
 	return 0;
@@ -1014,6 +1116,8 @@ err_switch_mode:
 	free_irq(data->irq, data);
 err_irq:
 	input_free_device(data->input);
+	debugfs_remove_recursive(data->debugfs_root);
+	mutex_destroy(&data->debugfs_mutex);
 err_input_dev:
 	kfree(data);
 err_init:
@@ -1027,8 +1131,8 @@ static int __devexit elan_i2c_remove(struct i2c_client *client)
 
 	free_irq(data->irq, data);
 
-	if (data->dentry_dev) {
-		debugfs_remove_recursive(data->dentry_dev);
+	if (data->debugfs_root) {
+		debugfs_remove_recursive(data->debugfs_root);
 		mutex_destroy(&data->debugfs_mutex);
 	}
 
@@ -1106,12 +1210,6 @@ static struct i2c_driver elan_i2c_driver = {
 static int __init elan_init(void)
 {
 	int ret;
-
-	/* Create a global debugfs root for all elan devices */
-	elan_debugfs_root = debugfs_create_dir("elan", NULL);
-	if (elan_debugfs_root == ERR_PTR(-ENODEV))
-		elan_debugfs_root = NULL;
-
 	ret = i2c_add_driver(&elan_i2c_driver);
 	if (ret) {
 		pr_err("elan driver register FAILED.\n");
@@ -1123,9 +1221,6 @@ static int __init elan_init(void)
 
 static void __exit elan_exit(void)
 {
-	if (elan_debugfs_root)
-		debugfs_remove_recursive(elan_debugfs_root);
-
 	i2c_del_driver(&elan_i2c_driver);
 }
 
