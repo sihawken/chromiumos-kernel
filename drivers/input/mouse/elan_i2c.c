@@ -864,7 +864,7 @@ static void elan_i2c_report_absolute(struct elan_i2c_data *data, u8 *packet)
 		}
 	}
 	input_report_key(input, BTN_LEFT, ((packet[3] & 0x01) == 1));
-	/* input_mt_report_pointer_emulation(input, true); */
+	input_mt_report_pointer_emulation(input, true);
 	input_sync(input);
 }
 
