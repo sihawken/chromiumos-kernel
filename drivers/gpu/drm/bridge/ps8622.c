@@ -42,7 +42,11 @@ struct ps8622_bridge {
 	int gpio_rst_n;
 
 	bool enabled;
+	bool suspend;
+	bool flash;
+	bool defer_dpms_on;
 };
+
 
 /* Brightness scale on the Parade chip */
 #define PS8622_MAX_BRIGHTNESS 0xff
@@ -166,6 +170,9 @@ static void ps8622_power_up(struct ps8622_bridge *bridge)
 {
 	int ret;
 
+	/* TODO(mdhayter) remove */
+	pr_warn("ps8622: power up (currently enabled=%d)\n", bridge->enabled);
+
 	if (bridge->enabled)
 		return;
 
@@ -194,6 +201,8 @@ static void ps8622_power_up(struct ps8622_bridge *bridge)
 
 static void ps8622_power_down(struct ps8622_bridge *bridge)
 {
+	/* TODO(mdhayter) remove */
+	pr_warn("ps8622: power down (currently enabled=%d)\n", bridge->enabled);
 	if (!bridge->enabled)
 		return;
 
@@ -213,13 +222,61 @@ static void ps8622_power_down(struct ps8622_bridge *bridge)
 		regulator_disable(bridge->v12);
 }
 
+static void ps8622_suspend_flash(struct ps8622_bridge *bridge)
+{
+	int i;
+
+	if (!bridge->flash || !bridge->enabled)
+		return;
+
+	/* TODO(mdhayter) remove */
+	pr_warn("ps8622 flash: display enabled so flash\n");
+
+	ps8622_set(bridge->client, 0x01, 0xa7, 0x0);
+	msleep(500);
+
+	for (i = 0x1f; i <= 0xff; i += 4) {
+		ps8622_set(bridge->client, 0x01, 0xa7, i);
+		msleep(20);
+	}
+	msleep(500);
+	for (i = 0xef; i > 0x1f; i -= 4) {
+		ps8622_set(bridge->client, 0x01, 0xa7, i);
+		msleep(20);
+	}
+}
+
 static int ps8622_backlight_update(struct backlight_device *bl)
 {
 	struct ps8622_bridge *bridge = dev_get_drvdata(&bl->dev);
 	int brightness = bl->props.brightness;
 
-	if (!bridge->enabled)
-		return -EINVAL;
+	/* TODO(mdhayter) remove */
+	pr_warn("ps8622: set brightness %d (enabled=%d)\n",
+		brightness, bridge->enabled);
+
+
+	if (bl->props.state & BL_CORE_SUSPENDED) {
+		if (!bridge->suspend) {
+			/* TODO(mdhayter) remove */
+			pr_warn("ps8622: suspend state entered\n");
+
+			ps8622_suspend_flash(bridge);
+			bridge->suspend = true;
+		}
+		return 0;
+	} else
+		bridge->suspend = false;
+
+	if (!bridge->enabled) {
+		if (!bridge->defer_dpms_on)
+			return -EINVAL;
+		if (brightness == 0)
+			return 0;
+		pr_warn("ps8622: perform deferred power up\n");
+		ps8622_power_up(bridge);
+		bridge->defer_dpms_on = false;
+	}
 
 	if (bl->props.power != FB_BLANK_UNBLANK ||
 	    bl->props.state & (BL_CORE_SUSPENDED | BL_CORE_FBBLANK))
@@ -233,7 +290,7 @@ static int ps8622_backlight_get(struct backlight_device *bl)
 	return bl->props.brightness;
 }
 
-static const struct backlight_ops ps8622_backlight_ops = {
+static struct backlight_ops ps8622_backlight_ops = {
 	.update_status	= ps8622_backlight_update,
 	.get_brightness	= ps8622_backlight_get,
 };
@@ -242,10 +299,21 @@ static void ps8622_dpms(struct drm_bridge *dbridge, int mode)
 {
 	struct ps8622_bridge *bridge = (struct ps8622_bridge *)dbridge;
 
-	if (mode == DRM_MODE_DPMS_ON)
-		ps8622_power_up(bridge);
-	else
+	/* TODO(mdhayter) remove */
+	pr_warn("ps8622: DPMS mode %d, brightness %d, enabled %d\n",
+		mode, bridge->bl->props.brightness, bridge->enabled);
+
+	if (mode == DRM_MODE_DPMS_ON) {
+		if (bridge->bl->props.brightness == 0) {
+			pr_warn("ps8622: Defer power on\n");
+			bridge->defer_dpms_on = true;
+			return;
+		} else
+			ps8622_power_up(bridge);
+	} else {
 		ps8622_power_down(bridge);
+		bridge->defer_dpms_on = false;
+	}
 }
 
 static void ps8622_prepare(struct drm_bridge *dbridge)
@@ -259,6 +327,8 @@ struct drm_bridge_helper_funcs ps8622_bridge_helper_funcs = {
 	.dpms = ps8622_dpms,
 	.prepare = ps8622_prepare,
 };
+
+
 
 void ps8622_destroy(struct drm_bridge *dbridge)
 {
@@ -332,6 +402,12 @@ int ps8622_init(struct drm_device *dev, struct i2c_client *client,
 			goto err_gpio;
 	}
 
+	if (of_machine_is_compatible("google,spring")) {
+		bridge->flash = true;
+		ps8622_backlight_ops.options |= BL_CORE_SUSPENDRESUME;
+	} else
+		bridge->flash = false;
+
 	bridge->bl = backlight_device_register("ps8622-backlight", dev->dev,
 			bridge, &ps8622_backlight_ops, NULL);
 	if (IS_ERR(bridge->bl)) {
@@ -353,6 +429,8 @@ int ps8622_init(struct drm_device *dev, struct i2c_client *client,
 			&ps8622_bridge_helper_funcs);
 	bridge->bridge.connector_type = DRM_MODE_CONNECTOR_eDP;
 	bridge->enabled = false;
+	bridge->suspend = false;
+	bridge->defer_dpms_on = false;
 
 	return 0;
 
