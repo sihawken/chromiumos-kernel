@@ -1283,6 +1283,10 @@ static int s5p_mfc_enc_s_ctrl(struct v4l2_ctrl *ctrl)
 	switch (ctrl->id) {
 	case V4L2_CID_MPEG_VIDEO_GOP_SIZE:
 		p->gop_size = ctrl->val;
+		spin_lock(&dev->ioctllock);
+		p->runtime_param_change |=
+			(1 << MFC_ENC_GOP_CONFIG_CHANGE);
+		spin_unlock(&dev->ioctllock);
 		break;
 	case V4L2_CID_MPEG_VIDEO_MULTI_SLICE_MODE:
 		p->slice_mode = ctrl->val;
@@ -1309,6 +1313,10 @@ static int s5p_mfc_enc_s_ctrl(struct v4l2_ctrl *ctrl)
 		break;
 	case V4L2_CID_MPEG_VIDEO_BITRATE:
 		p->rc_bitrate = ctrl->val;
+		spin_lock(&dev->ioctllock);
+		p->runtime_param_change |=
+			(1 << MFC_ENC_BIT_RATE_CHANGE);
+		spin_unlock(&dev->ioctllock);
 		break;
 	case V4L2_CID_MPEG_MFC51_VIDEO_RC_REACTION_COEFF:
 		p->rc_reaction_coeff = ctrl->val;
@@ -1496,7 +1504,12 @@ static int vidioc_s_parm(struct file *file, void *priv,
 			 struct v4l2_streamparm *a)
 {
 	struct s5p_mfc_ctx *ctx = fh_to_ctx(priv);
+	struct s5p_mfc_dev *dev = ctx->dev;
+	struct s5p_mfc_enc_params *p = &ctx->enc_params;
 
+	spin_lock(&dev->ioctllock);
+	p->runtime_param_change |= (1 << MFC_ENC_FRAME_RATE_CHANGE);
+	spin_unlock(&dev->ioctllock);
 	if (a->type == V4L2_BUF_TYPE_VIDEO_OUTPUT_MPLANE) {
 		ctx->enc_params.rc_framerate_num =
 					a->parm.output.timeperframe.denominator;

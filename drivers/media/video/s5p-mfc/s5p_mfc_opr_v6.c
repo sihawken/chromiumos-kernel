@@ -1217,6 +1217,7 @@ static int s5p_mfc_decode_one_frame_v6(struct s5p_mfc_ctx *ctx,
 static int s5p_mfc_init_encode_v6(struct s5p_mfc_ctx *ctx)
 {
 	struct s5p_mfc_dev *dev = ctx->dev;
+	struct s5p_mfc_enc_params *p = &ctx->enc_params;
 
 	if (ctx->codec_mode == S5P_MFC_CODEC_H264_ENC)
 		s5p_mfc_set_enc_params_h264(ctx);
@@ -1229,6 +1230,8 @@ static int s5p_mfc_init_encode_v6(struct s5p_mfc_ctx *ctx)
 			ctx->codec_mode);
 		return -EINVAL;
 	}
+
+	p->runtime_param_change = 0;
 
 	WRITEL(ctx->inst_no, S5P_FIMV_INSTANCE_ID_V6);
 	s5p_mfc_hw_call(dev->mfc_cmds, cmd_host2risc, dev,
@@ -1255,6 +1258,7 @@ static int s5p_mfc_h264_set_aso_slice_order_v6(struct s5p_mfc_ctx *ctx)
 static void s5p_mfc_set_runtime_params(struct s5p_mfc_ctx *ctx)
 {
 	struct s5p_mfc_dev *dev = ctx->dev;
+	struct s5p_mfc_enc_params *p = &ctx->enc_params;
 	unsigned int reg = 0;
 
 	spin_lock(&dev->ioctllock);
@@ -1269,6 +1273,38 @@ static void s5p_mfc_set_runtime_params(struct s5p_mfc_ctx *ctx)
 		else
 			ctx->force_frame_type = 4;
 	}
+
+	/* check for runtime param change */
+	p->runtime_param_change &= 0xF;
+
+	if (p->runtime_param_change &
+		(1 << S5P_FIMV_E_BIT_RATE_CHANGE_SHIFT_V6)) {
+		/* bit rate */
+		if (p->rc_frame)
+			WRITEL(p->rc_bitrate, S5P_FIMV_E_RC_BIT_RATE_V6);
+	}
+	if (p->runtime_param_change &
+		(1 << S5P_FIMV_E_FRAME_RATE_CHANGE_SHIFT_V6)) {
+		/* frame rate */
+		if (p->rc_frame && p->rc_framerate_num &&
+			p->rc_framerate_denom) {
+			reg = 0;
+			reg |= ((p->rc_framerate_num & 0xFFFF) << 16);
+			reg |= p->rc_framerate_denom & 0xFFFF;
+			WRITEL(reg, S5P_FIMV_E_RC_FRAME_RATE_V6);
+		}
+	}
+	if (p->runtime_param_change &
+		(1 << S5P_FIMV_E_GOP_CONFIG_CHANGE_SHIFT_V6)) {
+		/* pictype : IDR period */
+		reg = 0;
+		reg |= p->gop_size & 0xFFFF;
+		WRITEL(reg, S5P_FIMV_E_GOP_CONFIG_V6);
+	}
+
+	WRITEL(p->runtime_param_change, S5P_FIMV_E_PARAM_CHANGE_V6);
+	/* reset the param change flags */
+	p->runtime_param_change = 0;
 	spin_unlock(&dev->ioctllock);
 }
 
