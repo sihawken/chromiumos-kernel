@@ -1,0 +1,191 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAcX//yIY\u003d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2013-07-24T13:56:52Z",
+      "side": 1,
+      "message": "I\u0027ve done this a few times, at least I\u0027m not the only one :D\n\nBUG\u003dchrome-os-partner:19341",
+      "revId": "548cfbf573b2af9b79d6d86cd888caba1c974b18",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAcX//yIU\u003d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2013-07-24T13:56:52Z",
+      "side": 1,
+      "message": "You have to specify a real-looking name here:\n\nSigned-off-by: Mark Hayter \u003cmdhayter@chromium.org\u003e\n\nAdding -s on git commit should auto-append this for you.",
+      "revId": "548cfbf573b2af9b79d6d86cd888caba1c974b18",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAcX//yIQ\u003d",
+        "filename": "drivers/gpu/drm/bridge/ps8622.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2013-07-24T13:56:52Z",
+      "side": 1,
+      "message": "nit: unnecessary extra line",
+      "revId": "548cfbf573b2af9b79d6d86cd888caba1c974b18",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAcX//yH8\u003d",
+        "filename": "drivers/gpu/drm/bridge/ps8622.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2013-07-24T13:56:52Z",
+      "side": 1,
+      "message": "nit: Convert to DRM_DEBUG or remove (same for the rest of the pr_warn calls)",
+      "revId": "548cfbf573b2af9b79d6d86cd888caba1c974b18",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAcX//yHQ\u003d",
+        "filename": "drivers/gpu/drm/bridge/ps8622.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 235,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2013-07-24T13:56:52Z",
+      "side": 1,
+      "message": "It\u0027s probably worthwhile breaking this into a ps8622_set_backlight_intensity() function at this point, since we\u0027re doing this in 4 different places.",
+      "revId": "548cfbf573b2af9b79d6d86cd888caba1c974b18",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAcX//yH0\u003d",
+        "filename": "drivers/gpu/drm/bridge/ps8622.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 269,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2013-07-24T13:56:52Z",
+      "side": 1,
+      "message": "nit: Should be wrapped with {} [Documentation/CodingStyle:169]",
+      "revId": "548cfbf573b2af9b79d6d86cd888caba1c974b18",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAcX//yHc\u003d",
+        "filename": "drivers/gpu/drm/bridge/ps8622.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 272,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2013-07-24T13:56:52Z",
+      "side": 1,
+      "message": "Does this condition ever get hit?",
+      "revId": "548cfbf573b2af9b79d6d86cd888caba1c974b18",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAcX//yHY\u003d",
+        "filename": "drivers/gpu/drm/bridge/ps8622.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 309,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2013-07-24T13:56:52Z",
+      "side": 1,
+      "message": "Is it possible to power up the DP bits and keep the backlight off in this case? That will allow us to train the DP link while we wait for the brightness to come up.",
+      "revId": "548cfbf573b2af9b79d6d86cd888caba1c974b18",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAcX//yHo\u003d",
+        "filename": "drivers/gpu/drm/bridge/ps8622.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 312,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2013-07-24T13:56:52Z",
+      "side": 1,
+      "message": "nit: Should be wrapped with {} [Documentation/CodingStyle:169]",
+      "revId": "548cfbf573b2af9b79d6d86cd888caba1c974b18",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAcX//yHw\u003d",
+        "filename": "drivers/gpu/drm/bridge/ps8622.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 331,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2013-07-24T13:56:52Z",
+      "side": 1,
+      "message": "nit: Unnecessary extra lines",
+      "revId": "548cfbf573b2af9b79d6d86cd888caba1c974b18",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAcX//yHk\u003d",
+        "filename": "drivers/gpu/drm/bridge/ps8622.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 409,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2013-07-24T13:56:52Z",
+      "side": 1,
+      "message": "nit: Should be wrapped with {} [Documentation/CodingStyle:169]",
+      "revId": "548cfbf573b2af9b79d6d86cd888caba1c974b18",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
