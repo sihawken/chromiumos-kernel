@@ -357,6 +357,7 @@ static void s5p_mfc_handle_frame(struct s5p_mfc_ctx *ctx,
 	if (dst_frame_status == S5P_FIMV_DEC_STATUS_DECODING_EMPTY) {
 		if (ctx->state == MFCINST_RES_CHANGE_FLUSH) {
 			s5p_mfc_handle_frame_all_extracted(ctx);
+			ctx->display_status = 1;
 			ctx->state = MFCINST_RES_CHANGE_END;
 			goto leave_handle_frame;
 		} else {
@@ -404,7 +405,8 @@ static void s5p_mfc_handle_frame(struct s5p_mfc_ctx *ctx,
 leave_handle_frame:
 	spin_unlock_irqrestore(&dev->irqlock, flags);
 	if ((ctx->src_queue_cnt == 0 && ctx->state != MFCINST_FINISHING)
-				    || ctx->dst_queue_cnt < ctx->dpb_count)
+		|| (ctx->dst_queue_cnt < ctx->dpb_count
+		&& ctx->state != MFCINST_RES_CHANGE_END))
 		clear_work_bit(ctx);
 	s5p_mfc_hw_call(dev->mfc_ops, clear_int_flags, dev);
 	wake_up_ctx(ctx, reason, err);
