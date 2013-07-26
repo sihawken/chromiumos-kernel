@@ -47,6 +47,7 @@
 
 #include <drm/bridge/ptn3460.h>
 #include <drm/bridge/ps8622.h>
+#include <drm/bridge/anx7808.h>
 
 #define DRIVER_NAME	"exynos"
 #define DRIVER_DESC	"Samsung SoC DRM"
@@ -172,6 +173,19 @@ static int exynos_drm_load(struct drm_device *dev, unsigned long flags)
 					  "bridge\n");
 				goto err_vblank;
 			}
+		}
+	}
+
+	ret = find_bridge("anx7808-bridge", &bridge);
+	if (ret) {
+		DRM_ERROR("Could not get Analogix 7808 bridge %d\n", ret);
+		goto err_vblank;
+	}
+	if (bridge.valid) {
+		ret = anx7808_init(dev, bridge.client, bridge.node);
+		if (ret) {
+			DRM_ERROR("Failed to initialize anx7808: %d", ret);
+			goto err_vblank;
 		}
 	}
 

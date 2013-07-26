@@ -26,6 +26,9 @@
 #include "drmP.h"
 #include "anx7808regs.h"
 
+#include "drm_crtc.h"
+#include "drm_crtc_helper.h"
+
 #define ANX7808_DEVICE_ID 0x7808
 #define AUX_WAIT_MS 100
 #define AUX_BUFFER_SIZE 0x10
@@ -56,6 +59,7 @@ enum downstream_type {
 };
 
 struct anx7808_data {
+	struct drm_bridge dbridge;
 	int pd_gpio;
 	int reset_gpio;
 	int intp_gpio;
@@ -73,6 +77,20 @@ struct anx7808_data {
 	enum dp_link_bw dp_manual_bw;
 	int dp_manual_bw_changed;
 	enum downstream_type ds_type;
+	int mode;
+};
+
+static void anx7808_dpms(struct drm_bridge *dbridge, int mode)
+{
+	struct anx7808_data *anx7808 = (struct anx7808_data *)dbridge;
+	anx7808->mode = mode;
+}
+
+struct drm_bridge_funcs anx7808_bridge_funcs = {
+};
+
+struct drm_bridge_helper_funcs anx7808_bridge_helper_funcs = {
+	.dpms = anx7808_dpms,
 };
 
 static struct i2c_client *anx7808_addr_to_client(struct anx7808_data *anx7808,
@@ -821,11 +839,10 @@ static void unregister_i2c_clients(struct anx7808_data *anx7808)
 		i2c_unregister_device(anx7808->tx_p1);
 }
 
-static int anx7808_probe(struct i2c_client *client,
-			const struct i2c_device_id *id)
+int anx7808_init(struct drm_device *drm_dev, struct i2c_client *client,
+		 struct device_node *node)
 {
 	int i, ret = 0;
-	struct device_node *node = client->dev.of_node;
 	struct anx7808_data *anx7808;
 
 	anx7808 = devm_kzalloc(&client->dev, sizeof(struct anx7808_data),
@@ -973,6 +990,16 @@ static int anx7808_probe(struct i2c_client *client,
 		}
 	}
 
+	ret = drm_bridge_init(drm_dev, (struct drm_bridge *)anx7808,
+			      &anx7808_bridge_funcs);
+	if (ret) {
+		DRM_ERROR("Failed to initialize anx7808 with drm\n");
+		goto err_sysfs;
+	}
+	drm_bridge_helper_add((struct drm_bridge *)anx7808,
+			      &anx7808_bridge_helper_funcs);
+	anx7808->dbridge.connector_type = DRM_MODE_CONNECTOR_HDMIA;
+
 	DRM_INFO("ANX7808 initialization successful.\n");
 
 	return 0;
@@ -989,56 +1016,3 @@ err_reg:
 	regulator_put(anx7808->vdd_mydp);
 	return ret;
 }
-
-static int anx7808_remove(struct i2c_client *client)
-{
-	int i;
-	struct anx7808_data *anx7808 = i2c_get_clientdata(client);
-
-	for (i = 0; i < ARRAY_SIZE(anx7808_device_attrs); i++)
-		device_remove_file(&client->dev, &anx7808_device_attrs[i]);
-	destroy_workqueue(anx7808->wq);
-	unregister_i2c_clients(anx7808);
-	anx7808_free_gpios(anx7808);
-	regulator_put(anx7808->vdd_mydp);
-	return 0;
-}
-
-static const struct i2c_device_id anx7808_id[] = {
-	{ "anx7808", 0 },
-	{ }
-};
-
-MODULE_DEVICE_TABLE(i2c, anx7808_id);
-
-static struct i2c_driver anx7808_driver = {
-	.driver = {
-		.name = "anx7808",
-		.owner = THIS_MODULE,
-	},
-	.probe = anx7808_probe,
-	.remove = anx7808_remove,
-	.id_table = anx7808_id,
-};
-
-static int __init anx7808_init(void)
-{
-	int ret = 0;
-
-	ret = i2c_add_driver(&anx7808_driver);
-	if (ret < 0)
-		DRM_ERROR("Failed to register anx7808 i2c driver.\n");
-	return ret;
-}
-
-static void __exit anx7808_exit(void)
-{
-	i2c_del_driver(&anx7808_driver);
-}
-
-module_init(anx7808_init);
-module_exit(anx7808_exit);
-
-MODULE_DESCRIPTION("ANX7808 driver");
-MODULE_AUTHOR("Jeremy Thorpe <jeremyt@chromium.org>");
-MODULE_LICENSE("GPL");
