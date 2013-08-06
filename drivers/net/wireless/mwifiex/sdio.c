@@ -1764,12 +1764,21 @@ static bool mwifiex_sdio_mwi87xx_reset(void)
 	wifi_rst = regulator_get(NULL, "wifi-rst-l");
 	ok = !IS_ERR(wifi_en) && !IS_ERR(wifi_rst);
 	if (ok) {
+		pr_err("disabling wifi_rst and wifi_en\n");
 		regulator_disable(wifi_rst);
 		regulator_disable(wifi_en);
+		mdelay(100);
+		pr_err("wifi_rst enabled? %d\n", regulator_is_enabled(wifi_rst));
+		pr_err("wifi_en enabled? %d\n", regulator_is_enabled(wifi_en));
+		pr_err("enabling wifi_rst and wifi_en\n");
 		regulator_enable(wifi_rst);
 		/* as per 8797 datasheet section 1.5.2 */
-		mdelay(1);
+		mdelay(100);
 		regulator_enable(wifi_en);
+		mdelay(100);
+		pr_err("wifi_rst enabled? %d\n", regulator_is_enabled(wifi_rst));
+		pr_err("wifi_en enabled? %d\n", regulator_is_enabled(wifi_en));
+		pr_err("v5: wifi_rst and wifi_en toggled\n");
 	}
 
 	if (!IS_ERR(wifi_rst))
