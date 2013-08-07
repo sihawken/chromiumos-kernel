@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAcn//2Z4\u003d",
+        "filename": "drivers/media/video/s5p-mfc/regs-mfc-v6.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 335,
+      "author": {
+        "id": 1001226
+      },
+      "writtenOn": "2013-08-07T09:14:43Z",
+      "side": 1,
+      "message": "kiran: I copied these from your changelist.  Please confirm for me that these values are correct and that they are used correctly in s5p_mfc_opr_v6.c, thanks.",
+      "revId": "77527ab420240b5ab3d2858d6a94bfad968cc176",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
