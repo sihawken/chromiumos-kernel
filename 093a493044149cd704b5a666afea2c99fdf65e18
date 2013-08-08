@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAcn//0ag\u003d",
+        "filename": "drivers/platform/arm/chromeos_arm.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1000185
+      },
+      "writtenOn": "2013-08-08T02:55:07Z",
+      "side": 1,
+      "message": "Ok.",
+      "parentUuid": "AAAAcn//8dg\u003d",
+      "revId": "093a493044149cd704b5a666afea2c99fdf65e18",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAcn//8es\u003d",
         "filename": "drivers/platform/arm/chromeos_arm.c",
         "patchSetId": 2
@@ -30,6 +48,24 @@
       "writtenOn": "2013-08-02T17:03:30Z",
       "side": 1,
       "message": "Does this make sense to sanity-check? If this ever fails, do_gettimeofday() is severly broken.",
+      "revId": "093a493044149cd704b5a666afea2c99fdf65e18",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAcn//0ak\u003d",
+        "filename": "drivers/platform/arm/chromeos_arm.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1000185
+      },
+      "writtenOn": "2013-08-08T02:55:07Z",
+      "side": 1,
+      "message": "This is probably overkill in the kernel. It\u0027s inherited from firmware where we might not be able to get at the RTC or it might, for some reason, give us garbage. I\u0027ll take it out.",
+      "parentUuid": "AAAAcn//8es\u003d",
       "revId": "093a493044149cd704b5a666afea2c99fdf65e18",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAcn//0ac\u003d",
+        "filename": "drivers/platform/arm/chromeos_arm.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1000185
+      },
+      "writtenOn": "2013-08-08T02:55:07Z",
+      "side": 1,
+      "message": "Ok.",
+      "parentUuid": "AAAAcn//8dI\u003d",
+      "revId": "093a493044149cd704b5a666afea2c99fdf65e18",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAcn//8dU\u003d",
         "filename": "drivers/platform/arm/chromeos_arm.c",
         "patchSetId": 2
@@ -70,6 +124,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAcn//0aU\u003d",
+        "filename": "drivers/platform/arm/chromeos_arm.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1000185
+      },
+      "writtenOn": "2013-08-08T02:55:07Z",
+      "side": 1,
+      "message": "Yes. It basically builds it in place. Since the memory log is used once and cleared once it\u0027s copied to flash in the firmware, we just start at the beginning. We could theoretically put in additional events and then we\u0027d have to check where the end was, but I\u0027m assuming we won\u0027t have multiple panics without rebooting.",
+      "parentUuid": "AAAAcn//8dU\u003d",
+      "revId": "093a493044149cd704b5a666afea2c99fdf65e18",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAcn//8dw\u003d",
         "filename": "drivers/platform/arm/chromeos_arm.c",
         "patchSetId": 2
@@ -81,6 +153,24 @@
       "writtenOn": "2013-08-02T17:03:30Z",
       "side": 1,
       "message": "There\u0027s a helper function to read a u32 already so you don\u0027t have to open-code the endian conversion. But I wonder if it makes more sense to just describe these addresses in the reg property and use it from there.\n\nIf you use \"reg-names\" you can use platform_get_resource_byname() to get at it.",
+      "revId": "093a493044149cd704b5a666afea2c99fdf65e18",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAcn//0aM\u003d",
+        "filename": "drivers/platform/arm/chromeos_arm.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 213,
+      "author": {
+        "id": 1000185
+      },
+      "writtenOn": "2013-08-08T02:55:07Z",
+      "side": 1,
+      "message": "I\u0027ll take a look. At this point we might not be able to do much about the names because this is coming from firmware, but if we haven\u0027t made any devices with write protect blown then I suppose we could still change things around.",
+      "parentUuid": "AAAAcn//8dw\u003d",
       "revId": "093a493044149cd704b5a666afea2c99fdf65e18",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
