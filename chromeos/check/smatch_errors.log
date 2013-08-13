@@ -602,6 +602,14 @@ kernel/trace/trace_output.c:922 trace_fn_raw() error: potentially derefencing un
 kernel/trace/trace_output.c:937 trace_fn_hex() error: potentially derefencing uninitialized 'field'.
 kernel/trace/trace_output.c:951 trace_fn_bin() error: potentially derefencing uninitialized 'field'.
 kernel/trace/trace_output.c:980 trace_ctxwake_print() error: potentially derefencing uninitialized 'field'.
+kernel/trace/trace_output.c:995 trace_graph_ent_trace() error: potentially derefencing uninitialized 'field'.
+kernel/trace/trace_output.c:1012 trace_graph_ent_raw() error: potentially derefencing uninitialized 'field'.
+kernel/trace/trace_output.c:1027 trace_graph_ent_hex() error: potentially derefencing uninitialized 'field'.
+kernel/trace/trace_output.c:1041 trace_graph_ent_bin() error: potentially derefencing uninitialized 'field'.
+kernel/trace/trace_output.c:1072 trace_graph_ret_trace() error: potentially derefencing uninitialized 'field'.
+kernel/trace/trace_output.c:1089 trace_graph_ret_raw() error: potentially derefencing uninitialized 'field'.
+kernel/trace/trace_output.c:1107 trace_graph_ret_hex() error: potentially derefencing uninitialized 'field'.
+kernel/trace/trace_output.c:1124 trace_graph_ret_bin() error: potentially derefencing uninitialized 'field'.
 lib/libcrc32c.c:46:47: error: bad constant expression
 lib/rbtree.c:166 __rb_erase_color() error: we previously assumed 'other->rb_left' could be null (see line 155)
 lib/vsprintf.c:502:18: error: bad constant expression
