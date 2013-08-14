@@ -34,6 +34,24 @@
       "revId": "fd98d471daf6b011955181d37a1346acb538ab02",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAcn//rnE\u003d",
+        "filename": "drivers/staging/zram/zram_drv.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2013-08-14T16:24:12Z",
+      "side": 1,
+      "message": "hmm, (int32_t) should work.  at least it seems to over here.\n\n #include \u003cstdio.h\u003e\n #include \u003cstdint.h\u003e\n\n #define __AC(X,Y)   (X##Y)\n #define _AC(X,Y)    __AC(X,Y)\n #define _AT(T,X)    ((T)(X))\n #define PAGE_SHIFT 12\n #define PAGE_SIZE  (_AC(1,UL) \u003c\u003c PAGE_SHIFT)\n #define PAGE_MASK  (~(PAGE_SIZE-1))\n\n main() {\n  uint64_t disksize \u003d ((uint64_t)1 \u003c\u003c 40) + 0x123456;\n  printf(\"%#llx\\n\", disksize);\n  disksize \u0026\u003d (int32_t)PAGE_MASK;\n  printf(\"%#llx\\n\", disksize);\n }\n\n $ gcc -m32 test.c \u0026\u0026 ./a.out \n 0x10000123456\n 0x10000123000",
+      "parentUuid": "AAAAcn//rns\u003d",
+      "revId": "fd98d471daf6b011955181d37a1346acb538ab02",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
