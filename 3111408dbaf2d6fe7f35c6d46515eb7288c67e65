@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAcn//uhs\u003d",
+        "filename": "arch/arm/boot/dts/exynos5250-daisy.dts",
+        "patchSetId": 3
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1002234
+      },
+      "writtenOn": "2013-08-14T00:41:55Z",
+      "side": 1,
+      "message": "I\u0027ll change it while I\u0027m here.",
+      "parentUuid": "AAAAcn//vJs\u003d",
+      "revId": "3111408dbaf2d6fe7f35c6d46515eb7288c67e65",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAcn//vJo\u003d",
         "filename": "arch/arm/boot/dts/exynos5250-smdk5250.dts",
         "patchSetId": 3
@@ -36,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAcn//uiU\u003d",
+        "filename": "arch/arm/boot/dts/exynos5250-smdk5250.dts",
+        "patchSetId": 3
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1002234
+      },
+      "writtenOn": "2013-08-14T00:41:55Z",
+      "side": 1,
+      "message": "I am adding the alias/handle.  The node name exists already and I can\u0027t change it without breaking the existing code.\n\nOf course, after I submit the following change, I could then rename exynos_ddc@50 to say ddc@50.  Let me know if you think that\u0027s worth doing.",
+      "parentUuid": "AAAAcn//vJo\u003d",
+      "revId": "3111408dbaf2d6fe7f35c6d46515eb7288c67e65",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAcn//vJg\u003d",
         "filename": "arch/arm/boot/dts/exynos5250-spring.dts",
         "patchSetId": 3
@@ -47,6 +83,24 @@
       "writtenOn": "2013-08-12T17:12:37Z",
       "side": 1,
       "message": "I don\u0027t think this bus has the same programming model as samsung,s5p_ddc, so it shouldn\u0027t claim to be compatible with it.",
+      "revId": "3111408dbaf2d6fe7f35c6d46515eb7288c67e65",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAcn//uh4\u003d",
+        "filename": "arch/arm/boot/dts/exynos5250-spring.dts",
+        "patchSetId": 3
+      },
+      "lineNbr": 416,
+      "author": {
+        "id": 1002234
+      },
+      "writtenOn": "2013-08-14T00:41:55Z",
+      "side": 1,
+      "message": "That\u0027s fine.  It doesn\u0027t actually bind to anything.  Changing.",
+      "parentUuid": "AAAAcn//vJg\u003d",
       "revId": "3111408dbaf2d6fe7f35c6d46515eb7288c67e65",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
