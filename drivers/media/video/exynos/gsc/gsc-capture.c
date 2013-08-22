@@ -44,9 +44,9 @@ static int gsc_capture_queue_setup(struct vb2_queue *vq,
 	if (!ffmt)
 		return -EINVAL;
 
-	*num_planes = ffmt->num_planes;
+	*num_planes = gsc_get_fmt_num_planes(ffmt);
 
-	for (i = 0; i < ffmt->num_planes; i++) {
+	for (i = 0; i < *num_planes; i++) {
 		sizes[i] = get_plane_size(&ctx->d_frame, i);
 		allocators[i] = ctx->gsc_dev->alloc_ctx;
 	}
@@ -58,12 +58,13 @@ static int gsc_capture_buf_prepare(struct vb2_buffer *vb)
 	struct vb2_queue *vq = vb->vb2_queue;
 	struct gsc_ctx *ctx = vq->drv_priv;
 	struct gsc_frame *frame = &ctx->d_frame;
-	int i;
+	int num_planes, i;
 
 	if (frame->fmt == NULL)
 		return -EINVAL;
 
-	for (i = 0; i < frame->fmt->num_planes; i++) {
+	num_planes = gsc_get_fmt_num_planes(frame->fmt);
+	for (i = 0; i < num_planes; i++) {
 		unsigned long size = frame->payload[i];
 
 		if (vb2_plane_size(vb, i) < size) {
@@ -403,7 +404,7 @@ static int gsc_capture_s_fmt_mplane(struct file *file, void *fh,
 	if (!frame->fmt)
 		return -EINVAL;
 
-	for (i = 0; i < frame->fmt->nr_comp; i++)
+	for (i = 0; i < frame->fmt->components; i++)
 		frame->payload[i] =
 			pix->plane_fmt[i].bytesperline * pix->height;
 

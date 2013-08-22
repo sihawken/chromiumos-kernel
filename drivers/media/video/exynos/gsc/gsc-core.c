@@ -42,167 +42,184 @@ static struct gsc_fmt gsc_formats[] = {
 	{
 		.name		= "RGB565",
 		.pixelformat	= V4L2_PIX_FMT_RGB565X,
-		.depth		= { 16 },
 		.color		= GSC_RGB,
-		.num_planes	= 1,
-		.nr_comp	= 1,
+		.components	= 1,
+		.depth		= { 16 },
+		.sampling	= { { 1, 1 } },
+		.multiplanar	= false,
 	}, {
 		.name		= "XRGB-8-8-8-8, 32 bpp",
 		.pixelformat	= V4L2_PIX_FMT_RGB32,
-		.depth		= { 32 },
 		.color		= GSC_RGB,
-		.num_planes	= 1,
-		.nr_comp	= 1,
+		.components	= 1,
+		.depth		= { 32 },
+		.sampling	= { { 1, 1 } },
+		.multiplanar	= false,
 	}, {
 		.name		= "YUV 4:2:2 packed, YCbYCr",
 		.pixelformat	= V4L2_PIX_FMT_YUYV,
-		.depth		= { 16 },
 		.color		= GSC_YUV422,
 		.yorder		= GSC_LSB_Y,
 		.corder		= GSC_CBCR,
-		.num_planes	= 1,
-		.nr_comp	= 1,
+		.components	= 1,
+		.depth		= { 16 },
+		.sampling	= { { 1, 1 } },
+		.multiplanar	= false,
 		.mbus_code	= V4L2_MBUS_FMT_YUYV8_2X8,
 	}, {
 		.name		= "YUV 4:2:2 packed, CbYCrY",
 		.pixelformat	= V4L2_PIX_FMT_UYVY,
-		.depth		= { 16 },
 		.color		= GSC_YUV422,
 		.yorder		= GSC_LSB_C,
 		.corder		= GSC_CBCR,
-		.num_planes	= 1,
-		.nr_comp	= 1,
+		.components	= 1,
+		.depth		= { 16 },
+		.sampling	= { { 1, 1 } },
+		.multiplanar	= false,
 		.mbus_code	= V4L2_MBUS_FMT_UYVY8_2X8,
 	}, {
 		.name		= "YUV 4:2:2 packed, CrYCbY",
 		.pixelformat	= V4L2_PIX_FMT_VYUY,
-		.depth		= { 16 },
 		.color		= GSC_YUV422,
 		.yorder		= GSC_LSB_C,
 		.corder		= GSC_CRCB,
-		.num_planes	= 1,
-		.nr_comp	= 1,
+		.components	= 1,
+		.depth		= { 16 },
+		.sampling	= { { 1, 1 } },
+		.multiplanar	= false,
 		.mbus_code	= V4L2_MBUS_FMT_VYUY8_2X8,
 	}, {
 		.name		= "YUV 4:2:2 packed, YCrYCb",
 		.pixelformat	= V4L2_PIX_FMT_YVYU,
-		.depth		= { 16 },
 		.color		= GSC_YUV422,
 		.yorder		= GSC_LSB_Y,
 		.corder		= GSC_CRCB,
-		.num_planes	= 1,
-		.nr_comp	= 1,
+		.components	= 1,
+		.depth		= { 16 },
+		.sampling	= { { 1, 1 } },
+		.multiplanar	= false,
 		.mbus_code	= V4L2_MBUS_FMT_YVYU8_2X8,
 	}, {
 		.name		= "YUV 4:4:4 planar, YCbYCr",
 		.pixelformat	= V4L2_PIX_FMT_YUV32,
-		.depth		= { 32 },
 		.color		= GSC_YUV444,
 		.yorder		= GSC_LSB_Y,
 		.corder		= GSC_CBCR,
-		.num_planes	= 1,
-		.nr_comp	= 1,
+		.components	= 1,
+		.depth		= { 32 },
+		.sampling	= { { 1, 1 } },
+		.multiplanar	= false,
 	}, {
 		.name		= "YUV 4:2:2 planar, Y/Cb/Cr",
 		.pixelformat	= V4L2_PIX_FMT_YUV422P,
-		.depth		= { 16 },
 		.color		= GSC_YUV422,
 		.yorder		= GSC_LSB_Y,
 		.corder		= GSC_CBCR,
-		.num_planes	= 1,
-		.nr_comp	= 3,
+		.components	= 3,
+		.depth		= { 8, 8, 8 },
+		.sampling	= { { 1, 1 }, { 2, 1 }, { 2, 1 } },
+		.multiplanar	= false,
 	}, {
 		.name		= "YUV 4:2:2 planar, Y/CbCr",
 		.pixelformat	= V4L2_PIX_FMT_NV16,
-		.depth		= { 16 },
 		.color		= GSC_YUV422,
 		.yorder		= GSC_LSB_Y,
 		.corder		= GSC_CBCR,
-		.num_planes	= 1,
-		.nr_comp	= 2,
+		.components	= 2,
+		.depth		= { 8, 16 },
+		.sampling	= { { 1, 1 }, { 2, 1 } },
+		.multiplanar	= false,
 	}, {
 		.name		= "YUV 4:2:2 planar, Y/CrCb",
 		.pixelformat	= V4L2_PIX_FMT_NV61,
-		.depth		= { 16 },
 		.color		= GSC_YUV422,
 		.yorder		= GSC_LSB_Y,
 		.corder		= GSC_CRCB,
-		.num_planes	= 1,
-		.nr_comp	= 2,
+		.components	= 2,
+		.depth		= { 8, 16 },
+		.sampling	= { { 1, 1 }, { 2, 1 } },
+		.multiplanar	= false,
 	}, {
 		.name		= "YUV 4:2:0 planar, YCbCr",
 		.pixelformat	= V4L2_PIX_FMT_YUV420,
-		.depth		= { 12 },
 		.color		= GSC_YUV420,
 		.yorder		= GSC_LSB_Y,
 		.corder		= GSC_CBCR,
-		.num_planes	= 1,
-		.nr_comp	= 3,
+		.components	= 3,
+		.depth		= { 8, 8, 8 },
+		.sampling	= { { 1, 1 }, { 2, 2 }, { 2, 2 } },
+		.multiplanar	= false,
 	}, {
 		.name		= "YUV 4:2:0 planar, YCbCr",
 		.pixelformat	= V4L2_PIX_FMT_YVU420,
-		.depth		= { 12 },
 		.color		= GSC_YUV420,
 		.yorder		= GSC_LSB_Y,
 		.corder		= GSC_CRCB,
-		.num_planes	= 1,
-		.nr_comp	= 3,
-
+		.components	= 3,
+		.depth		= { 8, 8, 8 },
+		.sampling	= { { 1, 1 }, { 2, 2 }, { 2, 2 } },
+		.multiplanar	= false,
 	}, {
 		.name		= "YUV 4:2:0 planar, Y/CbCr",
 		.pixelformat	= V4L2_PIX_FMT_NV12,
-		.depth		= { 12 },
 		.color		= GSC_YUV420,
 		.yorder		= GSC_LSB_Y,
 		.corder		= GSC_CBCR,
-		.num_planes	= 1,
-		.nr_comp	= 2,
+		.components	= 2,
+		.depth		= { 8, 16 },
+		.sampling	= { { 1, 1 }, { 2, 2 } },
+		.multiplanar	= false,
 	}, {
 		.name		= "YUV 4:2:0 planar, Y/CrCb",
 		.pixelformat	= V4L2_PIX_FMT_NV21,
-		.depth		= { 12 },
 		.color		= GSC_YUV420,
 		.yorder		= GSC_LSB_Y,
 		.corder		= GSC_CRCB,
-		.num_planes	= 1,
-		.nr_comp	= 2,
+		.components	= 2,
+		.depth		= { 8, 16 },
+		.sampling	= { { 1, 1 }, { 2, 2 } },
+		.multiplanar	= false,
 	}, {
 		.name		= "YUV 4:2:0 non-contiguous 2-planar, Y/CbCr",
 		.pixelformat	= V4L2_PIX_FMT_NV12M,
-		.depth		= { 8, 4 },
 		.color		= GSC_YUV420,
 		.yorder		= GSC_LSB_Y,
 		.corder		= GSC_CBCR,
-		.num_planes	= 2,
-		.nr_comp	= 2,
+		.components	= 2,
+		.depth		= { 8, 16 },
+		.sampling	= { { 1, 1 }, { 2, 2 } },
+		.multiplanar	= true,
 	}, {
 		.name		= "YUV 4:2:0 non-contiguous 3-planar, Y/Cb/Cr",
 		.pixelformat	= V4L2_PIX_FMT_YUV420M,
-		.depth		= { 8, 2, 2 },
 		.color		= GSC_YUV420,
 		.yorder		= GSC_LSB_Y,
 		.corder		= GSC_CBCR,
-		.num_planes	= 3,
-		.nr_comp	= 3,
+		.components	= 3,
+		.depth		= { 8, 8, 8 },
+		.sampling	= { { 1, 1 }, { 2, 2 }, { 2, 2 } },
+		.multiplanar	= true,
 	}, {
 		.name		= "YUV 4:2:0 non-contiguous 3-planar, Y/Cr/Cb",
 		.pixelformat	= V4L2_PIX_FMT_YVU420M,
-		.depth		= { 8, 2, 2 },
 		.color		= GSC_YUV420,
 		.yorder		= GSC_LSB_Y,
 		.corder		= GSC_CRCB,
-		.num_planes	= 3,
-		.nr_comp	= 3,
+		.components	= 3,
+		.depth		= { 8, 8, 8 },
+		.sampling	= { { 1, 1 }, { 2, 2 }, { 2, 2 } },
+		.multiplanar	= true,
 	}, {
 		.name		=
 			"YUV 4:2:0 non-contiguous 2-planar, Y/CbCr, tiled",
 		.pixelformat	= V4L2_PIX_FMT_NV12MT_16X16,
-		.depth		= { 8, 4 },
 		.color		= GSC_YUV420,
 		.yorder		= GSC_LSB_Y,
 		.corder		= GSC_CBCR,
-		.num_planes	= 2,
-		.nr_comp	= 2,
+		.components	= 2,
+		.depth		= { 8, 16 },
+		.sampling	= { { 1, 1 }, { 2, 2 } },
+		.multiplanar	= true,
 	},
 };
 
@@ -230,6 +247,13 @@ struct gsc_fmt *find_fmt(u32 *pixelformat, u32 *mbus_code, int index)
 	}
 	return def_fmt;
 
+}
+
+int gsc_get_fmt_num_planes(const struct gsc_fmt *fmt)
+{
+	if (fmt->multiplanar)
+		return fmt->components;
+	return 1;
 }
 
 void gsc_set_frame_size(struct gsc_frame *frame, int width, int height)
@@ -325,7 +349,8 @@ int gsc_enum_fmt_mplane(struct v4l2_fmtdesc *f)
 
 u32 get_plane_size(struct gsc_frame *frame, unsigned int plane)
 {
-	if (!frame || plane >= frame->fmt->num_planes) {
+	const int planes = frame->fmt->multiplanar ? frame->fmt->components : 1;
+	if (!frame || plane >= planes) {
 		gsc_err("Invalid argument");
 		return 0;
 	}
@@ -357,38 +382,43 @@ void gsc_set_prefbuf(struct gsc_dev *gsc, struct gsc_frame frm)
 
 	f_chk_addr = frm.addr.y;
 	f_chk_len = frm.payload[0];
-	if (frm.fmt->num_planes == 2) {
-		s_chk_addr = frm.addr.cb;
-		s_chk_len = frm.payload[1];
-	} else if (frm.fmt->num_planes == 3) {
-		u32 low_addr, low_plane, mid_addr, mid_plane, high_addr, high_plane;
-		u32 t_min, t_max;
+	if (frm.fmt->multiplanar) {
+		if (frm.fmt->components == 2) {
+			s_chk_addr = frm.addr.cb;
+			s_chk_len = frm.payload[1];
+		} else if (frm.fmt->components == 3) {
+			u32 low_addr, low_plane, mid_addr, mid_plane, high_addr,
+				high_plane;
+			u32 t_min, t_max;
 
-		t_min = min3(frm.addr.y, frm.addr.cb, frm.addr.cr);
-		low_addr = get_plane_info(frm, t_min, &low_plane);
-		t_max = max3(frm.addr.y, frm.addr.cb, frm.addr.cr);
-		high_addr = get_plane_info(frm, t_max, &high_plane);
+			t_min = min3(frm.addr.y, frm.addr.cb, frm.addr.cr);
+			low_addr = get_plane_info(frm, t_min, &low_plane);
+			t_max = max3(frm.addr.y, frm.addr.cb, frm.addr.cr);
+			high_addr = get_plane_info(frm, t_max, &high_plane);
 
-		mid_plane = 3 - (low_plane + high_plane);
-		if (mid_plane == 0)
-			mid_addr = frm.addr.y;
-		else if (mid_plane == 1)
-			mid_addr = frm.addr.cb;
-		else if (mid_plane == 2)
-			mid_addr = frm.addr.cr;
-		else
-			return;
+			mid_plane = 3 - (low_plane + high_plane);
+			if (mid_plane == 0)
+				mid_addr = frm.addr.y;
+			else if (mid_plane == 1)
+				mid_addr = frm.addr.cb;
+			else if (mid_plane == 2)
+				mid_addr = frm.addr.cr;
+			else
+				return;
 
-		f_chk_addr = low_addr;
-		if (mid_addr + frm.payload[mid_plane] - low_addr >
-		    high_addr + frm.payload[high_plane] - mid_addr) {
-			f_chk_len = frm.payload[low_plane];
-			s_chk_addr = mid_addr;
-			s_chk_len = high_addr + frm.payload[high_plane] - mid_addr;
-		} else {
-			f_chk_len = mid_addr + frm.payload[mid_plane] - low_addr;
-			s_chk_addr = high_addr;
-			s_chk_len = frm.payload[high_plane];
+			f_chk_addr = low_addr;
+			if (mid_addr + frm.payload[mid_plane] - low_addr >
+			    high_addr + frm.payload[high_plane] - mid_addr) {
+				f_chk_len = frm.payload[low_plane];
+				s_chk_addr = mid_addr;
+				s_chk_len = high_addr +
+					frm.payload[high_plane] - mid_addr;
+			} else {
+				f_chk_len = mid_addr +
+					frm.payload[mid_plane] - low_addr;
+				s_chk_addr = high_addr;
+				s_chk_len = frm.payload[high_plane];
+			}
 		}
 	}
 	gsc_dbg("f_addr = 0x%08x, f_len = %d, s_addr = 0x%08x, s_len = %d\n",
@@ -452,8 +482,6 @@ int gsc_try_fmt_mplane(struct gsc_ctx *ctx, struct v4l2_format *f)
 		gsc_info("Image size has been modified from %dx%d to %dx%d",
 			 tmp_w, tmp_h, pix_mp->width, pix_mp->height);
 
-	pix_mp->num_planes = fmt->num_planes;
-
 	if (ctx->gsc_ctrls.csc_eq_mode->val)
 		ctx->gsc_ctrls.csc_eq->val =
 			(pix_mp->width >= 1280) ? 1 : 0;
@@ -462,14 +490,17 @@ int gsc_try_fmt_mplane(struct gsc_ctx *ctx, struct v4l2_format *f)
 	else	/* SD */
 		pix_mp->colorspace = V4L2_COLORSPACE_SMPTE170M;
 
+	pix_mp->num_planes = gsc_get_fmt_num_planes(fmt);
 
 	for (i = 0; i < pix_mp->num_planes; ++i) {
-		int bpl = (pix_mp->width * fmt->depth[i]) >> 3;
+		__u32 bpl = pix_mp->width *
+			(fmt->depth[i] / fmt->sampling[i][0]) / 8;
 		pix_mp->plane_fmt[i].bytesperline = bpl;
-		pix_mp->plane_fmt[i].sizeimage = bpl * pix_mp->height;
+		pix_mp->plane_fmt[i].sizeimage = pix_mp->height /
+			fmt->sampling[i][1];
 
 		gsc_dbg("[%d]: bpl: %d, sizeimage: %d",
-		    i, bpl, pix_mp->plane_fmt[i].sizeimage);
+			i, bpl,	pix_mp->plane_fmt[i].sizeimage);
 	}
 
 	return 0;
@@ -479,26 +510,29 @@ int gsc_g_fmt_mplane(struct gsc_ctx *ctx, struct v4l2_format *f)
 {
 	struct gsc_frame *frame;
 	struct v4l2_pix_format_mplane *pix_mp;
+	struct gsc_fmt *fmt;
 	int i;
 
 	frame = ctx_get_frame(ctx, f->type);
 	if (IS_ERR(frame))
 		return PTR_ERR(frame);
+	fmt = frame->fmt;
 
 	pix_mp = &f->fmt.pix_mp;
 
 	pix_mp->width		= frame->f_width;
 	pix_mp->height		= frame->f_height;
 	pix_mp->field		= V4L2_FIELD_NONE;
-	pix_mp->pixelformat	= frame->fmt->pixelformat;
+	pix_mp->pixelformat	= fmt->pixelformat;
 	pix_mp->colorspace	= V4L2_COLORSPACE_JPEG;
-	pix_mp->num_planes	= frame->fmt->num_planes;
+	pix_mp->num_planes	= gsc_get_fmt_num_planes(fmt);
 
 	for (i = 0; i < pix_mp->num_planes; ++i) {
-		pix_mp->plane_fmt[i].bytesperline = (frame->f_width *
-			frame->fmt->depth[i]) / 8;
-		pix_mp->plane_fmt[i].sizeimage = pix_mp->plane_fmt[i].bytesperline *
-			frame->f_height;
+		__u32 bpl = pix_mp->width *
+			(fmt->depth[i] / fmt->sampling[i][0]) / 8;
+		pix_mp->plane_fmt[i].bytesperline = bpl;
+		pix_mp->plane_fmt[i].sizeimage = pix_mp->height /
+			fmt->sampling[i][1];
 	}
 
 	return 0;
@@ -554,12 +588,12 @@ int gsc_try_crop(struct gsc_ctx *ctx, struct v4l2_crop *cr)
 	tmp_h = cr->c.height;
 
 	if (V4L2_TYPE_IS_OUTPUT(cr->type)) {
-		if ((is_yuv422(f->fmt->color) && f->fmt->nr_comp == 1) ||
+		if ((is_yuv422(f->fmt->color) && f->fmt->components == 1) ||
 		    is_rgb(f->fmt->color))
 			min_w = 32;
 		else
 			min_w = 64;
-		if ((is_yuv422(f->fmt->color) && f->fmt->nr_comp == 3) ||
+		if ((is_yuv422(f->fmt->color) && f->fmt->components == 3) ||
 		    is_yuv420(f->fmt->color))
 			min_h = 32;
 		else
@@ -941,11 +975,12 @@ void gsc_ctrls_delete(struct gsc_ctx *ctx)
 	}
 }
 
-/* The color format (nr_comp, num_planes) must be already configured. */
+/* The color format (components, multiplanar) must be already configured. */
 int gsc_prepare_addr(struct gsc_ctx *ctx, struct vb2_buffer *vb,
 			struct gsc_frame *frame, struct gsc_addr *addr)
 {
 	int ret = 0;
+	const struct gsc_fmt *fmt = frame->fmt;
 	u32 pix_size;
 
 	if (!vb) {
@@ -955,35 +990,44 @@ int gsc_prepare_addr(struct gsc_ctx *ctx, struct vb2_buffer *vb,
 
 	pix_size = frame->f_width * frame->f_height;
 
-	gsc_dbg("num_planes= %d, nr_comp= %d, pix_size= %d",
-		frame->fmt->num_planes, frame->fmt->nr_comp, pix_size);
+	gsc_dbg("components= %d, multiplanar=%d, pix_size= %d",
+		frame->fmt->components, (int)frame->fmt->multiplanar, pix_size);
 
 	addr->y = vb2_dma_contig_plane_dma_addr(vb, 0);
 
-	if (frame->fmt->num_planes == 1) {
-		switch (frame->fmt->nr_comp) {
+	if (!fmt->multiplanar) {
+		switch (frame->fmt->components) {
 		case 1:
 			addr->cb = 0;
 			addr->cr = 0;
 			break;
 		case 2:
 			/* decompose Y into Y/Cb */
-			addr->cb = (dma_addr_t)(addr->y + pix_size);
+			addr->cb = (dma_addr_t)(addr->y +
+				((pix_size * fmt->depth[0]) /
+				(fmt->sampling[0][0] *
+				 fmt->sampling[0][1] * 8)));
 			addr->cr = 0;
 			break;
 		case 3:
-			addr->cb = (dma_addr_t)(addr->y + pix_size);
-			addr->cr = (dma_addr_t)(addr->cb + (pix_size >> 2));
+			addr->cb = (dma_addr_t)(addr->y +
+				((pix_size * fmt->depth[0]) /
+				(fmt->sampling[0][0] *
+				 fmt->sampling[0][1] * 8)));
+			addr->cr = (dma_addr_t)(addr->cb +
+				((pix_size * fmt->depth[1]) /
+				(fmt->sampling[1][0] *
+				 fmt->sampling[1][1] * 8)));
 			break;
 		default:
 			gsc_err("Invalid the number of color planes");
 			return -EINVAL;
 		}
 	} else {
-		if (frame->fmt->num_planes >= 2)
+		if (frame->fmt->components >= 2)
 			addr->cb = vb2_dma_contig_plane_dma_addr(vb, 1);
 
-		if (frame->fmt->num_planes == 3)
+		if (frame->fmt->components == 3)
 			addr->cr = vb2_dma_contig_plane_dma_addr(vb, 2);
 	}
 

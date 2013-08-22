@@ -177,27 +177,27 @@ enum gsc_yuv_fmt {
 	((pad == GSC_PAD_SINK) ? &ctx->s_frame : &ctx->d_frame)
 /**
  * struct gsc_fmt - the driver's internal color format data
- * @mbus_code: Media Bus pixel code, -1 if not applicable
  * @name: format description
  * @pixelformat: the fourcc code for this format, 0 if not applicable
  * @yorder: Y/C order
  * @corder: Chrominance order control
- * @num_planes: number of physically non-contiguous data planes
- * @nr_comp: number of physically contiguous data planes
- * @depth: per plane driver's private 'number of bits per pixel'
- * @flags: flags indicating which operation mode format applies to
+ * @components: number of color components per pixel
+ * @depth: bit depth of each component
+ * @sampling: sampling frequency of each component, X and Y
+ * @multiplanar: 'true' if components are phsyically discontiguous
+ * @mbus_code: Media Bus pixel code, -1 if not applicable
  */
 struct gsc_fmt {
-	enum v4l2_mbus_pixelcode mbus_code;
 	char	*name;
 	u32	pixelformat;
 	u32	color;
 	u32	yorder;
 	u32	corder;
-	u16	num_planes;
-	u16	nr_comp;
+	u8	components;
 	u8	depth[VIDEO_MAX_PLANES];
-	u32	flags;
+	u8	sampling[VIDEO_MAX_PLANES][2];
+	bool	multiplanar;
+	enum	v4l2_mbus_pixelcode mbus_code;
 };
 
 /**
@@ -564,6 +564,7 @@ u32 get_plane_size(struct gsc_frame *fr, unsigned int plane);
 char gsc_total_fmts(void);
 struct gsc_fmt *get_format(int index);
 struct gsc_fmt *find_fmt(u32 *pixelformat, u32 *mbus_code, int index);
+int gsc_get_fmt_num_planes(const struct gsc_fmt *fmt);
 int gsc_enum_fmt_mplane(struct v4l2_fmtdesc *f);
 int gsc_try_fmt_mplane(struct gsc_ctx *ctx, struct v4l2_format *f);
 void gsc_set_frame_size(struct gsc_frame *frame, int width, int height);

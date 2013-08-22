@@ -349,7 +349,7 @@ static int gsc_output_s_fmt_mplane(struct file *file, void *fh,
 	struct gsc_ctx *ctx = gsc->out.ctx;
 	struct gsc_frame *frame;
 	struct v4l2_pix_format_mplane *pix;
-	int i, ret = 0;
+	int num_planes, i, ret = 0;
 
 	ret = gsc_output_try_fmt_mplane(file, fh, f);
 	if (ret) {
@@ -371,7 +371,8 @@ static int gsc_output_s_fmt_mplane(struct file *file, void *fh,
 		return -EINVAL;
 	}
 
-	for (i = 0; i < frame->fmt->num_planes; i++)
+	num_planes = gsc_get_fmt_num_planes(frame->fmt);
+	for (i = 0; i < num_planes; i++)
 		frame->payload[i] = pix->plane_fmt[i].sizeimage;
 
 	gsc_set_frame_size(frame, pix->width, pix->height);
@@ -649,9 +650,9 @@ static int gsc_out_queue_setup(struct vb2_queue *vq, const struct v4l2_format *f
 		return PTR_ERR(ffmt);
 	}
 
-	*num_planes = ffmt->num_planes;
+	*num_planes = gsc_get_fmt_num_planes(ffmt);
 
-	for (i = 0; i < ffmt->num_planes; i++) {
+	for (i = 0; i < *num_planes; i++) {
 		sizes[i] = get_plane_size(&ctx->s_frame, i);
 		allocators[i] = ctx->gsc_dev->alloc_ctx;
 	}
