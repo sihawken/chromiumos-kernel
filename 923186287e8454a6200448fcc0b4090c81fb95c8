@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAc3//3N0\u003d",
+        "filename": "drivers/platform/arm/chromeos_arm.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2013-08-22T17:38:22Z",
+      "side": 1,
+      "message": "Why do this as a union, if you\u0027re not going to look at the event_header?\n\nLooks like you might be just as well off folding in the prepare_event() code into elog_panic() here, since neither is very large and this added abstraction doesn\u0027t add much to readability.",
+      "revId": "923186287e8454a6200448fcc0b4090c81fb95c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAc3//3Ns\u003d",
+        "filename": "drivers/platform/arm/chromeos_arm.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 193,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2013-08-22T17:38:22Z",
+      "side": 1,
+      "message": "As mentioned on previous patch set, it\u0027s unfortunate that these bindings didn\u0027t get caught in time since we need to live with it not using standard conventions now. It\u0027s not a big deal though, just unfortunate.",
+      "revId": "923186287e8454a6200448fcc0b4090c81fb95c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
