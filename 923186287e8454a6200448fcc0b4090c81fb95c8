@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAc3//3EU\u003d",
+        "filename": "drivers/platform/arm/chromeos_arm.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1000185
+      },
+      "writtenOn": "2013-08-22T18:45:56Z",
+      "side": 1,
+      "message": "A pointer to the header part is actually what I\u0027m passing to elog_prepare_event. I used the union to make sure the header pointer was valid (alignment and all that) and to make sure there was still enough space for the data part. Per your comment I\u0027ll check this in and we can figure out what more to do with it, if anything, on 3.8.",
+      "parentUuid": "AAAAc3//3N0\u003d",
+      "revId": "923186287e8454a6200448fcc0b4090c81fb95c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAc3//3Ns\u003d",
         "filename": "drivers/platform/arm/chromeos_arm.c",
         "patchSetId": 3
