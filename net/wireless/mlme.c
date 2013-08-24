@@ -238,6 +238,14 @@ void cfg80211_send_assoc_timeout(struct net_device *dev, const u8 *addr)
 }
 EXPORT_SYMBOL(cfg80211_send_assoc_timeout);
 
+void cfg80211_assoc_timeout(struct net_device *dev, struct cfg80211_bss *bss)
+{
+	cfg80211_send_assoc_timeout(dev, bss->bssid);
+	cfg80211_unhold_bss(bss_from_pub(bss));
+	cfg80211_put_bss(bss);
+}
+EXPORT_SYMBOL(cfg80211_assoc_timeout);
+
 void cfg80211_michael_mic_failure(struct net_device *dev, const u8 *addr,
 				  enum nl80211_key_type key_type, int key_id,
 				  const u8 *tsc, gfp_t gfp)
@@ -302,6 +310,9 @@ int __cfg80211_mlme_auth(struct cfg80211_registered_device *rdev,
 		return -ENOENT;
 
 	err = rdev->ops->auth(&rdev->wiphy, dev, &req);
+
+	if (!err)
+		cfg80211_hold_bss(bss_from_pub(req.bss));
 
 	cfg80211_put_bss(req.bss);
 	return err;
@@ -398,7 +409,9 @@ int __cfg80211_mlme_assoc(struct cfg80211_registered_device *rdev,
 
 	err = rdev->ops->assoc(&rdev->wiphy, dev, &req);
 
-	if (err) {
+	if (!err)
+		cfg80211_hold_bss(bss_from_pub(req.bss));
+	else {
 		if (was_connected)
 			wdev->sme_state = CFG80211_SME_CONNECTED;
 		cfg80211_put_bss(req.bss);

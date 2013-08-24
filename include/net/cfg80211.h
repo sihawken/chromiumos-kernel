@@ -2826,6 +2826,15 @@ void cfg80211_send_rx_assoc(struct net_device *dev, struct cfg80211_bss *bss,
 void cfg80211_send_assoc_timeout(struct net_device *dev, const u8 *addr);
 
 /**
+ * cfg80211_assoc_timeout - notification of timed out association
+ * @dev: network device
+ * @bss: the BSS struct association was requested for
+ *
+ * This function may sleep.
+ */
+void cfg80211_assoc_timeout(struct net_device *dev, struct cfg80211_bss *bss);
+
+/**
  * cfg80211_send_deauth - notification of processed deauthentication
  * @dev: network device
  * @buf: deauthentication frame (header + body)
