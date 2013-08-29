@@ -1,0 +1,34 @@
+/*
+ * Google Snow Rev 0-3 board device tree source
+ *
+ * Copyright (c) 2012 Google, Inc
+ *
+ * This program is free software; you can redistribute it and/or modify
+ * it under the terms of the GNU General Public License version 2 as
+ * published by the Free Software Foundation.
+ */
+
+/dts-v1/;
+/include/ "exynos5250.dtsi"
+/include/ "cros5250-common.dtsi"
+/include/ "exynos5250-snow.dtsi"
+
+/ {
+	model = "Google Snow Rev 0-3";
+
+	/*
+	 * Define with revisions this tree is compatible with.
+	 * - Any real boards in the field will report "google,snow", since
+	 *   older U-Boots don't look for a revision specific device tree.
+	 *   Real boards whose U-Boots have been updated might specific a
+	 *   revision.
+	 * - We put an ugly "google,snow-any" here to provide the kernel a way
+	 *   to test for any snow device.
+	 * - Proactively add -rev5 and -rev6 so that if we end up with
+	 *   -rev5/-rev6 boards then old kernel will at least mostly work.
+	 *   If we ever added a real -rev5/-rev6 dts file we'd remove these.
+	 */
+	compatible = "google,snow", "google,snow-rev0", "google,snow-rev1",
+		"google,snow-rev2", "google,snow-rev3",
+		"google,snow-any", "samsung,exynos5250";
+};
