@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "52d0290f_a17c1e77",
+        "filename": "drivers/media/video/exynos/gsc/gsc-m2m.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1001226
+      },
+      "writtenOn": "2013-08-30T21:15:49Z",
+      "side": 1,
+      "message": "Can we make this return 0 on success, like everything else in this file?  (And just check against 0 below)",
+      "revId": "7430523b50616339b8c1d5cb092e02ff48c2bf29",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
