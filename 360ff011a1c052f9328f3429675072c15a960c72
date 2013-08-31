@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7299ad82_78457951",
+        "filename": "arch/arm/boot/dts/exynos5250-snow-rev3.dts",
+        "patchSetId": 2
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2013-08-31T19:16:04Z",
+      "side": 1,
+      "message": "*specify",
+      "revId": "360ff011a1c052f9328f3429675072c15a960c72",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7299ad82_5840b542",
+        "filename": "arch/arm/boot/dts/exynos5250-snow-rev3.dts",
+        "patchSetId": 2
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2013-08-31T19:16:04Z",
+      "side": 1,
+      "message": "These should be sorted from specific to generic, and I don\u0027t think it makes sense to enumerate the -rev versions that aren\u0027t actually used on products here. I think that means the order should be: snow-rev3, snow, snow-any, exynos.",
+      "revId": "360ff011a1c052f9328f3429675072c15a960c72",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7299ad82_98293d9a",
+        "filename": "arch/arm/boot/dts/exynos5250-snow-rev4.dts",
+        "patchSetId": 2
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2013-08-31T19:16:04Z",
+      "side": 1,
+      "message": "I don\u0027t think there\u0027s much purpose in this since we would need a new firmware for those anyway to pick the right device tree. We also don\u0027t know if it\u0027ll actually be compatible.",
+      "revId": "360ff011a1c052f9328f3429675072c15a960c72",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
