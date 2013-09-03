@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "529e696d_ba799586",
+        "filename": "drivers/input/touchscreen/atmel_mxt_ts.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 2766,
+      "author": {
+        "id": 1000016
+      },
+      "writtenOn": "2013-09-03T18:29:53Z",
+      "side": 1,
+      "message": "isn\u0027t the registration a bit too early ?\nwhat will happen if the filter callback is triggered before we are done with mxt_initialize_async() ?\nshould we put the registration there ?",
+      "revId": "b60951b951efa32f718b56b664ce134343e696a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7299ad82_e6fc6656",
+        "filename": "drivers/input/touchscreen/atmel_mxt_ts.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 3145,
+      "author": {
+        "id": 1000016
+      },
+      "writtenOn": "2013-09-03T18:29:53Z",
+      "side": 1,
+      "message": "I\u0027m under the impression the code would be simpler by doing one input_handler per instance rather than a single input_handler and one mxt_lid_listener per instance.",
+      "revId": "b60951b951efa32f718b56b664ce134343e696a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f2d3dd44_f63560ef",
+        "filename": "drivers/input/touchscreen/atmel_mxt_ts.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 3162,
+      "author": {
+        "id": 1000016
+      },
+      "writtenOn": "2013-09-03T18:29:53Z",
+      "side": 1,
+      "message": "you are supposed to use \"list_for_each_safe\" rather than list_for_each when using list_del, aren\u0027t you ?",
+      "revId": "b60951b951efa32f718b56b664ce134343e696a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
