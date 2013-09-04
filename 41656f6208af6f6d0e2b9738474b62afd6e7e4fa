@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "328bb571_aaa3c3aa",
+        "filename": "drivers/input/touchscreen/atmel_mxt_ts.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 3047,
+      "author": {
+        "id": 1000016
+      },
+      "writtenOn": "2013-09-04T15:40:23Z",
+      "side": 1,
+      "message": "I would use pr_debug() here\nor at most pr_info() if you feel this trace is always useful.",
+      "revId": "41656f6208af6f6d0e2b9738474b62afd6e7e4fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b2296521_f7021ad4",
+        "filename": "drivers/input/touchscreen/atmel_mxt_ts.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 3093,
+      "author": {
+        "id": 1000016
+      },
+      "writtenOn": "2013-09-04T15:40:23Z",
+      "side": 1,
+      "message": "nit: pr_warn is too severe here\nyou probably want pr_info()",
+      "revId": "41656f6208af6f6d0e2b9738474b62afd6e7e4fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b2296521_d7fd9e9e",
+        "filename": "drivers/input/touchscreen/atmel_mxt_ts.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 3128,
+      "author": {
+        "id": 1000016
+      },
+      "writtenOn": "2013-09-04T15:40:23Z",
+      "side": 1,
+      "message": "I don\u0027t think it\u0027s safe to call input_unregister_handler if lid_handler failed to initialized or was not initialized.",
+      "revId": "41656f6208af6f6d0e2b9738474b62afd6e7e4fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
