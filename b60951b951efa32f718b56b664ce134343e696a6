@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "721c4dfb_7a27d9c4",
+        "filename": "drivers/input/touchscreen/atmel_mxt_ts.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 2766,
+      "author": {
+        "id": 1001126
+      },
+      "writtenOn": "2013-09-04T02:04:42Z",
+      "side": 1,
+      "message": "Yes, you are right. Done.",
+      "parentUuid": "529e696d_ba799586",
+      "revId": "b60951b951efa32f718b56b664ce134343e696a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7299ad82_e6fc6656",
         "filename": "drivers/input/touchscreen/atmel_mxt_ts.c",
         "patchSetId": 1
@@ -36,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "124231dc_2527fa2c",
+        "filename": "drivers/input/touchscreen/atmel_mxt_ts.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 3145,
+      "author": {
+        "id": 1001126
+      },
+      "writtenOn": "2013-09-04T02:04:42Z",
+      "side": 1,
+      "message": "Yes, I have modified the code to make it per instance.",
+      "parentUuid": "7299ad82_e6fc6656",
+      "revId": "b60951b951efa32f718b56b664ce134343e696a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f2d3dd44_f63560ef",
         "filename": "drivers/input/touchscreen/atmel_mxt_ts.c",
         "patchSetId": 1
@@ -47,6 +83,24 @@
       "writtenOn": "2013-09-03T18:29:53Z",
       "side": 1,
       "message": "you are supposed to use \"list_for_each_safe\" rather than list_for_each when using list_del, aren\u0027t you ?",
+      "revId": "b60951b951efa32f718b56b664ce134343e696a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "323d754d_e00ca251",
+        "filename": "drivers/input/touchscreen/atmel_mxt_ts.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 3162,
+      "author": {
+        "id": 1001126
+      },
+      "writtenOn": "2013-09-04T02:04:42Z",
+      "side": 1,
+      "message": "Removed as now it is per instance.",
+      "parentUuid": "f2d3dd44_f63560ef",
       "revId": "b60951b951efa32f718b56b664ce134343e696a6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
