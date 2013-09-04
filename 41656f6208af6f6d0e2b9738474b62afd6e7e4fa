@@ -36,6 +36,40 @@
     },
     {
       "key": {
+        "uuid": "32649599_91815e91",
+        "filename": "drivers/input/touchscreen/atmel_mxt_ts.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 3097,
+      "author": {
+        "id": 1000298
+      },
+      "writtenOn": "2013-09-04T23:56:39Z",
+      "side": 1,
+      "message": "Add data-\u003eT9_ctrl_valid \u003d true; here for completeness.",
+      "revId": "41656f6208af6f6d0e2b9738474b62afd6e7e4fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "32649599_b186e2a4",
+        "filename": "drivers/input/touchscreen/atmel_mxt_ts.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 3100,
+      "author": {
+        "id": 1000298
+      },
+      "writtenOn": "2013-09-04T23:56:39Z",
+      "side": 1,
+      "message": "Add data-\u003eT9_ctrl_valid \u003d true; here for completeness.",
+      "revId": "41656f6208af6f6d0e2b9738474b62afd6e7e4fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b2296521_d7fd9e9e",
         "filename": "drivers/input/touchscreen/atmel_mxt_ts.c",
         "patchSetId": 2
