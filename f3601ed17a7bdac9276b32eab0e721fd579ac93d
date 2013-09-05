@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "d218992e_9511c468",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1001126
+      },
+      "writtenOn": "2013-09-05T06:12:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f25d9dd3_8f7cdd28",
+      "revId": "f3601ed17a7bdac9276b32eab0e721fd579ac93d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f25d9dd3_cf82d5fd",
         "filename": "drivers/input/touchscreen/atmel_mxt_ts.c",
         "patchSetId": 3
@@ -36,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "92f9c100_db0d33ba",
+        "filename": "drivers/input/touchscreen/atmel_mxt_ts.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 3099,
+      "author": {
+        "id": 1001126
+      },
+      "writtenOn": "2013-09-05T06:12:06Z",
+      "side": 1,
+      "message": "Added 2 lines above.",
+      "parentUuid": "f25d9dd3_cf82d5fd",
+      "revId": "f3601ed17a7bdac9276b32eab0e721fd579ac93d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "12695174_1021eac6",
         "filename": "drivers/input/touchscreen/atmel_mxt_ts.c",
         "patchSetId": 3
@@ -47,6 +83,24 @@
       "writtenOn": "2013-09-05T04:15:16Z",
       "side": 1,
       "message": "Still looking for data-\u003eT9_ctrl_valid \u003d true; here",
+      "revId": "f3601ed17a7bdac9276b32eab0e721fd579ac93d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d218992e_75022821",
+        "filename": "drivers/input/touchscreen/atmel_mxt_ts.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 3102,
+      "author": {
+        "id": 1001126
+      },
+      "writtenOn": "2013-09-05T06:12:06Z",
+      "side": 1,
+      "message": "same above.",
+      "parentUuid": "12695174_1021eac6",
       "revId": "f3601ed17a7bdac9276b32eab0e721fd579ac93d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
