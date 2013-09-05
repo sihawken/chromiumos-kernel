@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f25d9dd3_8f7cdd28",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000298
+      },
+      "writtenOn": "2013-09-05T04:15:16Z",
+      "side": 1,
+      "message": "Nit.\n\nThe commit message format for this driver has been, informally : \n\nCHROMIUM: Input: atmel_mxt_ts -",
+      "revId": "f3601ed17a7bdac9276b32eab0e721fd579ac93d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f25d9dd3_cf82d5fd",
+        "filename": "drivers/input/touchscreen/atmel_mxt_ts.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 3099,
+      "author": {
+        "id": 1000298
+      },
+      "writtenOn": "2013-09-05T04:15:16Z",
+      "side": 1,
+      "message": "Add \ndata-\u003eT9_ctrl_valid \u003d true;",
+      "revId": "f3601ed17a7bdac9276b32eab0e721fd579ac93d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "12695174_1021eac6",
+        "filename": "drivers/input/touchscreen/atmel_mxt_ts.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 3102,
+      "author": {
+        "id": 1000298
+      },
+      "writtenOn": "2013-09-05T04:15:16Z",
+      "side": 1,
+      "message": "Still looking for data-\u003eT9_ctrl_valid \u003d true; here",
+      "revId": "f3601ed17a7bdac9276b32eab0e721fd579ac93d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
