@@ -48,7 +48,9 @@ static int s5p_hub_control(
 )
 {
 #ifdef CONFIG_USB_EHCI_S5P_HSIC_RESET
+	struct ehci_hcd *ehci = hcd_to_ehci (hcd);
 	u32 hsic_ctrl;
+	u32 tmp;
 
 	/* Note, below qualified with wIndex == 2 as this port (HSIC0) is
 	 * the one which root hub sees disconnected and requires additional
@@ -56,18 +58,33 @@ static int s5p_hub_control(
 	 */
 	if (typeReq == SetPortFeature && wValue == USB_PORT_FEAT_RESET &&
 	    wIndex == 2) {
-		hsic_ctrl = readl(EXYNOS5_PHY_HSIC_CTRL1);
-		hsic_ctrl |= HSIC_CTRL_PHYSWRST;
-		writel(hsic_ctrl, EXYNOS5_PHY_HSIC_CTRL1);
-		writel(hsic_ctrl, EXYNOS5_PHY_HSIC_CTRL2);
-		udelay(10);
-		hsic_ctrl &= ~(HSIC_CTRL_PHYSWRST);
-		writel(hsic_ctrl, EXYNOS5_PHY_HSIC_CTRL1);
-		writel(hsic_ctrl, EXYNOS5_PHY_HSIC_CTRL2);
-		udelay(200);
+		tmp = ehci->regs->port_status[(wIndex & 0xff) -1];
 		dev_info(hcd->self.controller,
-			 "%s:%d resetting HSIC port phys DONE\n",
-			 __func__, __LINE__);
+			 "%s:%d port_status = %x\\n",
+			  __func__, __LINE__, tmp);
+		/*
+		 * Why to force phy reset everytime there's a PORT_RESET
+		 * request ?
+		 * Right now just confine this to any Port_Reset timeout case,
+		 * or our original failure case, wherein Port_Power=1
+		 * and Port_Enable=0; since those are the errors we currently
+		 * observe apart from the case when Port_Reset itself fails.
+		 */
+		if (tmp & PORT_RESET ||
+		    ((tmp & PORT_POWER) && !(tmp & PORT_PE))) {
+			hsic_ctrl = readl(EXYNOS5_PHY_HSIC_CTRL1);
+			hsic_ctrl |= HSIC_CTRL_PHYSWRST;
+			writel(hsic_ctrl, EXYNOS5_PHY_HSIC_CTRL1);
+			writel(hsic_ctrl, EXYNOS5_PHY_HSIC_CTRL2);
+			udelay(10);
+			hsic_ctrl &= ~(HSIC_CTRL_PHYSWRST);
+			writel(hsic_ctrl, EXYNOS5_PHY_HSIC_CTRL1);
+			writel(hsic_ctrl, EXYNOS5_PHY_HSIC_CTRL2);
+			udelay(200);
+			dev_info(hcd->self.controller,
+				 "%s:%d resetting HSIC port phys DONE\n",
+				 __func__, __LINE__);
+		}
 	}
 #endif
 	return ehci_hub_control(hcd, typeReq, wValue, wIndex, buf, wLength);
