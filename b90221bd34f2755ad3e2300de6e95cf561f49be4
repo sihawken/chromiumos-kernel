@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "07811117_076c1636",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1001027
+      },
+      "writtenOn": "2013-09-12T11:16:51Z",
+      "side": 1,
+      "message": "So this is driver specific problem?",
+      "revId": "b90221bd34f2755ad3e2300de6e95cf561f49be4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c772991f_45dfea57",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1001027
+      },
+      "writtenOn": "2013-09-12T11:16:51Z",
+      "side": 1,
+      "message": "Please explain why this is done and why it works.",
+      "revId": "b90221bd34f2755ad3e2300de6e95cf561f49be4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "07811117_27711a0f",
+        "filename": "drivers/media/video/s5p-mfc/s5p_mfc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 342,
+      "author": {
+        "id": 1001027
+      },
+      "writtenOn": "2013-09-12T11:16:51Z",
+      "side": 1,
+      "message": "Why this distinction is important and we can\u0027t always use one or the other?",
+      "revId": "b90221bd34f2755ad3e2300de6e95cf561f49be4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
