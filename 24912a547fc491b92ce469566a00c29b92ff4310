@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "07811117_0ab6dbf0",
+        "filename": "drivers/media/video/s5p-mfc/s5p_mfc.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 283,
+      "author": {
+        "id": 1001027
+      },
+      "writtenOn": "2013-09-13T04:40:45Z",
+      "side": 1,
+      "message": "I don\u0027t think we need IS_MFCV6() check here? We do this for VP8, no matter the version. Also please refer to the explanation in handle_frame here as well why we have this if.\n\nI hate having those ifs by the way, ideally we\u0027d have a helper function for getting y_addr and frame_type and this code shouldn\u0027t bother with this... But I don\u0027t see a tidy way of doing that yet.",
+      "revId": "24912a547fc491b92ce469566a00c29b92ff4310",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "47878929_4c2e2fb7",
+        "filename": "drivers/media/video/s5p-mfc/s5p_mfc.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 348,
+      "author": {
+        "id": 1001027
+      },
+      "writtenOn": "2013-09-13T04:40:45Z",
+      "side": 1,
+      "message": "For MFC \u003e\u003d6 ?",
+      "revId": "24912a547fc491b92ce469566a00c29b92ff4310",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
