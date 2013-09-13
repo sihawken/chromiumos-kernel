@@ -19,6 +19,40 @@
     },
     {
       "key": {
+        "uuid": "07811117_0acfbb78",
+        "filename": "drivers/media/video/s5p-mfc/s5p_mfc.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 342,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2013-09-13T03:38:24Z",
+      "side": 1,
+      "message": "nit: It seems /* should be in a stand alone line according to https://www.kernel.org/doc/Documentation/CodingStyle.",
+      "revId": "816289aec7ba9d6682eef2116b5f0ad8bb2dd222",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "07811117_2ad47f0a",
+        "filename": "drivers/media/video/s5p-mfc/s5p_mfc.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 343,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2013-09-13T03:38:24Z",
+      "side": 1,
+      "message": "nit: \"Incase\" or \"In case\"?",
+      "revId": "816289aec7ba9d6682eef2116b5f0ad8bb2dd222",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c772991f_457e0a21",
         "filename": "drivers/media/video/s5p-mfc/s5p_mfc.c",
         "patchSetId": 2
