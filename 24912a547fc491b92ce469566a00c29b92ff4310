@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "87f8a1d3_a3ec3a3d",
+        "filename": "drivers/media/video/s5p-mfc/s5p_mfc.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 283,
+      "author": {
+        "id": 1001497
+      },
+      "writtenOn": "2013-09-13T04:47:20Z",
+      "side": 1,
+      "message": "MFC v7 onwards there is no delay in Vp8 display frame.\nSo isn\u0027t it better to use this for V6 only?",
+      "parentUuid": "07811117_0ab6dbf0",
+      "revId": "24912a547fc491b92ce469566a00c29b92ff4310",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "47878929_4c2e2fb7",
         "filename": "drivers/media/video/s5p-mfc/s5p_mfc.c",
         "patchSetId": 3
@@ -30,6 +48,24 @@
       "writtenOn": "2013-09-13T04:40:45Z",
       "side": 1,
       "message": "For MFC \u003e\u003d6 ?",
+      "revId": "24912a547fc491b92ce469566a00c29b92ff4310",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c772991f_25982e67",
+        "filename": "drivers/media/video/s5p-mfc/s5p_mfc.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 348,
+      "author": {
+        "id": 1001497
+      },
+      "writtenOn": "2013-09-13T04:47:20Z",
+      "side": 1,
+      "message": "The one frame delay in Vp8 is only there in MFC v6. MFC v7 there is no delay.",
+      "parentUuid": "47878929_4c2e2fb7",
       "revId": "24912a547fc491b92ce469566a00c29b92ff4310",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
