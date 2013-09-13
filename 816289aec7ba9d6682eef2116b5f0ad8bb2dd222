@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "47878929_ec70c3d6",
+        "filename": "drivers/media/video/s5p-mfc/s5p_mfc.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 342,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2013-09-13T03:30:28Z",
+      "side": 1,
+      "message": "nit: please align the paragraph to 80 chars",
+      "revId": "816289aec7ba9d6682eef2116b5f0ad8bb2dd222",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c772991f_457e0a21",
+        "filename": "drivers/media/video/s5p-mfc/s5p_mfc.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 351,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2013-09-13T03:30:28Z",
+      "side": 1,
+      "message": "nit: */ should be in the next line according to https://www.kernel.org/doc/Documentation/CodingStyle.",
+      "revId": "816289aec7ba9d6682eef2116b5f0ad8bb2dd222",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
