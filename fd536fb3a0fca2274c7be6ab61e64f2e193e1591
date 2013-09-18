@@ -33,6 +33,24 @@
       "revId": "fd536fb3a0fca2274c7be6ab61e64f2e193e1591",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "64356bd1_210798e6",
+        "filename": "net/wireless/sme.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 903,
+      "author": {
+        "id": 1002256
+      },
+      "writtenOn": "2013-09-18T23:52:53Z",
+      "side": 1,
+      "message": "Wouldn\u0027t it be a fairly frequent occurrence?  SME holds bss\u0027s for 15sec while wpa_s holds them for 180sec ... so if the scan result is more than 15sec old, it would not be available here to  cfg80211_hold_bss()\n\nI think the mwifiex driver does something similar with a call to cfg80211_get_bss() in mwifiex_cfg80211_assoc() around drivers/net/wireless/mwifiex/cfg80211.c line 1194 ... except it queues up a scan if the bss is not found, or continues the association if it is found ... and this code is called fairly directly as a result of the call to the driver\u0027s connect()",
+      "parentUuid": "841a5f65_53d94471",
+      "revId": "fd536fb3a0fca2274c7be6ab61e64f2e193e1591",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
