@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c42537aa_d3c1ccce",
+        "filename": "net/wireless/sme.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 499,
+      "author": {
+        "id": 1002256
+      },
+      "writtenOn": "2013-09-18T23:08:52Z",
+      "side": 1,
+      "message": "As pstew reasonably pointed out, this is probably the most unusual part of this CL ... thinking about it a little further, the reason I did not just remove call to cfg80211_hold_bss() here was because without another patch, mac80211 connections will expect to hold the bss here, and may not yet have a hold on the bss.  After the hold is acquired earlier by mac80211, we may prefer to drop this atomic_read and cfg80211_hold_bss() from __cfg80211_connect_result()",
+      "revId": "fd536fb3a0fca2274c7be6ab61e64f2e193e1591",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
