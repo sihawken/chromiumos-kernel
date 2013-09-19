@@ -69,6 +69,24 @@
       "revId": "fd536fb3a0fca2274c7be6ab61e64f2e193e1591",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c42537aa_a1c1463d",
+        "filename": "net/wireless/sme.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 903,
+      "author": {
+        "id": 1002256
+      },
+      "writtenOn": "2013-09-19T00:34:51Z",
+      "side": 1,
+      "message": "Yeah .. I was just pondering the atomic_read again while refining the upstream version of this patch\n\nbzhao: Can you tell me if the while (1) loop in mwifiex_cfg80211_assoc() would wait for scan results if cfg80211_get_bss() did not find the bss in SME or would it exit quickly in a way that lets userspace know that no scan results were found?  I see it launches a scan, but I am unclear whether the driver will then proceed to connect based on those scan results, or if it will expect userspace to issue another connect attempt after the scan completes?",
+      "parentUuid": "243ff3b6_106e24bc",
+      "revId": "fd536fb3a0fca2274c7be6ab61e64f2e193e1591",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
