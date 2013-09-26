@@ -362,6 +362,13 @@
 		};
 	};
 
+	i2c@12C80000 {
+		anx7808-ddc@52 {
+			compatible = "analogix,anx7808-ddc";
+			reg = <0x52>;
+		};
+	};
+
 	i2c@12CD0000 {
 		ps8622-bridge@8 {
 			compatible = "parade,ps8622";
