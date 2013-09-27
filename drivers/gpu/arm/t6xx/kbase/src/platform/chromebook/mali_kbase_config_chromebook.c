@@ -581,6 +581,7 @@ static ssize_t mali_sysfs_set_clock(struct device *dev,
 	struct kbase_device *kbdev = dev_get_drvdata(dev);
 	struct exynos_context *platform;
 	unsigned int tmp = 0, freq = 0 ;
+	int level;
 
 	if (!kbdev) {
 		pr_err("%s: no kbdev\n", __func__);
@@ -597,7 +598,6 @@ static ssize_t mali_sysfs_set_clock(struct device *dev,
 		return -ENODEV;
 	}
 
-	/* TODO(dianders) need to be more careful fiddling voltage+clock */
 	if (sysfs_streq("533", buf)) {
 		freq = 533;
 	} else if (sysfs_streq("450", buf)) {
@@ -616,10 +616,14 @@ static ssize_t mali_sysfs_set_clock(struct device *dev,
 		pr_err("%s: invalid value\n", __func__);
 		return -ENOENT;
 	}
+	level = kbase_platform_dvfs_get_level(freq);
+	if (level < 0) {
+		pr_err("%s: Can't map freq %d to level\n", __func__, freq);
+		return -ENOENT;
+	}
 
 	pr_info("aclk400 %u\n", (unsigned int)clk_get_rate(platform->sclk_g3d));
-	kbase_platform_dvfs_set_level(kbdev,
-		kbase_platform_dvfs_get_level(freq));
+	kbase_platform_dvfs_set_level(kbdev, level);
 	/* Waiting for clock is stable */
 	do {
 		tmp = __raw_readl(EXYNOS5_CLKDIV_STAT_TOP0);
@@ -1337,9 +1341,9 @@ struct mali_dvfs_info {
 /* TODO(sleffler) should be const but for voltage */
 static struct mali_dvfs_info mali_dvfs_infotbl[MALI_DVFS_STEP] = {
 #if (MALI_DVFS_STEP == 7)
-	{ 912500, 100,  0,  60, DVFS_TIME_TO_CNT(750), DVFS_TIME_TO_CNT(2000)},
-	{ 925000, 160, 40,  75, DVFS_TIME_TO_CNT(750), DVFS_TIME_TO_CNT(2000)},
-	{1025000, 266, 65,  85, DVFS_TIME_TO_CNT(1000), DVFS_TIME_TO_CNT(3000)},
+	{ 912500, 100,  0,   0, DVFS_TIME_TO_CNT(0), DVFS_TIME_TO_CNT(0)},
+	{ 925000, 160,  0,   0, DVFS_TIME_TO_CNT(0), DVFS_TIME_TO_CNT(0)},
+	{1025000, 266,  0,  85, DVFS_TIME_TO_CNT(1000), DVFS_TIME_TO_CNT(3000)},
 	{1075000, 350, 65,  85, DVFS_TIME_TO_CNT(750), DVFS_TIME_TO_CNT(1500)},
 	{1125000, 400, 65,  85, DVFS_TIME_TO_CNT(750), DVFS_TIME_TO_CNT(1500)},
 	{1150000, 450, 65,  90, DVFS_TIME_TO_CNT(1000), DVFS_TIME_TO_CNT(1500)},
