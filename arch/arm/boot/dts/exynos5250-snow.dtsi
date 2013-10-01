@@ -137,6 +137,16 @@
 		};
 	};
 
+	i2c@12C70000 {
+		trackpad {
+			reg = <0x67>;
+			compatible = "cypress,cyapa";
+			interrupts = <10 0>;
+			interrupt-parent = <&wakeup_eint>;
+			wakeup-source;
+		};
+	};
+
 	dwmmc2@12220000 {
 		disable-mmc;
 	};
