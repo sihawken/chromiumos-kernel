@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "5eb4b8dd_c38cbcc9",
+        "filename": "drivers/media/video/s5p-mfc/s5p_mfc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 425,
+      "author": {
+        "id": 1001498
+      },
+      "writtenOn": "2013-10-22T06:19:53Z",
+      "side": 1,
+      "message": "I think we still need the whole of if() check in case of non-h264 and non-vp8 cases. For mpeg4, where packedPB cases arise.\nCan we make it\n if ((ctx-\u003ecodec_mode !\u003d S5P_MFC_CODEC_H264_DEC) \u0026\u0026 (ctx-\u003ecodec_mode !\u003d S5P_MFC_CODEC_VP8_DEC))",
+      "revId": "757c0ac5e6768719322bb02e3e064900f8ff045d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "fe0bac5e_db8c69c9",
         "filename": "drivers/media/video/s5p-mfc/s5p_mfc.c",
         "patchSetId": 1
