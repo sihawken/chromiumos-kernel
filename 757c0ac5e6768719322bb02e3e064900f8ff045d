@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "fe248cf4_2d847964",
+        "filename": "drivers/media/video/s5p-mfc/s5p_mfc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 425,
+      "author": {
+        "id": 1001027
+      },
+      "writtenOn": "2013-10-22T06:24:41Z",
+      "side": 1,
+      "message": "So perhaps just if codec_mode \u003d\u003d S5P_MFC_CODEC_MPEG4_DEC ? Is it only MPEG4?\n\nBy the way, what about S5P_MFC_CODEC_H264_MVC_DEC?",
+      "parentUuid": "5eb4b8dd_c38cbcc9",
+      "revId": "757c0ac5e6768719322bb02e3e064900f8ff045d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "fe0bac5e_db8c69c9",
         "filename": "drivers/media/video/s5p-mfc/s5p_mfc.c",
         "patchSetId": 1
