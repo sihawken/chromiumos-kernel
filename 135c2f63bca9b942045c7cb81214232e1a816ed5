@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "def26816_deb7e5c6",
+        "filename": "drivers/regulator/s5m8767.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 195,
+      "author": {
+        "id": 1000016
+      },
+      "writtenOn": "2013-10-23T23:36:12Z",
+      "side": 1,
+      "message": "nit: whitespace !",
+      "revId": "135c2f63bca9b942045c7cb81214232e1a816ed5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
