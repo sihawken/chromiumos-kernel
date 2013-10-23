@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "de46e8ef_3ec06939",
+        "filename": "drivers/power/Makefile",
+        "patchSetId": 2
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1001485
+      },
+      "writtenOn": "2013-10-23T12:06:40Z",
+      "side": 1,
+      "message": "Hi Todd, what does if do ?\nI cherry-picked this change to factory branch and the resulting kernel has no cros_ec-charger available...",
+      "revId": "b9db946c8aa403955f1182ea0fb74236c5de9df5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
