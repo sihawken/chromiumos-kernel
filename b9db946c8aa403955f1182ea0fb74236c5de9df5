@@ -16,6 +16,58 @@
       "revId": "b9db946c8aa403955f1182ea0fb74236c5de9df5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9efb90cd_a48562a0",
+        "filename": "drivers/power/Makefile",
+        "patchSetId": 2
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1000016
+      },
+      "writtenOn": "2013-10-23T16:13:50Z",
+      "side": 1,
+      "message": "I agree with Jimmy, that\u0027s the filename for 3.8 ...\nwe don\u0027t that here.",
+      "parentUuid": "de46e8ef_3ec06939",
+      "revId": "b9db946c8aa403955f1182ea0fb74236c5de9df5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fe41ecd7_5fc76be5",
+        "filename": "drivers/regulator/s5m8767.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 1000016
+      },
+      "writtenOn": "2013-10-23T16:13:50Z",
+      "side": 1,
+      "message": "I\u0027m not sure that\u0027s the right place to put it.\n\nYou want to initialize that part in the probe() call\nand you don\u0027t to update that field on every read/modify/write using get_register()",
+      "revId": "b9db946c8aa403955f1182ea0fb74236c5de9df5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "befe94ba_e56eb62f",
+        "filename": "drivers/regulator/s5m8767.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 653,
+      "author": {
+        "id": 1000016
+      },
+      "writtenOn": "2013-10-23T16:13:50Z",
+      "side": 1,
+      "message": "you sure you want a dev_warn here ?\nmost bucks won\u0027t have that property.\n\nbtw you did copy the \"property property\" typo.",
+      "revId": "b9db946c8aa403955f1182ea0fb74236c5de9df5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
