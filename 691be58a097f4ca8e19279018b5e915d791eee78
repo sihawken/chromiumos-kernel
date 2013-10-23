@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "1ee9602b_c0d53e38",
+        "filename": "drivers/regulator/s5m8767.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 370,
+      "author": {
+        "id": 1000256
+      },
+      "writtenOn": "2013-10-23T22:49:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "befe94ba_99b76bc8",
+      "revId": "691be58a097f4ca8e19279018b5e915d791eee78",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "befe94ba_39c75735",
         "filename": "drivers/regulator/s5m8767.c",
         "patchSetId": 3
@@ -30,6 +48,24 @@
       "writtenOn": "2013-10-23T22:19:21Z",
       "side": 1,
       "message": "BUCK8 is missing here",
+      "revId": "691be58a097f4ca8e19279018b5e915d791eee78",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9efc70ee_fc02a91e",
+        "filename": "drivers/regulator/s5m8767.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 435,
+      "author": {
+        "id": 1000256
+      },
+      "writtenOn": "2013-10-23T22:49:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "befe94ba_39c75735",
       "revId": "691be58a097f4ca8e19279018b5e915d791eee78",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
