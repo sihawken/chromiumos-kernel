@@ -606,6 +606,7 @@ struct mwifiex_adapter {
 	/* spin lock for interrupt handling */
 	spinlock_t int_lock;
 	u8 int_status;
+	u8 int_enabled;
 	u32 event_cause;
 	struct sk_buff *event_skb;
 	u8 upld_buf[MWIFIEX_UPLD_SIZE];

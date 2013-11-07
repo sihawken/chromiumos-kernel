@@ -58,6 +58,7 @@ static struct mwifiex_adapter *reg_dbg_adapter;
 static struct mwifiex_adapter *reset_adapter;
 
 static int mwifiex_sdio_resume(struct device *dev);
+static void mwifiex_sdio_interrupt(struct sdio_func *func);
 
 /*
  * SDIO probe.
@@ -646,6 +647,22 @@ static int mwifiex_sdio_disable_host_int(struct mwifiex_adapter *adapter)
  */
 static int mwifiex_sdio_enable_host_int(struct mwifiex_adapter *adapter)
 {
+	if (!adapter->int_enabled) {
+		int ret;
+		struct sdio_mmc_card *card = adapter->card;
+		struct sdio_func *func = card->func;
+
+		/* Request the SDIO IRQ */
+		sdio_claim_host(card->func);
+		ret = sdio_claim_irq(func, mwifiex_sdio_interrupt);
+		sdio_release_host(card->func);
+		if (ret) {
+			pr_err("claim irq failed: ret=%d\n", ret);
+			return -1;
+		}
+		adapter->int_enabled = true;
+	}
+
 	/* Simply write the mask to the register */
 	if (mwifiex_write_reg(adapter, HOST_INT_MASK_REG, HOST_INT_ENABLE)) {
 		dev_err(adapter->dev, "enable host interrupt failed\n");
@@ -1561,7 +1578,10 @@ mwifiex_unregister_dev(struct mwifiex_adapter *adapter)
 	if (adapter->card) {
 		/* Release the SDIO IRQ */
 		sdio_claim_host(card->func);
-		sdio_release_irq(card->func);
+		if (adapter->int_enabled) {
+			sdio_release_irq(card->func);
+			adapter->int_enabled = false;
+		}
 		sdio_disable_func(card->func);
 		sdio_release_host(card->func);
 		sdio_set_drvdata(card->func, NULL);
@@ -1583,13 +1603,6 @@ static int mwifiex_register_dev(struct mwifiex_adapter *adapter)
 	card->adapter = adapter;
 
 	sdio_claim_host(func);
-
-	/* Request the SDIO IRQ */
-	ret = sdio_claim_irq(func, mwifiex_sdio_interrupt);
-	if (ret) {
-		pr_err("claim irq failed: ret=%d\n", ret);
-		goto disable_func;
-	}
 
 	/* Set block size */
 	ret = sdio_set_block_size(card->func, MWIFIEX_SDIO_BLOCK_SIZE);
@@ -1618,7 +1631,6 @@ static int mwifiex_register_dev(struct mwifiex_adapter *adapter)
 
 release_irq:
 	sdio_release_irq(func);
-disable_func:
 	sdio_disable_func(func);
 	sdio_release_host(func);
 	adapter->card = NULL;
