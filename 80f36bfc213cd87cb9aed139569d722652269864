@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "bef93500_7ba85f71",
+        "filename": "drivers/power/chromeos_ec-charger.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1000182
+      },
+      "writtenOn": "2013-11-18T22:08:45Z",
+      "side": 1,
+      "message": "You are missing a current_id \u003d id;",
+      "revId": "80f36bfc213cd87cb9aed139569d722652269864",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
