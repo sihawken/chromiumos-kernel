@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9e08f1da_75217fb5",
+        "filename": "drivers/mmc/core/quirks.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1002363
+      },
+      "writtenOn": "2013-11-20T01:32:36Z",
+      "side": 1,
+      "message": "It doesn\u0027t appear that any other fixups are implemented from within this module.  I wonder if you\u0027ll get upstream push-back for this.",
+      "revId": "8d2a2ca3596a022dcebd4ba29939e70629ee9ef1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9e08f1da_3500a717",
+        "filename": "include/linux/mmc/card.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 241,
+      "author": {
+        "id": 1002363
+      },
+      "writtenOn": "2013-11-20T01:32:36Z",
+      "side": 1,
+      "message": "You might want to match the prevailing style of comments here.",
+      "revId": "8d2a2ca3596a022dcebd4ba29939e70629ee9ef1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
