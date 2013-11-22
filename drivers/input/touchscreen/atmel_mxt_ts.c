@@ -960,13 +960,18 @@ static int mxt_enter_bl(struct mxt_data *data)
 		return ret;
 	}
 
+	/* If there is any finger on the pad, it requires some time before
+	 * mxt's i2c bus becomes ready.
+	 */
+	msleep(MXT_CAL_TIME);
+
 	/* Change to slave address of bootloader */
 	if (client->addr == MXT_APP_LOW)
 		client->addr = MXT_BOOT_LOW;
 	else
 		client->addr = MXT_BOOT_HIGH;
 
-	INIT_COMPLETION(data->bl_completion);
+	init_completion(&data->bl_completion);
 	enable_irq(data->irq);
 
 	/* Wait for CHG assert to indicate successful reset into bootloader */
@@ -991,6 +996,7 @@ static void mxt_exit_bl(struct mxt_data *data)
 
 	if (!mxt_in_bootloader(data))
 		return;
+	init_completion(&data->bl_completion);
 
 	/* Wait for reset */
 	mxt_wait_for_chg(data, MXT_FWRESET_TIME);
