@@ -230,6 +230,16 @@ config ACPI_INT3403_THERMAL
 	  the Intel Thermal Daemon can use this information to allow the user
 	  to select his laptop to run without turning on the fans.
 
+config TEGRA_THERM_EST
+	bool "Tegra thermal estimator driver"
+	depends on THERMAL_OF
+	default n
+	help
+	  Tegra thermal driver which estimates temperature based
+	  off of the weighted sum of a sequence of readings from
+	  other sensors. The weights customized on a per-platform
+	  basis.
+
 menu "Texas Instruments thermal drivers"
 source "drivers/thermal/ti-soc-thermal/Kconfig"
 endmenu
@@ -238,5 +248,4 @@ menu "Samsung thermal drivers"
 depends on PLAT_SAMSUNG
 source "drivers/thermal/samsung/Kconfig"
 endmenu
-
 endif
