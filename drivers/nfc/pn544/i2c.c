@@ -195,17 +195,23 @@ static void pn544_hci_i2c_platform_init(struct pn544_i2c_phy *phy)
 	/* Disable fw download */
 	gpio_set_value(phy->gpio_fw, 0);
 
-	for (polarity = 0; polarity < 2; polarity++) {
+	for (polarity = 1; polarity >=0; polarity--) {
 		phy->en_polarity = polarity;
 		retry = 3;
 		while (retry--) {
+			printk(KERN_INFO "\x1b[32m[%d:%s:%s]polarity=%d, retry=%d\x1b[0m\n", current->pid, current->comm, __func__,
+					phy->en_polarity, retry);
 			/* power off */
 			gpio_set_value(phy->gpio_en, !phy->en_polarity);
 			usleep_range(10000, 15000);
 
+			printk(KERN_INFO "\x1b[32m[%d:%s:%s]after power off, *gpio_irq=%d\x1b[0m\n", current->pid, current->comm, __func__, gpio_get_value(phy->gpio_irq));
+
 			/* power on */
 			gpio_set_value(phy->gpio_en, phy->en_polarity);
 			usleep_range(10000, 15000);
+
+			printk(KERN_INFO "\x1b[32m[%d:%s:%s]after power on, *gpio_irq=%d\x1b[0m\n", current->pid, current->comm, __func__, gpio_get_value(phy->gpio_irq));
 
 			/* send reset */
 			dev_dbg(&phy->i2c_dev->dev, "Sending reset cmd\n");
@@ -223,6 +229,8 @@ static void pn544_hci_i2c_platform_init(struct pn544_i2c_phy *phy)
 		"Could not detect nfc_en polarity, fallback to active high\n");
 
 out:
+	printk(KERN_INFO "\x1b[32m[%d:%s:%s]after reset sent, *gpio_irq=%d\x1b[0m\n", current->pid, current->comm, __func__, gpio_get_value(phy->gpio_irq));
+
 	gpio_set_value(phy->gpio_en, !phy->en_polarity);
 }
 
@@ -295,6 +303,8 @@ static int pn544_hci_i2c_write(void *phy_id, struct sk_buff *skb)
 	int r;
 	struct pn544_i2c_phy *phy = phy_id;
 	struct i2c_client *client = phy->i2c_dev;
+
+	printk(KERN_INFO "\x1b[32m[%d:%s:%s]\x1b[0m\n", current->pid, current->comm, __func__);
 
 	if (phy->hard_fault != 0)
 		return phy->hard_fault;
@@ -482,7 +492,10 @@ static irqreturn_t pn544_hci_i2c_irq_thread_fn(int irq, void *phy_id)
 	struct pn544_i2c_phy *phy = phy_id;
 	struct i2c_client *client;
 	struct sk_buff *skb = NULL;
-	int r;
+	int r,v;
+
+	printk(KERN_INFO "\x1b[33m[%d:%s:%s]enter, irq=%d, *gpio_irq=%d\x1b[0m\n", current->pid, current->comm, __func__,
+				irq, v=gpio_get_value(phy->gpio_irq));
 
 	if (!phy || irq != phy->i2c_dev->irq) {
 		WARN_ON_ONCE(1);
@@ -499,7 +512,13 @@ static irqreturn_t pn544_hci_i2c_irq_thread_fn(int irq, void *phy_id)
 		phy->fw_cmd_result = pn544_hci_i2c_fw_read_status(phy);
 		schedule_work(&phy->fw_work);
 	} else {
+		if (!phy->hdev) {
+			printk(KERN_INFO "\x1b[33m[%d:%s:%s]phy->hdev=NULL\x1b[0m\n", current->pid, current->comm, __func__);
+			return IRQ_HANDLED;
+		}
+
 		r = pn544_hci_i2c_read(phy, &skb);
+		printk(KERN_INFO "\x1b[33m[%d:%s:%s]pn544_hci_i2c_read()=%d\x1b[0m\n", current->pid, current->comm, __func__,r);
 		if (r == -EREMOTEIO) {
 			phy->hard_fault = r;
 
@@ -512,6 +531,8 @@ static irqreturn_t pn544_hci_i2c_irq_thread_fn(int irq, void *phy_id)
 
 		nfc_hci_recv_frame(phy->hdev, skb);
 	}
+	printk(KERN_INFO "\x1b[33m[%d:%s:%s]exit, irq=%d, *gpio_irq=%d\x1b[0m\n", current->pid, current->comm, __func__,
+				irq, v=gpio_get_value(phy->gpio_irq));
 	return IRQ_HANDLED;
 }
 
@@ -857,12 +878,25 @@ exit_state_wait_secure_write_answer:
 	}
 }
 
+static irqreturn_t pn544_irq_primary_handler(int irq, void *dev_id)
+{
+	struct pn544_i2c_phy *phy = dev_id;
+	int v;
+
+	printk(KERN_INFO "\x1b[31m[%d:%s:%s]irq=%d, *gpio_irq=%d\x1b[0m\n", current->pid, current->comm, __func__,
+				irq, v=gpio_get_value(phy->gpio_irq));
+
+
+	return v ? IRQ_WAKE_THREAD : IRQ_NONE;
+}
+
 static int pn544_hci_i2c_probe(struct i2c_client *client,
 			       const struct i2c_device_id *id)
 {
 	struct pn544_i2c_phy *phy;
 	struct pn544_nfc_platform_data *pdata;
 	int r = 0;
+	int i;
 
 	dev_dbg(&client->dev, "%s\n", __func__);
 	dev_dbg(&client->dev, "IRQ: %d\n", client->irq);
@@ -907,11 +941,23 @@ static int pn544_hci_i2c_probe(struct i2c_client *client,
 	phy->gpio_fw = pdata->get_gpio(NFC_GPIO_FW_RESET);
 	phy->gpio_irq = pdata->get_gpio(NFC_GPIO_IRQ);
 
+	printk(KERN_INFO "\x1b[32m[%d:%s:%s]gpio_en=%d, gpio_fw=%d, gpio_irq=%d\x1b[0m\n", current->pid, current->comm, __func__,
+			phy->gpio_en, phy->gpio_fw, phy->gpio_irq);
+
+	printk(KERN_INFO "\x1b[32m[%d:%s:%s]before pn544_hci_i2c_platform_init, *gpio_irq=%d\x1b[0m\n", current->pid, current->comm, __func__,gpio_get_value(phy->gpio_irq));
 	pn544_hci_i2c_platform_init(phy);
 
-	r = request_threaded_irq(client->irq, NULL, pn544_hci_i2c_irq_thread_fn,
+	for (i = 0; i < 5; i++) {
+		printk(KERN_INFO "\x1b[32m[%d:%s:%s]after pn544_hci_i2c_platform_init, *gpio_irq=%d\x1b[0m\n", current->pid, current->comm, __func__, gpio_get_value(phy->gpio_irq));
+	}
+
+	printk(KERN_INFO "\x1b[32m[%d:%s:%s]before request_threaded_irq, *gpio_irq=%d\x1b[0m\n", current->pid, current->comm, __func__, gpio_get_value(phy->gpio_irq));
+	r = request_threaded_irq(client->irq, pn544_irq_primary_handler, pn544_hci_i2c_irq_thread_fn,
 				 IRQF_TRIGGER_RISING | IRQF_ONESHOT,
 				 PN544_HCI_I2C_DRIVER_NAME, phy);
+	printk(KERN_INFO "\x1b[32m[%d:%s:%s]request_threaded_irq(client->irq=%d)=%d, *gpio_irq=%d\x1b[0m\n", current->pid, current->comm, __func__,
+			client->irq, r, gpio_get_value(phy->gpio_irq));
+
 	if (r < 0) {
 		nfc_err(&client->dev, "Unable to register IRQ handler\n");
 		goto err_rti;
@@ -921,6 +967,8 @@ static int pn544_hci_i2c_probe(struct i2c_client *client,
 			    PN544_I2C_FRAME_HEADROOM, PN544_I2C_FRAME_TAILROOM,
 			    PN544_HCI_I2C_LLC_MAX_PAYLOAD,
 			    pn544_hci_i2c_fw_download, &phy->hdev);
+	printk(KERN_INFO "\x1b[32m[%d:%s:%s]pn544_hci_probe()=%d\x1b[0m\n", current->pid, current->comm, __func__,
+			r);
 	if (r < 0)
 		goto err_hci;
 
@@ -940,6 +988,8 @@ static int pn544_hci_i2c_remove(struct i2c_client *client)
 {
 	struct pn544_i2c_phy *phy = i2c_get_clientdata(client);
 	struct pn544_nfc_platform_data *pdata = client->dev.platform_data;
+
+	printk(KERN_INFO "\x1b[32m[%d:%s:%s]\x1b[0m\n", current->pid, current->comm, __func__);
 
 	dev_dbg(&client->dev, "%s\n", __func__);
 

@@ -120,6 +120,7 @@ static int nfc_gpio_irq = -1;
 
 static int pn544_get_gpio(int type)
 {
+	printk(KERN_INFO "\x1b[32m[%d:%s:%s]type=%d\x1b[0m\n", current->pid, current->comm, __func__,type);
 	switch (type) {
 	case NFC_GPIO_ENABLE:
 		return nfc_gpio_enable;
@@ -154,6 +155,8 @@ static int pn544_request_resources(struct i2c_client *client)
 		goto fail_free_reset;
 
 	client->irq = gpio_to_irq(pn544_get_gpio(NFC_GPIO_IRQ));
+
+	printk(KERN_INFO "\x1b[32m[%d:%s:%s]\x1b[0m\n", current->pid, current->comm, __func__);
 	return 0;
 
 fail_free_reset:
@@ -165,6 +168,7 @@ fail_free_enable:
 
 static void pn544_free_resources(void)
 {
+	printk(KERN_INFO "\x1b[32m[%d:%s:%s]\x1b[0m\n", current->pid, current->comm, __func__);
 	gpio_free(pn544_get_gpio(NFC_GPIO_IRQ));
 	gpio_free(pn544_get_gpio(NFC_GPIO_FW_RESET));
 	gpio_free(pn544_get_gpio(NFC_GPIO_ENABLE));
@@ -172,12 +176,14 @@ static void pn544_free_resources(void)
 
 static void pn544_enable(int fw)
 {
+	printk(KERN_INFO "\x1b[32m[%d:%s:%s]\x1b[0m\n", current->pid, current->comm, __func__);
 	gpio_set_value(pn544_get_gpio(NFC_GPIO_ENABLE), 1);
 	gpio_set_value(pn544_get_gpio(NFC_GPIO_FW_RESET), !!fw);
 }
 
 static void pn544_disable(void)
 {
+	printk(KERN_INFO "\x1b[32m[%d:%s:%s]\x1b[0m\n", current->pid, current->comm, __func__);
 	gpio_set_value(pn544_get_gpio(NFC_GPIO_ENABLE), 0);
 }
 
@@ -366,6 +372,7 @@ static int setup_pn544_hci_samus(enum i2c_adapter_type type)
 {
 	if (nfc)
 		return 0;
+	printk(KERN_INFO "\x1b[32m[%d:%s:%s]\x1b[0m\n", current->pid, current->comm, __func__);
 
 	/* setup the NFC GPIOs */
 	nfc_gpio_enable = 162 + 26;	/* GPIO26 on Samus */
