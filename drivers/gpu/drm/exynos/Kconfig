@@ -2,7 +2,6 @@ config DRM_EXYNOS
 	tristate "DRM Support for Samsung SoC EXYNOS Series"
 	depends on DRM && (PLAT_SAMSUNG || ARCH_MULTIPLATFORM)
 	select DRM_KMS_HELPER
-	select DMA_SHARED_BUFFER_USES_KDS
 	select FB_CFB_FILLRECT
 	select FB_CFB_COPYAREA
 	select FB_CFB_IMAGEBLIT
@@ -84,3 +83,10 @@ config DRM_EXYNOS_GSC
 	depends on DRM_EXYNOS_IPP && ARCH_EXYNOS5
 	help
 	  Choose this option if you want to use Exynos GSC for DRM.
+
+config DRM_EXYNOS_SYNC
+	bool "Exynos DRM Sync"
+	depends on DRM_EXYNOS
+	help
+	  Choose this option if you want to use fences and reservations for
+	  synchronization between Exynos and Mali drivers.
