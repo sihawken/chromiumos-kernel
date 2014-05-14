@@ -807,7 +807,7 @@ static int exynos5420_init_int_table(struct busfreq_data_int *data)
 		int lvl = i;
 
 		/*
-		 * Lock voltage to LV_3 for 5422 and LV_2 for 5420
+		 * Lock voltage to LV_3
 		 *
 		 * 5422 notes:
 		 * - Whenever we use dw_mmc on 5422 we need INT333 (LV_3) level
@@ -828,9 +828,6 @@ static int exynos5420_init_int_table(struct busfreq_data_int *data)
 		 * 5420 notes:
 		 * - The actual ASV table for 5420 shows that LV_3 - LV_6 have
 		 *   the exact same voltages.
-		 * - We have seen crashes on 5420's camera test on some ASV
-		 *   groups if we let the voltage go down to LV_3.  Until we
-		 *   get to the bottom of it, we'll keep things at LV_2.
 		 * - If we want good video decode performance, we need:
 		 *   - aclk_400_wcore >= 333000 (LV_3)
 		 * - If we're on a high resolution display we may need some
@@ -870,10 +867,7 @@ static int exynos5420_init_int_table(struct busfreq_data_int *data)
 		 * 5422 and bump everything up to LV_2 then.  That allows us
 		 * to go down to LV_3 voltages when HDMI isn't present.
 		 */
-		if (soc_is_exynos5422() && lvl > LV_3)
-			lvl = LV_3;
-		else if (soc_is_exynos5420() && lvl > LV_2)
-			lvl = LV_2;
+		lvl = LV_3;
 
 #ifdef CONFIG_ARM_EXYNOS5420_ASV
 		asv_volt = get_match_volt(ID_INT, int_bus_opp_list[lvl].freq);
