@@ -312,6 +312,8 @@ struct exynos_drm_private {
 		atomic_t object_count;
 	} mm;
 #endif
+	unsigned int cpu_fence_context;
+	atomic_t cpu_fence_seqno;
 };
 
 /*

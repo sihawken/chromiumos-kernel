@@ -14,19 +14,18 @@
 
 #include <drm/drmP.h>
 #include <drm/drm_crtc_helper.h>
+#include <drm/drm_sync_helper.h>
 
 #ifdef CONFIG_DMA_SHARED_BUFFER_USES_KDS
-#include <linux/dma-buf.h>
 #include <linux/kds.h>
-#include <linux/kfifo.h>
 #endif
+#include <linux/dma-buf.h>
+#include <linux/kfifo.h>
 
 #include "exynos_drm_drv.h"
 #include "exynos_drm_encoder.h"
-#ifdef CONFIG_DMA_SHARED_BUFFER_USES_KDS
 #include "exynos_drm_fb.h"
 #include "exynos_drm_gem.h"
-#endif
 #include "exynos_trace.h"
 
 #define to_exynos_crtc(x)	container_of(x, struct exynos_drm_crtc,\
@@ -37,12 +36,15 @@ enum exynos_crtc_mode {
 	CRTC_MODE_BLANK,	/* The private plane of crtc is blank */
 };
 
-#ifdef CONFIG_DMA_SHARED_BUFFER_USES_KDS
 struct exynos_drm_flip_desc {
 	struct drm_framebuffer  *fb;
+#ifdef CONFIG_DMA_SHARED_BUFFER_USES_KDS
 	struct kds_resource_set *kds;
-};
 #endif
+#ifdef CONFIG_DRM_DMA_SYNC
+	struct fence		*display_fence;
+#endif
+};
 
 #define KDS_WAITALL_MAX_TRIES 15
 
@@ -60,6 +62,8 @@ struct exynos_drm_flip_desc {
  *	we can refer to the crtc to current hardware interrupt occured through
  *	this pipe value.
  * @mode: store the crtc mode value
+ * @fence_context: context for creating new fences
+ * @fence_seqno: incrementing sequence number for fences
  */
 struct exynos_drm_crtc {
 	struct drm_crtc			drm_crtc;
@@ -67,11 +71,14 @@ struct exynos_drm_crtc {
 	struct drm_pending_vblank_event *event;
 	unsigned int			pipe;
 	enum exynos_crtc_mode		mode;
-#ifdef CONFIG_DMA_SHARED_BUFFER_USES_KDS
+
 	atomic_t			flip_pending;
 	DECLARE_KFIFO(flip_fifo, struct exynos_drm_flip_desc, 2);
 	struct exynos_drm_flip_desc	scanout_desc;
 	wait_queue_head_t		vsync_wq;
+#ifdef CONFIG_DRM_DMA_SYNC
+	unsigned			fence_context;
+	atomic_t			fence_seqno;
 #endif
 };
 
@@ -119,7 +126,6 @@ static void exynos_drm_crtc_update(struct drm_crtc *crtc,
 	}
 }
 
-#ifdef CONFIG_DMA_SHARED_BUFFER_USES_KDS
 static void exynos_drm_crtc_try_do_flip(struct drm_crtc *crtc)
 {
 	struct exynos_drm_flip_desc next_desc;
@@ -166,6 +172,7 @@ static void exynos_drm_crtc_try_do_flip(struct drm_crtc *crtc)
 
 }
 
+#ifdef CONFIG_DMA_SHARED_BUFFER_USES_KDS
 static void exynos_drm_crtc_wait_and_release_kds(
 		struct exynos_drm_flip_desc *desc)
 {
@@ -218,6 +225,46 @@ static void exynos_drm_crtc_wait_and_release_kds(
 	/* Clean up the remaining resource so we're not holding onto anything */
 	kds_resource_set_release(&resource_set);
 }
+#endif
+#ifdef CONFIG_DRM_DMA_SYNC
+static void exynos_drm_crtc_wait_and_release_fence(
+		struct exynos_drm_flip_desc *desc)
+{
+	struct exynos_drm_fb *exynos_fb;
+	struct exynos_drm_gem_obj *gem_ob;
+	struct dma_buf *buf;
+	unsigned long wait_ret;
+
+	if (!desc->fb) {
+		BUG_ON(desc->display_fence);
+		return;
+	}
+
+	drm_fence_signal_and_put(&desc->display_fence);
+
+	exynos_fb = to_exynos_fb(desc->fb);
+	gem_ob = (struct exynos_drm_gem_obj *)exynos_fb->exynos_gem_obj[0];
+	buf = gem_ob->base.dma_buf;
+	if (!buf)
+		return;
+
+	if (unlikely(!exynos_fb->dma_buf)) {
+		get_dma_buf(buf);
+		exynos_fb->dma_buf = buf;
+	}
+	BUG_ON(exynos_fb->dma_buf !=  buf);
+
+	wait_ret = reservation_object_wait_timeout_rcu(buf->resv, true, false,
+							30*HZ);
+	if (wait_ret < 0) {
+		DRM_ERROR("reservation wait failed with ret=%ld\n", wait_ret);
+	} else
+	if (wait_ret == 0) {
+		DRM_ERROR("reservation wait timed out\n");
+	}
+}
+
+#endif
 
 static void exynos_drm_crtc_release_flips(struct drm_crtc *crtc)
 {
@@ -229,8 +276,13 @@ static void exynos_drm_crtc_release_flips(struct drm_crtc *crtc)
 
 	DRM_DEBUG_KMS("[CRTC:%d]\n", DRM_BASE_ID(crtc));
 
+#ifdef CONFIG_DMA_SHARED_BUFFER_USES_KDS
 	if (cur_desc->kds)
 		kds_resource_set_release(&cur_desc->kds);
+#endif
+#ifdef CONFIG_DRM_DMA_SYNC
+	drm_fence_signal_and_put(&cur_desc->display_fence);
+#endif
 
 	/* If there aren't any pending frames, be merry and exit */
 	if (!kfifo_len(&exynos_crtc->flip_fifo))
@@ -243,8 +295,13 @@ static void exynos_drm_crtc_release_flips(struct drm_crtc *crtc)
 
 		if (next_desc.fb)
 			drm_framebuffer_unreference(next_desc.fb);
+#ifdef CONFIG_DMA_SHARED_BUFFER_USES_KDS
 		if (next_desc.kds)
 			kds_resource_set_release(&next_desc.kds);
+#endif
+#ifdef CONFIG_DRM_DMA_SYNC
+		drm_fence_signal_and_put(&next_desc.display_fence);
+#endif
 		drm_vblank_put(drm_dev, exynos_crtc->pipe);
 	}
 
@@ -255,8 +312,12 @@ static void exynos_drm_crtc_release_flips(struct drm_crtc *crtc)
 	atomic_set(&exynos_crtc->flip_pending, 0);
 	drm_vblank_put(drm_dev, exynos_crtc->pipe);
 
+#ifdef CONFIG_DMA_SHARED_BUFFER_USES_KDS
 	exynos_drm_crtc_wait_and_release_kds(&next_desc);
-
+#endif
+#ifdef CONFIG_DRM_DMA_SYNC
+	exynos_drm_crtc_wait_and_release_fence(&next_desc);
+#endif
 	to_exynos_fb(next_desc.fb)->rendered = true;
 	exynos_drm_crtc_update(crtc, next_desc.fb);
 	to_exynos_fb(next_desc.fb)->prepared |= 1ul << exynos_crtc->pipe;
@@ -265,7 +326,6 @@ static void exynos_drm_crtc_release_flips(struct drm_crtc *crtc)
 
 	*cur_desc = next_desc;
 }
-#endif
 
 static void exynos_drm_crtc_dpms(struct drm_crtc *crtc, int mode)
 {
@@ -278,10 +338,8 @@ static void exynos_drm_crtc_dpms(struct drm_crtc *crtc, int mode)
 	if (manager->ops->dpms)
 		manager->ops->dpms(manager->ctx, mode);
 
-#ifdef CONFIG_DMA_SHARED_BUFFER_USES_KDS
 	if (mode != DRM_MODE_DPMS_ON)
 		exynos_drm_crtc_release_flips(crtc);
-#endif
 }
 
 static void exynos_drm_crtc_prepare(struct drm_crtc *crtc)
@@ -421,20 +479,16 @@ static const struct drm_crtc_helper_funcs exynos_crtc_helper_funcs = {
 	.disable	= exynos_drm_crtc_disable,
 };
 
-#ifdef CONFIG_DMA_SHARED_BUFFER_USES_KDS
-void exynos_drm_kds_callback(void *callback_parameter,
-			     void *callback_extra_parameter)
+static void exynos_drm_rendered(struct drm_crtc *crtc,
+				struct drm_framebuffer *fb)
 {
-	struct drm_framebuffer *fb = callback_parameter;
-	struct drm_crtc *crtc = callback_extra_parameter;
 	struct exynos_drm_fb *exynos_fb = to_exynos_fb(fb);
-
 	trace_exynos_page_flip_state(to_exynos_crtc(crtc)->pipe,
 			DRM_BASE_ID(fb), "rendered");
 	exynos_fb->rendered = true;
 
 	/*
-	 * KDS callbacks can come out-of-order, particularly during job failure
+	 * callbacks can come out-of-order, particularly during job failure
 	 * or abnormal termination.
 	 *
 	 * Hence, only try to do the head of the queue flip. Note: If the head
@@ -445,6 +499,70 @@ void exynos_drm_kds_callback(void *callback_parameter,
 	 */
 	exynos_drm_crtc_try_do_flip(crtc);
 }
+
+#ifdef CONFIG_DMA_SHARED_BUFFER_USES_KDS
+void exynos_drm_kds_callback(void *callback_parameter,
+			     void *callback_extra_parameter)
+{
+	struct drm_framebuffer *fb = callback_parameter;
+	struct drm_crtc *crtc = callback_extra_parameter;
+	exynos_drm_rendered(crtc, fb);
+}
+#endif
+
+#ifdef CONFIG_DRM_DMA_SYNC
+static void exynos_drm_reservation_cb(struct drm_reservation_cb *rcb, void *context)
+{
+	struct drm_crtc *crtc = context;
+	struct exynos_drm_crtc *exynos_crtc = to_exynos_crtc(crtc);
+	struct drm_framebuffer *fb =
+		&(container_of(rcb, struct exynos_drm_fb, resv_cb[exynos_crtc->pipe])->fb);
+	exynos_drm_rendered(crtc, fb);
+}
+
+static int exynos_drm_crtc_pf_sync(struct drm_crtc *crtc,
+	struct reservation_object *resv,
+	struct exynos_drm_flip_desc *flip_desc)
+{
+	struct exynos_drm_crtc *exynos_crtc = to_exynos_crtc(crtc);
+	struct exynos_drm_fb *exynos_fb = to_exynos_fb(flip_desc->fb);
+	struct fence *fence;
+	int ret = 0;
+
+	ww_mutex_lock(&resv->lock, NULL);
+	ret = reservation_object_reserve_shared(resv);
+	if (ret < 0) {
+		DRM_ERROR("Reserving space for shared fence failed: %d.\n",
+			ret);
+		ww_mutex_unlock(&resv->lock);
+		return ret;
+	}
+	fence = drm_sw_fence_new(exynos_crtc->fence_context,
+				 atomic_add_return(1, &exynos_crtc->fence_seqno));
+	if (IS_ERR(fence)) {
+		ret = PTR_ERR(fence);
+		DRM_ERROR("Failed to create fence: %d.\n", ret);
+		ww_mutex_unlock(&resv->lock);
+		return ret;
+	}
+	flip_desc->display_fence = fence;
+	drm_reservation_cb_init(&exynos_fb->resv_cb[exynos_crtc->pipe],
+				exynos_drm_reservation_cb,
+				crtc);
+	ret = drm_reservation_cb_add(&exynos_fb->resv_cb[exynos_crtc->pipe], resv, false);
+	if (ret < 0) {
+		DRM_ERROR("Adding reservation to callback failed: %d.\n", ret);
+		fence_put(flip_desc->display_fence);
+		flip_desc->display_fence = NULL;
+		ww_mutex_unlock(&resv->lock);
+		return ret;
+	}
+	drm_reservation_cb_done(&exynos_fb->resv_cb[exynos_crtc->pipe]);
+	reservation_object_add_shared_fence(resv,
+					flip_desc->display_fence);
+	ww_mutex_unlock(&resv->lock);
+	return ret;
+}
 #endif
 
 static int exynos_drm_crtc_page_flip(struct drm_crtc *crtc,
@@ -454,13 +572,11 @@ static int exynos_drm_crtc_page_flip(struct drm_crtc *crtc,
 {
 	struct drm_device *dev = crtc->dev;
 	struct exynos_drm_crtc *exynos_crtc = to_exynos_crtc(crtc);
-#ifdef CONFIG_DMA_SHARED_BUFFER_USES_KDS
 	struct exynos_drm_gem_obj *exynos_gem_obj;
 	struct exynos_drm_fb *exynos_fb = to_exynos_fb(fb);
 	struct exynos_drm_flip_desc flip_desc;
 	bool send_event = false;
 	unsigned long flags;
-#endif
 	int ret = -EINVAL;
 
 	DRM_DEBUG_KMS("[CRTC:%d] [FB:%d]\n", DRM_BASE_ID(crtc),
@@ -489,7 +605,6 @@ static int exynos_drm_crtc_page_flip(struct drm_crtc *crtc,
 
 	drm_framebuffer_reference(fb);
 
-#ifdef CONFIG_DMA_SHARED_BUFFER_USES_KDS
 	flip_desc.fb = fb;
 	exynos_fb->rendered = false;
 	exynos_fb->prepared &= ~(1ul << exynos_crtc->pipe);
@@ -504,6 +619,7 @@ static int exynos_drm_crtc_page_flip(struct drm_crtc *crtc,
 		send_event = true;
 
 	exynos_gem_obj = exynos_drm_fb_obj(exynos_fb, 0);
+#ifdef CONFIG_DMA_SHARED_BUFFER_USES_KDS
 	if (exynos_gem_obj->base.dma_buf) {
 		struct dma_buf *buf = exynos_gem_obj->base.dma_buf;
 		struct kds_resource *res_list = get_dma_buf_kds_resource(buf);
@@ -520,13 +636,30 @@ static int exynos_drm_crtc_page_flip(struct drm_crtc *crtc,
 					&shared, &res_list);
 		if (ret) {
 			DRM_ERROR("kds_async_waitall failed: %d\n", ret);
-			goto fail_kds;
+			goto fail_sync;
 		}
 	} else {
 		flip_desc.kds = NULL;
 		exynos_drm_kds_callback(fb, crtc);
 	}
+#endif
+#ifdef CONFIG_DRM_DMA_SYNC
+	if (exynos_gem_obj->base.dma_buf) {
+		struct dma_buf *buf = exynos_gem_obj->base.dma_buf;
+		exynos_drm_fb_attach_dma_buf(exynos_fb, buf);
 
+		trace_exynos_page_flip_state(exynos_crtc->pipe, DRM_BASE_ID(fb),
+			"wait_resv");
+
+		ret = exynos_drm_crtc_pf_sync(crtc, buf->resv,
+						&flip_desc);
+		if (ret < 0)
+			goto fail_sync;
+	} else {
+		flip_desc.display_fence = NULL;
+		exynos_drm_rendered(crtc, fb);
+	}
+#endif
 	/* abuse event_lock to protect the pointer */
 	spin_lock_irqsave(&dev->event_lock, flags);
 	BUG_ON(exynos_crtc->event);
@@ -550,16 +683,12 @@ static int exynos_drm_crtc_page_flip(struct drm_crtc *crtc,
 	return 0;
 
 fail_queue_full:
-fail_kds:
+#if defined(CONFIG_DMA_SHARED_BUFFER_USES_KDS) || defined(CONFIG_DRM_DMA_SYNC)
+fail_sync:
+#endif
 	drm_framebuffer_unreference(fb);
 	drm_vblank_put(dev, exynos_crtc->pipe);
 	return ret;
-#else
-	crtc->primary->fb = fb;
-	exynos_crtc->event = event;
-	exynos_drm_crtc_update(crtc, fb);
-	return 0;
-#endif
 }
 
 static void exynos_drm_crtc_destroy(struct drm_crtc *crtc)
@@ -660,10 +789,14 @@ int exynos_drm_crtc_create(struct exynos_drm_manager *manager)
 		return -ENOMEM;
 	}
 
-#ifdef CONFIG_DMA_SHARED_BUFFER_USES_KDS
+#ifdef CONFIG_DRM_DMA_SYNC
+	exynos_crtc->fence_context = fence_context_alloc(1);
+	atomic_set(&exynos_crtc->fence_seqno, 0);
+#endif
+
 	INIT_KFIFO(exynos_crtc->flip_fifo);
 	init_waitqueue_head(&exynos_crtc->vsync_wq);
-#endif
+
 	exynos_crtc->manager = manager;
 	exynos_crtc->pipe = manager->pipe;
 
@@ -721,14 +854,11 @@ void exynos_drm_crtc_finish_pageflip(struct drm_device *dev, int pipe)
 	struct exynos_drm_private *dev_priv = dev->dev_private;
 	struct drm_crtc *crtc = dev_priv->crtc[pipe];
 	struct exynos_drm_crtc *exynos_crtc = to_exynos_crtc(crtc);
-#ifdef CONFIG_DMA_SHARED_BUFFER_USES_KDS
 	struct exynos_drm_flip_desc *cur_descp = &exynos_crtc->scanout_desc;
 	struct exynos_drm_flip_desc next_desc;
-#endif
 
 	DRM_DEBUG_KMS("[CRTC:%d] pipe: %d\n", DRM_BASE_ID(crtc), pipe);
 
-#ifdef CONFIG_DMA_SHARED_BUFFER_USES_KDS
 	if (!kfifo_peek(&exynos_crtc->flip_fifo, &next_desc))
 		return;
 	if (!(to_exynos_fb(next_desc.fb)->prepared & (1ul << exynos_crtc->pipe)))
@@ -739,8 +869,13 @@ void exynos_drm_crtc_finish_pageflip(struct drm_device *dev, int pipe)
 	trace_exynos_page_flip_state(pipe, DRM_BASE_ID(next_desc.fb),
 			"flipped");
 
+#ifdef CONFIG_DMA_SHARED_BUFFER_USES_KDS
 	if (cur_descp->kds)
 		kds_resource_set_release(&cur_descp->kds);
+#endif
+#ifdef CONFIG_DRM_DMA_SYNC
+	drm_fence_signal_and_put(&cur_descp->display_fence);
+#endif
 	if (cur_descp->fb)
 		drm_framebuffer_unreference(cur_descp->fb);
 	*cur_descp = next_desc;
@@ -753,7 +888,6 @@ void exynos_drm_crtc_finish_pageflip(struct drm_device *dev, int pipe)
 	exynos_drm_crtc_try_do_flip(crtc);
 
 	wake_up(&exynos_crtc->vsync_wq);
-#endif
 
 	exynos_drm_crtc_flip_complete(crtc);
 

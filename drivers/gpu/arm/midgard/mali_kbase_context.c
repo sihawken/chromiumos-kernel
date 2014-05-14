@@ -78,9 +78,7 @@ kbase_context *kbase_create_context(kbase_device *kbdev)
 	mutex_init(&kctx->reg_lock);
 
 	INIT_LIST_HEAD(&kctx->waiting_soft_jobs);
-#ifdef CONFIG_KDS
-	INIT_LIST_HEAD(&kctx->waiting_kds_resource);
-#endif
+	INIT_LIST_HEAD(&kctx->waiting_resource);
 
 	mali_err = kbase_mmu_init(kctx);
 	if (MALI_ERROR_NONE != mali_err)
