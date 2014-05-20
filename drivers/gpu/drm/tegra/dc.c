@@ -13,6 +13,7 @@
 #include <linux/reset.h>
 
 #include <soc/tegra/pmc.h>
+#include <soc/tegra/tegra_emc.h>
 
 #include "dc.h"
 #include "drm.h"
@@ -423,6 +424,53 @@ static void tegra_dc_setup_window(struct tegra_dc *dc, unsigned int index,
 	spin_unlock_irqrestore(&dc->lock, flags);
 }
 
+#define EMC_FREQ_CUTOFF_USE_130_PERCENT 100000000UL
+#define EMC_FREQ_CUTOFF_USE_140_PERCENT 50000000UL
+
+static int tegra_dc_program_bandwidth(struct tegra_dc *dc,
+				      struct drm_plane_state *state)
+{
+	struct drm_framebuffer *fb = state->fb;
+	struct drm_crtc_state *crtc_state;
+	unsigned long bandwidth, freq, old_freq;
+	struct clk *emc_master;
+
+	if (!dc->emc_clk)
+		return 0;
+
+	crtc_state = drm_atomic_get_crtc_state(state->state, state->crtc);
+	if (IS_ERR(crtc_state))
+		return PTR_ERR(crtc_state);
+
+	bandwidth = 2 * (crtc_state->mode.clock * fb->bits_per_pixel / 8);
+
+	emc_master = clk_get_parent(dc->emc_clk);
+	freq = tegra_emc_bw_to_freq_req(bandwidth) * 1000;
+	freq = clk_round_rate(emc_master, freq);
+
+	if (freq < EMC_FREQ_CUTOFF_USE_140_PERCENT)
+		bandwidth += 4 * bandwidth / 10;
+	else if (freq < EMC_FREQ_CUTOFF_USE_130_PERCENT)
+		bandwidth += 3 * bandwidth / 10;
+	else
+		bandwidth += bandwidth / 10;
+
+	freq = tegra_emc_bw_to_freq_req(bandwidth) * 1000;
+
+	/*
+	 * Request at least twice the minimum bandwidth to ensure the FIFOs
+	 * are still fed even in high-latency situations (e.g. DVFS changes).
+	 */
+	while (tegra_emc_freq_req_to_bw(freq / 1000) < (2 * bandwidth)) {
+		old_freq = freq;
+		freq = clk_round_rate(emc_master, freq + 1);
+		if (old_freq == freq)
+			break;
+	}
+
+	return clk_set_rate(dc->emc_clk, freq);
+}
+
 static void tegra_plane_destroy(struct drm_plane *plane)
 {
 	struct tegra_plane *p = to_tegra_plane(plane);
@@ -565,6 +613,10 @@ static int tegra_plane_atomic_check(struct drm_plane *plane,
 	}
 
 	err = tegra_plane_state_add(tegra, state);
+	if (err < 0)
+		return err;
+
+	err = tegra_dc_program_bandwidth(dc, state);
 	if (err < 0)
 		return err;
 
@@ -1268,6 +1320,9 @@ static void tegra_crtc_mode_set_nofb(struct drm_crtc *crtc)
 	u32 value;
 
 	tegra_dc_commit_state(dc, state);
+
+	dev_info(dc->dev, "mode_set: clk: %d, h: %d, v: %d\n", mode->clock,
+		 mode->hdisplay, mode->vdisplay);
 
 	/* program display mode */
 	tegra_dc_set_timings(dc, mode);
@@ -1992,6 +2047,11 @@ static int tegra_dc_probe(struct platform_device *pdev)
 		}
 	}
 
+	dc->emc_clk = devm_clk_get(&pdev->dev, "emc");
+	if (IS_ERR(dc->emc_clk))
+		dc->emc_clk = NULL;
+	clk_prepare_enable(dc->emc_clk);
+
 	regs = platform_get_resource(pdev, IORESOURCE_MEM, 0);
 	dc->regs = devm_ioremap_resource(&pdev->dev, regs);
 	if (IS_ERR(dc->regs))
@@ -2055,6 +2115,7 @@ static int tegra_dc_remove(struct platform_device *pdev)
 		tegra_powergate_power_off(dc->powergate);
 
 	clk_disable_unprepare(dc->clk);
+	clk_disable_unprepare(dc->emc_clk);
 
 	return 0;
 }
