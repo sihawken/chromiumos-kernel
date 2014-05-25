@@ -249,7 +249,6 @@ static int imx_tve_connector_mode_valid(struct drm_connector *connector,
 {
 	struct imx_tve *tve = con_to_tve(connector);
 	unsigned long rate;
-	int ret;
 
 	ret = imx_drm_connector_mode_valid(connector, mode);
 	if (ret != MODE_OK)
