@@ -398,8 +398,8 @@ int gsc_try_fmt_mplane(struct gsc_ctx *ctx, struct v4l2_format *f)
 	struct gsc_variant *variant = gsc->variant;
 	struct v4l2_pix_format_mplane *pix_mp = &f->fmt.pix_mp;
 	const struct gsc_fmt *fmt;
-	u32 max_w, max_h, mod_x, mod_y;
-	u32 min_w, min_h, tmp_w, tmp_h;
+	u32 hw_max_w, hw_max_h, mod_x, mod_y;
+	u32 hw_min_w, hw_min_h, min_w, min_h, tmp_w, tmp_h;
 	int i;
 
 	pr_debug("user put w: %d, h: %d", pix_mp->width, pix_mp->height);
@@ -418,8 +418,8 @@ int gsc_try_fmt_mplane(struct gsc_ctx *ctx, struct v4l2_format *f)
 		return -EINVAL;
 	}
 
-	max_w = variant->pix_max->target_rot_dis_w;
-	max_h = variant->pix_max->target_rot_dis_h;
+	hw_max_w = variant->pix_max->target_rot_dis_w;
+	hw_max_h = variant->pix_max->target_rot_dis_h;
 
 	mod_x = ffs(variant->pix_align->org_w) - 1;
 	if (is_yuv420(fmt->color))
@@ -428,23 +428,40 @@ int gsc_try_fmt_mplane(struct gsc_ctx *ctx, struct v4l2_format *f)
 		mod_y = ffs(variant->pix_align->org_h) - 2;
 
 	if (V4L2_TYPE_IS_OUTPUT(f->type)) {
-		min_w = variant->pix_min->org_w;
-		min_h = variant->pix_min->org_h;
+		hw_min_w = variant->pix_min->org_w;
+		hw_min_h = variant->pix_min->org_h;
 	} else {
-		min_w = variant->pix_min->target_rot_dis_w;
-		min_h = variant->pix_min->target_rot_dis_h;
+		hw_min_w = variant->pix_min->target_rot_dis_w;
+		hw_min_h = variant->pix_min->target_rot_dis_h;
 	}
+	/* The minimum of the image size should be the maximum of the hardware
+	   capabilities and the requested size. The clamp align function will
+	   align to the closest value but we do not want to adjust below the
+	   requested size. */
+	min_w = min(max(hw_min_w, pix_mp->width), hw_max_w);
+	min_h = min(max(hw_min_h, pix_mp->height), hw_max_h);
 
-	pr_debug("mod_x: %d, mod_y: %d, max_w: %d, max_h = %d",
-			mod_x, mod_y, max_w, max_h);
+	pr_debug("mod_x: %d, mod_y: %d, hw_max_w: %d, hw_max_h = %d",
+			mod_x, mod_y, hw_max_w, hw_max_h);
 
 	/* To check if image size is modified to adjust parameter against
 	   hardware abilities */
 	tmp_w = pix_mp->width;
 	tmp_h = pix_mp->height;
 
-	v4l_bound_align_image(&pix_mp->width, min_w, max_w, mod_x,
-		&pix_mp->height, min_h, max_h, mod_y, 0);
+	/* First try to find an aligned size larger than the requested size. If
+	   there is no valid value, find any valid value within hardware
+	   limitation. */
+	pix_mp->width = v4l_clamp_align(tmp_w, min_w, hw_max_w, mod_x);
+	if (pix_mp->width < min_w || pix_mp->width > hw_max_w) {
+		pix_mp->width = v4l_clamp_align(tmp_w, hw_min_w, hw_max_w,
+			mod_x);
+	}
+	pix_mp->height = v4l_clamp_align(tmp_h, min_h, hw_max_h, mod_y);
+	if (pix_mp->height < min_h || pix_mp->height > hw_max_h) {
+		pix_mp->height = v4l_clamp_align(tmp_h, hw_min_h, hw_max_h,
+			mod_y);
+	}
 	if (tmp_w != pix_mp->width || tmp_h != pix_mp->height)
 		pr_info("Image size has been modified from %dx%d to %dx%d",
 			 tmp_w, tmp_h, pix_mp->width, pix_mp->height);

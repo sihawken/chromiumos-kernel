@@ -196,6 +196,8 @@ struct v4l2_routing {
 
 /* Miscellaneous helper functions */
 
+unsigned int v4l_clamp_align(unsigned int x, unsigned int min,
+			     unsigned int max, unsigned int align);
 void v4l_bound_align_image(unsigned int *w, unsigned int wmin,
 			   unsigned int wmax, unsigned int walign,
 			   unsigned int *h, unsigned int hmin,

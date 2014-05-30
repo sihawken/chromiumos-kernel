@@ -479,9 +479,11 @@ EXPORT_SYMBOL_GPL(v4l2_spi_new_subdev);
 /* Clamp x to be between min and max, aligned to a multiple of 2^align.  min
  * and max don't have to be aligned, but there must be at least one valid
  * value.  E.g., min=17,max=31,align=4 is not allowed as there are no multiples
- * of 16 between 17 and 31.  */
-static unsigned int clamp_align(unsigned int x, unsigned int min,
-				unsigned int max, unsigned int align)
+ * of 16 between 17 and 31. If there is no valid value, the return value will
+ * not be between min and max.
+ */
+unsigned int v4l_clamp_align(unsigned int x, unsigned int min,
+			     unsigned int max, unsigned int align)
 {
 	/* Bits that must be zero to be aligned */
 	unsigned int mask = ~((1 << align) - 1);
@@ -498,6 +500,7 @@ static unsigned int clamp_align(unsigned int x, unsigned int min,
 
 	return x;
 }
+EXPORT_SYMBOL_GPL(v4l_clamp_align);
 
 /* Bound an image to have a width between wmin and wmax, and height between
  * hmin and hmax, inclusive.  Additionally, the width will be a multiple of
@@ -518,8 +521,8 @@ void v4l_bound_align_image(u32 *w, unsigned int wmin, unsigned int wmax,
 			   u32 *h, unsigned int hmin, unsigned int hmax,
 			   unsigned int halign, unsigned int salign)
 {
-	*w = clamp_align(*w, wmin, wmax, walign);
-	*h = clamp_align(*h, hmin, hmax, halign);
+	*w = v4l_clamp_align(*w, wmin, wmax, walign);
+	*h = v4l_clamp_align(*h, hmin, hmax, halign);
 
 	/* Usually we don't need to align the size and are done now. */
 	if (!salign)
@@ -539,10 +542,12 @@ void v4l_bound_align_image(u32 *w, unsigned int wmin, unsigned int wmax,
 		do {
 			if (halign >= hmaxa ||
 			    (walign <= halign && walign < wmaxa)) {
-				*w = clamp_align(*w, wmin, wmax, walign + 1);
+				*w = v4l_clamp_align(*w, wmin, wmax,
+					walign + 1);
 				walign = __ffs(*w);
 			} else {
-				*h = clamp_align(*h, hmin, hmax, halign + 1);
+				*h = v4l_clamp_align(*h, hmin, hmax,
+					halign + 1);
 				halign = __ffs(*h);
 			}
 		} while (halign + walign < salign);
