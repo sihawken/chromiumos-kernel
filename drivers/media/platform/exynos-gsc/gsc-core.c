@@ -427,6 +427,8 @@ int gsc_try_fmt_mplane(struct gsc_ctx *ctx, struct v4l2_format *f)
 	else
 		mod_y = ffs(variant->pix_align->org_h) - 2;
 
+	/* The minimum of the image size should be the maximum of the hardware
+	   capabilities and the requested size. */
 	if (V4L2_TYPE_IS_OUTPUT(f->type)) {
 		min_w = variant->pix_min->org_w;
 		min_h = variant->pix_min->org_h;
@@ -434,6 +436,8 @@ int gsc_try_fmt_mplane(struct gsc_ctx *ctx, struct v4l2_format *f)
 		min_w = variant->pix_min->target_rot_dis_w;
 		min_h = variant->pix_min->target_rot_dis_h;
 	}
+	min_w = max(min_w, pix_mp->width);
+	min_h = max(min_h, pix_mp->height);
 
 	pr_debug("mod_x: %d, mod_y: %d, max_w: %d, max_h = %d",
 			mod_x, mod_y, max_w, max_h);
