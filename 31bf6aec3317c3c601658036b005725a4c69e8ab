@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "bfcdbca8_9afacddb",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1002124
+      },
+      "writtenOn": "2014-05-30T13:53:57Z",
+      "side": 1,
+      "message": "What\u0027s the intent with this change? Aside from intel_idle being the idle driver what are the ramifications in moving to this driver? I\u0027d expect to see some measurements regarding latency and power.",
+      "revId": "31bf6aec3317c3c601658036b005725a4c69e8ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
