@@ -22,6 +22,24 @@
       "revId": "9ee17be0a11997be01f6649f8cdb02d8f9b8dc69",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9f9558bf_efdf6997",
+        "filename": "drivers/media/platform/s5p-mfc/s5p_mfc_enc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1037,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2014-06-12T08:51:29Z",
+      "side": 1,
+      "message": "Yes. The compiler will complain and it\u0027s required. \ns5p_mfc_enc.c:1037:119: error: comparison of distinct pointer types lacks a cast [-Werror]\n\nmin macro does strict type checking. http://lxr.free-electrons.com/source/include/linux/kernel.h#L713",
+      "parentUuid": "9f9558bf_cf22ad3f",
+      "revId": "9ee17be0a11997be01f6649f8cdb02d8f9b8dc69",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
