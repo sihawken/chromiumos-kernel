@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9f9558bf_cf22ad3f",
+        "filename": "drivers/media/platform/s5p-mfc/s5p_mfc_enc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1037,
+      "author": {
+        "id": 1001027
+      },
+      "writtenOn": "2014-06-12T07:42:46Z",
+      "side": 1,
+      "message": "Are the u\u0027s required? Does compiler complain?",
+      "range": {
+        "startLine": 1037,
+        "startChar": 18,
+        "endLine": 1037,
+        "endChar": 21
+      },
+      "revId": "9ee17be0a11997be01f6649f8cdb02d8f9b8dc69",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
