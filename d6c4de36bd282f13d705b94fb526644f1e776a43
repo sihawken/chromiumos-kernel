@@ -1,0 +1,89 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "dfc6f0d8_6708c18e",
+        "filename": "drivers/gpu/drm/exynos/exynos_drm_drv.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 323,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2014-06-13T21:50:41Z",
+      "side": 1,
+      "message": "this is never tested, that\u0027s fine but can we print an error message when we get there?",
+      "revId": "d6c4de36bd282f13d705b94fb526644f1e776a43",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "dfc6f0d8_a7f1194b",
+        "filename": "drivers/gpu/drm/exynos/exynos_drm_plane.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2014-06-13T21:50:41Z",
+      "side": 1,
+      "message": "can you grab the reference before we do cookie-\u003efb \u003d fb? it might not change anything, but it\u0027s good practice in case refactoring happens later",
+      "revId": "d6c4de36bd282f13d705b94fb526644f1e776a43",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "dfc6f0d8_07f74d3d",
+        "filename": "drivers/gpu/drm/exynos/exynos_drm_plane.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2014-06-13T21:50:41Z",
+      "side": 1,
+      "message": "should we drop the reference on fb and free the cookie?",
+      "revId": "d6c4de36bd282f13d705b94fb526644f1e776a43",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9f6e38af_a81d5ffc",
+        "filename": "drivers/gpu/drm/exynos/exynos_drm_plane.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2014-06-13T21:50:41Z",
+      "side": 1,
+      "message": "ditto reference/cookie",
+      "revId": "d6c4de36bd282f13d705b94fb526644f1e776a43",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3fd0ec87_3469d5c8",
+        "filename": "drivers/gpu/drm/exynos/exynos_drm_plane.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 200,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2014-06-13T21:50:41Z",
+      "side": 1,
+      "message": "we probably want to wake_up_interruptible with the event lock still held?",
+      "revId": "d6c4de36bd282f13d705b94fb526644f1e776a43",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
