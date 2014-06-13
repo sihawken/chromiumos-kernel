@@ -84,6 +84,23 @@
       "revId": "d6c4de36bd282f13d705b94fb526644f1e776a43",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7f6424c8_6fed11da",
+        "filename": "drivers/gpu/drm/exynos/exynos_drm_plane.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 297,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2014-06-13T23:09:34Z",
+      "side": 1,
+      "message": "hmm, so you grab a vblank reference on plane resume? it seems like it won\u0027t go away until the plane goes away, right?",
+      "revId": "d6c4de36bd282f13d705b94fb526644f1e776a43",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
