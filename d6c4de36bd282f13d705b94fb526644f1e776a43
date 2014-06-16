@@ -87,6 +87,24 @@
     },
     {
       "key": {
+        "uuid": "9f6e38af_bcbe8051",
+        "filename": "drivers/gpu/drm/exynos/exynos_drm_plane.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 200,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2014-06-16T13:22:37Z",
+      "side": 1,
+      "message": "Yep, this was copypasta from exynos_drm_crtc, but that is the correct way to do this.",
+      "parentUuid": "3fd0ec87_3469d5c8",
+      "revId": "d6c4de36bd282f13d705b94fb526644f1e776a43",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7f6424c8_6fed11da",
         "filename": "drivers/gpu/drm/exynos/exynos_drm_plane.c",
         "patchSetId": 3
@@ -98,6 +116,24 @@
       "writtenOn": "2014-06-13T23:09:34Z",
       "side": 1,
       "message": "hmm, so you grab a vblank reference on plane resume? it seems like it won\u0027t go away until the plane goes away, right?",
+      "revId": "d6c4de36bd282f13d705b94fb526644f1e776a43",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9f6e38af_9c1f04bc",
+        "filename": "drivers/gpu/drm/exynos/exynos_drm_plane.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 297,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2014-06-16T13:22:37Z",
+      "side": 1,
+      "message": "it\u0027ll go away on the first vblank when the fb is put on the screen and the driver calls exynos_plane_helper_finish_update()",
+      "parentUuid": "7f6424c8_6fed11da",
       "revId": "d6c4de36bd282f13d705b94fb526644f1e776a43",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
