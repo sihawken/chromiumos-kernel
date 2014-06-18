@@ -195,8 +195,14 @@ static struct i2c_board_info pn544_hci_device = {
 	.flags = I2C_CLIENT_WAKE,
 };
 
-static struct i2c_board_info atmel_samus_device = {
+static struct i2c_board_info atmel_samus_ts_device = {
 	I2C_BOARD_INFO("atmel_mxt_ts", ATMEL_TP_I2C_ADDR),
+	.platform_data = NULL,
+	.flags		= I2C_CLIENT_WAKE,
+};
+
+static struct i2c_board_info atmel_samus_tp_device = {
+	I2C_BOARD_INFO("atmel_mxt_tp", ATMEL_TS_I2C_ADDR),
 	.platform_data = NULL,
 	.flags		= I2C_CLIENT_WAKE,
 };
@@ -387,8 +393,22 @@ static int setup_atmel_samus_ts(enum i2c_adapter_type type)
 
 	/* add atmel mxt touch device */
 	ts = add_probed_i2c_device("touchscreen", type,
-				   &atmel_samus_device, addr_list);
+				   &atmel_samus_ts_device, addr_list);
 	return (!ts) ? -EAGAIN : 0;
+}
+
+static int setup_atmel_samus_tp(enum i2c_adapter_type type)
+{
+	const unsigned short addr_list[] = { ATMEL_TS_I2C_BL_ADDR,
+					     ATMEL_TS_I2C_ADDR,
+					     I2C_CLIENT_END };
+	if (tp)
+		return 0;
+
+	/* add atmel mxt touchpad device */
+	ts = add_probed_i2c_device("trackpad", type,
+				   &atmel_samus_tp_device, addr_list);
+	return (!tp) ? -EAGAIN : 0;
 }
 
 static int setup_isl29018_als(enum i2c_adapter_type type)
@@ -611,7 +631,7 @@ static struct chromeos_laptop bolt = {
 static struct chromeos_laptop samus = {
 	.i2c_peripherals = {
 		/* Touchpad. */
-		{ .add = setup_atmel_224s_tp, I2C_ADAPTER_I2C0 },
+		{ .add = setup_atmel_samus_tp, I2C_ADAPTER_I2C0 },
 		/* NFC. */
 		{ .add = setup_pn544_hci_samus, I2C_ADAPTER_I2C0 },
 		/* Touchscreen. */
