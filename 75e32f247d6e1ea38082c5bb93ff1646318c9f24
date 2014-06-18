@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "04975d03_a524dd4c",
+        "filename": "block/blk-core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 2080,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2014-06-18T07:34:28Z",
+      "side": 1,
+      "message": "the unit of ticks is changing, from jiffies to ns.\nYou may need to alter Documentation.",
+      "revId": "75e32f247d6e1ea38082c5bb93ff1646318c9f24",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "64d659dd_053a8251",
+        "filename": "block/cfq-iosched.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 4022,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2014-06-18T07:34:28Z",
+      "side": 1,
+      "message": "I am not sure it will flies upstream. We are mixing ns and jiffies more and more.",
+      "revId": "75e32f247d6e1ea38082c5bb93ff1646318c9f24",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2492a112_99802ba5",
+        "filename": "drivers/md/dm.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1516,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2014-06-18T07:34:28Z",
+      "side": 1,
+      "message": "can you check dm is tested properly: use platfrom_CryptohomeFio.stress",
+      "revId": "75e32f247d6e1ea38082c5bb93ff1646318c9f24",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
