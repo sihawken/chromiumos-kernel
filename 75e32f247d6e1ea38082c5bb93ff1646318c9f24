@@ -50,6 +50,23 @@
       "revId": "75e32f247d6e1ea38082c5bb93ff1646318c9f24",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "04c59d23_ce3ca350",
+        "filename": "include/linux/blkdev.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2014-06-18T17:41:41Z",
+      "side": 1,
+      "message": "protect with BLK_HISTO kconfig variable.",
+      "revId": "75e32f247d6e1ea38082c5bb93ff1646318c9f24",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
