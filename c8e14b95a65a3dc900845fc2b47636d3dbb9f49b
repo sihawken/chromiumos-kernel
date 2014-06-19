@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "04ae7d65_2644762d",
+        "filename": "drivers/gpu/drm/exynos/exynos_drm_plane.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 244,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2014-06-19T11:16:08Z",
+      "side": 1,
+      "message": "Sure, I can switch this to a completion.",
+      "parentUuid": "64d659dd_b4f08e70",
+      "revId": "c8e14b95a65a3dc900845fc2b47636d3dbb9f49b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2492a112_b323d0c6",
         "filename": "drivers/gpu/drm/exynos/exynos_drm_plane.c",
         "patchSetId": 4
@@ -30,6 +48,24 @@
       "writtenOn": "2014-06-18T00:30:58Z",
       "side": 1,
       "message": "so if I do enable_plane and disable_plane shortly after that (before a vblank interrupt lands) am I going to mess up my drm_vblank refcount?",
+      "revId": "c8e14b95a65a3dc900845fc2b47636d3dbb9f49b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e4932916_eccbb352",
+        "filename": "drivers/gpu/drm/exynos/exynos_drm_plane.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 304,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2014-06-19T11:16:08Z",
+      "side": 1,
+      "message": "No, because the pending lock will enforce things are ordered correctly (or at least that\u0027s how it\u0027s intended to work).",
+      "parentUuid": "2492a112_b323d0c6",
       "revId": "c8e14b95a65a3dc900845fc2b47636d3dbb9f49b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
