@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "44b4f5af_771c5a3d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000030
+      },
+      "writtenOn": "2014-06-19T15:37:20Z",
+      "side": 1,
+      "message": "Please prefix patch title with \"CHROMIUM:\".",
+      "revId": "a8d326a2f531643d4a1a2d09ce6ab2e5cb88fb61",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
