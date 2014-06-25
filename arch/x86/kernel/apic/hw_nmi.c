@@ -105,7 +105,7 @@ void arch_trigger_all_cpu_backtrace(bool include_self)
 		int last_i = 0;
 
 		s = &per_cpu(nmi_print_seq, cpu);
-		len = seq_buf_used(&s->seq);
+		len = min(s->seq.len, s->seq.size);
 		if (!len)
 			continue;
 
@@ -143,10 +143,10 @@ void arch_trigger_all_cpu_backtrace(bool include_self)
 static int nmi_vprintk(const char *fmt, va_list args)
 {
 	struct nmi_seq_buf *s = this_cpu_ptr(&nmi_print_seq);
-	unsigned int len = seq_buf_used(&s->seq);
+	unsigned int len = min(s->seq.len, s->seq.size);
 
 	seq_buf_vprintf(&s->seq, fmt, args);
-	return seq_buf_used(&s->seq) - len;
+	return min(s->seq.len, s->seq.size) - len;
 }
 
 static int
