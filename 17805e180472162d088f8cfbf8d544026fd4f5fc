@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "84d6ed80_8a750be0",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1113604
+      },
+      "writtenOn": "2014-07-02T00:14:48Z",
+      "side": 1,
+      "message": "supported -\u003e support (also in the other commits)",
+      "revId": "17805e180472162d088f8cfbf8d544026fd4f5fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e4efa930_57545482",
         "filename": "drivers/input/mouse/cyapa.c",
         "patchSetId": 1
