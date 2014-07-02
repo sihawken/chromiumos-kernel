@@ -25,6 +25,7 @@
 #include <drm/drm_crtc.h>
 #include <drm/drm_crtc_helper.h>
 #include <drm/exynos_drm.h>
+#include <drm/drm_atomic.h>
 
 #include "exynos_dp_core.h"
 #include "exynos_drm_drv.h"
@@ -461,10 +462,23 @@ int fimd_plane_helper_update_plane(struct drm_plane *plane,
 		crtc_w, crtc_h, src_x, src_y, src_w, src_h);
 }
 
+
+int fimd_exynos_plane_set_property(struct drm_plane *plane,
+		struct drm_atomic_state *state,
+		struct drm_property *property, uint64_t val,
+		void *blob_data)
+{
+
+	struct drm_plane_state *pstate = drm_atomic_get_plane_state(plane,
+			state);
+	return drm_plane_set_property(plane, pstate, property, val, blob_data);
+}
+
 static const struct drm_plane_funcs fimd_plane_funcs = {
 	.update_plane = fimd_plane_helper_update_plane,
 	.disable_plane = exynos_plane_helper_disable_plane,
 	.destroy = drm_plane_cleanup,
+	.set_property = fimd_exynos_plane_set_property,
 };
 
 static u32 fimd_calc_clkdiv(struct fimd_context *ctx,
@@ -956,10 +970,21 @@ static void fimd_crtc_destroy(struct drm_crtc *crtc)
 {
 }
 
+static int fimd_crtc_set_property(struct drm_crtc *crtc,
+		struct drm_atomic_state *state,
+		struct drm_property *property,
+		uint64_t val,
+		void *blob_data)
+{
+	struct drm_crtc_state *cstate = drm_atomic_get_crtc_state(crtc, state);
+	return drm_crtc_set_property(crtc, cstate, property, val, blob_data);
+}
+
 static const struct drm_crtc_funcs fimd_crtc_funcs = {
 	.set_config	= drm_crtc_helper_set_config,
 	.page_flip	= fimd_crtc_page_flip,
 	.destroy	= fimd_crtc_destroy,
+	.set_property   = fimd_crtc_set_property,
 };
 
 int fimd_get_crtc_id(struct drm_device *dev)

@@ -34,6 +34,7 @@
 #include <linux/regulator/consumer.h>
 
 #include <drm/exynos_drm.h>
+#include <drm/drm_atomic.h>
 
 #include "exynos_drm_drv.h"
 #include "exynos_drm_fb.h"
@@ -1038,10 +1039,23 @@ static const struct exynos_plane_helper_funcs mixer_plane_helper_funcs = {
 	.disable_plane = mixer_plane_helper_disable,
 };
 
+int mixer_plane_set_property(struct drm_plane *plane,
+		struct drm_atomic_state *state,
+		struct drm_property *property, uint64_t val,
+		void *blob_data)
+{
+
+	struct drm_plane_state *pstate = drm_atomic_get_plane_state(plane,
+			state);
+	return drm_plane_set_property(plane, pstate, property, val, blob_data);
+}
+
+
 static const struct drm_plane_funcs mixer_plane_funcs = {
 	.update_plane = mixer_plane_update_plane,
 	.disable_plane = exynos_plane_helper_disable_plane,
 	.destroy = drm_plane_cleanup,
+	.set_property = mixer_plane_set_property,
 };
 
 static void mixer_disable_planes(struct mixer_context *ctx)
@@ -1351,10 +1365,22 @@ static void mixer_crtc_destroy(struct drm_crtc *crtc)
 {
 }
 
+static int mixer_crtc_set_property(struct drm_crtc *crtc,
+		struct drm_atomic_state *state,
+		struct drm_property *property,
+		uint64_t val,
+		void *blob_data)
+{
+	struct drm_crtc_state *cstate = drm_atomic_get_crtc_state(crtc, state);
+	return drm_crtc_set_property(crtc, cstate, property, val, blob_data);
+}
+
+
 static const struct drm_crtc_funcs mixer_crtc_funcs = {
 	.set_config	= drm_crtc_helper_set_config,
 	.page_flip	= mixer_crtc_page_flip,
 	.destroy	= mixer_crtc_destroy,
+	.set_property   = mixer_crtc_set_property,
 };
 
 struct drm_crtc *mixer_get_crtc_from_dev(struct drm_device *dev)
