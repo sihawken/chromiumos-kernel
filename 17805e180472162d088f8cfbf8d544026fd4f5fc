@@ -121,6 +121,24 @@
       "revId": "17805e180472162d088f8cfbf8d544026fd4f5fc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "445315fd_30af081d",
+        "filename": "drivers/input/mouse/cyapa.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 528,
+      "author": {
+        "id": 1000425
+      },
+      "writtenOn": "2014-07-03T08:25:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "04cafddd_e62f9eac",
+      "revId": "17805e180472162d088f8cfbf8d544026fd4f5fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
