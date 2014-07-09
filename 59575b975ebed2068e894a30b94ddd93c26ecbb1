@@ -1,0 +1,106 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f9f75445_37f8e898",
+        "filename": "drivers/input/mouse/cyapa.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 516,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2014-07-09T21:57:21Z",
+      "side": 1,
+      "message": "Why don\u0027t we wait here until device is \"free\"?",
+      "revId": "59575b975ebed2068e894a30b94ddd93c26ecbb1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f9f75445_57cff495",
+        "filename": "drivers/input/mouse/cyapa.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 536,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2014-07-09T21:57:21Z",
+      "side": 1,
+      "message": "We have clamp() for this.",
+      "revId": "59575b975ebed2068e894a30b94ddd93c26ecbb1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d9045004_70c43849",
+        "filename": "drivers/input/mouse/cyapa.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 548,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2014-07-09T21:57:21Z",
+      "side": 1,
+      "message": "I do not believe it can happen.",
+      "revId": "59575b975ebed2068e894a30b94ddd93c26ecbb1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d9045004_7079d846",
+        "filename": "drivers/input/mouse/cyapa.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 552,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2014-07-09T21:57:21Z",
+      "side": 1,
+      "message": "Why don\u0027t we wait here until device is \"free\"?",
+      "revId": "59575b975ebed2068e894a30b94ddd93c26ecbb1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b9015cf5_ea0857bb",
+        "filename": "drivers/input/mouse/cyapa.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 565,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2014-07-09T21:57:21Z",
+      "side": 1,
+      "message": "It would be better if we called cyapa_state_sync_exit() in one place.",
+      "revId": "59575b975ebed2068e894a30b94ddd93c26ecbb1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d9045004_b0d9a02f",
+        "filename": "drivers/input/mouse/cyapa.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 584,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2014-07-09T21:57:21Z",
+      "side": 1,
+      "message": "Hmm, not sure if it is best to graft into standard sysfs attribute group, I\u0027d ask Rafael here.",
+      "revId": "59575b975ebed2068e894a30b94ddd93c26ecbb1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
