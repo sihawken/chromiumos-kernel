@@ -1768,6 +1768,7 @@ static void intel_edp_psr_do_enable(struct intel_dp *intel_dp)
 	struct drm_device *dev = intel_dp_to_dev(intel_dp);
 
 	if (!intel_edp_psr_match_conditions(intel_dp) ||
+	    !is_edp_psr(dev) ||
 	    intel_edp_is_psr_enabled(dev))
 		return;
 
