@@ -1172,7 +1172,10 @@ static void mixer_crtc_commit(struct drm_crtc *crtc)
 	struct mixer_context *mixer_ctx = to_mixer_ctx(crtc);
 	struct mixer_resources *res = &mixer_ctx->mixer_res;
 	struct drm_display_mode *m = &crtc->mode;
+	struct drm_plane *plane = crtc->primary;
+	unsigned int crtc_w, crtc_h;
 	unsigned long flags;
+	int ret;
 
 	spin_lock_irqsave(&res->reg_slock, flags);
 
@@ -1201,6 +1204,16 @@ static void mixer_crtc_commit(struct drm_crtc *crtc)
 		mixer_ctx->workaround_state = WORKAROUND_STATE_INACTIVE;
 	else
 		mixer_ctx->workaround_state = WORKAROUND_STATE_INIT;
+
+	/* setup the primary plane. */
+	crtc_w = plane->fb->width;
+	crtc_h = plane->fb->height;
+
+	ret = plane->funcs->update_plane(plane, crtc, plane->fb, 0, 0,
+					 crtc_w, crtc_h, 0, 0,
+					 crtc_w << 16, crtc_h << 16);
+	if (ret)
+		DRM_ERROR("update_plane failed, ret=%d\n", ret);
 
 	mixer_irq_mask(mixer_ctx,
 		drm_is_vblank_enabled(crtc->dev, mixer_ctx->pipe));
