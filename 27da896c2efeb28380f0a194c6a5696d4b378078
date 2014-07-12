@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "79bfe48c_155397f8",
+        "filename": "chromeos/config/armel/chromiumos-rockchip.flavour.config",
+        "patchSetId": 1
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2014-07-12T03:33:08Z",
+      "side": 1,
+      "message": "Exactly.  Most of this patch is actually just \"renormalize splitconfigs\" after the big ugly patch.  The only real change that\u0027s not default is the switch to UART2.\n\nI thought about splitting into two patches but it didn\u0027t seem worth it.  See the CL desc.",
+      "parentUuid": "d9a7f088_c7dc8033",
+      "revId": "27da896c2efeb28380f0a194c6a5696d4b378078",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1980a8c3_6cf8f499",
         "filename": "chromeos/config/armel/chromiumos-rockchip.flavour.config",
         "patchSetId": 1
