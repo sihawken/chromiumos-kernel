@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d9a7f088_c7dc8033",
+        "filename": "chromeos/config/armel/chromiumos-rockchip.flavour.config",
+        "patchSetId": 1
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1000153
+      },
+      "writtenOn": "2014-07-12T00:46:12Z",
+      "side": 1,
+      "message": "In the big ugly patch it seems like the Kconfig for ARCH_ROCKCHIP is setting this for us?",
+      "revId": "27da896c2efeb28380f0a194c6a5696d4b378078",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1980a8c3_6cf8f499",
+        "filename": "chromeos/config/armel/chromiumos-rockchip.flavour.config",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1000153
+      },
+      "writtenOn": "2014-07-12T00:46:12Z",
+      "side": 1,
+      "message": "same here",
+      "revId": "27da896c2efeb28380f0a194c6a5696d4b378078",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
