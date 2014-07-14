@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "79bfe48c_e6edf724",
+        "filename": "drivers/input/mouse/cyapa.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 516,
+      "author": {
+        "id": 1000425
+      },
+      "writtenOn": "2014-07-14T07:43:15Z",
+      "side": 1,
+      "message": "We can wait here until device is \"free\".\nI will update to add wait function.",
+      "parentUuid": "f9f75445_37f8e898",
+      "revId": "59575b975ebed2068e894a30b94ddd93c26ecbb1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f9f75445_57cff495",
         "filename": "drivers/input/mouse/cyapa.c",
         "patchSetId": 2
@@ -53,6 +71,24 @@
     },
     {
       "key": {
+        "uuid": "1980a8c3_046914bf",
+        "filename": "drivers/input/mouse/cyapa.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 548,
+      "author": {
+        "id": 1000425
+      },
+      "writtenOn": "2014-07-14T07:43:15Z",
+      "side": 1,
+      "message": "Done, It will be removed.",
+      "parentUuid": "d9045004_70c43849",
+      "revId": "59575b975ebed2068e894a30b94ddd93c26ecbb1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d9045004_7079d846",
         "filename": "drivers/input/mouse/cyapa.c",
         "patchSetId": 2
@@ -81,6 +117,24 @@
       "writtenOn": "2014-07-09T21:57:21Z",
       "side": 1,
       "message": "It would be better if we called cyapa_state_sync_exit() in one place.",
+      "revId": "59575b975ebed2068e894a30b94ddd93c26ecbb1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1980a8c3_a4c5c077",
+        "filename": "drivers/input/mouse/cyapa.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 565,
+      "author": {
+        "id": 1000425
+      },
+      "writtenOn": "2014-07-14T07:43:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b9015cf5_ea0857bb",
       "revId": "59575b975ebed2068e894a30b94ddd93c26ecbb1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
