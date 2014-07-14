@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "59522052_dbeda725",
+        "filename": "drivers/gpu/drm/exynos/exynos_drm_fimd.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 800,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2014-07-14T21:52:31Z",
+      "side": 1,
+      "message": "s/mode_set_base/update_plane/",
+      "range": {
+        "startLine": 800,
+        "startChar": 13,
+        "endLine": 800,
+        "endChar": 26
+      },
+      "revId": "5fa5b6d883fdbb66f61b0fc8f325e40e7ee8e699",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
