@@ -187,6 +187,11 @@ struct input_dev {
 	struct input_value *vals;
 
 	bool devres_managed;
+
+	void (*inhibit)(struct input_dev *dev);
+	void (*disinhibit)(struct input_dev *dev);
+
+	bool inhibited;
 };
 #define to_input_dev(d) container_of(d, struct input_dev, dev)
 
@@ -359,6 +364,9 @@ int __must_check input_register_device(struct input_dev *);
 void input_unregister_device(struct input_dev *);
 
 void input_reset_device(struct input_dev *);
+
+void input_inhibit(struct input_dev *dev);
+void input_disinhibit(struct input_dev *dev);
 
 int __must_check input_register_handler(struct input_handler *);
 void input_unregister_handler(struct input_handler *);

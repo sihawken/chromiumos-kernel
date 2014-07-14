@@ -1378,12 +1378,47 @@ static ssize_t input_dev_show_properties(struct device *dev,
 }
 static DEVICE_ATTR(properties, S_IRUGO, input_dev_show_properties, NULL);
 
+static ssize_t input_dev_show_inhibited(struct device *dev,
+					struct device_attribute *attr,
+					char *buf)
+{
+	struct input_dev *input_dev = to_input_dev(dev);
+	return scnprintf(buf, PAGE_SIZE, "%d\n", input_dev->inhibited);
+}
+
+static ssize_t input_dev_store_inhibited(struct device *dev,
+					 struct device_attribute *attr,
+					 const char *buf,
+					 size_t len)
+{
+	struct input_dev *input_dev = to_input_dev(dev);
+	bool inhibited;
+	int rv;
+
+	if (strtobool(buf, &inhibited))
+		return -EINVAL;
+
+	if (inhibited)
+		input_inhibit(input_dev);
+	else
+		input_disinhibit(input_dev);
+
+	if (rv != 0)
+		return -EIO;
+
+	return len;
+}
+
+static DEVICE_ATTR(inhibited, S_IWUSR | S_IRUGO, input_dev_show_inhibited,
+		   input_dev_store_inhibited);
+
 static struct attribute *input_dev_attrs[] = {
 	&dev_attr_name.attr,
 	&dev_attr_phys.attr,
 	&dev_attr_uniq.attr,
 	&dev_attr_modalias.attr,
 	&dev_attr_properties.attr,
+	&dev_attr_inhibited.attr,
 	NULL
 };
 
@@ -1665,6 +1700,29 @@ void input_reset_device(struct input_dev *dev)
 	mutex_unlock(&dev->mutex);
 }
 EXPORT_SYMBOL(input_reset_device);
+
+void input_inhibit(struct input_dev *dev)
+{
+	// TODO(patrikf): locking?
+	if (dev->inhibited)
+		return;
+	if (dev->inhibit)
+		dev->inhibit(dev);
+	dev->inhibited = true;
+	return;
+}
+EXPORT_SYMBOL(input_inhibit);
+
+void input_disinhibit(struct input_dev *dev)
+{
+	if (!dev->inhibited)
+		return;
+	if (dev->inhibit)
+		dev->disinhibit(dev);
+	dev->inhibited = false;
+	return;
+}
+EXPORT_SYMBOL(input_disinhibit);
 
 #ifdef CONFIG_PM_SLEEP
 static int input_dev_suspend(struct device *dev)
