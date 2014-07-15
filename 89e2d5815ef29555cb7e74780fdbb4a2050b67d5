@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d9e8d0cd_31e932cf",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000298
+      },
+      "writtenOn": "2014-07-15T20:33:47Z",
+      "side": 1,
+      "message": "Can you tag these with CHROMIUM: if they\u0027re not already UPSTREAM?",
+      "revId": "89e2d5815ef29555cb7e74780fdbb4a2050b67d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
