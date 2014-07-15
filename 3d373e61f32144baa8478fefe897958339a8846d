@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f9c4b462_d55abc62",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000298
+      },
+      "writtenOn": "2014-07-15T21:34:56Z",
+      "side": 1,
+      "message": "This one definitely looks like a BACKPORT.",
+      "revId": "3d373e61f32144baa8478fefe897958339a8846d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
