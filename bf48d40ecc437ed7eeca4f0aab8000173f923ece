@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "79c52478_2d9025f8",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2014-07-16T21:14:54Z",
+      "side": 1,
+      "message": "CHROMIUM: config: Enable tegra drm on arm64   (since it\u0027s still off on 32-bit)",
+      "revId": "bf48d40ecc437ed7eeca4f0aab8000173f923ece",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
