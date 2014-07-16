@@ -1265,6 +1265,17 @@ static bool mixer_crtc_mode_fixup(struct drm_crtc *crtc,
 	struct mixer_context *mixer_ctx = to_mixer_ctx(crtc);
 	enum exynos_mixer_mode_type mode_type;
 
+	/*
+	 * If the force modeset flag is present here it likely means we
+	 * failed a modeset and we're rolling it back. In any case, strip
+	 * the flag from adjusted_mode before going through prepare/
+	 * mode_set/commit.
+	 */
+	if (adjusted_mode->flags & EXYNOS_DRM_MODE_FLAG_FORCE_MODESET)
+		adjusted_mode->flags &=
+				~EXYNOS_DRM_MODE_FLAG_FORCE_MODESET;
+
+
 	mode_type = exynos_mixer_get_mode_type(mixer_ctx, mode->hdisplay,
 			mode->vdisplay);
 
@@ -1293,7 +1304,7 @@ static int mixer_crtc_mode_set_base(struct drm_crtc *crtc, int x, int y,
 	unsigned int crtc_w, crtc_h;
 
 	if (!ctx->powered)
-		mixer_crtc_dpms(crtc, DRM_MODE_DPMS_ON);
+		return -ENODEV;
 
 	crtc_w = plane->fb->width - x;
 	crtc_h = plane->fb->height - y;
@@ -1316,6 +1327,27 @@ static const struct drm_crtc_helper_funcs mixer_crtc_helper_funcs = {
 	.mode_set_base = mixer_crtc_mode_set_base,
 	.load_lut = mixer_crtc_load_lut,
 };
+
+static int mixer_crtc_set_config(struct drm_mode_set *set)
+{
+	struct drm_crtc *crtc = set->crtc;
+	struct mixer_context *ctx;
+
+	if (!crtc)
+		return -EINVAL;
+
+	ctx = to_mixer_ctx(crtc);
+
+	/*
+	 * If we're currently powered off, invalidate our current mode
+	 * so the set_config() helper goes through a full modeset instead
+	 * of just calling mode_set_base (which will fail).
+	 */
+	if (!ctx->powered)
+		crtc->mode.flags |= EXYNOS_DRM_MODE_FLAG_FORCE_MODESET;
+
+	return drm_crtc_helper_set_config(set);
+}
 
 static int mixer_crtc_page_flip(struct drm_crtc *crtc,
 		struct drm_framebuffer *fb,
@@ -1352,7 +1384,7 @@ static void mixer_crtc_destroy(struct drm_crtc *crtc)
 }
 
 static const struct drm_crtc_funcs mixer_crtc_funcs = {
-	.set_config	= drm_crtc_helper_set_config,
+	.set_config	= mixer_crtc_set_config,
 	.page_flip	= mixer_crtc_page_flip,
 	.destroy	= mixer_crtc_destroy,
 };
