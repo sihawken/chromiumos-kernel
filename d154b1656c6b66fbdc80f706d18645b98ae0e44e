@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "391bac08_b7f7c8a8",
+        "filename": "drivers/gpu/drm/drm_crtc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 3162,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2014-07-17T14:23:23Z",
+      "side": 1,
+      "message": "Nit: This comment is not part of the CL",
+      "revId": "d154b1656c6b66fbdc80f706d18645b98ae0e44e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
