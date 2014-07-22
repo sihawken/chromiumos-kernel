@@ -258,6 +258,14 @@ extern int exynos_platform_device_hdmi_register(void);
  */
 void exynos_platform_device_hdmi_unregister(void);
 
+/*
+ * these are shared cursor functions.
+ */
+extern int exynos_crtc_cursor_set(struct drm_crtc *crtc, struct drm_file *file,
+		uint32_t handle, uint32_t width, uint32_t height);
+extern int exynos_crtc_update_cursor(struct drm_crtc *crtc,
+		struct drm_plane *plane, int x, int y);
+
 extern struct platform_driver fimd_driver;
 extern struct platform_driver hdmi_driver;
 extern struct platform_driver dp_driver;
