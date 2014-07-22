@@ -27,6 +27,7 @@
 #include <drm/exynos_drm.h>
 
 #include "exynos_dp_core.h"
+#include "exynos_drm_cursor.h"
 #include "exynos_drm_drv.h"
 #include "exynos_drm_fb.h"
 #include "exynos_drm_fbdev.h"
@@ -115,6 +116,7 @@ struct fimd_context {
 	void __iomem			*regs_timing;
 	struct fimd_mode_data		mode;
 	unsigned int			default_win;
+	unsigned int			cursor_win;
 	u32				vidcon0;
 	u32				vidcon1;
 	bool				suspended;
@@ -990,10 +992,29 @@ static void fimd_crtc_destroy(struct drm_crtc *crtc)
 {
 }
 
+static int fimd_crtc_cursor_set(struct drm_crtc *crtc, struct drm_file *file,
+		uint32_t handle, uint32_t width, uint32_t height)
+{
+	return exynos_crtc_cursor_set(crtc, file, handle, width, height);
+}
+
+static int fimd_crtc_cursor_move(struct drm_crtc *crtc, int x, int y)
+{
+	struct fimd_context *ctx = to_fimd_ctx(crtc);
+	struct exynos_drm_plane *plane = &ctx->planes[ctx->cursor_win];
+	if (!plane) {
+		DRM_ERROR("cursor plane not found!\n");
+		return -ENODEV;
+	}
+	return exynos_crtc_update_cursor(crtc, &plane->base, x, y);
+}
+
 static const struct drm_crtc_funcs fimd_crtc_funcs = {
 	.set_config	= fimd_crtc_set_config,
 	.page_flip	= fimd_crtc_page_flip,
 	.destroy	= fimd_crtc_destroy,
+	.cursor_set	= fimd_crtc_cursor_set,
+	.cursor_move	= fimd_crtc_cursor_move,
 };
 
 int fimd_get_crtc_id(struct drm_device *dev)
@@ -1035,6 +1056,7 @@ static int fimd_subdrv_probe(struct drm_device *drm_dev, struct device *dev)
 			1 << ctx->pipe, &fimd_plane_funcs, plane_formats,
 			ARRAY_SIZE(plane_formats),
 			i == ctx->default_win ? DRM_PLANE_TYPE_PRIMARY :
+				i == ctx->cursor_win ? DRM_PLANE_TYPE_CURSOR :
 				DRM_PLANE_TYPE_OVERLAY);
 		if (ret) {
 			DRM_ERROR("Init plane %d failed (ret=%d)\n", i, ret);
@@ -1236,6 +1258,7 @@ static int fimd_probe(struct platform_device *pdev)
 	ctx->vidcon0 = pdata->vidcon0;
 	ctx->vidcon1 = pdata->vidcon1;
 	ctx->default_win = pdata->default_win;
+	ctx->cursor_win = (pdata->default_win == 0) ? 1 : 0; /* FIXME */
 	ctx->dev = dev;
 
 	ctx->dither_mode = pdata->dither_mode;
