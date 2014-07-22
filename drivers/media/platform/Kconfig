@@ -231,6 +231,15 @@ config VIDEO_TI_VPE_DEBUG
 	---help---
 	  Enable debug messages on VPE driver.
 
+config VIDEO_ROCKCHIP_RK3288_VPU                                                          
+	tristate "Rockchip rk3288 VPU Video Codec"
+	depends on VIDEO_DEV && VIDEO_V4L2
+	select VIDEOBUF2_DMA_SG
+	select VIDEOBUF2_DMA_CONTIG
+	default n
+	---help---
+	  This is a v4l2 driver for Rockchip rk3288 video codec
+
 endif # V4L_MEM2MEM_DRIVERS
 
 menuconfig V4L_TEST_DRIVERS

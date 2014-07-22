@@ -1,0 +1,1 @@
+obj-y += src/vp8decoder.o src/pv_vp8dec_api.o
