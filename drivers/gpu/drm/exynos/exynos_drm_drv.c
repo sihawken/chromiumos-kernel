@@ -324,6 +324,66 @@ int exynos_drm_pipe_from_crtc(struct drm_crtc *crtc)
 	return -EINVAL;
 }
 
+static void exynos_crtc_update_cursor(struct drm_crtc *crtc)
+{
+	/* FIXME */
+}
+
+int exynos_crtc_cursor_set(struct drm_crtc *crtc, struct drm_file *file,
+		uint32_t handle, uint32_t width, uint32_t height)
+{
+	struct drm_gem_object *obj;
+	struct exynos_drm_gem_obj *exynos_gem_obj;
+	struct exynos_drm_gem_buf *buf;
+	struct scatterlist *sgl;
+	int i;
+
+	if (!handle) {
+		DRM_DEBUG_KMS("cursor off\n");
+		goto finish;
+	}
+
+	/* Currently we only support 64x64 cursors */
+	if (width != 64 || height != 64) {
+		DRM_ERROR("we currently only support 64x64 cursors\n");
+		return -EINVAL;
+	}
+
+	obj = drm_gem_object_lookup(crtc->dev, file, handle);
+	if (!obj) {
+		DRM_ERROR("failed to lookup gem object.\n");
+		return -EINVAL;
+	}
+
+	exynos_gem_obj = to_exynos_gem_obj(obj);
+	buf = exynos_gem_obj->buffer;
+	if (!buf || !buf->sgt) {
+		DRM_ERROR("invalid gem object buffer.\n");
+		return -EINVAL;
+	}
+
+	sgl = buf->sgt->sgl;
+	for_each_sg(buf->sgt->sgl, sgl, buf->sgt->nents, i) {
+		struct page *p = sg_page(sgl);
+		uint32_t *data = kmap(p);
+		/* FIXME: figure out what to do with the data. */
+		kunmap(p);
+	}
+
+finish:
+	/* FIXME */
+	exynos_crtc_update_cursor(crtc);
+	return 0;
+}
+
+int exynos_crtc_cursor_move(struct drm_crtc *crtc, int x, int y)
+{
+	/* FIXME */
+	exynos_crtc_update_cursor(crtc);
+	return 0;
+}
+	struct drm_gem_object *obj;
+
 static struct drm_crtc *exynos_drm_crtc_from_pipe(struct drm_device *dev,
 				int pipe)
 {

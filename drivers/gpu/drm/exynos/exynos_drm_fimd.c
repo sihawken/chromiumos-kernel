@@ -994,6 +994,8 @@ static const struct drm_crtc_funcs fimd_crtc_funcs = {
 	.set_config	= fimd_crtc_set_config,
 	.page_flip	= fimd_crtc_page_flip,
 	.destroy	= fimd_crtc_destroy,
+	.cursor_set	= exynos_crtc_cursor_set,
+	.cursor_move	= exynos_crtc_cursor_move,
 };
 
 int fimd_get_crtc_id(struct drm_device *dev)

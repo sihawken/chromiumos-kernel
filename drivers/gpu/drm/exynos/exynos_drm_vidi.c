@@ -317,6 +317,8 @@ static const struct drm_crtc_funcs vidi_crtc_funcs = {
 	.set_config	= drm_crtc_helper_set_config,
 	.page_flip	= vidi_crtc_page_flip,
 	.destroy	= vidi_crtc_destroy,
+	.cursor_set	= exynos_crtc_cursor_set,
+	.cursor_move	= exynos_crtc_cursor_move,
 };
 
 int vidi_get_crtc_id(struct drm_device *dev)
