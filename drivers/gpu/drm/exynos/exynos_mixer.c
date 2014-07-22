@@ -1389,6 +1389,8 @@ static const struct drm_crtc_funcs mixer_crtc_funcs = {
 	.set_config	= mixer_crtc_set_config,
 	.page_flip	= mixer_crtc_page_flip,
 	.destroy	= mixer_crtc_destroy,
+	.cursor_set	= exynos_crtc_cursor_set,
+	.cursor_move	= exynos_crtc_cursor_move,
 };
 
 struct drm_crtc *mixer_get_crtc_from_dev(struct drm_device *dev)

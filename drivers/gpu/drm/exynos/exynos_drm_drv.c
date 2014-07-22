@@ -324,6 +324,109 @@ int exynos_drm_pipe_from_crtc(struct drm_crtc *crtc)
 	return -EINVAL;
 }
 
+struct exynos_drm_gem_obj *g_cursor_obj = NULL;
+struct exynos_drm_fb *g_cursor_fb = NULL;
+
+static void exynos_crtc_update_cursor(struct drm_crtc *crtc)
+{
+	/* FIXME */
+}
+
+int exynos_crtc_cursor_set(struct drm_crtc *crtc, struct drm_file *file,
+		uint32_t handle, uint32_t width, uint32_t height)
+{
+	struct drm_gem_object *obj;
+	struct exynos_drm_gem_obj *exynos_gem_obj;
+	struct exynos_drm_gem_buf *buf;
+	struct scatterlist *sgl;
+	int i;
+
+	if (!handle) {
+		DRM_DEBUG_KMS("cursor off\n");
+		goto finish;
+	}
+
+	/* Currently we only support 64x64 cursors */
+	if (width != 64 || height != 64) {
+		DRM_ERROR("we currently only support 64x64 cursors\n");
+		return -EINVAL;
+	}
+
+	obj = drm_gem_object_lookup(crtc->dev, file, handle);
+	if (!obj) {
+		DRM_ERROR("failed to lookup gem object.\n");
+		return -EINVAL;
+	}
+
+	exynos_gem_obj = to_exynos_gem_obj(obj);
+	buf = exynos_gem_obj->buffer;
+	if (!buf || !buf->sgt) {
+		DRM_ERROR("invalid gem object buffer.\n");
+		return -EINVAL;
+	}
+
+	sgl = buf->sgt->sgl;
+	for_each_sg(buf->sgt->sgl, sgl, buf->sgt->nents, i) {
+		struct page *p = sg_page(sgl);
+		uint32_t *data = kmap(p);
+		if (*data == 0xdeadbeef) return -EINVAL;
+		/* FIXME: figure out what to do with the data. */
+		kunmap(p);
+	}
+
+	if (!g_cursor_obj) {
+		g_cursor_obj = exynos_drm_gem_create(crtc->dev,
+				EXYNOS_BO_NONCONTIG | EXYNOS_BO_WC, 96 * 64 * 4);
+		if (!g_cursor_obj) {
+			DRM_ERROR("failed to allocate gem obj\n");
+			return -EINVAL;
+		}
+	}
+
+	if (!g_cursor_fb) {
+		struct drm_mode_fb_cmd2 mode_cmd = { 0 };
+		mode_cmd.width = 96;
+		mode_cmd.height = 64;
+		mode_cmd.pitches[0] = 96 * 4;
+		mode_cmd.pixel_format = DRM_FORMAT_ARGB8888;
+		g_cursor_fb = exynos_drm_fb_init(crtc->dev, &mode_cmd, &g_cursor_obj->base);
+		if (!g_cursor_fb) {
+			DRM_ERROR("failed to allocate fb obj\n");
+			return -EINVAL;
+		}
+	}
+
+	/* FIXME: copy data from exynos_gem_obj to g_cursor_obj */
+	buf = g_cursor_obj->buffer;
+	sgl = buf->sgt->sgl;
+	for_each_sg(buf->sgt->sgl, sgl, buf->sgt->nents, i) {
+		struct page *p = sg_page(sgl);
+		uint32_t *data = kmap(p);
+		memset(data, 0xaa, sgl->length);
+		kunmap(p);
+	}
+
+	if (!crtc->cursor) {
+		DRM_ERROR("**** there's no crtc->cursor plane!\n");
+		return -EINVAL;
+	}
+
+	crtc->cursor->funcs->update_plane(crtc->cursor, crtc, &g_cursor_fb->fb, 0, 0, 96, 64, 0, 0, 96 << 16, 64 << 16);
+
+finish:
+	/* FIXME */
+	exynos_crtc_update_cursor(crtc);
+	return 0;
+}
+
+int exynos_crtc_cursor_move(struct drm_crtc *crtc, int x, int y)
+{
+	/* FIXME */
+	exynos_crtc_update_cursor(crtc);
+	return 0;
+}
+	struct drm_gem_object *obj;
+
 static struct drm_crtc *exynos_drm_crtc_from_pipe(struct drm_device *dev,
 				int pipe)
 {
