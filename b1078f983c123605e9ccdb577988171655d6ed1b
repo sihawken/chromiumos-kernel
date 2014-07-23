@@ -370,6 +370,23 @@
     },
     {
       "key": {
+        "uuid": "39bc8c31_2776c516",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_crtc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2014-07-23T14:30:13Z",
+      "side": 1,
+      "message": "The manager layer (and this whole file) was removed from exynos. Can we do the same for rockchip?",
+      "revId": "b1078f983c123605e9ccdb577988171655d6ed1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "398acc9d_2215f05b",
         "filename": "drivers/gpu/drm/rockchip/rockchip_drm_fb.c",
         "patchSetId": 1
