@@ -1,0 +1,671 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "398acc9d_e2dce884",
+        "filename": "drivers/gpu/drm/rockchip/Kconfig",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-07-23T12:31:38Z",
+      "side": 1,
+      "message": "Perhaps...\n\n\t   Choose this option if you have a Rockchip soc chipset.  This driver provides kernel mode setting and buffer management to userspace.\n\n\t  This driver does not provides 2D or 3D acceleration; acceleration is performed by other IP found on the SoC.",
+      "range": {
+        "startLine": 13,
+        "startChar": 0,
+        "endLine": 13,
+        "endChar": 57
+      },
+      "revId": "b1078f983c123605e9ccdb577988171655d6ed1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "198fc8ae_e1278036",
+        "filename": "drivers/gpu/drm/rockchip/Makefile",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-07-23T12:31:38Z",
+      "side": 1,
+      "message": "please alphabetize",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 44
+      },
+      "revId": "b1078f983c123605e9ccdb577988171655d6ed1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5985c088_20a32a24",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_buf.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-07-23T12:31:38Z",
+      "side": 1,
+      "message": "no filename",
+      "range": {
+        "startLine": 1,
+        "startChar": 3,
+        "endLine": 1,
+        "endChar": 21
+      },
+      "revId": "b1078f983c123605e9ccdb577988171655d6ed1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "198fc8ae_012d4c17",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_buf.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-07-23T12:31:38Z",
+      "side": 1,
+      "message": "please alphabetize",
+      "range": {
+        "startLine": 21,
+        "startChar": 10,
+        "endLine": 23,
+        "endChar": 29
+      },
+      "revId": "b1078f983c123605e9ccdb577988171655d6ed1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "398acc9d_22e7b047",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_buf.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-07-23T12:31:38Z",
+      "side": 1,
+      "message": "just fold this into alloc_buf()",
+      "range": {
+        "startLine": 25,
+        "startChar": 11,
+        "endLine": 25,
+        "endChar": 35
+      },
+      "revId": "b1078f983c123605e9ccdb577988171655d6ed1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5985c088_40a02e15",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_buf.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-07-23T12:31:38Z",
+      "side": 1,
+      "message": "Do you ever need to support NONCONTIG buffers?\n\nIf not, just simplify the driver and remove this.",
+      "range": {
+        "startLine": 47,
+        "startChar": 15,
+        "endLine": 47,
+        "endChar": 36
+      },
+      "revId": "b1078f983c123605e9ccdb577988171655d6ed1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "198fc8ae_214248c3",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_buf.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-07-23T12:31:38Z",
+      "side": 1,
+      "message": "We actually do want a kernel mapping for the fbdev buffer.  It would be better if we can just allocate that mapping directly when allocating the buffer.",
+      "range": {
+        "startLine": 60,
+        "startChar": 13,
+        "endLine": 60,
+        "endChar": 40
+      },
+      "revId": "b1078f983c123605e9ccdb577988171655d6ed1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5985c088_80aa36f3",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_buf.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-07-23T12:31:38Z",
+      "side": 1,
+      "message": "When using \"NO_KERNEL_MAPPING\", the cookie returned by dma_alloc_attrs() is the page pointer array.  You need not recreate it here.",
+      "range": {
+        "startLine": 78,
+        "startChar": 0,
+        "endLine": 83,
+        "endChar": 2
+      },
+      "revId": "b1078f983c123605e9ccdb577988171655d6ed1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5985c088_007546d8",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_buf.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-07-23T12:31:38Z",
+      "side": 1,
+      "message": "I would prefer deferring this until it is actually needed.",
+      "range": {
+        "startLine": 85,
+        "startChar": 1,
+        "endLine": 85,
+        "endChar": 9
+      },
+      "revId": "b1078f983c123605e9ccdb577988171655d6ed1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5985c088_a0757add",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_buf.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-07-23T12:31:38Z",
+      "side": 1,
+      "message": "The third parameter here should be buf-\u003ekvaddr - the value returned from dma_alloc_attrs()",
+      "range": {
+        "startLine": 99,
+        "startChar": 37,
+        "endLine": 99,
+        "endChar": 47
+      },
+      "revId": "b1078f983c123605e9ccdb577988171655d6ed1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5985c088_e06f8207",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_buf.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-07-23T12:31:38Z",
+      "side": 1,
+      "message": "kfree(buf-\u003epages)",
+      "range": {
+        "startLine": 102,
+        "startChar": 0,
+        "endLine": 102,
+        "endChar": 9
+      },
+      "revId": "b1078f983c123605e9ccdb577988171655d6ed1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "398acc9d_42e4b440",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_buf.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-07-23T12:31:38Z",
+      "side": 1,
+      "message": "just fold into free_buf()",
+      "range": {
+        "startLine": 106,
+        "startChar": 12,
+        "endLine": 106,
+        "endChar": 38
+      },
+      "revId": "b1078f983c123605e9ccdb577988171655d6ed1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "398acc9d_62f1b801",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_buf.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-07-23T12:31:38Z",
+      "side": 1,
+      "message": "Please make the parameter order and names the same between alloc_buf and free_buf.",
+      "range": {
+        "startLine": 153,
+        "startChar": 14,
+        "endLine": 155,
+        "endChar": 25
+      },
+      "revId": "b1078f983c123605e9ccdb577988171655d6ed1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "198fc8ae_81395c5c",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_buf.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-07-23T12:31:38Z",
+      "side": 1,
+      "message": "I actually believe this entire module should just be merged into rockchip_drm_gem",
+      "range": {
+        "startLine": 19,
+        "startChar": 8,
+        "endLine": 19,
+        "endChar": 28
+      },
+      "revId": "b1078f983c123605e9ccdb577988171655d6ed1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5985c088_208a4a94",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_connector.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-07-23T12:31:38Z",
+      "side": 1,
+      "message": "no filename",
+      "range": {
+        "startLine": 1,
+        "startChar": 3,
+        "endLine": 1,
+        "endChar": 25
+      },
+      "revId": "b1078f983c123605e9ccdb577988171655d6ed1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "398acc9d_6208d849",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_connector.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-07-23T12:31:38Z",
+      "side": 1,
+      "message": "alphabetize",
+      "range": {
+        "startLine": 23,
+        "startChar": 32,
+        "endLine": 23,
+        "endChar": 33
+      },
+      "revId": "b1078f983c123605e9ccdb577988171655d6ed1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "398acc9d_2215f05b",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_fb.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-07-23T12:31:38Z",
+      "side": 1,
+      "message": "Is there any need for this function?",
+      "range": {
+        "startLine": 119,
+        "startChar": 5,
+        "endLine": 119,
+        "endChar": 32
+      },
+      "revId": "b1078f983c123605e9ccdb577988171655d6ed1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "198fc8ae_a17bb800",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_fb.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 186,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-07-23T12:31:38Z",
+      "side": 1,
+      "message": "does rockchip support both of these YUV buffer formats?",
+      "range": {
+        "startLine": 186,
+        "startChar": 13,
+        "endLine": 186,
+        "endChar": 26
+      },
+      "revId": "b1078f983c123605e9ccdb577988171655d6ed1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5985c088_e066a22b",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_fbdev.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-07-23T12:31:38Z",
+      "side": 1,
+      "message": "I think this should be buffer-\u003ekvaddr, not buffer-\u003epages",
+      "range": {
+        "startLine": 58,
+        "startChar": 45,
+        "endLine": 58,
+        "endChar": 58
+      },
+      "revId": "b1078f983c123605e9ccdb577988171655d6ed1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5985c088_006c660a",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_fbdev.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-07-23T12:31:38Z",
+      "side": 1,
+      "message": "If we allocate our fbdev gem buffer with a kernel mapping to begin with, we won\u0027t need this trickery here.",
+      "range": {
+        "startLine": 101,
+        "startChar": 0,
+        "endLine": 101,
+        "endChar": 23
+      },
+      "revId": "b1078f983c123605e9ccdb577988171655d6ed1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5985c088_c0619e16",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_gem.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 266,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-07-23T12:31:38Z",
+      "side": 1,
+      "message": "Choose either rockchip_drm_gem_mmap_ioctl or rockchip_drm_gem_map_offset_ioctl, but not both.\n\nI\u0027d prefer to use the offset ioctl method rather than the direct mmap, since that is what is recommended in [0].  The direct mmap method is often considered dubious, and seems to be discouraged for new GEM-enabled drivers\n\n[0] https://www.kernel.org/doc/htmldocs/drm/drm-memory-management.html",
+      "range": {
+        "startLine": 266,
+        "startChar": 4,
+        "endLine": 266,
+        "endChar": 37
+      },
+      "revId": "b1078f983c123605e9ccdb577988171655d6ed1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "398acc9d_8205dc30",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_gem.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-07-23T12:31:38Z",
+      "side": 1,
+      "message": "is this used?",
+      "range": {
+        "startLine": 43,
+        "startChar": 15,
+        "endLine": 43,
+        "endChar": 22
+      },
+      "revId": "b1078f983c123605e9ccdb577988171655d6ed1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "198fc8ae_c199a42d",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_gem.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-07-23T12:31:38Z",
+      "side": 1,
+      "message": "is this used?",
+      "range": {
+        "startLine": 46,
+        "startChar": 14,
+        "endLine": 46,
+        "endChar": 19
+      },
+      "revId": "b1078f983c123605e9ccdb577988171655d6ed1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "198fc8ae_e19ea012",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_gem.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-07-23T12:31:38Z",
+      "side": 1,
+      "message": "is this used?",
+      "range": {
+        "startLine": 50,
+        "startChar": 6,
+        "endLine": 50,
+        "endChar": 12
+      },
+      "revId": "b1078f983c123605e9ccdb577988171655d6ed1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "398acc9d_0230ec07",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_gem.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-07-23T12:31:38Z",
+      "side": 1,
+      "message": "rockchip drm gem object structure",
+      "range": {
+        "startLine": 54,
+        "startChar": 12,
+        "endLine": 54,
+        "endChar": 32
+      },
+      "revId": "b1078f983c123605e9ccdb577988171655d6ed1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5985c088_a05c9a65",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_gem.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-07-23T12:31:38Z",
+      "side": 1,
+      "message": "This is redundant with buf-\u003esize and drm_object-\u003esize.  We only need 2:\n  (a) the original size requested by the user\n  (b) the actually allocated amount, after padding and alignment.",
+      "range": {
+        "startLine": 64,
+        "startChar": 10,
+        "endLine": 65,
+        "endChar": 20
+      },
+      "revId": "b1078f983c123605e9ccdb577988171655d6ed1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "398acc9d_e22a2899",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_gem.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-07-23T12:31:38Z",
+      "side": 1,
+      "message": "remove these two lines.",
+      "range": {
+        "startLine": 69,
+        "startChar": 3,
+        "endLine": 70,
+        "endChar": 57
+      },
+      "revId": "b1078f983c123605e9ccdb577988171655d6ed1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "398acc9d_c22524ca",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_gem.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-07-23T12:31:38Z",
+      "side": 1,
+      "message": "Can you just embed this struct here instead of allocating it separately?  This would eliminate the buf_init and buf_fini functions.",
+      "range": {
+        "startLine": 74,
+        "startChar": 30,
+        "endLine": 74,
+        "endChar": 36
+      },
+      "revId": "b1078f983c123605e9ccdb577988171655d6ed1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "198fc8ae_81907cfa",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_gem.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-07-23T12:31:38Z",
+      "side": 1,
+      "message": "is this used?",
+      "range": {
+        "startLine": 76,
+        "startChar": 24,
+        "endLine": 76,
+        "endChar": 27
+      },
+      "revId": "b1078f983c123605e9ccdb577988171655d6ed1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
