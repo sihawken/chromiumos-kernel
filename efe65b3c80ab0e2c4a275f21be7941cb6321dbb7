@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "592ce07a_882097bb",
+        "filename": "drivers/gpu/drm/exynos/exynos_drm_dmabuf.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 187,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-07-24T00:05:52Z",
+      "side": 1,
+      "message": "TODO: This line can be removed, since exynos_gem_obj-\u003ebase.size \u003d\u003d obj-\u003esize",
+      "range": {
+        "startLine": 187,
+        "startChar": 1,
+        "endLine": 187,
+        "endChar": 68
+      },
+      "revId": "efe65b3c80ab0e2c4a275f21be7941cb6321dbb7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
