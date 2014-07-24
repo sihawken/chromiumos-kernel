@@ -387,6 +387,47 @@
     },
     {
       "key": {
+        "uuid": "1926e89c_465bf267",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_crtc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-07-24T06:19:16Z",
+      "side": 1,
+      "message": "Stéphane is talking about very recent changes that have now been pushed to the drm/exynos in the chromium OS 3.8 kernel.  For example:\n\nhttps://chromium-review.googlesource.com/#/c/202111/\n\n\nWe would prefer to remove the unnecessary manager/display middle-layer that used to exist in exynos (and still exists upstream), and instead embed drm_crtc / drm_encoder / drm_connector directly in the corresponding layers of the drm driver.",
+      "parentUuid": "39bc8c31_2776c516",
+      "revId": "b1078f983c123605e9ccdb577988171655d6ed1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3931ecd1_27e43a40",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_crtc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-07-24T06:19:16Z",
+      "side": 1,
+      "message": "I don\u0027t think you need these modes at all.\nThis is exynos specific.",
+      "range": {
+        "startLine": 31,
+        "startChar": 1,
+        "endLine": 31,
+        "endChar": 17
+      },
+      "revId": "b1078f983c123605e9ccdb577988171655d6ed1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "398acc9d_2215f05b",
         "filename": "drivers/gpu/drm/rockchip/rockchip_drm_fb.c",
         "patchSetId": 1
