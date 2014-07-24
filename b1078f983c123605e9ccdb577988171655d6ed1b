@@ -209,6 +209,24 @@
     },
     {
       "key": {
+        "uuid": "d91ff043_67be2c9c",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_buf.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1113144
+      },
+      "writtenOn": "2014-07-24T21:59:53Z",
+      "side": 1,
+      "message": "I set buf-\u003epages \u003d dma_alloc_attrs(..), and then use pages at  drm_prime_pages_to_sg case crash.\nbuf-\u003esgt now is used at rockchip_gem_map_buf, this interface need return a sg_table, if you have a suggest about that.",
+      "parentUuid": "5985c088_007546d8",
+      "revId": "b1078f983c123605e9ccdb577988171655d6ed1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5985c088_a0757add",
         "filename": "drivers/gpu/drm/rockchip/rockchip_drm_buf.c",
         "patchSetId": 1
@@ -399,6 +417,24 @@
       "side": 1,
       "message": "Stéphane is talking about very recent changes that have now been pushed to the drm/exynos in the chromium OS 3.8 kernel.  For example:\n\nhttps://chromium-review.googlesource.com/#/c/202111/\n\n\nWe would prefer to remove the unnecessary manager/display middle-layer that used to exist in exynos (and still exists upstream), and instead embed drm_crtc / drm_encoder / drm_connector directly in the corresponding layers of the drm driver.",
       "parentUuid": "39bc8c31_2776c516",
+      "revId": "b1078f983c123605e9ccdb577988171655d6ed1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d91ff043_2786f4c5",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_crtc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1113144
+      },
+      "writtenOn": "2014-07-24T21:59:53Z",
+      "side": 1,
+      "message": "yes,I had seen the exynos code, remove these middle-layer would be more concise， I\u0027m working to remove them.",
+      "parentUuid": "1926e89c_465bf267",
       "revId": "b1078f983c123605e9ccdb577988171655d6ed1b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
