@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d91ff043_7f65c86a",
+        "filename": "arch/arm/boot/dts/rk3288-evb.dtsi",
+        "patchSetId": 3
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1000153
+      },
+      "writtenOn": "2014-07-25T23:00:14Z",
+      "side": 1,
+      "message": "EVB actually has both full size and micro SD slots, so we shouldn\u0027t disable write protect.  Also should add pinmux.",
+      "range": {
+        "startLine": 104,
+        "startChar": 0,
+        "endLine": 104,
+        "endChar": 13
+      },
+      "revId": "eb28a9d7aa1f8f770f604b8005e2108342320601",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
