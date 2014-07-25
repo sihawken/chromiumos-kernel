@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d91ff043_0bb2ded1",
+        "filename": "arch/arm/boot/dts/rk3288-evb.dtsi",
+        "patchSetId": 2
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1000153
+      },
+      "writtenOn": "2014-07-25T17:51:07Z",
+      "side": 1,
+      "message": "why disable-wp ?",
+      "revId": "912a6ab0c57fd59f8e87e335ea45b00ecda4be9a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
