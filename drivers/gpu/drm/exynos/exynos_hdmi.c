@@ -2857,10 +2857,16 @@ static struct exynos_drm_display hdmi_display = {
 	.ops = &hdmi_display_ops,
 };
 
-static int hdmi_mode_valid(struct drm_connector *connector,
+/* We should be careful here and make sure functions that take connector
+ * as argument here only use the device independent part. In particular
+ * this function may be called from ANX7808 bridge via encoder_mode_valid
+ * so the private part of drm_connector in this case would belong to ANX
+ * driver.
+ */
+static int hdmi_mode_valid_common(struct drm_connector *connector,
+				struct hdmi_context *hdata,
 				struct drm_display_mode *mode)
 {
-	struct hdmi_context *hdata = ctx_from_connector(connector);
 	struct exynos_drm_manager *manager =
 				exynos_drm_manager_from_display(&hdmi_display);
 	int ret = MODE_OK;
@@ -2875,6 +2881,21 @@ static int hdmi_mode_valid(struct drm_connector *connector,
 	if (hdmi_check_mode(hdata, mode))
 		ret = MODE_BAD;
 	return ret;
+}
+
+static int hdmi_mode_valid(struct drm_connector *connector,
+				struct drm_display_mode *mode)
+{
+	struct hdmi_context *hdata = ctx_from_connector(connector);
+	return hdmi_mode_valid_common(connector, hdata, mode);
+}
+
+int exynos_hdmi_encoder_mode_valid(struct drm_encoder *encoder,
+					struct drm_connector *connector,
+					struct drm_display_mode *mode)
+{
+	struct hdmi_context *hdata = hdmi_display.ctx;
+	return hdmi_mode_valid_common(connector, hdata, mode);
 }
 
 static void hdmi_hotplug_work_func(struct work_struct *work)
