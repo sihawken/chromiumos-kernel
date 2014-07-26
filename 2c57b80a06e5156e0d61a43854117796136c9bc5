@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "36f65b4a_ce936b96",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2014-07-26T04:03:08Z",
+      "side": 1,
+      "message": "I see this in linuxnext, so I believe it has landed.  Can you please re-upload with an \"UPSTREAM\" tag and point to the git hash and git tree you got it from?\n\nKeep the Change-Id the same and it will be a new patch set.",
+      "revId": "2c57b80a06e5156e0d61a43854117796136c9bc5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
