@@ -22,6 +22,24 @@
       "revId": "6ab0ea5f4575bf6bb50e9ee4ac3887751067d782",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "36f65b4a_375a23b5",
+        "filename": "arch/arm/boot/dts/rk3288-evb.dtsi",
+        "patchSetId": 4
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2014-07-28T21:54:23Z",
+      "side": 1,
+      "message": "OK, I _finally_ looked at this (sorry!) and it turns out that the write protect is not hooked up.  Doh!  ...so for EVB this is actually correct.",
+      "parentUuid": "f974b47c_c3aa74f4",
+      "revId": "6ab0ea5f4575bf6bb50e9ee4ac3887751067d782",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
