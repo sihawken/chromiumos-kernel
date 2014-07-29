@@ -16,6 +16,57 @@
       "revId": "09200fa7581aefa8cefc973c87e6d8050990fa53",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f922f488_b3369acf",
+        "filename": "drivers/mfd/rk808.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2014-07-29T18:51:30Z",
+      "side": 1,
+      "message": "Many of these function can be replaced with regmap.",
+      "revId": "09200fa7581aefa8cefc973c87e6d8050990fa53",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f922f488_93399ec5",
+        "filename": "drivers/mfd/rk808.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 239,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2014-07-29T18:51:30Z",
+      "side": 1,
+      "message": "Use a table",
+      "revId": "09200fa7581aefa8cefc973c87e6d8050990fa53",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f974b47c_92c1a416",
+        "filename": "drivers/mfd/rk808.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 396,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2014-07-29T18:51:30Z",
+      "side": 1,
+      "message": "Check to see if we can use regmap_irq?",
+      "revId": "09200fa7581aefa8cefc973c87e6d8050990fa53",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
