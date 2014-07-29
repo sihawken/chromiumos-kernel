@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f974b47c_e92d8f1b",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_lcdc.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 759,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2014-07-29T00:50:37Z",
+      "side": 1,
+      "message": "Same thing as with the other CL, this should be merged into the main driver instead of being a separate platform_driver.",
+      "revId": "79aee49ff813f51cbf515ed837a4da6c6b412570",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
