@@ -1610,6 +1610,51 @@ static const struct file_operations emc_stats_fops = {
 	.release	= single_release,
 };
 
+static int emc_set_rate_show(struct seq_file *s, void *data)
+{
+	unsigned long rate = tegra124_emc_get_rate();
+	unsigned long clk_rate = clk_get_rate(emc_clk);
+
+	seq_printf(s, "emc thinks clk rate is : %lu | clks think its : %lu\n",
+			rate, clk_rate);
+
+	return 0;
+}
+
+static int emc_set_rate_open(struct inode *inode, struct file *file)
+{
+	return single_open(file, emc_set_rate_show, inode->i_private);
+}
+
+static ssize_t emc_set_rate_write(struct file *file,
+				  const char __user *user_buf,
+				  size_t count, loff_t *ppos)
+{
+	unsigned long rate;
+	int err;
+
+	err = kstrtoul_from_user(user_buf, count, 0, &rate);
+	if (err)
+		return err;
+
+	err = clk_set_rate(emc_override_clk, rate);
+	if (err) {
+		dev_err(NULL, "ERROR: Failed to set rate on emc_clk: %d\n",
+			err);
+		return err;
+	}
+
+	return count;
+}
+
+static const struct file_operations emc_set_rate_fops = {
+	.open		= emc_set_rate_open,
+	.read		= seq_read,
+	.write		= emc_set_rate_write,
+	.llseek		= seq_lseek,
+	.release	= single_release,
+};
+
 static int __init tegra_emc_debug_init(void)
 {
 	struct dentry *emc_debugfs_root;
@@ -1628,6 +1673,12 @@ static int __init tegra_emc_debug_init(void)
 	if (!debugfs_create_u32("clkchange_delay", S_IRUGO | S_IWUSR,
 		emc_debugfs_root, (u32 *)&clkchange_delay))
 		goto err_out;
+
+	if (!debugfs_create_file("emc_set_rate", S_IRUGO | S_IWUSR,
+		emc_debugfs_root, NULL, &emc_set_rate_fops))
+		goto err_out;
+
+	clk_prepare_enable(emc_override_clk);
 
 	return 0;
 
