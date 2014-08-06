@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "962f07b5_d759fec0",
+        "filename": "drivers/input/touchscreen/atmel_mxt_ts.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 464,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-08-06T14:48:55Z",
+      "side": 1,
+      "message": "missing a return type here: bool",
+      "range": {
+        "startLine": 464,
+        "startChar": 13,
+        "endLine": 464,
+        "endChar": 14
+      },
+      "revId": "b66bde0739f70cfca5044e2d539ba4f559fc0d4f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
