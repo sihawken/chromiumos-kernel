@@ -1,0 +1,924 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d6797fb6_f4ce1865",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-08-06T16:19:41Z",
+      "side": 1,
+      "message": "I created a tracking BUG for landing an initial rockchip drm driver in the chromeos-kernel-3_14 tree:\n BUG\u003dchromium:399935\nPlease apply this to all patches of this set, thanks!",
+      "range": {
+        "startLine": 12,
+        "startChar": 0,
+        "endLine": 12,
+        "endChar": 8
+      },
+      "revId": "5ec836f23e7f260a7d071cc92709c29a0b127df1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f67cc3a5_f5b7f8d6",
+        "filename": "Documentation/devicetree/bindings/video/rockchip-panel.txt",
+        "patchSetId": 5
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-08-06T16:19:41Z",
+      "side": 1,
+      "message": "space after \u0027-\u0027",
+      "range": {
+        "startLine": 4,
+        "startChar": 0,
+        "endLine": 4,
+        "endChar": 11
+      },
+      "revId": "5ec836f23e7f260a7d071cc92709c29a0b127df1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "363e5beb_a587ea89",
+        "filename": "Documentation/devicetree/bindings/video/rockchip-panel.txt",
+        "patchSetId": 5
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-08-06T16:19:41Z",
+      "side": 1,
+      "message": "The device-tree is usually supposed to describe properties of a piece of hardware.  These properties, however, look more like *configuration*.\n\nA description of the \"panel\" would be the color order (RGB, BGR, GBR, etc).  The CRTC would then use this color order, and the framebuffer pixel format, to determine if any color swapping is required.\n\n\nIn fact, I think this entire rockchip-panel.txt and rockchip_panel.c may be unnecessary.  Whatever panels are actually paired with rockchip boards can just be added todrm simple panel:\n drivers/gpu/drm/panel/panel-simple.c",
+      "range": {
+        "startLine": 18,
+        "startChar": 0,
+        "endLine": 21,
+        "endChar": 46
+      },
+      "revId": "5ec836f23e7f260a7d071cc92709c29a0b127df1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b676cbc3_33cd886b",
+        "filename": "drivers/gpu/drm/rockchip/Kconfig",
+        "patchSetId": 5
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-08-06T16:19:41Z",
+      "side": 1,
+      "message": "Why would a user *NOT* select this option?",
+      "range": {
+        "startLine": 22,
+        "startChar": 7,
+        "endLine": 22,
+        "endChar": 24
+      },
+      "revId": "5ec836f23e7f260a7d071cc92709c29a0b127df1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d6797fb6_f40138d6",
+        "filename": "drivers/gpu/drm/rockchip/Kconfig",
+        "patchSetId": 5
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-08-06T16:19:41Z",
+      "side": 1,
+      "message": "Why would a user *NOT* select this option?",
+      "range": {
+        "startLine": 32,
+        "startChar": 7,
+        "endLine": 32,
+        "endChar": 29
+      },
+      "revId": "5ec836f23e7f260a7d071cc92709c29a0b127df1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d6797fb6_94fec479",
+        "filename": "drivers/gpu/drm/rockchip/Makefile",
+        "patchSetId": 5
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-08-06T16:19:41Z",
+      "side": 1,
+      "message": "Please alphabetize (gem after fbdev).",
+      "range": {
+        "startLine": 7,
+        "startChar": 36,
+        "endLine": 8,
+        "endChar": 40
+      },
+      "revId": "5ec836f23e7f260a7d071cc92709c29a0b127df1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d6797fb6_94db2426",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_connector.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-08-06T16:19:41Z",
+      "side": 1,
+      "message": "I don\u0027t see this file?",
+      "range": {
+        "startLine": 5,
+        "startChar": 12,
+        "endLine": 5,
+        "endChar": 28
+      },
+      "revId": "5ec836f23e7f260a7d071cc92709c29a0b127df1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b676cbc3_73ac608d",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_connector.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-08-06T16:19:41Z",
+      "side": 1,
+      "message": "No need for explicit \"inline\" here.  Just let the compiler choose to inline these helpers or not.",
+      "range": {
+        "startLine": 52,
+        "startChar": 6,
+        "endLine": 52,
+        "endChar": 13
+      },
+      "revId": "5ec836f23e7f260a7d071cc92709c29a0b127df1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f67cc3a5_d57f5c2f",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_connector.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-08-06T16:19:41Z",
+      "side": 1,
+      "message": "no inline",
+      "range": {
+        "startLine": 65,
+        "startChar": 7,
+        "endLine": 65,
+        "endChar": 13
+      },
+      "revId": "5ec836f23e7f260a7d071cc92709c29a0b127df1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f67cc3a5_f57cd83c",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_connector.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-08-06T16:19:41Z",
+      "side": 1,
+      "message": "Perhaps:\n TODO: Call connector-driver detect callback to, for example, read HPD for HDMI?",
+      "range": {
+        "startLine": 80,
+        "startChar": 1,
+        "endLine": 80,
+        "endChar": 13
+      },
+      "revId": "5ec836f23e7f260a7d071cc92709c29a0b127df1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d6797fb6_b4d8a029",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_connector.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 366,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-08-06T16:19:41Z",
+      "side": 1,
+      "message": "Input checks with debug prints like this are work well when verifying user(space) input, or for public (cross-kernel-module) APIs.  Since this is just checking drm rockchip internal implementation, I think it is best if we just remove it.",
+      "range": {
+        "startLine": 363,
+        "startChar": 0,
+        "endLine": 366,
+        "endChar": 2
+      },
+      "revId": "5ec836f23e7f260a7d071cc92709c29a0b127df1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f67cc3a5_d5bafcbf",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_drv.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-08-06T16:19:41Z",
+      "side": 1,
+      "message": "I believe this was working around a bug in an early version of the exynos driver.  There should be no reason to override the drm core default vblank timer for rockchip, so please remove.",
+      "range": {
+        "startLine": 38,
+        "startChar": 0,
+        "endLine": 38,
+        "endChar": 30
+      },
+      "revId": "5ec836f23e7f260a7d071cc92709c29a0b127df1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b676cbc3_13ac0c73",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_drv.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-08-06T16:19:41Z",
+      "side": 1,
+      "message": "Can you use: devm_kzalloc() ?",
+      "range": {
+        "startLine": 61,
+        "startChar": 11,
+        "endLine": 61,
+        "endChar": 18
+      },
+      "revId": "5ec836f23e7f260a7d071cc92709c29a0b127df1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b676cbc3_33b108ce",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_drv.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-08-06T16:19:41Z",
+      "side": 1,
+      "message": "Remove extra blank line.",
+      "range": {
+        "startLine": 71,
+        "startChar": 0,
+        "endLine": 71,
+        "endChar": 0
+      },
+      "revId": "5ec836f23e7f260a7d071cc92709c29a0b127df1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d6797fb6_d4e3dca9",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_drv.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-08-06T16:19:41Z",
+      "side": 1,
+      "message": "It is probably better for each CRTC to create its own set of drm_planes.  This ensures the correct number of planes are created, and that these planes have the correct set of CRTC-specific supported formats.",
+      "range": {
+        "startLine": 78,
+        "startChar": 0,
+        "endLine": 85,
+        "endChar": 2
+      },
+      "revId": "5ec836f23e7f260a7d071cc92709c29a0b127df1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b676cbc3_f3ce3065",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_drv.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-08-06T16:19:41Z",
+      "side": 1,
+      "message": "Remove this.",
+      "range": {
+        "startLine": 97,
+        "startChar": 0,
+        "endLine": 97,
+        "endChar": 40
+      },
+      "revId": "5ec836f23e7f260a7d071cc92709c29a0b127df1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d6797fb6_74bd2852",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_drv.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-08-06T16:19:41Z",
+      "side": 1,
+      "message": "Note: This is ok for now.\n\nHowever, I wonder if it would be preferable for each of the drm driver\u0027s sub-components to implement their own suspend() handler, rather than doing this dpms loop.\n\nDPMS is a user-space controllable property of the connector.  It seems racy to have the kernel modifying this behind the user\u0027s back.  Especially since this function leaves the dpms value in a possibly inconsistent state.",
+      "range": {
+        "startLine": 137,
+        "startChar": 0,
+        "endLine": 143,
+        "endChar": 29
+      },
+      "revId": "5ec836f23e7f260a7d071cc92709c29a0b127df1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b676cbc3_1313acf4",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_drv.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-08-06T16:19:41Z",
+      "side": 1,
+      "message": "You can just delete this function (leave the .open \u003d NULL in fops).  drm_open_helper() open does:\n\n \tif (dev-\u003edriver-\u003eopen) {\n\t\tret \u003d dev-\u003edriver-\u003eopen(dev, priv);\n\t\tif (ret \u003c 0)\n\t\t\tgoto out_prime_destroy;\n\t}",
+      "range": {
+        "startLine": 166,
+        "startChar": 10,
+        "endLine": 166,
+        "endChar": 28
+      },
+      "revId": "5ec836f23e7f260a7d071cc92709c29a0b127df1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d6797fb6_34c7b0de",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_drv.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-08-06T16:19:41Z",
+      "side": 1,
+      "message": "handled",
+      "range": {
+        "startLine": 180,
+        "startChar": 27,
+        "endLine": 180,
+        "endChar": 36
+      },
+      "revId": "5ec836f23e7f260a7d071cc92709c29a0b127df1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b676cbc3_b303d89b",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_drv.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-08-06T16:19:41Z",
+      "side": 1,
+      "message": "This cancels *ALL* pending flips on all CRTCs.  However, I believe postclose() called whenever *any* open connection to the DRM is closed.\n\nWon\u0027t this cause a small helper program, that was checking some DRM state via ioctls, to cause page flips to be lost?",
+      "range": {
+        "startLine": 181,
+        "startChar": 1,
+        "endLine": 181,
+        "endChar": 38
+      },
+      "revId": "5ec836f23e7f260a7d071cc92709c29a0b127df1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f67cc3a5_1b2ae398",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_drv.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 198,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-08-06T16:19:41Z",
+      "side": 1,
+      "message": "Please alphabetize this list.",
+      "range": {
+        "startLine": 198,
+        "startChar": 19,
+        "endLine": 198,
+        "endChar": 38
+      },
+      "revId": "5ec836f23e7f260a7d071cc92709c29a0b127df1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b676cbc3_b65f46c9",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_drv.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 204,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-08-06T16:19:41Z",
+      "side": 1,
+      "message": "Please implement one of these two ioctls, but not both.\nPreferably ROCKCHIP_GEM_MAP_OFFSET.",
+      "range": {
+        "startLine": 200,
+        "startChar": 0,
+        "endLine": 204,
+        "endChar": 30
+      },
+      "revId": "5ec836f23e7f260a7d071cc92709c29a0b127df1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d6797fb6_ddb53fba",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_drv.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 211,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-08-06T16:19:41Z",
+      "side": 1,
+      "message": ".open \u003d NULL,",
+      "range": {
+        "startLine": 211,
+        "startChar": 1,
+        "endLine": 211,
+        "endChar": 18
+      },
+      "revId": "5ec836f23e7f260a7d071cc92709c29a0b127df1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f67cc3a5_7b4e7783",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_drv.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-08-06T16:19:41Z",
+      "side": 1,
+      "message": "Why 3?  I only count two:\n  VOP_BIG    - 3840x2160\n  VOP_LITTLE - 2560x1600",
+      "range": {
+        "startLine": 22,
+        "startChar": 8,
+        "endLine": 22,
+        "endChar": 18
+      },
+      "revId": "5ec836f23e7f260a7d071cc92709c29a0b127df1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b676cbc3_36b1f6cd",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_drv.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-08-06T16:19:41Z",
+      "side": 1,
+      "message": "drop this.",
+      "range": {
+        "startLine": 97,
+        "startChar": 1,
+        "endLine": 97,
+        "endChar": 42
+      },
+      "revId": "5ec836f23e7f260a7d071cc92709c29a0b127df1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f67cc3a5_fb3927eb",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_drv.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-08-06T16:19:41Z",
+      "side": 1,
+      "message": "drop this.",
+      "range": {
+        "startLine": 98,
+        "startChar": 1,
+        "endLine": 98,
+        "endChar": 40
+      },
+      "revId": "5ec836f23e7f260a7d071cc92709c29a0b127df1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f67cc3a5_9b36f3fa",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_drv.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-08-06T16:19:41Z",
+      "side": 1,
+      "message": "?",
+      "range": {
+        "startLine": 100,
+        "startChar": 1,
+        "endLine": 100,
+        "endChar": 19
+      },
+      "revId": "5ec836f23e7f260a7d071cc92709c29a0b127df1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b6a40b88_97c1d466",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_gem.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-08-06T16:19:41Z",
+      "side": 1,
+      "message": "Can we get rid of this completely?\nWe only need 1 mmap ioctl, and the map_offset ioctl is preferred.",
+      "range": {
+        "startLine": 71,
+        "startChar": 0,
+        "endLine": 72,
+        "endChar": 31
+      },
+      "revId": "5ec836f23e7f260a7d071cc92709c29a0b127df1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d6797fb6_7d1e6bfd",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_lcdc.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-08-06T16:19:41Z",
+      "side": 1,
+      "message": "This looks like you are trying to re-invent the drm encoder\u0027s \"possible_crtcs\" and the drm connector\u0027s \"encoderids[]\" list.\n\nI think you want to implement two CRTCS:\n  VOP_BIG\n  VOP_LITTLE\n\nWhen you create each CRTC, it gets assigned a \"pipe\".\n\nThen, implement a set of encoders:\n  RGB\n  LVDS\n  EDP\n  HDMI\n\nEach of the encoders would then list both CRTCs as \"possible_crtcs\".\n\nFor each encoder also implement a corresponding set of connectors.\n  RGB\n  LVDS\n  EDP\n  HDMI\n\nEach of the connectors would have just a single \"encoder_id\" in its list.",
+      "range": {
+        "startLine": 41,
+        "startChar": 0,
+        "endLine": 43,
+        "endChar": 31
+      },
+      "revId": "5ec836f23e7f260a7d071cc92709c29a0b127df1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d6797fb6_1d13b7f4",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_lcdc.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-08-06T16:19:41Z",
+      "side": 1,
+      "message": "please remove.",
+      "range": {
+        "startLine": 122,
+        "startChar": 0,
+        "endLine": 122,
+        "endChar": 39
+      },
+      "revId": "5ec836f23e7f260a7d071cc92709c29a0b127df1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f67cc3a5_1b598339",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_lcdc.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-08-06T16:19:41Z",
+      "side": 1,
+      "message": "Can we get rid of \"DEFAULT_ZPOS\", please.  Just assign each plane an id, and map that to a \u0027win\u0027.",
+      "range": {
+        "startLine": 145,
+        "startChar": 0,
+        "endLine": 150,
+        "endChar": 17
+      },
+      "revId": "5ec836f23e7f260a7d071cc92709c29a0b127df1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f67cc3a5_5b5ffb20",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_lcdc.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 248,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-08-06T16:19:41Z",
+      "side": 1,
+      "message": "remove this for now",
+      "range": {
+        "startLine": 233,
+        "startChar": 1,
+        "endLine": 248,
+        "endChar": 1
+      },
+      "revId": "5ec836f23e7f260a7d071cc92709c29a0b127df1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b676cbc3_16c5da1c",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_lcdc.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 275,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-08-06T16:19:41Z",
+      "side": 1,
+      "message": "Let\u0027s just remove this for now...",
+      "range": {
+        "startLine": 257,
+        "startChar": 0,
+        "endLine": 275,
+        "endChar": 1
+      },
+      "revId": "5ec836f23e7f260a7d071cc92709c29a0b127df1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b676cbc3_56cb5232",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_lcdc.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 355,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-08-06T16:19:41Z",
+      "side": 1,
+      "message": "Instead of a blocking wait, can you schedule the transition at the next vblank?",
+      "range": {
+        "startLine": 348,
+        "startChar": 1,
+        "endLine": 355,
+        "endChar": 2
+      },
+      "revId": "5ec836f23e7f260a7d071cc92709c29a0b127df1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d6797fb6_dd0c5fd0",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_lcdc.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 459,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-08-06T16:19:41Z",
+      "side": 1,
+      "message": "This will probably cause problems.  One userspace program may still issue page flip ioctls while another program does DPMS on/off.  It should be possible to handle this gracefully without rejecting the ioctls.\n\nPerhaps we can just update the \"next pending flip\" state, and just apply that flip [at the first vblank after] when we DPMS on.",
+      "range": {
+        "startLine": 455,
+        "startChar": 0,
+        "endLine": 459,
+        "endChar": 2
+      },
+      "revId": "5ec836f23e7f260a7d071cc92709c29a0b127df1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d6797fb6_bd03a39b",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_lcdc.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 461,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-08-06T16:19:41Z",
+      "side": 1,
+      "message": "page_flip is already called holding: \n  mutex_lock(\u0026dev-\u003estruct_mutex);\n\nWhy do we need struct_mutex too?",
+      "range": {
+        "startLine": 461,
+        "startChar": 1,
+        "endLine": 461,
+        "endChar": 32
+      },
+      "revId": "5ec836f23e7f260a7d071cc92709c29a0b127df1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f67cc3a5_fb860756",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_lcdc.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 466,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-08-06T16:19:41Z",
+      "side": 1,
+      "message": "Remove this comment.  I think this is just copied from exynos, and it doesn\u0027t make much sense.\n\nHere we are \"getting\" the vblank for the pipe corresponding to the crtc for which we are doing a page_flip.",
+      "range": {
+        "startLine": 463,
+        "startChar": 1,
+        "endLine": 466,
+        "endChar": 4
+      },
+      "revId": "5ec836f23e7f260a7d071cc92709c29a0b127df1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f67cc3a5_5b761bb3",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_lcdc.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 660,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-08-06T16:19:41Z",
+      "side": 1,
+      "message": "Check this before kzalloc.",
+      "range": {
+        "startLine": 656,
+        "startChar": 1,
+        "endLine": 660,
+        "endChar": 32
+      },
+      "revId": "5ec836f23e7f260a7d071cc92709c29a0b127df1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f67cc3a5_bb33af09",
+        "filename": "include/uapi/drm/rockchip_drm.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-08-06T16:19:41Z",
+      "side": 1,
+      "message": "I would prefer if the user\u0027s requested size is maintained, but the actual buffer size allocated may be expanded internally to meet alignment constraints.",
+      "range": {
+        "startLine": 24,
+        "startChar": 9,
+        "endLine": 24,
+        "endChar": 58
+      },
+      "revId": "5ec836f23e7f260a7d071cc92709c29a0b127df1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b676cbc3_d6b522ba",
+        "filename": "include/uapi/drm/rockchip_drm.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-08-06T16:19:41Z",
+      "side": 1,
+      "message": "Do you use any of these?",
+      "range": {
+        "startLine": 82,
+        "startChar": 0,
+        "endLine": 91,
+        "endChar": 2
+      },
+      "revId": "5ec836f23e7f260a7d071cc92709c29a0b127df1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
