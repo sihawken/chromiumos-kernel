@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "96b467df_da5025ed",
+        "filename": "drivers/gpu/drm/drm_crtc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1756,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2014-08-07T20:03:38Z",
+      "side": 1,
+      "message": "I think this should probably be located back to where it was, just above the connector-\u003eencoder link access.",
+      "range": {
+        "startLine": 1756,
+        "startChar": 0,
+        "endLine": 1756,
+        "endChar": 60
+      },
+      "revId": "6be4bd177896860d5c3d20b24288870848bc6416",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d6e89fcd_dc910d00",
+        "filename": "drivers/gpu/drm/drm_crtc_helper.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 222,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2014-08-07T20:03:38Z",
+      "side": 1,
+      "message": "Rob\u0027s patch is:\n \tWARN_ON(!mutex_is_locked(\u0026dev-\u003emode_config.mutex));\n-\tWARN_ON(!mutex_is_locked(\u0026dev-\u003emode_config.connection_mutex));\n-\n+\tWARN_ON(!drm_modeset_is_locked(\u0026dev-\u003emode_config.connection_mutex));\n\n\nSo it looks like we\u0027re missing the patch that originally added the mode_config.mutex check. After that is picked, then we can convert the connection_mutex check to use drm_modeset_is_locked.",
+      "range": {
+        "startLine": 222,
+        "startChar": 1,
+        "endLine": 222,
+        "endChar": 52
+      },
+      "revId": "6be4bd177896860d5c3d20b24288870848bc6416",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "96b467df_1a11bd2c",
+        "filename": "drivers/gpu/drm/omapdrm/omap_crtc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2014-08-07T20:03:38Z",
+      "side": 1,
+      "message": "We don\u0027t need this file.",
+      "revId": "6be4bd177896860d5c3d20b24288870848bc6416",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
