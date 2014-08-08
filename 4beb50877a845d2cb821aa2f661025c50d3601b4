@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b6e5ebf4_011b0e8e",
+        "filename": "drivers/gpu/drm/drm_atomic.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 420,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2014-08-08T02:53:25Z",
+      "side": 1,
+      "message": "In Rob\u0027s branch, this is pulled out into its own function along with being wrapped by CONFIG_DRM_KMS_HELPER. This will be important if we end up disabling CONFIG_DRM_KMS_HELPER for i915 configs.",
+      "range": {
+        "startLine": 419,
+        "startChar": 2,
+        "endLine": 420,
+        "endChar": 50
+      },
+      "revId": "4beb50877a845d2cb821aa2f661025c50d3601b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b6e5ebf4_c13926ec",
+        "filename": "drivers/gpu/drm/drm_crtc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1264,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2014-08-08T02:53:25Z",
+      "side": 1,
+      "message": "This comment is not part of the original commit",
+      "range": {
+        "startLine": 1256,
+        "startChar": 0,
+        "endLine": 1264,
+        "endChar": 3
+      },
+      "revId": "4beb50877a845d2cb821aa2f661025c50d3601b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b6e5ebf4_21764ab2",
+        "filename": "drivers/gpu/drm/drm_crtc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 2288,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2014-08-08T02:53:25Z",
+      "side": 1,
+      "message": "setplane_internal was introduced in b36552b32aa9c69e83a3a20bda56379fb9e52435 \"drm: Refactor setplane to allow internal use (v3)\"\n\nYou should pull that in before this patch",
+      "range": {
+        "startLine": 2278,
+        "startChar": 0,
+        "endLine": 2288,
+        "endChar": 53
+      },
+      "revId": "4beb50877a845d2cb821aa2f661025c50d3601b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d6e89fcd_a2b5faba",
+        "filename": "drivers/gpu/drm/exynos/exynos_drm_plane.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2014-08-08T02:53:25Z",
+      "side": 1,
+      "message": "We don\u0027t need this here",
+      "range": {
+        "startLine": 13,
+        "startChar": 26,
+        "endLine": 13,
+        "endChar": 27
+      },
+      "revId": "4beb50877a845d2cb821aa2f661025c50d3601b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
