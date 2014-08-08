@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "360c9b77_4109b44a",
+        "filename": "drivers/hid/hid-logitech-wtp.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2014-08-08T06:44:10Z",
+      "side": 1,
+      "message": "By the way, why do we have this instead of standard kernel ARRAY_SIZE()?",
+      "revId": "e6768ccb04c1649355317808396a5534d4930522",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f6dbe336_49f0d474",
+        "filename": "drivers/hid/hid-logitech-wtp.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 237,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2014-08-08T06:44:10Z",
+      "side": 1,
+      "message": "I suppose we\u0027d want ot upstream this, so formatting needs to change (opening brace for function bodies goes onto a new line).",
+      "revId": "e6768ccb04c1649355317808396a5534d4930522",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
