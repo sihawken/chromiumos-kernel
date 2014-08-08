@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "96b467df_a07fbe2f",
+        "filename": "drivers/hid/hid-logitech-wtp.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1002906
+      },
+      "writtenOn": "2014-08-08T09:06:24Z",
+      "side": 1,
+      "message": "This probably crept-in back in the days when this driver was only a prototype and was never changed. We can update this in the patches.",
+      "parentUuid": "360c9b77_4109b44a",
+      "revId": "e6768ccb04c1649355317808396a5534d4930522",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f6dbe336_49f0d474",
         "filename": "drivers/hid/hid-logitech-wtp.c",
         "patchSetId": 5
@@ -30,6 +48,24 @@
       "writtenOn": "2014-08-08T06:44:10Z",
       "side": 1,
       "message": "I suppose we\u0027d want ot upstream this, so formatting needs to change (opening brace for function bodies goes onto a new line).",
+      "revId": "e6768ccb04c1649355317808396a5534d4930522",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d6e89fcd_c235a611",
+        "filename": "drivers/hid/hid-logitech-wtp.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 237,
+      "author": {
+        "id": 1002906
+      },
+      "writtenOn": "2014-08-08T09:06:24Z",
+      "side": 1,
+      "message": "I suppose this wont be upstreamed.  There is this work by Benjamin that addresses the same devices,\n\nhttps://github.com/bentiss/hid-logitech-dj/tree/for-whot\n\nWhich should be merged upstream some time in the future. Those drivers should make their way into mainline and then back to chrome.\n\nBesides that, we can change the braces in a following change.",
+      "parentUuid": "f6dbe336_49f0d474",
       "revId": "e6768ccb04c1649355317808396a5534d4930522",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
