@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "56baefee_de49559a",
+        "filename": "arch/mips/kernel/irq-gic.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 300,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2014-08-12T16:57:00Z",
+      "side": 1,
+      "message": "oops, right... screwed up staging this commit",
+      "parentUuid": "f6d0433d_fe7ad092",
+      "range": {
+        "startLine": 300,
+        "startChar": 1,
+        "endLine": 300,
+        "endChar": 5
+      },
+      "revId": "71b620f3991afbc47e79686a387bf7061802ccbb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b6ca4b8f_7c57e88c",
         "filename": "arch/mips/kernel/irq-gic.c",
         "patchSetId": 1
@@ -36,6 +60,30 @@
       "writtenOn": "2014-08-12T06:03:34Z",
       "side": 1,
       "message": "Returning -1 here is sort of icky. Not related to this change though.",
+      "range": {
+        "startLine": 389,
+        "startChar": 11,
+        "endLine": 389,
+        "endChar": 12
+      },
+      "revId": "71b620f3991afbc47e79686a387bf7061802ccbb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "76c53378_42cfa8e8",
+        "filename": "arch/mips/kernel/irq-gic.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 389,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2014-08-12T16:57:00Z",
+      "side": 1,
+      "message": "I\u0027ll fix in a separate commit",
+      "parentUuid": "b6ca4b8f_7c57e88c",
       "range": {
         "startLine": 389,
         "startChar": 11,
@@ -99,6 +147,24 @@
       "writtenOn": "2014-08-12T06:03:34Z",
       "side": 1,
       "message": "nit: The loop body is duplicated besides the arg to revmap. It might be worth moving the shared 5 lines to a helper.",
+      "revId": "71b620f3991afbc47e79686a387bf7061802ccbb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "76c53378_22ccb4f1",
+        "filename": "arch/mips/kernel/irq-gic.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 749,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2014-08-12T16:57:00Z",
+      "side": 1,
+      "message": "Ok, will do.",
+      "parentUuid": "b6ca4b8f_9c43e4c7",
       "revId": "71b620f3991afbc47e79686a387bf7061802ccbb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
