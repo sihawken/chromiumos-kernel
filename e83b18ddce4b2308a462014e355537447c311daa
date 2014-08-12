@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b64deb11_84d92c41",
+        "filename": "arch/arm/boot/dts/rk3288.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2014-08-12T22:43:31Z",
+      "side": 1,
+      "message": "We probably shouldn\u0027t include spi0_cs0 nor spi0_cs1.  We should add them in board files.  People may use different cs lines.\n\n...so that probably means no pinctrl stuff here and require baord files to do it.",
+      "revId": "e83b18ddce4b2308a462014e355537447c311daa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
