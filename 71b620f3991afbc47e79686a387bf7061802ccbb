@@ -168,6 +168,24 @@
       "revId": "71b620f3991afbc47e79686a387bf7061802ccbb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "76c53378_8db85101",
+        "filename": "arch/mips/kernel/irq-gic.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 749,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2014-08-12T17:35:39Z",
+      "side": 1,
+      "message": "irq_linear_revmap() actually always returns an unsigned int, and since this is never expected to fail, I\u0027ve cut this down to two lines instead of using a helper.",
+      "parentUuid": "76c53378_22ccb4f1",
+      "revId": "71b620f3991afbc47e79686a387bf7061802ccbb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
