@@ -255,6 +255,29 @@
     },
     {
       "key": {
+        "uuid": "f6fe83bb_c8906f42",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_connector.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-08-12T08:16:11Z",
+      "side": 1,
+      "message": "Please do not mix function tables with data.\nSeparate out the function pointers so they can be declared as a static const struct in the driver.  The state struct (struct rockchip_connector) will be allocated at runtime once per device.\n\n struct rockchip_connector_ops {\n   void (*enable)(struct rockchip_connector *conn);\n   void (*disable)(struct rockchip_connector *conn);\n   int (*setmode)(struct rockchip_connector *conn, struct drm_display_mode *mode);\n };\n\n struct rockchip_connector {\n   struct device *dev;\n   int type;\n   void *priv;\n   u32 flags;\n }",
+      "range": {
+        "startLine": 28,
+        "startChar": 0,
+        "endLine": 31,
+        "endChar": 40
+      },
+      "revId": "5ec836f23e7f260a7d071cc92709c29a0b127df1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f67cc3a5_d5bafcbf",
         "filename": "drivers/gpu/drm/rockchip/rockchip_drm_drv.c",
         "patchSetId": 5
@@ -669,6 +692,29 @@
     },
     {
       "key": {
+        "uuid": "1602378d_ec19ff6c",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_lcdc.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-08-12T08:16:11Z",
+      "side": 1,
+      "message": "static ?",
+      "range": {
+        "startLine": 74,
+        "startChar": 0,
+        "endLine": 74,
+        "endChar": 5
+      },
+      "revId": "5ec836f23e7f260a7d071cc92709c29a0b127df1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d6797fb6_1d13b7f4",
         "filename": "drivers/gpu/drm/rockchip/rockchip_drm_lcdc.c",
         "patchSetId": 5
@@ -738,6 +784,29 @@
     },
     {
       "key": {
+        "uuid": "56082fab_28338b2d",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_lcdc.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 250,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-08-12T08:16:11Z",
+      "side": 1,
+      "message": "static const ?",
+      "range": {
+        "startLine": 250,
+        "startChar": 0,
+        "endLine": 250,
+        "endChar": 6
+      },
+      "revId": "5ec836f23e7f260a7d071cc92709c29a0b127df1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b676cbc3_16c5da1c",
         "filename": "drivers/gpu/drm/rockchip/rockchip_drm_lcdc.c",
         "patchSetId": 5
@@ -777,6 +846,29 @@
         "startChar": 1,
         "endLine": 355,
         "endChar": 2
+      },
+      "revId": "5ec836f23e7f260a7d071cc92709c29a0b127df1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f6fe83bb_88739766",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_lcdc.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 433,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-08-12T08:16:11Z",
+      "side": 1,
+      "message": "static const ?",
+      "range": {
+        "startLine": 433,
+        "startChar": 0,
+        "endLine": 433,
+        "endChar": 6
       },
       "revId": "5ec836f23e7f260a7d071cc92709c29a0b127df1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
@@ -846,6 +938,29 @@
         "startChar": 1,
         "endLine": 466,
         "endChar": 4
+      },
+      "revId": "5ec836f23e7f260a7d071cc92709c29a0b127df1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "56082fab_0830c71c",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_lcdc.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 554,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-08-12T08:16:11Z",
+      "side": 1,
+      "message": "static const",
+      "range": {
+        "startLine": 554,
+        "startChar": 0,
+        "endLine": 554,
+        "endChar": 13
       },
       "revId": "5ec836f23e7f260a7d071cc92709c29a0b127df1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
