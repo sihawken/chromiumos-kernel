@@ -93,10 +93,11 @@
 	cap-mmc-highspeed;
 	cap-sd-highspeed;
 	card-detect-delay = <200>;
+	cd-gpios = <&gpio6 22 GPIO_ACTIVE_LOW>;
 	disable-wp; /* not hooked up*/
 	num-slots = <1>;
 	pinctrl-names = "default";
-	pinctrl-0 = <&sdmmc_clk &sdmmc_cmd &sdmmc_cd &sdmmc_bus4>;
+	pinctrl-0 = <&sdmmc_clk &sdmmc_cmd &sdmmc_cd_gpio &sdmmc_bus4>;
 	status = "okay";
 };
 
@@ -144,6 +145,12 @@
 	buttons {
 		pwrbtn: pwrbtn {
 			rockchip,pins = <0 5 RK_FUNC_GPIO &pcfg_pull_up>;
+		};
+	};
+
+	sdmmc {
+		sdmmc_cd_gpio: sdmcc-cd-gpio {
+			rockchip,pins = <6 22 RK_FUNC_GPIO &pcfg_pull_up>;
 		};
 	};
 
