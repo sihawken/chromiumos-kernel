@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "76861367_3a05e577",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2014-08-13T21:40:55Z",
+      "side": 1,
+      "message": "Heiko: wondering what you think about these notes.  OK?\n\nI\u0027ll plan to post this upstream.",
+      "revId": "b43874165cc4746b2304c08b470be1dae659486b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
