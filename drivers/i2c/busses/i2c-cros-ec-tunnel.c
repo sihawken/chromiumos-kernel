@@ -70,7 +70,7 @@ static int ec_i2c_forward_msg(struct ec_i2c_device *bus, int cmd,
 	msg.outsize = outmsg ? outmsg->len : 0;
 	msg.indata = inmsg ? inmsg->buf : NULL;
 	msg.insize = inmsg ? inmsg->len : 0;
-	return bus->ec->cmd_xfer(bus->ec, &msg);
+	return cros_ec_cmd_xfer(bus->ec, &msg);
 }
 
 static int ec_i2c_limited_xfer(struct i2c_adapter *adap, struct i2c_msg msgs[],
@@ -164,9 +164,6 @@ static int ec_i2c_construct_message(u8 *buf, const struct i2c_msg i2c_msgs[],
 
 		msg->len = i2c_msg->len;
 		msg->addr_flags = i2c_msg->addr;
-
-		if (i2c_msg->flags & I2C_M_TEN)
-			msg->addr_flags |= EC_I2C_FLAG_10BIT;
 
 		if (i2c_msg->flags & I2C_M_RD) {
 			msg->addr_flags |= EC_I2C_FLAG_READ;
