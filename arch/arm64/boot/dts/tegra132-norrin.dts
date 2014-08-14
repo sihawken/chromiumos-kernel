@@ -849,5 +849,11 @@
 			vin-supply = <&vdd_5v0_sys>;
 		};
 
+	pmc: pmc@0,7000e400 {
+		i2c-thermtrip {
+			nvidia,pmu = <&ams3722>;
+			nvidia,reg-addr = <0x36>;
+			nvidia,reg-data = <0x2>;
+		};
 	};
 };
