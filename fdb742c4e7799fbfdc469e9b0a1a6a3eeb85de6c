@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "d657bfb2_e4e57a6a",
+        "filename": "drivers/thermal/as3722_thermal.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 210,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2014-08-14T17:19:34Z",
+      "side": 1,
+      "message": "disable_irq_nosync()?",
+      "revId": "fdb742c4e7799fbfdc469e9b0a1a6a3eeb85de6c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d657bfb2_84ab665c",
         "filename": "drivers/thermal/as3722_thermal.c",
         "patchSetId": 1
@@ -19,6 +36,23 @@
         "endLine": 334,
         "endChar": 27
       },
+      "revId": "fdb742c4e7799fbfdc469e9b0a1a6a3eeb85de6c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b64deb11_1c20ffb9",
+        "filename": "include/linux/platform_data/tegra_thermal.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2014-08-14T17:19:34Z",
+      "side": 1,
+      "message": "What does this file have to do with the rest of the patch?  It seems completely unrelated.",
       "revId": "fdb742c4e7799fbfdc469e9b0a1a6a3eeb85de6c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
