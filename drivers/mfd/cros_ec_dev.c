@@ -183,10 +183,66 @@ static long ec_device_ioctl(struct file *filp, unsigned int cmd,
 	return -ENOTTY;
 }
 
+static long ec_device_ioctl_readmem_32(void __user *argp)
+{
+	/* FIXME: Not Implement */
+	return -ENOTTY;
+}
+
+/* Ioctls */
+static long ec_device_ioctl_xcmd_32(void __user *argp)
+{
+	long ret;
+	struct cros_ec_command s_cmd;
+	struct cros_ec_command_32 s_cmd32;
+	uint8_t buf[EC_PROTO2_MAX_PARAM_SIZE]; /* FIXME: crosbug.com/p/20820 */
+
+	if (copy_from_user(&s_cmd32, argp, sizeof(s_cmd32)))
+		return -EFAULT;
+
+	s_cmd.version = s_cmd32.version;
+	s_cmd.command = s_cmd32.command;
+	s_cmd.insize = s_cmd32.insize;
+	s_cmd.outsize = s_cmd32.outsize;
+
+	if (s_cmd.outsize &&
+	    copy_from_user(&buf, (void __user *)s_cmd32.outdata, sizeof(buf)))
+		return -EFAULT;
+
+	s_cmd.indata = buf;
+	s_cmd.outdata = buf;
+	ret = cros_ec_cmd_xfer(ec, &s_cmd);
+	s_cmd32.result = s_cmd.result;
+
+	/* Only copy data to userland if data was received. */
+	if (ret > 0 && s_cmd.insize) {
+		unsigned size = ret;
+		size = min(size, s_cmd.insize);
+		if (copy_to_user((void __user *)s_cmd32.indata, buf, size))
+			return -EFAULT;
+	}
+
+	if (copy_to_user(argp, &s_cmd32, sizeof(s_cmd32)))
+		return -EFAULT;
+
+	return ret;
+}
+
+
 /* FIXME: Handle 32-bit apps on 64-bit kernels */
 static long ec_device_compat_ioctl(struct file *filp, unsigned int cmd,
 				   unsigned long arg)
 {
+	void __user
+	*argp = (void __user *)arg;
+	switch (cmd) {
+	case CROS_EC_DEV_IOCXCMD_32:
+		return ec_device_ioctl_xcmd_32(argp);
+		break;
+	case CROS_EC_DEV_IOCRDMEM_32:
+		return ec_device_ioctl_readmem_32(argp);
+		break;
+	}
 	return -ENOTTY;
 }
 

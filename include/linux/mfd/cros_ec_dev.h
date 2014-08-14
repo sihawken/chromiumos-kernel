@@ -64,4 +64,25 @@ struct cros_ec_readmem {
 #define CROS_EC_DEV_IOCXCMD    _IOWR(':', 0, struct cros_ec_command)
 #define CROS_EC_DEV_IOCRDMEM   _IOWR(':', 1, struct cros_ec_readmem)
 
+/* 32 bit version use uint32_t instead of uint8_t* */
+struct cros_ec_command_32 {
+	uint32_t version;
+	uint32_t command;
+	uint32_t outdata;
+	uint32_t outsize;
+	uint32_t indata;
+	uint32_t insize;
+	uint32_t result;
+};
+
+struct cros_ec_readmem_32 {
+	uint32_t offset;
+	uint32_t bytes;
+	uint32_t buffer;
+};
+
+#define CROS_EC_DEV_IOCXCMD_32   _IOWR(':', 0, struct cros_ec_command_32)
+#define CROS_EC_DEV_IOCRDMEM_32  _IOWR(':', 1, struct cros_ec_readmem_32)
+
+
 #endif /* _CROS_EC_DEV_H_ */
