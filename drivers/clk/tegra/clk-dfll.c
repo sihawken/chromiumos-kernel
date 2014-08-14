@@ -645,8 +645,8 @@ static void dfll_init_out_if(struct tegra_dfll *td)
 	val = (td->lut_safe << DFLL_OUTPUT_CFG_SAFE_SHIFT) |
 		(td->lut_max << DFLL_OUTPUT_CFG_MAX_SHIFT) |
 		(td->lut_min << DFLL_OUTPUT_CFG_MIN_SHIFT);
-	dfll_writel(td, val, DFLL_OUTPUT_CFG);
-	dfll_wmb(td);
+	dfll_i2c_writel(td, val, DFLL_OUTPUT_CFG);
+	dfll_i2c_wmb(td);
 
 	dfll_writel(td, 0, DFLL_OUTPUT_FORCE);
 	dfll_i2c_writel(td, 0, DFLL_INTR_EN);
@@ -1146,7 +1146,8 @@ static int attr_registers_show(struct seq_file *s, void *data)
 	seq_puts(s, "CONTROL REGISTERS:\n");
 	for (offs = 0; offs <= DFLL_MONITOR_DATA; offs += 4)
 		seq_printf(s, "[0x%02x] = 0x%08x\n", offs,
-			   dfll_readl(td, offs));
+			offs == DFLL_OUTPUT_CFG ? dfll_i2c_readl(td, offs) :
+				dfll_readl(td, offs));
 
 	seq_puts(s, "\nI2C and INTR REGISTERS:\n");
 	for (offs = DFLL_I2C_CFG; offs <= DFLL_I2C_STS; offs += 4)
