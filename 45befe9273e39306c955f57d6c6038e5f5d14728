@@ -22,6 +22,24 @@
       "revId": "45befe9273e39306c955f57d6c6038e5f5d14728",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d657bfb2_0a645f6f",
+        "filename": "drivers/spi/spi-rockchip.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 538,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2014-08-14T18:55:27Z",
+      "side": 1,
+      "message": "That seems reasonable to do.  Since this patch is posted upstream, do you want to post your suggestion there?",
+      "parentUuid": "36901b99_64b670c7",
+      "revId": "45befe9273e39306c955f57d6c6038e5f5d14728",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
