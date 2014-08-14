@@ -994,6 +994,7 @@ static int tegra_mc_probe(struct platform_device *pdev)
 	if (IS_ERR(mc->regs))
 		return PTR_ERR(mc->regs);
 
+#if 0
 	mc->clk = devm_clk_get(&pdev->dev, "mc");
 	if (IS_ERR(mc->clk))
 		return PTR_ERR(mc->clk);
@@ -1001,6 +1002,7 @@ static int tegra_mc_probe(struct platform_device *pdev)
 	err = tegra_mc_setup_latency_allowance(mc);
 	if (err < 0)
 		return err;
+#endif
 
 	if (IS_ENABLED(CONFIG_IOMMU_API)) {
 		mc->smmu = tegra_smmu_probe(&pdev->dev, mc->soc->smmu, mc);
