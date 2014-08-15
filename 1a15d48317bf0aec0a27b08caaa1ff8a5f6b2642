@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7680d379_6ad98b05",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1108834
+      },
+      "writtenOn": "2014-08-15T23:12:30Z",
+      "side": 1,
+      "message": "Fix the wording here.",
+      "revId": "1a15d48317bf0aec0a27b08caaa1ff8a5f6b2642",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b6432b33_4ec07311",
+        "filename": "drivers/mfd/cros_ec_dev.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 232,
+      "author": {
+        "id": 1108834
+      },
+      "writtenOn": "2014-08-15T23:12:30Z",
+      "side": 1,
+      "message": "Comment is out of date?",
+      "revId": "1a15d48317bf0aec0a27b08caaa1ff8a5f6b2642",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
