@@ -16,6 +16,24 @@
       "revId": "2fbcf6528988191ad4c1702b74163cce7788a15a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9681c74e_38a971ff",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000376
+      },
+      "writtenOn": "2014-08-15T02:20:27Z",
+      "side": 1,
+      "message": "Got it, I will change it.\n\nThanks.",
+      "parentUuid": "5664af99_4ebb47c5",
+      "revId": "2fbcf6528988191ad4c1702b74163cce7788a15a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
