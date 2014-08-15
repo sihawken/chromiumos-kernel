@@ -37,6 +37,23 @@
     },
     {
       "key": {
+        "uuid": "76b2935d_f1cda89c",
+        "filename": "drivers/thermal/as3722_thermal.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 318,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2014-08-15T05:56:34Z",
+      "side": 1,
+      "message": "This condition is wrong, I think you need if !IS_ERR_OR_NULL here.",
+      "revId": "fdb742c4e7799fbfdc469e9b0a1a6a3eeb85de6c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d657bfb2_84ab665c",
         "filename": "drivers/thermal/as3722_thermal.c",
         "patchSetId": 1
@@ -72,6 +89,30 @@
       "side": 1,
       "message": "I think we can disable the irq before cancel the work.",
       "parentUuid": "d657bfb2_84ab665c",
+      "range": {
+        "startLine": 331,
+        "startChar": 0,
+        "endLine": 334,
+        "endChar": 27
+      },
+      "revId": "fdb742c4e7799fbfdc469e9b0a1a6a3eeb85de6c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "16a1570c_8e635be6",
+        "filename": "drivers/thermal/as3722_thermal.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 334,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2014-08-15T05:56:34Z",
+      "side": 1,
+      "message": "That will probably work but why not sleep in the interrupt handler and not use workqueue/enable/disable irq and flags at all?",
+      "parentUuid": "9681c74e_db1fff7e",
       "range": {
         "startLine": 331,
         "startChar": 0,
