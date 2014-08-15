@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "f6712354_56e3e5e8",
+        "filename": "drivers/thermal/as3722_thermal.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 210,
+      "author": {
+        "id": 1000376
+      },
+      "writtenOn": "2014-08-15T04:50:16Z",
+      "side": 1,
+      "message": "Oh, sorry, we have the fix in the k3.10, I forgot to cherry-pick it.\nI will do it.",
+      "parentUuid": "d657bfb2_e4e57a6a",
+      "revId": "fdb742c4e7799fbfdc469e9b0a1a6a3eeb85de6c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d657bfb2_84ab665c",
         "filename": "drivers/thermal/as3722_thermal.c",
         "patchSetId": 1
@@ -30,6 +48,30 @@
       "writtenOn": "2014-08-14T17:00:47Z",
       "side": 1,
       "message": "I believe this is racy. You cancel the work, but if interrupt comes before you manage to unregister it it will schedule work again and it will explode.\n\nWhy do you need the work at all? Can\u0027t you just sleep in the handler, given that it is a threaded oneshot one, if you just need to throttle the interrupts?",
+      "range": {
+        "startLine": 331,
+        "startChar": 0,
+        "endLine": 334,
+        "endChar": 27
+      },
+      "revId": "fdb742c4e7799fbfdc469e9b0a1a6a3eeb85de6c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9681c74e_db1fff7e",
+        "filename": "drivers/thermal/as3722_thermal.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 334,
+      "author": {
+        "id": 1000376
+      },
+      "writtenOn": "2014-08-15T04:50:16Z",
+      "side": 1,
+      "message": "I think we can disable the irq before cancel the work.",
+      "parentUuid": "d657bfb2_84ab665c",
       "range": {
         "startLine": 331,
         "startChar": 0,
@@ -59,6 +101,24 @@
     },
     {
       "key": {
+        "uuid": "f6712354_b6c48921",
+        "filename": "include/linux/platform_data/tegra_thermal.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1000376
+      },
+      "writtenOn": "2014-08-15T04:50:16Z",
+      "side": 1,
+      "message": "This file is used by tegra_therm_est.c, and will be used by other drivers, such as throttle drivers, it need more trip info.",
+      "parentUuid": "b64deb11_1c20ffb9",
+      "revId": "fdb742c4e7799fbfdc469e9b0a1a6a3eeb85de6c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b64deb11_4199c429",
         "filename": "include/linux/platform_data/tegra_thermal.h",
         "patchSetId": 1
@@ -70,6 +130,24 @@
       "writtenOn": "2014-08-14T17:00:47Z",
       "side": 1,
       "message": "const char *?",
+      "revId": "fdb742c4e7799fbfdc469e9b0a1a6a3eeb85de6c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9681c74e_9b2977a6",
+        "filename": "include/linux/platform_data/tegra_thermal.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1000376
+      },
+      "writtenOn": "2014-08-15T04:50:16Z",
+      "side": 1,
+      "message": "ok, I will change it.",
+      "parentUuid": "b64deb11_4199c429",
       "revId": "fdb742c4e7799fbfdc469e9b0a1a6a3eeb85de6c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
