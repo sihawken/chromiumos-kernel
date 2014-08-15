@@ -202,6 +202,24 @@
     },
     {
       "key": {
+        "uuid": "56b74f4c_70d9b005",
+        "filename": "include/linux/platform_data/tegra_thermal.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1000376
+      },
+      "writtenOn": "2014-08-15T09:50:20Z",
+      "side": 1,
+      "message": "I will move this file to the tegra_therm_est patch.",
+      "parentUuid": "f6712354_b6c48921",
+      "revId": "fdb742c4e7799fbfdc469e9b0a1a6a3eeb85de6c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b64deb11_4199c429",
         "filename": "include/linux/platform_data/tegra_thermal.h",
         "patchSetId": 1
