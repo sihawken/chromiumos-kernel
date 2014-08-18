@@ -93,6 +93,8 @@ struct notifier_block;
  * FORCE_DISABLE  Regulator forcibly shut down by software.
  * VOLTAGE_CHANGE Regulator voltage changed.
  * DISABLE        Regulator was disabled.
+ * PRE_VOLTAGE_CHANGE	Regulator is about to have voltage changed.
+ * ABORT_VOLTAGE_CHANGE	Regulator voltage change failed for some reason.
  *
  * NOTE: These events can be OR'ed together when passed into handler.
  */
@@ -105,6 +107,19 @@ struct notifier_block;
 #define REGULATOR_EVENT_FORCE_DISABLE		0x20
 #define REGULATOR_EVENT_VOLTAGE_CHANGE		0x40
 #define REGULATOR_EVENT_DISABLE 		0x80
+#define REGULATOR_EVENT_PRE_VOLTAGE_CHANGE	0x100
+#define REGULATOR_EVENT_ABORT_VOLTAGE_CHANGE	0x200
+
+/**
+ * struct pre_voltage_change_data - Data sent with PRE_VOLTAGE_CHANGE event
+ *
+ * @min_uV: Min voltage we'll change to.
+ * @max_uV: Max voltage we'll change to.
+ */
+struct pre_voltage_change_data {
+	unsigned long min_uV;
+	unsigned long max_uV;
+};
 
 struct regulator;
 
