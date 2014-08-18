@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "7637f3c3_285a3eb5",
+        "filename": "drivers/mfd/cros_ec_dev.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 186,
+      "author": {
+        "id": 1104794
+      },
+      "writtenOn": "2014-08-18T23:41:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7637f3c3_d5477f34",
+      "revId": "31039cda56681104cb491d35ac2556904c1558c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b31a5d65_73f3207f",
         "filename": "drivers/mfd/cros_ec_dev.c",
         "patchSetId": 3
@@ -30,6 +48,24 @@
       "writtenOn": "2014-08-18T21:36:06Z",
       "side": 1,
       "message": "the comment is wrong, the bug has been merged into 399057",
+      "revId": "31039cda56681104cb491d35ac2556904c1558c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "933559d4_9898fd98",
+        "filename": "drivers/mfd/cros_ec_dev.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 233,
+      "author": {
+        "id": 1104794
+      },
+      "writtenOn": "2014-08-18T23:41:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b31a5d65_73f3207f",
       "revId": "31039cda56681104cb491d35ac2556904c1558c4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
