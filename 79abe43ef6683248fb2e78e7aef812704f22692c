@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7637f3c3_b2d6a662",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1108834
+      },
+      "writtenOn": "2014-08-18T07:48:04Z",
+      "side": 1,
+      "message": "Signed-off-by?",
+      "revId": "79abe43ef6683248fb2e78e7aef812704f22692c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
