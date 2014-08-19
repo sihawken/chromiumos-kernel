@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "f6220389_7fd6afd7",
+        "filename": "drivers/mfd/cros_ec_dev.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 186,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2014-08-19T17:40:42Z",
+      "side": 1,
+      "message": "Actually, I was wrong, sorry.\nIf a static function is unused, we get a warning:\n\nwarning: \u0027ec_device_compat_ioctl\u0027 defined but not used [-Wunused-function]\n\nPlease re-add #ifdef CONFIG_COMPAT",
+      "parentUuid": "7637f3c3_285a3eb5",
+      "revId": "31039cda56681104cb491d35ac2556904c1558c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b31a5d65_73f3207f",
         "filename": "drivers/mfd/cros_ec_dev.c",
         "patchSetId": 3
