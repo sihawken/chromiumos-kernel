@@ -438,7 +438,7 @@ static int rockchip_set_mux(struct rockchip_pin_bank *bank, int pin, int mux)
 	int reg, ret, mask;
 	unsigned long flags;
 	u8 bit;
-	u32 data, rmask;
+	u32 data;
 
 	if (iomux_num > 3)
 		return -EINVAL;
@@ -477,10 +477,16 @@ static int rockchip_set_mux(struct rockchip_pin_bank *bank, int pin, int mux)
 
 	spin_lock_irqsave(&bank->slock, flags);
 
-	data = (mask << (bit + 16));
-	rmask = data | (data >> 16);
-	data |= (mux & mask) << bit;
-	ret = regmap_update_bits(regmap, reg, rmask, data);
+	/* PMU iomux registers on rk3288 need to update the register value */
+	if (bank->iomux[iomux_num].type & IOMUX_SOURCE_PMU
+				&& info->ctrl->type == RK3288) {
+		data = (mux & mask) << bit;
+		ret = regmap_update_bits(regmap, reg, (mask << bit), data);
+	} else {
+		data = (mask << (bit + 16));
+		data |= (mux & mask) << bit;
+		ret = regmap_write(regmap, reg, data);
+	}
 
 	spin_unlock_irqrestore(&bank->slock, flags);
 
@@ -634,8 +640,8 @@ static int rk3288_set_drive(struct rockchip_pin_bank *bank, int pin_num,
 	struct rockchip_pinctrl *info = bank->drvdata;
 	struct regmap *regmap;
 	unsigned long flags;
-	int reg, ret, i;
-	u32 data, rmask;
+	int reg, ret, i, mask;
+	u32 data;
 	u8 bit;
 
 	rk3288_calc_drv_reg_and_bit(bank, pin_num, &regmap, &reg, &bit);
@@ -656,12 +662,17 @@ static int rk3288_set_drive(struct rockchip_pin_bank *bank, int pin_num,
 
 	spin_lock_irqsave(&bank->slock, flags);
 
-	/* enable the write to the equivalent lower bits */
-	data = ((1 << RK3288_DRV_BITS_PER_PIN) - 1) << (bit + 16);
-	rmask = data | (data >> 16);
-	data |= (ret << bit);
+	mask = (1 << RK3288_DRV_BITS_PER_PIN) - 1;
 
-	ret = regmap_update_bits(regmap, reg, rmask, data);
+	if (bank->bank_num == 0) {
+		ret = regmap_update_bits(regmap, reg, mask << bit, ret << bit);
+	} else {
+		/* enable the write to the equivalent lower bits */
+		data = mask << (bit + 16);
+		data |= ret << bit;
+		ret = regmap_write(regmap, reg, data);
+	}
+
 	spin_unlock_irqrestore(&bank->slock, flags);
 
 	return ret;
@@ -721,10 +732,10 @@ static int rockchip_set_pull(struct rockchip_pin_bank *bank,
 	struct rockchip_pinctrl *info = bank->drvdata;
 	struct rockchip_pin_ctrl *ctrl = info->ctrl;
 	struct regmap *regmap;
-	int reg, ret;
+	int reg, ret, mask;
 	unsigned long flags;
 	u8 bit;
-	u32 data, rmask;
+	u32 data;
 
 	dev_dbg(info->dev, "setting pull of GPIO%d-%d to %d\n",
 		 bank->bank_num, pin_num, pull);
@@ -750,9 +761,8 @@ static int rockchip_set_pull(struct rockchip_pin_bank *bank,
 	case RK3288:
 		spin_lock_irqsave(&bank->slock, flags);
 
-		/* enable the write to the equivalent lower bits */
-		data = ((1 << RK3188_PULL_BITS_PER_PIN) - 1) << (bit + 16);
-		rmask = data | (data >> 16);
+		data = 0;
+		mask = (1 << RK3188_PULL_BITS_PER_PIN) - 1;
 
 		switch (pull) {
 		case PIN_CONFIG_BIAS_DISABLE:
@@ -773,7 +783,14 @@ static int rockchip_set_pull(struct rockchip_pin_bank *bank,
 			return -EINVAL;
 		}
 
-		ret = regmap_update_bits(regmap, reg, rmask, data);
+		if (bank->bank_num == 0 && info->ctrl->type == RK3288) {
+			ret = regmap_update_bits(regmap, reg,
+						 (mask << bit), data);
+		} else {
+			/* enable the write to the equivalent lower bits */
+			data |= mask << (bit + 16);
+			ret = regmap_write(regmap, reg, data);
+		}
 
 		spin_unlock_irqrestore(&bank->slock, flags);
 		break;
@@ -851,23 +868,6 @@ static int rockchip_pmx_enable(struct pinctrl_dev *pctldev, unsigned selector,
 	return 0;
 }
 
-static void rockchip_pmx_disable(struct pinctrl_dev *pctldev,
-					unsigned selector, unsigned group)
-{
-	struct rockchip_pinctrl *info = pinctrl_dev_get_drvdata(pctldev);
-	const unsigned int *pins = info->groups[group].pins;
-	struct rockchip_pin_bank *bank;
-	int cnt;
-
-	dev_dbg(info->dev, "disable function %s group %s\n",
-		info->functions[selector].name, info->groups[group].name);
-
-	for (cnt = 0; cnt < info->groups[group].npins; cnt++) {
-		bank = pin_to_bank(info, pins[cnt]);
-		rockchip_set_mux(bank, pins[cnt] - bank->pin_base, 0);
-	}
-}
-
 /*
  * The calls to gpio_direction_output() and gpio_direction_input()
  * leads to this function call (via the pinctrl_gpio_direction_{input|output}()
@@ -910,7 +910,6 @@ static const struct pinmux_ops rockchip_pmx_ops = {
 	.get_function_name	= rockchip_pmx_get_func_name,
 	.get_function_groups	= rockchip_pmx_get_groups,
 	.enable			= rockchip_pmx_enable,
-	.disable		= rockchip_pmx_disable,
 	.gpio_set_direction	= rockchip_pmx_gpio_set_direction,
 };
 
@@ -1878,6 +1877,8 @@ static int rockchip_pinctrl_probe(struct platform_device *pdev)
 	}
 
 	platform_set_drvdata(pdev, info);
+
+	regmap_write(info->regmap_base, 0x244, (1<<28) | (0 <<12));
 
 	return 0;
 }
