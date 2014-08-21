@@ -19,7 +19,7 @@
 		reg = <0x0 0x80000000>;
 	};
 
-	backlight {
+	backlight: backlight {
 		compatible = "pwm-backlight";
 		brightness-levels = <
 			  0   1   2   3   4   5   6   7
@@ -93,18 +93,20 @@
 	};
 
 	/* for lvds */
-/*
 	panel: panel {
 		compatible = "panel,b101ew05", "simple-panel";
 		enable-gpios = <&gpio7 3 GPIO_ACTIVE_HIGH>;
+		backlight = <&backlight>;
+		status = "okay";
 	};
-*/
 
 	/* for 1536x2048 edp */
+/*
 	panel: panel {
 		compatible ="panel,lp097qx1","simple-panel";
 		status = "okay";
 	};
+*/
 };
 
 &emmc {
@@ -207,12 +209,12 @@
 };
 
 &edp {
-	status = "okay";
+	status = "disabled";
 	rockchip,panel = <&panel>;
 };
 
 &lvds {
-	status = "disabled";
+	status = "okay";
 	rockchip,data-mapping = "jeida";
 	rockchip,data-width = <24>;
 	rockchip,panel = <&panel>;
