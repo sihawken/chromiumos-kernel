@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "33b3cdfb_c0291475",
+        "filename": "drivers/input/mouse/elan_i2c.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1983,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2014-08-22T21:07:53Z",
+      "side": 0,
+      "message": "Funny, old code would have gotten NULL data and crashed here if async_init failed and we removed.",
+      "revId": "9d9899b8f0e2ad46413aec6a5b365ee250281dac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

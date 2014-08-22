@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "53076152_ba852e4d",
+        "filename": "drivers/input/mouse/elan_i2c.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1995,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2014-08-22T21:07:53Z",
+      "side": 1,
+      "message": "OK, good.  Order now matches reverse of async init.",
+      "revId": "d878ae9c55b5d25f488268af4a1db6198c173ae0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
