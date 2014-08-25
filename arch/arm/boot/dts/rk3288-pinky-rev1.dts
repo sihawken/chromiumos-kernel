@@ -118,6 +118,9 @@
 };
 
 &sdmmc {
+	clocks = <&cru HCLK_SDMMC>, <&cru SCLK_SDMMC>, <&rk808 1>;
+	clock-names = "biu", "ciu", "card_ext_clock";
+
         /* This is 1 because we get errors with width 4 at 25Mhz */
 	bus-width = <1>;
 	cap-mmc-highspeed;
