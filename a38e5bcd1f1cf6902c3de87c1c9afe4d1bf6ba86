@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1376c912_89ae5d1c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1000298
+      },
+      "writtenOn": "2014-08-26T03:06:07Z",
+      "side": 1,
+      "message": "Please change this to : \n\nBUG\u003dchrome-os-partner:30834",
+      "range": {
+        "startLine": 9,
+        "startChar": 4,
+        "endLine": 9,
+        "endChar": 8
+      },
+      "revId": "a38e5bcd1f1cf6902c3de87c1c9afe4d1bf6ba86",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
