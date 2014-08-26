@@ -16,6 +16,24 @@
       "revId": "adc16c24567aa6056206b38821f9afb445c3a4de",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "53a121b9_e6c13a3c",
+        "filename": "arch/arm64/boot/dts/tegra132-norrin.dts",
+        "patchSetId": 1
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1000314
+      },
+      "writtenOn": "2014-08-26T17:34:31Z",
+      "side": 1,
+      "message": "yes it is. For now I believe many people are still using fastboot. Hopefully that won\u0027t be the case for much longer.",
+      "parentUuid": "33a66dd4_7f548fdd",
+      "revId": "adc16c24567aa6056206b38821f9afb445c3a4de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
