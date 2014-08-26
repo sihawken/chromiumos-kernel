@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "13d4092d_60061b40",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2014-08-26T23:56:40Z",
+      "side": 1,
+      "message": "Heiko: want authorship?  I started with your patch when I made this.",
+      "revId": "b3ed6616a586cfd7dd4f04aa0571900e62c826aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
