@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b3b17d0f_1bfd9b7b",
+        "filename": "arch/arm64/boot/dts/tegra132-ryu.dts",
+        "patchSetId": 1
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1002124
+      },
+      "writtenOn": "2014-08-26T13:54:18Z",
+      "side": 1,
+      "message": "Why are these fixed like this? I may not be that familiar with arm and dts stuff, but this is assuming 1 configuration of memory.",
+      "revId": "f433d91d739552b5a308b908a941b28dde5896b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
