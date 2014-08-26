@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1376c912_66e14e5c",
+        "filename": "drivers/gpu/drm/tegra/drm.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 257,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2014-08-26T01:39:14Z",
+      "side": 1,
+      "message": "this is now unused. I\u0027d recommend reverting 86cd8ab8 first",
+      "revId": "72770d236e7140190839f82fc7daa92dfac9088e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
