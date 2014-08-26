@@ -1,0 +1,435 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9382b917_d3ee3e23",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-08-26T07:39:27Z",
+      "side": 1,
+      "message": "Can you share a test program that tests this driver?",
+      "range": {
+        "startLine": 13,
+        "startChar": 4,
+        "endLine": 13,
+        "endChar": 36
+      },
+      "revId": "25b037f79ac70596503def22a3afbfc60b15d7bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9382b917_73f752f0",
+        "filename": "drivers/iommu/rockchip-iommu.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-08-26T07:39:27Z",
+      "side": 1,
+      "message": "How are these different than:\n\n  lv1ent_offset()\n  lv2ent_offset()",
+      "range": {
+        "startLine": 150,
+        "startChar": 0,
+        "endLine": 161,
+        "endChar": 59
+      },
+      "revId": "25b037f79ac70596503def22a3afbfc60b15d7bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "73c54578_f949d77d",
+        "filename": "drivers/iommu/rockchip-iommu.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-08-26T07:39:27Z",
+      "side": 1,
+      "message": "Often, this looks something like:\n\n static const char *iommu_fault_name[] \u003d {\n   [IOMMU_PAGEFAULT] \u003d \"PAGE FAULT\",\n   ...\n };",
+      "range": {
+        "startLine": 182,
+        "startChar": 0,
+        "endLine": 182,
+        "endChar": 11
+      },
+      "revId": "25b037f79ac70596503def22a3afbfc60b15d7bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "73c54578_793ee7d4",
+        "filename": "drivers/iommu/rockchip-iommu.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 229,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-08-26T07:39:27Z",
+      "side": 1,
+      "message": "Can you use something like wait_event_interruptible() or wait_event_interruptible_timeout() instead of this raw polling loop?  This loop is highly dependent on a lot of factors: cpu freq, scheduling, irq processing, etc.",
+      "range": {
+        "startLine": 229,
+        "startChar": 1,
+        "endLine": 229,
+        "endChar": 50
+      },
+      "revId": "25b037f79ac70596503def22a3afbfc60b15d7bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1376c912_8f057de6",
+        "filename": "drivers/iommu/rockchip-iommu.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 244,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-08-26T07:39:27Z",
+      "side": 1,
+      "message": "For these helper functions:\n (1) take an rk_iommu state struct, instead of just *base\n (2) dev_*() for printing messages\n (3) return 0 on success / errno on failure",
+      "range": {
+        "startLine": 244,
+        "startChar": 7,
+        "endLine": 244,
+        "endChar": 11
+      },
+      "revId": "25b037f79ac70596503def22a3afbfc60b15d7bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9382b917_b3138a74",
+        "filename": "drivers/iommu/rockchip-iommu.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 284,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-08-26T07:39:27Z",
+      "side": 1,
+      "message": "don\u0027t we need to always enable stall mode first to send other commands?",
+      "revId": "25b037f79ac70596503def22a3afbfc60b15d7bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1376c912_effc3182",
+        "filename": "drivers/iommu/rockchip-iommu.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 345,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-08-26T07:39:27Z",
+      "side": 1,
+      "message": "Please comment what this register read/write is supposed to do.\nAlso, please #define these magic values.",
+      "range": {
+        "startLine": 345,
+        "startChar": 1,
+        "endLine": 345,
+        "endChar": 58
+      },
+      "revId": "25b037f79ac70596503def22a3afbfc60b15d7bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "73c54578_f97437a7",
+        "filename": "drivers/iommu/rockchip-iommu.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 402,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-08-26T07:39:27Z",
+      "side": 1,
+      "message": "I believe read/write locks are deprecated in the kernel.  Use a regular spinlock instead - or rcu.  See:\nhttps://www.kernel.org/doc/Documentation/spinlocks.txt",
+      "range": {
+        "startLine": 402,
+        "startChar": 1,
+        "endLine": 402,
+        "endChar": 40
+      },
+      "revId": "25b037f79ac70596503def22a3afbfc60b15d7bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1376c912_0fbd0dc3",
+        "filename": "drivers/iommu/rockchip-iommu.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 492,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-08-26T07:39:27Z",
+      "side": 1,
+      "message": "I think this should be an _irq_save lock",
+      "range": {
+        "startLine": 492,
+        "startChar": 1,
+        "endLine": 492,
+        "endChar": 10
+      },
+      "revId": "25b037f79ac70596503def22a3afbfc60b15d7bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "73c54578_9983fb49",
+        "filename": "drivers/iommu/rockchip-iommu.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 497,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-08-26T07:39:27Z",
+      "side": 1,
+      "message": "Don\u0027t you need to clear the irq source ?\nIn any case, this should never happen if the irq is (synchronously) disabled before iommu is deactivated, and only re-enabled once the iommu is (re-)activated.",
+      "range": {
+        "startLine": 494,
+        "startChar": 1,
+        "endLine": 497,
+        "endChar": 2
+      },
+      "revId": "25b037f79ac70596503def22a3afbfc60b15d7bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9382b917_d320feb7",
+        "filename": "drivers/iommu/rockchip-iommu.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 518,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-08-26T07:39:27Z",
+      "side": 1,
+      "message": "Why are you clearing the irq mask and reading rawstat here?\nAll pending irqs are in int_status.\nTo clear the pending interrupt you must write 1 to the corresponding bit of MMU_INT_CLEAR.",
+      "range": {
+        "startLine": 514,
+        "startChar": 3,
+        "endLine": 518,
+        "endChar": 39
+      },
+      "revId": "25b037f79ac70596503def22a3afbfc60b15d7bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "73c54578_d96053dd",
+        "filename": "drivers/iommu/rockchip-iommu.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 765,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-08-26T07:39:27Z",
+      "side": 1,
+      "message": "this isn\u0027t needed.",
+      "range": {
+        "startLine": 765,
+        "startChar": 1,
+        "endLine": 765,
+        "endChar": 11
+      },
+      "revId": "25b037f79ac70596503def22a3afbfc60b15d7bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9382b917_f31d0281",
+        "filename": "drivers/iommu/rockchip-iommu.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1066,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-08-26T07:39:27Z",
+      "side": 1,
+      "message": "Why varying number of irq/mem regions?\n\nWhen will an iommu have more than 1 irq and 1 mem region?",
+      "range": {
+        "startLine": 1065,
+        "startChar": 1,
+        "endLine": 1066,
+        "endChar": 20
+      },
+      "revId": "25b037f79ac70596503def22a3afbfc60b15d7bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "73c54578_59868358",
+        "filename": "drivers/iommu/rockchip-iommu.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1096,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-08-26T07:39:27Z",
+      "side": 1,
+      "message": "devm_ioremap_resource()",
+      "range": {
+        "startLine": 1096,
+        "startChar": 23,
+        "endLine": 1096,
+        "endChar": 30
+      },
+      "revId": "25b037f79ac70596503def22a3afbfc60b15d7bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9382b917_134a9671",
+        "filename": "drivers/iommu/rockchip-iommu.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1108,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-08-26T07:39:27Z",
+      "side": 1,
+      "message": "This needs a comment.  Why does the isp mmu need special treatment?  There must be a cleaner way of handling this.",
+      "range": {
+        "startLine": 1104,
+        "startChar": 0,
+        "endLine": 1108,
+        "endChar": 4
+      },
+      "revId": "25b037f79ac70596503def22a3afbfc60b15d7bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "73c54578_3993cf96",
+        "filename": "drivers/iommu/rockchip-iommu.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1118,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-08-26T07:39:27Z",
+      "side": 1,
+      "message": "devm_request_irq",
+      "range": {
+        "startLine": 1118,
+        "startChar": 7,
+        "endLine": 1118,
+        "endChar": 19
+      },
+      "revId": "25b037f79ac70596503def22a3afbfc60b15d7bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1376c912_8fd01d03",
+        "filename": "drivers/iommu/rockchip-iommu.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1150,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-08-26T07:39:27Z",
+      "side": 1,
+      "message": "with devm you don\u0027t need to free this.  In fact, if you use devm, you won\u0027t need any of this error handling",
+      "range": {
+        "startLine": 1150,
+        "startChar": 1,
+        "endLine": 1150,
+        "endChar": 13
+      },
+      "revId": "25b037f79ac70596503def22a3afbfc60b15d7bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9382b917_933da6d9",
+        "filename": "drivers/iommu/rockchip-iommu.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1158,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-08-26T07:39:27Z",
+      "side": 1,
+      "message": "nit: space before }",
+      "range": {
+        "startLine": 1158,
+        "startChar": 42,
+        "endLine": 1158,
+        "endChar": 44
+      },
+      "revId": "25b037f79ac70596503def22a3afbfc60b15d7bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1376c912_afcdd96d",
+        "filename": "drivers/iommu/rockchip-iommu.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1182,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-08-26T07:39:27Z",
+      "side": 1,
+      "message": "where is the exit function to unregister the platform driver (and cleanup debugfs)?",
+      "range": {
+        "startLine": 1182,
+        "startChar": 18,
+        "endLine": 1182,
+        "endChar": 44
+      },
+      "revId": "25b037f79ac70596503def22a3afbfc60b15d7bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
