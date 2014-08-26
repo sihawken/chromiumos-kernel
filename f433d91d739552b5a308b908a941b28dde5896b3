@@ -16,6 +16,24 @@
       "revId": "f433d91d739552b5a308b908a941b28dde5896b3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "53a121b9_c60bd6fa",
+        "filename": "arch/arm64/boot/dts/tegra132-ryu.dts",
+        "patchSetId": 1
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1000314
+      },
+      "writtenOn": "2014-08-26T17:33:26Z",
+      "side": 1,
+      "message": "are you asking why we have nodes for ryu vs rush? rush has only 2 gb. Once we switch to coreboot/depthcharge, and assuming coreboot/depthcharge correctly update the memory node in the dtb before passing it to the kernel, then these might not be needed. Right now, using fastboot, they aren\u0027t being updated. This is more of a temporary WAR until we are all using a bootloader which properly handles the memory.",
+      "parentUuid": "b3b17d0f_1bfd9b7b",
+      "revId": "f433d91d739552b5a308b908a941b28dde5896b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
