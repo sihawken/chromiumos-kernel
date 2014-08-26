@@ -137,6 +137,16 @@
 	wp-gpios = <&gpio7 10 GPIO_ACTIVE_LOW>;
 };
 
+&spi2 {
+	status = "okay";
+
+	spiflash@0 {
+		compatible = "spidev";
+		spi-max-frequency = <3000000>;
+		reg = <0>;
+	};
+};
+
 &i2c0 {
 	status = "okay";
 };
