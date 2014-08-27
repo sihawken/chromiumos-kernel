@@ -590,7 +590,30 @@ static ssize_t regulator_uV_show(struct device *dev,
 
 	return ret;
 }
-static DEVICE_ATTR(microvolts, 0444, regulator_uV_show, NULL);
+
+static ssize_t regulator_uV_set(struct device *dev, struct device_attribute *attr,
+				const char *buf, size_t count)
+{
+	struct regulator_dev *rdev = dev_get_drvdata(dev);
+        int ret;
+	unsigned long uV;
+
+	ret = kstrtoul(buf, 0, &uV);
+	if (ret) {
+		dev_info(dev, "Invalid: %s\n", buf);
+		return count;
+	}
+
+	dev_info(dev, "Setting regulator to %lu, ret=%d\n", uV, ret);
+	regulator_lock(rdev);
+	ret = _regulator_do_set_voltage(rdev, uV, uV);
+	regulator_unlock(rdev);
+	dev_info(dev, "Regulator set to %lu, ret=%d\n", uV, ret);
+
+        return count;
+}
+
+static DEVICE_ATTR(microvolts, 0644, regulator_uV_show, regulator_uV_set);
 
 static ssize_t regulator_uA_show(struct device *dev,
 				struct device_attribute *attr, char *buf)
