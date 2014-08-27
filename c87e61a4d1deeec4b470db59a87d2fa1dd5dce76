@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7338e55c_c4cbb059",
+        "filename": "drivers/regulator/core.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 2287,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2014-08-27T17:00:00Z",
+      "side": 1,
+      "message": "Casting to void * is not normally needed.",
+      "revId": "c87e61a4d1deeec4b470db59a87d2fa1dd5dce76",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
