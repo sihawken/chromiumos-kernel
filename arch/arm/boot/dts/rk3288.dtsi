@@ -29,8 +29,9 @@
 		i2c3 = &i2c3;
 		i2c4 = &i2c4;
 		i2c5 = &i2c5;
-		mmc0 = &emmc;
-		mmc1 = &sdmmc;
+		mmc0 = &sdmmc;
+		mmc1 = &sdio0;
+		mmc3 = &emmc;
 		serial0 = &uart0;
 		serial1 = &uart1;
 		serial2 = &uart2;
@@ -101,14 +102,14 @@
 		always-on;
 	};
 
-	sdmmc: dwmmc@ff0c0000 {
+	emmc: dwmmc@ff0f0000 {
 		compatible = "rockchip,rk3288-dw-mshc";
-		clocks = <&cru HCLK_SDMMC>, <&cru SCLK_SDMMC>;
+		clocks = <&cru HCLK_EMMC>, <&cru SCLK_EMMC>;
 		clock-names = "biu", "ciu";
 		fifo-depth = <0x100>;
-		interrupts = <GIC_SPI 32 IRQ_TYPE_LEVEL_HIGH>;
-		reg = <0xff0c0000 0x4000>;
-		status = "disabled";
+		rockchip,grf = <&grf>;
+		interrupts = <GIC_SPI 35 IRQ_TYPE_LEVEL_HIGH>;
+		reg = <0xff0f0000 0x4000>;
 	};
 
 	sdio0: dwmmc@ff0d0000 {
@@ -118,6 +119,10 @@
 		fifo-depth = <0x100>;
 		interrupts = <GIC_SPI 33 IRQ_TYPE_LEVEL_HIGH>;
 		reg = <0xff0d0000 0x4000>;
+
+		rockchip,grf = <&grf>;
+		rockchip,cru = <&cru>;
+		tuning_type = <1>;
 		status = "disabled";
 	};
 
@@ -131,14 +136,19 @@
 		status = "disabled";
 	};
 
-	emmc: dwmmc@ff0f0000 {
+	sdmmc: dwmmc@ff0c0000 {
 		compatible = "rockchip,rk3288-dw-mshc";
-		clocks = <&cru HCLK_EMMC>, <&cru SCLK_EMMC>;
+		clocks = <&cru HCLK_SDMMC>, <&cru SCLK_SDMMC>;
 		clock-names = "biu", "ciu";
 		fifo-depth = <0x100>;
-		interrupts = <GIC_SPI 35 IRQ_TYPE_LEVEL_HIGH>;
-		reg = <0xff0f0000 0x4000>;
-		status = "disabled";
+		interrupts = <GIC_SPI 32 IRQ_TYPE_LEVEL_HIGH>;
+		reg = <0xff0c0000 0x4000>;
+
+		#address-cells = <1>;
+		#size-cells = <0>;
+		rockchip,grf = <&grf>;
+		rockchip,cru = <&cru>;
+		tuning_type = <1>;
 	};
 
 	i2c1: i2c@ff140000 {
@@ -552,6 +562,24 @@
 			bias-disable;
 		};
 
+		pcfg_drv8_pull_none: pcfg_drv8_pull_none {
+			bias-disable;
+			drive-strength = <8>;
+		};
+
+		pcfg_drv8_pull_up: pcfg_drv8_pull_up {
+			bias-pull-up;
+			drive-strength = <8>;
+		};
+
+			pcfg_output_high: pcfg_output_high {
+			output-high;
+		};
+
+			pcfg_output_low: pcfg_output_low {
+			output-low;
+		};
+
 		i2c0 {
 			i2c0_xfer: i2c0-xfer {
 				rockchip,pins = <0 15 RK_FUNC_1 &pcfg_pull_none>,
@@ -616,47 +644,6 @@
 						<6 17 RK_FUNC_1 &pcfg_pull_up>,
 						<6 18 RK_FUNC_1 &pcfg_pull_up>,
 						<6 19 RK_FUNC_1 &pcfg_pull_up>;
-			};
-		};
-
-		sdio0 {
-			sdio0_bus1: sdio0-bus1 {
-				rockchip,pins = <4 20 RK_FUNC_1 &pcfg_pull_up>;
-			};
-
-			sdio0_bus4: sdio0-bus4 {
-				rockchip,pins = <4 20 RK_FUNC_1 &pcfg_pull_up>,
-						<4 21 RK_FUNC_1 &pcfg_pull_up>,
-						<4 22 RK_FUNC_1 &pcfg_pull_up>,
-						<4 23 RK_FUNC_1 &pcfg_pull_up>;
-			};
-
-			sdio0_cmd: sdio0-cmd {
-				rockchip,pins = <4 24 RK_FUNC_1 &pcfg_pull_up>;
-			};
-
-			sdio0_clk: sdio0-clk {
-				rockchip,pins = <4 25 RK_FUNC_1 &pcfg_pull_none>;
-			};
-
-			sdio0_cd: sdio0-cd {
-				rockchip,pins = <4 26 RK_FUNC_1 &pcfg_pull_up>;
-			};
-
-			sdio0_wp: sdio0-wp {
-				rockchip,pins = <4 27 RK_FUNC_1 &pcfg_pull_up>;
-			};
-
-			sdio0_pwr: sdio0-pwr {
-				rockchip,pins = <4 28 RK_FUNC_1 &pcfg_pull_up>;
-			};
-
-			sdio0_bkpwr: sdio0-bkpwr {
-				rockchip,pins = <4 29 RK_FUNC_1 &pcfg_pull_up>;
-			};
-
-			sdio0_int: sdio0-int {
-				rockchip,pins = <4 30 RK_FUNC_1 &pcfg_pull_up>;
 			};
 		};
 
@@ -828,6 +815,80 @@
 				rockchip,pins = <7 23 RK_FUNC_3 &pcfg_pull_none>;
 			};
 		};
+
+		sdio0 {
+			sdio0_clk: sdio0_clk {
+				rockchip,pins = <4 25 RK_FUNC_1 &pcfg_drv8_pull_none>;
+			};
+
+			sdio0_cmd: sdio0_cmd {
+				rockchip,pins = <4 24 RK_FUNC_1 &pcfg_drv8_pull_up>;
+			};
+
+			sdio0_cd: sdio0_cd {
+				rockchip,pins = <4 26 RK_FUNC_1 &pcfg_pull_up>;
+			};
+
+			sdio0_pwr: sdio0-pwr {
+				rockchip,pins = <4 28 RK_FUNC_1 &pcfg_drv8_pull_up>;
+			};
+
+			sdio0_bkpwr: sdio0-bkpwr {
+				rockchip,pins = <4 29 RK_FUNC_1 &pcfg_pull_up>;
+			};
+
+			sdio0_bus1: sdio0_bus1 {
+				rockchip,pins = <4 20 RK_FUNC_1 &pcfg_drv8_pull_up>;
+			};
+
+			sdio0_bus4: sdio0-bus4 {
+				rockchip,pins = <4 20 RK_FUNC_1 &pcfg_drv8_pull_up>,
+						<4 21 RK_FUNC_1 &pcfg_drv8_pull_up>,
+						<4 22 RK_FUNC_1 &pcfg_drv8_pull_up>,
+						<4 23 RK_FUNC_1 &pcfg_drv8_pull_up>;
+			};
+		};
+	};
+
+
+	bus_intmem@ff700000 {
+		compatible = "mmio-sram";
+		reg = <0xff700000 0x18000>;
+		#address-cells = <1>;
+		#size-cells = <1>;
+		ranges = <0 0xff700000 0x18000>;
+
+		smp-sram@0 {
+			compatible = "rockchip,rk3066-smp-sram";
+			reg = <0x10000 0x50>;
+		};
+	};
+
+	pmu_intmem@ff720000 {
+		compatible = "mmio-sram";
+		reg = <0xff720000 0x4000>;
+	};
+
+	vop0pwm: pwm@ff9301a0 {
+		compatible = "rockchip,vop-pwm";
+		reg = <0xff9301a0 0x10>;
+		#pwm-cells = <2>;
+		pinctrl-names = "default";
+		//pinctrl-0 = <&vop0_pwm_pin>;
+		clocks = <&cru PCLK_RKPWM>;
+		clock-names = "pwm";
+		status = "disabled";
+	};
+
+	vop1pwm: pwm@ff9401a0 {
+		compatible = "rockchip,vop-pwm";
+		reg = <0xff9401a0 0x10>;
+		#pwm-cells = <2>;
+		pinctrl-names = "default";
+		//pinctrl-0 = <&vop1_pwm_pin>;
+		clocks = <&cru PCLK_RKPWM>;
+		clock-names = "pwm";
+		status = "disabled";
 	};
 
 	lvds: lvds@ff96c000 {
@@ -906,12 +967,13 @@
 		clock-names = "sclk_gpu", "aclk_gpu";
 		operating-points = <
 			/* KHz uV */
-			100000 850000
-			200000 950000
-			300000 1050000
-			400000 1100000
-			500000 1150000
+			100000 900000
+			200000 1000000
+			300000 1075000
+			400000 1150000
+			//500000 1200000
 			600000 1200000
 		>;
 	};
+
 };

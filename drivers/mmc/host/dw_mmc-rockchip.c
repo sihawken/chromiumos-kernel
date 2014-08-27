@@ -13,11 +13,30 @@
 #include <linux/mmc/host.h>
 #include <linux/mmc/dw_mmc.h>
 #include <linux/of_address.h>
+#include <linux/regmap.h>
+#include <linux/mfd/syscon.h>
 
 #include "dw_mmc.h"
 #include "dw_mmc-pltfm.h"
 
 #define RK3288_CLKGEN_DIV       2
+
+#define GRF_IO_VSEL             0x380
+
+#define IO_DOMAIN_VOLTAGE_330   0
+#define IO_DOMAIN_VOLTAGE_180   1
+
+/* bit[7]: sdcard voltage selection bit
+ * bit[4]: wifi/sdio0 voltage selection bit
+ * bit[3]: flash1/sdio1 voltage selection bit
+ * bit[2]: flash0/emmc voltage selection bit
+ */
+static u32 io_vsel_bt[4] = {7, 4, 3, 2};
+
+struct dw_mci_rk3288_priv_data {
+        int ctrl_id;
+        struct regmap *grf;
+};
 
 static void dw_mci_rockchip_prepare_command(struct dw_mci *host, u32 *cmdr)
 {
@@ -65,6 +84,51 @@ static void dw_mci_rk3288_set_ios(struct dw_mci *host, struct mmc_ios *ios)
 	}
 }
 
+static void dw_mci_rk3288_set_io_domain_voltage(struct dw_mci *host,
+						int voltage)
+{
+        struct dw_mci_rk3288_priv_data *priv = host->priv;
+        u32 bit = io_vsel_bt[priv->ctrl_id];
+        u32 val = (voltage << bit) | (1 << (bit + 16));
+
+	dev_info(host->dev, "%s: val = 0x%x>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>\n", __func__, val);
+
+        regmap_write(priv->grf, GRF_IO_VSEL, val);
+}
+
+static int dw_mci_rk3288_parse_dt(struct dw_mci *host)
+{
+	struct dw_mci_rk3288_priv_data *priv;
+	struct device_node *np = host->dev->of_node;
+	int default_voltage = 0;
+
+	priv = devm_kzalloc(host->dev, sizeof(*priv), GFP_KERNEL);
+	if (!priv) {
+		dev_err(host->dev, "mem alloc failed for private data\n");
+		return -ENOMEM;
+	}
+
+	priv->ctrl_id = of_alias_get_id(np, "mmc");
+	if(priv->ctrl_id < 0) {
+		dev_err(host->dev, "dwmmc needs 'mmc' property\n");
+		return -EINVAL;
+	}
+
+	priv->grf = syscon_regmap_lookup_by_phandle(np, "rockchip,grf");
+	if (IS_ERR(priv->grf)) {
+		dev_err(host->dev, "dwmmc needs 'rockchip,grf' property\n");
+		return PTR_ERR(priv->grf);
+	}
+
+	host->priv = priv;
+
+	dev_info(host->dev, "%s: ctrl id = %d>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>\n", __func__, priv->ctrl_id);
+	if (!of_property_read_u32(np, "default_voltage", &default_voltage))
+		dw_mci_rk3288_set_io_domain_voltage(host, default_voltage);
+
+	return 0;
+}
+
 static const struct dw_mci_drv_data rk2928_drv_data = {
 	.prepare_command        = dw_mci_rockchip_prepare_command,
 };
@@ -73,6 +137,7 @@ static const struct dw_mci_drv_data rk3288_drv_data = {
 	.prepare_command        = dw_mci_rockchip_prepare_command,
 	.set_ios		= dw_mci_rk3288_set_ios,
 	.setup_clock    = dw_mci_rk3288_setup_clock,
+	.parse_dt               = dw_mci_rk3288_parse_dt,
 };
 
 static const struct of_device_id dw_mci_rockchip_match[] = {

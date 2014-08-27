@@ -67,11 +67,11 @@ extern int rockchip_tsadc_get_temp(int chn);
 static u32 div_dvfs = 0 ;
 
 static mali_dvfs_info mali_dvfs_infotbl[] = {
-	  {850000,  100000, 0, 70, 0},
-      {900000,  200000, 50, 65, 0},
-      {1000000, 300000, 60, 78, 0},
-      {1050000, 420000, 65, 75, 0},
-      {1150000, 500000, 70, 75, 0},
+      {900000,  100000, 0, 70, 0},
+      {1000000,  200000, 50, 65, 0},
+      {1075000, 300000, 60, 78, 0},
+      {1150000, 420000, 65, 75, 0},
+      /*{1150000, 500000, 70, 75, 0},*/
       {1200000, 600000, 90, 100, 0},
 };
 mali_dvfs_info *p_mali_dvfs_infotbl = mali_dvfs_infotbl;
@@ -359,64 +359,6 @@ static bool calculate_dvfs_max_min_threshold(u32 level)
 
 	return MALI_TRUE;
 }
-int kbase_platform_regulator_disable(void)
-{
-#ifdef CONFIG_REGULATOR
-	if (!midgard_regulator) {
-		printk(KERN_DEBUG "[kbase_platform_regulator_disable] midgard_regulator is not initialized\n");
-		return -1;
-	}
-
-	if (regulator_disable(midgard_regulator) != 0) {
-		printk(KERN_DEBUG "[kbase_platform_regulator_disable] failed to disable midgard_regulator\n");
-		return -1;
-	}
-#endif
-	return 0;
-}
-
-int kbase_platform_regulator_enable(void)
-{
-#ifdef CONFIG_REGULATOR
-	if (!midgard_regulator) {
-		printk(KERN_DEBUG "[kbase_platform_regulator_enable] midgard_regulator is not initialized\n");
-		return -1;
-	}
-
-	if (regulator_enable(midgard_regulator) != 0) {
-		printk(KERN_DEBUG "[kbase_platform_regulator_enable] failed to enable  midgard_regulator\n");
-		return -1;
-	}
-#endif
-	return 0;
-}
-
-int kbase_platform_regulator_init(void)
-{
-#ifdef CONFIG_REGULATOR
-	int mali_gpu_vol = 0;
-
-	midgard_regulator = regulator_get(NULL, "vdd_gpu");
-	if (IS_ERR(midgard_regulator)) {
-		printk(KERN_DEBUG "[kbase_platform_regulator_init] failed to get mali t76x regulator\n");
-		return -1;
-	}
-	
-#if 1
-	if (regulator_enable(midgard_regulator) != 0) {
-		printk(KERN_DEBUG "[kbase_platform_regulator_init] failed to enable mali t6xx regulator\n");
-		return -1;
-	}
-#endif
-
-	if (regulator_set_voltage(midgard_regulator, midgard_gpu_vol, midgard_gpu_vol) != 0) {
-		printk(KERN_DEBUG "[kbase_platform_regulator_init] failed to set mali t76x operating voltage [%d]\n", mali_gpu_vol);
-		return -1;
-	}
-#endif
-	return 0;
-}
-
 int kbase_platform_dvfs_init(struct kbase_device *kbdev)
 {
 	unsigned long flags;
@@ -507,6 +449,64 @@ void kbase_platform_dvfs_term(void)
 	mali_dvfs_wq = NULL;
 }
 #endif /*CONFIG_MALI_MIDGARD_DVFS*/
+int kbase_platform_regulator_disable(void)
+{
+#ifdef CONFIG_REGULATOR
+	if (!midgard_regulator) {
+		printk(KERN_DEBUG "[kbase_platform_regulator_disable] midgard_regulator is not initialized\n");
+		return -1;
+	}
+
+	if (regulator_disable(midgard_regulator) != 0) {
+		printk(KERN_DEBUG "[kbase_platform_regulator_disable] failed to disable midgard_regulator\n");
+		return -1;
+	}
+#endif
+	return 0;
+}
+
+int kbase_platform_regulator_enable(void)
+{
+#ifdef CONFIG_REGULATOR
+	if (!midgard_regulator) {
+		printk(KERN_DEBUG "[kbase_platform_regulator_enable] midgard_regulator is not initialized\n");
+		return -1;
+	}
+
+	if (regulator_enable(midgard_regulator) != 0) {
+		printk(KERN_DEBUG "[kbase_platform_regulator_enable] failed to enable  midgard_regulator\n");
+		return -1;
+	}
+#endif
+	return 0;
+}
+
+int kbase_platform_regulator_init(void)
+{
+#ifdef CONFIG_REGULATOR
+	int mali_gpu_vol = 0;
+
+	midgard_regulator = regulator_get(NULL, "vdd_gpu");
+	if (IS_ERR(midgard_regulator)) {
+		printk(KERN_DEBUG "[kbase_platform_regulator_init] failed to get mali t76x regulator\n");
+		return -1;
+	}
+	
+#if 1
+	if (regulator_enable(midgard_regulator) != 0) {
+		printk(KERN_DEBUG "[kbase_platform_regulator_init] failed to enable mali t6xx regulator\n");
+		return -1;
+	}
+#endif
+
+	if (regulator_set_voltage(midgard_regulator, midgard_gpu_vol, midgard_gpu_vol) != 0) {
+		printk(KERN_DEBUG "[kbase_platform_regulator_init] failed to set mali t76x operating voltage [%d]\n", mali_gpu_vol);
+		return -1;
+	}
+#endif
+	return 0;
+}
+
 
 int mali_get_dvfs_upper_locked_freq(void)
 {
