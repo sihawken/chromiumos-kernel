@@ -67,6 +67,8 @@ static int rockchip_iodomain_write(struct rockchip_iodomain_supply *supply,
 	/* apply hiword-mask */
 	val |= (BIT(supply->idx) << 16);
 
+	pr_info("DOUG: Write %08x\n", val);
+
 	ret = regmap_write(iod->grf, iod->soc_data->grf_offset, val);
 	if (ret)
 		dev_err(iod->dev, "Couldn't write to GRF\n");
@@ -127,8 +129,11 @@ static void rk3288_iodomain_init(struct rockchip_iodomain *iod)
 	u32 val;
 
 	/* if no flash supply we should leave things alone */
-	if (!iod->supplies[RK3288_SOC_FLASH_SUPPLY_NUM].reg)
+	if (!iod->supplies[RK3288_SOC_FLASH_SUPPLY_NUM].reg) {
+		dev_info(iod->dev, "DOUG: no flash0 supply\n");
 		return;
+	}
+	dev_info(iod->dev, "DOUG: flash0 supply\n");
 
 	/*
 	 * set flash0 iodomain to also use this framework
@@ -245,6 +250,7 @@ static int rockchip_iodomain_probe(struct platform_device *pdev)
 
 		/* set initial correct value */
 		uV = regulator_get_voltage(reg);
+		pr_info("DOUG: uv = %d\n", uV);
 
 		/* must be a regulator we can get the voltage of */
 		if (uV < 0) {
