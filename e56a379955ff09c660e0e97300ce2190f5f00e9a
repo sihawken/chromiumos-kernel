@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "73eaa5f0_f711d82a",
+        "filename": "drivers/thermal/as3722_thermal.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2014-08-27T16:10:33Z",
+      "side": 1,
+      "message": "maybe usleep_range() instead?",
+      "revId": "e56a379955ff09c660e0e97300ce2190f5f00e9a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "53ef61ff_d6449434",
+        "filename": "drivers/thermal/as3722_thermal.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 214,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2014-08-27T16:10:33Z",
+      "side": 1,
+      "message": "nit: this printk is not necessary",
+      "revId": "e56a379955ff09c660e0e97300ce2190f5f00e9a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
