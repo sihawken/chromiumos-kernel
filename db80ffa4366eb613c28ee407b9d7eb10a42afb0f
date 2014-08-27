@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "73eaa5f0_5a0b29b9",
+        "filename": "drivers/gpu/drm/exynos/exynos_drm_cursor.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1001537
+      },
+      "writtenOn": "2014-08-27T17:17:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "73c54578_b617e161",
+      "revId": "db80ffa4366eb613c28ee407b9d7eb10a42afb0f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "73c54578_561e457d",
         "filename": "drivers/gpu/drm/exynos/exynos_drm_cursor.c",
         "patchSetId": 7
@@ -30,6 +48,24 @@
       "writtenOn": "2014-08-27T03:28:04Z",
       "side": 1,
       "message": "I think there\u0027s a function which tells you that DRM_FORMAT_ARGB888 has a size of 4",
+      "revId": "db80ffa4366eb613c28ee407b9d7eb10a42afb0f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "73eaa5f0_3a0865ba",
+        "filename": "drivers/gpu/drm/exynos/exynos_drm_cursor.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1001537
+      },
+      "writtenOn": "2014-08-27T17:17:08Z",
+      "side": 1,
+      "message": "Yes I believe I can call drm_fb_get_bpp_depth to get bpp and depth every time we init and copy cursor (see exynos_crtc_copy_cursor below) but that function goes through a large switch/case block. Would it suffice if I just hard-code a \"4\" here?",
+      "parentUuid": "73c54578_561e457d",
       "revId": "db80ffa4366eb613c28ee407b9d7eb10a42afb0f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
