@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "73c54578_b617e161",
+        "filename": "drivers/gpu/drm/exynos/exynos_drm_cursor.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2014-08-27T03:28:04Z",
+      "side": 1,
+      "message": "probably s/Mali/exynos/ as mali doesn\u0027t come into play",
+      "revId": "db80ffa4366eb613c28ee407b9d7eb10a42afb0f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "73c54578_561e457d",
+        "filename": "drivers/gpu/drm/exynos/exynos_drm_cursor.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2014-08-27T03:28:04Z",
+      "side": 1,
+      "message": "I think there\u0027s a function which tells you that DRM_FORMAT_ARGB888 has a size of 4",
+      "revId": "db80ffa4366eb613c28ee407b9d7eb10a42afb0f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
