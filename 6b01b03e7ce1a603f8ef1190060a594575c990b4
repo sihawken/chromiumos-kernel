@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "93e5591e_618080eb",
+        "filename": "drivers/thermal/tegra_soctherm.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2014-08-27T19:45:14Z",
+      "side": 1,
+      "message": "???",
+      "range": {
+        "startLine": 2,
+        "startChar": 3,
+        "endLine": 2,
+        "endChar": 6
+      },
+      "revId": "6b01b03e7ce1a603f8ef1190060a594575c990b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "53ef61ff_e5d59c55",
+        "filename": "drivers/thermal/tegra_soctherm.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2014-08-27T19:45:14Z",
+      "side": 1,
+      "message": "What in this header file needs this? I can\u0027t see anything.",
+      "range": {
+        "startLine": 22,
+        "startChar": 22,
+        "endLine": 22,
+        "endChar": 23
+      },
+      "revId": "6b01b03e7ce1a603f8ef1190060a594575c990b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "93e5591e_c16f2c7a",
+        "filename": "drivers/thermal/tegra_soctherm.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2014-08-27T19:45:14Z",
+      "side": 1,
+      "message": "These are also in the .c file, which is where they belong. Please remove these when upstreaming.\n\nWhen you have a split driver like this, it makes more sense to have the register defines in just the C file.",
+      "revId": "6b01b03e7ce1a603f8ef1190060a594575c990b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
