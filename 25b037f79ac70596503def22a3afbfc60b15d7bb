@@ -272,6 +272,29 @@
     },
     {
       "key": {
+        "uuid": "13d4092d_533adb4e",
+        "filename": "drivers/iommu/rockchip-iommu.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 829,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-08-27T01:55:22Z",
+      "side": 1,
+      "message": "FYI:\n\n/mnt/host/source/src/third_party/kernel/3.14/drivers/iommu/rockchip-iommu.c: In function \u0027rockchip_iommu_detach_device\u0027:\n/mnt/host/source/src/third_party/kernel/3.14/drivers/iommu/rockchip-iommu.c:829:3: warning: format \u0027%lx\u0027 expects argument of type \u0027long unsigned int\u0027, but argument 3 has type \u0027phys_addr_t\u0027 [-Wformat\u003d]\n   pr_info(\"%s: Detached IOMMU with pgtable %#lx\\n\",\n   ^\n\nSo, please use %pa for phys_addr_t.  Something like:\n\n phys_addr_t pa;\n\n pa \u003d __pa(priv-\u003epgtable);\n dev_info(dev, \"pa: %pa\\n\", \u0026pa);",
+      "range": {
+        "startLine": 829,
+        "startChar": 43,
+        "endLine": 829,
+        "endChar": 48
+      },
+      "revId": "25b037f79ac70596503def22a3afbfc60b15d7bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9382b917_f31d0281",
         "filename": "drivers/iommu/rockchip-iommu.c",
         "patchSetId": 1
