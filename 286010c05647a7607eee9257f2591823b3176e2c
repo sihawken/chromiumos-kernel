@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "1330897d_c55ac42c",
+        "filename": "drivers/regulator/core.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 2294,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2014-08-28T18:04:52Z",
+      "side": 1,
+      "message": "Forgot old_uV!",
+      "revId": "286010c05647a7607eee9257f2591823b3176e2c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f3fe95bb_482a3f6a",
         "filename": "drivers/regulator/core.c",
         "patchSetId": 3
@@ -13,6 +30,24 @@
       "writtenOn": "2014-08-28T13:16:29Z",
       "side": 1,
       "message": "here you\u0027re casting to void* and _regulator_call_set_voltage_sel you do not?",
+      "revId": "286010c05647a7607eee9257f2591823b3176e2c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "531681dd_5231941d",
+        "filename": "drivers/regulator/core.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 2298,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2014-08-28T18:04:52Z",
+      "side": 1,
+      "message": "Oops, thanks!",
+      "parentUuid": "f3fe95bb_482a3f6a",
       "revId": "286010c05647a7607eee9257f2591823b3176e2c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -36,6 +71,24 @@
     },
     {
       "key": {
+        "uuid": "531681dd_3234200f",
+        "filename": "drivers/regulator/core.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 2306,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2014-08-28T18:04:52Z",
+      "side": 1,
+      "message": "Oops, thanks!",
+      "parentUuid": "b3dfbd55_4e67f39f",
+      "revId": "286010c05647a7607eee9257f2591823b3176e2c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "530841ab_ab989565",
         "filename": "include/linux/regulator/consumer.h",
         "patchSetId": 3
@@ -47,6 +100,24 @@
       "writtenOn": "2014-08-28T13:16:29Z",
       "side": 1,
       "message": "indentation in this block seems to have been done with spaces instead tabs",
+      "revId": "286010c05647a7607eee9257f2591823b3176e2c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1330897d_a5a788d9",
+        "filename": "include/linux/regulator/consumer.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2014-08-28T18:04:52Z",
+      "side": 1,
+      "message": "It looks fine on a real editor.  Gerrit doesn\u0027t do this well.\n\n...but looking above in this file I see all indentation inside comments like this is with spaces, so I\u0027ll change to match.  Thanks!",
+      "parentUuid": "530841ab_ab989565",
       "revId": "286010c05647a7607eee9257f2591823b3176e2c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
