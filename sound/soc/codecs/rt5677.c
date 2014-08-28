@@ -15,6 +15,7 @@
 #include <linux/init.h>
 #include <linux/delay.h>
 #include <linux/pm.h>
+#include <linux/of_gpio.h>
 #include <linux/regmap.h>
 #include <linux/i2c.h>
 #include <linux/platform_device.h>
@@ -1166,8 +1167,8 @@ static unsigned int bst_tlv[] = {
 	8, 8, TLV_DB_SCALE_ITEM(5200, 0, 0),
 };
 
-/* IN1/IN2 Input Type */
-static const char * const rt5677_input_mode[] = {
+/* IN1/IN2/OUT1/OUT2/OUT3 Input/Output Type */
+static const char * const rt5677_io_mode[] = {
 	"Single ended", "Differential"
 };
 
@@ -1177,11 +1178,23 @@ static const char * const rt5677_vad_mode[] = {
 
 static const SOC_ENUM_SINGLE_DECL(
 	rt5677_in1_mode_enum, RT5677_IN1,
-	RT5677_IN_DF1_SFT, rt5677_input_mode);
+	RT5677_IN_DF1_SFT, rt5677_io_mode);
 
 static const SOC_ENUM_SINGLE_DECL(
 	rt5677_in2_mode_enum, RT5677_IN1,
-	RT5677_IN_DF2_SFT, rt5677_input_mode);
+	RT5677_IN_DF2_SFT, rt5677_io_mode);
+
+static const SOC_ENUM_SINGLE_DECL(
+	rt5677_lout1_mode_enum, RT5677_LOUT1,
+	RT5677_LOUT1_L_DF_SFT, rt5677_io_mode);
+
+static const SOC_ENUM_SINGLE_DECL(
+	rt5677_lout2_mode_enum, RT5677_LOUT1,
+	RT5677_LOUT2_L_DF_SFT, rt5677_io_mode);
+
+static const SOC_ENUM_SINGLE_DECL(
+	rt5677_lout3_mode_enum, RT5677_LOUT1,
+	RT5677_LOUT3_L_DF_SFT, rt5677_io_mode);
 
 static const SOC_ENUM_SINGLE_DECL(rt5677_vad_mode_enum, 0, 0,
 	rt5677_vad_mode);
@@ -1263,6 +1276,10 @@ static const struct snd_kcontrol_new rt5677_snd_controls[] = {
 		RT5677_LOUT2_L_MUTE_SFT, 1, 1),
 	SOC_SINGLE("OUT3 Playback Switch", RT5677_LOUT1,
 		RT5677_LOUT3_L_MUTE_SFT, 1, 1),
+
+	SOC_ENUM("OUT1 Mode Control", rt5677_lout1_mode_enum),
+	SOC_ENUM("OUT2 Mode Control", rt5677_lout2_mode_enum),
+	SOC_ENUM("OUT3 Mode Control", rt5677_lout3_mode_enum),
 
 	/* DAC Digital Volume */
 	SOC_DOUBLE_TLV("DAC1 Playback Volume", RT5677_DAC1_DIG_VOL,
@@ -3267,10 +3284,10 @@ static const struct snd_soc_dapm_route rt5677_dapm_routes[] = {
 	{ "BST2", NULL, "IN2P" },
 	{ "BST2", NULL, "IN2N" },
 
-	{ "IN1P", NULL, "micbias1" },
-	{ "IN1N", NULL, "micbias1" },
-	{ "IN2P", NULL, "micbias1" },
-	{ "IN2N", NULL, "micbias1" },
+	{ "IN1P", NULL, "MICBIAS1" },
+	{ "IN1N", NULL, "MICBIAS1" },
+	{ "IN2P", NULL, "MICBIAS1" },
+	{ "IN2N", NULL, "MICBIAS1" },
 
 	{ "ADC 1", NULL, "BST1" },
 	{ "ADC 1", NULL, "ADC 1 power" },
@@ -4584,6 +4601,13 @@ static int rt5677_probe(struct snd_soc_codec *codec)
 
 	rt5677_set_bias_level(codec, SND_SOC_BIAS_OFF);
 
+	/* Enable HP amp. drive GPIO2 high. */
+	regmap_write(rt5677->regmap, RT5677_GPIO_CTRL2, (1<<4) | (1<<5));
+
+	/* pull mic detection pin up */
+	rt5677_index_update_bits(codec,
+			RT5677_DIG_IN_PIN_ST_CTRL3, 0x200, 0x200);
+
 	return 0;
 }
 
@@ -4769,6 +4793,24 @@ static const struct i2c_device_id rt5677_i2c_id[] = {
 };
 MODULE_DEVICE_TABLE(i2c, rt5677_i2c_id);
 
+static int rt5677_parse_dt(struct rt5677_priv *rt5677, struct device_node *np)
+{
+	rt5677->pow_ldo2 = of_get_named_gpio(np,
+					"realtek,pow-ldo2-gpio", 0);
+
+	/*
+	 * POW_LDO2 is optional (it may be statically tied on the board).
+	 * -ENOENT means that the property doesn't exist, i.e. there is no
+	 * GPIO, so is not an error. Any other error code means the property
+	 * exists, but could not be parsed.
+	 */
+	if (!gpio_is_valid(rt5677->pow_ldo2) &&
+			(rt5677->pow_ldo2 != -ENOENT))
+		return rt5677->pow_ldo2;
+
+	return 0;
+}
+
 static int rt5677_i2c_probe(struct i2c_client *i2c,
 		    const struct i2c_device_id *id)
 {
@@ -4780,6 +4822,29 @@ static int rt5677_i2c_probe(struct i2c_client *i2c,
 		return -ENOMEM;
 
 	i2c_set_clientdata(i2c, rt5677);
+
+	if (i2c->dev.of_node) {
+		ret = rt5677_parse_dt(rt5677, i2c->dev.of_node);
+		if (ret) {
+			dev_err(&i2c->dev, "Failed to parse device tree: %d\n",
+				ret);
+			return ret;
+		}
+	} else {
+		rt5677->pow_ldo2 = -EINVAL;
+	}
+
+	if (gpio_is_valid(rt5677->pow_ldo2)) {
+		ret = devm_gpio_request_one(&i2c->dev, rt5677->pow_ldo2,
+					    GPIOF_OUT_INIT_HIGH,
+					    "RT5677 POW_LDO2");
+		if (ret < 0) {
+			dev_err(&i2c->dev, "Failed to request POW_LDO2 %d: %d\n",
+				rt5677->pow_ldo2, ret);
+			return ret;
+		}
+		msleep(400);
+	}
 
 	rt5677->regmap = devm_regmap_init_i2c(i2c, &rt5677_regmap);
 	if (IS_ERR(rt5677->regmap)) {
