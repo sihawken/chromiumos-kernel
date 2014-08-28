@@ -1450,6 +1450,8 @@ struct rt5677_priv {
 	int pll_in;
 	int pll_out;
 	int vad_mode;
+
+	int pow_ldo2; /* POW_LDO2 pin */
 };
 
 #endif /* __RT5677_H__ */
