@@ -16,6 +16,24 @@
       "revId": "0e809099da0a00e047cd3929f3e782a12f63e79e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d37ef124_efbf9d48",
+        "filename": "arch/mips/kernel/irq-gic.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 597,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2014-08-28T18:48:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "530841ab_4b88f9d3",
+      "revId": "0e809099da0a00e047cd3929f3e782a12f63e79e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
