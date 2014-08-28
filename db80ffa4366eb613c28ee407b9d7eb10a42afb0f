@@ -87,6 +87,24 @@
       "revId": "db80ffa4366eb613c28ee407b9d7eb10a42afb0f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f35a15dc_28afe37f",
+        "filename": "drivers/gpu/drm/exynos/exynos_drm_cursor.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1001537
+      },
+      "writtenOn": "2014-08-28T18:46:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1330897d_dc9625fa",
+      "revId": "db80ffa4366eb613c28ee407b9d7eb10a42afb0f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
