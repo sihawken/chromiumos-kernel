@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f3d5b533_c1d05236",
+        "filename": "drivers/thermal/tegra_soctherm.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 311,
+      "author": {
+        "id": 1000376
+      },
+      "writtenOn": "2014-08-28T09:48:13Z",
+      "side": 1,
+      "message": "We should remove these two lines, it will cause build error, and I moved this functions to below.\n\nI remembered I removed them  and build successful before I uploaded this patch set, it\u0027s weird. Anyway I will fix it.",
+      "range": {
+        "startLine": 311,
+        "startChar": 65,
+        "endLine": 311,
+        "endChar": 67
+      },
+      "revId": "4a28ee7d2f46c7247f87ecb61681b5e7ed28a317",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
