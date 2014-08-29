@@ -53,6 +53,24 @@
     },
     {
       "key": {
+        "uuid": "f35a15dc_c7aaac5b",
+        "filename": "drivers/gpu/drm/exynos/exynos_drm_cursor.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1001537
+      },
+      "writtenOn": "2014-08-29T16:41:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b3541db2_b7f6d0f1",
+      "revId": "e4b3230022930f220ac41b83c420666ecd069032",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "73e46551_875d0a5b",
         "filename": "drivers/gpu/drm/exynos/exynos_drm_cursor.c",
         "patchSetId": 11
@@ -64,6 +82,24 @@
       "writtenOn": "2014-08-29T01:47:38Z",
       "side": 1,
       "message": "the formats are uint32_t",
+      "revId": "e4b3230022930f220ac41b83c420666ecd069032",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b3f97d00_c418b469",
+        "filename": "drivers/gpu/drm/exynos/exynos_drm_cursor.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1001537
+      },
+      "writtenOn": "2014-08-29T16:41:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "73e46551_875d0a5b",
       "revId": "e4b3230022930f220ac41b83c420666ecd069032",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -87,6 +123,24 @@
     },
     {
       "key": {
+        "uuid": "f35a15dc_e7afa868",
+        "filename": "drivers/gpu/drm/exynos/exynos_drm_cursor.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1001537
+      },
+      "writtenOn": "2014-08-29T16:41:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "33ee6d35_e5a5f259",
+      "revId": "e4b3230022930f220ac41b83c420666ecd069032",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "33ee6d35_458bfed1",
         "filename": "drivers/gpu/drm/exynos/exynos_drm_cursor.c",
         "patchSetId": 11
@@ -104,6 +158,24 @@
     },
     {
       "key": {
+        "uuid": "b3f97d00_a41da857",
+        "filename": "drivers/gpu/drm/exynos/exynos_drm_cursor.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1001537
+      },
+      "writtenOn": "2014-08-29T16:41:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "33ee6d35_458bfed1",
+      "revId": "e4b3230022930f220ac41b83c420666ecd069032",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b3541db2_9743945a",
         "filename": "drivers/gpu/drm/exynos/exynos_drm_cursor.c",
         "patchSetId": 11
@@ -115,6 +187,24 @@
       "writtenOn": "2014-08-29T01:47:38Z",
       "side": 1,
       "message": "exynos_drm_fb_set_buf_cnt (exynos_fb, 1);",
+      "revId": "e4b3230022930f220ac41b83c420666ecd069032",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d37ef124_a79e91dc",
+        "filename": "drivers/gpu/drm/exynos/exynos_drm_cursor.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1001537
+      },
+      "writtenOn": "2014-08-29T16:41:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b3541db2_9743945a",
       "revId": "e4b3230022930f220ac41b83c420666ecd069032",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -155,6 +245,24 @@
     },
     {
       "key": {
+        "uuid": "f35a15dc_a7b210cc",
+        "filename": "drivers/gpu/drm/exynos/exynos_drm_cursor.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 242,
+      "author": {
+        "id": 1001537
+      },
+      "writtenOn": "2014-08-29T16:41:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b3541db2_f779a89e",
+      "revId": "e4b3230022930f220ac41b83c420666ecd069032",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "33ee6d35_c57d4ef4",
         "filename": "drivers/gpu/drm/exynos/exynos_drm_cursor.c",
         "patchSetId": 11
@@ -166,6 +274,24 @@
       "writtenOn": "2014-08-29T01:47:38Z",
       "side": 1,
       "message": "uninitialized",
+      "revId": "e4b3230022930f220ac41b83c420666ecd069032",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d37ef124_47ab2dfc",
+        "filename": "drivers/gpu/drm/exynos/exynos_drm_cursor.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 304,
+      "author": {
+        "id": 1001537
+      },
+      "writtenOn": "2014-08-29T16:41:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "33ee6d35_c57d4ef4",
       "revId": "e4b3230022930f220ac41b83c420666ecd069032",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
