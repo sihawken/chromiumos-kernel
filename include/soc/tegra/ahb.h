@@ -14,6 +14,10 @@
 #ifndef __SOC_TEGRA_AHB_H__
 #define __SOC_TEGRA_AHB_H__
 
+#ifdef CONFIG_TEGRA_IOMMU_SMMU
 extern int tegra_ahb_enable_smmu(struct device_node *ahb);
+#else
+static inline int tegra_ahb_enable_smmu(struct device_node *ahb) { return 0; }
+#endif
 
 #endif /* __SOC_TEGRA_AHB_H__ */
