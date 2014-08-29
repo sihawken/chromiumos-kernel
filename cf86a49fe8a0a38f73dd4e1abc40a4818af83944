@@ -211,6 +211,24 @@
     },
     {
       "key": {
+        "uuid": "d37ef124_5e6c5342",
+        "filename": "drivers/gpu/drm/exynos/exynos_drm_cursor.c",
+        "patchSetId": 12
+      },
+      "lineNbr": 217,
+      "author": {
+        "id": 1001537
+      },
+      "writtenOn": "2014-08-29T20:52:42Z",
+      "side": 1,
+      "message": "I\u0027ve replaced the sgl traversal + kmap with drm_prime_sg_to_page_addr_arrays + vmap. Please take a look.",
+      "parentUuid": "b3f97d00_8f3885e6",
+      "revId": "cf86a49fe8a0a38f73dd4e1abc40a4818af83944",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b3f97d00_ef830948",
         "filename": "drivers/gpu/drm/exynos/exynos_drm_cursor.c",
         "patchSetId": 12
