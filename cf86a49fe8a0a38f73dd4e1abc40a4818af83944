@@ -1,0 +1,297 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f35a15dc_a750d041",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 12
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-08-29T17:40:07Z",
+      "side": 1,
+      "message": "CHROMIUM: drm/exynos: implement cursor ioctls",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 60
+      },
+      "revId": "cf86a49fe8a0a38f73dd4e1abc40a4818af83944",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b3f97d00_843a2c4c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 12
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-08-29T17:40:07Z",
+      "side": 1,
+      "message": "Please say something here, describe what you are doing and why.",
+      "revId": "cf86a49fe8a0a38f73dd4e1abc40a4818af83944",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f35a15dc_c73f0cf0",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 12
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-08-29T17:40:07Z",
+      "side": 1,
+      "message": "what specific test cases:\n \n show cursor\n hide cursor\n changing cursor image\n cursor at left/right/top/bottom edge of screen\n cursor on both internal panel and hdmi",
+      "range": {
+        "startLine": 10,
+        "startChar": 12,
+        "endLine": 10,
+        "endChar": 23
+      },
+      "revId": "cf86a49fe8a0a38f73dd4e1abc40a4818af83944",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f35a15dc_8206e2ee",
+        "filename": "drivers/gpu/drm/exynos/exynos_drm_cursor.c",
+        "patchSetId": 12
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-08-29T17:40:07Z",
+      "side": 1,
+      "message": "I think it is specifically FIMD that has an issue?  Does the mixer have the same issue (I don\u0027t know either).",
+      "range": {
+        "startLine": 54,
+        "startChar": 5,
+        "endLine": 54,
+        "endChar": 11
+      },
+      "revId": "cf86a49fe8a0a38f73dd4e1abc40a4818af83944",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d37ef124_c2a06b4c",
+        "filename": "drivers/gpu/drm/exynos/exynos_drm_cursor.c",
+        "patchSetId": 12
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-08-29T17:40:07Z",
+      "side": 1,
+      "message": "Is this relevant?",
+      "range": {
+        "startLine": 59,
+        "startChar": 0,
+        "endLine": 61,
+        "endChar": 40
+      },
+      "revId": "cf86a49fe8a0a38f73dd4e1abc40a4818af83944",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f35a15dc_02f3d27f",
+        "filename": "drivers/gpu/drm/exynos/exynos_drm_cursor.c",
+        "patchSetId": 12
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-08-29T17:40:07Z",
+      "side": 1,
+      "message": "Can you just embed the cursor struct directly in the exynos_drm_private (or, preferably, one in each exynos_crtc struct). That way you don\u0027t need to alloc/free them; you just need to look it up given a drm_crtc, and it can never be NULL.",
+      "range": {
+        "startLine": 84,
+        "startChar": 1,
+        "endLine": 84,
+        "endChar": 17
+      },
+      "revId": "cf86a49fe8a0a38f73dd4e1abc40a4818af83944",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b3f97d00_8f3885e6",
+        "filename": "drivers/gpu/drm/exynos/exynos_drm_cursor.c",
+        "patchSetId": 12
+      },
+      "lineNbr": 217,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-08-29T17:40:07Z",
+      "side": 1,
+      "message": "Can you just vmap() both buffers?  See exynos_drm_fbdev_update() for how fbdev accesses its gem buffer using a kernel address.\n\nThen you won\u0027t need 2 copies and the temp buffer either - you can just copy from one to the other.\n\nBest, you can just vmap() the private cursor buffers once, instead of every time.",
+      "range": {
+        "startLine": 170,
+        "startChar": 1,
+        "endLine": 217,
+        "endChar": 2
+      },
+      "revId": "cf86a49fe8a0a38f73dd4e1abc40a4818af83944",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b3f97d00_ef830948",
+        "filename": "drivers/gpu/drm/exynos/exynos_drm_cursor.c",
+        "patchSetId": 12
+      },
+      "lineNbr": 238,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-08-29T17:40:07Z",
+      "side": 1,
+      "message": "Hmm.  we create an fb just so we can use the update_plane, eh?\n\nSeems like we could just have another API to directly put a gem buffer onto the cursor plane, without creating a real drm_framebuffer... but its probably ok.",
+      "range": {
+        "startLine": 238,
+        "startChar": 48,
+        "endLine": 238,
+        "endChar": 70
+      },
+      "revId": "cf86a49fe8a0a38f73dd4e1abc40a4818af83944",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b3f97d00_6f909987",
+        "filename": "drivers/gpu/drm/exynos/exynos_drm_cursor.c",
+        "patchSetId": 12
+      },
+      "lineNbr": 263,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-08-29T17:40:07Z",
+      "side": 1,
+      "message": "Alternatively, I think you could allocate the private cursor gem here, padding as necessary the buffer provided by userspace.",
+      "range": {
+        "startLine": 258,
+        "startChar": 0,
+        "endLine": 263,
+        "endChar": 2
+      },
+      "revId": "cf86a49fe8a0a38f73dd4e1abc40a4818af83944",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b3f97d00_c4455481",
+        "filename": "drivers/gpu/drm/exynos/exynos_drm_drv.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-08-29T17:40:07Z",
+      "side": 1,
+      "message": "shouldn\u0027t there be one cursor per-crtc?\nAt least, that is what X expects.",
+      "range": {
+        "startLine": 181,
+        "startChar": 1,
+        "endLine": 181,
+        "endChar": 34
+      },
+      "revId": "cf86a49fe8a0a38f73dd4e1abc40a4818af83944",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b3f97d00_8434ec10",
+        "filename": "drivers/gpu/drm/exynos/exynos_drm_fimd.c",
+        "patchSetId": 12
+      },
+      "lineNbr": 1003,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-08-29T17:40:07Z",
+      "side": 1,
+      "message": "This check doesn\u0027t make sense.\nPlane is pointing to a field of struct.  It can\u0027t be NULL.",
+      "range": {
+        "startLine": 1000,
+        "startChar": 0,
+        "endLine": 1003,
+        "endChar": 2
+      },
+      "revId": "cf86a49fe8a0a38f73dd4e1abc40a4818af83944",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f35a15dc_624ba63f",
+        "filename": "drivers/gpu/drm/exynos/exynos_drm_fimd.c",
+        "patchSetId": 12
+      },
+      "lineNbr": 1015,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-08-29T17:40:07Z",
+      "side": 1,
+      "message": "This check doesn\u0027t make sense.\nPlane is pointing to a field of struct.  It can\u0027t be NULL.",
+      "range": {
+        "startLine": 1012,
+        "startChar": 0,
+        "endLine": 1015,
+        "endChar": 2
+      },
+      "revId": "cf86a49fe8a0a38f73dd4e1abc40a4818af83944",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f35a15dc_e2f9d69c",
+        "filename": "drivers/gpu/drm/exynos/exynos_drm_fimd.c",
+        "patchSetId": 12
+      },
+      "lineNbr": 1067,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-08-29T17:40:07Z",
+      "side": 1,
+      "message": "nit: This logic is getting pretty long.  Can you use a local variable for this instead of putting it in the parameter list?",
+      "range": {
+        "startLine": 1065,
+        "startChar": 0,
+        "endLine": 1067,
+        "endChar": 26
+      },
+      "revId": "cf86a49fe8a0a38f73dd4e1abc40a4818af83944",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
