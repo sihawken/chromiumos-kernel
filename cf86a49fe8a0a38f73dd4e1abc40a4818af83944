@@ -88,6 +88,24 @@
     },
     {
       "key": {
+        "uuid": "d37ef124_9de2c436",
+        "filename": "drivers/gpu/drm/exynos/exynos_drm_cursor.c",
+        "patchSetId": 12
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1001537
+      },
+      "writtenOn": "2014-08-29T19:41:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f35a15dc_8206e2ee",
+      "revId": "cf86a49fe8a0a38f73dd4e1abc40a4818af83944",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d37ef124_c2a06b4c",
         "filename": "drivers/gpu/drm/exynos/exynos_drm_cursor.c",
         "patchSetId": 12
@@ -111,6 +129,24 @@
     },
     {
       "key": {
+        "uuid": "b3f97d00_6fe6d9fa",
+        "filename": "drivers/gpu/drm/exynos/exynos_drm_cursor.c",
+        "patchSetId": 12
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1001537
+      },
+      "writtenOn": "2014-08-29T19:41:38Z",
+      "side": 1,
+      "message": "Let me just remove this paragraph. It is entirely a copy-pasta from xf86-video-armsoc.",
+      "parentUuid": "d37ef124_c2a06b4c",
+      "revId": "cf86a49fe8a0a38f73dd4e1abc40a4818af83944",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f35a15dc_02f3d27f",
         "filename": "drivers/gpu/drm/exynos/exynos_drm_cursor.c",
         "patchSetId": 12
@@ -128,6 +164,24 @@
         "endLine": 84,
         "endChar": 17
       },
+      "revId": "cf86a49fe8a0a38f73dd4e1abc40a4818af83944",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b3f97d00_aabf2f49",
+        "filename": "drivers/gpu/drm/exynos/exynos_drm_cursor.c",
+        "patchSetId": 12
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1001537
+      },
+      "writtenOn": "2014-08-29T19:41:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f35a15dc_02f3d27f",
       "revId": "cf86a49fe8a0a38f73dd4e1abc40a4818af83944",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -180,6 +234,24 @@
     },
     {
       "key": {
+        "uuid": "d31511f5_544bac3e",
+        "filename": "drivers/gpu/drm/exynos/exynos_drm_cursor.c",
+        "patchSetId": 12
+      },
+      "lineNbr": 238,
+      "author": {
+        "id": 1001537
+      },
+      "writtenOn": "2014-08-29T19:41:38Z",
+      "side": 1,
+      "message": "yeah that\u0027s just me lazy and copy\u0026paste X behavior. I\u0027ll leave it here for now...",
+      "parentUuid": "b3f97d00_ef830948",
+      "revId": "cf86a49fe8a0a38f73dd4e1abc40a4818af83944",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b3f97d00_6f909987",
         "filename": "drivers/gpu/drm/exynos/exynos_drm_cursor.c",
         "patchSetId": 12
@@ -197,6 +269,24 @@
         "endLine": 263,
         "endChar": 2
       },
+      "revId": "cf86a49fe8a0a38f73dd4e1abc40a4818af83944",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d31511f5_37b8b2c6",
+        "filename": "drivers/gpu/drm/exynos/exynos_drm_cursor.c",
+        "patchSetId": 12
+      },
+      "lineNbr": 263,
+      "author": {
+        "id": 1001537
+      },
+      "writtenOn": "2014-08-29T19:41:38Z",
+      "side": 1,
+      "message": "I\u0027ll keep allocation in the init function for now.",
+      "parentUuid": "b3f97d00_6f909987",
       "revId": "cf86a49fe8a0a38f73dd4e1abc40a4818af83944",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -226,6 +316,24 @@
     },
     {
       "key": {
+        "uuid": "b3f97d00_8ab99363",
+        "filename": "drivers/gpu/drm/exynos/exynos_drm_drv.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 1001537
+      },
+      "writtenOn": "2014-08-29T19:41:38Z",
+      "side": 1,
+      "message": "Stéphane what do you think? My original assumption was that only one cursor can be drawn at any given time.",
+      "parentUuid": "b3f97d00_c4455481",
+      "revId": "cf86a49fe8a0a38f73dd4e1abc40a4818af83944",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b3f97d00_8434ec10",
         "filename": "drivers/gpu/drm/exynos/exynos_drm_fimd.c",
         "patchSetId": 12
@@ -243,6 +351,24 @@
         "endLine": 1003,
         "endChar": 2
       },
+      "revId": "cf86a49fe8a0a38f73dd4e1abc40a4818af83944",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d31511f5_f4f478a5",
+        "filename": "drivers/gpu/drm/exynos/exynos_drm_fimd.c",
+        "patchSetId": 12
+      },
+      "lineNbr": 1003,
+      "author": {
+        "id": 1001537
+      },
+      "writtenOn": "2014-08-29T19:41:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b3f97d00_8434ec10",
       "revId": "cf86a49fe8a0a38f73dd4e1abc40a4818af83944",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -272,6 +398,24 @@
     },
     {
       "key": {
+        "uuid": "b3f97d00_6aec072a",
+        "filename": "drivers/gpu/drm/exynos/exynos_drm_fimd.c",
+        "patchSetId": 12
+      },
+      "lineNbr": 1015,
+      "author": {
+        "id": 1001537
+      },
+      "writtenOn": "2014-08-29T19:41:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f35a15dc_624ba63f",
+      "revId": "cf86a49fe8a0a38f73dd4e1abc40a4818af83944",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f35a15dc_e2f9d69c",
         "filename": "drivers/gpu/drm/exynos/exynos_drm_fimd.c",
         "patchSetId": 12
@@ -289,6 +433,24 @@
         "endLine": 1067,
         "endChar": 26
       },
+      "revId": "cf86a49fe8a0a38f73dd4e1abc40a4818af83944",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d31511f5_74db4826",
+        "filename": "drivers/gpu/drm/exynos/exynos_drm_fimd.c",
+        "patchSetId": 12
+      },
+      "lineNbr": 1067,
+      "author": {
+        "id": 1001537
+      },
+      "writtenOn": "2014-08-29T19:41:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f35a15dc_e2f9d69c",
       "revId": "cf86a49fe8a0a38f73dd4e1abc40a4818af83944",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
