@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "53b7614c_d3c986f3",
+        "filename": "drivers/gpu/drm/exynos/exynos_drm_cursor.c",
+        "patchSetId": 17
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1001537
+      },
+      "writtenOn": "2014-08-29T23:12:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "53b7614c_53d3d6e3",
+      "revId": "79f593fbe6fb3522c5d406b129c95acb083bcc10",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "13a1690c_f19da25d",
         "filename": "drivers/gpu/drm/exynos/exynos_drm_fimd.c",
         "patchSetId": 17
@@ -36,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "53b7614c_73b9ba60",
+        "filename": "drivers/gpu/drm/exynos/exynos_drm_fimd.c",
+        "patchSetId": 17
+      },
+      "lineNbr": 1097,
+      "author": {
+        "id": 1001537
+      },
+      "writtenOn": "2014-08-29T23:12:55Z",
+      "side": 1,
+      "message": "agreed. when cursor_init didn\u0027t succeed, we only need to call drm_iommu_detach_device.",
+      "parentUuid": "13a1690c_f19da25d",
+      "revId": "79f593fbe6fb3522c5d406b129c95acb083bcc10",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "13a1690c_51af567e",
         "filename": "drivers/gpu/drm/exynos/exynos_mixer.c",
         "patchSetId": 17
@@ -47,6 +83,24 @@
       "writtenOn": "2014-08-29T23:03:54Z",
       "side": 1,
       "message": "same thing here about cursor_ini/fini",
+      "revId": "79f593fbe6fb3522c5d406b129c95acb083bcc10",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b3a7bd22_0e880bd3",
+        "filename": "drivers/gpu/drm/exynos/exynos_mixer.c",
+        "patchSetId": 17
+      },
+      "lineNbr": 1465,
+      "author": {
+        "id": 1001537
+      },
+      "writtenOn": "2014-08-29T23:12:55Z",
+      "side": 1,
+      "message": "Done (note that we still need to call drm_iommu_detatch_device if cursor_init fails)",
+      "parentUuid": "13a1690c_51af567e",
       "revId": "79f593fbe6fb3522c5d406b129c95acb083bcc10",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
