@@ -1,0 +1,89 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b3541db2_4c0cb360",
+        "filename": "drivers/gpu/drm/exynos/exynos_drm_cursor.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2014-08-29T00:56:54Z",
+      "side": 1,
+      "message": "I would only put the cursor in the private struct at the very end of this function, once you\u0027re sure it initialized ok.",
+      "revId": "7ab6eb5d8a513c15e4a77473efea9ca44b1937e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "73e46551_2437dc16",
+        "filename": "drivers/gpu/drm/exynos/exynos_drm_cursor.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2014-08-29T00:56:54Z",
+      "side": 1,
+      "message": "here you are leaking cursor in the error case.",
+      "revId": "7ab6eb5d8a513c15e4a77473efea9ca44b1937e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b3541db2_4c0ef3ca",
+        "filename": "drivers/gpu/drm/exynos/exynos_drm_cursor.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2014-08-29T00:56:54Z",
+      "side": 1,
+      "message": "here leaking cursor and the gem object",
+      "revId": "7ab6eb5d8a513c15e4a77473efea9ca44b1937e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b3541db2_6ce2cf39",
+        "filename": "drivers/gpu/drm/exynos/exynos_drm_cursor.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2014-08-29T00:56:54Z",
+      "side": 1,
+      "message": "Here you probably want to use drm_gem_object_unreference instead. Some other consumer might have a reference on the buffer.",
+      "revId": "7ab6eb5d8a513c15e4a77473efea9ca44b1937e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f35a15dc_3382eb7b",
+        "filename": "drivers/gpu/drm/exynos/exynos_drm_cursor.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 266,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2014-08-29T00:56:54Z",
+      "side": 1,
+      "message": "drm_gem_object_lookup grabs a reference, which you need to release later",
+      "revId": "7ab6eb5d8a513c15e4a77473efea9ca44b1937e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
