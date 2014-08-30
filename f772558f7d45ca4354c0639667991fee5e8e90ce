@@ -22,6 +22,24 @@
       "revId": "f772558f7d45ca4354c0639667991fee5e8e90ce",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "53b7614c_c45b7e32",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1110874
+      },
+      "writtenOn": "2014-08-30T01:45:08Z",
+      "side": 1,
+      "message": "\u003e how did you force the device tree to get to 0x43000000?\n\nhttps://chromium-review.googlesource.com/#/c/215694/\n\n\u003e what does booting storm platform demonstrate? It has been booting for a while...\n\nIt\u0027s booting at the new address (0x42208000). We can see the impact on the memory map (cat /proc/iomem):\n\nBefore the change:\n\n 40000000-40ffffff : System RAM\n   40208000-409f4027 : Kernel code\n  40b00000-40be7fff : Kernel data\n 41500000-5fffffff : System RAM\n\nAfter the change:\n\n 42000000-5fffffff : System RAM\n   42208000-429f417b : Kernel code\n   42b00000-42be7fff : Kernel data",
+      "parentUuid": "13a1690c_179f7e83",
+      "revId": "f772558f7d45ca4354c0639667991fee5e8e90ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
