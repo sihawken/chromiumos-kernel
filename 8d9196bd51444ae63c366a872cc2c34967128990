@@ -1,0 +1,228 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5353e1fc_d36de613",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-09-01T16:36:17Z",
+      "side": 1,
+      "message": "chrome-os-partner:31704",
+      "range": {
+        "startLine": 12,
+        "startChar": 4,
+        "endLine": 12,
+        "endChar": 8
+      },
+      "revId": "8d9196bd51444ae63c366a872cc2c34967128990",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5353e1fc_f372eaee",
+        "filename": "drivers/iommu/Makefile",
+        "patchSetId": 6
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-09-01T16:36:17Z",
+      "side": 1,
+      "message": "Alphabetize below OMAP, and above TEGRA;",
+      "range": {
+        "startLine": 11,
+        "startChar": 5,
+        "endLine": 11,
+        "endChar": 28
+      },
+      "revId": "8d9196bd51444ae63c366a872cc2c34967128990",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b36eddae_d9aa735b",
+        "filename": "drivers/iommu/Makefile",
+        "patchSetId": 6
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-09-01T16:36:17Z",
+      "side": 1,
+      "message": "IOMMU before IOVMM",
+      "range": {
+        "startLine": 12,
+        "startChar": 6,
+        "endLine": 12,
+        "endChar": 27
+      },
+      "revId": "8d9196bd51444ae63c366a872cc2c34967128990",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9349d94f_9511862c",
+        "filename": "drivers/iommu/rockchip-iommu.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 1158,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-09-01T16:36:17Z",
+      "side": 1,
+      "message": "You only use these defines once, so just put the raw string here.",
+      "range": {
+        "startLine": 1158,
+        "startChar": 17,
+        "endLine": 1158,
+        "endChar": 41
+      },
+      "revId": "8d9196bd51444ae63c366a872cc2c34967128990",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9349d94f_d50b0efa",
+        "filename": "drivers/iommu/rockchip-iommu.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 1160,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-09-01T16:36:17Z",
+      "side": 1,
+      "message": "space before }",
+      "range": {
+        "startLine": 1160,
+        "startChar": 43,
+        "endLine": 1160,
+        "endChar": 44
+      },
+      "revId": "8d9196bd51444ae63c366a872cc2c34967128990",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5353e1fc_13884e9c",
+        "filename": "drivers/iommu/rockchip-iommu.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 1162,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-09-01T16:36:17Z",
+      "side": 1,
+      "message": "alphabetize this list.",
+      "range": {
+        "startLine": 1162,
+        "startChar": 17,
+        "endLine": 1162,
+        "endChar": 43
+      },
+      "revId": "8d9196bd51444ae63c366a872cc2c34967128990",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b36eddae_79615f88",
+        "filename": "drivers/iommu/rockchip-iommu.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 1189,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-09-01T16:36:17Z",
+      "side": 1,
+      "message": "Most other iommu drivers use \"subsys_initcall\" which seems to make more sense than \"core\".",
+      "range": {
+        "startLine": 1189,
+        "startChar": 0,
+        "endLine": 1189,
+        "endChar": 13
+      },
+      "revId": "8d9196bd51444ae63c366a872cc2c34967128990",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9349d94f_b5168a1f",
+        "filename": "drivers/iommu/rockchip-iommu.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 1190,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-09-01T16:36:17Z",
+      "side": 1,
+      "message": "Add these:\n MODULE_DESCRIPTION()\n MODULE_ALIAS(\"platform:...\")\n MODULE_AUTHOR()\n MODULE_LICENSE()",
+      "revId": "8d9196bd51444ae63c366a872cc2c34967128990",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5353e1fc_93735ef6",
+        "filename": "drivers/iommu/rockchip-iommu.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-09-01T16:36:17Z",
+      "side": 1,
+      "message": "__ROCKCHIP_IOMMU_H",
+      "range": {
+        "startLine": 8,
+        "startChar": 8,
+        "endLine": 8,
+        "endChar": 26
+      },
+      "revId": "8d9196bd51444ae63c366a872cc2c34967128990",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5353e1fc_b37862d3",
+        "filename": "include/linux/rockchip-iovmm.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-09-01T16:36:17Z",
+      "side": 1,
+      "message": "__ROCKCHIP_IOVMM_H",
+      "range": {
+        "startLine": 7,
+        "startChar": 8,
+        "endLine": 7,
+        "endChar": 26
+      },
+      "revId": "8d9196bd51444ae63c366a872cc2c34967128990",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
