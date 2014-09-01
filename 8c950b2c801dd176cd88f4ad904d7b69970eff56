@@ -16,6 +16,24 @@
       "revId": "8c950b2c801dd176cd88f4ad904d7b69970eff56",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b36eddae_531e44c6",
+        "filename": "arch/arm64/boot/dts/tegra132.dtsi",
+        "patchSetId": 5
+      },
+      "lineNbr": 651,
+      "author": {
+        "id": 1003024
+      },
+      "writtenOn": "2014-09-01T06:01:21Z",
+      "side": 1,
+      "message": "Checking internally. Will update later. :)",
+      "parentUuid": "53b7614c_f62c78b8",
+      "revId": "8c950b2c801dd176cd88f4ad904d7b69970eff56",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
