@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5353e1fc_1083e4f9",
+        "filename": "drivers/gpu/drm/exynos/exynos_drm_cursor.c",
+        "patchSetId": 20
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-09-01T03:01:04Z",
+      "side": 1,
+      "message": "I think I would implement it like this:\n\n  update_cursor(..., exynos_drm_cursor *cursor, int x, int y) {\n     ...\n     if (!cursor)\n       return -\u003edisable_plane();\n\n     return ...-\u003eupdate_plane(..., x - CURSORPAD, y, ...);\n  }\n\n  cursor_set() {\n    update_cursor(..., cursor-\u003ex, cursor-\u003ey);\n  }\n\n  cursor_move() { \n    int ret;\n    ret \u003d update_cursor(..., x, y);\n    if (!ret) {\n      cursor-\u003ex \u003d x;\n      cursor-\u003ey \u003d y;\n    }\n  }\n\nThis ensures we only update cursor state on success (and keep original value on failure.",
+      "range": {
+        "startLine": 155,
+        "startChar": 11,
+        "endLine": 155,
+        "endChar": 36
+      },
+      "revId": "13223660f4c754aae15bc247a5ae2d070f2b635c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9349d94f_d2c6c451",
+        "filename": "drivers/gpu/drm/exynos/exynos_drm_cursor.c",
+        "patchSetId": 20
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-09-01T03:01:04Z",
+      "side": 1,
+      "message": "Reading this code, cursor-\u003eenabled seems ephemeral.  Its only purpose is to tell this function whether to disable_plane() or update_plane().  You can get equivalent functionality by just passing cursor\u003dNULL from cursor_set() in the disable_plane case, and remote the -\u003eenabled field completely.",
+      "range": {
+        "startLine": 158,
+        "startChar": 6,
+        "endLine": 158,
+        "endChar": 21
+      },
+      "revId": "13223660f4c754aae15bc247a5ae2d070f2b635c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5353e1fc_50b2cce5",
+        "filename": "drivers/gpu/drm/exynos/exynos_drm_cursor.h",
+        "patchSetId": 20
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-09-01T03:01:04Z",
+      "side": 1,
+      "message": "These fields already exist as framebuffer fields.  Since we are already using an exynos_drm_fb anyway, can we just use its drm_framebuffer width, height, pitch, etc?",
+      "range": {
+        "startLine": 34,
+        "startChar": 0,
+        "endLine": 40,
+        "endChar": 18
+      },
+      "revId": "13223660f4c754aae15bc247a5ae2d070f2b635c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
