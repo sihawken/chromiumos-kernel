@@ -48,6 +48,24 @@
     },
     {
       "key": {
+        "uuid": "b395fdbe_f56f3879",
+        "filename": "drivers/gpu/drm/exynos/exynos_drm_cursor.c",
+        "patchSetId": 20
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1001537
+      },
+      "writtenOn": "2014-09-02T16:57:52Z",
+      "side": 1,
+      "message": "That\u0027s actually not true. After a cursor_set call with a NULL handle the cursor must stay disabled during subsequent cursor_move calls, so we do need to keep cursor-\u003eenabled state.",
+      "parentUuid": "9349d94f_d2c6c451",
+      "revId": "13223660f4c754aae15bc247a5ae2d070f2b635c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5353e1fc_50b2cce5",
         "filename": "drivers/gpu/drm/exynos/exynos_drm_cursor.h",
         "patchSetId": 20
