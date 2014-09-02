@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d371918d_3acef968",
+        "filename": "drivers/iio/accel/cros_ec_accel.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1103909
+      },
+      "writtenOn": "2014-09-02T15:44:14Z",
+      "side": 1,
+      "message": "I can\u0027t find where this is defined. Shouldn\u0027t it be in include/linux/mfd/cros_ec_commands.h? I assume I\u0027m just missing something here.",
+      "range": {
+        "startLine": 59,
+        "startChar": 14,
+        "endLine": 59,
+        "endChar": 33
+      },
+      "revId": "2a652cf9f259d4cc037e3b5ffa068c6c89afbe8b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
