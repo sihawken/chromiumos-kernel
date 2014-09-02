@@ -33,15 +33,15 @@
 
 /* Indices for EC sensor values. */
 enum sensor_index {
-	GYRO_X,
-	GYRO_Y,
-	GYRO_Z,
 	ACC_BASE_X,
 	ACC_BASE_Y,
 	ACC_BASE_Z,
 	ACC_LID_X,
 	ACC_LID_Y,
 	ACC_LID_Z,
+	GYRO_X,
+	GYRO_Y,
+	GYRO_Z,
 	LID_ANGLE,
 
 	NUM_EC_INPUTS
@@ -55,9 +55,9 @@ static const unsigned int ec_regs[NUM_EC_INPUTS] = {
 	[ACC_LID_X] =  (EC_MEMMAP_ACC_DATA+8),
 	[ACC_LID_Y] =  (EC_MEMMAP_ACC_DATA+10),
 	[ACC_LID_Z] =  (EC_MEMMAP_ACC_DATA+12),
-	[GYRO_X] =  (EC_MEMMAP_ACC_DATA+14),
-	[GYRO_Y] =  (EC_MEMMAP_ACC_DATA+16),
-	[GYRO_Z] =  (EC_MEMMAP_ACC_DATA+18),
+	[GYRO_X] =  (EC_MEMMAP_GYRO_DATA),
+	[GYRO_Y] =  (EC_MEMMAP_GYRO_DATA+2),
+	[GYRO_Z] =  (EC_MEMMAP_GYRO_DATA+4),
 	[LID_ANGLE] =  (EC_MEMMAP_ACC_DATA)
 };
 
