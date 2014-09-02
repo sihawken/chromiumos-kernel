@@ -66,6 +66,47 @@
     },
     {
       "key": {
+        "uuid": "b36eddae_c2c19c3c",
+        "filename": "drivers/gpu/drm/exynos/exynos_drm_cursor.c",
+        "patchSetId": 20
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-09-02T22:59:44Z",
+      "side": 1,
+      "message": "A libdrm test to ensure that behavior would be nice.  move after disable doesn\u0027t sound like intended use case for the cursor ioctls, but I agree that sequence should not make the cursor appear again.  It also should not break anything... see below.",
+      "parentUuid": "b395fdbe_f56f3879",
+      "revId": "13223660f4c754aae15bc247a5ae2d070f2b635c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b36eddae_a2bca0c7",
+        "filename": "drivers/gpu/drm/exynos/exynos_drm_cursor.c",
+        "patchSetId": 20
+      },
+      "lineNbr": 194,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-09-02T22:59:44Z",
+      "side": 1,
+      "message": "It looks like subsequent calls to cursor_move() after cursor_set(handle\u003d0) will call -\u003edisable_plane().\n\nCan you double check that -\u003edisable_plane() can handle an already disabled plane?",
+      "range": {
+        "startLine": 194,
+        "startChar": 2,
+        "endLine": 194,
+        "endChar": 26
+      },
+      "revId": "13223660f4c754aae15bc247a5ae2d070f2b635c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5353e1fc_50b2cce5",
         "filename": "drivers/gpu/drm/exynos/exynos_drm_cursor.h",
         "patchSetId": 20
