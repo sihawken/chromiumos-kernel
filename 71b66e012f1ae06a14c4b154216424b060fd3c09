@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f374d57c_9e18e168",
+        "filename": "drivers/iio/accel/cros_ec_accel.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1103909
+      },
+      "writtenOn": "2014-09-02T15:27:20Z",
+      "side": 1,
+      "message": "I think these should move to below LID_ANGLE. I know currently we don\u0027t sample lid angle, but if our goal is to keep the indices the same as they used to be, we should keep LID_ANGLE where it used to be.",
+      "range": {
+        "startLine": 42,
+        "startChar": 1,
+        "endLine": 42,
+        "endChar": 7
+      },
+      "revId": "71b66e012f1ae06a14c4b154216424b060fd3c09",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
