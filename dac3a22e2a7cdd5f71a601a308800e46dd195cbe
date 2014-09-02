@@ -1,0 +1,123 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b31c1d53_e344d282",
+        "filename": "drivers/soc/tegra/tegra-dvfs.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 237,
+      "author": {
+        "id": 1108834
+      },
+      "writtenOn": "2014-09-02T22:45:21Z",
+      "side": 1,
+      "message": "Doesn\u0027t seem much value in having the temporary here.",
+      "revId": "dac3a22e2a7cdd5f71a601a308800e46dd195cbe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b395fdbe_7d386ae5",
+        "filename": "drivers/soc/tegra/tegra-dvfs.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 330,
+      "author": {
+        "id": 1108834
+      },
+      "writtenOn": "2014-09-02T22:45:21Z",
+      "side": 1,
+      "message": "Will this leave things in a bad state if the regulator can\u0027t be enabled or the voltage cannot be retrieved?",
+      "revId": "dac3a22e2a7cdd5f71a601a308800e46dd195cbe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b31c1d53_26cef868",
+        "filename": "drivers/soc/tegra/tegra-dvfs.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 437,
+      "author": {
+        "id": 1108834
+      },
+      "writtenOn": "2014-09-02T22:45:21Z",
+      "side": 1,
+      "message": "The reuse of the name millivolts when it\u0027s used as a local variable seems a bit confusing and might inadvertently cause some troubles down the road.",
+      "revId": "dac3a22e2a7cdd5f71a601a308800e46dd195cbe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b31c1d53_06065cf0",
+        "filename": "drivers/soc/tegra/tegra-dvfs.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 462,
+      "author": {
+        "id": 1108834
+      },
+      "writtenOn": "2014-09-02T22:45:21Z",
+      "side": 1,
+      "message": "This should be called under rcu_read_lock?  Same with dev_pm_opp_get_voltage below.",
+      "revId": "dac3a22e2a7cdd5f71a601a308800e46dd195cbe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b31c1d53_66d8f028",
+        "filename": "drivers/soc/tegra/tegra-dvfs.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 476,
+      "author": {
+        "id": 1108834
+      },
+      "writtenOn": "2014-09-02T22:45:21Z",
+      "side": 1,
+      "message": "This function feels unsafe if it\u0027s called again.",
+      "revId": "dac3a22e2a7cdd5f71a601a308800e46dd195cbe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b31c1d53_c6252433",
+        "filename": "drivers/soc/tegra/tegra-dvfs.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 826,
+      "author": {
+        "id": 1108834
+      },
+      "writtenOn": "2014-09-02T22:45:21Z",
+      "side": 1,
+      "message": "Locking required here?",
+      "revId": "dac3a22e2a7cdd5f71a601a308800e46dd195cbe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b31c1d53_86f24c79",
+        "filename": "drivers/soc/tegra/tegra-dvfs.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 849,
+      "author": {
+        "id": 1108834
+      },
+      "writtenOn": "2014-09-02T22:45:21Z",
+      "side": 1,
+      "message": "Maybe just set ret \u003d 0 here?",
+      "revId": "dac3a22e2a7cdd5f71a601a308800e46dd195cbe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
