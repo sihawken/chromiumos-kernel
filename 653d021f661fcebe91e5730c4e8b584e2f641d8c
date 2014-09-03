@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d0042704_9fafd77d",
+        "filename": "Documentation/devicetree/bindings/video/rockchip-vop.txt",
+        "patchSetId": 4
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-09-03T13:32:35Z",
+      "side": 1,
+      "message": "vop",
+      "range": {
+        "startLine": 28,
+        "startChar": 7,
+        "endLine": 28,
+        "endChar": 11
+      },
+      "revId": "653d021f661fcebe91e5730c4e8b584e2f641d8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "10fb1f35_1e106db2",
+        "filename": "Documentation/devicetree/bindings/video/rockchip-vop.txt",
+        "patchSetId": 4
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-09-03T13:32:35Z",
+      "side": 1,
+      "message": "rockchip,rk3288-vop",
+      "range": {
+        "startLine": 29,
+        "startChar": 32,
+        "endLine": 29,
+        "endChar": 36
+      },
+      "revId": "653d021f661fcebe91e5730c4e8b584e2f641d8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d0042704_5fcb8f8b",
+        "filename": "Documentation/devicetree/bindings/video/rockchip-vop.txt",
+        "patchSetId": 4
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-09-03T13:32:35Z",
+      "side": 1,
+      "message": "iommus \u003d \u003c\u003e;\n\nSee \u0027generic iommu device tree bindings\u0027:\n\n 1a5b5376442bd6c23b5722ecdc7242fcc61ce338\n devicetree: Add generic IOMMU device tree bindings",
+      "range": {
+        "startLine": 34,
+        "startChar": 2,
+        "endLine": 34,
+        "endChar": 16
+      },
+      "revId": "653d021f661fcebe91e5730c4e8b584e2f641d8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
