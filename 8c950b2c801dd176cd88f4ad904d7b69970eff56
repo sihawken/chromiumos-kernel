@@ -34,6 +34,24 @@
       "revId": "8c950b2c801dd176cd88f4ad904d7b69970eff56",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5353e1fc_44804eeb",
+        "filename": "arch/arm64/boot/dts/tegra132.dtsi",
+        "patchSetId": 5
+      },
+      "lineNbr": 651,
+      "author": {
+        "id": 1003024
+      },
+      "writtenOn": "2014-09-03T02:35:32Z",
+      "side": 1,
+      "message": "I haven\u0027t gotten the actual time yet. But can we let this in now because this is a value what we were using from Tegra20. And the comment should derive from other ARM platforms and no one tries to remove it ever.",
+      "parentUuid": "b36eddae_531e44c6",
+      "revId": "8c950b2c801dd176cd88f4ad904d7b69970eff56",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
