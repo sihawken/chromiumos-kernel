@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d0a0a75c_dc878d54",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2014-09-03T18:53:24Z",
+      "side": 1,
+      "message": "As mentioned in person last week, let\u0027s use CHROMIUM: for code that is neither UPSTREAM/BACKPORT nor FROMLIST.\n\nThe really good question is why this hasn\u0027t been posted for upstream though. I see Linaro is carrying it too. :(",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 8
+      },
+      "revId": "7c38c4be934400d0a0deb53e529da37c4dd7f60f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
