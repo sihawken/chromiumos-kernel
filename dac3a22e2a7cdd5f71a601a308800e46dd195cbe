@@ -90,6 +90,24 @@
     },
     {
       "key": {
+        "uuid": "9349d94f_3b50cb40",
+        "filename": "drivers/soc/tegra/tegra-dvfs.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 330,
+      "author": {
+        "id": 1000395
+      },
+      "writtenOn": "2014-09-03T04:39:01Z",
+      "side": 1,
+      "message": "Actually not, if rail is specifically disabled, no code will touch this regulator.",
+      "parentUuid": "b31c1d53_bd166f1f",
+      "revId": "dac3a22e2a7cdd5f71a601a308800e46dd195cbe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b31c1d53_26cef868",
         "filename": "drivers/soc/tegra/tegra-dvfs.c",
         "patchSetId": 1
@@ -207,6 +225,24 @@
       "side": 1,
       "message": "I\u0027m not even sure if that\u0027s sufficient.  There\u0027s external references to these structures now existing -- can the values be changed because they\u0027re being reinitialized to something different?",
       "parentUuid": "5353e1fc_2406eaf0",
+      "revId": "dac3a22e2a7cdd5f71a601a308800e46dd195cbe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b36eddae_4ddcdd2d",
+        "filename": "drivers/soc/tegra/tegra-dvfs.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 476,
+      "author": {
+        "id": 1000395
+      },
+      "writtenOn": "2014-09-03T04:39:01Z",
+      "side": 1,
+      "message": "It should not be changed at runtime, so should be sufficient.",
+      "parentUuid": "90e70f94_c5d6acd5",
       "revId": "dac3a22e2a7cdd5f71a601a308800e46dd195cbe",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
