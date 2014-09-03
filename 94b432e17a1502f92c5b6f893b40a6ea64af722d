@@ -16,6 +16,24 @@
       "revId": "94b432e17a1502f92c5b6f893b40a6ea64af722d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9349d94f_db77bf0e",
+        "filename": "drivers/soc/tegra/tegra-dvfs.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 648,
+      "author": {
+        "id": 1000395
+      },
+      "writtenOn": "2014-09-03T02:29:09Z",
+      "side": 1,
+      "message": "No, it is a comparison with f_max.",
+      "parentUuid": "b395fdbe_18785400",
+      "revId": "94b432e17a1502f92c5b6f893b40a6ea64af722d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
