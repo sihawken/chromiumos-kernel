@@ -34,6 +34,24 @@
       "revId": "94b432e17a1502f92c5b6f893b40a6ea64af722d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "90e70f94_a5d3a8e3",
+        "filename": "drivers/soc/tegra/tegra-dvfs.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 648,
+      "author": {
+        "id": 1108834
+      },
+      "writtenOn": "2014-09-03T04:19:56Z",
+      "side": 1,
+      "message": "I mean, you just assigned d-\u003efreqs[i] to f.  Why not use f instead of d-\u003efreqs[i].",
+      "parentUuid": "9349d94f_db77bf0e",
+      "revId": "94b432e17a1502f92c5b6f893b40a6ea64af722d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
