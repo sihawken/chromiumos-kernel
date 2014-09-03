@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b395fdbe_e7cb0d8b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1108834
+      },
+      "writtenOn": "2014-09-03T00:33:49Z",
+      "side": 1,
+      "message": "What are these changes needed for?  Is there some issue that tracks that?",
+      "revId": "470244d4de1db902ad0165e82eb74d2652900c74",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f38bf5a0_f2258e32",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1108834
+      },
+      "writtenOn": "2014-09-03T00:33:49Z",
+      "side": 1,
+      "message": "Should have a Signed-off-by",
+      "revId": "470244d4de1db902ad0165e82eb74d2652900c74",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
