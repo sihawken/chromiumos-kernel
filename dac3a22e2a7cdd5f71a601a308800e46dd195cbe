@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "b36eddae_027d54ef",
+        "filename": "drivers/soc/tegra/tegra-dvfs.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 237,
+      "author": {
+        "id": 1000395
+      },
+      "writtenOn": "2014-09-03T02:17:11Z",
+      "side": 1,
+      "message": "Right thanks.",
+      "parentUuid": "b31c1d53_e344d282",
+      "revId": "dac3a22e2a7cdd5f71a601a308800e46dd195cbe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b395fdbe_7d386ae5",
         "filename": "drivers/soc/tegra/tegra-dvfs.c",
         "patchSetId": 1
@@ -30,6 +48,24 @@
       "writtenOn": "2014-09-02T22:45:21Z",
       "side": 1,
       "message": "Will this leave things in a bad state if the regulator can\u0027t be enabled or the voltage cannot be retrieved?",
+      "revId": "dac3a22e2a7cdd5f71a601a308800e46dd195cbe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5353e1fc_44dcce2d",
+        "filename": "drivers/soc/tegra/tegra-dvfs.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 330,
+      "author": {
+        "id": 1000395
+      },
+      "writtenOn": "2014-09-03T02:17:11Z",
+      "side": 1,
+      "message": "Should be fine since if it fails then we won\u0027t enable that rail for voltage scaling, or do I misunderstand your concern?",
+      "parentUuid": "b395fdbe_7d386ae5",
       "revId": "dac3a22e2a7cdd5f71a601a308800e46dd195cbe",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "9349d94f_5bd66fd5",
+        "filename": "drivers/soc/tegra/tegra-dvfs.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 437,
+      "author": {
+        "id": 1000395
+      },
+      "writtenOn": "2014-09-03T02:17:11Z",
+      "side": 1,
+      "message": "Right, I\u0027ll change the name instead, thanks.",
+      "parentUuid": "b31c1d53_26cef868",
+      "revId": "dac3a22e2a7cdd5f71a601a308800e46dd195cbe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b31c1d53_06065cf0",
         "filename": "drivers/soc/tegra/tegra-dvfs.c",
         "patchSetId": 1
@@ -64,6 +118,24 @@
       "writtenOn": "2014-09-02T22:45:21Z",
       "side": 1,
       "message": "This should be called under rcu_read_lock?  Same with dev_pm_opp_get_voltage below.",
+      "revId": "dac3a22e2a7cdd5f71a601a308800e46dd195cbe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b36eddae_020f1497",
+        "filename": "drivers/soc/tegra/tegra-dvfs.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 462,
+      "author": {
+        "id": 1000395
+      },
+      "writtenOn": "2014-09-03T02:17:11Z",
+      "side": 1,
+      "message": "Ah right, thanks.",
+      "parentUuid": "b31c1d53_06065cf0",
       "revId": "dac3a22e2a7cdd5f71a601a308800e46dd195cbe",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -87,6 +159,24 @@
     },
     {
       "key": {
+        "uuid": "5353e1fc_2406eaf0",
+        "filename": "drivers/soc/tegra/tegra-dvfs.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 476,
+      "author": {
+        "id": 1000395
+      },
+      "writtenOn": "2014-09-03T02:17:11Z",
+      "side": 1,
+      "message": "OK, I\u0027ll protect them by dvfs_lock, thanks.",
+      "parentUuid": "b31c1d53_66d8f028",
+      "revId": "dac3a22e2a7cdd5f71a601a308800e46dd195cbe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b31c1d53_c6252433",
         "filename": "drivers/soc/tegra/tegra-dvfs.c",
         "patchSetId": 1
@@ -104,6 +194,24 @@
     },
     {
       "key": {
+        "uuid": "5353e1fc_e4c6a251",
+        "filename": "drivers/soc/tegra/tegra-dvfs.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 826,
+      "author": {
+        "id": 1000395
+      },
+      "writtenOn": "2014-09-03T02:17:11Z",
+      "side": 1,
+      "message": "Should be safe, either d-\u003erange and d-\u003euse_dfll_rate_min should not change at runtime.",
+      "parentUuid": "b31c1d53_c6252433",
+      "revId": "dac3a22e2a7cdd5f71a601a308800e46dd195cbe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b31c1d53_86f24c79",
         "filename": "drivers/soc/tegra/tegra-dvfs.c",
         "patchSetId": 1
@@ -115,6 +223,24 @@
       "writtenOn": "2014-09-02T22:45:21Z",
       "side": 1,
       "message": "Maybe just set ret \u003d 0 here?",
+      "revId": "dac3a22e2a7cdd5f71a601a308800e46dd195cbe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5353e1fc_6400f2d2",
+        "filename": "drivers/soc/tegra/tegra-dvfs.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 849,
+      "author": {
+        "id": 1000395
+      },
+      "writtenOn": "2014-09-03T02:17:11Z",
+      "side": 1,
+      "message": "OK thanks.",
+      "parentUuid": "b31c1d53_86f24c79",
       "revId": "dac3a22e2a7cdd5f71a601a308800e46dd195cbe",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
