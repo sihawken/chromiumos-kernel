@@ -1,0 +1,123 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "10979f03_8150bc1e",
+        "filename": "drivers/iommu/rockchip-iommu.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2014-09-03T20:42:18Z",
+      "side": 1,
+      "message": "s/does/do/ no need to copy-paste exynos\u0027s grammatical errors :)",
+      "revId": "d3a713d703ac3f2594e47ec36a755275cbf79ef8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "10979f03_c13564ed",
+        "filename": "drivers/iommu/rockchip-iommu.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2014-09-03T20:42:18Z",
+      "side": 1,
+      "message": "mismatch DTE/DET. Also you can just move those into iommu_raw_reset() as const u32 since they\u0027re not used anywhere else.",
+      "revId": "d3a713d703ac3f2594e47ec36a755275cbf79ef8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3092e312_42af146a",
+        "filename": "drivers/iommu/rockchip-iommu.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 207,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2014-09-03T20:42:18Z",
+      "side": 1,
+      "message": "the kernel doesn\u0027t use yoda conditions, need to fix it here and everywhere in this file",
+      "revId": "d3a713d703ac3f2594e47ec36a755275cbf79ef8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f093eb15_60c6cc87",
+        "filename": "drivers/iommu/rockchip-iommu.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 320,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2014-09-03T20:42:18Z",
+      "side": 1,
+      "message": "please indent comments as well",
+      "revId": "d3a713d703ac3f2594e47ec36a755275cbf79ef8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f093eb15_60180c66",
+        "filename": "drivers/iommu/rockchip-iommu.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 366,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2014-09-03T20:42:18Z",
+      "side": 1,
+      "message": "spaces around \"+\"",
+      "revId": "d3a713d703ac3f2594e47ec36a755275cbf79ef8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f093eb15_801d1857",
+        "filename": "drivers/iommu/rockchip-iommu.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 645,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2014-09-03T20:42:18Z",
+      "side": 1,
+      "message": "spaces around \"+\"",
+      "revId": "d3a713d703ac3f2594e47ec36a755275cbf79ef8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3092e312_42c87434",
+        "filename": "drivers/iommu/rockchip-iommu.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 1030,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2014-09-03T20:42:18Z",
+      "side": 1,
+      "message": "where is this iounmapped?",
+      "revId": "d3a713d703ac3f2594e47ec36a755275cbf79ef8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
