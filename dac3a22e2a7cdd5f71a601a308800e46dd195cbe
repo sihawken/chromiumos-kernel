@@ -316,6 +316,29 @@
       "revId": "dac3a22e2a7cdd5f71a601a308800e46dd195cbe",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "30f6634a_7f7f6feb",
+        "filename": "include/soc/tegra/tegra-dvfs.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 194,
+      "author": {
+        "id": 1000376
+      },
+      "writtenOn": "2014-09-03T09:36:14Z",
+      "side": 1,
+      "message": "should add \"static inline\"",
+      "range": {
+        "startLine": 194,
+        "startChar": 0,
+        "endLine": 194,
+        "endChar": 3
+      },
+      "revId": "dac3a22e2a7cdd5f71a601a308800e46dd195cbe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
