@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f025aba9_b0d9962d",
+        "filename": "drivers/dma/Kconfig",
+        "patchSetId": 2
+      },
+      "lineNbr": 416,
+      "author": {
+        "id": 1000066
+      },
+      "writtenOn": "2014-09-03T16:46:00Z",
+      "side": 1,
+      "message": "Looks like this should be MTD_QCOM_DMA, not _ADM.",
+      "revId": "0a92df115cc860966d479b516ca2fd914122b0c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
