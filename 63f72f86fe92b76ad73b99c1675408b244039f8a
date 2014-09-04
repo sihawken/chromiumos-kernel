@@ -25,6 +25,24 @@
     },
     {
       "key": {
+        "uuid": "508d97f1_0086e690",
+        "filename": "drivers/clk/tegra/clk-dfll.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1470,
+      "author": {
+        "id": 1003024
+      },
+      "writtenOn": "2014-09-04T06:43:57Z",
+      "side": 1,
+      "message": "Will add in the next version. Thanks. :)",
+      "parentUuid": "508d97f1_20968aca",
+      "revId": "63f72f86fe92b76ad73b99c1675408b244039f8a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7088dbe2_84fe88cc",
         "filename": "drivers/clk/tegra/clk-dfll.h",
         "patchSetId": 1
