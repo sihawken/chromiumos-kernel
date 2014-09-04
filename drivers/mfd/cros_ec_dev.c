@@ -326,6 +326,7 @@ static int ec_device_probe(struct platform_device *pdev)
 	/* Initialize extra interfaces */
 	ec_dev_sysfs_init(ec);
 	ec_dev_lightbar_init(ec);
+	ec_dev_pd_init(ec);
 
 	return 0;
 
@@ -339,6 +340,7 @@ failed_class:
 
 static int ec_device_remove(struct platform_device *pdev)
 {
+	ec_dev_pd_remove(ec);
 	ec_dev_lightbar_remove(ec);
 	ec_dev_sysfs_remove(ec);
 	device_destroy(cros_class, MKDEV(ec_major, 0));
