@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7088dbe2_01b6eada",
+        "filename": "arch/arm64/boot/dts/tegra132-ryu.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 354,
+      "author": {
+        "id": 1000376
+      },
+      "writtenOn": "2014-09-04T02:37:09Z",
+      "side": 1,
+      "message": "I think this name \"pmc\" should be \"pmc: pmc@7000e400\", which is one in tegra132.dtsi, \"pmc: pmc@7000e400\". If mismatch, the pmc driver can\u0027t find those properties, although it can find the i2c-thermtrip node.\n\nAnyway, should post a new patch to fix it :)",
+      "range": {
+        "startLine": 354,
+        "startChar": 5,
+        "endLine": 354,
+        "endChar": 6
+      },
+      "revId": "7ce035d2d23a573789330f33e1363ad0db8de444",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
