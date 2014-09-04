@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "508d97f1_20220a94",
+        "filename": "drivers/soc/tegra/Kconfig",
+        "patchSetId": 1
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1000395
+      },
+      "writtenOn": "2014-09-04T01:32:40Z",
+      "side": 1,
+      "message": "OK thanks.",
+      "parentUuid": "10523f23_2c2c37b5",
+      "revId": "dac3a22e2a7cdd5f71a601a308800e46dd195cbe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b31c1d53_e344d282",
         "filename": "drivers/soc/tegra/tegra-dvfs.c",
         "patchSetId": 1
