@@ -2,6 +2,52 @@
   "comments": [
     {
       "key": {
+        "uuid": "50667713_21f454a4",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1003129
+      },
+      "writtenOn": "2014-09-04T18:48:58Z",
+      "side": 1,
+      "message": "cros",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 4
+      },
+      "revId": "0e640a6d881df4c0a350e3e7d39227610a8387a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "306bc3de_9dd0238a",
+        "filename": "drivers/mfd/cros_ec.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 200,
+      "author": {
+        "id": 1003129
+      },
+      "writtenOn": "2014-09-04T18:48:58Z",
+      "side": 1,
+      "message": "The devidx argument for proto3 probing is meant for passthrough ECs, e.g. devidx \u003d\u003d 1 for the PD MCU on samus. So it seems if the main EC (id 0) is registered before the SH (id 1), this will end up trying to probe a passthrough EC attached to the SH.\n\nThis should probably be left as 0.",
+      "range": {
+        "startLine": 200,
+        "startChar": 48,
+        "endLine": 200,
+        "endChar": 58
+      },
+      "revId": "0e640a6d881df4c0a350e3e7d39227610a8387a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "30e023af_0f414572",
         "filename": "drivers/mfd/cros_ec.c",
         "patchSetId": 1
