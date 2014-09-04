@@ -48,6 +48,30 @@
     },
     {
       "key": {
+        "uuid": "30e023af_63bcaac6",
+        "filename": "drivers/mfd/cros_ec.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 200,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2014-09-04T21:14:45Z",
+      "side": 1,
+      "message": "I revert. The message line 141 is wrong on Ryu when we are calling cros_ec_host_command_proto_probe on the sensor hub, but I will fix it when I add Samus PD support in the kernel.",
+      "parentUuid": "306bc3de_9dd0238a",
+      "range": {
+        "startLine": 200,
+        "startChar": 48,
+        "endLine": 200,
+        "endChar": 58
+      },
+      "revId": "0e640a6d881df4c0a350e3e7d39227610a8387a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "30e023af_0f414572",
         "filename": "drivers/mfd/cros_ec.c",
         "patchSetId": 1
@@ -59,6 +83,30 @@
       "writtenOn": "2014-09-04T18:33:32Z",
       "side": 1,
       "message": "Why do you hard-code number of cells to 1 here? This seems wrong to me.",
+      "range": {
+        "startLine": 427,
+        "startChar": 7,
+        "endLine": 427,
+        "endChar": 22
+      },
+      "revId": "0e640a6d881df4c0a350e3e7d39227610a8387a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "30e023af_c3e476f4",
+        "filename": "drivers/mfd/cros_ec.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 427,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2014-09-04T21:14:45Z",
+      "side": 1,
+      "message": "I revert. But cros_dev is defined line 394, and as far as I can tell, it is always 1.",
+      "parentUuid": "30e023af_0f414572",
       "range": {
         "startLine": 427,
         "startChar": 7,
@@ -88,6 +136,24 @@
     },
     {
       "key": {
+        "uuid": "30e023af_c3d6b6fc",
+        "filename": "drivers/mfd/cros_ec_dev.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2014-09-04T21:14:45Z",
+      "side": 1,
+      "message": "Removed. I was using an array in a 2.x driver fashion.",
+      "parentUuid": "30e023af_2f7449db",
+      "revId": "0e640a6d881df4c0a350e3e7d39227610a8387a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d07987b6_0e229f08",
         "filename": "drivers/mfd/cros_ec_dev.c",
         "patchSetId": 1
@@ -105,6 +171,24 @@
     },
     {
       "key": {
+        "uuid": "50dbd705_79845bbc",
+        "filename": "drivers/mfd/cros_ec_dev.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 314,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2014-09-04T21:14:45Z",
+      "side": 1,
+      "message": "Removed. I forgot to remove this line when I simplify line 327",
+      "parentUuid": "d07987b6_0e229f08",
+      "revId": "0e640a6d881df4c0a350e3e7d39227610a8387a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "30e023af_6f16d1b4",
         "filename": "drivers/mfd/cros_ec_dev.c",
         "patchSetId": 1
@@ -116,6 +200,24 @@
       "writtenOn": "2014-09-04T18:33:32Z",
       "side": 1,
       "message": "As far as I can see there is nothing that would prevent users that have character device currently open from trying to continue accessing EC. We need to note when EC is dead and error out of read/ioctl. We also need to make sure EC structure stays pinned in the memory for as long as character device is not released.",
+      "revId": "0e640a6d881df4c0a350e3e7d39227610a8387a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "30e023af_43af266a",
+        "filename": "drivers/mfd/cros_ec_dev.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 348,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2014-09-04T21:14:45Z",
+      "side": 1,
+      "message": "Why do we need to note the EC is dead? These devices (until we retrofit the driver to support EC over USB, like in the charger) are static and will never be removed.",
+      "parentUuid": "30e023af_6f16d1b4",
       "revId": "0e640a6d881df4c0a350e3e7d39227610a8387a9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
