@@ -221,6 +221,24 @@
       "revId": "0e640a6d881df4c0a350e3e7d39227610a8387a9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "30e023af_44316c0a",
+        "filename": "drivers/mfd/cros_ec_dev.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 348,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2014-09-04T22:42:37Z",
+      "side": 1,
+      "message": "You can simply unbind parent through sysfs, that will cause EC device to disappear, no?",
+      "parentUuid": "30e023af_43af266a",
+      "revId": "0e640a6d881df4c0a350e3e7d39227610a8387a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
