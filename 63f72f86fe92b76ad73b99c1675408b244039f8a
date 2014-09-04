@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "508d97f1_20968aca",
+        "filename": "drivers/clk/tegra/clk-dfll.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1470,
+      "author": {
+        "id": 1000376
+      },
+      "writtenOn": "2014-09-04T06:40:13Z",
+      "side": 1,
+      "message": "Please add function to get thermal_floor_output and the size of thermal_floor table[], so that I can call it in .get_max_state, .get_cur_state when create corresponding cooling device.",
+      "range": {
+        "startLine": 1470,
+        "startChar": 45,
+        "endLine": 1470,
+        "endChar": 47
+      },
+      "revId": "63f72f86fe92b76ad73b99c1675408b244039f8a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7088dbe2_84fe88cc",
         "filename": "drivers/clk/tegra/clk-dfll.h",
         "patchSetId": 1
