@@ -1,0 +1,78 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "30e023af_0f414572",
+        "filename": "drivers/mfd/cros_ec.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 427,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2014-09-04T18:33:32Z",
+      "side": 1,
+      "message": "Why do you hard-code number of cells to 1 here? This seems wrong to me.",
+      "range": {
+        "startLine": 427,
+        "startChar": 7,
+        "endLine": 427,
+        "endChar": 22
+      },
+      "revId": "0e640a6d881df4c0a350e3e7d39227610a8387a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "30e023af_2f7449db",
+        "filename": "drivers/mfd/cros_ec_dev.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2014-09-04T18:33:32Z",
+      "side": 1,
+      "message": "Not sure if this check s actually needed. How would we end up here with \"too big\" minor but our fops?",
+      "revId": "0e640a6d881df4c0a350e3e7d39227610a8387a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d07987b6_0e229f08",
+        "filename": "drivers/mfd/cros_ec_dev.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 314,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2014-09-04T18:33:32Z",
+      "side": 1,
+      "message": "I see you formatting the name but I do not see you using it anywhere afterwards.",
+      "revId": "0e640a6d881df4c0a350e3e7d39227610a8387a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "30e023af_6f16d1b4",
+        "filename": "drivers/mfd/cros_ec_dev.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 348,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2014-09-04T18:33:32Z",
+      "side": 1,
+      "message": "As far as I can see there is nothing that would prevent users that have character device currently open from trying to continue accessing EC. We need to note when EC is dead and error out of read/ioctl. We also need to make sure EC structure stays pinned in the memory for as long as character device is not released.",
+      "revId": "0e640a6d881df4c0a350e3e7d39227610a8387a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
