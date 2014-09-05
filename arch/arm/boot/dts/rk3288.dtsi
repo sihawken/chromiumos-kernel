@@ -81,6 +81,12 @@
 		always-on;
 	};
 
+	sram: sram@ff710000 {
+		compatible = "mmio-sram";
+		reg = <0xff710000 0x8000>; /* 32k */
+		map-exec;
+	};
+
 	sdmmc: dwmmc@ff0c0000 {
 		compatible = "rockchip,rk3288-dw-mshc";
 		clocks = <&cru HCLK_SDMMC>, <&cru SCLK_SDMMC>;
