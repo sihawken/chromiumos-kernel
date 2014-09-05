@@ -239,6 +239,24 @@
       "revId": "0e640a6d881df4c0a350e3e7d39227610a8387a9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "10807fc3_c26c6f44",
+        "filename": "drivers/mfd/cros_ec_dev.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 348,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2014-09-05T01:09:22Z",
+      "side": 1,
+      "message": "Tested that unbind (not while doing ioctl) does not crash the system. It triggers warning (crbug/411107), but it was there before this change.",
+      "parentUuid": "30e023af_44316c0a",
+      "revId": "0e640a6d881df4c0a350e3e7d39227610a8387a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
