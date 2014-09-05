@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "90baaf9a_794c53ab",
+        "filename": "drivers/mfd/cros_ec_dev.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 213,
+      "author": {
+        "id": 1104794
+      },
+      "writtenOn": "2014-09-05T18:01:51Z",
+      "side": 1,
+      "message": "nit: add 2 more spaces",
+      "range": {
+        "startLine": 213,
+        "startChar": 5,
+        "endLine": 213,
+        "endChar": 9
+      },
+      "revId": "fd0172e1cc049b2bc39bac565660c18359b8c095",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
