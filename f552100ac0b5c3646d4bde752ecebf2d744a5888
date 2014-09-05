@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "10979f03_1be17433",
+        "filename": "drivers/mfd/cros_ec_dev.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 316,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2014-09-05T22:13:46Z",
+      "side": 1,
+      "message": "Nit: no need for the colon here.",
+      "revId": "f552100ac0b5c3646d4bde752ecebf2d744a5888",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "70345b07_44ea60c5",
+        "filename": "drivers/mfd/cros_ec_dev.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 324,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2014-09-05T22:13:46Z",
+      "side": 1,
+      "message": "Same here.",
+      "revId": "f552100ac0b5c3646d4bde752ecebf2d744a5888",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
