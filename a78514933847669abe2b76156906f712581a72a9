@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "50391700_43c9b83a",
+        "filename": "drivers/soc/qcom/qcom_tcsr.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1000066
+      },
+      "writtenOn": "2014-09-05T21:10:39Z",
+      "side": 1,
+      "message": "This should be dev_info, or dev_warn at most.  Supplying the optional usb-ctrl-select value should not report an error.",
+      "revId": "a78514933847669abe2b76156906f712581a72a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
