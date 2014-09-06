@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "303e63eb_b9854f86",
+        "filename": "drivers/input/touchscreen/atmel_mxt_ts.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 3235,
+      "author": {
+        "id": 1113604
+      },
+      "writtenOn": "2014-09-06T02:46:05Z",
+      "side": 1,
+      "message": "I copied this over from the old revision of the code, but I\u0027m not sure we need this - T9 was saved before anyway and we should be able to just restore it normally.",
+      "revId": "8c02700b6f21318017791cfbdd0578844e1ca421",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
