@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "b04973a6_7031160b",
+        "filename": "arch/arm/boot/dts/rk3288-pinky-rev1.dts",
+        "patchSetId": 2
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2014-09-08T20:08:52Z",
+      "side": 1,
+      "message": "Generally we don\u0027t assume that pinmuxing has been already setup for our pins, so this makes sure that pinmuxing takes effect when the driver is loaded.  It will make sure this is a GPIO with no pulls.",
+      "parentUuid": "50075752_732c9ab6",
+      "revId": "555bb2cb62c315af9b644303b35b6c51e1eea8ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "50075752_73dada85",
         "filename": "arch/arm/boot/dts/rk3288-pinky-rev1.dts",
         "patchSetId": 2
