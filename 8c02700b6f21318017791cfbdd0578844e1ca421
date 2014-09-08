@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "50075752_99095f51",
+        "filename": "drivers/input/touchscreen/atmel_mxt_ts.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 3076,
+      "author": {
+        "id": 1113604
+      },
+      "writtenOn": "2014-09-08T22:01:38Z",
+      "side": 1,
+      "message": "I\u0027m not convinced we should - we have fallback values in restore_all_regs anyway. Or were you suggesting we don\u0027t try and save the other registers either?",
+      "parentUuid": "30574343_e00558a3",
+      "revId": "8c02700b6f21318017791cfbdd0578844e1ca421",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "30574343_204910f3",
         "filename": "drivers/input/touchscreen/atmel_mxt_ts.c",
         "patchSetId": 1
@@ -36,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "f0684b04_81cbbd58",
+        "filename": "drivers/input/touchscreen/atmel_mxt_ts.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 3217,
+      "author": {
+        "id": 1113604
+      },
+      "writtenOn": "2014-09-08T22:01:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "30574343_204910f3",
+      "revId": "8c02700b6f21318017791cfbdd0578844e1ca421",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "30574343_804e1cf9",
         "filename": "drivers/input/touchscreen/atmel_mxt_ts.c",
         "patchSetId": 1
@@ -47,6 +83,24 @@
       "writtenOn": "2014-09-08T21:15:26Z",
       "side": 1,
       "message": "Same here.",
+      "revId": "8c02700b6f21318017791cfbdd0578844e1ca421",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b04973a6_44209f33",
+        "filename": "drivers/input/touchscreen/atmel_mxt_ts.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 3233,
+      "author": {
+        "id": 1113604
+      },
+      "writtenOn": "2014-09-08T22:01:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "30574343_804e1cf9",
       "revId": "8c02700b6f21318017791cfbdd0578844e1ca421",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
