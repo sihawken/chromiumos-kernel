@@ -20,10 +20,29 @@
 
 struct cros_ec_device;
 
-void ec_dev_sysfs_init(struct cros_ec_device *);
-void ec_dev_sysfs_remove(struct cros_ec_device *);
+/*
+ * struct cros_ec_dev - ChromeOS EC device entry point
+ *
+ * @ec_name: name of EC device (e.g. 'cros-ec', 'cros-pd', ...)
+ * @vdev: Device pointer for virtual comms device
+ * @cdev: Character device structure for virtual comms device
+ * @ec_dev: cros_ec_device structure to talk to the physical device
+ * @id: device id, used as minor number.
+ */
+struct cros_ec_dev {
+	const char *ec_name;
+	struct device *vdev;
+	struct cdev cdev;
+	struct cros_ec_device *ec_dev;
+	u16 cmd_offset;
+	int id;
+};
 
-void ec_dev_lightbar_init(struct cros_ec_device *);
-void ec_dev_lightbar_remove(struct cros_ec_device *);
+
+void ec_dev_sysfs_init(struct cros_ec_dev *);
+void ec_dev_sysfs_remove(struct cros_ec_dev *);
+
+void ec_dev_lightbar_init(struct cros_ec_dev *);
+void ec_dev_lightbar_remove(struct cros_ec_dev *);
 
 #endif	/* _DRV_CROS_EC_DEV_H_ */

@@ -93,24 +93,24 @@ out:
 	return ret;
 }
 
-#define INIT_MSG(P, R) { \
-		.command = EC_CMD_LIGHTBAR_CMD, \
+#define INIT_MSG(ec, P, R) { \
+		.command = EC_CMD_LIGHTBAR_CMD + (ec)->cmd_offset, \
 		.outdata = (uint8_t *)&P, \
 		.outsize = sizeof(P), \
 		.indata = (uint8_t *)&R, \
 		.insize = sizeof(R), \
 	}
 
-static int get_lightbar_version(struct cros_ec_device *ec,
+static int get_lightbar_version(struct cros_ec_dev *ec,
 				uint32_t *ver_ptr, uint32_t *flg_ptr)
 {
 	struct ec_params_lightbar param;
 	struct ec_response_lightbar resp;
-	struct cros_ec_command msg = INIT_MSG(param, resp);
+	struct cros_ec_command msg = INIT_MSG(ec, param, resp);
 	int ret;
 
 	param.cmd = LIGHTBAR_CMD_VERSION;
-	ret = cros_ec_cmd_xfer(ec, &msg);
+	ret = cros_ec_cmd_xfer(ec->ec_dev, &msg);
 	if (ret < 0)
 		return 0;
 
@@ -140,7 +140,7 @@ static ssize_t show_version(struct device *dev,
 			    struct device_attribute *attr, char *buf)
 {
 	uint32_t version, flags;
-	struct cros_ec_device *ec = dev_get_drvdata(dev);
+	struct cros_ec_dev *ec = dev_get_drvdata(dev);
 	int ret;
 
 	ret = lb_throttle();
@@ -160,10 +160,10 @@ static ssize_t store_brightness(struct device *dev,
 {
 	struct ec_params_lightbar param;
 	struct ec_response_lightbar resp;
-	struct cros_ec_command msg = INIT_MSG(param, resp);
+	struct cros_ec_dev *ec = dev_get_drvdata(dev);
+	struct cros_ec_command msg = INIT_MSG(ec, param, resp);
 	int ret;
 	unsigned int val;
-	struct cros_ec_device *ec = dev_get_drvdata(dev);
 
 	ret = sscanf(buf, "%i", &val);
 	if (ret != 1)
@@ -173,7 +173,7 @@ static ssize_t store_brightness(struct device *dev,
 	ret = lb_throttle();
 	if (ret)
 		return ret;
-	ret = cros_ec_cmd_xfer(ec, &msg);
+	ret = cros_ec_cmd_xfer(ec->ec_dev, &msg);
 	if (ret < 0)
 		return ret;
 	if (msg.result != EC_RES_SUCCESS)
@@ -195,8 +195,8 @@ static ssize_t store_rgb(struct device *dev, struct device_attribute *attr,
 {
 	struct ec_params_lightbar param;
 	struct ec_response_lightbar resp;
-	struct cros_ec_command msg = INIT_MSG(param, resp);
-	struct cros_ec_device *ec = dev_get_drvdata(dev);
+	struct cros_ec_dev *ec = dev_get_drvdata(dev);
+	struct cros_ec_command msg = INIT_MSG(ec, param, resp);
 	unsigned int val[4];
 	int ret, i = 0, j = 0, ok = 0;
 
@@ -226,7 +226,7 @@ static ssize_t store_rgb(struct device *dev, struct device_attribute *attr,
 				if (ret)
 					return ret;
 			}
-			ret = cros_ec_cmd_xfer(ec, &msg);
+			ret = cros_ec_cmd_xfer(ec->ec_dev, &msg);
 			if (ret < 0)
 				return ret;
 			if (msg.result != EC_RES_SUCCESS)
@@ -254,15 +254,15 @@ static ssize_t show_seq(struct device *dev,
 {
 	struct ec_params_lightbar param;
 	struct ec_response_lightbar resp;
-	struct cros_ec_command msg = INIT_MSG(param, resp);
+	struct cros_ec_dev *ec = dev_get_drvdata(dev);
+	struct cros_ec_command msg = INIT_MSG(ec, param, resp);
 	int ret;
-	struct cros_ec_device *ec = dev_get_drvdata(dev);
 
 	param.cmd = LIGHTBAR_CMD_GET_SEQ;
 	ret = lb_throttle();
 	if (ret)
 		return ret;
-	ret = cros_ec_cmd_xfer(ec, &msg);
+	ret = cros_ec_cmd_xfer(ec->ec_dev, &msg);
 	if (ret < 0)
 		return ret;
 	if (msg.result != EC_RES_SUCCESS)
@@ -281,10 +281,10 @@ static ssize_t store_seq(struct device *dev, struct device_attribute *attr,
 {
 	struct ec_params_lightbar param;
 	struct ec_response_lightbar resp;
-	struct cros_ec_command msg = INIT_MSG(param, resp);
+	struct cros_ec_dev *ec = dev_get_drvdata(dev);
+	struct cros_ec_command msg = INIT_MSG(ec, param, resp);
 	unsigned int num;
 	int ret, len;
-	struct cros_ec_device *ec = dev_get_drvdata(dev);
 
 	for (len = 0; len < count; len++)
 		if (!isalnum(buf[len]))
@@ -302,7 +302,7 @@ static ssize_t store_seq(struct device *dev, struct device_attribute *attr,
 	ret = lb_throttle();
 	if (ret)
 		return ret;
-	ret = cros_ec_cmd_xfer(ec, &msg);
+	ret = cros_ec_cmd_xfer(ec->ec_dev, &msg);
 	if (ret < 0)
 		return ret;
 	if (msg.result != EC_RES_SUCCESS)
@@ -332,7 +332,7 @@ static struct attribute_group lb_cmds_attr_group = {
 	.attrs = __lb_cmds_attrs,
 };
 
-void ec_dev_lightbar_init(struct cros_ec_device *ec)
+void ec_dev_lightbar_init(struct cros_ec_dev *ec)
 {
 	int ret = 0;
 
@@ -345,7 +345,7 @@ void ec_dev_lightbar_init(struct cros_ec_device *ec)
 		pr_warn("sysfs_create_group() failed: %d\n", ret);
 }
 
-void ec_dev_lightbar_remove(struct cros_ec_device *ec)
+void ec_dev_lightbar_remove(struct cros_ec_dev *ec)
 {
 	sysfs_remove_group(&ec->vdev->kobj, &lb_cmds_attr_group);
 }

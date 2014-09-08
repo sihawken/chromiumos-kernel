@@ -72,7 +72,7 @@ static ssize_t store_ec_reboot(struct device *dev,
 	int got_cmd = 0, offset = 0;
 	int i;
 	int ret;
-	struct cros_ec_device *ec = dev_get_drvdata(dev);
+	struct cros_ec_dev *ec = dev_get_drvdata(dev);
 
 	param.flags = 0;
 	while (1) {
@@ -103,14 +103,14 @@ static ssize_t store_ec_reboot(struct device *dev,
 	if (!got_cmd)
 		return -EINVAL;
 
-	msg.command = EC_CMD_REBOOT_EC;
+	msg.command = EC_CMD_REBOOT_EC + ec->cmd_offset;
 	msg.outdata = (uint8_t *)&param;
 	msg.outsize = sizeof(param);
-	ret = cros_ec_cmd_xfer(ec, &msg);
+	ret = cros_ec_cmd_xfer(ec->ec_dev, &msg);
 	if (ret < 0)
 		return ret;
 	if (msg.result != EC_RES_SUCCESS) {
-		dev_dbg(ec->dev, "EC result %d\n", msg.result);
+		dev_dbg(ec->vdev, "EC result %d\n", msg.result);
 		return -EINVAL;
 	}
 
@@ -128,13 +128,13 @@ static ssize_t show_ec_version(struct device *dev,
 	char r_build_string[EC_HOST_PARAM_SIZE];
 	int ret;
 	int count = 0;
-	struct cros_ec_device *ec = dev_get_drvdata(dev);
+	struct cros_ec_dev *ec = dev_get_drvdata(dev);
 
 	/* Get versions. RW may change. */
-	msg.command = EC_CMD_GET_VERSION;
+	msg.command = EC_CMD_GET_VERSION + ec->cmd_offset;
 	msg.indata = (uint8_t *)&r_ver;
 	msg.insize = sizeof(r_ver);
-	ret = cros_ec_cmd_xfer(ec, &msg);
+	ret = cros_ec_cmd_xfer(ec->ec_dev, &msg);
 	if (ret < 0)
 		return ret;
 	if (msg.result != EC_RES_SUCCESS)
@@ -154,10 +154,10 @@ static ssize_t show_ec_version(struct device *dev,
 			    image_names[r_ver.current_image] : "?"));
 
 	/* Get build info. */
-	msg.command = EC_CMD_GET_BUILD_INFO;
+	msg.command = EC_CMD_GET_BUILD_INFO + ec->cmd_offset;
 	msg.indata = (uint8_t *)r_build_string;
 	msg.insize = sizeof(r_build_string);
-	ret = cros_ec_cmd_xfer(ec, &msg);
+	ret = cros_ec_cmd_xfer(ec->ec_dev, &msg);
 	if (ret < 0)
 		count += scnprintf(buf + count, PAGE_SIZE - count,
 				   "Build info:    XFER ERROR %d\n", ret);
@@ -171,10 +171,10 @@ static ssize_t show_ec_version(struct device *dev,
 	}
 
 	/* Get chip info. */
-	msg.command = EC_CMD_GET_CHIP_INFO;
+	msg.command = EC_CMD_GET_CHIP_INFO + ec->cmd_offset;
 	msg.indata = (uint8_t *)&r_chip;
 	msg.insize = sizeof(r_chip);
-	ret = cros_ec_cmd_xfer(ec, &msg);
+	ret = cros_ec_cmd_xfer(ec->ec_dev, &msg);
 	if (ret < 0)
 		count += scnprintf(buf + count, PAGE_SIZE - count,
 				   "Chip info:     XFER ERROR %d\n", ret);
@@ -194,10 +194,10 @@ static ssize_t show_ec_version(struct device *dev,
 	}
 
 	/* Get board version */
-	msg.command = EC_CMD_GET_BOARD_VERSION;
+	msg.command = EC_CMD_GET_BOARD_VERSION + ec->cmd_offset;
 	msg.indata = (uint8_t *)&r_board;
 	msg.insize = sizeof(r_board);
-	ret = cros_ec_cmd_xfer(ec, &msg);
+	ret = cros_ec_cmd_xfer(ec->ec_dev, &msg);
 	if (ret < 0)
 		count += scnprintf(buf + count, PAGE_SIZE - count,
 				   "Board version: XFER ERROR %d\n", ret);
@@ -219,13 +219,13 @@ static ssize_t show_ec_flashinfo(struct device *dev,
 	struct ec_response_flash_info resp;
 	struct cros_ec_command msg = { 0 };
 	int ret;
-	struct cros_ec_device *ec = dev_get_drvdata(dev);
+	struct cros_ec_dev *ec = dev_get_drvdata(dev);
 
 	/* The flash info shouldn't ever change, but ask each time anyway. */
-	msg.command = EC_CMD_FLASH_INFO;
+	msg.command = EC_CMD_FLASH_INFO + ec->cmd_offset;
 	msg.indata = (uint8_t *)&resp;
 	msg.insize = sizeof(resp);
-	ret = cros_ec_cmd_xfer(ec, &msg);
+	ret = cros_ec_cmd_xfer(ec->ec_dev, &msg);
 	if (ret < 0)
 		return ret;
 	if (msg.result != EC_RES_SUCCESS)
@@ -256,16 +256,16 @@ static struct attribute_group ec_attr_group = {
 	.attrs = __ec_attrs,
 };
 
-void ec_dev_sysfs_init(struct cros_ec_device *ec)
+void ec_dev_sysfs_init(struct cros_ec_dev *ec)
 {
 	int error;
 
 	error = sysfs_create_group(&ec->vdev->kobj, &ec_attr_group);
 	if (error)
-		pr_warn("failed to create group: %d\n", error);
+		dev_warn(ec->vdev, "failed to create group: %d\n", error);
 }
 
-void ec_dev_sysfs_remove(struct cros_ec_device *ec)
+void ec_dev_sysfs_remove(struct cros_ec_dev *ec)
 {
 	sysfs_remove_group(&ec->vdev->kobj, &ec_attr_group);
 }

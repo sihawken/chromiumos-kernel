@@ -41,7 +41,7 @@ static struct class *cros_class;
 static int ec_major;
 
 /* Basic communication */
-static int ec_get_version(struct cros_ec_device *ec, char *str, int maxlen)
+static int ec_get_version(struct cros_ec_dev *ec, char *str, int maxlen)
 {
 	struct ec_response_get_version resp;
 	static const char * const current_image_name[] = {
@@ -57,7 +57,7 @@ static int ec_get_version(struct cros_ec_device *ec, char *str, int maxlen)
 	};
 	int ret;
 
-	ret = cros_ec_cmd_xfer(ec, &msg);
+	ret = cros_ec_cmd_xfer(ec->ec_dev, &msg);
 	if (ret < 0)
 		return ret;
 	if (msg.result != EC_RES_SUCCESS) {
@@ -79,7 +79,7 @@ static int ec_get_version(struct cros_ec_device *ec, char *str, int maxlen)
 static int ec_device_open(struct inode *inode, struct file *filp)
 {
 	filp->private_data = container_of(inode->i_cdev,
-			struct cros_ec_device, cdev);
+			struct cros_ec_dev, cdev);
 	return 0;
 }
 
@@ -91,7 +91,7 @@ static int ec_device_release(struct inode *inode, struct file *filp)
 static ssize_t ec_device_read(struct file *filp, char __user *buffer,
 			      size_t length, loff_t *offset)
 {
-	struct cros_ec_device *ec = filp->private_data;
+	struct cros_ec_dev *ec = filp->private_data;
 	char msg[sizeof(struct ec_response_get_version) +
 		 sizeof(CROS_EC_DEV_VERSION)];
 	size_t count;
@@ -114,7 +114,7 @@ static ssize_t ec_device_read(struct file *filp, char __user *buffer,
 
 
 /* Ioctls */
-static long ec_device_ioctl_xcmd(struct cros_ec_device *ec, void __user *argp)
+static long ec_device_ioctl_xcmd(struct cros_ec_dev *ec, void __user *argp)
 {
 	long ret;
 	struct cros_ec_command s_cmd;
@@ -128,9 +128,10 @@ static long ec_device_ioctl_xcmd(struct cros_ec_device *ec, void __user *argp)
 		return -EFAULT;
 
 	user_indata = s_cmd.indata;
+	s_cmd.command += ec->cmd_offset;
 	s_cmd.indata = buf;
 	s_cmd.outdata = buf;
-	ret = cros_ec_cmd_xfer(ec, &s_cmd);
+	ret = cros_ec_cmd_xfer(ec->ec_dev, &s_cmd);
 	s_cmd.indata = user_indata;
 
 	/* Only copy data to userland if data was received. */
@@ -147,20 +148,21 @@ static long ec_device_ioctl_xcmd(struct cros_ec_device *ec, void __user *argp)
 	return ret;
 }
 
-static long ec_device_ioctl_readmem(struct cros_ec_device *ec,
+static long ec_device_ioctl_readmem(struct cros_ec_dev *ec,
 				    void __user *argp)
 {
+	struct cros_ec_device *ec_dev = ec->ec_dev;
 	struct cros_ec_readmem s_mem;
 	char buf[EC_MEMMAP_SIZE];
 	long num;
 
 	/* Not every platform supports direct reads */
-	if (!ec->cmd_readmem)
+	if (!ec_dev->cmd_readmem)
 		return -ENOTTY;
 
 	if (copy_from_user(&s_mem, argp, sizeof(s_mem)))
 		return -EFAULT;
-	num = ec->cmd_readmem(ec, s_mem.offset, s_mem.bytes, buf);
+	num = ec_dev->cmd_readmem(ec_dev, s_mem.offset, s_mem.bytes, buf);
 	if (num <= 0)
 		return num;
 	if (copy_to_user((void __user *)s_mem.buffer, buf, num))
@@ -172,7 +174,7 @@ static long ec_device_ioctl(struct file *filp, unsigned int cmd,
 			    unsigned long arg)
 {
 	void __user *argp = (void __user *)arg;
-	struct cros_ec_device *ec = filp->private_data;
+	struct cros_ec_dev *ec = filp->private_data;
 
 	if (_IOC_TYPE(cmd) != CROS_EC_DEV_IOC)
 		return -ENOTTY;
@@ -209,21 +211,23 @@ struct compat_cros_ec_readmem {
 #define CROS_EC_DEV_COMPAT_IOCXCMD  _IOWR(':', 0, struct compat_cros_ec_command)
 #define CROS_EC_DEV_COMPAT_IOCRDMEM _IOWR(':', 1, struct compat_cros_ec_readmem)
 
-static long ec_device_compat_ioctl_readmem(struct cros_ec_device *ec,
+static long ec_device_compat_ioctl_readmem(struct cros_ec_dev *ec,
 					   void __user *argp)
 {
 	struct compat_cros_ec_readmem compat_s_mem;
+	struct cros_ec_device *ec_dev = ec->ec_dev;
 	char buf[EC_MEMMAP_SIZE];
 	long num;
 
 	/* Not every platform supports direct reads */
-	if (!ec->cmd_readmem)
+	if (!ec_dev->cmd_readmem)
 		return -ENOTTY;
 
 	if (copy_from_user(&compat_s_mem, argp, sizeof(compat_s_mem)))
 		return -EFAULT;
 
-	num = ec->cmd_readmem(ec, compat_s_mem.offset, compat_s_mem.bytes, buf);
+	num = ec_dev->cmd_readmem(ec_dev, compat_s_mem.offset,
+				  compat_s_mem.bytes, buf);
 	if (num <= 0)
 		return num;
 
@@ -232,7 +236,7 @@ static long ec_device_compat_ioctl_readmem(struct cros_ec_device *ec,
 	return num;
 }
 
-static long ec_device_compat_ioctl_xcmd(struct cros_ec_device *ec,
+static long ec_device_compat_ioctl_xcmd(struct cros_ec_dev *ec,
 					void __user *argp)
 {
 	long ret;
@@ -244,7 +248,7 @@ static long ec_device_compat_ioctl_xcmd(struct cros_ec_device *ec,
 		return -EFAULT;
 
 	s_cmd.version = compat_s_cmd.version;
-	s_cmd.command = compat_s_cmd.command;
+	s_cmd.command = compat_s_cmd.command + ec->cmd_offset;
 	s_cmd.insize = compat_s_cmd.insize;
 	s_cmd.outsize = compat_s_cmd.outsize;
 
@@ -254,7 +258,7 @@ static long ec_device_compat_ioctl_xcmd(struct cros_ec_device *ec,
 
 	s_cmd.indata = buf;
 	s_cmd.outdata = buf;
-	ret = cros_ec_cmd_xfer(ec, &s_cmd);
+	ret = cros_ec_cmd_xfer(ec->ec_dev, &s_cmd);
 
 	compat_s_cmd.result = s_cmd.result;
 
@@ -275,7 +279,7 @@ static long ec_device_compat_ioctl_xcmd(struct cros_ec_device *ec,
 static long ec_device_compat_ioctl(struct file *filp, unsigned int cmd,
 				   unsigned long arg)
 {
-	struct cros_ec_device *ec = filp->private_data;
+	struct cros_ec_dev *ec = filp->private_data;
 	void __user
 	*argp = (void __user *)arg;
 	switch (cmd) {
@@ -304,7 +308,7 @@ static const struct file_operations fops = {
 static int ec_device_probe(struct platform_device *pdev)
 {
 	int retval = -ENOTTY;
-	struct cros_ec_device *ec = dev_get_drvdata(pdev->dev.parent);
+	struct cros_ec_dev *ec = pdev->dev.platform_data;
 	dev_t devno = MKDEV(ec_major, ec->id);
 
 	/* Instantiate it (and remember the EC) */
@@ -317,8 +321,7 @@ static int ec_device_probe(struct platform_device *pdev)
 		return retval;
 	}
 
-	ec->vdev = device_create(cros_class, NULL, devno,
-			ec, CROS_EC_DEV_NAME "%d", ec->id);
+	ec->vdev = device_create(cros_class, NULL, devno, ec, ec->ec_name);
 	if (IS_ERR(ec->vdev)) {
 		retval = PTR_ERR(ec->vdev);
 		dev_err(&pdev->dev, ": failed to create device\n");
@@ -337,7 +340,7 @@ static int ec_device_probe(struct platform_device *pdev)
 
 static int ec_device_remove(struct platform_device *pdev)
 {
-	struct cros_ec_device *ec = dev_get_drvdata(pdev->dev.parent);
+	struct cros_ec_dev *ec = dev_get_drvdata(pdev->dev.parent);
 	ec_dev_lightbar_remove(ec);
 	ec_dev_sysfs_remove(ec);
 
