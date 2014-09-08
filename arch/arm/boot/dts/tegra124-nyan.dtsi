@@ -451,7 +451,7 @@
 		status = "okay";
 	};
 
-	pwm: pwm {
+	pwm: pwm@7000a000 {
 		status = "okay";
 	};
 
