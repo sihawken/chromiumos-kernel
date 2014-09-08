@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "50075752_732c9ab6",
+        "filename": "arch/arm/boot/dts/rk3288-pinky-rev1.dts",
+        "patchSetId": 2
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1108834
+      },
+      "writtenOn": "2014-09-08T20:04:11Z",
+      "side": 1,
+      "message": "Stupid question: What are these two properties for, doesn\u0027t the gpios property reference already uniquely identify the GPIO?",
+      "revId": "555bb2cb62c315af9b644303b35b6c51e1eea8ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "50075752_73dada85",
+        "filename": "arch/arm/boot/dts/rk3288-pinky-rev1.dts",
+        "patchSetId": 2
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1108834
+      },
+      "writtenOn": "2014-09-08T20:04:11Z",
+      "side": 1,
+      "message": "As an FYI: the latest version sent upstream changes priority to a standard u32 cell, but since there weren\u0027t any functional changes and it hadn\u0027t landed upstream yet, I didn\u0027t bother pulling that update back to our tree.",
+      "revId": "555bb2cb62c315af9b644303b35b6c51e1eea8ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
