@@ -810,4 +810,11 @@
 			     <GIC_PPI 10
 				(GIC_CPU_MASK_SIMPLE(4) | IRQ_TYPE_LEVEL_LOW)>;
 	};
+
+	core_floor_cdev_reaction {
+		compatible = "nvidia,tegra132-core-floor-cdev-reaction";
+		cdev-type = "core-floor";
+
+		#cooling-cells = <2>; /* min followed by max */
+        };
 };
