@@ -1046,8 +1046,8 @@ int thermal_zone_bind_cooling_device(struct thermal_zone_device *tz,
 	cdev->ops->get_max_state(cdev, &max_state);
 
 	/* lower default 0, upper default max_state */
-	lower = lower == THERMAL_NO_LIMIT ? 0 : lower;
-	upper = upper == THERMAL_NO_LIMIT ? max_state : upper;
+	lower = (s32)lower == THERMAL_NO_LIMIT ? 0 : lower;
+	upper = (s32)upper == THERMAL_NO_LIMIT ? max_state : upper;
 
 	if (lower > upper || upper > max_state)
 		return -EINVAL;
