@@ -80,4 +80,14 @@ config ALX
 	  To compile this driver as a module, choose M here.  The module
 	  will be called alx.
 
+config QCA8337_LITE
+	tristate "Qualcomm/Atheros QCA8337 driver for minimal initialization (EXPERIMENTAL)"
+	depends on EXPERIMENTAL
+	select NET_CORE
+	select MII
+	---help---
+	  This driver performs a minimal initialization of the Qualcom/Atheros QCA8337
+
+	  The module will be called qca3887-lite.
+
 endif # NET_VENDOR_ATHEROS
