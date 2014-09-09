@@ -42,7 +42,7 @@
 		status = "okay";
 		clock-frequency = <400000>;
 
-		ec: cros-ec@1e {
+		ec: cros_ec@1e {
 			compatible = "google,cros-ec-i2c";
 			reg = <0x1e>;
 
@@ -51,7 +51,7 @@
 			wakeup-source;
 		};
 
-		sh: cros-ec@1f {
+		sh: cros_sh@1f {
 			compatible = "google,cros-ec-i2c";
 			reg = <0x1f>;
 
