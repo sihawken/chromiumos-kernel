@@ -16,6 +16,24 @@
       "revId": "a78514933847669abe2b76156906f712581a72a9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f0edabca_10326a7a",
+        "filename": "drivers/soc/qcom/qcom_tcsr.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2014-09-09T01:09:41Z",
+      "side": 1,
+      "message": "Agreed - changed to dev_info() in patch set 5",
+      "parentUuid": "50391700_43c9b83a",
+      "revId": "a78514933847669abe2b76156906f712581a72a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
