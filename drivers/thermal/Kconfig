@@ -255,6 +255,15 @@ config ACPI_INT3403_THERMAL
 	  the Intel Thermal Daemon can use this information to allow the user
 	  to select his laptop to run without turning on the fans.
 
+config TEGRA_CORE_DVFS_COOLING
+        tristate "Tegra CORE DVFS thermal reaction driver"
+        depends on THERMAL && TEGRA_DVFS
+        help
+          Enable this to add the ability to automatically adjust the
+          CORE DVFS minimum voltage floor, based on the SoC temperature.
+          As the SoC temperature increases, the minimum voltage floor
+          can decrease, reducing energy consumption.
+
 menu "Texas Instruments thermal drivers"
 source "drivers/thermal/ti-soc-thermal/Kconfig"
 endmenu
