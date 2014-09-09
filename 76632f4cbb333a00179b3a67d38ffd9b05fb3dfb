@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b04973a6_b82c20b7",
+        "filename": "drivers/soc/qcom/Kconfig",
+        "patchSetId": 5
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2014-09-09T01:13:51Z",
+      "side": 1,
+      "message": "useless help. Needs to list specific functions and peripherals - even if it\u0027s an incomplete list.",
+      "revId": "76632f4cbb333a00179b3a67d38ffd9b05fb3dfb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
