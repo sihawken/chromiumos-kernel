@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "10f15fa2_97864ec7",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2014-09-09T21:41:58Z",
+      "side": 1,
+      "message": "ipq807x?  not ipq806x?\n\nAnd if this is correct, should be adding the DT entry to arch/arm/boot/dts/qcom-ipq8064.dtsi instead of a board specific file.",
+      "revId": "9c8bb2d0aae8127f65277da24aa215dcd91caf3b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
