@@ -16,6 +16,24 @@
       "revId": "9c8bb2d0aae8127f65277da24aa215dcd91caf3b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "101a3fb4_c902f571",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1110874
+      },
+      "writtenOn": "2014-09-10T01:31:33Z",
+      "side": 1,
+      "message": "Yes; this is ipq806x, not ipq807x.",
+      "parentUuid": "10f15fa2_97864ec7",
+      "revId": "9c8bb2d0aae8127f65277da24aa215dcd91caf3b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
