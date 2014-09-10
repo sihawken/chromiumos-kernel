@@ -458,6 +458,7 @@
 			linux,code = <KEY_POWER>;
 			debounce-interval = <30>;
 			gpio-key,wakeup;
+			nvidia,pmc-wakeup = <&pmc 0 51 0>;
 		};
 
 		lid {
@@ -466,6 +467,7 @@
 			linux,input-type = <5>; /* EV_SW */
 			linux,code = <0>; /* SW_LID */
 			gpio-key,wakeup;
+			nvidia,pmc-wakeup = <&pmc 0 32 0>;
 		};
 
 		dock {
@@ -474,6 +476,7 @@
 			linux,input-type = <5>; /* EV_SW */
 			linux,code = <5>; /* SW_DOCK */
 			gpio-key,wakeup;
+			nvidia,pmc-wakeup = <&pmc 0 56 0>;
 		};
 
 		volume_down {
