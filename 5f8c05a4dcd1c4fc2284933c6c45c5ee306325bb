@@ -107,6 +107,24 @@
     },
     {
       "key": {
+        "uuid": "f0dbeb36_e6939403",
+        "filename": "drivers/clk/tegra/clk-cbus-shared.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 592,
+      "author": {
+        "id": 1108834
+      },
+      "writtenOn": "2014-09-10T21:39:40Z",
+      "side": 1,
+      "message": "Sorry I wasn\u0027t clear.  I meant if num_parents \u003e 1 and IS_ERR(c), shouldn\u0027t that result in a failure?",
+      "parentUuid": "70029b43_eb69ad31",
+      "revId": "5f8c05a4dcd1c4fc2284933c6c45c5ee306325bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "10807fc3_a14a876b",
         "filename": "drivers/clk/tegra/clk-cbus-shared.c",
         "patchSetId": 5
