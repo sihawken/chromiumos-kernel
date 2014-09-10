@@ -617,4 +617,7 @@
 	status = "okay";
 };
 
+&cpu0 {
+        cpu0-supply = <&vdd_cpu>;
+};
 #include "cros-ec-keyboard.dtsi"
