@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "70029b43_ab8685c6",
+        "filename": "drivers/clk/tegra/clk-cbus-shared.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 506,
+      "author": {
+        "id": 1000314
+      },
+      "writtenOn": "2014-09-10T20:22:16Z",
+      "side": 1,
+      "message": "I think should probably handle this better.",
+      "parentUuid": "50391700_29ed756b",
+      "revId": "5f8c05a4dcd1c4fc2284933c6c45c5ee306325bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "50391700_89f2c147",
         "filename": "drivers/clk/tegra/clk-cbus-shared.c",
         "patchSetId": 5
@@ -30,6 +48,24 @@
       "writtenOn": "2014-09-05T23:06:58Z",
       "side": 1,
       "message": "Potential leak?",
+      "revId": "5f8c05a4dcd1c4fc2284933c6c45c5ee306325bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "90cb8f65_05e5d4ed",
+        "filename": "drivers/clk/tegra/clk-cbus-shared.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 545,
+      "author": {
+        "id": 1000314
+      },
+      "writtenOn": "2014-09-10T20:22:16Z",
+      "side": 1,
+      "message": "agreed",
+      "parentUuid": "50391700_89f2c147",
       "revId": "5f8c05a4dcd1c4fc2284933c6c45c5ee306325bb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "70029b43_eb69ad31",
+        "filename": "drivers/clk/tegra/clk-cbus-shared.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 592,
+      "author": {
+        "id": 1000314
+      },
+      "writtenOn": "2014-09-10T20:22:16Z",
+      "side": 1,
+      "message": "Why? parent_clk \u003d __clk_lookup(parent[0]) and in this case c should be a valid clk, so using it as input[1] makes sense. Am I missing something here?",
+      "parentUuid": "303e63eb_c854c3e1",
+      "revId": "5f8c05a4dcd1c4fc2284933c6c45c5ee306325bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "10807fc3_a14a876b",
         "filename": "drivers/clk/tegra/clk-cbus-shared.c",
         "patchSetId": 5
@@ -70,6 +124,24 @@
     },
     {
       "key": {
+        "uuid": "306bc3de_0cce19ee",
+        "filename": "drivers/clk/tegra/clk-cbus-shared.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 614,
+      "author": {
+        "id": 1000314
+      },
+      "writtenOn": "2014-09-10T20:22:16Z",
+      "side": 1,
+      "message": "agreed",
+      "parentUuid": "10807fc3_a14a876b",
+      "revId": "5f8c05a4dcd1c4fc2284933c6c45c5ee306325bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "303e63eb_08018bd6",
         "filename": "drivers/clk/tegra/clk-cbus-shared.c",
         "patchSetId": 5
@@ -81,6 +153,24 @@
       "writtenOn": "2014-09-05T23:06:58Z",
       "side": 1,
       "message": "Potential leak?",
+      "revId": "5f8c05a4dcd1c4fc2284933c6c45c5ee306325bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "90cb8f65_2513b834",
+        "filename": "drivers/clk/tegra/clk-cbus-shared.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 649,
+      "author": {
+        "id": 1000314
+      },
+      "writtenOn": "2014-09-10T20:22:16Z",
+      "side": 1,
+      "message": "agreed",
+      "parentUuid": "303e63eb_08018bd6",
       "revId": "5f8c05a4dcd1c4fc2284933c6c45c5ee306325bb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
