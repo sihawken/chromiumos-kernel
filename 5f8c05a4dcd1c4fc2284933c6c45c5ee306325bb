@@ -125,6 +125,24 @@
     },
     {
       "key": {
+        "uuid": "70029b43_e61c4485",
+        "filename": "drivers/clk/tegra/clk-cbus-shared.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 592,
+      "author": {
+        "id": 1000314
+      },
+      "writtenOn": "2014-09-10T21:45:20Z",
+      "side": 1,
+      "message": "I see. Yah that situation is being ignored right now but I think it should return a failure.",
+      "parentUuid": "f0dbeb36_e6939403",
+      "revId": "5f8c05a4dcd1c4fc2284933c6c45c5ee306325bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "10807fc3_a14a876b",
         "filename": "drivers/clk/tegra/clk-cbus-shared.c",
         "patchSetId": 5
