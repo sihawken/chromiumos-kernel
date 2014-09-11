@@ -40,6 +40,8 @@ config MALI_MIDGARD_DVFS
 	help
 	  Choose this option to enable DVFS in the Mali Midgard DDK.
 
+source "drivers/gpu/arm/midgard/platform/Kconfig"
+
 config MALI_MIDGARD_RT_PM
 	bool "Enable Runtime power management"
 	depends on MALI_MIDGARD
@@ -171,5 +173,3 @@ config MALI_GPU_TRACEPOINTS
 	select GPU_TRACEPOINTS
 	help
 	  Enables GPU tracepoints using Android trace event definitions.
-
-source "drivers/gpu/arm/midgard/platform/Kconfig"

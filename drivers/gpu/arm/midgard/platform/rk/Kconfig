@@ -1,0 +1,9 @@
+config MALI_DVFS_HELP
+	bool "MALI DVFS HELP"
+	depends on MALI_MIDGARD_DVFS
+	default n
+	select PM_OPP
+	select CPU_FREQ
+	help
+		help to select pm_opp and cpu_freq
+
