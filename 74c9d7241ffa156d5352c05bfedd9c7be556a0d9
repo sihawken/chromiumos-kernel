@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "90cb8f65_96275ca2",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2014-09-11T21:16:49Z",
+      "side": 1,
+      "message": "No bug?",
+      "revId": "74c9d7241ffa156d5352c05bfedd9c7be556a0d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "90b46fdf_5d416f71",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2014-09-11T21:16:49Z",
+      "side": 1,
+      "message": "No way to test this change?  None at all?",
+      "revId": "74c9d7241ffa156d5352c05bfedd9c7be556a0d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "90b46fdf_3d4cbbaa",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2014-09-11T21:16:49Z",
+      "side": 1,
+      "message": "Please cherry-pick with \"git cherry-pick -x\".  That will put the git hash here.",
+      "revId": "74c9d7241ffa156d5352c05bfedd9c7be556a0d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
