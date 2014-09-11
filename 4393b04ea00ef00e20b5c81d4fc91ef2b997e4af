@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "70b9bbd7_a576e952",
+        "filename": "sound/soc/tegra/tegra_rt5677.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1114964
+      },
+      "writtenOn": "2014-09-11T23:38:52Z",
+      "side": 1,
+      "message": "Converted to 22050 and 96000 - both work great\n\nsox asong.wav /tmp/output.wav rate 22050",
+      "parentUuid": "70b9bbd7_82dabb82",
+      "revId": "4393b04ea00ef00e20b5c81d4fc91ef2b997e4af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f0c4cb62_cf122172",
         "filename": "sound/soc/tegra/tegra_rt5677.c",
         "patchSetId": 2
@@ -30,6 +48,24 @@
       "writtenOn": "2014-09-11T22:28:55Z",
       "side": 1,
       "message": "cfreeman\u0027s version of this has the pin inverted, which one is correct?",
+      "revId": "4393b04ea00ef00e20b5c81d4fc91ef2b997e4af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d0c18753_da64a59d",
+        "filename": "sound/soc/tegra/tegra_rt5677.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1114964
+      },
+      "writtenOn": "2014-09-11T23:38:52Z",
+      "side": 1,
+      "message": "PLUG_DET_1V8 signal is active high so I believe no invert should be used here.\n\nevtest says \"1\" when I insert the jack, and \"0\" when remove.",
+      "parentUuid": "f0c4cb62_cf122172",
       "revId": "4393b04ea00ef00e20b5c81d4fc91ef2b997e4af",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
