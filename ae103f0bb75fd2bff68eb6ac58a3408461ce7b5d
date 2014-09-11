@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f0168b8e_b3127b70",
+        "filename": "net/mac80211-3.4/mlme.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 3515,
+      "author": {
+        "id": 1002363
+      },
+      "writtenOn": "2014-09-11T03:33:19Z",
+      "side": 1,
+      "message": "Since this code is identical, you should consider factoring it out into a small helper function.",
+      "revId": "ae103f0bb75fd2bff68eb6ac58a3408461ce7b5d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
