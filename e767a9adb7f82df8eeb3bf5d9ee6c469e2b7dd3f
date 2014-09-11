@@ -16,6 +16,24 @@
       "revId": "e767a9adb7f82df8eeb3bf5d9ee6c469e2b7dd3f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5052f751_522df41a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1000376
+      },
+      "writtenOn": "2014-09-11T05:16:10Z",
+      "side": 1,
+      "message": "Yes, it\u0027s the typo on all patches in this series.\nI will fix it after David review.",
+      "parentUuid": "7088dbe2_f9b4d269",
+      "revId": "e767a9adb7f82df8eeb3bf5d9ee6c469e2b7dd3f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
