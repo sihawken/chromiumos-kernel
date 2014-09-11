@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "70b9bbd7_82dabb82",
+        "filename": "sound/soc/tegra/tegra_rt5677.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1000994
+      },
+      "writtenOn": "2014-09-11T22:28:55Z",
+      "side": 1,
+      "message": "this is different than it was on 124, does this work for non 44.1/48k rates?",
+      "revId": "4393b04ea00ef00e20b5c81d4fc91ef2b997e4af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f0c4cb62_cf122172",
+        "filename": "sound/soc/tegra/tegra_rt5677.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1000994
+      },
+      "writtenOn": "2014-09-11T22:28:55Z",
+      "side": 1,
+      "message": "cfreeman\u0027s version of this has the pin inverted, which one is correct?",
+      "revId": "4393b04ea00ef00e20b5c81d4fc91ef2b997e4af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
