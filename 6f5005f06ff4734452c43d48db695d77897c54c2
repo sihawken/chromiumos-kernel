@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "d0e8a7cd_3f32e37a",
+        "filename": "drivers/mfd/cros_ec.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 397,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2014-09-11T02:40:01Z",
+      "side": 1,
+      "message": "Fixed in a subsequent CL. I would like to keep the CL as is, that\u0027s what I committed to the factory branch. If pain rebasing the factory branch is not an issue, I can squelch some CLs.\n\nI will check what the plan is for upstream. cros_ec_dev.c is not at all in 3.6.17",
+      "parentUuid": "101a3fb4_126b89bb",
+      "revId": "6f5005f06ff4734452c43d48db695d77897c54c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f0dbeb36_37ea08c5",
         "filename": "drivers/mfd/cros_ec.c",
         "patchSetId": 7
@@ -30,6 +48,24 @@
       "writtenOn": "2014-09-11T00:06:52Z",
       "side": 1,
       "message": "Isn\u0027t there an ID allocator in the kernel you should be using?  idr_alloc or something?",
+      "revId": "6f5005f06ff4734452c43d48db695d77897c54c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "101a3fb4_fad68386",
+        "filename": "drivers/mfd/cros_ec.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 433,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2014-09-11T02:40:01Z",
+      "side": 1,
+      "message": "Will do.",
+      "parentUuid": "f0dbeb36_37ea08c5",
       "revId": "6f5005f06ff4734452c43d48db695d77897c54c2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
