@@ -177,7 +177,13 @@ not_angel:
 		@ determine final kernel image address
 		mov	r4, pc
 		and	r4, r4, #0xf8000000
+#ifdef CONFIG_CPU_V7
+		movw	r0, #0x8000	/* required by KERNEL_VRAM_ADDR */
+		movt	r0, #TEXT_OFFSET / 0x10000
+		add	r4, r4, r0
+#else
 		add	r4, r4, #TEXT_OFFSET
+#endif
 #else
 		ldr	r4, =zreladdr
 #endif
@@ -287,7 +293,13 @@ restart:	adr	r0, LC0
 		 * of RAM and hope for the best.
 		 */
 		cmp	r0, #1
+#ifdef CONFIG_CPU_V7
+		movw	r0, #0x8000	/* required by KERNEL_VRAM_ADDR */
+		movt	r0, #TEXT_OFFSET / 0x10000
+		sub	r0, r4, r0
+#else
 		sub	r0, r4, #TEXT_OFFSET
+#endif
 		bic	r0, r0, #1
 		add	r0, r0, #0x100
 		mov	r1, r6

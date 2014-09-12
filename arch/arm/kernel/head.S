@@ -51,8 +51,28 @@
 	.globl	swapper_pg_dir
 	.equ	swapper_pg_dir, KERNEL_RAM_VADDR - PG_DIR_SIZE
 
+/* The number of bits set in TEXT_OFFSET are limited by instruction encoding. */
+#ifdef CONFIG_CPU_V7
+/* The 0x8000 is hard coded and not part of the 16-bits available.
+ * But we need 0x8000 in the mask for the test below.
+ */
+#define PHYS_TEXT_MASK	(0xffff0000 + 0x8000)	/* 16 bits */
+#else
+#define PHYS_TEXT_MASK	0x003f8000		/* 7 bits */
+#endif
+
+#if (TEXT_OFFSET & ~PHYS_TEXT_MASK) != 0
+#error TEXT_OFFSET does not fit in PHYS_TEXT_MASK
+#endif
+
 	.macro	pgtbl, rd, phys
+#ifdef CONFIG_CPU_V7
+	movw	\rd, #0x8000		/* required by KERNEL_VRAM_ADDR */
+	movt	\rd, #TEXT_OFFSET / 0x10000
+	add	\rd, \rd, \phys
+#else
 	add	\rd, \phys, #TEXT_OFFSET
+#endif
 	sub	\rd, \rd, #PG_DIR_SIZE
 	.endm
 
