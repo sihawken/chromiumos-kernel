@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "30b3c3fb_eb8b590c",
+        "filename": "drivers/base/power/domain_governor.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 233,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2014-09-12T20:52:40Z",
+      "side": 1,
+      "message": "I do not think this should have been marked inline as we are taking address of it so compiler will ignore us... Well, dies not matter, it\u0027s upsteram anyway.",
+      "revId": "f2b9e3f6a7c2d1f51b8329dacc280eb3df68c229",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
