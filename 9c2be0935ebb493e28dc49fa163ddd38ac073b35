@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d0c18753_e36a9cb5",
+        "filename": "sound/soc/codecs/rt5677.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 3418,
+      "author": {
+        "id": 1103880
+      },
+      "writtenOn": "2014-09-12T01:57:02Z",
+      "side": 1,
+      "message": "Should be RT5677_LOUT1",
+      "revId": "9c2be0935ebb493e28dc49fa163ddd38ac073b35",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b0bed3c4_f6b41e6a",
+        "filename": "sound/soc/codecs/rt5677.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 3422,
+      "author": {
+        "id": 1103880
+      },
+      "writtenOn": "2014-09-12T01:57:02Z",
+      "side": 1,
+      "message": "Should be RT5677_LOUT1",
+      "revId": "9c2be0935ebb493e28dc49fa163ddd38ac073b35",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f0c4cb62_b4cff963",
+        "filename": "sound/soc/codecs/rt5677.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 3426,
+      "author": {
+        "id": 1103880
+      },
+      "writtenOn": "2014-09-12T01:57:02Z",
+      "side": 1,
+      "message": "Should be RT5677_LOUT1",
+      "revId": "9c2be0935ebb493e28dc49fa163ddd38ac073b35",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
