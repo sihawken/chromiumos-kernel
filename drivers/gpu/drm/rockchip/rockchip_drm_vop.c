@@ -37,6 +37,7 @@
 #include "rockchip_drm_gem.h"
 #include "rockchip_drm_fb.h"
 #include "rockchip_drm_vop.h"
+#include "rockchip_drm_cursor.h"
 
 #define VOP_DEFAULT_FRAMERATE 60
 #define VOP_MAX_WIN_SUPPORT 5
@@ -81,6 +82,8 @@ struct vop_context {
 	struct drm_crtc crtc;
 	struct drm_pending_vblank_event *event;
 	struct drm_plane *primary;
+	struct drm_plane *cursor_plane;
+	struct drm_framebuffer *cursor_fb;
 	struct vop_driver *drv;
 	unsigned int dpms;
 	unsigned int win_mask;
@@ -90,6 +93,8 @@ struct vop_context {
 	struct workqueue_struct *vsync_wq;
 	struct work_struct vsync_work;
 
+	int cursor_x;
+	int cursor_y;
 	/* mutex vsync_ work */
 	struct mutex vsync_mutex;
 	bool vsync_work_pending;
@@ -482,6 +487,77 @@ static void vop_power_off(struct vop_context *ctx)
 	spin_unlock(&ctx->reg_lock);
 
 	vop_clk_disable(ctx);
+}
+
+static int rockchip_crtc_update_cursor(struct drm_crtc *crtc,
+				       struct drm_plane *plane)
+{
+	struct vop_context *ctx = to_vop_ctx(crtc);
+
+	return plane->funcs->update_plane(plane, crtc, ctx->cursor_fb,
+					  ctx->cursor_x, ctx->cursor_y,
+					  ctx->cursor_fb->width,
+					  ctx->cursor_fb->height, 0, 0,
+					  ctx->cursor_fb->width << 16,
+					  ctx->cursor_fb->height << 16);
+}
+
+static int vop_crtc_cursor_set(struct drm_crtc *crtc, struct drm_file *file,
+			       uint32_t handle, uint32_t width,
+			       uint32_t height)
+{
+	struct vop_context *ctx = to_vop_ctx(crtc);
+	struct drm_plane *cursor_plane = ctx->cursor_plane;
+	struct drm_gem_object *obj;
+
+	if (!handle) {
+		cursor_plane->funcs->disable_plane(cursor_plane);
+		if (ctx->cursor_fb)
+			drm_framebuffer_unreference(ctx->cursor_fb);
+		return 0;
+	}
+
+	obj = drm_gem_object_lookup(crtc->dev, file, handle);
+	if (!obj) {
+		DRM_ERROR("failed to lookup gem object.\n");
+		return -EINVAL;
+	}
+
+	if (ctx->cursor_fb) {
+		if (obj != rockchip_fb_get_gem_obj(ctx->cursor_fb, 0)) {
+			drm_framebuffer_unreference(ctx->cursor_fb);
+			ctx->cursor_fb = NULL;
+		}
+	}
+
+	if (!ctx->cursor_fb) {
+		struct drm_mode_fb_cmd2 mode_cmd = { 0 };
+		int cpp = drm_format_plane_cpp(DRM_FORMAT_ARGB8888, 0);
+
+		mode_cmd.width = width;
+		mode_cmd.height = height;
+		mode_cmd.pitches[0] = width * cpp
+		mode_cmd.pixel_format = DRM_FORMAT_ARGB8888;
+		ctx->cursor_fb = rockchip_drm_framebuffer_init(ctx->drm_dev,
+							       &mode_cmd, obj);
+	}
+
+	return rockchip_crtc_update_cursor(crtc, cursor_plane);
+}
+
+static int vop_crtc_cursor_move(struct drm_crtc *crtc, int x, int y)
+{
+	struct vop_context *ctx = to_vop_ctx(crtc);
+	struct drm_plane *cursor_plane = ctx->cursor_plane;
+	struct rockchip_plane *rockchip_plane = to_rockchip_plane(cursor_plane);
+
+	if (!rockchip_plane->enabled)
+		return 0;
+
+	ctx->cursor_x = x;
+	ctx->cursor_y = y;
+
+	return rockchip_crtc_update_cursor(crtc, cursor_plane);
 }
 
 static int rockchip_update_plane(struct drm_plane *plane, struct drm_crtc *crtc,
@@ -988,6 +1064,9 @@ static const struct drm_crtc_funcs rockchip_crtc_funcs = {
 	.set_config = drm_crtc_helper_set_config,
 	.page_flip = rockchip_drm_crtc_page_flip,
 	.destroy = rockchip_drm_crtc_destroy,
+	.cursor_set     = vop_crtc_cursor_set,
+	.cursor_move    = vop_crtc_cursor_move,
+
 };
 
 static void rockchip_vsync_worker(struct work_struct *work)
@@ -1100,8 +1179,14 @@ static int vop_create_crtc(struct vop_context *ctx)
 	for (nr = 1; nr < ROCKCHIP_MAX_PLANE; nr++) {
 		struct drm_plane *plane;
 
-		plane = rockchip_plane_init(ctx, possible_crtcs,
+		if (nr == 1) {
+			plane = rockchip_plane_init(ctx, possible_crtcs,
+					    DRM_PLANE_TYPE_CURSOR);
+			ctx->cursor_plane = plane;
+		} else {
+			plane = rockchip_plane_init(ctx, possible_crtcs,
 					    DRM_PLANE_TYPE_OVERLAY);
+		}
 		if (!plane)
 			return -EINVAL;
 	}
