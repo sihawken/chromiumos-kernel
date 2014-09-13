@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "30b3c3fb_11627c8e",
+        "filename": "drivers/clk/rockchip/clk-rk3188.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1001880
+      },
+      "writtenOn": "2014-09-13T03:20:52Z",
+      "side": 1,
+      "message": "Make this __initconst as mentioned in a previous CL.",
+      "revId": "e77eb1a09568104650af4c5a1d65b7b1883ba4bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "702b7bc3_9783e649",
+        "filename": "drivers/clk/rockchip/clk-rk3188.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 179,
+      "author": {
+        "id": 1001880
+      },
+      "writtenOn": "2014-09-13T03:20:52Z",
+      "side": 1,
+      "message": "Make this __initconst too.",
+      "revId": "e77eb1a09568104650af4c5a1d65b7b1883ba4bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "702b7bc3_f787c253",
+        "filename": "drivers/clk/rockchip/clk-rk3288.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1001880
+      },
+      "writtenOn": "2014-09-13T03:20:52Z",
+      "side": 1,
+      "message": "Make this __initconst too.",
+      "revId": "e77eb1a09568104650af4c5a1d65b7b1883ba4bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
