@@ -576,6 +576,87 @@ static const struct v4l2_ctrl_ops rk3288_vpu_dec_ctrl_ops = {
 	.s_ctrl = rk3288_vpu_dec_s_ctrl,
 };
 
+static int rk3288_vpu_dec_s_h264_ctrl(struct v4l2_ctrl *ctrl)
+{
+	if (ctrl->store)
+		return 0;
+
+	switch (ctrl->id) {
+	case V4L2_CID_MPEG_VIDEO_H264_SPS: {
+		struct v4l2_ctrl_h264_sps *sps = ctrl->p_new.p_h264_sps;
+		/* TODO */
+		break;
+	}
+
+	case V4L2_CID_MPEG_VIDEO_H264_PPS: {
+		struct v4l2_ctrl_h264_pps *pps = ctrl->p_new.p_h264_pps;
+		/* TODO */
+		break;
+	}
+
+	case V4L2_CID_MPEG_VIDEO_H264_SCALING_MATRIX: {
+		struct v4l2_ctrl_h264_scaling_matrix *mtrx =
+			ctrl->p_new.p_h264_scal_mtrx;
+		/* TODO */
+		break;
+	}
+
+	case V4L2_CID_MPEG_VIDEO_H264_SLICE_PARAM: {
+		struct v4l2_ctrl_h264_slice_param *slice_param;
+		int slice_no;
+
+		for (slice_no = 0; slice_no < ctrl->elems; ++slice_no) {
+			slice_param = &ctrl->p_new.p_h264_slice_param[slice_no];
+			/* TODO */
+		}
+		break;
+	}
+
+	case V4L2_CID_MPEG_VIDEO_H264_DECODE_PARAM: {
+		struct v4l2_ctrl_h264_decode_param *dec_param =
+			ctrl->p_new.p_h264_decode_param;
+		/* TODO */
+		break;
+	}
+	}
+
+	return 0;
+}
+
+static const struct v4l2_ctrl_ops rk3288_vpu_dec_h264_ctrl_ops = {
+	.s_ctrl = rk3288_vpu_dec_s_h264_ctrl,
+};
+
+#define MAX_SLICES_PER_FRAME 16
+static struct v4l2_ctrl_config h264_dec_controls[] = {
+	{
+	       .ops = &rk3288_vpu_dec_h264_ctrl_ops,
+	       .id = V4L2_CID_MPEG_VIDEO_H264_SPS,
+	       .max_stores = VIDEO_MAX_FRAME,
+	},
+	{
+	       .ops = &rk3288_vpu_dec_h264_ctrl_ops,
+	       .id = V4L2_CID_MPEG_VIDEO_H264_PPS,
+	       .max_stores = VIDEO_MAX_FRAME,
+	},
+	{
+	       .ops = &rk3288_vpu_dec_h264_ctrl_ops,
+	       .id = V4L2_CID_MPEG_VIDEO_H264_SCALING_MATRIX,
+	       .max_stores = VIDEO_MAX_FRAME,
+	},
+	{
+	       .ops = &rk3288_vpu_dec_h264_ctrl_ops,
+	       .id = V4L2_CID_MPEG_VIDEO_H264_SLICE_PARAM,
+	       .dims = { MAX_SLICES_PER_FRAME },
+	       .max_stores = VIDEO_MAX_FRAME,
+	},
+	{
+	       .ops = &rk3288_vpu_dec_h264_ctrl_ops,
+	       .id = V4L2_CID_MPEG_VIDEO_H264_DECODE_PARAM,
+	       .max_stores = VIDEO_MAX_FRAME,
+	},
+};
+
 /* Get cropping information */
 static int vidioc_g_crop(struct file *file, void *priv, struct v4l2_crop *cr)
 {
@@ -945,6 +1026,16 @@ int rk3288_vpu_dec_ctrls_setup(struct rk3288_vpu_ctx *ctx)
 		if (controls[i].is_volatile && ctx->ctrls[i])
 			ctx->ctrls[i]->flags |= V4L2_CTRL_FLAG_VOLATILE;
 	}
+
+	for (i = 0; i < ARRAY_SIZE(h264_dec_controls); ++i) {
+		v4l2_ctrl_new_custom(&ctx->ctrl_handler, &h264_dec_controls[i],
+					NULL);
+	}
+	if (ctx->ctrl_handler.error) {
+		vpu_err("Failed registering H264 decode controls\n");
+		return ctx->ctrl_handler.error;
+	}
+
 	return 0;
 }
 
