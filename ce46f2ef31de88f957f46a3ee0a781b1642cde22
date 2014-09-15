@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f0c4cb62_f9fcf34d",
+        "filename": "arch/arm/Makefile",
+        "patchSetId": 3
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2014-09-15T07:44:04Z",
+      "side": 1,
+      "message": "You probably have to move 8960 too, since one kernel can be built for both systems and thus will override the offset again.",
+      "revId": "ce46f2ef31de88f957f46a3ee0a781b1642cde22",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
