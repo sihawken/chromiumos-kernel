@@ -16,6 +16,24 @@
       "revId": "ce46f2ef31de88f957f46a3ee0a781b1642cde22",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d06fc739_0ad09f65",
+        "filename": "arch/arm/Makefile",
+        "patchSetId": 3
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2014-09-15T19:47:14Z",
+      "side": 1,
+      "message": "I\u0027m willing to move any of them....but I can only test CONFIG_ARCH_MSM8X60. Is that ok?",
+      "parentUuid": "f0c4cb62_f9fcf34d",
+      "revId": "ce46f2ef31de88f957f46a3ee0a781b1642cde22",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
