@@ -22,6 +22,24 @@
       "revId": "d2b821bff7ac9a85836943bfaa948823afcfc8a3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "90c0ef69_efec6170",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2014-09-16T21:15:59Z",
+      "side": 1,
+      "message": "I\u0027m still going by the rule that CHROMIUM means that this is somehow not suitable for upstream and will be carried locally in the next kernel rebase.\n\n...in this case this patch will eventually go upstream.",
+      "parentUuid": "d0b427fe_b649187b",
+      "revId": "d2b821bff7ac9a85836943bfaa948823afcfc8a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
