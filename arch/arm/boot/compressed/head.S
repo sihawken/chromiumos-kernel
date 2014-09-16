@@ -11,6 +11,9 @@
 #include <linux/linkage.h>
 #include <asm/assembler.h>
 
+#undef TEXT_OFFSET
+#define TEXT_OFFSET CONFIG_TEXT_OFFSET
+
 	.arch	armv7-a
 /*
  * Debugging stuff

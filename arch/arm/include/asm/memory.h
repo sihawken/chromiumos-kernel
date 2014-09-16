@@ -33,6 +33,11 @@
 /* PAGE_OFFSET - the virtual address of the start of the kernel image */
 #define PAGE_OFFSET		UL(CONFIG_PAGE_OFFSET)
 
+/* TEXT_OFFSET - the physical address where the kernel text starts relative
+ * to PAGE_OFFSET. KERNEL_VRAM_ADDR constrains TEXT_OFFSET.
+ */
+#define TEXT_OFFSET		UL(CONFIG_TEXT_OFFSET)
+
 #ifdef CONFIG_MMU
 
 /*
@@ -52,10 +57,10 @@
  * and PAGE_OFFSET - it must be within 32MB of the kernel text.
  */
 #ifndef CONFIG_THUMB2_KERNEL
-#define MODULES_VADDR		(PAGE_OFFSET - SZ_16M)
+#define MODULES_VADDR	(PAGE_OFFSET - SZ_16M)
 #else
 /* smaller range for Thumb-2 symbols relocation (2^24)*/
-#define MODULES_VADDR		(PAGE_OFFSET - SZ_8M)
+#define MODULES_VADDR	(PAGE_OFFSET - SZ_8M)
 #endif
 
 #if TASK_SIZE > MODULES_VADDR

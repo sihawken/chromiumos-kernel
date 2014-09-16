@@ -1588,6 +1588,16 @@ config PAGE_OFFSET
 	default 0x80000000 if VMSPLIT_2G
 	default 0xC0000000
 
+config TEXT_OFFSET
+	hex
+	default 0x00108000 if PM_H1940
+	default 0x00028000 if ARCH_CLPS711X
+	default 0x00208000 if ARCH_SA1100
+	default 0x00208000 if ARCH_MSM7X30
+	default 0x00208000 if ARCH_MSM8X60
+	default 0x00208000 if ARCH_MSM8960
+	default 0x00008000
+
 config NR_CPUS
 	int "Maximum number of CPUs (2-32)"
 	range 2 32
