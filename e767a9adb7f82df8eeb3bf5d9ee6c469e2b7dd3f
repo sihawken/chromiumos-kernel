@@ -34,6 +34,40 @@
       "revId": "e767a9adb7f82df8eeb3bf5d9ee6c469e2b7dd3f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "10479fed_be7319f4",
+        "filename": "drivers/thermal/tegra_soctherm.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2014-09-17T22:46:22Z",
+      "side": 1,
+      "message": "This is pretty excessive. Do you really need two defines for every bit in this register?",
+      "revId": "e767a9adb7f82df8eeb3bf5d9ee6c469e2b7dd3f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "503d974b_20d12a8d",
+        "filename": "drivers/thermal/tegra_soctherm.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 679,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2014-09-17T22:46:22Z",
+      "side": 1,
+      "message": "This is just a large mask in the end, so you can probably just create an FOO_IGNORE_MASK instead of defining every single bit above and using many of them here.",
+      "revId": "e767a9adb7f82df8eeb3bf5d9ee6c469e2b7dd3f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
