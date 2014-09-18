@@ -68,6 +68,24 @@
       "revId": "e767a9adb7f82df8eeb3bf5d9ee6c469e2b7dd3f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "10479fed_d830750a",
+        "filename": "drivers/thermal/tegra_soctherm.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 679,
+      "author": {
+        "id": 1000376
+      },
+      "writtenOn": "2014-09-18T03:18:20Z",
+      "side": 1,
+      "message": "yes, it make sense, will do it something like:\n#define FOO_IGNORE_MASK xxxx\nst \u0026\u003d ~FOO_IGNORE_MASK;\nand then, also can remove the defines which you mentioned above.",
+      "parentUuid": "503d974b_20d12a8d",
+      "revId": "e767a9adb7f82df8eeb3bf5d9ee6c469e2b7dd3f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
