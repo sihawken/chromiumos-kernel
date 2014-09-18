@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "906aaf64_adf6893a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000298
+      },
+      "writtenOn": "2014-09-18T21:29:29Z",
+      "side": 1,
+      "message": "This is an upstream commit, so please prefix this with UPSTREAM:",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 8
+      },
+      "revId": "0521dd1c88cdfb1ab07979378abf16b41e32d3df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f0712b54_5689aa9e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1000298
+      },
+      "writtenOn": "2014-09-18T21:29:29Z",
+      "side": 1,
+      "message": "Make sure to use -x option when you cherry pick this commit so it puts the following line in the commit message for upstream cherry-picks : \n\n(cherry picked from commit 0c5ff0ef80c2561ef20721299ecfc39c5a42f694)",
+      "revId": "0521dd1c88cdfb1ab07979378abf16b41e32d3df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
