@@ -47,7 +47,9 @@ static unsigned int cap_method;
 
 static struct tegra_sysedp_corecap *cur_corecap;
 static struct clk *emc_cap_clk;
+/* HACK: disable capping gpu by now
 static struct clk *gpu_cap_clk;
+*/
 static struct pm_qos_request cpupwr_qos;
 static unsigned int cpu_power_balance;
 static unsigned int force_gpu_pri;
@@ -100,11 +102,13 @@ static void apply_caps(struct tegra_sysedp_devcap *devcap)
 		do_trace = 1;
 	}
 
+/* HACK: disable capping gpu by now
 	if (new.gpu != cur_caps.gpu) {
 		r = clk_set_rate(gpu_cap_clk, new.gpu * 1000);
 		WARN_ON(r && (r != -ENOENT));
 		do_trace = 1;
 	}
+*/
 
 	if (do_trace)
 		trace_sysedp_dynamic_capping(new.cpupwr, new.gpu,
@@ -430,11 +434,13 @@ static int init_clks(struct platform_device *pdev)
 	if (IS_ERR(emc_cap_clk))
 		return -ENODEV;
 
+/* HACK: disable capping gpu by now
 	gpu_cap_clk = clk_get_sys("battery_edp", "gpu");
 	if (IS_ERR(gpu_cap_clk)) {
 		clk_put(emc_cap_clk);
 		return -ENODEV;
 	}
+*/
 
 	return 0;
 }
