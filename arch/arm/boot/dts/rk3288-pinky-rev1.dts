@@ -278,6 +278,12 @@
 		pinctrl-0 = <&ec_int>;
 		reg = <0>;
 
+		charger: gpio-charger {
+			compatible = "gpio-charger";
+			charger-type = "mains";
+			gpios = <&gpio0 8 GPIO_ACTIVE_HIGH>;
+		};
+
 		i2c20: i2c-tunnel {
 			compatible = "google,cros-ec-i2c-tunnel";
 			google,remote-bus = <0>;
