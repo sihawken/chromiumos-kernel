@@ -120,6 +120,39 @@ static const struct st_pwm_regulator_pdata b2105_info = {
 
 static const struct of_device_id st_pwm_of_match[] = {
 	{ .compatible = "st,b2105-pwm-regulator", .data = &b2105_info, },
+    { },
+};
+
+static struct st_pwm_voltages rk3288_duty_cycle_table[] = {
+       { .uV = 1386000, .dutycycle = 0,  },
+       { .uV = 1350000, .dutycycle = 7, },
+       { .uV = 1300000, .dutycycle = 16, },
+       { .uV = 1250000, .dutycycle = 26, },
+       { .uV = 1200000, .dutycycle = 35, },
+       { .uV = 1150000, .dutycycle = 45, },
+       { .uV = 1100000, .dutycycle = 54, },
+       { .uV = 1050000, .dutycycle = 64, },
+       { .uV = 1000000, .dutycycle = 73, },
+       { .uV =  950000, .dutycycle = 82, },
+};
+
+static const struct regulator_desc rk3288_desc = {
+       .name           = "rk3288-pwm-regulator",
+       .ops            = &st_pwm_regulator_voltage_ops,
+       .type           = REGULATOR_VOLTAGE,
+       .owner          = THIS_MODULE,
+       .n_voltages     = ARRAY_SIZE(rk3288_duty_cycle_table),
+       .supply_name    = "vdd_log",
+};
+
+static const struct st_pwm_regulator_pdata rk3288_info = {
+       .desc             = &rk3288_desc,
+       .duty_cycle_table = rk3288_duty_cycle_table,
+};
+
+static const struct of_device_id st_pwm_of_match[] = {
+	{ .compatible = "st,b2105-pwm-regulator", .data = &b2105_info, },
+	{ .compatible = "rockchip,rk3288-pwm-regulator", .data = &rk3288_info, },
 	{ },
 };
 MODULE_DEVICE_TABLE(of, st_pwm_of_match);
@@ -188,3 +221,7 @@ MODULE_LICENSE("GPL");
 MODULE_AUTHOR("Lee Jones <lee.jones@linaro.org>");
 MODULE_DESCRIPTION("ST PWM Regulator Driver");
 MODULE_ALIAS("platform:st_pwm-regulator");
+<<<<<<< HEAD
+=======
+
+>>>>>>> 097e2b3... TEST-ONLY: TEST-ONLY: apply ddr patches
