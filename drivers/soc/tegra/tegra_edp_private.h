@@ -71,6 +71,14 @@ struct tegra_edp {
 	struct tegra_edp_limits *edp_limits;
 	int edp_limits_size;
 
+	struct tegra_system_edp_entry *power_edp_limits;
+	int power_edp_limits_size;
+	int power_caps_size;
+	struct tegra_system_edp_entry *def_power_edp_limits;
+	int def_power_edp_limits_size;
+	unsigned int power_edp_freq_limit;
+	unsigned int power_edp_cpupwr;
+
 	unsigned int regulator_cur;
 	/* Value to subtract from regulator current limit */
 	unsigned int edp_reg_override_ma;
