@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7021bb30_42f0e36c",
+        "filename": "drivers/input/touchscreen/atmel_mxt_ts.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1195,
+      "author": {
+        "id": 1000298
+      },
+      "writtenOn": "2014-09-22T22:02:37Z",
+      "side": 1,
+      "message": "This reports the distance only if TOUCH_STATUS_DETECT. Doesn\u0027t that mean this will only be reported when there\u0027s already a touch down?\n\nIt looks like from this placement of these lines that this will only report distance at the same time we are reporting X,Y data and pressure.",
+      "range": {
+        "startLine": 1194,
+        "startChar": 1,
+        "endLine": 1195,
+        "endChar": 34
+      },
+      "revId": "74a8ff6c6981ab9ee64fe1e4eb6c30085f598342",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7021bb30_e20017a0",
+        "filename": "drivers/input/touchscreen/atmel_mxt_ts.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1203,
+      "author": {
+        "id": 1000298
+      },
+      "writtenOn": "2014-09-22T22:02:37Z",
+      "side": 1,
+      "message": "It looks like to me that this would set NOT_DETECTABLE whenever there\u0027s a finger lift, and given where you\u0027ve put this input_report_abs, it does this on the *previous* slot that was reported instead of the current slot for this input id.\n\nThis is almost certainly not what you want.",
+      "revId": "74a8ff6c6981ab9ee64fe1e4eb6c30085f598342",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
