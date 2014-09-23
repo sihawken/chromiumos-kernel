@@ -25,6 +25,24 @@
     },
     {
       "key": {
+        "uuid": "901c6ffc_c86e4dcb",
+        "filename": "drivers/input/touchscreen/atmel_mxt_ts.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1195,
+      "author": {
+        "id": 1001126
+      },
+      "writtenOn": "2014-09-23T04:10:30Z",
+      "side": 1,
+      "message": "Currently Atmel could report one hovering finger only, and way we could tell is from its type of touch which indicates if it is a hovering finger or not. Please see my revised commit message.",
+      "parentUuid": "7021bb30_42f0e36c",
+      "revId": "74a8ff6c6981ab9ee64fe1e4eb6c30085f598342",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7021bb30_e20017a0",
         "filename": "drivers/input/touchscreen/atmel_mxt_ts.c",
         "patchSetId": 2
@@ -36,6 +54,24 @@
       "writtenOn": "2014-09-22T22:02:37Z",
       "side": 1,
       "message": "It looks like to me that this would set NOT_DETECTABLE whenever there\u0027s a finger lift, and given where you\u0027ve put this input_report_abs, it does this on the *previous* slot that was reported instead of the current slot for this input id.\n\nThis is almost certainly not what you want.",
+      "revId": "74a8ff6c6981ab9ee64fe1e4eb6c30085f598342",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7021bb30_655f31a0",
+        "filename": "drivers/input/touchscreen/atmel_mxt_ts.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1203,
+      "author": {
+        "id": 1001126
+      },
+      "writtenOn": "2014-09-23T04:10:30Z",
+      "side": 1,
+      "message": "Ah.. my bad.. :-) Yes, I should report input_mt_slot first.",
+      "parentUuid": "7021bb30_e20017a0",
       "revId": "74a8ff6c6981ab9ee64fe1e4eb6c30085f598342",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
