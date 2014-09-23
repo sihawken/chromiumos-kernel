@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "30bca331_8936adcf",
+        "filename": "arch/arm/boot/dts/rk3288-pinky-rev2.dts",
+        "patchSetId": 1
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1000153
+      },
+      "writtenOn": "2014-09-23T20:39:03Z",
+      "side": 1,
+      "message": "rev 2",
+      "range": {
+        "startLine": 2,
+        "startChar": 27,
+        "endLine": 2,
+        "endChar": 28
+      },
+      "revId": "ba8e864674df959e48151d49e40d820bfb320080",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
