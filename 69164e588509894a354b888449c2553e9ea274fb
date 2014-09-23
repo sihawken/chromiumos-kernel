@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7021bb30_18d57c55",
+        "filename": "drivers/base/dma-mapping.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 314,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-09-23T13:34:13Z",
+      "side": 1,
+      "message": "Note:  The \"\u0026\" here is correct, but not in the upstream patch, because chromeos-3.14 does not have:\n\ncommit f6f8ed47353597dcb895eb4a15a28af657392e72\nmm/vmalloc.c: clean up map_vm_area third argument\n\nNext time, can you please mention cherry-pick fixes like this in the commit message ;-)?",
+      "range": {
+        "startLine": 314,
+        "startChar": 29,
+        "endLine": 314,
+        "endChar": 35
+      },
+      "revId": "69164e588509894a354b888449c2553e9ea274fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
