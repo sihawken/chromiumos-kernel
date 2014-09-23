@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d01507f5_9435390f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2014-09-23T23:05:13Z",
+      "side": 1,
+      "message": "You should probably drop my notes :)  They\u0027re not very useful here.",
+      "revId": "f140881adacb2fb27e62619b07a5a7a89fb93c40",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
