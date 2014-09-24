@@ -16,6 +16,24 @@
       "revId": "ec6980b0db7a05fb729ea36f9a9408951c56b7a8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "30bca331_bdee42d5",
+        "filename": "drivers/input/mouse/elan_i2c.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 703,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2014-09-24T04:01:26Z",
+      "side": 1,
+      "message": "Right. And I am not sure it is worth it as you can simply have userspace do unbind/bind via sysfs after flashing new firmware.",
+      "parentUuid": "7080db79_90b52266",
+      "revId": "ec6980b0db7a05fb729ea36f9a9408951c56b7a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
