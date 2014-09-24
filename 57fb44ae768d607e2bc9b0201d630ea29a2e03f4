@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b0a7b322_eec5bf47",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_edp_core.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 517,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-09-24T05:30:56Z",
+      "side": 1,
+      "message": "Where is this freed?",
+      "range": {
+        "startLine": 517,
+        "startChar": 14,
+        "endLine": 517,
+        "endChar": 21
+      },
+      "revId": "57fb44ae768d607e2bc9b0201d630ea29a2e03f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
