@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7080db79_90b52266",
+        "filename": "drivers/input/mouse/elan_i2c.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 703,
+      "author": {
+        "id": 1000298
+      },
+      "writtenOn": "2014-09-24T03:00:58Z",
+      "side": 1,
+      "message": "You know, it\u0027s possible (although rare) that a firmware update may change device parameters too, so you might want to elan_query_device_parameters here as well, but once you do that, you\u0027d have to start talking about tearing down the input device before a firmware update and recreating it here...",
+      "revId": "ec6980b0db7a05fb729ea36f9a9408951c56b7a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
