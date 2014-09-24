@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "3063c3c5_208a50cd",
+        "filename": "arch/arm64/boot/dts/tegra132.dtsi",
+        "patchSetId": 2
+      },
+      "lineNbr": 449,
+      "author": {
+        "id": 1000298
+      },
+      "writtenOn": "2014-09-24T19:19:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "30bca331_8e098ec0",
+      "revId": "4c484bb0854c269d9159660271a3f0c736b339cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d01507f5_6fba4af8",
         "filename": "arch/arm64/boot/dts/tegra132.dtsi",
         "patchSetId": 2
@@ -30,6 +48,24 @@
       "writtenOn": "2014-09-23T23:12:42Z",
       "side": 1,
       "message": "Looks like this is based on an old version of the series.  Mailboxes are now specified with the common mailbox binding, i.e. \"mboxes\" and \"mbox-names\".",
+      "revId": "4c484bb0854c269d9159660271a3f0c736b339cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f08beba0_17010ca2",
+        "filename": "arch/arm64/boot/dts/tegra132.dtsi",
+        "patchSetId": 2
+      },
+      "lineNbr": 450,
+      "author": {
+        "id": 1000298
+      },
+      "writtenOn": "2014-09-24T19:19:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d01507f5_6fba4af8",
       "revId": "4c484bb0854c269d9159660271a3f0c736b339cf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "f08beba0_77f0906d",
+        "filename": "arch/arm64/boot/dts/tegra132.dtsi",
+        "patchSetId": 2
+      },
+      "lineNbr": 457,
+      "author": {
+        "id": 1000298
+      },
+      "writtenOn": "2014-09-24T19:19:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d01507f5_af92a28f",
+      "revId": "4c484bb0854c269d9159660271a3f0c736b339cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d01507f5_6f888a64",
         "filename": "arch/arm64/boot/dts/tegra132.dtsi",
         "patchSetId": 2
@@ -64,6 +118,24 @@
       "writtenOn": "2014-09-23T23:12:42Z",
       "side": 1,
       "message": "Need \"mboxes\" and \"mbox-names\" here.",
+      "revId": "4c484bb0854c269d9159660271a3f0c736b339cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f08beba0_97ed1c97",
+        "filename": "arch/arm64/boot/dts/tegra132.dtsi",
+        "patchSetId": 2
+      },
+      "lineNbr": 464,
+      "author": {
+        "id": 1000298
+      },
+      "writtenOn": "2014-09-24T19:19:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d01507f5_6f888a64",
       "revId": "4c484bb0854c269d9159660271a3f0c736b339cf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
