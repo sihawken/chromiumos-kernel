@@ -62,6 +62,16 @@
 	                                reg = <0x55>;
 	                                battery-name = "battery";
 	                        };
+
+				battery_charger: bq24773@d4 {
+					compatible = "ti,bq24773";
+					reg = <0xd4>;
+					ti,dac-ichg = <2240>;
+					ti,dac-v = <9008>;
+					ti,dac-minsv = <4608>;
+					ti,dac-iin = <4992>;
+					ti,wdt-refresh-timeout = <40>;
+				};
 	                };
 		};
 
