@@ -16,6 +16,24 @@
       "revId": "4d9b1a8c17acf4e793a703dab6a755cbff89503a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "70db7bad_3da387cf",
+        "filename": "arch/arm64/kernel/psci.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 532,
+      "author": {
+        "id": 1000335
+      },
+      "writtenOn": "2014-09-26T05:34:05Z",
+      "side": 1,
+      "message": "Please reference this one. This is the cpu_suspend interface and the argument is an index which means the power saving state you wants the CPU in.\nhttps://chromium-review.googlesource.com/#/c/219265/1\n\nThen this one.\nhttps://chromium-review.googlesource.com/#/c/219264/1\n\nWe need to define all the power state we want to support in both idle \u0026 sleep case. Note, we may not support all the state when idle. There is a separate property that describes the CPU idle states. E.g. clock gate or retention state.\n\nFor sleep, it usually would be the last state of psci_power_state. Then it\u0027s the argument that we need to pass to cpu_suspend when system sleep.",
+      "parentUuid": "108f9fae_f2a91067",
+      "revId": "4d9b1a8c17acf4e793a703dab6a755cbff89503a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
