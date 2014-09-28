@@ -7,6 +7,7 @@
  */
 
 #include <linux/of.h>
+#include <linux/pm_runtime.h>
 
 #include "mali_kbase_rk.h"
 
@@ -24,10 +25,17 @@ static int kbase_rk_power_on_callback(struct kbase_device *kbdev)
 		return ret;
 	}
 
+	ret = pm_runtime_resume(kbdev->dev);
+	if (ret < 0) {
+		clk_disable(kbase_rk->clk);
+		dev_err(kbdev->dev, "pm_runtime_resume failed (%d)\n", ret);
+		return ret;
+	}
+
 	kbase_rk->is_powered = true;
 	KBASE_TIMELINE_GPU_POWER(kbdev, 1);
 
-	return 0;
+	return (ret == 1) ? 0 : 1;
 }
 
 static void kbase_rk_power_off_callback(struct kbase_device *kbdev)
@@ -37,6 +45,7 @@ static void kbase_rk_power_off_callback(struct kbase_device *kbdev)
 	if (!kbase_rk->is_powered)
 		return;
 
+	pm_runtime_suspend(kbdev->dev);
 	clk_disable(kbase_rk->clk);
 	kbase_rk->is_powered = false;
 	KBASE_TIMELINE_GPU_POWER(kbdev, 0);
@@ -140,10 +149,10 @@ static ssize_t set_clock(struct device *dev, struct device_attribute *attr,
 static ssize_t show_available_frequencies(struct device *dev,
 			struct device_attribute *attr, char *buf)
 {
-	ssize_t ret = 0;
-	u32 i;
 	struct kbase_device *kbdev = dev_get_drvdata(dev);
 	struct kbase_rk *kbase_rk = kbdev->platform_context;
+	ssize_t ret = 0;
+	u32 i;
 
 	for (i = 0; i < kbase_rk->fv_table_length; i++) {
 		ret += scnprintf(buf + ret, PAGE_SIZE - ret,
@@ -193,6 +202,7 @@ static int kbase_rk_create_sysfs_file(struct kbase_device *kbdev)
 	}
 
 	return 0;
+
 err_remove_available_frequencies:
 	device_remove_file(kbdev->dev, &dev_attr_available_frequencies);
 err_remove_clock:
@@ -207,7 +217,6 @@ void kbase_rk_remove_sysfs_file(struct kbase_device *kbdev)
 	device_remove_file(kbdev->dev, &dev_attr_available_frequencies);
 	device_remove_file(kbdev->dev, &dev_attr_memory);
 }
-
 #else
 static inline int kbase_rk_create_sysfs_file(struct kbase_device *kbdev)
 {
@@ -302,7 +311,16 @@ static mali_bool kbase_rk_platform_init(struct kbase_device *kbdev)
 	if (ret)
 		goto unprepare_clk;
 
+	/*
+	 * enable runtime earlier here than
+	 * kbdev->pm.callback_power_runtime_init,so
+	 * the kbase_pm_register_access_enable would
+	 * call power_on_callback successfully
+	 */
+	pm_runtime_enable(kbdev->dev);
+
 	return MALI_TRUE;
+
 unprepare_clk:
 	clk_unprepare(kbase_rk->clk);
 	return MALI_FALSE;
@@ -314,6 +332,7 @@ static void kbase_rk_platform_term(struct kbase_device *kbdev)
 
 	clk_unprepare(kbase_rk->clk);
 	kbase_rk_remove_sysfs_file(kbdev);
+	pm_runtime_disable(kbdev->dev);
 	kbdev->platform_context = NULL;
 }
 
