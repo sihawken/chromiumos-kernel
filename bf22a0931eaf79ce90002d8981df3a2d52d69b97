@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "70db7bad_581c89ca",
+        "filename": "arch/arm/boot/dts/rk3288-pinky-rev2.dts",
+        "patchSetId": 2
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1114394
+      },
+      "writtenOn": "2014-09-28T03:26:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "70db7bad_c952719c",
+      "revId": "bf22a0931eaf79ce90002d8981df3a2d52d69b97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b0a7b322_0eb76b0f",
         "filename": "arch/arm/boot/dts/rk3288-pinky-rev2.dts",
         "patchSetId": 2
@@ -36,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "70db7bad_b8b94568",
+        "filename": "arch/arm/boot/dts/rk3288-pinky-rev2.dts",
+        "patchSetId": 2
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1114394
+      },
+      "writtenOn": "2014-09-28T03:26:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b0a7b322_0eb76b0f",
+      "revId": "bf22a0931eaf79ce90002d8981df3a2d52d69b97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "90d62f81_caaee36c",
         "filename": "arch/arm/boot/dts/rk3288-pinky-rev2.dts",
         "patchSetId": 2
@@ -47,6 +83,24 @@
       "writtenOn": "2014-09-24T04:04:15Z",
       "side": 1,
       "message": "should we add tpm here?",
+      "revId": "bf22a0931eaf79ce90002d8981df3a2d52d69b97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b0a7b322_eade4276",
+        "filename": "arch/arm/boot/dts/rk3288-pinky-rev2.dts",
+        "patchSetId": 2
+      },
+      "lineNbr": 436,
+      "author": {
+        "id": 1114394
+      },
+      "writtenOn": "2014-09-28T03:26:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "90d62f81_caaee36c",
       "revId": "bf22a0931eaf79ce90002d8981df3a2d52d69b97",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
