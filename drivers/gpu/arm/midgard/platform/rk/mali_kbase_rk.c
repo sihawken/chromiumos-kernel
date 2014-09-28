@@ -8,10 +8,11 @@
 
 #include <linux/cpufreq.h>
 #include <linux/pm_opp.h>
+#include <linux/pm_runtime.h>
 
 #include "mali_kbase_rk.h"
 
-static struct cpufreq_frequency_table *mali_freq_table;
+kbase_platform_funcs_conf kbase_rk_platform_funcs;
 
 static int kbase_rk_power_on_callback(struct kbase_device *kbdev)
 {
@@ -27,10 +28,17 @@ static int kbase_rk_power_on_callback(struct kbase_device *kbdev)
 		return ret;
 	}
 
+	ret = pm_runtime_resume(kbdev->dev);
+	if (ret < 0) {
+		clk_disable(kbase_rk->clk);
+		dev_err(kbdev->dev, "pm_runtime_resume failed (%d)\n", ret);
+		return ret;
+	}
+
 	kbase_rk->is_powered = true;
 	KBASE_TIMELINE_GPU_POWER(kbdev, 1);
 
-	return 0;
+	return (ret == 1) ? 0 : 1;
 }
 
 static void kbase_rk_power_off_callback(struct kbase_device *kbdev)
@@ -40,6 +48,7 @@ static void kbase_rk_power_off_callback(struct kbase_device *kbdev)
 	if (!kbase_rk->is_powered)
 		return;
 
+	pm_runtime_suspend(kbdev->dev);
 	clk_disable(kbase_rk->clk);
 	kbase_rk->is_powered = false;
 	KBASE_TIMELINE_GPU_POWER(kbdev, 0);
@@ -117,8 +126,7 @@ static ssize_t show_clock(struct device *dev,
 	struct kbase_device *kbdev = dev_get_drvdata(dev);
 	struct kbase_rk *kbase_rk = kbdev->platform_context;
 
-	return scnprintf(buf, PAGE_SIZE,
-		"%lu\n", clk_get_rate(kbase_rk->clk));
+	return scnprintf(buf, PAGE_SIZE, "%lu\n", clk_get_rate(kbase_rk->clk));
 }
 
 static ssize_t set_clock(struct device *dev, struct device_attribute *attr,
@@ -133,6 +141,9 @@ static ssize_t set_clock(struct device *dev, struct device_attribute *attr,
 	if (ret)
 		return ret;
 
+	if (clkrate != kbase_rk->mali_freq_table[0].frequency)
+		return -EINVAL;
+
 	clk_set_rate(kbase_rk->clk, clkrate);
 
 	return count;
@@ -141,13 +152,15 @@ static ssize_t set_clock(struct device *dev, struct device_attribute *attr,
 static ssize_t show_available_frequencies(struct device *dev,
 		struct device_attribute *attr, char *buf)
 {
+	struct kbase_device *kbdev = dev_get_drvdata(dev);
+	struct kbase_rk *kbase_rk = kbdev->platform_context;
 	ssize_t ret = 0;
 	u32 i;
 
-	for (i = 0; mali_freq_table[i].frequency !=
+	for (i = 0; kbase_rk->mali_freq_table[i].frequency !=
 			CPUFREQ_TABLE_END; i++) {
 		ret += scnprintf(buf + ret, PAGE_SIZE - ret,
-			"%u\n", mali_freq_table[i].frequency * 1000);
+			"%u\n", kbase_rk->mali_freq_table[i].frequency * 1000);
 	}
 
 	return ret;
@@ -182,17 +195,23 @@ static int kbase_rk_create_sysfs_file(struct kbase_device *kbdev)
 		dev_err(kbdev->dev,
 			"Couldn't create sysfs file [available_frequencies], %d\n",
 			ret);
-		return ret;
+		goto err_remove_clock;
 	}
 
 	ret = device_create_file(kbdev->dev, &dev_attr_memory);
 	if (ret) {
 		dev_err(kbdev->dev,
 			"Couldn't create sysfs file [memory], %d\n", ret);
-		return ret;
+		goto err_remove_available_frequencies;
 	}
 
 	return 0;
+err_remove_available_frequencies:
+	device_remove_file(kbdev->dev, &dev_attr_available_frequencies);
+err_remove_clock:
+	device_remove_file(kbdev->dev, &dev_attr_clock);
+
+	return ret;
 }
 
 void kbase_rk_remove_sysfs_file(struct kbase_device *kbdev)
@@ -201,7 +220,6 @@ void kbase_rk_remove_sysfs_file(struct kbase_device *kbdev)
 	device_remove_file(kbdev->dev, &dev_attr_available_frequencies);
 	device_remove_file(kbdev->dev, &dev_attr_memory);
 }
-
 #else
 static inline int kbase_rk_create_sysfs_file(struct kbase_device *kbdev)
 {
@@ -215,19 +233,26 @@ static inline void kbase_rk_remove_sysfs_file(struct kbase_device *kbdev)
 
 static int kbase_rk_get_opp_table(struct kbase_device *kbdev)
 {
+	struct kbase_rk *kbase_rk = kbdev->platform_context;
 	int ret;
+	int i = 0;
 
 	ret = of_init_opp_table(kbdev->dev);
 	if (ret) {
-		dev_err(kbdev->dev, "failed to init opp table: %d\n",
-			ret);
+		dev_err(kbdev->dev, "failed to init opp table: %d\n", ret);
 		return ret;
 	}
+
 	ret = dev_pm_opp_init_cpufreq_table(kbdev->dev,
-			&mali_freq_table);
+		&kbase_rk->mali_freq_table);
 	if (ret) {
 		dev_err(kbdev->dev, "failed to init opp table: %d\n", ret);
 		return ret;
+	}
+
+	while (kbase_rk->mali_freq_table[i].frequency != CPUFREQ_TABLE_END) {
+		i++;
+		kbase_rk->length++;
 	}
 
 	return 0;
@@ -243,6 +268,12 @@ static mali_bool kbase_rk_platform_init(struct kbase_device *kbdev)
 	if (!kbase_rk)
 		return MALI_FALSE;
 
+	kbdev->platform_context = kbase_rk;
+
+	ret = kbase_rk_get_opp_table(kbdev);
+	if (ret)
+		return MALI_FALSE;
+
 	kbase_rk->clk = devm_clk_get(kbdev->dev, "aclk_gpu");
 	if (IS_ERR(kbase_rk->clk)) {
 		ret = PTR_ERR(kbase_rk->clk);
@@ -250,30 +281,34 @@ static mali_bool kbase_rk_platform_init(struct kbase_device *kbdev)
 		return MALI_FALSE;
 	}
 
+	ret = clk_set_rate(kbase_rk->clk,
+		kbase_rk->mali_freq_table[0].frequency);
+	if (ret)
+		return MALI_FALSE;
+
+	dev_info(kbdev->dev, "initial freq = %lu\n",
+			 clk_get_rate(kbase_rk->clk));
+
 	ret = clk_prepare(kbase_rk->clk);
 	if (ret) {
 		dev_err(kbdev->dev, "prepare clk failed, %d\n", ret);
 		return MALI_FALSE;
 	}
 
-	ret = kbase_rk_get_opp_table(kbdev);
-	if (ret)
-		goto unprepare_clk;
-
-	ret = clk_set_rate(kbase_rk->clk, mali_freq_table[0].frequency);
-	if (ret)
-		goto unprepare_clk;
-
-	dev_info(kbdev->dev, "initial freq = %lu\n",
-		clk_get_rate(kbase_rk->clk));
-
 	ret = kbase_rk_create_sysfs_file(kbdev);
 	if (ret)
 		goto unprepare_clk;
 
-	kbdev->platform_context = kbase_rk;
+	/*
+	 * enable runtime earlier here than
+	 * kbdev->pm.callback_power_runtime_init,so
+	 * the kbase_pm_register_access_enable would
+	 * call power_on_callback successfully
+	 */
+	pm_runtime_enable(kbdev->dev);
 
 	return MALI_TRUE;
+
 unprepare_clk:
 	clk_unprepare(kbase_rk->clk);
 
@@ -286,6 +321,7 @@ static void kbase_rk_platform_term(struct kbase_device *kbdev)
 
 	clk_unprepare(kbase_rk->clk);
 	kbase_rk_remove_sysfs_file(kbdev);
+	pm_runtime_disable(kbdev->dev);
 	kbdev->platform_context = NULL;
 }
 

@@ -34,10 +34,10 @@
 #define KBASE_RK_JS_RESET_TIMEOUT_MS            500
 /* 3s before cancelling stuck jobs */
 
-kbase_platform_funcs_conf kbase_rk_platform_funcs;
-
 struct kbase_rk {
 	struct clk *clk;
+	struct cpufreq_frequency_table *mali_freq_table;
+	u32 length;
 	bool is_powered;
 };
 
