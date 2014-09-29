@@ -115,6 +115,24 @@
       "revId": "6e579bb66e2ff6d3d806246b66a2bbc92946b091",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "303103d2_90127a2e",
+        "filename": "drivers/gpu/arm/midgard/platform/rk/mali_kbase_rk.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 284,
+      "author": {
+        "id": 1115474
+      },
+      "writtenOn": "2014-09-29T12:11:38Z",
+      "side": 1,
+      "message": "enable runtime earlier here than kbdev\u003epm.callback_power_runtime_init,so the kbase_pm_register_access_enable would call power_on_callback successfully",
+      "parentUuid": "b01c1353_e3ca1255",
+      "revId": "6e579bb66e2ff6d3d806246b66a2bbc92946b091",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
