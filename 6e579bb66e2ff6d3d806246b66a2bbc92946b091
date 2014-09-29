@@ -78,6 +78,24 @@
     },
     {
       "key": {
+        "uuid": "303103d2_b0177e1d",
+        "filename": "drivers/gpu/arm/midgard/platform/rk/mali_kbase_rk.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1115474
+      },
+      "writtenOn": "2014-09-29T12:20:35Z",
+      "side": 1,
+      "message": "New kbase kernel driver version just ignore the return value of callback_power_on in kbase_pm_clock_on, I just read the new kbase kernel driver version ,so i made a mistake to say it always want reset, just new version does ,current version still  \njudge the return value.",
+      "parentUuid": "90d62f81_3e6b816e",
+      "revId": "6e579bb66e2ff6d3d806246b66a2bbc92946b091",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "90d62f81_dedea576",
         "filename": "drivers/gpu/arm/midgard/platform/rk/mali_kbase_rk.c",
         "patchSetId": 1
