@@ -1,0 +1,84 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b0a7b322_aa4b9a92",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-09-29T04:41:08Z",
+      "side": 1,
+      "message": "Please explain why you moved dev_set_drvdata() in the commit message.",
+      "revId": "6e579bb66e2ff6d3d806246b66a2bbc92946b091",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "90d62f81_9ed42d5b",
+        "filename": "drivers/gpu/arm/midgard/platform/rk/mali_kbase_rk.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-09-29T04:41:08Z",
+      "side": 1,
+      "message": "(1) Does this actually do anything without device specific runtime_pm callbacks (kbdev-\u003epm.callback_power_runtime_*)?  I feel like we should at least be turning on/off the clocks in the pm_runtime callback.\n\n(2) Is there another patch that implements mali callback_power_resume() ?  For that callback, we can use the fact that pm_runtime_resume() returns 1 if the system was already resumed.  kbase will use this to know whether or not it needs to reset mali on resume.",
+      "range": {
+        "startLine": 31,
+        "startChar": 7,
+        "endLine": 31,
+        "endChar": 24
+      },
+      "revId": "6e579bb66e2ff6d3d806246b66a2bbc92946b091",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "90d62f81_dedea576",
+        "filename": "drivers/gpu/arm/midgard/platform/rk/mali_kbase_rk.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-09-29T04:41:08Z",
+      "side": 1,
+      "message": "pm_runtime_resume",
+      "range": {
+        "startLine": 34,
+        "startChar": 23,
+        "endLine": 34,
+        "endChar": 42
+      },
+      "revId": "6e579bb66e2ff6d3d806246b66a2bbc92946b091",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b01c1353_e3ca1255",
+        "filename": "drivers/gpu/arm/midgard/platform/rk/mali_kbase_rk.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 284,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-09-29T04:41:08Z",
+      "side": 1,
+      "message": "nit: space after /* and before */\n\nWhat does this comment mean earlier than what?  Or is this a \"TODO\" ?",
+      "revId": "6e579bb66e2ff6d3d806246b66a2bbc92946b091",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
