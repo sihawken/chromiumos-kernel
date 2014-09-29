@@ -42,6 +42,24 @@
     },
     {
       "key": {
+        "uuid": "303103d2_50e802c6",
+        "filename": "drivers/gpu/arm/midgard/platform/rk/mali_kbase_rk.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1115474
+      },
+      "writtenOn": "2014-09-29T11:44:29Z",
+      "side": 1,
+      "message": "(1) clocks turning on/off already has been done in kbase_rk_power_on_callback/kbase_rk_power_off_callback with clk_enable/clk_disable\n\n(2) Comments in kbase_pm_clock_on means currently they would like to reset always",
+      "parentUuid": "90d62f81_9ed42d5b",
+      "revId": "6e579bb66e2ff6d3d806246b66a2bbc92946b091",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "90d62f81_dedea576",
         "filename": "drivers/gpu/arm/midgard/platform/rk/mali_kbase_rk.c",
         "patchSetId": 1
