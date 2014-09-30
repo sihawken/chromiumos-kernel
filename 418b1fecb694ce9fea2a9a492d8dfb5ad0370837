@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "90d62f81_9917271e",
+        "filename": "chromeos/config/armel/chromiumos-rockchip.flavour.config",
+        "patchSetId": 5
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-09-30T09:06:04Z",
+      "side": 1,
+      "message": "this doesn\u0027t look right.  It should have been automatically placed up with the other CONFIG_MALI options.",
+      "range": {
+        "startLine": 139,
+        "startChar": 0,
+        "endLine": 139,
+        "endChar": 31
+      },
+      "revId": "418b1fecb694ce9fea2a9a492d8dfb5ad0370837",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
