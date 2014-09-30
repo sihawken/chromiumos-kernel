@@ -1,0 +1,136 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b0a7b322_fdcf25c6",
+        "filename": "drivers/gpu/arm/midgard/mali_kbase_core_linux.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 2707,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-09-30T09:15:02Z",
+      "side": 1,
+      "message": "You should always check return values ....  except this is the one exception.   I see \u003e 620 instances in the kernel where this not checked, and only 2 places where it is.",
+      "range": {
+        "startLine": 2707,
+        "startChar": 7,
+        "endLine": 2707,
+        "endChar": 22
+      },
+      "revId": "975b075e7c6df83334d54e6a9f644475ea58c410",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "90d62f81_790193d6",
+        "filename": "drivers/gpu/arm/midgard/platform/rk/mali_kbase_rk.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-09-30T09:15:02Z",
+      "side": 1,
+      "message": "If this is needed, it should be in a separate patch.",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 15,
+        "endChar": 50
+      },
+      "revId": "975b075e7c6df83334d54e6a9f644475ea58c410",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b0a7b322_3df36d07",
+        "filename": "drivers/gpu/arm/midgard/platform/rk/mali_kbase_rk.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-09-30T09:15:02Z",
+      "side": 1,
+      "message": "please fix sysfs in the sysfs patch.",
+      "revId": "975b075e7c6df83334d54e6a9f644475ea58c410",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "90d62f81_b9bb0bce",
+        "filename": "drivers/gpu/arm/midgard/platform/rk/mali_kbase_rk.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 237,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-09-30T09:15:02Z",
+      "side": 1,
+      "message": "please fix in opp patch.",
+      "range": {
+        "startLine": 236,
+        "startChar": 7,
+        "endLine": 237,
+        "endChar": 9
+      },
+      "revId": "975b075e7c6df83334d54e6a9f644475ea58c410",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "90d62f81_59fe4f78",
+        "filename": "drivers/gpu/arm/midgard/platform/rk/mali_kbase_rk.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 328,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-09-30T09:15:02Z",
+      "side": 1,
+      "message": "Oops, this should be static.",
+      "range": {
+        "startLine": 328,
+        "startChar": 1,
+        "endLine": 328,
+        "endChar": 24
+      },
+      "revId": "975b075e7c6df83334d54e6a9f644475ea58c410",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b0a7b322_9d042137",
+        "filename": "drivers/gpu/arm/midgard/platform/rk/mali_kbase_rk.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-09-30T09:15:02Z",
+      "side": 1,
+      "message": "length isn\u0027t such a good name.  Perhaps:\n\nstruct kbase_rk_vf {\n  unsigned long volt;\n  unsigned long freq;\n};\n\n struct kbase_rk_vf *dvfs_table;\n unsigned int dvfs_table_length;",
+      "range": {
+        "startLine": 40,
+        "startChar": 5,
+        "endLine": 40,
+        "endChar": 11
+      },
+      "revId": "975b075e7c6df83334d54e6a9f644475ea58c410",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
