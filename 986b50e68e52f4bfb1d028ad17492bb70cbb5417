@@ -52,6 +52,24 @@
       "revId": "986b50e68e52f4bfb1d028ad17492bb70cbb5417",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d0150830_d31aec8e",
+        "filename": "drivers/base/power/common.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2014-09-30T18:18:26Z",
+      "side": 1,
+      "message": "Right, attaching may fail and callers should be handling errors (but aborting probe, for example, or deferring, or whatever). The detach is usually \"past the point of not return\" and callers do not have any meaningful strategy of handling errors, so it is returning \"void\".",
+      "parentUuid": "b00a5412_21479499",
+      "revId": "986b50e68e52f4bfb1d028ad17492bb70cbb5417",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
