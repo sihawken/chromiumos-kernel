@@ -16,6 +16,24 @@
       "revId": "986b50e68e52f4bfb1d028ad17492bb70cbb5417",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d0150830_2d51c524",
+        "filename": "drivers/base/power/common.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2014-09-30T16:23:12Z",
+      "side": 1,
+      "message": "...this is an upstream patch, so we can\u0027t change it.  If there\u0027s a bug here, please submit a patch upstream to fix it.\n\n...but to me it sure looks like even with all the upstream patches acpi_dev_pm_attach() still returns an \"int\".",
+      "parentUuid": "d03a68c4_f10a888e",
+      "revId": "986b50e68e52f4bfb1d028ad17492bb70cbb5417",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
