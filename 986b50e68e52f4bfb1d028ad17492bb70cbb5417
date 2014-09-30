@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d03a68c4_f10a888e",
+        "filename": "drivers/base/power/common.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1114236
+      },
+      "writtenOn": "2014-09-30T10:21:01Z",
+      "side": 1,
+      "message": "since https://chromium-review.googlesource.com/#/c/217914/ given up to modify this api, \u0027acpi_dev_pm_attach\u0027 will return void here.",
+      "revId": "986b50e68e52f4bfb1d028ad17492bb70cbb5417",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
