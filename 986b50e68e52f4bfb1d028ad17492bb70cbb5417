@@ -34,6 +34,24 @@
       "revId": "986b50e68e52f4bfb1d028ad17492bb70cbb5417",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b00a5412_21479499",
+        "filename": "drivers/base/power/common.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2014-09-30T16:36:17Z",
+      "side": 1,
+      "message": "...also, I think it\u0027s \"detach\" that became void, not attach.",
+      "parentUuid": "d0150830_2d51c524",
+      "revId": "986b50e68e52f4bfb1d028ad17492bb70cbb5417",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
