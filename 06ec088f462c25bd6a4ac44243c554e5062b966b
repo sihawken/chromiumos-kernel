@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b0a7b322_60526ef4",
+        "filename": "drivers/gpu/arm/midgard/platform/rk/mali_kbase_rk.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-09-30T16:22:52Z",
+      "side": 1,
+      "message": "move to sysfs patch",
+      "range": {
+        "startLine": 154,
+        "startChar": 6,
+        "endLine": 155,
+        "endChar": 7
+      },
+      "revId": "06ec088f462c25bd6a4ac44243c554e5062b966b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d03a68c4_34759ebe",
+        "filename": "drivers/gpu/arm/midgard/platform/rk/mali_kbase_rk.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 205,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-09-30T16:22:52Z",
+      "side": 1,
+      "message": "sysfs patch",
+      "revId": "06ec088f462c25bd6a4ac44243c554e5062b966b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
