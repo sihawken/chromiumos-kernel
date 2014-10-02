@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "30666437_7a9d71ca",
+        "filename": "sound/soc/codecs/max98090.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 872,
+      "author": {
+        "id": 1103880
+      },
+      "writtenOn": "2014-10-02T23:47:54Z",
+      "side": 1,
+      "message": "I guess this should be \"struct max98090_priv *max98090\" instead of \"struct snd_soc_codec *codec\"",
+      "revId": "8831a1bd35d8e6939a400f113faadb21c28d0c82",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
