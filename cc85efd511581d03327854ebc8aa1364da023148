@@ -84,6 +84,23 @@
       "revId": "cc85efd511581d03327854ebc8aa1364da023148",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "10632029_13a54cbd",
+        "filename": "arch/arm/boot/dts/rk3288-pinky-rev2.dts",
+        "patchSetId": 6
+      },
+      "lineNbr": 237,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2014-10-02T23:32:29Z",
+      "side": 1,
+      "message": "We don\u0027t need emmc_pwr here...",
+      "revId": "cc85efd511581d03327854ebc8aa1364da023148",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
