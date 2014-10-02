@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "30a8245b_58614d30",
+        "filename": "drivers/soc/tegra/pmc.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 583,
+      "author": {
+        "id": 1002124
+      },
+      "writtenOn": "2014-10-02T19:47:09Z",
+      "side": 1,
+      "message": "Who actually uses these?",
+      "revId": "670f82972cebab40806a3a091895e2f86695513f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "30a8245b_784d29b9",
+        "filename": "drivers/soc/tegra/pmc.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 594,
+      "author": {
+        "id": 1002124
+      },
+      "writtenOn": "2014-10-02T19:47:09Z",
+      "side": 1,
+      "message": "Why isn\u0027t all this done in the lp0 resume code?",
+      "revId": "670f82972cebab40806a3a091895e2f86695513f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
