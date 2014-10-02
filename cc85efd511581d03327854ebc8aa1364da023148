@@ -1,0 +1,89 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "70437c81_739f626b",
+        "filename": "arch/arm/boot/dts/rk3288-pinky-rev2.dts",
+        "patchSetId": 6
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2014-10-02T17:52:20Z",
+      "side": 1,
+      "message": "I didn\u0027t realize we had done this!  Nice!  ...then otp out can actually do shutdown?",
+      "revId": "cc85efd511581d03327854ebc8aa1364da023148",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d05d0861_ff35f71a",
+        "filename": "arch/arm/boot/dts/rk3288-pinky-rev2.dts",
+        "patchSetId": 6
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2014-10-02T17:52:20Z",
+      "side": 1,
+      "message": "The input is actually vcc33_sys, isn\u0027t it?  \n\n...but there\u0027s no kernel control over this, so why not just use vcc33_sys directly?",
+      "revId": "cc85efd511581d03327854ebc8aa1364da023148",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "70437c81_7343e26b",
+        "filename": "arch/arm/boot/dts/rk3288-pinky-rev2.dts",
+        "patchSetId": 6
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2014-10-02T17:52:20Z",
+      "side": 1,
+      "message": "Are you sure this is the input supply?  I think it\u0027s actually \"vccsys\".  We\u0027re not modeling that right now, so just leave it off.",
+      "revId": "cc85efd511581d03327854ebc8aa1364da023148",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d05d0861_ff2b37eb",
+        "filename": "arch/arm/boot/dts/rk3288-pinky-rev2.dts",
+        "patchSetId": 6
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2014-10-02T17:52:20Z",
+      "side": 1,
+      "message": "Since there\u0027s no way to turn this off and there\u0027s no voltage change, let\u0027s just skip vcc18_flashio and just have people use vcc_18 directly.",
+      "revId": "cc85efd511581d03327854ebc8aa1364da023148",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d05d0861_ffa6974b",
+        "filename": "arch/arm/boot/dts/rk3288-pinky-rev2.dts",
+        "patchSetId": 6
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2014-10-02T17:52:20Z",
+      "side": 1,
+      "message": "Since there\u0027s no way to turn this off and there\u0027s no voltage change, let\u0027s just skip vcc18_wl and just have people use vcc_18 directly.",
+      "revId": "cc85efd511581d03327854ebc8aa1364da023148",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
