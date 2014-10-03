@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "30a8245b_79da0b2e",
+        "filename": "drivers/soc/tegra/pmc.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 583,
+      "author": {
+        "id": 1002124
+      },
+      "writtenOn": "2014-10-03T02:51:22Z",
+      "side": 1,
+      "message": "Yes, who uses these functions? I don\u0027t see any callers.",
+      "parentUuid": "d0342809_04b7b8fb",
+      "revId": "670f82972cebab40806a3a091895e2f86695513f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "30a8245b_784d29b9",
         "filename": "drivers/soc/tegra/pmc.c",
         "patchSetId": 4
@@ -66,6 +84,24 @@
       "side": 1,
       "message": "The lp0 resume code is a binary blob that is executed by AVP. And AVP only can issue non secure read/write, this cause we can\u0027t move everything there. The lp0 resume code only takes care the minimal stuffs that can bring up CCPLEX.",
       "parentUuid": "30a8245b_784d29b9",
+      "revId": "670f82972cebab40806a3a091895e2f86695513f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "70ae1c67_7a57611c",
+        "filename": "drivers/soc/tegra/pmc.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 594,
+      "author": {
+        "id": 1002124
+      },
+      "writtenOn": "2014-10-03T02:51:22Z",
+      "side": 1,
+      "message": "DPD registers are secure access only?",
+      "parentUuid": "d0342809_a4a9ac9f",
       "revId": "670f82972cebab40806a3a091895e2f86695513f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
