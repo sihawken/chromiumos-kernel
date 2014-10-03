@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "d0342809_04b7b8fb",
+        "filename": "drivers/soc/tegra/pmc.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 583,
+      "author": {
+        "id": 1000335
+      },
+      "writtenOn": "2014-10-03T01:34:08Z",
+      "side": 1,
+      "message": "I am not sure the question is who actually uses TSC or who actually uses this function call?\n\nTSC (generic timer system counter) is the reference clock source of the arch timer in the CPU. And the clock would be switched off during LP0. So we set up the PMC to switch the source of TSC to the always on 32KHz OSC clock when the system in the deep sleep state. And it would be trigger before system goes to LP0.",
+      "parentUuid": "30a8245b_58614d30",
+      "revId": "670f82972cebab40806a3a091895e2f86695513f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "30a8245b_784d29b9",
         "filename": "drivers/soc/tegra/pmc.c",
         "patchSetId": 4
@@ -30,6 +48,24 @@
       "writtenOn": "2014-10-02T19:47:09Z",
       "side": 1,
       "message": "Why isn\u0027t all this done in the lp0 resume code?",
+      "revId": "670f82972cebab40806a3a091895e2f86695513f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d0342809_a4a9ac9f",
+        "filename": "drivers/soc/tegra/pmc.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 594,
+      "author": {
+        "id": 1000335
+      },
+      "writtenOn": "2014-10-03T01:34:08Z",
+      "side": 1,
+      "message": "The lp0 resume code is a binary blob that is executed by AVP. And AVP only can issue non secure read/write, this cause we can\u0027t move everything there. The lp0 resume code only takes care the minimal stuffs that can bring up CCPLEX.",
+      "parentUuid": "30a8245b_784d29b9",
       "revId": "670f82972cebab40806a3a091895e2f86695513f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
