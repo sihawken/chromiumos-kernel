@@ -55,6 +55,24 @@
     },
     {
       "key": {
+        "uuid": "50403875_601cac0e",
+        "filename": "drivers/soc/tegra/pmc.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 583,
+      "author": {
+        "id": 1000335
+      },
+      "writtenOn": "2014-10-03T03:08:41Z",
+      "side": 1,
+      "message": "Please reference this one.\nhttps://chromium-review.googlesource.com/#/c/215525/4",
+      "parentUuid": "30a8245b_79da0b2e",
+      "revId": "670f82972cebab40806a3a091895e2f86695513f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "30a8245b_784d29b9",
         "filename": "drivers/soc/tegra/pmc.c",
         "patchSetId": 4
@@ -102,6 +120,24 @@
       "side": 1,
       "message": "DPD registers are secure access only?",
       "parentUuid": "d0342809_a4a9ac9f",
+      "revId": "670f82972cebab40806a3a091895e2f86695513f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d0342809_44a38092",
+        "filename": "drivers/soc/tegra/pmc.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 594,
+      "author": {
+        "id": 1000335
+      },
+      "writtenOn": "2014-10-03T03:08:41Z",
+      "side": 1,
+      "message": "It\u0027s not, but the TSC register and PMC_DPD_ENABLE[TSC_MULT_ENABLE] could be.\nPlease reference the bit 21 of APBDEV_PMC_SEC_DISABLE_0 in TRM.",
+      "parentUuid": "70ae1c67_7a57611c",
       "revId": "670f82972cebab40806a3a091895e2f86695513f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
