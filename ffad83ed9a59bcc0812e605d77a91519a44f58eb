@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "706c5c15_7fcf23ea",
+        "filename": "arch/arm/boot/dts/rk3288-pinky-rev2.dts",
+        "patchSetId": 7
+      },
+      "lineNbr": 271,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2014-10-03T17:29:11Z",
+      "side": 1,
+      "message": "This was actually wrong for a while on rev1 but I just debugged it.  Including it here.\n\nIt turns out that if you add \"active low\" to wp-gpios and don\u0027t say \"wp-inverted\" that it will end up active high.  Confusing, huh?",
+      "revId": "ffad83ed9a59bcc0812e605d77a91519a44f58eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
