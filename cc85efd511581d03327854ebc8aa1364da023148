@@ -36,6 +36,24 @@
     },
     {
       "key": {
+        "uuid": "706c5c15_7f2e0333",
+        "filename": "arch/arm/boot/dts/rk3288-pinky-rev2.dts",
+        "patchSetId": 6
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2014-10-03T17:28:22Z",
+      "side": 1,
+      "message": "That\u0027s actually not totally true.  I\u0027ll add a comment.",
+      "parentUuid": "d05d0861_ff35f71a",
+      "revId": "cc85efd511581d03327854ebc8aa1364da023148",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "70437c81_7343e26b",
         "filename": "arch/arm/boot/dts/rk3288-pinky-rev2.dts",
         "patchSetId": 6
@@ -47,6 +65,24 @@
       "writtenOn": "2014-10-02T17:52:20Z",
       "side": 1,
       "message": "Are you sure this is the input supply?  I think it\u0027s actually \"vccsys\".  We\u0027re not modeling that right now, so just leave it off.",
+      "revId": "cc85efd511581d03327854ebc8aa1364da023148",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "706c5c15_5f334799",
+        "filename": "arch/arm/boot/dts/rk3288-pinky-rev2.dts",
+        "patchSetId": 6
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2014-10-03T17:28:22Z",
+      "side": 1,
+      "message": "I\u0027ll model vccsys just for completeness.",
+      "parentUuid": "70437c81_7343e26b",
       "revId": "cc85efd511581d03327854ebc8aa1364da023148",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -98,6 +134,24 @@
       "writtenOn": "2014-10-02T23:32:29Z",
       "side": 1,
       "message": "We don\u0027t need emmc_pwr here...",
+      "revId": "cc85efd511581d03327854ebc8aa1364da023148",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "706c5c15_bf6edb6d",
+        "filename": "arch/arm/boot/dts/rk3288-pinky-rev2.dts",
+        "patchSetId": 6
+      },
+      "lineNbr": 237,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2014-10-03T17:28:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "10632029_13a54cbd",
       "revId": "cc85efd511581d03327854ebc8aa1364da023148",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
