@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "30fbc487_35bf928b",
+        "filename": "drivers/input/touchscreen/atmel_mxt_ts.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2014-10-06T16:24:20Z",
+      "side": 1,
+      "message": "This doer snot belong in the final patch.",
+      "revId": "d02a5730407739341843ce7444b0b387417dc06e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "706c5c15_9dd96489",
+        "filename": "drivers/input/touchscreen/atmel_mxt_ts.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 315,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2014-10-06T16:24:20Z",
+      "side": 1,
+      "message": "Can we change to DISTANCE_TOUCHING or DISTANCE_ACTIVE_TOUCH?",
+      "revId": "d02a5730407739341843ce7444b0b387417dc06e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "10116099_461c340e",
+        "filename": "drivers/input/touchscreen/atmel_mxt_ts.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 1186,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2014-10-06T16:24:20Z",
+      "side": 1,
+      "message": "What kind of pressure will we be reporting in case of hovering? Do we need to force it to 0?\n\nAlso, I believe we may need to revisit input_mt_report_pointer_emulation(). I do not think we should be reporting BTN_TOUCH while hovering. Also, we probably should not count hovering contacts when counting number of fingers for input_mt_report_finger_count().",
+      "revId": "d02a5730407739341843ce7444b0b387417dc06e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
