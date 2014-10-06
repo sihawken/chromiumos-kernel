@@ -34,6 +34,24 @@
       "revId": "4d9b1a8c17acf4e793a703dab6a755cbff89503a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "108f9fae_590744ed",
+        "filename": "arch/arm64/kernel/psci.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 532,
+      "author": {
+        "id": 1002124
+      },
+      "writtenOn": "2014-10-06T19:53:17Z",
+      "side": 1,
+      "message": "Looks like I had this sitting in a draft. Thanks, Gerrit!\n\nJoseph, I saw both of those patches. But what I don\u0027t see is the call to cpu_suspend() proper. The comment above about index 0 being wfi -- I don\u0027t see how that is taken into account. The examples list psci ops across the board.\n\nFrom what I can surmise there\u0027s 2 different entities parsing the idle entries (or at least counting them) otherwise the index would not be known to pass to through cpu_suspend().\n\nIn either case I think it\u0027s prudent to validate said index so that it is within the expected bounds. I still haven\u0027t seen where the caller of cpu_suspend knows the correct index.",
+      "parentUuid": "70db7bad_3da387cf",
+      "revId": "4d9b1a8c17acf4e793a703dab6a755cbff89503a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
