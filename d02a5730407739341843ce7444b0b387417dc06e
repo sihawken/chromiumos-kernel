@@ -104,6 +104,24 @@
       "revId": "d02a5730407739341843ce7444b0b387417dc06e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "30e904d0_50a5dcbb",
+        "filename": "drivers/input/touchscreen/atmel_mxt_ts.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 1186,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2014-10-07T16:58:29Z",
+      "side": 1,
+      "message": "Can we please explicitly report pressure \u003d\u003d 0 in case of hovering instead of relying on the firmware?",
+      "parentUuid": "d0342809_b06286f7",
+      "revId": "d02a5730407739341843ce7444b0b387417dc06e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
