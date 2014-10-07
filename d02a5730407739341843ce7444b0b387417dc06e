@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "d0342809_50521a2d",
+        "filename": "drivers/input/touchscreen/atmel_mxt_ts.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1001126
+      },
+      "writtenOn": "2014-10-07T08:22:28Z",
+      "side": 1,
+      "message": "Ah.. Thanks!",
+      "parentUuid": "30fbc487_35bf928b",
+      "revId": "d02a5730407739341843ce7444b0b387417dc06e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "706c5c15_9dd96489",
         "filename": "drivers/input/touchscreen/atmel_mxt_ts.c",
         "patchSetId": 5
@@ -36,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "50403875_f7d9a002",
+        "filename": "drivers/input/touchscreen/atmel_mxt_ts.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 315,
+      "author": {
+        "id": 1001126
+      },
+      "writtenOn": "2014-10-07T08:22:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "706c5c15_9dd96489",
+      "revId": "d02a5730407739341843ce7444b0b387417dc06e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "10116099_461c340e",
         "filename": "drivers/input/touchscreen/atmel_mxt_ts.c",
         "patchSetId": 5
@@ -47,6 +83,24 @@
       "writtenOn": "2014-10-06T16:24:20Z",
       "side": 1,
       "message": "What kind of pressure will we be reporting in case of hovering? Do we need to force it to 0?\n\nAlso, I believe we may need to revisit input_mt_report_pointer_emulation(). I do not think we should be reporting BTN_TOUCH while hovering. Also, we probably should not count hovering contacts when counting number of fingers for input_mt_report_finger_count().",
+      "revId": "d02a5730407739341843ce7444b0b387417dc06e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d0342809_b06286f7",
+        "filename": "drivers/input/touchscreen/atmel_mxt_ts.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 1186,
+      "author": {
+        "id": 1001126
+      },
+      "writtenOn": "2014-10-07T08:22:28Z",
+      "side": 1,
+      "message": "The pressure of hovering finger is always zero. Good point, I will modify input_mt_report_pointer_emulation() accordingly. Thanks!",
+      "parentUuid": "10116099_461c340e",
       "revId": "d02a5730407739341843ce7444b0b387417dc06e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
