@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "10bfa0c3_99a6bb1d",
+        "filename": "chromeos/config/base.config",
+        "patchSetId": 3
+      },
+      "lineNbr": 1672,
+      "author": {
+        "id": 1114964
+      },
+      "writtenOn": "2014-10-08T18:38:23Z",
+      "side": 0,
+      "message": "Actually, I think it is better to move the non-arm64 cleanup to a separate CL.",
+      "revId": "51f9fea79314279293fd73c0b14353c125fcb127",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
