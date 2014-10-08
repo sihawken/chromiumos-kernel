@@ -16,6 +16,24 @@
       "revId": "51f9fea79314279293fd73c0b14353c125fcb127",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "10116099_96b3ed91",
+        "filename": "chromeos/config/base.config",
+        "patchSetId": 3
+      },
+      "lineNbr": 1672,
+      "author": {
+        "id": 1000298
+      },
+      "writtenOn": "2014-10-08T18:40:22Z",
+      "side": 0,
+      "message": "This is the result of kernelconfig oldconfig. Because we enabled CONFIG_TEGRA_124_DVFS for arm64, it removes it from base because it\u0027s not common anymore, and therefore all of the other architectures have to have the \"is not set\" line.",
+      "parentUuid": "10bfa0c3_99a6bb1d",
+      "revId": "51f9fea79314279293fd73c0b14353c125fcb127",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
