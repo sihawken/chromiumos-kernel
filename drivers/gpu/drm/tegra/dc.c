@@ -31,6 +31,76 @@ struct tegra_plane {
 	unsigned int index;
 };
 
+static void schedule_mover(struct tegra_dc *dc, struct tegra_dc_window *window)
+{
+	dc->mover.window = *window;
+	queue_delayed_work(system_wq, &dc->mover.mover_work, 0);
+}
+
+static void stop_mover(struct tegra_dc *dc)
+{
+	cancel_delayed_work_sync(&dc->mover.mover_work);
+}
+
+static void incrementor(int *inc, int *val, int increment, int lower, int upper)
+{
+	if(*inc > 0)
+		*inc = *val + increment >= upper ? -1 : 1;
+	else
+		*inc = *val - increment <= lower ? 1 : -1;
+
+	*val += *inc * increment;
+}
+
+static void mover_work_func(struct work_struct *work)
+{
+	struct tegra_dc *dc = container_of(work, struct tegra_dc,
+					mover.mover_work.work);
+	struct tegra_mover *mover = &dc->mover;
+	struct tegra_dc_window *window = &mover->window;
+	unsigned long value;
+
+	incrementor(&mover->x_inc, &window->dst.x, 1, 0, 2560 - window->dst.w);
+	incrementor(&mover->y_inc, &window->dst.y, 1, 0, 1800 - window->dst.h);
+	incrementor(&mover->r_inc, &mover->r, 1, 0, 255);
+	incrementor(&mover->g_inc, &mover->g, 10, 0, 255);
+	incrementor(&mover->b_inc, &mover->b, 5, 0, 255);
+
+	value = V_POSITION(window->dst.y) | H_POSITION(window->dst.x);
+	tegra_dc_writel(dc, value, DC_WIN_POSITION);
+
+	if ((window->dst.y <= 5 && window->dst.x <= 5) ||
+	    (window->dst.y <= 5 && window->dst.x + window->dst.w >= 2555) ||
+	    (window->dst.y + window->dst.h >= 1795 && window->dst.x <= 5) ||
+	    (window->dst.y + window->dst.h >= 1795 &&
+		window->dst.x + window->dst.w >= 2555)) {
+		DRM_ERROR("*RELEASE THE BALLOON*! (%dx%d)\n",
+			window->dst.x, window->dst.y);
+	}
+
+	value = DC_DISP_BLEND_BG_COLOR_R(mover->r) |
+		DC_DISP_BLEND_BG_COLOR_G(mover->g) |
+		DC_DISP_BLEND_BG_COLOR_B(mover->b) |
+		DC_DISP_BLEND_BG_COLOR_A(0xFF);
+	tegra_dc_writel(dc, value, DC_DISP_BLEND_BG_COLOR);
+
+	value = GENERAL_UPDATE | WIN_A_UPDATE;
+	tegra_dc_writel(dc, value, DC_CMD_STATE_CONTROL);
+	value = GENERAL_ACT_REQ | WIN_A_ACT_REQ;
+	tegra_dc_writel(dc, value, DC_CMD_STATE_CONTROL);
+
+	queue_delayed_work(system_wq, &dc->mover.mover_work,
+		msecs_to_jiffies(5));
+}
+
+static void init_mover(struct tegra_dc *dc)
+{
+	struct tegra_mover *mover = &dc->mover;
+
+	mover->x_inc = mover->y_inc = 1;
+	INIT_DELAYED_WORK(&mover->mover_work, mover_work_func);
+}
+
 static inline struct tegra_plane *to_tegra_plane(struct drm_plane *plane)
 {
 	return container_of(plane, struct tegra_plane, base);
@@ -744,6 +814,8 @@ static void tegra_crtc_disable(struct drm_crtc *crtc)
 	struct drm_device *drm = crtc->dev;
 	struct drm_plane *plane;
 
+	stop_mover(dc);
+
 	list_for_each_entry(plane, &drm->mode_config.plane_list, head) {
 		if (plane->crtc == crtc) {
 			tegra_plane_disable(plane);
@@ -940,6 +1012,10 @@ static int tegra_crtc_mode_set(struct drm_crtc *crtc,
 	if (err)
 		dev_err(dc->dev, "failed to program the EMC clock\n");
 
+	stop_mover(dc);
+	/* drm_vblank_get(crtc->dev, dc->pipe);*/
+	schedule_mover(dc, &window);
+
 	return err;
 }
 
@@ -956,6 +1032,8 @@ static void tegra_crtc_prepare(struct drm_crtc *crtc)
 	struct tegra_dc *dc = to_tegra_dc(crtc);
 	unsigned int syncpt;
 	unsigned long value;
+
+	stop_mover(dc);
 
 	/* hardware initialization */
 	reset_control_deassert(dc->rst);
@@ -1627,6 +1705,7 @@ static int tegra_dc_probe(struct platform_device *pdev)
 	}
 
 	platform_set_drvdata(pdev, dc);
+	init_mover(dc);
 
 	return 0;
 }

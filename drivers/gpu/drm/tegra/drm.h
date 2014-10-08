@@ -98,6 +98,37 @@ int tegra_drm_exit(struct tegra_drm *tegra);
 struct tegra_dc_soc_info;
 struct tegra_output;
 
+struct tegra_dc_window {
+	struct {
+		unsigned int x;
+		unsigned int y;
+		unsigned int w;
+		unsigned int h;
+	} src;
+	struct {
+		unsigned int x;
+		unsigned int y;
+		unsigned int w;
+		unsigned int h;
+	} dst;
+	unsigned int bits_per_pixel;
+	unsigned int format;
+	unsigned int swap;
+	unsigned int stride[2];
+	unsigned long base[3];
+	bool bottom_up;
+
+	struct tegra_bo_tiling tiling;
+};
+
+struct tegra_mover {
+	struct delayed_work	mover_work;
+	struct tegra_dc_window  window;
+	int			x_inc, y_inc;
+	int			r, g, b;
+	int			r_inc, g_inc, b_inc;
+};
+
 struct tegra_dc {
 	struct host1x_client client;
 	struct device *dev;
@@ -127,6 +158,8 @@ struct tegra_dc {
 	const struct tegra_dc_soc_info *soc;
 
 	struct iommu_domain *domain;
+
+	struct tegra_mover mover;
 };
 
 static inline struct tegra_dc *
@@ -151,29 +184,6 @@ static inline unsigned long tegra_dc_readl(struct tegra_dc *dc,
 {
 	return readl(dc->regs + (reg << 2));
 }
-
-struct tegra_dc_window {
-	struct {
-		unsigned int x;
-		unsigned int y;
-		unsigned int w;
-		unsigned int h;
-	} src;
-	struct {
-		unsigned int x;
-		unsigned int y;
-		unsigned int w;
-		unsigned int h;
-	} dst;
-	unsigned int bits_per_pixel;
-	unsigned int format;
-	unsigned int swap;
-	unsigned int stride[2];
-	unsigned long base[3];
-	bool bottom_up;
-
-	struct tegra_bo_tiling tiling;
-};
 
 /* from dc.c */
 void tegra_dc_enable_vblank(struct tegra_dc *dc);
