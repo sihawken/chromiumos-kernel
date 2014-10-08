@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f0992c84_b86281f7",
+        "filename": "drivers/thermal/tegra_dfll_action.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1108834
+      },
+      "writtenOn": "2014-10-08T22:37:41Z",
+      "side": 1,
+      "message": "Why is it @cdev?",
+      "revId": "b50a79439bfeffc4e777f7dcb656177ff4dd0c40",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f0992c84_d85f452e",
+        "filename": "drivers/thermal/tegra_dfll_action.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1108834
+      },
+      "writtenOn": "2014-10-08T22:37:41Z",
+      "side": 1,
+      "message": "This would probably be more consistent as \"thermal_cooling_device\" or \"Thermal cooling device\".",
+      "revId": "b50a79439bfeffc4e777f7dcb656177ff4dd0c40",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "10e6c0ff_f01426b4",
+        "filename": "drivers/thermal/tegra_dfll_action.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 220,
+      "author": {
+        "id": 1108834
+      },
+      "writtenOn": "2014-10-08T22:37:41Z",
+      "side": 1,
+      "message": "goto error",
+      "revId": "b50a79439bfeffc4e777f7dcb656177ff4dd0c40",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
