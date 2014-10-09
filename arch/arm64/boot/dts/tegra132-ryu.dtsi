@@ -51,7 +51,7 @@
 			interrupts = <TEGRA_GPIO(J, 0) IRQ_TYPE_LEVEL_LOW>;
 			wakeup-source;
 
-	                i2c_21: i2c-tunnel {
+			i2c_21: i2c-tunnel {
 	                        compatible = "google,cros-ec-i2c-tunnel";
 	                        #address-cells = <1>;
 	                        #size-cells = <0>;
@@ -99,6 +99,11 @@
 				compass: ak09912@c {
 					compatible = "akm,ak09912";
 					reg = <0xc>;
+				};
+
+				als: si114x@5a {
+					compatible = "sl,si114x";
+					reg = <0x5a>;
 				};
 			};
 		};
