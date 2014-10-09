@@ -22,6 +22,24 @@
       "revId": "55f423ea6f85d8e9e581543181aec2fc1f5d72a2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b007b451_a8d4c17d",
+        "filename": "arch/mips/kernel/irq_cpu.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2014-10-09T22:26:07Z",
+      "side": 1,
+      "message": "Technically yes, it could be a 32-bit integer.  It makes no difference though, other than the extra stack space on MIPS64.  I\u0027ll fix it if I need to re-spin the series.",
+      "parentUuid": "70761c14_698041cf",
+      "revId": "55f423ea6f85d8e9e581543181aec2fc1f5d72a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
