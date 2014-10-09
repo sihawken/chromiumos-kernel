@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "70761c14_698041cf",
+        "filename": "arch/mips/kernel/irq_cpu.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1000212
+      },
+      "writtenOn": "2014-10-09T21:45:43Z",
+      "side": 1,
+      "message": "nit: these seem to be 32-bit, should the code use \u0027unsigned int\u0027 or u32 instead?\n\nI noticed that other code use:\n\nunsigned int pending \u003d read_c0_cause() \u0026 read_c0_status() \u0026 ST0_IM;",
+      "range": {
+        "startLine": 99,
+        "startChar": 1,
+        "endLine": 99,
+        "endChar": 69
+      },
+      "revId": "55f423ea6f85d8e9e581543181aec2fc1f5d72a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
