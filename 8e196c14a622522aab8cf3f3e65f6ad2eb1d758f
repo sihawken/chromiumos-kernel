@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f0820c18_5075e4bc",
+        "filename": "drivers/clk/tegra/clk-dfll.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1252,
+      "author": {
+        "id": 1108834
+      },
+      "writtenOn": "2014-10-09T01:09:36Z",
+      "side": 1,
+      "message": "Would be more consistent to just break here.",
+      "revId": "8e196c14a622522aab8cf3f3e65f6ad2eb1d758f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f0820c18_709f486b",
+        "filename": "drivers/clk/tegra/clk-dfll.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1370,
+      "author": {
+        "id": 1108834
+      },
+      "writtenOn": "2014-10-09T01:09:36Z",
+      "side": 1,
+      "message": "Not directly part of this change, but dfll_calculate_rate_request calls find_lut_index_for_rate which I believe should be calling rcu_read_lock/rcu_read_unlock.",
+      "revId": "8e196c14a622522aab8cf3f3e65f6ad2eb1d758f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
