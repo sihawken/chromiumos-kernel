@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "d0342809_96013a76",
+        "filename": "drivers/thermal/tegra_dfll_action.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1003024
+      },
+      "writtenOn": "2014-10-09T06:02:51Z",
+      "side": 1,
+      "message": "That means this cooling device. \nWill s/@cdev/cooling device/",
+      "parentUuid": "f0992c84_b86281f7",
+      "revId": "b50a79439bfeffc4e777f7dcb656177ff4dd0c40",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f0992c84_d85f452e",
         "filename": "drivers/thermal/tegra_dfll_action.c",
         "patchSetId": 3
@@ -36,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "903e30e9_3112eec5",
+        "filename": "drivers/thermal/tegra_dfll_action.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1003024
+      },
+      "writtenOn": "2014-10-09T06:02:51Z",
+      "side": 1,
+      "message": "Will do.",
+      "parentUuid": "f0992c84_d85f452e",
+      "revId": "b50a79439bfeffc4e777f7dcb656177ff4dd0c40",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "10e6c0ff_f01426b4",
         "filename": "drivers/thermal/tegra_dfll_action.c",
         "patchSetId": 3
@@ -47,6 +83,24 @@
       "writtenOn": "2014-10-08T22:37:41Z",
       "side": 1,
       "message": "goto error",
+      "revId": "b50a79439bfeffc4e777f7dcb656177ff4dd0c40",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d0342809_56f7b238",
+        "filename": "drivers/thermal/tegra_dfll_action.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 220,
+      "author": {
+        "id": 1003024
+      },
+      "writtenOn": "2014-10-09T06:02:51Z",
+      "side": 1,
+      "message": "Will do.",
+      "parentUuid": "10e6c0ff_f01426b4",
       "revId": "b50a79439bfeffc4e777f7dcb656177ff4dd0c40",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
