@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "508af82f_9693d263",
+        "filename": "drivers/hid/hid-input.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 913,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2014-10-09T22:11:36Z",
+      "side": 1,
+      "message": "I\u0027d rather we defined HID_UP_TELEPHONY and ignored all usage codes from it.",
+      "range": {
+        "startLine": 912,
+        "startChar": 0,
+        "endLine": 913,
+        "endChar": 15
+      },
+      "revId": "c2f91926fd0a0402cd6cc6e1651f1c51cb1e85a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
