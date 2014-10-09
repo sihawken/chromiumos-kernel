@@ -300,6 +300,11 @@ struct dfll_rate_req {
 	u8 scale_bits;
 };
 
+struct dfll_fv_table {
+	unsigned long freq;
+	int uv;
+};
+
 struct tegra_dfll {
 	struct device			*dev;
 	struct tegra_dfll_soc_data	*soc;
@@ -356,6 +361,10 @@ struct tegra_dfll {
 	unsigned int	thermal_floor_index;
 	unsigned int	thermal_cap_output;
 	unsigned int	thermal_cap_index;
+
+	/* Frequency-to-Voltage table */
+	struct dfll_fv_table	fv_table[MAX_DFLL_VOLTAGES];
+	int			fv_table_size;
 };
 
 #define clk_hw_to_dfll(_hw) container_of(_hw, struct tegra_dfll, dfll_clk_hw)
@@ -369,6 +378,7 @@ static const char * const mode_name[] = {
 };
 
 static void dfll_load_i2c_lut(struct tegra_dfll *td);
+static int find_voltage_for_rate(struct tegra_dfll *td, unsigned long *rate);
 static u8 find_mv_out_cap(struct tegra_dfll *td, int mv);
 static u8 find_mv_out_floor(struct tegra_dfll *td, int mv);
 
@@ -675,7 +685,6 @@ static void dfll_tune_timer_cb(unsigned long data)
  */
 static void set_dvco_rate_min(struct tegra_dfll *td)
 {
-	struct dev_pm_opp *opp;
 	unsigned long rate, prev_rate;
 	int min_uv, uv;
 
@@ -684,23 +693,16 @@ static void set_dvco_rate_min(struct tegra_dfll *td)
 	td->dvco_rate_min = td->out_rate_min;
 
 	for (rate = 0, prev_rate = 0; ; rate++) {
-		rcu_read_lock();
-		opp = dev_pm_opp_find_freq_ceil(td->soc->opp_dev, &rate);
-		if (IS_ERR(opp)) {
-			rcu_read_unlock();
+		uv = find_voltage_for_rate(td, &rate);
+		if (uv <= 0)
 			break;
-		}
-		uv = dev_pm_opp_get_voltage(opp);
-		rcu_read_unlock();
 
-		if (uv) {
-			if (uv == min_uv) {
-				td->dvco_rate_min = rate;
-				break;
-			} else if (uv > min_uv) {
-				td->dvco_rate_min = prev_rate;
-				break;
-			}
+		if (uv == min_uv) {
+			td->dvco_rate_min = rate;
+			break;
+		} else if (uv > min_uv) {
+			td->dvco_rate_min = prev_rate;
+			break;
 		}
 		prev_rate = rate;
 	}
@@ -955,6 +957,35 @@ static void dfll_init_out_if(struct tegra_dfll *td)
  */
 
 /**
+ * find_voltage_for_rate - determine voltage for given DFLL rate
+ * @td: DFLL instance
+ * @rate: clock rate
+ *
+ * This function is used to simulate the call to
+ * dev_pm_opp_find_freq_floor() and dev_pm_opp_get_voltage() in sequence
+ * and free to be invoked in atomic context. The rate will be rounded to
+ * the closest ceil freq. Return -ERANGE if the given rate is out of range.
+ * Otherwise returns the voltage corresponding to the rounded freq.
+ *
+ */
+static int find_voltage_for_rate(struct tegra_dfll *td, unsigned long *rate)
+{
+	int i;
+
+	if (!rate)
+		return -EINVAL;
+
+	for (i = 0; i < td->fv_table_size; i++) {
+		if (td->fv_table[i].freq >= *rate) {
+			*rate = td->fv_table[i].freq;
+			return td->fv_table[i].uv;
+		}
+	}
+
+	return -ERANGE;
+}
+
+/**
  * find_lut_index_for_rate - determine I2C LUT index for given DFLL rate
  * @td: DFLL instance
  * @rate: clock rate
@@ -966,13 +997,11 @@ static void dfll_init_out_if(struct tegra_dfll *td)
  */
 static int find_lut_index_for_rate(struct tegra_dfll *td, unsigned long rate)
 {
-	struct dev_pm_opp *opp;
 	int i, uv;
 
-	opp = dev_pm_opp_find_freq_ceil(td->soc->opp_dev, &rate);
-	if (IS_ERR(opp))
-		return PTR_ERR(opp);
-	uv = dev_pm_opp_get_voltage(opp);
+	uv = find_voltage_for_rate(td, &rate);
+	if (uv <= 0)
+		return -ENOENT;
 
 	for (i = 0; i < td->i2c_lut_size; i++) {
 		if (td->i2c_lut_uv[i] == uv)
@@ -1903,7 +1932,7 @@ static int find_vdd_map_entry_min(struct tegra_dfll *td, int uV)
 static int dfll_build_i2c_lut(struct tegra_dfll *td)
 {
 	int ret = -EINVAL;
-	int j, v, v_max, v_opp;
+	int i, j, v, v_max, v_opp;
 	int selector;
 	unsigned long rate;
 	struct dev_pm_opp *opp;
@@ -1923,11 +1952,14 @@ static int dfll_build_i2c_lut(struct tegra_dfll *td)
 	if (td->i2c_lut[0] < 0)
 		goto out;
 
-	for (j = 1, rate = 0; ; rate++) {
+	for (i = 0, j = 1, rate = 0; ; rate++) {
 		opp = dev_pm_opp_find_freq_ceil(td->soc->opp_dev, &rate);
 		if (IS_ERR(opp))
 			break;
 		v_opp = dev_pm_opp_get_voltage(opp);
+
+		td->fv_table[i].freq = rate;
+		td->fv_table[i++].uv = v_opp;
 
 		if (v_opp <= td->soc->min_millivolts * 1000)
 			td->out_rate_min = dev_pm_opp_get_freq(opp);
@@ -1955,6 +1987,7 @@ static int dfll_build_i2c_lut(struct tegra_dfll *td)
 			break;
 	}
 	td->i2c_lut_size = j;
+	td->fv_table_size = i;
 
 	if (!td->out_rate_min)
 		dev_err(td->dev, "no opp above DFLL minimum voltage %d mV\n",
