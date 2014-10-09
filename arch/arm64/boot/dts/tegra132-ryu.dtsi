@@ -100,6 +100,11 @@
 					compatible = "akm,ak09912";
 					reg = <0xc>;
 				};
+
+				als: si114x@5a {
+					compatible = "sl,si114x";
+					reg = <0x5a>;
+				};
 			};
 		};
 	};
