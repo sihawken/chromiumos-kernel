@@ -22,6 +22,24 @@
       "revId": "cde073ec3bd153997ad54e778f1329d18b482f9e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "30fca4c4_eace83be",
+        "filename": "drivers/irqchip/irq-mips-gic.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 451,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2014-10-10T21:23:31Z",
+      "side": 1,
+      "message": "Yup - it\u0027s to make it clear that I\u0027m mapping to pin 0 (aka IRQ 2).",
+      "parentUuid": "30fca4c4_475350ac",
+      "revId": "cde073ec3bd153997ad54e778f1329d18b482f9e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
