@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "70029c8e_e6b8fef2",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 7
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-10-10T18:10:50Z",
+      "side": 1,
+      "message": "vi ...",
+      "parentUuid": "10f960d6_03954e14",
+      "revId": "341dc43c61b999850c4983794c20a3fd362c1403",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d038a85e_c4f410eb",
         "filename": "arch/arm/boot/dts/rk3288-pinky-rev2.dts",
         "patchSetId": 7
