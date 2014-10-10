@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "50d67840_4d91395a",
+        "filename": "arch/arm/boot/dts/rk3288.dtsi",
+        "patchSetId": 6
+      },
+      "lineNbr": 517,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-10-10T09:52:35Z",
+      "side": 1,
+      "message": "keep these in reg order; so after vopl",
+      "range": {
+        "startLine": 517,
+        "startChar": 9,
+        "endLine": 517,
+        "endChar": 18
+      },
+      "revId": "a4953be9b48ce78857b74368e6a364ffce28ec6b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
