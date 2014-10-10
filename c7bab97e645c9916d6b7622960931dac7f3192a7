@@ -22,6 +22,24 @@
       "revId": "c7bab97e645c9916d6b7622960931dac7f3192a7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d038a85e_c72c128a",
+        "filename": "drivers/irqchip/irq-mips-gic.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 468,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2014-10-10T18:20:10Z",
+      "side": 1,
+      "message": "ah, looks like I killed it off when I added local interrupts....",
+      "parentUuid": "30fca4c4_a417a2b1",
+      "revId": "c7bab97e645c9916d6b7622960931dac7f3192a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
