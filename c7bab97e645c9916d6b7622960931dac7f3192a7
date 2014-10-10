@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "30fca4c4_a417a2b1",
+        "filename": "drivers/irqchip/irq-mips-gic.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 468,
+      "author": {
+        "id": 1000212
+      },
+      "writtenOn": "2014-10-10T18:15:27Z",
+      "side": 1,
+      "message": "|numintrs| is no longer needed.",
+      "range": {
+        "startLine": 468,
+        "startChar": 14,
+        "endLine": 468,
+        "endChar": 22
+      },
+      "revId": "c7bab97e645c9916d6b7622960931dac7f3192a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
