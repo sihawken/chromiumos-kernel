@@ -25,6 +25,24 @@
     },
     {
       "key": {
+        "uuid": "10f960d6_297ee907",
+        "filename": "arch/mips/Makefile",
+        "patchSetId": 2
+      },
+      "lineNbr": 326,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2014-10-10T21:38:56Z",
+      "side": 1,
+      "message": "Probably, yes.\n\nThese 3 DT patches may need to be re-spun depending on what ends up getting merged upstream.  If so, I\u0027ll change this.",
+      "parentUuid": "10f960d6_e606c00d",
+      "revId": "e8d40f2a45f3e52178871b9b1856e6ced15c0807",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "10f960d6_8615cc32",
         "filename": "arch/mips/boot/.gitignore",
         "patchSetId": 2
@@ -36,6 +54,24 @@
       "writtenOn": "2014-10-10T18:21:12Z",
       "side": 1,
       "message": "do we need to ignore *.dtb.S and *.dtb.o?  I guess they are covered by *.S and *.o at the top level?",
+      "revId": "e8d40f2a45f3e52178871b9b1856e6ced15c0807",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "10f960d6_898efdba",
+        "filename": "arch/mips/boot/.gitignore",
+        "patchSetId": 2
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2014-10-10T21:38:56Z",
+      "side": 1,
+      "message": "Well the *.dtb.o is covered by the top-level *.o rule, but *.dtb.S is not included because it\u0027s an intermediate target and thus will be removed during the make process anyway.",
+      "parentUuid": "10f960d6_8615cc32",
       "revId": "e8d40f2a45f3e52178871b9b1856e6ced15c0807",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
