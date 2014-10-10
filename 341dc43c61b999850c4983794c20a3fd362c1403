@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "10f960d6_03954e14",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 7
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2014-10-10T17:00:14Z",
+      "side": 1,
+      "message": "A pipei?  Is that like a pipe but in Taipei?",
+      "revId": "341dc43c61b999850c4983794c20a3fd362c1403",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d038a85e_c4f410eb",
+        "filename": "arch/arm/boot/dts/rk3288-pinky-rev2.dts",
+        "patchSetId": 7
+      },
+      "lineNbr": 450,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2014-10-10T17:00:14Z",
+      "side": 1,
+      "message": "At some point we\u0027re going to need to deal with this one.\n\nI talked to Mark over IRC and he thinks that we might need to create \"regulator-gpio\" (present a GPIO atop the regulator framework) and then use this as the \"EN\" line.",
+      "revId": "341dc43c61b999850c4983794c20a3fd362c1403",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
