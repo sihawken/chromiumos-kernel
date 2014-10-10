@@ -869,17 +869,37 @@ static int rk3288_vpu_buf_init(struct vb2_buffer *vb)
 		ctx->dst_bufs[i].b = vb;
 		/*ctx->dst_bufs[i].priv = NULL;*/
 
+#if !defined(CONFIG_ROCKCHIP_IOMMU)
 		ctx->ref_addr_pair[i].phy_addr = (u32)vb2_dma_contig_plane_dma_addr(vb, 0);
 		ctx->ref_addr_pair[i].vir_addr = (u32)vb2_plane_vaddr(vb, 0);
-
+#else
+		{
+			/* iommu enable, do the mapping */
+			struct device *dev = &ctx->dev->plat_dev->dev;
+			struct sg_table *sgtbl = (struct sg_table *)vb2_plane_cookie(vb, 0);
+			int count = dma_map_sg(dev, sgtbl->sgl, sgtbl->nents, DMA_BIDIRECTIONAL);
+	 
+			ctx->ref_addr_pair[i].phy_addr = (u32)sg_dma_address(sgtbl->sgl);
+			ctx->ref_addr_pair[i].vir_addr = (u32)vb2_plane_vaddr(vb, 0);
+		}
+#endif
 		ctx->dst_bufs_cnt++;
 	} else if (vq->type == V4L2_BUF_TYPE_VIDEO_OUTPUT_MPLANE) {
 		int regs_len;
+#if !defined(CONFIG_ROCKCHIP_IOMMU)
 		if (IS_ERR_OR_NULL
 		    (ERR_PTR(vb2_dma_contig_plane_dma_addr(vb, 0)))) {
 			vpu_err("Plane memory not allocated\n");
 			return -EINVAL;
 		}
+#else
+		{
+			/* iommu enable, do the mapping */
+			struct device *dev = &ctx->dev->plat_dev->dev;
+			struct sg_table *sgtbl = (struct sg_table *)vb2_plane_cookie(vb, 0);
+			int count = dma_map_sg(dev, sgtbl->sgl, sgtbl->nents, DMA_BIDIRECTIONAL);
+		}
+#endif
 		if (vb2_plane_size(vb, 0) < ctx->dec_src_buf_size) {
 			vpu_err("Plane buffer (OUTPUT) is too small\n");
 			return -EINVAL;
@@ -981,7 +1001,7 @@ static void rk3288_vpu_buf_queue(struct vb2_buffer *vb)
 		struct vpu_work_decode dec_in;
 		struct rk3288_vpu_buf *dst_buf;
 		struct vpu_api_store_param store_param;
-		struct rk_vpu_addr_pair ap;
+		struct rk_vpu_addr_pair strm_addr;
 		struct vpu_api_gen_regs gen_regs;
 		int strm_len;
 
@@ -1007,12 +1027,19 @@ static void rk3288_vpu_buf_queue(struct vb2_buffer *vb)
 		vpu_buf = &ctx->src_bufs[vb->v4l2_buf.index];
 		vpu_buf->flags &= ~VPU_BUF_FLAG_USED;
 
-		ap.phy_addr = (u32)vb2_dma_contig_plane_dma_addr(vb, 0);
-		ap.vir_addr = (u32)vb2_plane_vaddr(vb, 0);
+#if !defined(CONFIG_ROCKCHIP_IOMMU)
+		strm_addr.phy_addr = (u32)vb2_dma_contig_plane_dma_addr(vb, 0);
+#else
+		{
+			struct sg_table *sgtbl = (struct sg_table *)vb2_plane_cookie(vb, 0);
+			strm_addr.phy_addr = (u32)sg_dma_address(sgtbl->sgl);
+		}
+#endif
+		strm_addr.vir_addr = (u32)vb2_plane_vaddr(vb, 0);
 
 		store_param.mode = ctx->codec_mode;
 		store_param.data_type = vdpu_h264_dec_priv_data_type_strm;
-		store_param.param = &ap;
+		store_param.param = &strm_addr;
 
 		rk3288_vpu_srv_call(dev->vpu_ops_impl,
 				    send_cmd,

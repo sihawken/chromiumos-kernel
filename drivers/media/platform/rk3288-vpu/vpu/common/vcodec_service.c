@@ -33,9 +33,12 @@
 /*#include <linux/wakelock.h>*/
 #include <linux/cdev.h>
 #include <linux/of.h>
+#include <linux/of_platform.h>
+#include <linux/platform_device.h>
+#include <linux/sizes.h>
 /*#include <linux/rockchip/cpu.h>
 #include <linux/rockchip/cru.h>*/
-
+#include <asm/dma-iommu.h>
 #include <asm/cacheflush.h>
 #include <linux/uaccess.h>
 
@@ -1589,6 +1592,92 @@ static void simulate_start(struct vcodec_srv_inf *pservice)
 }
 #endif
 
+#if defined(CONFIG_ROCKCHIP_IOMMU)
+static int vcodec_iommu_attach_device(struct vcodec_srv_inf *psrv)
+{
+	struct dma_iommu_mapping *mapping;
+	struct device *dev = psrv->dev;
+	int ret;
+
+	/* TODO(djkurtz): fetch the mapping start/size from somewhere */
+	mapping = arm_iommu_create_mapping(&platform_bus_type, 0x10000000,
+					   SZ_1G);
+	if (IS_ERR(mapping)) {
+		ret = PTR_ERR(mapping);
+		return ret;
+	}
+
+	dma_set_coherent_mask(dev, DMA_BIT_MASK(32));
+	dma_set_max_seg_size(dev, 0xffffffffu);
+
+	ret = arm_iommu_attach_device(dev, mapping);
+	if (ret)
+		goto err_release_mapping;
+
+	return 0;
+
+err_release_mapping:
+	arm_iommu_release_mapping(dev->archdata.mapping);
+	return ret;
+}
+
+static int vcodec_iommu_init(struct vcodec_srv_inf *psrv)
+{
+	struct device *dev = psrv->dev;
+	struct device_node *np = dev->of_node;
+	struct platform_device *pd;
+	int count;
+	int ret;
+	struct of_phandle_args args;
+
+	/* Each VPU must have exactly one iommu node, with no args */
+	count = of_count_phandle_with_args(np, "iommus", "#iommu-cells");
+	if (count != 1) {
+		dev_err(dev, "of_count_phandle_with_args(%s) => %d\n",
+			np->full_name, count);
+		return -EINVAL;
+	}
+
+	ret = of_parse_phandle_with_args(np, "iommus", "#iommu-cells", 0,
+					 &args);
+	if (ret) {
+		dev_err(dev, "of_parse_phandle_with_args(%s) => %d\n",
+			np->full_name, ret);
+		return ret;
+	}
+	if (args.args_count != 0) {
+		dev_err(dev, "incorrect number of iommu params found for %s (found %d, expected 0)\n",
+			args.np->full_name, args.args_count);
+		return -EINVAL;
+	}
+
+	pd = (struct platform_device *)of_find_device_by_node(args.np);
+	of_node_put(args.np);
+	if (!pd) {
+		dev_err(dev, "iommu %s not found\n", args.np->full_name);
+		return -EPROBE_DEFER;
+	}
+
+	/* TODO(djkurtz): handle multiple slave iommus for a single master */
+	dev->archdata.iommu = &pd->dev;
+
+	ret = vcodec_iommu_attach_device(psrv);
+	if (ret) {
+		dev_err(dev, "failed to attach to drm dma mapping, %d\n", ret);
+		return ret;
+	}
+
+	return 0;
+}
+
+static void vcodec_iommu_detach_device(struct vcodec_srv_inf *psrv)
+{
+	struct device *dev = psrv->dev;
+	arm_iommu_detach_device(dev);
+	arm_iommu_release_mapping(dev->archdata.mapping);
+}
+#endif
+
 int vcodec_hw_probe(struct platform_device *pdev)
 {
 	int ret = 0;
@@ -1721,6 +1810,19 @@ int vcodec_hw_probe(struct platform_device *pdev)
 	atomic_set(&psrv->enc_dev.irq_count_codec, 0);
 	atomic_set(&psrv->enc_dev.irq_count_pp, 0);
 
+#if defined(CONFIG_ROCKCHIP_IOMMU)
+	ret = vcodec_iommu_init(psrv);
+	if (IS_ERR(ERR_PTR(ret))) {
+		dev_err(dev, "vcodec iommu init failed\n");
+		goto err;
+	}
+	ret = vcodec_iommu_attach_device(psrv);
+	if (IS_ERR(ERR_PTR(ret))) {
+		dev_err(dev, "vcodec iommu attach device failed\n");
+		goto err;
+	}
+#endif
+
 	/*platform_set_drvdata(pdev, psrv);*/
 	g_vpu_service = psrv;
 
@@ -1728,6 +1830,7 @@ int vcodec_hw_probe(struct platform_device *pdev)
 
 	return 0;
 err:
+	vcodec_iommu_detach_device(psrv);
 	vcodec_service_power_off(psrv);
 	vcodec_put_clk(psrv);
 	/*wake_lock_destroy(&psrv->wake_lock);*/
