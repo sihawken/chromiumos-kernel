@@ -34,6 +34,24 @@
       "revId": "552bf5e13d7fb1c9680e0086f373a954082e9bd7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "901b9006_d7703c82",
+        "filename": "arch/arm/mach-rockchip/rockchip.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2014-10-13T15:53:54Z",
+      "side": 1,
+      "message": "Sure, but is there any harm in adding this to \u003chttps://chromium-review.googlesource.com/#/c/213968/7\u003e?  See that patch for details.\n\n...in fact that patch already seems to be adjusting the polarity (and the clobbering it).  Huh?",
+      "parentUuid": "d01348da_0cea1709",
+      "revId": "552bf5e13d7fb1c9680e0086f373a954082e9bd7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
