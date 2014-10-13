@@ -16,6 +16,24 @@
       "revId": "552bf5e13d7fb1c9680e0086f373a954082e9bd7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d01348da_0cea1709",
+        "filename": "arch/arm/mach-rockchip/rockchip.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1114744
+      },
+      "writtenOn": "2014-10-13T00:40:33Z",
+      "side": 1,
+      "message": "This patch just for testing. Need change in coreboot.\nThis patch isn\u0027t need if someone(huang lin) has done in coreboot.",
+      "parentUuid": "d038a85e_6a338636",
+      "revId": "552bf5e13d7fb1c9680e0086f373a954082e9bd7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
