@@ -220,6 +220,29 @@
     },
     {
       "key": {
+        "uuid": "f033ec7c_8525a44a",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_edp_core.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 616,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-10-13T10:25:19Z",
+      "side": 1,
+      "message": "If this is false, edp-\u003egrf will be NULL, and the kernel will crash the first time edp-\u003egrf is used.\n\nInstead, just fail probe by returning -EINVAL.\n\nActually, since this driver only supports rk3288 right now, I would recommend just using compile-time constants for the grf offsets, rather than passing them in \"soc_data\".\n\nWhen/if the driver is extended to support more chipsets, we can consider how to add support for different GRF layouts.",
+      "range": {
+        "startLine": 616,
+        "startChar": 1,
+        "endLine": 616,
+        "endChar": 40
+      },
+      "revId": "5ffe0368cab027ea635bdd1b5107916cdf934ec6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "50ff58b8_a87413c2",
         "filename": "drivers/gpu/drm/rockchip/rockchip_edp_core.c",
         "patchSetId": 14
