@@ -1,0 +1,268 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "50ff58b8_a84bf374",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_edp_core.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-10-13T04:17:20Z",
+      "side": 1,
+      "message": "const",
+      "revId": "5ffe0368cab027ea635bdd1b5107916cdf934ec6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f033ec7c_050c342c",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_edp_core.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-10-13T04:17:20Z",
+      "side": 1,
+      "message": "This is not used; just drop for now.",
+      "range": {
+        "startLine": 42,
+        "startChar": 0,
+        "endLine": 44,
+        "endChar": 23
+      },
+      "revId": "5ffe0368cab027ea635bdd1b5107916cdf934ec6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f033ec7c_a510e842",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_edp_core.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-10-13T04:17:20Z",
+      "side": 1,
+      "message": "If you make soc_data const, no need for cast.",
+      "range": {
+        "startLine": 49,
+        "startChar": 11,
+        "endLine": 49,
+        "endChar": 18
+      },
+      "revId": "5ffe0368cab027ea635bdd1b5107916cdf934ec6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "70029c8e_0939edc5",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_edp_core.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-10-13T04:17:20Z",
+      "side": 1,
+      "message": "This just hides possible bugs.  The clk_enable()/clk_disable() already do refcounting and are good at pointing out mistakes.  Let them do their job.",
+      "range": {
+        "startLine": 59,
+        "startChar": 1,
+        "endLine": 59,
+        "endChar": 18
+      },
+      "revId": "5ffe0368cab027ea635bdd1b5107916cdf934ec6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "50ff58b8_88503722",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_edp_core.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-10-13T04:17:20Z",
+      "side": 1,
+      "message": "This rate never changes; is it possible to set it up automatically?",
+      "range": {
+        "startLine": 72,
+        "startChar": 0,
+        "endLine": 77,
+        "endChar": 3
+      },
+      "revId": "5ffe0368cab027ea635bdd1b5107916cdf934ec6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f033ec7c_651bc066",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_edp_core.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-10-13T04:17:20Z",
+      "side": 1,
+      "message": "Yuck.  Using regmap_ for grf makes all of these simple mmio register writes need error checking.",
+      "range": {
+        "startLine": 120,
+        "startChar": 0,
+        "endLine": 123,
+        "endChar": 2
+      },
+      "revId": "5ffe0368cab027ea635bdd1b5107916cdf934ec6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "70029c8e_e9d45101",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_edp_core.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-10-13T04:17:20Z",
+      "side": 1,
+      "message": "void, unless you are going to actually check and propagate the return values for the sub functions.",
+      "range": {
+        "startLine": 132,
+        "startChar": 7,
+        "endLine": 132,
+        "endChar": 10
+      },
+      "revId": "5ffe0368cab027ea635bdd1b5107916cdf934ec6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f033ec7c_2525b89f",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_edp_core.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 342,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-10-13T04:17:20Z",
+      "side": 1,
+      "message": "This is a bit weird.  The edp irq has multiple interrupt sources.  Usually, an interrupt handler will handle and clear  *ALL* active interrupt sources, not just ignore some of them and blindly clear them all.",
+      "range": {
+        "startLine": 341,
+        "startChar": 1,
+        "endLine": 342,
+        "endChar": 18
+      },
+      "revId": "5ffe0368cab027ea635bdd1b5107916cdf934ec6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f033ec7c_85184469",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_edp_core.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 364,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-10-13T04:17:20Z",
+      "side": 1,
+      "message": "Perhaps return IRQ_NONE here so we get reports of spurious (unknown) interrupts.",
+      "revId": "5ffe0368cab027ea635bdd1b5107916cdf934ec6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "50ff58b8_c8562f1f",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_edp_core.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 609,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-10-13T04:17:20Z",
+      "side": 1,
+      "message": "You already checked this in edp_probe().  No need to check again.",
+      "range": {
+        "startLine": 606,
+        "startChar": 0,
+        "endLine": 609,
+        "endChar": 2
+      },
+      "revId": "5ffe0368cab027ea635bdd1b5107916cdf934ec6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "50ff58b8_a87413c2",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_edp_core.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 685,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-10-13T04:17:20Z",
+      "side": 1,
+      "message": "Instead of requesting irq and then immediately disabling it, perhaps it is better to defer requesting it until you have disabled it by clearing the irq register mask.",
+      "range": {
+        "startLine": 685,
+        "startChar": 7,
+        "endLine": 685,
+        "endChar": 23
+      },
+      "revId": "5ffe0368cab027ea635bdd1b5107916cdf934ec6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f033ec7c_8591245d",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_edp_core.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 723,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-10-13T04:17:20Z",
+      "side": 1,
+      "message": "DRM_MODE_ENCODER_TMDS\n\nFrom Documentation/DocBook/drm.tmpl:\n  DRM_MODE_ENCODER_TMDS for DVI, HDMI and (embedded) DisplayPort",
+      "range": {
+        "startLine": 723,
+        "startChar": 10,
+        "endLine": 723,
+        "endChar": 31
+      },
+      "revId": "5ffe0368cab027ea635bdd1b5107916cdf934ec6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
