@@ -40,6 +40,12 @@
 #include "rockchip_drm_fb.h"
 #include "rockchip_drm_vop.h"
 
+#define DMCFREQ_POLL_VBANK_FROM_DRM
+#if defined DMCFREQ_POLL_VBANK_FROM_DRM
+#include <linux/platform_data/rk3288_drm_dmc.h>
+struct vop_frame_dmc_t vop_frame_dmc;
+#endif
+
 #define VOP_DEFAULT_FRAMERATE	60
 #define VOP_MAX_WIN_SUPPORT	5
 #define VOP_DEFAULT_PRIMARY	0
@@ -800,7 +806,8 @@ int rockchip_drm_crtc_enable_vblank(struct drm_device *dev, int pipe)
 
 	spin_lock_irqsave(&ctx->irq_lock, flags);
 
-	vop_mask_write(ctx, INTR_CTRL0, FS_INTR_MASK, FS_INTR_EN(1));
+	vop_mask_write(ctx, INTR_CTRL0, FS_INTR_MASK | LINE_FLAG_INTR_MASK,
+			FS_INTR_EN(1) | LINE_FLAG_INTR_EN(1));
 
 	spin_unlock_irqrestore(&ctx->irq_lock, flags);
 
@@ -815,7 +822,8 @@ void rockchip_drm_crtc_disable_vblank(struct drm_device *dev, int pipe)
 	if (ctx->dpms != DRM_MODE_DPMS_ON)
 		return;
 	spin_lock_irqsave(&ctx->irq_lock, flags);
-	vop_mask_write(ctx, INTR_CTRL0, FS_INTR_MASK, FS_INTR_EN(0));
+	vop_mask_write(ctx, INTR_CTRL0, FS_INTR_MASK | LINE_FLAG_INTR_MASK,
+			FS_INTR_EN(0) | LINE_FLAG_INTR_EN(0));
 	spin_unlock_irqrestore(&ctx->irq_lock, flags);
 }
 
@@ -878,6 +886,160 @@ static int rockchip_drm_crtc_mode_set_base(struct drm_crtc *crtc, int x, int y,
 
 	return 0;
 }
+
+#if defined DMCFREQ_POLL_VBANK_FROM_DRM
+unsigned long rockchip_get_prmry_screen_ft(void)
+{
+	struct drm_device *drm_dev = rockchip_drm_device();
+	struct drm_crtc *active_crtc=NULL;
+	struct drm_crtc *crtc;
+	struct vop_context *ctx;
+	u64 pix_total, ft_us;
+	u64 pixclock_ps=1000000000UL;
+
+	if (unlikely(!drm_dev))
+		return 0;
+
+	drm_modeset_lock_all(drm_dev);
+
+	list_for_each_entry(crtc, &drm_dev->mode_config.crtc_list, head) {
+		ctx = to_vop_ctx(crtc);
+		if (ctx->dpms == DRM_MODE_DPMS_ON) {
+			if (active_crtc) {
+				DRM_ERROR("can't support poll two crtc\n");
+				drm_modeset_unlock_all(drm_dev);
+				return 0;
+			}
+
+			active_crtc = crtc;
+		}
+	}
+
+	drm_modeset_unlock_all(drm_dev);
+
+	crtc = active_crtc;
+
+	do_div(pixclock_ps,crtc->mode.clock);
+	pix_total = crtc->mode.htotal*crtc->mode.vtotal;
+
+	ft_us = pix_total*pixclock_ps;
+	do_div(ft_us, 1000000UL);
+
+	return ft_us;
+}
+
+unsigned long rockchip_get_prmry_screen_vbt(void)
+{
+	struct drm_device *drm_dev = rockchip_drm_device();
+	struct drm_crtc *active_crtc=NULL;
+	struct drm_crtc *crtc;
+	struct vop_context *ctx;
+	u64 pix_vbank,ft_us;
+	u64 pixclock_ps=1000000000UL;
+
+	if (unlikely(!drm_dev))
+		return 0;
+
+	drm_modeset_lock_all(drm_dev);
+
+	list_for_each_entry(crtc, &drm_dev->mode_config.crtc_list, head) {
+		ctx = to_vop_ctx(crtc);
+		if (ctx->dpms == DRM_MODE_DPMS_ON) {
+			if (active_crtc) {
+				DRM_ERROR("can't support poll two crtc\n");
+				drm_modeset_unlock_all(drm_dev);
+				return 0;
+			}
+
+			active_crtc = crtc;
+		}
+	}
+
+	drm_modeset_unlock_all(drm_dev);
+
+	crtc = active_crtc;
+
+	do_div(pixclock_ps,crtc->mode.clock);
+	pix_vbank = crtc->mode.htotal*(crtc->mode.vtotal-crtc->mode.vdisplay);
+
+	ft_us = pix_vbank*pixclock_ps;
+	do_div(ft_us, 1000000UL);
+
+	return ft_us;
+}
+
+unsigned long long rockchip_get_prmry_screen_framedone_t(void)
+{
+	return vop_frame_dmc.framedone_t;
+}
+
+static int rockchip_dmc_poll_vop_vblank(struct vop_context *ctx)
+{
+	u32 int_reg;
+	int ret;
+
+	if (vop_readl(ctx, INTR_CTRL0) & LINE_FLAG_INTR_MASK){
+		int_reg = vop_readl(ctx, INTR_CTRL0);
+		if (int_reg & LINE_FLAG_INTR) {
+			vop_writel(ctx, INTR_CTRL0, int_reg | LINE_FLAG_INTR_CLR);
+			if(vop_frame_dmc.framedone_t != 0)
+				vop_frame_dmc.last_framedone_t = vop_frame_dmc.framedone_t;
+			vop_frame_dmc.framedone_t = cpu_clock(0);
+			ret = RK_LF_STATUS_FC;
+		} else
+			ret = RK_LF_STATUS_FR;
+	} else {
+		ret = RK_LF_STATUS_NC;
+	}
+
+	return ret;
+}
+
+bool rockchip_poll_wait_frame_complete(void)
+{
+	u32 timeout = RK_LF_MAX_TIMEOUT;
+
+	struct drm_device *drm_dev = rockchip_drm_device();
+	struct drm_crtc *active_crtc=NULL;
+	struct drm_crtc *crtc;
+	struct vop_context *ctx;
+
+	if (unlikely(!drm_dev))
+		return false;
+
+	drm_modeset_lock_all(drm_dev);
+
+	list_for_each_entry(crtc, &drm_dev->mode_config.crtc_list, head) {
+		ctx = to_vop_ctx(crtc);
+		if (ctx->dpms == DRM_MODE_DPMS_ON) {
+			if (active_crtc) {
+				DRM_ERROR("can't support poll two crtc\n");
+				drm_modeset_unlock_all(drm_dev);
+				return false;
+			}
+
+			active_crtc = crtc;
+		}
+	}
+
+	drm_modeset_unlock_all(drm_dev);
+
+	if (unlikely(!active_crtc))
+		return false;
+	ctx = to_vop_ctx(active_crtc);
+
+	if (rockchip_dmc_poll_vop_vblank(ctx) == RK_LF_STATUS_NC) {
+		return false;
+	}
+	while (!(rockchip_dmc_poll_vop_vblank(ctx) == RK_LF_STATUS_FR) && --timeout)
+		;
+	while (!(rockchip_dmc_poll_vop_vblank(ctx) == RK_LF_STATUS_FC) && --timeout)
+		;
+
+	return true;
+
+}
+#endif
 
 static int rockchip_drm_crtc_mode_set(struct drm_crtc *crtc,
 				      struct drm_display_mode *mode,
@@ -1121,11 +1283,16 @@ static irqreturn_t rockchip_vop_isr(int irq, void *data)
 		spin_lock_irqsave(&ctx->irq_lock, flags);
 		vop_writel(ctx, INTR_CTRL0, intr0_reg | FS_INTR_CLR);
 		spin_unlock_irqrestore(&ctx->irq_lock, flags);
-	} else {
+	}else if (intr0_reg & LINE_FLAG_INTR) {
+		spin_lock_irqsave(&ctx->irq_lock, flags);
+		drm_handle_vblank(ctx->drm_dev, ctx->pipe);
+		vop_writel(ctx, INTR_CTRL0, intr0_reg | LINE_FLAG_INTR_CLR);
+		spin_unlock_irqrestore(&ctx->irq_lock, flags);
+	}else {
 		return IRQ_NONE;
 	}
 
-	drm_handle_vblank(ctx->drm_dev, ctx->pipe);
+	/*drm_handle_vblank(ctx->drm_dev, ctx->pipe);*/
 	if (ctx->vsync_work_pending)
 		queue_work(ctx->vsync_wq, &ctx->vsync_work);
 

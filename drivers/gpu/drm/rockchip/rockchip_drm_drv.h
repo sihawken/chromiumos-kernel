@@ -50,5 +50,6 @@ int rockchip_drm_dma_attach_device(struct drm_device *drm_dev,
 				   struct device *dev);
 void rockchip_drm_dma_detach_device(struct drm_device *drm_dev,
 				    struct device *dev);
+struct drm_device *rockchip_drm_device(void);
 
 #endif /* _ROCKCHIP_DRM_DRV_H_ */

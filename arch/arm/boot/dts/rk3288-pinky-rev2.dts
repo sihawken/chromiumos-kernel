@@ -104,12 +104,10 @@
 
 	dmc: dmc@ff610000 {
 		timings {
-			rockchip,normal-frequency = <666000000>;
-			rockchip,suspend-frequency = <200000000>;
 			rockchip,odt-disable-frequency = <333000000>;
 			rockchip,dll-disable-frequency = <333000000>;
 			rockchip,sr_enable_freq = <333000000>;
-			rockchip,pd_enable_freq = <333000000>;
+			rockchip,pd_enable_freq = <666000000>;
 			rockchip,auto-self-refresh-cnt = <0>;  /*unit:32*DDR clk cycle, and 0 will disable*/
 			rockchip,auto-power-down-cnt = <64>; /*unit:DDR clk cycle, and 0 will disable*/
 			rockchip,ddr-speed-bin = <21>;           /* default SPEED */
@@ -120,6 +118,10 @@
 
         dmcscaling {
 		dmcs-supply = <&pwm_reg0>;
+		rockchip,low-frequency = <324000000>;
+		rockchip,high-frequency = <648000000>;
+		rockchip,low-voltage = <1000000>;
+		rockchip,high-voltage = <1100000>;
         };
 
 	gpio-keys {
