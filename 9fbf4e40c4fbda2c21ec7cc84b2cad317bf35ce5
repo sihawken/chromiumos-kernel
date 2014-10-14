@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "901b9006_1df49364",
+        "filename": "arch/arm/boot/dts/rk3288.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1114314
+      },
+      "writtenOn": "2014-10-14T00:42:02Z",
+      "side": 1,
+      "message": "we got two sram in rk3288. One is bus_intmem@ff700000 which I have send upstream. \nAnd there is another one we use for suspend/resume and supposed to send upstream with suspend patches:\n+\tpmu_intmem@ff720000 {\n+\t\tcompatible \u003d \"mmio-sram\", \"rockchip,rk3288-pmu-sram\";\n+\t\treg \u003d \u003c0xff720000 0x4000\u003e;\n+\t};\n\nBut I didn\u0027t see a sram@ff710000 in rk3288.",
+      "revId": "9fbf4e40c4fbda2c21ec7cc84b2cad317bf35ce5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
