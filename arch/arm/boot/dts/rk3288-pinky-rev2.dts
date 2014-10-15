@@ -203,13 +203,50 @@
 		regulator-boot-on;
 	};
 
+	/*
+	 * We've found that we need to enable _both_ the "bt regulator" and the
+	 * "wifi regulator" to get some cards to enter and leave sleep mode
+	 * properly (which current drivers may try to do unconditionally and
+	 * cause the card to barf).
+	 *
+	 * For now we'll just chain the two regulators to get them turned on
+	 * at roughly the same time.  If we can get timings or sequencing
+	 * documented we may revisit.  We'd also certainly want to revisit once
+	 * the upstream WiFi enable binding gets finalized.  It's really unclear
+	 * which of these pins should be considered a "reset" vs. a "regulator".
+	 */
+	bt_regulator: bt-regulator {
+		/*
+		 * On the module itself this is one of these (depending
+		 * on the actual card pouplated):
+		 * - BT_I2S_WS_BT_RFDISABLE_L
+		 * - No connect
+		 */
+
+		compatible = "regulator-fixed";
+		gpio = <&gpio4 29 GPIO_ACTIVE_LOW>;
+		pinctrl-names = "default";
+		pinctrl-0 = <&bt_enable_l>;
+		regulator-name = "bt_regulator";
+	};
+
 	wifi_regulator: wifi-regulator {
+		/*
+		 * On the module itself this is one of these (depending
+		 * on the actual card populated):
+		 * - SDIO_RESET_L_WL_REG_ON
+		 * - PDN (power down when low)
+		 */
+
 		compatible = "regulator-fixed";
 		enable-active-high;
 		gpio = <&gpio4 28 GPIO_ACTIVE_HIGH>;
 		pinctrl-names = "default";
 		pinctrl-0 = <&wifi_enable_h>;
 		regulator-name = "wifi_regulator";
+
+		/* Faux input supply.  See bt_regulator description. */
+		vin-supply = <&bt_regulator>;
 	};
 
 	io-domains {
@@ -604,6 +641,10 @@
 	sdio0 {
 		wifi_enable_h: wifienable-h {
 			rockchip,pins = <4 28 RK_FUNC_GPIO &pcfg_pull_none>;
+		};
+
+		bt_enable_l: bt-enable-l {
+			rockchip,pins = <4 29 RK_FUNC_GPIO &pcfg_pull_none>;
 		};
 	};
 
