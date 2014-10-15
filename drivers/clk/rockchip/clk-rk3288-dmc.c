@@ -1688,33 +1688,31 @@ MODULE_DEVICE_TABLE(of, rk32xx_dmc_of_match);
 #define PAUSE_CPU_STACK_SIZE  (64)
 extern void call_with_stack(void (*fn)(void *), void *arg, void *sp);
 char *sram_stack;
+unsigned int this_cpu;
 
 static void dmc_set_rate(struct rk3288_dmc *dmc)
 {
-	unsigned long flags;
-
-	/** 1. Make sure there is no host access */
-	spin_lock_irqsave(&dmc->set_rate_lock, flags);
 	flush_tlb_all();
 	isb();
-
 	call_with_stack(&dmc_set_rate_in_sram,
 			(void*)dmc,
 			(void*)(sram_stack - (3*PAUSE_CPU_STACK_SIZE)));
-
-	spin_unlock_irqrestore(&dmc->set_rate_lock, flags);
 }
 
 static int rk3288_dmc_vblank_notifier(struct notifier_block *nb,
 				      unsigned long event, void *data)
 {
 	struct rk3288_dmc *dmc = platform_get_drvdata(dmc_pdev);
+	unsigned long flags;
 
+	spin_lock_irqsave(&dmc->set_rate_lock, flags);
 	if (dmc->vblank_completion) {
 		dmc_set_rate(dmc);
 		complete(dmc->vblank_completion);
 		dmc->vblank_completion = NULL;
+		set_major_cpu_paused(this_cpu, false);
 	}
+	spin_unlock_irqrestore(&dmc->set_rate_lock, flags);
 
 	return NOTIFY_DONE;
 }
@@ -1726,20 +1724,23 @@ static struct notifier_block vblank_notifier_block = {
 static u32 dmc_set_rate_single_cpu(void *arg)
 {
 	struct rk3288_dmc *dmc = (struct rk3288_dmc *)arg;
-	unsigned long flags;
 	DECLARE_COMPLETION_ONSTACK(done);
 
+	spin_lock_irq(&dmc->set_rate_lock);
 	dmc->vblank_completion = &done;
+	spin_unlock_irq(&dmc->set_rate_lock);
+	preempt_enable();
 	/* We're on one cpu and we need to guard against a hardware interrupt. */
 	if (!wait_for_completion_timeout(&done, msecs_to_jiffies(50))) {
 		/* XXX: test only, change this to actually sync with display
 		 * state.*/
-		spin_lock_irqsave(&dmc->set_rate_lock, flags);
+		spin_lock_irq(&dmc->set_rate_lock);
 		if (dmc->vblank_completion) {
 			dmc->vblank_completion = NULL;
 			dmc_set_rate(dmc);
+			set_major_cpu_paused(this_cpu, false);
 		}
-		spin_unlock_irqrestore(&dmc->set_rate_lock, flags);
+		spin_unlock_irq(&dmc->set_rate_lock);
 	}
 
 	return dmc->cur_freq;
@@ -1776,7 +1777,6 @@ static int call_with_single_cpu(u32 (*fn)(void *arg), void *arg)
 	int timeout = 0;
 	u64 timeout_ns, now_ns;
 	unsigned int cpu;
-	unsigned int this_cpu;
 	int ret = 0;
 
 	cpu_maps_update_begin();
@@ -1799,14 +1799,12 @@ static int call_with_single_cpu(u32 (*fn)(void *arg), void *arg)
 			goto out;
 		}
 	}
-	preempt_enable();
 
 	dmc_print("change freq enter\n");
 	ret = fn(arg);
 	dmc_print("change freq exit\n");
 
 out:
-	set_major_cpu_paused(this_cpu,false);
 	cpu_maps_update_done();
 
 	return ret;
