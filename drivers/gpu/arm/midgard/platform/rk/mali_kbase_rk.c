@@ -7,6 +7,7 @@
  */
 
 #include <linux/of.h>
+#include <linux/pm_runtime.h>
 #include <linux/regulator/driver.h>
 
 #include "mali_kbase_rk.h"
@@ -35,6 +36,7 @@ static int kbase_rk_power_on_callback(struct kbase_device *kbdev)
 
 	kbase_rk->is_powered = true;
 	KBASE_TIMELINE_GPU_POWER(kbdev, 1);
+	pm_runtime_get_sync(kbdev->dev);
 
 	return 0;
 }
@@ -46,6 +48,7 @@ static void kbase_rk_power_off_callback(struct kbase_device *kbdev)
 	if (!kbase_rk->is_powered)
 		return;
 
+	pm_runtime_put_sync(kbdev->dev);
 	clk_disable(kbase_rk->clk);
 	regulator_disable(kbase_rk->regulator);
 	kbase_rk->is_powered = false;

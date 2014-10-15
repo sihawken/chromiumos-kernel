@@ -582,6 +582,7 @@
 			400000 1000000
 			600000 1150000
 		>;
+		power-domains = <&gpu_power>;
 		status = "disabled";
 	};
 
