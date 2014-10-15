@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1027a04c_39016727",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_drv.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 175,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-10-15T09:47:29Z",
+      "side": 1,
+      "message": "nit: move down to DRM_AUTH line.\n\nmarcheu:  Do we really want the MAP_OFFSET ioctl?\n\nWouldn\u0027t it be better to force user space to always use prime/dma_buf for mapping non-dumb gem buffers - even for a client\u0027s own buffers?",
+      "range": {
+        "startLine": 175,
+        "startChar": 36,
+        "endLine": 175,
+        "endChar": 50
+      },
+      "revId": "7b9a7a26eb37350d2a55bd7e35f8debab27402a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f033ec7c_7665b8b8",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_gem.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 240,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-10-15T09:47:29Z",
+      "side": 1,
+      "message": "Remove this comment.\n\nThe dumb buffers need not be aligned for mali, since they are not written to by the GPU. \n\nIn fact, the dumb buffers (like the fbdev buffer) need not be aligned at all, unless the VOP requires it?",
+      "range": {
+        "startLine": 238,
+        "startChar": 0,
+        "endLine": 240,
+        "endChar": 4
+      },
+      "revId": "7b9a7a26eb37350d2a55bd7e35f8debab27402a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f0812c4d_c142ac67",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_gem.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 269,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-10-15T09:47:29Z",
+      "side": 1,
+      "message": "When using the gem create ioctl to allocate the backing buffer of a framebuffer, userspace is now responsible for choosing a framebuffer pitch that is aligned per (mali) gpu requirements, and ensuring that the gem buffer is sized appropriately.  This ioctl can no longer enforce pitch-alignment.",
+      "revId": "7b9a7a26eb37350d2a55bd7e35f8debab27402a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f0812c4d_21329813",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_gem.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-10-15T09:47:29Z",
+      "side": 1,
+      "message": "Create a gem buffer suitable for use with the gpu.\nIf the gem buffer is to be used as a framebuffer accessed by the gpu, it is the responsibility of userspace to ensure that the framebuffer\u0027s pitch is aligned to 64-bytes.",
+      "range": {
+        "startLine": 58,
+        "startChar": 62,
+        "endLine": 59,
+        "endChar": 18
+      },
+      "revId": "7b9a7a26eb37350d2a55bd7e35f8debab27402a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
