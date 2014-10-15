@@ -674,6 +674,7 @@
 			500000 1200000
 			600000 1250000
 		>;
+		power-domains = <&power RK3288_PD_GPU>;
 		status = "disabled";
 	};
 
