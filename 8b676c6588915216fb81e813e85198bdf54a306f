@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "50f0380f_fdde271e",
+        "filename": "drivers/memory/tegra/tegra-mc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 330,
+      "author": {
+        "id": 1108834
+      },
+      "writtenOn": "2014-10-16T23:00:05Z",
+      "side": 1,
+      "message": "I\u0027m assuming we\u0027re not actually calling this in practice so the TODO doesn\u0027t really matter?",
+      "revId": "8b676c6588915216fb81e813e85198bdf54a306f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "70f37c1b_8dc1ad2a",
+        "filename": "drivers/memory/tegra/tegra-mc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 777,
+      "author": {
+        "id": 1108834
+      },
+      "writtenOn": "2014-10-16T23:00:05Z",
+      "side": 1,
+      "message": "Is the responsibility to ensure that the most feature compatible be handled by listing them in descending order of featuredness in the DTS file?  ie does the ordering here make no difference?",
+      "revId": "8b676c6588915216fb81e813e85198bdf54a306f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "70f37c1b_6dbee1a7",
+        "filename": "drivers/memory/tegra/tegra-mc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 792,
+      "author": {
+        "id": 1108834
+      },
+      "writtenOn": "2014-10-16T23:00:05Z",
+      "side": 1,
+      "message": "?",
+      "revId": "8b676c6588915216fb81e813e85198bdf54a306f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
