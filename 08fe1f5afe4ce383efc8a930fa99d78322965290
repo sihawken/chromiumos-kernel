@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9069d076_3bbe4fa7",
+        "filename": "drivers/clk/rockchip/clk-rk3288.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 179,
+      "author": {
+        "id": 1114265
+      },
+      "writtenOn": "2014-10-16T20:46:15Z",
+      "side": 1,
+      "message": "I don\u0027t really like the \"all\"-part - as it\u0027s a bit to generic.\n\nPNAME(mux_pll_src_cpll_gpll_usb_npll_p) fits nicely into the current spacing :-)",
+      "revId": "08fe1f5afe4ce383efc8a930fa99d78322965290",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
