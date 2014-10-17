@@ -16,6 +16,24 @@
       "revId": "1b8eb5a89f5f444b6852e47ff03e0fc01e25d244",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3072e491_34b61060",
+        "filename": "drivers/gpu/drm/drm_crtc.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 3948,
+      "author": {
+        "id": 1106179
+      },
+      "writtenOn": "2014-10-17T19:45:34Z",
+      "side": 0,
+      "message": "I grabbed it from cold-fusion-v3.16-rc5 in Rob\u0027s tree.   Is there a more recent version?",
+      "parentUuid": "b085f48b_a65af2cb",
+      "revId": "1b8eb5a89f5f444b6852e47ff03e0fc01e25d244",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
