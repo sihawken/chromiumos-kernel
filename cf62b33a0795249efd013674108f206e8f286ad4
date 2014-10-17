@@ -22,6 +22,30 @@
       "revId": "cf62b33a0795249efd013674108f206e8f286ad4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3072e491_1494b44a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1104794
+      },
+      "writtenOn": "2014-10-17T17:55:54Z",
+      "side": 1,
+      "message": "In 3.14 We had these nvquirks\n-#define NVQUIRK_DISABLE_SDR50\t\tBIT(3)\n-#define NVQUIRK_DISABLE_SDR104\t\tBIT(4)\n-#define NVQUIRK_DISABLE_DDR50\t\tBIT(5)\n\nI removed this and replace with these quirks from 3.10\n+#define NVQUIRK_ENABLE_SDR50\t\t\tBIT(11)\n+#define NVQUIRK_ENABLE_SDR104\t\t\tBIT(12)\n+#define NVQUIRK_ENABLE_DDR50\t\t\tBIT(13)\n+#define NVQUIRK_ENABLE_SDR50_TUNING\t\tBIT(14)\n+#define NVQUIRK_ENABLE_HS200\t\t\tBIT(15)\n\nalso remove logic in 3.14 related to these quirk.",
+      "parentUuid": "708ffcad_e1c86033",
+      "range": {
+        "startLine": 23,
+        "startChar": 0,
+        "endLine": 25,
+        "endChar": 31
+      },
+      "revId": "cf62b33a0795249efd013674108f206e8f286ad4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
