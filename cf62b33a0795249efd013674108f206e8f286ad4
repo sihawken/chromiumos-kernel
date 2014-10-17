@@ -46,6 +46,30 @@
       "revId": "cf62b33a0795249efd013674108f206e8f286ad4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "708ffcad_87d7ac74",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1000298
+      },
+      "writtenOn": "2014-10-17T19:03:43Z",
+      "side": 1,
+      "message": "Could you note this in the commit message?",
+      "parentUuid": "3072e491_1494b44a",
+      "range": {
+        "startLine": 23,
+        "startChar": 0,
+        "endLine": 25,
+        "endChar": 31
+      },
+      "revId": "cf62b33a0795249efd013674108f206e8f286ad4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
