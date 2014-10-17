@@ -2,6 +2,52 @@
   "comments": [
     {
       "key": {
+        "uuid": "f0812c4d_4d502a9e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-10-17T05:29:10Z",
+      "side": 1,
+      "message": "FROMLIST: clk: rockchip: add npll to source of sclk_gpu\n\nsclk_gpu actually has four source PLLs:\n CPLL, GPLL, USBPHY_480M and NPLL\n\nAdd NPLL which was previously missing.\n\nuart0 shares this same set of plls, so refactor a bit to let\nthem use the same pll list.",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 39
+      },
+      "revId": "7fab84c4fd903535b3a2c3fab90e35ebabe9014d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f033ec7c_d77fde4c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-10-17T05:29:10Z",
+      "side": 1,
+      "message": "TEST\u003dWith display patch set\n     and row \"500000 1200000\" to gpu operating-point table\n     in rk3288.dtsi\nTEST\u003dbrowse to\n  https://www.khronos.org/registry/webgl/sdk/demos/webkit/ManyPlanetsDeep.html\nTEST\u003decho 500000000  \u003e /sys/devices/ffa30000.gpu/clock\n    \u003d\u003e no crash\nTEST\u003dcat /sys/devices/ffa30000.gpu/clock\n    \u003d\u003e 500000000\n    \u003d\u003e Framerate \u003d\u003e 58~60 fps",
+      "range": {
+        "startLine": 13,
+        "startChar": 5,
+        "endLine": 13,
+        "endChar": 31
+      },
+      "revId": "7fab84c4fd903535b3a2c3fab90e35ebabe9014d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1027a04c_e72d8a87",
         "filename": "drivers/clk/rockchip/clk-rk3288.c",
         "patchSetId": 2
