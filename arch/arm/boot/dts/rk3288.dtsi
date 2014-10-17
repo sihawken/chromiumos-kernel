@@ -602,12 +602,14 @@
 	};
 
 	hdmi: hdmi@ff980000 {
-		compatible = "rockchip,rk3288-hdmi";
+		compatible = "rockchip,rk3288-dw-hdmi";
+		ddc-i2c-bus = <&i2c5>;
 		reg = <0xff980000 0x20000>;
-		rockchip,grf = <&grf>;
+		reg-io-width = <4>;
+		gpr = <&grf>;
 		interrupts = <GIC_SPI 103 IRQ_TYPE_LEVEL_HIGH>;
 		clocks = <&cru  PCLK_HDMI_CTRL>, <&cru SCLK_HDMI_HDCP>;
-		clock-names = "pclk_hdmi", "hdcp_clk_hdmi";
+		clock-names = "iahb", "isfr";
 		status = "disabled";
 		ports {
 			hdmi_in: port {
