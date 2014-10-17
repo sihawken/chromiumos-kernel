@@ -16,6 +16,24 @@
       "revId": "45386a74e53cf68b45cf58af17dfe986b28c01fe",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f0492c4e_1b1b0767",
+        "filename": "sound/soc/codecs/Kconfig",
+        "patchSetId": 1
+      },
+      "lineNbr": 341,
+      "author": {
+        "id": 1103880
+      },
+      "writtenOn": "2014-10-17T23:46:16Z",
+      "side": 1,
+      "message": "Thanks, I\u0027ll switch to \u0027default SND_SOC_RT5677\u0027.\n\nThis Kconfig entry is for the rt5677 spi driver. Without this patch, the build fails due to multiple defs. module_spi_driver() defines its own module, so it can\u0027t be part of the rt5677 module.\n\nsound/soc/codecs/rt5677-spi.o: In function `rt5677_spi_driver_init\u0027:\n/mnt/host/source/src/third_party/kernel/3.14/sound/soc/codecs/rt5677-spi.c:124: multiple definition of `init_module\u0027\nsound/soc/codecs/rt5677.o:/mnt/host/source/src/third_party/kernel/3.14/sound/soc/codecs/rt5677.c:4517: first defined here\nsound/soc/codecs/rt5677-spi.o: In function `rt5677_spi_driver_exit\u0027:\n/mnt/host/source/src/third_party/kernel/3.14/sound/soc/codecs/rt5677-spi.c:124: multiple definition of `cleanup_module\u0027\nsound/soc/codecs/rt5677.o:/mnt/host/source/src/third_party/kernel/3.14/sound/soc/codecs/rt5677.c:4517: first defined here",
+      "parentUuid": "703d3c9e_f11bc214",
+      "revId": "45386a74e53cf68b45cf58af17dfe986b28c01fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
