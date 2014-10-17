@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b085f48b_a65af2cb",
+        "filename": "drivers/gpu/drm/drm_crtc.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 3948,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2014-10-17T19:33:43Z",
+      "side": 0,
+      "message": "in the upstream patch there is this hunk which doesn\u0027t seem to be here:\n \n-\tif (connector-\u003eedid_blob_ptr)\n-\t\tdrm_property_destroy_blob(dev, connector-\u003eedid_blob_ptr);\n+\t/* property_blob will be recreated by drm_object_property_set_value(): */\n+\tconnector-\u003eedid_blob_ptr \u003d NULL;\n\nam I looking at an old version?",
+      "revId": "1b8eb5a89f5f444b6852e47ff03e0fc01e25d244",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
