@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1027a04c_e72d8a87",
+        "filename": "drivers/clk/rockchip/clk-rk3288.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 179,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-10-17T04:37:38Z",
+      "side": 1,
+      "message": "I think we shouldn\u0027t worry so much about 80-cols, and instead go for consistency of naming (principle of least surprise), so:\n\n  mux_pll_src_cpll_gpll_usb480m_npll_p",
+      "range": {
+        "startLine": 179,
+        "startChar": 23,
+        "endLine": 179,
+        "endChar": 26
+      },
+      "revId": "7fab84c4fd903535b3a2c3fab90e35ebabe9014d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
