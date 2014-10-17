@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "908ab09b_9f8ff3ba",
+        "filename": "drivers/memory/tegra/tegra-mc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 330,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2014-10-17T17:04:20Z",
+      "side": 1,
+      "message": "It\u0027d be on device removal / driver unbind which we normally don\u0027t do on product. It\u0027ll hurt (cause memory leak) in development if we load/unload modules though. Seems appropriate to at least keep as a TODO...",
+      "parentUuid": "50f0380f_fdde271e",
+      "revId": "8b676c6588915216fb81e813e85198bdf54a306f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "70f37c1b_8dc1ad2a",
         "filename": "drivers/memory/tegra/tegra-mc.c",
         "patchSetId": 1
@@ -36,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "b085f48b_c038be7a",
+        "filename": "drivers/memory/tegra/tegra-mc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 777,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2014-10-17T17:04:20Z",
+      "side": 1,
+      "message": "It\u0027ll match the first compatible from the DT first, so as long as the DT compatible entry is sorted right (from specific to generic / backwards compatible), it\u0027ll pick the \"best fit\".\n\nThe order of this table doesn\u0027t make a difference. See drivers/of/base.c, scoring is done in __of_device_is_compatible() -- it has a good comment describing it. The loop over the table is in of_match_node() there too.",
+      "parentUuid": "70f37c1b_8dc1ad2a",
+      "revId": "8b676c6588915216fb81e813e85198bdf54a306f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "70f37c1b_6dbee1a7",
         "filename": "drivers/memory/tegra/tegra-mc.c",
         "patchSetId": 1
@@ -47,6 +83,24 @@
       "writtenOn": "2014-10-16T23:00:05Z",
       "side": 1,
       "message": "?",
+      "revId": "8b676c6588915216fb81e813e85198bdf54a306f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "908ab09b_5f7e4b08",
+        "filename": "drivers/memory/tegra/tegra-mc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 792,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2014-10-17T17:04:20Z",
+      "side": 1,
+      "message": "I think tegra_mc_set_bandwidth() is called from code external to this driver, so the prototype needs to go somewhere. I suspect there are no in-tree users doing that yet though.\n\nThis might be worth asking on the list where Thierry posted this (linux-tegra, \"[PATCH v4 05/12] memory: Add NVIDIA Tegra memory controller support\").",
+      "parentUuid": "70f37c1b_6dbee1a7",
       "revId": "8b676c6588915216fb81e813e85198bdf54a306f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
