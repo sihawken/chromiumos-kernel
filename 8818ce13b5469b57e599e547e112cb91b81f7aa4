@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "908ab09b_341b6667",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_edp_core.c",
+        "patchSetId": 15
+      },
+      "lineNbr": 330,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2014-10-18T02:29:06Z",
+      "side": 1,
+      "message": "doesn\u0027t the DP spec require that training be retried 5 times, at different swings? I see neither of those.",
+      "revId": "8818ce13b5469b57e599e547e112cb91b81f7aa4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
