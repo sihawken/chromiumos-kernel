@@ -34,6 +34,24 @@
       "revId": "1b8eb5a89f5f444b6852e47ff03e0fc01e25d244",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "708ffcad_3b56f09c",
+        "filename": "drivers/gpu/drm/drm_crtc.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 3948,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2014-10-18T00:13:04Z",
+      "side": 0,
+      "message": "Ok, I was looking at the wrong patch.",
+      "parentUuid": "3072e491_34b61060",
+      "revId": "1b8eb5a89f5f444b6852e47ff03e0fc01e25d244",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
