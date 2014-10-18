@@ -16,6 +16,24 @@
       "revId": "8818ce13b5469b57e599e547e112cb91b81f7aa4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "908ab09b_f483bee2",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_edp_core.c",
+        "patchSetId": 15
+      },
+      "lineNbr": 330,
+      "author": {
+        "id": 1113139
+      },
+      "writtenOn": "2014-10-18T02:45:16Z",
+      "side": 1,
+      "message": "oh,yes.you are right,i will modify it in next patch,thank you.",
+      "parentUuid": "908ab09b_341b6667",
+      "revId": "8818ce13b5469b57e599e547e112cb91b81f7aa4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
