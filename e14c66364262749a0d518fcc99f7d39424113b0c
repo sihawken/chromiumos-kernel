@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "708ffcad_bbf6803a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 8
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1108834
+      },
+      "writtenOn": "2014-10-18T00:23:39Z",
+      "side": 1,
+      "message": "Nits:\nThe resume function needs to take care of the signal if the signal is an interrupt.",
+      "revId": "e14c66364262749a0d518fcc99f7d39424113b0c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
