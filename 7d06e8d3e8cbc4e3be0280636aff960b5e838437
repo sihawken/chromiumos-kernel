@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "70261c9e_86a88a20",
+        "filename": "include/soc/tegra/sleep.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1108834
+      },
+      "writtenOn": "2014-10-20T21:58:25Z",
+      "side": 0,
+      "message": "Why are these being removed?",
+      "revId": "7d06e8d3e8cbc4e3be0280636aff960b5e838437",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
