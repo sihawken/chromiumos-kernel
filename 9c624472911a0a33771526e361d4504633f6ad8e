@@ -16,6 +16,24 @@
       "revId": "9c624472911a0a33771526e361d4504633f6ad8e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "50759875_3581b089",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 8
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1000335
+      },
+      "writtenOn": "2014-10-20T01:30:06Z",
+      "side": 1,
+      "message": "Please reference this.\nhttps://chromium-review.googlesource.com/#/c/188884/",
+      "parentUuid": "908ab09b_c821c3ca",
+      "revId": "9c624472911a0a33771526e361d4504633f6ad8e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
