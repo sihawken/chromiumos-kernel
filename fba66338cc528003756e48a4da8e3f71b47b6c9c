@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "30202482_2a495b2a",
+        "filename": "arch/arm64/boot/dts/tegra132-ryu.dtsi",
+        "patchSetId": 7
+      },
+      "lineNbr": 466,
+      "author": {
+        "id": 1108834
+      },
+      "writtenOn": "2014-10-20T23:24:54Z",
+      "side": 1,
+      "message": "Use the new #defines?",
+      "revId": "fba66338cc528003756e48a4da8e3f71b47b6c9c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
