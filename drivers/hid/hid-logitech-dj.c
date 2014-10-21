@@ -430,6 +430,8 @@ static void delayedwork_callback(struct work_struct *work)
 	count = kfifo_out(&djrcv_dev->notif_fifo, &dj_report,
 				sizeof(struct dj_report));
 
+	connection_state = CONNECTION_STATE_UNKNOWN;
+
 	if (count != sizeof(struct dj_report)) {
 		dev_err(&djrcv_dev->hdev->dev, "%s: workitem triggered without "
 			"notifications available\n", __func__);
