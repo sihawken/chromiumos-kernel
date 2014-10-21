@@ -22,6 +22,24 @@
       "revId": "4a66269be40ef9c48d58a5e9027802c87e52bff2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d04ee855_f4a1f607",
+        "filename": "drivers/clk/tegra/clk-pll.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 1901,
+      "author": {
+        "id": 1000335
+      },
+      "writtenOn": "2014-10-21T02:11:34Z",
+      "side": 1,
+      "message": "OK, will fix this. And I will add one more patch to fix this in this driver.",
+      "parentUuid": "30474440_d5df8ee1",
+      "revId": "4a66269be40ef9c48d58a5e9027802c87e52bff2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
