@@ -16,6 +16,24 @@
       "revId": "7d06e8d3e8cbc4e3be0280636aff960b5e838437",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "50759875_cfa7019c",
+        "filename": "include/soc/tegra/sleep.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1000335
+      },
+      "writtenOn": "2014-10-21T06:50:28Z",
+      "side": 0,
+      "message": "They are not true for the chip after Tegra132 and only used in assembly code for Tegra20/30/114/124. Besides that, the macro IOMEM which was used behind this is not available in ARM64 kernel. So I move them into __ASSEMBLY__ to make it still compatible with the ARM32 Tegra chips and also can be built with ARM64 kernel.",
+      "parentUuid": "70261c9e_86a88a20",
+      "revId": "7d06e8d3e8cbc4e3be0280636aff960b5e838437",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
