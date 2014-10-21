@@ -34,6 +34,24 @@
       "revId": "9c624472911a0a33771526e361d4504633f6ad8e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "703d3c9e_15c8337f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 8
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1108834
+      },
+      "writtenOn": "2014-10-21T16:38:13Z",
+      "side": 1,
+      "message": "I mean, I don\u0027t see these changes in this commit like the commit message indicates they should be.",
+      "parentUuid": "50759875_3581b089",
+      "revId": "9c624472911a0a33771526e361d4504633f6ad8e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
