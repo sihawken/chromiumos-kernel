@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "f5e75e92_a2cefe65",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_edp_core.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1113139
+      },
+      "writtenOn": "2014-10-21T18:23:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "50ff58b8_a84bf374",
+      "revId": "5ffe0368cab027ea635bdd1b5107916cdf934ec6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f033ec7c_050c342c",
         "filename": "drivers/gpu/drm/rockchip/rockchip_edp_core.c",
         "patchSetId": 14
@@ -36,6 +54,24 @@
         "endLine": 44,
         "endChar": 23
       },
+      "revId": "5ffe0368cab027ea635bdd1b5107916cdf934ec6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "101de04d_f742c866",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_edp_core.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1113139
+      },
+      "writtenOn": "2014-10-21T18:23:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f033ec7c_050c342c",
       "revId": "5ffe0368cab027ea635bdd1b5107916cdf934ec6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -65,6 +101,24 @@
     },
     {
       "key": {
+        "uuid": "30202482_bec909e8",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_edp_core.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1113139
+      },
+      "writtenOn": "2014-10-21T18:23:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f033ec7c_a510e842",
+      "revId": "5ffe0368cab027ea635bdd1b5107916cdf934ec6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "70029c8e_0939edc5",
         "filename": "drivers/gpu/drm/rockchip/rockchip_edp_core.c",
         "patchSetId": 14
@@ -88,6 +142,24 @@
     },
     {
       "key": {
+        "uuid": "30202482_be5ca9f0",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_edp_core.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1113139
+      },
+      "writtenOn": "2014-10-21T18:23:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "70029c8e_0939edc5",
+      "revId": "5ffe0368cab027ea635bdd1b5107916cdf934ec6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "50ff58b8_88503722",
         "filename": "drivers/gpu/drm/rockchip/rockchip_edp_core.c",
         "patchSetId": 14
@@ -105,6 +177,24 @@
         "endLine": 77,
         "endChar": 3
       },
+      "revId": "5ffe0368cab027ea635bdd1b5107916cdf934ec6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "30202482_fe5621cc",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_edp_core.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1113139
+      },
+      "writtenOn": "2014-10-21T18:23:17Z",
+      "side": 1,
+      "message": "yes,edp dclk will set up by the vop dclk",
+      "parentUuid": "50ff58b8_88503722",
       "revId": "5ffe0368cab027ea635bdd1b5107916cdf934ec6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -157,6 +247,24 @@
     },
     {
       "key": {
+        "uuid": "30202482_9ebe0d8c",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_edp_core.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1113139
+      },
+      "writtenOn": "2014-10-21T18:23:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "70029c8e_e9d45101",
+      "revId": "5ffe0368cab027ea635bdd1b5107916cdf934ec6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f033ec7c_2525b89f",
         "filename": "drivers/gpu/drm/rockchip/rockchip_edp_core.c",
         "patchSetId": 14
@@ -174,6 +282,24 @@
         "endLine": 342,
         "endChar": 18
       },
+      "revId": "5ffe0368cab027ea635bdd1b5107916cdf934ec6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "150232f8_9b5dab37",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_edp_core.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 342,
+      "author": {
+        "id": 1113139
+      },
+      "writtenOn": "2014-10-21T18:23:17Z",
+      "side": 1,
+      "message": "i think we do not use the irq now,because in the rockchip_edp_init_interrupt(),we mask all the interrupt.is it necessary to support edp hot plug now.if it need,i think there is many code shoud be modified.anyway,i will delete the irq function for now.",
+      "parentUuid": "f033ec7c_2525b89f",
       "revId": "5ffe0368cab027ea635bdd1b5107916cdf934ec6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -220,6 +346,24 @@
     },
     {
       "key": {
+        "uuid": "708ffcad_de225a15",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_edp_core.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 609,
+      "author": {
+        "id": 1113139
+      },
+      "writtenOn": "2014-10-21T18:23:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "50ff58b8_c8562f1f",
+      "revId": "5ffe0368cab027ea635bdd1b5107916cdf934ec6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f033ec7c_8525a44a",
         "filename": "drivers/gpu/drm/rockchip/rockchip_edp_core.c",
         "patchSetId": 14
@@ -237,6 +381,24 @@
         "endLine": 616,
         "endChar": 40
       },
+      "revId": "5ffe0368cab027ea635bdd1b5107916cdf934ec6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b5f16652_806ad6dc",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_edp_core.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 616,
+      "author": {
+        "id": 1113139
+      },
+      "writtenOn": "2014-10-21T18:23:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f033ec7c_8525a44a",
       "revId": "5ffe0368cab027ea635bdd1b5107916cdf934ec6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -283,6 +445,24 @@
         "endLine": 723,
         "endChar": 31
       },
+      "revId": "5ffe0368cab027ea635bdd1b5107916cdf934ec6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "703d3c9e_17667e0e",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_edp_core.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 723,
+      "author": {
+        "id": 1113139
+      },
+      "writtenOn": "2014-10-21T18:23:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f033ec7c_8591245d",
       "revId": "5ffe0368cab027ea635bdd1b5107916cdf934ec6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
