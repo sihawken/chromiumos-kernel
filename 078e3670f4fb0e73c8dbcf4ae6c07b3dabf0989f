@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "354c968a_93a22637",
+        "filename": "drivers/net/wireless/uccp420wlan/hal_pcie.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 1002363
+      },
+      "writtenOn": "2014-10-22T17:33:19Z",
+      "side": 1,
+      "message": "Kernel style says there should be a tab here and below.",
+      "range": {
+        "startLine": 185,
+        "startChar": 0,
+        "endLine": 185,
+        "endChar": 8
+      },
+      "revId": "078e3670f4fb0e73c8dbcf4ae6c07b3dabf0989f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1549527c_c616a43c",
+        "filename": "drivers/net/wireless/uccp420wlan/hal_pcie.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1002363
+      },
+      "writtenOn": "2014-10-22T17:33:19Z",
+      "side": 1,
+      "message": "Inconsistent spacing in structs.  I think Linux style uses a single space.  Below there are varying numbers of spaces/tabs.",
+      "range": {
+        "startLine": 70,
+        "startChar": 14,
+        "endLine": 70,
+        "endChar": 23
+      },
+      "revId": "078e3670f4fb0e73c8dbcf4ae6c07b3dabf0989f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1549527c_2610d841",
+        "filename": "drivers/net/wireless/uccp420wlan/hal_pcie.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1002363
+      },
+      "writtenOn": "2014-10-22T17:33:19Z",
+      "side": 1,
+      "message": "Trailing whitespace here and below.",
+      "revId": "078e3670f4fb0e73c8dbcf4ae6c07b3dabf0989f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
