@@ -32,6 +32,8 @@
 #define EC_COMMAND_RETRIES	50
 #define EC_RETRY_DELAY_MS	10
 
+#define dev_dbg dev_info
+
 static int dev_id;
 
 static int prepare_packet(struct cros_ec_device *ec_dev,
@@ -350,6 +352,19 @@ int cros_ec_cmd_xfer(struct cros_ec_device *ec_dev,
 }
 EXPORT_SYMBOL(cros_ec_cmd_xfer);
 
+static const struct mfd_cell cros_usb_pd_devs[] = {
+	{
+		.name = "cros-usb-pd-charger",
+	},
+};
+
+static int cros_ec_usb_pd_register(struct cros_ec_device *ec_dev)
+{
+	return mfd_add_devices(ec_dev->dev, 0, cros_usb_pd_devs,
+			       ARRAY_SIZE(cros_usb_pd_devs),
+			       NULL, ec_dev->irq, NULL);
+}
+
 static const struct mfd_cell cros_accel_devs[] = {
 	{
 		.name = "cros-ec-accel",
@@ -406,6 +421,7 @@ static int cros_ec_dev_register(struct cros_ec_device *ec_dev,
 		.platform_data = &ec_p,
 		.pdata_size = sizeof(ec_p),
 	};
+
 	switch (devidx) {
 	case 0:
 #ifdef CONFIG_OF
@@ -503,6 +519,10 @@ int cros_ec_register(struct cros_ec_device *ec_dev)
 	err = cros_ec_accel_register(ec_dev);
 	if (err && err != -ENODEV)
 		dev_err(dev, "failed to add cros-ec-accel mfd devices\n");
+
+	err = cros_ec_usb_pd_register(ec_dev);
+	if (err && err != -ENODEV)
+		dev_err(dev, "failed to add cros-usb-pd-charger mfd devices\n");
 
 	dev_info(dev, "Chrome EC device registered\n");
 
