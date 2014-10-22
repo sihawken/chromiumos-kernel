@@ -120,7 +120,8 @@ struct cros_ec_device {
 			struct cros_ec_command *msg);
 	int (*pkt_xfer)(struct cros_ec_device *ec,
 			struct cros_ec_command *msg);
-	struct power_supply *charger;
+	/* struct power_supply *charger; */
+	void *charger;
 };
 
 /**
