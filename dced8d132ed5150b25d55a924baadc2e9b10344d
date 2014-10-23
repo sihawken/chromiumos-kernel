@@ -186,6 +186,29 @@
     },
     {
       "key": {
+        "uuid": "f55e7e2a_f93ca309",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_edp_core.c",
+        "patchSetId": 21
+      },
+      "lineNbr": 370,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-10-23T06:57:28Z",
+      "side": 1,
+      "message": "Please always check build warnings before uploading:\n\ndrivers/gpu/drm/rockchip/rockchip_edp_core.c: In function \u0027rockchip_edp_commit\u0027:\ndrivers/gpu/drm/rockchip/rockchip_edp_core.c:370:5: warning: unused variable \u0027pattern\u0027 [-Wunused-variable]\n  u8 pattern;\n     ^",
+      "range": {
+        "startLine": 370,
+        "startChar": 0,
+        "endLine": 370,
+        "endChar": 12
+      },
+      "revId": "dced8d132ed5150b25d55a924baadc2e9b10344d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b5588642_a8225b3f",
         "filename": "drivers/gpu/drm/rockchip/rockchip_edp_core.h",
         "patchSetId": 21
