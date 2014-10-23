@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "75244ea4_90f6ac3c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000298
+      },
+      "writtenOn": "2014-10-23T23:43:45Z",
+      "side": 1,
+      "message": "Please  follow these guidelines for the commit message formatting : \nhttp://www.chromium.org/chromium-os/how-tos-and-troubleshooting/kernel-faq#TOC-Code-Changes\n\nYou\u0027ll probably want something like :\n\nCHROMIUM: HID: Create base Plantronics HID driver",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 36
+      },
+      "revId": "ee603e2aa62906a65b08b440c4b440e324269295",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "55210a94_6d5330e0",
         "filename": "drivers/hid/hid-plantronics.c",
         "patchSetId": 2
