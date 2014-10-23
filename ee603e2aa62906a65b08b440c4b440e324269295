@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "55210a94_6d5330e0",
+        "filename": "drivers/hid/hid-plantronics.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2014-10-23T23:41:08Z",
+      "side": 1,
+      "message": "Instead of module-specific parameter can we use dbg_hig() which is controlled by hid\u0027s \u0027debug\u0027 switch?",
+      "range": {
+        "startLine": 20,
+        "startChar": 0,
+        "endLine": 22,
+        "endChar": 56
+      },
+      "revId": "ee603e2aa62906a65b08b440c4b440e324269295",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5594aafe_03a3520f",
+        "filename": "drivers/hid/hid-plantronics.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2014-10-23T23:41:08Z",
+      "side": 1,
+      "message": "Do we really need this? Can we simply unload the driver if we want everything me passed through?\n\nOtherwise looks good.",
+      "revId": "ee603e2aa62906a65b08b440c4b440e324269295",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
