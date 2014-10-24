@@ -1,0 +1,22 @@
+*Imagination Technologies PWM DAC driver
+
+Required properties:
+  - compatible: Should be "img,pwm"
+  - reg: Should contain physical base address and length of pwm registers.
+  - img,pwm-channel-map: Bitmask of currently enabled PWM channels.
+	bit 0 indicates PWM channel 0.
+	bit 1 indicates PWM channel 1.
+	bit 2 indicates PWM channel 2.
+	bit 3 indicates PWM channel 3.
+  - clocks: phandle to input PWM clock.
+  - clock-names: input clock names.
+	Required elements: "pwm_clk".
+
+Example:
+	pwm: pwm@18101300 {
+		compatible = "img,pwm";
+		reg = <0x18101300 0x14>;
+		img,pwm-channel-map = <0xA>;
+		clocks = <&pwm_clk_handle>;
+		clk-names = "pwm_clk";
+	};
