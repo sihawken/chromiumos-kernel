@@ -1,0 +1,22 @@
+*Imagination Technologies PWM DAC driver
+
+Required properties:
+  - compatible: Should be "img,pistachio-pwm"
+  - reg: Should contain physical base address and length of pwm registers.
+  - img,pwm-available-channels: Bitmask of currently available PWM channels.
+	bit 0 indicates PWM channel 0.
+	bit 1 indicates PWM channel 1.
+	bit 2 indicates PWM channel 2.
+	bit 3 indicates PWM channel 3.
+  - clocks: phandle to input PWM clock.
+  - #pwm-cells: Should be 2. See pwm.txt in this directory for a
+	description of the cells format
+
+Example:
+	pwm: pwm@18101300 {
+		compatible = "img,pistachio-pwm";
+		reg = <0x18101300 0x14>;
+		img,pwm-available-channels = <0xF>;
+		clocks = <&pwm_clk_handle>;
+		#pwm-cells = <2>;
+	};
