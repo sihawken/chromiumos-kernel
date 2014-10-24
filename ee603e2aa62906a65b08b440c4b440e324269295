@@ -43,6 +43,24 @@
     },
     {
       "key": {
+        "uuid": "75244ea4_5d26ece2",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2014-10-24T18:27:01Z",
+      "side": 1,
+      "message": "No, leave Kconfig/Makefile as is. The subject should be changed, as Benson mentioned, to something like:\n\nCHROMIUM: HID: introduce Plantronics HID driver",
+      "parentUuid": "d5717ac8_5fd4c300",
+      "revId": "ee603e2aa62906a65b08b440c4b440e324269295",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "55210a94_6d5330e0",
         "filename": "drivers/hid/hid-plantronics.c",
         "patchSetId": 2
@@ -84,6 +102,24 @@
     },
     {
       "key": {
+        "uuid": "75244ea4_dd19dc9a",
+        "filename": "drivers/hid/hid-plantronics.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2014-10-24T18:27:01Z",
+      "side": 1,
+      "message": "I agree and I already replied with the similar request on linux-input.",
+      "parentUuid": "d5717ac8_3fe30fea",
+      "revId": "ee603e2aa62906a65b08b440c4b440e324269295",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5594aafe_03a3520f",
         "filename": "drivers/hid/hid-plantronics.c",
         "patchSetId": 2
@@ -113,6 +149,24 @@
       "side": 1,
       "message": "This param is only enabled in debug mode as a diagnostic to dump all usages from our devices. Maybe we can dump the same info out of hid-debug.",
       "parentUuid": "5594aafe_03a3520f",
+      "revId": "ee603e2aa62906a65b08b440c4b440e324269295",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "75244ea4_3d445073",
+        "filename": "drivers/hid/hid-plantronics.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2014-10-24T18:27:01Z",
+      "side": 1,
+      "message": "You can inspect all reports and more through HIDs debugfs interface, so yes, I think you already have a way to achieve that without the new module parameter.",
+      "parentUuid": "d5717ac8_1f85ebe8",
       "revId": "ee603e2aa62906a65b08b440c4b440e324269295",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
