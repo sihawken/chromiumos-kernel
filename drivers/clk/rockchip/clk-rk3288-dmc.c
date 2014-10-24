@@ -30,6 +30,7 @@
 
 #include <drm/drm_notifier.h>
 
+#include <linux/platform_data/memory.h>
 #include <dt-bindings/clock/rk3288-cru.h>
 #include "rk3288-dmc-sram.h"
 #include "clk.h"
@@ -1728,6 +1729,26 @@ static int rk3288_dmc_probe(struct platform_device *pdev)
 	if (!dmc->noc) {
 		dev_err(&pdev->dev, "could not map NOC registers\n");
 		return -ENOMEM;
+	}
+
+	/*sram ioremap and initialize sram*/
+	dev_info(&pdev->dev, "sram ioremap\n");
+	/*dmc->sram = __arm_ioremap_exec(RK3288_SRAM_PHYS,RK3288_SRAM_SIZE,0);*/
+	dmc->sram = RK3288_SRAM_BASE;
+	/*dmc->sram = SRAM_CODE_OFFSET;*/
+	sram_phy = ioremap_nocache(0xff700000, RK3288_SRAM_SIZE);
+	dmc->sram_stack = SRAM_DATA_END;
+
+	if (RK3288_SRAM_BASE != dmc->sram) {
+		dev_err(&pdev->dev, "IORAMP:ioremap address != SRAM_BASE\n");
+		while (1)
+			;
+	}
+
+	ret = rk3288_sram_init(dmc);
+	if (ret) {
+		dev_err(&pdev->dev, "%s: fail to init sram\n", __func__);
+		return ret;
 	}
 
 	/* get memory controller channel number */
