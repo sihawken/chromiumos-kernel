@@ -25,6 +25,24 @@
     },
     {
       "key": {
+        "uuid": "d5717ac8_5fd4c300",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1118554
+      },
+      "writtenOn": "2014-10-24T17:05:51Z",
+      "side": 1,
+      "message": "So I understand correctly, Kconfig/Makefile should be in a separate commit per the message format you mentioned?",
+      "parentUuid": "75244ea4_90f6ac3c",
+      "revId": "ee603e2aa62906a65b08b440c4b440e324269295",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "55210a94_6d5330e0",
         "filename": "drivers/hid/hid-plantronics.c",
         "patchSetId": 2
@@ -48,6 +66,24 @@
     },
     {
       "key": {
+        "uuid": "d5717ac8_3fe30fea",
+        "filename": "drivers/hid/hid-plantronics.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1118554
+      },
+      "writtenOn": "2014-10-24T17:05:51Z",
+      "side": 1,
+      "message": "Ya, that sounds reasonable. I was setting us up for future diagnostics, but can move it to dbg_hid() till then.  We would, however, like to maintain some sort of parity with the external kernel module we\u0027ll be putting out for existing distros/kernels.",
+      "parentUuid": "55210a94_6d5330e0",
+      "revId": "ee603e2aa62906a65b08b440c4b440e324269295",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5594aafe_03a3520f",
         "filename": "drivers/hid/hid-plantronics.c",
         "patchSetId": 2
@@ -59,6 +95,24 @@
       "writtenOn": "2014-10-23T23:41:08Z",
       "side": 1,
       "message": "Do we really need this? Can we simply unload the driver if we want everything me passed through?\n\nOtherwise looks good.",
+      "revId": "ee603e2aa62906a65b08b440c4b440e324269295",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d5717ac8_1f85ebe8",
+        "filename": "drivers/hid/hid-plantronics.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1118554
+      },
+      "writtenOn": "2014-10-24T17:05:51Z",
+      "side": 1,
+      "message": "This param is only enabled in debug mode as a diagnostic to dump all usages from our devices. Maybe we can dump the same info out of hid-debug.",
+      "parentUuid": "5594aafe_03a3520f",
       "revId": "ee603e2aa62906a65b08b440c4b440e324269295",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
