@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7580cec4_8580cc5a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1108834
+      },
+      "writtenOn": "2014-10-24T22:34:57Z",
+      "side": 1,
+      "message": "Consider the following instead?\nsystem-udevd has a hard coded 30 second timeout for loading modules into the kernel.  However, sometimes on ryu btmvrl_sdio takes longer than that preventing bluetooth from working on ryu until we re-init the module.",
+      "revId": "8f6fe32491a2a229510021a13166bebaf4c12e22",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
