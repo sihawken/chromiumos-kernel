@@ -16,6 +16,24 @@
       "revId": "5df4c1f97c5276b3cf4226223ce2c8cabe8199f2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7580cec4_4b5885f8",
+        "filename": "drivers/hid/hid-plantronics.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1118554
+      },
+      "writtenOn": "2014-10-25T00:20:16Z",
+      "side": 1,
+      "message": "Ya, should be hid_dbg, commit coming..",
+      "parentUuid": "f5d11ee3_b20660b7",
+      "revId": "5df4c1f97c5276b3cf4226223ce2c8cabe8199f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
