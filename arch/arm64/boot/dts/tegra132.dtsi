@@ -851,6 +851,29 @@
 
 		#thermal-sensor-cells = <1>;
 
+		throttle-cfgs {
+			heavy {
+				priority = <100>;
+				cpu-throt-level = <TEGRA_SOCTHERM_THROT_LEVEL_HIGH>;
+			};
+
+			oc1 {
+				alarm-filter = <5100000>;
+				alarm-cnt-threshold = <100>;
+				polarity = <1>; /* ACTIVE_LOW */
+				priority = <50>;
+				cpu-throt-level = <TEGRA_SOCTHERM_THROT_LEVEL_MED>;
+			};
+
+			oc4 {
+				alarm-filter = <5100000>;
+				alarm-cnt-threshold = <15>;
+				polarity = <1>; /* ACTIVE_LOW */
+				priority = <50>;
+				cpu-throt-level = <TEGRA_SOCTHERM_THROT_LEVEL_LOW>;
+			};
+		};
+
 		hw-trips {
 			sensor-groups {
 				cpu {
