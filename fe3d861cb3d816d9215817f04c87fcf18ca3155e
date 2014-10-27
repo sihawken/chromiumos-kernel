@@ -22,6 +22,24 @@
       "revId": "fe3d861cb3d816d9215817f04c87fcf18ca3155e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d5d6dada_0b7b71b0",
+        "filename": "drivers/gpu/drm/udl/udl_gem.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1001537
+      },
+      "writtenOn": "2014-10-27T17:03:55Z",
+      "side": 1,
+      "message": "Correct; we get corruption if we do not modify vma-\u003evm_page_prot to strip the writecombine flag (see marcheu@ comment in the bug; this is accessed by CPU only and as such we should mark it as cacheable).",
+      "parentUuid": "d5d6dada_405878f8",
+      "revId": "fe3d861cb3d816d9215817f04c87fcf18ca3155e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
