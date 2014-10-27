@@ -136,6 +136,7 @@ struct hdmi_phy *hdmi_phy_8x74_init(struct hdmi *hdmi);
  */
 
 struct drm_bridge *hdmi_bridge_init(struct hdmi *hdmi);
+void hdmi_bridge_destroy(struct drm_bridge *bridge);
 
 /*
  * hdmi connector:
