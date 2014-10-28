@@ -206,6 +206,7 @@ struct tegra_output {
 	enum tegra_output_type type;
 
 	struct drm_panel *panel;
+	struct drm_bridge *bridge;
 	struct i2c_adapter *ddc;
 	const struct edid *edid;
 	unsigned int hpd_irq;

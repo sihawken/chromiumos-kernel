@@ -190,7 +190,7 @@ static irqreturn_t hpd_irq(int irq, void *data)
 
 int tegra_output_probe(struct tegra_output *output)
 {
-	struct device_node *ddc, *panel;
+	struct device_node *ddc, *panel, *bridge;
 	enum of_gpio_flags flags;
 	int err, size;
 
@@ -204,6 +204,15 @@ int tegra_output_probe(struct tegra_output *output)
 			return -EPROBE_DEFER;
 
 		of_node_put(panel);
+	}
+
+	bridge = of_parse_phandle(output->of_node, "nvidia,bridge", 0);
+	if (bridge) {
+		output->bridge = of_drm_find_bridge(bridge);
+		if (!output->bridge)
+			return -EPROBE_DEFER;
+
+		of_node_put(bridge);
 	}
 
 	output->edid = of_get_property(output->of_node, "nvidia,edid", &size);
@@ -304,6 +313,17 @@ int tegra_output_init(struct drm_device *drm, struct tegra_output *output)
 		break;
 	}
 
+	drm_encoder_init(drm, &output->encoder, &encoder_funcs, encoder);
+	drm_encoder_helper_add(&output->encoder, &encoder_helper_funcs);
+
+	output->encoder.possible_crtcs = 0x3;
+
+	if (output->bridge) {
+		output->encoder.bridge = output->bridge;
+		drm_bridge_attach(drm, output->bridge);
+		return 0;
+	}
+
 	drm_connector_init(drm, &output->connector, &connector_funcs,
 			   connector);
 	drm_connector_helper_add(&output->connector, &connector_helper_funcs);
@@ -312,13 +332,8 @@ int tegra_output_init(struct drm_device *drm, struct tegra_output *output)
 	if (output->panel)
 		drm_panel_attach(output->panel, &output->connector);
 
-	drm_encoder_init(drm, &output->encoder, &encoder_funcs, encoder);
-	drm_encoder_helper_add(&output->encoder, &encoder_helper_funcs);
-
 	drm_mode_connector_attach_encoder(&output->connector, &output->encoder);
 	drm_sysfs_connector_add(&output->connector);
-
-	output->encoder.possible_crtcs = 0x3;
 
 	return 0;
 }
