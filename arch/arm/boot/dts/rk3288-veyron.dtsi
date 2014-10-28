@@ -590,6 +590,11 @@
 		drive-strength = <8>;
 	};
 
+	pcfg_input_pull_up: pcfg-input-pull-up {
+		bias-pull-up;
+		output-disable;
+	};
+
 	pcfg_output_high: pcfg-output-high {
 		output-high;
 	};
@@ -637,7 +642,7 @@
 	emmc {
 		/* Make sure eMMC is not in reset */
 		emmc_deassert_reset: emmc-deassert-reset {
-			rockchip,pins = <7 12 RK_FUNC_GPIO &pcfg_output_high>;
+			rockchip,pins = <7 12 RK_FUNC_GPIO &pcfg_input_pull_up>;
 		};
 	};
 
