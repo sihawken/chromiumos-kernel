@@ -454,24 +454,13 @@ static int vidioc_expbuf(struct file *file, void *priv,
 		vpu_debug(2, "index %d, num %d\n", eb->index,
 			  ctx->vq_dst.num_buffers);
 
-		ret = vb2_expbuf(&ctx->vq_dst, eb);
-		if (ret)
-			return ret;
-#if 0
-		vb = ctx->vq_dst.bufs[eb->index];
-		vb->v4l2_planes[0].m.fd = eb->fd;
-		ret = ctx->pool->commit_hdl(ctx->pool, eb->fd,
-					    ctx->luma_size + ctx->chroma_size +
-					    ctx->mv_size);
-#endif
-		return ret;
+		return vb2_expbuf(&ctx->vq_dst, eb);
 	}
 
 	vpu_err("return INVALD\n");
 	return -EINVAL;
 }
 
-#if 1
 static int rk3288_vpu_dec_work_done(enum VPU_WORK_DONE_TYPE done_type,
 				    void *output)
 {
@@ -500,7 +489,6 @@ static int rk3288_vpu_dec_work_done(enum VPU_WORK_DONE_TYPE done_type,
 
 	return 0;
 }
-#endif
 
 /* Stream on */
 static int vidioc_streamon(struct file *file, void *priv,
@@ -869,37 +857,16 @@ static int rk3288_vpu_buf_init(struct vb2_buffer *vb)
 		ctx->dst_bufs[i].b = vb;
 		/*ctx->dst_bufs[i].priv = NULL;*/
 
-#if !defined(CONFIG_ROCKCHIP_IOMMU)
 		ctx->ref_addr_pair[i].phy_addr = (u32)vb2_dma_contig_plane_dma_addr(vb, 0);
 		ctx->ref_addr_pair[i].vir_addr = (u32)vb2_plane_vaddr(vb, 0);
-#else
-		{
-			/* iommu enable, do the mapping */
-			struct device *dev = &ctx->dev->plat_dev->dev;
-			struct sg_table *sgtbl = (struct sg_table *)vb2_plane_cookie(vb, 0);
-			int count = dma_map_sg(dev, sgtbl->sgl, sgtbl->nents, DMA_BIDIRECTIONAL);
-	 
-			ctx->ref_addr_pair[i].phy_addr = (u32)sg_dma_address(sgtbl->sgl);
-			ctx->ref_addr_pair[i].vir_addr = (u32)vb2_plane_vaddr(vb, 0);
-		}
-#endif
 		ctx->dst_bufs_cnt++;
 	} else if (vq->type == V4L2_BUF_TYPE_VIDEO_OUTPUT_MPLANE) {
 		int regs_len;
-#if !defined(CONFIG_ROCKCHIP_IOMMU)
 		if (IS_ERR_OR_NULL
 		    (ERR_PTR(vb2_dma_contig_plane_dma_addr(vb, 0)))) {
 			vpu_err("Plane memory not allocated\n");
 			return -EINVAL;
 		}
-#else
-		{
-			/* iommu enable, do the mapping */
-			struct device *dev = &ctx->dev->plat_dev->dev;
-			struct sg_table *sgtbl = (struct sg_table *)vb2_plane_cookie(vb, 0);
-			int count = dma_map_sg(dev, sgtbl->sgl, sgtbl->nents, DMA_BIDIRECTIONAL);
-		}
-#endif
 		if (vb2_plane_size(vb, 0) < ctx->dec_src_buf_size) {
 			vpu_err("Plane buffer (OUTPUT) is too small\n");
 			return -EINVAL;
@@ -1029,15 +996,7 @@ static void rk3288_vpu_buf_queue(struct vb2_buffer *vb)
 		vpu_buf = &ctx->src_bufs[vb->v4l2_buf.index];
 		vpu_buf->flags &= ~VPU_BUF_FLAG_USED;
 
-#if !defined(CONFIG_ROCKCHIP_IOMMU)
 		strm_addr.phy_addr = (u32)vb2_dma_contig_plane_dma_addr(vb, 0);
-#else
-		{
-			struct sg_table *sgtbl = NULL;
-			sgtbl = (struct sg_table *)vb2_plane_cookie(vb, 0);
-			strm_addr.phy_addr = (u32)sg_dma_address(sgtbl->sgl);
-		}
-#endif
 		strm_addr.vir_addr = (u32)vb2_plane_vaddr(vb, 0);
 
 		store_param.mode = ctx->codec_mode;

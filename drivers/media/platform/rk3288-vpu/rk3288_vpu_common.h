@@ -65,6 +65,7 @@ struct rk3288_vpu_dev {
 	struct mutex vpu_mutex;	/* video_device lock */
 	void *alloc_ctx;
 	struct vpu_ops *vpu_ops_impl;
+	void *srv_priv;
 };
 
 struct rk3288_vpu_ctx {

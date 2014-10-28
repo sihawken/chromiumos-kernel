@@ -1599,7 +1599,6 @@ static int vcodec_iommu_attach_device(struct vcodec_srv_inf *psrv)
 	struct device *dev = psrv->dev;
 	int ret;
 
-	/* TODO(djkurtz): fetch the mapping start/size from somewhere */
 	mapping = arm_iommu_create_mapping(&platform_bus_type, 0x10000000,
 					   SZ_1G);
 	if (IS_ERR(mapping)) {
@@ -1607,6 +1606,9 @@ static int vcodec_iommu_attach_device(struct vcodec_srv_inf *psrv)
 		return ret;
 	}
 
+	/*ret = dma_set_mask_and_coherent(dev, DMA_BIT_MASK(32));
+	if (ret)
+		goto err_release_mapping;*/
 	dma_set_coherent_mask(dev, DMA_BIT_MASK(32));
 	dma_set_max_seg_size(dev, 0xffffffffu);
 
@@ -1658,7 +1660,6 @@ static int vcodec_iommu_init(struct vcodec_srv_inf *psrv)
 		return -EPROBE_DEFER;
 	}
 
-	/* TODO(djkurtz): handle multiple slave iommus for a single master */
 	dev->archdata.iommu = &pd->dev;
 
 	ret = vcodec_iommu_attach_device(psrv);
@@ -1670,7 +1671,7 @@ static int vcodec_iommu_init(struct vcodec_srv_inf *psrv)
 	return 0;
 }
 
-static void vcodec_iommu_detach_device(struct vcodec_srv_inf *psrv)
+static void vcodec_iommu_cleanup(struct vcodec_srv_inf *psrv)
 {
 	struct device *dev = psrv->dev;
 	arm_iommu_detach_device(dev);
@@ -1688,9 +1689,6 @@ int vcodec_hw_probe(struct platform_device *pdev)
 	struct vcodec_srv_inf *psrv =
 	    devm_kzalloc(dev, sizeof(struct vcodec_srv_inf), GFP_KERNEL);
 	char *prop = (char *)dev_name(dev);
-#if defined(CONFIG_VCODEC_MMU)
-	char mmu_dev_dts_name[40];
-#endif
 
 	pr_info("probe device %s\n", dev_name(dev));
 
@@ -1699,16 +1697,6 @@ int vcodec_hw_probe(struct platform_device *pdev)
 
 	psrv->dev_id = VCODEC_DEVICE_ID_VPU;
 
-#if 0
-	if (strcmp(dev_name(dev), "hevc_service") == 0) {
-		psrv->dev_id = VCODEC_DEVICE_ID_HEVC;
-	} else if (strcmp(dev_name(dev), "vpu_service") == 0) {
-		psrv->dev_id = VCODEC_DEVICE_ID_VPU;
-	} else {
-		dev_err(dev, "unknown device %s to probe\n", dev_name(dev));
-		return -1;
-	}
-#endif
 	/*wake_lock_init(&psrv->wake_lock, WAKE_LOCK_SUSPEND, "vpu");*/
 	INIT_LIST_HEAD(&psrv->waiting);
 	INIT_LIST_HEAD(&psrv->running);
@@ -1719,9 +1707,6 @@ int vcodec_hw_probe(struct platform_device *pdev)
 	psrv->reg_pproc = NULL;
 	atomic_set(&psrv->total_running, 0);
 	psrv->enabled = false;
-#if defined(CONFIG_VCODEC_MMU)
-	psrv->mmu_dev = NULL;
-#endif
 	psrv->dev = dev;
 
 	if (0 > vcodec_get_clk(psrv))
@@ -1743,7 +1728,7 @@ int vcodec_hw_probe(struct platform_device *pdev)
 
 	ret = vpu_service_check_hw(psrv, res->start);
 	if (ret < 0) {
-		pr_err("error: hw info check faild\n");
+		dev_err(psrv->dev, "error: hw info check failed\n");
 		goto err;
 	}
 	/* define regs address. */
@@ -1756,6 +1741,7 @@ int vcodec_hw_probe(struct platform_device *pdev)
 	psrv->reg_size = psrv->dec_dev.iosize;
 
 	if (psrv->hw_info->hw_id != HEVC_ID) {
+
 		psrv->enc_dev.iobaseaddr =
 		    res->start + psrv->hw_info->enc_offset;
 		psrv->enc_dev.iosize = psrv->hw_info->enc_io_size;
@@ -1794,7 +1780,6 @@ int vcodec_hw_probe(struct platform_device *pdev)
 		goto err;
 	}
 
-	/* get the IRQ line */
 	ret =
 	    devm_request_threaded_irq(psrv->dev, psrv->irq_dec, vdpu_irq,
 				      vdpu_isr, 0, dev_name(psrv->dev),
@@ -1812,15 +1797,8 @@ int vcodec_hw_probe(struct platform_device *pdev)
 
 #if defined(CONFIG_ROCKCHIP_IOMMU)
 	ret = vcodec_iommu_init(psrv);
-	if (IS_ERR(ERR_PTR(ret))) {
-		dev_err(dev, "vcodec iommu init failed\n");
+	if (IS_ERR(ERR_PTR(ret)))
 		goto err;
-	}
-	ret = vcodec_iommu_attach_device(psrv);
-	if (IS_ERR(ERR_PTR(ret))) {
-		dev_err(dev, "vcodec iommu attach device failed\n");
-		goto err;
-	}
 #endif
 
 	/*platform_set_drvdata(pdev, psrv);*/
@@ -1830,7 +1808,6 @@ int vcodec_hw_probe(struct platform_device *pdev)
 
 	return 0;
 err:
-	vcodec_iommu_detach_device(psrv);
 	vcodec_service_power_off(psrv);
 	vcodec_put_clk(psrv);
 	/*wake_lock_destroy(&psrv->wake_lock);*/
@@ -1840,170 +1817,28 @@ err:
 					resource_size(res));
 
 	if (psrv->irq_enc > 0)
-		free_irq(psrv->irq_enc, (void *)psrv);
+		devm_free_irq(&pdev->dev, psrv->irq_enc, (void *)psrv);
 
 	if (psrv->irq_dec > 0)
-		free_irq(psrv->irq_dec, (void *)psrv);
+		devm_free_irq(&pdev->dev, psrv->irq_dec, (void *)psrv);
 
-	return -1;
+	return -EPROBE_DEFER;
 }
 
-#if defined(CONFIG_ION_ROCKCHIP)
-extern struct ion_client *rockchip_ion_client_create(const char *name);
-#endif
-int vcodec_probe(struct platform_device *pdev)
+void vcodec_hw_remove(struct platform_device *pdev)
 {
-	int ret = 0;
-	struct vcodec_srv_inf *psrv = NULL;
-	struct device *dev;
-	
-	if (0 > vcodec_hw_probe(pdev))
-		goto err;
-
-	psrv = &g_vpu_service;
-	dev = psrv->dev;
-
-	/* create device */
-	ret = alloc_chrdev_region(&psrv->dev_t, 0, 1, dev_name(dev));
-	if (ret) {
-		dev_err(dev, "alloc dev_t failed\n");
-		goto err;
-	}
-
-	cdev_init(&psrv->cdev, &vpu_service_fops);
-
-	psrv->cdev.owner = THIS_MODULE;
-	psrv->cdev.ops = &vpu_service_fops;
-
-	ret = cdev_add(&psrv->cdev, psrv->dev_t, 1);
-
-	if (ret) {
-		dev_err(dev, "add dev_t failed\n");
-		goto err;
-	}
-
-	psrv->cls = class_create(THIS_MODULE, dev_name(dev));
-
-	if (IS_ERR(psrv->cls)) {
-		ret = PTR_ERR(psrv->cls);
-		dev_err(dev, "class_create err:%d\n", ret);
-		goto err;
-	}
-
-	psrv->child_dev =
-	    device_create(psrv->cls, dev, psrv->dev_t, NULL, dev_name(dev));
-
-	get_hw_info(psrv);
-
-#ifdef CONFIG_DEBUG_FS
-	psrv->debugfs_dir =
-	    vcodec_debugfs_create_device_dir((char *)dev_name(dev), parent);
-
-	if (psrv->debugfs_dir == NULL)
-		pr_err("create debugfs dir %s failed\n", dev_name(dev));
-
-	psrv->debugfs_file_regs = debugfs_create_file("regs", 0664,
-						      psrv->debugfs_dir, psrv,
-						      &debug_vcodec_fops);
-#endif
-
-#if defined(CONFIG_VCODEC_MMU)
-	psrv->ion_client = rockchip_ion_client_create("vpu");
-	if (IS_ERR(psrv->ion_client)) {
-		dev_err(&pdev->dev, "failed to create ion client for vcodec");
-		return PTR_ERR(psrv->ion_client);
-	} else {
-		dev_info(&pdev->dev, "vcodec ion client create success!\n");
-	}
-
-	if (psrv->hw_info->hw_id == HEVC_ID)
-		sprintf(mmu_dev_dts_name, "iommu,hevc_mmu");
-	else
-		sprintf(mmu_dev_dts_name, "iommu,vpu_mmu");
-
-	psrv->mmu_dev =
-	    rockchip_get_sysmmu_device_by_compatible(mmu_dev_dts_name);
-
-	if (psrv->mmu_dev) {
-		platform_set_sysmmu(psrv->mmu_dev, psrv->dev);
-		iovmm_activate(psrv->dev);
-	}
-#endif
-	pr_info("init success\n");
-
-	atomic_set(&psrv->uid, 0);
-
-	if (psrv->hw_info->hw_id == HEVC_ID)
-		g_hevc_service = psrv;
-	else
-		g_vpu_service = psrv;
-
-#if HEVC_SIM_ENABLE
-	if (psrv->hw_info->hw_id == HEVC_ID)
-		simulate_init(psrv);
-#endif
-
-	return 0;
-
-err:
-	pr_info("init failed\n");
-
-	if (psrv->child_dev) {
-		device_destroy(psrv->cls, psrv->dev_t);
-		cdev_del(&psrv->cdev);
-		unregister_chrdev_region(psrv->dev_t, 1);
-	}
-
-	if (psrv->cls)
-		class_destroy(psrv->cls);
-
-	return ret;
-}
-
-static int vcodec_remove(struct platform_device *pdev)
-{
-	struct vcodec_srv_inf *pservice = platform_get_drvdata(pdev);
 	struct resource *res;
+	struct vcodec_srv_inf *psrv = g_vpu_service;
+	vcodec_iommu_cleanup(psrv);
 
-	device_destroy(pservice->cls, pservice->dev_t);
-	class_destroy(pservice->cls);
-	cdev_del(&pservice->cdev);
-	unregister_chrdev_region(pservice->dev_t, 1);
+	unregister_chrdev_region(psrv->dev_t, 1);
 
-	free_irq(pservice->irq_enc, (void *)&pservice->enc_dev);
-	free_irq(pservice->irq_dec, (void *)&pservice->dec_dev);
+	devm_free_irq(&pdev->dev, psrv->irq_enc, (void *)&psrv->enc_dev);
+	devm_free_irq(&pdev->dev, psrv->irq_dec, (void *)&psrv->dec_dev);
 	res = platform_get_resource(pdev, IORESOURCE_MEM, 0);
 	devm_release_mem_region(&pdev->dev, res->start, resource_size(res));
-	vcodec_put_clk(pservice);
-	/*wake_lock_destroy(&pservice->wake_lock);*/
-
-#ifdef CONFIG_DEBUG_FS
-	debugfs_remove(pservice->debugfs_file_regs);
-	debugfs_remove(pservice->debugfs_dir);
-#endif
-
-	return 0;
+	vcodec_put_clk(psrv);
 }
-
-#if defined(CONFIG_OF)
-static const struct of_device_id vcodec_service_dt_ids[] = {
-	{.compatible = "vpu_service",},
-	{.compatible = "rockchip,hevc_service",},
-	{},
-};
-#endif
-
-static struct platform_driver vcodec_driver = {
-	.probe = vcodec_probe,
-	.remove = vcodec_remove,
-	.driver = {
-		   .name = "vcodec",
-		   .owner = THIS_MODULE,
-#if defined(CONFIG_OF)
-		   .of_match_table = of_match_ptr(vcodec_service_dt_ids),
-#endif
-		   },
-};
 
 static void get_hw_info(struct vcodec_srv_inf *psrv)
 {
@@ -2398,34 +2233,6 @@ static irqreturn_t vepu_isr(int irq, void *dev_id)
 	mutex_unlock(&pservice->lock);
 	return IRQ_HANDLED;
 }
-
-static int __init vcodec_service_init(void)
-{
-	int ret;
-
-	ret = platform_driver_register(&vcodec_driver);
-	if (ret != 0) {
-		pr_err("_platform device register failed (%d).\n", ret);
-		return ret;
-	}
-#ifdef CONFIG_DEBUG_FS
-	vcodec_debugfs_init();
-#endif
-
-	return ret;
-}
-
-static void __exit vcodec_service_exit(void)
-{
-#ifdef CONFIG_DEBUG_FS
-	vcodec_debugfs_exit();
-#endif
-
-	platform_driver_unregister(&vcodec_driver);
-}
-
-/*module_init(vcodec_service_init);
-module_exit(vcodec_service_exit);*/
 
 int vcodec_create_session()
 {

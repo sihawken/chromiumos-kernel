@@ -19,7 +19,7 @@
 #include <linux/workqueue.h>
 #include <linux/of.h>
 #include <media/videobuf2-core.h>
-#include <media/videobuf2-dma-sg.h>
+#include <media/videobuf2-dma-contig.h>
 #include "rk3288_vpu_common.h"
 #include "rk3288_vpu_dec.h"
 #include "vpu/common/vcodec_service.h"
@@ -87,11 +87,7 @@ static int rk3288_vpu_open(struct file *filp)
 		ret = -ENOENT;
 		goto err_queue_init;
 	}
-#if !defined(CONFIG_ROCKCHIP_IOMMU)
 	q->mem_ops = (struct vb2_mem_ops *)&vb2_dma_contig_memops;
-#else
-	q->mem_ops = (struct vb2_mem_ops *)&vb2_dma_sg_memops;
-#endif
 	q->timestamp_type = V4L2_BUF_FLAG_TIMESTAMP_COPY;
 	ret = vb2_queue_init(q);
 	if (ret) {
@@ -113,11 +109,7 @@ static int rk3288_vpu_open(struct file *filp)
 		ret = -ENOENT;
 		goto err_queue_init;
 	}
-#if !defined(CONFIG_ROCKCHIP_IOMMU)
 	q->mem_ops = (struct vb2_mem_ops *)&vb2_dma_contig_memops;
-#else
-	q->mem_ops = (struct vb2_mem_ops *)&vb2_dma_sg_memops;
-#endif
 	q->timestamp_type = V4L2_BUF_FLAG_TIMESTAMP_COPY;
 	ret = vb2_queue_init(q);
 	if (ret) {
@@ -271,9 +263,6 @@ static int rk3288_vpu_probe(struct platform_device *pdev)
 
 	vpu_debug_enter();
 
-	if (0 > vcodec_hw_probe(pdev))
-		goto err_res;
-
 	dev = devm_kzalloc(&pdev->dev, sizeof(*dev), GFP_KERNEL);
 	if (!dev) {
 		dev_err(&pdev->dev, "Not enough memory for VPU V4L2 device\n");
@@ -286,13 +275,14 @@ static int rk3288_vpu_probe(struct platform_device *pdev)
 		return -ENODEV;
 	}
 
-#if !defined(CONFIG_ROCKCHIP_IOMMU)
-	dev->alloc_ctx = vb2_dma_contig_init_ctx(NULL);
+	if (0 > vcodec_hw_probe(pdev))
+		goto err_res;
+
+	dev->alloc_ctx = vb2_dma_contig_init_ctx(&pdev->dev);
 	if (IS_ERR(dev->alloc_ctx)) {
 		ret = PTR_ERR(dev->alloc_ctx);
 		goto err_res;
 	}
-#endif
 
 	mutex_init(&dev->vpu_mutex);
 
@@ -338,9 +328,7 @@ err_dec_reg:
 err_dec_alloc:
 	v4l2_device_unregister(&dev->v4l2_dev);
 err_v4l2_dev_reg:
-#if !defined(CONFIG_ROCKCHIP_IOMMU)
 	vb2_dma_contig_cleanup_ctx(dev->alloc_ctx);
-#endif
 err_res:
 	pr_debug("%s-- with error\n", __func__);
 	return ret;
@@ -353,13 +341,13 @@ static int rk3288_vpu_remove(struct platform_device *pdev)
 	vpu_debug_enter();
 	v4l2_info(&dev->v4l2_dev, "Removing %s\n", pdev->name);
 
+	vcodec_hw_remove(pdev);
+
 	video_unregister_device(dev->vfd_enc);
 	video_unregister_device(dev->vfd_dec);
 	v4l2_device_unregister(&dev->v4l2_dev);
 
-#if !defined(CONFIG_ROCKCHIP_IOMMU)
 	vb2_dma_contig_cleanup_ctx(dev->alloc_ctx);
-#endif
 
 	return 0;
 }
