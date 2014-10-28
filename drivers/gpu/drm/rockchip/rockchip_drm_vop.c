@@ -457,6 +457,7 @@ static void rockchip_power_on(struct drm_crtc *crtc)
 	struct vop_context *ctx = to_vop_ctx(crtc);
 	int ret;
 
+	pm_runtime_get_sync(ctx->dev);
 	ret = clk_enable(ctx->hclk);
 	if (ret < 0) {
 		dev_err(ctx->dev, "failed to enable hclk - %d\n", ret);
@@ -527,6 +528,7 @@ static void rockchip_power_off(struct drm_crtc *crtc)
 
 	clk_disable(ctx->aclk);
 	clk_disable(ctx->hclk);
+	pm_runtime_put_sync(ctx->dev);
 }
 
 static int rockchip_update_plane(struct drm_plane *plane, struct drm_crtc *crtc,
