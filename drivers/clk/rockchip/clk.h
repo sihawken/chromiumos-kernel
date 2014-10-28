@@ -49,6 +49,15 @@
 #define RK3288_SOFTRST_CON(x)		(x * 0x4 + 0x1b8)
 #define RK3288_MISC_CON			0x1e8
 
+#define RK3288_SDMMC_CON0	0x200
+#define RK3288_SDMMC_CON1	0x204
+#define RK3288_SDIO0_CON0	0x208
+#define RK3288_SDIO0_CON1	0x20c
+#define RK3288_SDIO1_CON0	0x210
+#define RK3288_SDIO1_CON1	0x214
+#define RK3288_EMMC_CON0	0x218
+#define RK3288_EMMC_CON1	0x21c
+
 enum rockchip_pll_type {
 	pll_rk3066,
 };
