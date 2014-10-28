@@ -1,0 +1,153 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f55e7e2a_e0af3bef",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-10-28T03:50:48Z",
+      "side": 1,
+      "message": "Missing Signed-off-by :-)",
+      "revId": "afb2d4c36098733277375ef06b082cc877db0bb5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "75c52e23_f106228a",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_vop.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-10-28T03:50:48Z",
+      "side": 1,
+      "message": "Can we get rid of the #ifdef?  \n\nThis is usually done by defining stub structs/functions in the header files themselves.",
+      "range": {
+        "startLine": 37,
+        "startChar": 7,
+        "endLine": 37,
+        "endChar": 26
+      },
+      "revId": "afb2d4c36098733277375ef06b082cc877db0bb5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b5b406b1_68f24332",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_vop.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 544,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-10-28T03:50:48Z",
+      "side": 1,
+      "message": "Move this up with other structrs before all the functions are defined.\n\nAlso, can you name this something more descriptive than just \"cookie\".  What kind of cookie is it?  Chocolate chip?\n\nActually, this shouldn\u0027t be \"cookie\" at all.  It is *used* as a cookie, but the name should describe what it is, not how it is used.  So, perhaps something like:\n\n\n struct rockchip_update_plane_params",
+      "range": {
+        "startLine": 544,
+        "startChar": 0,
+        "endLine": 544,
+        "endChar": 22
+      },
+      "revId": "afb2d4c36098733277375ef06b082cc877db0bb5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "75c52e23_71247222",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_vop.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 581,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-10-28T03:50:48Z",
+      "side": 1,
+      "message": "Can\u0027t we store the obj in the cookie instead of retrieving it here?  We really don\u0027t want this path to fail.",
+      "range": {
+        "startLine": 581,
+        "startChar": 1,
+        "endLine": 581,
+        "endChar": 10
+      },
+      "revId": "afb2d4c36098733277375ef06b082cc877db0bb5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "75c52e23_f12f02f8",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_vop.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 737,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-10-28T03:50:48Z",
+      "side": 1,
+      "message": "#else\n\nstatic int rockchip_update_plane_sync(struct rockchip_cookie *cookie)\n{\n  rockchip_update_plane_common(cookie);\n  return 0;\n}\n\n#endif",
+      "range": {
+        "startLine": 737,
+        "startChar": 0,
+        "endLine": 737,
+        "endChar": 32
+      },
+      "revId": "afb2d4c36098733277375ef06b082cc877db0bb5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "75c52e23_d1320665",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_vop.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 812,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-10-28T03:50:48Z",
+      "side": 1,
+      "message": "For our sanity, make a non-CONFIG_DRM_DMA_SYNC version of  rockchip_update_plane_sync() (see above), and move the if() into the CONFIG_DRM_DMA_SYNC version.\n\nThen, you can just do this here:\n\n  return rockchip_update_plane_sync(cookie);",
+      "range": {
+        "startLine": 804,
+        "startChar": 0,
+        "endLine": 812,
+        "endChar": 6
+      },
+      "revId": "afb2d4c36098733277375ef06b082cc877db0bb5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "75c52e23_11196ee5",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_vop.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 827,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-10-28T03:50:48Z",
+      "side": 1,
+      "message": "drop this",
+      "revId": "afb2d4c36098733277375ef06b082cc877db0bb5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
