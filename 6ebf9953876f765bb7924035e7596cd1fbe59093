@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d5bfba8a_32cef1ed",
+        "filename": "arch/arm64/boot/dts/tegra132.dtsi",
+        "patchSetId": 3
+      },
+      "lineNbr": 857,
+      "author": {
+        "id": 1108834
+      },
+      "writtenOn": "2014-10-29T19:33:31Z",
+      "side": 1,
+      "message": "I think we should change these to be #define\u0027s from include/dt-bindings.",
+      "revId": "6ebf9953876f765bb7924035e7596cd1fbe59093",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
