@@ -809,3 +809,86 @@ void rockchip_edp_clear_hotplug_interrupts(struct rockchip_edp_device *edp)
 	val = INT_HPD;
 	writel(val, edp->regs + DP_INT_STA);
 }
+
+int rk32_edp_bist_cfg(struct rockchip_edp_device *edp)
+{
+	struct video_info *video_info = &edp->video_info;
+	int left_margin, right_margin, xres, hsync_len;
+	int upper_margin, lower_margin, yres, vsync_len;
+	u16 x_total, y_total, x_act;
+	u32 val;
+
+	x_total = edp->mode.htotal;
+	y_total = edp->mode.vtotal;
+	x_act = edp->mode.hdisplay;
+	xres = edp->mode.hdisplay;
+	yres = edp->mode.vdisplay;
+	left_margin = edp->mode.htotal - edp->mode.hsync_end;
+	right_margin = edp->mode.hsync_start - edp->mode.hdisplay;
+	vsync_len = edp->mode.vsync_end - edp->mode.vsync_start;
+	lower_margin = edp->mode.vsync_start - edp->mode.vdisplay;
+	upper_margin = edp->mode.vtotal - edp->mode.vsync_end;
+	hsync_len = edp->mode.hsync_end - edp->mode.hsync_start;
+
+	printk("========x_total=%d\n",x_total);
+	printk("========y_total=%d\n",y_total);
+	printk("========x_act=%d\n",x_act);
+	printk("========yres=%d\n",yres);
+	printk("========left_margin=%d\n",left_margin);
+	printk("========right_margin=%d\n",right_margin);
+	printk("========vsync_len=%d\n",vsync_len);
+	printk("========lower_margin=%d\n",lower_margin);
+	printk("========upper_margin=%d\n",upper_margin);
+	printk("========hsync_len=%d\n",hsync_len);
+
+	rockchip_edp_set_video_cr_mn(edp, CALCULATED_M, 0, 0);
+	rockchip_edp_set_video_color_format(edp, video_info->color_depth,
+					video_info->color_space,
+					video_info->dynamic_range,
+					video_info->ycbcr_coeff);
+
+	val = y_total & 0xff;
+	writel(val, edp->regs + TOTAL_LINE_CFG_L);
+	val = (y_total >> 8);
+	writel(val, edp->regs + TOTAL_LINE_CFG_H);
+	val = (yres & 0xff);
+	writel(val, edp->regs + ATV_LINE_CFG_L);
+	val = (yres >> 8);
+	writel(val, edp->regs + ATV_LINE_CFG_H);
+	val = lower_margin;
+	writel(val, edp->regs + VF_PORCH_REG);
+	val = vsync_len;
+	writel(val, edp->regs + VSYNC_CFG_REG);
+	val = upper_margin;
+	writel(val, edp->regs + VB_PORCH_REG);
+	val = x_total & 0xff;
+	writel(val, edp->regs + TOTAL_PIXELL_REG);
+	val = x_total >> 8;
+	writel(val, edp->regs + TOTAL_PIXELH_REG);
+	val = (x_act & 0xff);
+	writel(val, edp->regs + ATV_PIXELL_REG);
+	val = (x_act >> 8);
+	writel(val, edp->regs + ATV_PIXELH_REG);
+	val = right_margin & 0xff;
+	writel(val, edp->regs + HF_PORCHL_REG);
+	val = right_margin >> 8;
+	writel(val, edp->regs + HF_PORCHH_REG);
+	val = hsync_len & 0xff;
+	writel(val, edp->regs + HSYNC_CFGL_REG);
+	val = hsync_len >> 8;
+	writel(val, edp->regs + HSYNC_CFGH_REG);
+	val = left_margin & 0xff;
+	writel(val, edp->regs + HB_PORCHL_REG);
+	val = left_margin  >> 8;
+	writel(val, edp->regs + HB_PORCHH_REG);
+
+	val = BIST_EN | BIST_WH_64 | BIST_TYPE_COLR_BAR;
+	writel(val, edp->regs + VIDEO_CTL_4);
+
+	val = readl(edp->regs + VIDEO_CTL_10);
+	val &= ~F_SEL;
+	writel(val, edp->regs + VIDEO_CTL_10);
+	return 0;
+
+}
+

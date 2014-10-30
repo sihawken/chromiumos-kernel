@@ -636,7 +636,8 @@ static int rockchip_update_plane(struct drm_plane *plane, struct drm_crtc *crtc,
 		VOP_WIN_SET(ctx, win, src_alpha_ctl, SRC_ALPHA_EN(0));
 	}
 
-	VOP_WIN_SET(ctx, win, enable, 1);
+	//VOP_WIN_SET(ctx, win, enable, 1);
+	VOP_WIN_SET(ctx, win, enable, 0);
 
 	spin_unlock(&ctx->reg_lock);
 

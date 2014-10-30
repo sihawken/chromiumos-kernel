@@ -220,6 +220,7 @@ void rockchip_edp_set_link_training(struct rockchip_edp_device *edp,
 int rockchip_edp_transfer_from_dpcd(struct drm_dp_aux *aux,
 				    struct drm_dp_aux_msg *msg);
 
+int rk32_edp_bist_cfg(struct rockchip_edp_device *edp);
 
 
 

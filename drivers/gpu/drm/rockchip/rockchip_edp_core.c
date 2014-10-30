@@ -54,6 +54,8 @@ static char *pre_emph_names[] = {
 #define DP_VOLTAGE_MAX         DP_TRAIN_VOLTAGE_SWING_1200
 #define DP_PRE_EMPHASIS_MAX    DP_TRAIN_PRE_EMPHASIS_9_5
 
+#define EDP_BIST_MODE
+
 static const struct of_device_id rockchip_edp_dt_ids[] = {
 	{.compatible = "rockchip,rk3288-edp",},
 	{}
@@ -406,6 +408,11 @@ static int rockchip_edp_commit(struct drm_encoder *encoder)
 		dev_err(edp->dev, "hw lt err:%d\n", val);
 
 	rockchip_edp_init_video(edp);
+
+	#ifdef EDP_BIST_MODE
+	rk32_edp_bist_cfg(edp);
+	#endif
+
 	ret = rockchip_edp_config_video(edp, &edp->video_info);
 	if (ret)
 		dev_err(edp->dev, "unable to config video\n");
