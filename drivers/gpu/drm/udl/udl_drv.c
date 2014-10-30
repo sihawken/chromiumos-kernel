@@ -89,6 +89,7 @@ static struct drm_driver driver = {
 	.fops = &udl_driver_fops,
 
 	.prime_fd_to_handle = drm_gem_prime_fd_to_handle,
+	.gem_prime_export = udl_gem_prime_export,
 	.gem_prime_import = udl_gem_prime_import,
 
 	.atomic_begin     = drm_atomic_begin,
