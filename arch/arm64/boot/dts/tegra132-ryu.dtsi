@@ -652,13 +652,14 @@
 			vin-supply = <&vdd_5v0_sys>;
 		};
 
-		fixed-regulator@5 {
+		pplcd_vdd: fixed-regulator@5 {
 			compatible = "regulator-fixed";
 			reg = <5>;
 			regulator-name = "pplcd-vdd";
 			regulator-min-microvolt = <3000000>;
 			regulator-max-microvolt = <3000000>;
 			enable-active-high;
+			gpio = <&gpio TEGRA_GPIO(BB, 6) GPIO_ACTIVE_HIGH>;
 		};
 
 		pp1800_lcdio: fixed-regulator@6 {
