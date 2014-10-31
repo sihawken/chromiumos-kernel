@@ -16,6 +16,24 @@
       "revId": "a7cc8a90f19820faa7c770338365a6b9cfee35c6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9581c219_07b896ee",
+        "filename": "drivers/thermal/tegra_soctherm.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1771,
+      "author": {
+        "id": 1000376
+      },
+      "writtenOn": "2014-10-31T02:10:08Z",
+      "side": 1,
+      "message": "yes, the of-thermal doesn\u0027t support to add thermal_zone_params. I had talked about this with the maintainer, they prefer to us this way to set governor.",
+      "parentUuid": "d5d09a11_95dd9473",
+      "revId": "a7cc8a90f19820faa7c770338365a6b9cfee35c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
