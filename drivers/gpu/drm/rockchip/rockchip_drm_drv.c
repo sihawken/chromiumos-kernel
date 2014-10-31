@@ -37,6 +37,13 @@
 #define DRIVER_MAJOR	1
 #define DRIVER_MINOR	0
 
+static struct drm_device *rk_drm_dev;
+
+struct drm_device *rockchip_drm_device(void)
+{
+	return rk_drm_dev;
+}
+
 /*
  * Attach a (component) device to the shared drm dma mapping from master drm
  * device.  This is used by the VOPs to map GEM buffers to a common DMA
@@ -70,6 +77,7 @@ static int rockchip_drm_load(struct drm_device *drm_dev, unsigned long flags)
 	struct device *dev = drm_dev->dev;
 	int ret;
 
+	rk_drm_dev = drm_dev;
 	private = devm_kzalloc(drm_dev->dev, sizeof(*private), GFP_KERNEL);
 	if (!private)
 		return -ENOMEM;
