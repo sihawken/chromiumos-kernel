@@ -416,6 +416,17 @@
 		       0xff640000 0x294>;
 	};
 
+	dmcscaling {
+		compatible = "rockchip,rk3288-dmc-scal";
+		rockchip,cru = <&cru>;
+		rockchip,grf = <&grf>;
+		rockchip,pmu = <&pmu>;
+		rockchip,noc = <&noc>;
+		rockchip,dmc = <&dmc>;
+		clocks = <&cru ARMCLK>, <&cru ACLK_GPU>;
+		clock-names = "arm_clk", "aclk_gpu";
+	};
+
 	i2c0: i2c@ff650000 {
 		compatible = "rockchip,rk3288-i2c";
 		reg = <0xff650000 0x1000>;
