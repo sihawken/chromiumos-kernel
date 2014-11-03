@@ -11,6 +11,8 @@
 #ifndef __MACH_ROCKCHIP_ROCKCHIP_RESUME_H
 #define __MACH_ROCKCHIP_ROCKCHIP_RESUME_H
 
+#include "../ddr.h"
+
 typedef __noreturn void (*rockchip_resume_t)(void);
 typedef __noreturn void (*cpu_resume_t)(void);
 
@@ -40,7 +42,7 @@ struct rockchip_resume_params {
 	/* Filled in by the client of the resume code */
 	u32 l2ctlr_f;		/* u32 not bool to avoid 8-bit SRAM access */
 	u32 l2ctlr;
-
+	struct ddr_save ddr_save;
 	cpu_resume_t cpu_resume;
 };
 

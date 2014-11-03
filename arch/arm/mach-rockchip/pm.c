@@ -37,7 +37,7 @@ struct rockchip_pm_device_id {
 	int (*init)(void);
 };
 
-static bool deep_sleep;
+static bool deep_sleep = true;
 module_param(deep_sleep, bool, S_IRUGO | S_IWUSR);
 MODULE_PARM_DESC(deep_sleep, "Go into deep sleep");
 
@@ -80,6 +80,8 @@ static void rk3288_fill_in_bootram(void)
 
 	params->l2ctlr_f = 1;
 	params->l2ctlr = rk3288_l2_config();
+
+	ddr_save((u32)params);
 }
 
 static u32 rk3288_pmu_pwr_mode_con;
@@ -238,6 +240,8 @@ static int rk3288_suspend_init(void)
 	ret = rk3288_suspend_iomap();
 	if (ret)
 		return ret;
+
+	ddr_save_init();
 
 	rk3288_fill_in_bootram();
 

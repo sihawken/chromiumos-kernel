@@ -54,6 +54,7 @@ static void __noreturn rockchip_resume_c(void)
 		asm("mcr p15, 1, %0, c9, c0, 2" : :
 			"r" (rockchip_resume_params.l2ctlr));
 
+	ddr_reg_resume(&rockchip_resume_params.ddr_save);
 	rockchip_resume_params.cpu_resume();
 }
 
