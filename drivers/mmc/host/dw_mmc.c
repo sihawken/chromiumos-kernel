@@ -11,6 +11,8 @@
  * (at your option) any later version.
  */
 
+#define DEBUG 1
+
 #include <linux/blkdev.h>
 #include <linux/clk.h>
 #include <linux/debugfs.h>
@@ -1018,6 +1020,16 @@ static void dw_mci_set_ios(struct mmc_host *mmc, struct mmc_ios *ios)
 	if (drv_data && drv_data->set_ios)
 		drv_data->set_ios(slot->host, ios);
 
+	/* Make sure we use phases which we can enumerate with */
+	if (!IS_ERR(slot->host->drv_clk)) {
+		clk_set_phase(slot->host->drv_clk,
+			      slot->host->default_drv_phase);
+	}
+	if (!IS_ERR(slot->host->sample_clk)) {
+		clk_set_phase(slot->host->sample_clk,
+			      slot->host->default_sample_phase);
+	}
+
 	/* Slot specific timing and width adjustment */
 	dw_mci_setup_bus(slot, false);
 
@@ -1221,6 +1233,153 @@ static void dw_mci_enable_sdio_irq(struct mmc_host *mmc, int enb)
 	}
 }
 
+static int dw_mci_select_tuning_candidate(struct dw_mci *host, u8 candidates)
+{
+	int i;
+	bool v, pv = 0;
+	int middle;
+
+	struct {
+		int start;
+		int end; /* inclusive */
+	} s[8];
+	unsigned char s_len = 0;
+
+	int max_length = -1;
+	int max_i = -1;
+
+	printk("candidates=0x%02x ranges:", candidates);
+	/* Extract good ranges */
+	for (i = 0; i < 8; i++) {
+		v = candidates & (1<<i);
+
+		if ((!pv) && v) {
+			s_len++;
+			s[s_len-1].start = i;
+		}
+		if (v) {
+			s[s_len-1].end = i;
+		}
+
+		printk(" %d", i * 45);
+		if (v)
+			printk("*");
+
+		pv = v;
+	}
+
+	if (s_len == 0)
+		return -1;
+
+	if ((s_len > 1) && ((candidates & 0x81) == 0x81)) {
+		/* wrap around case, merge the end points */
+		s[0].start = s[s_len-1].start;
+		s_len--;
+	}
+
+	printk("\t %d good ranges found:", s_len);
+	/* Find the longest range */
+	for (i = 0; i < s_len; i++) {
+		int len = (s[i].end - s[i].start + 1);
+		if (len<0) len += 8;
+
+		printk("%d-%d(%d) ", s[i].start*45, s[i].end*45, len);
+		if (max_length < len) {
+			max_length = len;
+			max_i = i;
+		}
+	}
+
+	printk("\tbest:%d-%d(%d)", s[max_i].start*45, s[max_i].end*45, max_length);
+
+	middle = (s[max_i].start + max_length/2) % 8;
+	printk("\tmiddle=%d\n", middle*45);
+
+	if (s_len > 1)
+		dev_warn(host->dev,
+			 "More than one valid range for the clock phase.");
+
+	return middle;
+}
+
+static int dw_mci_execute_generic_tuning(struct dw_mci_slot *slot, u32 opcode,
+					 struct dw_mci_tuning_data *tuning_data)
+{
+	struct dw_mci *host = slot->host;
+	struct clk *tuning_clk = host->sample_clk;
+	struct mmc_host *mmc = slot->mmc;
+	const u8 *blk_pattern = tuning_data->blk_pattern;
+	u8 *blk_test;
+	unsigned int blksz = tuning_data->blksz;
+	u8 candidate, candidates = 0;
+	int degrees;
+	s8 found = -1;
+	int ret = 0;
+
+	if(IS_ERR(tuning_clk)) {
+		dev_err(host->dev, "Tuning clock (sample_clk) not defined.\n");
+		return -EIO;
+	}
+
+	blk_test = kmalloc(blksz, GFP_KERNEL);
+	if (!blk_test)
+		return -ENOMEM;
+
+	for (candidate = 0; candidate < 8; candidate++) {
+		struct mmc_request mrq = {NULL};
+		struct mmc_command cmd = {0};
+		struct mmc_command stop = {0};
+		struct mmc_data data = {0};
+		struct scatterlist sg;
+
+		cmd.opcode = opcode;
+		cmd.arg = 0;
+		cmd.flags = MMC_RSP_R1 | MMC_CMD_ADTC;
+
+		stop.opcode = MMC_STOP_TRANSMISSION;
+		stop.arg = 0;
+		stop.flags = MMC_RSP_R1B | MMC_CMD_AC;
+
+		data.blksz = blksz;
+		data.blocks = 1;
+		data.flags = MMC_DATA_READ;
+		data.sg = &sg;
+		data.sg_len = 1;
+
+		sg_init_one(&sg, blk_test, blksz);
+		mrq.cmd = &cmd;
+		mrq.stop = &stop;
+		mrq.data = &data;
+		host->mrq = &mrq;
+
+		mci_writel(host, TMOUT, ~0);
+
+		degrees = candidate * 45;
+		clk_set_phase(tuning_clk, degrees);
+
+		mmc_wait_for_req(mmc, &mrq);
+
+		if (!cmd.error && !data.error) {
+			if (!memcmp(blk_pattern, blk_test, blksz))
+				candidates |= (1 << candidate);
+		} else {
+			dev_dbg(host->dev,
+				"Tuning error: cmd.error:%d, data.error:%d\n",
+				cmd.error, data.error);
+		}
+	}
+
+	found = dw_mci_select_tuning_candidate(host, candidates);
+
+	if (found >= 0) {
+		clk_set_phase(tuning_clk, found * 45);
+	} else
+		ret = -EIO;
+
+	kfree(blk_test);
+	return ret;
+}
+
 static int dw_mci_execute_tuning(struct mmc_host *mmc, u32 opcode)
 {
 	struct dw_mci_slot *slot = mmc_priv(mmc);
@@ -1250,6 +1409,8 @@ static int dw_mci_execute_tuning(struct mmc_host *mmc, u32 opcode)
 
 	if (drv_data && drv_data->execute_tuning)
 		err = drv_data->execute_tuning(slot, opcode, &tuning_data);
+	else
+		err = dw_mci_execute_generic_tuning(slot, opcode, &tuning_data);
 	return err;
 }
 
@@ -2501,6 +2662,15 @@ static struct dw_mci_board *dw_mci_parse_dt(struct dw_mci *host)
 	if (!of_property_read_u32(np, "clock-frequency", &clock_frequency))
 		pdata->bus_hz = clock_frequency;
 
+	if (of_property_read_u32(np, "default_drv_phase",
+					&host->default_drv_phase)) {
+		host->default_drv_phase = -1;
+	}
+	if (of_property_read_u32(np, "default_sample_phase",
+					&host->default_sample_phase)) {
+		host->default_sample_phase = -1;
+	}
+
 	if (drv_data && drv_data->parse_dt) {
 		ret = drv_data->parse_dt(host);
 		if (ret)
@@ -2571,6 +2741,27 @@ int dw_mci_probe(struct dw_mci *host)
 					 host->pdata->bus_hz);
 		}
 		host->bus_hz = clk_get_rate(host->ciu_clk);
+	}
+
+	host->drv_clk = devm_clk_get(host->dev, "ciu_drv");
+	if (IS_ERR(host->drv_clk)) {
+		dev_dbg(host->dev, "ciu_drv not available\n");
+	} else {
+		if (host->default_drv_phase < 0) {
+			/* use startup setting */
+			host->default_drv_phase = clk_get_phase(host->drv_clk);
+		};
+	}
+
+	host->sample_clk = devm_clk_get(host->dev, "ciu_sample");
+	if (IS_ERR(host->sample_clk)) {
+		dev_dbg(host->dev, "ciu_sample not available\n");
+	} else {
+		if (host->default_sample_phase < 0) {
+			/* use startup setting */
+			host->default_sample_phase =
+				clk_get_phase(host->sample_clk);
+		};
 	}
 
 	if (!host->bus_hz) {
