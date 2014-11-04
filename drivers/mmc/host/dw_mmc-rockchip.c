@@ -12,10 +12,13 @@
 #include <linux/clk.h>
 #include <linux/mmc/host.h>
 #include <linux/mmc/dw_mmc.h>
+#include <linux/mmc/mmc.h>
 #include <linux/of_address.h>
 
 #include "dw_mmc.h"
 #include "dw_mmc-pltfm.h"
+
+#include <linux/slab.h>
 
 #define RK3288_CLKGEN_DIV       2
 
@@ -68,11 +71,109 @@ static void dw_mci_rk3288_set_ios(struct dw_mci *host, struct mmc_ios *ios)
 	}
 }
 
+static int dw_mci_rk3288_execute_tuning(struct dw_mci_slot *slot, u32 opcode,
+					struct dw_mci_tuning_data *tuning_data)
+{
+	struct dw_mci *host = slot->host;
+	struct mmc_host *mmc = slot->mmc;
+	const u8 *blk_pattern = tuning_data->blk_pattern;
+	u8 *blk_test;
+	unsigned int blksz = tuning_data->blksz;
+	u8 candidate, candidates = 0;
+	int degrees;
+	s8 found = -1;
+	int ret = 0;
+
+	struct clk *drv_phase    = devm_clk_get(host->dev, "ciu_drv_phase");
+	struct clk *sample_phase = devm_clk_get(host->dev, "ciu_sample_phase");
+
+	printk("amstan's tuning\n");
+
+// 	return 0;
+
+	#define tocalibrate drv_phase
+	clk_set_phase(drv_phase,90);
+	clk_set_phase(sample_phase,0);
+
+// 	return 0;
+
+	blk_test = kmalloc(blksz, GFP_KERNEL);
+	if (!blk_test)
+		return -ENOMEM;
+
+	for (candidate = 0; candidate < 8; candidate++) {
+
+		degrees = candidate*45;
+		clk_set_phase(tocalibrate,degrees);
+
+		struct mmc_request mrq = {NULL};
+		struct mmc_command cmd = {0};
+		struct mmc_command stop = {0};
+		struct mmc_data data = {0};
+		struct scatterlist sg;
+
+		cmd.opcode = opcode;
+		cmd.arg = 0;
+		cmd.flags = MMC_RSP_R1 | MMC_CMD_ADTC;
+
+		stop.opcode = MMC_STOP_TRANSMISSION;
+		stop.arg = 0;
+		stop.flags = MMC_RSP_R1B | MMC_CMD_AC;
+
+		data.blksz = blksz;
+		data.blocks = 1;
+		data.flags = MMC_DATA_READ;
+		data.sg = &sg;
+		data.sg_len = 1;
+
+		sg_init_one(&sg, blk_test, blksz);
+		mrq.cmd = &cmd;
+		mrq.stop = &stop;
+		mrq.data = &data;
+		host->mrq = &mrq;
+
+		mci_writel(host, TMOUT, ~0);
+
+		mmc_wait_for_req(mmc, &mrq);
+
+		if (!cmd.error && !data.error) {
+			if (!memcmp(blk_pattern, blk_test, blksz))
+				candidates |= (1 << candidate);
+		} else {
+			dev_dbg(host->dev,
+				"Tuning error: cmd.error:%d, data.error:%d\n",
+				cmd.error, data.error);
+		}
+	}
+	printk("Candidates: %02x\n ", candidates);
+
+	for (candidate = 0; candidate < 8; candidate++) {
+		printk(" %d",candidate*45);
+		if (candidates & (1<<candidate)) {
+			printk("+");
+			if(found==-1) {
+				printk("+");
+				found=candidate*45;
+			}
+		}
+	}
+	printk("\n");
+
+	if (found >= 0) {
+		clk_set_phase(tocalibrate,found);
+	} else
+		ret = -EIO;
+
+	kfree(blk_test);
+	return ret;
+}
+
 static const struct dw_mci_drv_data rk2928_drv_data = {
 	.prepare_command        = dw_mci_rockchip_prepare_command,
 };
 
 static const struct dw_mci_drv_data rk3288_drv_data = {
+	.execute_tuning 	= dw_mci_rk3288_execute_tuning,
 	.prepare_command        = dw_mci_rockchip_prepare_command,
 	.set_ios		= dw_mci_rk3288_set_ios,
 	.setup_clock    = dw_mci_rk3288_setup_clock,
