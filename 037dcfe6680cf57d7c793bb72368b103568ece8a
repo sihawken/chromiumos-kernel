@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f5e59e1c_a7b67880",
+        "filename": "drivers/thermal/of-thermal.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 870,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2014-11-04T17:41:27Z",
+      "side": 1,
+      "message": "Adjust comment?",
+      "revId": "037dcfe6680cf57d7c793bb72368b103568ece8a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
