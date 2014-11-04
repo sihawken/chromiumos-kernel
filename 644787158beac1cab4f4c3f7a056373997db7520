@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "55d10a3e_ea744b75",
+        "filename": "arch/arm64/boot/dts/tegra132.dtsi",
+        "patchSetId": 11
+      },
+      "lineNbr": 994,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2014-11-04T01:08:08Z",
+      "side": 1,
+      "message": "The device tree is expected to describe the hardware properties of the system. What does \u0027regulator-ma\u0027 here mean?\n\nShouldn\u0027t that refer back to the actual regulator that provides cpu voltage in this case?\n\nIf you need to describe the energy constraints of the system, it\u0027s better to group those together than adding them as toplevel nodes in the devicetree like this. That way you can also choose to have a master driver bind against this main node and configure subsystems as needed.",
+      "revId": "644787158beac1cab4f4c3f7a056373997db7520",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
