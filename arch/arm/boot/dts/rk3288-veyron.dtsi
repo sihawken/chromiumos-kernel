@@ -261,6 +261,10 @@
 	cpu0-supply = <&vdd_cpu>;
 };
 
+&efuse {
+	status = "okay";
+};
+
 &emmc {
 	broken-cd;
 	bus-width = <8>;
