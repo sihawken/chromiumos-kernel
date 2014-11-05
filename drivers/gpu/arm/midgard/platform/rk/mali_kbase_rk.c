@@ -48,7 +48,7 @@ static void kbase_rk_power_off_callback(struct kbase_device *kbdev)
 	if (!kbase_rk->is_powered)
 		return;
 
-	pm_runtime_put_sync(kbdev->dev);
+	pm_runtime_put_sync_suspend(kbdev->dev);
 	clk_disable(kbase_rk->clk);
 	regulator_disable(kbase_rk->regulator);
 	kbase_rk->is_powered = false;
@@ -450,6 +450,8 @@ static mali_bool kbase_rk_platform_init(struct kbase_device *kbdev)
 	ret = kbase_rk_dvfs_init(kbdev);
 	if (ret)
 		goto remove_sysfs;
+
+	pm_runtime_enable(kbdev->dev);
 
 	return MALI_TRUE;
 remove_sysfs:
