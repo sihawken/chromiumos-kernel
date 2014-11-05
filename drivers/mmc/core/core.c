@@ -591,6 +591,8 @@ EXPORT_SYMBOL(mmc_start_req);
  */
 void mmc_wait_for_req(struct mmc_host *host, struct mmc_request *mrq)
 {
+	if((host->index!=2)&&(host->index!=0))
+		printk("[");
 	__mmc_start_req(host, mrq);
 	mmc_wait_for_req_done(host, mrq);
 }

@@ -1295,6 +1295,9 @@ static void dw_mci_request_end(struct dw_mci *host, struct mmc_request *mrq)
 			host->state = STATE_IDLE;
 	}
 
+	if((host->regs!=0xf01d0000)&&(host->regs!=0xf01c0000)&&(host->regs!=0xf01c8000))
+		printk("]");
+
 	spin_unlock(&host->lock);
 	mmc_request_done(prev_mmc, mrq);
 	spin_lock(&host->lock);
@@ -1401,6 +1404,9 @@ static void dw_mci_tasklet_func(unsigned long priv)
 	do {
 		prev_state = state;
 
+		if((host->regs!=0xf01d0000)&&(host->regs!=0xf01c0000)&&(host->regs!=0xf01c8000))
+			printk("t%d ", state);
+
 		switch (state) {
 		case STATE_IDLE:
 		case STATE_WAITING_CMD11_DONE:
@@ -1408,6 +1414,9 @@ static void dw_mci_tasklet_func(unsigned long priv)
 
 		case STATE_SENDING_CMD11:
 		case STATE_SENDING_CMD:
+			if((host->regs!=0xf01d0000)&&(host->regs!=0xf01c0000)&&(host->regs!=0xf01c8000))
+				printk("c1 ");
+
 			if (!test_and_clear_bit(EVENT_CMD_COMPLETE,
 						&host->pending_events))
 				break;
@@ -1439,6 +1448,8 @@ static void dw_mci_tasklet_func(unsigned long priv)
 			/* fall through */
 
 		case STATE_SENDING_DATA:
+			if((host->regs!=0xf01d0000)&&(host->regs!=0xf01c0000)&&(host->regs!=0xf01c8000))
+				printk("c2 ");
 			/*
 			 * We could get a data error and never a transfer
 			 * complete so we'd better check for it here.
@@ -1447,11 +1458,21 @@ static void dw_mci_tasklet_func(unsigned long priv)
 			 * transfer complete; stopping the DMA and sending an
 			 * abort won't hurt.
 			 */
+			if((host->regs!=0xf01d0000)&&(host->regs!=0xf01c0000)&&(host->regs!=0xf01c8000))
+					printk("e0?%x ",host->pending_events);
 			if (test_and_clear_bit(EVENT_DATA_ERROR,
 					       &host->pending_events)) {
+				if((host->regs!=0xf01d0000)&&(host->regs!=0xf01c0000)&&(host->regs!=0xf01c8000))
+					printk("e0.0 ");
 				dw_mci_stop_dma(host);
+				if((host->regs!=0xf01d0000)&&(host->regs!=0xf01c0000)&&(host->regs!=0xf01c8000))
+						printk("e0.1 ");
 				send_stop_abort(host, data);
+				if((host->regs!=0xf01d0000)&&(host->regs!=0xf01c0000)&&(host->regs!=0xf01c8000))
+						printk("e0.2 ");
 				state = STATE_DATA_ERROR;
+				if((host->regs!=0xf01d0000)&&(host->regs!=0xf01c0000)&&(host->regs!=0xf01c8000))
+					printk("e0 ");
 				break;
 			}
 
@@ -1479,6 +1500,8 @@ static void dw_mci_tasklet_func(unsigned long priv)
 				dw_mci_stop_dma(host);
 				send_stop_abort(host, data);
 				state = STATE_DATA_ERROR;
+				if((host->regs!=0xf01d0000)&&(host->regs!=0xf01c0000)&&(host->regs!=0xf01c8000))
+					printk("e1 ");
 				break;
 			}
 			prev_state = state = STATE_DATA_BUSY;
@@ -1486,6 +1509,8 @@ static void dw_mci_tasklet_func(unsigned long priv)
 			/* fall through */
 
 		case STATE_DATA_BUSY:
+			if((host->regs!=0xf01d0000)&&(host->regs!=0xf01c0000)&&(host->regs!=0xf01c8000))
+				printk("c3 ");
 			if (!test_and_clear_bit(EVENT_DATA_COMPLETE,
 						&host->pending_events))
 				break;
@@ -1532,6 +1557,8 @@ static void dw_mci_tasklet_func(unsigned long priv)
 			/* fall through */
 
 		case STATE_SENDING_STOP:
+			if((host->regs!=0xf01d0000)&&(host->regs!=0xf01c0000)&&(host->regs!=0xf01c8000))
+				printk("c4 ");
 			if (!test_and_clear_bit(EVENT_CMD_COMPLETE,
 						&host->pending_events))
 				break;
@@ -1552,6 +1579,8 @@ static void dw_mci_tasklet_func(unsigned long priv)
 			goto unlock;
 
 		case STATE_DATA_ERROR:
+			if((host->regs!=0xf01d0000)&&(host->regs!=0xf01c0000)&&(host->regs!=0xf01c8000))
+				printk("c5 ");
 			if (!test_and_clear_bit(EVENT_XFER_COMPLETE,
 						&host->pending_events))
 				break;
@@ -2022,6 +2051,9 @@ static irqreturn_t dw_mci_interrupt(int irq, void *dev_id)
 		    ((mci_readl(host, STATUS) >> 17) & 0x1fff))
 			pending |= SDMMC_INT_DATA_OVER;
 	}
+
+	if((host->regs!=0xf01d0000)&&(host->regs!=0xf01c0000)&&(host->regs!=0xf01c8000))
+		printk("i%d ",pending);
 
 	if (pending) {
 		/* Check volt switch first, since it can look like an error */
