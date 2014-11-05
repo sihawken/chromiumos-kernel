@@ -16,6 +16,24 @@
       "revId": "644787158beac1cab4f4c3f7a056373997db7520",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9581c219_fb84f731",
+        "filename": "arch/arm64/boot/dts/tegra132.dtsi",
+        "patchSetId": 11
+      },
+      "lineNbr": 994,
+      "author": {
+        "id": 1000376
+      },
+      "writtenOn": "2014-11-05T10:11:22Z",
+      "side": 1,
+      "message": "The CPU EDP management will limit the cpu frequency as neccessary to keep VDD CPU consumption within this regulator-ma, it\u0027s just used by CPU EDP driver, I think it doesn\u0027t need to add it as toplevel nodes or configure any other subsystems.",
+      "parentUuid": "55d10a3e_ea744b75",
+      "revId": "644787158beac1cab4f4c3f7a056373997db7520",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
