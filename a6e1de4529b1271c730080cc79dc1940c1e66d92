@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3572d691_140af48e",
+        "filename": "arch/arm/mach-rockchip/embedded/ddr_resume.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2014-11-06T18:31:04Z",
+      "side": 1,
+      "message": "In my tests, it\u0027s hanging right here.  Still debugging.",
+      "revId": "a6e1de4529b1271c730080cc79dc1940c1e66d92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
