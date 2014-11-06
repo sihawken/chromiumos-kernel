@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "958aa29b_5f148bb2",
+        "filename": "arch/arm/mach-rockchip/embedded/ddr_resume.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1002133
+      },
+      "writtenOn": "2014-11-06T18:47:05Z",
+      "side": 1,
+      "message": "nit: DIV_ROUND_UP() (it\u0027s a pure macro so it should be fine in here).\n\nAlso, we should remember to test this once this code works (e.g. add a minute of delay and use a stopwatch).",
+      "revId": "a6e1de4529b1271c730080cc79dc1940c1e66d92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3572d691_140af48e",
         "filename": "arch/arm/mach-rockchip/embedded/ddr_resume.c",
         "patchSetId": 5
@@ -13,6 +30,80 @@
       "writtenOn": "2014-11-06T18:31:04Z",
       "side": 1,
       "message": "In my tests, it\u0027s hanging right here.  Still debugging.",
+      "revId": "a6e1de4529b1271c730080cc79dc1940c1e66d92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "958aa29b_5fc2cbbe",
+        "filename": "arch/arm/mach-rockchip/embedded/ddr_resume.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1002133
+      },
+      "writtenOn": "2014-11-06T18:47:05Z",
+      "side": 1,
+      "message": "We\u0027re also setting PIR_ICPC in coreboot here. Why don\u0027t you (I\u0027m not quite clear about what it does)?",
+      "revId": "a6e1de4529b1271c730080cc79dc1940c1e66d92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "958aa29b_dfffbb0c",
+        "filename": "arch/arm/mach-rockchip/embedded/ddr_resume.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 1002133
+      },
+      "writtenOn": "2014-11-06T18:47:05Z",
+      "side": 1,
+      "message": "nit: How about while (\u003cPCTL_STAT\u003e \u003d\u003d CONFIG) ; to make this simpler, it could have only moved to ACCESS or LOW_POWER anyway (compare https://chromium.googlesource.com/chromiumos/third_party/coreboot/+/chromeos-2013.04/src/soc/rockchip/rk3288/sdram.c#883 ).",
+      "revId": "a6e1de4529b1271c730080cc79dc1940c1e66d92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d5809a7b_c1d8c235",
+        "filename": "arch/arm/mach-rockchip/embedded/ddr_resume.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 193,
+      "author": {
+        "id": 1002133
+      },
+      "writtenOn": "2014-11-06T18:47:05Z",
+      "side": 1,
+      "message": "nit: ddr_resume()? It doesn\u0027t just restore registers, it turns the whole thing back on, right?",
+      "range": {
+        "startLine": 193,
+        "startChar": 5,
+        "endLine": 193,
+        "endChar": 19
+      },
+      "revId": "a6e1de4529b1271c730080cc79dc1940c1e66d92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "958aa29b_9f90d3de",
+        "filename": "arch/arm/mach-rockchip/embedded/ddr_resume.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 230,
+      "author": {
+        "id": 1002133
+      },
+      "writtenOn": "2014-11-06T18:47:05Z",
+      "side": 1,
+      "message": "Why do you do this if you don\u0027t really want to be in config state? move_to_access_state() looks like it can already move through the config state if needed.",
       "revId": "a6e1de4529b1271c730080cc79dc1940c1e66d92",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
