@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f5491e4e_06900ad9",
+        "filename": "arch/arm/mach-rockchip/embedded/rockchip_resume.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2014-11-06T23:59:54Z",
+      "side": 1,
+      "message": "With the current series, I always see the tracer[1] \u003d 2, so that means it\u0027s actually getting all the way here.",
+      "revId": "704a6a6c9b8b56b2354d3d8e55a8d793cd0a47ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d54eda55_17a67c1f",
+        "filename": "arch/arm/mach-rockchip/embedded/rockchip_resume.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2014-11-06T23:59:54Z",
+      "side": 1,
+      "message": "It never gets here (and shouldn\u0027t, since cpu_resume() shouldn\u0027t return).",
+      "revId": "704a6a6c9b8b56b2354d3d8e55a8d793cd0a47ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
