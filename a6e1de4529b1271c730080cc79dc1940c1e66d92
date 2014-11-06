@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "15c152c3_5dd91b00",
+        "filename": "arch/arm/mach-rockchip/embedded/ddr_resume.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2014-11-06T23:37:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "958aa29b_5f148bb2",
+      "revId": "a6e1de4529b1271c730080cc79dc1940c1e66d92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "15c152c3_89acfd31",
         "filename": "arch/arm/mach-rockchip/embedded/ddr_resume.c",
         "patchSetId": 5
@@ -30,6 +48,24 @@
       "writtenOn": "2014-11-06T19:28:27Z",
       "side": 1,
       "message": "A big problem here (and elsewhere in this code) is that you\u0027re using \"u32 *\" here.  Pointer math will make everything 4 time as big.",
+      "revId": "a6e1de4529b1271c730080cc79dc1940c1e66d92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f5491e4e_1b54e74b",
+        "filename": "arch/arm/mach-rockchip/embedded/ddr_resume.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2014-11-06T23:37:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "15c152c3_89acfd31",
       "revId": "a6e1de4529b1271c730080cc79dc1940c1e66d92",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -70,6 +106,24 @@
     },
     {
       "key": {
+        "uuid": "f5491e4e_d8698519",
+        "filename": "arch/arm/mach-rockchip/embedded/ddr_resume.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2014-11-06T23:37:27Z",
+      "side": 1,
+      "message": "OK, looks like the \"disable unused clocks\" strikes again.  For now I can get past this by:\n\n git revert --no-edit 0bb5cad72724d3e2c5829359efd8333f43afe78c\n git revert --no-edit 7f35dc4\n\nI\u0027ve thrown a squash of those two reverts into the chain for now so we can keep going.",
+      "parentUuid": "156f92ad_d63c025c",
+      "revId": "a6e1de4529b1271c730080cc79dc1940c1e66d92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "958aa29b_5fc2cbbe",
         "filename": "arch/arm/mach-rockchip/embedded/ddr_resume.c",
         "patchSetId": 5
@@ -87,6 +141,24 @@
     },
     {
       "key": {
+        "uuid": "f5491e4e_661ab690",
+        "filename": "arch/arm/mach-rockchip/embedded/ddr_resume.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2014-11-06T23:37:27Z",
+      "side": 1,
+      "message": "not done yet.",
+      "parentUuid": "958aa29b_5fc2cbbe",
+      "revId": "a6e1de4529b1271c730080cc79dc1940c1e66d92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "958aa29b_dfffbb0c",
         "filename": "arch/arm/mach-rockchip/embedded/ddr_resume.c",
         "patchSetId": 5
@@ -98,6 +170,24 @@
       "writtenOn": "2014-11-06T18:47:05Z",
       "side": 1,
       "message": "nit: How about while (\u003cPCTL_STAT\u003e \u003d\u003d CONFIG) ; to make this simpler, it could have only moved to ACCESS or LOW_POWER anyway (compare https://chromium.googlesource.com/chromiumos/third_party/coreboot/+/chromeos-2013.04/src/soc/rockchip/rk3288/sdram.c#883 ).",
+      "revId": "a6e1de4529b1271c730080cc79dc1940c1e66d92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "15c152c3_9d5ef3bd",
+        "filename": "arch/arm/mach-rockchip/embedded/ddr_resume.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2014-11-06T23:37:27Z",
+      "side": 1,
+      "message": "not done yet.",
+      "parentUuid": "958aa29b_dfffbb0c",
       "revId": "a6e1de4529b1271c730080cc79dc1940c1e66d92",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -127,6 +217,41 @@
     },
     {
       "key": {
+        "uuid": "15c152c3_1df8435a",
+        "filename": "arch/arm/mach-rockchip/embedded/ddr_resume.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 193,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2014-11-06T23:37:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d5809a7b_c1d8c235",
+      "revId": "a6e1de4529b1271c730080cc79dc1940c1e66d92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "15c152c3_b2483eab",
+        "filename": "arch/arm/mach-rockchip/embedded/ddr_resume.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 197,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2014-11-06T23:37:27Z",
+      "side": 1,
+      "message": "BUG: ch \u003c ARRAY_SIZE\n\nDone",
+      "revId": "a6e1de4529b1271c730080cc79dc1940c1e66d92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "958aa29b_9f90d3de",
         "filename": "arch/arm/mach-rockchip/embedded/ddr_resume.c",
         "patchSetId": 5
@@ -138,6 +263,24 @@
       "writtenOn": "2014-11-06T18:47:05Z",
       "side": 1,
       "message": "Why do you do this if you don\u0027t really want to be in config state? move_to_access_state() looks like it can already move through the config state if needed.",
+      "revId": "a6e1de4529b1271c730080cc79dc1940c1e66d92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f5491e4e_86179a65",
+        "filename": "arch/arm/mach-rockchip/embedded/ddr_resume.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 230,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2014-11-06T23:37:27Z",
+      "side": 1,
+      "message": "not done yet.",
+      "parentUuid": "958aa29b_9f90d3de",
       "revId": "a6e1de4529b1271c730080cc79dc1940c1e66d92",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
