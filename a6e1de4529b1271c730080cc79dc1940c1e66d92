@@ -19,6 +19,23 @@
     },
     {
       "key": {
+        "uuid": "15c152c3_89acfd31",
+        "filename": "arch/arm/mach-rockchip/embedded/ddr_resume.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2014-11-06T19:28:27Z",
+      "side": 1,
+      "message": "A big problem here (and elsewhere in this code) is that you\u0027re using \"u32 *\" here.  Pointer math will make everything 4 time as big.",
+      "revId": "a6e1de4529b1271c730080cc79dc1940c1e66d92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3572d691_140af48e",
         "filename": "arch/arm/mach-rockchip/embedded/ddr_resume.c",
         "patchSetId": 5
@@ -30,6 +47,23 @@
       "writtenOn": "2014-11-06T18:31:04Z",
       "side": 1,
       "message": "In my tests, it\u0027s hanging right here.  Still debugging.",
+      "revId": "a6e1de4529b1271c730080cc79dc1940c1e66d92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "156f92ad_d63c025c",
+        "filename": "arch/arm/mach-rockchip/embedded/ddr_resume.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2014-11-06T19:28:27Z",
+      "side": 1,
+      "message": "For some reasons all reads from the phy are coming back 0, even a read from DDR_PUBL_RIDR which should give back the ID.\n\nI verified that the address was right, so it\u0027s acting like this peripheral is power gated or something???",
       "revId": "a6e1de4529b1271c730080cc79dc1940c1e66d92",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
