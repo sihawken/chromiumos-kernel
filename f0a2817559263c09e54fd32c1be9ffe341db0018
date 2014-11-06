@@ -16,6 +16,24 @@
       "revId": "f0a2817559263c09e54fd32c1be9ffe341db0018",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3572d691_28b6b3d1",
+        "filename": "drivers/mailbox/mailbox.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 330,
+      "author": {
+        "id": 1000298
+      },
+      "writtenOn": "2014-11-06T21:03:55Z",
+      "side": 1,
+      "message": "So the case where I was running into this problem was when tegra_xusb_padctl_probe tried to mbox_request_channel before tegra_xusb_mbox_probe does mbox_controller_register.\n\nSo, of_xlate isn\u0027t actually being called above in my failure. The mbox_cons list is empty. That\u0027s why chan is NULL.\n\nLooking at tegra_xusb_mbox_of_xlate, it seems like the conditions where that would return NULL are basically if there are no channels available for allocation. Would it make sense to -EPROBE_DEFER on that, or would that still be an -EBUSY?",
+      "parentUuid": "b50886ac_e8e693c2",
+      "revId": "f0a2817559263c09e54fd32c1be9ffe341db0018",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
