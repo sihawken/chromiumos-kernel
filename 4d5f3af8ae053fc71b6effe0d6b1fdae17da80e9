@@ -1,0 +1,89 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f5491e4e_a669feeb",
+        "filename": "arch/arm/mach-rockchip/ddr_suspend.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 228,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2014-11-06T23:40:06Z",
+      "side": 1,
+      "message": "Should get rid of braces now.",
+      "revId": "4d5f3af8ae053fc71b6effe0d6b1fdae17da80e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d54eda55_77bd08a8",
+        "filename": "arch/arm/mach-rockchip/embedded/ddr_resume.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2014-11-06T23:40:06Z",
+      "side": 1,
+      "message": "Are we sure compiler doesn\u0027t optimize this out???",
+      "revId": "4d5f3af8ae053fc71b6effe0d6b1fdae17da80e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f5491e4e_2667ce0c",
+        "filename": "arch/arm/mach-rockchip/embedded/ddr_resume.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2014-11-06T23:40:06Z",
+      "side": 1,
+      "message": "Carry Julius\u0027s comment:\n\nWe\u0027re also setting PIR_ICPC in coreboot here. Why don\u0027t you (I\u0027m not quite clear about what it does)?",
+      "revId": "4d5f3af8ae053fc71b6effe0d6b1fdae17da80e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d54eda55_7796e823",
+        "filename": "arch/arm/mach-rockchip/embedded/ddr_resume.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2014-11-06T23:40:06Z",
+      "side": 1,
+      "message": "Carry Julius\u0027s comment:\n\nnit: How about while (\u003cPCTL_STAT\u003e \u003d\u003d CONFIG) ; to make this simpler, it could have only moved to ACCESS or LOW_POWER anyway (compare https://chromium.googlesource.com/chromiumos/third_party/coreboot/+/chromeos-2013.04/src/soc/rockchip/rk3288/sdram.c#883 ).",
+      "revId": "4d5f3af8ae053fc71b6effe0d6b1fdae17da80e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d54eda55_976fcc9d",
+        "filename": "arch/arm/mach-rockchip/embedded/ddr_resume.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 241,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2014-11-06T23:40:06Z",
+      "side": 1,
+      "message": "Carry Julius\u0027s comment:\n\nWhy do you do this if you don\u0027t really want to be in config state? move_to_access_state() looks like it can already move through the config state if needed.",
+      "revId": "4d5f3af8ae053fc71b6effe0d6b1fdae17da80e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
