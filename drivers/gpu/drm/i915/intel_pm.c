@@ -5568,19 +5568,24 @@ bool intel_display_power_enabled(struct drm_device *dev,
 	}
 }
 
-void vlv_set_power_well(struct drm_i915_private *dev_priv, u32 val)
+void vlv_set_power_well(struct drm_i915_private *dev_priv, u32 mask, u32 val)
 {
+	u32 tmp;
+
 	BUG_ON(!IS_VALLEYVIEW(dev_priv->dev));
 
 	mutex_lock(&dev_priv->rps.hw_lock);
 
-#define COND \
-	((vlv_punit_read(dev_priv, PUNIT_REG_PWRGT_STATUS) & val) == val)
+	WARN_ON(val & ~mask);
+
+#define COND								\
+	((vlv_punit_read(dev_priv, PUNIT_REG_PWRGT_STATUS) & mask) == val)
 
 	if (COND)
 		goto out;
 
-	vlv_punit_write(dev_priv, PUNIT_REG_PWRGT_CTRL, val);
+	tmp = (vlv_punit_read(dev_priv, PUNIT_REG_PWRGT_CTRL) & ~mask) | val;
+	vlv_punit_write(dev_priv, PUNIT_REG_PWRGT_CTRL, tmp);
 
 	wait_for(COND, 100);
 
@@ -5588,6 +5593,17 @@ void vlv_set_power_well(struct drm_i915_private *dev_priv, u32 val)
 
 out:
 	mutex_unlock(&dev_priv->rps.hw_lock);
+}
+
+static u32 vlv_get_power_well(struct drm_i915_private *dev_priv, u32 mask)
+{
+	u32 val;
+
+	mutex_lock(&dev_priv->rps.hw_lock);
+	val = vlv_punit_read(dev_priv, PUNIT_REG_PWRGT_CTRL) & mask;
+	mutex_unlock(&dev_priv->rps.hw_lock);
+
+	return val;
 }
 
 static void __intel_set_power_well(struct drm_device *dev, bool enable)
@@ -5802,6 +5818,46 @@ static void intel_resume_power_well(struct drm_device *dev)
 	spin_unlock_irq(&power_well->lock);
 }
 
+static void vlv_init_power_well(struct drm_device *dev)
+{
+	struct drm_i915_private *dev_priv = dev->dev_private;
+	bool toggle = true;
+
+	if (!IS_VALLEYVIEW(dev))
+		return;
+
+	/* display could be active */
+	if (vlv_get_power_well(dev_priv, 0xcc0) == 0 &&
+	    I915_READ(DPIO_CTL) & DPIO_CMNRST)
+		toggle = false;
+
+	/* enable disp2d well */
+	vlv_set_power_well(dev_priv, 0xc0, 0);
+
+	if (toggle) {
+		/* assert cmnreset */
+		I915_WRITE(DPIO_CTL, I915_READ(DPIO_CTL) & ~DPIO_CMNRST);
+
+		/* disable cmnlane well */
+		vlv_set_power_well(dev_priv, 0xc00, 0xc00);
+	}
+
+	/* enable tx wells */
+	vlv_set_power_well(dev_priv, 0xff000, 0);
+
+	/* enable cri and ref clocks */
+	I915_WRITE(DPLL(PIPE_B), I915_READ(DPLL(PIPE_B)) |
+		   DPLL_REFA_CLK_ENABLE_VLV | DPLL_INTEGRATED_CLOCK_VLV |
+		   DPLL_INTEGRATED_CRI_CLK_VLV);
+	udelay(1); /* >10ns for cmnreset, >0ns for sidereset */
+
+	/* enable cmnlane well */
+	vlv_set_power_well(dev_priv, 0xc00, 0);
+
+	/* deassert cmnreset */
+	I915_WRITE(DPIO_CTL, I915_READ(DPIO_CTL) | DPIO_CMNRST);
+}
+
 /*
  * Starting with Haswell, we have a "Power Down Well" that can be turned off
  * when not needed anymore. We have 4 registers that can request the power well
@@ -5811,6 +5867,9 @@ static void intel_resume_power_well(struct drm_device *dev)
 void intel_init_power_well(struct drm_device *dev)
 {
 	struct drm_i915_private *dev_priv = dev->dev_private;
+
+	if (IS_VALLEYVIEW(dev))
+		vlv_init_power_well(dev);
 
 	if (!HAS_POWER_WELL(dev))
 		return;
