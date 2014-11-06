@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "75752e3d_bdb0ebd6",
+        "filename": "arch/arm/mach-rockchip/ddr_suspend.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2014-11-06T00:04:48Z",
+      "side": 1,
+      "message": "static const",
+      "revId": "5c20ffd149935099301754139d442b9a5e4847dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "357f3623_9babb768",
+        "filename": "arch/arm/mach-rockchip/ddr_suspend.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 210,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2014-11-06T00:04:48Z",
+      "side": 1,
+      "message": "No need to save this address.  It\u0027s a physical address and resume works in the physical address space.  Resume code should just hardcode it...",
+      "revId": "5c20ffd149935099301754139d442b9a5e4847dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
