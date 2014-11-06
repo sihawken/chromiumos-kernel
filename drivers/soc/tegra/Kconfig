@@ -42,3 +42,5 @@ config TEGRA_CPU_EDP_LIMITS
 	  of on-line CPUs to keep CPU rail current within power supply
 	  capabilities.
 	  If in doubt, say "Y".
+
+source "drivers/soc/tegra/sysedp/Kconfig"
