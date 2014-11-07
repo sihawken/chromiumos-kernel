@@ -87,6 +87,24 @@
     },
     {
       "key": {
+        "uuid": "b52c067c_6b751d39",
+        "filename": "drivers/net/phy/swconfig.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 629,
+      "author": {
+        "id": 1112825
+      },
+      "writtenOn": "2014-11-07T21:58:37Z",
+      "side": 1,
+      "message": "If a VLAN port group were to exist only on one device, no ports that are members of the VLAN group would need to be tagged. These ports would hence be considered \"untagged\". It is only when the VLAN port group is to extend to another device that tagging is used. Since communications between ports on two different switches travel via the uplink ports of each switch involved, every VLAN containing such ports must also contain the uplink port of each switch involved, and these ports must be tagged.\n\nhttp://en.wikipedia.org/wiki/Virtual_LAN#Implementation",
+      "parentUuid": "156f92ad_07f646f2",
+      "revId": "0e994555a92c731763d383801233a5901c5e0549",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "156f92ad_8702562b",
         "filename": "drivers/net/phy/swconfig.c",
         "patchSetId": 3
