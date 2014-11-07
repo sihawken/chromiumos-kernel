@@ -92,7 +92,22 @@
 		backlight = <&backlight>;
 	};
 
-	gpio_keys: gpio-keys {
+	dmcfreq: dmcfreq {
+		compatible = "rockchip,rk3288-dmcfreq";
+		rockchip,cru = <&cru>;
+		rockchip,grf = <&grf>;
+		rockchip,pmu = <&pmu>;
+		rockchip,noc = <&noc>;
+		rockchip,dmc = <&dmc>;
+		operating-points = <
+			/* KHz    uV */
+			324000 1000000
+			648000 1100000
+		>;
+		vdd_logic = <&vdd_logic>;
+	};
+
+	gpio-keys {
 		compatible = "gpio-keys";
 		#address-cells = <1>;
 		#size-cells = <0>;
