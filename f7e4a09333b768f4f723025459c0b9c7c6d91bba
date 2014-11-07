@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "753d2e9e_118f6e87",
+        "filename": "drivers/memory/rk3288-dmc-scal.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 476,
+      "author": {
+        "id": 1001880
+      },
+      "writtenOn": "2014-11-07T08:21:55Z",
+      "side": 1,
+      "message": "Why do we multiply by 4 here?",
+      "revId": "f7e4a09333b768f4f723025459c0b9c7c6d91bba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
