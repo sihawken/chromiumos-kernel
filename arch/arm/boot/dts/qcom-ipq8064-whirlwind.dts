@@ -87,7 +87,7 @@
 
 			rgmii0_pinmux: rgmii0_pinmux {
 				mux {
-					pins = "gpio2";
+					pins = "gpio2", "gpio66";
 					drive-strength = <8>;
 					bias-disable;
 				};
@@ -316,9 +316,23 @@
 			pinctrl-0 = <&switch_reset>;
 			pinctrl-names = "default";
 
-			phy4: ethernet-phy@0 {
+			phy0: ethernet-phy@0 {
 				device_type = "ethernet-phy";
-				reg = <4>;
+				reg = <0>;
+				qca,ar8327-initvals = <
+					0x00004 0x7600000   /* PAD0_MODE */
+					0x00008 0x1000000   /* PAD5_MODE */
+					0x0000c 0x80        /* PAD6_MODE */
+					0x000e4 0xaa545     /* MAC_POWER_SEL */
+					0x000e0 0xc74164de  /* SGMII_CTRL */
+					0x0007c 0x4e        /* PORT0_STATUS */
+					0x00094 0x4e        /* PORT6_STATUS */
+				>;
+			};
+
+			phy1: ethernet-phy@1 {
+				device_type = "ethernet-phy";
+				reg = <1>;
 			};
 		};
 
@@ -364,7 +378,7 @@
 			compatible = "qcom,nss-gmac0";
 			reg = <0x37000000 0x200000>;
 			qcom,id = <0>;			/* gmac0 */
-			qcom,phy_mdio_addr = <4>;	/* phy4 */
+			qcom,phy_mdio_addr = <1>;	/* phy1 */
 			qcom,poll_required = <1>;	/* enable polling */
 			qcom,rgmii_delay = <0>;
 			qcom,phy_mii_type = <0>;	/* RGMII */
