@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d5809a7b_a434ac85",
+        "filename": "arch/arm64/boot/dts/tegra132.dtsi",
+        "patchSetId": 6
+      },
+      "lineNbr": 842,
+      "author": {
+        "id": 1108834
+      },
+      "writtenOn": "2014-11-07T17:27:25Z",
+      "side": 1,
+      "message": "These two fo oc1/oc4 should be in tegra132-ryu.dtsi since they appear to be board specific.\n\nHow did you select the values form alarm-* and why does oc4 have a lower throttle depth than oc1?\n\nCan you add a comment indicating which each corresponds to as well?",
+      "revId": "21d7b0b28fce679d10ff526a7a91b6f55ec0c17e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
