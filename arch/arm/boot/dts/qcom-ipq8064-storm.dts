@@ -22,6 +22,36 @@
 			pinctrl-0 = <&rgmii0_pinmux>;
 			pinctrl-names = "default";
 
+			mi2s_pins: mi2s1_pinmux {
+				din {
+					pins = "gpio31";
+					function = "mi2s_a";
+				};
+				dout {
+					pins = "gpio32";
+					function = "mi2s_a";
+					drive-strength = <16>;
+				};
+				sync {
+					pins = "gpio27";
+					function = "mi2s_a";
+					drive-strength = <16>;
+				};
+				clk {
+					pins = "gpio28";
+					function = "mi2s_a";
+					drive-strength = <16>;
+				};
+			};
+
+			dac_pins: dac_pinmux {
+				sdmode {
+					pins = "gpio25";
+					function = "gpio";
+					drive-strength = <16>;
+				};
+			};
+
 			sdcc1_pins: sdcc1_pinmux {
 				mux {
 					pins = "gpio38", "gpio39", "gpio40",
@@ -129,6 +159,15 @@
 					output-low;
 				};
 			};
+		};
+
+		sound {
+			qcom,model = "ipq806x-snd-card";
+                        compatible = "qcom,ipq806x-snd-card";
+
+			dac-gpios = <&qcom_pinmux 25 0>;
+			pinctrl-0 = <&mi2s_pins &dac_pins>;
+			pinctrl-names = "default";
 		};
 
 		gsbi1: gsbi@12440000 {
