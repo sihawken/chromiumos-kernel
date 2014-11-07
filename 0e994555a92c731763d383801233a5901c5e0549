@@ -1,0 +1,446 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "156f92ad_3c07d587",
+        "filename": "drivers/net/phy/swconfig.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 209,
+      "author": {
+        "id": 1112825
+      },
+      "writtenOn": "2014-11-07T01:44:46Z",
+      "side": 1,
+      "message": "[remark] naming these attributes \"default\" is misleading. it seems to imply that the actual switch drivers can override a default behavior/value which isn\u0027t the case. something like \"generic\" or \"common\" would be more correct IMO.",
+      "revId": "0e994555a92c731763d383801233a5901c5e0549",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "15c152c3_b752f02b",
+        "filename": "drivers/net/phy/swconfig.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 373,
+      "author": {
+        "id": 1112825
+      },
+      "writtenOn": "2014-11-07T01:44:46Z",
+      "side": 1,
+      "message": "[remark] from the name I expected this function to dump the value of an attribute, but what it \"returns\" are the properties of the attribute",
+      "revId": "0e994555a92c731763d383801233a5901c5e0549",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "156f92ad_dc9b41d5",
+        "filename": "drivers/net/phy/swconfig.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 526,
+      "author": {
+        "id": 1112825
+      },
+      "writtenOn": "2014-11-07T01:44:46Z",
+      "side": 1,
+      "message": "[remark] variable names in this function don\u0027t really help reading the code\n\nshould be something like:\n\nalist \u003d\u003e attr_list\n\ndef_list \u003d\u003e common_attr_list\n\ndef_active \u003d\u003e common_attr_mask",
+      "revId": "0e994555a92c731763d383801233a5901c5e0549",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "156f92ad_c7fb6eda",
+        "filename": "drivers/net/phy/swconfig.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 615,
+      "author": {
+        "id": 1112825
+      },
+      "writtenOn": "2014-11-07T01:44:46Z",
+      "side": 1,
+      "message": "[remark] naming. what does tb stand for, table?",
+      "revId": "0e994555a92c731763d383801233a5901c5e0549",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "156f92ad_07f646f2",
+        "filename": "drivers/net/phy/swconfig.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 629,
+      "author": {
+        "id": 1112825
+      },
+      "writtenOn": "2014-11-07T01:44:46Z",
+      "side": 1,
+      "message": "what does it mean that a port is tagged?",
+      "revId": "0e994555a92c731763d383801233a5901c5e0549",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "156f92ad_8702562b",
+        "filename": "drivers/net/phy/swconfig.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 706,
+      "author": {
+        "id": 1112825
+      },
+      "writtenOn": "2014-11-07T01:44:46Z",
+      "side": 1,
+      "message": "[remark] doesn\u0027t send anything, it adds the port information to the message to be sent",
+      "revId": "0e994555a92c731763d383801233a5901c5e0549",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "156f92ad_a71bd297",
+        "filename": "drivers/net/phy/swconfig.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 739,
+      "author": {
+        "id": 1112825
+      },
+      "writtenOn": "2014-11-07T01:44:46Z",
+      "side": 1,
+      "message": "[remark] same as above",
+      "revId": "0e994555a92c731763d383801233a5901c5e0549",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "156f92ad_072ba6a8",
+        "filename": "drivers/net/phy/swconfig.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 847,
+      "author": {
+        "id": 1112825
+      },
+      "writtenOn": "2014-11-07T01:44:46Z",
+      "side": 1,
+      "message": "[remark] not sending anything",
+      "revId": "0e994555a92c731763d383801233a5901c5e0549",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "15c152c3_77d23811",
+        "filename": "drivers/net/phy/swconfig.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 874,
+      "author": {
+        "id": 1112825
+      },
+      "writtenOn": "2014-11-07T01:44:46Z",
+      "side": 1,
+      "message": "[remark] one letter variables are ok for indices, but in most other cases aren\u0027t helpful when reading the code",
+      "revId": "0e994555a92c731763d383801233a5901c5e0549",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "156f92ad_470d9e53",
+        "filename": "drivers/net/phy/swconfig.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 880,
+      "author": {
+        "id": 1112825
+      },
+      "writtenOn": "2014-11-07T01:44:46Z",
+      "side": 1,
+      "message": "wouldn\u0027t it be better to abort here instead of reporting an incomplete port list?\n\nalso I wonder if there is any chance that nla_nest_start() would succeed for the next port",
+      "revId": "0e994555a92c731763d383801233a5901c5e0549",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f5491e4e_d215e4e3",
+        "filename": "drivers/net/phy/swconfig.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1069,
+      "author": {
+        "id": 1112825
+      },
+      "writtenOn": "2014-11-07T01:44:46Z",
+      "side": 1,
+      "message": "kfree(dev-\u003eportmap);\n\nkfree(dev-\u003eportbuf);",
+      "revId": "0e994555a92c731763d383801233a5901c5e0549",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "15c152c3_979534ce",
+        "filename": "drivers/net/phy/swconfig.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1086,
+      "author": {
+        "id": 1112825
+      },
+      "writtenOn": "2014-11-07T01:44:46Z",
+      "side": 1,
+      "message": "clean up",
+      "revId": "0e994555a92c731763d383801233a5901c5e0549",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "15c152c3_9d96f3ae",
+        "filename": "drivers/net/phy/swconfig.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1097,
+      "author": {
+        "id": 1112825
+      },
+      "writtenOn": "2014-11-07T01:44:46Z",
+      "side": 1,
+      "message": "shouldn\u0027t this be after locking the mutex?\n\nalso need to free dev-\u003eportmap",
+      "revId": "0e994555a92c731763d383801233a5901c5e0549",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f5491e4e_86079ab3",
+        "filename": "drivers/net/phy/swconfig.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1099,
+      "author": {
+        "id": 1112825
+      },
+      "writtenOn": "2014-11-07T01:44:46Z",
+      "side": 1,
+      "message": "[remark] as is locking the mutex here is not needed, the spinlock is used to protect swdevs",
+      "revId": "0e994555a92c731763d383801233a5901c5e0549",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f5491e4e_12292c26",
+        "filename": "drivers/net/phy/swconfig.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1113,
+      "author": {
+        "id": 1112825
+      },
+      "writtenOn": "2014-11-07T01:44:46Z",
+      "side": 1,
+      "message": "remove tab",
+      "revId": "0e994555a92c731763d383801233a5901c5e0549",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d54eda55_b4c20e11",
+        "filename": "drivers/net/phy/swconfig_leds.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1112825
+      },
+      "writtenOn": "2014-11-07T01:44:46Z",
+      "side": 1,
+      "message": "what is the purpose of allowing exactly one space after the value?",
+      "revId": "0e994555a92c731763d383801233a5901c5e0549",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d54eda55_54b00253",
+        "filename": "drivers/net/phy/swconfig_leds.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1112825
+      },
+      "writtenOn": "2014-11-07T01:44:46Z",
+      "side": 1,
+      "message": "[remark] lock not needed as port_mask is read/written atomically and is not used here besides passing it to user space",
+      "revId": "0e994555a92c731763d383801233a5901c5e0549",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f5491e4e_dbc7bf1f",
+        "filename": "drivers/net/phy/swconfig_leds.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1112825
+      },
+      "writtenOn": "2014-11-07T01:44:46Z",
+      "side": 1,
+      "message": "[remark] should use scnprintf()\n\nhttps://www.kernel.org/doc/Documentation/filesystems/sysfs.txt",
+      "revId": "0e994555a92c731763d383801233a5901c5e0549",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "15c152c3_bd2e4f80",
+        "filename": "drivers/net/phy/swconfig_leds.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1112825
+      },
+      "writtenOn": "2014-11-07T01:44:46Z",
+      "side": 1,
+      "message": "[remark] use return value of s(cn)printf()\n\nwhy + 1?",
+      "revId": "0e994555a92c731763d383801233a5901c5e0549",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "15c152c3_7ddcd7f1",
+        "filename": "drivers/net/phy/swconfig_leds.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 1112825
+      },
+      "writtenOn": "2014-11-07T01:44:46Z",
+      "side": 1,
+      "message": "what is the purpose of this check?",
+      "revId": "0e994555a92c731763d383801233a5901c5e0549",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "15c152c3_1d54c392",
+        "filename": "drivers/net/phy/swconfig_leds.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 205,
+      "author": {
+        "id": 1112825
+      },
+      "writtenOn": "2014-11-07T01:44:46Z",
+      "side": 1,
+      "message": "[remark] locking not necessary",
+      "revId": "0e994555a92c731763d383801233a5901c5e0549",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "15c152c3_b8b77d00",
+        "filename": "drivers/net/phy/swconfig_leds.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 298,
+      "author": {
+        "id": 1112825
+      },
+      "writtenOn": "2014-11-07T01:44:46Z",
+      "side": 1,
+      "message": "[remark] a dedicated workqueue would be better to avoid being delayed by other tasks in the global workqueue and also to avoid affecting other tasks using the global workqueue",
+      "revId": "0e994555a92c731763d383801233a5901c5e0549",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d54eda55_c5335aeb",
+        "filename": "drivers/net/phy/swconfig_leds.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 341,
+      "author": {
+        "id": 1112825
+      },
+      "writtenOn": "2014-11-07T01:44:46Z",
+      "side": 1,
+      "message": "[remark] check unnecessary",
+      "revId": "0e994555a92c731763d383801233a5901c5e0549",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "15c152c3_f72588d5",
+        "filename": "include/linux/switch.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1112825
+      },
+      "writtenOn": "2014-11-07T01:44:46Z",
+      "side": 1,
+      "message": "[remark] doc string for get_port_link/status() missing",
+      "revId": "0e994555a92c731763d383801233a5901c5e0549",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "156f92ad_3c26f556",
+        "filename": "include/linux/switch.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1112825
+      },
+      "writtenOn": "2014-11-07T01:44:46Z",
+      "side": 1,
+      "message": "[remark] not really \"ops\". I suppose the attributes are placed here for convenience, to avoid a level of nesting",
+      "revId": "0e994555a92c731763d383801233a5901c5e0549",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "15c152c3_370ba04c",
+        "filename": "include/linux/switch.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1112825
+      },
+      "writtenOn": "2014-11-07T01:44:46Z",
+      "side": 1,
+      "message": "[remark] the name seems to indicate that the switch device has some sort of device list, but actually this variable is used to keep track of the switch device in the global list. the kernel doesn\u0027t really have a standard naming scheme for this, but many drivers use just \"list\" which IMO is less confusing",
+      "revId": "0e994555a92c731763d383801233a5901c5e0549",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
