@@ -81,6 +81,24 @@
       "revId": "6993d88c28ecaeb56bac74c2573a26b1ba04b4e9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "35473640_0faca9ac",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1000298
+      },
+      "writtenOn": "2014-11-07T17:44:16Z",
+      "side": 1,
+      "message": "Ah, so this is a bunch of other iio stuff squashed together? Would it be possible to enumerate them and put them in the commit message?\n\nIf there\u0027s not many, I\u0027d prefer to have them as separate patches so that it\u0027s easier to rebase it later, by the way.",
+      "parentUuid": "15c152c3_b8bdbd91",
+      "revId": "6993d88c28ecaeb56bac74c2573a26b1ba04b4e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
