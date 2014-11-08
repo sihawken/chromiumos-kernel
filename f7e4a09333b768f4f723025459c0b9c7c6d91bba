@@ -16,6 +16,24 @@
       "revId": "f7e4a09333b768f4f723025459c0b9c7c6d91bba",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "758feead_9e1e1dcf",
+        "filename": "drivers/memory/rk3288-dmc-scal.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 476,
+      "author": {
+        "id": 1114889
+      },
+      "writtenOn": "2014-11-08T04:38:17Z",
+      "side": 1,
+      "message": "DDR3 read/write burst length is set to 8(4tCK).",
+      "parentUuid": "753d2e9e_118f6e87",
+      "revId": "f7e4a09333b768f4f723025459c0b9c7c6d91bba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
