@@ -43,8 +43,8 @@ static int rk3288_vpu_open(struct file *filp)
 	int ret = 0;
 
 	vpu_debug_enter();
-	if (mutex_lock_interruptible(&dev->vpu_mutex))
-		return -ERESTARTSYS;
+	mutex_lock(&dev->vpu_mutex);
+
 	/* Allocate memory for context */
 	ctx = kzalloc(sizeof(*ctx), GFP_KERNEL);
 	if (!ctx) {
@@ -256,7 +256,7 @@ static int rk3288_vpu_probe(struct platform_device *pdev)
 {
 	struct rk3288_vpu_dev *dev = NULL;
 	struct video_device *vfd;
-	int ret;
+	int ret = 0;
 
 	vpu_debug_enter();
 
@@ -275,7 +275,7 @@ static int rk3288_vpu_probe(struct platform_device *pdev)
 	mutex_init(&dev->vpu_mutex);
 	mutex_lock(&dev->vpu_mutex);
 
-	ret = vcodec_hw_probe(pdev);
+	//ret = vcodec_hw_probe(pdev);
 	if (ret) {
 		dev_err(&pdev->dev, "vcodec_hw_probe failed\n");
 		goto err_hw_probe;
@@ -309,17 +309,18 @@ static int rk3288_vpu_probe(struct platform_device *pdev)
 	vfd->vfl_dir = VFL_DIR_M2M;
 	snprintf(vfd->name, sizeof(vfd->name), "%s", RK3288_VPU_ENC_NAME);
 	dev->vfd_enc = vfd;
+
+	v4l2_info(&dev->v4l2_dev,
+		  "encoder registered as /dev/video%d\n", vfd->num);
+	video_set_drvdata(vfd, dev);
+	platform_set_drvdata(pdev, dev);
+
 	ret = video_register_device(vfd, VFL_TYPE_GRABBER, 0);
 	if (ret) {
 		v4l2_err(&dev->v4l2_dev, "Failed to register video device\n");
 		video_device_release(vfd);
 		goto err_enc_reg;
 	}
-
-	v4l2_info(&dev->v4l2_dev,
-		  "encoder registered as /dev/video%d\n", vfd->num);
-	video_set_drvdata(vfd, dev);
-	platform_set_drvdata(pdev, dev);
 
 	mutex_unlock(&dev->vpu_mutex);
 	v4l2_info(&dev->v4l2_dev, "Rockchip v4l2 devices register success\n");
@@ -348,17 +349,13 @@ static int rk3288_vpu_remove(struct platform_device *pdev)
 	vpu_debug_enter();
 	v4l2_info(&dev->v4l2_dev, "Removing %s\n", pdev->name);
 
-	mutex_lock(&dev->vpu_mutex);
+	//vcodec_hw_remove(pdev);
+	vb2_dma_contig_cleanup_ctx(dev->alloc_ctx);
 
 	video_unregister_device(dev->vfd_enc);
-	video_device_release(dev->vfd_enc);
 	v4l2_device_unregister(&dev->v4l2_dev);
 
-	vb2_dma_contig_cleanup_ctx(dev->alloc_ctx);
-	vcodec_hw_remove(pdev);
-
-	mutex_unlock(&dev->vpu_mutex);
-	devm_kfree(&pdev->dev, dev);
+	vpu_debug_leave();
 
 	return 0;
 }
@@ -372,7 +369,7 @@ MODULE_DEVICE_TABLE(platform, vpu_driver_ids);
 
 #ifdef CONFIG_OF
 static const struct of_device_id of_rk3288_vpu_match[] = {
-	{.compatible = "rockchip,vpu-v4l2",},
+	{.compatible = "rockchip,rk3288-vpu",},
 	{0,}
 };
 #endif
