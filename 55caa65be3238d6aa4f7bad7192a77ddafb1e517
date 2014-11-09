@@ -2,6 +2,98 @@
   "comments": [
     {
       "key": {
+        "uuid": "baf15352_0386d0a4",
+        "filename": "drivers/iio/accel/cros_ec_accel.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1103909
+      },
+      "writtenOn": "2014-11-09T01:11:39Z",
+      "side": 1,
+      "message": "comments for these would be nice",
+      "range": {
+        "startLine": 64,
+        "startChar": 1,
+        "endLine": 67,
+        "endChar": 24
+      },
+      "revId": "55caa65be3238d6aa4f7bad7192a77ddafb1e517",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "151dd24d_4314c6b2",
+        "filename": "drivers/iio/accel/cros_ec_accel.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1103909
+      },
+      "writtenOn": "2014-11-09T01:11:39Z",
+      "side": 1,
+      "message": "add comment, 3 axes per sensor. or add a count field to enum {X,Y,Z,AXIS_COUNT} and use AXIS_COUNT here.",
+      "range": {
+        "startLine": 96,
+        "startChar": 9,
+        "endLine": 96,
+        "endChar": 16
+      },
+      "revId": "55caa65be3238d6aa4f7bad7192a77ddafb1e517",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "151dd24d_831ebece",
+        "filename": "drivers/iio/accel/cros_ec_accel.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1103909
+      },
+      "writtenOn": "2014-11-09T01:11:39Z",
+      "side": 1,
+      "message": "same magic three that would be nice to document in code why it is 3.",
+      "range": {
+        "startLine": 113,
+        "startChar": 12,
+        "endLine": 113,
+        "endChar": 13
+      },
+      "revId": "55caa65be3238d6aa4f7bad7192a77ddafb1e517",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "151dd24d_a323ba19",
+        "filename": "drivers/iio/accel/cros_ec_accel.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 469,
+      "author": {
+        "id": 1103909
+      },
+      "writtenOn": "2014-11-09T01:11:39Z",
+      "side": 1,
+      "message": "this won\u0027t clear through to the end of the timestamp.",
+      "range": {
+        "startLine": 469,
+        "startChar": 24,
+        "endLine": 469,
+        "endChar": 45
+      },
+      "revId": "55caa65be3238d6aa4f7bad7192a77ddafb1e517",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "35fd76e9_3c9c11fb",
         "filename": "drivers/iio/accel/cros_ec_accel.c",
         "patchSetId": 1
@@ -13,6 +105,52 @@
       "writtenOn": "2014-11-06T15:11:56Z",
       "side": 1,
       "message": "s/-1/-sizeof(s64)/",
+      "revId": "55caa65be3238d6aa4f7bad7192a77ddafb1e517",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "baf15352_c37fc800",
+        "filename": "drivers/iio/accel/cros_ec_accel.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 568,
+      "author": {
+        "id": 1103909
+      },
+      "writtenOn": "2014-11-09T01:11:39Z",
+      "side": 1,
+      "message": "should we but a dev_info(\"EC does not have accelerometers.\\n\") here?",
+      "range": {
+        "startLine": 568,
+        "startChar": 6,
+        "endLine": 568,
+        "endChar": 33
+      },
+      "revId": "55caa65be3238d6aa4f7bad7192a77ddafb1e517",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "151dd24d_c318b6e4",
+        "filename": "drivers/iio/accel/cros_ec_accel.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 583,
+      "author": {
+        "id": 1103909
+      },
+      "writtenOn": "2014-11-09T01:11:39Z",
+      "side": 1,
+      "message": "this isn\u0027t used anywhere. shouldn\u0027t we report an error if it is 0?",
+      "range": {
+        "startLine": 583,
+        "startChar": 8,
+        "endLine": 583,
+        "endChar": 19
+      },
       "revId": "55caa65be3238d6aa4f7bad7192a77ddafb1e517",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
