@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3a4c838a_f8b499c7",
+        "filename": "fs/pstore/ram.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 589,
+      "author": {
+        "id": 1002124
+      },
+      "writtenOn": "2014-11-10T20:28:54Z",
+      "side": 1,
+      "message": "This isn\u0027t correct for the case of pdata being set in dev.platform_data. You\u0027d be freeing memory that shouldn\u0027t be free since you aren\u0027t the owner.\n\nThe bigger leak is when we call of_ramoops_platform_data(). That memory is allocated, used, but never freed in this path.",
+      "revId": "5ed0d73863324e3c18cd4d02939b2d24aac59ce6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
