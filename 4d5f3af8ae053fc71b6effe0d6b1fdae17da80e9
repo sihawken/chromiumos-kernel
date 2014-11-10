@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "3a33a3f6_0c2bb773",
+        "filename": "arch/arm/mach-rockchip/ddr_suspend.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 228,
+      "author": {
+        "id": 1114394
+      },
+      "writtenOn": "2014-11-10T08:29:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f5491e4e_a669feeb",
+      "revId": "4d5f3af8ae053fc71b6effe0d6b1fdae17da80e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f5491e4e_8644fa10",
         "filename": "arch/arm/mach-rockchip/ddr_suspend.c",
         "patchSetId": 6
@@ -30,6 +48,24 @@
       "writtenOn": "2014-11-07T00:02:10Z",
       "side": 1,
       "message": "nit: seems like this should be accessed with syscon at least?\n\nLong term we probably need real drivers for the NOC and for the DMC, though.",
+      "revId": "4d5f3af8ae053fc71b6effe0d6b1fdae17da80e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3a33a3f6_8cd1e708",
+        "filename": "arch/arm/mach-rockchip/ddr_suspend.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 235,
+      "author": {
+        "id": 1114394
+      },
+      "writtenOn": "2014-11-10T08:29:54Z",
+      "side": 1,
+      "message": "syscon_regmap_lookup_by_compatible? It return regmap, but if we can use \"void __iomem *\" for handle, we can use a ddr_reg_save to save all registers, include ctrl, phy, noc. Unless they are all syscon.",
+      "parentUuid": "f5491e4e_8644fa10",
       "revId": "4d5f3af8ae053fc71b6effe0d6b1fdae17da80e9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -71,6 +107,24 @@
     },
     {
       "key": {
+        "uuid": "fa5e6b2a_4a3193df",
+        "filename": "arch/arm/mach-rockchip/embedded/ddr_resume.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1114394
+      },
+      "writtenOn": "2014-11-10T08:29:54Z",
+      "side": 1,
+      "message": "armv7a-cros-linux-gnueabi-objdump -Drs arch/arm/mach/rockchip/embedded/ddr_resume.o \nwithout or with \u0027static\u0027 are same.",
+      "parentUuid": "f5491e4e_26d26ee2",
+      "revId": "4d5f3af8ae053fc71b6effe0d6b1fdae17da80e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f5491e4e_2667ce0c",
         "filename": "arch/arm/mach-rockchip/embedded/ddr_resume.c",
         "patchSetId": 6
@@ -82,6 +136,24 @@
       "writtenOn": "2014-11-06T23:40:06Z",
       "side": 1,
       "message": "Carry Julius\u0027s comment:\n\nWe\u0027re also setting PIR_ICPC in coreboot here. Why don\u0027t you (I\u0027m not quite clear about what it does)?",
+      "revId": "4d5f3af8ae053fc71b6effe0d6b1fdae17da80e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3a33a3f6_acda63f3",
+        "filename": "arch/arm/mach-rockchip/embedded/ddr_resume.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1114394
+      },
+      "writtenOn": "2014-11-10T08:29:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f5491e4e_2667ce0c",
       "revId": "4d5f3af8ae053fc71b6effe0d6b1fdae17da80e9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -105,6 +177,24 @@
     },
     {
       "key": {
+        "uuid": "fa5e6b2a_2af89f8b",
+        "filename": "arch/arm/mach-rockchip/embedded/ddr_resume.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1114394
+      },
+      "writtenOn": "2014-11-10T08:29:54Z",
+      "side": 1,
+      "message": "Yes, I think while (\u003cPCTL_STAT\u003e \u003d\u003d CONFIG) is simpler, the result is same. Done.",
+      "parentUuid": "d54eda55_7796e823",
+      "revId": "4d5f3af8ae053fc71b6effe0d6b1fdae17da80e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d54eda55_976fcc9d",
         "filename": "arch/arm/mach-rockchip/embedded/ddr_resume.c",
         "patchSetId": 6
@@ -116,6 +206,24 @@
       "writtenOn": "2014-11-06T23:40:06Z",
       "side": 1,
       "message": "Carry Julius\u0027s comment:\n\nWhy do you do this if you don\u0027t really want to be in config state? move_to_access_state() looks like it can already move through the config state if needed.",
+      "revId": "4d5f3af8ae053fc71b6effe0d6b1fdae17da80e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3a33a3f6_8cb567f1",
+        "filename": "arch/arm/mach-rockchip/embedded/ddr_resume.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 241,
+      "author": {
+        "id": 1114394
+      },
+      "writtenOn": "2014-11-10T08:29:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d54eda55_976fcc9d",
       "revId": "4d5f3af8ae053fc71b6effe0d6b1fdae17da80e9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
