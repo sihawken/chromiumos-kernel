@@ -424,20 +424,20 @@ of_ramoops_platform_data(struct device *dev)
 
 	addrp = of_get_address(node, 0, &size, NULL);
 	if (addrp == NULL)
-		return NULL;
+		goto err;
 	pdata->mem_address = of_translate_address(node, addrp);
 	pdata->mem_size = size;
 
 	record_size_prop = of_find_property(node, "record-size", NULL);
 
 	if (record_size_prop == NULL)
-		return NULL;
+		goto err;
 
 	if (record_size_prop->length == 8) {
 		u64 val;
 
 		if (of_property_read_u64(node, "record-size", &val))
-			return NULL;
+			goto err;
 		pdata->record_size = val;
 		/* TODO(bfreed): add a console-size of property. */
 		pdata->console_size = val;
@@ -445,17 +445,20 @@ of_ramoops_platform_data(struct device *dev)
 		u32 val;
 
 		if (of_property_read_u32(node, "record-size", &val))
-			return NULL;
+			goto err;
 		pdata->record_size = val;
 		/* TODO(bfreed): add a console-size of property. */
 		pdata->console_size = val;
 	} else
-		return NULL;
+		goto err;
 
 	if (of_get_property(node, "dump-oops", NULL))
 		pdata->dump_oops = 1;
 
 	return pdata;
+err:
+	devm_kfree(dev, pdata);
+	return NULL;
 }
 #else
 #define of_ramoops_platform_data(dev) NULL
@@ -488,7 +491,7 @@ static int ramoops_probe(struct platform_device *pdev)
 			!pdata->ftrace_size)) {
 		pr_err("The memory size and the record/console size must be "
 			"non-zero\n");
-		goto fail_out;
+		goto fail_pdata;
 	}
 
 	if (pdata->record_size && !is_power_of_2(pdata->record_size))
@@ -512,7 +515,7 @@ static int ramoops_probe(struct platform_device *pdev)
 	dump_mem_sz = cxt->size - cxt->console_size - cxt->ftrace_size;
 	err = ramoops_init_przs(dev, cxt, &paddr, dump_mem_sz);
 	if (err)
-		goto fail_out;
+		goto fail_pdata;
 
 	err = ramoops_init_prz(dev, cxt, &cxt->cprz, &paddr,
 			       cxt->console_size, 0);
@@ -582,6 +585,8 @@ fail_init_fprz:
 	kfree(cxt->cprz);
 fail_init_cprz:
 	ramoops_free_przs(cxt);
+fail_pdata:
+	devm_kfree(dev, pdata);
 fail_out:
 	return err;
 }
