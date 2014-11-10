@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "151dd24d_c3699619",
+        "filename": "sound/soc/qcom/lpass-codec-max98357a.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1000994
+      },
+      "writtenOn": "2014-11-10T03:48:24Z",
+      "side": 1,
+      "message": "this driver doesn\u0027t seem to do anything.  Would the dummy driver in soc-utils.c work as well?",
+      "range": {
+        "startLine": 59,
+        "startChar": 40,
+        "endLine": 59,
+        "endChar": 42
+      },
+      "revId": "f7f3a274f8aaa7d0779831703621d287a538b7ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
