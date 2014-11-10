@@ -16,6 +16,24 @@
       "revId": "21d7b0b28fce679d10ff526a7a91b6f55ec0c17e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fa5e6b2a_eae16758",
+        "filename": "arch/arm64/boot/dts/tegra132.dtsi",
+        "patchSetId": 6
+      },
+      "lineNbr": 842,
+      "author": {
+        "id": 1000376
+      },
+      "writtenOn": "2014-11-10T07:53:41Z",
+      "side": 1,
+      "message": "Will move to Ryu.\nActually, these values come from our downstream kernel and suggested by HW.\nThe alarm-filter is used to control the number of clocks (soc_therm_clk) to filter event. Since the soc_therm_clk is 51000000Hz, so this setting mean the filter is 100ms. When the filter expires (which means the OC event has not occurred for a long time), the counter is cleared and filter is rearmed.\nThe oc1 is responded to the voltage compartor NCS2202 event and the oc4 is responded to the battery charge BQ24773 PROCHOT event. We think the event from volt-comp is more critical, it need to set lower throttle depth to protect system.",
+      "parentUuid": "d5809a7b_a434ac85",
+      "revId": "21d7b0b28fce679d10ff526a7a91b6f55ec0c17e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
