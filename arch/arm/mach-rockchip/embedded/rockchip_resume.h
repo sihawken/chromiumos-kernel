@@ -11,6 +11,8 @@
 #ifndef __MACH_ROCKCHIP_ROCKCHIP_RESUME_H
 #define __MACH_ROCKCHIP_ROCKCHIP_RESUME_H
 
+#include "../ddr.h"
+
 typedef __noreturn void (*rockchip_resume_t)(void);
 typedef __noreturn void (*cpu_resume_t)(void);
 
@@ -31,6 +33,8 @@ typedef __noreturn void (*cpu_resume_t)(void);
  * @l2ctlr_f:		If non-zero we'll set l2ctlr at resume time.
  * @l2ctlr:		The value to set l2ctlr to at resume time.
  *
+ * @ddr_resume_f	True if we should resume DDR.
+ *
  * @cpu_resume:		The value to jump to when we're all done.
  */
 struct rockchip_resume_params {
@@ -40,7 +44,8 @@ struct rockchip_resume_params {
 	/* Filled in by the client of the resume code */
 	u32 l2ctlr_f;		/* u32 not bool to avoid 8-bit SRAM access */
 	u32 l2ctlr;
-
+	u32 ddr_resume_f;	/* u32 not bool to avoid 8-bit SRAM access */
+	struct ddr_save ddr_save;
 	cpu_resume_t cpu_resume;
 };
 
