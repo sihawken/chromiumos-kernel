@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5a4f777e_54249ada",
+        "filename": "fs/pstore/ram.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 481,
+      "author": {
+        "id": 1002124
+      },
+      "writtenOn": "2014-11-10T22:19:28Z",
+      "side": 1,
+      "message": "Would it be clearer to have a pdata_of \u003d NULL; then assign it here. And always do devm_kfree(dev, pdata_of) unconditionally under the fail_out  label?",
+      "revId": "a9f3946283d6f9442881e54f756c6cc8605b269e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5a4f777e_9419f299",
+        "filename": "fs/pstore/ram.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 574,
+      "author": {
+        "id": 1002124
+      },
+      "writtenOn": "2014-11-10T22:19:28Z",
+      "side": 1,
+      "message": "fwiw, err will be zero here.",
+      "revId": "a9f3946283d6f9442881e54f756c6cc8605b269e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
