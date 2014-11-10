@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "baf15352_c637d61f",
+        "filename": "arch/arm64/boot/dts/tegra132-ryu.dtsi",
+        "patchSetId": 8
+      },
+      "lineNbr": 733,
+      "author": {
+        "id": 1108834
+      },
+      "writtenOn": "2014-11-10T17:44:54Z",
+      "side": 1,
+      "message": "Since these are the same priority, which take precedence?  Can\u0027t we just assume priority based on cpu-throt-level and always make the highest level of throttling take priority?  I had previously asked under what circumstances would a lower level of throttling have higher priority?",
+      "revId": "8ce239f4fab5e7f2bc8d2738635b8180f22a0cac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
