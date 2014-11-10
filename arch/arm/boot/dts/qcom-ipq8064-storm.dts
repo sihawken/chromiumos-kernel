@@ -17,6 +17,14 @@
 		mdio-gpio0 = &mdio0;
 	};
 
+	firmware {
+		chromeos {
+			pinctrl-0 = <&fw_wp_pins>;
+			pinctrl-names = "default";
+			write-protect-gpio = <&qcom_pinmux 17 0>;
+		};
+	};
+
 	soc {
 		pinmux@800000 {
 			pinctrl-0 = <&rgmii0_pinmux>;
@@ -128,6 +136,16 @@
 					pins = "gpio26";
 					output-low;
 				};
+			};
+
+			fw_wp_pins: fw_wp_pinmux {
+				pins = "gpio17";
+				output-low;
+			};
+
+			recovery_pins: recovery_pinmux {
+				pins = "gpio16";
+				bias-none;
 			};
 		};
 
