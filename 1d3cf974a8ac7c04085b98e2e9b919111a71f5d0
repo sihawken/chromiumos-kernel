@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1a497f7c_b2dabef3",
+        "filename": "fs/pstore/ram.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 590,
+      "author": {
+        "id": 1002124
+      },
+      "writtenOn": "2014-11-10T22:50:13Z",
+      "side": 1,
+      "message": "You can unconditionally free NULL.... but it seems devm_kfree() doesn\u0027t allow it. Bleh.",
+      "revId": "1d3cf974a8ac7c04085b98e2e9b919111a71f5d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5a4f777e_b4daaef3",
+        "filename": "fs/pstore/ram.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 591,
+      "author": {
+        "id": 1002124
+      },
+      "writtenOn": "2014-11-10T22:50:13Z",
+      "side": 1,
+      "message": "The whole if (pdata_of) devm_kfree() could sit under fail_out: It guess it\u0027s up to you.",
+      "revId": "1d3cf974a8ac7c04085b98e2e9b919111a71f5d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
