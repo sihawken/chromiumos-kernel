@@ -35,6 +35,7 @@ struct qca8337_dev {
 	struct device *dev;
 	struct mii_bus *mii_bus;
 	struct regmap *regmap;
+	unsigned int config;
 };
 
 static inline void split_addr(uint32_t regaddr, uint16_t *r1, uint16_t *r2,
@@ -197,26 +198,68 @@ void qca8337_lite_reg_init_lan(struct qca8337_dev *qca8337)
 
 void qca8337_lite_vlan_config(struct qca8337_dev *qca8337)
 {
-	qca8337_lite_reg_write(qca8337, S17_P0LOOKUP_CTRL_REG, 0x00140020);
-	qca8337_lite_reg_write(qca8337, S17_P0VLAN_CTRL0_REG, 0x20001);
-
-	qca8337_lite_reg_write(qca8337, S17_P1LOOKUP_CTRL_REG, 0x0014005c);
-	qca8337_lite_reg_write(qca8337, S17_P1VLAN_CTRL0_REG, 0x10001);
-
-	qca8337_lite_reg_write(qca8337, S17_P2LOOKUP_CTRL_REG, 0x0014005a);
-	qca8337_lite_reg_write(qca8337, S17_P2VLAN_CTRL0_REG, 0x10001);
-
-	qca8337_lite_reg_write(qca8337, S17_P3LOOKUP_CTRL_REG, 0x00140056);
-	qca8337_lite_reg_write(qca8337, S17_P3VLAN_CTRL0_REG, 0x10001);
-
-	qca8337_lite_reg_write(qca8337, S17_P4LOOKUP_CTRL_REG, 0x0014004e);
-	qca8337_lite_reg_write(qca8337, S17_P4VLAN_CTRL0_REG, 0x10001);
-
-	qca8337_lite_reg_write(qca8337, S17_P5LOOKUP_CTRL_REG, 0x00140001);
-	qca8337_lite_reg_write(qca8337, S17_P5VLAN_CTRL0_REG, 0x20001);
-
-	qca8337_lite_reg_write(qca8337, S17_P6LOOKUP_CTRL_REG, 0x0014001e);
-	qca8337_lite_reg_write(qca8337, S17_P6VLAN_CTRL0_REG, 0x10001);
+	switch (qca8337->config) {
+	case 0: /* vlan2 (0,5), vlan1 (1,2,3,4,6) */
+		qca8337_lite_reg_write(qca8337, S17_P0LOOKUP_CTRL_REG,
+				       0x00140020);
+		qca8337_lite_reg_write(qca8337, S17_P0VLAN_CTRL0_REG,
+				       0x20001);
+		qca8337_lite_reg_write(qca8337, S17_P1LOOKUP_CTRL_REG,
+				       0x0014005c);
+		qca8337_lite_reg_write(qca8337, S17_P1VLAN_CTRL0_REG,
+				       0x10001);
+		qca8337_lite_reg_write(qca8337, S17_P2LOOKUP_CTRL_REG,
+				       0x0014005a);
+		qca8337_lite_reg_write(qca8337, S17_P2VLAN_CTRL0_REG,
+				       0x10001);
+		qca8337_lite_reg_write(qca8337, S17_P3LOOKUP_CTRL_REG,
+				       0x00140056);
+		qca8337_lite_reg_write(qca8337, S17_P3VLAN_CTRL0_REG,
+				       0x10001);
+		qca8337_lite_reg_write(qca8337, S17_P4LOOKUP_CTRL_REG,
+				       0x0014004e);
+		qca8337_lite_reg_write(qca8337, S17_P4VLAN_CTRL0_REG,
+				       0x10001);
+		qca8337_lite_reg_write(qca8337, S17_P5LOOKUP_CTRL_REG,
+				       0x00140001);
+		qca8337_lite_reg_write(qca8337, S17_P5VLAN_CTRL0_REG,
+				       0x20001);
+		qca8337_lite_reg_write(qca8337, S17_P6LOOKUP_CTRL_REG,
+				       0x0014001e);
+		qca8337_lite_reg_write(qca8337, S17_P6VLAN_CTRL0_REG,
+				       0x10001);
+		break;
+	case 1:	/* vlan2 (0,2,5), vlan1 (1,3,4,6) */
+		qca8337_lite_reg_write(qca8337, S17_P0LOOKUP_CTRL_REG,
+				       0x00140024);
+		qca8337_lite_reg_write(qca8337, S17_P0VLAN_CTRL0_REG,
+				       0x20001);
+		qca8337_lite_reg_write(qca8337, S17_P1LOOKUP_CTRL_REG,
+				       0x00140058);
+		qca8337_lite_reg_write(qca8337, S17_P1VLAN_CTRL0_REG,
+				       0x10001);
+		qca8337_lite_reg_write(qca8337, S17_P2LOOKUP_CTRL_REG,
+				       0x00140021);
+		qca8337_lite_reg_write(qca8337, S17_P2VLAN_CTRL0_REG,
+				       0x20001);
+		qca8337_lite_reg_write(qca8337, S17_P3LOOKUP_CTRL_REG,
+				       0x00140052);
+		qca8337_lite_reg_write(qca8337, S17_P3VLAN_CTRL0_REG,
+				       0x10001);
+		qca8337_lite_reg_write(qca8337, S17_P4LOOKUP_CTRL_REG,
+				       0x0014004a);
+		qca8337_lite_reg_write(qca8337, S17_P4VLAN_CTRL0_REG,
+				       0x10001);
+		qca8337_lite_reg_write(qca8337, S17_P5LOOKUP_CTRL_REG,
+				       0x00140005);
+		qca8337_lite_reg_write(qca8337, S17_P5VLAN_CTRL0_REG,
+				       0x20001);
+		qca8337_lite_reg_write(qca8337, S17_P6LOOKUP_CTRL_REG,
+				       0x0014001a);
+		qca8337_lite_reg_write(qca8337, S17_P6VLAN_CTRL0_REG,
+				       0x10001);
+		break;
+	}
 }
 
 static int qca8337_get_mii_bus(struct qca8337_dev *qca8337)
@@ -248,6 +291,9 @@ static int qca8337_get_mii_bus(struct qca8337_dev *qca8337)
 		return -ENODEV;
 	}
 	qca8337->mii_bus = dev_get_drvdata(&mdio_plat->dev);
+
+	if (of_property_read_u32(np, "google,config", &qca8337->config))
+		qca8337->config = 0;
 
 	return 0;
 }
@@ -316,7 +362,8 @@ static int qca8337_lite_probe(struct platform_device *pdev)
 	if (IS_ERR(qca8337->regmap))
 		dev_warn(qca8337->dev, "regmap initialization failed\n");
 
-	dev_info(qca8337->dev, "version %s initialized\n", DRV_VERSION);
+	dev_info(qca8337->dev, "version %s initialized (config %u)\n",
+		 DRV_VERSION, qca8337->config);
 
 	return 0;
 }
