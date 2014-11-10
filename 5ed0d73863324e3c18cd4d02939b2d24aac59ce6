@@ -16,6 +16,24 @@
       "revId": "5ed0d73863324e3c18cd4d02939b2d24aac59ce6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5a4f777e_6ebd838e",
+        "filename": "fs/pstore/ram.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 589,
+      "author": {
+        "id": 1003000
+      },
+      "writtenOn": "2014-11-10T20:36:43Z",
+      "side": 1,
+      "message": "So, we would have to guard this with something like:\n\n\nif (!pdev-\u003edev.platform_data \u0026\u0026 pdev-\u003edev.of_node)\n\ndevm_kfree(dev,pdata);\n\nThat is the condition when we allocate memory for pdata and we know that we own it. Also, this needs to be done for both success case and the two failure cases we have here.",
+      "parentUuid": "3a4c838a_f8b499c7",
+      "revId": "5ed0d73863324e3c18cd4d02939b2d24aac59ce6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
