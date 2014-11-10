@@ -21,7 +21,7 @@
 
 obj-$(CONFIG_PM_SLEEP) += rk3288_resume.bin.o
 
-targets := rockchip_resume.o \
+targets := rockchip_resume.o ddr_resume.o \
 	rk3288_resume.elf rk3288_resume.lds \
 	rk3288_resume.bin rk3288_resume.bin.o
 
@@ -34,9 +34,11 @@ ORIG_CFLAGS := $(KBUILD_CFLAGS)
 KBUILD_CFLAGS = $(subst -pg, , $(ORIG_CFLAGS))
 endif
 
+KBUILD_CFLAGS += -fno-stack-protector
+
 # This is the ELF for the embedded binary
 LDFLAGS_rk3288_resume.elf := -Bstatic -nostdlib -T
-$(obj)/rk3288_resume.elf: $(obj)/rk3288_resume.lds $(obj)/rockchip_resume.o \
+$(obj)/rk3288_resume.elf: $(obj)/rk3288_resume.lds $(obj)/rockchip_resume.o $(obj)/ddr_resume.o \
 			  FORCE
 	$(call if_changed,ld)
 

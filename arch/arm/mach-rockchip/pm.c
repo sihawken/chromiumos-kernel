@@ -43,7 +43,7 @@ struct rockchip_pm_device_id {
 	int (*init)(void);
 };
 
-static bool deep_sleep;
+static bool deep_sleep = true;
 module_param(deep_sleep, bool, S_IRUGO | S_IWUSR);
 MODULE_PARM_DESC(deep_sleep, "Go into deep sleep");
 
@@ -87,6 +87,8 @@ static void rk3288_config_bootdata(void)
 
 	params->l2ctlr_f = 1;
 	params->l2ctlr = rk3288_l2_config();
+
+	ddr_save((u32)params);
 }
 
 static void rk3288_slp_mode_set(int level)
@@ -129,6 +131,8 @@ static void rk3288_slp_mode_set(int level)
 
 		mode_set1 |= BIT(PMU_CLR_ALIVE) | BIT(PMU_CLR_BUS) |
 			     BIT(PMU_CLR_PERI) | BIT(PMU_CLR_DMA);
+
+		params->ddr_resume_f = true;
 	} else {
 		/*
 		 * arm off, logic normal
@@ -136,6 +140,8 @@ static void rk3288_slp_mode_set(int level)
 		 * wakeup will be error
 		 */
 		mode_set |= BIT(PMU_CLK_CORE_SRC_GATE_EN);
+
+		params->ddr_resume_f = false;
 	}
 
 	regmap_write(pmu_regmap, RK3288_PMU_PWRMODE_CON, mode_set);
@@ -214,6 +220,7 @@ static int rk3288_suspend_iomap(void)
 
 	rk3288_bootram_phy = res.start;
 
+	ddr_save_init();
 	rk3288_copy_data_to_sram();
 	rk3288_config_bootdata();
 
