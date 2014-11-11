@@ -1,0 +1,142 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7ac51b23_d76676c8",
+        "filename": "arch/arm/boot/dts/rk3288-jerry-rev2.dts",
+        "patchSetId": 1
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1000153
+      },
+      "writtenOn": "2014-11-11T05:06:05Z",
+      "side": 1,
+      "message": "see comment below, but I think it should be gpio7 26",
+      "range": {
+        "startLine": 52,
+        "startChar": 10,
+        "endLine": 52,
+        "endChar": 18
+      },
+      "revId": "b78a475784c635b50a9d1359b165dc009b02f80b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5a4f777e_a4303707",
+        "filename": "arch/arm/boot/dts/rk3288-jerry-rev2.dts",
+        "patchSetId": 1
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1000153
+      },
+      "writtenOn": "2014-11-11T05:06:05Z",
+      "side": 1,
+      "message": "Based on my schematic this should be \u003c7 26\u003e and also is an output so should be pcfg_pull_none",
+      "range": {
+        "startLine": 60,
+        "startChar": 20,
+        "endLine": 60,
+        "endChar": 52
+      },
+      "revId": "b78a475784c635b50a9d1359b165dc009b02f80b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3a4c838a_1acbe25e",
+        "filename": "arch/arm/boot/dts/rk3288-jerry-rev2.dts",
+        "patchSetId": 1
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1000153
+      },
+      "writtenOn": "2014-11-11T05:06:05Z",
+      "side": 1,
+      "message": "This is an output, it should be pcfg_pull_none",
+      "range": {
+        "startLine": 67,
+        "startChar": 37,
+        "endLine": 67,
+        "endChar": 51
+      },
+      "revId": "b78a475784c635b50a9d1359b165dc009b02f80b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5a4f777e_44406361",
+        "filename": "arch/arm/boot/dts/rk3288-jerry-rev2.dts",
+        "patchSetId": 1
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1000153
+      },
+      "writtenOn": "2014-11-11T05:06:05Z",
+      "side": 1,
+      "message": "This is an output, it should be pcfg_pull_none",
+      "range": {
+        "startLine": 73,
+        "startChar": 37,
+        "endLine": 73,
+        "endChar": 51
+      },
+      "revId": "b78a475784c635b50a9d1359b165dc009b02f80b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5a4f777e_442983b1",
+        "filename": "arch/arm/boot/dts/rk3288-jerry-rev2.dts",
+        "patchSetId": 1
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1000153
+      },
+      "writtenOn": "2014-11-11T05:06:05Z",
+      "side": 1,
+      "message": "This is an output, it should be pcfg_pull_none",
+      "range": {
+        "startLine": 83,
+        "startChar": 39,
+        "endLine": 83,
+        "endChar": 52
+      },
+      "revId": "b78a475784c635b50a9d1359b165dc009b02f80b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5a4f777e_04138b7b",
+        "filename": "arch/arm/boot/dts/rk3288-jerry-rev2.dts",
+        "patchSetId": 1
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1000153
+      },
+      "writtenOn": "2014-11-11T05:06:05Z",
+      "side": 1,
+      "message": "This is an output, it should be pcfg_pull_none",
+      "range": {
+        "startLine": 87,
+        "startChar": 38,
+        "endLine": 87,
+        "endChar": 51
+      },
+      "revId": "b78a475784c635b50a9d1359b165dc009b02f80b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
