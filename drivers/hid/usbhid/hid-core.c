@@ -1185,6 +1185,10 @@ static void usbhid_stop(struct hid_device *hid)
 			usb_autopm_put_interface(usbhid->intf);
 	}
 
+		if (!autopm_error)
+			usb_autopm_put_interface(usbhid->intf);
+	}
+
 	clear_bit(HID_STARTED, &usbhid->iofl);
 	spin_lock_irq(&usbhid->lock);	/* Sync with error and led handlers */
 	set_bit(HID_DISCONNECTED, &usbhid->iofl);
