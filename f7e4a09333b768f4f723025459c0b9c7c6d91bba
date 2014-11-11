@@ -34,6 +34,24 @@
       "revId": "f7e4a09333b768f4f723025459c0b9c7c6d91bba",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3a4c838a_f8ca5958",
+        "filename": "drivers/memory/rk3288-dmc-scal.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 476,
+      "author": {
+        "id": 1001880
+      },
+      "writtenOn": "2014-11-11T04:11:24Z",
+      "side": 1,
+      "message": "Is this set for any of the config registers? Can we read what value we should use from hardware? Is there documentation on this?",
+      "parentUuid": "758feead_9e1e1dcf",
+      "revId": "f7e4a09333b768f4f723025459c0b9c7c6d91bba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
