@@ -52,6 +52,24 @@
       "revId": "f7e4a09333b768f4f723025459c0b9c7c6d91bba",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "badb1305_93aebef6",
+        "filename": "drivers/memory/rk3288-dmc-scal.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 476,
+      "author": {
+        "id": 1114889
+      },
+      "writtenOn": "2014-11-11T09:47:04Z",
+      "side": 1,
+      "message": "we can get DDR\u0027s read/write/active command number and statistics timer value from grf registers.We stop ddr monitor before read this value,then reset and re-start ddr monitor.we must read it before they overflow(32bit).I think we need make a timer to do it.",
+      "parentUuid": "3a4c838a_f8ca5958",
+      "revId": "f7e4a09333b768f4f723025459c0b9c7c6d91bba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
