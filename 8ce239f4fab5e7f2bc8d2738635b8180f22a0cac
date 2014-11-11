@@ -16,6 +16,24 @@
       "revId": "8ce239f4fab5e7f2bc8d2738635b8180f22a0cac",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fad10be3_955d4637",
+        "filename": "arch/arm64/boot/dts/tegra132-ryu.dtsi",
+        "patchSetId": 8
+      },
+      "lineNbr": 733,
+      "author": {
+        "id": 1000376
+      },
+      "writtenOn": "2014-11-11T08:45:48Z",
+      "side": 1,
+      "message": "Yes, this is problem, we can not assume priority based on cpu-throt-level, because the HW doesn\u0027t design it. I checked our internal doc again:\n1. SW needs to ensure that critical thermal/OC alarms are given higher priority.\n2. SW needs to ensure that there is no race if priority of two vectors is set to the same value.\n\nSo, it mean the OC1 should have higher priority than OC4, will change the OC1 priority to 70.\nAnd SW should not set low throttling level with higher priority.",
+      "parentUuid": "baf15352_c637d61f",
+      "revId": "8ce239f4fab5e7f2bc8d2738635b8180f22a0cac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
