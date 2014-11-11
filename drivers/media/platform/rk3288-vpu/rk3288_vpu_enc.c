@@ -816,6 +816,8 @@ static int rk3288_vpu_enc_s_ctrl(struct v4l2_ctrl *ctrl)
 	/*struct vpu_enc_param *parm = &ctx->enc_parms;*/
 	int ret = 0;
 
+	printk("************************************************\n");
+
 	vpu_debug_enter();
 
 	vpu_debug(4, "ctrl id %d\n", ctrl->id);
@@ -887,9 +889,27 @@ static int rk3288_vpu_enc_s_vp8_ctrl(struct v4l2_ctrl *ctrl)
 	int ret = 0;
 
 	switch (ctrl->id) {
-	case V4L2_CID_MPEG_VIDEO_VPX_CABAC_TABLE: {
+	case V4L2_CID_MPEG_VIDEO_VPX_CABAC_TABLE: 
+		{
+		
+		}
 		break;
-	}
+	case V4L2_CID_MPEG_VIDEO_VPX_FRAME_HEADER:
+		{
+			int i;
+			u8 *frmhdr = (u8 *)ctrl->p_new.p;
+			u32 size = ctrl->elem_size;
+
+			printk("%s frame header %u\n", __func__, size);
+			for (i=0; i<size; i++) {
+				printk("%02x ", frmhdr[i]);
+			}
+
+			printk("\n");
+		}
+		break;
+	default:
+		printk("%s id %08x in\n", __func__, ctrl->id);
 	}
 
 	return ret;
@@ -899,11 +919,20 @@ static const struct v4l2_ctrl_ops rk3288_vpu_enc_vp8_ctrl_ops = {
 	.s_ctrl = rk3288_vpu_enc_s_vp8_ctrl,
 };
 
-#define MAX_SLICES_PER_FRAME 16
 static struct v4l2_ctrl_config vp8_enc_controls[] = {
 	{
-	       .ops = &rk3288_vpu_enc_vp8_ctrl_ops,
-	       .id = V4L2_CID_MPEG_VIDEO_VPX_CABAC_TABLE,
+		.ops = &rk3288_vpu_enc_vp8_ctrl_ops,
+		.id = V4L2_CID_MPEG_VIDEO_VPX_CABAC_TABLE,
+		.max_stores = 1,
+		.type = V4L2_CTRL_TYPE_PRIVATE,
+		.name = "Rockchip VP8 Encode Custom Ctrl",
+	},
+	{
+		.ops = &rk3288_vpu_enc_vp8_ctrl_ops,
+		.id = V4L2_CID_MPEG_VIDEO_VPX_FRAME_HEADER,
+		.max_stores = 1,
+		.type = V4L2_CTRL_TYPE_PRIVATE,
+		.name = "Rockchip VP8 Encode Custom Ctrl",
 	},
 };
 
@@ -1061,6 +1090,45 @@ static int vidioc_s_ext_ctrls(struct file *file, void *priv,
 			break;
 			/* following ctrl can not be supported by rk vpu,
 			   just for unittest */
+		case V4L2_CID_MPEG_VIDEO_VPX_CABAC_TABLE:
+			{
+				u8 *cabac_tbl = (u8 *)ctrl->ptr;
+				u32 size = ctrl->size;
+
+			}
+			break;
+		case V4L2_CID_MPEG_VIDEO_VPX_REGS_FILE:
+			{
+				u32 *regs = (u32 *)ctrl->ptr;
+				u32 size = ctrl->size;
+			}
+			break;
+		case V4L2_CID_MPEG_VIDEO_VPX_SEGMENT_MAP:
+			{
+				u8 *segmap = (u8 *)ctrl->ptr;
+				u32 size = ctrl->size;
+
+			}
+			break;
+		case V4L2_CID_MPEG_VIDEO_VPX_FRAME_HEADER:
+			{
+				u8 *frmhdr = (u8 *)ctrl->ptr;
+				u32 size = ctrl->size;
+
+				printk("%s frame header %u\n", __func__, size);
+				for (i=0; i<size; i++) {
+					printk("%02x ", frmhdr[i]);
+				}
+
+				printk("\n");
+			}
+			break;
+		case V4L2_CID_MPEG_VIDEO_VPX_FRAME_TAG:
+			{
+				u8 *frmtag = (u8 *)ctrl->ptr;
+				u32 size = ctrl->size;
+			}
+			break;
 		default:
 			v4l2_err(&dev->v4l2_dev,
 				 "Invalid control, id=%d, val=%d\n",
@@ -1488,25 +1556,27 @@ static void rk3288_vpu_buf_queue(struct vb2_buffer *vb)
 		vpu_buf->flags &= ~VPU_BUF_FLAG_USED;
 		/* Mark destination as available for use by VPU */
 		/*spin_lock_irqsave(&dev->irqlock, flags); */
+		printk("%s %d, queue one destination buffer in\n", __func__, __LINE__);
 		list_add_tail(&vpu_buf->list, &ctx->dst_queue);
 		ctx->dst_queue_cnt++;
 		tsem_up(&ctx->dst_queue_sem);
 		/*spin_unlock_irqrestore(&dev->irqlock, flags); */
 	} else if (vq->type == V4L2_BUF_TYPE_VIDEO_OUTPUT_MPLANE) {
 		struct rk3288_vpu_buf *dst_buf;
+                int i;
+		printk("%s %d, queue one source buffer in\n", __func__, __LINE__);
 		/* wait for output buffer ready event */
 		tsem_timed_down(&ctx->dst_queue_sem, 1000);
 
 		if (!list_empty(&ctx->dst_queue)) {
-			int i;
+			printk("%s %d, get one destination buffer\n", __func__, __LINE__);
 			dst_buf = list_entry(ctx->dst_queue.next,
 					     struct rk3288_vpu_buf, list);
 			list_del_init(&dst_buf->list);
 			ctx->dst_queue_cnt--;
 
 			/* test only */
-			for (i = 0; i < dst_buf->b->num_planes; i++)
-				vb2_set_plane_payload(dst_buf->b, i, 0); 
+			vb2_set_plane_payload(dst_buf->b, 0, 1024);
 			vb2_buffer_done(dst_buf->b, VB2_BUF_STATE_DONE);
 		} else {
 			vpu_err("empty destination buffer queue\n");
@@ -1514,7 +1584,8 @@ static void rk3288_vpu_buf_queue(struct vb2_buffer *vb)
 		}
 
 		/* test only */
-		vb2_set_plane_payload(vb, 0, 10240);
+		for (i = 0; i < vb->num_planes; i++)
+			vb2_set_plane_payload(vb, i, 0); 
 		vb2_buffer_done(vb, VB2_BUF_STATE_DONE);
 
 #if 0
@@ -1593,6 +1664,15 @@ int rk3288_vpu_enc_ctrls_setup(struct rk3288_vpu_ctx *ctx)
 				ARRAY_SIZE(vp8_enc_controls));
 	if (ctx->vp8e_ctrl_handler.error) {
 		vpu_err("v4l2_ctrl_handler_init failed\n");
+		return ctx->vp8e_ctrl_handler.error;
+	}
+
+	for (i = 0; i < ARRAY_SIZE(vp8_enc_controls); ++i) {
+		v4l2_ctrl_new_custom(&ctx->vp8e_ctrl_handler,
+					&vp8_enc_controls[i], NULL);
+	}
+	if (ctx->vp8e_ctrl_handler.error) {
+		vpu_err("Failed registering VP8 encode controls %d\n", ctx->vp8e_ctrl_handler.error);
 		return ctx->vp8e_ctrl_handler.error;
 	}
 
