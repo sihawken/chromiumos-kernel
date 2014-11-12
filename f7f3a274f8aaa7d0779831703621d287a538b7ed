@@ -40,6 +40,24 @@
       "revId": "f7f3a274f8aaa7d0779831703621d287a538b7ed",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fa2f4bb3_65dcc074",
+        "filename": "sound/soc/qcom/lpass-codec-max98357a.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1000994
+      },
+      "writtenOn": "2014-11-12T15:20:05Z",
+      "side": 1,
+      "message": "If it will only control a GPIO, then I\u0027d still argue that you don\u0027t need the driver.  Is the GPIO controlled over i2c?  If it is a pin on the AP, you can just model it as a DAPM supply.",
+      "parentUuid": "fa2f4bb3_a2887e80",
+      "revId": "f7f3a274f8aaa7d0779831703621d287a538b7ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
