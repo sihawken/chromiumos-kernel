@@ -58,6 +58,24 @@
       "revId": "f7f3a274f8aaa7d0779831703621d287a538b7ed",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ba395303_a0799ab7",
+        "filename": "sound/soc/qcom/lpass-codec-max98357a.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1110040
+      },
+      "writtenOn": "2014-11-12T21:41:09Z",
+      "side": 1,
+      "message": "Yes.  The only remaining reason to leave the codec in is for the constraints definition (specifically the channels).  That way the other asoc drivers can report their full capabilities, and leaves the door open for them to be as generic as possible.\n\nIn any case, for this next patchset, I moved the codec driver to the codecs directory for now.",
+      "parentUuid": "fa2f4bb3_65dcc074",
+      "revId": "f7f3a274f8aaa7d0779831703621d287a538b7ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
