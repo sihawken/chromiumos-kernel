@@ -962,18 +962,62 @@ static const struct drm_crtc_funcs vop_crtc_funcs = {
 	.set_property = drm_atomic_crtc_set_property
 };
 
-static bool vop_plane_is_disabled(struct vop_win *vop_win)
+static bool vop_win_state_is_active(struct vop_win *vop_win)
 {
-	/* check enable bit to tell if plane is now disabled */
-	return (VOP_WIN_GET(vop_win->vop, vop_win->data, enable) == 0);
+	bool active = false;
+
+	if (vop_win->enabled && vop_win->pending_fb) {
+		dma_addr_t yrgb_mst;
+
+		/* check yrgb_mst to tell if pending_fb is now front */
+		yrgb_mst = VOP_WIN_GET_YRGBADDR(vop_win->vop, vop_win->data);
+
+		active = (yrgb_mst == vop_win->pending_yrgb_mst);
+	} else if (!vop_win->enabled && vop_win->front_fb) {
+		bool enabled;
+
+		/* if enable bit is clear, plane is now disabled */
+		enabled = VOP_WIN_GET(vop_win->vop, vop_win->data, enable);
+
+		active = (enabled == 0);
+	}
+
+	return active;
+}
+
+static void vop_win_update_state(struct vop_win *vop_win)
+{
+	struct vop *vop = vop_win->vop;
+	struct drm_crtc *crtc = &vop->crtc;
+
+	/* Check if any pending states are now active */
+	if (!vop_win_state_is_active(vop_win))
+		return;
+
+	if (vop_win->front_fb)
+		drm_framebuffer_unreference(vop_win->front_fb);
+	vop_win->front_fb = vop_win->pending_fb;
+	vop_win->pending_fb = NULL;
+
+	/* If primary plane flip complete, send event to userspace */
+	if (vop_win->data->type == DRM_PLANE_TYPE_PRIMARY)
+		vop_finish_pageflip(crtc);
+}
+
+static bool vop_win_has_pending_state(struct vop_win *vop_win)
+{
+	if (vop_win->enabled && !vop_win->pending_fb)
+		return false;
+	if (!vop_win->enabled && !vop_win->front_fb)
+		return false;
+
+	return true;
 }
 
 static irqreturn_t vop_isr_thread(int irq, void *data)
 {
 	struct vop *vop = data;
-	struct drm_crtc *crtc = &vop->crtc;
 	const struct vop_data *vop_data = vop->data;
-	uint32_t yrgb_mst;
 	unsigned int i;
 
 	mutex_lock(&vop->vsync_mutex);
@@ -986,55 +1030,9 @@ static irqreturn_t vop_isr_thread(int irq, void *data)
 	for (i = 0; i < vop_data->win_size; i++) {
 		struct vop_win *vop_win = &vop->win[i];
 
-		if (vop_win->vop != vop)
-			continue;
-		if (vop_win->enabled && !vop_win->pending_fb)
-			continue;
-		if (!vop_win->enabled && !vop_win->front_fb)
-			continue;
-
-		if (!vop_win->enabled) {
-			if (!vop_plane_is_disabled(vop_win)) {
-				/* plane is still enabled */
-				vop->vsync_work_pending = true;
-				continue;
-			}
-
-			drm_framebuffer_unreference(vop_win->front_fb);
-			vop_win->front_fb = NULL;
-			continue;
-		}
-
-		/*
-		 * make sure the yrgb_mst take effect, so that
-		 * we can unreference the old framebuffer.
-		 */
-		yrgb_mst = VOP_WIN_GET_YRGBADDR(vop, vop_win->data);
-		if (vop_win->pending_yrgb_mst != yrgb_mst) {
-			/*
-			 * some plane no complete, unref at next vblank
-			 */
+		vop_win_update_state(vop_win);
+		if (vop_win_has_pending_state(vop_win))
 			vop->vsync_work_pending = true;
-			continue;
-		}
-
-		/*
-		 * drm_framebuffer_unreference maybe call iommu unmap,
-		 * and iommu not allow unmap buffer at irq context,
-		 * so we do drm_framebuffer_unreference at queue_work.
-		 */
-		if (vop_win->front_fb)
-			drm_framebuffer_unreference(vop_win->front_fb);
-
-		vop_win->front_fb = vop_win->pending_fb;
-		vop_win->pending_fb = NULL;
-
-		/*
-		 * if primary plane flip complete, sending the event to
-		 * userspace
-		 */
-		if (vop_win->data->type == DRM_PLANE_TYPE_PRIMARY)
-			vop_finish_pageflip(crtc);
 	}
 
 done:
