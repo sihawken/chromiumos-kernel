@@ -22,6 +22,24 @@
       "revId": "f7f3a274f8aaa7d0779831703621d287a538b7ed",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fa2f4bb3_a2887e80",
+        "filename": "sound/soc/qcom/lpass-codec-max98357a.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1110040
+      },
+      "writtenOn": "2014-11-12T12:31:48Z",
+      "side": 1,
+      "message": "Moved GPIO control of DAC to this file, and moved file to codec directory.",
+      "parentUuid": "151dd24d_c3699619",
+      "revId": "f7f3a274f8aaa7d0779831703621d287a538b7ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
