@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7adfdb23_324a18a6",
+        "filename": "drivers/clk/qcom/clk-cdiv.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2014-11-13T20:46:13Z",
+      "side": 1,
+      "message": "Is prate short for \"parent_rate\"?\nkeep parameter names consistent.",
+      "range": {
+        "startLine": 28,
+        "startChar": 21,
+        "endLine": 28,
+        "endChar": 26
+      },
+      "revId": "61b75f9b381c4bc2e2d650bd57be09995a3d463c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
