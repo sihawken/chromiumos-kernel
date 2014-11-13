@@ -632,6 +632,14 @@ static int rockchip_update_plane(struct drm_plane *plane, struct drm_crtc *crtc,
 		rockchip_plane->pending_fb = fb;
 		rockchip_plane->pending_yrgb_mst = yrgb_mst;
 		atomic_set(&rockchip_plane->pending_event, 0);
+		ret = drm_vblank_get(ctx->drm_dev, ctx->pipe);
+			if (ret) {
+				DRM_ERROR("failed to acquire vblank counter %d\n", ret);
+				drm_framebuffer_unreference(fb);
+				rockchip_plane->pending_fb = NULL;
+				spin_unlock_irqrestore(&ctx->vsync_lock, flags);
+				return ret;
+		}
 		ctx->vsync_work_pending = true;
 	}
 	rockchip_plane->enabled = true;
@@ -963,19 +971,12 @@ static int rockchip_drm_crtc_page_flip(struct drm_crtc *crtc,
 	struct drm_device *dev = crtc->dev;
 	struct vop_context *ctx = to_vop_ctx(crtc);
 	struct drm_framebuffer *old_fb = crtc->primary->fb;
-	int pipe = ctx->pipe;
 	int ret;
 
 	/* when the page flip is requested, crtc's dpms should be on */
 	if (ctx->dpms > DRM_MODE_DPMS_ON) {
 		DRM_DEBUG("failed page flip request at dpms[%d].\n", ctx->dpms);
 		return 0;
-	}
-
-	ret = drm_vblank_get(dev, pipe);
-	if (ret) {
-		DRM_DEBUG("failed to acquire vblank counter\n");
-		return ret;
 	}
 
 	spin_lock_irq(&dev->event_lock);
@@ -995,7 +996,6 @@ static int rockchip_drm_crtc_page_flip(struct drm_crtc *crtc,
 		crtc->primary->fb = old_fb;
 
 		spin_lock_irq(&dev->event_lock);
-		drm_vblank_put(dev, pipe);
 		atomic_set(&ctx->wait_vsync_event, 0);
 		ctx->event = NULL;
 		spin_unlock_irq(&dev->event_lock);
@@ -1014,7 +1014,6 @@ static void rockchip_drm_crtc_finish_pageflip(struct drm_crtc *crtc)
 
 	if (ctx->event) {
 		drm_send_vblank_event(drm, -1, ctx->event);
-		drm_vblank_put(drm, ctx->pipe);
 		atomic_set(&ctx->wait_vsync_event, 0);
 		wake_up(&ctx->wait_vsync_queue);
 		ctx->event = NULL;
@@ -1113,6 +1112,7 @@ static void rockchip_vsync_handler(struct vop_context *ctx)
 			rk_plane->pending_fb = NULL;
 			atomic_set(&rk_plane->pending_event, 1);
 			wake_up(&rk_plane->wait_fb_pending);
+			drm_vblank_put(drm, ctx->pipe);
 		}
 
 		/*
