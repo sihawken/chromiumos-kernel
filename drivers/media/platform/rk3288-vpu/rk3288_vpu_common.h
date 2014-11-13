@@ -88,6 +88,8 @@ struct rk3288_vpu_dev {
 	struct list_head ready_ctxs;
 };
 
+typedef struct memory_area rk3288_vpu_parameters;
+
 /**
  * struct rk3288_vpu_run - Information about scheduled decoder/encoder run
  * for code programming the hardware.
@@ -182,7 +184,7 @@ struct rk3288_vpu_ctx {
 	struct v4l2_ctrl *ctrls[VPU_MAX_CTRLS];
 	struct v4l2_ctrl_handler ctrl_handler;
 
-	struct rk_vcodec_ctx vpu_ctx;
+	struct rk3288_vpu_hw_ctx hw_ctx;
 
 	struct list_head list;
 	struct completion complete;
@@ -223,14 +225,18 @@ struct rk3288_vpu_control {
 	bool can_store:1;
 };
 
-void rk3288_vpu_prepare_destination(struct rk3288_vpu_dev *dev,
+void rk3288_vpu_prepare_destination(struct rk3288_vpu_ctx *ctx,
 				void *dst, size_t dst_size,
 				const u8 *header);
 
-void rk3288_vpu_run(struct rk3288_vpu_dev *dev,
+int rk3288_vpu_init(struct rk3288_vpu_ctx *ctx);
+
+void rk3288_vpu_deinit(struct rk3288_vpu_ctx *ctx);
+
+void rk3288_vpu_run(struct rk3288_vpu_ctx *ctx,
 		    struct rk3288_vpu_run_data *data);
 
-void rk3288_vpu_run_done(struct rk3288_vpu_dev *dev,
+void rk3288_vpu_run_done(struct rk3288_vpu_ctx *ctx,
 			 struct rk3288_vpu_run_data *data, int result);
 
 /* Macro for making hardware specific calls */
