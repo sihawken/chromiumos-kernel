@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "facbcb63_cb4a1d20",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_vop.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 680,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-11-13T10:57:38Z",
+      "side": 1,
+      "message": "we can also get vblank when disabling a plane.  Otherwise, we might not be able to free the current front_fb until there is a new page_flip/mode_set.",
+      "range": {
+        "startLine": 680,
+        "startChar": 1,
+        "endLine": 680,
+        "endChar": 34
+      },
+      "revId": "f9463562e7cab9b495db4c70e9d7c9c0a26975c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
