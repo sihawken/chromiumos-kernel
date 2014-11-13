@@ -75,6 +75,14 @@ struct rockchip_plane {
 	const struct vop_win *win;
 
 	uint32_t pending_yrgb_mst;
+
+	/*
+	 * we know drm_plane has crtc point, but we should find
+	 * which crtc the plane attach at irq context, drm_plane->crtc
+	 * sometime free unexpected, use drm_plane->crtc at irq context would
+	 * cause unexpected things.
+	 */
+	struct drm_crtc *crtc;
 	struct drm_framebuffer *front_fb;
 	struct drm_framebuffer *pending_fb;
 	wait_queue_head_t wait_fb_pending;
@@ -610,6 +618,9 @@ static int rockchip_update_plane(struct drm_plane *plane, struct drm_crtc *crtc,
 
 	spin_lock_irqsave(&ctx->vsync_lock, flags);
 
+	if (rockchip_plane->crtc != crtc)
+		rockchip_plane->crtc = crtc;
+
 	/*
 	 * Because the buffer set to vop take effect at frame start time,
 	 * we need make sure old buffer is not in use before we release
@@ -838,6 +849,7 @@ static int rockchip_drm_crtc_mode_set_base(struct drm_crtc *crtc, int x, int y,
 
 	crtc->x = x;
 	crtc->y = y;
+	crtc->primary->crtc = crtc;
 
 	ret = rockchip_update_primary_plane(crtc);
 	if (ret < 0) {
@@ -1056,7 +1068,7 @@ static void rockchip_vsync_handler(struct vop_context *ctx)
 	list_for_each_entry(plane, &drm->mode_config.plane_list, head) {
 		rk_plane = to_rockchip_plane(plane);
 
-		if (plane->crtc != crtc)
+		if (rk_plane->crtc != crtc)
 			continue;
 
 		if (!rk_plane->pending_fb) {
