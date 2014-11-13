@@ -1031,7 +1031,7 @@ out:
 
 	if (ctx) {
 		rk3288_vpu_prepare_run(dev, ctx, &ctx->run);
-		rk3288_vpu_run(dev, &ctx->run.data);
+		rk3288_vpu_run(ctx, &ctx->run.data);
 	}
 }
 
@@ -1055,13 +1055,13 @@ static bool __rk3288_vpu_try_context_locked(struct rk3288_vpu_dev *dev,
 	return false;
 }
 
-void rk3288_vpu_run_done(struct rk3288_vpu_dev *dev,
+void rk3288_vpu_run_done(struct rk3288_vpu_ctx *ctx,
 			 struct rk3288_vpu_run_data *data, int result)
 {
+	struct rk3288_vpu_dev *dev = ctx->dev;
 	struct rk3288_vpu_run *run = container_of(data,
 					struct rk3288_vpu_run, data);
 	enum vb2_buffer_state status;
-	struct rk3288_vpu_ctx *ctx;
 	unsigned long flags;
 
 	spin_lock_irqsave(&dev->irqlock, flags);

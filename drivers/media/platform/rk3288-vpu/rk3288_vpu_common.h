@@ -83,6 +83,8 @@ struct rk3288_vpu_dev {
 	struct list_head ready_ctxs;
 };
 
+typedef struct memory_area rk3288_vpu_parameters;
+
 /**
  * struct rk3288_vpu_run - Information about scheduled decoder/encoder run
  * for code programming the hardware.
@@ -110,21 +112,11 @@ struct rk3288_vpu_run_data {
 
 	size_t hdr_size;
 
-	u32 *cpu_parameters;
-};
-
-enum rk3288_dst_header_type {
-	RK3288_KEYFRAME_HDR,
-	RK3288_PFRAME_HDR,
+	rk3288_vpu_parameters *cpu_parameters;
 };
 
 struct v4l2_priv_ctrl_rk3288_dst_hdr {
-	u32 type; /* enum rk3288_dst_header_type */
-	union {
-		struct rk3288_keyframe_hdr *keyfrm_hdr;
-		struct rk3288_pframe_hdr *pframe_hdr;
-		u8 reserved[255];
-	};
+	u8 data[255];
 };
 
 struct rk3288_vpu_ctx;
@@ -200,7 +192,7 @@ struct rk3288_vpu_ctx {
 	struct v4l2_ctrl *ctrls[VPU_MAX_CTRLS];
 	struct v4l2_ctrl_handler ctrl_handler;
 
-	struct rk_vcodec_ctx vpu_ctx;
+	struct rk3288_vpu_hw_ctx hw_ctx;
 
 	struct list_head list;
 	struct completion complete;
@@ -238,14 +230,20 @@ struct rk3288_vpu_control {
 	__u8 is_volatile;
 };
 
-void rk3288_vpu_prepare_destination(struct rk3288_vpu_dev *dev,
-				void *dst, size_t dst_size,
-				struct v4l2_priv_ctrl_rk3288_dst_hdr *header);
+void rk3288_vpu_prepare_destination(struct rk3288_vpu_ctx *ctx,
+				    void *dst, size_t dst_size,
+				    struct v4l2_priv_ctrl_rk3288_dst_hdr *header);
 
-void rk3288_vpu_run(struct rk3288_vpu_dev *dev,
+/* called when stream on? */
+int rk3288_vpu_init(struct rk3288_vpu_ctx *ctx);
+
+/* called when stream off? */
+void rk3288_vpu_deinit(struct rk3288_vpu_ctx *ctx);
+
+void rk3288_vpu_run(struct rk3288_vpu_ctx *ctx,
 		    struct rk3288_vpu_run_data *data);
 
-void rk3288_vpu_run_done(struct rk3288_vpu_dev *dev,
+void rk3288_vpu_run_done(struct rk3288_vpu_ctx *ctx,
 			 struct rk3288_vpu_run_data *data, int result);
 
 /* Macro for making hardware specific calls */
