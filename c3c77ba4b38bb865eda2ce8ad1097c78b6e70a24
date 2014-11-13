@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5a17778b_65c5e669",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-11-13T17:52:06Z",
+      "side": 1,
+      "message": "What exactly should we observe on Aquarium?  Increased FPS?  No more rendering artifacts?\n\n What are the expected observable effects from this patch?\n  Does it fix rendering issues?\n  Does it increase performance?",
+      "range": {
+        "startLine": 17,
+        "startChar": 5,
+        "endLine": 17,
+        "endChar": 32
+      },
+      "revId": "c3c77ba4b38bb865eda2ce8ad1097c78b6e70a24",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
