@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "baa313b2_0a108fb9",
+        "filename": "drivers/gpu/drm/drm_drv.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2014-11-14T05:16:54Z",
+      "side": 1,
+      "message": "all the globals go at the top of drm_stub.c. Let\u0027s put that with the others.",
+      "revId": "3e3c60334012e4da8d31b9557551570d8e549297",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
