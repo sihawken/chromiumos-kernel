@@ -1,0 +1,118 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7a8d1b44_ee827f5c",
+        "filename": "drivers/iio/accel/cros_ec_accel.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2014-11-14T17:55:05Z",
+      "side": 1,
+      "message": "Nit: missing \u0027)\u0027",
+      "range": {
+        "startLine": 66,
+        "startChar": 0,
+        "endLine": 66,
+        "endChar": 1
+      },
+      "revId": "e206da47ff242bd947c2ff747c1d5823637371c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7a8d1b44_ee5d1f6d",
+        "filename": "drivers/iio/accel/cros_ec_accel.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2014-11-14T17:55:05Z",
+      "side": 1,
+      "message": "Nit: make all *_num unsigned?",
+      "revId": "e206da47ff242bd947c2ff747c1d5823637371c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "baa313b2_9782e3d7",
+        "filename": "drivers/iio/accel/cros_ec_accel.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2014-11-14T17:55:05Z",
+      "side": 1,
+      "message": "I do not think we need to explicitly mark module-private functions inline, let compiler figure it out.",
+      "revId": "e206da47ff242bd947c2ff747c1d5823637371c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "baa313b2_5a4b4288",
+        "filename": "drivers/iio/accel/cros_ec_accel.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 200,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2014-11-14T17:55:05Z",
+      "side": 1,
+      "message": "for_each_set_bit()?",
+      "revId": "e206da47ff242bd947c2ff747c1d5823637371c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3a972356_aca16308",
+        "filename": "drivers/iio/accel/cros_ec_accel.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 439,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2014-11-14T17:55:05Z",
+      "side": 1,
+      "message": "So idx_to_sensor_num() may return -1, do we really want to stuff it into param and send to EC?",
+      "revId": "e206da47ff242bd947c2ff747c1d5823637371c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3a972356_ec5d2b6d",
+        "filename": "drivers/iio/accel/cros_ec_accel.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 585,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2014-11-14T17:55:05Z",
+      "side": 1,
+      "message": "We have devm_iio_dveice_alloc(); since you are converting everything to devm... Then you can just do \"return error\" instead of jumping to error branch everywhere.",
+      "range": {
+        "startLine": 585,
+        "startChar": 13,
+        "endLine": 585,
+        "endChar": 29
+      },
+      "revId": "e206da47ff242bd947c2ff747c1d5823637371c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
