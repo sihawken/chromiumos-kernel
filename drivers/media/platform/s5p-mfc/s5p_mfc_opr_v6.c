@@ -1343,19 +1343,6 @@ static int s5p_mfc_init_decode_v6(struct s5p_mfc_ctx *ctx)
 	return 0;
 }
 
-static inline void s5p_mfc_set_flush(struct s5p_mfc_ctx *ctx, int flush)
-{
-	struct s5p_mfc_dev *dev = ctx->dev;
-	const struct s5p_mfc_regs *mfc_regs = dev->mfc_regs;
-
-	if (flush) {
-		dev->curr_ctx = ctx->num;
-		WRITEL(ctx->inst_no, mfc_regs->instance_id);
-		s5p_mfc_hw_call(dev->mfc_cmds, cmd_host2risc, dev,
-				S5P_FIMV_H2R_CMD_FLUSH_V6, NULL);
-	}
-}
-
 /* Decode a single frame */
 static int s5p_mfc_decode_one_frame_v6(struct s5p_mfc_ctx *ctx,
 			enum s5p_mfc_decode_arg last_frame)
@@ -1815,9 +1802,6 @@ static void s5p_mfc_try_run_v6(struct s5p_mfc_dev *dev)
 		case MFCINST_HEAD_PARSED:
 			ret = s5p_mfc_run_init_dec_buffers(ctx);
 			break;
-		case MFCINST_FLUSH:
-			s5p_mfc_set_flush(ctx, ctx->dpb_flush_flag);
-			break;
 		case MFCINST_RES_CHANGE_INIT:
 			s5p_mfc_run_dec_last_frames(ctx);
 			break;
@@ -1826,7 +1810,6 @@ static void s5p_mfc_try_run_v6(struct s5p_mfc_dev *dev)
 			break;
 		case MFCINST_RES_CHANGE_END:
 			mfc_debug(2, "Finished remaining frames after resolution change.\n");
-			ctx->capture_state = QUEUE_FREE;
 			mfc_debug(2, "Will re-init the codec`.\n");
 			ret = s5p_mfc_run_init_dec(ctx);
 			break;
@@ -1894,6 +1877,30 @@ static void s5p_mfc_clear_int_flags_v6(struct s5p_mfc_dev *dev)
 	const struct s5p_mfc_regs *mfc_regs = dev->mfc_regs;
 	WRITEL(0, mfc_regs->risc2host_command);
 	WRITEL(0, mfc_regs->risc2host_int);
+}
+
+static int s5p_mfc_flush_dpb_v6(struct s5p_mfc_ctx *ctx) {
+	struct s5p_mfc_dev *dev = ctx->dev;
+	dev->curr_ctx = ctx->num;
+
+	s5p_mfc_clean_ctx_int_flags(ctx);
+
+	if (test_and_set_bit(0, &dev->clk_flag) == 0)
+		s5p_mfc_clock_on(dev);
+
+	dev->curr_ctx = ctx->num;
+	WRITEL(ctx->inst_no, dev->mfc_regs->instance_id);
+	s5p_mfc_hw_call(dev->mfc_cmds, cmd_host2risc, dev,
+			S5P_FIMV_H2R_CMD_FLUSH_V6, NULL);
+
+	if (s5p_mfc_wait_for_done_ctx(ctx,
+		S5P_MFC_R2H_CMD_DPB_FLUSH_RET, 0))
+		mfc_err("Err flushing buffers\n");
+
+	if (test_and_clear_bit(0, &dev->clk_flag))
+		s5p_mfc_clock_off(dev);
+
+	return 0;
 }
 
 static void s5p_mfc_write_info_v6(struct s5p_mfc_ctx *ctx, unsigned int data,
@@ -2332,6 +2339,7 @@ static struct s5p_mfc_hw_ops s5p_mfc_ops_v6 = {
 	.try_run = s5p_mfc_try_run_v6,
 	.cleanup_queue = s5p_mfc_cleanup_queue_v6,
 	.clear_int_flags = s5p_mfc_clear_int_flags_v6,
+	.flush_dpb = s5p_mfc_flush_dpb_v6,
 	.write_info = s5p_mfc_write_info_v6,
 	.read_info = s5p_mfc_read_info_v6,
 	.get_dspl_y_adr = s5p_mfc_get_dspl_y_adr_v6,

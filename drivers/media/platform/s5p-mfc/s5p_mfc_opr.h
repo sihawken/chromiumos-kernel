@@ -300,6 +300,7 @@ struct s5p_mfc_hw_ops {
 	void (*cleanup_queue)(struct list_head *lh,
 			struct vb2_queue *vq);
 	void (*clear_int_flags)(struct s5p_mfc_dev *dev);
+	int (*flush_dpb)(struct s5p_mfc_ctx *ctx);
 	void (*write_info)(struct s5p_mfc_ctx *ctx, unsigned int data,
 			unsigned int ofs);
 	unsigned int (*read_info)(struct s5p_mfc_ctx *ctx,

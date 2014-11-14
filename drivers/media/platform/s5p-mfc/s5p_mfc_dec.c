@@ -368,7 +368,7 @@ static int vidioc_g_fmt(struct file *file, void *priv, struct v4l2_format *f)
 	}
 	if (f->type == V4L2_BUF_TYPE_VIDEO_CAPTURE_MPLANE &&
 	    ctx->state >= MFCINST_HEAD_PARSED &&
-	    ctx->state < MFCINST_ABORT) {
+	    ctx->state != MFCINST_ERROR) {
 		/* This is run on CAPTURE (decode output) */
 		/* Width and height are set to the dimensions of the buffer,
 		   The movie's dimensions may be smaller; the cropping rectangle
@@ -567,6 +567,9 @@ static int reqbufs_capture(struct s5p_mfc_dev *dev, struct s5p_mfc_ctx *ctx,
 		if (s5p_mfc_ctx_ready(ctx))
 			set_work_bit_irqsave(ctx);
 		s5p_mfc_hw_call(dev->mfc_ops, try_run, dev);
+
+		// TODO(owenlin): We got timeout on the following wait_for.
+		// Should we wait for it? What if the ctx is not ready yet?
 		s5p_mfc_wait_for_done_ctx(ctx, S5P_MFC_R2H_CMD_INIT_BUFFERS_RET,
 					  0);
 	} else {
@@ -1039,16 +1042,9 @@ static int s5p_mfc_stop_streaming(struct vb2_queue *q)
 	unsigned long flags;
 	struct s5p_mfc_ctx *ctx = fh_to_ctx(q->drv_priv);
 	struct s5p_mfc_dev *dev = ctx->dev;
-	int aborted = 0;
+	if (s5p_mfc_hw_lock(dev))
+		return 1;
 
-	if ((ctx->state == MFCINST_FINISHING ||
-		ctx->state ==  MFCINST_RUNNING) &&
-		dev->curr_ctx == ctx->num && dev->hw_lock_flag) {
-		ctx->state = MFCINST_ABORT;
-		s5p_mfc_wait_for_done_ctx(ctx,
-					S5P_MFC_R2H_CMD_FRAME_DONE_RET, 0);
-		aborted = 1;
-	}
 	if (q->type == V4L2_BUF_TYPE_VIDEO_CAPTURE_MPLANE) {
 		spin_lock_irqsave(&dev->irqlock, flags);
 		s5p_mfc_hw_call(dev->mfc_ops, cleanup_queue, &ctx->dst_queue,
@@ -1058,15 +1054,24 @@ static int s5p_mfc_stop_streaming(struct vb2_queue *q)
 		ctx->dpb_flush_flag = 1;
 		ctx->dec_dst_flag = 0;
 		spin_unlock_irqrestore(&dev->irqlock, flags);
-		if (IS_MFCV6(dev) && (ctx->state == MFCINST_RUNNING)) {
-			ctx->state = MFCINST_FLUSH;
-			set_work_bit_irqsave(ctx);
-			s5p_mfc_hw_call(dev->mfc_ops, try_run, dev);
-			if (s5p_mfc_wait_for_done_ctx(ctx,
-				S5P_MFC_R2H_CMD_DPB_FLUSH_RET, 0))
-				mfc_err("Err flushing buffers\n");
+		clear_work_bit_irqsave(ctx);
+
+		if (ctx->state >= MFCINST_RUNNING && ctx->state < MFCINST_ERROR)
+			s5p_mfc_hw_call(dev->mfc_ops, flush_dpb, ctx);
+
+		/* The mfc will reports error if flush_dpb is issued while
+		 * resolution changing. Instead, we change the state to
+		 * RES_CHANGE_END so that no more DPBs will be returned. */
+		if (ctx->state == MFCINST_RES_CHANGE_INIT ||
+			ctx->state == MFCINST_RES_CHANGE_FLUSH) {
+			ctx->capture_state = QUEUE_FREE;
+			ctx->state = MFCINST_RES_CHANGE_END;
+
+			/* TODO(owenlin): Should we wait here until the decoder
+			 * has been re-initialized ? */
 		}
 	}
+
 	if (q->type == V4L2_BUF_TYPE_VIDEO_OUTPUT_MPLANE) {
 		spin_lock_irqsave(&dev->irqlock, flags);
 		s5p_mfc_hw_call(dev->mfc_ops, cleanup_queue, &ctx->src_queue,
@@ -1075,8 +1080,10 @@ static int s5p_mfc_stop_streaming(struct vb2_queue *q)
 		ctx->src_queue_cnt = 0;
 		spin_unlock_irqrestore(&dev->irqlock, flags);
 	}
-	if (aborted)
-		ctx->state = MFCINST_RUNNING;
+
+	s5p_mfc_hw_unlock(dev);
+	s5p_mfc_hw_call(dev->mfc_ops, try_run, dev);
+
 	return 0;
 }
 

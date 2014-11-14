@@ -396,6 +396,7 @@ static void s5p_mfc_handle_frame(struct s5p_mfc_ctx *ctx,
 	if (dst_frame_status == S5P_FIMV_DEC_STATUS_DECODING_EMPTY) {
 		if (ctx->state == MFCINST_RES_CHANGE_FLUSH) {
 			s5p_mfc_handle_frame_all_extracted(ctx);
+			ctx->capture_state = QUEUE_FREE;
 			ctx->state = MFCINST_RES_CHANGE_END;
 			goto leave_handle_frame;
 		} else {
@@ -765,10 +766,11 @@ static irqreturn_t s5p_mfc_irq(int irq, void *priv)
 		break;
 
 	case S5P_MFC_R2H_CMD_DPB_FLUSH_RET:
-		clear_work_bit(ctx);
-		ctx->state = MFCINST_RUNNING;
-		wake_up(&ctx->queue);
-		goto irq_cleanup_hw;
+		/* This command is called outside of try_run. The caller
+		 * is responsible to clean up the hw_lock. */
+		s5p_mfc_hw_call(dev->mfc_ops, clear_int_flags, dev);
+		wake_up_ctx(ctx, reason, err);
+		return IRQ_HANDLED;
 
 	default:
 		mfc_debug(2, "Unknown int reason\n");

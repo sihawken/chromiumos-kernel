@@ -1429,7 +1429,6 @@ static void s5p_mfc_try_run_v5(struct s5p_mfc_dev *dev)
 			break;
 		case MFCINST_RES_CHANGE_END:
 			mfc_debug(2, "Finished remaining frames after resolution change\n");
-			ctx->capture_state = QUEUE_FREE;
 			mfc_debug(2, "Will re-init the codec\n");
 			s5p_mfc_run_init_dec(ctx);
 			break;
@@ -1493,6 +1492,11 @@ static void s5p_mfc_clear_int_flags_v5(struct s5p_mfc_dev *dev)
 	mfc_write(dev, 0, S5P_FIMV_RISC_HOST_INT);
 	mfc_write(dev, 0, S5P_FIMV_RISC2HOST_CMD);
 	mfc_write(dev, 0xffff, S5P_FIMV_SI_RTN_CHID);
+}
+
+static int s5p_mfc_flush_dpb_v5(struct s5p_mfc_ctx *ctx) {
+	/* NOP */
+	return 0;
 }
 
 static int s5p_mfc_get_dspl_y_adr_v5(struct s5p_mfc_dev *dev)
@@ -1715,6 +1719,7 @@ static struct s5p_mfc_hw_ops s5p_mfc_ops_v5 = {
 	.try_run = s5p_mfc_try_run_v5,
 	.cleanup_queue = s5p_mfc_cleanup_queue_v5,
 	.clear_int_flags = s5p_mfc_clear_int_flags_v5,
+	.flush_dpb = s5p_mfc_flush_dpb_v5,
 	.write_info = s5p_mfc_write_info_v5,
 	.read_info = s5p_mfc_read_info_v5,
 	.get_dspl_y_adr = s5p_mfc_get_dspl_y_adr_v5,
