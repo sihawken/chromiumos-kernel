@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9abf2fde_3d0df7d6",
+        "filename": "drivers/iio/accel/cros_ec_accel.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1103909
+      },
+      "writtenOn": "2014-11-15T22:09:12Z",
+      "side": 1,
+      "message": "it looks like we\u0027ve removed all the checks to verify that we can actually do a direct read from the EC. do we need to combine this change with the next change so that we don\u0027t have a particular commit where reading accel data could be broken?",
+      "range": {
+        "startLine": 172,
+        "startChar": 2,
+        "endLine": 172,
+        "endChar": 17
+      },
+      "revId": "641294af839bfc7e10e8850ec5a730791ebb519f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "baba33ec_bb2fd32e",
+        "filename": "drivers/iio/accel/cros_ec_accel.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 711,
+      "author": {
+        "id": 1103909
+      },
+      "writtenOn": "2014-11-15T22:09:12Z",
+      "side": 1,
+      "message": "where does this get freed?",
+      "range": {
+        "startLine": 710,
+        "startChar": 1,
+        "endLine": 711,
+        "endChar": 42
+      },
+      "revId": "641294af839bfc7e10e8850ec5a730791ebb519f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9abf2fde_7d036fad",
+        "filename": "drivers/iio/accel/cros_ec_accel.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 727,
+      "author": {
+        "id": 1103909
+      },
+      "writtenOn": "2014-11-15T22:09:12Z",
+      "side": 1,
+      "message": "same here, where is this freed?",
+      "range": {
+        "startLine": 727,
+        "startChar": 1,
+        "endLine": 727,
+        "endChar": 69
+      },
+      "revId": "641294af839bfc7e10e8850ec5a730791ebb519f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "baba33ec_db3a876e",
+        "filename": "drivers/iio/accel/cros_ec_accel.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 754,
+      "author": {
+        "id": 1103909
+      },
+      "writtenOn": "2014-11-15T22:09:12Z",
+      "side": 1,
+      "message": "what happened to iio_device_free(indio_dev)? is that no longer needed?",
+      "range": {
+        "startLine": 754,
+        "startChar": 33,
+        "endLine": 754,
+        "endChar": 35
+      },
+      "revId": "641294af839bfc7e10e8850ec5a730791ebb519f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
