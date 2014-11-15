@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "dac5277a_7ff247ac",
+        "filename": "drivers/iio/accel/cros_ec_accel.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2014-11-15T22:23:03Z",
+      "side": 1,
+      "message": "You right. If I archive cl/228837 at the end of this CL train, that should be fine.",
+      "parentUuid": "9abf2fde_3d0df7d6",
+      "range": {
+        "startLine": 172,
+        "startChar": 2,
+        "endLine": 172,
+        "endChar": 17
+      },
+      "revId": "641294af839bfc7e10e8850ec5a730791ebb519f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "baba33ec_bb2fd32e",
         "filename": "drivers/iio/accel/cros_ec_accel.c",
         "patchSetId": 4
@@ -36,6 +60,30 @@
       "writtenOn": "2014-11-15T22:09:12Z",
       "side": 1,
       "message": "where does this get freed?",
+      "range": {
+        "startLine": 710,
+        "startChar": 1,
+        "endLine": 711,
+        "endChar": 42
+      },
+      "revId": "641294af839bfc7e10e8850ec5a730791ebb519f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "dac5277a_5fef83c4",
+        "filename": "drivers/iio/accel/cros_ec_accel.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 711,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2014-11-15T22:23:03Z",
+      "side": 1,
+      "message": "That\u0027s the beauty of devm_..alloc. It is free by itself on detach. See http://lxr.free-electrons.com/source/drivers/base/devres.c#L774",
+      "parentUuid": "baba33ec_bb2fd32e",
       "range": {
         "startLine": 710,
         "startChar": 1,
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "baba33ec_1b211f3d",
+        "filename": "drivers/iio/accel/cros_ec_accel.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 727,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2014-11-15T22:23:03Z",
+      "side": 1,
+      "message": "Same as above.",
+      "parentUuid": "9abf2fde_7d036fad",
+      "range": {
+        "startLine": 727,
+        "startChar": 1,
+        "endLine": 727,
+        "endChar": 69
+      },
+      "revId": "641294af839bfc7e10e8850ec5a730791ebb519f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "baba33ec_db3a876e",
         "filename": "drivers/iio/accel/cros_ec_accel.c",
         "patchSetId": 4
@@ -82,6 +154,30 @@
       "writtenOn": "2014-11-15T22:09:12Z",
       "side": 1,
       "message": "what happened to iio_device_free(indio_dev)? is that no longer needed?",
+      "range": {
+        "startLine": 754,
+        "startChar": 33,
+        "endLine": 754,
+        "endChar": 35
+      },
+      "revId": "641294af839bfc7e10e8850ec5a730791ebb519f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "baba33ec_3b24e34c",
+        "filename": "drivers/iio/accel/cros_ec_accel.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 754,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2014-11-15T22:23:03Z",
+      "side": 1,
+      "message": "No because we use the devm_ version of iio_device_alloc.",
+      "parentUuid": "baba33ec_db3a876e",
       "range": {
         "startLine": 754,
         "startChar": 33,
