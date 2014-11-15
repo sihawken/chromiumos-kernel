@@ -674,7 +674,6 @@ static irqreturn_t s5p_mfc_irq(int irq, void *priv)
 	case S5P_MFC_R2H_CMD_OPEN_INSTANCE_RET:
 		ctx->inst_no = s5p_mfc_hw_call(dev->mfc_ops, get_inst_no, dev);
 		ctx->state = MFCINST_GOT_INST;
-		clear_work_bit(ctx);
 		wake_up(&ctx->queue);
 		break;
 
@@ -707,7 +706,6 @@ static irqreturn_t s5p_mfc_irq(int irq, void *priv)
 
 	case S5P_MFC_R2H_CMD_DPB_FLUSH_RET:
 		ctx->dpb_flush_flag = 0;
-		clear_work_bit(ctx);
 		break;
 
 	default:

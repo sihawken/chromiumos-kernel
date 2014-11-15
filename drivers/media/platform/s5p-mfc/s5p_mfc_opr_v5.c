@@ -1074,8 +1074,8 @@ static void s5p_mfc_set_flush(struct s5p_mfc_ctx *ctx, int flush)
 }
 
 /* Decode a single frame */
-static int s5p_mfc_decode_one_frame_v5(struct s5p_mfc_ctx *ctx,
-					enum s5p_mfc_decode_arg last_frame)
+static int s5p_mfc_decode_one_frame_v5(
+	struct s5p_mfc_ctx *ctx, enum s5p_mfc_decode_arg last_frame)
 {
 	struct s5p_mfc_dev *dev = ctx->dev;
 
@@ -1146,25 +1146,31 @@ static int s5p_mfc_encode_one_frame_v5(struct s5p_mfc_ctx *ctx)
 	return 0;
 }
 
-static void s5p_mfc_run_res_change(struct s5p_mfc_ctx *ctx)
+static inline int s5p_mfc_run_dec_last_frames(
+	struct s5p_mfc_ctx *ctx, enum s5p_mfc_decode_arg last_frame)
 {
+	struct s5p_mfc_dev* dev = ctx->dev;
+	unsigned long flags;
+
+	spin_lock_irqsave(&dev->irqlock, flags);
+	if (ctx->dst_queue_cnt < ctx->dpb_count) {
+		mfc_debug(2, "DPBs not enough: %d.\n", ctx->dst_queue_cnt);
+		spin_unlock_irqrestore(&dev->irqlock, flags);
+		return -EAGAIN;
+	}
+	spin_unlock_irqrestore(&dev->irqlock, flags);
+
 	s5p_mfc_set_dec_stream_buffer_v5(ctx, 0, 0, 0);
-	s5p_mfc_decode_one_frame_v5(ctx, MFC_DEC_RES_CHANGE);
+	return s5p_mfc_decode_one_frame_v5(ctx, last_frame);
 }
 
-static int s5p_mfc_run_dec_frame(struct s5p_mfc_ctx *ctx, int last_frame)
+static int s5p_mfc_run_dec_frame(struct s5p_mfc_ctx *ctx)
 {
 	struct s5p_mfc_dev *dev = ctx->dev;
 	struct s5p_mfc_buf *temp_vb;
+	enum s5p_mfc_decode_arg last_frame = MFC_DEC_FRAME;
 	unsigned long flags;
 	unsigned int index;
-
-	if (ctx->state == MFCINST_FINISHING) {
-		last_frame = MFC_DEC_LAST_FRAME;
-		s5p_mfc_set_dec_stream_buffer_v5(ctx, 0, 0, 0);
-		s5p_mfc_decode_one_frame_v5(ctx, last_frame);
-		return 0;
-	}
 
 	spin_lock_irqsave(&dev->irqlock, flags);
 	/* Frames are being decoded */
@@ -1173,6 +1179,13 @@ static int s5p_mfc_run_dec_frame(struct s5p_mfc_ctx *ctx, int last_frame)
 		spin_unlock_irqrestore(&dev->irqlock, flags);
 		return -EAGAIN;
 	}
+
+	if (ctx->dst_queue_cnt < ctx->dpb_count) {
+		mfc_debug(2, "DPBs not enough: %d.\n", ctx->dst_queue_cnt);
+		spin_unlock_irqrestore(&dev->irqlock, flags);
+		return -EAGAIN;
+	}
+
 	/* Get the next source buffer */
 	temp_vb = list_entry(ctx->src_queue.next, struct s5p_mfc_buf, list);
 	temp_vb->flags |= MFC_BUF_FLAG_USED;
@@ -1186,8 +1199,7 @@ static int s5p_mfc_run_dec_frame(struct s5p_mfc_ctx *ctx, int last_frame)
 		mfc_debug(2, "Setting ctx->state to FINISHING\n");
 		ctx->state = MFCINST_FINISHING;
 	}
-	s5p_mfc_decode_one_frame_v5(ctx, last_frame);
-	return 0;
+	return s5p_mfc_decode_one_frame_v5(ctx, last_frame);
 }
 
 static int s5p_mfc_run_enc_frame(struct s5p_mfc_ctx *ctx)
@@ -1246,11 +1258,18 @@ static int s5p_mfc_run_enc_frame(struct s5p_mfc_ctx *ctx)
 	return 0;
 }
 
-static void s5p_mfc_run_init_dec(struct s5p_mfc_ctx *ctx)
+static int s5p_mfc_run_init_dec(struct s5p_mfc_ctx *ctx)
 {
 	struct s5p_mfc_dev *dev = ctx->dev;
 	unsigned long flags;
 	struct s5p_mfc_buf *temp_vb;
+
+	spin_lock_irqsave(&dev->irqlock, flags);
+	if (list_empty(&ctx->src_queue)) {
+		mfc_err("No src buffers while init decoding.\n");
+		spin_unlock_irqrestore(&dev->irqlock, flags);
+		return -EAGAIN;
+	}
 
 	/* Initializing decoding - parsing header */
 	spin_lock_irqsave(&dev->irqlock, flags);
@@ -1263,9 +1282,10 @@ static void s5p_mfc_run_init_dec(struct s5p_mfc_ctx *ctx)
 				0, temp_vb->b->v4l2_planes[0].bytesused);
 	spin_unlock_irqrestore(&dev->irqlock, flags);
 	s5p_mfc_init_decode_v5(ctx);
+	return 0;
 }
 
-static void s5p_mfc_run_init_enc(struct s5p_mfc_ctx *ctx)
+static int s5p_mfc_run_init_enc(struct s5p_mfc_ctx *ctx)
 {
 	struct s5p_mfc_dev *dev = ctx->dev;
 	unsigned long flags;
@@ -1274,13 +1294,21 @@ static void s5p_mfc_run_init_enc(struct s5p_mfc_ctx *ctx)
 	unsigned int dst_size;
 
 	s5p_mfc_set_enc_ref_buffer_v5(ctx);
+
 	spin_lock_irqsave(&dev->irqlock, flags);
+	if (ctx->dst_queue_cnt == 0) {
+		mfc_err("No src buffers while init encoding.\n");
+		spin_unlock_irqrestore(&dev->irqlock, flags);
+		return -EAGAIN;
+	}
+
 	dst_mb = list_entry(ctx->dst_queue.next, struct s5p_mfc_buf, list);
 	dst_addr = vb2_dma_contig_plane_dma_addr(dst_mb->b, 0);
 	dst_size = vb2_plane_size(dst_mb->b, 0);
 	s5p_mfc_set_enc_stream_buffer_v5(ctx, dst_addr, dst_size);
 	spin_unlock_irqrestore(&dev->irqlock, flags);
 	s5p_mfc_init_encode_v5(ctx);
+	return 0;
 }
 
 static int s5p_mfc_run_init_dec_buffers(struct s5p_mfc_ctx *ctx)
@@ -1335,10 +1363,10 @@ static int s5p_mfc_try_run_internal_v5(struct s5p_mfc_ctx *ctx)
 		s5p_mfc_set_dec_desc_buffer(ctx);
 		switch (ctx->state) {
 		case MFCINST_FINISHING:
-			s5p_mfc_run_dec_frame(ctx, MFC_DEC_LAST_FRAME);
-			return 0;
+			return s5p_mfc_run_dec_last_frames(
+				ctx, MFC_DEC_LAST_FRAME);
 		case MFCINST_RUNNING:
-			return s5p_mfc_run_dec_frame(ctx, MFC_DEC_FRAME);
+			return s5p_mfc_run_dec_frame(ctx);
 		case MFCINST_INIT:
 			return s5p_mfc_hw_call(
 				dev->mfc_cmds, open_inst_cmd, ctx);
@@ -1346,23 +1374,20 @@ static int s5p_mfc_try_run_internal_v5(struct s5p_mfc_ctx *ctx)
 			return s5p_mfc_hw_call(
 				dev->mfc_cmds, close_inst_cmd, ctx);
 		case MFCINST_GOT_INST:
-			s5p_mfc_run_init_dec(ctx);
-			return 0;
+			return s5p_mfc_run_init_dec(ctx);
 		case MFCINST_HEAD_PARSED:
 			mfc_debug(1, "head parsed\n");
 			return s5p_mfc_run_init_dec_buffers(ctx);
 		case MFCINST_RES_CHANGE_INIT:
-			s5p_mfc_run_res_change(ctx);
-			return 0;
+			return s5p_mfc_run_dec_last_frames(
+				ctx, MFC_DEC_RES_CHANGE);
 		case MFCINST_RES_CHANGE_FLUSH:
-			s5p_mfc_run_dec_frame(ctx, MFC_DEC_FRAME);
-			return 0;
+			return s5p_mfc_run_dec_frame(ctx);
 		case MFCINST_RES_CHANGE_END:
 			mfc_debug(2, "Finished remaining frames after "
 				     "resolution change\n");
 			mfc_debug(2, "Will re-init the codec\n");
-			s5p_mfc_run_init_dec(ctx);
-			return 0;
+			return s5p_mfc_run_init_dec(ctx);
 		default:
 			return -EAGAIN;
 		}
@@ -1378,8 +1403,7 @@ static int s5p_mfc_try_run_internal_v5(struct s5p_mfc_ctx *ctx)
 			return s5p_mfc_hw_call(
 				dev->mfc_cmds, close_inst_cmd, ctx);
 		case MFCINST_GOT_INST:
-			s5p_mfc_run_init_enc(ctx);
-			return 0;
+			return s5p_mfc_run_init_enc(ctx);
 		default:
 			return -EAGAIN;
 		}
