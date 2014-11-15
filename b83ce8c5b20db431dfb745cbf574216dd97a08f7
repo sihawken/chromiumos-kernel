@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9ab3aff9_0cc263bd",
+        "filename": "sound/soc/qcom/lpass-pcm-mi2s.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 342,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2014-11-15T01:45:18Z",
+      "side": 1,
+      "message": "redundant. The function that failed already reported the error. Pick one and remove the other.",
+      "revId": "b83ce8c5b20db431dfb745cbf574216dd97a08f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9abf2fde_17933431",
+        "filename": "sound/soc/qcom/lpass-pcm-mi2s.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 368,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2014-11-15T01:45:18Z",
+      "side": 1,
+      "message": "print the ret error.",
+      "revId": "b83ce8c5b20db431dfb745cbf574216dd97a08f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5a73f723_ab2ced08",
+        "filename": "sound/soc/qcom/lpass-pcm-mi2s.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 400,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2014-11-15T01:45:18Z",
+      "side": 1,
+      "message": "Please add MODULE_VERSION\n\nSince I\u0027ve asked 4 times for this let me explain why. Later when this module is patched, the kernel maintainer of this driver will want a quick way to check the patch level of drivers in some random kernel that is running on a system.\n\nUpdating \"DRV_VERSION\" after adding significant fixes is the easiest way to do that. (and then using DRV_VERSION string in MODULE_VERSION() macro). This works ACROSS distros and versions within those distros.",
+      "revId": "b83ce8c5b20db431dfb745cbf574216dd97a08f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
