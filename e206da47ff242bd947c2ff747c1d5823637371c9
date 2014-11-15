@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "ba7cf3f1_f136dad2",
+        "filename": "drivers/iio/accel/cros_ec_accel.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2014-11-15T01:07:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7a8d1b44_ee827f5c",
+      "range": {
+        "startLine": 66,
+        "startChar": 0,
+        "endLine": 66,
+        "endChar": 1
+      },
+      "revId": "e206da47ff242bd947c2ff747c1d5823637371c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7a8d1b44_ee5d1f6d",
         "filename": "drivers/iio/accel/cros_ec_accel.c",
         "patchSetId": 3
@@ -36,6 +60,24 @@
       "writtenOn": "2014-11-14T17:55:05Z",
       "side": 1,
       "message": "Nit: make all *_num unsigned?",
+      "revId": "e206da47ff242bd947c2ff747c1d5823637371c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9ab3aff9_0ca6e34d",
+        "filename": "drivers/iio/accel/cros_ec_accel.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2014-11-15T01:07:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7a8d1b44_ee5d1f6d",
       "revId": "e206da47ff242bd947c2ff747c1d5823637371c9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -59,6 +101,24 @@
     },
     {
       "key": {
+        "uuid": "7a8d1b44_556ebbf5",
+        "filename": "drivers/iio/accel/cros_ec_accel.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2014-11-15T01:07:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "baa313b2_9782e3d7",
+      "revId": "e206da47ff242bd947c2ff747c1d5823637371c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "baa313b2_5a4b4288",
         "filename": "drivers/iio/accel/cros_ec_accel.c",
         "patchSetId": 3
@@ -70,6 +130,24 @@
       "writtenOn": "2014-11-14T17:55:05Z",
       "side": 1,
       "message": "for_each_set_bit()?",
+      "revId": "e206da47ff242bd947c2ff747c1d5823637371c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5a73f723_e826eb24",
+        "filename": "drivers/iio/accel/cros_ec_accel.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 200,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2014-11-15T01:07:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "baa313b2_5a4b4288",
       "revId": "e206da47ff242bd947c2ff747c1d5823637371c9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -93,6 +171,24 @@
     },
     {
       "key": {
+        "uuid": "ba7cf3f1_d129d6f7",
+        "filename": "drivers/iio/accel/cros_ec_accel.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 439,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2014-11-15T01:07:52Z",
+      "side": 1,
+      "message": "No. It can not happen: lid angle channel does not have IIO_CHAN_INFO_FREQUENCY bit set. I am adding log_err if this code is entered.",
+      "parentUuid": "3a972356_aca16308",
+      "revId": "e206da47ff242bd947c2ff747c1d5823637371c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3a972356_ec5d2b6d",
         "filename": "drivers/iio/accel/cros_ec_accel.c",
         "patchSetId": 3
@@ -104,6 +200,30 @@
       "writtenOn": "2014-11-14T17:55:05Z",
       "side": 1,
       "message": "We have devm_iio_dveice_alloc(); since you are converting everything to devm... Then you can just do \"return error\" instead of jumping to error branch everywhere.",
+      "range": {
+        "startLine": 585,
+        "startChar": 13,
+        "endLine": 585,
+        "endChar": 29
+      },
+      "revId": "e206da47ff242bd947c2ff747c1d5823637371c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9ab3aff9_2c92c7e2",
+        "filename": "drivers/iio/accel/cros_ec_accel.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 585,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2014-11-15T01:07:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3a972356_ec5d2b6d",
       "range": {
         "startLine": 585,
         "startChar": 13,
