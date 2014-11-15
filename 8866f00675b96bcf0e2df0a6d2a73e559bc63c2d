@@ -1,0 +1,186 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5ad69740_4d10196d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1001027
+      },
+      "writtenOn": "2014-11-15T13:47:51Z",
+      "side": 1,
+      "message": "CHROMIUM: s5p-mfc:",
+      "revId": "8866f00675b96bcf0e2df0a6d2a73e559bc63c2d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9af48fd2_eff34101",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1001027
+      },
+      "writtenOn": "2014-11-15T13:47:51Z",
+      "side": 1,
+      "message": "releases",
+      "range": {
+        "startLine": 13,
+        "startChar": 41,
+        "endLine": 13,
+        "endChar": 48
+      },
+      "revId": "8866f00675b96bcf0e2df0a6d2a73e559bc63c2d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5ad69740_ed458574",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1001027
+      },
+      "writtenOn": "2014-11-15T13:47:51Z",
+      "side": 1,
+      "message": "So the dev-\u003equeue could be removed now?",
+      "revId": "8866f00675b96bcf0e2df0a6d2a73e559bc63c2d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9af48fd2_afed3920",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1001027
+      },
+      "writtenOn": "2014-11-15T13:47:51Z",
+      "side": 1,
+      "message": "for the hardware?",
+      "range": {
+        "startLine": 17,
+        "startChar": 0,
+        "endLine": 17,
+        "endChar": 10
+      },
+      "revId": "8866f00675b96bcf0e2df0a6d2a73e559bc63c2d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7ad99b6e_0ee8cb10",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1001027
+      },
+      "writtenOn": "2014-11-15T13:47:51Z",
+      "side": 1,
+      "message": "Please create a bug.",
+      "revId": "8866f00675b96bcf0e2df0a6d2a73e559bc63c2d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5ad69740_2d1dcd84",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1001027
+      },
+      "writtenOn": "2014-11-15T13:47:51Z",
+      "side": 1,
+      "message": "Missing sign-off line.",
+      "revId": "8866f00675b96bcf0e2df0a6d2a73e559bc63c2d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5ad69740_0d1a118d",
+        "filename": "drivers/media/platform/s5p-mfc/s5p_mfc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1001027
+      },
+      "writtenOn": "2014-11-15T13:47:51Z",
+      "side": 1,
+      "message": "Any reason not to do this in this patch?",
+      "revId": "8866f00675b96bcf0e2df0a6d2a73e559bc63c2d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9af48fd2_8ff275fa",
+        "filename": "drivers/media/platform/s5p-mfc/s5p_mfc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 964,
+      "author": {
+        "id": 1001027
+      },
+      "writtenOn": "2014-11-15T13:47:51Z",
+      "side": 1,
+      "message": "Because it is...\nWe cannot call unlock on an instance that is not owning the lock, and the comparison here does not ensure that.\nPerhaps instead we should try to acquire the lock here, delete ourselves and then release it.",
+      "revId": "8866f00675b96bcf0e2df0a6d2a73e559bc63c2d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5ad69740_ad3f7ddc",
+        "filename": "drivers/media/platform/s5p-mfc/s5p_mfc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 976,
+      "author": {
+        "id": 1001027
+      },
+      "writtenOn": "2014-11-15T13:47:51Z",
+      "side": 1,
+      "message": "This should also be under lock?",
+      "revId": "8866f00675b96bcf0e2df0a6d2a73e559bc63c2d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9af48fd2_6f087151",
+        "filename": "drivers/media/platform/s5p-mfc/s5p_mfc_ctrl.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 199,
+      "author": {
+        "id": 1001027
+      },
+      "writtenOn": "2014-11-15T13:47:51Z",
+      "side": 1,
+      "message": "Looks like you could just easily fix this here.",
+      "revId": "8866f00675b96bcf0e2df0a6d2a73e559bc63c2d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
