@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9abf2fde_e0d1185e",
+        "filename": "drivers/mfd/cros_ec_pd_update.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2014-11-16T03:35:41Z",
+      "side": 1,
+      "message": "Another way is to use the EECRESULT offset, see\nhttps://cs.corp.google.com/p#search/\u0026type\u003dcs\u0026q\u003dEECRESULT%20package:%5Echromeos_public$\n\nThis you don\u0027t need another parameter to the function, you can said:\nif (msg.result)\n  return -EECRESULT - msg.result;\nelse\n  return 0;\n\n[I wonder if cros_ec_cmd_xfer is better placed to do this operation].",
+      "revId": "a07de913792c3fd3b16c51a2eeef58dee4673a22",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
