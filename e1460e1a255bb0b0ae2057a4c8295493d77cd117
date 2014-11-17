@@ -142,6 +142,24 @@
     },
     {
       "key": {
+        "uuid": "9af48fd2_32d52ef4",
+        "filename": "drivers/media/platform/rk3288-vpu/rk3288_vpu_hw.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1114236
+      },
+      "writtenOn": "2014-11-17T10:38:37Z",
+      "side": 1,
+      "message": "he said this is for hardware to send 3 output segment size(we can use these to get output size)",
+      "parentUuid": "3ae3a320_afd65552",
+      "revId": "e1460e1a255bb0b0ae2057a4c8295493d77cd117",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9af48fd2_cf951da2",
         "filename": "drivers/media/platform/rk3288-vpu/rk3288_vpu_hw.c",
         "patchSetId": 2
@@ -206,6 +224,24 @@
       "side": 1,
       "message": "i don\u0027t quite understand this ether, i\u0027ll ask Alpha to explain this",
       "parentUuid": "9af48fd2_ef90e1b3",
+      "revId": "e1460e1a255bb0b0ae2057a4c8295493d77cd117",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3ae3a320_af9bf57c",
+        "filename": "drivers/media/platform/rk3288-vpu/rk3288_vpu_hw.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1114236
+      },
+      "writtenOn": "2014-11-17T10:38:37Z",
+      "side": 1,
+      "message": "he said these is for reference frame buffer",
+      "parentUuid": "9af48fd2_f268c6ea",
       "revId": "e1460e1a255bb0b0ae2057a4c8295493d77cd117",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
