@@ -243,6 +243,7 @@ static int rockchip_pm_add_one_domain(struct rockchip_pmu *pmu,
 	u32 id;
 	bool is_on;
 	int error;
+	unsigned int val;
 
 	error = of_property_read_u32(node, "reg", &id);
 	if (error) {
@@ -286,6 +287,11 @@ static int rockchip_pm_add_one_domain(struct rockchip_pmu *pmu,
 
 	is_on = rockchip_pmu_domain_is_on(pd);
 	pm_genpd_init(&pd->genpd, NULL, !is_on);
+
+	/* pd_gpu will be initially off */
+	regmap_read(pmu->regmap, pmu->info->pwr_offset, &val);
+	regmap_update_bits(pmu->regmap, pmu->info->pwr_offset,
+			   pd->info->pwr_mask, val | BIT(9));
 
 	for (i = 0; i < clk_cnt; i++) {
 		clk = of_clk_get(node, i);
