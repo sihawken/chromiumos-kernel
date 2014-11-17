@@ -995,6 +995,115 @@ static const struct v4l2_ioctl_ops rk3288_vpu_enc_ioctl_ops = {
 	.vidioc_unsubscribe_event = v4l2_event_unsubscribe,
 };
 
+static void rk3288_vpu_prepare_run(struct rk3288_vpu_dev *dev,
+				   struct rk3288_vpu_ctx *ctx,
+				   struct rk3288_vpu_run *run)
+{
+	/* TODO: Fill in run. */
+}
+
+static void rk3288_vpu_try_run(struct rk3288_vpu_dev *dev)
+{
+	struct rk3288_vpu_ctx *ctx = NULL;
+	unsigned long flags;
+
+	spin_lock_irqsave(&dev->irqlock, flags);
+
+	if (list_empty(&dev->ready_ctxs))
+		/* Nothing to do. */
+		goto out;
+
+	if (test_and_set_bit(VPU_RUNNING, &dev->state))
+		/*
+		* The hardware is already running. We will pick another
+		* run after we get the notification in rk3288_vpu_run_done().
+		*/
+		goto out;
+
+	ctx = list_entry(dev->ready_ctxs.next, struct rk3288_vpu_ctx, list);
+	list_del_init(&ctx->list);
+
+	set_bit(VPU_CTX_ACTIVE, &ctx->state);
+	reinit_completion(&ctx->complete);
+
+out:
+	spin_unlock_irqrestore(&dev->irqlock, flags);
+
+	if (ctx) {
+		rk3288_vpu_prepare_run(dev, ctx, &ctx->run);
+		rk3288_vpu_run(dev, &ctx->run.data);
+	}
+}
+
+static bool __rk3288_vpu_try_context_locked(struct rk3288_vpu_dev *dev,
+					    struct rk3288_vpu_ctx *ctx)
+{
+	if (!list_empty(&ctx->list))
+		/* Context already active. */
+		return false;
+
+	if (ctx->dst_queue_cnt > 0 && ctx->src_queue_cnt > 0
+	    && test_bit(VPU_CTX_STREAMING, &ctx->state)) {
+		bool try_run;
+
+		try_run = list_empty(&dev->ready_ctxs);
+		list_add_tail(&ctx->list, &dev->ready_ctxs);
+
+		return try_run;
+	}
+
+	return false;
+}
+
+void rk3288_vpu_run_done(struct rk3288_vpu_dev *dev,
+			 struct rk3288_vpu_run_data *data, int result)
+{
+	struct rk3288_vpu_run *run = container_of(data,
+					struct rk3288_vpu_run, data);
+	enum vb2_buffer_state status;
+	struct rk3288_vpu_ctx *ctx;
+	unsigned long flags;
+
+	spin_lock_irqsave(&dev->irqlock, flags);
+
+	clear_bit(VPU_RUNNING, &dev->state);
+
+	ctx = run->ctx;
+	__rk3288_vpu_try_context_locked(dev, ctx);
+
+	spin_unlock_irqrestore(&dev->irqlock, flags);
+
+	if (result)
+		status = VB2_BUF_STATE_ERROR;
+	else
+		status = VB2_BUF_STATE_DONE;
+
+	vb2_buffer_done(run->src_buf, status);
+	vb2_buffer_done(run->dst_buf, status);
+
+	clear_bit(VPU_CTX_ACTIVE, &ctx->state);
+	complete(&ctx->complete);
+
+	/* Try scheduling another run to see if we have anything left to do. */
+	rk3288_vpu_try_run(dev);
+}
+
+static void rk3288_vpu_try_context(struct rk3288_vpu_dev *dev,
+				   struct rk3288_vpu_ctx *ctx)
+{
+	bool try_run = false;
+	unsigned long flags;
+
+	spin_lock_irqsave(&dev->irqlock, flags);
+
+	try_run = __rk3288_vpu_try_context_locked(dev, ctx);
+
+	spin_unlock_irqrestore(&dev->irqlock, flags);
+
+	if (try_run)
+		rk3288_vpu_try_run(dev);
+}
+
 static int check_vb_with_fmt(struct rk3288_vpu_fmt *fmt, struct vb2_buffer *vb)
 {
 	int ret;
@@ -1116,9 +1225,6 @@ static int rk3288_vpu_buf_init(struct vb2_buffer *vb)
 		i = vb->v4l2_buf.index;
 		ctx->dst_bufs[i].b = vb;
 		ctx->dst_bufs_cnt++;
-
-		list_add_tail(&ctx->dst_bufs[i].list, &ctx->dst_queue);
-		ctx->dst_queue_cnt++;
 		break;
 
 	case V4L2_BUF_TYPE_VIDEO_OUTPUT_MPLANE:
@@ -1201,9 +1307,21 @@ static int rk3288_vpu_buf_prepare(struct vb2_buffer *vb)
 
 static int rk3288_vpu_start_streaming(struct vb2_queue *q, unsigned int count)
 {
+	struct rk3288_vpu_ctx *ctx = fh_to_ctx(q->drv_priv);
+	struct rk3288_vpu_dev *dev = ctx->dev;
+
 	vpu_debug_enter();
 
-	/* TODO */
+	if (q->type == V4L2_BUF_TYPE_VIDEO_CAPTURE_MPLANE)
+		set_bit(VPU_CTX_CAP_STREAMING, &ctx->state);
+	else if (q->type == V4L2_BUF_TYPE_VIDEO_OUTPUT_MPLANE)
+		set_bit(VPU_CTX_OUT_STREAMING, &ctx->state);
+
+	if (test_bit(VPU_CTX_CAP_STREAMING, &ctx->state)
+	    && test_bit(VPU_CTX_OUT_STREAMING, &ctx->state)) {
+		set_bit(VPU_CTX_STREAMING, &ctx->state);
+		rk3288_vpu_try_context(dev, ctx);
+	}
 
 	vpu_debug_leave();
 
@@ -1222,13 +1340,13 @@ static void rk3288_vpu_stop_streaming(struct vb2_queue *q)
 
 	switch (q->type) {
 	case V4L2_BUF_TYPE_VIDEO_CAPTURE_MPLANE:
-		/* TODO */
+		clear_bit(VPU_CTX_CAP_STREAMING, &ctx->state);
 		INIT_LIST_HEAD(&ctx->dst_queue);
 		ctx->dst_queue_cnt = 0;
 		break;
 
 	case V4L2_BUF_TYPE_VIDEO_OUTPUT_MPLANE:
-		/* TODO */
+		clear_bit(VPU_CTX_OUT_STREAMING, &ctx->state);
 		INIT_LIST_HEAD(&ctx->src_queue);
 		ctx->src_queue_cnt = 0;
 		break;
@@ -1237,15 +1355,15 @@ static void rk3288_vpu_stop_streaming(struct vb2_queue *q)
 		break;
 	}
 
+	clear_bit(VPU_CTX_STREAMING, &ctx->state);
+	list_del_init(&ctx->list);
+
 	spin_unlock_irqrestore(&dev->irqlock, flags);
 
-	vpu_debug_leave();
-}
+	if (test_bit(VPU_CTX_ACTIVE, &ctx->state))
+		wait_for_completion(&ctx->complete);
 
-static void rk3288_vpu_try_run(struct rk3288_vpu_dev *dev,
-			       struct rk3288_vpu_ctx *ctx)
-{
-	/* TODO: Put all the magic here. */
+	vpu_debug_leave();
 }
 
 static void rk3288_vpu_buf_queue(struct vb2_buffer *vb)
@@ -1288,7 +1406,8 @@ static void rk3288_vpu_buf_queue(struct vb2_buffer *vb)
 		vpu_err("unsupported buffer type (%d)\n", vq->type);
 	}
 
-	rk3288_vpu_try_run(dev, ctx);
+	if (test_bit(VPU_CTX_CAP_STREAMING, &ctx->state))
+		rk3288_vpu_try_context(dev, ctx);
 
 	vpu_debug_leave();
 }
