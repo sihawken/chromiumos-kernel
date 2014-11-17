@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3ae3a320_6c8cfb94",
+        "filename": "drivers/media/platform/rk3288-vpu/rk3288_vpu_common.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2014-11-17T08:35:05Z",
+      "side": 1,
+      "message": "I guess we don\u0027t need this structure at all now when we just pass fixed size buffer.\n\nShould we go with 128 or 255 bytes?",
+      "revId": "cb64fbc3e089379c0988080edbf725e838175869",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
