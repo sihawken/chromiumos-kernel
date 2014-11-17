@@ -133,6 +133,23 @@
     },
     {
       "key": {
+        "uuid": "3ae3a320_4c3dbfb0",
+        "filename": "drivers/media/platform/s5p-mfc/s5p_mfc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2014-11-17T02:00:12Z",
+      "side": 1,
+      "message": "Couldn\u0027t this whole logic be replaced with a simple mutex? If you need additional debugging, you can then use mutex_is_locked() for unlock of not locked mutex in s5p_mfc_hw_unlock().",
+      "revId": "8866f00675b96bcf0e2df0a6d2a73e559bc63c2d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9af48fd2_8ff275fa",
         "filename": "drivers/media/platform/s5p-mfc/s5p_mfc.c",
         "patchSetId": 1
