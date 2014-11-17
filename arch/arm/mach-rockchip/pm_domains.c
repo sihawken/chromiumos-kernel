@@ -279,13 +279,22 @@ static int rockchip_pm_add_one_domain(struct rockchip_pmu *pmu,
 	pd->genpd.detach_dev = rockchip_pd_detach_dev;
 	pd->genpd.dev_ops.start = rockchip_pd_start_dev;
 	pd->genpd.dev_ops.stop = rockchip_pd_stop_dev;
+	pm_genpd_init(&pd->genpd, NULL, false);
 
 	pd->info = pd_info;
 	pd->pmu = pmu;
 	pd->num_clks = clk_cnt;
 
 	is_on = rockchip_pmu_domain_is_on(pd);
-	pm_genpd_init(&pd->genpd, NULL, !is_on);
+	if (!is_on) {
+		error = rockchip_pd_power(pd, true);
+		if (error) {
+			dev_err(pmu->dev,
+				"failed to power on domain '%s': %d\n",
+				pd->genpd.name, error);
+			return error;
+		}
+	}
 
 	for (i = 0; i < clk_cnt; i++) {
 		clk = of_clk_get(node, i);
