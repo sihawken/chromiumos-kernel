@@ -34,6 +34,24 @@
       "revId": "f0203ee6beb84511a52665c139ef8f4e7e311e15",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "da9c4786_eabfbbd4",
+        "filename": "arch/arm/boot/dts/rk3288-veyron.dtsi",
+        "patchSetId": 2
+      },
+      "lineNbr": 732,
+      "author": {
+        "id": 1114314
+      },
+      "writtenOn": "2014-11-17T06:08:44Z",
+      "side": 1,
+      "message": "Sorry for that, I test this patch on pinky-v2 on someone else\u0027s machine, and when I upload this patch, I just test with evb but not pinky on my computer.",
+      "parentUuid": "da9c4786_ca499780",
+      "revId": "f0203ee6beb84511a52665c139ef8f4e7e311e15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
