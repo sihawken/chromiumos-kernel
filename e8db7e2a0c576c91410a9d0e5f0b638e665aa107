@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "9a42cfda_a2fea00f",
+        "filename": "drivers/iio/accel/cros_ec_accel.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2014-11-17T22:38:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7a47dbec_81defc68",
+      "revId": "e8db7e2a0c576c91410a9d0e5f0b638e665aa107",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5a44d7e8_a081b4df",
         "filename": "drivers/iio/accel/cros_ec_accel.c",
         "patchSetId": 5
@@ -30,6 +48,24 @@
       "writtenOn": "2014-11-17T22:29:59Z",
       "side": 1,
       "message": "UNKNOWN_SENSOR_NUN is -1 which is definitely less than st-\u003eaccel_num",
+      "revId": "e8db7e2a0c576c91410a9d0e5f0b638e665aa107",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7a47dbec_c1e5e4ed",
+        "filename": "drivers/iio/accel/cros_ec_accel.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2014-11-17T22:38:14Z",
+      "side": 1,
+      "message": "Correct, but idx is always \u003c\u003d st-\u003elid_angle_idx, and I check for the angle earlier. I am adding a comment.",
+      "parentUuid": "5a44d7e8_a081b4df",
       "revId": "e8db7e2a0c576c91410a9d0e5f0b638e665aa107",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
