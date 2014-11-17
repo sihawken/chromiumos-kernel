@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "5ad69740_d6237ad2",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1114236
+      },
+      "writtenOn": "2014-11-17T09:09:25Z",
+      "side": 1,
+      "message": "sorry, that was a mistake...",
+      "parentUuid": "9af48fd2_ef77c1fc",
+      "revId": "e1460e1a255bb0b0ae2057a4c8295493d77cd117",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3ae3a320_0cac57fc",
         "filename": "drivers/media/platform/rk3288-vpu/rk3288_vpu_hw.c",
         "patchSetId": 2
@@ -30,6 +48,24 @@
       "writtenOn": "2014-11-17T08:20:08Z",
       "side": 1,
       "message": "Please don\u0027t insert spaces before tabs in indentation.",
+      "revId": "e1460e1a255bb0b0ae2057a4c8295493d77cd117",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5ad69740_f6455674",
+        "filename": "drivers/media/platform/rk3288-vpu/rk3288_vpu_hw.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1114236
+      },
+      "writtenOn": "2014-11-17T09:09:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3ae3a320_0cac57fc",
       "revId": "e1460e1a255bb0b0ae2057a4c8295493d77cd117",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "9af48fd2_7213b67b",
+        "filename": "drivers/media/platform/rk3288-vpu/rk3288_vpu_hw.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1114236
+      },
+      "writtenOn": "2014-11-17T09:09:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5ad69740_1327d422",
+      "revId": "e1460e1a255bb0b0ae2057a4c8295493d77cd117",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5ad69740_f3c688d7",
         "filename": "drivers/media/platform/rk3288-vpu/rk3288_vpu_hw.c",
         "patchSetId": 2
@@ -64,6 +118,24 @@
       "writtenOn": "2014-11-17T08:20:08Z",
       "side": 1,
       "message": "What is this buffer used for?",
+      "revId": "e1460e1a255bb0b0ae2057a4c8295493d77cd117",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3ae3a320_afd65552",
+        "filename": "drivers/media/platform/rk3288-vpu/rk3288_vpu_hw.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1114236
+      },
+      "writtenOn": "2014-11-17T09:09:25Z",
+      "side": 1,
+      "message": "i don\u0027t quite understand this ether, i\u0027ll ask Alpha to explain this",
+      "parentUuid": "5ad69740_f3c688d7",
       "revId": "e1460e1a255bb0b0ae2057a4c8295493d77cd117",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -87,6 +159,24 @@
     },
     {
       "key": {
+        "uuid": "3ae3a320_8fdb997c",
+        "filename": "drivers/media/platform/rk3288-vpu/rk3288_vpu_hw.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1114236
+      },
+      "writtenOn": "2014-11-17T09:09:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9af48fd2_cf951da2",
+      "revId": "e1460e1a255bb0b0ae2057a4c8295493d77cd117",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9af48fd2_ef90e1b3",
         "filename": "drivers/media/platform/rk3288-vpu/rk3288_vpu_hw.c",
         "patchSetId": 2
@@ -98,6 +188,24 @@
       "writtenOn": "2014-11-17T08:20:08Z",
       "side": 1,
       "message": "What are these buffers used for?",
+      "revId": "e1460e1a255bb0b0ae2057a4c8295493d77cd117",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9af48fd2_f268c6ea",
+        "filename": "drivers/media/platform/rk3288-vpu/rk3288_vpu_hw.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1114236
+      },
+      "writtenOn": "2014-11-17T09:09:25Z",
+      "side": 1,
+      "message": "i don\u0027t quite understand this ether, i\u0027ll ask Alpha to explain this",
+      "parentUuid": "9af48fd2_ef90e1b3",
       "revId": "e1460e1a255bb0b0ae2057a4c8295493d77cd117",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -121,6 +229,24 @@
     },
     {
       "key": {
+        "uuid": "9af48fd2_52379201",
+        "filename": "drivers/media/platform/rk3288-vpu/rk3288_vpu_hw.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 1114236
+      },
+      "writtenOn": "2014-11-17T09:09:25Z",
+      "side": 1,
+      "message": "i don\u0027t think so, i\u0027ve ask hermen to remove this session id in vcodec_service...",
+      "parentUuid": "9af48fd2_8f9f15c0",
+      "revId": "e1460e1a255bb0b0ae2057a4c8295493d77cd117",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3ae3a320_cc7c0fe4",
         "filename": "drivers/media/platform/rk3288-vpu/rk3288_vpu_hw.c",
         "patchSetId": 2
@@ -132,6 +258,24 @@
       "writtenOn": "2014-11-17T08:20:08Z",
       "side": 1,
       "message": "Is round_down() the correct thing to use here? Isn\u0027t there a risk of overwriting the header?",
+      "revId": "e1460e1a255bb0b0ae2057a4c8295493d77cd117",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9af48fd2_12310a0b",
+        "filename": "drivers/media/platform/rk3288-vpu/rk3288_vpu_hw.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 264,
+      "author": {
+        "id": 1114236
+      },
+      "writtenOn": "2014-11-17T09:09:25Z",
+      "side": 1,
+      "message": "we use ENC_STARET_OFFSET to specify the bits cut by round_down, Alpha told me the hardware will handle this",
+      "parentUuid": "3ae3a320_cc7c0fe4",
       "revId": "e1460e1a255bb0b0ae2057a4c8295493d77cd117",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
