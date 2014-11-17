@@ -61,22 +61,26 @@
 #define to_vop(x) container_of(x, struct vop, crtc)
 #define to_vop_win(x) container_of(x, struct vop_win, base)
 
+struct vop_win_state {
+	struct list_head head;
+	struct drm_framebuffer *fb;
+	dma_addr_t yrgb_mst;
+	struct drm_pending_vblank_event *event;
+};
+
 struct vop_win {
 	struct drm_plane base;
 	const struct vop_win_data *data;
 	struct vop *vop;
 
-	uint32_t pending_yrgb_mst;
-	struct drm_framebuffer *front_fb;
-	struct drm_framebuffer *pending_fb;
-	bool enabled;
+	struct list_head pending;
+	struct vop_win_state *active;
 };
 
 struct vop {
 	struct drm_crtc crtc;
 	struct device *dev;
 	struct drm_device *drm_dev;
-	struct drm_pending_vblank_event *event;
 	unsigned int dpms;
 
 	int connector_type;
@@ -461,6 +465,43 @@ static void vop_disable(struct drm_crtc *crtc)
 	clk_disable(vop->hclk);
 }
 
+/*
+ * Caller must hold vsync_mutex.
+ */
+static struct drm_framebuffer *vop_win_last_pending_fb(struct vop_win *vop_win)
+{
+	struct vop_win_state *last;
+	struct vop_win_state *active = vop_win->active;
+
+	if (list_empty(&vop_win->pending))
+		return active ? active->fb : NULL;
+
+	last = list_last_entry(&vop_win->pending, struct vop_win_state, head);
+	return last ? last->fb : NULL;
+}
+
+/*
+ * Caller must hold vsync_mutex.
+ */
+static int vop_win_queue_fb(struct vop_win *vop_win,
+			    struct drm_framebuffer *fb, dma_addr_t yrgb_mst,
+			    struct drm_pending_vblank_event *event)
+{
+	struct vop_win_state *state;
+
+	state = kzalloc(sizeof(*state), GFP_KERNEL);
+	if (!state)
+		return -ENOMEM;
+
+	state->fb = fb;
+	state->yrgb_mst = yrgb_mst;
+	state->event = event;
+
+	list_add_tail(&state->head, &vop_win->pending);
+
+	return 0;
+}
+
 static int vop_update_plane_event(struct drm_plane *plane,
 				  struct drm_crtc *crtc,
 				  struct drm_framebuffer *fb, int crtc_x,
@@ -545,21 +586,33 @@ static int vop_update_plane_event(struct drm_plane *plane,
 	y_vir_stride = fb->pitches[0] / (fb->bits_per_pixel >> 3);
 
 	/*
-	 * Because the buffer set to vop take effect at frame start time,
-	 * we need make sure old buffer is not in use before we release
-	 * it.
-	 * reference the framebuffer, and unref it when it swap out of vop.
+	 * If this plane update changes the plane's framebuffer, (or more
+	 * precisely, if this update has a different framebuffer than the last
+	 * update), enqueue it so we can track when it completes.
+	 *
+	 * Only when we discover that this update has completed, can we
+	 * unreference any previous framebuffers.
 	 */
 	mutex_lock(&vop->vsync_mutex);
-	if (fb != vop_win->front_fb) {
+	if (fb != vop_win_last_pending_fb(vop_win)) {
+		ret = drm_vblank_get(plane->dev, vop->pipe);
+		if (ret) {
+			DRM_ERROR("failed to get vblank, %d\n", ret);
+			mutex_unlock(&vop->vsync_mutex);
+			return ret;
+		}
+
 		drm_framebuffer_reference(fb);
-		if (vop_win->pending_fb)
-			drm_framebuffer_unreference(vop_win->pending_fb);
-		vop_win->pending_fb = fb;
-		vop_win->pending_yrgb_mst = yrgb_mst;
+
+		ret = vop_win_queue_fb(vop_win, fb, yrgb_mst, event);
+		if (ret) {
+			drm_vblank_put(plane->dev, vop->pipe);
+			mutex_unlock(&vop->vsync_mutex);
+			return ret;
+		}
+
 		vop->vsync_work_pending = true;
 	}
-	vop_win->enabled = true;
 	mutex_unlock(&vop->vsync_mutex);
 
 	spin_lock(&vop->reg_lock);
@@ -626,22 +679,28 @@ static int vop_disable_plane(struct drm_plane *plane)
 	struct vop_win *vop_win = to_vop_win(plane);
 	const struct vop_win_data *win = vop_win->data;
 	struct vop *vop;
+	int ret;
 
-	if (!plane->crtc || !vop_win->enabled)
+	if (!plane->crtc)
 		return 0;
 
 	vop = to_vop(plane->crtc);
 
-	/*
-	 * clear the pending framebuffer and set vsync_work_pending true,
-	 * so that the framebuffer will unref at the next vblank.
-	 */
-	mutex_lock(&vop->vsync_mutex);
-	if (vop_win->pending_fb) {
-		drm_framebuffer_unreference(vop_win->pending_fb);
-		vop_win->pending_fb = NULL;
+	ret = drm_vblank_get(plane->dev, vop->pipe);
+	if (ret) {
+		DRM_ERROR("failed to get vblank, %d\n", ret);
+		return ret;
 	}
-	vop_win->enabled = false;
+
+	mutex_lock(&vop->vsync_mutex);
+
+	ret = vop_win_queue_fb(vop_win, NULL, 0, NULL);
+	if (ret) {
+		drm_vblank_put(plane->dev, vop->pipe);
+		mutex_unlock(&vop->vsync_mutex);
+		return ret;
+	}
+
 	vop->vsync_work_pending = true;
 	mutex_unlock(&vop->vsync_mutex);
 
@@ -878,12 +937,9 @@ static int vop_crtc_page_flip(struct drm_crtc *crtc,
 			      struct drm_pending_vblank_event *event,
 			      uint32_t page_flip_flags)
 {
-	struct drm_device *dev = crtc->dev;
 	struct vop *vop = to_vop(crtc);
 	struct drm_framebuffer *old_fb = crtc->primary->fb;
-	int pipe = vop->pipe;
 	int ret;
-	unsigned long flags;
 
 	/* when the page flip is requested, crtc's dpms should be on */
 	if (vop->dpms > DRM_MODE_DPMS_ON) {
@@ -891,53 +947,31 @@ static int vop_crtc_page_flip(struct drm_crtc *crtc,
 		return 0;
 	}
 
-	ret = drm_vblank_get(dev, pipe);
-	if (ret) {
-		DRM_DEBUG("failed to acquire vblank counter\n");
-		return ret;
-	}
-
-	spin_lock_irqsave(&dev->event_lock, flags);
-	if (vop->event) {
-		spin_unlock_irq(&dev->event_lock);
-		drm_vblank_put(dev, pipe);
-		DRM_ERROR("already pending flip!\n");
-		return -EBUSY;
-	}
-	vop->event = event;
-	spin_unlock_irqrestore(&dev->event_lock, flags);
-
 	crtc->primary->fb = fb;
 
 	ret = vop_update_primary_plane(crtc, event);
-	if (ret) {
+	if (ret)
 		crtc->primary->fb = old_fb;
-
-		spin_lock_irqsave(&dev->event_lock, flags);
-		vop->event = NULL;
-		spin_unlock_irqrestore(&dev->event_lock, flags);
-
-		drm_vblank_put(dev, pipe);
-	}
 
 	return ret;
 }
 
-static void vop_finish_pageflip(struct drm_crtc *crtc)
+static void vop_win_state_complete(struct vop_win *vop_win,
+				   struct vop_win_state *state)
 {
-	struct vop *vop = to_vop(crtc);
-	struct drm_device *drm = vop->drm_dev;
+	struct vop *vop = vop_win->vop;
+	struct drm_crtc *crtc = &vop->crtc;
+	struct drm_device *drm = crtc->dev;
 	unsigned long flags;
 
-	spin_lock_irqsave(&drm->event_lock, flags);
-
-	if (vop->event) {
-		drm_send_vblank_event(drm, -1, vop->event);
-		drm_vblank_put(drm, vop->pipe);
-		vop->event = NULL;
+	if (state->event) {
+		spin_lock_irqsave(&drm->event_lock, flags);
+		drm_send_vblank_event(drm, -1, state->event);
+		spin_unlock_irqrestore(&drm->event_lock, flags);
 	}
 
-	spin_unlock_irqrestore(&drm->event_lock, flags);
+	list_del(&state->head);
+	drm_vblank_put(crtc->dev, vop->pipe);
 }
 
 static void vop_crtc_destroy(struct drm_crtc *crtc)
@@ -952,18 +986,19 @@ static const struct drm_crtc_funcs vop_crtc_funcs = {
 	.set_property = drm_atomic_crtc_set_property
 };
 
-static bool vop_win_state_is_active(struct vop_win *vop_win)
+static bool vop_win_state_is_active(struct vop_win *vop_win,
+				    struct vop_win_state *state)
 {
 	bool active = false;
 
-	if (vop_win->enabled && vop_win->pending_fb) {
+	if (state->fb) {
 		dma_addr_t yrgb_mst;
 
 		/* check yrgb_mst to tell if pending_fb is now front */
 		yrgb_mst = VOP_WIN_GET_YRGBADDR(vop_win->vop, vop_win->data);
 
-		active = (yrgb_mst == vop_win->pending_yrgb_mst);
-	} else if (!vop_win->enabled && vop_win->front_fb) {
+		active = (yrgb_mst == state->yrgb_mst);
+	} else {
 		bool enabled;
 
 		/* if enable bit is clear, plane is now disabled */
@@ -975,33 +1010,51 @@ static bool vop_win_state_is_active(struct vop_win *vop_win)
 	return active;
 }
 
+static void vop_win_state_destroy(struct vop_win_state *state)
+{
+	struct drm_framebuffer *fb = state->fb;
+
+	if (fb)
+		drm_framebuffer_unreference(fb);
+
+	kfree(state);
+}
+
 static void vop_win_update_state(struct vop_win *vop_win)
 {
-	struct vop *vop = vop_win->vop;
-	struct drm_crtc *crtc = &vop->crtc;
+	struct vop_win_state *state, *n, *new_active = NULL;
 
 	/* Check if any pending states are now active */
-	if (!vop_win_state_is_active(vop_win))
+	list_for_each_entry(state, &vop_win->pending, head)
+		if (vop_win_state_is_active(vop_win, state)) {
+			new_active = state;
+			break;
+		}
+
+	if (!new_active)
 		return;
 
-	if (vop_win->front_fb)
-		drm_framebuffer_unreference(vop_win->front_fb);
-	vop_win->front_fb = vop_win->pending_fb;
-	vop_win->pending_fb = NULL;
+	/*
+	 * Destroy any 'skipped' pending states - states that were queued
+	 * before the newly active state.
+	 */
+	list_for_each_entry_safe(state, n, &vop_win->pending, head) {
+		if (state == new_active)
+			break;
+		vop_win_state_complete(vop_win, state);
+		vop_win_state_destroy(state);
+	}
 
-	/* If primary plane flip complete, send event to userspace */
-	if (vop_win->data->type == DRM_PLANE_TYPE_PRIMARY)
-		vop_finish_pageflip(crtc);
+	vop_win_state_complete(vop_win, new_active);
+
+	if (vop_win->active)
+		vop_win_state_destroy(vop_win->active);
+	vop_win->active = new_active;
 }
 
 static bool vop_win_has_pending_state(struct vop_win *vop_win)
 {
-	if (vop_win->enabled && !vop_win->pending_fb)
-		return false;
-	if (!vop_win->enabled && !vop_win->front_fb)
-		return false;
-
-	return true;
+	return !list_empty(&vop_win->pending);
 }
 
 static irqreturn_t vop_isr_thread(int irq, void *data)
@@ -1283,6 +1336,7 @@ static void vop_win_init(struct vop *vop)
 
 		vop_win->data = win_data;
 		vop_win->vop = vop;
+		INIT_LIST_HEAD(&vop_win->pending);
 	}
 }
 
