@@ -16,6 +16,24 @@
       "revId": "cb64fbc3e089379c0988080edbf725e838175869",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9af48fd2_f21e8686",
+        "filename": "drivers/media/platform/rk3288-vpu/rk3288_vpu_common.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1114236
+      },
+      "writtenOn": "2014-11-17T09:08:08Z",
+      "side": 1,
+      "message": "just confirm with Alpha, he would passes hdr_size though v4l2 ctrl, and i could get it from run data. so i\u0027ll remove this struct.",
+      "parentUuid": "3ae3a320_6c8cfb94",
+      "revId": "cb64fbc3e089379c0988080edbf725e838175869",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
