@@ -3225,8 +3225,22 @@ int kbase_device_runtime_resume(struct device *dev)
 #ifdef CONFIG_PM_RUNTIME
 static int kbase_device_runtime_idle(struct device *dev)
 {
-	/* Avoid pm_runtime_suspend being called */
-	return 1;
+	struct kbase_device *kbdev = to_kbase_device(dev);
+
+	if (!kbdev)
+		return -ENODEV;
+
+	if (!kbdev->pm.callback_power_runtime_on &&
+	    !kbdev->pm.callback_power_runtime_on) {
+		/*
+		 * Avoid pm_runtime_suspend being called
+		 * if platform did not provide runtime
+		 * callbacks
+		 */
+		return 1;
+	}
+
+	return 0;
 }
 #endif /* CONFIG_PM_RUNTIME */
 
