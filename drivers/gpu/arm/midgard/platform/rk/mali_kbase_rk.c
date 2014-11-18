@@ -7,11 +7,11 @@
  */
 
 #include <linux/of.h>
+#include <linux/pm_runtime.h>
 #include <linux/regulator/driver.h>
-
 #include "mali_kbase_rk.h"
 
-static int kbase_rk_power_on_callback(struct kbase_device *kbdev)
+static int kbase_rk_power_on(struct kbase_device *kbdev)
 {
 	int ret;
 	struct kbase_rk *kbase_rk = kbdev->platform_context;
@@ -39,7 +39,7 @@ static int kbase_rk_power_on_callback(struct kbase_device *kbdev)
 	return 0;
 }
 
-static void kbase_rk_power_off_callback(struct kbase_device *kbdev)
+static void kbase_rk_power_off(struct kbase_device *kbdev)
 {
 	struct kbase_rk *kbase_rk = kbdev->platform_context;
 
@@ -52,9 +52,56 @@ static void kbase_rk_power_off_callback(struct kbase_device *kbdev)
 	KBASE_TIMELINE_GPU_POWER(kbdev, 0);
 }
 
+static int kbase_rk_power_on_callback(struct kbase_device *kbdev)
+{
+	if (pm_runtime_enabled(kbdev->dev)) {
+		return pm_runtime_get_sync(kbdev->dev);
+	else
+		return kbase_rk_power_on(kbdev);
+}
+
+static void kbase_rk_power_off_callback(struct kbase_device *kbdev)
+{
+	if (pm_runtime_enabled(kbdev->dev))
+		pm_runtime_put_sync(kbdev->dev);
+	else
+		kbase_rk_power_off(kbdev);
+}
+
+static int kbase_rk_rt_power_on_callback(struct kbase_device *kbdev)
+{
+	return kbase_rk_power_on(kbdev);
+}
+
+static void kbase_rk_rt_power_off_callback(struct kbase_device *kbdev)
+{
+	kbase_rk_power_off(kbdev);
+}
+
+static mali_error kbase_rk_power_runtime_init_callback(
+		struct kbase_device *kbdev)
+{
+	kbase_rk_power_on(kbdev);
+	pm_runtime_set_active(kbdev->dev);
+	pm_runtime_enable(kbdev->dev);
+
+	return MALI_ERROR_NONE;
+}
+
+static void kbase_rk_power_runtime_term_callback(
+		struct kbase_device *kbdev)
+{
+	pm_runtime_disable(kbdev->dev);
+}
+
 static kbase_pm_callback_conf kbase_rk_pm_callbacks = {
 	.power_on_callback = kbase_rk_power_on_callback,
 	.power_off_callback = kbase_rk_power_off_callback,
+
+	.power_runtime_init_callback = kbase_rk_power_runtime_init_callback,
+	.power_runtime_term_callback = kbase_rk_power_runtime_term_callback,
+	.power_runtime_on_callback = kbase_rk_rt_power_on_callback,
+	.power_runtime_off_callback = kbase_rk_rt_power_off_callback,
 };
 
 int kbase_platform_early_init(void)
