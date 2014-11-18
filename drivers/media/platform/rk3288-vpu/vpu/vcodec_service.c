@@ -234,25 +234,6 @@ static struct vcodec_srv_inf *g_vpu_service  = NULL;
 #define VCODEC_TIMEOUT_DELAY		(2 * HZ)	/* 2s */
 #define VCODEC_SIMULATE_DELAY		msecs_to_jiffies(15)
 
-static int vcodec_get_clk(struct vcodec_srv_inf *psrv)
-{
-	psrv->aclk_vcodec = devm_clk_get(psrv->dev, "aclk_vcodec");
-	if (IS_ERR(psrv->aclk_vcodec)) {
-		dev_err(psrv->dev, "failed on clk_get aclk_vcodec\n");
-		goto err_get_clk;
-	}
-
-	psrv->hclk_vcodec = devm_clk_get(psrv->dev, "hclk_vcodec");
-	if (IS_ERR(psrv->hclk_vcodec)) {
-		dev_err(psrv->dev, "failed on clk_get hclk_vcodec\n");
-		goto err_get_clk;
-	}
-
-	return 0;
-err_get_clk:
-	return -EINVAL;
-}
-
 static void vpu_reset(struct vcodec_srv_inf *psrv)
 {
 #if defined(CONFIG_ARCH_RK30)
@@ -328,10 +309,10 @@ static void vpu_service_dump(struct vcodec_srv_inf *psrv)
 static void vcodec_service_power_off(struct vcodec_srv_inf *psrv)
 {
 	int total_running;
-	if (!psrv->enabled)
-		return;
 
+	BUG_ON(!psrv->enabled);
 	psrv->enabled = false;
+
 	total_running = atomic_read(&psrv->total_running);
 	if (total_running) {
 		pr_alert("alert: power off when %d task running!!\n",
@@ -343,10 +324,12 @@ static void vcodec_service_power_off(struct vcodec_srv_inf *psrv)
 
 	pr_info("%s: power off...", dev_name(psrv->dev));
 
-	pm_runtime_suspend(psrv->dev);
+	pm_runtime_put_sync(psrv->dev);
+
 	udelay(10);
-	clk_disable_unprepare(psrv->hclk_vcodec);
-	clk_disable_unprepare(psrv->aclk_vcodec);
+
+	clk_disable(psrv->hclk_vcodec);
+	clk_disable(psrv->aclk_vcodec);
 
 	pr_info("done\n");
 }
@@ -375,24 +358,17 @@ static void vcodec_power_off_work(struct work_struct *work_s)
 
 static void vcodec_service_power_on(struct vcodec_srv_inf *pservice)
 {
-	/* TODO: auto power off after power on
-	static ktime_t last;
-	ktime_t now = ktime_get();
-	if (ktime_to_ns(ktime_sub(now, last)) > NSEC_PER_SEC) {
-		cancel_delayed_work_sync(&pservice->power_off_work);
-		vcodec_queue_power_off_work(pservice);
-		last = now;
-	} */
-	if (pservice->enabled)
-		return;
-
+	BUG_ON(pservice->enabled);
 	pservice->enabled = true;
+
 	pr_info("%s: power on\n", dev_name(pservice->dev));
 
-	clk_prepare_enable(pservice->aclk_vcodec);
-	clk_prepare_enable(pservice->hclk_vcodec);
+	clk_enable(pservice->aclk_vcodec);
+	clk_enable(pservice->hclk_vcodec);
+
 	udelay(10);
-	pm_runtime_resume(pservice->dev);
+
+	pm_runtime_get_sync(pservice->dev);
 }
 
 static struct vcodec_reg *reg_init(struct vcodec_srv_inf *psrv,
@@ -787,55 +763,56 @@ static void vcodec_iommu_cleanup(struct vcodec_srv_inf *psrv)
 
 int vcodec_hw_probe(struct platform_device *pdev)
 {
-	int ret = 0;
-	struct resource *res = NULL;
 	struct device *dev = &pdev->dev;
-	void __iomem *regs = NULL;
-	struct device_node *np = pdev->dev.of_node;
-	struct vcodec_srv_inf *psrv =
-	    devm_kzalloc(dev, sizeof(struct vcodec_srv_inf), GFP_KERNEL);
-	char *prop = (char *)dev_name(dev);
+	struct vcodec_srv_inf *psrv;
+	struct resource *res;
+	void __iomem *regs;
+	int ret;
 
 	pr_info("probe device %s\n", dev_name(dev));
 
-	of_property_read_string(np, "name", (const char **)&prop);
-	dev_set_name(dev, prop);
+	psrv = devm_kzalloc(dev, sizeof(*psrv), GFP_KERNEL);
 
+	INIT_DELAYED_WORK(&psrv->power_off_work, vcodec_power_off_work);
 	INIT_LIST_HEAD(&psrv->waiting);
 	INIT_LIST_HEAD(&psrv->running);
 	INIT_LIST_HEAD(&psrv->done);
 	INIT_LIST_HEAD(&psrv->session);
 	mutex_init(&psrv->lock);
-	psrv->reg_codec = NULL;
-	psrv->reg_pproc = NULL;
 	atomic_set(&psrv->total_running, 0);
-	psrv->enabled = false;
 	psrv->dev = dev;
 
-	ret = vcodec_get_clk(psrv);
-	if (ret)
-		goto err;
+	psrv->aclk_vcodec = devm_clk_get(psrv->dev, "aclk_vcodec");
+	if (IS_ERR(psrv->aclk_vcodec)) {
+		dev_err(psrv->dev, "failed on clk_get aclk_vcodec\n");
+		return PTR_ERR(psrv->aclk_vcodec);
+	}
 
-	INIT_DELAYED_WORK(&psrv->power_off_work, vcodec_power_off_work);
+	psrv->hclk_vcodec = devm_clk_get(psrv->dev, "hclk_vcodec");
+	if (IS_ERR(psrv->hclk_vcodec)) {
+		dev_err(psrv->dev, "failed on clk_get hclk_vcodec\n");
+		return PTR_ERR(psrv->hclk_vcodec);
+	}
 
-	dev_pm_domain_attach(dev, true);
+	res = platform_get_resource(pdev, IORESOURCE_MEM, 0);
+	regs = devm_ioremap_resource(psrv->dev, res);
+	if (IS_ERR(regs))
+		return PTR_ERR(regs);
+
+	clk_prepare(psrv->aclk_vcodec);
+	clk_prepare(psrv->hclk_vcodec);
+
+	pm_runtime_set_autosuspend_delay(dev, 100);
+	pm_runtime_use_autosuspend(dev);
 	pm_runtime_enable(dev);
 	vcodec_service_power_on(psrv);
 
 	mdelay(1);
 
-	res = platform_get_resource(pdev, IORESOURCE_MEM, 0);
-
-	regs = devm_ioremap_resource(psrv->dev, res);
-	if (IS_ERR(regs)) {
-		ret = PTR_ERR(regs);
-		goto err;
-	}
-
 	ret = vpu_service_check_hw(psrv, regs);
 	if (ret < 0) {
 		dev_err(psrv->dev, "error: hw info check failed\n");
-		goto err;
+		goto err_power;
 	}
 
 	/* define regs address. */
@@ -855,41 +832,6 @@ int vcodec_hw_probe(struct platform_device *pdev)
 
 	psrv->enc_dev.hwregs = (u32 *)((u8 *)regs + psrv->hw_info->enc_offset);
 
-	psrv->irq_enc = platform_get_irq_byname(pdev, "vepu");
-	if (psrv->irq_enc < 0) {
-		dev_err(psrv->dev, "cannot find IRQ encoder\n");
-		ret = -ENXIO;
-		goto err;
-	}
-
-	ret =
-	    devm_request_threaded_irq(psrv->dev, psrv->irq_enc,
-				      vepu_irq, vepu_isr, 0,
-				      dev_name(psrv->dev),
-				      (void *)psrv);
-	if (ret) {
-		dev_err(psrv->dev, "error: can't request vepu irq %d\n",
-			psrv->irq_enc);
-		goto err;
-	}
-
-	psrv->irq_dec = platform_get_irq_byname(pdev, "vdpu");
-	if (psrv->irq_dec < 0) {
-		dev_err(psrv->dev, "cannot find IRQ decoder\n");
-		ret = -ENXIO;
-		goto err;
-	}
-
-	ret =
-	    devm_request_threaded_irq(psrv->dev, psrv->irq_dec, vdpu_irq,
-				      vdpu_isr, 0, dev_name(psrv->dev),
-				      (void *)psrv);
-	if (ret) {
-		dev_err(psrv->dev, "error: can't request vdpu irq %d\n",
-			psrv->irq_dec);
-		goto err;
-	}
-
 	atomic_set(&psrv->dec_dev.irq_count_codec, 0);
 	atomic_set(&psrv->dec_dev.irq_count_pp, 0);
 	atomic_set(&psrv->enc_dev.irq_count_codec, 0);
@@ -899,22 +841,59 @@ int vcodec_hw_probe(struct platform_device *pdev)
 	pr_info("vcodec_iommu_init\n");
 	ret = vcodec_iommu_init(psrv);
 	if (IS_ERR(ERR_PTR(ret)))
-		goto err;
+		goto err_power;
 #endif
 
 	/* TODO: vpu service structure need to be link to v4l2 private data
 	platform_set_drvdata(pdev, psrv);*/
 	g_vpu_service = psrv;
 
+	psrv->irq_enc = platform_get_irq_byname(pdev, "vepu");
+	if (psrv->irq_enc < 0) {
+		dev_err(psrv->dev, "cannot find IRQ encoder\n");
+		ret = -ENXIO;
+		goto err_iommu;
+	}
+
+	ret = devm_request_threaded_irq(psrv->dev, psrv->irq_enc, vepu_irq,
+					vepu_isr, 0, dev_name(psrv->dev),
+					(void *)psrv);
+	if (ret) {
+		dev_err(psrv->dev, "error: can't request vepu irq %d\n",
+			psrv->irq_enc);
+		goto err_iommu;
+	}
+
+	psrv->irq_dec = platform_get_irq_byname(pdev, "vdpu");
+	if (psrv->irq_dec < 0) {
+		dev_err(psrv->dev, "cannot find IRQ decoder\n");
+		ret = -ENXIO;
+		goto err_iommu;
+	}
+
+	ret = devm_request_threaded_irq(psrv->dev, psrv->irq_dec, vdpu_irq,
+					vdpu_isr, 0, dev_name(psrv->dev),
+					(void *)psrv);
+	if (ret) {
+		dev_err(psrv->dev, "error: can't request vdpu irq %d\n",
+			psrv->irq_dec);
+		goto err_iommu;
+	}
+
 	vcodec_service_power_off(psrv);
 
 	pr_info("all done\n");
 	return 0;
-err:
+
+err_iommu:
+	vcodec_iommu_cleanup(psrv);
+err_power:
 	vcodec_service_power_off(psrv);
 	pm_runtime_disable(dev);
-	dev_pm_domain_detach(dev, false);
-	return -EPROBE_DEFER;
+	clk_unprepare(psrv->hclk_vcodec);
+	clk_unprepare(psrv->aclk_vcodec);
+
+	return ret;
 }
 
 void vcodec_hw_remove(struct platform_device *pdev)
@@ -931,7 +910,10 @@ void vcodec_hw_remove(struct platform_device *pdev)
 
 	vcodec_service_power_off(psrv);
 	pm_runtime_disable(psrv->dev);
-	dev_pm_domain_detach(psrv->dev, false);
+
+	clk_unprepare(psrv->hclk_vcodec);
+	clk_unprepare(psrv->aclk_vcodec);
+
 	g_vpu_service = NULL;
 }
 
