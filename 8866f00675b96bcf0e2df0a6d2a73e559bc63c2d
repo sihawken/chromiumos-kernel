@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "5ad69740_5051d29f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1002450
+      },
+      "writtenOn": "2014-11-18T03:30:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5ad69740_4d10196d",
+      "revId": "8866f00675b96bcf0e2df0a6d2a73e559bc63c2d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9af48fd2_eff34101",
         "filename": "/COMMIT_MSG",
         "patchSetId": 1
@@ -30,6 +48,30 @@
       "writtenOn": "2014-11-15T13:47:51Z",
       "side": 1,
       "message": "releases",
+      "range": {
+        "startLine": 13,
+        "startChar": 41,
+        "endLine": 13,
+        "endChar": 48
+      },
+      "revId": "8866f00675b96bcf0e2df0a6d2a73e559bc63c2d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3ae3a320_cc5e4fe6",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1002450
+      },
+      "writtenOn": "2014-11-18T03:30:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9af48fd2_eff34101",
       "range": {
         "startLine": 13,
         "startChar": 41,
@@ -59,6 +101,24 @@
     },
     {
       "key": {
+        "uuid": "5ad69740_f0aafe18",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1002450
+      },
+      "writtenOn": "2014-11-18T03:30:36Z",
+      "side": 1,
+      "message": "It is still used for wait for the completion of some command. (i.e., wait_for_done_dev(....)).",
+      "parentUuid": "5ad69740_ed458574",
+      "revId": "8866f00675b96bcf0e2df0a6d2a73e559bc63c2d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9af48fd2_afed3920",
         "filename": "/COMMIT_MSG",
         "patchSetId": 1
@@ -70,6 +130,30 @@
       "writtenOn": "2014-11-15T13:47:51Z",
       "side": 1,
       "message": "for the hardware?",
+      "range": {
+        "startLine": 17,
+        "startChar": 0,
+        "endLine": 17,
+        "endChar": 10
+      },
+      "revId": "8866f00675b96bcf0e2df0a6d2a73e559bc63c2d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5ad69740_70d16ed9",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1002450
+      },
+      "writtenOn": "2014-11-18T03:30:36Z",
+      "side": 1,
+      "message": "It\u0027s actually the hardware lock. Thanks.",
+      "parentUuid": "9af48fd2_afed3920",
       "range": {
         "startLine": 17,
         "startChar": 0,
@@ -99,6 +183,24 @@
     },
     {
       "key": {
+        "uuid": "3ae3a320_0c45770c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1002450
+      },
+      "writtenOn": "2014-11-18T03:30:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7ad99b6e_0ee8cb10",
+      "revId": "8866f00675b96bcf0e2df0a6d2a73e559bc63c2d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5ad69740_2d1dcd84",
         "filename": "/COMMIT_MSG",
         "patchSetId": 1
@@ -110,6 +212,24 @@
       "writtenOn": "2014-11-15T13:47:51Z",
       "side": 1,
       "message": "Missing sign-off line.",
+      "revId": "8866f00675b96bcf0e2df0a6d2a73e559bc63c2d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9af48fd2_2f0dc9d6",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1002450
+      },
+      "writtenOn": "2014-11-18T03:30:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5ad69740_2d1dcd84",
       "revId": "8866f00675b96bcf0e2df0a6d2a73e559bc63c2d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -133,6 +253,24 @@
     },
     {
       "key": {
+        "uuid": "3ae3a320_ecbc6b94",
+        "filename": "drivers/media/platform/s5p-mfc/s5p_mfc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1002450
+      },
+      "writtenOn": "2014-11-18T03:30:36Z",
+      "side": 1,
+      "message": "This is the original logic. I don\u0027t want to change too much things at one time and it would be esier to identify the CL with issues.",
+      "parentUuid": "5ad69740_0d1a118d",
+      "revId": "8866f00675b96bcf0e2df0a6d2a73e559bc63c2d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3ae3a320_4c3dbfb0",
         "filename": "drivers/media/platform/s5p-mfc/s5p_mfc.c",
         "patchSetId": 1
@@ -144,6 +282,24 @@
       "writtenOn": "2014-11-17T02:00:12Z",
       "side": 1,
       "message": "Couldn\u0027t this whole logic be replaced with a simple mutex? If you need additional debugging, you can then use mutex_is_locked() for unlock of not locked mutex in s5p_mfc_hw_unlock().",
+      "revId": "8866f00675b96bcf0e2df0a6d2a73e559bc63c2d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5ad69740_9003ba7d",
+        "filename": "drivers/media/platform/s5p-mfc/s5p_mfc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1002450
+      },
+      "writtenOn": "2014-11-18T03:30:36Z",
+      "side": 1,
+      "message": "I read the mutex.h and it said only the owner task can release the mutex. \n\nBut this is not how we use the hw_lock. We may lock it when someone calls QBUF from the userspace and release it in the interrupt handler \"s5p_mfc_irq\". I think they are two different task in the kernel.",
+      "parentUuid": "3ae3a320_4c3dbfb0",
       "revId": "8866f00675b96bcf0e2df0a6d2a73e559bc63c2d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -167,6 +323,24 @@
     },
     {
       "key": {
+        "uuid": "3ae3a320_ece34bb3",
+        "filename": "drivers/media/platform/s5p-mfc/s5p_mfc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 964,
+      "author": {
+        "id": 1002450
+      },
+      "writtenOn": "2014-11-18T03:30:36Z",
+      "side": 1,
+      "message": "Thanks. I will try to fix the issue later.\n\nI added these TODO\u0027s to reminder me I need to think/work on it later. I should keep them locally.",
+      "parentUuid": "9af48fd2_8ff275fa",
+      "revId": "8866f00675b96bcf0e2df0a6d2a73e559bc63c2d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5ad69740_ad3f7ddc",
         "filename": "drivers/media/platform/s5p-mfc/s5p_mfc.c",
         "patchSetId": 1
@@ -184,6 +358,24 @@
     },
     {
       "key": {
+        "uuid": "5ad69740_70bbae48",
+        "filename": "drivers/media/platform/s5p-mfc/s5p_mfc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 976,
+      "author": {
+        "id": 1002450
+      },
+      "writtenOn": "2014-11-18T03:30:36Z",
+      "side": 1,
+      "message": "Acknowledged.",
+      "parentUuid": "5ad69740_ad3f7ddc",
+      "revId": "8866f00675b96bcf0e2df0a6d2a73e559bc63c2d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9af48fd2_6f087151",
         "filename": "drivers/media/platform/s5p-mfc/s5p_mfc_ctrl.c",
         "patchSetId": 1
@@ -195,6 +387,24 @@
       "writtenOn": "2014-11-15T13:47:51Z",
       "side": 1,
       "message": "Looks like you could just easily fix this here.",
+      "revId": "8866f00675b96bcf0e2df0a6d2a73e559bc63c2d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3ae3a320_acdd43ea",
+        "filename": "drivers/media/platform/s5p-mfc/s5p_mfc_ctrl.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 199,
+      "author": {
+        "id": 1002450
+      },
+      "writtenOn": "2014-11-18T03:30:36Z",
+      "side": 1,
+      "message": "I would prefer to do that in another CL. Since it is not related to this fix.\nI will remove the TODO, keep it locally and fix it later.",
+      "parentUuid": "9af48fd2_6f087151",
       "revId": "8866f00675b96bcf0e2df0a6d2a73e559bc63c2d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
