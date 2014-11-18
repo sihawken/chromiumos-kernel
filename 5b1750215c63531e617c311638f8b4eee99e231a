@@ -1,0 +1,106 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9a1baf06_abf7619b",
+        "filename": "drivers/i2c/busses/i2c-rk3x.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 434,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2014-11-18T17:21:55Z",
+      "side": 1,
+      "message": "You didn\u0027t carry forward Max\u0027s function comment here.  I carried it forward and adapted it.",
+      "revId": "5b1750215c63531e617c311638f8b4eee99e231a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9a1baf06_0bdc4d24",
+        "filename": "drivers/i2c/busses/i2c-rk3x.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 569,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2014-11-18T17:21:55Z",
+      "side": 1,
+      "message": "This was actually wrong in the past.  Should have been \u003e, not \u003e\u003d (right?)",
+      "revId": "5b1750215c63531e617c311638f8b4eee99e231a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9a1baf06_cbe5f5ed",
+        "filename": "drivers/i2c/busses/i2c-rk3x.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 573,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2014-11-18T17:21:55Z",
+      "side": 1,
+      "message": "In Max\u0027s change he made a \"best effort\".\n\n...note that we could try to rebalance low vs. high in this case, but I doubt we\u0027ll ever actually hit it so let\u0027s just keep the code simple.",
+      "revId": "5b1750215c63531e617c311638f8b4eee99e231a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9a1baf06_4bd2450d",
+        "filename": "drivers/i2c/busses/i2c-rk3x.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 584,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2014-11-18T17:21:55Z",
+      "side": 1,
+      "message": "The double star here has meaning for auto-generating documentation.",
+      "revId": "5b1750215c63531e617c311638f8b4eee99e231a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5a2db728_bb1a4fd7",
+        "filename": "drivers/i2c/busses/i2c-rk3x.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 594,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2014-11-18T17:21:55Z",
+      "side": 1,
+      "message": "Fixed word wrap.",
+      "revId": "5b1750215c63531e617c311638f8b4eee99e231a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9a1baf06_0b03ede8",
+        "filename": "drivers/i2c/busses/i2c-rk3x.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 596,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2014-11-18T17:21:55Z",
+      "side": 1,
+      "message": "It shouldn\u0027t be a surprise that you need to enable a clock around a register write.  Removed the comment.",
+      "revId": "5b1750215c63531e617c311638f8b4eee99e231a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
