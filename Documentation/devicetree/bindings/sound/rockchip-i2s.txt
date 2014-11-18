@@ -20,7 +20,8 @@ Required properties:
 - clocks: a list of phandle + clock-specifer pairs, one for each entry in clock-names.
 - clock-names: should contain followings:
    - "i2s_hclk": clock for I2S BUS
-   - "i2s_clk" : clock for I2S controller
+   - "i2s_clkm" : work clock output for codec
+   - "i2s_clko" : work clock generate for controller
 
 Example for rk3288 I2S controller:
 
@@ -32,6 +33,6 @@ i2s@ff890000 {
 	#size-cells = <0>;
 	dmas = <&pdma1 0>, <&pdma1 1>;
 	dma-names = "tx", "rx";
-	clock-names = "i2s_hclk", "i2s_clk";
-	clocks = <&cru HCLK_I2S0>, <&cru SCLK_I2S0>;
+	clocks = <&cru HCLK_I2S0>, <&cru SCLK_I2S0>, <&cru SCLK_I2S0_CLKOUT>;
+	clock-names = "i2s_hclk", "i2s_clkm", "i2s_clko";
 };
