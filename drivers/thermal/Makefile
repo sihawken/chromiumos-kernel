@@ -38,3 +38,4 @@ obj-$(CONFIG_TEGRA_SOCTHERM)	+= tegra_soctherm.o tegra_soctherm_fuse.o
 obj-$(CONFIG_TEGRA124_SOCTHERM)	+= tegra124_soctherm.o
 obj-$(CONFIG_TEGRA132_SOCTHERM)	+= tegra132_soctherm.o
 obj-$(CONFIG_TEGRA_DFLL_THERMAL_REACTION)	+= tegra_dfll_action.o
+obj-$(CONFIG_THERMAL_TSENS8960)	+= msm8960_tsens.o
