@@ -24,7 +24,6 @@ struct pwm_regulator_data {
 	struct regulator_desc desc;
 	struct pwm_voltages *duty_cycle_table;
 	struct pwm_device *pwm;
-	bool enabled;
 	int state;
 };
 
@@ -33,62 +32,96 @@ struct pwm_voltages {
 	unsigned int dutycycle;
 };
 
-static int pwm_regulator_get_voltage_sel(struct regulator_dev *dev)
+static int pwm_regulator_set_voltage(struct regulator_dev *rdev,  int min_uV,
+				     int max_uV, unsigned *selector)
 {
-	struct pwm_regulator_data *drvdata = rdev_get_drvdata(dev);
-
-	return drvdata->state;
-}
-
-static int pwm_regulator_set_voltage_sel(struct regulator_dev *dev,
-					 unsigned selector)
-{
-	struct pwm_regulator_data *drvdata = rdev_get_drvdata(dev);
+	struct pwm_regulator_data *drvdata = rdev_get_drvdata(rdev);
+	struct pwm_voltages *duty_cycle_table = drvdata->duty_cycle_table;
+	int n_voltages = drvdata->desc.n_voltages;
 	unsigned int pwm_reg_period;
-	int dutycycle;
-	int ret;
+	int duty_cycle;
+	int uV;
+	int i;
+
+	/* Make sure we're in range */
+	if (min_uV > duty_cycle_table[n_voltages - 1].uV ||
+	    max_uV < duty_cycle_table[0])
+		return -EINVAL;
+
+	/* Pick the lowest acceptable voltage */
+	uV = max(min_uV, duty_cycle_table[0].uV);
+
+	if (uV == duty_cycle_table[0].uV) {
+		duty_cycle = duty_cycle_table[0].duty_cycle;
+	} else {
+		struct pwm_voltages *last, *this;
+
+		for (i = 1; i < n_voltages; i++)
+			if (duty_cycle_table[i] >= uV)
+				break;
+
+		last = &duty_cycle_table[i - 1];
+		this = &duty_cycle_table[i];
+
+		duty_cycle = last.duty_cycle +
+			(this.duty_cycle - last.duty_cycle) * (uV - last.uV) /
+			(this.uV - last.uV);
+	}
 
 	pwm_reg_period = pwm_get_period(drvdata->pwm);
-
-	dutycycle = (pwm_reg_period *
-		    drvdata->duty_cycle_table[selector].dutycycle) / 100;
-
 	ret = pwm_config(drvdata->pwm, dutycycle, pwm_reg_period);
 	if (ret) {
 		dev_err(&dev->dev, "Failed to configure PWM\n");
 		return ret;
 	}
-
-	drvdata->state = selector;
-
-	if (!drvdata->enabled) {
-		ret = pwm_enable(drvdata->pwm);
-		if (ret) {
-			dev_err(&dev->dev, "Failed to enable PWM\n");
-			return ret;
-		}
-		drvdata->enabled = true;
-	}
-
-	return 0;
 }
 
-static int pwm_regulator_list_voltage(struct regulator_dev *dev,
-				      unsigned selector)
+static int pwm_regulator_get_voltage(struct regulator_dev *rdev)
 {
-	struct pwm_regulator_data *drvdata = rdev_get_drvdata(dev);
+	struct pwm_regulator_data *drvdata = rdev_get_drvdata(rdev);
+	struct pwm_voltages *duty_cycle_table = drvdata->duty_cycle_table;
+	int n_voltages = drvdata->desc.n_voltages;
+	unsigned int pwm_reg_period;
+	int duty_cycle;
+	int uV;
+	int i;
 
-	if (selector >= drvdata->desc.n_voltages)
+	/* Make sure we're in range */
+	if (min_uV > duty_cycle_table[n_voltages - 1].uV ||
+	    max_uV < duty_cycle_table[0])
 		return -EINVAL;
 
-	return drvdata->duty_cycle_table[selector].uV;
+	/* Pick the lowest acceptable voltage */
+	uV = max(min_uV, duty_cycle_table[0].uV);
+
+	if (uV == duty_cycle_table[0].uV) {
+		duty_cycle = duty_cycle_table[0].duty_cycle;
+	} else {
+		struct pwm_voltages *last, *this;
+
+		for (i = 1; i < n_voltages; i++)
+			if (duty_cycle_table[i] >= uV)
+				break;
+
+		last = &duty_cycle_table[i - 1];
+		this = &duty_cycle_table[i];
+
+		duty_cycle = last.duty_cycle +
+			(this.duty_cycle - last.duty_cycle) * (uV - last.uV) /
+			(this.uV - last.uV);
+	}
+
+	pwm_reg_period = pwm_get_period(drvdata->pwm);
+	ret = pwm_config(drvdata->pwm, dutycycle, pwm_reg_period);
+	if (ret) {
+		dev_err(&dev->dev, "Failed to configure PWM\n");
+		return ret;
+	}
 }
 
 static struct regulator_ops pwm_regulator_voltage_ops = {
-	.set_voltage_sel = pwm_regulator_set_voltage_sel,
-	.get_voltage_sel = pwm_regulator_get_voltage_sel,
-	.list_voltage    = pwm_regulator_list_voltage,
-	.map_voltage     = regulator_map_voltage_iterate,
+	.set_voltage = pwm_regulator_set_voltage,
+	.get_voltage = pwm_regulator_get_voltage,
 };
 
 static const struct regulator_desc pwm_regulator_desc = {
@@ -170,6 +203,13 @@ static int pwm_regulator_probe(struct platform_device *pdev)
 	if (IS_ERR(drvdata->pwm)) {
 		dev_err(&pdev->dev, "Failed to get PWM\n");
 		return PTR_ERR(drvdata->pwm);
+	}
+
+	/* PWM regulator is always enabled */
+	ret = pwm_enable(drvdata->pwm);
+	if (ret) {
+		dev_err(&dev->dev, "Failed to enable PWM\n");
+		return ret;
 	}
 
 	regulator = devm_regulator_register(&pdev->dev,
