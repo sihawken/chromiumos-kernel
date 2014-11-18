@@ -1760,6 +1760,7 @@ static int sdhci_tegra_probe(struct platform_device *pdev)
 
 	tegra_sdhci_init_clock(host);
 
+#if 0 /* HACK: Disable runtime PM for high speed mmc bus patches */
 	pm_runtime_set_active(&pdev->dev);
 	if (!tegra_host->no_runtime_pm)
 		pm_runtime_enable(&pdev->dev);
@@ -1768,6 +1769,7 @@ static int sdhci_tegra_probe(struct platform_device *pdev)
 					 TEGRA_SDHCI_AUTOSUSPEND_DELAY);
 	pm_runtime_use_autosuspend(&pdev->dev);
 	pm_suspend_ignore_children(&pdev->dev, true);
+#endif
 
 	if (soc_data->nvquirks & NVQUIRK_ENABLE_HS200)
 		host->mmc->caps2 |= MMC_CAP2_HS200;
