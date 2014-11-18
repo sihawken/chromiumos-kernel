@@ -496,6 +496,8 @@ int tegra_dvfs_get_core_nominal_millivolts(void)
 {
 	if (tegra_core_rail)
 		return tegra_core_rail->nominal_millivolts;
+	if (of_machine_is_compatible("google,ryu"))
+		return 1150;
 	return -ENOENT;
 }
 EXPORT_SYMBOL(tegra_dvfs_get_core_nominal_millivolts);
