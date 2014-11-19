@@ -88,7 +88,6 @@ struct vop {
 
 	/* mutex vsync_ work */
 	struct mutex vsync_mutex;
-	bool vsync_work_pending;
 
 	const struct vop_data *data;
 
@@ -610,8 +609,6 @@ static int vop_update_plane_event(struct drm_plane *plane,
 			mutex_unlock(&vop->vsync_mutex);
 			return ret;
 		}
-
-		vop->vsync_work_pending = true;
 	}
 	mutex_unlock(&vop->vsync_mutex);
 
@@ -701,7 +698,6 @@ static int vop_disable_plane(struct drm_plane *plane)
 		return ret;
 	}
 
-	vop->vsync_work_pending = true;
 	mutex_unlock(&vop->vsync_mutex);
 
 	spin_lock(&vop->reg_lock);
@@ -1052,33 +1048,14 @@ static void vop_win_update_state(struct vop_win *vop_win)
 	vop_win->active = new_active;
 }
 
-static bool vop_win_has_pending_state(struct vop_win *vop_win)
-{
-	return !list_empty(&vop_win->pending);
-}
-
 static irqreturn_t vop_isr_thread(int irq, void *data)
 {
 	struct vop *vop = data;
-	const struct vop_data *vop_data = vop->data;
 	unsigned int i;
 
 	mutex_lock(&vop->vsync_mutex);
-
-	if (!vop->vsync_work_pending)
-		goto done;
-
-	vop->vsync_work_pending = false;
-
-	for (i = 0; i < vop_data->win_size; i++) {
-		struct vop_win *vop_win = &vop->win[i];
-
-		vop_win_update_state(vop_win);
-		if (vop_win_has_pending_state(vop_win))
-			vop->vsync_work_pending = true;
-	}
-
-done:
+	for (i = 0; i < vop->data->win_size; i++)
+		vop_win_update_state(&vop->win[i]);
 	mutex_unlock(&vop->vsync_mutex);
 
 	return IRQ_HANDLED;
@@ -1115,7 +1092,7 @@ static irqreturn_t vop_isr(int irq, void *data)
 
 	drm_handle_vblank(vop->drm_dev, vop->pipe);
 
-	return (vop->vsync_work_pending) ? IRQ_WAKE_THREAD : IRQ_HANDLED;
+	return IRQ_WAKE_THREAD;
 }
 
 static int vop_create_crtc(struct vop *vop)
