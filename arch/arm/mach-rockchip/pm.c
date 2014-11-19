@@ -111,8 +111,12 @@ static void rk3288_slp_mode_set(int level)
 	regmap_write(sgrf_regmap, RK3288_SGRF_FAST_BOOT_ADDR,
 		     (u32)params->resume_loc);
 
+	regmap_write(pmu_regmap, RK3288_PMU_WAKEUP_CFG0,
+		     PMU_GPIO0A_5_WAKEUP_EN | PMU_GPIO0A_6_WAKEUP_EN |
+		     PMU_GPIO0B_0_WAKEUP_EN);
+
 	regmap_write(pmu_regmap, RK3288_PMU_WAKEUP_CFG1,
-		     PMU_ARMINT_WAKEUP_EN);
+		     PMU_GPIOINT_WAKEUP_EN);
 
 	mode_set = BIT(PMU_GLOBAL_INT_DISABLE) | BIT(PMU_L2FLUSH_EN) |
 		   BIT(PMU_SREF0_ENTER_EN) | BIT(PMU_SREF1_ENTER_EN) |

@@ -47,7 +47,12 @@ void __init rockchip_suspend_init(void);
 #define RK3288_CRU_SEL37_CON (0xf4)
 
 /* PMU_WAKEUP_CFG1 bits */
-#define PMU_ARMINT_WAKEUP_EN BIT(0)
+#define PMU_ARMINT_WAKEUP_EN	BIT(0)
+#define PMU_GPIOINT_WAKEUP_EN	BIT(3)
+
+#define PMU_GPIO0A_5_WAKEUP_EN	BIT(5)
+#define PMU_GPIO0A_6_WAKEUP_EN	BIT(6)
+#define PMU_GPIO0B_0_WAKEUP_EN	BIT(8)
 
 enum rk3288_pwr_mode_con {
 	PMU_PWR_MODE_EN = 0,
