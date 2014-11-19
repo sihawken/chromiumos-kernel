@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "3a7f2323_8cf7079c",
+        "filename": "drivers/gpu/drm/i915/intel_ddi.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2014-11-19T00:33:42Z",
+      "side": 1,
+      "message": "The are many things incorrect with this part of the backport:\n- the original patch doesn\u0027t change these values, yes your backport does\n- the values you\u0027re adding are incorrect. The ones we have in the chromeos-3.14 tree come from Michael Hamann from intel and we have measured and tested each of those for our use case. Have you done that?\n- you\u0027re adding a table which didn\u0027t exist before your change (see how before your patch, this table didn\u0027t exist -- it did exist before the upstream version of this patch).\n\nOverall, the patch you\u0027re backporting brings nothing to the table, actually it should be a noop (the upstream version is a noop, not yours).",
+      "parentUuid": "da6fe774_0f96a920",
+      "revId": "ec21d44145783a83ee0a522655c76c7f5d430f06",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "fadf4b7d_1672cc0c",
         "filename": "drivers/gpu/drm/i915/intel_ddi.c",
         "patchSetId": 1
@@ -66,6 +84,24 @@
       "side": 1,
       "message": "According to gitk bdw_ddi_translations_hdmi[] is part of the original CL",
       "parentUuid": "fadf4b7d_1672cc0c",
+      "revId": "ec21d44145783a83ee0a522655c76c7f5d430f06",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3a7f2323_4cf27fac",
+        "filename": "drivers/gpu/drm/i915/intel_ddi.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2014-11-19T00:33:42Z",
+      "side": 1,
+      "message": "This table was added by your patch. However, it wasn\u0027t added upstream by the original patch.\n\nCan you instead do a backport which adds the hdmi part, which is what we need? It should be another patch which predates this patch...",
+      "parentUuid": "3a7f2323_0cd557f3",
       "revId": "ec21d44145783a83ee0a522655c76c7f5d430f06",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
