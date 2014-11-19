@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9ad56f7b_f0491680",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_vop.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 472,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2014-11-19T20:28:41Z",
+      "side": 1,
+      "message": "then we should assert mutex_is_locked in code, it makes it easier to debug, and you don\u0027t even need to add a comment :)",
+      "revId": "07288ccda63c0b5fdd2863617067eef6ad4181e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bab7934b_f325aa9e",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_vop.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 1020,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2014-11-19T20:28:41Z",
+      "side": 1,
+      "message": "assert vsync_mutex here too?",
+      "revId": "07288ccda63c0b5fdd2863617067eef6ad4181e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
