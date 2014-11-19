@@ -1122,6 +1122,10 @@ static void rk3288_vpu_prepare_run(struct rk3288_vpu_dev *dev,
 		run->data.src_buf[i] = vb2_dma_contig_plane_dma_addr(src->b, i);
 		run->data.src_size[i] = vb2_plane_size(src->b, i);
 	}
+
+	rk3288_vpu_prepare_destination(ctx, vb2_plane_vaddr(run->dst_buf, 0),
+					run->data.dst_size,
+					ctx->header);
 }
 
 static void rk3288_vpu_try_run(struct rk3288_vpu_dev *dev)
@@ -1398,11 +1402,6 @@ static int rk3288_vpu_buf_prepare(struct vb2_buffer *vb)
 
 		v4l2_ctrl_apply_store(&ctx->ctrl_handler,
 					vb->v4l2_buf.config_store);
-
-		rk3288_vpu_prepare_destination(ctx, vb2_plane_vaddr(vb, 0),
-						vb2_plane_size(vb, 0),
-						ctx->header);
-
 		break;
 
 	case V4L2_BUF_TYPE_VIDEO_OUTPUT_MPLANE:
