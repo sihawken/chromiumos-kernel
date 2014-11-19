@@ -1115,7 +1115,7 @@ out:
 
 	if (ctx) {
 		rk3288_vpu_prepare_run(dev, ctx, &ctx->run);
-		rk3288_vpu_run(dev, &ctx->run.data);
+		rk3288_vpu_run(ctx, &ctx->run.data);
 	}
 }
 
@@ -1139,13 +1139,13 @@ static bool __rk3288_vpu_try_context_locked(struct rk3288_vpu_dev *dev,
 	return false;
 }
 
-void rk3288_vpu_run_done(struct rk3288_vpu_dev *dev,
+void rk3288_vpu_run_done(struct rk3288_vpu_ctx *ctx,
 			 struct rk3288_vpu_run_data *data, int result)
 {
+	struct rk3288_vpu_dev *dev = ctx->dev;
 	struct rk3288_vpu_run *run = container_of(data,
 					struct rk3288_vpu_run, data);
 	enum vb2_buffer_state status;
-	struct rk3288_vpu_ctx *ctx;
 	unsigned long flags;
 
 	spin_lock_irqsave(&dev->irqlock, flags);
@@ -1361,8 +1361,7 @@ static int rk3288_vpu_buf_prepare(struct vb2_buffer *vb)
 		v4l2_ctrl_apply_store(&ctx->ctrl_handler,
 					vb->v4l2_buf.config_store);
 
-		rk3288_vpu_prepare_destination(ctx->dev,
-						vb2_plane_vaddr(vb, 0),
+		rk3288_vpu_prepare_destination(ctx, vb2_plane_vaddr(vb, 0),
 						vb2_plane_size(vb, 0),
 						ctx->header);
 
@@ -1417,6 +1416,7 @@ static void rk3288_vpu_buf_finish(struct vb2_buffer *vb)
 
 static int rk3288_vpu_start_streaming(struct vb2_queue *q, unsigned int count)
 {
+	int ret = 0;
 	struct rk3288_vpu_ctx *ctx = fh_to_ctx(q->drv_priv);
 	struct rk3288_vpu_dev *dev = ctx->dev;
 
