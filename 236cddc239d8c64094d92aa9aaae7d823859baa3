@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "9a8acf9b_dfedfb1f",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_vop.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 591,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-11-19T23:40:50Z",
+      "side": 1,
+      "message": "Yes, that is what this patch series is fixing with the pending state queue.",
+      "parentUuid": "bad07389_a84f3b84",
+      "revId": "236cddc239d8c64094d92aa9aaae7d823859baa3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "bad07389_a868dbe9",
         "filename": "drivers/gpu/drm/rockchip/rockchip_drm_vop.c",
         "patchSetId": 5
@@ -30,6 +48,24 @@
       "writtenOn": "2014-11-19T18:49:22Z",
       "side": 1,
       "message": "I wonder if we should grab reg_lock here",
+      "revId": "236cddc239d8c64094d92aa9aaae7d823859baa3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3ac483d1_64028a30",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_vop.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 971,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-11-19T23:40:50Z",
+      "side": 1,
+      "message": "Not necessary.  This read and YRGBADDR are being compared against values in a queue.  We are looking for progress down the queue, and take action on states at or before the current value.\n\nConsider this queue:\n  A  .\n  B  .\n  C \u003c-\n  D\n\nSo, if the value is \u0027C\u0027 we know we already went through A and B.  If the hardware moves on to D after we read the reg it is ok, we will process D later, next time we read the reg.",
+      "parentUuid": "bad07389_a868dbe9",
       "revId": "236cddc239d8c64094d92aa9aaae7d823859baa3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
