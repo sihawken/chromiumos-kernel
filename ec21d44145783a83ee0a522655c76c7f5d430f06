@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "da6fe774_0f96a920",
+        "filename": "drivers/gpu/drm/i915/intel_ddi.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1110700
+      },
+      "writtenOn": "2014-11-19T00:23:11Z",
+      "side": 1,
+      "message": "This is the latest and greatest bdw values from the upstream driver. wouldn\u0027t be much of a backport if I kept the old values.",
+      "parentUuid": "ba0233b9_9e139dfd",
+      "revId": "ec21d44145783a83ee0a522655c76c7f5d430f06",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "fadf4b7d_1672cc0c",
         "filename": "drivers/gpu/drm/i915/intel_ddi.c",
         "patchSetId": 1
@@ -30,6 +48,24 @@
       "writtenOn": "2014-11-19T00:07:12Z",
       "side": 1,
       "message": "so... you\u0027re just adding this table which didn\u0027t exist before and which isn\u0027t even part of the original CL",
+      "revId": "ec21d44145783a83ee0a522655c76c7f5d430f06",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3a7f2323_0cd557f3",
+        "filename": "drivers/gpu/drm/i915/intel_ddi.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1110700
+      },
+      "writtenOn": "2014-11-19T00:23:11Z",
+      "side": 1,
+      "message": "According to gitk bdw_ddi_translations_hdmi[] is part of the original CL",
+      "parentUuid": "fadf4b7d_1672cc0c",
       "revId": "ec21d44145783a83ee0a522655c76c7f5d430f06",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
