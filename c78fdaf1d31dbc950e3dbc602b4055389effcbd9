@@ -22,6 +22,30 @@
       "revId": "c78fdaf1d31dbc950e3dbc602b4055389effcbd9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "da0d27eb_79486727",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1000376
+      },
+      "writtenOn": "2014-11-19T06:05:58Z",
+      "side": 1,
+      "message": "And I noticed that the PROCHOT pin will connect to soc, will you enable this function in EC?",
+      "parentUuid": "fa082bdb_9adbad2e",
+      "range": {
+        "startLine": 11,
+        "startChar": 57,
+        "endLine": 11,
+        "endChar": 58
+      },
+      "revId": "c78fdaf1d31dbc950e3dbc602b4055389effcbd9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
