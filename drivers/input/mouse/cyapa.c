@@ -118,6 +118,52 @@ static u8 cyapa_check_adapter_functionality(struct i2c_client *client)
 	return ret;
 }
 
+static int cyapa_inhibit(struct input_dev *input)
+{
+	struct device *dev = &input->dev;
+	struct cyapa *cyapa = dev_get_drvdata(dev);
+	int ret;
+
+	ret = mutex_lock_interruptible(&cyapa->state_sync_lock);
+	if (ret) {
+		dev_err(dev, "inhibit interrupted by signal, %d\n", ret);
+		return ret;
+	}
+
+	pm_runtime_disable(dev);
+
+	if (cyapa->opened)
+		disable_irq(cyapa->client->irq);
+
+	if (cyapa->ops->set_power_mode)
+		cyapa->ops->set_power_mode(cyapa, PWR_MODE_OFF, 0);
+
+	pm_runtime_set_suspended(dev);
+
+	mutex_unlock(&cyapa->state_sync_lock);
+	return 0;
+}
+
+static int cyapa_uninhibit(struct input_dev *input)
+{
+	struct device *dev = &input->dev;
+	struct cyapa *cyapa = dev_get_drvdata(dev);
+
+	mutex_lock(&cyapa->state_sync_lock);
+
+	pm_runtime_set_active(dev);
+
+	cyapa_detect(cyapa);
+
+	if (cyapa->opened)
+		enable_irq(cyapa->client->irq);
+
+	pm_runtime_enable(dev);
+
+	mutex_unlock(&cyapa->state_sync_lock);
+	return 0;
+}
+
 static int cyapa_open(struct input_dev *input)
 {
 	struct cyapa *cyapa = input_get_drvdata(input);
@@ -192,6 +238,8 @@ static int cyapa_create_input_dev(struct cyapa *cyapa)
 	input->id.version = 1;
 	input->id.product = 0;  /* Means any product in eventcomm. */
 	input->dev.parent = &cyapa->client->dev;
+	input->inhibit = cyapa_inhibit;
+	input->uninhibit = cyapa_uninhibit;
 
 	input->open = cyapa_open;
 	input->close = cyapa_close;
@@ -1396,6 +1444,10 @@ static int __maybe_unused cyapa_suspend(struct device *dev)
 	if (error)
 		return error;
 
+	/* Skip the following steps if device is already powered off. */
+	if (cyapa->input && cyapa->input->inhibited)
+		goto out;
+
 	pm_runtime_disable(dev);
 	/*
 	 * Disable IRQ to avoid the command response interrupt cause system
@@ -1425,6 +1477,7 @@ static int __maybe_unused cyapa_suspend(struct device *dev)
 	if (device_may_wakeup(dev))
 		cyapa->irq_wake = (enable_irq_wake(cyapa->client->irq) == 0);
 
+out:
 	mutex_unlock(&cyapa->state_sync_lock);
 	return 0;
 }
@@ -1441,6 +1494,10 @@ static int __maybe_unused cyapa_resume(struct device *dev)
 		cyapa->irq_wake = false;
 	}
 
+	/* If inhibited, defer activation until later. */
+	if (cyapa->input && cyapa->input->inhibited)
+		goto out;
+
 	/* Runtime set active to reflect active state. */
 	pm_runtime_set_active(dev);
 
@@ -1451,7 +1508,7 @@ static int __maybe_unused cyapa_resume(struct device *dev)
 		enable_irq(cyapa->client->irq);
 
 	pm_runtime_enable(dev);
-
+out:
 	mutex_unlock(&cyapa->state_sync_lock);
 	return 0;
 }
