@@ -88,7 +88,6 @@ struct vop {
 
 	/* mutex vsync_ work */
 	struct mutex vsync_mutex;
-	bool vsync_work_pending;
 
 	const struct vop_data *data;
 
@@ -510,8 +509,6 @@ static int vop_win_queue_fb(struct vop_win *vop_win,
 	state->event = event;
 
 	list_add_tail(&state->head, &vop_win->pending);
-
-	vop->vsync_work_pending = true;
 
 	return 0;
 }
@@ -1011,8 +1008,7 @@ static void vop_win_state_destroy(struct vop_win_state *state)
 	kfree(state);
 }
 
-/* returns false if there are still pending state changes */
-static bool vop_win_update_state(struct vop_win *vop_win)
+static void vop_win_update_state(struct vop_win *vop_win)
 {
 	struct vop_win_state *state, *n, *new_active = NULL;
 
@@ -1025,7 +1021,7 @@ static bool vop_win_update_state(struct vop_win *vop_win)
 
 	/* Check if pending state is now active */
 	if (!new_active)
-		goto out;
+		return;
 
 	/*
 	 * Destroy any 'skipped' pending states - states that were queued
@@ -1043,9 +1039,6 @@ static bool vop_win_update_state(struct vop_win *vop_win)
 	if (vop_win->active)
 		vop_win_state_destroy(vop_win->active);
 	vop_win->active = new_active;
-
-out:
-	return !list_empty(&vop_win->pending);
 }
 
 static irqreturn_t vop_isr_thread(int irq, void *data)
@@ -1054,17 +1047,8 @@ static irqreturn_t vop_isr_thread(int irq, void *data)
 	unsigned int i;
 
 	mutex_lock(&vop->vsync_mutex);
-
-	if (!vop->vsync_work_pending)
-		goto out;
-
-	vop->vsync_work_pending = false;
-
 	for (i = 0; i < vop->data->win_size; i++)
-		if (!vop_win_update_state(&vop->win[i]))
-			vop->vsync_work_pending = true;
-
-out:
+		vop_win_update_state(&vop->win[i]);
 	mutex_unlock(&vop->vsync_mutex);
 
 	return IRQ_HANDLED;
@@ -1101,7 +1085,7 @@ static irqreturn_t vop_isr(int irq, void *data)
 
 	drm_handle_vblank(vop->drm_dev, vop->pipe);
 
-	return (vop->vsync_work_pending) ? IRQ_WAKE_THREAD : IRQ_HANDLED;
+	return IRQ_WAKE_THREAD;
 }
 
 static int vop_create_crtc(struct vop *vop)
