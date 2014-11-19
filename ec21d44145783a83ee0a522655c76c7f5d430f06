@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "ba0233b9_9e139dfd",
+        "filename": "drivers/gpu/drm/i915/intel_ddi.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2014-11-19T00:07:50Z",
+      "side": 1,
+      "message": "... and you\u0027re sneakily changing the DP phy parameters...",
+      "revId": "ec21d44145783a83ee0a522655c76c7f5d430f06",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "fadf4b7d_1672cc0c",
         "filename": "drivers/gpu/drm/i915/intel_ddi.c",
         "patchSetId": 1
