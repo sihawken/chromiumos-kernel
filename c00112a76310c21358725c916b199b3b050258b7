@@ -1,0 +1,157 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9aee4f33_25c87a5f",
+        "filename": "drivers/net/ethernet/stmicro/stmmac/Makefile",
+        "patchSetId": 1
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1114744
+      },
+      "writtenOn": "2014-11-19T09:20:25Z",
+      "side": 1,
+      "message": "shouldn\u0027t be here.\n\nyou should put in alphabeticam order.",
+      "revId": "c00112a76310c21358725c916b199b3b050258b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9aee4f33_85d506f6",
+        "filename": "drivers/net/ethernet/stmicro/stmmac/dwmac-rk.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1114744
+      },
+      "writtenOn": "2014-11-19T09:20:25Z",
+      "side": 1,
+      "message": "please in order,\n\ne.g:\n.....\n#include \u003clinux/of_device.h\u003e\n#include \u003clinux/of_gpio.h\u003e\n#include \u003clinux/of_net.h\u003e\n....\n#include \u003clinux/mfd/syscon.h\u003e\t\t\n#include \u003clinux/regulator/consumer.h\u003e",
+      "revId": "c00112a76310c21358725c916b199b3b050258b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "da0d27eb_9c544916",
+        "filename": "drivers/net/ethernet/stmicro/stmmac/dwmac-rk.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1114744
+      },
+      "writtenOn": "2014-11-19T09:20:25Z",
+      "side": 1,
+      "message": "\\n",
+      "revId": "c00112a76310c21358725c916b199b3b050258b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fa082bdb_dde51fee",
+        "filename": "drivers/net/ethernet/stmicro/stmmac/dwmac-rk.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1114744
+      },
+      "writtenOn": "2014-11-19T09:20:25Z",
+      "side": 1,
+      "message": "\\n",
+      "revId": "c00112a76310c21358725c916b199b3b050258b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fa082bdb_1dc8375f",
+        "filename": "drivers/net/ethernet/stmicro/stmmac/dwmac-rk.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 186,
+      "author": {
+        "id": 1114744
+      },
+      "writtenOn": "2014-11-19T09:20:25Z",
+      "side": 1,
+      "message": "can we add static?",
+      "revId": "c00112a76310c21358725c916b199b3b050258b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9aee4f33_25b23ada",
+        "filename": "drivers/net/ethernet/stmicro/stmmac/dwmac-rk.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 281,
+      "author": {
+        "id": 1114744
+      },
+      "writtenOn": "2014-11-19T09:20:25Z",
+      "side": 1,
+      "message": "Can you use usleep_range(1,5)?",
+      "revId": "c00112a76310c21358725c916b199b3b050258b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9aee4f33_058296e2",
+        "filename": "drivers/net/ethernet/stmicro/stmmac/dwmac-rk.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 475,
+      "author": {
+        "id": 1114744
+      },
+      "writtenOn": "2014-11-19T09:20:25Z",
+      "side": 1,
+      "message": "Please use dev_err() in the context",
+      "revId": "c00112a76310c21358725c916b199b3b050258b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "da0d27eb_5cb631fc",
+        "filename": "drivers/net/ethernet/stmicro/stmmac/dwmac-rk.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 489,
+      "author": {
+        "id": 1114744
+      },
+      "writtenOn": "2014-11-19T09:20:25Z",
+      "side": 1,
+      "message": "dev_dbg()",
+      "revId": "c00112a76310c21358725c916b199b3b050258b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "da0d27eb_dcc9a187",
+        "filename": "drivers/net/ethernet/stmicro/stmmac/dwmac-rk.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 558,
+      "author": {
+        "id": 1114744
+      },
+      "writtenOn": "2014-11-19T09:20:25Z",
+      "side": 1,
+      "message": "I think we don\u0027t need it,you can get irq from dts.",
+      "revId": "c00112a76310c21358725c916b199b3b050258b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
