@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "bad07389_a84f3b84",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_vop.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 591,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2014-11-19T18:49:22Z",
+      "side": 1,
+      "message": "isn\u0027t this racy with the vblank interrupt though? what about something like this:\n\nupdate_plane(plane A)\n\nupdate_plane(plane B)\n  ...\n  mutex_lock(vsync_mutex)\n  \u003d\u003e\n  the hw does a vblank, buffer A gets displayed, irq handler doesn\u0027t run yet because it\u0027s waiting for vsync mutex\n  \u003c\u003d\n  we unref plane A\u0027s fb\n  things blow up because fb A is gone",
+      "revId": "236cddc239d8c64094d92aa9aaae7d823859baa3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bad07389_a868dbe9",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_vop.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 971,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2014-11-19T18:49:22Z",
+      "side": 1,
+      "message": "I wonder if we should grab reg_lock here",
+      "revId": "236cddc239d8c64094d92aa9aaae7d823859baa3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5ac777d5_e5f7969a",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_vop.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 1012,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2014-11-19T18:49:22Z",
+      "side": 1,
+      "message": "same here btw",
+      "revId": "236cddc239d8c64094d92aa9aaae7d823859baa3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
