@@ -213,6 +213,7 @@ struct rk3288_vpu_control {
 	u8 name[32];		/* Whatever */
 	s32 minimum;		/* Note signedness */
 	s32 maximum;
+	s32 max_stores;
 	s32 step;
 	u32 menu_skip_mask;
 	s32 default_value;

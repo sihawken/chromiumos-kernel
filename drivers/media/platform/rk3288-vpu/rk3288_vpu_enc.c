@@ -231,6 +231,7 @@ static struct rk3288_vpu_control controls[] = {
 		.type = V4L2_CTRL_TYPE_PRIVATE,
 		.name = "Rk3288 Private Header",
 		.elem_size = RK3288_HEADER_SIZE,
+		.max_stores = VIDEO_MAX_FRAME,
 		.can_store = true,
 	},
 	{
@@ -238,6 +239,7 @@ static struct rk3288_vpu_control controls[] = {
 		.type = V4L2_CTRL_TYPE_PRIVATE,
 		.name = "Rk3288 Private Reg Params",
 		.elem_size = RK3288_REG_PARAMS_SIZE,
+		.max_stores = VIDEO_MAX_FRAME,
 		.can_store = true,
 	},
 	{
@@ -245,6 +247,7 @@ static struct rk3288_vpu_control controls[] = {
 		.type = V4L2_CTRL_TYPE_PRIVATE,
 		.name = "Rk3288 Private Hw Params",
 		.elem_size = RK3288_HW_PARAMS_SIZE,
+		.max_stores = VIDEO_MAX_FRAME,
 		.can_store = true,
 	},
 	{
@@ -253,6 +256,7 @@ static struct rk3288_vpu_control controls[] = {
 		.name = "Rk3288 Private Ret Params",
 		.is_volatile = true,
 		.is_read_only = true,
+		.max_stores = VIDEO_MAX_FRAME,
 		.elem_size = RK3288_RET_PARAMS_SIZE,
 	},
 	/* follow ctrl can not be supported by rk vpu,
@@ -848,8 +852,6 @@ static int rk3288_vpu_enc_s_ctrl(struct v4l2_ctrl *ctrl)
 		break;
 
 	case V4L2_CID_PRIVATE_RK3288_RET_PARAMS:
-		if (!ctrl->store)
-			return -EINVAL;
 
 		memcpy(ctrl->p_new.p, ctx->priv_dst, RK3288_RET_PARAMS_SIZE);
 		break;
@@ -1615,6 +1617,7 @@ int rk3288_vpu_enc_ctrls_setup(struct rk3288_vpu_ctx *ctx)
 			cfg.id = controls[i].id;
 			cfg.min = controls[i].minimum;
 			cfg.max = controls[i].maximum;
+			cfg.max_stores = controls[i].max_stores;
 			cfg.def = controls[i].default_value;
 			cfg.name = controls[i].name;
 			cfg.type = controls[i].type;
