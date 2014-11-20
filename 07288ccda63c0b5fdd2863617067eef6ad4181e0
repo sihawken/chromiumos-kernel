@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "ba5eb3fb_d828adb1",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_vop.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 472,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2014-11-20T00:07:24Z",
+      "side": 1,
+      "message": "I haven\u0027t really looked at the code yet",
+      "parentUuid": "3ac483d1_a41e4285",
+      "revId": "07288ccda63c0b5fdd2863617067eef6ad4181e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "bab7934b_f325aa9e",
         "filename": "drivers/gpu/drm/rockchip/rockchip_drm_vop.c",
         "patchSetId": 5
