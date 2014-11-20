@@ -80,7 +80,7 @@ static struct sg_table *udl_map_dma_buf(struct dma_buf_attachment *attach,
 	struct sg_table *sgt = NULL;
 	unsigned int i;
 	int page_count;
-	int nents, ret;
+	int nents, err;
 
 	DRM_DEBUG_PRIME("[DEV:%s] size:%zd dir=%d\n", dev_name(attach->dev),
 			attach->dmabuf->size, dir);
@@ -90,8 +90,11 @@ static struct sg_table *udl_map_dma_buf(struct dma_buf_attachment *attach,
 		return &udl_attach->sgt;
 
 	if (!obj->pages) {
-		DRM_ERROR("pages is null.\n");
-		return ERR_PTR(-ENOMEM);
+		err = udl_gem_vmap(obj);
+		if (err) {
+			DRM_ERROR("failed to map pages.\n");
+			return ERR_PTR(err);
+		}
 	}
 
 	page_count = obj->base.size / PAGE_SIZE;
@@ -103,8 +106,8 @@ static struct sg_table *udl_map_dma_buf(struct dma_buf_attachment *attach,
 
 	sgt = &udl_attach->sgt;
 
-	ret = sg_alloc_table(sgt, obj->sg->orig_nents, GFP_KERNEL);
-	if (ret) {
+	err = sg_alloc_table(sgt, obj->sg->orig_nents, GFP_KERNEL);
+	if (err) {
 		DRM_ERROR("failed to alloc sgt.\n");
 		return ERR_PTR(-ENOMEM);
 	}
@@ -236,7 +239,7 @@ struct drm_gem_object *udl_gem_prime_import(struct drm_device *dev,
 	struct dma_buf_attachment *attach;
 	struct sg_table *sg;
 	struct udl_gem_object *uobj;
-	int ret;
+	int err;
 
 	/* need to attach */
 	attach = dma_buf_attach(dma_buf, dev->dev);
@@ -247,12 +250,12 @@ struct drm_gem_object *udl_gem_prime_import(struct drm_device *dev,
 
 	sg = dma_buf_map_attachment(attach, DMA_BIDIRECTIONAL);
 	if (IS_ERR(sg)) {
-		ret = PTR_ERR(sg);
+		err = PTR_ERR(sg);
 		goto fail_detach;
 	}
 
-	ret = udl_prime_create(dev, dma_buf->size, sg, &uobj);
-	if (ret)
+	err = udl_prime_create(dev, dma_buf->size, sg, &uobj);
+	if (err)
 		goto fail_unmap;
 
 	uobj->base.import_attach = attach;
@@ -266,5 +269,5 @@ fail_detach:
 	dma_buf_detach(dma_buf, attach);
 	dma_buf_put(dma_buf);
 
-	return ERR_PTR(ret);
+	return ERR_PTR(err);
 }
