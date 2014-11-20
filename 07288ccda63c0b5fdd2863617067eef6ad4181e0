@@ -125,6 +125,24 @@
     },
     {
       "key": {
+        "uuid": "fa64abc9_1a54dd90",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_vop.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 941,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-11-20T02:38:23Z",
+      "side": 1,
+      "message": "Equivalent to current behavior is:\n\n (1) enforce \"one-flip-with-event-at-a-time\" by rejecting page_flip if there is already an \"update-with-event in the pending queue\"\n\nPreferred behavior (consistent with exynos+i915) is:\n\n (2) make page_flip() a sync point wrt pending_queue: block here until pending queue has no more \"update-with-event\".\n\nI can do (1) in this patch and (2) in a follow-up patch.  Agree?",
+      "parentUuid": "ba5eb3fb_a1f3c401",
+      "revId": "07288ccda63c0b5fdd2863617067eef6ad4181e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "bab7934b_f325aa9e",
         "filename": "drivers/gpu/drm/rockchip/rockchip_drm_vop.c",
         "patchSetId": 5
