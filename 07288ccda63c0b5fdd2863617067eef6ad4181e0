@@ -90,6 +90,23 @@
     },
     {
       "key": {
+        "uuid": "9a8acf9b_bf6d97f9",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_vop.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 941,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-11-20T01:39:13Z",
+      "side": 1,
+      "message": "To keep consistent with current behavior, I can add an equivalent \"one-pending-flip-per-vblank\" check here that rejects the page_flip if there is already a \"update with event\" in the pending queue.",
+      "revId": "07288ccda63c0b5fdd2863617067eef6ad4181e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "bab7934b_f325aa9e",
         "filename": "drivers/gpu/drm/rockchip/rockchip_drm_vop.c",
         "patchSetId": 5
