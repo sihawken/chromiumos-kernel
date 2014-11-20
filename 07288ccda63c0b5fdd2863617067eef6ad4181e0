@@ -55,6 +55,23 @@
     },
     {
       "key": {
+        "uuid": "1aa89ff3_713410fc",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_vop.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 615,
+      "author": {
+        "id": 1003290
+      },
+      "writtenOn": "2014-11-20T00:32:51Z",
+      "side": 1,
+      "message": "Shouldnt we compare also the event in fb !\u003d vop_win_last_pending_fb?\nWhat if the same fb is submitted with another event? We would drop this event in this case. I think we can only drop this update when there is no event.\n\nSomething like if (fb !\u003d vop_win_last_pending_fb(vop_win) || event)",
+      "revId": "07288ccda63c0b5fdd2863617067eef6ad4181e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "bab7934b_f325aa9e",
         "filename": "drivers/gpu/drm/rockchip/rockchip_drm_vop.c",
         "patchSetId": 5
