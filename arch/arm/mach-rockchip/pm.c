@@ -28,6 +28,8 @@
 #include <asm/tlbflush.h>
 #include <asm/suspend.h>
 
+#include <dt-bindings/soc/rockchip-pmu.h>
+
 #include "pm.h"
 #include "embedded/rockchip_resume.h"
 
@@ -37,10 +39,9 @@ enum {
 	ROCKCHIP_ARM_OFF_LOGIC_DEEP = 1,
 };
 
-struct rockchip_pm_device_id {
-	const char *compatible;
+struct rockchip_pm_data {
 	const struct platform_suspend_ops *ops;
-	int (*init)(void);
+	int (*init)(struct device_node *np);
 };
 
 static bool deep_sleep = true;
@@ -78,17 +79,99 @@ static inline u32 rk3288_l2_config(void)
 	return l2ctlr;
 }
 
-static void rk3288_config_bootdata(void)
+static int rk3288_config_bootdata(struct device_node *np)
 {
 	struct rockchip_resume_params *params =
 		(struct rockchip_resume_params *)rk3288_bootram_base;
+	struct device_node *cmds_np;
+	struct device_node *cmd_np;
+	int ret;
 
+	pr_info("DOUG: %s %d\n", __func__, __LINE__);
 	params->cpu_resume = (cpu_resume_t) virt_to_phys(cpu_resume);
 
 	params->l2ctlr_f = 1;
 	params->l2ctlr = rk3288_l2_config();
 
 	ddr_save((u32)params);
+
+	/* Having pre-ram-cmds is optional */
+	cmds_np = of_get_child_by_name(np, "pre-ram-cmds");
+	pr_info("DOUG: %s %d\n", __func__, __LINE__);
+	if (!cmds_np)
+		return 0;
+
+	pr_info("DOUG: %s %d\n", __func__, __LINE__);
+
+	/* Walk through and fill in steps */
+	for_each_child_of_node(cmds_np, cmd_np) {
+		struct rockchip_pre_ram_cmd *cmd;
+		int step_num;
+
+		if (strncmp("step", cmd_np->name, 4)) {
+			pr_err("Unexpected child node: %s\n", cmd_np->name);
+			ret = -EINVAL;
+			goto exit_got_cmds_np;
+		}
+		ret = kstrtoint(cmd_np->name + 4, 10, &step_num);
+		if (ret < 0) {
+			pr_err("Couldn't parse step num: %s\n", cmd_np->name);
+			goto exit_got_cmds_np;
+		}
+		if (step_num >= MAX_PRE_RAM_CMDS) {
+			pr_err("Too many pre-RAM steps (%d > %d)\n",
+				step_num, MAX_PRE_RAM_CMDS - 1);
+			ret = -ENOMEM;
+			goto exit_got_cmds_np;
+		}
+
+		cmd = &params->cmds[step_num];
+
+		if (of_property_read_u32(cmd_np, "action", &cmd->action)) {
+			pr_err("Couldn't read action: %s\n", cmd_np->name);
+			ret = -EINVAL;
+			goto exit_got_cmds_np;
+		}
+
+		if (of_property_read_u32(cmd_np, "address", &cmd->address)) {
+			pr_err("Couldn't read address: %s\n", cmd_np->name);
+			ret = -EINVAL;
+			goto exit_got_cmds_np;
+		}
+
+		if (cmd->action == ROCKCHIP_PMU_CMD_RESTORE) {
+			void *virt_addr = ioremap(cmd->address, 0x4);
+
+			/* From embedded code POV this is a SET */
+			if (!virt_addr) {
+				pr_err("Couldn't map address %#010x",
+				       cmd->address);
+				return -EINVAL;
+			}
+
+			cmd->action = ROCKCHIP_PMU_CMD_SET;
+
+			cmd->param = readl(virt_addr);
+			cmd->mask = 0xffffffff;
+
+			iounmap(virt_addr);
+		} else {
+			pr_err("Unknown action %d\n", cmd->action);
+			ret = -EINVAL;
+			goto exit_got_cmds_np;
+		}
+
+		pr_info("DOUG: cmd=%d, val=%d\n", cmd->action, cmd->param);
+	}
+
+	/* TODO: validate that steps were skipped */
+
+	return 0;
+
+exit_got_cmds_np:
+	of_node_put(cmds_np);
+
+	return ret;
 }
 
 static void rk3288_slp_mode_set(int level)
@@ -222,15 +305,15 @@ static int rk3288_suspend_iomap(void)
 
 	ddr_save_init();
 	rk3288_copy_data_to_sram();
-	rk3288_config_bootdata();
 
 	return 0;
 }
 
-static int rk3288_suspend_init(void)
+static int rk3288_suspend_init(struct device_node *np)
 {
 	int ret;
 
+	/* TODO: use our np to get this regmap? */
 	pmu_regmap = syscon_regmap_lookup_by_compatible(
 				"rockchip,rk3288-pmu");
 
@@ -248,6 +331,11 @@ static int rk3288_suspend_init(void)
 	}
 
 	ret = rk3288_suspend_iomap();
+	if (ret)
+		return ret; /* TODO: undo syscon stuff? */
+
+	pr_info("DOUG: %s %d\n", __func__, __LINE__);
+	rk3288_config_bootdata(np);
 
 	return ret;
 }
@@ -259,37 +347,40 @@ static const struct platform_suspend_ops rk3288_suspend_ops = {
 	.finish  = rk3288_suspend_finish,
 };
 
-static const struct rockchip_pm_device_id rockchip_pm_dt_match[] __initconst = {
+static const struct rockchip_pm_data rk3288_pm_data __initconst = {
+	.ops = &rk3288_suspend_ops,
+	.init = rk3288_suspend_init,
+};
+
+static const struct of_device_id rockchip_pmu_of_device_ids[] __initconst = {
 	{
-		.compatible = "rockchip,rk3288",
-		.ops = &rk3288_suspend_ops,
-		.init = rk3288_suspend_init,
+		.compatible = "rockchip,rk3288-pmu",
+		.data = &rk3288_pm_data,
 	},
 	{ /* sentinel */ },
 };
 
 void __init rockchip_suspend_init(void)
 {
-	const struct rockchip_pm_device_id *matches =
-		rockchip_pm_dt_match;
+	struct device_node *np;
+	const struct of_device_id *match;
+	const struct rockchip_pm_data *pm_data;
 
-	while (matches->compatible && matches->ops) {
-		if (of_machine_is_compatible(matches->compatible))
-			break;
-		matches++;
-	}
-
-	if (!matches->compatible || !matches->ops) {
-		pr_err("%s:there is not a machine matched\n", __func__);
+	np = of_find_matching_node_and_match(NULL, rockchip_pmu_of_device_ids,
+					     &match);
+	if (!match) {
+		pr_err("Failed to find PMU node\n");
 		return;
 	}
+	pm_data = (struct rockchip_pm_data *) match->data;
+	pr_info("DOUG: %s %d, %p\n", __func__, __LINE__, np);
 
-	if (matches->init) {
-		if (matches->init()) {
+	if (pm_data->init) {
+		if (pm_data->init(np)) {
 			pr_err("%s: matches init error\n", __func__);
 			return;
 		}
 	}
 
-	suspend_set_ops(matches->ops);
+	suspend_set_ops(pm_data->ops);
 }

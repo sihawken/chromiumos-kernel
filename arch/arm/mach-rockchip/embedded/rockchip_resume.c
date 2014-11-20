@@ -13,6 +13,8 @@
 
 #include <linux/kernel.h>
 
+#include <dt-bindings/soc/rockchip-pmu.h>
+
 #include "rockchip_resume.h"
 
 #define INIT_CPSR	(PSR_I_BIT | PSR_F_BIT | SVC_MODE)
@@ -27,6 +29,17 @@ struct rockchip_resume_params rockchip_resume_params
 		__attribute__((section(".resume_params"))) = {
 	.resume_loc	= rockchip_resume,
 };
+
+/* TODO: move to somewhere common? */
+static inline u32 readl(const void *addr)
+{
+	return *(volatile u32 *)addr;
+}
+
+static inline void writel(u32 val, void *addr)
+{
+	*(volatile u32 *)addr = val;
+}
 
 /**
  * rockchip_resume_c - Main C entry point for Rockchip SoCs at resume time
@@ -54,8 +67,26 @@ static void __noreturn rockchip_resume_c(void)
 		asm("mcr p15, 1, %0, c9, c0, 2" : :
 			"r" (rockchip_resume_params.l2ctlr));
 
-	if (rockchip_resume_params.ddr_resume_f)
+	if (rockchip_resume_params.ddr_resume_f) {
+		int i;
+
+		for (i = 0; i < MAX_PRE_RAM_CMDS; i++) {
+			struct rockchip_pre_ram_cmd *cmd;
+
+			cmd = &rockchip_resume_params.cmds[i];
+			if (cmd->action == ROCKCHIP_PMU_CMD_SET) {
+				u32 val = 0;
+
+				if (cmd->mask != 0xffffffff)
+					val = readl(cmd->address) & ~cmd->mask;
+
+				val |= cmd->param & cmd->mask;
+				writel(val, cmd->address);
+			}
+		}
+
 		ddr_resume(&rockchip_resume_params.ddr_save);
+	}
 
 	rockchip_resume_params.cpu_resume();
 }

@@ -16,6 +16,15 @@
 typedef __noreturn void (*rockchip_resume_t)(void);
 typedef __noreturn void (*cpu_resume_t)(void);
 
+#define MAX_PRE_RAM_CMDS	10
+
+struct rockchip_pre_ram_cmd {
+	u32 action;
+	u32 address;
+	u32 param;
+	u32 mask;
+};
+
 /**
  * rockchip_resume_params - Parameter space for the resume code
  *
@@ -45,6 +54,9 @@ struct rockchip_resume_params {
 	u32 l2ctlr_f;		/* u32 not bool to avoid 8-bit SRAM access */
 	u32 l2ctlr;
 	u32 ddr_resume_f;	/* u32 not bool to avoid 8-bit SRAM access */
+
+	struct rockchip_pre_ram_cmd cmds[MAX_PRE_RAM_CMDS];
+
 	struct ddr_save ddr_save;
 	cpu_resume_t cpu_resume;
 };
