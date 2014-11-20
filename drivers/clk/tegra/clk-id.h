@@ -55,6 +55,7 @@ enum clk_id {
 	tegra_clk_clk_out_3_mux,
 	tegra_clk_cml0,
 	tegra_clk_cml1,
+        tegra_clk_cop,
 	tegra_clk_csi,
 	tegra_clk_csite,
 	tegra_clk_csus,

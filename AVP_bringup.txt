@@ -1,0 +1,380 @@
+diff --git a/arch/arm/mm/dma-mapping.c b/arch/arm/mm/dma-mapping.c
+index 3443c23..5d80106 100644
+--- a/arch/arm/mm/dma-mapping.c
++++ b/arch/arm/mm/dma-mapping.c
+@@ -1054,6 +1054,41 @@ static inline dma_addr_t __alloc_iova(struct dma_iommu_mapping *mapping,
+ 	return iova;
+ }
+ 
++static dma_addr_t __alloc_iova_at(struct dma_iommu_mapping *mapping,
++                                  dma_addr_t iova, size_t size)
++{
++       unsigned int count, start, orig;
++       unsigned long flags;
++       size_t bytes;
++
++       count = ((PAGE_ALIGN(size) >> PAGE_SHIFT) +
++            (1 << mapping->order) - 1) >> mapping->order;
++
++        bytes = count << (mapping->order + PAGE_SHIFT);
++
++       spin_lock_irqsave(&mapping->lock, flags);
++
++       if (iova < mapping->base)
++         goto err_out;
++
++      orig = (iova - mapping->base) >> (mapping->order + PAGE_SHIFT);
++      start = bitmap_find_next_zero_area(mapping->bitmap, mapping->bits,
++                orig, count, 0);
++
++      if ((start > mapping->bits) || (orig != start))
++          goto err_out;
++
++       bitmap_set(mapping->bitmap, start, count);
++       spin_unlock_irqrestore(&mapping->lock, flags);
++
++       return mapping->base + (start << (mapping->order + PAGE_SHIFT));
++
++err_out:
++       spin_unlock_irqrestore(&mapping->lock, flags);
++       return DMA_ERROR_CODE;
++}
++
++
+ static inline void __free_iova(struct dma_iommu_mapping *mapping,
+ 			       dma_addr_t addr, size_t size)
+ {
+@@ -1197,14 +1232,18 @@ __iommu_alloc_remap(struct page **pages, size_t size, gfp_t gfp, pgprot_t prot,
+  * Create a mapping in device IO address space for specified pages
+  */
+ static dma_addr_t
+-__iommu_create_mapping(struct device *dev, struct page **pages, size_t size)
++__iommu_create_mapping_at(struct device *dev, dma_addr_t *req, 
++                          struct page **pages, size_t size)
+ {
+ 	struct dma_iommu_mapping *mapping = dev->archdata.mapping;
+ 	unsigned int count = PAGE_ALIGN(size) >> PAGE_SHIFT;
+ 	dma_addr_t dma_addr, iova;
+ 	int i, ret = DMA_ERROR_CODE;
+ 
+-	dma_addr = __alloc_iova(mapping, size);
++	if (req)
++           dma_addr = __alloc_iova_at(mapping, *req, size);
++        else
++           dma_addr = __alloc_iova(mapping, size);
+ 	if (dma_addr == DMA_ERROR_CODE)
+ 		return dma_addr;
+ 
+@@ -1233,6 +1272,12 @@ fail:
+ 	return DMA_ERROR_CODE;
+ }
+ 
++static dma_addr_t
++__iommu_create_mapping(struct device *dev, struct page **pages, size_t size)
++{
++       return __iommu_create_mapping_at(dev, NULL, pages, size);
++}
++
+ static int __iommu_remove_mapping(struct device *dev, dma_addr_t iova, size_t size)
+ {
+ 	struct dma_iommu_mapping *mapping = dev->archdata.mapping;
+@@ -1311,7 +1356,6 @@ static void *arm_iommu_alloc_attrs(struct device *dev, size_t size,
+ 	struct page **pages;
+ 	void *addr = NULL;
+ 
+-	*handle = DMA_ERROR_CODE;
+ 	size = PAGE_ALIGN(size);
+ 
+ 	if (!(gfp & __GFP_WAIT))
+@@ -1330,7 +1374,10 @@ static void *arm_iommu_alloc_attrs(struct device *dev, size_t size,
+ 	if (!pages)
+ 		return NULL;
+ 
+-	*handle = __iommu_create_mapping(dev, pages, size);
++	if (*handle == DMA_ERROR_CODE)
++           *handle = __iommu_create_mapping(dev, pages, size);
++        else
++           *handle = __iommu_create_mapping_at(dev, handle, pages, size);
+ 	if (*handle == DMA_ERROR_CODE)
+ 		goto err_buffer;
+ 
+diff --git a/arch/arm64/boot/dts/tegra132.dtsi b/arch/arm64/boot/dts/tegra132.dtsi
+index 00deb89..d1d26d3 100644
+--- a/arch/arm64/boot/dts/tegra132.dtsi
++++ b/arch/arm64/boot/dts/tegra132.dtsi
+@@ -123,6 +123,24 @@
+ 			nvidia,hpd-gpio =
+ 				<&gpio TEGRA_GPIO(N, 7) GPIO_ACTIVE_HIGH>;
+ 		};
++                
++                nvavp {
++                        compatible = "nvidia,tegra132-nvavp";
++                        interrupts = <GIC_SPI 4 IRQ_TYPE_LEVEL_HIGH>;
++                        clocks = <&tegra_car TEGRA124_CLK_VDE_CBUS>,
++                        <&tegra_car TEGRA124_CLK_AVP_SCLK>,
++                        <&tegra_car TEGRA124_CLK_BSEV>,
++                        <&tegra_car TEGRA124_CLK_AVP_EMC>,
++                        <&tegra_car TEGRA124_CLK_COP>,
++                        <&tegra_car TEGRA124_CLK_BSEA>,
++                        <&tegra_car TEGRA124_CLK_VCP>;
++                        clock-names = "vde.cbus", "avp.sclk", "bsev", "avp.emc",
++                                      "cop", "bsea", "vcp";
++                        nvidia,use-mc;
++                        nvidia,use-nvavp-audio;
++                        iommus = <&mc TEGRA_SWGROUP_MULT_CELLS(TEGRA_SWGROUP_BIT(AVPC) |
++                                  TEGRA_SWGROUP_BIT(A9AVP) | TEGRA_SWGROUP_BIT(VDE))>;
++                      };
+ 	};
+ 
+ 	mipi: mipi@700e3000 {
+diff --git a/arch/arm64/include/asm/io.h b/arch/arm64/include/asm/io.h
+index e0ecdcf..fc3d6ca 100644
+--- a/arch/arm64/include/asm/io.h
++++ b/arch/arm64/include/asm/io.h
+@@ -31,6 +31,8 @@
+ 
+ #include <xen/xen.h>
+ 
++#define IOMEM(x)	((void __force __iomem *)(x))
++
+ /*
+  * Generic IO read/write.  These perform native-endian accesses.
+  */
+diff --git a/chromeos/config/arm64/common.config b/chromeos/config/arm64/common.config
+index 0c93674..27b2611 100644
+--- a/chromeos/config/arm64/common.config
++++ b/chromeos/config/arm64/common.config
+@@ -712,6 +712,7 @@ CONFIG_TEGRA_124_DVFS=y
+ CONFIG_TEGRA_AHB=y
+ CONFIG_TEGRA_DFLL_THERMAL_REACTION=y
+ CONFIG_TEGRA_DVFS=y
++CONFIG_TEGRA_NVAVP=y
+ CONFIG_TEGRA_HOST1X=y
+ CONFIG_TEGRA_HOST1X_FIREWALL=y
+ CONFIG_TEGRA_IOMMU_SMMU=y
+@@ -719,6 +720,7 @@ CONFIG_TEGRA_IRQC=y
+ CONFIG_TEGRA_SOCTHERM=y
+ CONFIG_TEGRA_XUSB_MBOX=y
+ CONFIG_THERMAL_GOV_PID=y
++CONFIG_NVMAP_USE_FD_FOR_HANDLE=y
+ # CONFIG_THERMAL_GOV_USER_SPACE is not set
+ CONFIG_THERMAL_OF=y
+ # CONFIG_TIMB_DMA is not set
+diff --git a/drivers/clk/tegra/clk-id.h b/drivers/clk/tegra/clk-id.h
+index 23d347b..9d45167 100644
+--- a/drivers/clk/tegra/clk-id.h
++++ b/drivers/clk/tegra/clk-id.h
+@@ -55,6 +55,7 @@ enum clk_id {
+ 	tegra_clk_clk_out_3_mux,
+ 	tegra_clk_cml0,
+ 	tegra_clk_cml1,
++        tegra_clk_cop,
+ 	tegra_clk_csi,
+ 	tegra_clk_csite,
+ 	tegra_clk_csus,
+diff --git a/drivers/clk/tegra/clk-periph-gate.c b/drivers/clk/tegra/clk-periph-gate.c
+index 646050e..eccc78b 100644
+--- a/drivers/clk/tegra/clk-periph-gate.c
++++ b/drivers/clk/tegra/clk-periph-gate.c
+@@ -40,6 +40,9 @@ static DEFINE_SPINLOCK(periph_ref_lock);
+ #define write_rst_clr(val, gate) \
+ 	writel_relaxed(val, gate->clk_base + (gate->regs->rst_clr_reg))
+ 
++#define write_rst_set(val, gate) \
++	writel_relaxed(val, gate->clk_base + (gate->regs->rst_set_reg))
++
+ #define periph_clk_to_bit(gate) (1 << (gate->clk_num % 32))
+ 
+ #define LVL2_CLK_GATE_OVRE 0x554
+@@ -130,6 +133,26 @@ const struct clk_ops tegra_clk_periph_gate_ops = {
+ 	.disable = clk_periph_disable,
+ };
+ 
++void tegra_periph_reset(struct tegra_clk_periph_gate *gate, bool assert)
++{
++	if (gate->flags & TEGRA_PERIPH_NO_RESET)
++		return;
++
++	if (assert) {
++		/*
++		 * If peripheral is in the APB bus then read the APB bus to
++		 * flush the write operation in apb bus. This will avoid the
++		 * peripheral access after disabling clock
++		 */
++		if (gate->flags & TEGRA_PERIPH_ON_APB)
++			tegra_read_chipid();
++
++		write_rst_set(periph_clk_to_bit(gate), gate);
++	} else {
++		write_rst_clr(periph_clk_to_bit(gate), gate);
++	}
++}
++
+ struct clk *tegra_clk_register_periph_gate(const char *name,
+ 		const char *parent_name, u8 gate_flags, void __iomem *clk_base,
+ 		unsigned long flags, int clk_num, int *enable_refcnt)
+diff --git a/drivers/clk/tegra/clk-periph.c b/drivers/clk/tegra/clk-periph.c
+index 356e9b8..f9ec75b 100644
+--- a/drivers/clk/tegra/clk-periph.c
++++ b/drivers/clk/tegra/clk-periph.c
+@@ -111,6 +111,62 @@ static void clk_periph_disable(struct clk_hw *hw)
+ 	gate_ops->disable(gate_hw);
+ }
+ 
++void tegra_periph_reset_deassert(struct clk *c)
++{
++	struct clk_hw *hw = __clk_get_hw(c);
++	struct tegra_clk_periph *periph = to_clk_periph(hw);
++	struct tegra_clk_periph_gate *gate;
++
++	if (periph->magic == TEGRA_CLK_SHARED_MAGIC) {
++		struct tegra_clk_cbus_shared *shared = to_clk_cbus_shared(hw);
++		struct clk *client_clk = shared->u.shared_bus_user.client;
++
++		tegra_periph_reset_deassert(client_clk);
++		return;
++	}
++
++	if (periph->magic != TEGRA_CLK_PERIPH_MAGIC) {
++		gate = to_clk_periph_gate(hw);
++		if (gate->magic != TEGRA_CLK_PERIPH_GATE_MAGIC) {
++			WARN_ON(1);
++			return;
++		}
++	} else {
++		gate = &periph->gate;
++	}
++
++	tegra_periph_reset(gate, 0);
++}
++EXPORT_SYMBOL(tegra_periph_reset_deassert);
++
++void tegra_periph_reset_assert(struct clk *c)
++{
++	struct clk_hw *hw = __clk_get_hw(c);
++	struct tegra_clk_periph *periph = to_clk_periph(hw);
++	struct tegra_clk_periph_gate *gate;
++
++	if (periph->magic == TEGRA_CLK_SHARED_MAGIC) {
++		struct tegra_clk_cbus_shared *shared = to_clk_cbus_shared(hw);
++		struct clk *client_clk = shared->u.shared_bus_user.client;
++
++		tegra_periph_reset_assert(client_clk);
++		return;
++	}
++
++	if (periph->magic != TEGRA_CLK_PERIPH_MAGIC) {
++		gate = to_clk_periph_gate(hw);
++		if (gate->magic != TEGRA_CLK_PERIPH_GATE_MAGIC) {
++			WARN_ON(1);
++			return;
++		}
++	} else {
++		gate = &periph->gate;
++	}
++
++	tegra_periph_reset(gate, 1);
++}
++EXPORT_SYMBOL(tegra_periph_reset_assert);
++
+ const struct clk_ops tegra_clk_periph_ops = {
+ 	.get_parent = clk_periph_get_parent,
+ 	.set_parent = clk_periph_set_parent,
+diff --git a/drivers/clk/tegra/clk-tegra-periph.c b/drivers/clk/tegra/clk-tegra-periph.c
+index b1df002..01c144c 100644
+--- a/drivers/clk/tegra/clk-tegra-periph.c
++++ b/drivers/clk/tegra/clk-tegra-periph.c
+@@ -518,6 +518,7 @@ static struct tegra_periph_init_data periph_clks[] = {
+ };
+ 
+ static struct tegra_periph_init_data gate_clks[] = {
++        GATE("cop", NULL, 1, TEGRA_PERIPH_NO_CLK, tegra_clk_cop, CLK_IGNORE_UNUSED),
+ 	GATE("rtc", "clk_32k", 4, TEGRA_PERIPH_ON_APB | TEGRA_PERIPH_NO_RESET, tegra_clk_rtc, 0),
+ 	GATE("timer", "clk_m", 5, 0, tegra_clk_timer, 0),
+ 	GATE("isp", "clk_m", 23, 0, tegra_clk_isp, 0),
+diff --git a/drivers/clk/tegra/clk-tegra124.c b/drivers/clk/tegra/clk-tegra124.c
+index d1c8fff..416248f 100644
+--- a/drivers/clk/tegra/clk-tegra124.c
++++ b/drivers/clk/tegra/clk-tegra124.c
+@@ -790,6 +790,7 @@ static struct tegra_clk tegra124_clks[tegra_clk_max] __initdata = {
+ 	[tegra_clk_disp1] = { .dt_id = TEGRA124_CLK_DISP1, .present = true },
+ 	[tegra_clk_host1x_8] = { .dt_id = TEGRA124_CLK_HOST1X, .present = true },
+ 	[tegra_clk_vcp] = { .dt_id = TEGRA124_CLK_VCP, .present = true },
++        [tegra_clk_cop] = { .dt_id = TEGRA124_CLK_COP, .present = true },
+ 	[tegra_clk_i2s0] = { .dt_id = TEGRA124_CLK_I2S0, .present = true },
+ 	[tegra_clk_apbdma] = { .dt_id = TEGRA124_CLK_APBDMA, .present = true },
+ 	[tegra_clk_kbc] = { .dt_id = TEGRA124_CLK_KBC, .present = true },
+diff --git a/drivers/clk/tegra/clk.h b/drivers/clk/tegra/clk.h
+index 00f559d..09d324d 100644
+--- a/drivers/clk/tegra/clk.h
++++ b/drivers/clk/tegra/clk.h
+@@ -393,8 +393,9 @@ struct tegra_clk_periph_gate {
+ #define TEGRA_PERIPH_MANUAL_RESET BIT(1)
+ #define TEGRA_PERIPH_ON_APB BIT(2)
+ #define TEGRA_PERIPH_WAR_1005168 BIT(3)
+-#define TEGRA_PERIPH_NO_DIV BIT(4)
+-#define TEGRA_PERIPH_NO_GATE BIT(5)
++#define TEGRA_PERIPH_NO_CLK BIT(4)
++#define TEGRA_PERIPH_NO_DIV BIT(5)
++#define TEGRA_PERIPH_NO_GATE BIT(6)
+ 
+ extern const struct clk_ops tegra_clk_periph_gate_ops;
+ struct clk *tegra_clk_register_periph_gate(const char *name,
+@@ -749,4 +750,6 @@ void tegra_clk_periph_resume(void __iomem *clk_base);
+ void tegra_clk_periph_force_on(u32 *clks_on, int count, void __iomem *clk_base);
+ void tegra_clk_osc_resume(void __iomem *clk_base);
+ #endif
++
++void tegra_periph_reset(struct tegra_clk_periph_gate *gate, bool assert);
+ #endif /* TEGRA_CLK_H */
+diff --git a/drivers/media/Kconfig b/drivers/media/Kconfig
+index 1d0758a..3acb38e 100644
+--- a/drivers/media/Kconfig
++++ b/drivers/media/Kconfig
+@@ -163,6 +163,9 @@ source "drivers/media/firewire/Kconfig"
+ # Common driver options
+ source "drivers/media/common/Kconfig"
+ 
++# Common video options	166
++source "drivers/media/video/Kconfig"
++
+ comment "Media ancillary drivers (tuners, sensors, i2c, frontends)"
+ 
+ #
+diff --git a/drivers/media/Makefile b/drivers/media/Makefile
+index 620f275..4501861 100644
+--- a/drivers/media/Makefile
++++ b/drivers/media/Makefile
+@@ -28,6 +28,6 @@ obj-y += rc/
+ # Finally, merge the drivers that require the core
+ #
+ 
+-obj-y += common/ platform/ pci/ usb/ mmc/ firewire/ parport/
++obj-y += common/ platform/ pci/ usb/ mmc/ firewire/ parport/ video/
+ obj-$(CONFIG_VIDEO_DEV) += radio/
+ 
+diff --git a/include/dt-bindings/clock/tegra124-car.h b/include/dt-bindings/clock/tegra124-car.h
+index a33d4fd..7ab0f22 100644
+--- a/include/dt-bindings/clock/tegra124-car.h
++++ b/include/dt-bindings/clock/tegra124-car.h
+@@ -17,7 +17,7 @@
+ #define _DT_BINDINGS_CLOCK_TEGRA124_CAR_H
+ 
+ /* 0 */
+-/* 1 */
++#define TEGRA124_CLK_COP 1
+ /* 2 */
+ #define TEGRA124_CLK_ISPB 3
+ #define TEGRA124_CLK_RTC 4
+diff --git a/include/linux/clk/tegra.h b/include/linux/clk/tegra.h
+index 19c4208..2e8b399 100644
+--- a/include/linux/clk/tegra.h
++++ b/include/linux/clk/tegra.h
+@@ -120,4 +120,7 @@ static inline void tegra_cpu_clock_resume(void)
+ }
+ #endif
+ 
++void tegra_periph_reset_deassert(struct clk *c);
++void tegra_periph_reset_assert(struct clk *c);
++
+ #endif /* __LINUX_CLK_TEGRA_H_ */

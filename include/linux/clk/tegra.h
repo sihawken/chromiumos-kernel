@@ -120,4 +120,7 @@ static inline void tegra_cpu_clock_resume(void)
 }
 #endif
 
+void tegra_periph_reset_deassert(struct clk *c);
+void tegra_periph_reset_assert(struct clk *c);
+
 #endif /* __LINUX_CLK_TEGRA_H_ */

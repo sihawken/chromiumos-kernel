@@ -393,8 +393,9 @@ struct tegra_clk_periph_gate {
 #define TEGRA_PERIPH_MANUAL_RESET BIT(1)
 #define TEGRA_PERIPH_ON_APB BIT(2)
 #define TEGRA_PERIPH_WAR_1005168 BIT(3)
-#define TEGRA_PERIPH_NO_DIV BIT(4)
-#define TEGRA_PERIPH_NO_GATE BIT(5)
+#define TEGRA_PERIPH_NO_CLK BIT(4)
+#define TEGRA_PERIPH_NO_DIV BIT(5)
+#define TEGRA_PERIPH_NO_GATE BIT(6)
 
 extern const struct clk_ops tegra_clk_periph_gate_ops;
 struct clk *tegra_clk_register_periph_gate(const char *name,
@@ -749,4 +750,6 @@ void tegra_clk_periph_resume(void __iomem *clk_base);
 void tegra_clk_periph_force_on(u32 *clks_on, int count, void __iomem *clk_base);
 void tegra_clk_osc_resume(void __iomem *clk_base);
 #endif
+
+void tegra_periph_reset(struct tegra_clk_periph_gate *gate, bool assert);
 #endif /* TEGRA_CLK_H */

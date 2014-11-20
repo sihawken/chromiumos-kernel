@@ -31,6 +31,8 @@
 
 #include <xen/xen.h>
 
+#define IOMEM(x)	((void __force __iomem *)(x))
+
 /*
  * Generic IO read/write.  These perform native-endian accesses.
  */

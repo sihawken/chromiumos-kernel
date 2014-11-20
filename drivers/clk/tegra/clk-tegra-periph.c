@@ -518,6 +518,7 @@ static struct tegra_periph_init_data periph_clks[] = {
 };
 
 static struct tegra_periph_init_data gate_clks[] = {
+        GATE("cop", NULL, 1, TEGRA_PERIPH_NO_CLK, tegra_clk_cop, CLK_IGNORE_UNUSED),
 	GATE("rtc", "clk_32k", 4, TEGRA_PERIPH_ON_APB | TEGRA_PERIPH_NO_RESET, tegra_clk_rtc, 0),
 	GATE("timer", "clk_m", 5, 0, tegra_clk_timer, 0),
 	GATE("isp", "clk_m", 23, 0, tegra_clk_isp, 0),

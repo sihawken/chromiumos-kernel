@@ -123,6 +123,24 @@
 			nvidia,hpd-gpio =
 				<&gpio TEGRA_GPIO(N, 7) GPIO_ACTIVE_HIGH>;
 		};
+                
+                nvavp {
+                        compatible = "nvidia,tegra132-nvavp";
+                        interrupts = <GIC_SPI 4 IRQ_TYPE_LEVEL_HIGH>;
+                        clocks = <&tegra_car TEGRA124_CLK_VDE_CBUS>,
+                        <&tegra_car TEGRA124_CLK_AVP_SCLK>,
+                        <&tegra_car TEGRA124_CLK_BSEV>,
+                        <&tegra_car TEGRA124_CLK_AVP_EMC>,
+                        <&tegra_car TEGRA124_CLK_COP>,
+                        <&tegra_car TEGRA124_CLK_BSEA>,
+                        <&tegra_car TEGRA124_CLK_VCP>;
+                        clock-names = "vde.cbus", "avp.sclk", "bsev", "avp.emc",
+                                      "cop", "bsea", "vcp";
+                        nvidia,use-mc;
+                        nvidia,use-nvavp-audio;
+                        iommus = <&mc TEGRA_SWGROUP_MULT_CELLS(TEGRA_SWGROUP_BIT(AVPC) |
+                                  TEGRA_SWGROUP_BIT(A9AVP) | TEGRA_SWGROUP_BIT(VDE))>;
+                      };
 	};
 
 	mipi: mipi@700e3000 {
