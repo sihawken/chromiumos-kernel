@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ff5e5d2a_31db6f7d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2014-11-21T21:47:53Z",
+      "side": 1,
+      "message": "CHROMIUM: devcoredump:...\n\nOr, sicne it\u0027s been submitted, you can label it\n\nFROMLIST:\n\nOr, if it\u0027s been applied, of course:\n\nUPSTREAM:",
+      "revId": "92ebcbabe9678e0584d69596ed95d65605d691e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
