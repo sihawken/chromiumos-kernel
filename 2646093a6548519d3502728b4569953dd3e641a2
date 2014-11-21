@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "5f2689b6_8d18c193",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_vop.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 471,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-11-21T05:26:51Z",
+      "side": 1,
+      "message": "We only track pending updates that require some action in the vblank irq.  That is, updates that do at least one of the following:",
+      "parentUuid": "df151930_19cbeb2e",
+      "revId": "2646093a6548519d3502728b4569953dd3e641a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "bf0a2512_fb8cab95",
         "filename": "drivers/gpu/drm/rockchip/rockchip_drm_vop.c",
         "patchSetId": 7
@@ -30,6 +48,24 @@
       "writtenOn": "2014-11-21T04:57:27Z",
       "side": 1,
       "message": "I don\u0027t get that bit. We wait for something to complete, then declare it completed?",
+      "revId": "2646093a6548519d3502728b4569953dd3e641a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5f2689b6_6d47d57e",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_vop.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 853,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-11-21T05:26:51Z",
+      "side": 1,
+      "message": "Sorry, I forgot to copy the commit message comment here:\n\nThere is a funny quirk during full mode_set.  Full mode_set does:\n * disable dclk\n * set some mode register\n * call mode_set_base to setup the framebuffer\n * reset the \"dclk\" domain (immediately applies register updates)\n * enables dclk\nThe call to mode_set_base will wait for the completion; however, since\nthe call is made with dclk disabled, if there actually was any pending update\nit will never complete.  Therefore, we must wait for the completion first\nbefore disabling dckl, and complete it again so it is available for\nmode_set_base.  There is probably a more elegant solution, but that can wait\nfor a later patch...",
+      "parentUuid": "bf0a2512_fb8cab95",
       "revId": "2646093a6548519d3502728b4569953dd3e641a2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
