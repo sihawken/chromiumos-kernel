@@ -26,6 +26,7 @@
 #include <linux/types.h>
 #include <linux/clk-provider.h>
 #include <soc/tegra/tegra-dvfs.h>
+#include <soc/tegra/fuse.h>
 
 struct tegra124_cpufreq_priv {
 	struct regulator *vdd_cpu_reg;
@@ -34,6 +35,25 @@ struct tegra124_cpufreq_priv {
 	struct clk *pllx_clk;
 	struct clk *dfll_clk;
 	struct platform_device *cpufreq_cpu0_pdev;
+};
+
+struct cpu_emc_mapping_table {
+	unsigned long cpu_rate;
+	unsigned long emc_rate;
+};
+
+static struct clk *emc_clk;
+static struct cpu_emc_mapping_table *cpu_emc_table;
+static int cpu_emc_table_size;
+
+static struct cpu_emc_mapping_table tegra132_cpu_emc_table[] = {
+	{1300000000, ULONG_MAX},
+	{1020000000, 600000000},
+	{975000000,  550000000},
+	{725000000,  350000000},
+	{500000000,  150000000},
+	{275000000,  50000000},
+	{0,          0}
 };
 
 static int tegra124_cpu_switch_to_dfll(struct tegra124_cpufreq_priv *priv)
@@ -71,6 +91,61 @@ static void tegra124_cpu_switch_to_pllx(struct tegra124_cpufreq_priv *priv)
 	regulator_sync_voltage(priv->vdd_cpu_reg);
 	clk_set_parent(priv->cpu_clk, priv->pllx_clk);
 }
+
+static int emc_clk_set_rate(unsigned long cpu_rate)
+{
+	static unsigned long emc_max_rate;
+	int i, ret = 0;
+
+	if (!cpu_emc_table)
+		return ret;
+
+	if (emc_max_rate == 0)
+		emc_max_rate = clk_round_rate(emc_clk, ULONG_MAX);
+
+	/* Vote on memory bus frequency based on cpu frequency */
+	for (i = 0; i < cpu_emc_table_size; i++) {
+		if (cpu_rate >= cpu_emc_table[i].cpu_rate) {
+			if (cpu_emc_table[i].emc_rate == ULONG_MAX)
+				ret = clk_set_rate(emc_clk, emc_max_rate);
+			else
+				ret = clk_set_rate(emc_clk, cpu_emc_table[i].emc_rate);
+			break;
+		}
+	}
+
+	return ret;
+}
+
+static int tegra124_cpu_clk_event(struct notifier_block *this,
+		unsigned long event, void *ptr)
+{
+	struct clk_notifier_data *cnd = ptr;
+	int ret = 0;
+
+	switch (event) {
+	case PRE_RATE_CHANGE:
+		if (cnd->new_rate > cnd->old_rate)
+			if (!IS_ERR_OR_NULL(emc_clk))
+				ret = emc_clk_set_rate(cnd->new_rate);
+		break;
+	case POST_RATE_CHANGE:
+		if (cnd->new_rate < cnd->old_rate)
+			if (!IS_ERR_OR_NULL(emc_clk))
+				ret = emc_clk_set_rate(cnd->new_rate);
+		break;
+	}
+
+	if (ret)
+		pr_err("failed to set cpu.emc rate\n");
+
+	return NOTIFY_DONE;
+}
+
+static struct notifier_block tegra124_cpufreq_nb = {
+	.notifier_call = tegra124_cpu_clk_event,
+	.priority = 1,
+};
 
 static int tegra124_cpufreq_probe(struct platform_device *pdev)
 {
@@ -122,6 +197,12 @@ static int tegra124_cpufreq_probe(struct platform_device *pdev)
 		goto out_put_pllx_clk;
 	}
 
+	emc_clk = clk_get_sys(NULL, "cpu.emc");
+	if (IS_ERR(emc_clk))
+		pr_err("cannot get cpu.emc\n");
+	else
+		clk_prepare_enable(emc_clk);
+
 	ret = tegra124_cpu_switch_to_dfll(priv);
 	if (ret)
 		goto out_put_pllp_clk;
@@ -137,6 +218,7 @@ static int tegra124_cpufreq_probe(struct platform_device *pdev)
 	}
 
 	platform_set_drvdata(pdev, priv);
+	clk_notifier_register(priv->cpu_clk, &tegra124_cpufreq_nb);
 
 	return 0;
 
@@ -161,6 +243,10 @@ out_put_np:
 static int tegra124_cpufreq_remove(struct platform_device *pdev)
 {
 	struct tegra124_cpufreq_priv *priv = platform_get_drvdata(pdev);
+
+	clk_notifier_unregister(priv->cpu_clk, &tegra124_cpufreq_nb);
+	if (!IS_ERR_OR_NULL(emc_clk))
+		clk_disable_unprepare(emc_clk);
 
 	platform_device_unregister(priv->cpufreq_cpu0_pdev);
 	tegra124_cpu_switch_to_pllx(priv);
@@ -191,7 +277,7 @@ static const struct of_device_id soc_of_matches[] = {
 
 static int __init tegra_cpufreq_init(void)
 {
-	int ret;
+	int ret, chip_id;
 	struct platform_device *pdev;
 
 	if (!of_match_machine(soc_of_matches))
@@ -209,6 +295,13 @@ static int __init tegra_cpufreq_init(void)
 	if (IS_ERR(pdev)) {
 		platform_driver_unregister(&tegra124_cpufreq_platdrv);
 		return PTR_ERR(pdev);
+	}
+
+	chip_id = tegra_get_chip_id();
+
+	if (chip_id == TEGRA132) {
+		cpu_emc_table = tegra132_cpu_emc_table;
+		cpu_emc_table_size = ARRAY_SIZE(tegra132_cpu_emc_table);
 	}
 
 	return 0;
