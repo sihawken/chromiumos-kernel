@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7fc50d23_2ed52778",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1000994
+      },
+      "writtenOn": "2014-11-24T17:41:52Z",
+      "side": 1,
+      "message": "Sorry, I don\u0027t understand what this sentence is trying to tell me.",
+      "revId": "ac484a60072aede6fed20ef10ee1593527a2c595",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7fc50d23_eeb63f5e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1000994
+      },
+      "writtenOn": "2014-11-24T17:41:52Z",
+      "side": 1,
+      "message": "Does this mean that the fix is landed in 3.16 already?  If so, can it be cherry picked back?",
+      "revId": "ac484a60072aede6fed20ef10ee1593527a2c595",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
