@@ -1305,7 +1305,7 @@ static int dw_mci_execute_generic_tuning(struct dw_mci_slot *slot, u32 opcode,
 	unsigned int blksz = tuning_data->blksz;
 	u8 *blk_test;
 	int ret = 0;
-	int i, j;
+	int i, j, k;
 	bool v, prev_v = 0, first_v;
 	struct {
 		int start;
@@ -1324,6 +1324,30 @@ static int dw_mci_execute_generic_tuning(struct dw_mci_slot *slot, u32 opcode,
 	blk_test = kmalloc(blksz, GFP_KERNEL);
 	if (!blk_test)
 		return -ENOMEM;
+
+	bool a[NUM_PHASES][NUM_PHASES];
+
+	for (i = 0; i < NUM_PHASES; i++) {
+		for (j = 0; j < NUM_PHASES; j++) {
+			clk_set_phase(host->sample_clk, i * PHASE_INCREMENT);
+			clk_set_phase(host->drv_clk, j * PHASE_INCREMENT);
+
+			a[i][j]=1;
+			for (k = 0; k < TUNE_LOOPS; k++) {
+				if (dw_mci_tuning_test(slot, opcode, tuning_data, blk_test)) {
+					a[i][j]=0;
+					break;
+				}
+			}
+		}
+	}
+	for (i = 0; i < NUM_PHASES; i++) {
+		printk("%03d|",i * PHASE_INCREMENT);
+		for (j = 0; j < NUM_PHASES; j++) {
+			printk("%c", a[i][j]?'#':' ');
+		}
+		printk("|\n");
+	}
 
 	/* Extract good phase ranges */
 	for (i = 0; i < NUM_PHASES; i++) {
