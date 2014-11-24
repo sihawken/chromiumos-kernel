@@ -1292,8 +1292,9 @@ static int dw_mci_tuning_test(struct dw_mci_slot *slot, u32 opcode,
  * TODO: I need a better way to do/know this. Hardcoding it to 45 will not be
  * the worst thing in the world, assuming set_phase will snap to the nearest
  * possible phase. */
-#define PHASE_INCREMENT 45
-#define NUM_PHASES (360/PHASE_INCREMENT)
+#define PHASE_INCREMENT_10 225
+#define PHASE_INCREMENT PHASE_INCREMENT_10/10
+#define NUM_PHASES 16
 
 #define TUNE_LOOPS 100
 

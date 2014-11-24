@@ -76,22 +76,25 @@ static int rockchip_mmc_set_phase(struct clk_hw *hw, int degrees)
 {
 	struct rockchip_mmc_clock *mmc_clock = to_mmc_clock(hw);
 	unsigned long rate = clk_get_rate(hw->clk);
-	u8 nineties, is_fortyfive;
+	u8 nineties, remainder;
 	u8 delay_num = 0;
 	u32 raw_value;
 
-	degrees -= degrees % 45;
+	degrees += 5;
+	degrees -= (degrees*10 % 225)/10;
 
 	nineties = degrees / 90;
-	is_fortyfive = (degrees % 90) == 45;
+	remainder = (degrees % 90) / 22;
 
-	if (is_fortyfive) {
+	if (remainder) {
 		u64 delay;
 
 		delay = PSECS_PER_SEC;
 		do_div(delay, rate);
-		do_div(delay, 360 / 45);
+		do_div(delay, 16);
 		do_div(delay, ROCKCHIP_MMC_DELAY_ELEMENT_PSEC);
+
+		delay*=remainder;
 
 		delay_num = (u8) min(delay, 255ULL);
 	}
