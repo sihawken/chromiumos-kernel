@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5f2689b6_81f40a34",
+        "filename": "drivers/media/platform/soc_camera/tegra_camera/vi2.c",
+        "patchSetId": 17
+      },
+      "lineNbr": 441,
+      "author": {
+        "id": 1002386
+      },
+      "writtenOn": "2014-11-25T11:07:35Z",
+      "side": 1,
+      "message": "Wrong indentation.",
+      "revId": "f5313c3a6eb499c6b5724a58028f3f79e3355e5f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3f3395f6_3b6c6329",
+        "filename": "drivers/media/platform/soc_camera/tegra_camera/vi2.c",
+        "patchSetId": 17
+      },
+      "lineNbr": 463,
+      "author": {
+        "id": 1002386
+      },
+      "writtenOn": "2014-11-25T11:07:35Z",
+      "side": 1,
+      "message": "indent",
+      "revId": "f5313c3a6eb499c6b5724a58028f3f79e3355e5f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5f2689b6_61f91e28",
+        "filename": "drivers/media/platform/soc_camera/tegra_camera/vi2.c",
+        "patchSetId": 17
+      },
+      "lineNbr": 1136,
+      "author": {
+        "id": 1002386
+      },
+      "writtenOn": "2014-11-25T11:07:35Z",
+      "side": 1,
+      "message": "indent with tab",
+      "revId": "f5313c3a6eb499c6b5724a58028f3f79e3355e5f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
