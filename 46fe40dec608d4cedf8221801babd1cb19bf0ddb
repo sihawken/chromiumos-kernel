@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "df7199c8_42e4e8b9",
+        "filename": "arch/arm/mach-rockchip/embedded/rk3288_ddr.h",
+        "patchSetId": 22
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1114394
+      },
+      "writtenOn": "2014-11-26T10:59:40Z",
+      "side": 1,
+      "message": "maybe space is better",
+      "revId": "46fe40dec608d4cedf8221801babd1cb19bf0ddb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9fb9e1ac_4a0e53da",
+        "filename": "arch/arm/mach-rockchip/rk3288_ddr_suspend.c",
+        "patchSetId": 22
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1114394
+      },
+      "writtenOn": "2014-11-26T10:59:40Z",
+      "side": 1,
+      "message": "can we use another define? \n#define NUM_DDR_CLK_NAMES ARRAY_SIZE(rk3288_ddr_clk_names)",
+      "revId": "46fe40dec608d4cedf8221801babd1cb19bf0ddb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "df5d1961_e24b9cef",
+        "filename": "arch/arm/mach-rockchip/rk3288_ddr_suspend.c",
+        "patchSetId": 22
+      },
+      "lineNbr": 254,
+      "author": {
+        "id": 1114394
+      },
+      "writtenOn": "2014-11-26T10:59:40Z",
+      "side": 1,
+      "message": "can we find this node from dmc-supply?\n\u003chttps://chromium-review.googlesource.com/#/c/231601/2/arch/arm/boot/dts/rk3288-veyron.dtsi\u003e",
+      "revId": "46fe40dec608d4cedf8221801babd1cb19bf0ddb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
