@@ -16,6 +16,24 @@
       "revId": "502992dce1d02f977430f1e12fb812c18d0be9b2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1ff89189_6eaaef67",
+        "filename": "arch/arm/mach-rockchip/rk3288_ddr_suspend.c",
+        "patchSetId": 23
+      },
+      "lineNbr": 260,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2014-11-26T22:33:43Z",
+      "side": 1,
+      "message": "In the case that you had an external regulator that kept state, I\u0027d imagine two separate cases:\n\n* A regulator like rk808 that has separate registers to control suspend state.  On rk808 you can actually tell it to lower the voltage (or turn it off) at suspend time.  The rk808 is hooked up to a special pin on the rk3288 that tells it when rk3288 is in suspend.  That allows rk808 to automatically turn the voltage down (or off) when the rk3288 is in suspend and automatically turn it back when the rk3288 wakes up before software even runs.This is a common feature and our exynos boards (and maxim PMIC) did something similar.\n* If we have a regulator that doesn\u0027t have the above feature, then (like you said) we\u0027d need pre-suspend code to bring down the voltage.  Presumably that is something like the DDRFreq code.  In that case we should let that code restore things.  That code was able to bring the voltage down while the system was running, so presubably it can also bring the voltage up while the system was running.",
+      "parentUuid": "3ffb9587_d21e244f",
+      "revId": "502992dce1d02f977430f1e12fb812c18d0be9b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
