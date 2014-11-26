@@ -43,7 +43,6 @@ struct port_data {
 	char manufacturer[MANUFACTURER_MODEL_LENGTH];
 	char model_name[MANUFACTURER_MODEL_LENGTH];
 	struct power_supply psy;
-	int psy_type;
 	int psy_online;
 	int psy_status;
 	int psy_current_max;
@@ -70,6 +69,7 @@ uint8_t ec_outbuf[EC_MAX_OUT_SIZE];
 static enum power_supply_property cros_usb_pd_charger_props[] = {
 	POWER_SUPPLY_PROP_ONLINE,
 	POWER_SUPPLY_PROP_STATUS,
+	POWER_SUPPLY_PROP_TYPE,
 	POWER_SUPPLY_PROP_CURRENT_MAX,
 	POWER_SUPPLY_PROP_VOLTAGE_MAX_DESIGN,
 	POWER_SUPPLY_PROP_VOLTAGE_NOW,
@@ -208,9 +208,14 @@ static int get_ec_usb_pd_power_info(struct port_data *port)
 	case USB_CHG_TYPE_NONE:
 		dev_dbg(dev, "Port %d: Charger type: None\n",
 			port->port_number);
-		port->psy_type = POWER_SUPPLY_TYPE_UNKNOWN;
+		port->psy.type = POWER_SUPPLY_TYPE_UNKNOWN;
 		break;
 	case USB_CHG_TYPE_PD:
+		if (resp.dualrole)
+			port->psy.type = POWER_SUPPLY_TYPE_USB;
+		else
+			port->psy.type = POWER_SUPPLY_TYPE_MAINS;
+		break;
 	case USB_CHG_TYPE_PROPRIETARY:
 	case USB_CHG_TYPE_C:
 	case USB_CHG_TYPE_BC12_DCP:
@@ -218,21 +223,16 @@ static int get_ec_usb_pd_power_info(struct port_data *port)
 	case USB_CHG_TYPE_BC12_SDP:
 		dev_dbg(dev, "Port %d: Charger type: %d\n",
 			port->port_number, resp.type);
-		/*
-		 * TODO: Once the EC supports dual role property, report:
-		 *   USB_CHG_TYPE_PD && !dual_role: Mains
-		 *   USB_CHG_TYPE_PD && dual_role: USB (or better yet, USB_PD)
-		 *   other types: None
-		 */
-		port->psy_type = POWER_SUPPLY_TYPE_MAINS;
+		if (port->psy_status == POWER_SUPPLY_STATUS_DISCHARGING)
+			port->psy.type = POWER_SUPPLY_TYPE_UNKNOWN;
+		else
+			port->psy.type = POWER_SUPPLY_TYPE_MAINS;
 		break;
 	default:
 		dev_err(dev, "Port %d: default case!\n",
 			port->port_number);
-		port->psy_type = POWER_SUPPLY_TYPE_UNKNOWN;
+		port->psy.type = POWER_SUPPLY_TYPE_UNKNOWN;
 	}
-
-	port->psy.type = port->psy_type;
 
 	dev_dbg(dev, "Port %d: Charging voltage: %dmV\n",
 		port->port_number, resp.voltage_now);
