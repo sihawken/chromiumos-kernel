@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3ffb9587_d21e244f",
+        "filename": "arch/arm/mach-rockchip/rk3288_ddr_suspend.c",
+        "patchSetId": 23
+      },
+      "lineNbr": 260,
+      "author": {
+        "id": 1002133
+      },
+      "writtenOn": "2014-11-26T22:21:29Z",
+      "side": 1,
+      "message": "Hmm... good point, but I\u0027m not sure I agree on the conclusion. You have two goals, after all: making sure you sufficiently raise your power again on resume, and making sure you use as little power as possible during S3. So even if your regulator could keep state, you might still want to lower it to a point on suspend that is okay for S3 self-refresh, but not enough to run full speed again on resume. (Granted, then you\u0027d also need an SRAM stub for suspend so this would become more complicated anyway.)\n\nAnyway, as I said, just wanted to point it out but there\u0027s no need to worry about what could be on different boards for now. Chances are, when we do it this way every future board will keep doing that anyway.",
+      "revId": "502992dce1d02f977430f1e12fb812c18d0be9b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
