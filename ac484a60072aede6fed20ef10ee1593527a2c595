@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "5f2689b6_e1050e39",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1103559
+      },
+      "writtenOn": "2014-11-26T06:47:44Z",
+      "side": 1,
+      "message": "Sorry! Maybe short description confuse you.\nIt means kernel 3.8 had this fixed. I add this fix to kernel 3.14.",
+      "parentUuid": "7fc50d23_2ed52778",
+      "revId": "ac484a60072aede6fed20ef10ee1593527a2c595",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7fc50d23_eeb63f5e",
         "filename": "/COMMIT_MSG",
         "patchSetId": 3
@@ -30,6 +48,24 @@
       "writtenOn": "2014-11-24T17:41:52Z",
       "side": 1,
       "message": "Does this mean that the fix is landed in 3.16 already?  If so, can it be cherry picked back?",
+      "revId": "ac484a60072aede6fed20ef10ee1593527a2c595",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3f3395f6_60959aa1",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1103559
+      },
+      "writtenOn": "2014-11-26T06:47:44Z",
+      "side": 1,
+      "message": "I uploaded to kernel upstream is full function of alc283_shutup().\nOne commit is upload alc283_shutup(). And one is add alc_auto_setup_eapd(codec, false).\n\nIf it cherry pick from kernel commit, it will more and more conflict.",
+      "parentUuid": "7fc50d23_eeb63f5e",
       "revId": "ac484a60072aede6fed20ef10ee1593527a2c595",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
