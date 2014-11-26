@@ -19,6 +19,120 @@
     },
     {
       "key": {
+        "uuid": "3ffb9587_acad03ae",
+        "filename": "arch/arm/mach-rockchip/embedded/rk3288_ddr_resume.c",
+        "patchSetId": 22
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1002133
+      },
+      "writtenOn": "2014-11-26T21:08:19Z",
+      "side": 1,
+      "message": "nit: wouldn\u0027t these make more sense in rk3288_ddr.h with the other #defines?",
+      "revId": "46fe40dec608d4cedf8221801babd1cb19bf0ddb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5f692905_6f676d97",
+        "filename": "arch/arm/mach-rockchip/embedded/rk3288_ddr_resume.c",
+        "patchSetId": 22
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 1002133
+      },
+      "writtenOn": "2014-11-26T21:08:19Z",
+      "side": 1,
+      "message": "nit: I think it might be nice to abstract this out a little more, e.g. put the PWM-related resume code in an extra file under mach-rockchip/embedded/ and call it from here. Then it would be easier to swap it out with a different regulator that might be more complicated than just a few register pokes.",
+      "revId": "46fe40dec608d4cedf8221801babd1cb19bf0ddb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5f692905_2f229518",
+        "filename": "arch/arm/mach-rockchip/embedded/rk3288_ddr_resume.c",
+        "patchSetId": 22
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1002133
+      },
+      "writtenOn": "2014-11-26T21:08:19Z",
+      "side": 1,
+      "message": "Also: is there any power rail ramp time we might need to honor here? (Looks like we don\u0027t have any in coreboot either, I wonder if that\u0027s intentional or an oversight... every time I see something like that I\u0027m again convinced that having romstage to RW is worth it.)",
+      "revId": "46fe40dec608d4cedf8221801babd1cb19bf0ddb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5f692905_cf8cc196",
+        "filename": "arch/arm/mach-rockchip/embedded/rk3288_ddr_resume.c",
+        "patchSetId": 22
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1002133
+      },
+      "writtenOn": "2014-11-26T21:08:19Z",
+      "side": 1,
+      "message": "nit: coreboot supports running with just one channel, although we\u0027ve never tested it. Katie recently mentioned that we might want to use that on something down the line, so we\u0027ll eventually want to ensure this code accounts for it. Not important right now though (maybe add a TODO somewhere?).",
+      "range": {
+        "startLine": 170,
+        "startChar": 19,
+        "endLine": 170,
+        "endChar": 42
+      },
+      "revId": "46fe40dec608d4cedf8221801babd1cb19bf0ddb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3ffb9587_8cc64753",
+        "filename": "arch/arm/mach-rockchip/embedded/rk3288_ddr_resume.c",
+        "patchSetId": 22
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1002133
+      },
+      "writtenOn": "2014-11-26T21:08:19Z",
+      "side": 1,
+      "message": "Good question. When we init memory in coreboot, all the timings that go into PCTL, PUBL and MSCH only come from a single parameter set (not per-channel), so I assume they are always guaranteed to be the same. Would be nice if someone from Rockchip could confirm, though.\n\nThe only exception is PUBL_PGCR[21:18], which depends on the number of ranks that we store per-channel (although all our current configs have the same amount of ranks on both channels, and I\u0027m not sure if it\u0027s sensible to have different amounts there). I assume that\u0027s why phy_vals[] is duplicated here (no idea about msch_vals[] though). Maybe it would be clearer to split them up into phy_vals[1] and phy_channel_vals[2] to make the reasoning more obvious.",
+      "range": {
+        "startLine": 183,
+        "startChar": 41,
+        "endLine": 183,
+        "endChar": 45
+      },
+      "revId": "46fe40dec608d4cedf8221801babd1cb19bf0ddb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5fee89c7_ed86e572",
+        "filename": "arch/arm/mach-rockchip/embedded/rk3288_resume.h",
+        "patchSetId": 22
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1002133
+      },
+      "writtenOn": "2014-11-26T21:08:19Z",
+      "side": 1,
+      "message": "nit: If you\u0027re keen on saving memory, offsets could be u16... *reading* halfwords from PMU SRAM is fine IIRC, and the writes come from a memcpy. (But you\u0027d have to redesign your suspend code a bit to make the BOGUS_OFFSET part of the memcpy\u0027d array, have at least two of them at the end of each and align the size by 2... maybe not worth the effort.)",
+      "revId": "46fe40dec608d4cedf8221801babd1cb19bf0ddb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9fb9e1ac_4a0e53da",
         "filename": "arch/arm/mach-rockchip/rk3288_ddr_suspend.c",
         "patchSetId": 22
@@ -36,6 +150,23 @@
     },
     {
       "key": {
+        "uuid": "5f692905_0ff3597e",
+        "filename": "arch/arm/mach-rockchip/rk3288_ddr_suspend.c",
+        "patchSetId": 22
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1002133
+      },
+      "writtenOn": "2014-11-26T21:08:19Z",
+      "side": 1,
+      "message": "nit: Maybe move all the PWM stuff to an extra file so we don\u0027t tie ourselves too hard to the fact that this is a PWM-based regulator (e.g. people could swap it out for something else if they ever had a board that works differently)?",
+      "revId": "46fe40dec608d4cedf8221801babd1cb19bf0ddb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "df5d1961_e24b9cef",
         "filename": "arch/arm/mach-rockchip/rk3288_ddr_suspend.c",
         "patchSetId": 22
@@ -47,6 +178,24 @@
       "writtenOn": "2014-11-26T10:59:40Z",
       "side": 1,
       "message": "can we find this node from dmc-supply?\n\u003chttps://chromium-review.googlesource.com/#/c/231601/2/arch/arm/boot/dts/rk3288-veyron.dtsi\u003e",
+      "revId": "46fe40dec608d4cedf8221801babd1cb19bf0ddb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5f692905_6f364d8a",
+        "filename": "arch/arm/mach-rockchip/rk3288_ddr_suspend.c",
+        "patchSetId": 22
+      },
+      "lineNbr": 254,
+      "author": {
+        "id": 1002133
+      },
+      "writtenOn": "2014-11-26T21:08:19Z",
+      "side": 1,
+      "message": "I agree... trying to find the supply regulator (and desired resume voltage) from some DDR-related node, then determining the type of that regulator and calling some custom code to install the SRAM hooks for it based on that seems like a cleaner and more extensible approach. (Depends on how much work we want to do for a use case that might never come up, of course.)",
+      "parentUuid": "df5d1961_e24b9cef",
       "revId": "46fe40dec608d4cedf8221801babd1cb19bf0ddb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
