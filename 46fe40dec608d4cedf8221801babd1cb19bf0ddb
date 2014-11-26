@@ -183,6 +183,24 @@
     },
     {
       "key": {
+        "uuid": "5fee89c7_73c65829",
+        "filename": "arch/arm/mach-rockchip/embedded/rk3288_ddr_resume.c",
+        "patchSetId": 22
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2014-11-26T21:56:31Z",
+      "side": 1,
+      "message": "...in rk3288_ddr_suspend.c",
+      "parentUuid": "1ff89189_cba4b548",
+      "revId": "46fe40dec608d4cedf8221801babd1cb19bf0ddb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3ffb9587_8cc64753",
         "filename": "arch/arm/mach-rockchip/embedded/rk3288_ddr_resume.c",
         "patchSetId": 22
