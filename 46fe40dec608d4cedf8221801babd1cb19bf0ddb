@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "5f692905_24fabcd5",
+        "filename": "arch/arm/mach-rockchip/embedded/rk3288_ddr.h",
+        "patchSetId": 22
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2014-11-26T21:54:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "df7199c8_42e4e8b9",
+      "revId": "46fe40dec608d4cedf8221801babd1cb19bf0ddb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3ffb9587_acad03ae",
         "filename": "arch/arm/mach-rockchip/embedded/rk3288_ddr_resume.c",
         "patchSetId": 22
@@ -30,6 +48,24 @@
       "writtenOn": "2014-11-26T21:08:19Z",
       "side": 1,
       "message": "nit: wouldn\u0027t these make more sense in rk3288_ddr.h with the other #defines?",
+      "revId": "46fe40dec608d4cedf8221801babd1cb19bf0ddb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3ffb9587_8f991953",
+        "filename": "arch/arm/mach-rockchip/embedded/rk3288_ddr_resume.c",
+        "patchSetId": 22
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2014-11-26T21:54:38Z",
+      "side": 1,
+      "message": "I have them here since the others are offsets and make sense both in the Linux code and the embedded code.  These are physical addresses and only make sense in the embedded code.",
+      "parentUuid": "3ffb9587_acad03ae",
       "revId": "46fe40dec608d4cedf8221801babd1cb19bf0ddb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "5fee89c7_136d54f7",
+        "filename": "arch/arm/mach-rockchip/embedded/rk3288_ddr_resume.c",
+        "patchSetId": 22
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2014-11-26T21:54:38Z",
+      "side": 1,
+      "message": "I\u0027m assuming that any sane regulator that\u0027s worth its salt won\u0027t need any of this shit.\n\nSpecifically: an external discreet regulator won\u0027t lose state at suspend time, unlike our PWM.  ...and if it does lose state then we won\u0027t be able to boot back even to this point.\n\nWe\u0027re in a very strange case where the regulator will lose state and go back to a default voltage at the exact same time that we suspend.  This default state is just enough to boot us up but not enough to use SDRAM at the max freq.  That\u0027s really not something I\u0027d expect from anything but a PWM regulator.\n\nWe could abstract this, but I\u0027m not convinced that the extra complexity and abstraction buys us anything.  IMHO this whole concept only makes sense for a regulator that is controlled by the PWM on the rk3288.  Even an external regulator controlled by an external PWM wouldn\u0027t have these problems (if such a contraption actually made sense).\n\nI added comments to this effect in the suspend code.",
+      "parentUuid": "5f692905_6f676d97",
+      "revId": "46fe40dec608d4cedf8221801babd1cb19bf0ddb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5f692905_2f229518",
         "filename": "arch/arm/mach-rockchip/embedded/rk3288_ddr_resume.c",
         "patchSetId": 22
@@ -64,6 +118,24 @@
       "writtenOn": "2014-11-26T21:08:19Z",
       "side": 1,
       "message": "Also: is there any power rail ramp time we might need to honor here? (Looks like we don\u0027t have any in coreboot either, I wonder if that\u0027s intentional or an oversight... every time I see something like that I\u0027m again convinced that having romstage to RW is worth it.)",
+      "revId": "46fe40dec608d4cedf8221801babd1cb19bf0ddb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3ffb9587_2f5bc5f7",
+        "filename": "arch/arm/mach-rockchip/embedded/rk3288_ddr_resume.c",
+        "patchSetId": 22
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2014-11-26T21:54:38Z",
+      "side": 1,
+      "message": "I\u0027m not actually sure.  It would be good to ask Rockchip.",
+      "parentUuid": "5f692905_2f229518",
       "revId": "46fe40dec608d4cedf8221801babd1cb19bf0ddb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -93,6 +165,24 @@
     },
     {
       "key": {
+        "uuid": "1ff89189_cba4b548",
+        "filename": "arch/arm/mach-rockchip/embedded/rk3288_ddr_resume.c",
+        "patchSetId": 22
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2014-11-26T21:54:38Z",
+      "side": 1,
+      "message": "TODO added.",
+      "parentUuid": "5f692905_cf8cc196",
+      "revId": "46fe40dec608d4cedf8221801babd1cb19bf0ddb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3ffb9587_8cc64753",
         "filename": "arch/arm/mach-rockchip/embedded/rk3288_ddr_resume.c",
         "patchSetId": 22
@@ -116,6 +206,24 @@
     },
     {
       "key": {
+        "uuid": "5fee89c7_33ba10e7",
+        "filename": "arch/arm/mach-rockchip/embedded/rk3288_ddr_resume.c",
+        "patchSetId": 22
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2014-11-26T21:54:38Z",
+      "side": 1,
+      "message": "I\u0027m going to get advice from Chris on this one.  Chris?",
+      "parentUuid": "3ffb9587_8cc64753",
+      "revId": "46fe40dec608d4cedf8221801babd1cb19bf0ddb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5fee89c7_ed86e572",
         "filename": "arch/arm/mach-rockchip/embedded/rk3288_resume.h",
         "patchSetId": 22
@@ -127,6 +235,24 @@
       "writtenOn": "2014-11-26T21:08:19Z",
       "side": 1,
       "message": "nit: If you\u0027re keen on saving memory, offsets could be u16... *reading* halfwords from PMU SRAM is fine IIRC, and the writes come from a memcpy. (But you\u0027d have to redesign your suspend code a bit to make the BOGUS_OFFSET part of the memcpy\u0027d array, have at least two of them at the end of each and align the size by 2... maybe not worth the effort.)",
+      "revId": "46fe40dec608d4cedf8221801babd1cb19bf0ddb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5fee89c7_b3ad60ae",
+        "filename": "arch/arm/mach-rockchip/embedded/rk3288_resume.h",
+        "patchSetId": 22
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2014-11-26T21:54:38Z",
+      "side": 1,
+      "message": "Yes, I thought of that too.  We\u0027re not out of memory right now, but it\u0027s something to keep in our back pocket.  For now keeping everything u32 seems best.\n\nAdded a NOTE.",
+      "parentUuid": "5fee89c7_ed86e572",
       "revId": "46fe40dec608d4cedf8221801babd1cb19bf0ddb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -150,6 +276,24 @@
     },
     {
       "key": {
+        "uuid": "ff581d71_540e84d9",
+        "filename": "arch/arm/mach-rockchip/rk3288_ddr_suspend.c",
+        "patchSetId": 22
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2014-11-26T21:54:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9fb9e1ac_4a0e53da",
+      "revId": "46fe40dec608d4cedf8221801babd1cb19bf0ddb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5f692905_0ff3597e",
         "filename": "arch/arm/mach-rockchip/rk3288_ddr_suspend.c",
         "patchSetId": 22
@@ -161,6 +305,24 @@
       "writtenOn": "2014-11-26T21:08:19Z",
       "side": 1,
       "message": "nit: Maybe move all the PWM stuff to an extra file so we don\u0027t tie ourselves too hard to the fact that this is a PWM-based regulator (e.g. people could swap it out for something else if they ever had a board that works differently)?",
+      "revId": "46fe40dec608d4cedf8221801babd1cb19bf0ddb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1ff89189_4b9285e1",
+        "filename": "arch/arm/mach-rockchip/rk3288_ddr_suspend.c",
+        "patchSetId": 22
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2014-11-26T21:54:38Z",
+      "side": 1,
+      "message": "Not done.  See my response to the similar comment elsewhere.",
+      "parentUuid": "5f692905_0ff3597e",
       "revId": "46fe40dec608d4cedf8221801babd1cb19bf0ddb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -195,6 +357,24 @@
       "writtenOn": "2014-11-26T21:08:19Z",
       "side": 1,
       "message": "I agree... trying to find the supply regulator (and desired resume voltage) from some DDR-related node, then determining the type of that regulator and calling some custom code to install the SRAM hooks for it based on that seems like a cleaner and more extensible approach. (Depends on how much work we want to do for a use case that might never come up, of course.)",
+      "parentUuid": "df5d1961_e24b9cef",
+      "revId": "46fe40dec608d4cedf8221801babd1cb19bf0ddb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ff581d71_741d8806",
+        "filename": "arch/arm/mach-rockchip/rk3288_ddr_suspend.c",
+        "patchSetId": 22
+      },
+      "lineNbr": 254,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2014-11-26T21:54:38Z",
+      "side": 1,
+      "message": "Good idea.",
       "parentUuid": "df5d1961_e24b9cef",
       "revId": "46fe40dec608d4cedf8221801babd1cb19bf0ddb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
