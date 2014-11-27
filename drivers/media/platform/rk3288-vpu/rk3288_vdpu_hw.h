@@ -1,0 +1,116 @@
+/*
+ * Rockchip RK3288 VPU codec decoder driver
+ *
+ * Copyright (c) 2014 Rockchip Electronics Co., Ltd.
+ *	Herman Chen <herman.chen@rock-chips.com>
+ *
+ * This software is licensed under the terms of the GNU General Public
+ * License version 2, as published by the Free Software Foundation, and
+ * may be copied, distributed, and modified under those terms.
+ *
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU General Public License for more details.
+ */
+
+#ifndef _RK3288_VDPU_HW_
+#define _RK3288_VDPU_HW_
+
+#include <linux/types.h>
+#include <linux/v4l2-controls.h>
+
+#include "rk3288_vpu_common.h"
+
+/* picture type */
+enum DPB_PIC_TYPE {
+	PIC_TOP 		= 0,
+	PIC_BOT 		= 1,
+	PIC_FRAME		= 2,
+};
+
+/* picture status */
+enum DPB_PIC_STATUS {
+	PIC_EMPTY		= 0x0,	/* invalid or undecoded status */
+	PIC_UNUSED		= 0x1,	/* valid but unreferenced status */
+	PIC_SHORT_TERM		= 0x2,	/* valid and used as short term referenced */
+	PIC_LONG_TERM		= 0x3,	/* valid and used as long  term referenced */
+	PIC_NON_EXISTING	= 0x4,	/* valid but in frame gap, can not display */
+};
+
+/* in one dpb entry it may contains two fields */
+struct rk3288_vpu_h264_dpb_entry {
+	enum DPB_PIC_STATUS status[2];
+	u16 frame_num;
+	u16 pic_num;
+	u16 top_field_order_cnt;
+	u16 bottom_field_order_cnt;
+	dma_addr_t addr;
+	size_t size;
+};
+
+struct rk3288_vpu_h264_dec_param {
+	u32 num_slices;
+	u8 idr_pic_flag;
+	u8 nal_ref_idc;
+	struct rk3288_vpu_h264_dpb_entry dpb[16];
+};
+
+#define CABAC_INIT_BUFFER_SIZE		3680
+#define SCALING_LIST_SIZE		6*16+2*64
+#define POC_BUFFER_SIZE			34*4
+
+/* data struct for private buffer data */
+struct rk3288_vpu_264_dec_priv_tbl {
+	u8 cabac_table[CABAC_INIT_BUFFER_SIZE];
+	u8 poc[POC_BUFFER_SIZE];
+	u8 scaling_list[SCALING_LIST_SIZE];
+};
+
+struct rk3288_vpu_h264_dec_run_data {
+	struct v4l2_ctrl_h264_sps *sps;
+	struct v4l2_ctrl_h264_pps *pps;
+	struct v4l2_ctrl_h264_scaling_matrix *scaling_matrix;
+	struct v4l2_ctrl_h264_slice_param *slice_param;
+
+	/* source stream buffer */
+	dma_addr_t src_buf;
+	size_t src_size;
+
+	/*
+	   destination picture buffer, it contains three parts:
+	   luma           - size: width * height
+	   chroma         - size: width * height / 2
+	   mv information - size: width * height / 2
+	   total size will be width * height * 2
+	*/
+	dma_addr_t dst_buf;
+	size_t dst_size;
+
+	/* private buffer for tables. buffer contains:
+	   CABAC table        size 3680               fix value
+	   scaling list table size 6*16+2*64 = 224    changes from frame to frame
+	   poc table          size 34*4 = 136         changes from frame to
+	   total 4040 bytes */
+	/* FIXME: hardcode to max size of 264 and vp8 first */
+	/* this need virtual address of this table to fill data */
+	dma_addr_t priv_buf;
+	void *priv;
+	size_t priv_size; /* TODO: need to query this, not hardcode size */
+
+
+	struct rk3288_vpu_h264_dec_param *dec_param;
+
+	/* FIXME: caller should provide the register file buffer otherwise api
+	   function need to allocate the register buffer on stack */
+	/* u32 *reg_buf; */
+};
+
+
+void rk3288_vpu_h264_dec_run(struct rk3288_vpu_dev *dev,
+		struct rk3288_vpu_h264_dec_run_data *data);
+
+void rk3288_vpu_h264_dec_run_done(struct rk3288_vpu_dev *dev,
+		struct rk3288_vpu_h264_dec_run_data *data);
+
+#endif /*_RK3288_VDPU_HW_*/
