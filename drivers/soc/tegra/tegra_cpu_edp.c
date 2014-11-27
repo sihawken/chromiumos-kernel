@@ -33,7 +33,7 @@
 #include <soc/tegra/fuse.h>
 #include <soc/tegra/tegra-dvfs.h>
 #include <soc/tegra/tegra-edp.h>
-#include <dt-bindings/thermal/tegra-cpu-edp-trips.h>
+#include <dt-bindings/thermal/tegra-thermal-trips.h>
 
 #include "tegra_edp_private.h"
 

@@ -25,7 +25,7 @@
 #include <linux/platform_device.h>
 #include <soc/tegra/fuse.h>
 
-#include <dt-bindings/thermal/tegra132-dfll-trips.h>
+#include <dt-bindings/thermal/tegra-thermal-trips.h>
 
 #include "clk.h"
 #include "clk-dfll.h"

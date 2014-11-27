@@ -11,7 +11,7 @@ Tegra DFLL cdev action device.
              "DFLL-cap".
 
 Note: for the trips, the corresponding temperatures are defined in the
-include/dt-bindings/thermal/tegra132-dfll-trips.h.
+include/dt-bindings/thermal/tegra-thermal-trips.h.
 
 Tegra CPU-EDP cdev action device.
 ** Required properties:
@@ -20,7 +20,7 @@ Tegra CPU-EDP cdev action device.
 - cdev-type: Name of the cooling device. Valid value is "CPU-EDP-cap".
 
 Note: for the trips, the corresponding temperatures are defined in the
-include/dt-bindings/thermal/tegra-cpu-edp-trips.h.
+include/dt-bindings/thermal/tegra-thermal-trips.h.
 For the cpu edp trips, there may be a margin on the trip temperature,
 so we need to set trip as (TEGRA_CPU_EDP_THERMAL_CAP_* - margin).
 
