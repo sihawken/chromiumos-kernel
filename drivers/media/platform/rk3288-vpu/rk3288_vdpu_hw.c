@@ -25,6 +25,16 @@
 #define REG_NUM_9190_DEC_PP                     (REG_NUM_9190_DEC \
                                                 +REG_NUM_9190_PP)
 
+#define CLIP3(l, h, v)		((v) < (l) ? (l) : ((v) > (h) ? (h) : (v)))
+#define DEC_8190_ALIGN_MASK         0x07U
+
+struct rk3288_vpu_reg {
+	const char* name;
+	const u32 base;
+	const u32 mask;
+	const u32 lsb;
+};
+
 static u32 _check_status_eq(struct rk3288_vpu_h264_dpb_entry *p,
 			enum DPB_PIC_TYPE type, enum DPB_PIC_STATUS status)
 {
@@ -503,18 +513,108 @@ const enum HWIF_VDPU_E regs_pic_num[16] = {
 	HWIF_REFER15_NBR
 };
 
+struct rk3288_vpu_h264_dec_ext_run_data {
+	/* private buffer for tables. buffer contains:
+	   CABAC table        size 3680               fix value
+	   scaling list table size 6*16+2*64 = 224    changes from frame to frame
+	   poc table          size 34*4 = 136         changes from frame to
+	   total 4040 bytes */
+	/* FIXME: hardcode to max size of 264 and vp8 first */
+	/* this need virtual address of this table to fill data */
+	dma_addr priv_buf; /* rk3288_vpu_264_dec_priv_tbl */
+	size_t priv_size; /* TODO: need to query this, not hardcode size */
 
-// check for start code is 000 or 001
-static uint32_t check_start_code(u8 *str)
+	/* FIXME: caller should provide the register file buffer otherwise api
+	   function need to allocate the register buffer on stack */
+	u32 *reg_buf;
+	size_t reg_buf_size;
+};
+
+static u32* h264_dec_get_reg_buf(struct rk3288_vpu_hw_work *hw_work)
 {
-	if ((str[0] + str[1]) == 0 && str[2] < 2) {
-		return 1;
-	} else {
-		return 0;
-	}
+	return ((struct rk3288_vpu_h264_dec_ext_run_data*)hw_work->ext_run_data)->reg_buf;
 }
 
-void rk3288_vpu_h264_dec_run(struct rk3288_vpu_dev *dev,
+static size_t h264_dec_get_reg_buf_size(struct rk3288_vpu_hw_work *hw_work)
+{
+	return ((struct rk3288_vpu_h264_dec_ext_run_data*)hw_work->ext_run_data)->reg_buf_size;
+}
+
+static void h264_dec_free_ext_work_data(struct rk3288_vpu_ctx *ctx, void *data);
+
+static int h264_dec_malloc_ext_work_data(struct rk3288_vpu_ctx *ctx, struct rk3288_vpu_hw_work *hw_work)
+{
+	u32 *reg_file = NULL;
+	struct rk3288_vpu_h264_dec_ext_run_data *ext_run_data = kzalloc(REG_NUM_9190_DEC_PP * sizeof(u32), GFP_KERNEL);
+	if(NULL == ext_run_data){
+		vpu_err("allocate h264D ext_run_data failed\n");
+		return -ENOMEM;
+	}
+	reg_file = kzalloc(REG_NUM_9190_DEC_PP * sizeof(u32), GFP_KERNEL);
+	if(NULL == reg_file) {
+		vpu_err("allocate h264D reg_file failed\n");
+		kfree(ext_run_data);
+		return -ENOMEM;
+	}
+
+	/* malloc priv_buf ourself */
+	if (dma_alloc(ctx->dev, sizeof(struct rk3288_vpu_264_dec_priv_tbl), &ext_run_data->priv_buf) != 0) {
+		vpu_err("allocate h264 priv_buf failed\n");
+		kfree(ext_run_data);
+		kfree(reg_file);
+		return -ENOMEM;
+	}
+	ext_run_data->priv_size = sizeof(struct rk3288_vpu_264_dec_priv_tbl);/* the value will be changed */
+	ext_run_data->reg_buf = reg_file;
+	ext_run_data->reg_buf_size = REG_NUM_9190_DEC_PP * sizeof(u32);
+	hw_work->ext_run_data = (void*)ext_run_data;
+	hw_work->ext_free_func = h264_dec_free_ext_work_data;
+	hw_work->get_reg_buf_func = h264_dec_get_reg_buf;
+	hw_work->get_reg_buf_size_func = h264_dec_get_reg_buf_size;
+	return 0;
+}
+
+static void h264_dec_free_ext_work_data(struct rk3288_vpu_ctx *ctx, void *data)
+{
+	struct rk3288_vpu_h264_dec_ext_run_data *ext_run_data = (struct rk3288_vpu_h264_dec_ext_run_data *)data;
+	dma_free(ctx->dev, sizeof(struct rk3288_vpu_264_dec_priv_tbl), &ext_run_data->priv_buf);
+	kfree(ext_run_data->reg_buf);
+	kfree(data);
+}
+
+/* malloc the hw_work memory */
+static int malloc_work_data(struct rk3288_vpu_ctx *ctx, struct rk3288_vpu_hw_work **pp_hw_work,
+		Malloc_ext_run_data_func malloc_func)
+{
+	struct rk3288_vpu_hw_work *hw_work = kzalloc(sizeof(struct rk3288_vpu_hw_work), GFP_KERNEL);
+	if(NULL == hw_work) {
+		vpu_err("allocate hw_work failed\n");
+		return -ENOMEM;
+	}
+	if(NULL != malloc_func){
+		hw_work->ext_malloc_func = malloc_func;
+		if(0 != malloc_func(ctx, hw_work)){
+			kfree(hw_work);
+			vpu_err("allocate extra data failed\n");
+			return -ENOMEM;
+		}
+	}
+	hw_work->ctx = ctx;
+	*pp_hw_work = hw_work;
+	return 0;
+}
+
+/* free the hw_work memory */
+static void free_work_data(struct rk3288_vpu_ctx *ctx, struct rk3288_vpu_hw_work *hw_work)
+{
+	if(hw_work->ext_free_func) {
+		hw_work->ext_free_func(ctx, hw_work->ext_run_data);
+		hw_work->ext_run_data = NULL;
+	}
+	kfree(hw_work);
+}
+
+void rk3288_vpu_h264_dec_run(struct rk3288_vpu_ctx *ctx,
 		struct rk3288_vpu_h264_dec_run_data *data)
 {
 	u32 need_mvs	= 0;
@@ -522,7 +622,7 @@ void rk3288_vpu_h264_dec_run(struct rk3288_vpu_dev *dev,
 	u32 lt_flags	= 0;
 	u32 vld_flags	= 0;
 	u32 i;
-
+	struct rk3288_vpu_hw_work *hw_work = NULL;
 	struct v4l2_ctrl_h264_sps *sps = data->sps;
 	struct v4l2_ctrl_h264_pps *pps = data->pps;
 	struct v4l2_ctrl_h264_slice_param *slice = data->slice_param;
@@ -531,7 +631,15 @@ void rk3288_vpu_h264_dec_run(struct rk3288_vpu_dev *dev,
 
 	struct rk_vdpu_regs  regs_st;
 	struct rk_vdpu_regs *regs = &regs_st;
-	u32 reg_file[REG_NUM_9190_DEC_PP];
+	/* u32 reg_file[REG_NUM_9190_DEC_PP]; */
+	u32 *reg_file = NULL;
+
+	if(malloc_work_data(ctx, &hw_work, h264_dec_malloc_ext_work_data) != 0) {
+		rk3288_vpu_h264_dec_run_done(ctx, data, -ENOMEM);
+		return;
+	}
+	reg_file = h264_dec_get_reg_buf(hw_work);
+
 	regs->regs_base = reg_file;
 	regs->regs_size = REG_NUM_9190_DEC_PP;
 	regs->regs_log  = 0;
@@ -635,16 +743,33 @@ void rk3288_vpu_h264_dec_run(struct rk3288_vpu_dev *dev,
 
 	if ((pps->pps_flags&V4L2_H264_PPS_FLAG_PIC_SCALING_MATRIX_PRESENT) != 0) {
 		u32 j, tmp;
-		u32 *table;
+		u32 *table, *poc_base;
 		u8 *scaling_list = (u8 *)data->scaling_matrix;
 		struct rk3288_vpu_264_dec_priv_tbl *tbl =
-			(struct rk3288_vpu_264_dec_priv_tbl *)data->priv;
+			(struct rk3288_vpu_264_dec_priv_tbl *)(
+				(rk3288_vpu_h264_dec_ext_run_data*)(hw_work->ext_run_data)
+				)->priv_buf.vir_addr; 
 
 		/* copy cabac table first */
 		memcpy(tbl->cabac_table, h264_cabac_table,
 			sizeof(h264_cabac_table));
 
-		/* TODO: copy poc table following cabac table */
+		/* copy poc table following cabac table */
+		poc_base = (u32*)tbl->poc;
+		for (i = 0; i < 32; i++) {
+			struct rk3288_vpu_h264_dpb_entry *p_dpb = pics[i / 2];
+			if (p_dpb) {
+				if(i&1) {
+					*poc_base++ = p_dbp->bottom_field_order_cnt;//p_dpb->pic_order_cnt[i&1];
+				} else {
+					*poc_base++ = p_dpb->top_field_order_cnt;//p_dpb->pic_order_cnt[i&1];
+				}
+			} else {
+				*poc_base++ = 0;
+			}
+		}
+		*poc_base++ = 0;
+		*poc_base++ = 0;
 
 		/* copy scaling matrix table following poc table */
 		table = (u32 *)tbl->scaling_list;
@@ -734,18 +859,14 @@ void rk3288_vpu_h264_dec_run(struct rk3288_vpu_dev *dev,
 		dec_param->idr_pic_flag);
 	rk_vdpu_regs_write(regs, HWIF_IDR_PIC_ID,
 		slice->idr_pic_id);
-	/* TODO: send dec_ref_pic_marking_stream_len */
 	rk_vdpu_regs_write(regs, HWIF_REFPIC_MK_LEN,
-		0/*slice->dec_ref_pic_marking_stream_len*/);
-	/* TODO: send dec_ref_pic_marking_stream_len */
+		slice->dec_ref_pic_marking_bitsize);
 	rk_vdpu_regs_write(regs, HWIF_POC_LENGTH,
-		0/*slice->poc_len*/);
+		dec_param->priv.poc_stream_len);
 
 	/* memory info */
-	/* TODO: here need to access source stream to get start code flag */
-	uint32_t have_start_code = check_start_code((u8*)data->src_buf);
 	rk_vdpu_regs_write(regs, HWIF_START_CODE_E,
-		have_start_code);
+		dec_param->priv.have_start_code);
 	rk_vdpu_regs_write(regs, HWIF_STRM_START_BIT,
 		slice->slice_data_offset);
 	rk_vdpu_regs_write(regs, HWIF_RLC_VLC_BASE,
@@ -773,13 +894,375 @@ void rk3288_vpu_h264_dec_run(struct rk3288_vpu_dev *dev,
 	rk_vdpu_regs_write(regs, HWIF_STREAM_LEN,  data->src_size);
 	rk_vdpu_regs_write(regs, HWIF_QTABLE_BASE, data->priv_buf);
 
-	/* TODO: send register file to vcodec by queue work */
-
-	return ;
+	/* send register file to vcodec by queue work */
+	{
+		hw_work->ctx = ctx;
+		INIT_WORK(&hw_work->work, rockchip_vdpu_task_func);
+		queue_work(ctx->hw_ctx.work_queue, &hw_work->work);
+	}
+	return;
 }
 
-int rk3288_vpu_h264_dec_run_done(struct rk3288_vpu_dev *dev);
+static void rockchip_vdpu_task_func(struct work_struct *work)
 {
+	int ret = 0;
+	struct rk3288_vpu_hw_work *hw_work = container_of(work,
+					     struct rk3288_vpu_hw_work,
+					     work);
+	struct rk3288_vpu_ctx *ctx = hw_work->ctx;
+	struct rk3288_vpu_hw_ctx *hw_ctx = &ctx->hw_ctx;
+	struct rk3288_vpu_run_data *data = &ctx->run.data;
+
+	struct memory_area regs = {
+		.data = (void *)hw_work->get_reg_buf_func(hw_work),
+		.size = hw_work->get_reg_buf_size_func(hw_work),
+	};
+	/* write regs buf to hw */
+	vcodec_set_reg(&regs, hw_ctx->session_id);
+	/* trigger encode and wait for result */
+	ret = vcodec_get_reg(&regs, hw_ctx->session_id);
+
+	rk3288_vpu_run_done(ctx, data, ret);
+	free_work_data(ctx, hw_work);
+}
+
+void rk3288_vpu_h264_dec_run_done(struct rk3288_vpu_ctx *ctx, struct rk3288_vpu_h264_dec_run_data *data, int result)
+{
+
+}
+
+#define BASE(i)			HWIF_DCT_STRM ## i ## _BASE
+static const u32 _dct_base_id[] = {
+	HWIF_VP6HWPART2_BASE,
+	BASE(1), BASE(2), BASE(3), BASE(4), BASE(5), BASE(6), BASE(7)
+};
+
+#define OFFSET(i)		HWIF_DCT ## i ## _START_BIT
+static const u32 _dct_start_bit[] = {
+	HWIF_STRM_START_BIT,
+	OFFSET(1), OFFSET(2), OFFSET(3), OFFSET(4),
+	OFFSET(5), OFFSET(6), OFFSET(7)
+};
+
+#define VP8_DEC_REG_SIZE 100
+
+/* use by work queue */
+struct rk3288_vpu_vp8_ext_run_data {
+	u32 *reg_buf;
+	size_t reg_buf_size;
+};
+
+static u32* vp8_dec_get_reg_buf(struct rk3288_vpu_hw_work *hw_work)
+{
+	return ((struct rk3288_vpu_vp8_ext_run_data*)hw_work->ext_run_data)->reg_buf;
+}
+
+static size_t vp8_dec_get_reg_buf_size(struct rk3288_vpu_hw_work *hw_work)
+{
+	return ((struct rk3288_vpu_vp8_ext_run_data*)hw_work->ext_run_data)->reg_buf_size;
+}
+
+static void vp8_dec_free_ext_work_data(struct rk3288_vpu_ctx *ctx, void *data)
+{
+	struct rk3288_vpu_vp8_ext_run_data *ext_run_data = (struct rk3288_vpu_vp8_ext_run_data *)data;
+
+	kfree(ext_run_data->reg_buf);
+	kfree(data);
+}
+
+static int vp8_dec_malloc_ext_work_data(struct rk3288_vpu_ctx *ctx, struct rk3288_vpu_hw_work *hw_work)
+{
+	u32 *reg_file = NULL;
+	struct rk3288_vpu_vp8_ext_run_data *ext_run_data = kzalloc(sizeof(rk3288_vpu_vp8_ext_run_data), GFP_KERNEL);
+
+	if(NULL == ext_run_data){
+		vpu_err("allocate vp8 ext_run_data failed\n");
+		return -ENOMEM;
+	}
+	reg_file = kzalloc(VP8_DEC_REG_SIZE * sizeof(u32), GFP_KERNEL);
+	if(NULL == reg_file) {
+		vpu_err("allocate vp8 reg_file failed\n");
+		kfree(ext_run_data);
+		return -ENOMEM;
+	}
+
+	ext_run_data->reg_buf = reg_file;
+	ext_run_data->reg_buf_size = VP8_DEC_REG_SIZE * sizeof(u32);
+	hw_work->ext_run_data = (void*)ext_run_data;
+	hw_work->ext_free_func = vp8_dec_free_ext_work_data;
+	hw_work->get_reg_buf_func = vp8_dec_get_reg_buf;
+	hw_work->get_reg_buf_size_func = vp8_dec_get_reg_buf_size;
+
 	return 0;
 }
 
+void rk3288_vpu_vp8_dec_run(struct struct rk3288_vpu_ctx *ctx,
+		         struct rk3288_vpu_vp8_dec_run_data *data)
+{
+	struct rk_vdpu_regs  regs_st;
+	struct rk_vdpu_regs *regs = &regs_st;
+	struct rk3288_vpu_hw_work *hw_work = NULL;
+	u32 mb_width, mb_height;
+
+	if(malloc_work_data(ctx, &hw_work, vp8_dec_malloc_ext_work_data) != 0) {
+		rk3288_vpu_run_done(ctx, data, -ENOMEM);
+		return;
+	}
+
+	regs->regs_base = vp8_dec_get_reg_buf(hw_work);
+	regs->regs_size = VP8_DEC_REG_SIZE;
+	regs->regs_log  = 0;
+
+	/* init register file */
+	memset(regs, 0, sizeof(rk_vdpu_regs));
+
+	/* set segment map address */
+	rk_vdpu_regs_write(regs, HWIF_SEGMENT_BASE, data->segment_buf);
+
+	/* set frame dimensions */
+	mb_width = (data->width+ 15) >> 4;
+	mb_height = (data->height + 15) >> 4;
+	rk_vdpu_regs_write(regs, HWIF_PIC_MB_WIDTH, mb_width & 0x1FF);
+	rk_vdpu_regs_write(regs, HWIF_PIC_MB_HEIGHT_P, mb_height & 0xFF);
+	rk_vdpu_regs_write(regs, HWIF_PIC_MB_W_EXT, mb_width >> 9);
+	rk_vdpu_regs_write(regs, HWIF_PIC_MB_H_EXT, mb_height >> 8);
+
+	rk_vdpu_regs_write(regs, HWIF_DEC_OUT_DIS, 0);
+
+	/* set output frame buffer address */
+	rk_vdpu_regs_write(regs, HWIF_DEC_OUT_BASE, data->dst_buf);
+
+	/* set reference frame address */
+	if (data->key_frame) {
+		u32 uv_base = data->dst_buf + ((mb_width * mb_height) << 8);
+
+		rk_vdpu_regs_write(regs, HWIF_REFER0_BASE, uv_base);
+	} else if (data->ref_buf) {
+		/* TODO: use (data->ref_buf != null) to judge ref buf is enough? */
+		rk_vdpu_regs_write(regs, HWIF_REFER0_BASE, data->ref_buf);
+	} else {
+		rk_vdpu_regs_write(regs, HWIF_REFER0_BASE, data->dst_buf);
+	}
+
+	/*
+	 * set golden reference frame buffer address
+	 * TODO: use (data->golden_buf != null) to judge golden buf is enough?
+	 */
+	if (data->golden_buf) {
+		rk_vdpu_regs_write(regs, HWIF_REFER4_BASE, data->golden_buf);
+		rk_vdpu_regs_write(regs, HWIF_GREF_SIGN_BIAS, data->ref_sign_bias[0]);
+	} else {
+		rk_vdpu_regs_write(regs, HWIF_REFER4_BASE, data->dst_buf);
+	}
+
+	/*
+	 * set alternate reference frame buffer address
+	 * TODO: use (data->alternate_buf != null) to judge alternate buf is enough?
+	 */
+	if (data->alternate_buf) {
+		rk_vdpu_regs_write(regs, HWIF_REFER5_BASE, data->alternate_buf);
+		rk_vdpu_regs_write(regs, HWIF_GREF_SIGN_BIAS, data->ref_sign_bias[1]);
+	} else {
+		rk_vdpu_regs_write(regs, HWIF_REFER5_BASE, data->dst_buf);
+	}
+
+	rk_vdpu_regs_write(regs, HWIF_PIC_INTER_E, !data->key_frame);
+	rk_vdpu_regs_write(regs, HWIF_SKIP_MODE, !data->coeff_skip_mode);
+
+	/* set loop filter */
+	rk_vdpu_regs_write(regs, HWIF_FILT_TYPE, data->loop_filter_type);
+	rk_vdpu_regs_write(regs, HWIF_FILT_SHARPNESS, data->loop_filter_sharpness);
+	if (!data->segmentation_enabled) {
+		rk_vdpu_regs_write(regs, HWIF_FILT_LEVEL_0, data->loop_filter_level);
+	} else if (data->segment_filter_mode) {
+		/* absolute mode */
+		rk_vdpu_regs_write(regs, HWIF_FILT_LEVEL_0, data->segment_filter[0]);
+		rk_vdpu_regs_write(regs, HWIF_FILT_LEVEL_1, data->segment_filter[1]);
+		rk_vdpu_regs_write(regs, HWIF_FILT_LEVEL_2, data->segment_filter[2]);
+		rk_vdpu_regs_write(regs, HWIF_FILT_LEVEL_3, data->segment_filter[3]);
+	} else {
+		/* delta mode */
+		rk_vdpu_regs_write(regs, HWIF_FILT_LEVEL_0,
+			CLIP3(0, 63, data->loop_filter_level + data->segment_filter[0]));
+		rk_vdpu_regs_write(regs, HWIF_FILT_LEVEL_1,
+			CLIP3(0, 63, data->loop_filter_level + data->segment_filter[1]));
+		rk_vdpu_regs_write(regs, HWIF_FILT_LEVEL_2,
+			CLIP3(0, 63, data->loop_filter_level + data->segment_filter[2]));
+		rk_vdpu_regs_write(regs, HWIF_FILT_LEVEL_3,
+			CLIP3(0, 63, data->loop_filter_level + data->segment_filter[3]))
+	}
+
+	rk_vdpu_regs_write(regs, HWIF_SEGMENT_E, data->segmentation_enabled);
+	rk_vdpu_regs_write(regs, HWIF_SEGMENT_UPD_E, data->segmentation_map_update);
+
+	rk_vdpu_regs_write(regs, HWIF_FILTERING_DIS, data->loop_filter_level == 0);
+
+	/* full pell chroma mvs for VP8 version 3 */
+	rk_vdpu_regs_write(regs, HWIF_CH_MV_RES, data->vp_version != 3);
+
+	rk_vdpu_regs_write(regs, HWIF_BILIN_MC_E,
+		data->dec_mode == VP8HWD_VP8 && (data->vp_version & 0x3));
+
+	/* first bool decoder status */
+	rk_vdpu_regs_write(regs, HWIF_BOOLEAN_VALUE, (data->bool_value >> 24) & (0xFFU));
+	rk_vdpu_regs_write(regs, HWIF_BOOLEAN_RANGE, data->bool_range & (0xFFU));
+
+	/* set quantization parameters */
+	if (!data->segmentation_enabled) {
+		rk_vdpu_regs_write(regs, HWIF_QUANT_0, data->qp_y_ac);
+	} else if (data->segment_filter_mode){
+		/* absolute mode */
+		rk_vdpu_regs_write(regs, HWIF_QUANT_0, data->segment_qp[0]);
+		rk_vdpu_regs_write(regs, HWIF_QUANT_1, data->segment_qp[1]);
+		rk_vdpu_regs_write(regs, HWIF_QUANT_2, data->segment_qp[2]);
+		rk_vdpu_regs_write(regs, HWIF_QUANT_3, data->segment_qp[3]);
+	} else {
+		/* delta mode */
+		rk_vdpu_regs_write(regs, HWIF_QUANT_0,
+			CLIP3(0, 127, data->qp_y_ac + data->segment_qp[0]));
+		rk_vdpu_regs_write(regs, HWIF_QUANT_1,
+			CLIP3(0, 127, data->qp_y_ac + data->segment_qp[1]));
+		rk_vdpu_regs_write(regs, HWIF_QUANT_2,
+			CLIP3(0, 127, data->qp_y_ac + data->segment_qp[2]));
+		rk_vdpu_regs_write(regs, HWIF_QUANT_3,
+			CLIP3(0, 127, data->qp_y_ac + data->segment_qp[3]));
+	}
+
+	rk_vdpu_regs_write(regs, HWIF_QUANT_DELTA_0, data->qp_y_dc);
+	rk_vdpu_regs_write(regs, HWIF_QUANT_DELTA_1, data->qp_y2_dc);
+	rk_vdpu_regs_write(regs, HWIF_QUANT_DELTA_2, data->qp_y2_ac);
+	rk_vdpu_regs_write(regs, HWIF_QUANT_DELTA_3, data->qp_ch_dc);
+	rk_vdpu_regs_write(regs, HWIF_QUANT_DELTA_4, data->qp_ch_ac);
+
+	if (data->mode_ref_lf_enabled) {
+		rk_vdpu_regs_write(regs, HWIF_FILT_REF_ADJ_0, data->mb_ref_lf_delta[0]);
+		rk_vdpu_regs_write(regs, HWIF_FILT_REF_ADJ_1, data->mb_ref_lf_delta[1]);
+		rk_vdpu_regs_write(regs, HWIF_FILT_REF_ADJ_2, data->mb_ref_lf_delta[2]);
+		rk_vdpu_regs_write(regs, HWIF_FILT_REF_ADJ_3, data->mb_ref_lf_delta[3]);
+		rk_vdpu_regs_write(regs, HWIF_FILT_MB_ADJ_0, data->mb_mode_lf_delta[0]);
+		rk_vdpu_regs_write(regs, HWIF_FILT_MB_ADJ_1, data->mb_mode_lf_delta[1]);
+		rk_vdpu_regs_write(regs, HWIF_FILT_MB_ADJ_2, data->mb_mode_lf_delta[2]);
+		rk_vdpu_regs_write(regs, HWIF_FILT_MB_ADJ_3, data->mb_mode_lf_delta[3]);
+	} else {
+		rk_vdpu_regs_write(regs, HWIF_FILT_REF_ADJ_0, 0);
+		rk_vdpu_regs_write(regs, HWIF_FILT_REF_ADJ_1, 0);
+		rk_vdpu_regs_write(regs, HWIF_FILT_REF_ADJ_2, 0);
+		rk_vdpu_regs_write(regs, HWIF_FILT_REF_ADJ_3, 0);
+		rk_vdpu_regs_write(regs, HWIF_FILT_MB_ADJ_0, 0);
+		rk_vdpu_regs_write(regs, HWIF_FILT_MB_ADJ_1, 0);
+		rk_vdpu_regs_write(regs, HWIF_FILT_MB_ADJ_2, 0);
+		rk_vdpu_regs_write(regs, HWIF_FILT_MB_ADJ_3, 0);
+	}
+
+	/*
+	 * TODO: prediction filter taps
+	 * normal 6-tap filters
+	 */
+	if ((data->vp_version & 0x03) == 0) {
+		int i, j;
+
+		for (i = 0; i < 8; i++) {
+			for (j = 0; i < 4; j++)
+				//rk_vdpu_regs_write(regs, _tap_reg_id[i][j], mc_filter[i][j + 1]);
+
+			if (i == 2) {
+				//rk_vdpu_regs_write(regs, HWIF_PRED_TAP_2_M1, mc_filter[i][0]);
+				//rk_vdpu_regs_write(regs, HWIF_PRED_TAP_2_4, mc_filter[i][5]);
+			} else if (i == 4) {
+				//rk_vdpu_regs_write(regs, HWIF_PRED_TAP_4_M1, mc_filter[i][0]);
+				//rk_vdpu_regs_write(regs, HWIF_PRED_TAP_4_4, mc_filter[i][5]);
+			} else if (i == 6) {
+				//rk_vdpu_regs_write(regs, HWIF_PRED_TAP_6_M1, mc_filter[i][0]);
+				//rk_vdpu_regs_write(regs, HWIF_PRED_TAP_6_4, mc_filter[i][5]);
+			}
+		}
+	}
+
+	/* set control partition */
+	{
+		u32 i, tmp;
+		u32 hw_bit_pos;
+		u32 tmp_addr;
+		u32 tmp2;
+		u32 byte_offset;
+		u32 extra_bytes_packed = 0;
+		u32 strm_bus_address = data->stream_buf;
+		u32 frame_tag_size = data->vp_version >= 1 ? 3 : 4;
+
+		tmp = (data->stream_start_bit_pos) * 8 + (8 - data->stream_count);
+
+		if (frame_tag_size == 4)
+			tmp += 8;
+
+		if (data->dec_mode == VP8HWD_VP8 && data->key_frame)
+			extra_bytes_packed += 7;
+
+		tmp += extra_bytes_packed * 8;
+		tmp_addr = tmp / 8;
+		hw_bit_pos = (tmp_addr & DEC_8190_ALIGN_MASK) * 8;
+		tmp_addr &= (~DEC_8190_ALIGN_MASK);    /* align the base */
+
+		hw_bit_pos += tmp & 0x7;
+
+		byte_offset = tmp_addr;
+		tmp_addr += strm_bus_address;
+
+		/* control partition */
+		rk_vdpu_regs_write(regs, HWIF_VP6HWPART1_BASE, tmp_addr);
+		rk_vdpu_regs_write(regs, HWIF_STRM1_START_BIT, hw_bit_pos);
+
+		/* calculate dct partition length here instead */
+		tmp = data.stream_end_pos + frame_tag_size - data->dct_partition_offsets[0];
+		tmp += (data->nbr_dct_partitions - 1) * 3;
+		tmp2 = extra_bytes_packed + data->dct_partition_offsets[0];
+		tmp += (tmp2 & 0x7);
+		rk_vdpu_regs_write(regs, HWIF_STREAM_LEN, tmp);
+
+		/* control partition length */
+		tmp = data->offset_to_dct_parts + frame_tag_size - (byte_offset - extra_bytes_packed);
+		rk_vdpu_regs_write(regs, HWIF_STREAM1_LEN, tmp);
+
+		/* number of dct partitions */
+		rk_vdpu_regs_write(regs, HWIF_COEFFS_PART_AM, data->nbr_dct_partitions - 1);
+
+		/* base addresses and bit offsets of dct partitions */
+		for (i = 0; i < data->nbr_dct_partitions; i++) {
+			tmp_addr = strm_bus_address + extra_bytes_packed + data->dct_partition_offsets[i];
+			byte_offset = tmp_addr & 0x7;
+			rk_vdpu_regs_write(regs, _dct_base_id[i], tmp_addr & 0xFFFFFFF8);
+			rk_vdpu_regs_write(regs, _dct_start_bit[i], byte_offset * 8);
+		}
+	}
+
+	/* start decode */
+	rk_vdpu_regs_write(regs, HWIF_DEC_E, 1);
+
+	/* TODO: send register file to vcodec by queue work */
+	{
+		hw_work->ctx = ctx;
+		INIT_WORK(&hw_work->work, rockchip_vdpu_task_func);
+		queue_work(ctx->hw_ctx.work_queue, &hw_work->work);
+	}
+}
+
+void rk3288_vpu_vp8_dec_run_done(struct rk3288_vpu_ctx *ctx,
+                 struct rk3288_vpu_vp8_dec_run_data *data)
+{
+	/* TODO: rollback inst->entropy probabilities if refresh is not set */
+
+	/* copy buffer to alternate */
+	if (data->copy_buffer_to_alternate == 1) {
+		data->alternate_buf = data->ref_buf;
+	} else if (data->copy_buffer_to_alternate == 2){
+		data->alternate_buf = data->golden_buf;
+	}
+
+	/* copy buffer to golden */
+	if (data->copy_buffer_to_golden == 1) {
+		data->golden_buf = data->ref_buf;
+	} else if (data->copy_buffer_to_golden == 2) {
+		data->golden_buf = data->alternate_buf;
+	}
+
+	return 0;
+}
