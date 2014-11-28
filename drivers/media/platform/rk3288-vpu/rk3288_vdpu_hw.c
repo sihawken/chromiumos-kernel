@@ -783,3 +783,14 @@ int rk3288_vpu_h264_dec_run_done(struct rk3288_vpu_dev *dev);
 	return 0;
 }
 
+void rk3288_vpu_vp8_dec_run(struct rk3288_vpu_dev *dev,
+		         struct rk3288_vpu_vp8_dec_run_data *data)
+{
+
+}
+
+void rk3288_vpu_vp8_dec_run(struct rk3288_vpu_dev *dev,
+		         struct rk3288_vpu_vp8_dec_run_data *data)
+{
+	return -1;
+}
