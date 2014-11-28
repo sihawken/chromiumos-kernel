@@ -106,11 +106,130 @@ struct rk3288_vpu_h264_dec_run_data {
 	/* u32 *reg_buf; */
 };
 
-
-void rk3288_vpu_h264_dec_run(struct rk3288_vpu_dev *dev,
+void rk3288_vpu_h264_dec_run(struct rk3288_vpu_ctx *ctx,
 		struct rk3288_vpu_h264_dec_run_data *data);
 
-void rk3288_vpu_h264_dec_run_done(struct rk3288_vpu_dev *dev,
-		struct rk3288_vpu_h264_dec_run_data *data);
+//following moved to rk3288_vpu_dec.h?
+void rk3288_vpu_h264_dec_run_done(struct rk3288_vpu_ctx *ctx, struct rk3288_vpu_h264_dec_run_data *data, int result);
+
+
+/* vp8 decode interface */
+#define VP8HWD_VP7             1
+#define VP8HWD_VP8             2
+#define VP8HWD_WEBP		       3
+
+#define MAX_NBR_OF_SEGMENTS             (4)
+#define MAX_NBR_OF_DCT_PARTITIONS       (8)
+
+struct rk3288_vpu_vp8_dec_run_data {
+	/* address data */
+	/* segment map buffer */
+	dma_addr_t segment_buf;
+
+	/*
+	 * segment map buffer size requirement:
+	 * size = (mb_width*mb_height+3)>>2;
+	 * size = 64*((size + 63) >> 6);
+	*/
+	size_t segment_size;
+
+	/* destination reconstruct picture buffer */
+	dma_addr_t dst_buf;
+	size_t dst_size;
+
+	/* stream buffer */
+	dma_addr_t stream_buf;
+	size_t stream_length;
+	u32 stream_count;
+
+	/* reference frame buffer */
+	dma_addr_t ref_buf;
+	/* golden frame buffer */
+	dma_addr_t golden_buf;
+	/* alternate frame buffer */`
+	dma_addr_t alternate_buf;
+
+	/*
+	 * probability table - total size 1208 byte
+	 * NOTE: format is defined by hardware. It is better to let userspace
+	 * gives all the data then kernel driver copy it to table
+	 * Or driver can sync these data to dma_buffer?
+	 */
+	dma_addr_t prob_table;	/* address for hardware register */
+	u8* prob_buf;		    /* address for cpu write */
+	u8* prob_usr;		    /* the source prob table from userspace */
+
+
+	/* vp8 video data */
+	/* general information */
+	u8  vp_version;
+	u8  key_frame;        // current frame key frame flag
+	u8  coeff_skip_mode;
+	u8  decode_mode;      // three mode: VP7, VP8, WEBP
+
+	/* current frame dimensions */
+	u32 width;
+	u32 height;
+
+	/* loop filter */
+	u32 loop_filter_type;
+	u32 loop_filter_level;
+	u32 loop_filter_sharpness;
+
+	/* segment loop filter */
+	u32 segment_filter_mode;
+	s32 segment_filter[MAX_NBR_OF_SEGMENTS];
+
+	/* segment and macroblock specific values */
+	u32 segmentation_enabled;
+	u32 segmentation_map_update;
+
+	/* bool decoder status */
+	u32 bool_value;
+	u32 bool_range;
+
+	/* quantization parameters */
+	u32 qp_y_ac;
+	u32 qp_y_dc;
+	u32 qp_y2_ac;
+	u32 qp_y2_dc;
+	u32 qp_ch_ac;
+	u32 qp_ch_dc;
+	s32 segment_qp[MAX_NBR_OF_SEGMENTS];
+
+	/* mode ref loop filter */
+	u32 mode_ref_lf_enabled;
+	s32 mb_ref_lf_delta[4];
+	s32 mb_mode_lf_delta[4];
+
+	/* stream buffer related position information */
+	u32 stream_start_bit_pos;
+	u32 stream_end_pos;
+
+	/* DCT coefficient partitions */
+	u32 offset_to_dct_parts;
+	u32 nbr_dct_partitions;
+	u32 dct_partition_offsets[MAX_NBR_OF_DCT_PARTITIONS];
+
+	/* control partition */
+	u32 control_partition_offset;
+	u32 control_partition_start_bits;
+	size_t control_partition_len;
+
+	u32 ref_sign_bias[2];
+};
+
+struct rk3288_vpu_vp8_dec_done_data {
+	/*
+	 * vp8 need to save prob count for next frame. So driver needs to handle
+	 * return data. maybe v4l2 driver copy it
+	 */
+};
+
+void rk3288_vpu_vp8_dec_run(struct rk3288_vpu_dev *dev,
+		         struct rk3288_vpu_vp8_dec_run_data *data);
+
+int rk3288_vpu_vp8_dec_run_done(struct rk3288_vpu_dev *dev,
+                           struct rk3288_vpu_vp8_dec_done_data *data);
 
 #endif /*_RK3288_VDPU_HW_*/
