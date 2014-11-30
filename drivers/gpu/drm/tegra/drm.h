@@ -72,6 +72,10 @@ struct tegra_drm_client_ops {
 	void (*close_channel)(struct tegra_drm_context *context);
 	void (*reset)(struct device *dev);
 	int (*is_addr_reg)(struct device *dev, u32 class, u32 offset);
+	int (*write_regs)(struct device *dev, u32 offset, int count,
+			  const u32 *values);
+	int (*read_regs)(struct device *dev, u32 offset, int count,
+			 u32 *values);
 	int (*submit)(struct tegra_drm_context *context,
 		      struct drm_tegra_submit *args, struct drm_device *drm,
 		      struct drm_file *file);

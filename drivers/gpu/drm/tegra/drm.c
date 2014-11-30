@@ -797,6 +797,77 @@ static int tegra_gem_get_flags(struct drm_device *drm, void *data,
 
 	return 0;
 }
+
+static int tegra_channel_regop(struct drm_device *drm, void *data,
+				 struct drm_file *file)
+{
+	struct tegra_drm_file *fpriv = file->driver_priv;
+	struct drm_tegra_channel_regop *args = data;
+	struct tegra_drm_context *context;
+	u32 num_offsets = args->num_offsets;
+	u32 __user *offsets = (u32 *)(uintptr_t)args->offsets;
+	u32 __user *values = (u32 *)(uintptr_t)args->values;
+	struct device *dev;
+	u32 vals[64];
+
+	context = tegra_drm_get_context(args->context);
+
+	if (!tegra_drm_file_owns_context(fpriv, context))
+		return -ENODEV;
+
+	if (args->write && !context->client->ops->write_regs)
+		return -ENOSYS;
+
+	if (!args->write && !context->client->ops->read_regs)
+		return -ENOSYS;
+
+	/* Check that there is something to read and that block size is
+	 * u32 aligned */
+	if (num_offsets == 0 || args->block_size & 3)
+		return -EINVAL;
+
+	dev = context->client->base.dev;
+
+	while (num_offsets--) {
+		int err;
+		u32 offs;
+		int remaining = args->block_size >> 2;
+
+		if (get_user(offs, offsets))
+			return -EFAULT;
+
+		offsets++;
+		while (remaining) {
+			int batch = min(remaining, 64);
+
+			if (args->write) {
+				if (copy_from_user(vals, values,
+						batch * sizeof(u32)))
+					return -EFAULT;
+
+				err = context->client->ops->write_regs(dev,
+					offs, batch, vals);
+				if (err)
+					return err;
+			} else {
+				err = context->client->ops->read_regs(dev,
+					offs, batch, vals);
+				if (err)
+					return err;
+
+				if (copy_to_user(values, vals,
+						batch * sizeof(u32)))
+					return -EFAULT;
+			}
+
+			remaining -= batch;
+			offs += batch * sizeof(u32);
+			values += batch;
+		}
+	}
+
+	return 0;
+}
 #endif
 
 static const struct drm_ioctl_desc tegra_drm_ioctls[] = {
@@ -815,6 +886,7 @@ static const struct drm_ioctl_desc tegra_drm_ioctls[] = {
 	DRM_IOCTL_DEF_DRV(TEGRA_GEM_GET_TILING, tegra_gem_get_tiling, DRM_UNLOCKED),
 	DRM_IOCTL_DEF_DRV(TEGRA_GEM_SET_FLAGS, tegra_gem_set_flags, DRM_UNLOCKED),
 	DRM_IOCTL_DEF_DRV(TEGRA_GEM_GET_FLAGS, tegra_gem_get_flags, DRM_UNLOCKED),
+	DRM_IOCTL_DEF_DRV(TEGRA_CHANNEL_REGOP, tegra_channel_regop, DRM_UNLOCKED),
 #endif
 };
 
