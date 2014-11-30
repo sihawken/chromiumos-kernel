@@ -58,6 +58,16 @@ struct drm_tegra_syncpt_wait {
 
 #define DRM_TEGRA_NO_TIMEOUT	(0xffffffff)
 
+struct drm_tegra_channel_regop {
+	__u64 context;
+	__u32 num_offsets;
+	__u32 block_size;
+	__u32 write;
+	__u32 pad;
+	__u64 offsets;
+	__u64 values;
+};
+
 struct drm_tegra_open_channel {
 	__u32 client;
 	__u32 pad;
@@ -183,6 +193,7 @@ struct drm_tegra_gem_get_flags {
 #define DRM_TEGRA_GEM_GET_TILING	0x0b
 #define DRM_TEGRA_GEM_SET_FLAGS		0x0c
 #define DRM_TEGRA_GEM_GET_FLAGS		0x0d
+#define DRM_TEGRA_CHANNEL_REGOP		0x0e
 
 #define DRM_IOCTL_TEGRA_GEM_CREATE DRM_IOWR(DRM_COMMAND_BASE + DRM_TEGRA_GEM_CREATE, struct drm_tegra_gem_create)
 #define DRM_IOCTL_TEGRA_GEM_MMAP DRM_IOWR(DRM_COMMAND_BASE + DRM_TEGRA_GEM_MMAP, struct drm_tegra_gem_mmap)
@@ -198,5 +209,6 @@ struct drm_tegra_gem_get_flags {
 #define DRM_IOCTL_TEGRA_GEM_GET_TILING DRM_IOWR(DRM_COMMAND_BASE + DRM_TEGRA_GEM_GET_TILING, struct drm_tegra_gem_get_tiling)
 #define DRM_IOCTL_TEGRA_GEM_SET_FLAGS DRM_IOWR(DRM_COMMAND_BASE + DRM_TEGRA_GEM_SET_FLAGS, struct drm_tegra_gem_set_flags)
 #define DRM_IOCTL_TEGRA_GEM_GET_FLAGS DRM_IOWR(DRM_COMMAND_BASE + DRM_TEGRA_GEM_GET_FLAGS, struct drm_tegra_gem_get_flags)
+#define DRM_IOCTL_TEGRA_CHANNEL_REGOP DRM_IOWR(DRM_COMMAND_BASE + DRM_TEGRA_CHANNEL_REGOP, struct drm_tegra_channel_regop)
 
 #endif
