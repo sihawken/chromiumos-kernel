@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7fc8ad75_79dba37b",
+        "filename": "drivers/media/platform/rk3288-vpu/rk3288_vpu_common.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1114236
+      },
+      "writtenOn": "2014-12-01T11:45:35Z",
+      "side": 1,
+      "message": "some compile warnings if undef DEBUG:\n/home/jeffy/android/ssd/chromiumos/src/third_party/kernel/kernel/drivers/media/platform/rk3288-vpu/rk3288_vpu_enc.c: In function \u0027vidioc_try_fmt\u0027:\n/home/jeffy/android/ssd/chromiumos/src/third_party/kernel/kernel/drivers/media/platform/rk3288-vpu/rk3288_vpu_enc.c:407:7: warning: unused variable \u0027str\u0027 [-Wunused-variable]",
+      "range": {
+        "startLine": 59,
+        "startChar": 0,
+        "endLine": 59,
+        "endChar": 13
+      },
+      "revId": "b86b1267cc69fa40017849c6339165c549e5e617",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7fc8ad75_99df9f66",
+        "filename": "drivers/media/platform/rk3288-vpu/rk3288_vpu_enc.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 1331,
+      "author": {
+        "id": 1114236
+      },
+      "writtenOn": "2014-12-01T11:45:35Z",
+      "side": 1,
+      "message": "this bit has been cleared(line 1322), so will not reach deinit func",
+      "range": {
+        "startLine": 1330,
+        "startChar": 0,
+        "endLine": 1331,
+        "endChar": 25
+      },
+      "revId": "b86b1267cc69fa40017849c6339165c549e5e617",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
