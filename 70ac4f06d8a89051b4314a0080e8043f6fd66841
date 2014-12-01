@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9fb3a1f9_57730c11",
+        "filename": "drivers/media/platform/rk3288-vpu/rk3288_vpu_enc.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 1485,
+      "author": {
+        "id": 1114236
+      },
+      "writtenOn": "2014-12-01T10:25:49Z",
+      "side": 1,
+      "message": "VPU_CTX_STREAMING has been cleared at line 1476",
+      "range": {
+        "startLine": 1484,
+        "startChar": 0,
+        "endLine": 1485,
+        "endChar": 25
+      },
+      "revId": "70ac4f06d8a89051b4314a0080e8043f6fd66841",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3fc2b557_347e90da",
+        "filename": "drivers/media/platform/rk3288-vpu/rk3288_vpu_hw.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 575,
+      "author": {
+        "id": 1114236
+      },
+      "writtenOn": "2014-12-01T10:25:49Z",
+      "side": 1,
+      "message": "should we free ctrl buf before return?",
+      "range": {
+        "startLine": 575,
+        "startChar": 2,
+        "endLine": 575,
+        "endChar": 17
+      },
+      "revId": "70ac4f06d8a89051b4314a0080e8043f6fd66841",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9fb3a1f9_978cc495",
+        "filename": "drivers/media/platform/rk3288-vpu/rk3288_vpu_hw.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 591,
+      "author": {
+        "id": 1114236
+      },
+      "writtenOn": "2014-12-01T10:25:49Z",
+      "side": 1,
+      "message": "shoud we free mv buf too?",
+      "range": {
+        "startLine": 590,
+        "startChar": 0,
+        "endLine": 591,
+        "endChar": 23
+      },
+      "revId": "70ac4f06d8a89051b4314a0080e8043f6fd66841",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
