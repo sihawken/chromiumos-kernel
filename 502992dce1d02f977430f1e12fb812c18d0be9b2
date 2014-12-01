@@ -2,6 +2,74 @@
   "comments": [
     {
       "key": {
+        "uuid": "3fc2b557_74b9e86d",
+        "filename": "arch/arm/mach-rockchip/embedded/rk3288_ddr_resume.c",
+        "patchSetId": 23
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 1114394
+      },
+      "writtenOn": "2014-12-01T08:27:30Z",
+      "side": 1,
+      "message": "/* restore 2 channel ctrl registers */",
+      "revId": "502992dce1d02f977430f1e12fb812c18d0be9b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3fc2b557_b49aa0fb",
+        "filename": "arch/arm/mach-rockchip/embedded/rk3288_ddr_resume.c",
+        "patchSetId": 23
+      },
+      "lineNbr": 212,
+      "author": {
+        "id": 1114394
+      },
+      "writtenOn": "2014-12-01T08:27:30Z",
+      "side": 1,
+      "message": "/* restore 2 channel zqcr registers */",
+      "revId": "502992dce1d02f977430f1e12fb812c18d0be9b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3fc2b557_d44e3c02",
+        "filename": "arch/arm/mach-rockchip/rk3288_ddr_suspend.c",
+        "patchSetId": 23
+      },
+      "lineNbr": 218,
+      "author": {
+        "id": 1114394
+      },
+      "writtenOn": "2014-12-01T08:27:30Z",
+      "side": 1,
+      "message": "/* the 2 channel ctrl register are same, so we only need save the channel[0] register */",
+      "revId": "502992dce1d02f977430f1e12fb812c18d0be9b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3fc2b557_f44b38ef",
+        "filename": "arch/arm/mach-rockchip/rk3288_ddr_suspend.c",
+        "patchSetId": 23
+      },
+      "lineNbr": 231,
+      "author": {
+        "id": 1114394
+      },
+      "writtenOn": "2014-12-01T08:27:30Z",
+      "side": 1,
+      "message": "/* the 2 channel zqcr registers are same, so we only need save the channel[0] register */ ?",
+      "revId": "502992dce1d02f977430f1e12fb812c18d0be9b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3ffb9587_d21e244f",
         "filename": "arch/arm/mach-rockchip/rk3288_ddr_suspend.c",
         "patchSetId": 23
