@@ -259,6 +259,7 @@
 };
 
 &cpu0 {
+	rockchip,grf = <&grf>;
 	cpu0-supply = <&vdd_cpu>;
 };
 
