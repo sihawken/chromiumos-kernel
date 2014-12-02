@@ -1,0 +1,142 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9fb3a1f9_00e78c43",
+        "filename": "drivers/media/platform/rk3288-vpu/rk3288_vpu_common.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 241,
+      "author": {
+        "id": 1114811
+      },
+      "writtenOn": "2014-12-02T13:45:55Z",
+      "side": 1,
+      "message": "remove extra space.",
+      "range": {
+        "startLine": 241,
+        "startChar": 0,
+        "endLine": 241,
+        "endChar": 1
+      },
+      "revId": "bd353d0f18a2c72fb147b80f7107fef8cd32fe26",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7fc8ad75_ffff93bd",
+        "filename": "drivers/media/platform/rk3288-vpu/rk3288_vpu_hw_h264d.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1114811
+      },
+      "writtenOn": "2014-12-02T13:45:55Z",
+      "side": 1,
+      "message": "use chromeOS copyright",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 15,
+        "endChar": 3
+      },
+      "revId": "bd353d0f18a2c72fb147b80f7107fef8cd32fe26",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9fb3a1f9_40fa64d6",
+        "filename": "drivers/media/platform/rk3288-vpu/rk3288_vpu_hw_h264d.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 519,
+      "author": {
+        "id": 1114811
+      },
+      "writtenOn": "2014-12-02T13:45:55Z",
+      "side": 1,
+      "message": "remove extra space",
+      "range": {
+        "startLine": 519,
+        "startChar": 0,
+        "endLine": 519,
+        "endChar": 1
+      },
+      "revId": "bd353d0f18a2c72fb147b80f7107fef8cd32fe26",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9fbf21de_978744f2",
+        "filename": "drivers/media/platform/rk3288-vpu/rk3288_vpu_hw_h264d.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 552,
+      "author": {
+        "id": 1114811
+      },
+      "writtenOn": "2014-12-02T13:45:55Z",
+      "side": 1,
+      "message": "should we memset it to all zero to avoid unintended value in stack.",
+      "range": {
+        "startLine": 552,
+        "startChar": 1,
+        "endLine": 552,
+        "endChar": 35
+      },
+      "revId": "bd353d0f18a2c72fb147b80f7107fef8cd32fe26",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7fc8ad75_5f2887ad",
+        "filename": "drivers/media/platform/rk3288-vpu/rk3288_vpu_hw_h264d.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 583,
+      "author": {
+        "id": 1114811
+      },
+      "writtenOn": "2014-12-02T13:45:55Z",
+      "side": 1,
+      "message": "if regs is memset to all zero then 0 config can be removed",
+      "range": {
+        "startLine": 561,
+        "startChar": 0,
+        "endLine": 583,
+        "endChar": 45
+      },
+      "revId": "bd353d0f18a2c72fb147b80f7107fef8cd32fe26",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7fc8ad75_7f2d43bc",
+        "filename": "drivers/media/platform/rk3288-vpu/rk3288_vpu_hw_h264d.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 664,
+      "author": {
+        "id": 1114811
+      },
+      "writtenOn": "2014-12-02T13:45:55Z",
+      "side": 1,
+      "message": "still need to copy the table for each frame",
+      "range": {
+        "startLine": 662,
+        "startChar": 0,
+        "endLine": 664,
+        "endChar": 32
+      },
+      "revId": "bd353d0f18a2c72fb147b80f7107fef8cd32fe26",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
