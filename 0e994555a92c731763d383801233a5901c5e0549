@@ -105,6 +105,24 @@
     },
     {
       "key": {
+        "uuid": "dfb999d9_dc3ae1b7",
+        "filename": "drivers/net/phy/swconfig.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 629,
+      "author": {
+        "id": 1119434
+      },
+      "writtenOn": "2014-12-02T11:57:33Z",
+      "side": 1,
+      "message": "A port is tagged means egress transmit packets with vlan tag.",
+      "parentUuid": "b52c067c_6b751d39",
+      "revId": "0e994555a92c731763d383801233a5901c5e0549",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "156f92ad_8702562b",
         "filename": "drivers/net/phy/swconfig.c",
         "patchSetId": 3
