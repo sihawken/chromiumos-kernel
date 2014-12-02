@@ -12,13 +12,18 @@
 
 #include <dt-bindings/pwm/pwm.h>
 #include "rk3288.dtsi"
+#include "rk3288-veyron-lpddr.dtsi"
 
 / {
 	memory {
 		reg = <0x0 0x80000000>;
 	};
 
-	backlight {
+	aliases {
+		i2c10 = &edp;
+	};
+
+	backlight: backlight {
 		compatible = "pwm-backlight";
 		brightness-levels = <
 			  0   1   2   3   4   5   6   7
@@ -60,6 +65,15 @@
 		pwms = <&pwm0 0 1000000 PWM_POLARITY_INVERTED>;
 	};
 
+	panel: panel {
+		compatible ="sdk,f402","simple-panel";
+		status = "okay";
+		enable-gpios = <&gpio7 4 GPIO_ACTIVE_HIGH>;
+		pinctrl-names = "default";
+		pinctrl-0 = <&lcd_cs>;
+		backlight = <&backlight>;
+	};
+
 	gpio-keys {
 		compatible = "gpio-keys";
 		#address-cells = <1>;
@@ -89,6 +103,16 @@
 		regulator-name = "vcc_host";
 		regulator-always-on;
 		regulator-boot-on;
+	};
+
+	/* This switch DIO3222 HOST_DP_HOST to host2 (dwc2) */
+	vcc_3g: vcc-3g-regulator {
+		compatible = "regulator-fixed";
+		enable-active-high;
+		gpio = <&gpio7 8 GPIO_ACTIVE_HIGH>;
+		pinctrl-names = "default";
+		pinctrl-0 = <&pwr_3g>;
+		regulator-name = "vcc_3g";
 	};
 
 	vcc_phy: vcc-phy-regulator {
@@ -139,6 +163,10 @@
 	status = "okay";
 };
 
+&pwm1 {
+	status = "okay";
+};
+
 &uart0 {
 	status = "okay";
 };
@@ -164,6 +192,10 @@
 		bl_en: bl-en {
 			rockchip,pins = <7 2 RK_FUNC_GPIO &pcfg_pull_none>;
 		};
+
+		lcd_cs: lcd-cs {
+			rockchip,pins = <7 4 RK_FUNC_GPIO &pcfg_pull_none>;
+		};
 	};
 
 	buttons {
@@ -182,6 +214,10 @@
 		host_vbus_drv: host-vbus-drv {
 			rockchip,pins = <0 14 RK_FUNC_GPIO &pcfg_pull_none>;
 		};
+
+		pwr_3g: pwr-3g {
+			rockchip,pins = <7 8 RK_FUNC_GPIO &pcfg_pull_none>;
+		};
 	};
 
 	eth_phy {
@@ -191,10 +227,22 @@
 	};
 };
 
+&usbphy {
+	status = "okay";
+};
+
 &usb_host0_ehci {
 	status = "okay";
+	needs-reset-on-resume;
 };
 
 &usb_host1 {
 	status = "okay";
+};
+
+&usb_otg {
+	dr_mode = "host";
+	status = "okay";
+	assigned-clocks = <&cru SCLK_USBPHY480M_SRC>;
+	assigned-clock-parents = <&cru SCLK_OTGPHY0>;
 };
