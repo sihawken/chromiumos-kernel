@@ -55,6 +55,24 @@
     },
     {
       "key": {
+        "uuid": "1fb25112_c4c3d466",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1000994
+      },
+      "writtenOn": "2014-12-02T17:27:28Z",
+      "side": 1,
+      "message": "Sorry I missed this over the holiday.\n\nWhat problem is this change addressing?  How does this change fix that problem?",
+      "parentUuid": "5f2689b6_c22a10ea",
+      "revId": "ac484a60072aede6fed20ef10ee1593527a2c595",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7fc50d23_eeb63f5e",
         "filename": "/COMMIT_MSG",
         "patchSetId": 3
