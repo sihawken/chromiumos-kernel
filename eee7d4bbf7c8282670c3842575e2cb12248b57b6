@@ -52,6 +52,24 @@
       "revId": "eee7d4bbf7c8282670c3842575e2cb12248b57b6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1fcb3196_f9366f8a",
+        "filename": "arch/arm/mach-rockchip/embedded/rk3288_ddr_resume.c",
+        "patchSetId": 25
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1002133
+      },
+      "writtenOn": "2014-12-02T21:10:05Z",
+      "side": 1,
+      "message": "Does suspend/resume finally work (to the point where it comes all the way back up) by now? I\u0027d suggest just hacking a delayus(1000 * 1000 * 60) in here and resuming with a stopwatch... that\u0027s the easiest and safest way to guarantee both that the timer runs at all and has the expected frequency.",
+      "parentUuid": "3fb555f8_1f00e724",
+      "revId": "eee7d4bbf7c8282670c3842575e2cb12248b57b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
