@@ -16,6 +16,24 @@
       "revId": "eee7d4bbf7c8282670c3842575e2cb12248b57b6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3fb555f8_dc4bad86",
+        "filename": "arch/arm/mach-rockchip/embedded/rk3288_ddr_resume.c",
+        "patchSetId": 25
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1002133
+      },
+      "writtenOn": "2014-12-02T00:04:20Z",
+      "side": 1,
+      "message": "Are we sure that this timer is available and doesn\u0027t need any kind of reinitialization? Just checking...",
+      "parentUuid": "ff99fd83_2caacf18",
+      "revId": "eee7d4bbf7c8282670c3842575e2cb12248b57b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
