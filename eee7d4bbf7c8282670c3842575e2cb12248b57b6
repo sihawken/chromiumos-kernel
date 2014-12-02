@@ -34,6 +34,24 @@
       "revId": "eee7d4bbf7c8282670c3842575e2cb12248b57b6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3fb555f8_1f00e724",
+        "filename": "arch/arm/mach-rockchip/embedded/rk3288_ddr_resume.c",
+        "patchSetId": 25
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2014-12-02T00:12:47Z",
+      "side": 1,
+      "message": "Chris: can you confirm?\n\nThe code doesn\u0027t seem to freeze so I presumed it was OK to do this here, but if you think that the loop is safer I can certainly go back to it.",
+      "parentUuid": "3fb555f8_dc4bad86",
+      "revId": "eee7d4bbf7c8282670c3842575e2cb12248b57b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
