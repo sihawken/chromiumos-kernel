@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "5f2689b6_c22a10ea",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1103559
+      },
+      "writtenOn": "2014-12-02T08:17:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5f2689b6_e1050e39",
+      "revId": "ac484a60072aede6fed20ef10ee1593527a2c595",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7fc50d23_eeb63f5e",
         "filename": "/COMMIT_MSG",
         "patchSetId": 3
@@ -66,6 +84,24 @@
       "side": 1,
       "message": "I uploaded to kernel upstream is full function of alc283_shutup().\nOne commit is upload alc283_shutup(). And one is add alc_auto_setup_eapd(codec, false).\n\nIf it cherry pick from kernel commit, it will more and more conflict.",
       "parentUuid": "7fc50d23_eeb63f5e",
+      "revId": "ac484a60072aede6fed20ef10ee1593527a2c595",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3f3395f6_29dbfa7c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1103559
+      },
+      "writtenOn": "2014-12-02T08:17:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3f3395f6_60959aa1",
       "revId": "ac484a60072aede6fed20ef10ee1593527a2c595",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
