@@ -37,4 +37,6 @@ size_t rk3288_vpu_process_destination(struct rk3288_vpu_ctx *ctx,
 
 void rk3288_vpu_run(struct rk3288_vpu_ctx *ctx);
 
+void rk3288_vpu_decode(struct rk3288_vpu_dev *vpu, const u32 *regs);
+
 #endif /*_RK3288_VPU_HW_*/
