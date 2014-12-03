@@ -292,6 +292,24 @@
     },
     {
       "key": {
+        "uuid": "9fbf21de_1d5c7335",
+        "filename": "drivers/media/platform/rk3288-vpu/rk3288_vpu_hw_h264d.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 667,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2014-12-03T10:11:43Z",
+      "side": 1,
+      "message": "OK, thanks. That\u0027s what I wanted to know. Let\u0027s keep it as is for now, but we should consider this while refactoring this in future.",
+      "parentUuid": "7fc8ad75_0a388bbd",
+      "revId": "b2fa8a8859c3ae09efcdede0707e516a7ab7fa20",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9fb3a1f9_608da8c1",
         "filename": "drivers/media/platform/rk3288-vpu/rk3288_vpu_hw_h264d.c",
         "patchSetId": 2
@@ -395,6 +413,24 @@
     },
     {
       "key": {
+        "uuid": "9fb3a1f9_cb6215b4",
+        "filename": "drivers/media/platform/rk3288-vpu/rk3288_vpu_hw_h264d.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 716,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2014-12-03T10:11:43Z",
+      "side": 1,
+      "message": "You say that the hardware needs long-term flag, but above line checks just for reference frame, not long-term only.",
+      "parentUuid": "9fbf21de_fdf41fec",
+      "revId": "b2fa8a8859c3ae09efcdede0707e516a7ab7fa20",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9fbf21de_1a6d99a0",
         "filename": "drivers/media/platform/rk3288-vpu/rk3288_vpu_hw_h264d.c",
         "patchSetId": 2
@@ -441,6 +477,24 @@
       "side": 1,
       "message": "If use a side buffer as mfc did then the problem is that for  each reference frame we need to specify its mv buffer address. If we associate mv buffer directly to each pixel buffer then we can use a uniform offset to calculate their address.",
       "parentUuid": "9fbf21de_fa5ae5f1",
+      "revId": "b2fa8a8859c3ae09efcdede0707e516a7ab7fa20",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9fbf21de_fd03ffff",
+        "filename": "drivers/media/platform/rk3288-vpu/rk3288_vpu_hw_h264d.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 773,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2014-12-03T10:11:43Z",
+      "side": 1,
+      "message": "If we can specify mv buffer address for each reference frame, then this is what we want to do, because we don\u0027t want to export MV data to userspace or other hardware through destination buffer. Having a separate MV buffer per reference frame is not a problem in this case if it can solve another, more serious, problem.",
+      "parentUuid": "9fbf21de_3d03b735",
       "revId": "b2fa8a8859c3ae09efcdede0707e516a7ab7fa20",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -499,6 +553,24 @@
     },
     {
       "key": {
+        "uuid": "7fc8ad75_0af08b6e",
+        "filename": "drivers/media/platform/rk3288-vpu/rk3288_vpu_hw_h264d.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2014-12-03T10:11:43Z",
+      "side": 1,
+      "message": "I believe we cannot use buffer index because this way we wouldn\u0027t be able to queue multiple source buffers. Remember that V4L2 does not guarantee anything about the order of dequeuing buffers from destination queue.\n\nThis won\u0027t be that much computation, though. It will be at most 16*BUFFER_COUNT comparison of time stamps to match the destination buffers to DPB entries.",
+      "parentUuid": "9fbf21de_bd27c7de",
+      "revId": "b2fa8a8859c3ae09efcdede0707e516a7ab7fa20",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7fc8ad75_3feaeb87",
         "filename": "drivers/media/platform/rk3288-vpu/rk3288_vpu_hw_h264d.h",
         "patchSetId": 2
@@ -528,6 +600,24 @@
       "side": 1,
       "message": "It is the same to the ref_marking syntax length in slice head structure. we can move it there. But I am not sure that other platform will use it or not.",
       "parentUuid": "7fc8ad75_3feaeb87",
+      "revId": "b2fa8a8859c3ae09efcdede0707e516a7ab7fa20",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9fb3a1f9_abf8815a",
+        "filename": "drivers/media/platform/rk3288-vpu/rk3288_vpu_hw_h264d.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2014-12-03T10:11:43Z",
+      "side": 1,
+      "message": "I\u0027ll leave that to Pawel to decide which way to use, but anyway you should use the generic struct for decode param control.",
+      "parentUuid": "7fc8ad75_caef73c2",
       "revId": "b2fa8a8859c3ae09efcdede0707e516a7ab7fa20",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
