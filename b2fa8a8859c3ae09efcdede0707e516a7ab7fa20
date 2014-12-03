@@ -172,6 +172,23 @@
     },
     {
       "key": {
+        "uuid": "7fc8ad75_6a41ff65",
+        "filename": "drivers/media/platform/rk3288-vpu/rk3288_vpu_hw_h264d.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 377,
+      "author": {
+        "id": 1114394
+      },
+      "writtenOn": "2014-12-03T07:11:06Z",
+      "side": 1,
+      "message": "I think they are just for debug locally.",
+      "revId": "b2fa8a8859c3ae09efcdede0707e516a7ab7fa20",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9fb3a1f9_e02a98e9",
         "filename": "drivers/media/platform/rk3288-vpu/rk3288_vpu_hw_h264d.c",
         "patchSetId": 2
@@ -472,6 +489,40 @@
       "writtenOn": "2014-12-03T04:52:00Z",
       "side": 1,
       "message": "Why do you need the whole file here if it\u0027s already included in the kernel. If you needed to add some definitions, you could have just added them locally in the source file using them.",
+      "revId": "b2fa8a8859c3ae09efcdede0707e516a7ab7fa20",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9fbf21de_faee654b",
+        "filename": "drivers/media/platform/rk3288-vpu/vpu/rk3288_reg_table.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1114394
+      },
+      "writtenOn": "2014-12-03T07:11:06Z",
+      "side": 1,
+      "message": "where is the header?",
+      "revId": "b2fa8a8859c3ae09efcdede0707e516a7ab7fa20",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9fbf21de_bae8ed3e",
+        "filename": "drivers/media/platform/rk3288-vpu/vpu/rk_vdpu_regs.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1114394
+      },
+      "writtenOn": "2014-12-03T07:11:06Z",
+      "side": 1,
+      "message": "magic number. I think they will better if you define them",
       "revId": "b2fa8a8859c3ae09efcdede0707e516a7ab7fa20",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
