@@ -53,6 +53,17 @@
 #define MB_DIM				16
 #define MB_SIZE				(MB_DIM*MB_DIM)
 
+#define MAX_REFERENCE_FRAME 17
+#define INVALID_TIMESTAMP  -1
+
+#define MAX_NBR_OF_SEGMENTS			4
+#define MAX_NBR_OF_MB_REF_LF_DELTAS		4
+#define MAX_NBR_OF_MB_MODE_LF_DELTAS		4
+#define MAX_NBR_OF_DCT_PARTITIONS		8
+#define RK3288_VP8_PROB_TABLE_SIZE		1208
+#define VP8_MV_PROBS_PER_COMPONENT		19
+#define VP8_MAX_REFERENCE_BUF
+
 #define MB_WIDTH(x_size)		DIV_ROUND_UP(x_size, MB_DIM)
 #define MB_HEIGHT(y_size)		DIV_ROUND_UP(y_size, MB_DIM)
 
@@ -141,6 +152,28 @@ enum rk3288_vpu_state {
 	VPU_RUNNING	= BIT(0),
 };
 
+/*
+ * Reference Frame Queue
+ * This queue holds all ref frames of current frame.
+ * Drivers should use this queue to mv ref buffers,
+ * so that the queue can be set to hw correctly.
+ */
+struct v4l2_refq {
+	/*
+	 * Reference frame queue, this queue holds the
+	 * frame id.
+	 *
+	 * VP8 has four types of reference frame:
+	 * queue[0] - reconstruct frame
+	 * queue[1] - reference frame
+	 * queue[2] - golden frame
+	 * queue[3] - alternative frame
+	 *
+	 * h264 TODO
+	 */
+	s32 queue[MAX_REFERENCE_FRAME];
+};
+
 struct rk3288_vpu_dev {
 	struct v4l2_device v4l2_dev;
 	struct video_device *vfd_dec;
@@ -175,6 +208,80 @@ struct rk3288_vpu_run_ops {
 	void (*prepare_run)(struct rk3288_vpu_ctx *);
 	void (*run_done)(struct rk3288_vpu_ctx *, int);
 };
+
+struct vp8d_entropy {
+	u8 prob_luma_16x16_pred_mode[4];
+	u8 prob_chroma_pred_mode[3];
+	/* mv prob */
+	u8 prob_mv_context[2][VP8_MV_PROBS_PER_COMPONENT];
+	/* coeff probs */
+	u8 prob_coeffs[4][8][3][11];
+};
+
+/*
+ * probability table, total 1208 bytes,
+ * 4K page is far enough.
+ */
+struct vp8d_prob_table {
+	u8 prob_mb_skip_false;
+	u8 prob_intra;
+	u8 prob_ref_last;
+	u8 prob_ref_golden;
+	u8 prob_segment[3];
+
+	struct vp8d_entropy entropy;
+};
+
+struct vp8d_hw_params {
+	/* general information */
+	u32 vp_version;
+	u32 coeff_skip_mode;
+	bool keyframe;
+
+	/* loop filter */
+	u32 loop_filter_type;
+	u32 loop_filter_level;
+	u32 loop_filter_sharpness;
+
+	/* segment loop filter */
+	u32 segment_filter_mode;
+	s32 segment_filter[MAX_NBR_OF_SEGMENTS];
+
+	/* mode ref loop filter */
+	u32 mode_ref_lf_enabled;
+	s32 mb_ref_lf_delta[MAX_NBR_OF_MB_REF_LF_DELTAS];
+	s32 mb_mode_lf_delta[MAX_NBR_OF_MB_MODE_LF_DELTAS];
+
+	/* segment and macroblock specific values */
+	u32 segmentation_enabled;
+	u32 segmentation_map_update;
+
+	/* quantization parameters */
+	u32 qp_y_ac;
+	u32 qp_y_dc;
+	u32 qp_y2_ac;
+	u32 qp_y2_dc;
+	u32 qp_ch_ac;
+	u32 qp_ch_dc;
+	s32 segment_qp[MAX_NBR_OF_SEGMENTS];
+
+	/* mb control partition */
+	u32 control_partition_offset;
+	u32 control_partition_start_bits;
+	size_t control_partition_len;
+
+	/* dct coefficient partitions */
+	u32 offset_to_dct_parts;
+	u32 dct_parts_len;
+	u32 nbr_dct_partitions;
+	u32 dct_partition_offsets[MAX_NBR_OF_DCT_PARTITIONS];
+
+	/* bool decoder status, needed by hw */
+	u32 bool_value;
+	u32 bool_range;
+
+	uint8_t ref_sign_bias[2];
+} ;
 
 /**
  * struct rk3288_vpu_ctx - Context (instance) private data.
@@ -245,6 +352,8 @@ struct rk3288_vpu_ctx {
 	size_t dst_size;
 	size_t bitstream_size; /* Only for only for decoding. */
 	bool keyframe;
+	struct v4l2_refq refq;
+	dma_addr_t ref_bufs[MAX_REFERENCE_FRAME];
 
 	union {
 		struct {
@@ -272,7 +381,28 @@ struct rk3288_vpu_ctx {
 			dma_addr_t mv_buf_dma;
 		} vp8e;
 		struct {
-			/* TODO */
+			/*
+			 * vp8 frame stream layout:
+			 * +-----------+------------+---------------------------------------------+
+			 * | frame tag | frame head |                  mb data                    |
+			 * +-----------+------------+---------------------------------------------+
+			 *                          |
+			 *                          +
+			 *                          v
+			 *              mb_control_partition start
+			 */
+
+			/* segment map buffer */
+			dma_addr_t segment_map_dma;
+			void *segment_map_vir;
+			size_t segment_map_size;
+
+			/* probability table */
+			struct vp8d_prob_table prob_tbl;
+			dma_addr_t prob_private_dma;
+			void *prob_private_vir;
+
+			struct vp8d_hw_params hw_params;
 		} vp8d;
 		struct {
 			/* TODO */

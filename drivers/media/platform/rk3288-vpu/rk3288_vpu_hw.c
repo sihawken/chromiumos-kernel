@@ -32,6 +32,7 @@
 #include <asm/dma-iommu.h>
 
 #include "rk3288_vpu_common.h"
+#include "rk3288_vpu_hw_vp8d.h"
 
 #define REG_NUM_9190_DEC		60
 #define REG_NUM_9190_PP			41
@@ -70,6 +71,10 @@
 
 #define VPU_STARTET_OFFSET_MASK		(0x3f << 23)
 #define VPU_STARTET_OFFSET_SHIFT	23
+
+#define VPU_REG_EN_DEC			1
+#define VPU_REG_DEC_GATE		2
+#define VPU_REG_DEC_GATE_BIT		BIT(10)
 
 #define VPU_REG_DEC_INTERRUPT		0x4
 
@@ -275,6 +280,26 @@ void rk3288_vpu_encode(struct rk3288_vpu_dev *vpu, const u32 *regs)
 	writel_relaxed(regs[VPU_PARAM_ENC_GATE] | VPU_REG_ENC_GATE_BIT,
 			vpu->enc_base + VPU_REG_ENC_GATE);
 	writel(regs[VPU_PARAM_EN_ENC], vpu->enc_base + VPU_REG_EN_ENC);
+}
+
+void rk3288_vpu_decode(struct rk3288_vpu_dev *vpu, const u32 *regs)
+{
+	unsigned p, r;
+
+	rk3288_vpu_power_on(vpu);
+
+	/* sizeof(u32) = 0x4 */
+	for (p = REG_NUM_9190_DEC - 1, r = (REG_NUM_9190_DEC - 1)*0x4;
+	     p > VPU_REG_DEC_GATE; --p, r -= 0x4)
+		writel_relaxed(regs[p], vpu->dec_base + r);
+
+	wmb();
+
+	schedule_delayed_work(&vpu->watchdog_work, msecs_to_jiffies(2000));
+
+	writel_relaxed(regs[VPU_REG_DEC_GATE] | VPU_REG_DEC_GATE_BIT,
+			vpu->dec_base + VPU_REG_DEC_GATE*0x4);
+	writel(regs[VPU_REG_EN_DEC], vpu->dec_base + VPU_REG_EN_DEC*0x4);
 }
 
 /*
@@ -616,6 +641,12 @@ static const struct rk3288_vpu_codec_ops mode_ops[] = {
 		.exit = rk3288_vpu_vp8e_exit,
 		.run = rk3288_vpu_vp8e_run,
 	},
+
+	[RK_VPU_CODEC_VP8D] = {
+		.init = rk3288_vpu_vp8d_init,
+		.exit = rk3288_vpu_vp8d_exit,
+		.run = rk3288_vpu_vp8d_run,
+	}
 };
 
 void rk3288_vpu_run(struct rk3288_vpu_ctx *ctx)
