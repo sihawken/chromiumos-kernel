@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5fd68940_cdae492b",
+        "filename": "arch/arm/boot/dts/rk3288-veyron.dtsi",
+        "patchSetId": 2
+      },
+      "lineNbr": 510,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2014-12-03T05:44:47Z",
+      "side": 1,
+      "message": "I think this should be 400kHz, right?  Same TPM is 400Khz on exynos boards.",
+      "revId": "89fcf93a4f460eed9d6f53f0014c0e48bb86c2d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1fe09112_4b84859b",
+        "filename": "arch/arm/boot/dts/rk3288-veyron.dtsi",
+        "patchSetId": 2
+      },
+      "lineNbr": 523,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2014-12-03T05:44:47Z",
+      "side": 1,
+      "message": "I think this should be 400kHz, right?  Same codec is 400kHz on exynos boards.",
+      "revId": "89fcf93a4f460eed9d6f53f0014c0e48bb86c2d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5fd68940_adb3fd90",
+        "filename": "arch/arm/boot/dts/rk3288-veyron.dtsi",
+        "patchSetId": 2
+      },
+      "lineNbr": 540,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2014-12-03T05:44:47Z",
+      "side": 1,
+      "message": "I think this should be 400kHz, right?",
+      "revId": "89fcf93a4f460eed9d6f53f0014c0e48bb86c2d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
