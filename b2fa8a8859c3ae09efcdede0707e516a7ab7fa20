@@ -431,6 +431,24 @@
     },
     {
       "key": {
+        "uuid": "7fc8ad75_ca3bf30b",
+        "filename": "drivers/media/platform/rk3288-vpu/rk3288_vpu_hw_h264d.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 716,
+      "author": {
+        "id": 1114811
+      },
+      "writtenOn": "2014-12-03T13:45:02Z",
+      "side": 1,
+      "message": "I get your idea now. You are right. :)\nthe long-term reference flag also means that it must be a reference frame.\nIn the frame status value design, we have considered this. So there will not be a non-referenced frame with a long-term reference flag.",
+      "parentUuid": "9fb3a1f9_cb6215b4",
+      "revId": "b2fa8a8859c3ae09efcdede0707e516a7ab7fa20",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9fbf21de_1a6d99a0",
         "filename": "drivers/media/platform/rk3288-vpu/rk3288_vpu_hw_h264d.c",
         "patchSetId": 2
@@ -501,6 +519,24 @@
     },
     {
       "key": {
+        "uuid": "9fb3a1f9_ab30815b",
+        "filename": "drivers/media/platform/rk3288-vpu/rk3288_vpu_hw_h264d.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 773,
+      "author": {
+        "id": 1114811
+      },
+      "writtenOn": "2014-12-03T13:45:02Z",
+      "side": 1,
+      "message": "emm, you get the point. User should not export MV data.\nBut the problem for the usage of mv buffer is that it must be associated with the pixel part. Then if the userspace decoder changes the order of dpb reference picture it must be sync its status to hardware buffer management too. It needs a sync to tell hardware which mv buffer will be associated to which pixel buffer. And this case is event more complicated on the field mode.",
+      "parentUuid": "9fbf21de_fd03ffff",
+      "revId": "b2fa8a8859c3ae09efcdede0707e516a7ab7fa20",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7fc8ad75_dfa7374a",
         "filename": "drivers/media/platform/rk3288-vpu/rk3288_vpu_hw_h264d.c",
         "patchSetId": 2
@@ -512,6 +548,24 @@
       "writtenOn": "2014-12-03T04:52:00Z",
       "side": 1,
       "message": "See above.",
+      "revId": "b2fa8a8859c3ae09efcdede0707e516a7ab7fa20",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7fc8ad75_25f578e7",
+        "filename": "drivers/media/platform/rk3288-vpu/rk3288_vpu_hw_h264d.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 779,
+      "author": {
+        "id": 1114811
+      },
+      "writtenOn": "2014-12-03T13:45:02Z",
+      "side": 1,
+      "message": "This check and value assignment is just to protect hw from fatal invalid address.\nCan be removed. But for robustness consideration should we keep it?",
+      "parentUuid": "7fc8ad75_dfa7374a",
       "revId": "b2fa8a8859c3ae09efcdede0707e516a7ab7fa20",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -571,6 +625,24 @@
     },
     {
       "key": {
+        "uuid": "9fb3a1f9_eb2a79e9",
+        "filename": "drivers/media/platform/rk3288-vpu/rk3288_vpu_hw_h264d.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1114811
+      },
+      "writtenOn": "2014-12-03T13:45:02Z",
+      "side": 1,
+      "message": "Sorry that I misunderstand our second question.\nThe size should be removed from the dpb_entry structure. I have removed it from the document.\n\nFor the buffer index issue you are right. This will gain the ability to queue multiple buffer.",
+      "parentUuid": "7fc8ad75_0af08b6e",
+      "revId": "b2fa8a8859c3ae09efcdede0707e516a7ab7fa20",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7fc8ad75_3feaeb87",
         "filename": "drivers/media/platform/rk3288-vpu/rk3288_vpu_hw_h264d.h",
         "patchSetId": 2
@@ -618,6 +690,24 @@
       "side": 1,
       "message": "I\u0027ll leave that to Pawel to decide which way to use, but anyway you should use the generic struct for decode param control.",
       "parentUuid": "7fc8ad75_caef73c2",
+      "revId": "b2fa8a8859c3ae09efcdede0707e516a7ab7fa20",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7fc8ad75_65ef7017",
+        "filename": "drivers/media/platform/rk3288-vpu/rk3288_vpu_hw_h264d.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1114811
+      },
+      "writtenOn": "2014-12-03T13:45:02Z",
+      "side": 1,
+      "message": "yes, you are right. should we move it to decode_param or slice_param?",
+      "parentUuid": "9fb3a1f9_abf8815a",
       "revId": "b2fa8a8859c3ae09efcdede0707e516a7ab7fa20",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
