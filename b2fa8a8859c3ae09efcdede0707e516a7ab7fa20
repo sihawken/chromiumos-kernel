@@ -274,6 +274,24 @@
     },
     {
       "key": {
+        "uuid": "7fc8ad75_0a388bbd",
+        "filename": "drivers/media/platform/rk3288-vpu/rk3288_vpu_hw_h264d.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 667,
+      "author": {
+        "id": 1114811
+      },
+      "writtenOn": "2014-12-03T08:21:26Z",
+      "side": 1,
+      "message": "In fact scaling matrix seldom changes in one sequence.\nIn the three table cabac/scaling/poc only poc is changed frame by frame. The other two seldom change.",
+      "parentUuid": "7fc8ad75_bf043b85",
+      "revId": "b2fa8a8859c3ae09efcdede0707e516a7ab7fa20",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9fb3a1f9_608da8c1",
         "filename": "drivers/media/platform/rk3288-vpu/rk3288_vpu_hw_h264d.c",
         "patchSetId": 2
@@ -359,6 +377,24 @@
     },
     {
       "key": {
+        "uuid": "9fbf21de_fdf41fec",
+        "filename": "drivers/media/platform/rk3288-vpu/rk3288_vpu_hw_h264d.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 716,
+      "author": {
+        "id": 1114811
+      },
+      "writtenOn": "2014-12-03T08:21:26Z",
+      "side": 1,
+      "message": "PIC_IS_LT_TERM means the frame is a long-term reference frame.\n!PIC_IS_LT_TERM means the frame is a short-term reference frame.\nvld \u003d valid\nHardware needs the valid flag and long-term flag for 16 frames.",
+      "parentUuid": "9fb3a1f9_c083d492",
+      "revId": "b2fa8a8859c3ae09efcdede0707e516a7ab7fa20",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9fbf21de_1a6d99a0",
         "filename": "drivers/media/platform/rk3288-vpu/rk3288_vpu_hw_h264d.c",
         "patchSetId": 2
@@ -387,6 +423,24 @@
       "writtenOn": "2014-12-03T04:52:00Z",
       "side": 1,
       "message": "Hmm, if you can set MV base to arbitrary address, why do you keep it in the destination buffer? Why not just allocate a side buffer and use its address here?",
+      "revId": "b2fa8a8859c3ae09efcdede0707e516a7ab7fa20",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9fbf21de_3d03b735",
+        "filename": "drivers/media/platform/rk3288-vpu/rk3288_vpu_hw_h264d.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 773,
+      "author": {
+        "id": 1114811
+      },
+      "writtenOn": "2014-12-03T08:21:26Z",
+      "side": 1,
+      "message": "If use a side buffer as mfc did then the problem is that for  each reference frame we need to specify its mv buffer address. If we associate mv buffer directly to each pixel buffer then we can use a uniform offset to calculate their address.",
+      "parentUuid": "9fbf21de_fa5ae5f1",
       "revId": "b2fa8a8859c3ae09efcdede0707e516a7ab7fa20",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -427,6 +481,24 @@
     },
     {
       "key": {
+        "uuid": "9fbf21de_bd27c7de",
+        "filename": "drivers/media/platform/rk3288-vpu/rk3288_vpu_hw_h264d.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1114811
+      },
+      "writtenOn": "2014-12-03T08:21:26Z",
+      "side": 1,
+      "message": "For first question is it possible to let userspace keep the buffer index of each reference frame? Then the v4l2 driver can save a lot of time. Because each reference frame is a previous decoded frame with a buffer index. Then userspace should know the buffer index for each reference frame.\n\nFor second question this is a hardware design problem. Here it use a offset to calculate the mv output address. and this  mv address will be read as its pixel frame is used as a reference frame.",
+      "parentUuid": "9fbf21de_9ac88982",
+      "revId": "b2fa8a8859c3ae09efcdede0707e516a7ab7fa20",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7fc8ad75_3feaeb87",
         "filename": "drivers/media/platform/rk3288-vpu/rk3288_vpu_hw_h264d.h",
         "patchSetId": 2
@@ -444,6 +516,24 @@
     },
     {
       "key": {
+        "uuid": "7fc8ad75_caef73c2",
+        "filename": "drivers/media/platform/rk3288-vpu/rk3288_vpu_hw_h264d.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1114811
+      },
+      "writtenOn": "2014-12-03T08:21:26Z",
+      "side": 1,
+      "message": "It is the same to the ref_marking syntax length in slice head structure. we can move it there. But I am not sure that other platform will use it or not.",
+      "parentUuid": "7fc8ad75_3feaeb87",
+      "revId": "b2fa8a8859c3ae09efcdede0707e516a7ab7fa20",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7fc8ad75_1fe52fb9",
         "filename": "drivers/media/platform/rk3288-vpu/rk3288_vpu_hw_h264d.h",
         "patchSetId": 2
@@ -455,6 +545,24 @@
       "writtenOn": "2014-12-03T04:52:00Z",
       "side": 1,
       "message": "This looks like it should be a control separate from V4L2_CID_MPEG_VIDEO_H264_DECODE_PARAM.",
+      "revId": "b2fa8a8859c3ae09efcdede0707e516a7ab7fa20",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9fbf21de_7d124f79",
+        "filename": "drivers/media/platform/rk3288-vpu/rk3288_vpu_hw_h264d.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1114811
+      },
+      "writtenOn": "2014-12-03T08:21:26Z",
+      "side": 1,
+      "message": "same to above.",
+      "parentUuid": "7fc8ad75_1fe52fb9",
       "revId": "b2fa8a8859c3ae09efcdede0707e516a7ab7fa20",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
