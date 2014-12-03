@@ -70,6 +70,24 @@
       "revId": "eee7d4bbf7c8282670c3842575e2cb12248b57b6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bf0865ac_b1eec218",
+        "filename": "arch/arm/mach-rockchip/embedded/rk3288_ddr_resume.c",
+        "patchSetId": 25
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2014-12-03T18:47:10Z",
+      "side": 1,
+      "message": "Good idea.  Done.  I added \"delayus(1000000 * 20);\" to the end of rk3288_ddr_resume_early().\n\nWithout the delay, power button press till first serial data out the port was 1.69s.  With the delay it was 21.65s.  Almost exactly 20 seconds (my reaction time is probably less than 100ms).",
+      "parentUuid": "1fcb3196_f9366f8a",
+      "revId": "eee7d4bbf7c8282670c3842575e2cb12248b57b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
