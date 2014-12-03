@@ -1,0 +1,480 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9fb3a1f9_00d78ccd",
+        "filename": "drivers/media/platform/rk3288-vpu/Makefile",
+        "patchSetId": 2
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2014-12-03T04:52:00Z",
+      "side": 1,
+      "message": "Please do not put this in a subdirectory and keep the naming convention for all the files.",
+      "revId": "b2fa8a8859c3ae09efcdede0707e516a7ab7fa20",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9fb3a1f9_a02a601a",
+        "filename": "drivers/media/platform/rk3288-vpu/rk3288_vpu_common.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 243,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2014-12-03T04:52:00Z",
+      "side": 1,
+      "message": "The above are shared between different modes. Contents of this struct should probably be just embedded in \"Control values\" section. Just do it any way and I\u0027ll sort it out while merging.",
+      "revId": "b2fa8a8859c3ae09efcdede0707e516a7ab7fa20",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7fc8ad75_3f13cbff",
+        "filename": "drivers/media/platform/rk3288-vpu/rk3288_vpu_hw.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 285,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2014-12-03T04:52:00Z",
+      "side": 1,
+      "message": "I think it could be kept separate, because decoder has separate set of registers.",
+      "revId": "b2fa8a8859c3ae09efcdede0707e516a7ab7fa20",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9fb3a1f9_40afc427",
+        "filename": "drivers/media/platform/rk3288-vpu/rk3288_vpu_hw_h264d.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2014-12-03T04:52:00Z",
+      "side": 1,
+      "message": "This should be a control. Even if it never changes, the userspace can just set the value once. We prefer not to have this kind of hardcoded tables with data in the kernel.",
+      "revId": "b2fa8a8859c3ae09efcdede0707e516a7ab7fa20",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7fc8ad75_3ff90b29",
+        "filename": "drivers/media/platform/rk3288-vpu/rk3288_vpu_hw_h264d.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 303,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2014-12-03T04:52:00Z",
+      "side": 1,
+      "message": "Result of this calculation is not used anywhere in this function.",
+      "revId": "b2fa8a8859c3ae09efcdede0707e516a7ab7fa20",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9fbf21de_1af0f96e",
+        "filename": "drivers/media/platform/rk3288-vpu/rk3288_vpu_hw_h264d.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 313,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2014-12-03T04:52:00Z",
+      "side": 1,
+      "message": "Neither are contents of this array.",
+      "revId": "b2fa8a8859c3ae09efcdede0707e516a7ab7fa20",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9fb3a1f9_801c7cd4",
+        "filename": "drivers/media/platform/rk3288-vpu/rk3288_vpu_hw_h264d.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 324,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2014-12-03T04:52:00Z",
+      "side": 1,
+      "message": "Neither is this array.",
+      "revId": "b2fa8a8859c3ae09efcdede0707e516a7ab7fa20",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9fb3a1f9_a030a05b",
+        "filename": "drivers/media/platform/rk3288-vpu/rk3288_vpu_hw_h264d.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 335,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2014-12-03T04:52:00Z",
+      "side": 1,
+      "message": "Neither this variable. Which also means that st_neg_num is not needed here as well.",
+      "revId": "b2fa8a8859c3ae09efcdede0707e516a7ab7fa20",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9fb3a1f9_000f8c9e",
+        "filename": "drivers/media/platform/rk3288-vpu/rk3288_vpu_hw_h264d.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 345,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2014-12-03T04:52:00Z",
+      "side": 1,
+      "message": "How can they differ, if the only thing happening to all three lists is the initialization loop on lines 295-298 settng them all to 0...16.",
+      "revId": "b2fa8a8859c3ae09efcdede0707e516a7ab7fa20",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7fc8ad75_bf835b93",
+        "filename": "drivers/media/platform/rk3288-vpu/rk3288_vpu_hw_h264d.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 356,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2014-12-03T04:52:00Z",
+      "side": 1,
+      "message": "See: http://lxr.free-electrons.com/source/include/linux/kernel.h#L819\n\nBut as per above, I don\u0027t see when the lists could differ. Is some code missing here?",
+      "revId": "b2fa8a8859c3ae09efcdede0707e516a7ab7fa20",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9fb3a1f9_e02a98e9",
+        "filename": "drivers/media/platform/rk3288-vpu/rk3288_vpu_hw_h264d.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 383,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2014-12-03T04:52:00Z",
+      "side": 1,
+      "message": "Similar comments for this function as for the one above.",
+      "revId": "b2fa8a8859c3ae09efcdede0707e516a7ab7fa20",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9fb3a1f9_00286cef",
+        "filename": "drivers/media/platform/rk3288-vpu/rk3288_vpu_hw_h264d.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 510,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2014-12-03T04:52:00Z",
+      "side": 1,
+      "message": "Just use the constant anywhere in the code, without storing this value in the structure.",
+      "revId": "b2fa8a8859c3ae09efcdede0707e516a7ab7fa20",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7fc8ad75_bf043b85",
+        "filename": "drivers/media/platform/rk3288-vpu/rk3288_vpu_hw_h264d.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 667,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2014-12-03T04:52:00Z",
+      "side": 1,
+      "message": "How often does this scaling matrix change? If not every frame, then it might be a good idea to just convert it to our internal format on set control and then just copy here.",
+      "revId": "b2fa8a8859c3ae09efcdede0707e516a7ab7fa20",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9fb3a1f9_608da8c1",
+        "filename": "drivers/media/platform/rk3288-vpu/rk3288_vpu_hw_h264d.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 698,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2014-12-03T04:52:00Z",
+      "side": 1,
+      "message": "Isn\u0027t this equal to (struct v4l2_h264_dpb_entry::flags \u0026 V4L2_H264_DPB_ENTRY_FLAG_LONG_TERM)?",
+      "revId": "b2fa8a8859c3ae09efcdede0707e516a7ab7fa20",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9fbf21de_5a6311b9",
+        "filename": "drivers/media/platform/rk3288-vpu/rk3288_vpu_hw_h264d.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 701,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2014-12-03T04:52:00Z",
+      "side": 1,
+      "message": "Btw. to make this readable, this could be rewritten to:\n\nlt_flags \u003c\u003c\u003d 1;\nif (condition)\n    lt_flags |\u003d 1;",
+      "revId": "b2fa8a8859c3ae09efcdede0707e516a7ab7fa20",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9fb3a1f9_8092bcde",
+        "filename": "drivers/media/platform/rk3288-vpu/rk3288_vpu_hw_h264d.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 703,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2014-12-03T04:52:00Z",
+      "side": 1,
+      "message": "And this to struct v4l2_h264_dpb_entry::flags \u0026 V4L2_H264_DPB_ENTRY_FLAG_ACTIVE?",
+      "revId": "b2fa8a8859c3ae09efcdede0707e516a7ab7fa20",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9fb3a1f9_a086e0a3",
+        "filename": "drivers/media/platform/rk3288-vpu/rk3288_vpu_hw_h264d.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 707,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2014-12-03T04:52:00Z",
+      "side": 1,
+      "message": "Ditto.",
+      "revId": "b2fa8a8859c3ae09efcdede0707e516a7ab7fa20",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9fb3a1f9_c083d492",
+        "filename": "drivers/media/platform/rk3288-vpu/rk3288_vpu_hw_h264d.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 716,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2014-12-03T04:52:00Z",
+      "side": 1,
+      "message": "Is this supposed to be PIC_IS_REF and not just PIC_IS_LT_TERM as in the case above (which maps to the _LONG_TERM flag in flags field of the generic struct).",
+      "revId": "b2fa8a8859c3ae09efcdede0707e516a7ab7fa20",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9fbf21de_1a6d99a0",
+        "filename": "drivers/media/platform/rk3288-vpu/rk3288_vpu_hw_h264d.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 730,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2014-12-03T04:52:00Z",
+      "side": 1,
+      "message": "See above.",
+      "revId": "b2fa8a8859c3ae09efcdede0707e516a7ab7fa20",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9fbf21de_fa5ae5f1",
+        "filename": "drivers/media/platform/rk3288-vpu/rk3288_vpu_hw_h264d.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 773,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2014-12-03T04:52:00Z",
+      "side": 1,
+      "message": "Hmm, if you can set MV base to arbitrary address, why do you keep it in the destination buffer? Why not just allocate a side buffer and use its address here?",
+      "revId": "b2fa8a8859c3ae09efcdede0707e516a7ab7fa20",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7fc8ad75_dfa7374a",
+        "filename": "drivers/media/platform/rk3288-vpu/rk3288_vpu_hw_h264d.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 779,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2014-12-03T04:52:00Z",
+      "side": 1,
+      "message": "See above.",
+      "revId": "b2fa8a8859c3ae09efcdede0707e516a7ab7fa20",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9fbf21de_9ac88982",
+        "filename": "drivers/media/platform/rk3288-vpu/rk3288_vpu_hw_h264d.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2014-12-03T04:52:00Z",
+      "side": 1,
+      "message": "Couldn\u0027t you calculate the data for hardware registers directly from the generic struct v4l2_h264_dpb_entry?\n\nI will provide you with an array of dpb_buffers[16] with DMA address. As for size of all the buffers, shouldn\u0027t it be the same as current frame being decoded?",
+      "revId": "b2fa8a8859c3ae09efcdede0707e516a7ab7fa20",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7fc8ad75_3feaeb87",
+        "filename": "drivers/media/platform/rk3288-vpu/rk3288_vpu_hw_h264d.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2014-12-03T04:52:00Z",
+      "side": 1,
+      "message": "What\u0027s this? Shouldn\u0027t it become a separate control or be included in the generic one if there is such need?",
+      "revId": "b2fa8a8859c3ae09efcdede0707e516a7ab7fa20",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7fc8ad75_1fe52fb9",
+        "filename": "drivers/media/platform/rk3288-vpu/rk3288_vpu_hw_h264d.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2014-12-03T04:52:00Z",
+      "side": 1,
+      "message": "This looks like it should be a control separate from V4L2_CID_MPEG_VIDEO_H264_DECODE_PARAM.",
+      "revId": "b2fa8a8859c3ae09efcdede0707e516a7ab7fa20",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9fb3a1f9_a0cfc037",
+        "filename": "drivers/media/platform/rk3288-vpu/rk3288_vpu_hw_h264d.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2014-12-03T04:52:00Z",
+      "side": 1,
+      "message": "There is already rk3288_vpu_ctx::src_buf[]. You can use element 0 of it.",
+      "revId": "b2fa8a8859c3ae09efcdede0707e516a7ab7fa20",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7fc8ad75_dff2d778",
+        "filename": "drivers/media/platform/rk3288-vpu/rk3288_vpu_hw_h264d.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2014-12-03T04:52:00Z",
+      "side": 1,
+      "message": "Should be added to rk3288_vpu_ctx as src_size.",
+      "revId": "b2fa8a8859c3ae09efcdede0707e516a7ab7fa20",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7fc8ad75_9ff85f5b",
+        "filename": "drivers/media/platform/rk3288-vpu/rk3288_vpu_hw_h264d.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2014-12-03T04:52:00Z",
+      "side": 1,
+      "message": "See rk3288_vpu_ctx::dst_buf and rk3288_vpu_ctx::dst_size.",
+      "revId": "b2fa8a8859c3ae09efcdede0707e516a7ab7fa20",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7fc8ad75_df11f7c1",
+        "filename": "drivers/media/platform/rk3288-vpu/v4l2-controls.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2014-12-03T04:52:00Z",
+      "side": 1,
+      "message": "Why do you need the whole file here if it\u0027s already included in the kernel. If you needed to add some definitions, you could have just added them locally in the source file using them.",
+      "revId": "b2fa8a8859c3ae09efcdede0707e516a7ab7fa20",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
