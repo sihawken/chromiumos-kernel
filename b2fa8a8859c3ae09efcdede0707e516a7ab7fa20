@@ -36,6 +36,23 @@
     },
     {
       "key": {
+        "uuid": "9fb3a1f9_a06500bf",
+        "filename": "drivers/media/platform/rk3288-vpu/rk3288_vpu_hw.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1121105
+      },
+      "writtenOn": "2014-12-03T07:17:07Z",
+      "side": 1,
+      "message": "Frankly,don\u0027t need.\n pls remove /*1\u003c\u003c10*/",
+      "revId": "b2fa8a8859c3ae09efcdede0707e516a7ab7fa20",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7fc8ad75_3f13cbff",
         "filename": "drivers/media/platform/rk3288-vpu/rk3288_vpu_hw.c",
         "patchSetId": 2
@@ -47,6 +64,23 @@
       "writtenOn": "2014-12-03T04:52:00Z",
       "side": 1,
       "message": "I think it could be kept separate, because decoder has separate set of registers.",
+      "revId": "b2fa8a8859c3ae09efcdede0707e516a7ab7fa20",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9fbf21de_5ae0b153",
+        "filename": "drivers/media/platform/rk3288-vpu/rk3288_vpu_hw.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 294,
+      "author": {
+        "id": 1121105
+      },
+      "writtenOn": "2014-12-03T07:17:07Z",
+      "side": 1,
+      "message": "WARNING: memory barrier without comment\n#274: FILE: drivers/media/platform/rk3288-vpu/rk3288_vpu_hw.c:274:\n+\twmb();",
       "revId": "b2fa8a8859c3ae09efcdede0707e516a7ab7fa20",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -506,6 +540,23 @@
       "writtenOn": "2014-12-03T07:11:06Z",
       "side": 1,
       "message": "where is the header?",
+      "revId": "b2fa8a8859c3ae09efcdede0707e516a7ab7fa20",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9fb3a1f9_006dcca0",
+        "filename": "drivers/media/platform/rk3288-vpu/vpu/rk_vdpu_regs.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1121105
+      },
+      "writtenOn": "2014-12-03T07:17:07Z",
+      "side": 1,
+      "message": "/* HW config as follows */",
       "revId": "b2fa8a8859c3ae09efcdede0707e516a7ab7fa20",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
