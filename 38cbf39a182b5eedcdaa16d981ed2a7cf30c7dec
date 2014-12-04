@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "df219932_1f2b2bf0",
+        "filename": "arch/arm/boot/dts/qcom-ipq8064.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1000066
+      },
+      "writtenOn": "2014-12-04T05:27:12Z",
+      "side": 1,
+      "message": "Where is the driver that provides \"qcom,imem-ipq8064\" compatibility?",
+      "revId": "38cbf39a182b5eedcdaa16d981ed2a7cf30c7dec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ff1c9dfc_c3eddc4d",
+        "filename": "arch/arm/boot/dts/qcom-ipq8064.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1000066
+      },
+      "writtenOn": "2014-12-04T05:27:12Z",
+      "side": 1,
+      "message": "Is there documentation available for this register region?",
+      "revId": "38cbf39a182b5eedcdaa16d981ed2a7cf30c7dec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
