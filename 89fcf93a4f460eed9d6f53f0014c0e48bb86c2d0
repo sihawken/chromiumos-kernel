@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "7fc8ad75_70df30e1",
+        "filename": "arch/arm/boot/dts/rk3288-veyron.dtsi",
+        "patchSetId": 2
+      },
+      "lineNbr": 510,
+      "author": {
+        "id": 1114251
+      },
+      "writtenOn": "2014-12-04T10:28:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5fd68940_cdae492b",
+      "revId": "89fcf93a4f460eed9d6f53f0014c0e48bb86c2d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1fe09112_4b84859b",
         "filename": "arch/arm/boot/dts/rk3288-veyron.dtsi",
         "patchSetId": 2
@@ -36,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "7f30ad7e_9682cce2",
+        "filename": "arch/arm/boot/dts/rk3288-veyron.dtsi",
+        "patchSetId": 2
+      },
+      "lineNbr": 523,
+      "author": {
+        "id": 1114251
+      },
+      "writtenOn": "2014-12-04T10:28:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1fe09112_4b84859b",
+      "revId": "89fcf93a4f460eed9d6f53f0014c0e48bb86c2d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5fd68940_adb3fd90",
         "filename": "arch/arm/boot/dts/rk3288-veyron.dtsi",
         "patchSetId": 2
@@ -47,6 +83,24 @@
       "writtenOn": "2014-12-03T05:44:47Z",
       "side": 1,
       "message": "I think this should be 400kHz, right?",
+      "revId": "89fcf93a4f460eed9d6f53f0014c0e48bb86c2d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7f30ad7e_b687c8f1",
+        "filename": "arch/arm/boot/dts/rk3288-veyron.dtsi",
+        "patchSetId": 2
+      },
+      "lineNbr": 540,
+      "author": {
+        "id": 1114251
+      },
+      "writtenOn": "2014-12-04T10:28:26Z",
+      "side": 1,
+      "message": "i2c3 is reserved for touch screen",
+      "parentUuid": "5fd68940_adb3fd90",
       "revId": "89fcf93a4f460eed9d6f53f0014c0e48bb86c2d0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
