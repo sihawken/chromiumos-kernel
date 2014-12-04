@@ -104,6 +104,77 @@ static struct clk *rockchip_clk_register_branch(const char *name,
 	return clk;
 }
 
+
+static unsigned long rockchip_frac_recalc_rate(struct clk_hw *hw,
+					unsigned long parent_rate)
+{
+// 	struct clk *parent = __clk_get_parent(hw->clk);
+	unsigned long ret;
+// 	int err;
+//
+// 	pr_info("DOUG: %s %d\n", __func__, __LINE__);
+//
+// 	if (parent) {
+// 		err = clk_prepare_enable(parent);
+// 		if (err)
+// 			pr_warn("%s: %s couldn't enable parent\n",
+// 				__func__, __clk_get_name(hw->clk));
+// 	}
+//
+	ret = clk_fractional_divider_ops.recalc_rate(hw, parent_rate);
+
+// 	if (parent && !err)
+// 		clk_disable_unprepare(parent);
+
+	return ret;
+}
+static long rockchip_frac_round_rate(struct clk_hw *hw, unsigned long rate,
+			      unsigned long *prate)
+{
+	pr_info("DOUG: %s %d\n", __func__, __LINE__);
+
+	return clk_fractional_divider_ops.round_rate(hw, rate, prate);
+}
+#include <linux/delay.h>
+static int rockchip_frac_set_rate(struct clk_hw *hw, unsigned long rate,
+			   unsigned long parent_rate)
+{
+// 	struct clk *parent = __clk_get_parent(hw->clk);
+// 	struct clk *pclk;
+	int ret;
+	void *virt_addr = ioremap(0xff760164, 0x4);
+	void *virt_addr2 = ioremap(0xff7600a4, 0x4);
+
+	pr_info("DOUG: rockchip_frac_set_rate %s %#06x, frac=%#010x\n", __clk_get_name(hw->clk), readl(virt_addr), readl(virt_addr2));
+
+	ret = clk_prepare_enable(hw->clk);
+	pr_info("DOUG: rockchip_frac_set_rate %s ret=%d\n", __clk_get_name(hw->clk), ret);
+	if (ret)
+		return ret;
+
+	pr_info("DOUG: rockchip_frac_set_rate %s %#010x\n", __clk_get_name(hw->clk), readl(virt_addr));
+	mdelay(100);
+
+	ret = clk_fractional_divider_ops.set_rate(hw, rate, parent_rate);
+
+	mdelay(100);
+
+	clk_disable_unprepare(hw->clk);
+
+	pr_info("DOUG: rockchip_frac_set_rate %s %#06x, frac=%#010x\n", __clk_get_name(hw->clk), readl(virt_addr), readl(virt_addr2));
+
+	iounmap(virt_addr2);
+	iounmap(virt_addr);
+
+	return ret;
+}
+
+const struct clk_ops rockchip_clk_fractional_divider_ops = {
+	.recalc_rate = rockchip_frac_recalc_rate,
+	.round_rate = rockchip_frac_round_rate,
+	.set_rate = rockchip_frac_set_rate,
+};
+
 static struct clk *rockchip_clk_register_frac_branch(const char *name,
 		const char **parent_names, u8 num_parents, void __iomem *base,
 		int muxdiv_offset, u8 div_flags,
@@ -141,7 +212,7 @@ static struct clk *rockchip_clk_register_frac_branch(const char *name,
 	div->nshift = 0;
 	div->nmask = 0xffff;
 	div->lock = lock;
-	div_ops = &clk_fractional_divider_ops;
+	div_ops = &rockchip_clk_fractional_divider_ops;
 
 	clk = clk_register_composite(NULL, name, parent_names, num_parents,
 				     NULL, NULL,
