@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "df0d19eb_1905eb7f",
+        "filename": "arch/arm/boot/dts/rk3288-veyron.dtsi",
+        "patchSetId": 3
+      },
+      "lineNbr": 540,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2014-12-04T23:50:25Z",
+      "side": 1,
+      "message": "Now that this is 400kHz, can you check if rise-ns should be 300?",
+      "revId": "5cd8b78884aedd209bfde554e28cb17017b30c13",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ff081ddb_3d9d3b3e",
+        "filename": "arch/arm/boot/dts/rk3288-veyron.dtsi",
+        "patchSetId": 3
+      },
+      "lineNbr": 554,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2014-12-04T23:50:25Z",
+      "side": 1,
+      "message": "Now that this is 400kHz, can you check if rise-ns should be 300?",
+      "revId": "5cd8b78884aedd209bfde554e28cb17017b30c13",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bf0225b9_5bd757cc",
+        "filename": "arch/arm/boot/dts/rk3288-veyron.dtsi",
+        "patchSetId": 3
+      },
+      "lineNbr": 570,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2014-12-04T23:50:25Z",
+      "side": 1,
+      "message": "I can\u0027t imagine a touch screen being anything other than 400kHz.  It certainly wouldn\u0027t be 100 since it would be too unresponsive.\n\n...and if you move it to 400kHz:\n\nNow that this is 400kHz, can you check if rise-ns should be 300?",
+      "revId": "5cd8b78884aedd209bfde554e28cb17017b30c13",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
