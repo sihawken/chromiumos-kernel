@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "dfe43953_81ea1a09",
+        "filename": "arch/arm/boot/dts/qcom-ipq8064.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1116969
+      },
+      "writtenOn": "2014-12-04T22:45:04Z",
+      "side": 1,
+      "message": "there\u0027s no driver, but we put a compatible here just in case we need one in the future. syscon is in drivers/mfd/syscon.c and that\u0027s what will match the \u0027syscon\u0027 compatible string.",
+      "parentUuid": "df219932_1f2b2bf0",
+      "revId": "38cbf39a182b5eedcdaa16d981ed2a7cf30c7dec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ff1c9dfc_c3eddc4d",
         "filename": "arch/arm/boot/dts/qcom-ipq8064.dtsi",
         "patchSetId": 1
