@@ -21,6 +21,9 @@
 
 #include <media/soc_camera.h>
 #include <media/soc_mediabus.h>
+#include <media/v4l2-ioctl.h>
+
+#include <uapi/linux/tegra_camera_dummy.h>
 
 #include "common.h"
 
@@ -219,6 +222,84 @@ static int dummy_capture_frame(struct tegra_camera *cam,
 	return 0;
 }
 
+static long dummy_private_ioctl(struct file *file, void *fh, bool valid_prio,
+				 unsigned int cmd, void *arg)
+{
+	struct soc_camera_device *icd = file->private_data;
+	struct v4l2_subdev *sd = soc_camera_to_subdev(icd);
+	struct tegra_camera_port *cam_port = icd->host_priv;
+	int ret;
+
+	switch (cmd) {
+	case VIDIOC_TEGRA_CAMERA_INITPARAMS: {
+		struct tegra_camera_initparams initparams;
+		struct v4l2_cropcap cropcap;
+		struct v4l2_crop crop;
+
+		memset(&initparams, 0, sizeof(initparams));
+
+		/* Get pixel array size */
+		cropcap.type = V4L2_BUF_TYPE_VIDEO_CAPTURE;
+		ret = v4l2_subdev_call(sd, video, cropcap, &cropcap);
+		if (ret < 0)
+			return ret;
+		initparams.sensor_pixel_array_width = cropcap.bounds.width;
+		initparams.sensor_pixel_array_height = cropcap.bounds.height;
+
+		/* Get active rectangle */
+		ret = v4l2_subdev_call(sd, video, g_crop, &crop);
+		if (ret < 0) {
+			initparams.sensor_active_array_left = 0;
+			initparams.sensor_active_array_top = 0;
+			initparams.sensor_active_array_width =
+				cropcap.bounds.width;
+			initparams.sensor_active_array_height =
+				cropcap.bounds.height;
+		} else {
+			initparams.sensor_active_array_left = crop.c.left;
+			initparams.sensor_active_array_top = crop.c.top;
+			initparams.sensor_active_array_width = crop.c.width;
+			initparams.sensor_active_array_height = crop.c.height;
+		}
+
+		/* Get port information */
+		if (cam_port->port == TEGRA_CAMERA_PORT_CSI_A)
+			initparams.port = 0;
+		else if (cam_port->port == TEGRA_CAMERA_PORT_CSI_B)
+			initparams.port = 1;
+		else
+			initparams.port = -1; /* Unknown */
+
+		/* Get phy information */
+		if (cam_port->cila_used)
+			initparams.cilmap |= 1 << 0;
+		if (cam_port->cilb_used)
+			initparams.cilmap |= 1 << 1;
+		if (cam_port->cilc_used)
+			initparams.cilmap |= 1 << 2;
+		if (cam_port->cild_used)
+			initparams.cilmap |= 1 << 3;
+		if (cam_port->cile_used)
+			initparams.cilmap |= 1 << 4;
+
+		/* Some miscellaneous stuff */
+		initparams.external_clock_khz = 24000; /* TBD: get clk rate */
+		initparams.data_lanes = cam_port->num_lanes;
+		initparams.discontinuous_clock_mode =
+			cam_port->clk_noncontinuous;
+		initparams.hsync_edge = cam_port->hsync_active;
+		initparams.vsync_edge = cam_port->vsync_active;
+
+		ret = copy_to_user(arg, &initparams, sizeof(initparams));
+		break;
+	}
+	default:
+		return -ENOIOCTLCMD;
+	}
+
+	return ret;
+}
+
 static struct tegra_camera_ops dummy_ops = {
 	.init		= dummy_ops_init,
 	.deinit		= dummy_ops_deinit,
@@ -228,6 +309,7 @@ static struct tegra_camera_ops dummy_ops = {
 	.deactivate	= dummy_deactivate,
 	.port_is_valid	= dummy_port_is_valid,
 	.capture_frame	= dummy_capture_frame,
+	.private_ioctl	= dummy_private_ioctl,
 };
 
 static int __init dummy_init(void)
