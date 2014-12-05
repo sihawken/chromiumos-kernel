@@ -225,6 +225,7 @@ static irqreturn_t vdpu_irq(int irq, void *dev_id)
 	struct rk3288_vpu_ctx *ctx = vpu->current_ctx;
 	u32 status = readl(vpu->dec_base + VPU_REG_DEC_INTERRUPT);
 
+	printk("vdpu_irq\n");
 	writel(0, vpu->dec_base + VPU_REG_DEC_INTERRUPT);
 
 	if (status & VPU_REG_DEC_INTERRUPT_BIT) {
@@ -243,6 +244,7 @@ static void rk3288_vpu_watchdog(struct work_struct *work)
 	struct rk3288_vpu_ctx *ctx = vpu->current_ctx;
 	unsigned long flags;
 
+	printk("rk3288_vpu_watchdog\n");
 	spin_lock_irqsave(&vpu->irqlock, flags);
 
 	memset(vpu->enc_base, 0, vpu->variant->enc_io_size);
@@ -288,6 +290,7 @@ void rk3288_vpu_decode(struct rk3288_vpu_dev *vpu, const u32 *regs)
 
 	rk3288_vpu_power_on(vpu);
 
+	printk("rk3288_vpu_decode\n");
 	/* sizeof(u32) = 0x4 */
 	for (p = REG_NUM_9190_DEC - 1, r = (REG_NUM_9190_DEC - 1)*0x4;
 	     p > VPU_REG_DEC_GATE; --p, r -= 0x4)

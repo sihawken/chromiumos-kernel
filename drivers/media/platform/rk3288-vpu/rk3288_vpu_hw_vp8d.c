@@ -308,6 +308,7 @@ void rk3288_vpu_vp8d_run(struct rk3288_vpu_ctx *ctx)
 	size_t height = ctx->src_fmt.height;
 	u32 mb_width, mb_height;
 
+	printk("rk3288_vpu_vp8d_run\n");
 	/* init register file */
 	regs->regs_base = ctx->reg_params;
 	regs->regs_size = (RK3288_REG_PARAMS_SIZE / 4);
