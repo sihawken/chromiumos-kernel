@@ -678,7 +678,10 @@ static void tegra_xhci_probe_finish(const struct firmware *fw, void *context)
 	release_firmware(fw);
 
 	pm_runtime_set_active(dev);
+	/* XXX: Runtime PM is broken for SuperSpeed devices. */
+#if 0
 	pm_runtime_enable(dev);
+#endif
 
 	return;
 
