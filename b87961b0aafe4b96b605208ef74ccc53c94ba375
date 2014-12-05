@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "041be66b_198d2b14",
+        "filename": "arch/arm/boot/dts/rk3288-veyron.dtsi",
+        "patchSetId": 5
+      },
+      "lineNbr": 554,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2014-12-05T22:52:05Z",
+      "side": 1,
+      "message": "We\u0027ve got a weaker pullup on i2c2, so maybe this should be higher?",
+      "revId": "b87961b0aafe4b96b605208ef74ccc53c94ba375",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
