@@ -246,6 +246,31 @@
 		};
 	};
 
+	i2s_in: i2s_in@18100800 {
+		#sound-dai-cells = <0>;
+		compatible = "img,i2s-in";
+		reg = <0x18100800 0x200>;
+		dmas = <&mdc 30 0xffffffff 0>;
+		dma-names = "rx";
+		clocks = <&system_clk>;
+		clock-names = "sys";
+		max-channels = <6>;
+	};
+
+	i2s_in_card{
+		compatible = "simple-audio-card";
+
+		simple-audio-card,format = "i2s";
+
+		simple-audio-card,cpu {
+			sound-dai = <&i2s_in>;
+		};
+
+		simple-audio-card,codec {
+			sound-dai = <&codec 3>;
+		};
+	};
+
 	gic: interrupt-controller@1bdc0000 {
 		compatible = "mti,gic";
 		reg = <0x1bdc0000 0x20000>;
