@@ -1892,10 +1892,18 @@ static int tegra_sdhci_resume(struct device *dev)
 static int tegra_sdhci_runtime_suspend(struct device *dev)
 {
 	struct sdhci_host *host = dev_get_drvdata(dev);
+	struct sdhci_pltfm_host *pltfm_host = sdhci_priv(host);
+
 	int ret;
 
 	ret = sdhci_runtime_suspend_host(host);
-	tegra_sdhci_clock_disable(host);
+
+	/* Leave clock on for SDIO, but lower it so Vcore may scale */
+	if (!sdhci_sdio_irq_enabled(host))
+		tegra_sdhci_clock_disable(host);
+	else
+		clk_set_rate(pltfm_host->clk, 3000000);
+
 
 	return ret;
 }
@@ -1905,7 +1913,11 @@ static int tegra_sdhci_runtime_resume(struct device *dev)
 	struct sdhci_host *host = dev_get_drvdata(dev);
 	int ret;
 
-	tegra_sdhci_clock_enable(host);
+	if (!sdhci_sdio_irq_enabled(host))
+		tegra_sdhci_clock_enable(host);
+	else
+		tegra_sdhci_init_clock(host);
+
 	ret = sdhci_runtime_resume_host(host);
 
 	return ret;
