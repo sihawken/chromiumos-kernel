@@ -1,0 +1,293 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3f3395f6_53aa7367",
+        "filename": "drivers/media/i2c/soc_camera/ad5823.c",
+        "patchSetId": 19
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1002386
+      },
+      "writtenOn": "2014-12-05T10:48:10Z",
+      "side": 1,
+      "message": "Unused",
+      "revId": "f40b725855acab51cae176cf5969d42833a4b87f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9f1ba106_977ba460",
+        "filename": "drivers/media/i2c/soc_camera/ad5823.c",
+        "patchSetId": 19
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1002386
+      },
+      "writtenOn": "2014-12-05T10:48:10Z",
+      "side": 1,
+      "message": "This is actuator-specific setting and unrelated to AD5823. \n\nNot a good way to upstream.\n\nMaybe the actuator-related setting should be kernel config. Pawel, what do you think?",
+      "revId": "f40b725855acab51cae176cf5969d42833a4b87f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1ffa51f3_5bc123b9",
+        "filename": "drivers/media/i2c/soc_camera/ad5823.c",
+        "patchSetId": 19
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1002386
+      },
+      "writtenOn": "2014-12-05T10:48:10Z",
+      "side": 1,
+      "message": "Dittos. Put in kernel config?",
+      "revId": "f40b725855acab51cae176cf5969d42833a4b87f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1ffa51f3_bbee674a",
+        "filename": "drivers/media/i2c/soc_camera/ad5823.c",
+        "patchSetId": 19
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1002386
+      },
+      "writtenOn": "2014-12-05T10:48:10Z",
+      "side": 1,
+      "message": "It\u0027s not implemented in current code. \n\nAlso looks like these two values should be set in run-time with calibration value. The value will be different between different actuators.",
+      "revId": "f40b725855acab51cae176cf5969d42833a4b87f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7f30ad7e_96f88c8d",
+        "filename": "drivers/media/i2c/soc_camera/ad5823.c",
+        "patchSetId": 19
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1002386
+      },
+      "writtenOn": "2014-12-05T10:48:10Z",
+      "side": 1,
+      "message": "Do you mean Response Time  (T_res)?\n\nThe name \"Settletime\" seems a bit confusing because it\u0027s more handy to assign T_res \u003d mechanical response to a step input T_res \u003d t2 - t1 in Fig 13. Real settling time is longer than this. \n\nAlso it\u0027s actuator-specific value, so better to put in external config.",
+      "revId": "f40b725855acab51cae176cf5969d42833a4b87f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7fc8ad75_70c65029",
+        "filename": "drivers/media/i2c/soc_camera/ad5823.c",
+        "patchSetId": 19
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1002386
+      },
+      "writtenOn": "2014-12-05T10:48:10Z",
+      "side": 1,
+      "message": "Remove above two macros",
+      "revId": "f40b725855acab51cae176cf5969d42833a4b87f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3ffd55e9_7c81798a",
+        "filename": "drivers/media/i2c/soc_camera/ad5823.c",
+        "patchSetId": 19
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1002386
+      },
+      "writtenOn": "2014-12-05T10:48:10Z",
+      "side": 1,
+      "message": "I would prefer not to define MOVE_TIME directly. \nMaybe it\u0027s easier to define only Response Time (T_res).\n\nWe can calculate other registers from T_res:\n\nIf T_res \u003e 6579 us (resonance frequency \u003c 152Hz):\n    HIGH_FREQ_RANGE \u003d 0 (Offset \u003d 0x80)\nelse:\n    HIGH_FREQ_RANGE \u003d 1 (Offset \u003d 0x1)\n\nVCM_MOVE_TIME \u003d T_res / 51.2 us - Offset",
+      "revId": "f40b725855acab51cae176cf5969d42833a4b87f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3ffd55e9_bc366189",
+        "filename": "drivers/media/i2c/soc_camera/ad5823.c",
+        "patchSetId": 19
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1002386
+      },
+      "writtenOn": "2014-12-05T10:48:10Z",
+      "side": 1,
+      "message": "Unused",
+      "revId": "f40b725855acab51cae176cf5969d42833a4b87f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1ffa51f3_7bae9ff7",
+        "filename": "drivers/media/i2c/soc_camera/ad5823.c",
+        "patchSetId": 19
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1002386
+      },
+      "writtenOn": "2014-12-05T10:48:10Z",
+      "side": 1,
+      "message": "regulator is unused",
+      "revId": "f40b725855acab51cae176cf5969d42833a4b87f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7ff34d1b_a1d0f85a",
+        "filename": "drivers/media/i2c/soc_camera/ad5823.c",
+        "patchSetId": 19
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1002386
+      },
+      "writtenOn": "2014-12-05T10:48:10Z",
+      "side": 1,
+      "message": "pwr_dev is not used. But I guess the shutdown pin will need it.",
+      "revId": "f40b725855acab51cae176cf5969d42833a4b87f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1ffa51f3_9b660b4b",
+        "filename": "drivers/media/i2c/soc_camera/ad5823.c",
+        "patchSetId": 19
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1002386
+      },
+      "writtenOn": "2014-12-05T10:48:10Z",
+      "side": 1,
+      "message": "Maybe better to check if both soc_camera power and shutdown pin are power on on this method? And log error for error case.\n\nAlthough it will have I2C transmission error if the VCM driver is not powered on.",
+      "revId": "f40b725855acab51cae176cf5969d42833a4b87f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3ffd55e9_5c847d69",
+        "filename": "drivers/media/i2c/soc_camera/ad5823.c",
+        "patchSetId": 19
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1002386
+      },
+      "writtenOn": "2014-12-05T10:48:10Z",
+      "side": 1,
+      "message": "We may want to config _MODE and _VCM_MOVE_TIME at power on, not every time setting VCM_CODE.",
+      "revId": "f40b725855acab51cae176cf5969d42833a4b87f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3ffd55e9_bc614137",
+        "filename": "drivers/media/i2c/soc_camera/ad5823.c",
+        "patchSetId": 19
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1002386
+      },
+      "writtenOn": "2014-12-05T10:48:10Z",
+      "side": 1,
+      "message": "It seems we also need an external option to set ARC mode \u003d 0 (ARC RES1) or others. \n\nIt depends on the mechanical tolerance of the actuators (Table 7 in datasheet)",
+      "revId": "f40b725855acab51cae176cf5969d42833a4b87f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7ff34d1b_61327012",
+        "filename": "drivers/media/i2c/soc_camera/ad5823.c",
+        "patchSetId": 19
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1002386
+      },
+      "writtenOn": "2014-12-05T10:48:10Z",
+      "side": 1,
+      "message": "Use existing definition of AD5823_RING_CTRL?",
+      "revId": "f40b725855acab51cae176cf5969d42833a4b87f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1ffa51f3_1b8afb77",
+        "filename": "drivers/media/i2c/soc_camera/ad5823.c",
+        "patchSetId": 19
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1002386
+      },
+      "writtenOn": "2014-12-05T10:48:10Z",
+      "side": 1,
+      "message": "Do we want another method using shutdown pin? (to quickly power on/off the VCM driver)",
+      "revId": "f40b725855acab51cae176cf5969d42833a4b87f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1ffa51f3_5b848369",
+        "filename": "drivers/media/i2c/soc_camera/ad5823.c",
+        "patchSetId": 19
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1002386
+      },
+      "writtenOn": "2014-12-05T10:48:10Z",
+      "side": 1,
+      "message": "I suspect that VCM will be restored to default position after power loss (if the actuator has a preloaded spring).\n\nIs power on \u003d\u003e v4l2_ctrl_handler_setup \u003d\u003e power off meaningful?",
+      "revId": "f40b725855acab51cae176cf5969d42833a4b87f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3ffd55e9_dc9ecdc2",
+        "filename": "drivers/media/i2c/soc_camera/ad5823.c",
+        "patchSetId": 19
+      },
+      "lineNbr": 179,
+      "author": {
+        "id": 1002386
+      },
+      "writtenOn": "2014-12-05T10:48:10Z",
+      "side": 1,
+      "message": "const",
+      "revId": "f40b725855acab51cae176cf5969d42833a4b87f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
