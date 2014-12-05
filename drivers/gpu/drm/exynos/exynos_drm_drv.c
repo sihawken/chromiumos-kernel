@@ -214,7 +214,7 @@ static int exynos_drm_resume(struct drm_device *dev)
 
 	DRM_DEBUG_DRIVER("\n");
 
-	mutex_lock(&dev->mode_config.mutex);
+	drm_modeset_lock_all(dev);
 	list_for_each_entry(connector, &dev->mode_config.connector_list, head) {
 		int desired_mode = connector->dpms;
 
@@ -240,7 +240,7 @@ static int exynos_drm_resume(struct drm_device *dev)
 	}
 
 	drm_helper_resume_force_mode(dev);
-	mutex_unlock(&dev->mode_config.mutex);
+	drm_modeset_unlock_all(dev);
 
 	if (changed)
 		drm_kms_helper_hotplug_event(dev);
