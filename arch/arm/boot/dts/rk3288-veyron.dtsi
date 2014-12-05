@@ -233,6 +233,17 @@
 		regulator-boot-on;
 	};
 
+	vcc5v_touch: vcc5v-touch {
+		compatible = "regulator-fixed";
+		enable-active-high;
+		gpio = <&gpio7 14 GPIO_ACTIVE_HIGH>;
+		pinctrl-names = "default";
+		pinctrl-0 = <&vcc_touch_en>;
+		regulator-name = "vcc5v_touch";
+		regulator-always-on;
+		regulator-boot-on;
+	};
+
 	bt_regulator: bt-regulator {
 		/*
 		 * On the module itself this is one of these (depending
@@ -874,6 +885,20 @@
 
 		suspend_l_sleep: suspend-l-sleep {
 			rockchip,pins = <0 17 RK_FUNC_GPIO &pcfg_output_high>;
+		};
+	};
+
+	touchscreen {
+		touch_int: touch-int {
+			rockchip,pins = <2 14 RK_FUNC_GPIO &pcfg_pull_none>;
+		};
+
+		touch_rst: touch-rst {
+			rockchip,pins = <2 15 RK_FUNC_GPIO &pcfg_pull_down>;
+		};
+
+		vcc_touch_en: vcc-touch-en {
+			rockchip,pins = <7 14 RK_FUNC_GPIO &pcfg_pull_none>;
 		};
 	};
 
