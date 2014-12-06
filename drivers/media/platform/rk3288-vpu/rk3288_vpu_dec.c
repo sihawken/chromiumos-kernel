@@ -41,6 +41,10 @@
 #define DEF_SRC_FMT_DEC			V4L2_PIX_FMT_H264
 #define DEF_DST_FMT_DEC			V4L2_PIX_FMT_NV12
 
+#define V4L2_CID_PRIVATE_RK3288_VP8D_HW_PARAMS		(V4L2_CID_CUSTOM_BASE + 6)
+#define V4L2_CID_PRIVATE_RK3288_VP8D_PROB_TABLE	(V4L2_CID_CUSTOM_BASE + 7)
+#define V4L2_CID_PRIVATE_RK3288_VP8D_RET_PARAMS	(V4L2_CID_CUSTOM_BASE + 8)
+
 #define RK3288_H264_MAX_SLICES_PER_FRAME	60
 
 static struct rk3288_vpu_fmt formats[] = {
@@ -173,6 +177,31 @@ static struct rk3288_vpu_control controls[] = {
 		.name = "H264 Decode Parameters",
 		.max_stores = VIDEO_MAX_FRAME,
 		.elem_size = sizeof(struct v4l2_ctrl_h264_decode_param),
+		.can_store = true,
+	},
+	{
+		.id = V4L2_CID_PRIVATE_RK3288_VP8D_HW_PARAMS,
+		.type = V4L2_CTRL_TYPE_PRIVATE,
+		.name = "Rk3288 Private Hw Params",
+		.elem_size = sizeof(struct vp8d_hw_params),
+		.max_stores = VIDEO_MAX_FRAME,
+		.can_store = true,
+	},
+	{
+		.id = V4L2_CID_PRIVATE_RK3288_VP8D_PROB_TABLE,
+		.type = V4L2_CTRL_TYPE_PRIVATE,
+		.name = "Rk3288 Private Probability Table",
+		.elem_size = sizeof(struct vp8d_prob_table),
+		.max_stores = VIDEO_MAX_FRAME,
+		.can_store = true,
+	},
+	/* TODO */
+	{
+		.id = V4L2_CID_PRIVATE_RK3288_VP8D_RET_PARAMS,
+		.type = V4L2_CTRL_TYPE_PRIVATE,
+		.name = "Rk3288 Private Ret Params",
+		.elem_size = RK3288_HW_PARAMS_SIZE,
+		.max_stores = VIDEO_MAX_FRAME,
 		.can_store = true,
 	},
 };
@@ -683,6 +712,45 @@ static int rk3288_vpu_dec_s_ctrl(struct v4l2_ctrl *ctrl)
 		break;
 	case V4L2_CID_MPEG_VIDEO_H264_DECODE_PARAM:
 		ctx->run.h264d.decode_param = ctrl->p_cur.p;
+		break;
+
+	case V4L2_CID_PRIVATE_RK3288_VP8D_HW_PARAMS:
+		if (!ctrl->store)
+			return -EINVAL;
+
+		memcpy(&ctx->hw.vp8d.hw_params, ctrl->p_new.p, sizeof(struct vp8d_hw_params));
+		break;
+
+	case V4L2_CID_PRIVATE_RK3288_VP8D_PROB_TABLE:
+		if (!ctrl->store)
+			return -EINVAL;
+
+		memcpy(&ctx->hw.vp8d.prob_table_vir, ctrl->p_new.p, sizeof(struct vp8d_prob_table));
+		break;
+
+	default:
+		v4l2_err(&dev->v4l2_dev, "Invalid control, id=%d, val=%d\n",
+			 ctrl->id, ctrl->val);
+		ret = -EINVAL;
+	}
+
+	vpu_debug_leave();
+
+	return ret;
+}
+
+static int rk3288_vpu_dec_g_volatile_ctrl(struct v4l2_ctrl *ctrl)
+{
+	struct rk3288_vpu_ctx *ctx = ctrl_to_ctx(ctrl);
+	struct rk3288_vpu_dev *dev = ctx->dev;
+	int ret = 0;
+
+	vpu_debug_enter();
+
+	vpu_debug(4, "ctrl id %d\n", ctrl->id);
+
+	switch (ctrl->id) {
+	case V4L2_CID_PRIVATE_RK3288_VP8D_RET_PARAMS:
 		break;
 
 	default:
