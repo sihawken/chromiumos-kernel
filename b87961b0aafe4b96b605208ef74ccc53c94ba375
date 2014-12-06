@@ -16,6 +16,24 @@
       "revId": "b87961b0aafe4b96b605208ef74ccc53c94ba375",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c4638ef0_c97fd197",
+        "filename": "arch/arm/boot/dts/rk3288-veyron.dtsi",
+        "patchSetId": 5
+      },
+      "lineNbr": 554,
+      "author": {
+        "id": 1114251
+      },
+      "writtenOn": "2014-12-06T05:05:42Z",
+      "side": 1,
+      "message": "what is it mean?",
+      "parentUuid": "041be66b_198d2b14",
+      "revId": "b87961b0aafe4b96b605208ef74ccc53c94ba375",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
