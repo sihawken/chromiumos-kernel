@@ -41,7 +41,7 @@
 #define DEF_SRC_FMT_DEC			V4L2_PIX_FMT_H264
 #define DEF_DST_FMT_DEC			V4L2_PIX_FMT_NV12
 
-#define RK3288_H264_MAX_SLICES_PER_FRAME	60
+#define RK3288_H264_MAX_SLICES_PER_FRAME	1
 
 static struct rk3288_vpu_fmt formats[] = {
 	{
@@ -138,7 +138,7 @@ static struct rk3288_vpu_control controls[] = {
 		.id = V4L2_CID_MPEG_VIDEO_H264_SPS,
 		.type = V4L2_CTRL_TYPE_PRIVATE,
 		.name = "H264 SPS Parameters",
-		.elem_size = sizeof(struct v4l2_ctrl_h264_sps),
+		.elem_size = sizeof(struct rk_v4l2_ctrl_h264_sps),
 		.max_stores = VIDEO_MAX_FRAME,
 		.can_store = true,
 	},
@@ -146,7 +146,7 @@ static struct rk3288_vpu_control controls[] = {
 		.id = V4L2_CID_MPEG_VIDEO_H264_PPS,
 		.type = V4L2_CTRL_TYPE_PRIVATE,
 		.name = "H264 PPS Parameters",
-		.elem_size = sizeof(struct v4l2_ctrl_h264_pps),
+		.elem_size = sizeof(struct rk_v4l2_ctrl_h264_pps),
 		.max_stores = VIDEO_MAX_FRAME,
 		.can_store = true,
 	},
@@ -154,7 +154,7 @@ static struct rk3288_vpu_control controls[] = {
 		.id = V4L2_CID_MPEG_VIDEO_H264_SCALING_MATRIX,
 		.type = V4L2_CTRL_TYPE_PRIVATE,
 		.name = "H264 Scaling Matrix",
-		.elem_size = sizeof(struct v4l2_ctrl_h264_scaling_matrix),
+		.elem_size = sizeof(struct rk_v4l2_ctrl_h264_scaling_matrix),
 		.max_stores = VIDEO_MAX_FRAME,
 		.can_store = true,
 	},
@@ -163,7 +163,7 @@ static struct rk3288_vpu_control controls[] = {
 		.type = V4L2_CTRL_TYPE_PRIVATE,
 		.name = "H264 Slice Parameters",
 		.max_stores = VIDEO_MAX_FRAME,
-		.elem_size = sizeof(struct v4l2_ctrl_h264_slice_param),
+		.elem_size = sizeof(struct rk_v4l2_ctrl_h264_slice_param),
 		.dims = { RK3288_H264_MAX_SLICES_PER_FRAME, },
 		.can_store = true,
 	},
@@ -172,7 +172,7 @@ static struct rk3288_vpu_control controls[] = {
 		.type = V4L2_CTRL_TYPE_PRIVATE,
 		.name = "H264 Decode Parameters",
 		.max_stores = VIDEO_MAX_FRAME,
-		.elem_size = sizeof(struct v4l2_ctrl_h264_decode_param),
+		.elem_size = sizeof(struct rk_v4l2_ctrl_h264_decode_param),
 		.can_store = true,
 	},
 };
@@ -401,6 +401,16 @@ static int vidioc_s_fmt(struct file *file, void *priv, struct v4l2_format *f)
 		memcpy(&ctx->dst_fmt, pix_fmt_mp, sizeof(ctx->dst_fmt));
 
 		ctx->dst_bufs_cnt = 0;
+		/* TODO: check if we need deinit */
+		ret = rk3288_vpu_init(ctx);
+		if (ret < 0) {
+			vpu_err("rk3288_vpu_init failed\n");
+			return ret;
+		}
+		for(i=5;i<10;i++){
+			vpu_err("at kernel~~ ctrl_id: 0x%x, size: %d\n", controls[i].id, controls[i].elem_size);
+		}
+
 		break;
 
 	default:
@@ -670,19 +680,19 @@ static int rk3288_vpu_dec_s_ctrl(struct v4l2_ctrl *ctrl)
 		break;
 
 	case V4L2_CID_MPEG_VIDEO_H264_SPS:
-		ctx->run.h264d.sps = ctrl->p_cur.p;
+		ctx->run.h264d.sps = ctrl->p_new.p;
 		break;
 	case V4L2_CID_MPEG_VIDEO_H264_PPS:
-		ctx->run.h264d.pps = ctrl->p_cur.p;
+		ctx->run.h264d.pps = ctrl->p_new.p;
 		break;
 	case V4L2_CID_MPEG_VIDEO_H264_SCALING_MATRIX:
-		ctx->run.h264d.scaling_matrix = ctrl->p_cur.p;
+		ctx->run.h264d.scaling_matrix = ctrl->p_new.p;
 		break;
 	case V4L2_CID_MPEG_VIDEO_H264_SLICE_PARAM:
-		ctx->run.h264d.slice_param = ctrl->p_cur.p;
+		ctx->run.h264d.slice_param = ctrl->p_new.p;
 		break;
 	case V4L2_CID_MPEG_VIDEO_H264_DECODE_PARAM:
-		ctx->run.h264d.decode_param = ctrl->p_cur.p;
+		ctx->run.h264d.decode_param = ctrl->p_new.p;
 		break;
 
 	default:
@@ -696,8 +706,32 @@ static int rk3288_vpu_dec_s_ctrl(struct v4l2_ctrl *ctrl)
 	return ret;
 }
 
+static int rk3288_vpu_dec_g_volatile_ctrl(struct v4l2_ctrl *ctrl)
+{
+	struct rk3288_vpu_ctx *ctx = ctrl_to_ctx(ctrl);
+	struct rk3288_vpu_dev *dev = ctx->dev;
+	int ret = 0;
+
+	vpu_debug_enter();
+
+	vpu_debug(4, "ctrl id %d\n", ctrl->id);
+
+	switch (ctrl->id) {
+
+	default:
+		v4l2_err(&dev->v4l2_dev, "Invalid control, id=%d, val=%d\n",
+			 ctrl->id, ctrl->val);
+		ret = 0;	/* decoder do not care */
+	}
+
+	vpu_debug_leave();
+
+	return ret;
+}
+
 static const struct v4l2_ctrl_ops rk3288_vpu_dec_ctrl_ops = {
 	.s_ctrl = rk3288_vpu_dec_s_ctrl,
+	.g_volatile_ctrl = rk3288_vpu_dec_g_volatile_ctrl,
 };
 
 static int vidioc_s_parm(struct file *file, void *priv,
@@ -842,6 +876,9 @@ static int vidioc_subscribe_event(struct v4l2_fh *fh,
 	switch (sub->type) {
 	case V4L2_EVENT_EOS:
 		ret = v4l2_event_subscribe(fh, sub, 2, NULL);
+		break;
+
+	case V4L2_EVENT_RESOLUTION_CHANGE:
 		break;
 
 	default:
@@ -1086,7 +1123,6 @@ static int rk3288_vpu_buf_prepare(struct vb2_buffer *vb)
 
 static int rk3288_vpu_start_streaming(struct vb2_queue *q, unsigned int count)
 {
-	int ret = 0;
 	struct rk3288_vpu_ctx *ctx = fh_to_ctx(q->drv_priv);
 	struct rk3288_vpu_dev *dev = ctx->dev;
 
@@ -1099,12 +1135,6 @@ static int rk3288_vpu_start_streaming(struct vb2_queue *q, unsigned int count)
 
 	if (test_bit(VPU_CTX_CAP_STREAMING, &ctx->state)
 	    && test_bit(VPU_CTX_OUT_STREAMING, &ctx->state)) {
-		ret = rk3288_vpu_init(ctx);
-		if (ret < 0) {
-			vpu_err("rk3288_vpu_init failed\n");
-			return ret;
-		}
-
 		set_bit(VPU_CTX_STREAMING, &ctx->state);
 		rk3288_vpu_try_context(dev, ctx);
 	}
@@ -1238,18 +1268,25 @@ const struct v4l2_ioctl_ops *get_dec_v4l2_ioctl_ops(void)
 
 static void rk3288_vpu_dec_prepare_run(struct rk3288_vpu_ctx *ctx)
 {
-	struct v4l2_ctrl_h264_decode_param *decode_param;
+	struct rk_v4l2_ctrl_h264_decode_param *decode_param;
 	int i;
 
 	v4l2_ctrl_apply_store(&ctx->ctrl_handler,
 				ctx->vb2_src_buf->v4l2_buf.config_store);
+	decode_param = ctx->run.h264d.decode_param;
 
 	for (i = 0; i < ARRAY_SIZE(decode_param->dpb); ++i) {
-		struct v4l2_h264_dpb_entry *dpb = &decode_param->dpb[i];
+		struct rk_v4l2_h264_dpb_entry *dpb = &decode_param->dpb[i];
 		struct rk3288_vpu_buf *buf;
 		int b;
-
+#if 0
 		if (!(dpb->flags & V4L2_H264_DPB_ENTRY_FLAG_ACTIVE)) {
+#else
+		if (dpb->status[0] == PIC_EMPTY ||
+			dpb->status[0] == PIC_NON_EXISTING ||
+			dpb->status[1] == PIC_EMPTY ||
+			dpb->status[1] == PIC_NON_EXISTING) {
+#endif
 			ctx->run.h264d.dpb_buf[i] = 0;
 			continue;
 		}
