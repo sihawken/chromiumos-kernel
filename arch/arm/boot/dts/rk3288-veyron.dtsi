@@ -536,8 +536,8 @@
 	status = "okay";
 
 	clock-frequency = <400000>;
-	fall-ns = <100>;
-	rise-ns = <300>;
+	i2c-scl-falling-time-ns = <100>;
+	i2c-scl-rising-time-ns = <300>;
 
 	tpm: tpm@20 {
 		compatible = "infineon,slb9645tt";
@@ -550,8 +550,8 @@
 	status = "okay";
 
 	clock-frequency = <400000>;
-	fall-ns = <100>;
-	rise-ns = <300>;
+	i2c-scl-falling-time-ns = <100>;
+	i2c-scl-rising-time-ns = <300>;
 
 	max98090: max98090@10 {
 		compatible = "maxim,max98090";
@@ -567,16 +567,16 @@
 	status = "okay";
 
 	clock-frequency = <400000>;
-	fall-ns = <100>;
-	rise-ns = <300>;
+	i2c-scl-falling-time-ns = <100>;
+	i2c-scl-rising-time-ns = <300>;
 };
 
 &i2c4 {
 	status = "okay";
 
 	clock-frequency = <400000>;
-	fall-ns = <100>;
-	rise-ns = <300>;
+	i2c-scl-falling-time-ns = <100>;
+	i2c-scl-rising-time-ns = <300>;
 
 	trackpad@15 {
 		compatible = "elan,i2c_touchpad";
@@ -603,8 +603,8 @@
 	status = "okay";
 
 	clock-frequency = <100000>;
-	fall-ns = <100>;
-	rise-ns = <800>;
+	i2c-scl-falling-time-ns = <1000>;
+	i2c-scl-rising-time-ns = <1500>;
 };
 
 &i2s {
