@@ -51,8 +51,11 @@ static void rk3288_vpu_prepare_run(struct rk3288_vpu_ctx *ctx)
 	struct vb2_buffer *src = ctx->vb2_src_buf, *dst = ctx->vb2_dst_buf;
 	int i;
 
-	for (i = 0; i < src->num_planes; ++i)
+	for (i = 0; i < src->num_planes; ++i) {
 		ctx->src_buf[i] = vb2_dma_contig_plane_dma_addr(src, i);
+		ctx->src_vir_buf[i] = vb2_plane_vaddr(src, i);
+		ctx->src_size[i] = vb2_get_plane_payload(src, i);
+	}
 
 	ctx->dst_buf = vb2_dma_contig_plane_dma_addr(dst, 0);
 	ctx->dst_size = vb2_plane_size(dst, 0);
