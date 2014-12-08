@@ -34,6 +34,24 @@
       "revId": "b87961b0aafe4b96b605208ef74ccc53c94ba375",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "840fd623_2b8411e6",
+        "filename": "arch/arm/boot/dts/rk3288-veyron.dtsi",
+        "patchSetId": 5
+      },
+      "lineNbr": 554,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2014-12-08T05:27:23Z",
+      "side": 1,
+      "message": "I notice that most of the i2c busses have 1.5K pullups on them.  ...but i2c2 has 4.7K.  ...or am I confused?",
+      "parentUuid": "c4638ef0_c97fd197",
+      "revId": "b87961b0aafe4b96b605208ef74ccc53c94ba375",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
