@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "845d1634_01593e88",
+        "filename": "arch/arm/boot/dts/rk3288-veyron.dtsi",
+        "patchSetId": 6
+      },
+      "lineNbr": 554,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2014-12-08T19:23:34Z",
+      "side": 1,
+      "message": "I believe this should be 700 or 800.  Addy says that for 4.7K resistor this is 700ns or something?\n\nDoes that mean we can\u0027t really get 400kHz?",
+      "revId": "571e1167aab093bdf79a11c6fa2a4339028a9c4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "846b56dc_bdbba741",
+        "filename": "arch/arm/boot/dts/rk3288-veyron.dtsi",
+        "patchSetId": 6
+      },
+      "lineNbr": 606,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2014-12-08T19:23:34Z",
+      "side": 1,
+      "message": "This is as per cyw@\n\nNote that these are out of spec for i2c, I think.  I guess that\u0027s OK?",
+      "revId": "571e1167aab093bdf79a11c6fa2a4339028a9c4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
