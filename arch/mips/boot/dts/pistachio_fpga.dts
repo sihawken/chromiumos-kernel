@@ -271,6 +271,28 @@
 		};
 	};
 
+	parallel_out: parallel_out@18100C00 {
+		#sound-dai-cells = <0>;
+		compatible = "img,parallel-out";
+		reg = <0x18100C00 0x100>;
+		dmas = <&mdc 16 0xffffffff 0>;
+		dma-names = "tx";
+		clocks = <&system_clk>,<&clk_audio>;
+		clock-names = "sys","ref";
+	};
+
+	parallel_out_card{
+		compatible = "simple-audio-card";
+
+		simple-audio-card,cpu {
+			sound-dai = <&parallel_out>;
+		};
+
+		simple-audio-card,codec {
+			sound-dai = <&codec 4>;
+		};
+	};
+
 	gic: interrupt-controller@1bdc0000 {
 		compatible = "mti,gic";
 		reg = <0x1bdc0000 0x20000>;

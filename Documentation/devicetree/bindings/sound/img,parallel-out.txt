@@ -1,0 +1,32 @@
+Imagination Technologies Parallel Out Controller
+
+Required properties:
+
+  - compatible : Compatible list, must contain "img,parallel-out".
+
+  - #sound-dai-cells : Must be equal to 0
+
+  - reg : Offset and length of the register set for the device.
+
+  - dmas : Generic dma devicetree binding as described in
+  Documentation/devicetree/bindings/dma/dma.txt.
+
+  - dma-names : One name, must be "tx".
+
+  - clocks : Contains an entry for each entry in clock-names.
+
+  - clock-names : Includes the following entries:
+	"sys"	The system clock
+	"ref"	The reference clock
+
+Example:
+
+parallel_out: parallel_out@18100C00 {
+		#sound-dai-cells = <0>;
+		compatible = "img,parallel-out";
+		reg = <0x18100C00 0x100>;
+		dmas = <&mdc 16 0xffffffff 0>;
+		dma-names = "tx";
+		clocks = <&system_clk>,<&clk_audio>;
+		clock-names = "sys","ref";
+	};
