@@ -43,6 +43,24 @@
     },
     {
       "key": {
+        "uuid": "845d1634_db8e738e",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_vop.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1104,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-12-08T18:04:07Z",
+      "side": 1,
+      "message": "Yes.  \"1 \u003c\u003c drm_crtc_index(crtc)\" matches what is in the upstream rockchip driver, both here and line 1131.  Thanks!",
+      "parentUuid": "846b56dc_b760a8eb",
+      "revId": "eb8efb11841a342683208f259ef3bb344ff0cfa3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "041be66b_79f3ff48",
         "filename": "drivers/gpu/drm/rockchip/rockchip_drm_vop.c",
         "patchSetId": 1
