@@ -16,6 +16,24 @@
       "revId": "b2d238eb40015cc771ed83224a2d5d947bcf2a77",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "040206f8_a46048eb",
+        "filename": "drivers/net/phy/ar8216.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 851,
+      "author": {
+        "id": 1110874
+      },
+      "writtenOn": "2014-12-09T22:26:38Z",
+      "side": 1,
+      "message": "Here is what the spec says about Reset:\n\n -------------\n\nResetting a PHY is accomplished by setting bit 0.15 to a logic one. This action shall set the status and control registers to their default states. As a consequence this action may change the internal state of the PHY and the state of the physical link associated with the PHY. This bit is self-clearing, and a PHY shall return a value of one in bit 0.15 until the reset process is completed. A PHY is not required to accept a write transaction to the control register until the reset process is completed, and writes to bits of the control register other than 0.15 may have no effect until the reset process is completed. The reset process shall be completed within 0.5 s from the setting of bit 0.15.\n\nThe default value of bit 0.15 is zero.\n\n -------------\n\nSo if the hardware can guarantee a shorter reset time, it doesn\u0027t look like we have to wait doing nothing. The spec puts constraints on the implementation here; it doesn\u0027t specify a minimum wait time.\n\nLet me know what you think. I\u0027ll update the comments in the meantime.",
+      "parentUuid": "047766c2_1c7979b6",
+      "revId": "b2d238eb40015cc771ed83224a2d5d947bcf2a77",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
