@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "24a8ea5a_98ffc5bf",
+        "filename": "Documentation/devicetree/bindings/sound/img,spdif-out.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2014-12-09T22:58:02Z",
+      "side": 1,
+      "message": "The device-tree should describe the hardware, regardless of how the software uses it.  Since there\u0027s an interrupt line for this block, then it should appear in the device-tree.  The issue is that if we don\u0027t include it, but we end up wanting to use it later on, we\u0027ll break existing device-trees.  I personally don\u0027t care about this too much, but upstream will whine about it (a lot).",
+      "parentUuid": "04ccc652_6e0ecfdc",
+      "revId": "08fe5ae5528f4ce60e7f2a6c7c53f339a3fe67f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "84b996ac_a7b70af5",
         "filename": "Documentation/devicetree/bindings/sound/img,spdif-out.txt",
         "patchSetId": 1
@@ -344,6 +362,24 @@
     },
     {
       "key": {
+        "uuid": "44ab1e57_0ba14103",
+        "filename": "sound/soc/img/img-spdif-out.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 290,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2014-12-09T22:58:02Z",
+      "side": 1,
+      "message": "Ah I see, nevermind then.",
+      "parentUuid": "a48dbaf4_a937e5cd",
+      "revId": "08fe5ae5528f4ce60e7f2a6c7c53f339a3fe67f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c4bf0e8b_4ff8a18c",
         "filename": "sound/soc/img/img-spdif-out.c",
         "patchSetId": 1
@@ -407,6 +443,24 @@
       "side": 1,
       "message": "Is this a new change? I cant find an instance of a platform_driver structure in the sound/soc area that doesnt have this set",
       "parentUuid": "c4bf0e8b_efb715c6",
+      "revId": "08fe5ae5528f4ce60e7f2a6c7c53f339a3fe67f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "24a8ea5a_9816e56d",
+        "filename": "sound/soc/img/img-spdif-out.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 408,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2014-12-09T22:58:02Z",
+      "side": 1,
+      "message": "About a year ago.  See commit 9447057eaf [\"platform_device: use a macro instead of platform_driver_register\"].",
+      "parentUuid": "04ccc652_8e069bbb",
       "revId": "08fe5ae5528f4ce60e7f2a6c7c53f339a3fe67f5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
