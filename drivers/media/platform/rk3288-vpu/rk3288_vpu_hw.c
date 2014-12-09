@@ -17,6 +17,7 @@
  * GNU General Public License for more details.
  */
 
+#include <linux/fs.h>
 #include <linux/clk.h>
 #include <linux/delay.h>
 #include <linux/interrupt.h>
@@ -32,6 +33,33 @@
 #include <asm/dma-iommu.h>
 
 #include "rk3288_vpu_common.h"
+
+#define DUMP_FILE "/usr/local/vpu.dump"
+
+int rk3288_vpu_write(const char *file, void *buf, size_t size)
+{
+	const char __user *p = (__force const char __user *)buf;
+	struct file *filp = filp_open(file ? file : DUMP_FILE,
+			O_CREAT | O_RDWR | O_APPEND, 0644);
+	mm_segment_t fs;
+	int ret;
+
+	if (IS_ERR(filp)) {
+		printk("open(%s) failed\n", file ? file : DUMP_FILE);
+		return -ENODEV;
+	}
+
+	fs = get_fs();
+	set_fs(KERNEL_DS);
+
+	filp->f_pos = 0;
+	ret = filp->f_op->write(filp, p, size, &filp->f_pos);
+
+	filp_close(filp, NULL);
+	set_fs(fs);
+
+	return ret;
+}
 
 /* Encoder registers. */
 #define VEPU_REG_INTERRUPT			0x004
@@ -257,11 +285,20 @@ static irqreturn_t vdpu_irq(int irq, void *dev_id)
 {
 	struct rk3288_vpu_dev *vpu = dev_id;
 	struct rk3288_vpu_ctx *ctx = vpu->current_ctx;
+	u32 i;
 	u32 status = readl(vpu->dec_base + VDPU_REG_DEC_INTERRUPT);
 
 	writel(0, vpu->dec_base + VDPU_REG_DEC_INTERRUPT);
 
 	vpu_debug(1, "vdpu_irq status: %08x\n", status);
+
+	/* dump decode regs */
+	vpu_debug(3, "vdpu_irq, these regs will be return from hw:\n");
+	for (i = 0; i < vpu->variant->dec_reg_num; i++) {
+		vpu_debug(3, "MARK: get reg[%03d]: %08x\n",
+			i, readl(vpu->dec_base + i * 4));
+	}
+	vpu_debug(3, "\n");
 
 	if (status & VDPU_REG_DEC_INTERRUPT_BIT) {
 		rk3288_vpu_power_off(vpu);

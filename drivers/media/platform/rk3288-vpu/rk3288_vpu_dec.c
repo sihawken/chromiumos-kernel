@@ -444,8 +444,6 @@ static int vidioc_reqbufs(struct file *file, void *priv,
 
 	switch (reqbufs->type) {
 	case V4L2_BUF_TYPE_VIDEO_OUTPUT_MPLANE:
-		vpu_debug(3, "memory type %d\n", reqbufs->memory);
-
 		ret = vb2_reqbufs(&ctx->vq_src, reqbufs);
 		if (ret != 0) {
 			vpu_err("error in vb2_reqbufs() for E(S)\n");
@@ -454,8 +452,6 @@ static int vidioc_reqbufs(struct file *file, void *priv,
 		break;
 
 	case V4L2_BUF_TYPE_VIDEO_CAPTURE_MPLANE:
-		vpu_debug(3, "\n");
-
 		ret = vb2_reqbufs(&ctx->vq_dst, reqbufs);
 		if (ret != 0) {
 			vpu_err("error in vb2_reqbufs() for E(D)\n");
@@ -536,12 +532,12 @@ static int vidioc_qbuf(struct file *file, void *priv, struct v4l2_buffer *buf)
 	switch (buf->type) {
 	case V4L2_BUF_TYPE_VIDEO_OUTPUT_MPLANE:
 		ret = vb2_qbuf(&ctx->vq_src, buf);
-		vpu_debug(3, "vb2_qbuf return %d\n", ret);
+		vpu_debug(4, "OUTPUT_MPLANE : vb2_qbuf return %d\n", ret);
 		break;
 
 	case V4L2_BUF_TYPE_VIDEO_CAPTURE_MPLANE:
 		ret = vb2_qbuf(&ctx->vq_dst, buf);
-		vpu_debug(3, "vb2_qbuf return %d\n", ret);
+		vpu_debug(4, "CAPTURE_MPLANE: vb2_qbuf return %d\n", ret);
 		break;
 
 	default:
@@ -1189,6 +1185,21 @@ static void rk3288_vpu_buf_queue(struct vb2_buffer *vb)
 	vpu_debug_leave();
 }
 
+static void rk3288_vpu_buf_finish(struct vb2_buffer *vb)
+{
+	struct vb2_queue *vq = vb->vb2_queue;
+	struct rk3288_vpu_ctx *ctx = fh_to_ctx(vq->drv_priv);
+	void *buf = vb2_plane_vaddr(vb, 0);
+	size_t size = ctx->dst_fmt.width * ctx->dst_fmt.height * 3 / 2;
+
+#define OUT_FILE "/usr/local/out.nv12"
+
+	if (vq->type == V4L2_BUF_TYPE_VIDEO_CAPTURE_MPLANE
+			&& vb->state == VB2_BUF_STATE_DONE)
+		printk("dump yuv(%s):%d(%d)\n", OUT_FILE,
+				rk3288_vpu_write(OUT_FILE, buf, size), size);
+}
+
 static struct vb2_ops rk3288_vpu_dec_qops = {
 	.queue_setup = rk3288_vpu_queue_setup,
 	.wait_prepare = rk3288_vpu_unlock,
@@ -1198,6 +1209,7 @@ static struct vb2_ops rk3288_vpu_dec_qops = {
 	.start_streaming = rk3288_vpu_start_streaming,
 	.stop_streaming = rk3288_vpu_stop_streaming,
 	.buf_queue = rk3288_vpu_buf_queue,
+	.buf_finish = rk3288_vpu_buf_finish,
 };
 
 struct vb2_ops *get_dec_queue_ops(void)

@@ -551,5 +551,6 @@ void rk3288_vpu_try_context(struct rk3288_vpu_dev *dev,
 			    struct rk3288_vpu_ctx *ctx);
 
 void rk3288_vpu_run_done(struct rk3288_vpu_ctx *ctx, int result);
+int rk3288_vpu_write(const char *file, void *buf, size_t size);
 
 #endif /* rk3288_VPU_COMMON_H_ */
