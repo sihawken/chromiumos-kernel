@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "043046e8_717e90db",
+        "filename": "drivers/media/platform/rk3288-vpu/rk3288_vpu.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1002450
+      },
+      "writtenOn": "2014-12-09T06:58:12Z",
+      "side": 1,
+      "message": "if dev-\u003estate is protected by irqlock, you can use the non atomic __clear_bit here. (Same as other function, __test_and_set_bit)",
+      "range": {
+        "startLine": 140,
+        "startChar": 11,
+        "endLine": 140,
+        "endChar": 22
+      },
+      "revId": "9c94cdb45cbbba964efa040f1fc4da1fbe97503c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "24a1ca5e_02210e38",
+        "filename": "drivers/media/platform/rk3288-vpu/rk3288_vpu.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 473,
+      "author": {
+        "id": 1002450
+      },
+      "writtenOn": "2014-12-09T06:58:12Z",
+      "side": 1,
+      "message": "I doubt the need to unlock and relock the mutex. The following 3 lines are not really \"wait\".\n\nIt just adds the wait queues to the poll_table structure.",
+      "range": {
+        "startLine": 473,
+        "startChar": 20,
+        "endLine": 473,
+        "endChar": 29
+      },
+      "revId": "9c94cdb45cbbba964efa040f1fc4da1fbe97503c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
