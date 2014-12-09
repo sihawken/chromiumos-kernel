@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "04ccc652_6e0ecfdc",
+        "filename": "Documentation/devicetree/bindings/sound/img,spdif-out.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1117670
+      },
+      "writtenOn": "2014-12-09T22:48:39Z",
+      "side": 1,
+      "message": "I dont follow. If something is not used by the driver, why should it be in the device tree binding?",
+      "parentUuid": "84b996ac_e79e6240",
+      "revId": "08fe5ae5528f4ce60e7f2a6c7c53f339a3fe67f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "84b996ac_a7b70af5",
         "filename": "Documentation/devicetree/bindings/sound/img,spdif-out.txt",
         "patchSetId": 1
@@ -308,6 +326,24 @@
     },
     {
       "key": {
+        "uuid": "a48dbaf4_a937e5cd",
+        "filename": "sound/soc/img/img-spdif-out.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 290,
+      "author": {
+        "id": 1117670
+      },
+      "writtenOn": "2014-12-09T22:48:39Z",
+      "side": 1,
+      "message": "I omitted these orignially, but the simple card driver seems to always call these even if nothing is set for the format in the device tree, and it calls without checking for NULL function pointers.",
+      "parentUuid": "84b996ac_ea662709",
+      "revId": "08fe5ae5528f4ce60e7f2a6c7c53f339a3fe67f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c4bf0e8b_4ff8a18c",
         "filename": "sound/soc/img/img-spdif-out.c",
         "patchSetId": 1
@@ -353,6 +389,24 @@
       "writtenOn": "2014-12-09T18:59:13Z",
       "side": 1,
       "message": "No need to set the .owner field.",
+      "revId": "08fe5ae5528f4ce60e7f2a6c7c53f339a3fe67f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "04ccc652_8e069bbb",
+        "filename": "sound/soc/img/img-spdif-out.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 408,
+      "author": {
+        "id": 1117670
+      },
+      "writtenOn": "2014-12-09T22:48:39Z",
+      "side": 1,
+      "message": "Is this a new change? I cant find an instance of a platform_driver structure in the sound/soc area that doesnt have this set",
+      "parentUuid": "c4bf0e8b_efb715c6",
       "revId": "08fe5ae5528f4ce60e7f2a6c7c53f339a3fe67f5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
