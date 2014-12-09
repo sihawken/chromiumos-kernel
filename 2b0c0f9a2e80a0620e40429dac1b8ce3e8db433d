@@ -36,6 +36,24 @@
     },
     {
       "key": {
+        "uuid": "04ccc652_6e356f7a",
+        "filename": "sound/soc/img/img-spdif-in.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1117670
+      },
+      "writtenOn": "2014-12-09T23:03:27Z",
+      "side": 1,
+      "message": "Clock functions are called while the mutex is held. I think these can sleep (and can take a length of time).",
+      "parentUuid": "24a8ea5a_0724d89a",
+      "revId": "2b0c0f9a2e80a0620e40429dac1b8ce3e8db433d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "24a8ea5a_27f7949b",
         "filename": "sound/soc/img/img-spdif-in.c",
         "patchSetId": 1
@@ -115,6 +133,24 @@
       "writtenOn": "2014-12-09T21:24:20Z",
       "side": 1,
       "message": "Isn\u0027t the system clock just a gate clock?  What clock is this supposed to be - SPDIFCLKOUT?  If so, then isn\u0027t it shared with the SPDIF out block?",
+      "revId": "2b0c0f9a2e80a0620e40429dac1b8ce3e8db433d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "84927610_4502be7c",
+        "filename": "sound/soc/img/img-spdif-in.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 520,
+      "author": {
+        "id": 1117670
+      },
+      "writtenOn": "2014-12-09T23:03:27Z",
+      "side": 1,
+      "message": "For Pistachio this is the system clock. The SPDIFCLKOUT is the reference clock used by spdif out.\n\nThinking about it, this clock is also used for register access. So I guess it couldn\u0027t really be changed in any SoC as the register access frequency needs to remain constant (matched to the bus frequency).\n\nI think I might change this to just check the current frequency is sufficient for the capture rate.",
+      "parentUuid": "64ae6267_e94cf13f",
       "revId": "2b0c0f9a2e80a0620e40429dac1b8ce3e8db433d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
