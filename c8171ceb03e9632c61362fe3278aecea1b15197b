@@ -129,6 +129,75 @@
     },
     {
       "key": {
+        "uuid": "04bf66c3_16199aa4",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_vop.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 590,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-12-10T21:33:25Z",
+      "side": 1,
+      "message": "seems like these can be precomputed and stored in vop_plane_update_params",
+      "range": {
+        "startLine": 588,
+        "startChar": 0,
+        "endLine": 590,
+        "endChar": 59
+      },
+      "revId": "c8171ceb03e9632c61362fe3278aecea1b15197b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e4997284_1209acd2",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_vop.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 627,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-12-10T21:33:25Z",
+      "side": 1,
+      "message": "don\u0027t return from void function",
+      "range": {
+        "startLine": 626,
+        "startChar": 0,
+        "endLine": 627,
+        "endChar": 8
+      },
+      "revId": "c8171ceb03e9632c61362fe3278aecea1b15197b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "04bf66c3_b3a71815",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_vop.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 769,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-12-10T21:33:25Z",
+      "side": 1,
+      "message": "why did you reorder these?   I can\u0027t find any difference.",
+      "range": {
+        "startLine": 762,
+        "startChar": 0,
+        "endLine": 769,
+        "endChar": 31
+      },
+      "revId": "c8171ceb03e9632c61362fe3278aecea1b15197b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "842516f1_1b83ab6a",
         "filename": "drivers/gpu/drm/rockchip/rockchip_drm_vop.c",
         "patchSetId": 5
@@ -170,6 +239,70 @@
     },
     {
       "key": {
+        "uuid": "e4997284_72f7589a",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_vop.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 772,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-12-10T21:33:25Z",
+      "side": 1,
+      "message": "yes.",
+      "parentUuid": "a4d5ba01_6924bd9c",
+      "revId": "c8171ceb03e9632c61362fe3278aecea1b15197b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "04bf66c3_93913cb2",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_vop.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 783,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-12-10T21:33:25Z",
+      "side": 1,
+      "message": "Don\u0027t forget to complete() and put vblank",
+      "range": {
+        "startLine": 783,
+        "startChar": 2,
+        "endLine": 783,
+        "endChar": 17
+      },
+      "revId": "c8171ceb03e9632c61362fe3278aecea1b15197b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e4997284_d2ef248c",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_vop.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 796,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-12-10T21:33:25Z",
+      "side": 1,
+      "message": "it seems a bit unnecessary to kzalloc/free a struct if we are going to take the no-sync path.",
+      "range": {
+        "startLine": 796,
+        "startChar": 2,
+        "endLine": 796,
+        "endChar": 34
+      },
+      "revId": "c8171ceb03e9632c61362fe3278aecea1b15197b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "842516f1_fbd5f772",
         "filename": "drivers/gpu/drm/rockchip/rockchip_drm_vop.c",
         "patchSetId": 5
@@ -205,6 +338,24 @@
       "side": 1,
       "message": "Not really. The completion before just guaranteed we don\u0027t have any outstanding updates.\nAnd I will definitely not hold a mutex from here to sync callback.",
       "parentUuid": "842516f1_fbd5f772",
+      "revId": "c8171ceb03e9632c61362fe3278aecea1b15197b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "04bf66c3_53fde411",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_vop.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 841,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-12-10T21:33:25Z",
+      "side": 1,
+      "message": "I mean that this should look something like this:\n\n  wait_for_completion()\n\n  mutex_lock()\n  if (vop_win_update_needs_vblank()) {\n    vop_win_queue()\n  } else {\n    vop_win_update()\n  }\n  mutex_unlock()",
+      "parentUuid": "a4ae9a91_186f05ed",
       "revId": "c8171ceb03e9632c61362fe3278aecea1b15197b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
