@@ -1,0 +1,182 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a4205adf_3ca7899c",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_vop.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-12-10T19:09:19Z",
+      "side": 1,
+      "message": "Thank you for alphabetizing!  But... nit... can you do that in separate patch.\n\nFor a simple reason:  The sync patch won\u0027t go upstream, but the alphabetizing will, so we want to minimize the patch that adds sync and make it easier to apply directly on upstream.",
+      "range": {
+        "startLine": 22,
+        "startChar": 0,
+        "endLine": 26,
+        "endChar": 24
+      },
+      "revId": "c8171ceb03e9632c61362fe3278aecea1b15197b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "842516f1_3b094fd3",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_vop.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-12-10T19:09:19Z",
+      "side": 1,
+      "message": "The blank line before vop.h was intentional - vop.h is the header for this, vop.c",
+      "range": {
+        "startLine": 37,
+        "startChar": 0,
+        "endLine": 37,
+        "endChar": 29
+      },
+      "revId": "c8171ceb03e9632c61362fe3278aecea1b15197b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a4d5ba01_e391cc5e",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_vop.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 499,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-12-10T19:09:19Z",
+      "side": 1,
+      "message": "Perhaps we can move the get_vblank inside and call it:\n\n vop_win_get_vblank_if_needed() ?",
+      "range": {
+        "startLine": 499,
+        "startChar": 12,
+        "endLine": 499,
+        "endChar": 39
+      },
+      "revId": "c8171ceb03e9632c61362fe3278aecea1b15197b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a4d5ba01_606f721a",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_vop.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 504,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-12-10T19:09:19Z",
+      "side": 1,
+      "message": "nit: blank line after variable declarations ... \n\nand another blank line before \"return ret;\"",
+      "revId": "c8171ceb03e9632c61362fe3278aecea1b15197b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "842516f1_5b4523e2",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_vop.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 535,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-12-10T19:09:19Z",
+      "side": 1,
+      "message": "Instead of BUG_ON can we do a WARN_ON here and recover some how?",
+      "range": {
+        "startLine": 535,
+        "startChar": 1,
+        "endLine": 535,
+        "endChar": 7
+      },
+      "revId": "c8171ceb03e9632c61362fe3278aecea1b15197b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "842516f1_1b83ab6a",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_vop.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 772,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-12-10T19:09:19Z",
+      "side": 1,
+      "message": "Please upload the refactoring as a separate patch so we can push it upstream independent of the SYNC stuff.",
+      "range": {
+        "startLine": 772,
+        "startChar": 1,
+        "endLine": 772,
+        "endChar": 62
+      },
+      "revId": "c8171ceb03e9632c61362fe3278aecea1b15197b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "842516f1_fbd5f772",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_vop.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 841,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-12-10T19:09:19Z",
+      "side": 1,
+      "message": "Well...  you broke the critical section, and now there is a window between vop_win_update_needs_vblank() and vop_win_queue/_update(), where the irq thread could run and update the vop_win pending state.\n\nYou probably need to hold the mutex before calling the helpers.",
+      "range": {
+        "startLine": 841,
+        "startChar": 5,
+        "endLine": 841,
+        "endChar": 32
+      },
+      "revId": "c8171ceb03e9632c61362fe3278aecea1b15197b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a4205adf_3ce2e9aa",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_vop.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 1192,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-12-10T19:09:19Z",
+      "side": 1,
+      "message": "I don\u0027t understand why we check this.",
+      "range": {
+        "startLine": 1192,
+        "startChar": 31,
+        "endLine": 1192,
+        "endChar": 71
+      },
+      "revId": "c8171ceb03e9632c61362fe3278aecea1b15197b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
