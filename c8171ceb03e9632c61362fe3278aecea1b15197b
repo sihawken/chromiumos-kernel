@@ -111,6 +111,24 @@
     },
     {
       "key": {
+        "uuid": "e4b412e0_3a0e81db",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_vop.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 535,
+      "author": {
+        "id": 1003290
+      },
+      "writtenOn": "2014-12-10T20:41:11Z",
+      "side": 1,
+      "message": "It is definitely a bug. Nothing to recover here.",
+      "parentUuid": "842516f1_5b4523e2",
+      "revId": "c8171ceb03e9632c61362fe3278aecea1b15197b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "842516f1_1b83ab6a",
         "filename": "drivers/gpu/drm/rockchip/rockchip_drm_vop.c",
         "patchSetId": 5
@@ -128,6 +146,24 @@
         "endLine": 772,
         "endChar": 62
       },
+      "revId": "c8171ceb03e9632c61362fe3278aecea1b15197b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a4d5ba01_6924bd9c",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_vop.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 772,
+      "author": {
+        "id": 1003290
+      },
+      "writtenOn": "2014-12-10T20:41:11Z",
+      "side": 1,
+      "message": "By that you mean the split of update function into params/update common into a separate patch?",
+      "parentUuid": "842516f1_1b83ab6a",
       "revId": "c8171ceb03e9632c61362fe3278aecea1b15197b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -157,6 +193,24 @@
     },
     {
       "key": {
+        "uuid": "a4ae9a91_186f05ed",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_vop.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 841,
+      "author": {
+        "id": 1003290
+      },
+      "writtenOn": "2014-12-10T20:41:11Z",
+      "side": 1,
+      "message": "Not really. The completion before just guaranteed we don\u0027t have any outstanding updates.\nAnd I will definitely not hold a mutex from here to sync callback.",
+      "parentUuid": "842516f1_fbd5f772",
+      "revId": "c8171ceb03e9632c61362fe3278aecea1b15197b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a4205adf_3ce2e9aa",
         "filename": "drivers/gpu/drm/rockchip/rockchip_drm_vop.c",
         "patchSetId": 5
@@ -174,6 +228,24 @@
         "endLine": 1192,
         "endChar": 71
       },
+      "revId": "c8171ceb03e9632c61362fe3278aecea1b15197b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a4ae9a91_78556114",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_vop.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 1192,
+      "author": {
+        "id": 1003290
+      },
+      "writtenOn": "2014-12-10T20:41:11Z",
+      "side": 1,
+      "message": "Because we do not perform new sync and create new fence when we only move the buffer around. So we only signal old fence either if we have new fence pending or if pending buffer is different from current buffer.",
+      "parentUuid": "a4205adf_3ce2e9aa",
       "revId": "c8171ceb03e9632c61362fe3278aecea1b15197b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
