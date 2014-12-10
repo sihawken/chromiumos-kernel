@@ -152,6 +152,24 @@
     },
     {
       "key": {
+        "uuid": "c49e2e6c_747e66a0",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_vop.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 590,
+      "author": {
+        "id": 1003290
+      },
+      "writtenOn": "2014-12-10T21:58:18Z",
+      "side": 1,
+      "message": "true, but they are derived from fb which is already in params, so it will take less space in params to calculate them here. the only exception may be format which we calculate twice now.",
+      "parentUuid": "04bf66c3_16199aa4",
+      "revId": "c8171ceb03e9632c61362fe3278aecea1b15197b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e4997284_1209acd2",
         "filename": "drivers/gpu/drm/rockchip/rockchip_drm_vop.c",
         "patchSetId": 5
@@ -169,6 +187,24 @@
         "endLine": 627,
         "endChar": 8
       },
+      "revId": "c8171ceb03e9632c61362fe3278aecea1b15197b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c49e2e6c_1456fa24",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_vop.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 627,
+      "author": {
+        "id": 1003290
+      },
+      "writtenOn": "2014-12-10T21:58:18Z",
+      "side": 1,
+      "message": "right",
+      "parentUuid": "e4997284_1209acd2",
       "revId": "c8171ceb03e9632c61362fe3278aecea1b15197b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -303,6 +339,24 @@
     },
     {
       "key": {
+        "uuid": "c49e2e6c_b4ad2ea8",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_vop.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 796,
+      "author": {
+        "id": 1003290
+      },
+      "writtenOn": "2014-12-10T21:58:18Z",
+      "side": 1,
+      "message": "maybe, but it makes code cleaner to always do the same thing instead of another set of branches for on stack or allocated params.",
+      "parentUuid": "e4997284_d2ef248c",
+      "revId": "c8171ceb03e9632c61362fe3278aecea1b15197b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "842516f1_fbd5f772",
         "filename": "drivers/gpu/drm/rockchip/rockchip_drm_vop.c",
         "patchSetId": 5
@@ -356,6 +410,24 @@
       "side": 1,
       "message": "I mean that this should look something like this:\n\n  wait_for_completion()\n\n  mutex_lock()\n  if (vop_win_update_needs_vblank()) {\n    vop_win_queue()\n  } else {\n    vop_win_update()\n  }\n  mutex_unlock()",
       "parentUuid": "a4ae9a91_186f05ed",
+      "revId": "c8171ceb03e9632c61362fe3278aecea1b15197b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c49e2e6c_f4b7b6f3",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_vop.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 841,
+      "author": {
+        "id": 1003290
+      },
+      "writtenOn": "2014-12-10T21:58:18Z",
+      "side": 1,
+      "message": "it cant. the queue or update may be called later from a callback so the mutex could be held for a very long time.",
+      "parentUuid": "04bf66c3_53fde411",
       "revId": "c8171ceb03e9632c61362fe3278aecea1b15197b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
