@@ -735,8 +735,7 @@ static int rk3288_vpu_dec_s_ctrl(struct v4l2_ctrl *ctrl)
 		break;
 
 	case V4L2_CID_PRIVATE_RK3288_VP8D_PROB_TABLE:
-		if (ctx->hw.vp8d.prob_table_vir)
-			memcpy(ctx->hw.vp8d.prob_table_vir, ctrl->p_new.p,
+		memcpy(&ctx->hw.vp8d.prob_tbl, ctrl->p_new.p,
 					sizeof(struct vp8d_prob_table));
 		break;
 

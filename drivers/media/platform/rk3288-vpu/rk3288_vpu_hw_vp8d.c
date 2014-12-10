@@ -28,6 +28,30 @@ enum vp8_ref_frame {
 	ALTERNATIVE_FRAME  = 3,
 };
 
+/*
+ * probs table with packed
+ */
+struct prob_table_private {
+	u8 prob_mb_skip_false;
+	u8 prob_intra;
+	u8 prob_ref_last;
+	u8 prob_ref_golden;
+	u8 prob_segment[3];
+	u8 packed0;
+
+	u8 prob_luma_16x16_pred_mode[4];
+	u8 prob_chroma_pred_mode[3];
+	u8 packed1;
+
+	/* mv prob */
+	u8 prob_mv_context[2][VP8_MV_PROBS_PER_COMPONENT];
+	u8 packed2[2];
+
+	/* coeff probs */
+	u8 prob_coeffs[4][8][3][11];
+	u8 packed3[96];
+};
+
 #define DEC_8190_ALIGN_MASK	0x07U
 #define CLIP3(l, h, v)		((v) < (l) ? (l) : ((v) > (h) ? (h) : (v)))
 
@@ -107,8 +131,8 @@ int rk3288_vpu_vp8d_init(struct rk3288_vpu_ctx *ctx)
 	struct rk3288_vpu_dev *vpu = ctx->dev;
 	struct rk_vdpu_regs  regs_st;
 	struct rk_vdpu_regs *regs = &regs_st;
-	size_t width = ctx->src_fmt.width;
-	size_t height = ctx->src_fmt.height;
+	size_t width = ctx->dst_fmt.width;
+	size_t height = ctx->dst_fmt.height;
 	u32 mb_width, mb_height;
 
 	/* init register file */
@@ -143,9 +167,9 @@ int rk3288_vpu_vp8d_init(struct rk3288_vpu_ctx *ctx)
 	 * Allocate probability table buffer,
 	 * total 1208 bytes, 4K page is far enough.
 	 */
-	ctx->hw.vp8d.prob_table_vir = dma_alloc_coherent(vpu->dev,
-			sizeof(struct vp8d_prob_table), &ctx->hw.vp8d.prob_table_dma, GFP_KERNEL);
-	if (!ctx->hw.vp8d.prob_table_vir) {
+	ctx->hw.vp8d.prob_private_vir = dma_alloc_coherent(vpu->dev,
+			sizeof(struct prob_table_private), &ctx->hw.vp8d.prob_private_dma, GFP_KERNEL);
+	if (!ctx->hw.vp8d.prob_private_vir) {
 		vpu_err("allocate prob table mem failed\n");
 		ret = -ENOMEM;
 		goto prob_table_failed;
@@ -155,7 +179,7 @@ int rk3288_vpu_vp8d_init(struct rk3288_vpu_ctx *ctx)
 	rk3288_vp8_reg_init(regs, ctx);
 
 	/* set probability table buffer address */
-	rk_vdpu_regs_write(regs, HWIF_VP6HWPROBTBL_BASE, ctx->hw.vp8d.prob_table_dma);
+	rk_vdpu_regs_write(regs, HWIF_VP6HWPROBTBL_BASE, ctx->hw.vp8d.prob_private_dma);
 	return ret;
 
 prob_table_failed:
@@ -173,7 +197,102 @@ void rk3288_vpu_vp8d_exit(struct rk3288_vpu_ctx *ctx)
 			ctx->hw.vp8d.segment_map_vir, ctx->hw.vp8d.segment_map_dma);
 
 	dma_free_coherent(vpu->dev, sizeof(struct vp8d_prob_table),
-			ctx->hw.vp8d.prob_table_vir, ctx->hw.vp8d.prob_table_dma);
+			ctx->hw.vp8d.prob_private_vir, ctx->hw.vp8d.prob_private_dma);
+}
+
+static void rk3288_vp8d_prob_update(struct rk3288_vpu_ctx *ctx)
+{
+	u8 *dst;
+	u32 i, j, k;
+	struct vp8d_prob_table *probs = &ctx->hw.vp8d.prob_tbl;
+
+	/* first probs */
+	dst = (u8 *)ctx->hw.vp8d.prob_private_vir;
+
+	dst[0] = probs->prob_mb_skip_false;
+	dst[1] = probs->prob_intra;
+	dst[2] = probs->prob_ref_last;
+	dst[3] = probs->prob_ref_golden;
+	dst[4] = probs->prob_segment[0];
+	dst[5] = probs->prob_segment[1];
+	dst[6] = probs->prob_segment[2];
+	dst[7] = 0;
+
+	dst += 8;
+	dst[0] = probs->entropy.prob_luma_16x16_pred_mode[0];
+	dst[1] = probs->entropy.prob_luma_16x16_pred_mode[1];
+	dst[2] = probs->entropy.prob_luma_16x16_pred_mode[2];
+	dst[3] = probs->entropy.prob_luma_16x16_pred_mode[3];
+	dst[4] = probs->entropy.prob_chroma_pred_mode[0];
+	dst[5] = probs->entropy.prob_chroma_pred_mode[1];
+	dst[6] = probs->entropy.prob_chroma_pred_mode[2];
+	dst[7] = 0;		/*unused */
+
+	/* mv probs */
+	dst += 8;
+	dst[0] = probs->entropy.prob_mv_context[0][0];	/* is short */
+	dst[1] = probs->entropy.prob_mv_context[1][0];
+	dst[2] = probs->entropy.prob_mv_context[0][1];	/* sign */
+	dst[3] = probs->entropy.prob_mv_context[1][1];
+	dst[4] = probs->entropy.prob_mv_context[0][8 + 9];
+	dst[5] = probs->entropy.prob_mv_context[0][9 + 9];
+	dst[6] = probs->entropy.prob_mv_context[1][8 + 9];
+	dst[7] = probs->entropy.prob_mv_context[1][9 + 9];
+	dst += 8;
+	for (i = 0; i < 2; ++i) {
+		for (j = 0; j < 8; j += 4) {
+			dst[0] = probs->entropy.prob_mv_context[i][j + 9 + 0];
+			dst[1] = probs->entropy.prob_mv_context[i][j + 9 + 1];
+			dst[2] = probs->entropy.prob_mv_context[i][j + 9 + 2];
+			dst[3] = probs->entropy.prob_mv_context[i][j + 9 + 3];
+			dst += 4;
+		}
+	}
+	for (i = 0; i < 2; ++i) {
+		dst[0] = probs->entropy.prob_mv_context[i][0 + 2];
+		dst[1] = probs->entropy.prob_mv_context[i][1 + 2];
+		dst[2] = probs->entropy.prob_mv_context[i][2 + 2];
+		dst[3] = probs->entropy.prob_mv_context[i][3 + 2];
+		dst[4] = probs->entropy.prob_mv_context[i][4 + 2];
+		dst[5] = probs->entropy.prob_mv_context[i][5 + 2];
+		dst[6] = probs->entropy.prob_mv_context[i][6 + 2];
+		dst[7] = 0;	/*unused */
+		dst += 8;
+	}
+
+	/* coeff probs (header part) */
+	dst = (u8 *)ctx->hw.vp8d.prob_private_vir;
+	dst += (8 * 7);
+	for (i = 0; i < 4; ++i) {
+		for (j = 0; j < 8; ++j) {
+			for (k = 0; k < 3; ++k) {
+				dst[0] = probs->entropy.prob_coeffs[i][j][k][0];
+				dst[1] = probs->entropy.prob_coeffs[i][j][k][1];
+				dst[2] = probs->entropy.prob_coeffs[i][j][k][2];
+				dst[3] = probs->entropy.prob_coeffs[i][j][k][3];
+				dst += 4;
+			}
+		}
+	}
+
+	/* coeff probs (footer part) */
+	dst = (u8 *)ctx->hw.vp8d.prob_private_vir;
+	dst += (8 * 55);
+	for (i = 0; i < 4; ++i) {
+		for (j = 0; j < 8; ++j) {
+			for (k = 0; k < 3; ++k) {
+				dst[0] = probs->entropy.prob_coeffs[i][j][k][4];
+				dst[1] = probs->entropy.prob_coeffs[i][j][k][5];
+				dst[2] = probs->entropy.prob_coeffs[i][j][k][6];
+				dst[3] = probs->entropy.prob_coeffs[i][j][k][7];
+				dst[4] = probs->entropy.prob_coeffs[i][j][k][8];
+				dst[5] = probs->entropy.prob_coeffs[i][j][k][9];
+				dst[6] = probs->entropy.prob_coeffs[i][j][k][10];
+				dst[7] = 0;	/*unused */
+				dst += 8;
+			}
+		}
+	}
 }
 
 /*
@@ -314,9 +433,11 @@ void rk3288_vpu_vp8d_run(struct rk3288_vpu_ctx *ctx)
 	struct rk_vdpu_regs *regs = &regs_st;
 	struct rk3288_vpu_dev *vpu = ctx->dev;
 	struct vp8d_hw_params *hw_params = &ctx->hw.vp8d.hw_params;
-	size_t width = ctx->src_fmt.width;
-	size_t height = ctx->src_fmt.height;
+	size_t width = ctx->dst_fmt.width;
+	size_t height = ctx->dst_fmt.height;
 	u32 mb_width, mb_height;
+
+	vpu_debug(1, "******width=%d, height=%d\n", width, height);
 
 	/* init register file */
 	regs->regs_base = ctx->reg_params;
@@ -326,6 +447,8 @@ void rk3288_vpu_vp8d_run(struct rk3288_vpu_ctx *ctx)
 	/* reset segment_map buffer */
 	if (hw_params->keyframe && ctx->hw.vp8d.segment_map_vir)
 		memset(ctx->hw.vp8d.segment_map_vir, 0, ctx->hw.vp8d.segment_map_size);
+
+	rk3288_vp8d_prob_update(ctx);
 
 	/* set segment map address */
 	rk_vdpu_regs_write(regs, HWIF_SEGMENT_BASE, ctx->hw.vp8d.segment_map_dma);

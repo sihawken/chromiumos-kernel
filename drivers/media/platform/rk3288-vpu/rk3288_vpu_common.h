@@ -209,27 +209,27 @@ struct rk3288_vpu_run_ops {
 	void (*run_done)(struct rk3288_vpu_ctx *, int);
 };
 
+struct vp8d_entropy {
+	u8 prob_luma_16x16_pred_mode[4];
+	u8 prob_chroma_pred_mode[3];
+	/* mv prob */
+	u8 prob_mv_context[2][VP8_MV_PROBS_PER_COMPONENT];
+	/* coeff probs */
+	u8 prob_coeffs[4][8][3][11];
+};
+
 /*
- * vp8 probability table, total 1208 bytes,
+ * probability table, total 1208 bytes,
  * 4K page is far enough.
  */
 struct vp8d_prob_table {
-	u32 prob_mb_skip_false;
-	u32 prob_intra;
-	u32 prob_ref_last;
-	u32 prob_ref_golden;
-	u32 prob_segment[3];
-	u8 reserved1;
+	u8 prob_mb_skip_false;
+	u8 prob_intra;
+	u8 prob_ref_last;
+	u8 prob_ref_golden;
+	u8 prob_segment[3];
 
-	u8 prob_luma_16x16_pred_mode[4];
-	u8 prob_chroma_pred_mode[3];
-	u8 reserved2;
-
-	/* mv prob */
-	u8 prob_mv_context[2][VP8_MV_PROBS_PER_COMPONENT];
-
-	/* coeff probs */
-	u8 prob_coeffs[4][8][3][11];
+	struct vp8d_entropy entropy;
 };
 
 struct vp8d_hw_params {
@@ -398,8 +398,9 @@ struct rk3288_vpu_ctx {
 			size_t segment_map_size;
 
 			/* probability table */
-			dma_addr_t prob_table_dma;
-			void *prob_table_vir;
+			struct vp8d_prob_table prob_tbl;
+			dma_addr_t prob_private_dma;
+			void *prob_private_vir;
 
 			struct vp8d_hw_params hw_params;
 		} vp8d;
