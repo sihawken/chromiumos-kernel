@@ -878,6 +878,17 @@
 		};
 	};
 
+	/* Put a pullup on RTS/CTS pins */
+	uart0 {
+		uart0_cts: uart0-cts {
+			rockchip,pins = <4 18 RK_FUNC_1 &pcfg_pull_up>;
+		};
+
+		uart0_rts: uart0-rts {
+			rockchip,pins = <4 19 RK_FUNC_1 &pcfg_pull_up>;
+		};
+	};
+
 	usb-host {
 		host1_pwr_en: host1-pwr-en {
 			rockchip,pins = <0 11 RK_FUNC_GPIO &pcfg_pull_none>;
