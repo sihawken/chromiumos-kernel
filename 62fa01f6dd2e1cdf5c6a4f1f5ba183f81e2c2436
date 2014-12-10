@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "24662a37_94adc4a8",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 11
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2014-12-10T00:14:25Z",
+      "side": 1,
+      "message": "on rk3288-veyron",
+      "revId": "62fa01f6dd2e1cdf5c6a4f1f5ba183f81e2c2436",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
