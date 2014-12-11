@@ -432,6 +432,10 @@ static int vidioc_s_fmt(struct file *file, void *priv, struct v4l2_format *f)
 			pix_fmt_mp->plane_fmt[i].sizeimage =
 				pix_fmt_mp->plane_fmt[i].bytesperline
 				* mb_height * MB_DIM;
+			if (ctx->src_fmt.pixelformat == V4L2_PIX_FMT_H264)
+				pix_fmt_mp->plane_fmt[i].sizeimage +=
+					mb_width * MB_DIM *
+					mb_height * MB_DIM / 2;
 			if (i != 0)
 				pix_fmt_mp->plane_fmt[i].sizeimage /= 2;
 		}
@@ -1358,64 +1362,46 @@ static void rk3288_vpu_dec_prepare_run(struct rk3288_vpu_ctx *ctx)
 
 	v4l2_ctrl_apply_store(&ctx->ctrl_handler,
 				ctx->vb2_src_buf->v4l2_buf.config_store);
-	decode_param = ctx->run.h264d.decode_param;
 
-	for (i = 0; i < ctx->dst_bufs_cnt; ++i) {
-		ctx->dst_bufs[i].flags = 0;
-	}
+	switch (ctx->vpu_src_fmt->codec_mode) {
+	case RK_VPU_CODEC_H264D : {
+		decode_param = ctx->run.h264d.decode_param;
 
-	for (i = 0; i < ARRAY_SIZE(decode_param->dpb); ++i) {
-		struct rk_v4l2_h264_dpb_entry *dpb = &decode_param->dpb[i];
-		struct rk3288_vpu_buf *buf;
-		int b;
-#if 0
-		if (!(dpb->flags & V4L2_H264_DPB_ENTRY_FLAG_ACTIVE)) {
-#else
-		if (dpb->status[0] == PIC_EMPTY ||
-			dpb->status[0] == PIC_NON_EXISTING ||
-			dpb->status[1] == PIC_EMPTY ||
-			dpb->status[1] == PIC_NON_EXISTING) {
-#endif
-			ctx->run.h264d.dpb_buf[i] = 0;
-			continue;
+		for (i = 0; i < ARRAY_SIZE(decode_param->dpb); ++i) {
+			struct rk_v4l2_h264_dpb_entry *dpb = &decode_param->dpb[i];
+			struct rk3288_vpu_buf *buf;
+			int buf_index = dpb[i].buf_index;
+			ctx->run.h264d.dpb_buf[i] =
+				vb2_dma_contig_plane_dma_addr(
+				ctx->dst_bufs[buf_index].b, 0);
 		}
+	} break;
+	case RK_VPU_CODEC_VP8D : {
+		memset(ctx->ref_bufs, 0, ctx->dst_bufs_cnt * sizeof(ctx->ref_bufs[0]));
+		for (i = 0; i < MAX_REFERENCE_FRAME; i ++) {
+			int j;
 
-		for (b = 0; b < ctx->dst_bufs_cnt; ++b) {
-			if (ctx->dst_bufs[b].timestamp == dpb->timestamp) {
-				buf = &ctx->dst_bufs[b];
-				ctx->dst_bufs[b].flags |= V4L2_H264_DPB_ENTRY_FLAG_ACTIVE;
-				break;
+			if (ctx->refq.queue[i] == INVALID_TIMESTAMP)
+				continue;
+
+			for (j = 0; j < ctx->dst_bufs_cnt; j++) {
+				if (ctx->dst_bufs[j].timestamp == ctx->refq.queue[i]) {
+					ctx->ref_bufs[i] = vb2_dma_contig_plane_dma_addr(ctx->dst_bufs[j].b, 0);
+					vpu_debug(3, "ref_buf_%d, set 0x%x, timestamp=%d\n", i,
+						ctx->ref_bufs[i], ctx->refq.queue[i]);
+					ctx->dst_bufs[j].flags |= V4L2_VP8_REF_ENTRY_FLAG_ACTIVE;
+					break;
+				}
+			}
+			if (j == ctx->dst_bufs_cnt) {
+				printk("failed to find:%d\n", ctx->refq.queue[i]);
 			}
 		}
-
-		if (WARN_ON(b == ctx->dst_bufs_cnt)) {
-			ctx->run.h264d.dpb_buf[i] = 0;
-			continue;
-		}
-
-		ctx->run.h264d.dpb_buf[i] =
-				vb2_dma_contig_plane_dma_addr(buf->b, 0);
-	}
-
-	memset(ctx->ref_bufs, 0, ctx->dst_bufs_cnt * sizeof(ctx->ref_bufs[0]));
-	for (i = 0; i < MAX_REFERENCE_FRAME; i ++) {
-		int j;
-
-		if (ctx->refq.queue[i] == INVALID_TIMESTAMP)
-			continue;
-
-		for (j = 0; j < ctx->dst_bufs_cnt; j++) {
-			if (ctx->dst_bufs[j].timestamp == ctx->refq.queue[i]) {
-				ctx->ref_bufs[i] = vb2_dma_contig_plane_dma_addr(ctx->dst_bufs[j].b, 0);
-				vpu_debug(3, "ref_buf_%d, set 0x%x, timestamp=%d\n", i,
-					ctx->ref_bufs[i], ctx->refq.queue[i]);
-				ctx->dst_bufs[j].flags |= V4L2_VP8_REF_ENTRY_FLAG_ACTIVE;
-				break;
-			}
-		}
-		if (j == ctx->dst_bufs_cnt) {
-			printk("failed to find:%d\n", ctx->refq.queue[i]);
-		}
+	} break;
+	default : {
+		pr_err("rk3288_vpu_dec_prepare_run: unknown codec mode %d\n",
+			ctx->vpu_src_fmt->codec_mode);
+	} break;
 	}
 
 	ctx->bitstream_size = vb2_get_plane_payload(ctx->vb2_src_buf, 0);

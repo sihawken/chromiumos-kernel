@@ -55,6 +55,7 @@ static void rk3288_vpu_prepare_run(struct rk3288_vpu_ctx *ctx)
 		ctx->src_buf[i] = vb2_dma_contig_plane_dma_addr(src, i);
 		ctx->src_vir_buf[i] = vb2_plane_vaddr(src, i);
 		ctx->src_size[i] = vb2_get_plane_payload(src, i);
+		printk("src_size[%d]: %d, src_len[%d]: %d\n", i, ctx->src_size[i], i, vb2_plane_size(src,i));
 	}
 
 	ctx->dst_buf = vb2_dma_contig_plane_dma_addr(dst, 0);
@@ -78,15 +79,35 @@ static void rk3288_vpu_deq_dst_run(struct rk3288_vpu_ctx *ctx)
 {
 	struct rk3288_vpu_buf *dst;
 
-	list_for_each_entry(dst, &ctx->dst_queue, list) {
-		if (!dst->flags)
-			break;
+	switch (ctx->vpu_src_fmt->codec_mode) {
+	case RK_VPU_CODEC_H264D : {
+		u32 found = 0;
+		u32 buf_index = ctx->run.h264d.decode_param->num_slices;
+		list_for_each_entry(dst, &ctx->dst_queue, list) {
+			if (dst->b->v4l2_buf.index == buf_index) {
+				found = 1;
+				break;
+			}
+		}
+		WARN_ON(!found);
+	} break;
+	case RK_VPU_CODEC_VP8D : {
+		list_for_each_entry(dst, &ctx->dst_queue, list) {
+			if (!dst->flags)
+				break;
+		}
+		if (!dst || &dst->list == &ctx->dst_queue) {
+			printk("!!!!!!!no available dst\n");
+			dst = list_entry(ctx->dst_queue.next,
+					struct rk3288_vpu_buf, list);
+		}
+	} break;
+	default : {
+		pr_err("rk3288_vpu_deq_dst_run: unknown codec mode %d\n",
+			ctx->vpu_src_fmt->codec_mode);
+	} break;
 	}
-	if (!dst || &dst->list == &ctx->dst_queue) {
-		printk("!!!!!!!no available dst\n");
-		dst = list_entry(ctx->dst_queue.next,
-				struct rk3288_vpu_buf, list);
-	}
+
 	printk("choose buf:%d, total:%d\n", dst->b->v4l2_buf.index,
 			ctx->dst_queue_cnt);
 

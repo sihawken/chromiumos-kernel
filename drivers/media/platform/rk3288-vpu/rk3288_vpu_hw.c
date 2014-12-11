@@ -256,6 +256,8 @@ static irqreturn_t vdpu_irq(int irq, void *dev_id)
 	u32 i;
 	u32 *regs = (u32 *)vpu->dec_base;
 
+	writel(0, vpu->dec_base + VPU_REG_DEC_INTERRUPT);
+
 	vpu_debug(0, "vdpu_irq, res=0x%x\n", status);
 
 	/* dump decode regs */
@@ -263,8 +265,6 @@ static irqreturn_t vdpu_irq(int irq, void *dev_id)
 		vpu_debug(3, "MARK: get reg[%03d]: %08x\n", i, regs[i]);
 	}
 	vpu_debug(3, "\n");
-
-	writel(0, vpu->dec_base + VPU_REG_DEC_INTERRUPT);
 
 	if (status & VPU_REG_DEC_INTERRUPT_BIT) {
 		rk3288_vpu_power_off(vpu);
@@ -426,7 +426,7 @@ int rk3288_vpu_hw_probe(struct rk3288_vpu_dev *vpu)
 	clk_prepare_enable(vpu->aclk_vcodec);
 	clk_prepare_enable(vpu->hclk_vcodec);
 
-	pm_runtime_set_autosuspend_delay(vpu->dev, 100);
+	pm_runtime_set_autosuspend_delay(vpu->dev, 4000);
 	pm_runtime_use_autosuspend(vpu->dev);
 	pm_runtime_enable(vpu->dev);
 
