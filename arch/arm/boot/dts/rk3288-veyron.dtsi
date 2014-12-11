@@ -222,7 +222,7 @@
 	};
 
 	/* This turns on vbus for otg for host mode (dwc2) */
-	vcc5v_otg: vcc5v-otg-regulator {
+/*	vcc5v_otg: vcc5v-otg-regulator {
 		compatible = "regulator-fixed";
 		enable-active-high;
 		gpio = <&gpio0 12 GPIO_ACTIVE_HIGH>;
@@ -231,7 +231,7 @@
 		regulator-name = "vcc5_host2";
 		regulator-always-on;
 		regulator-boot-on;
-	};
+	}; */
 
 	bt_regulator: bt-regulator {
 		/*

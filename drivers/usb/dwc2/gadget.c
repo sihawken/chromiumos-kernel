@@ -37,6 +37,7 @@
 
 #include "core.h"
 
+
 /* conversion functions */
 static inline struct s3c_hsotg_req *our_req(struct usb_request *req)
 {
@@ -161,17 +162,145 @@ static void s3c_hsotg_ctrl_epint(struct s3c_hsotg *hsotg,
  */
 static void s3c_hsotg_init_fifo(struct s3c_hsotg *hsotg)
 {
+#if 0
+	u32 rxfsiz, nptxfsiz, ptxfsiz, total_fifo_size;
+	u32 hwcfg3, grxfsiz, gnptxfsiz, hptxfsiz;
+	u32 hwcfg2, host_channels;
+	u32 hwcfg4, en_multiple_tx_fifo, dynamic_fifo;
+
+	/* restart phy clock */
+	writel(0, hsotg->regs + 0x0e00);
+
+	hwcfg4 = readl(hsotg->regs + 0x0050);
+	en_multiple_tx_fifo = !!(hwcfg4 & (1 << 25));
+	dev_dbg(hsotg->dev, "en_multiple_tx_fifo=%08x\n", en_multiple_tx_fifo);
+
+	hwcfg3 = readl(hsotg->regs + 0x004c);
+	total_fifo_size = (hwcfg3 & (0xffff << 16)) >> 16;
+	dev_dbg(hsotg->dev, "total_fifo_size=%08x\n", total_fifo_size);
+
+	grxfsiz = readl(hsotg->regs + 0x024);
+	rxfsiz = (grxfsiz & (0xffff << 0)) >> 0;
+
+	gnptxfsiz = readl(hsotg->regs + 0x028);
+	nptxfsiz = (gnptxfsiz & (0xffff << 16)) >> 16;
+
+	hptxfsiz = readl(hsotg->regs + 0x100);
+	ptxfsiz = (hptxfsiz & (0xffff << 16)) >> 16;
+
+	hwcfg2 = readl(hsotg->regs + 0x0048);
+	host_channels = 1 + ((hwcfg2 & (0xf << 14)) >> 14);
+
+	dynamic_fifo = !!(hwcfg2 & (1 << 19));
+	dev_dbg(hsotg->dev, "dynamic_fifo=%08x\n", dynamic_fifo);
+
+	/*
+	 * Will use Method 2 defined in the DWC2 spec: minimum FIFO depth
+	 * allocation with support for high bandwidth endpoints. Synopsys
+	 * defines MPS(Max Packet size) for a periodic EP=1024, and for
+	 * non-periodic as 512.
+	 */
+	if (total_fifo_size < (rxfsiz + nptxfsiz + ptxfsiz)) {
+		/*
+		 * For Buffer DMA mode/Scatter Gather DMA mode
+		 * 2 * ((Largest Packet size / 4) + 1 + 1) + n
+		 * with n = number of host channel.
+		 * 2 * ((1024/4) + 2) = 516
+		 */
+//		rxfsiz = 516 + host_channels;
+		rxfsiz = 256;
+
+		/*
+		 * min non-periodic tx fifo depth
+		 * 2 * (largest non-periodic USB packet used / 4)
+		 * 2 * (512/4) = 256
+		 */
+		nptxfsiz = 256;
+
+		/*
+		 * min periodic tx fifo depth
+		 * (largest packet size*MC)/4
+		 * (1024 * 3)/4 = 768
+		 */
+//		ptxfsiz = 768;
+		ptxfsiz = 256;
+	}
+
+	/*
+	 * If the summation of RX, NPTX and PTX fifo sizes is still
+	 * bigger than the total_fifo_size, then we have a problem.
+	 *
+	 * We won't be able to allocate as many endpoints. Right now,
+	 * we're just printing an error message, but ideally this FIFO
+	 * allocation algorithm would be improved in the future.
+	 *
+	 * FIXME improve this FIFO allocation algorithm.
+	 */
+	if (unlikely(total_fifo_size < (rxfsiz + nptxfsiz + ptxfsiz)))
+		dev_err(hsotg->dev, "invalid fifo sizes\n");
+
+	/* Rx FIFO */
+	grxfsiz = readl(hsotg->regs + 0x024);
+	dev_dbg(hsotg->dev, "initial grxfsiz=%08x\n", grxfsiz);
+	grxfsiz &= ~(0xffff << 0);
+	grxfsiz |= rxfsiz << 0 & (0xffff << 0);
+	writel(grxfsiz, hsotg->regs + 0x024);
+	dev_dbg(hsotg->dev, "new grxfsiz=%08x\n", readl(hsotg->regs + 0x024));
+
+	/* Non-periodic Tx FIFO */
+	dev_dbg(hsotg->dev, "initial gnptxfsiz=%08x\n",
+		readl(hsotg->regs + 0x028));
+	nptxfsiz = nptxfsiz << 16 & (0xffff << 16);
+	nptxfsiz |= rxfsiz << 0 & (0xffff << 0);
+	writel(nptxfsiz, hsotg->regs + 0x028);
+	dev_dbg(hsotg->dev, "new gnptxfsiz=%08x\n",
+		readl(hsotg->regs + 0x028));
+
+	/* Periodic Tx FIFO */
+	dev_dbg(hsotg->dev, "initial hptxfsiz=%08x\n",
+		readl(hsotg->regs + 0x100));
+	hptxfsiz = ptxfsiz << 16 & (0xffff << 16);
+	hptxfsiz |= ((rxfsiz + nptxfsiz) << 0) & (0xffff << 0);
+	writel(hptxfsiz, hsotg->regs + 0x100);
+	dev_dbg(hsotg->dev, "new hptxfsiz=%08x\n",
+		readl(hsotg->regs + 0x100));
+#endif
+
+#if 1
 	unsigned int ep;
 	unsigned int addr;
 	unsigned int size;
 	int timeout;
 	u32 val;
 
+#if 1
+	{
+		u32 hwcfg4 = readl(hsotg->regs + 0x0050);
+		u32 en_multiple_tx_fifo = !!(hwcfg4 & (1 << 25));
+		dev_dbg(hsotg->dev, "en_multiple_tx_fifo=%08x\n", en_multiple_tx_fifo);
+	}
+
+	{
+		u32 hwcfg3 = readl(hsotg->regs + 0x004c);
+		u32 total_fifo_size = (hwcfg3 & (0xffff << 16)) >> 16;
+		dev_dbg(hsotg->dev, "total_fifo_size=%08x\n", total_fifo_size);
+	}
+
+	{
+		u32 hwcfg2 = readl(hsotg->regs + 0x0048);
+		u32 dynamic_fifo = !!(hwcfg2 & (1 << 19));
+		dev_dbg(hsotg->dev, "dynamic_fifo=%08x\n", dynamic_fifo);
+	}
+#endif
+
 	/* set FIFO sizes to 2048/1024 */
 
-	writel(2048, hsotg->regs + GRXFSIZ);
-	writel((2048 << FIFOSIZE_STARTADDR_SHIFT) |
-		(1024 << FIFOSIZE_DEPTH_SHIFT), hsotg->regs + GNPTXFSIZ);
+//	writel(2048, hsotg->regs + GRXFSIZ);
+//	writel((2048 << FIFOSIZE_STARTADDR_SHIFT) |
+//		(1024 << FIFOSIZE_DEPTH_SHIFT), hsotg->regs + GNPTXFSIZ);
+	writel(256, hsotg->regs + GRXFSIZ);
+	writel((256 << FIFOSIZE_STARTADDR_SHIFT) |
+		(256 << FIFOSIZE_DEPTH_SHIFT), hsotg->regs + GNPTXFSIZ);
 
 	/*
 	 * arange all the rest of the TX FIFOs, as some versions of this
@@ -181,7 +310,7 @@ static void s3c_hsotg_init_fifo(struct s3c_hsotg *hsotg)
 	 */
 
 	/* start at the end of the GNPTXFSIZ, rounded up */
-	addr = 2048 + 1024;
+	addr = 256 + 256;
 
 	/*
 	 * Because we have not enough memory to have each TX FIFO of size at
@@ -192,7 +321,8 @@ static void s3c_hsotg_init_fifo(struct s3c_hsotg *hsotg)
 	 */
 
 	/* 256*4=1024 bytes FIFO length */
-	size = 256;
+//	size = 256;
+	size = 64;
 	for (ep = 1; ep <= 4; ep++) {
 		val = addr;
 		val |= size << FIFOSIZE_DEPTH_SHIFT;
@@ -203,7 +333,8 @@ static void s3c_hsotg_init_fifo(struct s3c_hsotg *hsotg)
 		writel(val, hsotg->regs + DPTXFSIZN(ep));
 	}
 	/* 768*4=3072 bytes FIFO length */
-	size = 768;
+//	size = 768;
+	size = 32;
 	for (ep = 5; ep <= 8; ep++) {
 		val = addr;
 		val |= size << FIFOSIZE_DEPTH_SHIFT;
@@ -240,6 +371,7 @@ static void s3c_hsotg_init_fifo(struct s3c_hsotg *hsotg)
 	}
 
 	dev_dbg(hsotg->dev, "FIFOs reset, timeout at %d\n", timeout);
+#endif
 }
 
 /**
@@ -393,7 +525,7 @@ static int s3c_hsotg_write_fifo(struct s3c_hsotg *hsotg,
 
 	max_transfer = hs_ep->ep.maxpacket * hs_ep->mc;
 
-	dev_dbg(hsotg->dev, "%s: GNPTXSTS=%08x, can=%d, to=%d, max_transfer %d\n",
+	printk("%s: GNPTXSTS=%08x, can=%d, to=%d, max_transfer %d\n",
 		 __func__, gnptxsts, can_write, to_write, max_transfer);
 
 	/*
@@ -448,7 +580,7 @@ static int s3c_hsotg_write_fifo(struct s3c_hsotg *hsotg,
 					   GINTSTS_NPTXFEMP);
 	}
 
-	dev_dbg(hsotg->dev, "write %d/%d, can_write %d, done %d\n",
+	printk("write %d/%d, can_write %d, done %d\n",
 		 to_write, hs_req->req.length, can_write, buf_pos);
 
 	if (to_write <= 0)
@@ -549,9 +681,9 @@ static void s3c_hsotg_start_req(struct s3c_hsotg *hsotg,
 	epctrl_reg = dir_in ? DIEPCTL(index) : DOEPCTL(index);
 	epsize_reg = dir_in ? DIEPTSIZ(index) : DOEPTSIZ(index);
 
-	dev_dbg(hsotg->dev, "%s: DxEPCTL=0x%08x, ep %d, dir %s\n",
+	printk("%s: DxEPCTL=0x%08x, ep %d, dir %s, hs_req %p\n",
 		__func__, readl(hsotg->regs + epctrl_reg), index,
-		hs_ep->dir_in ? "in" : "out");
+		hs_ep->dir_in ? "in" : "out", hs_req);
 
 	/* If endpoint is stalled, we will restart request later */
 	ctrl = readl(hsotg->regs + epctrl_reg);
@@ -562,20 +694,20 @@ static void s3c_hsotg_start_req(struct s3c_hsotg *hsotg,
 	}
 
 	length = ureq->length - ureq->actual;
-	dev_dbg(hsotg->dev, "ureq->length:%d ureq->actual:%d\n",
-		ureq->length, ureq->actual);
-	if (0)
-		dev_dbg(hsotg->dev,
-			"REQ buf %p len %d dma %pad noi=%d zp=%d snok=%d\n",
-			ureq->buf, length, &ureq->dma,
-			ureq->no_interrupt, ureq->zero, ureq->short_not_ok);
+//	dev_dbg(hsotg->dev, "ureq->length:%d ureq->actual:%d\n",
+//		ureq->length, ureq->actual);
+//	if (1)
+//		dev_dbg(hsotg->dev,
+//			"REQ buf %p len %d dma %pad noi=%d zp=%d snok=%d\n",
+//			ureq->buf, length, &ureq->dma,
+//			ureq->no_interrupt, ureq->zero, ureq->short_not_ok);
 
 	maxreq = get_ep_limit(hs_ep);
 	if (length > maxreq) {
 		int round = maxreq % hs_ep->ep.maxpacket;
 
-		dev_dbg(hsotg->dev, "%s: length %d, max-req %d, r %d\n",
-			__func__, length, maxreq, round);
+//		dev_dbg(hsotg->dev, "%s: length %d, max-req %d, r %d\n",
+//			__func__, length, maxreq, round);
 
 		/* round down to multiple of packets */
 		if (round)
@@ -615,8 +747,8 @@ static void s3c_hsotg_start_req(struct s3c_hsotg *hsotg,
 	epsize |= DXEPTSIZ_PKTCNT(packets);
 	epsize |= DXEPTSIZ_XFERSIZE(length);
 
-	dev_dbg(hsotg->dev, "%s: %d@%d/%d, 0x%08x => 0x%08x\n",
-		__func__, packets, length, ureq->length, epsize, epsize_reg);
+//	dev_dbg(hsotg->dev, "%s: %d@%d/%d, 0x%08x => 0x%08x\n",
+//		__func__, packets, length, ureq->length, epsize, epsize_reg);
 
 	/* store the request as the current one we're doing */
 	hs_ep->req = hs_req;
@@ -635,23 +767,23 @@ static void s3c_hsotg_start_req(struct s3c_hsotg *hsotg,
 		dma_reg = dir_in ? DIEPDMA(index) : DOEPDMA(index);
 		writel(ureq->dma, hsotg->regs + dma_reg);
 
-		dev_dbg(hsotg->dev, "%s: %pad => 0x%08x\n",
-			__func__, &ureq->dma, dma_reg);
+//		dev_dbg(hsotg->dev, "%s: %pad => 0x%08x\n",
+//			__func__, &ureq->dma, dma_reg);
 	}
 
 	ctrl |= DXEPCTL_EPENA;	/* ensure ep enabled */
 	ctrl |= DXEPCTL_USBACTEP;
 
-	dev_dbg(hsotg->dev, "setup req:%d\n", hsotg->setup);
+//	dev_dbg(hsotg->dev, "setup req:%d\n", hsotg->setup);
 
 	/* For Setup request do not clear NAK */
-	if (hsotg->setup && index == 0)
-		hsotg->setup = 0;
-	else
+//	if (hsotg->setup && index == 0)
+//		hsotg->setup = 0;
+//	else
 		ctrl |= DXEPCTL_CNAK;	/* clear NAK set by core */
 
 
-	dev_dbg(hsotg->dev, "%s: DxEPCTL=0x%08x\n", __func__, ctrl);
+	printk("%s: ep%d DxEPCTL=0x%08x\n", __func__, index, ctrl);
 	writel(ctrl, hsotg->regs + epctrl_reg);
 
 	/*
@@ -688,8 +820,7 @@ static void s3c_hsotg_start_req(struct s3c_hsotg *hsotg,
 			 "ep%d: failed to become enabled (DXEPCTL=0x%08x)?\n",
 			 index, readl(hsotg->regs + epctrl_reg));
 
-	dev_dbg(hsotg->dev, "%s: DXEPCTL=0x%08x\n",
-		__func__, readl(hsotg->regs + epctrl_reg));
+	printk("%s: ep%d DXEPCTL=0x%08x\n", __func__, index, readl(hsotg->regs + epctrl_reg));
 
 	/* enable ep interrupts */
 	s3c_hsotg_ctrl_epint(hsotg, hs_ep->index, hs_ep->dir_in, 1);
@@ -739,7 +870,7 @@ static int s3c_hsotg_ep_queue(struct usb_ep *ep, struct usb_request *req,
 	struct s3c_hsotg *hs = hs_ep->parent;
 	bool first;
 
-	dev_dbg(hs->dev, "%s: req %p: %d@%p, noi=%d, zero=%d, snok=%d\n",
+	printk("%s: req %p: %d@%p, noi=%d, zero=%d, snok=%d\n",
 		ep->name, req, req->length, req->buf, req->no_interrupt,
 		req->zero, req->short_not_ok);
 
@@ -966,7 +1097,7 @@ static int s3c_hsotg_process_req_feature(struct s3c_hsotg *hsotg,
 	int ret;
 	bool halted;
 
-	dev_dbg(hsotg->dev, "%s: %s_FEATURE\n",
+	printk("%s: %s_FEATURE\n",
 		__func__, set ? "SET" : "CLEAR");
 
 	if (ctrl->bRequestType == USB_RECIP_ENDPOINT) {
@@ -1134,10 +1265,13 @@ static void s3c_hsotg_process_control(struct s3c_hsotg *hsotg,
 
 	if (ret == 0 && hsotg->driver) {
 		spin_unlock(&hsotg->lock);
+		dev_dbg(hsotg->dev, "%s: delivering request to driver\n", __func__);
 		ret = hsotg->driver->setup(&hsotg->gadget, ctrl);
 		spin_lock(&hsotg->lock);
 		if (ret < 0)
 			dev_dbg(hsotg->dev, "driver->setup() ret %d\n", ret);
+	} else {
+		dev_dbg(hsotg->dev, "%s: request is unhandleable\n", __func__);
 	}
 
 	/*
@@ -1145,8 +1279,10 @@ static void s3c_hsotg_process_control(struct s3c_hsotg *hsotg,
 	 * so respond with a STALL for the status stage to indicate failure.
 	 */
 
-	if (ret < 0)
+	if (ret < 0) {
+		dev_dbg(hsotg->dev, "%s: stall ep0\n", __func__);
 		s3c_hsotg_stall_ep0(hsotg);
+	}
 }
 
 /**
@@ -1238,7 +1374,7 @@ static void s3c_hsotg_complete_request(struct s3c_hsotg *hsotg,
 		return;
 	}
 
-	dev_dbg(hsotg->dev, "complete: ep %p %s, req %p, %d => %p\n",
+	printk("complete: ep %p %s, req %p, %d => %p\n",
 		hs_ep, hs_ep->ep.name, hs_req, result, hs_req->req.complete);
 
 	/*
@@ -1320,8 +1456,8 @@ static void s3c_hsotg_rx_data(struct s3c_hsotg *hsotg, int ep_idx, int size)
 	read_ptr = hs_req->req.actual;
 	max_req = hs_req->req.length - read_ptr;
 
-	dev_dbg(hsotg->dev, "%s: read %d/%d, done %d/%d\n",
-		__func__, to_read, max_req, read_ptr, hs_req->req.length);
+//	dev_dbg(hsotg->dev, "%s: read %d/%d, done %d/%d\n",
+//		__func__, to_read, max_req, read_ptr, hs_req->req.length);
 
 	if (to_read > max_req) {
 		/*
@@ -1342,6 +1478,7 @@ static void s3c_hsotg_rx_data(struct s3c_hsotg *hsotg, int ep_idx, int size)
 	 * alignment of the data.
 	 */
 	ioread32_rep(fifo, hs_req->req.buf + read_ptr, to_read);
+	dev_dbg(hsotg->dev, "%s: %*ph", __func__, to_read * 4, hs_req->req.buf + read_ptr);
 }
 
 /**
@@ -1408,6 +1545,8 @@ static void s3c_hsotg_handle_outdone(struct s3c_hsotg *hsotg,
 	unsigned size_left = DXEPTSIZ_XFERSIZE_GET(epsize);
 	int result = 0;
 
+	dev_dbg(hsotg->dev, "%s\n", __func__);
+
 	if (!hs_req) {
 		dev_dbg(hsotg->dev, "%s: no request active\n", __func__);
 		return;
@@ -1444,7 +1583,7 @@ static void s3c_hsotg_handle_outdone(struct s3c_hsotg *hsotg,
 	}
 
 	if (req->actual < req->length && req->short_not_ok) {
-		dev_dbg(hsotg->dev, "%s: got %d/%d (short not ok) => error\n",
+		printk("%s: got %d/%d (short not ok) => error\n",
 			__func__, req->actual, req->length);
 
 		/*
@@ -1462,6 +1601,7 @@ static void s3c_hsotg_handle_outdone(struct s3c_hsotg *hsotg,
 			s3c_hsotg_send_zlp(hsotg, hs_req);
 	}
 
+	printk("%s - req->actual=%d\n", __func__, req->actual);
 	s3c_hsotg_complete_request(hsotg, hs_ep, hs_req, result);
 }
 
@@ -1617,6 +1757,8 @@ static void s3c_hsotg_set_ep_maxpacket(struct s3c_hsotg *hsotg,
 		hs_ep->ep.maxpacket = mpsval;
 	}
 
+	printk("%s: mps=%d\n", __func__, mpsval);
+
 	/*
 	 * update both the in and out endpoint controldir_ registers, even
 	 * if one of the directions may not be in use.
@@ -1686,6 +1828,8 @@ static int s3c_hsotg_trytx(struct s3c_hsotg *hsotg,
 {
 	struct s3c_hsotg_req *hs_req = hs_ep->req;
 
+	dev_dbg(hsotg->dev, "%s\n", __func__);
+
 	if (!hs_ep->dir_in || !hs_req) {
 		/**
 		 * if request is not enqueued, we disable interrupts
@@ -1721,6 +1865,8 @@ static void s3c_hsotg_complete_in(struct s3c_hsotg *hsotg,
 	u32 epsize = readl(hsotg->regs + DIEPTSIZ(hs_ep->index));
 	int size_left, size_done;
 
+	dev_dbg(hsotg->dev, "%s\n", __func__);
+
 	if (!hs_req) {
 		dev_dbg(hsotg->dev, "XferCompl but no req\n");
 		return;
@@ -1728,7 +1874,7 @@ static void s3c_hsotg_complete_in(struct s3c_hsotg *hsotg,
 
 	/* Finish ZLP handling for IN EP0 transactions */
 	if (hsotg->eps[0].sent_zlp) {
-		dev_dbg(hsotg->dev, "zlp packet received\n");
+		printk("%s: zle packet received\n", __func__);
 		s3c_hsotg_complete_request(hsotg, hs_ep, hs_req, 0);
 		return;
 	}
@@ -1779,8 +1925,10 @@ static void s3c_hsotg_complete_in(struct s3c_hsotg *hsotg,
 	if (!size_left && hs_req->req.actual < hs_req->req.length) {
 		dev_dbg(hsotg->dev, "%s trying more for req...\n", __func__);
 		s3c_hsotg_start_req(hsotg, hs_ep, hs_req, true);
-	} else
+	} else {
+		printk("%s: done\n", __func__);
 		s3c_hsotg_complete_request(hsotg, hs_ep, hs_req, 0);
+	}
 }
 
 /**
@@ -1947,7 +2095,9 @@ static void s3c_hsotg_irq_enumdone(struct s3c_hsotg *hsotg)
 	case DSTS_ENUMSPD_HS:
 		hsotg->gadget.speed = USB_SPEED_HIGH;
 		ep0_mps = EP0_MPS_LIMIT;
-		ep_mps = 1024;
+//		ep_mps = 1024;
+//		ep_mps = 256;
+		ep_mps = 32;
 		break;
 
 	case DSTS_ENUMSPD_LS:
@@ -2000,6 +2150,8 @@ static void kill_all_requests(struct s3c_hsotg *hsotg,
 	struct s3c_hsotg_req *req, *treq;
 	unsigned size;
 
+	printk("%s\n", __func__);
+
 	list_for_each_entry_safe(req, treq, &ep->queue, queue) {
 		/*
 		 * currently, we can't do much about an already
@@ -2047,6 +2199,8 @@ static void s3c_hsotg_irq_fifoempty(struct s3c_hsotg *hsotg, bool periodic)
 	struct s3c_hsotg_ep *ep;
 	int epno, ret;
 
+	dev_dbg(hsotg->dev, "%s\n", __func__);
+
 	/* look through for any more data to transmit */
 
 	for (epno = 0; epno < hsotg->num_of_eps; epno++) {
@@ -2080,6 +2234,7 @@ static int s3c_hsotg_corereset(struct s3c_hsotg *hsotg)
 {
 	int timeout;
 	u32 grstctl;
+	u32 gusbcfg;
 
 	dev_dbg(hsotg->dev, "resetting core\n");
 
@@ -2113,6 +2268,14 @@ static int s3c_hsotg_corereset(struct s3c_hsotg *hsotg)
 
 		break;		/* reset done */
 	}
+
+	dev_dbg(hsotg->dev, "%s: forcing device mode\n", __func__);
+	gusbcfg = readl(hsotg->regs + GUSBCFG);
+	gusbcfg &= ~GUSBCFG_FORCEHOSTMODE;
+	gusbcfg |= GUSBCFG_FORCEDEVMODE;
+	writel(gusbcfg, hsotg->regs + GUSBCFG);
+
+//	usleep_range(150000, 200000);
 
 	dev_dbg(hsotg->dev, "reset successful\n");
 	return 0;
@@ -2152,7 +2315,7 @@ static void s3c_hsotg_core_init(struct s3c_hsotg *hsotg)
 	writel(GINTSTS_ERLYSUSP | GINTSTS_SESSREQINT |
 		GINTSTS_GOUTNAKEFF | GINTSTS_GINNAKEFF |
 		GINTSTS_CONIDSTSCHNG | GINTSTS_USBRST |
-		GINTSTS_ENUMDONE | GINTSTS_OTGINT |
+		GINTSTS_ENUMDONE | GINTSTS_OTGINT | /*GINTSTS_MODEMIS | GINTSTS_SOF |*/
 		GINTSTS_USBSUSP | GINTSTS_WKUPINT,
 		hsotg->regs + GINTMSK);
 
@@ -2262,14 +2425,18 @@ static irqreturn_t s3c_hsotg_irq(int irq, void *pw)
 	int retry_count = 8;
 	u32 gintsts;
 	u32 gintmsk;
+	u32 otgctl;
+	u32 usb_cfg2;
 
 	spin_lock(&hsotg->lock);
 irq_retry:
 	gintsts = readl(hsotg->regs + GINTSTS);
 	gintmsk = readl(hsotg->regs + GINTMSK);
+	otgctl = readl(hsotg->regs + GOTGCTL);
+	usb_cfg2 = readl(hsotg->regs + GUSBCFG);
 
-	dev_dbg(hsotg->dev, "%s: %08x %08x (%08x) retry %d\n",
-		__func__, gintsts, gintsts & gintmsk, gintmsk, retry_count);
+	dev_dbg(hsotg->dev, "%s: %08x %08x (%08x) retry %d GOTGCTL=%08x GUSBCFG=%08x\n",
+		__func__, gintsts, gintsts & gintmsk, gintmsk, retry_count, otgctl, usb_cfg2);
 
 	gintsts &= gintmsk;
 
@@ -2328,8 +2495,8 @@ irq_retry:
 		u32 usb_status = readl(hsotg->regs + GOTGCTL);
 
 		dev_info(hsotg->dev, "%s: USBRst\n", __func__);
-		dev_dbg(hsotg->dev, "GNPTXSTS=%08x\n",
-			readl(hsotg->regs + GNPTXSTS));
+		dev_dbg(hsotg->dev, "GNPTXSTS=%08x, GOTGCTL=%08x\n",
+			readl(hsotg->regs + GNPTXSTS), usb_status);
 
 		writel(GINTSTS_USBRST, hsotg->regs + GINTSTS);
 
@@ -2658,7 +2825,7 @@ static int s3c_hsotg_ep_dequeue(struct usb_ep *ep, struct usb_request *req)
 	struct s3c_hsotg *hs = hs_ep->parent;
 	unsigned long flags;
 
-	dev_dbg(hs->dev, "ep_dequeue(%p,%p)\n", ep, req);
+	printk("ep_dequeue(%p,%p)\n", ep, req);
 
 	spin_lock_irqsave(&hs->lock, flags);
 
@@ -2749,6 +2916,7 @@ static int s3c_hsotg_ep_sethalt_lock(struct usb_ep *ep, int value)
 	unsigned long flags = 0;
 	int ret = 0;
 
+	printk("%s\n", __func__);
 	spin_lock_irqsave(&hs->lock, flags);
 	ret = s3c_hsotg_ep_sethalt(ep, value);
 	spin_unlock_irqrestore(&hs->lock, flags);
@@ -2776,6 +2944,8 @@ static struct usb_ep_ops s3c_hsotg_ep_ops = {
  */
 static void s3c_hsotg_phy_enable(struct s3c_hsotg *hsotg)
 {
+	return;
+#if 0
 	struct platform_device *pdev = to_platform_device(hsotg->dev);
 
 	dev_dbg(hsotg->dev, "pdev 0x%p\n", pdev);
@@ -2788,6 +2958,7 @@ static void s3c_hsotg_phy_enable(struct s3c_hsotg *hsotg)
 		phy_init(hsotg->phy);
 		phy_power_on(hsotg->phy);
 	}
+#endif
 }
 
 /**
@@ -2799,6 +2970,8 @@ static void s3c_hsotg_phy_enable(struct s3c_hsotg *hsotg)
  */
 static void s3c_hsotg_phy_disable(struct s3c_hsotg *hsotg)
 {
+	return;
+#if 0
 	struct platform_device *pdev = to_platform_device(hsotg->dev);
 
 	if (hsotg->uphy)
@@ -2809,6 +2982,7 @@ static void s3c_hsotg_phy_disable(struct s3c_hsotg *hsotg)
 		phy_power_off(hsotg->phy);
 		phy_exit(hsotg->phy);
 	}
+#endif
 }
 
 /**
@@ -2868,6 +3042,8 @@ static int s3c_hsotg_udc_start(struct usb_gadget *gadget,
 	struct s3c_hsotg *hsotg = to_hsotg(gadget);
 	int ret;
 
+	dev_dbg(hsotg->dev, "%s\n", __func__);
+
 	if (!hsotg) {
 		pr_err("%s: called with no device\n", __func__);
 		return -ENODEV;
@@ -2924,6 +3100,8 @@ static int s3c_hsotg_udc_stop(struct usb_gadget *gadget,
 	struct s3c_hsotg *hsotg = to_hsotg(gadget);
 	unsigned long flags = 0;
 	int ep;
+
+	dev_dbg(hsotg->dev, "%s\n", __func__);
 
 	if (!hsotg)
 		return -ENODEV;
@@ -3124,6 +3302,25 @@ static void s3c_hsotg_dump(struct s3c_hsotg *hsotg)
 
 	dev_info(dev, "DVBUSDIS=0x%08x, DVBUSPULSE=%08x\n",
 		 readl(regs + DVBUSDIS), readl(regs + DVBUSPULSE));
+#else
+	struct device *dev = hsotg->dev;
+	void __iomem *regs = hsotg->regs;
+	u32 val;
+	int idx;
+
+	for (idx = 0; idx < 15; idx++) {
+		printk( "ep%d-in: EPCTL=0x%08x, SIZ=0x%08x, DMA=0x%08x\n", idx,
+			 readl(regs + DIEPCTL(idx)),
+			 readl(regs + DIEPTSIZ(idx)),
+			 readl(regs + DIEPDMA(idx)));
+
+		val = readl(regs + DOEPCTL(idx));
+		printk( "ep%d-out: EPCTL=0x%08x, SIZ=0x%08x, DMA=0x%08x\n",
+			 idx, readl(regs + DOEPCTL(idx)),
+			 readl(regs + DOEPTSIZ(idx)),
+			 readl(regs + DOEPDMA(idx)));
+
+	}
 #endif
 }
 
@@ -3161,6 +3358,9 @@ static int state_show(struct seq_file *seq, void *v)
 	seq_printf(seq, "GNPTXSTS=0x%08x, GRXSTSR=%08x\n",
 		   readl(regs + GNPTXSTS),
 		   readl(regs + GRXSTSR));
+
+	seq_printf(seq, "GHWCFG2=0x%08x\n",
+	           readl(regs + GHWCFG2));
 
 	seq_puts(seq, "\nEndpoint status:\n");
 
@@ -3419,6 +3619,8 @@ static int s3c_hsotg_probe(struct platform_device *pdev)
 	int ret;
 	int i;
 
+	printk("%s\n", __func__);
+
 	hsotg = devm_kzalloc(&pdev->dev, sizeof(struct s3c_hsotg), GFP_KERNEL);
 	if (!hsotg)
 		return -ENOMEM;
@@ -3430,6 +3632,7 @@ static int s3c_hsotg_probe(struct platform_device *pdev)
 	 * Attempt to find a generic PHY, then look for an old style
 	 * USB PHY, finally fall back to pdata
 	 */
+#if 0
 	phy = devm_phy_get(&pdev->dev, "usb2-phy");
 	if (IS_ERR(phy)) {
 		uphy = devm_usb_get_phy(dev, USB_PHY_TYPE_USB2);
@@ -3453,6 +3656,9 @@ static int s3c_hsotg_probe(struct platform_device *pdev)
 		if (phy_get_bus_width(phy) == 8)
 			hsotg->phyif = GUSBCFG_PHYIF8;
 	}
+#else
+        hsotg->phy = NULL;
+#endif
 
 	hsotg->dev = dev;
 
@@ -3675,7 +3881,7 @@ static int s3c_hsotg_resume(struct platform_device *pdev)
 #ifdef CONFIG_OF
 static const struct of_device_id s3c_hsotg_of_ids[] = {
 	{ .compatible = "samsung,s3c6400-hsotg", },
-	{ .compatible = "snps,dwc2", },
+/*	{ .compatible = "snps,dwc2", },*/
 	{ /* sentinel */ }
 };
 MODULE_DEVICE_TABLE(of, s3c_hsotg_of_ids);

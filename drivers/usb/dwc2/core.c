@@ -120,7 +120,7 @@ static int dwc2_core_reset(struct dwc2_hsotg *hsotg)
 	int count = 0;
 	u32 gusbcfg;
 
-	dev_vdbg(hsotg->dev, "%s()\n", __func__);
+	dev_dbg(hsotg->dev, "%s()\n", __func__);
 
 	/* Wait for AHB master IDLE state */
 	do {

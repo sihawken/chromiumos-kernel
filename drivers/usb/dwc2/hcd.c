@@ -1506,6 +1506,8 @@ static int dwc2_hcd_hub_control(struct dwc2_hsotg *hsotg, u16 typereq,
 	u32 speed;
 	u32 pcgctl;
 
+	dev_vdbg(hsotg->dev, "%s (request: %1xh)\n", __func__, typereq);
+
 	switch (typereq) {
 	case ClearHubFeature:
 		dev_dbg(hsotg->dev, "ClearHubFeature %1xh\n", wvalue);
@@ -1663,12 +1665,13 @@ static int dwc2_hcd_hub_control(struct dwc2_hsotg *hsotg, u16 typereq,
 			 * since the port register can't be read if the core
 			 * is in device mode.
 			 */
+		        dev_vdbg(hsotg->dev, "GetPortStatus: port is disconnected, in device mode?\n");
 			*(__le32 *)buf = cpu_to_le32(port_status);
 			break;
 		}
 
 		hprt0 = readl(hsotg->regs + HPRT0);
-		dev_vdbg(hsotg->dev, "  HPRT0: 0x%08x\n", hprt0);
+		dev_dbg(hsotg->dev, "  HPRT0: 0x%08x\n", hprt0);
 
 		if (hprt0 & HPRT0_CONNSTS)
 			port_status |= USB_PORT_STAT_CONNECTION;
@@ -1693,7 +1696,7 @@ static int dwc2_hcd_hub_control(struct dwc2_hsotg *hsotg, u16 typereq,
 			port_status |= USB_PORT_STAT_TEST;
 		/* USB_PORT_FEAT_INDICATOR unsupported always 0 */
 
-		dev_vdbg(hsotg->dev, "port_status=%08x\n", port_status);
+		dev_dbg(hsotg->dev, "port_status=%08x\n", port_status);
 		*(__le32 *)buf = cpu_to_le32(port_status);
 		break;
 
@@ -2919,6 +2922,7 @@ int dwc2_hcd_init(struct dwc2_hsotg *hsotg, int irq,
 	retval = dwc2_core_init(hsotg, true, irq);
 	if (retval)
 		goto error2;
+	dev_dbg(hsotg->dev, "dwc2_core_init done\n");
 
 	/* Create new workqueue and init work */
 	retval = -ENOMEM;
@@ -2928,6 +2932,7 @@ int dwc2_hcd_init(struct dwc2_hsotg *hsotg, int irq,
 		goto error2;
 	}
 	INIT_WORK(&hsotg->wf_otg, dwc2_conn_id_status_change);
+	dev_dbg(hsotg->dev, "workqueue done\n");
 
 	setup_timer(&hsotg->wkp_timer, dwc2_wakeup_detected,
 		    (unsigned long)hsotg);
@@ -3002,15 +3007,19 @@ int dwc2_hcd_init(struct dwc2_hsotg *hsotg, int irq,
 	 * allocates the DMA buffer pool, registers the USB bus, requests the
 	 * IRQ line, and calls hcd_start method.
 	 */
+	dev_dbg(hsotg->dev, "start usb_add_hcd\n");
 	retval = usb_add_hcd(hcd, irq, IRQF_SHARED);
 	if (retval < 0)
 		goto error3;
+	dev_dbg(hsotg->dev, "usb_add_hcd done\n");
 
 	device_wakeup_enable(hcd->self.controller);
 
 	dwc2_hcd_dump_state(hsotg);
 
+	dev_dbg(hsotg->dev, "dwc2_enable_global_interrupts\n");
 	dwc2_enable_global_interrupts(hsotg);
+	dev_dbg(hsotg->dev, "dwc2_enable_global_interrupts done\n");
 
 	return 0;
 

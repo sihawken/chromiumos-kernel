@@ -1226,6 +1226,8 @@ composite_setup(struct usb_gadget *gadget, const struct usb_ctrlrequest *ctrl)
 	u16				w_length = le16_to_cpu(ctrl->wLength);
 	struct usb_function		*f = NULL;
 	u8				endp;
+				
+	DBG(cdev, "composite_setup\n");
 
 	/* partial re-init of the response message; the function or the
 	 * gadget might need to intercept e.g. a control-OUT completion
@@ -1240,6 +1242,7 @@ composite_setup(struct usb_gadget *gadget, const struct usb_ctrlrequest *ctrl)
 
 	/* we handle all standard USB descriptors */
 	case USB_REQ_GET_DESCRIPTOR:
+		DBG(cdev, "USB_REQ_GET_DESCRIPTOR: w_value=%d\n", w_value >> 8);
 		if (ctrl->bRequestType != USB_DIR_IN)
 			goto unknown;
 		switch (w_value >> 8) {
@@ -1475,6 +1478,7 @@ unknown:
 
 	/* respond with data transfer before status phase? */
 	if (value >= 0 && value != USB_GADGET_DELAYED_STATUS) {
+		DBG(cdev, "%s: queueing req to gadget->ep0\n", __func__);
 		req->length = value;
 		req->zero = value < w_length;
 		value = usb_ep_queue(gadget->ep0, req, GFP_ATOMIC);
@@ -1487,6 +1491,8 @@ unknown:
 		WARN(cdev,
 			"%s: Delayed status not supported for w_length != 0",
 			__func__);
+	} else {
+		DBG(cdev, "%s: else\n", __func__);
 	}
 
 done:

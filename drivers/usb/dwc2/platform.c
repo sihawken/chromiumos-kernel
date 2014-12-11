@@ -184,6 +184,8 @@ static int dwc2_driver_probe(struct platform_device *dev)
 	int retval;
 	int irq;
 
+	dev_dbg(&dev->dev, __func__);
+
 	if (usb_disabled())
 		return -ENODEV;
 
@@ -239,6 +241,7 @@ static int dwc2_driver_probe(struct platform_device *dev)
 
 	platform_set_drvdata(dev, hsotg);
 
+	dev_dbg(&dev->dev, "dwc2_driver_probe done\n");
 	return retval;
 }
 

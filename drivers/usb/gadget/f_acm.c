@@ -320,7 +320,9 @@ static void acm_complete_set_line_coding(struct usb_ep *ep,
 
 	/* normal completion */
 	if (req->actual != sizeof(acm->port_line_coding)) {
-		DBG(cdev, "acm ttyGS%d short resp, len %d\n",
+//		DBG(cdev, "acm ttyGS%d short resp, len %d\n",
+//				acm->port_num, req->actual);
+		printk("acm ttyGS%d short resp, len %d\n",
 				acm->port_num, req->actual);
 		usb_ep_set_halt(ep);
 	} else {
@@ -404,7 +406,10 @@ invalid:
 
 	/* respond with data transfer or status phase? */
 	if (value >= 0) {
-		DBG(cdev, "acm ttyGS%d req%02x.%02x v%04x i%04x l%d\n",
+//		DBG(cdev, "acm ttyGS%d req%02x.%02x v%04x i%04x l%d\n",
+//			acm->port_num, ctrl->bRequestType, ctrl->bRequest,
+//			w_value, w_index, w_length);
+		printk("acm ttyGS%d req%02x.%02x v%04x i%04x l%d\n",
 			acm->port_num, ctrl->bRequestType, ctrl->bRequest,
 			w_value, w_index, w_length);
 		req->zero = 0;
