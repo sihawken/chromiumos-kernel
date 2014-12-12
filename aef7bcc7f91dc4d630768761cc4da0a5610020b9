@@ -70,6 +70,24 @@
     },
     {
       "key": {
+        "uuid": "641ca21f_76007028",
+        "filename": "sound/soc/img/img-spdif-out.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1117670
+      },
+      "writtenOn": "2014-12-12T21:09:38Z",
+      "side": 1,
+      "message": "Looking at the other drivers in the sound/soc area, most of them use a unique prefix for functions and data. This can be useful for debugging, etc.",
+      "parentUuid": "247f0a23_afcf55eb",
+      "revId": "aef7bcc7f91dc4d630768761cc4da0a5610020b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "84eef632_5f046bb2",
         "filename": "sound/soc/img/img-spdif-out.c",
         "patchSetId": 2
@@ -98,6 +116,24 @@
       "writtenOn": "2014-12-12T20:06:32Z",
       "side": 1,
       "message": "Condense this declaration with the unsigned long above.",
+      "revId": "aef7bcc7f91dc4d630768761cc4da0a5610020b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "641ca21f_56fd74c4",
+        "filename": "sound/soc/img/img-spdif-out.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 187,
+      "author": {
+        "id": 1117670
+      },
+      "writtenOn": "2014-12-12T21:09:38Z",
+      "side": 1,
+      "message": "should this always be done, even when there is no usage link between the variables?",
+      "parentUuid": "a4021ab9_78734183",
       "revId": "aef7bcc7f91dc4d630768761cc4da0a5610020b9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -189,6 +225,24 @@
     },
     {
       "key": {
+        "uuid": "e4adf2fd_d2f064f3",
+        "filename": "sound/soc/img/img-spdif-out.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 356,
+      "author": {
+        "id": 1117670
+      },
+      "writtenOn": "2014-12-12T21:09:38Z",
+      "side": 1,
+      "message": "This is the dma configuration supplied by the hardware team. Using larger values is known to cause issues.",
+      "parentUuid": "84eef632_6299d855",
+      "revId": "aef7bcc7f91dc4d630768761cc4da0a5610020b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a4021ab9_b80839d0",
         "filename": "sound/soc/img/img-spdif-out.c",
         "patchSetId": 2
@@ -200,6 +254,24 @@
       "writtenOn": "2014-12-12T20:06:32Z",
       "side": 1,
       "message": "nit: need a space between \" and }",
+      "revId": "aef7bcc7f91dc4d630768761cc4da0a5610020b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "641ca21f_b61848a2",
+        "filename": "sound/soc/img/img-spdif-out.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 388,
+      "author": {
+        "id": 1117670
+      },
+      "writtenOn": "2014-12-12T21:09:38Z",
+      "side": 1,
+      "message": "Are there any automated tools that can fix simple style issues like this one?",
+      "parentUuid": "a4021ab9_b80839d0",
       "revId": "aef7bcc7f91dc4d630768761cc4da0a5610020b9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
