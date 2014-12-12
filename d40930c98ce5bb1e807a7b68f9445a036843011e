@@ -34,6 +34,24 @@
       "revId": "d40930c98ce5bb1e807a7b68f9445a036843011e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "247f0a23_ec448b7a",
+        "filename": "arch/arm/boot/dts/rk3288.dtsi",
+        "patchSetId": 6
+      },
+      "lineNbr": 711,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2014-12-12T18:23:17Z",
+      "side": 1,
+      "message": "OK, fair enough.",
+      "parentUuid": "6475823d_cef7439b",
+      "revId": "d40930c98ce5bb1e807a7b68f9445a036843011e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
