@@ -397,6 +397,7 @@
 		clocks = <&cru HCLK_USBHOST0>;
 		clock-names = "usbhost";
 		status = "disabled";
+		en_hibernated;
 	};
 
 	/* NOTE: ohci@ff520000 doesn't actually work on hardware */
