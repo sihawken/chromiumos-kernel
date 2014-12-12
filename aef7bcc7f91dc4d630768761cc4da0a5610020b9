@@ -1,0 +1,208 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "84eef632_bf0817d0",
+        "filename": "Documentation/devicetree/bindings/sound/img,spdif-out.txt",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2014-12-12T20:06:32Z",
+      "side": 1,
+      "message": "Binding docs should go in their own patch.",
+      "revId": "aef7bcc7f91dc4d630768761cc4da0a5610020b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a4021ab9_1814c535",
+        "filename": "arch/mips/boot/dts/pistachio_fpga.dts",
+        "patchSetId": 2
+      },
+      "lineNbr": 201,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2014-12-12T20:06:32Z",
+      "side": 1,
+      "message": "DT changes should go in their own patch.",
+      "revId": "aef7bcc7f91dc4d630768761cc4da0a5610020b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "84eef632_9fe6f3bb",
+        "filename": "chromeos/config/mips/chromiumos-pistachio.flavour.config",
+        "patchSetId": 2
+      },
+      "lineNbr": 246,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2014-12-12T20:06:32Z",
+      "side": 1,
+      "message": "splitconfig changes should go in their own patch",
+      "revId": "aef7bcc7f91dc4d630768761cc4da0a5610020b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "247f0a23_afcf55eb",
+        "filename": "sound/soc/img/img-spdif-out.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2014-12-12T20:06:32Z",
+      "side": 1,
+      "message": "Any thoughts on renaming these like I mentioned in v1?",
+      "revId": "aef7bcc7f91dc4d630768761cc4da0a5610020b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "84eef632_5f046bb2",
+        "filename": "sound/soc/img/img-spdif-out.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2014-12-12T20:06:32Z",
+      "side": 1,
+      "message": "nit: hex constants should be lower case",
+      "revId": "aef7bcc7f91dc4d630768761cc4da0a5610020b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a4021ab9_78734183",
+        "filename": "sound/soc/img/img-spdif-out.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 187,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2014-12-12T20:06:32Z",
+      "side": 1,
+      "message": "Condense this declaration with the unsigned long above.",
+      "revId": "aef7bcc7f91dc4d630768761cc4da0a5610020b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a4021ab9_d8836dde",
+        "filename": "sound/soc/img/img-spdif-out.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 190,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2014-12-12T20:06:32Z",
+      "side": 1,
+      "message": "I don\u0027t think these casts to unsigned int are necessary.",
+      "revId": "aef7bcc7f91dc4d630768761cc4da0a5610020b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a4021ab9_58047db2",
+        "filename": "sound/soc/img/img-spdif-out.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 205,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2014-12-12T20:06:32Z",
+      "side": 1,
+      "message": "is this cast necessary?",
+      "revId": "aef7bcc7f91dc4d630768761cc4da0a5610020b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "84eef632_e217a8eb",
+        "filename": "sound/soc/img/img-spdif-out.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 223,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2014-12-12T20:06:32Z",
+      "side": 1,
+      "message": "if one branch of the if-else requires braces, then braces should be used for the other.",
+      "revId": "aef7bcc7f91dc4d630768761cc4da0a5610020b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "84eef632_e2732804",
+        "filename": "sound/soc/img/img-spdif-out.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 257,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2014-12-12T20:06:32Z",
+      "side": 1,
+      "message": "Use runtime PM?",
+      "revId": "aef7bcc7f91dc4d630768761cc4da0a5610020b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "84eef632_6299d855",
+        "filename": "sound/soc/img/img-spdif-out.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 356,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2014-12-12T20:06:32Z",
+      "side": 1,
+      "message": "Really, only 4 bytes?",
+      "revId": "aef7bcc7f91dc4d630768761cc4da0a5610020b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a4021ab9_b80839d0",
+        "filename": "sound/soc/img/img-spdif-out.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 388,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2014-12-12T20:06:32Z",
+      "side": 1,
+      "message": "nit: need a space between \" and }",
+      "revId": "aef7bcc7f91dc4d630768761cc4da0a5610020b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
