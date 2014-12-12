@@ -19,6 +19,23 @@
     },
     {
       "key": {
+        "uuid": "84bc3633_558f3c38",
+        "filename": "Documentation/devicetree/bindings/sound/img,spdif-out.txt",
+        "patchSetId": 2
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2014-12-12T22:22:58Z",
+      "side": 1,
+      "message": "If all IMG spdif-out controllers have an IRQ line, then this should be required.",
+      "revId": "aef7bcc7f91dc4d630768761cc4da0a5610020b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a4021ab9_1814c535",
         "filename": "arch/mips/boot/dts/pistachio_fpga.dts",
         "patchSetId": 2
