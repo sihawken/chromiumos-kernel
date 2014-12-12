@@ -88,6 +88,24 @@
     },
     {
       "key": {
+        "uuid": "c4b2ae5b_57c2a430",
+        "filename": "sound/soc/img/img-spdif-out.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2014-12-12T22:01:56Z",
+      "side": 1,
+      "message": "Ok, that\u0027s fine.  But I think the conventional \"writel\"/\"readl\" should be used instead of \"wr_reg\"/\"rd_reg\".",
+      "parentUuid": "641ca21f_76007028",
+      "revId": "aef7bcc7f91dc4d630768761cc4da0a5610020b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "84eef632_5f046bb2",
         "filename": "sound/soc/img/img-spdif-out.c",
         "patchSetId": 2
@@ -134,6 +152,24 @@
       "side": 1,
       "message": "should this always be done, even when there is no usage link between the variables?",
       "parentUuid": "a4021ab9_78734183",
+      "revId": "aef7bcc7f91dc4d630768761cc4da0a5610020b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c4b2ae5b_f46e361c",
+        "filename": "sound/soc/img/img-spdif-out.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 187,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2014-12-12T22:01:56Z",
+      "side": 1,
+      "message": "Yes, I believe so.  I\u0027ve been nagged about it before upstream...",
+      "parentUuid": "641ca21f_56fd74c4",
       "revId": "aef7bcc7f91dc4d630768761cc4da0a5610020b9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -243,6 +279,24 @@
     },
     {
       "key": {
+        "uuid": "a4d05a89_2807cb8b",
+        "filename": "sound/soc/img/img-spdif-out.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 356,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2014-12-12T22:01:56Z",
+      "side": 1,
+      "message": "Ah, ok.",
+      "parentUuid": "e4adf2fd_d2f064f3",
+      "revId": "aef7bcc7f91dc4d630768761cc4da0a5610020b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a4021ab9_b80839d0",
         "filename": "sound/soc/img/img-spdif-out.c",
         "patchSetId": 2
@@ -272,6 +326,24 @@
       "side": 1,
       "message": "Are there any automated tools that can fix simple style issues like this one?",
       "parentUuid": "a4021ab9_b80839d0",
+      "revId": "aef7bcc7f91dc4d630768761cc4da0a5610020b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "84bc3633_32fd6e41",
+        "filename": "sound/soc/img/img-spdif-out.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 388,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2014-12-12T22:01:56Z",
+      "side": 1,
+      "message": "The only thing I\u0027m aware of is coccinelle - you could see if someone has a script for it that fixes style issues.",
+      "parentUuid": "641ca21f_b61848a2",
       "revId": "aef7bcc7f91dc4d630768761cc4da0a5610020b9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
