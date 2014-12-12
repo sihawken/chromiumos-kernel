@@ -55,6 +55,24 @@
     },
     {
       "key": {
+        "uuid": "2451caa8_1c925563",
+        "filename": "Documentation/devicetree/bindings/sound/img,spdif-out.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1117670
+      },
+      "writtenOn": "2014-12-12T17:54:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "24a8ea5a_98ffc5bf",
+      "revId": "08fe5ae5528f4ce60e7f2a6c7c53f339a3fe67f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "84b996ac_a7b70af5",
         "filename": "Documentation/devicetree/bindings/sound/img,spdif-out.txt",
         "patchSetId": 1
@@ -89,6 +107,24 @@
     },
     {
       "key": {
+        "uuid": "c438ee5e_21928e63",
+        "filename": "Documentation/devicetree/bindings/sound/img,spdif-out.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1117670
+      },
+      "writtenOn": "2014-12-12T17:54:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "84b996ac_a7c14a2c",
+      "revId": "08fe5ae5528f4ce60e7f2a6c7c53f339a3fe67f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c4bf0e8b_0c4077d2",
         "filename": "Documentation/devicetree/bindings/sound/img,spdif-out.txt",
         "patchSetId": 1
@@ -100,6 +136,24 @@
       "writtenOn": "2014-12-09T18:59:13Z",
       "side": 1,
       "message": "nit: spaces after commas",
+      "revId": "08fe5ae5528f4ce60e7f2a6c7c53f339a3fe67f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "844276da_7f958f49",
+        "filename": "Documentation/devicetree/bindings/sound/img,spdif-out.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1117670
+      },
+      "writtenOn": "2014-12-12T17:54:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c4bf0e8b_0c4077d2",
       "revId": "08fe5ae5528f4ce60e7f2a6c7c53f339a3fe67f5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -123,6 +177,24 @@
     },
     {
       "key": {
+        "uuid": "c438ee5e_418f9238",
+        "filename": "sound/soc/img/Kconfig",
+        "patchSetId": 1
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1117670
+      },
+      "writtenOn": "2014-12-12T17:54:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c4bf0e8b_0cfdd712",
+      "revId": "08fe5ae5528f4ce60e7f2a6c7c53f339a3fe67f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "84b996ac_e7f98254",
         "filename": "sound/soc/img/img-spdif-out.c",
         "patchSetId": 1
@@ -134,6 +206,24 @@
       "writtenOn": "2014-12-09T18:59:13Z",
       "side": 1,
       "message": "Please include a proper license header.  See drivers/spi/spi-img-spfi.c or drivers/i2c/busses/i2c-img-scb.c for an example.",
+      "revId": "08fe5ae5528f4ce60e7f2a6c7c53f339a3fe67f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c438ee5e_e10266fe",
+        "filename": "sound/soc/img/img-spdif-out.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1117670
+      },
+      "writtenOn": "2014-12-12T17:54:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "84b996ac_e7f98254",
       "revId": "08fe5ae5528f4ce60e7f2a6c7c53f339a3fe67f5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -157,6 +247,24 @@
     },
     {
       "key": {
+        "uuid": "c438ee5e_0108aa1c",
+        "filename": "sound/soc/img/img-spdif-out.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1117670
+      },
+      "writtenOn": "2014-12-12T17:54:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c4bf0e8b_ac0daba9",
+      "revId": "08fe5ae5528f4ce60e7f2a6c7c53f339a3fe67f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "84b996ac_47308e8b",
         "filename": "sound/soc/img/img-spdif-out.c",
         "patchSetId": 1
@@ -168,6 +276,24 @@
       "writtenOn": "2014-12-09T18:59:13Z",
       "side": 1,
       "message": "No need for a tab between #define and the name.",
+      "revId": "08fe5ae5528f4ce60e7f2a6c7c53f339a3fe67f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2451caa8_dc02adfe",
+        "filename": "sound/soc/img/img-spdif-out.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1117670
+      },
+      "writtenOn": "2014-12-12T17:54:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "84b996ac_47308e8b",
       "revId": "08fe5ae5528f4ce60e7f2a6c7c53f339a3fe67f5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -191,6 +317,24 @@
     },
     {
       "key": {
+        "uuid": "844276da_1f924363",
+        "filename": "sound/soc/img/img-spdif-out.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1117670
+      },
+      "writtenOn": "2014-12-12T17:54:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c4bf0e8b_8fe8d90d",
+      "revId": "08fe5ae5528f4ce60e7f2a6c7c53f339a3fe67f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "84b996ac_e720a236",
         "filename": "sound/soc/img/img-spdif-out.c",
         "patchSetId": 1
@@ -208,6 +352,24 @@
     },
     {
       "key": {
+        "uuid": "844276da_3f8f073a",
+        "filename": "sound/soc/img/img-spdif-out.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1117670
+      },
+      "writtenOn": "2014-12-12T17:54:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "84b996ac_e720a236",
+      "revId": "08fe5ae5528f4ce60e7f2a6c7c53f339a3fe67f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "84b996ac_6af797ec",
         "filename": "sound/soc/img/img-spdif-out.c",
         "patchSetId": 1
@@ -219,6 +381,24 @@
       "writtenOn": "2014-12-09T18:59:13Z",
       "side": 1,
       "message": "Maybe just the struct device *?  Don\u0027t think we need the platform_device.",
+      "revId": "08fe5ae5528f4ce60e7f2a6c7c53f339a3fe67f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2451caa8_fc07690b",
+        "filename": "sound/soc/img/img-spdif-out.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1117670
+      },
+      "writtenOn": "2014-12-12T17:54:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "84b996ac_6af797ec",
       "revId": "08fe5ae5528f4ce60e7f2a6c7c53f339a3fe67f5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -259,6 +439,24 @@
     },
     {
       "key": {
+        "uuid": "c438ee5e_a10c5e31",
+        "filename": "sound/soc/img/img-spdif-out.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1117670
+      },
+      "writtenOn": "2014-12-12T17:54:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c4bf0e8b_6f1ec58e",
+      "revId": "08fe5ae5528f4ce60e7f2a6c7c53f339a3fe67f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "84b996ac_0ad5bb4d",
         "filename": "sound/soc/img/img-spdif-out.c",
         "patchSetId": 1
@@ -270,6 +468,24 @@
       "writtenOn": "2014-12-09T18:59:13Z",
       "side": 1,
       "message": "Maybe separate this out?  i.e. compute the register value first and then write it instead of doing it in the argument list.",
+      "revId": "08fe5ae5528f4ce60e7f2a6c7c53f339a3fe67f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "844276da_df029bfe",
+        "filename": "sound/soc/img/img-spdif-out.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1117670
+      },
+      "writtenOn": "2014-12-12T17:54:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "84b996ac_0ad5bb4d",
       "revId": "08fe5ae5528f4ce60e7f2a6c7c53f339a3fe67f5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -293,6 +509,24 @@
     },
     {
       "key": {
+        "uuid": "2451caa8_9c0c2532",
+        "filename": "sound/soc/img/img-spdif-out.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1117670
+      },
+      "writtenOn": "2014-12-12T17:54:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c488eee4_efbabfde",
+      "revId": "08fe5ae5528f4ce60e7f2a6c7c53f339a3fe67f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "84b996ac_4a1973a3",
         "filename": "sound/soc/img/img-spdif-out.c",
         "patchSetId": 1
@@ -310,6 +544,24 @@
     },
     {
       "key": {
+        "uuid": "c438ee5e_c111624a",
+        "filename": "sound/soc/img/img-spdif-out.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 199,
+      "author": {
+        "id": 1117670
+      },
+      "writtenOn": "2014-12-12T17:54:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "84b996ac_4a1973a3",
+      "revId": "08fe5ae5528f4ce60e7f2a6c7c53f339a3fe67f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c488eee4_2fc5074a",
         "filename": "sound/soc/img/img-spdif-out.c",
         "patchSetId": 1
@@ -321,6 +573,24 @@
       "writtenOn": "2014-12-09T18:59:13Z",
       "side": 1,
       "message": "The above three lines could just be replaced by:\n\nreturn clk_prepare_enable(spdif-\u003eclk_ref);",
+      "revId": "08fe5ae5528f4ce60e7f2a6c7c53f339a3fe67f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "844276da_ff075f0b",
+        "filename": "sound/soc/img/img-spdif-out.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 253,
+      "author": {
+        "id": 1117670
+      },
+      "writtenOn": "2014-12-12T17:54:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c488eee4_2fc5074a",
       "revId": "08fe5ae5528f4ce60e7f2a6c7c53f339a3fe67f5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -397,6 +667,24 @@
     },
     {
       "key": {
+        "uuid": "2451caa8_bc11e14a",
+        "filename": "sound/soc/img/img-spdif-out.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 346,
+      "author": {
+        "id": 1117670
+      },
+      "writtenOn": "2014-12-12T17:54:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c4bf0e8b_4ff8a18c",
+      "revId": "08fe5ae5528f4ce60e7f2a6c7c53f339a3fe67f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "84b996ac_8a91ab5f",
         "filename": "sound/soc/img/img-spdif-out.c",
         "patchSetId": 1
@@ -408,6 +696,24 @@
       "writtenOn": "2014-12-09T18:59:13Z",
       "side": 1,
       "message": "Not really necessary to print this, but if you really want it, it should be dev_dbg().",
+      "revId": "08fe5ae5528f4ce60e7f2a6c7c53f339a3fe67f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "844276da_9f0c1332",
+        "filename": "sound/soc/img/img-spdif-out.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 376,
+      "author": {
+        "id": 1117670
+      },
+      "writtenOn": "2014-12-12T17:54:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "84b996ac_8a91ab5f",
       "revId": "08fe5ae5528f4ce60e7f2a6c7c53f339a3fe67f5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -467,6 +773,24 @@
     },
     {
       "key": {
+        "uuid": "844276da_bf11d74a",
+        "filename": "sound/soc/img/img-spdif-out.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 408,
+      "author": {
+        "id": 1117670
+      },
+      "writtenOn": "2014-12-12T17:54:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "24a8ea5a_9816e56d",
+      "revId": "08fe5ae5528f4ce60e7f2a6c7c53f339a3fe67f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c488eee4_4fb88bb7",
         "filename": "sound/soc/img/img-spdif-out.c",
         "patchSetId": 1
@@ -478,6 +802,24 @@
       "writtenOn": "2014-12-09T18:59:13Z",
       "side": 1,
       "message": "GPL v2?",
+      "revId": "08fe5ae5528f4ce60e7f2a6c7c53f339a3fe67f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "844276da_5f176b3c",
+        "filename": "sound/soc/img/img-spdif-out.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 419,
+      "author": {
+        "id": 1117670
+      },
+      "writtenOn": "2014-12-12T17:54:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c488eee4_4fb88bb7",
       "revId": "08fe5ae5528f4ce60e7f2a6c7c53f339a3fe67f5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
