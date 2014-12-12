@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6475823d_b1181ae7",
+        "filename": "drivers/net/phy/ar8216.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 863,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2014-12-12T19:19:34Z",
+      "side": 1,
+      "message": "AR8327_NUM_PHYS ?\nI just notice this was available.\n\nBit mask above would be:\n   ((1\u003c\u003c(AR8327_NUM_PHYS+1))-1)",
+      "revId": "3f26dcfdefca26263ad64c22b49521c9105bcf04",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
