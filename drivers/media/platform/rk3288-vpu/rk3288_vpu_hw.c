@@ -71,6 +71,10 @@
 #define VPU_STARTET_OFFSET_MASK		(0x3f << 23)
 #define VPU_STARTET_OFFSET_SHIFT	23
 
+#define VPU_REG_EN_DEC			1
+#define VPU_REG_DEC_GATE		2
+#define VPU_REG_DEC_GATE_BIT		BIT(10)
+
 #define VPU_REG_DEC_INTERRUPT		0x4
 
 #define VPU_REG_DEC_INTERRUPT_BIT	BIT(8)
@@ -277,6 +281,33 @@ void rk3288_vpu_encode(struct rk3288_vpu_dev *vpu, const u32 *regs)
 	writel(regs[VPU_PARAM_EN_ENC], vpu->enc_base + VPU_REG_EN_ENC);
 }
 
+void rk3288_vpu_decode(struct rk3288_vpu_dev *vpu, const u32 *regs)
+{
+	unsigned p, r;
+
+	rk3288_vpu_power_on(vpu);
+
+	/* dump decode regs */
+	vpu_debug(3, "rk3288_vpu_decode, these regs will be set to hw:\n");
+	for (p = 0; p < REG_NUM_9190_DEC; p++) {
+		vpu_debug(3, "MARK: set reg[%03d]: %08x\n", p, regs[p]);
+	}
+	vpu_debug(3, "\n");
+
+	/* sizeof(u32) = 0x4 */
+	for (p = REG_NUM_9190_DEC - 1, r = (REG_NUM_9190_DEC - 1)*0x4;
+	     p > VPU_REG_DEC_GATE; --p, r -= 0x4)
+		writel_relaxed(regs[p], vpu->dec_base + r);
+
+	wmb();
+
+	schedule_delayed_work(&vpu->watchdog_work, msecs_to_jiffies(2000));
+
+	writel_relaxed(regs[VPU_REG_DEC_GATE] | VPU_REG_DEC_GATE_BIT,
+			vpu->dec_base + VPU_REG_DEC_GATE*0x4);
+	writel(regs[VPU_REG_EN_DEC] | 0x1, vpu->dec_base + VPU_REG_EN_DEC*0x4);
+}
+
 /*
  * Initialization/clean-up.
  */
@@ -354,7 +385,7 @@ int rk3288_vpu_hw_probe(struct rk3288_vpu_dev *vpu)
 	clk_prepare_enable(vpu->aclk_vcodec);
 	clk_prepare_enable(vpu->hclk_vcodec);
 
-	pm_runtime_set_autosuspend_delay(vpu->dev, 100);
+	pm_runtime_set_autosuspend_delay(vpu->dev, 4000);
 	pm_runtime_use_autosuspend(vpu->dev);
 	pm_runtime_enable(vpu->dev);
 
@@ -615,6 +646,12 @@ static const struct rk3288_vpu_codec_ops mode_ops[] = {
 		.init = rk3288_vpu_vp8e_init,
 		.exit = rk3288_vpu_vp8e_exit,
 		.run = rk3288_vpu_vp8e_run,
+	},
+
+	[RK_VPU_CODEC_H264D] = {
+		.init = rk3288_vpu_h264d_init,
+		.exit = rk3288_vpu_h264d_exit,
+		.run = rk3288_vpu_h264d_run,
 	},
 };
 

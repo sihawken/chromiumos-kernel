@@ -31,6 +31,7 @@
 #include <media/v4l2-ioctl.h>
 #include <media/videobuf2-core.h>
 #include "rk3288_vpu_hw.h"
+#include "rk3288_vpu_hw_h264d.h"
 
 #define V4L2_CID_CUSTOM_BASE		(V4L2_CID_USER_BASE | 0x1000)
 
@@ -52,6 +53,9 @@
 
 #define MB_DIM				16
 #define MB_SIZE				(MB_DIM*MB_DIM)
+
+#define MAX_REFERENCE_FRAME 17
+#define INVALID_TIMESTAMP  -1
 
 #define MB_WIDTH(x_size)		DIV_ROUND_UP(x_size, MB_DIM)
 #define MB_HEIGHT(y_size)		DIV_ROUND_UP(y_size, MB_DIM)
@@ -241,6 +245,7 @@ struct rk3288_vpu_ctx {
 	dma_addr_t priv_src_buf;
 	dma_addr_t priv_dst_buf;
 	dma_addr_t src_buf[VPU_MAX_PLANES];
+	size_t src_size[VPU_MAX_PLANES];
 	dma_addr_t dst_buf;
 	size_t dst_size;
 	size_t bitstream_size; /* Only for only for decoding. */
@@ -278,7 +283,21 @@ struct rk3288_vpu_ctx {
 			/* TODO */
 		} h264e;
 		struct {
-			/* TODO */
+			/* private buffer for tables. buffer contains:
+			 *	CABAC table
+			 *		size 3680
+			 *		(fix value)
+			 *	poc table
+			 *		size 34*4 = 136
+			 *		(changes from frame to frame)
+			 *	scaling list table
+			 *		size 6*16+2*64 = 224
+			 *		(changes from frame to frame)
+			 *  total 4040 bytes
+			 */
+			/* FIXME: hardcode to max size of 264 and vp8 first */
+			void *priv_tbl_buf;	/* rk3288_vpu_h264d_priv_tbl */
+			dma_addr_t priv_tbl_buf_dma;
 		} h264d;
 	} hw;
 };

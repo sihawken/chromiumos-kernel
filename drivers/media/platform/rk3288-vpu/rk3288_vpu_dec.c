@@ -41,7 +41,7 @@
 #define DEF_SRC_FMT_DEC			V4L2_PIX_FMT_H264
 #define DEF_DST_FMT_DEC			V4L2_PIX_FMT_NV12
 
-#define RK3288_H264_MAX_SLICES_PER_FRAME	60
+#define RK3288_H264_MAX_SLICES_PER_FRAME	1
 
 static struct rk3288_vpu_fmt formats[] = {
 	{
@@ -394,13 +394,27 @@ static int vidioc_s_fmt(struct file *file, void *priv, struct v4l2_format *f)
 			pix_fmt_mp->plane_fmt[i].sizeimage =
 				pix_fmt_mp->plane_fmt[i].bytesperline
 				* mb_height * MB_DIM;
-			if (i != 0)
+			if (i != 0) {
 				pix_fmt_mp->plane_fmt[i].sizeimage /= 2;
+			} else {
+				/* HACK */
+				if (ctx->vpu_src_fmt->fourcc == V4L2_PIX_FMT_H264)
+					pix_fmt_mp->plane_fmt[i].sizeimage +=
+					mb_width * mb_height * 64;
+			}
 		}
 
 		memcpy(&ctx->dst_fmt, pix_fmt_mp, sizeof(ctx->dst_fmt));
 
 		ctx->dst_bufs_cnt = 0;
+		/* TODO: check if we need deinit */
+		if (pix_fmt_mp->width && pix_fmt_mp->height) {
+			ret = rk3288_vpu_init(ctx);
+			if (ret < 0) {
+				vpu_err("rk3288_vpu_init failed\n");
+				return ret;
+			}
+		}
 		break;
 
 	default:
@@ -660,6 +674,24 @@ static int rk3288_vpu_dec_s_ctrl(struct v4l2_ctrl *ctrl)
 
 	vpu_debug(4, "ctrl id %d\n", ctrl->id);
 
+	/* intercept s_ext_ctrl here, and check if we need to report err */
+	switch (ctrl->id) {
+	case V4L2_CID_MPEG_VIDEO_H264_SPS:
+	case V4L2_CID_MPEG_VIDEO_H264_PPS:
+	case V4L2_CID_MPEG_VIDEO_H264_SCALING_MATRIX:
+	case V4L2_CID_MPEG_VIDEO_H264_SLICE_PARAM:
+	case V4L2_CID_MPEG_VIDEO_H264_DECODE_PARAM:
+		if (ctrl->store)
+			/*
+			 * TODO:do some check here,
+			 * maybe we need to report err to userspace
+			 */
+			return 0;
+		break;
+	default:
+		break;
+	}
+
 	switch (ctrl->id) {
 	case V4L2_CID_MPEG_MFC51_VIDEO_DECODER_H264_DISPLAY_DELAY:
 	case V4L2_CID_MPEG_MFC51_VIDEO_DECODER_H264_DISPLAY_DELAY_ENABLE:
@@ -670,19 +702,52 @@ static int rk3288_vpu_dec_s_ctrl(struct v4l2_ctrl *ctrl)
 		break;
 
 	case V4L2_CID_MPEG_VIDEO_H264_SPS:
-		ctx->run.h264d.sps = ctrl->p_cur.p;
+		ctx->run.h264d.sps = ctrl->p_new.p;
 		break;
 	case V4L2_CID_MPEG_VIDEO_H264_PPS:
-		ctx->run.h264d.pps = ctrl->p_cur.p;
+		ctx->run.h264d.pps = ctrl->p_new.p;
 		break;
 	case V4L2_CID_MPEG_VIDEO_H264_SCALING_MATRIX:
-		ctx->run.h264d.scaling_matrix = ctrl->p_cur.p;
+		ctx->run.h264d.scaling_matrix = ctrl->p_new.p;
 		break;
 	case V4L2_CID_MPEG_VIDEO_H264_SLICE_PARAM:
-		ctx->run.h264d.slice_param = ctrl->p_cur.p;
+		ctx->run.h264d.slice_param = ctrl->p_new.p;
 		break;
 	case V4L2_CID_MPEG_VIDEO_H264_DECODE_PARAM:
-		ctx->run.h264d.decode_param = ctrl->p_cur.p;
+		ctx->run.h264d.decode_param = ctrl->p_new.p;
+		break;
+
+	default:
+		v4l2_err(&dev->v4l2_dev, "Invalid control, id=%d, val=%d\n",
+			 ctrl->id, ctrl->val);
+		ret = -EINVAL;
+	}
+
+	vpu_debug_leave();
+
+	return ret;
+}
+
+static int rk3288_vpu_dec_g_volatile_ctrl(struct v4l2_ctrl *ctrl)
+{
+	struct rk3288_vpu_ctx *ctx = ctrl_to_ctx(ctrl);
+	struct rk3288_vpu_dev *dev = ctx->dev;
+	int ret = 0;
+
+	vpu_debug_enter();
+
+	vpu_debug(4, "ctrl id %d\n", ctrl->id);
+
+	switch (ctrl->id) {
+	case V4L2_CID_MIN_BUFFERS_FOR_CAPTURE:
+		if (ctx->vpu_src_fmt->codec_mode == RK_VPU_CODEC_H264D) {
+			*ctrl->p_cur.p_s32 = 16;
+			*ctrl->p_new.p_s32 = 16;
+		}
+		vpu_debug(1, "min buffer for capture %d\n", *ctrl->p_new.p_s32);
+		break;
+
+	case V4L2_CID_SHARPNESS:
 		break;
 
 	default:
@@ -698,6 +763,7 @@ static int rk3288_vpu_dec_s_ctrl(struct v4l2_ctrl *ctrl)
 
 static const struct v4l2_ctrl_ops rk3288_vpu_dec_ctrl_ops = {
 	.s_ctrl = rk3288_vpu_dec_s_ctrl,
+	.g_volatile_ctrl = rk3288_vpu_dec_g_volatile_ctrl,
 };
 
 static int vidioc_s_parm(struct file *file, void *priv,
@@ -842,6 +908,9 @@ static int vidioc_subscribe_event(struct v4l2_fh *fh,
 	switch (sub->type) {
 	case V4L2_EVENT_EOS:
 		ret = v4l2_event_subscribe(fh, sub, 2, NULL);
+		break;
+
+	case V4L2_EVENT_RESOLUTION_CHANGE:
 		break;
 
 	default:
@@ -1003,6 +1072,7 @@ static int rk3288_vpu_buf_init(struct vb2_buffer *vb)
 
 		i = vb->v4l2_buf.index;
 		ctx->src_bufs[i].b = vb;
+		ctx->src_bufs[i].timestamp = INVALID_TIMESTAMP;
 		ctx->src_bufs_cnt++;
 		break;
 
@@ -1013,6 +1083,7 @@ static int rk3288_vpu_buf_init(struct vb2_buffer *vb)
 
 		i = vb->v4l2_buf.index;
 		ctx->dst_bufs[i].b = vb;
+		ctx->dst_bufs[i].timestamp = INVALID_TIMESTAMP;
 		ctx->dst_bufs_cnt++;
 		break;
 
@@ -1086,7 +1157,6 @@ static int rk3288_vpu_buf_prepare(struct vb2_buffer *vb)
 
 static int rk3288_vpu_start_streaming(struct vb2_queue *q, unsigned int count)
 {
-	int ret = 0;
 	struct rk3288_vpu_ctx *ctx = fh_to_ctx(q->drv_priv);
 	struct rk3288_vpu_dev *dev = ctx->dev;
 
@@ -1099,12 +1169,6 @@ static int rk3288_vpu_start_streaming(struct vb2_queue *q, unsigned int count)
 
 	if (test_bit(VPU_CTX_CAP_STREAMING, &ctx->state)
 	    && test_bit(VPU_CTX_OUT_STREAMING, &ctx->state)) {
-		ret = rk3288_vpu_init(ctx);
-		if (ret < 0) {
-			vpu_err("rk3288_vpu_init failed\n");
-			return ret;
-		}
-
 		set_bit(VPU_CTX_STREAMING, &ctx->state);
 		rk3288_vpu_try_context(dev, ctx);
 	}
@@ -1243,33 +1307,30 @@ static void rk3288_vpu_dec_prepare_run(struct rk3288_vpu_ctx *ctx)
 
 	v4l2_ctrl_apply_store(&ctx->ctrl_handler,
 				ctx->vb2_src_buf->v4l2_buf.config_store);
-
-	for (i = 0; i < ARRAY_SIZE(decode_param->dpb); ++i) {
-		struct v4l2_h264_dpb_entry *dpb = &decode_param->dpb[i];
-		struct rk3288_vpu_buf *buf;
-		int b;
-
-		if (!(dpb->flags & V4L2_H264_DPB_ENTRY_FLAG_ACTIVE)) {
-			ctx->run.h264d.dpb_buf[i] = 0;
-			continue;
-		}
-
-		for (b = 0; b < ctx->dst_bufs_cnt; ++b) {
-			if (ctx->dst_bufs[b].timestamp == dpb->timestamp) {
-				buf = &ctx->dst_bufs[b];
-				break;
+	for (i = 0; i < ctx->dst_bufs_cnt; ++i) {
+		ctx->dst_bufs[i].flags = 0;
+	}
+	switch (ctx->vpu_src_fmt->codec_mode) {
+	case RK_VPU_CODEC_H264D : {
+		decode_param = ctx->run.h264d.decode_param;
+		vpu_debug(1, "decode_param %p\n", decode_param);
+		if (decode_param) {
+			for (i = 0; i < ARRAY_SIZE(decode_param->dpb); ++i) {
+				struct v4l2_h264_dpb_entry *dpb = &decode_param->dpb[i];
+				/* TODO, uint32_t buf_index = dpb->buf_index; */
+				uint32_t buf_index = 0;/* just for compile, must remove */
+				vpu_debug(3, "ref_buffer [%02d] index %d\n", i, buf_index);
+				ctx->run.h264d.dpb_buf[i] =
+					vb2_dma_contig_plane_dma_addr(
+					ctx->dst_bufs[buf_index].b, 0);
 			}
 		}
-
-		if (WARN_ON(b == ctx->dst_bufs_cnt)) {
-			ctx->run.h264d.dpb_buf[i] = 0;
-			continue;
-		}
-
-		ctx->run.h264d.dpb_buf[i] =
-				vb2_dma_contig_plane_dma_addr(buf->b, 0);
+	} break;
+	default : {
+		pr_err("rk3288_vpu_dec_prepare_run: unknown codec mode %d\n",
+			ctx->vpu_src_fmt->codec_mode);
+	} break;
 	}
-
 	ctx->bitstream_size = vb2_get_plane_payload(ctx->vb2_src_buf, 0);
 }
 

@@ -51,30 +51,72 @@ static void rk3288_vpu_prepare_run(struct rk3288_vpu_ctx *ctx)
 	struct vb2_buffer *src = ctx->vb2_src_buf, *dst = ctx->vb2_dst_buf;
 	int i;
 
-	for (i = 0; i < src->num_planes; ++i)
+	for (i = 0; i < src->num_planes; ++i) {
 		ctx->src_buf[i] = vb2_dma_contig_plane_dma_addr(src, i);
+		ctx->src_size[i] = vb2_get_plane_payload(src, i);
+	}
 
 	ctx->dst_buf = vb2_dma_contig_plane_dma_addr(dst, 0);
 	ctx->dst_size = vb2_plane_size(dst, 0);
-
-	if (ctx->run_ops->prepare_run)
-		ctx->run_ops->prepare_run(ctx);
 }
 
-static void rk3288_vpu_dequeue_run(struct rk3288_vpu_ctx *ctx)
+static void rk3288_vpu_deq_src_run(struct rk3288_vpu_ctx *ctx)
 {
-	struct rk3288_vpu_buf *src, *dst;
+	struct rk3288_vpu_buf *src;
 
 	src = list_entry(ctx->src_queue.next, struct rk3288_vpu_buf, list);
-	dst = list_entry(ctx->dst_queue.next, struct rk3288_vpu_buf, list);
 
 	list_del(&src->list);
-	list_del(&dst->list);
 
 	--ctx->src_queue_cnt;
-	--ctx->dst_queue_cnt;
 
 	ctx->vb2_src_buf = src->b;
+}
+
+static void rk3288_vpu_deq_dst_run(struct rk3288_vpu_ctx *ctx)
+{
+	struct rk3288_vpu_buf *dst;
+
+	switch (ctx->vpu_src_fmt->codec_mode) {
+	case RK_VPU_CODEC_H264D : {
+		u32 found = 0;
+		u32 buf_index = ctx->run.h264d.decode_param->num_slices;
+		vpu_debug(3, "rec_buffer      index %d\n", buf_index);
+		list_for_each_entry(dst, &ctx->dst_queue, list) {
+			if (dst->b->v4l2_buf.index == buf_index) {
+				found = 1;
+				break;
+			}
+		}
+		WARN_ON(!found);
+		if (!found) {
+			printk("rk3288_vpu_deq_dst_run can not found dst buf\n");
+		}
+	} break;
+	case RK_VPU_CODEC_VP8D : {
+		list_for_each_entry(dst, &ctx->dst_queue, list) {
+			if (!dst->flags)
+				break;
+		}
+		if (!dst || &dst->list == &ctx->dst_queue) {
+			printk("!!!!!!!no available dst\n");
+			dst = list_entry(ctx->dst_queue.next,
+					struct rk3288_vpu_buf, list);
+		}
+	} break;
+	default : {
+		pr_err("rk3288_vpu_deq_dst_run: unknown codec mode %d\n",
+			ctx->vpu_src_fmt->codec_mode);
+	} break;
+	}
+
+	vpu_debug(3, "choose buf:%d, total:%d\n", dst->b->v4l2_buf.index,
+			ctx->dst_queue_cnt);
+
+	list_del(&dst->list);
+
+	--ctx->dst_queue_cnt;
+
 	ctx->vb2_dst_buf = dst->b;
 }
 
@@ -101,8 +143,15 @@ static void rk3288_vpu_try_run(struct rk3288_vpu_dev *dev)
 
 	set_bit(VPU_CTX_ACTIVE, &ctx->state);
 	reinit_completion(&ctx->complete);
-	rk3288_vpu_dequeue_run(ctx);
 
+	if (ctx) {
+		rk3288_vpu_deq_src_run(ctx);
+
+		if (ctx->run_ops->prepare_run)
+			ctx->run_ops->prepare_run(ctx);
+
+		rk3288_vpu_deq_dst_run(ctx);
+	}
 out:
 	spin_unlock_irqrestore(&dev->irqlock, flags);
 
@@ -119,7 +168,11 @@ static bool __rk3288_vpu_try_context_locked(struct rk3288_vpu_dev *dev,
 		/* Context already active. */
 		return false;
 
-	if (ctx->dst_queue_cnt > 0 && ctx->src_queue_cnt > 0
+	/*
+	 * HACK: keep 4 dst bufs for now(for reference bufs,
+	 * remove this when userspace is ok)
+	 */
+	if (ctx->dst_queue_cnt > 4 && ctx->src_queue_cnt > 0
 	    && test_bit(VPU_CTX_STREAMING, &ctx->state)) {
 		bool try_run;
 
