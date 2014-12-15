@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "846356c3_2b695193",
+        "filename": "sound/soc/intel/byt-max98090.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1000994
+      },
+      "writtenOn": "2014-12-15T19:05:26Z",
+      "side": 1,
+      "message": "safely",
+      "range": {
+        "startLine": 58,
+        "startChar": 36,
+        "endLine": 58,
+        "endChar": 42
+      },
+      "revId": "bf0f98d967072f94f2d00c7f08b890b942aaf757",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
