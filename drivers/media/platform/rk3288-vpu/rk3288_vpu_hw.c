@@ -110,8 +110,16 @@
 #define VEPU_REG_VP8_LOOP_FLT_DELTA(i)		(0x288 + ((i) * 0x4))
 
 /* Decoder registers. */
-#define VPU_REG_DEC_INTERRUPT			0x004
-#define     VPU_REG_DEC_INTERRUPT_BIT		BIT(8)
+#define VDPU_REG_DEC_INTERRUPT			0x004
+#define     VDPU_REG_DEC_INTERRUPT_BIT		BIT(8)
+#define     VDPU_REG_DEC_INTERRUPT_DIS_BIT	BIT(4)
+#define     VDPU_REG_DEC_INTERRUPT_DEC_EN_BIT	BIT(0)
+#define VDPU_REG_AXI_CTRL			0x008
+#define     VDPU_REG_AXI_CTRL_GATE_BIT		BIT(10)
+
+/* FIXME: Remove register-level abstraction and use writel() directly. */
+#define VPU_REG_EN_DEC				1
+#define VPU_REG_DEC_GATE			2
 
 /* Various parameters specific to VP8 encoder. */
 #define VP8_CABAC_CTX_OFFSET			192
@@ -249,11 +257,13 @@ static irqreturn_t vdpu_irq(int irq, void *dev_id)
 {
 	struct rk3288_vpu_dev *vpu = dev_id;
 	struct rk3288_vpu_ctx *ctx = vpu->current_ctx;
-	u32 status = readl(vpu->dec_base + VPU_REG_DEC_INTERRUPT);
+	u32 status = readl(vpu->dec_base + VDPU_REG_DEC_INTERRUPT);
 
-	writel(0, vpu->dec_base + VPU_REG_DEC_INTERRUPT);
+	writel(0, vpu->dec_base + VDPU_REG_DEC_INTERRUPT);
 
-	if (status & VPU_REG_DEC_INTERRUPT_BIT) {
+	vpu_debug(3, "vdpu_irq status: %08x\n", status);
+
+	if (status & VDPU_REG_DEC_INTERRUPT_BIT) {
 		rk3288_vpu_power_off(vpu);
 		cancel_delayed_work(&vpu->watchdog_work);
 		ctx->hw.codec_ops->done(ctx, 0);
@@ -277,6 +287,35 @@ static void rk3288_vpu_watchdog(struct work_struct *work)
 
 	rk3288_vpu_power_off(vpu);
 	ctx->hw.codec_ops->done(ctx, -EFAULT);
+}
+
+void rk3288_vpu_decode(struct rk3288_vpu_dev *vpu, const u32 *regs)
+{
+	unsigned p, r;
+
+	rk3288_vpu_power_on(vpu);
+
+	/* dump decode regs */
+	vpu_debug(3, "rk3288_vpu_decode, these regs will be set to hw:\n");
+	for (p = 0; p < vpu->variant->dec_reg_num; p++) {
+		vpu_debug(3, "MARK: set reg[%03d]: %08x\n", p, regs[p]);
+	}
+	vpu_debug(3, "\n");
+
+	/* sizeof(u32) = 0x4 */
+	for (p = vpu->variant->dec_reg_num - 1,
+	     r = (vpu->variant->dec_reg_num - 1)*0x4;
+	     r > VDPU_REG_AXI_CTRL; --p, r -= 0x4)
+		writel_relaxed(regs[p], vpu->dec_base + r);
+
+	wmb();
+
+	schedule_delayed_work(&vpu->watchdog_work, msecs_to_jiffies(2000));
+
+	writel_relaxed(regs[VPU_REG_DEC_GATE] | VDPU_REG_AXI_CTRL_GATE_BIT,
+			vpu->dec_base + VDPU_REG_AXI_CTRL);
+	writel(regs[VPU_REG_EN_DEC] | VDPU_REG_DEC_INTERRUPT_DEC_EN_BIT,
+		vpu->dec_base + VDPU_REG_DEC_INTERRUPT);
 }
 
 /*
@@ -813,6 +852,15 @@ static void rk3288_vpu_enc_reset(struct rk3288_vpu_ctx *ctx)
 	writel(0, vpu->enc_base + VEPU_REG_AXI_CTRL);
 }
 
+static void rk3288_vpu_dec_reset(struct rk3288_vpu_ctx *ctx)
+{
+	struct rk3288_vpu_dev *vpu = ctx->dev;
+
+	writel(VDPU_REG_DEC_INTERRUPT_DIS_BIT,
+		vpu->enc_base + VDPU_REG_DEC_INTERRUPT);
+	writel(0, vpu->enc_base + VDPU_REG_AXI_CTRL);
+}
+
 static const struct rk3288_vpu_codec_ops mode_ops[] = {
 	[RK_VPU_CODEC_VP8E] = {
 		.init = rk3288_vpu_vp8e_init,
@@ -820,6 +868,13 @@ static const struct rk3288_vpu_codec_ops mode_ops[] = {
 		.run = rk3288_vpu_vp8e_run,
 		.done = rk3288_vpu_vp8e_done,
 		.reset = rk3288_vpu_enc_reset,
+	},
+	[RK_VPU_CODEC_H264D] = {
+		.init = rk3288_vpu_h264d_init,
+		.exit = rk3288_vpu_h264d_exit,
+		.run = rk3288_vpu_h264d_run,
+		.done = rk3288_vpu_run_done,
+		.reset = rk3288_vpu_dec_reset,
 	},
 };
 

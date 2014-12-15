@@ -34,6 +34,7 @@
 #include <media/videobuf2-dma-contig.h>
 
 #include "rk3288_vpu_hw.h"
+#include "rk3288_vpu_hw_h264d.h"
 
 #define V4L2_CID_CUSTOM_BASE		(V4L2_CID_USER_BASE | 0x1000)
 
@@ -325,6 +326,11 @@ struct rk3288_vpu_vp8e_hw_ctx {
 	u8 ref_rec_ptr:1;
 };
 
+struct rk3288_vpu_h264d_hw_ctx {
+	void *priv_tbl_buf;
+	dma_addr_t priv_tbl_buf_dma;
+};
+
 /**
  * struct rk3288_vpu_hw_ctx - Context private data of hardware code.
  * @codec_ops:		Set of operations associated with current codec mode.
@@ -335,6 +341,7 @@ struct rk3288_vpu_hw_ctx {
 	/* Specific for particular codec modes. */
 	union {
 		struct rk3288_vpu_vp8e_hw_ctx vp8e;
+		struct rk3288_vpu_h264d_hw_ctx h264d;
 		/* Other modes will need different data. */
 	};
 };
