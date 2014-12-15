@@ -1,0 +1,310 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "84bc3633_5551fca3",
+        "filename": "Documentation/devicetree/bindings/sound/img,spdif-in.txt",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2014-12-15T21:33:16Z",
+      "side": 1,
+      "message": "Binding doc should go in its own patch.",
+      "revId": "7744649ea6527fb3aada501d435cb81b5d7c1ef6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "44231e8e_28d963b0",
+        "filename": "Documentation/devicetree/bindings/sound/img,spdif-in.txt",
+        "patchSetId": 2
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2014-12-15T21:33:16Z",
+      "side": 1,
+      "message": "The diagram in the Danube hardware spec for the SPDIF in block shows a \"spdif_clk\" and a \"sys_clk\" - are they tied to the same line or something?",
+      "revId": "7744649ea6527fb3aada501d435cb81b5d7c1ef6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c4b2ae5b_5a700975",
+        "filename": "Documentation/devicetree/bindings/sound/img,spdif-in.txt",
+        "patchSetId": 2
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2014-12-15T21:33:16Z",
+      "side": 1,
+      "message": "Should be required.",
+      "revId": "7744649ea6527fb3aada501d435cb81b5d7c1ef6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "84bc3633_159e54f8",
+        "filename": "arch/mips/boot/dts/pistachio_fpga.dts",
+        "patchSetId": 2
+      },
+      "lineNbr": 229,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2014-12-15T21:33:16Z",
+      "side": 1,
+      "message": "DT changes should go in their own patch.",
+      "revId": "7744649ea6527fb3aada501d435cb81b5d7c1ef6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "84bc3633_3588b8b2",
+        "filename": "chromeos/config/mips/chromiumos-pistachio.flavour.config",
+        "patchSetId": 2
+      },
+      "lineNbr": 248,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2014-12-15T21:33:16Z",
+      "side": 1,
+      "message": "Splitconfig changes should go in their own patch.",
+      "revId": "7744649ea6527fb3aada501d435cb81b5d7c1ef6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "84bc3633_7511a0c5",
+        "filename": "sound/soc/img/img-spdif-in.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2014-12-15T21:33:16Z",
+      "side": 1,
+      "message": "nit: extra tab after \"#define\"",
+      "revId": "7744649ea6527fb3aada501d435cb81b5d7c1ef6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "846356c3_b1e150a8",
+        "filename": "sound/soc/img/img-spdif-in.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2014-12-15T21:33:16Z",
+      "side": 1,
+      "message": "bool?",
+      "revId": "7744649ea6527fb3aada501d435cb81b5d7c1ef6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "846356c3_118d9c13",
+        "filename": "sound/soc/img/img-spdif-in.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2014-12-15T21:33:16Z",
+      "side": 1,
+      "message": "bool?",
+      "revId": "7744649ea6527fb3aada501d435cb81b5d7c1ef6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "846356c3_519f143c",
+        "filename": "sound/soc/img/img-spdif-in.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2014-12-15T21:33:16Z",
+      "side": 1,
+      "message": "hex constants should be lower case",
+      "revId": "7744649ea6527fb3aada501d435cb81b5d7c1ef6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "44231e8e_0834a7fa",
+        "filename": "sound/soc/img/img-spdif-in.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 203,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2014-12-15T21:33:16Z",
+      "side": 1,
+      "message": "If one part of the if-else has braces, so should the other.  Happens elsewhere in this file too.",
+      "revId": "7744649ea6527fb3aada501d435cb81b5d7c1ef6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "846356c3_2c06c746",
+        "filename": "sound/soc/img/img-spdif-in.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 255,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2014-12-15T21:33:16Z",
+      "side": 1,
+      "message": "Personal preference, but even though this is technically a single statement, I prefer to put it in braces since it spans multiple lines.",
+      "revId": "7744649ea6527fb3aada501d435cb81b5d7c1ef6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "846356c3_b14b10ab",
+        "filename": "sound/soc/img/img-spdif-in.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 479,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2014-12-15T21:33:16Z",
+      "side": 1,
+      "message": "Split out into a read-modify-write sequence rather than doing it in the argument list.",
+      "revId": "7744649ea6527fb3aada501d435cb81b5d7c1ef6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "44231e8e_687fdbfe",
+        "filename": "sound/soc/img/img-spdif-in.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 488,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2014-12-15T21:33:16Z",
+      "side": 1,
+      "message": "ditto",
+      "revId": "7744649ea6527fb3aada501d435cb81b5d7c1ef6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "44231e8e_889337ec",
+        "filename": "sound/soc/img/img-spdif-in.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 500,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2014-12-15T21:33:16Z",
+      "side": 1,
+      "message": "nit: use \"long\" rather than \"long int\".  When using integer types, use only one size specifier (short, int, long, ...).",
+      "revId": "7744649ea6527fb3aada501d435cb81b5d7c1ef6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "846356c3_3192a0b5",
+        "filename": "sound/soc/img/img-spdif-in.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 533,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2014-12-15T21:33:16Z",
+      "side": 1,
+      "message": "IMO a loop to determine the max would be cleaner.",
+      "revId": "7744649ea6527fb3aada501d435cb81b5d7c1ef6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2420ea81_44d68e7f",
+        "filename": "sound/soc/img/img-spdif-in.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 557,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2014-12-15T21:33:16Z",
+      "side": 1,
+      "message": "Some comment about what\u0027s going on here would be helpful.",
+      "revId": "7744649ea6527fb3aada501d435cb81b5d7c1ef6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2420ea81_24a8b2e5",
+        "filename": "sound/soc/img/img-spdif-in.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 592,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2014-12-15T21:33:16Z",
+      "side": 1,
+      "message": "Split this out into a read-modify-write operation.",
+      "revId": "7744649ea6527fb3aada501d435cb81b5d7c1ef6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "44231e8e_682b5b99",
+        "filename": "sound/soc/img/img-spdif-in.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 777,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2014-12-15T21:33:16Z",
+      "side": 1,
+      "message": "nit: space between \" and }",
+      "revId": "7744649ea6527fb3aada501d435cb81b5d7c1ef6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
