@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e1ba449b_0a8ffbbd",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_vop.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 539,
+      "author": {
+        "id": 1003290
+      },
+      "writtenOn": "2014-12-16T20:19:20Z",
+      "side": 1,
+      "message": "What happens to the pending_fence here?",
+      "revId": "3b9904014b819a644218f28da79b953f756aa4b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e1ba449b_2abbdf66",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_vop.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 617,
+      "author": {
+        "id": 1003290
+      },
+      "writtenOn": "2014-12-16T20:19:20Z",
+      "side": 1,
+      "message": "where does resv come from? it should be initialized before use.",
+      "revId": "3b9904014b819a644218f28da79b953f756aa4b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
