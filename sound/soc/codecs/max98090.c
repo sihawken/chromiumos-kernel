@@ -1940,6 +1940,16 @@ static int max98090_configure_dmic(struct max98090_priv *max98090,
 			dmic_comp << M98090_DMIC_COMP_SHIFT |
 			dmic_freq << M98090_DMIC_FREQ_SHIFT);
 
+	/* enable bias and ADC */
+	regmap_update_bits(max98090->regmap, M98090_REG_INPUT_ENABLE,
+			M98090_ADLEN_MASK | M98090_ADREN_MASK,
+			M98090_ADLEN_MASK | M98090_ADREN_MASK);
+
+	/* option increase mic2 preamp to 30db */
+	regmap_update_bits(max98090->regmap, M98090_REG_MIC2_INPUT_LEVEL,
+			M98090_MIC_PA2EN_MASK | M98090_MIC_PGAM2_MASK,
+			M98090_MIC_PA2EN_MASK | M98090_MIC_PGAM2_MASK);
+
 	return 0;
 }
 
