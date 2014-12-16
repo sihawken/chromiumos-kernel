@@ -1,0 +1,310 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "21a1bc5e_3c11d149",
+        "filename": "drivers/net/phy/swconfig.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1000945
+      },
+      "writtenOn": "2014-12-16T19:31:45Z",
+      "side": 1,
+      "message": "Why is this included instead of just being a normal .o file built separately?",
+      "revId": "5ef375273394340e44dc4ad196e715dad7e7e474",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "21a1bc5e_3c2a3168",
+        "filename": "drivers/net/phy/swconfig.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1000945
+      },
+      "writtenOn": "2014-12-16T19:31:45Z",
+      "side": 1,
+      "message": "port_vlan can be \u003c 0",
+      "revId": "5ef375273394340e44dc4ad196e715dad7e7e474",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "61973403_7e73d1d8",
+        "filename": "drivers/net/phy/swconfig.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1000945
+      },
+      "writtenOn": "2014-12-16T19:31:45Z",
+      "side": 1,
+      "message": "port_vlan can be \u003c 0",
+      "revId": "5ef375273394340e44dc4ad196e715dad7e7e474",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "61c57423_2ef207fb",
+        "filename": "drivers/net/phy/swconfig.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1000945
+      },
+      "writtenOn": "2014-12-16T19:31:45Z",
+      "side": 1,
+      "message": "len can be \u003c 0",
+      "revId": "5ef375273394340e44dc4ad196e715dad7e7e474",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "81e0a8b0_ef03a134",
+        "filename": "drivers/net/phy/swconfig.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1000945
+      },
+      "writtenOn": "2014-12-16T19:31:45Z",
+      "side": 1,
+      "message": "port_vlan can be \u003c 0",
+      "revId": "5ef375273394340e44dc4ad196e715dad7e7e474",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "61c57423_ee039f34",
+        "filename": "drivers/net/phy/swconfig.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1000945
+      },
+      "writtenOn": "2014-12-16T19:31:45Z",
+      "side": 1,
+      "message": "port_vlan can be \u003c 0",
+      "revId": "5ef375273394340e44dc4ad196e715dad7e7e474",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a1dbec04_30f268fb",
+        "filename": "drivers/net/phy/swconfig.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1000945
+      },
+      "writtenOn": "2014-12-16T19:31:45Z",
+      "side": 1,
+      "message": "port_vlan can be \u003c 0",
+      "revId": "5ef375273394340e44dc4ad196e715dad7e7e474",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a1dbec04_f0038034",
+        "filename": "drivers/net/phy/swconfig.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 348,
+      "author": {
+        "id": 1000945
+      },
+      "writtenOn": "2014-12-16T19:31:45Z",
+      "side": 1,
+      "message": "id could wrap negative",
+      "revId": "5ef375273394340e44dc4ad196e715dad7e7e474",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "81e0a8b0_0f22a5c9",
+        "filename": "drivers/net/phy/swconfig.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 386,
+      "author": {
+        "id": 1000945
+      },
+      "writtenOn": "2014-12-16T19:31:45Z",
+      "side": 1,
+      "message": "id can be negative, u32 vs int",
+      "revId": "5ef375273394340e44dc4ad196e715dad7e7e474",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "81e0a8b0_4fcaedaf",
+        "filename": "drivers/net/phy/swconfig.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 558,
+      "author": {
+        "id": 1000945
+      },
+      "writtenOn": "2014-12-16T19:31:45Z",
+      "side": 1,
+      "message": "This can cause port_vlan to go negative (int vs u32).",
+      "revId": "5ef375273394340e44dc4ad196e715dad7e7e474",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "81e0a8b0_6fcfb1be",
+        "filename": "drivers/net/phy/swconfig.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 570,
+      "author": {
+        "id": 1000945
+      },
+      "writtenOn": "2014-12-16T19:31:45Z",
+      "side": 1,
+      "message": "port_vlan can go negative.",
+      "revId": "5ef375273394340e44dc4ad196e715dad7e7e474",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a1dbec04_d0dd1c75",
+        "filename": "drivers/net/phy/swconfig.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 582,
+      "author": {
+        "id": 1000945
+      },
+      "writtenOn": "2014-12-16T19:31:45Z",
+      "side": 1,
+      "message": "This can go negative.",
+      "revId": "5ef375273394340e44dc4ad196e715dad7e7e474",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "81e0a8b0_2ff209fb",
+        "filename": "drivers/net/phy/swconfig.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 619,
+      "author": {
+        "id": 1000945
+      },
+      "writtenOn": "2014-12-16T19:31:45Z",
+      "side": 1,
+      "message": "This should be tested before being used to get a pointer for \"port\" above.",
+      "revId": "5ef375273394340e44dc4ad196e715dad7e7e474",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a1dbec04_b0fdf8c6",
+        "filename": "drivers/net/phy/swconfig.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 872,
+      "author": {
+        "id": 1000945
+      },
+      "writtenOn": "2014-12-16T19:31:45Z",
+      "side": 1,
+      "message": "int vs u32 in these nla_put_u32",
+      "revId": "5ef375273394340e44dc4ad196e715dad7e7e474",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "81e0a8b0_afe4b938",
+        "filename": "drivers/net/phy/swconfig.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 1057,
+      "author": {
+        "id": 1000945
+      },
+      "writtenOn": "2014-12-16T19:31:45Z",
+      "side": 1,
+      "message": "Wrapping swdev_id should be detected and stopped here.",
+      "revId": "5ef375273394340e44dc4ad196e715dad7e7e474",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "61973403_5e6e15f0",
+        "filename": "drivers/net/phy/swconfig.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 1113,
+      "author": {
+        "id": 1000945
+      },
+      "writtenOn": "2014-12-16T19:31:45Z",
+      "side": 1,
+      "message": "White space",
+      "revId": "5ef375273394340e44dc4ad196e715dad7e7e474",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "61973403_be2b9996",
+        "filename": "include/linux/switch.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1000945
+      },
+      "writtenOn": "2014-12-16T19:31:45Z",
+      "side": 1,
+      "message": "Why are these int? Do they need to ever use negative values?",
+      "revId": "5ef375273394340e44dc4ad196e715dad7e7e474",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "21a1bc5e_dc154d36",
+        "filename": "include/linux/switch.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1000945
+      },
+      "writtenOn": "2014-12-16T19:31:45Z",
+      "side": 1,
+      "message": "Why are these int? Do they need to ever use negative values?",
+      "revId": "5ef375273394340e44dc4ad196e715dad7e7e474",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
