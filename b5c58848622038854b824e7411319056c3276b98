@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c1ec607c_e121a63a",
+        "filename": "drivers/clk/rockchip/dmc-sync.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2014-12-16T04:50:45Z",
+      "side": 1,
+      "message": "shouldn\u0027t these all be static?",
+      "revId": "b5c58848622038854b824e7411319056c3276b98",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c1ec607c_a1783e2d",
+        "filename": "drivers/clk/rockchip/dmc-sync.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2014-12-16T04:50:45Z",
+      "side": 1,
+      "message": "Instead of having this {inc,dec}_wait interface, could whatever\u0027s using this just register/unregister their notifier?",
+      "revId": "b5c58848622038854b824e7411319056c3276b98",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c1ec607c_c17b4229",
+        "filename": "drivers/clk/rockchip/dmc-sync.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2014-12-16T04:50:45Z",
+      "side": 1,
+      "message": "Maybe I\u0027m missing something, but I don\u0027t see any uses of the enable notifiers or rockchip_dmc_{enable,disable} in this series.  Can these be dropped?",
+      "revId": "b5c58848622038854b824e7411319056c3276b98",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e1e7a492_08b02bff",
+        "filename": "drivers/clk/rockchip/dmc-sync.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2014-12-16T04:50:45Z",
+      "side": 1,
+      "message": "EXPORT_SYMBOL_GPL()? And for unregister too?",
+      "revId": "b5c58848622038854b824e7411319056c3276b98",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
