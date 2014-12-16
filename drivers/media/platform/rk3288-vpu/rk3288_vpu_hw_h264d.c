@@ -103,7 +103,7 @@ void rk3288_vpu_h264d_run(struct rk3288_vpu_ctx *ctx)
 	u32 need_mvs	= 0;
 	u32 mono_chrome	= 0;
 	u32 i;
-
+	u32 tmpaddr=0;
 	struct rk_v4l2_ctrl_h264_sps *sps = ctx->run.h264d.sps;
 	struct rk_v4l2_ctrl_h264_pps *pps = ctx->run.h264d.pps;
 	struct rk_v4l2_ctrl_h264_slice_param *slice = ctx->run.h264d.slice_param;
@@ -146,7 +146,7 @@ void rk3288_vpu_h264d_run(struct rk3288_vpu_ctx *ctx)
 
 	/* set AXI RW IDs */
 	RK3288_REGS_WRITE(regs, HWIF_DEC_AXI_RD_ID,		0xff);
-	RK3288_REGS_WRITE(regs, HWIF_DEC_AXI_WR_ID,		0xff);
+	RK3288_REGS_WRITE(regs, HWIF_DEC_AXI_WR_ID,		0x0);
 
 	/* global define */
 	RK3288_REGS_WRITE(regs, HWIF_PRED_BC_TAP_0_0,		1);
@@ -297,12 +297,21 @@ void rk3288_vpu_h264d_run(struct rk3288_vpu_ctx *ctx)
 				regs_ref_base[i][1],
 				regs_ref_base[i][2],
 				ctx->run.h264d.dpb_buf[i]);
+			if(tmpaddr==0)
+			  	tmpaddr = ctx->run.h264d.dpb_buf[i];
 		} else {
-			RK3288_REGS_WR(regs,
-				regs_ref_base[i][0],
-				regs_ref_base[i][1],
-				regs_ref_base[i][2],
-				ctx->dst_buf);
+			if(i<dec_param->dpbSize)
+			  	RK3288_REGS_WR(regs,
+					regs_ref_base[i][0],
+					regs_ref_base[i][1],
+					regs_ref_base[i][2],
+					tmpaddr==0?ctx->dst_buf:tmpaddr);
+			else
+			  	RK3288_REGS_WR(regs,
+					regs_ref_base[i][0],
+					regs_ref_base[i][1],
+					regs_ref_base[i][2],
+					ctx->dst_buf);
 		}
 	}
 

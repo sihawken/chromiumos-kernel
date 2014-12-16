@@ -79,7 +79,7 @@ struct rk_v4l2_ctrl_h264_pps {
 
 struct rk_v4l2_ctrl_h264_scaling_matrix {
 	uint8_t scaling_list_4x4[6][16];
-	uint8_t scaling_list_8x8[6][64];
+	uint8_t scaling_list_8x8[2][64];
 };
 
 struct rk_v4l2_h264_weight_factors {
@@ -220,6 +220,7 @@ struct rk_v4l2_ctrl_h264_decode_param {
 	struct rk_v4l2_h264_dpb_entry dpb[16];
 	uint32_t longTermflags;
 	uint32_t valid_flags;
+	uint32_t dpbSize;
 	/* all tables are provided by userspace */
 	struct rk3288_vpu_h264d_priv_tbl pri_tbls;
 #ifdef VPU_VERIFY_REGS
