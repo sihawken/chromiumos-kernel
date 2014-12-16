@@ -1,0 +1,191 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "041da64d_c35516c7",
+        "filename": "arch/arm/mach-rockchip/embedded/rk3288-dmc-sram.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2014-12-16T02:20:31Z",
+      "side": 1,
+      "message": "I\u0027ll leave it up to Derek, but I personally don\u0027t like r-m-w ops in macros like this, especially weird one that are just an \"and\" or \"or\".  Usually what you want is something like regmap_update_bits().",
+      "revId": "92e6fde95b24f502f1c3215337a50b2180b4454e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e1e7a492_85f2e443",
+        "filename": "arch/arm/mach-rockchip/embedded/rk3288-dmc-sram.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2014-12-16T02:20:31Z",
+      "side": 1,
+      "message": "why macros for these two instead of just doing the readl()?",
+      "revId": "92e6fde95b24f502f1c3215337a50b2180b4454e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c1ec607c_013feaa9",
+        "filename": "arch/arm/mach-rockchip/embedded/rk3288-dmc-sram.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 199,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2014-12-16T02:20:31Z",
+      "side": 1,
+      "message": "Lots of magic numbers here.",
+      "revId": "92e6fde95b24f502f1c3215337a50b2180b4454e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "041da64d_63470218",
+        "filename": "arch/arm/mach-rockchip/embedded/rk3288-dmc-sram.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 201,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2014-12-16T02:20:31Z",
+      "side": 1,
+      "message": "Again registering my objection to all these dsb()s.  Someone (probably at rk) should look at which of these (if any) are necessary.",
+      "revId": "92e6fde95b24f502f1c3215337a50b2180b4454e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "041da64d_4373e682",
+        "filename": "arch/arm/mach-rockchip/embedded/rk3288-dmc-sram.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 224,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2014-12-16T02:20:31Z",
+      "side": 1,
+      "message": "nit: comment style, here and throughout this file",
+      "revId": "92e6fde95b24f502f1c3215337a50b2180b4454e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "041da64d_03500ed3",
+        "filename": "arch/arm/mach-rockchip/embedded/rk3288-dmc-sram.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 621,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2014-12-16T02:20:31Z",
+      "side": 1,
+      "message": "nit: extra newline",
+      "revId": "92e6fde95b24f502f1c3215337a50b2180b4454e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "041da64d_434a0623",
+        "filename": "arch/arm/mach-rockchip/embedded/rk3288-dmc-sram.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 627,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2014-12-16T02:20:31Z",
+      "side": 1,
+      "message": "use u64 instead of uint64_t",
+      "revId": "92e6fde95b24f502f1c3215337a50b2180b4454e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "041da64d_63c2a231",
+        "filename": "arch/arm/mach-rockchip/embedded/rk3288_sram.lds",
+        "patchSetId": 3
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2014-12-16T02:20:31Z",
+      "side": 1,
+      "message": "This shouldn\u0027t be included in the commit.  In fact, this .lds should be in the .gitignore.",
+      "revId": "92e6fde95b24f502f1c3215337a50b2180b4454e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "041da64d_a392da35",
+        "filename": "arch/arm/mach-rockchip/embedded/sram_delay.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2014-12-16T02:20:31Z",
+      "side": 1,
+      "message": "This is already #included above.",
+      "revId": "92e6fde95b24f502f1c3215337a50b2180b4454e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "041da64d_e38cd219",
+        "filename": "include/soc/rockchip/rk3288-dmc-sram.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2014-12-16T02:20:31Z",
+      "side": 1,
+      "message": "nit: comment style, here and below",
+      "revId": "92e6fde95b24f502f1c3215337a50b2180b4454e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c1ec607c_0116ca41",
+        "filename": "include/soc/rockchip/rk3288-dmc-sram.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 221,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2014-12-16T02:20:31Z",
+      "side": 1,
+      "message": "Why is this exported?",
+      "revId": "92e6fde95b24f502f1c3215337a50b2180b4454e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
