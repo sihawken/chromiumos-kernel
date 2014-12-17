@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "01ccb852_5ae9493c",
+        "filename": "drivers/acpi/scan.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1848,
+      "author": {
+        "id": 1002983
+      },
+      "writtenOn": "2014-12-17T01:59:47Z",
+      "side": 1,
+      "message": "nit: Add braces since this is multi-line.",
+      "revId": "25c1361089ee329355cced03aae914add7d24ca8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
