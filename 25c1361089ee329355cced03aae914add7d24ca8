@@ -16,6 +16,24 @@
       "revId": "25c1361089ee329355cced03aae914add7d24ca8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "21a8dc5a_ea038334",
+        "filename": "drivers/acpi/scan.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1848,
+      "author": {
+        "id": 1001880
+      },
+      "writtenOn": "2014-12-17T02:15:25Z",
+      "side": 1,
+      "message": "I found instances of both ways in the kernel, so I have no preference.",
+      "parentUuid": "01ccb852_5ae9493c",
+      "revId": "25c1361089ee329355cced03aae914add7d24ca8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
