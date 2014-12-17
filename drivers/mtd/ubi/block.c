@@ -596,10 +596,11 @@ static int __init ubiblock_create_from_param(void)
 
 		desc = open_volume_desc(p->name, p->ubi_num, p->vol_id);
 		if (IS_ERR(desc)) {
-			ubi_err("block: can't open volume, err=%ld\n",
-				PTR_ERR(desc));
+			ubi_err(
+				"block: can't open volume on ubi%d_%d, err=%ld",
+				p->ubi_num, p->vol_id, PTR_ERR(desc));
 			ret = PTR_ERR(desc);
-			break;
+			continue;
 		}
 
 		ubi_get_volume_info(desc, &vi);
@@ -607,9 +608,10 @@ static int __init ubiblock_create_from_param(void)
 
 		ret = ubiblock_create(&vi);
 		if (ret) {
-			ubi_err("block: can't add '%s' volume, err=%d\n",
-				vi.name, ret);
-			break;
+			ubi_err(
+				"block: can't add '%s' volume on ubi%d_%d, err=%d",
+				vi.name, p->ubi_num, p->vol_id, ret);
+			continue;
 		}
 	}
 	return ret;
