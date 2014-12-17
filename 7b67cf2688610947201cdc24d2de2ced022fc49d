@@ -1,0 +1,84 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "21e9bccf_3c367189",
+        "filename": "drivers/spi/spi-qup.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 383,
+      "author": {
+        "id": 1000066
+      },
+      "writtenOn": "2014-12-17T23:47:16Z",
+      "side": 1,
+      "message": "This line appears not to do anything.  rx_align is later overwritten.  Now that the rx_dummy_dma code is removed, we can remove this line.",
+      "revId": "7b67cf2688610947201cdc24d2de2ced022fc49d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "812508f1_dbe3d3d6",
+        "filename": "drivers/spi/spi-qup.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 399,
+      "author": {
+        "id": 1000066
+      },
+      "writtenOn": "2014-12-17T23:47:16Z",
+      "side": 1,
+      "message": "It looks like we 0 out some space that we immediately copy into.  Can we change this to: memset(in_blk_size+tx_align, 0, out_blk_sz-tx_align)?",
+      "range": {
+        "startLine": 399,
+        "startChar": 22,
+        "endLine": 399,
+        "endChar": 27
+      },
+      "revId": "7b67cf2688610947201cdc24d2de2ced022fc49d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "812508f1_76dd9eed",
+        "filename": "drivers/spi/spi-qup.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 675,
+      "author": {
+        "id": 1000066
+      },
+      "writtenOn": "2014-12-17T23:47:16Z",
+      "side": 1,
+      "message": "I assume this is a tuning value that selects DMA if the xfer length is enough to outweigh the cost of setting DMA up.  Right?",
+      "range": {
+        "startLine": 675,
+        "startChar": 7,
+        "endLine": 675,
+        "endChar": 9
+      },
+      "revId": "7b67cf2688610947201cdc24d2de2ced022fc49d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "01e678ff_3bbf5785",
+        "filename": "drivers/spi/spi-qup.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1129,
+      "author": {
+        "id": 1000066
+      },
+      "writtenOn": "2014-12-17T23:47:16Z",
+      "side": 1,
+      "message": "Line formatting: Put \"in_blk_sz + out_blk_sz\" on the second line and the last couple parameters on the third line.  Align with tabs and spaces the \"controller-\u003edev\" parts of the 2nd and 3rd lines with the 1st.",
+      "revId": "7b67cf2688610947201cdc24d2de2ced022fc49d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
