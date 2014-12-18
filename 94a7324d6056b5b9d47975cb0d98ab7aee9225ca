@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e197a45c_88fcbb44",
+        "filename": "drivers/net/phy/ar8216.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1603,
+      "author": {
+        "id": 1112825
+      },
+      "writtenOn": "2014-12-18T20:34:35Z",
+      "side": 1,
+      "message": "\u003e\u003d",
+      "revId": "94a7324d6056b5b9d47975cb0d98ab7aee9225ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
