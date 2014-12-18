@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "c1eaa0ee_b40b4e18",
+        "filename": "arch/arm/mach-rockchip/embedded/rk3288-dmc-sram.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 829,
+      "author": {
+        "id": 1001880
+      },
+      "writtenOn": "2014-12-18T23:53:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e126c4f7_0a0d1bdd",
+      "revId": "28c1dc011e119a8f37044956efa45186852e97dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c12b80c1_ecc38333",
         "filename": "arch/arm/mach-rockchip/embedded/rk3288-dmc-sram.c",
         "patchSetId": 4
@@ -30,6 +48,24 @@
       "writtenOn": "2014-12-17T19:42:37Z",
       "side": 1,
       "message": "static? applies to the below functions that are part of rockchip_dmc_sram params as well.",
+      "revId": "28c1dc011e119a8f37044956efa45186852e97dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c1eaa0ee_94104a47",
+        "filename": "arch/arm/mach-rockchip/embedded/rk3288-dmc-sram.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 845,
+      "author": {
+        "id": 1001880
+      },
+      "writtenOn": "2014-12-18T23:53:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c12b80c1_ecc38333",
       "revId": "28c1dc011e119a8f37044956efa45186852e97dd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
