@@ -33,6 +33,24 @@
       "revId": "d9fd2522e061f1bb2e8acc81a4c47de0b1860b51",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "81a8a891_2fcf29bf",
+        "filename": "drivers/net/phy/ar8216.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1609,
+      "author": {
+        "id": 1110874
+      },
+      "writtenOn": "2014-12-18T04:18:04Z",
+      "side": 1,
+      "message": "port should be implicitly bound checked by for_each_set_bit.\n\nIn include/linux/bitops.h (l.227):\n\n #define for_each_set_bit(bit, addr, size) \\\n        for ((bit) \u003d find_first_bit((addr), (size));            \\\n             (bit) \u003c (size);                                    \\\n             (bit) \u003d find_next_bit((addr), (size), (bit) + 1))",
+      "parentUuid": "81e0a8b0_2f40c962",
+      "revId": "d9fd2522e061f1bb2e8acc81a4c47de0b1860b51",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
