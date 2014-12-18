@@ -169,10 +169,7 @@ void rk3288_vpu_h264d_run(struct rk3288_vpu_ctx *ctx)
 		while (max_frame_num >> frame_num_len)
 		    frame_num_len++;
 		frame_num_len--;
-		RK3288_REGS_WRITE(regs, HWIF_FRAMENUM_LEN,
-			frame_num_len);
-		vpu_debug(7, "reg%02d bit %02d HWIF_FRAMENUM_LEN %d\n",
-			HWIF_FRAMENUM_LEN_BASE,HWIF_FRAMENUM_LEN_LSB,frame_num_len);
+		RK3288_REGS_WRITE(regs, HWIF_FRAMENUM_LEN, frame_num_len);
 	}
 	RK3288_REGS_WRITE(regs, HWIF_PIC_MB_WIDTH,
 		sps->pic_width_in_mbs_minus1 + 1);
@@ -193,26 +190,21 @@ void rk3288_vpu_h264d_run(struct rk3288_vpu_ctx *ctx)
 	RK3288_REGS_WRITE(regs, HWIF_INIT_QP, pps->pic_init_qp_minus26 + 26);
 	RK3288_REGS_WRITE(regs, HWIF_CH_QP_OFFSET,
 		pps->chroma_qp_index_offset);
-	RK3288_REGS_WRITE(regs, HWIF_CH_QP_OFFSET2, pps->second_chroma_qp_index_offset);
+	RK3288_REGS_WRITE(regs, HWIF_CH_QP_OFFSET2,
+		pps->second_chroma_qp_index_offset);
 
 
-	RK3288_REGS_WRITE(regs, HWIF_FILT_CTRL_PRES, deblocking_filter_control_present_flag);
-	RK3288_REGS_WRITE(regs, HWIF_CONST_INTRA_E, constrained_intra_pred_flag);
-	RK3288_REGS_WRITE(regs, HWIF_RDPIC_CNT_PRES, redundant_pic_cnt_present_flag);
-	RK3288_REGS_WRITE(regs, HWIF_8X8TRANS_FLAG_E, transform_8x8_mode_flag);
-	RK3288_REGS_WRITE(regs, HWIF_TYPE1_QUANT_E, pic_scaling_matrix_present_flag);
+	RK3288_REGS_WRITE(regs, HWIF_FILT_CTRL_PRES,
+		deblocking_filter_control_present_flag);
+	RK3288_REGS_WRITE(regs, HWIF_CONST_INTRA_E,
+		constrained_intra_pred_flag);
+	RK3288_REGS_WRITE(regs, HWIF_RDPIC_CNT_PRES,
+		redundant_pic_cnt_present_flag);
+	RK3288_REGS_WRITE(regs, HWIF_8X8TRANS_FLAG_E,
+		transform_8x8_mode_flag);
+	RK3288_REGS_WRITE(regs, HWIF_TYPE1_QUANT_E,
+		pic_scaling_matrix_present_flag);
 
-	/*
-	 TODO, we need three table in dec_param.
-	for (i = 0; i < 17; i++) {
-		vpu_debug(3, "poc [%02d]: %08x %08x\n", i,
-			dec_param->pri_tbls.poc[i*2+0],
-			dec_param->pri_tbls.poc[i*2+1]);
-	}
-
-	memcpy(ctx->hw.h264d.priv_tbl_buf, &dec_param->pri_tbls,
-		sizeof(struct rk3288_vpu_h264d_priv_tbl));
-	*/
 	/* TODO: copy cabac table to tbl->cabac_table */
 	for (i = 0; i < 16; i++) {
 		tbl->poc[i*2+0] = pics[i].top_field_order_cnt;
@@ -221,9 +213,8 @@ void rk3288_vpu_h264d_run(struct rk3288_vpu_ctx *ctx)
 			tbl->poc[i*2+0], tbl->poc[i*2+1]);
 	}
 
-	/* TODO: here we should add current frame's poc in 30/31 */
-	tbl->poc[32] = 0;
-	tbl->poc[33] = 0;
+	tbl->poc[32] = dec_param->top_field_order_cnt;
+	tbl->poc[33] = dec_param->bottom_field_order_cnt;
 
 	memcpy(tbl->scaling_list, scaling, sizeof(tbl->scaling_list));
 
@@ -272,8 +263,6 @@ void rk3288_vpu_h264d_run(struct rk3288_vpu_ctx *ctx)
 		(mb_adaptive_frame_field_flag|| field_pic_flag));
 	RK3288_REGS_WRITE(regs, HWIF_PIC_FIELDMODE_E,
 		field_pic_flag);
-	vpu_debug(7, "reg%02d bit %02d HWIF_PIC_FIELDMODE_E %d\n",
-		HWIF_PIC_FIELDMODE_E_BASE,HWIF_PIC_FIELDMODE_E_LSB, field_pic_flag);
 
 	RK3288_REGS_WRITE(regs, HWIF_PIC_TOPFIELD_E,
 		!bottom_field_flag);
@@ -282,10 +271,9 @@ void rk3288_vpu_h264d_run(struct rk3288_vpu_ctx *ctx)
 	RK3288_REGS_WRITE(regs, HWIF_IDR_PIC_ID,
 		slice->idr_pic_id);
 	RK3288_REGS_WRITE(regs, HWIF_REFPIC_MK_LEN,
-		slice->dec_ref_pic_marking_bitsize);
-	/* TODO: need poc bitsize */
+		slice->dec_ref_pic_marking_bit_size);
 	RK3288_REGS_WRITE(regs, HWIF_POC_LENGTH,
-		8/* slice->dec_poc_bitsize */);
+		slice->pic_order_cnt_bit_size);
 
 	/* memory info */
 	/* TODO RK3288_REGS_WRITE(regs, HWIF_START_CODE_E,
