@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "a1a3ecb1_d08b9c42",
+        "filename": "drivers/clk/rockchip/dmc-sync.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1001880
+      },
+      "writtenOn": "2014-12-18T06:11:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c1ec607c_e121a63a",
+      "revId": "b5c58848622038854b824e7411319056c3276b98",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c1ec607c_a1783e2d",
         "filename": "drivers/clk/rockchip/dmc-sync.c",
         "patchSetId": 13
@@ -30,6 +48,24 @@
       "writtenOn": "2014-12-16T04:50:45Z",
       "side": 1,
       "message": "Instead of having this {inc,dec}_wait interface, could whatever\u0027s using this just register/unregister their notifier?",
+      "revId": "b5c58848622038854b824e7411319056c3276b98",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "01bf58c3_539fa46e",
+        "filename": "drivers/clk/rockchip/dmc-sync.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1001880
+      },
+      "writtenOn": "2014-12-18T06:11:40Z",
+      "side": 1,
+      "message": "Dan agreed on this in the changes in rockchip vop.\nDone.",
+      "parentUuid": "c1ec607c_a1783e2d",
       "revId": "b5c58848622038854b824e7411319056c3276b98",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "01bf58c3_93985c85",
+        "filename": "drivers/clk/rockchip/dmc-sync.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1001880
+      },
+      "writtenOn": "2014-12-18T06:11:40Z",
+      "side": 1,
+      "message": "We\u0027re going to call these in vop if the vblank time isn\u0027t long enough for an external display. I need to check with Dan on how to do that and see if we will even need that.",
+      "parentUuid": "c1ec607c_c17b4229",
+      "revId": "b5c58848622038854b824e7411319056c3276b98",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e1e7a492_08b02bff",
         "filename": "drivers/clk/rockchip/dmc-sync.c",
         "patchSetId": 13
@@ -64,6 +118,24 @@
       "writtenOn": "2014-12-16T04:50:45Z",
       "side": 1,
       "message": "EXPORT_SYMBOL_GPL()? And for unregister too?",
+      "revId": "b5c58848622038854b824e7411319056c3276b98",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "21c29c57_d438fcbf",
+        "filename": "drivers/clk/rockchip/dmc-sync.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1001880
+      },
+      "writtenOn": "2014-12-18T06:11:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e1e7a492_08b02bff",
       "revId": "b5c58848622038854b824e7411319056c3276b98",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
