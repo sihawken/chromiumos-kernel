@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "c12b80c1_126272aa",
+        "filename": "drivers/spi/spi-qup.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 383,
+      "author": {
+        "id": 1116380
+      },
+      "writtenOn": "2014-12-18T03:34:57Z",
+      "side": 1,
+      "message": "yeah I missed this.  I\u0027ll clean this up in upstream submission.",
+      "parentUuid": "21e9bccf_3c367189",
+      "revId": "7b67cf2688610947201cdc24d2de2ced022fc49d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "812508f1_dbe3d3d6",
         "filename": "drivers/spi/spi-qup.c",
         "patchSetId": 2
@@ -36,6 +54,24 @@
         "endLine": 399,
         "endChar": 27
       },
+      "revId": "7b67cf2688610947201cdc24d2de2ced022fc49d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e126c4f7_6d0cb130",
+        "filename": "drivers/spi/spi-qup.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 399,
+      "author": {
+        "id": 1116380
+      },
+      "writtenOn": "2014-12-18T03:34:57Z",
+      "side": 1,
+      "message": "yeah I went for the nuclear option.  should relax this to only zero out the parts that are not covered by the next memcpy.",
+      "parentUuid": "812508f1_dbe3d3d6",
       "revId": "7b67cf2688610947201cdc24d2de2ced022fc49d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -65,6 +101,24 @@
     },
     {
       "key": {
+        "uuid": "c12b80c1_b250c6d5",
+        "filename": "drivers/spi/spi-qup.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 675,
+      "author": {
+        "id": 1116380
+      },
+      "writtenOn": "2014-12-18T03:34:57Z",
+      "side": 1,
+      "message": "Yes.  It has to be at least 17 bytes to even think about DMA due to the funky partial block transfers and crci stuff.  And setting up the dma and doing the cache ops has a cost to it.",
+      "parentUuid": "812508f1_76dd9eed",
+      "revId": "7b67cf2688610947201cdc24d2de2ced022fc49d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "01e678ff_3bbf5785",
         "filename": "drivers/spi/spi-qup.c",
         "patchSetId": 2
@@ -76,6 +130,24 @@
       "writtenOn": "2014-12-17T23:47:16Z",
       "side": 1,
       "message": "Line formatting: Put \"in_blk_sz + out_blk_sz\" on the second line and the last couple parameters on the third line.  Align with tabs and spaces the \"controller-\u003edev\" parts of the 2nd and 3rd lines with the 1st.",
+      "revId": "7b67cf2688610947201cdc24d2de2ced022fc49d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c12b80c1_f24a3e1f",
+        "filename": "drivers/spi/spi-qup.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1129,
+      "author": {
+        "id": 1116380
+      },
+      "writtenOn": "2014-12-18T03:34:57Z",
+      "side": 1,
+      "message": "not sure how this happened.  It\u0027ll get fixed in the upstream submission.",
+      "parentUuid": "01e678ff_3bbf5785",
       "revId": "7b67cf2688610947201cdc24d2de2ced022fc49d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
