@@ -16,6 +16,24 @@
       "revId": "a8f9293dfbba6b2572439506717f98da4b7a21b0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "017cb82c_4bed85c4",
+        "filename": "drivers/clk/tegra/clk-tegra-periph.c",
+        "patchSetId": 19
+      },
+      "lineNbr": 479,
+      "author": {
+        "id": 1000315
+      },
+      "writtenOn": "2014-12-19T23:29:45Z",
+      "side": 0,
+      "message": "Yeah, you\u0027re right.  This patch started as adding missing clocks, but grew to be missing and incorrectly specified clocks as well.  I\u0027ll modify the commit message to reflect this.",
+      "parentUuid": "0194b84f_ab030935",
+      "revId": "a8f9293dfbba6b2572439506717f98da4b7a21b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
