@@ -1112,16 +1112,21 @@ static int brcmf_ops_sdio_suspend(struct device *dev)
 		return -EINVAL;
 	}
 
+	/* disable watchdog */
+	brcmf_sdio_wd_timer(sdiodev->bus, 0);
+
+	/* assure no low-level sdio activity */
+	sdio_claim_host(sdiodev->func[1]);
 	atomic_set(&sdiodev->suspend, true);
 
 	ret = sdio_set_host_pm_flags(sdiodev->func[1], MMC_PM_KEEP_POWER);
 	if (ret) {
 		brcmf_err("Failed to set pm_flags\n");
+		brcmf_sdio_wd_timer(sdiodev->bus, BRCMF_WD_POLL_MS);
 		atomic_set(&sdiodev->suspend, false);
-		return ret;
 	}
 
-	brcmf_sdio_wd_timer(sdiodev->bus, 0);
+	sdio_release_host(sdiodev->func[1]);
 
 	return ret;
 }
