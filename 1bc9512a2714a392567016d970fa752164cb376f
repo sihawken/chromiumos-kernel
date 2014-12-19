@@ -138,6 +138,40 @@
     },
     {
       "key": {
+        "uuid": "811b4806_d7011cfc",
+        "filename": "drivers/media/platform/soc_camera/tegra_camera/common.c",
+        "patchSetId": 21
+      },
+      "lineNbr": 534,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2014-12-19T10:00:22Z",
+      "side": 1,
+      "message": "I wonder if you shouldn\u0027t consider adding an inline helper,  such as queue_to_icd() to do this, because this operation seems to be needed in almost any of vb2 callbacks.",
+      "revId": "1bc9512a2714a392567016d970fa752164cb376f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "811b4806_970ba418",
+        "filename": "drivers/media/platform/soc_camera/tegra_camera/common.c",
+        "patchSetId": 21
+      },
+      "lineNbr": 542,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2014-12-19T10:00:22Z",
+      "side": 1,
+      "message": "Wouldn\u0027t using list_for_each_entry_safe() here simplify the code a bit?",
+      "revId": "1bc9512a2714a392567016d970fa752164cb376f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e1824418_6a5cb7f1",
         "filename": "drivers/media/platform/soc_camera/tegra_camera/common.c",
         "patchSetId": 21
@@ -149,6 +183,23 @@
       "writtenOn": "2014-12-18T08:55:06Z",
       "side": 1,
       "message": "nit: Couldn\u0027t it be a single line comment like for _remove_device() below?",
+      "revId": "1bc9512a2714a392567016d970fa752164cb376f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "811b4806_57074c43",
+        "filename": "drivers/media/platform/soc_camera/tegra_camera/common.c",
+        "patchSetId": 21
+      },
+      "lineNbr": 668,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2014-12-19T10:00:22Z",
+      "side": 1,
+      "message": "To avoid duplicating this code for every case, maybe you could make the formats array already use the soc_camera_format_xlate struct. Then for all the Bayer formats you could just use the same code to scan the array for matching MBUS format, instead of FourCC.\n\ne.g.\n\ncase V4L2...SBGGR8_1X8:\n...\ncase V4L2...SRGGB10_1X10:\n        for (k \u003d 0; k \u003c ARRAY_SIZE(tegra_camera_bayer_formats); k++)\n                if (tegra_camera_bayer_formats[k].mbus \u003d\u003d code)\n                        break;",
       "revId": "1bc9512a2714a392567016d970fa752164cb376f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
