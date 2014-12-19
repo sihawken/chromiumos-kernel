@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c121c032_19c4ab3b",
+        "filename": "drivers/media/platform/rk3288-vpu/rk3288_vpu_dec.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 201,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2014-12-19T06:26:49Z",
+      "side": 1,
+      "message": "I think we should use dev-\u003epdev-\u003edev.driver-\u003ename here instead of dev-\u003epdev-\u003ename.\n\nAlso it might not be a bad idea to replace strncpy() with strlcpy(), which handles fixed size buffers in a safer way.\n\nSimilar comments for vidioc_querycap() in rk3288_vpu_enc.c.",
+      "revId": "5d8ff2230fd887828f1c78ebb7fb90e5c137edde",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
