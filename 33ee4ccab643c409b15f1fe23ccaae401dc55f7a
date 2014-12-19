@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a18bec6e_705870cb",
+        "filename": "arch/arm/mach-rockchip/embedded/rk3288-dmc-sram.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2014-12-19T17:36:47Z",
+      "side": 1,
+      "message": "Nit: you have nice CH_MAX define you use everywhere but here.",
+      "revId": "33ee4ccab643c409b15f1fe23ccaae401dc55f7a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6102d48e_2c3b970c",
+        "filename": "arch/arm/mach-rockchip/embedded/rk3288-dmc-sram.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 958,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2014-12-19T17:36:47Z",
+      "side": 1,
+      "message": "CH_MAX here as well?",
+      "revId": "33ee4ccab643c409b15f1fe23ccaae401dc55f7a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6102d48e_cced234a",
+        "filename": "arch/arm/mach-rockchip/embedded/sram_delay.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2014-12-19T17:36:47Z",
+      "side": 1,
+      "message": "Why the duplicate include?",
+      "revId": "33ee4ccab643c409b15f1fe23ccaae401dc55f7a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a18bec6e_107c8420",
+        "filename": "include/soc/rockchip/rk3288-dmc-sram.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 184,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2014-12-19T17:36:47Z",
+      "side": 1,
+      "message": "Nit: comments is hard to read. Maybe change to \"... either own the registers or access them with all interrupts disabled ...\"",
+      "revId": "33ee4ccab643c409b15f1fe23ccaae401dc55f7a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
