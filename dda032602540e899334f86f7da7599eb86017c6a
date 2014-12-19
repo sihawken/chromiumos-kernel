@@ -16,6 +16,24 @@
       "revId": "dda032602540e899334f86f7da7599eb86017c6a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a18bec6e_b9000375",
+        "filename": "drivers/clk/rockchip/dmc-sync.c",
+        "patchSetId": 17
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1001903
+      },
+      "writtenOn": "2014-12-19T20:57:59Z",
+      "side": 1,
+      "message": "See the latest version of the devfreq driver. We need to to turn off ddr freq when we have more than one display.",
+      "parentUuid": "8190a89a_efa9e195",
+      "revId": "dda032602540e899334f86f7da7599eb86017c6a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
