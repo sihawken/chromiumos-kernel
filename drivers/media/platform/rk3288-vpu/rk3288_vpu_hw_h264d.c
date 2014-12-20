@@ -61,6 +61,39 @@ static void regs_write_lists(u32 *regs, const uint8_t *listP,
 		RK3288_REGS_WR(regs, regs_list1[i][0], regs_list1[i][1],
 				regs_list1[i][2], list1[i*2]);
 	}
+	vpu_debug(2, "listP:\n");
+	vpu_debug(2, "%02x %02x %02x %02x %02x %02x %02x %02x %02x %02x %02x %02x %02x %02x %02x %02x\n",
+		listP[ 0], listP[ 1], listP[ 2], listP[ 3],
+		listP[ 4], listP[ 5], listP[ 6], listP[ 7],
+		listP[ 8], listP[ 9], listP[10], listP[11],
+		listP[12], listP[13], listP[14], listP[15]);
+	vpu_debug(2, "%02x %02x %02x %02x %02x %02x %02x %02x %02x %02x %02x %02x %02x %02x %02x %02x\n",
+		listP[16], listP[17], listP[18], listP[19],
+		listP[20], listP[21], listP[22], listP[23],
+		listP[24], listP[25], listP[26], listP[27],
+		listP[28], listP[29], listP[30], listP[31]);
+	vpu_debug(2, "list0:\n");
+	vpu_debug(2, "%02x %02x %02x %02x %02x %02x %02x %02x %02x %02x %02x %02x %02x %02x %02x %02x\n",
+		list0[ 0], list0[ 1], list0[ 2], list0[ 3],
+		list0[ 4], list0[ 5], list0[ 6], list0[ 7],
+		list0[ 8], list0[ 9], list0[10], list0[11],
+		list0[12], list0[13], list0[14], list0[15]);
+	vpu_debug(2, "%02x %02x %02x %02x %02x %02x %02x %02x %02x %02x %02x %02x %02x %02x %02x %02x\n",
+		list0[16], list0[17], list0[18], list0[19],
+		list0[20], list0[21], list0[22], list0[23],
+		list0[24], list0[25], list0[26], list0[27],
+		list0[28], list0[29], list0[30], list0[31]);
+	vpu_debug(2, "list1:\n");
+	vpu_debug(2, "%02x %02x %02x %02x %02x %02x %02x %02x %02x %02x %02x %02x %02x %02x %02x %02x\n",
+		list1[ 0], list1[ 1], list1[ 2], list1[ 3],
+		list1[ 4], list1[ 5], list1[ 6], list1[ 7],
+		list1[ 8], list1[ 9], list1[10], list1[11],
+		list1[12], list1[13], list1[14], list1[15]);
+	vpu_debug(2, "%02x %02x %02x %02x %02x %02x %02x %02x %02x %02x %02x %02x %02x %02x %02x %02x\n",
+		list1[16], list1[17], list1[18], list1[19],
+		list1[20], list1[21], list1[22], list1[23],
+		list1[24], list1[25], list1[26], list1[27],
+		list1[28], list1[29], list1[30], list1[31]);
 }
 
 #define REGS_REF_BASE_VALUES(index) \
@@ -411,10 +444,14 @@ void rk3288_vpu_h264d_run(struct rk3288_vpu_ctx *ctx)
 	for (i = 0; i < 16; i++) {
 		tbl->poc[i*2+0] = pics[i].top_field_order_cnt;
 		tbl->poc[i*2+1] = pics[i].bottom_field_order_cnt;
+		vpu_debug(2, "poc [%02d]: %08x %08x\n", i,
+			tbl->poc[i*2+0], tbl->poc[i*2+1]);
 	}
 
 	tbl->poc[32] = dec_param->top_field_order_cnt;
 	tbl->poc[33] = dec_param->bottom_field_order_cnt;
+	vpu_debug(2, "poc curr: %08x %08x\n", i,
+		tbl->poc[32], tbl->poc[33]);
 
 	memcpy(tbl->scaling_list, scaling, sizeof(tbl->scaling_list));
 
@@ -539,8 +576,12 @@ void rk3288_vpu_h264d_run(struct rk3288_vpu_ctx *ctx)
 		struct vb2_buffer *buf;
 
 		if (pics[i].flags & V4L2_H264_DPB_ENTRY_FLAG_ACTIVE) {
+			vpu_debug(2, "pic[%02d] index %2d valid   poc %2d\n",
+				i, pics[i].buf_index, pics[i].top_field_order_cnt);
 			buf = ctx->dst_bufs[pics[i].buf_index].b;
 		} else {
+			vpu_debug(2, "pic[%02d] index %2d invalid poc %2d\n",
+				i, pics[i].buf_index, pics[i].top_field_order_cnt);
 			buf = ctx->run.dst->b;
 		}
 
@@ -548,6 +589,7 @@ void rk3288_vpu_h264d_run(struct rk3288_vpu_ctx *ctx)
 				regs_ref_base[i][1], regs_ref_base[i][2],
 				vb2_dma_contig_plane_dma_addr(buf, 0));
 	}
+	vpu_debug(2, "pic dest index %d\n", ctx->run.dst->b->v4l2_buf.index);
 
 	RK3288_REGS_WRITE(regs, HWIF_STREAM_LEN,
 				vb2_get_plane_payload(ctx->run.src->b, 0) +
