@@ -53,13 +53,13 @@ static void regs_write_lists(u32 *regs, const uint8_t *listP,
 		const uint8_t *list0, const uint8_t *list1)
 {
 	int i = 0;
-	for(; i < 16; i++) {
+	for(i = 0; i < 16; i++) {
 		RK3288_REGS_WR(regs, regs_listP[i][0], regs_listP[i][1],
-				regs_listP[i][2], listP[i]);
+				regs_listP[i][2], listP[i*2]);
 		RK3288_REGS_WR(regs, regs_list0[i][0], regs_list0[i][1],
-				regs_list0[i][2], list0[i]);
+				regs_list0[i][2], list0[i*2]);
 		RK3288_REGS_WR(regs, regs_list1[i][0], regs_list1[i][1],
-				regs_list1[i][2], list1[i]);
+				regs_list1[i][2], list1[i*2]);
 	}
 }
 
@@ -249,6 +249,8 @@ int rk3288_vpu_h264d_init(struct rk3288_vpu_ctx *ctx)
 	ctx->hw.h264d.stream_buf = dma_alloc_coherent(vpu->dev,
 		SZ_512K, &ctx->hw.h264d.stream_buf_dma, GFP_KERNEL);
 	ctx->hw.h264d.frame_count = 0;
+	ctx->hw.h264d.record_idx  = 0;
+	memset(ctx->hw.h264d.unreferened_poc, 0xff, sizeof(ctx->hw.h264d.unreferened_poc));
 	return 0;
 }
 
@@ -279,7 +281,7 @@ void rk3288_vpu_h264d_run(struct rk3288_vpu_ctx *ctx)
 	const struct v4l2_ctrl_h264_scaling_matrix *scaling = ctx->run.h264d.scaling_matrix;
 	const struct v4l2_ctrl_h264_slice_param *slice = ctx->run.h264d.slice_param;
 	const struct v4l2_ctrl_h264_decode_param *dec_param = ctx->run.h264d.decode_param;
-	const struct v4l2_h264_dpb_entry *pics = dec_param->dpb;
+	struct v4l2_h264_dpb_entry *pics = dec_param->dpb;
 
 	u32 regs[REG_NUM_9190_DEC_PP];
 	u8 frame_mbs_only_flag = (sps->flags & V4L2_H264_SPS_FLAG_FRAME_MBS_ONLY) ? 1 : 0;
@@ -294,7 +296,42 @@ void rk3288_vpu_h264d_run(struct rk3288_vpu_ctx *ctx)
 	u8 pic_scaling_matrix_present_flag = (pps->flags & V4L2_H264_PPS_FLAG_PIC_SCALING_MATRIX_PRESENT) ? 1 : 0;
 	u8 field_pic_flag = (slice->flags & V4L2_SLICE_FLAG_FIELD_PIC) ? 1 : 0;
 	u8 bottom_field_flag = (slice->flags & V4L2_SLICE_FLAG_BOTTOM_FIELD) ? 1 : 0;
+	u8 listP[16], list0[16], list1[16];
+	u16 pocs[16];
+
+	vpu_debug(2, "frame %4d ref_idc %d start decoding\n",
+		ctx->hw.h264d.frame_count, dec_param->nal_ref_idc);
+	ctx->hw.h264d.frame_count++;
+
 	memset(regs, 0, sizeof(regs));
+
+#if 0
+	/* scan and mark unreference frame */
+	for (i = 0; i < 16; i++) {
+		u16 poc = pics[i].top_field_order_cnt;
+		if (pics[i].flags & V4L2_H264_DPB_ENTRY_FLAG_ACTIVE) {
+			u32 j;
+			for (j = 0; j < 16; j++) {
+				if (poc == ctx->hw.h264d.unreferened_poc[j]) {
+					pics[i].flags &= ~V4L2_H264_DPB_ENTRY_FLAG_ACTIVE;
+					vpu_debug(2, "remove poc %d\n", poc);
+					break;
+				}
+			}
+		}
+		if (pics[i].flags & V4L2_H264_DPB_ENTRY_FLAG_ACTIVE) {
+			pocs[i] = poc;
+		} else {
+			pocs[i] = (u16)-1;
+		}
+	}
+	for (i = 0; i < 16; i++) {
+		listP[i] = list0[i] = list1[i] = i;
+	}
+	for (i = 0; i < 16; i++) {
+	}
+#endif
+
 	/* hardware basic info init */
 	RK3288_REGS_WRITE(regs, HWIF_DEC_TIMEOUT_E, 		1);
 	RK3288_REGS_WRITE(regs, HWIF_DEC_OUT_ENDIAN, 		1);
@@ -374,8 +411,6 @@ void rk3288_vpu_h264d_run(struct rk3288_vpu_ctx *ctx)
 	for (i = 0; i < 16; i++) {
 		tbl->poc[i*2+0] = pics[i].top_field_order_cnt;
 		tbl->poc[i*2+1] = pics[i].bottom_field_order_cnt;
-		vpu_debug(3, "poc [%02d]: %08x %08x\n", i,
-			tbl->poc[i*2+0], tbl->poc[i*2+1]);
 	}
 
 	tbl->poc[32] = dec_param->top_field_order_cnt;
@@ -383,8 +418,6 @@ void rk3288_vpu_h264d_run(struct rk3288_vpu_ctx *ctx)
 
 	memcpy(tbl->scaling_list, scaling, sizeof(tbl->scaling_list));
 
-	regs_write_lists(regs, dec_param->ref_pic_list_p0,
-		dec_param->ref_pic_list_b0, dec_param->ref_pic_list_b1);
 	/*
 	 * TODO: add longterm flag and valid flags to header
 	 */
@@ -505,10 +538,11 @@ void rk3288_vpu_h264d_run(struct rk3288_vpu_ctx *ctx)
 	for(i = 0; i < 16; i++) {
 		struct vb2_buffer *buf;
 
-		if (pics[i].flags & V4L2_H264_DPB_ENTRY_FLAG_ACTIVE)
+		if (pics[i].flags & V4L2_H264_DPB_ENTRY_FLAG_ACTIVE) {
 			buf = ctx->dst_bufs[pics[i].buf_index].b;
-		else
+		} else {
 			buf = ctx->run.dst->b;
+		}
 
 		RK3288_REGS_WR(regs, regs_ref_base[i][0],
 				regs_ref_base[i][1], regs_ref_base[i][2],
@@ -521,8 +555,8 @@ void rk3288_vpu_h264d_run(struct rk3288_vpu_ctx *ctx)
 	RK3288_REGS_WRITE(regs, HWIF_QTABLE_BASE,
 				ctx->hw.h264d.priv_tbl_buf_dma);
 
-	vpu_debug(2, "frame %4d start decoding\n", ctx->hw.h264d.frame_count);
-	ctx->hw.h264d.frame_count++;
+	regs_write_lists(regs, dec_param->ref_pic_list_p0,
+		dec_param->ref_pic_list_b0, dec_param->ref_pic_list_b1);
 
 	/* Start the hardware. */
 	rk3288_vpu_decode(ctx->dev, regs);

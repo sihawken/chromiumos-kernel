@@ -529,11 +529,11 @@ static int rk3288_vpu_mmap(struct file *filp, struct vm_area_struct *vma)
 	vpu_debug_enter();
 
 	if (offset < DST_QUEUE_OFF_BASE) {
-		vpu_debug(2, "mmaping source\n");
+		vpu_debug(9, "mmaping source\n");
 
 		ret = vb2_mmap(&ctx->vq_src, vma);
 	} else {		/* capture */
-		vpu_debug(2, "mmaping destination\n");
+		vpu_debug(9, "mmaping destination\n");
 
 		vma->vm_pgoff -= (DST_QUEUE_OFF_BASE >> PAGE_SHIFT);
 		ret = vb2_mmap(&ctx->vq_dst, vma);

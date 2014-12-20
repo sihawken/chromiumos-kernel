@@ -63,17 +63,17 @@ int rk3288_vpu_write(const char *file, void *buf, size_t size)
 
 /* Encoder registers. */
 #define VEPU_REG_INTERRUPT			0x004
-#define     VEPU_REG_INTERRUPT_DIS_BIT		BIT(1)
-#define     VEPU_REG_INTERRUPT_BIT		BIT(0)
+#define	VEPU_REG_INTERRUPT_DIS_BIT		BIT(1)
+#define	VEPU_REG_INTERRUPT_BIT			BIT(0)
 #define VEPU_REG_AXI_CTRL			0x008
-#define     VEPU_REG_AXI_CTRL_OUTPUT_SWAP16	BIT(15)
-#define     VEPU_REG_AXI_CTRL_INPUT_SWAP16	BIT(14)
-#define     VEPU_REG_AXI_CTRL_BURST_LEN(x)	((x) << 8)
-#define     VEPU_REG_AXI_CTRL_GATE_BIT		BIT(4)
-#define     VEPU_REG_AXI_CTRL_OUTPUT_SWAP32	BIT(3)
-#define     VEPU_REG_AXI_CTRL_INPUT_SWAP32	BIT(2)
-#define     VEPU_REG_AXI_CTRL_OUTPUT_SWAP8	BIT(1)
-#define     VEPU_REG_AXI_CTRL_INPUT_SWAP8	BIT(0)
+#define	VEPU_REG_AXI_CTRL_OUTPUT_SWAP16		BIT(15)
+#define	VEPU_REG_AXI_CTRL_INPUT_SWAP16		BIT(14)
+#define	VEPU_REG_AXI_CTRL_BURST_LEN(x)		((x) << 8)
+#define	VEPU_REG_AXI_CTRL_GATE_BIT		BIT(4)
+#define	VEPU_REG_AXI_CTRL_OUTPUT_SWAP32		BIT(3)
+#define	VEPU_REG_AXI_CTRL_INPUT_SWAP32		BIT(2)
+#define	VEPU_REG_AXI_CTRL_OUTPUT_SWAP8		BIT(1)
+#define	VEPU_REG_AXI_CTRL_INPUT_SWAP8		BIT(0)
 #define VEPU_REG_ADDR_OUTPUT_STREAM		0x014
 #define VEPU_REG_ADDR_OUTPUT_CTRL		0x018
 #define VEPU_REG_ADDR_REF_LUMA			0x01c
@@ -84,17 +84,17 @@ int rk3288_vpu_write(const char *file, void *buf, size_t size)
 #define VEPU_REG_ADDR_IN_CB			0x030
 #define VEPU_REG_ADDR_IN_CR			0x034
 #define VEPU_REG_ENC_CTRL			0x038
-#define     VEPU_REG_ENC_CTRL_NAL_MODE_BIT	BIT(29)
-#define     VEPU_REG_ENC_CTRL_WIDTH(w)		((w) << 19)
-#define     VEPU_REG_ENC_CTRL_HEIGHT(h)		((h) << 10)
-#define     VEPU_REG_ENC_CTRL_KEYFRAME_BIT	BIT(3)
-#define     VEPU_REG_ENC_CTRL_ENC_MODE_VP8	(0x1 << 1)
-#define     VEPU_REG_ENC_CTRL_EN_BIT		BIT(0)
+#define	VEPU_REG_ENC_CTRL_NAL_MODE_BIT		BIT(29)
+#define	VEPU_REG_ENC_CTRL_WIDTH(w)		((w) << 19)
+#define	VEPU_REG_ENC_CTRL_HEIGHT(h)		((h) << 10)
+#define	VEPU_REG_ENC_CTRL_KEYFRAME_BIT		BIT(3)
+#define	VEPU_REG_ENC_CTRL_ENC_MODE_VP8		(0x1 << 1)
+#define	VEPU_REG_ENC_CTRL_EN_BIT		BIT(0)
 #define VEPU_REG_IN_IMG_CTRL			0x03c
-#define     VEPU_REG_IN_IMG_CTRL_ROW_LEN(x)	((x) << 12)
-#define     VEPU_REG_IN_IMG_CTRL_OVRFLR_D4(x)	((x) << 10)
-#define     VEPU_REG_IN_IMG_CTRL_OVRFLB_D4(x)	((x) << 6)
-#define     VEPU_REG_IN_IMG_CTRL_FMT(x)		((x) << 2)
+#define	VEPU_REG_IN_IMG_CTRL_ROW_LEN(x)		((x) << 12)
+#define	VEPU_REG_IN_IMG_CTRL_OVRFLR_D4(x)	((x) << 10)
+#define	VEPU_REG_IN_IMG_CTRL_OVRFLB_D4(x)	((x) << 6)
+#define	VEPU_REG_IN_IMG_CTRL_FMT(x)		((x) << 2)
 #define VEPU_REG_ENC_CTRL0			0x040
 #define VEPU_REG_ENC_CTRL1			0x044
 #define VEPU_REG_ENC_CTRL2			0x048
@@ -114,8 +114,8 @@ int rk3288_vpu_write(const char *file, void *buf, size_t size)
 #define VEPU_REG_CHKPT_DELTA_QP			0x090
 #define VEPU_REG_VP8_CTRL0			0x090
 #define VEPU_REG_RLC_CTRL			0x094
-#define     VEPU_REG_RLC_CTRL_STR_OFFS_SHIFT	23
-#define     VEPU_REG_RLC_CTRL_STR_OFFS_MASK	(0x3f << 23)
+#define	VEPU_REG_RLC_CTRL_STR_OFFS_SHIFT	23
+#define	VEPU_REG_RLC_CTRL_STR_OFFS_MASK		(0x3f << 23)
 #define VEPU_REG_MB_CTRL			0x098
 #define VEPU_REG_ADDR_CABAC_TBL			0x0cc
 #define VEPU_REG_ADDR_MV_OUT			0x0d0
@@ -138,12 +138,12 @@ int rk3288_vpu_write(const char *file, void *buf, size_t size)
 #define VEPU_REG_VP8_LOOP_FLT_DELTA(i)		(0x288 + ((i) * 0x4))
 
 /* Decoder registers. */
-#define VDPU_REG_DEC_INTERRUPT			0x004
-#define     VDPU_REG_DEC_INTERRUPT_BIT		BIT(8)
-#define     VDPU_REG_DEC_INTERRUPT_DIS_BIT	BIT(4)
-#define     VDPU_REG_DEC_INTERRUPT_DEC_EN_BIT	BIT(0)
-#define VDPU_REG_AXI_CTRL			0x008
-#define     VDPU_REG_AXI_CTRL_GATE_BIT		BIT(10)
+#define	VDPU_REG_DEC_INTERRUPT			0x004
+#define	VDPU_REG_DEC_INTERRUPT_BIT		BIT(8)
+#define	VDPU_REG_DEC_INTERRUPT_DIS_BIT	BIT(4)
+#define	VDPU_REG_DEC_INTERRUPT_DEC_EN_BIT	BIT(0)
+#define	VDPU_REG_AXI_CTRL			0x008
+#define	VDPU_REG_AXI_CTRL_GATE_BIT		BIT(10)
 
 /* FIXME: Remove register-level abstraction and use writel() directly. */
 #define VPU_REG_EN_DEC				1
@@ -238,25 +238,25 @@ static int rk3288_vpu_identify(struct rk3288_vpu_dev *vpu)
 
 static void rk3288_vpu_power_on(struct rk3288_vpu_dev *vpu)
 {
-	vpu_debug(5, "power on\n");
+	vpu_debug_enter();
 
 	/* TODO: Clock gating. */
 
 	pm_runtime_get_sync(vpu->dev);
 
-	vpu_debug(5, "done\n");
+	vpu_debug_leave();
 }
 
 static void rk3288_vpu_power_off(struct rk3288_vpu_dev *vpu)
 {
-	vpu_debug(5, "power off\n");
+	vpu_debug_enter();
 
 	pm_runtime_mark_last_busy(vpu->dev);
 	pm_runtime_put_autosuspend(vpu->dev);
 
 	/* TODO: Clock gating. */
 
-	vpu_debug(5, "done\n");
+	vpu_debug_leave();
 }
 
 /*
@@ -290,15 +290,14 @@ static irqreturn_t vdpu_irq(int irq, void *dev_id)
 
 	writel(0, vpu->dec_base + VDPU_REG_DEC_INTERRUPT);
 
-	vpu_debug(1, "vdpu_irq status: %08x\n", status);
+	vpu_debug(3, "vdpu_irq status: %08x\n", status);
 
 	/* dump decode regs */
-	vpu_debug(3, "vdpu_irq, these regs will be return from hw:\n");
+	vpu_debug(6, "vdpu_irq, these regs will be return from hw:\n");
 	for (i = 0; i < vpu->variant->dec_reg_num; i++) {
-		vpu_debug(3, "MARK: get reg[%03d]: %08x\n",
+		vpu_debug(6, "MARK: get reg[%03d]: %08x\n",
 			i, readl(vpu->dec_base + i * 4));
 	}
-	vpu_debug(3, "\n");
 
 	if (status & VDPU_REG_DEC_INTERRUPT_BIT) {
 		rk3288_vpu_power_off(vpu);
@@ -330,14 +329,15 @@ void rk3288_vpu_decode(struct rk3288_vpu_dev *vpu, const u32 *regs)
 {
 	unsigned p, r;
 
+	vpu_debug(3, "rk3288_vpu_decode start\n");
+
 	rk3288_vpu_power_on(vpu);
 
 	/* dump decode regs */
-	vpu_debug(3, "rk3288_vpu_decode, these regs will be set to hw:\n");
+	vpu_debug(6, "rk3288_vpu_decode, these regs will be set to hw:\n");
 	for (p = 0; p < vpu->variant->dec_reg_num; p++) {
-		vpu_debug(3, "MARK: set reg[%03d]: %08x\n", p, regs[p]);
+		vpu_debug(6, "MARK: set reg[%03d]: %08x\n", p, regs[p]);
 	}
-	vpu_debug(3, "\n");
 
 	/* sizeof(u32) = 0x4 */
 	for (p = vpu->variant->dec_reg_num - 1,

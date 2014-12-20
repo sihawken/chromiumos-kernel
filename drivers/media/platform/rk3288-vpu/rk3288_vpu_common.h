@@ -332,6 +332,8 @@ struct rk3288_vpu_h264d_hw_ctx {
 	dma_addr_t priv_tbl_buf_dma;
 	void *stream_buf;
 	dma_addr_t stream_buf_dma;
+	u32 record_idx;
+	u16 unreferened_poc[16];
 };
 
 /**
@@ -491,6 +493,20 @@ struct rk3288_vpu_control {
 #ifdef DEBUG
 extern int debug;
 
+/*
+ * debug level definition
+ * 0 - global information: mode, size, init, release
+ * 1 - reserve for debug
+ * 2 - reserve for debug
+ * 3 - each run start/result information
+ * 4 - reserve for debug
+ * 5 - kernel output store enable level
+ * 6 - register file transaction information
+ * 7 - register bit write/read information
+ * 8 - detail fmt, ctrl, buffer q/dq information
+ * 9 - detail function enter/leave trace information
+ */
+
 #define vpu_debug(level, fmt, args...)				\
 	do {							\
 		if (debug >= level)				\
@@ -501,19 +517,19 @@ extern int debug;
 #define vpu_debug(level, fmt, args...)
 #endif
 
-#define vpu_debug_enter()   vpu_debug(7, "enter\n")
+#define vpu_debug_enter()   vpu_debug(9, "enter\n")
 
 #define vpu_debug_enter_t(type)		\
 			do { \
 				if (type == \
 				    V4L2_BUF_TYPE_VIDEO_CAPTURE_MPLANE) { \
-					vpu_debug(7, "enter dst\n"); \
+					vpu_debug(9, "enter dst\n"); \
 				} else { \
-					vpu_debug(7, "enter src\n"); \
+					vpu_debug(9, "enter src\n"); \
 				} \
 			} while (0)
 
-#define vpu_debug_leave() vpu_debug(7, "leave\n")
+#define vpu_debug_leave() vpu_debug(9, "leave\n")
 
 #define vpu_err(fmt, args...)				\
 		pr_err("%s:%d: " fmt, __func__, __LINE__, ##args)
