@@ -145,10 +145,24 @@ static void rk3288_slp_mode_set(int level)
 
 	regmap_write(pmu_regmap, RK3288_PMU_PWRMODE_CON, mode_set);
 	regmap_write(pmu_regmap, RK3288_PMU_PWRMODE_CON1, mode_set1);
+
+	// Go to 24MHz
+	{
+		void *cru = ioremap(0xff760000, 0x10);
+		writel(0x00010001, cru + 0xc);
+		iounmap(cru);
+	}
 }
 
 static void rk3288_slp_mode_set_resume(int level)
 {
+	// Leave 24MHz
+	{
+		void *cru = ioremap(0xff760000, 0x10);
+		writel(0x00010000, cru + 0xc);
+		iounmap(cru);
+	}
+
 	regmap_write(pmu_regmap, RK3288_PMU_PWRMODE_CON,
 		     rk3288_pmu_pwr_mode_con);
 
