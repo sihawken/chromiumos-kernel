@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "e16a4465_4a99f386",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 21
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000315
+      },
+      "writtenOn": "2014-12-20T02:00:27Z",
+      "side": 1,
+      "message": "Not yet.  However, there aren\u0027t any non-standard bindings for this thing yet, so everything is fully specified in Documentation/devicetree/bindings/media/video-interfaces.txt.",
+      "parentUuid": "2197fc55_4c3b9fee",
+      "revId": "1bc9512a2714a392567016d970fa752164cb376f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2197fc55_8c0bc745",
         "filename": "drivers/media/platform/soc_camera/tegra_camera/common.c",
         "patchSetId": 21
@@ -30,6 +48,24 @@
       "writtenOn": "2014-12-18T08:55:06Z",
       "side": 1,
       "message": "Maybe this could be changed into a module parameter?",
+      "revId": "1bc9512a2714a392567016d970fa752164cb376f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "014e780c_241ff8fb",
+        "filename": "drivers/media/platform/soc_camera/tegra_camera/common.c",
+        "patchSetId": 21
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1000315
+      },
+      "writtenOn": "2014-12-20T02:00:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2197fc55_8c0bc745",
       "revId": "1bc9512a2714a392567016d970fa752164cb376f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "e16a4465_0a93fb68",
+        "filename": "drivers/media/platform/soc_camera/tegra_camera/common.c",
+        "patchSetId": 21
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1000315
+      },
+      "writtenOn": "2014-12-20T02:00:27Z",
+      "side": 1,
+      "message": "Alright, I don\u0027t think icd-\u003econtrol-\u003eof_node should ever be NULL here.  I\u0027ll remove the BUG_ON.",
+      "parentUuid": "0194b84f_2b463983",
+      "revId": "1bc9512a2714a392567016d970fa752164cb376f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0194b84f_6b404164",
         "filename": "drivers/media/platform/soc_camera/tegra_camera/common.c",
         "patchSetId": 21
@@ -64,6 +118,24 @@
       "writtenOn": "2014-12-18T08:55:06Z",
       "side": 1,
       "message": "...the correct function was called here.\n\nof_find_node_by_name() searches through the whole tree linearly starting from given node. This means that if icd_node doesn\u0027t contain \"endpoint\" node, it might return such node from another node.\n\nDid you mean of_get_child_by_name() instead?\n\nor\n\nI believe you should be able to actually call of_graph_get_next_endpoint(icd_node) to get icd_ep_node here. Is it true?",
+      "revId": "1bc9512a2714a392567016d970fa752164cb376f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2151bca8_7f96eb59",
+        "filename": "drivers/media/platform/soc_camera/tegra_camera/common.c",
+        "patchSetId": 21
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 1000315
+      },
+      "writtenOn": "2014-12-20T02:00:27Z",
+      "side": 1,
+      "message": "Yeah, you\u0027re right.  of_graph_get_next_endpoint() is way better.",
+      "parentUuid": "0194b84f_6b404164",
       "revId": "1bc9512a2714a392567016d970fa752164cb376f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -87,6 +159,24 @@
     },
     {
       "key": {
+        "uuid": "2151bca8_3fe4e3de",
+        "filename": "drivers/media/platform/soc_camera/tegra_camera/common.c",
+        "patchSetId": 21
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1000315
+      },
+      "writtenOn": "2014-12-20T02:00:27Z",
+      "side": 1,
+      "message": "I used of_get_child_by_name() here.",
+      "parentUuid": "e1824418_4a9ff36e",
+      "revId": "1bc9512a2714a392567016d970fa752164cb376f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0194b84f_6b7da1a0",
         "filename": "drivers/media/platform/soc_camera/tegra_camera/common.c",
         "patchSetId": 21
@@ -98,6 +188,24 @@
       "writtenOn": "2014-12-18T08:55:06Z",
       "side": 1,
       "message": "It would be good to check the return value.",
+      "revId": "1bc9512a2714a392567016d970fa752164cb376f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2151bca8_3f906359",
+        "filename": "drivers/media/platform/soc_camera/tegra_camera/common.c",
+        "patchSetId": 21
+      },
+      "lineNbr": 184,
+      "author": {
+        "id": 1000315
+      },
+      "writtenOn": "2014-12-20T02:00:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0194b84f_6b7da1a0",
       "revId": "1bc9512a2714a392567016d970fa752164cb376f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -121,6 +229,24 @@
     },
     {
       "key": {
+        "uuid": "e11c04fd_bd3fabd8",
+        "filename": "drivers/media/platform/soc_camera/tegra_camera/common.c",
+        "patchSetId": 21
+      },
+      "lineNbr": 189,
+      "author": {
+        "id": 1000315
+      },
+      "writtenOn": "2014-12-20T02:00:27Z",
+      "side": 1,
+      "message": "I see what you mean now, regarding the documentation.  For some of this stuff, I think it makes sense to have a default.  The lane stuff, though, is really required...it\u0027s only optional in video-interfaces.txt because they\u0027re talking about camera ports in general, not just CSI.  I think this warrants adding a doc to Documentation/devicetree/bindings/media to make some of this stuff required.  I\u0027ll add that documentation at some point soon, separate from this patch.",
+      "parentUuid": "0194b84f_cb8bf542",
+      "revId": "1bc9512a2714a392567016d970fa752164cb376f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0194b84f_ab7ea999",
         "filename": "drivers/media/platform/soc_camera/tegra_camera/common.c",
         "patchSetId": 21
@@ -132,6 +258,24 @@
       "writtenOn": "2014-12-18T08:55:06Z",
       "side": 1,
       "message": "According to .../media/video-interfaces.txt this property is boolean, so of_property_read_bool() should be used instead.",
+      "revId": "1bc9512a2714a392567016d970fa752164cb376f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e11c04fd_9d3ae7e9",
+        "filename": "drivers/media/platform/soc_camera/tegra_camera/common.c",
+        "patchSetId": 21
+      },
+      "lineNbr": 213,
+      "author": {
+        "id": 1000315
+      },
+      "writtenOn": "2014-12-20T02:00:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0194b84f_ab7ea999",
       "revId": "1bc9512a2714a392567016d970fa752164cb376f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -155,6 +299,24 @@
     },
     {
       "key": {
+        "uuid": "014e780c_c42654dc",
+        "filename": "drivers/media/platform/soc_camera/tegra_camera/common.c",
+        "patchSetId": 21
+      },
+      "lineNbr": 534,
+      "author": {
+        "id": 1000315
+      },
+      "writtenOn": "2014-12-20T02:00:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "811b4806_d7011cfc",
+      "revId": "1bc9512a2714a392567016d970fa752164cb376f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "811b4806_970ba418",
         "filename": "drivers/media/platform/soc_camera/tegra_camera/common.c",
         "patchSetId": 21
@@ -166,6 +328,24 @@
       "writtenOn": "2014-12-19T10:00:22Z",
       "side": 1,
       "message": "Wouldn\u0027t using list_for_each_entry_safe() here simplify the code a bit?",
+      "revId": "1bc9512a2714a392567016d970fa752164cb376f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e11c04fd_fda9a395",
+        "filename": "drivers/media/platform/soc_camera/tegra_camera/common.c",
+        "patchSetId": 21
+      },
+      "lineNbr": 542,
+      "author": {
+        "id": 1000315
+      },
+      "writtenOn": "2014-12-20T02:00:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "811b4806_970ba418",
       "revId": "1bc9512a2714a392567016d970fa752164cb376f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -189,6 +369,24 @@
     },
     {
       "key": {
+        "uuid": "e11c04fd_1d6577fc",
+        "filename": "drivers/media/platform/soc_camera/tegra_camera/common.c",
+        "patchSetId": 21
+      },
+      "lineNbr": 577,
+      "author": {
+        "id": 1000315
+      },
+      "writtenOn": "2014-12-20T02:00:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e1824418_6a5cb7f1",
+      "revId": "1bc9512a2714a392567016d970fa752164cb376f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "811b4806_57074c43",
         "filename": "drivers/media/platform/soc_camera/tegra_camera/common.c",
         "patchSetId": 21
@@ -200,6 +398,24 @@
       "writtenOn": "2014-12-19T10:00:22Z",
       "side": 1,
       "message": "To avoid duplicating this code for every case, maybe you could make the formats array already use the soc_camera_format_xlate struct. Then for all the Bayer formats you could just use the same code to scan the array for matching MBUS format, instead of FourCC.\n\ne.g.\n\ncase V4L2...SBGGR8_1X8:\n...\ncase V4L2...SRGGB10_1X10:\n        for (k \u003d 0; k \u003c ARRAY_SIZE(tegra_camera_bayer_formats); k++)\n                if (tegra_camera_bayer_formats[k].mbus \u003d\u003d code)\n                        break;",
+      "revId": "1bc9512a2714a392567016d970fa752164cb376f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "014e780c_a4c30819",
+        "filename": "drivers/media/platform/soc_camera/tegra_camera/common.c",
+        "patchSetId": 21
+      },
+      "lineNbr": 668,
+      "author": {
+        "id": 1000315
+      },
+      "writtenOn": "2014-12-20T02:00:27Z",
+      "side": 1,
+      "message": "Are you suggesting to make tegra_camera_bayer_formats[] be of type struct soc_camera_format_xlate rather than struct soc_mbus_pixelfmt?  This sounds great, but then I noticed that struct soc_camera_format_xlate is defined like so:\n\nstruct soc_camera_format_xlate {\n        enum v4l2_mbus_pixelcode code;\n        const struct soc_mbus_pixelfmt *host_fmt;\n};\n\nSince host_fmt is a pointer, not sure if we can stick all this stuff in one giant table.  So I made a variant of struct soc_camera_format_xlate called struct tegra_camera_format_xlate that makes host_fmt not a pointer, and used that to construct the table.  Take a look and let me know if there\u0027s a better way.",
+      "parentUuid": "811b4806_57074c43",
       "revId": "1bc9512a2714a392567016d970fa752164cb376f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -223,6 +439,24 @@
     },
     {
       "key": {
+        "uuid": "014e780c_a43a28e9",
+        "filename": "drivers/media/platform/soc_camera/tegra_camera/common.c",
+        "patchSetId": 21
+      },
+      "lineNbr": 739,
+      "author": {
+        "id": 1000315
+      },
+      "writtenOn": "2014-12-20T02:00:27Z",
+      "side": 1,
+      "message": "Done\n\nSeems reasonable to succeed with 0 for num_formats (degenerate case), so I\u0027ll make this dev_dbg().",
+      "parentUuid": "0194b84f_4b9f056f",
+      "revId": "1bc9512a2714a392567016d970fa752164cb376f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0194b84f_6ba4c1bc",
         "filename": "drivers/media/platform/soc_camera/tegra_camera/common.c",
         "patchSetId": 21
@@ -234,6 +468,24 @@
       "writtenOn": "2014-12-18T08:55:06Z",
       "side": 1,
       "message": "This should be dev_dbg() for sure. We do not need to log about successes, as long as all failures are logged.",
+      "revId": "1bc9512a2714a392567016d970fa752164cb376f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2151bca8_dff85f8e",
+        "filename": "drivers/media/platform/soc_camera/tegra_camera/common.c",
+        "patchSetId": 21
+      },
+      "lineNbr": 749,
+      "author": {
+        "id": 1000315
+      },
+      "writtenOn": "2014-12-20T02:00:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0194b84f_6ba4c1bc",
       "revId": "1bc9512a2714a392567016d970fa752164cb376f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -257,6 +509,24 @@
     },
     {
       "key": {
+        "uuid": "014e780c_c43f34d8",
+        "filename": "drivers/media/platform/soc_camera/tegra_camera/common.c",
+        "patchSetId": 21
+      },
+      "lineNbr": 775,
+      "author": {
+        "id": 1000315
+      },
+      "writtenOn": "2014-12-20T02:00:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e1824418_2a79df66",
+      "revId": "1bc9512a2714a392567016d970fa752164cb376f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e1824418_4a7e1350",
         "filename": "drivers/media/platform/soc_camera/tegra_camera/common.c",
         "patchSetId": 21
@@ -268,6 +538,24 @@
       "writtenOn": "2014-12-18T08:55:06Z",
       "side": 1,
       "message": "This is also an error.",
+      "revId": "1bc9512a2714a392567016d970fa752164cb376f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2151bca8_9ff2d7aa",
+        "filename": "drivers/media/platform/soc_camera/tegra_camera/common.c",
+        "patchSetId": 21
+      },
+      "lineNbr": 788,
+      "author": {
+        "id": 1000315
+      },
+      "writtenOn": "2014-12-20T02:00:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e1824418_4a7e1350",
       "revId": "1bc9512a2714a392567016d970fa752164cb376f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -291,6 +579,24 @@
     },
     {
       "key": {
+        "uuid": "014e780c_a47788c2",
+        "filename": "drivers/media/platform/soc_camera/tegra_camera/common.c",
+        "patchSetId": 21
+      },
+      "lineNbr": 796,
+      "author": {
+        "id": 1000315
+      },
+      "writtenOn": "2014-12-20T02:00:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2197fc55_ac67a305",
+      "revId": "1bc9512a2714a392567016d970fa752164cb376f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e1824418_8a672bbf",
         "filename": "drivers/media/platform/soc_camera/tegra_camera/common.c",
         "patchSetId": 21
@@ -302,6 +608,24 @@
       "writtenOn": "2014-12-18T08:55:06Z",
       "side": 1,
       "message": "And this one is also an error.",
+      "revId": "1bc9512a2714a392567016d970fa752164cb376f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e11c04fd_fdc0c35f",
+        "filename": "drivers/media/platform/soc_camera/tegra_camera/common.c",
+        "patchSetId": 21
+      },
+      "lineNbr": 804,
+      "author": {
+        "id": 1000315
+      },
+      "writtenOn": "2014-12-20T02:00:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e1824418_8a672bbf",
       "revId": "1bc9512a2714a392567016d970fa752164cb376f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -325,6 +649,24 @@
     },
     {
       "key": {
+        "uuid": "2151bca8_ffd43b05",
+        "filename": "drivers/media/platform/soc_camera/tegra_camera/common.c",
+        "patchSetId": 21
+      },
+      "lineNbr": 824,
+      "author": {
+        "id": 1000315
+      },
+      "writtenOn": "2014-12-20T02:00:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0194b84f_cbb935eb",
+      "revId": "1bc9512a2714a392567016d970fa752164cb376f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0194b84f_0ba5fdba",
         "filename": "drivers/media/platform/soc_camera/tegra_camera/common.c",
         "patchSetId": 21
@@ -336,6 +678,24 @@
       "writtenOn": "2014-12-18T08:55:06Z",
       "side": 1,
       "message": "Hmm, could you make the .bytes_per_line() callback mandatory and just set it to soc_mbus_bytes_per_line in the ops struct instead of leaving it NULL? This would simplify the code a bit.",
+      "revId": "1bc9512a2714a392567016d970fa752164cb376f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "014e780c_c4d89487",
+        "filename": "drivers/media/platform/soc_camera/tegra_camera/common.c",
+        "patchSetId": 21
+      },
+      "lineNbr": 835,
+      "author": {
+        "id": 1000315
+      },
+      "writtenOn": "2014-12-20T02:00:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0194b84f_0ba5fdba",
       "revId": "1bc9512a2714a392567016d970fa752164cb376f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -359,6 +719,24 @@
     },
     {
       "key": {
+        "uuid": "2151bca8_5f3f6fa8",
+        "filename": "drivers/media/platform/soc_camera/tegra_camera/common.c",
+        "patchSetId": 21
+      },
+      "lineNbr": 875,
+      "author": {
+        "id": 1000315
+      },
+      "writtenOn": "2014-12-20T02:00:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2197fc55_8c6ae7cc",
+      "revId": "1bc9512a2714a392567016d970fa752164cb376f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0194b84f_6bcbe17f",
         "filename": "drivers/media/platform/soc_camera/tegra_camera/common.c",
         "patchSetId": 21
@@ -370,6 +748,24 @@
       "writtenOn": "2014-12-18T08:55:06Z",
       "side": 1,
       "message": "It\u0027s good to explicitly state that the last entry is a sentinel. A comment like this would be nice:\n\n{ /* sentinel */ },",
+      "revId": "1bc9512a2714a392567016d970fa752164cb376f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2151bca8_bf29d374",
+        "filename": "drivers/media/platform/soc_camera/tegra_camera/common.c",
+        "patchSetId": 21
+      },
+      "lineNbr": 963,
+      "author": {
+        "id": 1000315
+      },
+      "writtenOn": "2014-12-20T02:00:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0194b84f_6bcbe17f",
       "revId": "1bc9512a2714a392567016d970fa752164cb376f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -393,6 +789,24 @@
     },
     {
       "key": {
+        "uuid": "e11c04fd_1d8c975a",
+        "filename": "drivers/media/platform/soc_camera/tegra_camera/common.c",
+        "patchSetId": 21
+      },
+      "lineNbr": 977,
+      "author": {
+        "id": 1000315
+      },
+      "writtenOn": "2014-12-20T02:00:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2197fc55_8c810729",
+      "revId": "1bc9512a2714a392567016d970fa752164cb376f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0194b84f_eb6191f0",
         "filename": "drivers/media/platform/soc_camera/tegra_camera/common.c",
         "patchSetId": 21
@@ -404,6 +818,24 @@
       "writtenOn": "2014-12-18T08:55:06Z",
       "side": 1,
       "message": "What is this for? I don\u0027t think it is correct for a driver to change this ID.",
+      "revId": "1bc9512a2714a392567016d970fa752164cb376f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2151bca8_9f24179e",
+        "filename": "drivers/media/platform/soc_camera/tegra_camera/common.c",
+        "patchSetId": 21
+      },
+      "lineNbr": 980,
+      "author": {
+        "id": 1000315
+      },
+      "writtenOn": "2014-12-20T02:00:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0194b84f_eb6191f0",
       "revId": "1bc9512a2714a392567016d970fa752164cb376f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -427,6 +859,24 @@
     },
     {
       "key": {
+        "uuid": "2151bca8_ff2f5b77",
+        "filename": "drivers/media/platform/soc_camera/tegra_camera/common.c",
+        "patchSetId": 21
+      },
+      "lineNbr": 998,
+      "author": {
+        "id": 1000315
+      },
+      "writtenOn": "2014-12-20T02:00:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0194b84f_0bbc1ddf",
+      "revId": "1bc9512a2714a392567016d970fa752164cb376f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2197fc55_2c5c9342",
         "filename": "drivers/media/platform/soc_camera/tegra_camera/common.c",
         "patchSetId": 21
@@ -438,6 +888,24 @@
       "writtenOn": "2014-12-18T08:55:06Z",
       "side": 1,
       "message": "No need to check res, because devm_ioremap_resource already performs all the necessary checks and even prints an error message for you on failure.",
+      "revId": "1bc9512a2714a392567016d970fa752164cb376f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e11c04fd_7d7fd397",
+        "filename": "drivers/media/platform/soc_camera/tegra_camera/common.c",
+        "patchSetId": 21
+      },
+      "lineNbr": 1002,
+      "author": {
+        "id": 1000315
+      },
+      "writtenOn": "2014-12-20T02:00:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2197fc55_2c5c9342",
       "revId": "1bc9512a2714a392567016d970fa752164cb376f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -461,6 +929,24 @@
     },
     {
       "key": {
+        "uuid": "e11c04fd_5d820f2d",
+        "filename": "drivers/media/platform/soc_camera/tegra_camera/common.c",
+        "patchSetId": 21
+      },
+      "lineNbr": 1009,
+      "author": {
+        "id": 1000315
+      },
+      "writtenOn": "2014-12-20T02:00:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e1824418_aae94fba",
+      "revId": "1bc9512a2714a392567016d970fa752164cb376f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e1824418_2ad55f00",
         "filename": "drivers/media/platform/soc_camera/tegra_camera/common.c",
         "patchSetId": 21
@@ -472,6 +958,24 @@
       "writtenOn": "2014-12-18T08:55:06Z",
       "side": 1,
       "message": "of_match_ptr(tegra_vi_of_match)\n\ncould be used instead of this #ifdef.",
+      "revId": "1bc9512a2714a392567016d970fa752164cb376f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "014e780c_0152ee60",
+        "filename": "drivers/media/platform/soc_camera/tegra_camera/common.c",
+        "patchSetId": 21
+      },
+      "lineNbr": 1059,
+      "author": {
+        "id": 1000315
+      },
+      "writtenOn": "2014-12-20T02:00:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e1824418_2ad55f00",
       "revId": "1bc9512a2714a392567016d970fa752164cb376f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
