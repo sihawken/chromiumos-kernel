@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "41723059_d656fa24",
+        "filename": "arch/arm/mach-rockchip/embedded/rk3288-dmc-sram.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 969,
+      "author": {
+        "id": 1001903
+      },
+      "writtenOn": "2014-12-20T02:34:25Z",
+      "side": 1,
+      "message": "So I think this was causing very rare hangs that I was referring to . If p_phy_reg is not in the TLB, we might try to access page tables when memory is turned off.",
+      "revId": "91d7512d45ca320422933e9f22b1a285461a3a36",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
