@@ -422,6 +422,24 @@
     },
     {
       "key": {
+        "uuid": "c1e46053_81ba1add",
+        "filename": "drivers/media/platform/soc_camera/tegra_camera/common.c",
+        "patchSetId": 21
+      },
+      "lineNbr": 668,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2014-12-22T03:51:46Z",
+      "side": 1,
+      "message": "You\u0027re right, I missed the host_fmt field being a pointer. Anyway, your solution looks good to me.",
+      "parentUuid": "014e780c_a4c30819",
+      "revId": "1bc9512a2714a392567016d970fa752164cb376f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0194b84f_4b9f056f",
         "filename": "drivers/media/platform/soc_camera/tegra_camera/common.c",
         "patchSetId": 21
