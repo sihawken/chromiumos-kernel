@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a1020cb9_985bb54b",
+        "filename": "drivers/clk/rockchip/clk-rk3288.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 829,
+      "author": {
+        "id": 1114394
+      },
+      "writtenOn": "2014-12-22T13:04:23Z",
+      "side": 1,
+      "message": "I think 0xf3030000 is correct, and this is magic number",
+      "revId": "3bcaa63dc88c0b663bb16eaa842bb73933683d51",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
