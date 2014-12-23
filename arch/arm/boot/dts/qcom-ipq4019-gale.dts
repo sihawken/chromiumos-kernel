@@ -297,9 +297,10 @@
 			};
 		};
 
-		i2c_0: i2c@78b7000 { /* BLSP1 QUP3 */
-			pinctrl-0 = <&i2c_0_pins>;
-			pinctrl-names = "default";
+		i2c_0: i2c@78b7000 { /* BLSP1 QUP2 */
+                        pinctrl-0 = <&i2c_0_pins>;
+                        pinctrl-1 = <&i2c_0_pins>;
+                        pinctrl-names = "i2c_active", "i2c_sleep";
 			status = "ok";
 			trusted-platform-module {
 				compatible = "infineon,slb9645tt";
@@ -308,9 +309,10 @@
 			};
 		};
 
-		i2c_1: i2c@78b8000 { /* BLSP1 QUP4 */
-			pinctrl-0 = <&i2c_1_pins>;
-			pinctrl-names = "default";
+		i2c_1: i2c@78b8000 { /* BLSP1 QUP3 */
+                        pinctrl-0 = <&i2c_1_pins>;
+                        pinctrl-1 = <&i2c_1_pins>;
+                        pinctrl-names = "i2c_active", "i2c_sleep";
 			status = "ok";
 			lp55231@32 {
 				compatible = "national,lp5523";
