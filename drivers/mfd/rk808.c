@@ -147,6 +147,11 @@ static struct regmap_irq_chip rk808_irq_chip = {
 	.init_ack_masked = true,
 };
 
+#include <linux/kgdb.h>
+struct regmap {
+	struct mutex mutex;
+};
+
 static struct i2c_client *rk808_i2c_client;
 static void rk808_device_shutdown(void)
 {
@@ -159,9 +164,29 @@ static void rk808_device_shutdown(void)
 		return;
 	}
 
+	if (!mutex_trylock(&rk808->regmap->mutex))
+		kgdb_breakpoint();
+	mutex_unlock(&rk808->regmap->mutex);
+
+	pr_info("DOUG: %s %d\n", __func__, __LINE__);
+
+	/* Tweak with PWRON_LP_OFF_TIME just to make sure regmap_update_bits is working as expected */
+	ret = regmap_update_bits(rk808->regmap,
+				 RK808_DEVCTRL_REG,
+				 3 << 4, 1 << 4);
+	pr_info("DOUG: %s %d, ret=%d\n", __func__, __LINE__, ret);
+	ret = regmap_update_bits(rk808->regmap,
+				 RK808_DEVCTRL_REG,
+				 3 << 4, 0 << 4);
+	pr_info("DOUG: %s %d, ret=%d\n", __func__, __LINE__, ret);
+
+	/* This should turn off the device */
 	ret = regmap_update_bits(rk808->regmap,
 				 RK808_DEVCTRL_REG,
 				 DEV_OFF_RST, DEV_OFF_RST);
+
+	/* Should never reach here */
+	pr_info("DOUG: %s %d, ret=%d\n", __func__, __LINE__, ret);
 	if (ret)
 		dev_err(&rk808_i2c_client->dev, "power off error!\n");
 }
