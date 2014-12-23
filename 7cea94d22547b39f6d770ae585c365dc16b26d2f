@@ -88,6 +88,24 @@
     },
     {
       "key": {
+        "uuid": "c1db80ab_12f95253",
+        "filename": "drivers/pinctrl/pinctrl-img.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2014-12-23T23:12:50Z",
+      "side": 1,
+      "message": "I don\u0027t see it any official document, but the majority of hex constants in the kernel use lower-case and most of the maintainers I\u0027ve dealt with enforce this as well.",
+      "parentUuid": "a185ac8b_20fc0a43",
+      "revId": "7cea94d22547b39f6d770ae585c365dc16b26d2f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "81d5087b_edc5c16d",
         "filename": "drivers/pinctrl/pinctrl-img.c",
         "patchSetId": 1
