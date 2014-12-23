@@ -16,6 +16,24 @@
       "revId": "8519ead7164f5a56b4e4b6ba7cd2489f52755f38",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a185ac8b_80cb165b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1119267
+      },
+      "writtenOn": "2014-12-23T18:03:39Z",
+      "side": 1,
+      "message": "Sorry I misread one of the old commits and added the number to all 15 commits. Thanks for updating the commit messages.",
+      "parentUuid": "c1db80ab_ef7db552",
+      "revId": "8519ead7164f5a56b4e4b6ba7cd2489f52755f38",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
