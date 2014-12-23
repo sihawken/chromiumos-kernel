@@ -70,6 +70,24 @@
     },
     {
       "key": {
+        "uuid": "a185ac8b_20fc0a43",
+        "filename": "drivers/pinctrl/pinctrl-img.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1117670
+      },
+      "writtenOn": "2014-12-23T23:07:38Z",
+      "side": 1,
+      "message": "Is this a part of the coding style guidlines? Personally I prefer capitals",
+      "parentUuid": "81d5087b_cdca7d7b",
+      "revId": "7cea94d22547b39f6d770ae585c365dc16b26d2f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "81d5087b_edc5c16d",
         "filename": "drivers/pinctrl/pinctrl-img.c",
         "patchSetId": 1
@@ -81,6 +99,24 @@
       "writtenOn": "2014-12-23T22:25:17Z",
       "side": 1,
       "message": "Is the register layout really the same among all IMG SoCs?",
+      "revId": "7cea94d22547b39f6d770ae585c365dc16b26d2f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c180e07b_01e2aaa8",
+        "filename": "drivers/pinctrl/pinctrl-img.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1117670
+      },
+      "writtenOn": "2014-12-23T23:07:38Z",
+      "side": 1,
+      "message": "Probably not, but no \u0027standard\u0027 has emerged for the way these will be laid out in future SoCs, so I will likely have to patch this whether I leave it as is or attempt to guess what this will look like in future SoCs",
+      "parentUuid": "81d5087b_edc5c16d",
       "revId": "7cea94d22547b39f6d770ae585c365dc16b26d2f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -217,6 +253,24 @@
       "writtenOn": "2014-12-23T22:25:17Z",
       "side": 1,
       "message": "I think these should be irq_request_resources/irq_release_resources rather than irq_startup/irq_shutdown.",
+      "revId": "7cea94d22547b39f6d770ae585c365dc16b26d2f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c180e07b_21f7ae6a",
+        "filename": "drivers/pinctrl/pinctrl-img.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 353,
+      "author": {
+        "id": 1117670
+      },
+      "writtenOn": "2014-12-23T23:07:38Z",
+      "side": 1,
+      "message": "these callbacks do not exist in 3.14",
+      "parentUuid": "c1db80ab_b2f206fc",
       "revId": "7cea94d22547b39f6d770ae585c365dc16b26d2f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
