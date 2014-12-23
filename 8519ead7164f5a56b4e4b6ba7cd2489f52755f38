@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c1db80ab_ef7db552",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2014-12-23T17:28:20Z",
+      "side": 1,
+      "message": "I think you want 30480 here.",
+      "revId": "8519ead7164f5a56b4e4b6ba7cd2489f52755f38",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
