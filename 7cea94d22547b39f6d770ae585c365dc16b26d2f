@@ -1,0 +1,480 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c1db80ab_efb5b573",
+        "filename": "drivers/pinctrl/Kconfig",
+        "patchSetId": 1
+      },
+      "lineNbr": 354,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2014-12-23T22:25:17Z",
+      "side": 1,
+      "message": "nit: indentation",
+      "revId": "7cea94d22547b39f6d770ae585c365dc16b26d2f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "81d5087b_4d132d7f",
+        "filename": "drivers/pinctrl/Kconfig",
+        "patchSetId": 1
+      },
+      "lineNbr": 357,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2014-12-23T22:25:17Z",
+      "side": 1,
+      "message": "You probably want either def_bool y if MACH_PISTACHiO or a depends on MACH_PISTACHIO.",
+      "revId": "7cea94d22547b39f6d770ae585c365dc16b26d2f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c1db80ab_afe8dd3a",
+        "filename": "drivers/pinctrl/pinctrl-img.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2014-12-23T22:25:17Z",
+      "side": 1,
+      "message": "nit: no need for parenthesis around a constant",
+      "revId": "7cea94d22547b39f6d770ae585c365dc16b26d2f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "81d5087b_cdca7d7b",
+        "filename": "drivers/pinctrl/pinctrl-img.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2014-12-23T22:25:17Z",
+      "side": 1,
+      "message": "nit: hex constants should be lower-case",
+      "revId": "7cea94d22547b39f6d770ae585c365dc16b26d2f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "81d5087b_edc5c16d",
+        "filename": "drivers/pinctrl/pinctrl-img.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2014-12-23T22:25:17Z",
+      "side": 1,
+      "message": "Is the register layout really the same among all IMG SoCs?",
+      "revId": "7cea94d22547b39f6d770ae585c365dc16b26d2f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c14e2056_d14084d7",
+        "filename": "drivers/pinctrl/pinctrl-img.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 207,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2014-12-23T22:25:17Z",
+      "side": 1,
+      "message": "This returns the parent VIRQ for the pin - what you actually want to return is the VIRQ for the pin itself, which is set up through irq_create_mapping().",
+      "revId": "7cea94d22547b39f6d770ae585c365dc16b26d2f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "81d5087b_8d06c510",
+        "filename": "drivers/pinctrl/pinctrl-img.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 210,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2014-12-23T22:25:17Z",
+      "side": 1,
+      "message": "const?",
+      "revId": "7cea94d22547b39f6d770ae585c365dc16b26d2f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "81d5087b_ad0109fd",
+        "filename": "drivers/pinctrl/pinctrl-img.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 221,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2014-12-23T22:25:17Z",
+      "side": 1,
+      "message": "No need to set base and can_sleep",
+      "revId": "7cea94d22547b39f6d770ae585c365dc16b26d2f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c14e2056_f1bae860",
+        "filename": "drivers/pinctrl/pinctrl-img.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 232,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2014-12-23T22:25:17Z",
+      "side": 1,
+      "message": "chained_irq_{enter,exit}?",
+      "revId": "7cea94d22547b39f6d770ae585c365dc16b26d2f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "81d5087b_cd10bd48",
+        "filename": "drivers/pinctrl/pinctrl-img.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 241,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2014-12-23T22:25:17Z",
+      "side": 1,
+      "message": "Why not provide an irq_ack() callback?",
+      "revId": "7cea94d22547b39f6d770ae585c365dc16b26d2f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c1db80ab_f2ec7e1d",
+        "filename": "drivers/pinctrl/pinctrl-img.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 283,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2014-12-23T22:25:17Z",
+      "side": 1,
+      "message": "Should you also have gpiod_lock_as_irq()?",
+      "revId": "7cea94d22547b39f6d770ae585c365dc16b26d2f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c1db80ab_d2f17af7",
+        "filename": "drivers/pinctrl/pinctrl-img.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 344,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2014-12-23T22:25:17Z",
+      "side": 1,
+      "message": "Also change handler (handle_edge_irq/handle_level_irq) depending on the type?",
+      "revId": "7cea94d22547b39f6d770ae585c365dc16b26d2f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c1db80ab_b2f206fc",
+        "filename": "drivers/pinctrl/pinctrl-img.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 353,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2014-12-23T22:25:17Z",
+      "side": 1,
+      "message": "I think these should be irq_request_resources/irq_release_resources rather than irq_startup/irq_shutdown.",
+      "revId": "7cea94d22547b39f6d770ae585c365dc16b26d2f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c1db80ab_72cece6d",
+        "filename": "drivers/pinctrl/pinctrl-img.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 598,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2014-12-23T22:25:17Z",
+      "side": 1,
+      "message": "Could you use pinconf_generic?  The only property I could potentially see an issue with is FORCE_IO - what is that supposed to do?  Using pinconf_generic could eliminate a bunch of this code.",
+      "revId": "7cea94d22547b39f6d770ae585c365dc16b26d2f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "81d5087b_8d788564",
+        "filename": "drivers/pinctrl/pinctrl-img.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 659,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2014-12-23T22:25:17Z",
+      "side": 1,
+      "message": "Usually, there\u0027s a single pinconfig value (along with a single function) that\u0027s applied to the entire set of pins or the group, not a pinconfig value per pin.",
+      "revId": "7cea94d22547b39f6d770ae585c365dc16b26d2f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "81d5087b_ad73c988",
+        "filename": "drivers/pinctrl/pinctrl-img.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 705,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2014-12-23T22:25:17Z",
+      "side": 1,
+      "message": "Usually the \"pins\" property is a string.  It would also be good to be consistent with the \"group\" property, which you\u0027ve made a string.",
+      "revId": "7cea94d22547b39f6d770ae585c365dc16b26d2f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c1db80ab_5290ea59",
+        "filename": "drivers/pinctrl/pinctrl-img.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 987,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2014-12-23T22:25:17Z",
+      "side": 1,
+      "message": "Use #defines for these values?",
+      "revId": "7cea94d22547b39f6d770ae585c365dc16b26d2f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c14e2056_f4d81687",
+        "filename": "drivers/pinctrl/pinctrl-img.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1063,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2014-12-23T22:25:17Z",
+      "side": 1,
+      "message": "platform_get_resource() is usually the preferred way of doing this.",
+      "revId": "7cea94d22547b39f6d770ae585c365dc16b26d2f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c1db80ab_12b792c9",
+        "filename": "drivers/pinctrl/pinctrl-img.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1100,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2014-12-23T22:25:17Z",
+      "side": 1,
+      "message": "I don\u0027t think you want simple_ops here.  -\u003emap() should create the mapping and set the handler/data (basically the contents of the loop below) and -\u003exlate() should be the standard irq_domain_xlate_twocell().\n\nAlso, I suspect upstream will want you to use gpiochip_irqchip (see gpiochip_irqchip_* in drivers/gpio/gpiolib.c in upstream), so it may be worth backporting and basing this driver on that.",
+      "revId": "7cea94d22547b39f6d770ae585c365dc16b26d2f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c1db80ab_b28e8610",
+        "filename": "drivers/pinctrl/pinctrl-img.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1110,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2014-12-23T22:25:17Z",
+      "side": 1,
+      "message": "handle_level_irq?",
+      "revId": "7cea94d22547b39f6d770ae585c365dc16b26d2f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "21729c91_fd163bf1",
+        "filename": "drivers/pinctrl/pinctrl-img.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1115,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2014-12-23T22:25:17Z",
+      "side": 1,
+      "message": "platform_get_irq()",
+      "revId": "7cea94d22547b39f6d770ae585c365dc16b26d2f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c14e2056_140cba5c",
+        "filename": "drivers/pinctrl/pinctrl-img.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1128,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2014-12-23T22:25:17Z",
+      "side": 1,
+      "message": "Why IRQF_SHARED?",
+      "revId": "7cea94d22547b39f6d770ae585c365dc16b26d2f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c14e2056_3409be4d",
+        "filename": "drivers/pinctrl/pinctrl-img.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2014-12-23T22:25:17Z",
+      "side": 1,
+      "message": "If you don\u0027t end up switching to pinconf_generic, these should be in a header file in include/dt-bindings/ so that these constants can be used in device-tree files.",
+      "revId": "7cea94d22547b39f6d770ae585c365dc16b26d2f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c1db80ab_8f9a39d6",
+        "filename": "drivers/pinctrl/pinctrl-img.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2014-12-23T22:25:17Z",
+      "side": 1,
+      "message": "Be consistent about naming - you use IMG_PINCONF above, but  IMG_PINCONFIG here.",
+      "revId": "7cea94d22547b39f6d770ae585c365dc16b26d2f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "81d5087b_0d965558",
+        "filename": "drivers/pinctrl/pinctrl-img.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2014-12-23T22:25:17Z",
+      "side": 1,
+      "message": "Instead of encoding the offset, shift, and mask in a single word, I think it would be cleaner if you just used a struct to hold these parameters.",
+      "revId": "7cea94d22547b39f6d770ae585c365dc16b26d2f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c14e2056_54164270",
+        "filename": "drivers/pinctrl/pinctrl-img.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2014-12-23T22:25:17Z",
+      "side": 1,
+      "message": "Why is this part of img_pinctrl_soc_data?  Couldn\u0027t it be allocated in img_pinctrl_probe() based on num_gpio_banks (which in turn could be drived from num_gpios)?",
+      "revId": "7cea94d22547b39f6d770ae585c365dc16b26d2f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c14e2056_7413467f",
+        "filename": "drivers/pinctrl/pinctrl-pistachio.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 226,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2014-12-23T22:25:17Z",
+      "side": 1,
+      "message": "nit: only need one tab here.  Same goes for all the other arrays/structs below.",
+      "revId": "7cea94d22547b39f6d770ae585c365dc16b26d2f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c1db80ab_32a3b685",
+        "filename": "drivers/pinctrl/pinctrl-pistachio.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1196,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2014-12-23T22:25:17Z",
+      "side": 1,
+      "message": "IMO it\u0027s more readable if you include the field names in struct initializers.",
+      "revId": "7cea94d22547b39f6d770ae585c365dc16b26d2f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
