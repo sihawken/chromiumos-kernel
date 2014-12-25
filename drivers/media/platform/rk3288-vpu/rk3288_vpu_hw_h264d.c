@@ -595,4 +595,13 @@ void rk3288_vpu_h264d_run(struct rk3288_vpu_ctx *ctx)
 				| VDPU_REG_CONFIG_DEC_CLK_GATE_E,
 				VDPU_REG_CONFIG);
 	vdpu_write(vpu, VDPU_REG_INTERRUPT_DEC_E, VDPU_REG_INTERRUPT);
+
+#ifdef DEBUG_REGS
+	vpu_debug(3, "rk3288_vpu_decode, these regs will be set to hw:\n");
+	for (p = 0; p < REG_NUM_9190_DEC; p++) {
+		vpu_debug(3, "MARK: set reg[%03d]: %08x\n", p, vpu->regs[p]);
+	}
+	vpu_debug(3, "\n");
+	memset(vpu->regs, 0, REG_NUM_9190_DEC * 4);
+#endif
 }
