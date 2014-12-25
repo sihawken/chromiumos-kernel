@@ -2260,6 +2260,8 @@ static int snd_soc_dapm_add_route(struct snd_soc_dapm_context *dapm,
 		list_add(&path->list_sink, &wsink->sources);
 		list_add(&path->list_source, &wsource->sinks);
 		path->connect = 1;
+		dapm_mark_dirty(wsource, "Route added");
+		dapm_mark_dirty(wsink, "Route added");
 		return 0;
 	}
 
