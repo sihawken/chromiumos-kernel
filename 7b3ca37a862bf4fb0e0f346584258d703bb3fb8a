@@ -48,6 +48,24 @@
     },
     {
       "key": {
+        "uuid": "2199bcf9_65161c71",
+        "filename": "drivers/media/platform/rk3288-vpu/rk3288_vpu_regs.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 292,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2014-12-26T04:03:47Z",
+      "side": 1,
+      "message": "Well, if it was a critical register, which contained also data like addresses or sizes, then it would be justified. In this case, userspace which gives a value out of bounds will simply cause the value to overflow into next RLIST field. \n\nEither masking out excessive bits (different value than received from userspace will be stored in this particular field) or letting them go (different value than received from userspace will be stored in other fields due to overflow) will cause incorrect decoding operation, because userspace provided incorrect data.",
+      "parentUuid": "2199bcf9_22588a83",
+      "revId": "7b3ca37a862bf4fb0e0f346584258d703bb3fb8a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2199bcf9_4255964a",
         "filename": "drivers/media/platform/rk3288-vpu/rk3288_vpu_regs.h",
         "patchSetId": 1
