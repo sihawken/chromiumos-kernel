@@ -284,6 +284,10 @@ struct rk3288_vpu_vp8e_run {
 	const struct rk3288_vp8e_reg_params *reg_params;
 };
 
+struct rk3288_vpu_vp8d_run {
+	const struct v4l2_ctrl_vp8_frame_hdr *frame_hdr;
+};
+
 struct rk3288_vpu_h264d_run {
 	const struct v4l2_ctrl_h264_sps *sps;
 	const struct v4l2_ctrl_h264_pps *pps;
@@ -314,6 +318,7 @@ struct rk3288_vpu_run {
 	/* Specific for particular operating modes. */
 	union {
 		struct rk3288_vpu_vp8e_run vp8e;
+		struct rk3288_vpu_vp8d_run vp8d;
 		struct rk3288_vpu_h264d_run h264d;
 		/* Other modes will need different data. */
 	};
@@ -339,6 +344,17 @@ struct rk3288_vpu_vp8e_hw_ctx {
 	u8 ref_rec_ptr:1;
 };
 
+struct rk3288_vpu_vp8d_hw_ctx {
+	/* segment map buffer */
+	dma_addr_t segment_map_dma;
+	void *segment_map_vir;
+	size_t segment_map_size;
+
+	/* probability table */
+	dma_addr_t prob_tbl_dma;
+	void *prob_tbl_vir;
+};
+
 struct rk3288_vpu_h264d_priv_tbl;
 
 struct rk3288_vpu_h264d_hw_ctx {
@@ -356,6 +372,7 @@ struct rk3288_vpu_hw_ctx {
 	/* Specific for particular codec modes. */
 	union {
 		struct rk3288_vpu_vp8e_hw_ctx vp8e;
+		struct rk3288_vpu_vp8d_hw_ctx vp8d;
 		struct rk3288_vpu_h264d_hw_ctx h264d;
 		/* Other modes will need different data. */
 	};
