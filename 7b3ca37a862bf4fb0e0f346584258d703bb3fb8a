@@ -102,6 +102,24 @@
     },
     {
       "key": {
+        "uuid": "01c118c3_2906a98f",
+        "filename": "drivers/media/platform/rk3288-vpu/rk3288_vpu_regs.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 292,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2014-12-26T07:22:12Z",
+      "side": 1,
+      "message": "My point was that this register is not critical from security point of view, because it can\u0027t let the hardware perform accesses to other memory areas than specified in dedicated address registers.\n\nBut right, if data received from userspace is valid according to userspace interface specification (as with VIDEO_MAX_FRAME), but is not valid for hardware, then additional processing must be done, so I have added masks to the macros in next CL.\n\nDone",
+      "parentUuid": "2199bcf9_454e8036",
+      "revId": "7b3ca37a862bf4fb0e0f346584258d703bb3fb8a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2199bcf9_4255964a",
         "filename": "drivers/media/platform/rk3288-vpu/rk3288_vpu_regs.h",
         "patchSetId": 1
@@ -119,6 +137,24 @@
         "endLine": 305,
         "endChar": 60
       },
+      "revId": "7b3ca37a862bf4fb0e0f346584258d703bb3fb8a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2199bcf9_05e2b8a8",
+        "filename": "drivers/media/platform/rk3288-vpu/rk3288_vpu_regs.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 305,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2014-12-26T07:22:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2199bcf9_4255964a",
       "revId": "7b3ca37a862bf4fb0e0f346584258d703bb3fb8a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
