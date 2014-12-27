@@ -422,6 +422,80 @@ static struct snd_kcontrol_new daisy_dapm_controls[] = {
 	SOC_SINGLE_BOOL_EXT("HDMI Playback Switch", 0, get_hdmi, put_hdmi),
 };
 
+/*
+ * On max98090, DMIC enable register can not be safely toggled when shutdown bit
+ * is 1. This causes a short audio drop in playback whenever a capture
+ * stream starts.
+ * To overcome this problem, we can uses these routes to turn on
+ * DMIC enable bit during all audio playback cases when DMIC is selected.
+ * Captured audio is not sent outside of codec because SDOEN is not
+ * enabled.
+ * When external mic is selected, delete these routes.
+ * These routes will be used in daisy_max98090_set_enable_dmic_at_playback,
+ * which is the put function of "Enable DMIC at Playback" kcontrol.
+ * User can toggle this kcontrol along with "DMIC Mux" in codec driver to
+ * achieve the above goal.
+ */
+static const struct snd_soc_dapm_route daisy_max98090_dapm_dmic_routes[] = {
+
+	{"HPL", NULL,  "DMICL_ENA"},
+	{"HPR", NULL, "DMICR_ENA"},
+	{"SPKL", NULL, "DMICL_ENA"},
+	{"SPKR", NULL, "DMICR_ENA"},
+	{"RCVL", NULL, "DMICL_ENA"},
+	{"RCVR", NULL, "DMICR_ENA"},
+
+};
+
+static int enable_dmic_at_playback_enabled;
+
+static int daisy_max98090_set_enable_dmic_at_playback(
+	struct snd_kcontrol *kcontrol, struct snd_ctl_elem_value *ucontrol)
+{
+
+	struct snd_soc_card *card = snd_kcontrol_chip(kcontrol);
+	struct snd_soc_dapm_context *dapm = &card->dapm;
+
+	enable_dmic_at_playback_enabled = ucontrol->value.integer.value[0];
+
+	dev_info(card->dev, "Enable DMIC at Playback: %s\n",
+		enable_dmic_at_playback_enabled ? "on" : "off");
+
+	if (enable_dmic_at_playback_enabled)
+		snd_soc_dapm_add_routes(dapm, daisy_max98090_dapm_dmic_routes,
+			ARRAY_SIZE(daisy_max98090_dapm_dmic_routes));
+	else
+		snd_soc_dapm_del_routes(dapm, daisy_max98090_dapm_dmic_routes,
+			ARRAY_SIZE(daisy_max98090_dapm_dmic_routes));
+
+	snd_soc_dapm_sync(dapm);
+
+	return 0;
+}
+
+static int daisy_max98090_get_enable_dmic_at_playback(
+	struct snd_kcontrol *kcontrol, struct snd_ctl_elem_value *ucontrol)
+{
+	ucontrol->value.integer.value[0] = enable_dmic_at_playback_enabled;
+	return 0;
+}
+
+/*
+ * Use this set of controls instead of daisy_dapm_controls for max98090
+ * to avoid audio drop issue described in the comment of
+ * daisy_max98090_dapm_dmic_routes.
+ */
+static struct snd_kcontrol_new daisy_max98090_controls[] = {
+	SOC_SINGLE_BOOL_EXT("HDMI Playback Switch", 0, get_hdmi, put_hdmi),
+
+	/* Check comments of daisy_max98090_dapm_dmic_routes for
+	 * the usage of this kcontrol. */
+	SOC_SINGLE_BOOL_EXT("Enable DMIC at Playback", 0,
+		daisy_max98090_get_enable_dmic_at_playback,
+		daisy_max98090_set_enable_dmic_at_playback),
+
+};
+
 static int daisy_init(struct snd_soc_pcm_runtime *rtd)
 {
 	struct snd_soc_codec *codec = rtd->codec;
@@ -471,7 +545,7 @@ static int daisy_init(struct snd_soc_pcm_runtime *rtd)
 				       &daisy_hp_jack_gpio);
 	}
 
-	plugin = (void *)daisy_dapm_controls[0].private_value;
+	plugin = (void *)card->controls[0].private_value;
 	if (plugin) {
 		int state;
 		snd_soc_jack_new(codec, "HDMI Jack",
@@ -640,6 +714,7 @@ static int daisy_max98095_driver_probe(struct platform_device *pdev)
 	struct audio_codec_plugin *plugin = NULL;
 	const char *name;
 	int i, ret;
+	struct snd_kcontrol_new *controls;
 
 	if (!pdev->dev.platform_data && !pdev->dev.of_node) {
 		dev_err(&pdev->dev, "No platform data supplied\n");
@@ -672,6 +747,13 @@ static int daisy_max98095_driver_probe(struct platform_device *pdev)
 		card->num_dapm_routes = ARRAY_SIZE(max98090_audio_map);
 	}
 
+	if (of_device_is_compatible(codec_node, "maxim,max98090")) {
+		card->controls = daisy_max98090_controls;
+		card->num_controls = ARRAY_SIZE(daisy_max98090_controls);
+		controls = daisy_max98090_controls;
+	} else
+		controls = daisy_dapm_controls;
+
 	for (i = 0; i < ARRAY_SIZE(daisy_dai); i++) {
 		daisy_dai[i].codec_of_node = codec_node;
 		daisy_dai[i].cpu_of_node =  i2s_node;
@@ -679,7 +761,7 @@ static int daisy_max98095_driver_probe(struct platform_device *pdev)
 	}
 
 	plugin_init(&plugin);
-	daisy_dapm_controls[0].private_value = (unsigned long)plugin;
+	controls[0].private_value = (unsigned long)plugin;
 
 	card->dev = &pdev->dev;
 
