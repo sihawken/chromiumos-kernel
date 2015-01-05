@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "2199bcf9_d651645d",
+        "filename": "drivers/media/platform/Kconfig",
+        "patchSetId": 1
+      },
+      "lineNbr": 232,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-01-05T07:58:02Z",
+      "side": 1,
+      "message": "We should use that, but we don\u0027t, as we based the driver on s5p-mfc initially. Will remove the dependency for now, but we should consider switching to mem2mem helpers in a follow-up patch.",
+      "parentUuid": "2199bcf9_8b5fb968",
+      "revId": "4d3311aa2bfcbd64d9be3b0847022b5ed47a456d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2199bcf9_ab4c75c2",
         "filename": "drivers/media/platform/rk3288-vpu/rk3288_vpu.c",
         "patchSetId": 1
@@ -30,6 +48,24 @@
       "writtenOn": "2015-01-04T12:52:14Z",
       "side": 1,
       "message": "You could use list_first_entry.\nAlso, should we make sure the lists are not empty, just in case?",
+      "revId": "4d3311aa2bfcbd64d9be3b0847022b5ed47a456d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "01c118c3_9268a212",
+        "filename": "drivers/media/platform/rk3288-vpu/rk3288_vpu.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-01-05T07:58:02Z",
+      "side": 1,
+      "message": "Right, will change to list_first_entry().\n\nAs for a check, it would be redundant, because we can\u0027t get here if any of the lists is empty. Maybe I should add a comment here?",
+      "parentUuid": "2199bcf9_ab4c75c2",
       "revId": "4d3311aa2bfcbd64d9be3b0847022b5ed47a456d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "e17b245e_e999260c",
+        "filename": "drivers/media/platform/rk3288-vpu/rk3288_vpu.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-01-05T07:58:02Z",
+      "side": 1,
+      "message": "Right, this code checks if the context isn\u0027t already queued for run, while the flag means that it is currently being processed by hardware.\n\nI guess the flag could be renamed to VPU_CTX_RUNNING and this comment also changed to \"already queued\".",
+      "parentUuid": "2199bcf9_cb51c15d",
+      "revId": "4d3311aa2bfcbd64d9be3b0847022b5ed47a456d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "01c118c3_d25b3af8",
         "filename": "drivers/media/platform/rk3288-vpu/rk3288_vpu.c",
         "patchSetId": 1
@@ -64,6 +118,24 @@
       "writtenOn": "2015-01-04T12:52:14Z",
       "side": 1,
       "message": "Would it be better to just use !list_empty(src) \u0026\u0026 !list_empty(dst)? Do we need xxx_queue_cnt at all?",
+      "revId": "4d3311aa2bfcbd64d9be3b0847022b5ed47a456d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e17b245e_6986f6a7",
+        "filename": "drivers/media/platform/rk3288-vpu/rk3288_vpu.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-01-05T07:58:02Z",
+      "side": 1,
+      "message": "Right. There is no need to have the counts at all. This is one of remaining MFC copy-pastas.",
+      "parentUuid": "01c118c3_d25b3af8",
       "revId": "4d3311aa2bfcbd64d9be3b0847022b5ed47a456d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -87,6 +159,24 @@
     },
     {
       "key": {
+        "uuid": "01c118c3_f24636a0",
+        "filename": "drivers/media/platform/rk3288-vpu/rk3288_vpu.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-01-05T07:58:02Z",
+      "side": 1,
+      "message": "I\u0027ll just remove this. I doubt this has any significant effect on performance anyway.",
+      "parentUuid": "01c118c3_3251eed9",
+      "revId": "4d3311aa2bfcbd64d9be3b0847022b5ed47a456d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "01c118c3_124e7235",
         "filename": "drivers/media/platform/rk3288-vpu/rk3288_vpu.c",
         "patchSetId": 1
@@ -104,6 +194,24 @@
     },
     {
       "key": {
+        "uuid": "01c118c3_d24b3aa6",
+        "filename": "drivers/media/platform/rk3288-vpu/rk3288_vpu.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-01-05T07:58:02Z",
+      "side": 1,
+      "message": "Making result an enum vb2_buffer_state sounds good to me.",
+      "parentUuid": "01c118c3_124e7235",
+      "revId": "4d3311aa2bfcbd64d9be3b0847022b5ed47a456d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e17b245e_97b19654",
         "filename": "drivers/media/platform/rk3288-vpu/rk3288_vpu.c",
         "patchSetId": 1
@@ -115,6 +223,24 @@
       "writtenOn": "2015-01-04T12:52:14Z",
       "side": 1,
       "message": "Should this be in *enc.c? I know we set up controls here, but maybe we should move this function out anyway.",
+      "revId": "4d3311aa2bfcbd64d9be3b0847022b5ed47a456d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e17b245e_a980fe88",
+        "filename": "drivers/media/platform/rk3288-vpu/rk3288_vpu.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-01-05T07:58:02Z",
+      "side": 1,
+      "message": "Hmm, I guess I could move it there and add one more argument to rk3288_vpu_ctrls_setup(), so that the correct get_menu function can be passed to it. Does it sound good for you?",
+      "parentUuid": "e17b245e_97b19654",
       "revId": "4d3311aa2bfcbd64d9be3b0847022b5ed47a456d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -206,6 +332,24 @@
     },
     {
       "key": {
+        "uuid": "e17b245e_291a2ede",
+        "filename": "drivers/media/platform/rk3288-vpu/rk3288_vpu.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 302,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-01-05T07:58:02Z",
+      "side": 1,
+      "message": "Hmm, I think the default behavior is to not need to lock anything and locking is added if there is explicit need for it, which is when the locking scheme and data being locked are documented. Otherwise I would have to write a comment in every function why not locking something is ok.\n\nAlthough maybe the V4L2 specific semantics of this function should be documented somewhere, e.g. the fact that v4l2_open() already takes care of possible race with driver removal. I don\u0027t think this should be documented in every driver, though, but rather in V4L2 core.",
+      "parentUuid": "2199bcf9_36de0871",
+      "revId": "4d3311aa2bfcbd64d9be3b0847022b5ed47a456d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "01c118c3_92bee285",
         "filename": "drivers/media/platform/rk3288-vpu/rk3288_vpu.c",
         "patchSetId": 1
@@ -217,6 +361,24 @@
       "writtenOn": "2015-01-04T12:52:14Z",
       "side": 1,
       "message": "Should this come last after initializing everything in ctx?",
+      "revId": "4d3311aa2bfcbd64d9be3b0847022b5ed47a456d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "01c118c3_123e72fb",
+        "filename": "drivers/media/platform/rk3288-vpu/rk3288_vpu.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 320,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-01-05T07:58:02Z",
+      "side": 1,
+      "message": "Does it matter here? I think the userspace will obtain an fd only after this function returns.",
+      "parentUuid": "01c118c3_92bee285",
       "revId": "4d3311aa2bfcbd64d9be3b0847022b5ed47a456d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -240,6 +402,24 @@
     },
     {
       "key": {
+        "uuid": "e17b245e_492f72f6",
+        "filename": "drivers/media/platform/rk3288-vpu/rk3288_vpu.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 348,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-01-05T07:58:02Z",
+      "side": 1,
+      "message": "\"Should\" be. Do we have some way to test it?",
+      "parentUuid": "01c118c3_f2c3d617",
+      "revId": "4d3311aa2bfcbd64d9be3b0847022b5ed47a456d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "01c118c3_d2c85a35",
         "filename": "drivers/media/platform/rk3288-vpu/rk3288_vpu.c",
         "patchSetId": 1
@@ -251,6 +431,24 @@
       "writtenOn": "2015-01-04T12:52:14Z",
       "side": 1,
       "message": "DMABUF?",
+      "revId": "4d3311aa2bfcbd64d9be3b0847022b5ed47a456d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "01c118c3_5238ea0c",
+        "filename": "drivers/media/platform/rk3288-vpu/rk3288_vpu.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 367,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-01-05T07:58:02Z",
+      "side": 1,
+      "message": "As above.",
+      "parentUuid": "01c118c3_d2c85a35",
       "revId": "4d3311aa2bfcbd64d9be3b0847022b5ed47a456d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -274,6 +472,24 @@
     },
     {
       "key": {
+        "uuid": "2199bcf9_7116da70",
+        "filename": "drivers/media/platform/rk3288-vpu/rk3288_vpu.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 400,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-01-05T07:58:02Z",
+      "side": 1,
+      "message": "Hmm, isn\u0027t this just simply file ops semantics? Release will be called after last reference on the file is dropped, which means that no other file operations can be running.\n\nOtherwise, we don\u0027t operate on any non-per-context data here, so nothing to be locked.\n\nIf you insist, though, I can add the comments here and to open().",
+      "parentUuid": "2199bcf9_56db947f",
+      "revId": "4d3311aa2bfcbd64d9be3b0847022b5ed47a456d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e17b245e_177e66d5",
         "filename": "drivers/media/platform/rk3288-vpu/rk3288_vpu.c",
         "patchSetId": 1
@@ -285,6 +501,24 @@
       "writtenOn": "2015-01-04T12:52:14Z",
       "side": 1,
       "message": "What happens if the instance is running when we call close?",
+      "revId": "4d3311aa2bfcbd64d9be3b0847022b5ed47a456d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2199bcf9_d11c0e95",
+        "filename": "drivers/media/platform/rk3288-vpu/rk3288_vpu.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 404,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-01-05T07:58:02Z",
+      "side": 1,
+      "message": "vb2_queue_release() will stop streaming, which will wait for the hardware to finish processing current frame, if the context is currently running.",
+      "parentUuid": "e17b245e_177e66d5",
       "revId": "4d3311aa2bfcbd64d9be3b0847022b5ed47a456d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -325,6 +559,24 @@
     },
     {
       "key": {
+        "uuid": "2199bcf9_d145ee76",
+        "filename": "drivers/media/platform/rk3288-vpu/rk3288_vpu.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 603,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-01-05T07:58:02Z",
+      "side": 1,
+      "message": "All relevant error messages are already printed above, next to failing function. I forgot to remove this useless debugging message.",
+      "parentUuid": "01c118c3_32ce0e3f",
+      "revId": "4d3311aa2bfcbd64d9be3b0847022b5ed47a456d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2199bcf9_76e8900c",
         "filename": "drivers/media/platform/rk3288-vpu/rk3288_vpu.c",
         "patchSetId": 1
@@ -336,6 +588,24 @@
       "writtenOn": "2015-01-04T12:52:14Z",
       "side": 1,
       "message": "Do we need to ensure nothing is running?",
+      "revId": "4d3311aa2bfcbd64d9be3b0847022b5ed47a456d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2199bcf9_313532f9",
+        "filename": "drivers/media/platform/rk3288-vpu/rk3288_vpu.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 614,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-01-05T07:58:02Z",
+      "side": 1,
+      "message": "We have two cases here:\n 1) remove() is called as an effect of rmmod\u0027ing the module,\n 2) remove() is called as an effect of using sysfs unbind feature.\n\nAs for 1), we are safe, because module usage count will drop to zero only after all references on its devices are removed.\n\nAs for 2), unbind is severely broken in the kernel anyway (and we can\u0027t even fail it, because the return value of _remove() is not being checked higher in the call stack), so I don\u0027t think we need to care.",
+      "parentUuid": "2199bcf9_76e8900c",
       "revId": "4d3311aa2bfcbd64d9be3b0847022b5ed47a456d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -416,6 +686,24 @@
     },
     {
       "key": {
+        "uuid": "2199bcf9_5132be11",
+        "filename": "drivers/media/platform/rk3288-vpu/rk3288_vpu_common.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-01-05T07:58:02Z",
+      "side": 1,
+      "message": "It was needed here to let us embed all the data in one structure, to not bother with a lot of small allocations (and frees) and thus, simplify the code.\n\nHowever, it is included from this file, so maybe I could just move these there indeed.",
+      "parentUuid": "e17b245e_778df28e",
+      "revId": "4d3311aa2bfcbd64d9be3b0847022b5ed47a456d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e17b245e_978a7676",
         "filename": "drivers/media/platform/rk3288-vpu/rk3288_vpu_common.h",
         "patchSetId": 1
@@ -450,6 +738,24 @@
     },
     {
       "key": {
+        "uuid": "e17b245e_0c51f82a",
+        "filename": "drivers/media/platform/rk3288-vpu/rk3288_vpu_common.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-01-05T07:58:02Z",
+      "side": 1,
+      "message": "Hmm, what vb2_buffer flags are you referring to? Did you mean v4l2_buffer flags?\n\nAnyway, I guess we don\u0027t need the first two, because they are remnants from the MFC driver, which are useless for us, because we do frame by frame processing. This means that we can use V4L2_BUF_FLAG_KEYFRAME in v4l2_buffer.flags directly indeed.",
+      "parentUuid": "2199bcf9_d6f7a4ea",
+      "revId": "4d3311aa2bfcbd64d9be3b0847022b5ed47a456d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "01c118c3_72d88602",
         "filename": "drivers/media/platform/rk3288-vpu/rk3288_vpu_common.h",
         "patchSetId": 1
@@ -467,6 +773,24 @@
     },
     {
       "key": {
+        "uuid": "2199bcf9_11cbd680",
+        "filename": "drivers/media/platform/rk3288-vpu/rk3288_vpu_common.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-01-05T07:58:02Z",
+      "side": 1,
+      "message": "I don\u0027t think that creating a new source file just for few structures that would need to be included by this file anyway is justified. Especially that this file now contains all the documented structures in one place, without the need to look through multiple files to find the descriptions.",
+      "parentUuid": "01c118c3_72d88602",
+      "revId": "4d3311aa2bfcbd64d9be3b0847022b5ed47a456d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e17b245e_57554e4a",
         "filename": "drivers/media/platform/rk3288-vpu/rk3288_vpu_common.h",
         "patchSetId": 1
@@ -478,6 +802,24 @@
       "writtenOn": "2015-01-04T12:52:14Z",
       "side": 1,
       "message": "Normally, the driver buffer structs should have vb2_buffer first, set q-\u003ebuf_struct_size before calling vb2_queue_init and let vb2 allocate these buffers in vb2_queue_alloc.\nAnd then it would be better not to use vb-\u003ev4l2_buf.index and index into our arrays, but just container_of on the vb2_buffer to get our buffer structure.\nFinally, with the above, do we need to keep these buffers in separate arrays in the context?",
+      "revId": "4d3311aa2bfcbd64d9be3b0847022b5ed47a456d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e17b245e_4c6b00d3",
+        "filename": "drivers/media/platform/rk3288-vpu/rk3288_vpu_common.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 175,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-01-05T07:58:02Z",
+      "side": 1,
+      "message": "Makes sense. I wonder why MFC doesn\u0027t have it done this way.",
+      "parentUuid": "e17b245e_57554e4a",
       "revId": "4d3311aa2bfcbd64d9be3b0847022b5ed47a456d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -569,6 +911,24 @@
     },
     {
       "key": {
+        "uuid": "2199bcf9_71933a68",
+        "filename": "drivers/media/platform/rk3288-vpu/rk3288_vpu_common.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 318,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-01-05T07:58:02Z",
+      "side": 1,
+      "message": "According to usage in the code, the contents are structured as subsequent 32-bit words.",
+      "parentUuid": "01c118c3_92e702ba",
+      "revId": "4d3311aa2bfcbd64d9be3b0847022b5ed47a456d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "01c118c3_b2e2fea9",
         "filename": "drivers/media/platform/rk3288-vpu/rk3288_vpu_common.h",
         "patchSetId": 1
@@ -614,6 +974,24 @@
       "writtenOn": "2015-01-04T12:52:14Z",
       "side": 1,
       "message": "We have fourcc members in vpu_fmt structs, do we need this?",
+      "revId": "4d3311aa2bfcbd64d9be3b0847022b5ed47a456d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "01c118c3_3db09f00",
+        "filename": "drivers/media/platform/rk3288-vpu/rk3288_vpu_common.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 384,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-01-05T07:58:02Z",
+      "side": 1,
+      "message": "This is here to simplify g_fmt and s_fmt, so that we can simply copy the v4l2_pix_format_mplane here and use it further (including copying it back to userspace in g_fmt).",
+      "parentUuid": "01c118c3_32f72e6b",
       "revId": "4d3311aa2bfcbd64d9be3b0847022b5ed47a456d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -756,6 +1134,24 @@
     },
     {
       "key": {
+        "uuid": "e17b245e_8c934867",
+        "filename": "drivers/media/platform/rk3288-vpu/rk3288_vpu_common.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 461,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-01-05T07:58:02Z",
+      "side": 1,
+      "message": "Hmm, copy pasta from MFC. It should be const char *.",
+      "parentUuid": "e17b245e_f74662a0",
+      "revId": "4d3311aa2bfcbd64d9be3b0847022b5ed47a456d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e17b245e_3741aa87",
         "filename": "drivers/media/platform/rk3288-vpu/rk3288_vpu_common.h",
         "patchSetId": 1
@@ -790,6 +1186,24 @@
     },
     {
       "key": {
+        "uuid": "01c118c3_9da9d397",
+        "filename": "drivers/media/platform/rk3288-vpu/rk3288_vpu_common.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 495,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-01-05T07:58:02Z",
+      "side": 1,
+      "message": "Unused and removed in current revision.",
+      "parentUuid": "e17b245e_174ca6bd",
+      "revId": "4d3311aa2bfcbd64d9be3b0847022b5ed47a456d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2199bcf9_b6177870",
         "filename": "drivers/media/platform/rk3288-vpu/rk3288_vpu_common.h",
         "patchSetId": 1
@@ -801,6 +1215,24 @@
       "writtenOn": "2015-01-04T12:52:14Z",
       "side": 1,
       "message": "Could we just use name from the fmt struct?",
+      "revId": "4d3311aa2bfcbd64d9be3b0847022b5ed47a456d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "01c118c3_fd9e0771",
+        "filename": "drivers/media/platform/rk3288-vpu/rk3288_vpu_common.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 509,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-01-05T07:58:02Z",
+      "side": 1,
+      "message": "Would make sense. Let me check, if all printed messages are about formats that can be matched to the fmt struct.",
+      "parentUuid": "2199bcf9_b6177870",
       "revId": "4d3311aa2bfcbd64d9be3b0847022b5ed47a456d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
