@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ce156d30_931b549b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2015-01-05T19:37:50Z",
+      "side": 1,
+      "message": "can we rephrase this \"Add the pixel clock for 640x480 resolution\"",
+      "revId": "7ffae183a07f75d07f22843af5bb2f607824c8f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
