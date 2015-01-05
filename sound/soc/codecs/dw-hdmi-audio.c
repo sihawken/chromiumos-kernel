@@ -139,6 +139,20 @@ static int dw_hdmi_dai_startup(struct snd_pcm_substream *substream,
 	return 0;
 }
 
+static void deinit_dw_hdmi_audio(struct snd_dw_hdmi *hdmi)
+{
+	struct hdmi_audio_fmt hdmi_fmt;
+
+	hdmi_fmt.dai_fmt = AUDIO_DAIFMT_NULL;
+	hdmi_fmt.chan_num = AUDIO_DAIFMT_NULL;
+	hdmi_fmt.word_length = AUDIO_WORDLENGTH_NULL;
+	hdmi_fmt.sample_rate = AUDIO_SAMPLERATE_NULL;
+	hdmi_fmt.input_type = AUDIO_INPUTTYPE_IIS;
+
+	set_dw_hdmi_audio_fmt(hdmi, hdmi_fmt);
+	disable_dw_hdmi_audio(hdmi);
+}
+
 static int dw_hdmi_dai_hw_params(struct snd_pcm_substream *substream,
 				 struct snd_pcm_hw_params *params,
 				 struct snd_soc_dai *codec_dai)
@@ -252,6 +266,7 @@ static void dw_hdmi_dai_shutdown(struct snd_pcm_substream *substream,
 	struct snd_dw_hdmi *hdmi = snd_soc_dai_get_drvdata(codec_dai);
 
 	dev_info(codec_dai->dev, "shutdown.\n");
+	deinit_dw_hdmi_audio(hdmi);
 	disable_dw_hdmi_audio(hdmi);
 }
 
@@ -324,6 +339,8 @@ static int dw_hdmi_audio_probe(struct platform_device *pdev)
 		dev_err(&pdev->dev, "register codec failed (%d)\n", ret);
 		goto free_irq;
 	}
+
+	deinit_dw_hdmi_audio(hdmi);
 
 	dev_info(&pdev->dev, "hdmi audio init success.\n");
 
