@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ce156d30_3fe44f65",
+        "filename": "drivers/media/platform/rk3288-vpu/rk3288_vpu_hw.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 250,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2015-01-05T16:58:54Z",
+      "side": 1,
+      "message": "We should be doing pm_runtime_set_active(), especially with https://chromium-review.googlesource.com/238244 landed, and don\u0027t call rk3288_vpu_power_on() below.",
+      "revId": "923bc7d393481d39cf4bd6b194b15bfe2619b332",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
