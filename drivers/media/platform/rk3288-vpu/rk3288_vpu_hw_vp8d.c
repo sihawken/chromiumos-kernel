@@ -170,7 +170,7 @@ static void rk3288_vp8d_dump_hdr(struct rk3288_vpu_ctx *ctx)
 	/* control partition info */
 	vpu_debug(4, "Control Part: offset=0x%x, size=0x%x\n",
 				hdr->first_part_offset, hdr->first_part_size);
-	vpu_debug(4, "Macroblock Data: bits_offset=0x%x\n", hdr->macroblock_offset);
+	vpu_debug(2, "Macroblock Data: bits_offset=0x%x\n", hdr->macroblock_bit_offset);
 
 	/* dct partition info */
 	for (i = 0; i < hdr->num_dct_parts; i++) {
@@ -384,7 +384,7 @@ static void rk3288_vp8d_cfg_parts(struct rk3288_vpu_ctx *ctx)
 	src_dma = vb2_dma_contig_plane_dma_addr(ctx->run.src->b, 0);
 
 	/* calculate control partition mb data info */
-	mb_offset_bits = hdr->first_part_offset * 8 + hdr->macroblock_offset + 8;
+	mb_offset_bits = hdr->first_part_offset * 8 + hdr->macroblock_bit_offset + 8;
 	mb_offset_byte = mb_offset_bits / 8;
 	mb_start_bits = mb_offset_bits - (mb_offset_byte & (~DEC_8190_ALIGN_MASK)) * 8;
 	mb_size = hdr->first_part_size - (mb_offset_byte - hdr->first_part_offset)
