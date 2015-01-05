@@ -1524,6 +1524,24 @@
     },
     {
       "key": {
+        "uuid": "e17b245e_2c5cfcef",
+        "filename": "drivers/media/platform/rk3288-vpu/rk3288_vpu_enc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-01-05T12:34:10Z",
+      "side": 1,
+      "message": "Hmm, but the function is expected to either find a bitstream or raw format, not a format for specific codec mode (which we actually don\u0027t even know yet while calling this function).",
+      "parentUuid": "e17b245e_c9c9c2bb",
+      "revId": "4d3311aa2bfcbd64d9be3b0847022b5ed47a456d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e17b245e_9738b60e",
         "filename": "drivers/media/platform/rk3288-vpu/rk3288_vpu_enc.c",
         "patchSetId": 1
@@ -1552,6 +1570,24 @@
       "writtenOn": "2015-01-04T12:52:14Z",
       "side": 1,
       "message": "Please explain \"accessed directly\".",
+      "revId": "4d3311aa2bfcbd64d9be3b0847022b5ed47a456d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2199bcf9_b1bf8233",
+        "filename": "drivers/media/platform/rk3288-vpu/rk3288_vpu_enc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-01-05T12:34:10Z",
+      "side": 1,
+      "message": "Values of the four controls below are accessed by p_cur.p pointer of their v4l2_ctrl structs.",
+      "parentUuid": "2199bcf9_d61c0495",
       "revId": "4d3311aa2bfcbd64d9be3b0847022b5ed47a456d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -1592,6 +1628,24 @@
     },
     {
       "key": {
+        "uuid": "01c118c3_3dfc1f43",
+        "filename": "drivers/media/platform/rk3288-vpu/rk3288_vpu_enc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 268,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-01-05T12:34:10Z",
+      "side": 1,
+      "message": "Basically this is exactly the same situation as with the controls above. I can just remove them if the plugin will handle that correctly.",
+      "parentUuid": "01c118c3_b2079ebe",
+      "revId": "4d3311aa2bfcbd64d9be3b0847022b5ed47a456d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "01c118c3_920c22e2",
         "filename": "drivers/media/platform/rk3288-vpu/rk3288_vpu_enc.c",
         "patchSetId": 1
@@ -1603,6 +1657,24 @@
       "writtenOn": "2015-01-04T12:52:14Z",
       "side": 1,
       "message": "This is a bug (already fixed in MFC driver).\nMPLANE API supports num_planes \u003d\u003d 1.",
+      "revId": "4d3311aa2bfcbd64d9be3b0847022b5ed47a456d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e17b245e_ac480c28",
+        "filename": "drivers/media/platform/rk3288-vpu/rk3288_vpu_enc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 349,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-01-05T12:34:10Z",
+      "side": 1,
+      "message": "This is actually not a bug, because it skips the format if single plane is requested and the format has more than one plane. However we don\u0027t need to handle this, because this driver should provide just the multiplanar API.",
+      "parentUuid": "01c118c3_920c22e2",
       "revId": "4d3311aa2bfcbd64d9be3b0847022b5ed47a456d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -1677,6 +1749,24 @@
     },
     {
       "key": {
+        "uuid": "2199bcf9_d1c40ed4",
+        "filename": "drivers/media/platform/rk3288-vpu/rk3288_vpu_enc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 450,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-01-05T12:34:10Z",
+      "side": 1,
+      "message": "This is copied from MFC, but honestly this doesn\u0027t make any sense, because the spec defines bytesperline for compressed formats as always 0.",
+      "parentUuid": "e17b245e_09d48a51",
+      "revId": "4d3311aa2bfcbd64d9be3b0847022b5ed47a456d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e17b245e_29d94e89",
         "filename": "drivers/media/platform/rk3288-vpu/rk3288_vpu_enc.c",
         "patchSetId": 1
@@ -1711,6 +1801,24 @@
     },
     {
       "key": {
+        "uuid": "01c118c3_1df96353",
+        "filename": "drivers/media/platform/rk3288-vpu/rk3288_vpu_enc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 507,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-01-05T12:34:10Z",
+      "side": 1,
+      "message": "I don\u0027t need to, because a valid pointer returned here is ensured by vidioc_try_fmt() returning zero above the switch.",
+      "parentUuid": "e17b245e_49de9271",
+      "revId": "4d3311aa2bfcbd64d9be3b0847022b5ed47a456d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2199bcf9_16274cd9",
         "filename": "drivers/media/platform/rk3288-vpu/rk3288_vpu_enc.c",
         "patchSetId": 1
@@ -1722,6 +1830,24 @@
       "writtenOn": "2015-01-04T12:52:14Z",
       "side": 1,
       "message": "This looks pretty random, what about other members?",
+      "revId": "4d3311aa2bfcbd64d9be3b0847022b5ed47a456d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2199bcf9_f1c90ae9",
+        "filename": "drivers/media/platform/rk3288-vpu/rk3288_vpu_enc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 508,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-01-05T12:34:10Z",
+      "side": 1,
+      "message": "Does the spec require us to initialize all the members meaningless for compressed formats?",
+      "parentUuid": "2199bcf9_16274cd9",
       "revId": "4d3311aa2bfcbd64d9be3b0847022b5ed47a456d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -1779,6 +1905,24 @@
     },
     {
       "key": {
+        "uuid": "01c118c3_bd300f8e",
+        "filename": "drivers/media/platform/rk3288-vpu/rk3288_vpu_enc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 516,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-01-05T12:34:10Z",
+      "side": 1,
+      "message": "Same as above.",
+      "parentUuid": "2199bcf9_5609d44b",
+      "revId": "4d3311aa2bfcbd64d9be3b0847022b5ed47a456d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e17b245e_69db5680",
         "filename": "drivers/media/platform/rk3288-vpu/rk3288_vpu_enc.c",
         "patchSetId": 1
@@ -1790,6 +1934,24 @@
       "writtenOn": "2015-01-04T12:52:14Z",
       "side": 1,
       "message": "Shouldn\u0027t width and height be adjusted in pix_fmt_mp for userspace?",
+      "revId": "4d3311aa2bfcbd64d9be3b0847022b5ed47a456d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e17b245e_8cd8a803",
+        "filename": "drivers/media/platform/rk3288-vpu/rk3288_vpu_enc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 520,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-01-05T12:34:10Z",
+      "side": 1,
+      "message": "Calling try_fmt above does this.",
+      "parentUuid": "e17b245e_69db5680",
       "revId": "4d3311aa2bfcbd64d9be3b0847022b5ed47a456d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -1813,6 +1975,24 @@
     },
     {
       "key": {
+        "uuid": "e17b245e_acd56ccb",
+        "filename": "drivers/media/platform/rk3288-vpu/rk3288_vpu_enc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 529,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-01-05T12:34:10Z",
+      "side": 1,
+      "message": "Nope. mb_width is width counted in macroblocks and this calculation is for pixels aligned up to full macroblocks.\n\nAlthough maybe MB_DIM * mb_width could be better here instead?",
+      "parentUuid": "e17b245e_89e89a0d",
+      "revId": "4d3311aa2bfcbd64d9be3b0847022b5ed47a456d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "01c118c3_12f95253",
         "filename": "drivers/media/platform/rk3288-vpu/rk3288_vpu_enc.c",
         "patchSetId": 1
@@ -1824,6 +2004,24 @@
       "writtenOn": "2015-01-04T12:52:14Z",
       "side": 1,
       "message": "This is not good, please use depths everywhere.",
+      "revId": "4d3311aa2bfcbd64d9be3b0847022b5ed47a456d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2199bcf9_51b1de62",
+        "filename": "drivers/media/platform/rk3288-vpu/rk3288_vpu_enc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 535,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-01-05T12:34:10Z",
+      "side": 1,
+      "message": "This is for height, not for width, while depth is only for width. I believe this calculation should work for all formats we support, though.",
+      "parentUuid": "01c118c3_12f95253",
       "revId": "4d3311aa2bfcbd64d9be3b0847022b5ed47a456d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -1915,6 +2113,24 @@
     },
     {
       "key": {
+        "uuid": "e17b245e_cce2b0ab",
+        "filename": "drivers/media/platform/rk3288-vpu/rk3288_vpu_enc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 670,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-01-05T12:34:10Z",
+      "side": 1,
+      "message": "Good idea, thanks.",
+      "parentUuid": "01c118c3_5203caac",
+      "revId": "4d3311aa2bfcbd64d9be3b0847022b5ed47a456d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e17b245e_a9e55e35",
         "filename": "drivers/media/platform/rk3288-vpu/rk3288_vpu_enc.c",
         "patchSetId": 1
@@ -1926,6 +2142,24 @@
       "writtenOn": "2015-01-04T12:52:14Z",
       "side": 1,
       "message": "I don\u0027t think EOS means empty queue, why this?",
+      "revId": "4d3311aa2bfcbd64d9be3b0847022b5ed47a456d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e17b245e_6cf44464",
+        "filename": "drivers/media/platform/rk3288-vpu/rk3288_vpu_enc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 705,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-01-05T12:34:10Z",
+      "side": 1,
+      "message": "Copy pasta. Does this event even make sense in our case at all?",
+      "parentUuid": "e17b245e_a9e55e35",
       "revId": "4d3311aa2bfcbd64d9be3b0847022b5ed47a456d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -1949,6 +2183,24 @@
     },
     {
       "key": {
+        "uuid": "2199bcf9_d1edee49",
+        "filename": "drivers/media/platform/rk3288-vpu/rk3288_vpu_enc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 806,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-01-05T12:34:10Z",
+      "side": 1,
+      "message": "Probably because of the comment below. :)",
+      "parentUuid": "01c118c3_d22fba25",
+      "revId": "4d3311aa2bfcbd64d9be3b0847022b5ed47a456d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "01c118c3_9235427e",
         "filename": "drivers/media/platform/rk3288-vpu/rk3288_vpu_enc.c",
         "patchSetId": 1
@@ -1960,6 +2212,24 @@
       "writtenOn": "2015-01-04T12:52:14Z",
       "side": 1,
       "message": "Please remove.",
+      "revId": "4d3311aa2bfcbd64d9be3b0847022b5ed47a456d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2199bcf9_f1e2ea58",
+        "filename": "drivers/media/platform/rk3288-vpu/rk3288_vpu_enc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 824,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-01-05T12:34:10Z",
+      "side": 1,
+      "message": "Yes, I\u0027ll be happy to remove them.",
+      "parentUuid": "01c118c3_9235427e",
       "revId": "4d3311aa2bfcbd64d9be3b0847022b5ed47a456d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -2017,6 +2287,24 @@
     },
     {
       "key": {
+        "uuid": "01c118c3_bd464ff1",
+        "filename": "drivers/media/platform/rk3288-vpu/rk3288_vpu_enc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 844,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-01-05T12:34:10Z",
+      "side": 1,
+      "message": "g_ctrl is handled on generic level by V4L2 control core. Only g_volatile_ctrl must be implemented for controls which can change due to other action than s_ctrl.",
+      "parentUuid": "2199bcf9_b6405868",
+      "revId": "4d3311aa2bfcbd64d9be3b0847022b5ed47a456d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e17b245e_e9f766ea",
         "filename": "drivers/media/platform/rk3288-vpu/rk3288_vpu_enc.c",
         "patchSetId": 1
@@ -2028,6 +2316,24 @@
       "writtenOn": "2015-01-04T12:52:14Z",
       "side": 1,
       "message": "Yes, FIXME please! :)",
+      "revId": "4d3311aa2bfcbd64d9be3b0847022b5ed47a456d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "01c118c3_9d4b93f9",
+        "filename": "drivers/media/platform/rk3288-vpu/rk3288_vpu_enc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 884,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-01-05T12:34:10Z",
+      "side": 1,
+      "message": "What should we do here? I guess I could just always return -EINVAL here, since we do not support any parameter changes?",
+      "parentUuid": "e17b245e_e9f766ea",
       "revId": "4d3311aa2bfcbd64d9be3b0847022b5ed47a456d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -2051,6 +2357,24 @@
     },
     {
       "key": {
+        "uuid": "2199bcf9_11e83636",
+        "filename": "drivers/media/platform/rk3288-vpu/rk3288_vpu_enc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 903,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-01-05T12:34:10Z",
+      "side": 1,
+      "message": "Always -EINVAL?",
+      "parentUuid": "e17b245e_09ed6a17",
+      "revId": "4d3311aa2bfcbd64d9be3b0847022b5ed47a456d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "01c118c3_32256e47",
         "filename": "drivers/media/platform/rk3288-vpu/rk3288_vpu_enc.c",
         "patchSetId": 1
@@ -2068,6 +2392,24 @@
     },
     {
       "key": {
+        "uuid": "2199bcf9_31dd329c",
+        "filename": "drivers/media/platform/rk3288-vpu/rk3288_vpu_enc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 943,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-01-05T12:34:10Z",
+      "side": 1,
+      "message": "Do we need to support this encoder command, even if we do frame by frame encoding?",
+      "parentUuid": "01c118c3_32256e47",
+      "revId": "4d3311aa2bfcbd64d9be3b0847022b5ed47a456d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2199bcf9_d645e476",
         "filename": "drivers/media/platform/rk3288-vpu/rk3288_vpu_enc.c",
         "patchSetId": 1
@@ -2079,6 +2421,24 @@
       "writtenOn": "2015-01-04T12:52:14Z",
       "side": 1,
       "message": "Eh?",
+      "revId": "4d3311aa2bfcbd64d9be3b0847022b5ed47a456d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e17b245e_4cfce043",
+        "filename": "drivers/media/platform/rk3288-vpu/rk3288_vpu_enc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 966,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-01-05T12:34:10Z",
+      "side": 1,
+      "message": "Do we need to support this at all?",
+      "parentUuid": "2199bcf9_d645e476",
       "revId": "4d3311aa2bfcbd64d9be3b0847022b5ed47a456d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -2147,6 +2507,24 @@
       "writtenOn": "2015-01-04T12:52:14Z",
       "side": 1,
       "message": "This should not be allowed if formats are not configured.\nI think unless s_fmt succeeds some of the values here are even uninitialized, such as sizes?",
+      "revId": "4d3311aa2bfcbd64d9be3b0847022b5ed47a456d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e17b245e_8c06e8bb",
+        "filename": "drivers/media/platform/rk3288-vpu/rk3288_vpu_enc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1057,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-01-05T12:34:10Z",
+      "side": 1,
+      "message": "I believe V4L2 mandates the drivers to have some sane defaults. So I guess the correct fix would be to initialize all necessary structs in open.",
+      "parentUuid": "01c118c3_721fe6fa",
       "revId": "4d3311aa2bfcbd64d9be3b0847022b5ed47a456d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -2289,6 +2667,24 @@
     },
     {
       "key": {
+        "uuid": "2199bcf9_b195c2aa",
+        "filename": "drivers/media/platform/rk3288-vpu/rk3288_vpu_enc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1394,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-01-05T12:34:10Z",
+      "side": 1,
+      "message": "The size of p_cur.p is always the size we specify when registering the control.",
+      "parentUuid": "01c118c3_f267568f",
+      "revId": "4d3311aa2bfcbd64d9be3b0847022b5ed47a456d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "01c118c3_d26cda74",
         "filename": "drivers/media/platform/rk3288-vpu/rk3288_vpu_enc.c",
         "patchSetId": 1
@@ -2300,6 +2696,24 @@
       "writtenOn": "2015-01-04T12:52:14Z",
       "side": 1,
       "message": "Ditto.",
+      "revId": "4d3311aa2bfcbd64d9be3b0847022b5ed47a456d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "01c118c3_1d5843ca",
+        "filename": "drivers/media/platform/rk3288-vpu/rk3288_vpu_enc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1400,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-01-05T12:34:10Z",
+      "side": 1,
+      "message": "Ditto.",
+      "parentUuid": "01c118c3_d26cda74",
       "revId": "4d3311aa2bfcbd64d9be3b0847022b5ed47a456d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
