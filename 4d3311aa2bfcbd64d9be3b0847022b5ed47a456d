@@ -108,6 +108,24 @@
     },
     {
       "key": {
+        "uuid": "2199bcf9_f19f4ac4",
+        "filename": "drivers/media/platform/rk3288-vpu/rk3288_vpu.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-01-05T12:49:31Z",
+      "side": 1,
+      "message": "They are actually completely separate operations. The context get queued to ready context list only when it has at least one buffer in each queue. This happens on _buf_queue(). Then _dequeue_run_locked() happening at scheduling time only takes contexts from this list, which is why it knows it will have the buffers available.",
+      "parentUuid": "01c118c3_5de47bdf",
+      "revId": "4d3311aa2bfcbd64d9be3b0847022b5ed47a456d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2199bcf9_cb51c15d",
         "filename": "drivers/media/platform/rk3288-vpu/rk3288_vpu.c",
         "patchSetId": 1
@@ -440,6 +458,24 @@
     },
     {
       "key": {
+        "uuid": "2199bcf9_11a5960f",
+        "filename": "drivers/media/platform/rk3288-vpu/rk3288_vpu.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 302,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-01-05T12:49:31Z",
+      "side": 1,
+      "message": "v4l2_fh_add() does necessary synchronization on its own. It\u0027s another part of V4L2 semantics.\n\nAnyway, I can add the comment, as it won\u0027t hurt.",
+      "parentUuid": "01c118c3_fdaf276e",
+      "revId": "4d3311aa2bfcbd64d9be3b0847022b5ed47a456d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "01c118c3_92bee285",
         "filename": "drivers/media/platform/rk3288-vpu/rk3288_vpu.c",
         "patchSetId": 1
@@ -687,6 +723,24 @@
     },
     {
       "key": {
+        "uuid": "e17b245e_0c2bb81d",
+        "filename": "drivers/media/platform/rk3288-vpu/rk3288_vpu.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 404,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-01-05T12:49:31Z",
+      "side": 1,
+      "message": "I guess this also answers the question above. Will add a comment.",
+      "parentUuid": "2199bcf9_b18ea210",
+      "revId": "4d3311aa2bfcbd64d9be3b0847022b5ed47a456d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e17b245e_37936abb",
         "filename": "drivers/media/platform/rk3288-vpu/rk3288_vpu.c",
         "patchSetId": 1
@@ -786,6 +840,24 @@
       "side": 1,
       "message": "I\u0027m mostly concerned about not getting hit by an irq after we cleanup.",
       "parentUuid": "2199bcf9_313532f9",
+      "revId": "4d3311aa2bfcbd64d9be3b0847022b5ed47a456d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2199bcf9_51a71e16",
+        "filename": "drivers/media/platform/rk3288-vpu/rk3288_vpu.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 614,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-01-05T12:49:31Z",
+      "side": 1,
+      "message": "With 1) we are safe, because we won\u0027t have any task running on the VPU after all contexts are closed. With 2) we are screwed anyway, so...",
+      "parentUuid": "01c118c3_9d0c33e2",
       "revId": "4d3311aa2bfcbd64d9be3b0847022b5ed47a456d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
