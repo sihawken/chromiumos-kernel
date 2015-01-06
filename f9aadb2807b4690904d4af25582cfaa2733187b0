@@ -1,0 +1,197 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "01c118c3_5d791b30",
+        "filename": "drivers/media/platform/rk3288-vpu/rk3288_vpu_hw.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1001027
+      },
+      "writtenOn": "2015-01-06T03:30:00Z",
+      "side": 1,
+      "message": "Should we have a check on this just in case of spurious interrupts not to crash ourselves?",
+      "revId": "f9aadb2807b4690904d4af25582cfaa2733187b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e17b245e_8cf18875",
+        "filename": "drivers/media/platform/rk3288-vpu/rk3288_vpu_hw.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 1001027
+      },
+      "writtenOn": "2015-01-06T03:30:00Z",
+      "side": 1,
+      "message": "Why 1G? This worries me specifically also because DRM does 2G. Should we have a common define somewhere or some kind of platform data/something?",
+      "range": {
+        "startLine": 181,
+        "startChar": 18,
+        "endLine": 181,
+        "endChar": 23
+      },
+      "revId": "f9aadb2807b4690904d4af25582cfaa2733187b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2199bcf9_51dabea4",
+        "filename": "drivers/media/platform/rk3288-vpu/rk3288_vpu_hw.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 187,
+      "author": {
+        "id": 1001027
+      },
+      "writtenOn": "2015-01-06T03:30:00Z",
+      "side": 1,
+      "message": "Check return value please.",
+      "revId": "f9aadb2807b4690904d4af25582cfaa2733187b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "01c118c3_dd450be5",
+        "filename": "drivers/media/platform/rk3288-vpu/rk3288_vpu_hw.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 240,
+      "author": {
+        "id": 1001027
+      },
+      "writtenOn": "2015-01-06T03:30:00Z",
+      "side": 1,
+      "message": "Please check return value.",
+      "revId": "f9aadb2807b4690904d4af25582cfaa2733187b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "01c118c3_3d5b7fca",
+        "filename": "drivers/media/platform/rk3288-vpu/rk3288_vpu_hw_vp8e.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1001027
+      },
+      "writtenOn": "2015-01-06T03:30:00Z",
+      "side": 1,
+      "message": "Could userspace do this?",
+      "revId": "f9aadb2807b4690904d4af25582cfaa2733187b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2199bcf9_d19a4ed7",
+        "filename": "drivers/media/platform/rk3288-vpu/rk3288_vpu_hw_vp8e.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1001027
+      },
+      "writtenOn": "2015-01-06T03:30:00Z",
+      "side": 1,
+      "message": "I think I\u0027ve seen at least four different ways of handling these things across the driver:\n- this\n- MB_WIDTH()/MB_HEIGHT()\n- ALIGN(width, MB_DIM)\n- size_rounded_to_mb()",
+      "revId": "f9aadb2807b4690904d4af25582cfaa2733187b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "01c118c3_bdabef15",
+        "filename": "drivers/media/platform/rk3288-vpu/rk3288_vpu_hw_vp8e.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1001027
+      },
+      "writtenOn": "2015-01-06T03:30:00Z",
+      "side": 1,
+      "message": "CPU mapping not needed?",
+      "revId": "f9aadb2807b4690904d4af25582cfaa2733187b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "01c118c3_9db0b385",
+        "filename": "drivers/media/platform/rk3288-vpu/rk3288_vpu_hw_vp8e.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1001027
+      },
+      "writtenOn": "2015-01-06T03:30:00Z",
+      "side": 1,
+      "message": "CPU mapping not needed?",
+      "revId": "f9aadb2807b4690904d4af25582cfaa2733187b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e17b245e_ec35b47c",
+        "filename": "drivers/media/platform/rk3288-vpu/rk3288_vpu_hw_vp8e.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1001027
+      },
+      "writtenOn": "2015-01-06T03:30:00Z",
+      "side": 1,
+      "message": "Could we store this somewhere instead of recalculating? Maybe even have some kind of a priv_buf structure for all these buffers with addresses and sizes? I\u0027m not concerned with performance of course, just correctness in case one of these calculations changes but not everywhere.",
+      "revId": "f9aadb2807b4690904d4af25582cfaa2733187b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2199bcf9_31aa92df",
+        "filename": "drivers/media/platform/rk3288-vpu/rk3288_vpu_hw_vp8e.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 173,
+      "author": {
+        "id": 1001027
+      },
+      "writtenOn": "2015-01-06T03:30:00Z",
+      "side": 1,
+      "message": "I have no idea what\u0027s going on here, but is this on raw and makes assumptions that we\u0027d never have more than one plane?",
+      "revId": "f9aadb2807b4690904d4af25582cfaa2733187b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "01c118c3_fdb56773",
+        "filename": "drivers/media/platform/rk3288-vpu/rk3288_vpu_hw_vp8e.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 199,
+      "author": {
+        "id": 1001027
+      },
+      "writtenOn": "2015-01-06T03:30:00Z",
+      "side": 1,
+      "message": "I\u0027m not sure I like these assumptions on format bpp...",
+      "revId": "f9aadb2807b4690904d4af25582cfaa2733187b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
