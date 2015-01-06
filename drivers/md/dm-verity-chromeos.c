@@ -26,6 +26,7 @@
 #include <linux/kernel.h>
 #include <linux/module.h>
 #include <linux/mount.h>
+#include <linux/mtd/mtd.h>
 #include <linux/notifier.h>
 #include <linux/string.h>
 #include <asm/page.h>
@@ -33,6 +34,7 @@
 #include "dm-verity.h"
 
 #define DM_MSG_PREFIX "verity-chromeos"
+#define DMVERROR "DMVERROR"
 
 static void chromeos_invalidate_kernel_endio(struct bio *bio, int err)
 {
@@ -143,7 +145,7 @@ found_nothing:
 }
 
 /* Replaces the first 8 bytes of a partition with DMVERROR */
-static int chromeos_invalidate_kernel(struct block_device *root_bdev)
+static int chromeos_invalidate_kernel_bio(struct block_device *root_bdev)
 {
 	int ret = 0;
 	struct block_device *bdev;
@@ -165,7 +167,8 @@ static int chromeos_invalidate_kernel(struct block_device *root_bdev)
 
 	/* First we open the device for reading. */
 	dev_mode = FMODE_READ | FMODE_EXCL;
-	bdev = blkdev_get_by_dev(devt, dev_mode, chromeos_invalidate_kernel);
+	bdev = blkdev_get_by_dev(devt, dev_mode,
+				 chromeos_invalidate_kernel_bio);
 	if (IS_ERR(bdev)) {
 		DMERR("invalidate_kernel: could not open device for reading");
 		dev_mode = 0;
@@ -200,12 +203,13 @@ static int chromeos_invalidate_kernel(struct block_device *root_bdev)
 	}
 
 	/* Stamp it and rewrite */
-	memcpy(page_address(page), "DMVERROR", 8);
+	memcpy(page_address(page), DMVERROR, strlen(DMVERROR));
 
 	/* The block dev was being changed on read. Let's reopen here. */
 	blkdev_put(bdev, dev_mode);
 	dev_mode = FMODE_WRITE | FMODE_EXCL;
-	bdev = blkdev_get_by_dev(devt, dev_mode, chromeos_invalidate_kernel);
+	bdev = blkdev_get_by_dev(devt, dev_mode,
+				 chromeos_invalidate_kernel_bio);
 	if (IS_ERR(bdev)) {
 		DMERR("invalidate_kernel: could not open device for reading");
 		dev_mode = 0;
@@ -241,6 +245,91 @@ failed_bio_alloc:
 		blkdev_put(bdev, dev_mode);
 failed_to_read:
 	return ret;
+}
+
+struct erase_info_completion {
+	struct erase_info instr;
+	struct completion completion;
+};
+
+static void complete_erase(struct erase_info *instr)
+{
+	struct erase_info_completion *erase = container_of(
+		instr, struct erase_info_completion, instr);
+	complete(&erase->completion);
+}
+
+static int chromeos_invalidate_kernel_nand(char *kern_mtd_str)
+{
+	struct erase_info_completion erase;
+	int ret;
+	int partnum;
+	struct mtd_info *dev;
+	loff_t offset;
+	size_t retlen;
+	char *page = NULL;
+	ret = kstrtol(kern_mtd_str, 10, &partnum);
+	if (ret) {
+		printk(KERN_ERR "Invalid mtd partition number %s\n",
+		       kern_mtd_str);
+		return ret;
+	}
+	dev = get_mtd_device(NULL, partnum);
+	if (IS_ERR(dev))
+		return PTR_ERR(dev);
+	/* Find the first good block to erase. Erasing a bad block might
+	 * not cause a verification failure on the next boot. */
+	for (offset = 0; offset < dev->size; offset += dev->erasesize) {
+		if (!mtd_block_isbad(dev, offset))
+			goto good;
+	}
+	/* No good blocks in the kernel; shouldn't happen, so to recovery */
+	ret = -ERANGE;
+	goto out;
+good:
+	/* Erase the first good block of the kernel. This will prevent
+	 * that kernel from booting. */
+	memset(&erase, 0, sizeof(erase));
+	erase.instr.mtd = dev;
+	erase.instr.addr = offset;
+	erase.instr.len = dev->erasesize;
+	init_completion(&erase.completion);
+	ret = mtd_erase(dev, &erase.instr);
+	if (ret)
+		goto out;
+	wait_for_completion(&erase.completion);
+	if (erase.instr.state == MTD_ERASE_FAILED) {
+		ret = -EIO;
+		goto out;
+	}
+	/* Write DMVERROR on the first page. If this fails, still return
+	 * success since we will still be causing the kernel to not be
+	 * selected, so no need to put the device in recovery mode. */
+	page = kzalloc(dev->writesize, GFP_KERNEL);
+	if (!page) {
+		ret = 0;
+		goto out;
+	}
+	memcpy(page, DMVERROR, strlen(DMVERROR));
+	mtd_write(dev, offset, dev->writesize, &retlen, page);
+	ret = 0;
+	/* Ignore return value; no action is taken if dead */
+out:
+	if (page)
+		kfree(page);
+	put_mtd_device(dev);
+	return ret;
+}
+
+static int chromeos_invalidate_kernel(struct block_device *root_bdev)
+{
+	char kern_mtd_chars[10];
+	char *kern_mtd_str = get_info_from_cmdline(
+		" kern_mtd_num=", &kern_mtd_chars, sizeof(kern_mtd_chars));
+	if (kern_mtd_str)
+		return chromeos_invalidate_kernel_nand(kern_mtd_str);
+	else
+		return chromeos_invalidate_kernel_bio(root_bdev);
 }
 
 static int error_handler(struct notifier_block *nb, unsigned long transient,
