@@ -428,6 +428,8 @@ static int recv_data(struct tpm_chip *chip, u8 *buf, size_t count)
 		/* limit received data to max. left */
 		if (burstcnt > (count - size))
 			burstcnt = count - size;
+		if (burstcnt > 256)
+			burstcnt = 256;
 
 		rc = iic_tpm_read(TPM_DATA_FIFO(chip->vendor.locality),
 				  &(buf[size]), burstcnt);
