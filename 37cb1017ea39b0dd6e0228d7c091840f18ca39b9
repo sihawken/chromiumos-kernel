@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6e43a181_61003075",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1001923
+      },
+      "writtenOn": "2015-01-07T20:10:36Z",
+      "side": 1,
+      "message": "There is a bug.  It\u0027s https://code.google.com/p/chrome-os-partner/issues/detail?id\u003d35061\n\nYou should replace this line with\n\nBUG\u003dchrome-os-partner:35061",
+      "range": {
+        "startLine": 11,
+        "startChar": 4,
+        "endLine": 11,
+        "endChar": 8
+      },
+      "revId": "37cb1017ea39b0dd6e0228d7c091840f18ca39b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ee26b1f7_aaf32f79",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1001923
+      },
+      "writtenOn": "2015-01-07T20:10:36Z",
+      "side": 1,
+      "message": "Could you describe how you tested this in a little more detail?  This description doesn\u0027t even mention making sure that you could update when the screen was idle, which is the whole point of the bugfix",
+      "range": {
+        "startLine": 12,
+        "startChar": 5,
+        "endLine": 12,
+        "endChar": 50
+      },
+      "revId": "37cb1017ea39b0dd6e0228d7c091840f18ca39b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
