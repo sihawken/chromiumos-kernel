@@ -16,6 +16,24 @@
       "revId": "7ffae183a07f75d07f22843af5bb2f607824c8f9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "01c118c3_5d38fb0c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1118006
+      },
+      "writtenOn": "2015-01-07T01:25:49Z",
+      "side": 1,
+      "message": "okay, i will rephrase it, thks for your review",
+      "parentUuid": "ce156d30_931b549b",
+      "revId": "7ffae183a07f75d07f22843af5bb2f607824c8f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
