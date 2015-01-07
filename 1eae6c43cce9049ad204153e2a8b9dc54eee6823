@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ee2f91b3_024cca3d",
+        "filename": "drivers/mfd/cros_ec_dev.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 433,
+      "author": {
+        "id": 1000058
+      },
+      "writtenOn": "2015-01-07T19:46:49Z",
+      "side": 1,
+      "message": "Ew, magic numbers.\n\nDo you think we could create a new lightbar-specific subcommand to just say \"Suspending now...\" or \"Resuming now...\" instead?\n\nIf someone else comes along in six months and tries to figure out why the S3S0 sequence is or is not firing, they\u0027ll *never* think to look in the kernel.",
+      "revId": "1eae6c43cce9049ad204153e2a8b9dc54eee6823",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
