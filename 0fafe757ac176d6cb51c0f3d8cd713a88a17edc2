@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0e7785c2_f354f096",
+        "filename": "arch/arm/mach-rockchip/embedded/rk3288-dmc-sram.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 966,
+      "author": {
+        "id": 1000153
+      },
+      "writtenOn": "2015-01-07T05:55:17Z",
+      "side": 1,
+      "message": "why do you do the push r1 and pop r1?   I haven\u0027t seen that type of usage in the kernel before.  Typically instead we\u0027d use a temp variable, and tell gcc that you\u0027re writing to it.\nSo it would be like this:\n\n\"mrc p15, 0, %0, c1, c0, 0\\n\"\n\"and %0, #~0x800\\n\"\n...\n: \u003dr(tmp));",
+      "range": {
+        "startLine": 966,
+        "startChar": 16,
+        "endLine": 966,
+        "endChar": 28
+      },
+      "revId": "0fafe757ac176d6cb51c0f3d8cd713a88a17edc2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
