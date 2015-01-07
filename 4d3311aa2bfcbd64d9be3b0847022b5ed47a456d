@@ -1683,6 +1683,24 @@
     },
     {
       "key": {
+        "uuid": "4e697d05_f51fd8f7",
+        "filename": "drivers/media/platform/rk3288-vpu/rk3288_vpu_enc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-01-07T13:50:04Z",
+      "side": 1,
+      "message": "We need to provide dummy support for them until somebody fixes the plugin. I\u0027d suggest to wait for next release with further clean-up like this.",
+      "parentUuid": "01c118c3_52ee2a90",
+      "revId": "4d3311aa2bfcbd64d9be3b0847022b5ed47a456d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "01c118c3_b2079ebe",
         "filename": "drivers/media/platform/rk3288-vpu/rk3288_vpu_enc.c",
         "patchSetId": 1
