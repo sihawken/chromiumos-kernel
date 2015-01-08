@@ -55,6 +55,24 @@
     },
     {
       "key": {
+        "uuid": "ee995184_32531063",
+        "filename": "drivers/media/platform/Kconfig",
+        "patchSetId": 1
+      },
+      "lineNbr": 232,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-01-08T10:26:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2199bcf9_d1aa4e61",
+      "revId": "4d3311aa2bfcbd64d9be3b0847022b5ed47a456d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2199bcf9_ab4c75c2",
         "filename": "drivers/media/platform/rk3288-vpu/rk3288_vpu.c",
         "patchSetId": 1
@@ -126,6 +144,24 @@
     },
     {
       "key": {
+        "uuid": "ee995184_524894ae",
+        "filename": "drivers/media/platform/rk3288-vpu/rk3288_vpu.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-01-08T10:26:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2199bcf9_f19f4ac4",
+      "revId": "4d3311aa2bfcbd64d9be3b0847022b5ed47a456d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2199bcf9_cb51c15d",
         "filename": "drivers/media/platform/rk3288-vpu/rk3288_vpu.c",
         "patchSetId": 1
@@ -161,6 +197,24 @@
     },
     {
       "key": {
+        "uuid": "aea3d9b1_337cf255",
+        "filename": "drivers/media/platform/rk3288-vpu/rk3288_vpu.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-01-08T10:26:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e17b245e_e999260c",
+      "revId": "4d3311aa2bfcbd64d9be3b0847022b5ed47a456d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "01c118c3_d25b3af8",
         "filename": "drivers/media/platform/rk3288-vpu/rk3288_vpu.c",
         "patchSetId": 1
@@ -190,6 +244,24 @@
       "side": 1,
       "message": "Right. There is no need to have the counts at all. This is one of remaining MFC copy-pastas.",
       "parentUuid": "01c118c3_d25b3af8",
+      "revId": "4d3311aa2bfcbd64d9be3b0847022b5ed47a456d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "aea3d9b1_538176d8",
+        "filename": "drivers/media/platform/rk3288-vpu/rk3288_vpu.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-01-08T10:26:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e17b245e_6986f6a7",
       "revId": "4d3311aa2bfcbd64d9be3b0847022b5ed47a456d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -249,6 +321,24 @@
     },
     {
       "key": {
+        "uuid": "ee995184_724d98bd",
+        "filename": "drivers/media/platform/rk3288-vpu/rk3288_vpu.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-01-08T10:26:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "01c118c3_bda5af94",
+      "revId": "4d3311aa2bfcbd64d9be3b0847022b5ed47a456d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "01c118c3_124e7235",
         "filename": "drivers/media/platform/rk3288-vpu/rk3288_vpu.c",
         "patchSetId": 1
@@ -278,6 +368,24 @@
       "side": 1,
       "message": "Making result an enum vb2_buffer_state sounds good to me.",
       "parentUuid": "01c118c3_124e7235",
+      "revId": "4d3311aa2bfcbd64d9be3b0847022b5ed47a456d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2ec28957_341db0d6",
+        "filename": "drivers/media/platform/rk3288-vpu/rk3288_vpu.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-01-08T10:26:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "01c118c3_d24b3aa6",
       "revId": "4d3311aa2bfcbd64d9be3b0847022b5ed47a456d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -337,6 +445,24 @@
     },
     {
       "key": {
+        "uuid": "ee995184_92411c8a",
+        "filename": "drivers/media/platform/rk3288-vpu/rk3288_vpu.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-01-08T10:26:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2199bcf9_31ba92b1",
+      "revId": "4d3311aa2bfcbd64d9be3b0847022b5ed47a456d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e17b245e_b763fa36",
         "filename": "drivers/media/platform/rk3288-vpu/rk3288_vpu.c",
         "patchSetId": 1
@@ -348,6 +474,24 @@
       "writtenOn": "2015-01-04T12:52:14Z",
       "side": 1,
       "message": "/c/ctr/",
+      "revId": "4d3311aa2bfcbd64d9be3b0847022b5ed47a456d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ee995184_b23e20f9",
+        "filename": "drivers/media/platform/rk3288-vpu/rk3288_vpu.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 205,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-01-08T10:26:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e17b245e_b763fa36",
       "revId": "4d3311aa2bfcbd64d9be3b0847022b5ed47a456d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -371,6 +515,24 @@
     },
     {
       "key": {
+        "uuid": "2ec28957_54122cc5",
+        "filename": "drivers/media/platform/rk3288-vpu/rk3288_vpu.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 233,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-01-08T10:26:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2199bcf9_16d90c89",
+      "revId": "4d3311aa2bfcbd64d9be3b0847022b5ed47a456d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2199bcf9_b6f218fc",
         "filename": "drivers/media/platform/rk3288-vpu/rk3288_vpu.c",
         "patchSetId": 1
@@ -388,6 +550,24 @@
     },
     {
       "key": {
+        "uuid": "2ec28957_741728b4",
+        "filename": "drivers/media/platform/rk3288-vpu/rk3288_vpu.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 244,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-01-08T10:26:19Z",
+      "side": 1,
+      "message": "Oops, I forgot to add this check in this revision. I\u0027ll see if we manage to have one more before merging, but size of ctrls is higher than both encoder and decoder use, so we shouldn\u0027t encounter any problem with this.",
+      "parentUuid": "2199bcf9_b6f218fc",
+      "revId": "4d3311aa2bfcbd64d9be3b0847022b5ed47a456d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e17b245e_d7831e69",
         "filename": "drivers/media/platform/rk3288-vpu/rk3288_vpu.c",
         "patchSetId": 1
@@ -399,6 +579,24 @@
       "writtenOn": "2015-01-04T12:52:14Z",
       "side": 1,
       "message": "Please open paren on previous line.",
+      "revId": "4d3311aa2bfcbd64d9be3b0847022b5ed47a456d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2ec28957_942be4ec",
+        "filename": "drivers/media/platform/rk3288-vpu/rk3288_vpu.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 245,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-01-08T10:26:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e17b245e_d7831e69",
       "revId": "4d3311aa2bfcbd64d9be3b0847022b5ed47a456d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -470,6 +668,24 @@
       "side": 1,
       "message": "v4l2_fh_add() does necessary synchronization on its own. It\u0027s another part of V4L2 semantics.\n\nAnyway, I can add the comment, as it won\u0027t hurt.",
       "parentUuid": "01c118c3_fdaf276e",
+      "revId": "4d3311aa2bfcbd64d9be3b0847022b5ed47a456d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "aea3d9b1_936afe87",
+        "filename": "drivers/media/platform/rk3288-vpu/rk3288_vpu.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 302,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-01-08T10:26:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2199bcf9_11a5960f",
       "revId": "4d3311aa2bfcbd64d9be3b0847022b5ed47a456d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -670,6 +886,24 @@
     },
     {
       "key": {
+        "uuid": "2ec28957_b428e0f0",
+        "filename": "drivers/media/platform/rk3288-vpu/rk3288_vpu.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 400,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-01-08T10:26:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "01c118c3_3dba5fb1",
+      "revId": "4d3311aa2bfcbd64d9be3b0847022b5ed47a456d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e17b245e_177e66d5",
         "filename": "drivers/media/platform/rk3288-vpu/rk3288_vpu.c",
         "patchSetId": 1
@@ -741,6 +975,24 @@
     },
     {
       "key": {
+        "uuid": "ee995184_f238a80d",
+        "filename": "drivers/media/platform/rk3288-vpu/rk3288_vpu.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 404,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-01-08T10:26:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e17b245e_0c2bb81d",
+      "revId": "4d3311aa2bfcbd64d9be3b0847022b5ed47a456d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e17b245e_37936abb",
         "filename": "drivers/media/platform/rk3288-vpu/rk3288_vpu.c",
         "patchSetId": 1
@@ -752,6 +1004,24 @@
       "writtenOn": "2015-01-04T12:52:14Z",
       "side": 1,
       "message": "Why is it ok not to have any locking here? What if an irq handler accesses the lists/other elements in ctx?",
+      "revId": "4d3311aa2bfcbd64d9be3b0847022b5ed47a456d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2ec28957_d4255c17",
+        "filename": "drivers/media/platform/rk3288-vpu/rk3288_vpu.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 441,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-01-08T10:26:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e17b245e_37936abb",
       "revId": "4d3311aa2bfcbd64d9be3b0847022b5ed47a456d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -787,6 +1057,24 @@
       "side": 1,
       "message": "All relevant error messages are already printed above, next to failing function. I forgot to remove this useless debugging message.",
       "parentUuid": "01c118c3_32ce0e3f",
+      "revId": "4d3311aa2bfcbd64d9be3b0847022b5ed47a456d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ee995184_15c996bc",
+        "filename": "drivers/media/platform/rk3288-vpu/rk3288_vpu.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 603,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-01-08T10:26:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2199bcf9_d145ee76",
       "revId": "4d3311aa2bfcbd64d9be3b0847022b5ed47a456d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -864,6 +1152,24 @@
     },
     {
       "key": {
+        "uuid": "aea3d9b1_b36702bf",
+        "filename": "drivers/media/platform/rk3288-vpu/rk3288_vpu.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 614,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-01-08T10:26:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2199bcf9_51a71e16",
+      "revId": "4d3311aa2bfcbd64d9be3b0847022b5ed47a456d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2199bcf9_96e51c36",
         "filename": "drivers/media/platform/rk3288-vpu/rk3288_vpu_common.h",
         "patchSetId": 1
@@ -875,6 +1181,24 @@
       "writtenOn": "2015-01-04T12:52:14Z",
       "side": 1,
       "message": "All caps please.",
+      "revId": "4d3311aa2bfcbd64d9be3b0847022b5ed47a456d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "aea3d9b1_d374866a",
+        "filename": "drivers/media/platform/rk3288-vpu/rk3288_vpu_common.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-01-08T10:26:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2199bcf9_96e51c36",
       "revId": "4d3311aa2bfcbd64d9be3b0847022b5ed47a456d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -904,6 +1228,24 @@
     },
     {
       "key": {
+        "uuid": "ee995184_35ce9ac5",
+        "filename": "drivers/media/platform/rk3288-vpu/rk3288_vpu_common.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-01-08T10:26:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e17b245e_5790eeab",
+      "revId": "4d3311aa2bfcbd64d9be3b0847022b5ed47a456d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "01c118c3_12cb122f",
         "filename": "drivers/media/platform/rk3288-vpu/rk3288_vpu_common.h",
         "patchSetId": 1
@@ -915,6 +1257,24 @@
       "writtenOn": "2015-01-04T12:52:14Z",
       "side": 1,
       "message": "Could we use VIDEO_MAX_PLANES? It\u0027s not that big of a waste.",
+      "revId": "4d3311aa2bfcbd64d9be3b0847022b5ed47a456d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ee995184_55d31e68",
+        "filename": "drivers/media/platform/rk3288-vpu/rk3288_vpu_common.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-01-08T10:26:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "01c118c3_12cb122f",
       "revId": "4d3311aa2bfcbd64d9be3b0847022b5ed47a456d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -956,6 +1316,24 @@
     },
     {
       "key": {
+        "uuid": "ee995184_75d82284",
+        "filename": "drivers/media/platform/rk3288-vpu/rk3288_vpu_common.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-01-08T10:26:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2199bcf9_5132be11",
+      "revId": "4d3311aa2bfcbd64d9be3b0847022b5ed47a456d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e17b245e_978a7676",
         "filename": "drivers/media/platform/rk3288-vpu/rk3288_vpu_common.h",
         "patchSetId": 1
@@ -967,6 +1345,24 @@
       "writtenOn": "2015-01-04T12:52:14Z",
       "side": 1,
       "message": "Looks like something that should be in an encoder-specific header, not common perhaps?",
+      "revId": "4d3311aa2bfcbd64d9be3b0847022b5ed47a456d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ee995184_95dca678",
+        "filename": "drivers/media/platform/rk3288-vpu/rk3288_vpu_common.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-01-08T10:26:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e17b245e_978a7676",
       "revId": "4d3311aa2bfcbd64d9be3b0847022b5ed47a456d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -1020,6 +1416,24 @@
       "side": 1,
       "message": "I meant VB2_BUF_STATE_ACTIVE, VB2_BUF_STATE_QUEUED, etc. But sounds like no longer relevant.",
       "parentUuid": "e17b245e_0c51f82a",
+      "revId": "4d3311aa2bfcbd64d9be3b0847022b5ed47a456d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ee995184_b5d9aa87",
+        "filename": "drivers/media/platform/rk3288-vpu/rk3288_vpu_common.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-01-08T10:26:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "01c118c3_dd6ceb74",
       "revId": "4d3311aa2bfcbd64d9be3b0847022b5ed47a456d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -1114,6 +1528,24 @@
     },
     {
       "key": {
+        "uuid": "2ec28957_f422580c",
+        "filename": "drivers/media/platform/rk3288-vpu/rk3288_vpu_common.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 175,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-01-08T10:26:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e17b245e_4c6b00d3",
+      "revId": "4d3311aa2bfcbd64d9be3b0847022b5ed47a456d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "01c118c3_52d58ac8",
         "filename": "drivers/media/platform/rk3288-vpu/rk3288_vpu_common.h",
         "patchSetId": 1
@@ -1125,6 +1557,24 @@
       "writtenOn": "2015-01-04T12:52:14Z",
       "side": 1,
       "message": "These two members are not documented.",
+      "revId": "4d3311aa2bfcbd64d9be3b0847022b5ed47a456d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2ec28957_14c354cd",
+        "filename": "drivers/media/platform/rk3288-vpu/rk3288_vpu_common.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 233,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-01-08T10:26:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "01c118c3_52d58ac8",
       "revId": "4d3311aa2bfcbd64d9be3b0847022b5ed47a456d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -1148,6 +1598,24 @@
     },
     {
       "key": {
+        "uuid": "aea3d9b1_f3718a77",
+        "filename": "drivers/media/platform/rk3288-vpu/rk3288_vpu_common.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 240,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-01-08T10:26:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e17b245e_7762522f",
+      "revId": "4d3311aa2bfcbd64d9be3b0847022b5ed47a456d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e17b245e_975fd668",
         "filename": "drivers/media/platform/rk3288-vpu/rk3288_vpu_common.h",
         "patchSetId": 1
@@ -1165,6 +1633,24 @@
     },
     {
       "key": {
+        "uuid": "2ec28957_34c850e7",
+        "filename": "drivers/media/platform/rk3288-vpu/rk3288_vpu_common.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 242,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-01-08T10:26:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e17b245e_975fd668",
+      "revId": "4d3311aa2bfcbd64d9be3b0847022b5ed47a456d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2199bcf9_f6eca01d",
         "filename": "drivers/media/platform/rk3288-vpu/rk3288_vpu_common.h",
         "patchSetId": 1
@@ -1176,6 +1662,24 @@
       "writtenOn": "2015-01-04T12:52:14Z",
       "side": 1,
       "message": "Would vb2_is_busy() work here?",
+      "revId": "4d3311aa2bfcbd64d9be3b0847022b5ed47a456d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "aea3d9b1_135e0eec",
+        "filename": "drivers/media/platform/rk3288-vpu/rk3288_vpu_common.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 244,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-01-08T10:26:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2199bcf9_f6eca01d",
       "revId": "4d3311aa2bfcbd64d9be3b0847022b5ed47a456d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -1217,6 +1721,24 @@
     },
     {
       "key": {
+        "uuid": "aea3d9b1_336312b1",
+        "filename": "drivers/media/platform/rk3288-vpu/rk3288_vpu_common.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 318,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-01-08T10:26:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2199bcf9_71933a68",
+      "revId": "4d3311aa2bfcbd64d9be3b0847022b5ed47a456d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "01c118c3_b2e2fea9",
         "filename": "drivers/media/platform/rk3288-vpu/rk3288_vpu_common.h",
         "patchSetId": 1
@@ -1245,6 +1767,24 @@
       "writtenOn": "2015-01-04T12:52:14Z",
       "side": 1,
       "message": "Use bool instead?",
+      "revId": "4d3311aa2bfcbd64d9be3b0847022b5ed47a456d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2ec28957_54cdccf5",
+        "filename": "drivers/media/platform/rk3288-vpu/rk3288_vpu_common.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 323,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-01-08T10:26:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "01c118c3_d2e17aa5",
       "revId": "4d3311aa2bfcbd64d9be3b0847022b5ed47a456d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -1321,6 +1861,24 @@
     },
     {
       "key": {
+        "uuid": "aea3d9b1_535896fc",
+        "filename": "drivers/media/platform/rk3288-vpu/rk3288_vpu_common.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 389,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-01-08T10:26:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e17b245e_b74cdac2",
+      "revId": "4d3311aa2bfcbd64d9be3b0847022b5ed47a456d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2199bcf9_5604743d",
         "filename": "drivers/media/platform/rk3288-vpu/rk3288_vpu_common.h",
         "patchSetId": 1
@@ -1355,6 +1913,24 @@
     },
     {
       "key": {
+        "uuid": "ee995184_d5e62e42",
+        "filename": "drivers/media/platform/rk3288-vpu/rk3288_vpu_common.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 392,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-01-08T10:26:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e17b245e_d7515e5d",
+      "revId": "4d3311aa2bfcbd64d9be3b0847022b5ed47a456d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "01c118c3_12f4b262",
         "filename": "drivers/media/platform/rk3288-vpu/rk3288_vpu_common.h",
         "patchSetId": 1
@@ -1366,6 +1942,24 @@
       "writtenOn": "2015-01-04T12:52:14Z",
       "side": 1,
       "message": "As mentioned above, I think these are not needed.",
+      "revId": "4d3311aa2bfcbd64d9be3b0847022b5ed47a456d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "aea3d9b1_93511ed8",
+        "filename": "drivers/media/platform/rk3288-vpu/rk3288_vpu_common.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 399,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-01-08T10:26:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "01c118c3_12f4b262",
       "revId": "4d3311aa2bfcbd64d9be3b0847022b5ed47a456d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -1389,6 +1983,24 @@
     },
     {
       "key": {
+        "uuid": "aea3d9b1_b34e2237",
+        "filename": "drivers/media/platform/rk3288-vpu/rk3288_vpu_common.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 432,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-01-08T10:26:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2199bcf9_7601702c",
+      "revId": "4d3311aa2bfcbd64d9be3b0847022b5ed47a456d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "01c118c3_72f1a672",
         "filename": "drivers/media/platform/rk3288-vpu/rk3288_vpu_common.h",
         "patchSetId": 1
@@ -1406,6 +2018,24 @@
     },
     {
       "key": {
+        "uuid": "aea3d9b1_d34ba625",
+        "filename": "drivers/media/platform/rk3288-vpu/rk3288_vpu_common.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 433,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-01-08T10:26:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "01c118c3_72f1a672",
+      "revId": "4d3311aa2bfcbd64d9be3b0847022b5ed47a456d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2199bcf9_96fefcbf",
         "filename": "drivers/media/platform/rk3288-vpu/rk3288_vpu_common.h",
         "patchSetId": 1
@@ -1417,6 +2047,24 @@
       "writtenOn": "2015-01-04T12:52:14Z",
       "side": 1,
       "message": "enum rk3288_vpu_enc_fmt?",
+      "revId": "4d3311aa2bfcbd64d9be3b0847022b5ed47a456d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2ec28957_74d2c894",
+        "filename": "drivers/media/platform/rk3288-vpu/rk3288_vpu_common.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 435,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-01-08T10:26:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2199bcf9_96fefcbf",
       "revId": "4d3311aa2bfcbd64d9be3b0847022b5ed47a456d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -1458,6 +2106,24 @@
     },
     {
       "key": {
+        "uuid": "ee995184_f5e3322f",
+        "filename": "drivers/media/platform/rk3288-vpu/rk3288_vpu_common.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 461,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-01-08T10:26:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e17b245e_8c934867",
+      "revId": "4d3311aa2bfcbd64d9be3b0847022b5ed47a456d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e17b245e_3741aa87",
         "filename": "drivers/media/platform/rk3288-vpu/rk3288_vpu_common.h",
         "patchSetId": 1
@@ -1469,6 +2135,24 @@
       "writtenOn": "2015-01-04T12:52:14Z",
       "side": 1,
       "message": "Should enter and leave functions also be noops ifndef DEBUG?",
+      "revId": "4d3311aa2bfcbd64d9be3b0847022b5ed47a456d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ee995184_15f0b6f0",
+        "filename": "drivers/media/platform/rk3288-vpu/rk3288_vpu_common.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 492,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-01-08T10:26:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e17b245e_3741aa87",
       "revId": "4d3311aa2bfcbd64d9be3b0847022b5ed47a456d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -1510,6 +2194,24 @@
     },
     {
       "key": {
+        "uuid": "ee995184_35f5bae1",
+        "filename": "drivers/media/platform/rk3288-vpu/rk3288_vpu_common.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 495,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-01-08T10:26:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "01c118c3_9da9d397",
+      "revId": "4d3311aa2bfcbd64d9be3b0847022b5ed47a456d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2199bcf9_b6177870",
         "filename": "drivers/media/platform/rk3288-vpu/rk3288_vpu_common.h",
         "patchSetId": 1
@@ -1545,6 +2247,24 @@
     },
     {
       "key": {
+        "uuid": "ee995184_9503c637",
+        "filename": "drivers/media/platform/rk3288-vpu/rk3288_vpu_common.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 509,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-01-08T10:26:19Z",
+      "side": 1,
+      "message": "This is used to print fourcc values coming from the userspace, so on incorrect values, we cannot match formats to descriptions in our struct. I kept it, as it\u0027s quite useful.",
+      "parentUuid": "01c118c3_fd9e0771",
+      "revId": "4d3311aa2bfcbd64d9be3b0847022b5ed47a456d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e17b245e_573e2efc",
         "filename": "drivers/media/platform/rk3288-vpu/rk3288_vpu_enc.c",
         "patchSetId": 1
@@ -1562,6 +2282,24 @@
     },
     {
       "key": {
+        "uuid": "aea3d9b1_33beb287",
+        "filename": "drivers/media/platform/rk3288-vpu/rk3288_vpu_enc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-01-08T10:26:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e17b245e_573e2efc",
+      "revId": "4d3311aa2bfcbd64d9be3b0847022b5ed47a456d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e17b245e_773b320b",
         "filename": "drivers/media/platform/rk3288-vpu/rk3288_vpu_enc.c",
         "patchSetId": 1
@@ -1573,6 +2311,24 @@
       "writtenOn": "2015-01-04T12:52:14Z",
       "side": 1,
       "message": "Since these are passed to hw, actual values understood by the hardware should be explicitly assigned.",
+      "revId": "4d3311aa2bfcbd64d9be3b0847022b5ed47a456d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "aea3d9b1_53c3361a",
+        "filename": "drivers/media/platform/rk3288-vpu/rk3288_vpu_enc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-01-08T10:26:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e17b245e_773b320b",
       "revId": "4d3311aa2bfcbd64d9be3b0847022b5ed47a456d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -1631,6 +2387,24 @@
     },
     {
       "key": {
+        "uuid": "ee995184_b500ca2b",
+        "filename": "drivers/media/platform/rk3288-vpu/rk3288_vpu_enc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-01-08T10:26:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e17b245e_9738b60e",
+      "revId": "4d3311aa2bfcbd64d9be3b0847022b5ed47a456d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2199bcf9_d61c0495",
         "filename": "drivers/media/platform/rk3288-vpu/rk3288_vpu_enc.c",
         "patchSetId": 1
@@ -1660,6 +2434,24 @@
       "side": 1,
       "message": "Values of the four controls below are accessed by p_cur.p pointer of their v4l2_ctrl structs.",
       "parentUuid": "2199bcf9_d61c0495",
+      "revId": "4d3311aa2bfcbd64d9be3b0847022b5ed47a456d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "aea3d9b1_73c83a36",
+        "filename": "drivers/media/platform/rk3288-vpu/rk3288_vpu_enc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-01-08T10:26:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2199bcf9_b1bf8233",
       "revId": "4d3311aa2bfcbd64d9be3b0847022b5ed47a456d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -1771,6 +2563,24 @@
     },
     {
       "key": {
+        "uuid": "aea3d9b1_93ccbe4a",
+        "filename": "drivers/media/platform/rk3288-vpu/rk3288_vpu_enc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 349,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-01-08T10:26:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e17b245e_ac480c28",
+      "revId": "4d3311aa2bfcbd64d9be3b0847022b5ed47a456d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e17b245e_e9ce86c0",
         "filename": "drivers/media/platform/rk3288-vpu/rk3288_vpu_enc.c",
         "patchSetId": 1
@@ -1782,6 +2592,24 @@
       "writtenOn": "2015-01-04T12:52:14Z",
       "side": 1,
       "message": "Please fill f-\u003eflags.",
+      "revId": "4d3311aa2bfcbd64d9be3b0847022b5ed47a456d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2ec28957_b4b38068",
+        "filename": "drivers/media/platform/rk3288-vpu/rk3288_vpu_enc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 361,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-01-08T10:26:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e17b245e_e9ce86c0",
       "revId": "4d3311aa2bfcbd64d9be3b0847022b5ed47a456d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -1805,6 +2633,24 @@
     },
     {
       "key": {
+        "uuid": "aea3d9b1_b3c9c239",
+        "filename": "drivers/media/platform/rk3288-vpu/rk3288_vpu_enc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 375,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-01-08T10:26:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "01c118c3_f21116fc",
+      "revId": "4d3311aa2bfcbd64d9be3b0847022b5ed47a456d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2199bcf9_f62100c6",
         "filename": "drivers/media/platform/rk3288-vpu/rk3288_vpu_enc.c",
         "patchSetId": 1
@@ -1816,6 +2662,24 @@
       "writtenOn": "2015-01-04T12:52:14Z",
       "side": 1,
       "message": "Just assignment should work.",
+      "revId": "4d3311aa2bfcbd64d9be3b0847022b5ed47a456d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2ec28957_d4c0fcbb",
+        "filename": "drivers/media/platform/rk3288-vpu/rk3288_vpu_enc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 409,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-01-08T10:26:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2199bcf9_f62100c6",
       "revId": "4d3311aa2bfcbd64d9be3b0847022b5ed47a456d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -1857,6 +2721,24 @@
     },
     {
       "key": {
+        "uuid": "ee995184_d5fd4ec6",
+        "filename": "drivers/media/platform/rk3288-vpu/rk3288_vpu_enc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 450,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-01-08T10:26:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2199bcf9_d1c40ed4",
+      "revId": "4d3311aa2bfcbd64d9be3b0847022b5ed47a456d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e17b245e_29d94e89",
         "filename": "drivers/media/platform/rk3288-vpu/rk3288_vpu_enc.c",
         "patchSetId": 1
@@ -1868,6 +2750,24 @@
       "writtenOn": "2015-01-04T12:52:14Z",
       "side": 1,
       "message": "vb2_queue_busy(), vb2_is_streaming()\n\nAlso, move to the beginning?",
+      "revId": "4d3311aa2bfcbd64d9be3b0847022b5ed47a456d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ee995184_f5fa52cb",
+        "filename": "drivers/media/platform/rk3288-vpu/rk3288_vpu_enc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 497,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-01-08T10:26:19Z",
+      "side": 1,
+      "message": "Hmm, forgot to move to the beginning. The spec doesn\u0027t define what happens with f on error, though...",
+      "parentUuid": "e17b245e_29d94e89",
       "revId": "4d3311aa2bfcbd64d9be3b0847022b5ed47a456d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -1961,6 +2861,24 @@
     },
     {
       "key": {
+        "uuid": "ee995184_151b569c",
+        "filename": "drivers/media/platform/rk3288-vpu/rk3288_vpu_enc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 510,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-01-08T10:26:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2199bcf9_360c485d",
+      "revId": "4d3311aa2bfcbd64d9be3b0847022b5ed47a456d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "01c118c3_d2169af1",
         "filename": "drivers/media/platform/rk3288-vpu/rk3288_vpu_enc.c",
         "patchSetId": 1
@@ -1972,6 +2890,24 @@
       "writtenOn": "2015-01-04T12:52:14Z",
       "side": 1,
       "message": "Why is this here? Shouldn\u0027t reqbufs be handling this? But cnts are not needed in general anyway.",
+      "revId": "4d3311aa2bfcbd64d9be3b0847022b5ed47a456d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ee995184_5525ded0",
+        "filename": "drivers/media/platform/rk3288-vpu/rk3288_vpu_enc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 512,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-01-08T10:26:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "01c118c3_d2169af1",
       "revId": "4d3311aa2bfcbd64d9be3b0847022b5ed47a456d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -2083,6 +3019,24 @@
     },
     {
       "key": {
+        "uuid": "ee995184_752ae2a3",
+        "filename": "drivers/media/platform/rk3288-vpu/rk3288_vpu_enc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 529,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-01-08T10:26:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e17b245e_acd56ccb",
+      "revId": "4d3311aa2bfcbd64d9be3b0847022b5ed47a456d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "01c118c3_12f95253",
         "filename": "drivers/media/platform/rk3288-vpu/rk3288_vpu_enc.c",
         "patchSetId": 1
@@ -2135,6 +3089,24 @@
     },
     {
       "key": {
+        "uuid": "ee995184_950e6658",
+        "filename": "drivers/media/platform/rk3288-vpu/rk3288_vpu_enc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 540,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-01-08T10:26:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "01c118c3_32fc4e43",
+      "revId": "4d3311aa2bfcbd64d9be3b0847022b5ed47a456d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2199bcf9_7616d070",
         "filename": "drivers/media/platform/rk3288-vpu/rk3288_vpu_enc.c",
         "patchSetId": 1
@@ -2146,6 +3118,24 @@
       "writtenOn": "2015-01-04T12:52:14Z",
       "side": 1,
       "message": "This is already checked by vb2.",
+      "revId": "4d3311aa2bfcbd64d9be3b0847022b5ed47a456d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2ec28957_f4bdf834",
+        "filename": "drivers/media/platform/rk3288-vpu/rk3288_vpu_enc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 563,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-01-08T10:26:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2199bcf9_7616d070",
       "revId": "4d3311aa2bfcbd64d9be3b0847022b5ed47a456d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -2169,6 +3159,24 @@
     },
     {
       "key": {
+        "uuid": "2ec28957_14ea7435",
+        "filename": "drivers/media/platform/rk3288-vpu/rk3288_vpu_enc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 579,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-01-08T10:26:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "01c118c3_7206c6be",
+      "revId": "4d3311aa2bfcbd64d9be3b0847022b5ed47a456d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2199bcf9_96135c7e",
         "filename": "drivers/media/platform/rk3288-vpu/rk3288_vpu_enc.c",
         "patchSetId": 1
@@ -2180,6 +3188,24 @@
       "writtenOn": "2015-01-04T12:52:14Z",
       "side": 1,
       "message": "Not needed.",
+      "revId": "4d3311aa2bfcbd64d9be3b0847022b5ed47a456d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2ec28957_34ef7046",
+        "filename": "drivers/media/platform/rk3288-vpu/rk3288_vpu_enc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 620,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-01-08T10:26:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2199bcf9_96135c7e",
       "revId": "4d3311aa2bfcbd64d9be3b0847022b5ed47a456d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -2250,6 +3276,24 @@
       "side": 1,
       "message": "Copy pasta. Does this event even make sense in our case at all?",
       "parentUuid": "e17b245e_a9e55e35",
+      "revId": "4d3311aa2bfcbd64d9be3b0847022b5ed47a456d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ee995184_b50b6a47",
+        "filename": "drivers/media/platform/rk3288-vpu/rk3288_vpu_enc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 705,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-01-08T10:26:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e17b245e_6cf44464",
       "revId": "4d3311aa2bfcbd64d9be3b0847022b5ed47a456d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -2430,6 +3474,24 @@
     },
     {
       "key": {
+        "uuid": "aea3d9b1_13e0cea2",
+        "filename": "drivers/media/platform/rk3288-vpu/rk3288_vpu_enc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 884,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-01-08T10:26:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "01c118c3_9d4b93f9",
+      "revId": "4d3311aa2bfcbd64d9be3b0847022b5ed47a456d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e17b245e_09ed6a17",
         "filename": "drivers/media/platform/rk3288-vpu/rk3288_vpu_enc.c",
         "patchSetId": 1
@@ -2459,6 +3521,24 @@
       "side": 1,
       "message": "Always -EINVAL?",
       "parentUuid": "e17b245e_09ed6a17",
+      "revId": "4d3311aa2bfcbd64d9be3b0847022b5ed47a456d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "aea3d9b1_33e5d2b3",
+        "filename": "drivers/media/platform/rk3288-vpu/rk3288_vpu_enc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 903,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-01-08T10:26:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2199bcf9_11e83636",
       "revId": "4d3311aa2bfcbd64d9be3b0847022b5ed47a456d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -2500,6 +3580,24 @@
     },
     {
       "key": {
+        "uuid": "2ec28957_74e9e83c",
+        "filename": "drivers/media/platform/rk3288-vpu/rk3288_vpu_enc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 943,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-01-08T10:26:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2199bcf9_31dd329c",
+      "revId": "4d3311aa2bfcbd64d9be3b0847022b5ed47a456d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2199bcf9_d645e476",
         "filename": "drivers/media/platform/rk3288-vpu/rk3288_vpu_enc.c",
         "patchSetId": 1
@@ -2535,6 +3633,24 @@
     },
     {
       "key": {
+        "uuid": "aea3d9b1_53da56f6",
+        "filename": "drivers/media/platform/rk3288-vpu/rk3288_vpu_enc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 966,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-01-08T10:26:19Z",
+      "side": 1,
+      "message": "Answer: We need, until the plugin is fixed to not pass userspace calls to us.",
+      "parentUuid": "e17b245e_4cfce043",
+      "revId": "4d3311aa2bfcbd64d9be3b0847022b5ed47a456d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2199bcf9_f63ae0e9",
         "filename": "drivers/media/platform/rk3288-vpu/rk3288_vpu_enc.c",
         "patchSetId": 1
@@ -2546,6 +3662,24 @@
       "writtenOn": "2015-01-04T12:52:14Z",
       "side": 1,
       "message": "I don\u0027t think we need the EOS event at all. I don\u0027t feel it makes any sense for encoder anyway...",
+      "revId": "4d3311aa2bfcbd64d9be3b0847022b5ed47a456d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ee995184_d518ee9a",
+        "filename": "drivers/media/platform/rk3288-vpu/rk3288_vpu_enc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 973,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-01-08T10:26:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2199bcf9_f63ae0e9",
       "revId": "4d3311aa2bfcbd64d9be3b0847022b5ed47a456d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -2569,6 +3703,24 @@
     },
     {
       "key": {
+        "uuid": "aea3d9b1_93f3de79",
+        "filename": "drivers/media/platform/rk3288-vpu/rk3288_vpu_enc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 995,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-01-08T10:26:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e17b245e_29f22efb",
+      "revId": "4d3311aa2bfcbd64d9be3b0847022b5ed47a456d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "01c118c3_1222f23e",
         "filename": "drivers/media/platform/rk3288-vpu/rk3288_vpu_enc.c",
         "patchSetId": 1
@@ -2580,6 +3732,24 @@
       "writtenOn": "2015-01-04T12:52:14Z",
       "side": 1,
       "message": "I really don\u0027t think we should be doing this at all, especially not on each prepare.",
+      "revId": "4d3311aa2bfcbd64d9be3b0847022b5ed47a456d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "aea3d9b1_b3f0e26d",
+        "filename": "drivers/media/platform/rk3288-vpu/rk3288_vpu_enc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1021,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-01-08T10:26:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "01c118c3_1222f23e",
       "revId": "4d3311aa2bfcbd64d9be3b0847022b5ed47a456d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -2638,6 +3808,24 @@
     },
     {
       "key": {
+        "uuid": "2ec28957_94dda49d",
+        "filename": "drivers/media/platform/rk3288-vpu/rk3288_vpu_enc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1101,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-01-08T10:26:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "01c118c3_b25ddec9",
+      "revId": "4d3311aa2bfcbd64d9be3b0847022b5ed47a456d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e17b245e_49077243",
         "filename": "drivers/media/platform/rk3288-vpu/rk3288_vpu_enc.c",
         "patchSetId": 1
@@ -2649,6 +3837,24 @@
       "writtenOn": "2015-01-04T12:52:14Z",
       "side": 1,
       "message": "Please remove.",
+      "revId": "4d3311aa2bfcbd64d9be3b0847022b5ed47a456d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "aea3d9b1_d3ed6698",
+        "filename": "drivers/media/platform/rk3288-vpu/rk3288_vpu_enc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1121,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-01-08T10:26:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e17b245e_49077243",
       "revId": "4d3311aa2bfcbd64d9be3b0847022b5ed47a456d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -2672,6 +3878,24 @@
     },
     {
       "key": {
+        "uuid": "ee995184_f515f25f",
+        "filename": "drivers/media/platform/rk3288-vpu/rk3288_vpu_enc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1125,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-01-08T10:26:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e17b245e_6904363e",
+      "revId": "4d3311aa2bfcbd64d9be3b0847022b5ed47a456d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "01c118c3_521c6a04",
         "filename": "drivers/media/platform/rk3288-vpu/rk3288_vpu_enc.c",
         "patchSetId": 1
@@ -2683,6 +3907,24 @@
       "writtenOn": "2015-01-04T12:52:14Z",
       "side": 1,
       "message": "Please remove.",
+      "revId": "4d3311aa2bfcbd64d9be3b0847022b5ed47a456d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "aea3d9b1_f3ea6a7d",
+        "filename": "drivers/media/platform/rk3288-vpu/rk3288_vpu_enc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1161,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-01-08T10:26:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "01c118c3_521c6a04",
       "revId": "4d3311aa2bfcbd64d9be3b0847022b5ed47a456d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -2706,6 +3948,24 @@
     },
     {
       "key": {
+        "uuid": "ee995184_15427670",
+        "filename": "drivers/media/platform/rk3288-vpu/rk3288_vpu_enc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1238,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-01-08T10:26:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e17b245e_89017a2f",
+      "revId": "4d3311aa2bfcbd64d9be3b0847022b5ed47a456d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e17b245e_a9fe3ebf",
         "filename": "drivers/media/platform/rk3288-vpu/rk3288_vpu_enc.c",
         "patchSetId": 1
@@ -2723,6 +3983,24 @@
     },
     {
       "key": {
+        "uuid": "ee995184_35477a81",
+        "filename": "drivers/media/platform/rk3288-vpu/rk3288_vpu_enc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1330,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-01-08T10:26:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e17b245e_a9fe3ebf",
+      "revId": "4d3311aa2bfcbd64d9be3b0847022b5ed47a456d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "01c118c3_92626281",
         "filename": "drivers/media/platform/rk3288-vpu/rk3288_vpu_enc.c",
         "patchSetId": 1
@@ -2734,6 +4012,24 @@
       "writtenOn": "2015-01-04T12:52:14Z",
       "side": 1,
       "message": "buf_queue won\u0027t be called if we are not streaming, so this is not needed.",
+      "revId": "4d3311aa2bfcbd64d9be3b0847022b5ed47a456d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "aea3d9b1_130b6ece",
+        "filename": "drivers/media/platform/rk3288-vpu/rk3288_vpu_enc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1357,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-01-08T10:26:19Z",
+      "side": 1,
+      "message": "It will, before calling start_streaming, when there are some buffers already qbufed, so the check must stay here.",
+      "parentUuid": "01c118c3_92626281",
       "revId": "4d3311aa2bfcbd64d9be3b0847022b5ed47a456d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -2821,6 +4117,24 @@
       "writtenOn": "2015-01-04T12:52:14Z",
       "side": 1,
       "message": "Please set pointers to NULL to prevent accidental double-free.",
+      "revId": "4d3311aa2bfcbd64d9be3b0847022b5ed47a456d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "aea3d9b1_331072f4",
+        "filename": "drivers/media/platform/rk3288-vpu/rk3288_vpu_enc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1463,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-01-08T10:26:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2199bcf9_16402c63",
       "revId": "4d3311aa2bfcbd64d9be3b0847022b5ed47a456d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
