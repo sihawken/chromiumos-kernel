@@ -798,7 +798,7 @@ static int remove_connector(struct drm_crtc *ocrtc,
 {
 	struct drm_mode_config *config = &ocrtc->dev->mode_config;
 	uint32_t *new_connector_ids;
-	int a, b;
+	int a, b, ret;
 
 	/* before deletion point: */
 	a = idx * sizeof(ostate->connector_ids[0]);
@@ -815,9 +815,19 @@ static int remove_connector(struct drm_crtc *ocrtc,
 	memcpy(&new_connector_ids[idx],
 			&ostate->connector_ids[idx + 1], b);
 
-	return drm_mode_crtc_set_obj_prop(ocrtc, state,
+	ret = drm_mode_crtc_set_obj_prop(ocrtc, state,
 		config->prop_connector_ids, a + b,
 		new_connector_ids);
+	if (ret)
+		return ret;
+
+	/* if there are no connectors left, disable crtc */
+	if (a + b == 0) {
+		ret = drm_mode_plane_set_obj_prop(ocrtc->primary, state,
+				config->prop_fb_id, 0, NULL);
+	}
+
+	return ret;
 }
 
 static int check_connectors(struct drm_crtc *crtc,
