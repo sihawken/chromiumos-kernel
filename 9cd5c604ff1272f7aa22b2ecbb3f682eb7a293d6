@@ -16,6 +16,24 @@
       "revId": "9cd5c604ff1272f7aa22b2ecbb3f682eb7a293d6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ceb9edd9_9c25c94a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1002970
+      },
+      "writtenOn": "2015-01-08T17:13:23Z",
+      "side": 1,
+      "message": "No - that has a different (though also netgear) AP, and IIRC is mostly a throughput fix.",
+      "parentUuid": "0ee6a5ff_5e2c1137",
+      "revId": "9cd5c604ff1272f7aa22b2ecbb3f682eb7a293d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
