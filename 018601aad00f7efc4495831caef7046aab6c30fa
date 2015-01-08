@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8e2535f1_1b2d6b84",
+        "filename": "arch/arm/mach-rockchip/embedded/rk3288-dmc-sram.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 962,
+      "author": {
+        "id": 1000153
+      },
+      "writtenOn": "2015-01-08T01:47:50Z",
+      "side": 1,
+      "message": "nit: it looks like in our tree these functions use unsigned int and not unsigned long (upstream the story is different where {get,set}_cr() uses long and {get,set}_auxcr() uses int?!)",
+      "range": {
+        "startLine": 962,
+        "startChar": 10,
+        "endLine": 962,
+        "endChar": 14
+      },
+      "revId": "018601aad00f7efc4495831caef7046aab6c30fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
