@@ -16,6 +16,24 @@
       "revId": "923bc7d393481d39cf4bd6b194b15bfe2619b332",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2ec28957_349a10d7",
+        "filename": "drivers/media/platform/rk3288-vpu/rk3288_vpu_hw.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 250,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-01-08T10:33:40Z",
+      "side": 1,
+      "message": "I will have to call it, because it will be handling clock ungating, after we figure out how to fix it.\n\nHowever calling pm_runtime_set_active() should be fine here.",
+      "parentUuid": "ce156d30_3fe44f65",
+      "revId": "923bc7d393481d39cf4bd6b194b15bfe2619b332",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
