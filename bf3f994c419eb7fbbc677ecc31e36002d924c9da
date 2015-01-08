@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0ee6a5ff_9edcd978",
+        "filename": "drivers/mfd/cros_ec_pd_update.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 279,
+      "author": {
+        "id": 1103909
+      },
+      "writtenOn": "2015-01-08T15:11:42Z",
+      "side": 1,
+      "message": "any reason to make it as high as 3s? I thought you said for hoho/dingdon worst case is 1.2s, in which case I would opt for shorter solution, maybe 1.5s.",
+      "range": {
+        "startLine": 279,
+        "startChar": 8,
+        "endLine": 279,
+        "endChar": 12
+      },
+      "revId": "bf3f994c419eb7fbbc677ecc31e36002d924c9da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
