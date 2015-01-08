@@ -34,6 +34,24 @@
       "revId": "9cd5c604ff1272f7aa22b2ecbb3f682eb7a293d6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2ee9a9cf_3f9bc303",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1002363
+      },
+      "writtenOn": "2015-01-08T17:17:41Z",
+      "side": 1,
+      "message": "Ah.  Okay.  However we do want some sort of BUG\u003d/TEST\u003d here.",
+      "parentUuid": "ceb9edd9_9c25c94a",
+      "revId": "9cd5c604ff1272f7aa22b2ecbb3f682eb7a293d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
