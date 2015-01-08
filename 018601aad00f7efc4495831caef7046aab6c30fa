@@ -25,6 +25,29 @@
     },
     {
       "key": {
+        "uuid": "0ee6a5ff_4fab7d90",
+        "filename": "arch/arm/mach-rockchip/embedded/rk3288-dmc-sram.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 968,
+      "author": {
+        "id": 1000153
+      },
+      "writtenOn": "2015-01-08T21:47:52Z",
+      "side": 1,
+      "message": "need to update this comment to indicate you\u0027re disabling branch prediction to avoid speculative prefetch",
+      "range": {
+        "startLine": 966,
+        "startChar": 0,
+        "endLine": 968,
+        "endChar": 36
+      },
+      "revId": "018601aad00f7efc4495831caef7046aab6c30fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2e144987_e74b9c25",
         "filename": "arch/arm/mach-rockchip/embedded/rk3288-dmc-sram.c",
         "patchSetId": 2
