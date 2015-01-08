@@ -22,6 +22,29 @@
       "revId": "018601aad00f7efc4495831caef7046aab6c30fa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2e144987_e74b9c25",
+        "filename": "arch/arm/mach-rockchip/embedded/rk3288-dmc-sram.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 975,
+      "author": {
+        "id": 1000153
+      },
+      "writtenOn": "2015-01-08T02:19:00Z",
+      "side": 1,
+      "message": "nit: also i think set_auxcr() already has an isb()",
+      "range": {
+        "startLine": 974,
+        "startChar": 1,
+        "endLine": 975,
+        "endChar": 7
+      },
+      "revId": "018601aad00f7efc4495831caef7046aab6c30fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
