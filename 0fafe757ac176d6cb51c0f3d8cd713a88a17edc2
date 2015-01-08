@@ -25,6 +25,24 @@
     },
     {
       "key": {
+        "uuid": "2e144987_64a04aaa",
+        "filename": "arch/arm/mach-rockchip/embedded/rk3288-dmc-sram.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 966,
+      "author": {
+        "id": 1001880
+      },
+      "writtenOn": "2015-01-08T00:34:50Z",
+      "side": 1,
+      "message": "Using Olof\u0027s suggestion instead.",
+      "parentUuid": "0e7785c2_f354f096",
+      "revId": "0fafe757ac176d6cb51c0f3d8cd713a88a17edc2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ee587171_1a91dd30",
         "filename": "arch/arm/mach-rockchip/embedded/rk3288-dmc-sram.c",
         "patchSetId": 1
@@ -36,6 +54,24 @@
       "writtenOn": "2015-01-07T20:15:54Z",
       "side": 1,
       "message": "Does this need to be assembly? Can\u0027t you just use get_{,aux}cr() / set_{,aux}cr()?",
+      "revId": "0fafe757ac176d6cb51c0f3d8cd713a88a17edc2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8e2535f1_4d7bade4",
+        "filename": "arch/arm/mach-rockchip/embedded/rk3288-dmc-sram.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 973,
+      "author": {
+        "id": 1001880
+      },
+      "writtenOn": "2015-01-08T00:34:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ee587171_1a91dd30",
       "revId": "0fafe757ac176d6cb51c0f3d8cd713a88a17edc2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
