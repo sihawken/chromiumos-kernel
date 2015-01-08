@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0ee6a5ff_5e2c1137",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1002363
+      },
+      "writtenOn": "2015-01-08T17:08:17Z",
+      "side": 1,
+      "message": "Do you mean to add a \"BUG\u003dchrome-os-partner:34821\" and some sort of \"TEST\u003d...\" here?",
+      "revId": "9cd5c604ff1272f7aa22b2ecbb3f682eb7a293d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
