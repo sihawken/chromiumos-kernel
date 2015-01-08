@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4e17bd8b_a5519ed7",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_vop.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 540,
+      "author": {
+        "id": 1001880
+      },
+      "writtenOn": "2015-01-08T00:25:49Z",
+      "side": 1,
+      "message": "I don\u0027t think it\u0027s required, but we may want to put vop_dsp_hold_valid_irq_disable after this line. If the vop irq is disabled before we put the notifier block for dmc, we may timeout on the completion, causing an unneeded delay of 50ms when the dmc clk tries to sync.",
+      "revId": "86af2a993e9921b28138f6d3afde4c3d5545f719",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
