@@ -1624,6 +1624,7 @@ static void dw_mci_tasklet_func(unsigned long priv)
 
 			if (cmd->data && err) {
 				dw_mci_stop_dma(host);
+				dw_mci_ctrl_reset(host, SDMMC_CTRL_RESET);
 				send_stop_abort(host, data);
 				state = STATE_SENDING_STOP;
 				break;
@@ -1649,6 +1650,7 @@ static void dw_mci_tasklet_func(unsigned long priv)
 			if (test_and_clear_bit(EVENT_DATA_ERROR,
 					       &host->pending_events)) {
 				dw_mci_stop_dma(host);
+				dw_mci_ctrl_reset(host, SDMMC_CTRL_RESET);
 				send_stop_abort(host, data);
 				state = STATE_DATA_ERROR;
 				break;
@@ -1687,6 +1689,7 @@ static void dw_mci_tasklet_func(unsigned long priv)
 			if (test_and_clear_bit(EVENT_DATA_ERROR,
 					       &host->pending_events)) {
 				dw_mci_stop_dma(host);
+				dw_mci_ctrl_reset(host, SDMMC_CTRL_RESET);
 				send_stop_abort(host, data);
 				state = STATE_DATA_ERROR;
 				break;
