@@ -34,6 +34,24 @@
       "revId": "923bc7d393481d39cf4bd6b194b15bfe2619b332",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0ef945d6_6c0f4f56",
+        "filename": "drivers/media/platform/rk3288-vpu/rk3288_vpu_hw.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 250,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2015-01-09T22:34:59Z",
+      "side": 1,
+      "message": "I think [un]gating should be done in suspend/resume handler, not in rk3288_vpu_power_on(). I\u0027d also move the pm_* calls to the end of the probe: you start with domain/device powered on, you enable clocks, do whatever you need, and then enable runtime PM and autosuspend.",
+      "parentUuid": "2ec28957_349a10d7",
+      "revId": "923bc7d393481d39cf4bd6b194b15bfe2619b332",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
