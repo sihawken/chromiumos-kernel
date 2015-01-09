@@ -36,6 +36,16 @@
 #include <sound/initval.h>
 #include <sound/tlv.h>
 
+#define RTK_IOCTL
+#define RT5677_PRIV_MIC_BUF_SIZE (64 * 1024)
+
+#ifdef RTK_IOCTL
+#if defined(CONFIG_SND_HWDEP) || defined(CONFIG_SND_HWDEP_MODULE)
+#include "rt_codec_ioctl.h"
+#include "rt5677_ioctl.h"
+#endif
+#endif
+
 #include "rl6231.h"
 #include "rt5677.h"
 #include "rt5677-spi.h"
@@ -1040,6 +1050,9 @@ static int rt5677_set_dsp_vad(struct snd_soc_codec *codec, bool on)
 
 		rt5677_set_vad_source(codec);
 		rt5677_set_dsp_mode(codec, true);
+
+		/* Reset the mic buffer read pointer. */
+		rt5677->mic_read_offset = 0;
 
 		/* Boot the firmware from IRAM instead of SRAM0. */
 		rt5677_dsp_mode_i2c_write_addr(rt5677, RT5677_DSP_BOOT_VECTOR,
@@ -4509,6 +4522,11 @@ static int rt5677_probe(struct snd_soc_codec *codec)
 {
 	struct rt5677_priv *rt5677 = snd_soc_codec_get_drvdata(codec);
 	int i;
+#ifdef RTK_IOCTL
+#if defined(CONFIG_SND_HWDEP) || defined(CONFIG_SND_HWDEP_MODULE)
+	struct rt_codec_ops *ioctl_ops = rt_codec_get_ioctl_ops();
+#endif
+#endif
 
 	rt5677->codec = codec;
 
@@ -4533,6 +4551,16 @@ static int rt5677_probe(struct snd_soc_codec *codec)
 
 	mutex_init(&rt5677->dsp_cmd_lock);
 	mutex_init(&rt5677->dsp_pri_lock);
+
+#ifdef RTK_IOCTL
+#if defined(CONFIG_SND_HWDEP) || defined(CONFIG_SND_HWDEP_MODULE)
+	ioctl_ops->index_write = 0;
+	ioctl_ops->index_read = 0;
+	ioctl_ops->index_update_bits = 0;
+	ioctl_ops->ioctl_common = rt5677_ioctl_common;
+	realtek_ce_init_hwdep(codec);
+#endif
+#endif
 
 	return 0;
 }
@@ -5106,6 +5134,13 @@ static int rt5677_i2c_probe(struct i2c_client *i2c,
 	if (rt5677 == NULL)
 		return -ENOMEM;
 
+	rt5677->mic_buf_len = RT5677_PRIV_MIC_BUF_SIZE;
+	rt5677->mic_buf = kmalloc(rt5677->mic_buf_len, GFP_KERNEL);
+	if (NULL == rt5677->mic_buf) {
+		kfree(rt5677);
+		return -ENOMEM;
+	}
+
 	i2c_set_clientdata(i2c, rt5677);
 
 	INIT_DELAYED_WORK(&rt5677->debug_work, rt5677_debug_work);
@@ -5238,6 +5273,7 @@ static int rt5677_i2c_remove(struct i2c_client *i2c)
 	rt5677_irq_exit(i2c);
 
 	snd_soc_unregister_codec(&i2c->dev);
+	kfree(rt5677->mic_buf);
 	rt5677_free_gpio(i2c);
 
 	return 0;

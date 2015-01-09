@@ -1701,6 +1701,10 @@ struct rt5677_priv {
 	unsigned int irq_en;
 	struct delayed_work irq_work;
 
+	u32 mic_read_offset;
+	u8 *mic_buf;
+	u32 mic_buf_len;
+
 	/* Firmware debug ring buffer */
 	struct delayed_work debug_work;
 	u32 debug_print_num_read;
