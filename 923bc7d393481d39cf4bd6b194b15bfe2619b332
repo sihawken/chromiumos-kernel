@@ -52,6 +52,24 @@
       "revId": "923bc7d393481d39cf4bd6b194b15bfe2619b332",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "aebaf9eb_3b1f4353",
+        "filename": "drivers/media/platform/rk3288-vpu/rk3288_vpu_hw.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 250,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-01-10T03:32:09Z",
+      "side": 1,
+      "message": "We will eventually want to have the power gating done in two steps. Usually most of the power can be conserved just by gating the clocks, which can be done instantly, even between single video frames, because it doesn\u0027t introduce almost any latency. However, for longer idle periods, when we can allow higher resume latency, we want to power gate the device completely and only then we can use runtime PM to power down the domain. That\u0027s why this driver is using autosuspend and has the power_on and _off wrappers.\n\nAlthough moving the pm_runtime_ calls down this function sounds like a good idea, because even the error handling will be simplified. Thanks.",
+      "parentUuid": "0ef945d6_6c0f4f56",
+      "revId": "923bc7d393481d39cf4bd6b194b15bfe2619b332",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
