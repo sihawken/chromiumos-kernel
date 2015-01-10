@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6e30017f_96e96c11",
+        "filename": "drivers/media/platform/rk3288-vpu/rk3288_vpu_hw_h264d.c",
+        "patchSetId": 18
+      },
+      "lineNbr": 371,
+      "author": {
+        "id": 1001027
+      },
+      "writtenOn": "2015-01-10T05:20:39Z",
+      "side": 1,
+      "message": "print_hex_dump(), or loop or something? This  doesn\u0027t look good.",
+      "revId": "4a243d1ef807c3751502db55e49d14a70355e25c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8e1b7506_37fbb8d2",
+        "filename": "drivers/media/platform/rk3288-vpu/rk3288_vpu_hw_h264d.c",
+        "patchSetId": 18
+      },
+      "lineNbr": 420,
+      "author": {
+        "id": 1001027
+      },
+      "writtenOn": "2015-01-10T05:20:39Z",
+      "side": 1,
+      "message": "Can we define 16?",
+      "revId": "4a243d1ef807c3751502db55e49d14a70355e25c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8e1b7506_17feb4c1",
+        "filename": "drivers/media/platform/rk3288-vpu/rk3288_vpu_hw_h264d.c",
+        "patchSetId": 18
+      },
+      "lineNbr": 421,
+      "author": {
+        "id": 1001027
+      },
+      "writtenOn": "2015-01-10T05:20:39Z",
+      "side": 1,
+      "message": "What is this magic?",
+      "revId": "4a243d1ef807c3751502db55e49d14a70355e25c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6e30017f_5604343f",
+        "filename": "drivers/media/platform/rk3288-vpu/rk3288_vpu_hw_h264d.c",
+        "patchSetId": 18
+      },
+      "lineNbr": 526,
+      "author": {
+        "id": 1001027
+      },
+      "writtenOn": "2015-01-10T05:20:39Z",
+      "side": 1,
+      "message": "Please verify that this is not VIDEO_MAX_FRAME, we said that a DPB entry is invalid if index\u003d\u003dVIDEO_MAX_FRAME.",
+      "revId": "4a243d1ef807c3751502db55e49d14a70355e25c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
