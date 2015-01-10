@@ -34,6 +34,24 @@
       "revId": "d8f9a47ab0dc56c36f0834cfd9842cfd4c09a4fa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8e1b7506_17e7943f",
+        "filename": "drivers/media/platform/rk3288-vpu/rk3288_vpu.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-01-10T04:32:47Z",
+      "side": 1,
+      "message": "In fact I just rechecked and this is supposed to be a portable behavior. See Documentation/memory-barriers.txt , especially looking for \"Implicit kernel memory barriers\" and \"wake_up\".",
+      "parentUuid": "2e51a9a8_1cfed5c1",
+      "revId": "d8f9a47ab0dc56c36f0834cfd9842cfd4c09a4fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
