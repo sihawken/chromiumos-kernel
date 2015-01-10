@@ -16,6 +16,24 @@
       "revId": "d8f9a47ab0dc56c36f0834cfd9842cfd4c09a4fa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2e51a9a8_1cfed5c1",
+        "filename": "drivers/media/platform/rk3288-vpu/rk3288_vpu.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-01-10T04:26:13Z",
+      "side": 1,
+      "message": "Well, the only other code that could be accessing this at this time is stop_streaming waiting in wait_event() and I believe it should notice the change thanks to wake_up_all() being also a memory barrier. But, honestly, for the sake of portability, I guess I should have added an explicit barrier here, for archs that might not have barrier in wake_up_()...",
+      "parentUuid": "6e30017f_d6c844bb",
+      "revId": "d8f9a47ab0dc56c36f0834cfd9842cfd4c09a4fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
