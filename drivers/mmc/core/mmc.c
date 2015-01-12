@@ -1764,6 +1764,7 @@ err:
 
 	pr_err("%s: error %d whilst initialising MMC card\n",
 		mmc_hostname(host), err);
+	BUG_ON(1);
 
 	return err;
 }

@@ -1310,6 +1310,7 @@ err:
 
 	pr_err("%s: error %d whilst initialising SD card\n",
 		mmc_hostname(host), err);
+	BUG_ON(1);
 
 	return err;
 }
