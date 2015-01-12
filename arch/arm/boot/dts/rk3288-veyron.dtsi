@@ -347,6 +347,7 @@
 	cap-sd-highspeed;
 	card-detect-delay = <200>;
 	cd-gpios = <&gpio7 5 GPIO_ACTIVE_LOW>;
+	full-pwr-cycle;
 	num-slots = <1>;
 	status = "okay";
 	vmmc-supply = <&vcc33_sd>;
