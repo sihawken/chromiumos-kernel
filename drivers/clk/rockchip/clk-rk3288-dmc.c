@@ -8,12 +8,14 @@
 */
 
 #include <asm/cacheflush.h>
+#include <asm/tlbflush.h>
 
 #include <linux/clk.h>
 #include <linux/clk-provider.h>
 #include <linux/clkdev.h>
 #include <linux/cpu.h>
 #include <linux/cpufreq.h>
+#include <linux/delay.h>
 #include <linux/err.h>
 #include <linux/hrtimer.h>
 #include <linux/io.h>
@@ -277,8 +279,8 @@ static const u16 ddr3_trc_tfaw[] = {
 #define DDR3_TRFC_512MBIT	90	/* ns */
 #define DDR3_TRFC_1GBIT		110	/* ns */
 #define DDR3_TRFC_2GBIT		160	/* ns */
-#define DDR3_TRFC_4GBIT		300	/* ns */
-#define DDR3_TRFC_8GBIT		350	/* ns */
+#define DDR3_TRFC_4GBIT		234	/* ns */
+#define DDR3_TRFC_8GBIT		234	/* ns */
 #define DDR3_TRTW		2	/* register min valid value */
 #define DDR3_TRAS		37	/* tRAS,37.5ns(400MHz) 37.5ns(533MHz) */
 #define DDR3_TRRD		10	/* tRRD = max(4nCK, 10ns) */
@@ -1034,6 +1036,8 @@ static void dmc_set_rate(struct rk3288_dmcclk *dmc)
 {
 	struct rockchip_dmc_sram_params *params = dmc->sram_params;
 
+	flush_tlb_all();
+	isb();
 	call_with_stack(params->dmc_set_rate_in_sram,
 			(void *)dmc,
 			(void *)(dmc->sram_stack - (3 * PAUSE_CPU_STACK_SIZE)));
