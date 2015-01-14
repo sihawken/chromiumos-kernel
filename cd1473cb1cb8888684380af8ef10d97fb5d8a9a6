@@ -22,6 +22,30 @@
       "revId": "cd1473cb1cb8888684380af8ef10d97fb5d8a9a6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2b051bfe_df10bf43",
+        "filename": "drivers/usb/host/xhci-ring.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 579,
+      "author": {
+        "id": 1002133
+      },
+      "writtenOn": "2015-01-14T23:33:18Z",
+      "side": 1,
+      "message": "Yeah, you shouldn\u0027t really need this. Just keep the old code for initially assigning hw_dequeue, we don\u0027t have that streams fix yet (for better or worse... but nobody uses streams anyway).",
+      "parentUuid": "2b051bfe_bf173369",
+      "range": {
+        "startLine": 570,
+        "startChar": 1,
+        "endLine": 579,
+        "endChar": 2
+      },
+      "revId": "cd1473cb1cb8888684380af8ef10d97fb5d8a9a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
