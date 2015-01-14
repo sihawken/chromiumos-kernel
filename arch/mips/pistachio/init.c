@@ -71,9 +71,11 @@ void __init plat_mem_setup(void)
 {
 	void *dtb;
 
+#if 0
 	if (fw_arg0 == 0 && fw_arg1 == 0xffffffff)
 		dtb = phys_to_virt(fw_arg2);
 	else
+#endif
 		dtb = &__dtb_start;
 
 	__dt_setup_arch(dtb);
