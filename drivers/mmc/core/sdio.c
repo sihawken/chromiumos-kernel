@@ -541,6 +541,8 @@ static int mmc_sdio_init_uhs_card(struct mmc_card *card)
 {
 	int err;
 
+	pr_info("%s: %s %d\n", mmc_hostname(card->host), __func__, __LINE__);
+
 	if (!card->scr.sda_spec3)
 		return 0;
 
@@ -562,6 +564,8 @@ static int mmc_sdio_init_uhs_card(struct mmc_card *card)
 	err = sdio_set_bus_speed_mode(card);
 	if (err)
 		goto out;
+
+	pr_info("%s: %s %d\n", mmc_hostname(card->host), __func__, __LINE__);
 
 	/*
 	 * SPI mode doesn't define CMD19 and tuning is only valid for SDR50 and
@@ -599,6 +603,8 @@ static int mmc_sdio_init_card(struct mmc_host *host, u32 ocr,
 	BUG_ON(!host);
 	WARN_ON(!host->claimed);
 
+	pr_info("%s: %s %d\n", mmc_hostname(host), __func__, __LINE__);
+
 	/* to query card if 1.8V signalling is supported */
 	if (mmc_host_uhs(host))
 		ocr |= R4_18V_PRESENT;
@@ -610,6 +616,7 @@ try_again:
 		ocr &= ~R4_18V_PRESENT;
 	}
 
+	pr_info("%s: %s %d\n", mmc_hostname(host), __func__, __LINE__);
 	/*
 	 * Inform the card of the voltage
 	 */
@@ -619,6 +626,7 @@ try_again:
 			goto err;
 	}
 
+	pr_info("%s: %s %d\n", mmc_hostname(host), __func__, __LINE__);
 	/*
 	 * For SPI, enable CRC as appropriate.
 	 */
@@ -637,6 +645,7 @@ try_again:
 		goto err;
 	}
 
+	pr_info("%s: %s %d\n", mmc_hostname(host), __func__, __LINE__);
 	if ((rocr & R4_MEMORY_PRESENT) &&
 	    mmc_sd_get_cid(host, ocr & rocr, card->raw_cid, NULL) == 0) {
 		card->type = MMC_TYPE_SD_COMBO;
@@ -655,12 +664,14 @@ try_again:
 		}
 	}
 
+	pr_info("%s: %s %d\n", mmc_hostname(host), __func__, __LINE__);
 	/*
 	 * Call the optional HC's init_card function to handle quirks.
 	 */
 	if (host->ops->init_card)
 		host->ops->init_card(host, card);
 
+	pr_info("%s: %s %d\n", mmc_hostname(host), __func__, __LINE__);
 	/*
 	 * If the host and card support UHS-I mode request the card
 	 * to switch to 1.8V signaling level.  No 1.8v signalling if
@@ -686,6 +697,7 @@ try_again:
 		ocr &= ~R4_18V_PRESENT;
 	}
 
+	pr_info("%s: %s %d\n", mmc_hostname(host), __func__, __LINE__);
 	/*
 	 * For native busses:  set card RCA and quit open drain mode.
 	 */
@@ -703,6 +715,7 @@ try_again:
 			oldcard->rca = card->rca;
 	}
 
+	pr_info("%s: %s %d\n", mmc_hostname(host), __func__, __LINE__);
 	/*
 	 * Read CSD, before selecting the card
 	 */
@@ -714,6 +727,7 @@ try_again:
 		mmc_decode_cid(card);
 	}
 
+	pr_info("%s: %s %d\n", mmc_hostname(host), __func__, __LINE__);
 	/*
 	 * Select card, as all following commands rely on that.
 	 */
@@ -740,6 +754,7 @@ try_again:
 		goto finish;
 	}
 
+	pr_info("%s: %s %d\n", mmc_hostname(host), __func__, __LINE__);
 	/*
 	 * Read the common registers.
 	 */
@@ -747,6 +762,7 @@ try_again:
 	if (err)
 		goto remove;
 
+	pr_info("%s: %s %d\n", mmc_hostname(host), __func__, __LINE__);
 	/*
 	 * Read the common CIS tuples.
 	 */
@@ -754,6 +770,7 @@ try_again:
 	if (err)
 		goto remove;
 
+	pr_info("%s: %s %d\n", mmc_hostname(host), __func__, __LINE__);
 	if (oldcard) {
 		int same = (card->cis.vendor == oldcard->cis.vendor &&
 			    card->cis.device == oldcard->cis.device);
@@ -766,6 +783,7 @@ try_again:
 	card->ocr = ocr_card;
 	mmc_fixup_device(card, NULL);
 
+	pr_info("%s: %s %d\n", mmc_hostname(host), __func__, __LINE__);
 	if (card->type == MMC_TYPE_SD_COMBO) {
 		err = mmc_sd_setup_card(host, card, oldcard != NULL);
 		/* handle as SDIO-only card if memory init failed */
@@ -779,6 +797,7 @@ try_again:
 			card->dev.type = &sd_type;
 	}
 
+	pr_info("%s: %s %d\n", mmc_hostname(host), __func__, __LINE__);
 	/*
 	 * If needed, disconnect card detection pull-up resistor.
 	 */
@@ -786,6 +805,7 @@ try_again:
 	if (err)
 		goto remove;
 
+	pr_info("%s: %s %d\n", mmc_hostname(host), __func__, __LINE__);
 	/* Initialization sequence for UHS-I cards */
 	/* Only if card supports 1.8v and UHS signaling */
 	if ((ocr & R4_18V_PRESENT) && card->sw_caps.sd3_bus_mode) {
@@ -819,12 +839,14 @@ try_again:
 		else if (err)
 			goto remove;
 	}
+	pr_info("%s: %s %d\n", mmc_hostname(host), __func__, __LINE__);
 finish:
 	if (!oldcard)
 		host->card = card;
 	return 0;
 
 remove:
+	pr_info("%s: %s %d\n", mmc_hostname(host), __func__, __LINE__);
 	if (!oldcard)
 		mmc_remove_card(card);
 

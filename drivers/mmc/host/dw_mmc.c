@@ -1314,6 +1314,8 @@ static int dw_mci_execute_generic_tuning(struct dw_mci_slot *slot, u32 opcode,
 	int longest_range = -1;
 	int middle_phase;
 
+	dev_info(host->dev, "Start tuning\n");
+
 	if (IS_ERR(host->sample_clk)) {
 		dev_err(host->dev, "Tuning clock (sample_clk) not defined.\n");
 		return -EIO;

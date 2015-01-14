@@ -928,10 +928,13 @@ static int mmc_sd_init_card(struct mmc_host *host, u32 ocr,
 	BUG_ON(!host);
 	WARN_ON(!host->claimed);
 
+	pr_info("%s: %s %d\n", mmc_hostname(host), __func__, __LINE__);
+
 	err = mmc_sd_get_cid(host, ocr, cid, &rocr);
 	if (err)
 		return err;
 
+	pr_info("%s: %s %d\n", mmc_hostname(host), __func__, __LINE__);
 	if (oldcard) {
 		if (memcmp(cid, oldcard->raw_cid, sizeof(cid)) != 0)
 			return -ENOENT;
@@ -950,12 +953,14 @@ static int mmc_sd_init_card(struct mmc_host *host, u32 ocr,
 		memcpy(card->raw_cid, cid, sizeof(card->raw_cid));
 	}
 
+	pr_info("%s: %s %d\n", mmc_hostname(host), __func__, __LINE__);
 	/*
 	 * Call the optional HC's init_card function to handle quirks.
 	 */
 	if (host->ops->init_card)
 		host->ops->init_card(host, card);
 
+	pr_info("%s: %s %d\n", mmc_hostname(host), __func__, __LINE__);
 	/*
 	 * For native busses:  get card RCA and quit open drain mode.
 	 */
@@ -973,6 +978,7 @@ static int mmc_sd_init_card(struct mmc_host *host, u32 ocr,
 		mmc_decode_cid(card);
 	}
 
+	pr_info("%s: %s %d\n", mmc_hostname(host), __func__, __LINE__);
 	/*
 	 * Select card, as all following commands rely on that.
 	 */
@@ -982,16 +988,20 @@ static int mmc_sd_init_card(struct mmc_host *host, u32 ocr,
 			goto free_card;
 	}
 
+	pr_info("%s: %s %d\n", mmc_hostname(host), __func__, __LINE__);
 	err = mmc_sd_setup_card(host, card, oldcard != NULL);
 	if (err)
 		goto free_card;
 
+	pr_info("%s: %s %d\n", mmc_hostname(host), __func__, __LINE__);
 	/* Initialization sequence for UHS-I cards */
 	if (rocr & SD_ROCR_S18A) {
+	pr_info("%s: %s %d\n", mmc_hostname(host), __func__, __LINE__);
 		err = mmc_sd_init_uhs_card(card);
 		if (err)
 			goto free_card;
 
+	pr_info("%s: %s %d\n", mmc_hostname(host), __func__, __LINE__);
 		/* Card is an ultra-high-speed card */
 		mmc_card_set_uhs(card);
 	} else {
@@ -1022,6 +1032,7 @@ static int mmc_sd_init_card(struct mmc_host *host, u32 ocr,
 		}
 	}
 
+	pr_info("%s: %s %d\n", mmc_hostname(host), __func__, __LINE__);
 	host->card = card;
 	return 0;
 
