@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8b5d2734_c7ae9ea3",
+        "filename": "drivers/gpu/drm/rockchip/dw_hdmi-rockchip.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-01-15T11:24:43Z",
+      "side": 1,
+      "message": "Where did these numbers come from?\n\nThe iMX.6 mpll settings for hdmi phy reg 0x06 (HDMI_PHY_CPCE_CTRL) make sense.  I cannot figure out how the values in this table were chosen, however.\nAre the register bits defined differently?\n\nHere are the imx6 mpll settings:\n\nmpixelclock \u003d  45250000 : 0x01e0 \u003d\u003e 1.1110.0000\n mpll_n_ctrl  \u003d 11   TMDS: \u003c\u003d 45.26  MHz\n pll_n_cntrl  \u003d 11   TMDS: \u003c\u003d 45.26  MHz\n pixel_rep    \u003d 0.00  FTMDS/Fin \u003d 4 * 1 / 4 \u003d 1\n clr_dpth     \u003d 00\n\nmpixelclock \u003d  92500000 : 0x0140 \u003d\u003e 1.0100.0000\n mpll_n_ctrl  \u003d 10   TMDS: 45.26 - 92.5 MHz\n pll_n_ctrl   \u003d 10   TMDS: 45.26 - 92.5 MHz\n pixel_rep    \u003d 1.11  FTMDS/Fin \u003d 4 * 1 / 4 \u003d 1\n clr_dpth     \u003d 00\n\nmpixelclock \u003d 148500000 : 0x00a0 \u003d\u003e 0.1010.0000\n mpll_n_cntrl \u003d 01   TMDS: 92.51 - 185 MHz\n pll_n_cntrl  \u003d 01   TMDS: 92.51 - 185 MHz\n pixel_rep    \u003d 0.00  FTMDS/Fin \u003d 4 * 1 / 4 \u003d 1\n clr_dpth     \u003d 00\n\nHere is the equivalent for dw_rockchip, which doesn\u0027t fit the pattern.\n\nmpixelclock \u003d  40000000 : 0x00b3 \u003d\u003e 0.1011.0011\n mpll_n_ctrl  \u003d 01   TMDS: 92.51-185 MHz\n pll_n_cntrl  \u003d 01   TMDS: 92.51-185 MHz\n pixel_rep    \u003d 1.00  FTMDS/Fin \u003d 8 * 2 / 4 \u003d 4 \n clr_dpth     \u003d 11\n\nmpixelclock \u003d  65000000 : 0x0072 \u003d\u003e 0.0111.0010\n mpll_n_ctrl  \u003d 00   TMDS: 184.1-370    MHz\n pll_n_cntrl  \u003d 11   TMDS:     0- 45.25 MHz\n pixel_rep    \u003d 1.00  FTMDS/Fin \u003d 6 * 2 / 4 \u003d 3\n clr_dpth     \u003d 10\n\nmpixelclock \u003d  66000000 : 0x013e \u003d\u003e 1.0011.1110\n mpll_n_ctrl  \u003d 10   TMDS: 45.26- 92.5  MHz\n pll_n_cntrl  \u003d 01   TMDS: 92.51-185    MHz\n pixel_rep    \u003d 1.11  FTMDS/Fin \u003d 6 * 2 / 1 \u003d 12\n clr_dpth     \u003d 10",
+      "range": {
+        "startLine": 38,
+        "startChar": 0,
+        "endLine": 40,
+        "endChar": 20
+      },
+      "revId": "abf608b19bc2efb6678c1e14637df6dd8e49e201",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8b5d2734_47486e8e",
+        "filename": "drivers/gpu/drm/rockchip/dw_hdmi-rockchip.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-01-15T11:24:43Z",
+      "side": 1,
+      "message": "Andy, this entry is out of order.\nhdmi_phy_configure() in dw_hdmi.c expects the entries to be monotonically increasing frequency order.\n\nThis entry is identical to 106500000, however, so it should be ok.",
+      "range": {
+        "startLine": 95,
+        "startChar": 0,
+        "endLine": 99,
+        "endChar": 4
+      },
+      "revId": "abf608b19bc2efb6678c1e14637df6dd8e49e201",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
