@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6b52b324_a69a8646",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_vop.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 524,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-01-15T16:07:32Z",
+      "side": 1,
+      "message": "What does \"Memory bus maybe dead\" mean?\nWhat are the symptoms?\nA PMU_IDLE_REQ.vio will fail to complete?",
+      "range": {
+        "startLine": 520,
+        "startChar": 0,
+        "endLine": 524,
+        "endChar": 34
+      },
+      "revId": "4ebf39bc55a61e45d3d6e1c64f3e719ee09512d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6b52b324_6676ce79",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_vop.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 530,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-01-15T16:07:32Z",
+      "side": 1,
+      "message": "Isn\u0027t this racy?\nCan you may get an DSP_HOLD_IRQ before you actually set standby \u003d 1?\n\nTo avoid race, check value of vop_standby_en in DPS_HOLD irq handler before completing completion.",
+      "range": {
+        "startLine": 527,
+        "startChar": 0,
+        "endLine": 530,
+        "endChar": 31
+      },
+      "revId": "4ebf39bc55a61e45d3d6e1c64f3e719ee09512d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6b52b324_86978a20",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_vop.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 534,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-01-15T16:07:32Z",
+      "side": 1,
+      "message": "Why do you need a timeout?",
+      "range": {
+        "startLine": 534,
+        "startChar": 25,
+        "endLine": 534,
+        "endChar": 33
+      },
+      "revId": "4ebf39bc55a61e45d3d6e1c64f3e719ee09512d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8b5d2734_47006edf",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_vop.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 1316,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-01-15T16:07:32Z",
+      "side": 1,
+      "message": "When exactly is this interrupt asserted?  Can we always use this irq instead of LINE_FLAG_INTR to detect \u0027end of current frame\u0027?",
+      "range": {
+        "startLine": 1316,
+        "startChar": 19,
+        "endLine": 1316,
+        "endChar": 38
+      },
+      "revId": "4ebf39bc55a61e45d3d6e1c64f3e719ee09512d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6b52b324_c69d8242",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_vop.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 1330,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-01-15T16:07:32Z",
+      "side": 1,
+      "message": "Unhandled",
+      "range": {
+        "startLine": 1330,
+        "startChar": 4,
+        "endLine": 1330,
+        "endChar": 12
+      },
+      "revId": "4ebf39bc55a61e45d3d6e1c64f3e719ee09512d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
