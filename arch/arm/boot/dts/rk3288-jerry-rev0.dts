@@ -17,6 +17,15 @@
 		     "google,veyron", "rockchip,rk3288";
 };
 
+&i2c20 {
+	battery: sbs-battery@b {
+		compatible = "sbs,sbs-battery";
+		reg = <0xb>;
+		sbs,i2c-retry-count = <2>;
+		sbs,poll-retry-count = <1>;
+	};
+};
+
 &rk808 {
 	regulators {
 		mic_vcc: LDO_REG2 {

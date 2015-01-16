@@ -57,6 +57,15 @@
 	};
 };
 
+&i2c20 {
+	battery: sbs-battery@b {
+		compatible = "sbs,sbs-battery";
+		reg = <0xb>;
+		sbs,i2c-retry-count = <2>;
+		sbs,poll-retry-count = <1>;
+	};
+};
+
 &backlight {
 	power-supply = <&backlight_regulator>;
 };
