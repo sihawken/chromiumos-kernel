@@ -99,14 +99,12 @@ static irqreturn_t snd_dw_hdmi_irq(int irq, void *dev_id)
 
 void enable_dw_hdmi_audio(struct snd_dw_hdmi *hdmi)
 {
-	hdmi->data.mod(hdmi->data.dw, 0, HDMI_MC_CLKDIS_AUDCLK_DISABLE,
-		       HDMI_MC_CLKDIS);
+	hdmi->data.enable_clk(hdmi->data.dw);
 }
 
 void disable_dw_hdmi_audio(struct snd_dw_hdmi *hdmi)
 {
-	hdmi->data.mod(hdmi->data.dw, HDMI_MC_CLKDIS_AUDCLK_DISABLE,
-		       HDMI_MC_CLKDIS_AUDCLK_DISABLE, HDMI_MC_CLKDIS);
+	hdmi->data.disable_clk(hdmi->data.dw);
 }
 
 void set_dw_hdmi_audio_fmt(struct snd_dw_hdmi *hdmi, struct hdmi_audio_fmt fmt)
