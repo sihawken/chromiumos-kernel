@@ -1,5 +1,5 @@
 /*
- * Google Veyron (and derivatives) board device tree source
+ * Google Veyron Roll Rev 0 board device tree source
  *
  * Copyright 2014 Google, Inc
  *
@@ -8,14 +8,14 @@
  * published by the Free Software Foundation.
  */
 
+/dts-v1/;
 #include <dt-bindings/clock/rockchip,rk808.h>
-#include <dt-bindings/input/input.h>
 #include "rk3288.dtsi"
 
 / {
-	aliases {
-		i2c20 = &i2c20;
-	};
+        model = "Google Roll";
+        compatible = "google,veyron-roll-rev0", "google,veyron-roll",
+                     "google,veyron", "rockchip,rk3288";
 
 	memory {
 		reg = <0x0 0x80000000>;
@@ -28,6 +28,7 @@
 			write-protect-gpio = <&gpio7 6 GPIO_ACTIVE_LOW>;
 		};
 	};
+
 
 	backlight: backlight {
 		compatible = "pwm-backlight";
@@ -85,31 +86,15 @@
 		autorepeat;
 
 		pinctrl-names = "default";
-		pinctrl-0 = <&pwr_key_h &ap_lid_int_l>;
+		pinctrl-0 = <&pwr_key_l>;
 		power {
 			label = "Power";
-			gpios = <&gpio0 5 GPIO_ACTIVE_HIGH>;
-			linux,code = <KEY_POWER>;
+			gpios = <&gpio0 5 GPIO_ACTIVE_LOW>;
+	/* the line below causes a syntax error? */
+	/*		linux,code = <KEY_POWER>; */
 			debounce-interval = <100>;
 			gpio-key,wakeup;
 		};
-
-		lid {
-			label = "Lid";
-			gpios = <&gpio0 6 GPIO_ACTIVE_LOW>;
-			linux,code = <0>; /* SW_LID */
-			linux,input-type = <5>; /* EV_SW */
-			debounce-interval = <1>;
-			gpio-key,wakeup;
-                };
-	};
-
-	gpio-charger {
-		compatible = "gpio-charger";
-		gpios = <&gpio0 8 GPIO_ACTIVE_HIGH>;
-		pinctrl-names = "default";
-		pinctrl-0 = <&ac_present_ap>;
-		charger-type = "mains";
 	};
 
 	gpio-restart {
@@ -159,7 +144,6 @@
 		regulator-name = "vdd_logic";
 	};
 
-	/* vcc33_sys is controlled by the EC (system_power_h).  Off in S5. */
 	vcc33_sys: vcc33-sys {
 		compatible = "regulator-fixed";
 		regulator-name = "vcc33_sys";
@@ -184,6 +168,7 @@
 	 * enable line.
 	 */
 	vcc33_io: vcc33-io {
+		/* FIXME: should this be vcc33_pmio? */
 		compatible = "regulator-fixed";
 		regulator-name = "vcc33_io";
 		regulator-always-on;
@@ -210,6 +195,7 @@
 	};
 
 	/* This turns on vbus for host1 (dwc2) */
+	/*
 	vcc5_host1: vcc5-host1-regulator {
 		compatible = "regulator-fixed";
 		enable-active-high;
@@ -220,6 +206,7 @@
 		regulator-always-on;
 		regulator-boot-on;
 	};
+	*/
 
 	/* This turns on vbus for otg for host mode (dwc2) */
 	vcc5v_otg: vcc5v-otg-regulator {
@@ -268,6 +255,7 @@
 		vin-supply = <&bt_regulator>;
 	};
 
+	/* TODO: double check these */
 	io-domains {
 		compatible = "rockchip,rk3288-io-voltage-domain";
 		rockchip,grf = <&grf>;
@@ -357,33 +345,13 @@
 	vqmmc-supply = <&vccio_sd>;
 };
 
-&spi0 {
-	status = "okay";
-
-	cros_ec: ec@0 {
-		compatible = "google,cros-ec-spi";
-		spi-max-frequency = <3000000>;
-		interrupt-parent = <&gpio7>;
-		interrupts = <7 IRQ_TYPE_LEVEL_LOW>;
-		pinctrl-names = "default";
-		pinctrl-0 = <&ec_int>;
-		reg = <0>;
-		google,cros-ec-spi-pre-delay = <30>;
-
-		i2c20: i2c-tunnel {
-			compatible = "google,cros-ec-i2c-tunnel";
-			google,remote-bus = <0>;
-			#address-cells = <1>;
-			#size-cells = <0>;
-
-			battery: sbs-battery@b {
-				compatible = "sbs,sbs-battery";
-				reg = <0xb>;
-				sbs,i2c-retry-count = <2>;
-				sbs,poll-retry-count = <1>;
-			};
-		};
-	};
+/* FIXME: this comes from the pinky-rev2 .dts. I guess it appends to &sdmmc above? */
+&sdmmc {
+	pinctrl-names = "default";
+	pinctrl-0 = <&sdmmc_clk &sdmmc_cmd &sdmmc_cd_disabled &sdmmc_cd_gpio
+			&sdmmc_wp_gpio &sdmmc_bus4>;
+	wp-gpios = <&gpio7 10 GPIO_ACTIVE_LOW>;
+	wp-inverted;                             /* AKA active low */
 };
 
 &spi2 {
@@ -589,17 +557,6 @@
 	i2c-scl-falling-time-ns = <50>;		/* 11ns measured */
 	i2c-scl-rising-time-ns = <300>;		/* 225ns measured */
 
-	trackpad@15 {
-		compatible = "elan,i2c_touchpad";
-		interrupt-parent = <&gpio7>;
-		interrupts = <3 IRQ_TYPE_EDGE_FALLING>;
-		pinctrl-names = "default";
-		pinctrl-0 = <&trackpad_int>;
-		reg = <0x15>;
-		vcc-supply = <&vcc33_io>;
-		wakeup-source;
-	};
-
 	headsetcodec: ts3a227e@3b {
 		compatible = "ti,ts3a227e";
 		reg = <0x3b>;
@@ -741,18 +698,8 @@
 	};
 
 	buttons {
-		pwr_key_h: pwr-key-h {
+		pwr_key_l: pwr-key-l {
 			rockchip,pins = <0 5 RK_FUNC_GPIO &pcfg_pull_none>;
-		};
-
-		ap_lid_int_l: ap-lid-int-l {
-			rockchip,pins = <0 6 RK_FUNC_GPIO &pcfg_pull_up>;
-		};
-	};
-
-	charger {
-		ac_present_ap: ac-present-ap {
-			rockchip,pins = <0 8 RK_FUNC_GPIO &pcfg_pull_up>;
 		};
 	};
 
@@ -765,12 +712,6 @@
 		};
 		mic_det: mic-det {
 			rockchip,pins = <6 11 RK_FUNC_GPIO &pcfg_pull_up>;
-		};
-	};
-
-	cros-ec {
-		ec_int: ec-int {
-			rockchip,pins = <7 7 RK_FUNC_GPIO &pcfg_pull_none>;
 		};
 	};
 
@@ -908,17 +849,7 @@
 		};
 	};
 
-	trackpad {
-		trackpad_int: trackpad-int {
-			rockchip,pins = <7 3 RK_FUNC_GPIO &pcfg_pull_up>;
-		};
-	};
-
 	usb-host {
-		host1_pwr_en: host1-pwr-en {
-			rockchip,pins = <0 11 RK_FUNC_GPIO &pcfg_pull_none>;
-		};
-
 		usbotg_pwren_h: usbotg-pwren-h {
 			rockchip,pins = <0 12 RK_FUNC_GPIO &pcfg_pull_none>;
 		};
@@ -935,20 +866,9 @@
 	status = "okay";
 };
 
-&usb_host0_ehci {
-	status = "okay";
-	needs-reset-on-resume;
-};
-
-&usb_host1 {
-	status = "okay";
-};
-
 &usb_otg {
 	dr_mode = "host";
 	status = "okay";
 	assigned-clocks = <&cru SCLK_USBPHY480M_SRC>;
 	assigned-clock-parents = <&cru SCLK_OTGPHY0>;
 };
-
-#include "cros-ec-keyboard.dtsi"
