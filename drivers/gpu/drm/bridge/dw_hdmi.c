@@ -128,6 +128,7 @@ struct dw_hdmi {
 	void __iomem *regs;
 
 	unsigned int sample_rate;
+	bool audio_enable;
 	int ratio;
 
 	void (*write)(struct dw_hdmi *hdmi, u8 val, int offset);
@@ -1116,6 +1117,31 @@ static void dw_hdmi_phy_disable(struct dw_hdmi *hdmi)
 	hdmi->phy_enabled = false;
 }
 
+static bool hdmi_update_audio_clk_by_status(struct dw_hdmi *hdmi)
+{
+	if (hdmi->audio_enable)
+		hdmi_modb(hdmi, 0,
+			  HDMI_MC_CLKDIS_AUDCLK_DISABLE, HDMI_MC_CLKDIS);
+	else
+		hdmi_modb(hdmi, HDMI_MC_CLKDIS_AUDCLK_DISABLE,
+			  HDMI_MC_CLKDIS_AUDCLK_DISABLE, HDMI_MC_CLKDIS);
+
+	return hdmi->audio_enable;
+}
+
+void hdmi_enable_audio_clk(struct dw_hdmi *hdmi)
+{
+	hdmi->audio_enable = true;
+	hdmi_modb(hdmi, 0, HDMI_MC_CLKDIS_AUDCLK_DISABLE, HDMI_MC_CLKDIS);
+}
+
+void hdmi_disable_audio_clk(struct dw_hdmi *hdmi)
+{
+	hdmi->audio_enable = false;
+	hdmi_modb(hdmi, HDMI_MC_CLKDIS_AUDCLK_DISABLE,
+		  HDMI_MC_CLKDIS_AUDCLK_DISABLE, HDMI_MC_CLKDIS);
+}
+
 /* HDMI Initialization Step B.4 */
 static void dw_hdmi_enable_video_path(struct dw_hdmi *hdmi)
 {
@@ -1133,6 +1159,7 @@ static void dw_hdmi_enable_video_path(struct dw_hdmi *hdmi)
 
 	/* Enable pixel clock and tmds data path */
 	clkdis = 0x7F;
+
 	clkdis &= ~HDMI_MC_CLKDIS_PIXELCLK_DISABLE;
 	hdmi_writeb(hdmi, clkdis, HDMI_MC_CLKDIS);
 
@@ -1146,10 +1173,7 @@ static void dw_hdmi_enable_video_path(struct dw_hdmi *hdmi)
 	}
 }
 
-static void hdmi_enable_audio_clk(struct dw_hdmi *hdmi)
-{
-	hdmi_modb(hdmi, 0, HDMI_MC_CLKDIS_AUDCLK_DISABLE, HDMI_MC_CLKDIS);
-}
+
 
 /* Workaround to clear the overflow condition */
 static void dw_hdmi_clear_overflow(struct dw_hdmi *hdmi)
@@ -1249,7 +1273,7 @@ static int dw_hdmi_setup(struct dw_hdmi *hdmi, struct drm_display_mode *mode)
 
 		/* HDMI Initialization Step E - Configure audio */
 		hdmi_clk_regenerator_update_pixel_clock(hdmi);
-		hdmi_enable_audio_clk(hdmi);
+		hdmi_update_audio_clk_by_status(hdmi);
 
 		/* HDMI Initialization Step F - Configure AVI InfoFrame */
 		hdmi_config_AVI(hdmi);
@@ -1698,6 +1722,8 @@ int dw_hdmi_bind(struct device *dev, struct device *master,
 	audio.mod = hdmi_modb;
 	audio.read = hdmi_readb;
 	audio.write = hdmi_writeb;
+	audio.enable_clk = hdmi_enable_audio_clk;
+	audio.disable_clk = hdmi_disable_audio_clk;
 	audio.set_sample_rate = hdmi_set_sample_rate;
 
 	pdevinfo.name = "dw-hdmi-audio";
