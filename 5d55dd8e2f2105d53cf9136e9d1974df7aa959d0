@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6b6c7315_96b2ec64",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_vop.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-01-20T03:54:46Z",
+      "side": 1,
+      "message": "I\u0027d slightly prefer this be positive, like:\n\n bool is_enabled;",
+      "range": {
+        "startLine": 98,
+        "startChar": 6,
+        "endLine": 98,
+        "endChar": 15
+      },
+      "revId": "5d55dd8e2f2105d53cf9136e9d1974df7aa959d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6b6c7315_f6bfe02a",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_vop.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 406,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-01-20T03:54:46Z",
+      "side": 1,
+      "message": "set this at the end of the function, before the return.  Otherwise you need to unset it in all of the error paths.",
+      "range": {
+        "startLine": 406,
+        "startChar": 1,
+        "endLine": 406,
+        "endChar": 24
+      },
+      "revId": "5d55dd8e2f2105d53cf9136e9d1974df7aa959d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "cb5d5f61_99b21b65",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_vop.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1100,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-01-20T03:54:46Z",
+      "side": 1,
+      "message": "Perhaps:\n  page flip request rejected because crtc is off.\\n",
+      "range": {
+        "startLine": 1100,
+        "startChar": 13,
+        "endLine": 1100,
+        "endChar": 50
+      },
+      "revId": "5d55dd8e2f2105d53cf9136e9d1974df7aa959d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0b4a1799_212e2a80",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_vop.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1101,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-01-20T03:54:46Z",
+      "side": 1,
+      "message": "Hmm.  If this is a failure, shouldn\u0027t we be returning an error code, like -ENODEV (at least that is what is returned on exynos).",
+      "range": {
+        "startLine": 1101,
+        "startChar": 9,
+        "endLine": 1101,
+        "endChar": 10
+      },
+      "revId": "5d55dd8e2f2105d53cf9136e9d1974df7aa959d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
