@@ -1013,7 +1013,7 @@ static int dmc_cpufreq_apply_get_limit(unsigned long *cpufreq_min,
 static const u32 cpu_stack_idx[4][4] = {
 	{3, 0, 1, 2},
 	{2, 3, 0, 1},
-	{2, 1, 3, 0},
+	{1, 2, 3, 0},
 	{0, 1, 2, 3},
 };
 
@@ -1022,12 +1022,15 @@ static void pause_cpu(void *info)
 	struct rk3288_dmcclk *dmc = (struct rk3288_dmcclk *)info;
 	unsigned int cpu = raw_smp_processor_id();
 	struct rockchip_dmc_sram_params *params = dmc->sram_params;
+	unsigned long flags;
 
+	local_irq_save(flags);
 	call_with_stack(params->pause_cpu_in_sram,
 			(void *)cpu,
 			(void *)(dmc->sram_stack -
 				 cpu_stack_idx[params->get_major_cpu()][cpu] *
 				 PAUSE_CPU_STACK_SIZE));
+	local_irq_restore(flags);
 }
 
 static void dmc_set_rate(struct rk3288_dmcclk *dmc)
@@ -1068,6 +1071,7 @@ static int dmc_set_rate_single_cpu(struct rk3288_dmcclk *dmc)
 	 *			spin_lock(lock)
 	 *			Deadlock
 	 */
+	preempt_disable();
 	local_bh_disable();
 	timeout_ns = ktime_to_ns(ktime_add_ns(ktime_get(), TIMEOUT_NS));
 	this_cpu = smp_processor_id();
@@ -1101,6 +1105,7 @@ static int dmc_set_rate_single_cpu(struct rk3288_dmcclk *dmc)
 	params->set_major_cpu_paused(this_cpu, false);
 	local_irq_enable();
 out:
+	preempt_enable();
 	local_bh_enable();
 	rockchip_dmc_unlock();
 	cpu_maps_update_done();
