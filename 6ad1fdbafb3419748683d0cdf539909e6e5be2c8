@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4beecfc7_d3ebcc7f",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_vop.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 534,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-01-21T10:13:40Z",
+      "side": 1,
+      "message": "Please remove the timeout.  We have a watchdog.  I would rather get reports of hangs/reboots so we know that something is wrong.",
+      "range": {
+        "startLine": 534,
+        "startChar": 26,
+        "endLine": 534,
+        "endChar": 33
+      },
+      "revId": "6ad1fdbafb3419748683d0cdf539909e6e5be2c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4beecfc7_53199c1d",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_vop.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 1318,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-01-21T10:13:40Z",
+      "side": 1,
+      "message": "else DRM_ERROR(\"unexpected VOP DSP_HOLD_VALID_INTR\\n\");",
+      "range": {
+        "startLine": 1317,
+        "startChar": 0,
+        "endLine": 1318,
+        "endChar": 39
+      },
+      "revId": "6ad1fdbafb3419748683d0cdf539909e6e5be2c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ab074b51_ead52b71",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_vop.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 1330,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-01-21T10:13:40Z",
+      "side": 1,
+      "message": "Unhandled",
+      "range": {
+        "startLine": 1330,
+        "startChar": 4,
+        "endLine": 1330,
+        "endChar": 12
+      },
+      "revId": "6ad1fdbafb3419748683d0cdf539909e6e5be2c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
