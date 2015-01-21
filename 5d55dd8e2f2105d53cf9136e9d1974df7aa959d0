@@ -72,6 +72,47 @@
     },
     {
       "key": {
+        "uuid": "cb02bf41_371960ea",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_vop.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 406,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-01-21T11:27:16Z",
+      "side": 1,
+      "message": "Move it after rockchip_drm_dma_attach_device().",
+      "parentUuid": "0b113799_06cd1cc7",
+      "range": {
+        "startLine": 406,
+        "startChar": 1,
+        "endLine": 406,
+        "endChar": 24
+      },
+      "revId": "5d55dd8e2f2105d53cf9136e9d1974df7aa959d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4beecfc7_f35248a8",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_vop.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 480,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-01-21T11:27:16Z",
+      "side": 1,
+      "message": "vop-\u003esuspended \u003d true; here, before clk_disable().",
+      "revId": "5d55dd8e2f2105d53cf9136e9d1974df7aa959d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "cb5d5f61_99b21b65",
         "filename": "drivers/gpu/drm/rockchip/rockchip_drm_vop.c",
         "patchSetId": 3
