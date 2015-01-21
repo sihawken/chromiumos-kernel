@@ -22,6 +22,7 @@
 #include "rk3288_vpu_common.h"
 
 #define DEC_8190_ALIGN_MASK	0x07U
+#define CLIP3(l, h, v)	((v) < (l) ? (l) : ((v) > (h) ? (h) : (v)))
 
 /*
  * probs table with packed
@@ -356,7 +357,7 @@ static void rk3288_vp8d_cfg_lf(struct rk3288_vpu_ctx *ctx)
 		/* delta mode */
 		for (i = 0; i < 4; i++)
 			vp8d_reg_write(vpu, &vp8d_lf_level[i],
-					clamp(0, 63, hdr->lf_hdr.level
+					CLIP3(0, 63, hdr->lf_hdr.level
 					+ hdr->sgmnt_hdr.lf_update[i]));
 	}
 
@@ -395,7 +396,7 @@ static void rk3288_vp8d_cfg_qp(struct rk3288_vpu_ctx *ctx)
 		/* delta mode */
 		for (i = 0; i < 4; i++)
 			vp8d_reg_write(vpu, &vp8d_quant[i],
-					clamp(0, 127, hdr->quant_hdr.y_ac_qi
+					CLIP3(0, 127, hdr->quant_hdr.y_ac_qi
 					+ hdr->sgmnt_hdr.quant_update[i]));
 	}
 
