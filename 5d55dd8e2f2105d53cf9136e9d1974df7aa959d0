@@ -48,6 +48,30 @@
     },
     {
       "key": {
+        "uuid": "0b113799_06cd1cc7",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_vop.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 406,
+      "author": {
+        "id": 1113144
+      },
+      "writtenOn": "2015-01-21T05:43:32Z",
+      "side": 1,
+      "message": "set suspended \u003d false before drm_vblank_on is needed, because\ndrm_vblank_on may call rockchip_drm_crtc_enable_vblank, if suspended after drm_vblank_on, this call would failed, then irq enable failed, then nobody wakeup completion.\n\n\nalso I see what exynos do, they do same things at fimd_poweron.\n\n\nhow about move vop-\u003esuspended after clk_enable? because if all clock enable, suspended \u003d false would be safe",
+      "parentUuid": "6b6c7315_f6bfe02a",
+      "range": {
+        "startLine": 406,
+        "startChar": 1,
+        "endLine": 406,
+        "endChar": 24
+      },
+      "revId": "5d55dd8e2f2105d53cf9136e9d1974df7aa959d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "cb5d5f61_99b21b65",
         "filename": "drivers/gpu/drm/rockchip/rockchip_drm_vop.c",
         "patchSetId": 3
