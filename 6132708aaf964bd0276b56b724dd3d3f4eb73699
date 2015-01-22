@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "abbaebeb_b865998c",
+        "filename": "drivers/spi/spi-img-spfi.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 411,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-01-22T14:52:17Z",
+      "side": 1,
+      "message": "What kind of hw limitation?  Is it an issue in the SPFI block itself?",
+      "range": {
+        "startLine": 411,
+        "startChar": 17,
+        "endLine": 411,
+        "endChar": 30
+      },
+      "revId": "6132708aaf964bd0276b56b724dd3d3f4eb73699",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4b8a4f30_b00a9641",
+        "filename": "drivers/spi/spi-img-spfi.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 441,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-01-22T14:52:17Z",
+      "side": 1,
+      "message": "Is it really safe to unconditionally enable this?",
+      "range": {
+        "startLine": 441,
+        "startChar": 1,
+        "endLine": 441,
+        "endChar": 54
+      },
+      "revId": "6132708aaf964bd0276b56b724dd3d3f4eb73699",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "cb871f28_8903b980",
+        "filename": "drivers/spi/spi-img-spfi.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 598,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-01-22T14:52:17Z",
+      "side": 1,
+      "message": "Needs to be updated as well.",
+      "range": {
+        "startLine": 598,
+        "startChar": 1,
+        "endLine": 598,
+        "endChar": 21
+      },
+      "revId": "6132708aaf964bd0276b56b724dd3d3f4eb73699",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "cb871f28_a9007d74",
+        "filename": "drivers/spi/spi-img-spfi.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 625,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-01-22T14:52:17Z",
+      "side": 1,
+      "message": "Unrelated change.",
+      "range": {
+        "startLine": 625,
+        "startChar": 1,
+        "endLine": 625,
+        "endChar": 55
+      },
+      "revId": "6132708aaf964bd0276b56b724dd3d3f4eb73699",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
