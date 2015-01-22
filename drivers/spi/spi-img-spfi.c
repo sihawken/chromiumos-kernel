@@ -39,6 +39,7 @@
 #define SPFI_CONTROL_SOFT_RESET			BIT(11)
 #define SPFI_CONTROL_SEND_DMA			BIT(10)
 #define SPFI_CONTROL_GET_DMA			BIT(9)
+#define SPFI_CONTROL_SE			BIT(8)
 #define SPFI_CONTROL_TMODE_SHIFT		5
 #define SPFI_CONTROL_TMODE_MASK			0x7
 #define SPFI_CONTROL_TMODE_SINGLE		0
@@ -406,9 +407,12 @@ static void img_spfi_config(struct spi_master *master, struct spi_device *spi,
 	/*
 	 * output = spfi_clk * (BITCLK / 512), where BITCLK must be a
 	 * power of 2 up to 256 (where 255 == 256 since BITCLK is 8 bits)
+	 *
+	 * But due to a HW limitation max BITCLK value reduced from 255 to 64 as
+	 * the maximum speed supported is 1/8 of the Peripheral Clock.
 	 */
 	div = DIV_ROUND_UP(master->max_speed_hz, xfer->speed_hz);
-	div = clamp(512 / (1 << get_count_order(div)), 1, 255);
+	div = clamp(512 / (1 << get_count_order(div)), 1, 64);
 
 	val = spfi_readl(spfi, SPFI_DEVICE_PARAMETER(spi->chip_select));
 	val &= ~(SPFI_DEVICE_PARAMETER_BITCLK_MASK <<
@@ -433,6 +437,10 @@ static void img_spfi_config(struct spi_master *master, struct spi_device *spi,
 	if (!xfer->cs_change && !list_is_last(&xfer->transfer_list,
 					      &master->cur_msg->transfers))
 		val |= SPFI_CONTROL_CONTINUE;
+
+	/* Double the transfer speed by setting Same Edge. */
+	val |= SPFI_CONTROL_SE;
+
 	spfi_writel(spfi, val, SPFI_CONTROL);
 
 	val = spfi_readl(spfi, SPFI_PORT_STATE);
@@ -613,6 +621,8 @@ static int img_spfi_probe(struct platform_device *pdev)
 	ret = devm_spi_register_master(spfi->dev, master);
 	if (ret)
 		goto disable_pm;
+
+	dev_info(spfi->dev, "IMG SPFI probed successfully\n");
 
 	return 0;
 
