@@ -97,6 +97,30 @@
     },
     {
       "key": {
+        "uuid": "cb871f28_8cf4a764",
+        "filename": "drivers/spi/spi-img-spfi.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 411,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-01-22T18:50:20Z",
+      "side": 1,
+      "message": "In that case I think it\u0027s better to leave this as-is.  If someone puts a broken value in the device-tree, then they can expect the driver to be broken as well.  If we really care about reject bad frequency values, then we can do what the tegra driver does an allow a spi-max-frequency to be specified for the bus",
+      "parentUuid": "abbaebeb_5b3437f9",
+      "range": {
+        "startLine": 411,
+        "startChar": 17,
+        "endLine": 411,
+        "endChar": 30
+      },
+      "revId": "6132708aaf964bd0276b56b724dd3d3f4eb73699",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4b8a4f30_b00a9641",
         "filename": "drivers/spi/spi-img-spfi.c",
         "patchSetId": 1
