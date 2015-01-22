@@ -1,0 +1,89 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2bcefba3_94e9843f",
+        "filename": "drivers/clk/qcom/clk-rpm.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2015-01-22T19:12:54Z",
+      "side": 1,
+      "message": "Please replace 94-99 with this:\n\n    if (!rc)\n         r-\u003eenabled \u003d true;\n\nout:\n    mutex_unlock(\u0026rpm_clk_lock);\n\nNote that this function makes no attempt to reset active_rate IF sleep_rate fails to get set. So it\u0027s possible to get into an inconsistent state were active_rate is set to new value and sleep_state failed to change. I don\u0027t know exactly what the consequences of that are.\n\nIf it matters, an alternative is to _always_ attempt to set both rates and then check both return codes.",
+      "revId": "36e4ed56aef2dec34c3eaf5167ae6c70869d1d03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6bd4732e_d9abb78e",
+        "filename": "drivers/clk/qcom/clk-rpm.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2015-01-22T19:12:54Z",
+      "side": 1,
+      "message": "This feels wrong to me but maybe this is expected behavior: Setting the rate of a clock that is NOT enabled seems like an error.\n\nThis code pretends the clock was set to the requested rate. So if the clock is enabled later AND can NOT be set to that rate, there will be a disconnect between actual rate and the rate the caller expected (perhaps the rate came from device tree.) Deferred failures like this are impossibly difficult to debug and understand.",
+      "revId": "36e4ed56aef2dec34c3eaf5167ae6c70869d1d03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4bd16f3e_5501ac76",
+        "filename": "drivers/clk/qcom/clk-rpm.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2015-01-22T19:12:54Z",
+      "side": 1,
+      "message": "I see this construct in several functions and don\u0027t like it:\n\nout:\n    if (!rc)\n        r-\u003erate\u003drate;\n    mutex_unlock(\u0026rpm_clk_lock);\n\n\nThe test isn\u0027t necessary. Write the code so the following works as expected:\n\n     r-\u003erate \u003d rate;\nout:\n     mutex_unlock(\u0026rpm_clk_lock);\n\nLinux kernel people expect \"out\" to do exception handling and NOT \"success case\".",
+      "revId": "36e4ed56aef2dec34c3eaf5167ae6c70869d1d03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4bd16f3e_982899aa",
+        "filename": "drivers/clk/qcom/clk-rpm.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 215,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2015-01-22T19:12:54Z",
+      "side": 1,
+      "message": "why is key needed here? Just use \"reg\" as the parameter and hardcode the name in dev_err below.",
+      "revId": "36e4ed56aef2dec34c3eaf5167ae6c70869d1d03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2bcefba3_f728ba75",
+        "filename": "drivers/clk/qcom/clk-rpm.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 223,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2015-01-22T19:12:54Z",
+      "side": 1,
+      "message": "why is \"qcom,rpm-clk-name\" handled differently than the others?",
+      "revId": "36e4ed56aef2dec34c3eaf5167ae6c70869d1d03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
