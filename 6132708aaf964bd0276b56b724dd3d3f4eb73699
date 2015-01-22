@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "cb871f28_ec49a32d",
+        "filename": "drivers/spi/spi-img-spfi.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 411,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-01-22T18:32:10Z",
+      "side": 1,
+      "message": "Ok, so the issue is that we don\u0027t want the SPFI to run at \u003e50Mhz?  How would that even happen?  There should be a reasonable spi-max-frequency in the DT.",
+      "parentUuid": "cb871f28_2c2e5b80",
+      "range": {
+        "startLine": 411,
+        "startChar": 17,
+        "endLine": 411,
+        "endChar": 30
+      },
+      "revId": "6132708aaf964bd0276b56b724dd3d3f4eb73699",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4b8a4f30_b00a9641",
         "filename": "drivers/spi/spi-img-spfi.c",
         "patchSetId": 1
