@@ -71,7 +71,97 @@
 		img,slew = <1>;
 		img,drive = <1 1 1 1 1 1 1 1 2>;
             };
+
+            pinctrl_spim0: pinctrl_spim0 {
+                group = "spim0";
+                function = "spim0";
+            };
+
+            pinctrl_spim0_cs0: pinctrl_spim0_cs0 {
+                group = "spim0_cs0";
+                function = "spim0_cs0";
+            };
+
+            pinctrl_spim1: pinctrl_spim1 {
+                group = "spim1";
+                function = "spim1";
+            };
+
+            pinctrl_spim1_quad: pinctrl_spim1_quad {
+                group = "spim1_quad";
+                function = "spim1_quad";
+            };
+
+            pinctrl_spim1_cs0: pinctrl_spim1_cs0 {
+                group = "spim1_cs0";
+                function = "spim1_cs0";
+            };
         };
+
+	mdc: dma-controller@18143000 {
+		compatible = "img,pistachio-mdc-dma";
+		reg = <0x18143000 0x1000>;
+		interrupts = <GIC_SHARED 27 IRQ_TYPE_LEVEL_HIGH>,
+			     <GIC_SHARED 28 IRQ_TYPE_LEVEL_HIGH>,
+			     <GIC_SHARED 29 IRQ_TYPE_LEVEL_HIGH>,
+			     <GIC_SHARED 30 IRQ_TYPE_LEVEL_HIGH>,
+			     <GIC_SHARED 31 IRQ_TYPE_LEVEL_HIGH>,
+			     <GIC_SHARED 32 IRQ_TYPE_LEVEL_HIGH>,
+			     <GIC_SHARED 33 IRQ_TYPE_LEVEL_HIGH>,
+			     <GIC_SHARED 34 IRQ_TYPE_LEVEL_HIGH>,
+			     <GIC_SHARED 35 IRQ_TYPE_LEVEL_HIGH>,
+			     <GIC_SHARED 36 IRQ_TYPE_LEVEL_HIGH>,
+			     <GIC_SHARED 37 IRQ_TYPE_LEVEL_HIGH>,
+			     <GIC_SHARED 38 IRQ_TYPE_LEVEL_HIGH>;
+		clocks = <&clk_sys SYS_CLK_MDC>;
+		clock-names = "sys";
+
+		img,max-burst-multiplier = <16>;
+		img,cr-periph = <&clk_sys>;
+
+		#dma-cells = <3>;
+	};
+
+	spfi0: spi@18100f00 {
+		compatible = "img,spfi";
+		reg = <0x18100f00 0x100>;
+		interrupts = <GIC_SHARED 22 IRQ_TYPE_LEVEL_HIGH>;
+		clocks = <&clk_sys SYS_CLK_SPI0_MASTER
+			&clk_periph PERIPH_CLK_SYS>;
+		clock-names = "sys", "spfi";
+		dmas = <&mdc 9 0xffffffff 0>, <&mdc 10 0xffffffff 0>;
+		dma-names = "rx", "tx";
+		#address-cells = <1>;
+		#size-cells = <0>;
+		pinctrl-names = "default";
+		pinctrl-0 = <&pinctrl_spim0_cs0
+			&pinctrl_spim0>;
+	};
+
+	spfi1: spi@18101000 {
+		compatible = "img,spfi";
+		reg = <0x18101000 0x100>;
+		interrupts = <GIC_SHARED 26 IRQ_TYPE_LEVEL_HIGH>;
+		clocks = <&clk_sys SYS_CLK_SPI1
+			&clk_periph PERIPH_CLK_SYS>;
+		clock-names = "sys", "spfi";
+		dmas = <&mdc 1 0xffffffff 0>, <&mdc 2 0xffffffff 0>;
+		dma-names = "rx", "tx";
+		img,supports-quad-mode;
+		#address-cells = <1>;
+		#size-cells = <0>;
+		pinctrl-names = "default";
+		pinctrl-0 = <&pinctrl_spim1_cs0
+			&pinctrl_spim1
+			&pinctrl_spim1_quad>;
+
+		flash@0 {
+			compatible = "w25q32";
+			reg = <0>;
+			spi-max-frequency = <50000000>;
+		};
+	};
+
 
 	uart@18101500 {
 		compatible = "snps,dw-apb-uart";
