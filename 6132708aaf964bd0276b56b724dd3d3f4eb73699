@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "cb871f28_2c2e5b80",
+        "filename": "drivers/spi/spi-img-spfi.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 411,
+      "author": {
+        "id": 1119267
+      },
+      "writtenOn": "2015-01-22T18:17:46Z",
+      "side": 1,
+      "message": "The SPFI Block is only clocked to run at 50MHz on Pistachio.\n\nWithout the same edge bit it\u0027ll only run at 25MHz.",
+      "parentUuid": "abbaebeb_b865998c",
+      "range": {
+        "startLine": 411,
+        "startChar": 17,
+        "endLine": 411,
+        "endChar": 30
+      },
+      "revId": "6132708aaf964bd0276b56b724dd3d3f4eb73699",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4b8a4f30_b00a9641",
         "filename": "drivers/spi/spi-img-spfi.c",
         "patchSetId": 1
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "abbaebeb_d8496d04",
+        "filename": "drivers/spi/spi-img-spfi.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 441,
+      "author": {
+        "id": 1119267
+      },
+      "writtenOn": "2015-01-22T18:17:46Z",
+      "side": 1,
+      "message": "Yes. Probably should have done it before.",
+      "parentUuid": "4b8a4f30_b00a9641",
+      "range": {
+        "startLine": 441,
+        "startChar": 1,
+        "endLine": 441,
+        "endChar": 54
+      },
+      "revId": "6132708aaf964bd0276b56b724dd3d3f4eb73699",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "cb871f28_8903b980",
         "filename": "drivers/spi/spi-img-spfi.c",
         "patchSetId": 1
@@ -59,6 +107,30 @@
       "writtenOn": "2015-01-22T14:52:17Z",
       "side": 1,
       "message": "Needs to be updated as well.",
+      "range": {
+        "startLine": 598,
+        "startChar": 1,
+        "endLine": 598,
+        "endChar": 21
+      },
+      "revId": "6132708aaf964bd0276b56b724dd3d3f4eb73699",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4b8a4f30_3048668e",
+        "filename": "drivers/spi/spi-img-spfi.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 598,
+      "author": {
+        "id": 1119267
+      },
+      "writtenOn": "2015-01-22T18:17:46Z",
+      "side": 1,
+      "message": "In img_spfi_config the max div value is restricted to 64.\nFor it to work with a div of 64 master-\u003emax_speed_hz should be at 400MHz. So don\u0027t think this needs changing.\n\nor may be just the name has to change.",
+      "parentUuid": "cb871f28_8903b980",
       "range": {
         "startLine": 598,
         "startChar": 1,
