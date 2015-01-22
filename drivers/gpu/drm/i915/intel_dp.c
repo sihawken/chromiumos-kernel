@@ -28,6 +28,7 @@
 #include <linux/i2c.h>
 #include <linux/slab.h>
 #include <linux/export.h>
+#include <linux/pm_dark_resume.h>
 #include <drm/drmP.h>
 #include <drm/drm_crtc.h>
 #include <drm/drm_crtc_helper.h>
@@ -3202,6 +3203,11 @@ intel_dp_detect(struct drm_connector *connector, bool force)
 		      connector->base.id, drm_get_connector_name(connector));
 
 	intel_dp->has_audio = false;
+
+	if (dev_dark_resume_active(dev->dev)) {
+		dev_info(dev->dev, "refusing dp_detect in dark resume\n");
+		return connector_status_disconnected;
+	}
 
 	/* Ensure the sink is awake for DPCD/EDID reads. */
 	if (!is_edp(intel_dp) && connector->dpms != DRM_MODE_DPMS_ON) {
