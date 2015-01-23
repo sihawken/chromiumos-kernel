@@ -22,6 +22,30 @@
       "revId": "96fc4bbf45dcf988dd9fa655e52db76500b115f8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ebdf837d_228eae8f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2015-01-23T19:41:09Z",
+      "side": 1,
+      "message": "It is missing essential pieces. I\u0027ll remove the test only tag when we have real config. Marking -2 for now.",
+      "parentUuid": "0bf937d6_89d6fd56",
+      "range": {
+        "startLine": 7,
+        "startChar": 4,
+        "endLine": 7,
+        "endChar": 5
+      },
+      "revId": "96fc4bbf45dcf988dd9fa655e52db76500b115f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
