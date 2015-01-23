@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6b763314_bb335b11",
+        "filename": "drivers/media/v4l2-core/videobuf2-core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1488,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-01-23T13:04:40Z",
+      "side": 1,
+      "message": "Hmm, won\u0027t it cause .buf_cleanup() to be called second time in __vb2_queue_free() for buffers that have been dequeued?\n\nNote that in mainline, __vb2_queue_free() checks vb-\u003eplanes[0].mem_priv before cleaning up the buffer.",
+      "revId": "c86d4a3cdf5277dce63df5bf8556225f3084cf4c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
