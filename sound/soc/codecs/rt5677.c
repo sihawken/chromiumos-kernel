@@ -1148,8 +1148,8 @@ static int rt5677_dsp_vad_put(struct snd_kcontrol *kcontrol,
 
 	rt5677->dsp_vad_en = !!ucontrol->value.integer.value[0];
 
-	if (codec->dapm.bias_level == SND_SOC_BIAS_OFF)
-		rt5677_set_dsp_vad(codec, rt5677->dsp_vad_en);
+	printk(KERN_INFO "\x1b[32m[%d:%s:%s]codec->dapm.bias_level=%d\x1b[0m\n", current->pid, current->comm, __func__,codec->dapm.bias_level);
+	rt5677_set_dsp_vad(codec, rt5677->dsp_vad_en);
 
 	return 0;
 }
