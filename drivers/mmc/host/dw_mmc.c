@@ -2260,7 +2260,13 @@ static irqreturn_t dw_mci_interrupt(int irq, void *dev_id)
 			dw_mci_cmd_interrupt(host, pending);
 		}
 
+		if (pending & SDMMC_INT_HLE) {
+			dev_info(host->dev, "HLE ERR: %#010x\n", pending);
+			mci_writel(host, RINTSTS, SDMMC_INT_HLE);
+		}
+
 		if (pending & DW_MCI_CMD_ERROR_FLAGS) {
+			dev_info(host->dev, "CMD ERR: %#010x\n", pending);
 			mci_writel(host, RINTSTS, DW_MCI_CMD_ERROR_FLAGS);
 			host->cmd_status = pending;
 			smp_wmb();
@@ -2268,6 +2274,7 @@ static irqreturn_t dw_mci_interrupt(int irq, void *dev_id)
 		}
 
 		if (pending & DW_MCI_DATA_ERROR_FLAGS) {
+			dev_info(host->dev, "DATA ERR: %#010x\n", pending);
 			/* if there is an error report DATA_ERROR */
 			mci_writel(host, RINTSTS, DW_MCI_DATA_ERROR_FLAGS);
 			host->data_status = pending;
@@ -2651,6 +2658,7 @@ static void dw_mci_dto_timer(unsigned long arg)
 		 * we should notify the driver to terminate current transfer
 		 * and report a data timeout to the core.
 		 */
+		dev_info(host->dev, "Bogus DTO\n");
 		host->data_status = SDMMC_INT_DRTO;
 		set_bit(EVENT_DATA_ERROR, &host->pending_events);
 		set_bit(EVENT_DATA_COMPLETE, &host->pending_events);
