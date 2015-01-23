@@ -308,10 +308,10 @@ static int send_motion_host_cmd(struct cros_ec_accel_state *st,
 		sizeof(struct ec_response_motion_sense);
 
 	/* Send host command. */
-	if (cros_ec_cmd_xfer(st->ec, &st->msg) > 0)
-		return 0;
-	else
+	if (cros_ec_cmd_xfer_status(st->ec, &st->msg) < 0)
 		return -EIO;
+	else
+		return 0;
 }
 
 static int read_ec_accel_data_cmd(struct iio_dev *indio_dev,
