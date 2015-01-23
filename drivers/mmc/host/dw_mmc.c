@@ -365,7 +365,8 @@ static void dw_mci_wait_while_busy(struct dw_mci *host, u32 cmd_flags)
 		while (mci_readl(host, STATUS) & SDMMC_STATUS_BUSY) {
 			if (time_after(jiffies, timeout)) {
 				/* Command will fail; we'll pass error then */
-				dev_err(host->dev, "Busy; trying anyway\n");
+				dev_err(host->dev, "Busy; trying anyway (cmd=%#010x)\n", cmd_flags);
+				dump_stack();
 				break;
 			}
 			udelay(10);
@@ -1444,14 +1445,14 @@ static int dw_mci_execute_generic_tuning(struct dw_mci_slot *slot, u32 opcode,
 			longest_range = i;
 		}
 
-		dev_dbg(host->dev, "Good phase range %d-%d (%d len)\n",
+		dev_info(host->dev, "Good phase range %d-%d (%d len)\n",
 			TUNING_ITERATION_TO_PHASE(ranges[i].start),
 			TUNING_ITERATION_TO_PHASE(ranges[i].end),
 			len
 		);
 	}
 
-	dev_dbg(host->dev, "Best phase range %d-%d (%d len)\n",
+	dev_info(host->dev, "Best phase range %d-%d (%d len)\n",
 		TUNING_ITERATION_TO_PHASE(ranges[longest_range].start),
 		TUNING_ITERATION_TO_PHASE(ranges[longest_range].end),
 		longest_range_len
@@ -1479,6 +1480,8 @@ static int dw_mci_execute_tuning(struct mmc_host *mmc, u32 opcode)
 	const struct dw_mci_drv_data *drv_data = host->drv_data;
 	struct dw_mci_tuning_data tuning_data;
 	int err = -ENOSYS;
+
+	host->last_tuned_speed = 0xffffffff;
 
 	if (opcode == MMC_SEND_TUNING_BLOCK_HS200) {
 		if (mmc->ios.bus_width == MMC_BUS_WIDTH_8) {
@@ -2311,6 +2314,9 @@ static irqreturn_t dw_mci_interrupt(int irq, void *dev_id)
 	struct dw_mci *host = dev_id;
 	u32 pending;
 	int i;
+	static int irqnum;
+
+	irqnum++;
 
 	pending = mci_readl(host, MINTSTS); /* read-only mask reg */
 
@@ -2325,6 +2331,10 @@ static irqreturn_t dw_mci_interrupt(int irq, void *dev_id)
 	}
 
 	if (pending) {
+		if (host->last_tuned_speed == 0xffffffff) {
+			dev_info(host->dev, "tuning:   %#010x (cmd=%d), irqnum=%d\n", pending, (host->cmd) ? host->cmd->opcode : -1, irqnum);
+		}
+
 		/* Check volt switch first, since it can look like an error */
 		if ((host->state == STATE_SENDING_CMD11) &&
 		    (pending & SDMMC_INT_VOLT_SWITCH)) {
@@ -2344,7 +2354,12 @@ static irqreturn_t dw_mci_interrupt(int irq, void *dev_id)
 			del_timer(&host->cmd11_timer);
 		}
 
+		if (pending & SDMMC_INT_HLE) {
+			dev_info(host->dev, "HLE ERR:  %#010x\n", pending);
+		}
+
 		if (pending & DW_MCI_CMD_ERROR_FLAGS) {
+			dev_info(host->dev, "CMD ERR:  %#010x (cmd=%d), irqnum=%d\n", pending, (host->cmd) ? host->cmd->opcode : -1, irqnum);
 			mci_writel(host, RINTSTS, DW_MCI_CMD_ERROR_FLAGS);
 			host->cmd_status = pending;
 			smp_wmb();
@@ -2352,6 +2367,7 @@ static irqreturn_t dw_mci_interrupt(int irq, void *dev_id)
 		}
 
 		if (pending & DW_MCI_DATA_ERROR_FLAGS) {
+			dev_info(host->dev, "DATA ERR: %#010x (cmd=%d), irqnum=%d\n", pending, (host->cmd) ? host->cmd->opcode : -1, irqnum);
 			/* if there is an error report DATA_ERROR */
 			mci_writel(host, RINTSTS, DW_MCI_DATA_ERROR_FLAGS);
 			host->data_status = pending;
@@ -2753,6 +2769,7 @@ static void dw_mci_dto_timer(unsigned long arg)
 		 * we should notify the driver to terminate current transfer
 		 * and report a data timeout to the core.
 		 */
+		dev_info(host->dev, "Bogus DTO\n");
 		host->data_status = SDMMC_INT_DRTO;
 		set_bit(EVENT_DATA_ERROR, &host->pending_events);
 		set_bit(EVENT_DATA_COMPLETE, &host->pending_events);
