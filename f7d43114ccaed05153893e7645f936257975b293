@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8b8a879b_dfadfb7a",
+        "filename": "drivers/gpu/drm/bridge/dw_hdmi_ddc.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2015-01-24T05:54:25Z",
+      "side": 1,
+      "message": "that\u0027s a fake xfer function which has a special case for edid? That\u0027s pretty bad, please make it generic, it\u0027s not too hard and it\u0027s useful for many other things. The DDC can carry more than just EDIDs!",
+      "range": {
+        "startLine": 171,
+        "startChar": 7,
+        "endLine": 171,
+        "endChar": 24
+      },
+      "revId": "f7d43114ccaed05153893e7645f936257975b293",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
