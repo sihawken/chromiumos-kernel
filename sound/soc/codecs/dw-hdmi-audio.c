@@ -79,8 +79,8 @@ static irqreturn_t snd_dw_hdmi_irq(int irq, void *dev_id)
 static void dw_hdmi_audio_set_fmt(struct snd_dw_hdmi *hdmi,
 				  const struct hdmi_audio_fmt *fmt)
 {
-	hdmi->data.mod(hdmi->data.dw, fmt->input_type, AUDIO_CONF0_INTERFACE_MSK,
-		       HDMI_AUD_CONF0);
+	hdmi->data.mod(hdmi->data.dw, AUDIO_INPUTTYPE_IIS,
+		       AUDIO_CONF0_INTERFACE_MSK, HDMI_AUD_CONF0);
 
 	hdmi->data.mod(hdmi->data.dw, fmt->chan_num, AUDIO_CONF0_I2SINEN_MSK,
 		       HDMI_AUD_CONF0);
@@ -181,8 +181,6 @@ static int snd_dw_hdmi_dai_hw_params(struct snd_pcm_substream *substream,
 		return -EINVAL;
 	}
 	dev_dbg(codec_dai->dev, "[codec_dai]: sample_rate = %d.\n", rate);
-
-	hdmi_fmt.input_type = AUDIO_INPUTTYPE_IIS;
 
 	dw_hdmi_audio_set_fmt(hdmi, &hdmi_fmt);
 
