@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ab53cbfb_10b20408",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2015-01-26T16:55:42Z",
+      "side": 1,
+      "message": "you either need to repeat BUG\u003d on each line or put these all on the same line with a comma.  If you don\u0027t then bugs won\u0027t be updated.",
+      "revId": "1823661e30b7ba0add6a6a823b4b05d48bd491c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
