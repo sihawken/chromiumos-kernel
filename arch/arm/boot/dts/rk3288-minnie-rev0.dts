@@ -145,6 +145,12 @@
 	pinctrl-0 = <&vcc50_hdmi_en>;
 };
 
+&tsadc {
+	overcurrent-gpios = <&gpio2 8 GPIO_ACTIVE_LOW>;
+	pinctrl-names = "default";
+	pinctrl-0 = <&overcurrent_protection>;
+};
+
 &pinctrl {
 	backlight {
 		bl_pwr_en: bl_pwr_en {
@@ -178,6 +184,12 @@
 	hdmi {
 		vcc50_hdmi_en: vcc50-hdmi-en {
 			rockchip,pins = <5 19 RK_FUNC_GPIO &pcfg_pull_none>;
+		};
+	};
+
+	tsadc {
+		overcurrent_protection: overcurrent-protection {
+			rockchip,pins = <2 8 RK_FUNC_GPIO &pcfg_pull_none>;
 		};
 	};
 

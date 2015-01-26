@@ -13,6 +13,7 @@
 
 #include <linux/clk.h>
 #include <linux/delay.h>
+#include <linux/gpio/consumer.h>
 #include <linux/interrupt.h>
 #include <linux/io.h>
 #include <linux/module.h>
@@ -53,6 +54,8 @@ enum sensor_id {
 };
 
 struct rockchip_tsadc_chip {
+	int overcurrent_flag;
+
 	long hw_shut_temp;
 	enum tshut_mode tshut_mode;
 	enum tshut_polarity tshut_polarity;
@@ -92,6 +95,8 @@ struct rockchip_thermal_data {
 	long hw_shut_temp;
 	enum tshut_mode tshut_mode;
 	enum tshut_polarity tshut_polarity;
+
+	int overcurrent_flag;
 };
 
 /* TSADC V2 Sensor info define: */
@@ -336,6 +341,7 @@ static const struct rockchip_tsadc_chip rk3288_tsadc_data = {
 	.tshut_mode = TSHUT_MODE_GPIO, /* default TSHUT via GPIO give PMIC */
 	.tshut_polarity = TSHUT_LOW_ACTIVE, /* default TSHUT LOW ACTIVE */
 	.hw_shut_temp = 125000,
+	.overcurrent_flag = 0,
 
 	.initialize = rk_tsadcv2_initialize,
 	.irq_ack = rk_tsadcv2_irq_ack,
@@ -379,6 +385,17 @@ static irqreturn_t rockchip_thermal_alarm_irq_thread(int irq, void *dev)
 	return IRQ_HANDLED;
 }
 
+static irqreturn_t rockchip_overcurrent_irq_thread(int irq, void *dev)
+{
+	struct rockchip_thermal_data *thermal = dev;
+
+	if (!thermal->overcurrent_flag)
+		thermal->overcurrent_flag = 1;
+	dev_dbg(&thermal->pdev->dev, "overcurrent protection....\n");
+
+	return IRQ_HANDLED;
+}
+
 static int rockchip_thermal_set_trips(void *_sensor, long low, long high)
 {
 	struct rockchip_thermal_sensor *sensor = _sensor;
@@ -401,6 +418,10 @@ static int rockchip_thermal_get_temp(void *_sensor, long *out_temp)
 	int retval;
 
 	retval = tsadc->get_temp(sensor->id, thermal->regs, out_temp);
+	if (thermal->overcurrent_flag == 1) {
+		thermal->overcurrent_flag = 0;
+		*out_temp = 81000;
+	}
 	dev_dbg(&thermal->pdev->dev, "sensor %d - temp: %ld, retval: %d\n",
 		sensor->id, *out_temp, retval);
 
@@ -507,6 +528,7 @@ static int rockchip_thermal_probe(struct platform_device *pdev)
 	struct rockchip_thermal_data *thermal;
 	const struct of_device_id *match;
 	struct resource *res;
+	struct gpio_desc *reset_gpio;
 	int irq;
 	int i;
 	int error;
@@ -605,6 +627,20 @@ static int rockchip_thermal_probe(struct platform_device *pdev)
 					  &rockchip_thermal_alarm_irq_thread,
 					  IRQF_ONESHOT,
 					  "rockchip_thermal", thermal);
+	if (error) {
+		dev_err(&pdev->dev,
+			"failed to request tsadc irq: %d\n", error);
+		goto err_unregister_gpu_sensor;
+	}
+
+	thermal->overcurrent_flag = thermal->chip->overcurrent_flag;
+	reset_gpio = devm_gpiod_get(&pdev->dev, "overcurrent");
+	irq = gpiod_to_irq(reset_gpio);
+
+	error = devm_request_threaded_irq(&pdev->dev, irq, NULL,
+					  &rockchip_overcurrent_irq_thread,
+					  IRQF_TRIGGER_FALLING | IRQF_ONESHOT,
+					  "rockchip_overcurrent", thermal);
 	if (error) {
 		dev_err(&pdev->dev,
 			"failed to request tsadc irq: %d\n", error);
