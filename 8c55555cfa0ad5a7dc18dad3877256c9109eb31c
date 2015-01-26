@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ab858b8b_c659b652",
+        "filename": "drivers/gpu/drm/bridge/dw_hdmi.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 242,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-01-26T08:13:18Z",
+      "side": 1,
+      "message": "nit: 80 cols.",
+      "range": {
+        "startLine": 242,
+        "startChar": 57,
+        "endLine": 242,
+        "endChar": 77
+      },
+      "revId": "8c55555cfa0ad5a7dc18dad3877256c9109eb31c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
