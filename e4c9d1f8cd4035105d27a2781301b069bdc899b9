@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2b47db3f_f2cca09a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-01-27T12:40:17Z",
+      "side": 1,
+      "message": "I do not understand this sentence?",
+      "range": {
+        "startLine": 9,
+        "startChar": 49,
+        "endLine": 10,
+        "endChar": 42
+      },
+      "revId": "e4c9d1f8cd4035105d27a2781301b069bdc899b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "37f82338_9d16c3e8",
+        "filename": "sound/soc/codecs/dw-hdmi-audio.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-01-27T12:40:17Z",
+      "side": 1,
+      "message": "This function is called by hdmi_audio_dai_init().\n\nWhy are you always reporting 0 immediately, and then spinning up a delayed queue worker to report the real status?\n\nWhy can\u0027t you just read HPD report it here immediately?\n\nThen:\n  (a) change dw_hdmi_irq() to a threaded irq (to give you a process context)\n  (b) call dw_hdmi_jack_detect() on each interrupt to update the current status.",
+      "range": {
+        "startLine": 64,
+        "startChar": 0,
+        "endLine": 67,
+        "endChar": 28
+      },
+      "revId": "e4c9d1f8cd4035105d27a2781301b069bdc899b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
