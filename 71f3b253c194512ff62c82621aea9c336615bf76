@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "77f61b4b_3fa5671c",
+        "filename": "drivers/gpu/drm/udl/udl_transfer.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2015-01-27T05:39:33Z",
+      "side": 1,
+      "message": "we should probably use a static inline here, it\u0027s more readable and the compiler will inline anyway. Because the macro params are not protected with (), it\u0027s pretty fragile as it stands",
+      "range": {
+        "startLine": 89,
+        "startChar": 8,
+        "endLine": 89,
+        "endChar": 23
+      },
+      "revId": "71f3b253c194512ff62c82621aea9c336615bf76",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
