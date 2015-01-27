@@ -96,6 +96,10 @@
 					battery-name = "battery";
 				};
 			};
+
+			otg: cros-ec-otg {
+				compatible = "google,cros-ec-otg";
+			};
 		};
 
 		sh: cros-ec@1f {
