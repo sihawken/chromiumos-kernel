@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "2b47db3f_521e5455",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-01-27T14:20:24Z",
+      "side": 1,
+      "message": "Please add a tag here, probably \"CHROMIUM: \", unless you have already sent this upstream, in which case use \"FROMLIST:\", and include a line saying where to find the exact patch\n (git am from http://patchwork.kernel.org/...)",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 7
+      },
+      "revId": "71f3b253c194512ff62c82621aea9c336615bf76",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "77f61b4b_3fa5671c",
         "filename": "drivers/gpu/drm/udl/udl_transfer.c",
         "patchSetId": 1
@@ -18,6 +41,98 @@
         "startChar": 8,
         "endLine": 89,
         "endChar": 23
+      },
+      "revId": "71f3b253c194512ff62c82621aea9c336615bf76",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "37f82338_7da1b740",
+        "filename": "drivers/gpu/drm/udl/udl_transfer.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-01-27T14:20:24Z",
+      "side": 1,
+      "message": "compiler is probably smart enough to figure this out, but this could be:\n\n  len \u003d (min(MAX_CMD_PIXELS + 1,\n\t\t\tmin((int)(pixel_end - pixel) / bpp,\n\t\t\t    (int)(cmd_buffer_end - cmd) / 2))) * bpp;\n\n   cmd_pixel_end \u003d pixel + len;\n   prefetch_range((void *) pixel, len);\n\nDoes this also suggest that this existing code has a bug?\nIt looks like it is prefetching way too much:\n  (len * bpp) instead of len.",
+      "range": {
+        "startLine": 157,
+        "startChar": 0,
+        "endLine": 161,
+        "endChar": 64
+      },
+      "revId": "71f3b253c194512ff62c82621aea9c336615bf76",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2b47db3f_12c68c59",
+        "filename": "drivers/gpu/drm/udl/udl_transfer.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-01-27T14:20:24Z",
+      "side": 1,
+      "message": "This still needs to be inside the while() loop, to reset pixel_val16 to the next repeating run length value.",
+      "range": {
+        "startLine": 162,
+        "startChar": 2,
+        "endLine": 162,
+        "endChar": 43
+      },
+      "revId": "71f3b253c194512ff62c82621aea9c336615bf76",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2b47db3f_32c3884a",
+        "filename": "drivers/gpu/drm/udl/udl_transfer.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-01-27T14:20:24Z",
+      "side": 1,
+      "message": "You can just do the cpu_to_be16() here.",
+      "range": {
+        "startLine": 168,
+        "startChar": 22,
+        "endLine": 168,
+        "endChar": 33
+      },
+      "revId": "71f3b253c194512ff62c82621aea9c336615bf76",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2b47db3f_f22740a0",
+        "filename": "drivers/gpu/drm/udl/udl_transfer.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-01-27T14:20:24Z",
+      "side": 1,
+      "message": "We don\u0027t need to do all of the cpu_to_be16() here in the comparison loop, just the RGB565 conversion in the bpp\u003d4 case.",
+      "range": {
+        "startLine": 174,
+        "startChar": 4,
+        "endLine": 174,
+        "endChar": 45
       },
       "revId": "71f3b253c194512ff62c82621aea9c336615bf76",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
