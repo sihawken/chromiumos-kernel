@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "4b9ecfd1_6271dc77",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1001537
+      },
+      "writtenOn": "2015-01-27T19:35:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2b47db3f_521e5455",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 7
+      },
+      "revId": "71f3b253c194512ff62c82621aea9c336615bf76",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "77f61b4b_3fa5671c",
         "filename": "drivers/gpu/drm/udl/udl_transfer.c",
         "patchSetId": 1
@@ -36,6 +60,30 @@
       "writtenOn": "2015-01-27T05:39:33Z",
       "side": 1,
       "message": "we should probably use a static inline here, it\u0027s more readable and the compiler will inline anyway. Because the macro params are not protected with (), it\u0027s pretty fragile as it stands",
+      "range": {
+        "startLine": 89,
+        "startChar": 8,
+        "endLine": 89,
+        "endChar": 23
+      },
+      "revId": "71f3b253c194512ff62c82621aea9c336615bf76",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "97f1cf52_86630e02",
+        "filename": "drivers/gpu/drm/udl/udl_transfer.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1001537
+      },
+      "writtenOn": "2015-01-27T19:35:55Z",
+      "side": 1,
+      "message": "Done; Note: as suggested by djkurtz, the new inline function does not handle endianness conversion (cpu_to_be16).",
+      "parentUuid": "77f61b4b_3fa5671c",
       "range": {
         "startLine": 89,
         "startChar": 8,
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "970aaf12_78630103",
+        "filename": "drivers/gpu/drm/udl/udl_transfer.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 1001537
+      },
+      "writtenOn": "2015-01-27T19:35:55Z",
+      "side": 1,
+      "message": "You\u0027re right, this does look like a bug in the existing code. We should not need the extra \"* bpp\" in prefetch_range.\n\nDoes the next patch set look ok to you?",
+      "parentUuid": "37f82338_7da1b740",
+      "range": {
+        "startLine": 157,
+        "startChar": 0,
+        "endLine": 161,
+        "endChar": 64
+      },
+      "revId": "71f3b253c194512ff62c82621aea9c336615bf76",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2b47db3f_12c68c59",
         "filename": "drivers/gpu/drm/udl/udl_transfer.c",
         "patchSetId": 1
@@ -82,6 +154,30 @@
       "writtenOn": "2015-01-27T14:20:24Z",
       "side": 1,
       "message": "This still needs to be inside the while() loop, to reset pixel_val16 to the next repeating run length value.",
+      "range": {
+        "startLine": 162,
+        "startChar": 2,
+        "endLine": 162,
+        "endChar": 43
+      },
+      "revId": "71f3b253c194512ff62c82621aea9c336615bf76",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "770ffb24_970fc454",
+        "filename": "drivers/gpu/drm/udl/udl_transfer.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1001537
+      },
+      "writtenOn": "2015-01-27T19:35:55Z",
+      "side": 1,
+      "message": "Actually this can be outside the while() loop, because the next repeating run length value is guaranteed to be set in the get_pixel_val16() call at line 174. Moving it inside the while() loop will cause the same pixel to be visited twice.",
+      "parentUuid": "2b47db3f_12c68c59",
       "range": {
         "startLine": 162,
         "startChar": 2,
@@ -117,6 +213,30 @@
     },
     {
       "key": {
+        "uuid": "b715f330_dc4a01e6",
+        "filename": "drivers/gpu/drm/udl/udl_transfer.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 1001537
+      },
+      "writtenOn": "2015-01-27T19:35:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2b47db3f_32c3884a",
+      "range": {
+        "startLine": 168,
+        "startChar": 22,
+        "endLine": 168,
+        "endChar": 33
+      },
+      "revId": "71f3b253c194512ff62c82621aea9c336615bf76",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2b47db3f_f22740a0",
         "filename": "drivers/gpu/drm/udl/udl_transfer.c",
         "patchSetId": 1
@@ -128,6 +248,30 @@
       "writtenOn": "2015-01-27T14:20:24Z",
       "side": 1,
       "message": "We don\u0027t need to do all of the cpu_to_be16() here in the comparison loop, just the RGB565 conversion in the bpp\u003d4 case.",
+      "range": {
+        "startLine": 174,
+        "startChar": 4,
+        "endLine": 174,
+        "endChar": 45
+      },
+      "revId": "71f3b253c194512ff62c82621aea9c336615bf76",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b715f330_fc4dc5ff",
+        "filename": "drivers/gpu/drm/udl/udl_transfer.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1001537
+      },
+      "writtenOn": "2015-01-27T19:35:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2b47db3f_f22740a0",
       "range": {
         "startLine": 174,
         "startChar": 4,
