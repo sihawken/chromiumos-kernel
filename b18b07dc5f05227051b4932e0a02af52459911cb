@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1705dffd_bcebc17c",
+        "filename": "include/drm/drm_crtc.h.rej",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-01-27T12:57:05Z",
+      "side": 1,
+      "message": "Please remove this file",
+      "revId": "b18b07dc5f05227051b4932e0a02af52459911cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
