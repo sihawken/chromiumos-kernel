@@ -22,6 +22,30 @@
       "revId": "ed94414144ec2f9db32fae563c173fba0fccbcb0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "cb69dfa3_a232e491",
+        "filename": "arch/mips/boot/dts/pistachio_bub.dts",
+        "patchSetId": 1
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1117670
+      },
+      "writtenOn": "2015-01-27T12:40:53Z",
+      "side": 1,
+      "message": "I\u0027m not 100% sure about this. The DREQ routing register is in the same register area claimed by the clock controller. I had assumed that the extra \u0027syscon\u0027 compatibility string meant that both the clock controller and an instance of syscon which is then used by the mdc are created. The code certainly does seem to work, so maybe this is the case.",
+      "parentUuid": "cb69dfa3_bf53df61",
+      "range": {
+        "startLine": 120,
+        "startChar": 20,
+        "endLine": 120,
+        "endChar": 27
+      },
+      "revId": "ed94414144ec2f9db32fae563c173fba0fccbcb0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
