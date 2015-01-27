@@ -110,6 +110,18 @@ config MFD_CROS_EC_DEV
 	  To compile this driver as a module, choose M here: the module will be
 	  called cros_ec_dev.
 
+config MFD_CROS_EC_OTG
+	tristate "ChromeOS Embedded Controller On-The-Go driver"
+	depends on MFD_CROS_EC_DEV && USB
+	select USB_OTG
+
+	help
+	  If you say Y here, you get support for detecting USB data role switch
+	  (UFP/DFP) when using Chrome OS EC based Type-C ports.
+
+	  To compile this driver as a module, choose M here: the module will be
+	  called cros_ec_otg.
+
 config MFD_CROS_EC_PD_UPDATE
 	tristate "ChromeOS Embedded Controller PD device update driver"
 	depends on MFD_CROS_EC_DEV && ACPI
