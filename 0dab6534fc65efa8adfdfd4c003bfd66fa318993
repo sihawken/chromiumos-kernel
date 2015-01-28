@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d78347c3_c29b2209",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_vop.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 552,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-01-28T07:20:13Z",
+      "side": 1,
+      "message": "Please remove the timeout.  There is no way to recover from this, and continuing will just cause even harder to find bugs later.",
+      "range": {
+        "startLine": 552,
+        "startChar": 25,
+        "endLine": 552,
+        "endChar": 33
+      },
+      "revId": "0dab6534fc65efa8adfdfd4c003bfd66fa318993",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
