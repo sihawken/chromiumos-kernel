@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "37c2e31e_cd1269d0",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000945
+      },
+      "writtenOn": "2015-01-28T21:41:59Z",
+      "side": 1,
+      "message": "Since changes were made from an upstream branch, our convention has been to mark these commits as \"BACKPORT\" rather than \"UPSTREAM\".",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 8
+      },
+      "revId": "03ce224a73a59feeed4c4aff7cd4b7bf45eeb2b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
