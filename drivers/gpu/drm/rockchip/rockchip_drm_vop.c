@@ -1436,6 +1436,8 @@ static int vop_initial(struct vop *vop)
 
 	vop_cfg_done(vop);
 
+	clk_enable(vop->dclk);
+
 	/*
 	 * do dclk_reset, let all config take affect.
 	 */
@@ -1448,6 +1450,8 @@ static int vop_initial(struct vop *vop)
 	reset_control_assert(vop->dclk_rst);
 	usleep_range(10, 20);
 	reset_control_deassert(vop->dclk_rst);
+
+	clk_disable(vop->dclk);
 
 	clk_disable(vop->hclk);
 
