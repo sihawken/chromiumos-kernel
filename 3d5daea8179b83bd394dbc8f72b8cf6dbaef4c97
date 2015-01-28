@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1705dffd_2b03e5ec",
+        "filename": "drivers/gpu/drm/udl/udl_transfer.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-01-28T03:14:46Z",
+      "side": 1,
+      "message": "Arguably, the \"pixel_val16\" name is more clear, since \u0027pixel\u0027 is actually a pointer to a pixel, and the \"_val\" means \u0027the value of the pixel\u0027...  so changing the name here is really just churn.  Probably better not to change it to reduce the patch size.",
+      "range": {
+        "startLine": 143,
+        "startChar": 11,
+        "endLine": 143,
+        "endChar": 18
+      },
+      "revId": "3d5daea8179b83bd394dbc8f72b8cf6dbaef4c97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "17331ff6_ec662b8e",
+        "filename": "drivers/gpu/drm/udl/udl_transfer.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-01-28T03:14:46Z",
+      "side": 1,
+      "message": "when you send upstream, this should probably be in its own patch.",
+      "range": {
+        "startLine": 163,
+        "startChar": 2,
+        "endLine": 163,
+        "endChar": 56
+      },
+      "revId": "3d5daea8179b83bd394dbc8f72b8cf6dbaef4c97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
