@@ -182,6 +182,7 @@ config USB_CROS_EC_OTG
 	tristate "ChromeOS Embedded Controller On-The-Go driver"
 	depends on MFD_CROS_EC && USB
 	select USB_OTG
+	select USB_PHY
 
 	help
 	  If you say Y here, you get support for detecting USB data role switch

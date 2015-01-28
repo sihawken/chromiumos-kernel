@@ -29,6 +29,11 @@ enum cros_ec_otg_data_role {
 	DATA_ROLE_DFP = 1
 };
 
+struct cros_ec_otg {
+	struct cros_ec_device *ec;
+	struct usb_phy phy;
+};
+
 /**
  * cros_ec_pd_command - Send a command to the EC. Returns 0 on success,
  * <0 on failure.
@@ -125,15 +130,41 @@ static int cros_ec_pd_get_num_ports(struct device *dev,
 	return ret;
 }
 
+static int cros_ec_otg_set_peripheral(struct usb_otg *otg,
+				      struct usb_gadget *gadget)
+{
+	if (!otg)
+		return -ENODEV;
+
+	otg->gadget = gadget;
+	if (!gadget)
+		otg->phy->state = OTG_STATE_UNDEFINED;
+
+	return 0;
+}
+
+static int cros_ec_otg_set_host(struct usb_otg *otg, struct usb_bus *host)
+{
+	if (!otg)
+		return -ENODEV;
+
+	otg->host = host;
+	if (!host)
+		otg->phy->state = OTG_STATE_UNDEFINED;
+
+	return 0;
+}
+
+
 static ssize_t cros_ec_otg_show_role(struct device *dev,
 				     struct device_attribute *attr,
 				     char *buf)
 {
 	int ret = 0;
 	int role = 0;
-	struct cros_ec_device *ec = dev_get_drvdata(dev);
+	struct cros_ec_otg *cros_otg = dev_get_drvdata(dev);
 
-	ret = cros_ec_otg_get_role(dev, ec, 0, &role);
+	ret = cros_ec_otg_get_role(dev, cros_otg->ec, 0, &role);
 	if (ret) {
 		dev_err(dev, "failed getting role ret = %d\n", ret);
 		return ret;
@@ -156,23 +187,50 @@ static const struct attribute_group cros_ec_otg_sysfs_group = {
 
 static int cros_ec_otg_probe(struct platform_device *pdev)
 {
+	struct cros_ec_otg *cros_otg;
 	struct cros_ec_device *ec = dev_get_drvdata(pdev->dev.parent);
 	struct device *dev = &pdev->dev;
+	struct usb_otg *otg;
 	int numports = 0;
 	int ret = 0;
-	int role = 0;
 
 	ret = cros_ec_pd_get_num_ports(dev, ec, &numports);
-	if (ret)
+	if (ret) {
 		dev_err(dev, "failed getting number of ports! ret = %d\n", ret);
+		return -ENODEV;
+	}
 
 	if (numports != 1) {
-		/* If we don't have exactly one port, exit */
+		/* If we don't have exactly one port, fail */
 		dev_err(dev, "This driver only supports exactly one port\n");
 		return -ENODEV;
 	}
 
-	platform_set_drvdata(pdev, ec);
+	cros_otg = devm_kzalloc(dev, sizeof(*cros_otg), GFP_KERNEL);
+	if (!cros_otg)
+		return -ENOMEM;
+
+	otg = devm_kzalloc(&pdev->dev, sizeof(*otg), GFP_KERNEL);
+	if (!otg)
+		return -ENOMEM;
+
+	cros_otg->ec = ec;
+
+	cros_otg->phy.dev = &pdev->dev;
+	cros_otg->phy.label = "cros-ec-otg";
+	cros_otg->phy.otg = otg;
+
+	otg->phy = &cros_otg->phy;
+	otg->set_host = cros_ec_otg_set_host;
+	otg->set_peripheral = cros_ec_otg_set_peripheral;
+
+	platform_set_drvdata(pdev, cros_otg);
+
+	ret = usb_add_phy(&cros_otg->phy, USB_PHY_TYPE_USB2);
+	if (ret) {
+		dev_err(&pdev->dev, "cannot register USB transceiver: %d\n",
+			ret);
+	}
 
 	/* create sysfs group for development */
 	if (sysfs_create_group(&pdev->dev.kobj, &cros_ec_otg_sysfs_group))
