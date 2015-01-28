@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "1705dffd_10bf34af",
+        "filename": "drivers/gpu/drm/bridge/dw_hdmi.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 745,
+      "author": {
+        "id": 1118006
+      },
+      "writtenOn": "2015-01-28T01:59:46Z",
+      "side": 1,
+      "message": "Fixed it in next fromlist version",
+      "parentUuid": "37f82338_7d3ad76a",
+      "range": {
+        "startLine": 745,
+        "startChar": 36,
+        "endLine": 745,
+        "endChar": 39
+      },
+      "revId": "92fef9ddae7fac76157cea1ef1fd41d24586d585",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1705dffd_5c0a7dcb",
         "filename": "drivers/gpu/drm/bridge/dw_hdmi.h",
         "patchSetId": 5
@@ -36,6 +60,30 @@
       "writtenOn": "2015-01-27T13:00:23Z",
       "side": 1,
       "message": "It would probably be more consistent with other field definitions if you ordered these by field value, rather than sample rate...",
+      "range": {
+        "startLine": 746,
+        "startChar": 0,
+        "endLine": 753,
+        "endChar": 39
+      },
+      "revId": "92fef9ddae7fac76157cea1ef1fd41d24586d585",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1705dffd_9092243b",
+        "filename": "drivers/gpu/drm/bridge/dw_hdmi.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 753,
+      "author": {
+        "id": 1118006
+      },
+      "writtenOn": "2015-01-28T01:59:46Z",
+      "side": 1,
+      "message": "Fixed it in next fromlist version",
+      "parentUuid": "1705dffd_5c0a7dcb",
       "range": {
         "startLine": 746,
         "startChar": 0,
