@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "97db8f05_16fe3c74",
+        "filename": "drivers/clk/qcom/clk-rpm.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2015-01-28T18:18:45Z",
+      "side": 1,
+      "message": "Shouldn\u0027t this be an error? It\u0027s returning 0 now.",
+      "revId": "f9dc62495dc2f7858f309ea5827013177109f78b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "97db8f05_562cc442",
+        "filename": "drivers/clk/qcom/clk-rpm.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2015-01-28T18:18:45Z",
+      "side": 1,
+      "message": "Same comment as before. Please do one of two things:\n1) Add a comment that explains why it\u0027s ok to return SUCCESS when the code is doing nothing. I can imagine something like this being the case: \"$FOO enables/disables the clocks and is orthogonal to $BAR which only sets the clock rates once.\"  $BAR might be \"device tree\" or something else.\n\nOR\n\n2) return an error (perhaps EPERM \"operation not permitted\"). This will help catch abuse of this API.",
+      "revId": "f9dc62495dc2f7858f309ea5827013177109f78b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3794a3fe_63633603",
+        "filename": "drivers/clk/qcom/clk-rpm.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2015-01-28T18:18:45Z",
+      "side": 1,
+      "message": "remove extra blank line before brace.",
+      "revId": "f9dc62495dc2f7858f309ea5827013177109f78b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
