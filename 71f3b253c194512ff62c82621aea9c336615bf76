@@ -190,6 +190,30 @@
     },
     {
       "key": {
+        "uuid": "1705dffd_2bec05cf",
+        "filename": "drivers/gpu/drm/udl/udl_transfer.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-01-28T03:15:12Z",
+      "side": 1,
+      "message": "yeah, good point!\n\nThis could be in its own upstream patch ... but probably not necessary.",
+      "parentUuid": "770ffb24_970fc454",
+      "range": {
+        "startLine": 162,
+        "startChar": 2,
+        "endLine": 162,
+        "endChar": 43
+      },
+      "revId": "71f3b253c194512ff62c82621aea9c336615bf76",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2b47db3f_32c3884a",
         "filename": "drivers/gpu/drm/udl/udl_transfer.c",
         "patchSetId": 1
