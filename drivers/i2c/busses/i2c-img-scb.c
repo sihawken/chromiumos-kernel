@@ -362,6 +362,10 @@ static const char * const img_i2c_atomic_cmd_names[] = {
 	[CMD_RET_ACK]	= "RET_ACK",
 };
 
+static bool force_atomic = false;
+module_param(force_atomic, bool, 0444);
+MODULE_PARM_DESC(force_atomic, "Force atomic transfers (for debug only)");
+
 struct img_i2c {
 	struct i2c_adapter adap;
 
@@ -1005,7 +1009,7 @@ static int img_i2c_xfer(struct i2c_adapter *adap, struct i2c_msg *msgs,
 			int num)
 {
 	struct img_i2c *i2c = i2c_get_adapdata(adap);
-	bool atomic = false;
+	bool atomic = force_atomic;
 	int i, ret;
 
 	if (i2c->mode == MODE_SUSPEND) {
@@ -1343,6 +1347,9 @@ static int img_i2c_probe(struct platform_device *pdev)
 		dev_err(&pdev->dev, "failed to add adapter\n");
 		goto disable_clk;
 	}
+
+	if (force_atomic)
+		dev_info(&pdev->dev, "atomic transfers forced by user parameter\n");
 
 	return 0;
 
