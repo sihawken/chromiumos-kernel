@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "2b47db3f_c0918e33",
+        "filename": "drivers/gpu/drm/udl/udl_transfer.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1001537
+      },
+      "writtenOn": "2015-01-28T05:52:47Z",
+      "side": 1,
+      "message": "Agreed, done (new patch set restores the \"pixel_val16\" names)",
+      "parentUuid": "1705dffd_2b03e5ec",
+      "range": {
+        "startLine": 143,
+        "startChar": 11,
+        "endLine": 143,
+        "endChar": 18
+      },
+      "revId": "3d5daea8179b83bd394dbc8f72b8cf6dbaef4c97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "17331ff6_ec662b8e",
         "filename": "drivers/gpu/drm/udl/udl_transfer.c",
         "patchSetId": 2
