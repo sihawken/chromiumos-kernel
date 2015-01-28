@@ -509,26 +509,6 @@ static int elan_sw_reset(struct i2c_client *client)
 	return ret;
 }
 
-static int elan_boot(struct i2c_client *client, u8 type)
-{
-	int rc;
-	u8 command[2][4] = {
-		{0x4D, 0x61, 0x69, 0x6E},
-		{0x45, 0x49, 0x41, 0x50},
-	};
-
-	rc = elan_set_data(client, command[type], 4);
-	if (rc < 0) {
-		if (type == E_BOOT_IAP)
-			dev_err(&client->dev, "Boot IAP fail, error=%d\n", rc);
-		else
-			dev_dbg(&client->dev,
-				"Boot normal fail, error=%d\n", rc);
-		return -EINVAL;
-	}
-	dev_info(&client->dev, "Boot success -- 0x%x\n", client->addr);
-	return 0;
-}
 
 /*
  * This is always the first packet that comes from
@@ -845,22 +825,6 @@ static int __ts_info_handler(struct i2c_client *client)
 	return 0;
 }
 
-static int __elan_fastboot(struct i2c_client *client)
-{
-	int rc = 0;
-
-	ENTER_LOG();
-
-	rc = elan_boot(client, E_BOOT_NORM);
-	if (rc < 0)
-		return -1;
-
-	/* Wait for Hello packets */
-	msleep(BOOT_TIME_DELAY_MS);
-
-	return rc;
-}
-
 /**
  * elan_fw_update - Elan firmware update in driver
  *
@@ -1062,7 +1026,7 @@ err:
 	release_firmware(p_fw_entry);
 	/* We don't release LOCK_FW_UPDATE flag if fail */
 	enable_irq(client->irq);
-	elan_msleep(100);
+	elan_msleep(600);
 	/* we need to calibrate touchscreen */
 	elan_calibrate(ts);
 
@@ -1586,28 +1550,18 @@ static int elan_initialize(struct i2c_client *client)
 
 	for (retry_cnt = 0; retry_cnt < MAX_RETRIES; retry_cnt++) {
 		rc = elan_sw_reset(client);
-		if (rc < 0) {
+		if (rc < 0)
 			dev_err(&client->dev, "Software reset failed\n");
-			/* Continue initializing if it's the last try */
-			if (retry_cnt < MAX_RETRIES - 1)
-				continue;
-		}
-
-		ts->rx_size = QUEUE_HEADER_SIZE;
-
-		rc = __elan_fastboot(client);
-		if (rc < 0) {
-			dev_err(&client->dev, "fastboot failed, rc=%d\n", rc);
-			/* Continue initializing if it's the last try */
-			if (retry_cnt < MAX_RETRIES - 1)
-				continue;
-		}
-
+	}
+	ts->rx_size = QUEUE_HEADER_SIZE;
+	msleep(300);
+	for (retry_cnt = 0; retry_cnt < MAX_RETRIES; retry_cnt++) {
 		rc = __hello_packet_handler(client);
 		if (rc < 0)
 			dev_err(&client->dev, "hello packet error\n");
 		else
 			break;
+		msleep(50);
 	}
 
 	rc = __fw_id_packet_handler(client);
