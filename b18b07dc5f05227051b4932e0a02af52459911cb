@@ -16,6 +16,24 @@
       "revId": "b18b07dc5f05227051b4932e0a02af52459911cb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2b47db3f_95ad062e",
+        "filename": "include/drm/drm_crtc.h.rej",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1118006
+      },
+      "writtenOn": "2015-01-28T02:00:29Z",
+      "side": 1,
+      "message": "Fixed it in next fromlist version",
+      "parentUuid": "1705dffd_bcebc17c",
+      "revId": "b18b07dc5f05227051b4932e0a02af52459911cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
