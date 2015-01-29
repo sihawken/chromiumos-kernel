@@ -16,6 +16,17 @@
         model = "Google Pinky";
         compatible = "google,veyron-pinky-rev2", "google,veyron-pinky",
                      "google,veyron", "rockchip,rk3288";
+
+	vcc5v_touch: vcc5v-touch {
+		compatible = "regulator-fixed";
+		enable-active-high;
+		gpio = <&gpio7 14 GPIO_ACTIVE_HIGH>;
+		pinctrl-names = "default";
+		pinctrl-0 = <&vcc_touch_en>;
+		regulator-name = "vcc5v_touch";
+		regulator-always-on;
+		regulator-boot-on;
+	};
 };
 
 &cpu0 {
@@ -42,6 +53,19 @@
 	wp-inverted;                             /* AKA active low */
 };
 
+&i2c3 {
+	touchscreen {
+		compatible = "atmel,atmel_mxt_ts";
+		reg = <0x4a>;
+		interrupt-parent = <&gpio2>;
+		interrupts = <14 IRQ_TYPE_EDGE_FALLING>;
+		pinctrl-names = "default";
+		pinctrl-0 = <&touch_int &touch_rst>;
+		atmel,reset-gpios = <&gpio2 15 GPIO_ACTIVE_LOW>;
+		vdd-supply = <&vcc5v_touch>;
+	};
+};
+
 &rk808 {
 	regulators {
 		vcc18_lcd: SWITCH_REG2 {
@@ -49,6 +73,22 @@
 			regulator-boot-on;
 			regulator-name = "vcc18_lcd";
 			regulator-suspend-mem-disabled;
+		};
+	};
+};
+
+&pinctrl {
+	touchscreen {
+		touch_int: touch-int {
+			rockchip,pins = <2 14 RK_FUNC_GPIO &pcfg_pull_none>;
+		};
+
+		touch_rst: touch-rst {
+			rockchip,pins = <2 15 RK_FUNC_GPIO &pcfg_pull_none>;
+		};
+
+		vcc_touch_en: vcc-touch-en {
+			rockchip,pins = <7 14 RK_FUNC_GPIO &pcfg_pull_none>;
 		};
 	};
 };
