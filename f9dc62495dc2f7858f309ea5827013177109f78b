@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "d7fd0774_f50232ab",
+        "filename": "drivers/clk/qcom/clk-rpm.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2015-01-29T17:13:46Z",
+      "side": 1,
+      "message": "Are you saying: If no rate is mentioned in the DT, (1) r-\u003erate will be 0 and (2) we should just assume the clk is enabled (set r-\u003eenabled\u003dtrue)?\n\nIf that is correct, please add a comment explaining these assumptions. The existing comment (line 80) isn\u0027t very helpful since it\u0027s telling me what the code is doing, not why. Better would be \"Assume the clock is enabled if the clock rate not already specified (e.g. in the DT)\"\n\nBTW, if r-\u003erate is zero, shouldn\u0027t we be able to figure out the rate based on parent clock rates/divisors/pll\u0027s/etc?",
+      "parentUuid": "770c5b78_8ffe35bf",
+      "revId": "f9dc62495dc2f7858f309ea5827013177109f78b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "97db8f05_562cc442",
         "filename": "drivers/clk/qcom/clk-rpm.c",
         "patchSetId": 2
