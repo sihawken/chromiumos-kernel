@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "770c5b78_8ffe35bf",
+        "filename": "drivers/clk/qcom/clk-rpm.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1119484
+      },
+      "writtenOn": "2015-01-29T11:24:00Z",
+      "side": 1,
+      "message": "ahh. r-\u003eenabled is supposed to be true if no rate is mentioned in DT. The actual intended rate is set later using rpm_clk_set_rate() call.",
+      "parentUuid": "97db8f05_16fe3c74",
+      "revId": "f9dc62495dc2f7858f309ea5827013177109f78b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "97db8f05_562cc442",
         "filename": "drivers/clk/qcom/clk-rpm.c",
         "patchSetId": 2
@@ -36,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "37690307_1b41e35c",
+        "filename": "drivers/clk/qcom/clk-rpm.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1119484
+      },
+      "writtenOn": "2015-01-29T11:24:00Z",
+      "side": 1,
+      "message": "It is expected to enable clock before set_rate() so changing ret value to -EPERM",
+      "parentUuid": "97db8f05_562cc442",
+      "revId": "f9dc62495dc2f7858f309ea5827013177109f78b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3794a3fe_63633603",
         "filename": "drivers/clk/qcom/clk-rpm.c",
         "patchSetId": 2
@@ -47,6 +83,24 @@
       "writtenOn": "2015-01-28T18:18:45Z",
       "side": 1,
       "message": "remove extra blank line before brace.",
+      "revId": "f9dc62495dc2f7858f309ea5827013177109f78b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "37690307_7b361714",
+        "filename": "drivers/clk/qcom/clk-rpm.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1119484
+      },
+      "writtenOn": "2015-01-29T11:24:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3794a3fe_63633603",
       "revId": "f9dc62495dc2f7858f309ea5827013177109f78b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
