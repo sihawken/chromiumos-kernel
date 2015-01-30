@@ -640,6 +640,16 @@
 		reg = <0x18149200 0x200>;
 	};
 
+	uccp: uccp@18480000 {
+		compatible = "img,pistachio-uccp";
+		reg = <0x18480000 0x3E800>, <0x1A000000 0x00066CC0>;
+		reg-names = "uccp_core_base", "uccp_pkd_gram_base";
+		interrupts = <GIC_SHARED 67 IRQ_TYPE_LEVEL_HIGH>;
+		interrupt-names = "uccpirq";
+		clocks = <&clk_core CLK_RPU_CORE>, <&clk_core CLK_RPU_V>, <&clk_core CLK_RPU_L>, <&clk_core CLK_RPU_SLEEP>, <&clk_core CLK_WIFI_PLL_GATE>, <&clk_core CLK_WIFI_ADC>, <&clk_core CLK_WIFI_DAC>;
+		clock-names = "rpu_core", "rpu_v", "rpu_l", "rpu_sleep", "wifi_pll", "wifi_adc", "wifi_dac";
+	};
+
 	gic: interrupt-controller@1bdc0000 {
 		compatible = "mti,gic";
 		reg = <0x1bdc0000 0x20000>;
