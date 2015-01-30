@@ -9,6 +9,8 @@
 
 /dts-v1/;
 
+/memreserve/ 0x0 0x400000;
+
 #include "pistachio.dtsi"
 
 / {
