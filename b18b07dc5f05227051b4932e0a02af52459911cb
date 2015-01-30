@@ -2,6 +2,52 @@
   "comments": [
     {
       "key": {
+        "uuid": "b7ea53ed_71305814",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-01-30T10:14:24Z",
+      "side": 1,
+      "message": "Let\u0027s duplicate these in the tracker, and just use one bug here for all patches in this series that fix \"hdmi hpd irq fails after suspend/resume\":\n\n BUG\u003dchrome-os-partner:35752",
+      "range": {
+        "startLine": 18,
+        "startChar": 4,
+        "endLine": 18,
+        "endChar": 99
+      },
+      "revId": "b18b07dc5f05227051b4932e0a02af52459911cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b7ea53ed_512d54b8",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-01-30T10:14:24Z",
+      "side": 1,
+      "message": "Please also test:\n\nTEST\u003djerry board, unplug hdmi -\u003e suspend -\u003e resume -\u003e plug_hdmi",
+      "range": {
+        "startLine": 19,
+        "startChar": 0,
+        "endLine": 19,
+        "endChar": 63
+      },
+      "revId": "b18b07dc5f05227051b4932e0a02af52459911cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1705dffd_bcebc17c",
         "filename": "include/drm/drm_crtc.h.rej",
         "patchSetId": 2
