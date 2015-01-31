@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b7217333_1f3ecb07",
+        "filename": "drivers/cpufreq/cpufreq-cpu0.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2015-01-31T21:17:25Z",
+      "side": 1,
+      "message": "As far as I can see cpu0_set_target() is called only from __cpufreq_driver_target() which is always invoked while holding policy-\u003erwsem for writing, so I am not sure what this new mutex buys us.",
+      "revId": "068a84b8f7a967a55d5d285b22035d1bdaa56c6b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
