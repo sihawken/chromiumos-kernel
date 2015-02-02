@@ -16,6 +16,24 @@
       "revId": "068a84b8f7a967a55d5d285b22035d1bdaa56c6b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "97e9cf2d_2006aa41",
+        "filename": "drivers/cpufreq/cpufreq-cpu0.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1114394
+      },
+      "writtenOn": "2015-02-02T03:37:50Z",
+      "side": 1,
+      "message": "I think the thermal will request a cpufreq changing, it would call cpufreq_update_policy-\u003ecpufreq_set_policy-\u003ecpufreq_governor_interactive, with CPUFREQ_GOV_LIMITS this event-\u003e__cpufreq_driver_target. and here we have no policy-\u003erwsem lock.",
+      "parentUuid": "b7217333_1f3ecb07",
+      "revId": "068a84b8f7a967a55d5d285b22035d1bdaa56c6b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
