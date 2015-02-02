@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "17515fa8_c296465d",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_vop.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-02-02T08:53:45Z",
+      "side": 1,
+      "message": "I would call this:\n \n enable_lock",
+      "range": {
+        "startLine": 108,
+        "startChar": 14,
+        "endLine": 108,
+        "endChar": 24
+      },
+      "revId": "82092abc6fbfe7745f7a7eda32ae88d584e3fc45",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "37f0230f_3df24f75",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_vop.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 465,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-02-02T08:53:45Z",
+      "side": 1,
+      "message": "You put the locking in dmps().  That is convenient, but has two disadvantages:\n\n(a) it isn\u0027t obvious that the lock is held here in vop_enable() or in vop_disable(), and\n\n(b) the lock is held longer than necessary (especially in the disable case)\n\nSo, perhaps:\n\n   mutex_lock(\u0026vop-\u003edpms_mutex);\n   if (vop-\u003eis_enabled) {\n     mutex_unlock(\u0026vop-\u003edpms_mutex);  \n     return;\n   }\n \n   /* do stuff that can fail ...\n   if (*fail*) {\n     goto err_*;\n   }\n     \n   vop-\u003eis_enabled \u003d false;\n   mutex_unlock(\u0026vop-\u003edpms_mutex);\n\n   /* do stuff that cannot fail */    \n\n   return;\n\n err_*:\n   /* cleanup */\n   mutex_unlock(\u0026vop-\u003edpms_mutex);\n }",
+      "range": {
+        "startLine": 464,
+        "startChar": 0,
+        "endLine": 465,
+        "endChar": 9
+      },
+      "revId": "82092abc6fbfe7745f7a7eda32ae88d584e3fc45",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "17515fa8_22584a3e",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_vop.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 529,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-02-02T08:53:45Z",
+      "side": 1,
+      "message": "At disable, the mutex becomes even simpler:\n\n   mutex_lock(\u0026vop-\u003edpms_mutex);\n   if (!vop-\u003eis_enabled) {\n     mutex_unlock(\u0026vop-\u003edpms_mutex);  \n     return;\n   }\n   vop-\u003eis_enabled \u003d false;\n   mutex_unlock(\u0026vop-\u003edpms_mutex);  \n\n   // wait for pending stuff to complete...\n   // turn stuff off...",
+      "range": {
+        "startLine": 528,
+        "startChar": 0,
+        "endLine": 529,
+        "endChar": 9
+      },
+      "revId": "82092abc6fbfe7745f7a7eda32ae88d584e3fc45",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "17515fa8_e297c25a",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_vop.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1254,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-02-02T08:53:45Z",
+      "side": 1,
+      "message": "I believe calls to dmc_notify() are asynchronous to vop_enable() / vop_disable(), so this would be possible:\n \n  Thread 1              Thread 2\n  vop_disable()         dmc_notify()\n  mutex_lock() \n                        mutex_lock() \u003c- waits\n  turn off vop\n  dmc_put()\n  mutex_unlock()\n                        WARN_ON(!vop-\u003eenabled)\n                        wait_for_completion(\u0026vop-\u003edmc_completion) \u003c- wait forever\n  \n\nSo don\u0027t use WARN_ON(), since it is an expected condition; just exit with NOTIFY_STOP:\n\n  mutex_lock(vop-\u003eenable_lock)\n \n  if (!vop-\u003eis_enabled) {\n    mutex_unlock();\n    return NOTIFY_STOP;\n  }\n\n  /* wait_for_dmc_completion */\n\n  \n  mutex_unlock(vop-\u003eenable_lock);\n  return NOTIFY_STOP;",
+      "range": {
+        "startLine": 1254,
+        "startChar": 1,
+        "endLine": 1254,
+        "endChar": 27
+      },
+      "revId": "82092abc6fbfe7745f7a7eda32ae88d584e3fc45",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
