@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b7db33ac_8964f9b1",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2015-02-02T22:54:28Z",
+      "side": 1,
+      "message": "comments:\n\"Milestone 1\" means nothing to me. Is this defined someplace?\n\nTitle is redundant. please shorten this to:\n    drivers: nss-gmac: update to coconut_fc1\n\n  coconut_fc1 is the same as master right now and the URL should be in the commit message:\n    https://www.codeaurora.org/cgit/quic/qsdk/oss/lklm/nss-gmac/log/?h\u003drelease/coconut_fc1\n\nPlease also include the SHA1 of the LAST commit taken from the original branch. This commit essentially squashes changes applied to oss/lklm/nss-gmac git tree. (I think it\u0027s e055f8ba50b1a26d7f534fdf0624237ea7c0e1f8 but you\u0027ll know better than I).\n\n(BTW, is \"lklm\" intentional or is that a dyslexic typo?  vs lkml)\n\nThis commit changes almost 4000 lines of code. This Commit message needs to summarize those changes as a series of one liners.  I\u0027m not worried about CL\u0027s that change cosmetics: Just say \"lots of white space changes to conform to kernel coding style\". I want a list major bug fixes and major features that were added (e.g. support new HW or filter types, performance fixes, etc).\n\nThis comment needs to justify adding these kind of massive code dumps from Qualcom into a product that Google will soon need to start \"stabilizing\" (ie restrict more heavily what can go in.)",
+      "revId": "321459d093f0a93a606381d4f298dedfe2c4e5ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "77d53b78_87f226f6",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2015-02-02T22:54:28Z",
+      "side": 1,
+      "message": "I sure hope you did more than just boot.\n\nCan you please list what you did to verify the nss-gmac is still working correctly?\n\nA series of command lines on either peer or the DUT (device under test) and what output to expect would be sufficient.",
+      "revId": "321459d093f0a93a606381d4f298dedfe2c4e5ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
