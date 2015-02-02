@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "57f3d71a_fe8bc103",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_vop.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1261,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-02-02T04:04:35Z",
+      "side": 1,
+      "message": "disable irq and unlock mutex",
+      "range": {
+        "startLine": 1261,
+        "startChar": 2,
+        "endLine": 1261,
+        "endChar": 20
+      },
+      "revId": "8057bedbeec2b4817896ee4850fa4a3478c07771",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
