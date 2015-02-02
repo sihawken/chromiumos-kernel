@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d7d6e781_4a0033a3",
+        "filename": "drivers/mtd/spi-nand/spi-nand-device.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1107994
+      },
+      "writtenOn": "2015-02-02T21:24:17Z",
+      "side": 1,
+      "message": "Naming bikeshedding: I\u0027d read cmd_addr as the addr of the cmd, not the concatenation of addr and cmd. What if you call this whole thing cmd, with the addr being logically part of the command?",
+      "revId": "2218bd6f0c7b5dabd7e6cd1f5fb6c5e1b5dc7329",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b7db33ac_c948b172",
+        "filename": "drivers/mtd/spi-nand/spi-nand-device.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 1107994
+      },
+      "writtenOn": "2015-02-02T21:24:17Z",
+      "side": 1,
+      "message": "I think it\u0027d be easier to read the code if this were above the definition of the struct fields in spi_nand_device_cmd.",
+      "revId": "2218bd6f0c7b5dabd7e6cd1f5fb6c5e1b5dc7329",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
