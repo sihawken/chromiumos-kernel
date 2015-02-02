@@ -3934,28 +3934,6 @@ static void le_scan_restart_work(struct work_struct *work)
 		BT_ERR("Restart LE scan request failed: err %d", err);
 }
 
-/* Copy the Identity Address of the controller.
- *
- * If the controller has a public BD_ADDR, then by default use that one.
- * If this is a LE only controller without a public address, default to
- * the static random address.
- *
- * For debugging purposes it is possible to force controllers with a
- * public address to use the static random address instead.
- */
-void hci_copy_identity_address(struct hci_dev *hdev, bdaddr_t *bdaddr,
-			       u8 *bdaddr_type)
-{
-	if (test_bit(HCI_FORCE_STATIC_ADDR, &hdev->dbg_flags) ||
-	    !bacmp(&hdev->bdaddr, BDADDR_ANY)) {
-		bacpy(bdaddr, &hdev->static_addr);
-		*bdaddr_type = ADDR_LE_DEV_RANDOM;
-	} else {
-		bacpy(bdaddr, &hdev->bdaddr);
-		*bdaddr_type = ADDR_LE_DEV_PUBLIC;
-	}
-}
-
 static void set_random_addr(struct hci_request *req, bdaddr_t *rpa)
 {
 	struct hci_dev *hdev = req->hdev;
@@ -4048,6 +4026,28 @@ int hci_update_random_address(struct hci_request *req, bool require_privacy,
 	*own_addr_type = ADDR_LE_DEV_PUBLIC;
 
 	return 0;
+}
+
+/* Copy the Identity Address of the controller.
+ *
+ * If the controller has a public BD_ADDR, then by default use that one.
+ * If this is a LE only controller without a public address, default to
+ * the static random address.
+ *
+ * For debugging purposes it is possible to force controllers with a
+ * public address to use the static random address instead.
+ */
+void hci_copy_identity_address(struct hci_dev *hdev, bdaddr_t *bdaddr,
+			       u8 *bdaddr_type)
+{
+	if (test_bit(HCI_FORCE_STATIC_ADDR, &hdev->dbg_flags) ||
+	    !bacmp(&hdev->bdaddr, BDADDR_ANY)) {
+		bacpy(bdaddr, &hdev->static_addr);
+		*bdaddr_type = ADDR_LE_DEV_RANDOM;
+	} else {
+		bacpy(bdaddr, &hdev->bdaddr);
+		*bdaddr_type = ADDR_LE_DEV_PUBLIC;
+	}
 }
 
 /* Alloc HCI device */
