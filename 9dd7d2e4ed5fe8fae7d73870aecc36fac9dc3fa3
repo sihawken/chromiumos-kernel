@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "17723f91_f4ebb8b6",
+        "filename": "arch/mips/boot/dts/pistachio_bub.dts",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1117915
+      },
+      "writtenOn": "2015-02-03T15:03:34Z",
+      "side": 1,
+      "message": "Are you sure this is large enough for the RPU needs?",
+      "range": {
+        "startLine": 13,
+        "startChar": 17,
+        "endLine": 13,
+        "endChar": 25
+      },
+      "revId": "9dd7d2e4ed5fe8fae7d73870aecc36fac9dc3fa3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
