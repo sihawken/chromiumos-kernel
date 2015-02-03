@@ -22,6 +22,75 @@
       "revId": "630277a4857574cdc8378d116ce418011a12f9a4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "378ca3b9_c6e1b8da",
+        "filename": "drivers/gpu/drm/bridge/dw_hdmi.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 1752,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-02-03T09:50:16Z",
+      "side": 1,
+      "message": "is any of this necessary?\n\nMaybe just do:\n\n\t/* Disable all interrupts */\n\thdmi_writeb(hdmi, ~0, HDMI_IH_MUTE_PHY_STAT0);\n\n\nBut wrap it in a new function that can be called here and in dw_hdmi_unbind().",
+      "range": {
+        "startLine": 1741,
+        "startChar": 0,
+        "endLine": 1752,
+        "endChar": 42
+      },
+      "revId": "630277a4857574cdc8378d116ce418011a12f9a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "975e2ffc_18022537",
+        "filename": "drivers/gpu/drm/bridge/dw_hdmi.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 1773,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-02-03T09:50:16Z",
+      "side": 1,
+      "message": "doesn\u0027t this duplicate dw_hdmi_fb_registered ?",
+      "range": {
+        "startLine": 1767,
+        "startChar": 0,
+        "endLine": 1773,
+        "endChar": 61
+      },
+      "revId": "630277a4857574cdc8378d116ce418011a12f9a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "378ca3b9_26f89c84",
+        "filename": "drivers/gpu/drm/bridge/dw_hdmi.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 1776,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-02-03T09:50:16Z",
+      "side": 1,
+      "message": "Wrap this in a function, and use the same helper here and in dw_hdmi_bind().\n\n\t/* Unmute interrupts */\n\thdmi_writeb(hdmi, ~HDMI_IH_PHY_STAT0_HPD, HDMI_IH_MUTE_PHY_STAT0);",
+      "range": {
+        "startLine": 1775,
+        "startChar": 0,
+        "endLine": 1776,
+        "endChar": 67
+      },
+      "revId": "630277a4857574cdc8378d116ce418011a12f9a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
