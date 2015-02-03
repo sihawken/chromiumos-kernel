@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "97854f8c_c686167d",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_vop.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 468,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-02-03T05:49:11Z",
+      "side": 1,
+      "message": "goto err_unlock;",
+      "range": {
+        "startLine": 466,
+        "startChar": 0,
+        "endLine": 468,
+        "endChar": 2
+      },
+      "revId": "7de7619dce64e1c86574fc8c5e4cb12ed4a5fa4b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f795abbd_fbf2cf24",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_vop.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 579,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-02-03T05:49:11Z",
+      "side": 1,
+      "message": "This can be removed now.",
+      "range": {
+        "startLine": 572,
+        "startChar": 0,
+        "endLine": 579,
+        "endChar": 2
+      },
+      "revId": "7de7619dce64e1c86574fc8c5e4cb12ed4a5fa4b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
