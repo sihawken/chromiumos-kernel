@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "57caf7de_095bed3d",
+        "filename": "net/wireless-3.8/nl80211.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 9441,
+      "author": {
+        "id": 1002970
+      },
+      "writtenOn": "2015-02-03T08:11:29Z",
+      "side": 1,
+      "message": "should probably be j+1 since 0 is typically deemed an invalid index",
+      "revId": "1947fb4002d0c6f1d36dac5cea35491c52e5e547",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
