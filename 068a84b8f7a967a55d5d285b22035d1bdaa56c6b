@@ -34,6 +34,24 @@
       "revId": "068a84b8f7a967a55d5d285b22035d1bdaa56c6b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "dc10cc40_40d60281",
+        "filename": "drivers/cpufreq/cpufreq-cpu0.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2015-02-03T22:24:02Z",
+      "side": 1,
+      "message": "To better understand what is racing with what, can you please change the code to do:\n\nattempt \u003d 1;\nwhile (!mutex_trylock(\u0026cpufreq_cpu0_lock)) {\n        if (attempt++ \u003d\u003d 1)\n                WARN_ON(1);\n        udelay(50);\n}\n\nand see what different stack traces you observe.",
+      "parentUuid": "97e9cf2d_2006aa41",
+      "revId": "068a84b8f7a967a55d5d285b22035d1bdaa56c6b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
