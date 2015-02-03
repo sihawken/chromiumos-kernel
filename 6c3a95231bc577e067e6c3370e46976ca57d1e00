@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f74dab10_35fc00c6",
+        "filename": "drivers/net/ethernet/atheros/nss-gmac/Makefile",
+        "patchSetId": 1
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1000945
+      },
+      "writtenOn": "2015-02-03T20:27:52Z",
+      "side": 0,
+      "message": "Why was the copyright statement removed?",
+      "revId": "6c3a95231bc577e067e6c3370e46976ca57d1e00",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
