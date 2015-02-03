@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "dc10cc40_8e68cb0e",
+        "filename": "drivers/dma/pl330.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1088,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2015-02-03T23:33:58Z",
+      "side": 1,
+      "message": "If req-\u003er is available (non-zero), dump a few of those fields too?\n\nA few fields from pl330_req (without underscore prefix) would be interesting: token and symbol lookup of *xfer_cb()",
+      "revId": "059d430439a8954fc60753604e635583412a8799",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
