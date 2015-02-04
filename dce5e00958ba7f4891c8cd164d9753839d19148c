@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9cdbb405_70d1d086",
+        "filename": "Documentation/devicetree/bindings/net/marvell-bluetooth-sd8xxx.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2015-02-04T19:16:27Z",
+      "side": 1,
+      "message": "No, definitely not. this is not how a gpio is specified in the device tree.\n\nI also propose calling it \"wakeup-gpio\" or some such.",
+      "revId": "dce5e00958ba7f4891c8cd164d9753839d19148c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5cc5bc22_eeff1fba",
+        "filename": "Documentation/devicetree/bindings/net/marvell-bluetooth-sd8xxx.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2015-02-04T19:16:27Z",
+      "side": 1,
+      "message": "Device tree is expected to describe the hardware (or at least system properties). Motivating a property with \"this is how long the driver will sleep\" isn\u0027t correct.\n\nWhat is this delay for? Is it a wakeup latency for the card? How is the handshake handled? Please elaborate, you shouldn\u0027t have to read the driver to understand the binding doc.",
+      "revId": "dce5e00958ba7f4891c8cd164d9753839d19148c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9cdbb405_509a8cdd",
+        "filename": "drivers/bluetooth/btmrvl_main.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 514,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2015-02-04T19:16:27Z",
+      "side": 1,
+      "message": "There are OF primitives to read and parse a GPIO specifier, please use those.",
+      "revId": "dce5e00958ba7f4891c8cd164d9753839d19148c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7ce0c0af_8f753565",
+        "filename": "drivers/bluetooth/btmrvl_main.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 545,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2015-02-04T19:16:27Z",
+      "side": 1,
+      "message": "Seems like poor naming. It isn\u0027t just checking the DT, it\u0027s reading calibration data and downloading it to the card.",
+      "revId": "dce5e00958ba7f4891c8cd164d9753839d19148c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
