@@ -16,6 +16,24 @@
       "revId": "059d430439a8954fc60753604e635583412a8799",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3c4f2880_e5bf563b",
+        "filename": "drivers/dma/pl330.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1088,
+      "author": {
+        "id": 1000153
+      },
+      "writtenOn": "2015-02-04T02:39:38Z",
+      "side": 1,
+      "message": "done: although in my testing r was NULL:\n\u003c5\u003e[  500.964226] pl330_update setting thrd-\u003ereq[0].mc_cpu f0062200 to NULL\n\u003c6\u003e[  500.964240] crbug.com/409221 dump:\n\u003c6\u003e[  500.964240]        idx 0\n\u003c6\u003e[  500.964240]        thrd ef23d838\n\u003c6\u003e[  500.964255]        thrd: id 1 ev 1 free 0 lstenq 0 req_running 0 dmac ef097e00\n\u003c6\u003e[  500.964265]        req: mc_bus 0x6f253200 mc_len 0x24 r\u003d  (null)\n\u003c1\u003e[  500.964284] Unable to handle kernel NULL pointer dereference at virtual address 00000000",
+      "parentUuid": "dc10cc40_8e68cb0e",
+      "revId": "059d430439a8954fc60753604e635583412a8799",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
