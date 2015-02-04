@@ -16,6 +16,24 @@
       "revId": "5c223003afe42dcd5f97f62c5ca7478c22836ade",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3c4f2880_a5483eec",
+        "filename": "drivers/gpu/drm/i915/intel_panel.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 560,
+      "author": {
+        "id": 1002983
+      },
+      "writtenOn": "2015-02-04T02:22:29Z",
+      "side": 1,
+      "message": "I think the common backlight code already has this: see backlight_resume in drivers/video/backlight/backlight.c.  The problem is that the intel panel always tries to set the backlight on resume, which is why we need this here.  Otherwise the screen flashes for a split second while the backlight is turned on by this code and then turned off later in the common backlight code.",
+      "parentUuid": "3c4f2880_45e4eab1",
+      "revId": "5c223003afe42dcd5f97f62c5ca7478c22836ade",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
