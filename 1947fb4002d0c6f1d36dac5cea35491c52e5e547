@@ -34,6 +34,24 @@
       "revId": "1947fb4002d0c6f1d36dac5cea35491c52e5e547",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fc48307a_e65400bf",
+        "filename": "net/wireless-3.8/nl80211.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 9441,
+      "author": {
+        "id": 1002970
+      },
+      "writtenOn": "2015-02-04T14:54:46Z",
+      "side": 1,
+      "message": "yeah, 0 is only invalid when useed with nla_parse()",
+      "parentUuid": "dce7ec92_c27fc291",
+      "revId": "1947fb4002d0c6f1d36dac5cea35491c52e5e547",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
