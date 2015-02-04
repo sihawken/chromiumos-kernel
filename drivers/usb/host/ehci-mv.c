@@ -16,6 +16,7 @@
 #include <linux/err.h>
 #include <linux/usb/otg.h>
 #include <linux/platform_data/mv_usb.h>
+#include <linux/of.h>
 
 #define CAPLENGTH_MASK         (0xff)
 
@@ -36,6 +37,99 @@ struct ehci_hcd_mv {
 	struct clk *clk;
 };
 
+
+#define PHY_PLL0  0
+#define   PLL_READY_SHIFT 31
+#define   REFDIV_SHIFT 0
+#define   REFDIV_MASK 0x7f
+#define   FBDIV_SHIFT 16
+#define   FBDIV_MASK 0x1ff
+#define   SEL_LPFR_SHIFT 28
+#define   SEL_LPFR_MASK  0x3
+
+#define PHY_PLL1  4
+#define   PU_PLL         (1 << 0)
+#define   PU_PLL_BY_REG  (1 << 1)
+#define   PLL_SUSPEND_EN (1 << 3)
+
+#define CAL_CNTL  8
+#define   IMPCAL_START  (1 << 13)
+#define   PLLCAL_START  (1 << 22)
+#define   IMPCAL_DONE   (1 << 23)
+#define   PLLCAL_DONE   (1 << 31)
+
+#define TX_CCR0  0xc
+#define   PU_ANA        (1 << 24)
+#define   PU_BY_REG     (1 << 25)
+
+#define RX_CC1   0x18
+#define   REG_SQCAL_START (1 << 4)
+#define   REG_SQCAL_DONE  (1 << 31)
+
+#define DIG_CR_0 0x1c
+#define   PLL_LOCK_BYPASS (1 << 7)
+
+static int mv_phy_init(void __iomem *reg) {
+	u32 val;
+
+	val = readl(reg + PHY_PLL0);
+	val &= ~(SEL_LPFR_MASK << SEL_LPFR_SHIFT);
+	val |= (0 << SEL_LPFR_SHIFT);
+	val &= ~(FBDIV_MASK << FBDIV_SHIFT);
+	val |= (96 << FBDIV_SHIFT);
+	val &= ~(REFDIV_MASK << REFDIV_SHIFT);
+	val |= (5 << REFDIV_SHIFT);
+	writel(val, reg + PHY_PLL0);
+
+	val = readl(reg + DIG_CR_0);
+	val |= PLL_LOCK_BYPASS;
+	writel(val, reg + DIG_CR_0);
+
+	val = readl(reg + PHY_PLL1);
+	val &= ~PLL_SUSPEND_EN;
+	val |= PU_PLL_BY_REG;
+	writel(val, reg + PHY_PLL1);
+
+	val = readl(reg + PHY_PLL1);
+	val |= PU_PLL;
+	writel(val, reg + PHY_PLL1);
+
+	msleep(1);
+	val = readl(reg + CAL_CNTL);
+	val &= ~(PLLCAL_START | IMPCAL_START);
+	writel(val, reg + CAL_CNTL);
+
+	msleep(1);
+	val = readl(reg + CAL_CNTL);
+	val |= (PLLCAL_START | IMPCAL_START);
+	writel(val, reg + CAL_CNTL);
+
+	msleep(1);
+	val = readl(reg + RX_CC1);
+	val &= ~REG_SQCAL_START;
+	writel(val, reg + RX_CC1);
+
+	msleep(1);
+	val = readl(reg + RX_CC1);
+	val |= REG_SQCAL_START;
+	writel(val, reg + RX_CC1);
+
+	while ((readl(reg + CAL_CNTL) & (PLLCAL_DONE | IMPCAL_DONE)) != (PLLCAL_DONE | IMPCAL_DONE));
+	while ((readl(reg + RX_CC1) & REG_SQCAL_DONE) == 0);
+
+	while ((readl(reg + PHY_PLL0) & (1 << PLL_READY_SHIFT)) == 0);
+
+	val = readl(reg + TX_CCR0);
+	val |= (PU_BY_REG | PU_ANA);
+	writel(val, reg + TX_CCR0);
+
+	val = readl(reg + 0x40 + TX_CCR0);
+	val |= (PU_BY_REG | PU_ANA);
+	writel(val, reg + 0x40 + TX_CCR0);
+
+	return 0;
+}
+
 static void ehci_clock_enable(struct ehci_hcd_mv *ehci_mv)
 {
 	clk_prepare_enable(ehci_mv->clk);
@@ -48,10 +142,10 @@ static void ehci_clock_disable(struct ehci_hcd_mv *ehci_mv)
 
 static int mv_ehci_enable(struct ehci_hcd_mv *ehci_mv)
 {
-	int retval;
-
 	ehci_clock_enable(ehci_mv);
 	if (ehci_mv->pdata->phy_init) {
+		int retval;
+
 		retval = ehci_mv->pdata->phy_init(ehci_mv->phy_regs);
 		if (retval)
 			return retval;
@@ -129,6 +223,41 @@ static const struct hc_driver mv_ehci_hc_driver = {
 	.bus_resume = ehci_bus_resume,
 };
 
+static int mv_ehci_parse_dt(struct platform_device *pdev,
+				struct ehci_hcd_mv *ehci_mv, struct mv_usb_platform_data **plat_data)
+{
+	struct mv_usb_platform_data *pdata;
+	struct device_node *np = pdev->dev.of_node;
+	int ret;
+
+	if(!np)
+		return 1;
+
+	ehci_mv->clk = devm_kzalloc(&pdev->dev,
+		sizeof(struct clk *), GFP_KERNEL);
+	if (ehci_mv->clk == NULL)
+		return -ENOMEM;
+
+	ehci_mv->clk = clk_get(&pdev->dev, NULL);
+	if (IS_ERR(ehci_mv->clk))
+		return PTR_ERR(ehci_mv->clk);
+
+	pdata = devm_kzalloc(&pdev->dev, sizeof(*pdata), GFP_KERNEL);
+	if (pdata == NULL)
+		return -ENOMEM;
+
+	ret = of_property_read_u32(np, "mode", &pdata->mode);
+	if (ret)
+		return ret;
+
+	if (!of_property_read_bool(np, "disable-phy"))
+		pdata->phy_init = mv_phy_init;
+
+	*plat_data = pdata;
+
+	return 0;
+}
+
 static int mv_ehci_probe(struct platform_device *pdev)
 {
 	struct mv_usb_platform_data *pdata = dev_get_platdata(&pdev->dev);
@@ -139,13 +268,15 @@ static int mv_ehci_probe(struct platform_device *pdev)
 	int retval = -ENODEV;
 	u32 offset;
 
-	if (!pdata) {
-		dev_err(&pdev->dev, "missing platform_data\n");
-		return -ENODEV;
-	}
-
 	if (usb_disabled())
 		return -ENODEV;
+
+	/* Device tree probed devices don't currently set dma_mask.
+	Set it here for now until there's a better option.*/
+	if(!pdev->dev.dma_mask)
+		pdev->dev.dma_mask = &pdev->dev.coherent_dma_mask;
+	if (!pdev->dev.coherent_dma_mask)
+		pdev->dev.coherent_dma_mask = DMA_BIT_MASK(32);
 
 	hcd = usb_create_hcd(&mv_ehci_hc_driver, &pdev->dev, "mv ehci");
 	if (!hcd)
@@ -156,6 +287,18 @@ static int mv_ehci_probe(struct platform_device *pdev)
 		dev_err(&pdev->dev, "cannot allocate ehci_hcd_mv\n");
 		retval = -ENOMEM;
 		goto err_put_hcd;
+	}
+
+	if (pdev->dev.of_node) {
+		retval = mv_ehci_parse_dt(pdev, ehci_mv, &pdata);
+		if (retval) {
+			dev_err(&pdev->dev, "error parsing device tree\n");
+			return retval;
+		}
+	}
+	else if (!pdata) {
+		dev_err(&pdev->dev, "missing platform_data\n");
+		return -ENODEV;
 	}
 
 	platform_set_drvdata(pdev, ehci_mv);
@@ -184,7 +327,7 @@ static int mv_ehci_probe(struct platform_device *pdev)
 		goto err_put_hcd;
 	}
 
-	r = platform_get_resource_byname(pdev, IORESOURCE_MEM, "capregs");
+	r = platform_get_resource(pdev, IORESOURCE_MEM, 0);
 	if (!r) {
 		dev_err(&pdev->dev, "no I/O memory resource defined\n");
 		retval = -ENODEV;
@@ -326,13 +469,21 @@ static void mv_ehci_shutdown(struct platform_device *pdev)
 		hcd->driver->shutdown(hcd);
 }
 
+static struct of_device_id mv_ehci_dt_ids[] = {
+	{ .compatible = "mrvl,mv-ehci" },
+	{}
+};
+MODULE_DEVICE_TABLE(of, mv_ehci_dt_ids);
+
 static struct platform_driver ehci_mv_driver = {
 	.probe = mv_ehci_probe,
 	.remove = mv_ehci_remove,
 	.shutdown = mv_ehci_shutdown,
 	.driver = {
 		   .name = "mv-ehci",
+		   .owner = THIS_MODULE,
 		   .bus = &platform_bus_type,
+		   .of_match_table = mv_ehci_dt_ids,
 		   },
 	.id_table = ehci_id_table,
 };

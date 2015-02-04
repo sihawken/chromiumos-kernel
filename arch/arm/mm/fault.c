@@ -548,6 +548,11 @@ do_DataAbort(unsigned long addr, unsigned int fsr, struct pt_regs *regs)
 	const struct fsr_info *inf = fsr_info + fsr_fs(fsr);
 	struct siginfo info;
 
+	if (fsr == 0xc06) {
+		printk(KERN_EMERG "FIX ignoring exception 0xc06 addr=%lx %s:%d\n\n", addr, current->comm, current->pid);
+		return;
+	}
+
 	if (!inf->fn(addr, fsr & ~FSR_LNX_PF, regs))
 		return;
 

@@ -1,0 +1,43 @@
+/*
+ * Device Tree Include file for Marvell mv6220 SoC
+ *
+ * Contains definitions specific to the mv6220 SoC
+ */
+
+#include "regAddrs.h"
+#include "pegmatite.dtsi"
+
+/ {
+	model = "Marvell mv6220 SoC";
+	compatible = "marvell,mv6220", "marvell,pegmatite";
+
+	cpus {
+		#address-cells = <1>;
+		#size-cells = <0>;
+
+		cpu0: cpu@0 {
+			device_type = "cpu";
+			compatible = "arm,cortex-a53";
+			reg = <0x00ffff00>;
+		};
+	};
+
+	usb_host1: ehci@d4292100 {
+		compatible = "mrvl,mv-ehci", "usb-ehci";
+		reg = <0xd4292100 0x100>;
+		interrupts = <0 31 4>;
+		clocks = <&apbus_usb2a_clkgate>;
+		mode = <1>; /*0 = MV_USB_MODE_OTG  1 = MV_USB_MODE_HOST */
+		status = "disabled";
+	};
+
+	pegmatite-pcie@d42c0000 {
+		compatible = "marvell,pegmatite-pcie";
+		reg = <0xd42c0000 0x10000>,
+		      <0xd0780000 0x10000>;
+		pci_mem_space = <0x80000000>;
+		pci_mem_size = <0x10000000>;
+		interrupts = <0 20 4>;
+		status = "disabled";
+	};
+};

@@ -1905,10 +1905,11 @@ config FB_68328
 
 config FB_PXA168
 	tristate "PXA168/910 LCD framebuffer support"
-	depends on FB && (CPU_PXA168 || CPU_PXA910)
+	depends on FB && (CPU_PXA168 || CPU_PXA910 || ARCH_PEGMATITE)
 	select FB_CFB_FILLRECT
 	select FB_CFB_COPYAREA
 	select FB_CFB_IMAGEBLIT
+	select VIDEOMODE_HELPERS
 	---help---
 	  Frame buffer driver for the built-in LCD controller in the Marvell
 	  MMP processor.
@@ -2278,6 +2279,17 @@ config FB_VIRTUAL
 	  the vfb_enable=1 option.
 
 	  If unsure, say N.
+
+config FB_SHOGUN
+	bool
+	depends on SHOGUN
+        select FB_CFB_FILLRECT
+        select FB_CFB_COPYAREA
+        select FB_CFB_IMAGEBLIT
+        select VIDEOMODE_HELPERS
+	help
+	  This is a dummy (virtual) frame buffer device for the Shogun FPGA. 
+	  This is based on the pxa168fb driver and stripped of all HW access.
 
 config XEN_FBDEV_FRONTEND
 	tristate "Xen virtual frame buffer support"

@@ -98,8 +98,12 @@ static int ci_hdrc_imx_probe(struct platform_device *pdev)
 	struct ci_hdrc_platform_data pdata = {
 		.name		= "ci_hdrc_imx",
 		.capoffset	= DEF_CAPOFFSET,
+#ifdef CONFIG_ARCH_PEGMATITE
+		.flags		=  CI_HDRC_DISABLE_STREAMING,
+#else
 		.flags		= CI_HDRC_REQUIRE_TRANSCEIVER |
 				  CI_HDRC_DISABLE_STREAMING,
+#endif
 	};
 	int ret;
 	const struct of_device_id *of_id =

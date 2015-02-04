@@ -34,6 +34,7 @@
 #include <linux/clk.h>
 #include <linux/pm_runtime.h>
 #include <linux/acpi.h>
+#include <linux/of_device.h>
 
 #include <asm/io.h>
 #include <asm/irq.h>
@@ -168,12 +169,32 @@ static void lpss_ssp_cs_control(struct driver_data *drv_data, bool enable)
 	__lpss_ssp_write_priv(drv_data, SPI_CS_CONTROL, value);
 }
 
+static void pxa2xx_spi_cs_control(struct driver_data *drv_data, unsigned int val)
+{
+	if (val == PXA2XX_CS_ASSERT) {
+		write_SSCR0(read_SSCR0(drv_data->ioaddr) & ~SSCR0_FCTRL,
+			drv_data->ioaddr);
+		write_SSCR1(read_SSCR1(drv_data->ioaddr) | SSCR1_FEN,
+			drv_data->ioaddr);
+	} else if (val == PXA2XX_CS_DEASSERT) {
+		write_SSCR0(read_SSCR0(drv_data->ioaddr) | SSCR0_FCTRL,
+			drv_data->ioaddr);
+		write_SSCR1(read_SSCR1(drv_data->ioaddr) & ~SSCR1_FEN,
+			drv_data->ioaddr);
+	}
+}
+
 static void cs_assert(struct driver_data *drv_data)
 {
 	struct chip_data *chip = drv_data->cur_chip;
 
 	if (drv_data->ssp_type == CE4100_SSP) {
 		write_SSSR(drv_data->cur_chip->frm, drv_data->ioaddr);
+		return;
+	}
+
+	if (drv_data->ssp_type == PXA27x_PEGMATITE_SSP && !gpio_is_valid(chip->gpio_cs)) {
+		pxa2xx_spi_cs_control(drv_data, PXA2XX_CS_ASSERT);
 		return;
 	}
 
@@ -196,6 +217,11 @@ static void cs_deassert(struct driver_data *drv_data)
 
 	if (drv_data->ssp_type == CE4100_SSP)
 		return;
+
+	if (drv_data->ssp_type == PXA27x_PEGMATITE_SSP && !gpio_is_valid(chip->gpio_cs)) {
+		pxa2xx_spi_cs_control(drv_data, PXA2XX_CS_DEASSERT);
+		return;
+	}
 
 	if (chip->cs_control) {
 		chip->cs_control(PXA2XX_CS_DEASSERT);
@@ -413,6 +439,8 @@ static void reset_sccr1(struct driver_data *drv_data)
 	sccr1_reg = read_SSCR1(reg) & ~drv_data->int_cr1;
 	sccr1_reg &= ~SSCR1_RFT;
 	sccr1_reg |= chip->threshold;
+	if (drv_data->ssp_type == PXA27x_PEGMATITE_SSP)
+		sccr1_reg |= SSCR1_FEN;
 	write_SSCR1(sccr1_reg, reg);
 }
 
@@ -902,6 +930,21 @@ static int setup(struct spi_device *spi)
 			}
 
 			chip->frm = spi->chip_select;
+                } else if (drv_data->ssp_type == PXA27x_PEGMATITE_SSP) {
+			if (spi->master->cs_gpios && spi->chip_select < spi->master->num_chipselect) {
+				struct pxa2xx_spi_chip *info = NULL;
+
+				if (!spi->controller_data) {
+					spi->controller_data = kzalloc(sizeof(struct pxa2xx_spi_chip), GFP_KERNEL);
+					if (!spi->controller_data) {
+						dev_err(&spi->dev,
+							"failed setup: can't allocate controller_data\n");
+						return -ENOMEM;
+					}
+				}
+				info = (struct pxa2xx_spi_chip *)spi->controller_data;
+				info->gpio_cs = spi->master->cs_gpios[spi->chip_select];
+			}
 		} else
 			chip->gpio_cs = -1;
 		chip->enable_dma = 0;
@@ -1020,6 +1063,9 @@ static void cleanup(struct spi_device *spi)
 	if (drv_data->ssp_type != CE4100_SSP && gpio_is_valid(chip->gpio_cs))
 		gpio_free(chip->gpio_cs);
 
+	if (drv_data->ssp_type == PXA27x_PEGMATITE_SSP && spi->controller_data)
+		kfree(spi->controller_data);
+
 	kfree(chip);
 }
 
@@ -1089,6 +1135,85 @@ pxa2xx_spi_acpi_get_pdata(struct platform_device *pdev)
 }
 #endif
 
+#ifdef CONFIG_OF
+static const struct of_device_id pxa2xx_spi_of_dt_ids[] = {
+        { .compatible = "mrvl,pxa2xx-spi" },
+        {},
+};
+MODULE_DEVICE_TABLE(of, pxa2xx_spi_of_dt_ids);
+
+static struct pxa2xx_spi_master *
+pxa2xx_spi_dt_get_pdata(struct platform_device *pdev)
+{
+	const struct of_device_id *of_id =
+		of_match_device(pxa2xx_spi_of_dt_ids, &pdev->dev);
+	struct pxa2xx_spi_master *pdata;
+	struct ssp_device *ssp;
+	struct resource *res;
+	int ret;
+
+	if (!of_id) {
+		dev_err(&pdev->dev,
+		        "failed to find of_device_id\n");
+		return NULL;
+	}
+
+	pdata = devm_kzalloc(&pdev->dev, sizeof(*ssp), GFP_KERNEL);
+	if (!pdata) {
+		dev_err(&pdev->dev,
+			"failed to allocate memory for platform data\n");
+		return NULL;
+	}
+
+	res = platform_get_resource(pdev, IORESOURCE_MEM, 0);
+	if (!res)
+		return NULL;
+
+	ssp = &pdata->ssp;
+
+	ssp->phys_base = res->start;
+	ssp->mmio_base = devm_request_and_ioremap(&pdev->dev, res);
+	if (!ssp->mmio_base) {
+		dev_err(&pdev->dev, "failed to ioremap mmio_base\n");
+		return NULL;
+	}
+
+	ssp->clk = devm_clk_get(&pdev->dev, NULL);
+	if (IS_ERR(ssp->clk)) {
+		dev_err(&pdev->dev, "failed to get clock\n");
+		return NULL;
+	}
+
+	ssp->irq = platform_get_irq(pdev, 0);
+	if (!ssp->irq) {
+		dev_err(&pdev->dev, "Cannot get irq.");
+		return NULL;
+	}
+
+	ret = of_property_read_u32(pdev->dev.of_node, "ssp_type", &ssp->type);
+	if (ret) {
+		dev_dbg(&pdev->dev, "ssp_type not found. Defaulting to SSP_UNDEFINED.\n");
+		ssp->type = SSP_UNDEFINED;
+	}
+
+	ssp->pdev = pdev;
+
+	ssp->port_id = -1;
+
+	pdata->num_chipselect = 1;
+	pdata->rx_slave_id = -1;
+	pdata->tx_slave_id = -1;
+
+	ret = of_property_read_u8(pdev->dev.of_node, "enable_dma", &pdata->enable_dma);
+	if (ret) {
+		dev_dbg(&pdev->dev, "enable_dma not found. Defaulting to 0.\n");
+		pdata->enable_dma = 0;
+	}
+
+	return pdata;
+}
+#endif
+
 static int pxa2xx_spi_probe(struct platform_device *pdev)
 {
 	struct device *dev = &pdev->dev;
@@ -1100,7 +1225,11 @@ static int pxa2xx_spi_probe(struct platform_device *pdev)
 
 	platform_info = dev_get_platdata(dev);
 	if (!platform_info) {
+#ifdef CONFIG_ACPI
 		platform_info = pxa2xx_spi_acpi_get_pdata(pdev);
+#elif defined(CONFIG_OF)
+		platform_info = pxa2xx_spi_dt_get_pdata(pdev);
+#endif
 		if (!platform_info) {
 			dev_err(&pdev->dev, "missing platform data\n");
 			return -ENODEV;
@@ -1157,6 +1286,8 @@ static int pxa2xx_spi_probe(struct platform_device *pdev)
 	} else {
 		master->bits_per_word_mask = SPI_BPW_RANGE_MASK(4, 32);
 		drv_data->int_cr1 = SSCR1_TIE | SSCR1_RIE | SSCR1_TINTE;
+		if (drv_data->ssp_type == PXA27x_PEGMATITE_SSP)
+			drv_data->int_cr1 |= SSCR1_FEN;
 		drv_data->dma_cr1 = DEFAULT_DMA_CR1;
 		drv_data->clear_sr = SSSR_ROR | SSSR_TINT;
 		drv_data->mask_sr = SSSR_TINT | SSSR_RFS | SSSR_TFS | SSSR_ROR;
@@ -1203,6 +1334,11 @@ static int pxa2xx_spi_probe(struct platform_device *pdev)
 	tasklet_init(&drv_data->pump_transfers, pump_transfers,
 		     (unsigned long)drv_data);
 
+	pm_runtime_set_autosuspend_delay(&pdev->dev, 50);
+	pm_runtime_use_autosuspend(&pdev->dev);
+	pm_runtime_set_active(&pdev->dev);
+	pm_runtime_enable(&pdev->dev);
+
 	/* Register with the SPI framework */
 	platform_set_drvdata(pdev, drv_data);
 	status = devm_spi_register_master(&pdev->dev, master);
@@ -1210,11 +1346,6 @@ static int pxa2xx_spi_probe(struct platform_device *pdev)
 		dev_err(&pdev->dev, "problem registering spi master\n");
 		goto out_error_clock_enabled;
 	}
-
-	pm_runtime_set_autosuspend_delay(&pdev->dev, 50);
-	pm_runtime_use_autosuspend(&pdev->dev);
-	pm_runtime_set_active(&pdev->dev);
-	pm_runtime_enable(&pdev->dev);
 
 	return status;
 
@@ -1338,7 +1469,11 @@ static struct platform_driver driver = {
 		.name	= "pxa2xx-spi",
 		.owner	= THIS_MODULE,
 		.pm	= &pxa2xx_spi_pm_ops,
+#ifdef CONFIG_ACPI
 		.acpi_match_table = ACPI_PTR(pxa2xx_spi_acpi_match),
+#elif defined(CONFIG_OF)
+		.of_match_table = pxa2xx_spi_of_dt_ids,
+#endif
 	},
 	.probe = pxa2xx_spi_probe,
 	.remove = pxa2xx_spi_remove,

@@ -118,6 +118,71 @@
 
 #define MII_M1116R_CONTROL_REG_MAC	21
 
+#define MII_88E1518_EEE_BUF_CR1	0
+
+#define MII_88E1518_XMCR	13
+#define MII_88E1518_XMADR	14
+
+#define MII_88E1518_CSCR1	16
+#define MII_88E1518_CSCR1_DNSHIFT_CNT_MASK	0x7000
+#define MII_88E1518_CSCR1_DNSHIFT_CNT_SHIFT	12
+#define MII_88E1518_CSCR1_DNSHIFT_ENB		0x800
+
+#define MII_88E1518_MSCR1	16
+#define MII_88E1518_MSCR1_CLK125_DIS	BIT(1)
+
+#define MII_88E1518_MSCR2	21
+
+#define MII_88E1518_LED_FCR	16
+#define MII_LFCR_LED2(x)	((x) << 8)
+#define MII_LFCR_LED1(x)	((x) << 4)
+#define MII_LFCR_LED0(x)	((x) << 0)
+#define MII_88E1518_LFCR_LED2_DISABLE	8
+#define MII_88E1518_LFCR_LED1_ACT_BLINK	4
+#define MII_88E1518_LFCR_LED0_LINK		0
+
+#define MII_88E1518_LED_PCR	17
+#define MII_88E1518_LED_PCR_LED1_AL	(0 << 2)
+#define MII_88E1518_LED_PCR_LED0_AL	(0 << 0)
+
+#define MII_88E1518_LED_TCR	18
+#define MII_88E1518_LED_TCR_PS_170MS	(4 << 12)
+#define MII_88E1518_LED_TCR_BR_84MS		(1 << 8)
+
+#define MII_88E1518_ROICO	24
+#define MII_88E1518_ROICO_RESTART_CAL	BIT(15)
+#define MII_88E1518_ROICO_CAL_DONE		BIT(14)
+
+#define MII_88E1518_ROIT	25
+#define MII_88E1518_ROIT_CAL_TARG_MASK		0x7
+#define MII_88E1518_ROIT_CAL_TARG_54_6_OHM	0x2
+
+#define MII_M3019_LED_PSR	22
+#define MII_M3019_LED_PSR_LINK		5
+#define MII_M3019_LED_PSR_ACT_BLINK	11
+
+#define MII_M3019_PLCR	24
+#define MII_M3019_PLCR_PS_170MS	(4 << 12)
+#define MII_M3019_PLCR_BR_84MS	(1 << 9)
+#define MII_M3019_PLCR_L1SS_100	(1 << 3)
+
+#define MII_M3019_PMLO	25
+#define MII_M3019_PMLO_LED0_ACTIVELOW	(0 << 12)
+#define MII_M3019_PMLO_LED1_ACTIVELOW	(0 << 13)
+
+#define MII_M3019_PHY_SCR2	28
+#define MII_M3019_PHY_SCR2_CLASS_A	(1 << 0)
+
+#define MII_M3019_TEST_MODE_SEL	29
+#define MII_M3019_TEST_MODE_SEL_OUTPUT_IMP_CAL_OVERRIDE	0xA
+#define MII_M3019_TEST_MODE_SEL_OUTPUT_IMP_TARGET		0xB
+
+#define MII_M3019_OICO	30
+#define MII_M3019_OICO_IMP_P_80_OHM	(0 << 4)
+#define MII_M3019_OICO_IMP_N_80_OHM	0
+#define MII_M3019_OICO_IMP_CALIBRATION_DONE		(1 << 14)
+#define MII_M3019_OICO_IMP_RESTART_CALIBRATION	(1 << 15)
+
 
 MODULE_DESCRIPTION("Marvell PHY driver");
 MODULE_AUTHOR("Andy Fleming");
@@ -212,6 +277,75 @@ static int marvell_config_aneg(struct phy_device *phydev)
 	}
 
 	return 0;
+}
+
+static ssize_t marvell_show_reg(struct device *dev, struct device_attribute *attr, char *buf) {
+	struct phy_device *phydev = container_of(dev, struct phy_device, dev);
+	unsigned int *reg = phydev->priv;
+	u16 value = 0;
+
+	value = phy_read(phydev, *reg);
+
+	return snprintf(buf, PAGE_SIZE, "0x%04x\n", value);
+}
+
+static ssize_t marvell_store_reg(struct device *dev, struct device_attribute *attr, const char *buf, size_t count) {
+	const char hex_chars[] = "0123456789xX";
+	struct phy_device *phydev = container_of(dev, struct phy_device, dev);
+	unsigned int *reg = phydev->priv;
+	size_t first_char = 0;
+	char *p_value = NULL;
+	char *p_end = NULL;
+	int err;
+	u16 value = 0;
+
+	first_char = strcspn(buf, hex_chars);
+	*reg = (u16)simple_strtoul(&buf[first_char], &p_value, 0);
+
+	/* buf contains garbage */
+	if ((*reg == 0) && (&buf[first_char] == p_value))
+		return count;
+
+	first_char = strcspn(p_value, hex_chars);
+	value = (u16)simple_strtoul(&p_value[first_char], &p_end, 0);
+
+	/* value is specified so this is a write */
+	if ((value != 0) || (&p_value[first_char] != p_end)) {
+		err = phy_write(phydev, 0x1d, value);
+		if (err < 0)
+			return err;
+	}
+
+	return count;
+}
+
+static DEVICE_ATTR(reg, (S_IRUSR | S_IWUSR), marvell_show_reg, marvell_store_reg);
+
+static int marvell_phy_probe(struct phy_device *phydev) {
+	int err;
+
+	phydev->priv = kmalloc(sizeof(unsigned int), GFP_KERNEL);
+	if (!phydev->priv)
+		return -ENOMEM;
+
+	err = device_create_file(&phydev->dev, &dev_attr_reg);
+	if (err) {
+		dev_err(&phydev->dev, "device_create_file failed. %d\n", err);
+	}
+	else {
+		err = sysfs_create_link(&phydev->dev.parent->kobj, &phydev->dev.kobj, "phy");
+		if (err)
+			dev_err(&phydev->dev, "sysfs_create_link failed. %d\n", err);
+	}
+
+	return 0;
+}
+
+static void marvell_phy_remove(struct phy_device *phydev) {
+	sysfs_remove_link(&phydev->dev.parent->kobj, "phy");
+	device_remove_file(&phydev->dev, &dev_attr_reg);
+	kfree(phydev->priv);
+	phydev->priv = NULL;
 }
 
 #ifdef CONFIG_OF_MDIO
@@ -385,6 +519,335 @@ static int m88e1510_config_aneg(struct phy_device *phydev)
 	return marvell_of_reg_init(phydev);
 }
 
+static int m88e1510_phy_reset(struct phy_device *phydev)
+{
+	int err, oldpage, val;
+
+	oldpage = phy_read(phydev, MII_MARVELL_PHY_PAGE);
+
+	/* Reset the PHY */
+	val = phy_read(phydev, MII_BMCR);
+	val |= BMCR_RESET;
+
+	err = phy_write(phydev, MII_BMCR, val);
+	if (err < 0)
+		return err;
+
+	val = phy_read(phydev, MII_BMCR);
+	while (val & BMCR_RESET) {
+		msleep(1);
+		val = phy_read(phydev, MII_BMCR);
+	}
+
+	/* Work around an errata */
+	err = phy_write(phydev, MII_MARVELL_PHY_PAGE, 0xfa);
+	if (err < 0)
+		return err;
+
+	err = phy_write(phydev, 25, 0);
+	if (err < 0)
+		return err;
+
+	/* Return to the previous page */
+	err = phy_write(phydev, MII_MARVELL_PHY_PAGE, oldpage);
+	if (err < 0)
+		return err;
+
+	return 0;
+}
+
+static int m88e1518_config_init(struct phy_device *phydev)
+{
+	int err, oldpage, val;
+
+	oldpage = phy_read(phydev, MII_MARVELL_PHY_PAGE);
+
+	/* Adjust link pulse */
+	err = phy_write(phydev, MII_MARVELL_PHY_PAGE, 0xfc);
+	if (err < 0)
+		return err;
+
+	val = phy_read(phydev, 1);
+	val |= 0x8000;
+
+	err = phy_write(phydev, 1, val);
+	if (err < 0)
+		return err;
+
+	/* Setup the LEDs */
+	err = phy_write(phydev, MII_MARVELL_PHY_PAGE, 3);
+	if (err < 0)
+		return err;
+
+	val = MII_LFCR_LED2(MII_88E1518_LFCR_LED2_DISABLE);
+	val |= MII_LFCR_LED1(MII_88E1518_LFCR_LED1_ACT_BLINK);
+	val |= MII_LFCR_LED0(MII_88E1518_LFCR_LED0_LINK);
+	err = phy_write(phydev, MII_88E1518_LED_FCR, val);
+	if (err < 0)
+		return err;
+
+	val = MII_88E1518_LED_PCR_LED1_AL;
+	val |= MII_88E1518_LED_PCR_LED0_AL;
+	err = phy_write(phydev, MII_88E1518_LED_PCR, val);
+	if (err < 0)
+		return err;
+
+	val = MII_88E1518_LED_TCR_PS_170MS;
+	val |= MII_88E1518_LED_TCR_BR_84MS;
+	err = phy_write(phydev, MII_88E1518_LED_TCR, val);
+	if (err < 0)
+		return err;
+
+	/* Disable CLK125 Output */
+	err = phy_write(phydev, MII_MARVELL_PHY_PAGE, 2);
+	if (err < 0)
+		return err;
+
+	val = phy_read(phydev, MII_88E1518_MSCR1);
+	val |= MII_88E1518_MSCR1_CLK125_DIS;
+
+	err = phy_write(phydev, MII_88E1518_MSCR1, val);
+	if (err < 0)
+		return err;
+
+	/* Set the target output impedence */
+	val = phy_read(phydev, MII_88E1518_ROIT);
+	val &= ~MII_88E1518_ROIT_CAL_TARG_MASK;
+	val |= MII_88E1518_ROIT_CAL_TARG_54_6_OHM;
+
+	err = phy_write(phydev, MII_88E1518_ROIT, val);
+	if (err < 0)
+		return err;
+
+	val = MII_88E1518_ROICO_RESTART_CAL;
+	err = phy_write(phydev, MII_88E1518_ROICO, val);
+	if (err < 0)
+		return err;
+
+	val = phy_read(phydev, MII_88E1518_ROICO);
+	while (!(val & MII_88E1518_ROICO_CAL_DONE)) {
+		msleep(1);
+		val = phy_read(phydev, MII_88E1518_ROICO);
+	}
+
+	/* Setup RX and TX delays */
+	if ((phydev->interface == PHY_INTERFACE_MODE_RGMII) ||
+		(phydev->interface == PHY_INTERFACE_MODE_RGMII_ID) ||
+		(phydev->interface == PHY_INTERFACE_MODE_RGMII_RXID) ||
+		(phydev->interface == PHY_INTERFACE_MODE_RGMII_TXID)) {
+
+		val = phy_read(phydev, MII_88E1518_MSCR2) &
+			MII_88E1121_PHY_MSCR_DELAY_MASK;
+
+		if (phydev->interface == PHY_INTERFACE_MODE_RGMII_ID)
+			val |= (MII_88E1121_PHY_MSCR_RX_DELAY |
+				 MII_88E1121_PHY_MSCR_TX_DELAY);
+		else if (phydev->interface == PHY_INTERFACE_MODE_RGMII_RXID)
+			val |= MII_88E1121_PHY_MSCR_RX_DELAY;
+		else if (phydev->interface == PHY_INTERFACE_MODE_RGMII_TXID)
+			val |= MII_88E1121_PHY_MSCR_TX_DELAY;
+
+		err = phy_write(phydev, MII_88E1518_MSCR2, val);
+		if (err < 0)
+			return err;
+	}
+
+	/* Enable Downshifting from 1Gbs */
+	err = phy_write(phydev, MII_MARVELL_PHY_PAGE, 0);
+	if (err < 0)
+		return err;
+
+	val = phy_read(phydev, MII_88E1518_CSCR1);
+	val &= ~MII_88E1518_CSCR1_DNSHIFT_CNT_MASK;
+	val |= (7 << MII_88E1518_CSCR1_DNSHIFT_CNT_SHIFT);
+	val |= MII_88E1518_CSCR1_DNSHIFT_ENB;
+
+	err = phy_write(phydev, MII_88E1518_CSCR1, val);
+	if (err < 0)
+		return err;
+
+	/* Return to the previous page */
+	err = phy_write(phydev, MII_MARVELL_PHY_PAGE, oldpage);
+	if (err < 0)
+		return err;
+
+	m88e1510_phy_reset(phydev);
+
+	return 0;
+}
+
+static ssize_t m88e1518_show_eee(struct device *dev, struct device_attribute *attr, char *buf) {
+	struct phy_device *phydev = container_of(dev, struct phy_device, dev);
+	int val, err;
+
+	err = phy_write(phydev, MII_88E1518_XMCR, 7);
+	if (err < 0)
+		return err;
+
+	err = phy_write(phydev, MII_88E1518_XMADR, 60);
+	if (err < 0)
+		return err;
+
+	err = phy_write(phydev, MII_88E1518_XMCR, 0x4007);
+	if (err < 0)
+		return err;
+
+	val = phy_read(phydev, MII_88E1518_XMADR);
+
+	err = phy_write(phydev, MII_88E1518_XMCR, 3);
+	if (err < 0)
+		return err;
+
+	err = phy_write(phydev, MII_88E1518_XMADR, 0);
+	if (err < 0)
+		return err;
+
+	return snprintf(buf, PAGE_SIZE, "%d\n", ((val & 0x6) == 0x6));
+}
+
+static ssize_t m88e1518_store_eee(struct device *dev, struct device_attribute *attr, const char *buf, size_t count) {
+	struct phy_device *phydev = container_of(dev, struct phy_device, dev);
+	int eee_enb, err, oldpage, val;
+
+	eee_enb = (int)simple_strtol(buf, NULL, 0);
+
+	oldpage = phy_read(phydev, MII_MARVELL_PHY_PAGE);
+
+	/* En/Disable the EEE buffer for legacy MACs */
+	err = phy_write(phydev, MII_MARVELL_PHY_PAGE, 18);
+	if (err < 0)
+		return err;
+
+	val = phy_read(phydev, MII_88E1518_EEE_BUF_CR1);
+	if (eee_enb)
+		val |= 0x1;
+	else
+		val &= ~0x1;
+
+	err = phy_write(phydev, MII_88E1518_EEE_BUF_CR1, val);
+	if (err < 0)
+		return err;
+
+	err = phy_write(phydev, MII_MARVELL_PHY_PAGE, oldpage);
+	if (err < 0)
+		return err;
+
+	/* EEE advertisement */
+	err = phy_write(phydev, MII_88E1518_XMCR, 7);
+	if (err < 0)
+		return err;
+
+	err = phy_write(phydev, MII_88E1518_XMADR, 60);
+	if (err < 0)
+		return err;
+
+	err = phy_write(phydev, MII_88E1518_XMCR, 0x4007);
+	if (err < 0)
+		return err;
+
+	err = phy_write(phydev, MII_88E1518_XMADR, (eee_enb) ? 6 : 0);
+	if (err < 0)
+		return err;
+
+	err = phy_write(phydev, MII_88E1518_XMCR, 3);
+	if (err < 0)
+		return err;
+
+	err = phy_write(phydev, MII_88E1518_XMADR, 0);
+	if (err < 0)
+		return err;
+
+	m88e1510_phy_reset(phydev);
+
+	return count;
+}
+
+static DEVICE_ATTR(eee, (S_IRUSR | S_IWUSR), m88e1518_show_eee, m88e1518_store_eee);
+
+static int m88e1510_phy_probe(struct phy_device *phydev) {
+	int err = marvell_phy_probe(phydev);
+	if (err)
+		return err;
+
+	err = device_create_file(&phydev->dev, &dev_attr_eee);
+	if (err)
+		dev_err(&phydev->dev, "device_create_file failed. %d\n", err);
+
+	return 0;
+}
+
+static void m88e1510_phy_remove(struct phy_device *phydev) {
+	device_remove_file(&phydev->dev, &dev_attr_eee);
+	marvell_phy_remove(phydev);
+}
+
+static int m88e3019_config_init(struct phy_device *phydev)
+{
+	int err, val;
+
+	/* Setup the LEDs */
+	val = MII_LFCR_LED1(MII_M3019_LED_PSR_ACT_BLINK) | MII_LFCR_LED0(MII_M3019_LED_PSR_LINK);
+	err = phy_write(phydev, MII_M3019_LED_PSR, val);
+	if (err < 0)
+		return err;
+
+	val = MII_M3019_PLCR_PS_170MS | MII_M3019_PLCR_BR_84MS | MII_M3019_PLCR_L1SS_100;
+	err = phy_write(phydev, MII_M3019_PLCR, val);
+	if (err < 0)
+		return err;
+
+	val = MII_M3019_PMLO_LED0_ACTIVELOW | MII_M3019_PMLO_LED1_ACTIVELOW;
+	err = phy_write(phydev, MII_M3019_PMLO, val);
+	if (err < 0)
+		return err;
+
+	/* Force MDI mode */
+	val = phy_read(phydev, MII_M1011_PHY_SCR);
+	val &= 0xffcf;
+	err = phy_write(phydev, MII_M1011_PHY_SCR, val);
+	if (err < 0)
+		return err;
+
+	val = phy_read(phydev, MII_M3019_PHY_SCR2);
+	val |= MII_M3019_PHY_SCR2_CLASS_A;
+	err = phy_write(phydev, MII_M3019_PHY_SCR2, val);
+	if (err < 0)
+		return err;
+
+	/* Set the target output impedence */
+	err = phy_write(phydev, MII_M3019_TEST_MODE_SEL, MII_M3019_TEST_MODE_SEL_OUTPUT_IMP_TARGET);
+	if (err < 0)
+		return err;
+
+	err = phy_write(phydev, MII_M3019_OICO, (MII_M3019_OICO_IMP_P_80_OHM | MII_M3019_OICO_IMP_N_80_OHM));
+	if (err < 0)
+		return err;
+
+	err = phy_write(phydev, MII_M3019_TEST_MODE_SEL, MII_M3019_TEST_MODE_SEL_OUTPUT_IMP_CAL_OVERRIDE);
+	if (err < 0)
+		return err;
+
+	err = phy_write(phydev, MII_M3019_OICO, MII_M3019_OICO_IMP_RESTART_CALIBRATION);
+	if (err < 0)
+		return err;
+
+	val = phy_read(phydev, MII_M3019_OICO);
+	while (!(val & MII_M3019_OICO_IMP_CALIBRATION_DONE)) {
+		msleep(1);
+		val = phy_read(phydev, MII_M3019_OICO);
+	}
+
+	/* Reset the PHY */
+	val = phy_read(phydev, MII_BMCR);
+	val |= BMCR_RESET;
+
+	err = phy_write(phydev, MII_BMCR, val);
+	if (err < 0)
+		return err;
+
+	return 0;
+}
+
 static int m88e1116r_config_init(struct phy_device *phydev)
 {
 	int temp;
@@ -410,18 +873,24 @@ static int m88e1116r_config_init(struct phy_device *phydev)
 	if (err < 0)
 		return err;
 
-	err = phy_write(phydev, MII_MARVELL_PHY_PAGE, 2);
-	if (err < 0)
-		return err;
-	temp = phy_read(phydev, MII_M1116R_CONTROL_REG_MAC);
-	temp |= (1 << 5);
-	temp |= (1 << 4);
-	err = phy_write(phydev, MII_M1116R_CONTROL_REG_MAC, temp);
-	if (err < 0)
-		return err;
-	err = phy_write(phydev, MII_MARVELL_PHY_PAGE, 0);
-	if (err < 0)
-		return err;
+	/* Setup RX and TX delays */
+	if ((phydev->interface == PHY_INTERFACE_MODE_RGMII) ||
+		(phydev->interface == PHY_INTERFACE_MODE_RGMII_ID) ||
+		(phydev->interface == PHY_INTERFACE_MODE_RGMII_RXID) ||
+		(phydev->interface == PHY_INTERFACE_MODE_RGMII_TXID)) {
+		err = phy_write(phydev, MII_MARVELL_PHY_PAGE, 2);
+		if (err < 0)
+			return err;
+		temp = phy_read(phydev, MII_M1116R_CONTROL_REG_MAC);
+		temp |= (1 << 5);
+		temp |= (1 << 4);
+		err = phy_write(phydev, MII_M1116R_CONTROL_REG_MAC, temp);
+		if (err < 0)
+			return err;
+		err = phy_write(phydev, MII_MARVELL_PHY_PAGE, 0);
+		if (err < 0)
+			return err;
+	}
 
 	temp = phy_read(phydev, MII_BMCR);
 	temp |= BMCR_RESET;
@@ -1042,12 +1511,30 @@ static struct phy_driver marvell_drivers[] = {
 		.features = PHY_GBIT_FEATURES,
 		.flags = PHY_HAS_INTERRUPT,
 		.config_aneg = &m88e1510_config_aneg,
+		.probe = &m88e1510_phy_probe,
+		.remove = &m88e1510_phy_remove,
+		.config_init = &m88e1518_config_init,
 		.read_status = &marvell_read_status,
 		.ack_interrupt = &marvell_ack_interrupt,
 		.config_intr = &marvell_config_intr,
 		.did_interrupt = &m88e1121_did_interrupt,
 		.resume = &genphy_resume,
 		.suspend = &genphy_suspend,
+		.driver = { .owner = THIS_MODULE },
+	},
+	{
+		.phy_id = MARVELL_PHY_ID_88E3019,
+		.phy_id_mask = MARVELL_PHY_ID_MASK,
+		.name = "Marvell 88E3019",
+		.features = PHY_BASIC_FEATURES,
+		.flags = PHY_HAS_INTERRUPT,
+		.probe = &marvell_phy_probe,
+		.remove = &marvell_phy_remove,
+		.config_init = &m88e3019_config_init,
+		.config_aneg = &marvell_config_aneg,
+		.read_status = &genphy_read_status,
+		.ack_interrupt = &marvell_ack_interrupt,
+		.config_intr = &marvell_config_intr,
 		.driver = { .owner = THIS_MODULE },
 	},
 };
@@ -1079,6 +1566,7 @@ static struct mdio_device_id __maybe_unused marvell_tbl[] = {
 	{ MARVELL_PHY_ID_88E1318S, MARVELL_PHY_ID_MASK },
 	{ MARVELL_PHY_ID_88E1116R, MARVELL_PHY_ID_MASK },
 	{ MARVELL_PHY_ID_88E1510, MARVELL_PHY_ID_MASK },
+	{ MARVELL_PHY_ID_88E3019, MARVELL_PHY_ID_MASK },
 	{ }
 };
 

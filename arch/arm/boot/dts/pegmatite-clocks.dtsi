@@ -1,0 +1,772 @@
+/*
+ * Defines the clock tree for mv62x0 platforms
+ */
+
+/ {
+	hips_core: hipscore {
+		compatible = "fixed-clock";
+		#clock-cells = <0>;
+		clock-frequency = <156250000>;
+	};
+
+	rtc_clk32khz: clk32khz {
+		compatible = "fixed-clock";
+		#clock-cells = <0>;
+		clock-frequency = <32000>;
+	};
+
+	ref_clk25mhz: clk25mhz {
+		compatible = "fixed-clock";
+		#clock-cells = <0>;
+		clock-frequency = <25000000>;
+	};
+
+	generic_timer {
+		clock-frequency = <25000000>;
+	};
+
+	ddr_pll: ddrpll {
+/*
+		compatible = "marvell,pegmatite-pll";
+		#clock-cells = <0>;
+		reg = <0xd0620800 0x1000>;
+		clocks = <&ref_clk25mhz>;
+		clock-frequency = <2133333333>;
+*/
+		compatible = "fixed-clock";
+		#clock-cells = <0>;
+		clock-frequency = <800000000>;
+	};
+
+	system_pll: systempll {
+		compatible = "marvell,pegmatite-pll";
+		#clock-cells = <0>;
+		reg = <0xd0621800 0x200>;
+		clocks = <&ref_clk25mhz>;
+		clock-frequency = <2500000000>;
+	};
+
+	system_pll_gate: systempllgate {
+		compatible = "marvell,pegmatite-clkgate";
+		#clock-cells = <0>;
+		reg = <0xd0627018 0x8>;
+		clocks = <&system_pll>;
+		always-used;
+	};
+
+	core_pll: corepll {
+		compatible = "marvell,pegmatite-pll";
+		#clock-cells = <0>;
+		reg = <0xd0622000 0x1000>;
+		clocks = <&ref_clk25mhz>;
+	};
+
+	scan_pll: scanpll {
+		compatible = "marvell,pegmatite-pll";
+		#clock-cells = <0>;
+		reg = <0xd0623000 0x1000>;
+		clocks = <&ref_clk25mhz>;
+		clock-frequency = <1500000000>;
+	};
+
+	mfpideglitch_clk: mfpideglitchclk {
+		compatible = "marvell,pegmatite-clkgen";
+		#clock-cells = <0>;
+		reg = <0xd0625000 0x8>;
+		clocks = <&ref_clk25mhz>, <&core_pll>;
+		clock-source = <0>;
+	};
+
+	ap_32k_clk: ap32kclk {
+		compatible = "marvell,pegmatite-clkgen";
+		#clock-cells = <0>;
+		reg = <0xd0625008 0x8>;
+		clocks = <&ref_clk25mhz>, <&rtc_clk32khz>;
+		clock-source = <0>;
+		predivider = <4>;
+		max-divide = <254>;
+		clock-frequency = <32000>;
+		always-used;
+	};
+
+	hipwm_clk: hipwmclk {
+		compatible = "marvell,pegmatite-clkgen";
+		#clock-cells = <0>;
+		reg = <0xd0625018 0x8>;
+		clocks = <&hips_core>, <&system_pll_gate>;
+		clock-source = <0>;
+		clock-frequency = <156250000>;
+	};
+
+	hipwm_clkgate: hipwmclkgate {
+		compatible = "marvell,pegmatite-clkgate";
+		#clock-cells = <0>;
+		reg = <0xd0625018 0x8>;
+		clocks = <&hipwm_clk>;
+		always-used;
+	};
+
+	hips_clkgate: hipsclkgate {
+		compatible = "marvell,pegmatite-clkgate";
+		#clock-cells = <0>;
+		reg = <0xd0625010 0x8>;
+		clocks = <&system_pll_gate>;
+		always-used;
+	};
+
+	cpudbg_clk: cpudbgclk {
+		compatible = "marvell,pegmatite-clkgen";
+		#clock-cells = <0>;
+		reg = <0xd0630200 0x8>;
+		clocks = <&core_pll>, <&ddr_pll>;
+		clock-source = <0>;
+		max-divide = <30>;
+		clock-frequency = <400000000>;
+	};
+
+	cpudbg_clkgate: cpudbgclkgate {
+		compatible = "marvell,pegmatite-clkgate";
+		#clock-cells = <0>;
+		reg = <0xd0630200 0x8>;
+		clocks = <&cpudbg_clk>;
+		reset = <1>;
+	};
+
+	tpiu_clk: tpiuclk {
+		compatible = "marvell,pegmatite-clkgen";
+		#clock-cells = <0>;
+		reg = <0xd0630208 0x8>;
+		clocks = <&core_pll>, <&ddr_pll>;
+		clock-source = <0>;
+		clock-frequency = <400000000>;
+	};
+
+	tpiu_clkgate: tpiuclkgate {
+		compatible = "marvell,pegmatite-clkgate";
+		#clock-cells = <0>;
+		reg = <0xd0630208 0x8>;
+		clocks = <&tpiu_clk>;
+	};
+
+	ddr2x_clk: ddr2xclk {
+		compatible = "marvell,pegmatite-clkgen";
+		#clock-cells = <0>;
+		reg = <0xd0630218 0x8>;
+		clocks = <&ddr_pll>, <&core_pll>;
+		clock-source = <0>;
+		clock-frequency = <800000000>;
+	};
+
+	ddr2x_clkgate: ddr2xclkgate {
+		compatible = "marvell,pegmatite-clkgate";
+		#clock-cells = <0>;
+		reg = <0xd0630218 0x8>;
+		clocks = <&ddr2x_clk>;
+        always-used;
+	};
+
+	ddr_clk: ddrclk {
+		compatible = "marvell,pegmatite-clkgen";
+		#clock-cells = <0>;
+		reg = <0xd0630220 0x8>;
+		clocks = <&ddr_pll>, <&core_pll>;
+		clock-source = <0>;
+		clock-frequency = <400000000>;
+		use-div-sel;
+	};
+
+	ddr_clkgate: ddrclkgate {
+		compatible = "marvell,pegmatite-clkgate";
+		#clock-cells = <0>;
+		reg = <0xd0630220 0x8>;
+		clocks = <&ddr_clk>;
+		reset = <1>;
+        always-used;
+	};
+
+	apbus_clk: apbusclk {
+		compatible = "marvell,pegmatite-clkgen";
+		#clock-cells = <0>;
+		reg = <0xd0630238 0x8>;
+		clocks = <&core_pll>, <&ddr_pll>;
+		clock-source = <0>;
+		max-divide = <30>;
+		clock-frequency = <200000000>;
+	};
+
+	i2c_clk: i2cclk {
+		compatible = "marvell,pegmatite-clkgen";
+		#clock-cells = <0>;
+		reg = <0xd0630228 0x8>;
+		clocks = <&apbus_clk>;
+		clock-source = <0>;
+		max-divide = <30>;
+		clock-frequency = <26000000>;
+	};
+
+	i2c_clkgate: i2cclkgate {
+		compatible = "marvell,pegmatite-clkgate";
+		#clock-cells = <0>;
+		reg = <0xd0630228 0x8>;
+		clocks = <&i2c_clk>;
+		always-used;
+	};
+
+	ssp_clk: sspclk {
+		compatible = "marvell,pegmatite-clkgen";
+		#clock-cells = <0>;
+		reg = <0xd0630230 0x8>;
+		clocks = <&apbus_clk>;
+		clock-source = <0>;
+		max-divide = <30>;
+		clock-frequency = <7142857>;
+	};
+
+	ssp_clkgate: sspclkgate {
+		compatible = "marvell,pegmatite-clkgate";
+		#clock-cells = <0>;
+		reg = <0xd0630230 0x8>;
+		clocks = <&ssp_clk>;
+	};
+
+	apbusdiv2_clkgate: apbusdiv2clkgate {
+		compatible = "marvell,pegmatite-clkgate";
+		#clock-cells = <0>;
+		reg = <0xd0630240 0x8>;
+		clocks = <&apbus_clk>;
+		always-used;
+	};
+
+	apbus_apb_clkgate: apbusapbclkgate {
+		compatible = "marvell,pegmatite-clkgate";
+		#clock-cells = <0>;
+		reg = <0xd0630248 0x8>;
+		clocks = <&apbus_clk>;
+	};
+
+	apbus_lcd_clkgate: apbuslcdclkgate {
+		compatible = "marvell,pegmatite-clkgate";
+		#clock-cells = <0>;
+		reg = <0xd0630250 0x8>;
+		clocks = <&apbus_clk>;
+		always-used;
+	};
+
+	apbus_cdma_clkgate: apbuscdmaclkgate {
+		compatible = "marvell,pegmatite-clkgate";
+		#clock-cells = <0>;
+		reg = <0xd0630258 0x8>;
+		clocks = <&apbus_clk>;
+		always-used;
+	};
+
+	apbus_squ_clkgate: apbussquclkgate {
+		compatible = "marvell,pegmatite-clkgate";
+		#clock-cells = <0>;
+		reg = <0xd0630260 0x8>;
+		clocks = <&apbus_clk>;
+		always-used;
+	};
+
+	apbus_iowrap_clkgate: apbusiowrapclkgate {
+		compatible = "marvell,pegmatite-clkgate";
+		#clock-cells = <0>;
+		reg = <0xd0630268 0x8>;
+		clocks = <&apbus_clk>;
+		always-used;
+	};
+
+	apbus_config_clkgate: apbusconfigclkgate {
+		compatible = "marvell,pegmatite-clkgate";
+		#clock-cells = <0>;
+		reg = <0xd0630248 0x8>;
+		clocks = <&core_pll>;
+		always-used;
+	};
+
+	apbus_lan_clkgate: apbuslanclkgate {
+		compatible = "marvell,pegmatite-clkgate";
+		#clock-cells = <0>;
+		reg = <0xd0630270 0x8>;
+		clocks = <&apbus_clk>;
+		always-used;
+	};
+
+	lanrxclk_clkgate: lanrxclklkgate {
+		compatible = "marvell,pegmatite-clkgate";
+		#clock-cells = <0>;
+		reg = <0xd0630330 0x8>;
+		clocks = <&ref_clk25mhz>;
+		always-used;
+	};
+
+	lanmac2xclk_clkgate: lanmac2xclklkgate {
+		compatible = "marvell,pegmatite-clkgate";
+		#clock-cells = <0>;
+		reg = <0xd0630328 0x8>;
+		clocks = <&system_pll_gate>;
+		always-used;
+	};
+
+	apbus_usb2a_clkgate: apbususb2aclkgate {
+		compatible = "marvell,pegmatite-clkgate";
+		#clock-cells = <0>;
+		reg = <0xd0630278 0x8>;
+		clocks = <&apbus_clk>;
+		always-used;
+	};
+
+	apbus_usbphy_clkgate: apbususbphyaclkgate {
+		compatible = "marvell,pegmatite-clkgate";
+		#clock-cells = <0>;
+		reg = <0xd0630280 0x8>;
+		clocks = <&apbus_clk>;
+		always-used;
+	};
+
+	apbus_usb3d_clkgate: apbususb3daclkgate {
+		compatible = "marvell,pegmatite-clkgate";
+		#clock-cells = <0>;
+		reg = <0xd0630288 0x8>;
+		clocks = <&apbus_clk>;
+		always-used;
+	};
+
+	apbus_usb3h_clkgate: apbususb3haclkgate {
+		compatible = "marvell,pegmatite-clkgate";
+		#clock-cells = <0>;
+		reg = <0xd0630290 0x8>;
+		clocks = <&apbus_clk>;
+		always-used;
+	};
+
+	apbus_usb3phy_clkgate: apbususb3phyaclkgate {
+		compatible = "marvell,pegmatite-clkgate";
+		#clock-cells = <0>;
+		reg = <0xd0630298 0x8>;
+		clocks = <&apbus_clk>;
+		always-used;
+	};
+
+	apbus_pciedm2_clkgate: apbuspciedm2aclkgate {
+		compatible = "marvell,pegmatite-clkgate";
+		#clock-cells = <0>;
+		reg = <0xd06302a0 0x8>;
+		clocks = <&apbus_clk>;
+	};
+
+	apbus_pciedm4_clkgate: apbuspciedm4aclkgate {
+		compatible = "marvell,pegmatite-clkgate";
+		#clock-cells = <0>;
+		reg = <0xd06302a8 0x8>;
+		clocks = <&apbus_clk>;
+	};
+
+	apbus_sata_clkgate: apbussataclkgate {
+		compatible = "marvell,pegmatite-clkgate";
+		#clock-cells = <0>;
+		reg = <0xd06302b0 0x8>;
+		clocks = <&apbus_clk>;
+		reset = <1>;
+		always-used;
+	};
+
+	apbus_gpu_clkgate: apbusgpuclkgate {
+		compatible = "marvell,pegmatite-clkgate";
+		#clock-cells = <0>;
+		reg = <0xd06302b8 0x8>;
+		clocks = <&apbus_clk>;
+		reset = <1>;
+		always-used;
+	};
+
+	smmu_clk: smmuclk {
+		compatible = "marvell,pegmatite-clkgen";
+		#clock-cells = <0>;
+		reg = <0xd06302c0 0x8>;
+		clocks = <&core_pll>, <&ddr_pll>;
+		clock-source = <0>;
+		clock-frequency = <400000000>;
+	};
+
+	smmu_clkgate: smmuclkgate {
+		compatible = "marvell,pegmatite-clkgate";
+		#clock-cells = <0>;
+		reg = <0xd06302c0 0x8>;
+		clocks = <&smmu_clk>;
+		reset = <1>;
+	};
+
+	gpubus_clk: gpubusclk {
+		compatible = "marvell,pegmatite-clkgen";
+		#clock-cells = <0>;
+		reg = <0xd06302c8 0x8>;
+		clocks = <&core_pll>, <&ddr_pll>;
+		clock-source = <0>;
+		clock-frequency = <400000000>;
+	};
+
+	gpubus_clkgate: gpubusclkgate {
+		compatible = "marvell,pegmatite-clkgate";
+		#clock-cells = <0>;
+		reg = <0xd06302c8 0x8>;
+		clocks = <&gpubus_clk>;
+		reset = <1>;
+		always-used;
+	};
+
+	gpu_clk: gpuclk {
+		compatible = "marvell,pegmatite-clkgen";
+		#clock-cells = <0>;
+		reg = <0xd06302d0 0x8>;
+		clocks = <&core_pll>, <&ddr_pll>;
+		clock-source = <0>;
+		clock-frequency = <600000000>;
+	};
+
+	gpu_clkgate: gpuclkgate {
+		compatible = "marvell,pegmatite-clkgate";
+		#clock-cells = <0>;
+		reg = <0xd06302d0 0x8>;
+		clocks = <&gpu_clk>;
+		reset = <1>;
+		always-used;
+	};
+
+	sdmmc_clk: sdmmcclk {
+		compatible = "marvell,pegmatite-clkgen";
+		#clock-cells = <0>;
+		reg = <0xd06302d8 0x8>;
+		clocks = <&core_pll>, <&ddr_pll>;
+		clock-source = <0>;
+		predivider = <2>;
+		max-divide = <16>;
+		clock-frequency = <37500000>;
+	};
+
+	sdmmc_clkgate: sdmmcclkgate {
+		compatible = "marvell,pegmatite-clkgate";
+		#clock-cells = <0>;
+		reg = <0xd06302d8 0x8>;
+		clocks = <&sdmmc_clk>;
+	};
+
+	lcdx_clk: lcdxclk {
+		compatible = "marvell,pegmatite-clkgen";
+		#clock-cells = <0>;
+		reg = <0xd06302e8 0x8>;
+		clocks = <&core_pll>, <&ddr_pll>;
+		clock-source = <0>;
+		max-divide = <62>;
+		#clock-frequency = <100000000>;
+	};
+
+	lcdx_clkgate: lcdxclkgate {
+		compatible = "marvell,pegmatite-clkgate";
+		#clock-cells = <0>;
+		reg = <0xd06302e8 0x8>;
+		clocks = <&lcdx_clk>;
+	};
+
+	lcd_clkgate: lcdclkgate {
+		compatible = "marvell,pegmatite-clkgate";
+		#clock-cells = <0>;
+		reg = <0xd06302f0 0x8>;
+		clocks = <&lcdx_clk>;
+		always-used;
+	};
+
+	uart0_clk: uart0clk {
+		compatible = "marvell,pegmatite-clkgen";
+		#clock-cells = <0>;
+		reg = <0xd06302f8 0x8>;
+		clocks = <&ref_clk25mhz>, <&system_pll_gate>, <&ddr_pll>;
+		clock-source = <0>;
+		predivider = <2>;
+		max-divide = <6>;
+		clock-frequency = <125000000>;
+	};
+
+	uart0_clkgate: uart0clkgate {
+		compatible = "marvell,pegmatite-clkgate";
+		#clock-cells = <0>;
+		reg = <0xd06302f8 0x8>;
+		clocks = <&uart0_clk>;
+	};
+
+	uart1_clk: uart1clk {
+		compatible = "marvell,pegmatite-clkgen";
+		#clock-cells = <0>;
+		reg = <0xd0630304 0x8>;
+		clocks = <&ref_clk25mhz>, <&system_pll_gate>, <&ddr_pll>;
+		clock-source = <0>;
+		predivider = <2>;
+		max-divide = <6>;
+		clock-frequency = <125000000>;
+	};
+
+	uart1_clkgate: uart1clkgate {
+		compatible = "marvell,pegmatite-clkgate";
+		#clock-cells = <0>;
+		reg = <0xd0630304 0x8>;
+		clocks = <&uart1_clk>;
+		always-used;
+	};
+
+	uart2_clk: uart2clk {
+		compatible = "marvell,pegmatite-clkgen";
+		#clock-cells = <0>;
+		reg = <0xd0630310 0x8>;
+		clocks = <&ref_clk25mhz>, <&system_pll_gate>, <&ddr_pll>;
+		clock-source = <0>;
+		predivider = <2>;
+		max-divide = <6>;
+		clock-frequency = <125000000>;
+	};
+
+	uart2_clkgate: uart2clkgate {
+		compatible = "marvell,pegmatite-clkgate";
+		#clock-cells = <0>;
+		reg = <0xd0630310 0x8>;
+		clocks = <&uart2_clk>;
+	};
+
+	uart3_clk: uart3clk {
+		compatible = "marvell,pegmatite-clkgen";
+		#clock-cells = <0>;
+		reg = <0xd063031c 0x8>;
+		clocks = <&ref_clk25mhz>, <&system_pll_gate>, <&ddr_pll>;
+		clock-source = <0>;
+		predivider = <2>;
+		max-divide = <6>;
+		clock-frequency = <125000000>;
+	};
+
+	uart3_clkgate: uart3clkgate {
+		compatible = "marvell,pegmatite-clkgate";
+		#clock-cells = <0>;
+		reg = <0xd063031c 0x8>;
+		clocks = <&uart3_clk>;
+	};
+
+	audio_clk: audioclk {
+		compatible = "marvell,pegmatite-clkgen";
+		#clock-cells = <0>;
+		reg = <0xf9080108 0x8>;
+		clocks = <&ref_clk25mhz>, <&system_pll_gate>;
+		clock-source = <0>;
+		predivider = <2>;
+		clock-frequency = <6250000>;
+	};
+
+	adctsen_clk: adctsenclk {
+		compatible = "marvell,pegmatite-clkgen";
+		#clock-cells = <0>;
+		reg = <0xf9080110 0x8>;
+		clocks = <&system_pll_gate>;
+		clock-source = <0>;
+		clock-frequency = <125000000>;
+	};
+
+	adctsen_clkgate: adctsenclkgate {
+		compatible = "marvell,pegmatite-clkgate";
+		#clock-cells = <0>;
+		reg = <0xf9080110 0x8>;
+		clocks = <&adctsen_clk>;
+		always-used;
+	};
+
+	fastnss_clk: fastnssclk {
+		compatible = "marvell,pegmatite-clkgen";
+		#clock-cells = <0>;
+		reg = <0xf9080118 0x8>;
+		clocks = <&system_pll_gate>;
+		clock-source = <0>;
+		clock-frequency = <833333333>;
+	};
+
+	fastnss_clkgate: fastnssclkgate {
+		compatible = "marvell,pegmatite-clkgate";
+		#clock-cells = <0>;
+		reg = <0xf9080118 0x8>;
+		clocks = <&fastnss_clk>;
+		always-used;
+	};
+
+	nss_clk: nssclk {
+		compatible = "marvell,pegmatite-clkgen";
+		#clock-cells = <0>;
+		reg = <0xf9080120 0x8>;
+		clocks = <&system_pll_gate>;
+		clock-source = <0>;
+		clock-frequency = <250000000>;
+	};
+
+	nss_clkgate: nssclkgate {
+		compatible = "marvell,pegmatite-clkgate";
+		#clock-cells = <0>;
+		reg = <0xf9080120 0x8>;
+		clocks = <&nss_clk>;
+		always-used;
+	};
+
+	nss_imaging_clkgate: nssimagingclkgate {
+		compatible = "marvell,pegmatite-clkgate";
+		#clock-cells = <0>;
+		reg = <0xf9080128 0x8>;
+		clocks = <&nss_clk>;
+		reset = <1>;
+		always-used;
+	};
+
+	lvds_afe_clkgate: lvdsafeclkgate {
+		compatible = "marvell,pegmatite-clkgate";
+		#clock-cells = <0>;
+		reg = <0xf9080130 0x8>;
+		clocks = <&scan_pll>;
+		reset = <1>;
+	};
+
+	scan_clk: scanclk {
+		compatible = "marvell,pegmatite-clkgen";
+		#clock-cells = <0>;
+		reg = <0xf9080138 0x8>;
+		clocks = <&scan_pll>, <&system_pll_gate>, <&core_pll>;
+		clock-source = <0>;
+		predivider = <1>;
+		clock-frequency = <250000000>;
+	};
+
+	scan_clkgate: scanclkgate {
+		compatible = "marvell,pegmatite-clkgate";
+		#clock-cells = <0>;
+		reg = <0xf9080138 0x8>;
+		clocks = <&scan_clk>;
+	};
+
+	xcpu_clk: xcpuclk {
+		compatible = "marvell,pegmatite-clkgen";
+		#clock-cells = <0>;
+		reg = <0xf9080140 0x8>;
+		clocks = <&core_pll>, <&ddr_pll>;
+		clock-source = <0>;
+		clock-frequency = <533333333>;
+	};
+
+	xcpu_clkgate: xcpuclkgate {
+		compatible = "marvell,pegmatite-clkgate";
+		#clock-cells = <0>;
+		reg = <0xf9080140 0x8>;
+		clocks = <&xcpu_clk>;
+	};
+
+	xio_clk: xioclk {
+		compatible = "marvell,pegmatite-clkgen";
+		#clock-cells = <0>;
+		reg = <0xf9080148 0x8>;
+		clocks = <&core_pll>, <&ddr_pll>;
+		clock-source = <0>;
+		clock-frequency = <400000000>;
+	};
+
+	xio_clkgate: xioclkgate {
+		compatible = "marvell,pegmatite-clkgate";
+		#clock-cells = <0>;
+		reg = <0xf9080148 0x8>;
+		clocks = <&xio_clk>;
+	};
+
+	ipsbus_clk: ipsbusclk {
+		compatible = "marvell,pegmatite-clkgen";
+		#clock-cells = <0>;
+		reg = <0xf9080150 0x8>;
+		clocks = <&core_pll>, <&ddr_pll>;
+		clock-source = <0>;
+		clock-frequency = <200000000>;
+		always-used;
+	};
+
+	ipsbusdiv2_clk: ipsbusdiv2clk {
+		compatible = "marvell,pegmatite-clkgen";
+		#clock-cells = <0>;
+		reg = <0xf9080158 0x8>;
+		clocks = <&core_pll>, <&ddr_pll>;
+		clock-source = <0>;
+		clock-frequency = <100000000>;
+		always-used;
+	};
+
+	ipsbusdiv2_clkgate: ipsbusdiv2clkgate {
+		compatible = "marvell,pegmatite-clkgate";
+		#clock-cells = <0>;
+		reg = <0xf9080158 0x8>;
+		clocks = <&ipsbus_clk>;
+		always-used;
+	};
+
+	ipsbus_imaging_clkgate: ipsbusimagingclkgate {
+		compatible = "marvell,pegmatite-clkgate";
+		#clock-cells = <0>;
+		reg = <0xf9080160 0x8>;
+		clocks = <&ipsbus_clk>;
+		reset = <1>;
+	};
+
+	ipsbus_mvdo_clkgate: ipsbusmvdoclkgate {
+		compatible = "marvell,pegmatite-clkgate";
+		#clock-cells = <0>;
+		reg = <0xf9080168 0x8>;
+		clocks = <&ipsbus_clk>;
+		always-used;
+	};
+
+	ipsbus_upc_clkgate: ipsbusupcclkgate {
+		compatible = "marvell,pegmatite-clkgate";
+		#clock-cells = <0>;
+		reg = <0xf9080170 0x8>;
+		clocks = <&ipsbus_clk>;
+		reset = <1>;
+		always-used;
+	};
+
+	ipsbus_cdma_clkgate: ipsbuscdmaclkgate {
+		compatible = "marvell,pegmatite-clkgate";
+		#clock-cells = <0>;
+		reg = <0xf9080178 0x8>;
+		clocks = <&ipsbus_clk>;
+		always-used;
+	};
+
+	ipsbus_apb_clkgate: ipsbusapbclkgate {
+		compatible = "marvell,pegmatite-clkgate";
+		#clock-cells = <0>;
+		reg = <0xf9080180 0x8>;
+		clocks = <&ipsbus_clk>;
+		always-used;
+	};
+
+	ipsbus_dec_clkgate: ipsbusdecclkgate {
+		compatible = "marvell,pegmatite-clkgate";
+		#clock-cells = <0>;
+		reg = <0xf9080188 0x8>;
+		clocks = <&ipsbus_clk>;
+		always-used;
+	};
+
+	ipsbus_agate_clkgate: ipsbusagateclkgate {
+		compatible = "marvell,pegmatite-clkgate";
+		#clock-cells = <0>;
+		reg = <0xf9080190 0x8>;
+		clocks = <&ipsbus_clk>;
+		always-used;
+	};
+
+	ipsbus_debug_clkgate: ipsbusdebugclkgate {
+		compatible = "marvell,pegmatite-clkgate";
+		#clock-cells = <0>;
+		reg = <0xf9080198 0x8>;
+		clocks = <&ipsbus_clk>;
+		always-used;
+	};
+
+};

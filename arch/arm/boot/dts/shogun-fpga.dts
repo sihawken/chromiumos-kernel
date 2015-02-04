@@ -1,0 +1,99 @@
+/*
+ * Device Tree file for Shogun fpga platform
+ */
+
+/dts-v1/;
+#include "shogun-6270.dtsi"
+#include "shogun-clocks.dtsi"
+
+/ {
+	model = "mv6270 Shogun FPGA";
+	compatible = "marvell,mv6270-destiny-fpga", "marvell,mv6270", "marvell,pegmatite";
+
+	chosen {
+		bootargs = "console=ttyS0,115200";
+	};
+
+	memory {
+		device_type = "memory";
+		reg = <0x00000000 0x40000000>; /* 1GB */
+	};
+
+	lcd0: lcd@d008b000 {
+		status = "okay";
+	};
+
+	eth_clk: ethclk {
+		compatible = "fixed-clock";
+		#clock-cells = <0>;
+		clock-frequency = <13000000>;
+	};
+
+	gmac0: stmmac@d0700000 {
+		clocks = <&eth_clk>;
+		phy-mode = "gmii";
+		status = "okay";
+	};
+
+	uart0: uart@d4030000 {
+		status = "okay";
+	};
+
+
+	spi0: ssp@0xd4035000 {
+		status = "okay";
+
+		flash: m25p80@0 {
+			#address-cells = <0x1>;
+			#size-cells = <1>;
+			compatible = "m25p80";
+			spi-max-frequency = <40000000>;
+			reg = <0>;
+		};
+	};
+
+	sdmmc@d4280000 {
+		non-removable;
+		status = "okay";
+	};
+
+/*
+	sdmmc@d4280800 {
+		non-removable;
+		status = "okay";
+	};
+
+	sdmmc@d4281000 {
+		non-removable;
+		bus-width = <8>;
+		status = "okay";
+	};
+
+	i2c0: i2c@d4011000 {
+		status = "okay";
+	};
+
+	i2c1: i2c@d4031000 {
+		status = "okay";
+	};
+
+	i2c2: i2c@d4032000 {
+		status = "okay";
+	};
+
+	i2c3: i2c@d4033000 {
+		status = "okay";
+	};
+
+	i2c4: i2c@d4033800 {
+		status = "okay";
+	};
+
+	i2c5: i2c@d4034000 {
+		status = "okay";
+	};
+*/
+	ahci@d4240000 {
+		status = "okay";
+	};
+};

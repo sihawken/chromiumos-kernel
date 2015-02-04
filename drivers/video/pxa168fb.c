@@ -30,9 +30,79 @@
 #include <linux/uaccess.h>
 #include <video/pxa168fb.h>
 
+#include <video/of_display_timing.h>
+#include <video/of_videomode.h>
+#include <video/videomode.h>
+
 #include "pxa168fb.h"
 
 #define DEFAULT_REFRESH		60	/* Hz */
+
+typedef struct
+{
+	char * str;
+	int val;
+} string_value_pair_t;
+
+static const string_value_pair_t pix_fmt_lookup_table[] =
+{
+	{ "rgb565", PIX_FMT_RGB565 },
+	{ "bgr565", PIX_FMT_BGR565 },
+	{ "rgb1555", PIX_FMT_RGB1555 },
+	{ "bgr1555", PIX_FMT_BGR1555 },
+	{ "rgb888pack", PIX_FMT_RGB888PACK },
+	{ "bgr888pack", PIX_FMT_BGR888PACK },
+	{ "rgb888unpack", PIX_FMT_RGB888UNPACK },
+	{ "bgr888unpack", PIX_FMT_BGR888UNPACK },
+	{ "rgba888", PIX_FMT_RGBA888 },
+	{ "bgra888", PIX_FMT_BGRA888 },
+	{ "yuv422pack", PIX_FMT_YUV422PACK },
+	{ "yvu422pack", PIX_FMT_YVU422PACK },
+	{ "yuv422planar", PIX_FMT_YUV422PLANAR },
+	{ "yvu422planar", PIX_FMT_YVU422PLANAR },
+	{ "yuv420planar", PIX_FMT_YUV420PLANAR },
+	{ "yvu420planar", PIX_FMT_YVU420PLANAR },
+	{ "pseudocolor", PIX_FMT_PSEUDOCOLOR },
+	{ "uyvy422pack", PIX_FMT_UYVY422PACK },
+};
+
+static const string_value_pair_t io_pin_alloc_mode_lookup_table[] =
+{
+	{ "dumb24", PIN_MODE_DUMB_24 },
+	{ "dumb18spi", PIN_MODE_DUMB_18_SPI },
+	{ "dumb18gpio", PIN_MODE_DUMB_18_GPIO },
+	{ "dumb16spi", PIN_MODE_DUMB_16_SPI },
+	{ "dumb16gpio", PIN_MODE_DUMB_16_GPIO },
+	{ "dumb12spigpio", PIN_MODE_DUMB_12_SPI_GPIO },
+	{ "smart18spi", PIN_MODE_SMART_18_SPI },
+	{ "smart16spi", PIN_MODE_SMART_16_SPI },
+	{ "smart8spigpio", PIN_MODE_SMART_8_SPI_GPIO },
+};
+
+/* Dumb interface pin value lookup table*/
+static const string_value_pair_t dumb_mode_interface_lookup_table[] =
+{
+	{ "rgb565", DUMB_MODE_RGB565 },
+	{ "rgb565upper", DUMB_MODE_RGB565_UPPER },
+	{ "rgb666", DUMB_MODE_RGB666 },
+	{ "rgb666upper", DUMB_MODE_RGB666_UPPER },
+	{ "rgb444", DUMB_MODE_RGB444 },
+	{ "rgb444upper", DUMB_MODE_RGB444_UPPER },
+	{ "rgb888", DUMB_MODE_RGB888 },
+};
+
+static int get_string_value_pair ( const char * str, const string_value_pair_t * table, int num_entries  )
+{
+	int i;
+	for ( i = 0; i < num_entries; i++ )
+	{
+		if ( !strcmp( table[i].str, str ) ) {
+			return table[i].val;
+		}
+	}
+
+	return -1;
+}
 
 static int determine_best_pix_fmt(struct fb_var_screeninfo *var)
 {
@@ -436,8 +506,12 @@ static int pxa168fb_set_par(struct fb_info *info)
 	 */
 	fb_var_to_videomode(&mode, &info->var);
 
-	/* Calculate clock divisor. */
-	set_clock_divider(fbi, &mode);
+	/* Don't set divider if bypassed */
+	if ( !fbi->divider_bypass )
+	{
+		/* Calculate clock divisor. */
+		set_clock_divider(fbi, &mode);
+	}
 
 	/* Configure dma ctrl regs. */
 	set_dma_control0(fbi);
@@ -600,6 +674,159 @@ static int pxa168fb_init_mode(struct fb_info *info,
 	return ret;
 }
 
+#ifdef CONFIG_OF
+static void * pxa168fb_get_dt_platform_data( struct device *dev )
+{
+	int ret, i;
+	u32 u32_value;
+	struct videomode vm;
+	struct pxa168fb_mach_info * platdata;
+	struct display_timings * disp_timing;
+	struct device_node *timings_np;
+	const char *str_value;
+
+	platdata = devm_kzalloc( dev,
+			sizeof( struct pxa168fb_mach_info ), GFP_KERNEL);
+	if ( !platdata )
+	{
+		dev_err( dev, "Failed to allocate platdata \n" );
+		goto error;
+	}
+
+	/* Fill out the fb platform info */
+	ret = of_property_read_string( dev->of_node, "id", &str_value );
+	if ( ret )
+		goto error;
+
+	strncpy( platdata->id, str_value, sizeof( platdata->id ) );
+
+	disp_timing = of_get_display_timings( dev->of_node );
+	if ( !disp_timing )	{
+		dev_err(dev, "Failed to get display timings\n");
+		goto error;
+	}
+
+	timings_np = of_find_node_by_name( dev->of_node, "display-timings" );
+	if (!timings_np) {
+		dev_err(dev, "Failed to find display-timings node\n");
+		goto error;
+	}
+
+	/* Get the number of modes */
+	platdata->num_modes = of_get_child_count(timings_np);
+	if ( platdata->num_modes > 0 )
+	{
+		/* Allocate modes array */
+		platdata->modes = devm_kzalloc( dev,
+				sizeof( struct fb_videomode ) * platdata->num_modes,
+				GFP_KERNEL);
+		if ( !platdata->modes )
+		{
+			dev_err( dev, "Failed to allocate for modes \n" );
+			goto error;
+		}
+
+		memset( platdata->modes, 0, sizeof( struct fb_videomode ) * platdata->num_modes );
+	}
+	else
+	{
+		platdata->modes = NULL;
+	}
+
+	for (i = 0; i < platdata->num_modes; i++) {
+		ret = videomode_from_timings(disp_timing, &vm, i);
+		if (ret < 0)
+			goto error;
+		ret = fb_videomode_from_videomode(&vm, &platdata->modes[i] );
+		if (ret < 0)
+			goto error;
+
+		/* Fixup, swap margins to match the 'working version'*/
+		u32_value = platdata->modes[i].left_margin;
+		platdata->modes[i].left_margin = platdata->modes[i].right_margin;
+		platdata->modes[i].right_margin = u32_value;
+
+		u32_value = platdata->modes[i].upper_margin;
+		platdata->modes[i].upper_margin = platdata->modes[i].lower_margin;
+		platdata->modes[i].lower_margin = u32_value;
+	}
+
+	/* get pix-fmt */
+	ret = of_property_read_string(dev->of_node, "interface-pix-fmt", &str_value);
+	if ( ret ) {
+		goto error;
+	}
+	else {
+		platdata->pix_fmt = get_string_value_pair( str_value, pix_fmt_lookup_table,
+					sizeof( pix_fmt_lookup_table )/sizeof( string_value_pair_t ) );
+		if ( platdata->pix_fmt == -1 ) {
+			dev_err( dev, "Unsupported pix fmt '%s' \n", str_value );
+			goto error;
+		}
+	}
+
+	/* get io_pin_allocation_mode */
+	ret = of_property_read_string(dev->of_node, "io-pin-allocation-mode", &str_value);
+	if ( ret ) {
+		goto error;
+	}
+	else {
+		platdata->io_pin_allocation_mode = get_string_value_pair( str_value, io_pin_alloc_mode_lookup_table,
+					sizeof( io_pin_alloc_mode_lookup_table )/sizeof( string_value_pair_t ) );
+		if ( platdata->io_pin_allocation_mode == -1 ) {
+			dev_err( dev, "Unsupported pin allocation mode '%s' \n", str_value );
+			goto error;
+		}
+	}
+
+	/* get dumb interface pin mode */
+	ret = of_property_read_string(dev->of_node, "dumb-mode", &str_value);
+	if ( ret ) {
+		goto error;
+	}
+	else {
+		platdata->dumb_mode = get_string_value_pair( str_value, dumb_mode_interface_lookup_table,
+					sizeof( dumb_mode_interface_lookup_table )/sizeof( string_value_pair_t ) );
+		if ( platdata->dumb_mode == -1 ) {
+			dev_err( dev, "Unsupported dumb interface pin mode '%s' \n", str_value );
+			goto error;
+		}
+	}
+
+	ret = of_property_read_u32(dev->of_node, "divider-bypass", &u32_value);
+	if ( ret ) {
+		goto error;
+	}
+	else {
+		platdata->divider_bypass = u32_value;
+	}
+
+	platdata->active = 1;
+
+	ret = of_property_read_u32(dev->of_node, "panel-rbswap", &u32_value);
+	if (ret)
+		goto error;
+	platdata->panel_rbswap = u32_value;
+
+	ret = of_property_read_u32(dev->of_node, "invert-pixclock", &u32_value);
+	if (ret)
+		goto error;
+	platdata->invert_pixclock = u32_value;
+
+	return platdata;
+
+error:
+	if ( platdata )
+	{
+		if ( platdata->modes ){
+				devm_kfree( dev, platdata->modes );
+		}
+		devm_kfree( dev, platdata );
+	}
+	return NULL;
+}
+#endif
+
 static int pxa168fb_probe(struct platform_device *pdev)
 {
 	struct pxa168fb_mach_info *mi;
@@ -609,11 +836,22 @@ static int pxa168fb_probe(struct platform_device *pdev)
 	struct clk *clk;
 	int irq, ret;
 
+
+	/* Fill out platform specific data */
+
+#ifdef CONFIG_OF
+	mi = pxa168fb_get_dt_platform_data(&pdev->dev);
+#else
 	mi = dev_get_platdata(&pdev->dev);
+#endif
 	if (mi == NULL) {
 		dev_err(&pdev->dev, "no platform data defined\n");
 		return -EINVAL;
 	}
+
+#ifdef CONFIG_OF
+	pdev->dev.platform_data = ( void * ) mi;
+#endif
 
 	clk = clk_get(&pdev->dev, "LCDCLK");
 	if (IS_ERR(clk)) {
@@ -645,8 +883,9 @@ static int pxa168fb_probe(struct platform_device *pdev)
 	fbi = info->par;
 	fbi->info = info;
 	fbi->clk = clk;
-	fbi->dev = info->dev = &pdev->dev;
 	fbi->panel_rbswap = mi->panel_rbswap;
+	fbi->divider_bypass = mi->divider_bypass;
+	fbi->dev = info->dev = &pdev->dev;
 	fbi->is_blanked = 0;
 	fbi->active = mi->active;
 
@@ -715,6 +954,7 @@ static int pxa168fb_probe(struct platform_device *pdev)
 	/*
 	 * enable controller clock
 	 */
+	clk_prepare(fbi->clk);
 	clk_enable(fbi->clk);
 
 	pxa168fb_set_par(info);
@@ -820,10 +1060,19 @@ static int pxa168fb_remove(struct platform_device *pdev)
 	return 0;
 }
 
+#ifdef CONFIG_OF
+static const struct of_device_id pxa168_dt_ids[] = {
+     { .compatible = "marvell,pxa168-fb", },
+};
+#endif
+
 static struct platform_driver pxa168fb_driver = {
 	.driver		= {
 		.name	= "pxa168-fb",
 		.owner	= THIS_MODULE,
+#ifdef CONFIG_OF
+		.of_match_table = of_match_ptr(pxa168_dt_ids),
+#endif
 	},
 	.probe		= pxa168fb_probe,
 	.remove		= pxa168fb_remove,

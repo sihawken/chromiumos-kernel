@@ -80,6 +80,14 @@ config INTEL_IOP_ADMA
 	help
 	  Enable support for the Intel(R) IOP Series RAID engines.
 
+config MV61_CDMA
+	tristate "Marvell 61x0 CDMA AHB DMA support"
+	depends on ARCH_MV61X0 || ARCH_PEGMATITE
+	select DMA_ENGINE
+        default m
+	help
+	  Support the Marvell CDMA AHB DMA controller.
+
 source "drivers/dma/dw/Kconfig"
 
 config AT_HDMAC
@@ -108,6 +116,13 @@ config MPC512X_DMA
 	  Enable support for the Freescale MPC512x built-in DMA engine.
 
 source "drivers/dma/bestcomm/Kconfig"
+
+config MV_M2M
+	bool "Marvell M2M engine support"
+	select DMA_ENGINE
+	select ASYNC_TX_ENABLE_CHANNEL_SWITCH
+	---help---
+	  Enable support for the Marvell M2M engine.
 
 config MV_XOR
 	bool "Marvell XOR engine support"

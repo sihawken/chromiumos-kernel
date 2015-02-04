@@ -1,0 +1,966 @@
+/*
+ * Device Tree Include file for Marvell mv6220 and mv6270 SoC
+ *
+ * This file contains the definitions for the scan blocks
+ *  that are common to the mv6220 and mv6270 SoC.
+ */
+
+
+	pie {
+	   	compatible = "ipg2pie", "ipg2ice", "g2-img-pipe";
+		#address-cells = <1>;
+		#size-cells = <1>;
+
+		reg = <IPS_ICE_PIE_TOP_BASE 0x100000>;
+		interrupts = <0 190 4>;  // irq for PIE - pie common handles it
+		clock-frequency = <200000000>; /* need to figure out correct clock(s) that go here */
+
+		ranges;
+
+		pie-common {
+			compatible = "ipg2pie-common";
+			type = "reg-core";
+			reg = <IPS_ICE_PIE_TOP_PIE_COMMON_BASE 0x20>;
+			offset = <0x0>;
+		};
+
+		pie-pogo-idma0-udma {
+			compatible = "ipg2pie-idma0-udma";
+			type = "idma-udma";
+			idmainstance = <0x0>;
+			reg = <IPS_ICE_PIE_TOP_POGO_IDMA0_POGO_IDMA_UDMA_BASE 0x38>;
+			offset = <0x4000>;
+		};
+
+		pie-pogo-idma0-core {
+			compatible = "ipg2pie-idma0-core";
+			type = "idma-core";
+			idmainstance = <0x0>;
+			reg = <IPS_ICE_PIE_TOP_POGO_IDMA0_POGO_IDMA_CORE_BASE 0x28>;
+			offset = <0x4800>;
+		};
+
+		pie-pogo-idma1-udma {
+			compatible = "ipg2pie-idma1-udma";
+			type = "idma-udma";
+			idmainstance = <0x1>;
+			reg = <IPS_ICE_PIE_TOP_POGO_IDMA1_POGO_IDMA_UDMA_BASE 0x38>;
+			offset = <0x8000>;
+		};
+
+		pie-pogo-idma1-core {
+			compatible = "ipg2pie-idma1-core";
+			type = "idma-core";
+			idmainstance = <0x1>;
+			reg = <IPS_ICE_PIE_TOP_POGO_IDMA1_POGO_IDMA_CORE_BASE 0x28>;
+			offset = <0x8800>;
+		};
+
+		pie-pogo-idma2-udma {
+			compatible = "ipg2pie-idma2-udma";
+			type = "idma-udma";
+			idmainstance = <0x2>;
+			reg = <IPS_ICE_PIE_TOP_POGO_IDMA2_POGO_IDMA_UDMA_BASE 0x38>;
+			offset = <0xc000>;
+		};
+
+		pie-pogo-idma2-core {
+			compatible = "ipg2pie-idma2-core";
+			type = "idma-core";
+			idmainstance = <0x2>;
+			reg = <IPS_ICE_PIE_TOP_POGO_IDMA2_POGO_IDMA_CORE_BASE 0x28>;
+			offset = <0xc800>;
+		};
+
+		pie-pogoizer {
+			compatible = "ipg2pie-pogoizer";
+			type = "pogoizer";
+			reg = <IPS_ICE_PIE_TOP_POGOIZER_BASE 0x48>;
+			offset = <0x10000>;
+		};
+
+		pie-ot-pogo-idma-udma {
+			compatible = "ipg2pie-ot-pogo-idma-udma";
+			type = "idma-udma";
+			reg = <IPS_ICE_PIE_TOP_OT_POGO_IDMA_POGO_IDMA_UDMA_BASE 0x38>;
+			offset = <0x14000>;
+		};
+
+		pie-ot-pogo-idma-core {
+			compatible = "ipg2pie-ot-pogo-idma-core";
+			type = "idma-core";
+			reg = <IPS_ICE_PIE_TOP_OT_POGO_IDMA_POGO_IDMA_CORE_BASE 0x28>;
+			offset = <0x14800>;
+		};
+
+		pie-otpogoizer {
+			compatible = "ipg2pie-otpogoizer";
+			type = "otpogoizer";
+			reg = <IPS_ICE_PIE_TOP_OTPOGOIZER_BASE 0x48>;
+			offset = <0x18000>;
+		};
+
+		pie-colorshift {
+			compatible = "ipg2pie-colorshift";
+			type = "colorshift";
+			reg = <IPS_ICE_PIE_TOP_COLORSHIFT_BASE 0x28>;
+			offset = <0x28000>;
+		};
+
+		pie-lut1d-rgb2esrgb {
+			compatible = "ipg2pie-lut1d-rgb2esrgb";
+			type = "lut1d-rgb2esrgb";
+			reg = <IPS_ICE_PIE_TOP_LUT1D_RGB2ESRGB_BASE 0x4000>;
+			offset = <0x2c000>;
+		};
+
+		pie-sccsc {
+			compatible = "ipg2pie-sccsc";
+			type = "sccsc";
+			reg = <IPS_ICE_PIE_TOP_SCCSC_BASE 0x68>;
+			offset = <0x30000>;
+		};
+
+		pie-es2y {
+			compatible = "ipg2pie-es2y";
+			type = "es2y";
+			reg = <IPS_ICE_PIE_TOP_ES2Y_BASE 0x124>;
+			offset = <0x34000>;
+		};
+
+		pie-cstats {
+			compatible = "ipg2pie-cstats";
+			type = "cstats";
+			reg = <IPS_ICE_PIE_TOP_CSTATS_BASE 0x880>;
+			offset = <0x38000>;
+		};
+
+		pie-otmarb {
+			compatible = "ipg2pie-otmarb";
+			type = "otmarb";
+			reg = <IPS_ICE_PIE_TOP_OTMARB_BASE 0x28>;
+			offset = <0x3c000>;
+		};
+
+		pie-ngadjust {
+			compatible = "ipg2pie-ngadjust";
+			type = "ngadjust";
+			reg = <IPS_ICE_PIE_TOP_NGADJUST_BASE 0x2000>;
+			offset = <0x40000>;
+		};
+
+		pie-istone {
+			compatible = "ipg2pie-istone";
+			type = "istone";
+			reg = <IPS_ICE_PIE_TOP_ISTONE_BASE 0x38>;
+			offset = <0x44000>;
+		};
+
+		pie-tcnsense {
+			compatible = "ipg2pie-tcnsense";
+			type = "tcnsense";
+			reg = <IPS_ICE_PIE_TOP_TCNSENSE_BASE 0x3000>;
+			offset = <0x48000>;
+		};
+
+		pie-denoise {
+			compatible = "ipg2pie-tcnsense";
+			type = "tcnsense";
+			reg = <IPS_ICE_PIE_TOP_DENOISE_BASE 0xc>;
+			offset = <0x4c000>;
+		};
+
+		pie-dsmf {
+			compatible = "ipg2pie-dsmf";
+			type = "dsmf";
+			reg = <IPS_ICE_PIE_TOP_DSMF_BASE 0x1108>;
+			offset = <0x50000>;
+		};
+
+		pie-decim {
+			compatible = "ipg2pie-decim";
+			type = "decim";
+			reg = <IPS_ICE_PIE_TOP_DECIM_BASE 0x10>;
+			offset = <0x54000>;
+		};
+
+		pie-y2es {
+			compatible = "ipg2pie-y2es";
+			type = "y2es";
+			reg = <IPS_ICE_PIE_TOP_Y2ES_BASE 0x124>;
+			offset = <0x58000>;
+		};
+
+		pie-xyscale {
+			compatible = "ipg2pie-xyscale";
+			type = "xyscale";
+			reg = <IPS_ICE_PIE_TOP_XYSCALE_BASE 0x4c>;
+			offset = <0x5c000>;
+		};
+
+		pie-clippad {
+			compatible = "ipg2pie-clippad";
+			type = "clippad";
+			reg = <IPS_ICE_PIE_TOP_CLIPPAD_BASE 0x68>;
+			offset = <0x60000>;
+		};
+
+		pie-depogoizer {
+			compatible = "ipg2pie-depogoizer";
+			type = "depogoizer";
+			reg = <IPS_ICE_PIE_TOP_DEPOGOIZER_BASE 0x10>;
+			offset = <0x64000>;
+		};
+
+		pie-pogo-odma-udma {
+			compatible = "ipg2pie-pogo-odma-udma";
+			type = "pogo-odma-udma";
+			reg = <IPS_ICE_PIE_TOP_POGO_ODMA_POGO_ODMA_UDMA_BASE 0x38>;
+			offset = <0x68000>;
+		};
+
+		pie-pogo-odma-core {
+			compatible = "ipg2pie-pogo-odma-core";
+			type = "pogo-odma-core";
+			reg = <IPS_ICE_PIE_TOP_POGO_ODMA_POGO_ODMA_CORE_BASE 0x28>;
+			offset = <0x68800>;
+		};
+
+		pie-otdepogoizer {
+			compatible = "ipg2pie-otdepogoizer";
+			type = "otdepogoizer";
+			reg = <IPS_ICE_PIE_TOP_OTDEPOGOIZER_BASE 0x10>;
+			offset = <0x6c000>;
+		};
+
+		pie-pogo-otodma-udma {
+			compatible = "ipg2pie-pogo-otodma-udma";
+			type = "pogo-otodma-udma";
+			reg = <IPS_ICE_PIE_TOP_POGO_OTODMA_POGO_ODMA_UDMA_BASE  0x38>;
+			offset = <0x70000>;
+		};
+
+		pie-pogo-otodma-core {
+			compatible = "ipg2pie-pogo-otodma-core";
+			type = "pogo-otodma-core";
+			reg = <IPS_ICE_PIE_TOP_POGO_OTODMA_POGO_ODMA_CORE_BASE 0x28>;
+			offset = <0x70800>;
+		};
+
+		pie-lut1d-bde0 {
+			compatible = "ipg2pie-lut1d-bde0";
+			type = "lut1d-bde";
+			reg = <IPS_ICE_PIE_TOP_DISTORT_TOP_ANTIFCOR_TOP_LUT1D_BDE0_BASE 0x800>;
+			offset = <0x1c000>;
+		};
+
+		pie-lut1d-bde1 {
+			compatible = "ipg2pie-lut1d-bde1";
+			type = "lut1d-bde";
+			reg = <IPS_ICE_PIE_TOP_DISTORT_TOP_ANTIFCOR_TOP_LUT1D_BDE1_BASE 0x800>;
+			offset = <0x20000>;
+		};
+
+		pie-lut1d-bde2 {
+			compatible = "ipg2pie-lut1d-bde2";
+			type = "lut1d-bde";
+			reg = <IPS_ICE_PIE_TOP_DISTORT_TOP_ANTIFCOR_TOP_LUT1D_BDE2_BASE 0x800>;
+			offset = <0x24000>;
+		};
+
+		pie-antifcor {
+			compatible = "ipg2pie-antifcor";
+			type = "antifcor";
+			reg = <IPS_ICE_PIE_TOP_DISTORT_TOP_ANTIFCOR_TOP_ANTIFCOR_BASE 0x10>;
+			offset = <0x88000>;
+		};
+
+		pie-ddma-ac-data0 {
+			compatible = "ipg2pie-ddma-ac-data0";
+			type = "ddma-ac-data";
+			reg = <IPS_ICE_PIE_TOP_DISTORT_TOP_ANTIFCOR_TOP_DDMA_AC_DATA0_BASE 0x38>;
+			offset = <0x8c000>;
+		};
+
+		pie-ddma-ac-data1 {
+			compatible = "ipg2pie-ddma-ac-data1";
+			type = "ddma-ac-data";
+			reg = <IPS_ICE_PIE_TOP_DISTORT_TOP_ANTIFCOR_TOP_DDMA_AC_DATA1_BASE 0x38>;
+			offset = <0x90000>;
+		};
+
+		pie-ddma-ac-data2 {
+			compatible = "ipg2pie-ddma-ac-data2";
+			type = "ddma-ac-data";
+			reg = <IPS_ICE_PIE_TOP_DISTORT_TOP_ANTIFCOR_TOP_DDMA_AC_DATA2_BASE 0x38>;
+			offset = <0x94000>;
+		};
+
+		pie-ddma-ac-corr0 {
+			compatible = "ipg2pie-ddma-ac-corr0";
+			type = "ddma-ac-corr";
+			reg = <IPS_ICE_PIE_TOP_DISTORT_TOP_ANTIFCOR_TOP_DDMA_AC_CORR0_BASE 0x38>;
+			offset = <0x98000>;
+		};
+
+		pie-ddma-ac-corr1 {
+			compatible = "ipg2pie-ddma-ac-corr1";
+			type = "ddma-ac-corr";
+			reg = <IPS_ICE_PIE_TOP_DISTORT_TOP_ANTIFCOR_TOP_DDMA_AC_CORR1_BASE 0x38>;
+			offset = <0x9c000>;
+		};
+
+		pie-ddma-ac-corr2 {
+			compatible = "ipg2pie-ddma-ac-corr2";
+			type = "ddma-ac-corr";
+			reg = <IPS_ICE_PIE_TOP_DISTORT_TOP_ANTIFCOR_TOP_DDMA_AC_CORR2_BASE 0x38>;
+			offset = <0xa0000>;
+		};
+
+		pie-distort {
+			compatible = "ipg2pie-distort";
+			type = "distort";
+			reg = <IPS_ICE_PIE_TOP_DISTORT_TOP_DISTORT_BASE 0x400>;
+			offset = <0x78000>;
+		};
+
+		pie-dis-map {
+			compatible = "ipg2pie-dis-map";
+			type = "dis-map";
+			reg = <IPS_ICE_PIE_TOP_DISTORT_TOP_DISTORT_MAP_BASE 0x7c>;
+			offset = <0xa4000>;
+		};
+
+		pie-xycscale {
+			compatible = "ipg2pie-xycscale";
+			type = "xycscale";
+			reg = <IPS_ICE_PIE_TOP_XYCSCALE_BASE 0x50>;
+			offset = <0x74000>;
+		};
+
+		pie-mrc {
+			compatible = "ipg2pie-mrc";
+			type = "mrc";
+			reg = <IPS_ICE_PIE_TOP_MRC_BASE 0x28>;
+			offset = <0x7c000>;
+		};
+
+		pie-mrcdepogoizer {
+			compatible = "ipg2pie-mrcdepogoizer";
+			type = "mrcdepogoizer";
+			reg = <IPS_ICE_PIE_TOP_MRCDEPOGOIZER_BASE 0x10>;
+			offset = <0x80000>;
+		};
+
+		pie-pogo-mrc-odma-udma {
+			compatible = "ipg2pie-pogo-mrc-odma-udma";
+			type = "odma-udma";
+			reg = <IPS_ICE_PIE_TOP_POGO_MRC_ODMA_POGO_ODMA_UDMA_BASE 0x38>;
+			offset = <0x84000>;
+		};
+
+		pie-pogo-mrc-odma-core {
+			compatible = "ipg2pie-pogo-mrc-odma-core";
+			type = "odma-core";
+			reg = <IPS_ICE_PIE_TOP_POGO_MRC_ODMA_POGO_ODMA_CORE_BASE 0x28>;
+			offset = <0x84800>;
+		};
+	};
+
+        cisx0 {
+	        compatible = "ipg2cisx", "ipg2ice", "g2-img-pipe";
+		#address-cells = <1>;
+		#size-cells = <1>;
+
+		reg = <IPS_ICE_CISX0_BASE 0x10000>;
+		interrupts = <0 195 4>;
+		clock-frequency = <200000000>; /* need to confirm this is correct clock */
+
+                cisx-instance = <0x0>;
+
+		ranges;
+
+		cisx-odma0 {
+			compatible = "ipg2cisx-odma0", "ipg2cisx-odma";
+			type = "odma";
+                        odma-instance = <0x0>;
+			reg = <IPS_ICE_CISX0_ODMA0_BASE 0x38>;
+			offset = <0x0>;
+		};
+
+		cisx-odma1 {
+			compatible = "ipg2cisx-odma1", "ipg2cisx-odma";
+			type = "odma";
+                        odma-instance = <0x1>;
+			reg = <IPS_ICE_CISX0_ODMA1_BASE 0x38>;
+			offset = <0x1000>;
+		};
+
+		cisx-odma2 {
+			compatible = "ipg2cisx-odma2", "ipg2cisx-odma";
+			type = "odma";
+                        odma-instance = <0x2>;
+			reg = <IPS_ICE_CISX0_ODMA2_BASE 0x38>;
+			offset = <0x2000>;
+		};
+
+		cisx-odma3 {
+			compatible = "ipg2cisx-odma3", "ipg2cisx-odma";
+			type = "odma";
+                        odma-instance = <0x3>;
+			reg = <IPS_ICE_CISX0_ODMA3_BASE 0x38>;
+			offset = <0x3000>;
+		};
+
+		cisx-odma4 {
+			compatible = "ipg2cisx-odma4", "ipg2cisx-odma";
+			type = "odma";
+                        odma-instance = <0x4>;
+			reg = <IPS_ICE_CISX0_ODMA4_BASE 0x38>;
+			offset = <0x4000>;
+		};
+
+		cisx-odma5 {
+			compatible = "ipg2cisx-odma5", "ipg2cisx-odma";
+			type = "odma";
+                        odma-instance = <0x5>;
+			reg = <IPS_ICE_CISX0_ODMA5_BASE 0x38>;
+			offset = <0x5000>;
+		};
+
+		cisx-idma0 {
+			compatible = "ipg2cisx-idma0", "ipg2cisx-idma";
+			type = "idma";
+                        idma-instance = <0x0>;
+			reg = <IPS_ICE_CISX0_IDMA0_BASE 0x34>;
+			offset = <0x6000>;
+		};
+
+		cisx-idma1 {
+			compatible = "ipg2cisx-idma1", "ipg2cisx-idma";
+			type = "idma";
+                        idma-instance = <0x1>;
+			reg = <IPS_ICE_CISX0_IDMA1_BASE 0x34>;
+			offset = <0x7000>;
+		};
+
+		cisx-int {
+			compatible = "ipg2cisx-int";
+			type = "reg-core";
+			reg = <IPS_ICE_CISX0_CISX_INT_BASE 0x210>;
+			offset = <0x8000>;
+		};
+	};
+
+	cisx1 {
+	        compatible = "ipg2cisx", "ipg2ice", "g2-img-pipe";
+		#address-cells = <1>;
+		#size-cells = <1>;
+
+		reg = <IPS_ICE_CISX1_BASE 0x10000>;
+		clock-frequency = <200000000>; /* need to confirm this is correct clock */
+
+                /* Note: Shares an interrupt with cisx0 */
+
+                cisx-instance = <0x1>;
+
+		ranges;
+
+		cisx-odma0 {
+			compatible = "ipg2cisx-odma0", "ipg2cisx-odma";
+			type = "odma";
+                        odma-instance = <0x0>;
+			reg = <IPS_ICE_CISX1_ODMA0_BASE 0x38>;
+			offset = <0x0>;
+		};
+
+		cisx-odma1 {
+			compatible = "ipg2cisx-odma1", "ipg2cisx-odma";
+			type = "odma";
+                        odma-instance = <0x1>;
+			reg = <IPS_ICE_CISX1_ODMA1_BASE 0x38>;
+			offset = <0x1000>;
+		};
+
+		cisx-odma2 {
+			compatible = "ipg2cisx-odma2", "ipg2cisx-odma";
+			type = "odma";
+                        odma-instance = <0x2>;
+			reg = <IPS_ICE_CISX1_ODMA2_BASE 0x38>;
+			offset = <0x2000>;
+		};
+
+		cisx-odma3 {
+			compatible = "ipg2cisx-odma3", "ipg2cisx-odma";
+			type = "odma";
+                        odma-instance = <0x3>;
+			reg = <IPS_ICE_CISX1_ODMA3_BASE 0x38>;
+			offset = <0x3000>;
+		};
+
+		cisx-odma4 {
+			compatible = "ipg2cisx-odma4", "ipg2cisx-odma";
+			type = "odma";
+                        odma-instance = <0x4>;
+			reg = <IPS_ICE_CISX1_ODMA4_BASE 0x38>;
+			offset = <0x4000>;
+		};
+
+		cisx-odma5 {
+			compatible = "ipg2cisx-odma5", "ipg2cisx-odma";
+			type = "odma";
+                        odma-instance = <0x5>;
+			reg = <IPS_ICE_CISX1_ODMA5_BASE 0x38>;
+			offset = <0x5000>;
+		};
+
+		cisx-idma0 {
+			compatible = "ipg2cisx-idma0", "ipg2cisx-idma";
+			type = "idma";
+                        idma-instance = <0x0>;
+			reg = <IPS_ICE_CISX1_IDMA0_BASE 0x34>;
+			offset = <0x6000>;
+		};
+
+		cisx-idma1 {
+			compatible = "ipg2cisx-idma1", "ipg2cisx-idma";
+			type = "idma";
+                        idma-instance = <0x1>;
+			reg = <IPS_ICE_CISX1_IDMA1_BASE 0x34>;
+			offset = <0x7000>;
+		};
+
+		cisx-int {
+			compatible = "ipg2cisx-int";
+			type = "reg-core";
+			reg = <IPS_ICE_CISX1_CISX_INT_BASE 0x210>;
+			offset = <0x8000>;
+		};
+	};
+
+	scan {
+		compatible = "ipg2scan", "ipg2ice", "g2-img-pipe";
+		#address-cells = <1>;
+		#size-cells = <1>;
+
+		reg = <IPS_ICE_SCAN_TOP_BASE 0x10000>;
+		interrupts = <0 193 4>;  // irq for scan handled by scan_common
+		clock-frequency = <250000000>;
+		pinctrl-0 = <&scanledsp_pins &scanclksel_pins>;
+		pinctrl-names = "default";
+
+		ranges;
+
+		scan-top {
+			compatible = "ipg2scan-top";
+			type = "reg-top";
+			reg = <IPS_ICE_SCAN_TOP_BASE 0xc>;
+			offset = <0x0>;
+		};
+
+		scan-core {
+			compatible = "ipg2scan-core";
+			type = "reg-core";
+			reg = <IPS_ICE_SCAN_TOP_SCAN_BASE 0x10c>;
+			offset = <0x200>;
+		};
+
+		scan-vcap {
+			compatible = "ipg2scan-vcap";
+			type = "reg-vcap";
+			reg = <IPS_ICE_SCAN_TOP_VCAP_BASE 0x38>;
+			offset = <0x600>;
+		};
+
+		scan-lvdsafe0 {
+			compatible = "ipg2scan-lvdsafe0";
+			type = "lvdsafe";
+			reg = <IPS_ICE_SCAN_TOP_LVDSAFE0_BASE 0xa8>;
+			offset = <0x800>;
+		};
+
+		scan-lvdsafe1 {
+			compatible = "ipg2scan-lvdsafe1";
+			type = "lvdsafe";
+			reg = <IPS_ICE_SCAN_TOP_LVDSAFE1_BASE 0xa8>;
+			offset = <0xa00>;
+		};
+	};
+
+	pic0 {
+		compatible = "ipg2pic", "ipg2ice", "g2-img-pipe";
+		#address-cells = <1>;
+		#size-cells = <1>;
+
+		reg = <IPS_ICE_PIC_TOP_BASE 0x10000>;
+		interrupts = <0 191 4>;  // irq for PIC 0
+		clock-frequency = <200000000>; /* need to figure out correct clock(s) that go here */
+
+		picinstance = <0x0>;
+
+		ranges;
+
+		pic-top {
+			compatible = "ipg2pic-top";
+			type = "reg-top";
+			reg = <IPS_ICE_PIC_TOP_PIC0_BASE 0x18>;
+			offset = <0x0>;
+		};
+
+		pic-adcnorm {
+			compatible = "ipg2pic-adcnorm";
+			type = "adcnorm";
+			reg = <IPS_ICE_PIC_TOP_PIC0_ADCNORM_BASE 0x20>;
+			offset = <0x200>;
+		};
+
+		pic-bulbmon {
+			compatible = "ipg2pic-bulbmon";
+			type = "bulbmon";
+			reg = <IPS_ICE_PIC_TOP_PIC0_BULBMON_BASE 0x1c>;
+			offset = <0x400>;
+		};
+
+		pic-lrmargin0 {
+			compatible = "ipg2pic-lrmargin0";
+			type = "lrmargin";
+			lrmargininstance = <0x0>;
+			reg = <IPS_ICE_PIC_TOP_PIC0_LRMARGIN0_BASE 0x18>;
+			offset = <0x600>;
+		};
+
+		pic-idma-2d {
+			compatible = "ipg2pic-idma-2d";
+			type = "idma-2d";
+			reg = <IPS_ICE_PIC_TOP_PIC0_IDMA_2D_BASE 0x3c>;
+			offset = <0x800>;
+		};
+
+		pic-prnudsnu {
+			compatible = "ipg2pic-top";
+			type = "reg-top";
+			reg = <IPS_ICE_PIC_TOP_PIC0_PRNUDSNU_BASE 0x78>;
+			offset = <0xa00>;
+		};
+
+		pic-newman {
+			compatible = "ipg2pic-newman";
+			type = "newman";
+			reg = <IPS_ICE_PIC_TOP_PIC0_NEWMAN_BASE 0x20>;
+			offset = <0xc00>;
+		};
+
+		pic-psesd {
+			compatible = "ipg2pic-psesd";
+			type = "psesd";
+			reg = <IPS_ICE_PIC_TOP_PIC0_PS_ESD_BASE 0x78>;
+			offset = <0xe00>;
+		};
+
+		pic-hfir {
+			compatible = "ipg2pic-hfir";
+			type = "hfir";
+			reg = <IPS_ICE_PIC_TOP_PIC0_HFIR_BASE 0x30>;
+			offset = <0x1000>;
+		};
+
+		pic-hscale {
+			compatible = "ipg2pic-hscale";
+			type = "hscale";
+			reg = <IPS_ICE_PIC_TOP_PIC0_HSCALE_BASE 0x10>;
+			offset = <0x1200>;
+		};
+
+		pic-lrmargin1 {
+		    compatible = "ipg2pic-lrmargin1";
+		    type = "lrmargin1";
+                    lrmargininstance = <0x1>;
+		    reg = <IPS_ICE_PIC_TOP_PIC0_LRMARGIN1_BASE 0x18>;
+		    offset = <0x1400>;
+		};
+
+		pic-wdma-top {
+			compatible = "ipg2pic-wdma-top";
+			type = "wdma-top";
+			reg = <IPS_ICE_PIC_TOP_PIC0_PIC_WDMA_BASE 0x14>;
+			offset = <0x1600>;
+		};
+
+		pic-wdma-dma0 {
+			compatible = "ipg2pic-wdma-dma0";
+			type = "wdma-dma";
+                        wdmainstance = <0x0>;
+			reg = <IPS_ICE_PIC_TOP_PIC0_PIC_WDMA_DMA0_BASE 0x40>;
+			offset = <0x1680>;
+		};
+
+		pic-wdma-dma1 {
+			compatible = "ipg2pic-wdma-dma1";
+			type = "wdma-dma";
+                        wdmainstance = <0x1>;
+			reg = <IPS_ICE_PIC_TOP_PIC0_PIC_WDMA_DMA1_BASE 0x40>;
+			offset = <0x1700>;
+		};
+
+		pic-wdma-dma2 {
+			compatible = "ipg2pic-wdma-dma0";
+			type = "wdma-dma";
+                        wdmainstance = <0x2>;
+			reg = <IPS_ICE_PIC_TOP_PIC0_PIC_WDMA_DMA2_BASE 0x40>;
+			offset = <0x1780>;
+		};
+
+		pic-skewdet {
+			compatible = "ipg2pic-skewdet";
+			type = "skewdet";
+			reg = <IPS_ICE_PIC_TOP_PIC0_SKEWDET_BASE 0x38>;
+			offset = <0x1800>;
+		};
+
+		pic-skew-odma {
+			compatible = "ipg2pic-wdma-top";
+			type = "skew-odma";
+			reg = <IPS_ICE_PIC_TOP_PIC0_SKEW_ODMA_BASE 0x40>;
+			offset = <0x1a00>;
+		};
+
+		pic-antiflin-top {
+			compatible = "ipg2pic-antiflin-top";
+			type = "antiflin-top";
+			reg = <IPS_ICE_PIC_TOP_PIC0_ANTIFLIN_BASE 0x38>;
+			offset = <0x1c00>;
+		};
+
+		pic-antiflin-wdma0 {
+			compatible = "ipg2pic-antiflin-wdma0";
+			type = "antiflin-wdma";
+                        aflarewdmainstance = <0x0>;
+			reg = <IPS_ICE_PIC_TOP_PIC0_ANTIFLIN_WDMA0_BASE 0x40>;
+			offset = <0x1e00>;
+		};
+
+		pic-antiflin-wdma1 {
+			compatible = "ipg2pic-antiflin-wdma1";
+			type = "antiflin-wdma";
+                        aflarewdmainstance = <0x1>;
+			reg = <IPS_ICE_PIC_TOP_PIC0_ANTIFLIN_WDMA1_BASE 0x40>;
+			offset = <0x1e80>;
+		};
+
+		pic-antiflin-wdma2 {
+			compatible = "ipg2pic-antiflin-wdma2";
+			type = "antiflin-wdma";
+                        aflarewdmainstance = <0x2>;
+			reg = <IPS_ICE_PIC_TOP_PIC0_ANTIFLIN_WDMA2_BASE 0x40>;
+			offset = <0x1f00>;
+		};
+
+		pic-bitreduct {
+			compatible = "ipg2pic-bitreduct";
+			type = "bitreduct";
+			reg = <IPS_ICE_PIC_TOP_PIC0_BITREDUCT_BASE 0x1010>;
+			offset = <0x2000>;
+		};
+	};
+
+	pic1 {
+		compatible = "ipg2pic", "ipg2ice", "g2-img-pipe";
+		#address-cells = <1>;
+		#size-cells = <1>;
+
+		reg = <IPS_ICE_PIC_TOP_PIC1_BASE 0x10000>;
+		interrupts = <0 192 4>;  // irq for PIC 1
+		clock-frequency = <200000000>; /* need to figure out correct clock(s) that go here */
+
+		picinstance = <0x1>;
+
+		ranges;
+
+		pic-top {
+			compatible = "ipg2pic-top";
+			type = "reg-top";
+			reg = <IPS_ICE_PIC_TOP_PIC1_BASE 0x18>;
+			offset = <0x0>;
+		};
+
+		pic-adcnorm {
+			compatible = "ipg2pic-adcnorm";
+			type = "adcnorm";
+			reg = <IPS_ICE_PIC_TOP_PIC1_ADCNORM_BASE 0x20>;
+			offset = <0x200>;
+		};
+
+		pic-bulbmon {
+			compatible = "ipg2pic-bulbmon";
+			type = "bulbmon";
+			reg = <IPS_ICE_PIC_TOP_PIC1_BULBMON_BASE 0x1c>;
+			offset = <0x400>;
+		};
+
+		pic-lrmargin0 {
+			compatible = "ipg2pic-lrmargin0";
+			type = "lrmargin";
+			lrmargininstance = <0x0>;
+			reg = <IPS_ICE_PIC_TOP_PIC1_LRMARGIN0_BASE 0x18>;
+			offset = <0x600>;
+		};
+
+		pic-idma-2d {
+			compatible = "ipg2pic-idma-2d";
+			type = "idma-2d";
+			reg = <IPS_ICE_PIC_TOP_PIC1_IDMA_2D_BASE 0x3c>;
+			offset = <0x800>;
+		};
+
+		pic-prnudsnu {
+			compatible = "ipg2pic-top";
+			type = "reg-top";
+			reg = <IPS_ICE_PIC_TOP_PIC1_PRNUDSNU_BASE 0x78>;
+			offset = <0xa00>;
+		};
+
+		pic-newman {
+			compatible = "ipg2pic-newman";
+			type = "newman";
+			reg = <IPS_ICE_PIC_TOP_PIC1_NEWMAN_BASE 0x20>;
+			offset = <0xc00>;
+		};
+
+		pic-psesd {
+			compatible = "ipg2pic-psesd";
+			type = "psesd";
+			reg = <IPS_ICE_PIC_TOP_PIC1_PS_ESD_BASE 0x78>;
+			offset = <0xe00>;
+		};
+
+		pic-hfir {
+			compatible = "ipg2pic-hfir";
+			type = "hfir";
+			reg = <IPS_ICE_PIC_TOP_PIC1_HFIR_BASE 0x30>;
+			offset = <0x1000>;
+		};
+
+		pic-hscale {
+			compatible = "ipg2pic-hscale";
+			type = "hscale";
+			reg = <IPS_ICE_PIC_TOP_PIC1_HSCALE_BASE 0x10>;
+			offset = <0x1200>;
+		};
+
+		pic-lrmargin1 {
+		    compatible = "ipg2pic-lrmargin1";
+		    type = "lrmargin1";
+                    lrmargininstance = <0x1>;
+		    reg = <IPS_ICE_PIC_TOP_PIC1_LRMARGIN1_BASE 0x18>;
+		    offset = <0x1400>;
+		};
+
+		pic-wdma-top {
+			compatible = "ipg2pic-wdma-top";
+			type = "wdma-top";
+			reg = <IPS_ICE_PIC_TOP_PIC1_PIC_WDMA_BASE 0x14>;
+			offset = <0x1600>;
+		};
+
+		pic-wdma-dma0 {
+			compatible = "ipg2pic-wdma-dma0";
+			type = "wdma-dma";
+                        wdmainstance = <0x0>;
+			reg = <IPS_ICE_PIC_TOP_PIC1_PIC_WDMA_DMA0_BASE 0x40>;
+			offset = <0x1680>;
+		};
+
+		pic-wdma-dma1 {
+			compatible = "ipg2pic-wdma-dma1";
+			type = "wdma-dma";
+                        wdmainstance = <0x1>;
+			reg = <IPS_ICE_PIC_TOP_PIC1_PIC_WDMA_DMA1_BASE 0x40>;
+			offset = <0x1700>;
+		};
+
+		pic-wdma-dma2 {
+			compatible = "ipg2pic-wdma-dma0";
+			type = "wdma-dma";
+                        wdmainstance = <0x2>;
+			reg = <IPS_ICE_PIC_TOP_PIC1_PIC_WDMA_DMA2_BASE 0x40>;
+			offset = <0x1780>;
+		};
+
+		pic-skewdet {
+			compatible = "ipg2pic-skewdet";
+			type = "skewdet";
+			reg = <IPS_ICE_PIC_TOP_PIC1_SKEWDET_BASE 0x38>;
+			offset = <0x1800>;
+		};
+
+		pic-skew-odma {
+			compatible = "ipg2pic-wdma-top";
+			type = "skew-odma";
+			reg = <IPS_ICE_PIC_TOP_PIC1_SKEW_ODMA_BASE 0x40>;
+			offset = <0x1a00>;
+		};
+
+		pic-antiflin-top {
+			compatible = "ipg2pic-antiflin-top";
+			type = "antiflin-top";
+			reg = <IPS_ICE_PIC_TOP_PIC1_ANTIFLIN_BASE 0x38>;
+			offset = <0x1c00>;
+		};
+
+		pic-antiflin-wdma0 {
+			compatible = "ipg2pic-antiflin-wdma0";
+			type = "antiflin-wdma";
+                        aflarewdmainstance = <0x0>;
+			reg = <IPS_ICE_PIC_TOP_PIC1_ANTIFLIN_WDMA0_BASE 0x40>;
+			offset = <0x1e00>;
+		};
+
+		pic-antiflin-wdma1 {
+			compatible = "ipg2pic-antiflin-wdma1";
+			type = "antiflin-wdma";
+                        aflarewdmainstance = <0x1>;
+			reg = <IPS_ICE_PIC_TOP_PIC1_ANTIFLIN_WDMA1_BASE 0x40>;
+			offset = <0x1e80>;
+		};
+
+		pic-antiflin-wdma2 {
+			compatible = "ipg2pic-antiflin-wdma2";
+			type = "antiflin-wdma";
+                        aflarewdmainstance = <0x2>;
+			reg = <IPS_ICE_PIC_TOP_PIC1_ANTIFLIN_WDMA2_BASE 0x40>;
+			offset = <0x1f00>;
+		};
+
+		pic-bitreduct {
+			compatible = "ipg2pic-bitreduct";
+			type = "bitreduct";
+			reg = <IPS_ICE_PIC_TOP_PIC1_BITREDUCT_BASE 0x1010>;
+			offset = <0x2000>;
+		};
+	};
+
+     icetest
+     {
+        compatible = "icetest block";
+        reg = <IPS_ICE_ICE_TEST_DMA_BASE 0x80>;
+        interrupts = <0 194 4>;  // irq for icetest
+        #address-cells = <1>;
+        #size-cells = <1>;
+
+	ranges;
+
+        icetest-common
+        {
+           compatible = "ICETEST BLOCK-0200";  // IP Major Tag Rev 0, Rev 1
+           instance = <0x0>;  // only 1 instance of icetest
+           reg = <IPS_ICE_ICE_TEST_DMA_BASE 0x40>;
+        };
+
+        icetest-idma
+        {
+           compatible = "ICETEST IDMA-0200";  // IP Major Tag Rev 0, Rev 1
+           instance = <0x0>;  // only 1 instance of icetest_idma
+           reg = <IPS_ICE_ICE_TEST_DMA_TESTIDMA_BASE 0x40>;
+        };
+     };
+

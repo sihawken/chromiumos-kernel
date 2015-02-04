@@ -75,6 +75,7 @@ struct pxa168fb_info {
 	unsigned		is_blanked:1;
 	unsigned		panel_rbswap:1;
 	unsigned		active:1;
+	unsigned	divider_bypass:1;
 };
 
 /*
@@ -118,6 +119,8 @@ struct pxa168fb_mach_info {
 	unsigned	panel_rbswap:1;
 	unsigned	active:1;
 	unsigned	enable_lcd:1;
+	unsigned	divider_bypass:1;
+
 };
 
 #endif /* __ASM_MACH_PXA168FB_H */

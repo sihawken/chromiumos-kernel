@@ -1,0 +1,157 @@
+/*
+ * Device Tree file for mv6270 CoAtl
+ */
+
+/dts-v1/;
+#include "mv6270.dtsi"
+#include "pegmatite-clocks.dtsi"
+
+/ {
+	model = "mv6270 TurnOn Card";
+	compatible = "marvell,mv6270-toc", "marvell,mv6270", "marvell,pegmatite";
+
+	memory {
+		device_type = "memory";
+		reg = <0x00000000 0x40000000>; /* 1 GB */
+	};
+
+	lcd0: lcd@d008b000 {
+		status = "okay";
+	};
+
+	uart0: uart@d4030000 {
+		status = "okay";
+	};
+	
+	
+    gpio-keys {
+    	compatible = "gpio-keys";
+  
+        dummy-lid-switch {
+            label = "lid";
+            gpios = <&gpio0 225 0x1>;
+            linux,input-type = <5>; /* EV_SW */
+            linux,code = <0>; /* SW_LID */
+            debounce-interval = <1>;
+            gpio-key,wakeup;
+        };
+    };
+	
+	gmac0: stmmac@d0700000 {
+		phy-mode = "rgmii-rxid";
+		clocks = <&apbus_lan_clkgate>;
+		pinctrl-0 = <&enet_pins>;
+		pinctrl-names = "default";
+		snps,reset-gpio = <&gpio0 34 0>;
+		snps,reset-active-low;
+		snps,reset-delays-us = <0 15000 15000>;
+		status = "okay";
+	};
+
+	usb_host0: ehci@d4291100 {
+		pinctrl-0 = <&usb2h_pins>;
+		pinctrl-names = "default";
+		status = "okay";
+	};
+
+	usb_host1: ehci@d4298100 {
+		pinctrl-0 = <&usb2x_pins>;
+		pinctrl-names = "default";
+		status = "okay";
+	};
+
+	usb3_dev: usb3dev@d4224000 {
+		pinctrl-0 = <&usb3_pins>;
+		pinctrl-names = "default";
+/*		status = "okay"; */
+	};
+
+	sdmmc@d4281000 {
+		broken-cd;
+		status = "okay";
+	};
+
+	sdmmc@d4280000 {
+		broken-cd;
+		status = "okay";
+	};
+
+	sdmmc@d4280800 {
+		broken-cd;
+		status = "okay";
+	};
+
+	i2c0: i2c@d4011000 {
+		pinctrl-0 = <&i2c0_pins>;
+		pinctrl-names = "default";
+		status = "okay";
+
+		eeprom0: eeprom@50 {
+			compatible = "atmel,24c64";
+			reg = <0x50>;
+			pagesize = <64>;
+		};
+
+		eeprom1: eeprom@51 {
+			compatible = "atmel,spd";
+			reg = <0x51>;
+			pagesize = <64>;
+		};
+	};
+
+	i2c3: i2c@d4033000 {
+		pinctrl-0 = <&i2c3_pins>;
+		pinctrl-names = "default";
+		status = "okay";
+	};
+
+	ahci@d4240000 {
+		pinctrl-0 = <&ahci_pins>;
+		pinctrl-names = "default";
+		status = "disabled";
+	};
+};
+
+&pinmux1 {
+	usb3_pins: pinmux_usb3_pins {
+		pinctrl-single,pins = <
+			0x0 0x1  /* usb3_nOC */
+			0x8 0x1  /* usb3_nPWR_EN */
+		>;
+	};
+
+	usb2x_pins: pinmux_usb2x_pins {
+		pinctrl-single,pins = <
+			0x4 0x1  /* usb2x_nOC */
+			0xC 0x1  /* usb2x_nPWR_EN */
+		>;
+	};
+
+	usb2h_pins: pinmux_usb2h_pins {
+		pinctrl-single,pins = <
+			0x10 0x1  /* usb2h_nOC */
+			0x14 0x1  /* usb2h_nPWR_EN */
+		>;
+	};
+
+	i2c0_pins: pinmux_i2c0_pins {
+		pinctrl-single,pins = <
+			0x20 0x1  /* i2c_sclk */
+			0x24 0x1  /* i2c_sda */
+		>;
+	};
+
+	i2c3_pins: pinmux_i2c3_pins {
+		pinctrl-single,pins = <
+			0x168 0x4 /* i2c_sclk */
+			0x16c 0x4 /* i2c_sda */
+		>;
+	};
+
+	ahci_pins: pinmux_ahci_pins {
+		pinctrl-single,pins = <
+			0x48 0x2  /* sata_active_led */
+			0x4C 0x2  /* sata_ready_led */
+		>;
+	};
+};

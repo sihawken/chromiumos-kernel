@@ -1,0 +1,97 @@
+/*
+ * Device Tree Include file for Marvell mv6270 SoC
+ *
+ * Contains definitions specific to the mv6270 SoC
+ */
+
+#include "regAddrs.h"
+#include "pegmatite.dtsi"
+
+/ {
+	model = "Marvell mv6270 SoC";
+	compatible = "marvell,mv6270", "marvell,pegmatite";
+
+	cpus {
+		#address-cells = <1>;
+		#size-cells = <0>;
+
+		cpu0: cpu@0 {
+			device_type = "cpu";
+			compatible = "arm,cortex-a53";
+			reg = <0x00ffff00>;
+		};
+
+		cpu1: cpu@1 {
+			device_type = "cpu";
+			compatible = "arm,cortex-a53";
+			reg = <0x00ffff01>;
+		};
+
+		cpu2: cpu@2 {
+			device_type = "cpu";
+			compatible = "arm,cortex-a53";
+			reg = <0x00ffff02>;
+		};
+
+		cpu3: cpu@3 {
+			device_type = "cpu";
+			compatible = "arm,cortex-a53";
+			reg = <0x00ffff03>;
+		};
+	};
+
+	sdmmc@d4281000 {
+		compatible = "mrvl,pxav3-mmc";
+		reg = <0xd4281000 0x200>;
+		interrupts = <0 39 4>;
+		clocks = <&sdmmc_clkgate>;
+		status = "disabled";
+	};
+
+	usb_otg: usbotg@d4298000 {
+		compatible = "fsl,imx27-usb","chipidea,ci13xxx";
+		reg = <0xd4298000 0x200>;
+		interrupts = <0 29 4>;
+		clocks = <&apbus_usb2a_clkgate>;
+		status = "disabled";
+	};
+
+	usb_host1: ehci@d4298100 {
+		compatible = "mrvl,mv-ehci", "usb-ehci";
+		reg = <0xd4298100 0x100>,
+			  <0xd0740000 0x40>;
+		reg-names = "", "phyregs";
+		interrupts = <0 29 4>;
+		clocks = <&apbus_usb2a_clkgate>;
+		mode = <1>; /*0 = MV_USB_MODE_OTG  1 = MV_USB_MODE_HOST */
+		status = "disabled";
+	};
+
+	pegmatite-pcie@d42c0000 {
+		compatible = "marvell,pegmatite-pcie";
+		reg = <0xd42c0000 0x10000>,
+		      <0xd0780000 0x10000>;
+		pci_mem_space = <0x90000000>;
+		pci_mem_size = <0x10000000>;
+		interrupts = <0 21 4>;
+		status = "disabled";
+	};
+
+	pegmatite-pcie@d42d0000 {
+		compatible = "marvell,pegmatite-pcie";
+		reg = <0xd42d0000 0x10000>,
+		      <0xd0790000 0x10000>;
+		interrupts = <0 20 4>;
+		pci_mem_space = <0x80000000>;
+		pci_mem_size = <0x10000000>;
+		status = "disabled";
+	};
+
+	ahci@d4240000 {
+		compatible = "snps,spear-ahci";
+		reg = <0xd4240000 0x180>;
+		interrupts = <0 34 0x4>;
+		clocks = <&apbus_sata_clkgate>;
+		status = "disabled";
+	};
+};

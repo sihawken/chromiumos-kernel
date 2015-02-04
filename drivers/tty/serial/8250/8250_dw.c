@@ -241,6 +241,10 @@ static int dw8250_probe_of(struct uart_port *p,
 		data->usr_reg = 0x27;
 		has_ucv = false;
 	} else if (!of_property_read_u32(np, "reg-io-width", &val)) {
+		if (of_device_is_compatible(np, "marvell,dw-apb-uart")) {
+			data->usr_reg = 0x7f;
+		}
+
 		switch (val) {
 		case 1:
 			break;
@@ -466,6 +470,7 @@ static const struct dev_pm_ops dw8250_pm_ops = {
 static const struct of_device_id dw8250_of_match[] = {
 	{ .compatible = "snps,dw-apb-uart" },
 	{ .compatible = "cavium,octeon-3860-uart" },
+	{ .compatible = "marvell,dw-apb-uart" },
 	{ /* Sentinel */ }
 };
 MODULE_DEVICE_TABLE(of, dw8250_of_match);

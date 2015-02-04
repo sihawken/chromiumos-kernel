@@ -1,0 +1,50 @@
+config ARCH_PEGMATITE
+	bool "Pegmatite SOCs with Device Tree support" if ARCH_MULTI_V7
+	select ARM_GIC
+	select COMMON_CLK
+	select GENERIC_CLOCKEVENTS
+	select GENERIC_IRQ_CHIP
+	select IRQ_DOMAIN
+	select MULTI_IRQ_HANDLER
+	select SPARSE_IRQ
+	select CLKDEV_LOOKUP
+	select PEGMATITE_TIMER
+	select ARCH_REQUIRE_GPIOLIB
+	select GPIO_PXA
+	select ARM_SIC
+	select ARM_HAS_SG_CHAIN
+	select MV_M2M
+	select HAVE_SMP
+	select SMP
+	select PEGMATITE_PCI
+	select PINCTRL
+	select PINCTRL_SINGLE
+
+if ARCH_PEGMATITE
+
+menu "Pegmatite SOC with device tree"
+
+config MACH_MV6270
+	bool "Marvell mv6270 boards"
+	help
+	  Say 'Y' here if you want your kernel to support boards based
+	  on the Marvell 6270 SoC with device tree.
+
+config MACH_MV6220
+	bool "Marvell mv6220 boards"
+	help
+	  Say 'Y' here if you want your kernel to support boards based
+	  on the Marvell 6220 SoC with device tree.
+
+config PEGMATITE_PCI
+	bool "PCI Express support"
+	select PCI
+
+config SHOGUN
+	bool "Selects FPGA features"
+        select FB_SHOGUN
+	help
+	  Say 'Y' here if you want your kernel to run on the shogun FPGA
+endmenu
+
+endif

@@ -27,7 +27,9 @@
 #include <linux/syscore_ops.h>
 #include <linux/slab.h>
 
+#ifndef CONFIG_ARCH_PEGMATITE
 #include <mach/irqs.h>
+#endif
 
 /*
  * We handle the GPIOs by banks, each bank covers up to 32 GPIOs with
@@ -48,16 +50,18 @@
  */
 
 #define GPLR_OFFSET	0x00
-#define GPDR_OFFSET	0x0C
-#define GPSR_OFFSET	0x18
-#define GPCR_OFFSET	0x24
-#define GRER_OFFSET	0x30
-#define GFER_OFFSET	0x3C
-#define GEDR_OFFSET	0x48
+#define GPDR_OFFSET	((gpio_type != PEG_GPIO) ? 0x0C : 0x04)
+#define GPSR_OFFSET	((gpio_type != PEG_GPIO) ? 0x18 : 0x08)
+#define GPCR_OFFSET	((gpio_type != PEG_GPIO) ? 0x24 : 0x0C)
+#define GRER_OFFSET	((gpio_type != PEG_GPIO) ? 0x30 : 0x10)
+#define GFER_OFFSET	((gpio_type != PEG_GPIO) ? 0x3C : 0x14)
+#define GEDR_OFFSET	((gpio_type != PEG_GPIO) ? 0x48 : 0x18)
+#define ITER0_OFFSET	0x50
+#define ITER1_OFFSET	0x54
 #define GAFR_OFFSET	0x54
 #define ED_MASK_OFFSET	0x9C	/* GPIO edge detection for AP side */
 
-#define BANK_OFF(n)	(((n) < 3) ? (n) << 2 : 0x100 + (((n) - 3) << 2))
+#define BANK_OFF(n)	((gpio_type != PEG_GPIO) ? (((n) < 3) ? (n) << 2 : 0x100 + (((n) - 3) << 2)) : (n * 0x100))
 
 int pxa_last_gpio;
 static int irq_base;
@@ -82,6 +86,8 @@ struct pxa_gpio_chip {
 	unsigned long	saved_gpdr;
 	unsigned long	saved_grer;
 	unsigned long	saved_gfer;
+	unsigned long	saved_iter0;
+	unsigned long	saved_iter1;
 #endif
 };
 
@@ -93,6 +99,7 @@ enum pxa_gpio_type {
 	PXA93X_GPIO,
 	MMP_GPIO = 0x10,
 	MMP2_GPIO,
+	PEG_GPIO = 0x20,
 };
 
 struct pxa_gpio_id {
@@ -140,6 +147,11 @@ static struct pxa_gpio_id mmp2_id = {
 	.gpio_nums	= 192,
 };
 
+static struct pxa_gpio_id peg_id = {
+	.type		= PEG_GPIO,
+	.gpio_nums	= 256,
+};
+
 #define for_each_gpio_chip(i, c)			\
 	for (i = 0, c = &pxa_gpio_chips[0]; i <= pxa_last_gpio; i += 32, c++)
 
@@ -161,6 +173,11 @@ static inline int gpio_is_pxa_type(int type)
 static inline int gpio_is_mmp_type(int type)
 {
 	return (type & MMP_GPIO) != 0;
+}
+
+static inline int gpio_is_peg_type(int type)
+{
+	return (type & PEG_GPIO) != 0;
 }
 
 /* GPIO86/87/88/89 on PXA26x have their direction bits in PXA_GPDR(2 inverted,
@@ -345,6 +362,10 @@ static inline void update_edge_detect(struct pxa_gpio_chip *c)
 	gfer |= c->irq_edge_fall & c->irq_mask;
 	writel_relaxed(grer, c->regbase + GRER_OFFSET);
 	writel_relaxed(gfer, c->regbase + GFER_OFFSET);
+
+	if (gpio_is_peg_type(gpio_type)) {
+		writel_relaxed(c->irq_mask, c->regbase + ITER0_OFFSET);
+	}
 }
 
 static int pxa_gpio_irq_type(struct irq_data *d, unsigned int type)
@@ -438,6 +459,10 @@ static void pxa_mask_muxed_gpio(struct irq_data *d)
 
 	c->irq_mask &= ~GPIO_bit(gpio);
 
+	if (gpio_is_peg_type(gpio_type)) {
+		writel_relaxed(c->irq_mask, c->regbase + ITER0_OFFSET);
+	}
+
 	grer = readl_relaxed(c->regbase + GRER_OFFSET) & ~GPIO_bit(gpio);
 	gfer = readl_relaxed(c->regbase + GFER_OFFSET) & ~GPIO_bit(gpio);
 	writel_relaxed(grer, c->regbase + GRER_OFFSET);
@@ -506,6 +531,7 @@ static struct of_device_id pxa_gpio_dt_ids[] = {
 	{ .compatible = "marvell,pxa93x-gpio",	.data = &pxa93x_id, },
 	{ .compatible = "marvell,mmp-gpio",	.data = &mmp_id, },
 	{ .compatible = "marvell,mmp2-gpio",	.data = &mmp2_id, },
+	{ .compatible = "marvell,peg-gpio", .data = &peg_id, },
 	{}
 };
 
@@ -620,6 +646,10 @@ static int pxa_gpio_probe(struct platform_device *pdev)
 
 	/* clear all GPIO edge detects */
 	for_each_gpio_chip(gpio, c) {
+		if (gpio_is_peg_type(gpio_type)) {
+			writel_relaxed(0, c->regbase + ITER0_OFFSET);
+		}
+
 		writel_relaxed(0, c->regbase + GFER_OFFSET);
 		writel_relaxed(0, c->regbase + GRER_OFFSET);
 		writel_relaxed(~0, c->regbase + GEDR_OFFSET);
@@ -693,6 +723,10 @@ static int pxa_gpio_suspend(void)
 		c->saved_grer = readl_relaxed(c->regbase + GRER_OFFSET);
 		c->saved_gfer = readl_relaxed(c->regbase + GFER_OFFSET);
 
+		if (gpio_is_peg_type(gpio_type)) {
+			c->saved_iter0 = readl_relaxed(c->regbase + ITER0_OFFSET);
+		}
+
 		/* Clear GPIO transition detect bits */
 		writel_relaxed(0xffffffff, c->regbase + GEDR_OFFSET);
 	}
@@ -705,6 +739,10 @@ static void pxa_gpio_resume(void)
 	int gpio;
 
 	for_each_gpio_chip(gpio, c) {
+		if (gpio_is_peg_type(gpio_type)) {
+			writel_relaxed(c->saved_iter0, c->regbase + ITER0_OFFSET);
+		}
+
 		/* restore level with set/clear */
 		writel_relaxed(c->saved_gplr, c->regbase + GPSR_OFFSET);
 		writel_relaxed(~c->saved_gplr, c->regbase + GPCR_OFFSET);

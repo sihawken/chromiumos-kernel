@@ -431,6 +431,16 @@ config QCOM_WDT
 	  on QCOM chipsets.  Currently supported targets are the MSM8960,
 	  APQ8064, and IPQ8064.
 
+config PEGMATITE_WATCHDOG
+	tristate "Pegmatite watchdog"
+	depends on ARCH_PEGMATITE
+	select WATCHDOG_CORE
+	help
+	  Say Y here if to include support for the watchdog timer
+	  in the Marvell Pegmatite ARM SoCs.
+	  To compile this driver as a module, choose M here: the
+	  module will be called pegmatite_wdt.
+
 # AVR32 Architecture
 
 config AT32AP700X_WDT

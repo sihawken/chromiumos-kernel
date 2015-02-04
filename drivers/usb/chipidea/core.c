@@ -502,7 +502,11 @@ static int ci_usb_phy_init(struct ci_hdrc *ci)
 		ci->transceiver = ci->platdata->phy;
 		return usb_phy_init(ci->transceiver);
 	} else {
+#ifdef CONFIG_ARCH_PEGMATITE
+		ci->global_phy = false;
+#else
 		ci->global_phy = true;
+#endif
 		ci->transceiver = usb_get_phy(USB_PHY_TYPE_USB2);
 		if (IS_ERR(ci->transceiver))
 			ci->transceiver = NULL;

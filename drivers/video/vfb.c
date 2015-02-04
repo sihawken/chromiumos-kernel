@@ -30,7 +30,8 @@
      *  The default can be overridden if the driver is compiled as a module
      */
 
-#define VIDEOMEMSIZE	(1*1024*1024)	/* 1 MB */
+#define VIDEOMEMSIZE	(4*1024*1024)	/* 1 MB */
+#define PIX_FMT_BGR565
 
 static void *videomemory;
 static u_long videomemorysize = VIDEOMEMSIZE;
@@ -79,14 +80,14 @@ static void rvfree(void *mem, unsigned long size)
 }
 
 static struct fb_var_screeninfo vfb_default = {
-	.xres =		640,
-	.yres =		480,
-	.xres_virtual =	640,
-	.yres_virtual =	480,
-	.bits_per_pixel = 8,
-	.red =		{ 0, 8, 0 },
-      	.green =	{ 0, 8, 0 },
-      	.blue =		{ 0, 8, 0 },
+	.xres =		1024,
+	.yres =		600,
+	.xres_virtual =	1024,
+	.yres_virtual =	600,
+	.bits_per_pixel = 16,
+	.red =		{ 11, 5, 0 },
+	.green =	{ 5, 6, 0 },
+	.blue =		{ 0, 5, 0 },
       	.activate =	FB_ACTIVATE_TEST,
       	.height =	-1,
       	.width =	-1,
@@ -238,13 +239,24 @@ static int vfb_check_var(struct fb_var_screeninfo *var,
 			var->blue.length = 5;
 			var->transp.offset = 15;
 			var->transp.length = 1;
-		} else {	/* RGB 565 */
+		} else {
+#ifdef PIX_FMT_BGR565
+			/* BGR 565 */
+			var->red.offset = 11;
+			var->red.length = 5;
+			var->green.offset = 5;
+			var->green.length = 6;
+			var->blue.offset = 0;
+			var->blue.length = 5;
+#else
+			/* RGB 565 */
 			var->red.offset = 0;
 			var->red.length = 5;
 			var->green.offset = 5;
 			var->green.length = 6;
 			var->blue.offset = 11;
 			var->blue.length = 5;
+#endif
 			var->transp.offset = 0;
 			var->transp.length = 0;
 		}
@@ -505,10 +517,12 @@ static int vfb_probe(struct platform_device *dev)
 	info->screen_base = (char __iomem *)videomemory;
 	info->fbops = &vfb_ops;
 
+#if 0
 	retval = fb_find_mode(&info->var, info, NULL,
 			      NULL, 0, NULL, 8);
 
 	if (!retval || (retval == 4))
+#endif
 		info->var = vfb_default;
 	vfb_fix.smem_start = (unsigned long) videomemory;
 	vfb_fix.smem_len = videomemorysize;

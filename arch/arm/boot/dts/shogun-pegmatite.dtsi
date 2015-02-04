@@ -1,0 +1,392 @@
+/*
+ * Device Tree Include file for Marvell mv6220 and mv6270 SoC
+ *
+ * This file contains the definitions that are common to the mv6220
+ *  and mv6270 SoC.
+ */
+
+#include "skeleton.dtsi"
+
+/ {
+	model = "Pegmatite SoC";
+	compatible = "marvell,pegmatite";
+	interrupt-parent = <&gic>;
+
+	aliases {
+		ethernet0 = &gmac0;
+		serial0 = &uart0;
+/*
+		i2c0 = &pxai2c1;
+		i2c1 = &pxai2c2;
+		i2c2 = &pxai2c3;
+		i2c3 = &pxai2c4;
+		i2c4 = &pxai2c5;
+		i2c5 = &pxai2c6;
+		spi0 = &ssp1;
+		spi1 = &ssp2;
+*/
+	};
+
+	pegmatite-apb-config@d401d800 {
+		compatible = "marvell,pegmatite-apb-config";
+		reg = <0xd401d800 0x29c>;
+	};
+
+	pegmatite-apmu@d0630000 {
+		compatible = "marvell,pegmatite-apmu";
+		reg = <0xd0630000 0x450>;
+	};
+
+	pegmatite-ipmu@f9080000 {
+		compatible = "marvell,pegmatite-ipmu";
+		reg = <0xf9080000 0x1a0>;
+	};
+
+	pegmatite-ciu@d4282400 {
+		compatible = "marvell,pegmatite-ciu";
+		reg = <0xd4282400 0xf0>;
+	};
+
+	watchdog@d0625800 {
+		compatible = "marvell,pegmatite-wdt";
+		reg = <0xd0625800 0x10>;
+		timeout-sec = <10>;
+	};
+
+	gic: interrupt-controller@d1d01000 {
+		compatible = "arm,cortex-a15-gic", "arm,cortex-a9-gic";
+		#interrupt-cells = <3>;
+		#address-cells = <0>;
+		interrupt-controller;
+		reg = <0xd1d01000 0x1000>,
+		      <0xd1d02000 0x100>;
+	};
+
+	sic: interrupt-controller@f9300100 {
+		compatible = "arm,cortex-a15-sic", "arm,cortex-a9-sic";
+		#interrupt-cells = <3>;
+		#address-cells = <1>;
+		interrupt-controller;
+		interrupt-parent = <&gic>;
+		reg = <0xf9300100 0x1000>;
+		interrupts = <0 212 4>;
+		num_irqs = <32>;
+	};
+
+	lcd0: lcd@d008b000 {
+		compatible = "marvell,shogun-dfb";
+		reg = <0xd008b000 0x1c8>;
+		interrupts = <0 27 4>;
+		status = "disabled";
+		id = "Shogun LCD";
+		interface-pix-fmt = "rgb565";
+		io-pin-allocation-mode = "dumb24";
+		dumb-mode = "rgb888";
+		panel-rbswap = <1>;
+		invert-pixclock = <0>;
+		divider-bypass = <1>;
+		display-timings {
+			native-mode = <&timing0>;
+			timing0: timing0 {
+				clock-frequency = <20000>;
+				hactive = <1024>;
+				vactive = <600>;
+				hfront-porch = <38>;
+				hback-porch = <182>;
+				vfront-porch = <8>;
+				vback-porch = <32>;
+				hsync-len = <100>;
+				vsync-len = <4>;
+				hsync-active = <1>;
+				vsync-active = <1>;
+			};
+		};
+	};
+
+	timer@d4014000 {
+		compatible = "marvell,pegmatite-timer";
+		reg = <0xd4014000 0x100>;
+		clocks = <&ref_clk25mhz>;
+		interrupts = <0 10 4>;
+	};
+
+	uart0: uart@d4030000 {
+		compatible = "marvell,dw-apb-uart";
+		reg = <0xd4030000 0x1000>;
+		reg-io-width = <1>;
+		reg-shift = <2>;
+		interrupts = <0 16 4>;
+		clocks = <&uart0_clkgate>;
+		status = "disabled";
+	};
+
+	sdmmc@d4280000 {
+		compatible = "mrvl,pxav3-mmc";
+		reg = <0xd4280000 0x200>;
+		interrupts = <0 25 4>;
+		pinctrl-0 = <&sdmmc0_pins>;
+		pinctrl-names = "default";
+		clocks = <&sdmmc_clkgate>;
+		status = "disabled";
+		non-removable;
+	};
+
+/*
+	sdmmc@d4280800 {
+		compatible = "mrvl,pxav3-mmc";
+		reg = <0xd4280800 0x200>;
+		interrupts = <0 38 4>;
+		pinctrl-0 = <&sdmmc1_pins>;
+		pinctrl-names = "default";
+		clocks = <&sdmmc_clkgate>;
+		status = "disabled";
+		non-removable;
+	};
+*/
+
+	gmac0: stmmac@d0700000 {
+		compatible = "snps,dwmac";
+		reg = <0xd0700000 0x2000>;
+		interrupts = <0 15 4>;
+		interrupt-names = "macirq";
+		mac-address = [00 00 00 00 00 00];
+		clock-names = "stmmaceth";
+		status = "disabled";
+	};
+
+/*
+	usb_host0: ehci@d4291100 {
+		compatible = "mrvl,mv-ehci", "usb-ehci";
+		reg = <0xd4291100 0x100>,
+		      <0xd0740000 0x40>;
+		reg-names = "", "phyregs";
+		interrupts = <0 30 4>;
+		clocks = <&apbus_usb2a_clkgate>;
+		mode = <1>; //0 = MV_USB_MODE_OTG  1 = MV_USB_MODE_HOST 
+		status = "disabled";
+	};
+
+	usb3_dev: usb3dev@d4224000 { // USB2 Device registers for USB3 
+		compatible = "fsl,imx27-usb","chipidea,ci13xxx";
+		reg = <0xd4224000 0x200>;
+		interrupts = <0 32 4>;
+		clocks = <&apbus_usb2a_clkgate>;
+		status = "disabled";
+	};
+
+	ssp1: ssp@0xd4035000 {
+		compatible = "mrvl,pxa2xx-spi";
+		reg = <0xd4035000 0xc4>;
+		interrupts = <0 0 4>;
+		#address-cells = <0x1>;
+		#size-cells = <0>;
+		clocks = <&ssp_clkgate>;
+		mode = <0>; // SPI_MODE_0 
+		ssp_type = <4>; // PXA27x_G2_SSP 
+		chip_select = <0>;
+		enable_dma = <0>;
+		status = "disabled";
+	};
+
+	ssp2: ssp@0xd4036000 {
+		compatible = "mrvl,pxa2xx-spi";
+		reg = <0xd4036000 0xc4>;
+		interrupts = <0 1 4>;
+		#address-cells = <0x1>;
+		#size-cells = <0>;
+		clocks = <&ssp_clkgate>;
+		mode = <0>; // SPI_MODE_0 
+		ssp_type = <4>; // PXA27x_G2_SSP 
+		chip_select = <0>;
+		enable_dma = <0>;
+		status = "disabled";
+	};
+
+	pxai2c1: i2c@d4011000 {
+		compatible = "mrvl,pxa-i2c";
+		reg = <0xd4011000 0x64>;
+		interrupts = <0 7 4>;
+		#address-cells = <0x1>;
+		#size-cells = <0>;
+		clocks = <&i2c_clkgate>;
+		status = "disabled";
+	};
+
+	pxai2c2: i2c@d4031000 {
+		compatible = "mrvl,pxa-i2c";
+		reg = <0xd4031000 0x64>;
+		interrupts = <0 54 4>;
+		#address-cells = <0x1>;
+		#size-cells = <0>;
+		clocks = <&i2c_clkgate>;
+		status = "disabled";
+	};
+
+	pxai2c3: i2c@d4032000 {
+		compatible = "mrvl,pxa-i2c";
+		reg = <0xd4032000 0x64>;
+		interrupts = <0 46 4>;
+		#address-cells = <0x1>;
+		#size-cells = <0>;
+		clocks = <&i2c_clkgate>;
+		status = "disabled";
+	};
+
+	pxai2c4: i2c@d4033000 {
+		compatible = "mrvl,pxa-i2c";
+		reg = <0xd4033000 0x64>;
+		interrupts = <0 56 4>;
+		#address-cells = <0x1>;
+		#size-cells = <0>;
+		clocks = <&i2c_clkgate>;
+		status = "disabled";
+	};
+
+	pxai2c5: i2c@d4033800 {
+		compatible = "mrvl,pxa-i2c";
+		reg = <0xd4033800 0x64>;
+		interrupts = <0 55 4>;
+		#address-cells = <0x1>;
+		#size-cells = <0>;
+		clocks = <&i2c_clkgate>;
+		status = "disabled";
+	};
+
+	pxai2c6: i2c@d4034000 {
+		compatible = "mrvl,pxa-i2c";
+		reg = <0xd4034000 0x64>;
+		interrupts = <0 42 4>;
+		#address-cells = <0x1>;
+		#size-cells = <0>;
+		clocks = <&i2c_clkgate>;
+		status = "disabled";
+	};
+
+*/
+    cdma {
+	compatible = "mrvl,mv61_cdma";
+	nr_channels = <8>;
+	max_owned = <4>;
+	max_shared = <3>;
+	max_cyclic = <1>;
+	max_memops = <0>;
+	reg = <0xf9061000 0x1000>,
+	      <0xf9062000 0x1000>,
+	      <0xf9063000 0x1000>,
+	      <0xf9064000 0x1000>,
+	      <0xf9065000 0x1000>,
+	      <0xf9066000 0x1000>,
+	      <0xf9067000 0x1000>,
+	      <0xf9068000 0x1000>,
+	      <0xf9060000 0x1000>;
+	interrupts = <0 189 4>;
+	cdma_type = <2>; // CDMA_PEGMATITE 
+	clocks = <&ipsbus_cdma_clkgate>;
+    };
+
+    ipc0: ipc@0xd401d000 {
+        compatible  = "mrvl,IPC";
+        device_name = "R4";
+        reg = <0xd401d000 0x2C>;
+        interrupts = <0 13 4>;
+    };
+
+    pinmux2: pinmux@d401e1d8 {
+	compatible = "pinctrl-single";
+	reg = <0xd401e1d8 0x014c>;
+	#address-cells = <1>;
+	#size-cells = <0>;
+	pinctrl-single,register-width = <32>;
+	pinctrl-single,function-mask = <0x7>;
+    };
+
+/*
+	vdma-owned {
+		compatible = "mrvl,mv61_vdma";
+		id = <0>;
+	};
+ 
+	vdma-shared {
+		compatible = "mrvl,mv61_vdma";
+		id = <1>;
+	};
+ 
+	vdma-cyclic {
+		compatible = "mrvl,mv61_vdma";
+		id = <2>;
+	};
+ 
+	vdma-memops {
+		compatible = "mrvl,mv61_vdma";
+		id = <3>;
+	};
+
+    gpio0: gpio@d4019000 {
+        compatible = "marvell,peg-gpio";
+        #address-cells = <1>;
+        #size-cells = <1>;
+        reg = <0xd4019000 0x1000>;
+        gpio-controller;
+        #gpio-cells = <2>;
+        interrupts = <0 36 4>;
+        interrupt-names = "gpio_mux";
+        interrupt-controller;
+        #interrupt-cells = <1>;
+        clocks = <&apbus_apb_clkgate>;
+        ranges;
+
+        gcb0: gpio@d4019000 {
+            reg = <0xd4019000 0x4>;
+        };
+
+        gcb1: gpio@d4019100 {
+            reg = <0xd4019100 0x4>;
+        };
+
+        gcb2: gpio@d4019200 {
+            reg = <0xd4019200 0x4>;
+        };
+
+        gcb3: gpio@d4019300 {
+            reg = <0xd4019300 0x4>;
+        };
+
+        gcb4: gpio@d4019400 {
+            reg = <0xd4019400 0x4>;
+        };
+
+        gcb5: gpio@d4019500 {
+            reg = <0xd4019500 0x4>;
+        };
+
+        gcb6: gpio@d4019600 {
+            reg = <0xd4019600 0x4>;
+        };
+
+        gcb7: gpio@d4019700 {
+            reg = <0xd4019700 0x4>;
+        };
+    };
+
+*/
+
+
+};
+
+&pinmux2 {
+    sdmmc0_pins: pinmux_sdmmc0_pins {
+	pinctrl-single,pins = <
+		0x44 0x1  // eMMC Clk 
+		0x48 0x1  // eMMC Cmd 
+		0x4c 0x1  // eMMC Data 0 
+		0x50 0x1  // eMMC Data 1 
+		0x54 0x1  // eMMC Data 2 
+		0x58 0x1  // eMMC Data 3 
+		0x5c 0x1  // eMMC Data 4 
+		0x60 0x1  // eMMC Data 5 
+		0x64 0x1  // eMMC Data 6 
+		0x68 0x1  // eMMC Data 7 
+
+	>;
+    };
+}; 

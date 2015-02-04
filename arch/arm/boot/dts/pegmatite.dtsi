@@ -1,0 +1,1541 @@
+/*
+ * Device Tree Include file for Marvell mv6220 and mv6270 SoC
+ *
+ * This file contains the definitions that are common to the mv6220
+ *  and mv6270 SoC.
+ */
+
+#include "skeleton.dtsi"
+
+/ {
+	model = "Pegmatite SoC";
+	compatible = "marvell,pegmatite";
+	interrupt-parent = <&gic>;
+
+	aliases {
+		ethernet0 = &gmac0;
+		serial0 = &uart0;
+		i2c0 = &pxai2c1;
+		i2c1 = &pxai2c2;
+		i2c2 = &pxai2c3;
+		i2c3 = &pxai2c4;
+		i2c4 = &pxai2c5;
+		i2c5 = &pxai2c6;
+		spi0 = &ssp1;
+		spi1 = &ssp2;
+	};
+
+	pegmatite-apb-config@d401d800 {
+		compatible = "marvell,pegmatite-apb-config";
+		reg = <0xd401d800 0x29c>;
+	};
+
+	pegmatite-apmu@d0630000 {
+		compatible = "marvell,pegmatite-apmu";
+		reg = <0xd0630000 0x450>;
+	};
+
+	pegmatite-ipmu@f9080000 {
+		compatible = "marvell,pegmatite-ipmu";
+		reg = <0xf9080000 0x1a0>;
+	};
+
+	pegmatite-ciu@d4282400 {
+		compatible = "marvell,pegmatite-ciu";
+		reg = <0xd4282400 0xf0>;
+	};
+
+	watchdog@d0625800 {
+		compatible = "marvell,pegmatite-wdt";
+		reg = <0xd0625800 0x10>;
+		timeout-sec = <10>;
+	};
+
+	gic: interrupt-controller@d1d01000 {
+		compatible = "arm,cortex-a15-gic", "arm,cortex-a9-gic";
+		#interrupt-cells = <3>;
+		#address-cells = <0>;
+		interrupt-controller;
+		reg = <0xd1d01000 0x1000>,
+		      <0xd1d02000 0x100>;
+	};
+
+	sic: interrupt-controller@f9300100 {
+		compatible = "arm,cortex-a15-sic", "arm,cortex-a9-sic";
+		#interrupt-cells = <3>;
+		#address-cells = <1>;
+		interrupt-controller;
+		interrupt-parent = <&gic>;
+		reg = <0xf9300100 0x1000>;
+		interrupts = <0 212 4>;
+		num_irqs = <32>;
+	};
+
+	lcd0: lcd@d008b000 {
+		compatible = "marvell,pxa168-fb";
+		reg = <0xd008b000 0x1c8>;
+		interrupts = <0 27 4>;
+		clocks = <&lcdx_clkgate>;
+		clock-names = "LCDCLK";
+		status = "disabled";
+		id = "Mrvl LCD";
+		interface-pix-fmt = "rgb565";
+		io-pin-allocation-mode = "dumb24";
+		dumb-mode = "rgb888";
+		panel-rbswap = <1>;
+		invert-pixclock = <0>;
+		divider-bypass = <1>;
+		display-timings {
+			native-mode = <&timing0>;
+			timing0: timing0 {
+				clock-frequency = <20000>;
+				hactive = <1024>;
+				vactive = <600>;
+				hfront-porch = <182>;
+				hback-porch = <38>;
+				vfront-porch = <23>;
+				vback-porch = <8>;
+				hsync-len = <100>;
+				vsync-len = <4>;
+				hsync-active = <1>;
+				vsync-active = <1>;
+			};
+		};
+	};
+
+	timer@d4014000 {
+		compatible = "marvell,pegmatite-timer";
+		reg = <0xd4014000 0x100>;
+		clocks = <&ref_clk25mhz>;
+		interrupts = <0 10 4>;
+	};
+
+	uart0: uart@d4030000 {
+		compatible = "marvell,dw-apb-uart";
+		reg = <0xd4030000 0x1000>;
+		reg-io-width = <1>;
+		reg-shift = <2>;
+		interrupts = <0 16 4>;
+		clocks = <&uart0_clkgate>;
+		status = "disabled";
+	};
+
+	sdmmc@d4280000 {
+		compatible = "mrvl,pxav3-mmc";
+		reg = <0xd4280000 0x200>;
+		interrupts = <0 25 4>;
+		pinctrl-0 = <&sdmmc0_pins>;
+		pinctrl-names = "default";
+		clocks = <&sdmmc_clkgate>;
+		status = "disabled";
+		non-removable;
+	};
+
+	sdmmc@d4280800 {
+		compatible = "mrvl,pxav3-mmc";
+		reg = <0xd4280800 0x200>;
+		interrupts = <0 38 4>;
+		pinctrl-0 = <&sdmmc1_pins>;
+		pinctrl-names = "default";
+		clocks = <&sdmmc_clkgate>;
+		status = "disabled";
+		non-removable;
+	};
+
+	gmac0: stmmac@d0700000 {
+		compatible = "snps,dwmac";
+		reg = <0xd0700000 0x2000>;
+		interrupts = <0 15 4>;
+		interrupt-names = "macirq";
+		mac-address = [00 00 00 00 00 00];
+		clock-names = "stmmaceth";
+		status = "disabled";
+	};
+
+	usb_host0: ehci@d4291100 {
+		compatible = "mrvl,mv-ehci", "usb-ehci";
+		reg = <0xd4291100 0x100>,
+		      <0xd0740000 0x40>;
+		reg-names = "", "phyregs";
+		interrupts = <0 30 4>;
+		clocks = <&apbus_usb2a_clkgate>;
+		mode = <1>; /*0 = MV_USB_MODE_OTG  1 = MV_USB_MODE_HOST */
+		status = "disabled";
+	};
+
+	usb3_dev: usb3dev@d4224000 { /* USB2 Device registers for USB3 */
+		compatible = "fsl,imx27-usb","chipidea,ci13xxx";
+		reg = <0xd4224000 0x200>;
+		interrupts = <0 32 4>;
+		clocks = <&apbus_usb2a_clkgate>;
+		status = "disabled";
+	};
+
+	ssp1: ssp@0xd4035000 {
+		compatible = "mrvl,pxa2xx-spi";
+		reg = <0xd4035000 0xc4>;
+		interrupts = <0 0 4>;
+		#address-cells = <0x1>;
+		#size-cells = <0>;
+		clocks = <&ssp_clkgate>;
+		mode = <0>; /* SPI_MODE_0 */
+		ssp_type = <4>; /* PXA27x_G2_SSP */
+		chip_select = <0>;
+		enable_dma = <0>;
+		status = "disabled";
+	};
+
+	ssp2: ssp@0xd4036000 {
+		compatible = "mrvl,pxa2xx-spi";
+		reg = <0xd4036000 0xc4>;
+		interrupts = <0 1 4>;
+		#address-cells = <0x1>;
+		#size-cells = <0>;
+		clocks = <&ssp_clkgate>;
+		mode = <0>; /* SPI_MODE_0 */
+		ssp_type = <4>; /* PXA27x_G2_SSP */
+		chip_select = <0>;
+		enable_dma = <0>;
+		status = "disabled";
+	};
+
+	pxai2c1: i2c@d4011000 {
+		compatible = "mrvl,pxa-i2c";
+		reg = <0xd4011000 0x64>;
+		interrupts = <0 7 4>;
+		#address-cells = <0x1>;
+		#size-cells = <0>;
+		clocks = <&i2c_clkgate>;
+		status = "disabled";
+	};
+
+	pxai2c2: i2c@d4031000 {
+		compatible = "mrvl,pxa-i2c";
+		reg = <0xd4031000 0x64>;
+		interrupts = <0 54 4>;
+		#address-cells = <0x1>;
+		#size-cells = <0>;
+		clocks = <&i2c_clkgate>;
+		status = "disabled";
+	};
+
+	pxai2c3: i2c@d4032000 {
+		compatible = "mrvl,pxa-i2c";
+		reg = <0xd4032000 0x64>;
+		interrupts = <0 46 4>;
+		#address-cells = <0x1>;
+		#size-cells = <0>;
+		clocks = <&i2c_clkgate>;
+		status = "disabled";
+	};
+
+	pxai2c4: i2c@d4033000 {
+		compatible = "mrvl,pxa-i2c";
+		reg = <0xd4033000 0x64>;
+		interrupts = <0 56 4>;
+		#address-cells = <0x1>;
+		#size-cells = <0>;
+		clocks = <&i2c_clkgate>;
+		status = "disabled";
+	};
+
+	pxai2c5: i2c@d4033800 {
+		compatible = "mrvl,pxa-i2c";
+		reg = <0xd4033800 0x64>;
+		interrupts = <0 55 4>;
+		#address-cells = <0x1>;
+		#size-cells = <0>;
+		clocks = <&i2c_clkgate>;
+		status = "disabled";
+	};
+
+	pxai2c6: i2c@d4034000 {
+		compatible = "mrvl,pxa-i2c";
+		reg = <0xd4034000 0x64>;
+		interrupts = <0 42 4>;
+		#address-cells = <0x1>;
+		#size-cells = <0>;
+		clocks = <&i2c_clkgate>;
+		status = "disabled";
+	};
+
+	cdma {
+		compatible = "mrvl,mv61_cdma";
+		nr_channels = <8>;
+		max_owned = <4>;
+		max_shared = <3>;
+		max_cyclic = <1>;
+		max_memops = <0>;
+		reg = <0xf9061000 0x1000>,
+		      <0xf9062000 0x1000>,
+		      <0xf9063000 0x1000>,
+		      <0xf9064000 0x1000>,
+		      <0xf9065000 0x1000>,
+		      <0xf9066000 0x1000>,
+		      <0xf9067000 0x1000>,
+		      <0xf9068000 0x1000>,
+		      <0xf9060000 0x1000>;
+		interrupts = <0 189 4>;
+		cdma_type = <2>; /* CDMA_PEGMATITE */
+		clocks = <&ipsbus_cdma_clkgate>;
+	};
+ 
+	vdma-owned {
+		compatible = "mrvl,mv61_vdma";
+		id = <0>;
+	};
+ 
+	vdma-shared {
+		compatible = "mrvl,mv61_vdma";
+		id = <1>;
+	};
+ 
+	vdma-cyclic {
+		compatible = "mrvl,mv61_vdma";
+		id = <2>;
+	};
+ 
+	vdma-memops {
+		compatible = "mrvl,mv61_vdma";
+		id = <3>;
+	};
+
+    gpio0: gpio@d4019000 {
+        compatible = "marvell,peg-gpio";
+        #address-cells = <1>;
+        #size-cells = <1>;
+        reg = <0xd4019000 0x1000>;
+        gpio-controller;
+        #gpio-cells = <2>;
+        interrupts = <0 36 4>;
+        interrupt-names = "gpio_mux";
+        interrupt-controller;
+        #interrupt-cells = <1>;
+        clocks = <&apbus_apb_clkgate>;
+        ranges;
+
+        gcb0: gpio@d4019000 {
+            reg = <0xd4019000 0x4>;
+        };
+
+        gcb1: gpio@d4019100 {
+            reg = <0xd4019100 0x4>;
+        };
+
+        gcb2: gpio@d4019200 {
+            reg = <0xd4019200 0x4>;
+        };
+
+        gcb3: gpio@d4019300 {
+            reg = <0xd4019300 0x4>;
+        };
+
+        gcb4: gpio@d4019400 {
+            reg = <0xd4019400 0x4>;
+        };
+
+        gcb5: gpio@d4019500 {
+            reg = <0xd4019500 0x4>;
+        };
+
+        gcb6: gpio@d4019600 {
+            reg = <0xd4019600 0x4>;
+        };
+
+        gcb7: gpio@d4019700 {
+            reg = <0xd4019700 0x4>;
+        };
+    };
+
+	dec_pwm@f9304000 {
+		compatible = "mrvl,mv61-pwm";
+		reg = <0xf9304000 0x3000>;
+		clocks = <&ipsbus_dec_clkgate>;
+		interrupt-parent = <&sic>;
+		interrupts = <0 28 4>;
+	};
+
+	nand: nand@d4283000 {
+		status = "disabled";
+		compatible = "mrvl, mv61x0_nand";
+		reg = <0xd4283000 0x100>;
+		interrupts = <0 33 4>;
+		#address-cells = <0x1>;
+		#size-cells = <0x1>;
+	};
+ 
+	m2m@d07c0000 {
+		compatible = "mrvl,m2m";
+		reg = <0xd07c0000 0x1000>;
+		xlate_reg_addr = <0xd0799010>;
+		pci_window = <0x80000000>;
+		pci_window_size = <0x2000000>;
+		interrupts = <0 106 4>;
+	};
+
+	m2m@d07d0000 {
+		compatible = "mrvl,m2m";
+		reg = <0xd07d0000 0x1000>;
+		xlate_reg_addr = <0xd0799014>;
+		pci_window = <0x82000000>;
+		pci_window_size = <0x2000000>;
+		interrupts = <0 107 4>;
+	};
+
+	lpc@f9170000 {
+		compatible = "mrvl,lpc";
+		reg = <0xf9170000 0x1000>,
+		      <0xf9171000 0x1000>,
+		      <0xf9172000 0x1000>,
+		      <0xf9173000 0x1000>;
+		clocks = <&ipsbus_imaging_clkgate>;
+		interrupts = <0 207 4>;
+	};
+
+	mvdo@f9090000 {
+		compatible = "mrvl,mvdo";
+		reg = <0xf9090000 0xa99c>;
+		clocks = <&hipwm_clkgate>, <&hips_clkgate>;
+		interrupts = <0 139 196 197 198 199 200 201 202 203 >;
+	};
+
+	dcmotor@f8140000 {
+		compatible = "mrvl,dcmotor";
+		reg = <0xf8140000 0x128>;
+		interrupts = <0 182 4>;
+	};
+
+	dcmotor@f8141000 {
+		compatible = "mrvl,dcmotor";
+		reg = <0xf8141000 0x128>;
+		interrupts = <0 183 4>;
+	};
+
+	dcmotor@f8142000 {
+		compatible = "mrvl,dcmotor";
+		reg = <0xf8142000 0x128>;
+		interrupts = <0 184 4>;
+	};
+
+	dcmotor@f8143000 {
+		compatible = "mrvl,dcmotor";
+		reg = <0xf8143000 0x128>;
+		interrupts = <0 185 4>;
+	};
+
+	dcmotor@f8144000 {
+		compatible = "mrvl,dcmotor";
+		reg = <0xf8144000 0x128>;
+		interrupts = <0 186 4>;
+	};
+
+	dcmotor@f8145000 {
+		compatible = "mrvl,dcmotor";
+		reg = <0xf8145000 0x128>;
+		interrupts = <0 187 4>;
+	};
+
+	dcmotor@f8146000 {
+		compatible = "mrvl,dcmotor";
+		reg = <0xf8146000 0x128>;
+		interrupts = <0 188 4>;
+	};
+
+	stepper@f8150000 {
+		compatible 	= "mrvl,stepper";
+		reg 		= <0xf8150000 0x128>;
+		interrupts 	= <0 176 4>;
+		motorid		= <0>;
+		cdmaid		= <35>;
+	};
+
+	stepper@f8151000 {
+		compatible	= "mrvl,stepper";
+		reg		= <0xf8151000 0x100>;
+		interrupts	= <0 177 4>;
+		motorid		= <1>;
+		cdmaid		= <36>;
+		pinctrl-0 	= <&stepper1_pins>;
+		pinctrl-names 	= "default";
+	};
+
+	stepper@f8152000 {
+		compatible	= "mrvl,stepper";
+		reg		= <0xf8152000 0x100>;
+		interrupts	= <0 178 4>;
+		motorid		= <2>;
+		cdmaid		= <37>;
+		pinctrl-0 	= <&stepper2_pins>;
+		pinctrl-names 	= "default";
+	};
+
+	stepper@f8153000 {
+		compatible	= "mrvl,stepper";
+		reg		= <0xf8153000 0x100>;
+		interrupts	= <0 179 4>;
+		motorid		= <3>;
+		cdmaid		= <38>;
+	};
+
+	stepper@f8154000 {
+		compatible	= "mrvl,stepper";
+		reg		= <0xf8154000 0x100>;
+		interrupts	= <0 180 4>;
+		motorid		= <4>;
+		cdmaid		= <39>;
+	};
+
+	stepper@f8155000 {
+		compatible	= "mrvl,stepper";
+		reg		= <0xf8155000 0x100>;
+		interrupts	= <0 181 4>;
+		motorid		= <5>;
+		cdmaid		= <40>;
+	};
+
+	antic-superblock {
+		compatible = "ipg2antic", "g2-img-pipe";
+		#address-cells = <1>;
+		#size-cells = <1>;
+
+		reg = <0xf90d0000 0x20000>;
+		interrupts = <241>;
+		clock-frequency = <200000000>; /* need to confirm this is correct clock */
+
+
+		ranges; /* empty ranges property signifies no bus translation
+			  a necessary addition for second order block sections */
+
+		antic@0xf90d0000 {
+			compatible = "ipg2antic0";
+			#address-cells = <1>;
+			#size-cells = <1>;
+			reg = <0xf90d0000 0x10000>;
+
+			ranges;
+
+			antic-top@0xf90d0000 {
+				compatibility = "ipg2antic-top";
+				type = "reg-top";
+				reg = <0xf90d0000 0x38>;
+				offset = <0x0>;
+			};
+
+			antic-idma-axi@0xf90d1000 {
+				compatibility = "ipg2antic-idma-axi";
+				type ="idma-axi";
+				reg = <0xf90d1000 0x34>;
+				offset = <0x1000>;
+			};
+
+			antic-odma-axi@0xf90d2000 {
+				compatibility = "ipg2antic-odma-axi";
+				type = "odma-axi";
+				reg = <0xf90d2000 0x40>;
+				offset = <0x2000>;
+			};
+		};
+
+		antic-reserve@0xf90e0000 {
+			compatible = "ipg2antic-reserve";
+			type = "reserve";
+			reg = <0xf90e0000 0x10000>;
+			status = "disabled";
+		};
+	};
+
+#include "scan_image_pipe.dtsi"
+
+	jpeg-superblock {
+		compatible = "ipg2jpeg", "g2-img-pipe";
+		#address-cells = <1>;
+		#size-cells = <1>;
+
+		reg = <0xf9040000 0x20000>;
+		clock-frequency = <200000000>; /* need to figure out correct clock(s) that go here */
+
+		ranges;
+
+		jpeg0@0xf9040000 {
+			compatible = "ipg2jpeg0";
+			#address-cells = <1>;
+			#size-cells = <1>;
+			reg = <0xf9040000 0x10000>;
+			interrupts = <206>;
+
+			ranges;
+
+			jpeg-core@0xf9040000 {
+				compatible = "ipg2jpeg0-core";
+				type = "reg-core";
+				reg = <0xf9040000 0x1d70>;
+				offset = <0x0>;
+			};
+
+			jpeg-top@0xf9042000 {
+				compatible = "ipg2jpeg0-top";
+				type = "reg-top";
+				reg = <0xf9042000 0x10>;
+				offset = <0x2000>;
+			};
+
+			jpeg-csc@0xf9043000 {
+				compatible = "ipg2jpeg0-csc";
+				type = "csc-core";
+				reg = <0xf9043000 0x124>;
+				offset = <0x3000>;
+			};
+
+			jpeg-pogo@0xf9044000 {
+				compatible = "ipg2jpeg0-pogo";
+				type = "pogo-core";
+				reg = <0xf9044000 0x48>;
+				offset = <0x4000>;
+			};
+
+			jpeg-pogo-idma-udma@0xf9045000 {
+				compatible = "ipg2jpeg0-pogo-idma-udma";
+				type = "pogo-idma-udma";
+				reg = <0xf9045000 0x34>;
+				offset = <0x5000>;
+			};
+
+			jpeg-pogo-idma-core@0xf9045800 {
+				compatible = "ipg2jpeg0-pogo-idma-core";
+				type = "pogo-idma-core";
+				reg = <0xf9045800 0x28>;
+				offset = <0x5800>;
+			};
+
+			jpeg-depogo@0xf9046000 {
+				compatible = "ipg2jpeg0-depogo";
+				type = "depogo-core";
+				reg = <0xf9046000 0x10>;
+				offset = <0x6000>;
+			};
+
+			jpeg-pogo-odma-udma@0xf9047000 {
+				compatible = "ipg2jpeg0-pogo-odma-udma";
+				type = "pogo-odma-udma";
+				reg = <0xf9047000 0x34>;
+				offset = <0x7000>;
+			};
+
+			jpeg-pogo-odma-core@0xf9047800 {
+				compatible = "ipg2jpeg0-pogo-odma-core";
+				type = "pogo-odma-core";
+				reg = <0xf9047800 0x28>;
+				offset = <0x7800>;
+			};
+
+			jpeg-idma-udma@0xf9048000 {
+				compatible = "ipg2jpeg0-idma-udma";
+				type = "idma-udma";
+				reg = <0xf9048000 0x34>;
+				offset = <0x8000>;
+			};
+
+			jpeg-idma-core@0xf9048800 {
+				compatible = "ipg2jpeg0-idma-core";
+				type = "idma-core";
+				reg = <0xf9048800 0x10>;
+				offset = <0x8800>;
+			};
+
+			jpeg-odma-udma@0xf9049000 {
+				compatible = "ipg2jpeg0-odma-udma";
+				type = "odma-udma";
+				reg = <0xf9049000 0x34>;
+				offset = <0x9000>;
+			};
+
+			jpeg-odma-core@0xf9049800 {
+				compatible = "ipg2jpeg0-odma-core";
+				type = "odma-core";
+				reg = <0xf9049800 0x20>;
+				offset = <0x9800>;
+			};
+		};
+
+		jpeg1@0xf9050000 {
+			compatible = "ipg2jpeg1";
+			#address-cells = <1>;
+			#size-cells = <1>;
+			reg = <0xf9050000 0x10000>;
+			interrupts = <207>;
+
+			ranges;
+
+			jpeg-core@0xf9050000 {
+				compatible = "ipg2jpeg1-core";
+				type = "reg-core";
+				reg = <0xf9050000 0x1d70>;
+				offset = <0x0>;
+			};
+
+			jpeg-top@0xf9052000 {
+				compatible = "ipg2jpeg1-top";
+				type = "reg-top";
+				reg = <0xf9052000 0x10>;
+				offset = <0x2000>;
+			};
+
+			jpeg-csc@0xf9053000 {
+				compatible = "ipg2jpeg1-csc";
+				type = "csc-core";
+				reg = <0xf9053000 0x124>;
+				offset = <0x3000>;
+			};
+
+			jpeg-pogo@0xf9054000 {
+				compatible = "ipg2jpeg1-pogo";
+				type = "pogo-core";
+				reg = <0xf9054000 0x48>;
+				offset = <0x4000>;
+			};
+
+			jpeg-pogo-idma-udma@0xf9055000 {
+				compatible = "ipg2jpeg1-pogo-idma-udma";
+				type = "pogo-idma-udma";
+				reg = <0xf9055000 0x34>;
+				offset = <0x5000>;
+			};
+
+			jpeg-pogo-idma-core@0xf9055800 {
+				compatible = "ipg2jpeg1-pogo-idma-core";
+				type = "pogo-idma-core";
+				reg = <0xf9055800 0x28>;
+				offset = <0x5800>;
+			};
+
+			jpeg-depogo@0xf9056000 {
+				compatible = "ipg2jpeg1-depogo";
+				type = "depogo-core";
+				reg = <0xf9056000 0x10>;
+				offset = <0x6000>;
+			};
+
+			jpeg-pogo-odma-udma@0xf9057000 {
+				compatible = "ipg2jpeg1-pogo-odma-udma";
+				type = "pogo-odma-udma";
+				reg = <0xf9057000 0x34>;
+				offset = <0x7000>;
+			};
+
+			jpeg-pogo-odma-core@0xf9057800 {
+				compatible = "ipg2jpeg1-pogo-odma-core";
+				type = "pogo-odma-core";
+				reg = <0xf9057800 0x28>;
+				offset = <0x7800>;
+			};
+
+			jpeg-idma-udma@0xf9058000 {
+				compatible = "ipg2jpeg1-idma-udma";
+				type = "idma-udma";
+				reg = <0xf9058000 0x34>;
+				offset = <0x8000>;
+			};
+
+			jpeg-idma-core@0xf9058800 {
+				compatible = "ipg2jpeg1-idma-core";
+				type = "idma-core";
+				reg = <0xf9058800 0x10>;
+				offset = <0x8800>;
+			};
+
+			jpeg-odma-udma@0xf9059000 {
+				compatible = "ipg2jpeg1-odma-udma";
+				type = "odma-udma";
+				reg = <0xf9059000 0x34>;
+				offset = <0x9000>;
+			};
+
+			jpeg-odma-core@0xf9059800 {
+				compatible = "ipg2jpeg1-odma-core";
+				type = "odma-core";
+				reg = <0xf9059800 0x20>;
+				offset = <0x9800>;
+			};
+		};
+	};
+
+	
+	pip_irq@f9100000  {
+	       compatible = "generic-uio";
+	       id = <0>;
+	       reg = <0xf9100000 0x10000>;
+	       interrupt-parent = <&gic>;
+	       interrupts = < 0 206 4 >;
+	};
+
+	zx_idma@f9120000  {
+	       compatible = "generic-uio";
+	       id = <1>;
+	       reg = <0xf9120000 0x10000>;
+	       interrupt-parent = <&gic>;
+	       interrupts = < 0 144 4 >;  /* 176-32 */
+	};
+/*
+	video@f9090000  {
+	       compatible = "generic-uio";
+	       id = <2>;
+	       reg = <0xf9090000 0x10000>;
+	};
+*/
+	jpeg_uio0@f9040000  {
+	       compatible = "generic-uio";
+	       id = <3>;
+	       reg = <0xf9040000 0x10000>;
+	       interrupt-parent = <&gic>;
+	       interrupts = < 0 174 4 >;  /* 206-32 */
+	};
+
+        /*
+	jpeg_uio1@f9050000  {
+	       compatible = "generic-uio";
+	       id = <5>;
+	       reg = <0xf9050000 0x10000>;
+	       interrupt-parent = <&gic>;
+	       interrupts = < 0 175 4 >;  
+	};
+        */
+
+
+    // JBIG Codec - 4 instances
+    // 0
+        jbig-codec-core-uio0@0xF9000000 {
+            compatible = "generic-uio";
+            id = <6>;
+            reg = <0xF9000000 0x1000>;
+            interrupt-parent = <&gic>;
+        interrupts = < 0 158 4 >;
+        };
+
+        jbig-codec-idma-uio0@0xF9001000 {
+            compatible = "generic-uio";
+            id = <7>;
+            reg = <0xF9001000 0x1000>;
+            interrupt-parent = <&gic>;
+        interrupts = < 0 163 4 >;
+        };
+
+        jbig-codec-odma-uio0@0xF9002000 {
+            compatible = "generic-uio";
+            id = <8>;
+            reg = <0xF9002000 0x1000>;
+            interrupt-parent = <&gic>;
+        interrupts = < 0 168 4 >;
+        };
+
+    // 1
+
+        jbig-codec-core-uio1@0xF9008000 {
+            compatible = "generic-uio";
+            id = <9>;
+            reg = <0xF9008000 0x1000>;
+            interrupt-parent = <&gic>;
+        interrupts = < 0 159 4 >;
+        };
+
+        jbig-codec-idma-uio1@0xF9009000 {
+            compatible = "generic-uio";
+            id = <10>;
+            reg = <0xF9009000 0x1000>;
+            interrupt-parent = <&gic>;
+        interrupts = < 0 164 4 >;
+        };
+
+        jbig-codec-odma-uio1@0xF900A000 {
+            compatible = "generic-uio";
+            id = <11>;
+            reg = <0xF900A000 0x1000>;
+            interrupt-parent = <&gic>;
+        interrupts = < 0 169 4 >;
+        };
+
+    // 2
+
+        jbig-codec-core-uio2@0xF9010000 {
+            compatible = "generic-uio";
+            id = <12>;
+            reg = <0xF9010000 0x1000>;
+            interrupt-parent = <&gic>;
+        interrupts = < 0 160 4 >;
+        };
+
+        jbig-codec-idma-uio2@0xF9011000 {
+            compatible = "generic-uio";
+            id = <13>;
+            reg = <0xF9011000 0x1000>;
+            interrupt-parent = <&gic>;
+        interrupts = < 0 165 4 >;
+        };
+
+        jbig-codec-odma-uio2@0xF9012000 {
+            compatible = "generic-uio";
+            id = <14>;
+            reg = <0xF9012000 0x1000>;
+            interrupt-parent = <&gic>;
+        interrupts = < 0 170 4 >;
+        };
+
+    // 3
+
+        jbig-codec-core-uio3@0xF9018000 {
+            compatible = "generic-uio";
+            id = <15>;
+            reg = <0xF9018000 0x1000>;
+            interrupt-parent = <&gic>;
+        interrupts = < 0 161 4 >;
+        };
+
+        jbig-codec-idma-uio3@0xF9019000 {
+            compatible = "generic-uio";
+            id = <16>;
+            reg = <0xF901A000 0x1000>;
+            interrupt-parent = <&gic>;
+        interrupts = < 0 166 4 >;
+        };
+
+        jbig-codec-odma-uio3@0xF901B000 {
+            compatible = "generic-uio";
+            id = <17>;
+            reg = <0xF901B000 0x1000>;
+            interrupt-parent = <&gic>;
+        interrupts = < 0 171 4 >;
+        };
+
+
+    // JBIG Codec dedicated to fax, same register interface but less internal memory
+        jbig-fax-codec-core-uio4@0xF9020000 {
+            compatible = "generic-uio";
+            id = <18>;
+            reg = <0xF9020000 0x1000>;
+            interrupt-parent = <&gic>;
+        interrupts = < 0 162 4 >;
+        };
+
+        jbig-fax-codec-idma-uio4@0xF9021000 {
+            compatible = "generic-uio";
+            id = <19>;
+            reg = <0xF9021000 0x1000 >;
+            interrupt-parent = <&gic>;
+        interrupts = < 0 167 4 >;
+        };
+
+        jbig-fax-codec-odma-uio4@0xF9022000 {
+            compatible = "generic-uio";
+            id = <20>;
+            reg = <0xF9022000 0x1000 >;
+            interrupt-parent = <&gic>;
+        interrupts = < 0 172 4 >;
+        };
+
+    // JBIG Decoder - 4 blocks
+    /* Currently the JBIG Decoder hardware blocks are managed directly by the video
+       kernel driver. There are four instances of the JBIG decoder block. The
+       following DTSI entry is left here as an example. 
+
+        jbig-decoder-uio0@0xF9003000 {
+            compatible = "generic-uio";
+            id = <21>;
+            reg = <0xF9003000, 0x28>;
+            interrupt-parent = <&gic>;
+            interrupts = < 0 186 4 >;
+        };
+
+        jbig-decoder-idma-uio0@0xF9004000 {
+            compatible = "generic-uio";
+            id = <22>;
+            reg = <0xF9004000, 0x3C>;
+            interrupt-parent = <&gic>;
+            interrupts = < 0 182 4 >;
+        };
+
+        jbig-decoder-odma-uio0@0xF9005000 {
+            compatible = "generic-uio";
+            id = <23>;
+            reg = <0xF9005000, 0x40>;
+            interrupt-parent = <&gic>;
+            interrupts = < 0 178 4 >;
+        };
+    */
+
+	sccp0@f8180000 {
+	       compatible = "marvell-sccp";	
+	       reg = <0xf8180000 0x2000>;
+	       interrupts = < 0 124 4 >;	/* 156 - 32 */
+	       pinctrl-0 = <&sccp0_pins>;
+	       pinctrl-names = "default";
+	};
+
+	sccp1@f8184000 {
+	       compatible = "marvell-sccp";	
+	       reg = <0xf8184000 0x2000>;
+	       interrupts = < 0 125 4 >;	/* 157 - 32 */
+	};
+
+    hips0
+    {
+        compatible = "marvell-hipspll";
+        reg = <0xF9090000 0x40>;
+        instance = <0x0>;
+    };
+
+    hips1
+    {
+        compatible = "marvell-hipspll";
+        reg = <0xF9090000 0x40>;
+        instance = <0x1>;
+    };
+
+    hips2
+    {
+        compatible = "marvell-hipspll";
+        reg = <0xF9090000 0x40>;
+        instance = <0x2>;
+    };
+
+    hips3
+    {
+        compatible = "marvell-hipspll";
+        reg = <0xF9090000 0x40>;
+        instance = <0x3>;
+    };
+
+    hips4
+    {
+        compatible = "marvell-hipspll";
+        reg = <0xF9090000 0x40>;
+        instance = <0x4>;
+    };
+
+    hips5
+    {
+        compatible = "marvell-hipspll";
+        reg = <0xF9090000 0x40>;
+        instance = <0x5>;
+    };
+
+    hips6
+    {
+        compatible = "marvell-hipspll";
+        reg = <0xF9090000 0x40>;
+        instance = <0x6>;
+    };
+
+    hips7
+    {
+        compatible = "marvell-hipspll";
+        reg = <0xF9090000 0x40>;
+        instance = <0x7>;
+    };
+
+	rotate_uio@f90c0000  {
+	       compatible = "generic-uio";
+	       id = <4>;
+	       reg = <0xf90c0000 0x10000>;
+	       interrupt-parent = <&gic>;
+	       interrupts = < 0 173 4 >;  /* 205-32 */
+	};
+
+	rotate@0xf90c0000 {
+		compatible = "ipg2rotate", "g2-img-pipe";
+		#address-cells = <1>;
+		#size-cells = <1>;
+
+		reg = <0xf90c0000 0x10000>;
+		interrupts = <205>;
+		clock-frequency = <200000000>; /* need to figure out correct clock(s) that go here */
+
+		ranges;
+
+		rotate-idma-udma@0xf90c0000 {
+			compatible = "ipg2rotate-idma-udma";
+			type = "idma-udma";
+			reg = <0xf90c0000 0x34>;
+			offset = <0x0>;
+		};
+
+		rotate-idma-core@0xf90c0040 {
+			compatible = "ipg2rotate-idma-core";
+			type = "idma-core";
+			reg = <0xf90c0040 0x34>;
+			offset = <0x40>;
+		};
+
+		rotate-core@0xf90c0100 {
+			compatible = "ipg2rotate-core";
+			type = "reg-core";
+			reg = <0xf90c0100 0x18>;
+			offset = <0x100>;
+		};
+
+		rotate-odma-udma@0xf90c0200 {
+			compatible = "ipg2rotate-odma-udma";
+			type = "odma-udma";
+			reg = <0xf90c0200 0x34>;
+			offset = <0x200>;
+		};
+
+		rotate-odma-core@0xf90c0240 {
+			compatible = "ipg2rotate-odma-core";
+			type = "odma-core";
+			reg = <0xf90c0240 0x34>;
+			offset = <0x240>;
+		};
+	};
+
+
+    ipc0: ipc@0xd401d000 {
+        compatible  = "mrvl,IPC";
+        device_name = "R4";
+        reg = <0xd401d000 0x2C>;
+        interrupts = <0 13 4>;
+    };
+
+
+	laser-video-jbig-superblock {
+		compatible = "mrvl", "laservid";
+		#address-cells = <1>;
+		#size-cells = <1>;
+
+		reg = <0xf9090000 0xB800  /* MVDO, HIPS, SVDO0-7, MVDO_UDMA0-7, HIPWM0-7 */
+                       0xf9003000 0x3000  /* JBIG_DECODE0: CORE, IDMA, ODMA */
+                       0xf900B000 0x3000  /* JBIG_DECODE1: CORE, IDMA, ODMA */
+                       0xf9013000 0x3000  /* JBIG_DECODE2: CORE, IDMA, ODMA */
+                       0xf901B000 0x3000>; /* JBIG_DECODE3: CORE, IDMA, ODMA */
+//		clock-frequency = <200000000>; /* need to figure out correct clock(s) that go here */
+
+		ranges;
+
+		laservid0@0xf9090000 {
+			compatible = "laservid";
+			#address-cells = <1>;
+			#size-cells = <1>;
+
+        		reg = <0xf9090000 0xB800  /* MVDO, HIPS, SVDO0-7, MVDO_UDMA0-7  , HIPWM0-7 */
+                               0xf9003000 0x3000  /* JBIG_DECODE0: CORE, IDMA, ODMA */
+                               0xf900B000 0x3000  /* JBIG_DECODE1: CORE, IDMA, ODMA */
+                               0xf9013000 0x3000  /* JBIG_DECODE2: CORE, IDMA, ODMA */
+                               0xf901B000 0x3000>; /* JBIG_DECODE3: CORE, IDMA, ODMA */
+
+//			interrupts = <206>;  //todo
+
+			ranges;
+
+			mvdo-hips@0xf9090000 {
+				compatible = "laservid-hips";
+				type = "hips";
+				reg = <0xf9090000 0x40>;
+			};
+
+			mvdo-hvsync@0xf9091000 {
+				compatible = "laservid-hvsync";
+				type = "hvsync";
+				reg = <0xf9091000 0x1E0>;
+                                interrupts = <0 139 4>;
+			};
+
+			mvdo-top@0xf9092000 {
+				compatible = "laservid-mvdotop";
+				type = "mvdo-top";
+				reg = <0xf9092000 0x10>;
+			};
+
+			mvdo-svdo0@0xf9093000 {
+				compatible = "laservid-svdo";
+				type = "svdo";
+				reg = <0xf9093000 0xB0>;
+                                interrupts = <0 196 4>;
+			};
+
+			mvdo-svdo1@0xf9094000 {
+				compatible = "laservid-svdo";
+				type = "svdo";
+				reg = <0xf9094000 0xB0>;
+                                interrupts = <0 197 4>;
+			};
+
+			mvdo-svdo2@0xf9095000 {
+				compatible = "laservid-svdo";
+				type = "svdo";
+				reg = <0xf9095000 0xB0>;
+                                interrupts = <0 198 4>;
+			};
+
+			mvdo-svdo3@0xf9096000 {
+				compatible = "laservid-svdo";
+				type = "svdo";
+				reg = <0xf9096000 0xB0>;
+                                interrupts = <0 199 4>;
+			};
+
+			mvdo-svdo4@0xf9097000 {
+				compatible = "laservid-svdo";
+				type = "svdo";
+				reg = <0xf9097000 0xB0>;
+                                interrupts = <0 200 4>;
+			};
+
+			mvdo-svdo5@0xf9098000 {
+				compatible = "laservid-svdo";
+				type = "svdo";
+				reg = <0xf9098000 0xB0>;
+                                interrupts = <0 201 4>;
+			};
+
+			mvdo-svdo6@0xf9099000 {
+				compatible = "laservid-svdo";
+				type = "svdo";
+				reg = <0xf9099000 0xB0>;
+                                interrupts = <0 202 4>;
+			};
+
+			mvdo-svdo7@0xf909A000 {
+				compatible = "laservid-svdo";
+				type = "svdo";
+				reg = <0xf909A000 0xB0>;
+                                interrupts = <0 203 4>;
+			};
+
+			mvdo-udma0@0xf9093400 {
+				compatible = "laservid-udma";
+				type = "udma";
+				reg = <0xf9093400 0x38>;
+			};
+
+			mvdo-udma1@0xf9094400 {
+				compatible = "laservid-udma";
+				type = "udma";
+				reg = <0xf9094400 0x38>;
+			};
+
+			mvdo-udma2@0xf9095400 {
+				compatible = "laservid-udma";
+				type = "udma";
+				reg = <0xf9095400 0x38>;
+			};
+
+			mvdo-udma3@0xf9096400 {
+				compatible = "laservid-udma";
+				type = "udma";
+				reg = <0xf9096400 0x38>;
+			};
+
+			mvdo-udma4@0xf9097400 {
+				compatible = "laservid-udma";
+				type = "udma";
+				reg = <0xf9097400 0x38>;
+			};
+
+			mvdo-udma5@0xf9098400 {
+				compatible = "laservid-udma";
+				type = "udma";
+				reg = <0xf9098400 0x38>;
+			};
+
+			mvdo-udma6@0xf9099400 {
+				compatible = "laservid-udma";
+				type = "udma";
+				reg = <0xf9099400 0x38>;
+			};
+
+			mvdo-udma7@0xf909A400 {
+				compatible = "laservid-udma";
+				type = "udma";
+				reg = <0xf909A400 0x38>;
+			};
+
+
+			mvdo-hipwm0@0xf9093800 {
+				compatible = "laservid-hipwm";
+				type = "hipwm";
+				reg = <0xf9093800 0x19C>;
+			};
+
+			mvdo-hipwm1@0xf9094800 {
+				compatible = "laservid-hipwm";
+				type = "hipwm";
+				reg = <0xf9094800 0x19C>;
+			};
+
+			mvdo-hipwm2@0xf9095800 {
+				compatible = "laservid-hipwm";
+				type = "hipwm";
+				reg = <0xf9095800 0x19C>;
+			};
+
+			mvdo-hipwm3@0xf9096800 {
+				compatible = "laservid-hipwm";
+				type = "hipwm";
+				reg = <0xf9096800 0x19C>;
+			};
+
+			mvdo-hipwm4@0xf9097800 {
+				compatible = "laservid-hipwm";
+				type = "hipwm";
+				reg = <0xf9097800 0x19C>;
+			};
+
+			mvdo-hipwm5@0xf9098800 {
+				compatible = "laservid-hipwm";
+				type = "hipwm";
+				reg = <0xf9098800 0x19C>;
+			};
+
+			mvdo-hipwm6@0xf9099800 {
+				compatible = "laservid-hipwm";
+				type = "hipwm";
+				reg = <0xf9099800 0x19C>;
+			};
+
+			mvdo-hipwm7@0xf909A800 {
+				compatible = "laservid-hipwm";
+				type = "hipwm";
+				reg = <0xf909A800 0x19C>;
+			};
+
+			jbig-decode0@0xf9003000 {
+				compatible = "laservid-jbig";
+				type = "jbig-core";
+				reg = <0xf9003000 0x28>;
+                                interrupts = <0 146 4>;
+			};
+
+			jbig-decode-idma0@0xf9004000 {
+				compatible = "laservid-jbig-idma";
+				type = "jbig-idma";
+				reg = <0xf9004000 0x3C>;
+                                interrupts = <0 150 4>;
+			};
+
+			jbig-decode-odma0@0xf9005000 {
+				compatible = "laservid-jbig-odma";
+				type = "jbig-odma";
+				reg = <0xf9005000 0x40>;
+                                interrupts = <0 154 4>;
+			};
+
+			jbig-decode1@0xf900B000 {
+				compatible = "laservid-jbig";
+				type = "jbig-core";
+				reg = <0xf900B000 0x28>;
+                                interrupts = <0 147 4>;
+			};
+
+			jbig-decode-idma1@0xf900C000 {
+				compatible = "laservid-jbig-idma";
+				type = "jbig-idma";
+				reg = <0xf900C000 0x3C>;
+                                interrupts = <0 151 4>;
+			};
+
+			jbig-decode-odma1@0xf900D000 {
+				compatible = "laservid-jbig-odma";
+				type = "jbig-odma";
+				reg = <0xf900D000 0x40>;
+                                interrupts = <0 155 4>;
+			};
+
+			jbig-decode2@0xf9013000 {
+				compatible = "laservid-jbig";
+				type = "jbig-core";
+				reg = <0xf9013000 0x28>;
+                                interrupts = <0 148 4>;
+			};
+
+			jbig-decode-idma2@0xf9014000 {
+				compatible = "laservid-jbig-idma";
+				type = "jbig-idma";
+				reg = <0xf9014000 0x3C>;
+                                interrupts = <0 152 4>;
+			};
+
+			jbig-decode-odma2@0xf9015000 {
+				compatible = "laservid-jbig-odma";
+				type = "jbig-odma";
+				reg = <0xf9015000 0x40>;
+                                interrupts = <0 156 4>;
+			};
+
+			jbig-decode3@0xf901B000 {
+				compatible = "laservid-jbig";
+				type = "jbig-core";
+				reg = <0xf901B000 0x28>;
+                                interrupts = <0 149 4>;
+			};
+
+			jbig-decode-idma3@0xf901C000 {
+				compatible = "laservid-jbig-idma";
+				type = "jbig-idma";
+				reg = <0xf901C000 0x3C>;
+                                interrupts = <0 153 4>;
+			};
+
+			jbig-decode-odma3@0xf901D000 {
+				compatible = "laservid-jbig-odma";
+				type = "jbig-odma";
+				reg = <0xf901D000 0x40>;
+                                interrupts = <0 157 4>;
+			};
+		};
+        };
+
+	pinmux1: pinmux@d401e000 {
+		compatible = "pinctrl-single";
+		reg = <0xd401e000 0x01b8>;
+		#address-cells = <1>;
+		#size-cells = <0>;
+		pinctrl-single,register-width = <32>;
+		pinctrl-single,function-mask = <0x7>;
+	};
+
+	pinmux2: pinmux@d401e1d8 {
+		compatible = "pinctrl-single";
+		reg = <0xd401e1d8 0x014c>;
+		#address-cells = <1>;
+		#size-cells = <0>;
+		pinctrl-single,register-width = <32>;
+		pinctrl-single,function-mask = <0x7>;
+	};
+
+	pinmux3: pinmux@d401e34c {
+		compatible = "pinctrl-single";
+		reg = <0xd401e34c 0x0084>;
+		#address-cells = <1>;
+		#size-cells = <0>;
+		pinctrl-single,register-width = <32>;
+		pinctrl-single,function-mask = <0x7>;
+	};
+
+
+        upc@F9800000 {
+                compatible = "marvell-upc";
+                reg = <0xF9800000 0x10000>;    
+                interrupts = <0 204 4>;  // irq for UPC0 norm - err s.b. added
+                id = <0>;
+        };
+
+        upc@F9810000 {
+                compatible = "marvell-upc";
+                reg = <0xF9810000 0x10000>; 
+                interrupts = <0 205 4>;  // irq for UPC1 norm -  err s.b. added
+                id = <1>;
+        };
+};
+
+&pinmux1 {
+	enet_pins: pinmux_enet_pins {
+		pinctrl-single,pins = <
+			0x84 0x1  /* enet_mdio */   
+			0x80 0x1  /* enet_mdc */
+			0x78 0x1  /* enet_tx_ctrl */
+			0x7C 0x1  /* enet_tx_clk */
+			0x68 0x1  /* enet_tx_d0 */
+			0x6C 0x1  /* enet_tx_d1 */
+			0x70 0x1  /* enet_tx_d2 */
+			0x74 0x1  /* enet_tx_d3 */
+			0x54 0x1  /* enet_rx_ctrl */
+			0x50 0x1  /* enet_rx_clk */
+			0x58 0x1  /* enet_rx_d0 */
+			0x5C 0x1  /* enet_rx_d1 */
+			0x60 0x1  /* enet_rx_d2 */
+			0x64 0x1  /* enet_rx_d3 */
+			0x8C 0x1  /* enet_25mhz_clk */
+		>;
+	
+	};
+	stepper2_pins: pinmux_stepper2_pins {
+		pinctrl-single,pins = <
+			0x90 0x2	/* ADF_STEP	*/	
+			0x94 0x2	/* ADF_DIR 	*/	
+			0x98 0x2	/* ADF_nEN 	*/	
+			0x9c 0x2	/* PWM_ADF_VREF */	
+			0xa0 0x2	/* ADF_MS1	*/	
+			0xa4 0x2	/* ADF_MS2	*/
+		>;	
+	};
+
+};
+
+&pinmux2 {
+	sdmmc1_pins: pinmux_sdmmc1_pins {
+		pinctrl-single,pins = <
+			0x0c 0x2  /* eMMC Clk */
+			0x10 0x2  /* eMMC Cmd */
+			0x20 0x2  /* eMMC Data 0 */
+			0x24 0x2  /* eMMC Data 1 */
+			0x28 0x2  /* eMMC Data 2 */
+			0x2c 0x2  /* eMMC Data 3 */
+		>;
+	};
+
+	sdmmc0_pins: pinmux_sdmmc0_pins {
+		pinctrl-single,pins = <
+			0x44 0x1  /* eMMC Clk */
+			0x48 0x1  /* eMMC Cmd */
+			0x4c 0x1  /* eMMC Data 0 */
+			0x50 0x1  /* eMMC Data 1 */
+			0x54 0x1  /* eMMC Data 2 */
+			0x58 0x1  /* eMMC Data 3 */
+			0x5c 0x1  /* eMMC Data 4 */
+			0x60 0x1  /* eMMC Data 5 */
+			0x64 0x1  /* eMMC Data 6 */
+			0x68 0x1  /* eMMC Data 7 */
+
+		>;
+	};
+
+	sccp0_pins: pinmux_sccp0_pins {
+		pinctrl-single,pins = <
+			0x100 0x1  /* SCCP0_D[0] */
+			0x128 0x1  /* SCCP0_D[1] */
+			0x130 0x1  /* SCCP0_D[2] */
+			0x134 0x1  /* SCCP0_D[3] */
+			0x124 0x1  /* SCCP0_D[4] */
+			0x12C 0x1  /* SCCP0_D[5] */
+		>;
+	};
+
+	stepper1_pins: pinmux_stepper1_pins {
+		pinctrl-single,pins = <
+			0xe8 0x2	/* SCAN_STEP	*/	
+			0xec 0x2	/* SCAN_DIR 	*/	
+			0xf0 0x2	/* SCAN_nEN 	*/	
+			0xf4 0x2	/* PWM_SCAN_VREF*/	
+			0xf8 0x2	/* SCAN_MS1	*/	
+			0xfc 0x2	/* SCAN_MS2	*/
+		>;	
+	};
+
+    scanledsp_pins: pinmux_scanledsp_pins {
+		pinctrl-single,pins = <
+			0x104 0x1  /* CIS_SP   / CCD_TRANSFER_SP */
+			0x108 0x1  /* CIS_RLED / CCD_LEDR */
+			0x10C 0x1  /* CIS_GLED / CCD_BULBGATE_LEDG */
+			0x110 0x1  /* CIS_BLED / CCD_BULBPWM_LEDB */
+		>;
+    };
+};
+
+&pinmux3 {
+    scanclksel_pins: pinmux_scanclksel_pins {
+		pinctrl-single,pins = <
+                        0x34 0x1  /*  / AFE_DATA0 */
+                        0x38 0x1  /*  / AFE_DATA1 */
+                        0x3C 0x1  /*  / AFE_DATA2 */
+                        0x40 0x1  /*  / AFE_DATA3 */
+                        0x44 0x1  /*  / AFE_DATA4 */
+                        0x48 0x1  /*  / AFE_DATA5 */
+                        0x4C 0x1  /*  / AFE_DATA6 */
+                        0x50 0x1  /*  / AFE_DATA7 / AFE_SDO_DATA7 */
+                        0x54 0x1  /* AFE_VSMP / AFE_CDSCLK2_VSMP */
+                        0x68 0x1  /* AFE_MCLK  / CCD_CLKPH2 */
+			0x6c 0x1  /* CIS_CLK  / CCD_CLKPH1_CLK */
+			0x70 0x1  /* CIS_CTRL / CCD_SENSOR_SEL */
+		>;
+    };
+
+};
+
