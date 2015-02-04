@@ -22,6 +22,30 @@
       "revId": "0b66d43429abbb0d0db0ff73b0400dad7bc69f93",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9c3f34b5_d304263c",
+        "filename": "drivers/gpu/drm/bridge/dw_hdmi.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 1771,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-02-04T06:06:12Z",
+      "side": 1,
+      "message": "oh I see. You refactored this in the second patch :).  I was expecting refactor irq mute/unmute first, and then use them in _resume/_suspend.",
+      "parentUuid": "9c581443_b1a08281",
+      "range": {
+        "startLine": 1771,
+        "startChar": 1,
+        "endLine": 1771,
+        "endChar": 29
+      },
+      "revId": "0b66d43429abbb0d0db0ff73b0400dad7bc69f93",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
