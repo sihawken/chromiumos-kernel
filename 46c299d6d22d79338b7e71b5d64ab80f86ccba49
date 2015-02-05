@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1c66e436_f41a380d",
+        "filename": "arch/arm/mach-rockchip/embedded/rk3288-dmc-sram.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1001880
+      },
+      "writtenOn": "2015-02-05T04:20:41Z",
+      "side": 1,
+      "message": "Nice catch.",
+      "revId": "46c299d6d22d79338b7e71b5d64ab80f86ccba49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
