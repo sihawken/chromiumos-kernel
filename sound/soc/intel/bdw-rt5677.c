@@ -78,6 +78,9 @@ static const struct snd_soc_dapm_route bdw_rt5677_map[] = {
 	/* CODEC BE connections */
 	{"SSP0 CODEC IN", NULL, "AIF1 Capture"},
 	{"AIF1 Playback", NULL, "SSP0 CODEC OUT"},
+
+	/* Hotword microphone */
+	{"DMIC L1", NULL, "DSP Buffer"},
 };
 
 static const struct snd_kcontrol_new bdw_rt5677_controls[] = {
@@ -256,6 +259,15 @@ static struct snd_soc_dai_link bdw_rt5677_dais[] = {
 		},
 		.dpcm_capture = 1,
 	},
+	{
+		.name = "Codec DSP",
+		.stream_name = "Wake on Voice",
+		.cpu_dai_name = "spi-RT5677AA:00",
+		.platform_name = "spi-RT5677AA:00",
+		.codec_name = "i2c-RT5677CE:00",
+		.codec_dai_name = "rt5677-dspbuffer",
+		.dai_fmt = SND_SOC_DAIFMT_I2S,
+	},
 
 	/* Back End DAI links */
 	{
@@ -276,6 +288,21 @@ static struct snd_soc_dai_link bdw_rt5677_dais[] = {
 		.dpcm_playback = 1,
 		.dpcm_capture = 1,
 		.init = bdw_rt5677_init,
+	},
+	{
+		/* Codec - Dummy for DSP buffer */
+		.name = "Codec DSP Dummy",
+		.be_id = 1,
+		.cpu_name = "spi-RT5677AA:00",
+		.cpu_dai_name = "spi-RT5677AA:00",
+		.platform_name = "spi-RT5677AA:00",
+		.no_pcm = 1,
+		.codec_name = "i2c-RT5677CE:00",
+		.codec_dai_name = "rt5677-dspbuffer",
+		.dai_fmt = SND_SOC_DAIFMT_I2S,
+		.ignore_suspend = 1,
+		.ignore_pmdown_time = 1,
+		.dpcm_capture = 1,
 	},
 };
 
