@@ -38,27 +38,32 @@ struct snd_dw_hdmi {
 	struct device *dev;
 	struct dw_hdmi_audio_data data;
 
-	u8 jack_status;
+	bool is_hpd;
 	bool is_jack_ready;
 	struct snd_soc_jack jack;
 };
 
 int snd_dw_hdmi_jack_detect(struct snd_dw_hdmi *hdmi)
 {
-	u8 jack_status;
+	bool is_hpd;
 
 	if (!hdmi->is_jack_ready)
 		return -EINVAL;
 
-	jack_status = !!(hdmi->data.read(hdmi->data.dw, HDMI_PHY_STAT0)&
-		      HDMI_PHY_HPD) ? SND_JACK_LINEOUT : 0;
+	/* The HDMI_PHY_HPD bit of HDMI_PHY_STAT0 will not set immediately,
+	 * so we need an delay after hotplug interrupt detected */
+	usleep_range(50, 100);
 
-	if (jack_status != hdmi->jack_status) {
+	is_hpd = !!(hdmi->data.read(hdmi->data.dw, HDMI_PHY_STAT0) &
+		    HDMI_PHY_HPD);
+
+	if (is_hpd != hdmi->is_hpd) {
+		u8 jack_status = is_hpd ? SND_JACK_LINEOUT : 0;
 		snd_soc_jack_report(&hdmi->jack, jack_status,
 				    SND_JACK_LINEOUT);
-		hdmi->jack_status = jack_status;
+		hdmi->is_hpd = is_hpd;
 
-		dev_info(hdmi->dev, "jack report [%d]\n", hdmi->jack_status);
+		dev_dbg(hdmi->dev, "jack report [%u]\n", is_hpd);
 	}
 
 	return 0;
