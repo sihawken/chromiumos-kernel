@@ -764,7 +764,8 @@ static int hdmi_phy_configure(struct dw_hdmi *hdmi, unsigned char prep,
 	const struct dw_hdmi_mpll_config *mpll_config =
 						hdmi->plat_data->mpll_cfg;
 	const struct dw_hdmi_curr_ctrl *curr_ctrl = hdmi->plat_data->cur_ctr;
-	const struct dw_hdmi_sym_term *sym_term =  hdmi->plat_data->sym_term;
+	const struct dw_hdmi_sym_vlev_term *sym_vlev_term =
+						hdmi->plat_data->sym_vlev_term;
 
 	if (prep)
 		return -EINVAL;
@@ -835,18 +836,18 @@ static int hdmi_phy_configure(struct dw_hdmi *hdmi, unsigned char prep,
 	hdmi_phy_i2c_write(hdmi, 0x0000, 0x13);  /* PLLPHBYCTRL */
 	hdmi_phy_i2c_write(hdmi, 0x0006, 0x17);
 
-	for (i = 0; sym_term[i].mpixelclock != (~0UL); i++)
+	for (i = 0; sym_vlev_term[i].mpixelclock != (~0UL); i++)
 		if (hdmi->hdmi_data.video_mode.mpixelclock <=
-		    sym_term[i].mpixelclock)
+		    sym_vlev_term[i].mpixelclock)
 			break;
 
-	/* RESISTANCE TERM 133Ohm Cfg */
-	hdmi_phy_i2c_write(hdmi, sym_term[i].term, 0x19);  /* TXTERM */
-	/* PREEMP Cgf 0.00 */
-	hdmi_phy_i2c_write(hdmi, sym_term[i].sym_ctr, 0x09);  /* CKSYMTXCTRL */
+	/* RESISTANCE TERM 133Ohm Cfg (TXTERM) */
+	hdmi_phy_i2c_write(hdmi, sym_vlev_term[i].term, 0x19);
+	/* PREEMP Cgf 0.00 (CKSYMTXCTRL) */
+	hdmi_phy_i2c_write(hdmi, sym_vlev_term[i].sym_ctr, 0x09);
+	/* TX/CK LVL 10 (VLEVCTRL) */
+	hdmi_phy_i2c_write(hdmi, sym_vlev_term[i].vlev_ctr, 0x0E);
 
-	/* TX/CK LVL 10 */
-	hdmi_phy_i2c_write(hdmi, 0x01ad, 0x0E);  /* VLEVCTRL */
 	/* REMOVE CLK TERM */
 	hdmi_phy_i2c_write(hdmi, 0x8000, 0x05);  /* CKCALCTRL */
 
