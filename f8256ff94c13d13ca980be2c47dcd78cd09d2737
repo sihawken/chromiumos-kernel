@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "31c2f31e_3047c663",
+        "filename": "arch/arm/mach-rockchip/pm.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-02-09T10:22:56Z",
+      "side": 1,
+      "message": "Perhaps:\n SGRF_PCLK_WDT_CLK_GATE",
+      "range": {
+        "startLine": 44,
+        "startChar": 8,
+        "endLine": 44,
+        "endChar": 24
+      },
+      "revId": "f8256ff94c13d13ca980be2c47dcd78cd09d2737",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
