@@ -1,0 +1,142 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f1493ba5_1e70a9f3",
+        "filename": "sound/soc/img/Kconfig",
+        "patchSetId": 1
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-02-09T19:42:10Z",
+      "side": 1,
+      "message": "These should be tab-indented.  (Sorry, just noticed this now).",
+      "range": {
+        "startLine": 40,
+        "startChar": 0,
+        "endLine": 43,
+        "endChar": 8
+      },
+      "revId": "cd834b7404ddbb37caca052612cc9dfbdbaceb99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f1be9bc5_133e0cec",
+        "filename": "sound/soc/img/img-spdif-out.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 178,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-02-09T19:42:10Z",
+      "side": 1,
+      "message": "What\u0027s the point of this spin lock?  ASoC core serializes the dai_ops with respect to one another.  In the other drivers it was used to serialize register access with the kcontrol operations, but you\u0027re not doing that here.",
+      "range": {
+        "startLine": 178,
+        "startChar": 1,
+        "endLine": 178,
+        "endChar": 40
+      },
+      "revId": "cd834b7404ddbb37caca052612cc9dfbdbaceb99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "11c24f57_74472862",
+        "filename": "sound/soc/img/img-spdif-out.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 236,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-02-09T19:42:10Z",
+      "side": 1,
+      "message": "I think a cleaner way to write this would be:\n\npre_div_a \u003d clk_round_rate(clk_ref, rate * 256);\npre_div_b \u003d clk_round_rate(clk_ref, rate * 384);\ndiff_a \u003d ...\ndiff_b \u003d ...\nif (diff_a \u003c diff_b)\n    clk_set_rate(clk_ref, pre_div_a);\nelse\n    clk_set_rate(clk_ref, pre_div_b);",
+      "range": {
+        "startLine": 224,
+        "startChar": 1,
+        "endLine": 236,
+        "endChar": 43
+      },
+      "revId": "cd834b7404ddbb37caca052612cc9dfbdbaceb99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f1be9bc5_33ca28a5",
+        "filename": "sound/soc/img/img-spdif-out.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 256,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-02-09T19:42:10Z",
+      "side": 1,
+      "message": "Move below dai_ops.",
+      "range": {
+        "startLine": 256,
+        "startChar": 0,
+        "endLine": 256,
+        "endChar": 59
+      },
+      "revId": "cd834b7404ddbb37caca052612cc9dfbdbaceb99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "71daab34_420c34e8",
+        "filename": "sound/soc/img/img-spdif-out.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 292,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-02-09T19:42:10Z",
+      "side": 1,
+      "message": "Again, are these necessary if they\u0027re just no-ops?",
+      "range": {
+        "startLine": 291,
+        "startChar": 0,
+        "endLine": 292,
+        "endChar": 39
+      },
+      "revId": "cd834b7404ddbb37caca052612cc9dfbdbaceb99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f1493ba5_e17ba2a2",
+        "filename": "sound/soc/img/img-spdif-out.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 343,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-02-09T19:42:10Z",
+      "side": 1,
+      "message": "Can this clock be enabled/disabled via runtime PM as well?",
+      "range": {
+        "startLine": 341,
+        "startChar": 1,
+        "endLine": 343,
+        "endChar": 13
+      },
+      "revId": "cd834b7404ddbb37caca052612cc9dfbdbaceb99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
