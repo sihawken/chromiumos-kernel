@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f1493ba5_5b0c03b6",
+        "filename": "drivers/gpu/drm/bridge/dw_hdmi.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 205,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-02-09T18:04:58Z",
+      "side": 1,
+      "message": "!\u003d 0x20",
+      "range": {
+        "startLine": 205,
+        "startChar": 21,
+        "endLine": 205,
+        "endChar": 23
+      },
+      "revId": "852e48176ba91f72b6a35726e38bfa855a17d200",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "71daab34_3fcae7a4",
+        "filename": "drivers/gpu/drm/bridge/dw_hdmi.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 234,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-02-09T18:04:58Z",
+      "side": 1,
+      "message": "dev_warn",
+      "range": {
+        "startLine": 234,
+        "startChar": 6,
+        "endLine": 234,
+        "endChar": 9
+      },
+      "revId": "852e48176ba91f72b6a35726e38bfa855a17d200",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "51f127a1_8ea91bfa",
+        "filename": "drivers/gpu/drm/bridge/dw_hdmi.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 242,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-02-09T18:04:58Z",
+      "side": 1,
+      "message": "let\u0027s use the defines already created for AUDSCHNLS8:\n\n\taud_schnl_8 \u003d (~aud_schnl_samplerate) \u003c\u003c\n\t\t\tHDMI_FC_AUDSCHNLS8_ORIGSAMPFREQ_OFFSET;\n\taud_schnl_8 |\u003d 2 \u003c\u003c HDMI_FC_AUDSCHNLS8_WORDLEGNTH_OFFSET;",
+      "range": {
+        "startLine": 242,
+        "startChar": 20,
+        "endLine": 242,
+        "endChar": 56
+      },
+      "revId": "852e48176ba91f72b6a35726e38bfa855a17d200",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
