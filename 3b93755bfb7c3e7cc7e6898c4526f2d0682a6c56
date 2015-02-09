@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "d12fd7b3_05c7b437",
+        "filename": "drivers/gpu/drm/bridge/dw_hdmi.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 231,
+      "author": {
+        "id": 1118006
+      },
+      "writtenOn": "2015-02-09T12:25:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f1493ba5_3b177774",
+      "range": {
+        "startLine": 229,
+        "startChar": 0,
+        "endLine": 231,
+        "endChar": 8
+      },
+      "revId": "3b93755bfb7c3e7cc7e6898c4526f2d0682a6c56",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "11a88f5a_84776620",
         "filename": "drivers/gpu/drm/bridge/dw_hdmi.c",
         "patchSetId": 9
@@ -36,6 +60,30 @@
       "writtenOn": "2015-02-09T11:27:52Z",
       "side": 1,
       "message": "It would be slightly better if you moved this check inside hdmi_set_schnl().  This way the caller does not need to such details.",
+      "range": {
+        "startLine": 485,
+        "startChar": 1,
+        "endLine": 485,
+        "endChar": 29
+      },
+      "revId": "3b93755bfb7c3e7cc7e6898c4526f2d0682a6c56",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f1493ba5_bba6e7d6",
+        "filename": "drivers/gpu/drm/bridge/dw_hdmi.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 485,
+      "author": {
+        "id": 1118006
+      },
+      "writtenOn": "2015-02-09T12:25:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "11a88f5a_84776620",
       "range": {
         "startLine": 485,
         "startChar": 1,
