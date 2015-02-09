@@ -22,6 +22,30 @@
       "revId": "5daa52b2b4c702b0ff0c809cdf535cb7d528146e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f1cbfb3a_2bebd903",
+        "filename": "arch/arm/mach-rockchip/pm.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1114394
+      },
+      "writtenOn": "2015-02-09T04:31:09Z",
+      "side": 1,
+      "message": "Done.\nAnd actually the PCLK_WDT_EN is clk disable bit. but the TRM said it is a \"gating enable\" bit.",
+      "parentUuid": "51c5a722_0ee62b3b",
+      "range": {
+        "startLine": 102,
+        "startChar": 1,
+        "endLine": 102,
+        "endChar": 61
+      },
+      "revId": "5daa52b2b4c702b0ff0c809cdf535cb7d528146e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
