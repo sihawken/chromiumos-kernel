@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b16fc375_c9ce51e9",
+        "filename": "drivers/md/dm-verity.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 786,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2015-02-10T16:27:08Z",
+      "side": 1,
+      "message": "It may work for chromebook, but if there is a very slow device in the system (for instance, a very slow disk) which is not the root device, we will wait longer than we should.",
+      "revId": "a8228bc6f084c877eaeb33a58a0c91743cb631ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b16fc375_a922fd1b",
+        "filename": "drivers/md/dm-verity.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 787,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2015-02-10T16:27:08Z",
+      "side": 1,
+      "message": "We should remove \"driver_probe_done() !\u003d 0\", because after wait_for_device_probe() it is guarantee to be 0.",
+      "revId": "a8228bc6f084c877eaeb33a58a0c91743cb631ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
