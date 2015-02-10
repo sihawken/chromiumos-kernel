@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "71ee2b36_3f0b674f",
+        "filename": "sound/soc/codecs/dw-hdmi-audio.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-02-10T16:47:51Z",
+      "side": 1,
+      "message": "nit: move this back to line 41",
+      "range": {
+        "startLine": 43,
+        "startChar": 1,
+        "endLine": 43,
+        "endChar": 26
+      },
+      "revId": "3c2ce88496be5600eacd8b574a8eb9c8bed5bfdc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "51f3e71a_fe37410a",
+        "filename": "sound/soc/codecs/dw-hdmi-audio.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-02-10T16:47:51Z",
+      "side": 1,
+      "message": "you can remove this too.",
+      "range": {
+        "startLine": 66,
+        "startChar": 0,
+        "endLine": 69,
+        "endChar": 2
+      },
+      "revId": "3c2ce88496be5600eacd8b574a8eb9c8bed5bfdc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
