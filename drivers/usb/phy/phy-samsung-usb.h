@@ -244,6 +244,8 @@
 #endif
 
 #define EXYNOS_USBHOST_PHY_CTRL_OFFSET		(0x4)
+#define EXYNOS5420_USBDEV1_PHY_CTRL_OFFSET	(0x4)
+#define EXYNOS5420_USBHOST_PHY_CTRL_OFFSET	(0x8)
 #define S3C64XX_USBPHY_ENABLE			(0x1 << 16)
 #define EXYNOS_USBPHY_ENABLE			(0x1 << 0)
 #define EXYNOS_USB20PHY_CFG_HOST_LINK		(0x1 << 0)
@@ -253,6 +255,7 @@ enum samsung_cpu_type {
 	TYPE_EXYNOS4210,
 	TYPE_EXYNOS4X12,
 	TYPE_EXYNOS5250,
+	TYPE_EXYNOS5420,
 };
 
 struct samsung_usbphy;
@@ -262,8 +265,11 @@ struct samsung_usbphy;
  * @cpu_type: machine identifier
  * @devphy_en_mask: device phy enable mask for PHY CONTROL register
  * @hostphy_en_mask: host phy enable mask for PHY CONTROL register
- * @devphy_reg_offset: offset to DEVICE PHY CONTROL register from
+ * @dev0_phy_reg_offset: offset to DEVICE_0 PHY CONTROL register from
  *		       mapped address of system controller.
+ * @dev1_phy_reg_offset: offset to DEVICE_1 PHY CONTROL register from
+ *		       mapped address of system controller (valid in case
+ *		       of multiple device type PHY controllers).
  * @hostphy_reg_offset: offset to HOST PHY CONTROL register from
  *		       mapped address of system controller.
  *
@@ -279,7 +285,8 @@ struct samsung_usbphy_drvdata {
 	int cpu_type;
 	int devphy_en_mask;
 	int hostphy_en_mask;
-	u32 devphy_reg_offset;
+	u32 dev0_phy_reg_offset;
+	u32 dev1_phy_reg_offset;
 	u32 hostphy_reg_offset;
 	int (*rate_to_clksel)(struct samsung_usbphy *, unsigned long);
 	void (*set_isolation)(struct samsung_usbphy *, bool);
@@ -302,6 +309,7 @@ struct samsung_usbphy_drvdata {
  *						#DEVICE
  * @phy_usage: usage count for phy
  * @lock: lock for phy operations
+ * @channel: Channel number of controller in multi controller scenerio.
  */
 struct samsung_usbphy {
 	struct usb_phy	phy;
@@ -316,6 +324,7 @@ struct samsung_usbphy {
 	enum samsung_usb_phy_type phy_type;
 	atomic_t	phy_usage;
 	spinlock_t	lock;
+	int		channel;
 };
 
 #define phy_to_sphy(x)		container_of((x), struct samsung_usbphy, phy)

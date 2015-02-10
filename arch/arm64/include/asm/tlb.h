@@ -104,6 +104,5 @@ static inline void __tlb_remove_pmd_tlb_entry(struct mmu_gather *tlb, pmd_t *pmd
 						unsigned long address)
 {
 	tlb_add_flush(tlb, address);
-}
 
 #endif

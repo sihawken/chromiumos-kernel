@@ -45,6 +45,12 @@ enum psci_function {
 
 static u32 psci_function_id[PSCI_FN_MAX];
 
+#define PSCI_RET_SUCCESS		0
+#define PSCI_RET_EOPNOTSUPP		-1
+#define PSCI_RET_EINVAL			-2
+#define PSCI_RET_EPERM			-3
+#define PSCI_RET_EALREADYON		-4
+
 static int psci_to_linux_errno(int errno)
 {
 	switch (errno) {
@@ -56,6 +62,8 @@ static int psci_to_linux_errno(int errno)
 		return -EINVAL;
 	case PSCI_RET_DENIED:
 		return -EPERM;
+	case PSCI_RET_EALREADYON:
+		return -EAGAIN;
 	};
 
 	return -EINVAL;
@@ -166,6 +174,11 @@ static int psci_affinity_info(unsigned long target_affinity,
 	err = invoke_psci_fn(fn, target_affinity, lowest_affinity_level, 0);
 	return err;
 }
+
+static const struct of_device_id psci_of_match[] = {
+	{ .compatible = "arm,psci",	},
+	{},
+};
 
 static int psci_migrate_info_type(void)
 {
@@ -329,4 +342,17 @@ int __init psci_init(void)
 
 	init_fn = (psci_initcall_t)matched_np->data;
 	return init_fn(np);
+}
+
+int psci_probe(void)
+{
+	struct device_node *np;
+	int ret = -ENODEV;
+
+	np = of_find_matching_node(NULL, psci_of_match);
+	if (np)
+		ret = 0;
+
+	of_node_put(np);
+	return ret;
 }

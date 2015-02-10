@@ -10,6 +10,8 @@ config ARM_GIC
 config ARM_SIC
 	bool
 	default n
+config ARM_GIC_MSI
+	bool
 
 config GIC_NON_BANKED
 	bool

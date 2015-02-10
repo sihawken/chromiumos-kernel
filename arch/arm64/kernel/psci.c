@@ -403,7 +403,7 @@ static int __init psci_0_1_init(struct device_node *np)
 
 out_put_node:
 	of_node_put(np);
-	return err;
+	return;
 }
 
 static const struct of_device_id psci_of_match[] __initconst = {

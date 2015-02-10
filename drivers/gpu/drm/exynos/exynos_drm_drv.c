@@ -367,6 +367,12 @@ static int exynos_drm_sys_suspend(struct device *dev)
 
 	if (pm_runtime_suspended(dev) || !drm_dev)
 		return 0;
+	if (config_enabled(CONFIG_ARM_LPAE))
+		ret = dma_set_coherent_mask(&pdev->dev, DMA_BIT_MASK(64));
+	else
+		ret = dma_set_coherent_mask(&pdev->dev, DMA_BIT_MASK(32));
+	if (ret)
+		return ret;
 
 	message.event = PM_EVENT_SUSPEND;
 	return exynos_drm_suspend(drm_dev, message);

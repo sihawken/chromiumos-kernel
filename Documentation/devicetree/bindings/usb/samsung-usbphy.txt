@@ -23,6 +23,14 @@ Exynos5250:
 - reg : base physical address of the phy registers and length of memory mapped
 	region.
 
+Exynos5420:
+- compatible : should be "samsung,exynos5420-usb2phy"
+- reg : base physical address of the phy registers and length of memory mapped
+	region.
+- clocks: Clock IDs array as required by the controller.
+- clock-names: names of clock correseponding IDs clock property as requested
+              by the controller driver.
+
 Optional properties:
 - #address-cells: should be '1' when usbphy node has a child node with 'reg'
 		  property.
@@ -79,6 +87,14 @@ Exynos5250:
 - clock-names: names of clocks correseponding to IDs in the clock property
 	       as requested by the controller driver.
 
+Exynos5420:
+- compatible : should be "samsung,exynos5420-usb3phy"
+- reg : base physical address of the phy registers and length of memory mapped
+	region.
+- clocks: Clock IDs array as required by the controller.
+- clock-names: names of clock correseponding IDs clock property as requested
+              by the controller driver.
+
 Optional properties:
 - #address-cells: should be '1' when usbphy node has a child node with 'reg'
 		  property.
@@ -98,6 +114,11 @@ Optional properties:
 	  and, '0x8' in case we have two PHY_CONTROL registers (e.g.
 	  USBDEVICE_PHY_CONTROL and USBHOST_PHY_CONTROL registers in exynos4x).
 	  and so on.
+
+- Aliases: exynos5420 has multiple usb 3.0 phy transceivers interacting with multiple
+          dwc3 controllers. So the usb 3.0 phy controller nodes should be represented
+          in the aliases node using the following format:
+          'usb3phy{n}' where n is a unique number for the alias.
 
 Example:
 	usbphy@12100000 {

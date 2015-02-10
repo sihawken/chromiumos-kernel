@@ -100,6 +100,8 @@ source "drivers/memstick/Kconfig"
 
 source "drivers/leds/Kconfig"
 
+source "drivers/switch/Kconfig"
+
 source "drivers/accessibility/Kconfig"
 
 source "drivers/infiniband/Kconfig"
@@ -175,5 +177,7 @@ source "drivers/phy/Kconfig"
 source "drivers/powercap/Kconfig"
 
 source "drivers/amba/Kconfig"
+
+source "drivers/gator/Kconfig"
 
 endmenu
