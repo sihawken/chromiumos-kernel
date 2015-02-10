@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "51f3e71a_be6139a6",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-02-10T17:13:43Z",
+      "side": 1,
+      "message": "code \n\n\n \"codec\" ...  You have spent too much time working on audio, haha.",
+      "range": {
+        "startLine": 7,
+        "startChar": 37,
+        "endLine": 7,
+        "endChar": 42
+      },
+      "revId": "4cc700bcf7d170a854cf4077b5e449545208caf9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "71ee2b36_9f7f1346",
         "filename": "/COMMIT_MSG",
         "patchSetId": 2
