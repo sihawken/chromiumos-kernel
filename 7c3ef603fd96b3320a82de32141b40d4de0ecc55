@@ -1,0 +1,1131 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "11c40fd1_e4203ad0",
+        "filename": "drivers/misc/Makefile",
+        "patchSetId": 2
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-02-10T22:28:16Z",
+      "side": 1,
+      "message": "Why the extra sub-directory?",
+      "range": {
+        "startLine": 59,
+        "startChar": 39,
+        "endLine": 59,
+        "endChar": 44
+      },
+      "revId": "7c3ef603fd96b3320a82de32141b40d4de0ecc55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "11c40fd1_64fa8acb",
+        "filename": "drivers/misc/atu/core/Kconfig",
+        "patchSetId": 2
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-02-10T22:28:16Z",
+      "side": 1,
+      "message": "This symbol doesn\u0027t exist.",
+      "range": {
+        "startLine": 3,
+        "startChar": 12,
+        "endLine": 3,
+        "endChar": 25
+      },
+      "revId": "7c3ef603fd96b3320a82de32141b40d4de0ecc55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "11c40fd1_4412ee7c",
+        "filename": "drivers/misc/atu/core/Makefile",
+        "patchSetId": 2
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-02-10T22:28:16Z",
+      "side": 1,
+      "message": "This can be removed.",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 3,
+        "endChar": 1
+      },
+      "revId": "7c3ef603fd96b3320a82de32141b40d4de0ecc55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "11c40fd1_240b724f",
+        "filename": "drivers/misc/atu/core/Makefile",
+        "patchSetId": 2
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-02-10T22:28:16Z",
+      "side": 1,
+      "message": "Dead code.",
+      "range": {
+        "startLine": 5,
+        "startChar": 0,
+        "endLine": 5,
+        "endChar": 52
+      },
+      "revId": "7c3ef603fd96b3320a82de32141b40d4de0ecc55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "11c40fd1_647f2a92",
+        "filename": "drivers/misc/atu/core/atu_chardev.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-02-10T22:28:16Z",
+      "side": 1,
+      "message": "Please sort #includes alphabetically.",
+      "range": {
+        "startLine": 11,
+        "startChar": 0,
+        "endLine": 15,
+        "endChar": 29
+      },
+      "revId": "7c3ef603fd96b3320a82de32141b40d4de0ecc55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f195bbbd_fb980f8a",
+        "filename": "drivers/misc/atu/core/atu_chardev.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-02-10T22:28:16Z",
+      "side": 1,
+      "message": "Please avoid globals like this.  There should be a per-instance structure (allocated on probe()) which contains the state of the deivce, e.g.\n\nstruct atu_timer {\n    ...\n    struct miscdevice atu_miscdev;\n    ...\n};",
+      "range": {
+        "startLine": 24,
+        "startChar": 0,
+        "endLine": 24,
+        "endChar": 33
+      },
+      "revId": "7c3ef603fd96b3320a82de32141b40d4de0ecc55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "318cb3b9_1da773d5",
+        "filename": "drivers/misc/atu/core/atu_chardev.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-02-10T22:28:16Z",
+      "side": 1,
+      "message": "u32",
+      "range": {
+        "startLine": 29,
+        "startChar": 1,
+        "endLine": 29,
+        "endChar": 6
+      },
+      "revId": "7c3ef603fd96b3320a82de32141b40d4de0ecc55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f195bbbd_9b162b75",
+        "filename": "drivers/misc/atu/core/atu_chardev.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-02-10T22:28:16Z",
+      "side": 1,
+      "message": "well is it?",
+      "range": {
+        "startLine": 32,
+        "startChar": 2,
+        "endLine": 32,
+        "endChar": 36
+      },
+      "revId": "7c3ef603fd96b3320a82de32141b40d4de0ecc55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f195bbbd_db20b3d0",
+        "filename": "drivers/misc/atu/core/atu_chardev.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-02-10T22:28:16Z",
+      "side": 1,
+      "message": "dead code?",
+      "range": {
+        "startLine": 33,
+        "startChar": 2,
+        "endLine": 33,
+        "endChar": 43
+      },
+      "revId": "7c3ef603fd96b3320a82de32141b40d4de0ecc55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5178476f_7685f01b",
+        "filename": "drivers/misc/atu/core/atu_chardev.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-02-10T22:28:16Z",
+      "side": 1,
+      "message": "Where is this variable defined?  I see the declaration in atu_clk_maintainer.h, but there\u0027s no definition anywhere.",
+      "range": {
+        "startLine": 34,
+        "startChar": 29,
+        "endLine": 34,
+        "endChar": 48
+      },
+      "revId": "7c3ef603fd96b3320a82de32141b40d4de0ecc55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f195bbbd_9b3d4bf1",
+        "filename": "drivers/misc/atu/core/atu_chardev.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-02-10T22:28:16Z",
+      "side": 1,
+      "message": "Kernel multi-line comment style is:\n\n/*\n * \u003ccomment text\u003e\n */",
+      "range": {
+        "startLine": 42,
+        "startChar": 2,
+        "endLine": 43,
+        "endChar": 30
+      },
+      "revId": "7c3ef603fd96b3320a82de32141b40d4de0ecc55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d16437ca_da37c50a",
+        "filename": "drivers/misc/atu/core/atu_chardev.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-02-10T22:28:16Z",
+      "side": 1,
+      "message": "Excessive whitespace.  Please use only one newline between functions.",
+      "range": {
+        "startLine": 55,
+        "startChar": 0,
+        "endLine": 55,
+        "endChar": 0
+      },
+      "revId": "7c3ef603fd96b3320a82de32141b40d4de0ecc55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "318cb3b9_3d8b4f36",
+        "filename": "drivers/misc/atu/core/atu_chardev.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-02-10T22:28:16Z",
+      "side": 1,
+      "message": "Is this really the appropriate error code?",
+      "range": {
+        "startLine": 65,
+        "startChar": 9,
+        "endLine": 65,
+        "endChar": 17
+      },
+      "revId": "7c3ef603fd96b3320a82de32141b40d4de0ecc55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "318cb3b9_9d0c633a",
+        "filename": "drivers/misc/atu/core/atu_chardev.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-02-10T22:28:16Z",
+      "side": 1,
+      "message": "No need for braces.",
+      "range": {
+        "startLine": 68,
+        "startChar": 0,
+        "endLine": 68,
+        "endChar": 3
+      },
+      "revId": "7c3ef603fd96b3320a82de32141b40d4de0ecc55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f195bbbd_5b566311",
+        "filename": "drivers/misc/atu/core/atu_chardev.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-02-10T22:28:16Z",
+      "side": 1,
+      "message": "This is repeated in each case, maybe move it out of the switch statement?",
+      "range": {
+        "startLine": 69,
+        "startChar": 2,
+        "endLine": 70,
+        "endChar": 18
+      },
+      "revId": "7c3ef603fd96b3320a82de32141b40d4de0ecc55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f195bbbd_db8433f0",
+        "filename": "drivers/misc/atu/core/atu_clk_maintainer.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-02-10T22:28:16Z",
+      "side": 1,
+      "message": "Extra whitespace.",
+      "range": {
+        "startLine": 36,
+        "startChar": 22,
+        "endLine": 36,
+        "endChar": 24
+      },
+      "revId": "7c3ef603fd96b3320a82de32141b40d4de0ecc55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "71638bc4_57d38cd8",
+        "filename": "drivers/misc/atu/core/atu_clk_maintainer.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-02-10T22:28:16Z",
+      "side": 1,
+      "message": "Not a particularly helpful comment.  When describing a lock, please mention what structures/sequences it is intended to protect.",
+      "range": {
+        "startLine": 39,
+        "startChar": 0,
+        "endLine": 39,
+        "endChar": 59
+      },
+      "revId": "7c3ef603fd96b3320a82de32141b40d4de0ecc55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f195bbbd_fb600f9f",
+        "filename": "drivers/misc/atu/core/atu_clk_maintainer.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-02-10T22:28:16Z",
+      "side": 1,
+      "message": "Same comment as before about global state.",
+      "range": {
+        "startLine": 40,
+        "startChar": 0,
+        "endLine": 46,
+        "endChar": 42
+      },
+      "revId": "7c3ef603fd96b3320a82de32141b40d4de0ecc55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5178476f_16567cc2",
+        "filename": "drivers/misc/atu/core/atu_clk_maintainer.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-02-10T22:28:16Z",
+      "side": 1,
+      "message": "The division you\u0027re doing below is 64-bit / 32-bit, so you\u0027re losing the top 32-bits here.  Not sure if that matters...",
+      "range": {
+        "startLine": 65,
+        "startChar": 55,
+        "endLine": 65,
+        "endChar": 58
+      },
+      "revId": "7c3ef603fd96b3320a82de32141b40d4de0ecc55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5178476f_5679d45b",
+        "filename": "drivers/misc/atu/core/atu_clk_maintainer.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-02-10T22:28:16Z",
+      "side": 1,
+      "message": "This is denominator/4, not denominator/2 which I think is what you intended.",
+      "range": {
+        "startLine": 79,
+        "startChar": 10,
+        "endLine": 79,
+        "endChar": 26
+      },
+      "revId": "7c3ef603fd96b3320a82de32141b40d4de0ecc55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "915e3ffc_5842dd2f",
+        "filename": "drivers/misc/atu/core/atu_clk_maintainer.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-02-10T22:28:16Z",
+      "side": 1,
+      "message": "Does seem like this is possible.",
+      "range": {
+        "startLine": 92,
+        "startChar": 0,
+        "endLine": 95,
+        "endChar": 2
+      },
+      "revId": "7c3ef603fd96b3320a82de32141b40d4de0ecc55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "91539ffc_b01bf89d",
+        "filename": "drivers/misc/atu/core/atu_clk_maintainer.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 258,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-02-10T22:28:16Z",
+      "side": 1,
+      "message": "Why void *?  Why doesn\u0027t this just take a struct timecounter *?",
+      "range": {
+        "startLine": 258,
+        "startChar": 30,
+        "endLine": 258,
+        "endChar": 40
+      },
+      "revId": "7c3ef603fd96b3320a82de32141b40d4de0ecc55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7158eb1a_4f2cedbe",
+        "filename": "drivers/misc/atu/core/atu_clk_maintainer.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 272,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-02-10T22:28:16Z",
+      "side": 1,
+      "message": "What calls this?  How is it used?",
+      "range": {
+        "startLine": 272,
+        "startChar": 0,
+        "endLine": 272,
+        "endChar": 53
+      },
+      "revId": "7c3ef603fd96b3320a82de32141b40d4de0ecc55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "91539ffc_9060b4f9",
+        "filename": "drivers/misc/atu/core/atu_clk_maintainer.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 279,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-02-10T22:28:16Z",
+      "side": 1,
+      "message": "Please don\u0027t do integer/pointer comparisons.",
+      "range": {
+        "startLine": 279,
+        "startChar": 4,
+        "endLine": 279,
+        "endChar": 25
+      },
+      "revId": "7c3ef603fd96b3320a82de32141b40d4de0ecc55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5178476f_160bdc4e",
+        "filename": "drivers/misc/atu/core/atu_clk_maintainer.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 337,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-02-10T22:28:16Z",
+      "side": 1,
+      "message": "Please don\u0027t include dead code.",
+      "range": {
+        "startLine": 337,
+        "startChar": 0,
+        "endLine": 337,
+        "endChar": 26
+      },
+      "revId": "7c3ef603fd96b3320a82de32141b40d4de0ecc55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "11724f91_54562c11",
+        "filename": "drivers/misc/atu/core/atu_clk_maintainer.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 586,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-02-10T22:28:16Z",
+      "side": 1,
+      "message": "Hex constants should be lower case.",
+      "range": {
+        "startLine": 586,
+        "startChar": 23,
+        "endLine": 586,
+        "endChar": 31
+      },
+      "revId": "7c3ef603fd96b3320a82de32141b40d4de0ecc55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7158eb1a_6f18d1ec",
+        "filename": "drivers/misc/atu/core/atu_clk_maintainer.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 596,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-02-10T22:28:16Z",
+      "side": 1,
+      "message": "Unconditional setup of a device is generally a bad idea.  Why can\u0027t this just be done by the event counter driver?",
+      "range": {
+        "startLine": 596,
+        "startChar": 18,
+        "endLine": 596,
+        "endChar": 29
+      },
+      "revId": "7c3ef603fd96b3320a82de32141b40d4de0ecc55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f16e9baf_b39eb874",
+        "filename": "drivers/misc/atu/core/atu_clk_maintainer.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 603,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-02-10T22:28:16Z",
+      "side": 1,
+      "message": "Calling non-atomic (sleeping) functions is not allowed when holding a spinlock.  I\u0027m pretty sure misc_register(), for example, is non-atomic.",
+      "range": {
+        "startLine": 603,
+        "startChar": 1,
+        "endLine": 603,
+        "endChar": 26
+      },
+      "revId": "7c3ef603fd96b3320a82de32141b40d4de0ecc55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d149974e_321e305b",
+        "filename": "drivers/misc/atu/core/atu_clk_maintainer.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 612,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-02-10T22:28:16Z",
+      "side": 1,
+      "message": "What is the point of this fake_timecntr?",
+      "range": {
+        "startLine": 611,
+        "startChar": 0,
+        "endLine": 612,
+        "endChar": 34
+      },
+      "revId": "7c3ef603fd96b3320a82de32141b40d4de0ecc55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d149974e_52fad4ca",
+        "filename": "drivers/misc/atu/core/atu_clk_maintainer.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 632,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-02-10T22:28:16Z",
+      "side": 1,
+      "message": "module_init() should go right below the init function.  Same with exit().",
+      "range": {
+        "startLine": 632,
+        "startChar": 0,
+        "endLine": 632,
+        "endChar": 25
+      },
+      "revId": "7c3ef603fd96b3320a82de32141b40d4de0ecc55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "71638bc4_d7e5dc2e",
+        "filename": "drivers/misc/atu/core/atu_clk_maintainer.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-02-10T22:28:16Z",
+      "side": 1,
+      "message": "Not necessary.  See the #defines in linux/time64.h.",
+      "range": {
+        "startLine": 16,
+        "startChar": 0,
+        "endLine": 18,
+        "endChar": 25
+      },
+      "revId": "7c3ef603fd96b3320a82de32141b40d4de0ecc55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f195bbbd_7b287f82",
+        "filename": "drivers/misc/atu/core/atu_clk_maintainer.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-02-10T22:28:16Z",
+      "side": 1,
+      "message": "Same comment as before.  Please keep all state in a per-instance struct if possible.",
+      "range": {
+        "startLine": 20,
+        "startChar": 0,
+        "endLine": 21,
+        "endChar": 31
+      },
+      "revId": "7c3ef603fd96b3320a82de32141b40d4de0ecc55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "71638bc4_973d24f1",
+        "filename": "drivers/misc/atu/core/atu_clk_maintainer.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-02-10T22:28:16Z",
+      "side": 1,
+      "message": "Use u32 rather than __u32 in the kernel.",
+      "range": {
+        "startLine": 27,
+        "startChar": 34,
+        "endLine": 27,
+        "endChar": 61
+      },
+      "revId": "7c3ef603fd96b3320a82de32141b40d4de0ecc55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "91539ffc_b0b77804",
+        "filename": "drivers/misc/atu/core/atu_clk_ntp.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-02-10T22:28:16Z",
+      "side": 1,
+      "message": "Indentation is wrong here.",
+      "range": {
+        "startLine": 20,
+        "startChar": 0,
+        "endLine": 33,
+        "endChar": 17
+      },
+      "revId": "7c3ef603fd96b3320a82de32141b40d4de0ecc55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f143fb31_6b12817d",
+        "filename": "drivers/misc/atu/core/atu_clk_ntp.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-02-10T22:28:16Z",
+      "side": 1,
+      "message": "Please use a designated initializer for structs.  Also, the indentation is wrong here.",
+      "range": {
+        "startLine": 43,
+        "startChar": 0,
+        "endLine": 58,
+        "endChar": 5
+      },
+      "revId": "7c3ef603fd96b3320a82de32141b40d4de0ecc55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "91539ffc_900c343a",
+        "filename": "drivers/misc/atu/core/atu_clk_ntp.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-02-10T22:28:16Z",
+      "side": 1,
+      "message": "clamp()?",
+      "range": {
+        "startLine": 61,
+        "startChar": 0,
+        "endLine": 72,
+        "endChar": 1
+      },
+      "revId": "7c3ef603fd96b3320a82de32141b40d4de0ecc55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f143fb31_ab654908",
+        "filename": "drivers/misc/atu/core/atu_clk_ntp.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-02-10T22:28:16Z",
+      "side": 1,
+      "message": "Wrong indentation.",
+      "range": {
+        "startLine": 77,
+        "startChar": 0,
+        "endLine": 77,
+        "endChar": 39
+      },
+      "revId": "7c3ef603fd96b3320a82de32141b40d4de0ecc55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "91539ffc_5042cc2f",
+        "filename": "drivers/misc/atu/core/atu_clk_ntp.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 237,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-02-10T22:28:16Z",
+      "side": 1,
+      "message": "Please don\u0027t (ab)use inline unless it\u0027s really necessary, e.g. for tiny helper functions.",
+      "range": {
+        "startLine": 237,
+        "startChar": 7,
+        "endLine": 237,
+        "endChar": 13
+      },
+      "revId": "7c3ef603fd96b3320a82de32141b40d4de0ecc55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "91539ffc_90b27415",
+        "filename": "drivers/misc/atu/core/atu_clk_ntp.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-02-10T22:28:16Z",
+      "side": 1,
+      "message": "This should have a forward declaration.",
+      "range": {
+        "startLine": 18,
+        "startChar": 27,
+        "endLine": 18,
+        "endChar": 39
+      },
+      "revId": "7c3ef603fd96b3320a82de32141b40d4de0ecc55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "91539ffc_70f1909a",
+        "filename": "drivers/misc/atu/core/atu_timer.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-02-10T22:28:16Z",
+      "side": 1,
+      "message": "Remove this?",
+      "range": {
+        "startLine": 16,
+        "startChar": 0,
+        "endLine": 16,
+        "endChar": 50
+      },
+      "revId": "7c3ef603fd96b3320a82de32141b40d4de0ecc55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "91539ffc_105684c2",
+        "filename": "drivers/misc/atu/core/atu_timer.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-02-10T22:28:16Z",
+      "side": 1,
+      "message": "Integer constants need not be parenthesized.",
+      "range": {
+        "startLine": 17,
+        "startChar": 36,
+        "endLine": 17,
+        "endChar": 39
+      },
+      "revId": "7c3ef603fd96b3320a82de32141b40d4de0ecc55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "91539ffc_d0b23ce4",
+        "filename": "drivers/misc/atu/core/atu_timer.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-02-10T22:28:16Z",
+      "side": 1,
+      "message": "Not proper comment style.",
+      "range": {
+        "startLine": 24,
+        "startChar": 0,
+        "endLine": 32,
+        "endChar": 79
+      },
+      "revId": "7c3ef603fd96b3320a82de32141b40d4de0ecc55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "91539ffc_d0895c10",
+        "filename": "drivers/misc/atu/core/atu_timer.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-02-10T22:28:16Z",
+      "side": 1,
+      "message": "Probably should fix this...",
+      "range": {
+        "startLine": 36,
+        "startChar": 18,
+        "endLine": 36,
+        "endChar": 57
+      },
+      "revId": "7c3ef603fd96b3320a82de32141b40d4de0ecc55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "91539ffc_10a4c496",
+        "filename": "drivers/misc/atu/core/atu_timer.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-02-10T22:28:16Z",
+      "side": 1,
+      "message": "This cast isn\u0027t necessary.",
+      "range": {
+        "startLine": 37,
+        "startChar": 11,
+        "endLine": 37,
+        "endChar": 32
+      },
+      "revId": "7c3ef603fd96b3320a82de32141b40d4de0ecc55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7158eb1a_2fede993",
+        "filename": "drivers/misc/atu/core/atu_timer.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-02-10T22:28:16Z",
+      "side": 1,
+      "message": "Explicit return at end of void functions is not necessary.",
+      "range": {
+        "startLine": 38,
+        "startChar": 1,
+        "endLine": 38,
+        "endChar": 7
+      },
+      "revId": "7c3ef603fd96b3320a82de32141b40d4de0ecc55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7158eb1a_0ffbc548",
+        "filename": "drivers/misc/atu/core/atu_timer.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-02-10T22:28:16Z",
+      "side": 1,
+      "message": "Unnecessary cast.",
+      "range": {
+        "startLine": 49,
+        "startChar": 11,
+        "endLine": 49,
+        "endChar": 32
+      },
+      "revId": "7c3ef603fd96b3320a82de32141b40d4de0ecc55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7158eb1a_6f0291af",
+        "filename": "drivers/misc/atu/core/atu_timer.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-02-10T22:28:16Z",
+      "side": 1,
+      "message": "Here too.",
+      "range": {
+        "startLine": 56,
+        "startChar": 11,
+        "endLine": 56,
+        "endChar": 32
+      },
+      "revId": "7c3ef603fd96b3320a82de32141b40d4de0ecc55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5126879d_06001a2f",
+        "filename": "drivers/misc/atu/core/img_atu_timer.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-02-10T22:28:16Z",
+      "side": 1,
+      "message": "All source/header files should have a proper license header.",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 5,
+        "endChar": 3
+      },
+      "revId": "7c3ef603fd96b3320a82de32141b40d4de0ecc55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5126879d_06d9fa7a",
+        "filename": "drivers/misc/atu/core/img_atu_timer.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-02-10T22:28:16Z",
+      "side": 1,
+      "message": "Unnecessary #defines.  time64.h already provides these.",
+      "range": {
+        "startLine": 12,
+        "startChar": 0,
+        "endLine": 13,
+        "endChar": 29
+      },
+      "revId": "7c3ef603fd96b3320a82de32141b40d4de0ecc55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
