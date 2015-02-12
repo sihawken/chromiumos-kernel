@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f6cbf13a_6ef24ff8",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1000153
+      },
+      "writtenOn": "2015-02-12T04:21:16Z",
+      "side": 1,
+      "message": "nit: 80 columns",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 79
+      },
+      "revId": "2f4ef1b4b9994cfab44d8105679ae5177cb50c0f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "16b5e5f7_9fdcf79b",
+        "filename": "arch/arm/include/asm/mach/map.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1000153
+      },
+      "writtenOn": "2015-02-12T04:21:16Z",
+      "side": 1,
+      "message": "just a suggestion: these functions are simple enough that you could just put inline versions in the header here?",
+      "range": {
+        "startLine": 54,
+        "startChar": 62,
+        "endLine": 56,
+        "endChar": 58
+      },
+      "revId": "2f4ef1b4b9994cfab44d8105679ae5177cb50c0f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
