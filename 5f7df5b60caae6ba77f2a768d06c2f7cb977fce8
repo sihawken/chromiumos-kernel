@@ -67,6 +67,24 @@
       "revId": "5f7df5b60caae6ba77f2a768d06c2f7cb977fce8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d6818d4d_d5790e63",
+        "filename": "drivers/media/platform/s5p-mfc/s5p_mfc_dec.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 778,
+      "author": {
+        "id": 1001849
+      },
+      "writtenOn": "2015-02-12T09:17:43Z",
+      "side": 1,
+      "message": "Seems yes.\nI tested apprtc 639x355 and it outputs\n[  427.247830] vidioc_g_crop:782: Cropping info: w\u003d639 h\u003d355 fw\u003d640 fh\u003d368",
+      "parentUuid": "7690e199_32f2eea1",
+      "revId": "5f7df5b60caae6ba77f2a768d06c2f7cb977fce8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
