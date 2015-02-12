@@ -46,6 +46,7 @@ struct urb_list {
 };
 
 struct udl_fbdev;
+struct udl_cursor;
 
 struct udl_device {
 	struct device *dev;
@@ -57,6 +58,7 @@ struct udl_device {
 	atomic_t lost_pixels; /* 1 = a render op failed. Need screen refresh */
 
 	struct udl_fbdev *fbdev;
+	struct udl_cursor *cursor;
 	char mode_buf[1024];
 	uint32_t mode_buf_len;
 	atomic_t bytes_rendered; /* raw pixel-bytes driver asked to render */
@@ -111,7 +113,8 @@ udl_fb_user_fb_create(struct drm_device *dev,
 int udl_render_hline(struct drm_device *dev, int bpp, struct urb **urb_ptr,
 		     const char *front, char **urb_buf_ptr,
 		     u32 byte_offset, u32 device_byte_offset, u32 byte_width,
-		     int *ident_ptr, int *sent_ptr);
+		     int *ident_ptr, int *sent_ptr,
+		     const u32 *cursor_ptr, u32 cursor_offset, u32 cursor_width);
 
 int udl_dumb_create(struct drm_file *file_priv,
 		    struct drm_device *dev,

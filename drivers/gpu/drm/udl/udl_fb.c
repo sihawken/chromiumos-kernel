@@ -19,6 +19,7 @@
 #include <drm/drm_crtc.h>
 #include <drm/drm_crtc_helper.h>
 #include "udl_drv.h"
+#include "udl_cursor.h"
 
 #include <drm/drm_fb_helper.h>
 
@@ -117,7 +118,8 @@ static void udlfb_dpy_deferred_io(struct fb_info *info,
 				     &urb, (char *) info->fix.smem_start,
 				     &cmd, cur->index << PAGE_SHIFT,
 				     cur->index << PAGE_SHIFT,
-				     PAGE_SIZE, &bytes_identical, &bytes_sent))
+				     PAGE_SIZE, &bytes_identical, &bytes_sent,
+				     NULL, 0, 0))
 			goto error;
 		bytes_rendered += PAGE_SIZE;
 	}
@@ -224,11 +226,15 @@ int udl_handle_damage(struct udl_framebuffer *fb, int x, int y,
 		const int line_offset = fb->base.pitches[0] * i;
 		const int byte_offset = line_offset + (x * bpp);
 		const int dev_byte_offset = (fb->base.width * bpp * i) + (x * bpp);
+		u32 *cursor_ptr, cursor_offset, cursor_width;
+		udl_cursor_get_hline(udl->cursor, &cursor_ptr, &cursor_offset, &cursor_width,
+				     x, i);
 		if (udl_render_hline(dev, bpp, &urb,
 				     (char *) fb->obj->vmapping,
 				     &cmd, byte_offset, dev_byte_offset,
 				     (x2 - x + 1) * bpp,
-				     &bytes_identical, &bytes_sent))
+				     &bytes_identical, &bytes_sent,
+				     cursor_ptr, cursor_offset, cursor_width))
 			goto error;
 	}
 

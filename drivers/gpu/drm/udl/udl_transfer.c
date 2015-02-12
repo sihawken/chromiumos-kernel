@@ -96,6 +96,28 @@ static inline u16 get_pixel_val16(const uint8_t *pixel, int bpp)
 	return pixel_val16;
 }
 
+static inline u16 blend_cursor(const uint16_t pixel_val16, const u32 cursor_val32)
+{
+	uint16_t cursor_mask16 = (uint16_t)(cursor_val32 >> 16);
+	uint16_t cursor_val16 = (uint16_t)(cursor_val32);
+	return (pixel_val16 & cursor_mask16) | (cursor_val16 & ~cursor_mask16);
+}
+
+static void advance_cursor_ptr(const u32 **cursor_ptr, u32 *cursor_offset, u32 *cursor_width)
+{
+	if (!*cursor_ptr)
+		return;
+	if (*cursor_offset) {
+		--*cursor_offset;
+	} else if (*cursor_width) {
+		--*cursor_width;
+		if (*cursor_width)
+			++*cursor_ptr;
+		else
+			*cursor_ptr = NULL;
+	}
+}
+
 /*
  * Render a command stream for an encoded horizontal line segment of pixels.
  *
@@ -127,6 +149,9 @@ static void udl_compress_hline16(
 	const u8 **pixel_start_ptr,
 	const u8 *const pixel_end,
 	uint32_t *device_address_ptr,
+	const u32 **cursor_ptr,
+	u32 *cursor_offset,
+	u32 *cursor_width,
 	uint8_t **command_buffer_ptr,
 	const uint8_t *const cmd_buffer_end, int bpp)
 {
@@ -162,6 +187,8 @@ static void udl_compress_hline16(
 
 		prefetch_range((void *) pixel, cmd_pixel_end - pixel);
 		pixel_val16 = get_pixel_val16(pixel, bpp);
+		if (*cursor_ptr && !*cursor_offset)
+			pixel_val16 = blend_cursor(pixel_val16, **cursor_ptr);
 
 		while (pixel < cmd_pixel_end) {
 			const u8 * const repeating_pixel = pixel;
@@ -171,12 +198,18 @@ static void udl_compress_hline16(
 
 			cmd += 2;
 			pixel += bpp;
+			if (cursor_ptr)
+				advance_cursor_ptr(cursor_ptr, cursor_offset, cursor_width);
 
 			while (pixel < cmd_pixel_end) {
 				pixel_val16 = get_pixel_val16(pixel, bpp);
+				if (*cursor_ptr && !*cursor_offset)
+					pixel_val16 = blend_cursor(pixel_val16, **cursor_ptr);
 				if (pixel_val16 != repeating_pixel_val16)
 					break;
 				pixel += bpp;
+				if (cursor_ptr)
+					advance_cursor_ptr(cursor_ptr, cursor_offset, cursor_width);
 			}
 
 			if (unlikely(pixel > repeating_pixel + bpp)) {
@@ -226,7 +259,8 @@ int udl_render_hline(struct drm_device *dev, int bpp, struct urb **urb_ptr,
 		     const char *front, char **urb_buf_ptr,
 		     u32 byte_offset, u32 device_byte_offset,
 		     u32 byte_width,
-		     int *ident_ptr, int *sent_ptr)
+		     int *ident_ptr, int *sent_ptr,
+		     const u32 *cursor_ptr, u32 cursor_offset, u32 cursor_width)
 {
 	const u8 *line_start, *line_end, *next_pixel;
 	u32 base16 = 0 + (device_byte_offset / bpp) * 2;
@@ -242,6 +276,7 @@ int udl_render_hline(struct drm_device *dev, int bpp, struct urb **urb_ptr,
 
 		udl_compress_hline16(&next_pixel,
 			     line_end, &base16,
+			     &cursor_ptr, &cursor_offset, &cursor_width,
 			     (u8 **) &cmd, (u8 *) cmd_end, bpp);
 
 		if (cmd >= cmd_end) {
