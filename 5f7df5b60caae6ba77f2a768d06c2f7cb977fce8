@@ -85,6 +85,24 @@
       "revId": "5f7df5b60caae6ba77f2a768d06c2f7cb977fce8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "76ee2136_ffcd7fba",
+        "filename": "drivers/media/platform/s5p-mfc/s5p_mfc_dec.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 778,
+      "author": {
+        "id": 1001027
+      },
+      "writtenOn": "2015-02-12T09:20:08Z",
+      "side": 1,
+      "message": "Ok, good then. Thanks.",
+      "parentUuid": "d6818d4d_d5790e63",
+      "revId": "5f7df5b60caae6ba77f2a768d06c2f7cb977fce8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
