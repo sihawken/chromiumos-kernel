@@ -200,12 +200,13 @@ int udl_gem_vmap(struct udl_gem_object *obj)
 			return -ENOMEM;
 		return 0;
 	}
-		
+
 	ret = udl_gem_get_pages(obj, GFP_KERNEL);
 	if (ret)
 		return ret;
 
-	obj->vmapping = vmap(obj->pages, page_count, 0, PAGE_KERNEL);
+	obj->vmapping = vmap(obj->pages, page_count, VM_MAP,
+			pgprot_writecombine(PAGE_KERNEL));
 	if (!obj->vmapping)
 		return -ENOMEM;
 	return 0;
