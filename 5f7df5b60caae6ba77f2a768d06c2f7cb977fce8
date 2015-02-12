@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "365bc9e2_8505a28c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1001027
+      },
+      "writtenOn": "2015-02-12T08:49:27Z",
+      "side": 1,
+      "message": "Well, it\u0027s not really because of the format, so I wouldn\u0027t say H264.",
+      "revId": "5f7df5b60caae6ba77f2a768d06c2f7cb977fce8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d6818d4d_95e706ef",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1001027
+      },
+      "writtenOn": "2015-02-12T08:49:27Z",
+      "side": 1,
+      "message": "You should say that trying to read from a register with clock off caused this.",
+      "revId": "5f7df5b60caae6ba77f2a768d06c2f7cb977fce8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7690e199_d2a7e2a7",
+        "filename": "drivers/media/platform/s5p-mfc/s5p_mfc_dec.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 763,
+      "author": {
+        "id": 1001027
+      },
+      "writtenOn": "2015-02-12T08:49:27Z",
+      "side": 1,
+      "message": "These should go to the function that reads the values from registers.",
+      "revId": "5f7df5b60caae6ba77f2a768d06c2f7cb977fce8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7690e199_32f2eea1",
+        "filename": "drivers/media/platform/s5p-mfc/s5p_mfc_dec.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 778,
+      "author": {
+        "id": 1001027
+      },
+      "writtenOn": "2015-02-12T08:49:27Z",
+      "side": 1,
+      "message": "Is this really correct? Are you getting visible size from G_CROP and coded size from G_FMT?",
+      "revId": "5f7df5b60caae6ba77f2a768d06c2f7cb977fce8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
