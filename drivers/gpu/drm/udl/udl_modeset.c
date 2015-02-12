@@ -16,6 +16,7 @@
 #include <drm/drm_crtc_helper.h>
 #include <drm/drm_atomic.h>
 #include "udl_drv.h"
+#include "udl_cursor.h"
 
 /*
  * All DisplayLink bulk operations start with 0xAF, followed by specific code
@@ -376,7 +377,8 @@ static void udl_sched_page_flip(struct work_struct *work)
 	struct udl_page_flip_work *flip_work =
 		container_of(work, struct udl_page_flip_work, work);
 	struct drm_crtc *crtc = flip_work->crtc;
-	struct drm_framebuffer *fb = flip_work->fb;
+	struct drm_framebuffer *fb =
+		flip_work->fb ? flip_work->fb : crtc->primary->fb;
 	struct drm_pending_vblank_event *event = flip_work->event;
 	struct udl_framebuffer *ufb = to_udl_fb(fb);
 	struct drm_device *dev = crtc->dev;
@@ -449,6 +451,38 @@ static void udl_crtc_commit(struct drm_crtc *crtc)
 	udl_crtc_dpms(crtc, DRM_MODE_DPMS_ON);
 }
 
+static int udl_crtc_cursor_set(struct drm_crtc *crtc, struct drm_file *file,
+		uint32_t handle, uint32_t width, uint32_t height)
+{
+	struct drm_device *dev = crtc->dev;
+	struct udl_device *udl = dev->dev_private;
+	int ret = udl_cursor_set(crtc, file, handle, width, height,
+		udl->cursor);
+	if (ret) {
+		DRM_ERROR("Failed to set UDL cursor\n");
+		return ret;
+	}
+	return udl_crtc_page_flip(crtc, NULL, NULL, 0);
+}
+
+static int udl_crtc_cursor_move(struct drm_crtc *crtc, int x, int y)
+{
+	struct drm_device *dev = crtc->dev;
+	struct udl_device *udl = dev->dev_private;
+	int ret;
+	if (!udl_cursor_enabled(udl->cursor))
+		return 0;
+	ret = udl_cursor_move(crtc, x, y, udl->cursor);
+	if (ret) {
+		DRM_ERROR("Failed to move UDL cursor\n");
+		return ret;
+	}
+	/* only schedule a page flip for mouse move if none is pending */
+	if (atomic_read(&udl->flip_work_count) == 0)
+		ret = udl_crtc_page_flip(crtc, NULL, NULL, 0);
+	return ret;
+}
+
 static struct drm_crtc_helper_funcs udl_helper_funcs = {
 	.dpms = udl_crtc_dpms,
 	.mode_fixup = udl_crtc_mode_fixup,
@@ -464,6 +498,8 @@ static const struct drm_crtc_funcs udl_crtc_funcs = {
 	.set_property = drm_atomic_crtc_set_property,
 	.destroy = udl_crtc_destroy,
 	.page_flip = udl_crtc_page_flip,
+	.cursor_set = udl_crtc_cursor_set,
+	.cursor_move = udl_crtc_cursor_move,
 };
 
 static int udl_crtc_init(struct drm_device *dev)
