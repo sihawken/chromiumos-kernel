@@ -72,6 +72,24 @@
     },
     {
       "key": {
+        "uuid": "6b92b813_7f72effc",
+        "filename": "drivers/media/platform/s5p-mfc/s5p_mfc_dec.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 755,
+      "author": {
+        "id": 1001849
+      },
+      "writtenOn": "2015-02-13T12:29:32Z",
+      "side": 1,
+      "message": "allow G_CROP even in MFCINST_ERROR state?\n\nThere is no implicit ordering by these names and no mention of ordering in definition of s5p_mfc_inst_state. Is this usual practice? Otherwise I still prefer list them explicitly.",
+      "parentUuid": "4b97b402_01fb4ccd",
+      "revId": "736f4e49db1727cc02984147721e82c747bec33a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ab8830e3_a4f70cde",
         "filename": "drivers/media/platform/s5p-mfc/s5p_mfc_dec.c",
         "patchSetId": 2
@@ -83,6 +101,30 @@
       "writtenOn": "2015-02-13T12:00:08Z",
       "side": 1,
       "message": "We could also s/Cannont/Cannot/ while we are here.",
+      "range": {
+        "startLine": 758,
+        "startChar": 12,
+        "endLine": 758,
+        "endChar": 19
+      },
+      "revId": "736f4e49db1727cc02984147721e82c747bec33a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6b92b813_1f7723ec",
+        "filename": "drivers/media/platform/s5p-mfc/s5p_mfc_dec.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 758,
+      "author": {
+        "id": 1001849
+      },
+      "writtenOn": "2015-02-13T12:29:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ab8830e3_a4f70cde",
       "range": {
         "startLine": 758,
         "startChar": 12,
