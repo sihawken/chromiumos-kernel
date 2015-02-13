@@ -16,6 +16,24 @@
       "revId": "302581d24bba8fa37da3219e80ae8e6af35a37d6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ab63d0f0_893e7901",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1103880
+      },
+      "writtenOn": "2015-02-13T02:32:50Z",
+      "side": 1,
+      "message": "yeah, every thing after the hotword phrase is recorded properly",
+      "parentUuid": "eb2f888a_6b0101b1",
+      "revId": "302581d24bba8fa37da3219e80ae8e6af35a37d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
