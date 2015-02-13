@@ -137,16 +137,28 @@ static void pll_gf40lp_frac_disable(struct clk_hw *hw)
 	pll_writel(pll, val, PLL_CTRL3);
 }
 
+static int pll_gf40lp_frac_is_enabled(struct clk_hw *hw)
+{
+	struct pistachio_clk_pll *pll = to_pistachio_pll(hw);
+
+	return !(pll_readl(pll, PLL_CTRL3) & PLL_FRAC_CTRL3_PD);
+}
+
 static int pll_gf40lp_frac_set_rate(struct clk_hw *hw, unsigned long rate,
 				    unsigned long parent_rate)
 {
 	struct pistachio_clk_pll *pll = to_pistachio_pll(hw);
 	struct pistachio_pll_rate_table *params;
+	bool was_enabled;
 	u32 val;
 
 	params = pll_get_params(pll, parent_rate, rate);
 	if (!params)
 		return -EINVAL;
+
+	was_enabled = pll_gf40lp_frac_is_enabled(hw);
+	if (!was_enabled)
+		pll_gf40lp_frac_enable(hw);
 
 	val = pll_readl(pll, PLL_CTRL1);
 	val &= ~((PLL_CTRL1_REFDIV_MASK << PLL_CTRL1_REFDIV_SHIFT) |
@@ -168,6 +180,9 @@ static int pll_gf40lp_frac_set_rate(struct clk_hw *hw, unsigned long rate,
 
 	while (!(pll_readl(pll, PLL_STATUS) & PLL_STATUS_LOCK))
 		cpu_relax();
+
+	if (!was_enabled)
+		pll_gf40lp_frac_disable(hw);
 
 	return 0;
 }
@@ -199,6 +214,7 @@ static unsigned long pll_gf40lp_frac_recalc_rate(struct clk_hw *hw,
 static struct clk_ops pll_gf40lp_frac_ops = {
 	.enable = pll_gf40lp_frac_enable,
 	.disable = pll_gf40lp_frac_disable,
+	.is_enabled = pll_gf40lp_frac_is_enabled,
 	.recalc_rate = pll_gf40lp_frac_recalc_rate,
 	.round_rate = pll_round_rate,
 	.set_rate = pll_gf40lp_frac_set_rate,
@@ -207,6 +223,7 @@ static struct clk_ops pll_gf40lp_frac_ops = {
 static struct clk_ops pll_gf40lp_frac_fixed_ops = {
 	.enable = pll_gf40lp_frac_enable,
 	.disable = pll_gf40lp_frac_disable,
+	.is_enabled = pll_gf40lp_frac_is_enabled,
 	.recalc_rate = pll_gf40lp_frac_recalc_rate,
 };
 
@@ -237,16 +254,28 @@ static void pll_gf40lp_laint_disable(struct clk_hw *hw)
 	pll_writel(pll, val, PLL_CTRL1);
 }
 
+static int pll_gf40lp_laint_is_enabled(struct clk_hw *hw)
+{
+	struct pistachio_clk_pll *pll = to_pistachio_pll(hw);
+
+	return !(pll_readl(pll, PLL_CTRL1) & PLL_INT_CTRL1_PD);
+}
+
 static int pll_gf40lp_laint_set_rate(struct clk_hw *hw, unsigned long rate,
 				     unsigned long parent_rate)
 {
 	struct pistachio_clk_pll *pll = to_pistachio_pll(hw);
 	struct pistachio_pll_rate_table *params;
+	bool was_enabled;
 	u32 val;
 
 	params = pll_get_params(pll, parent_rate, rate);
 	if (!params)
 		return -EINVAL;
+
+	was_enabled = pll_gf40lp_laint_is_enabled(hw);
+	if (!was_enabled)
+		pll_gf40lp_laint_enable(hw);
 
 	val = pll_readl(pll, PLL_CTRL1);
 	val &= ~((PLL_CTRL1_REFDIV_MASK << PLL_CTRL1_REFDIV_SHIFT) |
@@ -261,6 +290,9 @@ static int pll_gf40lp_laint_set_rate(struct clk_hw *hw, unsigned long rate,
 
 	while (!(pll_readl(pll, PLL_STATUS) & PLL_STATUS_LOCK))
 		cpu_relax();
+
+	if (!was_enabled)
+		pll_gf40lp_laint_disable(hw);
 
 	return 0;
 }
@@ -289,6 +321,7 @@ static unsigned long pll_gf40lp_laint_recalc_rate(struct clk_hw *hw,
 static struct clk_ops pll_gf40lp_laint_ops = {
 	.enable = pll_gf40lp_laint_enable,
 	.disable = pll_gf40lp_laint_disable,
+	.is_enabled = pll_gf40lp_laint_is_enabled,
 	.recalc_rate = pll_gf40lp_laint_recalc_rate,
 	.round_rate = pll_round_rate,
 	.set_rate = pll_gf40lp_laint_set_rate,
@@ -297,6 +330,7 @@ static struct clk_ops pll_gf40lp_laint_ops = {
 static struct clk_ops pll_gf40lp_laint_fixed_ops = {
 	.enable = pll_gf40lp_laint_enable,
 	.disable = pll_gf40lp_laint_disable,
+	.is_enabled = pll_gf40lp_laint_is_enabled,
 	.recalc_rate = pll_gf40lp_laint_recalc_rate,
 };
 
