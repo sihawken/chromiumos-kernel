@@ -1,0 +1,142 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "abbf508b_8f28d97d",
+        "filename": "drivers/input/touchscreen/elants_i2c.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 224,
+      "author": {
+        "id": 1001923
+      },
+      "writtenOn": "2015-02-13T21:22:34Z",
+      "side": 1,
+      "message": "This looks like the fw_file name is part of the \"debug\" data stored above it.  Could you move this so it\u0027s clear this is a different thing?  Maybe it belongs up with the other sysfs entry\u0027s variables up by line 184?",
+      "range": {
+        "startLine": 224,
+        "startChar": 0,
+        "endLine": 224,
+        "endChar": 63
+      },
+      "revId": "7b0fe68290ce17a37a16087cfc0ce7de92fc27e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6bb9d8a9_a7af0aa4",
+        "filename": "drivers/input/touchscreen/elants_i2c.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 415,
+      "author": {
+        "id": 1001923
+      },
+      "writtenOn": "2015-02-13T21:22:34Z",
+      "side": 1,
+      "message": "This seems needless, could you just include this small function down in elan_fw_file_store()?  This function is only ever used for one thing so why bother having a parameter for this.  Also a \"char **\" pointer is a bit convoluted since it\u0027s always the same thing.\n\nNotice that the other parameters are identical to the parameters for elan_fw_file_store too, so it seems like it would make sense to just put this code right there instead.\n\nDoes that seem okay or am I missing some situation here?",
+      "range": {
+        "startLine": 415,
+        "startChar": 53,
+        "endLine": 415,
+        "endChar": 70
+      },
+      "revId": "7b0fe68290ce17a37a16087cfc0ce7de92fc27e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "abbf508b_cfc2512a",
+        "filename": "drivers/input/touchscreen/elants_i2c.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 421,
+      "author": {
+        "id": 1001923
+      },
+      "writtenOn": "2015-02-13T21:22:34Z",
+      "side": 1,
+      "message": "Where did this number come from?  Is there a reason that 64 is the cutoff?\n\nEither way maybe you could make a #define for this somewhere?\n\n  #define MAX_FILENAME_LENGTH 64\n\nor something like that?",
+      "range": {
+        "startLine": 421,
+        "startChar": 13,
+        "endLine": 421,
+        "endChar": 15
+      },
+      "revId": "7b0fe68290ce17a37a16087cfc0ce7de92fc27e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "abbf508b_0f906934",
+        "filename": "drivers/input/touchscreen/elants_i2c.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 439,
+      "author": {
+        "id": 1001923
+      },
+      "writtenOn": "2015-02-13T21:22:34Z",
+      "side": 1,
+      "message": "I\u0027m not sure about this (so feel free to correct me if I\u0027m wrong) but would it be possible to just use scnprintf() again here instead of having to do these checks manually?",
+      "range": {
+        "startLine": 435,
+        "startChar": 0,
+        "endLine": 439,
+        "endChar": 29
+      },
+      "revId": "7b0fe68290ce17a37a16087cfc0ce7de92fc27e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6bb9d8a9_a73ceaba",
+        "filename": "drivers/input/touchscreen/elants_i2c.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 532,
+      "author": {
+        "id": 1001923
+      },
+      "writtenOn": "2015-02-13T21:22:34Z",
+      "side": 1,
+      "message": "Can you put this up by the DEVICE_ATTRs around line 524?",
+      "range": {
+        "startLine": 532,
+        "startChar": 0,
+        "endLine": 532,
+        "endChar": 24
+      },
+      "revId": "7b0fe68290ce17a37a16087cfc0ce7de92fc27e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0bcf7c48_5b386ffc",
+        "filename": "drivers/input/touchscreen/elants_i2c.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1615,
+      "author": {
+        "id": 1001923
+      },
+      "writtenOn": "2015-02-13T21:22:34Z",
+      "side": 1,
+      "message": "Since this is the first time anything is getting put there, maybe if you just allocate the space and copy it in right away that\u0027s good enough?  That would allow you to simplify the fw_file\u0027s store() function a lot.\n\n  ts-\u003efw_file \u003d kalloc(strlen(ELAN_FW_FILENAME));\n  strncpy(ELAN_FW_FILENAME, ts-\u003efw_file, strlen(ELAN_FW_FILENAME));\n\nWould something like that work?",
+      "range": {
+        "startLine": 1614,
+        "startChar": 0,
+        "endLine": 1615,
+        "endChar": 36
+      },
+      "revId": "7b0fe68290ce17a37a16087cfc0ce7de92fc27e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
