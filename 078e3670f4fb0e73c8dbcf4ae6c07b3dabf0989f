@@ -94,6 +94,47 @@
     },
     {
       "key": {
+        "uuid": "2bc2801e_2d668d8c",
+        "filename": "drivers/net/wireless/uccp420wlan/hal_pcie.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2015-02-13T18:45:11Z",
+      "side": 1,
+      "message": "ISTR bit fields are ONLY allowed with \"unsigned int\". possibly defined with by gcc or ANSI C standard.",
+      "parentUuid": "153072e8_ba328d11",
+      "range": {
+        "startLine": 59,
+        "startChar": 1,
+        "endLine": 59,
+        "endChar": 15
+      },
+      "revId": "078e3670f4fb0e73c8dbcf4ae6c07b3dabf0989f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0bcf7c48_2f4d2584",
+        "filename": "drivers/net/wireless/uccp420wlan/hal_pcie.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2015-02-13T18:45:11Z",
+      "side": 1,
+      "message": "What is a RAM mapping? Host Virtual address?\n\nI\u0027m trying to understand the difference between *_ram and *_addr below. The difference isn\u0027t obvious.\n\nI\u0027m asking because \"_ram\" implies a physical address of some sort and \"void *\" implies a host virtual address.\n\nFor host virtual addresses, just use a name with no suffix. If there needs to be an equivalent DMA or Host Physical, add _dma or _phys or _pci suffix in those cases.",
+      "revId": "078e3670f4fb0e73c8dbcf4ae6c07b3dabf0989f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1549527c_c616a43c",
         "filename": "drivers/net/wireless/uccp420wlan/hal_pcie.h",
         "patchSetId": 1
@@ -105,6 +146,30 @@
       "writtenOn": "2014-10-22T17:33:19Z",
       "side": 1,
       "message": "Inconsistent spacing in structs.  I think Linux style uses a single space.  Below there are varying numbers of spaces/tabs.",
+      "range": {
+        "startLine": 70,
+        "startChar": 14,
+        "endLine": 70,
+        "endChar": 23
+      },
+      "revId": "078e3670f4fb0e73c8dbcf4ae6c07b3dabf0989f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0bcf7c48_6f6c8dee",
+        "filename": "drivers/net/wireless/uccp420wlan/hal_pcie.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2015-02-13T18:45:11Z",
+      "side": 1,
+      "message": "If this is a DMA address (result of dma_alloc_coherent or the like), use dma_addr_t.\n\n(But I still don\u0027t know how there are used.)",
+      "parentUuid": "1549527c_c616a43c",
       "range": {
         "startLine": 70,
         "startChar": 14,
