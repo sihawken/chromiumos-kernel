@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "6b92b813_9f9333be",
+        "filename": "drivers/media/platform/s5p-mfc/s5p_mfc.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 554,
+      "author": {
+        "id": 1001849
+      },
+      "writtenOn": "2015-02-13T12:08:19Z",
+      "side": 1,
+      "message": "I\u0027m new to kernel programming. Why reduce? Do you intend to reduce code size of unoptimized binary?",
+      "parentUuid": "d6818d4d_75bf023a",
+      "revId": "736f4e49db1727cc02984147721e82c747bec33a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ab8830e3_a4f70cde",
         "filename": "drivers/media/platform/s5p-mfc/s5p_mfc_dec.c",
         "patchSetId": 2
