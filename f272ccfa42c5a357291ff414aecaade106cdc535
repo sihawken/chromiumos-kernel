@@ -1,0 +1,956 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3c69e806_15f414e3",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2015-02-14T01:40:42Z",
+      "side": 1,
+      "message": "Sorry...I didn\u0027t include the \"CHROMIUM\" tag when I suggested this. Please include this tag.",
+      "revId": "f272ccfa42c5a357291ff414aecaade106cdc535",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5c6cdc14_96378c5c",
+        "filename": "drivers/net/ethernet/atheros/nss-gmac/exports/nss_gmac_api_if.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2015-02-14T01:40:42Z",
+      "side": 1,
+      "message": "General advice:\n\n1) Don\u0027t include comments that just repeat what the code (in this case: name of the constant) already tells me. Comments have to include information I can\u0027t \"obviously\" infer from the code (e.g. what are we racing against)\n\n2) This particular SUCCESS/FAIL pair probably can be simply replaced with TRUE/FALSE.",
+      "revId": "f272ccfa42c5a357291ff414aecaade106cdc535",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3c69e806_d5d61cfa",
+        "filename": "drivers/net/ethernet/atheros/nss-gmac/exports/nss_gmac_api_if.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2015-02-14T01:40:42Z",
+      "side": 1,
+      "message": "Do these modes have more descriptive names?\nCalling the value 0, \"MODE0\" doesn\u0027t really help.",
+      "revId": "f272ccfa42c5a357291ff414aecaade106cdc535",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7c57e041_f73ec005",
+        "filename": "drivers/net/ethernet/atheros/nss-gmac/exports/nss_gmac_api_if.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2015-02-14T01:40:42Z",
+      "side": 1,
+      "message": "Good comment - minor typo: can be overridden by...",
+      "revId": "f272ccfa42c5a357291ff414aecaade106cdc535",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7c57e041_3aef7d10",
+        "filename": "drivers/net/ethernet/atheros/nss-gmac/exports/nss_gmac_api_if.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2015-02-14T01:40:42Z",
+      "side": 1,
+      "message": "Very few of these comments are helpful and just clutter up the code. \"Number of...\" in particular should be removed.",
+      "revId": "f272ccfa42c5a357291ff414aecaade106cdc535",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "76f461d1_2feb8980",
+        "filename": "drivers/net/ethernet/atheros/nss-gmac/include/msm_nss_gmac.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2015-02-14T01:40:42Z",
+      "side": 1,
+      "message": "please rename GMACn_CLK_DIV_SIZE to *_MASK.\n\nCode in nss_gmac_dev_set_speed() uses it as a mask.",
+      "revId": "f272ccfa42c5a357291ff414aecaade106cdc535",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3c69e806_d59d7c46",
+        "filename": "drivers/net/ethernet/atheros/nss-gmac/include/msm_nss_gmac.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 187,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2015-02-14T01:40:42Z",
+      "side": 1,
+      "message": "#define PCS_QSGMII_DEPTH_THRESH_MASK PCS_QSGMII_DEPTH_THRESH((3)",
+      "revId": "f272ccfa42c5a357291ff414aecaade106cdc535",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3c69e806_755bc8ee",
+        "filename": "drivers/net/ethernet/atheros/nss-gmac/include/msm_nss_gmac.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 189,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2015-02-14T01:40:42Z",
+      "side": 1,
+      "message": "Comment isn\u0027t useful. Need better description of what \"depth\" means. My advice is write a multi-line comment BEFORE the PCS_QSGMII_DEPTH definitions which describes what HW the #defs are used with.",
+      "revId": "f272ccfa42c5a357291ff414aecaade106cdc535",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "56291d84_ae781710",
+        "filename": "drivers/net/ethernet/atheros/nss-gmac/include/nss_gmac_dev.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2015-02-14T01:40:42Z",
+      "side": 1,
+      "message": "If only the driver is talking to this part of the data structure, we can rearrange the contents any way we see fit.\n\nIn other words, can we make timestamp a uint64_t instead of fiddling with 32-bit quantities?\n\nIf not, then the comment above needs to be rewritten to:\n    \"driver only reads this section of data\"",
+      "revId": "f272ccfa42c5a357291ff414aecaade106cdc535",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "36ee69c7_6d2f9587",
+        "filename": "drivers/net/ethernet/atheros/nss-gmac/include/nss_gmac_dev.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2015-02-14T01:40:42Z",
+      "side": 1,
+      "message": "*_base fields should probably have __iomem attribute.\n\nI\u0027ve only seen this with \"void __iomem *\" since most of those are PCI devices which COULD be virtually mapped above 4GB on 64-bit systems where PCI address space is NOT 1:1 with CPU memory address space. My point is I don\u0027t think you have to use \"void *\" to get the benefit of __iomem use checking.",
+      "revId": "f272ccfa42c5a357291ff414aecaade106cdc535",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f6f77197_6bd781c2",
+        "filename": "drivers/net/ethernet/atheros/nss-gmac/include/nss_gmac_dev.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2015-02-14T01:40:42Z",
+      "side": 1,
+      "message": "unsigned long can\u0027t be right for a bit field. While this will work for 32-bit builds consistently, eventually this code is going to be compiled for a 64-bit processor and it\u0027s going to fail in weird ways.\n\nJust use uint32_t like the rest of the code.",
+      "revId": "f272ccfa42c5a357291ff414aecaade106cdc535",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "16e965cf_dceaed79",
+        "filename": "drivers/net/ethernet/atheros/nss-gmac/include/nss_gmac_dev.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 230,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2015-02-14T01:40:42Z",
+      "side": 1,
+      "message": "Since power_down/power_up code is removed, nothing changes the default value of this flag.\n\ngmac_power_down should be removed OR renamed and used in .probe and .remove driver interface to synchronize device removal with interrupts.",
+      "revId": "f272ccfa42c5a357291ff414aecaade106cdc535",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9620f5df_683943ff",
+        "filename": "drivers/net/ethernet/atheros/nss-gmac/include/nss_gmac_dev.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 272,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2015-02-14T01:40:42Z",
+      "side": 1,
+      "message": "The way reg_lock is used in nss_gmac_read_reg() and nss_gmac_write_reg() makes no sense. readl() and writel() is an atomic operation (by definition it is).  Wrapping a lock around readl is pointless.\n\nThe intent of reg_lock in most drivers is to make sure *sequences of accesses* are atomic. e.g. lock, read several different registers, make some decisions, perhaps write some other registers, unlock.",
+      "revId": "f272ccfa42c5a357291ff414aecaade106cdc535",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "76daa134_82255ce0",
+        "filename": "drivers/net/ethernet/atheros/nss-gmac/include/nss_gmac_network_interface.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2015-02-14T01:40:42Z",
+      "side": 1,
+      "message": "I\u0027m not seeing where these are used in the kernel.\nCan the IOCTL_*_REGISTER be removed?\n\nI\u0027m looking at nss_gmac_linux_do_ioctl().",
+      "revId": "f272ccfa42c5a357291ff414aecaade106cdc535",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d6b42de0_9a006d32",
+        "filename": "drivers/net/ethernet/atheros/nss-gmac/nss_gmac_init.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2015-02-14T01:40:42Z",
+      "side": 1,
+      "message": "Can someone explain why this is still being carried around?\nDo you still run this code on an emulator?\n\nIt\u0027s not documented and I suspect can be removed from general linux kernel drivers since the emulator probably isn\u0027t publicly available.\n\ngrundler \u003c2082\u003efgrep -r qcom,emulation\nnss_gmac_ctrl.c:                || of_property_read_u32(np, \"qcom,emulation\", \u0026gmaccfg-\u003eemulation)\ngrundler \u003c2083\u003efgrep -r qcom,emulation ../../../../../arch/arm\n../../../../../arch/arm/boot/dts/qcom-ipq8064-storm.dts:                        qcom,emulation \u003d \u003c0\u003e;\n../../../../../arch/arm/boot/dts/qcom-ipq8064-storm.dts:                        qcom,emulation \u003d \u003c0\u003e;\n../../../../../arch/arm/boot/dts/qcom-ipq8064-ap148.dts:                        qcom,emulation \u003d \u003c0\u003e;\n../../../../../arch/arm/boot/dts/qcom-ipq8064-ap148.dts:                        qcom,emulation \u003d \u003c0\u003e;\n../../../../../arch/arm/boot/dts/qcom-ipq8064-whirlwind.dts:                    qcom,emulation \u003d \u003c0\u003e;\n../../../../../arch/arm/boot/dts/qcom-ipq8064-whirlwind.dts:                    qcom,emulation \u003d \u003c0\u003e;\n\nAll of these references can be removed too then:\ngrundler \u003c2085\u003efgrep -r emulation \nnss_gmac_ctrl.c:                || of_property_read_u32(np, \"qcom,emulation\", \u0026gmaccfg-\u003eemulation)\nnss_gmac_ctrl.c:        gmacdev-\u003eemulation \u003d gmaccfg-\u003eemulation;\nnss_gmac_ctrl.c:        if (gmacdev-\u003eemulation \u003d\u003d 0) {\nnss_gmac_ctrl.c:        } else if (gmacdev-\u003eemulation \u0026\u0026 (gmacdev-\u003ephy_mii_type \u003d\u003d GMAC_INTF_RGMII)) {\nnss_gmac_ctrl.c:                        netdev_dbg(netdev, \"mdio bus register FAIL for emulation.\");\nnss_gmac_ctrl.c:                netdev_dbg(netdev, \"mdio bus \u0027%s\u0027 register OK for emulation.\",\nnss_gmac_ctrl.c:        if (gmacdev-\u003eemulation)\nnss_gmac_ctrl.c:        if (gmacdev-\u003eemulation)\ninclude/nss_gmac_dev.h: uint32_t emulation;     /* Running on emulation platform              */\ninclude/nss_gmac_dev.h: *       Spare Control reset. Required only for emulation.\ninclude/msm_nss_gmac.h: uint32_t emulation;             /* Running on emulation platform */\nnss_gmac_dev.c: if (gmacdev-\u003eemulation \u0026\u0026 (gmacdev-\u003ephy_mii_type \u003d\u003d GMAC_INTF_SGMII\nnss_gmac_dev.c: if (gmacdev-\u003eemulation \u0026\u0026 (gmacdev-\u003ephy_mii_type !\u003d GMAC_INTF_RGMII))\nnss_gmac_dev.c:                                 \u0026\u0026 !gmacdev-\u003eemulation) {\nnss_gmac_dev.c: if (gmacdev-\u003eemulation \u0026\u0026 (gmacdev-\u003ephy_mii_type \u003d\u003d GMAC_INTF_SGMII\nnss_gmac_init.c:        if (!gmacdev-\u003eemulation)\nnss_gmac_init.c:        if (gmacdev-\u003eemulation)",
+      "revId": "f272ccfa42c5a357291ff414aecaade106cdc535",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "56c83d75_d67d6499",
+        "filename": "drivers/net/ethernet/atheros/nss-gmac/nss_gmac_init.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 191,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2015-02-14T01:40:42Z",
+      "side": 1,
+      "message": "Use one uint32_t qsgmii_txparm instead of three.\n\nAnd in the one case:\nqsgmii_txparm \u003d QSGMII_PHY_TX_DRV_AMP(0xC) | QSGMII_PHY_TX_SLEW(0x2) | QSGMII_PHY_DEEMPHASIS_LVL(0x2);\n\n(wrap for 80 col so it\u0027s pretty)\nAnd do the same thing for the other case.",
+      "revId": "f272ccfa42c5a357291ff414aecaade106cdc535",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "16c24557_546a2cd7",
+        "filename": "drivers/net/ethernet/atheros/nss-gmac/nss_gmac_init.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 223,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2015-02-14T01:40:42Z",
+      "side": 1,
+      "message": "Because nss_gmac_read_reg() resolves to readl(), this won\u0027t get optimized away if CONFIG_DYNAMIC_DEBUG and DEBUG aren\u0027t set.\n\nIn other words, don\u0027t use \"val\" as intermediate storage and just call nss_gmac_read_reg() as a parameter to netdev_dbg().\n\nIt\u0027s not critical here (init). But if this same coding pattern is used in the performance path, the extra readl() is going to hurt performance substantially.",
+      "revId": "f272ccfa42c5a357291ff414aecaade106cdc535",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "963d554f_a0945a55",
+        "filename": "drivers/net/ethernet/atheros/nss-gmac/nss_gmac_tx_rx_offload.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2015-02-14T01:40:42Z",
+      "side": 1,
+      "message": "Linux uses \"/**\" to indicate \"DocBook\" formatted comment. This (and most of such comments) is not DocBook compliant. Please fix these up in a separate patch. See Documentation/DocBook or \"make docs\" in top level Makefile.",
+      "revId": "f272ccfa42c5a357291ff414aecaade106cdc535",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "56475dec_dea705a8",
+        "filename": "drivers/net/ethernet/atheros/nss-gmac/nss_gmac_tx_rx_offload.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2015-02-14T01:40:42Z",
+      "side": 1,
+      "message": "This function call is misnamed. It\u0027s initializing a single descriptor, not the entire ring.\n\nIt would be cleaner to just memset the entire memory range to zero and then touch the last descriptor to mark \"status\" as tx_desc_end_of_ring.\n\nAnd it looks like we might not even have to call memset(). dma_generic_alloc_coherent() suggests it will return zero\u0027d memory since __GFP_ZERO flag is set for the allocation. You guys should verify dma_alloc on your chipset behaves the same.",
+      "revId": "f272ccfa42c5a357291ff414aecaade106cdc535",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "56475dec_de906535",
+        "filename": "drivers/net/ethernet/atheros/nss-gmac/nss_gmac_tx_rx_offload.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 179,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2015-02-14T01:40:42Z",
+      "side": 1,
+      "message": "Same comment as for *tx_desc_queue() above.",
+      "revId": "f272ccfa42c5a357291ff414aecaade106cdc535",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "16fc05c4_c40a9ecb",
+        "filename": "drivers/net/ethernet/atheros/nss-gmac/nss_gmac_tx_rx_offload.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 222,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2015-02-14T01:40:42Z",
+      "side": 1,
+      "message": "remove \"inline\". gcc can figure this out.",
+      "revId": "f272ccfa42c5a357291ff414aecaade106cdc535",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "16fc05c4_e44fda02",
+        "filename": "drivers/net/ethernet/atheros/nss-gmac/nss_gmac_tx_rx_offload.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 228,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2015-02-14T01:40:42Z",
+      "side": 1,
+      "message": "Why is there no spinlock to protect access to rx_desc fields?\nThis thread is competing with interrupt handler or not?\nAre we guaranteed that only one thread of execution will be touching one gmacdev at a time?\n\nComments in the code explaining some or all of this would be really helpful.",
+      "revId": "f272ccfa42c5a357291ff414aecaade106cdc535",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7642a1dd_df8a9bb4",
+        "filename": "drivers/net/ethernet/atheros/nss-gmac/nss_gmac_tx_rx_offload.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 230,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2015-02-14T01:40:42Z",
+      "side": 1,
+      "message": "s/hold/held",
+      "revId": "f272ccfa42c5a357291ff414aecaade106cdc535",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "cb100441_ba5bd13e",
+        "filename": "drivers/net/ethernet/atheros/nss-gmac/nss_gmac_tx_rx_offload.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 272,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2015-02-14T01:40:42Z",
+      "side": 1,
+      "message": "desc_rx_* are all constants. Why aren\u0027t they upper case?",
+      "revId": "f272ccfa42c5a357291ff414aecaade106cdc535",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "cb100441_bae0711c",
+        "filename": "drivers/net/ethernet/atheros/nss-gmac/nss_gmac_tx_rx_offload.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 273,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2015-02-14T01:40:42Z",
+      "side": 1,
+      "message": "Just for fun, an alternative way to write this is with \"not not\":\n    stats.rx_crc_errors +\u003d !!(status \u0026 desc_rx_crc);\n\nSee output of kernel source for fgrep -r \u0027!!\u0027 | fgrep \u0027+\u003d\u0027",
+      "revId": "f272ccfa42c5a357291ff414aecaade106cdc535",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "eb0148f4_de1b216f",
+        "filename": "drivers/net/ethernet/atheros/nss-gmac/nss_gmac_tx_rx_offload.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 324,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2015-02-14T01:40:42Z",
+      "side": 1,
+      "message": "desc_error isn\u0027t tested in the RX path. Probably want to explain in the RX handler why not.\n\nAnd please rename that to DESC_ERROR (it\u0027s a constant).",
+      "revId": "f272ccfa42c5a357291ff414aecaade106cdc535",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4bfb3434_07fedcbd",
+        "filename": "drivers/net/ethernet/atheros/nss-gmac/nss_gmac_tx_rx_offload.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 350,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2015-02-14T01:40:42Z",
+      "side": 1,
+      "message": "add static prefix. AFAICT, nss_gmac_poll isn\u0027t referenced outside of this file.",
+      "revId": "f272ccfa42c5a357291ff414aecaade106cdc535",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4bfb3434_e77770b6",
+        "filename": "drivers/net/ethernet/atheros/nss-gmac/nss_gmac_tx_rx_offload.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 371,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2015-02-14T01:40:42Z",
+      "side": 1,
+      "message": "add static. nss_gmac_handle_irq isn\u0027t referenced outside this file.",
+      "revId": "f272ccfa42c5a357291ff414aecaade106cdc535",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "cb100441_1a7cfdcc",
+        "filename": "drivers/net/ethernet/atheros/nss-gmac/nss_gmac_tx_rx_offload.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 379,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2015-02-14T01:40:42Z",
+      "side": 1,
+      "message": "Comment should be removed: it\u0027s redundant with the code (literally)",
+      "revId": "f272ccfa42c5a357291ff414aecaade106cdc535",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2bab6058_459f2ad2",
+        "filename": "drivers/net/ethernet/atheros/nss-gmac/nss_gmac_tx_rx_offload.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 387,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2015-02-14T01:40:42Z",
+      "side": 1,
+      "message": "Comment should answer:\nWhy are we using a slow path?\nWhere is fast \"data plane open\"?\nWhat are the differences?",
+      "revId": "f272ccfa42c5a357291ff414aecaade106cdc535",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "cb2f24b4_02ffaa30",
+        "filename": "drivers/net/ethernet/atheros/nss-gmac/nss_gmac_tx_rx_offload.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 431,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2015-02-14T01:40:42Z",
+      "side": 1,
+      "message": "move dma_addr declaration into the same scope that it\u0027s used (ie inside if(nfrags) { \u003chere\u003e } code.",
+      "revId": "f272ccfa42c5a357291ff414aecaade106cdc535",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "cb2f24b4_2200ee7b",
+        "filename": "drivers/net/ethernet/atheros/nss-gmac/nss_gmac_tx_rx_offload.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 446,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2015-02-14T01:40:42Z",
+      "side": 1,
+      "message": "I\u0027m very nervous here about deadlock.  I was expecting spin_lock_irqsave() here but don\u0027t know if that is required.\n\nIs there any code path that will lock gmacdev-\u003eslock from NAPI handler? (ie from interrupt context after HW interrupts are re-enabled)\n\nIt seems likely because TX is usually started in \"process\" level OR NAPI workqueue \"soft interrupt\" context. Completion is always handled in the \"soft interrupt\" context. If someone starts a TX in process context that happens to be on the same CPU that services the gmac IRQ, there is a real risk of deadlock.",
+      "revId": "f272ccfa42c5a357291ff414aecaade106cdc535",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6b3e38ec_1f53832c",
+        "filename": "drivers/net/ethernet/atheros/nss-gmac/nss_gmac_tx_rx_offload.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 556,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2015-02-14T01:40:42Z",
+      "side": 1,
+      "message": "Are stats updated BEFORE gmacdev declared \"!GMAC_UP\"? I don\u0027t want to lose \"trailing\" stats that might get reported after the link is brought down.",
+      "revId": "f272ccfa42c5a357291ff414aecaade106cdc535",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "eba4e888_83bc3e34",
+        "filename": "drivers/net/ethernet/atheros/nss-gmac/nss_gmac_tx_rx_offload.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 586,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2015-02-14T01:40:42Z",
+      "side": 1,
+      "message": "Is this supposed to export nss_gmac_stats_receive()?\n\nIf not, move this to AFTER the declaration of nss_gmac_receive().",
+      "revId": "f272ccfa42c5a357291ff414aecaade106cdc535",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "eba4e888_6616f07d",
+        "filename": "drivers/net/ethernet/atheros/nss-gmac/nss_gmac_tx_rx_offload.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 620,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2015-02-14T01:40:42Z",
+      "side": 1,
+      "message": "nss_gmac_event_receive() isn\u0027t a \"callback\" AFAICT. It\u0027s directly called from nss_phys_if_gmac_stats_sync(). Or am I missing something?",
+      "revId": "f272ccfa42c5a357291ff414aecaade106cdc535",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "eba4e888_e65e6030",
+        "filename": "drivers/net/ethernet/atheros/nss-gmac/nss_gmac_tx_rx_offload.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 666,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2015-02-14T01:40:42Z",
+      "side": 1,
+      "message": "else obligatory \"WTF?\"...WARN_ON_ONCE(\"link speed unknown\") maybe?\n\nIn other words, we should never see speed\u003d\u003d0 (initialized state)",
+      "revId": "f272ccfa42c5a357291ff414aecaade106cdc535",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "eba4e888_e68c2050",
+        "filename": "drivers/net/ethernet/atheros/nss-gmac/nss_gmac_tx_rx_offload.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 823,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2015-02-14T01:40:42Z",
+      "side": 1,
+      "message": "Don\u0027t include \"linux\" in function name - sign of dreaded \"vendor\" code. :)",
+      "revId": "f272ccfa42c5a357291ff414aecaade106cdc535",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "eb4948a5_fec69dcb",
+        "filename": "drivers/net/ethernet/atheros/nss-gmac/nss_gmac_tx_rx_offload.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 845,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2015-02-14T01:40:42Z",
+      "side": 1,
+      "message": "Just \"return NETDEV_TX_OK\" here.",
+      "revId": "f272ccfa42c5a357291ff414aecaade106cdc535",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0b4dbcae_3cc3f193",
+        "filename": "drivers/net/ethernet/atheros/nss-gmac/nss_gmac_tx_rx_offload.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 850,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2015-02-14T01:40:42Z",
+      "side": 1,
+      "message": "Useless comment. Delete please.",
+      "revId": "f272ccfa42c5a357291ff414aecaade106cdc535",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6b3e38ec_1f00a37b",
+        "filename": "drivers/net/ethernet/atheros/nss-gmac/nss_gmac_tx_rx_offload.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 851,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2015-02-14T01:40:42Z",
+      "side": 1,
+      "message": "\"gmac xmit() failed - dropping skb\"",
+      "revId": "f272ccfa42c5a357291ff414aecaade106cdc535",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0b4dbcae_fce0691d",
+        "filename": "drivers/net/ethernet/atheros/nss-gmac/nss_gmac_tx_rx_offload.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 855,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2015-02-14T01:40:42Z",
+      "side": 1,
+      "message": "Don\u0027t need tx_done label.",
+      "revId": "f272ccfa42c5a357291ff414aecaade106cdc535",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ab3af0c2_37cda0bd",
+        "filename": "drivers/net/ethernet/atheros/nss-gmac/nss_gmac_tx_rx_offload.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 895,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2015-02-14T01:40:42Z",
+      "side": 1,
+      "message": "dma_set_coherent_mask() returns an error code. Please check for it.",
+      "revId": "f272ccfa42c5a357291ff414aecaade106cdc535",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ab63d0f0_4927612a",
+        "filename": "drivers/net/ethernet/atheros/nss-gmac/nss_gmac_tx_rx_offload.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 920,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2015-02-14T01:40:42Z",
+      "side": 1,
+      "message": "Why not SPEED1000?",
+      "revId": "f272ccfa42c5a357291ff414aecaade106cdc535",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "cb5e442b_4df52d0a",
+        "filename": "drivers/net/ethernet/atheros/nss-gmac/nss_gmac_tx_rx_offload.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 935,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2015-02-14T01:40:42Z",
+      "side": 1,
+      "message": "exceeds 80 lines. You can cheat a bit here:\n#define GMAC_NETIF_FEATURES (NETIF_F_HW_CSUM | NETIF_F_RXCSUM | ...)\n\nand then assign GMAC_NETIF_FEATURES to all the fields.",
+      "revId": "f272ccfa42c5a357291ff414aecaade106cdc535",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ab63d0f0_29d30d94",
+        "filename": "drivers/net/ethernet/atheros/nss-gmac/nss_gmac_tx_rx_offload.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 940,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2015-02-14T01:40:42Z",
+      "side": 1,
+      "message": "use set_bit() (ignoring the return value)",
+      "revId": "f272ccfa42c5a357291ff414aecaade106cdc535",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "eb4948a5_5bbec3af",
+        "filename": "drivers/net/ethernet/atheros/nss-gmac/nss_gmac_tx_rx_offload.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 973,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2015-02-14T01:40:42Z",
+      "side": 1,
+      "message": "WARN_ON(!(__NSS_GMAC_UP \u0026 gmacdev-\u003eflags));",
+      "revId": "f272ccfa42c5a357291ff414aecaade106cdc535",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "cb5e442b_adddc994",
+        "filename": "drivers/net/ethernet/atheros/nss-gmac/nss_gmac_tx_rx_offload.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 974,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2015-02-14T01:40:42Z",
+      "side": 1,
+      "message": "set_bit() everywhere the test isn\u0027t used and I promise to not mention it again. :)",
+      "revId": "f272ccfa42c5a357291ff414aecaade106cdc535",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4b433481_c1a824a1",
+        "filename": "drivers/net/ethernet/atheros/nss-gmac/nss_gmac_tx_rx_offload.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 988,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2015-02-14T01:40:42Z",
+      "side": 1,
+      "message": "Anything that looks at GMAC_UP bit might also need to look at GMAC_CLOSING bit too. Once closing is set, we probably want to treat the device as \"closed\" in most cases.",
+      "revId": "f272ccfa42c5a357291ff414aecaade106cdc535",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "cb5e442b_6d86b184",
+        "filename": "drivers/net/ethernet/atheros/nss-gmac/nss_gmac_tx_rx_offload.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1002,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2015-02-14T01:40:42Z",
+      "side": 1,
+      "message": "Using \"linux\" in the function names has been bugging me for a while. Upstream will definitely not like this. This is linux kernel. Don\u0027t need function names to remind.\n\nJust call this nss_gmac_tx_timeout()",
+      "revId": "f272ccfa42c5a357291ff414aecaade106cdc535",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8b528c4f_f84b51eb",
+        "filename": "drivers/net/ethernet/atheros/nss-gmac/nss_gmac_tx_rx_offload.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1037,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2015-02-14T01:40:42Z",
+      "side": 1,
+      "message": "a \"WARN_ON_ONCE(!gmacdev)\" or something would be appropriate here.",
+      "revId": "f272ccfa42c5a357291ff414aecaade106cdc535",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0b4dbcae_5f3d0f59",
+        "filename": "drivers/net/ethernet/atheros/nss-gmac/nss_gmac_tx_rx_offload.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1071,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2015-02-14T01:40:42Z",
+      "side": 1,
+      "message": "Doesn\u0027t check _CLOSING state.\n\nHow should the code calling this handle \"well, it\u0027s technically still open but won\u0027t be in a few microseconds\"?",
+      "revId": "f272ccfa42c5a357291ff414aecaade106cdc535",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0b4dbcae_9fe03746",
+        "filename": "drivers/net/ethernet/atheros/nss-gmac/nss_gmac_tx_rx_offload.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1076,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2015-02-14T01:40:42Z",
+      "side": 1,
+      "message": "doesn\u0027t match next function declaration.",
+      "revId": "f272ccfa42c5a357291ff414aecaade106cdc535",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8b528c4f_3b3823fc",
+        "filename": "drivers/net/ethernet/atheros/nss-gmac/nss_gmac_tx_rx_offload.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1084,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2015-02-14T01:40:42Z",
+      "side": 1,
+      "message": "this isn\u0027t really overriding anything. It\u0027s just validating and assigning ops. The normal init path could (and should) use this too.\n\nAnd when unloading the nss-drv module, this needs be called again to restore the original gmac ops, right?\n\nConsider renaming this \"nss_gmac_set_dp_ops()\"?",
+      "revId": "f272ccfa42c5a357291ff414aecaade106cdc535",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8b528c4f_3b9ca384",
+        "filename": "drivers/net/ethernet/atheros/nss-gmac/nss_gmac_tx_rx_offload.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1115,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2015-02-14T01:40:42Z",
+      "side": 1,
+      "message": "Doesn\u0027t match next function declaration",
+      "revId": "f272ccfa42c5a357291ff414aecaade106cdc535",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0b4dbcae_c2fdc6c2",
+        "filename": "drivers/net/ethernet/atheros/nss-gmac/nss_gmac_tx_rx_offload.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1138,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2015-02-14T01:40:42Z",
+      "side": 1,
+      "message": "Really?",
+      "revId": "f272ccfa42c5a357291ff414aecaade106cdc535",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8b528c4f_5b9b578a",
+        "filename": "drivers/net/ethernet/atheros/nss-gmac/nss_gmac_tx_rx_offload.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1142,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2015-02-14T01:40:42Z",
+      "side": 1,
+      "message": "Shouldn\u0027t need this function. Just call nss_gmac_set_dp_ops() as suggested above.",
+      "revId": "f272ccfa42c5a357291ff414aecaade106cdc535",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
