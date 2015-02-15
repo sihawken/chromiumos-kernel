@@ -138,6 +138,8 @@ struct dw_hdmi {
 
 	int vic;
 
+	bool connect_status;
+
 	u8 edid[HDMI_EDID_LEN];
 	bool cable_plugin;
 
@@ -1642,8 +1644,11 @@ dw_hdmi_connector_detect(struct drm_connector *connector, bool force)
 	struct dw_hdmi *hdmi = container_of(connector, struct dw_hdmi,
 					     connector);
 
-	return hdmi_readb(hdmi, HDMI_PHY_STAT0) & HDMI_PHY_HPD ?
-		connector_status_connected : connector_status_disconnected;
+	hdmi->connect_status = !!(hdmi_readb(hdmi, HDMI_PHY_STAT0) &
+			       HDMI_PHY_HPD);
+
+	return hdmi->connect_status ? connector_status_connected :
+	       connector_status_disconnected;
 }
 
 static int dw_hdmi_connector_get_modes(struct drm_connector *connector)
@@ -1655,6 +1660,9 @@ static int dw_hdmi_connector_get_modes(struct drm_connector *connector)
 	int ret;
 
 	if (!hdmi->ddc)
+		return 0;
+
+	if (!hdmi->connect_status)
 		return 0;
 
 	edid = drm_get_edid(connector, hdmi->ddc);
@@ -1833,6 +1841,7 @@ int dw_hdmi_bind(struct device *dev, struct device *master,
 	hdmi->sample_rate = 48000;
 	hdmi->ratio = 100;
 	hdmi->encoder = encoder;
+	hdmi->connect_status = false;
 	hdmi->audio_enable = false;
 	mutex_init(&hdmi->audio_mutex);
 
