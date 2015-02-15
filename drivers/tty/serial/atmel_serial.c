@@ -41,6 +41,7 @@
 #include <linux/uaccess.h>
 #include <linux/platform_data/atmel.h>
 #include <linux/timer.h>
+#include <linux/dmaengine.h>
 
 #include <asm/io.h>
 #include <asm/ioctls.h>
