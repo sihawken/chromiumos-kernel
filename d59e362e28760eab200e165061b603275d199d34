@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8b644c9b_cb0089b0",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1115074
+      },
+      "writtenOn": "2015-02-18T03:09:19Z",
+      "side": 1,
+      "message": "The title for this type of change should start with \"HACK: \". That\u0027s the chrome OS convention.",
+      "revId": "d59e362e28760eab200e165061b603275d199d34",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8b644c9b_eb054dbd",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1115074
+      },
+      "writtenOn": "2015-02-18T03:09:19Z",
+      "side": 1,
+      "message": "This comment should also go into the source code. People tend to read the source code only.",
+      "revId": "d59e362e28760eab200e165061b603275d199d34",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
