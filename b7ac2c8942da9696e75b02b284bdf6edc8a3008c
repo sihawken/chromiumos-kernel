@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8b644c9b_28728b46",
+        "filename": "arch/arm/boot/dts/rk3288-danger-rev0.dts",
+        "patchSetId": 1
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1001263
+      },
+      "writtenOn": "2015-02-18T01:26:37Z",
+      "side": 1,
+      "message": "Should this be vccio_sd instead?",
+      "range": {
+        "startLine": 73,
+        "startChar": 14,
+        "endLine": 73,
+        "endChar": 16
+      },
+      "revId": "b7ac2c8942da9696e75b02b284bdf6edc8a3008c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
