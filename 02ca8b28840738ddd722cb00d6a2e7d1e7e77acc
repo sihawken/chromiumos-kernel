@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0b205c81_24199220",
+        "filename": "drivers/base/firmware_class.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 503,
+      "author": {
+        "id": 1001923
+      },
+      "writtenOn": "2015-02-18T23:19:14Z",
+      "side": 1,
+      "message": "I\u0027m told this isn\u0027t correct by the precommit hooks, but I\u0027m not sure how else I can make sure this value gets initialized...",
+      "range": {
+        "startLine": 503,
+        "startChar": 0,
+        "endLine": 503,
+        "endChar": 29
+      },
+      "revId": "02ca8b28840738ddd722cb00d6a2e7d1e7e77acc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
