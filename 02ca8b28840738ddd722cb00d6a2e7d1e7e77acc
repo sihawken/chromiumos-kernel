@@ -46,6 +46,30 @@
       "revId": "02ca8b28840738ddd722cb00d6a2e7d1e7e77acc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e8486e7a_e662c0ee",
+        "filename": "drivers/base/firmware_class.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 503,
+      "author": {
+        "id": 1001923
+      },
+      "writtenOn": "2015-02-19T18:18:19Z",
+      "side": 1,
+      "message": "Ah, that makes sense then, thanks",
+      "parentUuid": "c8e72a93_421a929f",
+      "range": {
+        "startLine": 503,
+        "startChar": 0,
+        "endLine": 503,
+        "endChar": 29
+      },
+      "revId": "02ca8b28840738ddd722cb00d6a2e7d1e7e77acc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
