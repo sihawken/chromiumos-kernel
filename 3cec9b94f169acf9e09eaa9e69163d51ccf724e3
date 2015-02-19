@@ -1,0 +1,981 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "48525a24_89ae7da6",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-02-19T19:35:56Z",
+      "side": 1,
+      "message": "Is there any reason to include it in the commit then?",
+      "range": {
+        "startLine": 11,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 48
+      },
+      "revId": "3cec9b94f169acf9e09eaa9e69163d51ccf724e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "287d26a0_b5d2e008",
+        "filename": "drivers/misc/atu/atu_clk_maintainer.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-02-19T19:35:56Z",
+      "side": 1,
+      "message": "Unnecessary newline.",
+      "revId": "3cec9b94f169acf9e09eaa9e69163d51ccf724e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e8486e7a_c68d844a",
+        "filename": "drivers/misc/atu/atu_clk_maintainer.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-02-19T19:35:56Z",
+      "side": 1,
+      "message": "Not proper kernel coding style (here and elsewhere throughout this file).",
+      "range": {
+        "startLine": 39,
+        "startChar": 0,
+        "endLine": 40,
+        "endChar": 43
+      },
+      "revId": "3cec9b94f169acf9e09eaa9e69163d51ccf724e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e89dce26_3b7557b2",
+        "filename": "drivers/misc/atu/atu_clk_maintainer.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-02-19T19:35:56Z",
+      "side": 1,
+      "message": "Inconsistent spacing.",
+      "range": {
+        "startLine": 43,
+        "startChar": 0,
+        "endLine": 47,
+        "endChar": 30
+      },
+      "revId": "3cec9b94f169acf9e09eaa9e69163d51ccf724e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e89dce26_fb760fbc",
+        "filename": "drivers/misc/atu/atu_clk_maintainer.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-02-19T19:35:56Z",
+      "side": 1,
+      "message": "Unnecessary newline.",
+      "range": {
+        "startLine": 48,
+        "startChar": 0,
+        "endLine": 48,
+        "endChar": 0
+      },
+      "revId": "3cec9b94f169acf9e09eaa9e69163d51ccf724e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e8486e7a_66d81030",
+        "filename": "drivers/misc/atu/atu_clk_maintainer.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-02-19T19:35:56Z",
+      "side": 1,
+      "message": "Global locks are generally bad.  Perhaps this should be a member of struct atu_clk_maintainer?",
+      "range": {
+        "startLine": 51,
+        "startChar": 0,
+        "endLine": 52,
+        "endChar": 24
+      },
+      "revId": "3cec9b94f169acf9e09eaa9e69163d51ccf724e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e8486e7a_e6464047",
+        "filename": "drivers/misc/atu/atu_clk_maintainer.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-02-19T19:35:56Z",
+      "side": 1,
+      "message": "Please dynamically allocate the atu_clk_mtner struct and pass that around instead of using a function like this or a global.",
+      "range": {
+        "startLine": 57,
+        "startChar": 0,
+        "endLine": 61,
+        "endChar": 1
+      },
+      "revId": "3cec9b94f169acf9e09eaa9e69163d51ccf724e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "287d26a0_15495477",
+        "filename": "drivers/misc/atu/atu_clk_maintainer.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-02-19T19:35:56Z",
+      "side": 1,
+      "message": "See my comment below - could this be replaced with cyclecounter_cyc2ns()?",
+      "range": {
+        "startLine": 63,
+        "startChar": 0,
+        "endLine": 70,
+        "endChar": 1
+      },
+      "revId": "3cec9b94f169acf9e09eaa9e69163d51ccf724e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "287d26a0_b5598046",
+        "filename": "drivers/misc/atu/atu_clk_maintainer.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-02-19T19:35:56Z",
+      "side": 1,
+      "message": "nit: No spaces between cast and variable",
+      "range": {
+        "startLine": 95,
+        "startChar": 17,
+        "endLine": 95,
+        "endChar": 18
+      },
+      "revId": "3cec9b94f169acf9e09eaa9e69163d51ccf724e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "287d26a0_b5874028",
+        "filename": "drivers/misc/atu/atu_clk_maintainer.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-02-19T19:35:56Z",
+      "side": 1,
+      "message": "Be consistent about naming.  \"atu_\" is used everywhere else.",
+      "range": {
+        "startLine": 109,
+        "startChar": 11,
+        "endLine": 109,
+        "endChar": 31
+      },
+      "revId": "3cec9b94f169acf9e09eaa9e69163d51ccf724e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "287d26a0_357570b2",
+        "filename": "drivers/misc/atu/atu_clk_maintainer.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-02-19T19:35:56Z",
+      "side": 1,
+      "message": "Unnecessary braces (here and in the below cases).",
+      "range": {
+        "startLine": 166,
+        "startChar": 0,
+        "endLine": 166,
+        "endChar": 3
+      },
+      "revId": "3cec9b94f169acf9e09eaa9e69163d51ccf724e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "287d26a0_d52c3cbc",
+        "filename": "drivers/misc/atu/atu_clk_maintainer.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 256,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-02-19T19:35:56Z",
+      "side": 1,
+      "message": "Maybe do_div_round_closest() would be a better name?",
+      "range": {
+        "startLine": 256,
+        "startChar": 18,
+        "endLine": 256,
+        "endChar": 39
+      },
+      "revId": "3cec9b94f169acf9e09eaa9e69163d51ccf724e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "287d26a0_55390cfe",
+        "filename": "drivers/misc/atu/atu_clk_maintainer.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 269,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-02-19T19:35:56Z",
+      "side": 1,
+      "message": "Not totally necessary.  It should be obvious as to what\u0027s going here based on the name of the function and code.",
+      "range": {
+        "startLine": 259,
+        "startChar": 0,
+        "endLine": 269,
+        "endChar": 3
+      },
+      "revId": "3cec9b94f169acf9e09eaa9e69163d51ccf724e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e89dce26_7b92fff1",
+        "filename": "drivers/misc/atu/atu_clk_maintainer.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 321,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-02-19T19:35:56Z",
+      "side": 1,
+      "message": "Don\u0027t use inline unless it\u0027s really necessary.",
+      "range": {
+        "startLine": 321,
+        "startChar": 7,
+        "endLine": 321,
+        "endChar": 13
+      },
+      "revId": "3cec9b94f169acf9e09eaa9e69163d51ccf724e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "48809ac4_369c9880",
+        "filename": "drivers/misc/atu/atu_clk_maintainer.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 363,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-02-19T19:35:56Z",
+      "side": 1,
+      "message": "Are these different from patu_clk_mtner-\u003eatu_timecntr-\u003ecc-\u003e{mult,shift}?  If not, then couldn\u0027t we use cyclecounter_cyc2ns()?",
+      "range": {
+        "startLine": 362,
+        "startChar": 37,
+        "endLine": 363,
+        "endChar": 27
+      },
+      "revId": "3cec9b94f169acf9e09eaa9e69163d51ccf724e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "289446fe_9d8a632f",
+        "filename": "drivers/misc/atu/atu_clk_maintainer.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 402,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-02-19T19:35:56Z",
+      "side": 1,
+      "message": "Exported, but it doesn\u0027t appear in a header file anywhere.",
+      "range": {
+        "startLine": 402,
+        "startChar": 0,
+        "endLine": 402,
+        "endChar": 36
+      },
+      "revId": "3cec9b94f169acf9e09eaa9e69163d51ccf724e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "08a1425e_3c8b1101",
+        "filename": "drivers/misc/atu/atu_clk_maintainer.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 408,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-02-19T19:35:56Z",
+      "side": 1,
+      "message": "Is this cast necessary?",
+      "range": {
+        "startLine": 408,
+        "startChar": 5,
+        "endLine": 408,
+        "endChar": 20
+      },
+      "revId": "3cec9b94f169acf9e09eaa9e69163d51ccf724e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a88836e3_e1a746ce",
+        "filename": "drivers/misc/atu/atu_clk_maintainer.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 464,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-02-19T19:35:56Z",
+      "side": 1,
+      "message": "NULL\n\nI think the compiler should issue a warning about this.  In general, please make sure that submitted code does not generate compiler warnings.",
+      "range": {
+        "startLine": 464,
+        "startChar": 13,
+        "endLine": 464,
+        "endChar": 16
+      },
+      "revId": "3cec9b94f169acf9e09eaa9e69163d51ccf724e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a88836e3_c180022a",
+        "filename": "drivers/misc/atu/atu_clk_maintainer.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 476,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-02-19T19:35:56Z",
+      "side": 1,
+      "message": "This is a bit hard to read.  Maybe split it up into a couple of statements.",
+      "range": {
+        "startLine": 474,
+        "startChar": 0,
+        "endLine": 476,
+        "endChar": 27
+      },
+      "revId": "3cec9b94f169acf9e09eaa9e69163d51ccf724e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "88661211_d8622def",
+        "filename": "drivers/misc/atu/atu_clk_maintainer.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 489,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-02-19T19:35:56Z",
+      "side": 1,
+      "message": "NULL",
+      "range": {
+        "startLine": 489,
+        "startChar": 17,
+        "endLine": 489,
+        "endChar": 20
+      },
+      "revId": "3cec9b94f169acf9e09eaa9e69163d51ccf724e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e89dce26_5bb2a3c6",
+        "filename": "drivers/misc/atu/atu_clk_maintainer.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 497,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-02-19T19:35:56Z",
+      "side": 1,
+      "message": "Unnecessary parenthesis.",
+      "range": {
+        "startLine": 496,
+        "startChar": 33,
+        "endLine": 497,
+        "endChar": 25
+      },
+      "revId": "3cec9b94f169acf9e09eaa9e69163d51ccf724e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e89dce26_3bc1d707",
+        "filename": "drivers/misc/atu/atu_clk_maintainer.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 508,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-02-19T19:35:56Z",
+      "side": 1,
+      "message": "This function is exported, but it\u0027s not declared in any header file.",
+      "range": {
+        "startLine": 508,
+        "startChar": 0,
+        "endLine": 508,
+        "endChar": 30
+      },
+      "revId": "3cec9b94f169acf9e09eaa9e69163d51ccf724e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e89dce26_7b9c3f53",
+        "filename": "drivers/misc/atu/atu_clk_maintainer.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 510,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-02-19T19:35:56Z",
+      "side": 1,
+      "message": "Please don\u0027t use __always_inline unless you have a very good reason to do so.  It doesn\u0027t seem necessary in this case.",
+      "range": {
+        "startLine": 510,
+        "startChar": 7,
+        "endLine": 510,
+        "endChar": 22
+      },
+      "revId": "3cec9b94f169acf9e09eaa9e69163d51ccf724e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "88661211_381fa98f",
+        "filename": "drivers/misc/atu/atu_clk_maintainer.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 567,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-02-19T19:35:56Z",
+      "side": 1,
+      "message": "This line is split strangely - maybe split it at the shift instead?",
+      "range": {
+        "startLine": 566,
+        "startChar": 0,
+        "endLine": 567,
+        "endChar": 66
+      },
+      "revId": "3cec9b94f169acf9e09eaa9e69163d51ccf724e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "88661211_980d9562",
+        "filename": "drivers/misc/atu/atu_clk_maintainer.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 582,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-02-19T19:35:56Z",
+      "side": 1,
+      "message": "If one branch of an if/else chain has braces, so should all other branches.",
+      "range": {
+        "startLine": 579,
+        "startChar": 0,
+        "endLine": 582,
+        "endChar": 9
+      },
+      "revId": "3cec9b94f169acf9e09eaa9e69163d51ccf724e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c86c8af3_9a26edd8",
+        "filename": "drivers/misc/atu/atu_clk_maintainer.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 636,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-02-19T19:35:56Z",
+      "side": 1,
+      "message": "Unnecessary newlines.",
+      "range": {
+        "startLine": 636,
+        "startChar": 0,
+        "endLine": 636,
+        "endChar": 0
+      },
+      "revId": "3cec9b94f169acf9e09eaa9e69163d51ccf724e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "88661211_f8fb71c9",
+        "filename": "drivers/misc/atu/atu_clk_maintainer.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 645,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-02-19T19:35:56Z",
+      "side": 1,
+      "message": "As I mentioned above, please don\u0027t use this pattern - this is no better than having a global struct atu_clk_maintainer.  Functions which read or modify the atu_clk_maintainer should take it as a parameter.",
+      "range": {
+        "startLine": 643,
+        "startChar": 0,
+        "endLine": 645,
+        "endChar": 43
+      },
+      "revId": "3cec9b94f169acf9e09eaa9e69163d51ccf724e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e89dce26_bbd2c708",
+        "filename": "drivers/misc/atu/atu_clk_maintainer.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 687,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-02-19T19:35:56Z",
+      "side": 1,
+      "message": "Like I mentioned in the header, I think it would be better if this module exported register/unregister functions which take the patu_time_counter as an argument instead of relying on the driver having set it at module_init time.",
+      "range": {
+        "startLine": 687,
+        "startChar": 0,
+        "endLine": 687,
+        "endChar": 35
+      },
+      "revId": "3cec9b94f169acf9e09eaa9e69163d51ccf724e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e89dce26_9b8a6b2f",
+        "filename": "drivers/misc/atu/atu_clk_maintainer.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 689,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-02-19T19:35:56Z",
+      "side": 1,
+      "message": "Do not use 0 when you mean NULL.",
+      "range": {
+        "startLine": 689,
+        "startChar": 38,
+        "endLine": 689,
+        "endChar": 41
+      },
+      "revId": "3cec9b94f169acf9e09eaa9e69163d51ccf724e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6892be13_5f660b11",
+        "filename": "drivers/misc/atu/atu_clk_maintainer.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-02-19T19:35:56Z",
+      "side": 1,
+      "message": "By this do you mean the event timer driver?",
+      "range": {
+        "startLine": 19,
+        "startChar": 27,
+        "endLine": 19,
+        "endChar": 48
+      },
+      "revId": "3cec9b94f169acf9e09eaa9e69163d51ccf724e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e89dce26_3b1f978f",
+        "filename": "drivers/misc/atu/atu_clk_maintainer.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-02-19T19:35:56Z",
+      "side": 1,
+      "message": "It would be better if this module exported register/unregister functions instead of having another driver set this value directly, e.g. atu_register_timecounter() or something.",
+      "range": {
+        "startLine": 20,
+        "startChar": 0,
+        "endLine": 20,
+        "endChar": 45
+      },
+      "revId": "3cec9b94f169acf9e09eaa9e69163d51ccf724e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e8486e7a_46a2b4bb",
+        "filename": "drivers/misc/atu/atu_clk_maintainer.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-02-19T19:35:56Z",
+      "side": 1,
+      "message": "Be consistent about naming.  You use \"atu_*\" above but \"do_atu_*\" here.",
+      "range": {
+        "startLine": 27,
+        "startChar": 0,
+        "endLine": 27,
+        "endChar": 58
+      },
+      "revId": "3cec9b94f169acf9e09eaa9e69163d51ccf724e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "48809ac4_d658c4f5",
+        "filename": "drivers/misc/atu/atu_clk_maintainer.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-02-19T19:35:56Z",
+      "side": 1,
+      "message": "This had an EXPORT_SYMBOL - do you mean to export this from the module for use by other drivers?  If so, then its declaration belongs in a public header (i.e. under include/linux/).",
+      "range": {
+        "startLine": 28,
+        "startChar": 0,
+        "endLine": 28,
+        "endChar": 49
+      },
+      "revId": "3cec9b94f169acf9e09eaa9e69163d51ccf724e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "287d26a0_95bb243a",
+        "filename": "drivers/misc/atu/atu_clk_ntp.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-02-19T19:35:56Z",
+      "side": 1,
+      "message": "Maybe \"atu_clk_ntp\" would be a better name?",
+      "range": {
+        "startLine": 19,
+        "startChar": 7,
+        "endLine": 19,
+        "endChar": 12
+      },
+      "revId": "3cec9b94f169acf9e09eaa9e69163d51ccf724e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "287d26a0_95dec48d",
+        "filename": "drivers/misc/atu/atu_clk_ntp.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-02-19T19:35:56Z",
+      "side": 1,
+      "message": "Inconsistent spacing.",
+      "range": {
+        "startLine": 21,
+        "startChar": 0,
+        "endLine": 23,
+        "endChar": 30
+      },
+      "revId": "3cec9b94f169acf9e09eaa9e69163d51ccf724e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a8d676d9_31d1105a",
+        "filename": "drivers/misc/atu/atu_clk_ntp.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-02-19T19:35:56Z",
+      "side": 1,
+      "message": "Like I mentioned in the maintainer driver, this is no better than a global.  Just dynamically allocate the structure and pass it around.",
+      "range": {
+        "startLine": 41,
+        "startChar": 0,
+        "endLine": 46,
+        "endChar": 1
+      },
+      "revId": "3cec9b94f169acf9e09eaa9e69163d51ccf724e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a8d676d9_51661411",
+        "filename": "drivers/misc/atu/atu_clk_ntp.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-02-19T19:35:56Z",
+      "side": 1,
+      "message": "I think this is equivalent to clamp(val, negmaxval, posminval).  See the macro in include/linux/kernel.h.",
+      "range": {
+        "startLine": 48,
+        "startChar": 0,
+        "endLine": 59,
+        "endChar": 1
+      },
+      "revId": "3cec9b94f169acf9e09eaa9e69163d51ccf724e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "087a22aa_34da50ee",
+        "filename": "drivers/misc/atu/atu_clk_ntp.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-02-19T19:35:56Z",
+      "side": 1,
+      "message": "Unnecessary newline.",
+      "revId": "3cec9b94f169acf9e09eaa9e69163d51ccf724e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "087a22aa_f4eb7877",
+        "filename": "drivers/misc/atu/atu_clk_ntp.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 201,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-02-19T19:35:56Z",
+      "side": 1,
+      "message": "Unnecessary newline.",
+      "range": {
+        "startLine": 201,
+        "startChar": 0,
+        "endLine": 201,
+        "endChar": 0
+      },
+      "revId": "3cec9b94f169acf9e09eaa9e69163d51ccf724e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "287d26a0_583941fe",
+        "filename": "drivers/misc/atu/atu_clk_ntp.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 310,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-02-19T19:35:56Z",
+      "side": 1,
+      "message": "Don\u0027t use inline unless it\u0027s really necessary.",
+      "range": {
+        "startLine": 310,
+        "startChar": 7,
+        "endLine": 310,
+        "endChar": 13
+      },
+      "revId": "3cec9b94f169acf9e09eaa9e69163d51ccf724e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "287d26a0_d82c71bc",
+        "filename": "drivers/misc/atu/atu_clk_ntp.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 314,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-02-19T19:35:56Z",
+      "side": 1,
+      "message": "Put a newline between declarations and code.",
+      "range": {
+        "startLine": 314,
+        "startChar": 0,
+        "endLine": 314,
+        "endChar": 40
+      },
+      "revId": "3cec9b94f169acf9e09eaa9e69163d51ccf724e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "287d26a0_d5f43c8f",
+        "filename": "drivers/misc/atu/atu_clk_ntp.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-02-19T19:35:56Z",
+      "side": 1,
+      "message": "Put a newline after the forward declaration.",
+      "range": {
+        "startLine": 14,
+        "startChar": 0,
+        "endLine": 14,
+        "endChar": 13
+      },
+      "revId": "3cec9b94f169acf9e09eaa9e69163d51ccf724e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "287d26a0_b8809528",
+        "filename": "drivers/misc/atu/atu_clk_ntp.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-02-19T19:35:56Z",
+      "side": 1,
+      "message": "Same comment about naming consistency as before.",
+      "range": {
+        "startLine": 18,
+        "startChar": 0,
+        "endLine": 19,
+        "endChar": 46
+      },
+      "revId": "3cec9b94f169acf9e09eaa9e69163d51ccf724e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
