@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "081ea259_d4e1bc4a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2015-02-19T17:19:09Z",
+      "side": 1,
+      "message": "This is not how we label our commits. Please refer to the developer guide for more information:\n\nhttp://www.chromium.org/chromium-os/chromiumos-design-docs/chromium-os-kernel\n\nIn this case, it would be\n\nCHROMIUM: config: Enable LPM driver on rockchip",
+      "revId": "13d64b58b51dfd0bd9b22e00c72466bd533403a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
