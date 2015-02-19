@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a87116c9_79c7679f",
+        "filename": "drivers/base/firmware_class.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 617,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2015-02-19T18:34:57Z",
+      "side": 1,
+      "message": "We have krealloc. But I\u0027d rather kept the overrides in a linked list. You can allocate the memory as one chunk and have a header like;\n\nstruct fw_override {\n    struct list_head node;\n    const char *old_name;\n    const char *new_name;\n    const char *device_name;\n};\n\nand do kmalloc(sizeof(struct fw_overrdie) + strlen(old_name) + 1 + strlen(new_name) + 1 + (device_name ? strlen(device_name) + 1 : 0)... and fix up the pointers.",
+      "revId": "6be403d94535e1377a23e37edd6bb295369631a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
