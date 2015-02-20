@@ -6,7 +6,6 @@
  * the Free Software Foundation.
  *
  */
-
 #include <linux/clk.h>
 #include <linux/delay.h>
 #include <linux/err.h>
@@ -35,8 +34,8 @@
 #define CC10001_ADC_EOC_SET		BIT(0)
 
 #define CC10001_ADC_CHSEL_SAMPLED	0x0c
-#define CC10001_ADC_POWER_UP		0x10
-#define CC10001_ADC_POWER_UP_SET	BIT(0)
+#define CC10001_ADC_POWER_DOWN		0x10
+#define CC10001_ADC_POWER_DOWN_SET	BIT(0)
 #define CC10001_ADC_DEBUG		0x14
 #define CC10001_ADC_DATA_COUNT		0x20
 
@@ -45,7 +44,7 @@
 #define CC10001_ADC_CH_MASK		GENMASK(2, 0)
 
 #define CC10001_INVALID_SAMPLED		0xffff
-#define CC10001_MAX_POLL_COUNT		20
+#define CC10001_MAX_POLL_COUNT		60
 
 /*
  * As per device specification, wait six clock cycles after power-up to
@@ -65,6 +64,7 @@ struct cc10001_adc_device {
 	unsigned long channel_map;
 	unsigned int start_delay_ns;
 	unsigned int eoc_delay_ns;
+	unsigned int scanidx_ch_map[CC10001_ADC_NUM_CHANNELS];
 };
 
 static inline void cc10001_adc_write_reg(struct cc10001_adc_device *adc_dev,
@@ -84,10 +84,15 @@ static void cc10001_adc_start(struct cc10001_adc_device *adc_dev,
 {
 	u32 val;
 
-	/* Channel selection and mode of operation */
-	val = (channel & CC10001_ADC_CH_MASK) | CC10001_ADC_MODE_SINGLE_CONV;
+	/* Channel selection and default mode of operation */
+	val = (channel & CC10001_ADC_CH_MASK);
 	cc10001_adc_write_reg(adc_dev, CC10001_ADC_CONFIG, val);
 
+	val = cc10001_adc_read_reg(adc_dev, CC10001_ADC_CONFIG);
+	val &= ~CC10001_ADC_START_CONV;
+	cc10001_adc_write_reg(adc_dev, CC10001_ADC_CONFIG, val);
+
+	ndelay(1000);
 	val = cc10001_adc_read_reg(adc_dev, CC10001_ADC_CONFIG);
 	val = val | CC10001_ADC_START_CONV;
 	cc10001_adc_write_reg(adc_dev, CC10001_ADC_CONFIG, val);
@@ -128,7 +133,7 @@ static irqreturn_t cc10001_adc_trigger_h(int irq, void *p)
 	struct iio_poll_func *pf = p;
 	struct iio_dev *indio_dev;
 	unsigned int delay_ns;
-	unsigned int channel;
+	unsigned int scan_idx;
 	bool sample_invalid;
 	u16 *data;
 	int i;
@@ -139,8 +144,8 @@ static irqreturn_t cc10001_adc_trigger_h(int irq, void *p)
 
 	mutex_lock(&adc_dev->lock);
 
-	cc10001_adc_write_reg(adc_dev, CC10001_ADC_POWER_UP,
-			      CC10001_ADC_POWER_UP_SET);
+	cc10001_adc_write_reg(adc_dev, CC10001_ADC_POWER_DOWN,
+			      ~CC10001_ADC_POWER_DOWN_SET);
 
 	/* Wait for 8 (6+2) clock cycles before activating START */
 	ndelay(adc_dev->start_delay_ns);
@@ -150,15 +155,17 @@ static irqreturn_t cc10001_adc_trigger_h(int irq, void *p)
 
 	i = 0;
 	sample_invalid = false;
-	for_each_set_bit(channel, indio_dev->active_scan_mask,
+	for_each_set_bit(scan_idx, indio_dev->active_scan_mask,
 				  indio_dev->masklength) {
 
-		cc10001_adc_start(adc_dev, channel);
+		cc10001_adc_start(adc_dev, adc_dev->scanidx_ch_map[scan_idx]);
 
-		data[i] = cc10001_adc_poll_done(indio_dev, channel, delay_ns);
+		data[i] = cc10001_adc_poll_done(indio_dev,
+				adc_dev->scanidx_ch_map[scan_idx], delay_ns);
 		if (data[i] == CC10001_INVALID_SAMPLED) {
 			dev_warn(&indio_dev->dev,
-				 "invalid sample on channel %d\n", channel);
+				 "invalid sample on channel %d\n",
+				 adc_dev->scanidx_ch_map[scan_idx]);
 			sample_invalid = true;
 			goto done;
 		}
@@ -166,7 +173,8 @@ static irqreturn_t cc10001_adc_trigger_h(int irq, void *p)
 	}
 
 done:
-	cc10001_adc_write_reg(adc_dev, CC10001_ADC_POWER_UP, 0);
+	cc10001_adc_write_reg(adc_dev, CC10001_ADC_POWER_DOWN,
+			      CC10001_ADC_POWER_DOWN_SET);
 
 	mutex_unlock(&adc_dev->lock);
 
@@ -185,8 +193,8 @@ static u16 cc10001_adc_read_raw_voltage(struct iio_dev *indio_dev,
 	unsigned int delay_ns;
 	u16 val;
 
-	cc10001_adc_write_reg(adc_dev, CC10001_ADC_POWER_UP,
-			      CC10001_ADC_POWER_UP_SET);
+	cc10001_adc_write_reg(adc_dev, CC10001_ADC_POWER_DOWN,
+			      ~CC10001_ADC_POWER_DOWN_SET);
 
 	/* Wait for 8 (6+2) clock cycles before activating START */
 	ndelay(adc_dev->start_delay_ns);
@@ -198,7 +206,8 @@ static u16 cc10001_adc_read_raw_voltage(struct iio_dev *indio_dev,
 
 	val = cc10001_adc_poll_done(indio_dev, chan->channel, delay_ns);
 
-	cc10001_adc_write_reg(adc_dev, CC10001_ADC_POWER_UP, 0);
+	cc10001_adc_write_reg(adc_dev, CC10001_ADC_POWER_DOWN,
+			      CC10001_ADC_POWER_DOWN_SET);
 
 	return val;
 }
@@ -224,7 +233,7 @@ static int cc10001_adc_read_raw(struct iio_dev *indio_dev,
 
 	case IIO_CHAN_INFO_SCALE:
 		ret = regulator_get_voltage(adc_dev->reg);
-		if (ret)
+		if (ret < 0)
 			return ret;
 
 		*val = ret / 1000;
@@ -282,6 +291,7 @@ static int cc10001_adc_channel_init(struct iio_dev *indio_dev)
 		chan->scan_type.storagebits = 16;
 		chan->info_mask_shared_by_type = BIT(IIO_CHAN_INFO_SCALE);
 		chan->info_mask_separate = BIT(IIO_CHAN_INFO_RAW);
+		adc_dev->scanidx_ch_map[idx] = bit;
 		idx++;
 	}
 
@@ -359,6 +369,7 @@ static int cc10001_adc_probe(struct platform_device *pdev)
 
 	adc_dev->eoc_delay_ns = NSEC_PER_SEC / adc_clk_rate;
 	adc_dev->start_delay_ns = adc_dev->eoc_delay_ns * CC10001_WAIT_CYCLES;
+	adc_dev->eoc_delay_ns *= 3;
 
 	/* Setup the ADC channels available on the device */
 	ret = cc10001_adc_channel_init(indio_dev);
