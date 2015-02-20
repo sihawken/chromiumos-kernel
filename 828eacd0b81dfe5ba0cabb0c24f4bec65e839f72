@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "883d324f_a01c5ae2",
+        "filename": "arch/arm64/boot/dts/tegra132-ryu-pinmux.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 864,
+      "author": {
+        "id": 1114964
+      },
+      "writtenOn": "2015-02-20T21:40:58Z",
+      "side": 1,
+      "message": "This line change seems unneeded",
+      "revId": "828eacd0b81dfe5ba0cabb0c24f4bec65e839f72",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
