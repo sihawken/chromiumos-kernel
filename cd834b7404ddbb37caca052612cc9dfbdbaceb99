@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "a5ece17a_41c17258",
+        "filename": "sound/soc/img/Kconfig",
+        "patchSetId": 1
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1117670
+      },
+      "writtenOn": "2015-02-23T23:28:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f1493ba5_1e70a9f3",
+      "range": {
+        "startLine": 40,
+        "startChar": 0,
+        "endLine": 43,
+        "endChar": 8
+      },
+      "revId": "cd834b7404ddbb37caca052612cc9dfbdbaceb99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f1be9bc5_133e0cec",
         "filename": "sound/soc/img/img-spdif-out.c",
         "patchSetId": 1
@@ -36,6 +60,30 @@
       "writtenOn": "2015-02-09T19:42:10Z",
       "side": 1,
       "message": "What\u0027s the point of this spin lock?  ASoC core serializes the dai_ops with respect to one another.  In the other drivers it was used to serialize register access with the kcontrol operations, but you\u0027re not doing that here.",
+      "range": {
+        "startLine": 178,
+        "startChar": 1,
+        "endLine": 178,
+        "endChar": 40
+      },
+      "revId": "cd834b7404ddbb37caca052612cc9dfbdbaceb99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c5e71593_22eaeeb2",
+        "filename": "sound/soc/img/img-spdif-out.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 178,
+      "author": {
+        "id": 1117670
+      },
+      "writtenOn": "2015-02-23T23:28:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f1be9bc5_133e0cec",
       "range": {
         "startLine": 178,
         "startChar": 1,
@@ -94,6 +142,30 @@
     },
     {
       "key": {
+        "uuid": "c5e71593_02cfea66",
+        "filename": "sound/soc/img/img-spdif-out.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 256,
+      "author": {
+        "id": 1117670
+      },
+      "writtenOn": "2015-02-23T23:28:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f1be9bc5_33ca28a5",
+      "range": {
+        "startLine": 256,
+        "startChar": 0,
+        "endLine": 256,
+        "endChar": 59
+      },
+      "revId": "cd834b7404ddbb37caca052612cc9dfbdbaceb99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "71daab34_420c34e8",
         "filename": "sound/soc/img/img-spdif-out.c",
         "patchSetId": 1
@@ -105,6 +177,30 @@
       "writtenOn": "2015-02-09T19:42:10Z",
       "side": 1,
       "message": "Again, are these necessary if they\u0027re just no-ops?",
+      "range": {
+        "startLine": 291,
+        "startChar": 0,
+        "endLine": 292,
+        "endChar": 39
+      },
+      "revId": "cd834b7404ddbb37caca052612cc9dfbdbaceb99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c5e71593_e2cbe656",
+        "filename": "sound/soc/img/img-spdif-out.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 292,
+      "author": {
+        "id": 1117670
+      },
+      "writtenOn": "2015-02-23T23:28:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "71daab34_420c34e8",
       "range": {
         "startLine": 291,
         "startChar": 0,
