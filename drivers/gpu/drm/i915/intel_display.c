@@ -11087,6 +11087,16 @@ static void quirk_invert_brightness(struct drm_device *dev)
 	DRM_INFO("applying inverted panel brightness quirk\n");
 }
 
+/*
+ * A machine may need to reverse the DP lanes.
+ */
+static void quirk_lane_reversal_check(struct drm_device *dev)
+{
+	struct drm_i915_private *dev_priv = dev->dev_private;
+	dev_priv->quirks |= QUIRK_LANE_REVERSAL_CHECK;
+	DRM_INFO("applying lane reversal quirk\n");
+}
+
 struct intel_quirk {
 	int device;
 	int subsystem_vendor;
@@ -11106,6 +11116,12 @@ static int intel_dmi_reverse_brightness(const struct dmi_system_id *id)
 	return 1;
 }
 
+static int intel_dmi_lane_reversal_check(const struct dmi_system_id *id)
+{
+	DRM_INFO("Lane reversal check\n", id->ident);
+	return 1;
+}
+
 static const struct intel_dmi_quirk intel_dmi_quirks[] = {
 	{
 		.dmi_id_list = &(const struct dmi_system_id[]) {
@@ -11119,6 +11135,19 @@ static const struct intel_dmi_quirk intel_dmi_quirks[] = {
 			{ }  /* terminating entry */
 		},
 		.hook = quirk_invert_brightness,
+	},
+	{
+		.dmi_id_list = &(const struct dmi_system_id[]) {
+			{
+				.callback = intel_dmi_lane_reversal_check,
+				.ident = "Samus",
+				.matches = {DMI_MATCH(DMI_SYS_VENDOR, "GOOGLE"),
+					    DMI_MATCH(DMI_PRODUCT_NAME, "Samus"),
+				},
+			},
+			{ }  /* terminating entry */
+		},
+		.hook = quirk_lane_reversal_check,
 	},
 };
 
