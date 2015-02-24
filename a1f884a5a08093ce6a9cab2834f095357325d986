@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "05512da8_bcc56166",
+        "filename": "sound/soc/img/img-spdif-out.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 231,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-02-24T23:21:47Z",
+      "side": 1,
+      "message": "Use the same pattern as i2s-out.",
+      "range": {
+        "startLine": 219,
+        "startChar": 0,
+        "endLine": 231,
+        "endChar": 43
+      },
+      "revId": "a1f884a5a08093ce6a9cab2834f095357325d986",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
