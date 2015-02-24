@@ -1,0 +1,95 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a5b941da_794ba772",
+        "filename": "include/uapi/sound/asound.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 478,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2015-02-24T17:40:14Z",
+      "side": 1,
+      "message": "Multi line comments are preferred to have form:\n\n/*\n * Multi\n * line\n * comment.\n */",
+      "range": {
+        "startLine": 477,
+        "startChar": 0,
+        "endLine": 478,
+        "endChar": 23
+      },
+      "revId": "ab5e0854ca3f9871d92d1eed804466fe6c6bbb86",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c5b475e0_ba8e1147",
+        "filename": "include/uapi/sound/asound.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 499,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2015-02-24T17:40:14Z",
+      "side": 1,
+      "message": "Why is this an int and not the enum you defined above?",
+      "revId": "ab5e0854ca3f9871d92d1eed804466fe6c6bbb86",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a5b941da_7939e7fa",
+        "filename": "include/uapi/sound/asound.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 517,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2015-02-24T17:40:14Z",
+      "side": 1,
+      "message": "This structure contains \"long\"s which has different size on 64 and 32 bit arches. Since it is coming form userspace it will break on systems using different bitness of userspace and kernel (i.e. systems with 64 bit kernels and 32 bit userspace).\n\nWhen defining kernel-userspace ABI you need to define exact size of elements.",
+      "revId": "ab5e0854ca3f9871d92d1eed804466fe6c6bbb86",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a5b941da_f9d5f7ef",
+        "filename": "include/uapi/sound/asound.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 600,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2015-02-24T17:40:14Z",
+      "side": 1,
+      "message": "Why _IOWR? Don\u0027t we only \"write\" here?",
+      "revId": "ab5e0854ca3f9871d92d1eed804466fe6c6bbb86",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a5b941da_b940df2b",
+        "filename": "sound/core/pcm_native.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 986,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2015-02-24T17:40:14Z",
+      "side": 1,
+      "message": "What happens if somebody calls start_at several times? I do not see any checks for the current state or releasing previous state.",
+      "revId": "ab5e0854ca3f9871d92d1eed804466fe6c6bbb86",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
