@@ -2583,6 +2583,7 @@ bool intel_dp_is_reversed(struct intel_dp *intel_dp, uint32_t DP)
 	uint8_t voltage;
 	int i;
 
+	DP &= ~DP_PORT_EN;
 	I915_WRITE(intel_dp->output_reg, DP);
 
 	if (HAS_DDI(dev))
