@@ -463,6 +463,62 @@ enum {
 	SNDRV_PCM_TSTAMP_TYPE_LAST = SNDRV_PCM_TSTAMP_TYPE_MONOTONIC,
 };
 
+enum {
+	/*
+	 *  first definition for backwards compatibility only,
+	 *  maps to wallclock/link time for HDAudio playback and DEFAULT/DMA
+	 *  time for everything else
+	 */
+	SNDRV_PCM_AUDIO_TSTAMP_TYPE_COMPAT = 0,
+
+	/* timestamp definitions */
+	/* DMA time, reported as per hw_ptr */
+	SNDRV_PCM_AUDIO_TSTAMP_TYPE_DEFAULT = 1,
+	/* link time reported by sample or wallclock counter,
+	 * reset on startup */
+	SNDRV_PCM_AUDIO_TSTAMP_TYPE_LINK = 2,
+	/* link time reported by sample or wallclock counter,
+	 * not reset on startup */
+	SNDRV_PCM_AUDIO_TSTAMP_TYPE_LINK_ABSOLUTE = 3,
+	/* link time estimated indirectly */
+	SNDRV_PCM_AUDIO_TSTAMP_TYPE_LINK_ESTIMATED = 4,
+	/* link time synchronized with system time */
+	SNDRV_PCM_AUDIO_TSTAMP_TYPE_LINK_SYNCHRONIZED = 5,
+	SNDRV_PCM_AUDIO_TSTAMP_TYPE_LAST =
+		SNDRV_PCM_AUDIO_TSTAMP_TYPE_LINK_SYNCHRONIZED,
+};
+
+enum {
+	SNDRV_PCM_CLOCK_CLASS_SYSTEM = 0,
+	SNDRV_PCM_CLOCK_CLASS_AUDIO,
+	SNDRV_PCM_CLOCK_CLASS_LAST = SNDRV_PCM_CLOCK_CLASS_AUDIO,
+};
+
+struct snd_pcm_startat_state {
+	int pending;			/* 0 or 1 */
+	int clock_class;		/* SNDRV_PCM_CLOCK_CLASS_* */
+	int clock_type;			/* SNDRV_PCM_TSTAMP_* or
+					 * SNDRV_PCM_AUDIO_TSTAMP_TYPE_* */
+	struct timespec start_time;
+};
+
+enum {
+	SNDRV_PCM_STARTAT_OP_SET = 0,
+	SNDRV_PCM_STARTAT_OP_CANCEL,
+	SNDRV_PCM_STARTAT_OP_LAST = SNDRV_PCM_STARTAT_OP_CANCEL,
+};
+
+struct snd_startat_op {
+	int op;				/* startat operation to be performed */
+	union {				/* fields for setting a startat timer */
+		struct {
+			int clock_class;
+			int clock_type;
+			struct timespec start_time;
+		} set;
+	} args;
+};
+
 /* channel positions */
 enum {
 	SNDRV_CHMAP_UNKNOWN = 0,
@@ -541,6 +597,8 @@ enum {
 #define SNDRV_PCM_IOCTL_READN_FRAMES	_IOR('A', 0x53, struct snd_xfern)
 #define SNDRV_PCM_IOCTL_LINK		_IOW('A', 0x60, int)
 #define SNDRV_PCM_IOCTL_UNLINK		_IO('A', 0x61)
+#define SNDRV_PCM_IOCTL_START_AT        _IOWR('A', 0x62, struct snd_startat_op)
+
 
 /*****************************************************************************
  *                                                                           *
