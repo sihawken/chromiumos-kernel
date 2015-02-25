@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "a5db01ac_e9e1351f",
+        "filename": "include/uapi/sound/asound.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 478,
+      "author": {
+        "id": 1124944
+      },
+      "writtenOn": "2015-02-25T11:37:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a5b941da_794ba772",
+      "range": {
+        "startLine": 477,
+        "startChar": 0,
+        "endLine": 478,
+        "endChar": 23
+      },
+      "revId": "ab5e0854ca3f9871d92d1eed804466fe6c6bbb86",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c5b475e0_ba8e1147",
         "filename": "include/uapi/sound/asound.h",
         "patchSetId": 3
@@ -36,6 +60,24 @@
       "writtenOn": "2015-02-24T17:40:14Z",
       "side": 1,
       "message": "Why is this an int and not the enum you defined above?",
+      "revId": "ab5e0854ca3f9871d92d1eed804466fe6c6bbb86",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "65f4a9d1_ef7ea146",
+        "filename": "include/uapi/sound/asound.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 499,
+      "author": {
+        "id": 1124944
+      },
+      "writtenOn": "2015-02-25T11:37:44Z",
+      "side": 1,
+      "message": "Most of the enums in asound.h do not participate in a typedef: Fields that store these enums seem to be marked at \u0027int\u0027, and I just copied this pattern.\n\nviz: snd_pcm_sw_params.tstamp_mode, which holds SNDRV_PCM_TSTAMP_*",
+      "parentUuid": "c5b475e0_ba8e1147",
       "revId": "ab5e0854ca3f9871d92d1eed804466fe6c6bbb86",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -59,6 +101,24 @@
     },
     {
       "key": {
+        "uuid": "45d9656e_cebbe3ed",
+        "filename": "include/uapi/sound/asound.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 517,
+      "author": {
+        "id": 1124944
+      },
+      "writtenOn": "2015-02-25T11:37:44Z",
+      "side": 1,
+      "message": "You\u0027re talking about the struct timespec, not the ints, right?\n\nstruct timespec is used in other structures related to kernel-userspace ABI: I\u0027ve followed this pattern.\n\nviz: snd_pcm_status.trigger_tstamp",
+      "parentUuid": "a5b941da_7939e7fa",
+      "revId": "ab5e0854ca3f9871d92d1eed804466fe6c6bbb86",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a5b941da_f9d5f7ef",
         "filename": "include/uapi/sound/asound.h",
         "patchSetId": 3
@@ -76,6 +136,24 @@
     },
     {
       "key": {
+        "uuid": "45d9656e_2e5a673a",
+        "filename": "include/uapi/sound/asound.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 600,
+      "author": {
+        "id": 1124944
+      },
+      "writtenOn": "2015-02-25T11:37:44Z",
+      "side": 1,
+      "message": "You\u0027re right :) It\u0027s possible that additional start_at operations would read: Will it present backwards compatibility issue if we tighten this to _IOR?",
+      "parentUuid": "a5b941da_f9d5f7ef",
+      "revId": "ab5e0854ca3f9871d92d1eed804466fe6c6bbb86",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a5b941da_b940df2b",
         "filename": "sound/core/pcm_native.c",
         "patchSetId": 3
@@ -87,6 +165,24 @@
       "writtenOn": "2015-02-24T17:40:14Z",
       "side": 1,
       "message": "What happens if somebody calls start_at several times? I do not see any checks for the current state or releasing previous state.",
+      "revId": "ab5e0854ca3f9871d92d1eed804466fe6c6bbb86",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "65d58978_e7e1621f",
+        "filename": "sound/core/pcm_native.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 986,
+      "author": {
+        "id": 1124944
+      },
+      "writtenOn": "2015-02-25T11:37:44Z",
+      "side": 1,
+      "message": "Great catch. I had code in snd_pcm_start_at() to handle this, but it disappeared during refactoring.\n\nEarlier code failed if a start_at timer was already pending - I still think this is the right way to go.",
+      "parentUuid": "a5b941da_b940df2b",
       "revId": "ab5e0854ca3f9871d92d1eed804466fe6c6bbb86",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
