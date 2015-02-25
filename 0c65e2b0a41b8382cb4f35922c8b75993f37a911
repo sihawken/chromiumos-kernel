@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "45d9656e_0eed6bbd",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1117688
+      },
+      "writtenOn": "2015-02-25T11:25:10Z",
+      "side": 1,
+      "message": "Instead of \"Fixed improper\" it should be \"Fix improper\".\nInstead of \"Properly handling value\" it should be \"Properly handle the value\".",
+      "revId": "0c65e2b0a41b8382cb4f35922c8b75993f37a911",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
