@@ -1243,12 +1243,33 @@ static void intel_ddi_pre_enable(struct intel_encoder *intel_encoder)
 		 * Train with 1 lane. There is no guarantee that the monitor supports
 		 * 2 or 4 lanes, and we wouldn't see any asymetricity with 4 lanes.
 		 */
+		msleep(50);
 		DP &= ~(DDI_BUF_PORT_REVERSAL | DDI_PORT_WIDTH(4));
 		DP |= DDI_PORT_WIDTH(1);
-		if (intel_dp_is_reversed(intel_dp, DP))
+		if (intel_dp_is_reversed(intel_dp, DP)) {
+			printk(KERN_ERR"IS REVERSED\n");
 			intel_dp->DP |= DDI_BUF_PORT_REVERSAL;
-		else
+		} else {
+			printk(KERN_ERR"IS NOT REVERSED\n");
 			intel_dp->DP &= ~DDI_BUF_PORT_REVERSAL;
+		}
+		DP &= ~DP_PORT_EN;
+		I915_WRITE(intel_dp->output_reg, DP);
+		POSTING_READ(intel_dp->output_reg);
+
+		msleep(50);
+
+		DP &= ~(DDI_BUF_PORT_REVERSAL | DDI_PORT_WIDTH(4));
+		DP |= DDI_BUF_PORT_REVERSAL;
+		DP |= DDI_PORT_WIDTH(1);
+		if (intel_dp_is_reversed(intel_dp, DP)) {
+			printk(KERN_ERR"2 IS NOT REVERSED\n");
+//			intel_dp->DP &= ~DDI_BUF_PORT_REVERSAL;
+		} else {
+			printk(KERN_ERR"2 IS REVERSED\n");
+//			intel_dp->DP |= DDI_BUF_PORT_REVERSAL;
+		}
+		msleep(50);
 	}
 
 	if (type == INTEL_OUTPUT_DISPLAYPORT || type == INTEL_OUTPUT_EDP) {
@@ -1407,6 +1428,48 @@ void intel_ddi_pll_init(struct drm_device *dev)
 
 	if (val & LCPLL_PLL_DISABLE)
 		DRM_ERROR("LCPLL is disabled\n");
+}
+
+void intel_ddi_prepare_link_retrain2(struct drm_encoder *encoder)
+{
+	struct intel_digital_port *intel_dig_port = enc_to_dig_port(encoder);
+	struct intel_dp *intel_dp = &intel_dig_port->dp;
+	struct drm_i915_private *dev_priv = encoder->dev->dev_private;
+	enum port port = intel_dig_port->port;
+	uint32_t val, DP;
+	bool wait = false;
+
+	if (I915_READ(DP_TP_CTL(port)) & DP_TP_CTL_ENABLE) {
+		val = I915_READ(DDI_BUF_CTL(port));
+		if (val & DDI_BUF_CTL_ENABLE) {
+			val &= ~DDI_BUF_CTL_ENABLE;
+			I915_WRITE(DDI_BUF_CTL(port), val);
+			wait = true;
+		}
+
+		val = I915_READ(DP_TP_CTL(port));
+		val &= ~(DP_TP_CTL_ENABLE | DP_TP_CTL_LINK_TRAIN_MASK);
+		val |= DP_TP_CTL_LINK_TRAIN_PAT1;
+		I915_WRITE(DP_TP_CTL(port), val);
+		POSTING_READ(DP_TP_CTL(port));
+
+		if (wait)
+			intel_wait_ddi_buf_idle(dev_priv, port);
+	}
+
+	val = DP_TP_CTL_ENABLE | DP_TP_CTL_MODE_SST |
+	      DP_TP_CTL_LINK_TRAIN_PAT1 | DP_TP_CTL_SCRAMBLE_DISABLE;
+	if (drm_dp_enhanced_frame_cap(intel_dp->dpcd))
+		val |= DP_TP_CTL_ENHANCED_FRAME_ENABLE;
+	I915_WRITE(DP_TP_CTL(port), val);
+	POSTING_READ(DP_TP_CTL(port));
+
+	intel_dp->DP |= DDI_BUF_CTL_ENABLE;
+	DP = (intel_dp->DP & ~DDI_PORT_WIDTH(4)) | DDI_PORT_WIDTH(1);
+	I915_WRITE(DDI_BUF_CTL(port), DP);
+	POSTING_READ(DDI_BUF_CTL(port));
+
+	udelay(600);
 }
 
 void intel_ddi_prepare_link_retrain(struct drm_encoder *encoder)

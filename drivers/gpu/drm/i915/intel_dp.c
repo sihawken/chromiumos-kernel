@@ -2576,6 +2576,8 @@ static void intel_dp_set_idle_link_train(struct intel_dp *intel_dp)
 bool intel_dp_is_reversed(struct intel_dp *intel_dp, uint32_t DP)
 {
 	struct drm_encoder *encoder = &dp_to_dig_port(intel_dp)->base.base;
+	struct intel_digital_port *intel_dig_port = dp_to_dig_port(intel_dp);
+	struct intel_encoder *intel_encoder = &intel_dig_port->base;
 	struct drm_device *dev = encoder->dev;
 	struct drm_i915_private *dev_priv = dev->dev_private;
 	uint8_t link_config[2];
@@ -2583,11 +2585,13 @@ bool intel_dp_is_reversed(struct intel_dp *intel_dp, uint32_t DP)
 	uint8_t voltage;
 	int i;
 
+	DP = (intel_dp->DP & ~DDI_PORT_WIDTH(4)) | DDI_PORT_WIDTH(1);
 	DP &= ~DP_PORT_EN;
 	I915_WRITE(intel_dp->output_reg, DP);
+	POSTING_READ(intel_dp->output_reg);
 
 	if (HAS_DDI(dev))
-		intel_ddi_prepare_link_retrain(encoder);
+		intel_ddi_prepare_link_retrain2(encoder);
 
 	link_config[0] = intel_dp->link_bw;
 	link_config[1] = 1;
