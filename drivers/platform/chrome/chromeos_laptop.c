@@ -45,6 +45,7 @@ static struct i2c_client *tp;
 static struct i2c_client *ts;
 static struct i2c_client *nfc;
 static struct i2c_client *codec;
+static struct i2c_client *bosch_sensor_accel;
 
 static const char *i2c_adapter_names[] = {
 	"SMBus I801 adapter",
@@ -109,6 +110,11 @@ static struct i2c_board_info atmel_224s_tp_device = {
 
 static struct i2c_board_info atmel_1664s_device = {
 	I2C_BOARD_INFO("atmel_mxt_ts", ATMEL_TS_I2C_ADDR),
+	.flags		= I2C_CLIENT_WAKE,
+};
+
+static struct i2c_board_info bosch_mems_device_accel_bma355 = {
+	I2C_BOARD_INFO("bma355", 0x18),
 	.flags		= I2C_CLIENT_WAKE,
 };
 
@@ -233,6 +239,23 @@ static struct i2c_client *add_i2c_device(const char *name,
 				       find_i2c_adapter_num(type),
 				       info,
 				       addr_list);
+}
+
+static int setup_bosch_sensors(enum i2c_adapter_type type)
+{
+	int err;
+
+	if (bosch_sensor_accel)
+		return 0;
+
+	/* add Bosch MEMS sensors */
+	bosch_sensor_accel = add_i2c_device(NULL, type,
+			&bosch_mems_device_accel_bma355);
+	err = (!bosch_sensor_accel) ? -EAGAIN : 0;
+
+	pr_debug("bosch accel: %s return: %d\n", __func__, err);
+
+	return err;
 }
 
 static int setup_cyapa_tp(enum i2c_adapter_type type)
@@ -433,6 +456,7 @@ static struct chromeos_laptop peppy = {
 		{ .add = setup_isl29018_als, I2C_ADAPTER_I2C1 },
 		/* Touchpad. */
 		{ .add = setup_cyapa_tp, I2C_ADAPTER_I2C0 },
+		{ .add = setup_bosch_sensors, I2C_ADAPTER_I2C0 },
 	},
 };
 
@@ -652,6 +676,10 @@ static void __exit chromeos_laptop_exit(void)
 		i2c_unregister_device(tp);
 	if (ts)
 		i2c_unregister_device(ts);
+
+	if (bosch_sensor_accel)
+		i2c_unregister_device(bosch_sensor_accel);
+
 	if (kb_backlight_device)
 		platform_device_unregister(kb_backlight_device);
 
