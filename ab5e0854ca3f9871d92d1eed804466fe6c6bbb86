@@ -119,6 +119,24 @@
     },
     {
       "key": {
+        "uuid": "453de59d_0ef66b92",
+        "filename": "include/uapi/sound/asound.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 517,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2015-02-25T17:50:26Z",
+      "side": 1,
+      "message": "Did you also see the pains they had to go through to fix it? I.e. snd_pcm_status_user_compat()? Now, ALSA guys might prefer to still using timespec and create compat wrappers, but in this case you should ask them. And I wonder how that API will change when we\u0027ll have to extend the time_t to deal with 2038 issue. Given the above it might be better to come up with a clean ABI for this ioctl form the start.",
+      "parentUuid": "45d9656e_cebbe3ed",
+      "revId": "ab5e0854ca3f9871d92d1eed804466fe6c6bbb86",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a5b941da_f9d5f7ef",
         "filename": "include/uapi/sound/asound.h",
         "patchSetId": 3
@@ -148,6 +166,24 @@
       "side": 1,
       "message": "You\u0027re right :) It\u0027s possible that additional start_at operations would read: Will it present backwards compatibility issue if we tighten this to _IOR?",
       "parentUuid": "a5b941da_f9d5f7ef",
+      "revId": "ab5e0854ca3f9871d92d1eed804466fe6c6bbb86",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "05476d3f_cccaafa7",
+        "filename": "include/uapi/sound/asound.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 600,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2015-02-25T17:50:26Z",
+      "side": 1,
+      "message": "You mean _IOW, right? And yes, if you need to change it to _IOWR yo ucan still adjust the kernel so that old ioctl works, but I\u0027d probably define separate IOCTLS for the new functions. In fact I wonder if it would not be cleaner to have a separate IOCTL for canceling the scheduled playback.\n\nIn any case, I\u0027d recommend discussing this proposed API on ALSA lists before committing to it.",
+      "parentUuid": "45d9656e_2e5a673a",
       "revId": "ab5e0854ca3f9871d92d1eed804466fe6c6bbb86",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
