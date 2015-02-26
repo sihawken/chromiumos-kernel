@@ -545,6 +545,7 @@
 		interrupts = <GIC_SHARED 49 IRQ_TYPE_LEVEL_HIGH>;
 		phys = <&usb_phy>;
 		phy-names = "usb2-phy";
+		dr_mode = "peripheral";
 		status = "disabled";
 	};
 
