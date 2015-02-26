@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "428ddb43_ae74f7b2",
+        "filename": "include/sound/soc-dai.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 194,
+      "author": {
+        "id": 1117670
+      },
+      "writtenOn": "2015-02-26T16:36:25Z",
+      "side": 1,
+      "message": "I think the pointer to the dai being used (struct snd_soc_dai *) should also be a parameter for these callbacks (all of the other callbacks in snd_soc_dai_ops provide this)",
+      "range": {
+        "startLine": 194,
+        "startChar": 24,
+        "endLine": 194,
+        "endChar": 41
+      },
+      "revId": "977b9808ba5b5c77654e108f9cc0963faa9bb94c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "428ddb43_0e642b08",
+        "filename": "sound/soc/soc-pcm.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 1075,
+      "author": {
+        "id": 1117670
+      },
+      "writtenOn": "2015-02-26T16:36:25Z",
+      "side": 1,
+      "message": "I am not sure it is necessary to have start_at in the snd_soc_platform struct. The hw_params and trigger functions in this file use platform-\u003eops-\u003ecallback, where ops is a pointer to the snd_pcm_ops structure which already has start_at",
+      "range": {
+        "startLine": 1075,
+        "startChar": 15,
+        "endLine": 1075,
+        "endChar": 21
+      },
+      "revId": "977b9808ba5b5c77654e108f9cc0963faa9bb94c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
