@@ -45,6 +45,30 @@
       "revId": "977b9808ba5b5c77654e108f9cc0963faa9bb94c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e2932f68_cbddb569",
+        "filename": "sound/soc/soc-pcm.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 1075,
+      "author": {
+        "id": 1117670
+      },
+      "writtenOn": "2015-02-26T16:53:41Z",
+      "side": 1,
+      "message": "*inside the snd_soc_platform_driver struct\n*platform-\u003edriver-\u003eops-\u003ecallback",
+      "parentUuid": "428ddb43_0e642b08",
+      "range": {
+        "startLine": 1075,
+        "startChar": 15,
+        "endLine": 1075,
+        "endChar": 21
+      },
+      "revId": "977b9808ba5b5c77654e108f9cc0963faa9bb94c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
