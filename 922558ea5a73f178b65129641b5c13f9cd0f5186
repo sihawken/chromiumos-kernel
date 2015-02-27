@@ -75,6 +75,24 @@
       "revId": "922558ea5a73f178b65129641b5c13f9cd0f5186",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "820273b9_7b197b1b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1001880
+      },
+      "writtenOn": "2015-02-27T03:14:12Z",
+      "side": 1,
+      "message": "I was questioning why we needed to send this upstream to check if it was the right thing to do.",
+      "parentUuid": "22738725_a595fea3",
+      "revId": "922558ea5a73f178b65129641b5c13f9cd0f5186",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
