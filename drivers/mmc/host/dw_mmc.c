@@ -1375,9 +1375,13 @@ static int dw_mci_execute_generic_tuning(struct dw_mci_slot *slot, u32 opcode,
 
 	/* Try each phase and extract good ranges */
 	for (i = 0; i < NUM_PHASES; i++) {
+		int j;
+
 		clk_set_phase(host->sample_clk, TUNING_ITERATION_TO_PHASE(i));
 
-		v = !dw_mci_tuning_test(slot, opcode, tuning_data, blk_test);
+		for (j = 0; j < 10; j++) {
+			v = !dw_mci_tuning_test(slot, opcode, tuning_data, blk_test);
+		}
 
 		if ((!prev_v) && v) {
 			range_count++;
