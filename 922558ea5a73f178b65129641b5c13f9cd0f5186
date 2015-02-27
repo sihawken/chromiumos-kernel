@@ -93,6 +93,24 @@
       "revId": "922558ea5a73f178b65129641b5c13f9cd0f5186",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "22738725_a547be93",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-02-27T03:18:25Z",
+      "side": 1,
+      "message": "Because this is an upstream file that we don\u0027t want to fork if necessary.\n\nIsn\u0027t this panel already upstream?\nIf not, you may be in luck, and we can just send these (albeit non-according-to-datasheet) values.\n\nIf it is already upstream, it may be a bit more difficult to justify this change to the existing values.",
+      "parentUuid": "820273b9_7b197b1b",
+      "revId": "922558ea5a73f178b65129641b5c13f9cd0f5186",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
