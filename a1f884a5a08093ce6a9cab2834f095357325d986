@@ -22,6 +22,30 @@
       "revId": "a1f884a5a08093ce6a9cab2834f095357325d986",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a24e9754_91ab5c70",
+        "filename": "sound/soc/img/img-spdif-out.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 231,
+      "author": {
+        "id": 1117670
+      },
+      "writtenOn": "2015-02-27T23:56:48Z",
+      "side": 1,
+      "message": "The highlighted sequence is identical in the two drivers",
+      "parentUuid": "05512da8_bcc56166",
+      "range": {
+        "startLine": 219,
+        "startChar": 0,
+        "endLine": 231,
+        "endChar": 43
+      },
+      "revId": "a1f884a5a08093ce6a9cab2834f095357325d986",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
