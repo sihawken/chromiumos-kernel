@@ -39,6 +39,24 @@
       "revId": "922558ea5a73f178b65129641b5c13f9cd0f5186",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "820273b9_db93673f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1001880
+      },
+      "writtenOn": "2015-02-27T02:51:00Z",
+      "side": 1,
+      "message": "Huh? We\u0027re just changing the panel timings. This is where panel timings are set. The timings for this panel were also added by Rockchip.\n\nI\u0027ll add the additional information though.",
+      "parentUuid": "22738725_a5ac1e04",
+      "revId": "922558ea5a73f178b65129641b5c13f9cd0f5186",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
