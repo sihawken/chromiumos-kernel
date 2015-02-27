@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "22738725_85af22f8",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-02-27T02:48:02Z",
+      "side": 1,
+      "message": "extra space",
+      "range": {
+        "startLine": 7,
+        "startChar": 44,
+        "endLine": 7,
+        "endChar": 45
+      },
+      "revId": "922558ea5a73f178b65129641b5c13f9cd0f5186",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "22738725_a5ac1e04",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-02-27T02:48:02Z",
+      "side": 1,
+      "message": "please add some more info here, like the math showing why you change both v \u0026 h values (ie to keep the same pixel clock \u0026 vsync), and also explain why you are changing vsync (and not front / back porch (ie that you tried it, but it doesn\u0027t seem to work.\n\n\nLastly, please send this patch upstream - I\u0027m pretty sure they won\u0027t accept it as is, but at least it can start a conversation about the best way to do this in an upstream friendly way.",
+      "revId": "922558ea5a73f178b65129641b5c13f9cd0f5186",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
