@@ -22,6 +22,30 @@
       "revId": "a4327fa4df4cd291ae695bacbeb8bd9e0cba441d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "421cfb1e_56f454d7",
+        "filename": "drivers/clk/rockchip/dmc-sync.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1001880
+      },
+      "writtenOn": "2015-02-27T02:46:20Z",
+      "side": 1,
+      "message": "I accidentally addressed this in a later patch in the same series.",
+      "parentUuid": "c2970b5d_822ffaaf",
+      "range": {
+        "startLine": 24,
+        "startChar": 0,
+        "endLine": 25,
+        "endChar": 19
+      },
+      "revId": "a4327fa4df4cd291ae695bacbeb8bd9e0cba441d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
