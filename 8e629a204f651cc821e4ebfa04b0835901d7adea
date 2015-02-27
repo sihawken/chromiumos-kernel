@@ -1,0 +1,188 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "62ee5f36_3fd40746",
+        "filename": "drivers/misc/atu/atu_clk_maintainer.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-02-27T00:03:21Z",
+      "side": 1,
+      "message": "Not a useful comment.",
+      "range": {
+        "startLine": 59,
+        "startChar": 0,
+        "endLine": 59,
+        "endChar": 25
+      },
+      "revId": "8e629a204f651cc821e4ebfa04b0835901d7adea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "225b87e2_05ca1243",
+        "filename": "drivers/misc/atu/atu_clk_maintainer.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 706,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-02-27T00:03:21Z",
+      "side": 1,
+      "message": "Why is the dummy timer back?",
+      "range": {
+        "startLine": 703,
+        "startChar": 1,
+        "endLine": 706,
+        "endChar": 44
+      },
+      "revId": "8e629a204f651cc821e4ebfa04b0835901d7adea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "82e9932d_20034a3a",
+        "filename": "drivers/misc/atu/atu_clk_maintainer.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 725,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-02-27T00:03:21Z",
+      "side": 1,
+      "message": "Again, there should not be any unconditional setup of the atu clock maintainer at module_init().  It should only be done once a timecounter is registered with atu_timecounter_register.",
+      "range": {
+        "startLine": 713,
+        "startChar": 0,
+        "endLine": 725,
+        "endChar": 44
+      },
+      "revId": "8e629a204f651cc821e4ebfa04b0835901d7adea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "85b7dd4b_d02e9c85",
+        "filename": "drivers/misc/atu/atu_clk_ntp.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-02-27T00:03:21Z",
+      "side": 1,
+      "message": "If you really must use a global, please just do:\n\nstatic struct atu_clk_ntp atu_ntp;\n\n... and not use this wrapper.",
+      "range": {
+        "startLine": 42,
+        "startChar": 0,
+        "endLine": 47,
+        "endChar": 1
+      },
+      "revId": "8e629a204f651cc821e4ebfa04b0835901d7adea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "82e9932d_20750aae",
+        "filename": "drivers/misc/atu/img_atu_timer.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-02-27T00:03:21Z",
+      "side": 1,
+      "message": "If this is a userspace API, it should go in include/uapi/",
+      "range": {
+        "startLine": 17,
+        "startChar": 0,
+        "endLine": 40,
+        "endChar": 58
+      },
+      "revId": "8e629a204f651cc821e4ebfa04b0835901d7adea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c5ad55fe_32abb09f",
+        "filename": "include/linux/atu_clk.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-02-27T00:03:21Z",
+      "side": 1,
+      "message": "This has already been defined elsewhere.",
+      "range": {
+        "startLine": 17,
+        "startChar": 0,
+        "endLine": 17,
+        "endChar": 29
+      },
+      "revId": "8e629a204f651cc821e4ebfa04b0835901d7adea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "85b7dd4b_d017bc41",
+        "filename": "include/linux/atu_clk.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-02-27T00:03:21Z",
+      "side": 1,
+      "message": "Not a useful comment.",
+      "range": {
+        "startLine": 21,
+        "startChar": 0,
+        "endLine": 21,
+        "endChar": 25
+      },
+      "revId": "8e629a204f651cc821e4ebfa04b0835901d7adea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "85b7dd4b_7027f0ae",
+        "filename": "include/linux/atu_clk.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-02-27T00:03:21Z",
+      "side": 1,
+      "message": "What driver will be using these?",
+      "range": {
+        "startLine": 24,
+        "startChar": 0,
+        "endLine": 27,
+        "endChar": 55
+      },
+      "revId": "8e629a204f651cc821e4ebfa04b0835901d7adea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
