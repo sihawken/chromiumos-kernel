@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "52192e71_3c8a151a",
+        "filename": "drivers/power/bq27x00_battery.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1000042
+      },
+      "writtenOn": "2015-02-28T13:29:40Z",
+      "side": 1,
+      "message": "nit: i might be misunderstanding the above comment, but i think that these properties are scaled doubles rather than strings. should they be higher in the list? ditto below.",
+      "revId": "b8de340ca4372efaa9f2e89730940be76b8a8290",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
