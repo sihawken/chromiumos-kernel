@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "92f6464a_86c5503c",
+        "filename": "drivers/base/power/wakeup.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 941,
+      "author": {
+        "id": 1002983
+      },
+      "writtenOn": "2015-02-28T00:22:19Z",
+      "side": 1,
+      "message": "Functions that return int but then actually only ever return 0 are one of my pet peeves but I\u0027m guessing you had to do this to match the signature in dev_pm_ops.",
+      "revId": "c1b1a926f5adaf322addfdf29f8d928b3a21d4c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
