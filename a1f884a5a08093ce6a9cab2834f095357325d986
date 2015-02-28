@@ -46,6 +46,30 @@
       "revId": "a1f884a5a08093ce6a9cab2834f095357325d986",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "92f6464a_a6adec69",
+        "filename": "sound/soc/img/img-spdif-out.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 231,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-02-28T00:25:54Z",
+      "side": 1,
+      "message": "Ah, you\u0027re right.  I think I did suggest a cleaner way to write this in v1 of this patch though.",
+      "parentUuid": "a24e9754_91ab5c70",
+      "range": {
+        "startLine": 219,
+        "startChar": 0,
+        "endLine": 231,
+        "endChar": 43
+      },
+      "revId": "a1f884a5a08093ce6a9cab2834f095357325d986",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
