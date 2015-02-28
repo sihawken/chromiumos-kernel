@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "52192e71_b603e6bf",
+        "filename": "drivers/clk/rockchip/dmc-sync.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1000153
+      },
+      "writtenOn": "2015-02-28T02:05:58Z",
+      "side": 1,
+      "message": "this naming is pretty confusing, to me  num_disable sounds like a count of  how many times something got disabled, so I don\u0027t know why you would ever decrement it.  Is it really a refcount?  Also agree that having the enable is confusing, please remove or make it more clear what is happening.",
+      "range": {
+        "startLine": 68,
+        "startChar": 1,
+        "endLine": 68,
+        "endChar": 15
+      },
+      "revId": "1017cb046f1061aeb444beff5020e87b51882bbb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
