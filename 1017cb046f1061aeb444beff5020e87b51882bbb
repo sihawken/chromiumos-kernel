@@ -70,6 +70,30 @@
       "revId": "1017cb046f1061aeb444beff5020e87b51882bbb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1287b6d2_e1b66640",
+        "filename": "drivers/clk/rockchip/dmc-sync.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1000153
+      },
+      "writtenOn": "2015-03-02T18:34:46Z",
+      "side": 1,
+      "message": "it must be the number of times it\u0027s been disabled minus the number of times it\u0027s been enabled, right?  Otherwise it makes no sense to decrement it here.  Also, what is the expected order for callers of rockchip_dmc_{enable,disable} ?  It seems like num_disable would start at 0 and then if rockchip_dmc_enable() were to be called first, this would warn immediately.  Is that expected?",
+      "parentUuid": "3284bacb_486ad3ed",
+      "range": {
+        "startLine": 68,
+        "startChar": 1,
+        "endLine": 68,
+        "endChar": 15
+      },
+      "revId": "1017cb046f1061aeb444beff5020e87b51882bbb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
