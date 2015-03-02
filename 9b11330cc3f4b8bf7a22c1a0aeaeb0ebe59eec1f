@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "924d6688_08796781",
+        "filename": "drivers/devfreq/rockchip/rk3288_dmc.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 298,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-03-02T02:27:27Z",
+      "side": 1,
+      "message": "Not related to this commit, but I feel like the clock core really ought to be propagating errors up from -\u003eset_rate()",
+      "range": {
+        "startLine": 298,
+        "startChar": 5,
+        "endLine": 298,
+        "endChar": 49
+      },
+      "revId": "9b11330cc3f4b8bf7a22c1a0aeaeb0ebe59eec1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
