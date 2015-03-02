@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "32303a12_22474e7b",
+        "filename": "arch/arm/boot/dts/qcom-ipq8064-whirlwind-sp5.dts",
+        "patchSetId": 1
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1116380
+      },
+      "writtenOn": "2015-03-02T18:45:57Z",
+      "side": 1,
+      "message": "who is consuming this?",
+      "range": {
+        "startLine": 172,
+        "startChar": 3,
+        "endLine": 172,
+        "endChar": 12
+      },
+      "revId": "111693cacd08df34c6591b1c7d5addd7237fcfee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
