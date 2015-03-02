@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d2defef5_af283980",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1117688
+      },
+      "writtenOn": "2015-03-02T12:35:12Z",
+      "side": 1,
+      "message": "When picking patches from some mailing list, or git tree, it\u0027s usually important to document it here.\n\nSee for instance: https://chromium-review.googlesource.com/#/c/254661/\n\nIf you take some patch from upstream, there\u0027s also a procedure: https://chromium-review.googlesource.com/#/c/253507/",
+      "revId": "20abf9e952a9587d6b887f2467803c1d71364e6e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
