@@ -22,6 +22,30 @@
       "revId": "111693cacd08df34c6591b1c7d5addd7237fcfee",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "122a56bf_292e2d14",
+        "filename": "arch/arm/boot/dts/qcom-ipq8064-whirlwind-sp5.dts",
+        "patchSetId": 1
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1115074
+      },
+      "writtenOn": "2015-03-02T22:36:12Z",
+      "side": 1,
+      "message": "it is used by ath10k@0,0 in pcie@0 in pci@1b500000.\nShould I add coex-pins to pinctrl-0 of pci@1b500000 ?",
+      "parentUuid": "32303a12_22474e7b",
+      "range": {
+        "startLine": 172,
+        "startChar": 3,
+        "endLine": 172,
+        "endChar": 12
+      },
+      "revId": "111693cacd08df34c6591b1c7d5addd7237fcfee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
