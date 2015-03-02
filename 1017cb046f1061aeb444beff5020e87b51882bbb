@@ -94,6 +94,30 @@
       "revId": "1017cb046f1061aeb444beff5020e87b51882bbb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "52484ea0_bbe267a0",
+        "filename": "drivers/clk/rockchip/dmc-sync.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1000153
+      },
+      "writtenOn": "2015-03-02T18:54:19Z",
+      "side": 1,
+      "message": "ok Derek clarified that the expected sequence is disable then enable, and if nobody wants to disable then enable would never get called.  Also, I see \"Done\" but doesn\u0027t look like there is a new patchset (3) ?",
+      "parentUuid": "1287b6d2_e1b66640",
+      "range": {
+        "startLine": 68,
+        "startChar": 1,
+        "endLine": 68,
+        "endChar": 15
+      },
+      "revId": "1017cb046f1061aeb444beff5020e87b51882bbb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
