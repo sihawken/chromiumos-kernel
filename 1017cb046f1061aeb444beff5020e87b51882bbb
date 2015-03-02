@@ -22,6 +22,30 @@
       "revId": "1017cb046f1061aeb444beff5020e87b51882bbb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3284bacb_486ad3ed",
+        "filename": "drivers/clk/rockchip/dmc-sync.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1001880
+      },
+      "writtenOn": "2015-03-02T01:05:26Z",
+      "side": 1,
+      "message": "It is the number of times dmc freq has been disabled. I removed the enable in a patch later in the series. I\u0027ll squash this CL with that one.",
+      "parentUuid": "52192e71_b603e6bf",
+      "range": {
+        "startLine": 68,
+        "startChar": 1,
+        "endLine": 68,
+        "endChar": 15
+      },
+      "revId": "1017cb046f1061aeb444beff5020e87b51882bbb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
