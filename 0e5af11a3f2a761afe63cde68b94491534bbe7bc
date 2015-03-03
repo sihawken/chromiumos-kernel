@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "321d9af7_238858ec",
+        "filename": "drivers/base/firmware_class.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 530,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2015-03-03T23:01:47Z",
+      "side": 1,
+      "message": "Extra indent here.",
+      "revId": "0e5af11a3f2a761afe63cde68b94491534bbe7bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
