@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "320f5ab3_eaa8c790",
+        "filename": "drivers/base/firmware_class.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 503,
+      "author": {
+        "id": 1001923
+      },
+      "writtenOn": "2015-03-03T21:12:48Z",
+      "side": 1,
+      "message": "Ah, gotcha.  I just looked that up, makes sense.",
+      "parentUuid": "720552fd_5c4ddd48",
+      "range": {
+        "startLine": 502,
+        "startChar": 0,
+        "endLine": 503,
+        "endChar": 26
+      },
+      "revId": "04669d689386dfa67796f6fafbe7cedabd3084d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b2fb4a33_fe9381d2",
         "filename": "drivers/base/firmware_class.c",
         "patchSetId": 3
@@ -36,6 +60,24 @@
       "writtenOn": "2015-02-27T22:42:02Z",
       "side": 1,
       "message": "static LIST_HEAD(fw_overrides_list);",
+      "revId": "04669d689386dfa67796f6fafbe7cedabd3084d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "320f5ab3_8a402b60",
+        "filename": "drivers/base/firmware_class.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 508,
+      "author": {
+        "id": 1001923
+      },
+      "writtenOn": "2015-03-03T21:12:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b2fb4a33_fe9381d2",
       "revId": "04669d689386dfa67796f6fafbe7cedabd3084d7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -59,6 +101,24 @@
     },
     {
       "key": {
+        "uuid": "b2d42a2f_b9c23bcf",
+        "filename": "drivers/base/firmware_class.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 525,
+      "author": {
+        "id": 1001923
+      },
+      "writtenOn": "2015-03-03T21:12:48Z",
+      "side": 1,
+      "message": "Good idea, that\u0027s a cleaner way to do this.  Thanks",
+      "parentUuid": "32111a43_9ad92d74",
+      "revId": "04669d689386dfa67796f6fafbe7cedabd3084d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "720552fd_9c5c85cb",
         "filename": "drivers/base/firmware_class.c",
         "patchSetId": 3
@@ -70,6 +130,24 @@
       "writtenOn": "2015-02-27T22:42:02Z",
       "side": 1,
       "message": "struct fw_override *override;\n...\nlist_for_each_entry(override, fw_overrides_list, node) {\n    ...\n}",
+      "revId": "04669d689386dfa67796f6fafbe7cedabd3084d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "320f5ab3_0aa43bb1",
+        "filename": "drivers/base/firmware_class.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 533,
+      "author": {
+        "id": 1001923
+      },
+      "writtenOn": "2015-03-03T21:12:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "720552fd_9c5c85cb",
       "revId": "04669d689386dfa67796f6fafbe7cedabd3084d7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -93,6 +171,24 @@
     },
     {
       "key": {
+        "uuid": "92d48638_cd6529ce",
+        "filename": "drivers/base/firmware_class.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 568,
+      "author": {
+        "id": 1001923
+      },
+      "writtenOn": "2015-03-03T21:12:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "720552fd_bc31819f",
+      "revId": "04669d689386dfa67796f6fafbe7cedabd3084d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "720552fd_bcb6216d",
         "filename": "drivers/base/firmware_class.c",
         "patchSetId": 3
@@ -104,6 +200,24 @@
       "writtenOn": "2015-02-27T22:42:02Z",
       "side": 1,
       "message": "list_for_each_entry()",
+      "revId": "04669d689386dfa67796f6fafbe7cedabd3084d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "72e3921f_4c8b7feb",
+        "filename": "drivers/base/firmware_class.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 590,
+      "author": {
+        "id": 1001923
+      },
+      "writtenOn": "2015-03-03T21:12:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "720552fd_bcb6216d",
       "revId": "04669d689386dfa67796f6fafbe7cedabd3084d7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -127,6 +241,24 @@
     },
     {
       "key": {
+        "uuid": "9242c6dc_7d3917a7",
+        "filename": "drivers/base/firmware_class.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 640,
+      "author": {
+        "id": 1001923
+      },
+      "writtenOn": "2015-03-03T21:12:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f20a2213_98d93574",
+      "revId": "04669d689386dfa67796f6fafbe7cedabd3084d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "720552fd_dc17adc6",
         "filename": "drivers/base/firmware_class.c",
         "patchSetId": 3
@@ -138,6 +270,24 @@
       "writtenOn": "2015-02-27T22:42:02Z",
       "side": 1,
       "message": "list_add_tail(\u0026new_override-\u003enode, \u0026fw_overrides_list);",
+      "revId": "04669d689386dfa67796f6fafbe7cedabd3084d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "72e3921f_ac6ae39b",
+        "filename": "drivers/base/firmware_class.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 652,
+      "author": {
+        "id": 1001923
+      },
+      "writtenOn": "2015-03-03T21:12:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "720552fd_dc17adc6",
       "revId": "04669d689386dfa67796f6fafbe7cedabd3084d7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
