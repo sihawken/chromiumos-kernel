@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "321d9af7_c0e4f228",
+        "filename": "drivers/base/firmware_class.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 532,
+      "author": {
+        "id": 1001923
+      },
+      "writtenOn": "2015-03-03T22:32:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "321d9af7_fd944340",
+      "range": {
+        "startLine": 528,
+        "startChar": 0,
+        "endLine": 532,
+        "endChar": 20
+      },
+      "revId": "f3947994a9c743d97416629d9bf1e6a62d7954ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "321d9af7_fd46837c",
         "filename": "drivers/base/firmware_class.c",
         "patchSetId": 4
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "b230aa7f_b9a1fb78",
+        "filename": "drivers/base/firmware_class.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 623,
+      "author": {
+        "id": 1001923
+      },
+      "writtenOn": "2015-03-03T22:32:41Z",
+      "side": 1,
+      "message": "Yeah, I wasn\u0027t sure what the best behavior for removing would be.\n\nThis way, you have to remove each override one-by-one.\n\nThe alternative would be that if you delete the generic (no device specified) override for a given FW maybe it would delete all the device-specific ones too.  That seemed odd though, and might not be what people expect.\n\nI think in practice it won\u0027t probably make too much of a difference because this would most likely get used in a script and it always favors device-specific overrides before generic ones.\n\nDo you think this behavior of \"only delete the exact match\" is there something that you think would be clearer?\n\n(I removed the underscores though)",
+      "parentUuid": "321d9af7_fd46837c",
+      "range": {
+        "startLine": 621,
+        "startChar": 0,
+        "endLine": 623,
+        "endChar": 44
+      },
+      "revId": "f3947994a9c743d97416629d9bf1e6a62d7954ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3282fa51_b28ee02a",
         "filename": "drivers/base/firmware_class.c",
         "patchSetId": 4
@@ -59,6 +107,24 @@
       "writtenOn": "2015-03-03T21:42:02Z",
       "side": 1,
       "message": "No need for parenthesis around override.",
+      "revId": "f3947994a9c743d97416629d9bf1e6a62d7954ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1285f658_513214f6",
+        "filename": "drivers/base/firmware_class.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 1248,
+      "author": {
+        "id": 1001923
+      },
+      "writtenOn": "2015-03-03T22:32:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3282fa51_b28ee02a",
       "revId": "f3947994a9c743d97416629d9bf1e6a62d7954ec",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
