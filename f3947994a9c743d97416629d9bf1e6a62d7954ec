@@ -96,6 +96,30 @@
     },
     {
       "key": {
+        "uuid": "321d9af7_c3d39c04",
+        "filename": "drivers/base/firmware_class.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 623,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2015-03-03T22:59:56Z",
+      "side": 1,
+      "message": "Yes, I think removing only exact match (including exact match with empty device name) will be the least confusing behavior.",
+      "parentUuid": "b230aa7f_b9a1fb78",
+      "range": {
+        "startLine": 621,
+        "startChar": 0,
+        "endLine": 623,
+        "endChar": 44
+      },
+      "revId": "f3947994a9c743d97416629d9bf1e6a62d7954ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3282fa51_b28ee02a",
         "filename": "drivers/base/firmware_class.c",
         "patchSetId": 4
