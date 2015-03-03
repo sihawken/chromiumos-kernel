@@ -70,6 +70,30 @@
       "revId": "a1f884a5a08093ce6a9cab2834f095357325d986",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d2bd1ee7_773270f6",
+        "filename": "sound/soc/img/img-spdif-out.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 231,
+      "author": {
+        "id": 1117670
+      },
+      "writtenOn": "2015-03-03T17:15:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "92f6464a_a6adec69",
+      "range": {
+        "startLine": 219,
+        "startChar": 0,
+        "endLine": 231,
+        "endChar": 43
+      },
+      "revId": "a1f884a5a08093ce6a9cab2834f095357325d986",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
