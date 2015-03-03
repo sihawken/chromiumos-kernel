@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "321d9af7_fd944340",
+        "filename": "drivers/base/firmware_class.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 532,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2015-03-03T21:42:02Z",
+      "side": 1,
+      "message": "If you do not reset the override-\u003edevice_name to NULL and leave it as empty string when you register new override you should be able to say:\n\nif (!strcmp(override-\u003eold_name, fw_name) \u0026\u0026\n    (!device_name || !strcmp(device_name, override-\u003edevice_name))\n        return override;",
+      "range": {
+        "startLine": 528,
+        "startChar": 0,
+        "endLine": 532,
+        "endChar": 20
+      },
+      "revId": "f3947994a9c743d97416629d9bf1e6a62d7954ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "321d9af7_fd46837c",
+        "filename": "drivers/base/firmware_class.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 623,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2015-03-03T21:42:02Z",
+      "side": 1,
+      "message": "Hmm, if we want to clear _all_ overrides for given firmware name if device name is not specified you need to loop in _delete_fw_override.\n\nBy the way, can we drop leading underscores from the new function names?",
+      "range": {
+        "startLine": 621,
+        "startChar": 0,
+        "endLine": 623,
+        "endChar": 44
+      },
+      "revId": "f3947994a9c743d97416629d9bf1e6a62d7954ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3282fa51_b28ee02a",
+        "filename": "drivers/base/firmware_class.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 1248,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2015-03-03T21:42:02Z",
+      "side": 1,
+      "message": "No need for parenthesis around override.",
+      "revId": "f3947994a9c743d97416629d9bf1e6a62d7954ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
