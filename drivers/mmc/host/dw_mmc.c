@@ -348,8 +348,9 @@ static u32 dw_mci_prep_stop_abort(struct dw_mci *host, struct mmc_command *cmd)
 	return cmdr;
 }
 
-static void dw_mci_wait_while_busy(struct dw_mci *host, u32 cmd_flags)
+static int dw_mci_wait_while_busy(struct dw_mci *host, u32 cmd_flags)
 {
+	int ret = 0;
 	unsigned long timeout = jiffies + msecs_to_jiffies(500);
 
 	/*
@@ -366,11 +367,14 @@ static void dw_mci_wait_while_busy(struct dw_mci *host, u32 cmd_flags)
 			if (time_after(jiffies, timeout)) {
 				/* Command will fail; we'll pass error then */
 				dev_err(host->dev, "Busy; trying anyway\n");
+				ret = -EBUSY;
 				break;
 			}
 			udelay(10);
 		}
 	}
+
+	return ret;
 }
 
 static void dw_mci_start_command(struct dw_mci *host,
@@ -830,7 +834,11 @@ static void mci_send_cmd(struct dw_mci_slot *slot, u32 cmd, u32 arg)
 
 	mci_writel(host, CMDARG, arg);
 	wmb();
-	dw_mci_wait_while_busy(host, cmd);
+	while (dw_mci_wait_while_busy(host, cmd) < 0) {
+		/* Reset our state machine if data busy */
+		dw_mci_ctrl_reset(slot->host, SDMMC_CTRL_ALL_RESET_FLAGS);
+	}
+
 	mci_writel(host, CMD, SDMMC_CMD_START | cmd);
 
 	while (time_before(jiffies, timeout)) {
