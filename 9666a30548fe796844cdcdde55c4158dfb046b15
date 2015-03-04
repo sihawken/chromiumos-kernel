@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "52f84efa_5bd763e5",
+        "filename": "drivers/devfreq/rockchip/rk3288_dmc.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 306,
+      "author": {
+        "id": 1000153
+      },
+      "writtenOn": "2015-03-04T04:37:55Z",
+      "side": 1,
+      "message": "It looks like we\u0027re doing this 3 times unconditionally, I think we should move these cpu_hotplug_{dis,en}able() functions outside of the loop.",
+      "range": {
+        "startLine": 306,
+        "startChar": 2,
+        "endLine": 306,
+        "endChar": 24
+      },
+      "revId": "9666a30548fe796844cdcdde55c4158dfb046b15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
