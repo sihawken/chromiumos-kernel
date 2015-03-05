@@ -603,8 +603,8 @@ static int __i915_drm_thaw(struct drm_device *dev, bool restore_gtt_mappings)
 	intel_init_power_well(dev);
 
 	if (IS_VALLEYVIEW(dev)) {
-		vlv_set_power_well(dev_priv, 0xcfcf);
-		vlv_set_power_well(dev_priv, 0xf);
+		vlv_set_power_well(dev_priv, 0xccc0);
+		vlv_set_power_well(dev_priv, 0x0);
 	}
 
 	i915_restore_state(dev);
