@@ -67,5 +67,3 @@ int str2hex(char *str)
 }
 
 #endif /* _UCCP420WLAN_UTILS_H */
-
-/* EOF */

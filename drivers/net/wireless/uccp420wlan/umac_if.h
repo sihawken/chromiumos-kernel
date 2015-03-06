@@ -258,6 +258,3 @@ extern void uccp420wlan_lmac_if_deinit(void);
 extern void uccp420_lmac_if_free_outstnding(void);
 
 #endif /* _UCCP420WLAN_UMAC_IF_H_ */
-
-/* EOF */
-

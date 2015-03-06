@@ -564,5 +564,3 @@ static inline bool is_bufferable_mgmt_frame(struct ieee80211_hdr *hdr)
 	return false;
 }
 #endif /* _UCCP420WLAN_CORE_H_ */
-
-/* EOF */

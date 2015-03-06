@@ -83,5 +83,3 @@ void _uccp420wlan_80211if_exit(void);
 #endif /* __cplusplus */
 
 #endif /* _UCCP420WLAN_HAL_loopback_H_ */
-
-/* EOF */

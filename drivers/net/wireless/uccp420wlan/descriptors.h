@@ -47,4 +47,3 @@
 #define NUM_RX_BUFS_12K		16
 
 #endif /* _UCCP420WLAN_DESCRIPTOR_H_ */
-/* EOF */

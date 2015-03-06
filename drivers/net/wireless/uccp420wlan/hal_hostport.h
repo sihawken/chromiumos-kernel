@@ -248,5 +248,3 @@ int reset_hal_params(void);
 #endif /* __cplusplus */
 
 #endif /* _UCCP420WLAN_HAL_HOSTPORT_H_ */
-
-/* EOF */

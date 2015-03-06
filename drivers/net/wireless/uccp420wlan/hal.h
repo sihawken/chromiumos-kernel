@@ -53,5 +53,3 @@ struct hal_ops_tag {
 
 extern struct hal_ops_tag hal_ops;
 #endif /* _UCCP420WLAN_HAL_H_ */
-
-/* EOF */

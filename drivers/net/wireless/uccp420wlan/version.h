@@ -18,5 +18,3 @@
 #define UCCP_DRIVER_VERSION "4_4_5"
 #endif /* _UCCP420WLAN_VERSION_H */
 
-/* EOF */
-
