@@ -147,12 +147,11 @@ int s5p_mfc_init_fw(struct s5p_mfc_dev *dev)
 	int ret;
 
 	mfc_debug(2, "Will now wait for completion of firmware transfer\n");
-	if (s5p_mfc_wait_for_done_dev(dev, S5P_MFC_R2H_CMD_FW_STATUS_RET)) {
+	if (s5p_mfc_wait_for_done_dev(dev)) {
 		mfc_err("Failed to load firmware\n");
 		s5p_mfc_ctrl_ops_call(dev, reset, dev);
 		return -EIO;
 	}
-	s5p_mfc_clean_dev_int_flags(dev);
 	/* Lock the HW before issuing sys_init command */
 	set_bit(0, &dev->hw_lock);
 	/* 4. Initialize firmware */
@@ -163,12 +162,11 @@ int s5p_mfc_init_fw(struct s5p_mfc_dev *dev)
 		return ret;
 	}
 	mfc_debug(2, "Ok, now will write a command to init the system\n");
-	if (s5p_mfc_wait_for_done_dev(dev, S5P_MFC_R2H_CMD_SYS_INIT_RET)) {
+	if (s5p_mfc_wait_for_done_dev(dev)) {
 		mfc_err("Failed to load firmware\n");
 		s5p_mfc_ctrl_ops_call(dev, reset, dev);
 		return -EIO;
 	}
-	dev->int_cond = 0;
 	if (dev->int_err != 0 || dev->int_type !=
 					S5P_MFC_R2H_CMD_SYS_INIT_RET) {
 		/* Failure. */
@@ -198,7 +196,6 @@ int s5p_mfc_sleep(struct s5p_mfc_dev *dev)
 
 	mfc_debug_enter();
 	s5p_mfc_clock_on(dev);
-	s5p_mfc_clean_dev_int_flags(dev);
 	/* Lock the HW before issuing sleep command */
 	set_bit(0, &dev->hw_lock);
 	ret = s5p_mfc_hw_call(dev->mfc_cmds, sleep_cmd, dev);
@@ -206,12 +203,11 @@ int s5p_mfc_sleep(struct s5p_mfc_dev *dev)
 		mfc_err("Failed to send command to MFC - timeout\n");
 		return ret;
 	}
-	if (s5p_mfc_wait_for_done_dev(dev, S5P_MFC_R2H_CMD_SLEEP_RET)) {
+	if (s5p_mfc_wait_for_done_dev(dev)) {
 		mfc_err("Failed to sleep\n");
 		return -EIO;
 	}
 	s5p_mfc_clock_off(dev);
-	dev->int_cond = 0;
 	if (dev->int_err != 0 || dev->int_type !=
 						S5P_MFC_R2H_CMD_SLEEP_RET) {
 		/* Failure. */
@@ -244,8 +240,7 @@ int s5p_mfc_open_mfc_inst(struct s5p_mfc_dev *dev, struct s5p_mfc_ctx *ctx)
 	}
 
 	s5p_mfc_try_ctx(ctx);
-	if (s5p_mfc_wait_for_done_ctx(ctx,
-		S5P_MFC_R2H_CMD_OPEN_INSTANCE_RET, 0)) {
+	if (s5p_mfc_wait_for_done_ctx(ctx)) {
 		/* Error or timeout */
 		mfc_err("Error getting instance from hardware\n");
 		ret = -EIO;
@@ -272,8 +267,7 @@ void s5p_mfc_close_mfc_inst(struct s5p_mfc_dev *dev, struct s5p_mfc_ctx *ctx)
 		ctx->state = MFCINST_RETURN_INST;
 		s5p_mfc_try_ctx(ctx);
 		/* Wait until instance is returned or timeout occurred */
-		if (s5p_mfc_wait_for_done_ctx(ctx,
-				S5P_MFC_R2H_CMD_CLOSE_INSTANCE_RET, 0)) {
+		if (s5p_mfc_wait_for_done_ctx(ctx)) {
 			mfc_err("Err returning instance\n");
 			error = true;
 		}

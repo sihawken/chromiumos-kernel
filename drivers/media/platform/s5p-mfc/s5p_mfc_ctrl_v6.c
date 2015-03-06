@@ -95,7 +95,6 @@ static int s5p_mfc_init_hw_v6(struct s5p_mfc_dev *dev)
 	/* Lock the HW before starting the RISC */
 	set_bit(0, &dev->hw_lock);
 	/* 2. Release reset signal to the RISC */
-	s5p_mfc_clean_dev_int_flags(dev);
 	mfc_write(dev, 0x1, S5P_FIMV_RISC_ON_V6);
 
 	ret = s5p_mfc_init_fw(dev);
@@ -122,7 +121,7 @@ static int s5p_mfc_wait_wakeup_v8(struct s5p_mfc_dev *dev)
 	/* Release reset signal to the RISC */
 	mfc_write(dev, 0x1, S5P_FIMV_RISC_ON_V6);
 
-	if (s5p_mfc_wait_for_done_dev(dev, S5P_MFC_R2H_CMD_FW_STATUS_RET)) {
+	if (s5p_mfc_wait_for_done_dev(dev)) {
 		mfc_err("Failed to reset MFCV8\n");
 		return -EIO;
 	}
@@ -135,7 +134,7 @@ static int s5p_mfc_wait_wakeup_v8(struct s5p_mfc_dev *dev)
 		return ret;
 	}
 
-	if (s5p_mfc_wait_for_done_dev(dev, S5P_MFC_R2H_CMD_WAKEUP_RET)) {
+	if (s5p_mfc_wait_for_done_dev(dev)) {
 		mfc_err("Failed to wakeup MFC\n");
 		return -EIO;
 	}
@@ -158,7 +157,7 @@ static int s5p_mfc_wait_wakeup_v6(struct s5p_mfc_dev *dev)
 	/* Release reset signal to the RISC */
 	mfc_write(dev, 0x1, S5P_FIMV_RISC_ON_V6);
 
-	if (s5p_mfc_wait_for_done_dev(dev, S5P_MFC_R2H_CMD_WAKEUP_RET)) {
+	if (s5p_mfc_wait_for_done_dev(dev)) {
 		mfc_err("Failed to wakeup MFC\n");
 		return -EIO;
 	}
@@ -183,9 +182,7 @@ static int s5p_mfc_wakeup_v6(struct s5p_mfc_dev *dev)
 	mfc_debug(2, "Done MFC reset..\n");
 	/* 1. Set DRAM base Addr */
 	s5p_mfc_init_memctrl_v6(dev);
-	/* 2. Initialize registers of channel I/F */
-	s5p_mfc_clean_dev_int_flags(dev);
-	/* 3. Send MFC wakeup command and wait for completion*/
+	/* 2. Send MFC wakeup command and wait for completion*/
 	if (IS_MFCV8(dev))
 		ret = s5p_mfc_wait_wakeup_v8(dev);
 	else
@@ -195,7 +192,6 @@ static int s5p_mfc_wakeup_v6(struct s5p_mfc_dev *dev)
 	if (ret)
 		return ret;
 
-	dev->int_cond = 0;
 	if (dev->int_err != 0 || dev->int_type !=
 						S5P_MFC_R2H_CMD_WAKEUP_RET) {
 		/* Failure. */
