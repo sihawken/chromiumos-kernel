@@ -1094,14 +1094,14 @@ ath10k_wmi_op_gen_mgmt_tx(struct ath10k *ar, struct sk_buff *msdu)
 	memcpy(cmd->buf, msdu->data, msdu->len);
 
 	/*
-	 * When JETSTREAM_DEBUG=1, the driver uses ATH10K_DBG_MGMT bit to enable
+	 * When JETSTREAM_DEBUG is defined, use ATH10K_DBG_MGMT bit to enable
 	 * debug messages showing mgmt frame TX instead of ATH10K_DBG_WMI. This
 	 * allows the use of ATH10K_DBG_WMI without seeing all the beacon debug
 	 * messages. If the beacon messages are needed, use ATH10K_DBG_MGMT.
 	 * This change has no effect unless ATH10K_DBG_MGMT or ATH10K_DBG_WMI
 	 * are enabled for debugging.
 	 */
-#if JETSTREAM_DEBUG
+#if defined(JETSTREAM_DEBUG)
 	ath10k_dbg(ar, ATH10K_DBG_MGMT, "wmi mgmt tx skb %p len %d ftype %02x stype %02x\n",
 		   msdu, skb->len, fc & IEEE80211_FCTL_FTYPE,
 		   fc & IEEE80211_FCTL_STYPE);
@@ -1305,11 +1305,17 @@ int ath10k_wmi_event_scan(struct ath10k *ar, struct sk_buff *skb)
 
 	spin_lock_bh(&ar->data_lock);
 
+	/*
+	 * When JETSTREAM_DEBUG is defined eliminate this message
+	 * to avoid spamming the log
+	 */
+#if !defined(JETSTREAM_DEBUG)
 	ath10k_dbg(ar, ATH10K_DBG_WMI,
 		   "scan event %s type %d reason %d freq %d req_id %d scan_id %d vdev_id %d state %s (%d)\n",
 		   ath10k_wmi_event_scan_type_str(event_type, reason),
 		   event_type, reason, freq, req_id, scan_id, vdev_id,
 		   ath10k_scan_state_str(ar->scan.state), ar->scan.state);
+#endif
 
 	switch (event_type) {
 	case WMI_SCAN_EVENT_STARTED:
@@ -1672,10 +1678,16 @@ void ath10k_wmi_event_chan_info(struct ath10k *ar, struct sk_buff *skb)
 	rx_clear_count = __le32_to_cpu(arg.rx_clear_count);
 	cycle_count = __le32_to_cpu(arg.cycle_count);
 
+	/*
+	 * When JETSTREAM_DEBUG is defined eliminate this message
+	 * to avoid spamming the log
+	 */
+#if !defined(JETSTREAM_DEBUG)
 	ath10k_dbg(ar, ATH10K_DBG_WMI,
 		   "chan info err_code %d freq %d cmd_flags %d noise_floor %d rx_clear_count %d cycle_count %d\n",
 		   err_code, freq, cmd_flags, noise_floor, rx_clear_count,
 		   cycle_count);
+#endif
 
 	spin_lock_bh(&ar->data_lock);
 
@@ -1727,8 +1739,14 @@ void ath10k_wmi_event_echo(struct ath10k *ar, struct sk_buff *skb)
 
 int ath10k_wmi_event_debug_mesg(struct ath10k *ar, struct sk_buff *skb)
 {
+	/*
+	 * When JETSTREAM_DEBUG is defined eliminate this message
+	 * to avoid spamming the log
+	 */
+#if !defined(JETSTREAM_DEBUG)
 	ath10k_dbg(ar, ATH10K_DBG_WMI, "wmi event debug mesg len %d\n",
 		   skb->len);
+#endif
 
 	trace_ath10k_wmi_dbglog(ar, skb->data, skb->len);
 
