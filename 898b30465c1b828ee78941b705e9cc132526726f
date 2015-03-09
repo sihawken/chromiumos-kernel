@@ -16,6 +16,24 @@
       "revId": "898b30465c1b828ee78941b705e9cc132526726f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f764d49b_c80baf55",
+        "filename": "arch/x86/kernel/alt-syscall.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1002124
+      },
+      "writtenOn": "2015-03-09T15:59:55Z",
+      "side": 1,
+      "message": "I see the usage in the following patch.",
+      "parentUuid": "1785e858_d1fcc4f5",
+      "revId": "898b30465c1b828ee78941b705e9cc132526726f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
