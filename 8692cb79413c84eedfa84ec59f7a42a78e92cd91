@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "fc583943_ee085b2a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-03-10T18:00:51Z",
+      "side": 1,
+      "message": "hw_lock should be actually called hw_in_use or hw_running. It is just a flag (not even a lock) which means that hardware was programmed and we are waiting for interrupt from it signaling completion. It is cleared in interrupt or timeout watchdog work and it should be set before any command is submitted to the hardware.",
+      "parentUuid": "377cac56_280a2f1f",
+      "revId": "8692cb79413c84eedfa84ec59f7a42a78e92cd91",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3c59f173_6335d00a",
         "filename": "drivers/media/platform/s5p-mfc/s5p_mfc_ctrl.c",
         "patchSetId": 1
@@ -36,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "fc583943_ce059710",
+        "filename": "drivers/media/platform/s5p-mfc/s5p_mfc_ctrl.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 200,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-03-10T18:00:51Z",
+      "side": 1,
+      "message": "Good point, I had the same idea, but I think this should be done in a separate patch. As for enter_suspend, I haven\u0027t really investigated this, just tried to follow existing behavior. This driver still needs quite a lot of clean-up even after my patches...",
+      "parentUuid": "3c59f173_6335d00a",
+      "revId": "8692cb79413c84eedfa84ec59f7a42a78e92cd91",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3c59f173_c32f7c8c",
         "filename": "drivers/media/platform/s5p-mfc/s5p_mfc_ctrl_v5.c",
         "patchSetId": 1
@@ -47,6 +83,24 @@
       "writtenOn": "2015-03-10T12:57:33Z",
       "side": 1,
       "message": "Move to line 142 because line 155 waits for S5P_MFC_R2H_CMD_WAKEUP_RET?",
+      "revId": "8692cb79413c84eedfa84ec59f7a42a78e92cd91",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3c59f173_e35d60fd",
+        "filename": "drivers/media/platform/s5p-mfc/s5p_mfc_ctrl_v5.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-03-10T18:00:51Z",
+      "side": 1,
+      "message": "Good point.",
+      "parentUuid": "3c59f173_c32f7c8c",
       "revId": "8692cb79413c84eedfa84ec59f7a42a78e92cd91",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
