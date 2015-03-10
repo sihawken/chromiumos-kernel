@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "377cac56_280a2f1f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-03-10T12:57:33Z",
+      "side": 1,
+      "message": "I\u0027m not familiar with mfc driver. Can you explain when hw_lock is required? I cannot know without looking at when it\u0027s cleared.",
+      "revId": "8692cb79413c84eedfa84ec59f7a42a78e92cd91",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3c59f173_6335d00a",
+        "filename": "drivers/media/platform/s5p-mfc/s5p_mfc_ctrl.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 200,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-03-10T12:57:33Z",
+      "side": 1,
+      "message": "Change clear_bit(0, \u0026dev-\u003ehw_lock) to WARN_ON(test_and_clear_bit(0, \u0026dev-\u003ehw_lock) \u003d\u003d 0) in line 734 of s5p_mfc.c? Other switch cases there do it. And if this happens again, we\u0027ll see it in the log.\n\nBy the way, line 735 of s5p_mfc.c clears enter_suspend. It seems enter_suspend is not ever set?",
+      "revId": "8692cb79413c84eedfa84ec59f7a42a78e92cd91",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3c59f173_c32f7c8c",
+        "filename": "drivers/media/platform/s5p-mfc/s5p_mfc_ctrl_v5.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-03-10T12:57:33Z",
+      "side": 1,
+      "message": "Move to line 142 because line 155 waits for S5P_MFC_R2H_CMD_WAKEUP_RET?",
+      "revId": "8692cb79413c84eedfa84ec59f7a42a78e92cd91",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
