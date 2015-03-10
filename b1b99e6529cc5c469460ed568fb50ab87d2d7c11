@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fc583943_4b0ab9a5",
+        "filename": "drivers/media/platform/s5p-mfc/s5p_mfc_dec.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 433,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-03-10T08:38:30Z",
+      "side": 1,
+      "message": "It looks like vb2_is_streaming(\u0026ctx-\u003evq_dst) check should be also be here? Same for vq_src if that\u0027s the case.",
+      "revId": "b1b99e6529cc5c469460ed568fb50ab87d2d7c11",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
