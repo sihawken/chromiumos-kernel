@@ -2453,7 +2453,7 @@ CONFIG_NLS_ISO8859_1=y
 # printk and dmesg options
 #
 # CONFIG_PRINTK_TIME is not set
-CONFIG_DEFAULT_MESSAGE_LOGLEVEL=4
+CONFIG_DEFAULT_MESSAGE_LOGLEVEL=7
 # CONFIG_DYNAMIC_DEBUG is not set
 
 #
@@ -2482,7 +2482,7 @@ CONFIG_DEBUG_MEMORY_INIT=y
 # Debug Lockups and Hangs
 #
 # CONFIG_PANIC_ON_OOPS is not set
-CONFIG_PANIC_ON_OOPS_VALUE=0
+CONFIG_PANIC_ON_OOPS_VALUE=1
 
 #
 # Lock Debugging (spinlocks, mutexes, etc...)
