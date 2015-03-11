@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "dc2ff56e_671ab21e",
+        "filename": "drivers/media/platform/s5p-mfc/s5p_mfc_opr.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 197,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-03-11T08:00:51Z",
+      "side": 1,
+      "message": "Yes, if an interrupt will not happen then the watchdog timer will kick in and clean everything up. It should indeed be documented somewhere though.",
+      "parentUuid": "9c8add9d_605e0cc3",
+      "revId": "0a84dc2879ceebfbeca5c30be91a8ce2faf610f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9c8add9d_c05440a7",
         "filename": "drivers/media/platform/s5p-mfc/s5p_mfc_opr.c",
         "patchSetId": 1
@@ -36,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "3c4ad142_f571f28f",
+        "filename": "drivers/media/platform/s5p-mfc/s5p_mfc_opr.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 212,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-03-11T08:00:51Z",
+      "side": 1,
+      "message": "Correct. Will fix.",
+      "parentUuid": "9c8add9d_c05440a7",
+      "revId": "0a84dc2879ceebfbeca5c30be91a8ce2faf610f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3c4ad142_f2a0281f",
         "filename": "drivers/media/platform/s5p-mfc/s5p_mfc_opr.c",
         "patchSetId": 1
@@ -47,6 +83,24 @@
       "writtenOn": "2015-03-11T06:08:37Z",
       "side": 1,
       "message": "I\u0027m not familiar with wait queue. If no one is waiting on ctx-\u003equeue or dev-\u003equeue, is that OK? Or do we guarantee the queue is being waited on?\n\nCan you explain where is the corresponding s5p_mfc_wait_for_done_ctx and s5p_mfc_wait_for_done_dev for line 209 and line 226? Thanks.",
+      "revId": "0a84dc2879ceebfbeca5c30be91a8ce2faf610f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9c381db2_ad6d5d89",
+        "filename": "drivers/media/platform/s5p-mfc/s5p_mfc_opr.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 226,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-03-11T08:00:51Z",
+      "side": 1,
+      "message": "It is okay if nobody was waiting. The waitqueue itself doesn\u0027t do anything about waiters that start waiting already after waking the queue up, but the waiting code uses wait_event_*(), which in addition checks for a flag, before starting waiting and on every wake-up, so this particular case is handled fine, because the context will not get rescheduled with state set to MFCINST_ERROR and the flag will not get cleared. Other cases are racy in current implementation, though and that\u0027s why further patch reworks the code to avoid race conditions.\n\nAs for what exactly this is supposed to wake up, this is still a good question. I just replicated the behavior of the error interrupt to not introduce too many differences. In fact there is no s5p_mfc_wait_for_done_dev() that could be waiting for anything context-related, just for init/pm context-less commands, so the call to s5p_mfc_wake_up_dev() could be dropped.\n\nAs for s5p_mfc_wait_for_done_ctx(), there multiple places where the code waits for the hardware to complete scheduled work:\n- g_fmt,\n- stop_streaming,\n- open_mfc_inst,\n- close_mfc_inst,\n- decoder reqbufs on CAPTURE (although this one is disputable),\n- encoder g_ctrl with V4L2_CID_MIN_BUFFERS_FOR_OUTPUT,\n- encoder start_streaming (although this one is disputable too).",
+      "parentUuid": "3c4ad142_f2a0281f",
       "revId": "0a84dc2879ceebfbeca5c30be91a8ce2faf610f7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
