@@ -229,6 +229,24 @@
     },
     {
       "key": {
+        "uuid": "41595e72_ba2a71aa",
+        "filename": "drivers/net/ethernet/atheros/nss-gmac/include/msm_nss_gmac.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 187,
+      "author": {
+        "id": 1123875
+      },
+      "writtenOn": "2015-03-11T19:45:36Z",
+      "side": 1,
+      "message": "Will rework this",
+      "parentUuid": "3c69e806_d59d7c46",
+      "revId": "f272ccfa42c5a357291ff414aecaade106cdc535",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3c69e806_755bc8ee",
         "filename": "drivers/net/ethernet/atheros/nss-gmac/include/msm_nss_gmac.h",
         "patchSetId": 2
@@ -240,6 +258,24 @@
       "writtenOn": "2015-02-14T01:40:42Z",
       "side": 1,
       "message": "Comment isn\u0027t useful. Need better description of what \"depth\" means. My advice is write a multi-line comment BEFORE the PCS_QSGMII_DEPTH definitions which describes what HW the #defs are used with.",
+      "revId": "f272ccfa42c5a357291ff414aecaade106cdc535",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "814d16b1_bc40a1c1",
+        "filename": "drivers/net/ethernet/atheros/nss-gmac/include/msm_nss_gmac.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 189,
+      "author": {
+        "id": 1123875
+      },
+      "writtenOn": "2015-03-11T19:45:36Z",
+      "side": 1,
+      "message": "We will rework these once we get feedback from silicon team. This is what we have in datasheet now",
+      "parentUuid": "3c69e806_755bc8ee",
       "revId": "f272ccfa42c5a357291ff414aecaade106cdc535",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -403,6 +439,24 @@
     },
     {
       "key": {
+        "uuid": "21338a21_61cb169e",
+        "filename": "drivers/net/ethernet/atheros/nss-gmac/include/nss_gmac_dev.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 272,
+      "author": {
+        "id": 1123875
+      },
+      "writtenOn": "2015-03-11T19:45:36Z",
+      "side": 1,
+      "message": "Will fix this",
+      "parentUuid": "9620f5df_683943ff",
+      "revId": "f272ccfa42c5a357291ff414aecaade106cdc535",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "76daa134_82255ce0",
         "filename": "drivers/net/ethernet/atheros/nss-gmac/include/nss_gmac_network_interface.h",
         "patchSetId": 2
@@ -525,6 +579,24 @@
     },
     {
       "key": {
+        "uuid": "41307e12_e2ff262e",
+        "filename": "drivers/net/ethernet/atheros/nss-gmac/nss_gmac_init.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 223,
+      "author": {
+        "id": 1123875
+      },
+      "writtenOn": "2015-03-11T19:45:36Z",
+      "side": 1,
+      "message": "We don\u0027t do similar thing in performance path, we can fix this one here",
+      "parentUuid": "16c24557_546a2cd7",
+      "revId": "f272ccfa42c5a357291ff414aecaade106cdc535",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "963d554f_a0945a55",
         "filename": "drivers/net/ethernet/atheros/nss-gmac/nss_gmac_tx_rx_offload.c",
         "patchSetId": 2
@@ -641,6 +713,24 @@
       "writtenOn": "2015-02-14T01:40:42Z",
       "side": 1,
       "message": "remove \"inline\". gcc can figure this out.",
+      "revId": "f272ccfa42c5a357291ff414aecaade106cdc535",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "013a06f6_8041f6f8",
+        "filename": "drivers/net/ethernet/atheros/nss-gmac/nss_gmac_tx_rx_offload.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 222,
+      "author": {
+        "id": 1123875
+      },
+      "writtenOn": "2015-03-11T19:45:36Z",
+      "side": 1,
+      "message": "Will do",
+      "parentUuid": "16fc05c4_c40a9ecb",
       "revId": "f272ccfa42c5a357291ff414aecaade106cdc535",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -944,6 +1034,24 @@
     },
     {
       "key": {
+        "uuid": "c1ae2e65_a67dc698",
+        "filename": "drivers/net/ethernet/atheros/nss-gmac/nss_gmac_tx_rx_offload.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 387,
+      "author": {
+        "id": 1123875
+      },
+      "writtenOn": "2015-03-11T19:45:36Z",
+      "side": 1,
+      "message": "I can put a descripion of how the data plane works",
+      "parentUuid": "2bab6058_459f2ad2",
+      "revId": "f272ccfa42c5a357291ff414aecaade106cdc535",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "cb2f24b4_02ffaa30",
         "filename": "drivers/net/ethernet/atheros/nss-gmac/nss_gmac_tx_rx_offload.c",
         "patchSetId": 2
@@ -1025,6 +1133,24 @@
       "writtenOn": "2015-02-14T01:40:42Z",
       "side": 1,
       "message": "Are stats updated BEFORE gmacdev declared \"!GMAC_UP\"? I don\u0027t want to lose \"trailing\" stats that might get reported after the link is brought down.",
+      "revId": "f272ccfa42c5a357291ff414aecaade106cdc535",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "41307e12_e2b44666",
+        "filename": "drivers/net/ethernet/atheros/nss-gmac/nss_gmac_tx_rx_offload.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 556,
+      "author": {
+        "id": 1123875
+      },
+      "writtenOn": "2015-03-11T19:45:36Z",
+      "side": 1,
+      "message": "We gmac in nss-fw is down, it will still generate stats but with 0 content, so don\u0027t need to do the work",
+      "parentUuid": "6b3e38ec_1f53832c",
       "revId": "f272ccfa42c5a357291ff414aecaade106cdc535",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -1328,6 +1454,24 @@
     },
     {
       "key": {
+        "uuid": "215c6a63_99685bf4",
+        "filename": "drivers/net/ethernet/atheros/nss-gmac/nss_gmac_tx_rx_offload.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 895,
+      "author": {
+        "id": 1123875
+      },
+      "writtenOn": "2015-03-11T19:45:36Z",
+      "side": 1,
+      "message": "Will fix this",
+      "parentUuid": "ab3af0c2_37cda0bd",
+      "revId": "f272ccfa42c5a357291ff414aecaade106cdc535",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ab63d0f0_4927612a",
         "filename": "drivers/net/ethernet/atheros/nss-gmac/nss_gmac_tx_rx_offload.c",
         "patchSetId": 2
@@ -1601,6 +1745,24 @@
       "writtenOn": "2015-02-14T01:40:42Z",
       "side": 1,
       "message": "Doesn\u0027t check _CLOSING state.\n\nHow should the code calling this handle \"well, it\u0027s technically still open but won\u0027t be in a few microseconds\"?",
+      "revId": "f272ccfa42c5a357291ff414aecaade106cdc535",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c16c6e17_16c1bc7f",
+        "filename": "drivers/net/ethernet/atheros/nss-gmac/nss_gmac_tx_rx_offload.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1071,
+      "author": {
+        "id": 1123875
+      },
+      "writtenOn": "2015-03-11T19:45:36Z",
+      "side": 1,
+      "message": "For the CLOSING state, will implement and push later",
+      "parentUuid": "0b4dbcae_5f3d0f59",
       "revId": "f272ccfa42c5a357291ff414aecaade106cdc535",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
