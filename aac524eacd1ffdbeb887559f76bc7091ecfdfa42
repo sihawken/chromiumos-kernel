@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1c36edc7_a9955d12",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1115074
+      },
+      "writtenOn": "2015-03-11T05:40:01Z",
+      "side": 1,
+      "message": "Please add (cherry picked from commit \u003csha\u003e) and (source: \u003csource_repo_url\u003e) lines.",
+      "revId": "aac524eacd1ffdbeb887559f76bc7091ecfdfa42",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1c36edc7_89909923",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1115074
+      },
+      "writtenOn": "2015-03-11T05:40:01Z",
+      "side": 1,
+      "message": "BUG\u003dchrome-os-partner:37421",
+      "revId": "aac524eacd1ffdbeb887559f76bc7091ecfdfa42",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
