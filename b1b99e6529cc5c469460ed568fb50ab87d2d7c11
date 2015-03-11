@@ -34,6 +34,24 @@
       "revId": "b1b99e6529cc5c469460ed568fb50ab87d2d7c11",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3c4ad142_d2c6c495",
+        "filename": "drivers/media/platform/s5p-mfc/s5p_mfc_dec.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 433,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-03-11T01:30:52Z",
+      "side": 1,
+      "message": "I see. So if OUTPUT is busy (vb2_is_busy\u003d\u003dtrue), we can still change the format of CAPTURE? I\u0027m trying to understand why vb2_is_streaming has to check both and vb2_is_busy only checks one.",
+      "parentUuid": "377cac56_688997ef",
+      "revId": "b1b99e6529cc5c469460ed568fb50ab87d2d7c11",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
