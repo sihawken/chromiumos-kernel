@@ -104,6 +104,24 @@
       "revId": "0a84dc2879ceebfbeca5c30be91a8ce2faf610f7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c1fb8e32_21b9c8de",
+        "filename": "drivers/media/platform/s5p-mfc/s5p_mfc_opr.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 226,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-03-11T15:07:59Z",
+      "side": 1,
+      "message": "I see. Your explanation is very clear. Thanks.",
+      "parentUuid": "9c381db2_ad6d5d89",
+      "revId": "0a84dc2879ceebfbeca5c30be91a8ce2faf610f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
