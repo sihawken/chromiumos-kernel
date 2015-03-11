@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9c8add9d_605e0cc3",
+        "filename": "drivers/media/platform/s5p-mfc/s5p_mfc_opr.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 197,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-03-11T06:08:37Z",
+      "side": 1,
+      "message": "Do we guarantee an interrupt will happen and hw_lock will be cleared? Please find a place to document where hw_lock is cleared.",
+      "revId": "0a84dc2879ceebfbeca5c30be91a8ce2faf610f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9c8add9d_c05440a7",
+        "filename": "drivers/media/platform/s5p-mfc/s5p_mfc_opr.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 212,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-03-11T06:08:37Z",
+      "side": 1,
+      "message": "irqlock is only required for s5p_mfc_fatal_error. Right? Move to before s5p_mfc_wake_up_dev.",
+      "revId": "0a84dc2879ceebfbeca5c30be91a8ce2faf610f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3c4ad142_f2a0281f",
+        "filename": "drivers/media/platform/s5p-mfc/s5p_mfc_opr.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 226,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-03-11T06:08:37Z",
+      "side": 1,
+      "message": "I\u0027m not familiar with wait queue. If no one is waiting on ctx-\u003equeue or dev-\u003equeue, is that OK? Or do we guarantee the queue is being waited on?\n\nCan you explain where is the corresponding s5p_mfc_wait_for_done_ctx and s5p_mfc_wait_for_done_dev for line 209 and line 226? Thanks.",
+      "revId": "0a84dc2879ceebfbeca5c30be91a8ce2faf610f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
