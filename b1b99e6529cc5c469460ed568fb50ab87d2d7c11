@@ -52,6 +52,24 @@
       "revId": "b1b99e6529cc5c469460ed568fb50ab87d2d7c11",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3c4ad142_d2aa44d7",
+        "filename": "drivers/media/platform/s5p-mfc/s5p_mfc_dec.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 433,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-03-11T06:24:13Z",
+      "side": 1,
+      "message": "Now as I think of it, the existing is_streaming(src) || is_streaming(dst) check is actually wrong. We should be able to set format of CAPTURE queue after starting streaming on OUTPUT queue, as per https://docs.google.com/presentation/d/13aiw-wX9c5dKcmpE28Xis9swSBQabxlF6Ppcx1jQDmA/edit#slide\u003did.g4de317bfa_018 .\n\nThe problem with MFC is that once CAPTURE buffers have been requested, they can\u0027t be changed without resetting the whole instance, which is not compliant with the codec API, but that\u0027s a hardware/firmware limitation. Resolution change actually resets the instance (headers need to be parsed again), so that\u0027s how it works in this case.\n\nSo the right thing would be to drop the is_streaming check at the top at all and then disallow any reqbufs(), including reqbufs(0), if buffers have been already set to the hardware. Then s_fmt wouid be correctly guarded by the is_busy() checks added by this patch. Could be done in a separate patch, though.",
+      "parentUuid": "3c4ad142_d2c6c495",
+      "revId": "b1b99e6529cc5c469460ed568fb50ab87d2d7c11",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
