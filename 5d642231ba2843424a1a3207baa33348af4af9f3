@@ -46,6 +46,30 @@
       "revId": "5d642231ba2843424a1a3207baa33348af4af9f3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c1d9ce70_aed537ba",
+        "filename": "Documentation/devicetree/bindings/sound/ti,pcm3168a.txt",
+        "patchSetId": 5
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-03-12T00:22:08Z",
+      "side": 1,
+      "message": "Yeah, it is weird that nothing mentions it.  I did notice that a few CPU DAI drivers mention it in their binding docs as of 4.0-rc1.  Couldn\u0027t hurt to add it here though, I guess.",
+      "parentUuid": "017da6ec_a8febbab",
+      "range": {
+        "startLine": 5,
+        "startChar": 0,
+        "endLine": 5,
+        "endChar": 20
+      },
+      "revId": "5d642231ba2843424a1a3207baa33348af4af9f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
