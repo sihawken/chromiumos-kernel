@@ -22,6 +22,30 @@
       "revId": "5d642231ba2843424a1a3207baa33348af4af9f3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "017da6ec_a8febbab",
+        "filename": "Documentation/devicetree/bindings/sound/ti,pcm3168a.txt",
+        "patchSetId": 5
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1117670
+      },
+      "writtenOn": "2015-03-12T00:15:36Z",
+      "side": 1,
+      "message": "I had been wondering about this...\n\nThis property isn\u0027t mentioned in any of the other cpu/codec binding docs in the sound area. It seems it is only used by one function:\n\nsnd_soc_of_get_dai_name\n\nwhich is only used by the simple-card.\n\nThe property is also shown in an example in the simple-card binding doc. But not listed for any of the cpu or codec binding docs. strange...",
+      "parentUuid": "c1d46e30_16a57cb1",
+      "range": {
+        "startLine": 5,
+        "startChar": 0,
+        "endLine": 5,
+        "endChar": 20
+      },
+      "revId": "5d642231ba2843424a1a3207baa33348af4af9f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
