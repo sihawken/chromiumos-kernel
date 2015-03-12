@@ -22,6 +22,30 @@
       "revId": "9998f8277d42e04d42ec667703e68f9db06bab7a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "01ea0620_06c61e97",
+        "filename": "sound/soc/img/img-i2s-out.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 179,
+      "author": {
+        "id": 1117670
+      },
+      "writtenOn": "2015-03-12T23:47:43Z",
+      "side": 1,
+      "message": "Disabling the trigger disables the enable, ie the audio would stop.\n\nOne possibility that has been floated before is to set the enable bit inside the {parallel,spdif,i2s} registers after the enable has occurred, then disable it in the event timer (the audio would then remain enabled due to the register bit being set). I\u0027m not sure this would be \u0027neater\u0027 though, and would require more exported functions and header files",
+      "parentUuid": "c178ee71_1f020f3a",
+      "range": {
+        "startLine": 175,
+        "startChar": 0,
+        "endLine": 179,
+        "endChar": 29
+      },
+      "revId": "9998f8277d42e04d42ec667703e68f9db06bab7a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
