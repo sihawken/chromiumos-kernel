@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2168ea9d_28d07346",
+        "filename": "Documentation/devicetree/bindings/sound/img,pistachio-event-timer.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-03-12T22:09:35Z",
+      "side": 1,
+      "message": "What are these used for exactly?",
+      "range": {
+        "startLine": 12,
+        "startChar": 3,
+        "endLine": 14,
+        "endChar": 23
+      },
+      "revId": "f7b01e9b31f8a8a084b211ed18292dae2b4904d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
