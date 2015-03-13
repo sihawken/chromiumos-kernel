@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "012da676_4b2bf97e",
+        "filename": "drivers/gpu/drm/bridge/dw_hdmi.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1440,
+      "author": {
+        "id": 1000994
+      },
+      "writtenOn": "2015-03-13T16:12:51Z",
+      "side": 1,
+      "message": "This leaves av mute set.  Since we couldn\u0027t turn on the phy I\u0027m assuming that isn\u0027t an issue.",
+      "revId": "3e4c5404a0b79e1e0f672da7c24c0ef5a7efa4b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
