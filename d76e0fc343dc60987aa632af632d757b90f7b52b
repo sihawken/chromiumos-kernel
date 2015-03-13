@@ -1,0 +1,129 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e156d2ec_f5ae50e8",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-03-13T09:00:05Z",
+      "side": 1,
+      "message": "What scattered around and now it\u0027s not is clear_work_bits, not s5p_mfc_get_new_ctx. Right?",
+      "revId": "d76e0fc343dc60987aa632af632d757b90f7b52b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e156d2ec_55be3c15",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-03-13T09:00:05Z",
+      "side": 1,
+      "message": "What\u0027s the benefits of changing work bits to a round robin queue?",
+      "revId": "d76e0fc343dc60987aa632af632d757b90f7b52b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "21362ac8_c972919d",
+        "filename": "drivers/media/platform/s5p-mfc/s5p_mfc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 348,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-03-13T09:00:05Z",
+      "side": 1,
+      "message": "When can this be NULL?",
+      "revId": "d76e0fc343dc60987aa632af632d757b90f7b52b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "21362ac8_29ddeddc",
+        "filename": "drivers/media/platform/s5p-mfc/s5p_mfc_common.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 325,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-03-13T09:00:05Z",
+      "side": 1,
+      "message": "remove",
+      "revId": "d76e0fc343dc60987aa632af632d757b90f7b52b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "21362ac8_09ae6918",
+        "filename": "drivers/media/platform/s5p-mfc/s5p_mfc_common.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 616,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-03-13T09:00:05Z",
+      "side": 1,
+      "message": "Need a more descriptive name. ready_ctx_list?",
+      "range": {
+        "startLine": 616,
+        "startChar": 20,
+        "endLine": 616,
+        "endChar": 21
+      },
+      "revId": "d76e0fc343dc60987aa632af632d757b90f7b52b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "21362ac8_a9a71d37",
+        "filename": "drivers/media/platform/s5p-mfc/s5p_mfc_opr.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 202,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-03-13T09:00:05Z",
+      "side": 1,
+      "message": "Which needs to be protected by irqlock? ctx-\u003eint_type, ctx-\u003eint_err, or ctx-\u003equeue?",
+      "revId": "d76e0fc343dc60987aa632af632d757b90f7b52b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0154c6e2_d372469d",
+        "filename": "drivers/media/platform/s5p-mfc/s5p_mfc_opr.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 345,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-03-13T09:00:05Z",
+      "side": 1,
+      "message": "Please help add function comments for s5p_mfc_try_ctx and s5p_mfc_ctx_done_locked.",
+      "revId": "d76e0fc343dc60987aa632af632d757b90f7b52b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
