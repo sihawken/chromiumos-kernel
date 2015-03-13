@@ -94,6 +94,30 @@
       "revId": "9998f8277d42e04d42ec667703e68f9db06bab7a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c178ee71_70ddf002",
+        "filename": "sound/soc/img/img-i2s-out.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 179,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-03-13T01:25:53Z",
+      "side": 1,
+      "message": "\u003e I\u0027m not sure I understand what is registering what and when in this scenario\n\nMy idea was to split the trigger setup and callback registeration, so an interface like:\n\nset_event_trigger(event, type, timestamp)\nregister_trigger_notifier(event, notifier)\nunregister_trigger_notifier(event, notifier)\n\nThe notifiers are placed in a call chain which fires when the trigger interrupt occurs.  This allows multiple drivers to register callbacks for a particular event.\n\n\u003e This driver doesn\u0027t have any visibility of the machine driver or the event timer (and it shouldn\u0027t as it is a slave driver that will be used in many different SoCs)\n\nWhy shouldn\u0027t it have visibility of the event timer?  The event timer provides the trigger to this block and the driver must prepare/unprepare itself for the trigger accordingly.  It\u0027s perfectly reasonable to have SoC-specific code in these drivers, especially when there are so many SoC-specific quirks in the audio paths.  This is what compatible strings are for.  Furthermore, making the card driver a dumping ground for all the SoC-specific handling is not a scalable approach.  Not only is code going to get duplicated from SoC-to-SoC, but from board-to-board.",
+      "parentUuid": "6142e231_0bd01d46",
+      "range": {
+        "startLine": 175,
+        "startChar": 0,
+        "endLine": 179,
+        "endChar": 29
+      },
+      "revId": "9998f8277d42e04d42ec667703e68f9db06bab7a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
