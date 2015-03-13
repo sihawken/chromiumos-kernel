@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "414a3e43_c7035c77",
+        "filename": "drivers/media/pci/go2001/go2001_hw.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 749,
+      "author": {
+        "id": 1000428
+      },
+      "writtenOn": "2015-03-13T02:11:57Z",
+      "side": 1,
+      "message": "for increased error resiliency, we could go with 1 dct parts for below 320p and 4 dct parts for 320p and above else.",
+      "revId": "1419a0ca4ccbff7ab738b0d3d806871e0b9ff8b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
