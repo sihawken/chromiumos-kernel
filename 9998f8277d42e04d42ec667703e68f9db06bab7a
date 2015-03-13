@@ -70,6 +70,30 @@
       "revId": "9998f8277d42e04d42ec667703e68f9db06bab7a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6142e231_0bd01d46",
+        "filename": "sound/soc/img/img-i2s-out.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 179,
+      "author": {
+        "id": 1117670
+      },
+      "writtenOn": "2015-03-13T00:51:53Z",
+      "side": 1,
+      "message": "I\u0027m not sure I understand what is registering what and when in this scenario\n\nThis driver doesn\u0027t have any visibility of the machine driver or the event timer (and it shouldn\u0027t as it is a slave driver that will be used in many different SoCs)\n\nIf the card driver were to register multiple callbacks I don\u0027t think this would be better than the asingle card callback calling an exported function to set the bit",
+      "parentUuid": "c178ee71_a5f4a85b",
+      "range": {
+        "startLine": 175,
+        "startChar": 0,
+        "endLine": 179,
+        "endChar": 29
+      },
+      "revId": "9998f8277d42e04d42ec667703e68f9db06bab7a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
