@@ -34,6 +34,24 @@
       "revId": "1419a0ca4ccbff7ab738b0d3d806871e0b9ff8b9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2639e0d0_85a7720a",
+        "filename": "drivers/media/pci/go2001/go2001_hw.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 749,
+      "author": {
+        "id": 1000428
+      },
+      "writtenOn": "2015-03-14T04:33:04Z",
+      "side": 1,
+      "message": "Makes sense. num_dct_parts 1 should be ok for default.",
+      "parentUuid": "06405c41_302a48aa",
+      "revId": "1419a0ca4ccbff7ab738b0d3d806871e0b9ff8b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
