@@ -16,6 +16,24 @@
       "revId": "1419a0ca4ccbff7ab738b0d3d806871e0b9ff8b9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "06405c41_302a48aa",
+        "filename": "drivers/media/pci/go2001/go2001_hw.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 749,
+      "author": {
+        "id": 1001027
+      },
+      "writtenOn": "2015-03-14T01:43:13Z",
+      "side": 1,
+      "message": "This is just to have sane defaults. Otherwise we should rather do these dynamic settings from Chrome, I\u0027d prefer not to be adding too much logic to the driver. Is num_dct_parts\u003d1 a good default for all resolutions, instead of 0?",
+      "parentUuid": "414a3e43_c7035c77",
+      "revId": "1419a0ca4ccbff7ab738b0d3d806871e0b9ff8b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
