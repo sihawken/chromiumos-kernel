@@ -1,0 +1,280 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "86144c89_18d6157c",
+        "filename": "drivers/misc/atu/Kconfig",
+        "patchSetId": 5
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-03-16T22:18:35Z",
+      "side": 1,
+      "message": "this should be indented two more spaces",
+      "range": {
+        "startLine": 4,
+        "startChar": 1,
+        "endLine": 5,
+        "endChar": 69
+      },
+      "revId": "b65630af4c773eff65778cd5d259337ff96b5500",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "660f5879_78dc6563",
+        "filename": "drivers/misc/atu/atu_clk_maintainer.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-03-16T22:18:35Z",
+      "side": 1,
+      "message": "This shouldn\u0027t be possible anymore.  Please remove any checks like this that no longer apply.",
+      "range": {
+        "startLine": 96,
+        "startChar": 0,
+        "endLine": 99,
+        "endChar": 2
+      },
+      "revId": "b65630af4c773eff65778cd5d259337ff96b5500",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "660f5879_bd688f1f",
+        "filename": "drivers/misc/atu/atu_clk_maintainer.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 352,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-03-16T22:18:35Z",
+      "side": 1,
+      "message": "This shouldn\u0027t be possible given that patu_clk_mtner is allocated on module_init.",
+      "range": {
+        "startLine": 351,
+        "startChar": 0,
+        "endLine": 352,
+        "endChar": 11
+      },
+      "revId": "b65630af4c773eff65778cd5d259337ff96b5500",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "86144c89_f3efdafb",
+        "filename": "drivers/misc/atu/atu_clk_maintainer.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 421,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-03-16T22:18:35Z",
+      "side": 1,
+      "message": "Just use int and return proper error codes.",
+      "range": {
+        "startLine": 421,
+        "startChar": 0,
+        "endLine": 421,
+        "endChar": 3
+      },
+      "revId": "b65630af4c773eff65778cd5d259337ff96b5500",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "86144c89_33097263",
+        "filename": "drivers/misc/atu/atu_clk_maintainer.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 448,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-03-16T22:18:35Z",
+      "side": 1,
+      "message": "here too",
+      "range": {
+        "startLine": 448,
+        "startChar": 0,
+        "endLine": 448,
+        "endChar": 3
+      },
+      "revId": "b65630af4c773eff65778cd5d259337ff96b5500",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "660f5879_3d8e5f84",
+        "filename": "drivers/misc/atu/atu_clk_maintainer.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 480,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-03-16T22:18:35Z",
+      "side": 1,
+      "message": "and here",
+      "range": {
+        "startLine": 480,
+        "startChar": 0,
+        "endLine": 480,
+        "endChar": 3
+      },
+      "revId": "b65630af4c773eff65778cd5d259337ff96b5500",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "660f5879_bda1afeb",
+        "filename": "drivers/misc/atu/atu_clk_maintainer.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 655,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-03-16T22:18:35Z",
+      "side": 1,
+      "message": "Checks like this shouldn\u0027t be necessary now right?",
+      "range": {
+        "startLine": 652,
+        "startChar": 1,
+        "endLine": 655,
+        "endChar": 2
+      },
+      "revId": "b65630af4c773eff65778cd5d259337ff96b5500",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "660f5879_9d1313df",
+        "filename": "drivers/misc/atu/atu_clk_maintainer.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 707,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-03-16T22:18:35Z",
+      "side": 1,
+      "message": "return a proper error code",
+      "range": {
+        "startLine": 707,
+        "startChar": 2,
+        "endLine": 707,
+        "endChar": 12
+      },
+      "revId": "b65630af4c773eff65778cd5d259337ff96b5500",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "660f5879_3dd13f84",
+        "filename": "drivers/misc/atu/atu_clk_maintainer.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 750,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-03-16T22:18:35Z",
+      "side": 1,
+      "message": "not necessary",
+      "range": {
+        "startLine": 750,
+        "startChar": 18,
+        "endLine": 750,
+        "endChar": 47
+      },
+      "revId": "b65630af4c773eff65778cd5d259337ff96b5500",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "86144c89_b3ce02ae",
+        "filename": "drivers/misc/atu/atu_clk_maintainer.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 753,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-03-16T22:18:35Z",
+      "side": 1,
+      "message": "-ENOMEM ?",
+      "range": {
+        "startLine": 753,
+        "startChar": 9,
+        "endLine": 753,
+        "endChar": 12
+      },
+      "revId": "b65630af4c773eff65778cd5d259337ff96b5500",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "660f5879_7840e563",
+        "filename": "drivers/misc/atu/atu_clk_ntp.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-03-16T22:18:35Z",
+      "side": 1,
+      "message": "Again, please remove checks like this which should no longer be possible.",
+      "range": {
+        "startLine": 28,
+        "startChar": 0,
+        "endLine": 31,
+        "endChar": 2
+      },
+      "revId": "b65630af4c773eff65778cd5d259337ff96b5500",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c61ac4b3_009cdab5",
+        "filename": "include/uapi/atu_ioctl.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-03-16T22:18:35Z",
+      "side": 1,
+      "message": "Consistent spacing please.",
+      "range": {
+        "startLine": 17,
+        "startChar": 0,
+        "endLine": 20,
+        "endChar": 20
+      },
+      "revId": "b65630af4c773eff65778cd5d259337ff96b5500",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
