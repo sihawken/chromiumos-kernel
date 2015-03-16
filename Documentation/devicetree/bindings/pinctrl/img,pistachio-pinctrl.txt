@@ -7,13 +7,21 @@ has 99 system pins, 90 of which are MFIOs which can be configured as GPIOs.
 The 90 GPIOs are divided into 6 banks of up to 16 GPIOs each. The GPIO banks
 are represented as sub-nodes of the pad controller node.
 
+Additionally, Pistachio RPU pin controller has 17 pins which associated
+with Bluetooth and Wireless LAN devices. These 17 pins can be configured
+as GPIOs.
+
+The system and RPU pin controllers are also called east-side and west-side
+controllers respectively.
+
 Please refer to pinctrl-bindings.txt, ../gpio/gpio.txt, and
 ../interrupt-controller/interrupts.txt for generic information regarding
 pin controller, GPIO, and interrupt bindings.
 
 Required properties for pad controller node:
 --------------------------------------------
- - compatible: "img,pistachio-system-pinctrl".
+ - compatible: "img,pistachio-system-pinctrl",
+               "img,pistachio-rpu-pinctrl"
  - reg: Address range of the pinctrl registers.
 
 Required properties for GPIO bank sub-nodes:
@@ -50,6 +58,24 @@ Optional properties for pin configuration sub-nodes:
 
 Pin		Functions
 ---		---------
+mfio_rpu0	wlan
+mfio_rpu1	wlan
+mfio_rpu2	wlan
+mfio_rpu3	wlan
+mfio_rpu4	wlan
+mfio_rpu5	wlan
+mfio_rpu6	wlan
+mfio_rpu7	wlan
+mfio_rpu8	wlan
+mfio_rpu9	wlan
+mfio_rpu10	wlan
+mfio_rpu11	wlan
+mfio_rpu12	bt
+mfio_rpu13	bt_rxsync, bt_coex, bt
+mfio_rpu14	bt, bt_coex
+mfio_rpu15	bt, bt_coex
+mfio_rpu16	bt, bt_rxsync
+
 mfio0		spim1
 mfio1		spim1, spim0, uart1
 mfio2		spim1, spim0, uart1
