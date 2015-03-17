@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "469a5479_1bad479b",
+        "filename": "Documentation/devicetree/bindings/net/marvell-bluetooth-sd8xxx.txt",
+        "patchSetId": 2
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1113759
+      },
+      "writtenOn": "2015-03-17T14:28:18Z",
+      "side": 1,
+      "message": "Firmware is running on the device.\n\nWe have standard set of values for GAP for different target platforms.\n\nYou are right. Device tree doesn\u0027t fit here. We have dropped the idea of using device tree for this configuration.",
+      "parentUuid": "92ee4635_3d6feffc",
+      "revId": "acb222ed6c0ba0fd5dc60829ddc3689a6df2721a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "92ee4635_bd33ff2b",
         "filename": "drivers/bluetooth/btmrvl_main.c",
         "patchSetId": 2
@@ -36,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "66bd98c9_56b15244",
+        "filename": "drivers/bluetooth/btmrvl_main.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 545,
+      "author": {
+        "id": 1113759
+      },
+      "writtenOn": "2015-03-17T14:28:18Z",
+      "side": 1,
+      "message": "Thanks for your comment. Upper byte in gpio_gap represents GPIO pin number and lower byte is for GAP in miliseconds. We will take care of this.",
+      "parentUuid": "92ee4635_bd33ff2b",
+      "revId": "acb222ed6c0ba0fd5dc60829ddc3689a6df2721a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "321d9af7_89c625c0",
         "filename": "drivers/bluetooth/btmrvl_main.c",
         "patchSetId": 2
@@ -47,6 +83,24 @@
       "writtenOn": "2015-03-04T01:16:24Z",
       "side": 1,
       "message": "Magic constant. Why set this value? One-line comment is valuable here.",
+      "revId": "acb222ed6c0ba0fd5dc60829ddc3689a6df2721a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "66bd98c9_76b64e3f",
+        "filename": "drivers/bluetooth/btmrvl_main.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 572,
+      "author": {
+        "id": 1113759
+      },
+      "writtenOn": "2015-03-17T14:28:18Z",
+      "side": 1,
+      "message": "Sure. We will add a comment.",
+      "parentUuid": "321d9af7_89c625c0",
       "revId": "acb222ed6c0ba0fd5dc60829ddc3689a6df2721a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
