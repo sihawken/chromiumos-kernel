@@ -1492,7 +1492,7 @@ static int brcmnand_read_oob_raw(struct mtd_info *mtd, struct nand_chip *chip,
 
 static int brcmnand_read_subpage(struct mtd_info *mtd, struct nand_chip *chip,
 				 uint32_t data_offs, uint32_t readlen,
-				 uint8_t *bufpoi, int page)
+				 uint8_t *bufpoi)
 {
 	struct brcmnand_host *host = chip->priv;
 
