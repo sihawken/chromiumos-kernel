@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "66e4b8f7_8fbca5cf",
+        "filename": "arch/arm/mach-rockchip/efuse.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 190,
+      "author": {
+        "id": 1121105
+      },
+      "writtenOn": "2015-03-18T07:52:26Z",
+      "side": 1,
+      "message": "if (ret)",
+      "range": {
+        "startLine": 190,
+        "startChar": 68,
+        "endLine": 190,
+        "endChar": 70
+      },
+      "revId": "ead377d6fdf02e979dc9a0b860d513098fe9d6b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "66e4b8f7_afa0819e",
+        "filename": "arch/arm/mach-rockchip/efuse.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 193,
+      "author": {
+        "id": 1121105
+      },
+      "writtenOn": "2015-03-18T07:52:26Z",
+      "side": 1,
+      "message": "if(ret)",
+      "range": {
+        "startLine": 193,
+        "startChar": 0,
+        "endLine": 193,
+        "endChar": 70
+      },
+      "revId": "ead377d6fdf02e979dc9a0b860d513098fe9d6b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
