@@ -33,6 +33,7 @@
 		assigned-clock-rates = <0>, <0>, <147456000>;
 		pinctrl-0 = <&i2s_mclk_pin>;
 		pinctrl-names = "default";
+		aux-det-gpios = <&gpio5 3 GPIO_ACTIVE_LOW>;
 
 		img,cr-periph = <&cr_periph>;
 		img,cr-top = <&cr_top>;
