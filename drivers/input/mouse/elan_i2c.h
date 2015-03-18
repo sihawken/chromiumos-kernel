@@ -79,6 +79,8 @@ struct elan_transport_ops {
 				struct completion *reset_done);
 
 	int (*get_report)(struct i2c_client *client, u8 *report);
+	int (*get_pressure_format)(struct i2c_client *client,
+				   u8 *pressure_format);
 };
 
 extern const struct elan_transport_ops elan_smbus_ops, elan_i2c_ops;
