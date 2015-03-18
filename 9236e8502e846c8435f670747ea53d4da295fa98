@@ -1,0 +1,89 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e6bd08e7_f76440cf",
+        "filename": "arch/arm/mach-rockchip/efuse.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2015-03-18T17:17:07Z",
+      "side": 1,
+      "message": "Why do you need to initialize this to 0?",
+      "revId": "9236e8502e846c8435f670747ea53d4da295fa98",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "06bbfcf2_d873ad66",
+        "filename": "arch/arm/mach-rockchip/efuse.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2015-03-18T17:17:07Z",
+      "side": 1,
+      "message": "Nit: prefer to combine this with pdev declaration. We also have to_platform_device() helper to do this.",
+      "revId": "9236e8502e846c8435f670747ea53d4da295fa98",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c6d48430_9673cc95",
+        "filename": "arch/arm/mach-rockchip/efuse.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2015-03-18T17:17:07Z",
+      "side": 1,
+      "message": "Please remove this blank line.",
+      "revId": "9236e8502e846c8435f670747ea53d4da295fa98",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e6bd08e7_1760d4b1",
+        "filename": "arch/arm/mach-rockchip/efuse.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2015-03-18T17:17:07Z",
+      "side": 1,
+      "message": "Same comments as to cpu_leakage_show().",
+      "revId": "9236e8502e846c8435f670747ea53d4da295fa98",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e6bd08e7_d7cffc2c",
+        "filename": "arch/arm/mach-rockchip/efuse.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 196,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2015-03-18T17:17:07Z",
+      "side": 1,
+      "message": "You are leaking the first attribute here. Please use sysfs_create_group() to create all attributes at once.",
+      "revId": "9236e8502e846c8435f670747ea53d4da295fa98",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
