@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a64230dc_666ae461",
+        "filename": "chromeos/config/arm64/common.config",
+        "patchSetId": 1
+      },
+      "lineNbr": 920,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-03-19T18:34:31Z",
+      "side": 1,
+      "message": "It\u0027s best to keep the config changes separate.  Maybe squash these with https://chromium-review.googlesource.com/#/c/261208/?",
+      "revId": "df3e85ca556ac779c9561618567689a918f26b99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
