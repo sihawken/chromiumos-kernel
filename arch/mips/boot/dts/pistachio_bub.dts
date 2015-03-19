@@ -103,3 +103,7 @@
 	status = "okay";
 	clock-frequency = <400000>;
 };
+
+&hash {
+	status = "okay";
+};
