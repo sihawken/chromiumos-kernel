@@ -24,6 +24,7 @@
 #include <linux/delay.h>
 #include <linux/mfd/cros_ec.h>
 #include <linux/mfd/cros_ec_commands.h>
+#include <linux/mfd/cros_ec_mec.h>
 #include <linux/module.h>
 #include <linux/platform_device.h>
 #include <linux/printk.h>
@@ -44,6 +45,13 @@ static u8 cros_ec_lpc_read_bytes(unsigned int offset,
 {
 	int i;
 	int sum = 0;
+
+#ifdef CONFIG_MFD_CROS_EC_LPC_MEC
+	/* Access desired range through EMI interface */
+	if (offset >= MEC_EMI_RANGE_START && offset <= MEC_EMI_RANGE_END)
+		return cros_ec_lpc_io_bytes_mec(
+			MEC_IO_READ, offset, length, dest);
+#endif
 
 	for (i = 0; i < length; ++i) {
 		dest[i] = inb(offset + i);
@@ -68,6 +76,13 @@ static u8 cros_ec_lpc_write_bytes(unsigned int offset,
 {
 	int i;
 	int sum = 0;
+
+#ifdef CONFIG_MFD_CROS_EC_LPC_MEC
+	/* Access desired range through EMI interface */
+	if (offset >= MEC_EMI_RANGE_START && offset <= MEC_EMI_RANGE_END)
+		return cros_ec_lpc_io_bytes_mec(
+			MEC_IO_WRITE, offset, length, msg);
+#endif
 
 	for (i = 0; i < length; ++i) {
 		outb(msg[i], offset + i);
@@ -428,6 +443,10 @@ static int __init cros_ec_lpc_init(void)
 {
 	int ret;
 
+#ifdef CONFIG_MFD_CROS_EC_LPC_MEC
+	cros_ec_lpc_mec_init();
+#endif
+
 	/* Register the driver */
 	ret = platform_driver_register(&cros_ec_lpc_driver);
 	if (ret < 0) {
@@ -450,6 +469,10 @@ static void __exit cros_ec_lpc_exit(void)
 {
 	platform_device_unregister(&cros_ec_lpc_device);
 	platform_driver_unregister(&cros_ec_lpc_driver);
+
+#ifdef CONFIG_MFD_CROS_EC_LPC_MEC
+	cros_ec_lpc_mec_destroy();
+#endif
 }
 
 module_init(cros_ec_lpc_init);
