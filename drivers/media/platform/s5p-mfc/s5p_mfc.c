@@ -57,7 +57,7 @@ static void s5p_mfc_watchdog(unsigned long arg)
 {
 	struct s5p_mfc_dev *dev = (struct s5p_mfc_dev *)arg;
 
-	if (test_bit(0, &dev->hw_lock))
+	if (s5p_mfc_hw_is_locked(dev))
 		atomic_inc(&dev->watchdog_cnt);
 	if (atomic_read(&dev->watchdog_cnt) >= MFC_WATCHDOG_CNT) {
 		/* This means that hw is busy and no interrupts were
@@ -103,7 +103,7 @@ static void s5p_mfc_watchdog_worker(struct work_struct *work)
 		s5p_mfc_ctx_done_locked(ctx);
 		s5p_mfc_wake_up(dev, ctx, S5P_MFC_R2H_CMD_ERR_RET, 0);
 	}
-	clear_bit(0, &dev->hw_lock);
+	s5p_mfc_hw_unlock(dev);
 	s5p_mfc_wake_up(dev, NULL, S5P_MFC_R2H_CMD_ERR_RET, 0);
 	spin_unlock_irqrestore(&dev->irqlock, flags);
 
@@ -289,7 +289,7 @@ static void s5p_mfc_handle_sys_init(struct s5p_mfc_dev *dev,
 {
 	assert_spin_locked(&dev->irqlock);
 
-	clear_bit(0, &dev->hw_lock);
+	s5p_mfc_hw_unlock(dev);
 	clear_bit(0, &dev->enter_suspend);
 	s5p_mfc_wake_up(dev, NULL, reason, err);
 }
@@ -369,8 +369,7 @@ static irqreturn_t s5p_mfc_irq(int irq, void *priv)
 
 	if (test_and_clear_bit(0, &dev->clk_flag))
 		s5p_mfc_clock_off(dev);
-	if (test_and_clear_bit(0, &dev->hw_lock) == 0)
-		mfc_err("Failed to unlock hw\n");
+	s5p_mfc_hw_unlock(dev);
 	s5p_mfc_wake_up(dev, ctx, reason, err);
 	s5p_mfc_try_run(dev);
 
@@ -560,9 +559,6 @@ static int s5p_mfc_release(struct file *file)
 	list_del(&ctx->ctx_list);
 	spin_unlock_irqrestore(&dev->irqlock, flags);
 
-	/* hardware locking scheme */
-	if (dev->curr_ctx == ctx)
-		clear_bit(0, &dev->hw_lock);
 	dev->num_inst--;
 	if (dev->num_inst == 0) {
 		mfc_debug(2, "Last instance\n");
@@ -930,7 +926,6 @@ static int s5p_mfc_probe(struct platform_device *pdev)
 	video_set_drvdata(vfd, dev);
 	platform_set_drvdata(pdev, dev);
 
-	dev->hw_lock = 0;
 	dev->clk_flag = 0;
 	dev->watchdog_workqueue = create_singlethread_workqueue(S5P_MFC_NAME);
 	INIT_WORK(&dev->watchdog_work, s5p_mfc_watchdog_worker);
@@ -1020,14 +1015,14 @@ static int s5p_mfc_suspend(struct device *dev)
 	 *
 	 * Timeout is handled by watchdog timer.
 	 */
-	wait_event(m_dev->queue, !test_and_set_bit(0, &m_dev->hw_lock));
+	wait_event(m_dev->queue, !s5p_mfc_hw_trylock(m_dev));
 
 	/*
 	 * We need to release the lock to execute sleep command. However
 	 * thanks to enter_suspend flag being set we are guaranteed that
 	 * no further runs will be scheduled at this point.
 	 */
-	clear_bit(0, &m_dev->hw_lock);
+	s5p_mfc_hw_unlock(m_dev);
 
 	ret = s5p_mfc_ctrl_ops_call(m_dev, sleep, m_dev);
 	if (ret)

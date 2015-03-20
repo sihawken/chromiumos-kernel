@@ -20,10 +20,11 @@
 #include "s5p_mfc_common.h"
 #include "s5p_mfc_debug.h"
 #include "s5p_mfc_intr.h"
+#include "s5p_mfc_opr.h"
 
 int s5p_mfc_wait_for_done_dev(struct s5p_mfc_dev *dev)
 {
-	wait_event(dev->queue, !test_bit(0, &dev->hw_lock));
+	wait_event(dev->queue, !s5p_mfc_hw_is_locked(dev));
 	if (dev->int_type == S5P_MFC_R2H_CMD_ERR_RET) {
 		mfc_err("Command error (%u)\n",
 			dev->int_err);
