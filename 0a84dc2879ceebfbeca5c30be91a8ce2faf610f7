@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "86fd2ceb_7c1e9990",
+        "filename": "drivers/media/platform/s5p-mfc/s5p_mfc_dec.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 546,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-03-20T07:09:43Z",
+      "side": 0,
+      "message": "Not this exactly, but this was buggy, because it wasn\u0027t strictly following the set of conditions in s5p_mfc_ctx_ready() in s5p_mfc_dec.c. The logic is now being moved to common point - s5p_mfc_ctx_done_locked() called by s5p_mfc_irq(), which will call s5p_mfc_ctx_ready() instead of checking its own conditions.",
+      "parentUuid": "e156d2ec_5570fc08",
+      "revId": "0a84dc2879ceebfbeca5c30be91a8ce2faf610f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0154c6e2_f3702a8e",
         "filename": "drivers/media/platform/s5p-mfc/s5p_mfc_enc.c",
         "patchSetId": 1
@@ -30,6 +48,24 @@
       "writtenOn": "2015-03-13T09:00:05Z",
       "side": 0,
       "message": "It was a bug to clear work bit only under this condition?",
+      "revId": "0a84dc2879ceebfbeca5c30be91a8ce2faf610f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "26e3a04b_01ec4a8b",
+        "filename": "drivers/media/platform/s5p-mfc/s5p_mfc_enc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 818,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-03-20T07:09:43Z",
+      "side": 0,
+      "message": "Same as for s5p_mfc_dec.c - the conditions are redundant to s5p_mfc_ctx_ready(). As opposed to decoder, In this case they are actually equivalent.",
+      "parentUuid": "0154c6e2_f3702a8e",
       "revId": "0a84dc2879ceebfbeca5c30be91a8ce2faf610f7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

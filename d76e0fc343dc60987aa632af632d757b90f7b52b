@@ -36,6 +36,24 @@
     },
     {
       "key": {
+        "uuid": "46e0943c_02a1ea73",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-03-20T07:09:43Z",
+      "side": 1,
+      "message": "Mostly better readability, because there is no need for tricks like looking through the bitmap starting at (curr_ctx + 1), keeping curr_ctx set to last context, even after it finished for the aforementioned to work, clear locking semantics - bitmap gives false sense of being atomic, but the scheduling code is not and needs to be protected with a spin lock and it\u0027s a proven method similar to what is used in other drivers. Might me my subjective opinion, though.\n\nI guess I could reimplement this patch using work bits and it would work as well (clearing it in place of current list_del*() and setting it in place of current list_add*()).",
+      "parentUuid": "e156d2ec_55be3c15",
+      "revId": "d76e0fc343dc60987aa632af632d757b90f7b52b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "21362ac8_c972919d",
         "filename": "drivers/media/platform/s5p-mfc/s5p_mfc.c",
         "patchSetId": 1
@@ -47,6 +65,24 @@
       "writtenOn": "2015-03-13T09:00:05Z",
       "side": 1,
       "message": "When can this be NULL?",
+      "revId": "d76e0fc343dc60987aa632af632d757b90f7b52b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "86fd2ceb_dcc9ada9",
+        "filename": "drivers/media/platform/s5p-mfc/s5p_mfc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 348,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-03-20T07:09:43Z",
+      "side": 1,
+      "message": "In case of S5P_MFC_R2H_CMD_ERR_RET, which can happen as a result of both per context and global commands.",
+      "parentUuid": "21362ac8_c972919d",
       "revId": "d76e0fc343dc60987aa632af632d757b90f7b52b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -104,6 +140,24 @@
       "writtenOn": "2015-03-13T09:00:05Z",
       "side": 1,
       "message": "Which needs to be protected by irqlock? ctx-\u003eint_type, ctx-\u003eint_err, or ctx-\u003equeue?",
+      "revId": "d76e0fc343dc60987aa632af632d757b90f7b52b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "26e3a04b_e1f04663",
+        "filename": "drivers/media/platform/s5p-mfc/s5p_mfc_opr.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 202,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-03-20T07:09:43Z",
+      "side": 1,
+      "message": "None of them, just s5p_mfc_ctx_done_locked() must be called under irqlock. Will move s5p_mfc_wake_up_ctx() out of critical section.",
+      "parentUuid": "21362ac8_a9a71d37",
       "revId": "d76e0fc343dc60987aa632af632d757b90f7b52b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
