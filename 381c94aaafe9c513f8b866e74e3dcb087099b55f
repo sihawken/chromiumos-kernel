@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a69cf0d8_95bcf6aa",
+        "filename": "drivers/net/wireless-3.8/brcm80211/brcmfmac/wl_cfg80211.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 5246,
+      "author": {
+        "id": 1000658
+      },
+      "writtenOn": "2015-03-23T22:20:15Z",
+      "side": 1,
+      "message": "What happens if the channel was not found by the inner for loop? Do we need to check for |index \u003d\u003d band-\u003en_channels|, and continue in that case?",
+      "revId": "381c94aaafe9c513f8b866e74e3dcb087099b55f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
