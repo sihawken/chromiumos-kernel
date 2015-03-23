@@ -313,6 +313,8 @@ struct rk3288_vpu_ctx {
  * @codec_mode:	Codec mode related to this format. See
  *		enum rk3288_vpu_codec_mode.
  * @num_planes:	Number of planes used by this format.
+ * @max_width:	Maximum width of encoded image.
+ * @max_height:	Maximum height of encoded image.
  * @depth:	Depth of each plane in bits per pixel.
  * @enc_fmt:	Format identifier for encoder registers.
  */
@@ -321,6 +323,8 @@ struct rk3288_vpu_fmt {
 	u32 fourcc;
 	enum rk3288_vpu_codec_mode codec_mode;
 	int num_planes;
+	unsigned max_width;
+	unsigned max_height;
 	u8 depth[VIDEO_MAX_PLANES];
 	enum rk3288_vpu_enc_fmt enc_fmt;
 };

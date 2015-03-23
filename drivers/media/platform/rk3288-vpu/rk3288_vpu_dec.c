@@ -53,12 +53,16 @@ static struct rk3288_vpu_fmt formats[] = {
 		.fourcc = V4L2_PIX_FMT_H264_SLICE,
 		.codec_mode = RK_VPU_CODEC_H264D,
 		.num_planes = 1,
+		.max_width = 4096,
+		.max_height = 2304,
 	},
 	{
 		.name = "Frames of VP8 Encoded Stream",
 		.fourcc = V4L2_PIX_FMT_VP8_FRAME,
 		.codec_mode = RK_VPU_CODEC_VP8D,
 		.num_planes = 1,
+		.max_width = 3840,
+		.max_height = 2160,
 	},
 };
 
@@ -250,6 +254,7 @@ static int vidioc_g_fmt(struct file *file, void *priv, struct v4l2_format *f)
 
 static int vidioc_try_fmt(struct file *file, void *priv, struct v4l2_format *f)
 {
+	struct rk3288_vpu_ctx *ctx = fh_to_ctx(priv);
 	struct rk3288_vpu_fmt *fmt;
 	struct v4l2_pix_format_mplane *pix_fmt_mp = &f->fmt.pix_mp;
 	char str[5];
@@ -289,8 +294,10 @@ static int vidioc_try_fmt(struct file *file, void *priv, struct v4l2_format *f)
 		}
 
 		/* Limit to hardware min/max. */
-		v4l_bound_align_image(&pix_fmt_mp->width, 8, 1920, 0,
-				      &pix_fmt_mp->height, 4, 1088, 0, 0);
+		pix_fmt_mp->width = clamp(pix_fmt_mp->width,
+					8u, ctx->vpu_src_fmt->max_width);
+		pix_fmt_mp->height = clamp(pix_fmt_mp->height,
+					4u, ctx->vpu_src_fmt->max_height);
 
 		/* Round up to macroblocks. */
 		pix_fmt_mp->width = round_up(pix_fmt_mp->width, MB_DIM);
@@ -377,7 +384,7 @@ static int vidioc_s_fmt(struct file *file, void *priv, struct v4l2_format *f)
 
 		vpu_debug(0, "CAPTURE codec mode: %d\n", fmt->codec_mode);
 		vpu_debug(0, "fmt - w: %d, h: %d, mb - w: %d, h: %d\n",
-			  pix_fmt_mp->width, pix_fmt_mp->width,
+			  pix_fmt_mp->width, pix_fmt_mp->height,
 			  mb_width, mb_height);
 
 		for (i = 0; i < fmt->num_planes; ++i) {
