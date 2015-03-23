@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "86160cff_2e85fb08",
+        "filename": "drivers/gpu/drm/bridge/dw_hdmi.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1077,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-03-23T13:43:05Z",
+      "side": 1,
+      "message": "I don\u0027t think we want to be modifying the drm_display_mode directly.\n\nPlease take a look at how other hdmi drivers use drm_hdmi_avi_infoframe_from_display_mode.",
+      "range": {
+        "startLine": 1077,
+        "startChar": 1,
+        "endLine": 1077,
+        "endChar": 27
+      },
+      "revId": "1c4acffdea6f8694d3e8d55e161b932713b9fa2f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
