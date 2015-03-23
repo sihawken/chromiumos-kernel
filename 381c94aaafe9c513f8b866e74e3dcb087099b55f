@@ -16,6 +16,24 @@
       "revId": "381c94aaafe9c513f8b866e74e3dcb087099b55f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "267f204e_44fa00ba",
+        "filename": "drivers/net/wireless-3.8/brcm80211/brcmfmac/wl_cfg80211.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 5246,
+      "author": {
+        "id": 1106460
+      },
+      "writtenOn": "2015-03-23T23:10:14Z",
+      "side": 1,
+      "message": "As the band was inited with superset of all possible channels, it\u0027s supposed to find a channel.",
+      "parentUuid": "a69cf0d8_95bcf6aa",
+      "revId": "381c94aaafe9c513f8b866e74e3dcb087099b55f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
