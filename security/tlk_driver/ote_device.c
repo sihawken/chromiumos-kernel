@@ -43,23 +43,27 @@ static int te_create_free_cmd_list(struct tlk_device *dev)
 	struct te_cmd_req_desc *req_desc, *tmp_req_desc;
 	int bitmap_size;
 	int req_buf_size;
+	void *req_buf;
 
 	/*
 	 * TLK can map in the shared req/param buffers and do_smc
 	 * only needs to send the offsets within each (with cache coherency
 	 * being maintained by HW through an NS mapping).
 	 */
-	req_buf_size = (2 * PAGE_SIZE);
-	dev->req_param_buf = kmalloc(req_buf_size, GFP_KERNEL);
-	if (!dev->req_param_buf) {
+	req_buf_size = (3 * PAGE_SIZE);
+	req_buf = kmalloc(req_buf_size, GFP_KERNEL);
+	if (!req_buf) {
 		ret = -ENOMEM;
 		goto error;
 	}
 
-	/* requests in the first page, params in the second */
-	dev->req_addr   = (struct te_request *) dev->req_param_buf;
+	/* requests in 1st page, params in 2nd, pagelists in 3rd */
+	dev->req_addr   = (struct te_request *)
+				(req_buf + (0 * PAGE_SIZE));
 	dev->param_addr = (struct te_oper_param *)
-				(dev->req_param_buf + PAGE_SIZE);
+				(req_buf + (1 * PAGE_SIZE));
+	dev->plist_addr = (uint64_t *)
+				(req_buf + (2 * PAGE_SIZE));
 
 	/* alloc param bitmap allocator */
 	bitmap_size = BITS_TO_LONGS(TE_PARAM_MAX) * sizeof(long);
@@ -72,6 +76,10 @@ static int te_create_free_cmd_list(struct tlk_device *dev)
 
 	send_smc(TE_SMC_REGISTER_REQ_BUF,
 			(uintptr_t)dev->req_addr, req_buf_size);
+
+	/* alloc plist bitmap allocator */
+	bitmap_size = BITS_TO_LONGS(TE_PLIST_MAX) * sizeof(long);
+	dev->plist_bitmap = kzalloc(bitmap_size, GFP_KERNEL);
 
 	for (cmd_desc_count = 0;
 		cmd_desc_count < TE_CMD_DESC_MAX; cmd_desc_count++) {
@@ -90,8 +98,8 @@ static int te_create_free_cmd_list(struct tlk_device *dev)
 	}
 	return 0;
 error:
-	if (dev->req_param_buf)
-		kfree(dev->req_param_buf);
+	if (req_buf)
+		kfree(req_buf);
 	if (dev->param_bitmap)
 		kfree(dev->param_bitmap);
 	list_for_each_entry_safe(req_desc, tmp_req_desc,
