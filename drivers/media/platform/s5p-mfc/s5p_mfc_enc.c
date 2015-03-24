@@ -1795,6 +1795,68 @@ static int vidioc_subscribe_event(struct v4l2_fh *fh,
 	}
 }
 
+static int vidioc_enum_framesizes(struct file *file, void *priv,
+		struct v4l2_frmsizeenum *fsize)
+{
+	struct s5p_mfc_dev *dev = video_drvdata(file);
+	struct s5p_mfc_fmt *mfc_format;
+	struct v4l2_format format;
+
+	memset(&format, 0, sizeof(format));
+	format.fmt.pix_mp.pixelformat = fsize->pixel_format;
+	mfc_format = find_format(&format, MFC_FMT_ENC);
+	if (!mfc_format || !(mfc_format->versions & dev->variant->version_bit))
+		return -EINVAL;
+
+	if (fsize->index != 0)
+		return -EINVAL;
+
+	fsize->type = V4L2_FRMSIZE_TYPE_STEPWISE;
+	fsize->stepwise.step_width = 1;
+	fsize->stepwise.step_height = 1;
+	fsize->stepwise.min_width = 32;
+	fsize->stepwise.min_height = 32;
+	if (dev->variant->version_bit & MFC_V5_BIT) {
+		fsize->stepwise.max_width = 1920;
+		fsize->stepwise.max_height = 1088;
+	} else if (dev->variant->version_bit & MFC_V6_BIT) {
+		if (fsize->pixel_format == V4L2_PIX_FMT_H264 ||
+		    fsize->pixel_format == V4L2_PIX_FMT_VP8) {
+			fsize->stepwise.max_width = 8192;
+			fsize->stepwise.max_height = 8192;
+		} else if (fsize->pixel_format == V4L2_PIX_FMT_H263) {
+			fsize->stepwise.max_width = 1152;
+			fsize->stepwise.max_height = 1088;
+		} else {
+			fsize->stepwise.max_width = 1920;
+			fsize->stepwise.max_height = 1088;
+		}
+	} else if (dev->variant->version_bit & (MFC_V7_BIT | MFC_V8_BIT)) {
+		if (fsize->pixel_format == V4L2_PIX_FMT_H264 ||
+		    fsize->pixel_format == V4L2_PIX_FMT_VP8) {
+			fsize->stepwise.max_width = 8192;
+			fsize->stepwise.max_height = 8192;
+		} else if (fsize->pixel_format == V4L2_PIX_FMT_H263) {
+			fsize->stepwise.max_width = 2048;
+			fsize->stepwise.max_height = 1152;
+		} else if (fsize->pixel_format == V4L2_PIX_FMT_VC1_ANNEX_G ||
+			   fsize->pixel_format == V4L2_PIX_FMT_VC1_ANNEX_L) {
+			fsize->stepwise.max_width = 2048;
+			fsize->stepwise.max_height = 2032;
+		} else if (fsize->pixel_format == V4L2_PIX_FMT_MPEG1 ||
+			   fsize->pixel_format == V4L2_PIX_FMT_MPEG2 ||
+			   fsize->pixel_format == V4L2_PIX_FMT_MPEG4 ||
+			   fsize->pixel_format == V4L2_PIX_FMT_XVID) {
+			fsize->stepwise.max_width = 2048;
+			fsize->stepwise.max_height = 2048;
+		} else {
+			fsize->stepwise.max_width = 1920;
+			fsize->stepwise.max_height = 1088;
+		}
+	}
+	return 0;
+}
+
 static const struct v4l2_ioctl_ops s5p_mfc_enc_ioctl_ops = {
 	.vidioc_querycap = vidioc_querycap,
 	.vidioc_enum_fmt_vid_cap_mplane = vidioc_enum_fmt_vid_cap_mplane,
@@ -1819,6 +1881,7 @@ static const struct v4l2_ioctl_ops s5p_mfc_enc_ioctl_ops = {
 	.vidioc_encoder_cmd = vidioc_encoder_cmd,
 	.vidioc_subscribe_event = vidioc_subscribe_event,
 	.vidioc_unsubscribe_event = v4l2_event_unsubscribe,
+	.vidioc_enum_framesizes = vidioc_enum_framesizes,
 };
 
 static int check_vb_with_fmt(struct s5p_mfc_fmt *fmt, struct vb2_buffer *vb)
