@@ -23,6 +23,7 @@
  *
  */
 
+#include <linux/chromeos_platform.h>
 #include <linux/poll.h>
 #include <linux/slab.h>
 #include <linux/jiffies.h>
@@ -382,6 +383,104 @@ static void resume_if_needed(struct tpm_chip *chip)
 	mutex_unlock(&chip->resume_mutex);
 }
 
+
+/* States for the TPM attack flag. */
+
+/* Set and clear the attack flag when this is true.  This is set to false under
+ * various error conditions, or after 30s after boot.
+ */
+static bool must_update_attack_flag = true;
+
+/* If the attack flag in the nvram is already set, it must have happened in the
+ * previous boot session.  In that case we want to leave it untouched so that
+ * userspace gets a chance to see it (and clear it).  We need to keep checking
+ * if userspace clears it, so that we can resume the normal behavior.
+ */
+static bool attack_flag_previously_set;
+
+/* When false, tolerate initial ENOSYS and ENXIO, which are due to
+ * uninitialized subsystems.
+ */
+static bool attack_fail_on_all_errors;
+
+/* When true, skip the clear, because we didn't do the set. */
+static bool skip_attack_flag_clear;
+
+
+/* Sets the tpm "attack flag", a bit that persists across a reboot and
+ * indicates that the TPM may have been reset between a command request and its
+ * response in the first 30s since boot.
+ *
+ * Getting/setting the flag may fail early at boot because of the order of
+ * initialization of various subsystems.  Tolerate some specific failures, but
+ * only if they happen before the first successful access to the flag.
+ */
+static void tpm_set_attack_flag(struct device *dev)
+{
+	int err;
+	struct timespec uptime;
+	int old_attack_flag;
+
+	if (!must_update_attack_flag)
+		return;
+
+	err = chromeos_get_tpm_attack_flag(&old_attack_flag);
+	if (err < 0) {
+		if (attack_fail_on_all_errors ||
+		    (err != -ENOSYS && err != -ENXIO)) {
+			/* Give up forever. */
+			dev_warn(dev, "tpm: get attack flag: %d\n", err);
+			must_update_attack_flag = false;
+		}
+		skip_attack_flag_clear = true;
+		return;
+	}
+	/* The old attack flag was read successfully. */
+	attack_flag_previously_set = old_attack_flag;
+
+	/* After the first success, stop tolerating errors. */
+	attack_fail_on_all_errors = true;
+
+	do_posix_clock_monotonic_gettime(&uptime);
+	monotonic_to_bootbased(&uptime);
+
+	/* We stop caring after 30 seconds. */
+	if (uptime.tv_sec > 30) {
+		must_update_attack_flag = false;
+		return;
+	}
+
+	/* Set the NVRAM bit that means a command is in progress. */
+	if (attack_flag_previously_set)
+		return;
+	err = chromeos_set_tpm_attack_flag(1);
+	if (err < 0) {
+		dev_warn(dev, "tpm: set attack flag: %d\n", err);
+		must_update_attack_flag = false;
+	}
+}
+
+
+static void tpm_clear_attack_flag(struct device *dev)
+{
+	int err;
+
+	if (!must_update_attack_flag ||
+	    attack_flag_previously_set ||
+	    skip_attack_flag_clear) {
+		skip_attack_flag_clear = false;
+		return;
+	}
+
+	err = chromeos_set_tpm_attack_flag(0);
+	if (err < 0) {
+		dev_warn(dev, "tpm: clear attack flag: %d\n", err);
+		must_update_attack_flag = false;
+		return;
+	}
+}
+
+
 /*
  * Returns max number of jiffies to wait
  */
@@ -432,6 +531,7 @@ static ssize_t tpm_transmit(struct tpm_chip *chip, const char *buf,
 	}
 
 	mutex_lock(&chip->tpm_mutex);
+	tpm_set_attack_flag(chip->dev);
 
 	if ((rc = chip->vendor.send(chip, (u8 *) buf, count)) < 0) {
 		dev_err(chip->dev,
@@ -470,6 +570,7 @@ out_recv:
 		dev_err(chip->dev,
 			"tpm_transmit: tpm_recv: error %zd\n", rc);
 out:
+	tpm_clear_attack_flag(chip->dev);
 	mutex_unlock(&chip->tpm_mutex);
 	return rc;
 }

@@ -122,6 +122,9 @@ static int vbc_get_or_set_kernel_flags(bool get, u32 *pflags,
 	ssize_t size;
 	int retval = 0;
 
+	if (!chromeos_vbc_ptr)
+		return -ENOSYS;
+
 	mutex_lock(&vbc_mutex);
 
 	size = vbc_read(buf, sizeof(buf));
@@ -168,7 +171,7 @@ static int vbc_write_byte(unsigned offset, u8 value)
 {
 	u8 buf[MAX_VBOOT_CONTEXT_BUFFER_SIZE];
 	ssize_t size;
-	int ret = 0;
+	int retval = 0;
 
 	if (!chromeos_vbc_ptr)
 		return -ENOSYS;
@@ -176,16 +179,16 @@ static int vbc_write_byte(unsigned offset, u8 value)
 	mutex_lock(&vbc_mutex);
 	size = vbc_read(buf, sizeof(buf));
 	if (size == 0) {
-		ret = -EIO;
+		retval = -EIO;
 		goto end;
 	}
 	if (size < 0) {
-		ret = size;
+		retval = size;
 		goto end;
 	}
 
 	if (offset >= (size - 1)) {
-		ret = -EINVAL;
+		retval = -EINVAL;
 		goto end;
 	}
 
@@ -195,10 +198,10 @@ static int vbc_write_byte(unsigned offset, u8 value)
 	buf[offset] = value;
 	buf[size - 1] = crc8(buf, size - 1);
 
-	ret = chromeos_vbc_ptr->write(buf, size);
+	retval = chromeos_vbc_ptr->write(buf, size);
 end:
 	mutex_unlock(&vbc_mutex);
-	return ret;
+	return retval;
 }
 
 /*
