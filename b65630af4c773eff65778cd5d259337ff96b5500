@@ -71,6 +71,30 @@
     },
     {
       "key": {
+        "uuid": "666bd831_86dbac18",
+        "filename": "drivers/misc/atu/atu_clk_maintainer.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 352,
+      "author": {
+        "id": 1121284
+      },
+      "writtenOn": "2015-03-26T13:29:39Z",
+      "side": 1,
+      "message": "Okay",
+      "parentUuid": "660f5879_bd688f1f",
+      "range": {
+        "startLine": 351,
+        "startChar": 0,
+        "endLine": 352,
+        "endChar": 11
+      },
+      "revId": "b65630af4c773eff65778cd5d259337ff96b5500",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "86144c89_f3efdafb",
         "filename": "drivers/misc/atu/atu_clk_maintainer.c",
         "patchSetId": 5
@@ -82,6 +106,30 @@
       "writtenOn": "2015-03-16T22:18:35Z",
       "side": 1,
       "message": "Just use int and return proper error codes.",
+      "range": {
+        "startLine": 421,
+        "startChar": 0,
+        "endLine": 421,
+        "endChar": 3
+      },
+      "revId": "b65630af4c773eff65778cd5d259337ff96b5500",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "06a21cbf_e3792cf9",
+        "filename": "drivers/misc/atu/atu_clk_maintainer.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 421,
+      "author": {
+        "id": 1121284
+      },
+      "writtenOn": "2015-03-26T13:29:39Z",
+      "side": 1,
+      "message": "Okay",
+      "parentUuid": "86144c89_f3efdafb",
       "range": {
         "startLine": 421,
         "startChar": 0,
@@ -186,6 +234,30 @@
     },
     {
       "key": {
+        "uuid": "a63870b1_cdf1c917",
+        "filename": "drivers/misc/atu/atu_clk_maintainer.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 707,
+      "author": {
+        "id": 1121284
+      },
+      "writtenOn": "2015-03-26T13:29:39Z",
+      "side": 1,
+      "message": "Okay",
+      "parentUuid": "660f5879_9d1313df",
+      "range": {
+        "startLine": 707,
+        "startChar": 2,
+        "endLine": 707,
+        "endChar": 12
+      },
+      "revId": "b65630af4c773eff65778cd5d259337ff96b5500",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "660f5879_3dd13f84",
         "filename": "drivers/misc/atu/atu_clk_maintainer.c",
         "patchSetId": 5
@@ -197,6 +269,30 @@
       "writtenOn": "2015-03-16T22:18:35Z",
       "side": 1,
       "message": "not necessary",
+      "range": {
+        "startLine": 750,
+        "startChar": 18,
+        "endLine": 750,
+        "endChar": 47
+      },
+      "revId": "b65630af4c773eff65778cd5d259337ff96b5500",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "06a21cbf_c37e28df",
+        "filename": "drivers/misc/atu/atu_clk_maintainer.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 750,
+      "author": {
+        "id": 1121284
+      },
+      "writtenOn": "2015-03-26T13:29:39Z",
+      "side": 1,
+      "message": "Okay",
+      "parentUuid": "660f5879_3dd13f84",
       "range": {
         "startLine": 750,
         "startChar": 18,
@@ -243,6 +339,30 @@
       "writtenOn": "2015-03-16T22:18:35Z",
       "side": 1,
       "message": "Again, please remove checks like this which should no longer be possible.",
+      "range": {
+        "startLine": 28,
+        "startChar": 0,
+        "endLine": 31,
+        "endChar": 2
+      },
+      "revId": "b65630af4c773eff65778cd5d259337ff96b5500",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c63d64a0_6e352f54",
+        "filename": "drivers/misc/atu/atu_clk_ntp.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1121284
+      },
+      "writtenOn": "2015-03-26T13:29:39Z",
+      "side": 1,
+      "message": "Okay.",
+      "parentUuid": "660f5879_7840e563",
       "range": {
         "startLine": 28,
         "startChar": 0,
