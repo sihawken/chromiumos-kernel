@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "a37b02ac_b81bb59c",
+        "filename": "drivers/spi/spi-rockchip.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 526,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2015-03-26T20:35:33Z",
+      "side": 1,
+      "message": "OK.  Even if we have an input clock of ~1000000 (way slower than expected), it looks as if this will make the math at most .026% off, which seems totally fine.  ;)",
+      "range": {
+        "startLine": 526,
+        "startChar": 41,
+        "endLine": 526,
+        "endChar": 60
+      },
+      "revId": "5c5d22d5b6093fc674ab3bd64f18b8867104dff4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "639caa2a_af0041b9",
         "filename": "drivers/spi/spi-rockchip.c",
         "patchSetId": 3
@@ -18,6 +41,29 @@
         "startChar": 2,
         "endLine": 529,
         "endChar": 11
+      },
+      "revId": "5c5d22d5b6093fc674ab3bd64f18b8867104dff4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a37b02ac_18dd095e",
+        "filename": "drivers/spi/spi-rockchip.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 529,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2015-03-26T20:35:33Z",
+      "side": 1,
+      "message": "...there is a \"pr_warn_once\", but that\u0027s definitely picking nits.",
+      "range": {
+        "startLine": 529,
+        "startChar": 30,
+        "endLine": 529,
+        "endChar": 34
       },
       "revId": "5c5d22d5b6093fc674ab3bd64f18b8867104dff4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
