@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "83a19e60_e292e224",
+        "filename": "Documentation/devicetree/bindings/spi/spi-rockchip.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1002133
+      },
+      "writtenOn": "2015-03-26T18:34:15Z",
+      "side": 1,
+      "message": "It was 0 before since it always overwrites the whole CTRLR0, and it will be zero after this patch if you leave out the option.\n\nSince the description essentially says \"set this to delay after SCLK\", shouldn\u0027t it be clear that not adding the option will result in no delay?",
+      "parentUuid": "83a19e60_62f252b7",
+      "revId": "b14fc84e2b0a4ec5bd0eaf3ba945c08aecf04a5a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "639caa2a_616ed280",
         "filename": "drivers/spi/spi-rockchip.c",
         "patchSetId": 1
@@ -42,6 +60,30 @@
     },
     {
       "key": {
+        "uuid": "83a19e60_628fb27f",
+        "filename": "drivers/spi/spi-rockchip.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 526,
+      "author": {
+        "id": 1002133
+      },
+      "writtenOn": "2015-03-26T18:34:15Z",
+      "side": 1,
+      "message": "Hmm... yeah, it can overflow in several different constellations, unfortunately. I think the only real safe way to write it is something like this (unfortunately at the cost of readability):\n\n DIV_ROUND_CLOSEST(rs-\u003ersd_nsecs * (rs-\u003emax_freq \u003e\u003e 8), 1000000000 \u003e\u003e 8);",
+      "parentUuid": "639caa2a_616ed280",
+      "range": {
+        "startLine": 526,
+        "startChar": 25,
+        "endLine": 526,
+        "endChar": 66
+      },
+      "revId": "b14fc84e2b0a4ec5bd0eaf3ba945c08aecf04a5a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "83a19e60_2268caee",
         "filename": "drivers/spi/spi-rockchip.c",
         "patchSetId": 1
@@ -53,6 +95,24 @@
       "writtenOn": "2015-03-26T18:05:56Z",
       "side": 1,
       "message": "It seems like a warning would be justified if we were truncating...",
+      "revId": "b14fc84e2b0a4ec5bd0eaf3ba945c08aecf04a5a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a3922212_00682863",
+        "filename": "drivers/spi/spi-rockchip.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 528,
+      "author": {
+        "id": 1002133
+      },
+      "writtenOn": "2015-03-26T18:34:15Z",
+      "side": 1,
+      "message": "Will add",
+      "parentUuid": "83a19e60_2268caee",
       "revId": "b14fc84e2b0a4ec5bd0eaf3ba945c08aecf04a5a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
