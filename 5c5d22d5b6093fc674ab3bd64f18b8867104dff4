@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "639caa2a_af0041b9",
+        "filename": "drivers/spi/spi-rockchip.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 529,
+      "author": {
+        "id": 1002133
+      },
+      "writtenOn": "2015-03-26T19:07:47Z",
+      "side": 1,
+      "message": "This function is called an ungodly amount of times when you actually run flashrom (not quite sure why), so I think ratelimiting the warning is important. Unfortunately there is no dev_warn_once() (as far as I can tell), so I went with this instead.",
+      "range": {
+        "startLine": 529,
+        "startChar": 2,
+        "endLine": 529,
+        "endChar": 11
+      },
+      "revId": "5c5d22d5b6093fc674ab3bd64f18b8867104dff4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
