@@ -55,6 +55,7 @@ struct pistachio_clk_pll {
 	void __iomem *base;
 	struct pistachio_pll_rate_table *rates;
 	unsigned int nr_rates;
+	bool integer_mode;
 };
 
 static inline u32 pll_readl(struct pistachio_clk_pll *pll, u32 reg)
@@ -145,6 +146,10 @@ static int pll_gf40lp_frac_enable(struct clk_hw *hw)
 	val &= ~(PLL_FRAC_CTRL3_PD | PLL_FRAC_CTRL3_DACPD |
 		 PLL_FRAC_CTRL3_DSMPD | PLL_FRAC_CTRL3_FOUTPOSTDIVPD |
 		 PLL_FRAC_CTRL3_FOUT4PHASEPD | PLL_FRAC_CTRL3_FOUTVCOPD);
+
+	if (pll->integer_mode)
+		val |= PLL_FRAC_CTRL3_DSMPD;
+
 	pll_writel(pll, val, PLL_CTRL3);
 
 	val = pll_readl(pll, PLL_CTRL4);
@@ -183,6 +188,8 @@ static int pll_gf40lp_frac_set_rate(struct clk_hw *hw, unsigned long rate,
 	params = pll_get_params(pll, parent_rate, rate);
 	if (!params)
 		return -EINVAL;
+
+	pll->integer_mode = params->integer_mode;
 
 	/* Calculate the frac parameter */
 	frac = rate * params->refdiv * params->postdiv1 * params->postdiv2;

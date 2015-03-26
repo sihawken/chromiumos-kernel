@@ -104,6 +104,7 @@ struct pistachio_pll_rate_table {
 	unsigned int postdiv1;
 	unsigned int postdiv2;
 	unsigned int frac;
+	bool integer_mode;
 };
 
 enum pistachio_pll_type {
