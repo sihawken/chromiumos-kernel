@@ -22,6 +22,24 @@
       "revId": "c3e6689b7a7d166e52d46e96e4a1547998be0527",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a324e2ad_9337c4ae",
+        "filename": "drivers/media/platform/s5p-mfc/s5p_mfc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 653,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-03-26T09:29:27Z",
+      "side": 1,
+      "message": "Good catch. Looks like I failed at git commit --fixup.",
+      "parentUuid": "632e6a92_d4d9b21f",
+      "revId": "c3e6689b7a7d166e52d46e96e4a1547998be0527",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
