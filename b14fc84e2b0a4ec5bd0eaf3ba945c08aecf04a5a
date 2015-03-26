@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "a37b02ac_f5b6183c",
+        "filename": "Documentation/devicetree/bindings/spi/spi-rockchip.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2015-03-26T20:34:42Z",
+      "side": 1,
+      "message": "It wasn\u0027t clear to me whether not adding the option meant no delay or meant that we would carry the bootloader delay forward.  It happens that the delay was in a register that the old driver was already writing and that the old driver didn\u0027t do a read-modify-write of the driver (thus preserving bootloader settings).  It seems nice to just put some small wording in that says if not specified we\u0027ll use a delay of 0.",
+      "parentUuid": "83a19e60_e292e224",
+      "revId": "b14fc84e2b0a4ec5bd0eaf3ba945c08aecf04a5a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "639caa2a_616ed280",
         "filename": "drivers/spi/spi-rockchip.c",
         "patchSetId": 1
