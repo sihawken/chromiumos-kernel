@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "632e6a92_d4d9b21f",
+        "filename": "drivers/media/platform/s5p-mfc/s5p_mfc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 653,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-03-26T07:07:59Z",
+      "side": 1,
+      "message": "Is this part also related to this CL?",
+      "range": {
+        "startLine": 653,
+        "startChar": 1,
+        "endLine": 653,
+        "endChar": 8
+      },
+      "revId": "c3e6689b7a7d166e52d46e96e4a1547998be0527",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
