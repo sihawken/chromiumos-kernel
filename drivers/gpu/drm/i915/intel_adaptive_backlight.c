@@ -121,13 +121,24 @@ static void set_levels(struct drm_device *dev, int pipe, int multiplier)
 	int i;
 
 	if (INTEL_INFO(dev)->gen == 7) {
+		struct drm_crtc *crtc = dev_priv->pipe_to_crtc_mapping[pipe];
+		struct intel_crtc *intel_crtc = to_intel_crtc(crtc);
 		/* Ivb workaround, see the explanation at the top */
 		for (i = 0; i < 256; i++) {
-			int v = intel_fixed_div(i, multiplier);
-			if (v > 255)
-				v = 255;
-			v = v | (v << 8) | (v << 16);
-			I915_WRITE(LGC_PALETTE(pipe) + i * 4, v);
+			int r = intel_fixed_div(intel_crtc->lut_r[i],
+						multiplier);
+			int g = intel_fixed_div(intel_crtc->lut_g[i],
+						multiplier);
+			int b = intel_fixed_div(intel_crtc->lut_b[i],
+						multiplier);
+			if (r > 255)
+				r = 255;
+			if (g > 255)
+				g = 255;
+			if (b > 255)
+				b = 255;
+			I915_WRITE(LGC_PALETTE(pipe) + i * 4,
+				   b | (g << 8) | (r << 16));
 		}
 
 		return;
