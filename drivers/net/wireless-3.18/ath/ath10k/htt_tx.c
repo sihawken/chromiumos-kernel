@@ -345,6 +345,9 @@ int ath10k_htt_mgmt_tx(struct ath10k_htt *htt, struct sk_buff *msdu)
 	int len = 0;
 	int msdu_id = -1;
 	int res;
+#if defined(JETSTREAM_DEBUG)
+	struct ieee80211_hdr *hdr = (struct ieee80211_hdr *)msdu->data;
+#endif
 
 	res = ath10k_htt_tx_inc_pending(htt);
 	if (res)
@@ -373,6 +376,27 @@ int ath10k_htt_mgmt_tx(struct ath10k_htt *htt, struct sk_buff *msdu)
 	res = dma_mapping_error(dev, skb_cb->paddr);
 	if (res)
 		goto err_free_txdesc;
+
+#if defined(JETSTREAM_DEBUG)
+	if (ieee80211_is_auth(hdr->frame_control) ||
+		ieee80211_is_deauth(hdr->frame_control) ||
+		ieee80211_is_assoc_req(hdr->frame_control) ||
+		ieee80211_is_assoc_resp(hdr->frame_control) ||
+		ieee80211_is_reassoc_req(hdr->frame_control) ||
+		ieee80211_is_reassoc_resp(hdr->frame_control) ||
+		ieee80211_is_disassoc(hdr->frame_control)) {
+
+		u16 fc = le16_to_cpu(hdr->frame_control);
+
+		ath10k_dbg(ar, ATH10K_DBG_MGMT_ASSOC,
+				"htt mgmt tx skb %p len %d ftype %02x stype %02x RA %pM TA %pM\n",
+				txdesc, len,
+				fc & IEEE80211_FCTL_FTYPE,
+				fc & IEEE80211_FCTL_STYPE,
+				hdr->addr1,
+				hdr->addr2);
+	}
+#endif
 
 	skb_put(txdesc, len);
 	cmd = (struct htt_cmd *)txdesc->data;

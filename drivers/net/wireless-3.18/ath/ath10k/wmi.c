@@ -1630,6 +1630,29 @@ int ath10k_wmi_event_mgmt_rx(struct ath10k *ar, struct sk_buff *skb)
 		   status->freq, status->band, status->signal,
 		   status->rate_idx);
 
+#if defined(JETSTREAM_DEBUG)
+	if (ieee80211_is_auth(hdr->frame_control) ||
+		ieee80211_is_deauth(hdr->frame_control) ||
+		ieee80211_is_assoc_req(hdr->frame_control) ||
+		ieee80211_is_assoc_resp(hdr->frame_control) ||
+		ieee80211_is_reassoc_req(hdr->frame_control) ||
+		ieee80211_is_reassoc_resp(hdr->frame_control) ||
+		ieee80211_is_disassoc(hdr->frame_control)) {
+
+		ath10k_dbg(ar, ATH10K_DBG_MGMT_ASSOC,
+				"event mgmt rx skb %p len %d ftype %02x stype %02x RA %pM TA %pM\n",
+				skb, skb->len,
+				fc & IEEE80211_FCTL_FTYPE,
+				fc & IEEE80211_FCTL_STYPE,
+				hdr->addr1, hdr->addr2);
+
+	  ath10k_dbg(ar, ATH10K_DBG_MGMT_ASSOC,
+		"event mgmt rx freq %d band %d snr %d, rate_idx %d\n",
+		status->freq, status->band, status->signal,
+		status->rate_idx);
+	}
+#endif
+
 	ieee80211_rx(ar->hw, skb);
 	return 0;
 }
@@ -1747,8 +1770,11 @@ void ath10k_wmi_event_echo(struct ath10k *ar, struct sk_buff *skb)
 
 int ath10k_wmi_event_debug_mesg(struct ath10k *ar, struct sk_buff *skb)
 {
+	/* avoid cluttering log with these messages that are rarely useful */
+#if !defined(JETSTREAM_DEBUG)
 	ath10k_dbg(ar, ATH10K_DBG_WMI, "wmi event debug mesg len %d\n",
 		   skb->len);
+#endif
 
 	trace_ath10k_wmi_dbglog(ar, skb->data, skb->len);
 

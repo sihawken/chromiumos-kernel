@@ -197,6 +197,10 @@ void ath10k_peer_map_event(struct ath10k_htt *htt,
 
 	ath10k_dbg(ar, ATH10K_DBG_HTT, "htt peer map vdev %d peer %pM id %d\n",
 		   ev->vdev_id, ev->addr, ev->peer_id);
+#if defined(JETSTREAM_DEBUG)
+	ath10k_dbg(ar, ATH10K_DBG_HTT_PEER, "htt peer map vdev %d peer %pM id %d\n",
+		   ev->vdev_id, ev->addr, ev->peer_id);
+#endif
 
 	set_bit(ev->peer_id, peer->peer_ids);
 exit:
@@ -219,6 +223,10 @@ void ath10k_peer_unmap_event(struct ath10k_htt *htt,
 
 	ath10k_dbg(ar, ATH10K_DBG_HTT, "htt peer unmap vdev %d peer %pM id %d\n",
 		   peer->vdev_id, peer->addr, ev->peer_id);
+#if defined(JETSTREAM_DEBUG)
+	ath10k_dbg(ar, ATH10K_DBG_HTT_PEER, "htt peer unmap vdev %d peer %pM id %d\n",
+		   peer->vdev_id, peer->addr, ev->peer_id);
+#endif
 
 	clear_bit(ev->peer_id, peer->peer_ids);
 
