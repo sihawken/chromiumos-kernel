@@ -483,15 +483,15 @@ static enum cros_ec_pd_find_update_firmware_result cros_ec_find_update_firmware(
 
 	if (i == firmware_image_count)
 		return PD_UNKNOWN_DEVICE;
-	else if (memcmp(hash_entry->dev_rw_hash, img->hash, PD_RW_HASH_SIZE)
-			== 0)
-		return PD_ALREADY_HAVE_LATEST;
 
 	/* Always update if PD device is stuck in RO. */
 	if (hash_entry->current_image != EC_IMAGE_RW) {
 		dev_info(dev, "Updating FW since PD dev is in RO\n");
 		return PD_DO_UPDATE;
 	}
+
+	if (memcmp(hash_entry->dev_rw_hash, img->hash, PD_RW_HASH_SIZE)	== 0)
+		return PD_ALREADY_HAVE_LATEST;
 
 	dev_info(dev, "Considering upgrade from existing RW: %x %x %x %x\n",
 		 hash_entry->dev_rw_hash[0],
