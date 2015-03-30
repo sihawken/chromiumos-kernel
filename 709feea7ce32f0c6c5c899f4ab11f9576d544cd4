@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "03dccefb_654d8c4d",
+        "filename": "arch/mips/kernel/reset.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1123084
+      },
+      "writtenOn": "2015-03-30T16:17:06Z",
+      "side": 1,
+      "message": "FYI, checkpatch usually wants these to look like:\n\nwhile (1)\n        ;",
+      "revId": "709feea7ce32f0c6c5c899f4ab11f9576d544cd4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
