@@ -327,6 +327,31 @@ static int cros_ec_pd_get_num_ports(struct device *dev,
 	return ret;
 }
 
+/**
+ * cros_ec_pd_reboot - Reboot PD device.  Returns zero on success <0 on failure.
+ *
+ * @dev: PD device
+ * @pd_dev: EC PD device
+ */
+static int cros_ec_pd_reboot(struct device *dev, struct cros_ec_dev *pd_dev,
+			     struct ec_params_usb_pd_fw_update *pd_cmd)
+{
+	int ret;
+
+	pd_cmd->cmd = USB_PD_FW_REBOOT;
+	pd_cmd->size = 0;
+	ret = cros_ec_pd_send_fw_update_cmd(dev, pd_dev, pd_cmd);
+	if (ret < 0)
+		return ret;
+
+	/*
+	 * Wait for the charger to reboot.
+	 * TODO(shawnn): Instead of waiting for a fixed period of time, wait
+	 * to recieve an interrupt that signals the charger is back online.
+	 */
+	msleep(4000);
+	return 0;
+}
 
 /**
  * cros_ec_pd_fw_update - Send EC_CMD_USB_PD_FW_UPDATE command to perform
@@ -365,22 +390,13 @@ static int cros_ec_pd_fw_update(struct device *dev,
 		return ret;
 	}
 
-	/* Reboot PD */
-	pd_cmd->cmd = USB_PD_FW_REBOOT;
-	pd_cmd->size = 0;
-	ret = cros_ec_pd_send_fw_update_cmd(dev, pd_dev, pd_cmd);
+	/* reboot */
+	ret = cros_ec_pd_reboot(dev, pd_dev, pd_cmd);
 	if (ret < 0) {
 		dev_err(dev, "Unable to reboot Port%d PD (err:%d)\n",
 			port, ret);
 		return ret;
 	}
-
-	/*
-	 * Wait for the charger to reboot.
-	 * TODO(shawnn): Instead of waiting for a fixed period of time, wait
-	 * to recieve an interrupt that signals the charger is back online.
-	 */
-	msleep(4000);
 
 	/*
 	 * Force re-entry into GFU mode for USBPD devices that don't enter
@@ -420,10 +436,8 @@ static int cros_ec_pd_fw_update(struct device *dev,
 	/* Wait 100ms to guarantee that writes finish */
 	msleep(100);
 
-	/* Reboot PD into new RW */
-	pd_cmd->cmd = USB_PD_FW_REBOOT;
-	pd_cmd->size = 0;
-	ret = cros_ec_pd_send_fw_update_cmd(dev, pd_dev, pd_cmd);
+	/* reboot */
+	ret = cros_ec_pd_reboot(dev, pd_dev, pd_cmd);
 	if (ret < 0) {
 		dev_err(dev,
 			"Unable to reboot Port%d PD post-flash (err:%d)\n",
