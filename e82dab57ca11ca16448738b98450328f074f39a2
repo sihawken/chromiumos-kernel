@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "43308612_6ea65411",
+        "filename": "arch/arm/boot/dts/rk3288-veyron.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 562,
+      "author": {
+        "id": 1000153
+      },
+      "writtenOn": "2015-03-30T21:35:34Z",
+      "side": 1,
+      "message": "let\u0027s remove these lines also, since we don\u0027t use this interrupt.",
+      "range": {
+        "startLine": 560,
+        "startChar": 15,
+        "endLine": 562,
+        "endChar": 41
+      },
+      "revId": "e82dab57ca11ca16448738b98450328f074f39a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
