@@ -625,6 +625,87 @@ static int vidioc_streamoff(struct file *file, void *priv,
 	return ret;
 }
 
+static void rk3288_vpu_dec_set_decode_param(struct rk3288_vpu_ctx *ctx,
+					    struct v4l2_ctrl *ctrl)
+{
+	struct v4l2_ctrl_h264_decode_param *dec_param = ctrl->p_new.p;
+	const struct v4l2_h264_dpb_entry *new_dpb;
+	u8 *dpb_map = ctx->run.h264d.dpb_map;
+	struct v4l2_h264_dpb_entry *cur_dpb;
+	unsigned long used = 0;
+	unsigned long new = 0;
+	int i, j;
+
+	/* Disable all entries by default. */
+	for (j = 0; j < ARRAY_SIZE(ctx->run.h264d.dpb); ++j) {
+		cur_dpb = &ctx->run.h264d.dpb[j];
+
+		cur_dpb->flags &= ~V4L2_H264_DPB_ENTRY_FLAG_ACTIVE;
+	}
+
+	/* Try to match new DPB entries with existing ones by their POCs. */
+	for (i = 0; i < ARRAY_SIZE(dec_param->dpb); ++i) {
+		new_dpb = &dec_param->dpb[i];
+
+		if (!(new_dpb->flags & V4L2_H264_DPB_ENTRY_FLAG_ACTIVE))
+			continue;
+
+		for_each_clear_bit(j, &used, ARRAY_SIZE(ctx->run.h264d.dpb)) {
+			cur_dpb = &ctx->run.h264d.dpb[j];
+
+			if (new_dpb->top_field_order_cnt ==
+					cur_dpb->top_field_order_cnt &&
+			    new_dpb->bottom_field_order_cnt ==
+					cur_dpb->bottom_field_order_cnt) {
+				memcpy(cur_dpb, new_dpb, sizeof(*cur_dpb));
+				set_bit(j, &used);
+				dpb_map[i] = j;
+				break;
+			}
+		}
+
+		if (j == ARRAY_SIZE(ctx->run.h264d.dpb))
+			set_bit(i, &new);
+	}
+
+	/* For entries that could not be matched, use remaining free slots. */
+	for_each_set_bit(i, &new, ARRAY_SIZE(dec_param->dpb)) {
+		new_dpb = &dec_param->dpb[i];
+
+		j = find_first_zero_bit(&used, ARRAY_SIZE(ctx->run.h264d.dpb));
+		/*
+		 * Both arrays are of the same sizes, so there is no way
+		 * we can end up with no space in target array, unless
+		 * something is buggy.
+		 */
+		BUG_ON(j >= ARRAY_SIZE(ctx->run.h264d.dpb));
+		cur_dpb = &ctx->run.h264d.dpb[j];
+		memcpy(cur_dpb, new_dpb, sizeof(*cur_dpb));
+		set_bit(j, &used);
+		dpb_map[i] = j;
+	}
+
+	/*
+	 * Verify that reference picture lists are in range, since they
+	 * will be indexing dpb_map[] when programming the hardware.
+	 *
+	 * Fallback to 0 should be safe, as we will get at most corrupt
+	 * decoding result, without any serious side effects.
+	 */
+	for (i = 0; i < ARRAY_SIZE(dec_param->ref_pic_list_b0); ++i)
+		if (dec_param->ref_pic_list_b0[i]
+		    >= ARRAY_SIZE(ctx->run.h264d.dpb_map))
+			dec_param->ref_pic_list_b0[i] = 0;
+	for (i = 0; i < ARRAY_SIZE(dec_param->ref_pic_list_b1); ++i)
+		if (dec_param->ref_pic_list_b1[i]
+		    >= ARRAY_SIZE(ctx->run.h264d.dpb_map))
+			dec_param->ref_pic_list_b1[i] = 0;
+	for (i = 0; i < ARRAY_SIZE(dec_param->ref_pic_list_p0); ++i)
+		if (dec_param->ref_pic_list_p0[i]
+		    >= ARRAY_SIZE(ctx->run.h264d.dpb_map))
+			dec_param->ref_pic_list_p0[i] = 0;
+}
+
 static int rk3288_vpu_dec_s_ctrl(struct v4l2_ctrl *ctrl)
 {
 	struct rk3288_vpu_ctx *ctx = ctrl_to_ctx(ctrl);
@@ -640,9 +721,14 @@ static int rk3288_vpu_dec_s_ctrl(struct v4l2_ctrl *ctrl)
 	case V4L2_CID_MPEG_VIDEO_H264_PPS:
 	case V4L2_CID_MPEG_VIDEO_H264_SCALING_MATRIX:
 	case V4L2_CID_MPEG_VIDEO_H264_SLICE_PARAM:
-	case V4L2_CID_MPEG_VIDEO_H264_DECODE_PARAM:
 	case V4L2_CID_MPEG_VIDEO_VP8_FRAME_HDR:
 		/* These controls are used directly. */
+		break;
+
+	case V4L2_CID_MPEG_VIDEO_H264_DECODE_PARAM:
+		if (ctrl->store)
+			break;
+		rk3288_vpu_dec_set_decode_param(ctx, ctrl);
 		break;
 
 	default:
