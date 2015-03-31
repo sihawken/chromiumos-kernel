@@ -34,6 +34,41 @@
       "revId": "381c94aaafe9c513f8b866e74e3dcb087099b55f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e3d89a3c_626e98ae",
+        "filename": "drivers/net/wireless-3.8/brcm80211/brcmfmac/wl_cfg80211.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 5246,
+      "author": {
+        "id": 1000233
+      },
+      "writtenOn": "2015-03-31T07:31:03Z",
+      "side": 1,
+      "message": "I agree that, so long as the data from the firmware is good, this code will always find a matching channel. But if the firmware returns bad data, then I believe this code will silently misbehave.\n\nHow about adding a WARN_ON, so that we\u0027ll at least know if something like that happens?",
+      "parentUuid": "267f204e_44fa00ba",
+      "revId": "381c94aaafe9c513f8b866e74e3dcb087099b55f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e3d89a3c_82739c95",
+        "filename": "drivers/net/wireless-3.8/brcm80211/brcmfmac/wl_cfg80211.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 5262,
+      "author": {
+        "id": 1000233
+      },
+      "writtenOn": "2015-03-31T07:31:03Z",
+      "side": 1,
+      "message": "Please add a comment noting that this may override flags set by CRDA, and that such behavior is intentional (since the firmware implements regulatory rules itself).",
+      "revId": "381c94aaafe9c513f8b866e74e3dcb087099b55f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
