@@ -310,12 +310,11 @@ int rockchip_edp_transfer(struct drm_dp_aux *aux,
 	case DP_AUX_I2C_WRITE:
 		if (msg->request & DP_AUX_I2C_MOT)
 			val = AUX_LENGTH(msg->size) |
-				AUX_TX_COMM_I2C_TRANSACTION |
-				AUX_TX_COMM_MOT | AUX_TX_COMM_WRITE;
+				AUX_TX_COMM_I2C_TRANSACTION | AUX_TX_COMM_WRITE;
 		else
 			val = AUX_LENGTH(msg->size) |
 				AUX_TX_COMM_I2C_TRANSACTION |
-				AUX_TX_COMM_WRITE;
+				AUX_TX_COMM_WRITE | AUX_TX_COMM_MOT;
 
 		buf = (u8 *)msg->buffer;
 		for (i = 0; i < msg->size; i++)
@@ -324,12 +323,11 @@ int rockchip_edp_transfer(struct drm_dp_aux *aux,
 	case DP_AUX_I2C_READ:
 		if (msg->request & DP_AUX_I2C_MOT)
 			val = AUX_LENGTH(msg->size) |
-				AUX_TX_COMM_I2C_TRANSACTION |
-				AUX_TX_COMM_MOT | AUX_TX_COMM_READ;
+				AUX_TX_COMM_I2C_TRANSACTION | AUX_TX_COMM_READ;
 		else
 			val = AUX_LENGTH(msg->size) |
 				AUX_TX_COMM_I2C_TRANSACTION |
-				AUX_TX_COMM_READ;
+				AUX_TX_COMM_READ | AUX_TX_COMM_MOT;
 		break;
 	case DP_AUX_NATIVE_WRITE:
 		val = AUX_LENGTH(msg->size) | AUX_TX_COMM_DP_TRANSACTION |
