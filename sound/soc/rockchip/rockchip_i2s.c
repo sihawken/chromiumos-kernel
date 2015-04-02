@@ -277,10 +277,23 @@ static int rockchip_i2s_trigger(struct snd_pcm_substream *substream,
 	case SNDRV_PCM_TRIGGER_START:
 	case SNDRV_PCM_TRIGGER_RESUME:
 	case SNDRV_PCM_TRIGGER_PAUSE_RELEASE:
-		if (substream->stream == SNDRV_PCM_STREAM_CAPTURE)
-			rockchip_snd_rxctrl(i2s, 1);
-		else
+		if (substream->stream == SNDRV_PCM_STREAM_CAPTURE) {
+			if (i2s->tx_start) {
+				/*
+				 * Reset txctrl when capture/playback
+				 * at the same time
+				 */
+				rockchip_snd_txctrl(i2s, 0);
+				mdelay(5);
+				rockchip_snd_rxctrl(i2s, 1);
+				mdelay(5);
+				rockchip_snd_txctrl(i2s, 1);
+				mdelay(5);
+			} else
+				rockchip_snd_rxctrl(i2s, 1);
+		} else {
 			rockchip_snd_txctrl(i2s, 1);
+		}
 		break;
 	case SNDRV_PCM_TRIGGER_SUSPEND:
 	case SNDRV_PCM_TRIGGER_STOP:
