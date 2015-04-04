@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "63f74ae2_bf465910",
+        "filename": "drivers/gpu/drm/i915/intel_dp.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 3404,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2015-04-04T04:17:47Z",
+      "side": 1,
+      "message": "can we either backport upstream\u0027s, or make sure that the name/behavior here matches what upstream is using? That way we don\u0027t need to bother about user space moving forward",
+      "revId": "8a658a5502719e546ac824e37f08ed15c555d438",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
