@@ -993,9 +993,9 @@ static int pistachio_pinmux_enable(struct pinctrl_dev *pctldev,
 		}
 	}
 
-	range = pinctrl_find_gpio_range_from_pin(pctl->pctldev, group);
+	range = pinctrl_find_gpio_range_from_pin(pctl->pctldev, pg->pin);
 	if (range)
-		gpio_disable(gc_to_bank(range->gc), group - range->pin_base);
+		gpio_disable(gc_to_bank(range->gc), pg->pin - range->pin_base);
 
 	return 0;
 }
