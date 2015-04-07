@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e38eda7f_8f7db5e3",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_edp_reg.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 315,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2015-04-07T17:20:03Z",
+      "side": 1,
+      "message": "That\u0027s not how I read the table.  I read it like this:\n\n* Bit 2: 1 \u003d MOT, 0 \u003d not MOT\n* Bit 1 and bit 0: 00 \u003d write, 01 \u003d read, 10 \u003d write_status_request, 11 \u003d reserved\n\n...in other words I assume that there\u0027s a typo and that write_status_request is 10.  Why do I think that?\n\n* I looked at the Display Port Standard doc and it appears to agree with me.\n* The kernel #defines agree with me (DP_AUX_I2C_STATUS \u003d 0x2)\n* There would be no reason to define two bits (comm[1] and comm[0]) if we only needed two states.  If we were trying to support future expansion then it would explicitly say that comm[1] \u003d 1 means RESERVED.",
+      "range": {
+        "startLine": 312,
+        "startChar": 4,
+        "endLine": 315,
+        "endChar": 15
+      },
+      "revId": "730789c5d90c2c583d572d45505b56ca3700c199",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "832a7e12_7d4eebc6",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_edp_reg.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 352,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2015-04-07T17:20:03Z",
+      "side": 1,
+      "message": "I think perhaps you need a case for DP_AUX_I2C_STATUS here, no?",
+      "revId": "730789c5d90c2c583d572d45505b56ca3700c199",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
