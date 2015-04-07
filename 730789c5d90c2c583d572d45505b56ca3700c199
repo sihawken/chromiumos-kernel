@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "236e327b_8978597b",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_edp_reg.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 315,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-04-07T23:08:52Z",
+      "side": 1,
+      "message": "I agree with Doug.  There appears to be two typos in the \"Request Command\" table (write_status_request\u003d10 \u0026 reserved\u003d11).",
+      "parentUuid": "e38eda7f_8f7db5e3",
+      "range": {
+        "startLine": 312,
+        "startChar": 4,
+        "endLine": 315,
+        "endChar": 15
+      },
+      "revId": "730789c5d90c2c583d572d45505b56ca3700c199",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "832a7e12_7d4eebc6",
         "filename": "drivers/gpu/drm/rockchip/rockchip_edp_reg.c",
         "patchSetId": 3
@@ -36,6 +60,64 @@
       "writtenOn": "2015-04-07T17:20:03Z",
       "side": 1,
       "message": "I think perhaps you need a case for DP_AUX_I2C_STATUS here, no?",
+      "revId": "730789c5d90c2c583d572d45505b56ca3700c199",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "236e327b_e98315d9",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_edp_reg.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 352,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-04-07T23:08:52Z",
+      "side": 1,
+      "message": "I don\u0027t think the driver ever generates a \"DP_AUX_I2C_STATUS\" request, however, so I doubt this is the magic bullet :-)",
+      "parentUuid": "832a7e12_7d4eebc6",
+      "revId": "730789c5d90c2c583d572d45505b56ca3700c199",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0365ae95_c85def58",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_edp_reg.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 402,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-04-07T23:08:52Z",
+      "side": 1,
+      "message": "By the way, this looks a little funny.  If there was an error (DP_INT_STA \u0026 AUX_ERR), then we want to read which error (AUX_CH_STA \u0026 AUX_STATUS_MASK) and print it.  Something like:\n\n  /* Clear interrupt source for AUX CH access error */\n  val \u003d readl(edp-\u003eregs + DP_INT_STA);\n  if (val \u0026 AUX_ERR) {\n    writel(AUX_ERR, edp-\u003eregs + DP_INT_STA);\n\n    /* Check AUX CH error access status */\n    val \u003d readl(edp-\u003eregs + AUX_CH_STA);\n    dev_err(edp-\u003edev, \"AUX channel busy: %u error: %#x\\n\",\n            val \u0026 AUX_BUSY, val \u0026 AUX_STATUS_MASK);\n\n    return -EREMOTEIO;\n  }\n\nAlso, if the AUX channel is busy, we should detect that and abort the transaction:\n\n    val \u003d readl(edp-\u003eregs + AUX_CH_STA);\n    if (val \u0026 AUX_BUSY)\n      return -EBUSY;\n\nBut I\u0027m not sure when to check this - do we check before attempting the transaction, or does AUX_BUSY trigger the DP_IN_STA \u0026 AUX_ERR interrupt?",
+      "range": {
+        "startLine": 389,
+        "startChar": 0,
+        "endLine": 402,
+        "endChar": 2
+      },
+      "revId": "730789c5d90c2c583d572d45505b56ca3700c199",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "236e327b_e968f5a2",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_edp_reg.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 403,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-04-07T23:08:52Z",
+      "side": 1,
+      "message": "Also, here we should check the actual AUX reply message, (See the \"Reply Command\" table:\n\n  val \u003d readl(edp-\u003eregs + AUX_RX_COMM);\n  msg-\u003ereply \u003d val \u0026 (DP_AUX_NATIVE_REPLY_MASK | DP_AUX_I2C_REPLY_MASK);\n\n\nHopefully, this will propagate i2c/aux NAK \u0026 DEFER responses up so that the common layer can retry as needed.",
       "revId": "730789c5d90c2c583d572d45505b56ca3700c199",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
