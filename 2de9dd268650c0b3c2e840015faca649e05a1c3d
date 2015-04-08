@@ -1,0 +1,205 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8316fefe_549a8cba",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_edp_reg.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 281,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-04-08T10:35:03Z",
+      "side": 1,
+      "message": "int ret;\nsize_t count;\n\n\n You are implicitly relying on \"ret\u003d0\" to return 0 for the write/size\u003d0/NAK case.\n Instead, explicit set ret \u003d 0 in the else clause of the if on line 418.",
+      "range": {
+        "startLine": 281,
+        "startChar": 1,
+        "endLine": 281,
+        "endChar": 7
+      },
+      "revId": "2de9dd268650c0b3c2e840015faca649e05a1c3d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8316fefe_749d08b1",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_edp_reg.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 311,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-04-08T10:35:03Z",
+      "side": 1,
+      "message": "How do you know this?\n\nIs this still needed with proper AUX/I2C ACK/NAK handling?",
+      "range": {
+        "startLine": 311,
+        "startChar": 1,
+        "endLine": 311,
+        "endChar": 43
+      },
+      "revId": "2de9dd268650c0b3c2e840015faca649e05a1c3d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8316fefe_b4732019",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_edp_reg.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 346,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-04-08T10:35:03Z",
+      "side": 1,
+      "message": "This is a nice refactoring copied from tegra :-).\n\nBut, it doesn\u0027t actually belong to the fix here - so please move to a separate commit.",
+      "range": {
+        "startLine": 341,
+        "startChar": 0,
+        "endLine": 346,
+        "endChar": 2
+      },
+      "revId": "2de9dd268650c0b3c2e840015faca649e05a1c3d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8316fefe_d48dfc83",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_edp_reg.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 384,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-04-08T10:35:03Z",
+      "side": 1,
+      "message": "If there was an error interrupt, I think you still need to write 1 to the bit to clear it:\n\n val \u003d readl(edp-\u003eregs + DP_INT_STA);\n if (val \u0026 AUX_ERR)\n    writel(AUX_ERR, edp-\u003eregs + DP_INT_STA);",
+      "revId": "2de9dd268650c0b3c2e840015faca649e05a1c3d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a31782fa_55e44c4f",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_edp_reg.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 387,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-04-08T10:35:03Z",
+      "side": 1,
+      "message": "(1) || not |\n(2) val \u0026 AUX_STATUS_MASK is sufficient, so:\n\n  if ((val \u0026 AUX_STATUS_MASK) || (val \u0026 AUX_BUSY)) {",
+      "range": {
+        "startLine": 387,
+        "startChar": 36,
+        "endLine": 387,
+        "endChar": 37
+      },
+      "revId": "2de9dd268650c0b3c2e840015faca649e05a1c3d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "63110a09_d62fc2b5",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_edp_reg.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 390,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-04-08T10:35:03Z",
+      "side": 1,
+      "message": "You probably want to return -EBUSY only if busy.  Perhaps:\n\n return (val \u0026 AUX_BUSY) ? -EBUSY : -EREMOTEIO;",
+      "range": {
+        "startLine": 390,
+        "startChar": 9,
+        "endLine": 390,
+        "endChar": 15
+      },
+      "revId": "2de9dd268650c0b3c2e840015faca649e05a1c3d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "63110a09_96354a0e",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_edp_reg.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 415,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-04-08T10:35:03Z",
+      "side": 1,
+      "message": "AUX_RX_COMM already has the same bits as is expected by msg-\u003ereply, so no need for the switch.  Just:\n\n msg-\u003ereply \u003d val \u0026 (DP_AUX_NATIVE_REPLY_MASK | DP_AUX_I2C_REPLY_MASK);",
+      "range": {
+        "startLine": 395,
+        "startChar": 0,
+        "endLine": 415,
+        "endChar": 2
+      },
+      "revId": "2de9dd268650c0b3c2e840015faca649e05a1c3d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8316fefe_34a390f5",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_edp_reg.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 419,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-04-08T10:35:03Z",
+      "side": 1,
+      "message": "You can just combine these three conditions into one if and save an indent-level.",
+      "range": {
+        "startLine": 418,
+        "startChar": 0,
+        "endLine": 419,
+        "endChar": 39
+      },
+      "revId": "2de9dd268650c0b3c2e840015faca649e05a1c3d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "63110a09_166f7af6",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_edp_reg.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 322,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-04-08T10:35:03Z",
+      "side": 1,
+      "message": "Ok, but you don\u0027t need any of these, since they are duplicates of DP_AUX_*_REPLY_*",
+      "range": {
+        "startLine": 316,
+        "startChar": 0,
+        "endLine": 322,
+        "endChar": 40
+      },
+      "revId": "2de9dd268650c0b3c2e840015faca649e05a1c3d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
