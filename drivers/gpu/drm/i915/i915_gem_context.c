@@ -98,6 +98,9 @@
 static struct i915_hw_context *
 i915_gem_context_get(struct drm_i915_file_private *file_priv, u32 id);
 static int do_switch(struct i915_hw_context *to);
+static int mi_set_context(struct intel_ring_buffer *ring,
+			  struct i915_hw_context *new_context,
+			  u32 hw_flags);
 
 static int get_context_size(struct drm_device *dev)
 {
@@ -256,8 +259,12 @@ int i915_gem_context_init(struct drm_device *dev)
 		return 0;
 
 	/* If called from reset, or thaw... we've been here already */
-	if (dev_priv->ring[RCS].default_context)
+	if (dev_priv->ring[RCS].default_context) {
+		mi_set_context(&dev_priv->ring[RCS],
+			       dev_priv->ring[RCS].default_context,
+			       MI_FORCE_RESTORE | MI_SAVE_EXT_STATE_EN);
 		return 0;
+	}
 
 	dev_priv->hw_context_size = round_up(get_context_size(dev), 4096);
 
