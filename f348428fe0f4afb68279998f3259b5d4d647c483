@@ -1,0 +1,211 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "904c868c_ca8c670a",
+        "filename": "drivers/net/ethernet/atheros/nss-ecm/ecm_classifier_default.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1118439
+      },
+      "writtenOn": "2015-04-15T21:26:46Z",
+      "side": 1,
+      "message": "Will long-lived flows have more than 2^32 bytes?  Or is this just the number for each update?",
+      "range": {
+        "startLine": 27,
+        "startChar": 1,
+        "endLine": 28,
+        "endChar": 24
+      },
+      "revId": "f348428fe0f4afb68279998f3259b5d4d647c483",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "907ac6a8_a99365d3",
+        "filename": "drivers/net/ethernet/atheros/nss-ecm/ecm_db_types.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1118439
+      },
+      "writtenOn": "2015-04-15T21:26:46Z",
+      "side": 1,
+      "message": "Have already chosen to use \"interface\" in other files in the patch.",
+      "range": {
+        "startLine": 28,
+        "startChar": 7,
+        "endLine": 28,
+        "endChar": 28
+      },
+      "revId": "f348428fe0f4afb68279998f3259b5d4d647c483",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d080bec6_4b4de54c",
+        "filename": "drivers/net/ethernet/atheros/nss-ecm/ecm_db_types.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1118439
+      },
+      "writtenOn": "2015-04-15T21:26:46Z",
+      "side": 1,
+      "message": "Seems like you would want a completely separate enum for connections due to things above layer 4.",
+      "range": {
+        "startLine": 138,
+        "startChar": 1,
+        "endLine": 138,
+        "endChar": 50
+      },
+      "revId": "f348428fe0f4afb68279998f3259b5d4d647c483",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d080bec6_90c80c59",
+        "filename": "drivers/net/ethernet/atheros/nss-ecm/ecm_interface.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1118439
+      },
+      "writtenOn": "2015-04-15T21:26:46Z",
+      "side": 1,
+      "message": "expand iface-\u003einterface for consistency with above",
+      "range": {
+        "startLine": 41,
+        "startChar": 7,
+        "endLine": 41,
+        "endChar": 28
+      },
+      "revId": "f348428fe0f4afb68279998f3259b5d4d647c483",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "907ac6a8_9e1d7a68",
+        "filename": "drivers/net/ethernet/atheros/nss-ecm/ecm_tracker.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1118439
+      },
+      "writtenOn": "2015-04-15T21:26:46Z",
+      "side": 1,
+      "message": "Should be ecm_tracker_ip_header.",
+      "range": {
+        "startLine": 116,
+        "startChar": 15,
+        "endLine": 116,
+        "endChar": 28
+      },
+      "revId": "f348428fe0f4afb68279998f3259b5d4d647c483",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b07b4aac_b2ff49e2",
+        "filename": "drivers/net/ethernet/atheros/nss-ecm/ecm_tracker.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1118439
+      },
+      "writtenOn": "2015-04-15T21:26:46Z",
+      "side": 1,
+      "message": "Should be ecm_tracker_ip_header",
+      "range": {
+        "startLine": 128,
+        "startChar": 83,
+        "endLine": 128,
+        "endChar": 96
+      },
+      "revId": "f348428fe0f4afb68279998f3259b5d4d647c483",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "904c868c_aa836b05",
+        "filename": "drivers/net/ethernet/atheros/nss-ecm/ecm_types.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1118439
+      },
+      "writtenOn": "2015-04-15T21:26:46Z",
+      "side": 1,
+      "message": "This is not a macro, it is an inline function.",
+      "range": {
+        "startLine": 55,
+        "startChar": 22,
+        "endLine": 55,
+        "endChar": 27
+      },
+      "revId": "f348428fe0f4afb68279998f3259b5d4d647c483",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "506daeeb_40438271",
+        "filename": "drivers/net/ethernet/atheros/nss-ecm/ecm_types.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1118439
+      },
+      "writtenOn": "2015-04-15T21:26:46Z",
+      "side": 1,
+      "message": "Does NSS use a different convention for group-addressing?  Why must the upper 3 bits of the upper nibble be 1?",
+      "range": {
+        "startLine": 149,
+        "startChar": 61,
+        "endLine": 149,
+        "endChar": 71
+      },
+      "revId": "f348428fe0f4afb68279998f3259b5d4d647c483",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "904c868c_6af1f3ac",
+        "filename": "drivers/net/ethernet/atheros/nss-ecm/ecm_types.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 199,
+      "author": {
+        "id": 1118439
+      },
+      "writtenOn": "2015-04-15T21:26:46Z",
+      "side": 1,
+      "message": "Would be better to include a length and use snprintf for safety.",
+      "range": {
+        "startLine": 199,
+        "startChar": 1,
+        "endLine": 199,
+        "endChar": 8
+      },
+      "revId": "f348428fe0f4afb68279998f3259b5d4d647c483",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
