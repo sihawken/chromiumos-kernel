@@ -46,6 +46,10 @@ static const struct dw_hdmi_mpll_config rockchip_mpll_cfg[] = {
 			{ 0x40f3, 0x0000}
 		},
 	}, {
+		31500000, {
+			{ 0x00b3, 0x0000}
+		},
+	}, {
 		36000000, {
 			{ 0x00b3, 0x0000},
 			{ 0x2153, 0x0000},
@@ -56,6 +60,10 @@ static const struct dw_hdmi_mpll_config rockchip_mpll_cfg[] = {
 			{ 0x00b3, 0x0000},
 			{ 0x2153, 0x0000},
 			{ 0x40f3, 0x0000}
+		},
+	}, {
+		49500000, {
+			{ 0x0072, 0x0001}
 		},
 	}, {
 		54000000, {
@@ -76,13 +84,37 @@ static const struct dw_hdmi_mpll_config rockchip_mpll_cfg[] = {
 			{ 0x4061, 0x0002}
 		},
 	}, {
+		71000000, {
+			{ 0x0072, 0x0001}
+		},
+	}, {
+		73250000, {
+			{ 0x0072, 0x0001}
+		},
+	}, {
 		74250000, {
 			{ 0x0072, 0x0001},
 			{ 0x2145, 0x0002},
 			{ 0x4061, 0x0002}
 		},
 	}, {
+		75000000, {
+			{ 0x0072, 0x0001}
+		},
+	}, {
+		78750000, {
+			{ 0x0072, 0x0001}
+		},
+	}, {
 		83500000, {
+			{ 0x0072, 0x0001},
+		},
+	}, {
+		85500000, {
+			{ 0x0072, 0x0001},
+		},
+	}, {
+		88750000, {
 			{ 0x0072, 0x0001},
 		},
 	}, {
@@ -98,6 +130,22 @@ static const struct dw_hdmi_mpll_config rockchip_mpll_cfg[] = {
 			{ 0x4061, 0x0002}
 		},
 	}, {
+		115500000, {
+			{ 0x0051, 0x0002}
+		},
+	}, {
+		119000000, {
+			{ 0x0051, 0x0002}
+		},
+	}, {
+		135000000, {
+			{ 0x0051, 0x0002}
+		},
+	}, {
+		136750000, {
+			{ 0x0051, 0x0002}
+		},
+	}, {
 		146250000, {
 			{ 0x0051, 0x0002},
 			{ 0x2145, 0x0002},
@@ -108,6 +156,14 @@ static const struct dw_hdmi_mpll_config rockchip_mpll_cfg[] = {
 			{ 0x0051, 0x0003},
 			{ 0x214c, 0x0003},
 			{ 0x4064, 0x0003}
+		},
+	}, {
+		154000000, {
+			{ 0x0051, 0x0002},
+		},
+	}, {
+		162000000, {
+			{ 0x0051, 0x0002},
 		},
 	}, {
 		~0UL, {
@@ -129,11 +185,13 @@ static const struct dw_hdmi_curr_ctrl rockchip_cur_ctr[] = {
 	}, {
 		74250000,  { 0x0028, 0x0038, 0x0038 },
 	}, {
-		83500000,  { 0x0028, 0x0038, 0x0038 },
+		88750000,  { 0x0028, 0x0038, 0x0038 },
 	}, {
 		146250000, { 0x0038, 0x0038, 0x0038 },
 	}, {
 		148500000, { 0x0000, 0x0038, 0x0038 },
+	}, {
+		162000000, { 0x0034, 0x0034, 0x0034 },
 	}, {
 		~0UL,      { 0x0000, 0x0000, 0x0000},
 	}
@@ -172,9 +230,21 @@ dw_hdmi_rockchip_mode_valid(struct drm_connector *connector,
 	for (i = 0; mpll_cfg[i].mpixelclock != (~0UL); i++) {
 		if (pclk == mpll_cfg[i].mpixelclock) {
 			valid = true;
+
+			/* 
+			 * HACK: if we request 136,5MHz, PLL would hold and
+			 * can not wait the LOCK signal, so system get hang
+			 * and watch dog would restart kernel. So we force
+			 * clock to 136.55MHz.
+			 */
+			if (pclk == 136750000)
+				mode->clock = 136550;
+
 			break;
 		}
 	}
+
+	if ()
 
 	return (valid) ? MODE_OK : MODE_BAD;
 }
