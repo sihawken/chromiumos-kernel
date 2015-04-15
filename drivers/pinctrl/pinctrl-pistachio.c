@@ -11,6 +11,7 @@
  * version 2, as published by the Free Software Foundation.
  */
 
+#include <linux/clk.h>
 #include <linux/gpio.h>
 #include <linux/gpio/driver.h>
 #include <linux/interrupt.h>
@@ -120,6 +121,7 @@ struct pistachio_pinctrl_bank_data {
 struct pistachio_pinctrl {
 	struct device *dev;
 	void __iomem *base;
+	struct clk *rpu_clk;
 	struct pinctrl_dev *pctldev;
 	struct pistachio_pinctrl_bank_data *data;
 };
@@ -984,13 +986,20 @@ static inline struct pistachio_gpio_bank *irqd_to_bank(struct irq_data *d)
 
 static inline u32 gpio_readl(struct pistachio_gpio_bank *bank, u32 reg)
 {
-	return readl(bank->base + reg);
+	u32 val;
+
+	clk_prepare_enable(bank->pctl->rpu_clk);
+	val = readl(bank->base + reg);
+	clk_disable_unprepare(bank->pctl->rpu_clk);
+	return val;
 }
 
 static inline void gpio_writel(struct pistachio_gpio_bank *bank, u32 val,
 			       u32 reg)
 {
+	clk_prepare_enable(bank->pctl->rpu_clk);
 	writel(val, bank->base + reg);
+	clk_disable_unprepare(bank->pctl->rpu_clk);
 }
 
 static inline void gpio_mask_writel(struct pistachio_gpio_bank *bank,
@@ -1085,6 +1094,8 @@ static int pistachio_pinmux_enable(struct pinctrl_dev *pctldev,
 	unsigned int i;
 	u32 val;
 
+	clk_prepare_enable(pctl->rpu_clk);
+
 	if (pg->mux_reg > 0) {
 		for (i = 0; i < ARRAY_SIZE(pg->mux_option); i++) {
 			if (pg->mux_option[i] == func)
@@ -1119,6 +1130,8 @@ static int pistachio_pinmux_enable(struct pinctrl_dev *pctldev,
 	range = pinctrl_find_gpio_range_from_pin(pctl->pctldev, pg->pin);
 	if (range)
 		gpio_disable(gc_to_bank(range->gc), pg->pin - range->pin_base);
+
+	clk_disable_unprepare(pctl->rpu_clk);
 
 	return 0;
 }
@@ -1203,6 +1216,8 @@ static int pistachio_pinconf_set(struct pinctrl_dev *pctldev, unsigned pin,
 	u32 drv, val, arg;
 	unsigned int i;
 
+	clk_prepare_enable(pctl->rpu_clk);
+
 	for (i = 0; i < num_configs; i++) {
 		param = pinconf_to_config_param(configs[i]);
 		arg = pinconf_to_config_argument(configs[i]);
@@ -1281,6 +1296,7 @@ static int pistachio_pinconf_set(struct pinctrl_dev *pctldev, unsigned pin,
 		}
 	}
 
+	clk_disable_unprepare(pctl->rpu_clk);
 	return 0;
 }
 
@@ -1643,6 +1659,11 @@ static int pistachio_pinctrl_probe(struct platform_device *pdev)
 	pctl->base = devm_ioremap_resource(&pdev->dev, res);
 	if (IS_ERR(pctl->base))
 		return PTR_ERR(pctl->base);
+
+	pctl->rpu_clk = devm_clk_get(&pdev->dev, "rpu_core");
+	if (IS_ERR(pctl->rpu_clk))
+		/* This is an optional clock, so it's fine if it's missing */
+		pctl->rpu_clk = NULL;
 
 	pctl->pctldev = pinctrl_register(desc, &pdev->dev, pctl);
 	if (!pctl->pctldev) {
