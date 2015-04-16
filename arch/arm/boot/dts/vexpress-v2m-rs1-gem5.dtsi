@@ -32,21 +32,21 @@
 		 * Note: The pcie is probably not perfect.
 		 * It was created to support IDE for gem5.
 		 */
-		pci: gem5_pcie@0x30000000 {
+		pci: gem5_pcie@0xb0000000 {
 		compatible = "arm,gem5_pcie","pci";
 		device_type = "pci";
 		#interrupt-cells = <1>;
 		#size-cells = <2>;
 		#address-cells = <3>;
-		reg = <0 0x30000000 0x1000000>; /* Configuration Space */
+		reg = <0 0xb0000000 0x1000000>; /* Configuration Space */
 		virtual-reg = <0xf0000000>; /* Virtual address - cfg space*/
 		bus-range = <0 0>;
 		/* currently only 3 ranges accepted: MEM, MEMP & IO */
-		ranges = <0x42000000 0 0x41000000 0 0x41000000  0 0x01000000
+		ranges = <0xc2000000 0 0xc1000000 0 0xc1000000  0 0x01000000
 			/* ^- Prefetchable-Memory Space */
-			0x02000000 0 0x40000000 0 0x40000000  0 0x01000000
+			0x82000000 0 0xc0000000 0 0xc0000000  0 0x01000000
 			/* ^-Non-Prefetchable Mem Space */
-			0x01000000 0 0x2f000000 0 0x2f000000 0 0x00010000>;
+			0x81000000 0 0xaf000000 0 0xaf000000 0 0x00010000>;
 			/* ^-IO Space */
 		interrupt-parent = <&gic>;
 		interrupts = <17>;
@@ -60,6 +60,7 @@
 			>;
 		};
 
+/*
 		flash@0,00000000 {
 			compatible = "arm,vexpress-flash", "cfi-flash";
 			reg = <0 0x00000000 0x04000000>,
@@ -96,8 +97,9 @@
 			interrupts = <16>;
 			port1-otg;
 		};
+*/
 
-		iofpga@3,00000000 {
+		iofpga@3,80000000 {
 			compatible = "arm,amba-bus", "simple-bus";
 			#address-cells = <1>;
 			#size-cells = <1>;

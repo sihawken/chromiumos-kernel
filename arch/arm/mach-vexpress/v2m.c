@@ -40,11 +40,11 @@
 
 #include "core.h"
 
-#define V2M_PA_CS0	0x40000000
-#define V2M_PA_CS1	0x44000000
-#define V2M_PA_CS2	0x48000000
-#define V2M_PA_CS3	0x4c000000
-#define V2M_PA_CS7	0x10000000
+#define V2M_PA_CS0	0xc0000000
+#define V2M_PA_CS1	0xc4000000
+#define V2M_PA_CS2	0xc8000000
+#define V2M_PA_CS3	0xcc000000
+#define V2M_PA_CS7	0x90000000
 
 #define SPACE_CODE_BIT_LOCN 24
 #define SPACE_CODE_WIDTH 0x3
@@ -448,7 +448,7 @@ static void __init v2m_dt_hdlcd_init(void)
 
 static struct map_desc v2m_rs1_io_desc __initdata = {
 	.virtual	= V2M_PERIPH,
-	.pfn		= __phys_to_pfn(0x1c000000),
+	.pfn		= __phys_to_pfn(0x9c000000),
 	.length		= SZ_2M,
 	.type		= MT_DEVICE,
 };

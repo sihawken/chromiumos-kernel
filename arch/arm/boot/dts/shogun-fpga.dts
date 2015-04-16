@@ -9,7 +9,7 @@
 
 /dts-v1/;
 
-/memreserve/ 0x8f000000 0x01000000;
+/memreserve/ 0x0f000000 0x01000000;
 
 / {
 	model = "V2P-CA15";
@@ -43,21 +43,21 @@
 		};
 	};
 
-	memory@80000000 {
+	memory@0 {
 		device_type = "memory";
-		reg = <0 0x80000000 0 0x40000000>;
+		reg = <0 0 0 0x80000000>;
 	};
 
-	hdlcd@2b000000 {
+	hdlcd@ab000000 {
 		compatible = "arm,hdlcd";
-		reg = <0 0x2b000000 0 0x1000>;
+		reg = <0 0xab000000 0 0x1000>;
 		interrupts = <0 85 4>;
 		clocks = <&oscclk5>;
 		clock-names = "pxlclk";
 //		mode = "1024x768MR-16@60";
 		mode = "1920x1080MR-16@60";	// HD mode string
 //		mode = "3840x2160MR-16@60";	// UHD4K mode string
-		framebuffer = <0 0x8f000000 0 0x01000000>;
+		framebuffer = <0 0x0f000000 0 0x01000000>;
 	};
 /*
 	memory-controller@2b0a0000 {
@@ -77,15 +77,15 @@
 		clock-names = "apb_pclk";
 	};
 */
-	gic: interrupt-controller@2c001000 {
+	gic: interrupt-controller@ac001000 {
 		compatible = "arm,cortex-a15-gic", "arm,cortex-a9-gic";
 		#interrupt-cells = <3>;
 		#address-cells = <0>;
 		interrupt-controller;
-		reg = <0 0x2c001000 0 0x1000>,
-		      <0 0x2c002000 0 0x1000>,
-		      <0 0x2c004000 0 0x2000>,
-		      <0 0x2c006000 0 0x2000>;
+		reg = <0 0xac001000 0 0x1000>,
+		      <0 0xac002000 0 0x1000>,
+		      <0 0xac004000 0 0x2000>,
+		      <0 0xac006000 0 0x2000>;
 		interrupts = <1 9 0xf04>;
 	};
 /*
@@ -252,12 +252,12 @@
 
 		#address-cells = <2>;
 		#size-cells = <1>;
-		ranges = <0 0 0 0x08000000 0x04000000>,
-			 <1 0 0 0x14000000 0x04000000>,
-			 <2 0 0 0x18000000 0x04000000>,
-			 <3 0 0 0x1c000000 0x04000000>,
-			 <4 0 0 0x0c000000 0x04000000>,
-			 <5 0 0 0x10000000 0x04000000>;
+		ranges = <0 0 0 0x88000000 0x04000000>,
+			 <1 0 0 0x94000000 0x04000000>,
+			 <2 0 0 0x98000000 0x04000000>,
+			 <3 0 0 0x9c000000 0x04000000>,
+			 <4 0 0 0x8c000000 0x04000000>,
+			 <5 0 0 0x90000000 0x04000000>;
 
 		#interrupt-cells = <1>;
 		interrupt-map-mask = <0 0 63>;
