@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f03ce2f3_dfa91b8b",
+        "filename": "drivers/input/touchscreen/elants_i2c.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1178,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2015-04-17T23:33:01Z",
+      "side": 1,
+      "message": "Given that this an expected error, any way we can make the message more obvious that it\u0027s expected (or remove the message)?  Like \"reset gpio busy; trying again later\"",
+      "range": {
+        "startLine": 1178,
+        "startChar": 27,
+        "endLine": 1178,
+        "endChar": 45
+      },
+      "revId": "8653ab8688b5f00d7bd0d1b3a0ac4534db2162a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
