@@ -22,6 +22,30 @@
       "revId": "8653ab8688b5f00d7bd0d1b3a0ac4534db2162a9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d0c51e25_5fc931f9",
+        "filename": "drivers/input/touchscreen/elants_i2c.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1178,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2015-04-17T23:48:45Z",
+      "side": 1,
+      "message": "The driver core will notify us that device requests probe deferral, so the the sequence of messages is:\n\natmel_mxt_ts 3-004a: reset gpio is busy\ni2c 3-004a: Driver atmel_mxt_ts requests probe deferral\n\nis this still scary? I wanted to have a message that shows exactly why we are deferring even though regulators are ready.",
+      "parentUuid": "f03ce2f3_dfa91b8b",
+      "range": {
+        "startLine": 1178,
+        "startChar": 27,
+        "endLine": 1178,
+        "endChar": 45
+      },
+      "revId": "8653ab8688b5f00d7bd0d1b3a0ac4534db2162a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
