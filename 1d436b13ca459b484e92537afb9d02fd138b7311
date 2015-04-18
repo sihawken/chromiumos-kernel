@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "305cba63_dc0be124",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_vop.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1256,
+      "author": {
+        "id": 1003290
+      },
+      "writtenOn": "2015-04-18T04:16:10Z",
+      "side": 1,
+      "message": "this line is not necessary.",
+      "range": {
+        "startLine": 1256,
+        "startChar": 22,
+        "endLine": 1256,
+        "endChar": 23
+      },
+      "revId": "1d436b13ca459b484e92537afb9d02fd138b7311",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
