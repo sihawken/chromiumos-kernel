@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "d06c3e17_7c3c5175",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_vop.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1240,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2015-04-18T04:32:17Z",
+      "side": 1,
+      "message": "where is that documented? As far as I know this isn\u0027t forbidden",
+      "revId": "1d436b13ca459b484e92537afb9d02fd138b7311",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "305cba63_dc0be124",
         "filename": "drivers/gpu/drm/rockchip/rockchip_drm_vop.c",
         "patchSetId": 1
