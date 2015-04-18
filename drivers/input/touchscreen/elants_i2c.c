@@ -222,12 +222,14 @@ static int elants_i2c_execute_command(struct i2c_client *client,
 	msgs[1].buf = resp;
 
 	ret = i2c_transfer(client->adapter, msgs, ARRAY_SIZE(msgs));
-	if (ret < 0)
+	if (resp[FW_HDR_TYPE] != expected_response)
+		return -EIO;
+	/* if (ret < 0)
 		return ret;
 
 	if (ret != ARRAY_SIZE(msgs) || resp[FW_HDR_TYPE] != expected_response)
 		return -EIO;
-
+	*/
 	return 0;
 }
 
@@ -709,7 +711,7 @@ static int elants_i2c_fw_update(struct elants_data *ts)
 	char *fw_name;
 	int error;
 
-	fw_name = kasprintf(GFP_KERNEL, "elants_i2c_%4x.bin", ts->hw_version);
+	fw_name = kasprintf(GFP_KERNEL, "elants_i2c_%04x.bin", ts->hw_version);
 	if (!fw_name)
 		return -ENOMEM;
 
