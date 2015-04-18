@@ -72,7 +72,7 @@ enum {
 #define REG_INT_ALL       0x7f
 
 /* Constants */
-#define WAIT_TIMEOUT      200 /* ms */
+#define WAIT_TIMEOUT      1000 /* ms */
 #define DEFAULT_SCL_RATE  (100 * 1000) /* Hz */
 
 enum rk3x_i2c_state {
@@ -819,6 +819,8 @@ static int rk3x_i2c_xfer(struct i2c_adapter *adap,
 			i2c_writel(i2c, REG_CON_EN | REG_CON_STOP, REG_CON);
 
 			i2c->state = STATE_IDLE;
+
+			BUG_ON(1);
 
 			ret = -ETIMEDOUT;
 			break;
