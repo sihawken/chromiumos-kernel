@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "f055c239_4cc9db2b",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_vop.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1240,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2015-04-20T17:56:30Z",
+      "side": 1,
+      "message": "From what I can see, all the other drivers are going to do a real flip and return a valid vblank message if requested. There is no reason that rockchip should behave differently.\n\nDoing b) seems correct to me; painting on the front buffer will not always happen (and if that\u0027s what user space wants, after all, why not).",
+      "parentUuid": "904d66b1_df059f42",
+      "revId": "1d436b13ca459b484e92537afb9d02fd138b7311",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "305cba63_dc0be124",
         "filename": "drivers/gpu/drm/rockchip/rockchip_drm_vop.c",
         "patchSetId": 1
