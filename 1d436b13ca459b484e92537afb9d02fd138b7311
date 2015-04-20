@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "904d66b1_df059f42",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_vop.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1240,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-04-20T04:30:12Z",
+      "side": 1,
+      "message": "Yeah, probably this is allowed by DRM.  But, what would you like us to do when userspace requests flip to front buffer when a driver has page_flip with implicit sync semantics?\n\na) let the flip continue, deadlock when userspace submits a job to the GPU driver that tries to acquire the front buffer fence, and have the kernel hang when userspace subsequently disables the CRTC. (the crtc hangs waiting for the flip to complete, but the flip never completes because the gpu driver is still waiting on front buffer fence).\n- This is the current behavior, which is fine as long as Chrome behaves and doesn\u0027t try to (erroneously?) flip to  front buffer.\n\nb) release fence, let flip continue, gpu can get front buffer fence (even though it is onscreen), gpu renders onto front buffer (possibly causing visible artifacts), but flip completes without deadlock/hang\n\nc) (b) but with a WARN_ON() to signal that userspace is doing something unexpected, and we can catch via crash reports.\n- This is what this patch does.\n\nd) something else?",
+      "parentUuid": "d06c3e17_7c3c5175",
+      "revId": "1d436b13ca459b484e92537afb9d02fd138b7311",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "305cba63_dc0be124",
         "filename": "drivers/gpu/drm/rockchip/rockchip_drm_vop.c",
         "patchSetId": 1
@@ -30,6 +48,30 @@
       "writtenOn": "2015-04-18T04:16:10Z",
       "side": 1,
       "message": "this line is not necessary.",
+      "range": {
+        "startLine": 1256,
+        "startChar": 22,
+        "endLine": 1256,
+        "endChar": 23
+      },
+      "revId": "1d436b13ca459b484e92537afb9d02fd138b7311",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "50592e72_bab8b127",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_vop.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1256,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-04-20T04:30:12Z",
+      "side": 1,
+      "message": "oh, ok. drm_fence_signal_and_put() sets the fence to NULL.",
+      "parentUuid": "305cba63_dc0be124",
       "range": {
         "startLine": 1256,
         "startChar": 22,
