@@ -24,17 +24,24 @@ struct tegra_drm_file {
 	struct list_head contexts;
 };
 
+static struct platform_device *tegra_drm_pdev;
+
+static struct drm_driver tegra_drm_driver;
+
 static int tegra_drm_load(struct drm_device *drm, unsigned long flags)
 {
 	struct host1x_device *device = to_host1x_device(drm->dev);
 	struct tegra_drm *tegra;
 	int err;
 
+	printk(KERN_ERR"==== [%s:%d]\n",__func__,__LINE__);
 	tegra = kzalloc(sizeof(*tegra), GFP_KERNEL);
 	if (!tegra)
 		return -ENOMEM;
 
-	if (iommu_present(&platform_bus_type)) {
+	printk(KERN_ERR"==== [%s:%d]\n",__func__,__LINE__);
+/*	if (iommu_present(&platform_bus_type)) {
+		printk(KERN_ERR"==== [%s:%d]\n",__func__,__LINE__);
 		tegra->domain = iommu_domain_alloc(&platform_bus_type);
 		if (IS_ERR(tegra->domain)) {
 			err = PTR_ERR(tegra->domain);
@@ -44,25 +51,39 @@ static int tegra_drm_load(struct drm_device *drm, unsigned long flags)
 		DRM_DEBUG("IOMMU context initialized\n");
 		drm_mm_init(&tegra->mm, 0, SZ_2G);
 	}
-
+*/
+	printk(KERN_ERR"==== [%s:%d]\n",__func__,__LINE__);
 	dev_set_drvdata(drm->dev, tegra);
 	mutex_init(&tegra->clients_lock);
 	INIT_LIST_HEAD(&tegra->clients);
 	drm->dev_private = tegra;
 	tegra->drm = drm;
+	printk(KERN_ERR"==== [%s:%d] tegra->drm = %p\n",__func__,__LINE__,tegra->drm);
+	printk(KERN_ERR"==== [%s:%d] drm->dev = %p\n",__func__,__LINE__,drm->dev);
 
+	printk(KERN_ERR"==== [%s:%d]\n",__func__,__LINE__);
 	drm_mode_config_init(drm);
 
 	err = tegra_drm_fb_prepare(drm);
 	if (err < 0)
 		goto config;
 
+	printk(KERN_ERR"==== [%s:%d]\n",__func__,__LINE__);
 	drm_kms_helper_poll_init(drm);
 
-	err = host1x_device_init(device);
+///////////////////////////////////
+	err = drm_host1x_device_init(drm, device);
 	if (err < 0)
 		goto fbdev;
+///////////////////////////////////
 
+	printk(KERN_ERR"==== [%s:%d]\n",__func__,__LINE__);
+	printk(KERN_ERR"==== [%s:%d]\n",__func__,__LINE__);
+/*	err = drm_host1x_init(&tegra_drm_driver, device);
+	if (err < 0)
+		goto fbdev;*/
+
+	printk(KERN_ERR"==== [%s:%d]\n",__func__,__LINE__);
 	/*
 	 * We don't use the drm_irq_install() helpers provided by the DRM
 	 * core, so we need to set this manually in order to allow the
@@ -74,16 +95,18 @@ static int tegra_drm_load(struct drm_device *drm, unsigned long flags)
 	if (err < 0)
 		goto device;
 
+	printk(KERN_ERR"==== [%s:%d]\n",__func__,__LINE__);
 	err = tegra_drm_fb_init(drm);
 	if (err < 0)
 		goto vblank;
 
+	printk(KERN_ERR"==== [%s:%d]\n",__func__,__LINE__);
 	return 0;
 
 vblank:
 	drm_vblank_cleanup(drm);
 device:
-	host1x_device_exit(device);
+	drm_host1x_exit(&tegra_drm_driver, device);
 fbdev:
 	drm_kms_helper_poll_fini(drm);
 	tegra_drm_fb_free(drm);
@@ -94,7 +117,7 @@ config:
 		iommu_domain_free(tegra->domain);
 		drm_mm_takedown(&tegra->mm);
 	}
-free:
+/*free:*/
 	kfree(tegra);
 	return err;
 }
@@ -103,16 +126,17 @@ static int tegra_drm_unload(struct drm_device *drm)
 {
 	struct host1x_device *device = to_host1x_device(drm->dev);
 	struct tegra_drm *tegra = drm->dev_private;
-	int err;
+/*	nt err;*/
 
 	drm_kms_helper_poll_fini(drm);
 	tegra_drm_fb_exit(drm);
 	drm_vblank_cleanup(drm);
 	drm_mode_config_cleanup(drm);
 
-	err = host1x_device_exit(device);
+	drm_host1x_exit(&tegra_drm_driver, device);
+/*	err = host1x_device_exit(device);
 	if (err < 0)
-		return err;
+		return err;*/
 
 	if (tegra->domain) {
 		iommu_domain_free(tegra->domain);
@@ -849,9 +873,10 @@ int tegra_drm_unregister_client(struct tegra_drm *tegra,
 
 	return 0;
 }
-
+/*
 static int host1x_drm_probe(struct host1x_device *device)
 {
+	printk(KERN_ERR"==== [%s:%d]\n",__func__,__LINE__);
 	return drm_host1x_init(&tegra_drm_driver, device);
 }
 
@@ -861,7 +886,7 @@ static int host1x_drm_remove(struct host1x_device *device)
 
 	return 0;
 }
-
+*/
 static const struct of_device_id host1x_drm_subdevs[] = {
 	{ .compatible = "nvidia,tegra20-dc", },
 	{ .compatible = "nvidia,tegra20-hdmi", },
@@ -879,25 +904,53 @@ static const struct of_device_id host1x_drm_subdevs[] = {
 	{ .compatible = "nvidia,tegra124-hdmi", },
 	{ /* sentinel */ }
 };
-
+/*
 static struct host1x_driver host1x_drm_driver = {
 	.name = "drm",
 	.probe = host1x_drm_probe,
 	.remove = host1x_drm_remove,
 	.subdevs = host1x_drm_subdevs,
 };
+*/
+
+static int tegra_drm_platform_probe(struct platform_device *pdev)
+{
+	printk(KERN_ERR"==== [%s:%d]\n",__func__,__LINE__);
+	return drm_platform_init(&tegra_drm_driver, pdev);
+}
+
+static int tegra_drm_platform_remove(struct platform_device *pdev)
+{
+	printk(KERN_ERR"==== [%s:%d]\n",__func__,__LINE__);
+	drm_platform_exit(&tegra_drm_driver, pdev);
+	return 0;
+}
+
+static struct platform_driver tegra_drm_platform_driver = {
+	.probe = tegra_drm_platform_probe,
+	.remove = tegra_drm_platform_remove,
+	.driver = {
+		.owner = THIS_MODULE,
+		.name = "tegra-drm",
+	},
+};
 
 static int __init host1x_drm_init(void)
 {
 	int err;
 
-	err = host1x_driver_register(&host1x_drm_driver);
+	printk(KERN_ERR"==== [%s:%d]\n",__func__,__LINE__);
+/*	err = host1x_driver_register(&host1x_drm_driver);
 	if (err < 0)
-		return err;
+		return err;*/
+
+	err = platform_driver_register(&tegra_dpaux_driver);
+	if (err < 0)
+		goto out;
 
 	err = platform_driver_register(&tegra_dc_driver);
 	if (err < 0)
-		goto unregister_host1x;
+		goto unregister_dpaux;
 
 	err = platform_driver_register(&tegra_dsi_driver);
 	if (err < 0)
@@ -911,24 +964,33 @@ static int __init host1x_drm_init(void)
 	if (err < 0)
 		goto unregister_sor;
 
-	err = platform_driver_register(&tegra_dpaux_driver);
-	if (err < 0)
-		goto unregister_hdmi;
-
 	err = platform_driver_register(&tegra_gr2d_driver);
 	if (err < 0)
-		goto unregister_dpaux;
+		goto unregister_hdmi;
 
 	err = platform_driver_register(&tegra_gr3d_driver);
 	if (err < 0)
 		goto unregister_gr2d;
 
+	err = platform_driver_register(&tegra_drm_platform_driver);
+	if (err < 0)
+		goto unregister_gr3d;
+
+	tegra_drm_pdev = platform_device_register_simple("tegra-drm", -1, NULL, 0);
+	if (IS_ERR(tegra_drm_pdev)) {
+		err = PTR_ERR(tegra_drm_pdev);
+		goto unregister_platform;
+	}
+
+	printk(KERN_ERR"==== [%s:%d]\n",__func__,__LINE__);
 	return 0;
 
+unregister_platform:
+	platform_driver_unregister(&tegra_drm_platform_driver);
+unregister_gr3d:
+	platform_driver_unregister(&tegra_gr3d_driver);
 unregister_gr2d:
 	platform_driver_unregister(&tegra_gr2d_driver);
-unregister_dpaux:
-	platform_driver_unregister(&tegra_dpaux_driver);
 unregister_hdmi:
 	platform_driver_unregister(&tegra_hdmi_driver);
 unregister_sor:
@@ -937,8 +999,11 @@ unregister_dsi:
 	platform_driver_unregister(&tegra_dsi_driver);
 unregister_dc:
 	platform_driver_unregister(&tegra_dc_driver);
-unregister_host1x:
-	host1x_driver_unregister(&host1x_drm_driver);
+unregister_dpaux:
+	platform_driver_unregister(&tegra_dpaux_driver);
+out:
+/*unregister_host1x:
+	host1x_driver_unregister(&host1x_drm_driver);*/
 	return err;
 }
 module_init(host1x_drm_init);
@@ -952,7 +1017,7 @@ static void __exit host1x_drm_exit(void)
 	platform_driver_unregister(&tegra_sor_driver);
 	platform_driver_unregister(&tegra_dsi_driver);
 	platform_driver_unregister(&tegra_dc_driver);
-	host1x_driver_unregister(&host1x_drm_driver);
+/*	host1x_driver_unregister(&host1x_drm_driver);*/
 }
 module_exit(host1x_drm_exit);
 

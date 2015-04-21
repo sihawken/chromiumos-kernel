@@ -1373,7 +1373,9 @@ static int tegra_dc_init(struct host1x_client *client)
 	struct tegra_dc *dc = host1x_client_to_dc(client);
 	int err;
 
-	if (tegra->domain) {
+	printk(KERN_ERR"==== [%s:%d]\n",__func__,__LINE__);
+	// XXX HACK
+/*	if (tegra->domain) {
 		err = iommu_attach_device(tegra->domain, dc->dev);
 		if (err < 0) {
 			dev_err(dc->dev, "failed to attach to domain: %d\n",
@@ -1382,7 +1384,7 @@ static int tegra_dc_init(struct host1x_client *client)
 		}
 
 		dc->domain = tegra->domain;
-	}
+	}*/
 
 	drm_crtc_init(tegra->drm, &dc->base, &tegra_crtc_funcs);
 	drm_mode_crtc_set_gamma_size(&dc->base, 256);
@@ -1427,6 +1429,7 @@ static int tegra_dc_exit(struct host1x_client *client)
 	struct tegra_dc *dc = host1x_client_to_dc(client);
 	int err;
 
+	printk(KERN_ERR"==== [%s:%d]\n",__func__,__LINE__);
 	devm_free_irq(dc->dev, dc->irq, dc);
 
 	if (IS_ENABLED(CONFIG_DEBUG_FS)) {
@@ -1601,7 +1604,7 @@ static int tegra_dc_probe(struct platform_device *pdev)
 		return err;
 	}
 
-	err = host1x_client_register(&dc->client);
+	err = drm_host1x_register(&dc->client);
 	if (err < 0) {
 		dev_err(&pdev->dev, "failed to register host1x client: %d\n",
 			err);
@@ -1618,7 +1621,7 @@ static int tegra_dc_remove(struct platform_device *pdev)
 	struct tegra_dc *dc = platform_get_drvdata(pdev);
 	int err;
 
-	err = host1x_client_unregister(&dc->client);
+	err = drm_host1x_unregister(&dc->client);
 	if (err < 0) {
 		dev_err(&pdev->dev, "failed to unregister host1x client: %d\n",
 			err);

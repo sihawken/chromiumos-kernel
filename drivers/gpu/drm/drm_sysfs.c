@@ -100,6 +100,7 @@ struct class *drm_sysfs_create(struct module *owner, char *name)
 	struct class *class;
 	int err;
 
+	printk(KERN_ERR"==== [%s:%d]\n",__func__,__LINE__);
 	class = class_create(owner, name);
 	if (IS_ERR(class)) {
 		err = PTR_ERR(class);
@@ -115,6 +116,7 @@ struct class *drm_sysfs_create(struct module *owner, char *name)
 
 	class->devnode = drm_devnode;
 
+	printk(KERN_ERR"==== [%s:%d]\n",__func__,__LINE__);
 	return class;
 
 err_out_class:
