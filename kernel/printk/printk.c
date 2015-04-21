@@ -2044,6 +2044,99 @@ asmlinkage __visible int printk(const char *fmt, ...)
 }
 EXPORT_SYMBOL(printk);
 
+static int get_assigned_color_offset(void)
+{
+	static atomic_t global_color_offset;
+	if (-1 == current->color_offset) {
+		current->color_offset = atomic_inc_return(&global_color_offset);
+		current->color_offset = (current->color_offset - 1) % 6;
+	}
+	return current->color_offset;
+}
+
+extern int sprint_symbol(char *buffer, unsigned long address);
+int bz_printk(int cmd, void *ret, const char *func, const char *fmt, ...)
+{
+	va_list args;
+	int r = 0;
+	char sym[128];
+	char buf[256];
+	int task_color = 31 + get_assigned_color_offset();
+	int func_color = 32;
+	const char *prefix = "";
+
+	/* [1=show caller symbol] [1~7 color] [1=enter,2=exit] */
+	if (2 == cmd%10)
+		current->print_depth--;
+
+	if (1 == cmd%10)
+		prefix = " enter";
+	else if (2 == cmd%10)
+		prefix = " exit";
+
+	if (1<=cmd/10%10 && cmd/10%10<=7)
+		func_color = 30 + cmd/10%10;
+
+	if (1 == cmd/100%10) {
+		r = sprint_symbol(sym, (unsigned long)ret);
+		sym[r++] = '.';
+		sym[r++] = 0;
+	} else {
+		sym[0] = 0;
+	}
+
+	sprintf(buf, KERN_INFO "\x1b[%dm[%d:%s]\x1b[0m"
+		"%*s%s\x1b[%dm%s\x1b[0m%s %s\n",
+		task_color, current->pid, current->comm,
+		clamp(current->print_depth * 4, 0, 100), "",
+		sym, func_color, func, prefix, fmt);
+
+	if (1 == cmd%10)
+		current->print_depth++;
+
+	va_start(args, fmt);
+	r = vprintk_emit(0, -1, NULL, 0, buf, args);
+	va_end(args);
+
+	return r;
+}
+EXPORT_SYMBOL(bz_printk);
+
+void bz_dump(const void *data, u64 size, const char *function_name,
+		const char *pointer_name)
+{
+	static char buf[1024];
+	char *p;
+	u64 i;
+	u64 bytes_per_row = 64;
+
+	printk(KERN_INFO "DUMP %s (%p, %llu bytes):\n",
+			pointer_name, data, size);
+
+	p = buf;
+	for (i = 0; i < size; i++) {
+		p += sprintf(p, "%02X ", (u32)((const u8*)data)[i]);
+		if (i%bytes_per_row == bytes_per_row-1 || i == size-1) {
+			printk(KERN_INFO "%s\n", buf);
+			p = buf;
+		}
+	}
+
+	p = buf;
+	for (i = 0; i < size; i++) {
+		*p = ((const u8*)data)[i];
+		if (!isprint(*p))
+			*p = '.';
+		p++;
+		if (i%bytes_per_row == bytes_per_row-1  || i == size-1) {
+			*p = 0;
+			printk(KERN_INFO "%s\n", buf);
+			p = buf;
+		}
+	}
+}
+EXPORT_SYMBOL(bz_dump);
+
 #else /* CONFIG_PRINTK */
 
 #define LOG_LINE_MAX		0

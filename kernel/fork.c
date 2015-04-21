@@ -1770,6 +1770,8 @@ static __latent_entropy struct task_struct *copy_process(
 	 */
 	p->clear_child_tid = (clone_flags & CLONE_CHILD_CLEARTID) ? child_tidptr : NULL;
 
+	p->print_depth = 0;
+	p->color_offset = -1;
 	ftrace_graph_init_task(p);
 
 	rt_mutex_init_task(p);
