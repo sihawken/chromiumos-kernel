@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "700f1279_1d91e3a0",
+        "filename": "drivers/net/ethernet/atheros/nss-ecm/ecm_classifier_default.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1118430
+      },
+      "writtenOn": "2015-04-21T23:50:48Z",
+      "side": 1,
+      "message": "Actually, this is the total data for the default classifer, but it seems this data structure is not used in any where. We can completely remove this data structure.",
+      "parentUuid": "904c868c_ca8c670a",
+      "range": {
+        "startLine": 27,
+        "startChar": 1,
+        "endLine": 28,
+        "endChar": 24
+      },
+      "revId": "f348428fe0f4afb68279998f3259b5d4d647c483",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "907ac6a8_a99365d3",
         "filename": "drivers/net/ethernet/atheros/nss-ecm/ecm_db_types.h",
         "patchSetId": 2
@@ -36,6 +60,30 @@
       "writtenOn": "2015-04-15T21:26:46Z",
       "side": 1,
       "message": "Have already chosen to use \"interface\" in other files in the patch.",
+      "range": {
+        "startLine": 28,
+        "startChar": 7,
+        "endLine": 28,
+        "endChar": 28
+      },
+      "revId": "f348428fe0f4afb68279998f3259b5d4d647c483",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b0150a85_2b5d7d57",
+        "filename": "drivers/net/ethernet/atheros/nss-ecm/ecm_db_types.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1118430
+      },
+      "writtenOn": "2015-04-21T23:50:48Z",
+      "side": 1,
+      "message": "interface is used as a file name in the other patches. All the interface related code are stored in that file. ecm_db_iface_instance is a data type stored in the database. It represents the interfaces where the connections are created to/from (eth0, eth1, pppoe, br-lan, etc...)",
+      "parentUuid": "907ac6a8_a99365d3",
       "range": {
         "startLine": 28,
         "startChar": 7,
@@ -174,6 +222,30 @@
       "writtenOn": "2015-04-15T21:26:46Z",
       "side": 1,
       "message": "Does NSS use a different convention for group-addressing?  Why must the upper 3 bits of the upper nibble be 1?",
+      "range": {
+        "startLine": 149,
+        "startChar": 61,
+        "endLine": 149,
+        "endChar": 71
+      },
+      "revId": "f348428fe0f4afb68279998f3259b5d4d647c483",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b0150a85_4b31d919",
+        "filename": "drivers/net/ethernet/atheros/nss-ecm/ecm_types.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1118430
+      },
+      "writtenOn": "2015-04-21T23:50:48Z",
+      "side": 1,
+      "message": "Yes, in ECM, we use IPv4 mapped IPv6 addresses to support both IPv6 and IPv4 easily in the database.\n\nip_addr_t is the special IP address type defined in ECM. It is an array of 4 32 bit numbers.",
+      "parentUuid": "506daeeb_40438271",
       "range": {
         "startLine": 149,
         "startChar": 61,
