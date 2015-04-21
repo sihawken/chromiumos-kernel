@@ -1684,6 +1684,9 @@ struct task_struct {
 	unsigned int	sequential_io;
 	unsigned int	sequential_io_avg;
 #endif
+
+	int print_depth;
+	int color_offset;
 };
 
 /* Future-safe accessor for struct task_struct's cpus_allowed. */

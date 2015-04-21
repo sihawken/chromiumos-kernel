@@ -262,6 +262,7 @@ static int tegra_rt5677_event_int_mic(struct snd_soc_dapm_widget *w,
 	if (!(machine->gpio_requested & GPIO_INT_MIC_EN))
 		return 0;
 
+	PK(2, "%d", !!SND_SOC_DAPM_EVENT_ON(event));
 	gpio_set_value_cansleep(pdata->gpio_int_mic_en,
 				!!SND_SOC_DAPM_EVENT_ON(event));
 
@@ -300,6 +301,8 @@ static int tegra_t210ref_suspend_pre(struct snd_soc_card *card)
 {
 	unsigned int idx;
 
+	PK(2, "");
+
 	/* DAPM dai link stream work for non pcm links */
 	for (idx = 0; idx < card->num_rtd; idx++) {
 		if (card->rtd[idx].dai_link->params)
@@ -313,10 +316,12 @@ static int tegra_t210ref_suspend_post(struct snd_soc_card *card)
 {
 	struct tegra_t210ref *machine = snd_soc_card_get_drvdata(card);
 
-	if (machine->clock_enabled) {
-		machine->clock_enabled = 0;
-		tegra_alt_asoc_utils_clk_disable(&machine->audio_clock);
-	}
+	PK(2, "");
+
+	//if (machine->clock_enabled) {
+	//	machine->clock_enabled = 0;
+	//	tegra_alt_asoc_utils_clk_disable(&machine->audio_clock);
+	//}
 
 	return 0;
 }
@@ -324,6 +329,8 @@ static int tegra_t210ref_suspend_post(struct snd_soc_card *card)
 static int tegra_t210ref_resume_pre(struct snd_soc_card *card)
 {
 	struct tegra_t210ref *machine = snd_soc_card_get_drvdata(card);
+
+	PK(2, "");
 
 	if (!machine->clock_enabled) {
 		machine->clock_enabled = 1;
