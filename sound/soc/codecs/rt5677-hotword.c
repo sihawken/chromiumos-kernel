@@ -446,6 +446,9 @@ static void rt5677_hotword_work(struct work_struct *work)
 
 	mutex_lock(&dsp->lock);
 
+	if (dsp->state != RT5677_HOTWORD_STREAM)
+		PK(2, "%d", dsp->state);
+
 	switch (dsp->state) {
 	case RT5677_HOTWORD_IDLE:
 		break;

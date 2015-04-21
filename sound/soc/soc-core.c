@@ -587,6 +587,7 @@ int snd_soc_suspend(struct device *dev)
 	/* Due to the resume being scheduled into a workqueue we could
 	* suspend before that's finished - wait for it to complete.
 	 */
+	PK(0, "");
 	snd_power_lock(card->snd_card);
 	snd_power_wait(card->snd_card, SNDRV_CTL_POWER_D0);
 	snd_power_unlock(card->snd_card);
@@ -595,8 +596,10 @@ int snd_soc_suspend(struct device *dev)
 	snd_power_change_state(card->snd_card, SNDRV_CTL_POWER_D3hot);
 
 	/* mute any active DACs */
+	PK(2, "mute DACs...");
 	for (i = 0; i < card->num_rtd; i++) {
-
+		PK(2, "rtd%d, %s, ignore=%d", i, card->rtd[i].dai_link->stream_name,
+				card->rtd[i].dai_link->ignore_suspend);
 		if (card->rtd[i].dai_link->ignore_suspend)
 			continue;
 
@@ -610,6 +613,7 @@ int snd_soc_suspend(struct device *dev)
 	}
 
 	/* suspend all pcms */
+	PK(2, "suspend pcms...");
 	for (i = 0; i < card->num_rtd; i++) {
 		if (card->rtd[i].dai_link->ignore_suspend)
 			continue;
@@ -620,6 +624,7 @@ int snd_soc_suspend(struct device *dev)
 	if (card->suspend_pre)
 		card->suspend_pre(card);
 
+	PK(2, "suspend cpu dais...");
 	for (i = 0; i < card->num_rtd; i++) {
 		struct snd_soc_dai *cpu_dai = card->rtd[i].cpu_dai;
 
@@ -631,9 +636,11 @@ int snd_soc_suspend(struct device *dev)
 	}
 
 	/* close any waiting streams */
+	PK(2, "flush rtd delayed_work...");
 	for (i = 0; i < card->num_rtd; i++)
 		flush_delayed_work(&card->rtd[i].delayed_work);
 
+	PK(2, "SND_SOC_DAPM_STREAM_SUSPEND...");
 	for (i = 0; i < card->num_rtd; i++) {
 
 		if (card->rtd[i].dai_link->ignore_suspend)
@@ -649,13 +656,17 @@ int snd_soc_suspend(struct device *dev)
 	}
 
 	/* Recheck all endpoints too, their state is affected by suspend */
+	PK(2, "card dapm endpoints sync...");
 	dapm_mark_endpoints_dirty(card);
 	snd_soc_dapm_sync(&card->dapm);
 
 	/* suspend all CODECs */
+	PK(2, "suspend codecs...");
 	list_for_each_entry(codec, &card->codec_dev_list, card_list) {
 		/* If there are paths active then the CODEC will be held with
 		 * bias _ON and should not be suspended. */
+		PK(2, "codec=%s, bias=%d", codec->component.name,
+				codec->dapm.bias_level);
 		if (!codec->suspended) {
 			switch (codec->dapm.bias_level) {
 			case SND_SOC_BIAS_STANDBY:
@@ -688,6 +699,7 @@ int snd_soc_suspend(struct device *dev)
 		}
 	}
 
+	PK(2, "suspend cpu dais again...");
 	for (i = 0; i < card->num_rtd; i++) {
 		struct snd_soc_dai *cpu_dai = card->rtd[i].cpu_dai;
 
@@ -704,6 +716,7 @@ int snd_soc_suspend(struct device *dev)
 	if (card->suspend_post)
 		card->suspend_post(card);
 
+	PK(1, "");
 	return 0;
 }
 EXPORT_SYMBOL_GPL(snd_soc_suspend);
