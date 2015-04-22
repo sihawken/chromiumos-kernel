@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5083ee1c_0d0b555e",
+        "filename": "drivers/clk/rockchip/clk-rk3288.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2015-04-22T16:03:07Z",
+      "side": 1,
+      "message": "note that the clock which is useful for graphics is 172.8 not 172.0. If you need to round to nearest MHz then that\u0027s 173. Ideally we don\u0027t need to round at all though.",
+      "revId": "a1f86f067dacb4cf75d1596d5fba33f2199a8bba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
