@@ -2,6 +2,52 @@
   "comments": [
     {
       "key": {
+        "uuid": "309d9a70_a0a244a6",
+        "filename": "drivers/net/ethernet/atheros/nss-ecm/ecm_classifier_default.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1122584
+      },
+      "writtenOn": "2015-04-22T18:57:54Z",
+      "side": 1,
+      "message": "static DEFINE_SPINLOCK(ecm_classifier_default_lock);",
+      "range": {
+        "startLine": 107,
+        "startChar": 7,
+        "endLine": 107,
+        "endChar": 45
+      },
+      "revId": "f348428fe0f4afb68279998f3259b5d4d647c483",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "309d9a70_e051ac34",
+        "filename": "drivers/net/ethernet/atheros/nss-ecm/ecm_classifier_default.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1122584
+      },
+      "writtenOn": "2015-04-22T18:57:54Z",
+      "side": 1,
+      "message": "minor nit : traditional names are  xxxx_hold()\nand xxx_put()",
+      "range": {
+        "startLine": 143,
+        "startChar": 12,
+        "endLine": 143,
+        "endChar": 39
+      },
+      "revId": "f348428fe0f4afb68279998f3259b5d4d647c483",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "904c868c_ca8c670a",
         "filename": "drivers/net/ethernet/atheros/nss-ecm/ecm_classifier_default.h",
         "patchSetId": 2
@@ -42,6 +88,489 @@
         "startChar": 1,
         "endLine": 28,
         "endChar": 24
+      },
+      "revId": "f348428fe0f4afb68279998f3259b5d4d647c483",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d08d1e46_6358608d",
+        "filename": "drivers/net/ethernet/atheros/nss-ecm/ecm_conntrack_notifier.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1122584
+      },
+      "writtenOn": "2015-04-22T18:57:54Z",
+      "side": 1,
+      "message": "static DEFINE_SPINLOCK(ecm_conntrack_notifier_lock);",
+      "range": {
+        "startLine": 90,
+        "startChar": 18,
+        "endLine": 90,
+        "endChar": 46
+      },
+      "revId": "f348428fe0f4afb68279998f3259b5d4d647c483",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "10a416b9_e5ed3c08",
+        "filename": "drivers/net/ethernet/atheros/nss-ecm/ecm_conntrack_notifier.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1122584
+      },
+      "writtenOn": "2015-04-22T18:57:54Z",
+      "side": 1,
+      "message": "Taking this spinlock to _read_ an integer seems overkill\n\nOr the spin_unlock() is at the wrong place.\nRight after it, the integer value might have changed already.",
+      "range": {
+        "startLine": 121,
+        "startChar": 1,
+        "endLine": 127,
+        "endChar": 46
+      },
+      "revId": "f348428fe0f4afb68279998f3259b5d4d647c483",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "309d9a70_e0836c04",
+        "filename": "drivers/net/ethernet/atheros/nss-ecm/ecm_conntrack_notifier.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 262,
+      "author": {
+        "id": 1122584
+      },
+      "writtenOn": "2015-04-22T18:57:54Z",
+      "side": 1,
+      "message": "No need for this, if DEFINE_SPINLOCK() was used.",
+      "range": {
+        "startLine": 259,
+        "startChar": 1,
+        "endLine": 262,
+        "endChar": 46
+      },
+      "revId": "f348428fe0f4afb68279998f3259b5d4d647c483",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "309d9a70_a02b247c",
+        "filename": "drivers/net/ethernet/atheros/nss-ecm/ecm_db.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1122584
+      },
+      "writtenOn": "2015-04-22T18:57:54Z",
+      "side": 1,
+      "message": "Thats a lot of memory for embedded device ?",
+      "range": {
+        "startLine": 95,
+        "startChar": 8,
+        "endLine": 95,
+        "endChar": 42
+      },
+      "revId": "f348428fe0f4afb68279998f3259b5d4d647c483",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d08d1e46_d522abce",
+        "filename": "drivers/net/ethernet/atheros/nss-ecm/ecm_db.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1122584
+      },
+      "writtenOn": "2015-04-22T18:57:54Z",
+      "side": 1,
+      "message": "sounds overkill... Why cant the lengths be computed ?",
+      "range": {
+        "startLine": 98,
+        "startChar": 11,
+        "endLine": 99,
+        "endChar": 41
+      },
+      "revId": "f348428fe0f4afb68279998f3259b5d4d647c483",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "309d9a70_40c8b857",
+        "filename": "drivers/net/ethernet/atheros/nss-ecm/ecm_db.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 175,
+      "author": {
+        "id": 1122584
+      },
+      "writtenOn": "2015-04-22T18:57:54Z",
+      "side": 1,
+      "message": "struct list ...;",
+      "range": {
+        "startLine": 174,
+        "startChar": 1,
+        "endLine": 175,
+        "endChar": 37
+      },
+      "revId": "f348428fe0f4afb68279998f3259b5d4d647c483",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "309d9a70_c0b3c8d7",
+        "filename": "drivers/net/ethernet/atheros/nss-ecm/ecm_db.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 524,
+      "author": {
+        "id": 1122584
+      },
+      "writtenOn": "2015-04-22T18:57:54Z",
+      "side": 1,
+      "message": "static DEFINE_SPINLOCK(ecm_db_lock);",
+      "range": {
+        "startLine": 524,
+        "startChar": 6,
+        "endLine": 524,
+        "endChar": 30
+      },
+      "revId": "f348428fe0f4afb68279998f3259b5d4d647c483",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "90b566fa_bc2b41af",
+        "filename": "drivers/net/ethernet/atheros/nss-ecm/ecm_db.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 566,
+      "author": {
+        "id": 1122584
+      },
+      "writtenOn": "2015-04-22T18:57:54Z",
+      "side": 1,
+      "message": "useless spinlock",
+      "range": {
+        "startLine": 566,
+        "startChar": 1,
+        "endLine": 566,
+        "endChar": 28
+      },
+      "revId": "f348428fe0f4afb68279998f3259b5d4d647c483",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d08d1e46_d5daab11",
+        "filename": "drivers/net/ethernet/atheros/nss-ecm/ecm_db.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1110,
+      "author": {
+        "id": 1122584
+      },
+      "writtenOn": "2015-04-22T18:57:54Z",
+      "side": 1,
+      "message": "Not clear why this spin_lock is even needed.\nRight after return from this call, the result might have already changed.",
+      "range": {
+        "startLine": 1110,
+        "startChar": 1,
+        "endLine": 1110,
+        "endChar": 28
+      },
+      "revId": "f348428fe0f4afb68279998f3259b5d4d647c483",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "10a416b9_050c003d",
+        "filename": "drivers/net/ethernet/atheros/nss-ecm/ecm_db.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1124,
+      "author": {
+        "id": 1122584
+      },
+      "writtenOn": "2015-04-22T18:57:54Z",
+      "side": 1,
+      "message": "linux conventions are to use double underscore here",
+      "range": {
+        "startLine": 1124,
+        "startChar": 12,
+        "endLine": 1124,
+        "endChar": 24
+      },
+      "revId": "f348428fe0f4afb68279998f3259b5d4d647c483",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "309d9a70_204e544e",
+        "filename": "drivers/net/ethernet/atheros/nss-ecm/ecm_db.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1302,
+      "author": {
+        "id": 1122584
+      },
+      "writtenOn": "2015-04-22T18:57:54Z",
+      "side": 1,
+      "message": "using standard linux list primitives would help a lot.",
+      "range": {
+        "startLine": 1302,
+        "startChar": 1,
+        "endLine": 1302,
+        "endChar": 17
+      },
+      "revId": "f348428fe0f4afb68279998f3259b5d4d647c483",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "10a416b9_25eae4a5",
+        "filename": "drivers/net/ethernet/atheros/nss-ecm/ecm_db.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 2041,
+      "author": {
+        "id": 1122584
+      },
+      "writtenOn": "2015-04-22T18:57:54Z",
+      "side": 1,
+      "message": "I wonder how many times this lock is taken/released :(",
+      "range": {
+        "startLine": 2041,
+        "startChar": 1,
+        "endLine": 2041,
+        "endChar": 13
+      },
+      "revId": "f348428fe0f4afb68279998f3259b5d4d647c483",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "10a416b9_a50334c7",
+        "filename": "drivers/net/ethernet/atheros/nss-ecm/ecm_db.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 2525,
+      "author": {
+        "id": 1122584
+      },
+      "writtenOn": "2015-04-22T18:57:54Z",
+      "side": 1,
+      "message": "standard linux list would help a lot :(",
+      "range": {
+        "startLine": 2525,
+        "startChar": 1,
+        "endLine": 2525,
+        "endChar": 12
+      },
+      "revId": "f348428fe0f4afb68279998f3259b5d4d647c483",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "10a416b9_05fb2041",
+        "filename": "drivers/net/ethernet/atheros/nss-ecm/ecm_db.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 2604,
+      "author": {
+        "id": 1122584
+      },
+      "writtenOn": "2015-04-22T18:57:54Z",
+      "side": 1,
+      "message": "jhash() would seem easier/safer",
+      "range": {
+        "startLine": 2604,
+        "startChar": 1,
+        "endLine": 2604,
+        "endChar": 95
+      },
+      "revId": "f348428fe0f4afb68279998f3259b5d4d647c483",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "10a416b9_0516c0fb",
+        "filename": "drivers/net/ethernet/atheros/nss-ecm/ecm_db.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 2629,
+      "author": {
+        "id": 1122584
+      },
+      "writtenOn": "2015-04-22T18:57:54Z",
+      "side": 1,
+      "message": "jhash would be safe",
+      "range": {
+        "startLine": 2629,
+        "startChar": 13,
+        "endLine": 2629,
+        "endChar": 61
+      },
+      "revId": "f348428fe0f4afb68279998f3259b5d4d647c483",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "10a416b9_c564b895",
+        "filename": "drivers/net/ethernet/atheros/nss-ecm/ecm_db.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 3395,
+      "author": {
+        "id": 1122584
+      },
+      "writtenOn": "2015-04-22T18:57:54Z",
+      "side": 1,
+      "message": "this is only called from softirq context. _bh suffix not needed",
+      "range": {
+        "startLine": 3395,
+        "startChar": 27,
+        "endLine": 3395,
+        "endChar": 29
+      },
+      "revId": "f348428fe0f4afb68279998f3259b5d4d647c483",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "309d9a70_00979090",
+        "filename": "drivers/net/ethernet/atheros/nss-ecm/ecm_db.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 5155,
+      "author": {
+        "id": 1122584
+      },
+      "writtenOn": "2015-04-22T18:57:54Z",
+      "side": 1,
+      "message": "does it means host crashes after 2^31 \u0027connections\u0027 ?",
+      "range": {
+        "startLine": 5155,
+        "startChar": 1,
+        "endLine": 5155,
+        "endChar": 42
+      },
+      "revId": "f348428fe0f4afb68279998f3259b5d4d647c483",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "90b566fa_1c4fd593",
+        "filename": "drivers/net/ethernet/atheros/nss-ecm/ecm_db.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 5371,
+      "author": {
+        "id": 1122584
+      },
+      "writtenOn": "2015-04-22T18:57:54Z",
+      "side": 1,
+      "message": "useless spinlock",
+      "range": {
+        "startLine": 5371,
+        "startChar": 1,
+        "endLine": 5371,
+        "endChar": 28
+      },
+      "revId": "f348428fe0f4afb68279998f3259b5d4d647c483",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "10a416b9_052de03d",
+        "filename": "drivers/net/ethernet/atheros/nss-ecm/ecm_db.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 5600,
+      "author": {
+        "id": 1122584
+      },
+      "writtenOn": "2015-04-22T18:57:54Z",
+      "side": 1,
+      "message": "If run from softirq context, you do not need _bh suffix",
+      "range": {
+        "startLine": 5600,
+        "startChar": 1,
+        "endLine": 5600,
+        "endChar": 13
+      },
+      "revId": "f348428fe0f4afb68279998f3259b5d4d647c483",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "90b566fa_3cadf196",
+        "filename": "drivers/net/ethernet/atheros/nss-ecm/ecm_db.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 5633,
+      "author": {
+        "id": 1122584
+      },
+      "writtenOn": "2015-04-22T18:57:54Z",
+      "side": 1,
+      "message": "not needed for static spinlock (DEFINE_SPINLOCK)",
+      "range": {
+        "startLine": 5633,
+        "startChar": 1,
+        "endLine": 5633,
+        "endChar": 30
+      },
+      "revId": "f348428fe0f4afb68279998f3259b5d4d647c483",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "309d9a70_4063583f",
+        "filename": "drivers/net/ethernet/atheros/nss-ecm/ecm_db.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 5765,
+      "author": {
+        "id": 1122584
+      },
+      "writtenOn": "2015-04-22T18:57:54Z",
+      "side": 1,
+      "message": "not needed",
+      "range": {
+        "startLine": 5765,
+        "startChar": 1,
+        "endLine": 5765,
+        "endChar": 28
       },
       "revId": "f348428fe0f4afb68279998f3259b5d4d647c483",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
@@ -119,6 +648,184 @@
     },
     {
       "key": {
+        "uuid": "90b566fa_fc178944",
+        "filename": "drivers/net/ethernet/atheros/nss-ecm/ecm_init.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1122584
+      },
+      "writtenOn": "2015-04-22T18:57:54Z",
+      "side": 1,
+      "message": "isnt pr_info() available on your kernel version ?",
+      "range": {
+        "startLine": 176,
+        "startChar": 1,
+        "endLine": 176,
+        "endChar": 19
+      },
+      "revId": "f348428fe0f4afb68279998f3259b5d4d647c483",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "90b566fa_bce341ce",
+        "filename": "drivers/net/ethernet/atheros/nss-ecm/ecm_interface.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1122584
+      },
+      "writtenOn": "2015-04-22T18:57:54Z",
+      "side": 1,
+      "message": "static DEFINE_SPINLOCK(ecm_interface_lock);",
+      "range": {
+        "startLine": 94,
+        "startChar": 1,
+        "endLine": 94,
+        "endChar": 25
+      },
+      "revId": "f348428fe0f4afb68279998f3259b5d4d647c483",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "10a416b9_65586c8d",
+        "filename": "drivers/net/ethernet/atheros/nss-ecm/ecm_interface.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1122584
+      },
+      "writtenOn": "2015-04-22T18:57:54Z",
+      "side": 1,
+      "message": "__read_mostly",
+      "revId": "f348428fe0f4afb68279998f3259b5d4d647c483",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "10a416b9_855d507e",
+        "filename": "drivers/net/ethernet/atheros/nss-ecm/ecm_interface.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1122584
+      },
+      "writtenOn": "2015-04-22T18:57:54Z",
+      "side": 1,
+      "message": "__read_mostly",
+      "range": {
+        "startLine": 109,
+        "startChar": 43,
+        "endLine": 109,
+        "endChar": 45
+      },
+      "revId": "f348428fe0f4afb68279998f3259b5d4d647c483",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "90b566fa_1c6235be",
+        "filename": "drivers/net/ethernet/atheros/nss-ecm/ecm_interface.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1122584
+      },
+      "writtenOn": "2015-04-22T18:57:54Z",
+      "side": 1,
+      "message": "if (master)\n    dev_hold(master);",
+      "range": {
+        "startLine": 120,
+        "startChar": 1,
+        "endLine": 124,
+        "endChar": 18
+      },
+      "revId": "f348428fe0f4afb68279998f3259b5d4d647c483",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "309d9a70_6b3e7ddf",
+        "filename": "drivers/net/ethernet/atheros/nss-ecm/ecm_interface.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 255,
+      "author": {
+        "id": 1122584
+      },
+      "writtenOn": "2015-04-22T18:57:54Z",
+      "side": 1,
+      "message": "why is this needed ?",
+      "range": {
+        "startLine": 255,
+        "startChar": 1,
+        "endLine": 255,
+        "endChar": 17
+      },
+      "revId": "f348428fe0f4afb68279998f3259b5d4d647c483",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "10a416b9_d7546b27",
+        "filename": "drivers/net/ethernet/atheros/nss-ecm/ecm_interface.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1406,
+      "author": {
+        "id": 1122584
+      },
+      "writtenOn": "2015-04-22T18:57:54Z",
+      "side": 1,
+      "message": "not really needed....",
+      "range": {
+        "startLine": 1403,
+        "startChar": 1,
+        "endLine": 1406,
+        "endChar": 35
+      },
+      "revId": "f348428fe0f4afb68279998f3259b5d4d647c483",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "90b566fa_3c361161",
+        "filename": "drivers/net/ethernet/atheros/nss-ecm/ecm_interface.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1487,
+      "author": {
+        "id": 1122584
+      },
+      "writtenOn": "2015-04-22T18:57:54Z",
+      "side": 1,
+      "message": "not needed (DEFINE_SPINLOCK)",
+      "range": {
+        "startLine": 1487,
+        "startChar": 1,
+        "endLine": 1487,
+        "endChar": 36
+      },
+      "revId": "f348428fe0f4afb68279998f3259b5d4d647c483",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d080bec6_90c80c59",
         "filename": "drivers/net/ethernet/atheros/nss-ecm/ecm_interface.h",
         "patchSetId": 2
@@ -135,6 +842,98 @@
         "startChar": 7,
         "endLine": 41,
         "endChar": 28
+      },
+      "revId": "f348428fe0f4afb68279998f3259b5d4d647c483",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "309d9a70_8b172143",
+        "filename": "drivers/net/ethernet/atheros/nss-ecm/ecm_tracker.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1122584
+      },
+      "writtenOn": "2015-04-22T18:57:54Z",
+      "side": 1,
+      "message": "static ? (I\u0027ve not checked)\n DEFINE_SPINLOCK(...)",
+      "range": {
+        "startLine": 65,
+        "startChar": 0,
+        "endLine": 65,
+        "endChar": 28
+      },
+      "revId": "f348428fe0f4afb68279998f3259b5d4d647c483",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "10a416b9_97e903b0",
+        "filename": "drivers/net/ethernet/atheros/nss-ecm/ecm_tracker.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 495,
+      "author": {
+        "id": 1122584
+      },
+      "writtenOn": "2015-04-22T18:57:54Z",
+      "side": 1,
+      "message": "sizeof(*tcp_header)",
+      "range": {
+        "startLine": 495,
+        "startChar": 14,
+        "endLine": 495,
+        "endChar": 17
+      },
+      "revId": "f348428fe0f4afb68279998f3259b5d4d647c483",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "309d9a70_cb5769e0",
+        "filename": "drivers/net/ethernet/atheros/nss-ecm/ecm_tracker.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 553,
+      "author": {
+        "id": 1122584
+      },
+      "writtenOn": "2015-04-22T18:57:54Z",
+      "side": 1,
+      "message": "should use GRE_CSUM and al from linux/if_tunnel.h",
+      "range": {
+        "startLine": 553,
+        "startChar": 1,
+        "endLine": 553,
+        "endChar": 28
+      },
+      "revId": "f348428fe0f4afb68279998f3259b5d4d647c483",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "309d9a70_ab414519",
+        "filename": "drivers/net/ethernet/atheros/nss-ecm/ecm_tracker.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 716,
+      "author": {
+        "id": 1122584
+      },
+      "writtenOn": "2015-04-22T18:57:54Z",
+      "side": 1,
+      "message": "try_module_get() return value must be checked.\n\nWhy not using module_get() ???",
+      "range": {
+        "startLine": 716,
+        "startChar": 1,
+        "endLine": 716,
+        "endChar": 29
       },
       "revId": "f348428fe0f4afb68279998f3259b5d4d647c483",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
@@ -181,6 +980,144 @@
         "startChar": 83,
         "endLine": 128,
         "endChar": 96
+      },
+      "revId": "f348428fe0f4afb68279998f3259b5d4d647c483",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "90b566fa_7cb9392a",
+        "filename": "drivers/net/ethernet/atheros/nss-ecm/ecm_tracker.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1122584
+      },
+      "writtenOn": "2015-04-22T18:57:54Z",
+      "side": 1,
+      "message": "COPY of POINTER : quite confuse to me",
+      "range": {
+        "startLine": 128,
+        "startChar": 26,
+        "endLine": 128,
+        "endChar": 41
+      },
+      "revId": "f348428fe0f4afb68279998f3259b5d4d647c483",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "90b566fa_5f878f13",
+        "filename": "drivers/net/ethernet/atheros/nss-ecm/ecm_tracker_datagram.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1122584
+      },
+      "writtenOn": "2015-04-22T18:57:54Z",
+      "side": 1,
+      "message": "All these spin_lock() to protect a refcount are not linux way to track refcount (they usually use atomic_t or a kref)\n\nIt makes this code hard to review.",
+      "range": {
+        "startLine": 115,
+        "startChar": 1,
+        "endLine": 115,
+        "endChar": 27
+      },
+      "revId": "f348428fe0f4afb68279998f3259b5d4d647c483",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "90b566fa_62a6328d",
+        "filename": "drivers/net/ethernet/atheros/nss-ecm/ecm_tracker_udp.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1122584
+      },
+      "writtenOn": "2015-04-22T18:57:54Z",
+      "side": 1,
+      "message": "sizeof(struct udphdr)\n\nAnd then no comment is needed",
+      "range": {
+        "startLine": 75,
+        "startChar": 36,
+        "endLine": 75,
+        "endChar": 37
+      },
+      "revId": "f348428fe0f4afb68279998f3259b5d4d647c483",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "309d9a70_260bcc5e",
+        "filename": "drivers/net/ethernet/atheros/nss-ecm/ecm_tracker_udp.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1122584
+      },
+      "writtenOn": "2015-04-22T18:57:54Z",
+      "side": 1,
+      "message": "gosh.\n\natomic_t refcnt;",
+      "range": {
+        "startLine": 89,
+        "startChar": 0,
+        "endLine": 91,
+        "endChar": 56
+      },
+      "revId": "f348428fe0f4afb68279998f3259b5d4d647c483",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "309d9a70_a6fedca9",
+        "filename": "drivers/net/ethernet/atheros/nss-ecm/ecm_tracker_udp.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1122584
+      },
+      "writtenOn": "2015-04-22T18:57:54Z",
+      "side": 1,
+      "message": "atomic_inc(\u0026utii-\u003erefcnt);",
+      "range": {
+        "startLine": 143,
+        "startChar": 1,
+        "endLine": 149,
+        "endChar": 29
+      },
+      "revId": "f348428fe0f4afb68279998f3259b5d4d647c483",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "309d9a70_e608e45c",
+        "filename": "drivers/net/ethernet/atheros/nss-ecm/ecm_tracker_udp.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 179,
+      "author": {
+        "id": 1122584
+      },
+      "writtenOn": "2015-04-22T18:57:54Z",
+      "side": 1,
+      "message": "if (atomic_dec_and_test()) ...",
+      "range": {
+        "startLine": 168,
+        "startChar": 0,
+        "endLine": 179,
+        "endChar": 29
       },
       "revId": "f348428fe0f4afb68279998f3259b5d4d647c483",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
@@ -274,6 +1211,75 @@
         "startChar": 1,
         "endLine": 199,
         "endChar": 8
+      },
+      "revId": "f348428fe0f4afb68279998f3259b5d4d647c483",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "90b566fa_e2f48256",
+        "filename": "drivers/net/ethernet/atheros/nss-ecm/frontends/nss/ecm_nss_ipv4.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1122584
+      },
+      "writtenOn": "2015-04-22T18:57:54Z",
+      "side": 1,
+      "message": "DEFINE_SPINLOCK(...);",
+      "range": {
+        "startLine": 105,
+        "startChar": 1,
+        "endLine": 105,
+        "endChar": 28
+      },
+      "revId": "f348428fe0f4afb68279998f3259b5d4d647c483",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "90b566fa_a240baf5",
+        "filename": "drivers/net/ethernet/atheros/nss-ecm/frontends/nss/ecm_nss_ipv4.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1811,
+      "author": {
+        "id": 1122584
+      },
+      "writtenOn": "2015-04-22T18:57:54Z",
+      "side": 1,
+      "message": "spin_lock not needed",
+      "range": {
+        "startLine": 1809,
+        "startChar": 1,
+        "endLine": 1811,
+        "endChar": 36
+      },
+      "revId": "f348428fe0f4afb68279998f3259b5d4d647c483",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "90b566fa_6233d2a2",
+        "filename": "drivers/net/ethernet/atheros/nss-ecm/frontends/nss/ecm_nss_ipv4.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1891,
+      "author": {
+        "id": 1122584
+      },
+      "writtenOn": "2015-04-22T18:57:54Z",
+      "side": 1,
+      "message": "spinlock not needed, and comment sounds like a mantra.",
+      "range": {
+        "startLine": 1886,
+        "startChar": 1,
+        "endLine": 1891,
+        "endChar": 36
       },
       "revId": "f348428fe0f4afb68279998f3259b5d4d647c483",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
