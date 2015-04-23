@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d0d43e30_2572780c",
+        "filename": "drivers/clk/rockchip/clk-rk3288.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2015-04-23T20:30:33Z",
+      "side": 1,
+      "message": "These two fail \"PLL frequency range requirement\"\n\nERR: Fvco out of range (440,000,000 - 5,000,000,000) (rate\u003d30,240,000 NR\u003d5 NF\u003d63 NO\u003d10 Fref\u003d4,800,000 Fvco\u003d302,400,000 Fout\u003d30,240,000)\n\nERR: Fvco out of range (440,000,000 - 5,000,000,000) (rate\u003d28,320,000 NR\u003d5 NF\u003d59 NO\u003d10 Fref\u003d4,800,000 Fvco\u003d283,200,000 Fout\u003d28,320,000)",
+      "range": {
+        "startLine": 121,
+        "startChar": 0,
+        "endLine": 122,
+        "endChar": 40
+      },
+      "revId": "4270c26edd3565c0bad8e82f3ef51a261ccb0dbc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
