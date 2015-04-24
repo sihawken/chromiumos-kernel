@@ -20,6 +20,7 @@
  * Inc., 675 Mass Ave, Cambridge, MA 02139, USA.
  */
 
+#include <linux/dmi.h>
 #include <linux/pci.h>
 #include <linux/slab.h>
 #include <linux/module.h>
@@ -262,12 +263,20 @@ static int xhci_pci_suspend(struct usb_hcd *hcd, bool do_wakeup)
 {
 	struct xhci_hcd	*xhci = hcd_to_xhci(hcd);
 	struct pci_dev		*pdev = to_pci_dev(hcd->self.controller);
+	const char *dmi_product_name, *dmi_sys_vendor;
+	dmi_product_name = dmi_get_system_info(DMI_PRODUCT_NAME);
+	dmi_sys_vendor = dmi_get_system_info(DMI_SYS_VENDOR);
 
 	/*
 	 * Systems with the TI redriver that loses port status change events
 	 * need to have the registers polled during D3, so avoid D3cold.
+	 *
+	 * HACK: Samus type-C ports cause xhci controller to produce interrupt
+	 * storm when controller trys to enter D3cold so avoid it.
 	 */
-	if (xhci->quirks & XHCI_COMP_MODE_QUIRK)
+	if ((xhci->quirks & XHCI_COMP_MODE_QUIRK) ||
+	    ((strstr(dmi_sys_vendor, "GOOGLE") &&
+	      strstr(dmi_product_name, "Samus"))))
 		pdev->no_d3cold = true;
 
 	return xhci_suspend(xhci);
