@@ -59,3 +59,5 @@ obj-$(CONFIG_BRCMFMAC)	+= brcm80211/
 obj-$(CONFIG_BRCMSMAC)	+= brcm80211/
 
 obj-$(CONFIG_IWL7000) += iwl7000/
+
+obj-$(CONFIG_AR10K) += ar10k/
