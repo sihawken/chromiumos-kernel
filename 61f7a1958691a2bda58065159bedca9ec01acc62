@@ -180,6 +180,24 @@
     },
     {
       "key": {
+        "uuid": "d0027e8c_a6756681",
+        "filename": "drivers/net/ethernet/atheros/nss-gmac/nss_gmac_tx_rx_offload.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 245,
+      "author": {
+        "id": 1123875
+      },
+      "writtenOn": "2015-04-25T08:05:29Z",
+      "side": 1,
+      "message": "Will change to read status only once and add rmb()",
+      "parentUuid": "9070061a_01ba3d4c",
+      "revId": "61f7a1958691a2bda58065159bedca9ec01acc62",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "706b9231_dd4babb5",
         "filename": "drivers/net/ethernet/atheros/nss-gmac/nss_gmac_tx_rx_offload.c",
         "patchSetId": 5
@@ -191,6 +209,24 @@
       "writtenOn": "2015-04-24T05:47:35Z",
       "side": 1,
       "message": "Really ? This looks very suspicious to me.\n\nAre bad frames dropped by the hardware ?\n\nIF NIC provides rx checksum support, then a bit would be present in rx descriptor to advertize _this_ frame has a valid checksum, and driver must test this bit.",
+      "revId": "61f7a1958691a2bda58065159bedca9ec01acc62",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f00b02a7_277bbabb",
+        "filename": "drivers/net/ethernet/atheros/nss-gmac/nss_gmac_tx_rx_offload.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 263,
+      "author": {
+        "id": 1123875
+      },
+      "writtenOn": "2015-04-25T08:05:29Z",
+      "side": 1,
+      "message": "The gmac HW will set the error summary bit when checksum error, the bit is being tested in line 250, and skb will be dropped at line 268",
+      "parentUuid": "706b9231_dd4babb5",
       "revId": "61f7a1958691a2bda58065159bedca9ec01acc62",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -231,6 +267,30 @@
       "writtenOn": "2015-04-24T05:47:35Z",
       "side": 1,
       "message": "This is a bug. core networking stack will loop calling you again.\n\nDriver should stop the queue after a send if number of avail tx desc is below MAX_SKB_FRAGS  + 1",
+      "range": {
+        "startLine": 438,
+        "startChar": 2,
+        "endLine": 438,
+        "endChar": 24
+      },
+      "revId": "61f7a1958691a2bda58065159bedca9ec01acc62",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "30867a2e_727cae34",
+        "filename": "drivers/net/ethernet/atheros/nss-gmac/nss_gmac_tx_rx_offload.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 438,
+      "author": {
+        "id": 1123875
+      },
+      "writtenOn": "2015-04-25T08:05:29Z",
+      "side": 1,
+      "message": "Will add netif_stop/wake_queue()",
+      "parentUuid": "706b9231_38e5ad23",
       "range": {
         "startLine": 438,
         "startChar": 2,
