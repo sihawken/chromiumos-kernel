@@ -233,6 +233,24 @@
     },
     {
       "key": {
+        "uuid": "d0027e8c_860f0ab6",
+        "filename": "drivers/net/ethernet/atheros/nss-gmac/nss_gmac_tx_rx_offload.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 263,
+      "author": {
+        "id": 1118439
+      },
+      "writtenOn": "2015-04-25T15:41:03Z",
+      "side": 1,
+      "message": "Thanks for the explanation.",
+      "parentUuid": "f00b02a7_277bbabb",
+      "revId": "61f7a1958691a2bda58065159bedca9ec01acc62",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b0cfca9d_5829e182",
         "filename": "drivers/net/ethernet/atheros/nss-gmac/nss_gmac_tx_rx_offload.c",
         "patchSetId": 5
