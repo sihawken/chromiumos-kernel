@@ -2,6 +2,121 @@
   "comments": [
     {
       "key": {
+        "uuid": "d0d99e70_34c1982e",
+        "filename": "drivers/net/ethernet/atheros/nss-gmac/include/msm_nss_gmac.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1118439
+      },
+      "writtenOn": "2015-04-25T00:52:28Z",
+      "side": 1,
+      "message": "Use parens around (x) to avoid side effects.",
+      "range": {
+        "startLine": 91,
+        "startChar": 0,
+        "endLine": 96,
+        "endChar": 57
+      },
+      "revId": "61f7a1958691a2bda58065159bedca9ec01acc62",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d0d99e70_74de0009",
+        "filename": "drivers/net/ethernet/atheros/nss-gmac/include/msm_nss_gmac.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1118439
+      },
+      "writtenOn": "2015-04-25T00:52:28Z",
+      "side": 1,
+      "message": "side effects possible",
+      "range": {
+        "startLine": 118,
+        "startChar": 25,
+        "endLine": 118,
+        "endChar": 29
+      },
+      "revId": "61f7a1958691a2bda58065159bedca9ec01acc62",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d0d99e70_b4e348ce",
+        "filename": "drivers/net/ethernet/atheros/nss-gmac/include/msm_nss_gmac.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1118439
+      },
+      "writtenOn": "2015-04-25T00:52:28Z",
+      "side": 1,
+      "message": "Use parens around (x).",
+      "range": {
+        "startLine": 124,
+        "startChar": 33,
+        "endLine": 124,
+        "endChar": 42
+      },
+      "revId": "61f7a1958691a2bda58065159bedca9ec01acc62",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f0f222e5_d5bdacfa",
+        "filename": "drivers/net/ethernet/atheros/nss-gmac/include/msm_nss_gmac.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1118439
+      },
+      "writtenOn": "2015-04-25T00:52:28Z",
+      "side": 1,
+      "message": "side effects possible.\nThis comment applies to many more lines below.",
+      "range": {
+        "startLine": 140,
+        "startChar": 26,
+        "endLine": 141,
+        "endChar": 74
+      },
+      "revId": "61f7a1958691a2bda58065159bedca9ec01acc62",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f0f222e5_d27b82ed",
+        "filename": "drivers/net/ethernet/atheros/nss-gmac/include/nss_gmac_clocks.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1118439
+      },
+      "writtenOn": "2015-04-25T00:52:28Z",
+      "side": 1,
+      "message": "Wrap (x) in parens to avoid side effects.\n\n(0x0010 \u003c\u003c (x))",
+      "range": {
+        "startLine": 93,
+        "startChar": 33,
+        "endLine": 93,
+        "endChar": 39
+      },
+      "revId": "61f7a1958691a2bda58065159bedca9ec01acc62",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b0cfca9d_782c9d94",
         "filename": "drivers/net/ethernet/atheros/nss-gmac/nss_gmac_tx_rx_offload.c",
         "patchSetId": 5
