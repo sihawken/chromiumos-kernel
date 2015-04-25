@@ -251,6 +251,24 @@
     },
     {
       "key": {
+        "uuid": "f0f222e5_58b451c0",
+        "filename": "drivers/net/ethernet/atheros/nss-gmac/nss_gmac_tx_rx_offload.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 263,
+      "author": {
+        "id": 1122584
+      },
+      "writtenOn": "2015-04-25T15:51:21Z",
+      "side": 1,
+      "message": "Do not do that. A frame wih invalid TCP checksum MUST be read by linux. We WANT to capture these frames with tcpdump for analysis purposes and bug hunting.\n\nCorrect way to handle this is to conditionally set skb-\u003eip_summed if the checksum was correctly validated by the NIC.  But please do not DROP a frame which contains incorrect TCP checksum. This is something that will be done by upper stacks, with correct SNMP counters tracking.",
+      "parentUuid": "d0027e8c_860f0ab6",
+      "revId": "61f7a1958691a2bda58065159bedca9ec01acc62",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b0cfca9d_5829e182",
         "filename": "drivers/net/ethernet/atheros/nss-gmac/nss_gmac_tx_rx_offload.c",
         "patchSetId": 5
