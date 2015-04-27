@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b0d42a38_acd776c2",
+        "filename": "drivers/char/tpm/tpm.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 549,
+      "author": {
+        "id": 1000758
+      },
+      "writtenOn": "2015-04-27T18:07:29Z",
+      "side": 1,
+      "message": "16?",
+      "range": {
+        "startLine": 549,
+        "startChar": 20,
+        "endLine": 549,
+        "endChar": 26
+      },
+      "revId": "52ed7255c2a6b5c95e6456a8cc8d864da4a2f274",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
