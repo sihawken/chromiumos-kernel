@@ -76,6 +76,8 @@ struct rockchip_thermal_sensor {
 };
 
 #define NUM_SENSORS	2 /* Ignore unused sensor 0 */
+#define NUM_RETRY	2 /* Retry to judge the temp trend */
+#define RANGE_TEMP	5000 /* millicelsius temperature */
 
 struct rockchip_thermal_data {
 	const struct rockchip_tsadc_chip *chip;
@@ -89,6 +91,7 @@ struct rockchip_thermal_data {
 
 	void __iomem *regs;
 
+	int retry;
 	long hw_shut_temp;
 	enum tshut_mode tshut_mode;
 	enum tshut_polarity tshut_polarity;
@@ -395,6 +398,44 @@ static int rockchip_thermal_set_trips(void *_sensor, long low, long high)
 	return 0;
 }
 
+static int
+rockchip_thermal_get_trend(void *_sensor, int trip, long *trend)
+{
+	struct rockchip_thermal_sensor *sensor = _sensor;
+	struct rockchip_thermal_data *thermal = sensor->thermal;
+	struct thermal_zone_device *tzd = sensor->tzd;
+
+	/*
+	 * If the temperature is lower than a trip point,
+	 * the trend rising will do noting.
+	 * If the temperature is higher than a trip point,
+	 * the trend rising need do 3 times to figure the trend.
+	 */
+	if (tzd->temperature / RANGE_TEMP >
+		tzd->last_temperature / RANGE_TEMP) {
+		thermal->retry++;
+		if (thermal->retry > NUM_RETRY) {
+			thermal->retry = 0;
+			*trend = THERMAL_TREND_RAISING;
+		}
+	} else if (tzd->temperature / RANGE_TEMP ==
+		tzd->last_temperature / RANGE_TEMP) {
+		thermal->retry++;
+		if (thermal->retry > NUM_RETRY) {
+			thermal->retry = 0;
+			*trend = THERMAL_TREND_STABLE;
+		}
+	} else  {
+		thermal->retry = 0;
+		*trend = THERMAL_TREND_DROPPING;
+	}
+
+	dev_dbg(&thermal->pdev->dev, "sensor %d, trend %ld, temp=%d\n",
+		sensor->id, *trend, tzd->temperature);
+
+	return 0;
+}
+
 static int rockchip_thermal_get_temp(void *_sensor, long *out_temp)
 {
 	struct rockchip_thermal_sensor *sensor = _sensor;
@@ -481,7 +522,7 @@ rockchip_thermal_register_sensor(struct platform_device *pdev,
 	sensor->id = id;
 	sensor->tzd = thermal_zone_of_sensor_register(&pdev->dev, id, sensor,
 						rockchip_thermal_get_temp,
-						NULL,
+						rockchip_thermal_get_trend,
 						rockchip_thermal_set_trips);
 	if (IS_ERR(sensor->tzd)) {
 		error = PTR_ERR(sensor->tzd);
