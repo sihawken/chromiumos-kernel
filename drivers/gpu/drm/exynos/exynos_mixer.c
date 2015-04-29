@@ -825,6 +825,12 @@ static void mixer_graph_plane_update(struct drm_plane *plane,
 	mixer_reg_write(res, MXR_GRAPHIC_DXY(win), MXR_GRP_DXY_DX(val) |
 		MXR_GRP_DXY_DY(exynos_plane->crtc_y));
 
+	if (plane->type == DRM_PLANE_TYPE_PRIMARY
+	    || plane->type == DRM_PLANE_TYPE_OVERLAY)
+		printk("DDD mixer displaying %s PLANE:%p FB:%d %llX\n",
+			plane->type == DRM_PLANE_TYPE_OVERLAY?"OVERLAY":"PRIMARY",
+			plane, fb?fb->base.id:-1, (u64)dma_addr);
+
 	/* set buffer address to mixer */
 	mixer_reg_write(res, MXR_GRAPHIC_BASE(win), dma_addr);
 
@@ -1301,6 +1307,10 @@ static int mixer_crtc_mode_set_base(struct drm_crtc *crtc, int x, int y,
 	if (!ctx->powered)
 		return -ENODEV;
 
+	printk("DDD mixer set_base CRTC:%d FB:%d\n",
+		crtc->base.id,
+		crtc->primary->fb?crtc->primary->fb->base.id:-1);
+
 	crtc_w = plane->fb->width - x;
 	crtc_h = plane->fb->height - y;
 
@@ -1369,6 +1379,8 @@ static int mixer_crtc_page_flip(struct drm_crtc *crtc,
 
 	if (!ctx->powered)
 		return -ENODEV;
+
+	printk("DDD mixer crtc_page_flip CRTC:%d FB:%d\n", crtc->base.id, fb?fb->base.id:-1);
 
 	crtc_w = fb->width - crtc->x;
 	crtc_h = fb->height - crtc->y;

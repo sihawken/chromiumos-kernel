@@ -161,6 +161,16 @@ void exynos_plane_helper_finish_update(struct drm_plane *plane,
 #endif
 #ifdef CONFIG_DRM_DMA_SYNC
 	if (update_fb || exynos_plane->pending_fence) {
+
+		if (plane->type == DRM_PLANE_TYPE_PRIMARY
+		    || plane->type == DRM_PLANE_TYPE_OVERLAY)
+			printk("DDD display %s signal fence:%p curr FB:%d pend FB:%d pend fence:%p\n",
+				plane->type == DRM_PLANE_TYPE_OVERLAY?"OVERLAY":"PRIMARY",
+				exynos_plane->fence,
+				exynos_plane->fb ? exynos_plane->fb->base.id : -1,
+				exynos_plane->pending_fb ? exynos_plane->pending_fb->base.id : -1,
+				exynos_plane->pending_fence);
+
 		drm_fence_signal_and_put(&exynos_plane->fence);
 		exynos_plane->fence = exynos_plane->pending_fence;
 		exynos_plane->pending_fence = NULL;
@@ -335,7 +345,16 @@ static int exynos_drm_plane_update_sync(struct reservation_object *resv,
 		ww_mutex_unlock(&resv->lock);
 		return ret;
 	}
+	
+	{
+		int i;
+		for (i = 0; i < cookie->rcb.num_fence_cbs; i++) {
+			printk("DDD display waiting for %d fence:%p\n", i, cookie->rcb.fence_cbs[i]->fence);
+		}
+	}
+
 	drm_reservation_cb_done(&cookie->rcb);
+	printk("DDD display adding fence:%p to resv:%p FB:%d\n", fence, resv, cookie->fb?cookie->fb->base.id:-1);
 	reservation_object_add_shared_fence(resv,
 					cookie->fence);
 	ww_mutex_unlock(&resv->lock);
@@ -430,6 +449,11 @@ err:
 
 	exynos_gem_obj = exynos_drm_fb_obj(exynos_fb, 0);
 	if (!exynos_gem_obj->base.dma_buf) {
+		if (plane->type == DRM_PLANE_TYPE_PRIMARY
+		    || plane->type == DRM_PLANE_TYPE_OVERLAY) {
+			printk("DDD calling plane helper commit %s without fence sync\n",
+			       plane->type == DRM_PLANE_TYPE_OVERLAY?"OVERLAY":"PRIMARY");
+		}
 		exynos_plane_helper_commit_cb(cookie, NULL);
 		return 0;
 	}
@@ -440,6 +464,8 @@ err:
 	trace_exynos_page_flip_state(exynos_drm_pipe_from_crtc(crtc),
 			DRM_BASE_ID(fb), "wait_resv");
 
+	buf->fb_id = fb?fb->base.id:-1;
+	printk("DDD display waiting for FB:%d resv:%p\n", fb?fb->base.id:-1, buf->resv);
 	ret = exynos_drm_plane_update_sync(buf->resv, cookie);
 	if (ret) {
 		DRM_ERROR("Failed dma sync ret=%d\n", ret);

@@ -311,6 +311,12 @@ static int fimd_plane_helper_commit(struct drm_plane *plane,
 	writel(val, ctx->regs + SHADOWCON);
 	spin_unlock_irqrestore(&ctx->shadowcon_lock, flags);
 
+	if (plane->type == DRM_PLANE_TYPE_PRIMARY
+	    || plane->type == DRM_PLANE_TYPE_OVERLAY)
+		printk("DDD fimd displaying %s PLANE:%p FB:%d %llX\n",
+			plane->type == DRM_PLANE_TYPE_OVERLAY?"OVERLAY":"PRIMARY",
+			plane, fb?fb->base.id:-1, (u64)dma_addr);
+
 	/* buffer start address */
 	val = (unsigned long)dma_addr;
 	writel(val, ctx->regs + VIDWx_BUF_START(win, 0));
@@ -907,6 +913,10 @@ static int fimd_crtc_mode_set_base(struct drm_crtc *crtc, int x, int y,
 	if (ctx->suspended)
 		return -ENODEV;
 
+	printk("DDD fimd set_base CRTC:%d FB:%d\n",
+		crtc->base.id,
+		crtc->primary->fb?crtc->primary->fb->base.id:-1);
+
 	crtc_w = plane->fb->width - x;
 	crtc_h = plane->fb->height - y;
 
@@ -975,6 +985,8 @@ static int fimd_crtc_page_flip(struct drm_crtc *crtc,
 
 	if (ctx->suspended)
 		return -ENODEV;
+		
+	printk("DDD fimd crtc_page_flip CRTC:%d FB:%d\n", crtc->base.id, fb?fb->base.id:-1);
 
 	crtc_w = fb->width - crtc->x;
 	crtc_h = fb->height - crtc->y;
