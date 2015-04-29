@@ -48,10 +48,13 @@ CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 #include "pdump_km.h"
 
 PVRSRV_ERROR
-PVRSRVRGXBeginTimerQueryKM(PVRSRV_DEVICE_NODE * psDeviceNode,
+PVRSRVRGXBeginTimerQueryKM(CONNECTION_DATA    * psConnection,
+                           PVRSRV_DEVICE_NODE * psDeviceNode,
                            IMG_UINT32         ui32QueryId)
 {
 	PVRSRV_RGXDEV_INFO * psDevInfo = (PVRSRV_RGXDEV_INFO *)psDeviceNode->pvDevice;
+
+	PVR_UNREFERENCED_PARAMETER(psConnection);
 
 	if (ui32QueryId >= RGX_MAX_TIMER_QUERIES)
 	{
@@ -73,10 +76,13 @@ PVRSRVRGXBeginTimerQueryKM(PVRSRV_DEVICE_NODE * psDeviceNode,
 
 
 PVRSRV_ERROR
-PVRSRVRGXEndTimerQueryKM(PVRSRV_DEVICE_NODE * psDeviceNode)
+PVRSRVRGXEndTimerQueryKM(CONNECTION_DATA    * psConnection,
+                         PVRSRV_DEVICE_NODE * psDeviceNode)
 {
 	PVRSRV_RGXDEV_INFO * psDevInfo = (PVRSRV_RGXDEV_INFO *)psDeviceNode->pvDevice;
 
+	PVR_UNREFERENCED_PARAMETER(psConnection);
+	
 	/* clear off the flags set by Begin(). Note that _START_TIME is
 	 * probably already cleared by Kick()
 	 */
@@ -88,7 +94,8 @@ PVRSRVRGXEndTimerQueryKM(PVRSRV_DEVICE_NODE * psDeviceNode)
 
 
 PVRSRV_ERROR
-PVRSRVRGXQueryTimerKM(PVRSRV_DEVICE_NODE * psDeviceNode,
+PVRSRVRGXQueryTimerKM(CONNECTION_DATA    * psConnection,
+                      PVRSRV_DEVICE_NODE * psDeviceNode,
                       IMG_UINT32         ui32QueryId,
                       IMG_UINT64         * pui64StartTime,
                       IMG_UINT64         * pui64EndTime)
@@ -97,6 +104,8 @@ PVRSRVRGXQueryTimerKM(PVRSRV_DEVICE_NODE * psDeviceNode,
 	IMG_UINT32         ui32Scheduled;
 	IMG_UINT32         ui32Completed;
 
+	PVR_UNREFERENCED_PARAMETER(psConnection);
+	
 	if (ui32QueryId >= RGX_MAX_TIMER_QUERIES)
 	{
 		return PVRSRV_ERROR_INVALID_PARAMS;
@@ -124,9 +133,11 @@ PVRSRVRGXQueryTimerKM(PVRSRV_DEVICE_NODE * psDeviceNode,
 
 
 PVRSRV_ERROR
-PVRSRVRGXCurrentTime(PVRSRV_DEVICE_NODE * psDeviceNode,
+PVRSRVRGXCurrentTime(CONNECTION_DATA    * psConnection,
+                     PVRSRV_DEVICE_NODE * psDeviceNode,
                      IMG_UINT64         * pui64Time)
 {
+	PVR_UNREFERENCED_PARAMETER(psConnection);
 	PVR_UNREFERENCED_PARAMETER(psDeviceNode);
 
 	*pui64Time = OSClockns64();

@@ -157,15 +157,16 @@ TLServerOpenStreamKM(IMG_PCHAR  	 	   pszName,
 		goto e1;
 	}
 
+	// Copy the import handle back to the user mode API to enable access to
+	// the stream buffer from user-mode process.
+	eError = DevmemLocalGetImportHandle(TLStreamGetBufferPointer(psNode->psStream), (void**) ppsTLPMR);
+	PVR_LOGG_IF_ERROR(eError, "DevmemLocalGetImportHandle", e2);
+
 	psGD->uiClientCnt++;
 	psNode->psRDesc = psNewSD;
 
 	/* Global data updated. Now release global lock */
 	OSLockRelease (psGD->hTLGDLock);
-
-	// Copy the export cookie back to the user mode API to enable access to
-	// the stream buffer from user-mode process.
-	DevmemLocalGetImportHandle(TLStreamGetBufferPointer(psNode->psStream), (void**) ppsTLPMR);
 
 	*ppsSD = psNewSD;
 
@@ -176,8 +177,10 @@ TLServerOpenStreamKM(IMG_PCHAR  	 	   pszName,
 
 	PVR_DPF_RETURN_OK;
 
+e2:
+	OSFREEMEM(psNewSD);
 e1:
-	OSEventObjectClose (hEvent);
+	OSEventObjectClose(hEvent);
 e0:
 	OSLockRelease (psGD->hTLGDLock);
 	PVR_DPF_RETURN_RC (eError);

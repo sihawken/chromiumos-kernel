@@ -54,6 +54,8 @@ CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 #include "sysinfo.h"
 #include "physheap.h"
 
+#include "connection_server.h"
+
 typedef struct _SYS_DEVICE_ID_TAG
 {
 	IMG_UINT32	uiID;
@@ -89,6 +91,8 @@ typedef struct PVRSRV_DATA_TAG
 
 	IMG_HANDLE					hCleanupThread;				/*!< Cleanup thread */
 	IMG_HANDLE					hCleanupEventObject;		/*!< Event object to drive cleanup thread */
+	POS_LOCK					hCleanupThreadWorkListLock;	/*!< Lock protecting the cleanup thread work list */
+	DLLIST_NODE					sCleanupThreadWorkList;		/*!< List of work to do by the cleanup thread */
 	IMG_PID						cleanupThreadPid;			/*!< Cleanup thread process id */
 
 	IMG_HANDLE					hDevicesWatchdogThread;		/*!< Devices Watchdog thread */
@@ -359,7 +363,8 @@ PVRSRV_ERROR IMG_CALLCONV PVRSRVKickDevicesKM(void);
  @Return   PVRSRV_ERROR : PVRSRV_OK on success. Otherwise, a PVRSRV_ error code
 *****************************************************************************
  */
-PVRSRV_ERROR PVRSRVResetHWRLogsKM(PVRSRV_DEVICE_NODE *psDeviceNode);
+PVRSRV_ERROR PVRSRVResetHWRLogsKM(CONNECTION_DATA * psConnection,
+                                  PVRSRV_DEVICE_NODE *psDeviceNode);
 
 /*!
 *****************************************************************************

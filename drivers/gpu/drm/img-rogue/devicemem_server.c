@@ -298,34 +298,45 @@ DevmemServerGetHeapHandle(DEVMEMINT_RESERVATION *psReservation,
 PVRSRV_ERROR
 DevmemIntCtxCreate(CONNECTION_DATA *psConnection,
                    PVRSRV_DEVICE_NODE *psDeviceNode,
+                   IMG_BOOL bKernelMemoryCtx,
                    DEVMEMINT_CTX **ppsDevmemCtxPtr,
                    IMG_HANDLE *hPrivData
                    )
 {
-    PVRSRV_ERROR eError;
-    DEVMEMINT_CTX *psDevmemCtx;
-    IMG_HANDLE hPrivDataInt = NULL;
+	PVRSRV_ERROR eError;
+	DEVMEMINT_CTX *psDevmemCtx;
+	IMG_HANDLE hPrivDataInt = NULL;
+	MMU_DEVICEATTRIBS      *psMMUDevAttrs;
+
+#if defined(RGX_FEATURE_META)
+	psMMUDevAttrs = psDeviceNode->psMMUDevAttrs;
+	PVR_UNREFERENCED_PARAMETER(bKernelMemoryCtx);
+#else
+	psMMUDevAttrs = bKernelMemoryCtx ? psDeviceNode->psFirmwareMMUDevAttrs:
+									   psDeviceNode->psMMUDevAttrs;
+#endif
+
 
 	PVR_DPF((PVR_DBG_MESSAGE, "%s", __FUNCTION__));
-
 	PVR_UNREFERENCED_PARAMETER(psConnection);
-	
+
 	/* allocate a Devmem context */
-    psDevmemCtx = OSAllocMem(sizeof *psDevmemCtx);
-    if (psDevmemCtx == NULL)
+	psDevmemCtx = OSAllocMem(sizeof *psDevmemCtx);
+	if (psDevmemCtx == NULL)
 	{
-        eError = PVRSRV_ERROR_OUT_OF_MEMORY;
+		eError = PVRSRV_ERROR_OUT_OF_MEMORY;
 		PVR_DPF ((PVR_DBG_ERROR, "%s: Alloc failed", __FUNCTION__));
-        goto fail_alloc;
+        	goto fail_alloc;
 	}
 
 	OSAtomicWrite(&psDevmemCtx->hRefCount, 1);
-    psDevmemCtx->psDevNode = psDeviceNode;
+   	psDevmemCtx->psDevNode = psDeviceNode;
 
-    /* Call down to MMU context creation */
+	/* Call down to MMU context creation */
 
-    eError = MMU_ContextCreate(psDeviceNode,
-                               &psDevmemCtx->psMMUContext);
+   	eError = MMU_ContextCreate(psDeviceNode,
+                                   &psDevmemCtx->psMMUContext,
+                                   psMMUDevAttrs);
 	if (eError != PVRSRV_OK)
 	{
 		PVR_DPF((PVR_DBG_ERROR, "%s: MMU_ContextCreate failed", __FUNCTION__));
@@ -346,7 +357,7 @@ DevmemIntCtxCreate(CONNECTION_DATA *psConnection,
 	/* Store the private data as it is required to unregister the memory context */
 	psDevmemCtx->hPrivData = hPrivDataInt;
 	*hPrivData = hPrivDataInt;
-    *ppsDevmemCtxPtr = psDevmemCtx;
+	*ppsDevmemCtxPtr = psDevmemCtx;
 
 	return PVRSRV_OK;
 
@@ -895,7 +906,8 @@ DevmemIntPDumpSaveToFileVirtual(DEVMEMINT_CTX *psDevmemCtx,
     PVRSRV_ERROR eError;
     IMG_UINT32 uiPDumpMMUCtx;
 
-    PVR_UNREFERENCED_PARAMETER(ui32ArraySize);
+
+	PVR_UNREFERENCED_PARAMETER(ui32ArraySize);
 
 	eError = MMU_AcquirePDumpMMUContext(psDevmemCtx->psMMUContext,
 										&uiPDumpMMUCtx);
@@ -915,7 +927,7 @@ DevmemIntPDumpSaveToFileVirtual(DEVMEMINT_CTX *psDevmemCtx,
                             uiSize,
                             pszFilename,
                             ui32FileOffset,
-							ui32PDumpFlags);
+                            ui32PDumpFlags);
     PVR_ASSERT(eError == PVRSRV_OK);
 
 	MMU_ReleasePDumpMMUContext(psDevmemCtx->psMMUContext);

@@ -62,13 +62,13 @@ void *_OSAllocZMem(IMG_UINT32 ui32Size, void *pvAllocFromFile, IMG_UINT32 ui32Al
     _OSAllocZMem ((_size), (__FILE__), (__LINE__));
 #endif
 
-void *OSAllocMemstatMem(IMG_UINT32 ui32Size);
+void *OSAllocMemNoStats(IMG_UINT32 ui32Size);
 
-void *OSAllocMemstatZMem(IMG_UINT32 ui32Size);
+void *OSAllocZMemNoStats(IMG_UINT32 ui32Size);
 
 void OSFreeMem(void *pvCpuVAddr);
 
-void OSFreeMemstatMem(void *pvCpuVAddr);
+void OSFreeMemNoStats(void *pvCpuVAddr);
 
 #define OSFREEMEM(_ptr) do \
 	{ OSFreeMem((_ptr)); \

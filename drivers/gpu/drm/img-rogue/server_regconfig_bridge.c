@@ -98,31 +98,15 @@ PVRSRVBridgeRGXAddRegconfig(IMG_UINT32 ui32DispatchTableEntry,
 					  PVRSRV_BRIDGE_OUT_RGXADDREGCONFIG *psRGXAddRegconfigOUT,
 					 CONNECTION_DATA *psConnection)
 {
-	IMG_HANDLE hDevNodeInt = NULL;
 
 
 
 
 
-
-
-				{
-					/* Look up the address from the handle */
-					psRGXAddRegconfigOUT->eError =
-						PVRSRVLookupHandle(psConnection->psHandleBase,
-											(void **) &hDevNodeInt,
-											psRGXAddRegconfigIN->hDevNode,
-											PVRSRV_HANDLE_TYPE_DEV_NODE);
-					if(psRGXAddRegconfigOUT->eError != PVRSRV_OK)
-					{
-						goto RGXAddRegconfig_exit;
-					}
-				}
 
 
 	psRGXAddRegconfigOUT->eError =
-		PVRSRVRGXAddRegConfigKM(
-					hDevNodeInt,
+		PVRSRVRGXAddRegConfigKM(psConnection, OSGetDevData(psConnection),
 					psRGXAddRegconfigIN->ui32RegAddr,
 					psRGXAddRegconfigIN->ui64RegValue,
 					psRGXAddRegconfigIN->ui64RegMask);
@@ -130,7 +114,6 @@ PVRSRVBridgeRGXAddRegconfig(IMG_UINT32 ui32DispatchTableEntry,
 
 
 
-RGXAddRegconfig_exit:
 
 	return 0;
 }
@@ -141,36 +124,21 @@ PVRSRVBridgeRGXClearRegConfig(IMG_UINT32 ui32DispatchTableEntry,
 					  PVRSRV_BRIDGE_OUT_RGXCLEARREGCONFIG *psRGXClearRegConfigOUT,
 					 CONNECTION_DATA *psConnection)
 {
-	IMG_HANDLE hDevNodeInt = NULL;
+
+	PVR_UNREFERENCED_PARAMETER(psRGXClearRegConfigIN);
 
 
 
 
-
-
-
-				{
-					/* Look up the address from the handle */
-					psRGXClearRegConfigOUT->eError =
-						PVRSRVLookupHandle(psConnection->psHandleBase,
-											(void **) &hDevNodeInt,
-											psRGXClearRegConfigIN->hDevNode,
-											PVRSRV_HANDLE_TYPE_DEV_NODE);
-					if(psRGXClearRegConfigOUT->eError != PVRSRV_OK)
-					{
-						goto RGXClearRegConfig_exit;
-					}
-				}
 
 
 	psRGXClearRegConfigOUT->eError =
-		PVRSRVRGXClearRegConfigKM(
-					hDevNodeInt);
+		PVRSRVRGXClearRegConfigKM(psConnection, OSGetDevData(psConnection)
+					);
 
 
 
 
-RGXClearRegConfig_exit:
 
 	return 0;
 }
@@ -181,36 +149,21 @@ PVRSRVBridgeRGXEnableRegConfig(IMG_UINT32 ui32DispatchTableEntry,
 					  PVRSRV_BRIDGE_OUT_RGXENABLEREGCONFIG *psRGXEnableRegConfigOUT,
 					 CONNECTION_DATA *psConnection)
 {
-	IMG_HANDLE hDevNodeInt = NULL;
+
+	PVR_UNREFERENCED_PARAMETER(psRGXEnableRegConfigIN);
 
 
 
 
-
-
-
-				{
-					/* Look up the address from the handle */
-					psRGXEnableRegConfigOUT->eError =
-						PVRSRVLookupHandle(psConnection->psHandleBase,
-											(void **) &hDevNodeInt,
-											psRGXEnableRegConfigIN->hDevNode,
-											PVRSRV_HANDLE_TYPE_DEV_NODE);
-					if(psRGXEnableRegConfigOUT->eError != PVRSRV_OK)
-					{
-						goto RGXEnableRegConfig_exit;
-					}
-				}
 
 
 	psRGXEnableRegConfigOUT->eError =
-		PVRSRVRGXEnableRegConfigKM(
-					hDevNodeInt);
+		PVRSRVRGXEnableRegConfigKM(psConnection, OSGetDevData(psConnection)
+					);
 
 
 
 
-RGXEnableRegConfig_exit:
 
 	return 0;
 }
@@ -221,36 +174,21 @@ PVRSRVBridgeRGXDisableRegConfig(IMG_UINT32 ui32DispatchTableEntry,
 					  PVRSRV_BRIDGE_OUT_RGXDISABLEREGCONFIG *psRGXDisableRegConfigOUT,
 					 CONNECTION_DATA *psConnection)
 {
-	IMG_HANDLE hDevNodeInt = NULL;
+
+	PVR_UNREFERENCED_PARAMETER(psRGXDisableRegConfigIN);
 
 
 
 
-
-
-
-				{
-					/* Look up the address from the handle */
-					psRGXDisableRegConfigOUT->eError =
-						PVRSRVLookupHandle(psConnection->psHandleBase,
-											(void **) &hDevNodeInt,
-											psRGXDisableRegConfigIN->hDevNode,
-											PVRSRV_HANDLE_TYPE_DEV_NODE);
-					if(psRGXDisableRegConfigOUT->eError != PVRSRV_OK)
-					{
-						goto RGXDisableRegConfig_exit;
-					}
-				}
 
 
 	psRGXDisableRegConfigOUT->eError =
-		PVRSRVRGXDisableRegConfigKM(
-					hDevNodeInt);
+		PVRSRVRGXDisableRegConfigKM(psConnection, OSGetDevData(psConnection)
+					);
 
 
 
 
-RGXDisableRegConfig_exit:
 
 	return 0;
 }

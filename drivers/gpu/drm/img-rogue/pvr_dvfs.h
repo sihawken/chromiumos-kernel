@@ -48,8 +48,8 @@ CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 #include "pvrsrv_error.h"
 #include "img_types.h"
 
-typedef IMG_VOID (*PFN_SYS_DEV_DVFS_SET_FREQUENCY)(IMG_UINT32 ui64Freq);
-typedef IMG_VOID (*PFN_SYS_DEV_DVFS_SET_VOLTAGE)(IMG_UINT32 ui64Volt);
+typedef void (*PFN_SYS_DEV_DVFS_SET_FREQUENCY)(IMG_UINT32 ui64Freq);
+typedef void (*PFN_SYS_DEV_DVFS_SET_VOLTAGE)(IMG_UINT32 ui64Volt);
 
 typedef struct _IMG_OPP_
 {
@@ -91,6 +91,7 @@ typedef struct _IMG_DVFS_DEVICE_
 	struct dev_pm_opp		*psOPP;
 	struct devfreq			*psDevFreq;
 	IMG_BOOL			bEnabled;
+	IMG_HANDLE			hGpuUtilUserDVFS;
 } IMG_DVFS_DEVICE;
 
 typedef struct _IMG_POWER_AVG_

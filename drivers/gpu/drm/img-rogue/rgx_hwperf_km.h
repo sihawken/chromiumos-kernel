@@ -66,7 +66,7 @@ extern "C" {
 
 /* These structures are used on both GPU and CPU and must be a size that is a
  * multiple of 64 bits, 8 bytes to allow the FW to write 8 byte quantities
- * at 8 byte aligned addresses.  BLD_ASSERT() is used to check this.
+ * at 8 byte aligned addresses.  RGX_FW_STRUCT_*_ASSERT() is used to check this.
  */
  
 /*! Type used to encode the event that generated the HW performance packet.
@@ -140,7 +140,7 @@ typedef enum
  * in the event filtering process at the point events are generated.
  * This scheme thus implies a limit of 63 event types.
  */
-BLD_ASSERT((RGX_HWPERF_LAST_TYPE<RGX_HWPERF_MAX_TYPE), rgx_hwperf_h)
+static_assert(RGX_HWPERF_LAST_TYPE < RGX_HWPERF_MAX_TYPE, "Too many HWPerf event types");
 
 /*! Type obsolete and will be removed in a later release, use RGXFWIF_DM */
 typedef RGXFWIF_DM RGX_HWPERF_DM;
@@ -205,9 +205,9 @@ typedef struct
 	 */
 } RGX_HWPERF_V2_PACKET_HDR, *RGX_PHWPERF_V2_PACKET_HDR;
 
-RGX_FW_STRUCT_OFFSET_ASSERT(RGX_HWPERF_V2_PACKET_HDR, ui64RGXTimer)
+RGX_FW_STRUCT_OFFSET_ASSERT(RGX_HWPERF_V2_PACKET_HDR, ui64RGXTimer);
 
-RGX_FW_STRUCT_SIZE_ASSERT(RGX_HWPERF_V2_PACKET_HDR)
+RGX_FW_STRUCT_SIZE_ASSERT(RGX_HWPERF_V2_PACKET_HDR);
 
 
 /*! Mask for use with the IMG_UINT32 ui32Size header field */
@@ -289,7 +289,7 @@ IMG_UINT32 ui32RenderTarget;  /*!< RenderTarget for a TA,3D, 0x0 otherwise */\
 IMG_UINT32 ui32ExtJobRef;     /*!< Externally provided job reference used to track work for debugging purposes */\
 IMG_UINT32 ui32IntJobRef;     /*!< Internally provided job reference used to track work for debugging purposes */\
 IMG_UINT32 ui32TimeCorrIndex; /*!< Index to the time correlation at the time the packet was generated */\
-IMG_UINT32 ui32BlkInfo;       /*!< <0..15> NumBlocks <16.. 31> Counterblock stream offset */\
+IMG_UINT32 ui32BlkInfo;       /*!< <31..16> NumBlocks <15..0> Counterblock stream offset */\
 IMG_UINT32 ui32WorkContext;   /*!< Work context number. Frame number for RTU DM, 0x0 otherwise */
 
 typedef struct
@@ -297,7 +297,7 @@ typedef struct
 	RGX_HWPERF_HW_DATA_FIELDS_LIST
 } RGX_HWPERF_HW_DATA_FIELDS;
 
-RGX_FW_STRUCT_SIZE_ASSERT(RGX_HWPERF_HW_DATA_FIELDS)
+RGX_FW_STRUCT_SIZE_ASSERT(RGX_HWPERF_HW_DATA_FIELDS);
 
 
 /******************************************************************************
@@ -370,7 +370,7 @@ RGX_FW_STRUCT_SIZE_ASSERT(RGX_HWPERF_HW_DATA_FIELDS)
 	IMG_UINT32  aui32BatchMin[RGX_HWPERF_CNTRS_IN_BLK];
 } UNCACHED_ALIGN RGX_HWPERF_CONFIG_CNTBLK;
 
-RGX_FW_STRUCT_SIZE_ASSERT(RGX_HWPERF_CONFIG_CNTBLK)
+RGX_FW_STRUCT_SIZE_ASSERT(RGX_HWPERF_CONFIG_CNTBLK);
 
 
 #if defined (__cplusplus)

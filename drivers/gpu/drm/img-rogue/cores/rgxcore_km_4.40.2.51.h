@@ -1,10 +1,6 @@
 /*************************************************************************/ /*!
-@File
-@Title          Device class external
+@Title          RGX Core BVNC 4.40.2.51
 @Copyright      Copyright (c) Imagination Technologies Ltd. All Rights Reserved
-@Description    Defines DC specific structures which are externally visible
-                (i.e. visible to clients of services), but are also required
-                within services.
 @License        Dual MIT/GPLv2
 
 The contents of this file are subject to the MIT license as set out below.
@@ -43,29 +39,33 @@ IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN
 CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 */ /**************************************************************************/
 
-#ifndef _DC_EXTERNAL_H_
-#define _DC_EXTERNAL_H_
+#ifndef _RGXCORE_KM_4_40_2_51_H_
+#define _RGXCORE_KM_4_40_2_51_H_
 
-#include "img_types.h"
+/***** Automatically generated file (4/27/2015 2:03:35 PM): Do not edit manually ********************/
+/***** Timestamp:  (4/27/2015 2:03:35 PM)************************************************************/
+/***** CS: @3254374 ******************************************************************/
 
-#define DC_NAME_SIZE	50
-typedef struct _DC_DISPLAY_INFO_
-{
-	IMG_CHAR		szDisplayName[DC_NAME_SIZE];
-	IMG_UINT32		ui32MinDisplayPeriod;
-	IMG_UINT32		ui32MaxDisplayPeriod;
-	IMG_UINT32		ui32MaxPipes;
-	IMG_BOOL		bUnlatchedSupported;
-} DC_DISPLAY_INFO;
 
-typedef struct _DC_BUFFER_IMPORT_INFO_
-{
-	IMG_UINT32		ePixFormat;
-	IMG_UINT32		ui32BPP;
-	IMG_UINT32		ui32Width[3];
-	IMG_UINT32		ui32Height[3];
-	IMG_UINT32		ui32ByteStride[3];
-	IMG_UINT32		ui32PrivData[3];
-} DC_BUFFER_IMPORT_INFO;
+/******************************************************************************
+ * BVNC = 4.40.2.51 
+ *****************************************************************************/
+#define RGX_BVNC_KM_B 4
+#define RGX_BVNC_KM_V 40
+#define RGX_BVNC_KM_N 2
+#define RGX_BVNC_KM_C 51
 
-#endif /* _DC_EXTERNAL_H_ */
+/******************************************************************************
+ * Errata 
+ *****************************************************************************/
+
+
+
+ 
+/******************************************************************************
+ * Enhancements 
+ *****************************************************************************/
+
+
+
+#endif /* _RGXCORE_KM_4_40_2_51_H_ */

@@ -45,8 +45,6 @@ CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
 #include "pvr_drm.h"
 #include "allocmem.h"
-
-#if defined(PVR_DRM_USE_PRIME)
 #include "pmr.h"
 
 /*************************************************************************/ /*!
@@ -158,16 +156,7 @@ static void PrimeRelease(struct dma_buf *psDmaBuf)
 {
 	struct drm_gem_object *psObj = psDmaBuf->priv;
 
-#if (LINUX_VERSION_CODE < KERNEL_VERSION(3,12,0)) && ! defined(CHROMIUMOS_WORKAROUNDS_KERNEL310)
-	if (psObj->export_dma_buf == psDmaBuf)
-	{
-		psObj->export_dma_buf = NULL;
-
-		drm_gem_object_unreference_unlocked(psObj);
-	}
-#else
 	drm_gem_object_unreference_unlocked(psObj);
-#endif
 }
 
 static int PrimeBeginCpuAccess(struct dma_buf *psDmaBuf,
@@ -322,11 +311,8 @@ struct dma_buf *PVRSRVPrimeExport(struct drm_device unref__ *dev,
 	return dma_buf_export(obj,
 			      &gsPrimeOps,
 			      obj->size,
-			      flags
-#if (LINUX_VERSION_CODE >= KERNEL_VERSION(3,17,0)) || defined(CHROMIUMOS_WORKAROUNDS_KERNEL314)
-			      , psPVRObj->resv
-#endif
-			     );
+			      flags,
+			      psPVRObj->resv);
 }
 
 struct drm_gem_object *PVRSRVPrimeImport(struct drm_device *dev,
@@ -354,16 +340,8 @@ struct drm_gem_object *PVRSRVPrimeImport(struct drm_device *dev,
 	}
 	psObj = &psPVRObj->base;
 
-#if (LINUX_VERSION_CODE >= KERNEL_VERSION(3,12,0)) || defined(CHROMIUMOS_WORKAROUNDS_KERNEL310)
 	drm_gem_private_object_init(dev, psObj, dma_buf->size);
-#else
-	iRet = drm_gem_private_object_init(dev, psObj, dma_buf->size);
-	if (iRet)
-	{
-		OSFreeMem(psPVRObj);
-		return ERR_PTR(iRet);
-	}
-#endif
+
 	psObj->import_attach = dma_buf_attach(dma_buf, dev->dev);
 	if (IS_ERR(psObj->import_attach))
 	{
@@ -394,5 +372,4 @@ ErrorGemUnref:
 	return ERR_PTR(iRet);
 }
 
-#endif /* defined(PVR_DRM_USE_PRIME) */
 #endif /* defined(SUPPORT_DRM) */

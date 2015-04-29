@@ -59,6 +59,7 @@ CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 #include "rgxhwperf.h"
 #include "rgxtimerquery.h"
 #include "rgxsync.h"
+#include "htbuffer.h"
 
 #include "rgxdefs_km.h"
 #include "rgx_fwif_km.h"
@@ -274,7 +275,7 @@ static PVRSRV_ERROR _UpdateFwFreelistSize(RGX_FREELIST *psFreeList,
 	RGXFWIF_KCCB_CMD		sGPCCBCmd;
 
 	sGPCCBCmd.eCmdType = (bGrow) ? RGXFWIF_KCCB_CMD_FREELIST_GROW_UPDATE : RGXFWIF_KCCB_CMD_FREELIST_SHRINK_UPDATE;
-	sGPCCBCmd.uCmdData.sFreeListGSData.psFreeListFWDevVAddr = psFreeList->sFreeListFWDevVAddr.ui32Addr;
+	sGPCCBCmd.uCmdData.sFreeListGSData.sFreeListFWDevVAddr.ui32Addr = psFreeList->sFreeListFWDevVAddr.ui32Addr;
 	sGPCCBCmd.uCmdData.sFreeListGSData.ui32DeltaSize = ui32DeltaSize;
 	sGPCCBCmd.uCmdData.sFreeListGSData.ui32NewSize = psFreeList->ui32CurrentFLPages;
 
@@ -704,7 +705,7 @@ void RGXProcessRequestGrow(PVRSRV_RGXDEV_INFO *psDevInfo,
 
 		/* send feedback */
 		s3DCCBCmd.eCmdType = RGXFWIF_KCCB_CMD_FREELIST_GROW_UPDATE;
-		s3DCCBCmd.uCmdData.sFreeListGSData.psFreeListFWDevVAddr = sLookUp.psFreeList->sFreeListFWDevVAddr.ui32Addr;
+		s3DCCBCmd.uCmdData.sFreeListGSData.sFreeListFWDevVAddr.ui32Addr = sLookUp.psFreeList->sFreeListFWDevVAddr.ui32Addr;
 		s3DCCBCmd.uCmdData.sFreeListGSData.ui32DeltaSize = ui32GrowValue;
 		s3DCCBCmd.uCmdData.sFreeListGSData.ui32NewSize = psFreeList->ui32CurrentFLPages;
 
@@ -2111,7 +2112,7 @@ void RGXProcessRequestZSBufferBacking(PVRSRV_RGXDEV_INFO *psDevInfo,
 
 		/* send confirmation */
 		sTACCBCmd.eCmdType = RGXFWIF_KCCB_CMD_ZSBUFFER_BACKING_UPDATE;
-		sTACCBCmd.uCmdData.sZSBufferBackingData.psZSBufferFWDevVAddr = sLookUp.psZSBuffer->sZSBufferFWDevVAddr.ui32Addr;
+		sTACCBCmd.uCmdData.sZSBufferBackingData.sZSBufferFWDevVAddr.ui32Addr = sLookUp.psZSBuffer->sZSBufferFWDevVAddr.ui32Addr;
 		sTACCBCmd.uCmdData.sZSBufferBackingData.bDone = bBackingDone;
 
 		LOOP_UNTIL_TIMEOUT(MAX_HW_TIME_US)
@@ -2173,7 +2174,7 @@ void RGXProcessRequestZSBufferUnbacking(PVRSRV_RGXDEV_INFO *psDevInfo,
 
 		/* send confirmation */
 		sTACCBCmd.eCmdType = RGXFWIF_KCCB_CMD_ZSBUFFER_UNBACKING_UPDATE;
-		sTACCBCmd.uCmdData.sZSBufferBackingData.psZSBufferFWDevVAddr = sLookUp.psZSBuffer->sZSBufferFWDevVAddr.ui32Addr;
+		sTACCBCmd.uCmdData.sZSBufferBackingData.sZSBufferFWDevVAddr.ui32Addr = sLookUp.psZSBuffer->sZSBufferFWDevVAddr.ui32Addr;
 		sTACCBCmd.uCmdData.sZSBufferBackingData.bDone = IMG_TRUE;
 
 		LOOP_UNTIL_TIMEOUT(MAX_HW_TIME_US)
@@ -2629,7 +2630,9 @@ PVRSRV_ERROR PVRSRVRGXKickTA3DKM(RGX_SERVER_RENDER_CONTEXT	*psRenderContext,
 								 IMG_UINT32					ui32PRFenceValue,
 								 IMG_UINT32					ui32NumCheckFenceFDs,
 								 IMG_INT32					*ai32CheckFenceFDs,
-								 IMG_INT32                  i32UpdateFenceFD,
+								 IMG_INT32					i32UpdateTimelineFD,
+								 IMG_INT32					*pi32UpdateFenceFD,
+								 IMG_CHAR					szFenceName[32],
 								 IMG_UINT32					ui32TACmdSize,
 								 IMG_PBYTE					pui8TADMCmd,
 								 IMG_UINT32					ui323DPRCmdSize,
@@ -2655,31 +2658,34 @@ PVRSRV_ERROR PVRSRVRGXKickTA3DKM(RGX_SERVER_RENDER_CONTEXT	*psRenderContext,
 
 	IMG_UINT32				ui32TACmdCount=0;
 	IMG_UINT32				ui323DCmdCount=0;
+	IMG_UINT32				ui32TACmdOffset=0;
+	IMG_UINT32				ui323DCmdOffset=0;
 	RGXFWIF_UFO				sPRUFO;
 	IMG_UINT32				*paui32Server3DSyncFlagsPR = NULL;
 	IMG_UINT32				*paui32Server3DSyncFlags3D = NULL;
 	IMG_UINT32				i;
 	PVRSRV_ERROR			eError = PVRSRV_OK;
 	PVRSRV_ERROR			eError2;
+	IMG_INT32				i32UpdateFenceFD = -1;
 
-	/* Internal client sync info, used to help with merging of Android fd syncs */
-	IMG_UINT32				ui32IntClientTAFenceCount = 0;
-	PRGXFWIF_UFO_ADDR		*pauiIntClientTAFenceUFOAddress = NULL;
-	IMG_UINT32				*paui32IntClientTAFenceValue = NULL;
-
-	IMG_UINT32 				ui32NumUpdateSyncs = 0;
-	PRGXFWIF_UFO_ADDR 		*puiUpdateFWAddrs = NULL;
-	IMG_UINT32 				*pui32UpdateValues = NULL;
-
-#if defined(SUPPORT_NATIVE_FENCE_SYNC)
-	/* Android fd sync update info */
-	struct pvr_sync_append_data *psFDData = NULL;
-#endif
+	IMG_UINT32				ui32ClientPRUpdateCount = 0;
+	PRGXFWIF_UFO_ADDR		*pauiClientPRUpdateUFOAddress = NULL;
+	IMG_UINT32				*paui32ClientPRUpdateValue = NULL;
 
 	PRGXFWIF_TIMESTAMP_ADDR pPreAddr;
 	PRGXFWIF_TIMESTAMP_ADDR pPostAddr;
 	PRGXFWIF_UFO_ADDR       pRMWUFOAddr;
 
+#if defined(SUPPORT_NATIVE_FENCE_SYNC)
+	/* Android fd sync update info */
+	struct pvr_sync_append_data *psFDData = NULL;
+	if (i32UpdateTimelineFD >= 0 && !pi32UpdateFenceFD)
+	{
+		return PVRSRV_ERROR_INVALID_PARAMS;
+	}
+#endif
+	/* Ensure the string is null-terminated (Required for safety) */
+	szFenceName[31] = '\0';
 	*pbCommittedRefCountsTA = IMG_FALSE;
 	*pbCommittedRefCounts3D = IMG_FALSE;
 
@@ -2716,55 +2722,107 @@ PVRSRV_ERROR PVRSRVRGXKickTA3DKM(RGX_SERVER_RENDER_CONTEXT	*psRenderContext,
 		return PVRSRV_ERROR_INVALID_PARAMS;
 	}
 
+#if defined(SUPPORT_NATIVE_FENCE_SYNC)
+	/* 
+	 * The hardware requires a PR to be submitted if there is a TA (otherwise
+	 * it can wedge if we run out of PB space with no PR to run)
+	 *
+	 * If we only have a TA, attach native checks to the TA and updates to the PR
+	 * If we have a TA and 3D, attach checks to TA, updates to 3D
+	 * If we only have a 3D, attach checks and updates to the 3D
+	 *
+	 * Note that 'updates' includes the cleanup syncs for 'check' fence FDs, in
+	 * addition to the update fence FD (if supplied)
+	 *
+	 * Currently, the client driver never kicks only the 3D, so we only support
+	 * that for the time being.
+	 */
+	if (ui32NumCheckFenceFDs || i32UpdateTimelineFD >= 0)
+	{
+		IMG_UINT32			ui32ClientIntUpdateCount = 0;
+		PRGXFWIF_UFO_ADDR	*pauiClientIntUpdateUFOAddress = NULL;
+		IMG_UINT32			*paui32ClientIntUpdateValue = NULL;
+
+		if (!bKickTA)
+		{
+			PVR_DPF((PVR_DBG_ERROR, "%s: Native syncs only supported for kicks including a TA",
+				__FUNCTION__));
+			eError = PVRSRV_ERROR_INVALID_PARAMS;
+			goto fail_fdsync;
+		}
+		if (!bKickPR)
+		{
+			PVR_DPF((PVR_DBG_ERROR, "%s: Native syncs require a PR for all kicks",
+				__FUNCTION__));
+			eError = PVRSRV_ERROR_INVALID_PARAMS;
+			goto fail_fdsync;
+		}
+		/* If we have a 3D, attach updates to that. Otherwise, we attach it to a PR */
+		if (bKick3D)
+		{
+			ui32ClientIntUpdateCount = ui32Client3DUpdateCount;
+			pauiClientIntUpdateUFOAddress = pauiClient3DUpdateUFOAddress;
+			paui32ClientIntUpdateValue = paui32Client3DUpdateValue;
+		}
+		else
+		{
+			ui32ClientIntUpdateCount = ui32ClientPRUpdateCount;
+			pauiClientIntUpdateUFOAddress = pauiClientPRUpdateUFOAddress;
+			paui32ClientIntUpdateValue = paui32ClientPRUpdateValue;
+		}
+
+		eError =
+			pvr_sync_append_fences(szFenceName,
+			                       ui32NumCheckFenceFDs,
+			                       ai32CheckFenceFDs,
+			                       i32UpdateTimelineFD,
+			                       ui32ClientIntUpdateCount,
+			                       pauiClientIntUpdateUFOAddress,
+			                       paui32ClientIntUpdateValue,
+			                       ui32ClientTAFenceCount,
+			                       pauiClientTAFenceUFOAddress,
+			                       paui32ClientTAFenceValue,
+			                       &psFDData);
+		if (eError != PVRSRV_OK)
+		{
+			goto fail_fdsync;
+		}
+		/* If we have a 3D, attach updates to that. Otherwise, we attach it to a PR */
+		if (bKick3D)
+		{
+			pvr_sync_get_updates(psFDData, &ui32Client3DUpdateCount,
+				&pauiClient3DUpdateUFOAddress, &paui32Client3DUpdateValue);
+		}
+		else
+		{
+			pvr_sync_get_updates(psFDData, &ui32ClientPRUpdateCount,
+				&pauiClientPRUpdateUFOAddress, &paui32ClientPRUpdateValue);
+		}
+		pvr_sync_get_checks(psFDData, &ui32ClientTAFenceCount,
+			&pauiClientTAFenceUFOAddress, &paui32ClientTAFenceValue);
+		if (ui32ClientPRUpdateCount)
+		{
+			PVR_ASSERT(pauiClientPRUpdateUFOAddress);
+			PVR_ASSERT(paui32ClientPRUpdateValue);
+		}
+		if (ui32Client3DUpdateCount)
+		{
+			PVR_ASSERT(pauiClient3DUpdateUFOAddress);
+			PVR_ASSERT(paui32Client3DUpdateValue);
+		}
+	}
+#endif /* SUPPORT_NATIVE_FENCE_SYNC */
+
 	/* Init and acquire to TA command if required */
 	if(bKickTA)
 	{
 		RGX_SERVER_RC_TA_DATA *psTAData = &psRenderContext->sTAData;
 
-		ui32IntClientTAFenceCount = ui32ClientTAFenceCount;
-		pauiIntClientTAFenceUFOAddress = pauiClientTAFenceUFOAddress;
-		paui32IntClientTAFenceValue = paui32ClientTAFenceValue;
-
-#if defined(SUPPORT_NATIVE_FENCE_SYNC)
-		if (ui32NumCheckFenceFDs || i32UpdateFenceFD >= 0)
-		{
-			/*
-				This call is only using the Android fd sync to fence the
-				TA command. There is an update but this is used to
-				indicate that the fence has been finished with and so it
-				can happen after the PR as by then we've finished using
-				the fd sync
-			*/
-			eError =
-			  pvr_sync_append_fences("TA",
-			                         ui32NumCheckFenceFDs,
-			                         ai32CheckFenceFDs,
-									 i32UpdateFenceFD,
-			                         ui32NumUpdateSyncs,
-			                         puiUpdateFWAddrs,
-			                         pui32UpdateValues,
-			                         ui32IntClientTAFenceCount,
-			                         pauiIntClientTAFenceUFOAddress,
-			                         paui32IntClientTAFenceValue,
-			                         &psFDData);
-			if (eError != PVRSRV_OK)
-			{
-			    goto fail_fdsync;
-			}
-			ui32NumUpdateSyncs = psFDData->nr_updates;
-			puiUpdateFWAddrs = psFDData->update_ufo_addresses;
-			pui32UpdateValues = psFDData->update_values;
-			ui32IntClientTAFenceCount = psFDData->nr_checks;
-			pauiIntClientTAFenceUFOAddress = psFDData->check_ufo_addresses;
-			paui32IntClientTAFenceValue = psFDData->check_values;
-		}
-#endif /* defined(SUPPORT_NATIVE_FENCE_SYNC) */
-
 		/* Init the TA command helper */
 		eError = RGXCmdHelperInitCmdCCB(FWCommonContextGetClientCCB(psTAData->psServerCommonContext),
-		                                ui32IntClientTAFenceCount,
-		                                pauiIntClientTAFenceUFOAddress,
-		                                paui32IntClientTAFenceValue,
+		                                ui32ClientTAFenceCount,
+		                                pauiClientTAFenceUFOAddress,
+		                                paui32ClientTAFenceValue,
 		                                ui32ClientTAUpdateCount,
 		                                pauiClientTAUpdateUFOAddress,
 		                                paui32ClientTAUpdateValue,
@@ -2867,9 +2925,9 @@ PVRSRV_ERROR PVRSRVRGXKickTA3DKM(RGX_SERVER_RENDER_CONTEXT	*psRenderContext,
 										0,
 										NULL,
 										NULL,
-										ui32NumUpdateSyncs,
-										puiUpdateFWAddrs,
-										pui32UpdateValues,
+										ui32ClientPRUpdateCount,
+										pauiClientPRUpdateUFOAddress,
+										paui32ClientPRUpdateValue,
 										0,
 										NULL,
 										NULL,
@@ -2971,6 +3029,7 @@ PVRSRV_ERROR PVRSRVRGXKickTA3DKM(RGX_SERVER_RENDER_CONTEXT	*psRenderContext,
 	*/
 	if (ui32TACmdCount)
 	{
+		ui32TACmdOffset = RGXGetHostWriteOffsetCCB(FWCommonContextGetClientCCB(psRenderContext->sTAData.psServerCommonContext));
 		RGXCmdHelperReleaseCmdCCB(ui32TACmdCount,
 								  asTACmdHelperData,
 								  "TA",
@@ -2979,6 +3038,7 @@ PVRSRV_ERROR PVRSRVRGXKickTA3DKM(RGX_SERVER_RENDER_CONTEXT	*psRenderContext,
 
 	if (ui323DCmdCount)
 	{
+		ui323DCmdOffset = RGXGetHostWriteOffsetCCB(FWCommonContextGetClientCCB(psRenderContext->s3DData.psServerCommonContext));
 		RGXCmdHelperReleaseCmdCCB(ui323DCmdCount,
 								  as3DCmdHelperData,
 								  "3D",
@@ -3009,6 +3069,11 @@ PVRSRV_ERROR PVRSRVRGXKickTA3DKM(RGX_SERVER_RENDER_CONTEXT	*psRenderContext,
 		{
 			sTAKCCBCmd.uCmdData.sCmdKickData.ui32NumCleanupCtl = 0;
 		}
+
+		HTBLOGK(HTB_SF_DM_KICK_TA,
+				sTAKCCBCmd.uCmdData.sCmdKickData.psContext,
+				ui32TACmdOffset
+				);
 
 		LOOP_UNTIL_TIMEOUT(MAX_HW_TIME_US)
 		{
@@ -3057,6 +3122,10 @@ PVRSRV_ERROR PVRSRVRGXKickTA3DKM(RGX_SERVER_RENDER_CONTEXT	*psRenderContext,
 		}
 
 
+		HTBLOGK(HTB_SF_DM_KICK_3D,
+				s3DKCCBCmd.uCmdData.sCmdKickData.psContext,
+				ui323DCmdOffset);
+
 		LOOP_UNTIL_TIMEOUT(MAX_HW_TIME_US)
 		{
 			eError2 = RGXScheduleCommand(psRenderContext->psDeviceNode->pvDevice,
@@ -3083,6 +3152,23 @@ PVRSRV_ERROR PVRSRVRGXKickTA3DKM(RGX_SERVER_RENDER_CONTEXT	*psRenderContext,
 	}
 
 #if defined(SUPPORT_NATIVE_FENCE_SYNC)
+	if (i32UpdateTimelineFD >= 0)
+	{
+		/* If we get here, this should never fail. Hitting that likely implies
+		 * a code error above */
+		i32UpdateFenceFD = pvr_sync_get_update_fd(psFDData);
+		if (i32UpdateFenceFD < 0)
+		{
+			PVR_DPF((PVR_DBG_ERROR, "%s: Failed to get install update sync fd",
+				__FUNCTION__));
+			/* If we fail here, we cannot rollback the syncs as the hw already
+			 * has references to resources they may be protecting in the kick
+			 * so fallthrough */
+	
+			eError = PVRSRV_ERROR_INVALID_PARAMS;
+			goto fail_3dacquirecmd;
+		}
+	}
 #if defined(NO_HARDWARE)
 	pvr_sync_nohw_complete_fences(psFDData);
 #endif
@@ -3098,6 +3184,8 @@ PVRSRV_ERROR PVRSRVRGXKickTA3DKM(RGX_SERVER_RENDER_CONTEXT	*psRenderContext,
 	{
 		OSFreeMem(paui32Server3DSyncFlagsPR);
 	}
+
+	*pi32UpdateFenceFD = i32UpdateFenceFD;
 
 	return PVRSRV_OK;
 
@@ -3308,23 +3396,32 @@ PVRSRVRGXKickSyncTAKM(RGX_SERVER_RENDER_CONTEXT  *psRenderContext,
 					   SERVER_SYNC_PRIMITIVE       **pas3DServerSyncs,
 					   IMG_UINT32				   ui32NumFenceFDs,
 					   IMG_INT32				   *pai32FenceFDs,
-					   IMG_INT32                   i32UpdateFenceFD,
+					   IMG_INT32                   i32UpdateTimelineFD,
+					   IMG_INT32                   *pi32UpdateFenceFD,
+					   IMG_CHAR                    szFenceName[32],
                        IMG_BOOL                    bPDumpContinuous)
 {
 	PVRSRV_ERROR eError = PVRSRV_OK;
+	IMG_INT32 i32UpdateFenceFD = -1;
+
 
 #if defined(SUPPORT_NATIVE_FENCE_SYNC)
 	/* Android fd sync update info */
 	struct pvr_sync_append_data *psFDData = NULL;
+#endif
 
+	/* Ensure the string is null-terminated (Required for safety) */
+	szFenceName[31] = '\0';
+
+#if defined(SUPPORT_NATIVE_FENCE_SYNC)
 	/* Android FD fences are hardcoded to updates (IMG_TRUE below), Fences go to the TA and updates to the 3D */
-	if (ui32NumFenceFDs || i32UpdateFenceFD >= 0)
+	if (ui32NumFenceFDs || i32UpdateTimelineFD >= 0)
 	{
 		eError =
-		pvr_sync_append_fences("TA",
+		pvr_sync_append_fences(szFenceName,
 									  ui32NumFenceFDs,
 									  pai32FenceFDs,
-									  i32UpdateFenceFD,
+									  i32UpdateTimelineFD,
 									  ui323DClientUpdateCount,
 									  paui3DClientUpdateUFOAddress,
 									  paui323DClientUpdateValue,
@@ -3336,12 +3433,10 @@ PVRSRVRGXKickSyncTAKM(RGX_SERVER_RENDER_CONTEXT  *psRenderContext,
 		{
 		    goto fail_fdsync;
 		}
-		ui323DClientUpdateCount = psFDData->nr_updates;
-		paui3DClientUpdateUFOAddress = psFDData->update_ufo_addresses;
-		paui323DClientUpdateValue = psFDData->update_values;
-		ui323DClientFenceCount = psFDData->nr_checks;
-		paui3DClientFenceUFOAddress = psFDData->check_ufo_addresses;
-		paui323DClientFenceValue = psFDData->check_values;
+		pvr_sync_get_updates(psFDData, &ui323DClientUpdateCount,
+			&paui3DClientUpdateUFOAddress, &paui323DClientUpdateValue);
+		pvr_sync_get_checks(psFDData, &ui323DClientFenceCount,
+			&paui3DClientFenceUFOAddress, &paui323DClientFenceValue);
 	}
 #endif
 
@@ -3395,11 +3490,30 @@ PVRSRVRGXKickSyncTAKM(RGX_SERVER_RENDER_CONTEXT  *psRenderContext,
 		}
 	}
 #if defined(SUPPORT_NATIVE_FENCE_SYNC)
+	if (i32UpdateTimelineFD >= 0)
+	{
+		/* If we get here, this should never fail. Hitting that likely implies
+		 * a code error above */
+		i32UpdateFenceFD = pvr_sync_get_update_fd(psFDData);
+		if (i32UpdateFenceFD < 0)
+		{
+			PVR_DPF((PVR_DBG_ERROR, "%s: Failed to get install update sync fd",
+				__FUNCTION__));
+			/* If we fail here, we cannot rollback the syncs as the hw already
+			 * has references to resources they may be protecting in the kick
+			 * so fallthrough */
+			eError = PVRSRV_ERROR_INVALID_PARAMS;
+			goto fail_kick3D;
+		}
+		
+	}
 #if defined(NO_HARDWARE)
 	pvr_sync_nohw_complete_fences(psFDData);
 #endif
 	pvr_sync_free_append_fences_data(psFDData);
 #endif
+
+	*pi32UpdateFenceFD = i32UpdateFenceFD;
 
 	return eError;
 

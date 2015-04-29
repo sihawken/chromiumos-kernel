@@ -43,6 +43,7 @@ CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
 #include "rgxtimecorr.h"
 #include "rgxfwutils.h"
+#include "htbserver.h"
 
 /******************************************************************************
  *
@@ -64,7 +65,7 @@ CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
  *
  *****************************************************************************/
 
-static void _RGXMakeTimeCorrData(PVRSRV_DEVICE_NODE *psDeviceNode)
+static void _RGXMakeTimeCorrData(PVRSRV_DEVICE_NODE *psDeviceNode, IMG_BOOL bLogToHTB)
 {
 	PVRSRV_RGXDEV_INFO    *psDevInfo     = psDeviceNode->pvDevice;
 	RGXFWIF_GPU_UTIL_FWCB *psGpuUtilFWCB = psDevInfo->psRGXFWIfGpuUtilFWCb;
@@ -93,6 +94,12 @@ static void _RGXMakeTimeCorrData(PVRSRV_DEVICE_NODE *psDeviceNode)
 
 	PVR_DPF((PVR_DBG_MESSAGE,"RGXMakeTimeCorrData: Correlated OS timestamp %llu (ns) with CR timestamp %llu, GPU clock speed %uHz",
 	         psTimeCorr->ui64OSTimeStamp, psTimeCorr->ui64CRTimeStamp, psTimeCorr->ui32CoreClockSpeed));
+
+	HTBSyncScale(
+		bLogToHTB,
+		psTimeCorr->ui64OSTimeStamp,
+		psTimeCorr->ui64CRTimeStamp,
+		psTimeCorr->ui32CoreClockSpeed);
 }
 
 
@@ -216,11 +223,13 @@ void RGXGPUFreqCalibratePostPowerState(IMG_HANDLE hDevHandle)
 
 	_RGXGPUFreqCalibrationPeriodStart(psDeviceNode, psGpuDVFSTable);
 
-	/* Update DVFS ID that is used by the FW to populate state changes CB */
-	psDevInfo->psRGXFWIfGpuUtilFWCb->ui32CurrentDVFSId = psGpuDVFSTable->ui32CurrentDVFSId;
-
 	/* Update the timer correlation data */
-	_RGXMakeTimeCorrData(psDeviceNode);
+	/* Don't log timing data to the HTB log post power transition.
+	 * Otherwise this will be logged before the HTB partition marker, breaking
+	 * the log sync grammar. This data will be automatically repeated when the
+	 * partition marker is written
+	 */
+	_RGXMakeTimeCorrData(psDeviceNode, IMG_FALSE);
 }
 
 
@@ -260,12 +269,8 @@ IMG_UINT32 RGXGPUFreqCalibratePostClockSpeedChange(IMG_HANDLE hDevHandle, IMG_UI
 
 		_RGXGPUFreqCalibrationPeriodStart(psDeviceNode, psGpuDVFSTable);
 
-		/* Update DVFS ID that is used by the FW to populate state changes CB */
-		psDevInfo->psRGXFWIfGpuUtilFWCb->ui32CurrentDVFSId = psGpuDVFSTable->ui32CurrentDVFSId;
-
 		/* Update the timer correlation data */
-		_RGXMakeTimeCorrData(psDeviceNode);
-
+		_RGXMakeTimeCorrData(psDeviceNode, IMG_TRUE);
 		psGpuDVFSTable->bAccumulatePeriod = IMG_FALSE;
 	}
 	else
@@ -311,7 +316,7 @@ void RGXGPUFreqCalibrateCorrelatePeriodic(IMG_HANDLE hDevHandle)
 	_RGXGPUFreqCalibrationPeriodStop(psDeviceNode, psGpuDVFSTable);
 	_RGXGPUFreqCalibrationCalculate(psDeviceNode, psGpuDVFSTable);
 	_RGXGPUFreqCalibrationPeriodStart(psDeviceNode, psGpuDVFSTable);
-	_RGXMakeTimeCorrData(psDeviceNode);
+	_RGXMakeTimeCorrData(psDeviceNode, IMG_TRUE);
 
 	/* Force Accumulate Period to false to not trigger a periodic calibration over and over again */
 	psGpuDVFSTable->bAccumulatePeriod = IMG_FALSE;

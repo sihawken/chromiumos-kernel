@@ -94,7 +94,7 @@ CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 static DEFINE_MUTEX(g_sMMapMutex);
 
 #if defined(DEBUG_BRIDGE_KM)
-static struct dentry *gpsPVRDebugFSBridgeStatsEntry = NULL;
+static PVR_DEBUGFS_ENTRY_DATA *gpsPVRDebugFSBridgeStatsEntry = NULL;
 static struct seq_operations gsBridgeStatsReadOps;
 #endif
 
@@ -163,6 +163,8 @@ PVRSRV_ERROR DeinitCACHEGENERICBridge(void);
 PVRSRV_ERROR InitSMMBridge(void);
 PVRSRV_ERROR DeinitSMMBridge(void);
 #endif
+PVRSRV_ERROR InitHTBUFFERBridge(void);
+PVRSRV_ERROR DeinitHTBUFFERBridge(void);
 PVRSRV_ERROR InitPVRTLBridge(void);
 PVRSRV_ERROR DeinitPVRTLBridge(void);
 #if defined(PVR_RI_DEBUG)
@@ -298,6 +300,12 @@ LinuxBridgeInit(void)
 		return eError;
 	}
 #endif
+
+	eError = InitHTBUFFERBridge();
+	if (eError != PVRSRV_OK)
+	{
+		return eError;
+	}
 
 	eError = InitPVRTLBridge();
 	if (eError != PVRSRV_OK)
@@ -528,6 +536,12 @@ LinuxBridgeDeInit(void)
 	}
 #endif
 
+	eError = DeinitHTBUFFERBridge();
+	if (eError != PVRSRV_OK)
+	{
+		return eError;
+	}
+
 	eError = DeinitPVRTLBridge();
 	if (eError != PVRSRV_OK)
 	{
@@ -702,7 +716,7 @@ static int BridgeStatsSeqShow(struct seq_file *psSeqFile, void *pvData)
 
 		seq_printf(psSeqFile,
 			   "%3d: %-60s   %-48s   %-10u   %-20u   %-10u\n",
-			   (IMG_UINT32)(((IMG_SIZE_T)psEntry-(IMG_SIZE_T)g_BridgeDispatchTable)/sizeof(PVRSRV_BRIDGE_DISPATCH_TABLE_ENTRY)),
+			   (IMG_UINT32)(((size_t)psEntry-(size_t)g_BridgeDispatchTable)/sizeof(PVRSRV_BRIDGE_DISPATCH_TABLE_ENTRY)),
 			   psEntry->pszIOCName,
 			   psEntry->pszFunctionName,
 			   psEntry->ui32CallCount,
@@ -800,8 +814,8 @@ int
 long
 #endif
 PVRSRV_BridgeCompatDispatchKM(struct file *pFile,
-			      unsigned int unref__ ioctlCmd,
-			      unsigned long arg)
+							  unsigned int unref__ ioctlCmd,
+							  unsigned long arg)
 {
 	struct bridge_package_from_32
 	{
@@ -865,6 +879,12 @@ PVRSRV_MMap(struct file *pFile, struct vm_area_struct *ps_vma)
 	PMR *psPMR;
 	PVRSRV_ERROR eError;
 
+	if(psConnection == NULL)
+	{
+		PVR_DPF((PVR_DBG_ERROR, "Invalid connection data"));
+		return -ENOENT;
+	}
+
 	/*
 	 * The bridge lock used here to protect PVRSRVLookupHandle is replaced
 	 * by a specific lock considering that the handle functions have now
@@ -882,9 +902,9 @@ PVRSRV_MMap(struct file *pFile, struct vm_area_struct *ps_vma)
 		IMG_HANDLE hSecurePMRHandle = (IMG_HANDLE)((uintptr_t)ps_vma->vm_pgoff);
 
 		eError = PVRSRVLookupHandle(psConnection->psHandleBase,
-					    (void **)&psPMR,
-					    hSecurePMRHandle,
-					    PVRSRV_HANDLE_TYPE_PHYSMEM_PMR);
+									(void **)&psPMR,
+									hSecurePMRHandle,
+									PVRSRV_HANDLE_TYPE_PHYSMEM_PMR);
 		if (eError != PVRSRV_OK)
 		{
 			goto e0;

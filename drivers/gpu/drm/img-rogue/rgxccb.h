@@ -142,9 +142,8 @@ typedef enum _RGX_CCB_REQUESTOR_TYPE_
 	In an event of change in value of DPX_MAX_RAY_CONTEXTS to say 'n', appropriate entry/entries upto FC[n-1] must be added to
 	the RGX_CCB_REQUESTORS list.
 */
-BLD_ASSERT (REQ_TYPE_TOTAL_COUNT == REQ_TYPE_FIXED_COUNT + DPX_MAX_RAY_CONTEXTS + 1, rgxccb_h)
-
-
+static_assert(REQ_TYPE_TOTAL_COUNT == REQ_TYPE_FIXED_COUNT + DPX_MAX_RAY_CONTEXTS + 1,
+			  "Mismatch between DPX_MAX_RAY_CONTEXTS and RGX_CCB_REQUESTOR_TYPE enum");
 
 /* Tuple describing the columns of the following table */
 typedef enum _RGX_CCB_REQUESTOR_TUPLE_

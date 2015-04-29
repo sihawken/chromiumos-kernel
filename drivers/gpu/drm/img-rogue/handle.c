@@ -1405,7 +1405,9 @@ PVRSRV_ERROR PVRSRVLookupHandle(PVRSRV_HANDLE_BASE *psBase,
 		PVR_DPF((PVR_DBG_ERROR,
 			 "PVRSRVLookupHandle: Error looking up handle (%s)",
 			 PVRSRVGetErrorStringKM(eError)));
+#if defined(DEBUG) || defined(PVRSRV_NEED_PVR_DPF)
 		OSDumpStack();
+#endif
 		goto ExitUnlock;
 	}
 
@@ -1747,7 +1749,28 @@ typedef struct FREE_HANDLE_DATA_TAG
 {
 	PVRSRV_HANDLE_BASE *psBase;
 	PVRSRV_HANDLE_TYPE eHandleFreeType;
+	/* timing data (ns) to release bridge lock upon the deadline */
+	IMG_UINT64 ui64TimeStart;
+	IMG_UINT64 ui64MaxBridgeTime;
 } FREE_HANDLE_DATA;
+
+static INLINE IMG_BOOL _CheckIfMaxTimeExpired(IMG_UINT64 ui64TimeStart, IMG_UINT64 ui64MaxBridgeTime)
+{
+	IMG_UINT64 ui64Diff;
+	IMG_UINT64 ui64Now = OSClockns64();
+
+	if(ui64Now >= ui64TimeStart)
+	{
+		ui64Diff = ui64Now - ui64TimeStart;
+	}
+	else
+	{
+		/* time has wrapped around */
+		ui64Diff = (0xFFFFFFFFFFFFFFFF - ui64TimeStart) + ui64Now;
+	}
+
+	return ui64Diff >= ui64MaxBridgeTime;
+}
 
 static PVRSRV_ERROR FreeHandleDataWrapper(IMG_HANDLE hHandle, void *pvData)
 {
@@ -1832,18 +1855,12 @@ static PVRSRV_ERROR FreeHandleDataWrapper(IMG_HANDLE hHandle, void *pvData)
 
 	OSFreeMem(psHandleData);
 
-	/* At this point the freeing process succeed, so we can increase the counter
-	 * of the freed handles data */
-	gui32HandleDataFreeCounter++;
-
 	/* If we reach the end of the time slice release we can release the global
 	 * lock, invoke the scheduler and reacquire the lock */
-	if (gui64TimesliceLimit != 0 && OSClockns64() > gui64TimesliceLimit)
+	if((psData->ui64MaxBridgeTime != 0) && _CheckIfMaxTimeExpired(psData->ui64TimeStart, psData->ui64MaxBridgeTime))
 	{
-		PVR_DPF((PVR_DBG_MESSAGE, "FreeResourceByCriteria: Lock timeout (timeout: %llu / delay: %llu). Freed %d",
-		            gui64TimesliceLimit,
-		            OSClockns64() - gui64TimesliceLimit,
-		            gui32HandleDataFreeCounter));
+		PVR_DPF((PVR_DBG_MESSAGE, "FreeResourceByCriteria: Lock timeout (timeout: %llu)",
+								            psData->ui64MaxBridgeTime));
 		UnlockHandle();
 		OSReleaseBridgeLock();
 		/* Invoke the scheduler to check if other processes are waiting for the lock */
@@ -1851,10 +1868,8 @@ static PVRSRV_ERROR FreeHandleDataWrapper(IMG_HANDLE hHandle, void *pvData)
 		OSAcquireBridgeLock();
 		LockHandle();
 		/* Set again lock timeout and reset the counter */
-		gui64TimesliceLimit = OSClockns64() + CONNECTION_DEFERRED_CLEANUP_TIMESLICE_NS;
-		gui32HandleDataFreeCounter = 0;
-		PVR_DPF((PVR_DBG_MESSAGE, "FreeResourceByCriteria: Lock acquired again. New timeout %llu",
-		            gui64TimesliceLimit));
+		psData->ui64TimeStart = OSClockns64();
+		PVR_DPF((PVR_DBG_MESSAGE, "FreeResourceByCriteria: Lock acquired again"));
 	}
 
 	return PVRSRV_OK;
@@ -1917,7 +1932,7 @@ static PVRSRV_HANDLE_TYPE g_aeOrderedFreeList[] =
  @Return	Error code or PVRSRV_OK
 
 ******************************************************************************/
-PVRSRV_ERROR PVRSRVFreeHandleBase(PVRSRV_HANDLE_BASE *psBase)
+PVRSRV_ERROR PVRSRVFreeHandleBase(PVRSRV_HANDLE_BASE *psBase, IMG_UINT64 ui64MaxBridgeTime)
 {
 #if defined(DEBUG)
 	COUNT_HANDLE_DATA sCountData = { 0 };
@@ -1931,6 +1946,8 @@ PVRSRV_ERROR PVRSRVFreeHandleBase(PVRSRV_HANDLE_BASE *psBase)
 	LockHandle();
 
 	sHandleData.psBase = psBase;
+	sHandleData.ui64TimeStart = OSClockns64();
+	sHandleData.ui64MaxBridgeTime = ui64MaxBridgeTime;
 
 	for (i = 0; i < ARRAY_SIZE(g_aeOrderedFreeList); i++)
 	{
@@ -2077,7 +2094,7 @@ PVRSRV_ERROR PVRSRVHandleDeInit(void)
 	{
 		if (gpsKernelHandleBase != NULL)
 		{
-			eError = PVRSRVFreeHandleBase(gpsKernelHandleBase);
+			eError = PVRSRVFreeHandleBase(gpsKernelHandleBase, 0 /* do not release bridge lock */);
 			if (eError == PVRSRV_OK)
 			{
 				gpsKernelHandleBase = NULL;

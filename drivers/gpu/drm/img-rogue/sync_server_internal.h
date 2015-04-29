@@ -58,7 +58,4 @@ IMG_BOOL
 ServerSyncFenceWasMet(SERVER_SYNC_PRIMITIVE *psSync,
 				 IMG_UINT32 ui32FenceValue);
 
-void
-ServerSyncCompletePassedFenceOp(SERVER_SYNC_PRIMITIVE *psSync);
-
 #endif	/*_SYNC_SERVER_INTERNAL_H_ */

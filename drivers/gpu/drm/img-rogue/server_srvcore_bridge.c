@@ -63,12 +63,6 @@ CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 #include <linux/slab.h>
 
 
-static PVRSRV_ERROR ReleaseDevCookie(void *pvData)
-{
-	PVR_UNREFERENCED_PARAMETER(pvData);
-
-	return PVRSRV_OK;
-}
 
 
 /* ***************************************************************************
@@ -126,193 +120,6 @@ PVRSRVBridgeDisconnect(IMG_UINT32 ui32DispatchTableEntry,
 
 
 
-
-	return 0;
-}
-
-static IMG_INT
-PVRSRVBridgeEnumerateDevices(IMG_UINT32 ui32DispatchTableEntry,
-					  PVRSRV_BRIDGE_IN_ENUMERATEDEVICES *psEnumerateDevicesIN,
-					  PVRSRV_BRIDGE_OUT_ENUMERATEDEVICES *psEnumerateDevicesOUT,
-					 CONNECTION_DATA *psConnection)
-{
-	PVRSRV_DEVICE_TYPE *peDeviceTypeInt = NULL;
-	PVRSRV_DEVICE_CLASS *peDeviceClassInt = NULL;
-	IMG_UINT32 *pui32DeviceIndexInt = NULL;
-
-	PVR_UNREFERENCED_PARAMETER(psConnection);
-	PVR_UNREFERENCED_PARAMETER(psEnumerateDevicesIN);
-
-	psEnumerateDevicesOUT->peDeviceType = psEnumerateDevicesIN->peDeviceType;
-	psEnumerateDevicesOUT->peDeviceClass = psEnumerateDevicesIN->peDeviceClass;
-	psEnumerateDevicesOUT->pui32DeviceIndex = psEnumerateDevicesIN->pui32DeviceIndex;
-
-
-	
-	{
-		peDeviceTypeInt = OSAllocMem(PVRSRV_MAX_DEVICES * sizeof(PVRSRV_DEVICE_TYPE));
-		if (!peDeviceTypeInt)
-		{
-			psEnumerateDevicesOUT->eError = PVRSRV_ERROR_OUT_OF_MEMORY;
-	
-			goto EnumerateDevices_exit;
-		}
-	}
-
-	
-	{
-		peDeviceClassInt = OSAllocMem(PVRSRV_MAX_DEVICES * sizeof(PVRSRV_DEVICE_CLASS));
-		if (!peDeviceClassInt)
-		{
-			psEnumerateDevicesOUT->eError = PVRSRV_ERROR_OUT_OF_MEMORY;
-	
-			goto EnumerateDevices_exit;
-		}
-	}
-
-	
-	{
-		pui32DeviceIndexInt = OSAllocMem(PVRSRV_MAX_DEVICES * sizeof(IMG_UINT32));
-		if (!pui32DeviceIndexInt)
-		{
-			psEnumerateDevicesOUT->eError = PVRSRV_ERROR_OUT_OF_MEMORY;
-	
-			goto EnumerateDevices_exit;
-		}
-	}
-
-
-
-
-	psEnumerateDevicesOUT->eError =
-		PVRSRVEnumerateDevicesKM(
-					&psEnumerateDevicesOUT->ui32NumDevices,
-					peDeviceTypeInt,
-					peDeviceClassInt,
-					pui32DeviceIndexInt);
-
-
-
-	if ( !OSAccessOK(PVR_VERIFY_WRITE, (void*) psEnumerateDevicesOUT->peDeviceType, (PVRSRV_MAX_DEVICES * sizeof(PVRSRV_DEVICE_TYPE)))
-		|| (OSCopyToUser(NULL, psEnumerateDevicesOUT->peDeviceType, peDeviceTypeInt,
-		(PVRSRV_MAX_DEVICES * sizeof(PVRSRV_DEVICE_TYPE))) != PVRSRV_OK) )
-	{
-		psEnumerateDevicesOUT->eError = PVRSRV_ERROR_INVALID_PARAMS;
-
-		goto EnumerateDevices_exit;
-	}
-
-	if ( !OSAccessOK(PVR_VERIFY_WRITE, (void*) psEnumerateDevicesOUT->peDeviceClass, (PVRSRV_MAX_DEVICES * sizeof(PVRSRV_DEVICE_CLASS)))
-		|| (OSCopyToUser(NULL, psEnumerateDevicesOUT->peDeviceClass, peDeviceClassInt,
-		(PVRSRV_MAX_DEVICES * sizeof(PVRSRV_DEVICE_CLASS))) != PVRSRV_OK) )
-	{
-		psEnumerateDevicesOUT->eError = PVRSRV_ERROR_INVALID_PARAMS;
-
-		goto EnumerateDevices_exit;
-	}
-
-	if ( !OSAccessOK(PVR_VERIFY_WRITE, (void*) psEnumerateDevicesOUT->pui32DeviceIndex, (PVRSRV_MAX_DEVICES * sizeof(IMG_UINT32)))
-		|| (OSCopyToUser(NULL, psEnumerateDevicesOUT->pui32DeviceIndex, pui32DeviceIndexInt,
-		(PVRSRV_MAX_DEVICES * sizeof(IMG_UINT32))) != PVRSRV_OK) )
-	{
-		psEnumerateDevicesOUT->eError = PVRSRV_ERROR_INVALID_PARAMS;
-
-		goto EnumerateDevices_exit;
-	}
-
-
-EnumerateDevices_exit:
-	if (peDeviceTypeInt)
-		OSFreeMem(peDeviceTypeInt);
-	if (peDeviceClassInt)
-		OSFreeMem(peDeviceClassInt);
-	if (pui32DeviceIndexInt)
-		OSFreeMem(pui32DeviceIndexInt);
-
-	return 0;
-}
-
-static IMG_INT
-PVRSRVBridgeAcquireDeviceData(IMG_UINT32 ui32DispatchTableEntry,
-					  PVRSRV_BRIDGE_IN_ACQUIREDEVICEDATA *psAcquireDeviceDataIN,
-					  PVRSRV_BRIDGE_OUT_ACQUIREDEVICEDATA *psAcquireDeviceDataOUT,
-					 CONNECTION_DATA *psConnection)
-{
-	IMG_HANDLE hDevCookieInt = NULL;
-
-
-
-
-
-
-
-	psAcquireDeviceDataOUT->eError =
-		PVRSRVAcquireDeviceDataKM(
-					psAcquireDeviceDataIN->ui32DevIndex,
-					psAcquireDeviceDataIN->eDeviceType,
-					&hDevCookieInt);
-	/* Exit early if bridged call fails */
-	if(psAcquireDeviceDataOUT->eError != PVRSRV_OK)
-	{
-		goto AcquireDeviceData_exit;
-	}
-
-
-	psAcquireDeviceDataOUT->eError = PVRSRVAllocHandle(psConnection->psHandleBase,
-							&psAcquireDeviceDataOUT->hDevCookie,
-							(void *) hDevCookieInt,
-							PVRSRV_HANDLE_TYPE_DEV_NODE,
-							PVRSRV_HANDLE_ALLOC_FLAG_SHARED
-							,(PFN_HANDLE_RELEASE)&ReleaseDevCookie);
-	if (psAcquireDeviceDataOUT->eError != PVRSRV_OK)
-	{
-		goto AcquireDeviceData_exit;
-	}
-
-
-
-
-AcquireDeviceData_exit:
-	if (psAcquireDeviceDataOUT->eError != PVRSRV_OK)
-	{
-	}
-
-
-	return 0;
-}
-
-static IMG_INT
-PVRSRVBridgeReleaseDeviceData(IMG_UINT32 ui32DispatchTableEntry,
-					  PVRSRV_BRIDGE_IN_RELEASEDEVICEDATA *psReleaseDeviceDataIN,
-					  PVRSRV_BRIDGE_OUT_RELEASEDEVICEDATA *psReleaseDeviceDataOUT,
-					 CONNECTION_DATA *psConnection)
-{
-	IMG_HANDLE hDevCookieInt = NULL;
-
-
-
-
-
-
-
-	psReleaseDeviceDataOUT->eError =
-		PVRSRVReleaseDeviceDataKM(
-					hDevCookieInt);
-
-
-	psReleaseDeviceDataOUT->eError =
-		PVRSRVReleaseHandle(psConnection->psHandleBase,
-					(IMG_HANDLE) psReleaseDeviceDataIN->hDevCookie,
-					PVRSRV_HANDLE_TYPE_DEV_NODE);
-	if ((psReleaseDeviceDataOUT->eError != PVRSRV_OK) && (psReleaseDeviceDataOUT->eError != PVRSRV_ERROR_RETRY))
-	{
-		PVR_ASSERT(0);
-		goto ReleaseDeviceData_exit;
-	}
-
-
-
-ReleaseDeviceData_exit:
 
 	return 0;
 }
@@ -596,37 +403,21 @@ PVRSRVBridgeGetDevClockSpeed(IMG_UINT32 ui32DispatchTableEntry,
 					  PVRSRV_BRIDGE_OUT_GETDEVCLOCKSPEED *psGetDevClockSpeedOUT,
 					 CONNECTION_DATA *psConnection)
 {
-	IMG_HANDLE hDevNodeInt = NULL;
+
+	PVR_UNREFERENCED_PARAMETER(psGetDevClockSpeedIN);
 
 
 
 
-
-
-
-				{
-					/* Look up the address from the handle */
-					psGetDevClockSpeedOUT->eError =
-						PVRSRVLookupHandle(psConnection->psHandleBase,
-											(void **) &hDevNodeInt,
-											psGetDevClockSpeedIN->hDevNode,
-											PVRSRV_HANDLE_TYPE_DEV_NODE);
-					if(psGetDevClockSpeedOUT->eError != PVRSRV_OK)
-					{
-						goto GetDevClockSpeed_exit;
-					}
-				}
 
 
 	psGetDevClockSpeedOUT->eError =
-		PVRSRVGetDevClockSpeedKM(
-					hDevNodeInt,
+		PVRSRVGetDevClockSpeedKM(psConnection, OSGetDevData(psConnection),
 					&psGetDevClockSpeedOUT->ui32ui32ClockSpeed);
 
 
 
 
-GetDevClockSpeed_exit:
 
 	return 0;
 }
@@ -689,36 +480,21 @@ PVRSRVBridgeResetHWRLogs(IMG_UINT32 ui32DispatchTableEntry,
 					  PVRSRV_BRIDGE_OUT_RESETHWRLOGS *psResetHWRLogsOUT,
 					 CONNECTION_DATA *psConnection)
 {
-	IMG_HANDLE hDevNodeInt = NULL;
+
+	PVR_UNREFERENCED_PARAMETER(psResetHWRLogsIN);
 
 
 
 
-
-
-
-				{
-					/* Look up the address from the handle */
-					psResetHWRLogsOUT->eError =
-						PVRSRVLookupHandle(psConnection->psHandleBase,
-											(void **) &hDevNodeInt,
-											psResetHWRLogsIN->hDevNode,
-											PVRSRV_HANDLE_TYPE_DEV_NODE);
-					if(psResetHWRLogsOUT->eError != PVRSRV_OK)
-					{
-						goto ResetHWRLogs_exit;
-					}
-				}
 
 
 	psResetHWRLogsOUT->eError =
-		PVRSRVResetHWRLogsKM(
-					hDevNodeInt);
+		PVRSRVResetHWRLogsKM(psConnection, OSGetDevData(psConnection)
+					);
 
 
 
 
-ResetHWRLogs_exit:
 
 	return 0;
 }
@@ -729,38 +505,21 @@ PVRSRVBridgeSoftReset(IMG_UINT32 ui32DispatchTableEntry,
 					  PVRSRV_BRIDGE_OUT_SOFTRESET *psSoftResetOUT,
 					 CONNECTION_DATA *psConnection)
 {
-	IMG_HANDLE hDevNodeInt = NULL;
 
 
 
 
 
-
-
-				{
-					/* Look up the address from the handle */
-					psSoftResetOUT->eError =
-						PVRSRVLookupHandle(psConnection->psHandleBase,
-											(void **) &hDevNodeInt,
-											psSoftResetIN->hDevNode,
-											PVRSRV_HANDLE_TYPE_DEV_NODE);
-					if(psSoftResetOUT->eError != PVRSRV_OK)
-					{
-						goto SoftReset_exit;
-					}
-				}
 
 
 	psSoftResetOUT->eError =
-		PVRSRVSoftResetKM(
-					hDevNodeInt,
+		PVRSRVSoftResetKM(psConnection, OSGetDevData(psConnection),
 					psSoftResetIN->ui64ResetValue1,
 					psSoftResetIN->ui64ResetValue2);
 
 
 
 
-SoftReset_exit:
 
 	return 0;
 }
@@ -786,18 +545,6 @@ PVRSRV_ERROR InitSRVCOREBridge(void)
 					0, 0);
 
 	SetDispatchTableEntry(PVRSRV_BRIDGE_SRVCORE, PVRSRV_BRIDGE_SRVCORE_DISCONNECT, PVRSRVBridgeDisconnect,
-					NULL, NULL,
-					0, 0);
-
-	SetDispatchTableEntry(PVRSRV_BRIDGE_SRVCORE, PVRSRV_BRIDGE_SRVCORE_ENUMERATEDEVICES, PVRSRVBridgeEnumerateDevices,
-					NULL, NULL,
-					0, 0);
-
-	SetDispatchTableEntry(PVRSRV_BRIDGE_SRVCORE, PVRSRV_BRIDGE_SRVCORE_ACQUIREDEVICEDATA, PVRSRVBridgeAcquireDeviceData,
-					NULL, NULL,
-					0, 0);
-
-	SetDispatchTableEntry(PVRSRV_BRIDGE_SRVCORE, PVRSRV_BRIDGE_SRVCORE_RELEASEDEVICEDATA, PVRSRVBridgeReleaseDeviceData,
 					NULL, NULL,
 					0, 0);
 

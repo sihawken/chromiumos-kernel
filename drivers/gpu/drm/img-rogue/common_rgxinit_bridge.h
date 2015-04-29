@@ -55,6 +55,7 @@ CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 #include "rgx_fwif.h"
 
 
+
 #define PVRSRV_BRIDGE_RGXINIT_CMD_FIRST			0
 #define PVRSRV_BRIDGE_RGXINIT_RGXINITALLOCFWIMGMEM			PVRSRV_BRIDGE_RGXINIT_CMD_FIRST+0
 #define PVRSRV_BRIDGE_RGXINIT_RGXINITFIRMWARE			PVRSRV_BRIDGE_RGXINIT_CMD_FIRST+1
@@ -90,6 +91,8 @@ typedef struct PVRSRV_BRIDGE_OUT_RGXINITALLOCFWIMGMEM_TAG
 	PVRSRV_ERROR eError;
 } __attribute__((packed)) PVRSRV_BRIDGE_OUT_RGXINITALLOCFWIMGMEM;
 
+
+
 /*******************************************
             RGXInitFirmware          
  *******************************************/
@@ -122,6 +125,8 @@ typedef struct PVRSRV_BRIDGE_OUT_RGXINITFIRMWARE_TAG
 	PVRSRV_ERROR eError;
 } __attribute__((packed)) PVRSRV_BRIDGE_OUT_RGXINITFIRMWARE;
 
+
+
 /*******************************************
             RGXInitLoadFWImage          
  *******************************************/
@@ -142,6 +147,8 @@ typedef struct PVRSRV_BRIDGE_OUT_RGXINITLOADFWIMAGE_TAG
 {
 	PVRSRV_ERROR eError;
 } __attribute__((packed)) PVRSRV_BRIDGE_OUT_RGXINITLOADFWIMAGE;
+
+
 
 /*******************************************
             RGXInitDevPart2          
@@ -176,6 +183,8 @@ typedef struct PVRSRV_BRIDGE_OUT_RGXINITDEVPART2_TAG
 	PVRSRV_ERROR eError;
 } __attribute__((packed)) PVRSRV_BRIDGE_OUT_RGXINITDEVPART2;
 
+
+
 /*******************************************
             GPUVIRTPopulateLMASubArenas          
  *******************************************/
@@ -193,5 +202,7 @@ typedef struct PVRSRV_BRIDGE_OUT_GPUVIRTPOPULATELMASUBARENAS_TAG
 {
 	PVRSRV_ERROR eError;
 } __attribute__((packed)) PVRSRV_BRIDGE_OUT_GPUVIRTPOPULATELMASUBARENAS;
+
+
 
 #endif /* COMMON_RGXINIT_BRIDGE_H */

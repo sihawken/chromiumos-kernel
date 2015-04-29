@@ -907,6 +907,7 @@ PVRSRVBridgeRGXKickTA3D(IMG_UINT32 ui32DispatchTableEntry,
 	SERVER_SYNC_PRIMITIVE * *psServer3DSyncsInt = NULL;
 	IMG_HANDLE *hServer3DSyncsInt2 = NULL;
 	IMG_INT32 *i32CheckFenceFDsInt = NULL;
+	IMG_CHAR *uiUpdateFenceNameInt = NULL;
 	IMG_BYTE *psTACmdInt = NULL;
 	IMG_BYTE *ps3DPRCmdInt = NULL;
 	IMG_BYTE *ps3DCmdInt = NULL;
@@ -1191,6 +1192,26 @@ PVRSRVBridgeRGXKickTA3D(IMG_UINT32 ui32DispatchTableEntry,
 
 				goto RGXKickTA3D_exit;
 			}
+	
+	{
+		uiUpdateFenceNameInt = OSAllocMem(32 * sizeof(IMG_CHAR));
+		if (!uiUpdateFenceNameInt)
+		{
+			psRGXKickTA3DOUT->eError = PVRSRV_ERROR_OUT_OF_MEMORY;
+	
+			goto RGXKickTA3D_exit;
+		}
+	}
+
+			/* Copy the data over */
+			if ( !OSAccessOK(PVR_VERIFY_READ, (void*) psRGXKickTA3DIN->puiUpdateFenceName, 32 * sizeof(IMG_CHAR))
+				|| (OSCopyFromUser(NULL, uiUpdateFenceNameInt, psRGXKickTA3DIN->puiUpdateFenceName,
+				32 * sizeof(IMG_CHAR)) != PVRSRV_OK) )
+			{
+				psRGXKickTA3DOUT->eError = PVRSRV_ERROR_INVALID_PARAMS;
+
+				goto RGXKickTA3D_exit;
+			}
 	if (psRGXKickTA3DIN->ui32TACmdSize != 0)
 	{
 		psTACmdInt = OSAllocMem(psRGXKickTA3DIN->ui32TACmdSize * sizeof(IMG_BYTE));
@@ -1380,7 +1401,9 @@ PVRSRVBridgeRGXKickTA3D(IMG_UINT32 ui32DispatchTableEntry,
 					psRGXKickTA3DIN->ui32FRFenceValue,
 					psRGXKickTA3DIN->ui32NumCheckFenceFDs,
 					i32CheckFenceFDsInt,
-					psRGXKickTA3DIN->i32UpdateFenceFD,
+					psRGXKickTA3DIN->i32UpdateTimelineFD,
+					&psRGXKickTA3DOUT->i32UpdateFenceFD,
+					uiUpdateFenceNameInt,
 					psRGXKickTA3DIN->ui32TACmdSize,
 					psTACmdInt,
 					psRGXKickTA3DIN->ui323DPRCmdSize,
@@ -1437,6 +1460,8 @@ RGXKickTA3D_exit:
 		OSFreeMem(hServer3DSyncsInt2);
 	if (i32CheckFenceFDsInt)
 		OSFreeMem(i32CheckFenceFDsInt);
+	if (uiUpdateFenceNameInt)
+		OSFreeMem(uiUpdateFenceNameInt);
 	if (psTACmdInt)
 		OSFreeMem(psTACmdInt);
 	if (ps3DPRCmdInt)
@@ -1592,6 +1617,7 @@ PVRSRVBridgeRGXKickSyncTA(IMG_UINT32 ui32DispatchTableEntry,
 	SERVER_SYNC_PRIMITIVE * *psServer3DSyncsInt = NULL;
 	IMG_HANDLE *hServer3DSyncsInt2 = NULL;
 	IMG_INT32 *i32CheckFenceFDsInt = NULL;
+	IMG_CHAR *uiUpdateFenceNameInt = NULL;
 
 
 
@@ -1870,6 +1896,26 @@ PVRSRVBridgeRGXKickSyncTA(IMG_UINT32 ui32DispatchTableEntry,
 
 				goto RGXKickSyncTA_exit;
 			}
+	
+	{
+		uiUpdateFenceNameInt = OSAllocMem(32 * sizeof(IMG_CHAR));
+		if (!uiUpdateFenceNameInt)
+		{
+			psRGXKickSyncTAOUT->eError = PVRSRV_ERROR_OUT_OF_MEMORY;
+	
+			goto RGXKickSyncTA_exit;
+		}
+	}
+
+			/* Copy the data over */
+			if ( !OSAccessOK(PVR_VERIFY_READ, (void*) psRGXKickSyncTAIN->puiUpdateFenceName, 32 * sizeof(IMG_CHAR))
+				|| (OSCopyFromUser(NULL, uiUpdateFenceNameInt, psRGXKickSyncTAIN->puiUpdateFenceName,
+				32 * sizeof(IMG_CHAR)) != PVRSRV_OK) )
+			{
+				psRGXKickSyncTAOUT->eError = PVRSRV_ERROR_INVALID_PARAMS;
+
+				goto RGXKickSyncTA_exit;
+			}
 
 
 
@@ -1952,7 +1998,9 @@ PVRSRVBridgeRGXKickSyncTA(IMG_UINT32 ui32DispatchTableEntry,
 					psServer3DSyncsInt,
 					psRGXKickSyncTAIN->ui32NumCheckFenceFDs,
 					i32CheckFenceFDsInt,
-					psRGXKickSyncTAIN->i32UpdateFenceFD,
+					psRGXKickSyncTAIN->i32UpdateTimelineFD,
+					&psRGXKickSyncTAOUT->i32UpdateFenceFD,
+					uiUpdateFenceNameInt,
 					psRGXKickSyncTAIN->bbPDumpContinuous);
 
 
@@ -1989,6 +2037,8 @@ RGXKickSyncTA_exit:
 		OSFreeMem(hServer3DSyncsInt2);
 	if (i32CheckFenceFDsInt)
 		OSFreeMem(i32CheckFenceFDsInt);
+	if (uiUpdateFenceNameInt)
+		OSFreeMem(uiUpdateFenceNameInt);
 
 	return 0;
 }

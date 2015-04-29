@@ -53,6 +53,7 @@ CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 #include "devicemem_typedefs.h"
 
 
+
 #define PVRSRV_BRIDGE_SYNC_CMD_FIRST			0
 #define PVRSRV_BRIDGE_SYNC_ALLOCSYNCPRIMITIVEBLOCK			PVRSRV_BRIDGE_SYNC_CMD_FIRST+0
 #define PVRSRV_BRIDGE_SYNC_FREESYNCPRIMITIVEBLOCK			PVRSRV_BRIDGE_SYNC_CMD_FIRST+1
@@ -98,6 +99,8 @@ typedef struct PVRSRV_BRIDGE_OUT_ALLOCSYNCPRIMITIVEBLOCK_TAG
 	PVRSRV_ERROR eError;
 } __attribute__((packed)) PVRSRV_BRIDGE_OUT_ALLOCSYNCPRIMITIVEBLOCK;
 
+
+
 /*******************************************
             FreeSyncPrimitiveBlock          
  *******************************************/
@@ -114,6 +117,8 @@ typedef struct PVRSRV_BRIDGE_OUT_FREESYNCPRIMITIVEBLOCK_TAG
 {
 	PVRSRV_ERROR eError;
 } __attribute__((packed)) PVRSRV_BRIDGE_OUT_FREESYNCPRIMITIVEBLOCK;
+
+
 
 /*******************************************
             SyncPrimSet          
@@ -134,6 +139,8 @@ typedef struct PVRSRV_BRIDGE_OUT_SYNCPRIMSET_TAG
 	PVRSRV_ERROR eError;
 } __attribute__((packed)) PVRSRV_BRIDGE_OUT_SYNCPRIMSET;
 
+
+
 /*******************************************
             ServerSyncPrimSet          
  *******************************************/
@@ -152,6 +159,8 @@ typedef struct PVRSRV_BRIDGE_OUT_SERVERSYNCPRIMSET_TAG
 	PVRSRV_ERROR eError;
 } __attribute__((packed)) PVRSRV_BRIDGE_OUT_SERVERSYNCPRIMSET;
 
+
+
 /*******************************************
             SyncRecordRemoveByHandle          
  *******************************************/
@@ -168,6 +177,8 @@ typedef struct PVRSRV_BRIDGE_OUT_SYNCRECORDREMOVEBYHANDLE_TAG
 {
 	PVRSRV_ERROR eError;
 } __attribute__((packed)) PVRSRV_BRIDGE_OUT_SYNCRECORDREMOVEBYHANDLE;
+
+
 
 /*******************************************
             SyncRecordAdd          
@@ -192,6 +203,8 @@ typedef struct PVRSRV_BRIDGE_OUT_SYNCRECORDADD_TAG
 	PVRSRV_ERROR eError;
 } __attribute__((packed)) PVRSRV_BRIDGE_OUT_SYNCRECORDADD;
 
+
+
 /*******************************************
             ServerSyncAlloc          
  *******************************************/
@@ -212,6 +225,8 @@ typedef struct PVRSRV_BRIDGE_OUT_SERVERSYNCALLOC_TAG
 	PVRSRV_ERROR eError;
 } __attribute__((packed)) PVRSRV_BRIDGE_OUT_SERVERSYNCALLOC;
 
+
+
 /*******************************************
             ServerSyncFree          
  *******************************************/
@@ -228,6 +243,8 @@ typedef struct PVRSRV_BRIDGE_OUT_SERVERSYNCFREE_TAG
 {
 	PVRSRV_ERROR eError;
 } __attribute__((packed)) PVRSRV_BRIDGE_OUT_SERVERSYNCFREE;
+
+
 
 /*******************************************
             ServerSyncQueueHWOp          
@@ -248,6 +265,8 @@ typedef struct PVRSRV_BRIDGE_OUT_SERVERSYNCQUEUEHWOP_TAG
 	IMG_UINT32 ui32UpdateValue;
 	PVRSRV_ERROR eError;
 } __attribute__((packed)) PVRSRV_BRIDGE_OUT_SERVERSYNCQUEUEHWOP;
+
+
 
 /*******************************************
             ServerSyncGetStatus          
@@ -279,6 +298,8 @@ typedef struct PVRSRV_BRIDGE_OUT_SERVERSYNCGETSTATUS_TAG
 	PVRSRV_ERROR eError;
 } __attribute__((packed)) PVRSRV_BRIDGE_OUT_SERVERSYNCGETSTATUS;
 
+
+
 /*******************************************
             SyncPrimOpCreate          
  *******************************************/
@@ -303,6 +324,8 @@ typedef struct PVRSRV_BRIDGE_OUT_SYNCPRIMOPCREATE_TAG
 	PVRSRV_ERROR eError;
 } __attribute__((packed)) PVRSRV_BRIDGE_OUT_SYNCPRIMOPCREATE;
 
+
+
 /*******************************************
             SyncPrimOpTake          
  *******************************************/
@@ -326,6 +349,8 @@ typedef struct PVRSRV_BRIDGE_OUT_SYNCPRIMOPTAKE_TAG
 	PVRSRV_ERROR eError;
 } __attribute__((packed)) PVRSRV_BRIDGE_OUT_SYNCPRIMOPTAKE;
 
+
+
 /*******************************************
             SyncPrimOpReady          
  *******************************************/
@@ -344,6 +369,8 @@ typedef struct PVRSRV_BRIDGE_OUT_SYNCPRIMOPREADY_TAG
 	PVRSRV_ERROR eError;
 } __attribute__((packed)) PVRSRV_BRIDGE_OUT_SYNCPRIMOPREADY;
 
+
+
 /*******************************************
             SyncPrimOpComplete          
  *******************************************/
@@ -361,6 +388,8 @@ typedef struct PVRSRV_BRIDGE_OUT_SYNCPRIMOPCOMPLETE_TAG
 	PVRSRV_ERROR eError;
 } __attribute__((packed)) PVRSRV_BRIDGE_OUT_SYNCPRIMOPCOMPLETE;
 
+
+
 /*******************************************
             SyncPrimOpDestroy          
  *******************************************/
@@ -377,6 +406,8 @@ typedef struct PVRSRV_BRIDGE_OUT_SYNCPRIMOPDESTROY_TAG
 {
 	PVRSRV_ERROR eError;
 } __attribute__((packed)) PVRSRV_BRIDGE_OUT_SYNCPRIMOPDESTROY;
+
+
 
 /*******************************************
             SyncPrimPDump          
@@ -396,6 +427,8 @@ typedef struct PVRSRV_BRIDGE_OUT_SYNCPRIMPDUMP_TAG
 	PVRSRV_ERROR eError;
 } __attribute__((packed)) PVRSRV_BRIDGE_OUT_SYNCPRIMPDUMP;
 
+
+
 /*******************************************
             SyncPrimPDumpValue          
  *******************************************/
@@ -414,6 +447,8 @@ typedef struct PVRSRV_BRIDGE_OUT_SYNCPRIMPDUMPVALUE_TAG
 {
 	PVRSRV_ERROR eError;
 } __attribute__((packed)) PVRSRV_BRIDGE_OUT_SYNCPRIMPDUMPVALUE;
+
+
 
 /*******************************************
             SyncPrimPDumpPol          
@@ -437,6 +472,8 @@ typedef struct PVRSRV_BRIDGE_OUT_SYNCPRIMPDUMPPOL_TAG
 	PVRSRV_ERROR eError;
 } __attribute__((packed)) PVRSRV_BRIDGE_OUT_SYNCPRIMPDUMPPOL;
 
+
+
 /*******************************************
             SyncPrimOpPDumpPol          
  *******************************************/
@@ -455,6 +492,8 @@ typedef struct PVRSRV_BRIDGE_OUT_SYNCPRIMOPPDUMPPOL_TAG
 {
 	PVRSRV_ERROR eError;
 } __attribute__((packed)) PVRSRV_BRIDGE_OUT_SYNCPRIMOPPDUMPPOL;
+
+
 
 /*******************************************
             SyncPrimPDumpCBP          
@@ -476,5 +515,7 @@ typedef struct PVRSRV_BRIDGE_OUT_SYNCPRIMPDUMPCBP_TAG
 {
 	PVRSRV_ERROR eError;
 } __attribute__((packed)) PVRSRV_BRIDGE_OUT_SYNCPRIMPDUMPCBP;
+
+
 
 #endif /* COMMON_SYNC_BRIDGE_H */

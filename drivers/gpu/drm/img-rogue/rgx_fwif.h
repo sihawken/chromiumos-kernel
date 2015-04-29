@@ -131,12 +131,8 @@ typedef void (*PFN_RGXFW_LOG) (const IMG_CHAR* pszFmt, ...);
  * Firmware and host driver. */
 #define RGXFW_HWPERF_L1_SIZE_MIN		(0x004000)
 #define RGXFW_HWPERF_L1_SIZE_DEFAULT    (0x040000)
-#if defined(RGX_FEATURE_META)
 #define RGXFW_HWPERF_L1_SIZE_MAX        (0xC00000)
-#else
-/* For MIPS there is a lower maximum given stricter limits on the firmware heap size */
-#define RGXFW_HWPERF_L1_SIZE_MAX        (0x200000)
-#endif
+
 /* This padding value must always be greater than or equal to
  * RGX_HWPERF_V2_MAX_PACKET_SIZE for all valid BVNCs. This is asserted in
  * rgxsrvinit.c. This macro is defined with a constant to avoid a KM
@@ -169,7 +165,14 @@ typedef struct _RGXFWIF_ASSERTBUF_
 typedef struct _RGXFWIF_TRACEBUF_SPACE_
 {
 	IMG_UINT32			ui32TracePointer;
-	IMG_UINT32			aui32TraceBuffer[RGXFW_TRACE_BUFFER_SIZE];
+
+#if defined (RGX_FIRMWARE)
+	IMG_UINT32 *pui32RGXFWIfTraceBuffer;		/* To be used by firmware for writing into trace buffer */
+#else
+	RGXFWIF_DEV_VIRTADDR pui32RGXFWIfTraceBuffer;
+#endif
+	IMG_PUINT32             pui32TraceBuffer;	/* To be used by host when reading from trace buffer */
+
 	RGXFWIF_ASSERTBUF	sAssertBuf;
 } UNCACHED_ALIGN RGXFWIF_TRACEBUF_SPACE;
 
@@ -246,68 +249,34 @@ typedef struct _RGXFWIF_TRACEBUF_
 
 /*!
  ******************************************************************************
- * GPU Utilization FW CB
+ * GPU Utilisation
  *****************************************************************************/
-#define RGXFWIF_GPU_STATS_WINDOW_SIZE_US			500000			/*!< Time window considered for active/idle/blocked statistics */
-#define RGXFWIF_GPU_STATS_STATE_CHG_PER_SEC			1000			/*!< Expected number of maximum GPU state changes per second */
-#define RGXFWIF_GPU_STATS_MAX_VALUE_OF_STATE		10000
+#define RGXFWIF_GPU_STATS_MAX_VALUE_OF_STATE  10000
 
-#define RGXFWIF_GPU_UTIL_FWCB_SIZE	((RGXFWIF_GPU_STATS_WINDOW_SIZE_US * RGXFWIF_GPU_STATS_STATE_CHG_PER_SEC) / 1000000)
+#define RGXFWIF_GPU_UTIL_STATE_ACTIVE_LOW     (0U)
+#define RGXFWIF_GPU_UTIL_STATE_IDLE           (1U)
+#define RGXFWIF_GPU_UTIL_STATE_ACTIVE_HIGH    (2U)
+#define RGXFWIF_GPU_UTIL_STATE_BLOCKED        (3U)
+#define RGXFWIF_GPU_UTIL_STATE_NUM            (4U)
 
-#define RGXFWIF_GPU_UTIL_FWCB_TYPE_CRTIME		IMG_UINT64_C(0x0)					/*!< Entry type for RGX_CR_TIMER value at power on */
-#define RGXFWIF_GPU_UTIL_FWCB_TYPE_POWER_ON		IMG_UINT64_C(0x1)					/*!< Entry type for Power On event */
-#define RGXFWIF_GPU_UTIL_FWCB_TYPE_POWER_OFF	IMG_UINT64_C(0x2)					/*!< Entry type for Power Off event */
-#define RGXFWIF_GPU_UTIL_FWCB_TYPE_END_CRTIME	IMG_UINT64_C(0x3)					/*!< Entry type for RGX_CR_TIMER value at power off */
-#define RGXFWIF_GPU_UTIL_FWCB_TYPE_MASK			IMG_UINT64_C(0xC000000000000000)
-#define RGXFWIF_GPU_UTIL_FWCB_TYPE_SHIFT		(62)
+#define RGXFWIF_GPU_UTIL_TIME_MASK            IMG_UINT64_C(0xFFFFFFFFFFFFFFFC)
+#define RGXFWIF_GPU_UTIL_STATE_MASK           IMG_UINT64_C(0x0000000000000003)
 
-#define RGXFWIF_GPU_UTIL_FWCB_STATE_ACTIVE_LOW	IMG_UINT64_C(0x0) 					/*!< Active Low state is when only the TLA is active */
-#define RGXFWIF_GPU_UTIL_FWCB_STATE_IDLE		IMG_UINT64_C(0x1)					/*!< Idle state is when no DMs are active */
-#define RGXFWIF_GPU_UTIL_FWCB_STATE_ACTIVE_HIGH	IMG_UINT64_C(0x2)					/*!< Active High state is when DMs other than the TLA are active */
-#define RGXFWIF_GPU_UTIL_FWCB_STATE_BLOCKED		IMG_UINT64_C(0x3)					/*!< Blocked state is when no DMs are active and the FW is waiting a pending host-side sync update */
-#define RGXFWIF_GPU_UTIL_FWCB_STATE_MASK		IMG_UINT64_C(0x3000000000000000)
-#define RGXFWIF_GPU_UTIL_FWCB_STATE_SHIFT		(60)
+#define RGXFWIF_GPU_UTIL_GET_TIME(word)       ((word) & RGXFWIF_GPU_UTIL_TIME_MASK)
+#define RGXFWIF_GPU_UTIL_GET_STATE(word)      ((word) & RGXFWIF_GPU_UTIL_STATE_MASK)
 
-#define RGXFWIF_GPU_UTIL_FWCB_ID_MASK			IMG_UINT64_C(0x0FFF000000000000)
-#define RGXFWIF_GPU_UTIL_FWCB_ID_SHIFT			(48)
+/* The OS timestamps computed by the FW are approximations of the real time,
+ * which means they could be slightly behind or ahead the real timer on the Host.
+ * In some cases we can perform subtractions between FW approximated
+ * timestamps and real OS timestamps, so we need a form of protection against
+ * negative results if for instance the FW one is a bit ahead of time.
+ */
+#define RGXFWIF_GPU_UTIL_GET_PERIOD(newtime,oldtime) \
+	((newtime) > (oldtime) ? ((newtime) - (oldtime)) : 0)
 
-#define RGXFWIF_GPU_UTIL_FWCB_CR_TIMER_MASK		IMG_UINT64_C(0x0000FFFFFFFFFFFF)
-#define RGXFWIF_GPU_UTIL_FWCB_OS_TIMER_MASK		IMG_UINT64_C(0x0FFFFFFFFFFFFFFF)
-#define RGXFWIF_GPU_UTIL_FWCB_TIMER_SHIFT		(0)
+#define RGXFWIF_GPU_UTIL_MAKE_WORD(time,state) \
+	(RGXFWIF_GPU_UTIL_GET_TIME(time) | RGXFWIF_GPU_UTIL_GET_STATE(state))
 
-#define RGXFWIF_GPU_UTIL_FWCB_ENTRY_TYPE(entry)		(((entry)&RGXFWIF_GPU_UTIL_FWCB_TYPE_MASK)>>RGXFWIF_GPU_UTIL_FWCB_TYPE_SHIFT)
-#define RGXFWIF_GPU_UTIL_FWCB_ENTRY_STATE(entry)	(((entry)&RGXFWIF_GPU_UTIL_FWCB_STATE_MASK)>>RGXFWIF_GPU_UTIL_FWCB_STATE_SHIFT)
-#define RGXFWIF_GPU_UTIL_FWCB_ENTRY_ID(entry)		(((entry)&RGXFWIF_GPU_UTIL_FWCB_ID_MASK)>>RGXFWIF_GPU_UTIL_FWCB_ID_SHIFT)
-#define RGXFWIF_GPU_UTIL_FWCB_ENTRY_CR_TIMER(entry)	(((entry)&RGXFWIF_GPU_UTIL_FWCB_CR_TIMER_MASK)>>RGXFWIF_GPU_UTIL_FWCB_TIMER_SHIFT)
-#define RGXFWIF_GPU_UTIL_FWCB_ENTRY_OS_TIMER(entry)	(((entry)&RGXFWIF_GPU_UTIL_FWCB_OS_TIMER_MASK)>>RGXFWIF_GPU_UTIL_FWCB_TIMER_SHIFT)
-
-/* It can never happen that the GPU is reported as powered off and active at the same time,
- * use this combination to mark the entry as reserved */
-#define RGXFWIF_GPU_UTIL_FWCB_RESERVED	\
-	( (RGXFWIF_GPU_UTIL_FWCB_TYPE_POWER_OFF <<  RGXFWIF_GPU_UTIL_FWCB_TYPE_SHIFT) |	\
-	  (RGXFWIF_GPU_UTIL_FWCB_STATE_ACTIVE_LOW << RGXFWIF_GPU_UTIL_FWCB_STATE_SHIFT) )
-
-
-#if defined(GPU_UTIL_SLC_STALL_COUNTERS)
-#define RGXFWIF_SLC_STALL_COUNTERS_LIST \
-	FOR_EACH_SLC_STALL_COUNTER(0, RGX_CR_PERF_SLC0_READ_STALL) \
-	FOR_EACH_SLC_STALL_COUNTER(1, RGX_CR_PERF_SLC1_READ_STALL) \
-	FOR_EACH_SLC_STALL_COUNTER(2, RGX_CR_PERF_SLC0_WRITE_STALL) \
-	FOR_EACH_SLC_STALL_COUNTER(3, RGX_CR_PERF_SLC1_WRITE_STALL)
-#define RGXFWIF_SLC_STALL_COUNTERS_NUM                      (4U)
-
-/* Convert SLC counters from GPU cycles to CR timer ticks */
-#define RGXFWIF_SLC_COUNTER_CONVERT_TO_CR_TIMER_TICKS_SHIFT (8U)
-
-/* Additional right shift for SLC stall counters to save some space in memory.
- * When comparing the stall counters to an active period (in CR timer ticks)
- * this period must also be shifted by the same amount */
-#define RGXFWIF_SLC_COUNTER_MEMORY_SAVER_SHIFT              (8U)
-
-/* Complete shift to save memory when storing the SLC stall counters */
-#define RGXFWIF_GPU_UTIL_SLC_COUNTERS_SHIFT                 ( RGXFWIF_SLC_COUNTER_CONVERT_TO_CR_TIMER_TICKS_SHIFT + \
-                                                              RGXFWIF_SLC_COUNTER_MEMORY_SAVER_SHIFT )
-#endif
 
 /* The timer correlation array must be big enough to ensure old entries won't be
  * overwritten before all the HWPerf events linked to those entries are processed
@@ -323,22 +292,19 @@ typedef struct _RGXFWIF_TRACEBUF_
 #define RGXFWIF_TIME_CORR_CURR_INDEX(seqcount)  ((seqcount) % RGXFWIF_TIME_CORR_ARRAY_SIZE)
 
 /* Make sure the timer correlation array size is a power of 2 */
-BLD_ASSERT(((RGXFWIF_TIME_CORR_ARRAY_SIZE & (RGXFWIF_TIME_CORR_ARRAY_SIZE - 1)) == 0), rgx_fwif_h)
-
-typedef IMG_UINT64 RGXFWIF_GPU_UTIL_FWCB_ENTRY;
+static_assert((RGXFWIF_TIME_CORR_ARRAY_SIZE & (RGXFWIF_TIME_CORR_ARRAY_SIZE - 1)) == 0,
+			  "RGXFWIF_TIME_CORR_ARRAY_SIZE must be a power of two");
 
 typedef struct _RGXFWIF_GPU_UTIL_FWCB_
 {
 	RGXFWIF_TIME_CORR sTimeCorr[RGXFWIF_TIME_CORR_ARRAY_SIZE];
 	IMG_UINT32        ui32TimeCorrSeqCount;
 
-	IMG_UINT32        ui32WriteOffset;
-	IMG_UINT32        ui32LastGpuUtilState;
-	IMG_UINT32        ui32CurrentDVFSId;
-	RGXFWIF_GPU_UTIL_FWCB_ENTRY RGXFW_ALIGN aui64CB[RGXFWIF_GPU_UTIL_FWCB_SIZE];
-#if defined(GPU_UTIL_SLC_STALL_COUNTERS)
-	IMG_UINT16        ui16SLCStallCounters[RGXFWIF_GPU_UTIL_FWCB_SIZE][RGXFWIF_SLC_STALL_COUNTERS_NUM];
-#endif
+	/* Last GPU state + OS time of the last state update */
+	IMG_UINT64 RGXFW_ALIGN ui64LastWord;
+
+	/* Counters for the amount of time the GPU was active/idle/blocked */
+	IMG_UINT64 RGXFW_ALIGN aui64StatsCounters[RGXFWIF_GPU_UTIL_STATE_NUM];
 } UNCACHED_ALIGN RGXFWIF_GPU_UTIL_FWCB;
 
 

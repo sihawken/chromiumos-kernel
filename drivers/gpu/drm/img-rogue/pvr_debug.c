@@ -75,6 +75,9 @@ CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 #include "lists.h"
 #include "osfunc.h"
 
+/* Handle used by DebugFS to get GPU utilisation stats */
+static IMG_HANDLE ghGpuUtilUserDebugFS = NULL;
+
 #if defined(PVRSRV_NEED_PVR_DPF)
 
 /******** BUFFERED LOG MESSAGES ********/
@@ -97,6 +100,7 @@ typedef struct
 	const IMG_CHAR *pszFile;
 	IMG_INT iLine;
 	IMG_UINT32 ui32TID;
+	IMG_UINT32 ui32PID;
 	IMG_CHAR pcMesg[PVRSRV_DEBUG_CCB_MESG_MAX];
 	struct timeval sTimeVal;
 }
@@ -116,7 +120,8 @@ AddToBufferCCB(const IMG_CHAR *pszFileName, IMG_UINT32 ui32Line,
 
 	gsDebugCCB[giOffset].pszFile = pszFileName;
 	gsDebugCCB[giOffset].iLine   = ui32Line;
-	gsDebugCCB[giOffset].ui32TID = current->tgid;
+	gsDebugCCB[giOffset].ui32TID = current->pid;
+	gsDebugCCB[giOffset].ui32PID = current->tgid;
 
 	do_gettimeofday(&gsDebugCCB[giOffset].sTimeVal);
 
@@ -145,12 +150,13 @@ IMG_EXPORT void PVRSRVDebugPrintfDumpCCB(void)
 			continue;
 		}
 
-		printk(KERN_ERR "%s:%d: (%ld.%ld,tid=%u) %s\n",
+		printk(KERN_ERR "%s:%d: (%ld.%ld, tid=%u, pid=%u) %s\n",
 			   psDebugCCBEntry->pszFile,
 			   psDebugCCBEntry->iLine,
 			   (long)psDebugCCBEntry->sTimeVal.tv_sec,
 			   (long)psDebugCCBEntry->sTimeVal.tv_usec,
 			   psDebugCCBEntry->ui32TID,
+			   psDebugCCBEntry->ui32PID,
 			   psDebugCCBEntry->pcMesg);
 
 		/* Clear this entry so it doesn't get printed the next time again. */
@@ -163,7 +169,7 @@ IMG_EXPORT void PVRSRVDebugPrintfDumpCCB(void)
 #else /* defined(PVRSRV_DEBUG_CCB_MAX) */
 static INLINE void
 AddToBufferCCB(const IMG_CHAR *pszFileName, IMG_UINT32 ui32Line,
-               const IMG_CHAR *szBuffer)
+			   const IMG_CHAR *szBuffer)
 {
 	(void)pszFileName;
 	(void)szBuffer;
@@ -533,9 +539,9 @@ static void *_DebugVersionSeqStart(struct seq_file *psSeqFile,
 	}
 
 	return List_PVRSRV_DEVICE_NODE_Any_va(psPVRSRVData->psDeviceNodeList,
-					      _DebugVersionCompare_AnyVaCb,
-					      &uiCurrentPosition,
-					      *puiPosition);
+										  _DebugVersionCompare_AnyVaCb,
+										  &uiCurrentPosition,
+										  *puiPosition);
 }
 
 static void _DebugVersionSeqStop(struct seq_file *psSeqFile, void *pvData)
@@ -556,9 +562,9 @@ static void *_DebugVersionSeqNext(struct seq_file *psSeqFile,
 	(*puiPosition)++;
 
 	return List_PVRSRV_DEVICE_NODE_Any_va(psPVRSRVData->psDeviceNodeList,
-					      _DebugVersionCompare_AnyVaCb,
-					      &uiCurrentPosition,
-					      *puiPosition);
+										  _DebugVersionCompare_AnyVaCb,
+										  &uiCurrentPosition,
+										  *puiPosition);
 }
 
 static int _DebugVersionSeqShow(struct seq_file *psSeqFile, void *pvData)
@@ -608,7 +614,7 @@ static struct seq_operations gsDebugVersionReadOps =
 */ /**************************************************************************/
 
 static void *_DebugStatusCompare_AnyVaCb(PVRSRV_DEVICE_NODE *psDevNode,
-					 va_list va)
+										 va_list va)
 {
 	loff_t *puiCurrentPosition = va_arg(va, loff_t *);
 	loff_t uiPosition = va_arg(va, loff_t);
@@ -620,7 +626,7 @@ static void *_DebugStatusCompare_AnyVaCb(PVRSRV_DEVICE_NODE *psDevNode,
 }
 
 static void *_DebugStatusSeqStart(struct seq_file *psSeqFile,
-				  loff_t *puiPosition)
+								  loff_t *puiPosition)
 {
 	PVRSRV_DATA *psPVRSRVData = (PVRSRV_DATA *)psSeqFile->private;
 	loff_t uiCurrentPosition = 1;
@@ -631,9 +637,9 @@ static void *_DebugStatusSeqStart(struct seq_file *psSeqFile,
 	}
 
 	return List_PVRSRV_DEVICE_NODE_Any_va(psPVRSRVData->psDeviceNodeList,
-					      _DebugStatusCompare_AnyVaCb,
-					      &uiCurrentPosition,
-					      *puiPosition);
+										  _DebugStatusCompare_AnyVaCb,
+										  &uiCurrentPosition,
+										  *puiPosition);
 }
 
 static void _DebugStatusSeqStop(struct seq_file *psSeqFile, void *pvData)
@@ -643,8 +649,8 @@ static void _DebugStatusSeqStop(struct seq_file *psSeqFile, void *pvData)
 }
 
 static void *_DebugStatusSeqNext(struct seq_file *psSeqFile,
-				    void *pvData,
-				    loff_t *puiPosition)
+								 void *pvData,
+								 loff_t *puiPosition)
 {
 	PVRSRV_DATA *psPVRSRVData = (PVRSRV_DATA *)psSeqFile->private;
 	loff_t uiCurrentPosition = 1;
@@ -654,9 +660,9 @@ static void *_DebugStatusSeqNext(struct seq_file *psSeqFile,
 	(*puiPosition)++;
 
 	return List_PVRSRV_DEVICE_NODE_Any_va(psPVRSRVData->psDeviceNodeList,
-					      _DebugVersionCompare_AnyVaCb,
-					      &uiCurrentPosition,
-					      *puiPosition);
+										  _DebugVersionCompare_AnyVaCb,
+										  &uiCurrentPosition,
+										  *puiPosition);
 }
 
 static int _DebugStatusSeqShow(struct seq_file *psSeqFile, void *pvData)
@@ -684,31 +690,38 @@ static int _DebugStatusSeqShow(struct seq_file *psSeqFile, void *pvData)
 	else if (pvData != NULL)
 	{
 		PVRSRV_DEVICE_NODE *psDeviceNode = (PVRSRV_DEVICE_NODE *)pvData;
+		IMG_CHAR           *pszStatus = "";
+		IMG_CHAR           *pszReason = "";
 		
 		/* Update the health status now if possible... */
 		if (psDeviceNode->pfnUpdateHealthStatus)
 		{
 			psDeviceNode->pfnUpdateHealthStatus(psDeviceNode, IMG_FALSE);
 		}
+		
+		switch (psDeviceNode->eHealthStatus)
+		{
+			case PVRSRV_DEVICE_HEALTH_STATUS_OK:  pszStatus = "OK";  break;
+			case PVRSRV_DEVICE_HEALTH_STATUS_NOT_RESPONDING:  pszStatus = "NOT RESPONDING";  break;
+			case PVRSRV_DEVICE_HEALTH_STATUS_DEAD:  pszStatus = "DEAD";  break;
+			default:  pszStatus = "UNKNOWN";  break;
+		}
 
 		/* Write the device status to the sequence file... */
 		if (psDeviceNode->sDevId.eDeviceType == PVRSRV_DEVICE_TYPE_RGX)
 		{
-			switch (psDeviceNode->eHealthStatus)
+			switch (psDeviceNode->eHealthReason)
 			{
-				case PVRSRV_DEVICE_HEALTH_STATUS_OK:
-					seq_printf(psSeqFile, "Firmware Status: OK\n");
-					break;
-				case PVRSRV_DEVICE_HEALTH_STATUS_NOT_RESPONDING:
-					seq_printf(psSeqFile, "Firmware Status: NOT RESPONDING\n");
-					break;
-				case PVRSRV_DEVICE_HEALTH_STATUS_DEAD:
-					seq_printf(psSeqFile, "Firmware Status: DEAD\n");
-					break;
-				default:
-					seq_printf(psSeqFile, "Firmware Status: UNKNOWN (%d)\n", psDeviceNode->eHealthStatus);
-					break;
+				case PVRSRV_DEVICE_HEALTH_REASON_NONE:  pszReason = "";  break;
+				case PVRSRV_DEVICE_HEALTH_REASON_ASSERTED:  pszReason = " (FW Assert)";  break;
+				case PVRSRV_DEVICE_HEALTH_REASON_POLL_FAILING:  pszReason = " (Poll failure)";  break;
+				case PVRSRV_DEVICE_HEALTH_REASON_TIMEOUTS:  pszReason = " (Global Event Object timeouts rising)";  break;
+				case PVRSRV_DEVICE_HEALTH_REASON_QUEUE_CORRUPT:  pszReason = " (KCCB offset invalid)";  break;
+				case PVRSRV_DEVICE_HEALTH_REASON_QUEUE_STALLED:  pszReason = " (KCCB stalled)";  break;
+				default:  pszReason = " (Unknown reason)";  break;
 			}
+
+			seq_printf(psSeqFile, "Firmware Status: %s%s\n", pszStatus, pszReason);
 
 			/* Write other useful stats to aid the test cycle... */
 			if (psDeviceNode->pvDevice != NULL)
@@ -732,50 +745,63 @@ static int _DebugStatusSeqShow(struct seq_file *psSeqFile, void *pvData)
 					seq_printf(psSeqFile, "HWR Event Count: %d\n", ui32HWREventCount);
 					seq_printf(psSeqFile, "CRR Event Count: %d\n", ui32CRREventCount);
 				}
-				
+
 				/* Write the number of APM events... */
 				seq_printf(psSeqFile, "APM Event Count: %d\n", psDevInfo->ui32ActivePMReqTotal);
-				
+
 				/* Write the current GPU Utilisation values... */
-				if (psDevInfo->pfnGetGpuUtilStats  &&
+				if (psDevInfo->pfnRegisterGpuUtilStats && psDevInfo->pfnGetGpuUtilStats &&
 				    psDeviceNode->eHealthStatus == PVRSRV_DEVICE_HEALTH_STATUS_OK)
 				{
-					RGXFWIF_GPU_UTIL_STATS  sGpuUtilStats = psDevInfo->pfnGetGpuUtilStats(psDeviceNode);
-					
-					if (sGpuUtilStats.bValid)
+					RGXFWIF_GPU_UTIL_STATS sGpuUtilStats;
+					PVRSRV_ERROR eError = PVRSRV_OK;
+
+					if (ghGpuUtilUserDebugFS == NULL)
 					{
-						if (sGpuUtilStats.bIncompleteData)
-						{
-							seq_printf(psSeqFile, "GPU Utilisation: -\n");
-						}
-						else
-						{
-							seq_printf(psSeqFile, "GPU Utilisation: %d%%\n",
-							           (sGpuUtilStats.ui32GpuStatActiveHigh+sGpuUtilStats.ui32GpuStatActiveLow)/100);
-						}
+						eError = psDevInfo->pfnRegisterGpuUtilStats(&ghGpuUtilUserDebugFS);
+					}
+
+					if (eError == PVRSRV_OK)
+					{
+						eError = psDevInfo->pfnGetGpuUtilStats(psDeviceNode,
+															   ghGpuUtilUserDebugFS,
+															   &sGpuUtilStats);
+					}
+
+					if ((eError == PVRSRV_OK) &&
+					    ((IMG_UINT32)sGpuUtilStats.ui64GpuStatCumulative))
+					{
+						IMG_UINT64 util;
+						IMG_UINT32 rem;
+
+						util = 100 * (sGpuUtilStats.ui64GpuStatActiveHigh +
+						              sGpuUtilStats.ui64GpuStatActiveLow);
+						util = OSDivide64(util, (IMG_UINT32)sGpuUtilStats.ui64GpuStatCumulative, &rem);
+
+						seq_printf(psSeqFile, "GPU Utilisation: %u%%\n", (IMG_UINT32)util);
+					}
+					else
+					{
+						seq_printf(psSeqFile, "GPU Utilisation: -\n");
 					}
 				}
 			}
 		}
 		else
 		{
-			switch (psDeviceNode->eHealthStatus)
+			switch (psDeviceNode->eHealthReason)
 			{
-				case PVRSRV_DEVICE_HEALTH_STATUS_OK:
-					seq_printf(psSeqFile, "Device %d Status: OK\n", psDeviceNode->sDevId.ui32DeviceIndex);
-					break;
-				case PVRSRV_DEVICE_HEALTH_STATUS_NOT_RESPONDING:
-					seq_printf(psSeqFile, "Device %d Status: NOT RESPONDING\n", psDeviceNode->sDevId.ui32DeviceIndex);
-					break;
-				case PVRSRV_DEVICE_HEALTH_STATUS_DEAD:
-					seq_printf(psSeqFile, "Device %d Status: DEAD\n", psDeviceNode->sDevId.ui32DeviceIndex);
-					break;
-				default:
-					seq_printf(psSeqFile, "Device %d Status: %d\n", 
-						   psDeviceNode->sDevId.ui32DeviceIndex,
-						   psDeviceNode->eHealthStatus);
-					break;
+				case PVRSRV_DEVICE_HEALTH_REASON_NONE:  pszReason = "";  break;
+				case PVRSRV_DEVICE_HEALTH_REASON_ASSERTED:  pszReason = " (ASSERTED)";  break;
+				case PVRSRV_DEVICE_HEALTH_REASON_POLL_FAILING:  pszReason = " (POLL FAILING)";  break;
+				case PVRSRV_DEVICE_HEALTH_REASON_TIMEOUTS:  pszReason = " (TIMEOUTS)";  break;
+				case PVRSRV_DEVICE_HEALTH_REASON_QUEUE_CORRUPT:  pszReason = " (QUEUE CORRUPT)";  break;
+				case PVRSRV_DEVICE_HEALTH_REASON_QUEUE_STALLED:  pszReason = " (QUEUE STALLED)";  break;
+				default:  pszReason = " (UNKNOWN)";  break;
 			}
+
+			seq_printf(psSeqFile, "Device %d Status: %s%s\n",
+					   psDeviceNode->sDevId.ui32DeviceIndex, pszStatus, pszReason);
 		}
 	}
 
@@ -783,9 +809,9 @@ static int _DebugStatusSeqShow(struct seq_file *psSeqFile, void *pvData)
 }
 
 static IMG_INT DebugStatusSet(const char __user *pcBuffer,
-			     size_t uiCount,
-			     loff_t uiPosition,
-			     void *pvData)
+							  size_t uiCount,
+							  loff_t uiPosition,
+							  void *pvData)
 {
 	IMG_CHAR acDataBuffer[6];
 
@@ -856,9 +882,9 @@ static void *_DebugDumpDebugSeqStart(struct seq_file *psSeqFile, loff_t *puiPosi
 	}
 
 	return List_PVRSRV_DEVICE_NODE_Any_va(psPVRSRVData->psDeviceNodeList,
-					      _DebugDumpDebugCompare_AnyVaCb,
-					      &uiCurrentPosition,
-					      *puiPosition);
+										  _DebugDumpDebugCompare_AnyVaCb,
+										  &uiCurrentPosition,
+										  *puiPosition);
 }
 
 static void _DebugDumpDebugSeqStop(struct seq_file *psSeqFile, void *pvData)
@@ -868,8 +894,8 @@ static void _DebugDumpDebugSeqStop(struct seq_file *psSeqFile, void *pvData)
 }
 
 static void *_DebugDumpDebugSeqNext(struct seq_file *psSeqFile,
-				    void *pvData,
-				    loff_t *puiPosition)
+									void *pvData,
+									loff_t *puiPosition)
 {
 	PVRSRV_DATA *psPVRSRVData = (PVRSRV_DATA *)psSeqFile->private;
 	loff_t uiCurrentPosition = 1;
@@ -879,9 +905,9 @@ static void *_DebugDumpDebugSeqNext(struct seq_file *psSeqFile,
 	(*puiPosition)++;
 
 	return List_PVRSRV_DEVICE_NODE_Any_va(psPVRSRVData->psDeviceNodeList,
-					      _DebugDumpDebugCompare_AnyVaCb,
-					      &uiCurrentPosition,
-					      *puiPosition);
+										  _DebugDumpDebugCompare_AnyVaCb,
+										  &uiCurrentPosition,
+										  *puiPosition);
 }
 
 static struct seq_file *gpsDumpDebugPrintfSeqFile = NULL;
@@ -952,9 +978,9 @@ static void *_DebugFWTraceSeqStart(struct seq_file *psSeqFile, loff_t *puiPositi
 	}
 
 	return List_PVRSRV_DEVICE_NODE_Any_va(psPVRSRVData->psDeviceNodeList,
-					      _DebugFWTraceCompare_AnyVaCb,
-					      &uiCurrentPosition,
-					      *puiPosition);
+										  _DebugFWTraceCompare_AnyVaCb,
+										  &uiCurrentPosition,
+										  *puiPosition);
 }
 
 static void _DebugFWTraceSeqStop(struct seq_file *psSeqFile, void *pvData)
@@ -964,8 +990,8 @@ static void _DebugFWTraceSeqStop(struct seq_file *psSeqFile, void *pvData)
 }
 
 static void *_DebugFWTraceSeqNext(struct seq_file *psSeqFile,
-				    void *pvData,
-				    loff_t *puiPosition)
+								  void *pvData,
+								  loff_t *puiPosition)
 {
 	PVRSRV_DATA *psPVRSRVData = (PVRSRV_DATA *)psSeqFile->private;
 	loff_t uiCurrentPosition = 1;
@@ -975,9 +1001,9 @@ static void *_DebugFWTraceSeqNext(struct seq_file *psSeqFile,
 	(*puiPosition)++;
 
 	return List_PVRSRV_DEVICE_NODE_Any_va(psPVRSRVData->psDeviceNodeList,
-					      _DebugFWTraceCompare_AnyVaCb,
-					      &uiCurrentPosition,
-					      *puiPosition);
+										  _DebugFWTraceCompare_AnyVaCb,
+										  &uiCurrentPosition,
+										  *puiPosition);
 }
 
 static struct seq_file *gpsFWTracePrintfSeqFile = NULL;
@@ -1047,8 +1073,8 @@ static void DebugLevelSeqStop(struct seq_file *psSeqFile, void *pvData)
 }
 
 static void *DebugLevelSeqNext(struct seq_file *psSeqFile,
-			       void *pvData,
-			       loff_t *puiPosition)
+							   void *pvData,
+							   loff_t *puiPosition)
 {
 	PVR_UNREFERENCED_PARAMETER(psSeqFile);
 	PVR_UNREFERENCED_PARAMETER(pvData);
@@ -1081,9 +1107,9 @@ static struct seq_operations gsDebugLevelReadOps =
 
 
 static IMG_INT DebugLevelSet(const char __user *pcBuffer,
-			     size_t uiCount,
-			     loff_t uiPosition,
-			     void *pvData)
+							 size_t uiCount,
+							 loff_t uiPosition,
+							 void *pvData)
 {
 	IMG_UINT32 *uiDebugLevel = (IMG_UINT32 *)pvData;
 	IMG_CHAR acDataBuffer[6];
@@ -1120,16 +1146,17 @@ static IMG_INT DebugLevelSet(const char __user *pcBuffer,
 }
 #endif /* defined(DEBUG) */
 
-static struct dentry *gpsVersionDebugFSEntry;
-static struct dentry *gpsStatusDebugFSEntry;
-static struct dentry *gpsDumpDebugDebugFSEntry;
+static PVR_DEBUGFS_ENTRY_DATA *gpsVersionDebugFSEntry;
+
+static PVR_DEBUGFS_ENTRY_DATA *gpsStatusDebugFSEntry;
+static PVR_DEBUGFS_ENTRY_DATA *gpsDumpDebugDebugFSEntry;
 
 #if defined(PVRSRV_ENABLE_FW_TRACE_DEBUGFS)
-static struct dentry *gpsFWTraceDebugFSEntry;
+static PVR_DEBUGFS_ENTRY_DATA *gpsFWTraceDebugFSEntry;
 #endif
 
 #if defined(DEBUG)
-static struct dentry *gpsDebugLevelDebugFSEntry;
+static PVR_DEBUGFS_ENTRY_DATA *gpsDebugLevelDebugFSEntry;
 #endif
 
 int PVRDebugCreateDebugFSEntries(void)
@@ -1141,33 +1168,33 @@ int PVRDebugCreateDebugFSEntries(void)
 	PVR_ASSERT(gpsVersionDebugFSEntry == NULL);
 
 	iResult = PVRDebugFSCreateEntry("version",
-					NULL,
-					&gsDebugVersionReadOps,
-					NULL,
-					psPVRSRVData,
-					&gpsVersionDebugFSEntry);
+									NULL,
+									&gsDebugVersionReadOps,
+									NULL,
+									psPVRSRVData,
+									&gpsVersionDebugFSEntry);
 	if (iResult != 0)
 	{
 		return iResult;
 	}
 
 	iResult = PVRDebugFSCreateEntry("status",
-					NULL,
-					&gsDebugStatusReadOps,
-					(PVRSRV_ENTRY_WRITE_FUNC *)DebugStatusSet,
-					psPVRSRVData,
-					&gpsStatusDebugFSEntry);
+									NULL,
+									&gsDebugStatusReadOps,
+									(PVRSRV_ENTRY_WRITE_FUNC *)DebugStatusSet,
+									psPVRSRVData,
+									&gpsStatusDebugFSEntry);
 	if (iResult != 0)
 	{
 		goto ErrorRemoveVersionEntry;
 	}
 
 	iResult = PVRDebugFSCreateEntry("debug_dump",
-					NULL,
-					&gsDumpDebugReadOps,
-					NULL,
-					psPVRSRVData,
-					&gpsDumpDebugDebugFSEntry);
+									NULL,
+									&gsDumpDebugReadOps,
+									NULL,
+									psPVRSRVData,
+									&gpsDumpDebugDebugFSEntry);
 	if (iResult != 0)
 	{
 		goto ErrorRemoveStatusEntry;
@@ -1175,11 +1202,11 @@ int PVRDebugCreateDebugFSEntries(void)
 
 #if defined(PVRSRV_ENABLE_FW_TRACE_DEBUGFS)
 	iResult = PVRDebugFSCreateEntry("firmware_trace",
-					NULL,
-					&gsFWTraceReadOps,
-					NULL,
-					psPVRSRVData,
-					&gpsFWTraceDebugFSEntry);
+									NULL,
+									&gsFWTraceReadOps,
+									NULL,
+									psPVRSRVData,
+									&gpsFWTraceDebugFSEntry);
 	if (iResult != 0)
 	{
 		goto ErrorRemoveDumpDebugEntry;
@@ -1188,11 +1215,11 @@ int PVRDebugCreateDebugFSEntries(void)
 
 #if defined(DEBUG)
 	iResult = PVRDebugFSCreateEntry("debug_level",
-					NULL,
-					&gsDebugLevelReadOps,
-					(PVRSRV_ENTRY_WRITE_FUNC *)DebugLevelSet,
-					&gPVRDebugLevel,
-					&gpsDebugLevelDebugFSEntry);
+									NULL,
+									&gsDebugLevelReadOps,
+									(PVRSRV_ENTRY_WRITE_FUNC *)DebugLevelSet,
+									&gPVRDebugLevel,
+									&gpsDebugLevelDebugFSEntry);
 	if (iResult != 0)
 	{
 #if defined(PVRSRV_ENABLE_FW_TRACE_DEBUGFS)
@@ -1230,6 +1257,20 @@ ErrorRemoveVersionEntry:
 
 void PVRDebugRemoveDebugFSEntries(void)
 {
+	PVRSRV_DATA *psPVRSRVData = PVRSRVGetPVRSRVData();
+	PVRSRV_DEVICE_NODE *psDeviceNode;
+	PVRSRV_RGXDEV_INFO *psDevInfo;
+
+	psDeviceNode = psPVRSRVData->apsRegisteredDevNodes[0];
+	if (psDeviceNode)
+	{
+		psDevInfo = psDeviceNode->pvDevice;
+		if (psDevInfo && psDevInfo->pfnUnregisterGpuUtilStats)
+		{
+			psDevInfo->pfnUnregisterGpuUtilStats(ghGpuUtilUserDebugFS);
+		}
+	}
+
 #if defined(DEBUG)
 	if (gpsDebugLevelDebugFSEntry != NULL)
 	{

@@ -272,7 +272,7 @@ typedef struct _PMR_LOCK_OWNER_
 #else
 	POS_LOCK hPIDTIDLock;
 	IMG_PID uiPID;
-	IMG_UINTPTR_T uiTID;
+	uintptr_t uiTID;
 #endif
 } PMR_LOCK_OWNER;
 
@@ -285,8 +285,8 @@ static void _SetPMRLockOwner(void)
 	gsPMRLockOwner.task = current;
 #else
 	OSLockAcquire(gsPMRLockOwner.hPIDTIDLock);
-	gsPMRLockOwner.uiPID = OSGetCurrentProcessIDKM();
-	gsPMRLockOwner.uiTID = OSGetCurrentThreadIDKM();
+	gsPMRLockOwner.uiPID = OSGetCurrentProcessID();
+	gsPMRLockOwner.uiTID = OSGetCurrentThreadID();
 	OSLockRelease(gsPMRLockOwner.hPIDTIDLock);
 #endif
 }
@@ -312,8 +312,8 @@ static IMG_BOOL _ComparePMRLockOwner(void)
 	IMG_BOOL bRet;
 
 	OSLockAcquire(gsPMRLockOwner.hPIDTIDLock);
-	bRet = (gsPMRLockOwner.uiPID == OSGetCurrentProcessIDKM()) &&
-			(gsPMRLockOwner.uiTID == OSGetCurrentThreadIDKM());
+	bRet = (gsPMRLockOwner.uiPID == OSGetCurrentProcessID()) &&
+			(gsPMRLockOwner.uiTID == OSGetCurrentThreadID());
 	OSLockRelease(gsPMRLockOwner.hPIDTIDLock);
 	return bRet;
 #endif
@@ -2259,7 +2259,8 @@ PMRPDumpSaveToFile(const PMR *psPMR,
                    IMG_DEVMEM_OFFSET_T uiLogicalOffset,
                    IMG_DEVMEM_SIZE_T uiSize,
                    IMG_UINT32 uiArraySize,
-                   const IMG_CHAR *pszFilename)
+                   const IMG_CHAR *pszFilename,
+                   IMG_UINT32 uiFileOffset)
 {
     PVRSRV_ERROR eError;
     IMG_CHAR aszMemspaceName[PMR_MAX_MEMSPACE_NAME_LENGTH_DEFAULT];
@@ -2287,7 +2288,7 @@ PMRPDumpSaveToFile(const PMR *psPMR,
                          uiOutOffset,
                          uiSize,
                          pszFilename,
-                         0);
+                         uiFileOffset);
     PVR_ASSERT(eError == PVRSRV_OK);
 
     return PVRSRV_OK;

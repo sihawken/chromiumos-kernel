@@ -74,27 +74,12 @@ PVRSRVBridgeRGXSetBreakpoint(IMG_UINT32 ui32DispatchTableEntry,
 					  PVRSRV_BRIDGE_OUT_RGXSETBREAKPOINT *psRGXSetBreakpointOUT,
 					 CONNECTION_DATA *psConnection)
 {
-	IMG_HANDLE hDevNodeInt = NULL;
 	IMG_HANDLE hPrivDataInt = NULL;
 
 
 
 
 
-
-
-				{
-					/* Look up the address from the handle */
-					psRGXSetBreakpointOUT->eError =
-						PVRSRVLookupHandle(psConnection->psHandleBase,
-											(void **) &hDevNodeInt,
-											psRGXSetBreakpointIN->hDevNode,
-											PVRSRV_HANDLE_TYPE_DEV_NODE);
-					if(psRGXSetBreakpointOUT->eError != PVRSRV_OK)
-					{
-						goto RGXSetBreakpoint_exit;
-					}
-				}
 
 
 				{
@@ -112,8 +97,7 @@ PVRSRVBridgeRGXSetBreakpoint(IMG_UINT32 ui32DispatchTableEntry,
 
 
 	psRGXSetBreakpointOUT->eError =
-		PVRSRVRGXSetBreakpointKM(
-					hDevNodeInt,
+		PVRSRVRGXSetBreakpointKM(psConnection, OSGetDevData(psConnection),
 					hPrivDataInt,
 					psRGXSetBreakpointIN->eFWDataMaster,
 					psRGXSetBreakpointIN->ui32BreakpointAddr,
@@ -134,27 +118,12 @@ PVRSRVBridgeRGXClearBreakpoint(IMG_UINT32 ui32DispatchTableEntry,
 					  PVRSRV_BRIDGE_OUT_RGXCLEARBREAKPOINT *psRGXClearBreakpointOUT,
 					 CONNECTION_DATA *psConnection)
 {
-	IMG_HANDLE hDevNodeInt = NULL;
 	IMG_HANDLE hPrivDataInt = NULL;
 
 
 
 
 
-
-
-				{
-					/* Look up the address from the handle */
-					psRGXClearBreakpointOUT->eError =
-						PVRSRVLookupHandle(psConnection->psHandleBase,
-											(void **) &hDevNodeInt,
-											psRGXClearBreakpointIN->hDevNode,
-											PVRSRV_HANDLE_TYPE_DEV_NODE);
-					if(psRGXClearBreakpointOUT->eError != PVRSRV_OK)
-					{
-						goto RGXClearBreakpoint_exit;
-					}
-				}
 
 
 				{
@@ -172,8 +141,7 @@ PVRSRVBridgeRGXClearBreakpoint(IMG_UINT32 ui32DispatchTableEntry,
 
 
 	psRGXClearBreakpointOUT->eError =
-		PVRSRVRGXClearBreakpointKM(
-					hDevNodeInt,
+		PVRSRVRGXClearBreakpointKM(psConnection, OSGetDevData(psConnection),
 					hPrivDataInt);
 
 
@@ -190,27 +158,12 @@ PVRSRVBridgeRGXEnableBreakpoint(IMG_UINT32 ui32DispatchTableEntry,
 					  PVRSRV_BRIDGE_OUT_RGXENABLEBREAKPOINT *psRGXEnableBreakpointOUT,
 					 CONNECTION_DATA *psConnection)
 {
-	IMG_HANDLE hDevNodeInt = NULL;
 	IMG_HANDLE hPrivDataInt = NULL;
 
 
 
 
 
-
-
-				{
-					/* Look up the address from the handle */
-					psRGXEnableBreakpointOUT->eError =
-						PVRSRVLookupHandle(psConnection->psHandleBase,
-											(void **) &hDevNodeInt,
-											psRGXEnableBreakpointIN->hDevNode,
-											PVRSRV_HANDLE_TYPE_DEV_NODE);
-					if(psRGXEnableBreakpointOUT->eError != PVRSRV_OK)
-					{
-						goto RGXEnableBreakpoint_exit;
-					}
-				}
 
 
 				{
@@ -228,8 +181,7 @@ PVRSRVBridgeRGXEnableBreakpoint(IMG_UINT32 ui32DispatchTableEntry,
 
 
 	psRGXEnableBreakpointOUT->eError =
-		PVRSRVRGXEnableBreakpointKM(
-					hDevNodeInt,
+		PVRSRVRGXEnableBreakpointKM(psConnection, OSGetDevData(psConnection),
 					hPrivDataInt);
 
 
@@ -246,27 +198,12 @@ PVRSRVBridgeRGXDisableBreakpoint(IMG_UINT32 ui32DispatchTableEntry,
 					  PVRSRV_BRIDGE_OUT_RGXDISABLEBREAKPOINT *psRGXDisableBreakpointOUT,
 					 CONNECTION_DATA *psConnection)
 {
-	IMG_HANDLE hDevNodeInt = NULL;
 	IMG_HANDLE hPrivDataInt = NULL;
 
 
 
 
 
-
-
-				{
-					/* Look up the address from the handle */
-					psRGXDisableBreakpointOUT->eError =
-						PVRSRVLookupHandle(psConnection->psHandleBase,
-											(void **) &hDevNodeInt,
-											psRGXDisableBreakpointIN->hDevNode,
-											PVRSRV_HANDLE_TYPE_DEV_NODE);
-					if(psRGXDisableBreakpointOUT->eError != PVRSRV_OK)
-					{
-						goto RGXDisableBreakpoint_exit;
-					}
-				}
 
 
 				{
@@ -284,8 +221,7 @@ PVRSRVBridgeRGXDisableBreakpoint(IMG_UINT32 ui32DispatchTableEntry,
 
 
 	psRGXDisableBreakpointOUT->eError =
-		PVRSRVRGXDisableBreakpointKM(
-					hDevNodeInt,
+		PVRSRVRGXDisableBreakpointKM(psConnection, OSGetDevData(psConnection),
 					hPrivDataInt);
 
 
@@ -302,38 +238,21 @@ PVRSRVBridgeRGXOverallocateBPRegisters(IMG_UINT32 ui32DispatchTableEntry,
 					  PVRSRV_BRIDGE_OUT_RGXOVERALLOCATEBPREGISTERS *psRGXOverallocateBPRegistersOUT,
 					 CONNECTION_DATA *psConnection)
 {
-	IMG_HANDLE hDevNodeInt = NULL;
 
 
 
 
 
-
-
-				{
-					/* Look up the address from the handle */
-					psRGXOverallocateBPRegistersOUT->eError =
-						PVRSRVLookupHandle(psConnection->psHandleBase,
-											(void **) &hDevNodeInt,
-											psRGXOverallocateBPRegistersIN->hDevNode,
-											PVRSRV_HANDLE_TYPE_DEV_NODE);
-					if(psRGXOverallocateBPRegistersOUT->eError != PVRSRV_OK)
-					{
-						goto RGXOverallocateBPRegisters_exit;
-					}
-				}
 
 
 	psRGXOverallocateBPRegistersOUT->eError =
-		PVRSRVRGXOverallocateBPRegistersKM(
-					hDevNodeInt,
+		PVRSRVRGXOverallocateBPRegistersKM(psConnection, OSGetDevData(psConnection),
 					psRGXOverallocateBPRegistersIN->ui32TempRegs,
 					psRGXOverallocateBPRegistersIN->ui32SharedRegs);
 
 
 
 
-RGXOverallocateBPRegisters_exit:
 
 	return 0;
 }

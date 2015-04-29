@@ -64,7 +64,7 @@ IMG_INTERNAL PVRSRV_ERROR IMG_CALLCONV BridgeAllocSyncPrimitiveBlock(IMG_HANDLE 
 
 
 	eError =
-		PVRSRVAllocSyncPrimitiveBlockKM(IMG_NULL, (PVRSRV_DEVICE_NODE *)((void*) hBridge)
+		PVRSRVAllocSyncPrimitiveBlockKM(NULL, (PVRSRV_DEVICE_NODE *)((void*) hBridge)
 		,
 					&psSyncHandleInt,
 					pui32SyncPrimVAddr,
@@ -187,7 +187,7 @@ IMG_INTERNAL PVRSRV_ERROR IMG_CALLCONV BridgeServerSyncAlloc(IMG_HANDLE hBridge,
 
 
 	eError =
-		PVRSRVServerSyncAllocKM(IMG_NULL, (PVRSRV_DEVICE_NODE *)((void*) hBridge)
+		PVRSRVServerSyncAllocKM(NULL, (PVRSRV_DEVICE_NODE *)((void*) hBridge)
 		,
 					&psSyncHandleInt,
 					pui32SyncPrimVAddr,

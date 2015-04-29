@@ -180,22 +180,24 @@ PVRSRVDisconnectKM(void);
 PVRSRV_ERROR
 PVRSRVInitSrvDisconnectKM(CONNECTION_DATA *psConnection,
                           PVRSRV_DEVICE_NODE *psDeviceNode,
-							IMG_BOOL bInitSuccesful,
-							IMG_UINT32 ui32ClientBuildOptions);
+                          IMG_BOOL bInitSuccesful,
+                          IMG_UINT32 ui32ClientBuildOptions);
 
 PVRSRV_ERROR
 PVRSRVDumpDebugInfoKM(IMG_UINT32 ui32VerbLevel);
 
 PVRSRV_ERROR
-PVRSRVGetDevClockSpeedKM(PVRSRV_DEVICE_NODE *psDeviceNode,
-							IMG_PUINT32  pui32RGXClockSpeed);
+PVRSRVGetDevClockSpeedKM(CONNECTION_DATA * psConnection,
+                         PVRSRV_DEVICE_NODE *psDeviceNode,
+                         IMG_PUINT32  pui32RGXClockSpeed);
 
 PVRSRV_ERROR
 PVRSRVHWOpTimeoutKM(void);
 
 /* performs a SOFT_RESET on the given device node */
 PVRSRV_ERROR
-PVRSRVSoftResetKM(PVRSRV_DEVICE_NODE *psDeviceNode,
+PVRSRVSoftResetKM(CONNECTION_DATA * psConnection,
+                  PVRSRV_DEVICE_NODE *psDeviceNode,
                   IMG_UINT64 ui64ResetValue1,
                   IMG_UINT64 ui64ResetValue2);
 

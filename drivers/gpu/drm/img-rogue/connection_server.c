@@ -53,17 +53,6 @@ CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 #include "pdump_km.h"
 #include "lists.h"
 
-/* The bridge lock should be held while manipulating this list */
-CONNECTION_DATA *g_psDeferConnectionDataList = NULL;
-/* Variable used to hold in memory the timeout for the current time slice*/
-IMG_UINT64 gui64TimesliceLimit;
-/* Counter number of handle data freed during the current time slice */
-IMG_UINT32 gui32HandleDataFreeCounter = 0;
-
-static IMPLEMENT_LIST_INSERT(CONNECTION_DATA)
-static IMPLEMENT_LIST_REMOVE(CONNECTION_DATA)
-static IMPLEMENT_LIST_FOR_EACH_SAFE(CONNECTION_DATA)
-
 /* PID associated with Connection currently being purged by Cleanup thread */
 static IMG_PID gCurrentPurgeConnectionPid = 0;
 
@@ -90,7 +79,20 @@ static PVRSRV_ERROR ConnectionDataDestroy(CONNECTION_DATA *psConnection)
 	/* Free handle base for this connection */
 	if (psConnection->psHandleBase != NULL)
 	{
-		eError = PVRSRVFreeHandleBase(psConnection->psHandleBase);
+		PVRSRV_DATA *psPVRSRVData = PVRSRVGetPVRSRVData();
+		IMG_UINT64 ui64MaxBridgeTime;
+
+		if(psPVRSRVData->bUnload)
+		{
+			/* driver is unloading so do not allow the bridge lock to be released */
+			ui64MaxBridgeTime = 0;
+		}
+		else
+		{
+			ui64MaxBridgeTime = CONNECTION_DEFERRED_CLEANUP_TIMESLICE_NS;
+		}
+
+		eError = PVRSRVFreeHandleBase(psConnection->psHandleBase, ui64MaxBridgeTime);
 		if (eError != PVRSRV_OK)
 		{
 			if (eError != PVRSRV_ERROR_RETRY)
@@ -219,76 +221,58 @@ failure:
 	return eError;
 }
 
-void PVRSRVConnectionDisconnect(void *pvDataPtr)
+static PVRSRV_ERROR _CleanupThreadPurgeConnectionData(void *pvConnectionData)
 {
-	PVRSRV_DATA *psPVRSRVData = PVRSRVGetPVRSRVData();
-	CONNECTION_DATA *psConnectionData = pvDataPtr;
-	PVRSRV_ERROR eError;
+	PVRSRV_ERROR eErrorConnection, eErrorKernel;
+	CONNECTION_DATA *psConnectionData = pvConnectionData;
 
-	/* Defer always the release of the connection data */
-	List_CONNECTION_DATA_Insert(&g_psDeferConnectionDataList, psConnectionData);
-
-	/* Now signal clean up thread */
-	eError = OSEventObjectSignal(psPVRSRVData->hCleanupEventObject);
-	PVR_LOG_IF_ERROR(eError, "OSEventObjectSignal");
-
-}
-
-static void PurgeConnectionData(CONNECTION_DATA *psConnectionData)
-{
-	PVRSRV_ERROR eError;
+	OSAcquireBridgeLock();
 
 	gCurrentPurgeConnectionPid = psConnectionData->pid;
 
-	List_CONNECTION_DATA_Remove(psConnectionData);
-
-	eError = ConnectionDataDestroy(psConnectionData);
-	if (eError != PVRSRV_OK)
+	eErrorConnection = ConnectionDataDestroy(psConnectionData);
+	if (eErrorConnection != PVRSRV_OK)
 	{
-		if (eError == PVRSRV_ERROR_RETRY)
+		if (eErrorConnection == PVRSRV_ERROR_RETRY)
 		{
 			PVR_DPF((PVR_DBG_MESSAGE,
-				 "PurgeConnectionData: Failed to purge connection data %p "
+				 "_CleanupThreadPurgeConnectionData: Failed to purge connection data %p "
 				 "(deferring destruction)",
 				 psConnectionData));
-
-			List_CONNECTION_DATA_Insert(&g_psDeferConnectionDataList, psConnectionData);
 		}
 	}
 	else
 	{
 		PVR_DPF((PVR_DBG_MESSAGE,
-			 "PurgeConnectionData: Connection data %p deferred destruction finished",
+			 "_CleanupThreadPurgeConnectionData: Connection data %p deferred destruction finished",
 			 psConnectionData));
 	}
 
 	/* Check if possible resize the global handle base */
-	eError = PVRSRVPurgeHandles(KERNEL_HANDLE_BASE);
-	if (eError != PVRSRV_OK)
+	eErrorKernel = PVRSRVPurgeHandles(KERNEL_HANDLE_BASE);
+	if (eErrorKernel != PVRSRV_OK)
 	{
 		PVR_DPF((PVR_DBG_ERROR,
-			 "PVRSRVConnectionDisconnect: Purge of global handle pool failed (%d)",
-			 eError));
+			 "_CleanupThreadPurgeConnectionData: Purge of global handle pool failed (%d)",
+			 eErrorKernel));
 	}
 
 	gCurrentPurgeConnectionPid = 0;
 
+	OSReleaseBridgeLock();
+
+	return eErrorConnection;
 }
 
-IMG_BOOL PVRSRVConnectionPurgeDeferred(IMG_UINT64 ui64TimeSlice)
+void PVRSRVConnectionDisconnect(void *pvDataPtr)
 {
-	/* Set the time slice limit time */
-	gui64TimesliceLimit = ui64TimeSlice;
-	PVR_DPF((PVR_DBG_MESSAGE, "PVRSRVConnectionPurgeDeferred: set new time slice limit to %llu",
-	         gui64TimesliceLimit));
+	CONNECTION_DATA *psConnectionData = pvDataPtr;
 
-	/* Reset the counter for the handle data freed during the current time
-	 * slice */
-	gui32HandleDataFreeCounter = 0;
-
-	List_CONNECTION_DATA_ForEachSafe(g_psDeferConnectionDataList, PurgeConnectionData);
-
-	PVR_DPF_RETURN_VAL((g_psDeferConnectionDataList != NULL) ? IMG_FALSE : IMG_TRUE);
+	/* Defer the release of the connection data */
+	psConnectionData->sCleanupThreadFn.pfnFree = _CleanupThreadPurgeConnectionData;
+	psConnectionData->sCleanupThreadFn.pvData = psConnectionData;
+	psConnectionData->sCleanupThreadFn.ui32RetryCount = CLEANUP_THREAD_RETRY_COUNT_DEFAULT;
+	PVRSRVCleanupThreadAddWork(&psConnectionData->sCleanupThreadFn);
 }
 
 PVRSRV_ERROR PVRSRVConnectionInit(void)
@@ -298,74 +282,6 @@ PVRSRV_ERROR PVRSRVConnectionInit(void)
 
 PVRSRV_ERROR PVRSRVConnectionDeInit(void)
 {
-	if (g_psDeferConnectionDataList != NULL)
-	{
-		/* Useful to know how many connection data items are waiting at this point... */
-		CONNECTION_DATA *psConnectionData = g_psDeferConnectionDataList;
-		IMG_UINT32 uiDeferredCount = 0;
-
-		while (psConnectionData != NULL)
-		{
-			psConnectionData = psConnectionData->psNext;
-			uiDeferredCount++;
-		}
-
-		PVR_DPF((PVR_DBG_WARNING,
-			 "PVRSRVConnectionDeInit: %d connection data(s) waiting to be destroyed!",
-			 uiDeferredCount));
-
-		/* Attempt to free more resources... */
-		LOOP_UNTIL_TIMEOUT(MAX_HW_TIME_US)
-		{
-			/* Set it with 0 to avoid the release of the global lock during the
-			 * deInit phase*/
-			(void)PVRSRVConnectionPurgeDeferred(0);
-
-			/* If the driver is not in a okay state then don't try again... */
-			if (PVRSRVGetPVRSRVData()->eServicesState != PVRSRV_SERVICES_STATE_OK)
-			{
-				break;
-			}
-
-			/* Break out if we have freed them all... */
-			if (g_psDeferConnectionDataList == NULL)
-			{
-				break;
-			}
-
-			OSSleepms((MAX_HW_TIME_US / 1000) / 10);
-		} END_LOOP_UNTIL_TIMEOUT();
-
-		/* Once more for luck and then force the issue... */
-		(void)PVRSRVConnectionPurgeDeferred(0);
-
-		if (g_psDeferConnectionDataList != NULL)
-		{
-			psConnectionData = g_psDeferConnectionDataList;
-			uiDeferredCount = 0;
-
-			while (psConnectionData != NULL)
-			{
-				PVR_DPF((PVR_DBG_ERROR,
-					 "PVRSRVConnectionDeInit: "
-					 "Connection data %p has not been freed!",
-					 psConnectionData));
-
-				psConnectionData = psConnectionData->psNext;
-				uiDeferredCount++;
-			}
-
-			PVR_DPF((PVR_DBG_ERROR,
-				 "PVRSRVConnectionDeInit: "
-				 "%d connection data(s) still waiting!",
-				 uiDeferredCount));
-
-			PVR_ASSERT(0);
-
-			return PVRSRV_ERROR_PROCESSING_BLOCKED;
-		}
-	}
-
 	return PVRSRV_OK;
 }
 

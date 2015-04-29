@@ -70,6 +70,7 @@ CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 #include <linux/kthread.h>
 #include <asm/atomic.h>
 
+#include "log2.h"
 #include "osfunc.h"
 #include "img_types.h"
 #include "mm.h"
@@ -87,12 +88,17 @@ CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 #if defined(SUPPORT_SYSTEM_INTERRUPT_HANDLING)
 #include "syscommon.h"
 #endif
+#include "physmem_osmem_linux.h"
 
-#if defined(EMULATOR) || defined(VIRTUAL_PLATFORM)
+#if defined(VIRTUAL_PLATFORM)
+#define EVENT_OBJECT_TIMEOUT_MS         (120000)
+#else
+#if defined(EMULATOR)
 #define EVENT_OBJECT_TIMEOUT_MS		(2000)
 #else
 #define EVENT_OBJECT_TIMEOUT_MS		(100)
 #endif /* EMULATOR */
+#endif
 
 /* Fairly arbitrary sizes - hopefully enough for all bridge calls */
 #define PVRSRV_MAX_BRIDGE_IN_SIZE	0x2000
@@ -176,64 +182,76 @@ static inline IMG_BOOL vmap_from_pool(void *pvCPUVAddr)
 #endif	/* defined(CONFIG_GENERIC_ALLOCATOR) && defined(CONFIG_X86) && (LINUX_VERSION_CODE > KERNEL_VERSION(3,0,0))*/
 
 PVRSRV_ERROR OSMMUPxAlloc(PVRSRV_DEVICE_NODE *psDevNode, size_t uiSize,
-							Px_HANDLE *psMemHandle, IMG_DEV_PHYADDR *psDevPAddr)
+						  Px_HANDLE *psMemHandle, IMG_DEV_PHYADDR *psDevPAddr)
 {
 	IMG_CPU_PHYADDR sCpuPAddr;
 	struct page *psPage;
+	unsigned int log2NumPages = 0;
+	unsigned int numPages;
 
-	/*
-		Check that we're not doing multiple pages worth of
-		import as it's not supported a.t.m.
-	*/
-	PVR_ASSERT(uiSize == PAGE_SIZE);
+	/* Extract the minimum order to fit the allocation */
+	log2NumPages = OSGetOrder(uiSize);
+	/* Calculate the number of pages actually required */
+	numPages = (uiSize != 0) ? (1 << log2NumPages) : 0;
+	/* Adjusting the actual size */
+	uiSize = numPages * PAGE_SIZE;
 
-	psPage = alloc_page(GFP_KERNEL);
+	psPage = alloc_pages(GFP_KERNEL, log2NumPages);
 	if (psPage == NULL)
 	{
 		return PVRSRV_ERROR_OUT_OF_MEMORY;
 	}
 
-#if defined (CONFIG_X86)
+#if defined(CONFIG_X86)
 	{
 		void *pvPageVAddr = page_address(psPage);
 		int ret;
-		ret = set_memory_wc((unsigned long)pvPageVAddr, 1);
+		ret = set_memory_wc((unsigned long)pvPageVAddr, numPages);
 
 		if (ret)
 		{
-			__free_page(psPage);
+			__free_pages(psPage, log2NumPages);
 			return PVRSRV_ERROR_UNABLE_TO_SET_CACHE_MODE;
 		}
 	}
 #endif
 #if defined(CONFIG_ARM) || defined(CONFIG_ARM64) || defined (CONFIG_METAG)
 	{
+		IMG_UINT32 ui32Count;
 		IMG_CPU_PHYADDR sCPUPhysAddrStart, sCPUPhysAddrEnd;
-		void *pvPageVAddr = kmap(psPage);
+		void *pvPageVAddr;
 
-		sCPUPhysAddrStart.uiAddr = page_to_phys(psPage);
-		sCPUPhysAddrEnd.uiAddr = sCPUPhysAddrStart.uiAddr + PAGE_SIZE;
-
-		OSInvalidateCPUCacheRangeKM(pvPageVAddr,
+		for (ui32Count = 0; ui32Count < numPages; ui32Count++)
+		{
+			sCPUPhysAddrStart.uiAddr = page_to_phys(psPage + ui32Count);
+			sCPUPhysAddrEnd.uiAddr = sCPUPhysAddrStart.uiAddr + PAGE_SIZE;
+			pvPageVAddr = kmap(psPage + ui32Count);
+			OSInvalidateCPUCacheRangeKM(pvPageVAddr,
 									pvPageVAddr + PAGE_SIZE,
 									sCPUPhysAddrStart,
 									sCPUPhysAddrEnd);
+		}
 	}
 #endif
 
 	psMemHandle->u.pvHandle = psPage;
+	psMemHandle->uiSize = uiSize;
 	sCpuPAddr.uiAddr = page_to_phys(psPage);
 
+	/*
+	 * Even when more pages are allocated as base MMU object we still need one single physical address because
+	 * they are physically contiguous.
+	 */
 	PhysHeapCpuPAddrToDevPAddr(psDevNode->apsPhysHeap[PVRSRV_DEVICE_PHYS_HEAP_CPU_LOCAL], 1, psDevPAddr, &sCpuPAddr);
 
 #if defined(PVRSRV_ENABLE_PROCESS_STATS)
 #if !defined(PVRSRV_ENABLE_MEMORY_STATS)
-	    PVRSRVStatsIncrMemAllocStat(PVRSRV_MEM_ALLOC_TYPE_ALLOC_PAGES_PT_UMA, PAGE_SIZE);
+		PVRSRVStatsIncrMemAllocStat(PVRSRV_MEM_ALLOC_TYPE_ALLOC_PAGES_PT_UMA, uiSize);
 #else
 	PVRSRVStatsAddMemAllocRecord(PVRSRV_MEM_ALLOC_TYPE_ALLOC_PAGES_PT_UMA,
 								 psPage,
 								 sCpuPAddr,
-								 PAGE_SIZE,
+								 uiSize,
 								 NULL);
 #endif
 #endif
@@ -244,10 +262,11 @@ PVRSRV_ERROR OSMMUPxAlloc(PVRSRV_DEVICE_NODE *psDevNode, size_t uiSize,
 void OSMMUPxFree(PVRSRV_DEVICE_NODE *psDevNode, Px_HANDLE *psMemHandle)
 {
 	struct page *psPage = (struct page*) psMemHandle->u.pvHandle;
+	unsigned int order = OSGetOrder(psMemHandle->uiSize);
 
 #if defined(PVRSRV_ENABLE_PROCESS_STATS)
 #if !defined(PVRSRV_ENABLE_MEMORY_STATS)
-	    PVRSRVStatsDecrMemAllocStat(PVRSRV_MEM_ALLOC_TYPE_ALLOC_PAGES_PT_UMA, PAGE_SIZE);
+		PVRSRVStatsDecrMemAllocStat(PVRSRV_MEM_ALLOC_TYPE_ALLOC_PAGES_PT_UMA, psMemHandle->uiSize);
 #else
 	PVRSRVStatsRemoveMemAllocRecord(PVRSRV_MEM_ALLOC_TYPE_ALLOC_PAGES_PT_UMA, (IMG_UINT64)(uintptr_t)psPage);
 #endif
@@ -257,31 +276,45 @@ void OSMMUPxFree(PVRSRV_DEVICE_NODE *psDevNode, Px_HANDLE *psMemHandle)
 	{
 		void *pvPageVAddr;
 		int ret;
-
+		unsigned int numPages = (psMemHandle->uiSize != 0) ? (1 << order) : 0;
 		pvPageVAddr = page_address(psPage);
-		ret = set_memory_wb((unsigned long) pvPageVAddr, 1);
+		ret = set_memory_wb((unsigned long) pvPageVAddr, numPages);
 		if (ret)
 		{
 			PVR_DPF((PVR_DBG_ERROR, "%s: Failed to reset page attribute", __FUNCTION__));
 		}
 	}
 #endif
-	__free_page(psPage);
+	__free_pages(psPage, order);
+	psMemHandle->uiSize = 0;
 }
 
 PVRSRV_ERROR OSMMUPxMap(PVRSRV_DEVICE_NODE *psDevNode, Px_HANDLE *psMemHandle,
 						size_t uiSize, IMG_DEV_PHYADDR *psDevPAddr,
 						void **pvPtr)
 {
-	struct page **ppsPage = (struct page **) &psMemHandle->u.pvHandle;
+	struct page *psPage = (struct page *) psMemHandle->u.pvHandle;
+	size_t actualSize = psMemHandle->uiSize;
+	/* Calculate the number of pages to actually map in */
+	unsigned int numPages = ALIGN(actualSize, PAGE_SIZE) / PAGE_SIZE;
+	unsigned int i;
+	struct page *apsPage[numPages];
+	struct page **ppsPage = &(apsPage[0]);
 	uintptr_t uiCPUVAddr;
 	pgprot_t prot = PAGE_KERNEL;
+
+	PVR_UNREFERENCED_PARAMETER(uiSize);
 	PVR_UNREFERENCED_PARAMETER(psDevNode);
+
+	for (i = 0; i < numPages; i ++)
+	{
+		apsPage[i] = psPage + i;
+	}
 
 	prot = pgprot_writecombine(prot);
 
 #if defined(CONFIG_GENERIC_ALLOCATOR) && defined(CONFIG_X86) && (LINUX_VERSION_CODE > KERNEL_VERSION(3,0,0))
-	uiCPUVAddr = gen_pool_alloc(pvrsrv_pool_writecombine, PAGE_SIZE);
+	uiCPUVAddr = gen_pool_alloc(pvrsrv_pool_writecombine, actualSize);
 
 	if (uiCPUVAddr) {
 		int ret = 0;
@@ -289,14 +322,14 @@ PVRSRV_ERROR OSMMUPxMap(PVRSRV_DEVICE_NODE *psDevNode, Px_HANDLE *psMemHandle,
 
 		/* vmalloc and friends expect a guard page so we need to take that into account */
 		tmp_area.addr = (void *)uiCPUVAddr;
-		tmp_area.size =  2 * PAGE_SIZE;
+		tmp_area.size =  actualSize + PAGE_SIZE;
 #if (LINUX_VERSION_CODE > KERNEL_VERSION(3,17,0))
 		ret = map_vm_area(&tmp_area, prot, ppsPage);
 #else
 		ret = map_vm_area(&tmp_area, prot, & ppsPage);
 #endif
 		if (ret) {
-			gen_pool_free(pvrsrv_pool_writecombine, uiCPUVAddr, PAGE_SIZE);
+			gen_pool_free(pvrsrv_pool_writecombine, uiCPUVAddr, actualSize);
 			PVR_DPF((PVR_DBG_ERROR,
 					 "%s: Cannot map page to pool",
 					 __func__));
@@ -310,10 +343,10 @@ PVRSRV_ERROR OSMMUPxMap(PVRSRV_DEVICE_NODE *psDevNode, Px_HANDLE *psMemHandle,
 #endif	/* defined(CONFIG_GENERIC_ALLOCATOR) && defined(CONFIG_X86) && (LINUX_VERSION_CODE > KERNEL_VERSION(3,0,0)) */
 	{
 #if defined(PVRSRV_USE_VMAP_FOR_KERNEL_MAPPINGS)
-		uiCPUVAddr = (uintptr_t) vmap(ppsPage, 1, VM_READ | VM_WRITE, prot);
+		uiCPUVAddr = (uintptr_t) vmap(ppsPage, numPages, VM_READ | VM_WRITE, prot);
 #else
 		uiCPUVAddr = (uintptr_t) vm_map_ram(ppsPage,
-												1,
+											numPages,
 												-1,
 												prot);
 #endif
@@ -330,8 +363,7 @@ PVRSRV_ERROR OSMMUPxMap(PVRSRV_DEVICE_NODE *psDevNode, Px_HANDLE *psMemHandle,
 
 #if defined(PVRSRV_ENABLE_PROCESS_STATS)
 #if !defined(PVRSRV_ENABLE_MEMORY_STATS)
-	/* Mapping is done a page at a time */
-	PVRSRVStatsIncrMemAllocStat(PVRSRV_MEM_ALLOC_TYPE_VMAP_PT_UMA, PAGE_SIZE);
+	PVRSRVStatsIncrMemAllocStat(PVRSRV_MEM_ALLOC_TYPE_VMAP_PT_UMA, actualSize);
 #else
 	{
 		IMG_CPU_PHYADDR sCpuPAddr;
@@ -340,7 +372,7 @@ PVRSRV_ERROR OSMMUPxMap(PVRSRV_DEVICE_NODE *psDevNode, Px_HANDLE *psMemHandle,
 		PVRSRVStatsAddMemAllocRecord(PVRSRV_MEM_ALLOC_TYPE_VMAP_PT_UMA,
 									 (void *)uiCPUVAddr,
 									 sCpuPAddr,
-									 uiSize,
+									 actualSize,
 									 NULL);
 	}
 #endif
@@ -351,13 +383,13 @@ PVRSRV_ERROR OSMMUPxMap(PVRSRV_DEVICE_NODE *psDevNode, Px_HANDLE *psMemHandle,
 
 void OSMMUPxUnmap(PVRSRV_DEVICE_NODE *psDevNode, Px_HANDLE *psMemHandle, void *pvPtr)
 {
+	unsigned int numPages = ALIGN(psMemHandle->uiSize, PAGE_SIZE) / PAGE_SIZE;
+
 	PVR_UNREFERENCED_PARAMETER(psDevNode);
-	PVR_UNREFERENCED_PARAMETER(psMemHandle);
 
 #if defined(PVRSRV_ENABLE_PROCESS_STATS)
 #if !defined(PVRSRV_ENABLE_MEMORY_STATS)
-	/* Mapping is done a page at a time */
-	PVRSRVStatsDecrMemAllocStat(PVRSRV_MEM_ALLOC_TYPE_VMAP_PT_UMA, PAGE_SIZE);
+	PVRSRVStatsDecrMemAllocStat(PVRSRV_MEM_ALLOC_TYPE_VMAP_PT_UMA, psMemHandle->uiSize);
 #else
 	PVRSRVStatsRemoveMemAllocRecord(PVRSRV_MEM_ALLOC_TYPE_VMAP_PT_UMA, (IMG_UINT64)(uintptr_t)pvPtr);
 #endif
@@ -366,24 +398,30 @@ void OSMMUPxUnmap(PVRSRV_DEVICE_NODE *psDevNode, Px_HANDLE *psMemHandle, void *p
 #if defined(CONFIG_GENERIC_ALLOCATOR) && defined(CONFIG_X86) && (LINUX_VERSION_CODE > KERNEL_VERSION(3,0,0))
 	if (vmap_from_pool(pvPtr))
 	{
+		unsigned int i;
 		unsigned long addr = (unsigned long)pvPtr;
+		unsigned long addr_tmp = addr;
 
 		/* Flush the data cache */
-		flush_cache_vunmap(addr, addr + PAGE_SIZE);
+		flush_cache_vunmap(addr, addr + psMemHandle->uiSize);
 		/* Unmap the page */
-		unmap_kernel_range_noflush(addr, PAGE_SIZE);
+		unmap_kernel_range_noflush(addr, psMemHandle->uiSize);
 		/* Flush the TLB */
-		__flush_tlb_single(addr);
+		for (i = 0; i < numPages; i++, addr_tmp += PAGE_SIZE)
+		{
+			__flush_tlb_single(addr_tmp);
+		}
 		/* Free the page back to the pool */
-		gen_pool_free(pvrsrv_pool_writecombine, addr, PAGE_SIZE);
+		gen_pool_free(pvrsrv_pool_writecombine, addr, psMemHandle->uiSize);
 	}
 	else
 #endif	/* defined(CONFIG_GENERIC_ALLOCATOR) && defined(CONFIG_X86) && (LINUX_VERSION_CODE > KERNEL_VERSION(3,0,0)) */
 	{
 #if defined(PVRSRV_USE_VMAP_FOR_KERNEL_MAPPINGS)
 		vunmap(pvPtr);
+		PVR_UNREFERENCED_PARAMETER(numPages);
 #else
-		vm_unmap_ram(pvPtr, 1);
+		vm_unmap_ram(pvPtr, numPages);
 #endif
 	}
 }
@@ -604,6 +642,8 @@ PVRSRV_ERROR OSInitEnvData(void)
 	}
 #endif	/* defined(CONFIG_GENERIC_ALLOCATOR) && defined(CONFIG_X86) && (LINUX_VERSION_CODE > KERNEL_VERSION(3,0,0)) */
 
+	LinuxInitPagePool();
+
 	return PVRSRV_OK;
 }
 
@@ -616,6 +656,8 @@ PVRSRV_ERROR OSInitEnvData(void)
 */ /**************************************************************************/
 void OSDeInitEnvData(void)
 {
+
+	LinuxDeinitPagePool();
 
 #if defined(CONFIG_GENERIC_ALLOCATOR) && defined(CONFIG_X86) && (LINUX_VERSION_CODE > KERNEL_VERSION(3,0,0))
 	if (pvrsrv_pool_writecombine)
@@ -778,11 +820,11 @@ void OSSleepms(IMG_UINT32 ui32Timems)
 
 
 /*************************************************************************/ /*!
-@Function       OSGetCurrentProcessIDKM
+@Function       OSGetCurrentProcessID
 @Description    Returns ID of current process (thread group)
 @Return         ID of current process
 *****************************************************************************/
-INLINE IMG_PID OSGetCurrentProcessIDKM(void)
+INLINE IMG_PID OSGetCurrentProcessID(void)
 {
 	if (in_interrupt())
 	{
@@ -801,21 +843,21 @@ INLINE IMG_PID OSGetCurrentProcessIDKM(void)
 }
 
 /*************************************************************************/ /*!
-@Function       OSGetCurrentProcessNameKM
+@Function       OSGetCurrentProcessName
 @Description    gets name of current process
 @Return         process name
 *****************************************************************************/
-INLINE IMG_CHAR *OSGetCurrentProcessNameKM(void)
+INLINE IMG_CHAR *OSGetCurrentProcessName(void)
 {
 	return current->comm;
 }
 
 /*************************************************************************/ /*!
-@Function       OSGetCurrentThreadIDKM
+@Function       OSGetCurrentThreadID
 @Description    Returns ID for current thread
 @Return         ID of current thread
 *****************************************************************************/
-INLINE uintptr_t OSGetCurrentThreadIDKM(void)
+INLINE uintptr_t OSGetCurrentThreadID(void)
 {
 	if (in_interrupt())
 	{
@@ -832,7 +874,7 @@ INLINE uintptr_t OSGetCurrentThreadIDKM(void)
 *****************************************************************************/
 IMG_PID OSGetCurrentClientProcessIDKM(void)
 {
-	return OSGetCurrentProcessIDKM();
+	return OSGetCurrentProcessID();
 }
 
 /*************************************************************************/ /*!
@@ -842,7 +884,7 @@ IMG_PID OSGetCurrentClientProcessIDKM(void)
 *****************************************************************************/
 IMG_CHAR *OSGetCurrentClientProcessNameKM(void)
 {
-	return OSGetCurrentProcessNameKM();
+	return OSGetCurrentProcessName();
 }
 
 /*************************************************************************/ /*!
@@ -852,7 +894,7 @@ IMG_CHAR *OSGetCurrentClientProcessNameKM(void)
 *****************************************************************************/
 uintptr_t OSGetCurrentClientThreadIDKM(void)
 {
-	return OSGetCurrentThreadIDKM();
+	return OSGetCurrentThreadID();
 }
 /*************************************************************************/ /*!
 @Function       OSGetPageSize
@@ -883,6 +925,24 @@ size_t OSGetPageMask(void)
 {
 	return (OSGetPageSize()-1);
 }
+
+/*************************************************************************/ /*!
+@Function       OSGetOrder
+@Description    gets the minimum order to accommodate an allocation of uiSize bytes
+				returns 0 if uiSize == 0
+@Return         order
+*/ /**************************************************************************/
+unsigned int OSGetOrder(size_t uiSize)
+{
+	unsigned int order;
+	/* This code allocates the minimum power of two pages needed to
+	   accommodate the uiSize parameter.*/
+	uiSize = ALIGN(uiSize, OSGetPageSize());
+	/* Extract the minimum order to fit the allocation */
+	order = CeilLog2((unsigned int)(uiSize / (OSGetPageSize())));
+	return order;
+}
+
 
 #if !defined (SUPPORT_SYSTEM_INTERRUPT_HANDLING)
 typedef struct _LISR_DATA_ {
@@ -1217,11 +1277,11 @@ PVRSRV_ERROR OSScheduleMISR(IMG_HANDLE hMISRData)
 
 /* OS specific values for thread priority */
 const IMG_INT32 ai32OSPriorityValues[OS_THREAD_LAST_PRIORITY] = { -20, /* OS_THREAD_HIGHEST_PRIORITY */
-                                                                  -10, /* OS_THREAD_HIGH_PRIORITY */
-                                                                    0, /* OS_THREAD_NORMAL_PRIORITY */
-                                                                    9, /* OS_THREAD_LOW_PRIORITY */
-                                                                   19, /* OS_THREAD_LOWEST_PRIORITY */
-                                                                  -22};/* OS_THREAD_NOSET_PRIORITY */
+																  -10, /* OS_THREAD_HIGH_PRIORITY */
+																	0, /* OS_THREAD_NORMAL_PRIORITY */
+																	9, /* OS_THREAD_LOW_PRIORITY */
+																   19, /* OS_THREAD_LOWEST_PRIORITY */
+																  -22};/* OS_THREAD_NOSET_PRIORITY */
 
 typedef struct {
 	struct task_struct *kthread;
@@ -1260,10 +1320,10 @@ PVRSRV_ERROR OSThreadCreate(IMG_HANDLE *phThread,
 }
 
 PVRSRV_ERROR OSThreadCreatePriority(IMG_HANDLE *phThread,
-                                    IMG_CHAR *pszThreadName,
-                                    PFN_THREAD pfnThread,
-                                    void *hData,
-                                    OS_THREAD_LEVEL eThreadPriority)
+									IMG_CHAR *pszThreadName,
+									PFN_THREAD pfnThread,
+									void *hData,
+									OS_THREAD_LEVEL eThreadPriority)
 {
 	OSThreadData *psOSThreadData;
 	PVRSRV_ERROR eError;
@@ -1330,8 +1390,8 @@ void OSPanic(void)
  */ /**************************************************************************/
 void *
 OSMapPhysToLin(IMG_CPU_PHYADDR BasePAddr,
-               size_t ui32Bytes,
-               IMG_UINT32 ui32MappingFlags)
+			   size_t ui32Bytes,
+			   IMG_UINT32 ui32MappingFlags)
 {
 	void *pvIORemapCookie;
 
@@ -1422,9 +1482,9 @@ IMG_UINT64 OSReadHWReg64(void *pvLinRegBaseAddr,
 	OSReadHWRegBank
 */
 IMG_DEVMEM_SIZE_T OSReadHWRegBank(void *pvLinRegBaseAddr,
-                                  IMG_UINT32 ui32Offset,
-                                  IMG_UINT8 *pui8DstBuf,
-                                  IMG_DEVMEM_SIZE_T uiDstBufLen)
+								  IMG_UINT32 ui32Offset,
+								  IMG_UINT8 *pui8DstBuf,
+								  IMG_DEVMEM_SIZE_T uiDstBufLen)
 {
 #if !defined(NO_HARDWARE)
 	IMG_DEVMEM_SIZE_T uiCounter;
@@ -1829,8 +1889,8 @@ PVRSRV_ERROR OSEventObjectDestroy(IMG_HANDLE hEventObject)
  * EventObjectWaitTimeout()
  */
 static PVRSRV_ERROR EventObjectWaitTimeout(IMG_HANDLE hOSEventKM,
-                                           IMG_UINT32 uiTimeoutMs,
-                                           IMG_BOOL bHoldBridgeLock)
+										   IMG_UINT32 uiTimeoutMs,
+										   IMG_BOOL bHoldBridgeLock)
 {
     PVRSRV_ERROR eError;
 
@@ -2000,9 +2060,9 @@ IMG_BOOL OSProcHasPrivSrvInit(void)
 @Return   PVRSRV_ERROR  :
 */ /**************************************************************************/
 PVRSRV_ERROR OSCopyToUser(void *pvProcess,
-                          void *pvDest,
-                          const void *pvSrc,
-                          size_t ui32Bytes)
+						  void *pvDest,
+						  const void *pvSrc,
+						  size_t ui32Bytes)
 {
 	PVR_UNREFERENCED_PARAMETER(pvProcess);
 
@@ -2021,9 +2081,9 @@ PVRSRV_ERROR OSCopyToUser(void *pvProcess,
 @Return         PVRSRV_ERROR  :
 */ /**************************************************************************/
 PVRSRV_ERROR OSCopyFromUser(void *pvProcess,
-                            void *pvDest,
-                            const void *pvSrc,
-                            size_t ui32Bytes)
+							void *pvDest,
+							const void *pvSrc,
+							size_t ui32Bytes)
 {
 	PVR_UNREFERENCED_PARAMETER(pvProcess);
 
@@ -2156,76 +2216,83 @@ struct task_struct *OSGetBridgeLockOwner(void)
 
 
 /*************************************************************************/ /*!
-@Function       OSCreateStatisticEntry
-@Description    Create a statistic entry in the specified folder.
-@Input          pszName        String containing the name for the entry.
-@Input          pvFolder       Reference from OSCreateStatisticFolder() of the
-                               folder to create the entry in, or NULL for the
-                               root.
-@Input          pfnStatsPrint  Pointer to function that can be used to print the
-                               values of all the statistics.
-@Input          pvData         OS specific reference that can be used by
-                               pfnGetElement.
-@Return         Pointer void reference to the entry created, which can be
-                passed to OSRemoveStatisticEntry() to remove the entry.
+@Function		OSCreateStatisticEntry
+@Description	Create a statistic entry in the specified folder.
+@Input			pszName		   String containing the name for the entry.
+@Input			pvFolder	   Reference from OSCreateStatisticFolder() of the
+							   folder to create the entry in, or NULL for the
+							   root.
+@Input			pfnStatsPrint  Pointer to function that can be used to print the
+							   values of all the statistics.
+@Input			pfnIncMemRefCt Pointer to function that can be used to take a
+							   reference on the memory backing the statistic
+							   entry.
+@Input			pfnDecMemRefCt Pointer to function that can be used to drop a
+							   reference on the memory backing the statistic
+							   entry.
+@Input			pvData		   OS specific reference that can be used by
+							   pfnGetElement.
+@Return			Pointer void reference to the entry created, which can be
+				passed to OSRemoveStatisticEntry() to remove the entry.
 */ /**************************************************************************/
 void *OSCreateStatisticEntry(IMG_CHAR* pszName, void *pvFolder,
 							 OS_STATS_PRINT_FUNC* pfnStatsPrint,
+							 OS_INC_STATS_MEM_REFCOUNT_FUNC* pfnIncMemRefCt,
+							 OS_DEC_STATS_MEM_REFCOUNT_FUNC* pfnDecMemRefCt,
 							 void *pvData)
 {
-	return PVRDebugFSCreateStatisticEntry(pszName, pvFolder, pfnStatsPrint, pvData);
+	return (void *)PVRDebugFSCreateStatisticEntry(pszName, (PVR_DEBUGFS_DIR_DATA *)pvFolder, pfnStatsPrint, pfnIncMemRefCt, pfnDecMemRefCt, pvData);
 } /* OSCreateStatisticEntry */
 
 
 /*************************************************************************/ /*!
-@Function       OSRemoveStatisticEntry
-@Description    Removes a statistic entry.
-@Input          pvEntry  Pointer void reference to the entry created by
-                         OSCreateStatisticEntry().
+@Function		OSRemoveStatisticEntry
+@Description	Removes a statistic entry.
+@Input			pvEntry  Pointer void reference to the entry created by
+						 OSCreateStatisticEntry().
 */ /**************************************************************************/
 void OSRemoveStatisticEntry(void *pvEntry)
 {
-	PVRDebugFSRemoveStatisticEntry(pvEntry);
+	PVRDebugFSRemoveStatisticEntry((PVR_DEBUGFS_DRIVER_STAT *)pvEntry);
 } /* OSRemoveStatisticEntry */
 
 
 /*************************************************************************/ /*!
-@Function       OSCreateStatisticFolder
-@Description    Create a statistic folder to hold statistic entries.
-@Input          pszName   String containing the name for the folder.
-@Input          pvFolder  Reference from OSCreateStatisticFolder() of the folder
-                          to create the folder in, or NULL for the root.
-@Return         Pointer void reference to the folder created, which can be
-                passed to OSRemoveStatisticFolder() to remove the folder.
+@Function		OSCreateStatisticFolder
+@Description	Create a statistic folder to hold statistic entries.
+@Input			pszName   String containing the name for the folder.
+@Input			pvFolder  Reference from OSCreateStatisticFolder() of the folder
+						  to create the folder in, or NULL for the root.
+@Return			Pointer void reference to the folder created, which can be
+				passed to OSRemoveStatisticFolder() to remove the folder.
 */ /**************************************************************************/
 void *OSCreateStatisticFolder(IMG_CHAR *pszName, void *pvFolder)
 {
-	struct dentry *psDir;
+	PVR_DEBUGFS_DIR_DATA *psNewStatFolder = NULL;
 	int iResult;
 
-	iResult = PVRDebugFSCreateEntryDir(pszName, pvFolder, &psDir);
-
-	return (iResult == 0) ? psDir : NULL;
+	iResult = PVRDebugFSCreateEntryDir(pszName, (PVR_DEBUGFS_DIR_DATA *)pvFolder, &psNewStatFolder);
+	return (iResult == 0) ? (void *)psNewStatFolder : NULL;
 } /* OSCreateStatisticFolder */
 
 
 /*************************************************************************/ /*!
-@Function       OSRemoveStatisticFolder
-@Description    Removes a statistic folder.
-@Input          pvFolder  Reference from OSCreateStatisticFolder() of the
-                          folder that should be removed.
+@Function		OSRemoveStatisticFolder
+@Description	Removes a statistic folder.
+@Input			pvFolder  Reference from OSCreateStatisticFolder() of the
+						  folder that should be removed.
 */ /**************************************************************************/
 void OSRemoveStatisticFolder(void *pvFolder)
 {
-	PVRDebugFSRemoveEntryDir((struct dentry *)pvFolder);
+	PVRDebugFSRemoveEntryDir((PVR_DEBUGFS_DIR_DATA *)pvFolder);
 } /* OSRemoveStatisticFolder */
 
 
 /*************************************************************************/ /*!
-@Function       OSChangeSparseMemCPUAddrMap
+@Function		OSChangeSparseMemCPUAddrMap
 @Description    This function changes the CPU map of the underlying sparse
 				allocation.
-@return         PVRSRV_OK on success & error code on failure.
+@return			PVRSRV_OK on success & error code on failure.
 */ /**************************************************************************/
 PVRSRV_ERROR OSChangeSparseMemCPUAddrMap(void **psPageArray,
 		IMG_UINT64 sCpuVAddrBase,

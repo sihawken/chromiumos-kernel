@@ -230,9 +230,6 @@ struct _MMU_CONTEXT_
 	MMU_Levelx_INFO sBaseLevelInfo;
 };
 
-/* useful macros */
-/* units represented in a bitfield */
-#define UNITS_IN_BITFIELD(Mask, Shift)	((Mask >> Shift) + 1)
 
 #define MMU_BAD_PHYS_ADDR 0xbadbad00badULL
 static const IMG_DEV_PHYADDR gsBadDevPhyAddr = {MMU_BAD_PHYS_ADDR};
@@ -324,7 +321,7 @@ static IMG_UINT32 _CalcPDEIdx(IMG_DEV_VIRTADDR sDevVAddr,
 
 
 /*************************************************************************/ /*!
-@Function       _CalcPCEIdx
+@Function       _CalcPTEIdx
 
 @Description    Calculate the page entry index
 
@@ -345,7 +342,7 @@ static IMG_UINT32 _CalcPTEIdx(IMG_DEV_VIRTADDR sDevVAddr,
     IMG_UINT32 ui32RetVal;
 
     sTmpDevVAddr = sDevVAddr;
-
+    sTmpDevVAddr.uiAddr -= psDevVAddrConfig->uiOffsetInBytes;
 	if (bRoundUp)
 	{
         sTmpDevVAddr.uiAddr --;
@@ -721,8 +718,9 @@ static INLINE void _MMU_LogPxEDump(MMU_Levelx_INFO *psLevel, IMG_UINT32 ui32Inde
 
 
 static INLINE void _MMU_ConvertDevMemFlags(IMG_BOOL bInvalidate,
-										   PVRSRV_MEMALLOCFLAGS_T uiMappingFlags,
-										   MMU_PROTFLAGS_T *uiMMUProtFlags)
+                                           PVRSRV_MEMALLOCFLAGS_T uiMappingFlags,
+                                           MMU_PROTFLAGS_T *uiMMUProtFlags,
+                                           MMU_CONTEXT *psMMUContext)
 {
 	/* Do flag conversion between devmem flags and MMU generic flags */
 
@@ -758,6 +756,29 @@ static INLINE void _MMU_ConvertDevMemFlags(IMG_BOOL bInvalidate,
 		{
 			*uiMMUProtFlags |= MMU_PROTFLAGS_CACHE_COHERENT;
 		}
+#if defined(RGX_FEATURE_MIPS)
+		/*
+			If we are allocating on the MMU of the firmware processor, the cached/uncached attributes
+			must depend on the FIRMWARE_CACHED allocation flag.
+		 */
+		if (psMMUContext->psDevAttrs == psMMUContext->psDevNode->psFirmwareMMUDevAttrs)
+		{
+			if (uiMappingFlags & PVRSRV_MEMALLOCFLAG_DEVICE_FLAG(FIRMWARE_CACHED))
+			{
+				*uiMMUProtFlags |= MMU_PROTFLAGS_CACHED;
+			}
+			else
+			{
+				*uiMMUProtFlags &= ~MMU_PROTFLAGS_CACHED;
+
+			}
+			*uiMMUProtFlags &= ~MMU_PROTFLAGS_CACHE_COHERENT;
+		}
+#elif defined(RGX_FEATURE_META)
+		PVR_UNREFERENCED_PARAMETER(psMMUContext);
+#else
+#error ("Build Misconfiguration. A firmware processor must be defined")
+#endif
 	}
 	else
 	{
@@ -838,8 +859,9 @@ static PVRSRV_ERROR _PxMemAlloc(MMU_CONTEXT *psMMUContext,
 	PDumpMMUMalloc(psDevNode->pszMMUPxPDumpMemSpaceName,
                    eMMULevel,
                    &psMemDesc->sDevPAddr,
-                   uiBytes,
-                   uiAlign);
+                   uiBytes,    
+                   uiAlign,
+                   psMMUContext->psDevAttrs->eMMUType);
 	
 	PDumpMMUDumpPxEntries(eMMULevel,
 						  psDevNode->pszMMUPxPDumpMemSpaceName,
@@ -853,7 +875,9 @@ static PVRSRV_ERROR _PxMemAlloc(MMU_CONTEXT *psMMUContext,
 						  psConfig->uiAddrShift,
 						  psConfig->uiAddrMask,
 						  psConfig->uiProtMask,
-						  0);
+						  psConfig->uiValidEnMask,
+						  0,
+						  psMMUContext->psDevAttrs->eMMUType);
 #endif
 
 	/* unmap the memory from the CPU (may be a no-op) */
@@ -917,7 +941,7 @@ static void _PxMemFree(MMU_CONTEXT *psMMUContext,
 #if defined(PDUMP)
 	PDUMPCOMMENT("Free MMU object");
 	{
-		PDumpMMUFree(psDevNode->pszMMUPxPDumpMemSpaceName, eMMULevel, &psMemDesc->sDevPAddr);
+		PDumpMMUFree(psDevNode->pszMMUPxPDumpMemSpaceName, eMMULevel, &psMemDesc->sDevPAddr, psMMUContext->psDevAttrs->eMMUType);
 	}
 #else
 	PVR_UNREFERENCED_PARAMETER(eMMULevel);
@@ -993,7 +1017,9 @@ static PVRSRV_ERROR _SetupPTE(MMU_CONTEXT *psMMUContext,
 						  psConfig->uiAddrShift,
 						  psConfig->uiAddrMask,
 						  psConfig->uiProtMask,
-						  0);
+						  psConfig->uiValidEnMask,
+						  0,
+						  psMMUContext->psDevAttrs->eMMUType);
 #endif /*PDUMP*/
 
 	return PVRSRV_OK;
@@ -1171,7 +1197,9 @@ static PVRSRV_ERROR _SetupPxE(MMU_CONTEXT *psMMUContext,
 						  psConfig->uiAddrShift,
 						  psConfig->uiAddrMask,
 						  psConfig->uiProtMask,
-						  0);
+						  psConfig->uiValidEnMask,
+						  0,
+						  psMMUContext->psDevAttrs->eMMUType);
 #endif
 
 	psDevNode->pfnMMUCacheInvalidate(psDevNode, psMMUContext->hDevData,
@@ -1498,7 +1526,7 @@ static PVRSRV_ERROR _MMU_AllocLevel(MMU_CONTEXT *psMMUContext,
 					goto e0;
 				}
 
-				uiLog2PageSize = apsConfig[MMU_MAX_LEVEL-1]->uiLog2Align;
+				uiLog2PageSize = apsConfig[MMU_LEVEL_1]->uiLog2Align;
 				/* Wire up the entry */
 				eError = _SetupPxE(psMMUContext,
 									psLevel,
@@ -1745,8 +1773,7 @@ static void _MMU_GetLevelData(MMU_CONTEXT *psMMUContext,
 	{
 		auiStartArray[i] = _CalcPCEIdx(sDevVAddrStart, psDevVAddrConfig, IMG_FALSE);
 		auiEndArray[i] = _CalcPCEIdx(sDevVAddrEnd, psDevVAddrConfig, IMG_TRUE);
-		auiEntriesPerPx[i] = (IMG_UINT32)UNITS_IN_BITFIELD(psDevVAddrConfig->uiPCIndexMask,
-													psDevVAddrConfig->uiPCIndexShift);
+		auiEntriesPerPx[i] = psDevVAddrConfig->uiNumEntriesPC;
 		apsConfig[i] = psDevAttrs->psBaseConfig;
 		aeMMULevel[i] = MMU_LEVEL_3;
 		i++;
@@ -1756,8 +1783,7 @@ static void _MMU_GetLevelData(MMU_CONTEXT *psMMUContext,
 	{
 		auiStartArray[i] = _CalcPDEIdx(sDevVAddrStart, psDevVAddrConfig, IMG_FALSE);
 		auiEndArray[i] = _CalcPDEIdx(sDevVAddrEnd, psDevVAddrConfig, IMG_TRUE);
-		auiEntriesPerPx[i] = (IMG_UINT32)UNITS_IN_BITFIELD(psDevVAddrConfig->uiPDIndexMask,
-													psDevVAddrConfig->uiPDIndexShift);
+		auiEntriesPerPx[i] = psDevVAddrConfig->uiNumEntriesPD;
 		if (i == 0)
 		{
 			apsConfig[i] = psDevAttrs->psBaseConfig;
@@ -1789,8 +1815,9 @@ static void _MMU_GetLevelData(MMU_CONTEXT *psMMUContext,
 		*/
 		auiEndArray[i] = auiStartArray[i];
 	}
-	auiEntriesPerPx[i] = (IMG_UINT32)UNITS_IN_BITFIELD(psDevVAddrConfig->uiPTIndexMask,
-													psDevVAddrConfig->uiPTIndexShift);
+
+	auiEntriesPerPx[i] = psDevVAddrConfig->uiNumEntriesPT;
+
 	if (i == 0)
 	{
 		apsConfig[i] = psDevAttrs->psBaseConfig;
@@ -2077,10 +2104,10 @@ static INLINE void _MMU_PutPTConfig(MMU_CONTEXT *psMMUContext,
 */
 PVRSRV_ERROR
 MMU_ContextCreate(PVRSRV_DEVICE_NODE *psDevNode,
-                   MMU_CONTEXT **ppsMMUContext)
+                  MMU_CONTEXT **ppsMMUContext,
+                  MMU_DEVICEATTRIBS *psDevAttrs)
 {
 	MMU_CONTEXT *psMMUContext;
-	MMU_DEVICEATTRIBS *psDevAttrs;
 	const MMU_DEVVADDR_CONFIG *psDevVAddrConfig;
 	const MMU_PxE_CONFIG *psConfig;
 	MMU_PHYSMEM_CONTEXT *psCtx;
@@ -2089,28 +2116,27 @@ MMU_ContextCreate(PVRSRV_DEVICE_NODE *psDevNode,
 	IMG_CHAR sBuf[40];
 	PVRSRV_ERROR eError = PVRSRV_OK;
 
-	psDevAttrs = psDevNode->psMMUDevAttrs;
 	psConfig = psDevAttrs->psBaseConfig;
 	psDevVAddrConfig = psDevAttrs->psTopLevelDevVAddrConfig;
 
 	switch(psDevAttrs->eTopLevel)
 	{
-		case MMU_LEVEL_3:	ui32BaseObjects = TRUNCATE_64BITS_TO_32BITS(UNITS_IN_BITFIELD(psDevVAddrConfig->uiPCIndexMask,
-													psDevVAddrConfig->uiPCIndexShift));
-								break;
+		case MMU_LEVEL_3:
+			ui32BaseObjects = psDevVAddrConfig->uiNumEntriesPC;
+			break;
 
-		case MMU_LEVEL_2:	ui32BaseObjects = TRUNCATE_64BITS_TO_32BITS(UNITS_IN_BITFIELD(psDevVAddrConfig->uiPDIndexMask,
-													psDevVAddrConfig->uiPDIndexShift));
-								break;
+		case MMU_LEVEL_2:
+			ui32BaseObjects = psDevVAddrConfig->uiNumEntriesPD;
+			break;
 
-		case MMU_LEVEL_1:	ui32BaseObjects = TRUNCATE_64BITS_TO_32BITS(UNITS_IN_BITFIELD(psDevVAddrConfig->uiPTIndexMask,
-													psDevVAddrConfig->uiPTIndexShift));
-								break;
+		case MMU_LEVEL_1:
+			ui32BaseObjects = psDevVAddrConfig->uiNumEntriesPT;
+			break;
 
 		default:
-								PVR_DPF((PVR_DBG_ERROR, "MMU_ContextCreate: Invalid MMU config"));
-								eError = PVRSRV_ERROR_INVALID_PARAMS;
-								goto e0;
+			PVR_DPF((PVR_DBG_ERROR, "MMU_ContextCreate: Invalid MMU config"));
+			eError = PVRSRV_ERROR_INVALID_PARAMS;
+			goto e0;
 	}
 
 	/* Allocate the MMU context with the Level 1 Px info's */
@@ -2405,11 +2431,12 @@ MMU_MapPages(MMU_CONTEXT *psMMUContext,
 	PMR_Flags(psPMR, &uiMappingFlags);
 	/*Get the Page table level configuration */
 	_MMU_GetPTConfig(psMMUContext, (IMG_UINT32) uiLog2PageSize,
-	                 &psConfig, &hPriv, &psDevVAddrConfig);
+                         &psConfig, &hPriv, &psDevVAddrConfig);
 
 	_MMU_ConvertDevMemFlags(IMG_FALSE,
-							uiMappingFlags,
-	                        &uiMMUProtFlags);
+                                uiMappingFlags,
+                                &uiMMUProtFlags,
+                                psMMUContext);
 	/* Callback to get device specific protection flags */
 	if (psConfig->uiBytesPerEntry == 8)
 	{
@@ -2582,7 +2609,8 @@ MMU_UnmapPages (MMU_CONTEXT *psMMUContext,
 
 	_MMU_ConvertDevMemFlags(IMG_TRUE,
 	                        0,
-	                        &uiMMUProtFlags);
+                                &uiMMUProtFlags,
+                                psMMUContext);
 
 	/* Callback to get device specific protection flags */
 	if (psConfig->uiBytesPerEntry == 4)
@@ -2741,7 +2769,8 @@ MMU_MapPMR (MMU_CONTEXT *psMMUContext,
 
 	_MMU_ConvertDevMemFlags(IMG_FALSE,
 	                        uiMappingFlags,
-	                        &uiMMUProtFlags);
+                                &uiMMUProtFlags,
+                                psMMUContext);
 
 	/* Callback to get device specific protection flags */
 
@@ -3060,7 +3089,9 @@ MMU_ChangeValidity(MMU_CONTEXT *psMMUContext,
 							  psConfig->uiAddrShift,
 							  psConfig->uiAddrMask,
 							  psConfig->uiProtMask,
-							  0);
+							  psConfig->uiValidEnMask,
+							  0,
+							  psMMUContext->psDevAttrs->eMMUType);
 #endif /*PDUMP*/
 
 		sDevVAddr.uiAddr += uiPageSize;
@@ -3498,9 +3529,9 @@ PVRSRV_ERROR MMU_AcquirePDumpMMUContext(MMU_CONTEXT *psMMUContext,
 	if (!psMMUContext->ui32PDumpContextIDRefCount)
 	{
 		PDUMP_MMU_ALLOC_MMUCONTEXT(psDevId->pszPDumpDevName,
-									psMMUContext->sBaseLevelInfo.sMemDesc.sDevPAddr,
-									psMMUContext->psDevAttrs->eMMUType,
-									&psMMUContext->uiPDumpContextID);
+                                           psMMUContext->sBaseLevelInfo.sMemDesc.sDevPAddr,
+                                           psMMUContext->psDevAttrs->eMMUType,
+                                           &psMMUContext->uiPDumpContextID);
 	}
 
 	psMMUContext->ui32PDumpContextIDRefCount++;

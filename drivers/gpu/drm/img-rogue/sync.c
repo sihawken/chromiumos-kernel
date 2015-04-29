@@ -108,6 +108,10 @@ typedef struct _SYNC_OP_COOKIE_
 	IMG_UINT32              *paui32ServerFlags;
 } SYNC_OP_COOKIE;
 
+/* forward declaration */
+static void
+_SyncPrimSetValue(SYNC_PRIM *psSyncInt, IMG_UINT32 ui32Value);
+
 /*
 	Internal interfaces for management of synchronisation block memory
 */
@@ -325,6 +329,27 @@ static void SyncPrimLocalFree(SYNC_PRIM *psSyncInt)
 	SYNC_PRIM_CONTEXT *psContext;
 
 	PVR_ASSERT(psSyncInt->eType == SYNC_PRIM_TYPE_LOCAL);
+	PVR_ASSERT(0 == OSAtomicRead(&psSyncInt->u.sLocal.hRefCount));
+
+#if defined(PVRSRV_ENABLE_FULL_SYNC_TRACKING)
+	{
+		PVRSRV_ERROR eError;
+		/* remove this sync record */
+		eError = BridgeSyncRecordRemoveByHandle(
+						psSyncInt->u.sLocal.psSyncBlock->psContext->hDevConnection,
+						psSyncInt->u.sLocal.hRecord);
+		PVR_ASSERT(PVRSRV_OK == eError);
+	}
+#endif
+	/* reset the sync prim value as it is freed.
+	 * this guarantees the client sync allocated to the client will
+	 * have a value of zero and the client does not need to
+	 * explicitly initialise the sync value to zero.
+	 * the allocation of the backing memory for the sync prim block
+	 * is done with ZERO_ON_ALLOC so the memory is initially all zero.
+	 */
+	 _SyncPrimSetValue(psSyncInt, LOCAL_SYNC_PRIM_RESET_VALUE);
+
 	psSyncBlock = psSyncInt->u.sLocal.psSyncBlock;
 	psContext = psSyncBlock->psContext;
 
@@ -340,6 +365,34 @@ static void SyncPrimServerFree(SYNC_PRIM *psSyncInt)
 	if (eError != PVRSRV_OK)
 	{
 		PVR_DPF((PVR_DBG_ERROR, "SyncPrimServerFree failed"));
+	}
+}
+
+static void SyncPrimLocalUnref(SYNC_PRIM *psSyncInt)
+{
+	PVR_ASSERT(SYNC_PRIM_TYPE_LOCAL == psSyncInt->eType);
+
+	if (!OSAtomicRead(&psSyncInt->u.sLocal.hRefCount))
+	{
+		PVR_DPF((PVR_DBG_ERROR, "SyncPrimLocalUnref sync already freed"));
+	}
+	else if (0 == OSAtomicDecrement(&psSyncInt->u.sLocal.hRefCount))
+	{
+		SyncPrimLocalFree(psSyncInt);
+	}
+}
+
+static void SyncPrimLocalRef(SYNC_PRIM *psSyncInt)
+{
+	PVR_ASSERT(SYNC_PRIM_TYPE_LOCAL == psSyncInt->eType);
+
+	if (!OSAtomicRead(&psSyncInt->u.sLocal.hRefCount))
+	{
+		PVR_DPF((PVR_DBG_ERROR, "SyncPrimLocalRef sync use after free"));
+	}
+	else
+	{
+		OSAtomicIncrement(&psSyncInt->u.sLocal.hRefCount);
 	}
 }
 
@@ -401,9 +454,7 @@ static SYNC_BLOCK_LIST *_SyncPrimBlockListCreate(void)
 {
 	SYNC_BLOCK_LIST *psBlockList;
 
-	psBlockList = OSAllocMem(sizeof(SYNC_BLOCK_LIST) +
-								(sizeof(SYNC_PRIM_BLOCK *)
-								* SYNC_BLOCK_LIST_CHUNCK_SIZE));
+	psBlockList = OSAllocMem(sizeof(SYNC_BLOCK_LIST));
 	if (!psBlockList)
 	{
 		return NULL;
@@ -447,20 +498,17 @@ static PVRSRV_ERROR _SyncPrimBlockListAdd(SYNC_BLOCK_LIST *psBlockList,
 		SYNC_PRIM_BLOCK	**papsNewSyncPrimBlock;
 
 		papsNewSyncPrimBlock = OSAllocMem(sizeof(SYNC_PRIM_BLOCK *) *
-											(psBlockList->ui32BlockCount +
+											(psBlockList->ui32BlockListSize +
 											SYNC_BLOCK_LIST_CHUNCK_SIZE));
 		if (!papsNewSyncPrimBlock)
 		{
 			return PVRSRV_ERROR_OUT_OF_MEMORY;
 		}
 
-		OSMemSet(psBlockList->papsSyncPrimBlock,
-				 0,
-				 sizeof(SYNC_PRIM_BLOCK *) * psBlockList->ui32BlockListSize);
 		OSMemCopy(papsNewSyncPrimBlock,
 				  psBlockList->papsSyncPrimBlock,
 				  sizeof(SYNC_PRIM_CONTEXT *) *
-				  psBlockList->ui32BlockCount);
+				  psBlockList->ui32BlockListSize);
 
 		OSFreeMem(psBlockList->papsSyncPrimBlock);
 
@@ -675,9 +723,10 @@ IMG_INTERNAL void SyncPrimContextDestroy(PSYNC_PRIM_CONTEXT hSyncPrimContext)
 	OSFreeMem(psContext);
 }
 
-IMG_INTERNAL PVRSRV_ERROR SyncPrimAlloc(PSYNC_PRIM_CONTEXT hSyncPrimContext,
+static PVRSRV_ERROR _SyncPrimAlloc(PSYNC_PRIM_CONTEXT hSyncPrimContext,
 										PVRSRV_CLIENT_SYNC_PRIM **ppsSync,
-										const IMG_CHAR *pszClassName)
+										const IMG_CHAR *pszClassName,
+										IMG_BOOL bServerSync)
 {
 	SYNC_PRIM_CONTEXT *psContext = hSyncPrimContext;
 	SYNC_PRIM_BLOCK *psSyncBlock;
@@ -704,6 +753,7 @@ IMG_INTERNAL PVRSRV_ERROR SyncPrimAlloc(PSYNC_PRIM_CONTEXT hSyncPrimContext,
 		goto fail_raalloc;
 	}
 	psNewSync->eType = SYNC_PRIM_TYPE_LOCAL;
+	OSAtomicWrite(&psNewSync->u.sLocal.hRefCount, 1);
 	psNewSync->u.sLocal.uiSpanAddr = uiSpanAddr;
 	psNewSync->u.sLocal.psSyncBlock = psSyncBlock;
 	SyncPrimGetCPULinAddr(psNewSync);
@@ -730,16 +780,13 @@ IMG_INTERNAL PVRSRV_ERROR SyncPrimAlloc(PSYNC_PRIM_CONTEXT hSyncPrimContext,
 					psSyncBlock->hServerSyncPrimBlock,
 					psSyncBlock->ui32FirmwareAddr,
 					SyncPrimGetOffset(psNewSync),
-#if defined(__KERNEL__)
-					IMG_TRUE,
-#else
-					IMG_FALSE,
-#endif
+					bServerSync,
 					OSStringNLength(szClassName, SYNC_MAX_CLASS_NAME_LEN),
 					szClassName);
 	}
 #else
 	PVR_UNREFERENCED_PARAMETER(pszClassName);
+	PVR_UNREFERENCED_PARAMETER(bServerSync);
 #endif /* if defined(PVRSRV_ENABLE_FULL_SYNC_TRACKING) */
 
 	return PVRSRV_OK;
@@ -750,6 +797,28 @@ fail_alloc:
 	PVR_ASSERT(eError != PVRSRV_OK);
 
 	return eError;
+}
+
+#if defined(__KERNEL__)
+IMG_INTERNAL PVRSRV_ERROR SyncPrimAllocForServerSync(PSYNC_PRIM_CONTEXT hSyncPrimContext,
+										PVRSRV_CLIENT_SYNC_PRIM **ppsSync,
+										const IMG_CHAR *pszClassName)
+{
+	return _SyncPrimAlloc(hSyncPrimContext,
+					  ppsSync,
+					  pszClassName,
+					  IMG_TRUE);
+}
+#endif
+
+IMG_INTERNAL PVRSRV_ERROR SyncPrimAlloc(PSYNC_PRIM_CONTEXT hSyncPrimContext,
+										PVRSRV_CLIENT_SYNC_PRIM **ppsSync,
+										const IMG_CHAR *pszClassName)
+{
+	return _SyncPrimAlloc(hSyncPrimContext,
+					  ppsSync,
+					  pszClassName,
+					  IMG_FALSE);
 }
 
 static void
@@ -790,26 +859,7 @@ IMG_INTERNAL void SyncPrimFree(PVRSRV_CLIENT_SYNC_PRIM *psSync)
 
 	if (psSyncInt->eType == SYNC_PRIM_TYPE_LOCAL)
 	{
-		/* reset the sync prim value as it is freed.
-		 * this guarantees the client sync allocated to the client will
-		 * have a value of zero and the client does not need to
-		 * explicitly initialise the sync value to zero.
-		 * the allocation of the backing memory for the sync prim block
-		 * is done with ZERO_ON_ALLOC so the memory is initially all zero.
-		 */
-		 _SyncPrimSetValue(psSyncInt, LOCAL_SYNC_PRIM_RESET_VALUE);
-
-#if defined(PVRSRV_ENABLE_FULL_SYNC_TRACKING)
-		{
-			PVRSRV_ERROR eError;
-			/* remove this sync record */
-			eError = BridgeSyncRecordRemoveByHandle(
-							psSyncInt->u.sLocal.psSyncBlock->psContext->hDevConnection,
-							psSyncInt->u.sLocal.hRecord);
-			PVR_ASSERT(PVRSRV_OK == eError);
-		}
-#endif
-		SyncPrimLocalFree(psSyncInt);
+		SyncPrimLocalUnref(psSyncInt);
 	}
 	else if (psSyncInt->eType == SYNC_PRIM_TYPE_SERVER)
 	{
@@ -1211,6 +1261,19 @@ PVRSRV_ERROR SyncPrimOpCreate(IMG_UINT32 ui32SyncCount,
 		goto e2;
 	}
 
+	/* Increase the reference count on all referenced local sync prims
+	 * so that they cannot be freed until this Op is finished with
+	 */
+	for (i=0;i<ui32SyncCount;i++)
+	{
+		SYNC_PRIM *psSyncInt;
+		psSyncInt = IMG_CONTAINER_OF(papsSyncPrim[i], SYNC_PRIM, sCommon);
+		if (SYNC_PRIM_TYPE_LOCAL == psSyncInt->eType)
+		{
+			SyncPrimLocalRef(psSyncInt);
+		}
+	}
+
 	*ppsCookie = psNewCookie;
 	return PVRSRV_OK;
 
@@ -1348,6 +1411,20 @@ IMG_INTERNAL
 void SyncPrimOpDestroy(PSYNC_OP_COOKIE psCookie)
 {
 	PVRSRV_ERROR eError;
+	IMG_UINT32 i;
+
+	/* Decrease the reference count on all referenced local sync prims
+	 * so that they can be freed now this Op is finished with
+	 */
+	for (i=0;i<psCookie->ui32SyncCount;i++)
+	{
+		SYNC_PRIM *psSyncInt;
+		psSyncInt = IMG_CONTAINER_OF(psCookie->papsSyncPrim[i], SYNC_PRIM, sCommon);
+		if (SYNC_PRIM_TYPE_LOCAL == psSyncInt->eType)
+		{
+			SyncPrimLocalUnref(psSyncInt);
+		}
+	}
 
 	eError = BridgeSyncPrimOpDestroy(psCookie->hBridge,
 									 psCookie->hServerCookie);

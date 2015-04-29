@@ -52,6 +52,7 @@ CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 #include "rgx_hwperf_km.h"
 
 
+
 #define PVRSRV_BRIDGE_RGXHWPERF_CMD_FIRST			0
 #define PVRSRV_BRIDGE_RGXHWPERF_RGXCTRLHWPERF			PVRSRV_BRIDGE_RGXHWPERF_CMD_FIRST+0
 #define PVRSRV_BRIDGE_RGXHWPERF_RGXCONFIGENABLEHWPERFCOUNTERS			PVRSRV_BRIDGE_RGXHWPERF_CMD_FIRST+1
@@ -67,7 +68,6 @@ CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 /* Bridge in structure for RGXCtrlHWPerf */
 typedef struct PVRSRV_BRIDGE_IN_RGXCTRLHWPERF_TAG
 {
-	IMG_HANDLE hDevNode;
 	IMG_BOOL bToggle;
 	IMG_UINT64 ui64Mask;
 } __attribute__((packed)) PVRSRV_BRIDGE_IN_RGXCTRLHWPERF;
@@ -79,6 +79,8 @@ typedef struct PVRSRV_BRIDGE_OUT_RGXCTRLHWPERF_TAG
 	PVRSRV_ERROR eError;
 } __attribute__((packed)) PVRSRV_BRIDGE_OUT_RGXCTRLHWPERF;
 
+
+
 /*******************************************
             RGXConfigEnableHWPerfCounters          
  *******************************************/
@@ -86,7 +88,6 @@ typedef struct PVRSRV_BRIDGE_OUT_RGXCTRLHWPERF_TAG
 /* Bridge in structure for RGXConfigEnableHWPerfCounters */
 typedef struct PVRSRV_BRIDGE_IN_RGXCONFIGENABLEHWPERFCOUNTERS_TAG
 {
-	IMG_HANDLE hDevNode;
 	IMG_UINT32 ui32ArrayLen;
 	RGX_HWPERF_CONFIG_CNTBLK * psBlockConfigs;
 } __attribute__((packed)) PVRSRV_BRIDGE_IN_RGXCONFIGENABLEHWPERFCOUNTERS;
@@ -98,6 +99,8 @@ typedef struct PVRSRV_BRIDGE_OUT_RGXCONFIGENABLEHWPERFCOUNTERS_TAG
 	PVRSRV_ERROR eError;
 } __attribute__((packed)) PVRSRV_BRIDGE_OUT_RGXCONFIGENABLEHWPERFCOUNTERS;
 
+
+
 /*******************************************
             RGXCtrlHWPerfCounters          
  *******************************************/
@@ -105,7 +108,6 @@ typedef struct PVRSRV_BRIDGE_OUT_RGXCONFIGENABLEHWPERFCOUNTERS_TAG
 /* Bridge in structure for RGXCtrlHWPerfCounters */
 typedef struct PVRSRV_BRIDGE_IN_RGXCTRLHWPERFCOUNTERS_TAG
 {
-	IMG_HANDLE hDevNode;
 	IMG_BOOL bEnable;
 	IMG_UINT32 ui32ArrayLen;
 	IMG_UINT16 * pui16BlockIDs;
@@ -118,6 +120,8 @@ typedef struct PVRSRV_BRIDGE_OUT_RGXCTRLHWPERFCOUNTERS_TAG
 	PVRSRV_ERROR eError;
 } __attribute__((packed)) PVRSRV_BRIDGE_OUT_RGXCTRLHWPERFCOUNTERS;
 
+
+
 /*******************************************
             RGXConfigCustomCounters          
  *******************************************/
@@ -125,7 +129,6 @@ typedef struct PVRSRV_BRIDGE_OUT_RGXCTRLHWPERFCOUNTERS_TAG
 /* Bridge in structure for RGXConfigCustomCounters */
 typedef struct PVRSRV_BRIDGE_IN_RGXCONFIGCUSTOMCOUNTERS_TAG
 {
-	IMG_HANDLE hDevNode;
 	IMG_UINT16 ui16CustomBlockID;
 	IMG_UINT16 ui16NumCustomCounters;
 	IMG_UINT32 * pui32CustomCounterIDs;
@@ -137,5 +140,7 @@ typedef struct PVRSRV_BRIDGE_OUT_RGXCONFIGCUSTOMCOUNTERS_TAG
 {
 	PVRSRV_ERROR eError;
 } __attribute__((packed)) PVRSRV_BRIDGE_OUT_RGXCONFIGCUSTOMCOUNTERS;
+
+
 
 #endif /* COMMON_RGXHWPERF_BRIDGE_H */

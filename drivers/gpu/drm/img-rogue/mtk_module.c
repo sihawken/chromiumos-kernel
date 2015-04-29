@@ -84,11 +84,7 @@ static struct dev_pm_ops powervr_dev_pm_ops = {
 };
 
 static const struct of_device_id mt_powervr_of_match[] = {
-#if defined(CONFIG_POWERVR_ROGUE_MT8135)
-	{ .compatible = "mediatek,mt8135-gpu", },
-#else
 	{ .compatible = "mediatek,mt8173-gpu", },
-#endif
 	{},
 };
 
@@ -172,7 +168,7 @@ void PVRSRVSystemDeInit(struct platform_device *pDevice)
 	PVRSRVDeInit(pDevice);
 
 #if (LINUX_VERSION_CODE < KERNEL_VERSION(3,2,0))
-	gpsPVRLDMDev = IMG_NULL;
+	gpsPVRLDMDev = NULL;
 #endif
 }
 
@@ -198,10 +194,8 @@ static int PVRSRVDriverProbe(struct platform_device *pDevice)
 	if (OSStringCompare(pDevice->name,DEVNAME) != 0)
 	{
 		result = MTKMFGGetClocks(pDevice);
-		if (result)
-		{
+		if (result != 0)
 			return result;
-		}
 	}
 
 	result = drm_platform_init(&sPVRDRMDriver, pDevice);

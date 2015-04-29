@@ -48,13 +48,14 @@ CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 #include "ra.h"
 #include "allocmem.h"
 #include "pmr.h"
-#include "dc_server.h"
 #include "pvrsrv.h"
 #include "pvrsrv_device.h"
 #include "pvr_debug.h"
 #include "sync.h"
 #include "sync_server.h"
 #include "devicemem.h"
+
+#include "log2.h"
 
 #include "pvrversion.h"
 
@@ -66,6 +67,7 @@ CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 #include "physmem_osmem.h"
 
 #include "tlintern.h"
+#include "htbserver.h"
 
 #if defined (SUPPORT_RGX)
 #include "rgxinit.h"
@@ -93,6 +95,10 @@ CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
 #if defined(PVR_DVFS)
 #include "pvr_dvfs_device.h"
+#endif
+
+#if defined(SUPPORT_DISPLAY_CLASS)
+#include "dc_server.h"
 #endif
 
 /*! Wait 100ms before retrying deferred clean-up again */
@@ -375,18 +381,139 @@ PVRSRV_ERROR IMG_CALLCONV PVRSRVEnumerateDevicesKM(IMG_UINT32 *pui32NumDevices,
 	return PVRSRV_OK;
 }
 
+/* Add work to the cleanup thread work list.
+ * The work item will be executed by the cleanup thread
+ */
+void PVRSRVCleanupThreadAddWork(PVRSRV_CLEANUP_THREAD_WORK *psData)
+{
+	PVRSRV_DATA *psPVRSRVData;
+	PVRSRV_ERROR eError;
+
+	psPVRSRVData = PVRSRVGetPVRSRVData();
+
+	PVR_ASSERT(psData != NULL);
+
+	if(psPVRSRVData->bUnload)
+	{
+		CLEANUP_THREAD_FN pfnFree = psData->pfnFree;
+
+		PVR_DPF((PVR_DBG_MESSAGE, "Cleanup thread has already quit: doing work immediately"));
+
+		eError = pfnFree(psData->pvData);
+
+		if(eError != PVRSRV_OK)
+		{
+			PVR_DPF((PVR_DBG_ERROR, "Failed to free resource "
+						"(callback " IMG_PFN_FMTSPEC "). "
+						"Immediate free will not be retried.",
+						pfnFree));
+		}
+	}
+	else
+	{
+		/* add this work item to the list */
+		OSLockAcquire(psPVRSRVData->hCleanupThreadWorkListLock);
+		dllist_add_to_tail(&psPVRSRVData->sCleanupThreadWorkList, &psData->sNode);
+		OSLockRelease(psPVRSRVData->hCleanupThreadWorkListLock);
+
+		/* signal the cleanup thread to ensure this item gets processed */
+		eError = OSEventObjectSignal(psPVRSRVData->hCleanupEventObject);
+		PVR_LOG_IF_ERROR(eError, "OSEventObjectSignal");
+	}
+}
+
+/* Pop an item from the head of the cleanup thread work list */
+static INLINE DLLIST_NODE *_CleanupThreadWorkListPop(PVRSRV_DATA *psPVRSRVData)
+{
+	DLLIST_NODE *psNode;
+
+	OSLockAcquire(psPVRSRVData->hCleanupThreadWorkListLock);
+	psNode = dllist_get_next_node(&psPVRSRVData->sCleanupThreadWorkList);
+	if(psNode != NULL)
+	{
+		dllist_remove_node(psNode);
+	}
+	OSLockRelease(psPVRSRVData->hCleanupThreadWorkListLock);
+
+	return psNode;
+}
+
+/* Process the cleanup thread work list */
+static IMG_BOOL _CleanupThreadProcessWorkList(PVRSRV_DATA *psPVRSRVData)
+{
+	DLLIST_NODE *psNodeIter, *psNodeLast;
+	PVRSRV_ERROR eError;
+	IMG_BOOL bNeedRetry = IMG_FALSE;
+
+	/* any callback functions which return error will be
+	 * moved to the back of the list, and additional items can be added
+	 * to the list at any time so we ensure we only iterate from the
+	 * head of the list to the current tail (since the tail may always
+	 * be changing)
+	 */
+
+	OSLockAcquire(psPVRSRVData->hCleanupThreadWorkListLock);
+	psNodeLast = psPVRSRVData->sCleanupThreadWorkList.psPrevNode;
+	OSLockRelease(psPVRSRVData->hCleanupThreadWorkListLock);
+
+	do
+	{
+		PVRSRV_CLEANUP_THREAD_WORK *psData;
+
+		psNodeIter = _CleanupThreadWorkListPop(psPVRSRVData);
+
+		if(psNodeIter != NULL)
+		{
+			CLEANUP_THREAD_FN pfnFree;
+
+			psData = IMG_CONTAINER_OF(psNodeIter, PVRSRV_CLEANUP_THREAD_WORK, sNode);
+
+			/* get the function pointer address here so we have acess to it
+			 * in order to report the error in case of failure, without having
+			 * to depend on psData not having been freed
+			 */
+			pfnFree = psData->pfnFree;
+
+			eError = pfnFree(psData->pvData);
+
+			if(eError != PVRSRV_OK)
+			{
+				/* move to back of the list, if this item's
+				 * retry count hasn't hit zero.
+				 */
+				if(psData->ui32RetryCount-- > 0)
+				{
+					OSLockAcquire(psPVRSRVData->hCleanupThreadWorkListLock);
+					dllist_add_to_tail(&psPVRSRVData->sCleanupThreadWorkList, psNodeIter);
+					OSLockRelease(psPVRSRVData->hCleanupThreadWorkListLock);
+					bNeedRetry = IMG_TRUE;
+				}
+				else
+				{
+					PVR_DPF((PVR_DBG_ERROR, "Failed to free resource "
+								"(callback " IMG_PFN_FMTSPEC "). "
+								"Retry limit reached",
+								pfnFree));
+				}
+			}
+		}
+	} while((psNodeIter != NULL) && (psNodeIter != psNodeLast));
+
+	return bNeedRetry;
+}
+
 // #define CLEANUP_DPFL PVR_DBG_WARNING
 #define CLEANUP_DPFL    PVR_DBG_MESSAGE
 
 static void CleanupThread(void *pvData)
 {
 	PVRSRV_DATA *psPVRSRVData = pvData;
-	IMG_BOOL     bRetryCleanup = IMG_FALSE;
+	IMG_BOOL     bRetryWorkList = IMG_FALSE;
 	IMG_HANDLE	 hOSEvent;
 	PVRSRV_ERROR eRc;
 
 	/* Store the process id (pid) of the clean-up thread */
-	psPVRSRVData->cleanupThreadPid = OSGetCurrentProcessIDKM();
+	psPVRSRVData->cleanupThreadPid = OSGetCurrentProcessID();
 
 	PVR_DPF((CLEANUP_DPFL, "CleanupThread: thread starting... "));
 
@@ -395,6 +522,11 @@ static void CleanupThread(void *pvData)
 	 */
 	eRc = OSEventObjectOpen(psPVRSRVData->hCleanupEventObject, &hOSEvent);
 	PVR_ASSERT(eRc == PVRSRV_OK);
+
+	eRc = OSLockCreate(&psPVRSRVData->hCleanupThreadWorkListLock, LOCK_TYPE_PASSIVE);
+	PVR_ASSERT(eRc == PVRSRV_OK);
+
+	dllist_init(&psPVRSRVData->sCleanupThreadWorkList);
 
 	/* While the driver is in a good state and is not being unloaded
 	 * try to free any deferred items when signalled
@@ -407,7 +539,8 @@ static void CleanupThread(void *pvData)
 		 * to release all the resources before trying again.
 		 * Bridge lock re-acquired on our behalf before the wait call returns.
 		 */
-		eRc = OSEventObjectWaitTimeout(hOSEvent, (bRetryCleanup) ?
+		eRc = OSEventObjectWaitTimeout(hOSEvent,
+				bRetryWorkList ?
 				CLEANUP_THREAD_WAIT_RETRY_TIMEOUT :
 				CLEANUP_THREAD_WAIT_SLEEP_TIMEOUT);
 		if (eRc == PVRSRV_ERROR_TIMEOUT)
@@ -423,30 +556,16 @@ static void CleanupThread(void *pvData)
 			PVR_DPF((PVR_DBG_ERROR, "CleanupThread: wait error %d", eRc));
 		}
 
-		/* Acquire the bridge lock to protect the purge of the deferred
-		 * connections and to guarantee the consistency of g_psDeferConnectionDataList.
-		 * In order to avoid to block the system during the cleanup the lock is
-		 * released periodically when a time slice expires.
-		 */
-		OSAcquireBridgeLock();
-
-		/* Attempt to clean up all deferred connection data that may exist. If
-		 * resources still need cleanup on exit bRetryCleanup set to true.
-		 * Set the time slice limit to the current system time plus the default
-		 * size defined by the macro CONNECTION_DEFERRED_CLEANUP_TIMESLICE_NS
-		 */
-		bRetryCleanup = PVRSRVConnectionPurgeDeferred(OSClockns64() + CONNECTION_DEFERRED_CLEANUP_TIMESLICE_NS) ? IMG_FALSE : IMG_TRUE;
-
-		/* Release the bridge lock after the purge of the deferred connections */
-		OSReleaseBridgeLock();
+		bRetryWorkList = _CleanupThreadProcessWorkList(psPVRSRVData);
 	}
+
+	OSLockDestroy(psPVRSRVData->hCleanupThreadWorkListLock);
 
 	eRc = OSEventObjectClose(hOSEvent);
 	PVR_LOG_IF_ERROR(eRc, "OSEventObjectClose");
 
 	PVR_DPF((CLEANUP_DPFL, "CleanupThread: thread ending... "));
 }
-
 
 static void DevicesWatchdogThread(void *pvData)
 {
@@ -965,6 +1084,7 @@ void IMG_CALLCONV PVRSRVDeInit(void *hDevice)
 		PVR_DPF((PVR_DBG_ERROR,"PVRSRVInit: Failed to suspend DVFS"));
 	}
 #endif
+	HTBDeInit();
 
 	/* Clean up Transport Layer resources that remain. 
 	 * Done after RGX node clean up as HWPerf stream is destroyed during 
@@ -1073,17 +1193,15 @@ void IMG_CALLCONV PVRSRVDeInit(void *hDevice)
 PVRSRV_ERROR LMA_MMUPxAlloc(PVRSRV_DEVICE_NODE *psDevNode, size_t uiSize,
 							Px_HANDLE *psMemHandle, IMG_DEV_PHYADDR *psDevPAddr)
 {
-	IMG_BOOL bSuccess;
-	RA_BASE_T uiCardAddr;
-	RA_LENGTH_T uiActualSize;
-	RA_ARENA	*pArena=psDevNode->psLocalDevMemArena;
-
 #if defined(SUPPORT_GPUVIRT_VALIDATION)
 	IMG_UINT32  ui32OSid = 0;
 #endif
-
-	PVR_ASSERT((uiSize & OSGetPageMask()) == 0);
-
+	IMG_BOOL bSuccess;
+	RA_BASE_T uiCardAddr;
+	RA_LENGTH_T uiActualSize;
+	RA_ARENA *pArena=psDevNode->psLocalDevMemArena;
+	IMG_UINT32 ui32NumPages;
+	IMG_UINT32 ui32Log2NumPages = 0;
 #if defined(SUPPORT_GPUVIRT_VALIDATION)
 {
 	IMG_UINT32	ui32OSidReg = 0;
@@ -1095,6 +1213,13 @@ PVRSRV_ERROR LMA_MMUPxAlloc(PVRSRV_DEVICE_NODE *psDevNode, size_t uiSize,
 	pArena = psDevNode->psOSidSubArena[ui32OSid];
 }
 #endif
+
+	/* Extract the minimum order to fit the allocation */
+	ui32Log2NumPages = OSGetOrder(uiSize);
+	/* Calculate the number of pages actually required */
+	ui32NumPages = (uiSize != 0) ? (1 << ui32Log2NumPages) : 0;
+	/* Adjusting the actual size */
+	uiSize = ui32NumPages * OSGetPageSize();
 
 	bSuccess = RA_Alloc(pArena,
 						uiSize,
@@ -1119,8 +1244,7 @@ PVRSRV_ERROR LMA_MMUPxAlloc(PVRSRV_DEVICE_NODE *psDevNode, size_t uiSize,
 	{
 #if defined(PVRSRV_ENABLE_PROCESS_STATS)
 #if !defined(PVRSRV_ENABLE_MEMORY_STATS)
-	/* Allocation is done a page at a time */
-	PVRSRVStatsIncrMemAllocStat(PVRSRV_MEM_ALLOC_TYPE_ALLOC_PAGES_PT_LMA, OSGetPageSize());
+	PVRSRVStatsIncrMemAllocStat(PVRSRV_MEM_ALLOC_TYPE_ALLOC_PAGES_PT_LMA, uiSize);
 #else
 		IMG_CPU_PHYADDR	sCpuPAddr;
 		sCpuPAddr.uiAddr = psDevPAddr->uiAddr;
@@ -1128,10 +1252,11 @@ PVRSRV_ERROR LMA_MMUPxAlloc(PVRSRV_DEVICE_NODE *psDevNode, size_t uiSize,
 		PVRSRVStatsAddMemAllocRecord(PVRSRV_MEM_ALLOC_TYPE_ALLOC_PAGES_PT_LMA,
 															 NULL,
 															 sCpuPAddr,
-															 OSGetPageSize(),
+															 uiSize,
 															 NULL);
 #endif
 #endif
+		psMemHandle->uiSize = uiSize;
 		return PVRSRV_OK;
 	}
 	else
@@ -1144,13 +1269,12 @@ void LMA_MMUPxFree(PVRSRV_DEVICE_NODE *psDevNode, Px_HANDLE *psMemHandle)
 
 #if defined(PVRSRV_ENABLE_PROCESS_STATS)
 #if !defined(PVRSRV_ENABLE_MEMORY_STATS)
-	/* Allocation is done a page at a time */
-	PVRSRVStatsDecrMemAllocStat(PVRSRV_MEM_ALLOC_TYPE_ALLOC_PAGES_PT_LMA, OSGetPageSize());
+	PVRSRVStatsDecrMemAllocStat(PVRSRV_MEM_ALLOC_TYPE_ALLOC_PAGES_PT_LMA, psMemHandle->uiSize);
 #else
 		PVRSRVStatsRemoveMemAllocRecord(PVRSRV_MEM_ALLOC_TYPE_ALLOC_PAGES_PT_LMA, (IMG_UINT64)uiCardAddr);
 #endif
 #endif
-
+	psMemHandle->uiSize = 0;
 	RA_Free(psDevNode->psLocalDevMemArena, uiCardAddr);
 }
 
@@ -1164,7 +1288,7 @@ PVRSRV_ERROR LMA_MMUPxMap(PVRSRV_DEVICE_NODE *psDevNode, Px_HANDLE *psMemHandle,
 
 	PhysHeapDevPAddrToCpuPAddr(psDevNode->apsPhysHeap[PVRSRV_DEVICE_PHYS_HEAP_GPU_LOCAL], 1, &sCpuPAddr, psDevPAddr);
 	*pvPtr = OSMapPhysToLin(sCpuPAddr,
-							OSGetPageSize(),
+							psMemHandle->uiSize,
 							0);
 	if (*pvPtr == NULL)
 	{
@@ -1174,14 +1298,13 @@ PVRSRV_ERROR LMA_MMUPxMap(PVRSRV_DEVICE_NODE *psDevNode, Px_HANDLE *psMemHandle,
 	{
 #if defined(PVRSRV_ENABLE_PROCESS_STATS)
 #if !defined(PVRSRV_ENABLE_MEMORY_STATS)
-		/* Mapping is done a page at a time */
-		PVRSRVStatsIncrMemAllocStat(PVRSRV_MEM_ALLOC_TYPE_IOREMAP_PT_LMA, OSGetPageSize());
+		PVRSRVStatsIncrMemAllocStat(PVRSRV_MEM_ALLOC_TYPE_IOREMAP_PT_LMA, psMemHandle->uiSize);
 #else
 		{
 			PVRSRVStatsAddMemAllocRecord(PVRSRV_MEM_ALLOC_TYPE_IOREMAP_PT_LMA,
 										 *pvPtr,
 										 sCpuPAddr,
-										 uiSize,
+										 psMemHandle->uiSize,
 										 NULL);
 		}
 #endif
@@ -1198,14 +1321,13 @@ void LMA_MMUPxUnmap(PVRSRV_DEVICE_NODE *psDevNode, Px_HANDLE *psMemHandle,
 
 #if defined(PVRSRV_ENABLE_PROCESS_STATS)
 #if !defined(PVRSRV_ENABLE_MEMORY_STATS)
-		/* Mapping is done a page at a time */
-		PVRSRVStatsDecrMemAllocStat(PVRSRV_MEM_ALLOC_TYPE_IOREMAP_PT_LMA, OSGetPageSize());
+		PVRSRVStatsDecrMemAllocStat(PVRSRV_MEM_ALLOC_TYPE_IOREMAP_PT_LMA, psMemHandle->uiSize);
 #else
 	PVRSRVStatsRemoveMemAllocRecord(PVRSRV_MEM_ALLOC_TYPE_IOREMAP_PT_LMA, (IMG_UINT64)(uintptr_t)pvPtr);
 #endif
 #endif
 
-	OSUnMapPhysToLin(pvPtr, OSGetPageSize(), 0);
+	OSUnMapPhysToLin(pvPtr, psMemHandle->uiSize, 0);
 }
 
 #if defined(SUPPORT_GPUVIRT_VALIDATION)
@@ -2435,6 +2557,7 @@ static void _SysDebugRequestNotify(PVRSRV_DBGREQ_HANDLE hDebugRequestHandle, IMG
 	}
 
 	PVR_DUMPDEBUG_LOG(("DDK info: %s (%s) %s", PVRVERSION_STRING, PVR_BUILD_TYPE, PVR_BUILD_DIR));
+	PVR_DUMPDEBUG_LOG(("Time now: %015llu", OSClockus64()));
 
 	/* Services state */
 	switch (psPVRSRVData->eServicesState)
@@ -2711,10 +2834,13 @@ PVRSRV_ERROR GetNumBifTilingHeapConfigs(IMG_UINT32 *puiNumHeaps)
 /*
 	PVRSRVResetHWRLogsKM
 */
-PVRSRV_ERROR PVRSRVResetHWRLogsKM(PVRSRV_DEVICE_NODE *psDeviceNode)
+PVRSRV_ERROR PVRSRVResetHWRLogsKM(CONNECTION_DATA * psConnection,
+                                  PVRSRV_DEVICE_NODE *psDeviceNode)
 {
 	PVR_LOG(("User requested HWR logs reset"));
 
+	PVR_UNREFERENCED_PARAMETER(psConnection);
+	
 	if(psDeviceNode && psDeviceNode->pfnResetHWRLogs)
 	{
 		return psDeviceNode->pfnResetHWRLogs(psDeviceNode);

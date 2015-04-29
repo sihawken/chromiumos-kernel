@@ -70,16 +70,6 @@ extern "C" {
 #include "pdumpdefs.h"
 #include "lock_types.h"
 #include "pvr_debug.h"
-
-/* FIXME: Can't do this as dc_client includes services.h
-#include "dc_client.h"
-*/
-
-#if defined(LDDM)
-/* LDDM build needs to include this for the allocation structure */
-#include "umallocation.h"
-#endif
-
 #include "pvrsrv_device_types.h"
 
 /* The comment below is the front page for code-generated doxygen documentation */

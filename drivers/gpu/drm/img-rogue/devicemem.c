@@ -498,7 +498,7 @@ _UnpopulateContextFromBlueprint(struct _DEVMEM_CONTEXT_ *psCtx)
 IMG_INTERNAL PVRSRV_ERROR
 DevmemCreateContext(SHARED_DEV_CONNECTION hDevConnection,
                     DEVMEM_HEAPCFGID uiHeapBlueprintID,
-                    DEVMEM_CONTEXT **ppsCtxPtr)
+                   DEVMEM_CONTEXT **ppsCtxPtr)
 {
     PVRSRV_ERROR eError;
     DEVMEM_CONTEXT *psCtx;
@@ -506,7 +506,7 @@ DevmemCreateContext(SHARED_DEV_CONNECTION hDevConnection,
        context (specifically, for handling mapping to device MMU) */
     IMG_HANDLE hDevMemServerContext;
     IMG_HANDLE hPrivData;
-
+    IMG_BOOL bHeapCfgMetaId = (uiHeapBlueprintID == DEVMEM_HEAPCFG_META);
 
     if (ppsCtxPtr == NULL)
     {
@@ -527,8 +527,9 @@ DevmemCreateContext(SHARED_DEV_CONNECTION hDevConnection,
 
     /* Create (server-side) Device Memory context */
     eError = BridgeDevmemIntCtxCreate(psCtx->hDevConnection,
-                                   &hDevMemServerContext,
-                                   &hPrivData);
+                                      bHeapCfgMetaId,
+                                      &hDevMemServerContext,
+                                      &hPrivData);
     if (eError != PVRSRV_OK)
     {
         goto e1;

@@ -152,7 +152,16 @@ PVRSRV_ERROR PDumpGetFrameKM(CONNECTION_DATA *psConnection,
                                               const IMG_UINT64 ui64Value,
                                               const IMG_UINT32 ui32PDumpFlags);
 
+	PVRSRV_ERROR PDumpWriteVarSHRValueOp (const IMG_CHAR *pszInternalVariable,
+                                              const IMG_UINT64 ui64Value,
+                                              const IMG_UINT32 ui32PDumpFlags);
+
 	PVRSRV_ERROR PDumpInternalVarToReg32(IMG_CHAR *pszPDumpRegName,
+                                             IMG_UINT32	ui32Reg,
+                                             IMG_CHAR *pszInternalVar,
+                                             IMG_UINT32	ui32Flags);
+
+	PVRSRV_ERROR PDumpInternalVarToReg64(IMG_CHAR *pszPDumpRegName,
                                              IMG_UINT32	ui32Reg,
                                              IMG_CHAR *pszInternalVar,
                                              IMG_UINT32	ui32Flags);
@@ -164,10 +173,10 @@ PVRSRV_ERROR PDumpGetFrameKM(CONNECTION_DATA *psConnection,
                                           IMG_UINT32 ui32Flags);
 
 	PVRSRV_ERROR PDumpMemLabelToMem64(PMR *psPMRSource,
-									  PMR *psPMRDest,
-									  IMG_DEVMEM_OFFSET_T uiLogicalOffsetSource,
-									  IMG_DEVMEM_OFFSET_T uiLogicalOffsetDest,
-									  IMG_UINT32	ui32Flags);
+                                          PMR *psPMRDest,
+                                          IMG_DEVMEM_OFFSET_T uiLogicalOffsetSource,
+                                          IMG_DEVMEM_OFFSET_T uiLogicalOffsetDest,
+                                          IMG_UINT32	ui32Flags);
 
 	PVRSRV_ERROR PDumpRegLabelToMem32(IMG_CHAR *pszPDumpRegName,
                                           IMG_UINT32 ui32Reg,
@@ -180,6 +189,11 @@ PVRSRV_ERROR PDumpGetFrameKM(CONNECTION_DATA *psConnection,
 									  PMR *psPMR,
 									  IMG_DEVMEM_OFFSET_T uiLogicalOffset,
 									  IMG_UINT32 ui32Flags);
+
+	PVRSRV_ERROR PDumpRegLabelToInternalVar(IMG_CHAR *pszPDumpRegName,
+                                                IMG_UINT32 ui32Reg,
+                                                IMG_CHAR *pszInternalVar,
+                                                IMG_UINT32 ui32Flags);
 
 	PVRSRV_ERROR PDumpLDW(IMG_CHAR      *pcBuffer,
 	                      IMG_CHAR      *pszDevSpaceName,

@@ -47,6 +47,7 @@ CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
 #include "img_types.h"
 #include "handle.h"
+#include "pvrsrv_cleanup.h"
 
 /* Variable used to hold in memory the timeout for the current time slice*/
 extern IMG_UINT64 gui64TimesliceLimit;
@@ -77,6 +78,9 @@ typedef struct _CONNECTION_DATA_
 
 	IMG_HANDLE			hProcessStats;
 
+	/* Structure which is hooked into the cleanup thread work list */
+	PVRSRV_CLEANUP_THREAD_WORK sCleanupThreadFn;
+
 	/* List navigation for deferred freeing of connection data */
 	struct _CONNECTION_DATA_	**ppsThis;
 	struct _CONNECTION_DATA_	*psNext;
@@ -86,8 +90,6 @@ typedef struct _CONNECTION_DATA_
 
 PVRSRV_ERROR PVRSRVConnectionConnect(void **ppvPrivData, void *pvOSData);
 void PVRSRVConnectionDisconnect(void *pvPrivData);
-
-IMG_BOOL PVRSRVConnectionPurgeDeferred(IMG_UINT64 ui64TimeSlice);
 
 PVRSRV_ERROR PVRSRVConnectionInit(void);
 PVRSRV_ERROR PVRSRVConnectionDeInit(void);

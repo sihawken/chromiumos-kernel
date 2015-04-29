@@ -43,11 +43,8 @@ CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 */ /**************************************************************************/
 
 #if defined(SUPPORT_DRM)
-#include <drmP.h>
 #include "pvr_drm.h"
 #endif
-
-#if !defined(SUPPORT_DRM) || defined(PVR_DRM_USE_PRIME)
 
 #include "img_types.h"
 #include "pvr_debug.h"
@@ -63,6 +60,10 @@ CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 #include "physmem_dmabuf.h"
 #include "hash.h"
 #include "private_data.h"
+
+#if defined(SUPPORT_DRM)
+#include <drmP.h>
+#endif
 
 #if defined(PVR_RI_DEBUG)
 #include "ri_server.h"
@@ -732,4 +733,3 @@ fail_params:
 	return eError;
 }
 #endif /* #if defined(SUPPORT_DMABUF) */
-#endif /* !defined(SUPPORT_DRM) || defined(PVR_DRM_USE_PRIME) */

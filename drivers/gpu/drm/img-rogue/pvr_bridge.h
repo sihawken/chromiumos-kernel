@@ -83,6 +83,7 @@ extern "C" {
 #if defined(SUPPORT_SECURE_EXPORT)
 #include "common_smm_bridge.h"
 #endif
+#include "common_htbuffer_bridge.h"
 #include "common_pvrtl_bridge.h"
 #if defined(PVR_RI_DEBUG)
 #include "common_ri_bridge.h"
@@ -286,10 +287,15 @@ extern "C" {
 #define PVRSRV_BRIDGE_DEVICEMEMHISTORY_DISPATCH_LAST  (PVRSRV_BRIDGE_TUTILS_DISPATCH_LAST)
 #endif
 
+/*  19: Host Trace Buffer interface functions */
+#define PVRSRV_BRIDGE_HTBUFFER                 19UL
+#define PVRSRV_BRIDGE_HTBUFFER_DISPATCH_FIRST  (PVRSRV_BRIDGE_DEVICEMEMHISTORY_DISPATCH_LAST + 1)
+#define PVRSRV_BRIDGE_HTBUFFER_DISPATCH_LAST   (PVRSRV_BRIDGE_HTBUFFER_DISPATCH_FIRST + PVRSRV_BRIDGE_HTBUFFER_CMD_LAST)
+
 /* NB PVRSRV_BRIDGE_LAST below must be the last bridge group defined above (PVRSRV_BRIDGE_FEATURE) */
-#define PVRSRV_BRIDGE_LAST       			(PVRSRV_BRIDGE_DEVICEMEMHISTORY)
+#define PVRSRV_BRIDGE_LAST       			(PVRSRV_BRIDGE_HTBUFFER)
 /* NB PVRSRV_BRIDGE_DISPATCH LAST below must be the last dispatch entry defined above (PVRSRV_BRIDGE_FEATURE_DISPATCH_LAST) */
-#define PVRSRV_BRIDGE_DISPATCH_LAST			(PVRSRV_BRIDGE_DEVICEMEMHISTORY_DISPATCH_LAST)
+#define PVRSRV_BRIDGE_DISPATCH_LAST			(PVRSRV_BRIDGE_HTBUFFER_DISPATCH_LAST)
 
 
 /******************************************************************************

@@ -248,6 +248,7 @@ IMG_INTERNAL PVRSRV_ERROR IMG_CALLCONV BridgeDevmemIntUnpinInvalidate(IMG_HANDLE
 }
 
 IMG_INTERNAL PVRSRV_ERROR IMG_CALLCONV BridgeDevmemIntCtxCreate(IMG_HANDLE hBridge,
+								IMG_BOOL bbKernelMemoryCtx,
 								IMG_HANDLE *phDevMemServerContext,
 								IMG_HANDLE *phPrivData)
 {
@@ -257,8 +258,9 @@ IMG_INTERNAL PVRSRV_ERROR IMG_CALLCONV BridgeDevmemIntCtxCreate(IMG_HANDLE hBrid
 
 
 	eError =
-		DevmemIntCtxCreate(IMG_NULL, (PVRSRV_DEVICE_NODE *)((void*) hBridge)
+		DevmemIntCtxCreate(NULL, (PVRSRV_DEVICE_NODE *)((void*) hBridge)
 		,
+					bbKernelMemoryCtx,
 					&psDevMemServerContextInt,
 					&hPrivDataInt);
 
@@ -426,7 +428,7 @@ IMG_INTERNAL PVRSRV_ERROR IMG_CALLCONV BridgePhysmemNewRamBackedPMR(IMG_HANDLE h
 
 
 	eError =
-		PhysmemNewRamBackedPMR(IMG_NULL, (PVRSRV_DEVICE_NODE *)((void*) hBridge)
+		PhysmemNewRamBackedPMR(NULL, (PVRSRV_DEVICE_NODE *)((void*) hBridge)
 		,
 					uiSize,
 					uiChunkSize,
@@ -562,7 +564,7 @@ IMG_INTERNAL PVRSRV_ERROR IMG_CALLCONV BridgeHeapCfgHeapConfigCount(IMG_HANDLE h
 
 
 	eError =
-		HeapCfgHeapConfigCount(IMG_NULL, (PVRSRV_DEVICE_NODE *)((void*) hBridge)
+		HeapCfgHeapConfigCount(NULL, (PVRSRV_DEVICE_NODE *)((void*) hBridge)
 		,
 					pui32NumHeapConfigs);
 
@@ -577,7 +579,7 @@ IMG_INTERNAL PVRSRV_ERROR IMG_CALLCONV BridgeHeapCfgHeapCount(IMG_HANDLE hBridge
 
 
 	eError =
-		HeapCfgHeapCount(IMG_NULL, (PVRSRV_DEVICE_NODE *)((void*) hBridge)
+		HeapCfgHeapCount(NULL, (PVRSRV_DEVICE_NODE *)((void*) hBridge)
 		,
 					ui32HeapConfigIndex,
 					pui32NumHeaps);
@@ -594,7 +596,7 @@ IMG_INTERNAL PVRSRV_ERROR IMG_CALLCONV BridgeHeapCfgHeapConfigName(IMG_HANDLE hB
 
 
 	eError =
-		HeapCfgHeapConfigName(IMG_NULL, (PVRSRV_DEVICE_NODE *)((void*) hBridge)
+		HeapCfgHeapConfigName(NULL, (PVRSRV_DEVICE_NODE *)((void*) hBridge)
 		,
 					ui32HeapConfigIndex,
 					ui32HeapConfigNameBufSz,
@@ -616,7 +618,7 @@ IMG_INTERNAL PVRSRV_ERROR IMG_CALLCONV BridgeHeapCfgHeapDetails(IMG_HANDLE hBrid
 
 
 	eError =
-		HeapCfgHeapDetails(IMG_NULL, (PVRSRV_DEVICE_NODE *)((void*) hBridge)
+		HeapCfgHeapDetails(NULL, (PVRSRV_DEVICE_NODE *)((void*) hBridge)
 		,
 					ui32HeapConfigIndex,
 					ui32HeapIndex,

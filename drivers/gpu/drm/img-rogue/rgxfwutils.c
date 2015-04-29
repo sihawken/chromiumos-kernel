@@ -68,10 +68,13 @@ CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 #include "rgxccb.h"
 #include "rgxcompute.h"
 #include "rgxtransfer.h"
+#include "rgxpower.h"
 #if defined(RGX_FEATURE_RAY_TRACING)
 #include "rgxray.h"
 #endif
+#if defined(SUPPORT_DISPLAY_CLASS)
 #include "dc_server.h"
+#endif
 #include "rgxmem.h"
 #include "rgxta3d.h"
 #include "rgxutils.h"
@@ -95,16 +98,10 @@ CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 #endif
 
 /* Kernel CCB length */
-#define RGXFWIF_KCCB_TA_NUMCMDS_LOG2    (6)
-#define RGXFWIF_KCCB_3D_NUMCMDS_LOG2    (6)
-#define RGXFWIF_KCCB_2D_NUMCMDS_LOG2    (6)
-#define RGXFWIF_KCCB_CDM_NUMCMDS_LOG2   (6)
-#define RGXFWIF_KCCB_GP_NUMCMDS_LOG2    (6)
-#define RGXFWIF_KCCB_RTU_NUMCMDS_LOG2   (6)
-#define RGXFWIF_KCCB_SHG_NUMCMDS_LOG2   (6)
+#define RGXFWIF_KCCB_NUMCMDS_LOG2    (7)
 
 /* Firmware CCB length */
-#define RGXFWIF_FWCCB_NUMCMDS_LOG2      (5)
+#define RGXFWIF_FWCCB_NUMCMDS_LOG2   (5)
 
 #if defined(RGX_FEATURE_SLC_VIVT)
 static PVRSRV_ERROR _AllocateSLC3Fence(PVRSRV_RGXDEV_INFO* psDevInfo, RGXFWIF_INIT* psRGXFWInit)
@@ -660,50 +657,50 @@ RGXFWIF_CONTEXT_RESET_REASON FWCommonContextGetLastResetReason(RGX_SERVER_COMMON
 /*!
 *******************************************************************************
  @Function		RGXFreeKernelCCB
- @Description	Free a kernel CCB
+ @Description	Free the kernel CCB
  @Input			psDevInfo
- @Input			eKCCBType
  
  @Return		PVRSRV_ERROR
 ******************************************************************************/
-static void RGXFreeKernelCCB(PVRSRV_RGXDEV_INFO 	*psDevInfo,
-							 RGXFWIF_DM				eKCCBType)
+static void RGXFreeKernelCCB(PVRSRV_RGXDEV_INFO *psDevInfo)
 {
-	if (psDevInfo->apsKernelCCBMemDesc[eKCCBType] != NULL)
+	if (psDevInfo->psKernelCCBMemDesc != NULL)
 	{
-		if (psDevInfo->apsKernelCCB[eKCCBType] != NULL)
+		if (psDevInfo->psKernelCCB != NULL)
 		{
-			DevmemReleaseCpuVirtAddr(psDevInfo->apsKernelCCBMemDesc[eKCCBType]);
-			psDevInfo->apsKernelCCB[eKCCBType] = NULL;
+			DevmemReleaseCpuVirtAddr(psDevInfo->psKernelCCBMemDesc);
+			psDevInfo->psKernelCCB = NULL;
 		}
-		DevmemFwFree(psDevInfo->apsKernelCCBMemDesc[eKCCBType]);
-		psDevInfo->apsKernelCCBMemDesc[eKCCBType] = NULL;
+		DevmemFwFree(psDevInfo->psKernelCCBMemDesc);
+		psDevInfo->psKernelCCBMemDesc = NULL;
 	}
-	if (psDevInfo->apsKernelCCBCtlMemDesc[eKCCBType] != NULL)
+	if (psDevInfo->psKernelCCBCtlMemDesc != NULL)
 	{
-		if (psDevInfo->apsKernelCCBCtl[eKCCBType] != NULL)
+		if (psDevInfo->psKernelCCBCtl != NULL)
 		{
-			DevmemReleaseCpuVirtAddr(psDevInfo->apsKernelCCBCtlMemDesc[eKCCBType]);
-			psDevInfo->apsKernelCCBCtl[eKCCBType] = NULL;
+			DevmemReleaseCpuVirtAddr(psDevInfo->psKernelCCBCtlMemDesc);
+			psDevInfo->psKernelCCBCtl = NULL;
 		}
-		DevmemFwFree(psDevInfo->apsKernelCCBCtlMemDesc[eKCCBType]);
-		psDevInfo->apsKernelCCBCtlMemDesc[eKCCBType] = NULL;
+		DevmemFwFree(psDevInfo->psKernelCCBCtlMemDesc);
+		psDevInfo->psKernelCCBCtlMemDesc = NULL;
 	}
 }
 
 /*!
 *******************************************************************************
  @Function		RGXSetupKernelCCB
- @Description	Allocate and initialise a kernel CCB
+ @Description	Allocate and initialise the kernel CCB
  @Input			psDevInfo
+ @Input			psRGXFWInit
+ @Input			ui32NumCmdsLog2
+ @Input			ui32CmdSize
  
  @Return		PVRSRV_ERROR
 ******************************************************************************/
-static PVRSRV_ERROR RGXSetupKernelCCB(PVRSRV_RGXDEV_INFO 	*psDevInfo, 
-									  RGXFWIF_INIT			*psRGXFWInit,
-									  RGXFWIF_DM			eKCCBType,
-									  IMG_UINT32			ui32NumCmdsLog2,
-									  IMG_UINT32			ui32CmdSize)
+static PVRSRV_ERROR RGXSetupKernelCCB(PVRSRV_RGXDEV_INFO *psDevInfo,
+                                      RGXFWIF_INIT       *psRGXFWInit,
+                                      IMG_UINT32         ui32NumCmdsLog2,
+                                      IMG_UINT32         ui32CmdSize)
 {
 	PVRSRV_ERROR		eError;
 	RGXFWIF_CCB_CTL		*psKCCBCtl;
@@ -736,97 +733,90 @@ static PVRSRV_ERROR RGXSetupKernelCCB(PVRSRV_RGXDEV_INFO 	*psDevInfo,
 						 PVRSRV_MEMALLOCFLAG_ZERO_ON_ALLOC;
 
 	/*
-		Allocate memory for the kernel CCB control.
-	*/
-	PDUMPCOMMENT("Allocate memory for kernel CCB control %u", eKCCBType);
+	 * Allocate memory for the kernel CCB control.
+	 */
+	PDUMPCOMMENT("Allocate memory for kernel CCB control");
 	eError = DevmemFwAllocate(psDevInfo,
-							sizeof(RGXFWIF_CCB_CTL),
-							uiCCBCtlMemAllocFlags,
-							"FwKernelCCBControl",
-                            &psDevInfo->apsKernelCCBCtlMemDesc[eKCCBType]);
+	                          sizeof(RGXFWIF_CCB_CTL),
+	                          uiCCBCtlMemAllocFlags,
+	                          "FwKernelCCBControl",
+	                          &psDevInfo->psKernelCCBCtlMemDesc);
 
 	if (eError != PVRSRV_OK)
 	{
-		PVR_DPF((PVR_DBG_ERROR,"RGXSetupKernelCCB: Failed to allocate kernel CCB ctl %u (%u)",
-				eKCCBType, eError));
+		PVR_DPF((PVR_DBG_ERROR,"RGXSetupKernelCCB: Failed to allocate kernel CCB ctl (%u)", eError));
 		goto fail;
 	}
 
 	/*
-		Allocate memory for the kernel CCB.
-		(this will reference further command data in non-shared CCBs)
-	*/
-	PDUMPCOMMENT("Allocate memory for kernel CCB %u", eKCCBType);
+	 * Allocate memory for the kernel CCB.
+	 * (this will reference further command data in non-shared CCBs)
+	 */
+	PDUMPCOMMENT("Allocate memory for kernel CCB");
 	eError = DevmemFwAllocate(psDevInfo,
-							ui32kCCBSize * ui32CmdSize,
-							uiCCBMemAllocFlags,
-							"FwKernelCCB",
-                            &psDevInfo->apsKernelCCBMemDesc[eKCCBType]);
+	                          ui32kCCBSize * ui32CmdSize,
+	                          uiCCBMemAllocFlags,
+	                          "FwKernelCCB",
+	                          &psDevInfo->psKernelCCBMemDesc);
 
 	if (eError != PVRSRV_OK)
 	{
-		PVR_DPF((PVR_DBG_ERROR,"RGXSetupKernelCCB: Failed to allocate kernel CCB %u (%u)",
-				eKCCBType, eError));
+		PVR_DPF((PVR_DBG_ERROR,"RGXSetupKernelCCB: Failed to allocate kernel CCB (%u)", eError));
 		goto fail;
 	}
 
 	/*
-		Map the kernel CCB control to the kernel.
-	*/
-	eError = DevmemAcquireCpuVirtAddr(psDevInfo->apsKernelCCBCtlMemDesc[eKCCBType],
-                                      (void **)&psDevInfo->apsKernelCCBCtl[eKCCBType]);
+	 * Map the kernel CCB control to the kernel.
+	 */
+	eError = DevmemAcquireCpuVirtAddr(psDevInfo->psKernelCCBCtlMemDesc,
+                                      (void **)&psDevInfo->psKernelCCBCtl);
 	if (eError != PVRSRV_OK)
 	{
-		PVR_DPF((PVR_DBG_ERROR,"RGXSetupKernelCCB: Failed to acquire cpu kernel CCB Ctl %u (%u)",
-				eKCCBType, eError));
+		PVR_DPF((PVR_DBG_ERROR,"RGXSetupKernelCCB: Failed to acquire cpu kernel CCB Ctl (%u)", eError));
 		goto fail;
 	}
 
 	/*
-		Map the kernel CCB to the kernel.
-	*/
-	eError = DevmemAcquireCpuVirtAddr(psDevInfo->apsKernelCCBMemDesc[eKCCBType],
-                                      (void **)&psDevInfo->apsKernelCCB[eKCCBType]);
+	 * Map the kernel CCB to the kernel.
+	 */
+	eError = DevmemAcquireCpuVirtAddr(psDevInfo->psKernelCCBMemDesc,
+                                      (void **)&psDevInfo->psKernelCCB);
 	if (eError != PVRSRV_OK)
 	{
-		PVR_DPF((PVR_DBG_ERROR,"RGXSetupKernelCCB: Failed to acquire cpu kernel CCB %u (%u)",
-				eKCCBType, eError));
+		PVR_DPF((PVR_DBG_ERROR,"RGXSetupKernelCCB: Failed to acquire cpu kernel CCB (%u)", eError));
 		goto fail;
 	}
 
 	/*
 	 * Initialise the kernel CCB control.
 	 */
-	psKCCBCtl = psDevInfo->apsKernelCCBCtl[eKCCBType];
+	psKCCBCtl = psDevInfo->psKernelCCBCtl;
 	psKCCBCtl->ui32WriteOffset = 0;
 	psKCCBCtl->ui32ReadOffset = 0;
 	psKCCBCtl->ui32WrapMask = ui32kCCBSize - 1;
 	psKCCBCtl->ui32CmdSize = ui32CmdSize;
 
 	/*
-	 * Set-up RGXFWIfCtl pointers to access the kCCBs
+	 * Set-up RGXFWIfCtl pointers to access the kCCB
 	 */
-	RGXSetFirmwareAddress(&psRGXFWInit->psKernelCCBCtl[eKCCBType],
-						  psDevInfo->apsKernelCCBCtlMemDesc[eKCCBType],
-						  0, RFW_FWADDR_NOREF_FLAG);
+	RGXSetFirmwareAddress(&psRGXFWInit->psKernelCCBCtl,
+	                      psDevInfo->psKernelCCBCtlMemDesc,
+	                      0, RFW_FWADDR_NOREF_FLAG);
 
-	RGXSetFirmwareAddress(&psRGXFWInit->psKernelCCB[eKCCBType],
-						  psDevInfo->apsKernelCCBMemDesc[eKCCBType],
-						  0, RFW_FWADDR_NOREF_FLAG);
+	RGXSetFirmwareAddress(&psRGXFWInit->psKernelCCB,
+	                      psDevInfo->psKernelCCBMemDesc,
+	                      0, RFW_FWADDR_NOREF_FLAG);
 
 	/*
 	 * Pdump the kernel CCB control.
 	 */
-	PDUMPCOMMENT("Initialise kernel CCB ctl %d", eKCCBType);
-	DevmemPDumpLoadMem(psDevInfo->apsKernelCCBCtlMemDesc[eKCCBType],
-					   0,
-					   sizeof(RGXFWIF_CCB_CTL),
-					   0);
+	PDUMPCOMMENT("Initialise kernel CCB ctl");
+	DevmemPDumpLoadMem(psDevInfo->psKernelCCBCtlMemDesc, 0, sizeof(RGXFWIF_CCB_CTL), 0);
 
 	return PVRSRV_OK;
 
 fail:
-	RGXFreeKernelCCB(psDevInfo, eKCCBType);
+	RGXFreeKernelCCB(psDevInfo);
 
 	PVR_ASSERT(eError != PVRSRV_OK);
 	return eError;
@@ -835,9 +825,8 @@ fail:
 /*!
 *******************************************************************************
  @Function		RGXFreeFirmwareCCB
- @Description	Free a firmware CCB
+ @Description	Free the firmware CCB
  @Input			psDevInfo
- @Input			eFWCCBType
 
  @Return		PVRSRV_ERROR
 ******************************************************************************/
@@ -1211,6 +1200,136 @@ failFWHWBRN37200FindHeapByName:
 	return eError;
 }
 
+/*************************************************************************/ /*!
+@Function       RGXTraceBufferIsInitRequired
+
+@Description    Returns true if the firmware trace buffer is not allocated and
+		might be required by the firmware soon. Trace buffer allocated
+		on-demand to reduce RAM footprint on systems not needing
+		firmware trace.
+
+@Input          psDevInfo	 RGX device info
+
+@Return		IMG_BOOL	Whether on-demand allocation(s) is/are needed
+				or not
+*/ /**************************************************************************/
+INLINE IMG_BOOL RGXTraceBufferIsInitRequired(PVRSRV_RGXDEV_INFO *psDevInfo)
+{
+	RGXFWIF_TRACEBUF*  psTraceBufCtl = psDevInfo->psRGXFWIfTraceBuf;
+
+	/* The firmware expects a trace buffer only when: 
+	 *	- Logtype is "trace" AND
+	 *	- atleast one LogGroup is configured
+	 */
+	if((psDevInfo->psRGXFWIfTraceBufferMemDesc[0] == NULL)
+		&& (psTraceBufCtl->ui32LogType & RGXFWIF_LOG_TYPE_TRACE)
+		&& (psTraceBufCtl->ui32LogType & RGXFWIF_LOG_TYPE_GROUP_MASK))
+	{
+		return IMG_TRUE;
+	}
+
+	return IMG_FALSE;
+}
+
+/*************************************************************************/ /*!
+@Function       RGXTraceBufferInitOnDemandResources
+
+@Description    Allocates the firmware trace buffer required for dumping trace
+		info from the firmware.
+
+@Input          psDevInfo	 RGX device info
+
+@Return		PVRSRV_OK	If all went good, PVRSRV_ERROR otherwise.
+*/ /**************************************************************************/
+PVRSRV_ERROR RGXTraceBufferInitOnDemandResources(PVRSRV_RGXDEV_INFO *psDevInfo)
+{
+	RGXFWIF_TRACEBUF*  psTraceBufCtl = psDevInfo->psRGXFWIfTraceBuf;
+	DEVMEM_FLAGS_T     uiMemAllocFlags;
+	PVRSRV_ERROR       eError = PVRSRV_OK;
+	IMG_UINT32         ui32FwThreadNum;
+
+	uiMemAllocFlags = PVRSRV_MEMALLOCFLAG_DEVICE_FLAG(PMMETA_PROTECT) |
+				PVRSRV_MEMALLOCFLAG_GPU_READABLE |
+				PVRSRV_MEMALLOCFLAG_GPU_WRITEABLE |
+				PVRSRV_MEMALLOCFLAG_CPU_READABLE |
+				PVRSRV_MEMALLOCFLAG_KERNEL_CPU_MAPPABLE |
+				PVRSRV_MEMALLOCFLAG_UNCACHED |
+				PVRSRV_MEMALLOCFLAG_ZERO_ON_ALLOC;
+
+	for (ui32FwThreadNum = 0; ui32FwThreadNum < RGXFW_THREAD_NUM; ui32FwThreadNum++)
+	{
+		/* Ensure allocation API is only called when not already allocated */
+		PVR_ASSERT(psDevInfo->psRGXFWIfTraceBufferMemDesc[ui32FwThreadNum] == NULL);
+
+		PDUMPCOMMENT("Allocate rgxfw trace buffer(%u)", ui32FwThreadNum);
+		eError = DevmemFwAllocate(psDevInfo,
+						RGXFW_TRACE_BUFFER_SIZE * sizeof(*(psTraceBufCtl->sTraceBuf[ui32FwThreadNum].pui32TraceBuffer)),
+						uiMemAllocFlags,
+						"FwTraceBuffer",
+						&psDevInfo->psRGXFWIfTraceBufferMemDesc[ui32FwThreadNum]);
+		if (eError != PVRSRV_OK)
+		{
+			PVR_DPF((PVR_DBG_ERROR,"%s: Failed to allocate %zu bytes for fw trace buffer %u (Error code:%u)",
+					__FUNCTION__,
+					RGXFW_TRACE_BUFFER_SIZE * sizeof(*(psTraceBufCtl->sTraceBuf[ui32FwThreadNum].pui32TraceBuffer)),
+					ui32FwThreadNum,
+					eError));
+			goto fail;
+		}
+
+		/* Firmware address should not be already set */
+		PVR_ASSERT(psTraceBufCtl->sTraceBuf[ui32FwThreadNum].pui32RGXFWIfTraceBuffer.ui32Addr == 0x0);
+
+		/* for the FW to use this address when dumping in log (trace) buffer */
+		RGXSetFirmwareAddress(&psTraceBufCtl->sTraceBuf[ui32FwThreadNum].pui32RGXFWIfTraceBuffer,
+						psDevInfo->psRGXFWIfTraceBufferMemDesc[ui32FwThreadNum],
+						0, RFW_FWADDR_NOREF_FLAG);
+		/* Set an address for the host to be able to read fw trace buffer */
+		eError = DevmemAcquireCpuVirtAddr(psDevInfo->psRGXFWIfTraceBufferMemDesc[ui32FwThreadNum],
+								(void **)&psTraceBufCtl->sTraceBuf[ui32FwThreadNum].pui32TraceBuffer);
+		if (eError != PVRSRV_OK)
+		{
+			PVR_DPF((PVR_DBG_ERROR,"%s: Failed to acquire kernel tracebuf (%u) ctl (Error code: %u)",
+					__FUNCTION__, ui32FwThreadNum, eError));
+			goto fail;
+		}
+	}
+
+/* Just return error in-case of failures, clean-up would be handled by DeInit function */
+fail:
+	return eError;
+}
+
+/*************************************************************************/ /*!
+@Function       RGXTraceBufferDeinit
+
+@Description    Deinitilaizes all the allocations and references that are made
+		for the FW trace buffer(s)
+
+@Input          ppsDevInfo	 RGX device info
+@Return		void
+*/ /**************************************************************************/
+static void RGXTraceBufferDeinit(PVRSRV_RGXDEV_INFO *psDevInfo)
+{
+	RGXFWIF_TRACEBUF*  psTraceBufCtl = psDevInfo->psRGXFWIfTraceBuf;
+	IMG_UINT32 i;
+
+	for (i = 0; i < RGXFW_THREAD_NUM; i++)
+	{
+		if (psDevInfo->psRGXFWIfTraceBufferMemDesc[i])
+		{
+			if (psTraceBufCtl->sTraceBuf[i].pui32TraceBuffer != NULL)
+			{
+				DevmemReleaseCpuVirtAddr(psDevInfo->psRGXFWIfTraceBufferMemDesc[i]);
+				psTraceBufCtl->sTraceBuf[i].pui32TraceBuffer = NULL;
+			}
+
+			DevmemFwFree(psDevInfo->psRGXFWIfTraceBufferMemDesc[i]);
+			psDevInfo->psRGXFWIfTraceBufferMemDesc[i] = NULL;
+		}
+	}
+}
+
 /*!
 *******************************************************************************
 
@@ -1296,7 +1415,7 @@ PVRSRV_ERROR RGXSetupFirmware(PVRSRV_DEVICE_NODE	*psDeviceNode,
 						psDevInfo->psRGXFWIfInitMemDesc,
 						0, RFW_FWADDR_NOREF_FLAG);
 
-	/* FW Trace buffer */
+	/* FW trace control structure */
 	uiMemAllocFlags =	PVRSRV_MEMALLOCFLAG_DEVICE_FLAG(PMMETA_PROTECT) |
 						PVRSRV_MEMALLOCFLAG_GPU_READABLE |
 						PVRSRV_MEMALLOCFLAG_GPU_WRITEABLE |
@@ -1305,11 +1424,11 @@ PVRSRV_ERROR RGXSetupFirmware(PVRSRV_DEVICE_NODE	*psDeviceNode,
 						PVRSRV_MEMALLOCFLAG_UNCACHED |
 						PVRSRV_MEMALLOCFLAG_ZERO_ON_ALLOC;
 
-	PDUMPCOMMENT("Allocate rgxfw trace structure");
+	PDUMPCOMMENT("Allocate rgxfw trace control structure");
 	eError = DevmemFwAllocate(psDevInfo,
 							sizeof(RGXFWIF_TRACEBUF),
 							uiMemAllocFlags,
-							"FwTraceStructure",
+							"FwTraceCtlStruct",
 							&psDevInfo->psRGXFWIfTraceBufCtlMemDesc);
 
 	if (eError != PVRSRV_OK)
@@ -1333,65 +1452,32 @@ PVRSRV_ERROR RGXSetupFirmware(PVRSRV_DEVICE_NODE	*psDeviceNode,
 		goto fail;
 	}
 
-	/* Determine the size of the HWPerf FW buffer */
-	if (ui32HWPerfFWBufSizeKB > (RGXFW_HWPERF_L1_SIZE_MAX>>10))
+	/* Set initial firmware log type/group(s) */
+	if (ui32LogType & ~RGXFWIF_LOG_TYPE_MASK)
 	{
-		/* Size specified as a AppHint but it is too big */
-		PVR_DPF((PVR_DBG_WARNING,"RGXSetupFirmware: HWPerfFWBufSizeInKB value (%u) too big, using maximum (%u)",
-				ui32HWPerfFWBufSizeKB, RGXFW_HWPERF_L1_SIZE_MAX>>10));
-		psDevInfo->ui32RGXFWIfHWPerfBufSize = RGXFW_HWPERF_L1_SIZE_MAX;
-		
+		eError = PVRSRV_ERROR_INVALID_PARAMS;
+		PVR_DPF((PVR_DBG_ERROR,"RGXSetupFirmware: Invalid initial log type (0x%X)",ui32LogType));
+		goto fail;
 	}
-	else if (ui32HWPerfFWBufSizeKB > (RGXFW_HWPERF_L1_SIZE_MIN>>10))
+	psDevInfo->psRGXFWIfTraceBuf->ui32LogType = ui32LogType;
+
+#if defined (PDUMP)
+	/* When PDUMP is enabled, ALWAYS allocate on-demand trace buffer resource
+	 * (irrespective of loggroup(s) enabled), given that logtype/loggroups can
+	 * be set during PDump playback in logconfig, at any point of time */
+	eError = RGXTraceBufferInitOnDemandResources(psDevInfo);
+#else
+	/* Otherwise, allocate only if required */
+	if (RGXTraceBufferIsInitRequired(psDevInfo))
 	{
-		/* Size specified as in AppHint HWPerfFWBufSizeInKB */
-		PVR_DPF((PVR_DBG_WARNING,"RGXSetupFirmware: Using HWPerf FW buffer size of %u KB",
-				ui32HWPerfFWBufSizeKB));
-		psDevInfo->ui32RGXFWIfHWPerfBufSize = ui32HWPerfFWBufSizeKB<<10;
-	}
-	else if (ui32HWPerfFWBufSizeKB > 0)
-	{
-		/* Size specified as a AppHint but it is too small */
-		PVR_DPF((PVR_DBG_WARNING,"RGXSetupFirmware: HWPerfFWBufSizeInKB value (%u) too small, using minimum (%u)",
-				ui32HWPerfFWBufSizeKB, RGXFW_HWPERF_L1_SIZE_MIN>>10));
-		psDevInfo->ui32RGXFWIfHWPerfBufSize = RGXFW_HWPERF_L1_SIZE_MIN;
+		eError = RGXTraceBufferInitOnDemandResources(psDevInfo);
 	}
 	else
 	{
-		/* 0 size implies AppHint not set or is set to zero,
-		 * use default size from driver constant. */
-		psDevInfo->ui32RGXFWIfHWPerfBufSize = RGXFW_HWPERF_L1_SIZE_DEFAULT;
+		eError = PVRSRV_OK;
 	}
-
-	/* Allocate HWPerf FW L1 buffer */
-	eError = DevmemFwAllocate(psDevInfo,
-							  psDevInfo->ui32RGXFWIfHWPerfBufSize+RGXFW_HWPERF_L1_PADDING_DEFAULT,
-							  uiMemAllocFlags,
-							  "FwHWPerfBuffer",
-							  &psDevInfo->psRGXFWIfHWPerfBufMemDesc);
-	
-	if (eError != PVRSRV_OK)
-	{
-		PVR_DPF((PVR_DBG_ERROR, "RGXSetupFirmware: Failed to allocate kernel fw hwperf buffer (%u)",
-				 eError));
-		goto fail;
-	}
-
-	/* Meta cached flag removed from this allocation as it was found
-	 * FW performance was better without it. */
-	RGXSetFirmwareAddress(&psRGXFWInit->pui8HWPerfBuf,
-						  psDevInfo->psRGXFWIfHWPerfBufMemDesc,
-						  0, RFW_FWADDR_NOREF_FLAG);
-
-	eError = DevmemAcquireCpuVirtAddr(psDevInfo->psRGXFWIfHWPerfBufMemDesc,
-									  (void**)&psDevInfo->psRGXFWIfHWPerfBuf);
-	if (eError != PVRSRV_OK)
-	{
-		PVR_DPF((PVR_DBG_ERROR, "RGXSetupFirmware: Failed to acquire kernel hwperf buffer (%u)",
-				 eError));
-		goto fail;
-	}
-
+#endif
+	PVR_LOGG_IF_ERROR(eError, "RGXTraceBufferInitOnDemandResources", fail);
 
 	uiMemAllocFlags =	PVRSRV_MEMALLOCFLAG_DEVICE_FLAG(PMMETA_PROTECT) |
 						PVRSRV_MEMALLOCFLAG_GPU_READABLE |
@@ -1463,36 +1549,7 @@ PVRSRV_ERROR RGXSetupFirmware(PVRSRV_DEVICE_NODE	*psDeviceNode,
 	}
 	OSMemSet(psDevInfo->psRGXFWIfHWRInfoBuf, 0, sizeof(RGXFWIF_HWRINFOBUF));
 
-	/* init HWPERF data */
-	psDevInfo->psRGXFWIfTraceBuf->ui32HWPerfRIdx = 0;
-	psDevInfo->psRGXFWIfTraceBuf->ui32HWPerfWIdx = 0;
-	psDevInfo->psRGXFWIfTraceBuf->ui32HWPerfWrapCount = 0;
-	psDevInfo->psRGXFWIfTraceBuf->ui32HWPerfSize = psDevInfo->ui32RGXFWIfHWPerfBufSize;
-	psRGXFWInit->ui64HWPerfFilter = ui64HWPerfFilter;
-	psRGXFWInit->bDisableFilterHWPerfCustomCounter = (ui32ConfigFlags & RGXFWIF_INICFG_HWP_DISABLE_FILTER) ? IMG_TRUE : IMG_FALSE;
-	psDevInfo->psRGXFWIfTraceBuf->ui32HWPerfUt = 0;
-	psDevInfo->psRGXFWIfTraceBuf->ui32HWPerfDropCount = 0;
-	psDevInfo->psRGXFWIfTraceBuf->ui32FirstDropOrdinal = 0;
-	psDevInfo->psRGXFWIfTraceBuf->ui32LastDropOrdinal = 0;
-	psDevInfo->psRGXFWIfTraceBuf->ui32PowMonEnergy = 0;
-
-	
-	/* Initialise the HWPerf module in the Rogue device driver.
-	 * May allocate host buffer if HWPerf enabled at driver load time.
-	 */
-	eError = RGXHWPerfInit(psDeviceNode, (ui32ConfigFlags & RGXFWIF_INICFG_HWPERF_EN));
-	PVR_LOGG_IF_ERROR(eError, "RGXHWPerfInit", fail);
-
-	/* Set initial log type */
-	if (ui32LogType & ~RGXFWIF_LOG_TYPE_MASK)
-	{
-		eError = PVRSRV_ERROR_INVALID_PARAMS;
-		PVR_DPF((PVR_DBG_ERROR,"RGXSetupFirmware: Invalid initial log type (0x%X)",ui32LogType));
-		goto fail;
-	}
-	psDevInfo->psRGXFWIfTraceBuf->ui32LogType = ui32LogType;
-
-	/* Allocate FW CB for GPU utilization */
+	/* Allocate shared buffer for GPU utilisation */
 	uiMemAllocFlags =	PVRSRV_MEMALLOCFLAG_DEVICE_FLAG(PMMETA_PROTECT) |
 						PVRSRV_MEMALLOCFLAG_GPU_READABLE |
 						PVRSRV_MEMALLOCFLAG_GPU_WRITEABLE |
@@ -1501,16 +1558,16 @@ PVRSRV_ERROR RGXSetupFirmware(PVRSRV_DEVICE_NODE	*psDeviceNode,
 						PVRSRV_MEMALLOCFLAG_UNCACHED |
 						PVRSRV_MEMALLOCFLAG_ZERO_ON_ALLOC;
 
-	PDUMPCOMMENT("Allocate rgxfw GPU utilization CB (FW)");
+	PDUMPCOMMENT("Allocate shared buffer for GPU utilisation");
 	eError = DevmemFwAllocate(psDevInfo,
 							sizeof(RGXFWIF_GPU_UTIL_FWCB),
 							uiMemAllocFlags,
-							"FwGPUUtilizationCB",
+							"FwGPUUtilisationBuffer",
 							&psDevInfo->psRGXFWIfGpuUtilFWCbCtlMemDesc);
 
 	if (eError != PVRSRV_OK)
 	{
-		PVR_DPF((PVR_DBG_ERROR,"RGXSetupFirmware: Failed to allocate %u bytes for GPU utilization FW CB ctl (%u)",
+		PVR_DPF((PVR_DBG_ERROR,"RGXSetupFirmware: Failed to allocate %u bytes for GPU utilisation buffer ctl (%u)",
 				(IMG_UINT32)sizeof(RGXFWIF_GPU_UTIL_FWCB),
 				eError));
 		goto fail;
@@ -1524,20 +1581,15 @@ PVRSRV_ERROR RGXSetupFirmware(PVRSRV_DEVICE_NODE	*psDeviceNode,
 									  (void **)&psDevInfo->psRGXFWIfGpuUtilFWCb);
 	if (eError != PVRSRV_OK)
 	{
-		PVR_DPF((PVR_DBG_ERROR,"RGXSetupFirmware: Failed to acquire kernel GPU utilization FW CB ctl (%u)",
+		PVR_DPF((PVR_DBG_ERROR,"RGXSetupFirmware: Failed to acquire kernel GPU utilisation buffer ctl (%u)",
 				eError));
 		goto fail;
 	}
 
-	/* Reset FW CB of GPU state transitions history */
-	/* Setting ui32LastGpuUtilState to idle lets the very first host power-on
-	 * entry in the FW CB to be recorded as an idle state rather than a reserved one
-	 * (which would be discarded by RGXGetGpuUtilStats() but we might need it) */
-	psDevInfo->psRGXFWIfGpuUtilFWCb->ui32LastGpuUtilState = RGXFWIF_GPU_UTIL_FWCB_STATE_IDLE;
-	psDevInfo->psRGXFWIfGpuUtilFWCb->ui32WriteOffset = 0;
-	psDevInfo->psRGXFWIfGpuUtilFWCb->ui32CurrentDVFSId = 0;
-	psDevInfo->psRGXFWIfGpuUtilFWCb->aui64CB[0] = RGXFWIF_GPU_UTIL_FWCB_RESERVED;
-	psDevInfo->psRGXFWIfGpuUtilFWCb->aui64CB[RGXFWIF_GPU_UTIL_FWCB_SIZE-1] = RGXFWIF_GPU_UTIL_FWCB_RESERVED;
+	/* Initialise GPU utilisation buffer */
+	psDevInfo->psRGXFWIfGpuUtilFWCb->ui64LastWord =
+	    RGXFWIF_GPU_UTIL_MAKE_WORD(OSClockns64(),RGXFWIF_GPU_UTIL_STATE_IDLE);
+
 
 	uiMemAllocFlags =	PVRSRV_MEMALLOCFLAG_DEVICE_FLAG(PMMETA_PROTECT) |
 						PVRSRV_MEMALLOCFLAG_GPU_READABLE |
@@ -1574,6 +1626,71 @@ PVRSRV_ERROR RGXSetupFirmware(PVRSRV_DEVICE_NODE	*psDeviceNode,
 				eError));
 		goto fail;
 	}
+
+	/* HWPerf initialization */
+
+	/* Determine the size of the HWPerf FW buffer */
+	if (ui32HWPerfFWBufSizeKB > (RGXFW_HWPERF_L1_SIZE_MAX>>10))
+	{
+		/* Size specified as a AppHint but it is too big */
+		PVR_DPF((PVR_DBG_WARNING,"RGXSetupFirmware: HWPerfFWBufSizeInKB value (%u) too big, using maximum (%u)",
+				ui32HWPerfFWBufSizeKB, RGXFW_HWPERF_L1_SIZE_MAX>>10));
+		psDevInfo->ui32RGXFWIfHWPerfBufSize = RGXFW_HWPERF_L1_SIZE_MAX;
+	}
+	else if (ui32HWPerfFWBufSizeKB > (RGXFW_HWPERF_L1_SIZE_MIN>>10))
+	{
+		/* Size specified as in AppHint HWPerfFWBufSizeInKB */
+		PVR_DPF((PVR_DBG_WARNING,"RGXSetupFirmware: Using HWPerf FW buffer size of %u KB",
+				ui32HWPerfFWBufSizeKB));
+		psDevInfo->ui32RGXFWIfHWPerfBufSize = ui32HWPerfFWBufSizeKB<<10;
+	}
+	else if (ui32HWPerfFWBufSizeKB > 0)
+	{
+		/* Size specified as a AppHint but it is too small */
+		PVR_DPF((PVR_DBG_WARNING,"RGXSetupFirmware: HWPerfFWBufSizeInKB value (%u) too small, using minimum (%u)",
+				ui32HWPerfFWBufSizeKB, RGXFW_HWPERF_L1_SIZE_MIN>>10));
+		psDevInfo->ui32RGXFWIfHWPerfBufSize = RGXFW_HWPERF_L1_SIZE_MIN;
+	}
+	else
+	{
+		/* 0 size implies AppHint not set or is set to zero,
+		 * use default size from driver constant. */
+		psDevInfo->ui32RGXFWIfHWPerfBufSize = RGXFW_HWPERF_L1_SIZE_DEFAULT;
+	}
+
+	/* init HWPERF data */
+	psDevInfo->psRGXFWIfTraceBuf->ui32HWPerfRIdx = 0;
+	psDevInfo->psRGXFWIfTraceBuf->ui32HWPerfWIdx = 0;
+	psDevInfo->psRGXFWIfTraceBuf->ui32HWPerfWrapCount = 0;
+	psDevInfo->psRGXFWIfTraceBuf->ui32HWPerfSize = psDevInfo->ui32RGXFWIfHWPerfBufSize;
+	psRGXFWInit->ui64HWPerfFilter = ui64HWPerfFilter;
+	psRGXFWInit->bDisableFilterHWPerfCustomCounter = (ui32ConfigFlags & RGXFWIF_INICFG_HWP_DISABLE_FILTER) ? IMG_TRUE : IMG_FALSE;
+	psDevInfo->psRGXFWIfTraceBuf->ui32HWPerfUt = 0;
+	psDevInfo->psRGXFWIfTraceBuf->ui32HWPerfDropCount = 0;
+	psDevInfo->psRGXFWIfTraceBuf->ui32FirstDropOrdinal = 0;
+	psDevInfo->psRGXFWIfTraceBuf->ui32LastDropOrdinal = 0;
+	psDevInfo->psRGXFWIfTraceBuf->ui32PowMonEnergy = 0;
+
+	/* avoid uninitialised data for RGXHWPerfInit */
+	psDevInfo->hLockHWPerfModule = NULL;
+	
+	eError = RGXHWPerfInit(psDeviceNode);
+	PVR_LOGG_IF_ERROR(eError, "RGXHWPerfInit", fail);
+
+#if defined (PDUMP)
+	/* When PDUMP is enabled, ALWAYS allocate on-demand HWPerf resources
+	 * (irrespective of HWPerf enabled or not), given that HWPerf can be
+	 * enabled during PDump playback via RTCONF at any point of time */
+	eError = RGXHWPerfInitOnDemandResources();
+#else
+	/* Otherwise, only allocate if HWPerf is enabled via apphint */
+	if (ui32ConfigFlags & RGXFWIF_INICFG_HWPERF_EN)
+	{
+		eError = RGXHWPerfInitOnDemandResources();
+	}
+#endif
+	PVR_LOGG_IF_ERROR(eError, "RGXHWPerfInitOnDemandResources", fail);
+
 
 #if defined(SUPPORT_USER_REGISTER_CONFIGURATION)
 	PDUMPCOMMENT("Allocate rgxfw register configuration structure");
@@ -1619,7 +1736,13 @@ PVRSRV_ERROR RGXSetupFirmware(PVRSRV_DEVICE_NODE	*psDeviceNode,
 		goto fail;
 	}
 
-	DevmemLocalGetImportHandle(psDevInfo->psRGXFWIfHWPerfCountersMemDesc, (void**) ppsHWPerfPMR);
+	eError = DevmemLocalGetImportHandle(psDevInfo->psRGXFWIfHWPerfCountersMemDesc, (void**) ppsHWPerfPMR);
+
+	if (eError != PVRSRV_OK)
+	{
+		PVR_DPF((PVR_DBG_ERROR,"DevmemLocalGetImportHandle failed (%u)", eError));
+		goto fail;
+	}
 
 	RGXSetFirmwareAddress(&psRGXFWInit->psHWPerfCtl,
 						psDevInfo->psRGXFWIfHWPerfCountersMemDesc,
@@ -1685,97 +1808,17 @@ PVRSRV_ERROR RGXSetupFirmware(PVRSRV_DEVICE_NODE	*psDeviceNode,
 	}
 
 	/*
-	 * Set up kernel TA CCB.
+	 * Set up kernel CCB.
 	 */
 	eError = RGXSetupKernelCCB(psDevInfo,
-							   psRGXFWInit,
-							   RGXFWIF_DM_TA, RGXFWIF_KCCB_TA_NUMCMDS_LOG2,
-							   sizeof(RGXFWIF_KCCB_CMD));
+	                           psRGXFWInit,
+	                           RGXFWIF_KCCB_NUMCMDS_LOG2,
+	                           sizeof(RGXFWIF_KCCB_CMD));
 	if (eError != PVRSRV_OK)
 	{
-		PVR_DPF((PVR_DBG_ERROR,"RGXSetupFirmware: Failed to allocate kernel TA CCB"));
+		PVR_DPF((PVR_DBG_ERROR,"RGXSetupFirmware: Failed to allocate Kernel CCB"));
 		goto fail;
 	}
-
-	/*
-	 * Set up kernel 3D CCB.
-	 */
-	eError = RGXSetupKernelCCB(psDevInfo,
-							   psRGXFWInit,
-							   RGXFWIF_DM_3D, RGXFWIF_KCCB_3D_NUMCMDS_LOG2,
-							   sizeof(RGXFWIF_KCCB_CMD));
-	if (eError != PVRSRV_OK)
-	{
-		PVR_DPF((PVR_DBG_ERROR,"RGXSetupFirmware: Failed to allocate kernel 3D CCB"));
-		goto fail;
-	}
-
-	/*
-	 * Set up kernel 2D CCB.
-	 */
-	eError = RGXSetupKernelCCB(psDevInfo,
-							   psRGXFWInit,
-							   RGXFWIF_DM_2D, RGXFWIF_KCCB_2D_NUMCMDS_LOG2,
-							   sizeof(RGXFWIF_KCCB_CMD));
-	if (eError != PVRSRV_OK)
-	{
-		PVR_DPF((PVR_DBG_ERROR,"RGXSetupFirmware: Failed to allocate kernel 2D CCB"));
-		goto fail;
-	}
-
-	/*
-	 * Set up kernel compute CCB.
-	 */
-	eError = RGXSetupKernelCCB(psDevInfo,
-							   psRGXFWInit,
-							   RGXFWIF_DM_CDM, RGXFWIF_KCCB_CDM_NUMCMDS_LOG2,
-							   sizeof(RGXFWIF_KCCB_CMD));
-	if (eError != PVRSRV_OK)
-	{
-		PVR_DPF((PVR_DBG_ERROR,"RGXSetupFirmware: Failed to allocate kernel Compute CCB"));
-		goto fail;
-	}
-
-	/*
-	 * Set up kernel general purpose CCB.
-	 */
-	eError = RGXSetupKernelCCB(psDevInfo,
-							   psRGXFWInit,
-							   RGXFWIF_DM_GP, RGXFWIF_KCCB_GP_NUMCMDS_LOG2,
-							   sizeof(RGXFWIF_KCCB_CMD));
-	if (eError != PVRSRV_OK)
-	{
-		PVR_DPF((PVR_DBG_ERROR,"RGXSetupFirmware: Failed to allocate kernel General Purpose CCB"));
-		goto fail;
-	}
-
-#if defined(RGX_FEATURE_RAY_TRACING)
-	/*
-	 * Set up kernel SHG CCB.
-	 */
-	eError = RGXSetupKernelCCB(psDevInfo,
-							   psRGXFWInit,
-							   RGXFWIF_DM_SHG, RGXFWIF_KCCB_SHG_NUMCMDS_LOG2,
-							   sizeof(RGXFWIF_KCCB_CMD));
-	if (eError != PVRSRV_OK)
-	{
-		PVR_DPF((PVR_DBG_ERROR,"RGXSetupFirmware: Failed to allocate kernel SHG CCB"));
-		goto fail;
-	}
-
-	/*
-	 * Set up kernel RTU CCB.
-	 */
-	eError = RGXSetupKernelCCB(psDevInfo,
-							   psRGXFWInit,
-							   RGXFWIF_DM_RTU, RGXFWIF_KCCB_RTU_NUMCMDS_LOG2,
-							   sizeof(RGXFWIF_KCCB_CMD));
-	if (eError != PVRSRV_OK)
-	{
-		PVR_DPF((PVR_DBG_ERROR,"RGXSetupFirmware: Failed to allocate kernel RTU CCB"));
-		goto fail;
-	}
-#endif
 
 	/*
 	 * Set up firmware CCB.
@@ -1964,6 +2007,7 @@ PVRSRV_ERROR RGXSetupFirmware(PVRSRV_DEVICE_NODE	*psDeviceNode,
 
 		/* Initialize FW started flag */
 	psRGXFWInit->bFirmwareStarted = IMG_FALSE;
+	psRGXFWInit->ui32MarkerVal = 1;
 	
 	/* Initialise the compatibility check data */
 	RGXFWIF_COMPCHECKS_BVNC_INIT(psRGXFWInit->sRGXCompChecks.sFWBVNC);
@@ -2022,12 +2066,8 @@ PVRSRV_ERROR RGXSetupFirmware(PVRSRV_DEVICE_NODE	*psDeviceNode,
 	                        0,
 							ui32HWPerfCountersDataSize,
 	                        PDUMP_FLAGS_CONTINUOUS);
-	PDUMPCOMMENT("Dump rgxfw HW Perf Info structure");
-	DevmemPDumpLoadMem (psDevInfo->psRGXFWIfHWPerfBufMemDesc,
-						0,
-						psDevInfo->ui32RGXFWIfHWPerfBufSize,
-						PDUMP_FLAGS_CONTINUOUS);
-	PDUMPCOMMENT("Dump rgxfw trace structure");
+	
+	PDUMPCOMMENT("Dump rgxfw trace control structure");
 	DevmemPDumpLoadMem(	psDevInfo->psRGXFWIfTraceBufCtlMemDesc,
 						0,
 						sizeof(RGXFWIF_TRACEBUF),
@@ -2202,14 +2242,9 @@ fail:
 ******************************************************************************/
 void RGXFreeFirmware(PVRSRV_RGXDEV_INFO 	*psDevInfo)
 {
-	RGXFWIF_DM	eCCBType;
-	
 	psDevInfo->bFirmwareInitialised = IMG_FALSE;
 
-	for (eCCBType = 0; eCCBType < RGXFWIF_DM_MAX; eCCBType++)
-	{
-		RGXFreeKernelCCB(psDevInfo, eCCBType);
-	}
+	RGXFreeKernelCCB(psDevInfo);
 	RGXFreeFirmwareCCB(psDevInfo);
 
 #if defined(RGXFW_ALIGNCHECKS)
@@ -2279,6 +2314,8 @@ void RGXFreeFirmware(PVRSRV_RGXDEV_INFO 	*psDevInfo)
 		psDevInfo->psRGXFWIfGpuUtilFWCbCtlMemDesc = NULL;
 	}
 
+	RGXHWPerfDeinit();
+
 	if (psDevInfo->psRGXFWIfRuntimeCfgMemDesc)
 	{
 		if (psDevInfo->psRGXFWIfRuntimeCfg != NULL)
@@ -2301,18 +2338,6 @@ void RGXFreeFirmware(PVRSRV_RGXDEV_INFO 	*psDevInfo)
 		psDevInfo->psRGXFWIfHWRInfoBufCtlMemDesc = NULL;
 	}
 
-	RGXHWPerfDeinit();
-	
-	if (psDevInfo->psRGXFWIfHWPerfBufMemDesc)
-	{
-		if (psDevInfo->psRGXFWIfHWPerfBuf != NULL)
-		{
-			DevmemReleaseCpuVirtAddr(psDevInfo->psRGXFWIfHWPerfBufMemDesc);
-			psDevInfo->psRGXFWIfHWPerfBuf = NULL;
-		}
-		DevmemFwFree(psDevInfo->psRGXFWIfHWPerfBufMemDesc);
-		psDevInfo->psRGXFWIfHWPerfBufMemDesc = NULL;
-	}
 #if defined(RGX_META_COREMEM)
 	if (psDevInfo->psRGXFWIfCorememDataStoreMemDesc)
 	{
@@ -2324,6 +2349,9 @@ void RGXFreeFirmware(PVRSRV_RGXDEV_INFO 	*psDevInfo)
 	{
 		if (psDevInfo->psRGXFWIfTraceBuf != NULL)
 		{
+			/* first deinit/free the tracebuffer allocation */
+			RGXTraceBufferDeinit(psDevInfo);
+
 			DevmemReleaseCpuVirtAddr(psDevInfo->psRGXFWIfTraceBufCtlMemDesc);
 			psDevInfo->psRGXFWIfTraceBuf = NULL;
 		}
@@ -2539,14 +2567,14 @@ PVRSRV_ERROR RGXSendCommandRaw(PVRSRV_RGXDEV_INFO 	*psDevInfo,
 								 PDUMP_FLAGS_T		uiPdumpFlags)
 {
 	PVRSRV_ERROR		eError;
-	RGXFWIF_CCB_CTL		*psKCCBCtl = psDevInfo->apsKernelCCBCtl[eKCCBType];
-	IMG_UINT8			*pui8KCCB = psDevInfo->apsKernelCCB[eKCCBType];
+	RGXFWIF_CCB_CTL		*psKCCBCtl = psDevInfo->psKernelCCBCtl;
+	IMG_UINT8			*pui8KCCB = psDevInfo->psKernelCCB;
 	IMG_UINT32			ui32NewWriteOffset;
 	IMG_UINT32			ui32OldWriteOffset = psKCCBCtl->ui32WriteOffset;
+
 #if !defined(PDUMP)
 	PVR_UNREFERENCED_PARAMETER(uiPdumpFlags);
-#endif
-#if defined(PDUMP)
+#else
 	IMG_BOOL bIsInCaptureRange;
 	IMG_BOOL bPdumpEnabled;
 	IMG_BOOL bPDumpContinuous = (uiPdumpFlags & PDUMP_FLAGS_CONTINUOUS) != 0;
@@ -2558,25 +2586,29 @@ PVRSRV_ERROR RGXSendCommandRaw(PVRSRV_RGXDEV_INFO 	*psDevInfo,
 	/* in capture range */
 	if (bPdumpEnabled)
 	{
-		if (!psDevInfo->abDumpedKCCBCtlAlready[eKCCBType])
+		if (!psDevInfo->bDumpedKCCBCtlAlready)
 		{
 			/* entering capture range */
-			psDevInfo->abDumpedKCCBCtlAlready[eKCCBType] = IMG_TRUE;
+			psDevInfo->bDumpedKCCBCtlAlready = IMG_TRUE;
 
 			/* wait for firmware to catch up */
-			PVR_DPF((PVR_DBG_MESSAGE, "RGXSendCommandRaw: waiting on fw to catch-up. DM: %d, roff: %d, woff: %d",
-						eKCCBType, psKCCBCtl->ui32ReadOffset, ui32OldWriteOffset));
+			PVR_DPF((PVR_DBG_MESSAGE, "RGXSendCommandRaw: waiting on fw to catch-up, roff: %d, woff: %d",
+						psKCCBCtl->ui32ReadOffset, ui32OldWriteOffset));
 			PVRSRVPollForValueKM(&psKCCBCtl->ui32ReadOffset, ui32OldWriteOffset, 0xFFFFFFFF);
 
 			/* Dump Init state of Kernel CCB control (read and write offset) */
-			PDUMPCOMMENTWITHFLAGS(PDUMP_FLAGS_CONTINUOUS, "Initial state of kernel CCB Control(%d), roff: %d, woff: %d", eKCCBType, psKCCBCtl->ui32ReadOffset, psKCCBCtl->ui32WriteOffset);
-			DevmemPDumpLoadMem(psDevInfo->apsKernelCCBCtlMemDesc[eKCCBType],
+			PDUMPCOMMENTWITHFLAGS(PDUMP_FLAGS_CONTINUOUS, "Initial state of kernel CCB Control, roff: %d, woff: %d",
+						psKCCBCtl->ui32ReadOffset, psKCCBCtl->ui32WriteOffset);
+
+			DevmemPDumpLoadMem(psDevInfo->psKernelCCBCtlMemDesc,
 					0,
 					sizeof(RGXFWIF_CCB_CTL),
 					PDUMP_FLAGS_CONTINUOUS);
 		}
 	}
 #endif
+
+	psKCCBCmd->eDM = eKCCBType;
 
 	PVR_ASSERT(ui32CmdSize == psKCCBCtl->ui32CmdSize);
 	if (!OSLockIsLocked(PVRSRVGetPVRSRVData()->hPowerLock))
@@ -2588,7 +2620,7 @@ PVRSRV_ERROR RGXSendCommandRaw(PVRSRV_RGXDEV_INFO 	*psDevInfo,
 	/*
 	 * Acquire a slot in the CCB.
 	 */ 
-	eError = RGXAcquireKernelCCBSlot(psDevInfo->apsKernelCCBCtlMemDesc[eKCCBType], psKCCBCtl, &ui32NewWriteOffset);
+	eError = RGXAcquireKernelCCBSlot(psDevInfo->psKernelCCBCtlMemDesc, psKCCBCtl, &ui32NewWriteOffset);
 	if (eError != PVRSRV_OK)
 	{
 		PVR_DPF((PVR_DBG_ERROR, "RGXSendCommandRaw failed to acquire CCB slot. Type:%u Error:%u",
@@ -2614,15 +2646,19 @@ PVRSRV_ERROR RGXSendCommandRaw(PVRSRV_RGXDEV_INFO 	*psDevInfo,
 	if (bPdumpEnabled)
 	{
 		/* Dump new Kernel CCB content */
-		PDUMPCOMMENTWITHFLAGS(PDUMP_FLAGS_CONTINUOUS, "Dump kCCB(%d) cmd, woff = %d", eKCCBType, ui32OldWriteOffset);
-		DevmemPDumpLoadMem(psDevInfo->apsKernelCCBMemDesc[eKCCBType],
+		PDUMPCOMMENTWITHFLAGS(PDUMP_FLAGS_CONTINUOUS, "Dump kCCB cmd for DM %d, woff = %d",
+		                      eKCCBType,
+		                      ui32OldWriteOffset);
+		DevmemPDumpLoadMem(psDevInfo->psKernelCCBMemDesc,
 				ui32OldWriteOffset * psKCCBCtl->ui32CmdSize,
 				psKCCBCtl->ui32CmdSize,
 				PDUMP_FLAGS_CONTINUOUS);
 
 		/* Dump new kernel CCB write offset */
-		PDUMPCOMMENTWITHFLAGS(uiPdumpFlags, "Dump kCCBCtl(%d) woff: %d", eKCCBType, ui32NewWriteOffset);
-		DevmemPDumpLoadMem(psDevInfo->apsKernelCCBCtlMemDesc[eKCCBType],
+		PDUMPCOMMENTWITHFLAGS(uiPdumpFlags, "Dump kCCBCtl woff (added new cmd for DM %d): %d",
+		                      eKCCBType,
+		                      ui32NewWriteOffset);
+		DevmemPDumpLoadMem(psDevInfo->psKernelCCBCtlMemDesc,
 							   offsetof(RGXFWIF_CCB_CTL, ui32WriteOffset),
 							   sizeof(IMG_UINT32),
 							   uiPdumpFlags);
@@ -2631,10 +2667,10 @@ PVRSRV_ERROR RGXSendCommandRaw(PVRSRV_RGXDEV_INFO 	*psDevInfo,
 	/* out of capture range */
 	if (!bPdumpEnabled)
 	{
-		if (psDevInfo->abDumpedKCCBCtlAlready[eKCCBType])
+		if (psDevInfo->bDumpedKCCBCtlAlready)
 		{
 			/* exiting capture range */
-			psDevInfo->abDumpedKCCBCtlAlready[eKCCBType] = IMG_FALSE;
+			psDevInfo->bDumpedKCCBCtlAlready = IMG_FALSE;
 
 			/* make sure previous cmds are drained in pdump in case we will 'jump' over some future cmds */
 			PDUMPCOMMENTWITHFLAGS(PDUMP_FLAGS_CONTINUOUS | PDUMP_FLAGS_POWER,
@@ -2642,7 +2678,7 @@ PVRSRV_ERROR RGXSendCommandRaw(PVRSRV_RGXDEV_INFO 	*psDevInfo,
 							psKCCBCtl,
 							ui32OldWriteOffset,
 							ui32OldWriteOffset);
-			eError = DevmemPDumpDevmemPol32(psDevInfo->apsKernelCCBCtlMemDesc[eKCCBType],
+			eError = DevmemPDumpDevmemPol32(psDevInfo->psKernelCCBCtlMemDesc,
 											offsetof(RGXFWIF_CCB_CTL, ui32ReadOffset),
 											ui32OldWriteOffset,
 											0xffffffff,
@@ -2658,12 +2694,13 @@ PVRSRV_ERROR RGXSendCommandRaw(PVRSRV_RGXDEV_INFO 	*psDevInfo,
 #endif
 
 
-	PDUMPCOMMENTWITHFLAGS(uiPdumpFlags, "MTS kick for kernel CCB %d", eKCCBType);
+	PDUMPCOMMENTWITHFLAGS(uiPdumpFlags, "MTS kick for kernel CCB");
 	/*
 	 * Kick the MTS to schedule the firmware.
 	 */
 	{
-		IMG_UINT32	ui32MTSRegVal = (eKCCBType & ~RGX_CR_MTS_SCHEDULE_DM_CLRMSK) | RGX_CR_MTS_SCHEDULE_TASK_COUNTED;
+		IMG_UINT32 ui32MTSRegVal = (RGXFWIF_DM_GP & ~RGX_CR_MTS_SCHEDULE_DM_CLRMSK) |
+		                           RGX_CR_MTS_SCHEDULE_TASK_COUNTED;
 		
 		__MTSScheduleWrite(psDevInfo, ui32MTSRegVal);
 
@@ -2699,8 +2736,7 @@ static void _RGXScheduleProcessQueuesMISR(void *pvData)
 {
 	PVRSRV_DEVICE_NODE     *psDeviceNode = pvData;
 	PVRSRV_RGXDEV_INFO     *psDevInfo = psDeviceNode->pvDevice;
-	RGXFWIF_DM			   eDM;
-	PVRSRV_ERROR		   eError;
+	PVRSRV_ERROR           eError;
 	PVRSRV_DEV_POWER_STATE ePowerState;
 
 	/* We don't need to acquire the BridgeLock as this power transition won't
@@ -2722,7 +2758,8 @@ static void _RGXScheduleProcessQueuesMISR(void *pvData)
 		RGXFWIF_GPU_UTIL_FWCB  *psUtilFWCb = psDevInfo->psRGXFWIfGpuUtilFWCb;
 		IMG_BOOL               bGPUHasWorkWaiting;
 
-		bGPUHasWorkWaiting = (psUtilFWCb->ui32LastGpuUtilState == RGXFWIF_GPU_UTIL_FWCB_STATE_BLOCKED);
+		bGPUHasWorkWaiting =
+		    (RGXFWIF_GPU_UTIL_GET_STATE(psUtilFWCb->ui64LastWord) == RGXFWIF_GPU_UTIL_STATE_BLOCKED);
 
 		if (!bGPUHasWorkWaiting)
 		{
@@ -2748,10 +2785,10 @@ static void _RGXScheduleProcessQueuesMISR(void *pvData)
 		return;
 	}
 
-	/* uncounted kick for all DMs */
-	for (eDM = RGXFWIF_HWDM_MIN; eDM < RGXFWIF_HWDM_MAX; eDM++)
+	/* uncounted kick to the FW */
 	{
-		IMG_UINT32	ui32MTSRegVal = (eDM & ~RGX_CR_MTS_SCHEDULE_DM_CLRMSK) | RGX_CR_MTS_SCHEDULE_TASK_NON_COUNTED;
+		IMG_UINT32 ui32MTSRegVal = (RGXFWIF_DM_GP & ~RGX_CR_MTS_SCHEDULE_DM_CLRMSK) |
+		                           RGX_CR_MTS_SCHEDULE_TASK_NON_COUNTED;
 
 		__MTSScheduleWrite(psDevInfo, ui32MTSRegVal);
 	}
@@ -2826,7 +2863,19 @@ PVRSRV_ERROR RGXScheduleCommand(PVRSRV_RGXDEV_INFO 	*psDevInfo,
 		psData->uiCacheOp = PVRSRV_CACHE_OP_NONE;
 	}
 
-	eError = RGXPreKickCacheCommand(psDevInfo);
+#if defined (SUPPORT_VALIDATION)
+	/* For validation, force the core to different dust count states with each kick */
+	if ((eKCCBType == RGXFWIF_DM_TA) || (eKCCBType == RGXFWIF_DM_CDM))
+	{
+		if (psDevInfo->ui32DeviceFlags & RGXKM_DEVICE_STATE_DUST_REQUEST_INJECT_EN)
+		{
+			IMG_UINT32 ui32NumDusts = RGXGetNextDustCount(&psDevInfo->sDustReqState, RGX_MAX_DUST);
+			PVRSRVDeviceDustCountChange(psDevInfo->psDeviceNode->sDevId.ui32DeviceIndex, ui32NumDusts);
+		}
+	}
+#endif
+
+	eError = RGXPreKickCacheCommand(psDevInfo, eKCCBType);
 	if (eError != PVRSRV_OK) goto RGXScheduleCommand_exit;
 
 	eError = RGXSendCommandWithPowLock(psDevInfo, eKCCBType, psKCCBCmd, ui32CmdSize, bPDumpContinuous);
@@ -3093,10 +3142,10 @@ PVRSRV_ERROR RGXWaitForFWOp(PVRSRV_RGXDEV_INFO	*psDevInfo,
 
 	/* prepare a sync command */
 	sCmdSyncPrim.eCmdType = RGXFWIF_KCCB_CMD_SYNC;
-	sCmdSyncPrim.uCmdData.sSyncData.uiSyncObjDevVAddr = SyncPrimGetFirmwareAddr(psSyncPrim);
+	sCmdSyncPrim.uCmdData.sSyncData.sSyncObjDevVAddr.ui32Addr = SyncPrimGetFirmwareAddr(psSyncPrim);
 	sCmdSyncPrim.uCmdData.sSyncData.uiUpdateVal = 1;
 
-	PDUMPCOMMENT("RGXWaitForFWOp: Submit Kernel SyncPrim [0x%08x] to DM %d ", sCmdSyncPrim.uCmdData.sSyncData.uiSyncObjDevVAddr, eDM);
+	PDUMPCOMMENT("RGXWaitForFWOp: Submit Kernel SyncPrim [0x%08x] to DM %d ", sCmdSyncPrim.uCmdData.sSyncData.sSyncObjDevVAddr.ui32Addr, eDM);
 
 	/* submit the sync primitive to the kernel CCB */
 	eError = RGXSendCommandRaw(psDevInfo,
@@ -3112,7 +3161,7 @@ PVRSRV_ERROR RGXWaitForFWOp(PVRSRV_RGXDEV_INFO	*psDevInfo,
 
 	/* Wait for sync primitive to be updated */
 #if defined(PDUMP)
-	PDUMPCOMMENT("RGXScheduleCommandAndWait: Poll for Kernel SyncPrim [0x%08x] on DM %d ", sCmdSyncPrim.uCmdData.sSyncData.uiSyncObjDevVAddr, eDM);
+	PDUMPCOMMENT("RGXScheduleCommandAndWait: Poll for Kernel SyncPrim [0x%08x] on DM %d ", sCmdSyncPrim.uCmdData.sSyncData.sSyncObjDevVAddr.ui32Addr, eDM);
 
 	SyncPrimPDumpPol(psSyncPrim,
 					1,
@@ -3122,7 +3171,7 @@ PVRSRV_ERROR RGXWaitForFWOp(PVRSRV_RGXDEV_INFO	*psDevInfo,
 #endif
 
 	{
-		RGXFWIF_CCB_CTL  *psKCCBCtl = psDevInfo->apsKernelCCBCtl[eDM];
+		RGXFWIF_CCB_CTL  *psKCCBCtl = psDevInfo->psKernelCCBCtl;
 		IMG_UINT32       ui32CurrentQueueLength = (psKCCBCtl->ui32WrapMask+1 +
 												   psKCCBCtl->ui32WriteOffset -
 												   psKCCBCtl->ui32ReadOffset) & psKCCBCtl->ui32WrapMask;
@@ -3175,7 +3224,7 @@ PVRSRV_ERROR RGXScheduleCleanupCommand(PVRSRV_RGXDEV_INFO 	*psDevInfo,
 	psKCCBCmd->eCmdType = RGXFWIF_KCCB_CMD_CLEANUP;
 
 	psKCCBCmd->uCmdData.sCleanupData.eCleanupType = eCleanupType;
-	psKCCBCmd->uCmdData.sCleanupData.uiSyncObjDevVAddr = SyncPrimGetFirmwareAddr(psSyncPrim);
+	psKCCBCmd->uCmdData.sCleanupData.sSyncObjDevVAddr.ui32Addr = SyncPrimGetFirmwareAddr(psSyncPrim);
 
 	SyncPrimSet(psSyncPrim, 0);
 
@@ -3225,7 +3274,7 @@ PVRSRV_ERROR RGXScheduleCleanupCommand(PVRSRV_RGXDEV_INFO 	*psDevInfo,
 #endif
 
 	{
-		RGXFWIF_CCB_CTL  *psKCCBCtl = psDevInfo->apsKernelCCBCtl[eDM];
+		RGXFWIF_CCB_CTL  *psKCCBCtl = psDevInfo->psKernelCCBCtl;
 		IMG_UINT32       ui32CurrentQueueLength = (psKCCBCtl->ui32WrapMask+1 +
 		                                           psKCCBCtl->ui32WriteOffset -
 		                                           psKCCBCtl->ui32ReadOffset) & psKCCBCtl->ui32WrapMask;
@@ -3616,9 +3665,11 @@ PVRSRV_ERROR RGXUpdateHealthStatus(PVRSRV_DEVICE_NODE* psDevNode,
 {
 	PVRSRV_DATA*                 psPVRSRVData = PVRSRVGetPVRSRVData();
 	PVRSRV_DEVICE_HEALTH_STATUS  eNewStatus   = PVRSRV_DEVICE_HEALTH_STATUS_OK;
+	PVRSRV_DEVICE_HEALTH_REASON  eNewReason   = PVRSRV_DEVICE_HEALTH_REASON_NONE;
 	PVRSRV_RGXDEV_INFO*  psDevInfo;
 	RGXFWIF_TRACEBUF*  psRGXFWIfTraceBufCtl;
-	IMG_UINT32  ui32DMCount, ui32ThreadCount;
+	RGXFWIF_CCB_CTL *psKCCBCtl;
+	IMG_UINT32  ui32ThreadCount;
 	IMG_BOOL  bKCCBCmdsWaiting;
 	
 	PVR_ASSERT(psDevNode != NULL);
@@ -3646,6 +3697,7 @@ PVRSRV_ERROR RGXUpdateHealthStatus(PVRSRV_DEVICE_NODE* psDevNode,
 	if (!bCheckAfterTimePassed)
 	{
 		eNewStatus = psDevNode->eHealthStatus;
+		eNewReason = psDevNode->eHealthReason;
 	}
 	
 	/*
@@ -3667,6 +3719,7 @@ PVRSRV_ERROR RGXUpdateHealthStatus(PVRSRV_DEVICE_NODE* psDevNode,
 						psRGXFWIfTraceBufCtl->sTraceBuf[ui32ThreadCount].sAssertBuf.szPath,
 						psRGXFWIfTraceBufCtl->sTraceBuf[ui32ThreadCount].sAssertBuf.ui32LineNum));
 				eNewStatus = PVRSRV_DEVICE_HEALTH_STATUS_DEAD;
+				eNewReason = PVRSRV_DEVICE_HEALTH_REASON_ASSERTED;
 				goto _RGXUpdateHealthStatus_Exit;
 			}
 
@@ -3684,6 +3737,7 @@ PVRSRV_ERROR RGXUpdateHealthStatus(PVRSRV_DEVICE_NODE* psDevNode,
 							psRGXFWIfTraceBufCtl->aui32CrPollAddr[ui32ThreadCount] & ~RGXFW_POLL_TYPE_SET, 
 							psRGXFWIfTraceBufCtl->aui32CrPollMask[ui32ThreadCount]));
 					eNewStatus = PVRSRV_DEVICE_HEALTH_STATUS_DEAD;
+					eNewReason = PVRSRV_DEVICE_HEALTH_REASON_POLL_FAILING;
 					goto _RGXUpdateHealthStatus_Exit;
 				}
 				psDevInfo->aui32CrLastPollAddr[ui32ThreadCount] = psRGXFWIfTraceBufCtl->aui32CrPollAddr[ui32ThreadCount];
@@ -3699,33 +3753,31 @@ PVRSRV_ERROR RGXUpdateHealthStatus(PVRSRV_DEVICE_NODE* psDevNode,
 		PVR_DPF((PVR_DBG_WARNING, "RGXGetDeviceHealthStatus: Global Event Object Timeouts have risen (from %d to %d)",
 				psDevInfo->ui32GEOTimeoutsLastTime, psPVRSRVData->ui32GEOConsecutiveTimeouts));
 		eNewStatus = PVRSRV_DEVICE_HEALTH_STATUS_NOT_RESPONDING;
+		eNewReason = PVRSRV_DEVICE_HEALTH_REASON_TIMEOUTS;
 	}
 	psDevInfo->ui32GEOTimeoutsLastTime = psPVRSRVData->ui32GEOConsecutiveTimeouts;
 	
 	/*
-	   Check the Kernel CCB pointers are valid. If any commands were waiting last time, then check
+	   Check the Kernel CCB pointer is valid. If any commands were waiting last time, then check
 	   that some have executed since then.
 	*/
 	bKCCBCmdsWaiting = IMG_FALSE;
-	
-	for (ui32DMCount = 0; ui32DMCount < RGXFWIF_DM_MAX; ui32DMCount++)
+	psKCCBCtl = psDevInfo->psKernelCCBCtl;
+
+	if (psKCCBCtl != NULL)
 	{
-		RGXFWIF_CCB_CTL *psKCCBCtl = ((PVRSRV_RGXDEV_INFO*)psDevNode->pvDevice)->apsKernelCCBCtl[ui32DMCount];
-
-		if (psKCCBCtl != NULL)
+		if (psKCCBCtl->ui32ReadOffset > psKCCBCtl->ui32WrapMask  ||
+			psKCCBCtl->ui32WriteOffset > psKCCBCtl->ui32WrapMask)
 		{
-			if (psKCCBCtl->ui32ReadOffset > psKCCBCtl->ui32WrapMask  ||
-				psKCCBCtl->ui32WriteOffset > psKCCBCtl->ui32WrapMask)
-			{
-				PVR_DPF((PVR_DBG_WARNING, "RGXGetDeviceHealthStatus: KCCB for DM%d has invalid offset (ROFF=%d WOFF=%d)",
-				        ui32DMCount, psKCCBCtl->ui32ReadOffset, psKCCBCtl->ui32WriteOffset));
-				eNewStatus = PVRSRV_DEVICE_HEALTH_STATUS_NOT_RESPONDING;
-			}
+			PVR_DPF((PVR_DBG_WARNING, "RGXGetDeviceHealthStatus: KCCB has invalid offset (ROFF=%d WOFF=%d)",
+			        psKCCBCtl->ui32ReadOffset, psKCCBCtl->ui32WriteOffset));
+			eNewStatus = PVRSRV_DEVICE_HEALTH_STATUS_DEAD;
+			eNewReason = PVRSRV_DEVICE_HEALTH_REASON_QUEUE_CORRUPT;
+		}
 
-			if (psKCCBCtl->ui32ReadOffset != psKCCBCtl->ui32WriteOffset)
-			{
-				bKCCBCmdsWaiting = IMG_TRUE;
-			}
+		if (psKCCBCtl->ui32ReadOffset != psKCCBCtl->ui32WriteOffset)
+		{
+			bKCCBCmdsWaiting = IMG_TRUE;
 		}
 	}
 
@@ -3742,6 +3794,7 @@ PVRSRV_ERROR RGXUpdateHealthStatus(PVRSRV_DEVICE_NODE* psDevNode,
 			{
 				PVR_DPF((PVR_DBG_WARNING, "RGXGetDeviceHealthStatus: No KCCB commands executed since check!"));
 				eNewStatus = PVRSRV_DEVICE_HEALTH_STATUS_NOT_RESPONDING;
+				eNewReason = PVRSRV_DEVICE_HEALTH_REASON_QUEUE_STALLED;
 			}
 		
 			/*
@@ -3818,6 +3871,7 @@ PVRSRV_ERROR RGXUpdateHealthStatus(PVRSRV_DEVICE_NODE* psDevNode,
 	*/
 _RGXUpdateHealthStatus_Exit:
 	psDevNode->eHealthStatus = eNewStatus;
+	psDevNode->eHealthReason = eNewReason;
 
 	return PVRSRV_OK;
 } /* RGXUpdateHealthStatus */

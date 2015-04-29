@@ -134,7 +134,8 @@ extern void
 DevmemPDumpSaveToFile(DEVMEM_MEMDESC *psMemDesc,
                       IMG_DEVMEM_OFFSET_T uiOffset,
                       IMG_DEVMEM_SIZE_T uiSize,
-                      const IMG_CHAR *pszFilename);
+                      const IMG_CHAR *pszFilename,
+                      IMG_UINT32 uiFileOffset);
 
 /*
  * DevmemPDumpSaveToFileVirtual()
@@ -273,12 +274,14 @@ static INLINE void
 DevmemPDumpSaveToFile(DEVMEM_MEMDESC *psMemDesc,
                       IMG_DEVMEM_OFFSET_T uiOffset,
                       IMG_DEVMEM_SIZE_T uiSize,
-                      const IMG_CHAR *pszFilename)
+                      const IMG_CHAR *pszFilename,
+                      IMG_UINT32 uiFileOffset)
 {
 	PVR_UNREFERENCED_PARAMETER(psMemDesc);
 	PVR_UNREFERENCED_PARAMETER(uiOffset);
 	PVR_UNREFERENCED_PARAMETER(uiSize);
 	PVR_UNREFERENCED_PARAMETER(pszFilename);
+	PVR_UNREFERENCED_PARAMETER(uiFileOffset);
 }
 
 #ifdef INLINE_IS_PRAGMA

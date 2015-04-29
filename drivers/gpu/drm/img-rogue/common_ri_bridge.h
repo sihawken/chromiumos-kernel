@@ -51,6 +51,7 @@ CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 #include "ri_typedefs.h"
 
 
+
 #define PVRSRV_BRIDGE_RI_CMD_FIRST			0
 #define PVRSRV_BRIDGE_RI_RIWRITEPMRENTRY			PVRSRV_BRIDGE_RI_CMD_FIRST+0
 #define PVRSRV_BRIDGE_RI_RIWRITEMEMDESCENTRY			PVRSRV_BRIDGE_RI_CMD_FIRST+1
@@ -83,6 +84,8 @@ typedef struct PVRSRV_BRIDGE_OUT_RIWRITEPMRENTRY_TAG
 	PVRSRV_ERROR eError;
 } __attribute__((packed)) PVRSRV_BRIDGE_OUT_RIWRITEPMRENTRY;
 
+
+
 /*******************************************
             RIWriteMEMDESCEntry          
  *******************************************/
@@ -107,6 +110,8 @@ typedef struct PVRSRV_BRIDGE_OUT_RIWRITEMEMDESCENTRY_TAG
 	PVRSRV_ERROR eError;
 } __attribute__((packed)) PVRSRV_BRIDGE_OUT_RIWRITEMEMDESCENTRY;
 
+
+
 /*******************************************
             RIUpdateMEMDESCAddr          
  *******************************************/
@@ -124,6 +129,8 @@ typedef struct PVRSRV_BRIDGE_OUT_RIUPDATEMEMDESCADDR_TAG
 {
 	PVRSRV_ERROR eError;
 } __attribute__((packed)) PVRSRV_BRIDGE_OUT_RIUPDATEMEMDESCADDR;
+
+
 
 /*******************************************
             RIUpdateMEMDESCPinning          
@@ -143,6 +150,8 @@ typedef struct PVRSRV_BRIDGE_OUT_RIUPDATEMEMDESCPINNING_TAG
 	PVRSRV_ERROR eError;
 } __attribute__((packed)) PVRSRV_BRIDGE_OUT_RIUPDATEMEMDESCPINNING;
 
+
+
 /*******************************************
             RIDeleteMEMDESCEntry          
  *******************************************/
@@ -159,6 +168,8 @@ typedef struct PVRSRV_BRIDGE_OUT_RIDELETEMEMDESCENTRY_TAG
 {
 	PVRSRV_ERROR eError;
 } __attribute__((packed)) PVRSRV_BRIDGE_OUT_RIDELETEMEMDESCENTRY;
+
+
 
 /*******************************************
             RIDumpList          
@@ -177,6 +188,8 @@ typedef struct PVRSRV_BRIDGE_OUT_RIDUMPLIST_TAG
 	PVRSRV_ERROR eError;
 } __attribute__((packed)) PVRSRV_BRIDGE_OUT_RIDUMPLIST;
 
+
+
 /*******************************************
             RIDumpAll          
  *******************************************/
@@ -194,6 +207,8 @@ typedef struct PVRSRV_BRIDGE_OUT_RIDUMPALL_TAG
 	PVRSRV_ERROR eError;
 } __attribute__((packed)) PVRSRV_BRIDGE_OUT_RIDUMPALL;
 
+
+
 /*******************************************
             RIDumpProcess          
  *******************************************/
@@ -210,5 +225,7 @@ typedef struct PVRSRV_BRIDGE_OUT_RIDUMPPROCESS_TAG
 {
 	PVRSRV_ERROR eError;
 } __attribute__((packed)) PVRSRV_BRIDGE_OUT_RIDUMPPROCESS;
+
+
 
 #endif /* COMMON_RI_BRIDGE_H */

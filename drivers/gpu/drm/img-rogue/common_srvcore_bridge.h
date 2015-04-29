@@ -52,25 +52,23 @@ CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 #include "cache_external.h"
 
 
+
 #define PVRSRV_BRIDGE_SRVCORE_CMD_FIRST			0
 #define PVRSRV_BRIDGE_SRVCORE_CONNECT			PVRSRV_BRIDGE_SRVCORE_CMD_FIRST+0
 #define PVRSRV_BRIDGE_SRVCORE_DISCONNECT			PVRSRV_BRIDGE_SRVCORE_CMD_FIRST+1
-#define PVRSRV_BRIDGE_SRVCORE_ENUMERATEDEVICES			PVRSRV_BRIDGE_SRVCORE_CMD_FIRST+2
-#define PVRSRV_BRIDGE_SRVCORE_ACQUIREDEVICEDATA			PVRSRV_BRIDGE_SRVCORE_CMD_FIRST+3
-#define PVRSRV_BRIDGE_SRVCORE_RELEASEDEVICEDATA			PVRSRV_BRIDGE_SRVCORE_CMD_FIRST+4
-#define PVRSRV_BRIDGE_SRVCORE_INITSRVDISCONNECT			PVRSRV_BRIDGE_SRVCORE_CMD_FIRST+5
-#define PVRSRV_BRIDGE_SRVCORE_ACQUIREGLOBALEVENTOBJECT			PVRSRV_BRIDGE_SRVCORE_CMD_FIRST+6
-#define PVRSRV_BRIDGE_SRVCORE_RELEASEGLOBALEVENTOBJECT			PVRSRV_BRIDGE_SRVCORE_CMD_FIRST+7
-#define PVRSRV_BRIDGE_SRVCORE_EVENTOBJECTOPEN			PVRSRV_BRIDGE_SRVCORE_CMD_FIRST+8
-#define PVRSRV_BRIDGE_SRVCORE_EVENTOBJECTWAIT			PVRSRV_BRIDGE_SRVCORE_CMD_FIRST+9
-#define PVRSRV_BRIDGE_SRVCORE_EVENTOBJECTCLOSE			PVRSRV_BRIDGE_SRVCORE_CMD_FIRST+10
-#define PVRSRV_BRIDGE_SRVCORE_DUMPDEBUGINFO			PVRSRV_BRIDGE_SRVCORE_CMD_FIRST+11
-#define PVRSRV_BRIDGE_SRVCORE_GETDEVCLOCKSPEED			PVRSRV_BRIDGE_SRVCORE_CMD_FIRST+12
-#define PVRSRV_BRIDGE_SRVCORE_HWOPTIMEOUT			PVRSRV_BRIDGE_SRVCORE_CMD_FIRST+13
-#define PVRSRV_BRIDGE_SRVCORE_KICKDEVICES			PVRSRV_BRIDGE_SRVCORE_CMD_FIRST+14
-#define PVRSRV_BRIDGE_SRVCORE_RESETHWRLOGS			PVRSRV_BRIDGE_SRVCORE_CMD_FIRST+15
-#define PVRSRV_BRIDGE_SRVCORE_SOFTRESET			PVRSRV_BRIDGE_SRVCORE_CMD_FIRST+16
-#define PVRSRV_BRIDGE_SRVCORE_CMD_LAST			(PVRSRV_BRIDGE_SRVCORE_CMD_FIRST+16)
+#define PVRSRV_BRIDGE_SRVCORE_INITSRVDISCONNECT			PVRSRV_BRIDGE_SRVCORE_CMD_FIRST+2
+#define PVRSRV_BRIDGE_SRVCORE_ACQUIREGLOBALEVENTOBJECT			PVRSRV_BRIDGE_SRVCORE_CMD_FIRST+3
+#define PVRSRV_BRIDGE_SRVCORE_RELEASEGLOBALEVENTOBJECT			PVRSRV_BRIDGE_SRVCORE_CMD_FIRST+4
+#define PVRSRV_BRIDGE_SRVCORE_EVENTOBJECTOPEN			PVRSRV_BRIDGE_SRVCORE_CMD_FIRST+5
+#define PVRSRV_BRIDGE_SRVCORE_EVENTOBJECTWAIT			PVRSRV_BRIDGE_SRVCORE_CMD_FIRST+6
+#define PVRSRV_BRIDGE_SRVCORE_EVENTOBJECTCLOSE			PVRSRV_BRIDGE_SRVCORE_CMD_FIRST+7
+#define PVRSRV_BRIDGE_SRVCORE_DUMPDEBUGINFO			PVRSRV_BRIDGE_SRVCORE_CMD_FIRST+8
+#define PVRSRV_BRIDGE_SRVCORE_GETDEVCLOCKSPEED			PVRSRV_BRIDGE_SRVCORE_CMD_FIRST+9
+#define PVRSRV_BRIDGE_SRVCORE_HWOPTIMEOUT			PVRSRV_BRIDGE_SRVCORE_CMD_FIRST+10
+#define PVRSRV_BRIDGE_SRVCORE_KICKDEVICES			PVRSRV_BRIDGE_SRVCORE_CMD_FIRST+11
+#define PVRSRV_BRIDGE_SRVCORE_RESETHWRLOGS			PVRSRV_BRIDGE_SRVCORE_CMD_FIRST+12
+#define PVRSRV_BRIDGE_SRVCORE_SOFTRESET			PVRSRV_BRIDGE_SRVCORE_CMD_FIRST+13
+#define PVRSRV_BRIDGE_SRVCORE_CMD_LAST			(PVRSRV_BRIDGE_SRVCORE_CMD_FIRST+13)
 
 
 /*******************************************
@@ -95,6 +93,8 @@ typedef struct PVRSRV_BRIDGE_OUT_CONNECT_TAG
 	PVRSRV_ERROR eError;
 } __attribute__((packed)) PVRSRV_BRIDGE_OUT_CONNECT;
 
+
+
 /*******************************************
             Disconnect          
  *******************************************/
@@ -112,67 +112,7 @@ typedef struct PVRSRV_BRIDGE_OUT_DISCONNECT_TAG
 	PVRSRV_ERROR eError;
 } __attribute__((packed)) PVRSRV_BRIDGE_OUT_DISCONNECT;
 
-/*******************************************
-            EnumerateDevices          
- *******************************************/
 
-/* Bridge in structure for EnumerateDevices */
-typedef struct PVRSRV_BRIDGE_IN_ENUMERATEDEVICES_TAG
-{
-	/* Output pointer peDeviceType is also an implied input */
-	PVRSRV_DEVICE_TYPE * peDeviceType;
-	/* Output pointer peDeviceClass is also an implied input */
-	PVRSRV_DEVICE_CLASS * peDeviceClass;
-	/* Output pointer pui32DeviceIndex is also an implied input */
-	IMG_UINT32 * pui32DeviceIndex;
-} __attribute__((packed)) PVRSRV_BRIDGE_IN_ENUMERATEDEVICES;
-
-
-/* Bridge out structure for EnumerateDevices */
-typedef struct PVRSRV_BRIDGE_OUT_ENUMERATEDEVICES_TAG
-{
-	IMG_UINT32 ui32NumDevices;
-	PVRSRV_DEVICE_TYPE * peDeviceType;
-	PVRSRV_DEVICE_CLASS * peDeviceClass;
-	IMG_UINT32 * pui32DeviceIndex;
-	PVRSRV_ERROR eError;
-} __attribute__((packed)) PVRSRV_BRIDGE_OUT_ENUMERATEDEVICES;
-
-/*******************************************
-            AcquireDeviceData          
- *******************************************/
-
-/* Bridge in structure for AcquireDeviceData */
-typedef struct PVRSRV_BRIDGE_IN_ACQUIREDEVICEDATA_TAG
-{
-	IMG_UINT32 ui32DevIndex;
-	PVRSRV_DEVICE_TYPE eDeviceType;
-} __attribute__((packed)) PVRSRV_BRIDGE_IN_ACQUIREDEVICEDATA;
-
-
-/* Bridge out structure for AcquireDeviceData */
-typedef struct PVRSRV_BRIDGE_OUT_ACQUIREDEVICEDATA_TAG
-{
-	IMG_HANDLE hDevCookie;
-	PVRSRV_ERROR eError;
-} __attribute__((packed)) PVRSRV_BRIDGE_OUT_ACQUIREDEVICEDATA;
-
-/*******************************************
-            ReleaseDeviceData          
- *******************************************/
-
-/* Bridge in structure for ReleaseDeviceData */
-typedef struct PVRSRV_BRIDGE_IN_RELEASEDEVICEDATA_TAG
-{
-	IMG_HANDLE hDevCookie;
-} __attribute__((packed)) PVRSRV_BRIDGE_IN_RELEASEDEVICEDATA;
-
-
-/* Bridge out structure for ReleaseDeviceData */
-typedef struct PVRSRV_BRIDGE_OUT_RELEASEDEVICEDATA_TAG
-{
-	PVRSRV_ERROR eError;
-} __attribute__((packed)) PVRSRV_BRIDGE_OUT_RELEASEDEVICEDATA;
 
 /*******************************************
             InitSrvDisconnect          
@@ -192,6 +132,8 @@ typedef struct PVRSRV_BRIDGE_OUT_INITSRVDISCONNECT_TAG
 	PVRSRV_ERROR eError;
 } __attribute__((packed)) PVRSRV_BRIDGE_OUT_INITSRVDISCONNECT;
 
+
+
 /*******************************************
             AcquireGlobalEventObject          
  *******************************************/
@@ -210,6 +152,8 @@ typedef struct PVRSRV_BRIDGE_OUT_ACQUIREGLOBALEVENTOBJECT_TAG
 	PVRSRV_ERROR eError;
 } __attribute__((packed)) PVRSRV_BRIDGE_OUT_ACQUIREGLOBALEVENTOBJECT;
 
+
+
 /*******************************************
             ReleaseGlobalEventObject          
  *******************************************/
@@ -226,6 +170,8 @@ typedef struct PVRSRV_BRIDGE_OUT_RELEASEGLOBALEVENTOBJECT_TAG
 {
 	PVRSRV_ERROR eError;
 } __attribute__((packed)) PVRSRV_BRIDGE_OUT_RELEASEGLOBALEVENTOBJECT;
+
+
 
 /*******************************************
             EventObjectOpen          
@@ -245,6 +191,8 @@ typedef struct PVRSRV_BRIDGE_OUT_EVENTOBJECTOPEN_TAG
 	PVRSRV_ERROR eError;
 } __attribute__((packed)) PVRSRV_BRIDGE_OUT_EVENTOBJECTOPEN;
 
+
+
 /*******************************************
             EventObjectWait          
  *******************************************/
@@ -261,6 +209,8 @@ typedef struct PVRSRV_BRIDGE_OUT_EVENTOBJECTWAIT_TAG
 {
 	PVRSRV_ERROR eError;
 } __attribute__((packed)) PVRSRV_BRIDGE_OUT_EVENTOBJECTWAIT;
+
+
 
 /*******************************************
             EventObjectClose          
@@ -279,6 +229,8 @@ typedef struct PVRSRV_BRIDGE_OUT_EVENTOBJECTCLOSE_TAG
 	PVRSRV_ERROR eError;
 } __attribute__((packed)) PVRSRV_BRIDGE_OUT_EVENTOBJECTCLOSE;
 
+
+
 /*******************************************
             DumpDebugInfo          
  *******************************************/
@@ -296,6 +248,8 @@ typedef struct PVRSRV_BRIDGE_OUT_DUMPDEBUGINFO_TAG
 	PVRSRV_ERROR eError;
 } __attribute__((packed)) PVRSRV_BRIDGE_OUT_DUMPDEBUGINFO;
 
+
+
 /*******************************************
             GetDevClockSpeed          
  *******************************************/
@@ -303,7 +257,7 @@ typedef struct PVRSRV_BRIDGE_OUT_DUMPDEBUGINFO_TAG
 /* Bridge in structure for GetDevClockSpeed */
 typedef struct PVRSRV_BRIDGE_IN_GETDEVCLOCKSPEED_TAG
 {
-	IMG_HANDLE hDevNode;
+	 IMG_UINT32 ui32EmptyStructPlaceholder;
 } __attribute__((packed)) PVRSRV_BRIDGE_IN_GETDEVCLOCKSPEED;
 
 
@@ -313,6 +267,8 @@ typedef struct PVRSRV_BRIDGE_OUT_GETDEVCLOCKSPEED_TAG
 	IMG_UINT32 ui32ui32ClockSpeed;
 	PVRSRV_ERROR eError;
 } __attribute__((packed)) PVRSRV_BRIDGE_OUT_GETDEVCLOCKSPEED;
+
+
 
 /*******************************************
             HWOpTimeout          
@@ -331,6 +287,8 @@ typedef struct PVRSRV_BRIDGE_OUT_HWOPTIMEOUT_TAG
 	PVRSRV_ERROR eError;
 } __attribute__((packed)) PVRSRV_BRIDGE_OUT_HWOPTIMEOUT;
 
+
+
 /*******************************************
             KickDevices          
  *******************************************/
@@ -348,6 +306,8 @@ typedef struct PVRSRV_BRIDGE_OUT_KICKDEVICES_TAG
 	PVRSRV_ERROR eError;
 } __attribute__((packed)) PVRSRV_BRIDGE_OUT_KICKDEVICES;
 
+
+
 /*******************************************
             ResetHWRLogs          
  *******************************************/
@@ -355,7 +315,7 @@ typedef struct PVRSRV_BRIDGE_OUT_KICKDEVICES_TAG
 /* Bridge in structure for ResetHWRLogs */
 typedef struct PVRSRV_BRIDGE_IN_RESETHWRLOGS_TAG
 {
-	IMG_HANDLE hDevNode;
+	 IMG_UINT32 ui32EmptyStructPlaceholder;
 } __attribute__((packed)) PVRSRV_BRIDGE_IN_RESETHWRLOGS;
 
 
@@ -365,6 +325,8 @@ typedef struct PVRSRV_BRIDGE_OUT_RESETHWRLOGS_TAG
 	PVRSRV_ERROR eError;
 } __attribute__((packed)) PVRSRV_BRIDGE_OUT_RESETHWRLOGS;
 
+
+
 /*******************************************
             SoftReset          
  *******************************************/
@@ -372,7 +334,6 @@ typedef struct PVRSRV_BRIDGE_OUT_RESETHWRLOGS_TAG
 /* Bridge in structure for SoftReset */
 typedef struct PVRSRV_BRIDGE_IN_SOFTRESET_TAG
 {
-	IMG_HANDLE hDevNode;
 	IMG_UINT64 ui64ResetValue1;
 	IMG_UINT64 ui64ResetValue2;
 } __attribute__((packed)) PVRSRV_BRIDGE_IN_SOFTRESET;
@@ -383,5 +344,7 @@ typedef struct PVRSRV_BRIDGE_OUT_SOFTRESET_TAG
 {
 	PVRSRV_ERROR eError;
 } __attribute__((packed)) PVRSRV_BRIDGE_OUT_SOFTRESET;
+
+
 
 #endif /* COMMON_SRVCORE_BRIDGE_H */

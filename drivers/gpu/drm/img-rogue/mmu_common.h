@@ -86,6 +86,7 @@ CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 #include "pvrsrv_error.h"
 #include "servicesext.h"
 
+
 /*!
 	The level of the MMU
 */
@@ -166,18 +167,27 @@ typedef struct _MMU_DEVVADDR_CONFIG_
 	IMG_UINT64	uiPCIndexMask;
 	/*! Page catalogue index shift */
 	IMG_UINT8	uiPCIndexShift;
+	/*! Total number of PC entries */
+	IMG_UINT32  uiNumEntriesPC;
 	/*! Page directory mask */
 	IMG_UINT64	uiPDIndexMask;
 	/*! Page directory shift */
 	IMG_UINT8	uiPDIndexShift;
+	/*! Total number of PD entries */
+	IMG_UINT32  uiNumEntriesPD;
 	/*! Page table mask */
 	IMG_UINT64	uiPTIndexMask;
 	/*! Page index shift */
 	IMG_UINT8	uiPTIndexShift;
+	/*! Total number of PT entries */
+	IMG_UINT32  uiNumEntriesPT;
 	/*! Page offset mask */
 	IMG_UINT64	uiPageOffsetMask;
 	/*! Page offset shift */
 	IMG_UINT8	uiPageOffsetShift;
+	/*! First virtual address mappable for this config */
+	IMG_UINT64  uiOffsetInBytes;
+
 } MMU_DEVVADDR_CONFIG;
 
 /*
@@ -245,9 +255,19 @@ typedef IMG_UINT32 MMU_PROTFLAGS_T;
 			(((n) << MMU_PROTFLAGS_DEVICE_OFFSET) & \
 			MMU_PROTFLAGS_DEVICE_MASK)
 
+
 typedef struct _MMU_CONTEXT_ MMU_CONTEXT;
 
 struct _PVRSRV_DEVICE_NODE_; 
+
+typedef struct _MMU_PAGESIZECONFIG_
+{
+	const MMU_PxE_CONFIG *psPDEConfig;
+	const MMU_PxE_CONFIG *psPTEConfig;
+	const MMU_DEVVADDR_CONFIG *psDevVAddrConfig;
+	IMG_UINT32 uiRefCount;
+	IMG_UINT32 uiMaxRefCount;
+} MMU_PAGESIZECONFIG;
 
 /*************************************************************************/ /*!
 @Function       MMU_ContextCreate
@@ -263,7 +283,9 @@ struct _PVRSRV_DEVICE_NODE_;
 */
 /*****************************************************************************/
 extern PVRSRV_ERROR
-MMU_ContextCreate (struct _PVRSRV_DEVICE_NODE_ *psDevNode, MMU_CONTEXT **ppsMMUContext);
+MMU_ContextCreate (struct _PVRSRV_DEVICE_NODE_ *psDevNode,
+				   MMU_CONTEXT **ppsMMUContext,
+				   MMU_DEVICEATTRIBS *psDevAttrs);
 
 
 /*************************************************************************/ /*!
@@ -529,6 +551,7 @@ void MMU_CheckFaultAddress(MMU_CONTEXT *psMMUContext, IMG_DEV_VIRTADDR *psDevVAd
 IMG_BOOL MMU_IsVDevAddrValid(MMU_CONTEXT *psMMUContext,
                              IMG_UINT32 uiLog2PageSize,
                              IMG_DEV_VIRTADDR sDevVAddr);
+
 
 #if defined(PDUMP)
 /*************************************************************************/ /*!

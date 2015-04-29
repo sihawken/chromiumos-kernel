@@ -53,6 +53,7 @@ CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
 #include "pmr.h"
 
+
 typedef struct _DEVMEMINT_CTX_ DEVMEMINT_CTX;
 typedef struct _DEVMEMINT_CTX_EXPORT_ DEVMEMINT_CTX_EXPORT;
 typedef struct _DEVMEMINT_HEAP_ DEVMEMINT_HEAP;
@@ -169,13 +170,12 @@ DevmemServerGetHeapHandle(DEVMEMINT_RESERVATION *psReservation,
  * that will be created by this call.
  */
 extern PVRSRV_ERROR
-DevmemIntCtxCreate(CONNECTION_DATA * psConnection,
-                 PVRSRV_DEVICE_NODE *psDeviceNode,
-                 /* devnode / perproc etc */
-
-                 DEVMEMINT_CTX **ppsDevmemCtxPtr,
-                 IMG_HANDLE *hPrivData
-                 );
+DevmemIntCtxCreate(CONNECTION_DATA *psConnection,
+                   PVRSRV_DEVICE_NODE *psDeviceNode,
+                   /* devnode / perproc etc */
+                   IMG_BOOL bKernelMemoryCtx,
+                   DEVMEMINT_CTX **ppsDevmemCtxPtr,
+                   IMG_HANDLE *hPrivData);
 /*
  * DevmemIntCtxDestroy()
  *

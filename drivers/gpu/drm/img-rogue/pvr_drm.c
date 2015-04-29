@@ -87,12 +87,6 @@ CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 #define PVR_DRM_DESC	"Imagination Technologies PVR DRM"
 #define	PVR_DRM_DATE	"20110701"
 
-#if (LINUX_VERSION_CODE >= KERNEL_VERSION(3,12,0))
-#define PVR_DRM_RENDER_ALLOW DRM_RENDER_ALLOW
-#else
-#define PVR_DRM_RENDER_ALLOW 0
-#endif
-
 /* These defines must be prefixed with "DRM_IOCTL_". */
 #define	DRM_IOCTL_PVR_SRVKM_CMD		DRM_IOWR(DRM_COMMAND_BASE + DRM_PVR_SRVKM_CMD, PVRSRV_BRIDGE_PACKAGE)
 
@@ -181,14 +175,10 @@ static int PVRSRVDRMLoad(struct drm_device *dev, unsigned long flags)
 		dev->driver->driver_features |= DRIVER_IRQ_SHARED;
 	}
 
-#if (LINUX_VERSION_CODE < KERNEL_VERSION(3,16,0))
-	iRes = drm_irq_install(dev);
-#else
 #if defined(LDM_PLATFORM)
 	iRes = drm_irq_install(dev, platform_get_irq(dev->platformdev, 0));
 #else
-	iRes =  drm_irq_install(dev, dev->pdev->irq);
-#endif
+	iRes = drm_irq_install(dev, dev->pdev->irq);
 #endif
 	if (iRes != 0)
 	{
@@ -307,11 +297,7 @@ static int PVRSRVDRMOpen(struct drm_device *dev, struct drm_file *file)
 
 #if !defined(NO_HARDWARE)
 #if defined(SUPPORT_DRM_DC_MODULE) || defined(SUPPORT_SYSTEM_INTERRUPT_HANDLING)
-#if (LINUX_VERSION_CODE < KERNEL_VERSION(3,14,0))
-static irqreturn_t PVRSRVDRMIRQHandler(DRM_IRQ_ARGS)
-#else
 static irqreturn_t PVRSRVDRMIRQHandler(int irq, void *arg)
-#endif
 {
 	struct drm_device *dev = arg;
 	struct pvr_drm_dev_priv *psDevPriv = (struct pvr_drm_dev_priv *)dev->dev_private;
@@ -393,21 +379,21 @@ static int PVRSRVDRMDbgDrvIoctl(struct drm_device *dev, void *arg, struct drm_fi
  */
 struct drm_ioctl_desc sPVRDRMIoctls[] =
 {
-	DRM_IOCTL_DEF_DRV(PVR_SRVKM_CMD, PVRSRV_BridgeDispatchKM, PVR_DRM_RENDER_ALLOW | DRM_UNLOCKED),
+	DRM_IOCTL_DEF_DRV(PVR_SRVKM_CMD, PVRSRV_BridgeDispatchKM, DRM_RENDER_ALLOW | DRM_UNLOCKED),
 #if defined(PDUMP)
 	DRM_IOCTL_DEF_DRV(PVR_DBGDRV_CMD, PVRSRVDRMDbgDrvIoctl, DRM_AUTH | DRM_UNLOCKED),
 #endif
 #if !defined(SUPPORT_KERNEL_SRVINIT)
-	DRM_IOCTL_DEF_DRV(PVR_UNPRIV_CMD, PVRDRMUnprivCmd, PVR_DRM_RENDER_ALLOW | DRM_UNLOCKED),
+	DRM_IOCTL_DEF_DRV(PVR_UNPRIV_CMD, PVRDRMUnprivCmd, DRM_RENDER_ALLOW | DRM_UNLOCKED),
 #endif
-	DRM_IOCTL_DEF_DRV(PVR_GEM_CREATE, PVRDRMGEMCreate, PVR_DRM_RENDER_ALLOW | DRM_UNLOCKED),
-	DRM_IOCTL_DEF_DRV(PVR_GEM_TO_IMG_HANDLE, PVRDRMGEMToIMGHandle, PVR_DRM_RENDER_ALLOW | DRM_UNLOCKED),
-	DRM_IOCTL_DEF_DRV(PVR_IMG_TO_GEM_HANDLE, PVRDRMIMGToGEMHandle, PVR_DRM_RENDER_ALLOW | DRM_UNLOCKED),
-	DRM_IOCTL_DEF_DRV(PVR_GEM_SYNC_GET, PVRDRMGEMSyncGet, PVR_DRM_RENDER_ALLOW | DRM_UNLOCKED),
-	DRM_IOCTL_DEF_DRV(PVR_GEM_CREATE_FENCE_CONTEXT, PVRDRMGEMCreateFenceContext, PVR_DRM_RENDER_ALLOW | DRM_UNLOCKED),
-	DRM_IOCTL_DEF_DRV(PVR_GEM_DESTROY_FENCE_CONTEXT, PVRDRMGEMDestroyFenceContext, PVR_DRM_RENDER_ALLOW | DRM_UNLOCKED),
-	DRM_IOCTL_DEF_DRV(PVR_GEM_ATTACH_FENCE, PVRDRMGEMAttachFence, PVR_DRM_RENDER_ALLOW | DRM_UNLOCKED),
-	DRM_IOCTL_DEF_DRV(PVR_GEM_CREATE_FENCE, PVRDRMGEMCreateFence, PVR_DRM_RENDER_ALLOW | DRM_UNLOCKED),
+	DRM_IOCTL_DEF_DRV(PVR_GEM_CREATE, PVRDRMGEMCreate, DRM_RENDER_ALLOW | DRM_UNLOCKED),
+	DRM_IOCTL_DEF_DRV(PVR_GEM_TO_IMG_HANDLE, PVRDRMGEMToIMGHandle, DRM_RENDER_ALLOW | DRM_UNLOCKED),
+	DRM_IOCTL_DEF_DRV(PVR_IMG_TO_GEM_HANDLE, PVRDRMIMGToGEMHandle, DRM_RENDER_ALLOW | DRM_UNLOCKED),
+	DRM_IOCTL_DEF_DRV(PVR_GEM_SYNC_GET, PVRDRMGEMSyncGet, DRM_RENDER_ALLOW | DRM_UNLOCKED),
+	DRM_IOCTL_DEF_DRV(PVR_GEM_CREATE_FENCE_CONTEXT, PVRDRMGEMCreateFenceContext, DRM_RENDER_ALLOW | DRM_UNLOCKED),
+	DRM_IOCTL_DEF_DRV(PVR_GEM_DESTROY_FENCE_CONTEXT, PVRDRMGEMDestroyFenceContext, DRM_RENDER_ALLOW | DRM_UNLOCKED),
+	DRM_IOCTL_DEF_DRV(PVR_GEM_ATTACH_FENCE, PVRDRMGEMAttachFence, DRM_RENDER_ALLOW | DRM_UNLOCKED),
+	DRM_IOCTL_DEF_DRV(PVR_GEM_CREATE_FENCE, PVRDRMGEMCreateFence, DRM_RENDER_ALLOW | DRM_UNLOCKED),
 };
 
 #if defined(CONFIG_COMPAT)
@@ -442,7 +428,6 @@ static long PVRSRVDRMCompatIoctl(struct file *file,
 }
 #endif /* defined(CONFIG_COMPAT) */
 
-#if (LINUX_VERSION_CODE >= KERNEL_VERSION(3,3,0))
 static const struct file_operations sPVRFileOps =
 {
 	.owner			= THIS_MODULE,
@@ -460,26 +445,18 @@ static const struct file_operations sPVRFileOps =
 #endif
 	.mmap			= PVRSRV_MMap,
 	.poll			= drm_poll,
-#if (LINUX_VERSION_CODE < KERNEL_VERSION(3,12,0)) && ! defined(CHROMIUMOS_WORKAROUNDS_KERNEL310)
-	.fasync			= drm_fasync,
-#endif
 	.read			= drm_read,
 };
-#endif /* (LINUX_VERSION_CODE >= KERNEL_VERSION(3,3,0)) */
 
 struct drm_driver sPVRDRMDriver =
 {
 	.driver_features =
-#if defined(PVR_DRM_USE_PRIME)
 				DRIVER_PRIME |
-#endif
 #if !defined(NO_HARDWARE)
 				DRIVER_HAVE_IRQ |
 #endif
 				DRIVER_MODESET |
-#if (LINUX_VERSION_CODE >= KERNEL_VERSION(3,12,0))
 				DRIVER_RENDER |
-#endif
 				DRIVER_GEM,
 
 	.dev_priv_size		= 0,
@@ -501,32 +478,13 @@ struct drm_driver sPVRDRMDriver =
 #endif
 #endif
 	.gem_free_object	= PVRSRVGEMFreeObject,
-#if defined(PVR_DRM_USE_PRIME)
 	.prime_handle_to_fd	= drm_gem_prime_handle_to_fd,
 	.prime_fd_to_handle	= drm_gem_prime_fd_to_handle,
 	.gem_prime_export	= PVRSRVPrimeExport,
 	.gem_prime_import	= PVRSRVPrimeImport,
-#endif
 	.ioctls			= sPVRDRMIoctls,
 	.num_ioctls		= ARRAY_SIZE(sPVRDRMIoctls),
-#if (LINUX_VERSION_CODE >= KERNEL_VERSION(3,3,0))
 	.fops			= &sPVRFileOps,
-#else /* (LINUX_VERSION_CODE >= KERNEL_VERSION(3,3,0)) */
-	.fops =
-	{
-		.owner		= THIS_MODULE,
-		.open		= drm_open,
-		.release	= drm_release,
-		.unlocked_ioctl	= drm_ioctl,
-#if defined(CONFIG_COMPAT)
-		.compat_ioctl	= PVRSRVDRMCompatIoctl,
-#endif
-		.mmap		= PVRSRV_MMap,
-		.poll		= drm_poll,
-		.fasync		= drm_fasync,
-		.read		= drm_read,
-	},
-#endif /* (LINUX_VERSION_CODE >= KERNEL_VERSION(3,3,0)) */
 #if (LINUX_VERSION_CODE >= KERNEL_VERSION(3,18,0))
 #if defined(LDM_PCI)
 	.set_busid      = drm_pci_set_busid,

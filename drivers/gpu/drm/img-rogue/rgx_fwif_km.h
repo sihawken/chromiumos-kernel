@@ -139,6 +139,9 @@ typedef struct _RGXFWIF_TACTX_STATE_
 	IMG_UINT64	RGXFW_ALIGN uTAReg_VBS_SO_PRIM1;
 	IMG_UINT64	RGXFW_ALIGN uTAReg_VBS_SO_PRIM2;
 	IMG_UINT64	RGXFW_ALIGN uTAReg_VBS_SO_PRIM3;
+#if defined(RGX_FEATURE_SCALABLE_VDM_GPP) || defined(RGX_FEATURE_PDS_PER_DUST)
+	IMG_UINT16	RGXFW_ALIGN ui16TACurrentIdx;
+#endif
 } UNCACHED_ALIGN RGXFWIF_TACTX_STATE;
 
 
@@ -330,7 +333,6 @@ typedef struct _RGXFWIF_MMUCACHEDATA_
 {
 	PRGXFWIF_FWMEMCONTEXT		psMemoryContext;
 	IMG_UINT32					ui32Flags;
-	IMG_UINT32					ui32CacheSequenceNum;
 } RGXFWIF_MMUCACHEDATA;
 
 typedef struct _RGXFWIF_SLCBPCTLDATA_
@@ -367,7 +369,7 @@ typedef struct _RGXFWIF_KCCB_CMD_KICK_DATA_
 
 typedef struct _RGXFWIF_KCCB_CMD_FENCE_DATA_
 {
-	IMG_UINT32 uiSyncObjDevVAddr;
+	RGXFWIF_DEV_VIRTADDR sSyncObjDevVAddr;
 	IMG_UINT32 uiUpdateVal;
 } RGXFWIF_KCCB_CMD_SYNC_DATA;
 
@@ -397,7 +399,7 @@ typedef struct _RGXFWIF_CLEANUP_REQUEST_
 		PRGXFWIF_RPM_FREELIST 		psRPMFreelist;			/*!< RPM Freelist to cleanup */
 #endif
 	} uCleanupData;
-	IMG_UINT32						uiSyncObjDevVAddr;		/*!< sync primitive used to indicate state of the request */
+	RGXFWIF_DEV_VIRTADDR						sSyncObjDevVAddr;		/*!< sync primitive used to indicate state of the request */
 } RGXFWIF_CLEANUP_REQUEST;
 
 typedef enum _RGXFWIF_POWER_TYPE_
@@ -464,7 +466,7 @@ typedef struct _RGXFWIF_HWPERF_SELECT_CUSTOM_CNTRS_
 
 typedef struct _RGXFWIF_ZSBUFFER_BACKING_DATA_
 {
-	IMG_UINT32				psZSBufferFWDevVAddr; 				/*!< ZS-Buffer FW address */
+	RGXFWIF_DEV_VIRTADDR	sZSBufferFWDevVAddr; 				/*!< ZS-Buffer FW address */
 	IMG_UINT32				bDone;								/*!< action backing/unbacking succeeded */
 } RGXFWIF_ZSBUFFER_BACKING_DATA;
 
@@ -476,7 +478,7 @@ typedef struct _RGXFWIF_ZSBUFFER_BACKING_DATA_
 
 typedef struct _RGXFWIF_FREELIST_GS_DATA_
 {
-	IMG_UINT32				psFreeListFWDevVAddr; 				/*!< Freelist FW address */
+	RGXFWIF_DEV_VIRTADDR	sFreeListFWDevVAddr; 				/*!< Freelist FW address */
 	IMG_UINT32				ui32DeltaSize;						/*!< Amount of the Freelist change */
 	IMG_UINT32				ui32NewSize;						/*!< New amount of pages on the freelist */
 } RGXFWIF_FREELIST_GS_DATA;
@@ -528,7 +530,7 @@ typedef enum _RGXFWIF_KCCB_CMD_TYPE_
 	RGXFWIF_KCCB_CMD_SLCFLUSHINVAL				= 108, /*!< slc flush and invalidation request */
 	RGXFWIF_KCCB_CMD_CLEANUP					= 109, /*!< Requests cleanup of a FW resource (type specified in the command data) */
 	RGXFWIF_KCCB_CMD_POW						= 110, /*!< Power request */
-	RGXFWIF_KCCB_CMD_HWPERF_CTRL_EVENTS			= 111, /*!< Control the HWPerf event generation behaviour */
+	RGXFWIF_KCCB_CMD_HWPERF_UPDATE_CONFIG			= 111, /*!< Configure HWPerf events (to be generated) and HWPerf buffer address (if required) */
 	RGXFWIF_KCCB_CMD_HWPERF_CONFIG_ENABLE_BLKS	= 112, /*!< Configure, clear and enable multiple HWPerf blocks */
 	RGXFWIF_KCCB_CMD_HWPERF_CTRL_BLKS			= 113, /*!< Enable or disable multiple HWPerf blocks (reusing existing configuration) */
 	RGXFWIF_KCCB_CMD_CORECLKSPEEDCHANGE			= 114, /*!< CORE clock speed change event */
@@ -541,6 +543,7 @@ typedef enum _RGXFWIF_KCCB_CMD_TYPE_
 	RGXFWIF_KCCB_CMD_REGCONFIG                  = 121,
 	RGXFWIF_KCCB_CMD_HWPERF_SELECT_CUSTOM_CNTRS = 122, /*!< Configure the custom counters for HWPerf */
 	RGXFWIF_KCCB_CMD_HWPERF_CONFIG_ENABLE_BLKS_DIRECT	= 123, /*!< Configure, clear and enable multiple HWPerf blocks during the init process*/
+	RGXFWIF_KCCB_CMD_LOGTYPE_UPDATE             = 124, /*!< Ask the firmware to update its cached ui32LogType value from the (shared) tracebuf control structure */
 
 #if defined(RGX_FEATURE_RAY_TRACING)
 	RGXFWIF_FWCCB_CMD_DOPPLER_MEMORY_GROW		= 130,
@@ -550,7 +553,9 @@ typedef enum _RGXFWIF_KCCB_CMD_TYPE_
 /* Kernel CCB command packet */
 typedef struct _RGXFWIF_KCCB_CMD_
 {
-	RGXFWIF_KCCB_CMD_TYPE					eCmdType;			/*!< Command type */
+	RGXFWIF_KCCB_CMD_TYPE  eCmdType; /*!< Command type */
+	RGXFWIF_DM             eDM;      /*!< DM associated with the command */
+
 	union
 	{
 		RGXFWIF_KCCB_CMD_KICK_DATA			sCmdKickData;			/*!< Data for Kick command */
@@ -671,6 +676,7 @@ typedef struct _RGXFWIF_RUNTIME_CFG_
 	IMG_BOOL				bActivePMLatencyPersistant;	/* If set, APM latency does not reset to system default each GPU power transition */
 	IMG_UINT32				ui32CoreClockSpeed;			/* Core clock speed, currently only used to calculate timer ticks */
 	IMG_UINT32				ui32DefaultDustsNumInit;	/* Last number of dusts change requested by the host */
+	PRGXFWIF_HWPERFBUF			pui8HWPerfBuf;			/* On-demand allocated HWPerf buffer address, to be passed to the FW */
 } RGXFWIF_RUNTIME_CFG;
 
 /*!
@@ -698,9 +704,9 @@ typedef struct _RGXFWIF_INIT_
 	IMG_UINT32				uiPowerSync;
 	IMG_UINT32				ui32FilterFlags;
 
-	/* Kernel CCBs */
-	PRGXFWIF_CCB_CTL		psKernelCCBCtl[RGXFWIF_DM_MAX];
-	PRGXFWIF_CCB			psKernelCCB[RGXFWIF_DM_MAX];
+	/* Kernel CCB */
+	PRGXFWIF_CCB_CTL		psKernelCCBCtl;
+	PRGXFWIF_CCB			psKernelCCB;
 
 	/* Firmware CCB */
 	PRGXFWIF_CCB_CTL		psFirmwareCCBCtl;
@@ -723,7 +729,6 @@ typedef struct _RGXFWIF_INIT_
 	PRGXFWIF_RUNTIME_CFG	psRuntimeCfg;
 
 	PRGXFWIF_TRACEBUF		psTraceBufCtl;
-	PRGXFWIF_HWPERFBUF		pui8HWPerfBuf;
 	IMG_UINT64	RGXFW_ALIGN ui64HWPerfFilter;
 
 	PRGXFWIF_HWRINFOBUF		psRGXFWIfHWRInfoBufCtl;
@@ -747,6 +752,8 @@ typedef struct _RGXFWIF_INIT_
 
 	/* Flag to be set by the Firmware after successful start */
 	IMG_BOOL				bFirmwareStarted;
+
+	IMG_UINT32				ui32MarkerVal;
 
 	IMG_UINT32				ui32FirmwareStartedTimeStamp;
 

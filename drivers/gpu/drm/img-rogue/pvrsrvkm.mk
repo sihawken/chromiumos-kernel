@@ -3,9 +3,12 @@ pvrsrvkm-y += \
  server_cachegeneric_bridge.o \
  server_cmm_bridge.o \
  server_debugmisc_bridge.o \
+ client_htbuffer_bridge.o \
+ server_dmabuf_bridge.o \
  client_mm_bridge.o \
  client_pvrtl_bridge.o \
  client_sync_bridge.o \
+ server_htbuffer_bridge.o \
  server_mm_bridge.o \
  server_pvrtl_bridge.o \
  server_regconfig_bridge.o \
@@ -24,6 +27,7 @@ pvrsrvkm-y += \
  devicemem_heapcfg.o \
  devicemem_server.o \
  handle.o \
+ htbserver.o \
  lists.o \
  mmu_common.o \
  physheap.o \
@@ -83,6 +87,7 @@ pvrsrvkm-y += \
  devicemem_utils.o \
  dllist.o \
  hash.o \
+ htbuffer.o \
  ra.o \
  sync.o \
  tlclient.o \

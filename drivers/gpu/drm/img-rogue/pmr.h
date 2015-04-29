@@ -746,7 +746,8 @@ PMRPDumpSaveToFile(const PMR *psPMR,
                    IMG_DEVMEM_OFFSET_T uiLogicalOffset,
                    IMG_DEVMEM_SIZE_T uiSize,
                    IMG_UINT32 uiArraySize,
-                   const IMG_CHAR *pszFilename);
+                   const IMG_CHAR *pszFilename,
+                   IMG_UINT32 uiFileOffset);
 #else	/* PDUMP */
 
 
@@ -833,13 +834,15 @@ PMRPDumpSaveToFile(const PMR *psPMR,
                    IMG_DEVMEM_OFFSET_T uiLogicalOffset,
                    IMG_DEVMEM_SIZE_T uiSize,
                    IMG_UINT32 uiArraySize,
-                   const IMG_CHAR *pszFilename)
+                   const IMG_CHAR *pszFilename,
+                   IMG_UINT32 uiFileOffset)
 {
 	PVR_UNREFERENCED_PARAMETER(psPMR);
 	PVR_UNREFERENCED_PARAMETER(uiLogicalOffset);
 	PVR_UNREFERENCED_PARAMETER(uiSize);
 	PVR_UNREFERENCED_PARAMETER(uiArraySize);
 	PVR_UNREFERENCED_PARAMETER(pszFilename);
+	PVR_UNREFERENCED_PARAMETER(uiFileOffset);
 	return PVRSRV_OK;
 }
 

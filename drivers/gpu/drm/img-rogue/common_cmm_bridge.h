@@ -51,6 +51,7 @@ CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 #include "devicemem_typedefs.h"
 
 
+
 #define PVRSRV_BRIDGE_CMM_CMD_FIRST			0
 #define PVRSRV_BRIDGE_CMM_DEVMEMINTCTXEXPORT			PVRSRV_BRIDGE_CMM_CMD_FIRST+0
 #define PVRSRV_BRIDGE_CMM_DEVMEMINTCTXUNEXPORT			PVRSRV_BRIDGE_CMM_CMD_FIRST+1
@@ -76,6 +77,8 @@ typedef struct PVRSRV_BRIDGE_OUT_DEVMEMINTCTXEXPORT_TAG
 	PVRSRV_ERROR eError;
 } __attribute__((packed)) PVRSRV_BRIDGE_OUT_DEVMEMINTCTXEXPORT;
 
+
+
 /*******************************************
             DevmemIntCtxUnexport          
  *******************************************/
@@ -92,6 +95,8 @@ typedef struct PVRSRV_BRIDGE_OUT_DEVMEMINTCTXUNEXPORT_TAG
 {
 	PVRSRV_ERROR eError;
 } __attribute__((packed)) PVRSRV_BRIDGE_OUT_DEVMEMINTCTXUNEXPORT;
+
+
 
 /*******************************************
             DevmemIntCtxImport          
@@ -111,5 +116,7 @@ typedef struct PVRSRV_BRIDGE_OUT_DEVMEMINTCTXIMPORT_TAG
 	IMG_HANDLE hPrivData;
 	PVRSRV_ERROR eError;
 } __attribute__((packed)) PVRSRV_BRIDGE_OUT_DEVMEMINTCTXIMPORT;
+
+
 
 #endif /* COMMON_CMM_BRIDGE_H */

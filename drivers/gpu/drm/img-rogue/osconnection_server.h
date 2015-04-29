@@ -94,7 +94,7 @@ static INLINE PVRSRV_DEVICE_NODE* OSGetDevData(CONNECTION_DATA *psConnection)
 {
 	PVR_UNREFERENCED_PARAMETER(psConnection);
 
-	return IMG_NULL;
+	return NULL;
 }
 #endif	/* defined(__linux__) */
 

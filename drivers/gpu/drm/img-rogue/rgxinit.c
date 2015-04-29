@@ -62,7 +62,7 @@ CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
 #include "rgxmmuinit.h"
 #if defined(RGX_FEATURE_MIPS)
-#include "rgxmipsmmu.h"
+#include "rgxmipsmmuinit.h"
 #endif
 #include "devicemem_utils.h"
 #include "devicemem_server.h"
@@ -195,282 +195,174 @@ static void RGXCheckFWActivePowerState(void *psDevice)
 
 }
 
-static RGXFWIF_GPU_UTIL_STATS RGXGetGpuUtilStats(PVRSRV_DEVICE_NODE *psDeviceNode)
+
+static PVRSRV_ERROR RGXRegisterGpuUtilStats(IMG_HANDLE *phGpuUtilUser)
 {
-	PVRSRV_RGXDEV_INFO     *psDevInfo = psDeviceNode->pvDevice;
-	RGXFWIF_GPU_UTIL_FWCB  *psUtilFWCb = psDevInfo->psRGXFWIfGpuUtilFWCb;
-	IMG_UINT32             ui32StatActiveLow = 0, ui32StatActiveHigh = 0, ui32StatBlocked = 0, ui32StatIdle = 0;
-	IMG_UINT32             ui32StatCumulative = 0;
-	IMG_UINT32             ui32WOffSample, ui32PrevWOffSample, ui32PriorWOffSample;
-	IMG_UINT32             ui32WOffSampleSaved;
-	IMG_UINT64             ui64CurrentTimer;
-	IMG_UINT32             ui32Remainder;
-#if defined(GPU_UTIL_SLC_STALL_COUNTERS)
-	IMG_UINT64             ui64TotalActivePeriod = 0;
-	IMG_UINT32             ui32TotalStalledPeriod[RGXFWIF_SLC_STALL_COUNTERS_NUM] = {0};
-	IMG_UINT32             ui32CurrentSLCCounters[RGXFWIF_SLC_STALL_COUNTERS_NUM] = {0};
-#endif
-	RGXFWIF_GPU_UTIL_STATS sRet = {0};
-	PVRSRV_DEV_POWER_STATE ePowerState;
-	PVRSRV_ERROR           eError;
-	IMG_UINT32             ui32Type;
-	IMG_UINT32             ui32NextType;
+	RGXFWIF_GPU_UTIL_STATS *psAggregateStats;
 
-	static RGXFWIF_GPU_UTIL_STATS sPreviousStats;
-	static IMG_UINT32 ui32WarningTicks = 0;
-
-
-	/* if the DVFS Table has not been initialised or does not contain a proper
-	 * value (in Hz not MHz) in any entry then we can't compute the GPU utilisation */
-	if((psDevInfo->psGpuDVFSTable == NULL) ||
-	   (psDevInfo->psGpuDVFSTable->aui32DVFSClock[psDevInfo->psGpuDVFSTable->ui32CurrentDVFSId] < 1000))
+	psAggregateStats = OSAllocMem(sizeof(RGXFWIF_GPU_UTIL_STATS));
+	if(psAggregateStats == NULL)
 	{
-		return sRet;
+		return PVRSRV_ERROR_OUT_OF_MEMORY;
 	}
 
-	/* take the power lock as we might issue an OSReadHWReg64 below */
-	eError = PVRSRVPowerLock();
-	if (eError != PVRSRV_OK)
-	{
-		return sRet;
-	}
+	psAggregateStats->ui64GpuStatActiveLow  = 0;
+	psAggregateStats->ui64GpuStatIdle       = 0;
+	psAggregateStats->ui64GpuStatActiveHigh = 0;
+	psAggregateStats->ui64GpuStatBlocked    = 0;
 
-	/* write offset is incremented after writing to FWCB, so subtract 1 */
-	ui32WOffSample = psUtilFWCb->ui32WriteOffset;
-	if(ui32WOffSample == 0)
-	{
-		ui32WOffSample = RGXFWIF_GPU_UTIL_FWCB_SIZE;
-	}
-	ui32WOffSample--;
-	ui32WOffSampleSaved = ui32PrevWOffSample = ui32PriorWOffSample = ui32WOffSample;
+	/* Not used */
+	psAggregateStats->bValid = IMG_FALSE;
+	psAggregateStats->ui64GpuStatCumulative = 0;
 
-	PVRSRVGetDevicePowerState(psDeviceNode->sDevId.ui32DeviceIndex, &ePowerState);
-	if (ePowerState != PVRSRV_DEV_POWER_STATE_ON) /* GPU powered off */
-	{
-		ui64CurrentTimer = OSClockus64() & RGXFWIF_GPU_UTIL_FWCB_OS_TIMER_MASK;
-		ui32NextType = RGXFWIF_GPU_UTIL_FWCB_TYPE_POWER_ON;
-	}
-	else                                          /* GPU powered on */
-	{
-		ui64CurrentTimer = RGXReadHWTimerReg(psDevInfo);
-		ui32NextType = RGXFWIF_GPU_UTIL_FWCB_TYPE_CRTIME;
-#if defined(GPU_UTIL_SLC_STALL_COUNTERS)
-		#define FOR_EACH_SLC_STALL_COUNTER(index, slccounter) \
-			ui32CurrentSLCCounters[index] = OSReadHWReg32(psDevInfo->pvRegsBaseKM, slccounter) >> RGXFWIF_GPU_UTIL_SLC_COUNTERS_SHIFT;
-			RGXFWIF_SLC_STALL_COUNTERS_LIST
-		#undef FOR_EACH_SLC_STALL_COUNTER
-#endif
-	}
-#if defined(PVR_POWER_ACTOR) && defined(PVR_DVFS)
-		/* Power actor enabled */
-		sRet.ui32GpuEnergy = psDevInfo->psRGXFWIfTraceBuf->ui32PowMonEnergy;
-#endif
+	*phGpuUtilUser = psAggregateStats;
 
-	PVRSRVPowerUnlock();
-
-	do
-	{
-		IMG_UINT64 ui64FWCbEntryCurrent = psUtilFWCb->aui64CB[ui32WOffSample];
-
-		if (ui64FWCbEntryCurrent != RGXFWIF_GPU_UTIL_FWCB_RESERVED)
-		{
-			IMG_UINT64 ui64Period = 0;
-
-			ui32Type = RGXFWIF_GPU_UTIL_FWCB_ENTRY_TYPE(ui64FWCbEntryCurrent);
-
-			switch(ui32Type)
-			{
-				case RGXFWIF_GPU_UTIL_FWCB_TYPE_CRTIME:
-				{
-					IMG_UINT32 ui32DVFSHistClock =
-							psDevInfo->psGpuDVFSTable->aui32DVFSClock[RGXFWIF_GPU_UTIL_FWCB_ENTRY_ID(ui64FWCbEntryCurrent)];
-
-					/* Calculate the difference between current CR timer and CR timer at DVFS transition */
-					ui64Period = ui64CurrentTimer - RGXFWIF_GPU_UTIL_FWCB_ENTRY_CR_TIMER(ui64FWCbEntryCurrent);
-
-#if defined(GPU_UTIL_SLC_STALL_COUNTERS)
-					if(((RGXFWIF_GPU_UTIL_FWCB_ENTRY_STATE(ui64FWCbEntryCurrent) == RGXFWIF_GPU_UTIL_FWCB_STATE_ACTIVE_HIGH) ||
-					   (RGXFWIF_GPU_UTIL_FWCB_ENTRY_STATE(ui64FWCbEntryCurrent) == RGXFWIF_GPU_UTIL_FWCB_STATE_ACTIVE_LOW))   )
-					{
-						IMG_UINT32 ui32TmpCounters[RGXFWIF_SLC_STALL_COUNTERS_NUM];
-
-						ui64TotalActivePeriod += ui64Period;
-
-						#define FOR_EACH_SLC_STALL_COUNTER(index, slccounter) \
-							do{ \
-								ui32TmpCounters[index] = psUtilFWCb->ui16SLCStallCounters[ui32WOffSample][index]; \
-								if(ui32CurrentSLCCounters[index] > ui32TmpCounters[index]) \
-								{ \
-									ui32TotalStalledPeriod[index] += ui32CurrentSLCCounters[index] - ui32TmpCounters[index]; \
-								} \
-								ui32CurrentSLCCounters[index] = ui32TmpCounters[index]; \
-							} while(0);
-							RGXFWIF_SLC_STALL_COUNTERS_LIST
-						#undef FOR_EACH_SLC_STALL_COUNTER
-					}
-					else
-					{
-						#define FOR_EACH_SLC_STALL_COUNTER(index, slccounter) \
-							ui32CurrentSLCCounters[index] = psUtilFWCb->ui16SLCStallCounters[ui32WOffSample][index];
-							RGXFWIF_SLC_STALL_COUNTERS_LIST
-						#undef FOR_EACH_SLC_STALL_COUNTER
-					}
-#endif
-
-					/* Scale the difference to microseconds */
-					ui64Period = RGXFWIF_GET_DELTA_OSTIME_US(ui64Period, ui32DVFSHistClock, ui32Remainder);
-
-					/* Update "now" to CR Timer of current entry */
-					ui64CurrentTimer = RGXFWIF_GPU_UTIL_FWCB_ENTRY_CR_TIMER(ui64FWCbEntryCurrent);
-
-					break;
-				}
-
-				case RGXFWIF_GPU_UTIL_FWCB_TYPE_POWER_OFF:
-
-					/* Calculate the difference between OS timers at power-on/power-off transitions */
-					ui64Period = ui64CurrentTimer - RGXFWIF_GPU_UTIL_FWCB_ENTRY_OS_TIMER(ui64FWCbEntryCurrent);
-
-					break;
-
-				case RGXFWIF_GPU_UTIL_FWCB_TYPE_POWER_ON:
-				case RGXFWIF_GPU_UTIL_FWCB_TYPE_END_CRTIME:
-
-					/* Update "now" to the Timer of current entry */
-					if(ui32Type == RGXFWIF_GPU_UTIL_FWCB_TYPE_POWER_ON)
-					{
-						ui64CurrentTimer = RGXFWIF_GPU_UTIL_FWCB_ENTRY_OS_TIMER(ui64FWCbEntryCurrent);
-					}
-					else
-					{
-						ui64CurrentTimer = RGXFWIF_GPU_UTIL_FWCB_ENTRY_CR_TIMER(ui64FWCbEntryCurrent);
-					}
-
-					/* Move to next-previous state transition */
-					if(ui32WOffSample == 0)
-					{
-						ui32WOffSample = RGXFWIF_GPU_UTIL_FWCB_SIZE;
-					}
-					ui32WOffSample--;
-
-					/* Remember the next-previous entry type */
-					ui32NextType = ui32Type;
-
-					continue;
-
-				default:
-					PVR_DPF((PVR_DBG_WARNING,"RGXGetGpuUtilStats: Wrong type: %8.8X", ui32Type));
-					break;
-			}
-
-			/* If calculated period goes beyond the time window that we want to look at to calculate stats,
-				cut it down to this window */
-			if (((IMG_UINT64)ui32StatCumulative + ui64Period) > (IMG_UINT64)RGXFWIF_GPU_STATS_WINDOW_SIZE_US)
-			{
-				ui64Period = RGXFWIF_GPU_STATS_WINDOW_SIZE_US - ui32StatCumulative;
-			}
-		
-			/* Update cumulative time of state transition */
-			ui32StatCumulative += (IMG_UINT32)ui64Period;
-
-			/* Update per-state cumulative times */
-			switch (RGXFWIF_GPU_UTIL_FWCB_ENTRY_STATE(ui64FWCbEntryCurrent))
-			{
-				case RGXFWIF_GPU_UTIL_FWCB_STATE_ACTIVE_LOW:
-					ui32StatActiveLow += (IMG_UINT32)ui64Period;
-					break;
-				case RGXFWIF_GPU_UTIL_FWCB_STATE_IDLE:
-					ui32StatIdle += (IMG_UINT32)ui64Period;
-					break;
-				case RGXFWIF_GPU_UTIL_FWCB_STATE_ACTIVE_HIGH:
-					ui32StatActiveHigh += (IMG_UINT32)ui64Period;
-					break;
-				case RGXFWIF_GPU_UTIL_FWCB_STATE_BLOCKED:
-					ui32StatBlocked += (IMG_UINT32)ui64Period;
-					break;
-			}
-		}
-		else
-		{
-			/* current sample is reserved */
-			break;
-		}
-
-		/* Move to next-previous state transition */
-		ui32PriorWOffSample = ui32PrevWOffSample;
-		ui32PrevWOffSample = ui32WOffSample;
-		if(ui32WOffSample == 0)
-		{
-			ui32WOffSample = RGXFWIF_GPU_UTIL_FWCB_SIZE;
-		}
-		ui32WOffSample--;
-
-		/* Remember the next-previous entry type */
-		ui32NextType = ui32Type;
-
-		ui32WOffSampleSaved = psUtilFWCb->ui32WriteOffset;
-	}
-	/* break if the FW or the Host wrote something to the CB while we were reading it
-	 * or if we have already calculated the whole window */
-	while ((ui32WOffSample != ui32WOffSampleSaved) && 
-		   (ui32PrevWOffSample != ui32WOffSampleSaved) && 
-		   (ui32PriorWOffSample != ui32WOffSampleSaved) && 
-		   (ui32StatCumulative < RGXFWIF_GPU_STATS_WINDOW_SIZE_US));
-
-	if (ui32StatCumulative)
-	{
-		/* Update stats */
-		sRet.ui32GpuStatActiveLow	= OSDivide64(((IMG_UINT64)ui32StatActiveLow * RGXFWIF_GPU_STATS_MAX_VALUE_OF_STATE), ui32StatCumulative, &ui32Remainder);
-		sRet.ui32GpuStatActiveHigh	= OSDivide64(((IMG_UINT64)ui32StatActiveHigh * RGXFWIF_GPU_STATS_MAX_VALUE_OF_STATE), ui32StatCumulative, &ui32Remainder);
-		sRet.ui32GpuStatBlocked     = OSDivide64(((IMG_UINT64)ui32StatBlocked * RGXFWIF_GPU_STATS_MAX_VALUE_OF_STATE), ui32StatCumulative, &ui32Remainder);
-		sRet.ui32GpuStatIdle        = OSDivide64(((IMG_UINT64)ui32StatIdle * RGXFWIF_GPU_STATS_MAX_VALUE_OF_STATE), ui32StatCumulative, &ui32Remainder);
-		sRet.bValid                 = IMG_TRUE;
-
-#if defined(GPU_UTIL_SLC_STALL_COUNTERS)
-		ui64TotalActivePeriod >>= RGXFWIF_SLC_COUNTER_MEMORY_SAVER_SHIFT;
-
-		if(ui64TotalActivePeriod != 0)
-		{
-			IMG_UINT32 ui32MaxRatio = 0;
-			IMG_UINT32 i;
-
-			for(i = 0; i < RGXFWIF_SLC_STALL_COUNTERS_NUM; i++)
-			{
-				ui32MaxRatio = MAX(ui32MaxRatio, ui32TotalStalledPeriod[i]);
-			}
-			sRet.ui32SLCStallsRatio = OSDivide64(ui32MaxRatio * RGXFWIF_GPU_STATS_MAX_VALUE_OF_STATE, ui64TotalActivePeriod, &ui32Remainder);
-		}
-#endif
-
-		if(ui32StatCumulative < RGXFWIF_GPU_STATS_WINDOW_SIZE_US)
-		{
-#define RGX_GPU_UTIL_STAT_MULTIPLIER 1000  /* Multiply everything to get some better accuracy when weighting last and previous values */
-#define RGX_GPU_UTIL_STAT_SCALE 4          /* Give less importance to the values just computed */
-#define RGX_GPU_UTIL_STAT_WARNING_PERIOD 8
-			IMG_UINT32 ui32LastStatWeight = (RGX_GPU_UTIL_STAT_MULTIPLIER * ui32StatCumulative)/(RGX_GPU_UTIL_STAT_SCALE * RGXFWIF_GPU_STATS_WINDOW_SIZE_US);
-			IMG_UINT32 ui32PrevStatWeight = (RGX_GPU_UTIL_STAT_MULTIPLIER - ui32LastStatWeight);
-
-			sRet.ui32GpuStatActiveHigh  = ( (sRet.ui32GpuStatActiveHigh * ui32LastStatWeight) + (sPreviousStats.ui32GpuStatActiveHigh * ui32PrevStatWeight) ) / RGX_GPU_UTIL_STAT_MULTIPLIER;
-			sRet.ui32GpuStatActiveLow   = ( (sRet.ui32GpuStatActiveLow * ui32LastStatWeight) + (sPreviousStats.ui32GpuStatActiveLow * ui32PrevStatWeight) ) / RGX_GPU_UTIL_STAT_MULTIPLIER;
-			sRet.ui32GpuStatBlocked     = ( (sRet.ui32GpuStatBlocked * ui32LastStatWeight) + (sPreviousStats.ui32GpuStatBlocked * ui32PrevStatWeight) ) / RGX_GPU_UTIL_STAT_MULTIPLIER;
-			sRet.ui32GpuStatIdle        = ( (sRet.ui32GpuStatIdle * ui32LastStatWeight) + (sPreviousStats.ui32GpuStatIdle * ui32PrevStatWeight) ) / RGX_GPU_UTIL_STAT_MULTIPLIER;
-#if defined(GPU_UTIL_SLC_STALL_COUNTERS)
-			sRet.ui32SLCStallsRatio     = ( (sRet.ui32SLCStallsRatio * ui32LastStatWeight) + (sPreviousStats.ui32SLCStallsRatio * ui32PrevStatWeight) ) / RGX_GPU_UTIL_STAT_MULTIPLIER;
-#endif
-			sRet.bIncompleteData	    = IMG_TRUE;
-
-			if((ui32WarningTicks % RGX_GPU_UTIL_STAT_WARNING_PERIOD) == 0)
-			{
-				PVR_DPF((PVR_DBG_WARNING,"RGXGetGpuUtilStats: Time window shorter than expected, returned data may be inaccurate"));
-			}
-			ui32WarningTicks++;
-		}
-
-		sPreviousStats = sRet;
-	}
-
-	return sRet;
+	return PVRSRV_OK;
 }
+
+static PVRSRV_ERROR RGXUnregisterGpuUtilStats(IMG_HANDLE hGpuUtilUser)
+{
+	RGXFWIF_GPU_UTIL_STATS *psAggregateStats;
+
+	if(hGpuUtilUser == NULL)
+	{
+		return PVRSRV_ERROR_INVALID_PARAMS;
+	}
+
+	psAggregateStats = hGpuUtilUser;
+	OSFreeMem(psAggregateStats);
+
+	return PVRSRV_OK;
+}
+
+/* Shorter defines to keep the code a bit shorter */
+#define GPU_ACTIVE_LOW   RGXFWIF_GPU_UTIL_STATE_ACTIVE_LOW
+#define GPU_IDLE         RGXFWIF_GPU_UTIL_STATE_IDLE
+#define GPU_ACTIVE_HIGH  RGXFWIF_GPU_UTIL_STATE_ACTIVE_HIGH
+#define GPU_BLOCKED      RGXFWIF_GPU_UTIL_STATE_BLOCKED
+#define MAX_ITERATIONS   64
+
+static PVRSRV_ERROR RGXGetGpuUtilStats(PVRSRV_DEVICE_NODE *psDeviceNode,
+                                       IMG_HANDLE hGpuUtilUser,
+                                       RGXFWIF_GPU_UTIL_STATS *psReturnStats)
+{
+	PVRSRV_RGXDEV_INFO *psDevInfo = psDeviceNode->pvDevice;
+	volatile RGXFWIF_GPU_UTIL_FWCB *psUtilFWCb = psDevInfo->psRGXFWIfGpuUtilFWCb;
+	RGXFWIF_GPU_UTIL_STATS *psAggregateStats;
+	IMG_UINT64 aui64TmpCounters[RGXFWIF_GPU_UTIL_STATE_NUM] = {0};
+	IMG_UINT64 ui64TimeNow;
+	IMG_UINT64 ui64LastPeriod;
+	IMG_UINT64 ui64LastWord = 0, ui64LastState = 0, ui64LastTime = 0;
+	IMG_UINT32 i = 0;
+
+
+	/***** (1) Initialise return stats *****/
+
+	psReturnStats->bValid = IMG_FALSE;
+	psReturnStats->ui64GpuStatActiveLow  = 0;
+	psReturnStats->ui64GpuStatIdle       = 0;
+	psReturnStats->ui64GpuStatActiveHigh = 0;
+	psReturnStats->ui64GpuStatBlocked    = 0;
+	psReturnStats->ui64GpuStatCumulative = 0;
+
+	if (hGpuUtilUser == NULL)
+	{
+		return PVRSRV_ERROR_INVALID_PARAMS;
+	}
+	psAggregateStats = hGpuUtilUser;
+
+
+	/***** (2) Get latest data from shared area *****/
+
+	OSLockAcquire(psDevInfo->hGPUUtilLock);
+
+	/* Read the timer before reading the latest stats from the shared
+	 * area, discard it later in case of state updates after this point.
+	 */
+	ui64TimeNow = RGXFWIF_GPU_UTIL_GET_TIME(OSClockns64());
+	OSMemoryBarrier();
+
+	/* Keep reading the counters until the values stabilise as the FW
+	 * might be updating them at the same time.
+	 */
+	while(((ui64LastWord != psUtilFWCb->ui64LastWord) ||
+	       (aui64TmpCounters[ui64LastState] !=
+	        psUtilFWCb->aui64StatsCounters[ui64LastState])) &&
+	      (i < MAX_ITERATIONS))
+	{
+		ui64LastWord  = psUtilFWCb->ui64LastWord;
+		ui64LastState = RGXFWIF_GPU_UTIL_GET_STATE(ui64LastWord);
+		aui64TmpCounters[GPU_ACTIVE_LOW]  = psUtilFWCb->aui64StatsCounters[GPU_ACTIVE_LOW];
+		aui64TmpCounters[GPU_IDLE]        = psUtilFWCb->aui64StatsCounters[GPU_IDLE];
+		aui64TmpCounters[GPU_ACTIVE_HIGH] = psUtilFWCb->aui64StatsCounters[GPU_ACTIVE_HIGH];
+		aui64TmpCounters[GPU_BLOCKED]     = psUtilFWCb->aui64StatsCounters[GPU_BLOCKED];
+		i++;
+	}
+
+#if defined(PVR_POWER_ACTOR) && defined(PVR_DVFS)
+	/* Power actor enabled */
+	psReturnStats->ui32GpuEnergy = psDevInfo->psRGXFWIfTraceBuf->ui32PowMonEnergy;
+#endif
+
+	OSLockRelease(psDevInfo->hGPUUtilLock);
+
+	if (i == MAX_ITERATIONS)
+	{
+		PVR_DPF((PVR_DBG_WARNING, "RGXGetGpuUtilStats could not get reliable data within a short time."));
+		return PVRSRV_ERROR_TIMEOUT;
+	}
+
+
+	/***** (3) Compute return stats and update aggregate stats *****/
+
+	/* Update temp counters to account for the time since the last update to the shared ones */
+	ui64LastTime   = RGXFWIF_GPU_UTIL_GET_TIME(ui64LastWord);
+	ui64LastPeriod = RGXFWIF_GPU_UTIL_GET_PERIOD(ui64TimeNow, ui64LastTime);
+	aui64TmpCounters[ui64LastState] += ui64LastPeriod;
+
+	/* Get statistics for a user since its last request */
+	psReturnStats->ui64GpuStatActiveLow = RGXFWIF_GPU_UTIL_GET_PERIOD(aui64TmpCounters[GPU_ACTIVE_LOW],
+	                                                                  psAggregateStats->ui64GpuStatActiveLow);
+	psReturnStats->ui64GpuStatIdle = RGXFWIF_GPU_UTIL_GET_PERIOD(aui64TmpCounters[GPU_IDLE],
+	                                                             psAggregateStats->ui64GpuStatIdle);
+	psReturnStats->ui64GpuStatActiveHigh = RGXFWIF_GPU_UTIL_GET_PERIOD(aui64TmpCounters[GPU_ACTIVE_HIGH],
+	                                                                   psAggregateStats->ui64GpuStatActiveHigh);
+	psReturnStats->ui64GpuStatBlocked = RGXFWIF_GPU_UTIL_GET_PERIOD(aui64TmpCounters[GPU_BLOCKED],
+	                                                                psAggregateStats->ui64GpuStatBlocked);
+	psReturnStats->ui64GpuStatCumulative = psReturnStats->ui64GpuStatActiveLow + psReturnStats->ui64GpuStatIdle +
+	                                       psReturnStats->ui64GpuStatActiveHigh + psReturnStats->ui64GpuStatBlocked;
+
+	/* Update aggregate stats for the current user */
+	psAggregateStats->ui64GpuStatActiveLow  += psReturnStats->ui64GpuStatActiveLow;
+	psAggregateStats->ui64GpuStatIdle       += psReturnStats->ui64GpuStatIdle;
+	psAggregateStats->ui64GpuStatActiveHigh += psReturnStats->ui64GpuStatActiveHigh;
+	psAggregateStats->ui64GpuStatBlocked    += psReturnStats->ui64GpuStatBlocked;
+
+	/* Check that the return stats make sense */
+	if(psReturnStats->ui64GpuStatCumulative == 0)
+	{
+		/* We can enter here only if all the RGXFWIF_GPU_UTIL_GET_PERIOD
+		 * returned 0, which means something has gone very wrong with the timers
+		 * or the aggregate stats...
+		 */
+		PVR_DPF((PVR_DBG_WARNING,"RGXGetGpuUtilStats could not get reliable data because "
+		                         "the timers or the aggregate stats are wrongly configured."));
+		return PVRSRV_ERROR_RESOURCE_UNAVAILABLE;
+	}
+
+
+	/***** (4) Convert return stats to microseconds *****/
+
+	psReturnStats->ui64GpuStatActiveLow  = OSDivide64(psReturnStats->ui64GpuStatActiveLow, 1000, &i);
+	psReturnStats->ui64GpuStatIdle       = OSDivide64(psReturnStats->ui64GpuStatIdle, 1000, &i);
+	psReturnStats->ui64GpuStatActiveHigh = OSDivide64(psReturnStats->ui64GpuStatActiveHigh, 1000, &i);
+	psReturnStats->ui64GpuStatBlocked    = OSDivide64(psReturnStats->ui64GpuStatBlocked, 1000, &i);
+	psReturnStats->ui64GpuStatCumulative = OSDivide64(psReturnStats->ui64GpuStatCumulative, 1000, &i);
+	psReturnStats->bValid                = IMG_TRUE;
+
+	return PVRSRV_OK;
+}
+
 
 /*
 	RGX MISR Handler
@@ -504,24 +396,25 @@ static PVRSRV_ERROR RGXBootldrDataInit(PVRSRV_DEVICE_NODE *psDeviceNode,
 										   IMG_UINT32 ui32BootCodeBaseAddress,
 										   IMG_UINT32 ui32ExceptionVectorsBaseAddress)
 {
-	IMG_UINT32 ui32Index;
 	PVRSRV_ERROR eError;
 	PVRSRV_RGXDEV_INFO *psDevInfo = (PVRSRV_RGXDEV_INFO*) psDeviceNode->pvDevice;
 	IMG_DEV_PHYADDR sPhyAddr;
 	IMG_BOOL bValid;
-	IMG_DEV_PHYADDR *uiPTPhyAddr = RGXMipsMmu_GetPageTablePhyAddrs(psDeviceNode);
 
 	IMG_UINT64 *pui64BootConfig = ((IMG_UINT64 *)(pcFWImgDestAddr)) +
 									  (ui32BootLdrConfOffset / 2) +
 									  (ui32BootCodeBaseAddress / (2 * sizeof(IMG_UINT32)));
 
+
+	/* Rogue Registers physical address */
 	*pui64BootConfig++ = psDeviceNode->psDevConfig->sRegsCpuPBase.uiAddr;
 
-	for (ui32Index = 0 ; ui32Index < RGXMIPSFW_NUMPAGES_PAGETABLE; ui32Index ++)
-	{
-		*pui64BootConfig++ = uiPTPhyAddr[ui32Index].uiAddr;
-	}
 
+	/* MIPS Page Table physical address. There are 16 pages for a firmware heap of 32 MB*/
+	MMU_AcquireBaseAddr(psDevInfo->psKernelMMUCtx, &sPhyAddr);
+	*pui64BootConfig++ = sPhyAddr.uiAddr;
+
+	/* MIPS exception vectors page physical address */
 	eError = RGXGetPhyAddr(psFWImgDestPMR, &sPhyAddr ,ui32ExceptionVectorsBaseAddress, RGXMIPSFW_LOG2_PAGE_SIZE, 1, &bValid);
 
 
@@ -531,8 +424,6 @@ static PVRSRV_ERROR RGXBootldrDataInit(PVRSRV_DEVICE_NODE *psDeviceNode,
 				eError));
 		return eError;
 	}
-
-	/*The second 4K data in the boot image contains the exceptions vectors*/
 	*pui64BootConfig++ = sPhyAddr.uiAddr;
 
 
@@ -622,13 +513,16 @@ PVRSRV_ERROR PVRSRVRGXInitDevPart2KM (CONNECTION_DATA       *psConnection,
 	PVRSRV_DEVICE_CONFIG	*psDevConfig = psDeviceNode->psDevConfig;
 
 #if defined(PDUMP) && defined (RGX_FEATURE_MIPS)
-	IMG_UINT32 ui32Index;
+	IMG_DEV_PHYADDR ui64TempAddr;
 	IMG_UINT32 ui32BootConfOffset = RGXMIPSFW_BOOTLDR_CONF_OFFSET_KERNEL + (RGXMIPSFW_BOOTCODE_BASE_PAGE * RGXMIPSFW_PAGE_SIZE)/sizeof(IMG_UINT32);
 	IMG_UINT32 ui32ExceptionVectorsBaseAddress = RGXMIPSFW_EXCEPTIONSVECTORS_BASE_PAGE * RGXMIPSFW_PAGE_SIZE;
 
 	/* Fixing the pdump with the proper labels in the boot configuration areas */
 	PDUMPCOMMENT("Pass parameters to the FW into the ELF file, registers and page table physical locations");
 
+	/* Rogue Registers physical address. Here the pdump label containing the registers address is
+		copied to the memory location containing that information (that is the first configuration word
+		in the MIPS boot code) */
 	eError = PDumpRegLabelToMem64(RGX_PDUMPREG_NAME,
 													 0x0,
 													 psDevInfo->psRGXFWCodeMemDesc->psImport->hPMR,
@@ -641,25 +535,27 @@ PVRSRV_ERROR PVRSRVRGXInitDevPart2KM (CONNECTION_DATA       *psConnection,
 		return eError;
 	}
 	/* Page Table Phy Addresses */
-	for (ui32Index = 0 ; ui32Index < RGXMIPSFW_NUMPAGES_PAGETABLE; ui32Index ++)
+	MMU_AcquireBaseAddr(psDevInfo->psKernelMMUCtx, &ui64TempAddr);
+
+	eError = PDumpPTBaseObjectToMem64(psDeviceNode->pszMMUPxPDumpMemSpaceName,
+									  psDevInfo->psRGXFWCodeMemDesc->psImport->hPMR,
+									  0,
+									  (ui32BootConfOffset/2 + 1) * sizeof(IMG_UINT64),
+									  0,
+									  MMU_LEVEL_1,
+									  ui64TempAddr.uiAddr);
+	if (eError != PVRSRV_OK)
 	{
-		eError = PDumpMemLabelToMem64((RGXMipsMmu_GetPageTableMemDesc(psDeviceNode))->psImport->hPMR,
-															  psDevInfo->psRGXFWCodeMemDesc->psImport->hPMR,
-															  ui32Index * RGXMIPSFW_PAGE_SIZE,
-															  (ui32BootConfOffset/2 + 1 + ui32Index) * sizeof(IMG_UINT64),
-															  0);
-		if (eError != PVRSRV_OK)
-		{
-			PVR_DPF((PVR_DBG_ERROR, "PVRSRVRGXPdumpBootldrDataInitKM: PDumpSymbolicPhySymbolicPhy failed %u", eError));
-			return eError;
-		}
+		PVR_DPF((PVR_DBG_ERROR, "PVRSRVRGXPdumpBootldrDataInitKM: PDumpSymbolicPhySymbolicPhy failed %u", eError));
+		return eError;
 	}
+
 
 	/* Exception vectors */
 	eError = PDumpMemLabelToMem64(psDevInfo->psRGXFWCodeMemDesc->psImport->hPMR,
 												  psDevInfo->psRGXFWCodeMemDesc->psImport->hPMR,
 												  ui32ExceptionVectorsBaseAddress,
-												  (ui32BootConfOffset/2 + 1 + 1 * RGXMIPSFW_NUMPAGES_PAGETABLE) * sizeof(IMG_UINT64),
+												  (ui32BootConfOffset/2 + 1 + 1) * sizeof(IMG_UINT64),
 												  0);
 	if (eError != PVRSRV_OK)
 	{
@@ -671,7 +567,7 @@ PVRSRV_ERROR PVRSRVRGXInitDevPart2KM (CONNECTION_DATA       *psConnection,
 	eError = PDumpMemLabelToMem64(psDevInfo->psRGXFWDataMemDesc->psImport->hPMR,
 											 psDevInfo->psRGXFWCodeMemDesc->psImport->hPMR,
 											 0,
-											 (ui32BootConfOffset/2 + 1 + RGXMIPSFW_NUMPAGES_PAGETABLE + 1) * sizeof(IMG_UINT64),
+											 (ui32BootConfOffset/2 + 1 + 1 + 1) * sizeof(IMG_UINT64),
 											 0);
 	if (eError != PVRSRV_OK)
 	{
@@ -750,6 +646,11 @@ PVRSRV_ERROR PVRSRVRGXInitDevPart2KM (CONNECTION_DATA       *psConnection,
 		psDevInfo->ui32DeviceFlags |= RGXKM_DEVICE_STATE_DISABLE_DW_LOGGING_EN;
 	}
 
+	if (ui32DeviceFlags & RGXKMIF_DEVICE_STATE_DUST_REQUEST_INJECT_EN)
+	{
+		psDevInfo->ui32DeviceFlags |= RGXKM_DEVICE_STATE_DUST_REQUEST_INJECT_EN;
+	}
+
 #if defined(SUPPORT_GPUTRACE_EVENTS)
 	/* If built, always setup FTrace consumer thread. */
 	RGXHWPerfFTraceGPUInit(psDeviceNode->pvDevice);
@@ -797,10 +698,15 @@ PVRSRV_ERROR PVRSRVRGXInitDevPart2KM (CONNECTION_DATA       *psConnection,
 	psDevInfo->psGpuDVFSTable->ui32CurrentDVFSId = 0;
 	psDevInfo->psGpuDVFSTable->aui32DVFSClock[0] = 0;
 
-	/* Setup GPU Utilization stat update callback */
+	/* Setup GPU utilisation stats update callback */
 #if !defined(NO_HARDWARE)
+	psDevInfo->pfnRegisterGpuUtilStats = RGXRegisterGpuUtilStats;
 	psDevInfo->pfnGetGpuUtilStats = RGXGetGpuUtilStats;
+	psDevInfo->pfnUnregisterGpuUtilStats = RGXUnregisterGpuUtilStats;
 #endif
+
+	eError = OSLockCreate(&psDevInfo->hGPUUtilLock, LOCK_TYPE_PASSIVE);
+	PVR_ASSERT(eError == PVRSRV_OK);
 
 	eDefaultPowerState = PVRSRV_DEV_POWER_STATE_ON;
 
@@ -1068,6 +974,7 @@ PVRSRV_ERROR PVRSRVRGXInitAllocFWImgMemKM(CONNECTION_DATA * psConnection,
 	                  PVRSRV_MEMALLOCFLAG_CPU_READABLE |
 	                  PVRSRV_MEMALLOCFLAG_CPU_WRITEABLE |
 	                  PVRSRV_MEMALLOCFLAG_GPU_CACHE_INCOHERENT |
+                          PVRSRV_MEMALLOCFLAG_DEVICE_FLAG(FIRMWARE_CACHED) |
 	                  PVRSRV_MEMALLOCFLAG_KERNEL_CPU_MAPPABLE;
 
 
@@ -1082,33 +989,12 @@ PVRSRV_ERROR PVRSRVRGXInitAllocFWImgMemKM(CONNECTION_DATA * psConnection,
 		goto failFWCodeMemDescAlloc;
 	}
 
-#if defined(RGX_FEATURE_MIPS)
-	/* After having found the FW heap the page tables for the Mips are inizialited */
-	eError = RGXMipsMmu_Init(psDeviceNode);
+	eError = DevmemLocalGetImportHandle(psDevInfo->psRGXFWCodeMemDesc, (void**) ppsFWCodePMR);
 	if (eError != PVRSRV_OK)
 	{
-		PVR_DPF((PVR_DBG_ERROR,"Failed to init page tables for mips mmu (%u)",
-				eError));
-		goto failInitMipsMmu;
+		PVR_DPF((PVR_DBG_ERROR,"DevmemLocalGetImportHandle failed (%u)", eError));
+		goto failFWCodeMemDescAqDevVirt;
 	}
-
-	/* Then, the allocated space for the FW code
-	 * is mapped also onto the Mips page tables */
-	eError = DevmemMapToMipsFw(psDeviceNode,
-							   psDevInfo->psRGXFWCodeMemDesc,
-							   uiFWCodeLen,
-							   PVRSRV_MEMALLOCFLAG_GPU_WRITEABLE |
-							   PVRSRV_MEMALLOCFLAG_DEVICE_FLAG(FIRMWARE_CACHED));
-	if (eError != PVRSRV_OK)
-	{
-		PVR_DPF((PVR_DBG_ERROR,"DevmemMapToMipsFw failed (%u)",
-				eError));
-		goto failMapFWCodeMipsPT;
-	}
-
-#endif
-
-	DevmemLocalGetImportHandle(psDevInfo->psRGXFWCodeMemDesc, (void**) ppsFWCodePMR);
 
 	eError = DevmemAcquireDevVirtAddr(psDevInfo->psRGXFWCodeMemDesc,
 	                                  psFWCodeDevVAddrBase);
@@ -1133,6 +1019,7 @@ PVRSRV_ERROR PVRSRVRGXInitAllocFWImgMemKM(CONNECTION_DATA * psConnection,
 	                  PVRSRV_MEMALLOCFLAG_GPU_WRITEABLE |
 	                  PVRSRV_MEMALLOCFLAG_CPU_READABLE |
 	                  PVRSRV_MEMALLOCFLAG_CPU_WRITEABLE |
+                          PVRSRV_MEMALLOCFLAG_DEVICE_FLAG(FIRMWARE_CACHED) |
 	                  PVRSRV_MEMALLOCFLAG_GPU_CACHE_INCOHERENT |
 	                  PVRSRV_MEMALLOCFLAG_KERNEL_CPU_MAPPABLE |
 	                  PVRSRV_MEMALLOCFLAG_CPU_WRITE_COMBINE |
@@ -1152,7 +1039,12 @@ PVRSRV_ERROR PVRSRVRGXInitAllocFWImgMemKM(CONNECTION_DATA * psConnection,
 		goto failFWDataMemDescAlloc;
 	}
 
-	DevmemLocalGetImportHandle(psDevInfo->psRGXFWDataMemDesc, (void **) ppsFWDataPMR);
+	eError = DevmemLocalGetImportHandle(psDevInfo->psRGXFWDataMemDesc, (void **) ppsFWDataPMR);
+	if (eError != PVRSRV_OK)
+	{
+		PVR_DPF((PVR_DBG_ERROR,"DevmemLocalGetImportHandle failed (%u)", eError));
+		goto failFWDataMemDescAqDevVirt;
+	}
 
 	eError = DevmemAcquireDevVirtAddr(psDevInfo->psRGXFWDataMemDesc,
 	                                  psFWDataDevVAddrBase);
@@ -1191,7 +1083,12 @@ PVRSRV_ERROR PVRSRVRGXInitAllocFWImgMemKM(CONNECTION_DATA * psConnection,
 			goto failFWCorememMemDescAlloc;
 		}
 
-		DevmemLocalGetImportHandle(psDevInfo->psRGXFWCorememMemDesc, (void**) ppsFWCorememPMR);
+		eError = DevmemLocalGetImportHandle(psDevInfo->psRGXFWCorememMemDesc, (void**) ppsFWCorememPMR);
+		if (eError != PVRSRV_OK)
+		{
+			PVR_DPF((PVR_DBG_ERROR,"DevmemLocalGetImportHandle failed (%u)", eError));
+			goto failFWCorememMemDescAqDevVirt;
+		}
 
 		eError = DevmemAcquireDevVirtAddr(psDevInfo->psRGXFWCorememMemDesc,
 				psFWCorememDevVAddrBase);
@@ -1234,20 +1131,9 @@ failFWDataMemDescAlloc:
 
 	DevmemReleaseDevVirtAddr(psDevInfo->psRGXFWCodeMemDesc);
 failFWCodeMemDescAqDevVirt:
-
-#if defined(RGX_FEATURE_MIPS)
-	DevmemUnmapFromMipsFw(psDevInfo->psRGXFWCodeMemDesc);
-failMapFWCodeMipsPT:
-	RGXMipsMmu_Deinit(psDeviceNode);
-failInitMipsMmu:
-	//Don't call DevMemFWFree directly because the MIPS MMU has already been deinited
-	DevmemReleaseDevVirtAddr(psDevInfo->psRGXFWCodeMemDesc);
-	DevmemFree(psDevInfo->psRGXFWCodeMemDesc);
-	psDevInfo->psRGXFWCodeMemDesc = NULL;
-#else
 	DevmemFwFree(psDevInfo->psRGXFWCodeMemDesc);
 	psDevInfo->psRGXFWCodeMemDesc = NULL;
-#endif
+
 failFWCodeMemDescAlloc:
 
 failed_to_find_heap:
@@ -1574,6 +1460,8 @@ PVRSRV_ERROR DevDeInitRGX (PVRSRV_DEVICE_NODE *psDeviceNode)
 			return eError;
 		}
 
+		OSLockDestroy(psDevInfo->hGPUUtilLock);
+
 		/* Free DVFS Table */
 		if (psDevInfo->psGpuDVFSTable != NULL)
 		{
@@ -1597,6 +1485,17 @@ PVRSRV_ERROR DevDeInitRGX (PVRSRV_DEVICE_NODE *psDeviceNode)
 			PVR_DPF((PVR_DBG_ERROR,"DevDeInitRGX: Failed RGXMMUInit_Unregister (0x%x)", eError));
 			return eError;
 		}
+
+#if defined(RGX_FEATURE_MIPS)
+		/* Unregister MMU related stuff */
+		eError = RGXMipsMMUInit_Unregister(psDeviceNode);
+		if (eError != PVRSRV_OK)
+		{
+			PVR_DPF((PVR_DBG_ERROR,"DevDeInitRGX: Failed RGXMipsMMUInit_Unregister (0x%x)", eError));
+			return eError;
+		}
+#endif
+
 
 		/* UnMap Regs */
 		if (psDevInfo->pvRegsBaseKM != NULL)
@@ -1666,11 +1565,6 @@ PVRSRV_ERROR DevDeInitRGX (PVRSRV_DEVICE_NODE *psDeviceNode)
 	 */
 	RGXFreeFirmware(psDevInfo);
 
-#if defined(RGX_FEATURE_MIPS)
-	/* Unregister MIPS FW MMU */
-	RGXMipsMmu_Deinit(psDeviceNode);
-#endif
-
 	/*
 	 * Clear the mem context create callbacks before destroying the RGX firmware
 	 * context to avoid a spurious callback.
@@ -1737,14 +1631,9 @@ static void RGXDebugRequestNotify(PVRSRV_DBGREQ_HANDLE hDbgReqestHandle, IMG_UIN
 static
 PVRSRV_ERROR RGXResetPDump(PVRSRV_DEVICE_NODE *psDeviceNode)
 {
- 	PVRSRV_RGXDEV_INFO *psDevInfo = (PVRSRV_RGXDEV_INFO *)(psDeviceNode->pvDevice);
-	IMG_UINT32			ui32Idx;
+	PVRSRV_RGXDEV_INFO *psDevInfo = (PVRSRV_RGXDEV_INFO *)(psDeviceNode->pvDevice);
 
-	for (ui32Idx = 0; ui32Idx < RGXFWIF_DM_MAX; ui32Idx++)
-	{
-		psDevInfo->abDumpedKCCBCtlAlready[ui32Idx] = IMG_FALSE;
-	}
-
+	psDevInfo->bDumpedKCCBCtlAlready = IMG_FALSE;
 
 	return PVRSRV_OK;
 }
@@ -1932,9 +1821,14 @@ PVRSRV_ERROR RGXRegisterDevice (PVRSRV_DEVICE_NODE *psDeviceNode)
 #endif /* PDUMP */
 
 	psDeviceNode->eHealthStatus = PVRSRV_DEVICE_HEALTH_STATUS_OK;
+	psDeviceNode->eHealthReason = PVRSRV_DEVICE_HEALTH_REASON_NONE;
 
 	/* Configure MMU specific stuff */
 	RGXMMUInit_Register(psDeviceNode);
+
+#if defined(RGX_FEATURE_MIPS)
+	RGXMipsMMUInit_Register(psDeviceNode);
+#endif
 
 	psDeviceNode->pfnMMUCacheInvalidate = RGXMMUCacheInvalidate;
 

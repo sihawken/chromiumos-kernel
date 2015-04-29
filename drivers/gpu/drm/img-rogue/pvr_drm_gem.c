@@ -56,10 +56,7 @@ CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 #include "pvr_linux_fence.h"
 #include "sync_server_internal.h"
 #include "allocmem.h"
-
-#if defined(PVR_DRM_USE_PRIME)
 #include "physmem_dmabuf.h"
-#endif
 
 #if defined(PVR_RI_DEBUG)
 #include "ri_server.h"
@@ -357,7 +354,6 @@ PVRSRV_ERROR PVRSRVGEMCreatePMR(PVRSRV_DEVICE_NODE *psDevNode,
 							   &psPVRObj->resv);
 			break;
 #endif
-#if defined(PVR_DRM_USE_PRIME)
 		case PVR_DRM_GEM_IMPORT_PMR:
 			eError = PhysmemCreateNewDmaBufBackedPMR(psDevNode->apsPhysHeap[PVR_DRM_PHYS_HEAP],
 								 psObj->import_attach,
@@ -365,7 +361,6 @@ PVRSRV_ERROR PVRSRVGEMCreatePMR(PVRSRV_DEVICE_NODE *psDevNode,
 								 uiFlags,
 								 &psGEMPriv->psBackingPMR);
 			break;
-#endif
 		case PVR_DRM_GEM_UNDEFINED:
 		default:
 			eError = PVRSRV_ERROR_NOT_SUPPORTED;
@@ -542,9 +537,7 @@ int PVRDRMGEMToIMGHandle(struct drm_device *dev, void *arg, struct drm_file *fil
 #if defined(SUPPORT_DRM_DC_MODULE)
 		case PVR_DRM_GEM_DISPLAY_PMR:
 #endif
-#if defined(PVR_DRM_USE_PRIME)
 		case PVR_DRM_GEM_IMPORT_PMR:
-#endif
 		{
 			IMG_HANDLE hPMR;
 
@@ -579,6 +572,12 @@ int PVRDRMIMGToGEMHandle(struct drm_device *dev, void *arg, struct drm_file *fil
 	PVRSRV_ERROR eError;
 	int iRet;
 
+	if(psConnection == NULL)
+	{
+		PVR_DPF((PVR_DBG_ERROR, "Invalid connection data"));
+		return -EINVAL;
+	}
+
 	OSAcquireBridgeLock();
 
 	eError = PVRSRVLookupHandle(psConnection->psHandleBase,
@@ -611,9 +610,7 @@ static int GEMLookupSync(struct pvr_drm_gem_object *psPVRObj, PVRSRV_GEM_SYNC_TY
 	switch (psPVRObj->type)
 	{
 		case PVR_DRM_GEM_PMR:
-#if defined(PVR_DRM_USE_PRIME)
 		case PVR_DRM_GEM_IMPORT_PMR:
-#endif
 #if defined(SUPPORT_DRM_DC_MODULE)
 		case PVR_DRM_GEM_DISPLAY_PMR:
 #endif
@@ -876,7 +873,6 @@ int PVRSRVGEMDumbMapOffset(struct drm_file *file,
 		goto ExitUnlock;
 	}
 
-#if (LINUX_VERSION_CODE >= KERNEL_VERSION(3,12,0)) || defined(CHROMIUMOS_WORKAROUNDS_KERNEL310)
 	iRet = drm_gem_create_mmap_offset(psObj);
 	if (iRet)
 	{
@@ -884,18 +880,6 @@ int PVRSRVGEMDumbMapOffset(struct drm_file *file,
 	}
 
 	*offset = drm_vma_node_offset_addr(&psObj->vma_node);
-#else
-	if (!psObj->map_list.map)
-	{
-		iRet = drm_gem_create_mmap_offset(psObj);
-		if (iRet)
-		{
-			goto ExitUnref;
-		}
-	}
-
-	*offset = (uint64_t)psObj->map_list.hash.key << PAGE_SHIFT;
-#endif
 
 ExitUnref:
 	drm_gem_object_unreference(psObj);
@@ -931,7 +915,6 @@ void PVRSRVGEMFreeObject(struct drm_gem_object *obj)
 				PMRUnrefPMR(psPVRObj->pmr);
 			}
 			break;
-#if defined(PVR_DRM_USE_PRIME)
 		case PVR_DRM_GEM_IMPORT_PMR:
 			if (psPVRObj->pmr != NULL)
 			{
@@ -940,20 +923,11 @@ void PVRSRVGEMFreeObject(struct drm_gem_object *obj)
 				drm_prime_gem_destroy(obj, NULL);
 			}
 			break;
-#endif
 		default:
 			break;
 	}
 
-#if (LINUX_VERSION_CODE >= KERNEL_VERSION(3,12,0)) || defined(CHROMIUMOS_WORKAROUNDS_KERNEL310)
 	drm_gem_free_mmap_offset(obj);
-#else
-	if (obj->map_list.map)
-	{
-		drm_gem_free_mmap_offset(obj);
-	}
-#endif
-
 	drm_gem_object_release(obj);
 	OSFreeMem(psPVRObj);
 }
@@ -1069,16 +1043,8 @@ struct drm_gem_object *PVRSRVGEMObjectCreate(struct drm_device *dev,
 	}
 	psObj = &psPVRObj->base;
 
-#if (LINUX_VERSION_CODE >= KERNEL_VERSION(3,12,0)) || defined(CHROMIUMOS_WORKAROUNDS_KERNEL310)
 	drm_gem_private_object_init(dev, psObj, ALIGN(size, PAGE_SIZE));
-#else
-	iRet = drm_gem_private_object_init(dev, psObj, ALIGN(size, PAGE_SIZE));
-	if (iRet)
-	{
-		OSFreeMem(psPVRObj);
-		return ERR_PTR(iRet);
-	}
-#endif
+
 	iRet = PVRSRVGEMInitObject(psObj,
 				   type,
 				   flags);
@@ -1108,48 +1074,20 @@ PMR *PVRSRVGEMMMapLookupPMR(struct file *psFile, struct vm_area_struct *psVMA)
 {
 	struct drm_file *psDrmFile = PVR_DRM_FILE_FROM_FILE(psFile);
 	struct drm_device *psDev = psDrmFile->minor->dev;
-#if (LINUX_VERSION_CODE < KERNEL_VERSION(3,14,0))
-	struct drm_gem_mm *psMM = psDev->mm_private;
-#endif
 	struct drm_gem_object *psObj;
 	struct pvr_drm_gem_object *psPVRObj;
 	PMR *psPMR = NULL;
-#if (LINUX_VERSION_CODE >= KERNEL_VERSION(3,12,0)) || defined(CHROMIUMOS_WORKAROUNDS_KERNEL310)
 	struct drm_vma_offset_node *psNode;
-#else
-	struct drm_hash_item *psHash;
-	struct drm_local_map *psMap;
-#endif
 
 	mutex_lock(&psDev->struct_mutex);
 
-#if (LINUX_VERSION_CODE >= KERNEL_VERSION(3,12,0)) || defined(CHROMIUMOS_WORKAROUNDS_KERNEL310)
-#if (LINUX_VERSION_CODE < KERNEL_VERSION(3,14,0))
-	psNode = drm_vma_offset_exact_lookup(&psMM->vma_manager, psVMA->vm_pgoff, vma_pages(psVMA));
-#else
 	psNode = drm_vma_offset_exact_lookup(psDev->vma_offset_manager, psVMA->vm_pgoff, vma_pages(psVMA));
-#endif
 	if (!psNode)
 	{
 		goto ExitUnlock;
 	}
 
 	psObj = container_of(psNode, struct drm_gem_object, vma_node);
-#else
-	if (drm_ht_find_item(&psMM->offset_hash, psVMA->vm_pgoff, &psHash) != 0)
-	{
-		goto ExitUnlock;
-	}
-
-	psMap = container_of(psHash, struct drm_map_list, hash)->map;
-	if (!psMap)
-	{
-		goto ExitUnlock;
-	}
-
-	psObj = psMap->handle;
-#endif
-
 	psPVRObj = to_pvr_drm_gem_object(psObj);
 	psPMR = psPVRObj->pmr;
 

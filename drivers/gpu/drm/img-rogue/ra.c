@@ -233,8 +233,9 @@ _RequestAllocFail (RA_PERARENA_HANDLE _h,
        the bHasEltsMapping is used to quickly determine the smallest bucket containing elements.
        therefore it must have at least as many bits has the buckets array have buckets. The RA
        implementation actually uses one more bit. */
-    BLD_ASSERT((sizeof(((IMG_PSPLAY_TREE) 0)->buckets) / sizeof(((IMG_PSPLAY_TREE) 0)->buckets[0]))
-			   < 8 * sizeof(((IMG_PSPLAY_TREE) 0)->bHasEltsMapping), ra_c);
+    static_assert((sizeof(((IMG_PSPLAY_TREE) 0)->buckets) / sizeof(((IMG_PSPLAY_TREE) 0)->buckets[0]))
+				  < 8 * sizeof(((IMG_PSPLAY_TREE) 0)->bHasEltsMapping),
+				  "Too many buckets for bHasEltsMapping bitmap");
 #endif 
 
 
@@ -253,7 +254,8 @@ _RequestAllocFail (RA_PERARENA_HANDLE _h,
 
    if it changes for something bigger than unsigned long long, 
    then revert the pvr_log2 to the classic implementation */
-BLD_ASSERT(sizeof(RA_LENGTH_T) == sizeof(unsigned long long), ra_c);
+static_assert(sizeof(RA_LENGTH_T) == sizeof(unsigned long long),
+			  "RA log routines not tuned for sizeof(RA_LENGTH_T)");
 
 static inline IMG_UINT32 pvr_log2(RA_LENGTH_T n)
 {

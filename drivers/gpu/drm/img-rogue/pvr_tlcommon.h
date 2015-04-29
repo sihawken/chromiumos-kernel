@@ -83,7 +83,8 @@ typedef struct _PVRSRVTL_PACKETHDR_
 /* Structure must always be a size multiple of 4 as stream buffer
  * still an array of IMG_UINT32s.
  */
-BLD_ASSERT((sizeof(PVRSRVTL_PACKETHDR)&3)==0, pvr_tlcommon_h)
+static_assert((sizeof(PVRSRVTL_PACKETHDR) & 3) == 0,
+			  "sizeof(PVRSRVTL_PACKETHDR) must be a multiple of 4");
 
 /*! Packet header mask used to extract the type from the uiFlags member.
  * Do not use directly, \see TEST_PACKET_FLAG

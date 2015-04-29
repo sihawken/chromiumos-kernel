@@ -73,6 +73,7 @@ IMG_UINT32 OSClockms(void);
 size_t OSGetPageSize(void);
 size_t OSGetPageShift(void);
 size_t OSGetPageMask(void);
+unsigned int OSGetOrder(size_t uiSize);
 
 typedef void (*PFN_THREAD)(void *pvData);
 
@@ -147,10 +148,10 @@ typedef enum priority_levels
 @Return         Standard PVRSRV_ERROR error code.
 */ /**************************************************************************/
 PVRSRV_ERROR OSThreadCreatePriority(IMG_HANDLE *phThread,
-                                    IMG_CHAR *pszThreadName,
-                                    PFN_THREAD pfnThread,
-                                    void *hData,
-                                    OS_THREAD_LEVEL eThreadPriority);
+									IMG_CHAR *pszThreadName,
+									PFN_THREAD pfnThread,
+									void *hData,
+									OS_THREAD_LEVEL eThreadPriority);
 
 /*************************************************************************/ /*!
 @Function       OSThreadDestroy
@@ -188,9 +189,9 @@ void OSInvalidateCPUCacheRangeKM(void *pvVirtStart,
 								 IMG_CPU_PHYADDR sCPUPhysEnd);
 
 
-IMG_PID OSGetCurrentProcessIDKM(void);
-IMG_CHAR *OSGetCurrentProcessNameKM(void);
-uintptr_t OSGetCurrentThreadIDKM(void);
+IMG_PID OSGetCurrentProcessID(void);
+IMG_CHAR *OSGetCurrentProcessName(void);
+uintptr_t OSGetCurrentThreadID(void);
 
 IMG_PID OSGetCurrentClientProcessIDKM(void);
 IMG_CHAR *OSGetCurrentClientProcessNameKM(void);
@@ -426,13 +427,19 @@ void OSReleaseBridgeLock(void);
 /*
  *  Functions for providing support for PID statistics.
  */
-typedef void (OS_STATS_PRINTF_FUNC)(const IMG_CHAR *pszFormat, ...);
+typedef void (OS_STATS_PRINTF_FUNC)(void *pvFilePtr, const IMG_CHAR *pszFormat, ...);
  
-typedef void (OS_STATS_PRINT_FUNC)(void *pvStatPtr,
-                                   OS_STATS_PRINTF_FUNC* pfnOSGetStatsPrintf);
+typedef void (OS_STATS_PRINT_FUNC)(void *pvFilePtr,
+								   void *pvStatPtr,
+								   OS_STATS_PRINTF_FUNC* pfnOSGetStatsPrintf);
+
+typedef IMG_UINT32 (OS_INC_STATS_MEM_REFCOUNT_FUNC)(void *pvStatPtr);
+typedef IMG_UINT32 (OS_DEC_STATS_MEM_REFCOUNT_FUNC)(void *pvStatPtr);
 
 void *OSCreateStatisticEntry(IMG_CHAR* pszName, void *pvFolder,
 							 OS_STATS_PRINT_FUNC* pfnStatsPrint,
+							 OS_INC_STATS_MEM_REFCOUNT_FUNC* pfnIncMemRefCt,
+							 OS_DEC_STATS_MEM_REFCOUNT_FUNC* pfnDecMemRefCt,
 							 void *pvData);
 void OSRemoveStatisticEntry(void *pvEntry);
 void *OSCreateStatisticFolder(IMG_CHAR *pszName, void *pvFolder);

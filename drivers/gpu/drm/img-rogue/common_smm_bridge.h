@@ -50,6 +50,7 @@ CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
 
 
+
 #define PVRSRV_BRIDGE_SMM_CMD_FIRST			0
 #define PVRSRV_BRIDGE_SMM_PMRSECUREEXPORTPMR			PVRSRV_BRIDGE_SMM_CMD_FIRST+0
 #define PVRSRV_BRIDGE_SMM_PMRSECUREUNEXPORTPMR			PVRSRV_BRIDGE_SMM_CMD_FIRST+1
@@ -75,6 +76,8 @@ typedef struct PVRSRV_BRIDGE_OUT_PMRSECUREEXPORTPMR_TAG
 	PVRSRV_ERROR eError;
 } __attribute__((packed)) PVRSRV_BRIDGE_OUT_PMRSECUREEXPORTPMR;
 
+
+
 /*******************************************
             PMRSecureUnexportPMR          
  *******************************************/
@@ -91,6 +94,8 @@ typedef struct PVRSRV_BRIDGE_OUT_PMRSECUREUNEXPORTPMR_TAG
 {
 	PVRSRV_ERROR eError;
 } __attribute__((packed)) PVRSRV_BRIDGE_OUT_PMRSECUREUNEXPORTPMR;
+
+
 
 /*******************************************
             PMRSecureImportPMR          
@@ -111,5 +116,7 @@ typedef struct PVRSRV_BRIDGE_OUT_PMRSECUREIMPORTPMR_TAG
 	IMG_DEVMEM_ALIGN_T sAlign;
 	PVRSRV_ERROR eError;
 } __attribute__((packed)) PVRSRV_BRIDGE_OUT_PMRSECUREIMPORTPMR;
+
+
 
 #endif /* COMMON_SMM_BRIDGE_H */

@@ -61,7 +61,6 @@ CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 	this per memory context
 */
 static IMG_UINT32 gui32CacheOpps = 0;
-static IMG_UINT32 gui32CacheOpSequence = 0;
 /* FIXME: End */
 
 typedef struct _SERVER_MMU_CONTEXT_ {
@@ -161,12 +160,11 @@ PVRSRV_ERROR RGXSLCCacheInvalidateRequest(PVRSRV_DEVICE_NODE *psDeviceNode,
 }
 
 
-PVRSRV_ERROR RGXPreKickCacheCommand(PVRSRV_RGXDEV_INFO 	*psDevInfo)
+PVRSRV_ERROR RGXPreKickCacheCommand(PVRSRV_RGXDEV_INFO *psDevInfo, RGXFWIF_DM eDM)
 {
 	PVRSRV_DEVICE_NODE *psDeviceNode = psDevInfo->psDeviceNode;
 	RGXFWIF_KCCB_CMD sFlushCmd;
 	PVRSRV_ERROR eError = PVRSRV_OK;
-	RGXFWIF_DM eDMcount = RGXFWIF_DM_MAX;
 
 	if (!gui32CacheOpps)
 	{
@@ -206,30 +204,27 @@ PVRSRV_ERROR RGXPreKickCacheCommand(PVRSRV_RGXDEV_INFO 	*psDevInfo)
 	}
 
 	sFlushCmd.uCmdData.sMMUCacheData.ui32Flags = gui32CacheOpps;
-	sFlushCmd.uCmdData.sMMUCacheData.ui32CacheSequenceNum = ++gui32CacheOpSequence;
 
 #if defined(PDUMP)
 	PDUMPCOMMENTWITHFLAGS(PDUMP_FLAGS_CONTINUOUS,
-							"Submit MMU flush and invalidate (flags = 0x%08x, cache operation sequence = %u)",
-							gui32CacheOpps, gui32CacheOpSequence);
+	                      "Submit MMU flush and invalidate (flags = 0x%08x)",
+	                      gui32CacheOpps);
 #endif
 
 	gui32CacheOpps = 0;
 
 	/* Schedule MMU cache command */
-	do
-	{
-		eDMcount--;
-		eError = RGXSendCommandRaw(psDevInfo, eDMcount, &sFlushCmd, sizeof(RGXFWIF_KCCB_CMD), PDUMP_FLAGS_CONTINUOUS);
+	eError = RGXSendCommandRaw(psDevInfo,
+	                           eDM,
+	                           &sFlushCmd,
+	                           sizeof(RGXFWIF_KCCB_CMD),
+	                           PDUMP_FLAGS_CONTINUOUS);
 
-		if (eError != PVRSRV_OK)
-		{
-			PVR_DPF((PVR_DBG_ERROR,"RGXPreKickCacheCommand: Failed to schedule MMU cache command \
-									to DM=%d with error (%u)", eDMcount, eError));
-			break;
-		}
+	if (eError != PVRSRV_OK)
+	{
+		PVR_DPF((PVR_DBG_ERROR,"RGXPreKickCacheCommand: Failed to schedule MMU "
+		                       "cache command to DM=%d with error (%u)", eDM, eError));
 	}
-	while(eDMcount > 0);
 
 _PVRSRVSetDevicePowerStateKM_Exit:
 	PVRSRVPowerUnlock();

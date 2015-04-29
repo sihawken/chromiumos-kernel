@@ -57,6 +57,7 @@ CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 #include "rgxapi_km.h"
 #include "rgxfwutils.h"
 #include "devicemem_pdump.h"
+#include "pdump_km.h"
 
 #if defined(SUPPORT_GPUTRACE_EVENTS)
 #include "pvr_gputrace.h"
@@ -227,8 +228,8 @@ static INLINE IMG_UINT32 RGXHWPerfAdvanceRIdx(
 */
 static IMG_UINT32 RGXHWPerfDataStore(PVRSRV_RGXDEV_INFO	*psDevInfo)
 {
-	RGXFWIF_TRACEBUF    *psRGXFWIfTraceBufCtl = psDevInfo->psRGXFWIfTraceBuf;
-	IMG_BYTE*           psHwPerfInfo = psDevInfo->psRGXFWIfHWPerfBuf;
+	RGXFWIF_TRACEBUF	*psRGXFWIfTraceBufCtl = psDevInfo->psRGXFWIfTraceBuf;
+	IMG_BYTE*			psHwPerfInfo = psDevInfo->psRGXFWIfHWPerfBuf;
 	IMG_UINT32			ui32SrcRIdx, ui32SrcWIdx, ui32SrcWrapCount;
 	IMG_UINT32			ui32BytesExp = 0, ui32BytesCopied = 0, ui32BytesCopiedSum = 0;
 #ifdef HWPERF_MISR_FUNC_DEBUG
@@ -357,22 +358,22 @@ PVRSRV_ERROR RGXHWPerfDataStoreCB(PVRSRV_DEVICE_NODE *psDevInfo)
 
 	if (psRgxDevInfo->hHWPerfStream != 0)
 	{
-		OSLockAcquire(psRgxDevInfo->hLockHWPerfStream);
+		OSLockAcquire(psRgxDevInfo->hLockHWPerfModule);
 		ui32BytesCopied = RGXHWPerfDataStore(psRgxDevInfo);
-		OSLockRelease(psRgxDevInfo->hLockHWPerfStream);
+		OSLockRelease(psRgxDevInfo->hLockHWPerfModule);
 
 		if ( ui32BytesCopied )
 		{	/* Signal consumers that packets may be available to read when
-		     * running from a HW kick, not when called by client APP thread
+			 * running from a HW kick, not when called by client APP thread
 			 * via the transport layer CB as this can lead to stream
 			 * corruption.*/
 			eError = TLStreamSync(psRgxDevInfo->hHWPerfStream);
 			PVR_ASSERT(eError == PVRSRV_OK);
 		}
-        else
-        {
-            PVR_DPF((PVR_DBG_VERBOSE, "RGXHWPerfDataStoreCB: Zero bytes copied from FW L1 to L2."));
-        }
+		else
+		{
+			PVR_DPF((PVR_DBG_VERBOSE, "RGXHWPerfDataStoreCB: Zero bytes copied from FW L1 to L2."));
+		}
 	}
 
 	PVR_DPF_RETURN_OK;
@@ -397,9 +398,9 @@ static PVRSRV_ERROR RGXHWPerfTLCB(IMG_HANDLE hStream,
 	case TL_SOURCECB_OP_CLIENT_EOS:
 		if (psRgxDevInfo->hHWPerfStream != 0)
 		{
-			OSLockAcquire(psRgxDevInfo->hLockHWPerfStream);
+			OSLockAcquire(psRgxDevInfo->hLockHWPerfModule);
 			(void) RGXHWPerfDataStore(psRgxDevInfo);
-			OSLockRelease(psRgxDevInfo->hLockHWPerfStream);
+			OSLockRelease(psRgxDevInfo->hLockHWPerfModule);
 		}
 		break;
 
@@ -418,45 +419,137 @@ static PVRSRV_ERROR RGXHWPerfTLCB(IMG_HANDLE hStream,
 static PVRSRV_DEVICE_NODE* gpsRgxDevNode = NULL;
 static PVRSRV_RGXDEV_INFO* gpsRgxDevInfo = NULL;
 
+static void RGXHWPerfL1BufferDeinit(void)
+{
+	if (gpsRgxDevInfo && gpsRgxDevInfo->psRGXFWIfHWPerfBufMemDesc)
+	{
+		if (gpsRgxDevInfo->psRGXFWIfHWPerfBuf != NULL)
+		{
+			DevmemReleaseCpuVirtAddr(gpsRgxDevInfo->psRGXFWIfHWPerfBufMemDesc);
+			gpsRgxDevInfo->psRGXFWIfHWPerfBuf = NULL;
+		}
+		DevmemFwFree(gpsRgxDevInfo->psRGXFWIfHWPerfBufMemDesc);
+		gpsRgxDevInfo->psRGXFWIfHWPerfBufMemDesc = NULL;
+	}
+}
 
-PVRSRV_ERROR RGXHWPerfInit(PVRSRV_DEVICE_NODE *psRgxDevNode, IMG_BOOL bEnable)
+/*************************************************************************/ /*!
+@Function       RGXHWPerfInit
+
+@Description    Called during driver init for initialization of HWPerf module
+		in the Rogue device driver. This function keeps allocated
+		only the minimal necessary resources, which are required for
+		functioning of HWPerf server module.
+
+@Input          psRgxDevInfo	RGX Device Node
+
+@Return		PVRSRV_ERROR
+*/ /**************************************************************************/
+PVRSRV_ERROR RGXHWPerfInit(PVRSRV_DEVICE_NODE *psRgxDevNode)
 {
 	PVRSRV_ERROR eError;
-	IMG_UINT32 ui32L2BufferSize;
 
 	PVR_DPF_ENTERED;
 
-	/* On first call at driver initialisation we get the RGX device,
-	 * in later on-demand calls this parameter is optional. */
-	if (psRgxDevNode)
-	{
-		gpsRgxDevNode = psRgxDevNode;
-		gpsRgxDevInfo = psRgxDevNode->pvDevice;
-	}
+	/* expecting a valid device node */
+	PVR_ASSERT(psRgxDevNode);
 
-	/* Before proper initialisation make sure we have a valid RGX device. */
-	if (!gpsRgxDevInfo)
-	{
-		PVR_DPF((PVR_DBG_ERROR, "HWPerf module not initialised"));
-		PVR_DPF_RETURN_RC(PVRSRV_ERROR_INVALID_DEVICE);
-	}
+	/* Keep RGX device's reference for later use as this parameter is
+	 * optional on later calls to HWPerf server module */
+	gpsRgxDevNode = psRgxDevNode;
+	gpsRgxDevInfo = psRgxDevNode->pvDevice;
 
-	/* Initialise first in case of an error condition or if it is not enabled
-	 */
-	gpsRgxDevInfo->hLockHWPerfStream = NULL;
-	gpsRgxDevInfo->hHWPerfStream = NULL;
-
-	/* Does the caller want to enable data collection resources? */
-	if (!bEnable)
-	{
-		PVR_DPF_RETURN_OK;
-	}
-
-	/* Create the HWPerf stream lock used for multiple stream writers when
-	 * configured e.g. TL producer callback
-	 */
-	eError = OSLockCreate(&gpsRgxDevInfo->hLockHWPerfStream, LOCK_TYPE_PASSIVE);
+	/* Create a lock for HWPerf server module used for serializing, L1 to L2
+	 * copy calls (e.g. in case of TL producer callback) and L1, L2 resource
+	 * allocation */
+	eError = OSLockCreate(&gpsRgxDevInfo->hLockHWPerfModule, LOCK_TYPE_PASSIVE);
 	PVR_LOGR_IF_ERROR(eError, "OSLockCreate");
+
+	/* avoid uninitialised data */
+	gpsRgxDevInfo->hHWPerfStream = NULL;
+	gpsRgxDevInfo->psRGXFWIfHWPerfBufMemDesc = NULL;
+
+	PVR_DPF_RETURN_OK;
+}
+
+/*************************************************************************/ /*!
+@Function       RGXHWPerfInitOnDemandResources
+
+@Description    This function allocates the HWperf firmware buffer (L1 buffer)
+		and host driver TL buffer (L2 buffer) if HWPerf is enabled at
+		driver load time. Otherwise, these buffers are allocated
+		on-demand as and when required.
+
+@Return		PVRSRV_ERROR
+*/ /**************************************************************************/
+PVRSRV_ERROR RGXHWPerfInitOnDemandResources(void)
+{
+	PVRSRV_ERROR eError;
+	IMG_UINT32 ui32L2BufferSize;
+	DEVMEM_FLAGS_T uiMemAllocFlags;
+
+	PVR_DPF_ENTERED;
+
+	/* Currently, reaching here means no device memory has been allocated for any
+	 * of the 2 HWPerf buffers, so we allocate memory for both, without any checks.
+	 * Hence, the following ASSERT.
+	 *
+	 * In-case this changes in future (for e.g. a situation where one of the 2 
+	 * buffers is already allocated), add required checks before allocation calls
+	 * to avoid memory leaks.
+	 */
+	PVR_ASSERT(gpsRgxDevInfo->hHWPerfStream == NULL && gpsRgxDevInfo->psRGXFWIfHWPerfBufMemDesc == NULL);
+	
+	/* Create the L1 HWPerf buffer on demand */
+	uiMemAllocFlags = PVRSRV_MEMALLOCFLAG_DEVICE_FLAG(PMMETA_PROTECT)
+				| PVRSRV_MEMALLOCFLAG_GPU_READABLE
+				| PVRSRV_MEMALLOCFLAG_GPU_WRITEABLE
+				| PVRSRV_MEMALLOCFLAG_CPU_READABLE
+				| PVRSRV_MEMALLOCFLAG_KERNEL_CPU_MAPPABLE
+				| PVRSRV_MEMALLOCFLAG_UNCACHED
+				#if defined(PDUMP)
+				| PVRSRV_MEMALLOCFLAG_ZERO_ON_ALLOC
+				#endif
+				;
+	/* Allocate HWPerf FW L1 buffer */
+	eError = DevmemFwAllocate(gpsRgxDevInfo,
+							  gpsRgxDevInfo->ui32RGXFWIfHWPerfBufSize+RGXFW_HWPERF_L1_PADDING_DEFAULT,
+							  uiMemAllocFlags,
+							  "FwHWPerfBuffer",
+							  &gpsRgxDevInfo->psRGXFWIfHWPerfBufMemDesc);
+	if (eError != PVRSRV_OK)
+	{
+		PVR_DPF((PVR_DBG_ERROR, "%s: Failed to allocate kernel fw hwperf buffer (%u)",
+					__FUNCTION__, eError));
+		goto e0;
+	}
+
+	/* Expecting the RuntimeCfg structure is mapped into CPU virtual memory.
+	 * Also, make sure the FW address is not already set */
+	PVR_ASSERT(gpsRgxDevInfo->psRGXFWIfRuntimeCfg && gpsRgxDevInfo->psRGXFWIfRuntimeCfg->pui8HWPerfBuf.ui32Addr == 0x0);
+
+	/* Meta cached flag removed from this allocation as it was found
+	 * FW performance was better without it. */
+	RGXSetFirmwareAddress(&gpsRgxDevInfo->psRGXFWIfRuntimeCfg->pui8HWPerfBuf,
+						  gpsRgxDevInfo->psRGXFWIfHWPerfBufMemDesc,
+						  0, RFW_FWADDR_NOREF_FLAG);
+
+	eError = DevmemAcquireCpuVirtAddr(gpsRgxDevInfo->psRGXFWIfHWPerfBufMemDesc,
+									  (void**)&gpsRgxDevInfo->psRGXFWIfHWPerfBuf);
+	if (eError != PVRSRV_OK)
+	{
+		PVR_DPF((PVR_DBG_ERROR, "%s: Failed to acquire kernel hwperf buffer (%u)",
+					 __FUNCTION__, eError));
+		goto e0;
+	}
+	
+	/* PDump the memory allocated */
+	PDUMPCOMMENT("Dump rgxfw HW Perf Info structure");
+	DevmemPDumpLoadMem (gpsRgxDevInfo->psRGXFWIfHWPerfBufMemDesc,
+						0,
+						gpsRgxDevInfo->ui32RGXFWIfHWPerfBufSize,
+						PDUMP_FLAGS_CONTINUOUS);
+
 
 	/* Host L2 HWPERF buffer size in bytes must be bigger than the L1 buffer
 	 * accessed by the FW. The MISR may try to write one packet the size of the L1
@@ -481,20 +574,19 @@ PVRSRV_ERROR RGXHWPerfInit(PVRSRV_DEVICE_NODE *psRgxDevNode, IMG_BOOL bEnable)
 #if !defined(SUPPORT_TL_PROODUCER_CALLBACK)
 					NULL, NULL
 #else
-                    /* Not enabled  by default */
+					/* Not enabled  by default */
 					RGXHWPerfTLCB, gpsRgxDevInfo
 #endif
 					);
-
 	PVR_LOGG_IF_ERROR(eError, "TLStreamCreate", e1);
 
 	PVR_DPF_RETURN_OK;
 
-e1:
-	OSLockDestroy(gpsRgxDevInfo->hLockHWPerfStream);
-	gpsRgxDevInfo->hLockHWPerfStream = NULL;
+e1: /* L2 buffer initialisation failures */
 	gpsRgxDevInfo->hHWPerfStream = NULL;
-/* e0: */
+e0: /* L1 buffer initialisation failures */
+	RGXHWPerfL1BufferDeinit();
+	
 	PVR_DPF_RETURN_RC(eError);
 }
 
@@ -503,21 +595,24 @@ void RGXHWPerfDeinit(void)
 {
 	PVR_DPF_ENTERED;
 
-	/* Clean up the stream and lock objects if allocated
-	 */
+	/* Clean up the L2 buffer stream object if allocated */
 	if (gpsRgxDevInfo && gpsRgxDevInfo->hHWPerfStream)
 	{
 		TLStreamClose(gpsRgxDevInfo->hHWPerfStream);
 		gpsRgxDevInfo->hHWPerfStream = NULL;
 	}
-	if (gpsRgxDevInfo && gpsRgxDevInfo->hLockHWPerfStream)
+
+	/* Cleanup L1 buffer resources */
+	RGXHWPerfL1BufferDeinit();
+
+	/* Cleanup the HWPerf server module lock resource */
+	if (gpsRgxDevInfo && gpsRgxDevInfo->hLockHWPerfModule)
 	{
-		OSLockDestroy(gpsRgxDevInfo->hLockHWPerfStream);
-		gpsRgxDevInfo->hLockHWPerfStream = NULL;
+		OSLockDestroy(gpsRgxDevInfo->hLockHWPerfModule);
+		gpsRgxDevInfo->hLockHWPerfModule = NULL;
 	}
 
-	/* Clear global RGX device reference
-	 */
+	/* Clear global RGX device reference */
 	gpsRgxDevInfo = NULL;
 	gpsRgxDevNode = NULL;
 
@@ -532,33 +627,43 @@ void RGXHWPerfDeinit(void)
 	PVRSRVRGXCtrlHWPerfKM
 */
 PVRSRV_ERROR PVRSRVRGXCtrlHWPerfKM(
-		PVRSRV_DEVICE_NODE*	psDeviceNode,
-		IMG_BOOL			bToggle,
-		IMG_UINT64 			ui64Mask)
+	CONNECTION_DATA         *psConnection,
+	PVRSRV_DEVICE_NODE      *psDeviceNode,
+	IMG_BOOL                 bToggle,
+	IMG_UINT64               ui64Mask)
 {
 	PVRSRV_ERROR 		eError = PVRSRV_OK;
 	PVRSRV_RGXDEV_INFO* psDevice;
 	RGXFWIF_KCCB_CMD 	sKccbCmd;
+
+	PVR_UNREFERENCED_PARAMETER(psConnection);
 
 	PVR_DPF_ENTERED;
 	PVR_ASSERT(psDeviceNode);
 	psDevice = psDeviceNode->pvDevice;
 
 	/* If this method is being used whether to enable or disable
-	 * then the hwperf stream is likely to be needed eventually so create it,
-	 * also helps unit testing.
-	 * Stream allocated on demand to reduce RAM foot print on systems not
+	 * then the hwperf buffers (host and FW) are likely to be needed
+	 * eventually so create them, also helps unit testing. Buffers
+	 * allocated on demand to reduce RAM foot print on systems not
 	 * needing HWPerf resources.
 	 */
-	if (psDevice->hHWPerfStream == NULL)
+	OSLockAcquire(psDevice->hLockHWPerfModule);
+	if (psDevice->hHWPerfStream == NULL || psDevice->psRGXFWIfHWPerfBufMemDesc == NULL)
 	{
-		eError = RGXHWPerfInit(psDeviceNode, IMG_TRUE);
-		PVR_LOGR_IF_ERROR(eError, "RGXHWPerfInit");
+		eError = RGXHWPerfInitOnDemandResources();
+		if (eError != PVRSRV_OK)
+		{
+			PVR_DPF((PVR_DBG_ERROR, "%s: Initialization of on-demand HWPerf resources failed", __FUNCTION__));
+			OSLockRelease(psDevice->hLockHWPerfModule);
+			return eError;
+		}
 	}
+	OSLockRelease(psDevice->hLockHWPerfModule);
 
 	/* Prepare command parameters ...
 	 */
-	sKccbCmd.eCmdType = RGXFWIF_KCCB_CMD_HWPERF_CTRL_EVENTS;
+	sKccbCmd.eCmdType = RGXFWIF_KCCB_CMD_HWPERF_UPDATE_CONFIG;
 	sKccbCmd.uCmdData.sHWPerfCtrl.bToggle = bToggle;
 	sKccbCmd.uCmdData.sHWPerfCtrl.ui64Mask = ui64Mask;
 
@@ -618,14 +723,17 @@ PVRSRV_ERROR PVRSRVRGXCtrlHWPerfKM(
 	PVRSRVRGXEnableHWPerfCountersKM
 */
 PVRSRV_ERROR PVRSRVRGXConfigEnableHWPerfCountersKM(
-		PVRSRV_DEVICE_NODE* 		psDeviceNode,
-		IMG_UINT32 					ui32ArrayLen,
-		RGX_HWPERF_CONFIG_CNTBLK* 	psBlockConfigs)
+	CONNECTION_DATA          * psConnection,
+	PVRSRV_DEVICE_NODE       * psDeviceNode,
+	IMG_UINT32                 ui32ArrayLen,
+	RGX_HWPERF_CONFIG_CNTBLK * psBlockConfigs)
 {
 	PVRSRV_ERROR 		eError = PVRSRV_OK;
 	RGXFWIF_KCCB_CMD 	sKccbCmd;
 	DEVMEM_MEMDESC*		psFwBlkConfigsMemDesc;
 	RGX_HWPERF_CONFIG_CNTBLK* psFwArray;
+
+	PVR_UNREFERENCED_PARAMETER(psConnection);
 
 	PVR_DPF_ENTERED;
 
@@ -642,7 +750,7 @@ PVRSRV_ERROR PVRSRVRGXConfigEnableHWPerfCountersKM(
 			sizeof(RGX_HWPERF_CONFIG_CNTBLK)*ui32ArrayLen, 
 			PVRSRV_MEMALLOCFLAG_DEVICE_FLAG(PMMETA_PROTECT) |
 									  PVRSRV_MEMALLOCFLAG_GPU_READABLE | 
-					                  PVRSRV_MEMALLOCFLAG_GPU_WRITEABLE |
+									  PVRSRV_MEMALLOCFLAG_GPU_WRITEABLE |
 									  PVRSRV_MEMALLOCFLAG_CPU_READABLE |
 									  PVRSRV_MEMALLOCFLAG_KERNEL_CPU_MAPPABLE | 
 									  PVRSRV_MEMALLOCFLAG_UNCACHED |
@@ -713,15 +821,18 @@ fail1:
 	PVRSRVRGXConfigCustomCountersReadingHWPerfKM
  */
 PVRSRV_ERROR PVRSRVRGXConfigCustomCountersKM(
-		PVRSRV_DEVICE_NODE*     psDeviceNode,
-		IMG_UINT16              ui16CustomBlockID,
-		IMG_UINT16              ui16NumCustomCounters,
-		IMG_UINT32*             pui32CustomCounterIDs)
+	CONNECTION_DATA             * psConnection,
+	PVRSRV_DEVICE_NODE          * psDeviceNode,
+	IMG_UINT16                    ui16CustomBlockID,
+	IMG_UINT16                    ui16NumCustomCounters,
+	IMG_UINT32                  * pui32CustomCounterIDs)
 {
-	PVRSRV_ERROR        eError = PVRSRV_OK;
-	RGXFWIF_KCCB_CMD    sKccbCmd;
-	DEVMEM_MEMDESC*     psFwSelectCntrsMemDesc = NULL;
-	IMG_UINT32*         psFwArray;
+	PVRSRV_ERROR		eError = PVRSRV_OK;
+	RGXFWIF_KCCB_CMD	sKccbCmd;
+	DEVMEM_MEMDESC*		psFwSelectCntrsMemDesc = NULL;
+	IMG_UINT32*			psFwArray;
+
+	PVR_UNREFERENCED_PARAMETER(psConnection);
 
 	PVR_DPF_ENTERED;
 
@@ -813,13 +924,16 @@ PVRSRV_ERROR PVRSRVRGXConfigCustomCountersKM(
 	PVRSRVRGXDisableHWPerfcountersKM
 */
 PVRSRV_ERROR PVRSRVRGXCtrlHWPerfCountersKM(
-		PVRSRV_DEVICE_NODE*		psDeviceNode,
-		IMG_BOOL				bEnable,
-	    IMG_UINT32 				ui32ArrayLen,
-	    IMG_UINT16*				psBlockIDs)
+	CONNECTION_DATA             * psConnection,
+	PVRSRV_DEVICE_NODE          * psDeviceNode,
+	IMG_BOOL                      bEnable,
+	IMG_UINT32                    ui32ArrayLen,
+	IMG_UINT16                  * psBlockIDs)
 {
 	PVRSRV_ERROR 		eError = PVRSRV_OK;
 	RGXFWIF_KCCB_CMD 	sKccbCmd;
+
+	PVR_UNREFERENCED_PARAMETER(psConnection);
 
 	PVR_DPF_ENTERED;
 
@@ -877,7 +991,7 @@ PVRSRV_ERROR PVRSRVRGXCtrlHWPerfCountersKM(
 static POS_LOCK hFTraceLock;
 static void RGXHWPerfFTraceCmdCompleteNotify(PVRSRV_CMDCOMP_HANDLE);
 
-static void RGXHWPerfFTraceGPUEnable(void)
+static PVRSRV_ERROR RGXHWPerfFTraceGPUEnable(void)
 {
 	PVRSRV_ERROR eError = PVRSRV_OK;
 
@@ -892,7 +1006,7 @@ static void RGXHWPerfFTraceGPUEnable(void)
 	 */
 	if (gpsRgxDevNode->psSyncPrim)
 	{
-		eError = PVRSRVRGXCtrlHWPerfKM(gpsRgxDevNode, IMG_FALSE, RGX_HWPERF_EVENT_MASK_HW_KICKFINISH);
+		eError = PVRSRVRGXCtrlHWPerfKM(NULL, gpsRgxDevNode, IMG_FALSE, RGX_HWPERF_EVENT_MASK_HW_KICKFINISH);
 		PVR_LOGG_IF_ERROR(eError, "PVRSRVRGXCtrlHWPerfKM", err_out);
 	}
 
@@ -920,7 +1034,7 @@ static void RGXHWPerfFTraceGPUEnable(void)
 	gpsRgxDevInfo->bFTraceGPUEventsEnabled = IMG_TRUE;
 
 err_out:
-	PVR_DPF_RETURN;
+	PVR_DPF_RETURN_RC(eError);
 
 err_close_stream:
 	TLClientCloseStream(DIRECT_BRIDGE_HANDLE,
@@ -928,9 +1042,9 @@ err_close_stream:
 	goto err_out;
 }
 
-static void RGXHWPerfFTraceGPUDisable(IMG_BOOL bDeInit)
+static PVRSRV_ERROR RGXHWPerfFTraceGPUDisable(IMG_BOOL bDeInit)
 {
-	PVRSRV_ERROR eError;
+	PVRSRV_ERROR eError = PVRSRV_OK;
 
 	PVR_DPF_ENTERED;
 
@@ -940,7 +1054,7 @@ static void RGXHWPerfFTraceGPUDisable(IMG_BOOL bDeInit)
 
 	if (!bDeInit)
 	{
-		eError = PVRSRVRGXCtrlHWPerfKM(gpsRgxDevNode, IMG_FALSE, (RGX_HWPERF_EVENT_MASK_NONE));
+		eError = PVRSRVRGXCtrlHWPerfKM(NULL, gpsRgxDevNode, IMG_FALSE, (RGX_HWPERF_EVENT_MASK_NONE));
 		PVR_LOG_IF_ERROR(eError, "PVRSRVRGXCtrlHWPerfKM");
 	}
 
@@ -966,12 +1080,13 @@ static void RGXHWPerfFTraceGPUDisable(IMG_BOOL bDeInit)
 
 	OSLockRelease(hFTraceLock);
 
-	PVR_DPF_RETURN;
+	PVR_DPF_RETURN_RC(eError);
 }
 
-void RGXHWPerfFTraceGPUEventsEnabledSet(IMG_BOOL bNewValue)
+PVRSRV_ERROR RGXHWPerfFTraceGPUEventsEnabledSet(IMG_BOOL bNewValue)
 {
 	IMG_BOOL bOldValue;
+	PVRSRV_ERROR eError = PVRSRV_OK;
 
 	PVR_DPF_ENTERED;
 
@@ -980,7 +1095,8 @@ void RGXHWPerfFTraceGPUEventsEnabledSet(IMG_BOOL bNewValue)
 		/* RGXHWPerfFTraceGPUInit hasn't been called yet -- it's too early
 		 * to enable tracing.
 		 */
-		PVR_DPF_RETURN;
+		eError = PVRSRV_ERROR_NO_DEVICEDATA_FOUND;
+		PVR_DPF_RETURN_RC(eError);
 	}
 
 	bOldValue = gpsRgxDevInfo->bFTraceGPUEventsEnabled;
@@ -989,25 +1105,29 @@ void RGXHWPerfFTraceGPUEventsEnabledSet(IMG_BOOL bNewValue)
 	{
 		if (bNewValue)
 		{
-			RGXHWPerfFTraceGPUEnable();
+			eError = RGXHWPerfFTraceGPUEnable();
 		}
 		else
 		{
-			RGXHWPerfFTraceGPUDisable(IMG_FALSE);
+			eError = RGXHWPerfFTraceGPUDisable(IMG_FALSE);
 		}
 	}
 
-	PVR_DPF_RETURN;
+	PVR_DPF_RETURN_RC(eError);
 }
 
-void PVRGpuTraceEnabledSet(IMG_BOOL bNewValue)
+PVRSRV_ERROR PVRGpuTraceEnabledSet(IMG_BOOL bNewValue)
 {
+	PVRSRV_ERROR eError = PVRSRV_OK;
+
 	/* Lock down because we need to protect
 	 * RGXHWPerfFTraceGPUDisable()/RGXHWPerfFTraceGPUEnable()
 	 */
 	OSAcquireBridgeLock();
-	RGXHWPerfFTraceGPUEventsEnabledSet(bNewValue);
+    eError = RGXHWPerfFTraceGPUEventsEnabledSet(bNewValue);
 	OSReleaseBridgeLock();
+
+	PVR_DPF_RETURN_RC(eError);
 }
 
 IMG_BOOL RGXHWPerfFTraceGPUEventsEnabled(void)
@@ -1157,8 +1277,8 @@ static void RGXHWPerfFTraceGPUThreadProcessPackets(PVRSRV_RGXDEV_INFO *psDevInfo
 		IMG_PBYTE pBuffer, IMG_UINT32 ui32ReadLen)
 {
 	IMG_UINT32			ui32TlPackets = 0;
-	IMG_UINT32          ui32HWPerfPackets = 0;
-	IMG_UINT32          ui32HWPerfPacketsSent = 0;
+	IMG_UINT32			ui32HWPerfPackets = 0;
+	IMG_UINT32			ui32HWPerfPacketsSent = 0;
 	IMG_PBYTE			pBufferEnd;
 	PVRSRVTL_PPACKETHDR psHDRptr;
 	PVRSRVTL_PACKETTYPE ui16TlType;
@@ -1231,12 +1351,12 @@ static void RGXHWPerfFTraceGPUThreadProcessPackets(PVRSRV_RGXDEV_INFO *psDevInfo
 static
 void RGXHWPerfFTraceCmdCompleteNotify(PVRSRV_CMDCOMP_HANDLE hCmdCompHandle)
 {
-	PVRSRV_DATA*        psPVRSRVData = PVRSRVGetPVRSRVData();
+	PVRSRV_DATA*		psPVRSRVData = PVRSRVGetPVRSRVData();
 	PVRSRV_RGXDEV_INFO* psDeviceInfo = hCmdCompHandle;
-	PVRSRV_ERROR        eError;
-	IMG_HANDLE          hStream;
-	IMG_PBYTE           pBuffer;
-	IMG_UINT32          ui32ReadLen;
+	PVRSRV_ERROR		eError;
+	IMG_HANDLE			hStream;
+	IMG_PBYTE			pBuffer;
+	IMG_UINT32			ui32ReadLen;
 
 	PVR_DPF_ENTERED;
 
@@ -1251,8 +1371,8 @@ void RGXHWPerfFTraceCmdCompleteNotify(PVRSRV_CMDCOMP_HANDLE hCmdCompHandle)
 
 	/* Exit if no HWPerf enabled device exits */
 	PVR_ASSERT(psDeviceInfo != NULL &&
-	           psPVRSRVData != NULL &&
-	           gpsRgxDevInfo != NULL);
+			   psPVRSRVData != NULL &&
+			   gpsRgxDevInfo != NULL);
 
 	hStream = psDeviceInfo->hGPUTraceTLStream;
 
@@ -1358,7 +1478,7 @@ typedef struct
 
 	/* TL Acquire/release state */
 	IMG_PBYTE			pHwpBuf;
-	IMG_UINT32          ui32HwpBufLen;
+	IMG_UINT32			ui32HwpBufLen;
 
 } RGX_KM_HWPERF_DEVDATA;
 
@@ -1385,14 +1505,21 @@ PVRSRV_ERROR RGXHWPerfConnect(
 	}
 
 	/* In the case where the AppHint has not been set we need to
-	 * initialise the host driver HWPerf resources here. Allocated on
-	 * demand to reduce RAM foot print on systems not needing HWPerf.
+	 * initialise the HWPerf resources here. Allocated on-demand
+	 * to reduce RAM foot print on systems not needing HWPerf.
 	 */
-	if (gpsRgxDevInfo->hHWPerfStream == NULL)
+	OSLockAcquire(gpsRgxDevInfo->hLockHWPerfModule);
+	if (gpsRgxDevInfo->hHWPerfStream == NULL || gpsRgxDevInfo->psRGXFWIfHWPerfBufMemDesc == NULL)
 	{
-		eError = RGXHWPerfInit(NULL, IMG_TRUE);
-		PVR_LOGR_IF_ERROR(eError, "RGXHWPerfInit");
+		eError = RGXHWPerfInitOnDemandResources();
+		if (eError != PVRSRV_OK)
+		{
+			PVR_DPF((PVR_DBG_ERROR, "%s: Initialization of on-demand HWPerf resources failed", __FUNCTION__));
+			OSLockRelease(gpsRgxDevInfo->hLockHWPerfModule);
+			return eError;
+		}
 	}
+	OSLockRelease(gpsRgxDevInfo->hLockHWPerfModule);
 
 	/* Allocation the session object for this connection */
 	psDevData = OSAllocZMem(sizeof(*psDevData));
@@ -1404,9 +1531,9 @@ PVRSRV_ERROR RGXHWPerfConnect(
 
 	/* Open the 'hwperf' TL stream for reading in this session */
 	eError = TLClientOpenStream(DIRECT_BRIDGE_HANDLE,
-			                    HWPERF_TL_STREAM_NAME,
-			                    PVRSRV_STREAM_FLAG_ACQUIRE_NONBLOCKING,
-			                    &psDevData->hSD);
+								HWPERF_TL_STREAM_NAME,
+								PVRSRV_STREAM_FLAG_ACQUIRE_NONBLOCKING,
+								&psDevData->hSD);
 	if (eError != PVRSRV_OK)
 	{
 		goto e1;
@@ -1445,15 +1572,15 @@ PVRSRV_ERROR RGXHWPerfControl(
 	}
 
 	/* Call the internal server API */
-	eError = PVRSRVRGXCtrlHWPerfKM(psDevData->psRgxDevNode, bToggle, ui64Mask);
+	eError = PVRSRVRGXCtrlHWPerfKM(NULL, psDevData->psRgxDevNode, bToggle, ui64Mask);
 	return eError;
 }
 
 
 PVRSRV_ERROR RGXHWPerfConfigureAndEnableCounters(
-		IMG_HANDLE                 hDevData,
-		IMG_UINT32                 ui32NumBlocks,
-		RGX_HWPERF_CONFIG_CNTBLK*  asBlockConfigs)
+		IMG_HANDLE					hDevData,
+		IMG_UINT32					ui32NumBlocks,
+		RGX_HWPERF_CONFIG_CNTBLK*	asBlockConfigs)
 {
 	PVRSRV_ERROR           eError;
 	RGX_KM_HWPERF_DEVDATA* psDevData = (RGX_KM_HWPERF_DEVDATA*)hDevData;
@@ -1476,7 +1603,7 @@ PVRSRV_ERROR RGXHWPerfConfigureAndEnableCounters(
 	}
 
 	/* Call the internal server API */
-	eError = PVRSRVRGXConfigEnableHWPerfCountersKM(
+	eError = PVRSRVRGXConfigEnableHWPerfCountersKM(NULL,
 			psDevData->psRgxDevNode, ui32NumBlocks, asBlockConfigs);
 	return eError;
 }
@@ -1508,7 +1635,7 @@ PVRSRV_ERROR RGXHWPerfDisableCounters(
 	}
 
 	/* Call the internal server API */
-	eError = PVRSRVRGXCtrlHWPerfCountersKM(
+	eError = PVRSRVRGXCtrlHWPerfCountersKM(NULL,
 			psDevData->psRgxDevNode, IMG_FALSE, ui32NumBlocks, aeBlockIDs);
 	return eError;
 }
@@ -1519,11 +1646,11 @@ PVRSRV_ERROR RGXHWPerfAcquireData(
 		IMG_PBYTE*  ppBuf,
 		IMG_UINT32* pui32BufLen)
 {
-	PVRSRV_ERROR           eError;
-	RGX_KM_HWPERF_DEVDATA* psDevData = (RGX_KM_HWPERF_DEVDATA*)hDevData;
-	IMG_PBYTE              pTlBuf = NULL;
-	IMG_UINT32             ui32TlBufLen = 0;
-	IMG_PBYTE              pDataDest;
+	PVRSRV_ERROR			eError;
+	RGX_KM_HWPERF_DEVDATA*	psDevData = (RGX_KM_HWPERF_DEVDATA*)hDevData;
+	IMG_PBYTE				pTlBuf = NULL;
+	IMG_UINT32				ui32TlBufLen = 0;
+	IMG_PBYTE				pDataDest;
 	IMG_UINT32			ui32TlPackets = 0;
 	IMG_PBYTE			pBufferEnd;
 	PVRSRVTL_PPACKETHDR psHDRptr;
@@ -1541,9 +1668,9 @@ PVRSRV_ERROR RGXHWPerfAcquireData(
 
 	/* Acquire some data to read from the HWPerf TL stream */
 	eError = TLClientAcquireData(DIRECT_BRIDGE_HANDLE,
-	                             psDevData->hSD,
-	                             &pTlBuf,
-	                             &ui32TlBufLen);
+								 psDevData->hSD,
+								 &pTlBuf,
+								 &ui32TlBufLen);
 	PVR_LOGR_IF_ERROR(eError, "TLClientAcquireData");
 
 	/* TL indicates no data exists so return OK and zero. */
@@ -1620,8 +1747,8 @@ PVRSRV_ERROR RGXHWPerfAcquireData(
 PVRSRV_ERROR RGXHWPerfReleaseData(
 		IMG_HANDLE hDevData)
 {
-	PVRSRV_ERROR           eError;
-	RGX_KM_HWPERF_DEVDATA* psDevData = (RGX_KM_HWPERF_DEVDATA*)hDevData;
+	PVRSRV_ERROR			eError;
+	RGX_KM_HWPERF_DEVDATA*	psDevData = (RGX_KM_HWPERF_DEVDATA*)hDevData;
 
 	/* Valid input argument values supplied by the caller */
 	if (!psDevData)
@@ -1646,8 +1773,8 @@ PVRSRV_ERROR RGXHWPerfReleaseData(
 PVRSRV_ERROR RGXHWPerfDisconnect(
 		IMG_HANDLE hDevData)
 {
-	PVRSRV_ERROR           eError = PVRSRV_OK;
-	RGX_KM_HWPERF_DEVDATA* psDevData = (RGX_KM_HWPERF_DEVDATA*)hDevData;
+	PVRSRV_ERROR			eError = PVRSRV_OK;
+	RGX_KM_HWPERF_DEVDATA*	psDevData = (RGX_KM_HWPERF_DEVDATA*)hDevData;
 
 	/* Check session handle is not zero */
 	if (!psDevData)

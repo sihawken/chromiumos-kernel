@@ -82,10 +82,11 @@ PVRSRV_ERROR PVRSRVRGXSetRegConfigTypeKM(CONNECTION_DATA * psDevConnection,
 #endif
 }
 
-PVRSRV_ERROR PVRSRVRGXAddRegConfigKM(PVRSRV_DEVICE_NODE	*psDeviceNode,
-					IMG_UINT32		ui32RegAddr,
-					IMG_UINT64		ui64RegValue,
-					IMG_UINT64		ui64RegMask)
+PVRSRV_ERROR PVRSRVRGXAddRegConfigKM(CONNECTION_DATA * psConnection,
+                                     PVRSRV_DEVICE_NODE	*psDeviceNode,
+                                     IMG_UINT32		ui32RegAddr,
+                                     IMG_UINT64		ui64RegValue,
+                                     IMG_UINT64		ui64RegMask)
 {
 #if defined(SUPPORT_USER_REGISTER_CONFIGURATION)
 	PVRSRV_ERROR 		eError = PVRSRV_OK;
@@ -93,6 +94,8 @@ PVRSRV_ERROR PVRSRVRGXAddRegConfigKM(PVRSRV_DEVICE_NODE	*psDeviceNode,
 	PVRSRV_RGXDEV_INFO 	*psDevInfo = psDeviceNode->pvDevice;
 	RGX_REG_CONFIG          *psRegCfg = &psDevInfo->sRegCongfig;
 
+	PVR_UNREFERENCED_PARAMETER(psConnection);
+	
 	if (psRegCfg->bEnabled)
 	{
 		PVR_DPF((PVR_DBG_ERROR, "PVRSRVRGXAddRegConfigKM: Cannot add record whilst register configuration active."));
@@ -126,12 +129,15 @@ PVRSRV_ERROR PVRSRVRGXAddRegConfigKM(PVRSRV_DEVICE_NODE	*psDeviceNode,
 
 	return eError;
 #else
+	PVR_UNREFERENCED_PARAMETER(psConnection);
+	
 	PVR_DPF((PVR_DBG_ERROR, "PVRSRVRGXSetRegConfigPIKM: Feature disabled. Compile with SUPPORT_USER_REGISTER_CONFIGURATION"));
 	return PVRSRV_ERROR_FEATURE_DISABLED;
 #endif
 }
 
-PVRSRV_ERROR PVRSRVRGXClearRegConfigKM(PVRSRV_DEVICE_NODE	*psDeviceNode)
+PVRSRV_ERROR PVRSRVRGXClearRegConfigKM(CONNECTION_DATA * psConnection,
+                                       PVRSRV_DEVICE_NODE	*psDeviceNode)
 {
 #if defined(SUPPORT_USER_REGISTER_CONFIGURATION)
 	PVRSRV_ERROR 		eError = PVRSRV_OK;
@@ -139,6 +145,8 @@ PVRSRV_ERROR PVRSRVRGXClearRegConfigKM(PVRSRV_DEVICE_NODE	*psDeviceNode)
 	PVRSRV_RGXDEV_INFO 	*psDevInfo = psDeviceNode->pvDevice;
 	RGX_REG_CONFIG          *psRegCfg = &psDevInfo->sRegCongfig;
 
+	PVR_UNREFERENCED_PARAMETER(psConnection);
+	
 	if (psRegCfg->bEnabled)
 	{
 		PVR_DPF((PVR_DBG_ERROR, "PVRSRVRGXClearRegConfigKM: Attempt to clear register configuration whilst active."));
@@ -165,11 +173,15 @@ PVRSRV_ERROR PVRSRVRGXClearRegConfigKM(PVRSRV_DEVICE_NODE	*psDeviceNode)
 	return eError;
 #else
 	PVR_DPF((PVR_DBG_ERROR, "PVRSRVRGXClearRegConfigKM: Feature disabled. Compile with SUPPORT_USER_REGISTER_CONFIGURATION"));
+
+	PVR_UNREFERENCED_PARAMETER(psConnection);
+	
 	return PVRSRV_ERROR_FEATURE_DISABLED;
 #endif
 }
 
-PVRSRV_ERROR PVRSRVRGXEnableRegConfigKM(PVRSRV_DEVICE_NODE	*psDeviceNode)
+PVRSRV_ERROR PVRSRVRGXEnableRegConfigKM(CONNECTION_DATA * psConnection,
+                                        PVRSRV_DEVICE_NODE	*psDeviceNode)
 {
 #if defined(SUPPORT_USER_REGISTER_CONFIGURATION)
 	PVRSRV_ERROR 		eError = PVRSRV_OK;
@@ -177,6 +189,8 @@ PVRSRV_ERROR PVRSRVRGXEnableRegConfigKM(PVRSRV_DEVICE_NODE	*psDeviceNode)
 	PVRSRV_RGXDEV_INFO 	*psDevInfo = psDeviceNode->pvDevice;
 	RGX_REG_CONFIG          *psRegCfg = &psDevInfo->sRegCongfig;
 
+	PVR_UNREFERENCED_PARAMETER(psConnection);
+	
 	sRegCfgCmd.eCmdType = RGXFWIF_KCCB_CMD_REGCONFIG;
 	sRegCfgCmd.uCmdData.sRegConfigData.eCmdType = RGXFWIF_REGCFG_CMD_ENABLE;
 
@@ -195,19 +209,24 @@ PVRSRV_ERROR PVRSRVRGXEnableRegConfigKM(PVRSRV_DEVICE_NODE	*psDeviceNode)
 
 	return eError;
 #else
+	PVR_UNREFERENCED_PARAMETER(psConnection);
+	
 	PVR_DPF((PVR_DBG_ERROR, "PVRSRVRGXEnableRegConfigKM: Feature disabled. Compile with SUPPORT_USER_REGISTER_CONFIGURATION"));
 	return PVRSRV_ERROR_FEATURE_DISABLED;
 #endif
 }
 
-PVRSRV_ERROR PVRSRVRGXDisableRegConfigKM(PVRSRV_DEVICE_NODE	*psDeviceNode)
+PVRSRV_ERROR PVRSRVRGXDisableRegConfigKM(CONNECTION_DATA * psConnection,
+                                         PVRSRV_DEVICE_NODE	*psDeviceNode)
 {
 #if defined(SUPPORT_USER_REGISTER_CONFIGURATION)
 	PVRSRV_ERROR 		eError = PVRSRV_OK;
 	RGXFWIF_KCCB_CMD 	sRegCfgCmd;
 	PVRSRV_RGXDEV_INFO 	*psDevInfo = psDeviceNode->pvDevice;
 	RGX_REG_CONFIG          *psRegCfg = &psDevInfo->sRegCongfig;
-
+	
+	PVR_UNREFERENCED_PARAMETER(psConnection);
+	
 	sRegCfgCmd.eCmdType = RGXFWIF_KCCB_CMD_REGCONFIG;
 	sRegCfgCmd.uCmdData.sRegConfigData.eCmdType = RGXFWIF_REGCFG_CMD_DISABLE;
 
@@ -227,6 +246,8 @@ PVRSRV_ERROR PVRSRVRGXDisableRegConfigKM(PVRSRV_DEVICE_NODE	*psDeviceNode)
 	return eError;
 #else
 	PVR_DPF((PVR_DBG_ERROR, "PVRSRVRGXDisableRegConfigKM: Feature disabled. Compile with SUPPORT_USER_REGISTER_CONFIGURATION"));
+	PVR_UNREFERENCED_PARAMETER(psConnection);
+		
 	return PVRSRV_ERROR_FEATURE_DISABLED;
 #endif
 }

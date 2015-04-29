@@ -51,54 +51,8 @@ CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 #include "pvrsrv.h"
 #include "connection_server.h"
 #include "rgxta3d.h"
-#if defined(RGX_FEATURE_MIPS)
-#include "rgxmipsmmu.h"
-#endif
 
-#if defined(RGX_FEATURE_MIPS)
-static INLINE PVRSRV_ERROR DevmemMapToMipsFw(PVRSRV_DEVICE_NODE *psDeviceNode,
-										   DEVMEM_MEMDESC *psMemDesc,
-										   IMG_DEVMEM_SIZE_T uiSize,
-										   DEVMEM_FLAGS_T uiFlags)
-{
 
-	PVRSRV_ERROR eError = PVRSRV_OK;
-	/* Flags translation to proper MIPS TLB flags*/
-	IMG_UINT32 ui32MipsFwFlags = 0;
-
-	if (uiFlags & PVRSRV_MEMALLOCFLAG_GPU_WRITEABLE)
-	{
-		ui32MipsFwFlags |= PVRSRV_MIPSFWMEMALLOCFLAG_WRITABLE;
-	}
-	if (!(uiFlags & PVRSRV_MEMALLOCFLAG_GPU_READABLE))
-	{
-		ui32MipsFwFlags |= PVRSRV_MIPSFWMEMALLOCFLAG_READ_INHIBIT;
-	}
-	if (!(uiFlags & PVRSRV_MEMALLOCFLAG_DEVICE_FLAG(FIRMWARE_CACHED)))
-	{
-		ui32MipsFwFlags |= PVRSRV_MIPSFWMEMALLOCFLAG_UNCACHED;
-	}
-	else
-	{
-		ui32MipsFwFlags |= PVRSRV_MIPSFWMEMALLOCFLAG_CACHED;
-	}
-	ui32MipsFwFlags |= PVRSRV_MIPSFWMEMALLOCFLAG_VALID;
-
-	eError = RGXMipsMmu_DevmemMapToMipsFW(psDeviceNode,
-											  psMemDesc,
-											  uiSize,
-											  ui32MipsFwFlags);
-	if (eError != PVRSRV_OK)
-	{
-		PVR_DPF((PVR_DBG_ERROR,"DevmemMapToMipsFw: RGXMipsMmu_DevmemMapToMipsFW failed (%u)", eError));
-	}
-	return eError;
-}
-static INLINE void DevmemUnmapFromMipsFw(DEVMEM_MEMDESC *psMemDesc)
-{
-	RGXMipsMmu_DevmemUnmapFromMipsFW(psMemDesc);
-}
-#endif
 
 /*
  * Firmware-only allocation (which are initialised by the host) must be aligned to the SLC cache line size.
@@ -143,14 +97,6 @@ static INLINE PVRSRV_ERROR DevmemFwAllocate(PVRSRV_RGXDEV_INFO *psDevInfo,
 		PVR_DPF_RETURN_RC(eError);
 	}
 
-#if defined(RGX_FEATURE_MIPS)
-{
-	DevmemMapToMipsFw(psDevInfo->psDeviceNode,
-					*ppsMemDescPtr,
-					uiSize,
-					uiFlags);
-}
-#endif
 
 	PVR_DPF_RETURN_RC(eError);
 }
@@ -195,24 +141,12 @@ static INLINE PVRSRV_ERROR DevmemFwAllocateExportable(PVRSRV_DEVICE_NODE *psDevi
 		PVR_DPF((PVR_DBG_ERROR,"FW DevmemMapToDevice failed (%u)", eError));
 	}
 
-#if defined(RGX_FEATURE_MIPS)
-{
-	DevmemMapToMipsFw(psDeviceNode,
-					*ppsMemDescPtr,
-					uiSize,
-					uiFlags);
-}
-#endif
-
 	PVR_DPF_RETURN_RC1(eError, *ppsMemDescPtr);
 }
 
 static INLINE void DevmemFwFree(DEVMEM_MEMDESC *psMemDesc)
 {
 	PVR_DPF_ENTERED1(psMemDesc);
-#if defined(RGX_FEATURE_MIPS)
-	DevmemUnmapFromMipsFw(psMemDesc);
-#endif
 	DevmemReleaseDevVirtAddr(psMemDesc);
 	DevmemFree(psMemDesc);
 
@@ -249,7 +183,7 @@ static INLINE IMG_UINT64 RGXReadHWTimerReg(PVRSRV_RGXDEV_INFO *psDevInfo)
  * and write-combine is suffice on the CPU side (WC buffer will be flushed at the first kick)
  */
 #define RGX_FWCOMCTX_ALLOCFLAGS	(PVRSRV_MEMALLOCFLAG_DEVICE_FLAG(PMMETA_PROTECT) | \
-								 PVRSRV_MEMALLOCFLAG_DEVICE_FLAG(FIRMWARE_CACHED) | \
+								 PVRSRV_MEMALLOCFLAG_DEVICE_FLAG(FIRMWARE_CACHED)| \
 								 PVRSRV_MEMALLOCFLAG_GPU_READABLE | \
 								 PVRSRV_MEMALLOCFLAG_GPU_WRITEABLE | \
 								 PVRSRV_MEMALLOCFLAG_GPU_CACHE_INCOHERENT | \
@@ -266,6 +200,8 @@ static INLINE IMG_UINT64 RGXReadHWTimerReg(PVRSRV_RGXDEV_INFO *psDevInfo)
 #define RFW_FWADDR_NOREF_FLAG		(1U << 0)	/*!< It is safe to immediately release the reference to the pointer, 
 												  otherwise RGXUnsetFirmwareAddress() must be call when finished. */
 
+IMG_BOOL RGXTraceBufferIsInitRequired(PVRSRV_RGXDEV_INFO *psDevInfo);
+PVRSRV_ERROR RGXTraceBufferInitOnDemandResources(PVRSRV_RGXDEV_INFO *psDevInfo);
 
 PVRSRV_ERROR RGXSetupFirmware(PVRSRV_DEVICE_NODE	*psDeviceNode,
 								 IMG_BOOL				bEnableSignatureChecks,

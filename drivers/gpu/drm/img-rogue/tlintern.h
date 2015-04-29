@@ -115,7 +115,8 @@ typedef struct _TL_STREAM_
 #define BUFFER_RESERVED_SPACE 2*PVRSRVTL_PACKET_ALIGNMENT
 
 /* ensure the space reserved follows the buffer's alignment */
-BLD_ASSERT(!(BUFFER_RESERVED_SPACE&(PVRSRVTL_PACKET_ALIGNMENT-1)), tlintern_h);
+static_assert(!(BUFFER_RESERVED_SPACE&(PVRSRVTL_PACKET_ALIGNMENT-1)),
+			  "BUFFER_RESERVED_SPACE must be a multiple of PVRSRVTL_PACKET_ALIGNMENT");
 
 /* Define the largest value that a uint that matches the 
  * PVRSRVTL_PACKET_ALIGNMENT size can hold */

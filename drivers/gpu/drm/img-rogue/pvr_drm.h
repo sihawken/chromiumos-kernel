@@ -44,20 +44,9 @@ CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 #if !defined(__PVR_DRM_H__)
 #define __PVR_DRM_H__
 
+#include <linux/dma-buf.h>
 #include <linux/version.h>
 #include <drm/drmP.h>
-
-/*
- * Check for a kernel patched by IMG, with DMA-BUF and PRIME components
- * from a later version of the kernel.
- */
-#if !defined(DRM_PRIME_LINUX_VERSION_CODE)
-#define	DRM_PRIME_LINUX_VERSION_CODE LINUX_VERSION_CODE
-#endif
-
-#if (DRM_PRIME_LINUX_VERSION_CODE >= KERNEL_VERSION(3,9,3))
-#define	PVR_DRM_USE_PRIME
-#endif
 
 #if defined(LMA)
 #define PVR_DRM_PHYS_HEAP	PVRSRV_DEVICE_PHYS_HEAP_GPU_LOCAL
@@ -72,10 +61,6 @@ CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 #include "pvr_linux_fence.h"
 #include "sync_server.h"
 #include "pmr.h"
-
-#if defined(PVR_DRM_USE_PRIME)
-#include <linux/dma-buf.h>
-#endif
 
 #if defined(SUPPORT_DRM_DC_MODULE)
 #include <linux/spinlock.h>
@@ -187,10 +172,8 @@ PVRSRV_ERROR PVRSRVGEMCreatePMR(PVRSRV_DEVICE_NODE *psDevNode,
 struct drm_gem_object *PVRSRVGEMGetObject(PMR *psPMR);
 PMR *PVRSRVGEMMMapLookupPMR(struct file *psFile, struct vm_area_struct *psVMA);
 
-#if defined(PVR_DRM_USE_PRIME)
 struct drm_gem_object *PVRSRVPrimeImport(struct drm_device *dev, struct dma_buf *dma_buf);
 struct dma_buf *PVRSRVPrimeExport(struct drm_device unref__ *dev, struct drm_gem_object *obj, int flags);
-#endif
 
 #if defined(SUPPORT_DRM_DC_MODULE)
 int PVRSRVDRMDisplayInit(struct drm_device *dev);

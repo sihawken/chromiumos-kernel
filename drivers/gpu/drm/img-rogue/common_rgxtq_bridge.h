@@ -53,6 +53,7 @@ CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 #include "rgx_fwif_shared.h"
 
 
+
 #define PVRSRV_BRIDGE_RGXTQ_CMD_FIRST			0
 #define PVRSRV_BRIDGE_RGXTQ_RGXCREATETRANSFERCONTEXT			PVRSRV_BRIDGE_RGXTQ_CMD_FIRST+0
 #define PVRSRV_BRIDGE_RGXTQ_RGXDESTROYTRANSFERCONTEXT			PVRSRV_BRIDGE_RGXTQ_CMD_FIRST+1
@@ -84,6 +85,8 @@ typedef struct PVRSRV_BRIDGE_OUT_RGXCREATETRANSFERCONTEXT_TAG
 	PVRSRV_ERROR eError;
 } __attribute__((packed)) PVRSRV_BRIDGE_OUT_RGXCREATETRANSFERCONTEXT;
 
+
+
 /*******************************************
             RGXDestroyTransferContext          
  *******************************************/
@@ -100,6 +103,8 @@ typedef struct PVRSRV_BRIDGE_OUT_RGXDESTROYTRANSFERCONTEXT_TAG
 {
 	PVRSRV_ERROR eError;
 } __attribute__((packed)) PVRSRV_BRIDGE_OUT_RGXDESTROYTRANSFERCONTEXT;
+
+
 
 /*******************************************
             RGXSubmitTransfer          
@@ -121,7 +126,8 @@ typedef struct PVRSRV_BRIDGE_IN_RGXSUBMITTRANSFER_TAG
 	IMG_HANDLE* * phServerSync;
 	IMG_UINT32 ui32NumCheckFenceFDs;
 	IMG_INT32 * pi32CheckFenceFDs;
-	IMG_INT32 i32UpdateFenceFD;
+	IMG_INT32 i32UpdateTimelineFD;
+	IMG_CHAR * puiUpdateFenceName;
 	IMG_UINT32 * pui32CommandSize;
 	IMG_UINT8* * pui8FWCommand;
 	IMG_UINT32 * pui32TQPrepareFlags;
@@ -133,8 +139,11 @@ typedef struct PVRSRV_BRIDGE_IN_RGXSUBMITTRANSFER_TAG
 /* Bridge out structure for RGXSubmitTransfer */
 typedef struct PVRSRV_BRIDGE_OUT_RGXSUBMITTRANSFER_TAG
 {
+	IMG_INT32 i32UpdateFenceFD;
 	PVRSRV_ERROR eError;
 } __attribute__((packed)) PVRSRV_BRIDGE_OUT_RGXSUBMITTRANSFER;
+
+
 
 /*******************************************
             RGXSetTransferContextPriority          
@@ -153,6 +162,8 @@ typedef struct PVRSRV_BRIDGE_OUT_RGXSETTRANSFERCONTEXTPRIORITY_TAG
 {
 	PVRSRV_ERROR eError;
 } __attribute__((packed)) PVRSRV_BRIDGE_OUT_RGXSETTRANSFERCONTEXTPRIORITY;
+
+
 
 /*******************************************
             RGXKickSyncTransfer          
@@ -173,7 +184,8 @@ typedef struct PVRSRV_BRIDGE_IN_RGXKICKSYNCTRANSFER_TAG
 	IMG_HANDLE * phServerSyncs;
 	IMG_UINT32 ui32NumCheckFenceFDs;
 	IMG_INT32 * pi32CheckFenceFDs;
-	IMG_INT32 i32UpdateFenceFD;
+	IMG_INT32 i32UpdateTimelineFD;
+	IMG_CHAR * puiUpdateFenceName;
 	IMG_UINT32 ui32TQPrepareFlags;
 } __attribute__((packed)) PVRSRV_BRIDGE_IN_RGXKICKSYNCTRANSFER;
 
@@ -181,7 +193,10 @@ typedef struct PVRSRV_BRIDGE_IN_RGXKICKSYNCTRANSFER_TAG
 /* Bridge out structure for RGXKickSyncTransfer */
 typedef struct PVRSRV_BRIDGE_OUT_RGXKICKSYNCTRANSFER_TAG
 {
+	IMG_INT32 i32UpdateFenceFD;
 	PVRSRV_ERROR eError;
 } __attribute__((packed)) PVRSRV_BRIDGE_OUT_RGXKICKSYNCTRANSFER;
+
+
 
 #endif /* COMMON_RGXTQ_BRIDGE_H */

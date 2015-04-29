@@ -434,7 +434,9 @@ PVRSRV_ERROR PVRSRVRGXSubmitTransferKM(RGX_SERVER_TQ_CONTEXT	*psTransferContext,
 									   SERVER_SYNC_PRIMITIVE	***papapsServerSyncs,
 									   IMG_UINT32				ui32NumCheckFenceFDs,
 									   IMG_INT32				*pai32CheckFenceFDs,
-									   IMG_INT32				i32UpdateFenceFD,
+									   IMG_INT32				i32UpdateTimelineFD,
+									   IMG_INT32				*pi32UpdateFenceFD,
+									   IMG_CHAR					szFenceName[32],
 									   IMG_UINT32				*paui32FWCommandSize,
 									   IMG_UINT8				**papaui8FWCommand,
 									   IMG_UINT32				*pui32TQPrepareFlags,
@@ -456,22 +458,33 @@ PVRSRV_ERROR PVRSRVRGXSubmitTransferKM(RGX_SERVER_TQ_CONTEXT	*psTransferContext,
 	IMG_UINT32 *paui32IntUpdateValue = NULL;
 	PVRSRV_ERROR eError;
 	PVRSRV_ERROR eError2;
+	IMG_INT32 i32UpdateFenceFD = -1;
+
 
 	PRGXFWIF_TIMESTAMP_ADDR pPreAddr;
 	PRGXFWIF_TIMESTAMP_ADDR pPostAddr;
 	PRGXFWIF_UFO_ADDR       pRMWUFOAddr;
 
 
+
 #if defined(SUPPORT_NATIVE_FENCE_SYNC)
 	struct pvr_sync_append_data *psFDFenceData = NULL;
+
+	if (i32UpdateTimelineFD >= 0 && !pi32UpdateFenceFD)
+	{
+		return PVRSRV_ERROR_INVALID_PARAMS;
+	}
 #endif
+
+	/* Ensure the string is null-terminated (Required for safety) */
+	szFenceName[31] = '\0';
 
 	if (ui32PrepareCount == 0)
 	{
 		return PVRSRV_ERROR_INVALID_PARAMS;
 	}
 
-	if (ui32NumCheckFenceFDs != 0 || i32UpdateFenceFD >= 0)
+	if (ui32NumCheckFenceFDs != 0 || i32UpdateTimelineFD >= 0)
 	{
 #if defined(SUPPORT_NATIVE_FENCE_SYNC)
 		/* Fence FD's are only valid in the 3D case with no batching */
@@ -601,13 +614,13 @@ PVRSRV_ERROR PVRSRVRGXSubmitTransferKM(RGX_SERVER_TQ_CONTEXT	*psTransferContext,
 		paui32IntUpdateValue     = papaui32ClientUpdateValue[i];
 
 #if defined(SUPPORT_NATIVE_FENCE_SYNC)
-	if (ui32NumCheckFenceFDs || i32UpdateFenceFD >= 0)
+	if (ui32NumCheckFenceFDs || i32UpdateTimelineFD >= 0)
 	{
 		eError =
-		  pvr_sync_append_fences("TQ",
+		  pvr_sync_append_fences(szFenceName,
 		                               ui32NumCheckFenceFDs,
 		                               pai32CheckFenceFDs,
-		                               i32UpdateFenceFD,
+		                               i32UpdateTimelineFD,
 		                               ui32IntClientUpdateCount,
 		                               pauiIntUpdateUFOAddress,
 		                               paui32IntUpdateValue,
@@ -619,12 +632,10 @@ PVRSRV_ERROR PVRSRVRGXSubmitTransferKM(RGX_SERVER_TQ_CONTEXT	*psTransferContext,
 		{
 			goto fail_syncinit;
 		}
-		ui32IntClientUpdateCount = psFDFenceData->nr_updates;
-		pauiIntUpdateUFOAddress = psFDFenceData->update_ufo_addresses;
-		paui32IntUpdateValue = psFDFenceData->update_values;
-		ui32IntClientFenceCount = psFDFenceData->nr_checks;
-		pauiIntFenceUFOAddress = psFDFenceData->check_ufo_addresses;
-		paui32IntFenceValue = psFDFenceData->check_values;
+		pvr_sync_get_updates(psFDFenceData, &ui32IntClientUpdateCount,
+			&pauiIntUpdateUFOAddress, &paui32IntUpdateValue);
+		pvr_sync_get_checks(psFDFenceData, &ui32IntClientFenceCount,
+			&pauiIntFenceUFOAddress, &paui32IntFenceValue);
 	}
 #endif
 
@@ -794,6 +805,23 @@ PVRSRV_ERROR PVRSRVRGXSubmitTransferKM(RGX_SERVER_TQ_CONTEXT	*psTransferContext,
 	}
 
 #if defined(SUPPORT_NATIVE_FENCE_SYNC)
+	if (i32UpdateTimelineFD >= 0)
+	{
+		/* If we get here, this should never fail. Hitting that likely implies
+		 * a code error above */
+		i32UpdateFenceFD = pvr_sync_get_update_fd(psFDFenceData);
+		if (i32UpdateFenceFD < 0)
+		{
+			PVR_DPF((PVR_DBG_ERROR, "%s: Failed to get install update sync fd",
+				__FUNCTION__));
+			/* If we fail here, we cannot rollback the syncs as the hw already
+			 * has references to resources they may be protecting in the kick
+			 * so fallthrough */
+
+			eError = PVRSRV_ERROR_INVALID_PARAMS;
+			goto fail_free_append_data;
+		}
+	}
 #if defined(NO_HARDWARE)
 	pvr_sync_nohw_complete_fences(psFDFenceData);
 #endif
@@ -802,6 +830,7 @@ PVRSRV_ERROR PVRSRVRGXSubmitTransferKM(RGX_SERVER_TQ_CONTEXT	*psTransferContext,
 	*/
 	pvr_sync_free_append_fences_data(psFDFenceData);
 #endif
+	*pi32UpdateFenceFD = i32UpdateFenceFD;
 
 	OSFreeMem(pas2DCmdHelper);
 	OSFreeMem(pas3DCmdHelper);
@@ -828,12 +857,9 @@ fail_syncinit:
 	 * at the above goto tags at which point the psFDCheckData memory would
 	 * have been allocated.
 	 */
-	if (psFDFenceData)
-	{
-		pvr_sync_rollback_append_fences(psFDFenceData);
-		pvr_sync_free_append_fences_data(psFDFenceData);
-		psFDFenceData = NULL;
-	}
+	pvr_sync_rollback_append_fences(psFDFenceData);
+fail_free_append_data:
+	pvr_sync_free_append_fences_data(psFDFenceData);
 #endif
 	PVR_ASSERT(eError != PVRSRV_OK);
 	OSFreeMem(pas2DCmdHelper);
@@ -962,7 +988,9 @@ PVRSRV_ERROR PVRSRVRGXKickSyncTransferKM(RGX_SERVER_TQ_CONTEXT	*psTransferContex
 									   SERVER_SYNC_PRIMITIVE	**pasServerSyncs,
 									   IMG_UINT32				ui32NumCheckFenceFDs,
 									   IMG_INT32				*pai32CheckFenceFDs,
-									   IMG_INT32				i32UpdateFenceFD,
+									   IMG_INT32				i32UpdateTimelineFD,
+									   IMG_INT32				*pi32UpdateFenceFD,
+									   IMG_CHAR			        szFenceName[32],
 									   IMG_UINT32				ui32TQPrepareFlags)
 {
 	PVRSRV_ERROR                eError;
@@ -970,11 +998,15 @@ PVRSRV_ERROR PVRSRVRGXKickSyncTransferKM(RGX_SERVER_TQ_CONTEXT	*psTransferContex
 	IMG_CHAR                    *pszCommandName;
 	RGXFWIF_DM                  eDM;
 	IMG_BOOL                    bPDumpContinuous;
+	IMG_INT32					i32UpdateFenceFD = -1;
 
 #if defined(SUPPORT_NATIVE_FENCE_SYNC)
 	/* Android fd sync update info */
 	struct pvr_sync_append_data *psFDFenceData = NULL;
 #endif
+
+	/* Ensure the string is null-terminated (Required for safety) */
+	szFenceName[31] = '\0';
 
 	bPDumpContinuous = ((ui32TQPrepareFlags & TQ_PREP_FLAGS_PDUMPCONTINUOUS) == TQ_PREP_FLAGS_PDUMPCONTINUOUS);
 
@@ -997,13 +1029,17 @@ PVRSRV_ERROR PVRSRVRGXKickSyncTransferKM(RGX_SERVER_TQ_CONTEXT	*psTransferContex
 
 #if defined(SUPPORT_NATIVE_FENCE_SYNC)
 	/* Android FD fences are hardcoded to updates (IMG_TRUE below), Fences go to the TA and updates to the 3D */
-	if (ui32NumCheckFenceFDs || i32UpdateFenceFD >= 0)
+	if (i32UpdateTimelineFD >= 0 && !pi32UpdateFenceFD)
+	{
+		return PVRSRV_ERROR_INVALID_PARAMS;
+	}
+	if (ui32NumCheckFenceFDs || i32UpdateTimelineFD >= 0)
 	{
 		eError =
-		  pvr_sync_append_fences("TQ",
+		  pvr_sync_append_fences(szFenceName,
 		                         ui32NumCheckFenceFDs,
 		                         pai32CheckFenceFDs,
-		                         i32UpdateFenceFD,
+		                         i32UpdateTimelineFD,
 		                         ui32ClientUpdateCount,
 		                         pauiClientUpdateUFOAddress,
 		                         paui32ClientUpdateValue,
@@ -1015,12 +1051,10 @@ PVRSRV_ERROR PVRSRVRGXKickSyncTransferKM(RGX_SERVER_TQ_CONTEXT	*psTransferContex
 		{
 			goto fail_fdsync;
 		}
-		ui32ClientUpdateCount = psFDFenceData->nr_updates;
-		pauiClientUpdateUFOAddress = psFDFenceData->update_ufo_addresses;
-		paui32ClientUpdateValue = psFDFenceData->update_values;
-		ui32ClientFenceCount = psFDFenceData->nr_checks;
-		pauiClientFenceUFOAddress = psFDFenceData->check_ufo_addresses;
-		paui32ClientFenceValue = psFDFenceData->check_values;
+		pvr_sync_get_updates(psFDFenceData, &ui32ClientUpdateCount,
+			&pauiClientUpdateUFOAddress, &paui32ClientUpdateValue);
+		pvr_sync_get_checks(psFDFenceData, &ui32ClientFenceCount,
+			&pauiClientFenceUFOAddress, &paui32ClientFenceValue);
 	}
 #endif /* defined(SUPPORT_NATIVE_FENCE_SYNC) */
 
@@ -1047,17 +1081,36 @@ PVRSRV_ERROR PVRSRVRGXKickSyncTransferKM(RGX_SERVER_TQ_CONTEXT	*psTransferContex
 	}
 
 #if defined(SUPPORT_NATIVE_FENCE_SYNC)
+	if (i32UpdateTimelineFD >= 0)
+	{
+		/* If we get here, this should never fail. Hitting that likely implies
+		 * a code error above */
+		i32UpdateFenceFD = pvr_sync_get_update_fd(psFDFenceData);
+		if (i32UpdateFenceFD < 0)
+		{
+			PVR_DPF((PVR_DBG_ERROR, "%s: Failed to get install update sync fd",
+				__FUNCTION__));
+			/* If we fail here, we cannot rollback the syncs as the hw already
+			 * has references to resources they may be protecting in the kick
+			 * so fallthrough */
+
+			eError = PVRSRV_ERROR_INVALID_PARAMS;
+			goto fail_free_append_data;
+		}
+	}
 #if defined(NO_HARDWARE)
 	pvr_sync_nohw_complete_fences(psFDFenceData);
 #endif
 	pvr_sync_free_append_fences_data(psFDFenceData);
 #endif
+	*pi32UpdateFenceFD = i32UpdateFenceFD;
 
 	return eError;
 
 fail_kicksync:
 #if defined(SUPPORT_NATIVE_FENCE_SYNC)
 	pvr_sync_rollback_append_fences(psFDFenceData);
+fail_free_append_data:
 	pvr_sync_free_append_fences_data(psFDFenceData);
 fail_fdsync:
 #endif

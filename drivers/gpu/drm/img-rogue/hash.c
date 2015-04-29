@@ -267,7 +267,7 @@ _Resize (HASH_TABLE *pHash, IMG_UINT32 uNewSize)
         IMG_UINT32 uIndex;
 
 #if defined(__linux__) && defined(__KERNEL__)
-		ppNewTable = OSAllocMemstatMem(sizeof (BUCKET *) * uNewSize);
+		ppNewTable = OSAllocMemNoStats(sizeof (BUCKET *) * uNewSize);
 #else
 		ppNewTable = OSAllocMem(sizeof (BUCKET *) * uNewSize);
 #endif
@@ -293,7 +293,7 @@ _Resize (HASH_TABLE *pHash, IMG_UINT32 uNewSize)
 		}
 
 #if defined(__linux__) && defined(__KERNEL__)
-        OSFreeMemstatMem(pHash->ppBucketTable);
+        OSFreeMemNoStats(pHash->ppBucketTable);
 #else
         OSFreeMem(pHash->ppBucketTable);
 #endif
@@ -328,7 +328,7 @@ HASH_TABLE * HASH_Create_Extended (IMG_UINT32 uInitialLen, size_t uKeySize, HASH
 	PVR_DPF ((PVR_DBG_MESSAGE, "HASH_Create_Extended: InitialSize=0x%x", uInitialLen));
 
 #if defined(__linux__) && defined(__KERNEL__)
-	pHash = OSAllocMemstatMem(sizeof(HASH_TABLE));
+	pHash = OSAllocMemNoStats(sizeof(HASH_TABLE));
 #else
 	pHash = OSAllocMem(sizeof(HASH_TABLE));
 #endif
@@ -345,14 +345,14 @@ HASH_TABLE * HASH_Create_Extended (IMG_UINT32 uInitialLen, size_t uKeySize, HASH
 	pHash->pfnKeyComp = pfnKeyComp;
 
 #if defined(__linux__) && defined(__KERNEL__)
-    pHash->ppBucketTable = OSAllocMemstatMem(sizeof (BUCKET *) * pHash->uSize);
+    pHash->ppBucketTable = OSAllocMemNoStats(sizeof (BUCKET *) * pHash->uSize);
 #else
     pHash->ppBucketTable = OSAllocMem(sizeof (BUCKET *) * pHash->uSize);
 #endif
     if (pHash->ppBucketTable == NULL)
     {
 #if defined(__linux__) && defined(__KERNEL__)
-		OSFreeMemstatMem(pHash);
+		OSFreeMemNoStats(pHash);
 #else
 		OSFreeMem(pHash);
 #endif
@@ -420,13 +420,13 @@ HASH_Delete (HASH_TABLE *pHash)
 			PVR_DPF ((PVR_DBG_ERROR, "Likely Cause: client drivers not freeing alocations before destroying devmemcontext"));
 		}
 #if defined(__linux__) && defined(__KERNEL__)
-		OSFreeMemstatMem(pHash->ppBucketTable);
+		OSFreeMemNoStats(pHash->ppBucketTable);
 #else
 		OSFreeMem(pHash->ppBucketTable);
 #endif
 		pHash->ppBucketTable = NULL;
 #if defined(__linux__) && defined(__KERNEL__)
-		OSFreeMemstatMem(pHash);
+		OSFreeMemNoStats(pHash);
 #else
 		OSFreeMem(pHash);
 #endif
@@ -458,7 +458,7 @@ HASH_Insert_Extended (HASH_TABLE *pHash, void *pKey, uintptr_t v)
 	}
 
 #if defined(__linux__) && defined(__KERNEL__)
-	pBucket = OSAllocMemstatMem(sizeof(BUCKET) + pHash->uKeySize);
+	pBucket = OSAllocMemNoStats(sizeof(BUCKET) + pHash->uKeySize);
 #else
 	pBucket = OSAllocMem(sizeof(BUCKET) + pHash->uKeySize);
 #endif
@@ -473,7 +473,7 @@ HASH_Insert_Extended (HASH_TABLE *pHash, void *pKey, uintptr_t v)
 	if (_ChainInsert (pHash, pBucket, pHash->ppBucketTable, pHash->uSize) != PVRSRV_OK)
 	{
 #if defined(__linux__) && defined(__KERNEL__)
-		OSFreeMemstatMem(pBucket);
+		OSFreeMemNoStats(pBucket);
 #else
 		OSFreeMem(pBucket);
 #endif
@@ -545,7 +545,7 @@ HASH_Remove_Extended(HASH_TABLE *pHash, void *pKey)
 			(*ppBucket) = pBucket->pNext;
 
 #if defined(__linux__) && defined(__KERNEL__)
-			OSFreeMemstatMem(pBucket);
+			OSFreeMemNoStats(pBucket);
 #else
 			OSFreeMem(pBucket);
 #endif

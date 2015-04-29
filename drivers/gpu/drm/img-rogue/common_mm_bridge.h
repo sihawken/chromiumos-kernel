@@ -52,6 +52,7 @@ CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 #include "devicemem_typedefs.h"
 
 
+
 #define PVRSRV_BRIDGE_MM_CMD_FIRST			0
 #define PVRSRV_BRIDGE_MM_PMREXPORTPMR			PVRSRV_BRIDGE_MM_CMD_FIRST+0
 #define PVRSRV_BRIDGE_MM_PMRUNEXPORTPMR			PVRSRV_BRIDGE_MM_CMD_FIRST+1
@@ -105,6 +106,8 @@ typedef struct PVRSRV_BRIDGE_OUT_PMREXPORTPMR_TAG
 	PVRSRV_ERROR eError;
 } __attribute__((packed)) PVRSRV_BRIDGE_OUT_PMREXPORTPMR;
 
+
+
 /*******************************************
             PMRUnexportPMR          
  *******************************************/
@@ -121,6 +124,8 @@ typedef struct PVRSRV_BRIDGE_OUT_PMRUNEXPORTPMR_TAG
 {
 	PVRSRV_ERROR eError;
 } __attribute__((packed)) PVRSRV_BRIDGE_OUT_PMRUNEXPORTPMR;
+
+
 
 /*******************************************
             PMRGetUID          
@@ -140,6 +145,8 @@ typedef struct PVRSRV_BRIDGE_OUT_PMRGETUID_TAG
 	PVRSRV_ERROR eError;
 } __attribute__((packed)) PVRSRV_BRIDGE_OUT_PMRGETUID;
 
+
+
 /*******************************************
             PMRMakeLocalImportHandle          
  *******************************************/
@@ -158,6 +165,8 @@ typedef struct PVRSRV_BRIDGE_OUT_PMRMAKELOCALIMPORTHANDLE_TAG
 	PVRSRV_ERROR eError;
 } __attribute__((packed)) PVRSRV_BRIDGE_OUT_PMRMAKELOCALIMPORTHANDLE;
 
+
+
 /*******************************************
             PMRUnmakeLocalImportHandle          
  *******************************************/
@@ -174,6 +183,8 @@ typedef struct PVRSRV_BRIDGE_OUT_PMRUNMAKELOCALIMPORTHANDLE_TAG
 {
 	PVRSRV_ERROR eError;
 } __attribute__((packed)) PVRSRV_BRIDGE_OUT_PMRUNMAKELOCALIMPORTHANDLE;
+
+
 
 /*******************************************
             PMRImportPMR          
@@ -196,6 +207,8 @@ typedef struct PVRSRV_BRIDGE_OUT_PMRIMPORTPMR_TAG
 	PVRSRV_ERROR eError;
 } __attribute__((packed)) PVRSRV_BRIDGE_OUT_PMRIMPORTPMR;
 
+
+
 /*******************************************
             DevmemIntPin          
  *******************************************/
@@ -213,6 +226,8 @@ typedef struct PVRSRV_BRIDGE_OUT_DEVMEMINTPIN_TAG
 	PVRSRV_ERROR eError;
 } __attribute__((packed)) PVRSRV_BRIDGE_OUT_DEVMEMINTPIN;
 
+
+
 /*******************************************
             DevmemIntUnpin          
  *******************************************/
@@ -229,6 +244,8 @@ typedef struct PVRSRV_BRIDGE_OUT_DEVMEMINTUNPIN_TAG
 {
 	PVRSRV_ERROR eError;
 } __attribute__((packed)) PVRSRV_BRIDGE_OUT_DEVMEMINTUNPIN;
+
+
 
 /*******************************************
             DevmemIntPinValidate          
@@ -248,6 +265,8 @@ typedef struct PVRSRV_BRIDGE_OUT_DEVMEMINTPINVALIDATE_TAG
 	PVRSRV_ERROR eError;
 } __attribute__((packed)) PVRSRV_BRIDGE_OUT_DEVMEMINTPINVALIDATE;
 
+
+
 /*******************************************
             DevmemIntUnpinInvalidate          
  *******************************************/
@@ -266,6 +285,8 @@ typedef struct PVRSRV_BRIDGE_OUT_DEVMEMINTUNPININVALIDATE_TAG
 	PVRSRV_ERROR eError;
 } __attribute__((packed)) PVRSRV_BRIDGE_OUT_DEVMEMINTUNPININVALIDATE;
 
+
+
 /*******************************************
             DevmemIntCtxCreate          
  *******************************************/
@@ -273,7 +294,7 @@ typedef struct PVRSRV_BRIDGE_OUT_DEVMEMINTUNPININVALIDATE_TAG
 /* Bridge in structure for DevmemIntCtxCreate */
 typedef struct PVRSRV_BRIDGE_IN_DEVMEMINTCTXCREATE_TAG
 {
-	 IMG_UINT32 ui32EmptyStructPlaceholder;
+	IMG_BOOL bbKernelMemoryCtx;
 } __attribute__((packed)) PVRSRV_BRIDGE_IN_DEVMEMINTCTXCREATE;
 
 
@@ -284,6 +305,8 @@ typedef struct PVRSRV_BRIDGE_OUT_DEVMEMINTCTXCREATE_TAG
 	IMG_HANDLE hPrivData;
 	PVRSRV_ERROR eError;
 } __attribute__((packed)) PVRSRV_BRIDGE_OUT_DEVMEMINTCTXCREATE;
+
+
 
 /*******************************************
             DevmemIntCtxDestroy          
@@ -301,6 +324,8 @@ typedef struct PVRSRV_BRIDGE_OUT_DEVMEMINTCTXDESTROY_TAG
 {
 	PVRSRV_ERROR eError;
 } __attribute__((packed)) PVRSRV_BRIDGE_OUT_DEVMEMINTCTXDESTROY;
+
+
 
 /*******************************************
             DevmemIntHeapCreate          
@@ -323,6 +348,8 @@ typedef struct PVRSRV_BRIDGE_OUT_DEVMEMINTHEAPCREATE_TAG
 	PVRSRV_ERROR eError;
 } __attribute__((packed)) PVRSRV_BRIDGE_OUT_DEVMEMINTHEAPCREATE;
 
+
+
 /*******************************************
             DevmemIntHeapDestroy          
  *******************************************/
@@ -339,6 +366,8 @@ typedef struct PVRSRV_BRIDGE_OUT_DEVMEMINTHEAPDESTROY_TAG
 {
 	PVRSRV_ERROR eError;
 } __attribute__((packed)) PVRSRV_BRIDGE_OUT_DEVMEMINTHEAPDESTROY;
+
+
 
 /*******************************************
             DevmemIntMapPMR          
@@ -361,6 +390,8 @@ typedef struct PVRSRV_BRIDGE_OUT_DEVMEMINTMAPPMR_TAG
 	PVRSRV_ERROR eError;
 } __attribute__((packed)) PVRSRV_BRIDGE_OUT_DEVMEMINTMAPPMR;
 
+
+
 /*******************************************
             DevmemIntUnmapPMR          
  *******************************************/
@@ -377,6 +408,8 @@ typedef struct PVRSRV_BRIDGE_OUT_DEVMEMINTUNMAPPMR_TAG
 {
 	PVRSRV_ERROR eError;
 } __attribute__((packed)) PVRSRV_BRIDGE_OUT_DEVMEMINTUNMAPPMR;
+
+
 
 /*******************************************
             DevmemIntReserveRange          
@@ -398,6 +431,8 @@ typedef struct PVRSRV_BRIDGE_OUT_DEVMEMINTRESERVERANGE_TAG
 	PVRSRV_ERROR eError;
 } __attribute__((packed)) PVRSRV_BRIDGE_OUT_DEVMEMINTRESERVERANGE;
 
+
+
 /*******************************************
             DevmemIntUnreserveRange          
  *******************************************/
@@ -414,6 +449,8 @@ typedef struct PVRSRV_BRIDGE_OUT_DEVMEMINTUNRESERVERANGE_TAG
 {
 	PVRSRV_ERROR eError;
 } __attribute__((packed)) PVRSRV_BRIDGE_OUT_DEVMEMINTUNRESERVERANGE;
+
+
 
 /*******************************************
             PhysmemNewRamBackedPMR          
@@ -438,6 +475,8 @@ typedef struct PVRSRV_BRIDGE_OUT_PHYSMEMNEWRAMBACKEDPMR_TAG
 	IMG_HANDLE hPMRPtr;
 	PVRSRV_ERROR eError;
 } __attribute__((packed)) PVRSRV_BRIDGE_OUT_PHYSMEMNEWRAMBACKEDPMR;
+
+
 
 /*******************************************
             ChangeSparseMem          
@@ -465,6 +504,8 @@ typedef struct PVRSRV_BRIDGE_OUT_CHANGESPARSEMEM_TAG
 	PVRSRV_ERROR eError;
 } __attribute__((packed)) PVRSRV_BRIDGE_OUT_CHANGESPARSEMEM;
 
+
+
 /*******************************************
             PMRLocalImportPMR          
  *******************************************/
@@ -485,6 +526,8 @@ typedef struct PVRSRV_BRIDGE_OUT_PMRLOCALIMPORTPMR_TAG
 	PVRSRV_ERROR eError;
 } __attribute__((packed)) PVRSRV_BRIDGE_OUT_PMRLOCALIMPORTPMR;
 
+
+
 /*******************************************
             PMRUnrefPMR          
  *******************************************/
@@ -501,6 +544,8 @@ typedef struct PVRSRV_BRIDGE_OUT_PMRUNREFPMR_TAG
 {
 	PVRSRV_ERROR eError;
 } __attribute__((packed)) PVRSRV_BRIDGE_OUT_PMRUNREFPMR;
+
+
 
 /*******************************************
             DevmemSLCFlushInvalRequest          
@@ -520,6 +565,8 @@ typedef struct PVRSRV_BRIDGE_OUT_DEVMEMSLCFLUSHINVALREQUEST_TAG
 	PVRSRV_ERROR eError;
 } __attribute__((packed)) PVRSRV_BRIDGE_OUT_DEVMEMSLCFLUSHINVALREQUEST;
 
+
+
 /*******************************************
             DevmemIsVDevAddrValid          
  *******************************************/
@@ -537,6 +584,8 @@ typedef struct PVRSRV_BRIDGE_OUT_DEVMEMISVDEVADDRVALID_TAG
 {
 	PVRSRV_ERROR eError;
 } __attribute__((packed)) PVRSRV_BRIDGE_OUT_DEVMEMISVDEVADDRVALID;
+
+
 
 /*******************************************
             HeapCfgHeapConfigCount          
@@ -556,6 +605,8 @@ typedef struct PVRSRV_BRIDGE_OUT_HEAPCFGHEAPCONFIGCOUNT_TAG
 	PVRSRV_ERROR eError;
 } __attribute__((packed)) PVRSRV_BRIDGE_OUT_HEAPCFGHEAPCONFIGCOUNT;
 
+
+
 /*******************************************
             HeapCfgHeapCount          
  *******************************************/
@@ -573,6 +624,8 @@ typedef struct PVRSRV_BRIDGE_OUT_HEAPCFGHEAPCOUNT_TAG
 	IMG_UINT32 ui32NumHeaps;
 	PVRSRV_ERROR eError;
 } __attribute__((packed)) PVRSRV_BRIDGE_OUT_HEAPCFGHEAPCOUNT;
+
+
 
 /*******************************************
             HeapCfgHeapConfigName          
@@ -594,6 +647,8 @@ typedef struct PVRSRV_BRIDGE_OUT_HEAPCFGHEAPCONFIGNAME_TAG
 	IMG_CHAR * puiHeapConfigName;
 	PVRSRV_ERROR eError;
 } __attribute__((packed)) PVRSRV_BRIDGE_OUT_HEAPCFGHEAPCONFIGNAME;
+
+
 
 /*******************************************
             HeapCfgHeapDetails          
@@ -619,5 +674,7 @@ typedef struct PVRSRV_BRIDGE_OUT_HEAPCFGHEAPDETAILS_TAG
 	IMG_UINT32 ui32Log2DataPageSizeOut;
 	PVRSRV_ERROR eError;
 } __attribute__((packed)) PVRSRV_BRIDGE_OUT_HEAPCFGHEAPDETAILS;
+
+
 
 #endif /* COMMON_MM_BRIDGE_H */

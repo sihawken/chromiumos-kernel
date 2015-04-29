@@ -57,6 +57,7 @@ CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 #define RGXKMIF_DEVICE_STATE_ZERO_FREELIST			(0x1 << 0)		/*!< Zeroing the physical pages of reconstructed free lists */
 #define RGXKMIF_DEVICE_STATE_FTRACE_EN				(0x1 << 1)		/*!< Used to enable device FTrace thread to consume HWPerf data */
 #define RGXKMIF_DEVICE_STATE_DISABLE_DW_LOGGING_EN	(0x1 << 2)		/*!< Used to disable the Devices Watchdog logging */
+#define RGXKMIF_DEVICE_STATE_DUST_REQUEST_INJECT_EN		(0x1 << 3)		/*!< Used for validation to inject dust requests every TA/3D kick */
 
 /* Required memory alignment for 64-bit variables accessible by Meta 
   (the gcc meta aligns 64-bit vars to 64-bit; therefore, mem shared between
@@ -81,18 +82,6 @@ typedef struct _RGXFWIF_DMA_ADDR_
 
 typedef IMG_UINT8	RGXFWIF_CCCB;
 
-#if defined(RGX_FIRMWARE)
-typedef RGXFWIF_CCCB                    *PRGXFWINT_CCCB;
-typedef struct _RGXFWIF_CCCB_CTL_       *PRGXFWINT_CCCB_CTL;
-typedef struct _RGXFWIF_RENDER_TARGET_  *PRGXFWINT_RENDER_TARGET;
-typedef struct _RGXFWIF_HWRTDATA_       *PRGXFWINT_HWRTDATA;
-typedef struct _RGXFWIF_FREELIST_       *PRGXFWINT_FREELIST;
-typedef struct _RGXFWIF_RAY_FRAME_DATA_ *PRGXFWINT_RAY_FRAME_DATA;
-typedef struct _RGXFWIF_RPM_FREELIST_   *PRGXFWINT_RPM_FREELIST;
-typedef struct _RGXFWIF_RTA_CTL_        *PRGXFWINT_RTA_CTL;
-typedef IMG_UINT32                      *PRGXFWINT_UFO_ADDR;
-typedef struct _RGXFWIF_CLEANUP_CTL_    *PRGXFWINT_CLEANUP_CTL;
-#endif
 typedef RGXFWIF_DEV_VIRTADDR  PRGXFWIF_CCCB;
 typedef RGXFWIF_DEV_VIRTADDR  PRGXFWIF_CCCB_CTL;
 typedef RGXFWIF_DEV_VIRTADDR  PRGXFWIF_RENDER_TARGET;

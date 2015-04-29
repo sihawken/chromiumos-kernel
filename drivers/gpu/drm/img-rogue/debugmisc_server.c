@@ -54,6 +54,7 @@ CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
 IMG_EXPORT PVRSRV_ERROR
 PVRSRVDebugMiscSLCSetBypassStateKM(
+	CONNECTION_DATA * psConnection,
 	PVRSRV_DEVICE_NODE *psDeviceNode,
 	IMG_UINT32  uiFlags,
 	IMG_BOOL bSetBypassed)
@@ -61,6 +62,8 @@ PVRSRVDebugMiscSLCSetBypassStateKM(
 	RGXFWIF_KCCB_CMD  sSLCBPCtlCmd;
 	PVRSRV_ERROR  eError = PVRSRV_OK;
 
+	PVR_UNREFERENCED_PARAMETER(psConnection);
+	
 	sSLCBPCtlCmd.eCmdType = RGXFWIF_KCCB_CMD_SLCBPCTL;
 	sSLCBPCtlCmd.uCmdData.sSLCBPCtlData.bSetBypassed = bSetBypassed;
 	sSLCBPCtlCmd.uCmdData.sSLCBPCtlData.uiFlags = uiFlags;
@@ -89,22 +92,53 @@ PVRSRVDebugMiscSLCSetBypassStateKM(
 
 IMG_EXPORT PVRSRV_ERROR
 PVRSRVRGXDebugMiscSetFWLogKM(
+	CONNECTION_DATA * psConnection,
 	PVRSRV_DEVICE_NODE *psDeviceNode,
 	IMG_UINT32  ui32RGXFWLogType)
 {
+	RGXFWIF_KCCB_CMD sLogTypeUpdateCmd;
+	PVRSRV_ERROR eError = PVRSRV_OK;
 	PVRSRV_RGXDEV_INFO* psDevInfo = psDeviceNode->pvDevice;
 
+	PVR_UNREFERENCED_PARAMETER(psConnection);
+	
 	/* check log type is valid */
 	if (ui32RGXFWLogType & ~RGXFWIF_LOG_TYPE_MASK)
 	{
 		return PVRSRV_ERROR_INVALID_PARAMS;
 	}
 
-	/* set the new log type */
+	/* set the new log type in shared structure */
 	psDevInfo->psRGXFWIfTraceBuf->ui32LogType = ui32RGXFWLogType;
 
-	return PVRSRV_OK;
+	/* Allocate firmware trace buffer resource(s) if not already done */
+	if (RGXTraceBufferIsInitRequired(psDevInfo))
+	{
+		RGXTraceBufferInitOnDemandResources(psDevInfo);
+	}
 
+	/* Ask the FW to update its cached version of logType value */
+	sLogTypeUpdateCmd.eCmdType = RGXFWIF_KCCB_CMD_LOGTYPE_UPDATE;
+	eError = RGXScheduleCommand(psDevInfo,
+	                            RGXFWIF_DM_GP,
+	                            &sLogTypeUpdateCmd,
+	                            sizeof(sLogTypeUpdateCmd),
+	                            IMG_TRUE);
+	if(eError != PVRSRV_OK)
+	{
+		PVR_DPF((PVR_DBG_ERROR, "%s: RGXScheduleCommandfailed. Error:%u", __FUNCTION__, eError));
+	}
+	else
+	{
+		/* Wait for the LogType value to be updated */
+		eError = RGXWaitForFWOp(psDevInfo, RGXFWIF_DM_GP, psDeviceNode->psSyncPrim, IMG_TRUE);
+		if (eError != PVRSRV_OK)
+		{
+			PVR_DPF((PVR_DBG_ERROR,"%s: Waiting for value aborted with error (%u)", __FUNCTION__, eError));
+		}
+	}
+
+	return eError;
 }
 
 static IMG_BOOL
@@ -119,10 +153,13 @@ _RGXDumpFreeListPageList(PDLLIST_NODE psNode, void *pvCallbackData)
 
 IMG_EXPORT PVRSRV_ERROR
 PVRSRVRGXDebugMiscDumpFreelistPageListKM(
+	CONNECTION_DATA * psConnection,	
 	PVRSRV_DEVICE_NODE *psDeviceNode)
 {
 	PVRSRV_RGXDEV_INFO* psDevInfo = psDeviceNode->pvDevice;
 
+	PVR_UNREFERENCED_PARAMETER(psConnection);
+	
 	if (dllist_is_empty(&psDevInfo->sFreeListHead))
 	{
 		return PVRSRV_OK;

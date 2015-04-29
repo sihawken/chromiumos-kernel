@@ -53,9 +53,7 @@ CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 #include "cache_external.h"
 #include "device.h"
 #include "osfunc.h"
-#if defined(RGX_FEATURE_MIPS)
-#include "rgxmipsmmu.h"
-#endif
+
 
 typedef struct _RGX_SERVER_COMMON_CONTEXT_ RGX_SERVER_COMMON_CONTEXT;
 
@@ -72,7 +70,7 @@ typedef struct {
 #define RGXKM_DEVICE_STATE_ZERO_FREELIST			(0x1 << 0)		/*!< Zeroing the physical pages of reconstructed free lists */
 #define RGXKM_DEVICE_STATE_FTRACE_EN				(0x1 << 1)		/*!< Used to enable device FTrace thread to consume HWPerf data */
 #define RGXKM_DEVICE_STATE_DISABLE_DW_LOGGING_EN 	(0x1 << 2)		/*!< Used to disable the Devices Watchdog logging */
-
+#define RGXKM_DEVICE_STATE_DUST_REQUEST_INJECT_EN		(0x1 << 3)		/*!< Used for validation to inject dust requests every TA/3D kick */
 
 /*!
  ******************************************************************************
@@ -99,8 +97,6 @@ typedef struct _RGX_GPU_DVFS_TABLE_
 	IMG_UINT32 aui32DVFSClock[RGX_GPU_DVFS_TABLE_SIZE]; /*!< DVFS clocks table (clocks in Hz) */
 } RGX_GPU_DVFS_TABLE;
 
-BLD_ASSERT(RGX_GPU_DVFS_TABLE_SIZE <= 4096, rgxdevice_h);    /* The table size must NOT be greater than 4096 (2^12)
-                                                                (see RGXFWIF_GPU_UTIL_FWCB_ID_MASK/SHIFT) */
 
 /*!
  ******************************************************************************
@@ -110,16 +106,13 @@ BLD_ASSERT(RGX_GPU_DVFS_TABLE_SIZE <= 4096, rgxdevice_h);    /* The table size m
 typedef struct _RGXFWIF_GPU_UTIL_STATS_
 {
 	IMG_BOOL   bValid;                /* If TRUE, statistics are valid.
-	                                     It might be FALSE if DVFS frequency is not provided by system layer (see RGX_TIMING_INFORMATION::ui32CoreClockSpeed)
-	                                     or if the driver couldn't acquire the PowerLock */
-	IMG_BOOL   bIncompleteData;       /* TRUE when the host couldn't find enough data to cover the whole time window, so the returned values could be wrong */
-	IMG_UINT32 ui32GpuStatActiveHigh; /* GPU active high ratio expressed in 0,01% units */
-	IMG_UINT32 ui32GpuStatActiveLow;  /* GPU active low (i.e. TLA active only) ratio expressed in 0,01% units */
-	IMG_UINT32 ui32GpuStatBlocked;    /* GPU blocked ratio expressed in 0,01% units */
-	IMG_UINT32 ui32GpuStatIdle;       /* GPU idle ratio expressed in 0,01% units */
-#if defined(GPU_UTIL_SLC_STALL_COUNTERS)
-	IMG_UINT32 ui32SLCStallsRatio;    /* SLC Read/Write stalls ratio expressed in 0,01% units */
-#endif
+	                                     FALSE if the driver couldn't get reliable stats. */
+	IMG_UINT64 ui64GpuStatActiveHigh; /* GPU active high statistic */
+	IMG_UINT64 ui64GpuStatActiveLow;  /* GPU active low (i.e. TLA active only) statistic */
+	IMG_UINT64 ui64GpuStatBlocked;    /* GPU blocked statistic */
+	IMG_UINT64 ui64GpuStatIdle;       /* GPU idle statistic */
+	IMG_UINT64 ui64GpuStatCumulative; /* Sum of active/blocked/idle stats */
+
 #if defined(PVR_POWER_ACTOR) && defined (PVR_DVFS)
 	IMG_UINT32 ui32GpuEnergy;         /* GPU dynamic energy */
 #endif
@@ -134,6 +127,13 @@ typedef struct _RGX_REG_CONFIG_
 } RGX_REG_CONFIG;
 
 typedef struct _PVRSRV_STUB_PBDESC_ PVRSRV_STUB_PBDESC;
+
+typedef struct
+{
+	IMG_UINT32			ui32DustCount1;
+	IMG_UINT32			ui32DustCount2;
+	IMG_BOOL			bToggle;
+} RGX_DUST_STATE;
 
 /* there is a corresponding define in rgxapi.h */
 #define RGX_MAX_TIMER_QUERIES 16
@@ -184,21 +184,17 @@ typedef struct _PVRSRV_RGXDEV_INFO_
 
 	void					*pvDeviceMemoryHeap;
 
-#if defined(RGX_FEATURE_MIPS)
-	RGXMIPSFW_MMU_CONFIG    *psMipsFwMmuConfig;
-#endif
-
-	/* Kernel CCBs */
-	DEVMEM_MEMDESC			*apsKernelCCBCtlMemDesc[RGXFWIF_DM_MAX];	/*!< memdesc for kernel CCB control */
-	RGXFWIF_CCB_CTL			*apsKernelCCBCtl[RGXFWIF_DM_MAX];			/*!< kernel CCB control kernel mapping */
-	DEVMEM_MEMDESC			*apsKernelCCBMemDesc[RGXFWIF_DM_MAX];		/*!< memdesc for kernel CCB */
-	IMG_UINT8				*apsKernelCCB[RGXFWIF_DM_MAX];				/*!< kernel CCB kernel mapping */
+	/* Kernel CCB */
+	DEVMEM_MEMDESC			*psKernelCCBCtlMemDesc;    /*!< memdesc for Kernel CCB control */
+	RGXFWIF_CCB_CTL			*psKernelCCBCtl;           /*!< kernel mapping for Kernel CCB control */
+	DEVMEM_MEMDESC			*psKernelCCBMemDesc;       /*!< memdesc for Kernel CCB */
+	IMG_UINT8				*psKernelCCB;              /*!< kernel mapping for Kernel CCB */
 
 	/* Firmware CCB */
-	DEVMEM_MEMDESC			*psFirmwareCCBCtlMemDesc;	/*!< memdesc for Firmware CCB control */
-	RGXFWIF_CCB_CTL			*psFirmwareCCBCtl;			/*!< kernel mapping for Firmware CCB control */
-	DEVMEM_MEMDESC			*psFirmwareCCBMemDesc;		/*!< memdesc for Firmware CCB */
-	IMG_UINT8				*psFirmwareCCB;				/*!< kernel mapping for Firmware CCB */
+	DEVMEM_MEMDESC			*psFirmwareCCBCtlMemDesc;   /*!< memdesc for Firmware CCB control */
+	RGXFWIF_CCB_CTL			*psFirmwareCCBCtl;          /*!< kernel mapping for Firmware CCB control */
+	DEVMEM_MEMDESC			*psFirmwareCCBMemDesc;      /*!< memdesc for Firmware CCB */
+	IMG_UINT8				*psFirmwareCCB;             /*!< kernel mapping for Firmware CCB */
 
 	/*
 		if we don't preallocate the pagetables we must 
@@ -215,8 +211,9 @@ typedef struct _PVRSRV_RGXDEV_INFO_
 
 	DEVMEM_MEMDESC			*psRGXFWCorememMemDesc;
 
-	DEVMEM_MEMDESC			*psRGXFWIfTraceBufCtlMemDesc;
-	RGXFWIF_TRACEBUF		*psRGXFWIfTraceBuf;
+	DEVMEM_MEMDESC			*psRGXFWIfTraceBufCtlMemDesc;			/*!< memdesc of trace buffer control structure */
+	DEVMEM_MEMDESC			*psRGXFWIfTraceBufferMemDesc[RGXFW_THREAD_NUM];	/*!< memdesc of actual FW trace (log) buffer(s) */
+	RGXFWIF_TRACEBUF		*psRGXFWIfTraceBuf;	/* structure containing trace control data and actual trace buffer */
 
 	DEVMEM_MEMDESC			*psRGXFWIfHWRInfoBufCtlMemDesc;
 	RGXFWIF_HWRINFOBUF		*psRGXFWIfHWRInfoBuf;
@@ -271,12 +268,12 @@ typedef struct _PVRSRV_RGXDEV_INFO_
 #endif
 
 #if defined (PDUMP)
-	IMG_BOOL				abDumpedKCCBCtlAlready[RGXFWIF_DM_MAX];
-	
-#endif	
+	IMG_BOOL				bDumpedKCCBCtlAlready;
+#endif
 
 	/*! Handles to the lock and stream objects used to transport
-	 * HWPerf data to user side clients. See RGXHWPerfInit() RGXHWPerfDeinit().
+	 * HWPerf data to user side clients. See RGXHWPerfInitOnDemandResources()
+	 * and RGXHWPerfDeinit().
 	 * Set during initialisation if the application hint turns bit 7
 	 * 'Enable HWPerf' on in the ConfigFlags sent to the FW. FW stores this
 	 * bit in the RGXFW_CTL.ui32StateFlags member. They may also get
@@ -284,7 +281,7 @@ typedef struct _PVRSRV_RGXDEV_INFO_
 	 * not enabled as these members are created on demand and destroyed at
 	 * driver unload.
 	 */
-	POS_LOCK 				hLockHWPerfStream;
+	POS_LOCK 				hLockHWPerfModule;
 	IMG_HANDLE				hHWPerfStream;
 #if defined(SUPPORT_GPUTRACE_EVENTS)
 	IMG_HANDLE				hGPUTraceCmdCompleteHandle;
@@ -339,10 +336,27 @@ typedef struct _PVRSRV_RGXDEV_INFO_
 	DEVMEM_MEMDESC * psCompletedMemDesc;    /*!< kicks Completed on QueryId */
 	IMG_UINT32     * pui32CompletedById;    /*!< CPU mapping of the above */
 
+	/* GPU DVFS Table */
+	RGX_GPU_DVFS_TABLE  *psGpuDVFSTable;
 
-	/* GPU DVFS Table and GPU Utilisation stats */
-	RGX_GPU_DVFS_TABLE*      psGpuDVFSTable;
-	RGXFWIF_GPU_UTIL_STATS   (*pfnGetGpuUtilStats) (PVRSRV_DEVICE_NODE *psDeviceNode);
+	/* Pointer to function returning the GPU utilisation statistics since the last
+	 * time the function was called. Supports different users at the same time.
+	 *
+	 * psReturnStats [out]: GPU utilisation statistics (active high/active low/idle/blocked)
+	 *                      in microseconds since the last time the function was called
+	 *                      by a specific user (identified by hGpuUtilUser)
+	 *
+	 * Returns PVRSRV_OK in case the call completed without errors,
+	 * some other value otherwise.
+	 */
+	PVRSRV_ERROR (*pfnGetGpuUtilStats) (PVRSRV_DEVICE_NODE *psDeviceNode,
+	                                    IMG_HANDLE hGpuUtilUser,
+	                                    RGXFWIF_GPU_UTIL_STATS *psReturnStats);
+
+	PVRSRV_ERROR (*pfnRegisterGpuUtilStats) (IMG_HANDLE *phGpuUtilUser);
+	PVRSRV_ERROR (*pfnUnregisterGpuUtilStats) (IMG_HANDLE hGpuUtilUser);
+
+	POS_LOCK    hGPUUtilLock;
 
 	/* Register configuration */
 	RGX_REG_CONFIG		sRegCongfig;
@@ -369,6 +383,8 @@ typedef struct _PVRSRV_RGXDEV_INFO_
 	POS_LOCK 				hDebugFaultInfoLock;		/*!< Lock to protect the debug fault info list */
 	POS_LOCK 				hMMUCtxUnregLock;	/*!< Lock to protect list of unregistered MMU contexts */
 #endif
+
+	RGX_DUST_STATE		sDustReqState;
 } PVRSRV_RGXDEV_INFO;
 
 

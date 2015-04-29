@@ -51,6 +51,7 @@ CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 #include "rgx_bridge.h"
 
 
+
 #define PVRSRV_BRIDGE_BREAKPOINT_CMD_FIRST			0
 #define PVRSRV_BRIDGE_BREAKPOINT_RGXSETBREAKPOINT			PVRSRV_BRIDGE_BREAKPOINT_CMD_FIRST+0
 #define PVRSRV_BRIDGE_BREAKPOINT_RGXCLEARBREAKPOINT			PVRSRV_BRIDGE_BREAKPOINT_CMD_FIRST+1
@@ -67,7 +68,6 @@ CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 /* Bridge in structure for RGXSetBreakpoint */
 typedef struct PVRSRV_BRIDGE_IN_RGXSETBREAKPOINT_TAG
 {
-	IMG_HANDLE hDevNode;
 	IMG_HANDLE hPrivData;
 	IMG_UINT32 eFWDataMaster;
 	IMG_UINT32 ui32BreakpointAddr;
@@ -82,6 +82,8 @@ typedef struct PVRSRV_BRIDGE_OUT_RGXSETBREAKPOINT_TAG
 	PVRSRV_ERROR eError;
 } __attribute__((packed)) PVRSRV_BRIDGE_OUT_RGXSETBREAKPOINT;
 
+
+
 /*******************************************
             RGXClearBreakpoint          
  *******************************************/
@@ -89,7 +91,6 @@ typedef struct PVRSRV_BRIDGE_OUT_RGXSETBREAKPOINT_TAG
 /* Bridge in structure for RGXClearBreakpoint */
 typedef struct PVRSRV_BRIDGE_IN_RGXCLEARBREAKPOINT_TAG
 {
-	IMG_HANDLE hDevNode;
 	IMG_HANDLE hPrivData;
 } __attribute__((packed)) PVRSRV_BRIDGE_IN_RGXCLEARBREAKPOINT;
 
@@ -100,6 +101,8 @@ typedef struct PVRSRV_BRIDGE_OUT_RGXCLEARBREAKPOINT_TAG
 	PVRSRV_ERROR eError;
 } __attribute__((packed)) PVRSRV_BRIDGE_OUT_RGXCLEARBREAKPOINT;
 
+
+
 /*******************************************
             RGXEnableBreakpoint          
  *******************************************/
@@ -107,7 +110,6 @@ typedef struct PVRSRV_BRIDGE_OUT_RGXCLEARBREAKPOINT_TAG
 /* Bridge in structure for RGXEnableBreakpoint */
 typedef struct PVRSRV_BRIDGE_IN_RGXENABLEBREAKPOINT_TAG
 {
-	IMG_HANDLE hDevNode;
 	IMG_HANDLE hPrivData;
 } __attribute__((packed)) PVRSRV_BRIDGE_IN_RGXENABLEBREAKPOINT;
 
@@ -118,6 +120,8 @@ typedef struct PVRSRV_BRIDGE_OUT_RGXENABLEBREAKPOINT_TAG
 	PVRSRV_ERROR eError;
 } __attribute__((packed)) PVRSRV_BRIDGE_OUT_RGXENABLEBREAKPOINT;
 
+
+
 /*******************************************
             RGXDisableBreakpoint          
  *******************************************/
@@ -125,7 +129,6 @@ typedef struct PVRSRV_BRIDGE_OUT_RGXENABLEBREAKPOINT_TAG
 /* Bridge in structure for RGXDisableBreakpoint */
 typedef struct PVRSRV_BRIDGE_IN_RGXDISABLEBREAKPOINT_TAG
 {
-	IMG_HANDLE hDevNode;
 	IMG_HANDLE hPrivData;
 } __attribute__((packed)) PVRSRV_BRIDGE_IN_RGXDISABLEBREAKPOINT;
 
@@ -136,6 +139,8 @@ typedef struct PVRSRV_BRIDGE_OUT_RGXDISABLEBREAKPOINT_TAG
 	PVRSRV_ERROR eError;
 } __attribute__((packed)) PVRSRV_BRIDGE_OUT_RGXDISABLEBREAKPOINT;
 
+
+
 /*******************************************
             RGXOverallocateBPRegisters          
  *******************************************/
@@ -143,7 +148,6 @@ typedef struct PVRSRV_BRIDGE_OUT_RGXDISABLEBREAKPOINT_TAG
 /* Bridge in structure for RGXOverallocateBPRegisters */
 typedef struct PVRSRV_BRIDGE_IN_RGXOVERALLOCATEBPREGISTERS_TAG
 {
-	IMG_HANDLE hDevNode;
 	IMG_UINT32 ui32TempRegs;
 	IMG_UINT32 ui32SharedRegs;
 } __attribute__((packed)) PVRSRV_BRIDGE_IN_RGXOVERALLOCATEBPREGISTERS;
@@ -154,5 +158,7 @@ typedef struct PVRSRV_BRIDGE_OUT_RGXOVERALLOCATEBPREGISTERS_TAG
 {
 	PVRSRV_ERROR eError;
 } __attribute__((packed)) PVRSRV_BRIDGE_OUT_RGXOVERALLOCATEBPREGISTERS;
+
+
 
 #endif /* COMMON_BREAKPOINT_BRIDGE_H */

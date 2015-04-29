@@ -49,6 +49,8 @@ CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 #include "device.h"
 #include "rgxdevice.h"
 
+#include "connection_server.h"
+
 /**************************************************************************/ /*!
 @Function       PVRSRVRGXBeginTimerQuery
 @Description    Opens a new timer query.
@@ -57,7 +59,8 @@ CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 @Return         PVRSRV_OK on success.
 */ /***************************************************************************/
 PVRSRV_ERROR
-PVRSRVRGXBeginTimerQueryKM(PVRSRV_DEVICE_NODE * psDeviceNode,
+PVRSRVRGXBeginTimerQueryKM(CONNECTION_DATA    * psConnection,
+                           PVRSRV_DEVICE_NODE * psDeviceNode,
                            IMG_UINT32         ui32QueryId);
 
 
@@ -70,7 +73,8 @@ PVRSRVRGXBeginTimerQueryKM(PVRSRV_DEVICE_NODE * psDeviceNode,
 @Return         PVRSRV_OK on success.
 */ /***************************************************************************/
 PVRSRV_ERROR
-PVRSRVRGXEndTimerQueryKM(PVRSRV_DEVICE_NODE * psDeviceNode);
+PVRSRVRGXEndTimerQueryKM(CONNECTION_DATA    * psConnection,
+                         PVRSRV_DEVICE_NODE * psDeviceNode);
 
 
 
@@ -87,7 +91,8 @@ PVRSRVRGXEndTimerQueryKM(PVRSRV_DEVICE_NODE * psDeviceNode);
                 other error code                  otherwise
 */ /***************************************************************************/
 PVRSRV_ERROR
-PVRSRVRGXQueryTimerKM(PVRSRV_DEVICE_NODE * psDeviceNode,
+PVRSRVRGXQueryTimerKM(CONNECTION_DATA    * psConnection,
+                      PVRSRV_DEVICE_NODE * psDeviceNode,
                       IMG_UINT32         ui32QueryId,
                       IMG_UINT64         * pui64StartTime,
                       IMG_UINT64         * pui64EndTime);
@@ -101,7 +106,8 @@ PVRSRVRGXQueryTimerKM(PVRSRV_DEVICE_NODE * psDeviceNode,
 @Return         PVRSRV_OK on success.
 */ /***************************************************************************/
 PVRSRV_ERROR
-PVRSRVRGXCurrentTime(PVRSRV_DEVICE_NODE * psDeviceNode,
+PVRSRVRGXCurrentTime(CONNECTION_DATA    * psConnection,
+                     PVRSRV_DEVICE_NODE * psDeviceNode,
                      IMG_UINT64         * pui64Time);
 
 

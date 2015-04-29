@@ -314,7 +314,8 @@ fail:
 }
 
 PVRSRV_ERROR
-PhysmemNewTDSecureBufPMR(PVRSRV_DEVICE_NODE *psDevNode,
+PhysmemNewTDSecureBufPMR(CONNECTION_DATA * psConnection,
+                         PVRSRV_DEVICE_NODE *psDevNode,
                         IMG_DEVMEM_SIZE_T uiSize,
                         IMG_UINT32 uiLog2PageSize,
                         PVRSRV_MEMALLOCFLAGS_T uiFlags,
@@ -333,7 +334,9 @@ PhysmemNewTDSecureBufPMR(PVRSRV_DEVICE_NODE *psDevNode,
     /* check no significant bits were lost in cast due to different
        bit widths for flags */
     PVR_ASSERT(uiPMRFlags == (uiFlags & PVRSRV_MEMALLOCFLAGS_PMRFLAGSMASK));
-	
+
+	PVR_UNREFERENCED_PARAMETER(psConnection);
+    
 	/* get the physical heap for TD secure buffers */
 	psRGXData = (RGX_DATA *)(psDevNode->psDevConfig->hDevData);
 	if(! psRGXData->bHasTDSecureBufPhysHeap)

@@ -57,6 +57,7 @@ CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 #include "rgxapi_km.h"
 #include "rgxtimecorr.h"
 #include "devicemem_utils.h"
+#include "htbserver.h"
 
 #if defined(PVRSRV_ENABLE_PROCESS_STATS)
 #include "process_stats.h"
@@ -99,7 +100,7 @@ static void RGXEnableClocks(PVRSRV_RGXDEV_INFO	*psDevInfo)
  @Return   void
 
 ******************************************************************************/
-static PVRSRV_ERROR RGXinitMetaProcWrapper(PVRSRV_RGXDEV_INFO *psDevInfo, PVRSRV_DEVICE_CONFIG *psDevConfig)
+static PVRSRV_ERROR RGXInitMetaProcWrapper(PVRSRV_RGXDEV_INFO *psDevInfo, PVRSRV_DEVICE_CONFIG *psDevConfig)
 {
 	PVRSRV_ERROR eError = PVRSRV_OK;
 
@@ -151,7 +152,7 @@ static PVRSRV_ERROR RGXinitMetaProcWrapper(PVRSRV_RGXDEV_INFO *psDevInfo, PVRSRV
  @Return   void
 
 ******************************************************************************/
-static PVRSRV_ERROR RGXinitMipsProcWrapper(PVRSRV_RGXDEV_INFO *psDevInfo, PVRSRV_DEVICE_CONFIG *psDevConfig)
+static PVRSRV_ERROR RGXInitMipsProcWrapper(PVRSRV_RGXDEV_INFO *psDevInfo, PVRSRV_DEVICE_CONFIG *psDevConfig)
 {
 	PVRSRV_ERROR eError = PVRSRV_OK;
 
@@ -176,7 +177,7 @@ static PVRSRV_ERROR RGXinitMipsProcWrapper(PVRSRV_RGXDEV_INFO *psDevInfo, PVRSRV
 		pvRegsBaseKM = OSMapPhysToLin(psDevConfig->sRegsCpuPBase, psDevConfig->ui32RegsSize, 0);
 		OSWriteHWReg64(pvRegsBaseKM,
 						   RGX_CR_MIPS_WRAPPER_CONFIG,
-						   psDevConfig->sRegsCpuPBase.uiAddr >> RGXMIPSFW_WRAPPER_CONFIG_REGBANK_ADDR_ALIGN);
+						   (psDevConfig->sRegsCpuPBase.uiAddr >> RGXMIPSFW_WRAPPER_CONFIG_REGBANK_ADDR_ALIGN) | (RGX_CR_MIPS_WRAPPER_CONFIG_BOOT_ISA_MODE_MICROMIPS));
 		/* Write the register Boot remap registers */
 		OSWriteHWReg64(pvRegsBaseKM,
 						   RGX_CR_MIPS_ADDR_REMAP1_CONFIG1,
@@ -192,7 +193,16 @@ static PVRSRV_ERROR RGXinitMipsProcWrapper(PVRSRV_RGXDEV_INFO *psDevInfo, PVRSRV
 #if defined(PDUMP)
 		PDUMPCOMMENTWITHFLAGS(PDUMP_FLAGS_CONTINUOUS, "Configure MIPS wrapper");
 		PDUMPCOMMENTWITHFLAGS(0, "Write the register transaction ID");
-		PDumpRegLabelToReg64(RGX_PDUMPREG_NAME, RGX_CR_MIPS_WRAPPER_CONFIG, 0, 0);
+		PDumpRegLabelToInternalVar(RGX_PDUMPREG_NAME, RGX_CR_MIPS_WRAPPER_CONFIG, ":SYSMEM:$1", 0);
+		/* The register transactions identifier is 16-bit aligned */
+		PDumpWriteVarSHRValueOp(":SYSMEM:$1", RGXMIPSFW_WRAPPER_CONFIG_REGBANK_ADDR_ALIGN, 0);
+		/* Enable micromips instruction encoding */
+		PDumpWriteVarORValueOp(":SYSMEM:$1", RGX_CR_MIPS_WRAPPER_CONFIG_BOOT_ISA_MODE_MICROMIPS, 0);
+		/* Do the actual register write */
+		PDumpInternalVarToReg64 (RGX_PDUMPREG_NAME,
+                                         RGX_CR_MIPS_WRAPPER_CONFIG,
+                                         ":SYSMEM:$1",
+                                         0);
 
 		PDUMPCOMMENTWITHFLAGS(0, "Write the register Boot remap registers");
 		PDUMPREG64(RGX_PDUMPREG_NAME, RGX_CR_MIPS_ADDR_REMAP1_CONFIG1, RGXMIPSFW_BOOTLDR_ADDR_PHY | 1, 0);
@@ -234,9 +244,9 @@ static PVRSRV_ERROR RGXinitMipsProcWrapper(PVRSRV_RGXDEV_INFO *psDevInfo, PVRSRV
 static PVRSRV_ERROR RGXInitFWProcWrapper(PVRSRV_RGXDEV_INFO *psDevInfo, PVRSRV_DEVICE_CONFIG *psDevConfig)
 {
 #if defined(RGX_FEATURE_META)
-	return RGXinitMetaProcWrapper(psDevInfo, psDevConfig);
+	return RGXInitMetaProcWrapper(psDevInfo, psDevConfig);
 #else
-	return RGXinitMipsProcWrapper(psDevInfo, psDevConfig);
+	return RGXInitMipsProcWrapper(psDevInfo, psDevConfig);
 #endif
 }
 
@@ -439,6 +449,7 @@ static void _RGXInitSLC3(PVRSRV_RGXDEV_INFO	*psDevInfo)
 ******************************************************************************/
 static void RGXInitBIF(PVRSRV_RGXDEV_INFO	*psDevInfo)
 {
+#if !defined(RGX_FEATURE_MIPS)
 	PVRSRV_ERROR	eError;
 	IMG_DEV_PHYADDR sPCAddr;
 
@@ -502,6 +513,7 @@ static void RGXInitBIF(PVRSRV_RGXDEV_INFO	*psDevInfo)
 							  psDevInfo->ui32KernelCatBaseAlignShift,
 							  psDevInfo->ui32KernelCatBaseShift,
 							  PDUMP_FLAGS_CONTINUOUS);
+#endif
 
 	/*
 	 * Trusted META boot
@@ -752,6 +764,8 @@ static PVRSRV_ERROR RGXStart(PVRSRV_RGXDEV_INFO	*psDevInfo, PVRSRV_DEVICE_CONFIG
 	SetFirmwareStartTime(psRGXFWInit->ui32FirmwareStartedTimeStamp);
 #endif
 
+	HTBSyncPartitionMarker(psRGXFWInit->ui32MarkerVal);
+
 	DevmemReleaseCpuVirtAddr(psDevInfo->psRGXFWIfInitMemDesc);
 
 	/* Enable Sys Bus security */
@@ -833,42 +847,35 @@ PVRSRV_ERROR RGXInitSLC(IMG_HANDLE hDevHandle)
 }
 #endif
 
-static void _RGXGpuUtilFWCBEntryAdd(PVRSRV_DEVICE_NODE *psDeviceNode, IMG_UINT64 ui64TimeStamp, IMG_UINT32 ui32Type)
+
+static void _RGXUpdateGPUUtilStats(PVRSRV_RGXDEV_INFO *psDevInfo)
 {
-	PVRSRV_RGXDEV_INFO    *psDevInfo = psDeviceNode->pvDevice;
-	RGXFWIF_GPU_UTIL_FWCB *psRGXFWIfGpuUtilFWCb = psDevInfo->psRGXFWIfGpuUtilFWCb;
+	RGXFWIF_GPU_UTIL_FWCB *psUtilFWCb;
+	IMG_UINT64 *paui64StatsCounters;
+	IMG_UINT64 ui64LastPeriod;
+	IMG_UINT64 ui64LastState;
+	IMG_UINT64 ui64LastTime;
+	IMG_UINT64 ui64TimeNow;
 
-	/* Populate the GPU utilisation CB (the GPU state is the same as in the last FW entry in this CB) */
-	switch(ui32Type)
-	{
-		case RGXFWIF_GPU_UTIL_FWCB_TYPE_CRTIME:
-		case RGXFWIF_GPU_UTIL_FWCB_TYPE_END_CRTIME:
-			psRGXFWIfGpuUtilFWCb->aui64CB[psRGXFWIfGpuUtilFWCb->ui32WriteOffset] =
-			        ((ui64TimeStamp << RGXFWIF_GPU_UTIL_FWCB_TIMER_SHIFT) & RGXFWIF_GPU_UTIL_FWCB_CR_TIMER_MASK) |
-			        (((IMG_UINT64)psRGXFWIfGpuUtilFWCb->ui32LastGpuUtilState << RGXFWIF_GPU_UTIL_FWCB_STATE_SHIFT) & RGXFWIF_GPU_UTIL_FWCB_STATE_MASK) |
-			        (((IMG_UINT64)ui32Type << RGXFWIF_GPU_UTIL_FWCB_TYPE_SHIFT) & RGXFWIF_GPU_UTIL_FWCB_TYPE_MASK) |
-			        (((IMG_UINT64)psRGXFWIfGpuUtilFWCb->ui32CurrentDVFSId << RGXFWIF_GPU_UTIL_FWCB_ID_SHIFT) & RGXFWIF_GPU_UTIL_FWCB_ID_MASK);
-			break;
+	psUtilFWCb = psDevInfo->psRGXFWIfGpuUtilFWCb;
+	paui64StatsCounters = &psUtilFWCb->aui64StatsCounters[0];
 
-		case RGXFWIF_GPU_UTIL_FWCB_TYPE_POWER_ON:
-		case RGXFWIF_GPU_UTIL_FWCB_TYPE_POWER_OFF:
-			psRGXFWIfGpuUtilFWCb->aui64CB[psRGXFWIfGpuUtilFWCb->ui32WriteOffset] =
-			        ((ui64TimeStamp << RGXFWIF_GPU_UTIL_FWCB_TIMER_SHIFT) & RGXFWIF_GPU_UTIL_FWCB_OS_TIMER_MASK) |
-			        (((IMG_UINT64)psRGXFWIfGpuUtilFWCb->ui32LastGpuUtilState << RGXFWIF_GPU_UTIL_FWCB_STATE_SHIFT) & RGXFWIF_GPU_UTIL_FWCB_STATE_MASK) |
-			        (((IMG_UINT64)ui32Type << RGXFWIF_GPU_UTIL_FWCB_TYPE_SHIFT) & RGXFWIF_GPU_UTIL_FWCB_TYPE_MASK);
-			break;
+	OSLockAcquire(psDevInfo->hGPUUtilLock);
 
-		default:
-			PVR_DPF((PVR_DBG_ERROR,"RGXFWCBEntryAdd: Wrong entry type"));
-			break;
-	}
+	ui64TimeNow = RGXFWIF_GPU_UTIL_GET_TIME(OSClockns64());
 
-	psRGXFWIfGpuUtilFWCb->ui32WriteOffset++;
-	if(psRGXFWIfGpuUtilFWCb->ui32WriteOffset >= RGXFWIF_GPU_UTIL_FWCB_SIZE)
-	{
-		psRGXFWIfGpuUtilFWCb->ui32WriteOffset = 0;
-	}
+	/* Update counters to account for the time since the last update */
+	ui64LastState  = RGXFWIF_GPU_UTIL_GET_STATE(psUtilFWCb->ui64LastWord);
+	ui64LastTime   = RGXFWIF_GPU_UTIL_GET_TIME(psUtilFWCb->ui64LastWord);
+	ui64LastPeriod = RGXFWIF_GPU_UTIL_GET_PERIOD(ui64TimeNow, ui64LastTime);
+	paui64StatsCounters[ui64LastState] += ui64LastPeriod;
+
+	/* Update state and time of the latest update */
+	psUtilFWCb->ui64LastWord = RGXFWIF_GPU_UTIL_MAKE_WORD(ui64TimeNow, ui64LastState);
+
+	OSLockRelease(psDevInfo->hGPUUtilLock);
 }
+
 
 /*
 	RGXPrePowerState
@@ -936,16 +943,11 @@ PVRSRV_ERROR RGXPrePowerState (IMG_HANDLE				hDevHandle,
 				}
 				else
 				{
-					IMG_UINT64 ui64CRTimeStamp = RGXReadHWTimerReg(psDevInfo);
-					IMG_UINT64 ui64OSTimeStamp = OSClockus64();
-
-					/* Add two entries to the GPU utilisation FWCB (current CR timestamp and current OS timestamp)
-					 * so that RGXGetGpuUtilStats() can link a power-on period to a previous power-off period (this one) */
-					_RGXGpuUtilFWCBEntryAdd(psDeviceNode, ui64CRTimeStamp, RGXFWIF_GPU_UTIL_FWCB_TYPE_END_CRTIME);
-					_RGXGpuUtilFWCBEntryAdd(psDeviceNode, ui64OSTimeStamp, RGXFWIF_GPU_UTIL_FWCB_TYPE_POWER_OFF);
-
 					/* Update GPU frequency and timer correlation related data */
 					RGXGPUFreqCalibratePrePowerState(psDeviceNode);
+
+					/* Update GPU state counters */
+					_RGXUpdateGPUUtilStats(psDevInfo);
 
 #if defined(PVR_DVFS)
 					eError = SuspendDVFS();
@@ -1012,16 +1014,11 @@ PVRSRV_ERROR RGXPostPowerState (IMG_HANDLE				hDevHandle,
 
 		if (eCurrentPowerState == PVRSRV_DEV_POWER_STATE_OFF)
 		{
-			IMG_UINT64 ui64CRTimeStamp = RGXReadHWTimerReg(psDevInfo);
-			IMG_UINT64 ui64OSTimeStamp = OSClockus64();
-
 			/* Update GPU frequency and timer correlation related data */
 			RGXGPUFreqCalibratePostPowerState(psDeviceNode);
 
-			/* Add two entries to the GPU utilisation FWCB (current OS timestamp and current CR timestamp)
-			 * so that RGXGetGpuUtilStats() can link a power-on (this one) period to a  previous power-off period */
-			_RGXGpuUtilFWCBEntryAdd(psDeviceNode, ui64OSTimeStamp, RGXFWIF_GPU_UTIL_FWCB_TYPE_POWER_ON);
-			_RGXGpuUtilFWCBEntryAdd(psDeviceNode, ui64CRTimeStamp, RGXFWIF_GPU_UTIL_FWCB_TYPE_CRTIME);
+			/* Update GPU state counters */
+			_RGXUpdateGPUUtilStats(psDevInfo);
 
 			/*
 				Run the RGX init script.
@@ -1035,7 +1032,6 @@ PVRSRV_ERROR RGXPostPowerState (IMG_HANDLE				hDevHandle,
 			}
 
 			psDevInfo->bRGXPowered = IMG_TRUE;
-
 #if defined(PVR_DVFS)
 			eError = ResumeDVFS();
 			if (eError != PVRSRV_OK)
@@ -1499,6 +1495,55 @@ PVRSRV_ERROR RGXCancelForcedIdleRequest(IMG_HANDLE hDevHandle)
 ErrorExit:
 	PVR_DPF((PVR_DBG_ERROR,"RGXCancelForcedIdleRequest: Firmware potentially left in forced idle state"));
 	return eError;
+}
+
+/*!
+******************************************************************************
+
+ @Function	PVRSRVGetNextDustCount
+
+ @Description
+
+	Calculate a sequence of dust counts to achieve full transition coverage.
+	We increment two counts of dusts and switch up and down between them.
+	It does	contain a few redundant transitions. If two dust exist, the
+	output transitions should be as follows.
+
+	0->1, 0<-1, 0->2, 0<-2, (0->1)
+	1->1, 1->2, 1<-2, (1->2)
+	2->2, (2->0),
+	0->0. Repeat.
+
+	Redundant transitions in brackets.
+
+ @Input		psDustReqState : Counter state used to calculate next dust count
+ @Input		ui32DustCount : Number of dusts in the core
+
+ @Return	PVRSRV_ERROR
+
+******************************************************************************/
+IMG_UINT32 RGXGetNextDustCount(RGX_DUST_STATE *psDustReqState, IMG_UINT32 ui32DustCount)
+{
+	if (psDustReqState->bToggle)
+	{
+		psDustReqState->ui32DustCount2++;
+	}
+
+	if (psDustReqState->ui32DustCount2 > ui32DustCount)
+	{
+		psDustReqState->ui32DustCount1++;
+		psDustReqState->ui32DustCount2 = psDustReqState->ui32DustCount1;
+	}
+
+	if (psDustReqState->ui32DustCount1 > ui32DustCount)
+	{
+		psDustReqState->ui32DustCount1 = 0;
+		psDustReqState->ui32DustCount2 = 0;
+	}
+
+	psDustReqState->bToggle = !psDustReqState->bToggle;
+
+	return (psDustReqState->bToggle) ? psDustReqState->ui32DustCount1 : psDustReqState->ui32DustCount2;
 }
 
 /******************************************************************************

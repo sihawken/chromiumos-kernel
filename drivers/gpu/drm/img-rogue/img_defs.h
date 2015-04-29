@@ -68,17 +68,43 @@ CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 #endif
 #endif
 
+/* True if the GCC version is at least the given version. False for older
+ * versions of GCC, or other compilers.
+ */
+#define GCC_VERSION_AT_LEAST(major, minor)						\
+	(defined(__GNUC__) && (										\
+		__GNUC__ > (major) ||									\
+		(__GNUC__ == (major) && __GNUC_MINOR__ >= (minor))))
 
 /* Use this in any file, or use attributes under GCC - see below */
 #ifndef PVR_UNREFERENCED_PARAMETER
 #define	PVR_UNREFERENCED_PARAMETER(param) ((void)(param))
 #endif
 
-/*! Macro used to check structure size and alignment at compile time. */
-#define BLD_ASSERT(expr, file) _impl_ASSERT_LINE(expr,__LINE__,file)
-#define _impl_JOIN(a,b) a##b
-#define _impl_ASSERT_LINE(expr, line, file) \
-	typedef char _impl_JOIN(build_assertion_failed_##file##_,line)[2*!!(expr)-1];
+/* static_assert(condition, "message to print if it fails");
+ *
+ * Assert something at compile time. If the assertion fails, try to print
+ * the message, otherwise do nothing. static_assert is available if:
+ *
+ * - It's already defined as a macro (e.g. by <assert.h> in C11)
+ * - We're using MSVC which exposes static_assert unconditionally
+ * - We're using a C++ compiler that supports C++11
+ * - We're using GCC 4.6 and up in C mode (in which case it's available as
+ *   _Static_assert)
+ *
+ * In all other cases, fall back to an equivalent that makes an invalid
+ * declaration.
+ */
+#if !defined(static_assert) && !defined(_MSC_VER) && \
+		(!defined(__cplusplus) || __cplusplus < 201103L)
+	/* static_assert isn't already available */
+	#if GCC_VERSION_AT_LEAST(4, 6) && !defined(__cplusplus)
+		#define static_assert _Static_assert
+	#else
+		#define static_assert(expr, message) \
+			extern int _static_assert_failed[2*!!(expr) - 1] __attribute__((unused))
+	#endif
+#endif
 
 /*! Macro to calculate the n-byte aligned value from that supplied rounding up.
  * n must be a power of two. */

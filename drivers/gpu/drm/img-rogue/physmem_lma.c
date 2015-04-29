@@ -307,31 +307,31 @@ errorOnParam:
 
 
 static PVRSRV_ERROR
-_AllocLMPages(PMR_LMALLOCARRAY_DATA *psPageArrayDataPtr, IMG_UINT32 *pui32MapTable)
+_AllocLMPages(PMR_LMALLOCARRAY_DATA *psPageArrayData, IMG_UINT32 *pui32MapTable)
 {
-	IMG_UINT32 uiAllocSize = psPageArrayDataPtr->uiAllocSize;
-	IMG_UINT32 uiLog2AllocSize = psPageArrayDataPtr->uiLog2AllocSize;
-	PVRSRV_DEVICE_NODE *psDevNode = psPageArrayDataPtr->psDevNode;
-	IMG_BOOL bPoisonOnAlloc =  psPageArrayDataPtr->bPoisonOnAlloc;
-	IMG_BOOL bZeroOnAlloc =  psPageArrayDataPtr->bZeroOnAlloc;
 	PVRSRV_ERROR eError;
 	IMG_BOOL bAllocResult;
 	RA_BASE_T uiCardAddr;
 	RA_LENGTH_T uiActualSize;
 	IMG_UINT32 i,ui32Index=0;
+	IMG_UINT32 uiAllocSize = psPageArrayData->uiAllocSize;
+	IMG_UINT32 uiLog2AllocSize = psPageArrayData->uiLog2AllocSize;
+	PVRSRV_DEVICE_NODE *psDevNode = psPageArrayData->psDevNode;
+	IMG_BOOL bPoisonOnAlloc =  psPageArrayData->bPoisonOnAlloc;
+	IMG_BOOL bZeroOnAlloc =  psPageArrayData->bZeroOnAlloc;
 	RA_ARENA *pArena=psDevNode->psLocalDevMemArena;
 
-	PVR_ASSERT(NULL != psPageArrayDataPtr);
-    PVR_ASSERT(0 <= psPageArrayDataPtr->iNumPagesAllocated);
+	PVR_ASSERT(NULL != psPageArrayData);
+    PVR_ASSERT(0 <= psPageArrayData->iNumPagesAllocated);
 
-    if(psPageArrayDataPtr->uiTotalNumPages < (psPageArrayDataPtr->iNumPagesAllocated + psPageArrayDataPtr->uiPagesToAlloc))
+    if(psPageArrayData->uiTotalNumPages < (psPageArrayData->iNumPagesAllocated + psPageArrayData->uiPagesToAlloc))
     {
     	PVR_DPF((PVR_DBG_ERROR,"Pages requested to allocate larger than original PMR alloc Size"));
     	eError = PVRSRV_ERROR_PMR_BAD_MAPPINGTABLE_SIZE;
     	return eError;
     }
 
-	for(i=0;i<psPageArrayDataPtr->uiPagesToAlloc;i++)
+	for(i=0;i<psPageArrayData->uiPagesToAlloc;i++)
 	{
 
 #if defined(SUPPORT_GPUVIRT_VALIDATION)
@@ -347,10 +347,12 @@ _AllocLMPages(PMR_LMALLOCARRAY_DATA *psPageArrayDataPtr, IMG_UINT32 *pui32MapTab
 }
 #endif
 		/*This part of index finding should happen before allocating page. Just avoiding intricate paths */
-		if(psPageArrayDataPtr->uiTotalNumPages == psPageArrayDataPtr->uiPagesToAlloc)
+		if(psPageArrayData->uiTotalNumPages == psPageArrayData->uiPagesToAlloc)
 		{
 			ui32Index = i;
-		}else{
+		}
+		else
+		{
 			if(NULL == pui32MapTable)
 			{
 				PVR_DPF((PVR_DBG_MESSAGE,"Mapping table cannot be null"));
@@ -359,14 +361,14 @@ _AllocLMPages(PMR_LMALLOCARRAY_DATA *psPageArrayDataPtr, IMG_UINT32 *pui32MapTab
 			}
 
 			ui32Index = pui32MapTable[i];
-			if(ui32Index >= psPageArrayDataPtr->uiTotalNumPages)
+			if(ui32Index >= psPageArrayData->uiTotalNumPages)
 			{
-				PVR_DPF((PVR_DBG_MESSAGE, "%s: Page alloc request Index out of bounds for PMR @0x%p",__func__, psPageArrayDataPtr));
+				PVR_DPF((PVR_DBG_MESSAGE, "%s: Page alloc request Index out of bounds for PMR @0x%p",__func__, psPageArrayData));
 				eError = PVRSRV_ERROR_DEVICEMEM_OUT_OF_RANGE;
 				goto errorOnRAAlloc;
 			}
 
-			if(INVALID_PAGE != psPageArrayDataPtr->pasDevPAddr[ui32Index].uiAddr)
+			if(INVALID_PAGE != psPageArrayData->pasDevPAddr[ui32Index].uiAddr)
 			{
 				PVR_DPF((PVR_DBG_MESSAGE,"Mapping already exists"));
 				eError = PVRSRV_ERROR_PMR_MAPPING_ALREADY_EXISTS;
@@ -414,11 +416,11 @@ _AllocLMPages(PMR_LMALLOCARRAY_DATA *psPageArrayDataPtr, IMG_UINT32 *pui32MapTab
 #endif
 #endif
 
-		psPageArrayDataPtr->pasDevPAddr[ui32Index].uiAddr = uiCardAddr;
+		psPageArrayData->pasDevPAddr[ui32Index].uiAddr = uiCardAddr;
 		if (bPoisonOnAlloc)
 		{
 			eError = _PoisonAlloc(psDevNode,
-								  &psPageArrayDataPtr->pasDevPAddr[i],
+								  &psPageArrayData->pasDevPAddr[i],
 								  uiAllocSize,
 								  _AllocPoison,
 								  _AllocPoisonSize);
@@ -432,7 +434,7 @@ _AllocLMPages(PMR_LMALLOCARRAY_DATA *psPageArrayDataPtr, IMG_UINT32 *pui32MapTab
 		if (bZeroOnAlloc)
 		{
 			eError = _ZeroAlloc(psDevNode,
-								&psPageArrayDataPtr->pasDevPAddr[i],
+								&psPageArrayData->pasDevPAddr[i],
 								uiAllocSize);
 			if (eError !=PVRSRV_OK)
 			{
@@ -441,10 +443,10 @@ _AllocLMPages(PMR_LMALLOCARRAY_DATA *psPageArrayDataPtr, IMG_UINT32 *pui32MapTab
 			}
 		}
 	}
-	psPageArrayDataPtr->iNumPagesAllocated += psPageArrayDataPtr->uiPagesToAlloc;
-	if(psPageArrayDataPtr->iNumPagesAllocated)
+	psPageArrayData->iNumPagesAllocated += psPageArrayData->uiPagesToAlloc;
+	if(psPageArrayData->iNumPagesAllocated)
 	{
-		psPageArrayDataPtr->bHasLMPages = IMG_TRUE;
+		psPageArrayData->bHasLMPages = IMG_TRUE;
 	}
 
 	return PVRSRV_OK;
@@ -460,22 +462,23 @@ PVR_DPF((PVR_DBG_ERROR,
                      "%s: alloc_pages failed to honour request %d @index: %d of %d pages: (%s)",__func__,
                      ui32Index,
                      i,
-                     psPageArrayDataPtr->uiPagesToAlloc,
+                     psPageArrayData->uiPagesToAlloc,
                      PVRSRVGetErrorStringKM(eError)));
-	while (--i < psPageArrayDataPtr->uiPagesToAlloc)
+	while (--i < psPageArrayData->uiPagesToAlloc)
 	{
-		if(psPageArrayDataPtr->uiTotalNumPages == psPageArrayDataPtr->uiPagesToAlloc)
+		if(psPageArrayData->uiTotalNumPages == psPageArrayData->uiPagesToAlloc)
 		{
 			ui32Index = i;
-		}else{
+		}
+		else
+		{
 			ui32Index = pui32MapTable[i];
 		}
 
-		if(ui32Index < psPageArrayDataPtr->uiTotalNumPages)
+		if(ui32Index < psPageArrayData->uiTotalNumPages)
 		{
-			RA_Free(psDevNode->psLocalDevMemArena,
-					psPageArrayDataPtr->pasDevPAddr[ui32Index].uiAddr);
-			psPageArrayDataPtr->pasDevPAddr[ui32Index].uiAddr = INVALID_PAGE;
+			RA_Free(psDevNode->psLocalDevMemArena, psPageArrayData->pasDevPAddr[ui32Index].uiAddr);
+			psPageArrayData->pasDevPAddr[ui32Index].uiAddr = INVALID_PAGE;
 		}
 	}
 	PVR_ASSERT(eError != PVRSRV_OK);

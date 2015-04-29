@@ -77,38 +77,21 @@ PVRSRVBridgeDebugMiscSLCSetBypassState(IMG_UINT32 ui32DispatchTableEntry,
 					  PVRSRV_BRIDGE_OUT_DEBUGMISCSLCSETBYPASSSTATE *psDebugMiscSLCSetBypassStateOUT,
 					 CONNECTION_DATA *psConnection)
 {
-	IMG_HANDLE hDevNodeInt = NULL;
 
 
 
 
 
-
-
-				{
-					/* Look up the address from the handle */
-					psDebugMiscSLCSetBypassStateOUT->eError =
-						PVRSRVLookupHandle(psConnection->psHandleBase,
-											(void **) &hDevNodeInt,
-											psDebugMiscSLCSetBypassStateIN->hDevNode,
-											PVRSRV_HANDLE_TYPE_DEV_NODE);
-					if(psDebugMiscSLCSetBypassStateOUT->eError != PVRSRV_OK)
-					{
-						goto DebugMiscSLCSetBypassState_exit;
-					}
-				}
 
 
 	psDebugMiscSLCSetBypassStateOUT->eError =
-		PVRSRVDebugMiscSLCSetBypassStateKM(
-					hDevNodeInt,
+		PVRSRVDebugMiscSLCSetBypassStateKM(psConnection, OSGetDevData(psConnection),
 					psDebugMiscSLCSetBypassStateIN->ui32Flags,
 					psDebugMiscSLCSetBypassStateIN->bIsBypassed);
 
 
 
 
-DebugMiscSLCSetBypassState_exit:
 
 	return 0;
 }
@@ -119,37 +102,20 @@ PVRSRVBridgeRGXDebugMiscSetFWLog(IMG_UINT32 ui32DispatchTableEntry,
 					  PVRSRV_BRIDGE_OUT_RGXDEBUGMISCSETFWLOG *psRGXDebugMiscSetFWLogOUT,
 					 CONNECTION_DATA *psConnection)
 {
-	IMG_HANDLE hDevNodeInt = NULL;
 
 
 
 
 
-
-
-				{
-					/* Look up the address from the handle */
-					psRGXDebugMiscSetFWLogOUT->eError =
-						PVRSRVLookupHandle(psConnection->psHandleBase,
-											(void **) &hDevNodeInt,
-											psRGXDebugMiscSetFWLogIN->hDevNode,
-											PVRSRV_HANDLE_TYPE_DEV_NODE);
-					if(psRGXDebugMiscSetFWLogOUT->eError != PVRSRV_OK)
-					{
-						goto RGXDebugMiscSetFWLog_exit;
-					}
-				}
 
 
 	psRGXDebugMiscSetFWLogOUT->eError =
-		PVRSRVRGXDebugMiscSetFWLogKM(
-					hDevNodeInt,
+		PVRSRVRGXDebugMiscSetFWLogKM(psConnection, OSGetDevData(psConnection),
 					psRGXDebugMiscSetFWLogIN->ui32RGXFWLogType);
 
 
 
 
-RGXDebugMiscSetFWLog_exit:
 
 	return 0;
 }
@@ -160,36 +126,21 @@ PVRSRVBridgeRGXDebugMiscDumpFreelistPageList(IMG_UINT32 ui32DispatchTableEntry,
 					  PVRSRV_BRIDGE_OUT_RGXDEBUGMISCDUMPFREELISTPAGELIST *psRGXDebugMiscDumpFreelistPageListOUT,
 					 CONNECTION_DATA *psConnection)
 {
-	IMG_HANDLE hDevNodeInt = NULL;
+
+	PVR_UNREFERENCED_PARAMETER(psRGXDebugMiscDumpFreelistPageListIN);
 
 
 
 
-
-
-
-				{
-					/* Look up the address from the handle */
-					psRGXDebugMiscDumpFreelistPageListOUT->eError =
-						PVRSRVLookupHandle(psConnection->psHandleBase,
-											(void **) &hDevNodeInt,
-											psRGXDebugMiscDumpFreelistPageListIN->hDevNode,
-											PVRSRV_HANDLE_TYPE_DEV_NODE);
-					if(psRGXDebugMiscDumpFreelistPageListOUT->eError != PVRSRV_OK)
-					{
-						goto RGXDebugMiscDumpFreelistPageList_exit;
-					}
-				}
 
 
 	psRGXDebugMiscDumpFreelistPageListOUT->eError =
-		PVRSRVRGXDebugMiscDumpFreelistPageListKM(
-					hDevNodeInt);
+		PVRSRVRGXDebugMiscDumpFreelistPageListKM(psConnection, OSGetDevData(psConnection)
+					);
 
 
 
 
-RGXDebugMiscDumpFreelistPageList_exit:
 
 	return 0;
 }
@@ -200,7 +151,6 @@ PVRSRVBridgePhysmemImportSecBuf(IMG_UINT32 ui32DispatchTableEntry,
 					  PVRSRV_BRIDGE_OUT_PHYSMEMIMPORTSECBUF *psPhysmemImportSecBufOUT,
 					 CONNECTION_DATA *psConnection)
 {
-	IMG_HANDLE hDevNodeInt = NULL;
 	PMR * psPMRPtrInt = NULL;
 
 
@@ -209,23 +159,8 @@ PVRSRVBridgePhysmemImportSecBuf(IMG_UINT32 ui32DispatchTableEntry,
 
 
 
-				{
-					/* Look up the address from the handle */
-					psPhysmemImportSecBufOUT->eError =
-						PVRSRVLookupHandle(psConnection->psHandleBase,
-											(void **) &hDevNodeInt,
-											psPhysmemImportSecBufIN->hDevNode,
-											PVRSRV_HANDLE_TYPE_DEV_NODE);
-					if(psPhysmemImportSecBufOUT->eError != PVRSRV_OK)
-					{
-						goto PhysmemImportSecBuf_exit;
-					}
-				}
-
-
 	psPhysmemImportSecBufOUT->eError =
-		PhysmemNewTDSecureBufPMR(
-					hDevNodeInt,
+		PhysmemNewTDSecureBufPMR(psConnection, OSGetDevData(psConnection),
 					psPhysmemImportSecBufIN->uiSize,
 					psPhysmemImportSecBufIN->ui32Log2PageSize,
 					psPhysmemImportSecBufIN->uiFlags,

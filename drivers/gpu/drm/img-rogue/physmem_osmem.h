@@ -104,7 +104,8 @@ PhysmemNewTDMetaCodePMR(PVRSRV_DEVICE_NODE *psDevNode,
                         PMR **ppsPMRPtr);
 
 PVRSRV_ERROR
-PhysmemNewTDSecureBufPMR(PVRSRV_DEVICE_NODE *psDevNode,
+PhysmemNewTDSecureBufPMR(CONNECTION_DATA * psConnection,
+                         PVRSRV_DEVICE_NODE *psDevNode,
                          IMG_DEVMEM_SIZE_T uiSize,
                          IMG_UINT32 uiLog2PageSize,
                          PVRSRV_MEMALLOCFLAGS_T uiFlags,

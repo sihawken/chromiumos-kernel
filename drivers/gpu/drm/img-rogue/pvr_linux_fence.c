@@ -41,9 +41,6 @@ IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN
 CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 */ /**************************************************************************/
 
-#include <linux/version.h>
-
-#if (LINUX_VERSION_CODE >= KERNEL_VERSION(3,17,0))
 #include <linux/types.h>
 #include <linux/kernel.h>
 #include <linux/slab.h>
@@ -514,7 +511,8 @@ static void do_created_fence_work(struct work_struct *work)
 
 	if (sync)
 	{
-		ServerSyncCompletePassedFenceOp(sync);
+		/* Pass in a bogus value as we're not doing an update */
+		ServerSyncCompleteOp(sync, IMG_FALSE, UINT32_MAX);
 	}
 
 	if (destroy_context)
@@ -753,32 +751,3 @@ error:
 	pvr_linux_fence_deinit();
 	return ret;
 }
-#else	/* (LINUX_VERSION_CODE >= KERNEL_VERSION(3,17)) */
-int pvr_linux_create_fence_context(LINUX_FENCE_CONTEXT **psContext)
-{
-	return 0;
-}
-
-void pvr_linux_destroy_fence_context(LINUX_FENCE_CONTEXT *psContext, bool shared)
-{
-}
-
-int pvr_linux_fence_attach(LINUX_FENCE_CONTEXT *psContext, SERVER_SYNC_PRIMITIVE *psSync, struct reservation_object *resv)
-{
-	return 0;
-}
-
-int pvr_linux_fence_create(LINUX_FENCE_CONTEXT *psContext, SERVER_SYNC_PRIMITIVE *psSync)
-{
-	return 0;
-}
-
-void pvr_linux_fence_deinit(void)
-{
-}
-
-int pvr_linux_fence_init(void)
-{
-	return 0;
-}
-#endif	/* (LINUX_VERSION_CODE >= KERNEL_VERSION(3,17)) */

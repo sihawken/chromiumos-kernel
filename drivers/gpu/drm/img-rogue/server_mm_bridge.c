@@ -687,7 +687,6 @@ PVRSRVBridgeDevmemIntCtxCreate(IMG_UINT32 ui32DispatchTableEntry,
 	DEVMEMINT_CTX * psDevMemServerContextInt = NULL;
 	IMG_HANDLE hPrivDataInt = NULL;
 
-	PVR_UNREFERENCED_PARAMETER(psDevmemIntCtxCreateIN);
 
 
 	psDevmemIntCtxCreateOUT->hDevMemServerContext = NULL;
@@ -697,6 +696,7 @@ PVRSRVBridgeDevmemIntCtxCreate(IMG_UINT32 ui32DispatchTableEntry,
 
 	psDevmemIntCtxCreateOUT->eError =
 		DevmemIntCtxCreate(psConnection, OSGetDevData(psConnection),
+					psDevmemIntCtxCreateIN->bbKernelMemoryCtx,
 					&psDevMemServerContextInt,
 					&hPrivDataInt);
 	/* Exit early if bridged call fails */

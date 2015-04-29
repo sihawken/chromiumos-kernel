@@ -143,13 +143,13 @@ static void DeviceMemHistoryFmtHeader(IMG_CHAR szBuffer[PVR_MAX_DEBUG_MESSAGE_LE
 				"ABS NS");
 }
 
-static void DevicememHistoryPrintAll(OS_STATS_PRINTF_FUNC* pfnOSStatsPrintf)
+static void DevicememHistoryPrintAll(void *pvFilePtr, OS_STATS_PRINTF_FUNC* pfnOSStatsPrintf)
 {
 	IMG_CHAR szBuffer[PVR_MAX_DEBUG_MESSAGE_LEN];
 	IMG_UINT32 ui32Iter;
 
 	DeviceMemHistoryFmtHeader(szBuffer);
-	pfnOSStatsPrintf("%s\n", szBuffer);
+	pfnOSStatsPrintf(pvFilePtr, "%s\n", szBuffer);
 
 	for(ui32Iter = DECREMENT_WITH_WRAP(gsDevicememHistoryData.ui32Head, DEVICEMEM_HISTORY_ALLOCATION_HISTORY_LEN);
 			;
@@ -166,22 +166,21 @@ static void DevicememHistoryPrintAll(OS_STATS_PRINTF_FUNC* pfnOSStatsPrintf)
 		}
 
 		DeviceMemHistoryFmt(ui32Iter, szBuffer);
-		pfnOSStatsPrintf("%s\n", szBuffer);
+pfnOSStatsPrintf(pvFilePtr, "%s\n", szBuffer);
 
 		if(ui32Iter == gsDevicememHistoryData.ui32Head)
 		{
 			break;
 		}
 	}
-
-	pfnOSStatsPrintf("\nTimestamp reference: %013llu\n", OSClockns64());
+	pfnOSStatsPrintf(pvFilePtr, "\nTimestamp reference: %013llu\n", OSClockns64());
 }
 
-static void DevicememHistoryPrintAllWrapper(void *pvData, OS_STATS_PRINTF_FUNC* pfnOSStatsPrintf)
+static void DevicememHistoryPrintAllWrapper(void *pvFilePtr, void *pvData, OS_STATS_PRINTF_FUNC* pfnOSStatsPrintf)
 {
 	PVR_UNREFERENCED_PARAMETER(pvData);
 	DevicememHistoryLock();
-	DevicememHistoryPrintAll(pfnOSStatsPrintf);
+	DevicememHistoryPrintAll(pvFilePtr, pfnOSStatsPrintf);
 	DevicememHistoryUnlock();
 }
 
@@ -208,6 +207,8 @@ PVRSRV_ERROR DevicememHistoryInitKM(void)
 	gsDevicememHistoryData.pvStatsEntry = OSCreateStatisticEntry("devicemem_history",
 						NULL,
 						DevicememHistoryPrintAllWrapper,
+						NULL,
+						NULL,
 						NULL);
 
 	return PVRSRV_OK;
@@ -245,7 +246,7 @@ static PVRSRV_ERROR DevicememHistoryWrite(IMG_DEV_VIRTADDR sDevVAddr, size_t uiS
 
 	psAlloc->sDevVAddr = sDevVAddr;
 	psAlloc->uiSize = uiSize;
-	psAlloc->uiPID = OSGetCurrentProcessIDKM();
+	psAlloc->uiPID = OSGetCurrentProcessID();
 	OSStringNCopy(psAlloc->szString, szString, sizeof(psAlloc->szString));
 	psAlloc->szString[sizeof(psAlloc->szString) - 1] = '\0';
 	psAlloc->bAllocated = bAlloc;

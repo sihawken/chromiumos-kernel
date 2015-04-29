@@ -15,3 +15,8 @@ config DRM_POWERVR_ROGUE_DEBUG
 	default n
 	help
 	  Add additional debug features to the PowerVR Rogue driver.
+
+config DRM_POWERVR_ROGUE_MT8173E1
+	bool "Enable PowerVR Rogue for the MT8173E1"
+	depends on DRM_POWERVR_ROGUE
+	default n

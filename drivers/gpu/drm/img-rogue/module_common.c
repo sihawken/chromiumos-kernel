@@ -407,7 +407,7 @@ int PVRSRVCommonPrepare(void)
 		return -ENOMEM;
 	}
 
-#if defined(SUPPORT_DRM)
+#if defined(SUPPORT_DRM) && !defined(SUPPORT_DRM_EXT)
 	error = pvr_linux_fence_init();
 	if (error != 0)
 	{
@@ -433,7 +433,7 @@ void PVRSRVCommonCleanup(void)
 {
 	LinuxBridgeDeInit();
 
-#if defined(SUPPORT_DRM)
+#if defined(SUPPORT_DRM) && !defined(SUPPORT_DRM_EXT)
 	pvr_linux_fence_deinit();
 #endif
 

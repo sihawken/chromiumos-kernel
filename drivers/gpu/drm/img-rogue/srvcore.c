@@ -106,6 +106,7 @@ void BridgeDispatchTableStartOffsetsInit(void)
 	g_BridgeDispatchTableStartOffsets[PVRSRV_BRIDGE_VALIDATION] = PVRSRV_BRIDGE_VALIDATION_DISPATCH_FIRST;
 	g_BridgeDispatchTableStartOffsets[PVRSRV_BRIDGE_TUTILS] = PVRSRV_BRIDGE_TUTILS_DISPATCH_FIRST;
 	g_BridgeDispatchTableStartOffsets[PVRSRV_BRIDGE_DEVICEMEMHISTORY] = PVRSRV_BRIDGE_DEVICEMEMHISTORY_DISPATCH_FIRST;
+	g_BridgeDispatchTableStartOffsets[PVRSRV_BRIDGE_HTBUFFER] = PVRSRV_BRIDGE_HTBUFFER_DISPATCH_FIRST;
 #if defined(SUPPORT_RGX)
 	/* Need a gap here to start next entry at element 150 */
 	g_BridgeDispatchTableStartOffsets[PVRSRV_BRIDGE_RGXTQ] = PVRSRV_BRIDGE_RGXTQ_DISPATCH_FIRST;
@@ -384,11 +385,14 @@ PVRSRVDumpDebugInfoKM(IMG_UINT32 ui32VerbLevel)
 	PVRSRVGetDevClockSpeedKM
 */
 PVRSRV_ERROR
-PVRSRVGetDevClockSpeedKM(PVRSRV_DEVICE_NODE *psDeviceNode,
+PVRSRVGetDevClockSpeedKM(CONNECTION_DATA * psConnection,
+                         PVRSRV_DEVICE_NODE *psDeviceNode,
 						 IMG_PUINT32  pui32RGXClockSpeed)
 {
 	PVRSRV_ERROR eError = PVRSRV_OK;
 	PVR_ASSERT(psDeviceNode->pfnDeviceClockSpeed != NULL);
+
+	PVR_UNREFERENCED_PARAMETER(psConnection);
 
 	eError = psDeviceNode->pfnDeviceClockSpeed(psDeviceNode, pui32RGXClockSpeed);
 	if (eError != PVRSRV_OK)
@@ -447,11 +451,14 @@ DummyBW(IMG_UINT32 ui32DispatchTableEntry,
 	PVRSRVSoftResetKM
 */
 PVRSRV_ERROR
-PVRSRVSoftResetKM(PVRSRV_DEVICE_NODE *psDeviceNode,
+PVRSRVSoftResetKM(CONNECTION_DATA * psConnection,
+                  PVRSRV_DEVICE_NODE *psDeviceNode,
                   IMG_UINT64 ui64ResetValue1,
                   IMG_UINT64 ui64ResetValue2)
 {
 	PVRSRV_ERROR eError = PVRSRV_OK;
+
+	PVR_UNREFERENCED_PARAMETER(psConnection);
 
 	if ((psDeviceNode == NULL) || (psDeviceNode->pfnSoftReset == NULL))
 	{
@@ -624,8 +631,8 @@ _SetDispatchTableEntry(IMG_UINT32 ui32BridgeGroup,
 PVRSRV_ERROR
 PVRSRVInitSrvDisconnectKM(CONNECTION_DATA *psConnection,
                           PVRSRV_DEVICE_NODE * psDeviceNode,
-							IMG_BOOL bInitSuccesful,
-							IMG_UINT32 ui32ClientBuildOptions)
+                          IMG_BOOL bInitSuccesful,
+                          IMG_UINT32 ui32ClientBuildOptions)
 {
 	PVRSRV_ERROR eError;
 
@@ -648,7 +655,7 @@ PVRSRVInitSrvDisconnectKM(CONNECTION_DATA *psConnection,
 }
 
 IMG_INT BridgedDispatchKM(CONNECTION_DATA * psConnection,
-					  PVRSRV_BRIDGE_PACKAGE   * psBridgePackageKM)
+                          PVRSRV_BRIDGE_PACKAGE   * psBridgePackageKM)
 {
 
 	void       * psBridgeIn;

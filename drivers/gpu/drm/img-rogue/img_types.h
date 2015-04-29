@@ -76,9 +76,6 @@ extern "C" {
 	#error C99 support not set up for this build
 #endif
 
-/* number of bits in the units returned by sizeof */
-#define IMG_CHAR_BIT CHAR_BIT
-
 typedef unsigned int	IMG_UINT,	*IMG_PUINT;
 typedef int				IMG_INT,	*IMG_PINT;
 
@@ -136,6 +133,7 @@ typedef	enum tag_img_bool
 } IMG_BOOL, *IMG_PBOOL;
 typedef IMG_BOOL const* IMG_PCBOOL;
 
+#if !defined(LINUX)
 typedef void            IMG_VOID, *IMG_PVOID;
 typedef IMG_VOID const* IMG_PCVOID;
 
@@ -143,6 +141,8 @@ typedef uintptr_t		IMG_UINTPTR_T;
 typedef size_t			IMG_SIZE_T;
 
 #define IMG_SIZE_T_MAX	SIZE_MAX
+#define IMG_NULL		NULL
+#endif
 
 #if defined(_MSC_VER)
 #define IMG_SIZE_FMTSPEC  "%Iu"
@@ -152,9 +152,14 @@ typedef size_t			IMG_SIZE_T;
 #define IMG_SIZE_FMTSPECX "%zx"
 #endif
 
-typedef void           *IMG_HANDLE;
+#if defined(LINUX) && defined(__KERNEL__)
+/* prints the function name when used with printk */
+#define IMG_PFN_FMTSPEC "%pf"
+#else
+#define IMG_PFN_FMTSPEC "%p"
+#endif
 
-#define IMG_NULL        NULL
+typedef void           *IMG_HANDLE;
 
 /* services/stream ID */
 typedef IMG_UINT64      IMG_SID;
@@ -272,7 +277,7 @@ typedef struct _IMG_RECT_
 	IMG_INT32	y0;
 	IMG_INT32	x1;
 	IMG_INT32	y1;
-}IMG_RECT;
+}IMG_RECT, *PIMG_RECT;
 
 typedef struct _IMG_RECT_16_
 {
@@ -280,7 +285,15 @@ typedef struct _IMG_RECT_16_
 	IMG_INT16	y0;
 	IMG_INT16	x1;
 	IMG_INT16	y1;
-}IMG_RECT_16;
+}IMG_RECT_16, *PIMG_RECT_16;
+
+typedef struct _IMG_RECT_32_
+{
+	IMG_FLOAT	x0;
+	IMG_FLOAT	y0;
+	IMG_FLOAT	x1;
+	IMG_FLOAT	y1;
+} IMG_RECT_F32, *PIMG_RECT_F32;
 
 #if defined (__cplusplus)
 }

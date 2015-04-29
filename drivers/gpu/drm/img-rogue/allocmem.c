@@ -326,7 +326,7 @@ IMG_INTERNAL void OSFreeMem(void *pvMem)
 #endif
 
 
-IMG_INTERNAL void *OSAllocMemstatMem(IMG_UINT32 ui32Size)
+IMG_INTERNAL void *OSAllocMemNoStats(IMG_UINT32 ui32Size)
 {
 	void *pvRet = NULL;
 
@@ -342,7 +342,7 @@ IMG_INTERNAL void *OSAllocMemstatMem(IMG_UINT32 ui32Size)
 	return pvRet;
 }
 
-IMG_INTERNAL void *OSAllocMemstatZMem(IMG_UINT32 ui32Size)
+IMG_INTERNAL void *OSAllocZMemNoStats(IMG_UINT32 ui32Size)
 {
 	void *pvRet = NULL;
 
@@ -358,7 +358,7 @@ IMG_INTERNAL void *OSAllocMemstatZMem(IMG_UINT32 ui32Size)
 	return pvRet;
 }
 
-IMG_INTERNAL void OSFreeMemstatMem(void *pvMem)
+IMG_INTERNAL void OSFreeMemNoStats(void *pvMem)
 {
 	if (pvMem != NULL)
 	{
