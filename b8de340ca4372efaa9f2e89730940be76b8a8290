@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "d0d99e70_6622b224",
+        "filename": "drivers/power/bq27x00_battery.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1114394
+      },
+      "writtenOn": "2015-04-29T09:36:24Z",
+      "side": 1,
+      "message": "read it from ec is better, otherwise we need modify 2 places once we change a new battery.",
+      "parentUuid": "f0f222e5_16ce8834",
+      "range": {
+        "startLine": 86,
+        "startChar": 8,
+        "endLine": 86,
+        "endChar": 36
+      },
+      "revId": "b8de340ca4372efaa9f2e89730940be76b8a8290",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "52192e71_3c8a151a",
         "filename": "drivers/power/bq27x00_battery.c",
         "patchSetId": 1
