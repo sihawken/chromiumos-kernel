@@ -334,11 +334,15 @@ void getnstimeofday(struct timespec *ts)
 }
 EXPORT_SYMBOL(getnstimeofday);
 
+int ktime_working;
+
 ktime_t ktime_get(void)
 {
 	struct timekeeper *tk = &timekeeper;
 	unsigned int seq;
 	s64 secs, nsecs;
+
+	ktime_working = 1;
 
 	WARN_ON(timekeeping_suspended);
 

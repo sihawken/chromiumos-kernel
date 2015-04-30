@@ -1488,6 +1488,9 @@ static size_t cont_print_text(char *text, size_t size)
 	return textlen;
 }
 
+int longest_print;
+extern int ktime_working;
+
 asmlinkage int vprintk_emit(int facility, int level,
 			    const char *dict, size_t dictlen,
 			    const char *fmt, va_list args)
@@ -1500,12 +1503,18 @@ asmlinkage int vprintk_emit(int facility, int level,
 	unsigned long flags;
 	int this_cpu;
 	int printed_len = 0;
+	int kt;
+	ktime_t start_ktime;
+	int time_took;
 
 	boot_delay_msec(level);
 	printk_delay();
 
 	/* This stops the holder of console_sem just where we want him */
 	local_irq_save(flags);
+	kt = ktime_working;
+	if (kt)
+		start_ktime = ktime_get();
 	this_cpu = smp_processor_id();
 
 	/*
@@ -1632,6 +1641,14 @@ asmlinkage int vprintk_emit(int facility, int level,
 
 	lockdep_on();
 out_restore_irqs:
+	if (kt) {
+		time_took = (int) ktime_to_us(ktime_sub(ktime_get(), start_ktime));
+		if (time_took > longest_print) {
+			longest_print = time_took;
+			trace_printk("Longest now %d\n", time_took);
+		}
+	}
+
 	local_irq_restore(flags);
 
 	return printed_len;
