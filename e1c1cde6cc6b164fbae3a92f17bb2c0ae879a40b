@@ -34,6 +34,24 @@
       "revId": "e1c1cde6cc6b164fbae3a92f17bb2c0ae879a40b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "300cbaed_099bbe73",
+        "filename": "arch/x86/kernel/cpu/perf_event_intel_uncore.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 3863,
+      "author": {
+        "id": 1000329
+      },
+      "writtenOn": "2015-04-30T22:44:15Z",
+      "side": 1,
+      "message": "Actually, the one that\u0027s been checked in has the correct order:\nhttp://git.kernel.org/cgit/linux/kernel/git/torvalds/linux.git/commit/?id\u003db9e1ab6d4c0582cad97699285a6b3cf992251b00",
+      "parentUuid": "70f8f2fa_3c151b74",
+      "revId": "e1c1cde6cc6b164fbae3a92f17bb2c0ae879a40b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
