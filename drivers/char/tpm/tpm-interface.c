@@ -390,6 +390,7 @@ ssize_t tpm_transmit(struct tpm_chip *chip, const char *buf,
 		return -E2BIG;
 	}
 
+	dev_info("sending command 0x%x, size %d\n", ordinal, count)
 	mutex_lock(&chip->tpm_mutex);
 
 	rc = chip->ops->send(chip, (u8 *) buf, count);
@@ -431,6 +432,7 @@ out_recv:
 			"tpm_transmit: tpm_recv: error %zd\n", rc);
 out:
 	mutex_unlock(&chip->tpm_mutex);
+	dev_info("response code 0x%x\n", be32_to_cpu(*((__be32 *) (buf + 6)));
 	return rc;
 }
 
