@@ -1540,7 +1540,7 @@ int mmc_set_signal_voltage(struct mmc_host *host, int signal_voltage, u32 ocr)
 	}
 
 	/* Keep clock gated for at least 5 ms */
-	mmc_delay(5);
+	mmc_delay(10); /* 10ms for weak CMD pulls */
 	host->ios.clock = clock;
 	mmc_set_ios(host);
 
