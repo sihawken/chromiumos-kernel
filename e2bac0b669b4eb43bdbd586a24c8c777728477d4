@@ -22,6 +22,30 @@
       "revId": "e2bac0b669b4eb43bdbd586a24c8c777728477d4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f06142bc_96c0bd9a",
+        "filename": "chromeos/config/armel/common.config",
+        "patchSetId": 1
+      },
+      "lineNbr": 438,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2015-05-02T05:34:48Z",
+      "side": 1,
+      "message": "nope, I really want host1x disabled, which is why I did that work to convert tegra drm to use nvhost instead. The space removal is a typo.",
+      "parentUuid": "504a0e43_fbbd63c8",
+      "range": {
+        "startLine": 438,
+        "startChar": 28,
+        "endLine": 438,
+        "endChar": 31
+      },
+      "revId": "e2bac0b669b4eb43bdbd586a24c8c777728477d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
