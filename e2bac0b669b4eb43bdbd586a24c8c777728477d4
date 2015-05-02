@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "504a0e43_fbbd63c8",
+        "filename": "chromeos/config/armel/common.config",
+        "patchSetId": 1
+      },
+      "lineNbr": 438,
+      "author": {
+        "id": 1001537
+      },
+      "writtenOn": "2015-05-02T05:22:29Z",
+      "side": 1,
+      "message": "nit: did you mean to set CONFIG_TEGRA_HOST1X\u003dy? it seems this line is just deleting a space",
+      "range": {
+        "startLine": 438,
+        "startChar": 28,
+        "endLine": 438,
+        "endChar": 31
+      },
+      "revId": "e2bac0b669b4eb43bdbd586a24c8c777728477d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
