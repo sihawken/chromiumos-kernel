@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "102df676_bdd75374",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1000298
+      },
+      "writtenOn": "2015-05-04T23:34:19Z",
+      "side": 1,
+      "message": "You should mention that you\u0027re adding a new flag and new members that may override mdiv as well.",
+      "revId": "5b88bd45f7f8c17beaedecad9f90967bb8a1456b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d026fe9b_7a1c01ec",
+        "filename": "drivers/clk/tegra/clk.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 240,
+      "author": {
+        "id": 1000298
+      },
+      "writtenOn": "2015-05-04T23:34:19Z",
+      "side": 1,
+      "message": "vco_out is unused and unrelated to this change?",
+      "range": {
+        "startLine": 240,
+        "startChar": 1,
+        "endLine": 240,
+        "endChar": 15
+      },
+      "revId": "5b88bd45f7f8c17beaedecad9f90967bb8a1456b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "102df676_fde8ebab",
+        "filename": "drivers/clk/tegra/clk.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 247,
+      "author": {
+        "id": 1000298
+      },
+      "writtenOn": "2015-05-04T23:34:19Z",
+      "side": 1,
+      "message": "Add kerneldoc for new members.",
+      "range": {
+        "startLine": 240,
+        "startChar": 0,
+        "endLine": 247,
+        "endChar": 2
+      },
+      "revId": "5b88bd45f7f8c17beaedecad9f90967bb8a1456b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
