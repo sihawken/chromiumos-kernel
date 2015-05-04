@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "105fb6fa_6987ca13",
+        "filename": "arch/arm/boot/dts/rk3288-thea-rev0.dts",
+        "patchSetId": 1
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2015-05-04T20:44:44Z",
+      "side": 1,
+      "message": "If we are not dual-sourcing the touchscreen then pin control should go into touchscreen node, not to i2c bus.",
+      "range": {
+        "startLine": 58,
+        "startChar": 0,
+        "endLine": 59,
+        "endChar": 48
+      },
+      "revId": "0dc9611a9dd4f9e396861bcbe0a82b52f2ea4d8a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
