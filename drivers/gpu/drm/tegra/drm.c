@@ -1162,6 +1162,7 @@ static const struct of_device_id host1x_drm_subdevs[] = {
 	{ .compatible = "nvidia,tegra210-nvjpg", },
 	{ .compatible = "nvidia,tegra210-nvdec", },
 	{ .compatible = "nvidia,tegra210-isp", },
+	{ .compatible = "nvidia,tegra210-vi", },
 	{ /* sentinel */ }
 };
 
@@ -1223,8 +1224,14 @@ static int __init host1x_drm_init(void)
 	if (err < 0)
 		goto unregister_nvdec;
 
+	err = platform_driver_register(&tegra_vi_driver);
+	if (err < 0)
+		goto unregister_isp;
+
 	return 0;
 
+unregister_isp:
+	platform_driver_unregister(&tegra_isp_driver);
 unregister_nvdec:
 	platform_driver_unregister(&tegra_nvdec_driver);
 unregister_flcn:
@@ -1251,6 +1258,7 @@ module_init(host1x_drm_init);
 
 static void __exit host1x_drm_exit(void)
 {
+	platform_driver_unregister(&tegra_vi_driver);
 	platform_driver_unregister(&tegra_isp_driver);
 	platform_driver_unregister(&tegra_nvdec_driver);
 	platform_driver_unregister(&tegra_flcn_driver);
