@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "b038aab1_7378b8bc",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1114394
+      },
+      "writtenOn": "2015-05-05T01:15:39Z",
+      "side": 1,
+      "message": "I copy from \u003chttps://chromium-review.googlesource.com/#/c/226754/\u003e, and someone who has this Japanese keyboard did it for me.",
+      "parentUuid": "b0734a93_1bcdc3b4",
+      "range": {
+        "startLine": 12,
+        "startChar": 0,
+        "endLine": 25,
+        "endChar": 37
+      },
+      "revId": "f956f411239559c24325ab93672685ce3cd36c58",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "504a0e43_61ee2005",
         "filename": "arch/arm/boot/dts/cros-ec-keyboard.dtsi",
         "patchSetId": 1
@@ -36,6 +60,24 @@
       "writtenOn": "2015-05-04T15:20:17Z",
       "side": 1,
       "message": "nit: all other hex codes in this table are lower case, can you be consistent?",
+      "revId": "f956f411239559c24325ab93672685ce3cd36c58",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d03d1ea0_14cd9cb4",
+        "filename": "arch/arm/boot/dts/cros-ec-keyboard.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1114394
+      },
+      "writtenOn": "2015-05-05T01:15:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "504a0e43_61ee2005",
       "revId": "f956f411239559c24325ab93672685ce3cd36c58",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -59,6 +101,24 @@
     },
     {
       "key": {
+        "uuid": "b038aab1_93436474",
+        "filename": "arch/arm/boot/dts/cros-ec-keyboard.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1114394
+      },
+      "writtenOn": "2015-05-05T01:15:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b0734a93_fbc72793",
+      "revId": "f956f411239559c24325ab93672685ce3cd36c58",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "706d52b3_5662b287",
         "filename": "arch/arm/boot/dts/cros-ec-keyboard.dtsi",
         "patchSetId": 1
@@ -70,6 +130,24 @@
       "writtenOn": "2015-05-04T15:20:17Z",
       "side": 1,
       "message": "here too",
+      "revId": "f956f411239559c24325ab93672685ce3cd36c58",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d03d1ea0_34ca989d",
+        "filename": "arch/arm/boot/dts/cros-ec-keyboard.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1114394
+      },
+      "writtenOn": "2015-05-05T01:15:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "706d52b3_5662b287",
       "revId": "f956f411239559c24325ab93672685ce3cd36c58",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
