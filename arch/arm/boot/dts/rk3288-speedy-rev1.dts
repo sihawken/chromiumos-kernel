@@ -15,6 +15,12 @@
 		     "google,veyron", "rockchip,rk3288";
 };
 
+
+&usb_otg {
+	dr_mode = "otg";
+	status = "okay";
+};
+
 &pinctrl {
 	edp {
 		/*
