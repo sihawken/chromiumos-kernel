@@ -52,6 +52,11 @@
 	pinctrl-0 = <&vcc50_hdmi_en>;
 };
 
+&usb_otg {
+       dr_mode = "otg";
+       status = "okay";
+};
+
 &pinctrl {
 	hdmi {
 		vcc50_hdmi_en: vcc50-hdmi-en {
