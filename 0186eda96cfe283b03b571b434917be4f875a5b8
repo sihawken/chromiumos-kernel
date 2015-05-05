@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6d19f971_79d2df88",
+        "filename": "arch/arm/boot/dts/rk3288-thea-rev0.dts",
+        "patchSetId": 2
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2015-05-05T22:46:51Z",
+      "side": 1,
+      "message": "Sorry I did not notice this in the 1st review: with Elan you do not need to keep the regulator on in suspend, the driver will power up the regulators as needed.",
+      "revId": "0186eda96cfe283b03b571b434917be4f875a5b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
