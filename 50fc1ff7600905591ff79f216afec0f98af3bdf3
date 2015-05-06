@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4d36f5df_35aebae7",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2015-05-06T23:45:34Z",
+      "side": 1,
+      "message": "How is this working on jerry, mighty, etc?",
+      "range": {
+        "startLine": 14,
+        "startChar": 66,
+        "endLine": 14,
+        "endChar": 75
+      },
+      "revId": "50fc1ff7600905591ff79f216afec0f98af3bdf3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2d39c1d0_74a7a636",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2015-05-06T23:45:34Z",
+      "side": 1,
+      "message": "Do we want to merge this back to M43?  If so, a bug will be handy...",
+      "range": {
+        "startLine": 16,
+        "startChar": 4,
+        "endLine": 16,
+        "endChar": 8
+      },
+      "revId": "50fc1ff7600905591ff79f216afec0f98af3bdf3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
