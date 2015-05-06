@@ -16,6 +16,24 @@
       "revId": "0186eda96cfe283b03b571b434917be4f875a5b8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ed42494b_8f1d5591",
+        "filename": "arch/arm/boot/dts/rk3288-thea-rev0.dts",
+        "patchSetId": 2
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1113139
+      },
+      "writtenOn": "2015-05-06T00:43:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6d19f971_79d2df88",
+      "revId": "0186eda96cfe283b03b571b434917be4f875a5b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
