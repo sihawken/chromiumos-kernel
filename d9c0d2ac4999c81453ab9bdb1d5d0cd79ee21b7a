@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4d8435cc_0cb29877",
+        "filename": "arch/arm/boot/dts/rk3288-veyron.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 519,
+      "author": {
+        "id": 1113904
+      },
+      "writtenOn": "2015-05-06T23:55:15Z",
+      "side": 0,
+      "message": "Why is this called pwr_key_h when it\u0027s active low?\n\nAt least on brain: when i press the button, this signal goes low, but the dts claims it\u0027s high everywhere (yet still works).",
+      "range": {
+        "startLine": 519,
+        "startChar": 2,
+        "endLine": 519,
+        "endChar": 11
+      },
+      "revId": "d9c0d2ac4999c81453ab9bdb1d5d0cd79ee21b7a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
