@@ -1,0 +1,153 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6d2e5992_8b766dcf",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_edp_reg.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 312,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-05-06T02:27:31Z",
+      "side": 1,
+      "message": "I think this entire switch statement is unnecessary.  msg-\u003erequest already has the 4-bit command you want to program into AUX_CH_CTL_1:\n\n  val \u003d msg-\u003erequest;",
+      "range": {
+        "startLine": 312,
+        "startChar": 1,
+        "endLine": 312,
+        "endChar": 7
+      },
+      "revId": "101fc6ae24fbf85f0ad33ec55ee06656d09c515e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8d338df4_ec8aab1b",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_edp_reg.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 343,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-05-06T02:27:31Z",
+      "side": 1,
+      "message": "This patch would be easier to review if you split it in two:\n (1) refactor the switch statement\n (2) fix error handling",
+      "range": {
+        "startLine": 335,
+        "startChar": 0,
+        "endLine": 343,
+        "endChar": 31
+      },
+      "revId": "101fc6ae24fbf85f0ad33ec55ee06656d09c515e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ed42494b_cf87dd13",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_edp_reg.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 383,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-05-06T02:27:31Z",
+      "side": 1,
+      "message": "I guess it is safe to just ignore the error interrupt if we are checking AUX_STATUS_MASK?",
+      "range": {
+        "startLine": 383,
+        "startChar": 5,
+        "endLine": 383,
+        "endChar": 18
+      },
+      "revId": "101fc6ae24fbf85f0ad33ec55ee06656d09c515e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6d2e5992_0b44bd78",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_edp_reg.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 395,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-05-06T02:27:31Z",
+      "side": 1,
+      "message": "remove this blank line.",
+      "revId": "101fc6ae24fbf85f0ad33ec55ee06656d09c515e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6d2e5992_abab6981",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_edp_reg.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 397,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-05-06T02:27:31Z",
+      "side": 1,
+      "message": "Exit early on error:\n\n if (msg-\u003ereply !\u003d\n     (DP_AUX_NATIVE_REPLY_ACK | DP_AUX_I2C_REPLY_ACK))\n   return 0;",
+      "revId": "101fc6ae24fbf85f0ad33ec55ee06656d09c515e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ed42494b_ef2ce195",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_edp_reg.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 400,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-05-06T02:27:31Z",
+      "side": 1,
+      "message": "Combine these:\n\n  if (msg-\u003esize \u003e 0 \u0026\u0026 (msg-\u003erequest \u0026 DP_AUX_I2C_READ)) {\n    ...\n  }",
+      "range": {
+        "startLine": 399,
+        "startChar": 0,
+        "endLine": 400,
+        "endChar": 39
+      },
+      "revId": "101fc6ae24fbf85f0ad33ec55ee06656d09c515e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6d2e5992_0b327d20",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_edp_reg.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 416,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-05-06T02:27:31Z",
+      "side": 1,
+      "message": "FYI: I think kernel style is to use { } for a one-line else clause if the \"if\" clause uses them, so:\n\n  } else {\n    ret \u003d 0;\n  }",
+      "range": {
+        "startLine": 415,
+        "startChar": 0,
+        "endLine": 416,
+        "endChar": 10
+      },
+      "revId": "101fc6ae24fbf85f0ad33ec55ee06656d09c515e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
