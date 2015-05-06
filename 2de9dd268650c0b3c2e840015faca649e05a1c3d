@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "ed42494b_2fb8a9d6",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_edp_reg.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 281,
+      "author": {
+        "id": 1113139
+      },
+      "writtenOn": "2015-05-06T01:27:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8316fefe_549a8cba",
+      "range": {
+        "startLine": 281,
+        "startChar": 1,
+        "endLine": 281,
+        "endChar": 7
+      },
+      "revId": "2de9dd268650c0b3c2e840015faca649e05a1c3d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8316fefe_749d08b1",
         "filename": "drivers/gpu/drm/rockchip/rockchip_edp_reg.c",
         "patchSetId": 4
@@ -36,6 +60,30 @@
       "writtenOn": "2015-04-08T10:35:03Z",
       "side": 1,
       "message": "How do you know this?\n\nIs this still needed with proper AUX/I2C ACK/NAK handling?",
+      "range": {
+        "startLine": 311,
+        "startChar": 1,
+        "endLine": 311,
+        "endChar": 43
+      },
+      "revId": "2de9dd268650c0b3c2e840015faca649e05a1c3d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6d2e5992_cbfa35b5",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_edp_reg.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 311,
+      "author": {
+        "id": 1113139
+      },
+      "writtenOn": "2015-05-06T01:27:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8316fefe_749d08b1",
       "range": {
         "startLine": 311,
         "startChar": 1,
@@ -88,6 +136,24 @@
     },
     {
       "key": {
+        "uuid": "6d2e5992_ab07e94a",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_edp_reg.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 384,
+      "author": {
+        "id": 1113139
+      },
+      "writtenOn": "2015-05-06T01:27:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8316fefe_d48dfc83",
+      "revId": "2de9dd268650c0b3c2e840015faca649e05a1c3d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a31782fa_55e44c4f",
         "filename": "drivers/gpu/drm/rockchip/rockchip_edp_reg.c",
         "patchSetId": 4
@@ -99,6 +165,30 @@
       "writtenOn": "2015-04-08T10:35:03Z",
       "side": 1,
       "message": "(1) || not |\n(2) val \u0026 AUX_STATUS_MASK is sufficient, so:\n\n  if ((val \u0026 AUX_STATUS_MASK) || (val \u0026 AUX_BUSY)) {",
+      "range": {
+        "startLine": 387,
+        "startChar": 36,
+        "endLine": 387,
+        "endChar": 37
+      },
+      "revId": "2de9dd268650c0b3c2e840015faca649e05a1c3d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ed42494b_0fbde5c6",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_edp_reg.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 387,
+      "author": {
+        "id": 1113139
+      },
+      "writtenOn": "2015-05-06T01:27:09Z",
+      "side": 1,
+      "message": "if we use addressonly, the status will keep busy, so delete busy status",
+      "parentUuid": "a31782fa_55e44c4f",
       "range": {
         "startLine": 387,
         "startChar": 36,
@@ -157,6 +247,30 @@
     },
     {
       "key": {
+        "uuid": "ed42494b_efa181a5",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_edp_reg.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 415,
+      "author": {
+        "id": 1113139
+      },
+      "writtenOn": "2015-05-06T01:27:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "63110a09_96354a0e",
+      "range": {
+        "startLine": 395,
+        "startChar": 0,
+        "endLine": 415,
+        "endChar": 2
+      },
+      "revId": "2de9dd268650c0b3c2e840015faca649e05a1c3d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8316fefe_34a390f5",
         "filename": "drivers/gpu/drm/rockchip/rockchip_edp_reg.c",
         "patchSetId": 4
@@ -168,6 +282,30 @@
       "writtenOn": "2015-04-08T10:35:03Z",
       "side": 1,
       "message": "You can just combine these three conditions into one if and save an indent-level.",
+      "range": {
+        "startLine": 418,
+        "startChar": 0,
+        "endLine": 419,
+        "endChar": 39
+      },
+      "revId": "2de9dd268650c0b3c2e840015faca649e05a1c3d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8d338df4_4c4adf88",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_edp_reg.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 419,
+      "author": {
+        "id": 1113139
+      },
+      "writtenOn": "2015-05-06T01:27:09Z",
+      "side": 1,
+      "message": "as you say, we need else to set ret \u003d 0.",
+      "parentUuid": "8316fefe_34a390f5",
       "range": {
         "startLine": 418,
         "startChar": 0,
