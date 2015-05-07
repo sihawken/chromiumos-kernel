@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4d36f5df_9860fdb6",
+        "filename": "arch/arm/boot/dts/rk3288-veyron.dtsi",
+        "patchSetId": 2
+      },
+      "lineNbr": 519,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2015-05-07T04:34:58Z",
+      "side": 1,
+      "message": "* On pinky rev2 schematic calls this pwr_key_h.  It also has an external pull down on it.  I guess we changed it after pinky rev 2 and didn\u0027t update this?  Should we try to keep pinky rev 2 working, or should we kill that DTS?\n* Let\u0027s understand what\u0027s happening right now.  I\u0027m concerned that we\u0027re calling this active high but it\u0027s active low but it\u0027s working (??).  What does \"evtest\" say?  What about if you change it in the keyboard section to be \"active low\"?",
+      "range": {
+        "startLine": 519,
+        "startChar": 2,
+        "endLine": 519,
+        "endChar": 11
+      },
+      "revId": "c7f5bbf5872a68349a00b018a28564b7f295bc8d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
