@@ -190,11 +190,11 @@ static int rk3288_suspend_enter(suspend_state_t state)
 
 	local_fiq_disable();
 
-	rk3288_slp_mode_set(level);
+// 	rk3288_slp_mode_set(level);
 
 	cpu_suspend(0, rockchip_lpmode_enter);
 
-	rk3288_slp_mode_set_resume(level);
+// 	rk3288_slp_mode_set_resume(level);
 
 	local_fiq_enable();
 

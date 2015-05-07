@@ -308,7 +308,7 @@ static int __maybe_unused dwc2_resume(struct device *dev)
 }
 
 static const struct dev_pm_ops dwc2_dev_pm_ops = {
-	SET_SYSTEM_SLEEP_PM_OPS(dwc2_suspend, dwc2_resume)
+	//SET_SYSTEM_SLEEP_PM_OPS(dwc2_suspend, dwc2_resume)
 };
 
 static struct platform_driver dwc2_platform_driver = {
