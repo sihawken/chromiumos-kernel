@@ -510,11 +510,27 @@ static ssize_t elan_sysfs_update_fw(struct device *dev,
 	int error;
 	const u8 *fw_signature;
 	static const u8 signature[] = {0xAA, 0x55, 0xCC, 0x33, 0xFF, 0xFF};
+	char fw_name[MAX_FW_NAME_LEN], fallback_fw_name[MAX_FW_NAME_LEN];
+	char product_id_buf[MAX_PRODUCT_ID_LEN];
+	ssize_t fw_name_len, product_id_len;
 
-	error = request_firmware(&fw, ETP_FW_NAME, dev);
+	/* First try loading the firmware with the product id appended. */
+	product_id_len = elan_sysfs_read_product_id(dev, NULL, product_id_buf);
+	product_id_buf[product_id_len - 1] = '\0';                                 // Possibly no -1?
+	sprintf(fw_name, "%s_%s.%s", ETP_FW_BASENAME, product_id_buf,
+		ETP_FW_EXTENSION);
+	error = request_firmware(&fw, fw_name, dev);
+
+	/* If that failed, fallback for backward compatibility. */
 	if (error) {
-		dev_err(dev, "cannot load firmware %s: %d\n",
-			ETP_FW_NAME, error);
+		sprintf(fallback_fw_name, "%s.%s", ETP_FW_BASENAME,
+			ETP_FW_EXTENSION);
+		error = request_firmware(&fw, fallback_fw_name, dev);
+	}
+
+	if (error) {
+		dev_err(dev, "cannot load firmware '%s' or '%s': %d\n",
+			fw_name, fallback_fw_name, error);
 		return error;
 	}
 
