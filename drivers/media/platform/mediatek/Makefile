@@ -9,7 +9,7 @@ obj-$(CONFIG_VIDEO_MEDIATEK_VCODEC) += mtk_vcodec_intr.o \
 
 ccflags-$(CONFIG_VIDEO_MEDIATEK_VCODEC) += -Werror
 
-obj-$(CONFIG_VIDEO_MEDIATEK_VCODEC) += common/ vp8_enc/ h264_enc/
+obj-$(CONFIG_VIDEO_MEDIATEK_VCODEC) += common/ vp8_enc/ h264_enc/ h264_dec/
 
 ccflags-y += -I$(srctree)/drivers/media/platform/mediatek/include
 
