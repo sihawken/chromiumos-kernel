@@ -641,6 +641,18 @@
 			clocks = <&apmixedsys CLK_APMIXED_TVDPLL>;
 		};
 
+		pwm0: pwm@1401e000 {
+			compatible = "mediatek,mt8173-disp-pwm";
+			reg = <0 0x1401e000 0 0x1000>;
+			#pwm-cells = <2>;
+			clocks = <&topckgen CLK_TOP_PWM_SEL>,
+				 <&mmsys CLK_MM_DISP_PWM0MM>,
+				 <&mmsys CLK_MM_DISP_PWM026M>;
+			clock-names = "pwm_sel",
+				      "mm_disp_pwm0mm",
+				      "mm_disp_pwm026m";
+		};
+
 		larb0: larb@14021000 {
 			compatible = "mediatek,mt8173-smi-larb";
 			reg = <0 0x14021000 0 0x1000>;
@@ -717,4 +729,3 @@
 		};
 	};
 };
-
