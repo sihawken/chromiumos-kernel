@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8d338df4_66c372dd",
+        "filename": "Documentation/devicetree/bindings/usb/mt65xx-u3phy.txt",
+        "patchSetId": 7
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-05-09T04:43:23Z",
+      "side": 1,
+      "message": "These are now:\n CLK_",
+      "range": {
+        "startLine": 25,
+        "startChar": 19,
+        "endLine": 25,
+        "endChar": 30
+      },
+      "revId": "d2faf5e93ac17dd43b2ae52de9ece9cce2863ef8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
