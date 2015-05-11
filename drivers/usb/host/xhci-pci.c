@@ -23,6 +23,7 @@
 #include <linux/pci.h>
 #include <linux/slab.h>
 #include <linux/module.h>
+#include <linux/suspend.h>
 
 #include "xhci.h"
 #include "xhci-trace.h"
@@ -180,6 +181,28 @@ static int xhci_pci_setup(struct usb_hcd *hcd)
 	return retval;
 }
 
+
+static int xhci_power_event(struct notifier_block *this, unsigned long event,
+                           void *ptr) {
+
+	struct xhci_hcd *xhci = container_of(this, struct xhci_hcd, pm_notify);
+
+	switch (event) {
+	case PM_HIBERNATION_PREPARE:
+	case PM_SUSPEND_PREPARE:
+		xhci->suspend_in_progress = true;
+		break;
+	case PM_POST_SUSPEND:
+	case PM_POST_HIBERNATION:
+	case PM_POST_RESTORE:
+		xhci->suspend_in_progress = false;
+		break;
+	}
+
+	return NOTIFY_DONE;
+}
+
+
 /*
  * We need to register our own PCI probe function (instead of the USB core's
  * function) in order to create a second roothub under xHCI.
@@ -230,6 +253,9 @@ static int xhci_pci_probe(struct pci_dev *dev, const struct pci_device_id *id)
 	if (xhci->quirks & XHCI_LPM_SUPPORT)
 		hcd_to_bus(xhci->shared_hcd)->root_hub->lpm_capable = 1;
 
+	xhci->pm_notify.notifier_call = xhci_power_event;
+	register_pm_notifier(&xhci->pm_notify);
+
 	return 0;
 
 put_usb3_hcd:
@@ -248,6 +274,7 @@ static void xhci_pci_remove(struct pci_dev *dev)
 		usb_remove_hcd(xhci->shared_hcd);
 		usb_put_hcd(xhci->shared_hcd);
 	}
+	unregister_pm_notifier(&xhci->pm_notify);
 	usb_hcd_pci_remove(dev);
 
 	/* Workaround for spurious wakeups at shutdown with HSW */
