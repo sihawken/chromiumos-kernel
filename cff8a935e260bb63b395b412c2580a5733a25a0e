@@ -16,6 +16,24 @@
       "revId": "cff8a935e260bb63b395b412c2580a5733a25a0e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4d36f5df_6c7b57ee",
+        "filename": "drivers/soc/tegra/fuse/speedo-tegra210.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 1128402
+      },
+      "writtenOn": "2015-05-11T18:50:39Z",
+      "side": 1,
+      "message": "In theory, no.",
+      "parentUuid": "2d70e1c2_4714ed78",
+      "revId": "cff8a935e260bb63b395b412c2580a5733a25a0e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
