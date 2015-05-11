@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8d338df4_b67625cf",
+        "filename": "drivers/gpu/drm/img-rogue/mt8173/mt8173_mfgsys.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-05-11T12:14:17Z",
+      "side": 1,
+      "message": "So ... I think this why we cannot reboot with the gpu driver enabled on chromeos-3.18.\n\nIs there a future patch that fixes this?",
+      "range": {
+        "startLine": 85,
+        "startChar": 1,
+        "endLine": 85,
+        "endChar": 18
+      },
+      "revId": "0e103135ddda4fcffc9fbaf24eac7e7d1c5ed26b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
