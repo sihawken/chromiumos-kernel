@@ -55,6 +55,24 @@
     },
     {
       "key": {
+        "uuid": "4d599572_a36c0804",
+        "filename": "drivers/usb/host/xhci-pci.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 193,
+      "author": {
+        "id": 1002143
+      },
+      "writtenOn": "2015-05-12T19:26:31Z",
+      "side": 1,
+      "message": "I am pinging Rafael. But the comment on this global variable, tells that it should be removed. So relying on this and using at one more place is not a good idea for maintainability. At the same time we can have a common handler for suspend notifiers who do similar thing in many drivers, to reduce the code size, but that is different topic.\n\n/*\n 23  * Temporary export for the deadlock workaround in ata_scsi_hotplug().\n 24  * Remove once the hack becomes unnecessary.\n 25  */\n 26 EXPORT_SYMBOL_GPL(pm_freezing);",
+      "parentUuid": "6d4819a1_3ee12519",
+      "revId": "09a4b0a6df30415011d9bd1473c535bec591a617",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "cd43c57f_048b3aef",
         "filename": "drivers/usb/host/xhci-pci.c",
         "patchSetId": 1
@@ -102,6 +120,24 @@
       "side": 1,
       "message": "It\u0027s still quite possible that the controller needs to be runtime resumed and then suspended differently. Our Tegra driver in the 3.10 kernel does that, for example. In that case we\u0027ve just put a pm_runtime_get_sync() straight into its suspend method. (The runtime suspend part of that driver hasn\u0027t been upstreamed yet so I don\u0027t know if the implementation is going to change, but the principle that the controller needs to be resumed is probably going to stay.)",
       "parentUuid": "6d4819a1_fbc18f9f",
+      "revId": "09a4b0a6df30415011d9bd1473c535bec591a617",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8d4d4db1_5f750f77",
+        "filename": "drivers/usb/host/xhci-pci.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 257,
+      "author": {
+        "id": 1002143
+      },
+      "writtenOn": "2015-05-12T19:26:31Z",
+      "side": 1,
+      "message": "One option is to move to xhci.c/xhci_gen_setup().",
+      "parentUuid": "4d599572_c09ad2e9",
       "revId": "09a4b0a6df30415011d9bd1473c535bec591a617",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
