@@ -33,6 +33,23 @@
       "revId": "09a4b0a6df30415011d9bd1473c535bec591a617",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ad3e91ea_43beda47",
+        "filename": "drivers/usb/host/xhci.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1053,
+      "author": {
+        "id": 1002133
+      },
+      "writtenOn": "2015-05-12T00:25:36Z",
+      "side": 1,
+      "message": "Oh, also... why the ||? Doesn\u0027t this replace the purpose of \"xhci: Fix runtime suspended xhci from blocking system suspend\" completely? I think you can remove the readl() and the STS_EINT check now.",
+      "revId": "09a4b0a6df30415011d9bd1473c535bec591a617",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
