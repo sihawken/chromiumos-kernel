@@ -15,6 +15,7 @@
 #include <linux/kernel.h>
 #include <drm/drm.h>
 #include <drm/drmP.h>
+#include <drm/drm_atomic_helper.h>
 #include <drm/drm_fb_helper.h>
 #include <drm/drm_crtc_helper.h>
 
@@ -164,9 +165,81 @@ static void rockchip_drm_output_poll_changed(struct drm_device *dev)
 	drm_fb_helper_hotplug_event(fb_helper);
 }
 
+static void rockchip_drm_atomic_complete(struct rockchip_drm_private *private,
+					 struct drm_atomic_state *state)
+{
+	struct drm_device *drm = private->drm;
+
+	/*
+	 * Everything below can be run asynchronously without the need to grab
+	 * any modeset locks at all under one condition: It must be guaranteed
+	 * that the asynchronous work has either been cancelled (if the driver
+	 * supports it, which at least requires that the framebuffers get
+	 * cleaned up with drm_atomic_helper_cleanup_planes()) or completed
+	 * before the new state gets committed on the software side with
+	 * drm_atomic_helper_swap_state().
+	 *
+	 * This scheme allows new atomic state updates to be prepared and
+	 * checked in parallel to the asynchronous completion of the previous
+	 * update. Which is important since compositors need to figure out the
+	 * composition of the next frame right after having submitted the
+	 * current layout.
+	 */
+
+	drm_atomic_helper_commit_modeset_disables(drm, state);
+	drm_atomic_helper_commit_planes(drm, state);
+	drm_atomic_helper_commit_modeset_enables(drm, state);
+
+	drm_atomic_helper_wait_for_vblanks(drm, state);
+
+	drm_atomic_helper_cleanup_planes(drm, state);
+	drm_atomic_state_free(state);
+}
+
+void rockchip_drm_atomic_work(struct work_struct *work)
+{
+	struct rockchip_drm_private *private = container_of(work,
+				struct rockchip_drm_private, commit_work);
+
+	rockchip_drm_atomic_complete(private, private->commit_state);
+}
+
+static void rockchip_drm_atomic_schedule(struct rockchip_drm_private *private,
+					 struct drm_atomic_state *state)
+{
+	private->commit_state = state;
+	schedule_work(&private->commit_work);
+}
+
+static int rockchip_drm_atomic_commit(struct drm_device *dev,
+				      struct drm_atomic_state *state, bool async)
+{
+	struct rockchip_drm_private *private = dev->dev_private;
+	int err;
+
+	err = drm_atomic_helper_prepare_planes(dev, state);
+	if (err)
+		return err;
+
+	mutex_lock(&private->commit_lock);
+	flush_work(&private->commit_work);
+
+	drm_atomic_helper_swap_state(dev, state);
+
+	if (async)
+		rockchip_drm_atomic_schedule(private, state);
+	else
+		rockchip_drm_atomic_complete(private, state);
+
+	mutex_unlock(&private->commit_lock);
+	return 0;
+}
+
 static const struct drm_mode_config_funcs rockchip_drm_mode_config_funcs = {
 	.fb_create = rockchip_user_fb_create,
 	.output_poll_changed = rockchip_drm_output_poll_changed,
+	.atomic_check = drm_atomic_helper_check,
+	.atomic_commit = rockchip_drm_atomic_commit,
 };
 
 struct drm_framebuffer *

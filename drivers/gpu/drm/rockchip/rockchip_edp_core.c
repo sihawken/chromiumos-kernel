@@ -16,6 +16,7 @@
 #include <drm/drm_crtc_helper.h>
 #include <drm/drm_panel.h>
 #include <drm/drm_of.h>
+#include <drm/drm_atomic_helper.h>
 #include <drm/drm_dp_helper.h>
 
 #include <linux/component.h>
@@ -443,55 +444,6 @@ static void rockchip_edp_wait_hpd(struct rockchip_edp_device *edp)
 		dev_warn(edp->dev, "eDP HPD forced but still not detected!\n");
 }
 
-static void rockchip_edp_poweron(struct drm_encoder *encoder)
-{
-	struct rockchip_edp_device *edp = encoder_to_edp(encoder);
-	int ret;
-
-	if (edp->dpms_mode == DRM_MODE_DPMS_ON)
-		return;
-
-	if (edp->panel)
-		drm_panel_prepare(edp->panel);
-
-	ret = rockchip_edp_clk_enable(edp);
-	if (ret < 0) {
-		dev_err(edp->dev, "cannot enable edp clk %d\n", ret);
-		return;
-	}
-
-	ret = rockchip_edp_pre_init(edp);
-	if (ret < 0) {
-		dev_err(edp->dev, "edp pre init fail %d\n", ret);
-		return;
-	}
-
-	rockchip_edp_wait_hpd(edp);
-	rockchip_edp_lt_init(edp);
-	rockchip_edp_commit(encoder);
-
-	if (edp->panel)
-		drm_panel_enable(edp->panel);
-}
-
-static void rockchip_edp_poweroff(struct drm_encoder *encoder)
-{
-	struct rockchip_edp_device *edp = encoder_to_edp(encoder);
-
-	if (edp->dpms_mode == DRM_MODE_DPMS_OFF)
-		return;
-
-	if (edp->panel)
-		drm_panel_disable(edp->panel);
-
-	rockchip_edp_reset(edp);
-	rockchip_edp_analog_power_ctr(edp, 0);
-	rockchip_edp_clk_disable(edp);
-
-	if (edp->panel)
-		drm_panel_unprepare(edp->panel);
-}
-
 static enum drm_connector_status
 rockchip_connector_detect(struct drm_connector *connector, bool force)
 {
@@ -505,10 +457,13 @@ static void rockchip_connector_destroy(struct drm_connector *connector)
 }
 
 static struct drm_connector_funcs rockchip_connector_funcs = {
-	.dpms = drm_helper_connector_dpms,
+	.dpms = drm_atomic_helper_connector_dpms,
 	.detect = rockchip_connector_detect,
 	.fill_modes = drm_helper_probe_single_connector_modes,
 	.destroy = rockchip_connector_destroy,
+	.reset = drm_atomic_helper_connector_reset,
+	.atomic_duplicate_state = drm_atomic_helper_connector_duplicate_state,
+	.atomic_destroy_state = drm_atomic_helper_connector_destroy_state,
 };
 
 static int rockchip_connector_get_modes(struct drm_connector *connector)
@@ -532,30 +487,6 @@ static struct drm_connector_helper_funcs rockchip_connector_helper_funcs = {
 	.best_encoder = rockchip_connector_best_encoder,
 };
 
-static void rockchip_drm_encoder_dpms(struct drm_encoder *encoder,
-								int mode)
-{
-	struct rockchip_edp_device *edp = encoder_to_edp(encoder);
-
-	if (edp->dpms_mode == mode)
-		return;
-
-	switch (mode) {
-	case DRM_MODE_DPMS_ON:
-		rockchip_edp_poweron(encoder);
-		break;
-	case DRM_MODE_DPMS_STANDBY:
-	case DRM_MODE_DPMS_SUSPEND:
-	case DRM_MODE_DPMS_OFF:
-		rockchip_edp_poweroff(encoder);
-		break;
-	default:
-		break;
-	}
-
-	edp->dpms_mode = mode;
-}
-
 static bool
 rockchip_drm_encoder_mode_fixup(struct drm_encoder *encoder,
 				const struct drm_display_mode *mode,
@@ -569,15 +500,10 @@ static void rockchip_drm_encoder_mode_set(struct drm_encoder *encoder,
 					  struct drm_display_mode *adjusted)
 {
 	struct rockchip_edp_device *edp = encoder_to_edp(encoder);
-
-	memcpy(&edp->mode, adjusted, sizeof(*mode));
-}
-
-static void rockchip_drm_encoder_prepare(struct drm_encoder *encoder)
-{
-	struct rockchip_edp_device *edp = encoder_to_edp(encoder);
 	u32 val;
 	int ret;
+
+	memcpy(&edp->mode, adjusted, sizeof(*mode));
 
 	ret = rockchip_drm_crtc_mode_config(encoder->crtc,
 					    edp->connector.connector_type,
@@ -606,22 +532,63 @@ static void rockchip_drm_encoder_prepare(struct drm_encoder *encoder)
 	}
 }
 
-static void rockchip_drm_encoder_commit(struct drm_encoder *encoder)
+static void rockchip_drm_encoder_enable(struct drm_encoder *encoder)
 {
-	rockchip_drm_encoder_dpms(encoder, DRM_MODE_DPMS_ON);
+	struct rockchip_edp_device *edp = encoder_to_edp(encoder);
+	int ret;
+
+	if (edp->dpms_mode == DRM_MODE_DPMS_ON)
+		return;
+
+	if (edp->panel)
+		drm_panel_prepare(edp->panel);
+
+	ret = rockchip_edp_clk_enable(edp);
+	if (ret < 0) {
+		dev_err(edp->dev, "cannot enable edp clk %d\n", ret);
+		return;
+	}
+
+	ret = rockchip_edp_pre_init(edp);
+	if (ret < 0) {
+		dev_err(edp->dev, "edp pre init fail %d\n", ret);
+		return;
+	}
+
+	rockchip_edp_wait_hpd(edp);
+	rockchip_edp_lt_init(edp);
+	rockchip_edp_commit(encoder);
+
+	if (edp->panel)
+		drm_panel_enable(edp->panel);
+
+	edp->dpms_mode = DRM_MODE_DPMS_ON;
 }
 
 static void rockchip_drm_encoder_disable(struct drm_encoder *encoder)
 {
-	rockchip_drm_encoder_dpms(encoder, DRM_MODE_DPMS_OFF);
+	struct rockchip_edp_device *edp = encoder_to_edp(encoder);
+
+	if (edp->dpms_mode == DRM_MODE_DPMS_OFF)
+		return;
+
+	if (edp->panel)
+		drm_panel_disable(edp->panel);
+
+	rockchip_edp_reset(edp);
+	rockchip_edp_analog_power_ctr(edp, 0);
+	rockchip_edp_clk_disable(edp);
+
+	if (edp->panel)
+		drm_panel_unprepare(edp->panel);
+
+	edp->dpms_mode = DRM_MODE_DPMS_OFF;
 }
 
 static struct drm_encoder_helper_funcs rockchip_encoder_helper_funcs = {
-	.dpms = rockchip_drm_encoder_dpms,
 	.mode_fixup = rockchip_drm_encoder_mode_fixup,
 	.mode_set = rockchip_drm_encoder_mode_set,
-	.prepare = rockchip_drm_encoder_prepare,
-	.commit = rockchip_drm_encoder_commit,
+	.enable = rockchip_drm_encoder_enable,
 	.disable = rockchip_drm_encoder_disable,
 };
 
@@ -795,7 +762,7 @@ static void rockchip_edp_unbind(struct device *dev, struct device *master,
 	if (edp->panel)
 		drm_panel_detach(edp->panel);
 
-	rockchip_drm_encoder_dpms(encoder, DRM_MODE_DPMS_OFF);
+	rockchip_drm_encoder_disable(encoder);
 	encoder->funcs->destroy(encoder);
 	drm_connector_unregister(&edp->connector);
 	drm_connector_cleanup(&edp->connector);

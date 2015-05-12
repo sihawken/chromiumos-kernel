@@ -17,10 +17,13 @@
 #ifndef _ROCKCHIP_DRM_DRV_H
 #define _ROCKCHIP_DRM_DRV_H
 
+#include <drm/drm_atomic.h>
 #include <drm/drm_fb_helper.h>
 
 #include <linux/module.h>
 #include <linux/component.h>
+#include <linux/mutex.h>
+#include <linux/workqueue.h>
 
 #define ROCKCHIP_MAX_FB_BUFFER	3
 #define ROCKCHIP_MAX_CONNECTOR	2
@@ -47,12 +50,16 @@ struct rockchip_drm_file_private {
  * @cpu_fence_seqno: fence sequence number
  */
 struct rockchip_drm_private {
+	struct drm_device *drm;
 	struct drm_fb_helper fbdev_helper;
 	struct drm_gem_object *fbdev_bo;
 #ifdef CONFIG_DRM_DMA_SYNC
 	unsigned int cpu_fence_context;
 	atomic_t cpu_fence_seqno;
 #endif
+	struct work_struct commit_work;
+	struct mutex commit_lock;
+	struct drm_atomic_state *commit_state;
 };
 
 int rockchip_drm_encoder_get_mux_id(struct device_node *node,

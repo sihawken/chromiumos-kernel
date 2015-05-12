@@ -14,10 +14,10 @@
 
 #include <drm/drm.h>
 #include <drm/drmP.h>
+#include <drm/drm_atomic_helper.h>
 #include <drm/drm_crtc.h>
 #include <drm/drm_crtc_helper.h>
 #include <drm/drm_plane_helper.h>
-#include <drm/drm_sync_helper.h>
 
 #include <linux/clk.h>
 #include <linux/component.h>
@@ -46,13 +46,13 @@
 #define __REG_SET_RELAXED(x, off, mask, shift, v) \
 		vop_mask_write_relaxed(x, off, (mask) << shift, (v) << shift)
 #define __REG_SET_NORMAL(x, off, mask, shift, v) \
-		vop_mask_write(x, off, (mask) << shift, (v) << shift)
+	vop_mask_write(x, off, (mask) << shift, (v) << shift)
 
 #define REG_SET(x, base, reg, v, mode) \
-		__REG_SET_##mode(x, base + reg.offset, reg.mask, reg.shift, v)
+	__REG_SET_##mode(x, base + reg.offset, reg.mask, reg.shift, v)
 
 #define VOP_WIN_SET(x, win, name, v) \
-		REG_SET(x, win->base, win->phy->name, v, RELAXED)
+	REG_SET(x, win->base, win->phy->name, v, RELAXED)
 #define VOP_CTRL_SET(x, name, v) \
 		REG_SET(x, 0, (x)->data->ctrl->name, v, NORMAL)
 
@@ -65,30 +65,28 @@
 #define to_vop(x) container_of(x, struct vop, crtc)
 #define to_vop_win(x) container_of(x, struct vop_win, base)
 
+struct vop_plane_state {
+	struct drm_plane_state base;
+
+	uint32_t dsp_info;
+	uint32_t dsp_st;
+	dma_addr_t yrgb_mst;
+	bool enable;
+};
+
+static inline struct vop_plane_state *
+to_vop_plane_state(struct drm_plane_state *state)
+{
+	if (!state)
+		return NULL;
+
+	return container_of(state, struct vop_plane_state, base);
+}
+
 struct vop_win {
 	struct drm_plane base;
 	const struct vop_win_data *data;
 	struct vop *vop;
-
-	struct drm_framebuffer *front_fb;
-
-	bool pending;
-	struct drm_framebuffer *pending_fb; /* NULL for pending win disable */
-	dma_addr_t pending_yrgb_mst;
-	uint32_t pending_dsp_st;
-	uint32_t pending_dsp_info;
-	struct drm_pending_vblank_event *pending_event;
-	struct completion completion;
-
-#ifdef CONFIG_DRM_DMA_SYNC
-	unsigned fence_context;
-	atomic_t fence_seqno;
-	struct fence *fence;
-	struct drm_reservation_cb rcb;
-
-	struct fence *pending_fence;
-	bool pending_needs_vblank;
-#endif
 };
 
 struct vop {
@@ -109,6 +107,7 @@ struct vop {
 
 	ktime_t vop_isr_ktime;
 	u64 vblank_time;
+	struct drm_pending_vblank_event *event;
 
 	uint32_t *regsbak;
 	void __iomem *regs;
@@ -520,9 +519,6 @@ static void vop_enable(struct drm_crtc *crtc)
 	struct vop *vop = to_vop(crtc);
 	int ret;
 
-	if (vop->is_enabled)
-		return;
-
 	ret = pm_runtime_get_sync(vop->dev);
 	if (ret < 0) {
 		dev_err(vop->dev, "failed to get pm runtime: %d\n", ret);
@@ -564,15 +560,9 @@ static void vop_enable(struct drm_crtc *crtc)
 	 */
 	vop->is_enabled = true;
 
-	spin_lock(&vop->reg_lock);
-
-	VOP_CTRL_SET(vop, standby, 0);
-
-	spin_unlock(&vop->reg_lock);
-
 	enable_irq(vop->irq);
 
-	drm_vblank_on(vop->drm_dev, vop->pipe);
+	drm_crtc_vblank_on(crtc);
 
 	rockchip_dmc_get(&vop->dmc_nb);
 
@@ -589,21 +579,9 @@ err_disable_hclk:
 static void vop_disable(struct drm_crtc *crtc)
 {
 	struct vop *vop = to_vop(crtc);
-	int i;
-
-	if (!vop->is_enabled)
-		return;
-
-	/* Wait for any pending page_flip/mode_set/disable to complete */
-	for (i = 0; i < vop->data->win_size; i++) {
-		struct vop_win *vop_win = &vop->win[i];
-
-		wait_for_completion(&vop_win->completion);
-		complete(&vop_win->completion);
-	}
 
 	rockchip_dmc_put(&vop->dmc_nb);
-	drm_vblank_off(crtc->dev, vop->pipe);
+	drm_crtc_vblank_off(crtc);
 
 	/*
 	 * Vop standby will take effect at end of current frame,
@@ -627,8 +605,6 @@ static void vop_disable(struct drm_crtc *crtc)
 
 	disable_irq(vop->irq);
 
-	vop->is_enabled = false;
-
 	/*
 	 * vop standby complete, so iommu detach is safe.
 	 */
@@ -638,108 +614,40 @@ static void vop_disable(struct drm_crtc *crtc)
 	clk_disable(vop->aclk);
 	clk_disable(vop->hclk);
 	pm_runtime_put(vop->dev);
+
+	vop->is_enabled = false;
 }
 
-/*
- * We only track pending updates that require some action in the vblank irq.
- * That is, updates that do at least one of the following:
- *  - send a vblank event
- *  - disable front_fb
- *  - change enabled front fb
- *
- * We do not queue updates that:
- *  - keep the same fb (e.g., cursor moves)
- *  - enable a disabled window (NULL -> fb)
- * This function should be only called after wait for vop_win completion.
- */
-static bool vop_win_update_needs_vblank(struct vop_win *vop_win,
-					struct drm_framebuffer *fb,
-					struct drm_pending_vblank_event *event)
+static void vop_win_update_commit(struct vop_win *vop_win)
 {
-	return event || (vop_win->front_fb && vop_win->front_fb != fb);
-}
-
-/*
- * We only need to wait for other owners of dma buffer if it exists
- * and it has synchronization object and if we do not already own
- * this buffer.
- * This function should be only called after wait for vop_win completion.
- */
-static bool vop_win_update_needs_sync(struct vop_win *vop_win,
-				      struct drm_framebuffer *fb,
-				      struct dma_buf *dma_buf)
-{
-	return (fb && fb != vop_win->front_fb) && (dma_buf && dma_buf->resv);
-}
-
-static void vop_win_update(struct vop_win *vop_win)
-{
-	struct vop *vop = vop_win->vop;
-	struct drm_crtc *crtc = &vop->crtc;
-	struct drm_device *drm = crtc->dev;
-	unsigned long flags;
-
-	DRM_DEBUG_KMS("[PLANE:%u] [FB:%d->%d] update\n",
-		      vop_win->base.base.id,
-		      vop_win->front_fb ? vop_win->front_fb->base.id : -1,
-		      vop_win->pending_fb ? vop_win->pending_fb->base.id : -1);
-
-	if (vop_win->pending_event) {
-		spin_lock_irqsave(&drm->event_lock, flags);
-		drm_send_vblank_event(drm, vop->pipe, vop_win->pending_event);
-		spin_unlock_irqrestore(&drm->event_lock, flags);
-		vop_win->pending_event = NULL;
-	}
-
-	if (vop_win->front_fb)
-		drm_framebuffer_unreference(vop_win->front_fb);
-#ifdef CONFIG_DRM_DMA_SYNC
-	if (vop_win->pending_fence ||
-	    vop_win->front_fb != vop_win->pending_fb) {
-		drm_fence_signal_and_put(&vop_win->fence);
-		vop_win->fence = vop_win->pending_fence;
-		vop_win->pending_fence = NULL;
-	}
-#endif
-	vop_win->front_fb = vop_win->pending_fb;
-	vop_win->pending_fb = NULL;
-}
-
-static void vop_win_update_commit(struct vop_win *vop_win, bool needs_vblank)
-{
+	struct drm_plane *plane = &vop_win->base;
+	struct drm_plane_state *state = plane->state;
+	struct vop_plane_state *vop_state = to_vop_plane_state(state);
 	const struct vop_win_data *win = vop_win->data;
+	struct drm_framebuffer *fb = state->fb;
 	struct vop *vop = vop_win->vop;
-	struct drm_framebuffer *fb = vop_win->pending_fb;
 	uint32_t val;
-	unsigned int y_vir_stride;
-	enum vop_data_format format;
-	bool is_alpha;
-	bool rb_swap;
+	unsigned int y_vir_stride = 0;
+	enum vop_data_format format = 0;
+	bool is_alpha = false;
+	bool rb_swap = false;
 
-	is_alpha = is_alpha_support(fb->pixel_format);
-	rb_swap = has_rb_swapped(fb->pixel_format);
-	format = vop_convert_format(fb->pixel_format);
-	y_vir_stride = fb->pitches[0] / (fb->bits_per_pixel >> 3);
-
-	if (needs_vblank) {
-		smp_wmb(); /* make sure all pending_* writes are complete */
-		vop_win->pending = true;
-	} else
-		vop_win_update(vop_win);
+	if (fb) {
+		is_alpha = is_alpha_support(fb->pixel_format);
+		rb_swap = has_rb_swapped(fb->pixel_format);
+		format = vop_convert_format(fb->pixel_format);
+		y_vir_stride = fb->pitches[0] / (fb->bits_per_pixel >> 3);
+	}
 
 	spin_lock(&vop->reg_lock);
 
 	VOP_WIN_SET(vop, win, format, format);
 	VOP_WIN_SET(vop, win, yrgb_vir, y_vir_stride);
-	VOP_WIN_SET(vop, win, yrgb_mst, vop_win->pending_yrgb_mst);
-	VOP_WIN_SET(vop, win, act_info, vop_win->pending_dsp_info);
-	VOP_WIN_SET(vop, win, dsp_info, vop_win->pending_dsp_info);
-	VOP_WIN_SET(vop, win, dsp_st, vop_win->pending_dsp_st);
+	VOP_WIN_SET(vop, win, yrgb_mst, vop_state->yrgb_mst);
+	VOP_WIN_SET(vop, win, act_info, vop_state->dsp_info);
+	VOP_WIN_SET(vop, win, dsp_info, vop_state->dsp_info);
+	VOP_WIN_SET(vop, win, dsp_st, vop_state->dsp_st);
 	VOP_WIN_SET(vop, win, rb_swap, rb_swap);
-
-	/* this completion doesn't need to protect the pending_* vars anymore */
-	if (!needs_vblank)
-		complete(&vop_win->completion);
 
 	if (is_alpha) {
 		VOP_WIN_SET(vop, win, dst_alpha_ctl,
@@ -754,277 +662,175 @@ static void vop_win_update_commit(struct vop_win *vop_win, bool needs_vblank)
 		VOP_WIN_SET(vop, win, src_alpha_ctl, SRC_ALPHA_EN(0));
 	}
 
-	VOP_WIN_SET(vop, win, enable, 1);
+	VOP_WIN_SET(vop, win, enable, vop_state->enable);
 
-	vop_cfg_done(vop);
 	spin_unlock(&vop->reg_lock);
 }
 
-#ifdef CONFIG_DRM_DMA_SYNC
-static void vop_win_update_cb(struct drm_reservation_cb *rcb, void *params)
+static void vop_plane_destroy(struct drm_plane *plane)
 {
-	struct vop_win *vop_win = params;
-	bool needs_vblank = vop_win->pending_needs_vblank;
-
-	vop_win->pending_needs_vblank = false;
-	vop_win_update_commit(vop_win, needs_vblank);
+	drm_plane_helper_disable(plane);
+	drm_plane_cleanup(plane);
 }
 
-static int vop_win_update_sync(struct vop_win *vop_win,
-			       struct reservation_object *resv,
-			       bool needs_vblank)
+static struct drm_plane_state *
+vop_plane_atomic_duplicate_state(struct drm_plane *plane)
 {
-	struct fence *fence;
-	int ret;
+	struct vop_plane_state *vop_state;
+	struct vop_plane_state *old_vop_state;
 
-	BUG_ON(vop_win->pending_fence);
+	if (WARN_ON(!plane->state))
+		return NULL;
 
-	vop_win->pending_needs_vblank = needs_vblank;
-	ww_mutex_lock(&resv->lock, NULL);
-	ret = reservation_object_reserve_shared(resv);
-	if (ret < 0) {
-		DRM_ERROR("Reserving space for shared fence failed: %d.\n",
-			ret);
-		goto err_mutex;
-	}
-	fence = drm_sw_fence_new(vop_win->fence_context,
-				 atomic_add_return(1, &vop_win->fence_seqno));
-	if (IS_ERR(fence)) {
-		ret = PTR_ERR(fence);
-		DRM_ERROR("Failed to create fence: %d.\n", ret);
-		goto err_mutex;
-	}
-	vop_win->pending_fence = fence;
-	drm_reservation_cb_init(&vop_win->rcb, vop_win_update_cb, vop_win);
-	ret = drm_reservation_cb_add(&vop_win->rcb, resv, false);
-	if (ret < 0) {
-		DRM_ERROR("Adding reservation to callback failed: %d.\n", ret);
-		goto err_fence;
-	}
-	drm_reservation_cb_done(&vop_win->rcb);
-	reservation_object_add_shared_fence(resv, vop_win->pending_fence);
-	ww_mutex_unlock(&resv->lock);
-	return 0;
-err_fence:
-	fence_put(vop_win->pending_fence);
-	vop_win->pending_fence = NULL;
-err_mutex:
-	ww_mutex_unlock(&resv->lock);
+	old_vop_state = to_vop_plane_state(plane->state);
+	vop_state = kmemdup(old_vop_state, sizeof(*old_vop_state), GFP_KERNEL);
 
-	return ret;
+	if (vop_state && vop_state->base.fb)
+		drm_framebuffer_reference(vop_state->base.fb);
+
+	return &vop_state->base;
 }
-#else
-static int vop_win_update_sync(struct vop_win *vop_win,
-			       struct reservation_object *resv,
-			       bool needs_vblank)
-{
-	vop_win_update_commit(vop_win, needs_vblank);
-	return 0;
-}
-#endif /* CONFIG_DRM_DMA_SYNC */
 
-static int vop_update_plane_event(struct drm_plane *plane,
-				  struct drm_crtc *crtc,
-				  struct drm_framebuffer *fb, int crtc_x,
-				  int crtc_y, unsigned int crtc_w,
-				  unsigned int crtc_h, uint32_t src_x,
-				  uint32_t src_y, uint32_t src_w,
-				  uint32_t src_h,
-				  struct drm_pending_vblank_event *event)
+static void vop_plane_atomic_destroy_state(struct drm_plane *plane,
+					   struct drm_plane_state *state)
 {
-	struct vop_win *vop_win = to_vop_win(plane);
-	struct vop *vop = to_vop(crtc);
-	struct drm_gem_object *obj;
+	struct vop_plane_state *vop_state = to_vop_plane_state(state);
+
+	if (state->fb)
+		drm_framebuffer_unreference(state->fb);
+
+	kfree(vop_state);
+}
+
+void vop_plane_reset(struct drm_plane *plane)
+{
+	struct vop_plane_state *vop_state = to_vop_plane_state(plane->state);
+
+	if (plane->state && plane->state->fb)
+		drm_framebuffer_unreference(plane->state->fb);
+
+	kfree(vop_state);
+	vop_state = kzalloc(sizeof(*vop_state), GFP_KERNEL);
+	plane->state = &vop_state->base;
+
+	if (plane->state)
+		plane->state->plane = plane;
+}
+
+static const struct drm_plane_funcs vop_plane_funcs = {
+	.update_plane = drm_atomic_helper_update_plane,
+	.disable_plane = drm_atomic_helper_disable_plane,
+	.destroy = vop_plane_destroy,
+	.reset = vop_plane_reset,
+	.atomic_duplicate_state = vop_plane_atomic_duplicate_state,
+	.atomic_destroy_state = vop_plane_atomic_destroy_state,
+};
+
+static int vop_plane_atomic_check(struct drm_plane *plane,
+				  struct drm_plane_state *state)
+{
+	struct vop_plane_state *vop_state = to_vop_plane_state(state);
+	struct drm_framebuffer *fb = state->fb;
 	struct rockchip_gem_object *rk_obj;
+	struct drm_crtc_state *crtc_state;
 	enum vop_data_format format;
-	unsigned long offset;
+	struct drm_gem_object *obj;
 	unsigned int actual_w;
 	unsigned int actual_h;
+	unsigned long offset;
 	unsigned int dsp_stx;
 	unsigned int dsp_sty;
-	dma_addr_t yrgb_mst;
-	uint32_t dsp_st;
-	uint32_t dsp_info;
 	bool visible;
-	bool needs_vblank;
 	int ret;
 	struct drm_rect dest = {
-		.x1 = crtc_x,
-		.y1 = crtc_y,
-		.x2 = crtc_x + crtc_w,
-		.y2 = crtc_y + crtc_h,
+		.x1 = state->crtc_x,
+		.y1 = state->crtc_y,
+		.x2 = state->crtc_x + state->crtc_w,
+		.y2 = state->crtc_y + state->crtc_h,
 	};
 	struct drm_rect src = {
 		/* 16.16 fixed point */
-		.x1 = src_x,
-		.y1 = src_y,
-		.x2 = src_x + src_w,
-		.y2 = src_y + src_h,
+		.x1 = state->src_x,
+		.y1 = state->src_y,
+		.x2 = state->src_x + state->src_w,
+		.y2 = state->src_y + state->src_h,
 	};
-	const struct drm_rect clip = {
-		.x2 = crtc->mode.hdisplay,
-		.y2 = crtc->mode.vdisplay,
-	};
-	bool can_position = plane->type != DRM_PLANE_TYPE_PRIMARY;
+	struct drm_rect clip = { 0, };
 
-	ret = drm_plane_helper_check_update(plane, crtc, fb,
+	if (!state->crtc)
+		return 0;
+
+	crtc_state = drm_atomic_get_crtc_state(state->state, state->crtc);
+	if (IS_ERR(crtc_state))
+		return PTR_ERR(crtc_state);
+
+	clip.x2 = crtc_state->mode.hdisplay;
+	clip.y2 = crtc_state->mode.vdisplay;
+
+	ret = drm_plane_helper_check_update(plane, state->crtc, fb,
 					    &src, &dest, &clip,
 					    DRM_PLANE_HELPER_NO_SCALING,
 					    DRM_PLANE_HELPER_NO_SCALING,
-					    can_position, false, &visible);
+					    true, true, &visible);
 	if (ret)
 		return ret;
 
-	if (!visible)
+	vop_state->enable = visible;
+	if (!visible) {
+		vop_state->yrgb_mst = 0;
+		vop_state->dsp_info = 0;
+		vop_state->dsp_st = 0;
 		return 0;
+	}
 
 	format = vop_convert_format(fb->pixel_format);
 	if (format < 0)
 		return format;
+
+	actual_w = (src.x2 - src.x1) >> 16;
+	actual_h = (src.y2 - src.y1) >> 16;
+	vop_state->dsp_info = ((actual_h - 1) << 16) | ((actual_w - 1) & 0xffff);
+
+	dsp_stx = max(0, state->crtc_x)
+		+ crtc_state->mode.htotal - crtc_state->mode.hsync_start;
+	dsp_sty = max(0, state->crtc_y)
+		+ crtc_state->mode.vtotal - crtc_state->mode.vsync_start;
+	vop_state->dsp_st = (dsp_sty << 16) | (dsp_stx & 0xffff);
+
+	offset = (src.x1 >> 16) * (fb->bits_per_pixel >> 3);
+	offset += (src.y1 >> 16) * fb->pitches[0];
 
 	obj = rockchip_fb_get_gem_obj(fb, 0);
 	if (!obj) {
 		DRM_ERROR("fail to get rockchip gem object from framebuffer\n");
 		return -EINVAL;
 	}
-
 	rk_obj = to_rockchip_obj(obj);
 
-	actual_w = (src.x2 - src.x1) >> 16;
-	actual_h = (src.y2 - src.y1) >> 16;
-	dsp_info = ((actual_h - 1) << 16) | ((actual_w - 1) & 0xffff);
-
-	crtc_x = max(0, crtc_x);
-	crtc_y = max(0, crtc_y);
-	dsp_stx = crtc_x + crtc->mode.htotal - crtc->mode.hsync_start;
-	dsp_sty = crtc_y + crtc->mode.vtotal - crtc->mode.vsync_start;
-	dsp_st = (dsp_sty << 16) | (dsp_stx & 0xffff);
-
-	offset = (src.x1 >> 16) * (fb->bits_per_pixel >> 3);
-	offset += (src.y1 >> 16) * fb->pitches[0];
-	yrgb_mst = rk_obj->dma_addr + offset;
-
-	wait_for_completion(&vop_win->completion);
-	needs_vblank = vop_win_update_needs_vblank(vop_win, fb, event);
-	if (needs_vblank) {
-		ret = drm_vblank_get(crtc->dev, vop->pipe);
-		if (ret) {
-			DRM_ERROR("failed to get vblank, %d\n", ret);
-			complete(&vop_win->completion);
-			return ret;
-		}
-	}
-	drm_framebuffer_reference(fb);
-	vop_win->pending_fb = fb;
-	vop_win->pending_event = event;
-	/*
-	 * It may not look like it but the completion does protect the
-	 * following 3 variables because it will be signaled only after
-	 * yrgb_mst write has been consumed by hardware during vblank.
-	 */
-	vop_win->pending_yrgb_mst = yrgb_mst;
-	vop_win->pending_dsp_st = dsp_st;
-	vop_win->pending_dsp_info = dsp_info;
-
-	if (vop_win_update_needs_sync(vop_win, fb, obj->dma_buf)) {
-		ret = vop_win_update_sync(vop_win, obj->dma_buf->resv,
-					  needs_vblank);
-		if (ret) {
-			vop_win->pending_fb = NULL;
-			vop_win->pending_event = NULL;
-			drm_framebuffer_unreference(fb);
-			drm_vblank_put(crtc->dev, vop->pipe);
-			complete(&vop_win->completion);
-		}
-	} else {
-		vop_win_update_commit(vop_win, needs_vblank);
-		ret = 0;
-	}
-
-	return ret;
-}
-
-static int vop_update_plane(struct drm_plane *plane, struct drm_crtc *crtc,
-			    struct drm_framebuffer *fb, int crtc_x, int crtc_y,
-			    unsigned int crtc_w, unsigned int crtc_h,
-			    uint32_t src_x, uint32_t src_y, uint32_t src_w,
-			    uint32_t src_h)
-{
-	return vop_update_plane_event(plane, crtc, fb, crtc_x, crtc_y, crtc_w,
-				      crtc_h, src_x, src_y, src_w, src_h,
-				      NULL);
-}
-
-static int vop_update_primary_plane(struct drm_crtc *crtc,
-				    struct drm_pending_vblank_event *event)
-{
-	unsigned int crtc_w, crtc_h;
-
-	crtc_w = crtc->primary->fb->width - crtc->x;
-	crtc_h = crtc->primary->fb->height - crtc->y;
-
-	return vop_update_plane_event(crtc->primary, crtc, crtc->primary->fb,
-				      0, 0, crtc_w, crtc_h, crtc->x << 16,
-				      crtc->y << 16, crtc_w << 16,
-				      crtc_h << 16, event);
-}
-
-static int vop_disable_plane(struct drm_plane *plane)
-{
-	struct vop_win *vop_win = to_vop_win(plane);
-	const struct vop_win_data *win = vop_win->data;
-	struct vop *vop;
-	int ret;
-
-	if (!plane->crtc)
-		return 0;
-
-	vop = to_vop(plane->crtc);
-
-	wait_for_completion(&vop_win->completion);
-
-	/* other pending_* are cleared to NULL already */
-	vop_win->pending_yrgb_mst = 0;
-
-	/* If VOP is enabled, schedule vop_win_update() at next vblank. */
-	if (vop_win->vop->is_enabled &&
-	    vop_win_update_needs_vblank(vop_win, NULL, NULL)) {
-		ret = drm_vblank_get(plane->crtc->dev, vop->pipe);
-		if (ret) {
-			DRM_ERROR("failed to get vblank, %d\n", ret);
-			complete(&vop_win->completion);
-			return ret;
-		}
-		smp_wmb(); /* make sure all pending_* writes are complete */
-		vop_win->pending = true;
-	} else {
-		vop_win_update(vop_win);
-		complete(&vop_win->completion);
-	}
-
-	/*
-	 * It is counter-intuitive, but for some reason the following register
-	 * accesses to disable the vop_win are safe to do even if the vop is
-	 * disabled (vop_hclk and pd_vio).
-	 */
-	spin_lock(&vop->reg_lock);
-	VOP_WIN_SET(vop, win, enable, 0);
-	vop_cfg_done(vop);
-	spin_unlock(&vop->reg_lock);
+	vop_state->yrgb_mst = rk_obj->dma_addr + offset;
 
 	return 0;
 }
 
-static void vop_plane_destroy(struct drm_plane *plane)
+static void vop_plane_atomic_update(struct drm_plane *plane,
+				    struct drm_plane_state *old_state)
 {
-	vop_disable_plane(plane);
-	drm_plane_cleanup(plane);
+	struct vop_win *vop_win = to_vop_win(plane);
+	struct vop *vop = vop_win->vop;
+
+	if (!plane->state->crtc)
+		return;
+
+	/* CRTC enable will push everything to the hardware in one go. */
+	if (!vop->is_enabled)
+		return;
+
+	vop_win_update_commit(vop_win);
 }
 
-static const struct drm_plane_funcs vop_plane_funcs = {
-	.update_plane = vop_update_plane,
-	.disable_plane = vop_disable_plane,
-	.destroy = vop_plane_destroy,
+static const struct drm_plane_helper_funcs vop_plane_helper_funcs = {
+	.atomic_check = vop_plane_atomic_check,
+	.atomic_update = vop_plane_atomic_update,
 };
 
 int rockchip_drm_crtc_mode_config(struct drm_crtc *crtc,
@@ -1057,12 +863,10 @@ int rockchip_drm_crtc_enable_vblank(struct drm_device *dev, int pipe)
 	unsigned long flags;
 
 	if (!vop->is_enabled)
-		return -EPERM;
+		return -EINVAL;
 
 	spin_lock_irqsave(&vop->irq_lock, flags);
-
 	vop_mask_write(vop, INTR_CTRL0, FS_INTR_MASK, FS_INTR_EN(1));
-
 	spin_unlock_irqrestore(&vop->irq_lock, flags);
 
 	return 0;
@@ -1081,30 +885,6 @@ void rockchip_drm_crtc_disable_vblank(struct drm_device *dev, int pipe)
 	spin_unlock_irqrestore(&vop->irq_lock, flags);
 }
 
-static void vop_crtc_dpms(struct drm_crtc *crtc, int mode)
-{
-	DRM_DEBUG_KMS("crtc[%d] mode[%d]\n", crtc->base.id, mode);
-
-	switch (mode) {
-	case DRM_MODE_DPMS_ON:
-		vop_enable(crtc);
-		break;
-	case DRM_MODE_DPMS_STANDBY:
-	case DRM_MODE_DPMS_SUSPEND:
-	case DRM_MODE_DPMS_OFF:
-		vop_disable(crtc);
-		break;
-	default:
-		DRM_DEBUG_KMS("unspecified mode %d\n", mode);
-		break;
-	}
-}
-
-static void vop_crtc_prepare(struct drm_crtc *crtc)
-{
-	vop_crtc_dpms(crtc, DRM_MODE_DPMS_ON);
-}
-
 static bool vop_crtc_mode_fixup(struct drm_crtc *crtc,
 				const struct drm_display_mode *mode,
 				struct drm_display_mode *adjusted_mode)
@@ -1116,28 +896,14 @@ static bool vop_crtc_mode_fixup(struct drm_crtc *crtc,
 	return true;
 }
 
-static int vop_crtc_mode_set_base(struct drm_crtc *crtc, int x, int y,
-				  struct drm_framebuffer *old_fb)
+static void vop_crtc_mode_set_nofb(struct drm_crtc *crtc)
 {
-	int ret;
-
-	crtc->x = x;
-	crtc->y = y;
-
-	ret = vop_update_primary_plane(crtc, NULL);
-	if (ret < 0) {
-		DRM_ERROR("fail to update plane\n");
-		return ret;
-	}
-
-	return 0;
+	/* Nothing to do here... */
 }
 
-static int vop_crtc_mode_set(struct drm_crtc *crtc,
-			     struct drm_display_mode *mode,
-			     struct drm_display_mode *adjusted_mode,
-			     int x, int y, struct drm_framebuffer *fb)
+static void vop_crtc_set(struct drm_crtc *crtc)
 {
+	struct drm_display_mode *adjusted_mode = &crtc->state->adjusted_mode;
 	struct vop *vop = to_vop(crtc);
 	u16 hsync_len = adjusted_mode->hsync_end - adjusted_mode->hsync_start;
 	u16 hdisplay = adjusted_mode->hdisplay;
@@ -1151,27 +917,7 @@ static int vop_crtc_mode_set(struct drm_crtc *crtc,
 	u16 vact_end = vact_st + vdisplay;
 	int ret;
 	uint32_t val;
-	struct vop_win *vop_win = to_vop_win(crtc->primary);
 	u64 vblank_time;
-
-	/*
-	 * Wait for any pending updates to complete before full mode set.
-	 *
-	 * There is a funny quirk during full mode_set.  Full mode_set does:
-	 * - disable dclk
-	 * - set some mode register
-	 * - call mode_set_base to setup the framebuffer
-	 * - reset the "dclk" domain (immediately applies register updates)
-	 * - enables dclk
-	 *
-	 * The call to mode_set_base will wait for the completion; however,
-	 * since the call is made with dclk disabled, if there actually was any
-	 * pending update it will never complete.  Therefore, we must wait for
-	 * the completion first before disabling dclk, and complete it again so
-	 * it is available for mode_set_base.
-	 */
-	wait_for_completion(&vop_win->completion);
-	complete(&vop_win->completion);
 
 	/*
 	 * disable dclk to stop frame scan, so that we can safe config mode and
@@ -1192,7 +938,7 @@ static int vop_crtc_mode_set(struct drm_crtc *crtc,
 	default:
 		DRM_ERROR("unsupport connector_type[%d]\n",
 			  vop->connector_type);
-		return -EINVAL;
+		return;
 	};
 	VOP_CTRL_SET(vop, out_mode, vop->connector_out_mode);
 
@@ -1213,10 +959,6 @@ static int vop_crtc_mode_set(struct drm_crtc *crtc,
 	VOP_CTRL_SET(vop, vact_st_end, val);
 	VOP_CTRL_SET(vop, vpost_st_end, val);
 
-	ret = vop_crtc_mode_set_base(crtc, x, y, fb);
-	if (ret)
-		return ret;
-
 	/*
 	 * reset dclk, take all mode config affect, so the clk would run in
 	 * correct frame.
@@ -1228,7 +970,7 @@ static int vop_crtc_mode_set(struct drm_crtc *crtc,
 	ret = clk_enable(vop->dclk);
 	if (ret < 0) {
 		dev_err(vop->dev, "failed to enable dclk - %d\n", ret);
-		return ret;
+		return;
 	}
 	clk_set_rate(vop->dclk, adjusted_mode->clock * 1000);
 
@@ -1257,83 +999,103 @@ static int vop_crtc_mode_set(struct drm_crtc *crtc,
 
 		vop->dmc_disabled = true;
 	}
-
-	return 0;
-}
-
-static void vop_crtc_commit(struct drm_crtc *crtc)
-{
 }
 
 static void vop_crtc_disable(struct drm_crtc *crtc)
 {
+	DRM_DEBUG_KMS("%s crtc[%d]\n", __func__, crtc->base.id);
+
+	vop_disable(crtc);
+}
+
+static void vop_crtc_enable(struct drm_crtc *crtc)
+{
 	struct vop *vop = to_vop(crtc);
+	const struct vop_data *vop_data = vop->data;
 	int i;
 
-	for (i = 0; i < vop->data->win_size; i++) {
-		struct vop_win *vop_win = &vop->win[i];
-		struct drm_plane *plane = &vop_win->base;
+	DRM_DEBUG_KMS("%s crtc[%d]\n", __func__, crtc->base.id);
 
-		plane->funcs->disable_plane(plane);
+	vop_enable(crtc);
+	vop_crtc_set(crtc);
+	for (i = 0; i < vop_data->win_size; i++)
+		vop_win_update_commit(&vop->win[i]);
+
+	spin_lock(&vop->reg_lock);
+
+	VOP_CTRL_SET(vop, standby, 0);
+
+	spin_unlock(&vop->reg_lock);
+
+	vop_cfg_done(vop);
+}
+
+static int vop_crtc_atomic_check(struct drm_crtc *crtc,
+				 struct drm_crtc_state *state)
+{
+	return 0;
+}
+
+static void vop_crtc_atomic_begin(struct drm_crtc *crtc)
+{
+	struct drm_crtc_state *state = crtc->state;
+	struct vop *vop = to_vop(crtc);
+
+	if (state->event) {
+		state->event->pipe = drm_crtc_index(crtc);
+
+		WARN_ON(drm_crtc_vblank_get(crtc) != 0);
+
+		vop->event = state->event;
+		state->event = NULL;
 	}
+}
 
-	vop_crtc_dpms(crtc, DRM_MODE_DPMS_OFF);
+static void vop_crtc_atomic_flush(struct drm_crtc *crtc)
+{
+	struct vop *vop = to_vop(crtc);
+
+	if (!vop->is_enabled)
+		return;
+
+	spin_lock(&vop->reg_lock);
+
+	vop_cfg_done(vop);
+
+	spin_unlock(&vop->reg_lock);
 }
 
 static const struct drm_crtc_helper_funcs vop_crtc_helper_funcs = {
-	.dpms = vop_crtc_dpms,
-	.prepare = vop_crtc_prepare,
 	.mode_fixup = vop_crtc_mode_fixup,
-	.mode_set = vop_crtc_mode_set,
-	.mode_set_base = vop_crtc_mode_set_base,
-	.commit = vop_crtc_commit,
+	.mode_set_nofb = vop_crtc_mode_set_nofb,
 	.disable = vop_crtc_disable,
+	.enable = vop_crtc_enable,
+	.atomic_check = vop_crtc_atomic_check,
+	.atomic_begin = vop_crtc_atomic_begin,
+	.atomic_flush = vop_crtc_atomic_flush,
 };
 
-static int vop_crtc_page_flip(struct drm_crtc *crtc,
-			      struct drm_framebuffer *fb,
-			      struct drm_pending_vblank_event *event,
-			      uint32_t page_flip_flags)
-{
-	struct vop *vop = to_vop(crtc);
-	struct drm_framebuffer *old_fb = crtc->primary->fb;
-	int ret;
-
-	/* when the page flip is requested, crtc should be on */
-	if (!vop->is_enabled) {
-		DRM_DEBUG("page flip request rejected because crtc is off.\n");
-		return 0;
-	}
-
-	crtc->primary->fb = fb;
-
-	ret = vop_update_primary_plane(crtc, event);
-	if (ret)
-		crtc->primary->fb = old_fb;
-
-	return ret;
-}
-
-static void vop_crtc_destroy(struct drm_crtc *crtc)
-{
-	drm_crtc_cleanup(crtc);
-}
-
 static const struct drm_crtc_funcs vop_crtc_funcs = {
-	.set_config = drm_crtc_helper_set_config,
-	.page_flip = vop_crtc_page_flip,
-	.destroy = vop_crtc_destroy,
+	.set_config = drm_atomic_helper_set_config,
+	.page_flip = drm_atomic_helper_page_flip,
+	.destroy = drm_crtc_cleanup,
+	.reset = drm_atomic_helper_crtc_reset,
+	.atomic_duplicate_state = drm_atomic_helper_crtc_duplicate_state,
+	.atomic_destroy_state = drm_atomic_helper_crtc_destroy_state,
 };
 
 static bool vop_win_pending_is_complete_fb(struct vop_win *vop_win)
 {
+	struct drm_plane *plane = &vop_win->base;
+	struct drm_plane_state *state = plane->state;
+	struct vop_plane_state *vop_state = to_vop_plane_state(state);
 	dma_addr_t yrgb_mst;
 
 	/* check yrgb_mst to tell if pending_fb is now front */
 	/* No locking needed because this is read only access */
 	yrgb_mst = VOP_WIN_GET_YRGBADDR(vop_win->vop, vop_win->data);
 
-	return yrgb_mst == vop_win->pending_yrgb_mst;
+	return yrgb_mst == vop_state->yrgb_mst;
 }
 
 static bool vop_win_pending_is_complete_disable(struct vop_win *vop_win)
@@ -1368,48 +1130,34 @@ static int dmc_notify(struct notifier_block *nb,
 
 static bool vop_win_pending_is_complete(struct vop_win *vop_win)
 {
-	if (vop_win->pending_fb)
+	struct drm_plane *plane = &vop_win->base;
+	struct drm_plane_state *state = plane->state;
+
+	if (state->fb)
 		return vop_win_pending_is_complete_fb(vop_win);
 	else
 		return vop_win_pending_is_complete_disable(vop_win);
 }
 
-static void vop_win_process_pending(struct vop_win *vop_win)
+static void vop_handle_vblank(struct vop *vop)
 {
-	struct vop *vop = vop_win->vop;
+	struct drm_device *drm = vop->drm_dev;
 	struct drm_crtc *crtc = &vop->crtc;
-
-	if (!vop_win->pending)
-		return;
-
-	/* Ensure vop_win->pending_* are read after ->pending */
-	smp_rmb();
-
-	if (!vop_win_pending_is_complete(vop_win))
-		return;
-
-	DRM_DEBUG_KMS("[PLANE:%u] [FB:%d->%d] complete\n",
-		      vop_win->base.base.id,
-		      vop_win->front_fb ? vop_win->front_fb->base.id : -1,
-		      vop_win->pending_fb ? vop_win->pending_fb->base.id : -1);
-
-	drm_vblank_put(crtc->dev, vop->pipe);
-
-	vop_win_update(vop_win);
-	vop_win->pending = false;
-
-	complete(&vop_win->completion);
-}
-
-static irqreturn_t vop_isr_thread(int irq, void *data)
-{
-	struct vop *vop = data;
+	bool complete = true;
+	unsigned long flags;
 	unsigned int i;
 
 	for (i = 0; i < vop->data->win_size; i++)
-		vop_win_process_pending(&vop->win[i]);
+		if (!vop_win_pending_is_complete(&vop->win[i]))
+			complete = false;
 
-	return IRQ_HANDLED;
+	if (vop->event && complete) {
+		spin_lock_irqsave(&drm->event_lock, flags);
+		drm_crtc_send_vblank_event(crtc, vop->event);
+		drm_crtc_vblank_put(crtc);
+		vop->event = NULL;
+		spin_unlock_irqrestore(&drm->event_lock, flags);
+	}
 }
 
 static irqreturn_t vop_isr(int irq, void *data)
@@ -1417,7 +1165,6 @@ static irqreturn_t vop_isr(int irq, void *data)
 	struct vop *vop = data;
 	uint32_t intr0_reg, active_irqs;
 	unsigned long flags;
-	int ret = IRQ_NONE;
 
 	/*
 	 * INTR_CTRL0 register has interrupt status, enable and clear bits, we
@@ -1439,7 +1186,6 @@ static irqreturn_t vop_isr(int irq, void *data)
 	if (active_irqs & DSP_HOLD_VALID_INTR) {
 		complete(&vop->dsp_hold_completion);
 		active_irqs &= ~DSP_HOLD_VALID_INTR;
-		ret = IRQ_HANDLED;
 	}
 
 	if (active_irqs & LINE_FLAG_INTR) {
@@ -1448,20 +1194,19 @@ static irqreturn_t vop_isr(int irq, void *data)
 			complete(&vop->dmc_completion);
 		}
 		active_irqs &= ~LINE_FLAG_INTR;
-		ret = IRQ_HANDLED;
 	}
 
 	if (active_irqs & FS_INTR) {
 		drm_handle_vblank(vop->drm_dev, vop->pipe);
 		active_irqs &= ~FS_INTR;
-		ret = IRQ_WAKE_THREAD;
+		vop_handle_vblank(vop);
 	}
 
 	/* Unhandled irqs are spurious. */
 	if (active_irqs)
 		DRM_ERROR("Unknown VOP IRQs: %#02x\n", active_irqs);
 
-	return ret;
+	return IRQ_HANDLED;
 }
 
 static int vop_create_crtc(struct vop *vop)
@@ -1503,6 +1248,8 @@ static int vop_create_crtc(struct vop *vop)
 			primary = plane;
 		else if (plane->type == DRM_PLANE_TYPE_CURSOR)
 			cursor = plane;
+
+		drm_plane_helper_add(&vop_win->base, &vop_plane_helper_funcs);
 	}
 
 	ret = drm_crtc_init_with_planes(drm_dev, crtc, primary, cursor,
@@ -1519,7 +1266,7 @@ static int vop_create_crtc(struct vop *vop)
 	for (i = 0; i < vop_data->win_size; i++) {
 		struct vop_win *vop_win = &vop->win[i];
 		const struct vop_win_data *win_data = vop_win->data;
-		unsigned long possible_crtcs = 1 << crtc->index;
+		unsigned long possible_crtcs = 1 << drm_crtc_index(crtc);
 
 		if (win_data->type != DRM_PLANE_TYPE_OVERLAY)
 			continue;
@@ -1534,6 +1281,8 @@ static int vop_create_crtc(struct vop *vop)
 			DRM_ERROR("failed to initialize overlay plane\n");
 			goto err_cleanup_crtc;
 		}
+
+		drm_plane_helper_add(&vop_win->base, &vop_plane_helper_funcs);
 	}
 
 	port = of_get_child_by_name(dev->of_node, "port");
@@ -1548,7 +1297,7 @@ static int vop_create_crtc(struct vop *vop)
 	init_completion(&vop->dsp_hold_completion);
 
 	crtc->port = port;
-	vop->pipe = crtc->index;
+	vop->pipe = drm_crtc_index(crtc);
 
 	return 0;
 
@@ -1649,18 +1398,56 @@ static int vop_initial(struct vop *vop)
 	if (IS_ERR(vop->dclk_rst)) {
 		dev_err(vop->dev, "failed to get dclk reset\n");
 		ret = PTR_ERR(vop->dclk_rst);
-		goto err_unprepare_aclk;
+		goto err_disable_hclk;
 	}
 	reset_control_assert(vop->dclk_rst);
 	usleep_range(10, 20);
 	reset_control_deassert(vop->dclk_rst);
 
-	clk_disable(vop->hclk);
+	ret = clk_enable(vop->aclk);
+	if (ret < 0) {
+		dev_err(vop->dev, "failed to enable aclk\n");
+		goto err_disable_hclk;
+	}
 
-	vop->is_enabled = false;
+	clk_enable(vop->dclk);
+	if (ret < 0) {
+		dev_err(vop->dev, "failed to enable dclk\n");
+		goto err_disable_aclk;
+	}
+
+	pm_runtime_enable(vop->dev);
+	pm_runtime_get_sync(vop->dev);
+
+	/*
+	 * Slave iommu shares power, irq and clock with vop.  It was associated
+	 * automatically with this master device via common driver code.
+	 * Now that we have enabled the clock we attach it to the shared drm
+	 * mapping.
+	 */
+	ret = rockchip_drm_dma_attach_device(vop->drm_dev, vop->dev);
+	if (ret) {
+		dev_err(vop->dev, "failed to attach dma mapping, %d\n", ret);
+		goto err_disable_rpm;
+	}
+
+	/*
+	 * At here, vop clock & iommu is enable, R/W vop regs would be safe.
+	 */
+	vop->is_enabled = true;
+
+	VOP_CTRL_SET(vop, standby, 0);
+
+	rockchip_dmc_get(&vop->dmc_nb);
 
 	return 0;
 
+err_disable_rpm:
+	pm_runtime_put(vop->dev);
+	pm_runtime_disable(vop->dev);
+	clk_disable(vop->dclk);
+err_disable_aclk:
+	clk_disable(vop->aclk);
 err_disable_hclk:
 	clk_disable(vop->hclk);
 err_unprepare_aclk:
@@ -1686,13 +1473,6 @@ static void vop_win_init(struct vop *vop)
 
 		vop_win->data = win_data;
 		vop_win->vop = vop;
-		init_completion(&vop_win->completion);
-		/* completion is initially available */
-		complete(&vop_win->completion);
-#ifdef CONFIG_DRM_DMA_SYNC
-		vop_win->fence_context = fence_context_alloc(1);
-		atomic_set(&vop_win->fence_seqno, 0);
-#endif
 	}
 }
 
@@ -1750,21 +1530,17 @@ static int vop_bind(struct device *dev, struct device *master, void *data)
 	spin_lock_init(&vop->reg_lock);
 	spin_lock_init(&vop->irq_lock);
 
-	ret = devm_request_threaded_irq(dev, vop->irq, vop_isr, vop_isr_thread,
-					IRQF_SHARED, dev_name(dev), vop);
+	ret = devm_request_irq(dev, vop->irq, vop_isr, IRQF_SHARED,
+				dev_name(dev), vop);
 	if (ret) {
 		dev_err(dev, "cannot request irq%d - err %d\n", vop->irq, ret);
 		return ret;
 	}
 
-	/* IRQ is initially disabled; it gets enabled in power_on */
-	disable_irq(vop->irq);
-
 	ret = vop_create_crtc(vop);
 	if (ret)
 		return ret;
 
-	pm_runtime_enable(&pdev->dev);
 	return 0;
 }
 

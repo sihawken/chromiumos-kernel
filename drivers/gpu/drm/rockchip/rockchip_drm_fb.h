@@ -25,4 +25,7 @@ void rockchip_drm_mode_config_init(struct drm_device *dev);
 
 struct drm_gem_object *rockchip_fb_get_gem_obj(struct drm_framebuffer *fb,
 					       unsigned int plane);
+
+void rockchip_drm_atomic_work(struct work_struct *work);
+
 #endif /* _ROCKCHIP_DRM_FB_H */
