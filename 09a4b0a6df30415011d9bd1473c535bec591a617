@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "6d4819a1_bbb70737",
+        "filename": "drivers/usb/host/xhci-pci.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 193,
+      "author": {
+        "id": 1002143
+      },
+      "writtenOn": "2015-05-12T16:00:46Z",
+      "side": 1,
+      "message": "Why you think that pm notifier is not safe? This is way you are supposed to take action for doing pre and post suspend actions. 20+ places in kernel this is used.\nRelying on global variable, which can be removed during PM clean up process will give lot of pains. This is the area which is going through constant optimization.",
+      "parentUuid": "ad3e91ea_83ebc275",
+      "revId": "09a4b0a6df30415011d9bd1473c535bec591a617",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "cd43c57f_048b3aef",
         "filename": "drivers/usb/host/xhci-pci.c",
         "patchSetId": 1
@@ -36,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "6d4819a1_fbc18f9f",
+        "filename": "drivers/usb/host/xhci-pci.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 257,
+      "author": {
+        "id": 1002143
+      },
+      "writtenOn": "2015-05-12T16:00:46Z",
+      "side": 1,
+      "message": "Good idea. But the issue triggered by RT resume from pci_pm_prepare. I don\u0027t see that the platform bus or any other places is doing this.",
+      "parentUuid": "cd43c57f_048b3aef",
+      "revId": "09a4b0a6df30415011d9bd1473c535bec591a617",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ad3e91ea_43beda47",
         "filename": "drivers/usb/host/xhci.c",
         "patchSetId": 1
@@ -47,6 +83,24 @@
       "writtenOn": "2015-05-12T00:25:36Z",
       "side": 1,
       "message": "Oh, also... why the ||? Doesn\u0027t this replace the purpose of \"xhci: Fix runtime suspended xhci from blocking system suspend\" completely? I think you can remove the readl() and the STS_EINT check now.",
+      "revId": "09a4b0a6df30415011d9bd1473c535bec591a617",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8d4d4db1_9f003705",
+        "filename": "drivers/usb/host/xhci.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1053,
+      "author": {
+        "id": 1002143
+      },
+      "writtenOn": "2015-05-12T16:00:46Z",
+      "side": 1,
+      "message": "This is additional check, which may cause suspend to abort because a pending status change event. So in some cases we do want to block suspend.",
+      "parentUuid": "ad3e91ea_43beda47",
       "revId": "09a4b0a6df30415011d9bd1473c535bec591a617",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
