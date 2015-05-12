@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ad3e91ea_0e7069d5",
+        "filename": "drivers/gpu/drm/i915/intel_ddi.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1223,
+      "author": {
+        "id": 1000030
+      },
+      "writtenOn": "2015-05-12T19:39:15Z",
+      "side": 1,
+      "message": "nit: add extern in front of this definition.",
+      "range": {
+        "startLine": 1223,
+        "startChar": 51,
+        "endLine": 1223,
+        "endChar": 53
+      },
+      "revId": "76f12494b6e8171475d28ddcef74f9ab063b9191",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "cd43c57f_3eb3deff",
+        "filename": "drivers/gpu/drm/i915/intel_ddi.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1228,
+      "author": {
+        "id": 1000030
+      },
+      "writtenOn": "2015-05-12T19:39:15Z",
+      "side": 1,
+      "message": "I\u0027d prefer getting rid of the rv variable by setting polarity to 0 here and deleting the else clause on line 1241. Or, maybe you want rv to track the return value of cros_ed_pd_get_polarity and log non-zero rv in the DRM_ERROR message?",
+      "range": {
+        "startLine": 1228,
+        "startChar": 21,
+        "endLine": 1228,
+        "endChar": 22
+      },
+      "revId": "76f12494b6e8171475d28ddcef74f9ab063b9191",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
