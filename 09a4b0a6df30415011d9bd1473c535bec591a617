@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ad3e91ea_83ebc275",
+        "filename": "drivers/usb/host/xhci-pci.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 193,
+      "author": {
+        "id": 1002133
+      },
+      "writtenOn": "2015-05-12T00:20:44Z",
+      "side": 1,
+      "message": "You should probably just read the \u0027pm_freezing\u0027 global instead of going through all these lengths to cook up what\u0027s essentially the same thing, unless anyone thinks that\u0027s some terrible abstraction violation. libata-sata seems to be doing the same thing to solve the same problem (they call it a hack, but I don\u0027t think doing this with a notifier makes it any more safe either).",
+      "revId": "09a4b0a6df30415011d9bd1473c535bec591a617",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "cd43c57f_048b3aef",
+        "filename": "drivers/usb/host/xhci-pci.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 257,
+      "author": {
+        "id": 1002133
+      },
+      "writtenOn": "2015-05-12T00:20:44Z",
+      "side": 1,
+      "message": "The fundamental issue here applies to XHCI controllers in general, not just PCI-based ones, so please put everything related to it into xhci.c.",
+      "revId": "09a4b0a6df30415011d9bd1473c535bec591a617",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
