@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "cd43c57f_7e44467a",
+        "filename": "drivers/net/wireless-3.18/ath/ath10k/debug.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 2036,
+      "author": {
+        "id": 1124994
+      },
+      "writtenOn": "2015-05-12T19:41:52Z",
+      "side": 1,
+      "message": "do you want to update and restart only if the value has not changed ?",
+      "range": {
+        "startLine": 2036,
+        "startChar": 1,
+        "endLine": 2036,
+        "endChar": 23
+      },
+      "revId": "4ea5c5fa13cf27bc42c38c35e8a874c692e53317",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "cd43c57f_7eff2678",
+        "filename": "drivers/net/wireless-3.18/ath/ath10k/wmi.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 4098,
+      "author": {
+        "id": 1124994
+      },
+      "writtenOn": "2015-05-12T19:41:52Z",
+      "side": 1,
+      "message": "why do we have to add debug fs interface to enable it ?\nwhy cant we leave it as it is ? i.e. why do we need this change at all \u003e",
+      "revId": "4ea5c5fa13cf27bc42c38c35e8a874c692e53317",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
