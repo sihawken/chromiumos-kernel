@@ -91,6 +91,24 @@
     },
     {
       "key": {
+        "uuid": "8d4d4db1_1f5427d9",
+        "filename": "drivers/usb/host/xhci-pci.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 193,
+      "author": {
+        "id": 1002143
+      },
+      "writtenOn": "2015-05-12T19:42:33Z",
+      "side": 1,
+      "message": "I am not ruling out upstream aspect yet.",
+      "parentUuid": "cd43c57f_fe7696cf",
+      "revId": "09a4b0a6df30415011d9bd1473c535bec591a617",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "cd43c57f_048b3aef",
         "filename": "drivers/usb/host/xhci-pci.c",
         "patchSetId": 1
