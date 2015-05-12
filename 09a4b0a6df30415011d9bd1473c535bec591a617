@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "6d4819a1_3ee12519",
+        "filename": "drivers/usb/host/xhci-pci.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 193,
+      "author": {
+        "id": 1002133
+      },
+      "writtenOn": "2015-05-12T17:44:18Z",
+      "side": 1,
+      "message": "I\u0027m just saying that they\u0027re both equally unsafe (reading a variable that\u0027s just set and cleared without any locking), in case that would\u0027ve been a concern against pm_freezing. I don\u0027t think it\u0027s directly causing a problem here since system suspend is so serialized anyway.\n\nI think it\u0027s quite sane and reasonable to have either a global variable or function to just check if workqueues are frozen (this is a general problem, as the libsata case shows). If anyone ever tries to refactor pm_freezing out, I\u0027d hope they consider that use case and keep it intact somehow. Adding 30 lines of boilerplate to every individual driver that needs to answer this very generic question seems like a ridiculous overcomplication to me.\n\n...but, then again, I\u0027m not a Linux maintainer, so if Rafael or someone told you that you *have* to use a notifier for this, I guess that\u0027s that. I just wouldn\u0027t go for it as a first draft.",
+      "parentUuid": "6d4819a1_bbb70737",
+      "revId": "09a4b0a6df30415011d9bd1473c535bec591a617",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "cd43c57f_048b3aef",
         "filename": "drivers/usb/host/xhci-pci.c",
         "patchSetId": 1
@@ -72,6 +90,24 @@
     },
     {
       "key": {
+        "uuid": "4d599572_c09ad2e9",
+        "filename": "drivers/usb/host/xhci-pci.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 257,
+      "author": {
+        "id": 1002133
+      },
+      "writtenOn": "2015-05-12T17:44:18Z",
+      "side": 1,
+      "message": "It\u0027s still quite possible that the controller needs to be runtime resumed and then suspended differently. Our Tegra driver in the 3.10 kernel does that, for example. In that case we\u0027ve just put a pm_runtime_get_sync() straight into its suspend method. (The runtime suspend part of that driver hasn\u0027t been upstreamed yet so I don\u0027t know if the implementation is going to change, but the principle that the controller needs to be resumed is probably going to stay.)",
+      "parentUuid": "6d4819a1_fbc18f9f",
+      "revId": "09a4b0a6df30415011d9bd1473c535bec591a617",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ad3e91ea_43beda47",
         "filename": "drivers/usb/host/xhci.c",
         "patchSetId": 1
@@ -101,6 +137,24 @@
       "side": 1,
       "message": "This is additional check, which may cause suspend to abort because a pending status change event. So in some cases we do want to block suspend.",
       "parentUuid": "ad3e91ea_43beda47",
+      "revId": "09a4b0a6df30415011d9bd1473c535bec591a617",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6d4819a1_1ebd49f9",
+        "filename": "drivers/usb/host/xhci.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1053,
+      "author": {
+        "id": 1002133
+      },
+      "writtenOn": "2015-05-12T17:44:18Z",
+      "side": 1,
+      "message": "Okay, fair enough.",
+      "parentUuid": "8d4d4db1_9f003705",
       "revId": "09a4b0a6df30415011d9bd1473c535bec591a617",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
