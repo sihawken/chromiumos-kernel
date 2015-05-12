@@ -25,6 +25,9 @@
 #include <linux/reset.h>
 #include <soc/tegra/pmc.h>
 #include <linux/iommu.h>
+#include <linux/ioctl.h>
+#include <linux/types.h>
+#include <linux/delay.h>
 
 #include "drm.h"
 #include "nvdec.h"
@@ -33,11 +36,16 @@
 #define NVDEC_IDLE_TIMEOUT_DEFAULT	10000	/* 10 milliseconds */
 #define NVDEC_IDLE_CHECK_PERIOD		10	/* 10 usec */
 
+#define NVHOST_NVDEC_IOCTL_MAGIC 'N'
+#define NVHOST_NVDEC_IOCTL_POWERON _IOW(NVHOST_NVDEC_IOCTL_MAGIC, 1, uint)
+#define NVHOST_NVDEC_IOCTL_POWEROFF _IOW(NVHOST_NVDEC_IOCTL_MAGIC, 2, uint)
+
 struct nvdec_config {
 	char *ucode_name;
 	char *clock;
 	u32 class_id;
 	int powergate_id;
+	const char *ctrl_node_name;
 };
 
 struct nvdec {
@@ -60,10 +68,15 @@ struct nvdec {
 	struct tegra_drm_client client;
 	struct host1x_channel *channel;
 	struct device *dev;
+	struct device *ctrl;
 	struct clk *clk;
 	struct reset_control *rst;
 
 	struct iommu_domain *domain;
+
+	struct cdev cdev;
+	dev_t devno;
+	struct class *class;
 
 	/* Platform configuration */
 	struct nvdec_config *config;
@@ -289,6 +302,7 @@ static int nvdec_boot(struct device *dev)
 	if (nvdec->booted)
 		return 0;
 
+
 	if (!nvdec->ucode_valid) {
 		err = nvdec_read_ucode(nvdec);
 		if (err)
@@ -349,6 +363,55 @@ static int nvdec_boot(struct device *dev)
 	return 0;
 }
 
+#if 1
+static int nvdec_open(struct inode *inode, struct file *file)
+{
+	struct nvdec *nvdec = container_of(inode->i_cdev, struct nvdec, cdev);
+
+	file->private_data = nvdec;
+
+	return 0;
+}
+
+static long nvdec_ioctl(struct file *file,
+	unsigned int cmd, unsigned long arg)
+{
+        struct nvdec *nvdec = file->private_data;
+
+	if (_IOC_TYPE(cmd) != NVHOST_NVDEC_IOCTL_MAGIC)
+		return -EFAULT;
+
+	switch (cmd) {
+            case NVHOST_NVDEC_IOCTL_POWERON:
+                nvdec_power_on(nvdec->dev);
+                break;
+            case NVHOST_NVDEC_IOCTL_POWEROFF:
+                    nvdec_power_off(nvdec->dev);
+                break;
+            default:
+                dev_err(nvdec->dev,
+                        "%s: Unknown nvdec ioctl.\n", __func__);
+                return -EINVAL;
+        }
+	return 0;
+}
+
+static int nvdec_release(struct inode *inode, struct file *file)
+{
+	return 0;
+}
+
+const struct file_operations tegra_nvdec_ctrl_ops = {
+	.owner = THIS_MODULE,
+	.open = nvdec_open,
+	.unlocked_ioctl = nvdec_ioctl,
+#ifdef CONFIG_COMPAT
+	.compat_ioctl = nvdec_ioctl,
+#endif
+	.release = nvdec_release,
+};
+#endif
+
 static void nvdec_reset(struct device *dev)
 {
 	nvdec_power_off(dev);
@@ -385,7 +448,34 @@ static int nvdec_init(struct host1x_client *client)
 		return -ENOMEM;
 	}
 
-	return tegra_drm_register_client(dev->dev_private, drm);
+	tegra_drm_register_client(dev->dev_private, drm);
+
+	cdev_init(&nvdec->cdev, &tegra_nvdec_ctrl_ops);
+	nvdec->cdev.owner = THIS_MODULE;
+
+	nvdec->class = class_create(THIS_MODULE, nvdec->config->ctrl_node_name);
+	if (IS_ERR(nvdec->class)) {
+		err = PTR_ERR(nvdec->class);
+                return err;
+	}
+
+        err = alloc_chrdev_region(&nvdec->devno, 0, 1,
+				nvdec->config->ctrl_node_name);
+	if (err < 0)
+            return err;
+
+        err = cdev_add(&nvdec->cdev, nvdec->devno, 1);
+	if (err < 0)
+		return err;
+
+        nvdec->ctrl = device_create(nvdec->class, NULL, nvdec->devno, NULL,
+				nvdec->config->ctrl_node_name);
+	if (IS_ERR(nvdec->ctrl)) {
+		err = PTR_ERR(nvdec->ctrl);
+		return err;
+	}
+
+        return 0;
 }
 
 static int nvdec_exit(struct host1x_client *client)
@@ -514,10 +604,11 @@ static const struct tegra_drm_client_ops nvdec_ops = {
 };
 
 static const struct nvdec_config nvdec_t210_config = {
-	.ucode_name = "nvhost_nvdec020.fw",
+	.ucode_name = "nvhost_nvdec020_ns.fw",
 	.clock = "nvdec",
 	.class_id = HOST1X_CLASS_NVDEC,
 	.powergate_id = TEGRA_POWERGATE_NVDEC,
+	.ctrl_node_name = "nvhost-nvdec"
 };
 
 static struct of_device_id nvdec_match[] = {
