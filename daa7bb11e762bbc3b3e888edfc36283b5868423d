@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6d0f3979_a642481b",
+        "filename": "drivers/thermal/tegra/Kconfig",
+        "patchSetId": 1
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1109104
+      },
+      "writtenOn": "2015-05-13T22:29:41Z",
+      "side": 1,
+      "message": "The weight can be customized",
+      "revId": "daa7bb11e762bbc3b3e888edfc36283b5868423d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6d0f3979_06cd1c37",
+        "filename": "drivers/thermal/tegra/tegra_therm_est.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1109104
+      },
+      "writtenOn": "2015-05-13T22:29:41Z",
+      "side": 1,
+      "message": "Make this a named constant?",
+      "revId": "daa7bb11e762bbc3b3e888edfc36283b5868423d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
