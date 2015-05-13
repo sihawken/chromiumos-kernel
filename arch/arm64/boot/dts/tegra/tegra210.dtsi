@@ -369,7 +369,7 @@
 		#iommu-cells = <1>;
         };
 
-	memory-controller@7001b000 {
+	emc: memory-controller@7001b000 {
 		compatible = "nvidia,tegra210-emc";
 		reg = <0x0 0x7001b000 0x0 0x1000>,
 		      <0x0 0x7001e000 0x0 0x1000>,
@@ -387,6 +387,8 @@
 			 <&tegra_car TEGRA210_CLK_OVERRIDE_EMC>;
 		clock-names = "emc", "pll_m", "pll_c", "pll_p", "clk_m",
 			"pll_mb", "emc_override";
+
+		#cooling-cells = <2>;
 	};
 
 	adma: adma@702e2000 {
@@ -796,6 +798,21 @@
 
 			thermal-sensors =
 				<&soctherm TEGRA124_SOCTHERM_SENSOR_CPU>;
+
+			trips {
+				dram_trip0: dram_trip {
+					temperature = <85000>;
+					hysteresis = <1000>;
+					type = "active";
+				};
+			};
+
+			cooling-maps {
+				dram_map0: dram_map {
+					trip = <&dram_trip0>;
+					cooling-device = <&emc THERMAL_NO_LIMIT THERMAL_NO_LIMIT>;
+				};
+			};
 		};
 
 		mem {
