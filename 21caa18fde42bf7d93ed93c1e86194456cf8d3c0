@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ed2329ea_d0ee0d34",
+        "filename": "drivers/net/wireless-3.18/ath/ath10k/mac.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 4781,
+      "author": {
+        "id": 1124994
+      },
+      "writtenOn": "2015-05-13T22:01:31Z",
+      "side": 1,
+      "message": "If I understand it correctly, this function allows user to set just fixed nss in addition to fixed rate. \nNot clear what command does user use to fix nss . Could you describe the command ?",
+      "revId": "21caa18fde42bf7d93ed93c1e86194456cf8d3c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "cd1ae5b3_a19ea536",
+        "filename": "drivers/net/wireless-3.18/ath/ath10k/mac.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 4949,
+      "author": {
+        "id": 1124994
+      },
+      "writtenOn": "2015-05-13T22:01:31Z",
+      "side": 1,
+      "message": "Looks like here we are handling the case where user does not specify a single rate in which case we are fixing the NSS and does FW handle fixed NSS command ?  if NSS is fixed does it mean that rate control only use the all rates MCS 0 to 9 but will fix the NSS ?",
+      "revId": "21caa18fde42bf7d93ed93c1e86194456cf8d3c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
