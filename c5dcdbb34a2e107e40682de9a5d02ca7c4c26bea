@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4d27d5f4_6d495141",
+        "filename": "arch/arm64/boot/dts/mt8173.dtsi",
+        "patchSetId": 2
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-05-13T07:34:37Z",
+      "side": 1,
+      "message": "Sort by @reg.  The FROMLIST patch doesn\u0027t have the surrounding nodes, so this is a cherry-pick error.",
+      "range": {
+        "startLine": 156,
+        "startChar": 10,
+        "endLine": 156,
+        "endChar": 25
+      },
+      "revId": "c5dcdbb34a2e107e40682de9a5d02ca7c4c26bea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
