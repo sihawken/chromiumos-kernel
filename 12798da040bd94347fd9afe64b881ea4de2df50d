@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "cd1ae5b3_e6d2734f",
+        "filename": "drivers/net/ethernet/atheros/nss-ecm/frontends/nss/ecm_nss_ported_ipv4.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 847,
+      "author": {
+        "id": 1129254
+      },
+      "writtenOn": "2015-05-13T21:16:30Z",
+      "side": 1,
+      "message": "no need to grab lock for 32 bit read",
+      "range": {
+        "startLine": 845,
+        "startChar": 3,
+        "endLine": 847,
+        "endChar": 26
+      },
+      "revId": "12798da040bd94347fd9afe64b881ea4de2df50d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "cd1ae5b3_435ff976",
+        "filename": "drivers/net/ethernet/atheros/nss-ecm/frontends/nss/ecm_nss_ported_ipv4.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1107,
+      "author": {
+        "id": 1129254
+      },
+      "writtenOn": "2015-05-13T21:16:30Z",
+      "side": 1,
+      "message": "No need to grab lock for a 32 bit read.",
+      "range": {
+        "startLine": 1106,
+        "startChar": 9,
+        "endLine": 1107,
+        "endChar": 32
+      },
+      "revId": "12798da040bd94347fd9afe64b881ea4de2df50d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ed2329ea_9cb4b133",
+        "filename": "drivers/net/ethernet/atheros/nss-ecm/frontends/nss/ecm_nss_ported_ipv4.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1119,
+      "author": {
+        "id": 1129254
+      },
+      "writtenOn": "2015-05-13T21:16:30Z",
+      "side": 1,
+      "message": "no need to grab lock for 32 bit read.",
+      "range": {
+        "startLine": 1119,
+        "startChar": 13,
+        "endLine": 1119,
+        "endChar": 30
+      },
+      "revId": "12798da040bd94347fd9afe64b881ea4de2df50d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
