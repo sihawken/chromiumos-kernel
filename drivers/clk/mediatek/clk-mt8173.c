@@ -996,6 +996,8 @@ static const char* const mt8173_critical_topckgen_clocks[] __initconst = {
 static const char* const mt8173_critical_infra_clocks[] __initconst = {
 	"infra_pmicwrap",
 	"infra_pmicspi",
+	"armca7pll",
+	"armca15pll",
 };
 
 static const char* const mt8173_critical_peri_clocks[] __initconst = {
