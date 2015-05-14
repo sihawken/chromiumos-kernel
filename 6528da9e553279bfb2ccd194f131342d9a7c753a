@@ -1,0 +1,84 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8dc2ad55_fdd23b4f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-05-14T12:23:01Z",
+      "side": 1,
+      "message": "Needs more commit message, perhaps:\n\nIf the CPU PLLs are not marked as critical clocks, the MT8173 fails to boot with firmware that enables all 4 cores.\n\nTODO: fix whatever is broken that requires us to mark these clocks as critical.",
+      "revId": "6528da9e553279bfb2ccd194f131342d9a7c753a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6dbd79c9_f9aecf60",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-05-14T12:23:01Z",
+      "side": 1,
+      "message": "Mark armca7pll and armca15pll as critical clocks",
+      "range": {
+        "startLine": 7,
+        "startChar": 21,
+        "endLine": 7,
+        "endChar": 68
+      },
+      "revId": "6528da9e553279bfb2ccd194f131342d9a7c753a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4d9a7579_fbbc03a9",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-05-14T12:23:01Z",
+      "side": 1,
+      "message": "Add SOB",
+      "revId": "6528da9e553279bfb2ccd194f131342d9a7c753a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8dc2ad55_3de67331",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-05-14T12:23:01Z",
+      "side": 1,
+      "message": "Install oak_atf_image.dev_rev1.bin (firmware that enables 4-cores) on oak-rev1 and boot to UI",
+      "range": {
+        "startLine": 10,
+        "startChar": 5,
+        "endLine": 10,
+        "endChar": 43
+      },
+      "revId": "6528da9e553279bfb2ccd194f131342d9a7c753a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
