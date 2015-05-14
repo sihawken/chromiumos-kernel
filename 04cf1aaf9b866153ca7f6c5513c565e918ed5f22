@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "cd8d8546_ab685e68",
+        "filename": "drivers/gpu/drm/i915/intel_ddi.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 1223,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2015-05-14T20:20:22Z",
+      "side": 1,
+      "message": "this should really go in a header file -- don\u0027t we have one for the cros ec?",
+      "revId": "04cf1aaf9b866153ca7f6c5513c565e918ed5f22",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
