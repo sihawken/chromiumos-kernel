@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4d9a7579_9bb5b7c1",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-05-14T12:19:46Z",
+      "side": 1,
+      "message": "Needs more commit message.  Perhaps:\n\nThe variable init (struct clk_init_data) is allocated on the stack.\nWe weren\u0027t initializing the .flags field, so it contains random junk,\nwhich can cause all kinds of interesting issues when the flags are\nparsed by clk_register.\n    \nThe best solution seems to just pass on the flags passed in to our\nclk_register wrappers.",
+      "revId": "abeddbbfe5c4f0cf50b4fe83ba26eebc3c85b478",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6dbd79c9_b9a45785",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-05-14T12:19:46Z",
+      "side": 1,
+      "message": "Also needs Signed-off-by:",
+      "revId": "abeddbbfe5c4f0cf50b4fe83ba26eebc3c85b478",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
