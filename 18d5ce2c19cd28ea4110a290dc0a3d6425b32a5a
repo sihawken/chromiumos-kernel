@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6dbd79c9_b639c652",
+        "filename": "drivers/media/platform/s5p-mfc/s5p_mfc_opr.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1001027
+      },
+      "writtenOn": "2015-05-14T08:14:31Z",
+      "side": 1,
+      "message": "I\u0027m wondering, do we really need this? We should always clean up after errors, in any state, and if the queues are empty, we\u0027ll just do nothing there. Could we remove the switch entirely?",
+      "revId": "18d5ce2c19cd28ea4110a290dc0a3d6425b32a5a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4d9a7579_f89169cc",
+        "filename": "drivers/media/platform/s5p-mfc/s5p_mfc_opr.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 220,
+      "author": {
+        "id": 1001027
+      },
+      "writtenOn": "2015-05-14T08:14:31Z",
+      "side": 1,
+      "message": "Could we just have an infinite loop or extract to a separate function if we prefer to save an indent?",
+      "revId": "18d5ce2c19cd28ea4110a290dc0a3d6425b32a5a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
