@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6dbd79c9_16fb5af7",
+        "filename": "drivers/media/platform/s5p-mfc/s5p_mfc_opr.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1001027
+      },
+      "writtenOn": "2015-05-14T08:33:52Z",
+      "side": 1,
+      "message": "We could also make curr_ctx store ctx, instead of its id.",
+      "revId": "73e7d9b891d2309661f00c575970cc61b5ebb82d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
