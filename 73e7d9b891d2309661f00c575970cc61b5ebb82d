@@ -16,6 +16,24 @@
       "revId": "73e7d9b891d2309661f00c575970cc61b5ebb82d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8dc2ad55_1a761d08",
+        "filename": "drivers/media/platform/s5p-mfc/s5p_mfc_opr.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-05-14T11:08:54Z",
+      "side": 1,
+      "message": "Done in next CL. :)",
+      "parentUuid": "6dbd79c9_16fb5af7",
+      "revId": "73e7d9b891d2309661f00c575970cc61b5ebb82d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
