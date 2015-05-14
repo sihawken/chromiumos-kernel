@@ -42,6 +42,48 @@
     },
     {
       "key": {
+        "uuid": "4d9a7579_dbd81f1a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1001646
+      },
+      "writtenOn": "2015-05-14T12:54:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6dbd79c9_f9aecf60",
+      "range": {
+        "startLine": 7,
+        "startChar": 21,
+        "endLine": 7,
+        "endChar": 68
+      },
+      "revId": "6528da9e553279bfb2ccd194f131342d9a7c753a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4d9a7579_bbdb5b14",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1001646
+      },
+      "writtenOn": "2015-05-14T12:54:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8dc2ad55_fdd23b4f",
+      "revId": "6528da9e553279bfb2ccd194f131342d9a7c753a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4d9a7579_fbbc03a9",
         "filename": "/COMMIT_MSG",
         "patchSetId": 2
@@ -59,6 +101,24 @@
     },
     {
       "key": {
+        "uuid": "8dc2ad55_bdf1a3e3",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1001646
+      },
+      "writtenOn": "2015-05-14T12:54:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4d9a7579_fbbc03a9",
+      "revId": "6528da9e553279bfb2ccd194f131342d9a7c753a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8dc2ad55_3de67331",
         "filename": "/COMMIT_MSG",
         "patchSetId": 2
@@ -70,6 +130,30 @@
       "writtenOn": "2015-05-14T12:23:01Z",
       "side": 1,
       "message": "Install oak_atf_image.dev_rev1.bin (firmware that enables 4-cores) on oak-rev1 and boot to UI",
+      "range": {
+        "startLine": 10,
+        "startChar": 5,
+        "endLine": 10,
+        "endChar": 43
+      },
+      "revId": "6528da9e553279bfb2ccd194f131342d9a7c753a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8dc2ad55_9df4e7d4",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1001646
+      },
+      "writtenOn": "2015-05-14T12:54:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8dc2ad55_3de67331",
       "range": {
         "startLine": 10,
         "startChar": 5,
