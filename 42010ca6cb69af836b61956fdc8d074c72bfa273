@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4d9a7579_e607064a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-05-14T17:18:57Z",
+      "side": 1,
+      "message": "Use:\n\n git cherry-pick -x -s\n\nThis will:\n -x : include the commit (you did that!)\n -s : add your Signed-off-by: (So we can track who did the cherry-pick.\n\nAnd then, for BACKPORTS, above your Sob add something like the following to describe any conflicts you had resolve:\n\n [drinkcat: resolved conflict in xxx by yyy b/c chromeos-3.18 has zzz]",
+      "revId": "42010ca6cb69af836b61956fdc8d074c72bfa273",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8dc2ad55_3d1f5317",
+        "filename": "arch/arm64/boot/dts/Makefile",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-05-14T17:18:57Z",
+      "side": 1,
+      "message": "I don\u0027t think we want this line.  It would be duplicated on line 17 ifeq $(DTB_NAMES),)",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 19
+      },
+      "revId": "42010ca6cb69af836b61956fdc8d074c72bfa273",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8dc2ad55_5d240f67",
+        "filename": "arch/arm64/boot/dts/Makefile",
+        "patchSetId": 1
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-05-14T17:18:57Z",
+      "side": 1,
+      "message": "Yes, I think this is correct - can you note this fixup in the commit message.",
+      "range": {
+        "startLine": 23,
+        "startChar": 37,
+        "endLine": 23,
+        "endChar": 48
+      },
+      "revId": "42010ca6cb69af836b61956fdc8d074c72bfa273",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
