@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "4d9a7579_db849f11",
+        "filename": "drivers/media/platform/s5p-mfc/s5p_mfc_opr.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-05-14T11:07:53Z",
+      "side": 1,
+      "message": "This patch is just moving this function between files, but moving queue cleanup out of this switch shouldn\u0027t introduce any functional change anyway. Will change it.",
+      "parentUuid": "6dbd79c9_b639c652",
+      "revId": "18d5ce2c19cd28ea4110a290dc0a3d6425b32a5a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4d9a7579_f89169cc",
         "filename": "drivers/media/platform/s5p-mfc/s5p_mfc_opr.c",
         "patchSetId": 4
@@ -30,6 +48,24 @@
       "writtenOn": "2015-05-14T08:14:31Z",
       "side": 1,
       "message": "Could we just have an infinite loop or extract to a separate function if we prefer to save an indent?",
+      "revId": "18d5ce2c19cd28ea4110a290dc0a3d6425b32a5a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4d9a7579_bb87db13",
+        "filename": "drivers/media/platform/s5p-mfc/s5p_mfc_opr.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 220,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-05-14T11:07:53Z",
+      "side": 1,
+      "message": "Goto retry is not an uncommon pattern in the kernel, although I don\u0027t like it too much either. Will split this into two functions.",
+      "parentUuid": "4d9a7579_f89169cc",
       "revId": "18d5ce2c19cd28ea4110a290dc0a3d6425b32a5a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
