@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "8dc2ad55_48ac4f17",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2015-05-15T02:33:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4d9a7579_e607064a",
+      "revId": "42010ca6cb69af836b61956fdc8d074c72bfa273",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8dc2ad55_3d1f5317",
         "filename": "arch/arm64/boot/dts/Makefile",
         "patchSetId": 1
@@ -42,6 +60,30 @@
     },
     {
       "key": {
+        "uuid": "4d9a7579_ccaea313",
+        "filename": "arch/arm64/boot/dts/Makefile",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2015-05-15T02:33:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8dc2ad55_3d1f5317",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 19
+      },
+      "revId": "42010ca6cb69af836b61956fdc8d074c72bfa273",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8dc2ad55_5d240f67",
         "filename": "arch/arm64/boot/dts/Makefile",
         "patchSetId": 1
@@ -53,6 +95,30 @@
       "writtenOn": "2015-05-14T17:18:57Z",
       "side": 1,
       "message": "Yes, I think this is correct - can you note this fixup in the commit message.",
+      "range": {
+        "startLine": 23,
+        "startChar": 37,
+        "endLine": 23,
+        "endChar": 48
+      },
+      "revId": "42010ca6cb69af836b61956fdc8d074c72bfa273",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6dbd79c9_9c1309df",
+        "filename": "arch/arm64/boot/dts/Makefile",
+        "patchSetId": 1
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2015-05-15T02:33:03Z",
+      "side": 1,
+      "message": "Well, actually this is wrong. At least that\u0027s not the way it was implemented in arch/arm/boot/dts/Makefile (they keep $(dtb-y)).\n\nBut it does not really matters, the next commit removes this line...",
+      "parentUuid": "8dc2ad55_5d240f67",
       "range": {
         "startLine": 23,
         "startChar": 37,
