@@ -128,6 +128,30 @@
       "revId": "42010ca6cb69af836b61956fdc8d074c72bfa273",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4d9a7579_673dd06f",
+        "filename": "arch/arm64/boot/dts/Makefile",
+        "patchSetId": 1
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-05-15T04:38:28Z",
+      "side": 1,
+      "message": "I think it is correct, since due [0] (a patch we inherited from android-3.18, \"$(DTB_LIST)\" is now the correct list of dtbs:\n  either the list of dtbs in  CONFIG_BUILD_ARM64_APPENDED_DTB_IMAGE_NAMES, or dtb-y\n\n[0] 082d89f ARM64: add option to build Image.gz/dtb combo\n\nBut it is true that this is a moot point :-)",
+      "parentUuid": "6dbd79c9_9c1309df",
+      "range": {
+        "startLine": 23,
+        "startChar": 37,
+        "endLine": 23,
+        "endChar": 48
+      },
+      "revId": "42010ca6cb69af836b61956fdc8d074c72bfa273",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
