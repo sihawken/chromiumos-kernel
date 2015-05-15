@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "edb169f2_e03ff383",
+        "filename": "drivers/mmc/host/sdhci-tegra.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 649,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-05-15T20:58:56Z",
+      "side": 1,
+      "message": "I think you want put_noidle here otherwise you\u0027ll end up disabling the clock twice.",
+      "range": {
+        "startLine": 649,
+        "startChar": 1,
+        "endLine": 649,
+        "endChar": 20
+      },
+      "revId": "8fbfb6a4d40d7e914d0c5e0302f47debf6c01f90",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "edb169f2_003dc78b",
+        "filename": "drivers/mmc/host/sdhci-tegra.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 738,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-05-15T20:58:56Z",
+      "side": 1,
+      "message": "Probably should bail out if this fails.",
+      "range": {
+        "startLine": 738,
+        "startChar": 1,
+        "endLine": 738,
+        "endChar": 39
+      },
+      "revId": "8fbfb6a4d40d7e914d0c5e0302f47debf6c01f90",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6de499f7_f0c1869f",
+        "filename": "drivers/mmc/host/sdhci-tegra.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 750,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-05-15T20:58:56Z",
+      "side": 1,
+      "message": "Disable clock on failure?",
+      "range": {
+        "startLine": 750,
+        "startChar": 1,
+        "endLine": 750,
+        "endChar": 39
+      },
+      "revId": "8fbfb6a4d40d7e914d0c5e0302f47debf6c01f90",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
