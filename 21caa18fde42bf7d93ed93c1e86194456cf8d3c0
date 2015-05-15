@@ -69,6 +69,24 @@
       "revId": "21caa18fde42bf7d93ed93c1e86194456cf8d3c0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0da4fdb8_0b6de7fe",
+        "filename": "drivers/net/wireless-3.18/ath/ath10k/mac.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 4949,
+      "author": {
+        "id": 1124994
+      },
+      "writtenOn": "2015-05-15T20:36:39Z",
+      "side": 1,
+      "message": "sorry, still not clear to me. what is the user command that causes the driver to take the else path ? if rate is WMI_FIXED_RATE_NOE and nss \u003d 2, what does FW do with this combination ?",
+      "parentUuid": "8dc2ad55_c956a1e6",
+      "revId": "21caa18fde42bf7d93ed93c1e86194456cf8d3c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
