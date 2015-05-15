@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0da4fdb8_cb183f75",
+        "filename": "Documentation/devicetree/bindings/mmc/nvidia,tegra20-sdhci.txt",
+        "patchSetId": 2
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-05-15T20:38:33Z",
+      "side": 1,
+      "message": "Since each of these encode two separate values, maybe it makes more sense to have something like:\n\nnvidia,3v3-pu-offset\nnvidia,3v3-pd-offset\nnvidia,1v8-pu-offset\nnvidia,1v8-pd-offset",
+      "range": {
+        "startLine": 22,
+        "startChar": 1,
+        "endLine": 22,
+        "endChar": 26
+      },
+      "revId": "6f6acf58bb7702c6cae06cffa2443f9c2d26627a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "cd8d8546_b2f51f03",
+        "filename": "drivers/mmc/host/sdhci-tegra.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-05-15T20:38:33Z",
+      "side": 1,
+      "message": "nit: hex constants should be lower-case",
+      "range": {
+        "startLine": 39,
+        "startChar": 26,
+        "endLine": 39,
+        "endChar": 31
+      },
+      "revId": "6f6acf58bb7702c6cae06cffa2443f9c2d26627a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "eda6c9c2_add78a75",
+        "filename": "drivers/mmc/host/sdhci-tegra.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-05-15T20:38:33Z",
+      "side": 1,
+      "message": "Maybe initialize vref_sel before the switch?",
+      "range": {
+        "startLine": 169,
+        "startChar": 0,
+        "endLine": 170,
+        "endChar": 41
+      },
+      "revId": "6f6acf58bb7702c6cae06cffa2443f9c2d26627a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0da4fdb8_0b016707",
+        "filename": "drivers/mmc/host/sdhci-tegra.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 205,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-05-15T20:38:33Z",
+      "side": 1,
+      "message": "How long does calibration take?  1ms is a long time to just spin...",
+      "range": {
+        "startLine": 205,
+        "startChar": 2,
+        "endLine": 205,
+        "endChar": 12
+      },
+      "revId": "6f6acf58bb7702c6cae06cffa2443f9c2d26627a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
