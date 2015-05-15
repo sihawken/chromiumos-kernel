@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "6dbd79c9_a268a068",
+        "filename": "drivers/net/wireless-3.18/ath/ath10k/mac.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 4781,
+      "author": {
+        "id": 1119409
+      },
+      "writtenOn": "2015-05-15T20:06:04Z",
+      "side": 1,
+      "message": "ex) iw wlan1 set bitrates vht-mcs-5 1:0-9 3:0-9\nThe first digit before colon indicates fixed nss number.\n1:0-9 -\u003e nss 1 for mcs 0 ~ 9\n3:0-9 -\u003e nss 3 for mcs 0 ~ 9\nnss 2: use driver\u0027s default settings.",
+      "parentUuid": "ed2329ea_d0ee0d34",
+      "revId": "21caa18fde42bf7d93ed93c1e86194456cf8d3c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "cd1ae5b3_a19ea536",
         "filename": "drivers/net/wireless-3.18/ath/ath10k/mac.c",
         "patchSetId": 2
@@ -30,6 +48,24 @@
       "writtenOn": "2015-05-13T22:01:31Z",
       "side": 1,
       "message": "Looks like here we are handling the case where user does not specify a single rate in which case we are fixing the NSS and does FW handle fixed NSS command ?  if NSS is fixed does it mean that rate control only use the all rates MCS 0 to 9 but will fix the NSS ?",
+      "revId": "21caa18fde42bf7d93ed93c1e86194456cf8d3c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8dc2ad55_c956a1e6",
+        "filename": "drivers/net/wireless-3.18/ath/ath10k/mac.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 4949,
+      "author": {
+        "id": 1119409
+      },
+      "writtenOn": "2015-05-15T20:06:04Z",
+      "side": 1,
+      "message": "FW is able to handle fixed nss using chain mask, but it does not mean fixed NSS uses all rates. Fixed/not-fixed NSS and fixed/not-fixed rates can be used combined.",
+      "parentUuid": "cd1ae5b3_a19ea536",
       "revId": "21caa18fde42bf7d93ed93c1e86194456cf8d3c0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
