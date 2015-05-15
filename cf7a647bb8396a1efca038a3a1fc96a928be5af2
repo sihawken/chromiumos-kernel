@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6dbd79c9_bca44585",
+        "filename": "drivers/soc/tegra/tegra_ppm.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1109104
+      },
+      "writtenOn": "2015-05-15T00:17:11Z",
+      "side": 1,
+      "message": "Only enable for CONFIG_DEBUG_FS?",
+      "revId": "cf7a647bb8396a1efca038a3a1fc96a928be5af2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4d9a7579_acf4ffd3",
+        "filename": "drivers/soc/tegra/tegra_ppm.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 398,
+      "author": {
+        "id": 1109104
+      },
+      "writtenOn": "2015-05-15T00:17:11Z",
+      "side": 1,
+      "message": "Why not make this match the order of the structure (budget, temp_c, cores, units, maxf)",
+      "revId": "cf7a647bb8396a1efca038a3a1fc96a928be5af2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
