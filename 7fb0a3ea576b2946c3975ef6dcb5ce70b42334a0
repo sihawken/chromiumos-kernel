@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "6db0190a_9bbc0bcc",
+        "filename": "drivers/clk/tegra/clk-tegra124-dfll-fcpu.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1000397
+      },
+      "writtenOn": "2015-05-17T16:20:10Z",
+      "side": 1,
+      "message": "OK, I add this.",
+      "parentUuid": "cd8d8546_196d3eff",
+      "range": {
+        "startLine": 47,
+        "startChar": 0,
+        "endLine": 47,
+        "endChar": 50
+      },
+      "revId": "7fb0a3ea576b2946c3975ef6dcb5ce70b42334a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0da4fdb8_4287d4aa",
         "filename": "drivers/clk/tegra/clk-tegra124-dfll-fcpu.c",
         "patchSetId": 1
@@ -36,6 +60,30 @@
       "writtenOn": "2015-05-15T17:48:01Z",
       "side": 1,
       "message": "const",
+      "range": {
+        "startLine": 98,
+        "startChar": 0,
+        "endLine": 98,
+        "endChar": 49
+      },
+      "revId": "7fb0a3ea576b2946c3975ef6dcb5ce70b42334a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8db54dfa_3c7a91b5",
+        "filename": "drivers/clk/tegra/clk-tegra124-dfll-fcpu.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1000397
+      },
+      "writtenOn": "2015-05-17T16:20:10Z",
+      "side": 1,
+      "message": "ok, I will do this.",
+      "parentUuid": "0da4fdb8_4287d4aa",
       "range": {
         "startLine": 98,
         "startChar": 0,
