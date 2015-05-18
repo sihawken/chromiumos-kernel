@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "0da23dbf_3a05f141",
+        "filename": "arch/arm/mach-rockchip/embedded/rk3288-dmc-sram.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 319,
+      "author": {
+        "id": 1001880
+      },
+      "writtenOn": "2015-05-18T20:21:07Z",
+      "side": 1,
+      "message": "These are offsets from memory address 0x0. I\u0027ll just create a variable \"void *mem_start\" to make that clear.",
+      "parentUuid": "cd8d8546_239e47ae",
+      "range": {
+        "startLine": 319,
+        "startChar": 13,
+        "endLine": 319,
+        "endChar": 31
+      },
+      "revId": "5b088f3a9125166cef8260ad4eba89eb45b63f66",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0da4fdb8_3c5f5678",
         "filename": "arch/arm/mach-rockchip/embedded/rk3288-dmc-sram.c",
         "patchSetId": 1
@@ -36,6 +60,30 @@
       "writtenOn": "2015-05-15T17:11:08Z",
       "side": 1,
       "message": "Why is this changed?",
+      "range": {
+        "startLine": 930,
+        "startChar": 14,
+        "endLine": 930,
+        "endChar": 17
+      },
+      "revId": "5b088f3a9125166cef8260ad4eba89eb45b63f66",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "cdabc59c_8824b8dc",
+        "filename": "arch/arm/mach-rockchip/embedded/rk3288-dmc-sram.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 930,
+      "author": {
+        "id": 1001880
+      },
+      "writtenOn": "2015-05-18T20:21:07Z",
+      "side": 1,
+      "message": "Data training address starts at 0x0 since we just restore the memory now.",
+      "parentUuid": "0da4fdb8_3c5f5678",
       "range": {
         "startLine": 930,
         "startChar": 14,
