@@ -27,6 +27,9 @@ enum tegra_xusb_mbox_cmd {
 	MBOX_CMD_STOP_HSIC_IDLE,
 	MBOX_CMD_DBC_WAKE_STACK, /* unused */
 	MBOX_CMD_HSIC_PRETEND_CONNECT,
+	MBOX_CMD_RESET_SSPI,
+	MBOX_CMD_DISABLE_SS_LFPS_DETECTION,
+	MBOX_CMD_ENABLE_SS_LFPS_DETECTION,
 
 	MBOX_CMD_MAX,
 
@@ -39,5 +42,26 @@ struct tegra_xusb_mbox_msg {
 	u32 cmd;
 	u32 data;
 };
+
+struct phy;
+struct tegra_utmi_pad_config;
+
+extern int tegra_xusb_usb3_phy_wake_enable(struct phy *phy);
+extern int tegra_xusb_usb3_phy_wake_disable(struct phy *phy);
+
+extern int tegra_xusb_utmi_phy_wake_enable(struct phy *phy);
+extern int tegra_xusb_utmi_phy_wake_disable(struct phy *phy);
+
+extern int tegra_xusb_hsic_phy_wake_enable(struct phy *phy);
+extern int tegra_xusb_hsic_phy_wake_disable(struct phy *phy);
+
+extern int
+tegra_xusb_utmi_phy_get_pad_config(struct phy *phy,
+				   struct tegra_utmi_pad_config *config);
+
+extern int tegra_xusb_utmi_set_vbus_override(struct phy *phy);
+extern int tegra_xusb_utmi_clear_vbus_override(struct phy *phy);
+
+extern bool tegra_xusb_utmi_phy_is_dual_role(struct phy *phy);
 
 #endif /* __SOC_TEGRA_XUSB_H__ */

@@ -13,6 +13,8 @@
 #include <drm/drm_atomic.h>
 #include <drm/drm_atomic_helper.h>
 
+#include <soc/tegra/tegra_emc.h>
+
 #include "drm.h"
 #include "gem.h"
 
@@ -25,6 +27,7 @@
 
 struct tegra_drm_file {
 	struct list_head contexts;
+	struct mutex lock;
 };
 
 static void tegra_atomic_schedule(struct tegra_drm *tegra,
@@ -32,6 +35,86 @@ static void tegra_atomic_schedule(struct tegra_drm *tegra,
 {
 	tegra->commit.state = state;
 	schedule_work(&tegra->commit.work);
+}
+
+static bool framebuffer_changed(struct drm_device *dev,
+				struct drm_atomic_state *old_state,
+				struct drm_crtc *crtc)
+{
+	struct drm_plane *plane;
+	struct drm_plane_state *old_plane_state;
+	int i;
+
+	for_each_plane_in_state(old_state, plane, old_plane_state, i) {
+		if (plane->state->crtc != crtc &&
+		    old_plane_state->crtc != crtc)
+			continue;
+
+		if (plane->state->fb != old_plane_state->fb)
+			return true;
+	}
+
+	return false;
+}
+
+static void tegra_atomic_wait_for_flip_complete(struct drm_device *dev,
+			struct drm_atomic_state *old_state)
+{
+	struct drm_crtc *crtc;
+	struct drm_crtc_state *old_crtc_state;
+	int i, ret;
+
+	for_each_crtc_in_state(old_state, crtc, old_crtc_state, i) {
+		/* No one cares about the old state, so abuse it for tracking
+		 * and store whether we hold a vblank reference (and should do a
+		 * vblank wait) in the ->enable boolean. */
+		old_crtc_state->enable = false;
+
+		if (!crtc->state->enable) {
+			WARN_ON(crtc->state->event);
+			continue;
+		}
+
+		/* Legacy cursor ioctls are completely unsynced, and userspace
+		 * relies on that (by doing tons of cursor updates). */
+		if (old_state->legacy_cursor_update) {
+			WARN_ON(crtc->state->event);
+			continue;
+		}
+
+
+		if (!framebuffer_changed(dev, old_state, crtc) &&
+		    !crtc->state->event)
+			continue;
+
+		ret = drm_crtc_vblank_get(crtc);
+		if (ret != 0)
+			continue;
+
+		old_crtc_state->enable = true;
+		old_crtc_state->last_vblank_count = drm_vblank_count(dev, i);
+	}
+
+	for_each_crtc_in_state(old_state, crtc, old_crtc_state, i) {
+		if (!old_crtc_state->enable)
+			continue;
+
+		ret = wait_event_timeout(dev->vblank[i].queue,
+				crtc->state->event ?
+					crtc->state->event == NULL :
+					old_crtc_state->last_vblank_count !=
+						drm_vblank_count(dev, i),
+				msecs_to_jiffies(50));
+
+		if (crtc->primary && crtc->primary->state && crtc->primary->state->fb) {
+			if (!ret)
+				DRM_ERROR("Timeout waiting for FB=%x/%p\n",
+					crtc->primary->state->fb->base.id,
+					crtc->state->event);
+		}
+
+		drm_crtc_vblank_put(crtc);
+	}
 }
 
 static void tegra_atomic_complete(struct tegra_drm *tegra,
@@ -54,12 +137,15 @@ static void tegra_atomic_complete(struct tegra_drm *tegra,
 	 * composition of the next frame right after having submitted the
 	 * current layout.
 	 */
+	tegra_dc_update_emc_pre_commit(state);
 
-	drm_atomic_helper_commit_pre_planes(drm, state);
-	drm_atomic_helper_commit_planes(drm, state);
-	drm_atomic_helper_commit_post_planes(drm, state);
+	drm_atomic_helper_commit_modeset_disables(drm, state);
+	drm_atomic_helper_commit_planes(drm, state, false);
+	drm_atomic_helper_commit_modeset_enables(drm, state);
 
-	drm_atomic_helper_wait_for_vblanks(drm, state);
+	tegra_atomic_wait_for_flip_complete(drm, state);
+
+	tegra_dc_update_emc_post_commit(state);
 
 	drm_atomic_helper_cleanup_planes(drm, state);
 	drm_atomic_state_free(state);
@@ -71,6 +157,27 @@ static void tegra_atomic_work(struct work_struct *work)
 					       commit.work);
 
 	tegra_atomic_complete(tegra, tegra->commit.state);
+}
+
+static int tegra_atomic_check(struct drm_device *drm,
+			      struct drm_atomic_state *state)
+{
+	int err;
+
+	err = drm_atomic_helper_check(drm, state);
+	if (err) {
+		DRM_ERROR("drm atomic check failed: %d\n", err);
+		return err;
+	}
+
+	/* Evaluate the EMC bandwidth */
+	err = tegra_dc_evaluate_bandwidth(state);
+	if (err) {
+		DRM_ERROR("EMC bandwidth evaluation failed: %d\n", err);
+		return err;
+	}
+
+	return 0;
 }
 
 static int tegra_atomic_commit(struct drm_device *drm,
@@ -104,12 +211,14 @@ static int tegra_atomic_commit(struct drm_device *drm,
 	return 0;
 }
 
+extern void host1x_set_drm_device(struct device *dev, struct drm_device *);
+
 static const struct drm_mode_config_funcs tegra_drm_mode_funcs = {
 	.fb_create = tegra_fb_create,
 #ifdef CONFIG_DRM_TEGRA_FBDEV
 	.output_poll_changed = tegra_fb_output_poll_changed,
 #endif
-	.atomic_check = drm_atomic_helper_check,
+	.atomic_check = tegra_atomic_check,
 	.atomic_commit = tegra_atomic_commit,
 };
 
@@ -133,6 +242,16 @@ static int tegra_drm_load(struct drm_device *drm, unsigned long flags)
 		DRM_DEBUG("IOMMU context initialized\n");
 		drm_mm_init(&tegra->mm, 0, SZ_2G);
 	}
+
+	/* Enable IOMMU for host1x */
+	err = iommu_attach_device(tegra->domain, device->dev.parent);
+	if (err < 0) {
+		dev_err(device->dev.parent, "failed to attach to domain: %d\n",
+			err);
+		return err;
+	}
+
+	host1x_set_drm_device(device->dev.parent, drm);
 
 	mutex_init(&tegra->clients_lock);
 	INIT_LIST_HEAD(&tegra->clients);
@@ -179,6 +298,8 @@ static int tegra_drm_load(struct drm_device *drm, unsigned long flags)
 	err = drm_vblank_init(drm, drm->mode_config.num_crtc);
 	if (err < 0)
 		goto device;
+
+	drm->vblank_disable_allowed = true;
 
 	err = tegra_drm_fb_init(drm);
 	if (err < 0)
@@ -239,6 +360,7 @@ static int tegra_drm_open(struct drm_device *drm, struct drm_file *filp)
 		return -ENOMEM;
 
 	INIT_LIST_HEAD(&fpriv->contexts);
+	mutex_init(&fpriv->lock);
 	filp->driver_priv = fpriv;
 
 	return 0;
@@ -247,6 +369,14 @@ static int tegra_drm_open(struct drm_device *drm, struct drm_file *filp)
 static void tegra_drm_context_free(struct tegra_drm_context *context)
 {
 	context->client->ops->close_channel(context);
+
+	mutex_lock(&context->lock);
+	if (context->keepon) {
+		host1x_module_idle(&context->client->base);
+		context->keepon = false;
+	}
+	mutex_unlock(&context->lock);
+
 	kfree(context);
 }
 
@@ -268,10 +398,6 @@ host1x_bo_lookup(struct drm_device *drm, struct drm_file *file, u32 handle)
 	gem = drm_gem_object_lookup(drm, file, handle);
 	if (!gem)
 		return NULL;
-
-	mutex_lock(&drm->struct_mutex);
-	drm_gem_object_unreference(gem);
-	mutex_unlock(&drm->struct_mutex);
 
 	bo = to_tegra_bo(gem);
 	return &bo->base;
@@ -329,19 +455,20 @@ int tegra_drm_submit(struct tegra_drm_context *context,
 		(void __user *)(uintptr_t)args->relocs;
 	struct drm_tegra_waitchk __user *waitchks =
 		(void __user *)(uintptr_t)args->waitchks;
-	struct drm_tegra_syncpt syncpt;
+	struct drm_tegra_syncpt __user *syncpts =
+		(void __user *)(uintptr_t)args->syncpts;
+	u32 __user *fences = (void __user *)(uintptr_t)args->fences;
 	struct host1x_job *job;
+	unsigned int i;
 	int err;
 
-	/* We don't yet support other than one syncpt_incr struct per submit */
-	if (args->num_syncpts != 1)
-		return -EINVAL;
-
 	job = host1x_job_alloc(context->channel, args->num_cmdbufs,
-			       args->num_relocs, args->num_waitchks);
+			       args->num_relocs, args->num_waitchks,
+			       args->num_syncpts);
 	if (!job)
 		return -ENOMEM;
 
+	job->num_syncpts = args->num_syncpts;
 	job->num_relocs = args->num_relocs;
 	job->num_waitchk = args->num_waitchks;
 	job->client = (u32)args->context;
@@ -383,15 +510,21 @@ int tegra_drm_submit(struct tegra_drm_context *context,
 		goto fail;
 	}
 
-	if (copy_from_user(&syncpt, (void __user *)(uintptr_t)args->syncpts,
-			   sizeof(syncpt))) {
-		err = -EFAULT;
-		goto fail;
+	for (i = 0; i < args->num_syncpts; i++) {
+		struct drm_tegra_syncpt syncpt;
+
+		if (copy_from_user(&syncpt, &syncpts[i],
+				   sizeof(syncpt))) {
+			err = -EFAULT;
+			goto fail;
+		}
+
+		job->syncpts[i].incrs = syncpt.incrs;
+		job->syncpts[i].id = syncpt.id;
 	}
 
 	job->is_addr_reg = context->client->ops->is_addr_reg;
-	job->syncpt_incrs = syncpt.incrs;
-	job->syncpt_id = syncpt.id;
+	job->reset = context->client->ops->reset;
 	job->timeout = 10000;
 
 	if (args->timeout && args->timeout < 10000)
@@ -405,7 +538,19 @@ int tegra_drm_submit(struct tegra_drm_context *context,
 	if (err)
 		goto fail_submit;
 
-	args->fence = job->syncpt_end;
+	args->fence = job->syncpts[0].end;
+
+	/* Deliver multiple fences back to the userspace */
+	if (fences) {
+		for (i = 0; i < args->num_syncpts; ++i) {
+			u32 fence = job->syncpts[i].end;
+
+			err = copy_to_user(fences, &fence, sizeof(u32));
+			if (err)
+				break;
+			fences++;
+		}
+	}
 
 	host1x_job_put(job);
 	return 0;
@@ -413,6 +558,7 @@ int tegra_drm_submit(struct tegra_drm_context *context,
 fail_submit:
 	host1x_job_unpin(job);
 fail:
+	host1x_job_bo_put(job);
 	host1x_job_put(job);
 	return err;
 }
@@ -429,11 +575,13 @@ static bool tegra_drm_file_owns_context(struct tegra_drm_file *file,
 {
 	struct tegra_drm_context *ctx;
 
+	mutex_lock(&file->lock);
 	list_for_each_entry(ctx, &file->contexts, list)
 		if (ctx == context)
-			return true;
+			break;
+	mutex_unlock(&file->lock);
 
-	return false;
+	return ctx == context;
 }
 
 static int tegra_gem_create(struct drm_device *drm, void *data,
@@ -534,9 +682,12 @@ static int tegra_open_channel(struct drm_device *drm, void *data,
 			if (err)
 				break;
 
+			mutex_lock(&fpriv->lock);
 			list_add(&context->list, &fpriv->contexts);
+			mutex_unlock(&fpriv->lock);
 			args->context = (uintptr_t)context;
 			context->client = client;
+			mutex_init(&context->lock);
 			return 0;
 		}
 
@@ -556,7 +707,9 @@ static int tegra_close_channel(struct drm_device *drm, void *data,
 	if (!tegra_drm_file_owns_context(fpriv, context))
 		return -EINVAL;
 
+	mutex_lock(&fpriv->lock);
 	list_del(&context->list);
+	mutex_unlock(&fpriv->lock);
 	tegra_drm_context_free(context);
 
 	return 0;
@@ -766,24 +919,167 @@ static int tegra_gem_get_flags(struct drm_device *drm, void *data,
 
 	return 0;
 }
+
+static int tegra_get_clk_rate(struct drm_device *drm, void *data,
+					struct drm_file *file)
+{
+	struct tegra_drm *tegra = drm->dev_private;
+	struct tegra_drm_client *client;
+	struct host1x_client *base;
+	struct drm_tegra_get_clk_rate *args = data;
+
+	list_for_each_entry(client, &tegra->clients, list) {
+		base = &client->base;
+		if (base->class == args->id) {
+			if (!base->ops || !base->ops->get_clk_rate) {
+				DRM_INFO("%s: No ops to get clk\n", __func__);
+				return -EINVAL;
+			}
+			return base->ops->get_clk_rate(base, &args->data,
+					args->type);
+		}
+	}
+
+	return -EINVAL;
+}
+
+static int tegra_set_clk_rate(struct drm_device *drm, void *data,
+					struct drm_file *file)
+{
+	struct tegra_drm *tegra = drm->dev_private;
+	struct tegra_drm_client *client;
+	struct host1x_client *base;
+	struct drm_tegra_set_clk_rate *args = data;
+
+	list_for_each_entry(client, &tegra->clients, list) {
+		base = &client->base;
+		if (base->class == args->id) {
+			if (!base->ops || !base->ops->set_clk_rate) {
+				DRM_INFO("%s: No ops to set clk\n", __func__);
+				return -EINVAL;
+			}
+			return base->ops->set_clk_rate(base, args->data,
+					args->type);
+		}
+	}
+	return -EINVAL;
+}
+
+static int tegra_start_keepon(struct drm_device *drm, void *data,
+			      struct drm_file *file)
+{
+	struct tegra_drm_file *fpriv = file->driver_priv;
+	struct drm_tegra_keepon *args = data;
+	struct tegra_drm_context *context;
+	int err;
+
+	context = tegra_drm_get_context(args->context);
+
+	if (!tegra_drm_file_owns_context(fpriv, context))
+		return -ENODEV;
+
+	mutex_lock(&context->lock);
+
+	if (context->keepon) {
+		err = -EINVAL;
+		goto done;
+	}
+
+	err = host1x_module_busy(&context->client->base);
+	if (err < 0)
+		goto done;
+
+	context->keepon = true;
+
+done:
+	mutex_unlock(&context->lock);
+	return err;
+}
+
+static int tegra_stop_keepon(struct drm_device *drm, void *data,
+			      struct drm_file *file)
+{
+	struct tegra_drm_file *fpriv = file->driver_priv;
+	struct drm_tegra_keepon *args = data;
+	struct tegra_drm_context *context;
+	int err = 0;
+
+	context = tegra_drm_get_context(args->context);
+
+	if (!tegra_drm_file_owns_context(fpriv, context))
+		return -ENODEV;
+
+	mutex_lock(&context->lock);
+
+	if (!context->keepon) {
+		err = -EINVAL;
+		goto done;
+	}
+
+	context->keepon = false;
+
+	host1x_module_idle(&context->client->base);
+
+done:
+	mutex_unlock(&context->lock);
+	return err;
+}
+
+static int tegra_get_clk_constraint(struct drm_device *drm, void *data,
+				    struct drm_file *file)
+{
+	struct tegra_drm_file *fpriv = file->driver_priv;
+	struct tegra_drm_context *context;
+	struct drm_tegra_constraint *args = data;
+
+	context = tegra_drm_get_context(args->context);
+	if (!tegra_drm_file_owns_context(fpriv, context))
+		return -ENODEV;
+
+	return host1x_module_get_rate(&context->client->base, &context->user,
+				      args->index, (unsigned long *)&args->rate,
+				      args->type);
+}
+
+static int tegra_set_clk_constraint(struct drm_device *drm, void *data,
+				    struct drm_file *file)
+{
+	struct tegra_drm_file *fpriv = file->driver_priv;
+	struct tegra_drm_context *context;
+	struct drm_tegra_constraint *args = data;
+
+	context = tegra_drm_get_context(args->context);
+	if (!tegra_drm_file_owns_context(fpriv, context))
+		return -ENODEV;
+
+	return host1x_module_set_rate(&context->client->base, &context->user,
+				      args->index, args->rate, args->type);
+}
+
 #endif
 
 static const struct drm_ioctl_desc tegra_drm_ioctls[] = {
 #ifdef CONFIG_DRM_TEGRA_STAGING
-	DRM_IOCTL_DEF_DRV(TEGRA_GEM_CREATE, tegra_gem_create, DRM_UNLOCKED),
-	DRM_IOCTL_DEF_DRV(TEGRA_GEM_MMAP, tegra_gem_mmap, DRM_UNLOCKED),
-	DRM_IOCTL_DEF_DRV(TEGRA_SYNCPT_READ, tegra_syncpt_read, DRM_UNLOCKED),
-	DRM_IOCTL_DEF_DRV(TEGRA_SYNCPT_INCR, tegra_syncpt_incr, DRM_UNLOCKED),
-	DRM_IOCTL_DEF_DRV(TEGRA_SYNCPT_WAIT, tegra_syncpt_wait, DRM_UNLOCKED),
-	DRM_IOCTL_DEF_DRV(TEGRA_OPEN_CHANNEL, tegra_open_channel, DRM_UNLOCKED),
-	DRM_IOCTL_DEF_DRV(TEGRA_CLOSE_CHANNEL, tegra_close_channel, DRM_UNLOCKED),
-	DRM_IOCTL_DEF_DRV(TEGRA_GET_SYNCPT, tegra_get_syncpt, DRM_UNLOCKED),
-	DRM_IOCTL_DEF_DRV(TEGRA_SUBMIT, tegra_submit, DRM_UNLOCKED),
-	DRM_IOCTL_DEF_DRV(TEGRA_GET_SYNCPT_BASE, tegra_get_syncpt_base, DRM_UNLOCKED),
+	DRM_IOCTL_DEF_DRV(TEGRA_GEM_CREATE, tegra_gem_create, DRM_UNLOCKED|DRM_RENDER_ALLOW),
+	DRM_IOCTL_DEF_DRV(TEGRA_GEM_MMAP, tegra_gem_mmap, DRM_UNLOCKED|DRM_RENDER_ALLOW),
+	DRM_IOCTL_DEF_DRV(TEGRA_SYNCPT_READ, tegra_syncpt_read, DRM_UNLOCKED|DRM_RENDER_ALLOW),
+	DRM_IOCTL_DEF_DRV(TEGRA_SYNCPT_INCR, tegra_syncpt_incr, DRM_UNLOCKED|DRM_RENDER_ALLOW),
+	DRM_IOCTL_DEF_DRV(TEGRA_SYNCPT_WAIT, tegra_syncpt_wait, DRM_UNLOCKED|DRM_RENDER_ALLOW),
+	DRM_IOCTL_DEF_DRV(TEGRA_OPEN_CHANNEL, tegra_open_channel, DRM_UNLOCKED|DRM_RENDER_ALLOW),
+	DRM_IOCTL_DEF_DRV(TEGRA_CLOSE_CHANNEL, tegra_close_channel, DRM_UNLOCKED|DRM_RENDER_ALLOW),
+	DRM_IOCTL_DEF_DRV(TEGRA_GET_SYNCPT, tegra_get_syncpt, DRM_UNLOCKED|DRM_RENDER_ALLOW),
+	DRM_IOCTL_DEF_DRV(TEGRA_SUBMIT, tegra_submit, DRM_UNLOCKED|DRM_RENDER_ALLOW),
+	DRM_IOCTL_DEF_DRV(TEGRA_GET_SYNCPT_BASE, tegra_get_syncpt_base, DRM_UNLOCKED|DRM_RENDER_ALLOW),
 	DRM_IOCTL_DEF_DRV(TEGRA_GEM_SET_TILING, tegra_gem_set_tiling, DRM_UNLOCKED),
 	DRM_IOCTL_DEF_DRV(TEGRA_GEM_GET_TILING, tegra_gem_get_tiling, DRM_UNLOCKED),
 	DRM_IOCTL_DEF_DRV(TEGRA_GEM_SET_FLAGS, tegra_gem_set_flags, DRM_UNLOCKED),
 	DRM_IOCTL_DEF_DRV(TEGRA_GEM_GET_FLAGS, tegra_gem_get_flags, DRM_UNLOCKED),
+	DRM_IOCTL_DEF_DRV(TEGRA_GET_CLK_RATE, tegra_get_clk_rate, DRM_UNLOCKED|DRM_RENDER_ALLOW),
+	DRM_IOCTL_DEF_DRV(TEGRA_SET_CLK_RATE, tegra_set_clk_rate, DRM_UNLOCKED|DRM_RENDER_ALLOW),
+	DRM_IOCTL_DEF_DRV(TEGRA_START_KEEPON, tegra_start_keepon, DRM_UNLOCKED|DRM_RENDER_ALLOW),
+	DRM_IOCTL_DEF_DRV(TEGRA_STOP_KEEPON, tegra_stop_keepon, DRM_UNLOCKED|DRM_RENDER_ALLOW),
+	DRM_IOCTL_DEF_DRV(TEGRA_GET_CLK_CONSTRAINT, tegra_get_clk_constraint, DRM_UNLOCKED|DRM_RENDER_ALLOW),
+	DRM_IOCTL_DEF_DRV(TEGRA_SET_CLK_CONSTRAINT, tegra_set_clk_constraint, DRM_UNLOCKED|DRM_RENDER_ALLOW),
 #endif
 };
 
@@ -814,7 +1110,8 @@ static struct drm_crtc *tegra_crtc_from_pipe(struct drm_device *drm,
 	return NULL;
 }
 
-static u32 tegra_drm_get_vblank_counter(struct drm_device *drm, int pipe)
+static u32 tegra_drm_get_vblank_counter(struct drm_device *drm,
+					unsigned int pipe)
 {
 	struct drm_crtc *crtc = tegra_crtc_from_pipe(drm, pipe);
 	struct tegra_dc *dc = to_tegra_dc(crtc);
@@ -825,7 +1122,7 @@ static u32 tegra_drm_get_vblank_counter(struct drm_device *drm, int pipe)
 	return tegra_dc_get_vblank_counter(dc);
 }
 
-static int tegra_drm_enable_vblank(struct drm_device *drm, int pipe)
+static int tegra_drm_enable_vblank(struct drm_device *drm, unsigned int pipe)
 {
 	struct drm_crtc *crtc = tegra_crtc_from_pipe(drm, pipe);
 	struct tegra_dc *dc = to_tegra_dc(crtc);
@@ -838,7 +1135,7 @@ static int tegra_drm_enable_vblank(struct drm_device *drm, int pipe)
 	return 0;
 }
 
-static void tegra_drm_disable_vblank(struct drm_device *drm, int pipe)
+static void tegra_drm_disable_vblank(struct drm_device *drm, unsigned int pipe)
 {
 	struct drm_crtc *crtc = tegra_crtc_from_pipe(drm, pipe);
 	struct tegra_dc *dc = to_tegra_dc(crtc);
@@ -856,8 +1153,10 @@ static void tegra_drm_preclose(struct drm_device *drm, struct drm_file *file)
 	list_for_each_entry(crtc, &drm->mode_config.crtc_list, head)
 		tegra_dc_cancel_page_flip(crtc, file);
 
+	mutex_lock(&fpriv->lock);
 	list_for_each_entry_safe(context, tmp, &fpriv->contexts, list)
 		tegra_drm_context_free(context);
+	mutex_unlock(&fpriv->lock);
 
 	kfree(fpriv);
 }
@@ -875,7 +1174,7 @@ static int tegra_debugfs_framebuffers(struct seq_file *s, void *data)
 		seq_printf(s, "%3d: user size: %d x %d, depth %d, %d bpp, refcount %d\n",
 			   fb->base.id, fb->width, fb->height, fb->depth,
 			   fb->bits_per_pixel,
-			   atomic_read(&fb->refcount.refcount));
+			   drm_framebuffer_read_refcount(fb));
 	}
 
 	mutex_unlock(&drm->mode_config.fb_lock);
@@ -913,7 +1212,7 @@ static void tegra_debugfs_cleanup(struct drm_minor *minor)
 
 static struct drm_driver tegra_drm_driver = {
 	.driver_features = DRIVER_MODESET | DRIVER_GEM | DRIVER_PRIME |
-				DRIVER_ATOMIC,
+				DRIVER_ATOMIC | DRIVER_RENDER,
 	.load = tegra_drm_load,
 	.unload = tegra_drm_unload,
 	.open = tegra_drm_open,
@@ -1015,6 +1314,19 @@ static int host1x_drm_remove(struct host1x_device *dev)
 static int host1x_drm_suspend(struct device *dev)
 {
 	struct drm_device *drm = dev_get_drvdata(dev);
+	struct drm_connector *connector;
+
+	drm_modeset_lock_all(drm);
+	list_for_each_entry(connector, &drm->mode_config.connector_list, head) {
+		int old_dpms = connector->dpms;
+
+		if (connector->funcs->dpms)
+			connector->funcs->dpms(connector, DRM_MODE_DPMS_OFF);
+
+		/* Set the old mode back to the connector for resume */
+		connector->dpms = old_dpms;
+	}
+	drm_modeset_unlock_all(drm);
 
 	drm_kms_helper_poll_disable(drm);
 
@@ -1024,6 +1336,14 @@ static int host1x_drm_suspend(struct device *dev)
 static int host1x_drm_resume(struct device *dev)
 {
 	struct drm_device *drm = dev_get_drvdata(dev);
+	struct drm_connector *connector;
+
+	drm_modeset_lock_all(drm);
+	list_for_each_entry(connector, &drm->mode_config.connector_list, head) {
+		if (connector->funcs->dpms)
+			connector->funcs->dpms(connector, connector->dpms);
+	}
+	drm_modeset_unlock_all(drm);
 
 	drm_kms_helper_poll_enable(drm);
 
@@ -1054,6 +1374,14 @@ static const struct of_device_id host1x_drm_subdevs[] = {
 	{ .compatible = "nvidia,tegra132-dsi", },
 	{ .compatible = "nvidia,tegra210-dc", },
 	{ .compatible = "nvidia,tegra210-dsi", },
+	{ .compatible = "nvidia,tegra210-vic", },
+	{ .compatible = "nvidia,tegra210-nvenc", },
+	{ .compatible = "nvidia,tegra210-nvjpg", },
+	{ .compatible = "nvidia,tegra210-nvdec", },
+	{ .compatible = "nvidia,tegra210-isp", },
+	{ .compatible = "nvidia,tegra210-vi", },
+	{ .compatible = "nvidia,tegra210-sor", },
+	{ .compatible = "nvidia,tegra210-sor1", },
 	{ /* sentinel */ }
 };
 
@@ -1103,8 +1431,44 @@ static int __init host1x_drm_init(void)
 	if (err < 0)
 		goto unregister_gr2d;
 
+	err = platform_driver_register(&tegra_vic_driver);
+	if (err < 0)
+		goto unregister_gr3d;
+
+	err = platform_driver_register(&tegra_nvenc_driver);
+	if (err < 0)
+		goto unregister_vic;
+
+	err = platform_driver_register(&tegra_nvdec_driver);
+	if (err < 0)
+		goto unregister_nvenc;
+
+	err = platform_driver_register(&tegra_nvjpg_driver);
+	if (err < 0)
+		goto unregister_nvdec;
+
+	err = platform_driver_register(&tegra_isp_driver);
+	if (err < 0)
+		goto unregister_nvjpg;
+
+	err = platform_driver_register(&tegra_vi_driver);
+	if (err < 0)
+		goto unregister_isp;
+
 	return 0;
 
+unregister_isp:
+	platform_driver_unregister(&tegra_isp_driver);
+unregister_nvjpg:
+	platform_driver_unregister(&tegra_nvjpg_driver);
+unregister_nvdec:
+	platform_driver_unregister(&tegra_nvdec_driver);
+unregister_nvenc:
+	platform_driver_unregister(&tegra_nvenc_driver);
+unregister_vic:
+	platform_driver_unregister(&tegra_vic_driver);
+unregister_gr3d:
+	platform_driver_unregister(&tegra_gr3d_driver);
 unregister_gr2d:
 	platform_driver_unregister(&tegra_gr2d_driver);
 unregister_dpaux:
@@ -1125,6 +1489,12 @@ module_init(host1x_drm_init);
 
 static void __exit host1x_drm_exit(void)
 {
+	platform_driver_unregister(&tegra_vi_driver);
+	platform_driver_unregister(&tegra_isp_driver);
+	platform_driver_unregister(&tegra_nvjpg_driver);
+	platform_driver_unregister(&tegra_nvdec_driver);
+	platform_driver_unregister(&tegra_nvenc_driver);
+	platform_driver_unregister(&tegra_vic_driver);
 	platform_driver_unregister(&tegra_gr3d_driver);
 	platform_driver_unregister(&tegra_gr2d_driver);
 	platform_driver_unregister(&tegra_dpaux_driver);

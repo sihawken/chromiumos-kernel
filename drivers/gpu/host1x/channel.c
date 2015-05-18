@@ -19,6 +19,7 @@
 #include <linux/slab.h>
 #include <linux/module.h>
 
+#include "acm.h"
 #include "channel.h"
 #include "dev.h"
 #include "job.h"
@@ -40,32 +41,61 @@ int host1x_channel_list_init(struct host1x *host)
 int host1x_job_submit(struct host1x_job *job)
 {
 	struct host1x *host = dev_get_drvdata(job->channel->dev->parent);
+	int i;
+	int err;
 
-	return host1x_hw_channel_submit(host, job);
+	for (i = 0; i < job->num_syncpts; i++) {
+		err = host1x_module_busy(job->channel->client);
+		if (err < 0)
+			goto error;
+	}
+
+	err = host1x_hw_channel_submit(host, job);
+	if (err)
+		goto error;
+
+	return 0;
+
+error:
+	host1x_module_idle_mult(job->channel->client, i);
+	return err;
 }
 EXPORT_SYMBOL(host1x_job_submit);
 
-struct host1x_channel *host1x_channel_get(struct host1x_channel *channel)
+struct host1x_channel *host1x_channel_get(struct host1x_channel *channel,
+					  struct host1x_user *user)
 {
 	int err = 0;
 
 	mutex_lock(&channel->reflock);
 
-	if (channel->refcount == 0)
+	if (channel->refcount == 0) {
 		err = host1x_cdma_init(&channel->cdma);
+		if (err)
+			goto done;
+	}
 
-	if (!err)
-		channel->refcount++;
+	err = host1x_module_add_user(channel->client, user);
+	if (err)
+		goto err_cdma_deinit;
 
+	channel->refcount++;
+
+err_cdma_deinit:
+	if (channel->refcount == 0)
+		host1x_cdma_deinit(&channel->cdma);
+done:
 	mutex_unlock(&channel->reflock);
-
 	return err ? NULL : channel;
 }
 EXPORT_SYMBOL(host1x_channel_get);
 
-void host1x_channel_put(struct host1x_channel *channel)
+void host1x_channel_put(struct host1x_channel *channel,
+			struct host1x_user *user)
 {
 	mutex_lock(&channel->reflock);
+
+	host1x_module_remove_user(channel->client, user);
 
 	if (channel->refcount == 1) {
 		struct host1x *host = dev_get_drvdata(channel->dev->parent);
@@ -80,9 +110,9 @@ void host1x_channel_put(struct host1x_channel *channel)
 }
 EXPORT_SYMBOL(host1x_channel_put);
 
-struct host1x_channel *host1x_channel_request(struct device *dev)
+struct host1x_channel *host1x_channel_request(struct host1x_client *client)
 {
-	struct host1x *host = dev_get_drvdata(dev->parent);
+	struct host1x *host = dev_get_drvdata(client->dev->parent);
 	int max_channels = host->info->nb_channels;
 	struct host1x_channel *channel = NULL;
 	int index, err;
@@ -102,7 +132,10 @@ struct host1x_channel *host1x_channel_request(struct device *dev)
 		goto fail;
 
 	/* Link device to host1x_channel */
-	channel->dev = dev;
+	channel->dev = client->dev;
+
+	/* Link host1x_client to host1x_channel */
+	channel->client = client;
 
 	/* Add to channel list */
 	list_add_tail(&channel->list, &host->chlist.list);
@@ -113,7 +146,7 @@ struct host1x_channel *host1x_channel_request(struct device *dev)
 	return channel;
 
 fail:
-	dev_err(dev, "failed to init channel\n");
+	dev_err(client->dev, "failed to init channel\n");
 	kfree(channel);
 	mutex_unlock(&host->chlist_mutex);
 	return NULL;

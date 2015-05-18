@@ -38,6 +38,13 @@
 /* Rate-limit the lightbar interface to prevent DoS. */
 static unsigned long lb_interval_jiffies = 50 * HZ / 1000;
 
+/*
+ * Whether or not we have given userspace control of the lightbar.
+ * If this is true, we won't do anything during suspend/resume.
+ */
+static bool userspace_control;
+static struct cros_ec_dev *ec_with_lightbar;
+
 static ssize_t show_interval_msec(struct device *dev,
 				  struct device_attribute *attr, char *buf)
 {
@@ -93,11 +100,11 @@ out:
 	return ret;
 }
 
-#define INIT_MSG(ec, P, R) { \
+#define INIT_MSG(ec, P, R, field) { \
 		.command = EC_CMD_LIGHTBAR_CMD + (ec)->cmd_offset, \
-		.outdata = (uint8_t *)&P, \
-		.outsize = sizeof(P), \
-		.indata = (uint8_t *)&R, \
+		.outdata = (uint8_t *)&(P.cmd), \
+		.outsize = sizeof(P.cmd) + sizeof((P).field), \
+		.indata = (uint8_t *)&(R).field, \
 		.insize = sizeof(R), \
 	}
 
@@ -106,7 +113,7 @@ static int get_lightbar_version(struct cros_ec_dev *ec,
 {
 	struct ec_params_lightbar param;
 	struct ec_response_lightbar resp;
-	struct cros_ec_command msg = INIT_MSG(ec, param, resp);
+	struct cros_ec_command msg = INIT_MSG(ec, param, resp, version);
 	int ret;
 
 	param.cmd = LIGHTBAR_CMD_VERSION;
@@ -163,7 +170,7 @@ static ssize_t store_brightness(struct device *dev,
 	struct ec_response_lightbar resp;
 	struct cros_ec_dev *ec = container_of(
 			dev, struct cros_ec_dev, class_dev);
-	struct cros_ec_command msg = INIT_MSG(ec, param, resp);
+	struct cros_ec_command msg = INIT_MSG(ec, param, resp, set_brightness);
 	int ret;
 	unsigned int val;
 
@@ -199,7 +206,7 @@ static ssize_t store_rgb(struct device *dev, struct device_attribute *attr,
 	struct ec_response_lightbar resp;
 	struct cros_ec_dev *ec = container_of(
 			dev, struct cros_ec_dev, class_dev);
-	struct cros_ec_command msg = INIT_MSG(ec, param, resp);
+	struct cros_ec_command msg = INIT_MSG(ec, param, resp, set_rgb);
 	unsigned int val[4];
 	int ret, i = 0, j = 0, ok = 0;
 
@@ -260,7 +267,7 @@ static ssize_t show_seq(struct device *dev,
 	struct ec_response_lightbar resp;
 	struct cros_ec_dev *ec = container_of(
 			dev, struct cros_ec_dev, class_dev);
-	struct cros_ec_command msg = INIT_MSG(ec, param, resp);
+	struct cros_ec_command msg = INIT_MSG(ec, param, resp, get_seq);
 	int ret;
 
 	param.cmd = LIGHTBAR_CMD_GET_SEQ;
@@ -285,7 +292,8 @@ static int lb_send_empty_cmd(struct cros_ec_dev *ec, uint8_t cmd)
 {
 	struct ec_params_lightbar param;
 	struct ec_response_lightbar resp;
-	struct cros_ec_command msg = INIT_MSG(ec, param, resp);
+	/* Use any empty command like suspend or resume */
+	struct cros_ec_command msg = INIT_MSG(ec, param, resp, suspend);
 	int ret;
 
 	param.cmd = cmd;
@@ -304,8 +312,12 @@ int lb_manual_suspend_ctrl(struct cros_ec_dev *ec, uint8_t enable)
 {
 	struct ec_params_lightbar param;
 	struct ec_response_lightbar resp;
-	struct cros_ec_command msg = INIT_MSG(ec, param, resp);
+	struct cros_ec_command msg = INIT_MSG(ec, param, resp,
+					      manual_suspend_ctrl);
 	int ret;
+
+	if (ec != ec_with_lightbar)
+		return 0;
 
 	param.cmd = LIGHTBAR_CMD_MANUAL_SUSPEND_CTRL;
 	param.manual_suspend_ctrl.enable = enable;
@@ -322,11 +334,17 @@ int lb_manual_suspend_ctrl(struct cros_ec_dev *ec, uint8_t enable)
 
 int lb_suspend(struct cros_ec_dev *ec)
 {
+	if (userspace_control || ec != ec_with_lightbar)
+		return 0;
+
 	return lb_send_empty_cmd(ec, LIGHTBAR_CMD_SUSPEND);
 }
 
 int lb_resume(struct cros_ec_dev *ec)
 {
+	if (userspace_control || ec != ec_with_lightbar)
+		return 0;
+
 	return lb_send_empty_cmd(ec, LIGHTBAR_CMD_RESUME);
 }
 
@@ -337,7 +355,7 @@ static ssize_t store_seq(struct device *dev, struct device_attribute *attr,
 	struct ec_response_lightbar resp;
 	struct cros_ec_dev *ec = container_of(
 			dev, struct cros_ec_dev, class_dev);
-	struct cros_ec_command msg = INIT_MSG(ec, param, resp);
+	struct cros_ec_command msg = INIT_MSG(ec, param, resp, seq);
 	unsigned int num;
 	int ret, len;
 
@@ -373,21 +391,37 @@ static ssize_t store_program(struct device *dev, struct device_attribute *attr,
 	struct ec_response_lightbar resp;
 	struct cros_ec_dev *ec = container_of(
 			dev, struct cros_ec_dev, class_dev);
-	struct cros_ec_command msg = INIT_MSG(ec, param, resp);
-	int bytes, ret;
+	struct cros_ec_command msg = INIT_MSG(ec, param, resp, set_program);
+	int extra_bytes, max_size, ret;
 
-	if (count > EC_LB_PROG_LEN) {
-		dev_warn(dev, "Program is %u bytes, truncation will occur",
-			 (int) count);
-		bytes = EC_LB_PROG_LEN;
-	} else
-		bytes = count;
+	/*
+	 * We might need to reject the program for size reasons. The EC
+	 * enforces a maximum program size, but we also don't want to try
+	 * and send a program that is too big for the protocol. In order
+	 * to ensure the latter, we also need to ensure we have extra bytes
+	 * to represent the rest of the packet.
+	 */
+	extra_bytes = sizeof(param) - sizeof(param.set_program.data);
+	max_size = min(EC_LB_PROG_LEN, ec->ec_dev->max_request - extra_bytes);
 
-	dev_info(dev, "Copying %d byte program to EC", bytes);
+	if (count > max_size) {
+		dev_err(dev, "Program is %u bytes, too long to send (max: %u)",
+			(int) count,
+			max_size);
+		return -EINVAL;
+	}
+
+	dev_info(dev, "Copying %zu byte program to EC", count);
 
 	param.cmd = LIGHTBAR_CMD_SET_PROGRAM;
-	param.set_program.size = bytes;
-	memcpy(param.set_program.data, buf, bytes);
+	param.set_program.size = count;
+	memcpy(param.set_program.data, buf, count);
+	/*
+	 * We need to set the message size manually or else it will use
+	 * EC_LB_PROG_LEN. This might be too long, and the program
+	 * is unlikely to use all of the space.
+	 */
+	msg.outsize = count + extra_bytes;
 
 	ret = cros_ec_cmd_xfer(ec->ec_dev, &msg);
 	if (ret < 0)
@@ -395,6 +429,29 @@ static ssize_t store_program(struct device *dev, struct device_attribute *attr,
 	if (msg.result != EC_RES_SUCCESS)
 		return -EINVAL;
 
+	return count;
+}
+
+static ssize_t show_userspace_control(struct device *dev,
+				      struct device_attribute *attr,
+				      char *buf)
+{
+	return scnprintf(buf, PAGE_SIZE, "%d\n", userspace_control);
+}
+
+static ssize_t store_userspace_control(struct device *dev,
+				       struct device_attribute *attr,
+				       const char *buf,
+				       size_t count)
+{
+	bool enable;
+	int ret;
+
+	ret = strtobool(buf, &enable);
+	if (ret < 0)
+		return ret;
+
+	userspace_control = enable;
 	return count;
 }
 
@@ -407,6 +464,9 @@ static DEVICE_ATTR(brightness, S_IWUSR | S_IWGRP, NULL, store_brightness);
 static DEVICE_ATTR(led_rgb, S_IWUSR | S_IWGRP, NULL, store_rgb);
 static DEVICE_ATTR(sequence, S_IWUSR | S_IWGRP | S_IRUGO, show_seq, store_seq);
 static DEVICE_ATTR(program, S_IWUSR | S_IWGRP, NULL, store_program);
+static DEVICE_ATTR(userspace_control, S_IWUSR | S_IWGRP | S_IRUGO,
+		   show_userspace_control,
+		   store_userspace_control);
 
 static struct attribute *__lb_cmds_attrs[] = {
 	&dev_attr_interval_msec.attr,
@@ -415,6 +475,7 @@ static struct attribute *__lb_cmds_attrs[] = {
 	&dev_attr_led_rgb.attr,
 	&dev_attr_sequence.attr,
 	&dev_attr_program.attr,
+	&dev_attr_userspace_control.attr,
 	NULL,
 };
 
@@ -437,9 +498,10 @@ static umode_t cros_ec_lightbar_attrs_are_visible(struct kobject *kobj,
 		return 0;
 
 	/* Only instantiate this stuff if the EC has a lightbar */
-	if (ec_has_lightbar(ec))
+	if (ec_has_lightbar(ec)) {
+		ec_with_lightbar = ec;
 		return a->mode;
-
+	}
 	return 0;
 }
 

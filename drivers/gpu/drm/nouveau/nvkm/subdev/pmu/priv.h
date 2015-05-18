@@ -16,6 +16,8 @@
 	_nvkm_pmu_fini(nv_object(_pmu), (s));                              \
 })
 
+#define PMU_DVFS_INTERVAL (10 * NSEC_PER_MSEC)
+
 int nvkm_pmu_create_(struct nvkm_object *, struct nvkm_object *,
 			struct nvkm_oclass *, int, void **);
 
@@ -39,6 +41,9 @@ struct nvkm_pmu_impl {
 	} data;
 
 	void (*pgob)(struct nvkm_pmu *, bool);
+	int (*acquire_mutex)(struct nvkm_pmu *, u32, u32 *);
+	int (*release_mutex)(struct nvkm_pmu *, u32, u32 *);
+	void (*save_zbc)(struct nvkm_pmu *, u32);
 };
 
 void gk110_pmu_pgob(struct nvkm_pmu *, bool);

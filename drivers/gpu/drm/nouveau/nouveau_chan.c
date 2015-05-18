@@ -22,8 +22,12 @@
  * Authors: Ben Skeggs
  */
 
+#include <linux/kthread.h>
+
 #include <nvif/os.h>
 #include <nvif/class.h>
+#include <nvif/event.h>
+#include <nvif/notify.h>
 
 /*XXX*/
 #include <core/client.h>
@@ -34,6 +38,7 @@
 #include "nouveau_chan.h"
 #include "nouveau_fence.h"
 #include "nouveau_abi16.h"
+#include "nouveau_gem.h"
 
 MODULE_PARM_DESC(vram_pushbuf, "Create DMA push buffers in VRAM");
 int nouveau_vram_pushbuf;
@@ -46,7 +51,9 @@ nouveau_channel_idle(struct nouveau_channel *chan)
 	struct nouveau_fence *fence = NULL;
 	int ret;
 
+	mutex_lock(&chan->fifo_lock);
 	ret = nouveau_fence_new(chan, false, &fence);
+	mutex_unlock(&chan->fifo_lock);
 	if (!ret) {
 		ret = nouveau_fence_wait(fence, false, false);
 		nouveau_fence_unref(&fence);
@@ -59,12 +66,91 @@ nouveau_channel_idle(struct nouveau_channel *chan)
 }
 
 void
+nouveau_channel_set_error_notifier(struct nouveau_channel *chan, u32 error)
+{
+	struct nouveau_cli *cli = (void *)nvif_client(chan->object);
+	struct nouveau_bo *nvbo = chan->error_notifier.buffer;
+	u32 off = chan->error_notifier.offset / sizeof(u32);
+	u64 nsec;
+
+	if (!nvbo)
+		return;
+
+	nsec = ktime_to_ns(ktime_get_real());
+
+	nouveau_bo_wr32(nvbo, off + 0, nsec);
+	nouveau_bo_wr32(nvbo, off + 1, nsec >> 32);
+	nouveau_bo_wr32(nvbo, off + 2, error);
+	nouveau_bo_wr32(nvbo, off + 3, 0xffffffff);
+
+	NV_PRINTK(error, cli, "error notifier set to %d for ch %d\n",
+			error, chan->chid);
+}
+
+int
+nouveau_channel_init_error_notifier(struct nouveau_channel *chan,
+		struct drm_file *file, u32 handle, u32 offset)
+{
+	struct drm_gem_object *gem;
+	struct nouveau_bo *nvbo;
+	u32 end = offset + 4 * sizeof(u32);
+	int ret;
+
+	gem = drm_gem_object_lookup(chan->drm->dev, file, handle);
+	if (!gem)
+		return -ENOENT;
+
+	nvbo = nouveau_gem_object(gem);
+
+	/* silently accept identical reinits, others not allowed */
+	if (chan->error_notifier.buffer) {
+		drm_gem_object_unreference_unlocked(gem);
+		if (chan->error_notifier.buffer != nvbo)
+			return -EEXIST;
+		return 0;
+	}
+
+	if (end > nvbo->bo.mem.size || end < 4 * sizeof(u32)) {
+		drm_gem_object_unreference_unlocked(gem);
+		return -EINVAL;
+	}
+
+	ret = nouveau_bo_map(nvbo);
+	if (ret) {
+		drm_gem_object_unreference_unlocked(gem);
+		return ret;
+	}
+
+	/* the gem reference held until channel deletion keeps this alive */
+	chan->error_notifier.buffer = nvbo;
+	chan->error_notifier.offset = offset;
+
+	/* initialize to a no-error status */
+	nouveau_bo_wr32(nvbo, offset / sizeof(u32) + 0, 0);
+	nouveau_bo_wr32(nvbo, offset / sizeof(u32) + 1, 0);
+	nouveau_bo_wr32(nvbo, offset / sizeof(u32) + 2, 0);
+	nouveau_bo_wr32(nvbo, offset / sizeof(u32) + 3, 0);
+
+	return 0;
+}
+
+void
 nouveau_channel_del(struct nouveau_channel **pchan)
 {
 	struct nouveau_channel *chan = *pchan;
+	bool idle = false;
+
 	if (chan) {
-		if (chan->fence) {
+		mutex_lock(&chan->recovery_lock);
+		if (chan->pushbuf_thread) {
+			kthread_stop(chan->pushbuf_thread);
+			chan->pushbuf_thread = NULL;
 			nouveau_channel_idle(chan);
+			idle = true;
+		}
+		if (chan->fence) {
+			if (!idle && !chan->faulty)
+				nouveau_channel_idle(chan);
 			nouveau_fence(chan->drm)->context_del(chan);
 		}
 		nvif_object_fini(&chan->nvsw);
@@ -72,12 +158,19 @@ nouveau_channel_del(struct nouveau_channel **pchan)
 		nvif_object_fini(&chan->vram);
 		nvif_object_ref(NULL, &chan->object);
 		nvif_object_fini(&chan->push.ctxdma);
+		if (chan->error_notifier.buffer) {
+			nouveau_bo_unmap(chan->error_notifier.buffer);
+			drm_gem_object_unreference_unlocked(
+					&chan->error_notifier.buffer->gem);
+		}
+		nvif_notify_fini(&chan->error_notifier.notify);
 		nouveau_bo_vma_del(chan->push.buffer, &chan->push.vma);
 		nouveau_bo_unmap(chan->push.buffer);
 		if (chan->push.buffer && chan->push.buffer->pin_refcnt)
 			nouveau_bo_unpin(chan->push.buffer);
 		nouveau_bo_ref(NULL, &chan->push.buffer);
 		nvif_device_ref(NULL, &chan->device);
+		mutex_unlock(&chan->recovery_lock);
 		kfree(chan);
 	}
 	*pchan = NULL;
@@ -98,6 +191,7 @@ nouveau_channel_prep(struct nouveau_drm *drm, struct nvif_device *device,
 	if (!chan)
 		return -ENOMEM;
 
+	mutex_init(&chan->recovery_lock);
 	nvif_device_ref(device, &chan->device);
 	chan->drm = drm;
 
@@ -107,7 +201,7 @@ nouveau_channel_prep(struct nouveau_drm *drm, struct nvif_device *device,
 		target = TTM_PL_FLAG_VRAM;
 
 	ret = nouveau_bo_new(drm->dev, size, 0, target, 0, 0, NULL, NULL,
-			    &chan->push.buffer);
+			    &chan->push.buffer, true);
 	if (ret == 0) {
 		ret = nouveau_bo_pin(chan->push.buffer, target, false);
 		if (ret == 0)
@@ -127,7 +221,7 @@ nouveau_channel_prep(struct nouveau_drm *drm, struct nvif_device *device,
 
 	if (device->info.family >= NV_DEVICE_INFO_V0_TESLA) {
 		ret = nouveau_bo_vma_add(chan->push.buffer, cli->vm,
-					&chan->push.vma);
+					&chan->push.vma, false);
 		if (ret) {
 			nouveau_channel_del(pchan);
 			return ret;
@@ -278,6 +372,17 @@ nouveau_channel_dma(struct nouveau_drm *drm, struct nvif_device *device,
 }
 
 static int
+nouveau_chan_eevent_handler(struct nvif_notify *notify)
+{
+	struct nouveau_channel *chan =
+		container_of(notify, typeof(*chan), error_notifier.notify);
+	const struct nvif_notify_eevent_rep *rep = notify->data;
+
+	WARN_ON(rep->chid != chan->chid);
+	nouveau_channel_set_error_notifier(chan, rep->error);
+	return NVIF_NOTIFY_KEEP;
+}
+static int
 nouveau_channel_init(struct nouveau_channel *chan, u32 vram, u32 gart)
 {
 	struct nvif_device *device = chan->device;
@@ -386,6 +491,19 @@ nouveau_channel_init(struct nouveau_channel *chan, u32 vram, u32 gart)
 		FIRE_RING (chan);
 	}
 
+	/* error code events on why we're stuck/broken */
+	ret = nvif_notify_init(chan->object, NULL,
+			 nouveau_chan_eevent_handler, false,
+			 CHANNEL_GPFIFO_ERROR_NOTIFIER_EEVENT,
+			 &(struct nvif_notify_eevent_req) { .chid = chan->chid },
+			 sizeof(struct nvif_notify_eevent_req),
+			 sizeof(struct nvif_notify_eevent_rep),
+			 &chan->error_notifier.notify);
+	if (WARN_ON(ret))
+		return ret;
+	/* fini() does one put() */
+	nvif_notify_get(&chan->error_notifier.notify);
+
 	/* initialise synchronisation */
 	return nouveau_fence(chan->drm)->context_new(chan);
 }
@@ -396,6 +514,7 @@ nouveau_channel_new(struct nouveau_drm *drm, struct nvif_device *device,
 		    struct nouveau_channel **pchan)
 {
 	struct nouveau_cli *cli = (void *)nvif_client(&device->base);
+	struct nouveau_channel *chan;
 	bool super;
 	int ret;
 
@@ -416,6 +535,26 @@ nouveau_channel_new(struct nouveau_drm *drm, struct nvif_device *device,
 	ret = nouveau_channel_init(*pchan, arg0, arg1);
 	if (ret) {
 		NV_PRINTK(error, cli, "channel failed to initialise, %d\n", ret);
+		nouveau_channel_del(pchan);
+		goto done;
+	}
+
+	chan = *pchan;
+	mutex_init(&chan->fifo_lock);
+	spin_lock_init(&chan->pushbuf_lock);
+	INIT_LIST_HEAD(&chan->pushbuf_queue);
+
+	init_waitqueue_head(&chan->pushbuf_waitqueue);
+	chan->pushbuf_thread = kthread_run(nouveau_gem_pushbuf_queue_kthread_fn,
+			(void *)chan, "nouveau_pushbuf");
+
+	if (IS_ERR(chan->pushbuf_thread)) {
+		NV_PRINTK(error, cli,
+			"channel %s failed to create worker thread, %d\n",
+			nvxx_client(&cli->base)->name, ret);
+
+		ret = PTR_ERR(chan->pushbuf_thread);
+		chan->pushbuf_thread = NULL;
 		nouveau_channel_del(pchan);
 	}
 

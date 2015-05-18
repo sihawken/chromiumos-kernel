@@ -21,10 +21,12 @@
 #define TEGRA30		0x30
 #define TEGRA114	0x35
 #define TEGRA124	0x40
+#define TEGRA132	0x13
 #define TEGRA210	0x21
 
 #define TEGRA_FUSE_SKU_CALIB_0	0xf0
 #define TEGRA30_FUSE_SATA_CALIB	0x124
+#define TEGRA_FUSE_USB_CALIB_EXT_0 0x250
 
 #ifndef __ASSEMBLY__
 
@@ -34,6 +36,7 @@ u8 tegra_get_chip_id(void);
 enum tegra_revision {
 	TEGRA_REVISION_UNKNOWN = 0,
 	TEGRA_REVISION_A01,
+	TEGRA_REVISION_A01Q,
 	TEGRA_REVISION_A02,
 	TEGRA_REVISION_A03,
 	TEGRA_REVISION_A03p,
@@ -52,6 +55,7 @@ struct tegra_sku_info {
 	int gpu_speedo_id;
 	int gpu_process_id;
 	int gpu_speedo_value;
+	int gpu_iddq_value;
 	enum tegra_revision revision;
 };
 

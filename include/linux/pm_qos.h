@@ -19,6 +19,7 @@ enum {
 	PM_QOS_MIN_ONLINE_CPUS,
 	PM_QOS_MAX_ONLINE_CPUS,
 	PM_QOS_MAX_CPU_POWER,
+	PM_QOS_MAX_GPU_POWER,
 
 	/* insert new class ID */
 	PM_QOS_NUM_CLASSES,
@@ -45,6 +46,7 @@ enum pm_qos_flags_status {
 #define PM_QOS_MAX_ONLINE_CPUS_DEFAULT_VALUE	INT_MAX
 #define PM_QOS_DEV_LAT_DEFAULT_VALUE		0
 #define PM_QOS_CPU_POWER_MW_MAX_DEFAULT_VALUE	INT_MAX
+#define PM_QOS_GPU_POWER_MW_MAX_DEFAULT_VALUE	INT_MAX
 
 #define PM_QOS_FLAG_NO_POWER_OFF	(1 << 0)
 #define PM_QOS_FLAG_REMOTE_WAKEUP	(1 << 1)
@@ -217,6 +219,8 @@ void dev_pm_qos_hide_flags(struct device *dev);
 int dev_pm_qos_update_flags(struct device *dev, s32 mask, bool set);
 s32 dev_pm_qos_get_user_latency_tolerance(struct device *dev);
 int dev_pm_qos_update_user_latency_tolerance(struct device *dev, s32 val);
+int dev_pm_qos_expose_latency_tolerance(struct device *dev);
+void dev_pm_qos_hide_latency_tolerance(struct device *dev);
 
 static inline s32 dev_pm_qos_requested_resume_latency(struct device *dev)
 {
@@ -240,6 +244,9 @@ static inline s32 dev_pm_qos_get_user_latency_tolerance(struct device *dev)
 			{ return PM_QOS_LATENCY_TOLERANCE_NO_CONSTRAINT; }
 static inline int dev_pm_qos_update_user_latency_tolerance(struct device *dev, s32 val)
 			{ return 0; }
+static inline int dev_pm_qos_expose_latency_tolerance(struct device *dev)
+			{ return 0; }
+static inline void dev_pm_qos_hide_latency_tolerance(struct device *dev) {}
 
 static inline s32 dev_pm_qos_requested_resume_latency(struct device *dev) { return 0; }
 static inline s32 dev_pm_qos_requested_flags(struct device *dev) { return 0; }

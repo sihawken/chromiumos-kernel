@@ -1124,6 +1124,23 @@ void hidinput_hid_event(struct hid_device *hid, struct hid_field *field, struct 
 		return;
 	}
 
+	/*
+	 * Ignore reports for absolute data if the data didn't change. This is
+	 * not only an optimization but also fixes 'dead' key reports. Some
+	 * RollOver implementations for localized keys (like BACKSLASH/PIPE; HID
+	 * 0x31 and 0x32) report multiple keys, even though a localized keyboard
+	 * can only have one of them physically available. The 'dead' keys
+	 * report constant 0. As all map to the same keycode, they'd confuse
+	 * the input layer. If we filter the 'dead' keys on the HID level, we
+	 * skip the keycode translation and only forward real events.
+	 */
+	if (!(field->flags & (HID_MAIN_ITEM_RELATIVE |
+	                      HID_MAIN_ITEM_BUFFERED_BYTE)) &&
+			      (field->flags & HID_MAIN_ITEM_VARIABLE) &&
+	    usage->usage_index < field->maxusage &&
+	    value == field->value[usage->usage_index])
+		return;
+
 	/* report the usage code as scancode if the key status has changed */
 	if (usage->type == EV_KEY && !!test_bit(usage->code, input->key) != value)
 		input_event(input, EV_MSC, MSC_SCAN, usage->hid);
@@ -1138,11 +1155,18 @@ void hidinput_report_event(struct hid_device *hid, struct hid_report *report)
 {
 	struct hid_input *hidinput;
 
-	if (hid->quirks & HID_QUIRK_NO_INPUT_SYNC)
-		return;
+	list_for_each_entry(hidinput, &hid->inputs, list) {
+		if (hidinput->repeat_field && hidinput->repeat_usage) {
+			if (hidinput->send_repeat)
+				hidinput_hid_event(hid, hidinput->repeat_field,
+						   hidinput->repeat_usage, 2);
+			else
+				hidinput->send_repeat = true;
+		}
 
-	list_for_each_entry(hidinput, &hid->inputs, list)
-		input_sync(hidinput->input);
+		if (!(hid->quirks & HID_QUIRK_NO_INPUT_SYNC))
+			input_sync(hidinput->input);
+	}
 }
 EXPORT_SYMBOL_GPL(hidinput_report_event);
 
@@ -1280,14 +1304,32 @@ static int hidinput_open(struct input_dev *dev)
 {
 	struct hid_device *hid = input_get_drvdata(dev);
 
-	return hid_hw_open(hid);
+	return !dev->inhibited ? hid_hw_open(hid) : 0;
 }
 
 static void hidinput_close(struct input_dev *dev)
 {
 	struct hid_device *hid = input_get_drvdata(dev);
 
-	hid_hw_close(hid);
+	if (!dev->inhibited)
+		hid_hw_close(hid);
+}
+
+static int hidinput_inhibit(struct input_dev *dev)
+{
+	struct hid_device *hid = input_get_drvdata(dev);
+
+	if (dev->users)
+		hid_hw_close(hid);
+
+	return 0;
+}
+
+static int hidinput_uninhibit(struct input_dev *dev)
+{
+	struct hid_device *hid = input_get_drvdata(dev);
+
+	return dev->users ? hid_hw_open(hid) : 0;
 }
 
 static void report_features(struct hid_device *hid)
@@ -1330,6 +1372,8 @@ static struct hid_input *hidinput_allocate(struct hid_device *hid)
 	input_dev->event = hidinput_input_event;
 	input_dev->open = hidinput_open;
 	input_dev->close = hidinput_close;
+	input_dev->inhibit = hidinput_inhibit;
+	input_dev->uninhibit = hidinput_uninhibit;
 	input_dev->setkeycode = hidinput_setkeycode;
 	input_dev->getkeycode = hidinput_getkeycode;
 

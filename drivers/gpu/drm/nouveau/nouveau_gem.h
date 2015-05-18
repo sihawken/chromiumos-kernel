@@ -6,6 +6,12 @@
 #include "nouveau_drm.h"
 #include "nouveau_bo.h"
 
+struct nouveau_gem_dma_buf_priv {
+	struct nouveau_drm *drm;
+	struct dma_buf_attachment *attach;
+	void *tags;
+};
+
 #define nouveau_bo_tile_layout(nvbo)				\
 	((nvbo)->tile_flags & NOUVEAU_GEM_TILE_LAYOUT_MASK)
 
@@ -25,10 +31,14 @@ extern void nouveau_gem_object_close(struct drm_gem_object *,
 				     struct drm_file *);
 extern int nouveau_gem_ioctl_set_tiling(struct drm_device *, void *,
 					struct drm_file *);
+extern int nouveau_gem_ioctl_set_info(struct drm_device *, void *,
+					struct drm_file *);
 extern int nouveau_gem_ioctl_new(struct drm_device *, void *,
 				 struct drm_file *);
 extern int nouveau_gem_ioctl_pushbuf(struct drm_device *, void *,
 				     struct drm_file *);
+extern int nouveau_gem_ioctl_set_error_notifier(struct drm_device *, void *,
+				       struct drm_file *);
 extern int nouveau_gem_ioctl_pushbuf_2(struct drm_device *, void *,
 				       struct drm_file *);
 extern int nouveau_gem_ioctl_cpu_prep(struct drm_device *, void *,
@@ -37,6 +47,18 @@ extern int nouveau_gem_ioctl_cpu_fini(struct drm_device *, void *,
 				      struct drm_file *);
 extern int nouveau_gem_ioctl_info(struct drm_device *, void *,
 				  struct drm_file *);
+extern int nouveau_gem_ioctl_as_alloc(struct drm_device *, void *,
+				      struct drm_file *);
+extern int nouveau_gem_ioctl_as_free(struct drm_device *, void *,
+				     struct drm_file *);
+extern int nouveau_gem_ioctl_map(struct drm_device *, void *,
+				 struct drm_file *);
+extern int nouveau_gem_ioctl_unmap(struct drm_device *, void *,
+				   struct drm_file *);
+
+extern int nouveau_gem_pushbuf_queue_kthread_fn(void *data);
+
+extern void nouveau_gem_pushbuf_drain_queue(struct nouveau_channel *chan);
 
 extern int nouveau_gem_prime_pin(struct drm_gem_object *);
 struct reservation_object *nouveau_gem_prime_res_obj(struct drm_gem_object *);

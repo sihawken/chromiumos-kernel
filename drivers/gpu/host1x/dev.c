@@ -87,6 +87,14 @@ static const struct host1x_info host1x04_info = {
 	.sync_offset = 0x2100,
 };
 
+void host1x_set_drm_device(struct device *dev, struct drm_device *drm)
+{
+	struct host1x *host = dev_get_drvdata(dev);
+
+	host->drm = drm;
+}
+EXPORT_SYMBOL(host1x_set_drm_device);
+
 static struct of_device_id host1x_of_match[] = {
 	{ .compatible = "nvidia,tegra124-host1x", .data = &host1x04_info, },
 	{ .compatible = "nvidia,tegra114-host1x", .data = &host1x02_info, },
@@ -102,6 +110,7 @@ static int host1x_probe(struct platform_device *pdev)
 	struct host1x *host;
 	struct resource *regs;
 	int syncpt_irq;
+	int general_irq;
 	int err;
 
 	id = of_match_device(host1x_of_match, &pdev->dev);
@@ -116,7 +125,13 @@ static int host1x_probe(struct platform_device *pdev)
 
 	syncpt_irq = platform_get_irq(pdev, 0);
 	if (syncpt_irq < 0) {
-		dev_err(&pdev->dev, "failed to get IRQ\n");
+		dev_err(&pdev->dev, "failed to get syncpt IRQ\n");
+		return -ENXIO;
+	}
+
+	general_irq = platform_get_irq(pdev, 1);
+	if (general_irq < 0) {
+		dev_err(&pdev->dev, "failed to get general IRQ\n");
 		return -ENXIO;
 	}
 
@@ -150,6 +165,13 @@ static int host1x_probe(struct platform_device *pdev)
 		return err;
 	}
 
+	host->clk_actmon = devm_clk_get(&pdev->dev, "actmon");
+	if (IS_ERR(host->clk_actmon)) {
+		dev_err(&pdev->dev, "failed to get actmon clock\n");
+		err = PTR_ERR(host->clk_actmon);
+		return err;
+	}
+
 	err = host1x_channel_list_init(host);
 	if (err) {
 		dev_err(&pdev->dev, "failed to initialize channel list\n");
@@ -168,7 +190,7 @@ static int host1x_probe(struct platform_device *pdev)
 		goto fail_unprepare_disable;
 	}
 
-	err = host1x_intr_init(host, syncpt_irq);
+	err = host1x_intr_init(host, general_irq, syncpt_irq);
 	if (err) {
 		dev_err(&pdev->dev, "failed to initialize interrupts\n");
 		goto fail_deinit_syncpt;

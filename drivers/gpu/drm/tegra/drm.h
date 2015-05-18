@@ -14,12 +14,47 @@
 #include <linux/host1x.h>
 
 #include <drm/drmP.h>
+#include <drm/drm_crtc.h>
 #include <drm/drm_crtc_helper.h>
 #include <drm/drm_edid.h>
 #include <drm/drm_fb_helper.h>
 #include <drm/drm_fixed.h>
 
+#include <soc/tegra/mc.h>
+
 #include "gem.h"
+
+
+/**
+ * [Copied from intel_drv.h, modified to allow finer grained intervals]
+ *
+ * _wait_for - magic (register) wait macro
+ *
+ * Does the right thing for modeset paths when run under kdgb or similar atomic
+ * contexts. Note that it's important that we check the condition again after
+ * having timed out, since the timeout could be due to preemption or similar and
+ * we've never had a chance to check the condition before the timeout.
+ */
+#define _wait_for(COND, MS, W) ({ \
+	unsigned long timeout__ = jiffies + msecs_to_jiffies(MS) + 1;	\
+	int ret__ = 0;							\
+	while (!(COND)) {						\
+		if (time_after(jiffies, timeout__)) {			\
+			if (!(COND))					\
+				ret__ = -ETIMEDOUT;			\
+			break;						\
+		}							\
+		if ((W) && drm_can_sleep()) {				\
+			usleep_range((W), (W)*2);			\
+		} else {						\
+			cpu_relax();					\
+		}							\
+	}								\
+	ret__;								\
+})
+#define wait_for(COND, MS) _wait_for(COND, MS, 1000)
+#define wait_for_interval(COND, MS, W_US) _wait_for(COND, MS, W_US)
+#define wait_for_atomic(COND, MS) _wait_for(COND, MS, 0)
 
 struct reset_control;
 
@@ -64,12 +99,16 @@ struct tegra_drm_context {
 	struct tegra_drm_client *client;
 	struct host1x_channel *channel;
 	struct list_head list;
+	struct mutex lock;
+	bool keepon;
+	struct host1x_user user;
 };
 
 struct tegra_drm_client_ops {
 	int (*open_channel)(struct tegra_drm_client *client,
 			    struct tegra_drm_context *context);
 	void (*close_channel)(struct tegra_drm_context *context);
+	void (*reset)(struct device *dev);
 	int (*is_addr_reg)(struct device *dev, u32 class, u32 offset);
 	int (*submit)(struct tegra_drm_context *context,
 		      struct drm_tegra_submit *args, struct drm_device *drm,
@@ -104,6 +143,13 @@ int tegra_drm_exit(struct tegra_drm *tegra);
 struct tegra_dc_soc_info;
 struct tegra_output;
 
+struct tegra_dc_stats {
+	unsigned long frames;
+	unsigned long vblank;
+	unsigned long underflow;
+	unsigned long overflow;
+};
+
 struct tegra_dc {
 	struct host1x_client client;
 	struct host1x_syncpt *syncpt;
@@ -116,16 +162,21 @@ struct tegra_dc {
 
 	struct clk *clk;
 	struct reset_control *rst;
+	struct clk *emc_clk;
+	struct clk *emc_la_clk;
 	void __iomem *regs;
 	int irq;
 
 	struct tegra_output *rgb;
 
+	struct tegra_dc_stats stats;
 	struct list_head list;
 
 	struct drm_info_list *debugfs_files;
 	struct drm_minor *minor;
 	struct dentry *debugfs;
+
+	struct notifier_block slcg_notifier;
 
 	/* page-flip handling */
 	struct drm_pending_vblank_event *event;
@@ -133,6 +184,13 @@ struct tegra_dc {
 	const struct tegra_dc_soc_info *soc;
 
 	struct iommu_domain *domain;
+
+	int dpms;
+	bool vblank_enabled;
+	bool in_modeset;
+
+	struct tegra_mc *mc;
+	unsigned int *mc_win_clients;
 };
 
 static inline struct tegra_dc *
@@ -158,11 +216,12 @@ static inline u32 tegra_dc_readl(struct tegra_dc *dc, unsigned long offset)
 }
 
 struct tegra_dc_window {
+	/* Source values are 16.16 fixed point */
 	struct {
-		unsigned int x;
-		unsigned int y;
-		unsigned int w;
-		unsigned int h;
+		u32 x;
+		u32 y;
+		u32 w;
+		u32 h;
 	} src;
 	struct {
 		unsigned int x;
@@ -174,10 +233,13 @@ struct tegra_dc_window {
 	unsigned int stride[2];
 	unsigned long base[3];
 	bool bottom_up;
+	bool scan_column;
+	bool right_left;
 
 	struct tegra_bo_tiling tiling;
 	u32 format;
 	u32 swap;
+	u8 alpha;
 };
 
 /* from dc.c */
@@ -190,6 +252,10 @@ int tegra_dc_state_setup_clock(struct tegra_dc *dc,
 			       struct drm_crtc_state *crtc_state,
 			       struct clk *clk, unsigned long pclk,
 			       unsigned int div);
+void tegra_dc_update_emc_pre_commit(struct drm_atomic_state *old_state);
+void tegra_dc_update_emc_post_commit(struct drm_atomic_state *old_state);
+int tegra_dc_evaluate_bandwidth(struct drm_atomic_state *state);
+void tegra_dc_force_update(struct drm_crtc *crtc);
 
 struct tegra_output {
 	struct device_node *of_node;
@@ -237,18 +303,17 @@ void tegra_output_connector_destroy(struct drm_connector *connector);
 void tegra_output_encoder_destroy(struct drm_encoder *encoder);
 
 /* from dpaux.c */
-struct tegra_dpaux;
-struct drm_dp_link;
+enum drm_dp_aux_mode {
+	DRM_DP_AUX_MODE_I2C,
+	DRM_DP_AUX_MODE_AUX,
+};
 
-struct tegra_dpaux *tegra_dpaux_find_by_of_node(struct device_node *np);
-enum drm_connector_status tegra_dpaux_detect(struct tegra_dpaux *dpaux);
-int tegra_dpaux_attach(struct tegra_dpaux *dpaux, struct tegra_output *output);
-int tegra_dpaux_detach(struct tegra_dpaux *dpaux);
-int tegra_dpaux_enable(struct tegra_dpaux *dpaux);
-int tegra_dpaux_disable(struct tegra_dpaux *dpaux);
-int tegra_dpaux_prepare(struct tegra_dpaux *dpaux, u8 encoding);
-int tegra_dpaux_train(struct tegra_dpaux *dpaux, struct drm_dp_link *link,
-		      u8 pattern);
+struct drm_dp_aux *drm_dp_aux_find_by_of_node(struct device_node *np);
+enum drm_connector_status drm_dp_aux_detect(struct drm_dp_aux *aux);
+int drm_dp_aux_attach(struct drm_dp_aux *aux, struct tegra_output *output);
+int drm_dp_aux_detach(struct drm_dp_aux *aux);
+int drm_dp_aux_enable(struct drm_dp_aux *aux, enum drm_dp_aux_mode mode);
+int drm_dp_aux_disable(struct drm_dp_aux *aux);
 
 /* from fb.c */
 struct tegra_bo *tegra_fb_get_plane(struct drm_framebuffer *framebuffer,
@@ -258,7 +323,7 @@ int tegra_fb_get_tiling(struct drm_framebuffer *framebuffer,
 			struct tegra_bo_tiling *tiling);
 struct drm_framebuffer *tegra_fb_create(struct drm_device *drm,
 					struct drm_file *file,
-					struct drm_mode_fb_cmd2 *cmd);
+					const struct drm_mode_fb_cmd2 *cmd);
 int tegra_drm_fb_prepare(struct drm_device *drm);
 void tegra_drm_fb_free(struct drm_device *drm);
 int tegra_drm_fb_init(struct drm_device *drm);
@@ -275,5 +340,11 @@ extern struct platform_driver tegra_hdmi_driver;
 extern struct platform_driver tegra_dpaux_driver;
 extern struct platform_driver tegra_gr2d_driver;
 extern struct platform_driver tegra_gr3d_driver;
+extern struct platform_driver tegra_vic_driver;
+extern struct platform_driver tegra_nvenc_driver;
+extern struct platform_driver tegra_nvdec_driver;
+extern struct platform_driver tegra_nvjpg_driver;
+extern struct platform_driver tegra_isp_driver;
+extern struct platform_driver tegra_vi_driver;
 
 #endif /* HOST1X_DRM_H */

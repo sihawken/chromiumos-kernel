@@ -81,7 +81,7 @@ config MFD_AXP20X
 
 config MFD_CROS_EC
 	tristate "Support ChromeOS Embedded Controller"
-	depends on MFD_CORE
+	select MFD_CORE
 	help
 	  If you say Y here you get support for the ChromeOS Embedded
 	  Controller (EC) providing keyboard, battery and power services.
@@ -100,7 +100,7 @@ config MFD_CROS_EC_I2C
 
 config MFD_CROS_EC_LPC
 	tristate "ChromeOS Embedded Controller (LPC)"
-	depends on MFD_CROS_EC
+	depends on MFD_CROS_EC && ACPI
 
 	help
 	  If you say Y here, you get support for talking to the ChromeOS EC
@@ -141,7 +141,7 @@ config MFD_CROS_EC_DEV
 
 config MFD_CROS_EC_PD_UPDATE
 	tristate "ChromeOS Embedded Controller PD device update driver"
-	depends on MFD_CROS_EC_DEV && ACPI
+	depends on MFD_CROS_EC_DEV && (ACPI || OF)
 
 	help
 	  If you say Y here, you get support for updating ChromeOS
@@ -320,6 +320,29 @@ config INTEL_SOC_PMIC
 	  on some Intel SoC systems. The PMIC provides ADC, GPIO,
 	  thermal, charger and related power management functions
 	  on these systems.
+
+config MFD_INTEL_LPSS
+	tristate
+	select COMMON_CLK
+	select MFD_CORE
+
+config MFD_INTEL_LPSS_ACPI
+	tristate "Intel Low Power Subsystem support in ACPI mode"
+	select MFD_INTEL_LPSS
+	depends on X86 && ACPI
+	help
+	  This driver supports Intel Low Power Subsystem (LPSS) devices such as
+	  I2C, SPI and HS-UART starting from Intel Sunrisepoint (Intel Skylake
+	  PCH) in ACPI mode.
+
+config MFD_INTEL_LPSS_PCI
+	tristate "Intel Low Power Subsystem support in PCI mode"
+	select MFD_INTEL_LPSS
+	depends on X86 && PCI
+	help
+	  This driver supports Intel Low Power Subsystem (LPSS) devices such as
+	  I2C, SPI and HS-UART starting from Intel Sunrisepoint (Intel Skylake
+	  PCH) in PCI mode.
 
 config MFD_INTEL_MSIC
 	bool "Intel MSIC"

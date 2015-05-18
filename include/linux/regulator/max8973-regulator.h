@@ -37,6 +37,8 @@
 #define MAX8973_CONTROL_BIAS_ENABLE				0x00000008
 #define MAX8973_CONTROL_PULL_DOWN_ENABLE			0x00000010
 #define MAX8973_CONTROL_FREQ_SHIFT_9PER_ENABLE			0x00000020
+#define MAX8973_CONTROL_WATCHDOG_TIMER				0x00000040
+#define MAX8973_CONTROL_JUNCTION_TEMP_DISABLE			0x00000080
 
 #define MAX8973_CONTROL_CLKADV_TRIP_DISABLED			0x00000000
 #define MAX8973_CONTROL_CLKADV_TRIP_75mV_PER_US			0x00010000
@@ -65,6 +67,7 @@ struct max8973_regulator_platform_data {
 	struct regulator_init_data *reg_init_data;
 	unsigned long control_flags;
 	bool enable_ext_control;
+	int ext_control_gpio;
 	int dvs_gpio;
 	unsigned dvs_def_state:1;
 };

@@ -14,6 +14,7 @@
 
 #include <sound/rt5677.h>
 #include <linux/gpio/driver.h>
+#include <linux/gpio/consumer.h>
 
 /* Info */
 #define RT5677_RESET				0x00
@@ -1670,6 +1671,14 @@
 #define RT5677_GPIO5_FUNC_MASK			(0x1 << 9)
 #define RT5677_GPIO5_FUNC_GPIO			(0x0 << 9)
 #define RT5677_GPIO5_FUNC_DMIC			(0x1 << 9)
+#define RT5677_DSP_BCLK_AUTO_MODE_MASK		(0x1 << 8)
+#define RT5677_DSP_BCLK_AUTO_MODE_SFT		8
+#define RT5677_DSP_BCKK_AUTO_MODE_EN		(0x1 << 8)
+#define RT5677_DSP_BCKK_AUTO_MODE_DIS		(0x0 << 8)
+#define RT5677_DSP_BUS_PRE_DIV_AUTO_MASK	(0xf << 4)
+#define RT5677_DSP_BUS_PRE_DIV_AUTO_SFT		4
+#define RT5677_DSP_BUS_PRE_DIV_MASK		(0xf << 0)
+#define RT5677_DSP_BUS_PRE_DIV_SFT		0
 
 #define RT5677_FIRMWARE1	"rt5677_dsp_fw1.bin"
 #define RT5677_FIRMWARE2	"rt5677_dsp_fw2.bin"
@@ -1697,6 +1706,7 @@ enum {
 	RT5677_AIF4,
 	RT5677_AIF5,
 	RT5677_AIFS,
+	RT5677_DSPBUFF,
 };
 
 enum {
@@ -1775,7 +1785,8 @@ struct rt5677_priv {
 	int pll_src;
 	int pll_in;
 	int pll_out;
-	int pow_ldo2; /* POW_LDO2 pin */
+	struct gpio_desc *pow_ldo2; /* POW_LDO2 pin */
+	struct gpio_desc *reset_pin; /* RESET pin */
 	enum rt5677_type type;
 #ifdef CONFIG_GPIOLIB
 	struct gpio_chip gpio_chip;
@@ -1784,6 +1795,7 @@ struct rt5677_priv {
 	struct regmap_irq_chip_data *irq_data;
 	bool is_dsp_mode;
 	bool is_vref_slow;
+	unsigned int *regcache;
 };
 
 int rt5677_sel_asrc_clk_src(struct snd_soc_codec *codec,

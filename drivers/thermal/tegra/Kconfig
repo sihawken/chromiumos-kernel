@@ -36,10 +36,37 @@ config TEGRA210_SOCTHERM
 
 config TEGRA_THERM_EST
 	bool "Tegra thermal estimator driver"
-	depends on THERMAL_OF
+	depends on THERMAL_OF && THERMAL=y
 	default n
 	help
 	  Tegra thermal driver which estimates temperature based
 	  off of the weighted sum of a sequence of readings from
 	  other sensors. The weights can be customized on a per-platform
 	  basis.
+
+config TEGRA_DRAM_THERMAL
+	bool "Tegra DRAM thermal monitoring driver"
+	depends on TEGRA210_EMC
+	default y
+	help
+	  Enable this option for the DRAM thermal monitoring driver.
+
+config TEGRA_DFLL_THERMAL_REACTION
+	bool "Tegra DFLL thermal reaction driver"
+	depends on ARCH_TEGRA_124_SOC || ARCH_TEGRA_210_SOC
+	help
+	  Enable this to add the ability to automatically adjust the
+	  DFLL's minimum voltage floor, based on the SoC temperature.
+	  As the SoC temperature increases, the minimum voltage floor
+	  can decrease, reducing energy consumption.
+
+config TEGRA_THERMAL_THROTTLE
+	bool "Enable throttling of Tegra CPU speed on overtemp"
+	depends on THERMAL
+	depends on (ARCH_TEGRA_124_SOC || ARCH_TEGRA_132_SOC || ARCH_TEGRA_210_SOC)
+	default y
+	help
+	  Enable this to add Tegra thermal governors that alter the
+	  CPU/GPU speed and the rates of c3bus, sclk, and emc clocks.
+	  This keeps the temperature and performance stable and prevents
+	  overheating.

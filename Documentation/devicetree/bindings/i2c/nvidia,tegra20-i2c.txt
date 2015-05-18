@@ -6,6 +6,8 @@ Required properties:
 	"nvidia,tegra30-i2c"
 	"nvidia,tegra20-i2c"
 	"nvidia,tegra20-i2c-dvc"
+	"nvidia,tegra210-i2c-vi"
+	"nvidia,tegra210-i2c-dpaux"
   Details of compatible are as follows:
   nvidia,tegra20-i2c-dvc: Tegra20 has specific I2C controller called as DVC I2C
 	controller. This only support master mode of I2C communication. Register
@@ -35,7 +37,16 @@ Required properties:
 	Due to above changes, Tegra114 I2C driver makes incompatible with
 	previous hardware driver. Hence, tegra114 I2C controller is compatible
 	with "nvidia,tegra114-i2c".
+  nvidia,tegra210-i2c-vi: Tegra210 has specific I2C controller for the purposes
+	of VI block. It has different register addressing layout and requires
+	additional initialization before issuing transfers. Moreover, it needs
+	two additional clocks and external regulator.
+  nvidia,tegra210-i2c-dpaux: Tegra210 has an I2C controller which is part of
+	the DPAUX block.  It requires additional initialization before issuing
+	transfers and two additional clocks.
 - reg: Should contain I2C controller registers physical address and length.
+  For the Tegra210 DPAUX I2C, the DPAUX controller registers physical address
+  and length must also be specified.
 - interrupts: Should contain I2C controller interrupts.
 - address-cells: Address cells for I2C device address.
 - size-cells: Size of the I2C device address.
@@ -47,6 +58,16 @@ Required properties:
   - fast-clk
   Tegra114:
   - div-clk
+  Tegra210 VI I2C:
+  - div-clk
+  - slow-clk
+  - host1x-clk
+  Tegra210 DPAUX I2C:
+  - div-clk
+  - dpaux-clk
+  - sor-clk
+- avdd-supply: (Tegra210 VI I2C only) External regulator driving the analog
+  interface. See ../regulator/regulator.txt for details.
 - resets: Must contain an entry for each entry in reset-names.
   See ../reset/reset.txt for details.
 - reset-names: Must include the following entries:
@@ -56,10 +77,14 @@ Required properties:
 - dma-names: Must include the following entries:
   - rx
   - tx
+- nvidia,multimaster-mode: Should be set if the bus is operating in
+  multimaster mode.
 
 Optional properties:
 - nvidia,controller-id: ID of controller when referred to in
                         hardware registers.
+- nvidia,scl-gpio: GPIO for SCL line used for bus clear.
+- nvidia,sda-gpio: GPIO for SDA line used for bus clear.
 
 Example:
 
@@ -75,6 +100,7 @@ Example:
 		reset-names = "i2c";
 		dmas = <&apbdma 16>, <&apbdma 16>;
 		dma-names = "rx", "tx";
+		nvidia,multimaster-mode;
 		nvidia,controller-id = <0>;
 		status = "disabled";
 	};

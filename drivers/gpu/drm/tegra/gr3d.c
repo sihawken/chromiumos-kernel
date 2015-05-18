@@ -42,7 +42,7 @@ static int gr3d_init(struct host1x_client *client)
 	unsigned long flags = HOST1X_SYNCPT_HAS_BASE;
 	struct gr3d *gr3d = to_gr3d(drm);
 
-	gr3d->channel = host1x_channel_request(client->dev);
+	gr3d->channel = host1x_channel_request(client);
 	if (!gr3d->channel)
 		return -ENOMEM;
 
@@ -82,7 +82,7 @@ static int gr3d_open_channel(struct tegra_drm_client *client,
 {
 	struct gr3d *gr3d = to_gr3d(client);
 
-	context->channel = host1x_channel_get(gr3d->channel);
+	context->channel = host1x_channel_get(gr3d->channel, &context->user);
 	if (!context->channel)
 		return -ENOMEM;
 
@@ -91,7 +91,7 @@ static int gr3d_open_channel(struct tegra_drm_client *client,
 
 static void gr3d_close_channel(struct tegra_drm_context *context)
 {
-	host1x_channel_put(context->channel);
+	host1x_channel_put(context->channel, &context->user);
 }
 
 static int gr3d_is_addr_reg(struct device *dev, u32 class, u32 offset)
@@ -281,21 +281,30 @@ static int gr3d_probe(struct platform_device *pdev)
 		}
 	}
 
-	err = tegra_powergate_sequence_power_up(TEGRA_POWERGATE_3D, gr3d->clk,
-						gr3d->rst);
+	err = tegra_pmc_unpowergate(TEGRA_POWERGATE_3D);
 	if (err < 0) {
 		dev_err(&pdev->dev, "failed to power up 3D unit\n");
 		return err;
 	}
 
+	err = clk_prepare_enable(gr3d->clk);
+	if (err < 0) {
+		dev_err(&pdev->dev, "failed to enable clock\n");
+		goto err_enable_clk;
+	}
+
 	if (gr3d->clk_secondary) {
-		err = tegra_powergate_sequence_power_up(TEGRA_POWERGATE_3D1,
-							gr3d->clk_secondary,
-							gr3d->rst_secondary);
+		err = tegra_pmc_unpowergate(TEGRA_POWERGATE_3D1);
 		if (err < 0) {
 			dev_err(&pdev->dev,
 				"failed to power up secondary 3D unit\n");
-			return err;
+			goto err_power_up_3d1;
+		}
+
+		err = clk_prepare_enable(gr3d->clk_secondary);
+		if (err < 0) {
+			dev_err(&pdev->dev, "failed to enable secondary clock\n");
+			goto err_enable_secondary_clk;
 		}
 	}
 
@@ -313,7 +322,7 @@ static int gr3d_probe(struct platform_device *pdev)
 	if (err < 0) {
 		dev_err(&pdev->dev, "failed to register host1x client: %d\n",
 			err);
-		return err;
+		goto err_host1x_register;
 	}
 
 	/* initialize address register map */
@@ -323,6 +332,17 @@ static int gr3d_probe(struct platform_device *pdev)
 	platform_set_drvdata(pdev, gr3d);
 
 	return 0;
+
+err_host1x_register:
+	clk_prepare_enable(gr3d->clk_secondary);
+err_enable_secondary_clk:
+	tegra_pmc_powergate(TEGRA_POWERGATE_3D1);
+err_power_up_3d1:
+	clk_disable_unprepare(gr3d->clk);
+err_enable_clk:
+	tegra_pmc_powergate(TEGRA_POWERGATE_3D);
+
+	return err;
 }
 
 static int gr3d_remove(struct platform_device *pdev)
@@ -338,12 +358,12 @@ static int gr3d_remove(struct platform_device *pdev)
 	}
 
 	if (gr3d->clk_secondary) {
-		tegra_powergate_power_off(TEGRA_POWERGATE_3D1);
 		clk_disable_unprepare(gr3d->clk_secondary);
+		tegra_pmc_powergate(TEGRA_POWERGATE_3D1);
 	}
 
-	tegra_powergate_power_off(TEGRA_POWERGATE_3D);
 	clk_disable_unprepare(gr3d->clk);
+	tegra_pmc_powergate(TEGRA_POWERGATE_3D);
 
 	return 0;
 }

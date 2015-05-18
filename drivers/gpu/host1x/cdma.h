@@ -23,6 +23,8 @@
 #include <linux/semaphore.h>
 #include <linux/list.h>
 
+#include "../drm/tegra/gem.h"
+
 struct host1x_syncpt;
 struct host1x_userctx_timeout;
 struct host1x_job;
@@ -52,8 +54,8 @@ struct push_buffer {
 struct buffer_timeout {
 	struct delayed_work wq;		/* work queue */
 	bool initialized;		/* timer one-time setup flag */
-	struct host1x_syncpt *syncpt;	/* buffer completion syncpt */
-	u32 syncpt_val;			/* syncpt value when completed */
+	unsigned int num_syncpts;	/* number of syncpoints used */
+	struct host1x_job_syncpt *syncpts; /* buffer completion syncpt */
 	ktime_t start_ktime;		/* starting time */
 	/* context timeout information */
 	int client;
@@ -78,6 +80,7 @@ struct host1x_cdma {
 	struct buffer_timeout timeout;	/* channel's timeout state/wq */
 	bool running;
 	bool torndown;
+	struct tegra_bo *pb_bo;
 };
 
 #define cdma_to_channel(cdma) container_of(cdma, struct host1x_channel, cdma)

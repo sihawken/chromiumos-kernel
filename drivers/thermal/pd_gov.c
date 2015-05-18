@@ -385,7 +385,7 @@ static unsigned long
 pd_thermal_gov_get_target(struct thermal_zone_device *tz,
 			   struct thermal_cooling_device *cdev,
 			   enum thermal_trip_type trip_type,
-			   unsigned long trip_temp)
+			   int trip_temp)
 {
 	struct pd_thermal_governor *gov = tz_to_gov(tz);
 	int last_temperature = tz->passive ? tz->last_temperature : trip_temp;
@@ -402,11 +402,11 @@ pd_thermal_gov_get_target(struct thermal_zone_device *tz,
 	max_err = (s64)gov->max_err_temp * (s64)gov->max_err_gain;
 
 	/* Calculate proportional term */
-	proportional = (s64)tz->temperature - (s64)trip_temp;
+	proportional = tz->temperature - trip_temp;
 	proportional *= gov->gain_p;
 
 	/* Calculate derivative term */
-	derivative = (s64)tz->temperature - (s64)last_temperature;
+	derivative = tz->temperature - last_temperature;
 	derivative *= gov->gain_d;
 	derivative *= MSEC_PER_SEC;
 	derivative = div64_s64(derivative, passive_delay);
@@ -445,34 +445,41 @@ static int pd_thermal_gov_throttle(struct thermal_zone_device *tz, int trip)
 {
 	struct thermal_instance *instance;
 	enum thermal_trip_type trip_type;
-	long trip_temp;
+	int trip_temp, hyst;
 	unsigned long target;
 
 	tz->ops->get_trip_type(tz, trip, &trip_type);
 	tz->ops->get_trip_temp(tz, trip, &trip_temp);
+	tz->ops->get_trip_hyst(tz, trip, &hyst);
 
 	mutex_lock(&tz->lock);
 
 	list_for_each_entry(instance, &tz->thermal_instances, tz_node) {
+		struct thermal_cooling_device *cdev;
+		unsigned long cur_state;
+
 		if ((instance->trip != trip) ||
 		    ((tz->temperature < trip_temp) &&
 		    (instance->target == THERMAL_NO_TARGET)))
 			continue;
 
-		target = pd_thermal_gov_get_target(tz, instance->cdev,
-						    trip_type, trip_temp);
+		cdev = instance->cdev;
+		target = pd_thermal_gov_get_target(tz, cdev,
+						   trip_type, trip_temp);
 		if (target >= instance->upper)
 			target = instance->upper;
 		else if (target < instance->lower)
 			target = instance->lower;
 
-		if ((tz->temperature < trip_temp) &&
+		if ((tz->temperature < (trip_temp - hyst)) &&
 		    (instance->target == instance->lower) &&
 		    (target == instance->lower))
 			target = THERMAL_NO_TARGET;
 
-		if (instance->target == target)
-			continue;
+		if (!((cdev->ops->get_cur_state(cdev, &cur_state) == 0) &&
+		      (cur_state != instance->target)))
+			if (instance->target == target)
+				continue;
 
 		pd_thermal_gov_update_passive(tz, trip_type, instance->target,
 					       target);

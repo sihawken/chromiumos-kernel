@@ -33,7 +33,7 @@
 
 struct host1x_job *host1x_job_alloc(struct host1x_channel *ch,
 				    u32 num_cmdbufs, u32 num_relocs,
-				    u32 num_waitchks)
+				    u32 num_waitchks, u32 num_syncpts)
 {
 	struct host1x_job *job = NULL;
 	unsigned int num_unpins = num_cmdbufs + num_relocs;
@@ -46,6 +46,7 @@ struct host1x_job *host1x_job_alloc(struct host1x_channel *ch,
 		(u64)num_unpins * sizeof(struct host1x_job_unpin_data) +
 		(u64)num_waitchks * sizeof(struct host1x_waitchk) +
 		(u64)num_cmdbufs * sizeof(struct host1x_job_gather) +
+		(u64)num_syncpts * sizeof(struct host1x_job_syncpt) +
 		(u64)num_unpins * sizeof(dma_addr_t) +
 		(u64)num_unpins * sizeof(u32 *);
 	if (total > ULONG_MAX)
@@ -68,6 +69,8 @@ struct host1x_job *host1x_job_alloc(struct host1x_channel *ch,
 	mem += num_waitchks * sizeof(struct host1x_waitchk);
 	job->gathers = num_cmdbufs ? mem : NULL;
 	mem += num_cmdbufs * sizeof(struct host1x_job_gather);
+	job->syncpts = num_syncpts ? mem : NULL;
+	mem += num_syncpts * sizeof(struct host1x_job_syncpt);
 	job->addr_phys = num_unpins ? mem : NULL;
 
 	job->reloc_addr_phys = job->addr_phys;
@@ -174,9 +177,10 @@ static int do_waitchks(struct host1x_job *job, struct host1x *host,
 	return 0;
 }
 
-static unsigned int pin_job(struct host1x_job *job)
+static int pin_job(struct host1x_job *job)
 {
 	unsigned int i;
+	int err;
 
 	job->num_unpins = 0;
 
@@ -185,12 +189,8 @@ static unsigned int pin_job(struct host1x_job *job)
 		struct sg_table *sgt;
 		dma_addr_t phys_addr;
 
-		reloc->target.bo = host1x_bo_get(reloc->target.bo);
-		if (!reloc->target.bo)
-			goto unpin;
-
-		phys_addr = host1x_bo_pin(reloc->target.bo, &sgt);
-		if (!phys_addr)
+		err = host1x_bo_pin(reloc->target.bo, &sgt, &phys_addr);
+		if (err < 0)
 			goto unpin;
 
 		job->addr_phys[job->num_unpins] = phys_addr;
@@ -204,12 +204,8 @@ static unsigned int pin_job(struct host1x_job *job)
 		struct sg_table *sgt;
 		dma_addr_t phys_addr;
 
-		g->bo = host1x_bo_get(g->bo);
-		if (!g->bo)
-			goto unpin;
-
-		phys_addr = host1x_bo_pin(g->bo, &sgt);
-		if (!phys_addr)
+		err = host1x_bo_pin(g->bo, &sgt, &phys_addr);
+		if (err < 0)
 			goto unpin;
 
 		job->addr_phys[job->num_unpins] = phys_addr;
@@ -218,11 +214,11 @@ static unsigned int pin_job(struct host1x_job *job)
 		job->num_unpins++;
 	}
 
-	return job->num_unpins;
+	return 0;
 
 unpin:
 	host1x_job_unpin(job);
-	return 0;
+	return err;
 }
 
 static unsigned int do_relocs(struct host1x_job *job, struct host1x_bo *cmdbuf)
@@ -525,7 +521,7 @@ int host1x_job_pin(struct host1x_job *job, struct device *dev)
 
 	/* pin memory */
 	err = pin_job(job);
-	if (!err)
+	if (err || job->num_unpins == 0)
 		goto out;
 
 	/* patch gathers */
@@ -576,7 +572,6 @@ void host1x_job_unpin(struct host1x_job *job)
 	for (i = 0; i < job->num_unpins; i++) {
 		struct host1x_job_unpin_data *unpin = &job->unpins[i];
 		host1x_bo_unpin(unpin->bo, unpin->sgt);
-		host1x_bo_put(unpin->bo);
 	}
 	job->num_unpins = 0;
 
@@ -587,13 +582,37 @@ void host1x_job_unpin(struct host1x_job *job)
 }
 EXPORT_SYMBOL(host1x_job_unpin);
 
+void host1x_job_bo_put(struct host1x_job *job)
+{
+	int i;
+
+	for (i = 0; i < job->num_gathers; i++) {
+		struct host1x_job_gather *cur_gather = &job->gathers[i];
+		if (cur_gather->bo)
+			host1x_bo_put(cur_gather->bo);
+	}
+
+	for (i = 0; i < job->num_relocs; i++) {
+		struct host1x_reloc *cur_reloc = &job->relocarray[i];
+		if (cur_reloc->cmdbuf.bo)
+			host1x_bo_put(cur_reloc->cmdbuf.bo);
+		if (cur_reloc->target.bo)
+			host1x_bo_put(cur_reloc->target.bo);
+	}
+}
+EXPORT_SYMBOL(host1x_job_bo_put);
+
 /*
  * Debug routine used to dump job entries
  */
 void host1x_job_dump(struct device *dev, struct host1x_job *job)
 {
-	dev_dbg(dev, "    SYNCPT_ID   %d\n", job->syncpt_id);
-	dev_dbg(dev, "    SYNCPT_VAL  %d\n", job->syncpt_end);
+	unsigned int i;
+
+	for (i = 0; i < job->num_syncpts; i++) {
+		dev_dbg(dev, "    SYNCPT_ID   %d\n", job->syncpts[i].id);
+		dev_dbg(dev, "    SYNCPT_VAL  %d\n", job->syncpts[i].end);
+	}
 	dev_dbg(dev, "    FIRST_GET   0x%x\n", job->first_get);
 	dev_dbg(dev, "    TIMEOUT     %d\n", job->timeout);
 	dev_dbg(dev, "    NUM_SLOTS   %d\n", job->num_slots);

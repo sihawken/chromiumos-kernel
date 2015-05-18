@@ -81,7 +81,6 @@ struct gm20b_ctxsw_bootloader_desc {
 /* defined by pmu hw spec */
 #define GK20A_PMU_VA_SIZE		(512 * 1024 * 1024)
 #define GK20A_PMU_UCODE_SIZE_MAX	(256 * 1024)
-#define GK20A_PMU_SEQ_BUF_SIZE		4096
 /* idle timeout */
 #define GK20A_IDLE_CHECK_DEFAULT	10000 /* usec */
 #define GK20A_IDLE_CHECK_MAX		5000 /* usec */
@@ -103,7 +102,6 @@ struct gm20b_ctxsw_bootloader_desc {
 /*Bootstrap Owner Defines*/
 #define LSF_BOOTSTRAP_OWNER_DEFAULT (LSF_FALCON_ID_PMU)
 
-#define GK20A_PMU_TRACE_BUFSIZE     0x4000   /* 4K */
 /*Image Status Defines*/
 #define LSF_IMAGE_STATUS_NONE                           (0)
 #define LSF_IMAGE_STATUS_COPY                           (1)
@@ -337,6 +335,490 @@ struct ls_flcn_mgr {
 	struct lsfm_managed_ucode_img *ucode_img_list;
 };
 
+/*
+ * Structure/object which single register write need to be done during PG init
+ * sequence to set PROD values.
+ */
+struct pg_init_sequence_list {
+	u32 regaddr;
+	u32 writeval;
+};
+
+/* PROD settings for ELPG sequencing registers*/
+static struct pg_init_sequence_list pg_init_seq_gm20b[] = {
+	{ 0x0010ab10, 0x00008180 },
+	{ 0x0010e118, 0x83828180 },
+	{ 0x0010e068, 0x00000000 },
+	{ 0x0010e06c, 0x00000080 },
+	{ 0x0010e06c, 0x00000081 },
+	{ 0x0010e06c, 0x00000082 },
+	{ 0x0010e06c, 0x00000083 },
+	{ 0x0010e06c, 0x00000084 },
+	{ 0x0010e06c, 0x00000085 },
+	{ 0x0010e06c, 0x00000086 },
+	{ 0x0010e06c, 0x00000087 },
+	{ 0x0010e06c, 0x00000088 },
+	{ 0x0010e06c, 0x00000089 },
+	{ 0x0010e06c, 0x0000008a },
+	{ 0x0010e06c, 0x0000008b },
+	{ 0x0010e06c, 0x0000008c },
+	{ 0x0010e06c, 0x0000008d },
+	{ 0x0010e06c, 0x0000008e },
+	{ 0x0010e06c, 0x0000008f },
+	{ 0x0010e06c, 0x00000090 },
+	{ 0x0010e06c, 0x00000091 },
+	{ 0x0010e06c, 0x00000092 },
+	{ 0x0010e06c, 0x00000093 },
+	{ 0x0010e06c, 0x00000094 },
+	{ 0x0010e06c, 0x00000095 },
+	{ 0x0010e06c, 0x00000096 },
+	{ 0x0010e06c, 0x00000097 },
+	{ 0x0010e06c, 0x00000098 },
+	{ 0x0010e06c, 0x00000099 },
+	{ 0x0010e06c, 0x0000009a },
+	{ 0x0010e06c, 0x0000009b },
+	{ 0x0010e06c, 0x00000000 },
+	{ 0x0010e06c, 0x00000000 },
+	{ 0x0010e06c, 0x00000000 },
+	{ 0x0010e06c, 0x00000000 },
+	{ 0x0010e06c, 0x00000000 },
+	{ 0x0010e06c, 0x00000000 },
+	{ 0x0010e06c, 0x00000000 },
+	{ 0x0010e06c, 0x00000000 },
+	{ 0x0010e06c, 0x00000000 },
+	{ 0x0010e06c, 0x00000000 },
+	{ 0x0010e06c, 0x00000000 },
+	{ 0x0010e06c, 0x00000000 },
+	{ 0x0010e06c, 0x00000000 },
+	{ 0x0010e06c, 0x00000000 },
+	{ 0x0010e06c, 0x00000000 },
+	{ 0x0010e06c, 0x00000000 },
+	{ 0x0010e06c, 0x00000000 },
+	{ 0x0010e06c, 0x00000000 },
+	{ 0x0010e06c, 0x00000000 },
+	{ 0x0010e06c, 0x00000000 },
+	{ 0x0010e06c, 0x00000000 },
+	{ 0x0010e06c, 0x00000000 },
+	{ 0x0010e06c, 0x00000000 },
+	{ 0x0010e06c, 0x00000000 },
+	{ 0x0010e06c, 0x00000000 },
+	{ 0x0010e06c, 0x00000000 },
+	{ 0x0010e06c, 0x00000000 },
+	{ 0x0010e06c, 0x00000000 },
+	{ 0x0010e06c, 0x00000000 },
+	{ 0x0010e06c, 0x00000000 },
+	{ 0x0010e06c, 0x00000000 },
+	{ 0x0010e06c, 0x00000000 },
+	{ 0x0010e06c, 0x00000000 },
+	{ 0x0010e06c, 0x00000000 },
+	{ 0x0010e06c, 0x00000000 },
+	{ 0x0010e06c, 0x00000000 },
+	{ 0x0010e06c, 0x00000000 },
+	{ 0x0010e06c, 0x00000000 },
+	{ 0x0010ab14, 0x00000000 },
+	{ 0x0010ab18, 0x00000000 },
+	{ 0x0010e024, 0x00000000 },
+	{ 0x0010e028, 0x00000000 },
+	{ 0x0010e11c, 0x00000000 },
+	{ 0x0010e120, 0x00000000 },
+	{ 0x0010ab1c, 0x02010155 },
+	{ 0x0010e020, 0x001b1b55 },
+	{ 0x0010e124, 0x01030355 },
+	{ 0x0010ab20, 0x89abcdef },
+	{ 0x0010ab24, 0x00000000 },
+	{ 0x0010e02c, 0x89abcdef },
+	{ 0x0010e030, 0x00000000 },
+	{ 0x0010e128, 0x89abcdef },
+	{ 0x0010e12c, 0x00000000 },
+	{ 0x0010ab28, 0x74444444 },
+	{ 0x0010ab2c, 0x70000000 },
+	{ 0x0010e034, 0x74444444 },
+	{ 0x0010e038, 0x70000000 },
+	{ 0x0010e130, 0x74444444 },
+	{ 0x0010e134, 0x70000000 },
+	{ 0x0010ab30, 0x00000000 },
+	{ 0x0010ab34, 0x00000001 },
+	{ 0x00020004, 0x00000000 },
+	{ 0x0010e138, 0x00000000 },
+	{ 0x0010e040, 0x00000000 },
+};
+
+static int
+gm20b_pmu_setup_elpg(struct nvkm_pmu *pmu)
+{
+	int ret = 0;
+	u32 reg_writes;
+	u32 index;
+
+	reg_writes = ARRAY_SIZE(pg_init_seq_gm20b);
+	/* Initialize registers with production values*/
+	for (index = 0; index < reg_writes; index++)
+		nv_wr32(pmu, pg_init_seq_gm20b[index].regaddr,
+					pg_init_seq_gm20b[index].writeval);
+
+	return ret;
+}
+
+/* slcg bus */
+static const
+struct gating_desc gm20b_slcg_bus[] = {
+	{.addr = 0x00001c04, .prod = 0x00000000, .disable = 0x000003fe},
+};
+
+/* slcg ce2 */
+static const
+struct gating_desc gm20b_slcg_ce2[] = {
+	{.addr = 0x00106f28, .prod = 0x00000000, .disable = 0x000007fe},
+};
+
+/* slcg chiplet */
+static const
+struct gating_desc gm20b_slcg_chiplet[] = {
+	{.addr = 0x0010c07c, .prod = 0x00000000, .disable = 0x00000007},
+	{.addr = 0x0010e07c, .prod = 0x00000000, .disable = 0x00000007},
+	{.addr = 0x0010d07c, .prod = 0x00000000, .disable = 0x00000007},
+	{.addr = 0x0010e17c, .prod = 0x00000000, .disable = 0x00000007},
+};
+
+/* slcg fb */
+static const
+struct gating_desc gm20b_slcg_fb[] = {
+	{.addr = 0x00100d14, .prod = 0x00000000, .disable = 0xfffffffe},
+	{.addr = 0x00100c9c, .prod = 0x00000000, .disable = 0x000001fe},
+};
+
+/* slcg fifo */
+static const
+struct gating_desc gm20b_slcg_fifo[] = {
+	{.addr = 0x000026ac, .prod = 0x00000100, .disable = 0x0001fffe},
+};
+
+/* slcg gr */
+static const
+struct gating_desc gm20b_slcg_gr[] = {
+	{.addr = 0x004041f4, .prod = 0x00000000, .disable = 0x03fffffe},
+	{.addr = 0x0040917c, .prod = 0x00020008, .disable = 0x0003fffe},
+	{.addr = 0x00409894, .prod = 0x00000040, .disable = 0x0003fffe},
+	{.addr = 0x004078c4, .prod = 0x00000000, .disable = 0x000001fe},
+	{.addr = 0x00406004, .prod = 0x00000000, .disable = 0x0001fffe},
+	{.addr = 0x00405864, .prod = 0x00000000, .disable = 0x000001fe},
+	{.addr = 0x00405910, .prod = 0xfffffff0, .disable = 0xfffffffe},
+	{.addr = 0x00408044, .prod = 0x00000000, .disable = 0x000007fe},
+	{.addr = 0x00407004, .prod = 0x00000000, .disable = 0x0000007e},
+	{.addr = 0x0041a17c, .prod = 0x00020008, .disable = 0x0003fffe},
+	{.addr = 0x0041a894, .prod = 0x00000040, .disable = 0x0003fffe},
+	{.addr = 0x00418504, .prod = 0x00000000, .disable = 0x0007fffe},
+	{.addr = 0x0041860c, .prod = 0x00000000, .disable = 0x000001fe},
+	{.addr = 0x0041868c, .prod = 0x00000000, .disable = 0x0000001e},
+	{.addr = 0x0041871c, .prod = 0x00000000, .disable = 0x0000003e},
+	{.addr = 0x00418388, .prod = 0x00000000, .disable = 0x00000001},
+	{.addr = 0x0041882c, .prod = 0x00000000, .disable = 0x0001fffe},
+	{.addr = 0x00418bc0, .prod = 0x00000000, .disable = 0x000001fe},
+	{.addr = 0x00418974, .prod = 0x00000000, .disable = 0x0001fffe},
+	{.addr = 0x00418c74, .prod = 0xffffffc0, .disable = 0xfffffffe},
+	{.addr = 0x00418cf4, .prod = 0xfffffffc, .disable = 0xfffffffe},
+	{.addr = 0x00418d74, .prod = 0xffffffe0, .disable = 0xfffffffe},
+	{.addr = 0x00418f10, .prod = 0xffffffe0, .disable = 0xfffffffe},
+	{.addr = 0x00418e10, .prod = 0xfffffffe, .disable = 0xfffffffe},
+	{.addr = 0x00419024, .prod = 0x000001fe, .disable = 0x000001fe},
+	{.addr = 0x0041889c, .prod = 0x00000000, .disable = 0x000001fe},
+	{.addr = 0x00419d64, .prod = 0x00000000, .disable = 0x000001ff},
+	{.addr = 0x00419a44, .prod = 0x00000000, .disable = 0x0000000e},
+	{.addr = 0x00419a4c, .prod = 0x00000000, .disable = 0x000001fe},
+	{.addr = 0x00419a54, .prod = 0x00000000, .disable = 0x0000003e},
+	{.addr = 0x00419a5c, .prod = 0x00000000, .disable = 0x0000000e},
+	{.addr = 0x00419a64, .prod = 0x00000000, .disable = 0x000001fe},
+	{.addr = 0x00419a6c, .prod = 0x00000000, .disable = 0x0000000e},
+	{.addr = 0x00419a74, .prod = 0x00000000, .disable = 0x0000000e},
+	{.addr = 0x00419a7c, .prod = 0x00000000, .disable = 0x0000003e},
+	{.addr = 0x00419a84, .prod = 0x00000000, .disable = 0x0000000e},
+	{.addr = 0x0041986c, .prod = 0x00000104, .disable = 0x00fffffe},
+	{.addr = 0x00419cd8, .prod = 0x00000000, .disable = 0x001ffffe},
+	{.addr = 0x00419ce0, .prod = 0x00000000, .disable = 0x001ffffe},
+	{.addr = 0x00419c74, .prod = 0x0000001e, .disable = 0x0000001e},
+	{.addr = 0x00419fd4, .prod = 0x00000000, .disable = 0x0003fffe},
+	{.addr = 0x00419fdc, .prod = 0xffedff00, .disable = 0xfffffffe},
+	{.addr = 0x00419fe4, .prod = 0x00001b00, .disable = 0x00001ffe},
+	{.addr = 0x00419ff4, .prod = 0x00000000, .disable = 0x00003ffe},
+	{.addr = 0x00419ffc, .prod = 0x00000000, .disable = 0x0001fffe},
+	{.addr = 0x0041be2c, .prod = 0x04115fc0, .disable = 0xfffffffe},
+	{.addr = 0x0041bfec, .prod = 0xfffffff0, .disable = 0xfffffffe},
+	{.addr = 0x0041bed4, .prod = 0xfffffff6, .disable = 0xfffffffe},
+	{.addr = 0x00408814, .prod = 0x00000000, .disable = 0x0001fffe},
+	{.addr = 0x0040881c, .prod = 0x00000000, .disable = 0x0001fffe},
+	{.addr = 0x00408a84, .prod = 0x00000000, .disable = 0x0001fffe},
+	{.addr = 0x00408a8c, .prod = 0x00000000, .disable = 0x0001fffe},
+	{.addr = 0x00408a94, .prod = 0x00000000, .disable = 0x0001fffe},
+	{.addr = 0x00408a9c, .prod = 0x00000000, .disable = 0x0001fffe},
+	{.addr = 0x00408aa4, .prod = 0x00000000, .disable = 0x0001fffe},
+	{.addr = 0x00408aac, .prod = 0x00000000, .disable = 0x0001fffe},
+	{.addr = 0x004089ac, .prod = 0x00000000, .disable = 0x0001fffe},
+	{.addr = 0x00408a24, .prod = 0x00000000, .disable = 0x000001ff},
+};
+
+/* slcg ltc */
+static const
+struct gating_desc gm20b_slcg_ltc[] = {
+	{.addr = 0x0017e050, .prod = 0x00000000, .disable = 0xfffffffe},
+	{.addr = 0x0017e35c, .prod = 0x00000000, .disable = 0xfffffffe},
+};
+
+/* slcg perf */
+static const
+struct gating_desc gm20b_slcg_perf[] = {
+	{.addr = 0x001be018, .prod = 0x000001ff, .disable = 0x00000000},
+	{.addr = 0x001bc018, .prod = 0x000001ff, .disable = 0x00000000},
+	{.addr = 0x001b8018, .prod = 0x000001ff, .disable = 0x00000000},
+	{.addr = 0x001b4124, .prod = 0x00000001, .disable = 0x00000000},
+};
+
+/* slcg PriRing */
+static const
+struct gating_desc gm20b_slcg_priring[] = {
+	{.addr = 0x001200a8, .prod = 0x00000000, .disable = 0x00000001},
+};
+
+/* slcg pmu */
+static const
+struct gating_desc gm20b_slcg_pmu[] = {
+	{.addr = 0x0010a17c, .prod = 0x00020008, .disable = 0x0003fffe},
+	{.addr = 0x0010aa74, .prod = 0x00000000, .disable = 0x00007ffe},
+	{.addr = 0x0010ae74, .prod = 0x00000000, .disable = 0x0000000f},
+};
+
+/* slcg Xbar */
+static const
+struct gating_desc gm20b_slcg_xbar[] = {
+	{.addr = 0x0013cbe4, .prod = 0x00000000, .disable = 0x1ffffffe},
+	{.addr = 0x0013cc04, .prod = 0x00000000, .disable = 0x1ffffffe},
+};
+
+/* blcg bus */
+static const
+struct gating_desc gm20b_blcg_bus[] = {
+	{.addr = 0x00001c00, .prod = 0x00000042, .disable = 0x00000000},
+};
+
+/* blcg fb */
+static const
+struct gating_desc gm20b_blcg_fb[] = {
+	{.addr = 0x00100d10, .prod = 0x0000c242, .disable = 0x00000000},
+	{.addr = 0x00100d30, .prod = 0x0000c242, .disable = 0x00000000},
+	{.addr = 0x00100d3c, .prod = 0x00000242, .disable = 0x00000000},
+	{.addr = 0x00100d48, .prod = 0x0000c242, .disable = 0x00000000},
+	{.addr = 0x00100d1c, .prod = 0x00000042, .disable = 0x00000000},
+	{.addr = 0x00100c98, .prod = 0x00000242, .disable = 0x00000000},
+};
+
+/* blcg fifo */
+static const
+struct gating_desc gm20b_blcg_fifo[] = {
+	{.addr = 0x000026a4, .prod = 0x0000c242, .disable = 0x00000000},
+};
+
+/* blcg gr */
+static const
+struct gating_desc gm20b_blcg_gr[] = {
+	{.addr = 0x004041f0, .prod = 0x00004046, .disable = 0x00000000},
+	{.addr = 0x00409890, .prod = 0x0000007f, .disable = 0x00000000},
+	{.addr = 0x004098b0, .prod = 0x0000007f, .disable = 0x00000000},
+	{.addr = 0x004078c0, .prod = 0x00000042, .disable = 0x00000000},
+	{.addr = 0x00406000, .prod = 0x00004044, .disable = 0x00000000},
+	{.addr = 0x00405860, .prod = 0x00004042, .disable = 0x00000000},
+	{.addr = 0x0040590c, .prod = 0x00004044, .disable = 0x00000000},
+	{.addr = 0x00408040, .prod = 0x00004044, .disable = 0x00000000},
+	{.addr = 0x00407000, .prod = 0x00004041, .disable = 0x00000000},
+	{.addr = 0x00405bf0, .prod = 0x00004044, .disable = 0x00000000},
+	{.addr = 0x0041a890, .prod = 0x0000007f, .disable = 0x00000000},
+	{.addr = 0x0041a8b0, .prod = 0x0000007f, .disable = 0x00000000},
+	{.addr = 0x00418500, .prod = 0x00004044, .disable = 0x00000000},
+	{.addr = 0x00418608, .prod = 0x00004042, .disable = 0x00000000},
+	{.addr = 0x00418688, .prod = 0x00004042, .disable = 0x00000000},
+	{.addr = 0x00418718, .prod = 0x00000042, .disable = 0x00000000},
+	{.addr = 0x00418828, .prod = 0x00000044, .disable = 0x00000000},
+	{.addr = 0x00418bbc, .prod = 0x00004042, .disable = 0x00000000},
+	{.addr = 0x00418970, .prod = 0x00004042, .disable = 0x00000000},
+	{.addr = 0x00418c70, .prod = 0x00004044, .disable = 0x00000000},
+	{.addr = 0x00418cf0, .prod = 0x00004044, .disable = 0x00000000},
+	{.addr = 0x00418d70, .prod = 0x00004044, .disable = 0x00000000},
+	{.addr = 0x00418f0c, .prod = 0x00004044, .disable = 0x00000000},
+	{.addr = 0x00418e0c, .prod = 0x00004044, .disable = 0x00000000},
+	{.addr = 0x00419020, .prod = 0x00004042, .disable = 0x00000000},
+	{.addr = 0x00419038, .prod = 0x00000042, .disable = 0x00000000},
+	{.addr = 0x00418898, .prod = 0x00000042, .disable = 0x00000000},
+	{.addr = 0x00419a40, .prod = 0x00000042, .disable = 0x00000000},
+	{.addr = 0x00419a48, .prod = 0x00004042, .disable = 0x00000000},
+	{.addr = 0x00419a50, .prod = 0x00004042, .disable = 0x00000000},
+	{.addr = 0x00419a58, .prod = 0x00004042, .disable = 0x00000000},
+	{.addr = 0x00419a60, .prod = 0x00004042, .disable = 0x00000000},
+	{.addr = 0x00419a68, .prod = 0x00004042, .disable = 0x00000000},
+	{.addr = 0x00419a70, .prod = 0x00004042, .disable = 0x00000000},
+	{.addr = 0x00419a78, .prod = 0x00004042, .disable = 0x00000000},
+	{.addr = 0x00419a80, .prod = 0x00004042, .disable = 0x00000000},
+	{.addr = 0x00419868, .prod = 0x00000042, .disable = 0x00000000},
+	{.addr = 0x00419cd4, .prod = 0x00000002, .disable = 0x00000000},
+	{.addr = 0x00419cdc, .prod = 0x00000002, .disable = 0x00000000},
+	{.addr = 0x00419c70, .prod = 0x00004044, .disable = 0x00000000},
+	{.addr = 0x00419fd0, .prod = 0x00004044, .disable = 0x00000000},
+	{.addr = 0x00419fd8, .prod = 0x00004046, .disable = 0x00000000},
+	{.addr = 0x00419fe0, .prod = 0x00004044, .disable = 0x00000000},
+	{.addr = 0x00419fe8, .prod = 0x00000042, .disable = 0x00000000},
+	{.addr = 0x00419ff0, .prod = 0x00004045, .disable = 0x00000000},
+	{.addr = 0x00419ff8, .prod = 0x00000002, .disable = 0x00000000},
+	{.addr = 0x00419f90, .prod = 0x00000002, .disable = 0x00000000},
+	{.addr = 0x0041be28, .prod = 0x00000042, .disable = 0x00000000},
+	{.addr = 0x0041bfe8, .prod = 0x00004044, .disable = 0x00000000},
+	{.addr = 0x0041bed0, .prod = 0x00004044, .disable = 0x00000000},
+	{.addr = 0x00408810, .prod = 0x00004042, .disable = 0x00000000},
+	{.addr = 0x00408818, .prod = 0x00004042, .disable = 0x00000000},
+	{.addr = 0x00408a80, .prod = 0x00004042, .disable = 0x00000000},
+	{.addr = 0x00408a88, .prod = 0x00004042, .disable = 0x00000000},
+	{.addr = 0x00408a90, .prod = 0x00004042, .disable = 0x00000000},
+	{.addr = 0x00408a98, .prod = 0x00004042, .disable = 0x00000000},
+	{.addr = 0x00408aa0, .prod = 0x00004042, .disable = 0x00000000},
+	{.addr = 0x00408aa8, .prod = 0x00004042, .disable = 0x00000000},
+	{.addr = 0x004089a8, .prod = 0x00004042, .disable = 0x00000000},
+	{.addr = 0x004089b0, .prod = 0x00000042, .disable = 0x00000000},
+	{.addr = 0x004089b8, .prod = 0x00004042, .disable = 0x00000000},
+};
+
+/* blcg ltc */
+static const
+struct gating_desc gm20b_blcg_ltc[] = {
+	{.addr = 0x0017e030, .prod = 0x00000044, .disable = 0x00000000},
+	{.addr = 0x0017e040, .prod = 0x00000044, .disable = 0x00000000},
+	{.addr = 0x0017e3e0, .prod = 0x00000044, .disable = 0x00000000},
+	{.addr = 0x0017e3c8, .prod = 0x00000044, .disable = 0x00000000},
+};
+
+/* blcg pmu */
+static const
+struct gating_desc gm20b_blcg_pmu[] = {
+	{.addr = 0x0010aa70, .prod = 0x00000045, .disable = 0x00000000},
+};
+
+static int
+gm20b_pmu_disable_clk_gating(struct nvkm_pmu *pmu)
+{
+	struct gk20a_pmu_priv *priv = to_gk20a_priv(pmu);
+	int ret;
+
+	mutex_lock(&priv->clk_gating_mutex);
+
+	if (priv->clk_gating_disable_depth++ > 0) {
+		ret = 0;
+		goto do_nothing;
+	}
+
+	gk20a_init_elcg_mode(pmu, ELCG_RUN, ENGINE_CE2_GK20A);
+	gk20a_init_elcg_mode(pmu, ELCG_RUN, ENGINE_CE2_GK20A);
+
+	gk20a_disable_load_gating_prod(pmu, gm20b_slcg_bus,
+					ARRAY_SIZE(gm20b_slcg_bus));
+	gk20a_disable_load_gating_prod(pmu, gm20b_slcg_ce2,
+					ARRAY_SIZE(gm20b_slcg_ce2));
+	gk20a_disable_load_gating_prod(pmu, gm20b_slcg_chiplet,
+					ARRAY_SIZE(gm20b_slcg_chiplet));
+	gk20a_disable_load_gating_prod(pmu, gm20b_slcg_fb,
+					ARRAY_SIZE(gm20b_slcg_fb));
+	gk20a_disable_load_gating_prod(pmu, gm20b_slcg_fifo,
+					ARRAY_SIZE(gm20b_slcg_fifo));
+	gk20a_disable_load_gating_prod(pmu, gm20b_slcg_gr,
+					ARRAY_SIZE(gm20b_slcg_gr));
+	gk20a_disable_load_gating_prod(pmu, gm20b_slcg_ltc,
+					ARRAY_SIZE(gm20b_slcg_ltc));
+	gk20a_disable_load_gating_prod(pmu, gm20b_slcg_perf,
+					ARRAY_SIZE(gm20b_slcg_perf));
+	gk20a_disable_load_gating_prod(pmu, gm20b_slcg_priring,
+					ARRAY_SIZE(gm20b_slcg_priring));
+	gk20a_disable_load_gating_prod(pmu, gm20b_slcg_pmu,
+					ARRAY_SIZE(gm20b_slcg_pmu));
+	gk20a_disable_load_gating_prod(pmu, gm20b_slcg_xbar,
+					ARRAY_SIZE(gm20b_slcg_xbar));
+
+	gk20a_disable_load_gating_prod(pmu, gm20b_blcg_bus,
+					ARRAY_SIZE(gm20b_blcg_bus));
+	gk20a_disable_load_gating_prod(pmu, gm20b_blcg_fb,
+					ARRAY_SIZE(gm20b_blcg_fb));
+	gk20a_disable_load_gating_prod(pmu, gm20b_blcg_fifo,
+					ARRAY_SIZE(gm20b_blcg_fifo));
+	gk20a_disable_load_gating_prod(pmu, gm20b_blcg_gr,
+					ARRAY_SIZE(gm20b_blcg_gr));
+	gk20a_disable_load_gating_prod(pmu, gm20b_blcg_ltc,
+					ARRAY_SIZE(gm20b_blcg_ltc));
+	gk20a_disable_load_gating_prod(pmu, gm20b_blcg_pmu,
+					ARRAY_SIZE(gm20b_blcg_pmu));
+
+do_nothing:
+	mutex_unlock(&priv->clk_gating_mutex);
+
+	return 0;
+}
+
+static int
+gm20b_pmu_enable_clk_gating(struct nvkm_pmu *pmu)
+{
+	struct gk20a_pmu_priv *priv = to_gk20a_priv(pmu);
+	int ret;
+
+	mutex_lock(&priv->clk_gating_mutex);
+
+	if (--priv->clk_gating_disable_depth > 0) {
+		ret = 0;
+		goto do_nothing;
+	}
+
+	if (pmu->elcg_enabled) {
+		gk20a_init_elcg_mode(pmu, ELCG_AUTO, ENGINE_CE2_GK20A);
+		gk20a_init_elcg_mode(pmu, ELCG_AUTO, ENGINE_GR_GK20A);
+	}
+
+	if (pmu->slcg_enabled) {
+		gk20a_enable_load_gating_prod(pmu, gm20b_slcg_bus,
+						ARRAY_SIZE(gm20b_slcg_bus));
+		gk20a_enable_load_gating_prod(pmu, gm20b_slcg_ce2,
+						ARRAY_SIZE(gm20b_slcg_ce2));
+		gk20a_enable_load_gating_prod(pmu, gm20b_slcg_chiplet,
+						ARRAY_SIZE(gm20b_slcg_chiplet));
+		gk20a_enable_load_gating_prod(pmu, gm20b_slcg_fb,
+						ARRAY_SIZE(gm20b_slcg_fb));
+		gk20a_enable_load_gating_prod(pmu, gm20b_slcg_fifo,
+						ARRAY_SIZE(gm20b_slcg_fifo));
+		gk20a_enable_load_gating_prod(pmu, gm20b_slcg_gr,
+						ARRAY_SIZE(gm20b_slcg_gr));
+		gk20a_enable_load_gating_prod(pmu, gm20b_slcg_ltc,
+						ARRAY_SIZE(gm20b_slcg_ltc));
+		gk20a_enable_load_gating_prod(pmu, gm20b_slcg_perf,
+						ARRAY_SIZE(gm20b_slcg_perf));
+		gk20a_enable_load_gating_prod(pmu, gm20b_slcg_priring,
+						ARRAY_SIZE(gm20b_slcg_priring));
+		gk20a_enable_load_gating_prod(pmu, gm20b_slcg_pmu,
+						ARRAY_SIZE(gm20b_slcg_pmu));
+		gk20a_enable_load_gating_prod(pmu, gm20b_slcg_xbar,
+					ARRAY_SIZE(gm20b_slcg_xbar));
+	}
+
+	if (pmu->blcg_enabled) {
+		gk20a_enable_load_gating_prod(pmu, gm20b_blcg_bus,
+						ARRAY_SIZE(gm20b_blcg_bus));
+		gk20a_enable_load_gating_prod(pmu, gm20b_blcg_fb,
+						ARRAY_SIZE(gm20b_blcg_fb));
+		gk20a_enable_load_gating_prod(pmu, gm20b_blcg_fifo,
+						ARRAY_SIZE(gm20b_blcg_fifo));
+		gk20a_enable_load_gating_prod(pmu, gm20b_blcg_gr,
+						ARRAY_SIZE(gm20b_blcg_gr));
+		gk20a_enable_load_gating_prod(pmu, gm20b_blcg_ltc,
+						ARRAY_SIZE(gm20b_blcg_ltc));
+		gk20a_enable_load_gating_prod(pmu, gm20b_blcg_pmu,
+						ARRAY_SIZE(gm20b_blcg_pmu));
+	}
+
+do_nothing:
+	mutex_unlock(&priv->clk_gating_mutex);
+
+	return 0;
+}
+
 int
 pmu_reset(struct nvkm_pmu *ppmu, struct nvkm_mc *pmc)
 {
@@ -368,39 +850,43 @@ gm20b_pmu_init_vm(struct nvkm_pmu *ppmu)
 	struct nvkm_pmu_priv_vm *pmuvm = &pmu->pmuvm;
 	struct nvkm_device *device = nv_device(&ppmu->base);
 	struct nvkm_vm *vm;
+	struct nvkm_mmu *mmu = nvkm_mmu(pmu);
+	const u64 pmu_area_len = 600*1024;
 
-	u64 pmu_area_len = 600*1024;
-
-	/* mem for inst blk*/
-	ret = nvkm_gpuobj_new(nv_object(ppmu), NULL, 0x1000, 0, 0,
-				&pmuvm->mem);
+	/* allocate inst blk */
+	ret = nvkm_gpuobj_new(nv_object(ppmu), NULL, 0x1000, 0, 0, &pmuvm->mem);
 	if (ret)
 		return ret;
 
-	/* mem for pgd*/
-	ret = nvkm_gpuobj_new(nv_object(ppmu), NULL, 0x8000, 0, 0,
-				&pmuvm->pgd);
+	/* allocate pgd and initialize inst blk */
+	ret = mmu->create_pgd(mmu, nv_object(ppmu), pmuvm->mem,
+				pmu_area_len, &pmuvm->pgd);
 	if (ret)
-		return ret;
+		goto err_pgd;
 
-	/*allocate virtual memory range*/
+	/* allocate virtual memory range */
 	ret = nvkm_vm_new(device, 0, pmu_area_len, 0, &vm);
 	if (ret)
-		return ret;
+		goto err_vm;
 
 	atomic_inc(&vm->engref[NVDEV_SUBDEV_PMU]);
 
-	/*update VM with pgd */
+	/* update VM with pgd */
 	ret = nvkm_vm_ref(vm, &pmuvm->vm, pmuvm->pgd);
 	if (ret)
-		return ret;
+		goto err_ref;
 
-	/*update pgd in inst blk */
-	nv_wo32(pmuvm->mem, 0x0200, lower_32_bits(pmuvm->pgd->addr));
-	nv_wo32(pmuvm->mem, 0x0204, upper_32_bits(pmuvm->pgd->addr));
-	nv_wo32(pmuvm->mem, 0x0208, lower_32_bits(pmu_area_len - 1));
-	nv_wo32(pmuvm->mem, 0x020c, upper_32_bits(pmu_area_len - 1));
+	ppmu->pmu_vm = pmuvm;
+	return 0;
 
+err_ref:
+	nvkm_vm_ref(NULL, &vm, NULL);
+err_vm:
+	nvkm_gpuobj_destroy(pmuvm->pgd);
+	pmuvm->pgd = NULL;
+err_pgd:
+	nvkm_gpuobj_destroy(pmuvm->mem);
+	pmuvm->mem = NULL;
 	return ret;
 }
 
@@ -454,6 +940,11 @@ gm20b_lsfm_free_nonpmu_ucode_img_res(struct flcn_ucode_img *p_img)
 	if (p_img->desc != NULL) {
 		kfree(p_img->desc);
 		p_img->desc = NULL;
+	}
+	if (p_img->data != NULL) {
+		kfree(p_img->data);
+		p_img->data = NULL;
+		p_img->data_size = 0;
 	}
 }
 
@@ -633,7 +1124,7 @@ gm20b_pmu_populate_loader_cfg(struct nvkm_pmu *ppmu,
 	struct pmu_ucode_desc *desc;
 	u64 addr_code, addr_data;
 	u32 addr_args;
-	struct pmu_cmdline_args_gk20a cmdline_args;
+	struct pmu_cmdline_args_v1 cmdline_args;
 
 	if (p_img->desc == NULL)
 		return -EINVAL;
@@ -705,23 +1196,23 @@ gm20b_pmu_ucode_details(struct nvkm_pmu *ppmu, struct flcn_ucode_img *p_img)
 	nv_debug(ppmu, "requesting PMU ucode in GM20B\n");
 	err = gk20a_load_firmware(ppmu, &pmu_fw, GM20B_PMU_UCODE_IMAGE);
 	if (err) {
-		nv_error(ppmu, "failed to load pmu ucode!!");
+		nv_error(ppmu, "failed to load pmu ucode!!\n");
 		return -ENOENT;
 	}
 	acr->pmu_fw = pmu_fw;
-	nv_debug(ppmu, "Loaded PMU ucode in for blob preparation");
+	nv_debug(ppmu, "Loaded PMU ucode in for blob preparation\n");
 
 	nv_debug(ppmu, "requesting PMU ucode desc in GM20B\n");
 	err = gk20a_load_firmware(ppmu, &pmu_desc, GM20B_PMU_UCODE_DESC);
 	if (err) {
-		nv_error(ppmu, "failed to load pmu ucode desc!!");
+		nv_error(ppmu, "failed to load pmu ucode desc!!\n");
 		err = -ENOENT;
 		goto release_img_fw;
 	}
 	nv_debug(ppmu, "requesting PMU ucode signature in GM20B\n");
 	err = gk20a_load_firmware(ppmu, &pmu_sig, GM20B_PMU_UCODE_SIG);
 	if (err) {
-		nv_error(ppmu, "failed to load pmu sig!!");
+		nv_error(ppmu, "failed to load pmu sig!!\n");
 		err = -ENOENT;
 		goto release_desc;
 	}
@@ -927,7 +1418,7 @@ gm20b_fecs_ucode_details(struct nvkm_pmu *ppmu, struct flcn_ucode_img *p_img)
 	p_img->desc = kzalloc(sizeof(struct pmu_ucode_desc), GFP_KERNEL);
 	if (p_img->desc == NULL) {
 		err = -ENOMEM;
-		goto free_lsf_desc;
+		goto free_ucode_buf;
 	}
 
 	gm20b_copy_ctxsw_ucode_segments(buf, &ucode_info->fecs,
@@ -975,6 +1466,8 @@ gm20b_fecs_ucode_details(struct nvkm_pmu *ppmu, struct flcn_ucode_img *p_img)
 	gk20a_release_firmware(ppmu, fecs_dfw);
 
 	return 0;
+free_ucode_buf:
+	kfree(buf);
 free_lsf_desc:
 	kfree(lsf_desc);
 rel_fecs_sig:
@@ -1345,6 +1838,9 @@ gm20b_prepare_ucode_blob(struct nvkm_pmu *ppmu)
 	struct gk20a_pmu_priv *priv = to_gk20a_priv(ppmu);
 	struct gm20b_acr *acr = &priv->acr;
 
+	if (priv->pmuvm.vm)
+		return 0;
+
 	plsfm = &lsfm_l;
 	memset((void *)plsfm, 0, sizeof(struct ls_flcn_mgr));
 	status = gm20b_lsfm_discover_ucode_images(ppmu, plsfm);
@@ -1400,6 +1896,8 @@ gm20b_prepare_ucode_blob(struct nvkm_pmu *ppmu)
 
 	nv_debug(ppmu, "prepare ucode blob success\n");
 	gm20b_free_acr_resources(ppmu, plsfm);
+	gk20a_release_firmware(ppmu, priv->acr.pmu_fw);
+	gk20a_release_firmware(ppmu, priv->acr.pmu_desc);
 
 	return 0;
 }
@@ -1455,7 +1953,7 @@ int pmu_wait_for_halt(struct nvkm_pmu *pmu, unsigned int timeout)
 
 	data = nv_rd32(pmu, 0x0010a040);
 	if (data) {
-		nv_error(pmu, "ACR boot failed, err %x", data);
+		nv_error(pmu, "ACR boot failed, err %x\n", data);
 		return -EAGAIN;
 	}
 
@@ -1471,7 +1969,7 @@ static int bl_bootstrap(struct nvkm_pmu *ppmu,
 	u32 virt_addr = 0;
 	u32 tag = 0;
 	u32 index = 0;
-	struct hsflcn_bl_desc *pmu_bl_gm10x_desc = acr->pmu_hsbl_desc;
+	struct hsflcn_bl_desc *pmu_bl_gm10x_desc = &acr->pmu_hsbl_desc;
 
 	nv_mask(ppmu, 0x0010a048, 0x1, 0x1);
 	nv_wr32(ppmu, 0x0010a480, (0xfffffff &
@@ -1518,10 +2016,61 @@ static int gm20b_init_pmu_setup_hw1(struct nvkm_pmu *ppmu,
 	int err;
 	struct pmu_cmdline_args_v1 args;
 
+	/* TODO remove this when perfmon is used for pstate/dvfs scaling */
+	pmu->perfmon_sampling_enabled = false;
+
+	if (!pmu->trace_buf.size) {
+		err = nvkm_gpuobj_new(nv_object(ppmu), NULL,
+					GK20A_PMU_TRACE_BUFSIZE, 0x1000, 0,
+					&pmu->trace_buf.obj);
+		if (err) {
+			nv_error(ppmu, "alloc for trace buf failed\n");
+			return err;
+		}
+
+		err = nvkm_gpuobj_map_vm(nv_gpuobj(pmu->trace_buf.obj),
+					pmu->pmuvm.vm,
+					NV_MEM_ACCESS_RW,
+					&pmu->trace_buf.vma);
+		if (err) {
+			nv_error(ppmu, "mapping of trace buf failed\n");
+			return err;
+		}
+
+		pmu->trace_buf.size = GK20A_PMU_TRACE_BUFSIZE;
+	}
+
+	if (!pmu->seq_buf.size) {
+		err = nvkm_gpuobj_new(nv_object(ppmu), NULL,
+					GK20A_PMU_SEQ_BUFSIZE, 0x1000, 0,
+					&pmu->seq_buf.obj);
+		if (err) {
+			nv_error(ppmu, "alloc for seq buf failed\n");
+			return err;
+		}
+		err = nvkm_gpuobj_map_vm(nv_gpuobj(pmu->seq_buf.obj),
+						pmu->pmuvm.vm,
+						NV_MEM_ACCESS_RW,
+						&pmu->seq_buf.vma);
+		if (err) {
+			nv_error(ppmu, "mapping of seq buf failed\n");
+			return err;
+		}
+
+		pmu->seq_buf.size = GK20A_PMU_SEQ_BUFSIZE;
+	}
+
+	memset(&args, 0x00, sizeof(struct pmu_cmdline_args_v1));
+
+	gk20a_pmu_seq_init(pmu);
+	INIT_WORK(&pmu->pg_init, gk20a_pmu_setup_hw);
+	reinit_completion(&pmu->lspmu_completion);
+	reinit_completion(&ppmu->gr_init);
 	mutex_lock(&pmu->isr_mutex);
 	pmu_reset(ppmu, pmc);
 	pmu->isr_enabled = true;
 	mutex_unlock(&pmu->isr_mutex);
+	INIT_WORK(&pmu->base.recv.work, gk20a_pmu_process_message);
 
 	/* setup apertures - virtual */
 	nv_wr32(ppmu, 0x0010ae00 + 4 * (GK20A_PMU_DMAIDX_UCODE),
@@ -1539,8 +2088,8 @@ static int gm20b_init_pmu_setup_hw1(struct nvkm_pmu *ppmu,
 	args.cpu_freq_hz = 0;
 	args.secure_mode = 1;
 	args.falc_trace_size = GK20A_PMU_TRACE_BUFSIZE;
-	args.falc_trace_dma_base = 0;
-	args.falc_trace_dma_idx = 0;
+	args.falc_trace_dma_base = ((u32)pmu->trace_buf.vma.offset) >> 8;
+	args.falc_trace_dma_idx = GK20A_PMU_DMAIDX_VIRT;
 	gk20a_pmu_copy_to_dmem(pmu, acr->pmu_args,
 			(u8 *)(&args), sizeof(args), 0);
 	/*disable irqs for hs falcon booting as we will poll for halt*/
@@ -1548,10 +2097,8 @@ static int gm20b_init_pmu_setup_hw1(struct nvkm_pmu *ppmu,
 	gk20a_pmu_enable_irq(pmu, pmc, false);
 	pmu->isr_enabled = false;
 	mutex_unlock(&pmu->isr_mutex);
-	err = bl_bootstrap(ppmu, desc, bl_sz);
-	if (err)
-		return err;
-	return 0;
+
+	return bl_bootstrap(ppmu, desc, bl_sz);
 }
 
 /*
@@ -1571,10 +2118,11 @@ int pmu_exec_gen_bl(struct nvkm_pmu *pmu, void *desc, u8 b_wait_for_halt)
 	struct gm20b_acr *acr = &priv->acr;
 	u32 bl_sz;
 	const struct firmware *hsbl_fw = acr->hsbl_fw;
-	struct hsflcn_bl_desc *pmu_bl_gm10x_desc;
-	u32 *pmu_bl_gm10x = NULL;
+	struct hsflcn_bl_desc *pmu_bl_desc = &acr->pmu_hsbl_desc;
+	struct hsflcn_bl_desc *pmu_hsbl_desc;
+	u32 *pmu_bl = NULL;
 
-	if (!hsbl_fw) {
+	if (!acr->hsbl_ucode.size) {
 		err = gk20a_load_firmware(pmu, &hsbl_fw,
 			GM20B_HSBIN_PMU_BL_UCODE_IMAGE);
 		if (err) {
@@ -1583,12 +2131,13 @@ int pmu_exec_gen_bl(struct nvkm_pmu *pmu, void *desc, u8 b_wait_for_halt)
 		}
 		acr->hsbl_fw = hsbl_fw;
 		acr->bl_bin_hdr = (struct bin_hdr *)hsbl_fw->data;
-		acr->pmu_hsbl_desc = (struct hsflcn_bl_desc *)(hsbl_fw->data +
+		pmu_hsbl_desc = (struct hsflcn_bl_desc *)(hsbl_fw->data +
 				acr->bl_bin_hdr->header_offset);
-		pmu_bl_gm10x_desc = acr->pmu_hsbl_desc;
-		pmu_bl_gm10x = (u32 *)(hsbl_fw->data +
+
+		*pmu_bl_desc = *pmu_hsbl_desc;
+		pmu_bl = (u32 *)(hsbl_fw->data +
 			acr->bl_bin_hdr->data_offset);
-		bl_sz = ALIGN(pmu_bl_gm10x_desc->bl_img_hdr.bl_code_size,
+		bl_sz = ALIGN(pmu_bl_desc->bl_img_hdr.bl_code_size,
 				256);
 		acr->hsbl_ucode.size = bl_sz;
 		nv_debug(pmu, "Executing Generic Bootloader\n");
@@ -1597,7 +2146,9 @@ int pmu_exec_gen_bl(struct nvkm_pmu *pmu, void *desc, u8 b_wait_for_halt)
 				&acr->hsbl_ucode.obj);
 		if (err) {
 			nv_error(pmu, "acr bl ucode alloc failed\n");
-			goto err_done;
+			gk20a_release_firmware(pmu, hsbl_fw);
+			acr->hsbl_fw = NULL;
+			return -ENOMEM;
 		}
 
 		err = nvkm_gpuobj_map_vm(nv_gpuobj(acr->hsbl_ucode.obj),
@@ -1605,14 +2156,20 @@ int pmu_exec_gen_bl(struct nvkm_pmu *pmu, void *desc, u8 b_wait_for_halt)
 					&acr->hsbl_ucode.vma);
 		if (err) {
 			nv_error(pmu, "acr bl ucode mapping to vm failed\n");
+			gk20a_release_firmware(pmu, hsbl_fw);
+			acr->hsbl_fw = NULL;
 			goto err_free_gpuobj;
 		}
+
 		nv_debug(pmu, "acr->hsbl_ucode.vma.offset is: 0x%llx\n",
 			acr->hsbl_ucode.vma.offset);
 
 		for (i = 0; i < (bl_sz) >> 2; i++)
-			nv_wo32(acr->hsbl_ucode.obj, i*4, pmu_bl_gm10x[i]);
+			nv_wo32(acr->hsbl_ucode.obj, i * 4, pmu_bl[i]);
+
 		nv_debug(pmu, "Copied HSBL ucode to iova\n");
+		gk20a_release_firmware(pmu, hsbl_fw);
+		acr->hsbl_fw = NULL;
 	}
 	/*
 	 * Disable interrupts to avoid kernel hitting breakpoint due
@@ -1627,7 +2184,12 @@ int pmu_exec_gen_bl(struct nvkm_pmu *pmu, void *desc, u8 b_wait_for_halt)
 	nv_debug(pmu, "phys sec reg %x\n", nv_rd32(pmu, 0x00100ce4));
 	nv_debug(pmu, "before ACR exec sctl %x\n", nv_rd32(pmu, 0x0010a240));
 
-	gm20b_init_pmu_setup_hw1(pmu, desc, acr->hsbl_ucode.size);
+	err = gm20b_init_pmu_setup_hw1(pmu, desc, acr->hsbl_ucode.size);
+	if (err) {
+		nv_error(pmu, "gm20b_init_pmu_setup_hw1 failed\n");
+		goto err_unmap_bl;
+	}
+
 	/* Poll for HALT */
 	if (b_wait_for_halt) {
 		err = pmu_wait_for_halt(pmu, GK20A_IDLE_CHECK_DEFAULT);
@@ -1650,13 +2212,15 @@ int pmu_exec_gen_bl(struct nvkm_pmu *pmu, void *desc, u8 b_wait_for_halt)
 		0x00100ce4));
 	nv_debug(pmu, "sctl reg %x\n", nv_rd32(pmu, 0x0010a240));
 
+	priv->pmu_state = PMU_STATE_STARTING;
 	start_gm20b_pmu(pmu);
 
 	return 0;
 err_unmap_bl:
+	nvkm_gpuobj_unmap(&priv->acr.hsbl_ucode.vma);
 err_free_gpuobj:
-err_done:
-	release_firmware(hsbl_fw);
+	nvkm_gpuobj_ref(NULL, &priv->acr.hsbl_ucode.obj);
+
 	return err;
 }
 
@@ -1681,7 +2245,7 @@ int gm20b_bootstrap_hs_flcn(struct nvkm_pmu *ppmu)
 	start = acr->ucode_blob_start;
 	size = acr->ucode_blob_size;
 
-	if (!acr_fw) {
+	if (!acr->acr_ucode.size) {
 		/*First time init case*/
 		err = gk20a_load_firmware(ppmu, &acr_fw,
 						GM20B_HSBIN_PMU_UCODE_IMAGE);
@@ -1711,7 +2275,9 @@ int gm20b_bootstrap_hs_flcn(struct nvkm_pmu *ppmu)
 						acr->fw_hdr->patch_sig)) < 0) {
 			nv_error(ppmu, "patch signatures fail\n");
 			err = -1;
-			goto err_release_acr_fw;
+			gk20a_release_firmware(ppmu, acr_fw);
+			acr->acr_fw = NULL;
+			return err;
 		}
 
 		err = nvkm_gpuobj_new(nv_object(ppmu), NULL,
@@ -1719,7 +2285,9 @@ int gm20b_bootstrap_hs_flcn(struct nvkm_pmu *ppmu)
 				&acr->acr_ucode.obj);
 		if (err) {
 			nv_error(ppmu, "alloc for acr ucode failed\n");
-			goto err_release_acr_fw;
+			gk20a_release_firmware(ppmu, acr_fw);
+			acr->acr_fw = NULL;
+			return -ENOMEM;
 		}
 		err = nvkm_gpuobj_map_vm(nv_gpuobj(acr->acr_ucode.obj),
 						pmu->pmuvm.vm,
@@ -1727,7 +2295,9 @@ int gm20b_bootstrap_hs_flcn(struct nvkm_pmu *ppmu)
 						&acr->acr_ucode.vma);
 		if (err) {
 			nv_error(ppmu, "alloc for acr ucode failed\n");
-			goto err_release_acr_fw;
+			gk20a_release_firmware(ppmu, acr_fw);
+			acr->acr_fw = NULL;
+			goto err_map_acr_gpuobj;
 		}
 		nv_debug(ppmu, "acr_ucode.vma.offset is: 0x%llX\n",
 			acr->acr_ucode.vma.offset);
@@ -1771,35 +2341,175 @@ int gm20b_bootstrap_hs_flcn(struct nvkm_pmu *ppmu)
 			bl_dmem_desc->code_dma_base +
 			((acr_ucode_header_t210_load[2]) >> 8);
 		bl_dmem_desc->data_size = acr_ucode_header_t210_load[3];
+		gk20a_release_firmware(ppmu, acr_fw);
+		acr->acr_fw = NULL;
 	}
 	err = pmu_exec_gen_bl(ppmu, bl_dmem_desc, 1);
 	if (err)
-		goto err_release_acr_fw;
+		goto err_acr_exec;
 
 	return 0;
-err_release_acr_fw:
-	release_firmware(acr_fw);
-	acr->acr_fw = NULL;
+
+err_acr_exec:
+	nvkm_gpuobj_unmap(&pmu->acr.acr_ucode.vma);
+err_map_acr_gpuobj:
+	nvkm_gpuobj_ref(NULL, &pmu->acr.acr_ucode.obj);
+
 	return err;
+}
+
+static void
+pmu_handle_acr_init_wpr_msg(struct nvkm_pmu *pmu, struct pmu_msg *msg,
+			void *param, u32 handle, u32 status)
+{
+	struct gk20a_pmu_priv *priv = param;
+
+	if (msg->msg.acr.acrmsg.error_code == PMU_ACR_SUCCESS) {
+		nv_debug(pmu, "reply PMU_ACR_CMD_ID_INIT_WPR_REGION done\n");
+		priv->lspmu_wpr_init_done = true;
+		complete(&priv->lspmu_completion);
+	}
+}
+
+int
+gm20b_pmu_init_acr(struct nvkm_pmu *pmu)
+{
+	struct gk20a_pmu_priv *priv = to_gk20a_priv(pmu);
+	struct pmu_cmd cmd;
+	u32 seq;
+
+	/* init ACR */
+	memset(&cmd, 0, sizeof(cmd));
+
+	cmd.hdr.unit_id = PMU_UNIT_ACR;
+	cmd.hdr.size = PMU_CMD_HDR_SIZE +
+				sizeof(struct pmu_acr_cmd_init_wpr_details);
+	cmd.cmd.acr.init_wpr.cmd_type = PMU_ACR_CMD_ID_INIT_WPR_REGION;
+	cmd.cmd.acr.init_wpr.region_id = 0x01;
+	cmd.cmd.acr.init_wpr.wpr_offset = 0x00;
+
+	nv_debug(pmu, "cmd post PMU_ACR_CMD_ID_INIT_WPR_REGION\n");
+
+	gk20a_pmu_cmd_post(pmu, &cmd, NULL, NULL, PMU_COMMAND_QUEUE_HPQ,
+			pmu_handle_acr_init_wpr_msg, priv, &seq, ~0);
+
+	return 0;
+}
+
+static void
+pmu_handle_fecs_boot_acr_msg(struct nvkm_pmu *pmu,
+		struct pmu_msg *msg, void *param, u32 handle, u32 status)
+{
+	struct gk20a_pmu_priv *priv = param;
+
+	if (msg->msg.acr.acrmsg.falcon_id == LSF_FALCON_ID_FECS) {
+		nv_debug(pmu, "reply PMU_ACR_CMD_ID_BOOTSTRAP_FALCON\n");
+		priv->recovery_in_progress = false;
+		complete(&priv->lspmu_completion);
+	}
+
+	nv_debug(pmu, "response code = %x\n", msg->msg.acr.acrmsg.falcon_id);
+}
+
+int
+gm20b_pmu_load_lsf(struct nvkm_pmu *pmu, u8 falcon_id)
+{
+	struct gk20a_pmu_priv *priv = to_gk20a_priv(pmu);
+	struct pmu_cmd cmd;
+	u32 seq;
+
+	nv_debug(pmu, "wprinit status = %x\n", priv->lspmu_wpr_init_done);
+
+	if (!priv->lspmu_wpr_init_done) {
+		nv_error(pmu, "lspmu WPR init not done\n");
+		return -EAGAIN;
+	}
+
+	/* send message to load FECS falcon */
+	memset(&cmd, 0, sizeof(struct pmu_cmd));
+
+	cmd.hdr.unit_id = PMU_UNIT_ACR;
+	cmd.hdr.size = PMU_CMD_HDR_SIZE +
+			sizeof(struct pmu_acr_cmd_bootstrap_falcon);
+	cmd.cmd.acr.bootstrap_falcon.cmd_type =
+			PMU_ACR_CMD_ID_BOOTSTRAP_FALCON;
+	cmd.cmd.acr.bootstrap_falcon.flags =
+			PMU_ACR_CMD_BOOTSTRAP_FALCON_FLAGS_RESET_YES;
+	cmd.cmd.acr.bootstrap_falcon.falcon_id = falcon_id;
+
+	nv_debug(pmu, "cmd post PMU_ACR_CMD_ID_BOOTSTRAP_FALCON\n");
+
+	gk20a_pmu_cmd_post(pmu, &cmd, NULL, NULL, PMU_COMMAND_QUEUE_HPQ,
+			pmu_handle_fecs_boot_acr_msg, priv, &seq, ~0);
+
+	return 0;
+}
+
+int
+gm20b_boot_fecs(struct nvkm_pmu *pmu)
+{
+	struct gk20a_pmu_priv *priv = to_gk20a_priv(pmu);
+	int ret;
+
+	priv->recovery_in_progress = true;
+
+	wait_for_completion_timeout(&priv->lspmu_completion,
+							  usecs_to_jiffies(50));
+	if (!priv->lspmu_wpr_init_done) {
+		nv_error(pmu, "lspmu wpr init not completed, timeout\n");
+		return -ETIMEDOUT;
+	}
+
+	reinit_completion(&priv->lspmu_completion);
+
+	ret = gm20b_pmu_load_lsf(pmu, LSF_FALCON_ID_FECS);
+	if (ret) {
+		nv_error(pmu, "loading/booting LSF falcon failed\n");
+		return ret;
+	}
+
+	wait_for_completion_timeout(&priv->lspmu_completion,
+							  msecs_to_jiffies(100));
+
+	if (priv->recovery_in_progress) {
+		nv_error(pmu, "recovery not completed, timeout\n");
+		return -ETIMEDOUT;
+	}
+
+	return 0;
 }
 
 int gm20b_boot_secure(struct nvkm_pmu *ppmu)
 {
+	struct gk20a_pmu_priv *priv = to_gk20a_priv(ppmu);
 	int ret;
 
-	ret = gm20b_prepare_ucode_blob(ppmu);
-	if (ret) {
-		nv_error(ppmu, "%s failed\n", __func__);
-		return ret;
-	}
 	ret = gm20b_bootstrap_hs_flcn(ppmu);
 	if (ret) {
 		nv_error(ppmu, "%s failed\n", __func__);
-		return ret;
+		goto error;
 	}
+
+	ppmu->cold_boot = false;
+	/* Have to re-init the idle count ctrl after secure boot */
+	gk20a_pmu_dvfs_init(priv);
+
+	return ret;
+
+error:
+	nvkm_gpuobj_unmap(&priv->seq_buf.vma);
+	nvkm_gpuobj_ref(NULL, &priv->seq_buf.obj);
+	nvkm_gpuobj_unmap(&priv->trace_buf.vma);
+	nvkm_gpuobj_ref(NULL, &priv->trace_buf.obj);
+	nvkm_gpuobj_unmap(&priv->acr.acr_ucode.vma);
+	nvkm_gpuobj_ref(NULL, &priv->acr.acr_ucode.obj);
+	nvkm_gpuobj_unmap(&priv->acr.hsbl_ucode.vma);
+	nvkm_gpuobj_ref(NULL, &priv->acr.hsbl_ucode.obj);
 
 	return ret;
 }
+
+extern struct gk20a_pmu_dvfs_data gk20a_dvfs_data;
 
 static int
 gm20b_pmu_ctor(struct nvkm_object *parent, struct nvkm_object *engine,
@@ -1807,7 +2517,7 @@ gm20b_pmu_ctor(struct nvkm_object *parent, struct nvkm_object *engine,
 	       struct nvkm_object **pobject)
 {
 	struct gk20a_pmu_priv *priv;
-	int ret;
+	int ret, i;
 	struct nvkm_pmu *ppmu;
 
 	ret = nvkm_pmu_create(parent, engine, oclass, &priv);
@@ -1815,8 +2525,56 @@ gm20b_pmu_ctor(struct nvkm_object *parent, struct nvkm_object *engine,
 	if (ret)
 		return ret;
 
+	priv->pmu_chip_data = kzalloc(sizeof(struct pmu_gk20a_data),
+			GFP_KERNEL);
+	if (!priv->pmu_chip_data) {
+		nv_error(priv, "failed to allocate mem for chip data\n");
+		return -ENOMEM;
+	}
+
+	priv->mutex_cnt = MUTEX_CNT;
+	priv->mutex = kzalloc(priv->mutex_cnt *
+				sizeof(struct pmu_mutex), GFP_KERNEL);
+	if (!priv->mutex) {
+		nv_error(priv, "alloc for pmu_mutexes failed\n");
+		return -ENOMEM;
+	}
+
+	for (i = 0; i < priv->mutex_cnt; i++)
+		priv->mutex[i].index = i;
+
+	priv->seq = kzalloc(PMU_MAX_NUM_SEQUENCES *
+		sizeof(struct pmu_sequence), GFP_KERNEL);
+	if (!priv->seq) {
+		nv_error(priv, "alloc for sequences failed\n");
+		kfree(priv->mutex);
+		return -ENOMEM;
+	}
+
 	ppmu = &priv->base;
 	mc = ioremap(TEGRA_MC_BASE, 0x00000d00);
+	ppmu->cold_boot = true;
+	priv->allow_elpg = true;
+
+	nv_subdev(ppmu)->intr = gk20a_pmu_intr;
+
+	priv->data = &gk20a_dvfs_data;
+	nvkm_alarm_init(&priv->alarm, gk20a_pmu_dvfs_work);
+	mutex_init(&priv->isr_mutex);
+	mutex_init(&priv->allow_elpg_mutex);
+	init_completion(&priv->lspmu_completion);
+	init_completion(&priv->elpg_off_completion);
+	init_completion(&priv->elpg_on_completion);
+	init_completion(&ppmu->gr_init);
+	init_completion(&priv->zbc_save_done);
+
+	ret = gm20b_prepare_ucode_blob(ppmu);
+	if (ret)
+		nv_error(ppmu, "prepare ucode failed\n");
+
+	ret = gk20a_pmu_debugfs_register(priv);
+	if (ret)
+		nv_error(ppmu, "debugfs register failed\n");
 
 	return ret;
 }
@@ -1824,7 +2582,42 @@ gm20b_pmu_ctor(struct nvkm_object *parent, struct nvkm_object *engine,
 static int
 gm20b_pmu_fini(struct nvkm_object *object, bool suspend)
 {
-	return 0;
+	struct gk20a_pmu_priv *priv = (void *)object;
+	struct nvkm_mc *pmc = nvkm_mc(object);
+	struct nvkm_pmu *pmu = &priv->base;
+
+	nvkm_timer_alarm_cancel(priv, &priv->alarm);
+
+	if (suspend) {
+		cancel_work_sync(&priv->base.recv.work);
+		cancel_work_sync(&priv->pg_init);
+		mutex_lock(&priv->isr_mutex);
+		gk20a_pmu_enable(priv, pmc, false);
+		priv->isr_enabled = false;
+		mutex_unlock(&priv->isr_mutex);
+		mutex_lock(&priv->elpg_mutex);
+		priv->elpg_disable_depth = 0;
+		mutex_unlock(&priv->elpg_mutex);
+		priv->pmu_state = PMU_STATE_OFF;
+		mutex_lock(&priv->clk_gating_mutex);
+		priv->clk_gating_disable_depth = 0;
+		mutex_unlock(&priv->clk_gating_mutex);
+		pmu->elcg_enabled = false;
+		pmu->slcg_enabled = false;
+		pmu->blcg_enabled = false;
+		priv->pmu_ready = false;
+		priv->out_of_reset = false;
+		pmu->cold_boot = true;
+		priv->lspmu_wpr_init_done = false;
+		nv_wr32(priv, 0x10a014, 0x00000060);
+	} else {
+		mutex_lock(&priv->isr_mutex);
+		gk20a_pmu_enable(priv, pmc, true);
+		pmu_reset(pmu, pmc);
+		mutex_unlock(&priv->isr_mutex);
+	}
+
+	return nvkm_subdev_fini(&priv->base.base, suspend);
 }
 
 static void
@@ -1842,6 +2635,13 @@ gm20b_pmu_dtor(struct nvkm_object *object)
 	nvkm_gpuobj_ref(NULL, &pmu->acr.acr_ucode.obj);
 	nvkm_gpuobj_unmap(&pmu->acr.hsbl_ucode.vma);
 	nvkm_gpuobj_ref(NULL, &pmu->acr.hsbl_ucode.obj);
+	ppmu->cold_boot = true;
+	gk20a_pmu_allocator_destroy(&pmu->dmem);
+	gk20a_pmu_debugfs_unregister(pmu);
+	mutex_destroy(&pmu->allow_elpg_mutex);
+	kfree(pmu->mutex);
+	kfree(pmu->seq);
+	kfree(pmu->pmu_chip_data);
 }
 
 static int
@@ -1856,11 +2656,37 @@ gm20b_pmu_init(struct nvkm_object *object) {
 		return ret;
 	}
 
-	mutex_init(&priv->isr_mutex);
 	mutex_init(&priv->pmu_copy_lock);
+	mutex_init(&priv->pmu_seq_lock);
+	mutex_init(&priv->elpg_mutex);
+	mutex_init(&priv->clk_gating_mutex);
+	reinit_completion(&priv->zbc_save_done);
 	ppmu->secure_bootstrap = gm20b_boot_secure;
+	ppmu->boot_fecs = gm20b_boot_fecs;
+	ppmu->enable_elpg = gk20a_pmu_enable_elpg;
+	ppmu->disable_elpg = gk20a_pmu_disable_elpg;
+	ppmu->enable_clk_gating = gm20b_pmu_enable_clk_gating;
+	ppmu->disable_clk_gating = gm20b_pmu_disable_clk_gating;
 	ppmu->fecs_secure_boot = true;
 	ppmu->gpccs_secure_boot = false;
+	ppmu->elcg_enabled = true;
+	ppmu->slcg_enabled = true;
+	ppmu->blcg_enabled = true;
+	priv->out_of_reset = true;
+
+	priv->pmu_setup_elpg = gm20b_pmu_setup_elpg;
+
+	mutex_lock(&priv->elpg_mutex);
+	priv->elpg_disable_depth = 0;
+	mutex_unlock(&priv->elpg_mutex);
+
+	mutex_lock(&priv->clk_gating_mutex);
+	priv->clk_gating_disable_depth = 0;
+	mutex_unlock(&priv->clk_gating_mutex);
+
+	gk20a_pmu_dvfs_init(priv);
+
+	nvkm_timer_alarm(priv, PMU_DVFS_INTERVAL, &priv->alarm);
 
 	return ret;
 }
@@ -1875,4 +2701,7 @@ gm20b_pmu_oclass = &(struct nvkm_pmu_impl) {
 		.fini = gm20b_pmu_fini,
 	},
 	.base.handle = NV_SUBDEV(PMU, 0x12b),
+	.acquire_mutex = gk20a_pmu_mutex_acquire,
+	.release_mutex = gk20a_pmu_mutex_release,
+	.save_zbc = gk20a_pmu_save_zbc,
 } .base;

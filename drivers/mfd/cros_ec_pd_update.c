@@ -24,8 +24,8 @@
 #include <linux/mfd/cros_ec.h>
 #include <linux/mfd/cros_ec_pd_update.h>
 #include <linux/module.h>
-
-#include "cros_ec_dev.h"
+#include <linux/of.h>
+#include <linux/platform_device.h>
 
 /* Store our PD device pointer so we can send update-related commands. */
 static struct cros_ec_dev *pd_ec;
@@ -53,6 +53,11 @@ static uint8_t zinger_known_update_hashes[][PD_RW_HASH_SIZE] = {
 };
 
 static uint8_t dingdong_known_update_hashes[][PD_RW_HASH_SIZE] = {
+	/* dingdong_v1.7.575-96b74f1.bin devid: 3.2 */
+	{ 0x64, 0xdb, 0x4e, 0x86, 0xd6,
+	  0x7d, 0x7a, 0xce, 0x41, 0xfd,
+	  0x09, 0x3b, 0xd4, 0x8b, 0x3f,
+	  0x1f, 0xba, 0x73, 0xcb, 0x73 },
 	/* dingdong_v1.7.489-8533e9d.bin devid: 3.2 */
 	{ 0x53, 0x20, 0x21, 0x34, 0xc2,
 	  0xee, 0x2f, 0x07, 0xbb, 0x24,
@@ -66,6 +71,11 @@ static uint8_t dingdong_known_update_hashes[][PD_RW_HASH_SIZE] = {
 };
 
 static uint8_t hoho_known_update_hashes[][PD_RW_HASH_SIZE] = {
+	/* hoho_v1.7.575-96b74f1.bin devid: 4.2 */
+	{ 0x4b, 0x3d, 0x8b, 0xba, 0x8a,
+	  0x62, 0xae, 0x4f, 0x64, 0xd2,
+	  0x0f, 0x96, 0xf9, 0x4e, 0xc7,
+	  0xf6, 0x6a, 0x19, 0x84, 0x1c },
 	/* hoho_v1.7.489-8533e9d.bin devid: 4.2 */
 	{ 0xac, 0x00, 0xc1, 0x4c, 0x3a,
 	  0x77, 0xa6, 0x1f, 0xf9, 0xd5,
@@ -104,12 +114,12 @@ static const struct cros_ec_pd_firmware_image firmware_images[] = {
 		.id_minor = 2,
 		.usb_vid = USB_VID_GOOGLE,
 		.usb_pid = USB_PID_DINGDONG,
-		.filename = "cros-pd/dingdong_v1.7.575-96b74f1.bin",
+		.filename = "cros-pd/dingdong_v1.7.684-69498dd.bin",
 		.rw_image_size = (64 * 1024),
-		.hash = { 0x64, 0xdb, 0x4e, 0x86, 0xd6,
-			  0x7d, 0x7a, 0xce, 0x41, 0xfd,
-			  0x09, 0x3b, 0xd4, 0x8b, 0x3f,
-			  0x1f, 0xba, 0x73, 0xcb, 0x73 },
+		.hash = { 0xe6, 0x97, 0x90, 0xd9, 0xe5,
+			  0x01, 0x15, 0x22, 0xee, 0x1c,
+			  0x7e, 0x4d, 0x6c, 0x54, 0x78,
+			  0xd4, 0x7a, 0xa7, 0xda, 0x1d },
 		.update_hashes = &dingdong_known_update_hashes,
 		.update_hash_count = ARRAY_SIZE(dingdong_known_update_hashes),
 	},
@@ -118,12 +128,12 @@ static const struct cros_ec_pd_firmware_image firmware_images[] = {
 		.id_minor = 1,
 		.usb_vid = USB_VID_GOOGLE,
 		.usb_pid = USB_PID_DINGDONG,
-		.filename = "cros-pd/dingdong_v1.7.575-96b74f1.bin",
+		.filename = "cros-pd/dingdong_v1.7.684-69498dd.bin",
 		.rw_image_size = (64 * 1024),
-		.hash = { 0x64, 0xdb, 0x4e, 0x86, 0xd6,
-			  0x7d, 0x7a, 0xce, 0x41, 0xfd,
-			  0x09, 0x3b, 0xd4, 0x8b, 0x3f,
-			  0x1f, 0xba, 0x73, 0xcb, 0x73 },
+		.hash = { 0xe6, 0x97, 0x90, 0xd9, 0xe5,
+			  0x01, 0x15, 0x22, 0xee, 0x1c,
+			  0x7e, 0x4d, 0x6c, 0x54, 0x78,
+			  0xd4, 0x7a, 0xa7, 0xda, 0x1d },
 		.update_hashes = &dingdong_known_update_hashes,
 		.update_hash_count = ARRAY_SIZE(dingdong_known_update_hashes),
 	},
@@ -132,12 +142,12 @@ static const struct cros_ec_pd_firmware_image firmware_images[] = {
 		.id_minor = 2,
 		.usb_vid = USB_VID_GOOGLE,
 		.usb_pid = USB_PID_HOHO,
-		.filename = "cros-pd/hoho_v1.7.575-96b74f1.bin",
+		.filename = "cros-pd/hoho_v1.7.684-69498dd.bin",
 		.rw_image_size = (64 * 1024),
-		.hash = { 0x4b, 0x3d, 0x8b, 0xba, 0x8a,
-			  0x62, 0xae, 0x4f, 0x64, 0xd2,
-			  0x0f, 0x96, 0xf9, 0x4e, 0xc7,
-			  0xf6, 0x6a, 0x19, 0x84, 0x1c },
+		.hash = { 0x43, 0x1b, 0x4e, 0x20, 0xe8,
+			  0x38, 0xdd, 0x29, 0x42, 0xbd,
+			  0x6d, 0xfc, 0x13, 0xf2, 0xb2,
+			  0x46, 0xa6, 0xf4, 0x98, 0x08 },
 		.update_hashes = &hoho_known_update_hashes,
 		.update_hash_count = ARRAY_SIZE(hoho_known_update_hashes),
 	},
@@ -146,12 +156,12 @@ static const struct cros_ec_pd_firmware_image firmware_images[] = {
 		.id_minor = 1,
 		.usb_vid = USB_VID_GOOGLE,
 		.usb_pid = USB_PID_HOHO,
-		.filename = "cros-pd/hoho_v1.7.575-96b74f1.bin",
+		.filename = "cros-pd/hoho_v1.7.684-69498dd.bin",
 		.rw_image_size = (64 * 1024),
-		.hash = { 0x4b, 0x3d, 0x8b, 0xba, 0x8a,
-			  0x62, 0xae, 0x4f, 0x64, 0xd2,
-			  0x0f, 0x96, 0xf9, 0x4e, 0xc7,
-			  0xf6, 0x6a, 0x19, 0x84, 0x1c },
+		.hash = { 0x43, 0x1b, 0x4e, 0x20, 0xe8,
+			  0x38, 0xdd, 0x29, 0x42, 0xbd,
+			  0x6d, 0xfc, 0x13, 0xf2, 0xb2,
+			  0x46, 0xa6, 0xf4, 0x98, 0x08 },
 		.update_hashes = &hoho_known_update_hashes,
 		.update_hash_count = ARRAY_SIZE(hoho_known_update_hashes),
 	},
@@ -342,11 +352,12 @@ static int cros_ec_pd_get_num_ports(struct device *dev,
  * @fw: RW FW update file
  * @port: Port# to which update device is attached
  */
-static int cros_ec_pd_fw_update(struct device *dev,
+static int cros_ec_pd_fw_update(struct cros_ec_pd_update_data *drv_data,
 				struct cros_ec_dev *pd_dev,
 				const struct firmware *fw,
 				uint8_t port)
 {
+	struct device *dev = drv_data->dev;
 	int i, ret;
 
 	uint8_t cmd_buf[sizeof(struct ec_params_usb_pd_fw_update) +
@@ -354,6 +365,9 @@ static int cros_ec_pd_fw_update(struct device *dev,
 	struct ec_params_usb_pd_fw_update *pd_cmd =
 		(struct ec_params_usb_pd_fw_update *)cmd_buf;
 	uint8_t *pd_cmd_data = cmd_buf + sizeof(*pd_cmd);
+
+	if (drv_data->is_suspending)
+		return -EBUSY;
 
 	/* Common port */
 	pd_cmd->port = port;
@@ -386,6 +400,9 @@ static int cros_ec_pd_fw_update(struct device *dev,
 	 */
 	msleep(4000);
 
+	if (drv_data->is_suspending)
+		return -EBUSY;
+
 	/*
 	 * Force re-entry into GFU mode for USBPD devices that don't enter
 	 * it by default.
@@ -410,6 +427,8 @@ static int cros_ec_pd_fw_update(struct device *dev,
 	/* Write RW flash */
 	pd_cmd->cmd = USB_PD_FW_FLASH_WRITE;
 	for (i = 0; i < fw->size; i += PD_FLASH_WRITE_STEP) {
+		if (drv_data->is_suspending)
+			return -EBUSY;
 		pd_cmd->size = min(fw->size - i, (size_t)PD_FLASH_WRITE_STEP);
 		memcpy(pd_cmd_data, fw->data + i, pd_cmd->size);
 		ret = cros_ec_pd_send_fw_update_cmd(dev, pd_dev, pd_cmd);
@@ -583,8 +602,13 @@ static void cros_ec_pd_update_check(struct work_struct *work)
 
 	/* Force GFU entry for devices not in GFU by default. */
 	for (port = 0; port < drv_data->num_ports; ++port) {
-		dev_dbg(dev, "forcing GFU entry on C%d\n", port);
-		cros_ec_pd_enter_gfu(dev, pd_ec, port);
+		dev_dbg(dev, "Considering GFU entry on C%d\n", port);
+		ret = cros_ec_pd_get_status(dev, pd_ec, port, &hash_entry,
+					    &discovery_entry);
+		if (ret || (hash_entry.dev_id == PD_DEVICE_TYPE_NONE)) {
+			dev_dbg(dev, "Forcing GFU entry on C%d\n", port);
+			cros_ec_pd_enter_gfu(dev, pd_ec, port);
+		}
 	}
 
 	pd_status = cros_ec_pd_get_host_event_status(dev, pd_ec);
@@ -611,6 +635,10 @@ static void cros_ec_pd_update_check(struct work_struct *work)
 
 	/* Received notification, send command to check on PD status. */
 	for (port = 0; port < drv_data->num_ports; ++port) {
+		/* Don't try to update if we're going to suspend. */
+		if (drv_data->is_suspending)
+			return;
+
 		ret = cros_ec_pd_get_status(dev, pd_ec, port, &hash_entry,
 					    &discovery_entry);
 		if (ret < 0) {
@@ -646,8 +674,10 @@ static void cros_ec_pd_update_check(struct work_struct *work)
 			/* Update firmware */
 			dev_info(dev, "Updating Port%d RW to %s\n", port,
 				 img->filename);
-			cros_ec_pd_fw_update(dev, pd_ec, fw, port);
-			dev_info(dev, "Port%d FW update completed\n", port);
+			ret = cros_ec_pd_fw_update(drv_data, pd_ec, fw, port);
+			dev_info(dev,
+				 "Port%d FW update completed with status %d\n",
+				  port, ret);
 done:
 			release_firmware(fw);
 			break;
@@ -667,22 +697,21 @@ done:
 }
 
 /**
- * acpi_cros_ec_pd_notify - Called upon receiving an ACPI event (typically
+ * cros_ec_pd_notify - Called upon receiving a PD MCU event (typically
  * due to PD device insertion). Queue a delayed task to check if a PD
  * device FW update is necessary.
  */
-static void acpi_cros_ec_pd_notify(struct acpi_device *acpi_device, u32 event)
+static void cros_ec_pd_notify(struct device *dev, u32 event)
 {
 	struct cros_ec_pd_update_data *drv_data =
 		(struct cros_ec_pd_update_data *)
-		dev_get_drvdata(&acpi_device->dev);
+		dev_get_drvdata(dev);
 
 	if (drv_data)
 		queue_delayed_work(drv_data->workqueue, &drv_data->work,
 				   PD_UPDATE_CHECK_DELAY);
 	else
-		dev_warn(&acpi_device->dev,
-			"ACPI notification skipped due to missing drv_data\n");
+		dev_warn(dev, "PD notification skipped due to missing drv_data\n");
 }
 
 static ssize_t disable_firmware_update(struct device *dev,
@@ -721,19 +750,20 @@ static struct attribute *pd_attrs[] = {
 
 ATTRIBUTE_GROUPS(pd);
 
-static int acpi_cros_ec_pd_add(struct acpi_device *acpi_device)
+static int cros_ec_pd_add(struct device *dev)
 {
 	struct cros_ec_pd_update_data *drv_data;
 	int ret, i;
 
-	drv_data =
-		devm_kzalloc(&acpi_device->dev, sizeof(*drv_data), GFP_KERNEL);
-	if (!drv_data) {
-		ret = -ENOMEM;
-		goto fail;
-	}
+	if (pd_ec == NULL)
+		return -EPROBE_DEFER;
 
-	drv_data->dev = &acpi_device->dev;
+	drv_data =
+		devm_kzalloc(dev, sizeof(*drv_data), GFP_KERNEL);
+	if (!drv_data)
+		return -ENOMEM;
+
+	drv_data->dev = dev;
 	INIT_DELAYED_WORK(&drv_data->work, cros_ec_pd_update_check);
 	drv_data->workqueue =
 		create_singlethread_workqueue("cros_ec_pd_update");
@@ -741,16 +771,15 @@ static int acpi_cros_ec_pd_add(struct acpi_device *acpi_device)
 				     pd_ec,
 				     &drv_data->num_ports) < 0) {
 		dev_err(drv_data->dev, "Can't get num_ports\n");
-		ret = -EINVAL;
-		goto fail;
+		return -EINVAL;
 	}
 	drv_data->force_update = 1;
-	dev_set_drvdata(&acpi_device->dev, drv_data);
-	ret = sysfs_create_groups(&acpi_device->dev.kobj, pd_groups);
+	drv_data->is_suspending = 0;
+	dev_set_drvdata(dev, drv_data);
+	ret = sysfs_create_groups(&dev->kobj, pd_groups);
 	if (ret) {
-		dev_err(&acpi_device->dev, "failed to create sysfs attributes: %d\n",
-			ret);
-		goto fail;
+		dev_err(dev, "failed to create sysfs attributes: %d\n", ret);
+		return ret;
 	}
 
 	/*
@@ -766,46 +795,43 @@ static int acpi_cros_ec_pd_add(struct acpi_device *acpi_device)
 	queue_delayed_work(drv_data->workqueue, &drv_data->work,
 		PD_UPDATE_CHECK_DELAY);
 	return 0;
-
-fail:
-	if (drv_data) {
-		dev_set_drvdata(&acpi_device->dev, NULL);
-		devm_kfree(&acpi_device->dev, drv_data);
-	}
-	return ret;
 }
 
-static int acpi_cros_ec_pd_resume(struct device *dev)
+static int cros_ec_pd_resume(struct device *dev)
 {
 	struct cros_ec_pd_update_data *drv_data =
 		(struct cros_ec_pd_update_data *)dev_get_drvdata(dev);
 
 	if (drv_data) {
 		drv_data->force_update = 1;
+		drv_data->is_suspending = 0;
 		queue_delayed_work(drv_data->workqueue, &drv_data->work,
 			PD_UPDATE_CHECK_DELAY);
 	}
 	return 0;
 }
 
-static int acpi_cros_ec_pd_remove(struct acpi_device *acpi_device)
+static int cros_ec_pd_remove(struct device *dev)
 {
 	struct cros_ec_pd_update_data *drv_data =
 		(struct cros_ec_pd_update_data *)
-		dev_get_drvdata(&acpi_device->dev);
+		dev_get_drvdata(dev);
 
-	if (drv_data)
-		flush_delayed_work(&drv_data->work);
+	if (drv_data) {
+		drv_data->is_suspending = 1;
+		cancel_delayed_work_sync(&drv_data->work);
+	}
 	return 0;
 }
 
-static int acpi_cros_ec_pd_suspend(struct device *dev)
+static int cros_ec_pd_suspend(struct device *dev)
 {
 	struct cros_ec_pd_update_data *drv_data =
 		(struct cros_ec_pd_update_data *)dev_get_drvdata(dev);
 
 	if (drv_data) {
-		flush_delayed_work(&drv_data->work);
+		drv_data->is_suspending = 1;
+		cancel_delayed_work_sync(&drv_data->work);
 		disable = 0;
 	}
 	return 0;
@@ -828,7 +854,8 @@ static umode_t cros_ec_pd_attrs_are_visible(struct kobject *kobj,
 				  &discovery_entry) == EC_RES_SUCCESS) {
 		/*
 		 * Save our ec pointer so we can conduct transactions.
-		 * TODO(shawnn): Find a better way to access the ec pointer.
+		 * TODO(crosbug.com/618393): Find a better way to access
+		 * the ec pointer.
 		 */
 		if (!pd_ec)
 			pd_ec = ec;
@@ -873,20 +900,33 @@ struct attribute_group cros_ec_pd_attr_group = {
 	.attrs = __pd_attrs,
 	.is_visible = cros_ec_pd_attrs_are_visible,
 };
+EXPORT_SYMBOL(cros_ec_pd_attr_group);
 
-/**
- * TODO(shawnn): Find an alternative notification method for devices which
- * don't use ACPI.
- */
+static SIMPLE_DEV_PM_OPS(cros_ec_pd_pm,
+	cros_ec_pd_suspend, cros_ec_pd_resume);
+
+#ifdef CONFIG_ACPI
+static void acpi_cros_ec_pd_notify(struct acpi_device *acpi_device, u32 event)
+{
+	cros_ec_pd_notify(&acpi_device->dev, event);
+}
+
+static int acpi_cros_ec_pd_add(struct acpi_device *acpi_device)
+{
+	return cros_ec_pd_add(&acpi_device->dev);
+}
+
+static int acpi_cros_ec_pd_remove(struct acpi_device *acpi_device)
+{
+	return cros_ec_pd_remove(&acpi_device->dev);
+}
+
 static const struct acpi_device_id pd_device_ids[] = {
 	{ "GOOG0003", 0 },
 	{ }
 };
 
 MODULE_DEVICE_TABLE(acpi, pd_device_ids);
-
-static SIMPLE_DEV_PM_OPS(acpi_cros_ec_pd_pm,
-	acpi_cros_ec_pd_suspend, acpi_cros_ec_pd_resume);
 
 static struct acpi_driver acpi_cros_ec_pd_driver = {
 	.name = "cros_ec_pd_update",
@@ -897,10 +937,87 @@ static struct acpi_driver acpi_cros_ec_pd_driver = {
 		.remove = acpi_cros_ec_pd_remove,
 		.notify = acpi_cros_ec_pd_notify,
 	},
-	.drv.pm = &acpi_cros_ec_pd_pm,
+	.drv.pm = &cros_ec_pd_pm,
 };
 
 module_acpi_driver(acpi_cros_ec_pd_driver);
+#else /* CONFIG_ACPI */
+static int _ec_pd_notify(struct notifier_block *nb,
+	unsigned long queued_during_suspend, void *_notify)
+{
+	struct cros_ec_pd_update_data *drv_data;
+	struct device *dev;
+	struct cros_ec_device *ec;
+	u32 host_event;
+
+	drv_data = container_of(nb, struct cros_ec_pd_update_data, notifier);
+	dev = drv_data->dev;
+	ec = dev_get_drvdata(dev->parent);
+
+	host_event = cros_ec_get_host_event(ec);
+	if (host_event & EC_HOST_EVENT_MASK(EC_HOST_EVENT_PD_MCU)) {
+		cros_ec_pd_notify(dev, host_event);
+		return NOTIFY_OK;
+	} else {
+		return NOTIFY_DONE;
+	}
+}
+
+static int plat_cros_ec_pd_probe(struct platform_device *pdev)
+{
+	struct device *dev = &pdev->dev;
+	struct cros_ec_device *ec = dev_get_drvdata(dev->parent);
+	struct cros_ec_pd_update_data *drv_data =
+		(struct cros_ec_pd_update_data *)dev_get_drvdata(dev);
+	int ret;
+
+	ret = cros_ec_pd_add(dev);
+	if (ret < 0)
+		return ret;
+
+	drv_data = (struct cros_ec_pd_update_data *)dev_get_drvdata(dev);
+	/* Get PD events from the EC */
+	drv_data->notifier.notifier_call = _ec_pd_notify;
+	ret = blocking_notifier_chain_register(&ec->event_notifier,
+					       &drv_data->notifier);
+	if (ret < 0)
+		dev_warn(dev, "failed to register notifier\n");
+
+	return 0;
+}
+
+static int plat_cros_ec_pd_remove(struct platform_device *pdev)
+{
+	struct device *dev = &pdev->dev;
+	struct cros_ec_device *ec = dev_get_drvdata(dev->parent);
+	struct cros_ec_pd_update_data *drv_data =
+		(struct cros_ec_pd_update_data *)dev_get_drvdata(dev);
+
+	blocking_notifier_chain_unregister(&ec->event_notifier,
+					   &drv_data->notifier);
+
+	return cros_ec_pd_remove(dev);
+}
+
+static const struct of_device_id cros_ec_pd_of_match[] = {
+	{ .compatible = "google,cros-ec-pd-update" },
+	{ /* sentinel */ }
+};
+MODULE_DEVICE_TABLE(of, cros_ec_pd_of_match);
+
+static struct platform_driver cros_ec_pd_driver = {
+	.driver = {
+		.name  = "cros-ec-pd-update",
+		.of_match_table = of_match_ptr(cros_ec_pd_of_match),
+		.pm = &cros_ec_pd_pm,
+	},
+	.remove  = plat_cros_ec_pd_remove,
+	.probe   = plat_cros_ec_pd_probe,
+};
+
+module_platform_driver(cros_ec_pd_driver);
+
+#endif /* CONFIG_ACPI */
 
 MODULE_LICENSE("GPL");
 MODULE_DESCRIPTION("ChromeOS power device FW update driver");

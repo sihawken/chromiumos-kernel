@@ -44,6 +44,8 @@ enum nv_clk_src {
 
 	nv_clk_src_dom6,
 
+	nv_clk_src_emc,
+
 	nv_clk_src_max,
 };
 
@@ -70,6 +72,11 @@ struct nvkm_domain {
 	int mdiv;
 };
 
+struct nvkm_ustate {
+	__s8 min;
+	__s8 max;
+};
+
 struct nvkm_clk {
 	struct nvkm_subdev base;
 
@@ -80,14 +87,17 @@ struct nvkm_clk {
 	int state_nr;
 
 	struct work_struct work;
-	wait_queue_head_t wait;
-	atomic_t waiting;
+	struct completion pstate_done;
+	struct mutex pstate_lock;
+	bool stopped;
 
 	struct nvkm_notify pwrsrc_ntfy;
 	int pwrsrc;
 	int pstate; /* current */
-	int ustate_ac; /* user-requested (-1 disabled, -2 perfmon) */
-	int ustate_dc; /* user-requested (-1 disabled, -2 perfmon) */
+	struct {
+		struct nvkm_ustate dc;
+		struct nvkm_ustate ac;
+	} ustate; /* user-requested (-1 disabled, -2 perfmon) */
 	int astate; /* perfmon adjustment (base) */
 	int tstate; /* thermal adjustment (max-) */
 	int dstate; /* display adjustment (min+) */
@@ -146,6 +156,7 @@ extern struct nvkm_oclass gt215_clk_oclass;
 extern struct nvkm_oclass gf100_clk_oclass;
 extern struct nvkm_oclass gk104_clk_oclass;
 extern struct nvkm_oclass gk20a_clk_oclass;
+extern struct nvkm_oclass gm20b_clk_oclass;
 
 int nv04_clk_pll_set(struct nvkm_clk *, u32 type, u32 freq);
 int nv04_clk_pll_calc(struct nvkm_clk *, struct nvbios_pll *, int clk,
@@ -154,7 +165,7 @@ int nv04_clk_pll_prog(struct nvkm_clk *, u32 reg1, struct nvkm_pll_vals *);
 int gt215_clk_pll_calc(struct nvkm_clk *, struct nvbios_pll *,
 		       int clk, struct nvkm_pll_vals *);
 
-int nvkm_clk_ustate(struct nvkm_clk *, int req, int pwr);
+int nvkm_clk_ustate(struct nvkm_clk *, int min, int max, int pwr);
 int nvkm_clk_astate(struct nvkm_clk *, int req, int rel, bool wait);
 int nvkm_clk_dstate(struct nvkm_clk *, int req, int rel);
 int nvkm_clk_tstate(struct nvkm_clk *, int req, int rel);

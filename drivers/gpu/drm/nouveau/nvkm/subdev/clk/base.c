@@ -201,27 +201,35 @@ static void
 nvkm_pstate_work(struct work_struct *work)
 {
 	struct nvkm_clk *clk = container_of(work, typeof(*clk), work);
-	int pstate;
+	struct nvkm_ustate *ustate;
+	int pstate = 0;
 
-	if (!atomic_xchg(&clk->waiting, 0))
+	if (clk->stopped) {
+		complete(&clk->pstate_done);
 		return;
+	}
+
 	clk->pwrsrc = power_supply_is_system_supplied();
 
-	nv_trace(clk, "P %d PWR %d U(AC) %d U(DC) %d A %d T %d D %d\n",
-		 clk->pstate, clk->pwrsrc, clk->ustate_ac, clk->ustate_dc,
+	nv_trace(clk, "P %d PWR %d Ua %d UA %d Ud %d UD %d A %d T %d D %d\n",
+		 clk->pstate, clk->pwrsrc,
+		 clk->ustate.ac.min, clk->ustate.ac.max,
+		 clk->ustate.dc.min, clk->ustate.dc.max,
 		 clk->astate, clk->tstate, clk->dstate);
 
-	pstate = clk->pwrsrc ? clk->ustate_ac : clk->ustate_dc;
-	if (clk->state_nr && pstate != -1) {
-		pstate = (pstate < 0) ? clk->astate : pstate;
-		pstate = min(pstate, clk->state_nr - 1 - clk->tstate);
+	ustate = clk->pwrsrc ? &clk->ustate.ac : &clk->ustate.dc;
+	if (clk->state_nr && ustate->min != -1 && ustate->max != -1) {
+		pstate = max((int)ustate->min, clk->astate);
+		pstate = min(pstate, clk->state_nr - 1 + clk->tstate);
+		pstate = (ustate->max < 0) ? pstate
+					   : min(pstate, (int)ustate->max);
 		pstate = max(pstate, clk->dstate);
 	} else {
 		pstate = clk->pstate = -1;
 	}
 
 	nv_trace(clk, "-> %d\n", pstate);
-	if (pstate != clk->pstate) {
+	if (pstate >= 0 && pstate != clk->pstate) {
 		int ret = nvkm_pstate_prog(clk, pstate);
 		if (ret) {
 			nv_error(clk, "error setting pstate %d: %d\n",
@@ -229,17 +237,22 @@ nvkm_pstate_work(struct work_struct *work)
 		}
 	}
 
-	wake_up_all(&clk->wait);
+	complete(&clk->pstate_done);
 	nvkm_notify_get(&clk->pwrsrc_ntfy);
 }
 
 static int
 nvkm_pstate_calc(struct nvkm_clk *clk, bool wait)
 {
-	atomic_set(&clk->waiting, 1);
-	schedule_work(&clk->work);
-	if (wait)
-		wait_event(clk->wait, !atomic_read(&clk->waiting));
+	if (wait) {
+		mutex_lock(&clk->pstate_lock);
+		reinit_completion(&clk->pstate_done);
+		schedule_work(&clk->work);
+		wait_for_completion(&clk->pstate_done);
+		mutex_unlock(&clk->pstate_lock);
+	} else {
+		schedule_work(&clk->work);
+	}
 	return 0;
 }
 
@@ -416,15 +429,24 @@ nvkm_clk_nstate(struct nvkm_clk *clk, const char *mode, int arglen)
 }
 
 int
-nvkm_clk_ustate(struct nvkm_clk *clk, int req, int pwr)
+nvkm_clk_ustate(struct nvkm_clk *clk, int min, int max, int pwr)
 {
-	int ret = nvkm_clk_ustate_update(clk, req);
-	if (ret >= 0) {
-		if (ret -= 2, pwr) clk->ustate_ac = ret;
-		else		   clk->ustate_dc = ret;
-		return nvkm_pstate_calc(clk, true);
-	}
-	return ret;
+	struct nvkm_ustate *ustate = pwr ? &clk->ustate.ac : &clk->ustate.dc;
+	int ret;
+
+	ret = nvkm_clk_ustate_update(clk, min);
+	if (ret >= 0)
+		ustate->min = ret - 2;
+	else
+		return ret;
+
+	ret = nvkm_clk_ustate_update(clk, max);
+	if (ret >= 0)
+		ustate->max = ret - 2;
+	else
+		return ret;
+
+	return nvkm_pstate_calc(clk, true);
 }
 
 int
@@ -475,6 +497,9 @@ _nvkm_clk_fini(struct nvkm_object *object, bool suspend)
 {
 	struct nvkm_clk *clk = (void *)object;
 	nvkm_notify_put(&clk->pwrsrc_ntfy);
+	clk->stopped = true;
+	cancel_work_sync(&clk->work);
+	complete(&clk->pstate_done);
 	return nvkm_subdev_fini(&clk->base, suspend);
 }
 
@@ -505,10 +530,10 @@ _nvkm_clk_init(struct nvkm_object *object)
 
 	nvkm_pstate_info(clk, &clk->bstate);
 
-	clk->astate = clk->state_nr - 1;
-	clk->tstate = 0;
+	clk->astate = 2;
 	clk->dstate = 0;
 	clk->pstate = -1;
+	clk->stopped = false;
 	nvkm_pstate_calc(clk, true);
 	return 0;
 }
@@ -547,12 +572,15 @@ nvkm_clk_create_(struct nvkm_object *parent, struct nvkm_object *engine,
 
 	INIT_LIST_HEAD(&clk->states);
 	clk->domains = clocks;
-	clk->ustate_ac = -1;
-	clk->ustate_dc = -1;
+	clk->ustate.ac.min = -1;
+	clk->ustate.ac.max = -1;
+	clk->ustate.dc.min = -1;
+	clk->ustate.dc.max = -1;
+	clk->tstate = 0;
 
 	INIT_WORK(&clk->work, nvkm_pstate_work);
-	init_waitqueue_head(&clk->wait);
-	atomic_set(&clk->waiting, 0);
+	init_completion(&clk->pstate_done);
+	mutex_init(&clk->pstate_lock);
 
 	/* If no pstates are provided, try and fetch them from the BIOS */
 	if (!pstates) {
@@ -575,17 +603,23 @@ nvkm_clk_create_(struct nvkm_object *parent, struct nvkm_object *engine,
 
 	mode = nvkm_stropt(device->cfgopt, "NvClkMode", &arglen);
 	if (mode) {
-		clk->ustate_ac = nvkm_clk_nstate(clk, mode, arglen);
-		clk->ustate_dc = nvkm_clk_nstate(clk, mode, arglen);
+		clk->ustate.ac.min = nvkm_clk_nstate(clk, mode, arglen);
+		clk->ustate.ac.max = nvkm_clk_nstate(clk, mode, arglen);
+		clk->ustate.dc.min = nvkm_clk_nstate(clk, mode, arglen);
+		clk->ustate.dc.max = nvkm_clk_nstate(clk, mode, arglen);
 	}
 
 	mode = nvkm_stropt(device->cfgopt, "NvClkModeAC", &arglen);
-	if (mode)
-		clk->ustate_ac = nvkm_clk_nstate(clk, mode, arglen);
+	if (mode) {
+		clk->ustate.ac.min = nvkm_clk_nstate(clk, mode, arglen);
+		clk->ustate.ac.max = nvkm_clk_nstate(clk, mode, arglen);
+	}
 
 	mode = nvkm_stropt(device->cfgopt, "NvClkModeDC", &arglen);
-	if (mode)
-		clk->ustate_dc = nvkm_clk_nstate(clk, mode, arglen);
+	if (mode) {
+		clk->ustate.dc.min = nvkm_clk_nstate(clk, mode, arglen);
+		clk->ustate.dc.max = nvkm_clk_nstate(clk, mode, arglen);
+	}
 
 	return 0;
 }

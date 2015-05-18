@@ -20,6 +20,7 @@
 #define __SOC_TEGRA_PMC_H__
 
 #include <linux/reboot.h>
+#include <linux/usb/ch9.h>
 
 #include <soc/tegra/pm.h>
 
@@ -32,6 +33,9 @@ void tegra_pmc_restart(enum reboot_mode mode, const char *cmd);
 enum tegra_suspend_mode tegra_pmc_get_suspend_mode(void);
 void tegra_pmc_set_suspend_mode(enum tegra_suspend_mode mode);
 void tegra_pmc_enter_suspend_mode(enum tegra_suspend_mode mode);
+void tegra_pmc_lp0_resume(void);
+void tegra_tsc_suspend(void);
+void tegra_tsc_resume(void);
 #endif /* CONFIG_PM_SLEEP */
 
 #ifdef CONFIG_SMP
@@ -109,30 +113,40 @@ int tegra_pmc_cpu_remove_clamping(int cpuid);
 #define TEGRA_IO_RAIL_LVDS	57
 #define TEGRA_IO_RAIL_SYS_DDC	58
 
+struct tegra_utmi_pad_config {
+	u32 tctrl;
+	union {
+		u32 rctrl; /* Tegra124 and earlier */
+		u32 pctrl; /* Tegra210 and later */
+	};
+	u32 rpd_ctrl; /* Tegra210 and later */
+};
+
 #ifdef CONFIG_ARCH_TEGRA
 int tegra_powergate_is_powered(int id);
-int tegra_powergate_power_on(int id);
-int tegra_powergate_power_off(int id);
 int tegra_powergate_remove_clamping(int id);
+/* Only for Tegra124 and later */
+int tegra_powergate_gpu_set_clamping(bool assert);
 
-/* Must be called with clk disabled, and returns with clk enabled */
-int tegra_powergate_sequence_power_up(int id, struct clk *clk,
-				      struct reset_control *rst);
+int tegra_pmc_unpowergate(int id);
+int tegra_pmc_powergate(int id);
 
 int tegra_io_rail_power_on(int id);
 int tegra_io_rail_power_off(int id);
+
+int tegra_pmc_utmi_sleep_enter(unsigned int port, enum usb_device_speed speed,
+			       struct tegra_utmi_pad_config *config);
+int tegra_pmc_utmi_sleep_exit(unsigned int port);
+int tegra_pmc_hsic_sleep_enter(unsigned int port);
+int tegra_pmc_hsic_sleep_exit(unsigned int port);
+
+int tegra_fuse_ps18_latch_set(void);
+int tegra_fuse_ps18_latch_clear(void);
+
+int tegra_slcg_register_notifier(int id, struct notifier_block *nb);
+int tegra_slcg_unregister_notifier(int id, struct notifier_block *nb);
 #else
 static inline int tegra_powergate_is_powered(int id)
-{
-	return -ENOSYS;
-}
-
-static inline int tegra_powergate_power_on(int id)
-{
-	return -ENOSYS;
-}
-
-static inline int tegra_powergate_power_off(int id)
 {
 	return -ENOSYS;
 }
@@ -142,8 +156,12 @@ static inline int tegra_powergate_remove_clamping(int id)
 	return -ENOSYS;
 }
 
-static inline int tegra_powergate_sequence_power_up(int id, struct clk *clk,
-						    struct reset_control *rst)
+static inline int tegra_pmc_unpowergate(int id)
+{
+	return -ENOSYS;
+}
+
+static inline int tegra_pmc_powergate(int id)
 {
 	return -ENOSYS;
 }
@@ -154,6 +172,50 @@ static inline int tegra_io_rail_power_on(int id)
 }
 
 static inline int tegra_io_rail_power_off(int id)
+{
+	return -ENOSYS;
+}
+
+static inline int
+tegra_pmc_utmi_sleep_enter(unsigned int port, enum usb_device_speed speed,
+			   struct tegra_utmi_pad_config *config)
+{
+	return -ENOSYS;
+}
+
+static inline int tegra_pmc_utmi_sleep_exit(unsigned int port)
+{
+	return -ENOSYS;
+}
+
+static inline int tegra_pmc_hsic_sleep_enter(unsigned int port)
+{
+	return -ENOSYS;
+}
+
+static inline int tegra_pmc_hsic_sleep_exit(unsigned int port)
+{
+	return -ENOSYS;
+}
+
+static inline int tegra_fuse_ps18_latch_set(void)
+{
+	return -ENOSYS;
+}
+
+static inline int tegra_fuse_ps18_latch_clear(void)
+{
+	return -ENOSYS;
+}
+
+static inline int tegra_slcg_register_notifier(int id,
+		struct notifier_block *nb)
+{
+	return -ENOSYS;
+}
+
+static inline int tegra_slcg_unregister_notifier(int id,
+		struct notifier_block *nb)
 {
 	return -ENOSYS;
 }

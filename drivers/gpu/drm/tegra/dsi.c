@@ -10,12 +10,15 @@
 #include <linux/debugfs.h>
 #include <linux/host1x.h>
 #include <linux/module.h>
+#include <linux/mutex.h>
 #include <linux/of.h>
 #include <linux/of_platform.h>
 #include <linux/platform_device.h>
 #include <linux/reset.h>
 
 #include <linux/regulator/consumer.h>
+
+#include <soc/tegra/pmc.h>
 
 #include <drm/drm_atomic_helper.h>
 #include <drm/drm_mipi_dsi.h>
@@ -54,6 +57,9 @@ struct tegra_dsi {
 	struct host1x_client client;
 	struct tegra_output output;
 	struct device *dev;
+
+	bool dc_active;
+	struct mutex dcs_lock;
 
 	void __iomem *regs;
 
@@ -113,6 +119,48 @@ static inline void tegra_dsi_writel(struct tegra_dsi *dsi, u32 value,
 				    unsigned long reg)
 {
 	writel(value, dsi->regs + (reg << 2));
+}
+
+static inline bool tegra_dsi_dc_active(struct tegra_dsi *dsi)
+{
+	if (dsi->master)
+		return dsi->master->dc_active;
+	return dsi->dc_active;
+}
+
+static inline void tegra_dsi_set_dc_active(struct tegra_dsi *dsi, bool active)
+{
+	if (dsi->master)
+		dsi->master->dc_active = active;
+	else
+		dsi->dc_active = active;
+}
+
+static inline int tegra_dsi_is_locked(struct tegra_dsi *dsi)
+{
+	struct mutex *lock = &dsi->dcs_lock;
+	if (dsi->master)
+		lock = &dsi->master->dcs_lock;
+
+	return mutex_is_locked(lock);
+}
+
+static inline void tegra_dsi_lock(struct tegra_dsi *dsi)
+{
+	struct mutex *lock = &dsi->dcs_lock;
+	if (dsi->master)
+		lock = &dsi->master->dcs_lock;
+
+	mutex_lock(lock);
+}
+
+static inline void tegra_dsi_unlock(struct tegra_dsi *dsi)
+{
+	struct mutex *lock = &dsi->dcs_lock;
+	if (dsi->master)
+		lock = &dsi->master->dcs_lock;
+
+	mutex_unlock(lock);
 }
 
 static int tegra_dsi_show_regs(struct seq_file *s, void *data)
@@ -362,6 +410,12 @@ static const u32 pkt_seq_command_mode[NUM_PKT_SEQ] = {
 	[11] = 0,
 };
 
+static int tegra_dsi_wait_idle(struct tegra_dsi *dsi, unsigned long timeout)
+{
+	return wait_for(tegra_dsi_readl(dsi, DSI_STATUS) & DSI_STATUS_IDLE,
+			timeout);
+}
+
 static void tegra_dsi_set_phy_timing(struct tegra_dsi *dsi,
 				     unsigned long period,
 				     const struct mipi_dphy_timing *timing)
@@ -490,6 +544,7 @@ static void tegra_dsi_configure(struct tegra_dsi *dsi, unsigned int pipe,
 	struct tegra_dsi_state *state;
 	const u32 *pkt_seq;
 	u32 value;
+	int err;
 
 	/* XXX: pass in state into this function? */
 	if (dsi->master)
@@ -511,6 +566,14 @@ static void tegra_dsi_configure(struct tegra_dsi *dsi, unsigned int pipe,
 		pkt_seq = pkt_seq_command_mode;
 	}
 
+	/*
+	 * There is a lot more than this to switch from LP mode to HS mode,
+	 * but let's try get away with this as far as we can.
+	 */
+	err = tegra_dsi_wait_idle(dsi, 100);
+	if (err < 0)
+		dev_dbg(dsi->dev, "failed to idle DSI: %d\n", err);
+
 	value = DSI_CONTROL_CHANNEL(0) |
 		DSI_CONTROL_FORMAT(state->format) |
 		DSI_CONTROL_LANES(dsi->lanes - 1) |
@@ -519,7 +582,7 @@ static void tegra_dsi_configure(struct tegra_dsi *dsi, unsigned int pipe,
 
 	tegra_dsi_writel(dsi, dsi->video_fifo_depth, DSI_MAX_THRESHOLD);
 
-	value = DSI_HOST_CONTROL_HS;
+	value = DSI_HOST_CONTROL_HS | DSI_HOST_CONTROL_TX_TRIG_HOST;
 	tegra_dsi_writel(dsi, value, DSI_HOST_CONTROL);
 
 	value = tegra_dsi_readl(dsi, DSI_CONTROL);
@@ -531,12 +594,11 @@ static void tegra_dsi_configure(struct tegra_dsi *dsi, unsigned int pipe,
 
 	/* enable DCS commands for command mode */
 	if (dsi->flags & MIPI_DSI_MODE_VIDEO)
-		value &= ~DSI_CONTROL_DCS_ENABLE;
+		value &= ~(DSI_CONTROL_DCS_ENABLE | DSI_CONTROL_HOST_ENABLE);
 	else
-		value |= DSI_CONTROL_DCS_ENABLE;
+		value |= DSI_CONTROL_DCS_ENABLE | DSI_CONTROL_HOST_ENABLE;
 
 	value |= DSI_CONTROL_VIDEO_ENABLE;
-	value &= ~DSI_CONTROL_HOST_ENABLE;
 	tegra_dsi_writel(dsi, value, DSI_CONTROL);
 
 	for (i = 0; i < NUM_PKT_SEQ; i++)
@@ -629,23 +691,6 @@ static void tegra_dsi_configure(struct tegra_dsi *dsi, unsigned int pipe,
 	}
 }
 
-static int tegra_dsi_wait_idle(struct tegra_dsi *dsi, unsigned long timeout)
-{
-	u32 value;
-
-	timeout = jiffies + msecs_to_jiffies(timeout);
-
-	while (time_before(jiffies, timeout)) {
-		value = tegra_dsi_readl(dsi, DSI_STATUS);
-		if (value & DSI_STATUS_IDLE)
-			return 0;
-
-		usleep_range(1000, 2000);
-	}
-
-	return -ETIMEDOUT;
-}
-
 static void tegra_dsi_video_disable(struct tegra_dsi *dsi)
 {
 	u32 value;
@@ -692,11 +737,6 @@ static void tegra_dsi_disable(struct tegra_dsi *dsi)
 {
 	u32 value;
 
-	if (dsi->slave) {
-		tegra_dsi_ganged_disable(dsi->slave);
-		tegra_dsi_ganged_disable(dsi);
-	}
-
 	value = tegra_dsi_readl(dsi, DSI_POWER_CONTROL);
 	value &= ~DSI_POWER_CONTROL_ENABLE;
 	tegra_dsi_writel(dsi, value, DSI_POWER_CONTROL);
@@ -731,20 +771,15 @@ static void tegra_dsi_soft_reset(struct tegra_dsi *dsi)
 		tegra_dsi_soft_reset(dsi->slave);
 }
 
-static void tegra_dsi_connector_dpms(struct drm_connector *connector, int mode)
-{
-}
-
 static void tegra_dsi_connector_reset(struct drm_connector *connector)
 {
-	struct tegra_dsi_state *state;
+	struct tegra_dsi_state *state =
+		kzalloc(sizeof(*state), GFP_KERNEL);
 
-	kfree(connector->state);
-	connector->state = NULL;
-
-	state = kzalloc(sizeof(*state), GFP_KERNEL);
-	if (state)
-		connector->state = &state->base;
+	if (state) {
+		kfree(connector->state);
+		__drm_atomic_helper_connector_reset(connector, &state->base);
+	}
 }
 
 static struct drm_connector_state *
@@ -761,7 +796,7 @@ tegra_dsi_connector_duplicate_state(struct drm_connector *connector)
 }
 
 static const struct drm_connector_funcs tegra_dsi_connector_funcs = {
-	.dpms = tegra_dsi_connector_dpms,
+	.dpms = drm_atomic_helper_connector_dpms,
 	.reset = tegra_dsi_connector_reset,
 	.detect = tegra_output_connector_detect,
 	.fill_modes = drm_helper_probe_single_connector_modes,
@@ -789,55 +824,19 @@ static const struct drm_encoder_funcs tegra_dsi_encoder_funcs = {
 
 static void tegra_dsi_encoder_dpms(struct drm_encoder *encoder, int mode)
 {
-}
-
-static void tegra_dsi_encoder_prepare(struct drm_encoder *encoder)
-{
-}
-
-static void tegra_dsi_encoder_commit(struct drm_encoder *encoder)
-{
-}
-
-static void tegra_dsi_encoder_mode_set(struct drm_encoder *encoder,
-				       struct drm_display_mode *mode,
-				       struct drm_display_mode *adjusted)
-{
 	struct tegra_output *output = encoder_to_output(encoder);
-	struct tegra_dc *dc = to_tegra_dc(encoder->crtc);
 	struct tegra_dsi *dsi = to_dsi(output);
-	struct tegra_dsi_state *state;
-	u32 value;
 
-	state = tegra_dsi_get_state(dsi);
-
-	tegra_dsi_set_timeout(dsi, state->bclk, state->vrefresh);
-
-	/*
-	 * The D-PHY timing fields are expressed in byte-clock cycles, so
-	 * multiply the period by 8.
-	 */
-	tegra_dsi_set_phy_timing(dsi, state->period * 8, &state->timing);
-
-	if (output->panel)
-		drm_panel_prepare(output->panel);
-
-	tegra_dsi_configure(dsi, dc->pipe, mode);
-
-	/* enable display controller */
-	value = tegra_dc_readl(dc, DC_DISP_DISP_WIN_OPTIONS);
-	value |= DSI_ENABLE;
-	tegra_dc_writel(dc, value, DC_DISP_DISP_WIN_OPTIONS);
-
-	tegra_dc_commit(dc);
-
-	/* enable DSI controller */
-	tegra_dsi_enable(dsi);
-
-	if (output->panel)
-		drm_panel_enable(output->panel);
-
-	return;
+	switch (mode) {
+	case DRM_MODE_DPMS_STANDBY:
+	case DRM_MODE_DPMS_SUSPEND:
+	case DRM_MODE_DPMS_OFF:
+		tegra_dsi_disable(dsi);
+		break;
+	case DRM_MODE_DPMS_ON:
+		tegra_dsi_enable(dsi);
+		break;
+	}
 }
 
 static void tegra_dsi_encoder_disable(struct drm_encoder *encoder)
@@ -850,6 +849,8 @@ static void tegra_dsi_encoder_disable(struct drm_encoder *encoder)
 
 	if (output->panel)
 		drm_panel_disable(output->panel);
+
+	tegra_dsi_lock(dsi);
 
 	tegra_dsi_video_disable(dsi);
 
@@ -865,16 +866,120 @@ static void tegra_dsi_encoder_disable(struct drm_encoder *encoder)
 		tegra_dc_commit(dc);
 	}
 
+	tegra_dsi_set_dc_active(dsi, false);
+
 	err = tegra_dsi_wait_idle(dsi, 100);
 	if (err < 0)
 		dev_dbg(dsi->dev, "failed to idle DSI: %d\n", err);
 
 	tegra_dsi_soft_reset(dsi);
 
+	tegra_dsi_unlock(dsi);
+
 	if (output->panel)
 		drm_panel_unprepare(output->panel);
 
+	if (dsi->slave) {
+		tegra_dsi_ganged_disable(dsi->slave);
+		tegra_dsi_ganged_disable(dsi);
+	}
+
 	tegra_dsi_disable(dsi);
+
+	return;
+}
+
+static void tegra_dsi_encoder_prepare(struct drm_encoder *encoder)
+{
+	tegra_dsi_encoder_disable(encoder);
+}
+
+static void tegra_dsi_encoder_commit(struct drm_encoder *encoder)
+{
+}
+
+static int tegra_dsi_pad_calibrate(struct tegra_dsi *dsi)
+{
+	u32 value;
+	int err;
+
+	tegra_dsi_writel(dsi, 0, DSI_PAD_CONTROL_0);
+	tegra_dsi_writel(dsi, 0, DSI_PAD_CONTROL_1);
+	tegra_dsi_writel(dsi, 0, DSI_PAD_CONTROL_2);
+	tegra_dsi_writel(dsi, 0, DSI_PAD_CONTROL_3);
+	tegra_dsi_writel(dsi, 0, DSI_PAD_CONTROL_4);
+
+	/* start calibration */
+	value = DSI_PAD_CONTROL_VS1_PULLDN(0) | DSI_PAD_CONTROL_VS1_PDIO(0);
+	tegra_dsi_writel(dsi, value, DSI_PAD_CONTROL_0);
+
+	value = DSI_PAD_PREEMP_PD_CLK(0x3) | DSI_PAD_PREEMP_PU_CLK(0x3) |
+		DSI_PAD_PREEMP_PD(0x03) | DSI_PAD_PREEMP_PU(0x3);
+	tegra_dsi_writel(dsi, value, DSI_PAD_CONTROL_3);
+
+	err = tegra_mipi_calibrate(dsi->mipi);
+	if (err < 0)
+		return err;
+
+	if (dsi->slave)
+		return tegra_dsi_pad_calibrate(dsi->slave);
+
+	return 0;
+}
+
+static void tegra_dsi_encoder_mode_set(struct drm_encoder *encoder,
+				       struct drm_display_mode *mode,
+				       struct drm_display_mode *adjusted)
+{
+	struct tegra_output *output = encoder_to_output(encoder);
+	struct tegra_dc *dc = to_tegra_dc(encoder->crtc);
+	struct tegra_dsi *dsi = to_dsi(output);
+	struct tegra_dsi_state *state;
+	u32 value;
+	int err;
+
+	err = tegra_dsi_pad_calibrate(dsi);
+	if (err < 0) {
+		dev_err(dsi->dev, "MIPI calibration failed: %d\n", err);
+		return;
+	}
+
+	state = tegra_dsi_get_state(dsi);
+
+	tegra_dsi_set_timeout(dsi, state->bclk, state->vrefresh);
+
+	/*
+	 * The D-PHY timing fields are expressed in byte-clock cycles, so
+	 * multiply the period by 8.
+	 */
+	tegra_dsi_set_phy_timing(dsi, state->period * 8, &state->timing);
+
+	if (output->panel)
+		drm_panel_prepare(output->panel);
+
+	tegra_dsi_lock(dsi);
+
+	tegra_dsi_configure(dsi, dc->pipe, mode);
+
+	if (output->connector.display_info.bpc >= 8)
+		tegra_dc_writel(dc, DITHER_CONTROL_DISABLE,
+				DC_DISP_DISP_COLOR_CONTROL);
+
+	/* enable display controller */
+	value = tegra_dc_readl(dc, DC_DISP_DISP_WIN_OPTIONS);
+	value |= DSI_ENABLE;
+	tegra_dc_writel(dc, value, DC_DISP_DISP_WIN_OPTIONS);
+
+	tegra_dc_commit(dc);
+	tegra_dsi_set_dc_active(dsi, true);
+
+	/* enable DSI controller */
+	tegra_dsi_encoder_dpms(encoder, DRM_MODE_DPMS_ON);
+
+	tegra_dsi_unlock(dsi);
+
+	if (output->panel)
+		drm_panel_enable(output->panel);
 
 	return;
 }
@@ -962,47 +1067,12 @@ tegra_dsi_encoder_atomic_check(struct drm_encoder *encoder,
 
 static const struct drm_encoder_helper_funcs tegra_dsi_encoder_helper_funcs = {
 	.dpms = tegra_dsi_encoder_dpms,
+	.disable = tegra_dsi_encoder_disable,
 	.prepare = tegra_dsi_encoder_prepare,
 	.commit = tegra_dsi_encoder_commit,
 	.mode_set = tegra_dsi_encoder_mode_set,
-	.disable = tegra_dsi_encoder_disable,
 	.atomic_check = tegra_dsi_encoder_atomic_check,
 };
-
-static int tegra_dsi_pad_enable(struct tegra_dsi *dsi)
-{
-	u32 value;
-
-	value = DSI_PAD_CONTROL_VS1_PULLDN(0) | DSI_PAD_CONTROL_VS1_PDIO(0);
-	tegra_dsi_writel(dsi, value, DSI_PAD_CONTROL_0);
-
-	return 0;
-}
-
-static int tegra_dsi_pad_calibrate(struct tegra_dsi *dsi)
-{
-	u32 value;
-
-	tegra_dsi_writel(dsi, 0, DSI_PAD_CONTROL_0);
-	tegra_dsi_writel(dsi, 0, DSI_PAD_CONTROL_1);
-	tegra_dsi_writel(dsi, 0, DSI_PAD_CONTROL_2);
-	tegra_dsi_writel(dsi, 0, DSI_PAD_CONTROL_3);
-	tegra_dsi_writel(dsi, 0, DSI_PAD_CONTROL_4);
-
-	/* start calibration */
-	tegra_dsi_pad_enable(dsi);
-
-	value = DSI_PAD_SLEW_UP(0x7) | DSI_PAD_SLEW_DN(0x7) |
-		DSI_PAD_LP_UP(0x1) | DSI_PAD_LP_DN(0x1) |
-		DSI_PAD_OUT_CLK(0x0);
-	tegra_dsi_writel(dsi, value, DSI_PAD_CONTROL_2);
-
-	value = DSI_PAD_PREEMP_PD_CLK(0x3) | DSI_PAD_PREEMP_PU_CLK(0x3) |
-		DSI_PAD_PREEMP_PD(0x03) | DSI_PAD_PREEMP_PU(0x3);
-	tegra_dsi_writel(dsi, value, DSI_PAD_CONTROL_3);
-
-	return tegra_mipi_calibrate(dsi->mipi);
-}
 
 static int tegra_dsi_init(struct host1x_client *client)
 {
@@ -1011,12 +1081,6 @@ static int tegra_dsi_init(struct host1x_client *client)
 	int err;
 
 	reset_control_deassert(dsi->rst);
-
-	err = tegra_dsi_pad_calibrate(dsi);
-	if (err < 0) {
-		dev_err(dsi->dev, "MIPI calibration failed: %d\n", err);
-		goto reset;
-	}
 
 	/* Gangsters must not register their own outputs. */
 	if (!dsi->master) {
@@ -1031,7 +1095,7 @@ static int tegra_dsi_init(struct host1x_client *client)
 
 		drm_encoder_init(drm, &dsi->output.encoder,
 				 &tegra_dsi_encoder_funcs,
-				 DRM_MODE_ENCODER_DSI);
+				 DRM_MODE_ENCODER_DSI, NULL);
 		drm_encoder_helper_add(&dsi->output.encoder,
 				       &tegra_dsi_encoder_helper_funcs);
 
@@ -1184,39 +1248,39 @@ static ssize_t tegra_dsi_read_response(struct tegra_dsi *dsi,
 
 static int tegra_dsi_transmit(struct tegra_dsi *dsi, unsigned long timeout)
 {
+	struct tegra_dsi_state *state = tegra_dsi_get_state(dsi);
+	struct tegra_output *output = &dsi->output;
+
+	BUG_ON(!tegra_dsi_is_locked(dsi));
+
 	tegra_dsi_writel(dsi, DSI_TRIGGER_HOST, DSI_TRIGGER);
 
-	timeout = jiffies + msecs_to_jiffies(timeout);
-
-	while (time_before(jiffies, timeout)) {
-		u32 value = tegra_dsi_readl(dsi, DSI_TRIGGER);
-		if ((value & DSI_TRIGGER_HOST) == 0)
-			return 0;
-
-		usleep_range(1000, 2000);
+	if (dsi->master) {
+		state = tegra_dsi_get_state(dsi->master);
+		output = &dsi->master->output;
 	}
 
-	DRM_DEBUG_KMS("timeout waiting for transmission to complete\n");
-	return -ETIMEDOUT;
+	/*
+	 * If the dc is active, and we have a psr panel, force an update on
+	 * the dc before waiting for the trigger to clear. This is needed since
+	 * the commands will only be sent on frame end, and we could be waiting
+	 * a while for the next frame.
+	 */
+	if (tegra_dsi_dc_active(dsi) &&
+			output->connector.display_info.supports_psr &&
+			state->base.crtc) {
+		tegra_dc_force_update(state->base.crtc);
+		return 0;
+	}
+
+	return wait_for(!(tegra_dsi_readl(dsi, DSI_TRIGGER) & DSI_TRIGGER_HOST),
+			timeout);
 }
 
 static int tegra_dsi_wait_for_response(struct tegra_dsi *dsi,
 				       unsigned long timeout)
 {
-	timeout = jiffies + msecs_to_jiffies(250);
-
-	while (time_before(jiffies, timeout)) {
-		u32 value = tegra_dsi_readl(dsi, DSI_STATUS);
-		u8 count = value & 0x1f;
-
-		if (count > 0)
-			return count;
-
-		usleep_range(1000, 2000);
-	}
-
-	DRM_DEBUG_KMS("peripheral returned no data\n");
-	return -ETIMEDOUT;
+	return wait_for((tegra_dsi_readl(dsi, DSI_STATUS) & 0x1f) > 0, timeout);
 }
 
 static void tegra_dsi_writesl(struct tegra_dsi *dsi, unsigned long offset,
@@ -1236,39 +1300,77 @@ static void tegra_dsi_writesl(struct tegra_dsi *dsi, unsigned long offset,
 	}
 }
 
-static ssize_t tegra_dsi_host_transfer(struct mipi_dsi_host *host,
-				       const struct mipi_dsi_msg *msg)
+static ssize_t tegra_dsi_host_transfer_packet(struct mipi_dsi_host *host,
+			const struct mipi_dsi_msg *msg,
+			const struct mipi_dsi_packet *packet)
 {
 	struct tegra_dsi *dsi = host_to_tegra(host);
-	struct mipi_dsi_packet packet;
-	const u8 *header;
-	size_t count;
 	ssize_t err;
+	int i, retries = 3;
 	u32 value;
 
-	err = mipi_dsi_create_packet(&packet, msg);
-	if (err < 0)
+	BUG_ON(!tegra_dsi_is_locked(dsi));
+
+	for (i = 0; i < retries; i++) {
+		/* reset underflow/overflow flags */
+		value = tegra_dsi_readl(dsi, DSI_STATUS);
+		if (value & (DSI_STATUS_UNDERFLOW | DSI_STATUS_OVERFLOW)) {
+			value = tegra_dsi_readl(dsi, DSI_HOST_CONTROL);
+			value |= DSI_HOST_CONTROL_FIFO_RESET;
+			tegra_dsi_writel(dsi, value, DSI_HOST_CONTROL);
+			usleep_range(10, 20);
+		}
+
+		value = packet->header[3] << 24 | packet->header[2] << 16 |
+			packet->header[1] << 8 | packet->header[0];
+		tegra_dsi_writel(dsi, value, DSI_WR_DATA);
+
+		/* write payload (if any) */
+		if (packet->payload_length > 0) {
+			tegra_dsi_writesl(dsi, DSI_WR_DATA, packet->payload,
+					packet->payload_length);
+
+			if (msg->flags & MIPI_DSI_MSG_SW_CRC)
+				tegra_dsi_writel(dsi, packet->checksum,
+						DSI_WR_DATA);
+		}
+
+		err = tegra_dsi_transmit(dsi, 150);
+		if (err >= 0)
+			break;
+	}
+	if (err)
 		return err;
 
-	header = packet.header;
+	tegra_dsi_writel(dsi, 1, DSI_INCR_SYNCPT_CONTROL);
+	tegra_dsi_writel(dsi, 0, DSI_INCR_SYNCPT_CONTROL);
 
-	/* maximum FIFO depth is 1920 words */
-	if (packet.size > dsi->video_fifo_depth * 4)
-		return -ENOSPC;
+	return 4 + packet->payload_length;
+}
 
-	/* reset underflow/overflow flags */
-	value = tegra_dsi_readl(dsi, DSI_STATUS);
-	if (value & (DSI_STATUS_UNDERFLOW | DSI_STATUS_OVERFLOW)) {
-		value = DSI_HOST_CONTROL_FIFO_RESET;
-		tegra_dsi_writel(dsi, value, DSI_HOST_CONTROL);
-		usleep_range(10, 20);
-	}
+static ssize_t tegra_dsi_host_config_for_dcs(struct mipi_dsi_host *host,
+		       const struct mipi_dsi_msg *msg,
+		       const struct mipi_dsi_packet *packet)
+{
+	struct tegra_dsi *dsi = host_to_tegra(host);
+	u32 value;
+	int i;
+
+	/*
+	 * Clear the control and packet sequence registers. Without this code,
+	 * there are issues on boot where the transfer may fail.
+	 */
+	tegra_dsi_writel(dsi, 0, DSI_CONTROL);
+	tegra_dsi_writel(dsi, 0, DSI_HOST_CONTROL);
+	for (i = 0; i < NUM_PKT_SEQ; i++)
+		tegra_dsi_writel(dsi, 0, DSI_PKT_SEQ_0_LO + i);
 
 	value = tegra_dsi_readl(dsi, DSI_POWER_CONTROL);
-	value |= DSI_POWER_CONTROL_ENABLE;
-	tegra_dsi_writel(dsi, value, DSI_POWER_CONTROL);
-
-	usleep_range(5000, 10000);
+	if (!(value & DSI_POWER_CONTROL_ENABLE)) {
+		value |= DSI_POWER_CONTROL_ENABLE;
+		tegra_dsi_writel(dsi, value, DSI_POWER_CONTROL);
+		usleep_range(5000, 10000);
+	}
 
 	value = DSI_HOST_CONTROL_CRC_RESET | DSI_HOST_CONTROL_TX_TRIG_HOST |
 		DSI_HOST_CONTROL_CS | DSI_HOST_CONTROL_ECC;
@@ -1280,45 +1382,94 @@ static ssize_t tegra_dsi_host_transfer(struct mipi_dsi_host *host,
 	 * The host FIFO has a maximum of 64 words, so larger transmissions
 	 * need to use the video FIFO.
 	 */
-	if (packet.size > dsi->host_fifo_depth * 4)
+	if (packet->size > dsi->host_fifo_depth * 4)
 		value |= DSI_HOST_CONTROL_FIFO_SEL;
 
 	tegra_dsi_writel(dsi, value, DSI_HOST_CONTROL);
+
+	value = DSI_CONTROL_LANES(dsi->lanes - 1) | DSI_CONTROL_HOST_ENABLE;
+	tegra_dsi_writel(dsi, value, DSI_CONTROL);
+
+	return 0;
+}
+
+static ssize_t tegra_dsi_host_transfer(struct mipi_dsi_host *host,
+				       const struct mipi_dsi_msg *msg)
+{
+	struct tegra_dsi *dsi = host_to_tegra(host);
+	struct mipi_dsi_msg msg_local;
+	struct mipi_dsi_packet packet;
+	ssize_t err;
+	u32 value;
+
+	/*
+	 * Powergate code is refcounted, so it's fine to do this without
+	 * checking the current state. Further, since we only support
+	 * tegra114+ in this driver, all socs support powergate.
+	 */
+	tegra_pmc_unpowergate(TEGRA_POWERGATE_DIS);
+
+	tegra_dsi_lock(dsi);
+
+	/* We need to make a copy to possibly inject our own flags */
+	memcpy(&msg_local, msg, sizeof(msg_local));
+
+	/* HW ECC and CRC are disabled when dc is active */
+	if (tegra_dsi_dc_active(dsi))
+		msg_local.flags |= MIPI_DSI_MSG_SW_ECC | MIPI_DSI_MSG_SW_CRC;
+
+	err = mipi_dsi_create_packet(&packet, &msg_local);
+	if (err < 0)
+		goto out;
+
+	/* maximum FIFO depth is 1920 words */
+	if (packet.size > dsi->video_fifo_depth * 4) {
+		err = -ENOSPC;
+		goto out;
+	}
+
+	/* If the dc is active, we have a few more considerations to make */
+	if (tegra_dsi_dc_active(dsi)) {
+		/* Must use the host FIFO */
+		if (packet.size > dsi->host_fifo_depth * 4) {
+			err = -ENOSPC;
+			goto out;
+		}
+
+		/* No BTA allowed */
+		if ((msg_local.flags & MIPI_DSI_MSG_REQ_ACK) ||
+		    (msg_local.rx_buf && msg_local.rx_len > 0)) {
+			err = -EINVAL;
+			goto out;
+		}
+
+	/* If dc is inactive, setup the dsi block to transmit a message */
+	} else {
+		err = tegra_dsi_host_config_for_dcs(host, &msg_local, &packet);
+		if (err)
+			goto out;
+	}
 
 	/*
 	 * For reads and messages with explicitly requested ACK, generate a
 	 * BTA sequence after the transmission of the packet.
 	 */
-	if ((msg->flags & MIPI_DSI_MSG_REQ_ACK) ||
-	    (msg->rx_buf && msg->rx_len > 0)) {
+	if ((msg_local.flags & MIPI_DSI_MSG_REQ_ACK) ||
+	    (msg_local.rx_buf && msg_local.rx_len > 0)) {
 		value = tegra_dsi_readl(dsi, DSI_HOST_CONTROL);
 		value |= DSI_HOST_CONTROL_PKT_BTA;
 		tegra_dsi_writel(dsi, value, DSI_HOST_CONTROL);
 	}
 
-	value = DSI_CONTROL_LANES(0) | DSI_CONTROL_HOST_ENABLE;
-	tegra_dsi_writel(dsi, value, DSI_CONTROL);
-
-	/* write packet header, ECC is generated by hardware */
-	value = header[2] << 16 | header[1] << 8 | header[0];
-	tegra_dsi_writel(dsi, value, DSI_WR_DATA);
-
-	/* write payload (if any) */
-	if (packet.payload_length > 0)
-		tegra_dsi_writesl(dsi, DSI_WR_DATA, packet.payload,
-				  packet.payload_length);
-
-	err = tegra_dsi_transmit(dsi, 250);
+	err = tegra_dsi_host_transfer_packet(host, &msg_local, &packet);
 	if (err < 0)
-		return err;
+		goto out;
 
-	if ((msg->flags & MIPI_DSI_MSG_REQ_ACK) ||
-	    (msg->rx_buf && msg->rx_len > 0)) {
+	if ((msg_local.flags & MIPI_DSI_MSG_REQ_ACK) ||
+	    (msg_local.rx_buf && msg_local.rx_len > 0)) {
 		err = tegra_dsi_wait_for_response(dsi, 250);
 		if (err < 0)
-			return err;
-
-		count = err;
+			goto out;
 
 		value = tegra_dsi_readl(dsi, DSI_RD_DATA);
 		switch (value) {
@@ -1339,29 +1490,38 @@ static ssize_t tegra_dsi_host_transfer(struct mipi_dsi_host *host,
 			break;
 		}
 
-		if (count > 1) {
-			err = tegra_dsi_read_response(dsi, msg, count);
+		if (err > 1) {
+			err = tegra_dsi_read_response(dsi, &msg_local, err);
 			if (err < 0)
 				dev_err(dsi->dev,
 					"failed to parse response: %zd\n",
 					err);
-			else {
-				/*
-				 * For read commands, return the number of
-				 * bytes returned by the peripheral.
-				 */
-				count = err;
-			}
 		}
 	} else {
 		/*
 		 * For write commands, we have transmitted the 4-byte header
 		 * plus the variable-length payload.
 		 */
-		count = 4 + packet.payload_length;
+		err = 4 + packet.payload_length;
 	}
 
-	return count;
+out:
+	tegra_dsi_unlock(dsi);
+	tegra_pmc_powergate(TEGRA_POWERGATE_DIS);
+
+	return err;
+}
+
+static void tegra_dsi_host_force_lp00(struct tegra_dsi *dsi)
+{
+	u32 value = tegra_dsi_readl(dsi, DSI_HOST_CONTROL);
+	value &= ~DSI_HOST_CONTROL_HS;
+	value &= ~DSI_HOST_CONTROL_ULPM_MASK;
+	value |= DSI_HOST_CONTROL_ULPM_ENTER;
+	tegra_dsi_writel(dsi, value, DSI_HOST_CONTROL);
+
+	if (dsi->slave)
+		tegra_dsi_host_force_lp00(dsi->slave);
 }
 
 static int tegra_dsi_ganged_setup(struct tegra_dsi *dsi)
@@ -1417,6 +1577,7 @@ static int tegra_dsi_host_attach(struct mipi_dsi_host *host,
 			drm_helper_hpd_irq_event(output->connector.dev);
 		}
 	}
+	tegra_dsi_encoder_disable(&dsi->output.encoder);
 
 	return 0;
 }
@@ -1476,6 +1637,8 @@ static int tegra_dsi_probe(struct platform_device *pdev)
 	dsi->output.dev = dsi->dev = &pdev->dev;
 	dsi->video_fifo_depth = 1920;
 	dsi->host_fifo_depth = 64;
+	dsi->dc_active = false;
+	mutex_init(&dsi->dcs_lock);
 
 	err = tegra_dsi_ganged_probe(dsi);
 	if (err < 0)
@@ -1629,6 +1792,33 @@ static int tegra_dsi_remove(struct platform_device *pdev)
 	return 0;
 }
 
+static void tegra_dsi_shutdown(struct platform_device *pdev)
+{
+	struct tegra_dsi *dsi = platform_get_drvdata(pdev);
+	struct tegra_output *output = &dsi->output;
+
+	tegra_dsi_lock(dsi);
+	if (!tegra_dsi_dc_active(dsi)) {
+		tegra_dsi_unlock(dsi);
+		return;
+	}
+	tegra_dsi_unlock(dsi);
+
+	output->connector.dpms = DRM_MODE_DPMS_OFF;
+
+	/* Send turn off commands to the panel */
+	if (output->panel)
+		drm_panel_disable(output->panel);
+	/* stop sending data on MIPI link */
+	tegra_dsi_video_disable(dsi);
+	/* turn off the MIPI link (LP0-0 mode) */
+	tegra_dsi_host_force_lp00(dsi);
+	msleep(1);
+	/* Put the panel under reset and disable it */
+	if (output->panel)
+		drm_panel_unprepare(output->panel);
+}
+
 static const struct of_device_id tegra_dsi_of_match[] = {
 	{ .compatible = "nvidia,tegra210-dsi", },
 	{ .compatible = "nvidia,tegra132-dsi", },
@@ -1645,4 +1835,5 @@ struct platform_driver tegra_dsi_driver = {
 	},
 	.probe = tegra_dsi_probe,
 	.remove = tegra_dsi_remove,
+	.shutdown = tegra_dsi_shutdown,
 };

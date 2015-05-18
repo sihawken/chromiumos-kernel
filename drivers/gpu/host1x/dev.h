@@ -20,11 +20,14 @@
 #include <linux/platform_device.h>
 #include <linux/device.h>
 
+#include "actmon.h"
 #include "channel.h"
 #include "syncpt.h"
 #include "intr.h"
 #include "cdma.h"
 #include "job.h"
+
+#define HOST1X_NUM_HOST_ISR	32
 
 struct host1x_syncpt;
 struct host1x_syncpt_base;
@@ -34,6 +37,7 @@ struct host1x_job;
 struct push_buffer;
 struct output;
 struct dentry;
+struct drm_device;
 
 struct host1x_channel_ops {
 	int (*init)(struct host1x_channel *channel, struct host1x *host,
@@ -45,12 +49,12 @@ struct host1x_cdma_ops {
 	void (*start)(struct host1x_cdma *cdma);
 	void (*stop)(struct host1x_cdma *cdma);
 	void (*flush)(struct  host1x_cdma *cdma);
-	int (*timeout_init)(struct host1x_cdma *cdma, u32 syncpt_id);
+	int (*timeout_init)(struct host1x_cdma *cdma);
 	void (*timeout_destroy)(struct host1x_cdma *cdma);
 	void (*freeze)(struct host1x_cdma *cdma);
 	void (*resume)(struct host1x_cdma *cdma, u32 getptr);
-	void (*timeout_cpu_incr)(struct host1x_cdma *cdma, u32 getptr,
-				 u32 syncpt_incrs, u32 syncval, u32 nr_slots);
+	void (*timeout_handle)(struct host1x_cdma *cdma, u32 getptr,
+			       u32 nr_slots);
 };
 
 struct host1x_pushbuffer_ops {
@@ -87,6 +91,30 @@ struct host1x_intr_ops {
 	void (*disable_syncpt_intr)(struct host1x *host, u32 id);
 	void (*disable_all_syncpt_intrs)(struct host1x *host);
 	int (*free_syncpt_irq)(struct host1x *host);
+	int (*request_host_general_irq)(struct host1x *host);
+	void (*free_host_general_irq)(struct host1x *host);
+	void (*enable_host_irq)(struct host1x *host, int irq);
+	void (*disable_host_irq)(struct host1x *host, int irq);
+};
+
+struct host1x_actmon_ops {
+	void __iomem * (*get_actmon_regs)(struct host1x_actmon *actmon);
+	int (*init)(struct host1x_actmon *actmon);
+	void (*deinit)(struct host1x_actmon *actmon);
+	u32 (*read_avg)(struct host1x_actmon *actmon);
+	u32 (*read_count)(struct host1x_actmon *actmon);
+	u32 (*read_count_norm)(struct host1x_actmon *actmon);
+	u32 (*read_avg_norm)(struct host1x_actmon *actmon);
+	void (*update_sample_period)(struct host1x_actmon *actmon);
+	void (*set_sample_period_norm)(struct host1x_actmon *actmon,
+				       long usecs);
+	long (*get_sample_period_norm)(struct host1x_actmon *actmon);
+	long (*get_sample_period)(struct host1x_actmon *actmon);
+	void (*set_k)(struct host1x_actmon *actmon, u32 k);
+	u32 (*get_k)(struct host1x_actmon *actmon);
+	void (*debug_init)(struct host1x_actmon *actmon, struct dentry *de);
+	int (*set_high_wmark)(struct host1x_actmon *actmon, u32 val);
+	int (*set_low_wmark)(struct host1x_actmon *actmon, u32 val);
 };
 
 struct host1x_info {
@@ -106,16 +134,24 @@ struct host1x {
 	struct host1x_syncpt_base *bases;
 	struct device *dev;
 	struct clk *clk;
+	struct clk *clk_actmon;
 
 	struct mutex intr_mutex;
 	struct workqueue_struct *intr_wq;
 	int intr_syncpt_irq;
+
+	/* For general interrupts */
+	int intr_general_irq;
+	u32 intstatus;
+	void (*host_isr[HOST1X_NUM_HOST_ISR])(u32, void *);
+	void *host_isr_priv[HOST1X_NUM_HOST_ISR];
 
 	const struct host1x_syncpt_ops *syncpt_op;
 	const struct host1x_intr_ops *intr_op;
 	const struct host1x_channel_ops *channel_op;
 	const struct host1x_cdma_ops *cdma_op;
 	const struct host1x_pushbuffer_ops *cdma_pb_op;
+	const struct host1x_actmon_ops *actmon_op;
 	const struct host1x_debug_ops *debug_op;
 
 	struct host1x_syncpt *nop_sp;
@@ -130,12 +166,13 @@ struct host1x {
 	struct mutex devices_lock;
 	struct list_head devices;
 
+	struct drm_device *drm;
 	struct list_head list;
 };
 
-void host1x_sync_writel(struct host1x *host1x, u32 r, u32 v);
+void host1x_sync_writel(struct host1x *host1x, u32 v, u32 r);
 u32 host1x_sync_readl(struct host1x *host1x, u32 r);
-void host1x_ch_writel(struct host1x_channel *ch, u32 r, u32 v);
+void host1x_ch_writel(struct host1x_channel *ch, u32 v, u32 r);
 u32 host1x_ch_readl(struct host1x_channel *ch, u32 r);
 
 static inline void host1x_hw_syncpt_restore(struct host1x *host,
@@ -209,6 +246,26 @@ static inline int host1x_hw_intr_free_syncpt_irq(struct host1x *host)
 	return host->intr_op->free_syncpt_irq(host);
 }
 
+static inline int host1x_hw_intr_request_host_general_irq(struct host1x *host)
+{
+	return host->intr_op->request_host_general_irq(host);
+}
+
+static inline void host1x_hw_intr_enable_host_irq(struct host1x *host, int irq)
+{
+	host->intr_op->enable_host_irq(host, irq);
+}
+
+static inline void host1x_hw_intr_disable_host_irq(struct host1x *host, int irq)
+{
+	host->intr_op->disable_host_irq(host, irq);
+}
+
+static inline void host1x_hw_intr_free_host_general_irq(struct host1x *host)
+{
+	host->intr_op->free_host_general_irq(host);
+}
+
 static inline int host1x_hw_channel_init(struct host1x *host,
 					 struct host1x_channel *channel,
 					 int chid)
@@ -241,10 +298,9 @@ static inline void host1x_hw_cdma_flush(struct host1x *host,
 }
 
 static inline int host1x_hw_cdma_timeout_init(struct host1x *host,
-					      struct host1x_cdma *cdma,
-					      u32 syncpt_id)
+					      struct host1x_cdma *cdma)
 {
-	return host->cdma_op->timeout_init(cdma, syncpt_id);
+	return host->cdma_op->timeout_init(cdma);
 }
 
 static inline void host1x_hw_cdma_timeout_destroy(struct host1x *host,
@@ -265,14 +321,11 @@ static inline void host1x_hw_cdma_resume(struct host1x *host,
 	host->cdma_op->resume(cdma, getptr);
 }
 
-static inline void host1x_hw_cdma_timeout_cpu_incr(struct host1x *host,
+static inline void host1x_hw_cdma_timeout_handle(struct host1x *host,
 						   struct host1x_cdma *cdma,
-						   u32 getptr,
-						   u32 syncpt_incrs,
-						   u32 syncval, u32 nr_slots)
+						   u32 getptr, u32 nr_slots)
 {
-	host->cdma_op->timeout_cpu_incr(cdma, getptr, syncpt_incrs, syncval,
-					nr_slots);
+	host->cdma_op->timeout_handle(cdma, getptr, nr_slots);
 }
 
 static inline void host1x_hw_pushbuffer_init(struct host1x *host,

@@ -19,7 +19,6 @@
 
 #include <linux/compat.h>
 #include <linux/delay.h>
-#include <linux/device.h>
 #include <linux/fs.h>
 #include <linux/mfd/core.h>
 #include <linux/mfd/cros_ec.h>
@@ -34,7 +33,10 @@
 #include <linux/types.h>
 #include <linux/uaccess.h>
 
+#include "cros_ec_debugfs.h"
 #include "cros_ec_dev.h"
+
+#define DRV_NAME "cros-ec-dev"
 
 /* Device variables */
 #define CROS_MAX_DEV 128
@@ -43,8 +45,11 @@ static int ec_major;
 static const struct attribute_group *cros_ec_groups[] = {
 	&cros_ec_attr_group,
 	&cros_ec_lightbar_attr_group,
-#ifdef CONFIG_MFD_CROS_EC_PD_UPDATE
+#if IS_ENABLED(CONFIG_MFD_CROS_EC_PD_UPDATE)
 	&cros_ec_pd_attr_group,
+#endif
+#if IS_ENABLED(CONFIG_CHARGER_CROS_USB_PD)
+	&cros_usb_pd_charger_attr_group,
 #endif
 	NULL,
 };
@@ -357,31 +362,166 @@ static void __remove(struct device *dev)
 	kfree(ec);
 }
 
+static int cros_ec_check_features(struct cros_ec_dev *ec, int feature)
+{
+	if (ec->features[0] == -1U && ec->features[1] == -1U) {
+		/* features bitmap not read yet */
+		int ret;
+		struct cros_ec_command msg = {
+			.version = 0,
+			.command = EC_CMD_GET_FEATURES + ec->cmd_offset,
+			.outdata = NULL,
+			.outsize = 0,
+			.indata = (uint8_t *)ec->features,
+			.insize = sizeof(ec->features),
+		};
+		ret = cros_ec_cmd_xfer(ec->ec_dev, &msg);
+		if ((ret < 0) || msg.result != EC_RES_SUCCESS) {
+			dev_warn(ec->dev, "cannot get EC features: %d/%d\n",
+				 ret, msg.result);
+			memset(ec->features, 0, sizeof(ec->features));
+		}
+		dev_dbg(ec->dev, "EC features %08x %08x\n",
+			ec->features[0], ec->features[1]);
+	}
+
+	return ec->features[feature / 32] & EC_FEATURE_MASK_0(feature);
+}
+
 static const struct mfd_cell cros_usb_pd_charger_devs[] = {
 	{
 		.name = "cros-usb-pd-charger",
+		.id   = -1,
 	},
 };
 
-static int cros_usb_pd_charger_idx;
+static void cros_ec_usb_pd_charger_register(struct cros_ec_dev *ec)
+{
+	int ret;
 
-static int cros_ec_usb_pd_charger_register(struct cros_ec_dev *ec)
+	ret = mfd_add_devices(ec->dev, 0, cros_usb_pd_charger_devs,
+			      ARRAY_SIZE(cros_usb_pd_charger_devs),
+			      NULL, 0, NULL);
+	if (ret)
+		dev_err(ec->dev, "failed to add usb-pd-charger device\n");
+}
+
+static void cros_ec_sensors_register(struct cros_ec_dev *ec)
 {
 	/*
-	 * TODO (crbug.com/428364): Query the EC to know whether it supports
-	 * charger functionality and add the charger device only if it does.
+	 * Issue a command to get the number of sensor reported.
+	 * Build an array of sensors driver and register them all.
 	 */
-	return mfd_add_devices(ec->dev, cros_usb_pd_charger_idx++,
-			       cros_usb_pd_charger_devs,
-			       ARRAY_SIZE(cros_usb_pd_charger_devs),
-			       NULL, 0, NULL);
+	int ret, i, id, sensor_num;
+	struct mfd_cell *sensor_cells;
+	struct cros_ec_sensor_platform *sensor_platforms;
+	int sensor_type[MOTIONSENSE_TYPE_MAX];
+
+	struct ec_params_motion_sense params = {
+		.cmd = MOTIONSENSE_CMD_DUMP,
+		.dump.max_sensor_count = 0,
+	};
+
+	struct ec_response_motion_sense resp;
+
+	struct cros_ec_command msg = {
+		.version = 2,
+		.command = EC_CMD_MOTION_SENSE_CMD + ec->cmd_offset,
+		.outdata = (uint8_t *)&params,
+		.outsize = sizeof(params),
+		.indata = (uint8_t *)&resp,
+		.insize = sizeof(resp),
+	};
+
+	ret = cros_ec_cmd_xfer(ec->ec_dev, &msg);
+	if ((ret < 0) || msg.result != EC_RES_SUCCESS) {
+		dev_warn(ec->dev, "cannot get EC sensor information: %d/%d\n",
+			 ret, msg.result);
+		return;
+	}
+
+	sensor_num = resp.dump.sensor_count;
+	/* Allocate one extra sensor in case FIFO are needed */
+	sensor_cells = kzalloc(sizeof(struct mfd_cell) * (sensor_num + 1),
+			       GFP_KERNEL);
+	if (sensor_cells == NULL) {
+		dev_err(ec->dev, "failed to allocate mfd cells for sensors\n");
+		return;
+	}
+
+	sensor_platforms = kzalloc(sizeof(struct cros_ec_sensor_platform) *
+		  (sensor_num + 1), GFP_KERNEL);
+	if (sensor_platforms == NULL) {
+		dev_err(ec->dev, "failed to prepare sensor command.\n");
+		kfree(sensor_cells);
+		return;
+	}
+
+	memset(sensor_type, 0, sizeof(sensor_type));
+	id = 0;
+	for (i = 0; i < sensor_num; i++) {
+		params.cmd = MOTIONSENSE_CMD_INFO;
+		params.info.sensor_num = i;
+		ret = cros_ec_cmd_xfer(ec->ec_dev, &msg);
+		if ((ret < 0) || msg.result != EC_RES_SUCCESS) {
+			dev_warn(ec->dev, "no info for EC sensor %d : %d/%d\n",
+				 i, ret, msg.result);
+			continue;
+		}
+		switch (resp.info.type) {
+		case MOTIONSENSE_TYPE_ACCEL:
+			sensor_cells[id].name = "cros-ec-accel";
+			break;
+		case MOTIONSENSE_TYPE_GYRO:
+			sensor_cells[id].name = "cros-ec-gyro";
+			break;
+		case MOTIONSENSE_TYPE_MAG:
+			sensor_cells[id].name = "cros-ec-mag";
+			break;
+		case MOTIONSENSE_TYPE_PROX:
+			sensor_cells[id].name = "cros-ec-prox";
+			break;
+		case MOTIONSENSE_TYPE_LIGHT:
+			sensor_cells[id].name = "cros-ec-light";
+			break;
+		case MOTIONSENSE_TYPE_ACTIVITY:
+			sensor_cells[id].name = "cros-ec-activity";
+			break;
+		default:
+			dev_warn(ec->dev, "unknown type %d\n", resp.info.type);
+			continue;
+		}
+		sensor_platforms[id].sensor_num = i;
+		sensor_cells[id].id = sensor_type[resp.info.type];
+		sensor_cells[id].platform_data = &sensor_platforms[id];
+		sensor_cells[id].pdata_size =
+			sizeof(struct cros_ec_sensor_platform);
+
+		sensor_type[resp.info.type]++;
+		id++;
+	}
+	if (sensor_type[MOTIONSENSE_TYPE_ACCEL] >= 2)
+		ec->has_kb_wake_angle = true;
+	if (cros_ec_check_features(ec, EC_FEATURE_MOTION_SENSE_FIFO)) {
+		sensor_cells[id].name = "cros-ec-ring";
+		id++;
+	}
+
+	ret = mfd_add_devices(ec->dev, 0, sensor_cells, id,
+			      NULL, 0, NULL);
+	if (ret)
+		dev_err(ec->dev, "failed to add EC sensors\n");
+
+	kfree(sensor_platforms);
+	kfree(sensor_cells);
+	return;
 }
 
 static int ec_device_probe(struct platform_device *pdev)
 {
 	int retval = -ENOMEM;
 	struct device *dev = &pdev->dev;
-	struct cros_ec_platform *ec_platform = dev_get_platdata(dev);
+	struct cros_ec_dev_platform *ec_platform = dev_get_platdata(dev);
 	dev_t devno = MKDEV(ec_major, pdev->id);
 
 	struct cros_ec_dev *ec = kzalloc(sizeof(*ec), GFP_KERNEL);
@@ -394,6 +534,8 @@ static int ec_device_probe(struct platform_device *pdev)
 	ec->ec_dev = dev_get_drvdata(dev->parent);
 	ec->dev = dev;
 	ec->cmd_offset = ec_platform->cmd_offset;
+	ec->features[0] = -1U; /* Not cached yet */
+	ec->features[1] = -1U; /* Not cached yet */
 	device_initialize(&ec->class_dev);
 	cdev_init(&ec->cdev, &fops);
 
@@ -423,24 +565,29 @@ static int ec_device_probe(struct platform_device *pdev)
 		dev_err(dev, "dev_set_name failed => %d\n", retval);
 		goto set_named_failed;
 	}
-	retval = device_add(&ec->class_dev);
-	if (retval) {
-		dev_err(dev, "device_register failed => %d\n", retval);
-		goto dev_reg_failed;
-	}
 
-	retval = cros_ec_usb_pd_charger_register(ec);
-	if (retval && retval != -ENODEV)
-		dev_err(dev, "failed to add cros-usb-pd-charger mfd device\n");
+	/* check whether this EC instance has the PD charge manager */
+	if (cros_ec_check_features(ec, EC_FEATURE_USB_PD))
+		cros_ec_usb_pd_charger_register(ec);
+
+	/* check whether this EC is a sensor hub. */
+	if (cros_ec_check_features(ec, EC_FEATURE_MOTION_SENSE))
+		cros_ec_sensors_register(ec);
+
+	/* We can now add the sysfs class, we know which parameter to show */
+	retval = device_add(&ec->class_dev);
+	if (retval)
+		dev_err(dev, "device_register failed => %d\n", retval);
 
 	/* Take control of the lightbar from the EC. */
-	if (ec_has_lightbar(ec))
-		lb_manual_suspend_ctrl(ec, 1);
+	lb_manual_suspend_ctrl(ec, 1);
+
+	if (cros_ec_debugfs_init(ec))
+		dev_warn(dev, "failed to create debugfs directory\n");
 
 	dev_dark_resume_add_consumer(dev);
 
 	return 0;
-dev_reg_failed:
 set_named_failed:
 	dev_set_drvdata(dev, NULL);
 	cdev_del(&ec->cdev);
@@ -456,18 +603,31 @@ static int ec_device_remove(struct platform_device *pdev)
 	dev_dark_resume_remove_consumer(&pdev->dev);
 
 	/* Let the EC take over the lightbar again. */
-	if (ec_has_lightbar(ec))
-		lb_manual_suspend_ctrl(ec, 0);
+	lb_manual_suspend_ctrl(ec, 0);
+
+	mfd_remove_devices(ec->dev);
+	cros_ec_debugfs_remove(ec);
 
 	cdev_del(&ec->cdev);
 	device_unregister(&ec->class_dev);
 	return 0;
 }
 
+static void ec_device_shutdown(struct platform_device *pdev)
+{
+	struct cros_ec_dev *ec = dev_get_drvdata(&pdev->dev);
+
+	/* Be sure to clear up debugfs delayed works */
+	cros_ec_debugfs_remove(ec);
+}
+
 static int ec_device_suspend(struct device *dev)
 {
 	struct cros_ec_dev *ec = dev_get_drvdata(dev);
-	if (ec_has_lightbar(ec) && !dev_dark_resume_active(dev))
+
+	cros_ec_debugfs_suspend(ec);
+
+	if (!dev_dark_resume_active(dev))
 		lb_suspend(ec);
 
 	return 0;
@@ -486,8 +646,10 @@ static int ec_device_resume(struct device *dev)
 		dev_err(ec->ec_dev->dev, "No EC response at resume: %d\n", ret);
 		return 0;
 	}
-	if (ec_has_lightbar(ec) && !dev_dark_resume_active(dev))
+	if (!dev_dark_resume_active(dev))
 		lb_resume(ec);
+
+	cros_ec_debugfs_resume(ec);
 
 	return 0;
 }
@@ -501,12 +663,13 @@ static const struct dev_pm_ops cros_ec_dev_pm_ops = {
 
 static struct platform_driver cros_ec_dev_driver = {
 	.driver = {
-		.name = "cros-ec-dev",
+		.name = DRV_NAME,
 		.owner = THIS_MODULE,
 		.pm = &cros_ec_dev_pm_ops,
 	},
 	.probe = ec_device_probe,
 	.remove = ec_device_remove,
+	.shutdown = ec_device_shutdown,
 };
 
 static int __init cros_ec_dev_init(void)
@@ -554,6 +717,7 @@ static void __exit cros_ec_dev_exit(void)
 module_init(cros_ec_dev_init);
 module_exit(cros_ec_dev_exit);
 
+MODULE_ALIAS("platform:" DRV_NAME);
 MODULE_AUTHOR("Bill Richardson <wfrichar@chromium.org>");
 MODULE_DESCRIPTION("Userspace interface to the Chrome OS Embedded Controller");
 MODULE_VERSION("1.0");

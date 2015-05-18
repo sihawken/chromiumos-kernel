@@ -24,12 +24,14 @@
 
 #include <linux/io.h>
 #include <linux/irq.h>
+#include <linux/irqchip/arm-gic.h>
 #include <linux/irqdomain.h>
 #include <linux/of_address.h>
 #include <linux/slab.h>
 #include <linux/syscore_ops.h>
 
 #include <dt-bindings/interrupt-controller/arm-gic.h>
+#include <soc/tegra/fuse.h>
 
 #include "irqchip.h"
 
@@ -122,6 +124,13 @@ static int tegra_retrigger(struct irq_data *d)
 	return irq_chip_retrigger_hierarchy(d);
 }
 
+void tegra_legacy_irq_trigger(int irq)
+{
+	struct irq_data *d = irq_get_irq_data(irq);
+	tegra_ictlr_write_mask(d, ICTLR_CPU_IEP_FIR_SET);
+}
+EXPORT_SYMBOL(tegra_legacy_irq_trigger);
+
 #ifdef CONFIG_PM_SLEEP
 static int tegra_set_wake(struct irq_data *d, unsigned int enable)
 {
@@ -158,7 +167,8 @@ static int tegra_ictlr_suspend(void)
 		lic->cop_iep[i] = readl_relaxed(ictlr + ICTLR_COP_IEP_CLASS);
 
 		/* Disable COP interrupts */
-		writel_relaxed(~0ul, ictlr + ICTLR_COP_IER_CLR);
+		if (tegra_get_chip_id() != TEGRA210)
+			writel_relaxed(~0ul, ictlr + ICTLR_COP_IER_CLR);
 
 		/* Disable CPU interrupts */
 		writel_relaxed(~0ul, ictlr + ICTLR_CPU_IER_CLR);
@@ -215,6 +225,7 @@ static struct irq_chip tegra_ictlr_chip = {
 	.irq_unmask		= tegra_unmask,
 	.irq_retrigger		= tegra_retrigger,
 	.irq_set_wake		= tegra_set_wake,
+	.irq_set_type		= irq_chip_set_type_parent,
 	.flags			= IRQCHIP_MASK_ON_SUSPEND,
 #ifdef CONFIG_SMP
 	.irq_set_affinity	= irq_chip_set_affinity_parent,
@@ -264,7 +275,7 @@ static int tegra_ictlr_domain_alloc(struct irq_domain *domain,
 
 		irq_domain_set_hwirq_and_chip(domain, virq + i, hwirq + i,
 					      &tegra_ictlr_chip,
-					      &info->base[ictlr]);
+					      info->base[ictlr]);
 	}
 
 	parent_args = *args;
@@ -358,6 +369,7 @@ static int __init tegra_ictlr_init(struct device_node *node,
 	}
 
 	tegra_ictlr_syscore_init();
+	gic_set_irqchip_flags(IRQCHIP_SKIP_SET_WAKE);
 
 	pr_info("%s: %d interrupts forwarded to %s\n",
 		node->full_name, num_ictlrs * 32, parent->full_name);

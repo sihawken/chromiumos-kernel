@@ -13,6 +13,13 @@ tegra-drm-y := \
 	sor.o \
 	dpaux.o \
 	gr2d.o \
-	gr3d.o
+	gr3d.o \
+	falcon.o \
+	vic.o \
+	nvenc.o \
+	nvdec.o \
+	nvjpg.o \
+	isp.o \
+	vi.o
 
-obj-$(CONFIG_DRM_TEGRA) += tegra-drm.o
+obj-$(CONFIG_DRM_TEGRA) += tegra-drm.o camera/

@@ -15,6 +15,7 @@
  *
  */
 
+#include <linux/cpufreq.h>
 #include <linux/device.h>
 #include <linux/kobject.h>
 #include <linux/kernel.h>
@@ -22,6 +23,7 @@
 #include <linux/of.h>
 #include <linux/of_address.h>
 #include <linux/io.h>
+#include <linux/smp.h>
 
 #include <soc/tegra/common.h>
 #include <soc/tegra/fuse.h>
@@ -29,12 +31,14 @@
 #include "fuse.h"
 
 static u32 (*fuse_readl)(const unsigned int offset);
+static u32 (*_fuse_write)(const unsigned int offset, const char *buf, u32 size);
 static int fuse_size;
 struct tegra_sku_info tegra_sku_info;
 
 static const char *tegra_revision_name[TEGRA_REVISION_MAX] = {
 	[TEGRA_REVISION_UNKNOWN] = "unknown",
 	[TEGRA_REVISION_A01]     = "A01",
+	[TEGRA_REVISION_A01Q]    = "A01Q",
 	[TEGRA_REVISION_A02]     = "A02",
 	[TEGRA_REVISION_A03]     = "A03",
 	[TEGRA_REVISION_A03p]    = "A03 prime",
@@ -70,9 +74,32 @@ static ssize_t fuse_read(struct file *fd, struct kobject *kobj,
 	return i;
 }
 
+static ssize_t fuse_write(struct file *fd, struct kobject *kobj,
+	struct bin_attribute *attr, char *buf, loff_t pos, size_t size)
+{
+	int ret;
+
+	if (!_fuse_write)
+		return -EPERM;
+
+	if (pos < 0 || pos >= fuse_size)
+		return 0;
+
+	if (size > fuse_size - pos)
+		size = fuse_size - pos;
+
+	ret = _fuse_write(pos, buf, size);
+
+	if (IS_ERR_VALUE(ret))
+		return -EPERM;
+
+	return ret;
+}
+
 static struct bin_attribute fuse_bin_attr = {
-	.attr = { .name = "fuse", .mode = S_IRUGO, },
+	.attr = { .name = "fuse", .mode = S_IRUGO | S_IWUSR, },
 	.read = fuse_read,
+	.write = fuse_write,
 };
 
 static const struct of_device_id car_match[] __initconst = {
@@ -112,17 +139,90 @@ int tegra_fuse_readl(unsigned long offset, u32 *value)
 }
 EXPORT_SYMBOL(tegra_fuse_readl);
 
-int tegra_fuse_create_sysfs(struct device *dev, int size,
-		     u32 (*readl)(const unsigned int offset))
+static ssize_t tegra_fuse_cpu_id_show(struct device *child,
+				      struct device_attribute *attr, char *buf)
 {
+	int chip_id = tegra_get_chip_id();
+	int num_cpus = num_present_cpus();
+	int max_freq;
+	char *generation, *cpus, *model = "";
+	char speed[10];
+
+	max_freq = cpufreq_quick_get_max(0);
+
+	switch (chip_id) {
+	case TEGRA20:
+		generation = "Tegra20";
+		break;
+	case TEGRA30:
+		generation = "Tegra30";
+		break;
+	case TEGRA114:
+		generation = "Tegra114";
+		break;
+	case TEGRA124:
+		generation = "Tegra124";
+		break;
+	case TEGRA210:
+		generation = "Tegra210";
+		model = "A57";
+		break;
+	default:
+		generation = "Tegra";
+	}
+
+	switch (num_cpus) {
+	case 2:
+		cpus = "Dual ";
+		break;
+	case 4:
+		cpus = "Quad ";
+		break;
+	default:
+		cpus = " ";
+	};
+
+	if (max_freq > 1000000)
+		sprintf(speed, "%d.%02d Ghz", (max_freq / 1000000),
+			(max_freq % 1000000) / 10000);
+	else if (max_freq > 1000)
+		sprintf(speed, "%d Mhz", (max_freq / 1000));
+	else
+		sprintf(speed, "%d Khz", max_freq);
+
+	return sprintf(buf, "%s %s%s @ %s\n", generation, cpus, model, speed);
+}
+
+static struct device_attribute tegra_fuse_cpu_id = {
+	.attr = { .name = "cpu_id", .mode = S_IRUGO, },
+	.show = tegra_fuse_cpu_id_show,
+};
+
+int tegra_fuse_create_cpu_sysfs(struct device *dev)
+{
+	return device_create_file(dev, &tegra_fuse_cpu_id);
+}
+
+int tegra_fuse_create_sysfs(struct device *dev, int size,
+	u32 (*readl)(const unsigned int offset),
+	u32 (*write)(const unsigned int offset, const char *buf, u32 size))
+{
+	int ret = 0;
+
 	if (fuse_size)
 		return -ENODEV;
 
 	fuse_bin_attr.size = size;
 	fuse_bin_attr.read = fuse_read;
+	fuse_bin_attr.write = fuse_write;
 
 	fuse_size = size;
 	fuse_readl = readl;
+	_fuse_write = write;
+
+	ret = tegra_fuse_create_cpu_sysfs(dev);
+	if (ret)
+		return ret;
 
 	return device_create_bin_file(dev, &fuse_bin_attr);
 }

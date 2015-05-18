@@ -21,6 +21,31 @@
 
 #define TEGRA_EMC_NUM_REGS 46
 
+enum {
+	TEGRA_DRAM_OVER_TEMP_NONE = 0,
+	TEGRA_DRAM_OVER_TEMP_REFRESH_X2,
+	TEGRA_DRAM_OVER_TEMP_REFRESH_X4,
+	TEGRA_DRAM_OVER_TEMP_THROTTLE, /* 4x Refresh + derating. */
+	TEGRA_DRAM_OVER_TEMP_MAX,
+};
+
+enum emc_user_id {
+	EMC_USER_DC1 = 0,
+	EMC_USER_DC2,
+	EMC_USER_VI,
+	EMC_USER_MSENC,
+	EMC_USER_2D,
+	EMC_USER_3D,
+	EMC_USER_BB,
+	EMC_USER_VDE,
+	EMC_USER_VI2,
+	EMC_USER_ISPA,
+	EMC_USER_ISPB,
+	EMC_USER_NVDEC,
+	EMC_USER_NVJPG,
+	EMC_USER_NUM,
+};
+
 struct tegra_emc_table {
 	unsigned long rate;
 	u32 regs[TEGRA_EMC_NUM_REGS];
@@ -38,6 +63,15 @@ struct emc_clk_ops {
 	struct clk *	(*emc_predict_parent)(unsigned long, unsigned long *);
 	void		(*emc_get_backup_parent)(struct clk **,
 							unsigned long *);
+	unsigned long (*emc_apply_efficiency)(unsigned long total_bw,
+		unsigned long iso_bw, unsigned long max_rate, u32 usage_flags,
+		unsigned long *iso_bw_min);
+};
+
+struct emc_iso_usage {
+	u32 emc_usage_flags;
+	u8 iso_usage_share;
+	u8 (*iso_share_calculator)(unsigned long iso_bw);
 };
 
 #ifdef CONFIG_TEGRA124_EMC
@@ -54,9 +88,31 @@ static inline const struct emc_clk_ops *tegra124_emc_get_ops(void)
 { return NULL; }
 #endif
 
+#ifdef CONFIG_TEGRA210_EMC
+void tegra210_emc_timing_invalidate(void);
+bool tegra210_emc_is_ready(void);
+unsigned long tegra210_predict_emc_rate(int millivolts);
+const struct emc_clk_ops *tegra210_emc_get_ops(void);
+int tegra210_emc_set_over_temp_state(unsigned long state);
+unsigned int tegra210_emc_get_clk_latency(unsigned long rate);
+#else
+static inline void tegra210_emc_timing_invalidate(void) { return; };
+static inline bool tegra210_emc_is_ready(void) { return true; };
+static inline unsigned long tegra210_predict_emc_rate(int millivolts)
+{ return -ENODEV; }
+static inline const struct emc_clk_ops *tegra210_emc_get_ops(void)
+{ return NULL; }
+static inline int tegra210_emc_set_over_temp_state(unsigned long state)
+{ return -ENODEV; }
+static inline unsigned int tegra210_emc_get_clk_latency(unsigned long rate)
+{ return -ENODEV; }
+#endif
+
 static __maybe_unused inline int tegra_mc_get_effective_bytes_width(void)
 {
-	if (of_machine_is_compatible("nvidia,tegra124"))
+	if (of_machine_is_compatible("nvidia,tegra210") ||
+	    of_machine_is_compatible("nvidia,tegra132") ||
+	    of_machine_is_compatible("nvidia,tegra124"))
 		return 8;
 	else
 		return 4;
@@ -86,4 +142,11 @@ tegra_emc_freq_req_to_bw(unsigned int freq_khz)
 	return bw;
 }
 
+static inline unsigned int tegra_emc_get_clk_latency(unsigned long rate)
+{
+	if (of_machine_is_compatible("nvidia,tegra210"))
+		return tegra210_emc_get_clk_latency(rate);
+
+	return -ENODEV;
+}
 #endif

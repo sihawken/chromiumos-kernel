@@ -30,47 +30,18 @@
 #include <subdev/bar.h>
 #include <subdev/fb.h>
 #include <subdev/mmu.h>
+#include <subdev/pmu.h>
 #include <subdev/timer.h>
 
 #include <nvif/class.h>
 #include <nvif/unpack.h>
 
-#define _(a,b) { (a), ((1ULL << (a)) | (b)) }
-static const struct {
-	u64 subdev;
-	u64 mask;
-} fifo_engine[] = {
-	_(NVDEV_ENGINE_GR      , (1ULL << NVDEV_ENGINE_SW) |
-				 (1ULL << NVDEV_ENGINE_CE2)),
-	_(NVDEV_ENGINE_MSPDEC  , 0),
-	_(NVDEV_ENGINE_MSPPP   , 0),
-	_(NVDEV_ENGINE_MSVLD   , 0),
-	_(NVDEV_ENGINE_CE0     , 0),
-	_(NVDEV_ENGINE_CE1     , 0),
-	_(NVDEV_ENGINE_MSENC   , 0),
-};
-#undef _
-#define FIFO_ENGINE_NR ARRAY_SIZE(fifo_engine)
+#include "nouveau_drm.h"
 
-struct gk104_fifo_engn {
-	struct nvkm_gpuobj *runlist[2];
-	int cur_runlist;
-	wait_queue_head_t wait;
-};
-
-struct gk104_fifo_priv {
-	struct nvkm_fifo base;
-
-	struct work_struct fault;
-	u64 mask;
-
-	struct gk104_fifo_engn engine[FIFO_ENGINE_NR];
-	struct {
-		struct nvkm_gpuobj *mem;
-		struct nvkm_vma bar;
-	} user;
-	int spoon_nr;
-};
+/* engine status register has a field for context status */
+#define CTXSW_STATUS_LOAD	5
+#define CTXSW_STATUS_SAVE	6
+#define CTXSW_STATUS_SWITCH	7
 
 struct gk104_fifo_base {
 	struct nvkm_fifo_base base;
@@ -86,7 +57,15 @@ struct gk104_fifo_chan {
 		RUNNING,
 		KILLED
 	} state;
+	struct {
+		u32 sum_ms;
+		u32 limit_ms;
+		u32 gpfifo_get;
+	} timeout;
 };
+
+#define GRFIFO_TIMEOUT_CHECK_PERIOD_MS	100
+#define GRFIFO_TIMEOUT_DEFAULT		5000
 
 /*******************************************************************************
  * FIFO channel objects
@@ -96,11 +75,20 @@ static void
 gk104_fifo_runlist_update(struct gk104_fifo_priv *priv, u32 engine)
 {
 	struct nvkm_bar *bar = nvkm_bar(priv);
+	struct nvkm_pmu *pmu = nvkm_pmu(priv);
 	struct gk104_fifo_engn *engn = &priv->engine[engine];
 	struct nvkm_gpuobj *cur;
 	int i, p;
+	u32 token = 0;
+	int mutex_ret;
 
 	mutex_lock(&nv_subdev(priv)->mutex);
+
+	mutex_ret = pmu->acquire_mutex(pmu, PMU_MUTEX_ID_FIFO, &token);
+	if (mutex_ret)
+		nv_error(priv, "runlist update acquire mutex failed: %d\n",
+				mutex_ret);
+
 	cur = engn->runlist[engn->cur_runlist];
 	engn->cur_runlist = !engn->cur_runlist;
 
@@ -121,7 +109,19 @@ gk104_fifo_runlist_update(struct gk104_fifo_priv *priv, u32 engine)
 			       (engine * 0x08)) & 0x00100000),
 				msecs_to_jiffies(2000)) == 0)
 		nv_error(priv, "runlist %d update timeout\n", engine);
+
+	if (!mutex_ret)
+		pmu->release_mutex(pmu, PMU_MUTEX_ID_FIFO, &token);
+
 	mutex_unlock(&nv_subdev(priv)->mutex);
+}
+
+static void
+gk104_fifo_chan_enable(struct nvkm_fifo_chan *chan, bool enable)
+{
+	struct nvkm_engine *engine = nv_object(chan)->engine;
+	u32 state = enable ? 0x400 : 0x800;
+	nv_mask(engine, 0x800004 + (chan->chid * 8), state, state);
 }
 
 static int
@@ -166,22 +166,6 @@ gk104_fifo_context_attach(struct nvkm_object *parent,
 }
 
 static int
-gk104_fifo_chan_kick(struct gk104_fifo_chan *chan)
-{
-	struct nvkm_object *obj = (void *)chan;
-	struct gk104_fifo_priv *priv = (void *)obj->engine;
-
-	nv_wr32(priv, 0x002634, chan->base.chid);
-	if (!nv_wait(priv, 0x002634, 0x100000, 0x000000)) {
-		nv_error(priv, "channel %d [%s] kick timeout\n",
-			 chan->base.chid, nvkm_client_name(chan));
-		return -EBUSY;
-	}
-
-	return 0;
-}
-
-static int
 gk104_fifo_context_detach(struct nvkm_object *parent, bool suspend,
 			  struct nvkm_object *object)
 {
@@ -204,7 +188,7 @@ gk104_fifo_context_detach(struct nvkm_object *parent, bool suspend,
 		return -EINVAL;
 	}
 
-	err = gk104_fifo_chan_kick(chan);
+	err = gf100_fifo_chan_kick_locked(&chan->base);
 	if (err && suspend)
 		return err;
 
@@ -228,6 +212,7 @@ gk104_fifo_chan_ctor(struct nvkm_object *parent, struct nvkm_object *engine,
 	struct nvkm_bar *bar = nvkm_bar(parent);
 	struct gk104_fifo_priv *priv = (void *)engine;
 	struct gk104_fifo_base *base = (void *)parent;
+	struct gk104_fifo_impl *impl = (void *)nv_oclass(priv);
 	struct gk104_fifo_chan *chan;
 	u64 usermem, ioffset, ilength;
 	int ret, i;
@@ -241,16 +226,16 @@ gk104_fifo_chan_ctor(struct nvkm_object *parent, struct nvkm_object *engine,
 	} else
 		return ret;
 
-	for (i = 0; i < FIFO_ENGINE_NR; i++) {
+	for (i = 0; i < impl->num_engine; i++) {
 		if (args->v0.engine & (1 << i)) {
-			if (nvkm_engine(parent, fifo_engine[i].subdev)) {
+			if (nvkm_engine(parent, impl->engine[i].subdev)) {
 				args->v0.engine = (1 << i);
 				break;
 			}
 		}
 	}
 
-	if (i == FIFO_ENGINE_NR) {
+	if (i == impl->num_engine) {
 		nv_error(priv, "unsupported engines 0x%08x\n", args->v0.engine);
 		return -ENODEV;
 	}
@@ -258,7 +243,7 @@ gk104_fifo_chan_ctor(struct nvkm_object *parent, struct nvkm_object *engine,
 	ret = nvkm_fifo_channel_create(parent, engine, oclass, 1,
 				       priv->user.bar.offset, 0x200,
 				       args->v0.pushbuf,
-				       fifo_engine[i].mask, &chan);
+				       impl->engine[i].mask, &chan);
 	*pobject = nv_object(chan);
 	if (ret)
 		return ret;
@@ -291,6 +276,11 @@ gk104_fifo_chan_ctor(struct nvkm_object *parent, struct nvkm_object *engine,
 	nv_wo32(base, 0xf8, 0x10003080); /* 0x002310 */
 	nv_wo32(base, 0xfc, 0x10000010); /* 0x002350 */
 	bar->flush(bar);
+
+	chan->timeout.sum_ms = 0;
+	chan->timeout.limit_ms = GRFIFO_TIMEOUT_DEFAULT;
+	chan->timeout.gpfifo_get = 0;
+
 	return 0;
 }
 
@@ -311,9 +301,9 @@ gk104_fifo_chan_init(struct nvkm_object *object)
 	nv_wr32(priv, 0x800000 + (chid * 8), 0x80000000 | base->addr >> 12);
 
 	if (chan->state == STOPPED && (chan->state = RUNNING) == RUNNING) {
-		nv_mask(priv, 0x800004 + (chid * 8), 0x00000400, 0x00000400);
+		nvkm_fifo_chan_enable(&priv->base, &chan->base);
 		gk104_fifo_runlist_update(priv, chan->engine);
-		nv_mask(priv, 0x800004 + (chid * 8), 0x00000400, 0x00000400);
+		nvkm_fifo_chan_enable(&priv->base, &chan->base);
 	}
 
 	return 0;
@@ -325,15 +315,105 @@ gk104_fifo_chan_fini(struct nvkm_object *object, bool suspend)
 	struct gk104_fifo_priv *priv = (void *)object->engine;
 	struct gk104_fifo_chan *chan = (void *)object;
 	u32 chid = chan->base.chid;
+	int err;
+
+	if (suspend &&
+		!nv_wait(priv, 0x002640 + chan->engine * 8, 0x80000000,
+			0x00000000)) {
+		nv_error(priv, "fifo engine %d wait idle timeout\n",
+				chan->engine);
+		return -ETIMEDOUT;
+	}
 
 	if (chan->state == RUNNING && (chan->state = STOPPED) == STOPPED) {
-		nv_mask(priv, 0x800004 + (chid * 8), 0x00000800, 0x00000800);
+		nvkm_fifo_chan_disable(&priv->base, &chan->base);
 		gk104_fifo_runlist_update(priv, chan->engine);
 	}
 
-	gk104_fifo_chan_kick(chan);
+	err = gf100_fifo_chan_kick(&chan->base);
+	if (err && suspend)
+		return err;
+
 	nv_wr32(priv, 0x800000 + (chid * 8), 0x00000000);
 	return nvkm_fifo_channel_fini(&chan->base, suspend);
+}
+
+static void
+gk104_fifo_set_runlist_timeslice(struct gk104_fifo_priv *priv,
+		struct gk104_fifo_chan *chan, u8 slice)
+{
+	struct nvkm_gpuobj *base = nv_gpuobj(nv_object(chan)->parent);
+	u32 chid = chan->base.chid;
+
+	nvkm_fifo_chan_disable(&priv->base, &chan->base);
+	WARN_ON(gf100_fifo_chan_kick(&chan->base));
+	nv_wo32(base, 0xf8, slice | 0x10003000);
+	nvkm_fifo_chan_enable(&priv->base, &chan->base);
+	nv_debug(chan, "timeslice set to %d for %d\n", slice, chid);
+}
+
+static int
+gk104_fifo_chan_set_priority(struct nvkm_object *object, void *data, u32 size)
+{
+	struct gk104_fifo_priv *priv = (void *)object->engine;
+	struct gk104_fifo_chan *chan = (void *)object;
+	union {
+		struct kepler_set_channel_priority_v0 v0;
+	} *args = data;
+	int ret;
+	u8 slice;
+
+	if (nvif_unpack(args->v0, 0, 0, false)) {
+		switch (args->v0.priority) {
+		case KEPLER_SET_CHANNEL_PRIORITY_LOW:
+			slice = 64; /* << 3 == 512 us */
+			break;
+		case KEPLER_SET_CHANNEL_PRIORITY_MEDIUM:
+			slice = 128; /* 1 ms */
+			break;
+		case KEPLER_SET_CHANNEL_PRIORITY_HIGH:
+			slice = 255; /* 2 ms */
+			break;
+		default:
+			return -EINVAL;
+		}
+		gk104_fifo_set_runlist_timeslice(priv, chan, slice);
+		return 0;
+	}
+
+	return ret;
+}
+
+static int
+gk104_fifo_chan_set_timeout(struct nvkm_object *object, void *data, u32 size)
+{
+	struct gk104_fifo_chan *chan = (void *)object;
+	union {
+		struct kepler_set_channel_timeout_v0 v0;
+	} *args = data;
+	int ret;
+
+	if (nvif_unpack(args->v0, 0, 0, false)) {
+		chan->timeout.limit_ms = args->v0.timeout_ms;
+		nv_debug(chan, "timeout set to %d ms for %d\n",
+				args->v0.timeout_ms, chan->base.chid);
+	}
+
+	return ret;
+}
+
+static int
+gk104_fifo_chan_mthd(struct nvkm_object *object, u32 mthd, void *data, u32 size)
+{
+	switch (mthd) {
+	case KEPLER_SET_CHANNEL_PRIORITY:
+		return gk104_fifo_chan_set_priority(object, data, size);
+	case KEPLER_SET_CHANNEL_TIMEOUT:
+		return gk104_fifo_chan_set_timeout(object, data, size);
+	default:
+		break;
+	}
+	return -EINVAL;
 }
 
 struct nvkm_ofuncs
@@ -342,6 +422,7 @@ gk104_fifo_chan_ofuncs = {
 	.dtor = _nvkm_fifo_channel_dtor,
 	.init = gk104_fifo_chan_init,
 	.fini = gk104_fifo_chan_fini,
+	.mthd = gk104_fifo_chan_mthd,
 	.map  = _nvkm_fifo_channel_map,
 	.rd32 = _nvkm_fifo_channel_rd32,
 	.wr32 = _nvkm_fifo_channel_wr32,
@@ -364,29 +445,33 @@ gk104_fifo_context_ctor(struct nvkm_object *parent, struct nvkm_object *engine,
 			struct nvkm_object **pobject)
 {
 	struct gk104_fifo_base *base;
+	struct nvkm_mmu *mmu = nvkm_mmu(parent);
+	u64 length = (0x1ULL << mmu->dma_bits) - 1;
 	int ret;
 
+	/* allocate instance block */
 	ret = nvkm_fifo_context_create(parent, engine, oclass, NULL, 0x1000,
 				       0x1000, NVOBJ_FLAG_ZERO_ALLOC, &base);
-	*pobject = nv_object(base);
 	if (ret)
 		return ret;
 
-	ret = nvkm_gpuobj_new(nv_object(base), NULL, 0x10000, 0x1000, 0,
-			      &base->pgd);
+	/* allocate and initialize pgd */
+	ret = mmu->create_pgd(mmu, nv_object(base), base, length, &base->pgd);
 	if (ret)
-		return ret;
-
-	nv_wo32(base, 0x0200, lower_32_bits(base->pgd->addr));
-	nv_wo32(base, 0x0204, upper_32_bits(base->pgd->addr));
-	nv_wo32(base, 0x0208, 0xffffffff);
-	nv_wo32(base, 0x020c, 0x000000ff);
+		goto err_pgd;
 
 	ret = nvkm_vm_ref(nvkm_client(parent)->vm, &base->vm, base->pgd);
 	if (ret)
-		return ret;
+		goto err_ref;
 
+	*pobject = nv_object(base);
 	return 0;
+
+err_ref:
+	nvkm_gpuobj_destroy(base->pgd);
+err_pgd:
+	nvkm_fifo_context_destroy(&base->base);
+	return ret;
 }
 
 static void
@@ -437,9 +522,10 @@ gk104_fifo_engidx(struct gk104_fifo_priv *priv, u32 engn)
 static inline struct nvkm_engine *
 gk104_fifo_engine(struct gk104_fifo_priv *priv, u32 engn)
 {
-	if (engn >= ARRAY_SIZE(fifo_engine))
+	struct gk104_fifo_impl *impl = (void *)nv_oclass(priv);
+	if (engn >= impl->num_engine)
 		return NULL;
-	return nvkm_engine(priv, fifo_engine[engn].subdev);
+	return nvkm_engine(priv, impl->engine[engn].subdev);
 }
 
 static void
@@ -482,13 +568,112 @@ gk104_fifo_recover(struct gk104_fifo_priv *priv, struct nvkm_engine *engine,
 	nv_error(priv, "%s engine fault on channel %d, recovering...\n",
 		       nv_subdev(engine)->name, chid);
 
-	nv_mask(priv, 0x800004 + (chid * 0x08), 0x00000800, 0x00000800);
+	nvkm_fifo_chan_disable(&priv->base, &chan->base);
 	chan->state = KILLED;
 
 	spin_lock_irqsave(&priv->base.lock, flags);
 	priv->mask |= 1ULL << nv_engidx(engine);
 	spin_unlock_irqrestore(&priv->base.lock, flags);
 	schedule_work(&priv->fault);
+}
+
+static void
+gk104_fifo_mmu_fault_recover_work(struct work_struct *work)
+{
+	struct gk104_fifo_priv *priv = container_of(work, typeof(*priv), mmu_fault);
+	struct gk104_fifo_chan *chan;
+	struct nvkm_pmu *pmu = nvkm_pmu(priv);
+	struct nvkm_gr *gr = nvkm_gr(priv);
+	struct nvkm_object *engine;
+	unsigned long flags;
+	u32 engn, engm = 0, unit;
+	u64 mask, todo;
+	bool halt_fecs = false;
+	u32 grfifo_ctrl;
+
+	spin_lock_irqsave(&priv->base.lock, flags);
+	mask = priv->mask;
+	chan = priv->fault_chan;
+	unit = priv->fault_unit;
+	priv->mask = 0ULL;
+	priv->fault_chan = NULL;
+	priv->fault_unit = 0;
+	spin_unlock_irqrestore(&priv->base.lock, flags);
+
+	if (pmu->disable_clk_gating)
+		pmu->disable_clk_gating(pmu);
+
+	for (todo = mask; engn = __ffs64(todo), todo; todo &= ~(1 << engn)) {
+		engm |= 1 << gk104_fifo_engidx(priv, engn);
+		if (engn == NVDEV_ENGINE_GR)
+			halt_fecs = true;
+	}
+
+	nv_debug(priv, "disabling scheduling runlist 0x%08x\n", engm);
+	nv_mask(priv, 0x002630, engm, engm);
+	if (halt_fecs && gr->halt_fecs)
+		gr->halt_fecs(gr);
+
+	for (todo = mask; engn = __ffs64(todo), todo; todo &= ~(1 << engn)) {
+		if ((engine = (void *)nvkm_engine(priv, engn))) {
+			nv_error(priv, "resetting engine 0x%x\n", engn);
+			nv_ofuncs(engine)->fini(engine, false);
+			WARN_ON(nv_ofuncs(engine)->init(engine));
+		}
+	}
+
+	grfifo_ctrl = nv_rd32(priv, 0x400500);
+	grfifo_ctrl |= 0x1 << 16; /* semaphore access */
+	grfifo_ctrl |= 0x1 << 0; /* access */
+	nv_wr32(priv, 0x400500, grfifo_ctrl);
+
+	nv_debug(priv, "updating runlist\n");
+	for (todo = mask; engn = __ffs64(todo), todo; todo &= ~(1 << engn)) {
+		gk104_fifo_runlist_update(priv, gk104_fifo_engidx(priv, engn));
+	}
+
+	nv_wr32(priv, 0x00259c, unit);
+	nv_wr32(priv, 0x00262c, engm);
+	nv_mask(priv, 0x002630, engm, 0x00000000);
+	nv_mask(priv, 0x002140, 0x10000000, 0x10000000);
+
+	if (pmu->enable_clk_gating)
+		pmu->enable_clk_gating(pmu);
+
+	nv_error(priv, "channel clean up done\n");
+}
+
+static void
+gk104_fifo_mmu_fault_recover(struct gk104_fifo_priv *priv,
+		struct nvkm_engine *engine, struct gk104_fifo_chan *chan,
+		u32 unit)
+{
+	u32 chid = chan->base.chid;
+	unsigned long flags;
+	u32 grfifo_ctrl;
+
+	nv_error(priv, "%s engine fault on channel %d, recovering...\n",
+		       nv_subdev(engine)->name, chid);
+
+	grfifo_ctrl = nv_rd32(priv, 0x400500);
+	grfifo_ctrl &= ~(0x1 << 16); /* semaphore access */
+	grfifo_ctrl &= ~(0x1 << 0); /* access */
+	nv_wr32(priv, 0x400500, grfifo_ctrl);
+
+	nvkm_fifo_chan_disable(&priv->base, &chan->base);
+	chan->state = KILLED;
+
+	spin_lock_irqsave(&priv->base.lock, flags);
+	priv->mask |= 1ULL << nv_engidx(engine);
+	priv->fault_chan = chan;
+	priv->fault_unit |= 1 << unit;
+	spin_unlock_irqrestore(&priv->base.lock, flags);
+
+	/* Notify upper layer to signal pending fences */
+	nvkm_fifo_uevent_fault(&priv->base, chid);
+
+	/* Do the real recovery work */
+	queue_work(system_highpri_wq, &priv->mmu_fault);
 }
 
 static int
@@ -549,30 +734,57 @@ gk104_fifo_sched_reason[] = {
 	{}
 };
 
+static bool
+gk104_fifo_update_timeout(struct gk104_fifo_priv *priv,
+		struct gk104_fifo_chan *chan, u32 dt)
+{
+	u32 gpfifo_get = nv_ro32(nv_object(chan)->parent, 0x20);
+
+	/* advancing, but slowly; reset counting */
+	if (gpfifo_get != chan->timeout.gpfifo_get)
+		chan->timeout.sum_ms = 0;
+
+	chan->timeout.sum_ms += dt;
+	chan->timeout.gpfifo_get = gpfifo_get;
+
+	return chan->timeout.sum_ms > chan->timeout.limit_ms;
+}
+
 static void
 gk104_fifo_intr_sched_ctxsw(struct gk104_fifo_priv *priv)
 {
 	struct nvkm_engine *engine;
 	struct gk104_fifo_chan *chan;
+	struct gk104_fifo_impl *impl = (void *)nv_oclass(priv);
 	u32 engn;
 
-	for (engn = 0; engn < ARRAY_SIZE(fifo_engine); engn++) {
-		u32 stat = nv_rd32(priv, 0x002640 + (engn * 0x04));
+	for (engn = 0; engn < impl->num_engine; engn++) {
+		u32 stat = nv_rd32(priv, 0x002640 + (engn * 0x08));
 		u32 busy = (stat & 0x80000000);
-		u32 next = (stat & 0x07ff0000) >> 16;
-		u32 chsw = (stat & 0x00008000);
-		u32 save = (stat & 0x00004000);
-		u32 load = (stat & 0x00002000);
-		u32 prev = (stat & 0x000007ff);
-		u32 chid = load ? next : prev;
-		(void)save;
+		u32 next = (stat & 0x0fff0000) >> 16;
+		u32 ctxstat = (stat & 0x0000e000) >> 13;
+		u32 prev = (stat & 0x00000fff);
 
-		if (busy && chsw) {
+		u32 chid = (ctxstat == CTXSW_STATUS_LOAD) ? next : prev;
+		u32 ctxsw_active = ctxstat == CTXSW_STATUS_LOAD ||
+			ctxstat == CTXSW_STATUS_SAVE ||
+			ctxstat == CTXSW_STATUS_SWITCH;
+
+		if (busy && ctxsw_active) {
 			if (!(chan = (void *)priv->base.channel[chid]))
 				continue;
 			if (!(engine = gk104_fifo_engine(priv, engn)))
 				continue;
-			gk104_fifo_recover(priv, engine, chan);
+
+			if (gk104_fifo_update_timeout(priv, chan,
+						GRFIFO_TIMEOUT_CHECK_PERIOD_MS)) {
+				nvkm_fifo_eevent(&priv->base, chid,
+						NOUVEAU_GEM_CHANNEL_FIFO_ERROR_IDLE_TIMEOUT);
+				gk104_fifo_recover(priv, engine, chan);
+			} else {
+				nv_debug(priv, "fifo waiting for ctxsw %d ms on ch %d\n",
+						chan->timeout.sum_ms, chid);
+			}
 		}
 	}
 }
@@ -589,13 +801,12 @@ gk104_fifo_intr_sched(struct gk104_fifo_priv *priv)
 	if (!en)
 		snprintf(enunk, sizeof(enunk), "UNK%02x", code);
 
-	nv_error(priv, "SCHED_ERROR [ %s ]\n", en ? en->name : enunk);
-
 	switch (code) {
 	case 0x0a:
 		gk104_fifo_intr_sched_ctxsw(priv);
 		break;
 	default:
+		nv_error(priv, "SCHED_ERROR [ %s ]\n", en ? en->name : enunk);
 		break;
 	}
 }
@@ -740,6 +951,8 @@ gk104_fifo_intr_fault(struct gk104_fifo_priv *priv, int unit)
 	char ecunk[6] = "";
 	char gpcid[3] = "";
 
+	nv_error(priv, "faulting unit is %d\n", unit);
+
 	er = nvkm_enum_find(gk104_fifo_fault_reason, reason);
 	if (!er)
 		snprintf(erunk, sizeof(erunk), "UNK%02X", reason);
@@ -788,7 +1001,10 @@ gk104_fifo_intr_fault(struct gk104_fifo_priv *priv, int unit)
 		switch (nv_mclass(object)) {
 		case KEPLER_CHANNEL_GPFIFO_A:
 		case MAXWELL_CHANNEL_GPFIFO_A:
-			gk104_fifo_recover(priv, engine, (void *)object);
+			nvkm_fifo_eevent(&priv->base,
+					((struct nvkm_fifo_chan*)object)->chid,
+					NOUVEAU_GEM_CHANNEL_FIFO_ERROR_MMU_ERR_FLT);
+			gk104_fifo_mmu_fault_recover(priv, engine, (void *)object, unit);
 			break;
 		}
 		object = object->parent;
@@ -849,6 +1065,9 @@ gk104_fifo_intr_pbdma_0(struct gk104_fifo_priv *priv, int unit)
 		nv_wr32(priv, 0x0400c0 + (unit * 0x2000), 0x80600008);
 	}
 
+	if (stat & 0x00200000)
+		nv_wr32(priv, 0x0400c0 + (unit * 0x2000), 0x00000008);
+
 	if (show) {
 		nv_error(priv, "PBDMA%d:", unit);
 		nvkm_bitfield_print(gk104_fifo_pbdma_intr_0, show);
@@ -858,6 +1077,8 @@ gk104_fifo_intr_pbdma_0(struct gk104_fifo_priv *priv, int unit)
 			 unit, chid,
 			 nvkm_client_name_for_fifo_chid(&priv->base, chid),
 			 subc, mthd, data);
+		nvkm_fifo_eevent(&priv->base, chid,
+				NOUVEAU_GEM_CHANNEL_PBDMA_ERROR);
 	}
 
 	nv_wr32(priv, 0x040108 + (unit * 0x2000), stat);
@@ -886,6 +1107,8 @@ gk104_fifo_intr_pbdma_1(struct gk104_fifo_priv *priv, int unit)
 		nv_error(priv, "PBDMA%d: ch %d %08x %08x\n", unit, chid,
 			 nv_rd32(priv, 0x040150 + (unit * 0x2000)),
 			 nv_rd32(priv, 0x040154 + (unit * 0x2000)));
+		nvkm_fifo_eevent(&priv->base, chid,
+				NOUVEAU_GEM_CHANNEL_PBDMA_ERROR);
 	}
 
 	nv_wr32(priv, 0x040148 + (unit * 0x2000), stat);
@@ -960,10 +1183,10 @@ gk104_fifo_intr(struct nvkm_subdev *subdev)
 
 	if (stat & 0x10000000) {
 		u32 mask = nv_rd32(priv, 0x00259c);
+		nv_mask(priv, 0x002140, 0x10000000, 0x00000000);
 		while (mask) {
 			u32 unit = __ffs(mask);
 			gk104_fifo_intr_fault(priv, unit);
-			nv_wr32(priv, 0x00259c, (1 << unit));
 			mask &= ~(1 << unit);
 		}
 		stat &= ~0x10000000;
@@ -1026,6 +1249,8 @@ gk104_fifo_fini(struct nvkm_object *object, bool suspend)
 	struct gk104_fifo_priv *priv = (void *)object;
 	int ret;
 
+	flush_work(&priv->mmu_fault);
+
 	ret = nvkm_fifo_fini(&priv->base, suspend);
 	if (ret)
 		return ret;
@@ -1065,8 +1290,12 @@ gk104_fifo_init(struct nvkm_object *object)
 
 	nv_wr32(priv, 0x002254, 0x10000000 | priv->user.bar.offset >> 12);
 
+	/* enable interrupts */
 	nv_wr32(priv, 0x002100, 0xffffffff);
 	nv_wr32(priv, 0x002140, 0x7fffffff);
+
+	/* engine context switch timeout */
+	nv_wr32(priv, 0x002a0c, 0x80000000 | (1000 * GRFIFO_TIMEOUT_CHECK_PERIOD_MS));
 	return 0;
 }
 
@@ -1074,15 +1303,20 @@ void
 gk104_fifo_dtor(struct nvkm_object *object)
 {
 	struct gk104_fifo_priv *priv = (void *)object;
+	struct gk104_fifo_impl *impl = (void *)nv_oclass(priv);
 	int i;
+
+	flush_work(&priv->mmu_fault);
 
 	nvkm_gpuobj_unmap(&priv->user.bar);
 	nvkm_gpuobj_ref(NULL, &priv->user.mem);
 
-	for (i = 0; i < FIFO_ENGINE_NR; i++) {
+	for (i = 0; i < impl->num_engine; i++) {
 		nvkm_gpuobj_ref(NULL, &priv->engine[i].runlist[1]);
 		nvkm_gpuobj_ref(NULL, &priv->engine[i].runlist[0]);
 	}
+
+	kfree(priv->engine);
 
 	nvkm_fifo_destroy(&priv->base);
 }
@@ -1103,8 +1337,14 @@ gk104_fifo_ctor(struct nvkm_object *parent, struct nvkm_object *engine,
 		return ret;
 
 	INIT_WORK(&priv->fault, gk104_fifo_recover_work);
+	INIT_WORK(&priv->mmu_fault, gk104_fifo_mmu_fault_recover_work);
 
-	for (i = 0; i < FIFO_ENGINE_NR; i++) {
+	priv->engine = kzalloc(impl->num_engine * sizeof(priv->engine[0]),
+			GFP_KERNEL);
+	if (!priv->engine)
+		return -ENOMEM;
+
+	for (i = 0; i < impl->num_engine; i++) {
 		ret = nvkm_gpuobj_new(nv_object(priv), NULL, 0x8000, 0x1000,
 				      0, &priv->engine[i].runlist[0]);
 		if (ret)
@@ -1136,6 +1376,9 @@ gk104_fifo_ctor(struct nvkm_object *parent, struct nvkm_object *engine,
 	nv_subdev(priv)->intr = gk104_fifo_intr;
 	nv_engine(priv)->cclass = &gk104_fifo_cclass;
 	nv_engine(priv)->sclass = gk104_fifo_sclass;
+
+	priv->base.enable = gk104_fifo_chan_enable;
+
 	return 0;
 }
 
@@ -1149,4 +1392,6 @@ gk104_fifo_oclass = &(struct gk104_fifo_impl) {
 		.fini = gk104_fifo_fini,
 	},
 	.channels = 4096,
+	.engine = gk104_fifo_engines,
+	.num_engine = ARRAY_SIZE(gk104_fifo_engines),
 }.base;

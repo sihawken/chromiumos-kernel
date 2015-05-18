@@ -21,12 +21,31 @@
 
 #include <linux/device.h>
 #include <linux/types.h>
+#include <uapi/linux/host1x.h>
+#include <linux/devfreq.h>
 
 enum host1x_class {
 	HOST1X_CLASS_HOST1X = 0x1,
+	HOST1X_CLASS_NVENC = 0x21,
+	HOST1X_CLASS_VI = 0x30,
+	HOST1X_CLASS_ISPA = 0x32,
+	HOST1X_CLASS_ISPB = 0x34,
 	HOST1X_CLASS_GR2D = 0x51,
 	HOST1X_CLASS_GR2D_SB = 0x52,
+	HOST1X_CLASS_VIC = 0x5D,
 	HOST1X_CLASS_GR3D = 0x60,
+	HOST1X_CLASS_NVJPG = 0xC0,
+	HOST1X_CLASS_NVDEC = 0xF0,
+};
+
+struct host1x_user_constraint {
+	unsigned long rate;
+	int type;
+};
+
+struct host1x_user {
+	struct list_head node;
+	struct host1x_user_constraint constraint[HOST1X_CLOCK_INDEX_MAX];
 };
 
 struct host1x_client;
@@ -34,6 +53,43 @@ struct host1x_client;
 struct host1x_client_ops {
 	int (*init)(struct host1x_client *client);
 	int (*exit)(struct host1x_client *client);
+	int (*get_clk_rate)(struct host1x_client *client, u64 *data,
+			u32 type);
+	int (*set_clk_rate)(struct host1x_client *client, u64 data,
+			u32 type);
+};
+
+struct host1x_client_clock {
+	const char *clk_name;
+	struct clk *clk;
+	unsigned long default_rate;
+	unsigned long valid_constraint_types;
+	/*
+	 * Only valid if this clock is get/settable via
+	 * HOST1X_USER_CONSTRAINT_TYPE_PIXELRATE.
+	 */
+	int pixels_per_cycle;
+};
+
+struct host1x_actmon_data {
+	/* Inputs prior to initializing actmon */
+	u32 actmon_regs;
+	unsigned int actmon_irq;
+	const char *devfreq_governor;
+
+	struct host1x_user user;
+
+	struct host1x_actmon *actmon;
+
+	struct clk *clk;
+
+	struct dentry *debugfs;
+	struct devfreq *power_manager;
+
+	ktime_t last_event_time;
+
+	struct devfreq_dev_profile devfreq_profile;
+	struct devfreq_dev_status dev_stat;
 };
 
 struct host1x_client {
@@ -48,6 +104,18 @@ struct host1x_client {
 
 	struct host1x_syncpt **syncpts;
 	unsigned int num_syncpts;
+
+	/*
+	 * This client's clocks, each clock's default rate, and the type of
+	 * constraint that makes sense for this particular clock.
+	 */
+	struct host1x_client_clock clocks[HOST1X_CLOCK_INDEX_MAX];
+
+	/* List of users and rate requests */
+	struct list_head user_list;
+	struct mutex user_list_lock;
+
+	struct host1x_actmon_data *actmon_data;
 };
 
 /*
@@ -60,7 +128,7 @@ struct sg_table;
 struct host1x_bo_ops {
 	struct host1x_bo *(*get)(struct host1x_bo *bo);
 	void (*put)(struct host1x_bo *bo);
-	dma_addr_t (*pin)(struct host1x_bo *bo, struct sg_table **sgt);
+	int (*pin)(struct host1x_bo *bo, struct sg_table **sgt, dma_addr_t *addr);
 	void (*unpin)(struct host1x_bo *bo, struct sg_table *sgt);
 	void *(*mmap)(struct host1x_bo *bo);
 	void (*munmap)(struct host1x_bo *bo, void *addr);
@@ -88,10 +156,10 @@ static inline void host1x_bo_put(struct host1x_bo *bo)
 	bo->ops->put(bo);
 }
 
-static inline dma_addr_t host1x_bo_pin(struct host1x_bo *bo,
-				       struct sg_table **sgt)
+static inline int host1x_bo_pin(struct host1x_bo *bo,
+				       struct sg_table **sgt, dma_addr_t *addr)
 {
-	return bo->ops->pin(bo, sgt);
+	return bo->ops->pin(bo, sgt, addr);
 }
 
 static inline void host1x_bo_unpin(struct host1x_bo *bo, struct sg_table *sgt)
@@ -154,10 +222,12 @@ u32 host1x_syncpt_base_id(struct host1x_syncpt_base *base);
 struct host1x_channel;
 struct host1x_job;
 
-struct host1x_channel *host1x_channel_request(struct device *dev);
+struct host1x_channel *host1x_channel_request(struct host1x_client *client);
 void host1x_channel_free(struct host1x_channel *channel);
-struct host1x_channel *host1x_channel_get(struct host1x_channel *channel);
-void host1x_channel_put(struct host1x_channel *channel);
+struct host1x_channel *host1x_channel_get(struct host1x_channel *channel,
+					  struct host1x_user *user);
+void host1x_channel_put(struct host1x_channel *channel,
+			struct host1x_user *user);
 int host1x_job_submit(struct host1x_job *job);
 
 /*
@@ -174,6 +244,12 @@ struct host1x_reloc {
 		unsigned long offset;
 	} target;
 	unsigned long shift;
+};
+
+struct host1x_job_syncpt {
+	u32 id;
+	u32 incrs;
+	u32 end;
 };
 
 struct host1x_job {
@@ -207,10 +283,10 @@ struct host1x_job {
 	dma_addr_t *gather_addr_phys;
 	dma_addr_t *reloc_addr_phys;
 
-	/* Sync point id, number of increments and end related to the submit */
-	u32 syncpt_id;
-	u32 syncpt_incrs;
-	u32 syncpt_end;
+	/* Sync point ids, numbers of increments and ends related to the
+	 * submit */
+	unsigned int num_syncpts;
+	struct host1x_job_syncpt *syncpts;
 
 	/* Maximum time to wait for this job */
 	unsigned int timeout;
@@ -227,6 +303,9 @@ struct host1x_job {
 	/* Check if register is marked as an address reg */
 	int (*is_addr_reg)(struct device *dev, u32 reg, u32 class);
 
+	/* Function to reset the engine in case timeout occurs */
+	void (*reset)(struct device *dev);
+
 	/* Request a SETCLASS to this class */
 	u32 class;
 
@@ -236,13 +315,14 @@ struct host1x_job {
 
 struct host1x_job *host1x_job_alloc(struct host1x_channel *ch,
 				    u32 num_cmdbufs, u32 num_relocs,
-				    u32 num_waitchks);
+				    u32 num_waitchks, u32 num_syncpts);
 void host1x_job_add_gather(struct host1x_job *job, struct host1x_bo *mem_id,
 			   u32 words, u32 offset);
 struct host1x_job *host1x_job_get(struct host1x_job *job);
 void host1x_job_put(struct host1x_job *job);
 int host1x_job_pin(struct host1x_job *job, struct device *dev);
 void host1x_job_unpin(struct host1x_job *job);
+void host1x_job_bo_put(struct host1x_job *job);
 
 /*
  * subdevice probe infrastructure
@@ -305,5 +385,28 @@ struct tegra_mipi_device;
 struct tegra_mipi_device *tegra_mipi_request(struct device *device);
 void tegra_mipi_free(struct tegra_mipi_device *device);
 int tegra_mipi_calibrate(struct tegra_mipi_device *device);
+
+int host1x_module_get_clocks(struct host1x_client *client);
+void host1x_module_put_clocks(struct host1x_client *client);
+int host1x_module_enable_clocks(struct host1x_client *client);
+void host1x_module_disable_clocks(struct host1x_client *client);
+int host1x_module_busy(struct host1x_client *client);
+void host1x_module_idle(struct host1x_client *client);
+void host1x_module_idle_mult(struct host1x_client *client, int refs);
+int host1x_module_get_rate(struct host1x_client *client,
+			   struct host1x_user *user,
+			   enum host1x_clock_index index,
+			   unsigned long *rate,
+			   enum host1x_user_constraint_type type);
+int host1x_module_set_rate(struct host1x_client *client,
+			   struct host1x_user *user,
+			   enum host1x_clock_index index,
+			   unsigned long rate,
+			   enum host1x_user_constraint_type type);
+int host1x_actmon_init(struct host1x_client *client,
+		       struct host1x_actmon_data *actmon_data);
+void host1x_actmon_deinit(struct host1x_client *client);
+int host1x_actmon_enable(struct host1x_client *client);
+void host1x_actmon_disable(struct host1x_client *client);
 
 #endif

@@ -77,7 +77,7 @@ u8 cros_ec_lpc_io_bytes_mec(
 	 * Long access cannot be used on misaligned data since reading B0 loads
 	 * the data register and writing B3 flushes.
 	 */
-	if (offset & 0x3)
+	if ((offset & 0x3) || length < 4)
 		access = ACCESS_TYPE_BYTE;
 	else
 		access = ACCESS_TYPE_LONG_AUTO_INCREMENT;
@@ -129,13 +129,16 @@ done:
 	mutex_unlock(&io_mutex);
 	return sum;
 }
+EXPORT_SYMBOL(cros_ec_lpc_io_bytes_mec);
 
 void cros_ec_lpc_mec_init(void)
 {
 	mutex_init(&io_mutex);
 }
+EXPORT_SYMBOL(cros_ec_lpc_mec_init);
 
 void cros_ec_lpc_mec_destroy(void)
 {
 	mutex_destroy(&io_mutex);
 }
+EXPORT_SYMBOL(cros_ec_lpc_mec_destroy);

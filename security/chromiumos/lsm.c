@@ -26,17 +26,16 @@
 #include <linux/fs_struct.h>
 #include <linux/mount.h>
 #include <linux/path.h>
-#include <linux/root_dev.h>
 
+#include "inode_mark.h"
 #include "utils.h"
 
 int chromiumos_security_sb_mount(const char *dev_name, struct path *path,
 				 const char *type, unsigned long flags,
 				 void *data)
 {
-	int error = current->total_link_count ? -ELOOP : 0;
-
-	if (error) {
+#ifdef CONFIG_SECURITY_CHROMIUMOS_NO_SYMLINK_MOUNT
+	if (current->total_link_count) {
 		char *cmdline;
 
 		cmdline = printable_cmdline(current);
@@ -44,9 +43,11 @@ int chromiumos_security_sb_mount(const char *dev_name, struct path *path,
 			"pid=%d cmdline=%s\n",
 			task_pid_nr(current), cmdline);
 		kfree(cmdline);
+		return -ELOOP;
 	}
+#endif
 
-	return error;
+	return 0;
 }
 
 static void report_load(const char *origin, struct path *path, char *operation)
@@ -83,7 +84,7 @@ static void report_load(const char *origin, struct path *path, char *operation)
 }
 
 static int module_locking = 1;
-static struct dentry *locked_root;
+static struct super_block *locked_root;
 static DEFINE_SPINLOCK(locked_root_spinlock);
 
 #ifdef CONFIG_SYSCTL
@@ -109,39 +110,34 @@ static struct ctl_table chromiumos_sysctl_table[] = {
 	{ }
 };
 
-/* Check if the root device is read-only (e.g. dm-verity is enabled).
+/*
  * This must be called after early kernel init, since then the rootdev
  * is available.
  */
-static bool rootdev_readonly(void)
+static void check_locking_enforcement(struct super_block *mnt_sb)
 {
-	bool rc;
-	struct block_device *bdev;
-	const fmode_t mode = FMODE_WRITE;
+	bool ro;
 
-	bdev = blkdev_get_by_dev(ROOT_DEV, mode, NULL);
-	if (IS_ERR(bdev)) {
-		/* In this weird case, assume it is read-only. */
-		pr_info("dev(%u,%u): FMODE_WRITE disallowed?!\n",
-			MAJOR(ROOT_DEV), MINOR(ROOT_DEV));
-		return true;
+	/*
+	 * If module locking is not enforced via a read-only block
+	 * device, allow sysctl to change modes for testing.
+	 */
+	if (mnt_sb->s_bdev) {
+		ro = bdev_read_only(mnt_sb->s_bdev);
+		pr_info("dev(%u,%u): %s\n",
+			MAJOR(mnt_sb->s_bdev->bd_dev),
+			MINOR(mnt_sb->s_bdev->bd_dev),
+			ro ? "read-only" : "writable");
+	} else {
+		/*
+		 * In the weird case where there is no underlying block device
+		 * (e.g. tmpfs), assume it is read-only.
+		 */
+		ro = 1;
+		pr_info("dev(?,?): No s_bdev, assuming read-only.\n");
 	}
 
-	rc = bdev_read_only(bdev);
-	blkdev_put(bdev, mode);
-
-	pr_info("dev(%u,%u): %s\n", MAJOR(ROOT_DEV), MINOR(ROOT_DEV),
-		rc ? "read-only" : "writable");
-
-	return rc;
-}
-
-static void check_locking_enforcement(void)
-{
-	/* If module locking is not being enforced, allow sysctl to change
-	 * modes for testing.
-	 */
-	if (!rootdev_readonly()) {
+	if (!ro) {
 		if (!register_sysctl_paths(chromiumos_sysctl_path,
 					   chromiumos_sysctl_table))
 			pr_notice("sysctl registration failed!\n");
@@ -154,25 +150,22 @@ static void check_locking_enforcement(void)
 static void check_locking_enforcement(void) { }
 #endif
 
-int chromiumos_security_sb_umount(struct vfsmount *mnt, int flags)
+void chromiumos_security_sb_free(struct super_block *sb)
 {
 	/*
 	 * When unmounting the filesystem we were using for module
 	 * pinning, we must release our reservation, but make sure
 	 * no other modules can be loaded.
 	 */
-	if (!IS_ERR_OR_NULL(locked_root) && mnt->mnt_root == locked_root) {
-		dput(locked_root);
+	if (!IS_ERR_OR_NULL(locked_root) && sb == locked_root) {
 		locked_root = ERR_PTR(-EIO);
 		pr_info("umount pinned fs: refusing further module loads\n");
 	}
-
-	return 0;
 }
 
 static int check_pinning(const char *origin, struct file *file)
 {
-	struct dentry *module_root;
+	struct vfsmount *module_root;
 
 	if (!file) {
 		if (!module_locking) {
@@ -184,7 +177,7 @@ static int check_pinning(const char *origin, struct file *file)
 		return -EPERM;
 	}
 
-	module_root = file->f_path.mnt->mnt_root;
+	module_root = file->f_path.mnt;
 
 	/* First loaded module defines the root for all others. */
 	spin_lock(&locked_root_spinlock);
@@ -193,7 +186,7 @@ static int check_pinning(const char *origin, struct file *file)
 	 * a valid reference, or an ERR_PTR.
 	 */
 	if (!locked_root) {
-		locked_root = dget(module_root);
+		locked_root = module_root->mnt_sb;
 		/*
 		 * Unlock now since it's only locked_root we care about.
 		 * In the worst case, we will (correctly) report locking
@@ -201,13 +194,13 @@ static int check_pinning(const char *origin, struct file *file)
 		 * enabled. This would be purely cosmetic.
 		 */
 		spin_unlock(&locked_root_spinlock);
+		check_locking_enforcement(locked_root);
 		report_load(origin, &file->f_path, "locked");
-		check_locking_enforcement();
 	} else {
 		spin_unlock(&locked_root_spinlock);
 	}
 
-	if (IS_ERR_OR_NULL(locked_root) || module_root != locked_root) {
+	if (IS_ERR_OR_NULL(locked_root) || module_root->mnt_sb != locked_root) {
 		if (unlikely(!module_locking)) {
 			report_load(origin, &file->f_path,
 				    "locking-ignored");
@@ -229,6 +222,28 @@ int chromiumos_security_load_module(struct file *file)
 int chromiumos_security_load_firmware(struct file *file, char *buf, size_t size)
 {
 	return check_pinning("request_firmware", file);
+}
+
+int chromiumos_security_inode_follow_link(struct dentry *dentry,
+					  struct nameidata *nd)
+{
+	static char accessed_path[PATH_MAX];
+	enum chromiumos_symlink_traversal_policy policy;
+
+	policy = chromiumos_get_symlink_traversal_policy(dentry);
+
+	/*
+	 * Emit a warning in cases of blocked symlink traversal attempts. These
+	 * will show up in kernel warning reports collected by the crash
+	 * reporter, so we have some insight on spurious failures that need
+	 * addressing.
+	 */
+	WARN(policy == CHROMIUMOS_SYMLINK_TRAVERSAL_BLOCK,
+	     "Blocked symlink traversal for path %x:%x:%s\n",
+	     MAJOR(dentry->d_sb->s_dev), MINOR(dentry->d_sb->s_dev),
+	     dentry_path(dentry, accessed_path, PATH_MAX));
+
+	return policy == CHROMIUMOS_SYMLINK_TRAVERSAL_BLOCK ? -EACCES : 0;
 }
 
 static int __init chromiumos_security_init(void)

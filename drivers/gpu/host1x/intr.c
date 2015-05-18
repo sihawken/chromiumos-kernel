@@ -110,8 +110,12 @@ static void reset_threshold_interrupt(struct host1x *host,
 static void action_submit_complete(struct host1x_waitlist *waiter)
 {
 	struct host1x_channel *channel = waiter->data;
+	int nr_completed;
+
+	nr_completed = waiter->count;
 
 	host1x_cdma_update(&channel->cdma);
+	host1x_module_idle_mult(channel->client, nr_completed);
 
 	/*  Add nr_completed to trace */
 	trace_host1x_channel_submit_complete(dev_name(channel->dev),
@@ -270,12 +274,14 @@ void host1x_intr_put_ref(struct host1x *host, u32 id, void *ref)
 	kref_put(&waiter->refcount, waiter_release);
 }
 
-int host1x_intr_init(struct host1x *host, unsigned int irq_sync)
+int host1x_intr_init(struct host1x *host, unsigned int irq_gen,
+		     unsigned int irq_sync)
 {
 	unsigned int id;
 	u32 nb_pts = host1x_syncpt_nb_pts(host);
 
 	mutex_init(&host->intr_mutex);
+	host->intr_general_irq = irq_gen;
 	host->intr_syncpt_irq = irq_sync;
 	host->intr_wq = create_workqueue("host_syncpt");
 	if (!host->intr_wq)
@@ -291,9 +297,7 @@ int host1x_intr_init(struct host1x *host, unsigned int irq_sync)
 			 "host1x_sp_%02d", id);
 	}
 
-	host1x_intr_start(host);
-
-	return 0;
+	return host1x_intr_start(host);
 }
 
 void host1x_intr_deinit(struct host1x *host)
@@ -302,7 +306,7 @@ void host1x_intr_deinit(struct host1x *host)
 	destroy_workqueue(host->intr_wq);
 }
 
-void host1x_intr_start(struct host1x *host)
+int host1x_intr_start(struct host1x *host)
 {
 	u32 hz = clk_get_rate(host->clk);
 	int err;
@@ -310,11 +314,14 @@ void host1x_intr_start(struct host1x *host)
 	mutex_lock(&host->intr_mutex);
 	err = host1x_hw_intr_init_host_sync(host, DIV_ROUND_UP(hz, 1000000),
 					    syncpt_thresh_work);
-	if (err) {
-		mutex_unlock(&host->intr_mutex);
-		return;
-	}
+	if (err)
+		goto done;
+
+	err = host1x_hw_intr_request_host_general_irq(host);
+
+done:
 	mutex_unlock(&host->intr_mutex);
+	return err;
 }
 
 void host1x_intr_stop(struct host1x *host)
@@ -348,7 +355,30 @@ void host1x_intr_stop(struct host1x *host)
 		}
 	}
 
+	host1x_hw_intr_free_host_general_irq(host);
 	host1x_hw_intr_free_syncpt_irq(host);
 
 	mutex_unlock(&host->intr_mutex);
+}
+
+void host1x_intr_enable_host_irq(struct host1x *host, int irq,
+				 void (*host_isr)(u32, void *),
+				 void *priv)
+{
+	if (!irq)
+		return;
+
+	host->host_isr[irq] = host_isr;
+	host->host_isr_priv[irq] = priv;
+	host1x_hw_intr_enable_host_irq(host, irq);
+}
+
+void host1x_intr_disable_host_irq(struct host1x *host, int irq)
+{
+	if (!irq)
+		return;
+
+	host1x_hw_intr_disable_host_irq(host, irq);
+	host->host_isr[irq] = NULL;
+	host->host_isr_priv[irq] = NULL;
 }

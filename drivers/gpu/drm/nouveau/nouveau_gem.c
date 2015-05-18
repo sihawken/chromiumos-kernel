@@ -24,6 +24,12 @@
  *
  */
 
+#include <linux/dma-buf.h>
+#include <linux/freezer.h>
+#include <linux/kthread.h>
+#include <linux/wait.h>
+#include <sync.h>
+
 #include "nouveau_drm.h"
 #include "nouveau_dma.h"
 #include "nouveau_fence.h"
@@ -45,8 +51,13 @@ nouveau_gem_object_del(struct drm_gem_object *gem)
 	if (WARN_ON(ret < 0 && ret != -EACCES))
 		return;
 
-	if (gem->import_attach)
+	if (gem->import_attach) {
+		ttm_bo_reserve(bo, false, false, false, NULL);
+		reservation_object_init(&bo->ttm_resv);
+		ttm_bo_unreserve(bo);
+		bo->resv = &bo->ttm_resv;
 		drm_prime_gem_destroy(gem, nvbo->bo.sg);
+	}
 
 	drm_gem_object_release(gem);
 
@@ -87,7 +98,7 @@ nouveau_gem_object_open(struct drm_gem_object *gem, struct drm_file *file_priv)
 		if (ret < 0 && ret != -EACCES)
 			goto out;
 
-		ret = nouveau_bo_vma_add(nvbo, cli->vm, vma);
+		ret = nouveau_bo_vma_add(nvbo, cli->vm, vma, true);
 		if (ret)
 			kfree(vma);
 
@@ -111,17 +122,152 @@ nouveau_gem_object_delete(void *data)
 	kfree(vma);
 }
 
-static void
-nouveau_gem_object_unmap(struct nouveau_bo *nvbo, struct nvkm_vma *vma)
+struct nouveau_vma_delete_work
 {
-	const bool mapped = nvbo->bo.mem.mem_type != TTM_PL_SYSTEM;
+	struct work_struct work;
+	struct nvkm_vma *vma;
+	struct nouveau_bo *nvbo;
+};
+
+static void
+nouveau_gem_free_tags(void *_priv)
+{
+	struct nouveau_gem_dma_buf_priv *priv = _priv;
+	struct nvkm_ltc *ltc;
+
+	if (!_priv)
+		return;
+
+	ltc = nvxx_ltc(&priv->drm->device);
+
+	if (priv->tags) {
+		struct nvkm_mm_node **pnode = (struct nvkm_mm_node **)&priv->tags;
+		mutex_lock(&ltc->tags_lock);
+		ltc->tags_free(ltc, pnode);
+		mutex_unlock(&ltc->tags_lock);
+	}
+
+	kfree(priv);
+}
+
+static int
+nouveau_gem_alloc_tags(struct nouveau_drm *drm, struct nouveau_bo *nvbo,
+		int size, struct nvkm_mem *node)
+{
+	struct nvkm_ltc *ltc = nvxx_ltc(&drm->device);
+	struct drm_gem_object *gem = &nvbo->gem;
+	struct dma_buf *dma_buf = gem->import_attach->dmabuf;
+	struct nouveau_gem_dma_buf_priv *priv;
+	struct device *dev = drm->dev->dev;
+	int err = 0;
+
+	mutex_lock(&ltc->tags_lock);
+	priv = dma_buf_get_drvdata(dma_buf, dev);
+	if (!IS_ERR_OR_NULL(priv)) {
+		node->tag = priv->tags;
+		mutex_unlock(&ltc->tags_lock);
+		return 0;
+	}
+
+	priv = kzalloc(sizeof (*priv), GFP_KERNEL);
+	if (!priv) {
+		err = -ENOMEM;
+		goto alloc_err;
+	}
+
+	ltc->tags_alloc(ltc, size, &node->tag);
+	if (unlikely(!node->tag)) {
+		err = -ENOMEM;
+		goto tags_alloc_err;
+	}
+
+	priv->drm = drm;
+	priv->tags = node->tag;
+
+	dma_buf_set_drvdata(dma_buf, dev, priv, nouveau_gem_free_tags);
+
+	ltc->tags_clear(ltc, node->tag->offset, size);
+
+	mutex_unlock(&ltc->tags_lock);
+
+	return 0;
+
+tags_alloc_err:
+	kfree(priv);
+alloc_err:
+	mutex_unlock(&ltc->tags_lock);
+	return err;
+}
+
+static int
+nouveau_gem_init_tags(struct nouveau_drm *drm, struct nouveau_bo *nvbo,
+		      u32 *memtype)
+{
+	struct nvkm_mmu *mmu = nvxx_mmu(&drm->device);
+	struct nvkm_fb *fb = nvxx_fb(&drm->device);
+	struct ttm_mem_reg *mem = &(nvbo->bo.mem);
+	struct nvkm_mem *node = mem->mm_node;
+	u32 type = memtype ? *memtype : node->memtype;
+	int ret = -EINVAL;
+
+	if (!mmu->uc_type)
+		return 0;
+
+	if (!fb->ctag_granularity)
+		return ret;
+
+	if (mmu->uc_type(mmu, type) != type) {
+
+		/* compression only works with lpages */
+		if (mem->page_alignment ==
+				(1 << (mmu->lpg_shift - mmu->spg_shift))) {
+			int n;
+			u32 ctag_granularity;
+
+			ctag_granularity = fb->ctag_granularity >> mmu->spg_shift;
+			if (!ctag_granularity)
+				return ret;
+
+			n = DIV_ROUND_UP(mem->num_pages, ctag_granularity);
+			ret = nouveau_gem_alloc_tags(drm, nvbo, n, node);
+		}
+
+		if (unlikely(ret))
+			type = mmu->uc_type(mmu, type);
+	}
+
+	if (memtype)
+		*memtype = type;
+	else
+		node->memtype = type;
+
+	return 0;
+}
+
+static void gem_unmap_work(struct work_struct *__work)
+{
+	struct nouveau_vma_delete_work *del_work =
+		container_of(__work, struct nouveau_vma_delete_work, work);
+	struct nvkm_vma *vma = del_work->vma;
+	struct nouveau_bo *nvbo = del_work->nvbo;
+	struct drm_device *dev = nvbo->gem.dev;
 	struct reservation_object *resv = nvbo->bo.resv;
 	struct reservation_object_list *fobj;
 	struct fence *fence = NULL;
+	int ret;
+
+	ret = pm_runtime_get_sync(dev->dev);
+	WARN_ON(ret < 0 && ret != -EACCES);
+
+	if (vma->mapped)
+		WARN_ON(nvkm_vm_wait(vma->vm));
 
 	fobj = reservation_object_get_list(resv);
 
+	nouveau_bo_vma_list_lock(nvbo);
+	WARN_ON(nvbo->vma_immutable);
 	list_del(&vma->head);
+	nouveau_bo_vma_list_unlock(nvbo);
 
 	if (fobj && fobj->shared_count > 1)
 		ttm_bo_wait(&nvbo->bo, true, false, false);
@@ -131,14 +277,62 @@ nouveau_gem_object_unmap(struct nouveau_bo *nvbo, struct nvkm_vma *vma)
 	else
 		fence = reservation_object_get_excl(nvbo->bo.resv);
 
-	if (fence && mapped) {
+	if (fence && vma->mapped) {
 		nouveau_fence_work(fence, nouveau_gem_object_delete, vma);
 	} else {
-		if (mapped)
+		if (vma->mapped)
 			nvkm_vm_unmap(vma);
 		nvkm_vm_put(vma);
 		kfree(vma);
 	}
+
+	mutex_lock(&dev->struct_mutex);
+	drm_gem_object_unreference(&nvbo->gem);
+	mutex_unlock(&dev->struct_mutex);
+
+	kfree(del_work);
+
+	if (ret >= 0) {
+		pm_runtime_mark_last_busy(dev->dev);
+		pm_runtime_put_autosuspend(dev->dev);
+	}
+}
+
+/*
+ * - Grab a reference to the object so we can access from the worker.
+ * - Since the handle is synchronously destroyed by the caller, further
+ *   references are impossible, so we don't need to protect against that.
+ * - Once the worker is done, it can drop the extra reference.
+ */
+static void
+nouveau_gem_object_unmap(struct nouveau_bo *nvbo, struct nvkm_vma *vma)
+{
+	struct nouveau_drm *drm = nouveau_bdev(nvbo->bo.bdev);
+	struct nouveau_vma_delete_work *del_work;
+
+	/*
+	 * If the vma mapping is still deferred, and we want to free the
+	 * vma (i.e. we did not submit a pushbuffer that uses this buffer
+	 * object, which is normally how mapping deferrals get flushed),
+	 * we need to pull the vma off of the deferred mapping list so that
+	 * the mapping deferral flush that will happen on the next pushbuffer
+	 * submit doesn't try to access our just-freed vma.
+	 */
+	if (!vma->mapped)
+	        nouveau_cancel_defer_vm_map(vma, nvbo);
+
+	del_work = (struct nouveau_vma_delete_work*) kzalloc(sizeof(*del_work), GFP_KERNEL);
+	if (WARN_ON(!del_work))
+		return;
+
+	drm_gem_object_reference(&nvbo->gem);
+
+	INIT_WORK(&del_work->work, gem_unmap_work);
+	del_work->vma = vma;
+	del_work->nvbo = nvbo;
+	vma->unmap_pending = true;
+
+	queue_work(drm->gem_unmap_wq, &del_work->work);
 }
 
 void
@@ -169,6 +363,17 @@ nouveau_gem_object_close(struct drm_gem_object *gem, struct drm_file *file_priv)
 			}
 		}
 	}
+
+	nouveau_bo_vma_list_lock(nvbo);
+	list_for_each_entry(vma, &nvbo->vma_list, head)
+		if (!vma->implicit &&
+		    (vma->vm == cli->vm) &&
+		    !vma->unmap_pending) {
+			nouveau_gem_object_unmap(nvbo, vma);
+			drm_gem_object_unreference(&nvbo->gem);
+		}
+	nouveau_bo_vma_list_unlock(nvbo);
+
 	ttm_bo_unreserve(&nvbo->bo);
 }
 
@@ -216,7 +421,13 @@ nouveau_gem_ioctl_set_tiling(struct drm_device *dev, void *data,
 
 		/* Need to rewrite page tables */
 		mem->memtype = (nvbo->tile_flags >> 8) & 0xff;
-		nvkm_vm_map(vma, nvbo->bo.mem.mm_node);
+		if (gem->import_attach) {
+			ret = nouveau_gem_init_tags(drm, nvbo, NULL);
+			if (ret)
+				NV_PRINTK(error, cli, "failed to allocate tagline\n");
+		}
+
+		nouveau_defer_vm_map(vma, nvbo);
 
 unreserve:
 		ttm_bo_unreserve(&nvbo->bo);
@@ -248,7 +459,7 @@ nouveau_gem_new(struct drm_device *dev, int size, int align, uint32_t domain,
 		flags |= TTM_PL_FLAG_UNCACHED;
 
 	ret = nouveau_bo_new(dev, size, align, flags, tile_mode,
-			     tile_flags, NULL, NULL, pnvbo);
+			     tile_flags, NULL, NULL, pnvbo, true);
 	if (ret)
 		return ret;
 	nvbo = *pnvbo;
@@ -287,6 +498,9 @@ nouveau_gem_info(struct drm_file *file_priv, struct drm_gem_object *gem,
 	else
 		rep->domain = NOUVEAU_GEM_DOMAIN_VRAM;
 
+	if (!nvbo->gpu_cacheable)
+		rep->domain |= NOUVEAU_GEM_DOMAIN_COHERENT;
+
 	rep->offset = nvbo->bo.offset;
 	if (cli->vm) {
 		vma = nouveau_bo_vma_find(nvbo, cli->vm);
@@ -301,6 +515,157 @@ nouveau_gem_info(struct drm_file *file_priv, struct drm_gem_object *gem,
 	rep->tile_mode = nvbo->tile_mode;
 	rep->tile_flags = nvbo->tile_flags;
 	return 0;
+}
+
+static int nouveau_gem_remap(struct nouveau_drm *drm, struct nvkm_vm *vm,
+			     struct nvkm_vma *vma, struct nouveau_bo *nvbo,
+			     u64 offset, struct nvkm_vma **new_vma)
+{
+	struct nvkm_as *as;
+	unsigned old_page_shift = nvbo->page_shift;
+	int ret;
+
+	/* Unmap the old vma. */
+	nouveau_cancel_defer_vm_map(vma, nvbo);
+	/*
+	 * Calling nouveau_bo_subvma_del instead of nouveau_bo_vma_del to
+	 * reflect the fact that we're changing the bo's vma_list.
+	 */
+	nouveau_bo_subvma_del(nvbo, vma);
+
+	/*
+	 * If this offset falls within an address space allocation, then honor
+	 * the address space allocation's alignment request (as->align_shift).
+	 * This may result in changing the nvbo to map with small page size
+	 * when previously it was mapped with large page size.
+	 *
+	 * Note that if the nvbo was originally mapped with small page size
+	 * (if, for example, its size was not a multiple of large page size),
+	 * we cannot just promote to large page size.
+	 */
+	as = nvkm_vm_find_as(vm, offset);
+	if (as)
+		nvbo->page_shift = min(nvbo->page_shift, as->align_shift);
+
+	*new_vma = kzalloc(sizeof(*vma), GFP_KERNEL);
+	if (!*new_vma) {
+		ret = -ENOMEM;
+		goto error;
+	}
+
+	/*
+	 * Try mapping the new vma.  If this succeeds, we're done, so delete
+	 * the old vma and return the new vma.
+	 */
+	ret = nouveau_bo_vma_add_offset(nvbo, vm, *new_vma, offset, true);
+	if (!ret)
+		return 0;
+
+	/*
+	 * We could have failed if there is an unmap pending for a given
+	 * address, and we ask for that address again, so flush the pending
+	 * unmaps and try again.
+	 */
+	flush_workqueue(drm->gem_unmap_wq);
+	ret = nouveau_bo_vma_add_offset(nvbo, vm, *new_vma, offset, true);
+	if (!ret)
+		return 0;
+
+	/*
+	 * We failed, so delete the new vma, and restore the old one.  We just
+	 * removed the old one...so we should be able to re-add it without
+	 * error.
+	 */
+	kfree(*new_vma);
+	*new_vma = NULL;
+
+error:
+	nvbo->page_shift = old_page_shift;
+	nouveau_bo_vma_add_offset(nvbo, vm, vma, vma->offset, true);
+	return ret;
+}
+
+int
+nouveau_gem_ioctl_set_info(struct drm_device *dev, void *data,
+			   struct drm_file *file_priv)
+{
+	struct nouveau_drm *drm = nouveau_drm(dev);
+	struct nouveau_cli *cli = nouveau_cli(file_priv);
+	struct nvkm_fb *pfb = nvxx_fb(&drm->device);
+	struct drm_nouveau_gem_info *req = data;
+	bool gpu_cacheable = !(req->domain & NOUVEAU_GEM_DOMAIN_COHERENT);
+	struct drm_gem_object *gem;
+	struct nouveau_bo *nvbo;
+	struct nvkm_mem *mem;
+	struct nvkm_vma *vma;
+	int ret = 0;
+
+	if (!pfb->memtype_valid(pfb, req->tile_flags)) {
+		NV_PRINTK(error, cli, "bad memtype: 0x%08x\n", req->tile_flags);
+		return -EINVAL;
+	}
+
+	gem = drm_gem_object_lookup(dev, file_priv, req->handle);
+	if (!gem)
+		return -ENOENT;
+
+	nvbo = nouveau_gem_object(gem);
+
+	if (nvbo->tile_mode != req->tile_mode ||
+	    nvbo->tile_flags != req->tile_flags ||
+	    nvbo->gpu_cacheable != gpu_cacheable ||
+	    req->offset) {
+
+		ret = ttm_bo_reserve(&nvbo->bo, false, false, false, NULL);
+		if (ret)
+			goto out;
+
+		vma = nouveau_bo_vma_find(nvbo, cli->vm);
+		if (!vma) {
+			ret = -ENOENT;
+			goto unreserve;
+		}
+
+		/*
+		 * If nonzero offset, remap with the new offset (this results
+		 * in a new vma).
+		 */
+		if (req->offset) {
+			struct nvkm_vma *new_vma;
+			ret = nouveau_gem_remap(drm, cli->vm, vma, nvbo,
+						req->offset, &new_vma);
+			if (ret)
+				goto unreserve;
+
+			kfree(vma);
+			vma = new_vma;
+		}
+
+		mem = nvbo->bo.mem.mm_node;
+		nvbo->tile_mode = req->tile_mode;
+		nvbo->tile_flags = req->tile_flags;
+		nvbo->gpu_cacheable = gpu_cacheable;
+
+		/* Need to rewrite page tables */
+		mem->memtype = (nvbo->tile_flags >> 8) & 0xff;
+		mem->cached = nvbo->gpu_cacheable;
+		if (gem->import_attach) {
+			ret = nouveau_gem_init_tags(drm, nvbo, NULL);
+			if (ret)
+				NV_PRINTK(error, cli, "failed to allocate tagline\n");
+		}
+		nouveau_defer_vm_map(vma, nvbo);
+
+unreserve:
+		ttm_bo_unreserve(&nvbo->bo);
+	}
+
+out:
+	if (!ret)
+		ret = nouveau_gem_info(file_priv, gem, req);
+
+	drm_gem_object_unreference_unlocked(gem);
+	return ret;
 }
 
 int
@@ -724,6 +1089,197 @@ nouveau_gem_pushbuf_reloc_apply(struct nouveau_cli *cli,
 	return ret;
 }
 
+struct nouveau_chan_waiter {
+	struct sync_fence_waiter base;
+	struct nouveau_channel *chan;
+};
+
+struct nouveau_pushbuf_data {
+	struct drm_device *dev;
+	struct drm_file *file_priv;
+	struct nouveau_channel *chan;
+	struct sync_fence *input_fence;
+	struct nouveau_fence *fence;
+	uint32_t nr_push;
+	uint32_t nr_buffers;
+	uint32_t *push;
+	struct drm_nouveau_gem_pushbuf_bo *bo;
+	struct validate_op op;
+	struct list_head queue;
+};
+
+static
+void nouveau_free_pushbuf_data(struct nouveau_pushbuf_data *pb_data)
+{
+	if (pb_data->input_fence)
+		sync_fence_put(pb_data->input_fence);
+
+	if (pb_data->nr_buffers)
+		validate_fini(&pb_data->op, pb_data->fence, pb_data->bo);
+
+	nouveau_fence_unref(&pb_data->fence);
+	u_free(pb_data->push);
+	u_free(pb_data->bo);
+	kfree(pb_data);
+}
+
+static bool
+nouveau_vm_map_deferred(struct nvkm_vm *vm)
+{
+	bool need_flush = false;
+
+	mutex_lock(&vm->dirty_vma_lock);
+	while (!list_empty(&vm->dirty_vma_list)) {
+		struct nvkm_dirty_vma *dirty_vma = list_entry(vm->dirty_vma_list.next, struct nvkm_dirty_vma, entry);
+		struct nouveau_bo *nvbo = dirty_vma->bo;
+		struct ttm_buffer_object *ttm_bo = &nvbo->bo;
+
+		nvkm_vm_map(dirty_vma->vma, nvbo->bo.mem.mm_node);
+		ttm_bo_unref(&ttm_bo);
+		list_del(&dirty_vma->entry);
+		kfree(dirty_vma);
+		need_flush = true;
+	}
+	mutex_unlock(&vm->dirty_vma_lock);
+
+	return need_flush;
+}
+
+static int
+nouveau_gem_do_pushbuf(struct nouveau_pushbuf_data *pb_data)
+{
+	struct nouveau_cli *cli = nouveau_cli(pb_data->file_priv);
+	struct nouveau_channel *chan = pb_data->chan;
+	uint32_t *push = pb_data->push;
+	int i, ret;
+
+	nouveau_vm_map_deferred(cli->vm);
+
+	mutex_lock(&chan->fifo_lock);
+	ret = nouveau_dma_wait(chan, pb_data->nr_push + 1, 16);
+	if (ret) {
+		NV_PRINTK(error, cli, "nv50cal_space: %d\n", ret);
+		goto out;
+	}
+
+	for (i = 0; i < pb_data->nr_push * 2; i+=2)
+		nv50_dma_push(chan, push[i], push[i+1]);
+
+	ret = nouveau_fence_emit_initted(pb_data->fence, pb_data->chan);
+	if (ret) {
+		NV_PRINTK(error, cli, "error fencing pushbuf: %d\n", ret);
+		WIND_RING(chan);
+	}
+
+out:
+	mutex_unlock(&chan->fifo_lock);
+	return ret;
+}
+
+static struct nouveau_pushbuf_data *
+nouveau_gem_pushbuf_queue_head(struct nouveau_channel *chan)
+{
+	struct nouveau_pushbuf_data *pb_data = NULL;
+
+	spin_lock(&chan->pushbuf_lock);
+	if (!list_empty(&chan->pushbuf_queue))
+		pb_data = list_first_entry(&chan->pushbuf_queue,
+					   struct nouveau_pushbuf_data, queue);
+	spin_unlock(&chan->pushbuf_lock);
+
+	return pb_data;
+}
+
+void
+nouveau_gem_pushbuf_drain_queue(struct nouveau_channel *chan)
+{
+	struct nouveau_cli *cli = (void *)nvif_client(chan->object);
+	struct nouveau_pushbuf_data *pb_data, *tmp;
+
+	NV_PRINTK(error, cli, "draining pushbuf queue for ch %d\n",
+			chan->chid);
+
+	spin_lock(&chan->pushbuf_lock);
+	list_for_each_entry_safe(pb_data, tmp, &chan->pushbuf_queue, queue) {
+		list_del(&pb_data->queue);
+		nouveau_free_pushbuf_data(pb_data);
+	}
+	spin_unlock(&chan->pushbuf_lock);
+}
+
+int
+nouveau_gem_pushbuf_queue_kthread_fn(void *data)
+{
+	struct nouveau_channel *chan = (struct nouveau_channel *)data;
+	struct device *dev = chan->drm->dev->dev;
+	struct nouveau_pushbuf_data *pb_data = NULL;
+	struct sync_fence *fence;
+	int ret = 0;
+
+	NV_DEBUG(chan->drm, "PB thread started on channel %s\n",
+		nvxx_client(chan)->name);
+
+	set_freezable();
+
+	while (1) {
+		ret = wait_event_freezable(chan->pushbuf_waitqueue,
+			(pb_data = nouveau_gem_pushbuf_queue_head(chan))
+			|| kthread_should_stop());
+		if (ret) {
+			NV_ERROR(chan->drm,
+				 "PB thread interrupted on channel %s\n",
+				 nvxx_client(chan)->name);
+			break;
+		}
+
+		/*
+		 * We can break out of the wait_event() above with !pb_data
+		 * only if kthread_should_stop() is true. Otherwise we need
+		 * to loop until there are no more pushbuffers in the queue.
+		 */
+		if (unlikely(!pb_data))
+			break;
+
+		fence = pb_data->input_fence;
+		if (fence) {
+			int i;
+			for (i = 0; i < fence->num_fences; ++i) {
+				struct fence *pt = fence->cbs[i].sync_pt;
+				ret = nouveau_fence_sync(pt, chan, true);
+				if (ret)
+					NV_ERROR(chan->drm,
+						 "fence %s [%p] timeout on channel %s\n",
+						 fence->name, fence,
+						 nvxx_client(chan)->name);
+			}
+		}
+
+		ret = pm_runtime_get_sync(dev);
+		if (unlikely(ret < 0 && ret != -EACCES)) {
+			NV_ERROR(chan->drm, "failed to get device %d\n", ret);
+			cond_resched();
+			continue;
+		}
+
+		ret = nouveau_gem_do_pushbuf(pb_data);
+		if (ret)
+			NV_ERROR(chan->drm, "do_pushbuf() err=%d\n", ret);
+
+		pm_runtime_mark_last_busy(dev);
+		pm_runtime_put_autosuspend(dev);
+
+		spin_lock(&chan->pushbuf_lock);
+		list_del(&pb_data->queue);
+		spin_unlock(&chan->pushbuf_lock);
+		nouveau_free_pushbuf_data(pb_data);
+	}
+
+	NV_DEBUG(chan->drm, "PB thread exiting on channel %s\n",
+		nvxx_client(chan)->name);
+
+	return 0;
+}
+
 int
 nouveau_gem_ioctl_pushbuf_2(struct drm_device *dev, void *data,
                             struct drm_file *file_priv)
@@ -735,10 +1291,12 @@ nouveau_gem_ioctl_pushbuf_2(struct drm_device *dev, void *data,
 	struct drm_nouveau_gem_pushbuf_2 *req = data;
 	struct drm_nouveau_gem_pushbuf_bo *bo = NULL;
 	struct nouveau_channel *chan = NULL;
-	struct validate_op op;
+	struct sync_fence *input_fence = NULL;
 	struct nouveau_fence *fence = NULL;
+	struct fence *f = NULL;
 	uint32_t *push = NULL;
-	int i, ret = 0;
+	struct nouveau_pushbuf_data *pb_data = NULL;
+	int ret = 0;
 
 	if (unlikely(!abi16))
 		return -ENOMEM;
@@ -785,61 +1343,95 @@ nouveau_gem_ioctl_pushbuf_2(struct drm_device *dev, void *data,
 		}
 	}
 
+	pb_data = kzalloc(sizeof(*pb_data), GFP_KERNEL);
+	if (!pb_data) {
+		ret = -ENOMEM;
+		goto out_push_bo;
+	}
+
 	/* Validate buffer list */
 	ret = nouveau_gem_pushbuf_validate(chan, file_priv, bo, req->buffers,
-					   req->nr_buffers, &op, NULL);
+					   req->nr_buffers, &pb_data->op, NULL);
 	if (ret) {
 		if (ret != -ERESTARTSYS)
 			NV_PRINTK(error, cli, "validate: %d\n", ret);
 
-		goto out_prevalid;
+		goto out_pb_data;
 	}
 
 	if (req->flags & NOUVEAU_GEM_PUSHBUF_2_FENCE_WAIT) {
-		ret = nouveau_fence_sync_fd(req->fence, chan, true);
-		if (ret) {
-			NV_PRINTK(error, cli, "fence wait: %d\n", ret);
-			goto out;
+		input_fence = sync_fence_fdget(req->fence);
+		if (!input_fence) {
+			ret = -EINVAL;
+			goto out_validate;
 		}
 	}
 
-	ret = nouveau_dma_wait(chan, req->nr_push + 1, 16);
-	if (ret) {
-		NV_PRINTK(error, cli, "nv50cal_space: %d\n", ret);
-		goto out;
+	fence = kzalloc(sizeof(*fence), GFP_KERNEL);
+	if (!fence) {
+		ret = -ENOMEM;
+		goto out_input_fence;
 	}
 
-	for (i = 0; i < req->nr_push * 2; i += 2)
-		nv50_dma_push(chan, push[i], push[i + 1]);
-
-	ret = nouveau_fence_new(chan, false, &fence);
-	if (ret) {
-		NV_PRINTK(error, cli, "error fencing pushbuf: %d\n", ret);
-		WIND_RING(chan);
-		goto out;
-	}
+	nouveau_fence_init(fence, chan);
 
 	if (req->flags & NOUVEAU_GEM_PUSHBUF_2_FENCE_EMIT) {
-		struct fence *f = fence_get(&fence->base);
+		f = fence_get(&fence->base);
 		ret = nouveau_fence_install(f, "nv-pushbuf", &req->fence);
 
 		if (ret) {
-			fence_put(f);
 			NV_PRINTK(error, cli, "fence install: %d\n", ret);
-			WIND_RING(chan);
-			goto out;
+			fence_put(f);
+			goto out_fence;
 		}
 	}
+	WARN_ON(nvkm_vm_fence(cli->vm, &fence->base));
 
-out:
-	if (req->nr_buffers)
-		validate_fini(&op, fence, bo);
+	pb_data->dev = dev;
+	pb_data->file_priv = file_priv;
+	pb_data->chan = chan;
+	pb_data->input_fence = input_fence;
+	pb_data->fence = fence;
+	pb_data->nr_push = req->nr_push;
+	pb_data->nr_buffers = req->nr_buffers;
+	pb_data->push = push;
+	pb_data->bo = bo;
 
+	spin_lock(&chan->pushbuf_lock);
+	/*
+	 * If recovery is in progress, then the installed fence earlier
+	 * won't be signaled. We have to remove the fence then.
+	 */
+	if (chan->faulty) {
+		ret = -ENODEV;
+		spin_unlock(&chan->pushbuf_lock);
+		goto out_recovery;
+	}
+	list_add_tail(&pb_data->queue, &chan->pushbuf_queue);
+	spin_unlock(&chan->pushbuf_lock);
+
+	ret = nouveau_abi16_put(abi16, ret);
+
+	wake_up(&chan->pushbuf_waitqueue);
+
+	return ret;
+
+out_recovery:
+	if (f)
+		fence_signal(&fence->base);
+out_fence:
 	nouveau_fence_unref(&fence);
-
-out_prevalid:
-	u_free(bo);
+out_input_fence:
+	if (input_fence)
+		sync_fence_put(input_fence);
+out_validate:
+	if (req->nr_buffers)
+		validate_fini(&pb_data->op, fence, bo);
+out_pb_data:
+	kfree(pb_data);
+out_push_bo:
 	u_free(push);
+	u_free(bo);
 
 	return nouveau_abi16_put(abi16, ret);
 }
@@ -862,6 +1454,8 @@ nouveau_gem_ioctl_pushbuf(struct drm_device *dev, void *data,
 
 	if (unlikely(!abi16))
 		return -ENOMEM;
+
+	nouveau_vm_map_deferred(cli->vm);
 
 	list_for_each_entry(temp, &abi16->channels, head) {
 		if (temp->chan->object->handle == (NVDRM_CHAN | req->channel)) {
@@ -929,10 +1523,11 @@ nouveau_gem_ioctl_pushbuf(struct drm_device *dev, void *data,
 		ret = nouveau_gem_pushbuf_reloc_apply(cli, req, bo);
 		if (ret) {
 			NV_PRINTK(error, cli, "reloc apply: %d\n", ret);
-			goto out;
+			goto out_no_lock;
 		}
 	}
 
+	mutex_lock(&chan->fifo_lock);
 	if (chan->dma.ib_max) {
 		ret = nouveau_dma_wait(chan, req->nr_push + 1, 16);
 		if (ret) {
@@ -1005,10 +1600,12 @@ nouveau_gem_ioctl_pushbuf(struct drm_device *dev, void *data,
 	if (ret) {
 		NV_PRINTK(error, cli, "error fencing pushbuf: %d\n", ret);
 		WIND_RING(chan);
-		goto out;
 	}
 
 out:
+	mutex_unlock(&chan->fifo_lock);
+
+out_no_lock:
 	validate_fini(&op, fence, bo);
 	nouveau_fence_unref(&fence);
 
@@ -1029,6 +1626,35 @@ out_next:
 			      (chan->push.vma.offset + ((chan->dma.cur + 2) << 2));
 		req->suffix1 = 0x00000000;
 	}
+
+	return nouveau_abi16_put(abi16, ret);
+}
+
+int
+nouveau_gem_ioctl_set_error_notifier(struct drm_device *dev, void *data,
+                            struct drm_file *file_priv)
+{
+	struct nouveau_abi16 *abi16 = nouveau_abi16_get(file_priv, dev);
+	struct drm_nouveau_gem_set_error_notifier *req = data;
+	struct nouveau_abi16_chan *abi16_ch;
+	struct nouveau_channel *chan = NULL;
+	int ret = 0;
+
+	if (unlikely(!abi16))
+		return -ENOMEM;
+
+	list_for_each_entry(abi16_ch, &abi16->channels, head) {
+		if (abi16_ch->chan->object->handle
+				== (NVDRM_CHAN | req->channel)) {
+			chan = abi16_ch->chan;
+			break;
+		}
+	}
+	if (!chan)
+		return nouveau_abi16_put(abi16, -ENOENT);
+
+	ret = nouveau_channel_init_error_notifier(chan, file_priv,
+			req->buffer, req->offset);
 
 	return nouveau_abi16_put(abi16, ret);
 }
@@ -1062,6 +1688,8 @@ nouveau_gem_ioctl_cpu_prep(struct drm_device *dev, void *data,
 		else
 			ret = lret;
 	}
+
+	nouveau_bo_l2_flush(nvbo);
 	nouveau_bo_sync_for_cpu(nvbo);
 	drm_gem_object_unreference_unlocked(gem);
 
@@ -1082,6 +1710,7 @@ nouveau_gem_ioctl_cpu_fini(struct drm_device *dev, void *data,
 	nvbo = nouveau_gem_object(gem);
 
 	nouveau_bo_sync_for_device(nvbo);
+	nouveau_bo_l2_invalidate(nvbo);
 	drm_gem_object_unreference_unlocked(gem);
 	return 0;
 }
@@ -1103,3 +1732,271 @@ nouveau_gem_ioctl_info(struct drm_device *dev, void *data,
 	return ret;
 }
 
+int
+nouveau_gem_ioctl_as_alloc(struct drm_device *dev, void *data,
+			   struct drm_file *file_priv)
+{
+	struct nouveau_abi16 *abi16 = nouveau_abi16_get(file_priv, dev);
+	struct nouveau_cli *cli = nouveau_cli(file_priv);
+	struct drm_nouveau_gem_as_alloc *req = data;
+	u32 page_shift;
+	u64 align;
+	int ret = 0;
+
+	if (unlikely(!abi16))
+		return -ENOMEM;
+
+	/* Check for NPOT page size. */
+	page_shift = ffs(req->page_size) - 1;
+	if (req->page_size != (1 << page_shift))
+		return nouveau_abi16_put(abi16, -EINVAL);
+
+	/*
+	 * Make sure requested address meets alignment requirements.
+	 * Also handles the "don't care" address of 0.
+	 */
+	align = max_t(uint64_t, 1 << page_shift, req->align);
+	if (!IS_ALIGNED(req->address, align))
+		return nouveau_abi16_put(abi16, -EINVAL);
+
+	ret = nvkm_vm_as_alloc(cli->vm, align, req->pages * req->page_size,
+			       page_shift, &req->address,
+			       req->flags & NOUVEAU_GEM_AS_SPARSE);
+
+	return nouveau_abi16_put(abi16, ret);
+}
+
+int
+nouveau_gem_ioctl_as_free(struct drm_device *dev, void *data,
+			  struct drm_file *file_priv)
+{
+	struct nouveau_abi16 *abi16 = nouveau_abi16_get(file_priv, dev);
+	struct nouveau_cli *cli = nouveau_cli(file_priv);
+	struct nouveau_drm *drm = nouveau_drm(dev);
+	struct drm_nouveau_gem_as_free *req = data;
+	int ret = 0;
+
+	if (unlikely(!abi16))
+		return -ENOMEM;
+
+	flush_workqueue(drm->gem_unmap_wq);
+
+	ret = nvkm_vm_as_free(cli->vm, req->address);
+
+	return nouveau_abi16_put(abi16, ret);
+}
+
+int
+nouveau_gem_ioctl_map(struct drm_device *dev, void *data,
+		      struct drm_file *file_priv)
+{
+	struct nouveau_drm *drm = nouveau_drm(dev);
+	struct nouveau_cli *cli = nouveau_cli(file_priv);
+	struct nvkm_fb *pfb = nvxx_fb(&drm->device);
+	struct drm_nouveau_gem_map *req = data;
+	struct drm_gem_object *gem;
+	struct nouveau_bo *nvbo;
+	struct nvkm_vma *vma;
+	unsigned old_page_shift;
+	bool gpu_cacheable = !(req->domain & NOUVEAU_GEM_DOMAIN_COHERENT);
+	struct nvkm_mem *mem;
+	struct nvkm_as *as;
+	int ret = 0;
+	u32 memtype = 0x0;
+
+	if (!pfb->memtype_valid(pfb, req->tile_flags)) {
+		NV_PRINTK(error, cli, "bad memtype: 0x%08x\n", req->tile_flags);
+		return -EINVAL;
+	}
+
+	gem = drm_gem_object_lookup(dev, file_priv, req->handle);
+	if (!gem)
+		return -ENOENT;
+
+	nvbo = nouveau_gem_object(gem);
+
+	ret = ttm_bo_reserve(&nvbo->bo, false, false, false, NULL);
+	if (ret)
+		return ret;
+
+	old_page_shift = nvbo->page_shift;
+
+	/*
+	 * Does this mapping already exist?  If so, we're done.  Note that
+	 * we are keeping the gem object reference.
+	 */
+	vma = nouveau_bo_subvma_find(nvbo, cli->vm, req->offset,
+				     req->delta, req->length);
+	if (vma) {
+		vma->refcount++;
+		req->offset = vma->offset;
+		ttm_bo_unreserve(&nvbo->bo);
+		return ret;
+	}
+
+	/*
+	 * Only need to check for address space allocation if this is a fixed
+	 * address mapping.
+	 */
+	if (req->offset) {
+		/*
+		 * If this offset falls within an address space allocation,
+		 * then honor the address space allocation's alignment request
+		 * (as->align_shift).  This may result in changing the nvbo to
+		 * map with small page size when previously it was mapped with
+		 * large page size.
+		 *
+		 * Note that if the nvbo was originally mapped with small page
+		 * size (if, for example, its size was not a multiple of large
+		 * page size), we cannot just promote to large page size.
+		 */
+		as = nvkm_vm_find_as(cli->vm, req->offset);
+		if (as)
+			nvbo->page_shift = min(nvbo->page_shift,
+					       as->align_shift);
+	}
+
+	/* Make our new vma. */
+	vma = kzalloc(sizeof(*vma), GFP_KERNEL);
+	if (!vma) {
+		ret = -ENOMEM;
+		goto error;
+	}
+
+	mem = nvbo->bo.mem.mm_node;
+	memtype = (req->tile_flags >> 8) & 0xff;
+
+	/*
+	 * Only update nvbo and memory node for the whole buffer.  If this
+	 * is for a partial mapping, we update the cached status in the vma
+	 * instead.
+	 */
+	if (req->length == (mem->size << PAGE_SHIFT)) {
+		nvbo->tile_mode = req->tile_mode;
+		nvbo->tile_flags = req->tile_flags;
+		mem->memtype = memtype;
+		nvbo->gpu_cacheable = gpu_cacheable;
+		mem->cached = nvbo->gpu_cacheable;
+		vma->cached = NVKM_VMA_CACHETYPE_INHERIT_FROM_MEM;
+	} else {
+		vma->cached = gpu_cacheable ? NVKM_VMA_CACHETYPE_CACHED :
+			NVKM_VMA_CACHETYPE_NONCACHED;
+	}
+
+
+	if (gem->import_attach && !mem->tag) {
+		ret = nouveau_gem_init_tags(drm, nvbo, &memtype);
+		if (ret)
+			NV_PRINTK(error, cli, "failed to allocate tagline\n");
+	}
+
+	ret = nouveau_bo_subvma_add(nvbo, cli->vm, vma, req->offset,
+				    req->delta, req->length, memtype,
+				    true);
+	if (!ret)
+		goto success;
+
+	/*
+	 * We could have failed if there is an unmap pending for a given
+	 * address, and we ask for that address again, so flush the pending
+	 * unmaps and try again.
+	 */
+	flush_workqueue(drm->gem_unmap_wq);
+	ret = nouveau_bo_subvma_add(nvbo, cli->vm, vma, req->offset,
+				    req->delta, req->length, memtype,
+				    true);
+	if (ret)
+		goto error;
+
+success:
+	/*
+	 * If input offset was zero, we'll get an arbitrary address back
+	 * from nouveau_bo_subvma_add(), so report that back up the stack.
+	 */
+	req->offset = vma->offset;
+
+	/*
+	 * On success, we delete the old vma, and hang on to the gem object
+	 * reference so that while this mapping exists, we don't free the bo.
+	 *
+	 * Do we still have the start of nvbo implicit mapping in place?  If
+	 * so, get rid of it.
+	 */
+	vma = nouveau_bo_vma_find(nvbo, cli->vm);
+	if (vma) {
+		nouveau_cancel_defer_vm_map(vma, nvbo);
+		/*
+		 * Calling nouveau_bo_subvma_del instead of nouveau_bo_vma_del to
+		 * reflect the fact that we're changing the bo's vma_list.
+		 */
+		nouveau_bo_subvma_del(nvbo, vma);
+		kfree(vma);
+	}
+
+	ttm_bo_unreserve(&nvbo->bo);
+
+	return ret;
+
+error:
+	/* On failure, give up the gem object reference, delete the new vma. */
+	kfree(vma);
+	ttm_bo_unreserve(&nvbo->bo);
+	drm_gem_object_unreference_unlocked(gem);
+
+	return ret;
+}
+
+int
+nouveau_gem_ioctl_unmap(struct drm_device *dev, void *data,
+			struct drm_file *file_priv)
+{
+	struct nouveau_drm *drm = nouveau_drm(dev);
+	struct nouveau_cli *cli = nouveau_cli(file_priv);
+	struct drm_nouveau_gem_unmap *req = data;
+	struct drm_gem_object *gem;
+	struct nouveau_bo *nvbo;
+	struct nvkm_vma *vma;
+	int ret = 0;
+
+	gem = drm_gem_object_lookup(dev, file_priv, req->handle);
+	if (!gem)
+		return -ENOENT;
+
+	nvbo = nouveau_gem_object(gem);
+
+	ret = ttm_bo_reserve(&nvbo->bo, false, false, false, NULL);
+	if (ret)
+		return ret;
+
+	vma = nouveau_bo_subvma_find_offset(nvbo, cli->vm, req->offset);
+	if (!vma) {
+		ret = -ENOENT;
+		goto error;
+	}
+
+	if (--vma->refcount == 0) {
+		struct nvkm_as *as = vma->as;
+
+		nouveau_gem_object_unmap(nvbo, vma);
+		/*
+		 * If this vma is part of an address space allocation
+		 * that has sparse textures turned on, we can't defer
+		 * the unmap.  Easiest way to do that is to just flush
+		 * the unmap queue.
+		 */
+		if (as && as->sparse)
+			flush_workqueue(drm->gem_unmap_wq);
+	}
+
+	/* Release the reference we kept from the map operation. */
+	drm_gem_object_unreference_unlocked(gem);
+
+error:
+	/*
+	 * Finally, in any case, release the reference acquired by this
+	 * function's call to drm_gem_object_lookup().
+	 */
+	ttm_bo_unreserve(&nvbo->bo);
+	drm_gem_object_unreference_unlocked(gem);
+	return ret;
+}

@@ -59,7 +59,7 @@ static LIST_HEAD(wakeup_sources);
 
 static DECLARE_WAIT_QUEUE_HEAD(wakeup_count_wait_queue);
 
-static enum wakeup_type wakeup_source_type;
+static enum pm_wakeup_type wakeup_source_type;
 
 static struct platform_wakeup_source_ops *platform_wakeup_ops;
 
@@ -293,7 +293,7 @@ EXPORT_SYMBOL_GPL(device_wakeup_disable);
  * Sets the wakeup type to user, automatic, unknown, or invalid. The default
  * type for a device is unknown. Device must be able to wake the system.
  */
-int device_set_wakeup_type(struct device *dev, enum wakeup_type type)
+int device_set_wakeup_type(struct device *dev, enum pm_wakeup_type type)
 {
 	if (!dev->power.can_wakeup)
 		return -EINVAL;
@@ -438,6 +438,18 @@ static void wakeup_source_activate(struct wakeup_source *ws)
 	 * out of PM_SUSPEND_FREEZE state
 	 */
 	freeze_wake();
+
+	/*
+	 * only set the wakeup_type if we've suspended yet (wakeup_source_type
+	 * is not WAKEUP_INVALID). Otherwise, we want to report WAKEUP_USER if
+	 * we see any user wakeups, even if the most recent or first wakeup is
+	 * WAKEUP_UNKNOWN or WAKEUP_AUTOMATIC.
+	 */
+	if (wakeup_source_type != WAKEUP_INVALID &&
+	    ws->dev &&
+	    ws->dev->power.wakeup_source_type != WAKEUP_UNKNOWN &&
+	    wakeup_source_type != WAKEUP_USER)
+		wakeup_source_type = ws->dev->power.wakeup_source_type;
 
 	ws->active = true;
 	ws->active_count++;
@@ -809,6 +821,11 @@ void pm_wakeup_clear(void)
 	pm_abort_suspend = false;
 }
 
+void pm_set_wakeup_type(enum pm_wakeup_type type)
+{
+	wakeup_source_type = type;
+}
+
 /**
  * pm_get_wakeup_count - Read the number of registered wakeup events.
  * @count: Address to store the value at.
@@ -989,8 +1006,6 @@ static int __maybe_unused wakeup_find_source(struct device *dev)
 	struct wakeup_source *ws;
 	void *plat_data;
 
-	wakeup_source_type = WAKEUP_UNKNOWN;
-
 	if (!platform_wakeup_ops || !platform_wakeup_ops->get ||
 	    !platform_wakeup_ops->put || !platform_wakeup_ops->match)
 		return 0;
@@ -1022,10 +1037,12 @@ out:
 }
 
 /**
- * pm_get_wakeup_source_type - return the wakeup source type that woke the
- * system. Returns WAKEUP_INVALID if there was no system wakeup yet.
+ * pm_get_wakeup_source_type - return the highest level wakeup type since the
+ * system woke up.
+ *
+ * USER > AUTOMATIC > UNKNOWN
  */
-enum wakeup_type pm_get_wakeup_source_type(void)
+enum pm_wakeup_type pm_get_wakeup_source_type(void)
 {
 	return wakeup_source_type;
 }
@@ -1097,8 +1114,10 @@ static int __init wakeup_platform_driver_init(void)
 	}
 
 	ret = platform_device_register(&wakeup_source_device);
-	if (unlikely(ret))
+	if (unlikely(ret)) {
 		pr_warn("Unable to register wakeup source device\n");
+		return ret;
+	}
 
 	return ret;
 }

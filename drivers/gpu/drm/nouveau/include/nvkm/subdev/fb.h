@@ -35,6 +35,7 @@ struct nvkm_mem {
 	u64 offset;
 	u64 size;
 	struct sg_table *sg;
+	u8 cached;
 };
 
 struct nvkm_fb_tile {
@@ -65,6 +66,8 @@ struct nvkm_fb {
 		void (*fini)(struct nvkm_fb *, int i, struct nvkm_fb_tile *);
 		void (*prog)(struct nvkm_fb *, int i, struct nvkm_fb_tile *);
 	} tile;
+
+	u32 ctag_granularity;
 };
 
 static inline struct nvkm_fb *
@@ -102,6 +105,7 @@ extern struct nvkm_oclass *gf100_fb_oclass;
 extern struct nvkm_oclass *gk104_fb_oclass;
 extern struct nvkm_oclass *gk20a_fb_oclass;
 extern struct nvkm_oclass *gm107_fb_oclass;
+extern struct nvkm_oclass *gm20b_fb_oclass;
 
 #include <subdev/bios.h>
 #include <subdev/bios/ramcfg.h>

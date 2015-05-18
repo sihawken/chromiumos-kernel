@@ -675,6 +675,7 @@ EXPORT_SYMBOL(input_close_device);
  */
 static void input_dev_release_keys(struct input_dev *dev)
 {
+	bool need_sync = false;
 	int code;
 
 	if (is_event_supported(EV_KEY, dev->evbit, EV_MAX)) {
@@ -682,9 +683,11 @@ static void input_dev_release_keys(struct input_dev *dev)
 			if (is_event_supported(code, dev->keybit, KEY_MAX) &&
 			    __test_and_clear_bit(code, dev->key)) {
 				input_pass_event(dev, EV_KEY, code, 0);
+				need_sync = true;
 			}
 		}
-		input_pass_event(dev, EV_SYN, SYN_REPORT, 1);
+		if (need_sync)
+			input_pass_event(dev, EV_SYN, SYN_REPORT, 1);
 	}
 }
 
@@ -1729,8 +1732,10 @@ static int input_inhibit(struct input_dev *dev)
 			goto out;
 	}
 
+	spin_lock_irq(&dev->event_lock);
 	input_dev_release_keys(dev);
 	input_dev_toggle(dev, false);
+	spin_unlock_irq(&dev->event_lock);
 
 	dev->inhibited = true;
 
@@ -1748,12 +1753,16 @@ static int input_uninhibit(struct input_dev *dev)
 	if (!dev->inhibited)
 		goto out;
 
+	spin_lock_irq(&dev->event_lock);
 	input_dev_toggle(dev, true);
+	spin_unlock_irq(&dev->event_lock);
 
 	if (dev->uninhibit) {
 		rv = dev->uninhibit(dev);
 		if (rv != 0) {
+			spin_lock_irq(&dev->event_lock);
 			input_dev_toggle(dev, false);
+			spin_unlock_irq(&dev->event_lock);
 			goto out;
 		}
 	}

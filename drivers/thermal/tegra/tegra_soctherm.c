@@ -26,6 +26,7 @@
 #include <linux/of.h>
 #include <linux/platform_device.h>
 #include <linux/reset.h>
+#include <linux/sched.h>
 #include <linux/thermal.h>
 #include <linux/delay.h>
 #include <linux/interrupt.h>
@@ -406,6 +407,7 @@ struct soctherm_throttle {
 	u32 alarm_filter;
 	u8 cpu_throt_level;
 	u32 cpu_throt_depth;
+	u8 gpu_throt_level;
 	bool intr;
 };
 
@@ -442,8 +444,8 @@ struct tegra_thermctl_zone {
 	struct tegra_soctherm *tegra;
 	const struct tegra_tsensor_group *sensor_group;
 	struct thermal_zone_device *tz;
-	long cur_low_trip;
-	long cur_high_trip;
+	int cur_low_trip;
+	int cur_high_trip;
 };
 
 /**
@@ -566,7 +568,7 @@ static void enable_tsensor(struct tegra_soctherm *tegra,
  *
  * Return: temperature in millicelsius.
  */
-static long temp_convert(int cap, int a, int b)
+static int temp_convert(int cap, int a, int b)
 {
 	cap *= a;
 	cap >>= 10;
@@ -584,9 +586,9 @@ static long temp_convert(int cap, int a, int b)
  * H denotes an addition of 0.5 Celsius and N denotes negation
  * of the final value.
  */
-static long translate_temp(u16 val)
+static int translate_temp(u16 val)
 {
-	long t;
+	int t;
 
 	t = ((val & READBACK_VALUE_MASK) >> READBACK_VALUE_SHIFT) * 1000;
 	if (val & READBACK_ADD_HALF)
@@ -597,7 +599,7 @@ static long translate_temp(u16 val)
 	return t;
 }
 
-static int tegra_thermctl_get_temp(void *data, long *out_temp)
+static int tegra_thermctl_get_temp(void *data, int *out_temp)
 {
 	struct tegra_thermctl_zone *zone = data;
 	u32 val;
@@ -611,7 +613,7 @@ static int tegra_thermctl_get_temp(void *data, long *out_temp)
 	return 0;
 }
 
-static int tegra_thermctl_set_trips(void *data, long low, long high)
+static int tegra_thermctl_set_trips(void *data, int low, int high)
 {
 	struct tegra_thermctl_zone *zone = data;
 	u32 val;
@@ -627,11 +629,11 @@ static int tegra_thermctl_set_trips(void *data, long low, long high)
 
 	val = soctherm_readl(zone->tegra,
 			     zone->sensor_group->thermctl_lvl0_offset);
-	val |= REG_SET_MASK(val,
+	val = REG_SET_MASK(val,
 		zone->sensor_group->thermctl_lvl0_dn_thresh_mask, low);
-	val |= REG_SET_MASK(val,
+	val = REG_SET_MASK(val,
 		zone->sensor_group->thermctl_lvl0_up_thresh_mask, high);
-	val |= REG_SET(val, THERMCTL_LVL0_CPU0_EN, 1);
+	val = REG_SET(val, THERMCTL_LVL0_CPU0_EN, 1);
 
 	soctherm_writel(zone->tegra, val,
 	       zone->sensor_group->thermctl_lvl0_offset);
@@ -706,15 +708,18 @@ static irqreturn_t soctherm_thermal_isr_thread(int irq, void *dev_id)
 		st &= ~ex;
 		if (cp) {
 			tz = ts->therm_tzs[TEGRA124_SOCTHERM_SENSOR_CPU];
-			thermal_zone_device_update(tz);
+			thermal_zone_device_update(tz,
+					THERMAL_EVENT_UNSPECIFIED);
 		}
 		if (gp) {
 			tz = ts->therm_tzs[TEGRA124_SOCTHERM_SENSOR_GPU];
-			thermal_zone_device_update(tz);
+			thermal_zone_device_update(tz,
+					THERMAL_EVENT_UNSPECIFIED);
 		}
 		if (pl) {
 			tz = ts->therm_tzs[TEGRA124_SOCTHERM_SENSOR_PLLX];
-			thermal_zone_device_update(tz);
+			thermal_zone_device_update(tz,
+					THERMAL_EVENT_UNSPECIFIED);
 		}
 	}
 
@@ -822,27 +827,27 @@ static int soctherm_handle_alarm(struct tegra_soctherm *ts,
 
 	switch (alarm) {
 	case THROTTLE_OC1:
-		dev_warn(&pdev->dev,
+		dev_warn_ratelimited(&pdev->dev,
 			"soctherm: Successfully handled OC1 alarm\n");
 		/* add OC1 alarm handling code here */
 		rv = 0;
 		break;
 
 	case THROTTLE_OC2:
-		dev_warn(&pdev->dev,
+		dev_warn_ratelimited(&pdev->dev,
 			"soctherm: Successfully handled OC2 alarm\n");
 		/* TODO: add OC2 alarm handling code here */
 		rv = 0;
 		break;
 
 	case THROTTLE_OC3:
-		dev_warn(&pdev->dev,
+		dev_warn_ratelimited(&pdev->dev,
 			"soctherm: Unexpected OC3 alarm\n");
 		/* add OC3 alarm handling code here */
 		break;
 
 	case THROTTLE_OC4:
-		dev_warn(&pdev->dev,
+		dev_warn_ratelimited(&pdev->dev,
 			"soctherm: Successfully handled OC4 alarm\n");
 		/* TODO: add OC4 alarm handling code here */
 		rv = 0;
@@ -945,13 +950,13 @@ static irqreturn_t soctherm_edp_isr_thread(int irq, void *dev_id)
  *
  * Return: The precision adjusted capped temperature in millicelsius.
  */
-static int enforce_temp_range(struct device *dev, long trip_temp)
+static int enforce_temp_range(struct device *dev, int trip_temp)
 {
-	long temp;
+	int temp;
 
 	temp = clamp_val(trip_temp, min_low_temp, max_high_temp);
 	if (temp != trip_temp)
-		dev_info(dev, "soctherm: trip temp %ld forced to %ld\n",
+		dev_info(dev, "soctherm: trip temp %d forced to %d\n",
 			 trip_temp, temp);
 	return temp;
 }
@@ -1011,7 +1016,7 @@ static int thermtrip_clear(struct device *dev,
  */
 static int thermtrip_program(struct device *dev,
 			     const struct tegra_tsensor_group *sg,
-			     long trip_temp)
+			     int trip_temp)
 {
 	struct tegra_soctherm *ts = dev_get_drvdata(dev);
 	u32 r;
@@ -1170,7 +1175,7 @@ static int thermtrip_configure_from_dt(struct device *dev)
 }
 
 static inline void prog_hw_threshold(struct device *dev,
-				     long trip_temp,
+				     int trip_temp,
 				     const struct tegra_tsensor_group *sg,
 				     int throt)
 {
@@ -1205,7 +1210,7 @@ static inline void prog_hw_threshold(struct device *dev,
 
 static int throttrip_program(struct device *dev,
 			     const struct tegra_tsensor_group *sg,
-			     long trip_temp)
+			     int trip_temp)
 {
 	if (!dev || !sg)
 		return -EINVAL;
@@ -1390,6 +1395,15 @@ static void soctherm_init_throttle_data(struct platform_device *pdev)
 				st->cpu_throt_depth = val;
 		}
 
+		r = of_property_read_u32(dn_st, "gpu-throt-level", &val);
+		if (r) {
+			dev_info(dev,
+				 "throttle-cfg: %s: missing gpu_throt_level\n",
+				 name);
+			continue;
+		} else
+			st->gpu_throt_level = val;
+
 		if (!strcmp(name, throt_names[THROTTLE_LIGHT]) ||
 		    !strcmp(name, throt_names[THROTTLE_HEAVY])) {
 			st->intr = true;
@@ -1563,6 +1577,65 @@ static bool throttlectl_cpu_mn(struct tegra_soctherm *ts,
 }
 
 /**
+ * throttlectl_gpu_level_cfg() - programs GPU NV_THERM level config
+ * @level       the level of throttling
+ *
+ * This function pre-programs the GPU NV_THERM levels in terms of
+ * pre-configured "Low", "Medium" or "Heavy" throttle levels which are
+ * mapped to THROT_LEVEL_LOW, THROT_LEVEL_MED and THROT_LEVEL_HVY.
+ *
+ * Return: boolean true if HW was programmed
+ */
+static void throttlectl_gpu_level_cfg(struct tegra_soctherm *ts, int level)
+{
+	return; /* actually done in gpu driver */
+}
+
+/**
+ * throttlectl_gpu_level_select() - program GPU pulse skipper config
+ * @throt: soctherm_throttle_id describing the level of throttling
+ *
+ * This function programs soctherm's interface to GPU NV_THERM to select
+ * pre-configured "Low", "Medium" or "Heavy" throttle levels.
+ *
+ * Return: boolean true if HW was programmed, or false if the desired
+ * configuration is not supported.
+ */
+static bool throttlectl_gpu_level_select(struct tegra_soctherm *ts,
+					 enum soctherm_throttle_id throt)
+{
+	u32 r, throt_vect;
+
+	/* Denver:CCROC NV_THERM interface N:3 Mapping */
+	switch (ts->throttle[throt].gpu_throt_level) {
+	case TEGRA_SOCTHERM_THROT_LEVEL_LOW:
+		throt_vect = THROT_VECT_LOW;
+		break;
+	case TEGRA_SOCTHERM_THROT_LEVEL_MED:
+		throt_vect = THROT_VECT_MED;
+		break;
+	case TEGRA_SOCTHERM_THROT_LEVEL_HIGH:
+		throt_vect = THROT_VECT_HIGH;
+		break;
+	default:
+		throt_vect = THROT_VECT_NONE;
+		break;
+	}
+
+	r = soctherm_readl(ts, THROT_PSKIP_CTRL(throt, THROTTLE_DEV_GPU));
+	r = REG_SET(r, THROT_PSKIP_CTRL_ENABLE, 1);
+	r = REG_SET(r, THROT_PSKIP_CTRL_VECT_GPU, throt_vect);
+	soctherm_writel(ts, r, THROT_PSKIP_CTRL(throt, THROTTLE_DEV_GPU));
+
+	/* bypass sequencer in soc_therm as it is programmed in ccroc */
+	r = soctherm_readl(ts, THROT_PSKIP_RAMP(throt, THROTTLE_DEV_GPU));
+	r = REG_SET(r, THROT_PSKIP_RAMP_SEQ_BYPASS_MODE, 1);
+	soctherm_writel(ts, r, THROT_PSKIP_RAMP(throt, THROTTLE_DEV_GPU));
+
+	return true;
+}
+
+/**
  * soctherm_throttle_program() - programs pulse skippers' configuration
  * @throt	soctherm_throttle_id describing the level of throttling
  *
@@ -1586,9 +1659,7 @@ static void soctherm_throttle_program(struct tegra_soctherm *ts,
 	else
 		throttlectl_cpu_mn(ts, throt);
 
-	/* TODO:
 	throttlectl_gpu_level_select(ts, throt);
-	*/
 
 	r = REG_SET(0, THROT_PRIORITY_LITE_PRIO, st.priority);
 	soctherm_writel(ts, r, THROT_PRIORITY_CTRL(throt));
@@ -1641,9 +1712,12 @@ static int tegra_soctherm_hw_throttle(struct platform_device *pdev)
 	}
 
 	/*
-	 * configure low, med and heavy levels for GK20a NV_THERM
-	 * in GK20a driver
+	 * configure low, med and heavy levels for GPU NV_THERM
+	 * in GPU driver
 	 */
+	throttlectl_gpu_level_cfg(ts, TEGRA_SOCTHERM_THROT_LEVEL_LOW);
+	throttlectl_gpu_level_cfg(ts, TEGRA_SOCTHERM_THROT_LEVEL_MED);
+	throttlectl_gpu_level_cfg(ts, TEGRA_SOCTHERM_THROT_LEVEL_HIGH);
 
 	/* Thermal HW throttle programming */
 	for (i = 0; i < THROTTLE_SIZE; i++)
@@ -1932,6 +2006,7 @@ static int soctherm_oc_int_init(struct platform_device *pdev, int num_irqs)
 }
 
 #ifdef CONFIG_DEBUG_FS
+
 static int regs_show(struct seq_file *s, void *data)
 {
 	struct platform_device *pdev = s->private;
@@ -1970,7 +2045,7 @@ static int regs_show(struct seq_file *s, void *data)
 		state = REG_GET(r, TS_CPU0_STATUS1_TEMP_VALID);
 		seq_printf(s, "Temp(%d/", state);
 		state = REG_GET(r, TS_CPU0_STATUS1_TEMP);
-		seq_printf(s, "%ld) ", translate_temp(state));
+		seq_printf(s, "%d) ", translate_temp(state));
 
 		r = soctherm_readl(ts,
 				TS_TSENSE_REG_OFFSET(TS_CPU0_STATUS0, i));
@@ -1979,7 +2054,7 @@ static int regs_show(struct seq_file *s, void *data)
 		state = REG_GET(r, TS_CPU0_STATUS0_CAPTURE);
 		therm_a = (s16)(REG_GET_MASK(tsensors[i].calib, SENSOR_CONFIG2_THERMA_MASK));
 		therm_b = (s16)(REG_GET_MASK(tsensors[i].calib, SENSOR_CONFIG2_THERMB_MASK));
-		seq_printf(s, "%d) (Converted-temp(%ld) ", state, temp_convert(state, therm_a, therm_b));
+		seq_printf(s, "%d) (Converted-temp(%d) ", state, temp_convert(state, therm_a, therm_b));
 
 		r = soctherm_readl(ts,
 				TS_TSENSE_REG_OFFSET(TS_CPU0_CONFIG0, i));
@@ -2010,14 +2085,14 @@ static int regs_show(struct seq_file *s, void *data)
 
 	r = soctherm_readl(ts, TS_TEMP1);
 	state = REG_GET(r, TS_TEMP1_CPU_TEMP);
-	seq_printf(s, "Temperatures: CPU(%ld) ", translate_temp(state));
+	seq_printf(s, "Temperatures: CPU(%d) ", translate_temp(state));
 	state = REG_GET(r, TS_TEMP1_GPU_TEMP);
-	seq_printf(s, " GPU(%ld) ", translate_temp(state));
+	seq_printf(s, " GPU(%d) ", translate_temp(state));
 	r = soctherm_readl(ts, TS_TEMP2);
 	state = REG_GET(r, TS_TEMP2_PLLX_TEMP);
-	seq_printf(s, " PLLX(%ld) ", translate_temp(state));
+	seq_printf(s, " PLLX(%d) ", translate_temp(state));
 	state = REG_GET(r, TS_TEMP2_MEM_TEMP);
-	seq_printf(s, " MEM(%ld)\n", translate_temp(state));
+	seq_printf(s, " MEM(%d)\n", translate_temp(state));
 
 	for (i = 0; tsensor_groups[i]; i++) {
 		seq_printf(s, "%s:\n", tsensor_groups[i]->name);
@@ -2164,7 +2239,7 @@ static int regs_show(struct seq_file *s, void *data)
 			}
 			if (j == THROTTLE_DEV_GPU) {
 				state = REG_GET(r, THROT_PSKIP_CTRL_VECT_GPU);
-				/* Mapping is hard-coded in gk20a:nv_therm */
+				/* Mapping is hard-coded in gpu:nv_therm */
 				if (state == THROT_VECT_HIGH) {
 					q = 87;
 					depth = "hi";
@@ -2274,7 +2349,7 @@ static int temp_log_show(struct seq_file *s, void *data)
 		}
 
 		state = REG_GET(r, TS_CPU0_STATUS1_TEMP);
-		seq_printf(s, "\t%ld", translate_temp(state));
+		seq_printf(s, "\t%d", translate_temp(state));
 	}
 	seq_puts(s, "\n");
 
@@ -2304,6 +2379,213 @@ static const struct file_operations temp_log_fops = {
 	.release	= single_release,
 };
 
+static int thermtrip_read(struct platform_device *pdev,
+			  const char *type, u32 *temp)
+{
+	struct tegra_soctherm *ts = platform_get_drvdata(pdev);
+	const struct tegra_tsensor_group *sg;
+	u32 state;
+	int r;
+
+	sg = find_sensor_group_by_name(ts, type);
+	if (!sg) {
+		dev_err(&pdev->dev, "Read %s thermtrip failed\n", type);
+		return -EINVAL;
+	}
+
+	r = soctherm_readl(ts, THERMTRIP);
+	state = REG_GET_MASK(r, sg->thermtrip_threshold_mask);
+	state *= ts->thresh_grain;
+	*temp = state;
+
+	return 0;
+}
+
+static int thermtrip_write(struct platform_device *pdev,
+			   const char *type, int temp)
+{
+	struct tegra_soctherm *ts = platform_get_drvdata(pdev);
+	const struct tegra_tsensor_group *sg;
+	int r;
+	u32 state;
+
+	sg = find_sensor_group_by_name(ts, type);
+	if (!sg)
+		return -EINVAL;
+
+	r = soctherm_readl(ts, THERMTRIP);
+	state = REG_GET_MASK(r, sg->thermtrip_enable_mask);
+	if (!state) {
+		dev_err(&pdev->dev, "%s thermtrip not enabled.\n", type);
+		return -EINVAL;
+	}
+
+	r = thermtrip_program(&pdev->dev, sg, temp);
+	if (r) {
+		dev_err(&pdev->dev, "Set %s thermtrip failed.\n", type);
+		return r;
+	}
+
+	return 0;
+}
+
+#define DEFINE_THERMTRIP_SIMPLE_ATTR(__name, __type)			\
+static int __name##_show(void *data, u64 *val)				\
+{									\
+	struct platform_device *pdev = data;				\
+	u32 temp;							\
+	int r;								\
+									\
+	r = thermtrip_read(pdev, __type, &temp);			\
+	if (r < 0)							\
+		return 0;						\
+	*val = temp;							\
+									\
+	return 0;							\
+}									\
+									\
+static int __name##_set(void *data, u64 val)				\
+{									\
+	struct platform_device *pdev = data;				\
+	int r;								\
+									\
+	r = thermtrip_write(pdev, __type, val);				\
+	if (r)								\
+		return r;						\
+	else								\
+		return 0;						\
+}									\
+DEFINE_SIMPLE_ATTRIBUTE(__name##_fops, __name##_show, __name##_set, "%lld\n")
+
+static int throttrip_read(struct platform_device *pdev,
+			  const char *type, s32 *temp)
+{
+	struct tegra_soctherm *ts = platform_get_drvdata(pdev);
+	const struct tegra_tsensor_group *sg;
+	s32 state, reg_off;
+	int r;
+
+	sg = find_sensor_group_by_name(ts, type);
+	if (!sg) {
+		dev_err(&pdev->dev, "Read %s hw throttle trip failed\n", type);
+		return -EINVAL;
+	}
+
+	reg_off = TS_THERM_REG_OFFSET(sg->thermctl_lvl0_offset, 2);
+	r = soctherm_readl(ts, reg_off);
+
+	state = REG_GET_MASK(r, sg->thermctl_lvl0_up_thresh_mask);
+	state = sign_extend32(state, sg->bptt - 1);
+	state *= ts->thresh_grain;
+	*temp = state;
+
+	return 0;
+}
+
+static int throttrip_write(struct platform_device *pdev,
+			   const char *type, int temp)
+{
+	struct tegra_soctherm *ts = platform_get_drvdata(pdev);
+	const struct tegra_tsensor_group *sg;
+
+	sg = find_sensor_group_by_name(ts, type);
+	if (!sg) {
+		dev_err(&pdev->dev, "Write %s hw throttle trip failed\n", type);
+		return -EINVAL;
+	}
+
+	prog_hw_threshold(&pdev->dev, temp, sg, THROTTLE_HEAVY);
+
+	return 0;
+}
+
+#define DEFINE_THROTTRIP_SIMPLE_ATTR(__name, __type)			\
+static int __name##_show(void *data, u64 *val)				\
+{									\
+	struct platform_device *pdev = data;				\
+	s32 temp;							\
+	int r;								\
+									\
+	r = throttrip_read(pdev, __type, &temp);			\
+	if (r < 0)							\
+		return r;						\
+	*val = temp;							\
+									\
+	return 0;							\
+}									\
+									\
+static int __name##_set(void *data, u64 val)				\
+{									\
+	struct platform_device *pdev = data;				\
+	int r;								\
+									\
+	r = throttrip_write(pdev, __type, val);				\
+	if (r)								\
+		return r;						\
+	else								\
+		return 0;						\
+}									\
+DEFINE_SIMPLE_ATTRIBUTE(__name##_fops, __name##_show, __name##_set, "%lld\n")
+
+DEFINE_THERMTRIP_SIMPLE_ATTR(cpu_thermtrip, "cpu");
+DEFINE_THERMTRIP_SIMPLE_ATTR(gpu_thermtrip, "gpu");
+DEFINE_THROTTRIP_SIMPLE_ATTR(cpu_throttrip, "cpu");
+DEFINE_THROTTRIP_SIMPLE_ATTR(gpu_throttrip, "gpu");
+
+/**
+ * soctherm_get_cpu_throt_state - read the current state of the CPU pulse skipper
+ *
+ * Determine the current state of the CPU thermal throttling pulse
+ * skipper. This works on T124 and T210 by comparing
+ * @dividend and @divisor with the current state of the hardware.
+ *
+ * For T132 switch to Denver:CCROC NV_THERM style status.  Does
+ * not currently work on T132.
+ *
+ * Return: throttle state, -ENOTSUPP on T13x.
+ *
+ */
+static int soctherm_get_cpu_throt_state(struct tegra_soctherm *ts)
+{
+	u16 m, n, dividend, division;
+	int r, depth;
+
+	if (ts->is_ccroc)
+		return -ENOTSUPP;
+
+	r = soctherm_readl(ts, CPU_PSKIP_STATUS);
+	if (!REG_GET(r, XPU_PSKIP_STATUS_ENABLED))
+		return 0;
+
+	m = REG_GET(r, XPU_PSKIP_STATUS_M);
+	n = REG_GET(r, XPU_PSKIP_STATUS_N);
+
+	depth = ts->throttle[THROTTLE_HEAVY].cpu_throt_depth;
+	dividend = THROT_DEPTH_DIVIDEND(depth);
+	division = 0xff;
+
+	if (m == dividend && n == division)
+		return 1;
+	else
+		return 0;
+}
+
+static int hw_throt_state_show(void *data, u64 *val)
+{
+	struct platform_device *pdev = data;
+	struct tegra_soctherm *ts = platform_get_drvdata(pdev);
+	int throt_state;
+
+	throt_state = soctherm_get_cpu_throt_state(ts);
+	if (throt_state < 0)
+		return throt_state;
+
+	*val = throt_state;
+	return 0;
+}
+DEFINE_SIMPLE_ATTRIBUTE(hw_throt_state_fops, hw_throt_state_show,
+			NULL, "%llu\n");
+
 static int soctherm_debug_init(struct platform_device *pdev)
 {
 	struct dentry *tegra_soctherm_root;
@@ -2313,6 +2595,17 @@ static int soctherm_debug_init(struct platform_device *pdev)
 			    pdev, &regs_fops);
 	debugfs_create_file("temp_log", 0644, tegra_soctherm_root,
 			    pdev, &temp_log_fops);
+	debugfs_create_file("cpu_thermtrip", S_IRUGO | S_IWUSR,
+			   tegra_soctherm_root, pdev, &cpu_thermtrip_fops);
+	debugfs_create_file("gpu_thermtrip", S_IRUGO | S_IWUSR,
+			   tegra_soctherm_root, pdev, &gpu_thermtrip_fops);
+	debugfs_create_file("cpu_throttrip", S_IRUGO | S_IWUSR,
+			   tegra_soctherm_root, pdev, &cpu_throttrip_fops);
+	debugfs_create_file("gpu_throttrip", S_IRUGO | S_IWUSR,
+			   tegra_soctherm_root, pdev, &gpu_throttrip_fops);
+	debugfs_create_file("hw_throt_state", S_IRUGO,
+			   tegra_soctherm_root, pdev, &hw_throt_state_fops);
+
 	return 0;
 }
 #else
@@ -2580,7 +2873,6 @@ int soctherm_suspend(struct device *dev)
 	soctherm_writel(tegra, (u32)-1, THERMCTL_INTR_DISABLE);
 	disable_irq(tegra->edp_irq);
 	disable_irq(tegra->thermal_irq);
-	soctherm_clk_enable(pdev, false);
 
 	return 0;
 }
@@ -2591,6 +2883,7 @@ int soctherm_resume(struct device *dev)
 	struct tegra_soctherm *tegra = platform_get_drvdata(pdev);
 	int err, i;
 
+	soctherm_clk_enable(pdev, false);
 	err = soctherm_init_platform_data(pdev);
 	if (err) {
 		dev_err(&pdev->dev,
@@ -2608,7 +2901,8 @@ int soctherm_resume(struct device *dev)
 						zone->cur_high_trip);
 
 		if (tegra->therm_tzs[i])
-			thermal_zone_device_update(tegra->therm_tzs[i]);
+			thermal_zone_device_update(tegra->therm_tzs[i],
+						THERMAL_EVENT_UNSPECIFIED);
 	}
 
 	enable_irq(tegra->thermal_irq);

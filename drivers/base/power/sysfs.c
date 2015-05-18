@@ -534,7 +534,7 @@ static ssize_t wakeup_type_store(struct device *dev,
 				struct device_attribute *attr,
 				const char *buf, size_t n)
 {
-	enum wakeup_type type;
+	enum pm_wakeup_type type;
 
 	if (sysfs_streq(unknown, buf))
 		type = WAKEUP_UNKNOWN;
@@ -838,6 +838,17 @@ int pm_qos_sysfs_add_flags(struct device *dev)
 void pm_qos_sysfs_remove_flags(struct device *dev)
 {
 	sysfs_unmerge_group(&dev->kobj, &pm_qos_flags_attr_group);
+}
+
+int pm_qos_sysfs_add_latency_tolerance(struct device *dev)
+{
+	return sysfs_merge_group(&dev->kobj,
+				 &pm_qos_latency_tolerance_attr_group);
+}
+
+void pm_qos_sysfs_remove_latency_tolerance(struct device *dev)
+{
+	sysfs_unmerge_group(&dev->kobj, &pm_qos_latency_tolerance_attr_group);
 }
 
 void rpm_sysfs_remove(struct device *dev)

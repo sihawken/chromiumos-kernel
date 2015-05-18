@@ -86,6 +86,16 @@ void arch_cpu_idle(void)
 	local_irq_enable();
 }
 
+void arch_cpu_idle_enter(void)
+{
+	idle_notifier_call_chain(IDLE_START);
+}
+
+void arch_cpu_idle_exit(void)
+{
+	idle_notifier_call_chain(IDLE_END);
+}
+
 #ifdef CONFIG_HOTPLUG_CPU
 void arch_cpu_idle_dead(void)
 {
@@ -436,7 +446,7 @@ unsigned long arch_align_stack(unsigned long sp)
 
 static unsigned long randomize_base(unsigned long base)
 {
-	unsigned long range_end = base + (STACK_RND_MASK << PAGE_SHIFT) + 1;
+	unsigned long range_end = base +  0x02000000;
 	return randomize_range(base, range_end, 0) ? : base;
 }
 

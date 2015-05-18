@@ -98,6 +98,14 @@ config INTEL_IOP_ADMA
 	help
 	  Enable support for the Intel(R) IOP Series RAID engines.
 
+config IDMA64
+	tristate "Intel integrated DMA 64-bit support"
+	select DMA_ENGINE
+	select DMA_VIRTUAL_CHANNELS
+	help
+	  Enable DMA support for Intel Low Power Subsystem such as found on
+	  Intel Skylake PCH.
+
 source "drivers/dma/dw/Kconfig"
 
 config AT_HDMAC
@@ -174,6 +182,17 @@ config TEGRA20_APB_DMA
 	  I2C etc which is in APB bus.
 	  This DMA controller transfers data from memory to peripheral fifo
 	  or vice versa. It does not support memory to memory data transfer.
+
+config TEGRA210_ADMA
+	bool "NVIDIA Tegra210 ADMA support"
+	depends on ARCH_TEGRA && ARCH_TEGRA_APE && TEGRA_APE_AGIC
+	select DMA_ENGINE
+	help
+	  Support for the NVIDIA Tegra210 ADMA controller driver. The
+	  DMA controller is having multiple DMA channel and it configured
+	  for audio.This DMA controller transfers data from  memory to
+	  peripheral fifo or vice versa. It does not support memory to
+	  memory data transfer.
 
 config S3C24XX_DMAC
 	tristate "Samsung S3C24XX DMA support"
@@ -448,13 +467,6 @@ config DMATEST
 config DMA_ENGINE_RAID
 	bool
 
-config QCOM_BAM_DMA
-	tristate "QCOM BAM DMA support"
-	depends on ARCH_QCOM || (COMPILE_TEST && OF && ARM)
-	select DMA_ENGINE
-	select DMA_VIRTUAL_CHANNELS
-	---help---
-	  Enable support for the QCOM BAM DMA controller.  This controller
-	  provides DMA capabilities for a variety of on-chip devices.
+source "drivers/dma/qcom/Kconfig"
 
 endif

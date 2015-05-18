@@ -35,9 +35,16 @@ struct platform_driver;
 struct nouveau_platform_gpu {
 	struct reset_control *rst;
 	struct clk *clk;
+	struct clk *clk_ref;
 	struct clk *clk_pwr;
+	struct clk *clk_emc;
+	struct clk *clk_fuse;
 
 	struct regulator *vdd;
+
+	struct tegra_mc *mc;
+	unsigned int swgroup;
+	const struct tegra_mc_flush *mc_flush;
 
 	struct {
 		/*
@@ -53,6 +60,9 @@ struct nouveau_platform_gpu {
 		struct nvkm_mm *mm;
 		struct iommu_domain *domain;
 		unsigned long pgshift;
+
+		/* Bit number that enables IOMMU translation */
+		unsigned long translation_enable_bit;
 	} iommu;
 };
 
@@ -61,7 +71,17 @@ struct nouveau_platform_device {
 
 	struct nouveau_platform_gpu *gpu;
 
-	int gpu_speedo;
+	int gpu_speedo_id;
+	int gpu_speedo_value;
+};
+
+/*
+ * struct nouveau_platform_data - SoC specific data
+ *
+ * @phys_addr_bit_num: the physical address bits number of SoC
+ */
+struct nouveau_platform_data {
+	int phys_addr_bits_num;
 };
 
 #define nv_device_to_platform(d)                                               \

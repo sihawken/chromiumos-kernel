@@ -18,6 +18,7 @@
  * Power supply driver for ChromeOS EC based USB PD Charger.
  */
 
+#include <linux/fs.h>
 #include <linux/ktime.h>
 #include <linux/module.h>
 #include <linux/mfd/cros_ec.h>
@@ -25,12 +26,6 @@
 #include <linux/platform_device.h>
 #include <linux/power_supply.h>
 #include <linux/rtc.h>
-
-/*
- * TODO: hack alert! Move cros_ec_dev out of here to
- * include/mfd/cros_ec_dev.h.
- */
-#include "../mfd/cros_ec_dev.h"
 
 #define CROS_USB_PD_MAX_PORTS		8
 #define CROS_USB_PD_MAX_LOG_ENTRIES	30
@@ -45,6 +40,7 @@
 
 #define CHARGER_DIR_NAME		"CROS_USB_PD_CHARGER%d"
 #define CHARGER_DIR_NAME_LENGTH		sizeof(CHARGER_DIR_NAME)
+#define DRV_NAME "cros-usb-pd-charger"
 
 #define MANUFACTURER_MODEL_LENGTH	32
 
@@ -74,6 +70,8 @@ struct charger_data {
 	struct port_data *ports[CROS_USB_PD_MAX_PORTS];
 	struct delayed_work log_work;
 	struct workqueue_struct *log_workqueue;
+	struct notifier_block notifier;
+	bool suspended;
 };
 
 #define EC_MAX_IN_SIZE EC_PROTO2_MAX_REQUEST_SIZE
@@ -92,13 +90,19 @@ static enum power_supply_property cros_usb_pd_charger_props[] = {
 	POWER_SUPPLY_PROP_MANUFACTURER,
 };
 
-int ec_command(struct charger_data *charger, int command,
-	       uint8_t *outdata, int outsize, uint8_t *indata, int insize)
+/* Current external voltage/current limit in mV/mA. Default to none. */
+static uint16_t ext_voltage_lim = EC_POWER_LIMIT_NONE;
+static uint16_t ext_current_lim = EC_POWER_LIMIT_NONE;
+
+static int ec_command(struct charger_data *charger, int version, int command,
+		      uint8_t *outdata, int outsize, uint8_t *indata,
+		      int insize)
 {
 	struct cros_ec_device *ec_device = charger->ec_device;
 	struct cros_ec_dev *ec_dev = charger->ec_dev;
 	struct cros_ec_command msg = {0};
 
+	msg.version = version;
 	msg.command = ec_dev->cmd_offset + command;
 	msg.outdata = outdata;
 	msg.outsize = outsize;
@@ -116,7 +120,7 @@ static int set_ec_usb_pd_override_ports(struct charger_data *charger,
 
 	req.override_port = port_num;
 
-	ret = ec_command(charger, EC_CMD_PD_CHARGE_PORT_OVERRIDE,
+	ret = ec_command(charger, 0, EC_CMD_PD_CHARGE_PORT_OVERRIDE,
 			 (uint8_t *)&req, sizeof(req),
 			 NULL, 0);
 	if (ret < 0) {
@@ -135,7 +139,7 @@ static int get_ec_num_ports(struct charger_data *charger, int *num_ports)
 	int ret;
 
 	*num_ports = 0;
-	ret = ec_command(charger, EC_CMD_USB_PD_PORTS,
+	ret = ec_command(charger, 0, EC_CMD_USB_PD_PORTS,
 			 NULL, 0, ec_inbuf, EC_MAX_IN_SIZE);
 	if (ret < 0) {
 		dev_err(dev, "Unable to query PD ports (err:0x%x)\n", ret);
@@ -157,7 +161,7 @@ static int get_ec_usb_pd_discovery_info(struct port_data *port)
 
 	req.port = port->port_number;
 
-	ret = ec_command(charger, EC_CMD_USB_PD_DISCOVERY,
+	ret = ec_command(charger, 0, EC_CMD_USB_PD_DISCOVERY,
 			 (uint8_t *)&req, sizeof(req),
 			 (uint8_t *)&resp, sizeof(resp));
 	if (ret < 0) {
@@ -185,7 +189,7 @@ static int get_ec_usb_pd_power_info(struct port_data *port)
 	int ret, last_psy_status, last_psy_type;
 
 	req.port = port->port_number;
-	ret = ec_command(charger, EC_CMD_USB_PD_POWER_INFO,
+	ret = ec_command(charger, 0, EC_CMD_USB_PD_POWER_INFO,
 			 (uint8_t *)&req, sizeof(req),
 			 (uint8_t *)&resp, sizeof(resp));
 	if (ret < 0) {
@@ -223,44 +227,66 @@ static int get_ec_usb_pd_power_info(struct port_data *port)
 		break;
 	}
 
+	port->psy_voltage_max_design = resp.meas.voltage_max;
+	port->psy_voltage_now = resp.meas.voltage_now;
+	port->psy_current_max = resp.meas.current_max;
+	port->psy_power_max = resp.max_power;
+
 	switch (resp.type) {
-	case USB_CHG_TYPE_NONE:
-		port->psy_type = POWER_SUPPLY_TYPE_UNKNOWN;
-		break;
-	case USB_CHG_TYPE_PD:
-	case USB_CHG_TYPE_PROPRIETARY:
-	case USB_CHG_TYPE_C:
-	case USB_CHG_TYPE_BC12_DCP:
-	case USB_CHG_TYPE_BC12_CDP:
 	case USB_CHG_TYPE_BC12_SDP:
 	case USB_CHG_TYPE_VBUS:
-		/*
-		 * Report all type of USB chargers as POWER_SUPPLY_TYPE_USB to
-		 * keep userland low power charger detection logic simpler.
-		 */
 		port->psy_type = POWER_SUPPLY_TYPE_USB;
+		break;
+	case USB_CHG_TYPE_NONE:
+		/*
+		 * For dual-role devices when we are a source, the firmware
+		 * reports the type as NONE. Report such chargers as type
+		 * USB_PD_DRP.
+		 */
+		if (resp.role == USB_PD_PORT_POWER_SOURCE && resp.dualrole)
+			port->psy_type = POWER_SUPPLY_TYPE_USB_PD_DRP;
+		else
+			port->psy_type = POWER_SUPPLY_TYPE_USB;
+		break;
+	case USB_CHG_TYPE_OTHER:
+	case USB_CHG_TYPE_PROPRIETARY:
+		port->psy_type = POWER_SUPPLY_TYPE_APPLE_BRICK_ID;
+		break;
+	case USB_CHG_TYPE_C:
+		port->psy_type = POWER_SUPPLY_TYPE_USB_TYPE_C;
+		break;
+	case USB_CHG_TYPE_BC12_DCP:
+		port->psy_type = POWER_SUPPLY_TYPE_USB_DCP;
+		break;
+	case USB_CHG_TYPE_BC12_CDP:
+		port->psy_type = POWER_SUPPLY_TYPE_USB_CDP;
+		break;
+	case USB_CHG_TYPE_PD:
+		if (resp.dualrole)
+			port->psy_type = POWER_SUPPLY_TYPE_USB_PD_DRP;
+		else
+			port->psy_type = POWER_SUPPLY_TYPE_USB_PD;
 		break;
 	case USB_CHG_TYPE_UNKNOWN:
 		/*
 		 * While the EC is trying to determine the type of charger that
 		 * has been plugged in, it will report the charger type as
 		 * unknown. Treat this case as a dedicated charger since we
-		 * don't know any better just yet.
+		 * don't know any better just yet. Additionally since the power
+		 * capabilities are unknown, report the max current and voltage
+		 * as zero.
 		 */
 		port->psy_type = POWER_SUPPLY_TYPE_MAINS;
+		port->psy_voltage_max_design = 0;
+		port->psy_current_max = 0;
 		break;
 	default:
 		dev_err(dev, "Port %d: default case!\n",
 			port->port_number);
-		port->psy_type = POWER_SUPPLY_TYPE_UNKNOWN;
+		port->psy_type = POWER_SUPPLY_TYPE_USB;
 	}
 
 	port->psy.type = port->psy_type;
-
-	port->psy_voltage_max_design = resp.meas.voltage_max;
-	port->psy_voltage_now = resp.meas.voltage_now;
-	port->psy_current_max = resp.meas.current_max;
-	port->psy_power_max = resp.max_power;
 
 	dev_dbg(dev,
 		"Port %d: %s type=%d=vmax=%d vnow=%d cmax=%d clim=%d pmax=%d\n",
@@ -285,14 +311,14 @@ static int get_ec_usb_pd_power_info(struct port_data *port)
 	return 0;
 }
 
-static int get_ec_port_status(struct port_data *port)
+static int get_ec_port_status(struct port_data *port, bool ratelimit)
 {
 	int ret;
 
-	if (time_is_after_jiffies(
-			port->last_update + CROS_USB_PD_CACHE_UPDATE_DELAY)) {
+	if (ratelimit &&
+	    time_is_after_jiffies(port->last_update +
+				  CROS_USB_PD_CACHE_UPDATE_DELAY))
 		return 0;
-	}
 
 	ret = get_ec_usb_pd_power_info(port);
 	if (ret < 0)
@@ -313,7 +339,7 @@ static void cros_usb_pd_charger_power_changed(struct power_supply *psy)
 
 	dev_dbg(dev, "cros_usb_pd_charger_power_changed\n");
 	for (i = 0; i < charger->num_registered_psy; i++) {
-		get_ec_port_status(charger->ports[i]);
+		get_ec_port_status(charger->ports[i], false);
 	}
 }
 
@@ -324,12 +350,41 @@ static int cros_usb_pd_charger_get_prop(struct power_supply *psy,
 	struct port_data *port = container_of(psy, struct port_data, psy);
 	struct charger_data *charger = port->charger;
 	struct device *dev = charger->dev;
+	struct cros_ec_device *ec_device = charger->ec_device;
 	int ret;
 
-	ret = get_ec_port_status(port);
-	if (ret < 0) {
-		dev_err(dev, "Failed to get port status (err:0x%x)\n", ret);
-		return -EINVAL;
+
+	/* Only refresh ec_port_status for dynamic properties */
+	switch (psp) {
+	case POWER_SUPPLY_PROP_ONLINE:
+		/*
+		 * If mkbp_event_supported, then we can be assured that
+		 * the driver's state for the online property is consistent
+		 * with the hardware. However, if we aren't event driven,
+		 * the optimization before to skip an ec_port_status get
+		 * and only returned cached values of the online property will
+		 * cause a delay in detecting a cable attach until one of the
+		 * other properties are read.
+		 *
+		 * Allow an ec_port_status refresh for online property check
+		 * if we're not already online to check for plug events if
+		 * not mkbp_event_supported.
+		 */
+		if (ec_device->mkbp_event_supported || port->psy_online)
+			break;
+	case POWER_SUPPLY_PROP_CURRENT_MAX:
+	case POWER_SUPPLY_PROP_VOLTAGE_MAX_DESIGN:
+	case POWER_SUPPLY_PROP_VOLTAGE_NOW:
+	case POWER_SUPPLY_PROP_CHARGE_CONTROL_LIMIT_MAX:
+		ret = get_ec_port_status(port, true);
+		if (ret < 0) {
+			dev_err(dev, "Failed to get port status (err:0x%x)\n",
+				ret);
+			return -EINVAL;
+		}
+		break;
+	default:
+		break;
 	}
 
 	switch (psp) {
@@ -427,6 +482,7 @@ static void cros_usb_pd_print_log_entry(struct ec_response_pd_log *r,
 	struct usb_chg_measures *meas;
 	struct mcdp_info *minfo;
 	struct rtc_time rt;
+	s64 msecs;
 	int len = 0;
 	char buf[BUF_SIZE + 1];
 
@@ -495,10 +551,11 @@ static void cros_usb_pd_print_log_entry(struct ec_response_pd_log *r,
 		break;
 	}
 
-	pr_info("PDLOG %d/%02d/%02d %02d:%02d:%02d.%03d P%d %s\n",
+	msecs = ktime_to_ms(tstamp);
+	do_div(msecs, MSEC_PER_SEC);
+	pr_info("PDLOG %d/%02d/%02d %02d:%02d:%02d.%03lld P%d %s\n",
 		rt.tm_year + 1900, rt.tm_mon + 1, rt.tm_mday,
-		rt.tm_hour, rt.tm_min, rt.tm_sec,
-		(int)(ktime_to_ms(tstamp) % MSEC_PER_SEC),
+		rt.tm_hour, rt.tm_min, rt.tm_sec, msecs,
 		PD_LOG_PORT(r->size_port), buf);
 }
 
@@ -515,8 +572,13 @@ static void cros_usb_pd_log_check(struct work_struct *work)
 	int entries = 0;
 	ktime_t now;
 
+	if (charger->suspended) {
+		dev_dbg(dev, "Suspended...bailing out\n");
+		return;
+	}
+
 	while (entries++ < CROS_USB_PD_MAX_LOG_ENTRIES) {
-		ret = ec_command(charger, EC_CMD_PD_GET_LOG_ENTRY,
+		ret = ec_command(charger, 0, EC_CMD_PD_GET_LOG_ENTRY,
 				 NULL, 0, (uint8_t *)&u, sizeof(u));
 		now = ktime_get_real();
 		if (ret < 0) {
@@ -531,6 +593,27 @@ static void cros_usb_pd_log_check(struct work_struct *work)
 
 	queue_delayed_work(charger->log_workqueue, &charger->log_work,
 		CROS_USB_PD_LOG_UPDATE_DELAY);
+}
+
+static int cros_usb_pd_ec_event(struct notifier_block *nb,
+	unsigned long queued_during_suspend, void *_notify)
+{
+	struct charger_data *charger;
+	struct device *dev;
+	struct cros_ec_device *ec_device;
+	u32 host_event;
+
+	charger = container_of(nb, struct charger_data, notifier);
+	dev = charger->dev;
+	ec_device = charger->ec_device;
+
+	host_event = cros_ec_get_host_event(ec_device);
+	if (host_event & EC_HOST_EVENT_MASK(EC_HOST_EVENT_PD_MCU)) {
+		cros_usb_pd_charger_power_changed(&charger->ports[0]->psy);
+		return NOTIFY_OK;
+	} else {
+		return NOTIFY_DONE;
+	}
 }
 
 static char *charger_supplied_to[] = {"cros-usb_pd-charger"};
@@ -548,22 +631,20 @@ static int cros_usb_pd_charger_probe(struct platform_device *pd)
 
 	dev_dbg(dev, "cros_usb_pd_charger_probe\n");
 	if (!ec_dev) {
-		WARN(1, "%s: No EC dev found\n", dev_name(dev));
+		dev_err(dev, "No EC dev found\n");
 		return -EINVAL;
 	}
 
 	ec_device = ec_dev->ec_dev;
 	if (!ec_device) {
-		WARN(1, "%s: No EC device found\n", dev_name(dev));
+		dev_err(dev, "No EC device found.\n");
 		return -EINVAL;
 	}
 
 	charger = devm_kzalloc(dev, sizeof(struct charger_data),
 				    GFP_KERNEL);
-	if (!charger) {
-		dev_err(dev, "Failed to alloc charger. Failing probe.\n");
+	if (!charger)
 		return -ENOMEM;
-	}
 
 	charger->dev = dev;
 	charger->ec_dev = ec_dev;
@@ -598,7 +679,7 @@ static int cros_usb_pd_charger_probe(struct platform_device *pd)
 		psy->name = port->name;
 		psy->supplied_to = charger_supplied_to;
 		psy->num_supplicants = ARRAY_SIZE(charger_supplied_to);
-		psy->type = POWER_SUPPLY_TYPE_UNKNOWN;
+		psy->type = POWER_SUPPLY_TYPE_USB;
 		psy->get_property = cros_usb_pd_charger_get_prop;
 		psy->set_property = cros_usb_pd_charger_set_prop;
 		psy->property_is_writeable = cros_usb_pd_charger_is_writeable;
@@ -620,6 +701,15 @@ static int cros_usb_pd_charger_probe(struct platform_device *pd)
 		ret = -ENODEV;
 		dev_err(dev, "No power supplies registered\n");
 		goto fail;
+	}
+
+	if (ec_device->mkbp_event_supported) {
+		/* Get PD events from the EC */
+		charger->notifier.notifier_call = cros_usb_pd_ec_event;
+		ret = blocking_notifier_chain_register(&ec_device->event_notifier,
+						       &charger->notifier);
+		if (ret < 0)
+			dev_warn(dev, "failed to register notifier\n");
 	}
 
 	/* Retrieve PD event logs periodically */
@@ -681,6 +771,8 @@ static int cros_usb_pd_charger_resume(struct device *dev)
 	if (!charger)
 		return 0;
 
+	charger->suspended = false;
+
 	dev_dbg(dev, "cros_usb_pd_charger_resume: updating power supplies\n");
 	for (i = 0; i < charger->num_registered_psy; i++) {
 		power_supply_changed(&charger->ports[i]->psy);
@@ -697,18 +789,134 @@ static int cros_usb_pd_charger_suspend(struct device *dev)
 {
 	struct charger_data *charger = dev_get_drvdata(dev);
 
+	charger->suspended = true;
+
 	if (charger)
 		flush_delayed_work(&charger->log_work);
 	return 0;
 }
 #endif
 
+static int set_ec_ext_power_limit(struct cros_ec_dev *ec,
+				  uint16_t current_lim, uint16_t voltage_lim)
+{
+	struct ec_params_external_power_limit_v1 req;
+	int ret;
+	struct cros_ec_command msg = {0};
+
+	req.current_lim = current_lim;
+	req.voltage_lim = voltage_lim;
+
+	msg.version = 1;
+	msg.command = ec->cmd_offset + EC_CMD_EXTERNAL_POWER_LIMIT;
+	msg.outdata = (uint8_t *)&req;
+	msg.outsize = sizeof(req);
+	msg.indata = NULL;
+	msg.insize = 0;
+
+	ret = cros_ec_cmd_xfer_status(ec->ec_dev, &msg);
+	if (ret < 0) {
+		dev_warn(ec->dev,
+			 "External power limit command returned 0x%x\n",
+			 ret);
+		return -EINVAL;
+	}
+
+	return 0;
+}
+
+static ssize_t get_ec_ext_current_lim(struct device *dev,
+				      struct device_attribute *attr,
+				      char *buf)
+{
+	return scnprintf(buf, PAGE_SIZE, "%d\n", ext_current_lim);
+}
+
+static ssize_t set_ec_ext_current_lim(struct device *dev,
+				      struct device_attribute *attr,
+				      const char *buf, size_t count)
+{
+	int ret;
+	uint16_t tmp_val;
+	struct cros_ec_dev *ec = container_of(
+			dev, struct cros_ec_dev, class_dev);
+
+	if (kstrtou16(buf, 0, &tmp_val) < 0)
+		return -EINVAL;
+
+	ret = set_ec_ext_power_limit(ec, tmp_val, ext_voltage_lim);
+	if (ret < 0)
+		return ret;
+
+	ext_current_lim = tmp_val;
+	if (ext_current_lim == EC_POWER_LIMIT_NONE)
+		dev_info(ec->dev, "External current limit removed\n");
+	else
+		dev_info(ec->dev, "External current limit set to %dmA\n",
+			 ext_current_lim);
+
+	return count;
+}
+
+static ssize_t get_ec_ext_voltage_lim(struct device *dev,
+				      struct device_attribute *attr,
+				      char *buf)
+{
+	return scnprintf(buf, PAGE_SIZE, "%d\n", ext_voltage_lim);
+}
+
+static ssize_t set_ec_ext_voltage_lim(struct device *dev,
+				      struct device_attribute *attr,
+				      const char *buf, size_t count)
+{
+	int ret;
+	uint16_t tmp_val;
+
+	struct cros_ec_dev *ec = container_of(
+			dev, struct cros_ec_dev, class_dev);
+
+	if (kstrtou16(buf, 0, &tmp_val) < 0)
+		return -EINVAL;
+
+	ret = set_ec_ext_power_limit(ec, ext_current_lim, tmp_val);
+	if (ret < 0)
+		return ret;
+
+	ext_voltage_lim = tmp_val;
+	if (ext_voltage_lim == EC_POWER_LIMIT_NONE)
+		dev_info(ec->dev, "External voltage limit removed\n");
+	else
+		dev_info(ec->dev, "External voltage limit set to %dmV\n",
+			 ext_voltage_lim);
+
+	return count;
+}
+
+static DEVICE_ATTR(ext_current_lim, S_IWUSR | S_IWGRP | S_IRUGO,
+		   get_ec_ext_current_lim,
+		   set_ec_ext_current_lim);
+static DEVICE_ATTR(ext_voltage_lim, S_IWUSR | S_IWGRP | S_IRUGO,
+		   get_ec_ext_voltage_lim,
+		   set_ec_ext_voltage_lim);
+
+static struct attribute *__ext_power_cmds_attrs[] = {
+	&dev_attr_ext_current_lim.attr,
+	&dev_attr_ext_voltage_lim.attr,
+	NULL,
+};
+
+struct attribute_group cros_usb_pd_charger_attr_group = {
+	.name = "usb-pd-charger",
+	.attrs = __ext_power_cmds_attrs,
+};
+EXPORT_SYMBOL(cros_usb_pd_charger_attr_group);
+
 static SIMPLE_DEV_PM_OPS(cros_usb_pd_charger_pm_ops,
 	cros_usb_pd_charger_suspend, cros_usb_pd_charger_resume);
 
 static struct platform_driver cros_usb_pd_charger_driver = {
 	.driver = {
-		.name = "cros-usb-pd-charger",
+		.name = DRV_NAME,
 		.owner = THIS_MODULE,
 		.pm = &cros_usb_pd_charger_pm_ops,
 	},
@@ -720,4 +928,4 @@ module_platform_driver(cros_usb_pd_charger_driver);
 
 MODULE_LICENSE("GPL");
 MODULE_DESCRIPTION("Chrome USB PD charger");
-MODULE_ALIAS("power_supply:cros-usb-pd-charger");
+MODULE_ALIAS("platform:" DRV_NAME);

@@ -30,6 +30,8 @@
 #include <linux/dma-mapping.h>
 #include <linux/swiotlb.h>
 
+#include <subdev/ltc.h>
+
 #include "nouveau_drm.h"
 #include "nouveau_dma.h"
 #include "nouveau_fence.h"
@@ -136,10 +138,33 @@ nouveau_bo_del_ttm(struct ttm_buffer_object *bo)
 	struct nouveau_drm *drm = nouveau_bdev(bo->bdev);
 	struct drm_device *dev = drm->dev;
 	struct nouveau_bo *nvbo = nouveau_bo(bo);
+	struct nvkm_vma *vma;
 
 	if (unlikely(nvbo->gem.filp))
 		DRM_ERROR("bo %p still attached to GEM object\n", bo);
 	WARN_ON(nvbo->pin_refcnt > 0);
+
+	/*
+	 * Clean up any mappings that haven't been unmapped.  By the time
+	 * we get here, the gem refcount for the bo has necessarily dropped
+	 * to zero, which means we won't have any unmaps pending (since
+	 * nouveau_gem_object_unmap(), which schedules the deferred unmap,
+	 * grabs a gem reference and won't let it go until the deferred
+	 * unmap actually happens in gem_unmap_work().  So, any vmas that
+	 * are still in the list at this point are really leaked and can be
+	 * deleted safely.
+	 */
+	nouveau_bo_vma_list_lock(nvbo);
+	list_for_each_entry(vma, &nvbo->vma_list, head) {
+		DRM_INFO("Cleaning up leaked mapping offset 0x%llx\n",
+			 vma->offset);
+		if (vma->mapped)
+			nvkm_vm_unmap(vma);
+		nvkm_vm_put(vma);
+		kfree(vma);
+	}
+	nouveau_bo_vma_list_unlock(nvbo);
+
 	nv10_bo_put_tile_region(dev, nvbo->tile, NULL);
 	kfree(nvbo);
 }
@@ -182,7 +207,7 @@ int
 nouveau_bo_new(struct drm_device *dev, int size, int align,
 	       uint32_t flags, uint32_t tile_mode, uint32_t tile_flags,
 	       struct sg_table *sg, struct reservation_object *robj,
-	       struct nouveau_bo **pnvbo)
+	       struct nouveau_bo **pnvbo, bool unchanged_vma_list)
 {
 	struct nouveau_drm *drm = nouveau_drm(dev);
 	struct nouveau_bo *nvbo;
@@ -210,8 +235,11 @@ nouveau_bo_new(struct drm_device *dev, int size, int align,
 	INIT_LIST_HEAD(&nvbo->head);
 	INIT_LIST_HEAD(&nvbo->entry);
 	INIT_LIST_HEAD(&nvbo->vma_list);
+	mutex_init(&nvbo->vma_list_lock);
+	nvbo->vma_immutable = unchanged_vma_list;
 	nvbo->tile_mode = tile_mode;
 	nvbo->tile_flags = tile_flags;
+	nvbo->gpu_cacheable = !(flags & TTM_PL_FLAG_UNCACHED);
 	nvbo->bo.bdev = &drm->ttm.bdev;
 
 	if (!nv_device_is_cpu_coherent(nvxx_device(&drm->device)))
@@ -220,6 +248,11 @@ nouveau_bo_new(struct drm_device *dev, int size, int align,
 	nvbo->page_shift = 12;
 	if (drm->client.vm) {
 		if (!(flags & TTM_PL_FLAG_TT) && size > 256 * 1024)
+			nvbo->page_shift = drm->client.vm->mmu->lpg_shift;
+
+		if ((flags & TTM_PL_FLAG_TT) &&
+				drm->client.vm->mmu->iommu_capable &&
+				(size % (1 << drm->client.vm->mmu->lpg_shift)) == 0)
 			nvbo->page_shift = drm->client.vm->mmu->lpg_shift;
 	}
 
@@ -455,6 +488,30 @@ nouveau_bo_unmap(struct nouveau_bo *nvbo)
 		ttm_bo_kunmap(&nvbo->kmap);
 }
 
+void nouveau_bo_l2_invalidate(struct nouveau_bo *nvbo)
+{
+	struct ttm_tt *ttm = nvbo->bo.ttm;
+	struct nouveau_drm *drm = nouveau_bdev(ttm->bdev);
+	struct nvkm_ltc *ltc = nvkm_ltc(nvxx_device(&drm->device));
+
+	if (!nvbo->gpu_cacheable)
+		return;
+
+	ltc->invalidate(ltc);
+}
+
+void nouveau_bo_l2_flush(struct nouveau_bo *nvbo)
+{
+	struct ttm_tt *ttm = nvbo->bo.ttm;
+	struct nouveau_drm *drm = nouveau_bdev(ttm->bdev);
+	struct nvkm_ltc *ltc = nvkm_ltc(nvxx_device(&drm->device));
+
+	if (!nvbo->gpu_cacheable)
+		return;
+
+	ltc->flush(ltc);
+}
+
 void
 nouveau_bo_sync_for_device(struct nouveau_bo *nvbo)
 {
@@ -545,6 +602,20 @@ nouveau_bo_validate(struct nouveau_bo *nvbo, bool interruptible,
 	return 0;
 }
 
+void
+nouveau_bo_vma_list_lock(struct nouveau_bo *nvbo)
+{
+	if (!nvbo->vma_immutable)
+		mutex_lock(&nvbo->vma_list_lock);
+}
+
+void
+nouveau_bo_vma_list_unlock(struct nouveau_bo *nvbo)
+{
+	if (!nvbo->vma_immutable)
+		mutex_unlock(&nvbo->vma_list_lock);
+}
+
 static inline void *
 _nouveau_bo_mem_index(struct nouveau_bo *nvbo, unsigned index, void *mem, u8 sz)
 {
@@ -613,7 +684,7 @@ static struct ttm_tt *
 nouveau_ttm_tt_create(struct ttm_bo_device *bdev, unsigned long size,
 		      uint32_t page_flags, struct page *dummy_read)
 {
-#if __OS_HAS_AGP
+#if IS_ENABLED(CONFIG_AGP)
 	struct nouveau_drm *drm = nouveau_bdev(bdev);
 	struct drm_device *dev = drm->dev;
 
@@ -1075,12 +1146,12 @@ nouveau_bo_move_prep(struct nouveau_drm *drm, struct ttm_buffer_object *bo,
 	u64 size = (u64)mem->num_pages << PAGE_SHIFT;
 	int ret;
 
-	ret = nvkm_vm_get(drm->client.vm, size, old_node->page_shift,
+	ret = nvkm_vm_get(drm->client.vm, 0, size, old_node->page_shift,
 			  NV_MEM_ACCESS_RW, &old_node->vma[0]);
 	if (ret)
 		return ret;
 
-	ret = nvkm_vm_get(drm->client.vm, size, new_node->page_shift,
+	ret = nvkm_vm_get(drm->client.vm, 0, size, new_node->page_shift,
 			  NV_MEM_ACCESS_RW, &old_node->vma[1]);
 	if (ret) {
 		nvkm_vm_put(&old_node->vma[0]);
@@ -1102,6 +1173,12 @@ nouveau_bo_move_m2mf(struct ttm_buffer_object *bo, int evict, bool intr,
 	struct nouveau_fence *fence;
 	int ret;
 
+	/*
+	 * There is a possible race here.
+	 * The race is between this function and gem_unmap_work which runs in a wq.
+	 * TODO: add a lock protection later to avoid the race.
+	 */
+
 	/* create temporary vmas for the transfer and attach them to the
 	 * old nvkm_mem node, these will get cleaned up after ttm has
 	 * destroyed the ttm_mem_reg
@@ -1115,9 +1192,11 @@ nouveau_bo_move_m2mf(struct ttm_buffer_object *bo, int evict, bool intr,
 	mutex_lock_nested(&cli->mutex, SINGLE_DEPTH_NESTING);
 	ret = nouveau_bo_sync(nouveau_bo(bo), chan, true, intr);
 	if (ret == 0) {
+		mutex_lock(&chan->fifo_lock);
 		ret = drm->ttm.move(chan, bo, &bo->mem, new_mem);
 		if (ret == 0) {
 			ret = nouveau_fence_new(chan, false, &fence);
+			mutex_unlock(&chan->fifo_lock);
 			if (ret == 0) {
 				ret = ttm_bo_move_accel_cleanup(bo,
 								&fence->base,
@@ -1126,7 +1205,8 @@ nouveau_bo_move_m2mf(struct ttm_buffer_object *bo, int evict, bool intr,
 								new_mem);
 				nouveau_fence_unref(&fence);
 			}
-		}
+		} else
+			mutex_unlock(&chan->fifo_lock);
 	}
 	mutex_unlock(&cli->mutex);
 	return ret;
@@ -1273,6 +1353,8 @@ nouveau_bo_move_ntfy(struct ttm_buffer_object *bo, struct ttm_mem_reg *new_mem)
 	if (bo->destroy != nouveau_bo_del_ttm)
 		return;
 
+	nouveau_bo_vma_list_lock(nvbo);
+
 	list_for_each_entry(vma, &nvbo->vma_list, head) {
 		if (new_mem && new_mem->mem_type != TTM_PL_SYSTEM &&
 			      (new_mem->mem_type == TTM_PL_VRAM ||
@@ -1282,6 +1364,8 @@ nouveau_bo_move_ntfy(struct ttm_buffer_object *bo, struct ttm_mem_reg *new_mem)
 			nvkm_vm_unmap(vma);
 		}
 	}
+
+	nouveau_bo_vma_list_unlock(nvbo);
 }
 
 static int
@@ -1405,7 +1489,7 @@ nouveau_ttm_io_mem_reserve(struct ttm_bo_device *bdev, struct ttm_mem_reg *mem)
 		/* System memory */
 		return 0;
 	case TTM_PL_TT:
-#if __OS_HAS_AGP
+#if IS_ENABLED(CONFIG_AGP)
 		if (drm->agp.stat == ENABLED) {
 			mem->bus.offset = mem->start << PAGE_SHIFT;
 			mem->bus.base = drm->agp.base;
@@ -1532,7 +1616,7 @@ nouveau_ttm_tt_populate(struct ttm_tt *ttm)
 	    ttm->caching_state == tt_uncached)
 		return ttm_dma_populate(ttm_dma, dev->dev);
 
-#if __OS_HAS_AGP
+#if IS_ENABLED(CONFIG_AGP)
 	if (drm->agp.stat == ENABLED) {
 		return ttm_agp_tt_populate(ttm);
 	}
@@ -1599,7 +1683,7 @@ nouveau_ttm_tt_unpopulate(struct ttm_tt *ttm)
 		return;
 	}
 
-#if __OS_HAS_AGP
+#if IS_ENABLED(CONFIG_AGP)
 	if (drm->agp.stat == ENABLED) {
 		ttm_agp_tt_unpopulate(ttm);
 		return;
@@ -1653,43 +1737,222 @@ struct nvkm_vma *
 nouveau_bo_vma_find(struct nouveau_bo *nvbo, struct nvkm_vm *vm)
 {
 	struct nvkm_vma *vma;
+
+	nouveau_bo_vma_list_lock(nvbo);
+
 	list_for_each_entry(vma, &nvbo->vma_list, head) {
-		if (vma->vm == vm)
+		if (vma->implicit &&
+		    (vma->vm == vm)) {
+			nouveau_bo_vma_list_unlock(nvbo);
 			return vma;
+		}
 	}
+
+	nouveau_bo_vma_list_unlock(nvbo);
 
 	return NULL;
 }
 
+struct nvkm_vma *
+nouveau_bo_subvma_find(struct nouveau_bo *nvbo, struct nvkm_vm *vm, u64 offset,
+		       u64 delta, u64 length)
+{
+	struct nvkm_vma *vma;
+
+	nouveau_bo_vma_list_lock(nvbo);
+
+	/*
+	 * Look for an existing subvma that we can reuse.  The delta and length
+	 * must match.  In addition, if a specific offset is given, that must
+	 * match as well (if offset is zero, then user doesn't care what the
+	 * assigned offset for this mapping is and we are okay to reuse the
+	 * mapping).
+	 */
+	list_for_each_entry(vma, &nvbo->vma_list, head)
+		if (!vma->implicit &&
+		    (vma->vm == vm) &&
+		    (vma->delta == delta) &&
+		    (vma->length == length) &&
+		    (!offset || (vma->offset == offset)) &&
+		    !vma->unmap_pending) {
+			nouveau_bo_vma_list_unlock(nvbo);
+			return vma;
+		}
+
+	nouveau_bo_vma_list_unlock(nvbo);
+
+	return NULL;
+}
+
+struct nvkm_vma *
+nouveau_bo_subvma_find_offset(struct nouveau_bo *nvbo, struct nvkm_vm *vm,
+			      u64 offset)
+{
+	struct nvkm_vma *vma;
+
+	nouveau_bo_vma_list_lock(nvbo);
+
+	list_for_each_entry(vma, &nvbo->vma_list, head)
+		if (!vma->implicit &&
+		    (vma->vm == vm) &&
+		    (vma->offset == offset) &&
+		    !vma->unmap_pending) {
+			nouveau_bo_vma_list_unlock(nvbo);
+			return vma;
+		}
+
+	nouveau_bo_vma_list_unlock(nvbo);
+
+	return NULL;
+}
+
+void
+nouveau_defer_vm_map(struct nvkm_vma *vma, struct nouveau_bo *nvbo)
+{
+	struct nvkm_vm *vm = vma->vm;
+	struct nvkm_dirty_vma *vma_entry;
+
+	mutex_lock(&vm->dirty_vma_lock);
+
+	list_for_each_entry(vma_entry, &vm->dirty_vma_list, entry)
+		if ((vma_entry && vma_entry->bo == nvbo) &&
+		    (vma_entry->vma->offset == vma->offset) &&
+		    (vma_entry->vma->delta == vma->delta)) {
+			mutex_unlock(&vm->dirty_vma_lock);
+			return;
+		}
+
+	vma_entry = kzalloc(sizeof(*vma_entry), GFP_KERNEL);
+	WARN_ON(!vma_entry);
+	ttm_bo_reference(&nvbo->bo);
+	vma_entry->bo = nvbo;
+	vma_entry->vma = vma;
+
+	list_add_tail(&vma_entry->entry, &vm->dirty_vma_list);
+	mutex_unlock(&vm->dirty_vma_lock);
+}
+
+void
+nouveau_cancel_defer_vm_map(struct nvkm_vma *vma, struct nouveau_bo *nvbo)
+{
+	struct nvkm_vm *vm = vma->vm;
+	struct nvkm_dirty_vma *dirty_vma;
+
+	mutex_lock(&vm->dirty_vma_lock);
+
+	list_for_each_entry(dirty_vma, &vm->dirty_vma_list, entry) {
+		if (dirty_vma->vma == vma) {
+			struct nouveau_bo *nvbo = dirty_vma->bo;
+			struct ttm_buffer_object *ttm_bo = &nvbo->bo;
+
+			BUG_ON(dirty_vma->bo != nvbo); /* sanity check */
+			ttm_bo_unref(&ttm_bo);
+			list_del(&dirty_vma->entry);
+			kfree(dirty_vma);
+			break;
+		}
+	}
+
+	mutex_unlock(&vm->dirty_vma_lock);
+}
+
+static bool
+nouveau_bo_vma_mappable(struct nouveau_bo *nvbo, struct nvkm_vma *vma)
+{
+	if (nvbo->bo.mem.mem_type != TTM_PL_SYSTEM &&
+	    (nvbo->bo.mem.mem_type == TTM_PL_VRAM ||
+	     nvbo->page_shift != vma->vm->mmu->lpg_shift))
+		return true;
+
+	if (nvbo->bo.mem.mem_type == TTM_PL_TT &&
+		vma->vm->mmu->iommu_capable &&
+		nvbo->page_shift == vma->vm->mmu->lpg_shift)
+		return true;
+
+	return false;
+}
+
 int
-nouveau_bo_vma_add(struct nouveau_bo *nvbo, struct nvkm_vm *vm,
-		   struct nvkm_vma *vma)
+nouveau_bo_vma_add_offset(struct nouveau_bo *nvbo, struct nvkm_vm *vm,
+			  struct nvkm_vma *vma, u64 offset, bool lazy)
 {
 	const u32 size = nvbo->bo.mem.num_pages << PAGE_SHIFT;
 	int ret;
 
-	ret = nvkm_vm_get(vm, size, nvbo->page_shift,
-			     NV_MEM_ACCESS_RW, vma);
+	ret = nvkm_vm_get_offset(vm, 0, size, nvbo->page_shift,
+				 NV_MEM_ACCESS_RW, vma, offset);
 	if (ret)
 		return ret;
 
-	if ( nvbo->bo.mem.mem_type != TTM_PL_SYSTEM &&
-	    (nvbo->bo.mem.mem_type == TTM_PL_VRAM ||
-	     nvbo->page_shift != vma->vm->mmu->lpg_shift))
-		nvkm_vm_map(vma, nvbo->bo.mem.mm_node);
+	if (nouveau_bo_vma_mappable(nvbo, vma)) {
+		if (lazy)
+			nouveau_defer_vm_map(vma, nvbo);
+		else
+			nvkm_vm_map(vma, nvbo->bo.mem.mm_node);
+	}
 
+	nouveau_bo_vma_list_lock(nvbo);
 	list_add_tail(&vma->head, &nvbo->vma_list);
+	nouveau_bo_vma_list_unlock(nvbo);
 	vma->refcount = 1;
+	vma->implicit = true;
 	return 0;
+}
+
+int
+nouveau_bo_vma_add(struct nouveau_bo *nvbo, struct nvkm_vm *vm,
+		   struct nvkm_vma *vma, bool lazy)
+{
+	return nouveau_bo_vma_add_offset(nvbo, vm, vma, 0, lazy);
 }
 
 void
 nouveau_bo_vma_del(struct nouveau_bo *nvbo, struct nvkm_vma *vma)
 {
 	if (vma->node) {
-		if (nvbo->bo.mem.mem_type != TTM_PL_SYSTEM)
+		if (vma->mapped && nvbo->bo.mem.mem_type != TTM_PL_SYSTEM)
 			nvkm_vm_unmap(vma);
 		nvkm_vm_put(vma);
+		nouveau_bo_vma_list_lock(nvbo);
 		list_del(&vma->head);
+		nouveau_bo_vma_list_unlock(nvbo);
 	}
+}
+
+int
+nouveau_bo_subvma_add(struct nouveau_bo *nvbo, struct nvkm_vm *vm,
+		      struct nvkm_vma *vma, u64 offset, u64 delta, u64 length,
+		      u32 memtype, bool lazy)
+{
+	int ret;
+
+	ret = nvkm_vm_get_offset(vm, delta, length, nvbo->page_shift,
+				 NV_MEM_ACCESS_RW, vma, offset);
+	if (ret)
+		return ret;
+
+	vma->delta = delta;
+	vma->length = length;
+	vma->memtype = memtype;
+
+	if (nouveau_bo_vma_mappable(nvbo, vma)) {
+		if (lazy)
+			nouveau_defer_vm_map(vma, nvbo);
+		else
+			nvkm_vm_map(vma, nvbo->bo.mem.mm_node);
+	}
+
+	nouveau_bo_vma_list_lock(nvbo);
+	WARN_ON(nvbo->vma_immutable);
+	list_add_tail(&vma->head, &nvbo->vma_list);
+	nouveau_bo_vma_list_unlock(nvbo);
+	vma->refcount = 1;
+	return 0;
+}
+
+void
+nouveau_bo_subvma_del(struct nouveau_bo *nvbo, struct nvkm_vma *vma)
+{
+	WARN_ON(nvbo->vma_immutable);
+	nouveau_bo_vma_del(nvbo, vma);
 }

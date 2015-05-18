@@ -8,11 +8,6 @@
 
 #define ALT_SYS_CALL_NAME_MAX	32
 
-#ifndef CONFIG_ARCH_HAS_ALT_SYSCALL
-/* Allow this header to be included when ALT_SYSCALL is not available. */
-typedef void (*sys_call_ptr_t)(void);
-#endif
-
 struct alt_sys_call_table {
 	char name[ALT_SYS_CALL_NAME_MAX + 1];
 	sys_call_ptr_t *table;
@@ -32,6 +27,7 @@ struct alt_sys_call_table {
  */
 
 #ifdef CONFIG_ALT_SYSCALL
+
 int arch_dup_sys_call_table(struct alt_sys_call_table *table);
 int arch_set_sys_call_table(struct alt_sys_call_table *table);
 
