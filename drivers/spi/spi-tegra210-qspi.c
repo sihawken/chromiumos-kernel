@@ -823,17 +823,17 @@ static int tegra_qspi_start_transfer_one(struct spi_device *spi,
 	bus_width = get_bus_width(t->delay_usecs);
 
 	if (is_ddr) {
-		ret = tegra_clk_cfg_ex(tqspi->clk, TEGRA_CLK_QSPI_DIV2_ENB, 1);
-		if (ret) {
+//		ret = tegra_clk_cfg_ex(tqspi->clk, TEGRA_CLK_QSPI_DIV2_ENB, 1);
+//		if (ret) {
 			dev_err(tqspi->dev, "Failed to set clk DIV2 %d\n", ret);
 			return -EINVAL;
-		}
+//		}
 	} else if (!cdata->ifddr_div2_sdr) {
-		ret = tegra_clk_cfg_ex(tqspi->clk, TEGRA_CLK_QSPI_DIV2_ENB, 0);
-		if (ret) {
+//		ret = tegra_clk_cfg_ex(tqspi->clk, TEGRA_CLK_QSPI_DIV2_ENB, 0);
+//		if (ret) {
 			dev_err(tqspi->dev, "Failed to reset clk DIV2\n");
 			return -EINVAL;
-		}
+//		}
 	}
 
 	ret = tegra_qspi_validate_request(spi, tqspi, t, is_ddr);
@@ -1083,9 +1083,9 @@ static irqreturn_t handle_cpu_based_xfer(struct tegra_qspi_data *tqspi)
 				tqspi->status_reg);
 		dev_err(tqspi->dev, "CpuXfer 0x%08x:0x%08x\n",
 				tqspi->command1_reg, tqspi->dma_control_reg);
-		tegra_periph_reset_assert(tqspi->clk);
+		//tegra_periph_reset_assert(tqspi->clk);
 		udelay(2);
-		tegra_periph_reset_deassert(tqspi->clk);
+		//tegra_periph_reset_deassert(tqspi->clk);
 		complete(&tqspi->xfer_completion);
 		tqspi->tx_status = 0;
 		tqspi->rx_status = 0;
@@ -1157,9 +1157,9 @@ static irqreturn_t handle_dma_based_xfer(struct tegra_qspi_data *tqspi)
 				tqspi->status_reg);
 		dev_err(tqspi->dev, "DmaXfer 0x%08x:0x%08x\n",
 				tqspi->command1_reg, tqspi->dma_control_reg);
-		tegra_periph_reset_assert(tqspi->clk);
+//		tegra_periph_reset_assert(tqspi->clk);
 		udelay(2);
-		tegra_periph_reset_deassert(tqspi->clk);
+//		tegra_periph_reset_deassert(tqspi->clk);
 		complete(&tqspi->xfer_completion);
 		tqspi->rx_status = 0;
 		tqspi->tx_status = 0;
