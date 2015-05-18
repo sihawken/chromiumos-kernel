@@ -120,6 +120,30 @@
     },
     {
       "key": {
+        "uuid": "0da23dbf_faef89b1",
+        "filename": "arch/arm/mach-rockchip/embedded/rk3288-dmc-sram.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 930,
+      "author": {
+        "id": 1001880
+      },
+      "writtenOn": "2015-05-18T20:39:21Z",
+      "side": 1,
+      "message": "It spans up to 1 GB of physical address space since the rank interleaving is really wide. We could try to reserve the physical address spaces, but there\u0027s always the chance that something else yanks it out from under us before we do that. If we wanted to move that up to an early init function, we\u0027d also have to rework the driver to read the information we need such as stride and the number of ranks. That still doesn\u0027t guarantee that we\u0027d get the physical memory we need.",
+      "parentUuid": "cdabc59c_a85ad408",
+      "range": {
+        "startLine": 930,
+        "startChar": 14,
+        "endLine": 930,
+        "endChar": 17
+      },
+      "revId": "5b088f3a9125166cef8260ad4eba89eb45b63f66",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "cd8d8546_631beff3",
         "filename": "arch/arm/mach-rockchip/embedded/rk3288-dmc-sram.c",
         "patchSetId": 1
