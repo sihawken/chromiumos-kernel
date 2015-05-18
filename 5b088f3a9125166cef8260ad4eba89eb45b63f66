@@ -96,6 +96,30 @@
     },
     {
       "key": {
+        "uuid": "cdabc59c_a85ad408",
+        "filename": "arch/arm/mach-rockchip/embedded/rk3288-dmc-sram.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 930,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-05-18T20:33:59Z",
+      "side": 1,
+      "message": "That\u0027s a bit sketchy... Why not just dynamically allocate a buffer at boot and use that for DRAM training?  How big of a buffer are we talking about here?",
+      "parentUuid": "cdabc59c_8824b8dc",
+      "range": {
+        "startLine": 930,
+        "startChar": 14,
+        "endLine": 930,
+        "endChar": 17
+      },
+      "revId": "5b088f3a9125166cef8260ad4eba89eb45b63f66",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "cd8d8546_631beff3",
         "filename": "arch/arm/mach-rockchip/embedded/rk3288-dmc-sram.c",
         "patchSetId": 1
