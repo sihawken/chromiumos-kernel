@@ -1801,6 +1801,8 @@ int gm20b_boot_secure(struct nvkm_pmu *ppmu)
 	return ret;
 }
 
+extern struct gk20a_pmu_dvfs_data gk20a_dvfs_data;
+
 static int
 gm20b_pmu_ctor(struct nvkm_object *parent, struct nvkm_object *engine,
 	       struct nvkm_oclass *oclass, void *data, u32 size,
@@ -1817,6 +1819,9 @@ gm20b_pmu_ctor(struct nvkm_object *parent, struct nvkm_object *engine,
 
 	ppmu = &priv->base;
 	mc = ioremap(TEGRA_MC_BASE, 0x00000d00);
+
+	priv->data = &gk20a_dvfs_data;
+	nvkm_alarm_init(&priv->alarm, gk20a_pmu_dvfs_work);
 
 	return ret;
 }
@@ -1861,6 +1866,11 @@ gm20b_pmu_init(struct nvkm_object *object) {
 	ppmu->secure_bootstrap = gm20b_boot_secure;
 	ppmu->fecs_secure_boot = true;
 	ppmu->gpccs_secure_boot = false;
+
+	nv_wr32(priv, 0x10a504 + (BUSY_SLOT * 0x10), 0x00200001);
+	nv_wr32(priv, 0x10a50c + (BUSY_SLOT * 0x10), 0x00000002);
+	nv_wr32(priv, 0x10a50c + (CLK_SLOT * 0x10), 0x00000003);
+	nvkm_timer_alarm(priv, 2000000000, &priv->alarm);
 
 	return ret;
 }
