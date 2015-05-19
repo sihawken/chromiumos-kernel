@@ -22,6 +22,29 @@
       "revId": "f3f7333f76ac3c119e0ba35c132904587941d018",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0d8cfd85_f370ea5b",
+        "filename": "arch/arm/mm/dma-mapping.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 319,
+      "author": {
+        "id": 1126189
+      },
+      "writtenOn": "2015-05-19T16:58:05Z",
+      "side": 1,
+      "message": "Changing it in arm/dma-mapping will affect all boards that use ARM right? Instead can\u0027t the change be made in board-specific file like mach-qcom/board.c. This was recommended earlier - any reason for changing it to this file?",
+      "range": {
+        "startLine": 319,
+        "startChar": 39,
+        "endLine": 319,
+        "endChar": 44
+      },
+      "revId": "f3f7333f76ac3c119e0ba35c132904587941d018",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
