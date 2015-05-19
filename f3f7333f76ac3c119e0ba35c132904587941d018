@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "adfdb1c1_0871e707",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1129254
+      },
+      "writtenOn": "2015-05-19T16:19:47Z",
+      "side": 1,
+      "message": "The atomic pool is split between GFP_WAIT and GFP_NOWAIT sections.  Does this change have an improper impact on the GFP_WAIT section?  \nAlso, how do the WiFi drivers consume 1.8 MB?  Our analysis shows 240 KB.",
+      "range": {
+        "startLine": 12,
+        "startChar": 0,
+        "endLine": 12,
+        "endChar": 47
+      },
+      "revId": "f3f7333f76ac3c119e0ba35c132904587941d018",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
