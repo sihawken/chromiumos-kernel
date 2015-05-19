@@ -93,6 +93,54 @@
       "revId": "f3f7333f76ac3c119e0ba35c132904587941d018",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ed4089d5_5f6a0b1a",
+        "filename": "arch/arm/mm/dma-mapping.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 319,
+      "author": {
+        "id": 1116380
+      },
+      "writtenOn": "2015-05-19T17:23:38Z",
+      "side": 1,
+      "message": "Yes this affects all ARM boards.\n\nWe don\u0027t generally carry changes in the board files anymore if we can help it.  The board.c is incredible sparse now.  Most, if not all, configuration type data is placed in device tree.\n\nThat said, I\u0027d go with Bryan\u0027s suggestion of the commandline.",
+      "parentUuid": "0d8cfd85_f370ea5b",
+      "range": {
+        "startLine": 319,
+        "startChar": 39,
+        "endLine": 319,
+        "endChar": 44
+      },
+      "revId": "f3f7333f76ac3c119e0ba35c132904587941d018",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ed4089d5_df5e1b7a",
+        "filename": "arch/arm/mm/dma-mapping.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 319,
+      "author": {
+        "id": 1116380
+      },
+      "writtenOn": "2015-05-19T17:23:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0d8cfd85_f37a2ae9",
+      "range": {
+        "startLine": 319,
+        "startChar": 39,
+        "endLine": 319,
+        "endChar": 44
+      },
+      "revId": "f3f7333f76ac3c119e0ba35c132904587941d018",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
