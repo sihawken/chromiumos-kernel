@@ -779,6 +779,13 @@
 		status = "disabled";
 	};
 
+	clk_test: clk_test {
+		compatible = "rockchip,clock_test";
+		clocks = <&cru DCLK_VOP0>, <&cru DCLK_VOP1>;
+		clock-names = "clk_test1", "clk_test2";
+		status = "okay";
+	};
+
 	vpu: video-codec@ff9a0000 {
 		compatible = "rockchip,rk3288-vpu";
 		reg = <0xff9a0000 0x800>;

@@ -4,7 +4,7 @@
 # 15 Sep 2000, Christoph Hellwig <hch@infradead.org>
 # Rewritten to use lists instead of if-statements.
 #
-
+obj-y				+= clk_test/
 obj-y				+= irqchip/
 obj-y				+= bus/
 
