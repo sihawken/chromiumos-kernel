@@ -45,6 +45,30 @@
       "revId": "f3f7333f76ac3c119e0ba35c132904587941d018",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0d8cfd85_f37a2ae9",
+        "filename": "arch/arm/mm/dma-mapping.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 319,
+      "author": {
+        "id": 1000066
+      },
+      "writtenOn": "2015-05-19T17:13:45Z",
+      "side": 1,
+      "message": "Good point, Kishan.\nWe can also modify this value by calling init_dma_coherent_pool_size() explicitly (before the pool is allocated) or by setting coherent_pool\u003dNEWSIZE on the kernel command line.",
+      "parentUuid": "0d8cfd85_f370ea5b",
+      "range": {
+        "startLine": 319,
+        "startChar": 39,
+        "endLine": 319,
+        "endChar": 44
+      },
+      "revId": "f3f7333f76ac3c119e0ba35c132904587941d018",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
