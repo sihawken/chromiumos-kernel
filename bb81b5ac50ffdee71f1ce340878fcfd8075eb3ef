@@ -94,6 +94,30 @@
     },
     {
       "key": {
+        "uuid": "ed67a99d_67f2f2e8",
+        "filename": "drivers/gpu/drm/tegra/vi.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 203,
+      "author": {
+        "id": 1000315
+      },
+      "writtenOn": "2015-05-20T22:14:45Z",
+      "side": 1,
+      "message": "Yes, I agree that this is horrible, though probably for different reasons.  I don\u0027t like that this is circumventing the clock framework.\n\nI guess the purpose of this ioctl is to enable a clock that would otherwise be provided by an actual CSI sensor, for purposes of test pattern generation, which is needed for some NVIDIA internal unit tests, so it\u0027s not actually critical at the end of the day.  I\u0027m just going to pull it out for now (well, in my next submission), and meanwhile try to come up with something more acceptable.",
+      "parentUuid": "cd302581_857dac2e",
+      "range": {
+        "startLine": 179,
+        "startChar": 2,
+        "endLine": 203,
+        "endChar": 15
+      },
+      "revId": "bb81b5ac50ffdee71f1ce340878fcfd8075eb3ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ad2bf115_a958c58c",
         "filename": "drivers/gpu/drm/tegra/vi.c",
         "patchSetId": 4
