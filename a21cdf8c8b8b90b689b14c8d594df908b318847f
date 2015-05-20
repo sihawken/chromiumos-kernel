@@ -16,6 +16,24 @@
       "revId": "a21cdf8c8b8b90b689b14c8d594df908b318847f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "adfdb1c1_87effd2f",
+        "filename": "sound/soc/codecs/rt5677.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 4166,
+      "author": {
+        "id": 1103880
+      },
+      "writtenOn": "2015-05-20T03:47:52Z",
+      "side": 1,
+      "message": "Sorry, I haven\u0027t figured out exactly why it pops at codec power up (first playback after reboot/resume). Let me keep trying.\n\nIf the delay here is 100ms, pop amost happens 100% of the time. 200ms \u003d\u003e ~50% of the time. 300ms \u003d\u003e ~10%. The intensity/length of the pop doesn\u0027t seem to correlate with the delay. Large delay only reduces the frequency that pop happens. It may be scheduling dependent and a much shorter delay in another thread/place could eliminate the pop.",
+      "parentUuid": "cd4745eb_4188f4f0",
+      "revId": "a21cdf8c8b8b90b689b14c8d594df908b318847f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
