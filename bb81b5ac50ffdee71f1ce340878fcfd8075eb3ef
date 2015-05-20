@@ -1,0 +1,142 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ad2bf115_097bf9ee",
+        "filename": "drivers/gpu/drm/tegra/vi.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1000225
+      },
+      "writtenOn": "2015-05-20T20:14:33Z",
+      "side": 1,
+      "message": "These should go to vi.h",
+      "range": {
+        "startLine": 32,
+        "startChar": 0,
+        "endLine": 47,
+        "endChar": 40
+      },
+      "revId": "bb81b5ac50ffdee71f1ce340878fcfd8075eb3ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ad2bf115_69a14dec",
+        "filename": "drivers/gpu/drm/tegra/vi.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1000225
+      },
+      "writtenOn": "2015-05-20T20:14:33Z",
+      "side": 1,
+      "message": "These should come from dt",
+      "range": {
+        "startLine": 66,
+        "startChar": 0,
+        "endLine": 76,
+        "endChar": 2
+      },
+      "revId": "bb81b5ac50ffdee71f1ce340878fcfd8075eb3ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "cd302581_a575484a",
+        "filename": "drivers/gpu/drm/tegra/vi.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1000225
+      },
+      "writtenOn": "2015-05-20T20:14:33Z",
+      "side": 1,
+      "message": "reset control assert?",
+      "range": {
+        "startLine": 142,
+        "startChar": 0,
+        "endLine": 142,
+        "endChar": 0
+      },
+      "revId": "bb81b5ac50ffdee71f1ce340878fcfd8075eb3ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "cd302581_857dac2e",
+        "filename": "drivers/gpu/drm/tegra/vi.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 203,
+      "author": {
+        "id": 1000225
+      },
+      "writtenOn": "2015-05-20T20:14:33Z",
+      "side": 1,
+      "message": "This has to go. We can\u0027t have userspace arbitrarily toggling plld_base.",
+      "range": {
+        "startLine": 179,
+        "startChar": 2,
+        "endLine": 203,
+        "endChar": 15
+      },
+      "revId": "bb81b5ac50ffdee71f1ce340878fcfd8075eb3ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ad2bf115_a958c58c",
+        "filename": "drivers/gpu/drm/tegra/vi.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 276,
+      "author": {
+        "id": 1000225
+      },
+      "writtenOn": "2015-05-20T20:14:33Z",
+      "side": 1,
+      "message": "It would be nice to have some insight into these values.",
+      "range": {
+        "startLine": 269,
+        "startChar": 1,
+        "endLine": 276,
+        "endChar": 44
+      },
+      "revId": "bb81b5ac50ffdee71f1ce340878fcfd8075eb3ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ad2bf115_c95d017c",
+        "filename": "include/soc/tegra/vi_ioctl.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1000225
+      },
+      "writtenOn": "2015-05-20T20:14:33Z",
+      "side": 1,
+      "message": "Why not in drm?",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 2
+      },
+      "revId": "bb81b5ac50ffdee71f1ce340878fcfd8075eb3ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
