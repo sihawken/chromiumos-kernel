@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4d343566_88ecdb3b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-05-20T04:50:13Z",
+      "side": 1,
+      "message": "This is missing the sha hash of the upstream commit.\nPlease cherry-pick with:\n\n git cherry-pick -x -s",
+      "revId": "e66888b479a11ee36f744621e06dc15abc1aae2e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
