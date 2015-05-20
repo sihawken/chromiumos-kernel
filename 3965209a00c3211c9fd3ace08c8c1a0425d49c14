@@ -1,0 +1,395 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ad2bf115_7eb345db",
+        "filename": "drivers/gpu/drm/tegra/flcn.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1000225
+      },
+      "writtenOn": "2015-05-20T18:55:20Z",
+      "side": 1,
+      "message": "nit: It\u0027s useful to put the units in the name, ie:\n\nFLCN_IDLE_TIMEOUT_DEFAULT_US\nFLCN_IDLE_CHECK_PERIOD_US",
+      "range": {
+        "startLine": 34,
+        "startChar": 7,
+        "endLine": 35,
+        "endChar": 31
+      },
+      "revId": "3965209a00c3211c9fd3ace08c8c1a0425d49c14",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ad2bf115_feef55b1",
+        "filename": "drivers/gpu/drm/tegra/flcn.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1000225
+      },
+      "writtenOn": "2015-05-20T18:55:20Z",
+      "side": 1,
+      "message": "static void",
+      "range": {
+        "startLine": 110,
+        "startChar": 0,
+        "endLine": 110,
+        "endChar": 5
+      },
+      "revId": "3965209a00c3211c9fd3ace08c8c1a0425d49c14",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "cd302581_eac1cf35",
+        "filename": "drivers/gpu/drm/tegra/flcn.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1000225
+      },
+      "writtenOn": "2015-05-20T18:55:20Z",
+      "side": 1,
+      "message": "s/v/value/\ns/r/reg/ || s/r/offset/",
+      "range": {
+        "startLine": 110,
+        "startChar": 36,
+        "endLine": 110,
+        "endChar": 49
+      },
+      "revId": "3965209a00c3211c9fd3ace08c8c1a0425d49c14",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ad2bf115_bee9ddae",
+        "filename": "drivers/gpu/drm/tegra/flcn.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1000225
+      },
+      "writtenOn": "2015-05-20T18:55:20Z",
+      "side": 1,
+      "message": "static u32",
+      "range": {
+        "startLine": 115,
+        "startChar": 0,
+        "endLine": 115,
+        "endChar": 4
+      },
+      "revId": "3965209a00c3211c9fd3ace08c8c1a0425d49c14",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "cd302581_0ac76b49",
+        "filename": "drivers/gpu/drm/tegra/flcn.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1000225
+      },
+      "writtenOn": "2015-05-20T18:55:20Z",
+      "side": 1,
+      "message": "s/r/reg/ || s/r/offset/",
+      "range": {
+        "startLine": 115,
+        "startChar": 34,
+        "endLine": 115,
+        "endChar": 40
+      },
+      "revId": "3965209a00c3211c9fd3ace08c8c1a0425d49c14",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "cd302581_2ac0272a",
+        "filename": "drivers/gpu/drm/tegra/flcn.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1000225
+      },
+      "writtenOn": "2015-05-20T18:55:20Z",
+      "side": 1,
+      "message": "This method of waiting will introduce a bit of drift as you\u0027re looping. Checkout wait_for() in drivers/gpu/drm/i915/intel_drv.h for a more precise way to accomplish this.",
+      "range": {
+        "startLine": 122,
+        "startChar": 0,
+        "endLine": 137,
+        "endChar": 19
+      },
+      "revId": "3965209a00c3211c9fd3ace08c8c1a0425d49c14",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8d2aad12_c87adf37",
+        "filename": "drivers/gpu/drm/tegra/flcn.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1000225
+      },
+      "writtenOn": "2015-05-20T18:55:20Z",
+      "side": 1,
+      "message": "FYI, you should only use udelay in atomic context. In non-atomic context, use the *sleep functions.\n\nCheck out [1] for an overview of which to choose.\n\n[1]- https://www.kernel.org/doc/Documentation/timers/timers-howto.txt",
+      "range": {
+        "startLine": 152,
+        "startChar": 2,
+        "endLine": 152,
+        "endChar": 33
+      },
+      "revId": "3965209a00c3211c9fd3ace08c8c1a0425d49c14",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8d2aad12_5d6a0f1a",
+        "filename": "drivers/gpu/drm/tegra/flcn.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1000225
+      },
+      "writtenOn": "2015-05-20T18:55:20Z",
+      "side": 1,
+      "message": "Same comment as above.",
+      "range": {
+        "startLine": 142,
+        "startChar": 0,
+        "endLine": 158,
+        "endChar": 19
+      },
+      "revId": "3965209a00c3211c9fd3ace08c8c1a0425d49c14",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ad2bf115_1e8b31f0",
+        "filename": "drivers/gpu/drm/tegra/flcn.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 212,
+      "author": {
+        "id": 1000225
+      },
+      "writtenOn": "2015-05-20T18:55:20Z",
+      "side": 1,
+      "message": "This should be pulled out into a #define",
+      "range": {
+        "startLine": 212,
+        "startChar": 48,
+        "endLine": 212,
+        "endChar": 58
+      },
+      "revId": "3965209a00c3211c9fd3ace08c8c1a0425d49c14",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ad2bf115_094a1988",
+        "filename": "drivers/gpu/drm/tegra/flcn.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 250,
+      "author": {
+        "id": 1000225
+      },
+      "writtenOn": "2015-05-20T18:55:20Z",
+      "side": 1,
+      "message": "Where is this destroyed in the successful case?",
+      "range": {
+        "startLine": 250,
+        "startChar": 1,
+        "endLine": 250,
+        "endChar": 46
+      },
+      "revId": "3965209a00c3211c9fd3ace08c8c1a0425d49c14",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ad2bf115_e996bd4a",
+        "filename": "drivers/gpu/drm/tegra/flcn.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 302,
+      "author": {
+        "id": 1000225
+      },
+      "writtenOn": "2015-05-20T18:55:20Z",
+      "side": 1,
+      "message": "Same wait_for() comment",
+      "range": {
+        "startLine": 287,
+        "startChar": 1,
+        "endLine": 302,
+        "endChar": 19
+      },
+      "revId": "3965209a00c3211c9fd3ace08c8c1a0425d49c14",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ad2bf115_290ef536",
+        "filename": "drivers/gpu/drm/tegra/flcn.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 360,
+      "author": {
+        "id": 1000225
+      },
+      "writtenOn": "2015-05-20T18:55:20Z",
+      "side": 1,
+      "message": "if (err) {",
+      "range": {
+        "startLine": 360,
+        "startChar": 1,
+        "endLine": 360,
+        "endChar": 14
+      },
+      "revId": "3965209a00c3211c9fd3ace08c8c1a0425d49c14",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ad2bf115_c9174143",
+        "filename": "drivers/gpu/drm/tegra/flcn.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 477,
+      "author": {
+        "id": 1000225
+      },
+      "writtenOn": "2015-05-20T18:55:20Z",
+      "side": 1,
+      "message": "Might be worth making this a function of the system we\u0027re on (ie: in flcn_config).",
+      "range": {
+        "startLine": 477,
+        "startChar": 15,
+        "endLine": 477,
+        "endChar": 16
+      },
+      "revId": "3965209a00c3211c9fd3ace08c8c1a0425d49c14",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ad2bf115_692dcd8e",
+        "filename": "drivers/gpu/drm/tegra/flcn.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 495,
+      "author": {
+        "id": 1000225
+      },
+      "writtenOn": "2015-05-20T18:55:20Z",
+      "side": 1,
+      "message": "What if count is negative entering this function? Since this is basically a proxy for userspace to get at the hardware, I think it might be prudent to be a little paranoid.",
+      "range": {
+        "startLine": 495,
+        "startChar": 8,
+        "endLine": 495,
+        "endChar": 15
+      },
+      "revId": "3965209a00c3211c9fd3ace08c8c1a0425d49c14",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8d2aad12_085a17d6",
+        "filename": "drivers/gpu/drm/tegra/flcn.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 599,
+      "author": {
+        "id": 1000225
+      },
+      "writtenOn": "2015-05-20T18:55:20Z",
+      "side": 1,
+      "message": "If this is false, you\u0027ll dereference NULL on line 627. Might want to return an error if you don\u0027t want to support non-dt devices.",
+      "range": {
+        "startLine": 599,
+        "startChar": 1,
+        "endLine": 599,
+        "endChar": 20
+      },
+      "revId": "3965209a00c3211c9fd3ace08c8c1a0425d49c14",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ad2bf115_292115cb",
+        "filename": "drivers/gpu/drm/tegra/flcn.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1000225
+      },
+      "writtenOn": "2015-05-20T18:55:20Z",
+      "side": 1,
+      "message": "Are these used anywhere other than flcn.c? If not, they can be moved down into the C file.",
+      "range": {
+        "startLine": 27,
+        "startChar": 0,
+        "endLine": 66,
+        "endChar": 2
+      },
+      "revId": "3965209a00c3211c9fd3ace08c8c1a0425d49c14",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8d2aad12_dd75bffb",
+        "filename": "drivers/gpu/drm/tegra/hw_flcn.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 228,
+      "author": {
+        "id": 1000225
+      },
+      "writtenOn": "2015-05-20T18:55:20Z",
+      "side": 1,
+      "message": "These should all just be #define FLCN_REG_NAME, and they can go in the flcn.h header",
+      "range": {
+        "startLine": 52,
+        "startChar": 0,
+        "endLine": 228,
+        "endChar": 1
+      },
+      "revId": "3965209a00c3211c9fd3ace08c8c1a0425d49c14",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
