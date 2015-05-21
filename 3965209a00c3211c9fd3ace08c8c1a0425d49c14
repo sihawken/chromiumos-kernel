@@ -2,6 +2,74 @@
   "comments": [
     {
       "key": {
+        "uuid": "ed67a99d_0ab21bc6",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1128790
+      },
+      "writtenOn": "2015-05-21T13:16:15Z",
+      "side": 1,
+      "message": "The commit subject says NVENC, not MSENC. I thought NVENC was the new replacement for MSENC in Tegra210. Still it\u0027d be good to see a similar patch for MSENC eventually since Tegra124 is still widely used.",
+      "revId": "3965209a00c3211c9fd3ace08c8c1a0425d49c14",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ad4211dc_4653233e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1128790
+      },
+      "writtenOn": "2015-05-21T13:16:15Z",
+      "side": 1,
+      "message": "As we\u0027ve seen, NVDEC has a Falcon as well, yet it doesn\u0027t use this driver. What I\u0027ll want to see is that the Falcon support code is turned into a helper library. That is, something along these lines:\n\nstruct falcon {\n    ...\n};\n\nint falcon_init(struct falcon *falcon);\nint falcon_exit(struct falcon *falcon);\nint falcon_boot(struct falcon *falcon);\n\nand so on. Drivers for engines that have a Falcon would then use it like this (roughly):\n\nstruct nvdec {\n    ...\n    struct falcon falcon;\n    ...\n};\n\nint nvdec_probe(struct platform_device *pdev)\n{\n    ...\n    err \u003d falcon_init(\u0026nvdec-\u003efalcon);\n    ...\n}\n\nint nvdec_init(struct host1x_client *client)\n{\n    ...\n    err \u003d falcon_boot(\u0026nvdec-\u003efalcon);\n    ...\n}\n\nand so on. That should also make it possible to get rid of the code duplication between the NVENC/NVJPG/VIC drivers and NVDEC because the NVDEC driver could call additional functions that the other drivers don\u0027t need (I\u0027m assuming that\u0027s the reason why NVDEC has a separate driver).\n\nAlso, I\u0027d like to see separate platform drivers for each of NVENC, NVJPG and VIC, even if they\u0027ll have mostly the same boilerplate code.",
+      "revId": "3965209a00c3211c9fd3ace08c8c1a0425d49c14",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ed4089d5_f35478ac",
+        "filename": "drivers/gpu/drm/tegra/Makefile",
+        "patchSetId": 3
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1128790
+      },
+      "writtenOn": "2015-05-21T13:16:15Z",
+      "side": 1,
+      "message": "I think this was already discussed elsewhere, this should be falcon.o.",
+      "revId": "3965209a00c3211c9fd3ace08c8c1a0425d49c14",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ed67a99d_2aafdf5e",
+        "filename": "drivers/gpu/drm/tegra/drm.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 283,
+      "author": {
+        "id": 1128790
+      },
+      "writtenOn": "2015-05-21T13:16:15Z",
+      "side": 1,
+      "message": "This would turn into three drivers: tegra_nvenc_driver, tegra_nvjpg_driver and tegra_vic_driver.",
+      "revId": "3965209a00c3211c9fd3ace08c8c1a0425d49c14",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ad2bf115_7eb345db",
         "filename": "drivers/gpu/drm/tegra/flcn.c",
         "patchSetId": 3
@@ -19,6 +87,40 @@
         "endLine": 35,
         "endChar": 31
       },
+      "revId": "3965209a00c3211c9fd3ace08c8c1a0425d49c14",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ed4089d5_b34ef018",
+        "filename": "drivers/gpu/drm/tegra/flcn.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1128790
+      },
+      "writtenOn": "2015-05-21T13:16:15Z",
+      "side": 1,
+      "message": "Midlayer alert! One more reason for having Falcon support code as a library. Then the device-specifics can be nicely restricted to the device-specific drivers.",
+      "revId": "3965209a00c3211c9fd3ace08c8c1a0425d49c14",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ad4211dc_66509f30",
+        "filename": "drivers/gpu/drm/tegra/flcn.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1128790
+      },
+      "writtenOn": "2015-05-21T13:16:15Z",
+      "side": 1,
+      "message": "Same comments as for NVDEC. This will also become completely obsolete if the driver is split into three device-specific drivers.\n\nI suspect that this was the result of attempting to port the nvhost_device midlayer to upstream...",
       "revId": "3965209a00c3211c9fd3ace08c8c1a0425d49c14",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -59,6 +161,54 @@
       "writtenOn": "2015-05-20T18:55:20Z",
       "side": 1,
       "message": "s/v/value/\ns/r/reg/ || s/r/offset/",
+      "range": {
+        "startLine": 110,
+        "startChar": 36,
+        "endLine": 110,
+        "endChar": 49
+      },
+      "revId": "3965209a00c3211c9fd3ace08c8c1a0425d49c14",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ed4089d5_d35374bf",
+        "filename": "drivers/gpu/drm/tegra/flcn.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1128790
+      },
+      "writtenOn": "2015-05-21T13:16:15Z",
+      "side": 1,
+      "message": "Please make sure to compile (at least occasionally) the driver with sparse checking enabled (install sparse and pass C\u003d1), that should\u0027ve flagged this.",
+      "parentUuid": "ad2bf115_feef55b1",
+      "range": {
+        "startLine": 110,
+        "startChar": 0,
+        "endLine": 110,
+        "endChar": 5
+      },
+      "revId": "3965209a00c3211c9fd3ace08c8c1a0425d49c14",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ad4211dc_06ae7b98",
+        "filename": "drivers/gpu/drm/tegra/flcn.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1128790
+      },
+      "writtenOn": "2015-05-21T13:16:15Z",
+      "side": 1,
+      "message": "+1, see also my comments to nvdec_writel()/nvdec_readl().",
+      "parentUuid": "cd302581_eac1cf35",
       "range": {
         "startLine": 110,
         "startChar": 36,
@@ -186,6 +336,74 @@
     },
     {
       "key": {
+        "uuid": "ed4089d5_7369486b",
+        "filename": "drivers/gpu/drm/tegra/flcn.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 1128790
+      },
+      "writtenOn": "2015-05-21T13:16:15Z",
+      "side": 1,
+      "message": "Why not simply offset?",
+      "revId": "3965209a00c3211c9fd3ace08c8c1a0425d49c14",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ed67a99d_aa742f7c",
+        "filename": "drivers/gpu/drm/tegra/flcn.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1128790
+      },
+      "writtenOn": "2015-05-21T13:16:15Z",
+      "side": 1,
+      "message": "Boolean arguments like this make calling code difficult to understand because you need to go look for the function implementation to see what true or false means. Turning it into a flags argument usually helps with readability.\n\nAlso the function name is somewhat unintuitive. If I read the code correctly this performs a copy of some data into the Falcon data or instruction memory. Perhaps something like this would be more intuitive:\n\n  int falcon_copy_chunk(struct falcon *falcon, phys_addr_t base, unsigned int offset, enum falcon_memory target)\n  {\n    ...\n  }\n\n? I\u0027m not familiar with Falcon naming conventions, so perhaps there\u0027s a better name that \"chunk\" for the 256 byte blocks.",
+      "revId": "3965209a00c3211c9fd3ace08c8c1a0425d49c14",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ed67a99d_4a5a530c",
+        "filename": "drivers/gpu/drm/tegra/flcn.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 186,
+      "author": {
+        "id": 1128790
+      },
+      "writtenOn": "2015-05-21T13:16:15Z",
+      "side": 1,
+      "message": "\"w\" is an unusual name for a loop variable. Why not use the more idiomatic \"i\"? This should also be unsigned. Or perhaps even size_t to match the type of ucode_fw-\u003esize.",
+      "revId": "3965209a00c3211c9fd3ace08c8c1a0425d49c14",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ad4211dc_26b37700",
+        "filename": "drivers/gpu/drm/tegra/flcn.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 194,
+      "author": {
+        "id": 1128790
+      },
+      "writtenOn": "2015-05-21T13:16:15Z",
+      "side": 1,
+      "message": "Perhaps include linux/pci_ids.h and use the existing symbolic name for this: PCI_VENDOR_ID_NVIDIA? It\u0027d be somewhat weird to include that header in a non-PCI driver, but that\u0027s evidently what this magic identifier is.",
+      "revId": "3965209a00c3211c9fd3ace08c8c1a0425d49c14",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ad2bf115_1e8b31f0",
         "filename": "drivers/gpu/drm/tegra/flcn.c",
         "patchSetId": 3
@@ -232,6 +450,30 @@
     },
     {
       "key": {
+        "uuid": "ed4089d5_93664c9b",
+        "filename": "drivers/gpu/drm/tegra/flcn.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 250,
+      "author": {
+        "id": 1128790
+      },
+      "writtenOn": "2015-05-21T13:16:15Z",
+      "side": 1,
+      "message": "This really shouldn\u0027t be using Tegra DRM to allocate memory. There are other APIs much better suited at getting a buffer.",
+      "parentUuid": "ad2bf115_094a1988",
+      "range": {
+        "startLine": 250,
+        "startChar": 1,
+        "endLine": 250,
+        "endChar": 46
+      },
+      "revId": "3965209a00c3211c9fd3ace08c8c1a0425d49c14",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ad2bf115_e996bd4a",
         "filename": "drivers/gpu/drm/tegra/flcn.c",
         "patchSetId": 3
@@ -249,6 +491,23 @@
         "endLine": 302,
         "endChar": 19
       },
+      "revId": "3965209a00c3211c9fd3ace08c8c1a0425d49c14",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ed67a99d_ca4e434c",
+        "filename": "drivers/gpu/drm/tegra/flcn.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 334,
+      "author": {
+        "id": 1128790
+      },
+      "writtenOn": "2015-05-21T13:16:15Z",
+      "side": 1,
+      "message": "This assumes that code will always fit into 256 bytes. Is that a safe assumption?",
       "revId": "3965209a00c3211c9fd3ace08c8c1a0425d49c14",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -364,6 +623,23 @@
         "endLine": 66,
         "endChar": 2
       },
+      "revId": "3965209a00c3211c9fd3ace08c8c1a0425d49c14",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ed4089d5_135a3cd6",
+        "filename": "drivers/gpu/drm/tegra/flcn.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1128790
+      },
+      "writtenOn": "2015-05-21T13:16:15Z",
+      "side": 1,
+      "message": "These would of course all go into vic.c. Or perhaps vic.h since they are methods.",
       "revId": "3965209a00c3211c9fd3ace08c8c1a0425d49c14",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
