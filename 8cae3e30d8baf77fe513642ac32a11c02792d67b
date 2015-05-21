@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ed4089d5_9302ccc3",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1128790
+      },
+      "writtenOn": "2015-05-21T10:47:01Z",
+      "side": 1,
+      "message": "You don\u0027t give a rationale for this change, and I have no idea what you\u0027re trying to achieve, so this is a outright NAK already.",
+      "range": {
+        "startLine": 7,
+        "startChar": 48,
+        "endLine": 7,
+        "endChar": 51
+      },
+      "revId": "8cae3e30d8baf77fe513642ac32a11c02792d67b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ed4089d5_33ff402e",
+        "filename": "drivers/gpu/drm/tegra/drm.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1128790
+      },
+      "writtenOn": "2015-05-21T10:47:01Z",
+      "side": 1,
+      "message": "You\u0027re probably not aware of this, but I spend more time than I\u0027d like to admit to make sure the host1x and DRM drivers are properly separated, so again, an outright NAK here.",
+      "range": {
+        "startLine": 107,
+        "startChar": 72,
+        "endLine": 107,
+        "endChar": 75
+      },
+      "revId": "8cae3e30d8baf77fe513642ac32a11c02792d67b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ed67a99d_eaef87b1",
+        "filename": "drivers/gpu/drm/tegra/drm.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1128790
+      },
+      "writtenOn": "2015-05-21T10:47:01Z",
+      "side": 1,
+      "message": "This is very bad. It completely reverses the hierarchy of the drivers. Doing this also means that DRM now automatically has access to all buffers used by host1x.\n\nI think what we\u0027d really want is to have host1x use a separate IOMMU domain. Alternatively since there is no real need to protect accesses (the host1x push buffers mapped via this domain are only ever accessed by kernel code, which we\u0027ll have to assume is robust anyway), and if we can restrict these buffers to single pages (see my comments later on) maybe we don\u0027t need to use an IOMMU domain here in the first place.",
+      "range": {
+        "startLine": 140,
+        "startChar": 60,
+        "endLine": 140,
+        "endChar": 62
+      },
+      "revId": "8cae3e30d8baf77fe513642ac32a11c02792d67b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ed67a99d_8ae4cbd7",
+        "filename": "drivers/gpu/host1x/cdma.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1128790
+      },
+      "writtenOn": "2015-05-21T10:47:01Z",
+      "side": 1,
+      "message": "I\u0027m really curious what the reason is for switching away from dma_alloc_writecombine(). I would\u0027ve assumed that these buffers are all rather small, so these wouldn\u0027t cause much fragmentation anyway.\n\nLooking more closely, HOST1X_PUSHBUFFER_SLOTS is defined to be 512, multiplying by 8 gives a nice 4 KiB page. But then we go and add 4 extra bytes, so we\u0027re effectively wasting 4092 bytes, whether we allocate a physically contiguous buffer using the DMA API, or whether we do it using a Tegra DRM buffer object. I don\u0027t remember off the top of my head why the additional 4 bytes are needed, would you happen to know?\n\nWouldn\u0027t it be possible to rework this in a way to ensure that all the data fits into a single page and then use a simpler allocation API? DMA is eventually going to run out of memory, but if we never exceed a single page for these we can use something like alloc_page() instead.",
+      "range": {
+        "startLine": 81,
+        "startChar": 6,
+        "endLine": 81,
+        "endChar": 21
+      },
+      "revId": "8cae3e30d8baf77fe513642ac32a11c02792d67b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ed67a99d_caeac3a4",
+        "filename": "drivers/gpu/host1x/cdma.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1128790
+      },
+      "writtenOn": "2015-05-21T10:47:01Z",
+      "side": 1,
+      "message": "There\u0027s a reason why these drivers are separated into subdirectories. You don\u0027t get to access driver-private headers.",
+      "range": {
+        "startLine": 26,
+        "startChar": 23,
+        "endLine": 26,
+        "endChar": 26
+      },
+      "revId": "8cae3e30d8baf77fe513642ac32a11c02792d67b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
