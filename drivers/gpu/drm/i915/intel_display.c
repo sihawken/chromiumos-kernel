@@ -3522,6 +3522,11 @@ void hsw_enable_ips(struct intel_crtc *crtc)
 
 	assert_plane_enabled(dev_priv, crtc->plane);
 	if (IS_BROADWELL(dev)) {
+		if (ilk_pipe_pixel_rate(dev, &crtc->base) >
+		    intel_ddi_get_cdclk_freq(dev->dev_private) * 95/100) {
+			DRM_DEBUG_KMS("IPS off, pixel rate > 95%% of CDCLK\n");
+			return;
+		}
 		mutex_lock(&dev_priv->rps.hw_lock);
 		WARN_ON(sandybridge_pcode_write(dev_priv, DISPLAY_IPS_CONTROL, 0xc0000000));
 		mutex_unlock(&dev_priv->rps.hw_lock);
