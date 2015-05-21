@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2d6e217b_3d5ab9d6",
+        "filename": "drivers/net/wireless-3.8/mwifiex/sdio.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1966,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2015-05-21T17:25:39Z",
+      "side": 1,
+      "message": "This does not make sense whatsoever. If work was pending we\u0027d return form this function earlier, and this \"while\" loop does not schedule the work in question so it will loop until claim_retry counter reaches 10 and also return without scheduling work. That means that we will never schedule reset work and will never reset the card.",
+      "revId": "80b016b95d80b662d6ca84ba89d23c2e4d32dda0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
