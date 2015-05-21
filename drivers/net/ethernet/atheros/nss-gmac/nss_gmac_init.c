@@ -32,17 +32,11 @@
 #include <nss_gmac_clocks.h>
 #include <nss_gmac_network_interface.h>
 
-#ifndef CONFIG_OF
-#include <mach/msm_nss_gmac.h>
-#include <mach/msm_nss_macsec.h>
-#include <mach/socinfo.h>
-#else
 #include <linux/of.h>
 #include <msm_nss_gmac.h>
 #include <msm_nss_macsec.h>
 
 #define SOCINFO_VERSION_MAJOR(ver) (ver)
-#endif
 
 /* Initialize notifier list for NSS GMAC */
 static BLOCKING_NOTIFIER_HEAD(nss_gmac_notifier_list);
@@ -185,7 +179,6 @@ static void nss_gmac_clear_all_regs(uint32_t *nss_base)
 				NSS_QSGMII_CLK_CTL, 0xFFFFFFFF);
 }
 
-#ifdef CONFIG_OF
 /**
  * @brief Determine board type and return relevant
  *	NSS GMAC Phy profile.
@@ -199,7 +192,6 @@ int32_t nss_gmac_get_phy_profile(void)
 
 	return NSS_GMAC_PHY_PROFILE_1R_3S;
 }
-#endif
 
 /**
  * @brief QSGMII common init

@@ -37,7 +37,6 @@
 #include <linux/workqueue.h>
 #include <linux/phy.h>
 
-#ifdef CONFIG_OF
 #include <linux/of.h>
 #include <linux/of_net.h>
 #include <linux/of_irq.h>
@@ -45,10 +44,6 @@
 #include <linux/of_address.h>
 
 #include <msm_nss_gmac.h>
-#else
-#include <mach/msm_iomap.h>
-#include <mach/msm_nss_gmac.h>
-#endif
 
 #include <nss_gmac_dev.h>
 #include <nss_gmac_network_interface.h>
@@ -466,11 +461,7 @@ static int32_t nss_gmac_set_features(struct net_device *netdev,
 
 	if (changed & NETIF_F_GRO) {
 		if (!(features & NETIF_F_GRO)) {
-#if (LINUX_VERSION_CODE <= KERNEL_VERSION(3, 6, 0))
-			napi_gro_flush(&gmacdev->napi);
-#else
 			napi_gro_flush(&gmacdev->napi, false);
-#endif
 		}
 	}
 
@@ -528,7 +519,6 @@ static int32_t nss_gmac_phy_fixup(struct phy_device *phydev)
 	return ret;
 }
 
-#ifdef CONFIG_OF
 /**
  * @brief Get device data via device tree node
  * @param[in] np pointer to device tree node
@@ -572,7 +562,6 @@ static int32_t nss_gmac_of_get_pdata(struct device_node *np,
 
 	return 0;
 }
-#endif
 
 /**
  * @brief Do GMAC driver common initialization.
@@ -586,7 +575,6 @@ static int32_t nss_gmac_do_common_init(struct platform_device *pdev)
 	struct resource res_qsgmii_base = {0};
 	struct resource res_clk_ctl_base = {0};
 
-#ifdef CONFIG_OF
 	struct device_node *common_device_node = NULL;
 	/*
 	 * Device tree based common init.
@@ -609,19 +597,6 @@ static int32_t nss_gmac_do_common_init(struct platform_device *pdev)
 		ret = -EFAULT;
 		goto nss_gmac_cmn_init_fail;
 	}
-#else
-	res_nss_base.start = NSS_REG_BASE;
-	res_nss_base.end = NSS_REG_BASE + NSS_REG_LEN - 1;
-	res_nss_base.flags = IORESOURCE_MEM;
-
-	res_qsgmii_base.start = QSGMII_REG_BASE;
-	res_qsgmii_base.end =  QSGMII_REG_BASE + QSGMII_REG_LEN - 1;
-	res_qsgmii_base.flags = IORESOURCE_MEM;
-
-	res_clk_ctl_base.start = IPQ806X_CLK_CTL_PHYS;
-	res_clk_ctl_base.end = IPQ806X_CLK_CTL_PHYS + IPQ806X_CLK_CTL_SIZE - 1;
-	res_clk_ctl_base.flags = IORESOURCE_MEM;
-#endif
 
 	ctx.nss_base = (uint8_t *)ioremap_nocache(res_nss_base.start,
 						  resource_size(&res_nss_base));
@@ -670,12 +645,10 @@ nss_gmac_cmn_init_fail:
 	pr_info("%s: platform init fail\n", __func__);
 
 nss_gmac_cmn_init_ok:
-#ifdef CONFIG_OF
 	if (common_device_node) {
 		of_node_put(common_device_node);
 		common_device_node = NULL;
 	}
-#endif
 	return ret;
 }
 
@@ -695,16 +668,11 @@ static int32_t nss_gmac_probe(struct platform_device *pdev)
 	int32_t ret = 0;
 	phy_interface_t phyif = 0;
 	uint8_t phy_id[MII_BUS_ID_SIZE + 3];
-#ifdef CONFIG_OF
 	struct msm_nss_gmac_platform_data gmaccfg_devicetree;
 	struct device_node *np = NULL;
 	const __be32 *prop = NULL;
 	struct device_node *mdio_node = NULL;
 	struct platform_device *mdio_plat = NULL;
-#else
-	struct device *miidev;
-	uint8_t busid[MII_BUS_ID_SIZE];
-#endif
 
 	if (ctx.common_init_done == false) {
 		ret = nss_gmac_do_common_init(pdev);
@@ -735,7 +703,6 @@ static int32_t nss_gmac_probe(struct platform_device *pdev)
 	gmacdev->netdev = netdev;
 	gmacdev->loop_back_mode = NOLOOPBACK;
 
-#ifdef CONFIG_OF
 	np = of_node_get(pdev->dev.of_node);
 	ret = nss_gmac_of_get_pdata(np, netdev, &gmaccfg_devicetree);
 	if (ret != 0) {
@@ -744,13 +711,6 @@ static int32_t nss_gmac_probe(struct platform_device *pdev)
 	}
 
 	gmaccfg = &gmaccfg_devicetree;
-#else
-	gmaccfg = (struct msm_nss_gmac_platform_data *)((pdev->dev).platform_data);
-
-	netdev->base_addr = pdev->resource[0].start;
-	netdev->irq = pdev->resource[1].start;
-	gmacdev->macid = pdev->id;
-#endif
 	gmacdev->phy_mii_type = gmaccfg->phy_mii_type;
 	gmacdev->phy_base = gmaccfg->phy_mdio_addr;
 	gmacdev->rgmii_delay = gmaccfg->rgmii_delay;
@@ -811,7 +771,6 @@ static int32_t nss_gmac_probe(struct platform_device *pdev)
 		goto nss_gmac_attach_fail;
 	}
 
-#ifdef CONFIG_OF
 	prop = of_get_property(np, "mdiobus", NULL);
 	if (!prop) {
 		netdev_dbg(netdev, "cannot get 'mdiobus' property\n");
@@ -841,24 +800,6 @@ static int32_t nss_gmac_probe(struct platform_device *pdev)
 		ret = -EIO;
 		goto mdiobus_init_fail;
 	}
-#else
-	snprintf(busid, MII_BUS_ID_SIZE, "%s.%d", IPQ806X_MDIO_BUS_NAME,
-							IPQ806X_MDIO_BUS_NUM);
-
-	miidev = bus_find_device_by_name(&platform_bus_type, NULL, busid);
-	if (!miidev) {
-		netdev_dbg(netdev, "mdio bus '%s' get FAIL.\n", busid);
-		ret = -EIO;
-		goto mdiobus_init_fail;
-	}
-
-	gmacdev->miibus = dev_get_drvdata(miidev);
-	if (!gmacdev->miibus) {
-		netdev_dbg(netdev, "mdio bus '%s' get FAIL.\n", busid);
-		ret = -EIO;
-		goto mdiobus_init_fail;
-	}
-#endif
 
 	netdev_dbg(netdev, "mdio bus '%s' OK.\n", gmacdev->miibus->id);
 
@@ -915,13 +856,8 @@ static int32_t nss_gmac_probe(struct platform_device *pdev)
 
 	/* connect PHY */
 	if (test_bit(__NSS_GMAC_LINKPOLL, &gmacdev->flags)) {
-#if (LINUX_VERSION_CODE <= KERNEL_VERSION(3, 8, 0))
-		gmacdev->phydev = phy_connect(netdev, (const char *)phy_id,
-					      &nss_gmac_adjust_link, 0, phyif);
-#else
 		gmacdev->phydev = phy_connect(netdev, (const char *)phy_id,
 					      &nss_gmac_adjust_link, phyif);
-#endif
 
 		if (IS_ERR(gmacdev->phydev)) {
 			netdev_dbg(netdev, "PHY %s attach FAIL", phy_id);
@@ -957,13 +893,8 @@ static int32_t nss_gmac_probe(struct platform_device *pdev)
 		/*
 		 * Issue a phy_attach for the interface connected to a switch
 		 */
-#if (LINUX_VERSION_CODE <= KERNEL_VERSION(3, 8, 0))
-		gmacdev->phydev = phy_attach(netdev,
-						(const char *)phy_id, 0, phyif);
-#else
 		gmacdev->phydev = phy_attach(netdev,
 						(const char *)phy_id, phyif);
-#endif
 		if (IS_ERR(gmacdev->phydev)) {
 			netdev_dbg(netdev, "PHY %s attach FAIL", phy_id);
 			ret = -EIO;
@@ -997,12 +928,10 @@ static int32_t nss_gmac_probe(struct platform_device *pdev)
 			, netdev->irq, gmacdev->phy_base
 			, test_bit(__NSS_GMAC_LINKPOLL, &gmacdev->flags));
 
-#ifdef CONFIG_OF
 	if (pdev->dev.of_node) {
 		of_node_put(np);
 		np = NULL;
 	}
-#endif
 	return 0;
 
 nss_gmac_reg_fail:
@@ -1021,12 +950,10 @@ mdiobus_init_fail:
 nss_gmac_attach_fail:
 	free_netdev(netdev);
 
-#ifdef CONFIG_OF
 	if (pdev->dev.of_node) {
 		of_node_put(np);
 		np = NULL;
 	}
-#endif
 	return ret;
 }
 
@@ -1080,9 +1007,7 @@ static struct platform_driver nss_gmac_drv = {
 	.driver = {
 		   .name = "nss-gmac",
 		   .owner = THIS_MODULE,
-#ifdef CONFIG_OF
 		   .of_match_table = of_match_ptr(nss_gmac_dt_ids),
-#endif
 		  },
 };
 

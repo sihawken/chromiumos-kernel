@@ -36,11 +36,7 @@
 #include <asm/cacheflush.h>
 #include <asm/io.h>
 
-#ifdef CONFIG_OF
 #include <msm_nss_gmac.h>
-#else
-#include <mach/msm_nss_gmac.h>
-#endif
 #include <nss_gmac_api_if.h>
 
 
