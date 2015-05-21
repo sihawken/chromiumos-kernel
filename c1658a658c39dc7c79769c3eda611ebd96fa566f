@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ed4089d5_f319d832",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1128790
+      },
+      "writtenOn": "2015-05-21T11:02:06Z",
+      "side": 1,
+      "message": "This needs to elaborate on why this is needed, what it\u0027s going to be used for. You need to make me understand why I should merge this. With only the above I have no incentive to do that.",
+      "revId": "c1658a658c39dc7c79769c3eda611ebd96fa566f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ad4211dc_065c3b58",
+        "filename": "drivers/gpu/host1x/hw/channel_hw.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1128790
+      },
+      "writtenOn": "2015-05-21T11:02:06Z",
+      "side": 1,
+      "message": "These look like register/method definitions, so shouldn\u0027t they go into a header file along with other, similar definitions?\n\nThe naming is also somewhat suboptimal. gather_regnum() could return a count or an offset, num doesn\u0027t clarify that. Similarly gather_type() returning 0 or 1 doesn\u0027t help in understanding what the type is, so you have to look for usage to determine that. But really the function name should have all the information to understand what it\u0027s doing.",
+      "revId": "c1658a658c39dc7c79769c3eda611ebd96fa566f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ed4089d5_131f9c16",
+        "filename": "drivers/gpu/host1x/hw/channel_hw.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1128790
+      },
+      "writtenOn": "2015-05-21T11:02:06Z",
+      "side": 1,
+      "message": "I don\u0027t understand how this technically works. My recollection is that the INCR and NONINCR methods consume a number of words (in this case the number of words given by gather_count(g-\u003ewords)), but the function pushes a single pair of opcodes. What if the number of words is larger than 1? Isn\u0027t the CDMA engine going to skip over the subsequent gathers?\n\nMight be a good idea of describing these new gather types in the commit message.\n\nActually I think we could really use some documentation about these opcodes, not sure if current TRMs do a good job of explaining them. But a commit message with the gist would be a good start.",
+      "revId": "c1658a658c39dc7c79769c3eda611ebd96fa566f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
