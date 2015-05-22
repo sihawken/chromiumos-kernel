@@ -71,6 +71,30 @@
     },
     {
       "key": {
+        "uuid": "edba4936_ef23015e",
+        "filename": "drivers/gpu/drm/tegra/drm.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1129644
+      },
+      "writtenOn": "2015-05-22T11:35:03Z",
+      "side": 1,
+      "message": "I agree, allocating an IOMMU domain for Host1x is the correct approach.\n\nIt will require some changes to host1x_bo interface (i.e. delivering the sgt) but otherwise there should be no complications.",
+      "parentUuid": "ed67a99d_eaef87b1",
+      "range": {
+        "startLine": 140,
+        "startChar": 60,
+        "endLine": 140,
+        "endChar": 62
+      },
+      "revId": "8cae3e30d8baf77fe513642ac32a11c02792d67b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ed67a99d_8ae4cbd7",
         "filename": "drivers/gpu/host1x/cdma.c",
         "patchSetId": 2
@@ -82,6 +106,30 @@
       "writtenOn": "2015-05-21T10:47:01Z",
       "side": 1,
       "message": "I\u0027m really curious what the reason is for switching away from dma_alloc_writecombine(). I would\u0027ve assumed that these buffers are all rather small, so these wouldn\u0027t cause much fragmentation anyway.\n\nLooking more closely, HOST1X_PUSHBUFFER_SLOTS is defined to be 512, multiplying by 8 gives a nice 4 KiB page. But then we go and add 4 extra bytes, so we\u0027re effectively wasting 4092 bytes, whether we allocate a physically contiguous buffer using the DMA API, or whether we do it using a Tegra DRM buffer object. I don\u0027t remember off the top of my head why the additional 4 bytes are needed, would you happen to know?\n\nWouldn\u0027t it be possible to rework this in a way to ensure that all the data fits into a single page and then use a simpler allocation API? DMA is eventually going to run out of memory, but if we never exceed a single page for these we can use something like alloc_page() instead.",
+      "range": {
+        "startLine": 81,
+        "startChar": 6,
+        "endLine": 81,
+        "endChar": 21
+      },
+      "revId": "8cae3e30d8baf77fe513642ac32a11c02792d67b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2db1c157_51e3d4a2",
+        "filename": "drivers/gpu/host1x/cdma.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1129644
+      },
+      "writtenOn": "2015-05-22T11:35:03Z",
+      "side": 1,
+      "message": "\u003e\u003e I\u0027m really curious what the reason is for switching away from dma_alloc_writecombine(). I would\u0027ve assumed that these buffers are all rather small, so these wouldn\u0027t cause much fragmentation anyway.\n\nThe push buffer must reside in the same address space with the command buffers. Command gathers buffers are allocated/imported to the TegraDRM address space and as such it means that either the Host1x pushbuffer should be allocated using TegraDRM - or all buffers should be imported to Host1x address space. \n\n\n\u003e\u003e I don\u0027t remember off the top of my head why the additional 4 bytes are needed, would you happen to know?\n\nThis is for the restart opcode which instructs Host1x to jump back to the beginning of the pushbuffer. (pushbuffer is circular)\n\n\n\u003e\u003e Wouldn\u0027t it be possible to rework this in a way to ensure that all the data fits into a single page and then use a simpler allocation API? DMA is eventually going to run out of memory, but if we never exceed a single page for these we can use something like alloc_page() instead.\n\nThat would be a good optimization but this is not our primary reason for attaching Host1x to an IOMMU domain.\n\nFirst, we want to avoid command buffer copying everywhere. At submit time we would ideally just map the buffers to the correct IOMMU domain, write GATHER opcode to the pushbuffer and update CDMA PUT pointer.\n\nSecond, it is important to remember that Host1x in itself can make memory operations and hence firewall should be enabled always if either Host1x or the device is not attached to IOMMU domain. Unfortunately firewall drops performance ~90% (in T20 times..) \u003d\u003e we would like to keep it disabled \u003d\u003e we need to get Host1x into IOMMU domain too.",
+      "parentUuid": "ed67a99d_8ae4cbd7",
       "range": {
         "startLine": 81,
         "startChar": 6,
