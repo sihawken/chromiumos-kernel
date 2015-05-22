@@ -22,6 +22,30 @@
       "revId": "b2e83a09f6e4e332fee001bbbb815b264f6f4b95",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6d11f908_b654c6ab",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1120930
+      },
+      "writtenOn": "2015-05-22T21:03:07Z",
+      "side": 1,
+      "message": "If you click on the Change-ID you can see there wasn\u0027t any BUG\u003d in original, 3.14 commit from Dylan. I\u0027m not aware of any bug number. I\u0027m not aware of any visible issue as long as you keep the drivers built-in. It\u0027s for development and testing that modules are obviously useful; I suspect this how both Dylan and myself hit this.",
+      "parentUuid": "0d031dc0_f95461ac",
+      "range": {
+        "startLine": 26,
+        "startChar": 4,
+        "endLine": 26,
+        "endChar": 8
+      },
+      "revId": "b2e83a09f6e4e332fee001bbbb815b264f6f4b95",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
