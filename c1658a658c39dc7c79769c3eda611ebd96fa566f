@@ -36,6 +36,24 @@
     },
     {
       "key": {
+        "uuid": "2db1c157_f1d128d2",
+        "filename": "drivers/gpu/host1x/hw/channel_hw.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1129644
+      },
+      "writtenOn": "2015-05-22T11:35:42Z",
+      "side": 1,
+      "message": "These are only parsing data from userspace. Since ioctls are still defined as STAGING, we should be good to find a proper way for doing this.",
+      "parentUuid": "ad4211dc_065c3b58",
+      "revId": "c1658a658c39dc7c79769c3eda611ebd96fa566f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ed4089d5_131f9c16",
         "filename": "drivers/gpu/host1x/hw/channel_hw.c",
         "patchSetId": 2
@@ -47,6 +65,24 @@
       "writtenOn": "2015-05-21T11:02:06Z",
       "side": 1,
       "message": "I don\u0027t understand how this technically works. My recollection is that the INCR and NONINCR methods consume a number of words (in this case the number of words given by gather_count(g-\u003ewords)), but the function pushes a single pair of opcodes. What if the number of words is larger than 1? Isn\u0027t the CDMA engine going to skip over the subsequent gathers?\n\nMight be a good idea of describing these new gather types in the commit message.\n\nActually I think we could really use some documentation about these opcodes, not sure if current TRMs do a good job of explaining them. But a commit message with the gist would be a good start.",
+      "revId": "c1658a658c39dc7c79769c3eda611ebd96fa566f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0db87d3c_b04e784a",
+        "filename": "drivers/gpu/host1x/hw/channel_hw.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1129644
+      },
+      "writtenOn": "2015-05-22T11:35:42Z",
+      "side": 1,
+      "message": "GATHER opcode can be used also in insert mode. In this mode Host1x fetches the data from memory but instead of running the data through command processor, it pushes them directly to the active client as simple register writes.\n\nThis allows pushing a larger amount of data (i.e. loading context) through a single gather.\n\nIdeally we would have also firewall checks for this GATHER type but since https://chromium-review.googlesource.com/269896 disabled FIREWALL anyway, I think it makes no difference here. Upstream is another topic.",
+      "parentUuid": "ed4089d5_131f9c16",
       "revId": "c1658a658c39dc7c79769c3eda611ebd96fa566f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
