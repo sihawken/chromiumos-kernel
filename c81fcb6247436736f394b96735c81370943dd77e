@@ -22,6 +22,30 @@
       "revId": "c81fcb6247436736f394b96735c81370943dd77e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8dfd4deb_0bb8e9d6",
+        "filename": "drivers/clk/mediatek/clk-mtk.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-05-26T12:28:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ed05e9c3_ebfe597a",
+      "range": {
+        "startLine": 169,
+        "startChar": 12,
+        "endLine": 169,
+        "endChar": 37
+      },
+      "revId": "c81fcb6247436736f394b96735c81370943dd77e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
