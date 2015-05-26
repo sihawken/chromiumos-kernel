@@ -87,6 +87,24 @@
       "revId": "21caa18fde42bf7d93ed93c1e86194456cf8d3c0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4daef5fa_598bf420",
+        "filename": "drivers/net/wireless-3.18/ath/ath10k/mac.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 4949,
+      "author": {
+        "id": 1119409
+      },
+      "writtenOn": "2015-05-26T19:46:18Z",
+      "side": 1,
+      "message": "set multiple rates on single nss will lead here.\nex)iw wlan1 set bitrates vht-mcs-5 1:0-9\nAlso the combination you mentioned will tell FW to use given multiple rates on 2nd rf chain.",
+      "parentUuid": "0da4fdb8_0b6de7fe",
+      "revId": "21caa18fde42bf7d93ed93c1e86194456cf8d3c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
