@@ -61,7 +61,7 @@
 	};
 
 	udc: udc@7d000000 {
-		status = "okay";
+		status = "disabled";
 		nvidia,enable-pmu-vbus-detection;
 		extcon-cables = <&usbc_extcon>;
 		extcon-cable-names = "vbus";
@@ -675,6 +675,23 @@
 	};
 };
 
+&xudc {
+	status = "okay";
+
+	phys = <&padctl TEGRA_XUSB_PADCTL_UTMI_P0>,
+	       <&padctl TEGRA_XUSB_PADCTL_USB3_P0>;
+	phy-names = "usb2", "usb3";
+
+	extcon-cables = <&usbc_extcon>;
+	extcon-cable-names = "vbus";
+
+	avdd-usb-supply = <&pp3300>;
+	dvddio-pex-supply = <&avddio_1v05>;
+	hvddio-pex-supply = <&pp1800>;
+	avdd-pll-utmip-supply = <&pp1050_avdd>;
+	hvdd-pex-pll-e-supply = <&pp1800>;
+};
+
 &padctl {
 	pinctrl-0 = <&padctl_default>;
 	pinctrl-names = "default";
@@ -702,6 +719,7 @@
 	phys {
 		utmi-0 {
 			vbus-supply = <&usbc_vbus>;
+			dr_mode = "peripheral";
 		};
 
 		usb3-0 {
