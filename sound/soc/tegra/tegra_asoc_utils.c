@@ -89,6 +89,13 @@ int tegra_asoc_utils_set_rate(struct tegra_asoc_utils_data *data, int srate,
 		return err;
 	}
 
+	pr_err("clk_set_rate(%s, %d);\n", *(char**)data->clk_cdev1, mclk);
+	err = clk_set_rate(data->clk_cdev1, mclk);
+	if (err) {
+		dev_err(data->dev, "Can't set clk_cdev1 rate: %d\n", err);
+		return err;
+	}
+
 	/* Don't set cdev1/extern1 rate; it's locked to pll_a_out0 */
 
 	err = clk_prepare_enable(data->clk_pll_a);

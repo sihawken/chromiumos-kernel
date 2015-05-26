@@ -127,16 +127,14 @@ static const struct snd_soc_dapm_widget tegra_rt5677_dapm_widgets[] = {
 	SND_SOC_DAPM_SPK("Speaker", NULL),
 	SND_SOC_DAPM_HP("Headphone", tegra_rt5677_event_hp),
 	SND_SOC_DAPM_MIC("Headset Mic", NULL),
-	SND_SOC_DAPM_MIC("Internal Mic 1", NULL),
-	SND_SOC_DAPM_MIC("Internal Mic 2", NULL),
+	SND_SOC_DAPM_MIC("Internal Mic", NULL),
 };
 
 static const struct snd_kcontrol_new tegra_rt5677_controls[] = {
 	SOC_DAPM_PIN_SWITCH("Speaker"),
 	SOC_DAPM_PIN_SWITCH("Headphone"),
 	SOC_DAPM_PIN_SWITCH("Headset Mic"),
-	SOC_DAPM_PIN_SWITCH("Internal Mic 1"),
-	SOC_DAPM_PIN_SWITCH("Internal Mic 2"),
+	SOC_DAPM_PIN_SWITCH("Internal Mic"),
 };
 
 static int tegra_rt5677_asoc_init(struct snd_soc_pcm_runtime *rtd)
@@ -146,8 +144,8 @@ static int tegra_rt5677_asoc_init(struct snd_soc_pcm_runtime *rtd)
 	struct snd_soc_dapm_context *dapm = &codec->dapm;
 	struct tegra_rt5677 *machine = snd_soc_card_get_drvdata(rtd->card);
 
-	snd_soc_jack_new(codec, "Headphone Jack", SND_JACK_HEADPHONE,
-			&tegra_rt5677_hp_jack);
+	snd_soc_card_jack_new(rtd->card, "Headphone Jack", SND_JACK_HEADPHONE,
+			&tegra_rt5677_hp_jack, NULL, 0);
 	snd_soc_jack_add_pins(&tegra_rt5677_hp_jack, 1,
 			&tegra_rt5677_hp_jack_pins);
 
@@ -158,8 +156,8 @@ static int tegra_rt5677_asoc_init(struct snd_soc_pcm_runtime *rtd)
 	}
 
 
-	snd_soc_jack_new(codec, "Mic Jack", SND_JACK_MICROPHONE,
-			&tegra_rt5677_mic_jack);
+	snd_soc_card_jack_new(rtd->card, "Mic Jack", SND_JACK_MICROPHONE,
+			&tegra_rt5677_mic_jack, NULL, 0);
 	snd_soc_jack_add_pins(&tegra_rt5677_mic_jack, 1,
 			&tegra_rt5677_mic_jack_pins);
 
