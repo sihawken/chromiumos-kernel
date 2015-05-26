@@ -16,6 +16,24 @@
       "revId": "35898a349604333768c58f1cfdd696f04b1c24c9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0d5f9dfa_b3186829",
+        "filename": "drivers/input/mouse/elan_i2c.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1753,
+      "author": {
+        "id": 1001923
+      },
+      "writtenOn": "2015-05-26T21:50:28Z",
+      "side": 1,
+      "message": "Indeed, according to the internet a(http://www.linux-usb.org/usb.ids) Elan\u0027s VID seems to be\n\n0x4f3\n\nI will add it as well",
+      "parentUuid": "0d5f9dfa_3059ae90",
+      "revId": "35898a349604333768c58f1cfdd696f04b1c24c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
