@@ -19,6 +19,52 @@
     },
     {
       "key": {
+        "uuid": "6d9499c1_0d649346",
+        "filename": "drivers/clk/rockchip/clk-rk3288.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2015-05-27T17:45:20Z",
+      "side": 1,
+      "message": "Ah, this is what you\u0027re using for 136.75 (AKA 136.50)",
+      "range": {
+        "startLine": 32,
+        "startChar": 1,
+        "endLine": 32,
+        "endChar": 39
+      },
+      "revId": "358b3f30c74feb405d22b3b0b3a21e1dd9a4d061",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6d9499c1_f032dc22",
+        "filename": "drivers/clk/rockchip/clk-rk3288.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2015-05-27T17:45:20Z",
+      "side": 1,
+      "message": "If you request 13675000 with:\n\n  echo 136750000 \u003e test1\n\n...you end up with this one.\n\n       npll           1776000000\n          dclk_vop0   136615385\n\nIs that OK?\n\n...actually, if you are OK with going a little bit too fast, you could possibly try to figure out how to use:\n\n  136,800,000, 1, 57, 10\n\n...that would be .05 MHz different from 136,750,000.  You\u0027d have to change rockchip_pll_round_rate() to allow this...\n\nAnother similar option also ends up .05MHz higher.  This has a higher Nr bug also a higher Fvco:\n\n   2052000000, 2, 171, 1",
+      "range": {
+        "startLine": 50,
+        "startChar": 1,
+        "endLine": 50,
+        "endChar": 39
+      },
+      "revId": "358b3f30c74feb405d22b3b0b3a21e1dd9a4d061",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0d5f9dfa_f13ac392",
         "filename": "drivers/clk/rockchip/clk-rk3288.c",
         "patchSetId": 8
@@ -30,6 +76,24 @@
       "writtenOn": "2015-05-27T16:11:42Z",
       "side": 1,
       "message": "From email, you said this one has too much jitter",
+      "revId": "358b3f30c74feb405d22b3b0b3a21e1dd9a4d061",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6d9499c1_50e1d04c",
+        "filename": "drivers/clk/rockchip/clk-rk3288.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2015-05-27T17:45:20Z",
+      "side": 1,
+      "message": "If we\u0027re OK with small error:\n\n 1608000000, 1, 67, 1,\n\n 1608000000 / 11. \u003d 146181818\n 146250000 - 146181818 \u003d 68182 Hz or .07MHz different.",
+      "parentUuid": "0d5f9dfa_f13ac392",
       "revId": "358b3f30c74feb405d22b3b0b3a21e1dd9a4d061",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
