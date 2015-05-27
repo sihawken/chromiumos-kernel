@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0d5f9dfa_31999b51",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 8
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2015-05-27T16:11:42Z",
+      "side": 1,
+      "message": "Need a Signed-off-by",
+      "revId": "358b3f30c74feb405d22b3b0b3a21e1dd9a4d061",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0d5f9dfa_f13ac392",
+        "filename": "drivers/clk/rockchip/clk-rk3288.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2015-05-27T16:11:42Z",
+      "side": 1,
+      "message": "From email, you said this one has too much jitter",
+      "revId": "358b3f30c74feb405d22b3b0b3a21e1dd9a4d061",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
