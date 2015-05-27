@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6d9499c1_7669646b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2015-05-27T19:53:33Z",
+      "side": 1,
+      "message": "This CL is no longer doing this.",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 30
+      },
+      "revId": "ccca38037a6a980480a638eef224ae6871ddd87b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0d5f9dfa_a59ba5ed",
+        "filename": "drivers/power/bq27x00_battery.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2015-05-27T19:53:33Z",
+      "side": 1,
+      "message": "I _think_ you actually want the NAC, not the RC",
+      "range": {
+        "startLine": 53,
+        "startChar": 0,
+        "endLine": 53,
+        "endChar": 59
+      },
+      "revId": "ccca38037a6a980480a638eef224ae6871ddd87b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0d5f9dfa_8529413f",
+        "filename": "drivers/power/bq27x00_battery.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 527,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2015-05-27T19:53:33Z",
+      "side": 1,
+      "message": "Worth reading energy twice around the remaining capacity and averaging?",
+      "revId": "ccca38037a6a980480a638eef224ae6871ddd87b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6d9499c1_d68878f3",
+        "filename": "drivers/power/bq27x00_battery.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 788,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2015-05-27T19:53:33Z",
+      "side": 1,
+      "message": "Should probably also check for negative (error) values?",
+      "range": {
+        "startLine": 788,
+        "startChar": 16,
+        "endLine": 788,
+        "endChar": 44
+      },
+      "revId": "ccca38037a6a980480a638eef224ae6871ddd87b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
