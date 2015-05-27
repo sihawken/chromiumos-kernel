@@ -48,6 +48,30 @@
     },
     {
       "key": {
+        "uuid": "ed56c9ec_832eae37",
+        "filename": "drivers/power/bq27x00_battery.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2015-05-27T22:15:36Z",
+      "side": 1,
+      "message": "Actually, yours is working better than the NAC",
+      "parentUuid": "0d5f9dfa_a59ba5ed",
+      "range": {
+        "startLine": 53,
+        "startChar": 0,
+        "endLine": 53,
+        "endChar": 59
+      },
+      "revId": "ccca38037a6a980480a638eef224ae6871ddd87b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0d5f9dfa_8529413f",
         "filename": "drivers/power/bq27x00_battery.c",
         "patchSetId": 5
