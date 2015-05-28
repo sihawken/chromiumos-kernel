@@ -434,5 +434,11 @@ static __refdata struct usb_composite_driver zero_driver = {
 
 module_usb_composite_driver(zero_driver);
 
+void register_zero_driver(void)
+{
+	usb_composite_probe(&zero_driver);
+}
+EXPORT_SYMBOL_GPL(register_zero_driver);
+
 MODULE_AUTHOR("David Brownell");
 MODULE_LICENSE("GPL");

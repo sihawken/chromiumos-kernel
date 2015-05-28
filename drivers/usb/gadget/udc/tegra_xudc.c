@@ -5156,6 +5156,8 @@ static ssize_t tegra_xudc_vbus_state(struct device *dev,
 }
 static DEVICE_ATTR(vbus_state, S_IWUSR, NULL, tegra_xudc_vbus_state);
 
+extern void register_zero_driver(void);
+
 static int tegra_xudc_plat_probe(struct platform_device *pdev)
 {
 	const struct of_device_id *match;
@@ -5324,6 +5326,8 @@ static int tegra_xudc_plat_probe(struct platform_device *pdev)
 	extcon_notifications(&nvudc->vbus_extcon_nb, 0, NULL);
 
 	tegra_xudc_boost_cpu_init(nvudc);
+
+	register_zero_driver();
 
 	device_create_file(nvudc->dev, &dev_attr_vbus_state);
 	return 0;
