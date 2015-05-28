@@ -16,6 +16,7 @@
 #ifndef MT8173_MFGDVFS_H
 #define MT8173_MFGDVFS_H
 
+struct mtk_mfg_base;
 /*********************
 * GPU Frequency List
 **********************/
@@ -32,7 +33,7 @@
 #define GPU_DVFS_VOLT1                  (1130)   /* mV */
 #define GPU_DVFS_VOLT2                  (1000)   /* mV */
 
-#define GPU_DVFS_INIT_LVL               (2)
+#define GPU_DVFS_INIT_LVL               (3)
 #define GPU_DVFS_PTPOD_DISABLE_VOLT     (GPU_DVFS_VOLT2)
 
 #define GPU_ACT_REF_POWER               (530)    /* mW  */
@@ -40,36 +41,27 @@
 #define GPU_ACT_REF_VOLT                (1000)   /* mV */
 
 /* us, (DA9212 externel buck) I2C command delay 100us, Buck 10mv/us */
-#define GPU_DVFS_VOLT_SETTLE_TIME(volt_old, volt_new) \
-	(((((volt_old) > (volt_new)) ? \
-	((volt_old)-(volt_new)) : ((volt_new)-(volt_old))) + 9) / 10 + 100)
+#define GPU_DVFS_VOLT_SETTLE_TIME(mv_old, mv_new) \
+	(((((mv_old) > (mv_new)) ? \
+	((mv_old)-(mv_new)) : ((mv_new)-(mv_old))) + 9) / 10 + 100)
 
-/* mV -> uV */
-#define GPU_VOLT_TO_EXTBUCK_VAL(volt)    ((volt)*1000)
-#define GPU_VOLT_TO_EXTBUCK_MAXVAL(volt) (GPU_VOLT_TO_EXTBUCK_VAL(volt)+9999)
 
-/* register val -> mV */
-#define GPU_VOLT_TO_MV(volt)            (((volt)*625)/100+700)
+#define GPU_VOLT_TO_EXTBUCK_MAXVAL(volt) (volt+9999)
 
-struct mt_gpufreq_table_info {
-	unsigned int gpufreq_khz;
-	unsigned int gpufreq_volt;
-	unsigned int gpufreq_idx;
-};
-
-struct mt_gpufreq_power_table_info {
-	unsigned int gpufreq_khz;
-	unsigned int gpufreq_power;
-};
 
 /* Operate Point Definition */
-#define GPUOP_FREQ_TBL(khz, volt, idx) {    \
-	.gpufreq_khz = khz,                     \
-	.gpufreq_volt = volt,                   \
-	.gpufreq_idx = idx,                     \
+#define GPUOP_FREQ_TBL(khz, volt, idx) { \
+	.freq = khz,                     \
+	.volt = volt,                    \
+	.idx = idx,                      \
 }
 
-extern IMG_INT32 MTKInitFreqInfo(struct platform_device *dev);
-extern void MTKDeInitFreqInfo(struct platform_device *dev);
+extern void mtk_mfg_gpu_dvfs_init(struct mtk_mfg_base *mfg_base);
+extern void mtk_mfg_gpu_dvfs_deinit(struct mtk_mfg_base *mfg_base);
+
+#ifdef CONFIG_PM_DEVFREQ
+extern int  mtk_mfg_devfreq_init(struct mtk_mfg_base *mfg_base);
+extern void mtk_mfg_devfreq_deinit(struct mtk_mfg_base *mfg_base);
+#endif
 
 #endif /* MT8173_MFGDVFS_H */

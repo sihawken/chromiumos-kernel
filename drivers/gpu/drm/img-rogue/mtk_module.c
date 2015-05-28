@@ -74,7 +74,7 @@ MODULE_SUPPORTED_DEVICE(DEVNAME);
 EXPORT_SYMBOL(RGXInitSLC);
 #endif
 
-extern int MTKMFGGetClocks(struct platform_device* pDevice);
+#include "mt8173/mt8173_mfgsys.h"
 static int PVRSRVDriverRemove(struct platform_device *device);
 static int PVRSRVDriverProbe(struct platform_device *device);
 
@@ -193,7 +193,7 @@ static int PVRSRVDriverProbe(struct platform_device *pDevice)
 
 	if (OSStringCompare(pDevice->name,DEVNAME) != 0)
 	{
-		result = MTKMFGGetClocks(pDevice);
+		result = MTKMFGSystemInit(pDevice);
 		if (result != 0)
 			return result;
 	}
@@ -222,6 +222,8 @@ static int PVRSRVDriverProbe(struct platform_device *pDevice)
 static int PVRSRVDriverRemove(struct platform_device *pDevice)
 {
 	PVR_TRACE(("PVRSRVDriverRemove (pDevice=%p)", pDevice));
+
+	MTKMFGSystemDeInit(pDevice);
 #if (LINUX_VERSION_CODE < KERNEL_VERSION(3,14,0))
 	drm_platform_exit(&sPVRDRMDriver, pDevice);
 #else

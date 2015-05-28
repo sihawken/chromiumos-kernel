@@ -680,6 +680,17 @@
 				      "top_mem",
 				      "top_mfg";
 
+			operating-points = <
+					/* KHz uV */
+					253500 1000000
+					299000 1000000
+					396500 1000000
+					455000 1130000
+					494000 1130000
+					/* 598000 1130000 */
+					/* 698000 1130000 */
+					>;
+
 			interrupts = <0 217 IRQ_TYPE_LEVEL_LOW>;
 			interrupt-names = "RGX";
 			status = "disabled";

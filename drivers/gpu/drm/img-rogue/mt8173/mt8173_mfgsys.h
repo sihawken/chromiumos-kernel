@@ -17,21 +17,17 @@
 #ifndef MT8173_MFGSYS_H
 #define MT8173_MFGSYS_H
 
-/* control APM is enabled or not  */
-#define MTK_PM_SUPPORT 1
+#include <linux/atomic.h>
+#include <linux/hrtimer.h>
+#include <linux/ktime.h>
+#include <linux/spinlock.h>
+#include <linux/workqueue.h>
+#ifdef CONFIG_PM_DEVFREQ
+#include <linux/devfreq.h>
+#endif
 
-/* control RD is enabled or not */
-/* RD_POWER_ISLAND only enable with E2 IC, disalbe in E1 IC @2013/9/17 */
-/* #define RD_POWER_ISLAND 1 */
-
-/*  unit ms, timeout interval for DVFS detection */
-#define MTK_DVFS_SWITCH_INTERVAL  300
-
-/*  need idle device before switching DVFS  */
-#define MTK_DVFS_IDLE_DEVICE  0
-
-/* used created thread to handle DVFS switch or not */
-#define MTK_DVFS_CREATE_THREAD  0
+#define MTK_PM_SUPPORT   1
+#define MTK_GPU_DVFS_SUPPORT 1
 
 #define ENABLE_MTK_MFG_DEBUG 0
 
@@ -41,12 +37,58 @@
 #define mtk_mfg_debug(fmt, args...)
 #endif
 
-extern struct regulator *g_vgpu;
-extern struct clk *g_mmpll;
+#define MFGSYS_NO_RESOURCE  (1 << 0)
+#define MFGSYS_TRY_DVFS     (1 << 1)
 
-/* extern to be used by PVRCore_Init in RGX DDK module.c  */
-extern int MTKMFGSystemInit(void);
-extern int MTKMFGSystemDeInit(void);
+/*
+ * freq : khz, volt : uV
+ */
+struct mfgsys_fv_table {
+	u32 freq;
+	u32 volt;
+};
+
+struct mtk_mfg_base {
+	struct platform_device *pdev;
+
+	struct clk **top_clk;
+	void __iomem *reg_base;
+
+	/* for gpu device freq/volt update */
+	int mfgsys_control;
+	struct regulator *vgpu;
+	struct clk *mmpll;
+	struct mfgsys_fv_table *fv_table;
+	unsigned int fv_table_length;
+	struct mutex set_freq_lock;
+
+	/* for dvfs */
+	bool dvfs_enable;
+	int current_level;
+	int max_level;
+	struct work_struct work;
+	struct hrtimer timer;
+	spinlock_t dvfs_lock;
+
+	unsigned long utilisation;
+#ifdef CONFIG_PM_DEVFREQ
+	struct devfreq_dev_profile devfreq_profile;
+	struct devfreq *devfreq;
+	unsigned long freq;
+	void (*reset_dvfs_utilisation)(struct mtk_mfg_base *);
+	void (*get_dvfs_utilisation)(struct mtk_mfg_base *mfg_base,
+				     unsigned long *total_time,
+				     unsigned long *busy_time);
+#ifdef CONFIG_DEVFREQ_THERMAL
+	struct devfreq_cooling_device *devfreq_cooling;
+#endif
+#endif
+
+};
+
+/* extern to be used in mtk_module.c  */
+extern int MTKMFGSystemInit(struct platform_device *pdev);
+extern void MTKMFGSystemDeInit(struct platform_device *pdev);
 
 extern void MTKSysSetInitialPowerState(void);
 extern void MTKSysRestoreInitialPowerState(void);
