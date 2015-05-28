@@ -32,8 +32,10 @@
 #include <linux/slab.h>
 #include <linux/platform_device.h>
 
+/* HACK: T210 EMC driver and core DVFS is not landed.
 #include <soc/tegra/tegra_emc.h>
 #include <soc/tegra/tegra-dvfs.h>
+*/
 
 enum throttle_cap_freqs {
 	CAP_CPU = 0,
@@ -564,6 +566,10 @@ static bool tegra_throttle_cap_clk_is_ready(struct platform_device *pdev)
 		return false;
 	}
 
+/* HACK: T210 EMC driver and core DVFS is not landed, return false */
+	return false;
+
+/* HACK: T210 EMC driver and core DVFS is not landed.
 	if (of_machine_is_compatible("nvidia,tegra210"))
 		ret = tegra210_emc_is_ready();
 	else if (of_machine_is_compatible("nvidia,tegra124"))
@@ -583,6 +589,7 @@ static bool tegra_throttle_cap_clk_is_ready(struct platform_device *pdev)
 	}
 
 	return true;
+*/
 }
 
 static int tegra_throttle_probe(struct platform_device *pdev)
