@@ -22,6 +22,30 @@
       "revId": "043ef94d472bbee0243943afea3a0fb34cc11e7d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6d1bb95b_bd602f0d",
+        "filename": "arch/arm64/configs/dragon_defconfig",
+        "patchSetId": 2
+      },
+      "lineNbr": 541,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-05-28T16:08:29Z",
+      "side": 0,
+      "message": "I have no idea why this was here in the first place - we certainly weren\u0027t relying on it.",
+      "parentUuid": "ad213187_653aa695",
+      "range": {
+        "startLine": 541,
+        "startChar": 0,
+        "endLine": 541,
+        "endChar": 93
+      },
+      "revId": "043ef94d472bbee0243943afea3a0fb34cc11e7d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
