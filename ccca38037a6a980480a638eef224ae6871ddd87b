@@ -89,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "cd26659c_86bdea4b",
+        "filename": "drivers/power/bq27x00_battery.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 527,
+      "author": {
+        "id": 1114394
+      },
+      "writtenOn": "2015-05-28T02:52:06Z",
+      "side": 1,
+      "message": "Since all of everyone else only read one time, so I think just reading one time is fine.",
+      "parentUuid": "0d5f9dfa_8529413f",
+      "revId": "ccca38037a6a980480a638eef224ae6871ddd87b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6d9499c1_d68878f3",
         "filename": "drivers/power/bq27x00_battery.c",
         "patchSetId": 5
@@ -100,6 +118,30 @@
       "writtenOn": "2015-05-27T19:53:33Z",
       "side": 1,
       "message": "Should probably also check for negative (error) values?",
+      "range": {
+        "startLine": 788,
+        "startChar": 16,
+        "endLine": 788,
+        "endChar": 44
+      },
+      "revId": "ccca38037a6a980480a638eef224ae6871ddd87b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ad213187_a5c65e4a",
+        "filename": "drivers/power/bq27x00_battery.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 788,
+      "author": {
+        "id": 1114394
+      },
+      "writtenOn": "2015-05-28T02:52:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6d9499c1_d68878f3",
       "range": {
         "startLine": 788,
         "startChar": 16,
