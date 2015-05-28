@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ad213187_653aa695",
+        "filename": "arch/arm64/configs/dragon_defconfig",
+        "patchSetId": 2
+      },
+      "lineNbr": 541,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-05-28T04:01:56Z",
+      "side": 0,
+      "message": "Were you using this option?\n\nWe removed it here:\nhttps://chromium-review.googlesource.com/273248",
+      "range": {
+        "startLine": 541,
+        "startChar": 0,
+        "endLine": 541,
+        "endChar": 93
+      },
+      "revId": "043ef94d472bbee0243943afea3a0fb34cc11e7d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
