@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "b9f6d849_32c6b68c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 10
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2015-05-29T04:24:46Z",
+      "side": 1,
+      "message": "No longer part of this patch.",
+      "range": {
+        "startLine": 15,
+        "startChar": 4,
+        "endLine": 15,
+        "endChar": 34
+      },
+      "revId": "594e2c76214d5cbc9575821ad059a4ae98c1231b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0d54fde2_d6286206",
         "filename": "drivers/clk/rockchip/clk-rk3288.c",
         "patchSetId": 10
