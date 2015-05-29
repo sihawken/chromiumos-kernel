@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0d54fde2_d6286206",
+        "filename": "drivers/clk/rockchip/clk-rk3288.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2015-05-29T04:19:20Z",
+      "side": 1,
+      "message": "I guess you\u0027re picking this one instead of:\n\n RK3066_PLL_RATE( 136800000, 1, 57, 10),\n\nYour email said you tested ( 136800000, 1, 57, 10).  Did you really?\n\nIf you decide to add the new rate, don\u0027t forget to update commit message.",
+      "range": {
+        "startLine": 66,
+        "startChar": 1,
+        "endLine": 66,
+        "endChar": 39
+      },
+      "revId": "594e2c76214d5cbc9575821ad059a4ae98c1231b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
