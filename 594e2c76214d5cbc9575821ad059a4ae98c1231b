@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "ad213187_0e274fe2",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 10
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1118006
+      },
+      "writtenOn": "2015-05-29T06:00:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b9f6d849_32c6b68c",
+      "range": {
+        "startLine": 15,
+        "startChar": 4,
+        "endLine": 15,
+        "endChar": 34
+      },
+      "revId": "594e2c76214d5cbc9575821ad059a4ae98c1231b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0d54fde2_d6286206",
         "filename": "drivers/clk/rockchip/clk-rk3288.c",
         "patchSetId": 10
@@ -36,6 +60,30 @@
       "writtenOn": "2015-05-29T04:19:20Z",
       "side": 1,
       "message": "I guess you\u0027re picking this one instead of:\n\n RK3066_PLL_RATE( 136800000, 1, 57, 10),\n\nYour email said you tested ( 136800000, 1, 57, 10).  Did you really?\n\nIf you decide to add the new rate, don\u0027t forget to update commit message.",
+      "range": {
+        "startLine": 66,
+        "startChar": 1,
+        "endLine": 66,
+        "endChar": 39
+      },
+      "revId": "594e2c76214d5cbc9575821ad059a4ae98c1231b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4d3355d7_d3123e55",
+        "filename": "drivers/clk/rockchip/clk-rk3288.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1118006
+      },
+      "writtenOn": "2015-05-29T06:00:34Z",
+      "side": 1,
+      "message": "Sorry for this one, the finally param would be the original 1368MHz. I make an mistaken in e-mail, cause when I start add the new 1368MHz, I see there are already one, so my follow experiments are relate to the origin.",
+      "parentUuid": "0d54fde2_d6286206",
       "range": {
         "startLine": 66,
         "startChar": 1,
