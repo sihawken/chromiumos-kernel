@@ -48,6 +48,54 @@
     },
     {
       "key": {
+        "uuid": "cd26659c_4fef85fe",
+        "filename": "drivers/gpu/drm/rockchip/dw_hdmi-rockchip.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 268,
+      "author": {
+        "id": 1118006
+      },
+      "writtenOn": "2015-05-29T08:47:06Z",
+      "side": 1,
+      "message": "thanks .... :-)",
+      "parentUuid": "0d54fde2_36fa8ef0",
+      "range": {
+        "startLine": 268,
+        "startChar": 11,
+        "endLine": 268,
+        "endChar": 19
+      },
+      "revId": "ba61ab0558537908fc70d3fbefb796bf3c176e3f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "cd26659c_6fec4109",
+        "filename": "drivers/gpu/drm/rockchip/dw_hdmi-rockchip.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 268,
+      "author": {
+        "id": 1118006
+      },
+      "writtenOn": "2015-05-29T08:47:06Z",
+      "side": 1,
+      "message": "thanks .... :-)",
+      "parentUuid": "0d54fde2_b6e67e58",
+      "range": {
+        "startLine": 268,
+        "startChar": 19,
+        "endLine": 268,
+        "endChar": 20
+      },
+      "revId": "ba61ab0558537908fc70d3fbefb796bf3c176e3f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0d54fde2_d6a30200",
         "filename": "drivers/gpu/drm/rockchip/dw_hdmi-rockchip.c",
         "patchSetId": 2
@@ -65,6 +113,24 @@
     },
     {
       "key": {
+        "uuid": "cd26659c_8f097d66",
+        "filename": "drivers/gpu/drm/rockchip/dw_hdmi-rockchip.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 269,
+      "author": {
+        "id": 1118006
+      },
+      "writtenOn": "2015-05-29T08:47:06Z",
+      "side": 1,
+      "message": "thanks",
+      "parentUuid": "0d54fde2_d6a30200",
+      "revId": "ba61ab0558537908fc70d3fbefb796bf3c176e3f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0d54fde2_16ae6ae6",
         "filename": "drivers/gpu/drm/rockchip/dw_hdmi-rockchip.c",
         "patchSetId": 2
@@ -76,6 +142,30 @@
       "writtenOn": "2015-05-29T04:47:14Z",
       "side": 1,
       "message": ", so after disscuss with doug and stephane, we plan",
+      "range": {
+        "startLine": 270,
+        "startChar": 11,
+        "endLine": 270,
+        "endChar": 15
+      },
+      "revId": "ba61ab0558537908fc70d3fbefb796bf3c176e3f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ad213187_6ed603ee",
+        "filename": "drivers/gpu/drm/rockchip/dw_hdmi-rockchip.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 270,
+      "author": {
+        "id": 1118006
+      },
+      "writtenOn": "2015-05-29T08:47:06Z",
+      "side": 1,
+      "message": "thanks",
+      "parentUuid": "0d54fde2_16ae6ae6",
       "range": {
         "startLine": 270,
         "startChar": 11,
@@ -145,6 +235,30 @@
       "writtenOn": "2015-05-29T04:47:14Z",
       "side": 1,
       "message": "mode is the original mode\nadj_mode could have been already adjusted by a preceeding mode_fixup\nI think it would be better to check adj_mode-\u003eclock here in case it was already adjusted.",
+      "range": {
+        "startLine": 277,
+        "startChar": 18,
+        "endLine": 277,
+        "endChar": 23
+      },
+      "revId": "ba61ab0558537908fc70d3fbefb796bf3c176e3f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4d3355d7_73e6f25b",
+        "filename": "drivers/gpu/drm/rockchip/dw_hdmi-rockchip.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 277,
+      "author": {
+        "id": 1118006
+      },
+      "writtenOn": "2015-05-29T08:47:06Z",
+      "side": 1,
+      "message": "I can not quite understand this commend. I mean if we found that adj_mode-\u003eclock !\u003d mode-\u003eclock, seems we still need to fix the adj_mode-\u003eclock to what we want. Besides I find that vop \u0026 dw_hdmi driver would not modify the adj_mode-\u003eclock, they only return the bad_mode/good_mode flag.",
+      "parentUuid": "ed56c9ec_8fb316da",
       "range": {
         "startLine": 277,
         "startChar": 18,
