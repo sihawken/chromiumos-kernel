@@ -22,6 +22,138 @@
       "revId": "ba61ab0558537908fc70d3fbefb796bf3c176e3f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0d54fde2_b6e67e58",
+        "filename": "drivers/gpu/drm/rockchip/dw_hdmi-rockchip.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 268,
+      "author": {
+        "id": 1003290
+      },
+      "writtenOn": "2015-05-29T04:47:14Z",
+      "side": 1,
+      "message": "Hardware:?",
+      "range": {
+        "startLine": 268,
+        "startChar": 19,
+        "endLine": 268,
+        "endChar": 20
+      },
+      "revId": "ba61ab0558537908fc70d3fbefb796bf3c176e3f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0d54fde2_d6a30200",
+        "filename": "drivers/gpu/drm/rockchip/dw_hdmi-rockchip.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 269,
+      "author": {
+        "id": 1003290
+      },
+      "writtenOn": "2015-05-29T04:47:14Z",
+      "side": 1,
+      "message": "generate both accurate 136.75MHz and good jitter performance",
+      "revId": "ba61ab0558537908fc70d3fbefb796bf3c176e3f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0d54fde2_16ae6ae6",
+        "filename": "drivers/gpu/drm/rockchip/dw_hdmi-rockchip.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 270,
+      "author": {
+        "id": 1003290
+      },
+      "writtenOn": "2015-05-29T04:47:14Z",
+      "side": 1,
+      "message": ", so after disscuss with doug and stephane, we plan",
+      "range": {
+        "startLine": 270,
+        "startChar": 11,
+        "endLine": 270,
+        "endChar": 15
+      },
+      "revId": "ba61ab0558537908fc70d3fbefb796bf3c176e3f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0d54fde2_36b36e4e",
+        "filename": "drivers/gpu/drm/rockchip/dw_hdmi-rockchip.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 271,
+      "author": {
+        "id": 1003290
+      },
+      "writtenOn": "2015-05-29T04:47:14Z",
+      "side": 1,
+      "message": "could ?have? good",
+      "range": {
+        "startLine": 271,
+        "startChar": 62,
+        "endLine": 271,
+        "endChar": 63
+      },
+      "revId": "ba61ab0558537908fc70d3fbefb796bf3c176e3f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b9f6d849_527ca26a",
+        "filename": "drivers/gpu/drm/rockchip/dw_hdmi-rockchip.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 273,
+      "author": {
+        "id": 1003290
+      },
+      "writtenOn": "2015-05-29T04:47:14Z",
+      "side": 1,
+      "message": "choose?",
+      "range": {
+        "startLine": 273,
+        "startChar": 24,
+        "endLine": 273,
+        "endChar": 29
+      },
+      "revId": "ba61ab0558537908fc70d3fbefb796bf3c176e3f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ed56c9ec_8fb316da",
+        "filename": "drivers/gpu/drm/rockchip/dw_hdmi-rockchip.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 277,
+      "author": {
+        "id": 1003290
+      },
+      "writtenOn": "2015-05-29T04:47:14Z",
+      "side": 1,
+      "message": "mode is the original mode\nadj_mode could have been already adjusted by a preceeding mode_fixup\nI think it would be better to check adj_mode-\u003eclock here in case it was already adjusted.",
+      "range": {
+        "startLine": 277,
+        "startChar": 18,
+        "endLine": 277,
+        "endChar": 23
+      },
+      "revId": "ba61ab0558537908fc70d3fbefb796bf3c176e3f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
