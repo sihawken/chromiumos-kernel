@@ -53,6 +53,24 @@
     },
     {
       "key": {
+        "uuid": "ed56c9ec_999e04ac",
+        "filename": "drivers/gpu/drm/tegra/Makefile",
+        "patchSetId": 3
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1000315
+      },
+      "writtenOn": "2015-05-29T02:01:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ed4089d5_f35478ac",
+      "revId": "3965209a00c3211c9fd3ace08c8c1a0425d49c14",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ed67a99d_2aafdf5e",
         "filename": "drivers/gpu/drm/tegra/drm.h",
         "patchSetId": 3
@@ -81,6 +99,30 @@
       "writtenOn": "2015-05-20T18:55:20Z",
       "side": 1,
       "message": "nit: It\u0027s useful to put the units in the name, ie:\n\nFLCN_IDLE_TIMEOUT_DEFAULT_US\nFLCN_IDLE_CHECK_PERIOD_US",
+      "range": {
+        "startLine": 34,
+        "startChar": 7,
+        "endLine": 35,
+        "endChar": 31
+      },
+      "revId": "3965209a00c3211c9fd3ace08c8c1a0425d49c14",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0d54fde2_259eda38",
+        "filename": "drivers/gpu/drm/tegra/flcn.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1000315
+      },
+      "writtenOn": "2015-05-29T02:01:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ad2bf115_7eb345db",
       "range": {
         "startLine": 34,
         "startChar": 7,
@@ -221,6 +263,54 @@
     },
     {
       "key": {
+        "uuid": "b9f6d849_fd6ca730",
+        "filename": "drivers/gpu/drm/tegra/flcn.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1000315
+      },
+      "writtenOn": "2015-05-29T02:01:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cd302581_eac1cf35",
+      "range": {
+        "startLine": 110,
+        "startChar": 36,
+        "endLine": 110,
+        "endChar": 49
+      },
+      "revId": "3965209a00c3211c9fd3ace08c8c1a0425d49c14",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b9f6d849_1dbab32e",
+        "filename": "drivers/gpu/drm/tegra/flcn.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1000315
+      },
+      "writtenOn": "2015-05-29T02:01:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ad2bf115_feef55b1",
+      "range": {
+        "startLine": 110,
+        "startChar": 0,
+        "endLine": 110,
+        "endChar": 5
+      },
+      "revId": "3965209a00c3211c9fd3ace08c8c1a0425d49c14",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ad2bf115_bee9ddae",
         "filename": "drivers/gpu/drm/tegra/flcn.c",
         "patchSetId": 3
@@ -267,6 +357,54 @@
     },
     {
       "key": {
+        "uuid": "ed56c9ec_00437d06",
+        "filename": "drivers/gpu/drm/tegra/flcn.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1000315
+      },
+      "writtenOn": "2015-05-29T02:01:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ad2bf115_bee9ddae",
+      "range": {
+        "startLine": 115,
+        "startChar": 0,
+        "endLine": 115,
+        "endChar": 4
+      },
+      "revId": "3965209a00c3211c9fd3ace08c8c1a0425d49c14",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b9f6d849_3d832f56",
+        "filename": "drivers/gpu/drm/tegra/flcn.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1000315
+      },
+      "writtenOn": "2015-05-29T02:01:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cd302581_0ac76b49",
+      "range": {
+        "startLine": 115,
+        "startChar": 34,
+        "endLine": 115,
+        "endChar": 40
+      },
+      "revId": "3965209a00c3211c9fd3ace08c8c1a0425d49c14",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "cd302581_2ac0272a",
         "filename": "drivers/gpu/drm/tegra/flcn.c",
         "patchSetId": 3
@@ -278,6 +416,30 @@
       "writtenOn": "2015-05-20T18:55:20Z",
       "side": 1,
       "message": "This method of waiting will introduce a bit of drift as you\u0027re looping. Checkout wait_for() in drivers/gpu/drm/i915/intel_drv.h for a more precise way to accomplish this.",
+      "range": {
+        "startLine": 122,
+        "startChar": 0,
+        "endLine": 137,
+        "endChar": 19
+      },
+      "revId": "3965209a00c3211c9fd3ace08c8c1a0425d49c14",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0d54fde2_853a2644",
+        "filename": "drivers/gpu/drm/tegra/flcn.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1000315
+      },
+      "writtenOn": "2015-05-29T02:01:59Z",
+      "side": 1,
+      "message": "Done.  I think I\u0027m going to steal the macros in intel_drv.h if nobody objects.  Sadly, now the macros are in two places...but that seems preferable to implementing the same exact thing slightly differently.  It can hint to someone looking at this stuff that these macros are useful enough to commonize.",
+      "parentUuid": "cd302581_2ac0272a",
       "range": {
         "startLine": 122,
         "startChar": 0,
@@ -336,6 +498,30 @@
     },
     {
       "key": {
+        "uuid": "ed56c9ec_03454778",
+        "filename": "drivers/gpu/drm/tegra/flcn.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1000315
+      },
+      "writtenOn": "2015-05-29T02:01:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8d2aad12_5d6a0f1a",
+      "range": {
+        "startLine": 142,
+        "startChar": 0,
+        "endLine": 158,
+        "endChar": 19
+      },
+      "revId": "3965209a00c3211c9fd3ace08c8c1a0425d49c14",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ed4089d5_7369486b",
         "filename": "drivers/gpu/drm/tegra/flcn.c",
         "patchSetId": 3
@@ -347,6 +533,24 @@
       "writtenOn": "2015-05-21T13:16:15Z",
       "side": 1,
       "message": "Why not simply offset?",
+      "revId": "3965209a00c3211c9fd3ace08c8c1a0425d49c14",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ed56c9ec_8353f76e",
+        "filename": "drivers/gpu/drm/tegra/flcn.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 1000315
+      },
+      "writtenOn": "2015-05-29T02:01:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ed4089d5_7369486b",
       "revId": "3965209a00c3211c9fd3ace08c8c1a0425d49c14",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -370,6 +574,24 @@
     },
     {
       "key": {
+        "uuid": "ed56c9ec_a3a55b81",
+        "filename": "drivers/gpu/drm/tegra/flcn.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1000315
+      },
+      "writtenOn": "2015-05-29T02:01:59Z",
+      "side": 1,
+      "message": "Done.  I\u0027m going to use your suggestion of \"chunk\" unless someone objects.",
+      "parentUuid": "ed67a99d_aa742f7c",
+      "revId": "3965209a00c3211c9fd3ace08c8c1a0425d49c14",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ed67a99d_4a5a530c",
         "filename": "drivers/gpu/drm/tegra/flcn.c",
         "patchSetId": 3
@@ -381,6 +603,24 @@
       "writtenOn": "2015-05-21T13:16:15Z",
       "side": 1,
       "message": "\"w\" is an unusual name for a loop variable. Why not use the more idiomatic \"i\"? This should also be unsigned. Or perhaps even size_t to match the type of ucode_fw-\u003esize.",
+      "revId": "3965209a00c3211c9fd3ace08c8c1a0425d49c14",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0d54fde2_e8090965",
+        "filename": "drivers/gpu/drm/tegra/flcn.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 186,
+      "author": {
+        "id": 1000315
+      },
+      "writtenOn": "2015-05-29T02:01:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ed67a99d_4a5a530c",
       "revId": "3965209a00c3211c9fd3ace08c8c1a0425d49c14",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -404,6 +644,24 @@
     },
     {
       "key": {
+        "uuid": "0d54fde2_688b5921",
+        "filename": "drivers/gpu/drm/tegra/flcn.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 194,
+      "author": {
+        "id": 1000315
+      },
+      "writtenOn": "2015-05-29T02:01:59Z",
+      "side": 1,
+      "message": "It seems like this is just an arbitrary magic number used as a sanity check to see if the firmware is good, and whoever puts together the firmware has decided to use the PCI vendor ID for no particular reason.  So yeah, it is a little weird.  I think instead of including pci_ids.h (since this has nothing to do with PCI), I\u0027ll just stick this magic number in a macro so that the code reads better.",
+      "parentUuid": "ad4211dc_26b37700",
+      "revId": "3965209a00c3211c9fd3ace08c8c1a0425d49c14",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ad2bf115_1e8b31f0",
         "filename": "drivers/gpu/drm/tegra/flcn.c",
         "patchSetId": 3
@@ -415,6 +673,30 @@
       "writtenOn": "2015-05-20T18:55:20Z",
       "side": 1,
       "message": "This should be pulled out into a #define",
+      "range": {
+        "startLine": 212,
+        "startChar": 48,
+        "endLine": 212,
+        "endChar": 58
+      },
+      "revId": "3965209a00c3211c9fd3ace08c8c1a0425d49c14",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ed56c9ec_9e88aa24",
+        "filename": "drivers/gpu/drm/tegra/flcn.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 212,
+      "author": {
+        "id": 1000315
+      },
+      "writtenOn": "2015-05-29T02:01:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ad2bf115_1e8b31f0",
       "range": {
         "startLine": 212,
         "startChar": 48,
@@ -474,6 +756,30 @@
     },
     {
       "key": {
+        "uuid": "b9f6d849_8cde8f50",
+        "filename": "drivers/gpu/drm/tegra/flcn.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 250,
+      "author": {
+        "id": 1000315
+      },
+      "writtenOn": "2015-05-29T02:01:59Z",
+      "side": 1,
+      "message": "Thierry, what API do you suggest I use for allocating this firmware memory?",
+      "parentUuid": "ed4089d5_93664c9b",
+      "range": {
+        "startLine": 250,
+        "startChar": 1,
+        "endLine": 250,
+        "endChar": 46
+      },
+      "revId": "3965209a00c3211c9fd3ace08c8c1a0425d49c14",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ad2bf115_e996bd4a",
         "filename": "drivers/gpu/drm/tegra/flcn.c",
         "patchSetId": 3
@@ -485,6 +791,30 @@
       "writtenOn": "2015-05-20T18:55:20Z",
       "side": 1,
       "message": "Same wait_for() comment",
+      "range": {
+        "startLine": 287,
+        "startChar": 1,
+        "endLine": 302,
+        "endChar": 19
+      },
+      "revId": "3965209a00c3211c9fd3ace08c8c1a0425d49c14",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b9f6d849_ac16eb77",
+        "filename": "drivers/gpu/drm/tegra/flcn.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 302,
+      "author": {
+        "id": 1000315
+      },
+      "writtenOn": "2015-05-29T02:01:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ad2bf115_e996bd4a",
       "range": {
         "startLine": 287,
         "startChar": 1,
@@ -514,6 +844,24 @@
     },
     {
       "key": {
+        "uuid": "ed56c9ec_59eadca2",
+        "filename": "drivers/gpu/drm/tegra/flcn.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 334,
+      "author": {
+        "id": 1000315
+      },
+      "writtenOn": "2015-05-29T02:01:59Z",
+      "side": 1,
+      "message": "Yeah, why not treat code the same as data and make use of the code size field in the fw header?\n\nAnyway, I did just that, and weirdly, the code size in the firmware header comes back as 768.  Still loads okay, and my nvrm_channel tests pass, but now I\u0027m less confident about treating the fw code size generically.  I\u0027ll investigate further, but meanwhile, since things still appear to work, I\u0027ll leave this improvement in.",
+      "parentUuid": "ed67a99d_ca4e434c",
+      "revId": "3965209a00c3211c9fd3ace08c8c1a0425d49c14",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ad2bf115_290ef536",
         "filename": "drivers/gpu/drm/tegra/flcn.c",
         "patchSetId": 3
@@ -525,6 +873,30 @@
       "writtenOn": "2015-05-20T18:55:20Z",
       "side": 1,
       "message": "if (err) {",
+      "range": {
+        "startLine": 360,
+        "startChar": 1,
+        "endLine": 360,
+        "endChar": 14
+      },
+      "revId": "3965209a00c3211c9fd3ace08c8c1a0425d49c14",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0d54fde2_eb190333",
+        "filename": "drivers/gpu/drm/tegra/flcn.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 360,
+      "author": {
+        "id": 1000315
+      },
+      "writtenOn": "2015-05-29T02:01:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ad2bf115_290ef536",
       "range": {
         "startLine": 360,
         "startChar": 1,
@@ -583,6 +955,30 @@
     },
     {
       "key": {
+        "uuid": "0d54fde2_4bcdaf03",
+        "filename": "drivers/gpu/drm/tegra/flcn.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 495,
+      "author": {
+        "id": 1000315
+      },
+      "writtenOn": "2015-05-29T02:01:59Z",
+      "side": 1,
+      "message": "I\u0027m going to have validate_reg() fail if count \u003c 0.  Then the read and write paths are taken care of.  count \u003d\u003d 0 is okay...degenerate case and weird, but okay.\n\nJust noticed...validate_reg() has some weird logic in that boundary checking conditional that actually protects against a negative count...but it looks really weird.  I\u0027m going to get rid of that in favor of a more obvious implementation.",
+      "parentUuid": "ad2bf115_692dcd8e",
+      "range": {
+        "startLine": 495,
+        "startChar": 8,
+        "endLine": 495,
+        "endChar": 15
+      },
+      "revId": "3965209a00c3211c9fd3ace08c8c1a0425d49c14",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8d2aad12_085a17d6",
         "filename": "drivers/gpu/drm/tegra/flcn.c",
         "patchSetId": 3
@@ -594,6 +990,30 @@
       "writtenOn": "2015-05-20T18:55:20Z",
       "side": 1,
       "message": "If this is false, you\u0027ll dereference NULL on line 627. Might want to return an error if you don\u0027t want to support non-dt devices.",
+      "range": {
+        "startLine": 599,
+        "startChar": 1,
+        "endLine": 599,
+        "endChar": 20
+      },
+      "revId": "3965209a00c3211c9fd3ace08c8c1a0425d49c14",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0d54fde2_8b34f78a",
+        "filename": "drivers/gpu/drm/tegra/flcn.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 599,
+      "author": {
+        "id": 1000315
+      },
+      "writtenOn": "2015-05-29T02:01:59Z",
+      "side": 1,
+      "message": "Yeah, seems the original version of this driver, ported from a non-drm framework, actually supports platform data for this stuff, and whoever pulled it over into the drm framework didn\u0027t bother bringing that over.  I think it\u0027s pointless anyway, so yeah, I\u0027ll just fail out if there\u0027s no dt node.",
+      "parentUuid": "8d2aad12_085a17d6",
       "range": {
         "startLine": 599,
         "startChar": 1,
