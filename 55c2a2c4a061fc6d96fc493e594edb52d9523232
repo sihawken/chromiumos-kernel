@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0d54fde2_180f7068",
+        "filename": "drivers/gpu/drm/bridge/dw_hdmi.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 1642,
+      "author": {
+        "id": 1003290
+      },
+      "writtenOn": "2015-05-29T23:37:06Z",
+      "side": 1,
+      "message": "wouldnt simple assignment *hdmi-\u003eprevious_mode \u003d *adjusted_mode; work better here?\n\nthe current mode is stored in mode member of drm_crtc structure. wouldnt it be better to just use it from there (encoder-\u003ecrtc-\u003emode) instead of storing it ourselves?",
+      "revId": "55c2a2c4a061fc6d96fc493e594edb52d9523232",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
