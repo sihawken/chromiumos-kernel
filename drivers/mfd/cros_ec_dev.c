@@ -88,15 +88,16 @@ static int ec_device_release(struct inode *inode, struct file *filp)
 static ssize_t ec_device_read(struct file *filp, char __user *buffer,
 			      size_t length, loff_t *offset)
 {
-	char msg[sizeof(struct ec_response_get_version) +
-		 sizeof(CROS_EC_DEV_VERSION)];
+	static char msg[sizeof(struct ec_response_get_version) +
+			sizeof(CROS_EC_DEV_VERSION)];
 	size_t count;
-	int ret;
+	static int ret = -1;
 
 	if (*offset != 0)
 		return 0;
 
-	ret = ec_get_version(ec, msg, sizeof(msg));
+	if (ret)
+		ret = ec_get_version(ec, msg, sizeof(msg));
 	if (ret)
 		return ret;
 	count = min(length, strlen(msg));
