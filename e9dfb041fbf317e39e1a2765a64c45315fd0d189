@@ -16,6 +16,24 @@
       "revId": "e9dfb041fbf317e39e1a2765a64c45315fd0d189",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ad213187_99bd4b4c",
+        "filename": "drivers/gpu/drm/rockchip/dw_hdmi-rockchip.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 208,
+      "author": {
+        "id": 1118006
+      },
+      "writtenOn": "2015-05-31T07:33:39Z",
+      "side": 1,
+      "message": "yes, double check by Designerware datebook and retest 1080p, thanks",
+      "parentUuid": "b91fb853_774f830b",
+      "revId": "e9dfb041fbf317e39e1a2765a64c45315fd0d189",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
