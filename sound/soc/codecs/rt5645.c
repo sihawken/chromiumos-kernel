@@ -2781,6 +2781,10 @@ static int rt5645_irq_detection(struct rt5645_priv *rt5645)
 		break;
 	}
 
+	dev_info(rt5645->codec->dev,
+			"Reporting 0x%04x\n",
+					report);
+
 	snd_soc_jack_report(rt5645->hp_jack, report, SND_JACK_HEADPHONE);
 	snd_soc_jack_report(rt5645->mic_jack, report, SND_JACK_MICROPHONE);
 	if (rt5645->en_button_func)
