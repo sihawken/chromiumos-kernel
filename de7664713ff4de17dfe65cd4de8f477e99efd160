@@ -201,6 +201,30 @@
       "revId": "de7664713ff4de17dfe65cd4de8f477e99efd160",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "19dc44fc_705550ca",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8173-oak.dtsi",
+        "patchSetId": 14
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2015-06-02T04:09:34Z",
+      "side": 1,
+      "message": "That\u0027s what I\u0027m assuming...\n\nHenry?",
+      "parentUuid": "d9c54c25_4e63d392",
+      "range": {
+        "startLine": 91,
+        "startChar": 38,
+        "endLine": 91,
+        "endChar": 40
+      },
+      "revId": "de7664713ff4de17dfe65cd4de8f477e99efd160",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
