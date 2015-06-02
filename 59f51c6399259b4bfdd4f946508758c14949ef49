@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d9c54c25_b4196883",
+        "filename": "Documentation/devicetree/bindings/sound/mtk-afe-pcm.txt",
+        "patchSetId": 3
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2015-06-02T10:47:20Z",
+      "side": 1,
+      "message": "Should this be removed?",
+      "revId": "59f51c6399259b4bfdd4f946508758c14949ef49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
