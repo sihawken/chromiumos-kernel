@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f9de90f5_cfaedd6f",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8173-oak-rev0.dts",
+        "patchSetId": 15
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1128927
+      },
+      "writtenOn": "2015-06-02T03:46:01Z",
+      "side": 1,
+      "message": "Hi, \nFor rev0 : eint5\nFor rev1 : eint11\nThanks.",
+      "revId": "af28cd1c234f8b9eed618266fc9efafbff65c772",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
