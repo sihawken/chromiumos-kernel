@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "19dc44fc_7058f05b",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8173-oak.dtsi",
+        "patchSetId": 14
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1128927
+      },
+      "writtenOn": "2015-06-02T01:38:15Z",
+      "side": 1,
+      "message": "Interrupt number was different between rev0 and rev1.\nFor rev0 : eint5\nFor rev1 : eint11",
+      "revId": "de7664713ff4de17dfe65cd4de8f477e99efd160",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
