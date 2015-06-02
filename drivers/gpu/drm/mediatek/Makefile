@@ -10,6 +10,9 @@ mediatek-drm-y := mtk_disp_ovl.o \
 		  mtk_dsi.o \
 		  mtk_mipi_tx.o \
 		  mtk_dpi.o
+ifeq ($(CONFIG_DEBUG_FS),y)
+mediatek-drm-y += mtk_drm_debugfs.o
+endif
 
 ifeq ($(CONFIG_DEBUG_FS),y)
 	mediatek-drm-y += mtk_dsi_debugfs.o
