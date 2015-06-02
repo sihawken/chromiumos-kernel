@@ -24,6 +24,7 @@
 #include <drm/mediatek_drm.h>
 
 #include "mediatek_drm_crtc.h"
+#include "mediatek_drm_debugfs.h"
 #include "mediatek_drm_dmabuf.h"
 #include "mediatek_drm_drv.h"
 #include "mediatek_drm_fb.h"
@@ -121,6 +122,9 @@ static int mtk_drm_kms_init(struct drm_device *dev)
 
 #ifdef CONFIG_DRM_MEDIATEK_FBDEV
 	mtk_fbdev_create(dev);
+#endif
+#ifdef CONFIG_DEBUG_FS
+	mediatek_drm_debugfs_init(dev);
 #endif
 
 	return 0;
