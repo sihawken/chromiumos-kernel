@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d9ae2c65_ecf4ff00",
+        "filename": "drivers/gpu/drm/mediatek/mediatek_drm_drv.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 231,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-06-02T17:44:09Z",
+      "side": 1,
+      "message": "WARNING: space prohibited before semicolon",
+      "range": {
+        "startLine": 231,
+        "startChar": 1,
+        "endLine": 231,
+        "endChar": 21
+      },
+      "revId": "72d127256c6facfc6171b60a1b604b6caaf40d66",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b9a97860_6e04831d",
+        "filename": "drivers/gpu/drm/mediatek/mediatek_drm_drv.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 247,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-06-02T17:44:09Z",
+      "side": 1,
+      "message": "WARNING: space prohibited before semicolon",
+      "range": {
+        "startLine": 247,
+        "startChar": 1,
+        "endLine": 247,
+        "endChar": 21
+      },
+      "revId": "72d127256c6facfc6171b60a1b604b6caaf40d66",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d9ae2c65_acee072b",
+        "filename": "drivers/gpu/drm/mediatek/mediatek_drm_drv.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 336,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-06-02T17:44:09Z",
+      "side": 1,
+      "message": "Just 1 empty line at end of each file",
+      "range": {
+        "startLine": 335,
+        "startChar": 0,
+        "endLine": 336,
+        "endChar": 0
+      },
+      "revId": "72d127256c6facfc6171b60a1b604b6caaf40d66",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
