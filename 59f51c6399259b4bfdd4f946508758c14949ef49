@@ -16,6 +16,499 @@
       "revId": "59f51c6399259b4bfdd4f946508758c14949ef49",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d9c54c25_744f800b",
+        "filename": "sound/soc/mediatek/mtk-afe-pcm.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2015-06-02T12:50:01Z",
+      "side": 1,
+      "message": "0x033c",
+      "revId": "59f51c6399259b4bfdd4f946508758c14949ef49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "19dc44fc_736ebaac",
+        "filename": "sound/soc/mediatek/mtk-afe-pcm.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2015-06-02T12:50:01Z",
+      "side": 1,
+      "message": "0x013c",
+      "revId": "59f51c6399259b4bfdd4f946508758c14949ef49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d9c54c25_34dc980d",
+        "filename": "sound/soc/mediatek/mtk-afe-pcm.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2015-06-02T12:50:01Z",
+      "side": 1,
+      "message": "Is that enum really worth it? You only use it once below in mtk_afe_i2s_rates.",
+      "revId": "59f51c6399259b4bfdd4f946508758c14949ef49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "19dc44fc_1373ae93",
+        "filename": "sound/soc/mediatek/mtk-afe-pcm.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 208,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2015-06-02T12:50:01Z",
+      "side": 1,
+      "message": "uint32_t",
+      "revId": "59f51c6399259b4bfdd4f946508758c14949ef49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d9c54c25_1444fcea",
+        "filename": "sound/soc/mediatek/mtk-afe-pcm.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 228,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2015-06-02T12:50:01Z",
+      "side": 1,
+      "message": "uint32_t",
+      "revId": "59f51c6399259b4bfdd4f946508758c14949ef49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f9de90f5_126dea7c",
+        "filename": "sound/soc/mediatek/mtk-afe-pcm.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 242,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2015-06-02T12:50:01Z",
+      "side": 1,
+      "message": "int fs. And error checking.",
+      "revId": "59f51c6399259b4bfdd4f946508758c14949ef49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "19dc44fc_f3594a0c",
+        "filename": "sound/soc/mediatek/mtk-afe-pcm.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 270,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2015-06-02T12:50:01Z",
+      "side": 1,
+      "message": "I\u0027m having a doubt here. If enable guaranteed to be 1 or 0 (e.g. if we pass a non-negative integer to this function, it gets set to 1?).\n\nIt works that way in user-space with -std\u003dc99, but I\u0027m not sure about the kernel implementation.",
+      "revId": "59f51c6399259b4bfdd4f946508758c14949ef49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d9c54c25_f4405006",
+        "filename": "sound/soc/mediatek/mtk-afe-pcm.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 299,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2015-06-02T12:50:01Z",
+      "side": 1,
+      "message": "What are bits 8 and 9? Maybe add a define?",
+      "revId": "59f51c6399259b4bfdd4f946508758c14949ef49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "19dc44fc_d3e766d1",
+        "filename": "sound/soc/mediatek/mtk-afe-pcm.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 342,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2015-06-02T12:50:01Z",
+      "side": 1,
+      "message": "Same bits as above.",
+      "revId": "59f51c6399259b4bfdd4f946508758c14949ef49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f9de90f5_b2e17e94",
+        "filename": "sound/soc/mediatek/mtk-afe-pcm.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 445,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2015-06-02T12:50:01Z",
+      "side": 1,
+      "message": "Above you use 0xfffffffe, here ~1. I\u0027m not sure what\u0027s best, but be consistent.",
+      "revId": "59f51c6399259b4bfdd4f946508758c14949ef49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f9de90f5_72f3166c",
+        "filename": "sound/soc/mediatek/mtk-afe-pcm.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 449,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2015-06-02T12:50:01Z",
+      "side": 1,
+      "message": "Any reason why the cases are in reverse order? e.g. instead of\ncase 1:\ncase 2:\n...",
+      "revId": "59f51c6399259b4bfdd4f946508758c14949ef49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "19dc44fc_13a5ee8b",
+        "filename": "sound/soc/mediatek/mtk-afe-pcm.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 494,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2015-06-02T12:50:01Z",
+      "side": 1,
+      "message": "dev_dbg?",
+      "revId": "59f51c6399259b4bfdd4f946508758c14949ef49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "19dc44fc_73a0fa7c",
+        "filename": "sound/soc/mediatek/mtk-afe-pcm.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 500,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2015-06-02T12:50:01Z",
+      "side": 1,
+      "message": "Define?",
+      "revId": "59f51c6399259b4bfdd4f946508758c14949ef49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d9c54c25_34d6d8be",
+        "filename": "sound/soc/mediatek/mtk-afe-pcm.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 503,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2015-06-02T12:50:01Z",
+      "side": 1,
+      "message": "Wah, what\u0027s 0xf9ab08?",
+      "revId": "59f51c6399259b4bfdd4f946508758c14949ef49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "19dc44fc_d3ae866f",
+        "filename": "sound/soc/mediatek/mtk-afe-pcm.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 576,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2015-06-02T12:50:01Z",
+      "side": 1,
+      "message": "Only used twice: might not be worth a variable.",
+      "revId": "59f51c6399259b4bfdd4f946508758c14949ef49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f9de90f5_f2fe2630",
+        "filename": "sound/soc/mediatek/mtk-afe-pcm.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 577,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2015-06-02T12:50:01Z",
+      "side": 1,
+      "message": "You use memif-\u003edata-\u003emono_shift directly, but put fs_shift in a variable. Any reason?",
+      "revId": "59f51c6399259b4bfdd4f946508758c14949ef49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "19dc44fc_33aa725d",
+        "filename": "sound/soc/mediatek/mtk-afe-pcm.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 582,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2015-06-02T12:50:01Z",
+      "side": 1,
+      "message": "Space after first comma.",
+      "revId": "59f51c6399259b4bfdd4f946508758c14949ef49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f9de90f5_92fb1a3f",
+        "filename": "sound/soc/mediatek/mtk-afe-pcm.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 620,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2015-06-02T12:50:01Z",
+      "side": 1,
+      "message": "Declare mono here?",
+      "revId": "59f51c6399259b4bfdd4f946508758c14949ef49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f9de90f5_7268f66d",
+        "filename": "sound/soc/mediatek/mtk-afe-pcm.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 655,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2015-06-02T12:50:01Z",
+      "side": 1,
+      "message": "Error checking?",
+      "revId": "59f51c6399259b4bfdd4f946508758c14949ef49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "19dc44fc_f3ab8a5c",
+        "filename": "sound/soc/mediatek/mtk-afe-pcm.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 693,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2015-06-02T12:50:01Z",
+      "side": 1,
+      "message": "Same remark. Not sure why you have a variable for that one, but not others.",
+      "revId": "59f51c6399259b4bfdd4f946508758c14949ef49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d9c54c25_94e46ca5",
+        "filename": "sound/soc/mediatek/mtk-afe-pcm.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 695,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2015-06-02T12:50:01Z",
+      "side": 1,
+      "message": "dev_dbg?",
+      "revId": "59f51c6399259b4bfdd4f946508758c14949ef49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f9de90f5_b2f89e42",
+        "filename": "sound/soc/mediatek/mtk-afe-pcm.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 702,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2015-06-02T12:50:01Z",
+      "side": 1,
+      "message": "1 \u003c\u003c enable_shift, 1 \u003c\u003c enable_shift); ?\n\nI\u0027m not sure, but be consistent.",
+      "revId": "59f51c6399259b4bfdd4f946508758c14949ef49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "19dc44fc_93b8feb3",
+        "filename": "sound/soc/mediatek/mtk-afe-pcm.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 770,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2015-06-02T12:50:01Z",
+      "side": 1,
+      "message": "Does DL1 mean something? Might be worth mentioning...",
+      "revId": "59f51c6399259b4bfdd4f946508758c14949ef49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "19dc44fc_b3b502bb",
+        "filename": "sound/soc/mediatek/mtk-afe-pcm.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 846,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2015-06-02T12:50:01Z",
+      "side": 1,
+      "message": "nit: For this struct, and the previous one, one space on each side of \u003d sign only.",
+      "revId": "59f51c6399259b4bfdd4f946508758c14949ef49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d9c54c25_f4fe1030",
+        "filename": "sound/soc/mediatek/mtk-afe-pcm.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 911,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2015-06-02T12:50:01Z",
+      "side": 1,
+      "message": "nit: remove the tabs before the equal sign.",
+      "revId": "59f51c6399259b4bfdd4f946508758c14949ef49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f9de90f5_3224ae6e",
+        "filename": "sound/soc/mediatek/mtk-afe-pcm.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1082,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2015-06-02T12:50:01Z",
+      "side": 1,
+      "message": "/* disable AFE clk */\n\n(assuming the comment below is correct)",
+      "revId": "59f51c6399259b4bfdd4f946508758c14949ef49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d9c54c25_9429cc3e",
+        "filename": "sound/soc/mediatek/mtk-afe-pcm.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1111,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2015-06-02T12:50:01Z",
+      "side": 1,
+      "message": "New line after this",
+      "revId": "59f51c6399259b4bfdd4f946508758c14949ef49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d9c54c25_d45d14c2",
+        "filename": "sound/soc/mediatek/mtk-afe-pcm.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1234,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2015-06-02T12:50:01Z",
+      "side": 1,
+      "message": "AFE or Afe?",
+      "revId": "59f51c6399259b4bfdd4f946508758c14949ef49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f9de90f5_d22f6242",
+        "filename": "sound/soc/mediatek/mtk-afe-pcm.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1277,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2015-06-02T12:50:01Z",
+      "side": 1,
+      "message": "Afe or AFE?",
+      "revId": "59f51c6399259b4bfdd4f946508758c14949ef49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
