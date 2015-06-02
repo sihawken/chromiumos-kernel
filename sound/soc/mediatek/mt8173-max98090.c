@@ -99,26 +99,43 @@ static int mt8173_max98090_init(struct snd_soc_pcm_runtime *runtime)
 
 /* Digital audio interface glue - connects codec <---> CPU */
 static struct snd_soc_dai_link mt8173_max98090_dais[] = {
+	/* Front End DAI links */
 	{
-		.name = "max98090",
-		.stream_name = "max98090 PCM",
+		.name = "MAX98090 Playback",
+		.stream_name = "MAX98090 Playback",
+		.cpu_dai_name = "DL1",
+		.platform_name = "11220000.mt8173-afe-pcm",
+		.codec_name = "snd-soc-dummy",
+		.codec_dai_name = "snd-soc-dummy-dai",
+		.trigger = {SND_SOC_DPCM_TRIGGER_POST, SND_SOC_DPCM_TRIGGER_POST},
+		.dynamic = 1,
+		.dpcm_playback = 1,
+	},
+	{
+		.name = "MAX98090 Capture",
+		.stream_name = "MAX98090 Capture",
+		.cpu_dai_name = "VUL",
+		.platform_name = "11220000.mt8173-afe-pcm",
+		.codec_name = "snd-soc-dummy",
+		.codec_dai_name = "snd-soc-dummy-dai",
+		.trigger = {SND_SOC_DPCM_TRIGGER_POST, SND_SOC_DPCM_TRIGGER_POST},
+		.dynamic = 1,
+		.dpcm_capture = 1,
+	},
+	/* Back End DAI links */
+	{
+		.name = "Codec",
 		.cpu_dai_name = "I2S",
 		.platform_name = "11220000.mt8173-afe-pcm",
+		.no_pcm = 1,
 		.codec_dai_name = "HiFi",
-		.codec_name = "max98090.0-0010",
+		.codec_name = "max98090.1-0010",
 		.init = mt8173_max98090_init,
 		.ops = &mt8173_max98090_ops,
 		.dai_fmt = SND_SOC_DAIFMT_I2S | SND_SOC_DAIFMT_NB_NF |
 			   SND_SOC_DAIFMT_CBS_CFS,
-
-	},
-	{
-		.name = "HDMI Playback",
-		.stream_name = "HDMI Playback",
-		.cpu_dai_name = "HDMI",
-		.platform_name = "11220000.mt8173-afe-pcm",
-		.codec_dai_name = "snd-soc-dummy-dai",
-		.codec_name = "snd-soc-dummy",
+		.dpcm_playback = 1,
+		.dpcm_capture = 1,
 	},
 };
 

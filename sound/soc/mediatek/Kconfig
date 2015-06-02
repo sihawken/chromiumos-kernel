@@ -1,3 +1,12 @@
+config SND_SOC_MEDIATEK
+	bool "ASoC support for Mediatek chip"
+	depends on ARCH_MEDIATEK
+	help
+	  This adds ASoC platform driver support for Mediatek chip
+	  that can be used with other codecs.
+	  Select Y if you have such device.
+	  Ex: MT8173
+
 config SND_SOC_MT8173_MAX98090
 	bool "ASoC Audio driver for MT8173 with MAX98090 codec"
 	depends on ARCH_MEDIATEK
