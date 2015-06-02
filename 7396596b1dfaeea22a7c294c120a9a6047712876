@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "b97b38ac_be8cfd08",
+        "filename": "drivers/leds/leds-lp5523.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 829,
+      "author": {
+        "id": 1115074
+      },
+      "writtenOn": "2015-06-02T04:46:30Z",
+      "side": 1,
+      "message": "Yeah, that\u0027s the right thing to do. I\u0027ll change the code.",
+      "parentUuid": "b91fb853_2c7770fc",
+      "revId": "7396596b1dfaeea22a7c294c120a9a6047712876",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ed56c9ec_f13d523e",
         "filename": "drivers/leds/leds-lp5523.c",
         "patchSetId": 2
@@ -30,6 +48,24 @@
       "writtenOn": "2015-06-01T19:03:56Z",
       "side": 1,
       "message": "It looks like this is reporting units mV.  Should the name be changed to \"int_pin_mvolt\"?",
+      "revId": "7396596b1dfaeea22a7c294c120a9a6047712876",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "39d588cf_20bbf464",
+        "filename": "drivers/leds/leds-lp5523.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 874,
+      "author": {
+        "id": 1115074
+      },
+      "writtenOn": "2015-06-02T04:46:30Z",
+      "side": 1,
+      "message": "That makes sense. I\u0027m changing the name.",
+      "parentUuid": "ed56c9ec_f13d523e",
       "revId": "7396596b1dfaeea22a7c294c120a9a6047712876",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
