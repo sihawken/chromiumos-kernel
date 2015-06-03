@@ -186,6 +186,30 @@
     },
     {
       "key": {
+        "uuid": "b9a97860_e722d131",
+        "filename": "drivers/gpu/drm/tegra/falcon.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 283,
+      "author": {
+        "id": 1000315
+      },
+      "writtenOn": "2015-06-03T19:20:01Z",
+      "side": 1,
+      "message": "Originally for symmetry, but I think I\u0027ll use it to check that the mandatory functions in the ops table are non-null.",
+      "parentUuid": "b9a97860_d19c37bc",
+      "range": {
+        "startLine": 280,
+        "startChar": 0,
+        "endLine": 283,
+        "endChar": 1
+      },
+      "revId": "b3df906f3f6bbbbdb7744f533d5b926497e97a83",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b9a97860_f16cd330",
         "filename": "drivers/gpu/drm/tegra/falcon.c",
         "patchSetId": 4
@@ -197,6 +221,30 @@
       "writtenOn": "2015-06-03T17:01:32Z",
       "side": 1,
       "message": "Flip this conditional around to return early if !falcon-\u003eucode_vaddr and save yourself one level of indentation",
+      "range": {
+        "startLine": 287,
+        "startChar": 1,
+        "endLine": 292,
+        "endChar": 2
+      },
+      "revId": "b3df906f3f6bbbbdb7744f533d5b926497e97a83",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d9ae2c65_9058f95c",
+        "filename": "drivers/gpu/drm/tegra/falcon.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 292,
+      "author": {
+        "id": 1000315
+      },
+      "writtenOn": "2015-06-03T19:20:01Z",
+      "side": 1,
+      "message": "I\u0027m not sure about this.  Right now, this is the only thing that\u0027s done (freeing the firmware), so it makes sense to abort early...but at some point, when other stuff gets added to init/exit, we\u0027ll have to flip it back around again.\n\nIf you insist on it, I\u0027ll flip it around.  I don\u0027t care that much.  Just explaining my reasoning.",
+      "parentUuid": "b9a97860_f16cd330",
       "range": {
         "startLine": 287,
         "startChar": 1,
