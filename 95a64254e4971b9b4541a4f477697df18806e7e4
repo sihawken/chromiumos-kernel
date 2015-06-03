@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "59595c72_7d3613a4",
+        "filename": "chromeos/config/arm64/common.config",
+        "patchSetId": 2
+      },
+      "lineNbr": 506,
+      "author": {
+        "id": 1000030
+      },
+      "writtenOn": "2015-06-03T16:42:03Z",
+      "side": 1,
+      "message": "does this need to be in common.config or can it be in the SoC flavour config?",
+      "range": {
+        "startLine": 506,
+        "startChar": 25,
+        "endLine": 506,
+        "endChar": 26
+      },
+      "revId": "95a64254e4971b9b4541a4f477697df18806e7e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
