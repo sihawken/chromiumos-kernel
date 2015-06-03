@@ -1,0 +1,366 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b9a97860_d1c5179c",
+        "filename": "drivers/gpu/drm/tegra/falcon.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1000225
+      },
+      "writtenOn": "2015-06-03T17:01:32Z",
+      "side": 1,
+      "message": "No longer used.",
+      "range": {
+        "startLine": 22,
+        "startChar": 0,
+        "endLine": 22,
+        "endChar": 39
+      },
+      "revId": "b3df906f3f6bbbbdb7744f533d5b926497e97a83",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b9a97860_b1dadb8d",
+        "filename": "drivers/gpu/drm/tegra/falcon.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1000225
+      },
+      "writtenOn": "2015-06-03T17:01:32Z",
+      "side": 1,
+      "message": "If you\u0027re only using one version of this, just rename the main macro.",
+      "range": {
+        "startLine": 60,
+        "startChar": 0,
+        "endLine": 63,
+        "endChar": 40
+      },
+      "revId": "b3df906f3f6bbbbdb7744f533d5b926497e97a83",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d9ae2c65_ad191eac",
+        "filename": "drivers/gpu/drm/tegra/falcon.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1000225
+      },
+      "writtenOn": "2015-06-03T17:01:32Z",
+      "side": 1,
+      "message": "I don\u0027t think you want to use the atomic version here. It calls cpu_relax while waiting for the timeout which will busy-wait.\n\nSince you\u0027re waiting for 10ms, you should probably change FALCON_IDLE_TIMEOUT_US to FALCON_IDLE_TIMEOUT_MS and assign 10 to it.\n\nOnce you do this, you can remove the atomic option from _wait_for and just rename it wait_for.",
+      "range": {
+        "startLine": 67,
+        "startChar": 8,
+        "endLine": 67,
+        "endChar": 26
+      },
+      "revId": "b3df906f3f6bbbbdb7744f533d5b926497e97a83",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "99a8345d_c13a25a2",
+        "filename": "drivers/gpu/drm/tegra/falcon.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1000225
+      },
+      "writtenOn": "2015-06-03T17:01:32Z",
+      "side": 1,
+      "message": "static int",
+      "range": {
+        "startLine": 72,
+        "startChar": 0,
+        "endLine": 72,
+        "endChar": 3
+      },
+      "revId": "b3df906f3f6bbbbdb7744f533d5b926497e97a83",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d9ae2c65_0d64f213",
+        "filename": "drivers/gpu/drm/tegra/falcon.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1000225
+      },
+      "writtenOn": "2015-06-03T17:01:32Z",
+      "side": 1,
+      "message": "extra line",
+      "range": {
+        "startLine": 83,
+        "startChar": 0,
+        "endLine": 83,
+        "endChar": 0
+      },
+      "revId": "b3df906f3f6bbbbdb7744f533d5b926497e97a83",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "99a8345d_41d635bf",
+        "filename": "drivers/gpu/drm/tegra/falcon.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 232,
+      "author": {
+        "id": 1000225
+      },
+      "writtenOn": "2015-06-03T17:01:32Z",
+      "side": 1,
+      "message": "static u32",
+      "range": {
+        "startLine": 232,
+        "startChar": 0,
+        "endLine": 232,
+        "endChar": 3
+      },
+      "revId": "b3df906f3f6bbbbdb7744f533d5b926497e97a83",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d9ae2c65_cd6d7af9",
+        "filename": "drivers/gpu/drm/tegra/falcon.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 237,
+      "author": {
+        "id": 1000225
+      },
+      "writtenOn": "2015-06-03T17:01:32Z",
+      "side": 1,
+      "message": "static void",
+      "range": {
+        "startLine": 237,
+        "startChar": 0,
+        "endLine": 237,
+        "endChar": 4
+      },
+      "revId": "b3df906f3f6bbbbdb7744f533d5b926497e97a83",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b9a97860_d19c37bc",
+        "filename": "drivers/gpu/drm/tegra/falcon.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 283,
+      "author": {
+        "id": 1000225
+      },
+      "writtenOn": "2015-06-03T17:01:32Z",
+      "side": 1,
+      "message": "Why have this?",
+      "range": {
+        "startLine": 280,
+        "startChar": 0,
+        "endLine": 283,
+        "endChar": 1
+      },
+      "revId": "b3df906f3f6bbbbdb7744f533d5b926497e97a83",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b9a97860_f16cd330",
+        "filename": "drivers/gpu/drm/tegra/falcon.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 292,
+      "author": {
+        "id": 1000225
+      },
+      "writtenOn": "2015-06-03T17:01:32Z",
+      "side": 1,
+      "message": "Flip this conditional around to return early if !falcon-\u003eucode_vaddr and save yourself one level of indentation",
+      "range": {
+        "startLine": 287,
+        "startChar": 1,
+        "endLine": 292,
+        "endChar": 2
+      },
+      "revId": "b3df906f3f6bbbbdb7744f533d5b926497e97a83",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "99a8345d_01acbd74",
+        "filename": "drivers/gpu/drm/tegra/falcon.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1000225
+      },
+      "writtenOn": "2015-06-03T17:01:32Z",
+      "side": 1,
+      "message": "If these aren\u0027t used anywhere other than falcon.c, they should be declared in the C file",
+      "range": {
+        "startLine": 25,
+        "startChar": 0,
+        "endLine": 64,
+        "endChar": 2
+      },
+      "revId": "b3df906f3f6bbbbdb7744f533d5b926497e97a83",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b9a97860_31190b07",
+        "filename": "drivers/gpu/drm/tegra/falcon.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1000225
+      },
+      "writtenOn": "2015-06-03T17:01:32Z",
+      "side": 1,
+      "message": "Belongs in the C file if not shared anywhere else.",
+      "range": {
+        "startLine": 98,
+        "startChar": 0,
+        "endLine": 101,
+        "endChar": 2
+      },
+      "revId": "b3df906f3f6bbbbdb7744f533d5b926497e97a83",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b9a97860_b19f3baf",
+        "filename": "drivers/gpu/drm/tegra/falcon.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1000225
+      },
+      "writtenOn": "2015-06-03T17:01:32Z",
+      "side": 1,
+      "message": "These aren\u0027t used anywhere else. Should be declared static inside falcon.c",
+      "range": {
+        "startLine": 103,
+        "startChar": 0,
+        "endLine": 104,
+        "endChar": 65
+      },
+      "revId": "b3df906f3f6bbbbdb7744f533d5b926497e97a83",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "99a8345d_a1b849b3",
+        "filename": "drivers/gpu/drm/tegra/hw_falcon.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1000225
+      },
+      "writtenOn": "2015-06-03T17:01:32Z",
+      "side": 1,
+      "message": "As mentioned in the previous reviews, all of these should be #defines, and they don\u0027t need their own header.",
+      "revId": "b3df906f3f6bbbbdb7744f533d5b926497e97a83",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "99a8345d_01ffdd2d",
+        "filename": "drivers/gpu/drm/tegra/nvdec.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1000225
+      },
+      "writtenOn": "2015-06-03T17:01:32Z",
+      "side": 1,
+      "message": "Who uses these?",
+      "range": {
+        "startLine": 37,
+        "startChar": 0,
+        "endLine": 38,
+        "endChar": 75
+      },
+      "revId": "b3df906f3f6bbbbdb7744f533d5b926497e97a83",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d9ae2c65_2dabee92",
+        "filename": "drivers/gpu/drm/tegra/nvdec.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1000225
+      },
+      "writtenOn": "2015-06-03T17:01:32Z",
+      "side": 1,
+      "message": "What about reset control assert? (Same comment applies to the other blocks)",
+      "range": {
+        "startLine": 77,
+        "startChar": 0,
+        "endLine": 77,
+        "endChar": 0
+      },
+      "revId": "b3df906f3f6bbbbdb7744f533d5b926497e97a83",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b9a97860_84319b2c",
+        "filename": "drivers/gpu/drm/tegra/vic.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1000225
+      },
+      "writtenOn": "2015-06-03T17:01:32Z",
+      "side": 1,
+      "message": "I don\u0027t think it makes sense to do direct writes to falcon like this. I\u0027d prefer to add helper functions to the falcon library, such as:\n\nfalcon_set_ucode_offset()\nfalcon_set_application_id()\n\nOnce you do this, you can move falcon_readl/falcon_writel into falcon.c as static functions.",
+      "range": {
+        "startLine": 101,
+        "startChar": 0,
+        "endLine": 118,
+        "endChar": 36
+      },
+      "revId": "b3df906f3f6bbbbdb7744f533d5b926497e97a83",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
