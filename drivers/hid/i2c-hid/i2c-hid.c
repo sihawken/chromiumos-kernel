@@ -889,6 +889,7 @@ static int i2c_hid_of_probe(struct i2c_client *client,
 	union i2c_smbus_data dummy;
 	u32 val;
 	int ret;
+	static int probe_tries = 5;
 
 	ret = of_property_read_u32(dev->of_node, "hid-descr-addr", &val);
 	if (ret) {
@@ -917,7 +918,7 @@ static int i2c_hid_of_probe(struct i2c_client *client,
 		dev_dbg(&client->dev,
 			"basic IO failed (%d), assuming device is not present\n",
 			ret);
-		return -ENXIO;
+		return (--probe_tries > 0) ? -EPROBE_DEFER : -ENXIO;
 	}
 
 	return 0;
