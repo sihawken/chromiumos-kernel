@@ -133,7 +133,7 @@ static void mediatek_ovl_roi(void __iomem *ovl_base,
 		unsigned int w, unsigned int h, unsigned int bg_color)
 {
 	if (w != 0 && h != 0)
-	writel(h << 16 | w, ovl_base + DISP_REG_OVL_ROI_SIZE);
+		writel(h << 16 | w, ovl_base + DISP_REG_OVL_ROI_SIZE);
 	writel(bg_color, ovl_base + DISP_REG_OVL_ROI_BGCLR);
 }
 
@@ -237,7 +237,7 @@ void mediatek_ovl_layer_config(void __iomem *ovl_base, bool enabled,
 	bool alpha_en = 0;
 	unsigned char alpha = 0x0;
 	unsigned int src_con, new_set;
-	unsigned int roi_w = ((width + 3) >> 2) << 2;
+	unsigned int roi_w = width;
 
 	unsigned int rgb_swap, bpp;
 	unsigned int fmt = ovl_fmt_convert(format);
