@@ -316,6 +316,7 @@ static int sdhci_tegra_probe(struct platform_device *pdev)
 			goto err_power_req;
 		}
 		gpio_direction_output(tegra_host->power_gpio, 1);
+		gpio_free(tegra_host->power_gpio);
 	}
 
 	clk = clk_get(mmc_dev(host->mmc), NULL);
@@ -337,8 +338,6 @@ err_add_host:
 	clk_disable_unprepare(pltfm_host->clk);
 	clk_put(pltfm_host->clk);
 err_clk_get:
-	if (gpio_is_valid(tegra_host->power_gpio))
-		gpio_free(tegra_host->power_gpio);
 err_power_req:
 err_parse_dt:
 err_alloc_tegra_host:
