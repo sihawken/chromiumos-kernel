@@ -385,6 +385,24 @@
     },
     {
       "key": {
+        "uuid": "99a8345d_84099b9f",
+        "filename": "drivers/gpu/drm/tegra/hw_falcon.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1000225
+      },
+      "writtenOn": "2015-06-03T19:20:29Z",
+      "side": 1,
+      "message": "I don\u0027t think it\u0027s too much work to move these into the falcon.h header and maintain them from there. They won\u0027t be changing that often.",
+      "parentUuid": "b9a97860_670fc1bc",
+      "revId": "b3df906f3f6bbbbdb7744f533d5b926497e97a83",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "99a8345d_01ffdd2d",
         "filename": "drivers/gpu/drm/tegra/nvdec.c",
         "patchSetId": 4
