@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "790f0079_7d5d774a",
+        "filename": "drivers/staging/android/bcb.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1000030
+      },
+      "writtenOn": "2015-06-04T18:50:43Z",
+      "side": 1,
+      "message": "nit: s/unitinitailzed/uninitialized",
+      "range": {
+        "startLine": 21,
+        "startChar": 52,
+        "endLine": 21,
+        "endChar": 54
+      },
+      "revId": "355028b88ea02857665c43f099c1a7349d300a33",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "790f0079_bdc08f1e",
+        "filename": "drivers/staging/android/bcb.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1000030
+      },
+      "writtenOn": "2015-06-04T18:50:43Z",
+      "side": 1,
+      "message": "it would be safer to check that then ending lba is also \u003c\u003d last_lba. Maybe do this as a CHROMIUM patch on top of this to leave this patch relatively unchanged?",
+      "range": {
+        "startLine": 125,
+        "startChar": 35,
+        "endLine": 125,
+        "endChar": 37
+      },
+      "revId": "355028b88ea02857665c43f099c1a7349d300a33",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f955b039_ef225c31",
+        "filename": "drivers/staging/android/bcb.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 1000030
+      },
+      "writtenOn": "2015-06-04T18:50:43Z",
+      "side": 1,
+      "message": "nit: formatting. The \"*\" on second line should line up with the \"*\" on the first line.",
+      "revId": "355028b88ea02857665c43f099c1a7349d300a33",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
