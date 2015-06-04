@@ -684,6 +684,30 @@
     },
     {
       "key": {
+        "uuid": "99fbd485_725ad07c",
+        "filename": "drivers/gpu/drm/tegra/nvdec.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1129644
+      },
+      "writtenOn": "2015-06-04T04:28:02Z",
+      "side": 1,
+      "message": "I think adding these should not be required yet. At the time we add these, we can add a generic \"keep powered\" ioctl.",
+      "parentUuid": "b9a97860_e78bb1a1",
+      "range": {
+        "startLine": 37,
+        "startChar": 0,
+        "endLine": 38,
+        "endChar": 75
+      },
+      "revId": "b3df906f3f6bbbbdb7744f533d5b926497e97a83",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d9ae2c65_2dabee92",
         "filename": "drivers/gpu/drm/tegra/nvdec.c",
         "patchSetId": 4
@@ -719,6 +743,30 @@
       "side": 1,
       "message": "Arto, can you comment?",
       "parentUuid": "d9ae2c65_2dabee92",
+      "range": {
+        "startLine": 77,
+        "startChar": 0,
+        "endLine": 77,
+        "endChar": 0
+      },
+      "revId": "b3df906f3f6bbbbdb7744f533d5b926497e97a83",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b9ec18cf_7383f854",
+        "filename": "drivers/gpu/drm/tegra/nvdec.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1129644
+      },
+      "writtenOn": "2015-06-04T04:28:02Z",
+      "side": 1,
+      "message": "I agree with Sean. We should call here..:\n\n  tegra_periph_reset_assert(nvdec-\u003eclk);",
+      "parentUuid": "99fbd485_2c98f3fb",
       "range": {
         "startLine": 77,
         "startChar": 0,
@@ -814,6 +862,30 @@
       "side": 1,
       "message": "Arto: So this is for VIC-specific methods.  I\u0027m wondering if I can make this falcon_execute_method() call even more generic...are there other modules (other than VIC) that have methods?  We can pass some VIC enum into falcon_execute_method().  Otherwise, I\u0027m tempted to rename falcon_execute_method() to be falcon_execute_vic_method().\n\nOr if there is ONLY VIC methods, then let\u0027s just call it falcon_execute_method, with the understanding that it is used to execute VIC-specific methods.",
       "parentUuid": "d9ae2c65_702c5dd3",
+      "range": {
+        "startLine": 101,
+        "startChar": 0,
+        "endLine": 118,
+        "endChar": 36
+      },
+      "revId": "b3df906f3f6bbbbdb7744f533d5b926497e97a83",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d9f1cca3_54dce40d",
+        "filename": "drivers/gpu/drm/tegra/vic.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1129644
+      },
+      "writtenOn": "2015-06-04T04:28:02Z",
+      "side": 1,
+      "message": "The register offsets (VIC_)UCLASS_METHOD_DATA (VIC_)UCLASS_METHOD_OFFSET are generic and they request engine to execute a method.\n\nThe methods here ( NVA0B6_VIDEO_COMPOSITOR_SET_APPLICATION_ID, NVA0B6_VIDEO_COMPOSITOR_SET_FCE_UCODE_SIZE and NVA0B6_VIDEO_COMPOSITOR_SET_FCE_UCODE_OFFSET) are VIC specific.\n\nAt this point VIC is the only engine that requires kernel to use the method interface.",
+      "parentUuid": "d9f1cca3_1131ce2a",
       "range": {
         "startLine": 101,
         "startChar": 0,
