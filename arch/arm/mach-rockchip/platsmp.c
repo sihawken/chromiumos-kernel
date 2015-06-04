@@ -74,6 +74,8 @@ static int pmu_set_power_domain(int pd, bool on)
 	u32 val = (on) ? 0 : BIT(pd);
 	int ret;
 
+	pr_info("DOUG: %s %d: pd=%d, on=%d\n", __func__, __LINE__, pd, on);
+
 	/*
 	 * We need to soft reset the cpu when we turn off the cpu power domain,
 	 * or else the active processors might be stalled when the individual
@@ -88,6 +90,8 @@ static int pmu_set_power_domain(int pd, bool on)
 			return PTR_ERR(rstc);
 		}
 
+		pr_info("DOUG: %s %d: pd=%d, on=%d\n", __func__, __LINE__, pd, on);
+
 		if (!on)
 			reset_control_assert(rstc);
 
@@ -100,7 +104,14 @@ static int pmu_set_power_domain(int pd, bool on)
 		if (on)
 			reset_control_deassert(rstc);
 
+		pr_info("DOUG: %s %d: pd=%d, on=%d\n", __func__, __LINE__, pd, on);
+		pr_info("DOUG: %s %d: pd=%d, on=%d\n", __func__, __LINE__, pd, on);
+		pr_info("DOUG: %s %d: pd=%d, on=%d\n", __func__, __LINE__, pd, on);
+
 		reset_control_put(rstc);
+		pr_info("DOUG: %s %d: pd=%d, on=%d\n", __func__, __LINE__, pd, on);
+		pr_info("DOUG: %s %d: pd=%d, on=%d\n", __func__, __LINE__, pd, on);
+		pr_info("DOUG: %s %d: pd=%d, on=%d\n", __func__, __LINE__, pd, on);
 	} else {
 		ret = regmap_update_bits(pmu, PMU_PWRDN_CON, BIT(pd), val);
 		if (ret < 0) {
@@ -109,8 +120,17 @@ static int pmu_set_power_domain(int pd, bool on)
 		}
 	}
 
+
+	pr_info("DOUG: %s %d: pd=%d, on=%d\n", __func__, __LINE__, pd, on);
+	pr_info("DOUG: %s %d: pd=%d, on=%d\n", __func__, __LINE__, pd, on);
+	pr_info("DOUG: %s %d: pd=%d, on=%d\n", __func__, __LINE__, pd, on);
+
+	pr_info("DOUG: %s %d: pd=%d, on=%d\n", __func__, __LINE__, pd, on);
+
 	ret = -1;
 	while (ret != on) {
+		pr_info("DOUG: %s %d: pd=%d, on=%d\n", __func__, __LINE__, pd, on);
+
 		ret = pmu_power_domain_is_on(pd);
 		if (ret < 0) {
 			pr_err("%s: could not read power domain state\n",
@@ -119,6 +139,9 @@ static int pmu_set_power_domain(int pd, bool on)
 		}
 	}
 
+	pr_info("DOUG: %s %d: pd=%d, on=%d\n", __func__, __LINE__, pd, on);
+	pr_info("DOUG: %s %d: pd=%d, on=%d\n", __func__, __LINE__, pd, on);
+	pr_info("DOUG: %s %d: pd=%d, on=%d\n", __func__, __LINE__, pd, on);
 	return 0;
 }
 
@@ -130,6 +153,8 @@ static int __cpuinit rockchip_boot_secondary(unsigned int cpu,
 					     struct task_struct *idle)
 {
 	int ret;
+
+	pr_info("DOUG: %s %d: cpu=%d\n", __func__, __LINE__, cpu);
 
 	if (!sram_base_addr || !pmu) {
 		pr_err("%s: sram or pmu missing for cpu boot\n", __func__);
@@ -144,8 +169,11 @@ static int __cpuinit rockchip_boot_secondary(unsigned int cpu,
 
 	/* start the core */
 	ret = pmu_set_power_domain(0 + cpu, true);
-	if (ret < 0)
+	if (ret < 0) {
+		pr_info("DOUG: %s %d: cpu=%d\n", __func__, __LINE__, cpu);
+		pr_info("DOUG: %s %d: cpu=%d\n", __func__, __LINE__, cpu);
 		return ret;
+	}
 
 	if (read_cpuid_part_number() != ARM_CPU_PART_CORTEX_A9) {
 		/* We communicate with the bootrom to active the cpus other
@@ -162,6 +190,8 @@ static int __cpuinit rockchip_boot_secondary(unsigned int cpu,
 		dsb_sev();
 	}
 
+	pr_info("DOUG: %s %d: cpu=%d\n", __func__, __LINE__, cpu);
+	pr_info("DOUG: %s %d: cpu=%d\n", __func__, __LINE__, cpu);
 	return 0;
 }
 
@@ -327,6 +357,8 @@ static void __init rockchip_smp_prepare_cpus(unsigned int max_cpus)
 static int rockchip_cpu_kill(unsigned int cpu)
 {
 	pmu_set_power_domain(0 + cpu, false);
+	pr_info("DOUG: %s %d: cpu=%d\n", __func__, __LINE__, cpu);
+	pr_info("DOUG: %s %d: cpu=%d\n", __func__, __LINE__, cpu);
 	return 1;
 }
 
