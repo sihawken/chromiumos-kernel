@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "99fbd485_ec570b9d",
+        "filename": "drivers/gpu/drm/tegra/falcon.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1000315
+      },
+      "writtenOn": "2015-06-04T01:20:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b9a97860_d1c5179c",
+      "range": {
+        "startLine": 22,
+        "startChar": 0,
+        "endLine": 22,
+        "endChar": 39
+      },
+      "revId": "b3df906f3f6bbbbdb7744f533d5b926497e97a83",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b9a97860_b1dadb8d",
         "filename": "drivers/gpu/drm/tegra/falcon.c",
         "patchSetId": 4
@@ -36,6 +60,30 @@
       "writtenOn": "2015-06-03T17:01:32Z",
       "side": 1,
       "message": "If you\u0027re only using one version of this, just rename the main macro.",
+      "range": {
+        "startLine": 60,
+        "startChar": 0,
+        "endLine": 63,
+        "endChar": 40
+      },
+      "revId": "b3df906f3f6bbbbdb7744f533d5b926497e97a83",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d9f1cca3_2e1587fc",
+        "filename": "drivers/gpu/drm/tegra/falcon.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1000315
+      },
+      "writtenOn": "2015-06-04T01:20:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b9a97860_b1dadb8d",
       "range": {
         "startLine": 60,
         "startChar": 0,
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "99fbd485_cc54cf9b",
+        "filename": "drivers/gpu/drm/tegra/falcon.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1000315
+      },
+      "writtenOn": "2015-06-04T01:20:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d9ae2c65_ad191eac",
+      "range": {
+        "startLine": 67,
+        "startChar": 8,
+        "endLine": 67,
+        "endChar": 26
+      },
+      "revId": "b3df906f3f6bbbbdb7744f533d5b926497e97a83",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "99a8345d_c13a25a2",
         "filename": "drivers/gpu/drm/tegra/falcon.c",
         "patchSetId": 4
@@ -82,6 +154,30 @@
       "writtenOn": "2015-06-03T17:01:32Z",
       "side": 1,
       "message": "static int",
+      "range": {
+        "startLine": 72,
+        "startChar": 0,
+        "endLine": 72,
+        "endChar": 3
+      },
+      "revId": "b3df906f3f6bbbbdb7744f533d5b926497e97a83",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "99fbd485_4c245f6f",
+        "filename": "drivers/gpu/drm/tegra/falcon.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1000315
+      },
+      "writtenOn": "2015-06-04T01:20:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "99a8345d_c13a25a2",
       "range": {
         "startLine": 72,
         "startChar": 0,
@@ -117,6 +213,30 @@
     },
     {
       "key": {
+        "uuid": "b9ec18cf_6d44b5ec",
+        "filename": "drivers/gpu/drm/tegra/falcon.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1000315
+      },
+      "writtenOn": "2015-06-04T01:20:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d9ae2c65_0d64f213",
+      "range": {
+        "startLine": 83,
+        "startChar": 0,
+        "endLine": 83,
+        "endChar": 0
+      },
+      "revId": "b3df906f3f6bbbbdb7744f533d5b926497e97a83",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "99a8345d_41d635bf",
         "filename": "drivers/gpu/drm/tegra/falcon.c",
         "patchSetId": 4
@@ -140,6 +260,30 @@
     },
     {
       "key": {
+        "uuid": "d9f1cca3_6e4aef2a",
+        "filename": "drivers/gpu/drm/tegra/falcon.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 232,
+      "author": {
+        "id": 1000315
+      },
+      "writtenOn": "2015-06-04T01:20:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "99a8345d_41d635bf",
+      "range": {
+        "startLine": 232,
+        "startChar": 0,
+        "endLine": 232,
+        "endChar": 3
+      },
+      "revId": "b3df906f3f6bbbbdb7744f533d5b926497e97a83",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d9ae2c65_cd6d7af9",
         "filename": "drivers/gpu/drm/tegra/falcon.c",
         "patchSetId": 4
@@ -151,6 +295,30 @@
       "writtenOn": "2015-06-03T17:01:32Z",
       "side": 1,
       "message": "static void",
+      "range": {
+        "startLine": 237,
+        "startChar": 0,
+        "endLine": 237,
+        "endChar": 4
+      },
+      "revId": "b3df906f3f6bbbbdb7744f533d5b926497e97a83",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b9ec18cf_4d49f902",
+        "filename": "drivers/gpu/drm/tegra/falcon.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 237,
+      "author": {
+        "id": 1000315
+      },
+      "writtenOn": "2015-06-04T01:20:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d9ae2c65_cd6d7af9",
       "range": {
         "startLine": 237,
         "startChar": 0,
@@ -327,6 +495,30 @@
     },
     {
       "key": {
+        "uuid": "99fbd485_ecaeeb1c",
+        "filename": "drivers/gpu/drm/tegra/falcon.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1000315
+      },
+      "writtenOn": "2015-06-04T01:20:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b9a97860_31190b07",
+      "range": {
+        "startLine": 98,
+        "startChar": 0,
+        "endLine": 101,
+        "endChar": 2
+      },
+      "revId": "b3df906f3f6bbbbdb7744f533d5b926497e97a83",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b9a97860_b19f3baf",
         "filename": "drivers/gpu/drm/tegra/falcon.h",
         "patchSetId": 4
@@ -338,6 +530,30 @@
       "writtenOn": "2015-06-03T17:01:32Z",
       "side": 1,
       "message": "These aren\u0027t used anywhere else. Should be declared static inside falcon.c",
+      "range": {
+        "startLine": 103,
+        "startChar": 0,
+        "endLine": 104,
+        "endChar": 65
+      },
+      "revId": "b3df906f3f6bbbbdb7744f533d5b926497e97a83",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b9ec18cf_ed2c2527",
+        "filename": "drivers/gpu/drm/tegra/falcon.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1000315
+      },
+      "writtenOn": "2015-06-04T01:20:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b9a97860_b19f3baf",
       "range": {
         "startLine": 103,
         "startChar": 0,
@@ -397,6 +613,24 @@
       "side": 1,
       "message": "I don\u0027t think it\u0027s too much work to move these into the falcon.h header and maintain them from there. They won\u0027t be changing that often.",
       "parentUuid": "b9a97860_670fc1bc",
+      "revId": "b3df906f3f6bbbbdb7744f533d5b926497e97a83",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d9f1cca3_114f0e0c",
+        "filename": "drivers/gpu/drm/tegra/hw_falcon.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1000315
+      },
+      "writtenOn": "2015-06-04T01:20:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "99a8345d_84099b9f",
       "revId": "b3df906f3f6bbbbdb7744f533d5b926497e97a83",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -473,6 +707,30 @@
     },
     {
       "key": {
+        "uuid": "99fbd485_2c98f3fb",
+        "filename": "drivers/gpu/drm/tegra/nvdec.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1000315
+      },
+      "writtenOn": "2015-06-04T01:20:56Z",
+      "side": 1,
+      "message": "Arto, can you comment?",
+      "parentUuid": "d9ae2c65_2dabee92",
+      "range": {
+        "startLine": 77,
+        "startChar": 0,
+        "endLine": 77,
+        "endChar": 0
+      },
+      "revId": "b3df906f3f6bbbbdb7744f533d5b926497e97a83",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b9a97860_84319b2c",
         "filename": "drivers/gpu/drm/tegra/vic.c",
         "patchSetId": 4
@@ -532,6 +790,30 @@
       "side": 1,
       "message": "falcon_execute_method works for me.",
       "parentUuid": "d9ae2c65_30c10574",
+      "range": {
+        "startLine": 101,
+        "startChar": 0,
+        "endLine": 118,
+        "endChar": 36
+      },
+      "revId": "b3df906f3f6bbbbdb7744f533d5b926497e97a83",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d9f1cca3_1131ce2a",
+        "filename": "drivers/gpu/drm/tegra/vic.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1000315
+      },
+      "writtenOn": "2015-06-04T01:20:56Z",
+      "side": 1,
+      "message": "Arto: So this is for VIC-specific methods.  I\u0027m wondering if I can make this falcon_execute_method() call even more generic...are there other modules (other than VIC) that have methods?  We can pass some VIC enum into falcon_execute_method().  Otherwise, I\u0027m tempted to rename falcon_execute_method() to be falcon_execute_vic_method().\n\nOr if there is ONLY VIC methods, then let\u0027s just call it falcon_execute_method, with the understanding that it is used to execute VIC-specific methods.",
+      "parentUuid": "d9ae2c65_702c5dd3",
       "range": {
         "startLine": 101,
         "startChar": 0,
