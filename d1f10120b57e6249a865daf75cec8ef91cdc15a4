@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b9ec18cf_f39ec86a",
+        "filename": "drivers/gpu/drm/tegra/nvdec.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1000315
+      },
+      "writtenOn": "2015-06-04T18:59:46Z",
+      "side": 1,
+      "message": "Arto, can you look at Sean Paul\u0027s comment:\n\nWhat about reset control assert? (Same comment applies to the other blocks)",
+      "revId": "d1f10120b57e6249a865daf75cec8ef91cdc15a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
