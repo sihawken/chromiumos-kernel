@@ -53,10 +53,8 @@ CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 #include <stdarg.h>
 
 #if (LINUX_VERSION_CODE >= KERNEL_VERSION(2,6,33))
-#include <generated/compile.h>
 #include <generated/utsrelease.h>
 #else
-#include <linux/compile.h>
 #include <linux/utsrelease.h>
 #endif
 
@@ -579,7 +577,7 @@ static int _DebugVersionSeqShow(struct seq_file *psSeqFile, void *pvData)
 
 		seq_printf(psSeqFile, "System Version String: %s\n", pszSystemVersionString);
 
-		seq_printf(psSeqFile, "Kernel Version: " UTS_RELEASE " (" UTS_MACHINE ")\n");
+		seq_printf(psSeqFile, "Kernel Version: " UTS_RELEASE "\n");
 	}
 	else if (pvData != NULL)
 	{
