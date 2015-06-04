@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d96c6c17_2058e3cd",
+        "filename": "drivers/usb/host/xhci-ring.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 2042,
+      "author": {
+        "id": 1002133
+      },
+      "writtenOn": "2015-06-04T00:12:02Z",
+      "side": 1,
+      "message": "Is the issue you described really limited to TX_ERR? Wouldn\u0027t it happen for all skip_td errors if they occurred on a TRB before the last (because that one will have been marked IOC and thus signal the error for the whole TD again)?",
+      "revId": "fe65ab2a502257a45af23a016404a5df48451d11",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
