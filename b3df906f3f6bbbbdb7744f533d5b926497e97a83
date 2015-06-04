@@ -708,6 +708,30 @@
     },
     {
       "key": {
+        "uuid": "99fbd485_41f42084",
+        "filename": "drivers/gpu/drm/tegra/nvdec.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1000315
+      },
+      "writtenOn": "2015-06-04T18:59:46Z",
+      "side": 1,
+      "message": "Okay, thanks.  Viranjan, I\u0027m going to remove the ioctl stuff from this driver.  If you think you need it, feel free to follow up with another CL.",
+      "parentUuid": "99fbd485_725ad07c",
+      "range": {
+        "startLine": 37,
+        "startChar": 0,
+        "endLine": 38,
+        "endChar": 75
+      },
+      "revId": "b3df906f3f6bbbbdb7744f533d5b926497e97a83",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d9ae2c65_2dabee92",
         "filename": "drivers/gpu/drm/tegra/nvdec.c",
         "patchSetId": 4
@@ -886,6 +910,30 @@
       "side": 1,
       "message": "The register offsets (VIC_)UCLASS_METHOD_DATA (VIC_)UCLASS_METHOD_OFFSET are generic and they request engine to execute a method.\n\nThe methods here ( NVA0B6_VIDEO_COMPOSITOR_SET_APPLICATION_ID, NVA0B6_VIDEO_COMPOSITOR_SET_FCE_UCODE_SIZE and NVA0B6_VIDEO_COMPOSITOR_SET_FCE_UCODE_OFFSET) are VIC specific.\n\nAt this point VIC is the only engine that requires kernel to use the method interface.",
       "parentUuid": "d9f1cca3_1131ce2a",
+      "range": {
+        "startLine": 101,
+        "startChar": 0,
+        "endLine": 118,
+        "endChar": 36
+      },
+      "revId": "b3df906f3f6bbbbdb7744f533d5b926497e97a83",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b9ec18cf_e2638cb9",
+        "filename": "drivers/gpu/drm/tegra/vic.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1000315
+      },
+      "writtenOn": "2015-06-04T18:59:46Z",
+      "side": 1,
+      "message": "Thanks Arto!  I\u0027m going to simply name those registers FALCON_UCLASS_METHOD_*, and the function as falcon_execute_method().",
+      "parentUuid": "d9f1cca3_54dce40d",
       "range": {
         "startLine": 101,
         "startChar": 0,
