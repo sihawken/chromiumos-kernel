@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "d96c6c17_07cb3694",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1002983
+      },
+      "writtenOn": "2015-06-04T18:27:21Z",
+      "side": 1,
+      "message": "It probably doesn\u0027t hurt but it also doesn\u0027t look like it\u0027s necessary.",
+      "parentUuid": "b9ec18cf_07a06aee",
+      "range": {
+        "startLine": 21,
+        "startChar": 1,
+        "endLine": 23,
+        "endChar": 12
+      },
+      "revId": "5b47d68bbd13a89a8fa5ffb5de8b2b47b7eff9af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "99fbd485_e629e214",
         "filename": "drivers/staging/android/Kconfig",
         "patchSetId": 2
@@ -36,6 +60,30 @@
       "writtenOn": "2015-06-04T17:51:13Z",
       "side": 1,
       "message": "I am not sure if we really need to do that. Can we have the kernel figure this out based on the partition labels? That is what the firmware is using. Since, kernel already has this information, I think it would be good to use that information.",
+      "range": {
+        "startLine": 78,
+        "startChar": 68,
+        "endLine": 79,
+        "endChar": 71
+      },
+      "revId": "5b47d68bbd13a89a8fa5ffb5de8b2b47b7eff9af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f955b039_8fb000fe",
+        "filename": "drivers/staging/android/Kconfig",
+        "patchSetId": 2
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1002983
+      },
+      "writtenOn": "2015-06-04T18:27:21Z",
+      "side": 1,
+      "message": "As discussed in person, it\u0027s unlikely that the partition used for the BCB will change after we launch so putting in extra logic to try and figure out the correct partition is unnecessary.  If we really do need to change the partition after the launch, we can include the new values on the command line.",
+      "parentUuid": "99fbd485_e629e214",
       "range": {
         "startLine": 78,
         "startChar": 68,
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "790f0079_46dd5451",
+        "filename": "drivers/staging/android/bcb.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1002983
+      },
+      "writtenOn": "2015-06-04T18:27:21Z",
+      "side": 1,
+      "message": "I don\u0027t see how changing the fstab in an update is different from changing the kernel command line in an update.",
+      "parentUuid": "99fbd485_46dd568c",
+      "range": {
+        "startLine": 49,
+        "startChar": 0,
+        "endLine": 55,
+        "endChar": 74
+      },
+      "revId": "5b47d68bbd13a89a8fa5ffb5de8b2b47b7eff9af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d9f1cca3_dd0f57e3",
         "filename": "drivers/staging/android/bcb.c",
         "patchSetId": 2
@@ -82,6 +154,30 @@
       "writtenOn": "2015-06-04T17:51:13Z",
       "side": 1,
       "message": "I think it would be a good idea to NULL-terminate the string in here, because the bootloader has no idea where the command ends.",
+      "range": {
+        "startLine": 181,
+        "startChar": 1,
+        "endLine": 182,
+        "endChar": 54
+      },
+      "revId": "5b47d68bbd13a89a8fa5ffb5de8b2b47b7eff9af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f955b039_34db0995",
+        "filename": "drivers/staging/android/bcb.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 1002983
+      },
+      "writtenOn": "2015-06-04T18:27:21Z",
+      "side": 1,
+      "message": "The comment is actually wrong.  snprintf() will ensure that the null-termination character is always written.  I\u0027ll fix the comment.",
+      "parentUuid": "d9f1cca3_dd0f57e3",
       "range": {
         "startLine": 181,
         "startChar": 1,
