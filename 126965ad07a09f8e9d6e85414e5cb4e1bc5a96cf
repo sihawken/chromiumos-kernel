@@ -1,0 +1,387 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f9b130f2_5a4a512a",
+        "filename": "drivers/gpu/drm/tegra/falcon.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1128790
+      },
+      "writtenOn": "2015-06-05T09:42:59Z",
+      "side": 1,
+      "message": "It\u0027s not really arbitrary nor magic. It\u0027s NVIDIA\u0027s PCI ID.",
+      "range": {
+        "startLine": 23,
+        "startChar": 14,
+        "endLine": 23,
+        "endChar": 36
+      },
+      "revId": "126965ad07a09f8e9d6e85414e5cb4e1bc5a96cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f9b130f2_7a4f1539",
+        "filename": "drivers/gpu/drm/tegra/falcon.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1128790
+      },
+      "writtenOn": "2015-06-05T09:42:59Z",
+      "side": 1,
+      "message": "This introduces a dependency on DRM, and makes it difficult to move this outside of DRM if we need/want to do that eventually.\n\nWhy not use the linux/iopoll.h helpers? They seem to be doing the exact same thing, with the exception of not automatically checking for atomic vs. non-atomic context. Since we\u0027re only calling this in non-atomic context I don\u0027t see an advantage of using a custom macro.",
+      "range": {
+        "startLine": 49,
+        "startChar": 6,
+        "endLine": 49,
+        "endChar": 19
+      },
+      "revId": "126965ad07a09f8e9d6e85414e5cb4e1bc5a96cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "19afe490_fb296b14",
+        "filename": "drivers/gpu/drm/tegra/falcon.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1128790
+      },
+      "writtenOn": "2015-06-05T09:42:59Z",
+      "side": 1,
+      "message": "Technically pa+offset.",
+      "range": {
+        "startLine": 95,
+        "startChar": 29,
+        "endLine": 95,
+        "endChar": 31
+      },
+      "revId": "126965ad07a09f8e9d6e85414e5cb4e1bc5a96cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f9b130f2_5ad171c4",
+        "filename": "drivers/gpu/drm/tegra/falcon.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1128790
+      },
+      "writtenOn": "2015-06-05T09:42:59Z",
+      "side": 1,
+      "message": "You could use the __le32 type to make that explicit. There\u0027s infrastructure to check for endianness mismatches if you use the correct types.\n\nOr rather make the ucode_fw-\u003edata member __le32 *, since that\u0027s the little-endian data.",
+      "range": {
+        "startLine": 117,
+        "startChar": 1,
+        "endLine": 117,
+        "endChar": 4
+      },
+      "revId": "126965ad07a09f8e9d6e85414e5cb4e1bc5a96cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f9b130f2_7a24756f",
+        "filename": "drivers/gpu/drm/tegra/falcon.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1128790
+      },
+      "writtenOn": "2015-06-05T09:42:59Z",
+      "side": 1,
+      "message": "You could use le32_to_cpup and avoid the cast. Technically this should also give you a warning if you have any of the sparse checking enabled, since you pass in a u32 where an __le32 is expected. If you use __le32 * as the type for -\u003edata you can avoid all the casting.",
+      "range": {
+        "startLine": 123,
+        "startChar": 19,
+        "endLine": 123,
+        "endChar": 30
+      },
+      "revId": "126965ad07a09f8e9d6e85414e5cb4e1bc5a96cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "39b828d4_7c3b958a",
+        "filename": "drivers/gpu/drm/tegra/falcon.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 218,
+      "author": {
+        "id": 1128790
+      },
+      "writtenOn": "2015-06-05T09:42:59Z",
+      "side": 1,
+      "message": "These fit on a single line.",
+      "revId": "126965ad07a09f8e9d6e85414e5cb4e1bc5a96cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "39b828d4_bc2c4d4f",
+        "filename": "drivers/gpu/drm/tegra/falcon.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 231,
+      "author": {
+        "id": 1128790
+      },
+      "writtenOn": "2015-06-05T09:42:59Z",
+      "side": 1,
+      "message": "This is the same code as in the error cleanup path, so you may want to consider splitting it off into a separate function for reuse.",
+      "revId": "126965ad07a09f8e9d6e85414e5cb4e1bc5a96cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f9b130f2_5a36d1a3",
+        "filename": "drivers/gpu/drm/tegra/falcon.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1128790
+      },
+      "writtenOn": "2015-06-05T09:42:59Z",
+      "side": 1,
+      "message": "These don\u0027t strike me as Falcon-related. It seems like they are common among all the Falcon-based blocks, but I don\u0027t think we should confound that with the registers that control the Falcon.",
+      "range": {
+        "startLine": 25,
+        "startChar": 0,
+        "endLine": 26,
+        "endChar": 45
+      },
+      "revId": "126965ad07a09f8e9d6e85414e5cb4e1bc5a96cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f9b130f2_3a559dcb",
+        "filename": "drivers/gpu/drm/tegra/falcon.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1128790
+      },
+      "writtenOn": "2015-06-05T09:42:59Z",
+      "side": 1,
+      "message": "I think this should be a const struct falcon_ops *. That would make it easier to reuse ops if we can.",
+      "revId": "126965ad07a09f8e9d6e85414e5cb4e1bc5a96cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "39b828d4_bc40cd05",
+        "filename": "drivers/gpu/drm/tegra/falcon.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1128790
+      },
+      "writtenOn": "2015-06-05T09:42:59Z",
+      "side": 1,
+      "message": "const char, please.",
+      "range": {
+        "startLine": 134,
+        "startChar": 39,
+        "endLine": 134,
+        "endChar": 43
+      },
+      "revId": "126965ad07a09f8e9d6e85414e5cb4e1bc5a96cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f9b130f2_1a8299da",
+        "filename": "drivers/gpu/drm/tegra/vic.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1128790
+      },
+      "writtenOn": "2015-06-05T09:42:59Z",
+      "side": 1,
+      "message": "const, please.",
+      "range": {
+        "startLine": 39,
+        "startChar": 1,
+        "endLine": 39,
+        "endChar": 5
+      },
+      "revId": "126965ad07a09f8e9d6e85414e5cb4e1bc5a96cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f9b130f2_3a875deb",
+        "filename": "drivers/gpu/drm/tegra/vic.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1128790
+      },
+      "writtenOn": "2015-06-05T09:42:59Z",
+      "side": 1,
+      "message": "ID, please.",
+      "range": {
+        "startLine": 44,
+        "startChar": 14,
+        "endLine": 44,
+        "endChar": 16
+      },
+      "revId": "126965ad07a09f8e9d6e85414e5cb4e1bc5a96cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f9b130f2_9a95c912",
+        "filename": "drivers/gpu/drm/tegra/vic.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1128790
+      },
+      "writtenOn": "2015-06-05T09:42:59Z",
+      "side": 1,
+      "message": "This doesn\u0027t really matter much, but for consistency with other drivers, the client field should go first. This is a micro-optimization because there are a number of upcasts to struct vic (the to_vic() inline). On ARM that shouldn\u0027t really matter, though...\n\nBut consistency trumps anyway and it will force you to do things properly, see further below.",
+      "revId": "126965ad07a09f8e9d6e85414e5cb4e1bc5a96cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "39b828d4_fc6325b9",
+        "filename": "drivers/gpu/drm/tegra/vic.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1128790
+      },
+      "writtenOn": "2015-06-05T09:42:59Z",
+      "side": 1,
+      "message": "You should be using \u0026vic-\u003efalcon here. The above will fail if for you ever want to shuffle the falcon field around. And it will even fail silently because the compiler won\u0027t be able to warn about a type mismatch.",
+      "revId": "126965ad07a09f8e9d6e85414e5cb4e1bc5a96cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f9b130f2_3a6e7dab",
+        "filename": "drivers/gpu/drm/tegra/vic.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 213,
+      "author": {
+        "id": 1128790
+      },
+      "writtenOn": "2015-06-05T09:42:59Z",
+      "side": 1,
+      "message": "This isn\u0027t proper block comment style.\n\nAlso I don\u0027t understand what it\u0027s supposed to mean. Arto\u0027s patches that were posted upstream have a mechanism to extend the firewall to overcome this restriction.",
+      "revId": "126965ad07a09f8e9d6e85414e5cb4e1bc5a96cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f9b130f2_9a5ce9fe",
+        "filename": "drivers/gpu/drm/tegra/vic.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 253,
+      "author": {
+        "id": 1128790
+      },
+      "writtenOn": "2015-06-05T09:42:59Z",
+      "side": 1,
+      "message": "Urgs... this is freeing memory using the DMA API that wasn\u0027t necessarily allocated by the DMA API. In the IOMMU case I\u0027m surprised that this would work at all.",
+      "revId": "126965ad07a09f8e9d6e85414e5cb4e1bc5a96cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "19afe490_db85878d",
+        "filename": "drivers/gpu/drm/tegra/vic.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 276,
+      "author": {
+        "id": 1128790
+      },
+      "writtenOn": "2015-06-05T09:42:59Z",
+      "side": 1,
+      "message": "No need for the initialization (anymore). The only path that would leave it unset is a return -ENXIO further down.",
+      "range": {
+        "startLine": 276,
+        "startChar": 20,
+        "endLine": 276,
+        "endChar": 38
+      },
+      "revId": "126965ad07a09f8e9d6e85414e5cb4e1bc5a96cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f9b130f2_da6661cc",
+        "filename": "drivers/gpu/drm/tegra/vic.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 303,
+      "author": {
+        "id": 1128790
+      },
+      "writtenOn": "2015-06-05T09:42:59Z",
+      "side": 1,
+      "message": "I had initially envisioned the library to operate on the Falcon sub-block only, so that it wouldn\u0027t take the embedding engine\u0027s base address, but rather an offset into it. That way if an engine ever used a different offset for the Falcon registers we\u0027d be more flexible.",
+      "revId": "126965ad07a09f8e9d6e85414e5cb4e1bc5a96cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f9b130f2_1a50d9da",
+        "filename": "drivers/gpu/drm/tegra/vic.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 382,
+      "author": {
+        "id": 1128790
+      },
+      "writtenOn": "2015-06-05T09:42:59Z",
+      "side": 1,
+      "message": "No need to initialize this, platform_driver_register() will do it for you.",
+      "revId": "126965ad07a09f8e9d6e85414e5cb4e1bc5a96cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
