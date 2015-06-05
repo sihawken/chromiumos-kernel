@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f9a690c2_deb809b5",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2015-06-05T21:30:12Z",
+      "side": 1,
+      "message": "CQ-DEPEND on the next CL so we get both at the same time?",
+      "revId": "8dcae47f2e25b2aa459472cf230699a7c3985b26",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
