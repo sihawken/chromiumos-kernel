@@ -1,0 +1,257 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "99e914d2_f12c2a27",
+        "filename": "Documentation/devicetree/bindings/arm/tegra/nvidia,tegra210-emc.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-06-05T18:48:41Z",
+      "side": 1,
+      "message": "This should mention how many ranges are expected (3) and what they are.",
+      "range": {
+        "startLine": 5,
+        "startChar": 8,
+        "endLine": 5,
+        "endChar": 55
+      },
+      "revId": "bfcba14fa9ed70f8e29fb61f34f0062b2997a604",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f9a690c2_98f859be",
+        "filename": "drivers/memory/tegra/Kconfig",
+        "patchSetId": 1
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-06-05T18:48:41Z",
+      "side": 1,
+      "message": "I don\u0027t think this is true anymore.",
+      "range": {
+        "startLine": 20,
+        "startChar": 12,
+        "endLine": 20,
+        "endChar": 22
+      },
+      "revId": "bfcba14fa9ed70f8e29fb61f34f0062b2997a604",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d9df0c22_4526f9c3",
+        "filename": "drivers/memory/tegra/Makefile",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-06-05T18:48:41Z",
+      "side": 1,
+      "message": "These should probably be built as part of the same module.",
+      "range": {
+        "startLine": 11,
+        "startChar": 0,
+        "endLine": 12,
+        "endChar": 54
+      },
+      "revId": "bfcba14fa9ed70f8e29fb61f34f0062b2997a604",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f9a690c2_38e3ed1a",
+        "filename": "drivers/memory/tegra/tegra210-emc-reg.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-06-05T18:48:41Z",
+      "side": 1,
+      "message": "Inconsistent indentation throughout this file.  Use either tabs or spaces, not both.",
+      "range": {
+        "startLine": 35,
+        "startChar": 0,
+        "endLine": 38,
+        "endChar": 68
+      },
+      "revId": "bfcba14fa9ed70f8e29fb61f34f0062b2997a604",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "99e914d2_114b56a9",
+        "filename": "drivers/memory/tegra/tegra210-emc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 759,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-06-05T18:48:41Z",
+      "side": 1,
+      "message": "why not just export this struct instead of having tegra210_emc_get_ops?",
+      "range": {
+        "startLine": 753,
+        "startChar": 0,
+        "endLine": 759,
+        "endChar": 2
+      },
+      "revId": "bfcba14fa9ed70f8e29fb61f34f0062b2997a604",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "99e914d2_43def552",
+        "filename": "drivers/memory/tegra/tegra210-emc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1504,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-06-05T18:48:41Z",
+      "side": 1,
+      "message": "Why do you need mc_dev or car_dev?",
+      "range": {
+        "startLine": 1499,
+        "startChar": 0,
+        "endLine": 1504,
+        "endChar": 2
+      },
+      "revId": "bfcba14fa9ed70f8e29fb61f34f0062b2997a604",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d9df0c22_25172d77",
+        "filename": "drivers/memory/tegra/tegra210-emc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1506,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-06-05T18:48:41Z",
+      "side": 1,
+      "message": "This property should probably be called \"nvidia,car\"",
+      "range": {
+        "startLine": 1506,
+        "startChar": 47,
+        "endLine": 1506,
+        "endChar": 53
+      },
+      "revId": "bfcba14fa9ed70f8e29fb61f34f0062b2997a604",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d9df0c22_c566891e",
+        "filename": "drivers/memory/tegra/tegra210-emc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1702,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-06-05T18:48:41Z",
+      "side": 1,
+      "message": "this should all go above probe()",
+      "range": {
+        "startLine": 1565,
+        "startChar": 0,
+        "endLine": 1702,
+        "endChar": 1
+      },
+      "revId": "bfcba14fa9ed70f8e29fb61f34f0062b2997a604",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "99e914d2_a314197e",
+        "filename": "drivers/memory/tegra/tegra210-emc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1712,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-06-05T18:48:41Z",
+      "side": 1,
+      "message": "not necessary",
+      "range": {
+        "startLine": 1712,
+        "startChar": 2,
+        "endLine": 1712,
+        "endChar": 24
+      },
+      "revId": "bfcba14fa9ed70f8e29fb61f34f0062b2997a604",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f9a690c2_d5762cfe",
+        "filename": "drivers/memory/tegra/tegra210-emc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1723,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-06-05T18:48:41Z",
+      "side": 1,
+      "message": "why not module_platform_driver()?",
+      "range": {
+        "startLine": 1723,
+        "startChar": 0,
+        "endLine": 1723,
+        "endChar": 35
+      },
+      "revId": "bfcba14fa9ed70f8e29fb61f34f0062b2997a604",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f9a690c2_9553c463",
+        "filename": "drivers/memory/tegra/tegra210-emc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1864,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-06-05T18:48:41Z",
+      "side": 1,
+      "message": "call this from tegra210_emc_probe?",
+      "range": {
+        "startLine": 1864,
+        "startChar": 18,
+        "endLine": 1864,
+        "endChar": 38
+      },
+      "revId": "bfcba14fa9ed70f8e29fb61f34f0062b2997a604",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
