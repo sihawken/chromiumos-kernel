@@ -2,6 +2,115 @@
   "comments": [
     {
       "key": {
+        "uuid": "b9a97860_dada11e1",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1128790
+      },
+      "writtenOn": "2015-06-05T09:42:59Z",
+      "side": 1,
+      "message": "This is somewhat inconvenient because you\u0027ll need to respin this for upstream (Arto submitted this separately). On the other hand perhaps a better idea would be to split this up into several smaller patches to make submissions easier. \n\nRemember that we can\u0027t merge these drivers upstream before we have some form of userspace to exercise them. If you keep everything in one patch we need to get userspace for all of them ready before we can merge them. Arto has already posted patches for VIC userspace, so that could be merged already.\n\nI\u0027m thinking a good split would be one patch upfront with the Falcon helper library followed by a separate patch for each driver.",
+      "range": {
+        "startLine": 9,
+        "startChar": 49,
+        "endLine": 9,
+        "endChar": 56
+      },
+      "revId": "b3df906f3f6bbbbdb7744f533d5b926497e97a83",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "99a8345d_59ab8fe3",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1128790
+      },
+      "writtenOn": "2015-06-05T09:42:59Z",
+      "side": 1,
+      "message": "JPEG",
+      "range": {
+        "startLine": 10,
+        "startChar": 68,
+        "endLine": 10,
+        "endChar": 71
+      },
+      "revId": "b3df906f3f6bbbbdb7744f533d5b926497e97a83",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b9a97860_7acc3d2e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1128790
+      },
+      "writtenOn": "2015-06-05T09:42:59Z",
+      "side": 1,
+      "message": "Presumably this will be used in more than one, so \"SoCs\".",
+      "range": {
+        "startLine": 10,
+        "startChar": 52,
+        "endLine": 10,
+        "endChar": 55
+      },
+      "revId": "b3df906f3f6bbbbdb7744f533d5b926497e97a83",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b9a97860_5ac7010b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1128790
+      },
+      "writtenOn": "2015-06-05T09:42:59Z",
+      "side": 1,
+      "message": "acts",
+      "range": {
+        "startLine": 14,
+        "startChar": 49,
+        "endLine": 14,
+        "endChar": 52
+      },
+      "revId": "b3df906f3f6bbbbdb7744f533d5b926497e97a83",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d9ae2c65_a0d4c632",
+        "filename": "drivers/gpu/drm/tegra/drm.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 1160,
+      "author": {
+        "id": 1128790
+      },
+      "writtenOn": "2015-06-05T09:42:59Z",
+      "side": 1,
+      "message": "Maybe we want to include nvidia,tegra124-vic here as well while we\u0027re at it? As I understand there aren\u0027t any differences and the driver should support it just fine. Perhaps we\u0027ll need another firmware binary, but that should be easy to submit if we have the one for Tegra210 already.",
+      "revId": "b3df906f3f6bbbbdb7744f533d5b926497e97a83",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b9a97860_d1c5179c",
         "filename": "drivers/gpu/drm/tegra/falcon.c",
         "patchSetId": 4
@@ -42,6 +151,52 @@
         "startChar": 0,
         "endLine": 22,
         "endChar": 39
+      },
+      "revId": "b3df906f3f6bbbbdb7744f533d5b926497e97a83",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d9ae2c65_80e3ca18",
+        "filename": "drivers/gpu/drm/tegra/falcon.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1128790
+      },
+      "writtenOn": "2015-06-05T09:42:59Z",
+      "side": 1,
+      "message": "It\u0027s not arbitrary at all. It\u0027s the NVIDIA PCI vendor ID. I\u0027m fine if you don\u0027t want to include pci_ids.h to pull the symbol in, but \"arbitrary\" is stretching it a bit.",
+      "range": {
+        "startLine": 25,
+        "startChar": 14,
+        "endLine": 25,
+        "endChar": 23
+      },
+      "revId": "b3df906f3f6bbbbdb7744f533d5b926497e97a83",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d9ae2c65_60dece53",
+        "filename": "drivers/gpu/drm/tegra/falcon.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1128790
+      },
+      "writtenOn": "2015-06-05T09:42:59Z",
+      "side": 1,
+      "message": "This introduces a dependency on DRM. Why not use the helpers from linux/iopoll.h instead? They are already common and the only (significant) difference to this macro is that they don\u0027t automatically check whether or not the code is allowed to sleep. As far as I can see we only use this in non-atomic contexts, so we never need to be clever.",
+      "range": {
+        "startLine": 51,
+        "startChar": 11,
+        "endLine": 51,
+        "endChar": 24
       },
       "revId": "b3df906f3f6bbbbdb7744f533d5b926497e97a83",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
@@ -331,6 +486,29 @@
     },
     {
       "key": {
+        "uuid": "99a8345d_19b5173e",
+        "filename": "drivers/gpu/drm/tegra/falcon.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 278,
+      "author": {
+        "id": 1128790
+      },
+      "writtenOn": "2015-06-05T09:42:59Z",
+      "side": 1,
+      "message": "These are still for the direct register access IOCTL aren\u0027t they? Didn\u0027t we agree that these were no longer needed?",
+      "range": {
+        "startLine": 242,
+        "startChar": 0,
+        "endLine": 278,
+        "endChar": 1
+      },
+      "revId": "b3df906f3f6bbbbdb7744f533d5b926497e97a83",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b9a97860_d19c37bc",
         "filename": "drivers/gpu/drm/tegra/falcon.c",
         "patchSetId": 4
@@ -419,6 +597,46 @@
         "endLine": 292,
         "endChar": 2
       },
+      "revId": "b3df906f3f6bbbbdb7744f533d5b926497e97a83",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b9a97860_7af3dd6b",
+        "filename": "drivers/gpu/drm/tegra/falcon.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 367,
+      "author": {
+        "id": 1128790
+      },
+      "writtenOn": "2015-06-05T09:42:59Z",
+      "side": 1,
+      "message": "Shouldn\u0027t we be doing something here?",
+      "range": {
+        "startLine": 367,
+        "startChar": 0,
+        "endLine": 367,
+        "endChar": 1
+      },
+      "revId": "b3df906f3f6bbbbdb7744f533d5b926497e97a83",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b9a97860_5aee2185",
+        "filename": "drivers/gpu/drm/tegra/falcon.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 374,
+      "author": {
+        "id": 1128790
+      },
+      "writtenOn": "2015-06-05T09:42:59Z",
+      "side": 1,
+      "message": "Shouldn\u0027t we be doing something here?",
       "revId": "b3df906f3f6bbbbdb7744f533d5b926497e97a83",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -554,6 +772,29 @@
       "side": 1,
       "message": "Done",
       "parentUuid": "b9a97860_b19f3baf",
+      "range": {
+        "startLine": 103,
+        "startChar": 0,
+        "endLine": 104,
+        "endChar": 65
+      },
+      "revId": "b3df906f3f6bbbbdb7744f533d5b926497e97a83",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d9ae2c65_c0d1c241",
+        "filename": "drivers/gpu/drm/tegra/falcon.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1128790
+      },
+      "writtenOn": "2015-06-05T09:42:59Z",
+      "side": 1,
+      "message": "I think these could be static inline.",
       "range": {
         "startLine": 103,
         "startChar": 0,
