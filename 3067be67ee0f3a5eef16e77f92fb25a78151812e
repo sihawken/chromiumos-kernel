@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d9df0c22_fbfb283d",
+        "filename": "arch/arm64/boot/dts/tegra/tegra210-smaug.dtsi",
+        "patchSetId": 3
+      },
+      "lineNbr": 733,
+      "author": {
+        "id": 1000016
+      },
+      "writtenOn": "2015-06-05T20:45:00Z",
+      "side": 1,
+      "message": "given that the next batch will have w25q128fw\nwe should use this value here\nolder board owners will get the following warning \"m25p80 spi6.0: found w25q64fw, expected w25q128fw\" which is harmless.\nElse I don\u0027t know how to put 2 options.",
+      "range": {
+        "startLine": 733,
+        "startChar": 16,
+        "endLine": 733,
+        "endChar": 24
+      },
+      "revId": "3067be67ee0f3a5eef16e77f92fb25a78151812e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
