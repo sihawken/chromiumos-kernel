@@ -22,6 +22,30 @@
       "revId": "3067be67ee0f3a5eef16e77f92fb25a78151812e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "59831c1d_6d78516e",
+        "filename": "arch/arm64/boot/dts/tegra/tegra210-smaug.dtsi",
+        "patchSetId": 3
+      },
+      "lineNbr": 733,
+      "author": {
+        "id": 1000617
+      },
+      "writtenOn": "2015-06-05T21:34:25Z",
+      "side": 1,
+      "message": "Will that be smaug-p2?  I can put this entry in the p0/p1 dts files. p2 can have w25q128fw",
+      "parentUuid": "d9df0c22_fbfb283d",
+      "range": {
+        "startLine": 733,
+        "startChar": 16,
+        "endLine": 733,
+        "endChar": 24
+      },
+      "revId": "3067be67ee0f3a5eef16e77f92fb25a78151812e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
