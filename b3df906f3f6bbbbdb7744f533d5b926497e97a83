@@ -1068,6 +1068,30 @@
     },
     {
       "key": {
+        "uuid": "19afe490_1860e52c",
+        "filename": "drivers/gpu/drm/tegra/nvdec.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1129644
+      },
+      "writtenOn": "2015-06-05T09:55:02Z",
+      "side": 1,
+      "message": "That is even better. I guess logically the correct place to push it is between falcon_power_off() and clk_disable_unprepare() - that way falcon_power_off() can still access hardware.",
+      "parentUuid": "99fbd485_4150a0db",
+      "range": {
+        "startLine": 77,
+        "startChar": 0,
+        "endLine": 77,
+        "endChar": 0
+      },
+      "revId": "b3df906f3f6bbbbdb7744f533d5b926497e97a83",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b9a97860_84319b2c",
         "filename": "drivers/gpu/drm/tegra/vic.c",
         "patchSetId": 4
