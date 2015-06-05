@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "f9b130f2_002a2c08",
+        "filename": "drivers/gpu/drm/tegra/falcon.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1000315
+      },
+      "writtenOn": "2015-06-05T20:46:43Z",
+      "side": 1,
+      "message": "I\u0027ll reword this.  You\u0027re right, it\u0027s not magic per se, but it IS being used as a magic number in that it can be anything as long as both sides agree.  I do think it\u0027s arbitrary.  We could have used \u0027NVDA\u0027 for this as far as I can tell.  We\u0027re not using the PCI vendor ID for its original intended purpose.\n\nIn any case, the actual macro name FALCON_FW_MAGIC I think is the right name for this.  If you disagree, please suggest an alternative and I\u0027ll be happy to change it.",
+      "parentUuid": "f9b130f2_5a4a512a",
+      "range": {
+        "startLine": 23,
+        "startChar": 14,
+        "endLine": 23,
+        "endChar": 36
+      },
+      "revId": "126965ad07a09f8e9d6e85414e5cb4e1bc5a96cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f9b130f2_7a4f1539",
         "filename": "drivers/gpu/drm/tegra/falcon.c",
         "patchSetId": 9
@@ -36,6 +60,30 @@
       "writtenOn": "2015-06-05T09:42:59Z",
       "side": 1,
       "message": "This introduces a dependency on DRM, and makes it difficult to move this outside of DRM if we need/want to do that eventually.\n\nWhy not use the linux/iopoll.h helpers? They seem to be doing the exact same thing, with the exception of not automatically checking for atomic vs. non-atomic context. Since we\u0027re only calling this in non-atomic context I don\u0027t see an advantage of using a custom macro.",
+      "range": {
+        "startLine": 49,
+        "startChar": 6,
+        "endLine": 49,
+        "endChar": 19
+      },
+      "revId": "126965ad07a09f8e9d6e85414e5cb4e1bc5a96cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f9b130f2_26f4a883",
+        "filename": "drivers/gpu/drm/tegra/falcon.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1000315
+      },
+      "writtenOn": "2015-06-05T20:46:43Z",
+      "side": 1,
+      "message": "linux/iopoll.h is not available in this chromeos-3.18 kernel.  How about Arto, make sure when you take this and use this for upstream that you change it to use linux/iopoll.h (I assume readx_poll_timeout()), since you\u0027ll have linux/iopoll.h available upstream?",
+      "parentUuid": "f9b130f2_7a4f1539",
       "range": {
         "startLine": 49,
         "startChar": 6,
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "39b828d4_ed47ed6a",
+        "filename": "drivers/gpu/drm/tegra/falcon.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1000315
+      },
+      "writtenOn": "2015-06-05T20:46:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "19afe490_fb296b14",
+      "range": {
+        "startLine": 95,
+        "startChar": 29,
+        "endLine": 95,
+        "endChar": 31
+      },
+      "revId": "126965ad07a09f8e9d6e85414e5cb4e1bc5a96cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f9b130f2_5ad171c4",
         "filename": "drivers/gpu/drm/tegra/falcon.c",
         "patchSetId": 9
@@ -82,6 +154,30 @@
       "writtenOn": "2015-06-05T09:42:59Z",
       "side": 1,
       "message": "You could use the __le32 type to make that explicit. There\u0027s infrastructure to check for endianness mismatches if you use the correct types.\n\nOr rather make the ucode_fw-\u003edata member __le32 *, since that\u0027s the little-endian data.",
+      "range": {
+        "startLine": 117,
+        "startChar": 1,
+        "endLine": 117,
+        "endChar": 4
+      },
+      "revId": "126965ad07a09f8e9d6e85414e5cb4e1bc5a96cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "59831c1d_ead7c763",
+        "filename": "drivers/gpu/drm/tegra/falcon.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1000315
+      },
+      "writtenOn": "2015-06-05T20:46:43Z",
+      "side": 1,
+      "message": "I can\u0027t make the ucode_fw-\u003edata member __le32 *, since ucode_fw (of struct firmware) doesn\u0027t belong to us.  But I can make a local variable __le32 *ucode_fw_data, and get that assigned (with a cast) to ucode_fw-\u003edata.  I assume this is what you really want.",
+      "parentUuid": "f9b130f2_5ad171c4",
       "range": {
         "startLine": 117,
         "startChar": 1,
@@ -117,6 +213,30 @@
     },
     {
       "key": {
+        "uuid": "f9b130f2_86873417",
+        "filename": "drivers/gpu/drm/tegra/falcon.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1000315
+      },
+      "writtenOn": "2015-06-05T20:46:43Z",
+      "side": 1,
+      "message": "Done.  I just tried building with sparse checking and didn\u0027t see any warnings around this, but I fixed it anyway (I think) according to how you want it.",
+      "parentUuid": "f9b130f2_7a24756f",
+      "range": {
+        "startLine": 123,
+        "startChar": 19,
+        "endLine": 123,
+        "endChar": 30
+      },
+      "revId": "126965ad07a09f8e9d6e85414e5cb4e1bc5a96cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "39b828d4_7c3b958a",
         "filename": "drivers/gpu/drm/tegra/falcon.c",
         "patchSetId": 9
@@ -134,6 +254,24 @@
     },
     {
       "key": {
+        "uuid": "39b828d4_2da1e5b1",
+        "filename": "drivers/gpu/drm/tegra/falcon.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 218,
+      "author": {
+        "id": 1000315
+      },
+      "writtenOn": "2015-06-05T20:46:43Z",
+      "side": 1,
+      "message": "Yes, I know they do...but I\u0027m trying to think ahead and how this scales out to when there are more ops.  But fine, I\u0027ll change them.",
+      "parentUuid": "39b828d4_7c3b958a",
+      "revId": "126965ad07a09f8e9d6e85414e5cb4e1bc5a96cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "39b828d4_bc2c4d4f",
         "filename": "drivers/gpu/drm/tegra/falcon.c",
         "patchSetId": 9
@@ -145,6 +283,24 @@
       "writtenOn": "2015-06-05T09:42:59Z",
       "side": 1,
       "message": "This is the same code as in the error cleanup path, so you may want to consider splitting it off into a separate function for reuse.",
+      "revId": "126965ad07a09f8e9d6e85414e5cb4e1bc5a96cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "39b828d4_4da619cb",
+        "filename": "drivers/gpu/drm/tegra/falcon.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 231,
+      "author": {
+        "id": 1000315
+      },
+      "writtenOn": "2015-06-05T20:46:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "39b828d4_bc2c4d4f",
       "revId": "126965ad07a09f8e9d6e85414e5cb4e1bc5a96cf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -174,6 +330,30 @@
     },
     {
       "key": {
+        "uuid": "19afe490_4cf9bf7a",
+        "filename": "drivers/gpu/drm/tegra/falcon.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1000315
+      },
+      "writtenOn": "2015-06-05T20:46:43Z",
+      "side": 1,
+      "message": "Well, the FALCON_ part is more of a namespace thing to me.  Plus, this and the rest of the registers come out of the same bar, so what do I know.  But that\u0027s fine...can you or Arto suggest something?",
+      "parentUuid": "f9b130f2_5a36d1a3",
+      "range": {
+        "startLine": 25,
+        "startChar": 0,
+        "endLine": 26,
+        "endChar": 45
+      },
+      "revId": "126965ad07a09f8e9d6e85414e5cb4e1bc5a96cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f9b130f2_3a559dcb",
         "filename": "drivers/gpu/drm/tegra/falcon.h",
         "patchSetId": 9
@@ -191,6 +371,24 @@
     },
     {
       "key": {
+        "uuid": "19afe490_6cee83b3",
+        "filename": "drivers/gpu/drm/tegra/falcon.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1000315
+      },
+      "writtenOn": "2015-06-05T20:46:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f9b130f2_3a559dcb",
+      "revId": "126965ad07a09f8e9d6e85414e5cb4e1bc5a96cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "39b828d4_bc40cd05",
         "filename": "drivers/gpu/drm/tegra/falcon.h",
         "patchSetId": 9
@@ -202,6 +400,30 @@
       "writtenOn": "2015-06-05T09:42:59Z",
       "side": 1,
       "message": "const char, please.",
+      "range": {
+        "startLine": 134,
+        "startChar": 39,
+        "endLine": 134,
+        "endChar": 43
+      },
+      "revId": "126965ad07a09f8e9d6e85414e5cb4e1bc5a96cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f9b130f2_c0a1142e",
+        "filename": "drivers/gpu/drm/tegra/falcon.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1000315
+      },
+      "writtenOn": "2015-06-05T20:46:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "39b828d4_bc40cd05",
       "range": {
         "startLine": 134,
         "startChar": 39,
@@ -237,6 +459,30 @@
     },
     {
       "key": {
+        "uuid": "19afe490_ccfeaf30",
+        "filename": "drivers/gpu/drm/tegra/vic.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1000315
+      },
+      "writtenOn": "2015-06-05T20:46:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f9b130f2_1a8299da",
+      "range": {
+        "startLine": 39,
+        "startChar": 1,
+        "endLine": 39,
+        "endChar": 5
+      },
+      "revId": "126965ad07a09f8e9d6e85414e5cb4e1bc5a96cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f9b130f2_3a875deb",
         "filename": "drivers/gpu/drm/tegra/vic.c",
         "patchSetId": 9
@@ -248,6 +494,30 @@
       "writtenOn": "2015-06-05T09:42:59Z",
       "side": 1,
       "message": "ID, please.",
+      "range": {
+        "startLine": 44,
+        "startChar": 14,
+        "endLine": 44,
+        "endChar": 16
+      },
+      "revId": "126965ad07a09f8e9d6e85414e5cb4e1bc5a96cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "39b828d4_ed9e0d6b",
+        "filename": "drivers/gpu/drm/tegra/vic.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1000315
+      },
+      "writtenOn": "2015-06-05T20:46:43Z",
+      "side": 1,
+      "message": "Done.\n\nActually, I\u0027m going to get rid of these silly comments.  They totally don\u0027t add anything.",
+      "parentUuid": "f9b130f2_3a875deb",
       "range": {
         "startLine": 44,
         "startChar": 14,
@@ -277,6 +547,24 @@
     },
     {
       "key": {
+        "uuid": "f9b130f2_80039c7a",
+        "filename": "drivers/gpu/drm/tegra/vic.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1000315
+      },
+      "writtenOn": "2015-06-05T20:46:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f9b130f2_9a95c912",
+      "revId": "126965ad07a09f8e9d6e85414e5cb4e1bc5a96cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "39b828d4_fc6325b9",
         "filename": "drivers/gpu/drm/tegra/vic.c",
         "patchSetId": 9
@@ -288,6 +576,24 @@
       "writtenOn": "2015-06-05T09:42:59Z",
       "side": 1,
       "message": "You should be using \u0026vic-\u003efalcon here. The above will fail if for you ever want to shuffle the falcon field around. And it will even fail silently because the compiler won\u0027t be able to warn about a type mismatch.",
+      "revId": "126965ad07a09f8e9d6e85414e5cb4e1bc5a96cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "39b828d4_ad12555e",
+        "filename": "drivers/gpu/drm/tegra/vic.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1000315
+      },
+      "writtenOn": "2015-06-05T20:46:43Z",
+      "side": 1,
+      "message": "Thanks, this is a really good catch.  Should have done it this way from the start.",
+      "parentUuid": "39b828d4_fc6325b9",
       "revId": "126965ad07a09f8e9d6e85414e5cb4e1bc5a96cf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -311,6 +617,24 @@
     },
     {
       "key": {
+        "uuid": "19afe490_2c3c8b84",
+        "filename": "drivers/gpu/drm/tegra/vic.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 213,
+      "author": {
+        "id": 1000315
+      },
+      "writtenOn": "2015-06-05T20:46:43Z",
+      "side": 1,
+      "message": "Yeah, but for some reason it wasn\u0027t as straightforward for the falcon clients.  I don\u0027t remember the exact explanation.  I asked about this also, and that\u0027s what led me to disable the host1x firewall for this project.  If you don\u0027t mind, I\u0027ll leave it to Arto to fix this.\n\nI\u0027ll fix the block comment style problem, though.",
+      "parentUuid": "f9b130f2_3a6e7dab",
+      "revId": "126965ad07a09f8e9d6e85414e5cb4e1bc5a96cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f9b130f2_9a5ce9fe",
         "filename": "drivers/gpu/drm/tegra/vic.c",
         "patchSetId": 9
@@ -322,6 +646,24 @@
       "writtenOn": "2015-06-05T09:42:59Z",
       "side": 1,
       "message": "Urgs... this is freeing memory using the DMA API that wasn\u0027t necessarily allocated by the DMA API. In the IOMMU case I\u0027m surprised that this would work at all.",
+      "revId": "126965ad07a09f8e9d6e85414e5cb4e1bc5a96cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "99e914d2_714ada2a",
+        "filename": "drivers/gpu/drm/tegra/vic.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 253,
+      "author": {
+        "id": 1000315
+      },
+      "writtenOn": "2015-06-05T20:46:43Z",
+      "side": 1,
+      "message": "Yeah, you\u0027re right.  I bet we haven\u0027t exercised this path...the only way we\u0027d enter this path is if we either screw up the firmware load, or we build this stuff as modules and unload them.\n\nI\u0027ll at least fix this to be consistent with the tegra_bo_create() (I\u0027m aware that\u0027s bad as well...but let\u0027s fix that separately), and force our way down this path to test it (by faking a firmware load failure).",
+      "parentUuid": "f9b130f2_9a5ce9fe",
       "revId": "126965ad07a09f8e9d6e85414e5cb4e1bc5a96cf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -351,6 +693,30 @@
     },
     {
       "key": {
+        "uuid": "d9df0c22_532b268a",
+        "filename": "drivers/gpu/drm/tegra/vic.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 276,
+      "author": {
+        "id": 1000315
+      },
+      "writtenOn": "2015-06-05T20:46:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "19afe490_db85878d",
+      "range": {
+        "startLine": 276,
+        "startChar": 20,
+        "endLine": 276,
+        "endChar": 38
+      },
+      "revId": "126965ad07a09f8e9d6e85414e5cb4e1bc5a96cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f9b130f2_da6661cc",
         "filename": "drivers/gpu/drm/tegra/vic.c",
         "patchSetId": 9
@@ -368,6 +734,24 @@
     },
     {
       "key": {
+        "uuid": "f9a690c2_b540c805",
+        "filename": "drivers/gpu/drm/tegra/vic.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 303,
+      "author": {
+        "id": 1000315
+      },
+      "writtenOn": "2015-06-05T20:46:43Z",
+      "side": 1,
+      "message": "How would the falcon library implement readl() and writel() then, without the full register address?  Do you want those functions to be pulled into the falcon library as functions in the falcon ops table?  Or am I misunderstanding what you\u0027re asking for?",
+      "parentUuid": "f9b130f2_da6661cc",
+      "revId": "126965ad07a09f8e9d6e85414e5cb4e1bc5a96cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f9b130f2_1a50d9da",
         "filename": "drivers/gpu/drm/tegra/vic.c",
         "patchSetId": 9
@@ -379,6 +763,24 @@
       "writtenOn": "2015-06-05T09:42:59Z",
       "side": 1,
       "message": "No need to initialize this, platform_driver_register() will do it for you.",
+      "revId": "126965ad07a09f8e9d6e85414e5cb4e1bc5a96cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d9df0c22_3315bafc",
+        "filename": "drivers/gpu/drm/tegra/vic.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 382,
+      "author": {
+        "id": 1000315
+      },
+      "writtenOn": "2015-06-05T20:46:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f9b130f2_1a50d9da",
       "revId": "126965ad07a09f8e9d6e85414e5cb4e1bc5a96cf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
