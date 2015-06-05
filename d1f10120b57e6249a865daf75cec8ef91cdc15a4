@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "19afe490_f873310b",
+        "filename": "drivers/gpu/drm/tegra/falcon.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1129644
+      },
+      "writtenOn": "2015-06-05T09:55:02Z",
+      "side": 1,
+      "message": "Please guard v by brackets (sorry, I know that this bug is inherited from my original patch..).",
+      "range": {
+        "startLine": 28,
+        "startChar": 0,
+        "endLine": 28,
+        "endChar": 49
+      },
+      "revId": "d1f10120b57e6249a865daf75cec8ef91cdc15a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b9ec18cf_f39ec86a",
         "filename": "drivers/gpu/drm/tegra/nvdec.c",
         "patchSetId": 5
@@ -13,6 +36,24 @@
       "writtenOn": "2015-06-04T18:59:46Z",
       "side": 1,
       "message": "Arto, can you look at Sean Paul\u0027s comment:\n\nWhat about reset control assert? (Same comment applies to the other blocks)",
+      "revId": "d1f10120b57e6249a865daf75cec8ef91cdc15a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f9b130f2_97a5a404",
+        "filename": "drivers/gpu/drm/tegra/nvdec.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1129644
+      },
+      "writtenOn": "2015-06-05T09:55:02Z",
+      "side": 1,
+      "message": "Based on timestamps you likely found my original answer already (https://chromium-review.googlesource.com/#/c/269428/4/drivers/gpu/drm/tegra/nvdec.c).",
+      "parentUuid": "b9ec18cf_f39ec86a",
       "revId": "d1f10120b57e6249a865daf75cec8ef91cdc15a4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
