@@ -670,6 +670,24 @@
     },
     {
       "key": {
+        "uuid": "b9a6d8d3_dd9f2b3b",
+        "filename": "drivers/gpu/drm/tegra/vic.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 253,
+      "author": {
+        "id": 1000315
+      },
+      "writtenOn": "2015-06-06T02:42:22Z",
+      "side": 1,
+      "message": "Okay...this is not as trivial as I thought. Really, this should be fixed the right way, and I\u0027m not sure I can do that right now.  I\u0027ll be happy to take a stab at it later, after cleaning up the isp and vi stuff.  Or Arto can fix it later when he gets a chance to refactor his VIC driver submission, and I\u0027ll be happy to pull that into chromeos-3.18.",
+      "parentUuid": "99e914d2_714ada2a",
+      "revId": "126965ad07a09f8e9d6e85414e5cb4e1bc5a96cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "19afe490_db85878d",
         "filename": "drivers/gpu/drm/tegra/vic.c",
         "patchSetId": 9
