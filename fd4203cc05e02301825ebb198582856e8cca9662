@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "19bb64f3_98dc1557",
+        "filename": "arch/arm64/boot/dts/tegra/tegra210-smaug.dtsi",
+        "patchSetId": 8
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-06-06T06:24:40Z",
+      "side": 1,
+      "message": "I can see someone already landed further direct references to nodes, instead of using labels, but please do not follow this pattern, it\u0027s very error-prone.\n\nPlease add label to the vi@54080000 node in the dtsi file where it is initially defined and then use that label to reference it in further files.",
+      "revId": "fd4203cc05e02301825ebb198582856e8cca9662",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
