@@ -16,6 +16,24 @@
       "revId": "fd4203cc05e02301825ebb198582856e8cca9662",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b9a6d8d3_6351965a",
+        "filename": "arch/arm64/boot/dts/tegra/tegra210-smaug.dtsi",
+        "patchSetId": 8
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1000315
+      },
+      "writtenOn": "2015-06-08T18:29:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "19bb64f3_98dc1557",
+      "revId": "fd4203cc05e02301825ebb198582856e8cca9662",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
