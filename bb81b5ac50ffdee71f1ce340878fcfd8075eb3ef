@@ -117,6 +117,24 @@
     },
     {
       "key": {
+        "uuid": "59c15c6b_c9251de5",
+        "filename": "drivers/gpu/drm/tegra/vi.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1000315
+      },
+      "writtenOn": "2015-06-08T23:40:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8dfd4deb_96953cbb",
+      "revId": "bb81b5ac50ffdee71f1ce340878fcfd8075eb3ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "cd302581_a575484a",
         "filename": "drivers/gpu/drm/tegra/vi.c",
         "patchSetId": 4
@@ -128,6 +146,30 @@
       "writtenOn": "2015-05-20T20:14:33Z",
       "side": 1,
       "message": "reset control assert?",
+      "range": {
+        "startLine": 142,
+        "startChar": 0,
+        "endLine": 142,
+        "endChar": 0
+      },
+      "revId": "bb81b5ac50ffdee71f1ce340878fcfd8075eb3ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "39c4a87c_ed86adec",
+        "filename": "drivers/gpu/drm/tegra/vi.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1000315
+      },
+      "writtenOn": "2015-06-08T23:40:47Z",
+      "side": 1,
+      "message": "I assume you mean reset control deassert?  tegra_powergate_sequence_power_up() does that already.",
+      "parentUuid": "cd302581_a575484a",
       "range": {
         "startLine": 142,
         "startChar": 0,
@@ -262,6 +304,30 @@
     },
     {
       "key": {
+        "uuid": "39c4a87c_4d90f91d",
+        "filename": "drivers/gpu/drm/tegra/vi.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 203,
+      "author": {
+        "id": 1000315
+      },
+      "writtenOn": "2015-06-08T23:40:47Z",
+      "side": 1,
+      "message": "I\u0027ll do that, Thierry.  By the way, I\u0027m ripping this out of this submission.  NVIDIA camera guys are going to follow up with this.",
+      "parentUuid": "ed4089d5_c8ef4380",
+      "range": {
+        "startLine": 179,
+        "startChar": 2,
+        "endLine": 203,
+        "endChar": 15
+      },
+      "revId": "bb81b5ac50ffdee71f1ce340878fcfd8075eb3ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ad2bf115_a958c58c",
         "filename": "drivers/gpu/drm/tegra/vi.c",
         "patchSetId": 4
@@ -302,6 +368,24 @@
     },
     {
       "key": {
+        "uuid": "39c4a87c_2d8dc503",
+        "filename": "drivers/gpu/drm/tegra/vi.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 307,
+      "author": {
+        "id": 1000315
+      },
+      "writtenOn": "2015-06-08T23:40:47Z",
+      "side": 1,
+      "message": "I\u0027ve hopefully fixed this error handling in the next submission.",
+      "parentUuid": "8dfd4deb_561454c6",
+      "revId": "bb81b5ac50ffdee71f1ce340878fcfd8075eb3ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ad1771fa_9e8a7cb1",
         "filename": "drivers/gpu/drm/tegra/vi.c",
         "patchSetId": 4
@@ -313,6 +397,24 @@
       "writtenOn": "2015-05-27T10:59:46Z",
       "side": 1,
       "message": "I think we need to host1x_channel_free() above?",
+      "revId": "bb81b5ac50ffdee71f1ce340878fcfd8075eb3ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b9a6d8d3_b1afe89b",
+        "filename": "drivers/gpu/drm/tegra/vi.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 369,
+      "author": {
+        "id": 1000315
+      },
+      "writtenOn": "2015-06-08T23:40:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ad1771fa_9e8a7cb1",
       "revId": "bb81b5ac50ffdee71f1ce340878fcfd8075eb3ef",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -336,6 +438,24 @@
     },
     {
       "key": {
+        "uuid": "59c15c6b_093af5f9",
+        "filename": "drivers/gpu/drm/tegra/vi.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 423,
+      "author": {
+        "id": 1000315
+      },
+      "writtenOn": "2015-06-08T23:40:47Z",
+      "side": 1,
+      "message": "Agree, this is a good idea.",
+      "parentUuid": "ed05e9c3_e042f300",
+      "revId": "bb81b5ac50ffdee71f1ce340878fcfd8075eb3ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ed05e9c3_c047ef0e",
         "filename": "drivers/gpu/drm/tegra/vi.c",
         "patchSetId": 4
@@ -347,6 +467,24 @@
       "writtenOn": "2015-05-27T10:59:46Z",
       "side": 1,
       "message": "Can count be \u003c 0?",
+      "revId": "bb81b5ac50ffdee71f1ce340878fcfd8075eb3ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "59c15c6b_e93ea1eb",
+        "filename": "drivers/gpu/drm/tegra/vi.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 438,
+      "author": {
+        "id": 1000315
+      },
+      "writtenOn": "2015-06-08T23:40:47Z",
+      "side": 1,
+      "message": "Removing this whole channel_regs thing.",
+      "parentUuid": "ed05e9c3_c047ef0e",
       "revId": "bb81b5ac50ffdee71f1ce340878fcfd8075eb3ef",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
