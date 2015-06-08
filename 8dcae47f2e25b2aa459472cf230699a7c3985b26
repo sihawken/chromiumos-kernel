@@ -34,6 +34,24 @@
       "revId": "8dcae47f2e25b2aa459472cf230699a7c3985b26",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "796b8031_b2053ec7",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2015-06-08T16:24:21Z",
+      "side": 1,
+      "message": "AH, wait, I meant them to be in different order...",
+      "parentUuid": "796b8031_321a2e2d",
+      "revId": "8dcae47f2e25b2aa459472cf230699a7c3985b26",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
