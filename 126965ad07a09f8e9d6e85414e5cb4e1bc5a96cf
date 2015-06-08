@@ -635,6 +635,24 @@
     },
     {
       "key": {
+        "uuid": "99ce74a2_341d106f",
+        "filename": "drivers/gpu/drm/tegra/vic.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 213,
+      "author": {
+        "id": 1129644
+      },
+      "writtenOn": "2015-06-08T07:24:58Z",
+      "side": 1,
+      "message": "This requires extending the generic firewall code in host1x and I did not originally implement it since..:\n\n* It reduces performance significantly (in T20 days it was ~90% of original),\n* with IOMMU the engine protection is already there and\n* it was not straightforward due to modification required to the Host1x driver\n\nI made the modifications already in the patches I posted upstream. However, I do not think we want to enable firewall in this project.",
+      "parentUuid": "19afe490_2c3c8b84",
+      "revId": "126965ad07a09f8e9d6e85414e5cb4e1bc5a96cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f9b130f2_9a5ce9fe",
         "filename": "drivers/gpu/drm/tegra/vic.c",
         "patchSetId": 9
