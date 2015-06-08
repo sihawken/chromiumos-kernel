@@ -70,6 +70,8 @@ static int mt8173_rt5650_rt5676_startup(struct snd_pcm_substream *substream)
 	    !gpio_is_valid(machine->gpio_rt5676_mclk_en))
 		return 0;
 
+	dev_info(card->dev, "startup %p\n", substream);
+
 	gpio_set_value_cansleep(machine->gpio_rt5650_mclk_en, 1);
 	gpio_set_value_cansleep(machine->gpio_rt5676_mclk_en, 1);
 	return 0;
@@ -84,6 +86,8 @@ static void mt8173_rt5650_rt5676_shutdown(struct snd_pcm_substream *substream)
 	if (!gpio_is_valid(machine->gpio_rt5650_mclk_en) ||
 	    !gpio_is_valid(machine->gpio_rt5676_mclk_en))
 		return;
+
+	dev_info(card->dev, "shutdown %p\n", substream);
 
 	gpio_set_value_cansleep(machine->gpio_rt5650_mclk_en, 0);
 	gpio_set_value_cansleep(machine->gpio_rt5676_mclk_en, 0);
