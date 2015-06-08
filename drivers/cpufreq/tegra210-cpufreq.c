@@ -178,6 +178,11 @@ static void tegra210_vote_emc_rate(unsigned long cpu_rate)
 		/* cpu >= 1.3GHz, emc max */
 		clk_set_rate(priv.emc_clk,
 			clk_round_rate(priv.emc_clk, ULONG_MAX));
+	else
+		/* HACK: keep emc rate more than 800 MHz */
+		clk_set_rate(priv.emc_clk, 800000000);
+
+#if 0
 	else if (cpu_rate >= 975000000)
 		/* cpu >= 975 MHz, emc 400 MHz */
 		clk_set_rate(priv.emc_clk, 400000000);
@@ -193,6 +198,7 @@ static void tegra210_vote_emc_rate(unsigned long cpu_rate)
 	else
 		/* emc min */
 		clk_set_rate(priv.emc_clk, 0);
+#endif
 }
 
 static int tegra210_set_target(struct cpufreq_policy *policy,
