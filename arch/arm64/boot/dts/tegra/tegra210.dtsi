@@ -187,6 +187,7 @@
 		clock-names = "gpu", "pwr", "pllg_ref", "emc";
 		resets = <&tegra_car 184>;
 		reset-names = "gpu";
+		iommus = <&mc TEGRA_SWGROUP_GPU>;
 		status = "disabled";
 	};
 
