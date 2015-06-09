@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "39c4a87c_53cbfc41",
+        "filename": "drivers/gpu/drm/tegra/nvdec.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1000315
+      },
+      "writtenOn": "2015-06-09T17:22:05Z",
+      "side": 1,
+      "message": "Yup.",
+      "parentUuid": "b971781d_4eb5473d",
+      "revId": "55d4afc81162c4d6b87bf1adfa9e894497dcdddf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9970341a_3ef3d96c",
         "filename": "drivers/gpu/drm/tegra/nvdec.c",
         "patchSetId": 3
@@ -30,6 +48,24 @@
       "writtenOn": "2015-06-09T09:01:18Z",
       "side": 1,
       "message": "Stray leftover?",
+      "revId": "55d4afc81162c4d6b87bf1adfa9e894497dcdddf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "59c15c6b_cfb4fd43",
+        "filename": "drivers/gpu/drm/tegra/nvdec.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 340,
+      "author": {
+        "id": 1000315
+      },
+      "writtenOn": "2015-06-09T17:22:05Z",
+      "side": 1,
+      "message": "Yes, you\u0027re right.  Fixed.",
+      "parentUuid": "9970341a_3ef3d96c",
       "revId": "55d4afc81162c4d6b87bf1adfa9e894497dcdddf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
