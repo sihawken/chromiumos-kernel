@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "796b8031_b8aa735a",
+        "filename": "drivers/memory/tegra/tegra210-emc.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1834,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-06-09T16:43:13Z",
+      "side": 1,
+      "message": "Actually I think the best way to do this would be to do something like what the clock driver does to get the PMC registers, see tegra210_clock_init().  Then these phandles don\u0027t have to be part of the binding.  Same goes for nvidia,car",
+      "range": {
+        "startLine": 1830,
+        "startChar": 0,
+        "endLine": 1834,
+        "endChar": 2
+      },
+      "revId": "abd87137addf60e7c86f51593410be81f0e6e9f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "796b8031_f8ab0b5c",
+        "filename": "drivers/memory/tegra/tegra210-emc.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1850,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-06-09T16:43:13Z",
+      "side": 1,
+      "message": "I thought the CAR didn\u0027t have a struct device associated with it?",
+      "range": {
+        "startLine": 1850,
+        "startChar": 11,
+        "endLine": 1850,
+        "endChar": 41
+      },
+      "revId": "abd87137addf60e7c86f51593410be81f0e6e9f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
