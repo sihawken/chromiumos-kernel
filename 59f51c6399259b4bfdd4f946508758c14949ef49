@@ -104,6 +104,24 @@
     },
     {
       "key": {
+        "uuid": "d9762c12_e94a71a3",
+        "filename": "sound/soc/mediatek/mtk-afe-pcm.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 228,
+      "author": {
+        "id": 1124569
+      },
+      "writtenOn": "2015-06-09T06:38:33Z",
+      "side": 1,
+      "message": "I think you mean to be consistent to mtk_afe_set_i2s, right? Actually I see far more people using u32 in the linux, and here it says don\u0027t use uint32_t in the kernel: http://yarchive.net/comp/linux/kernel_headers.html, search for uint32_t. I think maybe I should replace uint32_t by u32?",
+      "parentUuid": "d9c54c25_1444fcea",
+      "revId": "59f51c6399259b4bfdd4f946508758c14949ef49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f9de90f5_126dea7c",
         "filename": "sound/soc/mediatek/mtk-afe-pcm.c",
         "patchSetId": 3
@@ -132,6 +150,24 @@
       "writtenOn": "2015-06-02T12:50:01Z",
       "side": 1,
       "message": "I\u0027m having a doubt here. If enable guaranteed to be 1 or 0 (e.g. if we pass a non-negative integer to this function, it gets set to 1?).\n\nIt works that way in user-space with -std\u003dc99, but I\u0027m not sure about the kernel implementation.",
+      "revId": "59f51c6399259b4bfdd4f946508758c14949ef49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d9762c12_2c31f72a",
+        "filename": "sound/soc/mediatek/mtk-afe-pcm.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 270,
+      "author": {
+        "id": 1124569
+      },
+      "writtenOn": "2015-06-09T06:38:33Z",
+      "side": 1,
+      "message": "You are right, bool cannot guarantee to be 1 or 0.\nBut this is a static function, and in the driver only true/false will be passed into it. In this case do I still need to some protection on the enable?",
+      "parentUuid": "19dc44fc_f3594a0c",
       "revId": "59f51c6399259b4bfdd4f946508758c14949ef49",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
