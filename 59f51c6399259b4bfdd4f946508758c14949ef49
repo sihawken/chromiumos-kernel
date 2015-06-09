@@ -122,6 +122,24 @@
     },
     {
       "key": {
+        "uuid": "b971781d_ae5a3bc6",
+        "filename": "sound/soc/mediatek/mtk-afe-pcm.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 228,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2015-06-09T07:41:55Z",
+      "side": 1,
+      "message": "Oh, ok, sure, u32 everywhere then ,-)",
+      "parentUuid": "d9762c12_e94a71a3",
+      "revId": "59f51c6399259b4bfdd4f946508758c14949ef49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f9de90f5_126dea7c",
         "filename": "sound/soc/mediatek/mtk-afe-pcm.c",
         "patchSetId": 3
@@ -168,6 +186,24 @@
       "side": 1,
       "message": "You are right, bool cannot guarantee to be 1 or 0.\nBut this is a static function, and in the driver only true/false will be passed into it. In this case do I still need to some protection on the enable?",
       "parentUuid": "19dc44fc_f3594a0c",
+      "revId": "59f51c6399259b4bfdd4f946508758c14949ef49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d9762c12_0ceefb83",
+        "filename": "sound/soc/mediatek/mtk-afe-pcm.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 270,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2015-06-09T07:41:55Z",
+      "side": 1,
+      "message": "I\u0027m actually not sure... I saw a discussion on alsa-devel (http://mailman.alsa-project.org/pipermail/alsa-devel/2015-June/092971.html), that seemed to favor !!.\n\nI\u0027d suggest using !!enable everywhere in this function and see how the reviewers like it...",
+      "parentUuid": "d9762c12_2c31f72a",
       "revId": "59f51c6399259b4bfdd4f946508758c14949ef49",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
