@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "d9762c12_6cc04fbf",
+        "filename": "drivers/thermal/tegra/Kconfig",
+        "patchSetId": 2
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1000271
+      },
+      "writtenOn": "2015-06-09T09:29:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f9a690c2_381a0d2d",
+      "range": {
+        "startLine": 49,
+        "startChar": 0,
+        "endLine": 49,
+        "endChar": 19
+      },
+      "revId": "a6faa917f02e0559a2a23d75e4b1cd86c490630f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d9df0c22_08032841",
         "filename": "drivers/thermal/tegra/tegra_dram_therm.c",
         "patchSetId": 2
@@ -36,6 +60,30 @@
       "writtenOn": "2015-06-05T19:49:06Z",
       "side": 1,
       "message": "sort alphabetically",
+      "range": {
+        "startLine": 18,
+        "startChar": 0,
+        "endLine": 25,
+        "endChar": 25
+      },
+      "revId": "a6faa917f02e0559a2a23d75e4b1cd86c490630f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b971781d_8ebe5f20",
+        "filename": "drivers/thermal/tegra/tegra_dram_therm.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1000271
+      },
+      "writtenOn": "2015-06-09T09:29:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d9df0c22_08032841",
       "range": {
         "startLine": 18,
         "startChar": 0,
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "d9762c12_8ca4ab3f",
+        "filename": "drivers/thermal/tegra/tegra_dram_therm.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1000271
+      },
+      "writtenOn": "2015-06-09T09:29:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "99e914d2_663f7fe9",
+      "range": {
+        "startLine": 144,
+        "startChar": 0,
+        "endLine": 144,
+        "endChar": 56
+      },
+      "revId": "a6faa917f02e0559a2a23d75e4b1cd86c490630f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "99e914d2_a60ee73a",
         "filename": "drivers/thermal/tegra/tegra_dram_therm.c",
         "patchSetId": 2
@@ -82,6 +154,30 @@
       "writtenOn": "2015-06-05T19:49:06Z",
       "side": 1,
       "message": "why export this to userspace?",
+      "range": {
+        "startLine": 167,
+        "startChar": 0,
+        "endLine": 184,
+        "endChar": 6
+      },
+      "revId": "a6faa917f02e0559a2a23d75e4b1cd86c490630f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d9762c12_6c1e8ff0",
+        "filename": "drivers/thermal/tegra/tegra_dram_therm.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 184,
+      "author": {
+        "id": 1000271
+      },
+      "writtenOn": "2015-06-09T09:29:11Z",
+      "side": 1,
+      "message": "Removed",
+      "parentUuid": "99e914d2_a60ee73a",
       "range": {
         "startLine": 167,
         "startChar": 0,
@@ -117,6 +213,30 @@
     },
     {
       "key": {
+        "uuid": "d9762c12_ccaea31d",
+        "filename": "drivers/thermal/tegra/tegra_dram_therm.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 186,
+      "author": {
+        "id": 1000271
+      },
+      "writtenOn": "2015-06-09T09:29:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "99e914d2_a6626709",
+      "range": {
+        "startLine": 186,
+        "startChar": 0,
+        "endLine": 186,
+        "endChar": 50
+      },
+      "revId": "a6faa917f02e0559a2a23d75e4b1cd86c490630f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f9a690c2_384f6d0c",
         "filename": "drivers/thermal/tegra/tegra_dram_therm.c",
         "patchSetId": 2
@@ -128,6 +248,30 @@
       "writtenOn": "2015-06-05T19:49:06Z",
       "side": 1,
       "message": "nit: put newline after open brace and before closing brace, e.g.:\n\n{\n    .compatible \u003d ...,\n    .data \u003d ...,\n},",
+      "range": {
+        "startLine": 192,
+        "startChar": 0,
+        "endLine": 193,
+        "endChar": 37
+      },
+      "revId": "a6faa917f02e0559a2a23d75e4b1cd86c490630f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9970341a_5e1fb51b",
+        "filename": "drivers/thermal/tegra/tegra_dram_therm.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 193,
+      "author": {
+        "id": 1000271
+      },
+      "writtenOn": "2015-06-09T09:29:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f9a690c2_384f6d0c",
       "range": {
         "startLine": 192,
         "startChar": 0,
@@ -163,6 +307,30 @@
     },
     {
       "key": {
+        "uuid": "9970341a_be0509c7",
+        "filename": "drivers/thermal/tegra/tegra_dram_therm.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 217,
+      "author": {
+        "id": 1000271
+      },
+      "writtenOn": "2015-06-09T09:29:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d9df0c22_48fff079",
+      "range": {
+        "startLine": 216,
+        "startChar": 0,
+        "endLine": 217,
+        "endChar": 17
+      },
+      "revId": "a6faa917f02e0559a2a23d75e4b1cd86c490630f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f9a690c2_38412ded",
         "filename": "drivers/thermal/tegra/tegra_dram_therm.c",
         "patchSetId": 2
@@ -174,6 +342,30 @@
       "writtenOn": "2015-06-05T19:49:06Z",
       "side": 1,
       "message": "not possible, thermal_of_cooling_device_register() returns ERR_PTRs",
+      "range": {
+        "startLine": 225,
+        "startChar": 0,
+        "endLine": 226,
+        "endChar": 17
+      },
+      "revId": "a6faa917f02e0559a2a23d75e4b1cd86c490630f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d9762c12_4c92b3db",
+        "filename": "drivers/thermal/tegra/tegra_dram_therm.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 226,
+      "author": {
+        "id": 1000271
+      },
+      "writtenOn": "2015-06-09T09:29:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f9a690c2_38412ded",
       "range": {
         "startLine": 225,
         "startChar": 0,
