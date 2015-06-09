@@ -60,6 +60,30 @@
     },
     {
       "key": {
+        "uuid": "39c4a87c_6d74dd46",
+        "filename": "drivers/gpu/drm/tegra/vi.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1000315
+      },
+      "writtenOn": "2015-06-09T01:22:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ad2bf115_097bf9ee",
+      "range": {
+        "startLine": 32,
+        "startChar": 0,
+        "endLine": 47,
+        "endChar": 40
+      },
+      "revId": "bb81b5ac50ffdee71f1ce340878fcfd8075eb3ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ad1771fa_1e766c55",
         "filename": "drivers/gpu/drm/tegra/vi.c",
         "patchSetId": 4
@@ -77,6 +101,24 @@
     },
     {
       "key": {
+        "uuid": "39c4a87c_4d811997",
+        "filename": "drivers/gpu/drm/tegra/vi.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1000315
+      },
+      "writtenOn": "2015-06-09T01:22:04Z",
+      "side": 1,
+      "message": "vi_init() asks for the correct number of syncpts one at a time, and nothing else needs to know this number of syncpts, so I don\u0027t think this macro needs to be available elsewhere.",
+      "parentUuid": "ad1771fa_1e766c55",
+      "revId": "bb81b5ac50ffdee71f1ce340878fcfd8075eb3ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ad2bf115_69a14dec",
         "filename": "drivers/gpu/drm/tegra/vi.c",
         "patchSetId": 4
@@ -88,6 +130,30 @@
       "writtenOn": "2015-05-20T20:14:33Z",
       "side": 1,
       "message": "These should come from dt",
+      "range": {
+        "startLine": 66,
+        "startChar": 0,
+        "endLine": 76,
+        "endChar": 2
+      },
+      "revId": "bb81b5ac50ffdee71f1ce340878fcfd8075eb3ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "59c15c6b_89d16576",
+        "filename": "drivers/gpu/drm/tegra/vi.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1000315
+      },
+      "writtenOn": "2015-06-09T01:22:04Z",
+      "side": 1,
+      "message": "I\u0027m going to remove all of these clocks, except for the vi clock.  I think the camera stack clock management is going to need work, and I don\u0027t want to anticipate what they want to do.",
+      "parentUuid": "ad2bf115_69a14dec",
       "range": {
         "startLine": 66,
         "startChar": 0,
@@ -339,6 +405,30 @@
       "writtenOn": "2015-05-20T20:14:33Z",
       "side": 1,
       "message": "It would be nice to have some insight into these values.",
+      "range": {
+        "startLine": 269,
+        "startChar": 1,
+        "endLine": 276,
+        "endChar": 44
+      },
+      "revId": "bb81b5ac50ffdee71f1ce340878fcfd8075eb3ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b9a6d8d3_11157cfb",
+        "filename": "drivers/gpu/drm/tegra/vi.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 276,
+      "author": {
+        "id": 1000315
+      },
+      "writtenOn": "2015-06-09T01:22:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ad2bf115_a958c58c",
       "range": {
         "startLine": 269,
         "startChar": 1,
