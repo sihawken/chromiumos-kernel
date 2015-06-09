@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "9970341a_aa594b0d",
+        "filename": "Documentation/devicetree/bindings/arm/tegra/nvidia,tegra210-emc.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1000271
+      },
+      "writtenOn": "2015-06-09T09:29:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "99e914d2_f12c2a27",
+      "range": {
+        "startLine": 5,
+        "startChar": 8,
+        "endLine": 5,
+        "endChar": 55
+      },
+      "revId": "bfcba14fa9ed70f8e29fb61f34f0062b2997a604",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f9a690c2_98f859be",
         "filename": "drivers/memory/tegra/Kconfig",
         "patchSetId": 1
@@ -36,6 +60,30 @@
       "writtenOn": "2015-06-05T18:48:41Z",
       "side": 1,
       "message": "I don\u0027t think this is true anymore.",
+      "range": {
+        "startLine": 20,
+        "startChar": 12,
+        "endLine": 20,
+        "endChar": 22
+      },
+      "revId": "bfcba14fa9ed70f8e29fb61f34f0062b2997a604",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b971781d_659146a4",
+        "filename": "drivers/memory/tegra/Kconfig",
+        "patchSetId": 1
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1000271
+      },
+      "writtenOn": "2015-06-09T09:29:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f9a690c2_98f859be",
       "range": {
         "startLine": 20,
         "startChar": 12,
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "d9762c12_86a56a04",
+        "filename": "drivers/memory/tegra/Makefile",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1000271
+      },
+      "writtenOn": "2015-06-09T09:29:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d9df0c22_4526f9c3",
+      "range": {
+        "startLine": 11,
+        "startChar": 0,
+        "endLine": 12,
+        "endChar": 54
+      },
+      "revId": "bfcba14fa9ed70f8e29fb61f34f0062b2997a604",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f9a690c2_38e3ed1a",
         "filename": "drivers/memory/tegra/tegra210-emc-reg.h",
         "patchSetId": 1
@@ -82,6 +154,30 @@
       "writtenOn": "2015-06-05T18:48:41Z",
       "side": 1,
       "message": "Inconsistent indentation throughout this file.  Use either tabs or spaces, not both.",
+      "range": {
+        "startLine": 35,
+        "startChar": 0,
+        "endLine": 38,
+        "endChar": 68
+      },
+      "revId": "bfcba14fa9ed70f8e29fb61f34f0062b2997a604",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9970341a_98f865be",
+        "filename": "drivers/memory/tegra/tegra210-emc-reg.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1000271
+      },
+      "writtenOn": "2015-06-09T09:29:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f9a690c2_38e3ed1a",
       "range": {
         "startLine": 35,
         "startChar": 0,
@@ -117,6 +213,30 @@
     },
     {
       "key": {
+        "uuid": "b971781d_2e09eb9d",
+        "filename": "drivers/memory/tegra/tegra210-emc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 759,
+      "author": {
+        "id": 1000271
+      },
+      "writtenOn": "2015-06-09T09:29:03Z",
+      "side": 1,
+      "message": "Using the get_ops can avoid kernel build fail if the emc driver wasn\u0027t enabled.",
+      "parentUuid": "99e914d2_114b56a9",
+      "range": {
+        "startLine": 753,
+        "startChar": 0,
+        "endLine": 759,
+        "endChar": 2
+      },
+      "revId": "bfcba14fa9ed70f8e29fb61f34f0062b2997a604",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "99e914d2_43def552",
         "filename": "drivers/memory/tegra/tegra210-emc.c",
         "patchSetId": 1
@@ -128,6 +248,30 @@
       "writtenOn": "2015-06-05T18:48:41Z",
       "side": 1,
       "message": "Why do you need mc_dev or car_dev?",
+      "range": {
+        "startLine": 1499,
+        "startChar": 0,
+        "endLine": 1504,
+        "endChar": 2
+      },
+      "revId": "bfcba14fa9ed70f8e29fb61f34f0062b2997a604",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9970341a_f8ff99a0",
+        "filename": "drivers/memory/tegra/tegra210-emc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1504,
+      "author": {
+        "id": 1000271
+      },
+      "writtenOn": "2015-06-09T09:29:03Z",
+      "side": 1,
+      "message": "The emc driver needs to update mc registers and emc clock source during the set rate operation",
+      "parentUuid": "99e914d2_43def552",
       "range": {
         "startLine": 1499,
         "startChar": 0,
@@ -163,6 +307,30 @@
     },
     {
       "key": {
+        "uuid": "9970341a_bed7c9b6",
+        "filename": "drivers/memory/tegra/tegra210-emc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1506,
+      "author": {
+        "id": 1000271
+      },
+      "writtenOn": "2015-06-09T09:29:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d9df0c22_25172d77",
+      "range": {
+        "startLine": 1506,
+        "startChar": 47,
+        "endLine": 1506,
+        "endChar": 53
+      },
+      "revId": "bfcba14fa9ed70f8e29fb61f34f0062b2997a604",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d9df0c22_c566891e",
         "filename": "drivers/memory/tegra/tegra210-emc.c",
         "patchSetId": 1
@@ -174,6 +342,30 @@
       "writtenOn": "2015-06-05T18:48:41Z",
       "side": 1,
       "message": "this should all go above probe()",
+      "range": {
+        "startLine": 1565,
+        "startChar": 0,
+        "endLine": 1702,
+        "endChar": 1
+      },
+      "revId": "bfcba14fa9ed70f8e29fb61f34f0062b2997a604",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d9762c12_4c0f136a",
+        "filename": "drivers/memory/tegra/tegra210-emc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1702,
+      "author": {
+        "id": 1000271
+      },
+      "writtenOn": "2015-06-09T09:29:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d9df0c22_c566891e",
       "range": {
         "startLine": 1565,
         "startChar": 0,
@@ -209,6 +401,30 @@
     },
     {
       "key": {
+        "uuid": "9970341a_935da6c3",
+        "filename": "drivers/memory/tegra/tegra210-emc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1712,
+      "author": {
+        "id": 1000271
+      },
+      "writtenOn": "2015-06-09T09:29:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "99e914d2_a314197e",
+      "range": {
+        "startLine": 1712,
+        "startChar": 2,
+        "endLine": 1712,
+        "endChar": 24
+      },
+      "revId": "bfcba14fa9ed70f8e29fb61f34f0062b2997a604",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f9a690c2_d5762cfe",
         "filename": "drivers/memory/tegra/tegra210-emc.c",
         "patchSetId": 1
@@ -232,6 +448,30 @@
     },
     {
       "key": {
+        "uuid": "9970341a_9e392de3",
+        "filename": "drivers/memory/tegra/tegra210-emc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1723,
+      "author": {
+        "id": 1000271
+      },
+      "writtenOn": "2015-06-09T09:29:03Z",
+      "side": 1,
+      "message": "There is a dependency between EMC driver and core DVFS driver. Therefore the EMC driver needs to be ready before the core DVFS driver init. The implementation is the same as T124\nhttps://chromium-review.googlesource.com/#/c/192969/",
+      "parentUuid": "f9a690c2_d5762cfe",
+      "range": {
+        "startLine": 1723,
+        "startChar": 0,
+        "endLine": 1723,
+        "endChar": 35
+      },
+      "revId": "bfcba14fa9ed70f8e29fb61f34f0062b2997a604",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f9a690c2_9553c463",
         "filename": "drivers/memory/tegra/tegra210-emc.c",
         "patchSetId": 1
@@ -243,6 +483,30 @@
       "writtenOn": "2015-06-05T18:48:41Z",
       "side": 1,
       "message": "call this from tegra210_emc_probe?",
+      "range": {
+        "startLine": 1864,
+        "startChar": 18,
+        "endLine": 1864,
+        "endChar": 38
+      },
+      "revId": "bfcba14fa9ed70f8e29fb61f34f0062b2997a604",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b971781d_0e042f85",
+        "filename": "drivers/memory/tegra/tegra210-emc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1864,
+      "author": {
+        "id": 1000271
+      },
+      "writtenOn": "2015-06-09T09:29:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f9a690c2_9553c463",
       "range": {
         "startLine": 1864,
         "startChar": 18,
