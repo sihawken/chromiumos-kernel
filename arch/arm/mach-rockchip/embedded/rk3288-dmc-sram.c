@@ -531,8 +531,21 @@ static void ddr_send_command(u32 ch, u32 rank, u32 cmd, u32 arg)
 static u32 ddr_data_training_prepare(u32 ch)
 {
 	u32 cs;
+	u32 len;
+	u32 i;
 	void __iomem *p_ddr_reg = ddr_ch[ch].p_ddr_reg;
 	void __iomem *p_phy_reg = ddr_ch[ch].p_phy_reg;
+
+	cs = ((__raw_readl(p_phy_reg + DDR_PUBL_PGCR) >> 18) & 0xf);
+
+	/* send some extra auto refresh ahead of time to prepare */
+	/* TODO: I bumped up to 16 / 8 from 8 / 4, but no idea if
+	   that's actually needed.  If this works we can either
+	   keep it or we can bump back down to 8 / 4 and try
+	   again */
+	len = cs > 1 ? 16 : 8;
+	for (i = 0; i < len; i++)
+		ddr_send_command(ch, cs, REF_CMD, 0);
 
 	/* disable auto refresh */
 	__raw_writel(0x0, p_ddr_reg + DDR_PCTL_TREFI);
@@ -541,7 +554,6 @@ static u32 ddr_data_training_prepare(u32 ch)
 		/* passive window */
 		dmc_io_or((1 << 1), p_phy_reg + DDR_PUBL_PGCR);
 	}
-	cs = ((__raw_readl(p_phy_reg + DDR_PUBL_PGCR) >> 18) & 0xf);
 
 	return cs;
 }
@@ -590,7 +602,9 @@ static void ddr_data_training_finish(u32 ch, u32 cs)
 	void __iomem *p_phy_reg = ddr_ch[ch].p_phy_reg;
 
 	/* send some auto refresh to complement the lost while DTT */
-	len = cs > 1 ? 8 : 4;
+	/* TODO: still needed since we did some extra refreshes
+	   before training too???  Bumped to 16 / 8 for fun... */
+	len = cs > 1 ? 16 : 8;
 	for (i = 0; i < len; i++)
 		ddr_send_command(ch, cs, REF_CMD, 0);
 
