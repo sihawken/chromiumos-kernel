@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f919300f_f79c60f1",
+        "filename": "drivers/gpu/drm/tegra/vi.c",
+        "patchSetId": 19
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1000225
+      },
+      "writtenOn": "2015-06-10T20:07:09Z",
+      "side": 1,
+      "message": "Again, probably something that can go in vi_config. Not a blocker.",
+      "range": {
+        "startLine": 30,
+        "startChar": 8,
+        "endLine": 30,
+        "endChar": 24
+      },
+      "revId": "5b3e5bca5119cb11566b1dc84e50693de9075953",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
