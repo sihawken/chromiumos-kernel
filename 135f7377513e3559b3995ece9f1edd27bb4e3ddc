@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "396e687b_e9031514",
+        "filename": "drivers/mfd/Makefile",
+        "patchSetId": 1
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1117055
+      },
+      "writtenOn": "2015-06-10T22:59:50Z",
+      "side": 1,
+      "message": "Awkward. I didn\u0027t notice that.\n\nI\u0027ll go over this again with checkpatch and get rid of those.",
+      "parentUuid": "d9754c3f_f11302e6",
+      "revId": "135f7377513e3559b3995ece9f1edd27bb4e3ddc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "79254042_d92b93ba",
         "filename": "drivers/mfd/cros_ec_debugfs.c",
         "patchSetId": 1
@@ -47,6 +65,24 @@
       "writtenOn": "2015-06-10T22:54:44Z",
       "side": 1,
       "message": "I think this is checking to see if the EC code is new enough to support the improved CONSOLE_READ command.  Maybe it would be useful to print a warning to the kernel log if it isn\u0027t, so if we get a crash report that\u0027s missing EC data, the reason will be obvious.",
+      "revId": "135f7377513e3559b3995ece9f1edd27bb4e3ddc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "797aa034_0b9f7d68",
+        "filename": "drivers/mfd/cros_ec_debugfs.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 227,
+      "author": {
+        "id": 1117055
+      },
+      "writtenOn": "2015-06-10T22:59:50Z",
+      "side": 1,
+      "message": "You\u0027re right. Yes, I\u0027ll add that in.",
+      "parentUuid": "79254042_f9bbef12",
       "revId": "135f7377513e3559b3995ece9f1edd27bb4e3ddc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
