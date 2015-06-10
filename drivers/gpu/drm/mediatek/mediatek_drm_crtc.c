@@ -15,6 +15,8 @@
 #include <drm/drm_gem.h>
 #include <drm/drm_crtc_helper.h>
 #include <drm/drm_plane_helper.h>
+#include <drm/drm_atomic.h>
+#include <drm/drm_atomic_helper.h>
 #include <linux/dma-buf.h>
 #include <linux/reservation.h>
 
@@ -195,53 +197,6 @@ err_mutex:
 	return ret;
 }
 
-static int mtk_drm_crtc_page_flip(struct drm_crtc *crtc,
-		struct drm_framebuffer *fb,
-		struct drm_pending_vblank_event *event,
-		uint32_t page_flip_flags)
-{
-	struct mtk_drm_crtc *mtk_crtc = to_mtk_crtc(crtc);
-	struct mtk_drm_fb *mtk_fb = to_mtk_fb(fb);
-	struct drm_device *dev = crtc->dev;
-	unsigned long flags;
-	unsigned int crtc_w, crtc_h;
-	bool busy;
-	int ret;
-
-	spin_lock_irqsave(&dev->event_lock, flags);
-	busy = !!mtk_crtc->event;
-	if (!busy)
-		mtk_crtc->event = event;
-	spin_unlock_irqrestore(&dev->event_lock, flags);
-	if (busy)
-		return -EBUSY;
-
-	if (fb->width != crtc->mode.hdisplay ||
-		fb->height != crtc->mode.vdisplay) {
-		DRM_ERROR("mtk_drm_crtc_page_flip width/height not match !!\n");
-		return -EINVAL;
-	}
-
-	if (event) {
-		ret = drm_crtc_vblank_get(crtc);
-		if (ret) {
-			DRM_ERROR("failed to acquire vblank events\n");
-			return ret;
-		}
-	}
-
-	crtc->primary->fb = fb;
-	mtk_crtc->flip_obj = to_mtk_gem_obj(mtk_fb->gem_obj[0]);
-
-	crtc_w = fb->width - crtc->x;
-	crtc_h = fb->height - crtc->y;
-	mediatek_update_plane(crtc->primary, crtc, fb, 0, 0,
-		crtc_w, crtc_h, crtc->x, crtc->y,
-		crtc_w, crtc_h);
-
-	return ret;
-}
-
 static void mtk_drm_crtc_destroy(struct drm_crtc *crtc)
 {
 	struct mtk_drm_crtc *mtk_crtc = to_mtk_crtc(crtc);
@@ -283,32 +238,15 @@ static bool mtk_drm_crtc_mode_fixup(struct drm_crtc *crtc,
 	return true;
 }
 
-static int mtk_drm_crtc_mode_set(struct drm_crtc *crtc,
-		struct drm_display_mode *mode,
-		struct drm_display_mode *adjusted_mode,
-		int x, int y, struct drm_framebuffer *old_fb)
+static void mtk_drm_crtc_mode_set_nofb(struct drm_crtc *crtc)
 {
 	struct mtk_drm_crtc *mtk_crtc = to_mtk_crtc(crtc);
-	struct drm_framebuffer *fb;
-	struct mtk_drm_fb *mtk_fb;
-	struct mtk_drm_gem_obj *mtk_gem;
 
-	fb = crtc->primary->fb;
-	mtk_fb = to_mtk_fb(fb);
+	if (WARN_ON(!crtc->state))
+		return;
 
-	mtk_gem = to_mtk_gem_obj(mtk_fb->gem_obj[0]);
-
-	mediatek_drm_crtc_pending_ovl_config(mtk_crtc, true, mtk_gem->dma_addr);
-	/*
-	 * copy the mode data adjusted by mode_fixup() into crtc->mode
-	 * so that hardware can be seet to proper mode.
-	 */
-	memcpy(&crtc->mode, adjusted_mode, sizeof(*adjusted_mode));
-
-	/* Take a reference to the new fb as we're using it */
-	drm_framebuffer_reference(crtc->primary->fb);
-
-	return 0;
+	mediatek_drm_crtc_pending_ovl_config(mtk_crtc, false,
+		0);
 }
 
 int mtk_drm_crtc_enable_vblank(struct drm_device *drm, int pipe)
@@ -356,20 +294,47 @@ static void mtk_drm_crtc_disable(struct drm_crtc *crtc)
 	mediatek_drm_crtc_pending_ovl_cursor_config(mtk_crtc, false, 0);
 }
 
+static void mtk_crtc_atomic_begin(struct drm_crtc *crtc)
+{
+	struct drm_crtc_state *state = crtc->state;
+	struct mtk_drm_crtc *mtk_crtc = to_mtk_crtc(crtc);
+
+	if (state->event) {
+		state->event->pipe = drm_crtc_index(crtc);
+		WARN_ON(drm_crtc_vblank_get(crtc) != 0);
+		mtk_crtc->event = state->event;
+		state->event = NULL;
+	}
+}
+
+static void mtk_crtc_atomic_flush(struct drm_crtc *crtc)
+{
+	struct mtk_drm_crtc *mtk_crtc = to_mtk_crtc(crtc);
+
+	if (mtk_crtc->ops->crtc_commit)
+		mtk_crtc->ops->crtc_commit(mtk_crtc);
+}
+
 static const struct drm_crtc_funcs mediatek_crtc_funcs = {
 	.cursor_set		= mtk_drm_crtc_cursor_set,
 	.cursor_move	= mtk_drm_crtc_cursor_move,
-	.set_config		= drm_crtc_helper_set_config,
-	.page_flip		= mtk_drm_crtc_page_flip,
+	.set_config		= drm_atomic_helper_set_config,
+	.page_flip		= drm_atomic_helper_page_flip,
 	.destroy		= mtk_drm_crtc_destroy,
+	.reset			= drm_atomic_helper_crtc_reset,
+	.atomic_duplicate_state = drm_atomic_helper_crtc_duplicate_state,
+	.atomic_destroy_state = drm_atomic_helper_crtc_destroy_state,
 };
 
 static struct drm_crtc_helper_funcs mediatek_crtc_helper_funcs = {
 	.prepare	= mtk_drm_crtc_prepare,
 	.commit		= mtk_drm_crtc_commit,
 	.mode_fixup	= mtk_drm_crtc_mode_fixup,
-	.mode_set	= mtk_drm_crtc_mode_set,
+	.mode_set	= drm_helper_crtc_mode_set,
+	.mode_set_nofb  = mtk_drm_crtc_mode_set_nofb,
 	.disable	= mtk_drm_crtc_disable,
+	.atomic_begin	= mtk_crtc_atomic_begin,
+	.atomic_flush	= mtk_crtc_atomic_flush,
 };
 
 struct mtk_drm_crtc *mtk_drm_crtc_create(
