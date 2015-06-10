@@ -194,6 +194,13 @@ static void crtc_main_disable_vblank(struct mtk_drm_crtc *crtc)
 	mediatek_od_disable_vblank(ctx->od_regs);
 }
 
+static void crtc_main_commit(struct mtk_drm_crtc *crtc)
+{
+	struct crtc_main_context *ctx = (struct crtc_main_context *)crtc->ctx;
+
+	ctx->pending_ovl_config = true;
+}
+
 static void crtc_main_ovl_layer_addr(struct mtk_drm_crtc *crtc,
 	dma_addr_t addr)
 {
@@ -201,7 +208,6 @@ static void crtc_main_ovl_layer_addr(struct mtk_drm_crtc *crtc,
 
 	ctx->pending_ovl_addr = addr;
 	ctx->pending_ovl_addr_field = true;
-	ctx->pending_ovl_config = true;
 }
 
 static void crtc_main_ovl_layer_config(struct mtk_drm_crtc *crtc,
@@ -210,8 +216,11 @@ static void crtc_main_ovl_layer_config(struct mtk_drm_crtc *crtc,
 	struct crtc_main_context *ctx = (struct crtc_main_context *)crtc->ctx;
 	unsigned int pitch = 0;
 
-	if (crtc->base.primary->fb && crtc->base.primary->fb->pitches[0])
-		pitch = crtc->base.primary->fb->pitches[0];
+	if (crtc->base.primary && crtc->base.primary->fb) {
+		if (crtc->base.primary->fb->pitches[0])
+			pitch = crtc->base.primary->fb->pitches[0];
+	} else
+		enable = false;
 
 	ctx->pending_ovl_enable = enable;
 	ctx->pending_ovl_addr = addr;
@@ -221,7 +230,6 @@ static void crtc_main_ovl_layer_config(struct mtk_drm_crtc *crtc,
 	if (crtc->base.primary && crtc->base.primary->fb)
 		ctx->pending_ovl_format = crtc->base.primary->fb->pixel_format;
 	ctx->pending_ovl_all_fields = true;
-	ctx->pending_ovl_config = true;
 }
 
 static void crtc_main_ovl_layer_config_cursor(struct mtk_drm_crtc *crtc,
@@ -243,6 +251,7 @@ static const struct mediatek_drm_crtc_ops crtc_main_crtc_ops = {
 	.ovl_layer_addr = crtc_main_ovl_layer_addr,
 	.ovl_layer_config = crtc_main_ovl_layer_config,
 	.ovl_layer_config_cursor = crtc_main_ovl_layer_config_cursor,
+	.crtc_commit = crtc_main_commit,
 };
 
 static void crtc_main_irq(struct crtc_main_context *ctx)

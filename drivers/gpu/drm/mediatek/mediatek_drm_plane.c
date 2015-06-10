@@ -15,6 +15,8 @@
 #include <drm/drmP.h>
 #include <linux/dma-buf.h>
 #include <linux/reservation.h>
+#include <drm/drm_plane_helper.h>
+#include <drm/drm_atomic_helper.h>
 
 #include "mediatek_drm_plane.h"
 #include "mediatek_drm_crtc.h"
@@ -42,6 +44,31 @@ static int mediatek_plane_get_size(int start, unsigned length, unsigned last)
 	}
 
 	return size;
+}
+
+int mediatek_check_plane(struct drm_plane *plane, struct drm_framebuffer *fb)
+{
+	struct mediatek_drm_plane *mediatek_plane = to_mediatek_plane(plane);
+	struct mtk_drm_fb *mtk_fb;
+	struct mtk_drm_gem_obj *flip_obj;
+
+	if (!fb)
+		return 0;
+
+	mtk_fb = to_mtk_fb(fb);
+	flip_obj = to_mtk_gem_obj(mtk_fb->gem_obj[0]);
+
+	if (!flip_obj) {
+		DRM_DEBUG_KMS("buffer is null\n");
+		return -EFAULT;
+	}
+
+	mediatek_plane->dma_addr = flip_obj->dma_addr;
+
+	DRM_DEBUG_KMS("buffer: dma_addr = 0x%lx\n",
+			(unsigned long)mediatek_plane->dma_addr);
+
+	return 0;
 }
 
 void mediatek_plane_mode_set(struct drm_plane *plane, struct drm_crtc *crtc,
@@ -126,22 +153,53 @@ mediatek_update_plane(struct drm_plane *plane, struct drm_crtc *crtc,
 	return 0;
 }
 
-static int mediatek_disable_plane(struct drm_plane *plane)
+static struct drm_plane_funcs mediatek_plane_funcs = {
+	.update_plane	= drm_atomic_helper_update_plane,
+	.disable_plane	= drm_atomic_helper_disable_plane,
+	.destroy	= drm_plane_cleanup,
+	.reset = drm_atomic_helper_plane_reset,
+	.atomic_duplicate_state = drm_atomic_helper_plane_duplicate_state,
+	.atomic_destroy_state = drm_atomic_helper_plane_destroy_state,
+};
+
+static int mediatek_plane_atomic_check(struct drm_plane *plane,
+	struct drm_plane_state *state)
+{
+	return mediatek_check_plane(plane, state->fb);
+}
+
+static void mediatek_plane_atomic_update(struct drm_plane *plane,
+	struct drm_plane_state *old_state)
+{
+	struct drm_plane_state *state = plane->state;
+
+	if (!state->crtc)
+		return;
+
+	mediatek_update_plane(plane, state->crtc, state->fb,
+		state->crtc_x, state->crtc_y,
+		state->crtc_w, state->crtc_h,
+		state->src_x, state->src_y,
+		state->src_w, state->src_h);
+}
+
+static void mediatek_plane_atomic_disable(struct drm_plane *plane,
+	struct drm_plane_state *old_state)
 {
 	struct mediatek_drm_plane *mediatek_plane = to_mediatek_plane(plane);
-	struct mtk_drm_crtc *mediatek_crtc = to_mtk_crtc(plane->crtc);
+	struct mtk_drm_crtc *mediatek_crtc = to_mtk_crtc(old_state->crtc);
+
+	if (!old_state->crtc)
+		return;
 
 	if (mediatek_crtc && mediatek_crtc->ops->ovl_layer_config)
 		mediatek_crtc->ops->ovl_layer_config(mediatek_crtc,
 			false, 0);
-
-	return 0;
 }
 
-static struct drm_plane_funcs mediatek_plane_funcs = {
-	.update_plane	= mediatek_update_plane,
-	.disable_plane	= mediatek_disable_plane,
-	.destroy	= drm_plane_cleanup,
+static const struct drm_plane_helper_funcs plane_helper_funcs = {
+	.atomic_check = mediatek_plane_atomic_check,
+	.atomic_update = mediatek_plane_atomic_update,
 };
 
 static void mediatek_plane_attach_zpos_property(struct drm_plane *plane,
@@ -179,6 +237,8 @@ int mediatek_plane_init(struct drm_device *dev,
 		DRM_ERROR("failed to initialize plane\n");
 		return err;
 	}
+
+	drm_plane_helper_add(&mediatek_plane->base, &plane_helper_funcs);
 
 	mediatek_plane->zpos = zpos;
 

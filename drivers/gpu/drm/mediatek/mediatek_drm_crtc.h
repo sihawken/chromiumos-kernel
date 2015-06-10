@@ -28,6 +28,7 @@ struct mediatek_drm_crtc_ops {
 		bool enable, dma_addr_t addr);
 	void (*ovl_layer_config_cursor)(struct mtk_drm_crtc *crtc,
 		bool enable, dma_addr_t addr);
+	void (*crtc_commit)(struct mtk_drm_crtc *crtc);
 };
 
 /*

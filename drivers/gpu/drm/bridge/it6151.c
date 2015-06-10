@@ -24,7 +24,7 @@
 #include <drm/drm_crtc.h>
 #include <drm/drm_mipi_dsi.h>
 #include <drm/drm_panel.h>
-
+#include <drm/drm_atomic_helper.h>
 
 
 #define MIPI_RX_SW_RST            0x05
@@ -526,6 +526,9 @@ static struct drm_connector_funcs it6151_connector_funcs = {
 	.fill_modes = drm_helper_probe_single_connector_modes,
 	.detect = it6151_detect,
 	.destroy = it6151_connector_destroy,
+	.reset = drm_atomic_helper_connector_reset,
+	.atomic_duplicate_state = drm_atomic_helper_connector_duplicate_state,
+	.atomic_destroy_state = drm_atomic_helper_connector_destroy_state,
 };
 
 int it6151_bridge_attach(struct drm_bridge *bridge)

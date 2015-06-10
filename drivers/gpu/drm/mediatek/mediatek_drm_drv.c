@@ -16,6 +16,7 @@
 #include <drm/drm_gem.h>
 #include <drm/drm_crtc.h>
 #include <drm/drm_crtc_helper.h>
+#include <drm/drm_atomic_helper.h>
 #include <linux/of_platform.h>
 #include <linux/component.h>
 #include <linux/mtk-smi.h>
@@ -36,11 +37,21 @@
 #define DRIVER_MAJOR 1
 #define DRIVER_MINOR 0
 
+
+static int mediatek_atomic_commit(struct drm_device *dev,
+	struct drm_atomic_state *state,
+	bool async)
+{
+	return drm_atomic_helper_commit(dev, state, false);
+}
+
 static struct drm_mode_config_funcs mediatek_drm_mode_config_funcs = {
 	.fb_create = mtk_drm_mode_fb_create,
 #ifdef CONFIG_DRM_MEDIATEK_FBDEV
 	.output_poll_changed = mtk_drm_mode_output_poll_changed,
 #endif
+	.atomic_check = drm_atomic_helper_check,
+	.atomic_commit = mediatek_atomic_commit,
 };
 
 static int mtk_drm_kms_init(struct drm_device *dev)
@@ -106,6 +117,8 @@ static int mtk_drm_kms_init(struct drm_device *dev)
 	err = mtk_smi_larb_get(&pdev->dev);
 	if (err)
 		DRM_ERROR("mtk_smi_larb_get fail %d\n", err);
+
+	drm_mode_config_reset(dev);
 
 #ifdef CONFIG_DRM_MEDIATEK_FBDEV
 	mtk_fbdev_create(dev);
