@@ -21,17 +21,117 @@
  *
  * Authors: Ben Skeggs <bskeggs@redhat.com>
  */
+#include <subdev/fb.h>
+
 #include "priv.h"
+
+struct nvkm_ltc_tags {
+	struct kref ref;
+	struct list_head head;
+	struct nvkm_ltc *ltc;
+	struct nvkm_mm_node *mm_node;
+	u64 phys;
+	u32 length;
+};
+
+static LIST_HEAD(tags_list);
+static struct mutex tags_lock;
+
+static struct nvkm_ltc_tags *
+nvkm_ltc_tags_find(dma_addr_t addr)
+{
+	struct nvkm_ltc_tags *tags;
+
+	mutex_lock(&tags_lock);
+	list_for_each_entry(tags, &tags_list, head) {
+		if (unlikely(tags->phys == addr)) {
+			mutex_unlock(&tags_lock);
+			return tags;
+		}
+	}
+	mutex_unlock(&tags_lock);
+
+	return NULL;
+}
+
+static struct nvkm_ltc_tags *
+nvkm_ltc_tags_find_by_mm_node(struct nvkm_mm_node *pnode)
+{
+	struct nvkm_ltc_tags *tags;
+
+	mutex_lock(&tags_lock);
+	list_for_each_entry(tags, &tags_list, head) {
+		if (unlikely(tags->mm_node == pnode)) {
+			mutex_unlock(&tags_lock);
+			return tags;
+		}
+	}
+	mutex_unlock(&tags_lock);
+
+	return NULL;
+}
+
+static void
+nvkm_ltc_tags_get(struct nvkm_ltc_tags *tags)
+{
+	nv_trace(tags->ltc, "%s() phys=0x%16llx\n", __func__, tags->phys);
+	kref_get(&tags->ref);
+}
+
+static void
+nvkm_ltc_tags_put(struct kref *ref)
+{
+	struct nvkm_ltc_tags *tags = container_of(ref,
+			struct nvkm_ltc_tags, ref);
+	struct nvkm_ltc_priv *priv = (void *)tags->ltc;
+
+	nv_trace(tags->ltc, "%s() phys=0x%16llx\n", __func__, tags->phys);
+	nvkm_mm_free(&priv->tags, &tags->mm_node);
+	mutex_lock(&tags_lock);
+	list_del(&tags->head);
+	mutex_unlock(&tags_lock);
+	kfree(tags);
+}
 
 static int
 nvkm_ltc_tags_alloc(struct nvkm_ltc *ltc, u32 n, struct nvkm_mm_node **pnode)
 {
 	struct nvkm_ltc_priv *priv = (void *)ltc;
+	struct nvkm_mem *mem = container_of(pnode, struct nvkm_mem, tag);
+	struct nvkm_ltc_tags *tags;
+	dma_addr_t phys = sg_phys(mem->sg->sgl);
 	int ret;
 
+	tags = nvkm_ltc_tags_find(phys);
+	if (tags) {
+		nvkm_ltc_tags_get(tags);
+		*pnode = tags->mm_node;
+		return 0;
+	}
+
+	tags = kzalloc(sizeof(struct nvkm_ltc_tags), GFP_KERNEL);
+	if (!tags) {
+		WARN(1, "failed to allocate memory for tags metadata\n");
+		return -ENOMEM;
+	}
+
 	ret = nvkm_mm_head(&priv->tags, 0, 1, n, n, 1, pnode);
-	if (ret)
+	if (ret) {
 		*pnode = NULL;
+		kfree(tags);
+		return ret;
+	}
+
+	kref_init(&tags->ref);
+	tags->ltc = ltc;
+	tags->mm_node = *pnode;
+	tags->phys = phys;
+	tags->length = n;
+	mutex_lock(&tags_lock);
+	list_add(&tags->head, &tags_list);
+	mutex_unlock(&tags_lock);
+
+	nv_trace(ltc, "alloc tags n=%u, phys=0x%16llx\n", n, tags->phys);
 
 	return ret;
 }
@@ -39,8 +139,12 @@ nvkm_ltc_tags_alloc(struct nvkm_ltc *ltc, u32 n, struct nvkm_mm_node **pnode)
 static void
 nvkm_ltc_tags_free(struct nvkm_ltc *ltc, struct nvkm_mm_node **pnode)
 {
-	struct nvkm_ltc_priv *priv = (void *)ltc;
-	nvkm_mm_free(&priv->tags, pnode);
+	struct nvkm_ltc_tags *tags = nvkm_ltc_tags_find_by_mm_node(*pnode);
+
+	BUG_ON(!tags);
+
+	kref_put(&tags->ref, nvkm_ltc_tags_put);
+	*pnode = NULL;
 }
 
 static void
@@ -120,5 +224,8 @@ nvkm_ltc_create_(struct nvkm_object *parent, struct nvkm_object *engine,
 	priv->base.zbc_max = min(impl->zbc, NVKM_LTC_MAX_ZBC_CNT) - 1;
 	priv->base.zbc_color_get = nvkm_ltc_zbc_color_get;
 	priv->base.zbc_depth_get = nvkm_ltc_zbc_depth_get;
+
+	mutex_init(&tags_lock);
+
 	return 0;
 }
