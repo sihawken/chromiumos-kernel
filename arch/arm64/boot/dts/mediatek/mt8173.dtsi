@@ -488,6 +488,15 @@
 			status = "disabled";
 		};
 
+		nor_flash: nor@1100d000 {
+			compatible = "mediatek,mt8173-nor";
+			reg = <0 0x1100D000 0 0xE0>;
+			clocks = <&pericfg CLK_PERI_SPI>,
+			<&pericfg CLK_PERI_SPI0>,
+			<&topckgen CLK_TOP_SPINFI_IFR_SEL>;
+			clock-names = "spi_clk", "spi0_clk", "sf_clk";
+		};
+
 		i2c3: i2c3@11010000 {
 			compatible = "mediatek,mt8173-i2c";
 			reg = <0 0x11010000 0 0x70>,
