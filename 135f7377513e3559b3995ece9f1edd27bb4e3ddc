@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d9754c3f_f11302e6",
+        "filename": "drivers/mfd/Makefile",
+        "patchSetId": 1
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1123084
+      },
+      "writtenOn": "2015-06-10T22:54:44Z",
+      "side": 1,
+      "message": "This is a 101-character line (but incredibly, checkpatch doesn\u0027t complain).\n\nFWIW there are a couple of \"checkpatch.pl --strict\" nitpicks elsewhere in this commit.",
+      "revId": "135f7377513e3559b3995ece9f1edd27bb4e3ddc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "79254042_d92b93ba",
+        "filename": "drivers/mfd/cros_ec_debugfs.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1123084
+      },
+      "writtenOn": "2015-06-10T22:54:44Z",
+      "side": 1,
+      "message": "It might be useful to have a flag somewhere that says \"we ran out of room in the circular buffer so we had to drop some log data on the floor.\"  Logs with gaps can be hard to interpret, especially if the reader doesn\u0027t realize they\u0027re incomplete.",
+      "revId": "135f7377513e3559b3995ece9f1edd27bb4e3ddc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "79254042_f9bbef12",
+        "filename": "drivers/mfd/cros_ec_debugfs.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 227,
+      "author": {
+        "id": 1123084
+      },
+      "writtenOn": "2015-06-10T22:54:44Z",
+      "side": 1,
+      "message": "I think this is checking to see if the EC code is new enough to support the improved CONSOLE_READ command.  Maybe it would be useful to print a warning to the kernel log if it isn\u0027t, so if we get a crash report that\u0027s missing EC data, the reason will be obvious.",
+      "revId": "135f7377513e3559b3995ece9f1edd27bb4e3ddc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b92b3816_5e3a09d7",
+        "filename": "drivers/mfd/cros_ec_debugfs.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 277,
+      "author": {
+        "id": 1123084
+      },
+      "writtenOn": "2015-06-10T22:54:44Z",
+      "side": 1,
+      "message": "This can also return ERR_PTR(-ENODEV) if debugfs is not compiled in.\n\nMost other drivers don\u0027t seem to check for an error pointer, but some (arch/arm/plat-pxa/dma.c) do.  Maybe it\u0027s harmless to ignore the error, because all of the other debugfs_* operations also turn into no-ops in that case.",
+      "revId": "135f7377513e3559b3995ece9f1edd27bb4e3ddc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
