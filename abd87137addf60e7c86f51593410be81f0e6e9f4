@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "b971781d_54d15ac4",
+        "filename": "drivers/memory/tegra/tegra210-emc.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1834,
+      "author": {
+        "id": 1000271
+      },
+      "writtenOn": "2015-06-10T09:28:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "796b8031_b8aa735a",
+      "range": {
+        "startLine": 1830,
+        "startChar": 0,
+        "endLine": 1834,
+        "endChar": 2
+      },
+      "revId": "abd87137addf60e7c86f51593410be81f0e6e9f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "796b8031_f8ab0b5c",
         "filename": "drivers/memory/tegra/tegra210-emc.c",
         "patchSetId": 2
@@ -36,6 +60,30 @@
       "writtenOn": "2015-06-09T16:43:13Z",
       "side": 1,
       "message": "I thought the CAR didn\u0027t have a struct device associated with it?",
+      "range": {
+        "startLine": 1850,
+        "startChar": 11,
+        "endLine": 1850,
+        "endChar": 41
+      },
+      "revId": "abd87137addf60e7c86f51593410be81f0e6e9f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9970341a_810e2d3b",
+        "filename": "drivers/memory/tegra/tegra210-emc.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1850,
+      "author": {
+        "id": 1000271
+      },
+      "writtenOn": "2015-06-10T09:28:13Z",
+      "side": 1,
+      "message": "The call was removed.",
+      "parentUuid": "796b8031_f8ab0b5c",
       "range": {
         "startLine": 1850,
         "startChar": 11,
