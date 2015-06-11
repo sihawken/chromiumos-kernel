@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "396e687b_2fd28d46",
+        "filename": "drivers/mfd/cros_ec_lightbar.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1123084
+      },
+      "writtenOn": "2015-06-11T14:26:14Z",
+      "side": 1,
+      "message": "This works, but subtracting 1 from the given pointer is kind of a precarious way to point to \u0026param.cmd.  Maybe the code would be clearer if it took a fourth argument for the union member:\n\n#define INIT_MSG(ec, P, R, field) { \\\n    .outdata \u003d (uint8_t *)\u0026P.cmd, \\\n    .outsize \u003d sizeof(P.cmd) + sizeof(P.field), \\\n    [...]\n    }",
+      "revId": "29bbd0c7cf504abf4048d9580d49087270ef367a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
