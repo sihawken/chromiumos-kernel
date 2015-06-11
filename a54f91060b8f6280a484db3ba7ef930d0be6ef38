@@ -22,6 +22,30 @@
       "revId": "a54f91060b8f6280a484db3ba7ef930d0be6ef38",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "995834e7_c4395e06",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1117369
+      },
+      "writtenOn": "2015-06-11T03:01:16Z",
+      "side": 1,
+      "message": "Will remove it.",
+      "parentUuid": "d9754c3f_544e848c",
+      "range": {
+        "startLine": 9,
+        "startChar": 22,
+        "endLine": 9,
+        "endChar": 33
+      },
+      "revId": "a54f91060b8f6280a484db3ba7ef930d0be6ef38",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
