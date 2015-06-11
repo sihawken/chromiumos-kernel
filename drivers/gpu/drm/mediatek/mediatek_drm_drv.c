@@ -16,6 +16,7 @@
 #include <drm/drm_gem.h>
 #include <drm/drm_crtc.h>
 #include <drm/drm_crtc_helper.h>
+#include <drm/drm_atomic_helper.h>
 #include <linux/of_platform.h>
 #include <linux/component.h>
 #include <linux/mtk-smi.h>
@@ -41,6 +42,8 @@ static struct drm_mode_config_funcs mediatek_drm_mode_config_funcs = {
 #ifdef CONFIG_DRM_MEDIATEK_FBDEV
 	.output_poll_changed = mtk_drm_mode_output_poll_changed,
 #endif
+	.atomic_check = drm_atomic_helper_check,
+	.atomic_commit = drm_atomic_helper_commit,
 };
 
 static int mtk_drm_kms_init(struct drm_device *dev)
