@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "19652496_ee19db38",
+        "filename": "arch/arm64/boot/dts/tegra/tegra210.dtsi",
+        "patchSetId": 16
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1000225
+      },
+      "writtenOn": "2015-06-11T15:47:57Z",
+      "side": 1,
+      "message": "These should share lines as much as possible within 80 chars",
+      "range": {
+        "startLine": 60,
+        "startChar": 17,
+        "endLine": 69,
+        "endChar": 21
+      },
+      "revId": "c298098ba657f1d66fad229c6899431b06364e1d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
