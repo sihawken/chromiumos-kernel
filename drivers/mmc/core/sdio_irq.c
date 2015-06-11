@@ -164,7 +164,7 @@ static int sdio_irq_thread(void *_host)
 		set_current_state(TASK_INTERRUPTIBLE);
 		if (host->caps & MMC_CAP_SDIO_IRQ) {
 			mmc_host_clk_hold(host);
-			host->ops->enable_sdio_irq(host, 1);
+			mmc_enable_sdio_irq(host, 1);
 			mmc_host_clk_release(host);
 		}
 		if (!kthread_should_stop())
@@ -174,7 +174,7 @@ static int sdio_irq_thread(void *_host)
 
 	if (host->caps & MMC_CAP_SDIO_IRQ) {
 		mmc_host_clk_hold(host);
-		host->ops->enable_sdio_irq(host, 0);
+		mmc_enable_sdio_irq(host, 0);
 		mmc_host_clk_release(host);
 	}
 

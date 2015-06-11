@@ -507,6 +507,48 @@ out_got_cd:
 
 EXPORT_SYMBOL(mmc_of_parse);
 
+
+/**
+ *	mmc_handle_sdio_gpio_irq - handle external GPIO interrupt for SDIO
+ *	@irq: the interrupt
+ *	@dev_id: Pointer to our host
+ */
+static irqreturn_t mmc_handle_sdio_gpio_irq(int irq, void *dev_id)
+{
+	struct mmc_host *host = dev_id;
+
+pr_info("DOUG: GPIO int\n");
+
+	mmc_signal_sdio_irq(host);
+
+	return IRQ_HANDLED;
+}
+
+/**
+ *	mmc_enable_sdio_irq - Enable / disable the SDIO IRQ
+ *	@host: Pointer to our host
+ *	@enb: 1 to enable; 0 to disable
+ */
+void mmc_enable_sdio_irq(struct mmc_host *host, int enb)
+{
+	/*
+	 * Enable/disable our GPIO IRQ; note that calls to
+	 * mmc_enable_sdio_irq() aren't nested, but calls to enable_irq() are
+	 * so we need an extra boolean.
+	 */
+	if ((host->sdio_gpio_irq >= 0) && (!!enb != host->sdio_gpio_irq_enb)) {
+		host->sdio_gpio_irq_enb = !!enb;
+
+		if (enb)
+			enable_irq(host->sdio_gpio_irq);
+		else
+			disable_irq_nosync(host->sdio_gpio_irq);
+	}
+
+	host->ops->enable_sdio_irq(host, enb);
+}
+
+
 /**
  *	mmc_alloc_host - initialise the per-host structure.
  *	@extra: sizeof private data structure
@@ -518,10 +560,15 @@ struct mmc_host *mmc_alloc_host(int extra, struct device *dev)
 {
 	struct mmc_host *host;
 	int of_id = -1, id = -1;
+	struct gpio_desc *sdio_irq_gpio;
+	int sdio_irq;
+	int ret;
 
 	host = kzalloc(sizeof(struct mmc_host) + extra, GFP_KERNEL);
 	if (!host)
 		return NULL;
+
+	host->sdio_gpio_irq = -EINVAL;
 
 	/* scanning will be enabled when we're ready */
 	host->rescan_disable = 1;
@@ -581,6 +628,45 @@ struct mmc_host *mmc_alloc_host(int extra, struct device *dev)
 	host->max_blk_size = 512;
 	host->max_blk_count = PAGE_CACHE_SIZE / 512;
 
+	/*
+	 * Allow specifying a GPIO to use as an SDIO interrupt.  We may want
+	 * to use this (instead of the normal SDIO interrupt because):
+	 *
+	 * - Doing so allows us to stop the SD clock and save power.  Normally
+	 *   when using SDIO cards we can't stop the clock because it is
+	 *   impossible for the card to assert an interrupt with the clock
+	 *   stopped.
+	 * - This external line is an easy mechanism for the card to wake the
+	 *   host.
+	 *
+	 * Obviously this feature is only useful for embedded SDIO since
+	 * there is no extra line present on physical SDIO cards.
+	 */
+	sdio_irq_gpio = devm_gpiod_get(dev, "ext-sdio-irq");
+	if (PTR_ERR(sdio_irq_gpio) == -EPROBE_DEFER)
+		goto free;
+
+	if (!IS_ERR(sdio_irq_gpio)) {
+		sdio_irq = gpiod_to_irq(sdio_irq_gpio);
+
+		if (sdio_irq < 0) {
+			dev_warn(dev, "Can't get IRQ from ext-sdio-irq\n");
+		} else {
+			ret = request_irq(sdio_irq, mmc_handle_sdio_gpio_irq,
+					  gpiod_is_active_low(sdio_irq_gpio) ?
+					  IRQF_TRIGGER_LOW : IRQF_TRIGGER_HIGH,
+					  "sdio_irq", host);
+			if (ret) {
+				dev_warn(dev, "Can't request SDIO IRQ\n");
+			} else {
+				disable_irq(sdio_irq);
+				host->sdio_gpio_irq = sdio_irq;
+			}
+
+if (!ret) pr_info("DOUG: requested SDIO GPIO IRQ!\n");
+		}
+	}
+
 	return host;
 
 free:
@@ -604,6 +690,11 @@ int mmc_add_host(struct mmc_host *host)
 
 	WARN_ON((host->caps & MMC_CAP_SDIO_IRQ) &&
 		!host->ops->enable_sdio_irq);
+
+	if (host->pm_caps & MMC_PM_WAKE_SDIO_IRQ)
+		device_init_wakeup(host->parent, 1);
+	else
+		device_init_wakeup(host->parent, 0);
 
 	err = device_add(&host->class_dev);
 	if (err)
@@ -661,6 +752,9 @@ EXPORT_SYMBOL(mmc_remove_host);
  */
 void mmc_free_host(struct mmc_host *host)
 {
+	if (host->sdio_gpio_irq >= 0)
+		free_irq(host->sdio_gpio_irq, host);
+
 	spin_lock(&mmc_host_lock);
 	idr_remove(&mmc_host_idr, host->index);
 	spin_unlock(&mmc_host_lock);

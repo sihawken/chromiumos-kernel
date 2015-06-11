@@ -193,12 +193,14 @@
 	clocks = <&cru HCLK_SDIO0>, <&cru SCLK_SDIO0>, <&cru SCLK_SDIO0_DRV>,
 		 <&cru SCLK_SDIO0_SAMPLE>, <&rk808 RK808_CLKOUT1>;
 	clock-names = "biu", "ciu", "ciu_drv", "ciu_sample", "card_ext_clock";
+	enable-sdio-wakeup;
+	ext-sdio-irq-gpios = <&gpio4 30 GPIO_ACTIVE_LOW>;
 	keep-power-in-suspend;
 	non-removable;
 	num-slots = <1>;
 	default-sample-phase = <90>;
 	pinctrl-names = "default";
-	pinctrl-0 = <&sdio0_clk &sdio0_cmd &sdio0_bus4>;
+	pinctrl-0 = <&sdio0_clk &sdio0_cmd &sdio0_bus4 &sdio0_int_gpio>;
 	status = "okay";
 	vmmc-supply = <&vcc33_sys>;
 	vqmmc-supply = <&vcc18_wl>;
@@ -547,6 +549,14 @@
 
 		sdio0_clk: sdio0-clk {
 			rockchip,pins = <4 25 RK_FUNC_1 &pcfg_pull_none_drv_8ma>;
+		};
+
+		/*
+		 * Using the SDIO interrupt as a GPIO gives us wakeup ability
+		 * from much lower power states
+		 */
+		sdio0_int_gpio: sdio0-int-gpio {
+			rockchip,pins = <4 30 RK_FUNC_GPIO &pcfg_pull_up>;
 		};
 
 		/*

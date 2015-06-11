@@ -378,6 +378,10 @@ struct mmc_host {
 	} embedded_sdio_data;
 #endif
 
+	int			sdio_gpio_irq;
+	bool			sdio_gpio_wake;
+	bool			sdio_gpio_irq_enb;
+
 	unsigned long		private[0] ____cacheline_aligned;
 };
 
@@ -414,9 +418,11 @@ void mmc_request_done(struct mmc_host *, struct mmc_request *);
 
 int mmc_cache_ctrl(struct mmc_host *, u8);
 
+void mmc_enable_sdio_irq(struct mmc_host *host, int enb);
+
 static inline void mmc_signal_sdio_irq(struct mmc_host *host)
 {
-	host->ops->enable_sdio_irq(host, 0);
+	mmc_enable_sdio_irq(host, 0);
 	host->sdio_irq_pending = true;
 	wake_up_process(host->sdio_irq_thread);
 }
