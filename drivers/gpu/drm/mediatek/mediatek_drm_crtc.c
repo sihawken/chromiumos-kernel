@@ -15,6 +15,7 @@
 #include <drm/drm_gem.h>
 #include <drm/drm_crtc_helper.h>
 #include <drm/drm_plane_helper.h>
+#include <drm/drm_atomic.h>
 #include <drm/drm_atomic_helper.h>
 #include <linux/dma-buf.h>
 #include <linux/reservation.h>
@@ -272,6 +273,9 @@ static int mtk_drm_crtc_page_flip(struct drm_crtc *crtc,
 			mtk_crtc->pending_needs_vblank = true;
 		spin_unlock_irqrestore(&dev->event_lock, flags);
 	}
+
+	if (crtc->primary->state)
+		drm_atomic_set_fb_for_plane(crtc->primary->state, fb);
 
 	return ret;
 }
