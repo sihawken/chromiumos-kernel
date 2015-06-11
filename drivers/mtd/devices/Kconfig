@@ -50,6 +50,12 @@ config MTD_MS02NV
 	  say M here and read <file:Documentation/kbuild/modules.txt>.
 	  The module will be called ms02-nv.
 
+config NOR_MTK
+	tristate "Support spi flash Controller MTD_MT81xx_NOR"
+	depends on BLOCK && MTD
+	help
+	  This enables access to spi nor flash, using MTD_MT81XX_NOR controller
+
 config MTD_DATAFLASH
 	tristate "Support for AT45xxx DataFlash"
 	depends on SPI_MASTER
