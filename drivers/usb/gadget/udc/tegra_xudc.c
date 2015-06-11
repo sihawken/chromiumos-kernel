@@ -1133,7 +1133,6 @@ void setup_datastage_trb(struct nv_udc_s *nvudc, struct transfer_trb_s *p_trb,
 {
 
 	u32 u_temp;
-
 	p_trb->data_buf_ptr_lo = lower_32_bits(usb_req->dma);
 	p_trb->data_buf_ptr_hi = upper_32_bits(usb_req->dma);
 
@@ -1760,7 +1759,6 @@ void queue_pending_trbs(struct nv_udc_ep *nvudc_ep_ptr)
 {
 	struct nv_udc_s *nvudc = nvudc_ep_ptr->nvudc;
 	struct nv_udc_request *udc_req_ptr;
-
 	msg_entry(nvudc->dev);
 	/* schedule  trbs till there arent any pending unscheduled ones
 	 * or the ring is full again
@@ -2099,11 +2097,8 @@ static int ep_halt(struct nv_udc_ep *udc_ep_ptr, int halt)
 		halt, XHCI_GETF(EP_CX_EP_STATE, p_ep_cx->ep_dw0));
 
 		if (!halt) {
-			/*
-			 * For unhalt a not halted EP case, driver still need
-			 * to clear sequence number in EPCx.
-			 * No unhalt EP again.
-			 */
+			/* For unhalt a not halted EP case, driver still need to
+			clear sequecne number in EPCx. No unhalt EP again. */
 			reset_seq_only = true;
 		} else {
 			/* Just return for halt a halted EP case.*/
@@ -2142,8 +2137,8 @@ static int ep_halt(struct nv_udc_ep *udc_ep_ptr, int halt)
 			iowrite32(u_temp, nvudc->base + EP_HALT);
 			poll_stchg(nvudc->dev, "ep_clearhalt()", u_temp2);
 
-			msg_dbg(nvudc->dev, "EP_STCHG = 0x%x, u_temp2 = 0x%x\n"
-				, ioread32(nvudc->base + EP_STCHG), u_temp2);
+			msg_dbg(nvudc->dev, "EP_STCHG = 0x%x, u_temp2 = 0x%x\n",
+			ioread32(nvudc->base + EP_STCHG), u_temp2);
 
 			iowrite32(u_temp2, nvudc->base + EP_STCHG);
 		}
@@ -2515,8 +2510,7 @@ void build_ep0_status(struct nv_udc_ep *udc_ep_ptr, bool default_value, u32
 	msg_dbg(nvudc->dev, "udc_req_ptr=0x%p, enq_pt=0x%p\n",
 			udc_req_ptr, enq_pt);
 
-	setup_status_trb(nvudc, enq_pt, &udc_req_ptr->usb_req,
-		udc_ep_ptr->pcs);
+	setup_status_trb(nvudc, enq_pt, &udc_req_ptr->usb_req, udc_ep_ptr->pcs);
 
 	enq_pt++;
 
@@ -3968,23 +3962,25 @@ void process_event_ring(struct nv_udc_s *nvudc)
 		if (XHCI_GETF(EVE_TRB_CYCLE_BIT, event->eve_trb_dword3) !=
 				nvudc->CCS)
 			break;
-		nvudc->num_evts_processed++;
-		nvudc_handle_event(nvudc, event);
+		else {
+			nvudc->num_evts_processed++;
+			nvudc_handle_event(nvudc, event);
 
-		if (event == nvudc->evt_seg0_last_trb)
-			nvudc->evt_dq_pt = nvudc->event_ring1.vaddr;
-		else if (event == nvudc->evt_seg1_last_trb) {
-			msg_dbg(nvudc->dev,
-				"evt_seg1_last_trb = 0x%p\n",
-				nvudc->evt_seg1_last_trb);
-			msg_dbg(nvudc->dev,
-				"evt_dq_pt = 0x%p\n", nvudc->evt_dq_pt);
-			nvudc->CCS = nvudc->CCS ? 0 : 1;
-			nvudc->evt_dq_pt = nvudc->event_ring0.vaddr;
-			msg_dbg(nvudc->dev,
-			"wrap Event dq_pt to Event ring segment 0\n");
-		} else
-			nvudc->evt_dq_pt++;
+			if (event == nvudc->evt_seg0_last_trb)
+				nvudc->evt_dq_pt = nvudc->event_ring1.vaddr;
+			else if (event == nvudc->evt_seg1_last_trb) {
+				msg_dbg(nvudc->dev,
+					"evt_seg1_last_trb = 0x%p\n",
+					nvudc->evt_seg1_last_trb);
+				msg_dbg(nvudc->dev,
+					"evt_dq_pt = 0x%p\n", nvudc->evt_dq_pt);
+				nvudc->CCS = nvudc->CCS ? 0 : 1;
+				nvudc->evt_dq_pt = nvudc->event_ring0.vaddr;
+				msg_dbg(nvudc->dev,
+				"wrap Event dq_pt to Event ring segment 0\n");
+			} else
+				nvudc->evt_dq_pt++;
+		}
 	}
 }
 
