@@ -49,7 +49,6 @@ CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
 /* include/ */
 #include "pvrsrv_error.h"
-#include "services.h"
 
 
 #if defined(__KERNEL__) && defined(ANDROID) && !defined(__GENKSYMS__)
@@ -107,12 +106,11 @@ typedef PVRSRV_ERROR (*PFN_PDUMP_TRANSITION)(void **pvData, IMG_BOOL bInto, IMG_
 
 	void PDumpConnectionNotify(void);
 
-	PVRSRV_ERROR PDumpStartInitPhaseKM(void);
-	PVRSRV_ERROR PDumpStopInitPhaseKM(IMG_MODULE_ID eModuleID);
-PVRSRV_ERROR PDumpSetFrameKM(CONNECTION_DATA *psConnection,
+	void PDumpStopInitPhase(IMG_BOOL bPDumpClient, IMG_BOOL bInitClient);
+	PVRSRV_ERROR PDumpSetFrameKM(CONNECTION_DATA *psConnection,
                              PVRSRV_DEVICE_NODE * psDeviceNode,
                              IMG_UINT32 ui32Frame);
-PVRSRV_ERROR PDumpGetFrameKM(CONNECTION_DATA *psConnection,
+	PVRSRV_ERROR PDumpGetFrameKM(CONNECTION_DATA *psConnection,
                              PVRSRV_DEVICE_NODE * psDeviceNode,
                              IMG_UINT32* pui32Frame);
 	PVRSRV_ERROR PDumpCommentKM(IMG_CHAR *pszComment, IMG_UINT32 ui32Flags);
@@ -453,7 +451,7 @@ PVRSRV_ERROR PdumpInvalidateMipsTLB(PMR *psPMRDest,
 	#define PDUMPPDREG				PDumpPDReg
 	#define PDUMPPDREGWITHFLAGS		PDumpPDRegWithFlags
 	#define PDUMPREGBASEDCBP		PDumpRegBasedCBP
-	#define PDUMPENDINITPHASE		PDumpStopInitPhaseKM
+	#define PDUMPENDINITPHASE		PDumpStopInitPhase
 	#define PDUMPIDLWITHFLAGS		PDumpIDLWithFlags
 	#define PDUMPIDL				PDumpIDL
 	#define PDUMPPOWCMDSTART		PDumpPowerTransitionStart
@@ -530,23 +528,15 @@ PDumpAddPersistantProcess(void)
 	return PVRSRV_OK;
 }
 
-#ifdef INLINE_IS_PRAGMA
-#pragma inline(PDumpStartInitPhaseKM)
-#endif
-static INLINE PVRSRV_ERROR
-PDumpStartInitPhaseKM(void)
-{
-	return PVRSRV_OK;
-}
 
 #ifdef INLINE_IS_PRAGMA
-#pragma inline(PDumpStopInitPhaseKM)
+#pragma inline(PDumpStopInitPhase)
 #endif
-static INLINE PVRSRV_ERROR
-PDumpStopInitPhaseKM(IMG_MODULE_ID eModuleID)
+static INLINE void
+PDumpStopInitPhase(IMG_BOOL bPDumpClient, IMG_BOOL bInitClient)
 {
-	PVR_UNREFERENCED_PARAMETER(eModuleID);
-	return PVRSRV_OK;
+	PVR_UNREFERENCED_PARAMETER(bPDumpClient);
+	PVR_UNREFERENCED_PARAMETER(bInitClient);
 }
 
 #ifdef INLINE_IS_PRAGMA

@@ -62,6 +62,7 @@ typedef enum
 {
 	PVRSRV_DEVICE_PHYS_HEAP_GPU_LOCAL = 0,
 	PVRSRV_DEVICE_PHYS_HEAP_CPU_LOCAL = 1,
+	PVRSRV_DEVICE_PHYS_HEAP_FW_LOCAL = 2,
 	PVRSRV_DEVICE_PHYS_HEAP_LAST
 }PVRSRV_DEVICE_PHYS_HEAP;
 
@@ -91,6 +92,20 @@ typedef void (*PFN_SYS_DEV_INTERRUPT_HANDLED)(PVRSRV_DEVICE_CONFIG *psDevConfig)
 
 typedef PVRSRV_ERROR (*PFN_SYS_DEV_CHECK_MEM_ALLOC_SIZE)(struct _PVRSRV_DEVICE_NODE_ *psDevNode,
 														 IMG_UINT64 ui64MemSize);
+
+#if defined(SUPPORT_TRUSTED_DEVICE)
+typedef struct _PVRSRV_TD_POWER_PARAMS_
+{
+	IMG_DEV_PHYADDR sPCAddr;
+} PVRSRV_TD_POWER_PARAMS;
+
+typedef PVRSRV_ERROR (*PFN_TD_SET_POWER_PARAMS)(PVRSRV_TD_POWER_PARAMS *psTDPowerParams);
+
+typedef PVRSRV_ERROR (*PFN_TD_RGXSTART)(void);
+
+typedef PVRSRV_ERROR (*PFN_TD_RGXSTOP)(void);
+#endif
+
 
 struct _PVRSRV_DEVICE_CONFIG_
 {
@@ -129,8 +144,10 @@ struct _PVRSRV_DEVICE_CONFIG_
 	 *! The second entry (aui32PhysHeapID[PVRSRV_DEVICE_PHYS_HEAP_CPU_LOCAL]) will be used for allocations
 	 *!  where the PVRSRV_MEMALLOCFLAG_CPU_LOCAL flag is set. Normally this will be the PhysHeapID
 	 *!  of a UMA heap (but the configuration could specify an LMA heap here, if desired)
+	 *! The third entry (aui32PhysHeapID[PVRSRV_DEVICE_PHYS_HEAP_FW_LOCAL]) will be used for allocations
+	 *!  where the PVRSRV_MEMALLOCFLAG_FW_LOCAL flag is set.
 	 *! In the event of there being only one Physical Heap, the configuration should specify the
-	 *!  same heap details in both entries */
+	 *!  same heap details in all entries */
 	IMG_UINT32			aui32PhysHeapID[PVRSRV_DEVICE_PHYS_HEAP_LAST];
 
 	/*! Callback to inform the device we about to change power state */
@@ -147,6 +164,16 @@ struct _PVRSRV_DEVICE_CONFIG_
 
 	/*! Callback to handle memory budgeting */
 	PFN_SYS_DEV_CHECK_MEM_ALLOC_SIZE	pfnCheckMemAllocSize;
+
+#if defined(SUPPORT_TRUSTED_DEVICE)
+	/*! Callback to send parameters needed in a power transition
+	 *! to the trusted device */
+	PFN_TD_SET_POWER_PARAMS  pfnTDSetPowerParams;
+
+	/*! Callbacks to ping the trusted device to securely run RGXStart/Stop() */
+	PFN_TD_RGXSTART          pfnTDRGXStart;
+	PFN_TD_RGXSTOP           pfnTDRGXStop;
+#endif
 
 	/*! Current breakpoint data master */
 	RGXFWIF_DM			eBPDM;
