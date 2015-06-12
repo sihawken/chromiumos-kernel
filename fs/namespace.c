@@ -190,6 +190,11 @@ unsigned int mnt_get_count(struct mount *mnt)
 #endif
 }
 
+unsigned int mnt_count(struct vfsmount *mnt)
+{
+	return mnt_get_count(real_mount(mnt));
+}
+
 static struct mount *alloc_vfsmnt(const char *name)
 {
 	struct mount *mnt = kmem_cache_zalloc(mnt_cache, GFP_KERNEL);

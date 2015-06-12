@@ -28,6 +28,8 @@
 #include <linux/path.h>
 #include <linux/root_dev.h>
 
+unsigned int mnt_count(struct vfsmount *mnt);
+
 #include "utils.h"
 
 int chromiumos_security_sb_mount(const char *dev_name, struct path *path,
@@ -161,7 +163,8 @@ int chromiumos_security_sb_umount(struct vfsmount *mnt, int flags)
 	 * pinning, we must release our reservation, but make sure
 	 * no other modules can be loaded.
 	 */
-	if (!IS_ERR_OR_NULL(locked_root) && mnt->mnt_root == locked_root) {
+	if (!IS_ERR_OR_NULL(locked_root) && mnt->mnt_root == locked_root &&
+	    mnt_count(mnt) == 1) {
 		dput(locked_root);
 		locked_root = ERR_PTR(-EIO);
 		pr_info("umount pinned fs: refusing further module loads\n");
