@@ -7,6 +7,7 @@
 #include "tegra210.dtsi"
 #include "tegra210-smaug-pinmux.dtsi"
 #include "tegra210-smaug-sysedp.dtsi"
+#include "tegra210-trusty.dtsi"
 
 / {
 	compatible = "google,smaug", "nvidia,tegra210";
