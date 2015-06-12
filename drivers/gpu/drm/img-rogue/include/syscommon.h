@@ -80,8 +80,12 @@ PVRSRV_ERROR SysInstallDeviceLISR(IMG_UINT32 ui32IRQ,
 
 PVRSRV_ERROR SysUninstallDeviceLISR(IMG_HANDLE hLISRData);
 
-#if defined(SUPPORT_DRM)
+#if defined(SUPPORT_DRM) 
+#if defined(PVRSRV_GPUVIRT_GUESTDRV) && defined(PVRSRV_GPUVIRT_MULTIDRV_MODEL)
+/* Guest drivers do not perform device interrupt handling in multi-driver model */
+#else
 IMG_BOOL SystemISRHandler(void *pvData);
+#endif
 #endif
 #endif /* defined(SUPPORT_SYSTEM_INTERRUPT_HANDLING) */
 

@@ -1,8 +1,8 @@
 /*************************************************************************/ /*!
 @File
-@Title          Services implementation of double linked lists
+@Title          RGX start/stop header file
 @Copyright      Copyright (c) Imagination Technologies Ltd. All Rights Reserved
-@Description    Implements a double linked list
+@Description    Header for the RGX start/stop functions
 @License        Dual MIT/GPLv2
 
 The contents of this file are subject to the MIT license as set out below.
@@ -41,41 +41,41 @@ IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN
 CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 */ /**************************************************************************/
 
+#if !defined(__RGXSTARTSTOP_H__)
+#define __RGXSTARTSTOP_H__
+
+#include "pvrsrv_error.h"
 #include "img_types.h"
-#include "dllist.h"
+#include "rgxdevice.h"
 
-#if defined(RGX_FIRMWARE)
-#include "rgxfw_cr_defs.h"
-#include "rgxfw_ctl.h"
-#endif
+/*!
+*******************************************************************************
 
-/* Walk through all the nodes on the list until the end or a callback returns FALSE */
-#if defined(RGX_FIRMWARE)
-RGXFW_COREMEM_CODE
-#endif
-void dllist_foreach_node(PDLLIST_NODE psListHead,
-						 PFN_NODE_CALLBACK pfnCallBack,
-						 void *pvCallbackData)
-{
-	PDLLIST_NODE psWalker = psListHead->psNextNode;
-	PDLLIST_NODE psNextWalker;
+ @Function      RGXStart
 
-	while (psWalker != psListHead)
-	{
-		/*
-			The callback function could remove itself from the list
-			so to avoid NULL pointer deference save the next node pointer
-			before calling the callback
-		*/
-		psNextWalker = psWalker->psNextNode;
-		if (pfnCallBack(psWalker, pvCallbackData))
-		{
-			psWalker = psNextWalker;
-		}
-		else
-		{
-			break;
-		}
-	}
-}
+ @Description   Perform GPU reset and initialisation
 
+ @Input         psDevInfo   : Device info structure
+ @Input         psDevConfig : Device config structure
+
+ @Return        PVRSRV_ERROR
+
+******************************************************************************/
+PVRSRV_ERROR RGXStart(PVRSRV_RGXDEV_INFO *psDevInfo,
+                      PVRSRV_DEVICE_CONFIG *psDevConfig);
+
+/*!
+*******************************************************************************
+
+ @Function      RGXStop
+
+ @Description   Stop Rogue in preparation for power down
+
+ @Input         psDevInfo : RGX device info
+
+ @Return        PVRSRV_ERROR
+
+******************************************************************************/
+PVRSRV_ERROR RGXStop(PVRSRV_RGXDEV_INFO *psDevInfo);
+
+#endif /* __RGXSTARTSTOP_H__ */

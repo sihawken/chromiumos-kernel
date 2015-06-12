@@ -145,6 +145,10 @@ PVRSRV_ERROR PVRSRVRGXSetComputeContextPriorityKM(CONNECTION_DATA *psConnection,
 												  RGX_SERVER_COMPUTE_CONTEXT *psComputeContext,
 												  IMG_UINT32 ui32Priority);
 
+PVRSRV_ERROR PVRSRVRGXGetLastComputeContextResetReasonKM(RGX_SERVER_COMPUTE_CONTEXT *psComputeContext,
+                                                         IMG_UINT32 *peLastResetReason,
+                                                         IMG_UINT32 *pui32LastResetJobRef);
+
 /* Debug - check if compute context is waiting on a fence */
 void CheckForStalledComputeCtxt(PVRSRV_RGXDEV_INFO *psDevInfo,
 								DUMPDEBUG_PRINTF_FUNC *pfnDumpDebugPrintf);
@@ -172,9 +176,10 @@ PVRSRVRGXKickSyncCDMKM(RGX_SERVER_COMPUTE_CONTEXT  *psComputeContext,
                        IMG_UINT32                  ui32ServerSyncPrims,
                        IMG_UINT32                  *paui32ServerSyncFlags,
                        SERVER_SYNC_PRIMITIVE       **pasServerSyncs,
-					   IMG_UINT32				   ui32NumCheckFenceFDs,
-					   IMG_INT32				   *pai32CheckFenceFDs,
+					   IMG_INT32				   i32CheckFenceFD,
 					   IMG_INT32                   i32UpdateFenceFD,
-                       IMG_BOOL                    bPDumpContinuous);
+                       IMG_BOOL                    bPDumpContinuous,
+                       IMG_UINT32                  ui32ExtJobRef,
+                       IMG_UINT32                  ui32IntJobRef);
 
 #endif /* __RGXCOMPUTE_H__ */

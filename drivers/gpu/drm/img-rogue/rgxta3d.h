@@ -402,8 +402,7 @@ PVRSRV_ERROR PVRSRVRGXKickTA3DKM(RGX_SERVER_RENDER_CONTEXT	*psRenderContext,
 								 SERVER_SYNC_PRIMITIVE 		**pasServer3DSyncs,
 								 PRGXFWIF_UFO_ADDR			uiPRFenceUFOAddress,
 								 IMG_UINT32					ui32PRFenceValue,
-								 IMG_UINT32					ui32NumCheckFenceFDs,
-								 IMG_INT32					*pai32CheckFenceFDs,
+								 IMG_INT32					i32CheckFenceFD,
 								 IMG_INT32					i32UpdateTimelineFD,
 								 IMG_INT32					*pi32UpdateFenceFD,
 								 IMG_CHAR					szFenceName[32],
@@ -427,7 +426,10 @@ PVRSRV_ERROR PVRSRVRGXKickTA3DKM(RGX_SERVER_RENDER_CONTEXT	*psRenderContext,
 								 IMG_BOOL						bCommitRefCountsTA,
 								 IMG_BOOL						bCommitRefCounts3D,
 								 IMG_BOOL						*pbCommittedRefCountsTA,
-								 IMG_BOOL						*pbCommittedRefCounts3D);
+								 IMG_BOOL						*pbCommittedRefCounts3D,
+								 IMG_UINT32					ui32SyncPMRCount,
+								 IMG_UINT32					*paui32SyncPMRFlags,
+								 PMR						**ppsSyncPMRs);
 
 
 PVRSRV_ERROR PVRSRVRGXSetRenderContextPriorityKM(CONNECTION_DATA *psConnection,
@@ -435,8 +437,9 @@ PVRSRV_ERROR PVRSRVRGXSetRenderContextPriorityKM(CONNECTION_DATA *psConnection,
 												 RGX_SERVER_RENDER_CONTEXT *psRenderContext,
 												 IMG_UINT32 ui32Priority);
 
-PVRSRV_ERROR PVRSRVRGXGetLastRenderContextResetReasonKM(RGX_SERVER_RENDER_CONTEXT	*psRenderContext,
-                                                        IMG_UINT32 *peLastResetReason);
+PVRSRV_ERROR PVRSRVRGXGetLastRenderContextResetReasonKM(RGX_SERVER_RENDER_CONTEXT *psRenderContext,
+                                                        IMG_UINT32 *peLastResetReason,
+                                                        IMG_UINT32 *pui32LastResetJobRef);
 
 PVRSRV_ERROR PVRSRVRGXGetPartialRenderCountKM(DEVMEM_MEMDESC *psHWRTDataMemDesc,
 											  IMG_UINT32 *pui32NumPartialRenders);
@@ -468,11 +471,12 @@ PVRSRVRGXKickSyncTAKM(RGX_SERVER_RENDER_CONTEXT  *psRenderContext,
 					   IMG_UINT32                  ui323DServerSyncPrims,
 					   IMG_UINT32                  *paui323DServerSyncFlags,
 					   SERVER_SYNC_PRIMITIVE       **pas3DServerSyncs,
-					   IMG_UINT32				   ui32NumFenceFDs,
-					   IMG_INT32				   *pai32FenceFDs,
+					   IMG_INT32				   i32CheckFenceFD,
 					   IMG_INT32                   i32UpdateTimelineFD,
 					   IMG_INT32                   *pi32UpdateFenceFD,
 					   IMG_CHAR                    szFenceName[32],
-                       IMG_BOOL                    bPDumpContinuous);
+                       IMG_BOOL                    bPDumpContinuous,
+                       IMG_UINT32                  ui32ExtJobRef,
+                       IMG_UINT32                  ui32IntJobRef);
 
 #endif /* __RGXTA3D_H__ */

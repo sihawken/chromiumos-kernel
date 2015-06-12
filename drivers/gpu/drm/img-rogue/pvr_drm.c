@@ -1,3 +1,5 @@
+/* -*- mode: c; indent-tabs-mode: t; c-basic-offset: 8; tab-width: 8 -*- */
+/* vi: set ts=8 sw=8 sts=8: */
 /*************************************************************************/ /*!
 @File
 @Title          PowerVR drm driver
@@ -156,6 +158,16 @@ static int PVRSRVDRMLoad(struct drm_device *dev, unsigned long flags)
 		goto error_system_deinit;
 	}
 
+#if defined(SUPPORT_BUFFER_SYNC)
+	psDevPriv->cpu_fctx = pvr_fence_context_create((IMG_HANDLE)psDevPriv->dev_node, "rogue-cpu");
+	if (!psDevPriv->cpu_fctx)
+	{
+		PVR_DPF((PVR_DBG_ERROR, "%s: Failed to create CPU fence context", __FUNCTION__));
+		iRes = -ENOMEM;
+		goto error_system_deinit;
+	}
+#endif
+
 #if defined(SUPPORT_SYSTEM_INTERRUPT_HANDLING)
 	/* Acquire the system data so it can be used by our interrupt handler */
 	eError = SysAcquireSystemData(psDevPriv->dev_node->psDevConfig->hSysData);
@@ -163,7 +175,7 @@ static int PVRSRVDRMLoad(struct drm_device *dev, unsigned long flags)
 	{
 		PVR_DPF((PVR_DBG_ERROR, "%s: Failed to acquire system data", __FUNCTION__));
 		iRes = -EINVAL;
-		goto error_system_deinit;
+		goto error_fence_context_destroy;
 	}
 	psDevPriv->hSysData = psDevPriv->dev_node->psDevConfig->hSysData;
 
@@ -211,6 +223,11 @@ error_irq_uninstall:
 
 error_system_data_release:
 	SysReleaseSystemData(psDevPriv->hSysData);
+
+error_fence_context_destroy:
+#if defined(SUPPORT_BUFFER_SYNC)
+	pvr_fence_context_destroy(psDevPriv->cpu_fctx);
+#endif
 #endif
 
 error_system_deinit:
@@ -247,6 +264,11 @@ static int PVRSRVDRMUnload(struct drm_device *dev)
 
 #if defined(SUPPORT_DRM_DC_MODULE)
 	(void)PVRSRVDRMDisplayDeinit(dev);
+#endif
+
+#if defined(SUPPORT_BUFFER_SYNC)
+	pvr_fence_context_destroy(psDevPriv->cpu_fctx);
+	psDevPriv->cpu_fctx = NULL;
 #endif
 
 	psDevPriv->dev_node = NULL;
@@ -387,13 +409,11 @@ struct drm_ioctl_desc sPVRDRMIoctls[] =
 	DRM_IOCTL_DEF_DRV(PVR_UNPRIV_CMD, PVRDRMUnprivCmd, DRM_RENDER_ALLOW | DRM_UNLOCKED),
 #endif
 	DRM_IOCTL_DEF_DRV(PVR_GEM_CREATE, PVRDRMGEMCreate, DRM_RENDER_ALLOW | DRM_UNLOCKED),
+	DRM_IOCTL_DEF_DRV(PVR_GEM_MMAP, PVRDRMGEMMMap, DRM_RENDER_ALLOW | DRM_UNLOCKED),
 	DRM_IOCTL_DEF_DRV(PVR_GEM_TO_IMG_HANDLE, PVRDRMGEMToIMGHandle, DRM_RENDER_ALLOW | DRM_UNLOCKED),
 	DRM_IOCTL_DEF_DRV(PVR_IMG_TO_GEM_HANDLE, PVRDRMIMGToGEMHandle, DRM_RENDER_ALLOW | DRM_UNLOCKED),
-	DRM_IOCTL_DEF_DRV(PVR_GEM_SYNC_GET, PVRDRMGEMSyncGet, DRM_RENDER_ALLOW | DRM_UNLOCKED),
-	DRM_IOCTL_DEF_DRV(PVR_GEM_CREATE_FENCE_CONTEXT, PVRDRMGEMCreateFenceContext, DRM_RENDER_ALLOW | DRM_UNLOCKED),
-	DRM_IOCTL_DEF_DRV(PVR_GEM_DESTROY_FENCE_CONTEXT, PVRDRMGEMDestroyFenceContext, DRM_RENDER_ALLOW | DRM_UNLOCKED),
-	DRM_IOCTL_DEF_DRV(PVR_GEM_ATTACH_FENCE, PVRDRMGEMAttachFence, DRM_RENDER_ALLOW | DRM_UNLOCKED),
-	DRM_IOCTL_DEF_DRV(PVR_GEM_CREATE_FENCE, PVRDRMGEMCreateFence, DRM_RENDER_ALLOW | DRM_UNLOCKED),
+	DRM_IOCTL_DEF_DRV(PVR_GEM_CPU_PREP, PVRDRMGEMCpuPrepare, DRM_RENDER_ALLOW | DRM_UNLOCKED),
+	DRM_IOCTL_DEF_DRV(PVR_GEM_CPU_FINI, PVRDRMGEMCpuFinish, DRM_RENDER_ALLOW | DRM_UNLOCKED),
 };
 
 #if defined(CONFIG_COMPAT)

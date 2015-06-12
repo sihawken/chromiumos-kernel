@@ -60,6 +60,7 @@ CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 #include "physmem_dmabuf.h"
 #include "hash.h"
 #include "private_data.h"
+#include "module_common.h"
 
 #if defined(SUPPORT_DRM)
 #include <drmP.h>
@@ -141,7 +142,7 @@ static PVRSRV_ERROR PMRFinalizeDmaBuf(PMR_IMPL_PRIVDATA pvPriv)
 
 	if (psPrivData->hPDumpAllocInfo)
 	{
-		PDumpPMRFree(psPrivData->hPDumpAllocInfo);
+		PDumpFree(psPrivData->hPDumpAllocInfo);
 		psPrivData->hPDumpAllocInfo = NULL;
 	}
 
@@ -594,6 +595,20 @@ static PVRSRV_ERROR PhysmemDestroyDmaBuf(PHYS_HEAP *psHeap,
 	return PVRSRV_OK;
 }
 
+struct dma_buf *
+PhysmemGetDmaBuf(PMR *psPMR)
+{
+	PMR_DMA_BUF_DATA *psPrivData;
+
+	psPrivData = PMRGetPrivateDataHack(psPMR, &_sPMRDmaBufFuncTab);
+	if (psPrivData)
+	{
+		return psPrivData->psAttachment->dmabuf;
+	}
+
+	return NULL;
+}
+
 PVRSRV_ERROR
 PhysmemImportDmaBuf(CONNECTION_DATA *psConnection,
 		    PVRSRV_DEVICE_NODE *psDevNode,
@@ -625,8 +640,7 @@ PhysmemImportDmaBuf(CONNECTION_DATA *psConnection,
 	psFilePriv = psFile->private_data;
 	psDev = psFilePriv->minor->dev->dev;
 #else
-	/* Use a fake device */
-	psDev = (void *)0x1;
+	psDev = &gpsPVRLDMDev->dev;
 #endif
 
 	/* Get the buffer handle */

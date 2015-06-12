@@ -1,9 +1,9 @@
+/* -*- mode: c; indent-tabs-mode: t; c-basic-offset: 8; tab-width: 8 -*- */
+/* vi: set ts=8 sw=8 sts=8: */
 /*************************************************************************/ /*!
 @File
-@Title          Services external DRM interface header
+@Title          PowerVR Linux buffer sync interface
 @Copyright      Copyright (c) Imagination Technologies Ltd. All Rights Reserved
-@Description    Services DRM declarations and definitions that are visible
-                internally and externally
 @License        Dual MIT/GPLv2
 
 The contents of this file are subject to the MIT license as set out below.
@@ -42,16 +42,39 @@ IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN
 CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 */ /**************************************************************************/
 
-#if !defined(_PVR_DRM_EXTERNAL_)
-#define _PVR_DRM_EXTERNAL_
+#if !defined(__PVR_BUFFER_SYNC_H__)
+#define __PVR_BUFFER_SYNC_H__
 
-typedef enum _PVRSRV_GEM_SYNC_TYPE_
-{
-	PVRSRV_GEM_SYNC_TYPE_WRITE = 0,
-	PVRSRV_GEM_SYNC_TYPE_READ_HW,
-	PVRSRV_GEM_SYNC_TYPE_READ_SW,
-	PVRSRV_GEM_SYNC_TYPE_READ_DISPLAY,
-	PVRSRV_GEM_SYNC_TYPE_COUNT
-} PVRSRV_GEM_SYNC_TYPE;
+#include "pmr.h"
+#include "rgx_fwif_shared.h"
 
-#endif /* !defined(_PVR_DRM_EXTERNAL_) */
+struct pvr_buffer_sync_append_data;
+
+int pvr_buffer_sync_append_start(u32 nr_pmrs,
+				 PMR **pmrs,
+				 u32 *pmr_flags,
+				 u32 nr_checks,
+				 PRGXFWIF_UFO_ADDR *check_ufo_addresses,
+				 u32 *check_values,
+				 u32 nr_updates,
+				 PRGXFWIF_UFO_ADDR *update_ufo_addresses,
+				 u32 *update_values,
+				 struct pvr_buffer_sync_append_data **data_out);
+void pvr_buffer_sync_append_finish(struct pvr_buffer_sync_append_data *data);
+void pvr_buffer_sync_append_abort(struct pvr_buffer_sync_append_data *data);
+void pvr_buffer_sync_append_checks_get(struct pvr_buffer_sync_append_data *data,
+				       u32 *nr_checks_out,
+				       PRGXFWIF_UFO_ADDR **check_ufo_addresses_out,
+				       u32 **check_values_out);
+void pvr_buffer_sync_append_updates_get(struct pvr_buffer_sync_append_data *data,
+					u32 *nr_updates_out,
+					PRGXFWIF_UFO_ADDR **update_ufo_addresses_out,
+					u32 **update_values_out);
+
+int pvr_buffer_sync_wait(PMR *pmr, bool wait_all, bool intr,
+			 unsigned long timeout);
+
+int pvr_buffer_sync_init(void);
+void pvr_buffer_sync_deinit(void);
+
+#endif /* !defined(__PVR_BUFFER_SYNC_H__) */

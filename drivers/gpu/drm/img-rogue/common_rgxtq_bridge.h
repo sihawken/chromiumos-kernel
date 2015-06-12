@@ -124,8 +124,7 @@ typedef struct PVRSRV_BRIDGE_IN_RGXSUBMITTRANSFER_TAG
 	IMG_UINT32 * pui32ServerSyncCount;
 	IMG_UINT32* * pui32ServerSyncFlags;
 	IMG_HANDLE* * phServerSync;
-	IMG_UINT32 ui32NumCheckFenceFDs;
-	IMG_INT32 * pi32CheckFenceFDs;
+	IMG_INT32 i32CheckFenceFD;
 	IMG_INT32 i32UpdateTimelineFD;
 	IMG_CHAR * puiUpdateFenceName;
 	IMG_UINT32 * pui32CommandSize;
@@ -133,6 +132,9 @@ typedef struct PVRSRV_BRIDGE_IN_RGXSUBMITTRANSFER_TAG
 	IMG_UINT32 * pui32TQPrepareFlags;
 	IMG_UINT32 ui32ExternalJobReference;
 	IMG_UINT32 ui32InternalJobReference;
+	IMG_UINT32 ui32SyncPMRCount;
+	IMG_UINT32 * pui32SyncPMRFlags;
+	IMG_HANDLE * phSyncPMRs;
 } __attribute__((packed)) PVRSRV_BRIDGE_IN_RGXSUBMITTRANSFER;
 
 
@@ -182,11 +184,12 @@ typedef struct PVRSRV_BRIDGE_IN_RGXKICKSYNCTRANSFER_TAG
 	IMG_UINT32 ui32ServerSyncCount;
 	IMG_UINT32 * pui32ServerSyncFlags;
 	IMG_HANDLE * phServerSyncs;
-	IMG_UINT32 ui32NumCheckFenceFDs;
-	IMG_INT32 * pi32CheckFenceFDs;
+	IMG_INT32 i32CheckFenceFD;
 	IMG_INT32 i32UpdateTimelineFD;
 	IMG_CHAR * puiUpdateFenceName;
 	IMG_UINT32 ui32TQPrepareFlags;
+	IMG_UINT32 ui32ExtJobRef;
+	IMG_UINT32 ui32IntJobRef;
 } __attribute__((packed)) PVRSRV_BRIDGE_IN_RGXKICKSYNCTRANSFER;
 
 

@@ -1,3 +1,5 @@
+/* -*- mode: c; indent-tabs-mode: t; c-basic-offset: 8; tab-width: 8 -*- */
+/* vi: set ts=8 sw=8 sts=8: */
 /*************************************************************************/ /*!
 @File
 @Title          PowerVR drm driver
@@ -56,11 +58,13 @@ CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
 #include "module_common.h"
 #include "connection_server.h"
-#include "pvr_drm_external.h"
 #include "pvr_drm_display.h"
-#include "pvr_linux_fence.h"
 #include "sync_server.h"
 #include "pmr.h"
+
+#if defined(SUPPORT_BUFFER_SYNC)
+#include "pvr_fence.h"
+#endif
 
 #if defined(SUPPORT_DRM_DC_MODULE)
 #include <linux/spinlock.h>
@@ -90,12 +94,13 @@ struct pvr_drm_dev_priv
 	   as pvr_drm_display.h relies on this being the case. */
 	struct pvr_drm_device_funcs funcs;
 	void *display_priv;
-
-	IMG_HANDLE debug_notify;
 #endif
 
 	PVRSRV_DEVICE_NODE *dev_node;
 
+#if defined(SUPPORT_BUFFER_SYNC)
+	struct pvr_fence_context *cpu_fctx;
+#endif
 #if defined(SUPPORT_SYSTEM_INTERRUPT_HANDLING)
 	IMG_HANDLE *hSysData;
 #else
@@ -118,9 +123,11 @@ struct pvr_drm_gem_object
 	struct drm_gem_object base;
 	PMR *pmr;
 	void *obj;
-	SERVER_SYNC_PRIMITIVE *apsSyncPrim[PVRSRV_GEM_SYNC_TYPE_COUNT];
-	IMG_UINT32 auiSyncPrimVAddr[PVRSRV_GEM_SYNC_TYPE_COUNT];
+
 	struct reservation_object *resv;
+#if defined(SUPPORT_BUFFER_SYNC)
+	struct pvr_fence *cpu_fence;
+#endif
 };
 
 #define to_pvr_drm_gem_object(obj) container_of(obj, struct pvr_drm_gem_object, base)
@@ -149,11 +156,9 @@ int PVRSRV_BridgeCompatDispatchKM(struct file *file, unsigned int cmd, unsigned 
 int PVRDRMGEMCreate(struct drm_device *dev, void *arg, struct drm_file *file);
 int PVRDRMGEMToIMGHandle(struct drm_device *dev, void *arg, struct drm_file *file);
 int PVRDRMIMGToGEMHandle(struct drm_device *dev, void *arg, struct drm_file *file);
-int PVRDRMGEMSyncGet(struct drm_device *dev, void *arg, struct drm_file *file);
-int PVRDRMGEMCreateFenceContext(struct drm_device *dev, void *arg, struct drm_file *file);
-int PVRDRMGEMDestroyFenceContext(struct drm_device *dev, void *arg, struct drm_file *file);
-int PVRDRMGEMAttachFence(struct drm_device *dev, void *arg, struct drm_file *file);
-int PVRDRMGEMCreateFence(struct drm_device *dev, void *arg, struct drm_file *file);
+int PVRDRMGEMMMap(struct drm_device *dev, void *arg, struct drm_file *file);
+int PVRDRMGEMCpuPrepare(struct drm_device *dev, void *arg, struct drm_file *file);
+int PVRDRMGEMCpuFinish(struct drm_device *dev, void *arg, struct drm_file *file);
 
 int PVRSRVGEMInitObject(struct drm_gem_object *obj,
 			enum pvr_drm_gem_object_type type,

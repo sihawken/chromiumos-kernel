@@ -52,12 +52,6 @@ CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 #include <linux/slab.h>
 #include <stdarg.h>
 
-#if (LINUX_VERSION_CODE >= KERNEL_VERSION(2,6,33))
-#include <generated/utsrelease.h>
-#else
-#include <linux/utsrelease.h>
-#endif
-
 #include "allocmem.h"
 #include "pvrversion.h"
 #include "img_types.h"
@@ -577,7 +571,6 @@ static int _DebugVersionSeqShow(struct seq_file *psSeqFile, void *pvData)
 
 		seq_printf(psSeqFile, "System Version String: %s\n", pszSystemVersionString);
 
-		seq_printf(psSeqFile, "Kernel Version: " UTS_RELEASE "\n");
 	}
 	else if (pvData != NULL)
 	{
@@ -586,11 +579,11 @@ static int _DebugVersionSeqShow(struct seq_file *psSeqFile, void *pvData)
 		if (psDevNode->pfnDeviceVersionString)
 		{
 			IMG_CHAR *pszDeviceVersionString;
-			
+
 			if (psDevNode->pfnDeviceVersionString(psDevNode, &pszDeviceVersionString) == PVRSRV_OK)
 			{
 				seq_printf(psSeqFile, "%s\n", pszDeviceVersionString);
-				
+
 				OSFreeMem(pszDeviceVersionString);
 			}
 		}
@@ -721,6 +714,14 @@ static int _DebugStatusSeqShow(struct seq_file *psSeqFile, void *pvData)
 
 			seq_printf(psSeqFile, "Firmware Status: %s%s\n", pszStatus, pszReason);
 
+#if defined(PVRSRV_GPUVIRT_GUESTDRV)
+			/*
+			 * Guest drivers do not support the following functionality:
+			 * 	- Perform actual on-chip fw tracing
+			 * 	- Collect actual on-chip GPU utilization stats
+			 * 	- Perform actual on-chip GPU power/dvfs management
+			 */
+#else
 			/* Write other useful stats to aid the test cycle... */
 			if (psDeviceNode->pvDevice != NULL)
 			{
@@ -784,6 +785,7 @@ static int _DebugStatusSeqShow(struct seq_file *psSeqFile, void *pvData)
 					}
 				}
 			}
+#endif
 		}
 		else
 		{

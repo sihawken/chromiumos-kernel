@@ -577,7 +577,8 @@ _UnrefAndMaybeDestroy(PMR *psPMR)
 
 static IMG_BOOL _PMRIsSparse(const PMR *psPMR)
 {
-	if (psPMR->psMappingTable->ui32NumVirtChunks == psPMR->psMappingTable->ui32NumPhysChunks)
+	if ((psPMR->psMappingTable->ui32NumVirtChunks == psPMR->psMappingTable->ui32NumPhysChunks) && \
+			(psPMR->psMappingTable->ui32NumVirtChunks == 1))
 	{
 		return IMG_FALSE;
 	}
@@ -1663,6 +1664,16 @@ PMRUnrefPMR(PMR *psPMR)
     return PVRSRV_OK;
 }
 
+extern PVRSRV_ERROR
+PMRUnrefUnlockPMR(PMR *psPMR)
+{
+	PMRUnlockSysPhysAddresses(psPMR);
+
+	PMRUnrefPMR(psPMR);
+
+	return PVRSRV_OK;
+}
+
 PVRSRV_ERROR
 PMR_Flags(const PMR *psPMR,
           PMR_FLAGS_T *puiPMRFlags)
@@ -1671,6 +1682,15 @@ PMR_Flags(const PMR *psPMR,
 
     *puiPMRFlags = psPMR->uiFlags;
     return PVRSRV_OK;
+}
+
+IMG_BOOL
+PMR_IsSparse(const PMR *psPMR)
+{
+    PVR_ASSERT(psPMR != NULL);
+
+    return _PMRIsSparse(psPMR);
+
 }
 
 PVRSRV_ERROR
@@ -2302,9 +2322,7 @@ PMRPDumpSaveToFile(const PMR *psPMR,
 void *PMRGetPrivateDataHack(const PMR *psPMR,
                                 const PMR_IMPL_FUNCTAB *psFuncTab)
 {
-    PVR_ASSERT(psFuncTab == psPMR->psFuncTab);
-
-    return psPMR->pvFlavourData;
+    return (psFuncTab == psPMR->psFuncTab) ? psPMR->pvFlavourData : NULL;
 }
 
 PVRSRV_ERROR

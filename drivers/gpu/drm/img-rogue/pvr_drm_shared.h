@@ -1,3 +1,5 @@
+/* -*- mode: c; indent-tabs-mode: t; c-basic-offset: 8; tab-width: 8 -*- */
+/* vi: set ts=8 sw=8 sts=8: */
 /*************************************************************************/ /*!
 @File
 @Title          PVR DRM definitions shared between kernel and user space.
@@ -92,43 +94,29 @@ struct drm_pvr_img_to_gem_handle {
 	__u32 pad;
 };
 
-struct drm_pvr_gem_sync_get {
+struct drm_pvr_gem_mmap {
+	/* Input parameter (preserved by the ioctl) */
+	__u32 gem_handle;
+	__u32 pad;
+
+	/* Output parameter */
+	__u64 offset;
+};
+
+#define PVR_GEM_CPU_PREP_READ	(1 << 0)
+#define PVR_GEM_CPU_PREP_WRITE	(1 << 1)
+#define PVR_GEM_CPU_PREP_NOWAIT	(1 << 2)
+
+struct drm_pvr_gem_cpu_prep {
 	/* Input parameters (preserved by the ioctl) */
 	__u32 gem_handle;
-	__u32 type;
+	__u32 flags;
+};
 
-	/* Output parameters */
-	__u64 sync_handle;
-	__u32 firmware_addr;
+struct drm_pvr_gem_cpu_fini {
+	/* Input parameters (preserved by the ioctl) */
+	__u32 gem_handle;
 	__u32 pad;
-};
-
-struct drm_pvr_gem_create_fence_context {
-	/* Input parameters (preserved by the ioctl) */
-	__u32	shared;
-	__u32	pad;
-
-	/* Output parameters */
-	__u64	context;
-};
-
-struct drm_pvr_gem_destroy_fence_context {
-	/* Input parameters (preserved by the ioctl) */
-	__u64	context;
-};
-
-struct drm_pvr_gem_attach_fence {
-	/* Input parameters (preserved by the ioctl) */
-	__u64	context;
-	__u32	gem_handle;
-	__u32	type;
-};
-
-struct drm_pvr_gem_create_fence {
-	/* Input parameters (preserved by the ioctl) */
-	__u64	context;
-	__u32	gem_handle;
-	__u32	type;
 };
 
 /*
@@ -141,22 +129,17 @@ struct drm_pvr_gem_create_fence {
 #define DRM_PVR_GEM_CREATE		3
 #define DRM_PVR_GEM_TO_IMG_HANDLE	4
 #define DRM_PVR_IMG_TO_GEM_HANDLE	5
-#define DRM_PVR_GEM_SYNC_GET		6
-#define DRM_PVR_GEM_CREATE_FENCE_CONTEXT	7
-#define DRM_PVR_GEM_DESTROY_FENCE_CONTEXT	8
-#define DRM_PVR_GEM_ATTACH_FENCE		9
-#define DRM_PVR_GEM_CREATE_FENCE		10
+#define DRM_PVR_GEM_MMAP		6
+#define DRM_PVR_GEM_CPU_PREP		7
+#define DRM_PVR_GEM_CPU_FINI		8
 
 /* These defines must be prefixed with "DRM_IOCTL_". */
-#define DRM_IOCTL_PVR_UNPRIV_CMD		DRM_IOWR(DRM_COMMAND_BASE + DRM_PVR_UNPRIV_CMD, struct drm_pvr_unpriv_cmd)
-#define DRM_IOCTL_PVR_GEM_CREATE		DRM_IOWR(DRM_COMMAND_BASE + DRM_PVR_GEM_CREATE, struct drm_pvr_gem_create)
+#define DRM_IOCTL_PVR_UNPRIV_CMD	DRM_IOWR(DRM_COMMAND_BASE + DRM_PVR_UNPRIV_CMD, struct drm_pvr_unpriv_cmd)
+#define DRM_IOCTL_PVR_GEM_CREATE	DRM_IOWR(DRM_COMMAND_BASE + DRM_PVR_GEM_CREATE, struct drm_pvr_gem_create)
+#define DRM_IOCTL_PVR_GEM_MMAP		DRM_IOWR(DRM_COMMAND_BASE + DRM_PVR_GEM_MMAP, struct drm_pvr_gem_mmap)
 #define DRM_IOCTL_PVR_GEM_TO_IMG_HANDLE	DRM_IOWR(DRM_COMMAND_BASE + DRM_PVR_GEM_TO_IMG_HANDLE, struct drm_pvr_gem_to_img_handle)
 #define DRM_IOCTL_PVR_IMG_TO_GEM_HANDLE	DRM_IOWR(DRM_COMMAND_BASE + DRM_PVR_IMG_TO_GEM_HANDLE, struct drm_pvr_img_to_gem_handle)
-#define DRM_IOCTL_PVR_GEM_SYNC_GET		DRM_IOWR(DRM_COMMAND_BASE + DRM_PVR_GEM_SYNC_GET, struct drm_pvr_gem_sync_get)
-#define DRM_IOCTL_PVR_GEM_CREATE_FENCE_CONTEXT	DRM_IOWR(DRM_COMMAND_BASE + DRM_PVR_GEM_CREATE_FENCE_CONTEXT, struct drm_pvr_gem_create_fence_context)
-#define DRM_IOCTL_PVR_GEM_DESTROY_FENCE_CONTEXT	DRM_IOW(DRM_COMMAND_BASE + DRM_PVR_GEM_DESTROY_FENCE_CONTEXT, struct drm_pvr_gem_destroy_fence_context)
-#define DRM_IOCTL_PVR_GEM_ATTACH_FENCE		DRM_IOW(DRM_COMMAND_BASE + DRM_PVR_GEM_ATTACH_FENCE, struct drm_pvr_gem_attach_fence)
-#define DRM_IOCTL_PVR_GEM_CREATE_FENCE		DRM_IOW(DRM_COMMAND_BASE + DRM_PVR_GEM_CREATE_FENCE, struct drm_pvr_gem_create_fence)
-
+#define DRM_IOCTL_PVR_GEM_CPU_PREP	DRM_IOW(DRM_COMMAND_BASE + DRM_PVR_GEM_CPU_PREP, struct drm_pvr_gem_cpu_prep)
+#define DRM_IOCTL_PVR_GEM_CPU_FINI	DRM_IOW(DRM_COMMAND_BASE + DRM_PVR_GEM_CPU_FINI, struct drm_pvr_gem_cpu_fini)
 
 #endif /* defined(__PVR_DRM_SHARED_H__) */

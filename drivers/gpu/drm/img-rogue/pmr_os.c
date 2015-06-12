@@ -154,9 +154,7 @@ OSMMapPMRGeneric(PMR *psPMR, PMR_MMAP_DATA pOSMMapData)
 	IMG_UINT32 ui32CPUCacheFlags;
 	unsigned long ulNewFlags = 0;
 	pgprot_t sPageProt;
-#if defined(PVR_MMAP_USE_VM_INSERT)
 	IMG_BOOL bMixedMap = IMG_FALSE;
-#endif
 	IMG_CPU_PHYADDR asCpuPAddr[PMR_MAX_TRANSLATION_STACK_ALLOC];
 	IMG_BOOL abValid[PMR_MAX_TRANSLATION_STACK_ALLOC];
 	IMG_UINT32 uiOffsetIdx, uiNumOfPFNs;
@@ -293,40 +291,29 @@ OSMMapPMRGeneric(PMR *psPMR, PMR_MMAP_DATA pOSMMapData)
 		goto e3;
 	}
 
-#if defined(PVR_MMAP_USE_VM_INSERT)
+	/*
+	 * Scan the map range for pfns without struct page* handling. If
+	 * we find one, this is a mixed map, and we can't use
+	 * vm_insert_page()
+	 */
+	for (uiOffsetIdx = 0; uiOffsetIdx < uiNumOfPFNs; ++uiOffsetIdx)
 	{
-		/*
-		 * Scan the map range for pfns without struct page* handling. If
-		 * we find one, this is a mixed map, and we can't use
-		 * vm_insert_page()
-		 */
-		for (uiOffsetIdx = 0; uiOffsetIdx < uiNumOfPFNs; ++uiOffsetIdx)
+		if (pbValid[uiOffsetIdx])
 		{
-			if (pbValid[uiOffsetIdx])
-			{
-				uiPFN = psCpuPAddr[uiOffsetIdx].uiAddr >> PAGE_SHIFT;
-				PVR_ASSERT(((IMG_UINT64)uiPFN << PAGE_SHIFT) == psCpuPAddr[uiOffsetIdx].uiAddr);
+			uiPFN = psCpuPAddr[uiOffsetIdx].uiAddr >> PAGE_SHIFT;
+			PVR_ASSERT(((IMG_UINT64)uiPFN << PAGE_SHIFT) == psCpuPAddr[uiOffsetIdx].uiAddr);
 
-				if (!pfn_valid(uiPFN) || page_count(pfn_to_page(uiPFN)) == 0)
-				{
-					bMixedMap = IMG_TRUE;
-				}
+			if (!pfn_valid(uiPFN) || page_count(pfn_to_page(uiPFN)) == 0)
+			{
+				bMixedMap = IMG_TRUE;
 			}
 		}
-
-		if (bMixedMap)
-		{
-			ps_vma->vm_flags |= VM_MIXEDMAP;
-		}
 	}
-#else /* defined(PVR_MMAP_USE_VM_INSERT) */
-	/*
-	 * Functions like zap_vma_ptes does explicit check for the vma_pfn flag.
-	 * The entries that are being zapped could be default pages inserted by
-	 * OS no page handler. Hence safe to set the flag.
-	 */
-	ps_vma->vm_flags |= VM_PFNMAP;
-#endif
+
+	if (bMixedMap)
+	{
+		ps_vma->vm_flags |= VM_MIXEDMAP;
+	}
 
 	for (uiOffset = 0; uiOffset < uiLength; uiOffset += 1ULL<<PAGE_SHIFT)
 	{
@@ -346,7 +333,11 @@ OSMMapPMRGeneric(PMR *psPMR, PMR_MMAP_DATA pOSMMapData)
 			uiPFN = psCpuPAddr[uiOffsetIdx].uiAddr >> PAGE_SHIFT;
 			PVR_ASSERT(((IMG_UINT64)uiPFN << PAGE_SHIFT) == psCpuPAddr[uiOffsetIdx].uiAddr);
 
-#if defined(PVR_MMAP_USE_VM_INSERT)
+			/*
+			 * remap_pfn_range is no longer used due to issues when remapping HIGHMEM
+			 * pages with default memory attributes; this HIGHMEM pages are skipped in 
+			 * set_pages_array_[uc,wc] during allocation; see reserve_pfn_range().
+			 */			
 			if (bMixedMap)
 			{
 				/*
@@ -364,13 +355,7 @@ OSMMapPMRGeneric(PMR *psPMR, PMR_MMAP_DATA pOSMMapData)
 							 ps_vma->vm_start + uiOffset,
 							 pfn_to_page(uiPFN));
 			}
-#else /* defined(PVR_MMAP_USE_VM_INSERT) */
-			iStatus = remap_pfn_range(ps_vma,
-						  ps_vma->vm_start + uiOffset,
-						  uiPFN,
-						  uiNumContiguousBytes,
-						  ps_vma->vm_page_prot);
-#endif
+
 			PVR_ASSERT(iStatus == 0);
 			if(iStatus)
 			{

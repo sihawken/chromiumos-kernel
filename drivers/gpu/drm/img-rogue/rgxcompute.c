@@ -55,6 +55,7 @@ CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 #include "rgxccb.h"
 #include "rgxhwperf.h"
 #include "rgxtimerquery.h"
+#include "htbuffer.h"
 
 #include "sync_server.h"
 #include "sync_internal.h"
@@ -256,6 +257,7 @@ PVRSRV_ERROR PVRSRVRGXKickCDMKM(RGX_SERVER_COMPUTE_CONTEXT	*psComputeContext,
 	PVRSRV_ERROR			eError;
 	PVRSRV_ERROR			eError2;
 	IMG_UINT32				i;
+	IMG_UINT32				ui32CDMCmdOffset = 0;
 
 	PRGXFWIF_TIMESTAMP_ADDR pPreAddr;
 	PRGXFWIF_TIMESTAMP_ADDR pPostAddr;
@@ -293,6 +295,8 @@ PVRSRV_ERROR PVRSRVRGXKickCDMKM(RGX_SERVER_COMPUTE_CONTEXT	*psComputeContext,
 	                                & pPostAddr,
 	                                & pRMWUFOAddr,
 	                                RGXFWIF_CCB_CMD_TYPE_CDM,
+	                                ui32ExtJobRef,
+	                                ui32IntJobRef,
 	                                bPDumpContinuous,
 	                                "Compute",
 	                                asCmdHelperData);
@@ -327,6 +331,8 @@ PVRSRV_ERROR PVRSRVRGXKickCDMKM(RGX_SERVER_COMPUTE_CONTEXT	*psComputeContext,
 			All the required resources are ready at this point, we can't fail so
 			take the required server sync operations and commit all the resources
 		*/
+
+		ui32CDMCmdOffset = RGXGetHostWriteOffsetCCB(FWCommonContextGetClientCCB(psComputeContext->psServerCommonContext));
 		RGXCmdHelperReleaseCmdCCB(1, asCmdHelperData, "CDM", FWCommonContextGetFWAddress(psComputeContext->psServerCommonContext).ui32Addr);
 	}
 
@@ -335,6 +341,11 @@ PVRSRV_ERROR PVRSRVRGXKickCDMKM(RGX_SERVER_COMPUTE_CONTEXT	*psComputeContext,
 	sCmpKCCBCmd.uCmdData.sCmdKickData.psContext = FWCommonContextGetFWAddress(psComputeContext->psServerCommonContext);
 	sCmpKCCBCmd.uCmdData.sCmdKickData.ui32CWoffUpdate = RGXGetHostWriteOffsetCCB(FWCommonContextGetClientCCB(psComputeContext->psServerCommonContext));
 	sCmpKCCBCmd.uCmdData.sCmdKickData.ui32NumCleanupCtl = 0;
+
+	HTBLOGK(HTB_SF_MAIN_KICK_CDM,
+			sCmpKCCBCmd.uCmdData.sCmdKickData.psContext,
+			ui32CDMCmdOffset
+			);
 
 	/*
 	 * Submit the compute command to the firmware.
@@ -357,13 +368,15 @@ PVRSRV_ERROR PVRSRVRGXKickCDMKM(RGX_SERVER_COMPUTE_CONTEXT	*psComputeContext,
 	{
 		PVR_DPF((PVR_DBG_ERROR, "PVRSRVRGXKickCDMKM failed to schedule kernel CCB command. (0x%x)", eError));
 	}
-#if defined(SUPPORT_GPUTRACE_EVENTS)
 	else
 	{
+#if defined(SUPPORT_GPUTRACE_EVENTS)
 		RGXHWPerfFTraceGPUEnqueueEvent(psComputeContext->psDeviceNode->pvDevice,
 				ui32ExtJobRef, ui32IntJobRef, "CDM");
-	}
 #endif
+		RGX_HWPERF_HOST_ENQ(psComputeContext, OSGetCurrentClientProcessIDKM(),
+				ui32ExtJobRef, ui32IntJobRef, RGX_HWPERF_HOST_ENQ_KICK_TYPE_CDM);
+	}
 	/*
 	 * Now check eError (which may have returned an error from our earlier call
 	 * to RGXCmdHelperAcquireCmdCCB) - we needed to process any flush command first
@@ -449,43 +462,54 @@ PVRSRV_ERROR PVRSRVRGXSetComputeContextPriorityKM(CONNECTION_DATA *psConnection,
 	return eError;
 }
 
-static IMG_BOOL CheckForStalledComputeCtxtCommand(PDLLIST_NODE psNode, void *pvCallbackData)
+/*
+ * PVRSRVRGXGetLastComputeContextResetReasonKM
+ */
+PVRSRV_ERROR PVRSRVRGXGetLastComputeContextResetReasonKM(RGX_SERVER_COMPUTE_CONTEXT *psComputeContext,
+                                                         IMG_UINT32 *peLastResetReason,
+														 IMG_UINT32 *pui32LastResetJobRef)
 {
-	RGX_SERVER_COMPUTE_CONTEXT 		*psCurrentServerComputeCtx = IMG_CONTAINER_OF(psNode, RGX_SERVER_COMPUTE_CONTEXT, sListNode);
-	RGX_SERVER_COMMON_CONTEXT		*psCurrentServerComputeCommonCtx = psCurrentServerComputeCtx->psServerCommonContext;
-	DUMPDEBUG_PRINTF_FUNC *pfnDumpDebugPrintf = pvCallbackData;
+	PVR_ASSERT(psComputeContext != NULL);
+	PVR_ASSERT(peLastResetReason != NULL);
+	PVR_ASSERT(pui32LastResetJobRef != NULL);
+	
+	*peLastResetReason = FWCommonContextGetLastResetReason(psComputeContext->psServerCommonContext,
+	                                                       pui32LastResetJobRef);
 
-	DumpStalledFWCommonContext(psCurrentServerComputeCommonCtx, pfnDumpDebugPrintf);
-	return IMG_TRUE;
+	return PVRSRV_OK;
 }
+
 void CheckForStalledComputeCtxt(PVRSRV_RGXDEV_INFO *psDevInfo,
 								DUMPDEBUG_PRINTF_FUNC *pfnDumpDebugPrintf)
 {
+	DLLIST_NODE *psNode, *psNext;
 	OSWRLockAcquireRead(psDevInfo->hComputeCtxListLock);
-	dllist_foreach_node(&(psDevInfo->sComputeCtxtListHead),
-						CheckForStalledComputeCtxtCommand, pfnDumpDebugPrintf);
+	dllist_foreach_node(&psDevInfo->sComputeCtxtListHead, psNode, psNext)
+	{
+		RGX_SERVER_COMPUTE_CONTEXT *psCurrentServerComputeCtx =
+			IMG_CONTAINER_OF(psNode, RGX_SERVER_COMPUTE_CONTEXT, sListNode);
+		DumpStalledFWCommonContext(psCurrentServerComputeCtx->psServerCommonContext,
+								   pfnDumpDebugPrintf);
+	}
 	OSWRLockReleaseRead(psDevInfo->hComputeCtxListLock);
 }
 
-static IMG_BOOL CheckForStalledClientComputeCtxtCommand(PDLLIST_NODE psNode, void *pvCallbackData)
-{
-	PVRSRV_ERROR *peError = (PVRSRV_ERROR*)pvCallbackData;
-	RGX_SERVER_COMPUTE_CONTEXT *psCurrentServerComputeCtx = IMG_CONTAINER_OF(psNode, RGX_SERVER_COMPUTE_CONTEXT, sListNode);
-	RGX_SERVER_COMMON_CONTEXT *psCurrentServerComputeCommonCtx = psCurrentServerComputeCtx->psServerCommonContext;
-
-	if (PVRSRV_ERROR_CCCB_STALLED == CheckStalledClientCommonContext(psCurrentServerComputeCommonCtx))
-	{
-		*peError = PVRSRV_ERROR_CCCB_STALLED;
-	}
-
-	return IMG_TRUE;
-}
 IMG_BOOL CheckForStalledClientComputeCtxt(PVRSRV_RGXDEV_INFO *psDevInfo)
 {
 	PVRSRV_ERROR eError = PVRSRV_OK;
+	DLLIST_NODE *psNode, *psNext;
 	OSWRLockAcquireRead(psDevInfo->hComputeCtxListLock);
-	dllist_foreach_node(&(psDevInfo->sComputeCtxtListHead), 
-						CheckForStalledClientComputeCtxtCommand, &eError);
+	dllist_foreach_node(&psDevInfo->sComputeCtxtListHead, psNode, psNext)
+	{
+		RGX_SERVER_COMPUTE_CONTEXT *psCurrentServerComputeCtx =
+			IMG_CONTAINER_OF(psNode, RGX_SERVER_COMPUTE_CONTEXT, sListNode);
+
+		if (CheckStalledClientCommonContext(psCurrentServerComputeCtx->psServerCommonContext)
+			== PVRSRV_ERROR_CCCB_STALLED)
+		{
+			eError = PVRSRV_ERROR_CCCB_STALLED;
+		}
+	}
 	OSWRLockReleaseRead(psDevInfo->hComputeCtxListLock);
 	return (PVRSRV_ERROR_CCCB_STALLED == eError)? IMG_TRUE: IMG_FALSE;
 }
@@ -501,12 +525,13 @@ PVRSRVRGXKickSyncCDMKM(RGX_SERVER_COMPUTE_CONTEXT  *psComputeContext,
                        IMG_UINT32                  ui32ServerSyncPrims,
                        IMG_UINT32                  *paui32ServerSyncFlags,
                        SERVER_SYNC_PRIMITIVE       **pasServerSyncs,
-					   IMG_UINT32				   ui32NumCheckFenceFDs,
-					   IMG_INT32				   *pai32CheckFenceFDs,
+					   IMG_INT32				   i32CheckFenceFD,
 					   IMG_INT32                   i32UpdateFenceFD,
-                       IMG_BOOL                    bPDumpContinuous)
+                       IMG_BOOL                    bPDumpContinuous,
+                       IMG_UINT32                  ui32ExtJobRef,
+                       IMG_UINT32                  ui32IntJobRef)
 {
-	if (ui32NumCheckFenceFDs > 0 || i32UpdateFenceFD >= 0)
+	if (i32CheckFenceFD >= 0 || i32UpdateFenceFD >= 0)
 	{
 		return PVRSRV_ERROR_NOT_IMPLEMENTED;
 	}
@@ -524,7 +549,9 @@ PVRSRVRGXKickSyncCDMKM(RGX_SERVER_COMPUTE_CONTEXT  *psComputeContext,
 	                     ui32ServerSyncPrims,
 	                     paui32ServerSyncFlags,
 	                     pasServerSyncs,
-	                     bPDumpContinuous);
+	                     bPDumpContinuous,
+	                     ui32ExtJobRef,
+	                     ui32IntJobRef);
 }
 /******************************************************************************
  End of file (rgxcompute.c)

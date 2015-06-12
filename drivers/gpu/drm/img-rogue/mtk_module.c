@@ -111,7 +111,6 @@ static struct platform_device_info powervr_device_info =
 #endif	/* defined(MODULE) */
 
 static IMG_BOOL bCalledSysInit = IMG_FALSE;
-static IMG_BOOL	bDriverProbeSucceeded = IMG_FALSE;
 
 /*!
 ******************************************************************************
@@ -164,12 +163,7 @@ int PVRSRVSystemInit(struct drm_device *pDrmDevice)
 void PVRSRVSystemDeInit(struct platform_device *pDevice)
 {
 	PVR_TRACE(("PVRSRVSystemDeInit"));
-
 	PVRSRVDeInit(pDevice);
-
-#if (LINUX_VERSION_CODE < KERNEL_VERSION(3,2,0))
-	gpsPVRLDMDev = NULL;
-#endif
 }
 
 /*!
@@ -199,7 +193,12 @@ static int PVRSRVDriverProbe(struct platform_device *pDevice)
 	}
 
 	result = drm_platform_init(&sPVRDRMDriver, pDevice);
-	bDriverProbeSucceeded = (result == 0);
+
+	if (result == 0)
+	{
+		PVRSRVDeviceInit();
+	}
+
 	return result;
 }
 
@@ -222,11 +221,9 @@ static int PVRSRVDriverProbe(struct platform_device *pDevice)
 static int PVRSRVDriverRemove(struct platform_device *pDevice)
 {
 	PVR_TRACE(("PVRSRVDriverRemove (pDevice=%p)", pDevice));
-#if (LINUX_VERSION_CODE < KERNEL_VERSION(3,14,0))
-	drm_platform_exit(&sPVRDRMDriver, pDevice);
-#else
+
+	PVRSRVDeviceDeinit();
 	drm_put_dev(platform_get_drvdata(pDevice));
-#endif
 	return 0;
 }
 
@@ -329,7 +326,7 @@ static int __init PVRCore_Init(void)
 	}
 #endif
 
-	if ((error = PVRSRVCommonPrepare()) != 0)
+	if ((error = PVRSRVDriverInit()) != 0)
 	{
 		return error;
 	}
@@ -351,14 +348,7 @@ static int __init PVRCore_Init(void)
 	}
 #endif /* defined(MODULE) */
 
-	/* Check that the driver probe function was called */
-	if (!bDriverProbeSucceeded)
-	{
-		PVR_TRACE(("PVRCore_Init: PVRSRVDriverProbe has not been called or did not succeed - check that hardware is detected"));
-		return error;
-	}
-
-	return PVRSRVCommonInit();
+	return 0;
 }
 
 
@@ -386,15 +376,13 @@ static void __exit PVRCore_Cleanup(void)
 {
 	PVR_TRACE(("PVRCore_Cleanup"));
 
-	PVRSRVCommonDeinit();
-
 #if defined(MODULE)
 	PVR_ASSERT(gpsPVRLDMDev != NULL);
 	platform_device_unregister(gpsPVRLDMDev);
 #endif /* defined(MODULE) */
 	platform_driver_unregister(&powervr_driver);
 
-	PVRSRVCommonCleanup();
+	PVRSRVDriverDeinit();
 
 #if defined(PDUMP)
 	dbgdrv_cleanup();

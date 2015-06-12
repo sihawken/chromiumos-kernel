@@ -154,6 +154,8 @@ PVRSRV_ERROR InitREGCONFIGBridge(void);
 PVRSRV_ERROR DeinitREGCONFIGBridge(void);
 PVRSRV_ERROR InitTIMERQUERYBridge(void);
 PVRSRV_ERROR DeinitTIMERQUERYBridge(void);
+PVRSRV_ERROR InitRGXKICKSYNCBridge(void);
+PVRSRV_ERROR DeinitRGXKICKSYNCBridge(void);
 #endif /* SUPPORT_RGX */
 #if (CACHEFLUSH_TYPE == CACHEFLUSH_GENERIC)
 PVRSRV_ERROR InitCACHEGENERICBridge(void);
@@ -418,6 +420,13 @@ LinuxBridgeInit(void)
 		return eError;
 	}
 
+	eError = InitRGXKICKSYNCBridge();
+	if (eError != PVRSRV_OK)
+	{
+		return eError;
+	}
+
+
 #endif /* SUPPORT_RGX */
 
 	return eError;
@@ -636,6 +645,13 @@ LinuxBridgeDeInit(void)
 	{
 		return eError;
 	}
+
+	eError = DeinitRGXKICKSYNCBridge();
+	if (eError != PVRSRV_OK)
+	{
+		return eError;
+	}
+
 
 #endif /* SUPPORT_RGX */
 

@@ -154,6 +154,7 @@ struct _RI_SUBLIST_ENTRY_
 	IMG_DEV_VIRTADDR 		sVAddr;
 	IMG_UINT64				ui64Offset;
 	IMG_UINT64				ui64Size;
+	IMG_UINT64				ui64BackedSize;
 	IMG_CHAR				ai8TextB[RI_MAX_TEXT_LEN+1];
 	DLLIST_NODE				sProcListNode;
 };
@@ -205,6 +206,7 @@ static void _GenerateMEMDESCEntryString(RI_SUBLIST_ENTRY *psRISubEntry, IMG_BOOL
 
 static PVRSRV_ERROR _DumpAllEntries (uintptr_t k, uintptr_t v);
 static PVRSRV_ERROR _DeleteAllEntries (uintptr_t k, uintptr_t v);
+static PVRSRV_ERROR _DeleteAllProcEntries (uintptr_t k, uintptr_t v);
 static PVRSRV_ERROR _DumpList(PMR *hPMR, IMG_PID pid);
 #define _RIOutput(x) PVR_LOG(x)
 
@@ -433,6 +435,7 @@ PVRSRV_ERROR RIWritePMREntryKM(PMR *hPMR,
  @input     ai8TextB - String describing this secondary reference (may be null)
  @input     uiOffset - Offset from the start of the PMR at which this allocation begins
  @input     uiSize - Size of this allocation
+ @input     ui64BackedSize - How much of uiSize is actually physically backed?
  @input     bIsImport - Flag indicating if this is an allocation or an import
  @input     bIsExportable - Flag indicating if this allocation is exportable
  @output    phRIHandle - Handle to the created RI entry
@@ -445,6 +448,7 @@ PVRSRV_ERROR RIWriteMEMDESCEntryKM(PMR *hPMR,
 					   	   	   	   const IMG_CHAR *psz8TextB,
 					   	   	   	   IMG_UINT64 ui64Offset,
 					   	   	   	   IMG_UINT64 ui64Size,
+					   	   	   	   IMG_UINT64 ui64BackedSize,
 					   	   	   	   IMG_BOOL bIsImport,
 					   	   	   	   IMG_BOOL bIsExportable,
 					   	   	   	   RI_HANDLE *phRIHandle)
@@ -530,6 +534,7 @@ PVRSRV_ERROR RIWriteMEMDESCEntryKM(PMR *hPMR,
 
 		psRISubEntry->ui64Offset = ui64Offset;
 		psRISubEntry->ui64Size = ui64Size;
+		psRISubEntry->ui64BackedSize = ui64BackedSize;
 		psRISubEntry->bIsImport = bIsImport;
 		psRISubEntry->bIsExportable = bIsExportable;
 		psRISubEntry->bIsPinned = IMG_TRUE;
@@ -567,6 +572,131 @@ PVRSRV_ERROR RIWriteMEMDESCEntryKM(PMR *hPMR,
 		/* Release RI Lock */
 		_RIUnlock();
 	}
+	return PVRSRV_OK;
+}
+
+/*!
+******************************************************************************
+
+ @Function	RIWriteProcListEntryKM
+
+ @Description
+            Write a new entry in the process list directly. We have to do this
+            because there might be no, multiple or changing PMR handles.
+
+            In the common case we have a PMR that will be added to the PMR list
+            and one or several MemDescs that are associated to it in a sub-list.
+            Additionally these MemDescs will be inserted in the per-process list.
+
+            There might be special descriptors from e.g. new user APIs that
+            are associated with no or multiple PMRs and not just one.
+            These can be now added to the per-process list (as RI_SUBLIST_ENTRY)
+            directly with this function and won't be listed in the PMR list (RIEntry)
+            because there might be no PMR.
+
+            To remove entries from the per-process list, just use
+            RIDeleteMEMDESCEntryKM().
+
+ @input     ai8TextB - String describing this secondary reference (may be null)
+ @input     uiSize - Size of this allocation
+ @input     ui64BackedSize - How much of uiSize is actually physically backed?
+ @input     ui64DevVAddr - Virtual address of this entry
+ @output    phRIHandle - Handle to the created RI entry
+
+ @Return	PVRSRV_ERROR
+
+******************************************************************************/
+PVRSRV_ERROR RIWriteProcListEntryKM(IMG_UINT32 ui32TextBSize,
+                                    const IMG_CHAR *psz8TextB,
+                                    IMG_UINT64 ui64Size,
+                                    IMG_UINT64 ui64BackedSize,
+                                    IMG_UINT64 ui64DevVAddr,
+                                    RI_HANDLE *phRIHandle)
+{
+	uintptr_t hashData = 0;
+	IMG_PID		pid;
+	IMG_PCHAR pszText = (IMG_PCHAR)psz8TextB;
+	RI_SUBLIST_ENTRY *psRISubEntry = NULL;
+
+	if (!g_pRIHashTable)
+	{
+		g_pRIHashTable = HASH_Create_Extended(_RI_INITIAL_HASH_TABLE_SIZE, sizeof(PMR*), HASH_Func_Default, HASH_Key_Comp_Default);
+		g_pProcHashTable = HASH_Create_Extended(_RI_INITIAL_HASH_TABLE_SIZE, sizeof(IMG_PID), _ProcHashFunc, _ProcHashComp);
+
+		if (!g_pRIHashTable || !g_pProcHashTable)
+		{
+			/* Error - no memory to allocate for Hash table(s) */
+			return PVRSRV_ERROR_OUT_OF_MEMORY;
+		}
+	}
+
+	/* Acquire RI Lock */
+	_RILock();
+
+	*phRIHandle = NULL;
+
+	psRISubEntry = (RI_SUBLIST_ENTRY *)OSAllocZMem(sizeof(RI_SUBLIST_ENTRY));
+	if (!psRISubEntry)
+	{
+		/* Release RI Lock */
+		_RIUnlock();
+		/* Error - no memory to allocate for new RI sublist entry */
+		return PVRSRV_ERROR_OUT_OF_MEMORY;
+	}
+
+	psRISubEntry->valid = _VALID_RI_SUBLIST_ENTRY;
+
+
+	psRISubEntry->pid = OSGetCurrentClientProcessIDKM();
+
+	if (ui32TextBSize > RI_MAX_TEXT_LEN)
+		ui32TextBSize = RI_MAX_TEXT_LEN;
+	/* copy ai8TextB field data */
+	OSSNPrintf((IMG_CHAR *)psRISubEntry->ai8TextB, ui32TextBSize+1, "%s", pszText);
+	/* ensure string is NUL-terminated */
+	psRISubEntry->ai8TextB[ui32TextBSize] = '\0';
+
+	psRISubEntry->ui64Offset = 0;
+	psRISubEntry->ui64Size = ui64Size;
+	psRISubEntry->ui64BackedSize = ui64BackedSize;
+	psRISubEntry->sVAddr.uiAddr = ui64DevVAddr;
+	psRISubEntry->bIsImport = IMG_FALSE;
+	psRISubEntry->bIsExportable = IMG_FALSE;
+	psRISubEntry->bIsPinned = IMG_TRUE;
+	OSSNPrintf((IMG_CHAR *)psRISubEntry->ai8ProcName, TASK_COMM_LEN, "%s", OSGetCurrentClientProcessNameKM());
+	dllist_init (&(psRISubEntry->sProcListNode));
+
+	/*
+	 *	Now insert this MEMDESC into the proc list
+	 */
+	/* look-up pid in Hash Table */
+	pid = psRISubEntry->pid;
+	hashData = HASH_Retrieve_Extended (g_pProcHashTable, (void *)&pid);
+	if (!hashData)
+	{
+		/*
+		 * No allocations for this pid yet
+		 */
+		HASH_Insert_Extended (g_pProcHashTable, (void *)&pid, (uintptr_t)&(psRISubEntry->sProcListNode));
+		/* Increment number of entries in proc hash table */
+		g_ui16ProcCount++;
+	}
+	else
+	{
+		/*
+		 * Insert allocation into pid allocations linked list
+		 */
+		PDLLIST_NODE currentNode = (PDLLIST_NODE)hashData;
+
+		/*
+		 * Insert new entry
+		 */
+		dllist_add_to_tail(currentNode, (PDLLIST_NODE)&(psRISubEntry->sProcListNode));
+	}
+	*phRIHandle = (RI_HANDLE)psRISubEntry;
+	/* Release RI Lock */
+	_RIUnlock();
+
 	return PVRSRV_OK;
 }
 
@@ -647,6 +777,49 @@ PVRSRV_ERROR RIUpdateMEMDESCPinningKM(RI_HANDLE hRIHandle,
 	_RILock();
 
 	psRISubEntry->bIsPinned = bIsPinned;
+
+	/* Release RI lock */
+	_RIUnlock();
+
+	return PVRSRV_OK;
+}
+
+/*!
+******************************************************************************
+
+ @Function	RIUpdateMEMDESCBackingKM
+
+ @Description
+            Update a Resource Information entry.
+
+ @input     hRIHandle       Handle of object whose reference info is to be updated
+ @input     iSizeAdjustment The change of backed physical memory for this
+                            allocation in bytes.
+
+ @Return	PVRSRV_ERROR
+
+******************************************************************************/
+PVRSRV_ERROR RIUpdateMEMDESCBackingKM(RI_HANDLE hRIHandle,
+                                      IMG_INT32 iSizeAdjustment)
+{
+	RI_SUBLIST_ENTRY *psRISubEntry = NULL;
+
+	if (!hRIHandle)
+	{
+		/* NULL handle provided */
+		return PVRSRV_ERROR_INVALID_PARAMS;
+	}
+	psRISubEntry = (RI_SUBLIST_ENTRY *)hRIHandle;
+	if (psRISubEntry->valid != _VALID_RI_SUBLIST_ENTRY)
+	{
+		/* Pointer does not point to valid structure */
+		return PVRSRV_ERROR_INVALID_PARAMS;
+	}
+
+	/* Acquire RI lock*/
+	_RILock();
+
+	psRISubEntry->ui64BackedSize += iSizeAdjustment;
 
 	/* Release RI lock */
 	_RIUnlock();
@@ -745,6 +918,7 @@ PVRSRV_ERROR RIDeletePMREntryKM(RI_HANDLE hRIHandle)
 
  @Description
             Delete a Resource Information entry.
+            Entry can be from RIEntry list or ProcList.
 
  @input     hRIHandle - Handle of object whose reference info is to be deleted
 
@@ -776,10 +950,14 @@ PVRSRV_ERROR RIDeleteMEMDESCEntryKM(RI_HANDLE hRIHandle)
     /* Acquire RI lock*/
 	_RILock();
 
-	psRIEntry = (RI_LIST_ENTRY *)psRISubEntry->psRI;
+	/* For entries which do have a parent PMR remove the node from the sublist */
+	if (psRISubEntry->psRI)
+	{
+		psRIEntry = (RI_LIST_ENTRY *)psRISubEntry->psRI;
 
-	/* Now, remove entry from the sublist */
-	dllist_remove_node(&(psRISubEntry->sListNode));
+		/* Now, remove entry from the sublist */
+		dllist_remove_node(&(psRISubEntry->sListNode));
+	}
 
 	psRISubEntry->valid = _INVALID;
 
@@ -812,9 +990,12 @@ PVRSRV_ERROR RIDeleteMEMDESCEntryKM(RI_HANDLE hRIHandle)
 	psRISubEntry = NULL;
 
 	/*
-	 * Decrement number of entries in sublist
+	 * Decrement number of entries in sublist if this MemDesc had a parent entry.
 	 */
-	psRIEntry->ui16SubListCount--;
+	if (psRIEntry)
+	{
+		psRIEntry->ui16SubListCount--;
+	}
 
     /* Release RI lock*/
 	_RIUnlock();
@@ -857,6 +1038,25 @@ PVRSRV_ERROR RIDeleteListKM(void)
 			eResult = PVRSRV_OK;
 		}
 	}
+
+	/* After the run through the RIHashTable that holds the PMR entries there might be
+	 * still entries left in the per-process hash table because they were added with
+	 * RIWriteProcListEntryKM() and have no PMR parent associated.
+	 */
+	if (g_pProcHashTable)
+	{
+		eResult = HASH_Iterate(g_pProcHashTable, (HASH_pfnCallback) _DeleteAllProcEntries);
+		if (eResult == PVRSRV_ERROR_RESOURCE_UNAVAILABLE)
+		{
+			/*
+			 * PVRSRV_ERROR_RESOURCE_UNAVAILABLE is used to stop the Hash iterator when
+			 * the hash table gets deleted as a result of deleting the final PMR entry,
+			 * so this is not a real error condition...
+			 */
+			eResult = PVRSRV_OK;
+		}
+	}
+
 	return eResult;
 }
 
@@ -922,6 +1122,7 @@ IMG_BOOL RIGetListEntryKM(IMG_PID pid,
 
 	static IMG_CHAR	  ai8DebugfsSummaryString[RI_MAX_DEBUGFS_ENTRY_LEN+1];
 	static IMG_UINT64 ui64TotalAlloc = 0;
+	static IMG_UINT64 ui64TotalBacked = 0;
 	static IMG_UINT64 ui64TotalImport = 0;
 	static IMG_UINT64 ui64TotalUnpinned = 0;
 	static IMG_BOOL bDisplaySummary = IMG_FALSE;
@@ -931,15 +1132,18 @@ IMG_BOOL RIGetListEntryKM(IMG_PID pid,
 	{
 		OSSNPrintf((IMG_CHAR *)&ai8DebugfsSummaryString[0],
 		            RI_MAX_TEXT_LEN,
-		            "Alloc:0x%llx + Imports:0x%llx = Total:0x%llx (Unpinned:0x%llx)\n",
-		            (unsigned long long)ui64TotalAlloc,
-		            (unsigned long long)ui64TotalImport,
-		            (unsigned long long)(ui64TotalAlloc+ui64TotalImport),
+		            "Alloc:0x%llx + Imports:0x%llx = Total:0x%llx [Physical: 0x%llx] {Unpinned:0x%llx}\n",
+		            (unsigned long long) ui64TotalAlloc,
+		            (unsigned long long) ui64TotalImport,
+		            (unsigned long long) (ui64TotalAlloc + ui64TotalImport),
+		            (unsigned long long) ui64TotalBacked,
 		            (unsigned long long) ui64TotalUnpinned);
+
 		*ppszEntryString = &ai8DebugfsSummaryString[0];
 		ui64TotalAlloc = 0;
 		ui64TotalImport = 0;
 		ui64TotalUnpinned = 0;
+		ui64TotalBacked = 0;
 		bTerminateNextCall = IMG_TRUE;
 		bDisplaySummary = IMG_FALSE;
 		return IMG_TRUE;
@@ -989,6 +1193,8 @@ IMG_BOOL RIGetListEntryKM(IMG_PID pid,
 		}
 
 
+		ui64TotalBacked += psRISubEntry->ui64BackedSize;
+
 		if (psRISubEntry->bIsImport)
 		{
 			ui64TotalImport += psRISubEntry->ui64Size;
@@ -997,6 +1203,7 @@ IMG_BOOL RIGetListEntryKM(IMG_PID pid,
 		{
 			ui64TotalAlloc += psRISubEntry->ui64Size;
 		}
+
 
 		if (!psRISubEntry->bIsPinned)
 		{
@@ -1070,14 +1277,17 @@ static void _GenerateMEMDESCEntryString(RI_SUBLIST_ENTRY *psRISubEntry,
 			pszAnnotationText = (IMG_PCHAR)psRISubEntry->ai8TextB;
 		}
 	}
+
+
 	OSSNPrintf(pszEntryString,
 	           ui16MaxStrLen,
-	           "%s 0x%010llx\t%-80s %s\t0x%10llx %s%s%c",
+	           "%s 0x%010llx\t%-80s %s\t0x%10llx [0x%10llx] %s%s%c",
 	           (bDebugFs ? "" : "  "),
-	           (unsigned long long)(psRISubEntry->sVAddr.uiAddr + psRISubEntry->ui64Offset),
+	           (unsigned long long) (psRISubEntry->sVAddr.uiAddr + psRISubEntry->ui64Offset),
 	           pszAnnotationText,
 	           (bDebugFs ? "" : (char *)szProc),
-	           (unsigned long long)psRISubEntry->ui64Size,
+	           (unsigned long long) psRISubEntry->ui64Size,
+	           (unsigned long long) psRISubEntry->ui64BackedSize,
 	           (psRISubEntry->bIsImport ? (char *)&szImport : ""),
 	           (psRISubEntry->bIsPinned ? "" : "{Unpinned}"),
 	           (bDebugFs ? '\n' : ' '));
@@ -1344,6 +1554,26 @@ static PVRSRV_ERROR _DeleteAllEntries (uintptr_t k, uintptr_t v)
 			eResult = PVRSRV_ERROR_RESOURCE_UNAVAILABLE;
 		}
 	}
+	return eResult;
+}
+
+static PVRSRV_ERROR _DeleteAllProcEntries (uintptr_t k, uintptr_t v)
+{
+	RI_SUBLIST_ENTRY *psRISubEntry = (RI_SUBLIST_ENTRY *)v;
+	PVRSRV_ERROR eResult = PVRSRV_OK;
+
+	PVR_UNREFERENCED_PARAMETER (k);
+
+	eResult = RIDeleteMEMDESCEntryKM((RI_HANDLE) psRISubEntry);
+	if (eResult == PVRSRV_OK && !g_pProcHashTable)
+	{
+		/*
+		 * If we've deleted the Hash table, return
+		 * an error to stop the iterator...
+		 */
+		eResult = PVRSRV_ERROR_RESOURCE_UNAVAILABLE;
+	}
+
 	return eResult;
 }
 

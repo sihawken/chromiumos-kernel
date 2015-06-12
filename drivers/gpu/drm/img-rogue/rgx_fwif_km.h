@@ -49,10 +49,12 @@ CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 #include "rgxdefs_km.h"
 #include "pvr_debug.h"
 #include "dllist.h"
+#include "rgx_firmware_processor.h"
 
 #if !defined(RGXFW_NUM_OS)
-		#if GPU_VIRTUALIZATION_NUM_OS +1> 1
-				#define RGXFW_NUM_OS        GPU_VIRTUALIZATION_NUM_OS
+		/* Default number of OSIDs is 1 unless configuration is virtualized hypervisor build */
+		#if defined(SUPPORT_PVRSRV_GPUVIRT) && !defined(PVRSRV_GPUVIRT_GUESTDRV) && (PVRSRV_GPUVIRT_NUM_OSID +1> 1)
+				#define RGXFW_NUM_OS        PVRSRV_GPUVIRT_NUM_OSID
 		#else
 				#define RGXFW_NUM_OS        1
 		#endif
@@ -139,7 +141,7 @@ typedef struct _RGXFWIF_TACTX_STATE_
 	IMG_UINT64	RGXFW_ALIGN uTAReg_VBS_SO_PRIM1;
 	IMG_UINT64	RGXFW_ALIGN uTAReg_VBS_SO_PRIM2;
 	IMG_UINT64	RGXFW_ALIGN uTAReg_VBS_SO_PRIM3;
-#if defined(RGX_FEATURE_SCALABLE_VDM_GPP) || defined(RGX_FEATURE_PDS_PER_DUST)
+#if defined(SUPPORT_VDM_CONTEXT_STORE_BUFFER_AB)
 	IMG_UINT16	RGXFW_ALIGN ui16TACurrentIdx;
 #endif
 } UNCACHED_ALIGN RGXFWIF_TACTX_STATE;
@@ -161,11 +163,7 @@ typedef struct _RGXFWIF_3DCTX_STATE_
 
 typedef struct _RGXFWIF_COMPUTECTX_STATE_
 {
-#if defined(RGX_FEATURE_COMPUTE_MORTON_CAPABLE)
 	IMG_BOOL	RGXFW_ALIGN	bBufferB;
-#else
-	IMG_UINT64	RGXFW_ALIGN	ui64Padding;
-#endif
 } RGXFWIF_COMPUTECTX_STATE;
 
 
@@ -520,6 +518,15 @@ typedef struct _RGXFWIF_REG_CFG_
 	RGXFWIF_REG_CFG_REC	 RGXFW_ALIGN  asRegConfigs[RGXFWIF_REG_CFG_MAX_SIZE];
 } UNCACHED_ALIGN RGXFWIF_REG_CFG;
 
+typedef struct _RGXFWIF_REGISTER_GUESTOS_OFFSETS_
+{
+	IMG_UINT32                        ui32OSid;
+	RGXFWIF_DEV_VIRTADDR RGXFW_ALIGN  sKCCBCtl;
+	RGXFWIF_DEV_VIRTADDR              sKCCB;
+	RGXFWIF_DEV_VIRTADDR              sFirmwareCCBCtl;
+	RGXFWIF_DEV_VIRTADDR              sFirmwareCCB;
+} UNCACHED_ALIGN RGXFWIF_REGISTER_GUESTOS_OFFSETS;
+
 typedef enum _RGXFWIF_KCCB_CMD_TYPE_
 {
 	RGXFWIF_KCCB_CMD_KICK						= 101,
@@ -544,6 +551,7 @@ typedef enum _RGXFWIF_KCCB_CMD_TYPE_
 	RGXFWIF_KCCB_CMD_HWPERF_SELECT_CUSTOM_CNTRS = 122, /*!< Configure the custom counters for HWPerf */
 	RGXFWIF_KCCB_CMD_HWPERF_CONFIG_ENABLE_BLKS_DIRECT	= 123, /*!< Configure, clear and enable multiple HWPerf blocks during the init process*/
 	RGXFWIF_KCCB_CMD_LOGTYPE_UPDATE             = 124, /*!< Ask the firmware to update its cached ui32LogType value from the (shared) tracebuf control structure */
+	RGXFWIF_KCCB_CMD_SET_GUESTOS_OFFSETS		= 125, /*!< Register the kccb offsets of a guestOS with the FW and enable checking its queues */
 
 #if defined(RGX_FEATURE_RAY_TRACING)
 	RGXFWIF_FWCCB_CMD_DOPPLER_MEMORY_GROW		= 130,
@@ -575,6 +583,7 @@ typedef struct _RGXFWIF_KCCB_CMD_
 		RGXFWIF_FREELIST_GS_DATA			sFreeListGSData;		/*!< Feedback for Freelist grow/shrink */
 		RGXFWIF_FREELISTS_RECONSTRUCTION_DATA	sFreeListsReconstructionData;	/*!< Feedback for Freelists reconstruction */
 		RGXFWIF_REGCONFIG_DATA				sRegConfigData;			/*!< Data for custom register configuration */
+		RGXFWIF_REGISTER_GUESTOS_OFFSETS    sRegisterGuestOsOffests;/*!< Data for registering a guestOS with the FW */
 	} UNCACHED_ALIGN uCmdData;
 } UNCACHED_ALIGN RGXFWIF_KCCB_CMD;
 
@@ -607,6 +616,7 @@ typedef struct _RGXFWIF_FWCCB_CMD_CONTEXT_RESET_DATA_
 {
 	IMG_UINT32						ui32ServerCommonContextID;	/*!< Context affected by the reset */
 	RGXFWIF_CONTEXT_RESET_REASON	eResetReason;				/*!< Reason for reset */
+	IMG_UINT32						ui32ResetJobRef;			/*!< Job ref running at the time of reset */
 } RGXFWIF_FWCCB_CMD_CONTEXT_RESET_DATA;
 
 
@@ -763,6 +773,14 @@ typedef struct _RGXFWIF_INIT_
 	RGXFWIF_COMPCHECKS		sRGXCompChecks;
 
 	RGXFWIF_DMA_ADDR		sCorememDataStore;
+
+	FW_PERF_CONF			eFirmwarePerf;
+
+#if defined(RGX_FIRMWARE)
+	IMG_BYTE                *pbT1Stack;
+#else
+	RGXFWIF_DEV_VIRTADDR	pbT1Stack;
+#endif
 
 #if defined(RGX_FEATURE_SLC_VIVT)
 	IMG_DEV_VIRTADDR		RGXFW_ALIGN sSLC3FenceDevVAddr;

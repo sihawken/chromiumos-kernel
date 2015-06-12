@@ -133,24 +133,6 @@ void RGXDumpFirmwareTrace(DUMPDEBUG_PRINTF_FUNC *pfnDumpDebugPrintf,
 /*!
 *******************************************************************************
 
- @Function	RGXQueryDMState
-
- @Description
-
- Query DM state
-
- @Input  psDevInfo        - RGX device info
- @Input  eDM              - DM number for which to return status
- @Output peState          - RGXFWIF_DM_STATE
- @Output psComCtxDevVAddr - If DM is locked-up, Firmware address of Firmware Common Context, otherwise NULL
-
- @Return PVRSRV_ERROR
-******************************************************************************/
-PVRSRV_ERROR RGXQueryDMState(PVRSRV_RGXDEV_INFO *psDevInfo, RGXFWIF_DM eDM, RGXFWIF_DM_STATE *peState, RGXFWIF_DEV_VIRTADDR *psComCtxDevVAddr);
-
-/*!
-*******************************************************************************
-
  @Function	RGXReadWithSP
 
  @Description
