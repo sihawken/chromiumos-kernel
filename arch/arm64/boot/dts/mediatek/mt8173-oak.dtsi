@@ -127,6 +127,13 @@
 		enable-gpios = <&pio6397 16 GPIO_ACTIVE_HIGH>;
 	};
 
+	rt5676_mclk: clock {
+		compatible = "gpio-gate-clock";
+		#clock-cells = <0>;
+		clock-frequency  = <12288000>;
+		enable-gpios = <&pio6397 17 GPIO_ACTIVE_HIGH>;
+	};
+
 	sdio_fixed_3v3: fixedregulator@0 {
 		compatible = "regulator-fixed";
 		regulator-name = "3V3";
@@ -237,6 +244,8 @@
 		interrupts = <2 IRQ_TYPE_EDGE_BOTH>;
 		pinctrl-names = "default";
 		pinctrl-0 = <&rt5676_irq>;
+		clocks = <&rt5676_mclk>;
+		clock-names = "mclk";
 	};
 };
 

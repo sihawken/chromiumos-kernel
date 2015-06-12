@@ -21,6 +21,7 @@
 #include <linux/spi/spi.h>
 #include <linux/firmware.h>
 #include <linux/property.h>
+#include <linux/clk.h>
 #include <sound/core.h>
 #include <sound/pcm.h>
 #include <sound/pcm_params.h>
@@ -4270,6 +4271,13 @@ static int rt5677_set_dai_sysclk(struct snd_soc_dai *dai,
 	if (freq == rt5677->sysclk && clk_id == rt5677->sysclk_src)
 		return 0;
 
+	/* FIXME: This seems more theoritical than anything: it never happens
+	 * in our setup */
+	if (clk_id == RT5677_SCLK_S_MCLK && !IS_ERR(rt5677->mclk)) {
+		freq = clk_round_rate(rt5677->mclk, freq);
+		clk_set_rate(rt5677->mclk, freq);
+	}
+
 	switch (clk_id) {
 	case RT5677_SCLK_S_MCLK:
 		reg_val |= RT5677_SCLK_SRC_MCLK;
@@ -4289,7 +4297,7 @@ static int rt5677_set_dai_sysclk(struct snd_soc_dai *dai,
 	rt5677->sysclk = freq;
 	rt5677->sysclk_src = clk_id;
 
-	dev_dbg(dai->dev, "Sysclk is %dHz and clock id is %d\n", freq, clk_id);
+	dev_info(dai->dev, "Sysclk is %dHz and clock id is %d\n", freq, clk_id);
 
 	return 0;
 }
@@ -4726,6 +4734,13 @@ static int rt5677_probe(struct snd_soc_codec *codec)
 	struct rt5677_priv *rt5677 = snd_soc_codec_get_drvdata(codec);
 	int i;
 
+	rt5677->mclk = devm_clk_get(codec->dev, "mclk");
+	if (PTR_ERR(rt5677->mclk) == -EPROBE_DEFER)
+		return -EPROBE_DEFER;
+
+	if (!IS_ERR(rt5677->mclk))
+		clk_prepare_enable(rt5677->mclk);
+
 	rt5677->codec = codec;
 
 	if (rt5677->pdata.dmic2_clk_pin == RT5677_DMIC_CLK2) {
@@ -4801,12 +4816,22 @@ static int rt5677_suspend(struct snd_soc_codec *codec)
 		gpiod_set_value_cansleep(rt5677->reset_pin, 1);
 	}
 
+	if (!IS_ERR(rt5677->mclk)) {
+		dev_info(codec->dev, "MCLK disable");
+		clk_disable_unprepare(rt5677->mclk);
+	}
+
 	return 0;
 }
 
 static int rt5677_resume(struct snd_soc_codec *codec)
 {
 	struct rt5677_priv *rt5677 = snd_soc_codec_get_drvdata(codec);
+
+	if (!IS_ERR(rt5677->mclk)) {
+		dev_info(codec->dev, "MCLK enable");
+		clk_prepare_enable(rt5677->mclk);
+	}
 
 	if (!rt5677->dsp_vad_en) {
 		gpiod_set_value_cansleep(rt5677->pow_ldo2, 1);

@@ -17,6 +17,10 @@ Required properties:
 
 Optional properties:
 
+- clocks: The phandle of the master clock to the CODEC
+
+- clock-names: Should be "mclk"
+
 - realtek,pow-ldo2-gpio : The GPIO that controls the CODEC's POW_LDO2 pin.
 - realtek,reset-gpio : The GPIO that controls the CODEC's RESET pin. Active low.
 
