@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b99c18d9_ad257db7",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-06-13T07:42:56Z",
+      "side": 1,
+      "message": "It is missing from the error path ... great find!\n\nHowever, it is actually in the normal cleanup path, albeit cryptically.",
+      "range": {
+        "startLine": 9,
+        "startChar": 38,
+        "endLine": 10,
+        "endChar": 59
+      },
+      "revId": "1c9cc8d6124e8e497b0c7b8917189f377e946e5a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "39b10858_513114f4",
+        "filename": "drivers/gpu/drm/bridge/dw_hdmi.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 2024,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-06-13T07:42:56Z",
+      "side": 1,
+      "message": "This is actually drm_mode_config_cleanup().\n\nSee drivers/gpu/drm/rockchip/dw_hdmi-rockchip.c:\n\nstatic struct drm_encoder_funcs dw_hdmi_rockchip_encoder_funcs \u003d {\n        .destroy \u003d drm_encoder_cleanup,\n};",
+      "range": {
+        "startLine": 2024,
+        "startChar": 0,
+        "endLine": 2024,
+        "endChar": 46
+      },
+      "revId": "1c9cc8d6124e8e497b0c7b8917189f377e946e5a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f9ba1036_2f44e918",
+        "filename": "drivers/gpu/drm/rockchip/dw_hdmi-rockchip.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 316,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-06-13T07:42:56Z",
+      "side": 1,
+      "message": "If you have time, this should be \"static const struct\"...",
+      "range": {
+        "startLine": 316,
+        "startChar": 0,
+        "endLine": 316,
+        "endChar": 13
+      },
+      "revId": "1c9cc8d6124e8e497b0c7b8917189f377e946e5a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f9ba1036_af4f393a",
+        "filename": "drivers/gpu/drm/rockchip/dw_hdmi-rockchip.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 394,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-06-13T07:42:56Z",
+      "side": 1,
+      "message": "nit: no blank line here to keep the error check right next to the function call.",
+      "revId": "1c9cc8d6124e8e497b0c7b8917189f377e946e5a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
