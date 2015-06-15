@@ -181,7 +181,7 @@ static int mtk_drm_crtc_update_sync(struct mtk_drm_crtc *mtk_crtc,
 		DRM_ERROR("Failed to create fence: %d.\n", ret);
 		goto err_mutex;
 	}
-	spin_lock_irqsave(&dev->event_lock, flags);
+	//spin_lock_irqsave(&dev->event_lock, flags);
 	mtk_crtc->pending_fence = fence;
 	drm_reservation_cb_init(&mtk_crtc->rcb, mtk_drm_crtc_update_cb,
 		mtk_crtc);
@@ -192,11 +192,11 @@ static int mtk_drm_crtc_update_sync(struct mtk_drm_crtc *mtk_crtc,
 	}
 	drm_reservation_cb_done(&mtk_crtc->rcb);
 	reservation_object_add_shared_fence(resv, mtk_crtc->pending_fence);
-	spin_unlock_irqrestore(&dev->event_lock, flags);
+	//spin_unlock_irqrestore(&dev->event_lock, flags);
 	ww_mutex_unlock(&resv->lock);
 	return 0;
 err_fence:
-	spin_unlock_irqrestore(&dev->event_lock, flags);
+	//spin_unlock_irqrestore(&dev->event_lock, flags);
 	fence_put(mtk_crtc->pending_fence);
 	mtk_crtc->pending_fence = NULL;
 err_mutex:
