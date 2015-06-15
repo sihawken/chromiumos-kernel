@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "39b10858_541aa277",
+        "filename": "Documentation/devicetree/bindings/thermal/tegra-dram-therm.txt",
+        "patchSetId": 4
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1000271
+      },
+      "writtenOn": "2015-06-15T09:03:33Z",
+      "side": 1,
+      "message": "Will fix this in a follow up patch. Thanks.",
+      "parentUuid": "f9ba1036_b214be00",
+      "range": {
+        "startLine": 5,
+        "startChar": 3,
+        "endLine": 5,
+        "endChar": 38
+      },
+      "revId": "a5a23e672b00315e08400926a3068e8b0f853287",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "19b8c43c_13794ea8",
         "filename": "drivers/thermal/tegra/tegra_dram_therm.c",
         "patchSetId": 4
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "19b8c43c_5310f604",
+        "filename": "drivers/thermal/tegra/tegra_dram_therm.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1000271
+      },
+      "writtenOn": "2015-06-15T09:03:33Z",
+      "side": 1,
+      "message": "Will fix this in a follow up patch. Thanks.",
+      "parentUuid": "19b8c43c_13794ea8",
+      "range": {
+        "startLine": 61,
+        "startChar": 10,
+        "endLine": 61,
+        "endChar": 25
+      },
+      "revId": "a5a23e672b00315e08400926a3068e8b0f853287",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b99c18d9_3013a666",
         "filename": "drivers/thermal/tegra/tegra_dram_therm.c",
         "patchSetId": 4
@@ -59,6 +107,30 @@
       "writtenOn": "2015-06-15T05:24:24Z",
       "side": 1,
       "message": "Probably should unregister the thermal sensor on failure.",
+      "range": {
+        "startLine": 122,
+        "startChar": 0,
+        "endLine": 123,
+        "endChar": 22
+      },
+      "revId": "a5a23e672b00315e08400926a3068e8b0f853287",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b99c18d9_73aff819",
+        "filename": "drivers/thermal/tegra/tegra_dram_therm.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1000271
+      },
+      "writtenOn": "2015-06-15T09:03:33Z",
+      "side": 1,
+      "message": "Will fix this in a follow up patch. Thanks.",
+      "parentUuid": "b99c18d9_3013a666",
       "range": {
         "startLine": 122,
         "startChar": 0,
