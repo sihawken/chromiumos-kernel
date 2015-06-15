@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5965dcc2_c3f8bc7a",
+        "filename": "include/linux/trusty/trusty.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2015-06-15T19:05:08Z",
+      "side": 1,
+      "message": "Since trusty is optional, you might need to define stubs when it\u0027s not configured, to avoid ifdefs in the code that wants to register these notifiers.",
+      "revId": "79c4e006e36f67e47fe72ddce6fbf9321ebbf319",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
