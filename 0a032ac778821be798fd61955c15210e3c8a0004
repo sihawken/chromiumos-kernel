@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "39b10858_b4aaeedd",
+        "filename": "drivers/trusty/Makefile",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1108834
+      },
+      "writtenOn": "2015-06-15T23:44:51Z",
+      "side": 1,
+      "message": "Why not just include the Kconfig and Makefile changes in the FIQ patch?",
+      "revId": "0a032ac778821be798fd61955c15210e3c8a0004",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
