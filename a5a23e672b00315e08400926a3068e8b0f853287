@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f9ba1036_b214be00",
+        "filename": "Documentation/devicetree/bindings/thermal/tegra-dram-therm.txt",
+        "patchSetId": 4
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-06-15T05:24:24Z",
+      "side": 1,
+      "message": "The EMC is really the thermal sensor in this case, not the DRAM-therm node.  I\u0027d argue that there\u0027s really no need to have a separate DARM thermal node, but I suppose this is fine for now...",
+      "range": {
+        "startLine": 5,
+        "startChar": 3,
+        "endLine": 5,
+        "endChar": 38
+      },
+      "revId": "a5a23e672b00315e08400926a3068e8b0f853287",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "19b8c43c_13794ea8",
+        "filename": "drivers/thermal/tegra/tegra_dram_therm.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-06-15T05:24:24Z",
+      "side": 1,
+      "message": "thermal_state should probably just be an unsigned long.",
+      "range": {
+        "startLine": 61,
+        "startChar": 10,
+        "endLine": 61,
+        "endChar": 25
+      },
+      "revId": "a5a23e672b00315e08400926a3068e8b0f853287",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b99c18d9_3013a666",
+        "filename": "drivers/thermal/tegra/tegra_dram_therm.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-06-15T05:24:24Z",
+      "side": 1,
+      "message": "Probably should unregister the thermal sensor on failure.",
+      "range": {
+        "startLine": 122,
+        "startChar": 0,
+        "endLine": 123,
+        "endChar": 22
+      },
+      "revId": "a5a23e672b00315e08400926a3068e8b0f853287",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
