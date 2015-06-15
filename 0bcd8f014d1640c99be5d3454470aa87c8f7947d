@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "99abd4ef_12d82ce7",
+        "filename": "drivers/trusty/trusty-irq.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1108834
+      },
+      "writtenOn": "2015-06-15T20:42:11Z",
+      "side": 1,
+      "message": "Most of the other occurrences log __func__, why is this (and the next check for disabled) different?",
+      "revId": "0bcd8f014d1640c99be5d3454470aa87c8f7947d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "19b8c43c_d68054d1",
+        "filename": "drivers/trusty/trusty-irq.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 449,
+      "author": {
+        "id": 1108834
+      },
+      "writtenOn": "2015-06-15T20:42:11Z",
+      "side": 1,
+      "message": "Nit: log doesn\u0027t match function name called.",
+      "revId": "0bcd8f014d1640c99be5d3454470aa87c8f7947d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "99abd4ef_12066cd1",
+        "filename": "drivers/trusty/trusty-irq.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 454,
+      "author": {
+        "id": 1108834
+      },
+      "writtenOn": "2015-06-15T20:42:11Z",
+      "side": 1,
+      "message": "Log doesn\u0027t match failing code.",
+      "revId": "0bcd8f014d1640c99be5d3454470aa87c8f7947d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
