@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "19b8c43c_3309f2e3",
+        "filename": "drivers/memory/tegra/tegra210-emc.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1786,
+      "author": {
+        "id": 1000271
+      },
+      "writtenOn": "2015-06-15T09:01:29Z",
+      "side": 1,
+      "message": "Will fix this in a follow up patch. Thanks.",
+      "parentUuid": "39b10858_71c9b8b8",
+      "range": {
+        "startLine": 1785,
+        "startChar": 0,
+        "endLine": 1786,
+        "endChar": 63
+      },
+      "revId": "f9087eeaf989566b830951b229c4c89a959fb488",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b99c18d9_90037a15",
         "filename": "drivers/memory/tegra/tegra210-emc.c",
         "patchSetId": 3
@@ -36,6 +60,30 @@
       "writtenOn": "2015-06-15T05:14:47Z",
       "side": 1,
       "message": "Is this right?  Is this what the firmware sets the emc clock to on resume?",
+      "range": {
+        "startLine": 1881,
+        "startChar": 33,
+        "endLine": 1881,
+        "endChar": 43
+      },
+      "revId": "f9087eeaf989566b830951b229c4c89a959fb488",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f9ba1036_35cb9895",
+        "filename": "drivers/memory/tegra/tegra210-emc.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1881,
+      "author": {
+        "id": 1000271
+      },
+      "writtenOn": "2015-06-15T09:01:29Z",
+      "side": 1,
+      "message": "The rate is for ensuring the stability after resume.",
+      "parentUuid": "b99c18d9_90037a15",
       "range": {
         "startLine": 1881,
         "startChar": 33,
