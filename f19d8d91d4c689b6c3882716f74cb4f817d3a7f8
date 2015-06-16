@@ -22,6 +22,30 @@
       "revId": "f19d8d91d4c689b6c3882716f74cb4f817d3a7f8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b99c18d9_22a354ff",
+        "filename": "drivers/i2c/busses/i2c-tegra-vi.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 838,
+      "author": {
+        "id": 1000315
+      },
+      "writtenOn": "2015-06-16T16:45:05Z",
+      "side": 1,
+      "message": "Ah, right.  For some stupid reason, I didn\u0027t think i2c_dev-\u003eirq was valid until after devm_request_irq().  Nevermind then.",
+      "parentUuid": "39b10858_d7385400",
+      "range": {
+        "startLine": 838,
+        "startChar": 0,
+        "endLine": 838,
+        "endChar": 0
+      },
+      "revId": "f19d8d91d4c689b6c3882716f74cb4f817d3a7f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
