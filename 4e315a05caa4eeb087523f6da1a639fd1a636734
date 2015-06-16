@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "b99c18d9_1c37a1ec",
+        "filename": "drivers/i2c/busses/i2c-tegra-vi.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 840,
+      "author": {
+        "id": 1119859
+      },
+      "writtenOn": "2015-06-16T04:26:40Z",
+      "side": 1,
+      "message": "Ok. I will fix it in next patchset.",
+      "parentUuid": "19b8c43c_191def97",
+      "range": {
+        "startLine": 833,
+        "startChar": 1,
+        "endLine": 840,
+        "endChar": 55
+      },
+      "revId": "4e315a05caa4eeb087523f6da1a639fd1a636734",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "39b10858_f4591688",
         "filename": "drivers/i2c/busses/i2c-tegra-vi.c",
         "patchSetId": 2
@@ -36,6 +60,30 @@
       "writtenOn": "2015-06-16T01:46:38Z",
       "side": 1,
       "message": "Was this left over from some debug?",
+      "range": {
+        "startLine": 869,
+        "startChar": 0,
+        "endLine": 869,
+        "endChar": 41
+      },
+      "revId": "4e315a05caa4eeb087523f6da1a639fd1a636734",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "19b8c43c_f9490b36",
+        "filename": "drivers/i2c/busses/i2c-tegra-vi.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 869,
+      "author": {
+        "id": 1119859
+      },
+      "writtenOn": "2015-06-16T04:26:40Z",
+      "side": 1,
+      "message": "Good catch. Will remove it in next patchset.",
+      "parentUuid": "39b10858_f4591688",
       "range": {
         "startLine": 869,
         "startChar": 0,
