@@ -48,6 +48,18 @@ enum tpm_duration {
 #define TPM_MAX_PROTECTED_ORDINAL 12
 #define TPM_PROTECTED_ORDINAL_MASK 0xFF
 
+#define TPM_INTERNAL_RESULT_SIZE 200
+#define TPM_TAG_RQU_COMMAND cpu_to_be16(193)
+
+#define TPM_ORD_GET_CAP 101
+#define TPM_ORD_GET_RANDOM 70
+#define TPM_ORD_EXTEND 0x14
+#define TSC_ORD_PHYSICALPRESENCE 0x4000000A
+#define TPM_ORD_PHYSICALENABLE 0x6F
+#define TPM_ORD_PHYSICALDISABLE 0x70
+#define TPM_ORD_SELFTESTFULL 0x50
+#define TPM_ORD_SAVESTATE 152
+
 /*
  * Bug workaround - some TPM's don't flush the most
  * recently changed pcr on suspend, so force the flush
@@ -355,6 +367,59 @@ static void set_needs_resume(struct tpm_chip *chip)
 	mutex_unlock(&chip->resume_mutex);
 }
 
+/* On some TPMs, after a command which changes the volatile state, performing a
+ * Savestate operation within 4 seconds avoids throttling delays.
+ *
+ * The delay has to be less than 5s.
+ */
+#define SAVESTATE_DELAY (4 * HZ)
+
+static void savestate_work(struct work_struct *work);
+
+/* Schedule a savestate command if it might prevent delays at suspend.
+ *
+ * By saving the state proactively we avoid possible delays at suspend time
+ * when the TPM may throttle the savestate command to protect the nvram.  (Of
+ * course we also introduce spurious savestates which increase the nvram wear
+ * :P)
+ */
+static void schedule_savestate(struct tpm_chip *chip, u32 ordinal)
+{
+	/* This is a check for commands that may change the volatile flags or
+	 * other volatile state.  It is both incomplete and has extraneous
+	 * entries (1. some of the commands are unlikely to ever been sent at
+	 * user level, and 2. conservatively we include some commands which
+	 * don't necessarily ever change the volatile state).  Neither of these
+	 * properties should cause serious problems, but we may have to add
+	 * more commands as we find them.
+	 */
+	dev_info(chip->dev, "tpm: scheduling savestate for %d\n", ordinal);
+	if (ordinal == TPM_ORD_EXTEND ||
+	    ordinal == TPM_ORD_SELFTESTFULL ||   /* for testing */
+	    ordinal == TSC_ORD_PHYSICALPRESENCE ||
+	    ordinal == TPM_ORD_PHYSICALENABLE ||
+	    ordinal == TPM_ORD_PHYSICALDISABLE) {
+		/* This is expected to NOT happen in most boot sessions, so the
+		 * workqueue (and associated thread) is created here instead of
+		 * tpm_register_hardware.  We could use one of the system
+		 * queues, but the delayed savestate command could take
+		 * several seconds to complete, and delayed callbacks are
+		 * single-threaded, so we leave those queues alone.
+		 */
+		if (!chip->savestate_wq) {
+			chip->savestate_wq =
+				alloc_workqueue("tpm_savestate", 0, 0);
+			INIT_DELAYED_WORK(&chip->savestate_work,
+					  savestate_work);
+		}
+		dev_info(chip->dev, "tpm: queueing delayed savestate\n");
+		cancel_delayed_work(&chip->savestate_work);
+		queue_delayed_work(chip->savestate_wq,
+				   &chip->savestate_work,
+				   SAVESTATE_DELAY);
+	}
+}
+
 /* The maximum time in milliseconds that the TPM self test will take to
  * complete.  TODO(semenzato): 1s should be plenty for all TPMs, but how can we
  * ensure it?
@@ -543,9 +608,12 @@ static ssize_t tpm_transmit(struct tpm_chip *chip, const char *buf,
 	if (chip->cpend_flag_set_cb && (tag == 0xc2 || tag == 0xc3))
 		tpm_set_cpend_flag(chip);
 
+	/* Conservatively assume the TPM state has changed. */
+	if (ordinal != TPM_ORD_SAVESTATE)
+		chip->state_was_saved = 0;
+
 	if ((rc = chip->vendor.send(chip, (u8 *) buf, count)) < 0) {
-		dev_err(chip->dev,
-			"tpm_transmit: tpm_send: error %zd\n", rc);
+		dev_err(chip->dev, "tpm_transmit: tpm_send: error %zd\n", rc);
 		goto out;
 	}
 
@@ -585,6 +653,10 @@ out:
 	mutex_unlock(&chip->tpm_mutex);
 	dev_info(chip->dev, "command 0x%x (size %d) returned code 0x%x\n",
 		 ordinal, count, be32_to_cpu(*((__be32 *) (buf + 6))));
+
+	if (rc >= 0)
+		schedule_savestate(chip, ordinal);
+
 	return rc;
 }
 
@@ -998,7 +1070,7 @@ int tpm_do_selftest(struct tpm_chip *chip)
 	struct tpm_cmd_t cmd;
 
 	duration = tpm_calc_ordinal_duration(chip,
-	                                     TPM_ORD_CONTINUE_SELFTEST);
+					     TPM_ORD_CONTINUE_SELFTEST);
 
 	loops = jiffies_to_msecs(duration) / delay_msec;
 
@@ -1440,6 +1512,11 @@ void tpm_remove_hardware(struct device *dev)
 	tpm_remove_ppi(&dev->kobj);
 	tpm_bios_log_teardown(chip->bios_dir);
 
+	if (chip->savestate_wq) {
+		cancel_delayed_work(&chip->savestate_work);
+		destroy_workqueue(chip->savestate_wq);
+	}
+
 	/* write it this way to be explicit (chip->dev == dev) */
 	put_device(chip->dev);
 }
@@ -1455,6 +1532,67 @@ static struct tpm_input_header savestate_header = {
 };
 
 /*
+ * Send the savestate command, trying multiple times if necessary.
+ */
+int tpm_savestate(struct tpm_chip *chip)
+{
+	struct tpm_cmd_t cmd;
+	int rc, try;
+
+	if (chip->state_was_saved)
+		/* In theory we could return 0 here, but on some TPMs it is
+		 * critical that we proceed instead because the command could
+		 * have the side-effect of decreasing DA counters if enough
+		 * time has elapsed.  (Some other command might too but it is a
+		 * royal pain to find that out for sure.)
+		 */
+		dev_info(chip->dev, "calling savestate conservatively\n");
+
+	for (try = 0; try < TPM_RETRY; try++) {
+		cmd.header.in = savestate_header;
+		rc = transmit_cmd(chip, &cmd, SAVESTATE_RESULT_SIZE,
+				  "attempting savestate");
+
+		/*
+		 * If the TPM indicates that it is too busy to respond to
+		 * this command then retry before giving up.  It can take
+		 * several seconds for this TPM to be ready.
+		 *
+		 * This can happen if the TPM has already been sent the
+		 * SaveState command before the driver has loaded.  TCG 1.2
+		 * specification states that any communication after SaveState
+		 * may cause the TPM to invalidate previously saved state.
+		 */
+		if (rc != TPM_WARN_RETRY)
+			break;
+		msleep(TPM_TIMEOUT_RETRY);
+	}
+
+	dev_info(chip->dev, "tpm savestate: result %d\n", rc);
+	if (rc == 0) {
+		chip->state_was_saved = 1;
+		if (try > 0)
+			dev_warn(chip->dev, "TPM savestate: %d retries\n", try);
+	}
+
+	return rc;
+}
+
+static void savestate_work(struct work_struct *work)
+{
+	struct delayed_work *dwork;
+	struct tpm_chip *chip;
+	int rc;
+
+	dwork = container_of(work, struct delayed_work, work);
+	chip = container_of(dwork, struct tpm_chip, savestate_work);
+	dev_info(chip->dev, "tpm: executing delayed savestate\n");
+	rc = tpm_savestate(chip);
+	if (rc)
+		dev_err(chip->dev, "Error (%d) in savestate_work\n", rc);
+}
+
+/*
  * We are about to suspend. Save the TPM state
  * so that it can be restored.
  */
@@ -1462,7 +1600,7 @@ int tpm_pm_suspend(struct device *dev)
 {
 	struct tpm_chip *chip = dev_get_drvdata(dev);
 	struct tpm_cmd_t cmd;
-	int rc, try;
+	int rc;
 
 	u8 dummy_hash[TPM_DIGEST_SIZE] = { 0 };
 
@@ -1480,31 +1618,10 @@ int tpm_pm_suspend(struct device *dev)
 	}
 
 	/* now do the actual savestate */
-	for (try = 0; try < TPM_RETRY; try++) {
-		cmd.header.in = savestate_header;
-		rc = transmit_cmd(chip, &cmd, SAVESTATE_RESULT_SIZE, NULL);
-
-		/*
-		 * If the TPM indicates that it is too busy to respond to
-		 * this command then retry before giving up.  It can take
-		 * several seconds for this TPM to be ready.
-		 *
-		 * This can happen if the TPM has already been sent the
-		 * SaveState command before the driver has loaded.  TCG 1.2
-		 * specification states that any communication after SaveState
-		 * may cause the TPM to invalidate previously saved state.
-		 */
-		if (rc != TPM_WARN_RETRY)
-			break;
-		msleep(TPM_TIMEOUT_RETRY);
-	}
-
+	rc = tpm_savestate(chip);
 	if (rc)
 		dev_err(chip->dev,
-			"Error (%d) sending savestate before suspend\n", rc);
-	else if (try > 0)
-		dev_warn(chip->dev, "TPM savestate took %dms\n",
-			 try * TPM_TIMEOUT_RETRY);
+			"Error (%d) sending savestate at suspend\n", rc);
 
 	return rc;
 }
@@ -1670,7 +1787,6 @@ struct tpm_chip *tpm_register_hardware(struct device *dev,
 	INIT_LIST_HEAD(&chip->list);
 
 	INIT_WORK(&chip->work, timeout_work);
-
 	setup_timer(&chip->user_read_timer, user_reader_timeout,
 			(unsigned long)chip);
 
@@ -1729,6 +1845,12 @@ struct tpm_chip *tpm_register_hardware(struct device *dev,
 	chip->shutdown_nb.notifier_call = tpm_shutdown_notify;
 	dev_info(chip->dev, "registering reboot notifier [gentle shutdown]\n");
 	register_reboot_notifier(&chip->shutdown_nb);
+
+	/* The firmware most certainly has changed the volatile flags (locking
+	 * physical presence, for instance) so we do Savestate proactively, to
+	 * minimize suspend delays due to savestate throttling.
+	 */
+	tpm_savestate(chip);
 
 	return chip;
 
