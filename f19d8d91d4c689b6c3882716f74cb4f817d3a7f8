@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "39b10858_d7385400",
+        "filename": "drivers/i2c/busses/i2c-tegra-vi.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 838,
+      "author": {
+        "id": 1119859
+      },
+      "writtenOn": "2015-06-16T04:44:31Z",
+      "side": 1,
+      "message": "Andrew, per your comment in patchset 2. i2c_dev-irq did get initialized at line 740 and 775.",
+      "range": {
+        "startLine": 838,
+        "startChar": 0,
+        "endLine": 838,
+        "endChar": 0
+      },
+      "revId": "f19d8d91d4c689b6c3882716f74cb4f817d3a7f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
