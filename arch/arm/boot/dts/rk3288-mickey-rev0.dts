@@ -40,6 +40,10 @@
 	status = "disabled";
 };
 
+&pmu {
+	holding-24m-osc;
+};
+
 &rk808 {
 	/delete-property/ vcc6-supply;
 	/delete-property/ vcc12-supply;

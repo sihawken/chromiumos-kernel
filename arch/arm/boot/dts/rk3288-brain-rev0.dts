@@ -66,6 +66,10 @@
 	};
 };
 
+&pmu {
+	holding-24m-osc;
+};
+
 &rk808 {
 	/delete-property/ vcc6-supply;
 
