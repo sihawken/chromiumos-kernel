@@ -126,3 +126,7 @@
 		};
 	};
 };
+
+&usbphy {
+       status = "okay";
+};

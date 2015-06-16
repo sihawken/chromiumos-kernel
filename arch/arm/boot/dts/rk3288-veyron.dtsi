@@ -595,10 +595,6 @@
 	};
 };
 
-&usbphy {
-	status = "okay";
-};
-
 &usb_host0_ehci {
 	status = "okay";
 	needs-reset-on-resume;
