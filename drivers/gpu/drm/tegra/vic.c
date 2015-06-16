@@ -32,6 +32,9 @@
 #define NVA0B6_VIDEO_COMPOSITOR_SET_FCE_UCODE_SIZE	0x0000071C
 #define NVA0B6_VIDEO_COMPOSITOR_SET_FCE_UCODE_OFFSET	0x0000072C
 
+/* Used in the vic firmware binary to indicate that there is no FCE. */
+#define FALCON_FW_FCE_ABSENT			0xa5a5a5a5
+
 struct vic_config {
 	const char *ucode_name;
 	u32 class_id;
@@ -196,10 +199,21 @@ static int vic_open_channel(struct tegra_drm_client *client,
 {
 	struct vic *vic = to_vic(client);
 	int err;
+	struct falcon_ucode_v1 ucode;
 
 	err = falcon_boot(&vic->falcon, vic->config->ucode_name);
 	if (err)
 		return err;
+
+	ucode.bin_header = (struct falcon_ucode_bin_header_v1 *)vic->falcon.ucode_vaddr;
+	if (ucode.bin_header->fce_bin_header_offset != FALCON_FW_FCE_ABSENT ){
+		ucode.fce_header = (struct falcon_ucode_fce_header_v1 *)
+			(((void *)vic->falcon.ucode_vaddr) +
+			 ucode.bin_header->fce_bin_header_offset);
+		vic->falcon.fce.size = ucode.fce_header->fce_ucode_size;
+		vic->falcon.fce.data_offset =
+			ucode.bin_header->fce_bin_data_offset;
+	}
 
 	vic_finalize_poweron(vic);
 
