@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "19b8c43c_191def97",
+        "filename": "drivers/i2c/busses/i2c-tegra-vi.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 840,
+      "author": {
+        "id": 1000315
+      },
+      "writtenOn": "2015-06-16T01:46:38Z",
+      "side": 1,
+      "message": "i2c_dev-\u003eirq is uninitialized at the point we call tegra_vi_i2c_init().  Although in this case tegra_vi_i2c_init() won\u0027t do the enable_irq() because i2c_dev-\u003eirq_disabled is 0, maybe it\u0027s better anyway to request the irq prior to calling tegra_vi_i2c_init().",
+      "range": {
+        "startLine": 833,
+        "startChar": 1,
+        "endLine": 840,
+        "endChar": 55
+      },
+      "revId": "4e315a05caa4eeb087523f6da1a639fd1a636734",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "39b10858_f4591688",
+        "filename": "drivers/i2c/busses/i2c-tegra-vi.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 869,
+      "author": {
+        "id": 1000315
+      },
+      "writtenOn": "2015-06-16T01:46:38Z",
+      "side": 1,
+      "message": "Was this left over from some debug?",
+      "range": {
+        "startLine": 869,
+        "startChar": 0,
+        "endLine": 869,
+        "endChar": 41
+      },
+      "revId": "4e315a05caa4eeb087523f6da1a639fd1a636734",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
