@@ -85,9 +85,7 @@ static void crtc_ext_power_on(struct crtc_ext_context *ctx)
 {
 	int ret;
 
-	ret = pm_runtime_get_sync(ctx->ddp_dev);
-	if (ret < 0)
-		DRM_ERROR("failed to get_sync(%d)\n", ret);
+	DRM_INFO("crtc_ext_power_on\n");
 
 	ret = clk_prepare_enable(ctx->ovl1_disp_clk);
 	if (ret != 0)
@@ -108,7 +106,6 @@ static void crtc_ext_power_on(struct crtc_ext_context *ctx)
 
 static void crtc_ext_power_off(struct crtc_ext_context *ctx)
 {
-	pm_runtime_put_sync(ctx->ddp_dev);
 	clk_disable(ctx->ovl1_disp_clk);
 	clk_unprepare(ctx->ovl1_disp_clk);
 
@@ -120,18 +117,39 @@ static void crtc_ext_power_off(struct crtc_ext_context *ctx)
 
 	clk_disable(ctx->gamma_disp_clk);
 	clk_unprepare(ctx->gamma_disp_clk);
+
+	DRM_INFO("crtc_ext_power_off\n");
+}
+
+void crtc_ext_hw_init(struct crtc_ext_context *ctx)
+{
+	DRM_INFO("crtc_ext_hw_init\n");
+	crtc_ext_power_on(ctx);
+
+	DRM_INFO("mediatek_ddp_ext_path_setup\n");
+	ext_disp_path_setup(ctx->ddp_dev);
+
+	DRM_INFO("ext_disp_path_power_on\n");
+	ext_disp_path_power_on(ctx->ovl1_regs, ctx->rdma1_regs,
+			ctx->color1_regs);
+}
+
+void crtc_ext_hw_fini(struct crtc_ext_context *ctx)
+{
+	DRM_INFO("crtc_ext_hw_fini\n");
+	crtc_ext_power_off(ctx);
 }
 
 static void crtc_ext_dpms(struct mtk_drm_crtc *crtc, int mode)
 {
 	switch (mode) {
 	case DRM_MODE_DPMS_ON:
-		crtc_ext_power_on(crtc->ctx);
+		crtc_ext_hw_init(crtc->ctx);
 		break;
 	case DRM_MODE_DPMS_STANDBY:
 	case DRM_MODE_DPMS_SUSPEND:
 	case DRM_MODE_DPMS_OFF:
-		crtc_ext_power_off(crtc->ctx);
+		crtc_ext_hw_fini(crtc->ctx);
 		break;
 	default:
 		DRM_DEBUG_KMS("unspecified mode %d\n", mode);
@@ -292,16 +310,7 @@ static int crtc_ext_bind(struct device *dev, struct device *master, void *data)
 		return PTR_ERR(ctx->crtc);
 	}
 
-	DRM_INFO("DispClockOn ext\n");
-	mediatek_ddp_clock_on(ctx->ddp_dev);
-	crtc_ext_power_on(ctx);
-
-	DRM_INFO("ExtDispPathSetup\n");
-	ext_disp_path_setup(ctx->ddp_dev);
-
-	DRM_INFO("ExtDispPathPowerOn\n");
-	ext_disp_path_power_on(ctx->ovl1_regs, ctx->rdma1_regs,
-		ctx->color1_regs);
+	crtc_ext_hw_init(ctx);
 
 	return 0;
 

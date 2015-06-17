@@ -22,6 +22,8 @@ struct mediatek_drm_crtc_ops {
 	void (*dpms)(struct mtk_drm_crtc *crtc, int mode);
 	int (*enable_vblank)(struct mtk_drm_crtc *crtc);
 	void (*disable_vblank)(struct mtk_drm_crtc *crtc);
+	void (*mode_set)(struct mtk_drm_crtc *crtc,
+			struct drm_display_mode *mode);
 	void (*ovl_layer_addr)(struct mtk_drm_crtc *crtc,
 		dma_addr_t addr);
 	void (*ovl_layer_config)(struct mtk_drm_crtc *crtc,
@@ -52,6 +54,7 @@ struct mtk_drm_crtc {
 	struct drm_pending_vblank_event	*event;
 	struct mtk_drm_gem_obj *flip_obj;
 	const struct mediatek_drm_crtc_ops	*ops;
+	int				dpms;
 	void				*ctx;
 
 	unsigned fence_context;
