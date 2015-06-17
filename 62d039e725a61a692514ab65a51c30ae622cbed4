@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b99c18d9_ec2adeb3",
+        "filename": "drivers/trusty/trusty.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1108834
+      },
+      "writtenOn": "2015-06-17T04:39:54Z",
+      "side": 1,
+      "message": "The scope at which the notifier is called (up to 5 tries between sleeps) feels a bit odd, but I guess wrapping the inner smc() call is too expensive?",
+      "revId": "62d039e725a61a692514ab65a51c30ae622cbed4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
