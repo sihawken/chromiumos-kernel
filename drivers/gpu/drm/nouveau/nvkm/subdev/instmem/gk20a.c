@@ -197,6 +197,7 @@ gk20a_instobj_dtor_iommu(struct gk20a_instobj_priv *_node)
 	/* clear IOMMU translation bit to unmap pages */
 	r->offset &= ~BIT(priv->iommu_addr_bit - priv->iommu_pgshift);
 
+	mutex_lock(priv->mm_mutex);
 	/* Unmap pages from GPU address space and free them */
 	for (i = 0; i < _node->mem->size; i++) {
 		iommu_unmap(priv->domain,
@@ -205,7 +206,6 @@ gk20a_instobj_dtor_iommu(struct gk20a_instobj_priv *_node)
 	}
 
 	/* Release area from GPU address space */
-	mutex_lock(priv->mm_mutex);
 	nvkm_mm_free(priv->mm, &r);
 	mutex_unlock(priv->mm_mutex);
 }
@@ -299,8 +299,8 @@ gk20a_instobj_ctor_iommu(struct nvkm_object *parent, struct nvkm_object *engine,
 	/* Reserve area from GPU address space */
 	ret = nvkm_mm_head(priv->mm, 0, 1, npages, npages,
 			   align >> priv->iommu_pgshift, &r);
-	mutex_unlock(priv->mm_mutex);
 	if (ret) {
+		mutex_unlock(priv->mm_mutex);
 		nv_error(priv, "virtual space is full!\n");
 		goto free_pages;
 	}
@@ -319,9 +319,11 @@ gk20a_instobj_ctor_iommu(struct nvkm_object *parent, struct nvkm_object *engine,
 				offset -= PAGE_SIZE;
 				iommu_unmap(priv->domain, offset, PAGE_SIZE);
 			}
+			mutex_unlock(priv->mm_mutex);
 			goto release_area;
 		}
 	}
+	mutex_unlock(priv->mm_mutex);
 
 	/*
 	 * The iommu_addr_bit tells that an address is to be resolved through
