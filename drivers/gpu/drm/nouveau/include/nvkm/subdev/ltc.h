@@ -17,6 +17,9 @@ struct nvkm_ltc {
 	int zbc_max;
 	int (*zbc_color_get)(struct nvkm_ltc *, int index, const u32[4]);
 	int (*zbc_depth_get)(struct nvkm_ltc *, int index, const u32);
+
+	void (*invalidate)(struct nvkm_ltc *);
+	void (*flush)(struct nvkm_ltc *);
 };
 
 static inline struct nvkm_ltc *

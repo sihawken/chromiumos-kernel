@@ -26,6 +26,8 @@
 #include <subdev/fb.h>
 #include <subdev/timer.h>
 
+#include <core/device.h>
+
 static void
 gm107_ltc_cbc_clear(struct nvkm_ltc_priv *priv, u32 start, u32 limit)
 {
@@ -71,6 +73,34 @@ gm107_ltc_lts_isr(struct nvkm_ltc_priv *priv, int ltc, int lts)
 		nv_info(priv, "LTC%d_LTS%d: 0x%08x\n", ltc, lts, stat);
 		nv_wr32(priv, base + 0x00c, stat);
 	}
+}
+
+static void
+gm107_ltc_invalidate(struct nvkm_ltc_priv *ltc)
+{
+	struct nvkm_device *device = nv_device(ltc->base.base.object.parent);
+
+	spin_lock(&ltc->maint_op_lock);
+
+	nv_wr32(device, 0x70004, 0x00000001);
+	if (!nv_wait(device, 0x70004, 0x00000003, 0x00000000))
+		nv_warn(device, "L2 invalidate timeout\n");
+
+	spin_unlock(&ltc->maint_op_lock);
+}
+
+static void
+gm107_ltc_flush(struct nvkm_ltc_priv *ltc)
+{
+	struct nvkm_device *device = nv_device(ltc->base.base.object.parent);
+
+	spin_lock(&ltc->maint_op_lock);
+
+	nv_wr32(device, 0x70010, 0x00000001);
+	if (!nv_wait(device, 0x70010, 0x00000003, 0x00000000))
+		nv_warn(device, "L2 flush timeout\n");
+
+	spin_unlock(&ltc->maint_op_lock);
 }
 
 static void
@@ -150,4 +180,6 @@ gm107_ltc_oclass = &(struct nvkm_ltc_impl) {
 	.zbc = 16,
 	.zbc_clear_color = gm107_ltc_zbc_clear_color,
 	.zbc_clear_depth = gm107_ltc_zbc_clear_depth,
+	.invalidate = gm107_ltc_invalidate,
+	.flush = gm107_ltc_flush,
 }.base;

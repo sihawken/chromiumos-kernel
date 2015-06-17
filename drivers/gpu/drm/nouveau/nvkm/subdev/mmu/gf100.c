@@ -27,6 +27,7 @@
 #include <subdev/ltc.h>
 #include <subdev/timer.h>
 
+#include <core/device.h>
 #include <core/gpuobj.h>
 
 #include "gf100.h"
@@ -114,9 +115,12 @@ void
 gf100_vm_map_sg(struct nvkm_vma *vma, struct nvkm_gpuobj *pgt,
 		struct nvkm_mem *mem, u32 pte, u32 cnt, dma_addr_t *list)
 {
-	u32 target = (vma->access & NV_MEM_ACCESS_NOSNOOP) ? 7 : 5;
+	u32 target = (vma->access & NV_MEM_ACCESS_NOSNOOP) ? 6 : 4;
 	/* compressed storage types are invalid for system memory */
 	u32 memtype = vma->vm->mmu->storage_type_map[mem->memtype & 0xff];
+
+	if (!mem->cached)
+		target |= 1;
 
 	pte <<= 3;
 	while (cnt--) {

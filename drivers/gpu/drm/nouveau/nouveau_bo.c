@@ -30,6 +30,8 @@
 #include <linux/dma-mapping.h>
 #include <linux/swiotlb.h>
 
+#include <subdev/ltc.h>
+
 #include "nouveau_drm.h"
 #include "nouveau_dma.h"
 #include "nouveau_fence.h"
@@ -455,6 +457,29 @@ nouveau_bo_unmap(struct nouveau_bo *nvbo)
 		ttm_bo_kunmap(&nvbo->kmap);
 }
 
+void nouveau_l2_invalidate(struct nouveau_drm *drm)
+{
+	struct nvkm_ltc *ltc = nvkm_ltc(nvxx_device(&drm->device));
+
+	if (ltc->invalidate)
+		ltc->invalidate(ltc);
+}
+
+static void nouveau_l2_flush(struct nouveau_drm *drm)
+{
+	struct nvkm_ltc *ltc = nvkm_ltc(nvxx_device(&drm->device));
+
+	if (ltc->flush)
+		ltc->flush(ltc);
+}
+
+static void nouveau_bo_l2_flush(struct nouveau_bo *nvbo)
+{
+	struct ttm_tt *ttm = nvbo->bo.ttm;
+
+	nouveau_l2_flush(nouveau_bdev(ttm->bdev));
+}
+
 void
 nouveau_bo_sync_for_device(struct nouveau_bo *nvbo)
 {
@@ -483,11 +508,13 @@ nouveau_bo_sync_for_cpu(struct nouveau_bo *nvbo)
 	struct ttm_dma_tt *ttm_dma = (struct ttm_dma_tt *)nvbo->bo.ttm;
 	int i;
 
-	if (!ttm_dma)
-		return;
-
 	/* Don't waste time looping if the object is coherent */
 	if (nvbo->force_coherent)
+		return;
+
+	nouveau_bo_l2_flush(nvbo);
+
+	if (!ttm_dma)
 		return;
 
 	for (i = 0; i < ttm_dma->ttm.num_pages; i++)

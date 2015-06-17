@@ -1,5 +1,7 @@
 #ifndef __NVKM_LTC_PRIV_H__
 #define __NVKM_LTC_PRIV_H__
+#include <linux/spinlock.h>
+
 #include <subdev/ltc.h>
 
 #include <core/mm.h>
@@ -17,6 +19,8 @@ struct nvkm_ltc_priv {
 
 	u32 zbc_color[NVKM_LTC_MAX_ZBC_CNT][4];
 	u32 zbc_depth[NVKM_LTC_MAX_ZBC_CNT];
+
+	spinlock_t maint_op_lock;
 };
 
 #define nvkm_ltc_create(p,e,o,d)                                               \
@@ -59,6 +63,9 @@ struct nvkm_ltc_impl {
 	int zbc;
 	void (*zbc_clear_color)(struct nvkm_ltc_priv *, int, const u32[4]);
 	void (*zbc_clear_depth)(struct nvkm_ltc_priv *, int, const u32);
+
+	void (*invalidate)(struct nvkm_ltc_priv *);
+	void (*flush)(struct nvkm_ltc_priv *);
 };
 
 void gf100_ltc_intr(struct nvkm_subdev *);
