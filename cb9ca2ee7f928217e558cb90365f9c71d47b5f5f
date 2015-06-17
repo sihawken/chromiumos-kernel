@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7e19a671_9317dc76",
+        "filename": "drivers/trusty/Kconfig",
+        "patchSetId": 1
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1109104
+      },
+      "writtenOn": "2015-06-17T23:07:44Z",
+      "side": 1,
+      "message": "This should have additional details about what the option is for.",
+      "revId": "cb9ca2ee7f928217e558cb90365f9c71d47b5f5f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "be1f9e53_75df884d",
+        "filename": "drivers/trusty/trusty-log.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1109104
+      },
+      "writtenOn": "2015-06-17T23:07:44Z",
+      "side": 1,
+      "message": "Some high level documentation on the operation of the ring buffer would be useful so that it doesn\u0027t need to be inferred from the few comments sprinkled here and also looking at the code in the actual trusty project.",
+      "revId": "cb9ca2ee7f928217e558cb90365f9c71d47b5f5f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9e1e5a58_d4e53ccb",
+        "filename": "drivers/trusty/trusty-log.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1109104
+      },
+      "writtenOn": "2015-06-17T23:07:44Z",
+      "side": 1,
+      "message": "In particular, figuring out the value of sz and verifying that this was doing the right thing was non-obvious.  To confirm my reading of the code was correct: the kernel is allocating a log of 2 * PAGE_SIZE, but trusty is only going to end up using PAGE_SIZE for actual log data, with the log_rb structure members and wasted space using the rest of it?  Why wasn\u0027t sz set to be (TRUSTY_LOG_SIZE - sizeof(log_rb)) with different logic to handle the wrap around?",
+      "revId": "cb9ca2ee7f928217e558cb90365f9c71d47b5f5f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
