@@ -16,6 +16,24 @@
       "revId": "62d039e725a61a692514ab65a51c30ae622cbed4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "393668c8_29cecdd2",
+        "filename": "drivers/trusty/trusty.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1130769
+      },
+      "writtenOn": "2015-06-17T19:07:08Z",
+      "side": 1,
+      "message": "The notifiers need to be called with irqs disabled. The loop here enables irqs so that it can sleep. Under normal circumstances it does not loop. The inner loop is there because the spin_try_lock call that can return SM_ERR_BUSY can fail even when the spinlock is available (at least on denver).",
+      "parentUuid": "b99c18d9_ec2adeb3",
+      "revId": "62d039e725a61a692514ab65a51c30ae622cbed4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
