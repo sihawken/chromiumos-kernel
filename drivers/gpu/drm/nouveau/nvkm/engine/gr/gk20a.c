@@ -337,6 +337,9 @@ gk20a_gr_init(struct nvkm_object *object)
 	gf100_gr_zbc_init(priv);
 
 	/* Missing LTC CBC init? */
+	nv_debug(priv, "tag_base = 0x%08x\n", nv_rd32(priv, 0x0017e278));
+	nv_wr32(priv, 0x0017e26c, nv_rd32(priv, 0x0017e26c) | 0x2);
+	mdelay(10);
 
 	return gf100_gr_init_ctxctl(priv);
 }
