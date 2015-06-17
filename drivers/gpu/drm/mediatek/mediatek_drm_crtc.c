@@ -127,6 +127,33 @@ static void mtk_drm_crtc_destroy(struct drm_crtc *crtc)
 	drm_crtc_cleanup(crtc);
 }
 
+static void mtk_drm_crtc_dpms(struct drm_crtc *crtc, int mode)
+{
+	struct mtk_drm_crtc *mtk_crtc = to_mtk_crtc(crtc);
+
+	DRM_INFO("mtk_drm_crtc_dpms %d => %d\n", mtk_crtc->dpms, mode);
+	if (mtk_crtc->dpms == mode)
+		return;
+
+	switch (mode) {
+	case DRM_MODE_DPMS_ON:
+		mtk_crtc->ops->dpms(mtk_crtc, mode);
+		drm_crtc_vblank_on(crtc);
+		break;
+	case DRM_MODE_DPMS_STANDBY:
+	case DRM_MODE_DPMS_SUSPEND:
+	case DRM_MODE_DPMS_OFF:
+		drm_crtc_vblank_off(crtc);
+		mtk_crtc->ops->dpms(mtk_crtc, mode);
+		break;
+	default:
+		DRM_DEBUG_KMS("unspecified mode %d\n", mode);
+		break;
+	}
+
+	mtk_crtc->dpms = mode;
+}
+
 static void mtk_drm_crtc_prepare(struct drm_crtc *crtc)
 {
 	/* drm framework doesn't check NULL. */
@@ -244,6 +271,7 @@ static const struct drm_crtc_funcs mediatek_crtc_funcs = {
 };
 
 static struct drm_crtc_helper_funcs mediatek_crtc_helper_funcs = {
+	.dpms		= mtk_drm_crtc_dpms,
 	.prepare	= mtk_drm_crtc_prepare,
 	.commit		= mtk_drm_crtc_commit,
 	.mode_fixup	= mtk_drm_crtc_mode_fixup,

@@ -91,7 +91,8 @@ static void crtc_main_power_on(struct crtc_main_context *ctx)
 {
 	int ret;
 
-	DRM_INFO("mediatek_ddp_clock_on\n");
+	DRM_INFO("crtc_main_power_on\n");
+
 	ret = clk_enable(ctx->ovl0_disp_clk);
 	if (ret != 0) {
 		DRM_ERROR("clk_enable(ctx->ovl0_disp_clk) error!\n");
@@ -145,34 +146,59 @@ err_ovl0:
 
 static void crtc_main_power_off(struct crtc_main_context *ctx)
 {
-	clk_disable_unprepare(ctx->ovl0_disp_clk);
+	DRM_INFO("crtc_main_power_off\n");
+	clk_disable(ctx->ovl0_disp_clk);
 
-	clk_disable_unprepare(ctx->rdma0_disp_clk);
+	clk_disable(ctx->rdma0_disp_clk);
 
-	clk_disable_unprepare(ctx->color0_disp_clk);
+	clk_disable(ctx->color0_disp_clk);
 
-	clk_disable_unprepare(ctx->aal_disp_clk);
+	clk_disable(ctx->aal_disp_clk);
 
-	clk_disable_unprepare(ctx->ufoe_disp_clk);
+	clk_disable(ctx->ufoe_disp_clk);
 
-	clk_disable_unprepare(ctx->od_disp_clk);
+	clk_disable(ctx->od_disp_clk);
+}
 
-	mediatek_ddp_clock_off(ctx->ddp_dev);
-	DRM_INFO("mediatek_ddp_clock_off\n");
+static void crtc_main_hw_init(struct crtc_main_context *ctx)
+{
+	unsigned int width, height;
+
+	width = ctx->crtc->base.mode.hdisplay;
+	height = ctx->crtc->base.mode.vdisplay;
+
+	DRM_INFO("crtc_main_hw_init\n");
+	crtc_main_power_on(ctx);
+
+	DRM_INFO("mediatek_ddp_main_path_setup\n");
+	mediatek_ddp_main_path_setup(ctx->ddp_dev);
+
+	DRM_INFO("main_disp_path_power_on %dx%d\n", width, height);
+	main_disp_path_power_on(width, height, ctx->ovl0_regs, ctx->rdma0_regs,
+			ctx->color0_regs, ctx->ufoe_regs, ctx->od_regs);
+}
+
+static void crtc_main_hw_fini(struct crtc_main_context *ctx)
+{
+	DRM_INFO("crtc_main_hw_fini\n");
+	crtc_main_power_off(ctx);
 }
 
 static void crtc_main_dpms(struct mtk_drm_crtc *crtc, int mode)
 {
+	struct crtc_main_context *ctx = (struct crtc_main_context *)crtc->ctx;
 	/* DRM_DEBUG_KMS("%s, %d\n", __FILE__, mode); */
 
 	switch (mode) {
 	case DRM_MODE_DPMS_ON:
-		crtc_main_power_on(crtc->ctx);
+		mediatek_ddp_clock_on(ctx->ddp_dev);
+		crtc_main_hw_init(crtc->ctx);
 		break;
 	case DRM_MODE_DPMS_STANDBY:
 	case DRM_MODE_DPMS_SUSPEND:
 	case DRM_MODE_DPMS_OFF:
-		crtc_main_power_off(crtc->ctx);
+		crtc_main_hw_fini(crtc->ctx);
+		mediatek_ddp_clock_off(ctx->ddp_dev);
 		break;
 	default:
 		DRM_DEBUG_KMS("unspecified mode %d\n", mode);
@@ -335,8 +361,6 @@ static int crtc_main_bind(struct device *dev, struct device *master, void *data)
 {
 	struct crtc_main_context *ctx = dev_get_drvdata(dev);
 	struct drm_device *drm_dev = data;
-	struct device_node *node;
-	unsigned int width, height;
 	enum drm_plane_type type;
 	unsigned int zpos;
 	int ret;
@@ -364,27 +388,8 @@ static int crtc_main_bind(struct device *dev, struct device *master, void *data)
 		return PTR_ERR(ctx->crtc);
 	}
 
-	node = of_find_compatible_node(NULL, NULL, "mediatek,mt8173-dsi");
-
-	ret = of_property_read_u32(node, "mediatek,width", &width);
-	if (ret < 0)
-		return ret;
-
-	ret = of_property_read_u32(node, "mediatek,height", &height);
-	if (ret < 0)
-		return ret;
-
-	width = ((width + 3)>>2)<<2;
-
-	DRM_INFO("mediatek_ddp_clock_on\n");
 	mediatek_ddp_clock_on(ctx->ddp_dev);
-
-	DRM_INFO("mediatek_ddp_main_path_setup\n");
-	mediatek_ddp_main_path_setup(ctx->ddp_dev);
-
-	DRM_INFO("main_disp_path_power_on\n");
-	main_disp_path_power_on(width, height, ctx->ovl0_regs, ctx->rdma0_regs,
-		ctx->color0_regs, ctx->ufoe_regs, ctx->od_regs);
+	crtc_main_hw_init(ctx);
 
 	return 0;
 }
@@ -394,7 +399,7 @@ static void crtc_main_unbind(struct device *dev, struct device *master,
 {
 	struct crtc_main_context *ctx = dev_get_drvdata(dev);
 
-	crtc_main_ctx_remove(ctx);
+	crtc_main_hw_fini(ctx);
 }
 
 static const struct component_ops crtc_main_component_ops = {
@@ -556,7 +561,21 @@ err:
 
 static int crtc_main_remove(struct platform_device *pdev)
 {
+	struct crtc_main_context *ctx = platform_get_drvdata(pdev);
+
 	component_del(&pdev->dev, &crtc_main_component_ops);
+
+	clk_unprepare(ctx->ovl0_disp_clk);
+
+	clk_unprepare(ctx->rdma0_disp_clk);
+
+	clk_unprepare(ctx->color0_disp_clk);
+
+	clk_unprepare(ctx->aal_disp_clk);
+
+	clk_unprepare(ctx->ufoe_disp_clk);
+
+	clk_unprepare(ctx->od_disp_clk);
 
 	return 0;
 }

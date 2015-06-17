@@ -53,6 +53,7 @@ struct mtk_drm_crtc {
 	struct drm_pending_vblank_event	*event;
 	struct mtk_drm_gem_obj *flip_obj;
 	const struct mediatek_drm_crtc_ops	*ops;
+	int				dpms;
 	void				*ctx;
 
 	unsigned fence_context;

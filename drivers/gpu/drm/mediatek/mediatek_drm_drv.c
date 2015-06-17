@@ -24,6 +24,7 @@
 #include <linux/dma-iommu.h>
 #include <drm/mediatek_drm.h>
 
+#include "mediatek_drm_ddp.h"
 #include "mediatek_drm_drv.h"
 #include "mediatek_drm_crtc.h"
 #include "mediatek_drm_fb.h"
@@ -158,8 +159,6 @@ static void mtk_drm_kms_deinit(struct drm_device *dev)
 
 	drm_vblank_cleanup(dev);
 	drm_mode_config_cleanup(dev);
-
-	pm_runtime_disable(dev->dev);
 }
 
 static int mtk_drm_unload(struct drm_device *dev)
@@ -321,6 +320,135 @@ static int mtk_drm_remove(struct platform_device *pdev)
 	return 0;
 }
 
+#ifdef CONFIG_PM_SLEEP
+static int mtk_drm_sys_suspend(struct device *dev)
+{
+	struct drm_device *ddev = dev_get_drvdata(dev);
+	struct drm_connector *conn;
+	struct device_node *node;
+	struct platform_device *pdev;
+
+	drm_kms_helper_poll_disable(ddev);
+
+	drm_modeset_lock_all(ddev);
+	list_for_each_entry(conn, &ddev->mode_config.connector_list, head) {
+		int old_dpms = conn->dpms;
+
+		if (conn->funcs->dpms)
+			conn->funcs->dpms(conn, DRM_MODE_DPMS_OFF);
+
+		/* Set the old mode back to the connector for resume */
+		conn->dpms = old_dpms;
+	}
+	drm_modeset_unlock_all(ddev);
+
+	node = of_parse_phandle(dev->of_node, "larb", 0);
+	if (!node)
+		return 0;
+
+	pdev = of_find_device_by_node(node);
+	if (WARN_ON(!pdev)) {
+		of_node_put(node);
+		return -EINVAL;
+	}
+	mtk_smi_larb_put(&pdev->dev);
+
+	node = of_parse_phandle(dev->of_node, "larb", 1);
+	if (!node)
+		return 0;
+
+	pdev = of_find_device_by_node(node);
+	if (WARN_ON(!pdev)) {
+		of_node_put(node);
+		return -EINVAL;
+	}
+	mtk_smi_larb_put(&pdev->dev);
+
+	DRM_INFO("mtk_drm_sys_suspend\n");
+
+	return 0;
+}
+
+static int mtk_drm_sys_resume(struct device *dev)
+{
+	struct drm_device *ddev = dev_get_drvdata(dev);
+	struct drm_connector *conn;
+	struct device_node *node;
+	struct platform_device *pdev;
+	int err;
+
+	node = of_parse_phandle(dev->of_node, "larb", 0);
+	if (!node)
+		return 0;
+
+	pdev = of_find_device_by_node(node);
+	if (WARN_ON(!pdev)) {
+		of_node_put(node);
+		return -EINVAL;
+	}
+
+	err = mtk_smi_larb_get(&pdev->dev);
+	if (err)
+		DRM_ERROR("mtk_smi_larb_get fail %d\n", err);
+
+	node = of_parse_phandle(dev->of_node, "larb", 1);
+	if (!node)
+		return 0;
+
+	pdev = of_find_device_by_node(node);
+	if (WARN_ON(!pdev)) {
+		of_node_put(node);
+		return -EINVAL;
+	}
+
+	err = mtk_smi_larb_get(&pdev->dev);
+	if (err)
+		DRM_ERROR("mtk_smi_larb_get fail %d\n", err);
+
+	drm_modeset_lock_all(ddev);
+	list_for_each_entry(conn, &ddev->mode_config.connector_list, head) {
+		int desired_mode = conn->dpms;
+
+		/*
+		 * at suspend time, we save dpms to connector->dpms,
+		 * restore the old_dpms, and at current time, the connector
+		 * dpms status must be DRM_MODE_DPMS_OFF.
+		 */
+		conn->dpms = DRM_MODE_DPMS_OFF;
+
+		/*
+		 * If the connector has been disconnected during suspend,
+		 * disconnect it from the encoder and leave it off. We'll notify
+		 * userspace at the end.
+		 */
+		/*
+		if (desired_mode == DRM_MODE_DPMS_ON) {
+			status = connector->funcs->detect(connector, true);
+			if (status == connector_status_disconnected) {
+				connector->encoder = NULL;
+				connector->status = status;
+				changed = true;
+				continue;
+			}
+		} */
+		if (conn->funcs->dpms)
+			conn->funcs->dpms(conn, desired_mode);
+	}
+	drm_modeset_unlock_all(ddev);
+
+	drm_helper_resume_force_mode(ddev);
+	drm_kms_helper_poll_enable(ddev);
+
+	DRM_INFO("mtk_drm_sys_resume\n");
+	return 0;
+}
+#endif
+
+static const struct dev_pm_ops mediatek_drm_pm_ops = {
+	SET_SYSTEM_SLEEP_PM_OPS(mtk_drm_sys_suspend,
+				mtk_drm_sys_resume)
+};
+
 static const struct of_device_id mediatek_drm_of_ids[] = {
 	{ .compatible = "mediatek,mt8173-drm", },
 	{ }
@@ -333,7 +461,7 @@ static struct platform_driver mediatek_drm_platform_driver = {
 		.owner	= THIS_MODULE,
 		.name	= "mediatek-drm",
 		.of_match_table = mediatek_drm_of_ids,
-		/*.pm     = &mtk_pm_ops, */
+		.pm     = &mediatek_drm_pm_ops,
 	},
 	/* .id_table = mtk_drm_platform_ids, */
 };
