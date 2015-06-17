@@ -2595,6 +2595,12 @@ static void tegra210_utmi_param_configure(void __iomem *clk_base)
 	reg &= ~UTMIP_PLL_CFG2_FORCE_PD_SAMP_D_POWERDOWN;
 	writel_relaxed(reg, clk_base + UTMIP_PLL_CFG2);
 
+#if 0
+	/* TODO: This is a WAR not to put UTMIPLL under HW control
+	 *  It looks like UTMIPLL HW sequencer will be SEQ_BUSY if
+	 *   we enable HW control.
+	 */
+
 	/* Setup HW control of UTMIPLL */
 	reg = readl_relaxed(clk_base + UTMIP_PLL_CFG1);
 	reg &= ~UTMIP_PLL_CFG1_FORCE_PLL_ENABLE_POWERDOWN;
@@ -2618,6 +2624,7 @@ static void tegra210_utmi_param_configure(void __iomem *clk_base)
 	reg = readl_relaxed(clk_base + UTMIPLL_HW_PWRDN_CFG0);
 	reg |= UTMIPLL_HW_PWRDN_CFG0_SEQ_ENABLE;
 	writel_relaxed(reg, clk_base + UTMIPLL_HW_PWRDN_CFG0);
+#endif
 }
 
 static struct tegra_clk_periph tegra_emc_periph =
