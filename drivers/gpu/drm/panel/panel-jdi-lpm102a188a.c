@@ -221,6 +221,9 @@ static int panel_jdi_prepare(struct drm_panel *panel)
 	if (ret < 0)
 		DRM_ERROR("failed to exit sleep mode: %d\n", ret);
 
+	/* Sleep 5ms after exiting sleep mode */
+	msleep(5);
+
 	ret = mipi_dsi_dcs_set_tear_on(jdi->dsi, MIPI_DSI_DCS_TEAR_MODE_VBLANK);
 	if (ret < 0)
 		DRM_ERROR("failed to set tear on: %d\n", ret);
@@ -260,6 +263,9 @@ static int panel_jdi_prepare(struct drm_panel *panel)
 	ret = panel_jdi_write_adaptive_brightness_control(jdi);
 	if (ret < 0)
 		DRM_ERROR("failed to set adaptive brightness ctrl: %d\n", ret);
+
+	/* 150ms - the 5ms above */
+	msleep(145);
 
 	ret = mipi_dsi_dcs_set_display_on(jdi->dsi);
 	if (ret < 0)
