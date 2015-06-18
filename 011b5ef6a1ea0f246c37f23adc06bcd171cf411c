@@ -22,6 +22,30 @@
       "revId": "011b5ef6a1ea0f246c37f23adc06bcd171cf411c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7e9c462a_018a6e9d",
+        "filename": "drivers/gpu/drm/rockchip/dw_hdmi-rockchip.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 408,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2015-06-18T18:08:40Z",
+      "side": 1,
+      "message": "Yes, I fixed this in an earlier patch when I touched this function but now that I\u0027m not touching it I didn\u0027t fix it.  Probably not worth a cleanup patch--just fix if we ever touch this function.",
+      "parentUuid": "feb756b3_0ab4db41",
+      "range": {
+        "startLine": 408,
+        "startChar": 1,
+        "endLine": 408,
+        "endChar": 8
+      },
+      "revId": "011b5ef6a1ea0f246c37f23adc06bcd171cf411c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
