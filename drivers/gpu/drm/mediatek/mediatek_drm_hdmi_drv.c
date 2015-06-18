@@ -363,7 +363,7 @@ static int mtk_hdmi_bind(struct device *dev, struct device *master, void *data)
 
 	hdmi_context->audio_pdev_info.parent = dev;
 	hdmi_context->audio_pdev_info.id = PLATFORM_DEVID_NONE;
-	hdmi_context->audio_pdev_info.name = "mediatek,mt8173-hdmi-audio";
+	hdmi_context->audio_pdev_info.name = "mtk-hdmi-codec";
 	hdmi_context->audio_pdev_info.dma_mask = DMA_BIT_MASK(32);
 
 	hdmi_context->audio_data.irq = hdmi_context->irq;
