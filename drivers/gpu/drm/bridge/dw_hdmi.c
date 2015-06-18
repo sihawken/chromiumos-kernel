@@ -1694,13 +1694,21 @@ static int dw_hdmi_connector_get_modes(struct drm_connector *connector)
 	struct hdmi_vmode *vmode = &hdmi->hdmi_data.video_mode;
 	struct edid *edid;
 	int ret = 0;
+	static int count;
 
 	if (!hdmi->ddc)
 		return 0;
 
-	edid = drm_get_edid(connector, hdmi->ddc);
+	count++;
+	if (count % 2) {
+		dev_info(hdmi->dev, "Got EDID\n");
+		edid = drm_get_edid(connector, hdmi->ddc);
+	} else {
+		dev_info(hdmi->dev, "Fake no EDID\n");
+		edid = NULL;
+	}
 	if (edid) {
-		dev_dbg(hdmi->dev, "got edid: width[%d] x height[%d]\n",
+		dev_info(hdmi->dev, "got edid: width[%d] x height[%d]\n",
 			edid->width_cm, edid->height_cm);
 
 		vmode->mdvi = !drm_detect_hdmi_monitor(edid);
@@ -1710,7 +1718,9 @@ static int dw_hdmi_connector_get_modes(struct drm_connector *connector)
 		ret = drm_add_edid_modes(connector, edid);
 		kfree(edid);
 	} else {
-		dev_dbg(hdmi->dev, "failed to get edid\n");
+		dev_info(hdmi->dev,
+			 "failed to get edid, dvi was %d, audio was %d\n",
+			 vmode->mdvi, vmode->has_audio);
 
 		/* We'll go with the safest mode */
 		vmode->mdvi = true;
