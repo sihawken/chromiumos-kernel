@@ -1,0 +1,214 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "de29b286_514276f3",
+        "filename": "drivers/gpu/drm/mediatek/mediatek_drm_crtc.c",
+        "patchSetId": 16
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2015-06-18T04:03:03Z",
+      "side": 1,
+      "message": "should be set here",
+      "revId": "3939cbbdde77146919702bcfe5b3d0b96efe86a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5e5f8227_4a42b3f3",
+        "filename": "drivers/gpu/drm/mediatek/mediatek_drm_crtc.c",
+        "patchSetId": 16
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2015-06-18T04:03:03Z",
+      "side": 1,
+      "message": "is it safe to let go of the spinlock in the middle?",
+      "revId": "3939cbbdde77146919702bcfe5b3d0b96efe86a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "de29b286_3137eaa1",
+        "filename": "drivers/gpu/drm/mediatek/mediatek_drm_crtc.c",
+        "patchSetId": 16
+      },
+      "lineNbr": 187,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2015-06-18T04:03:03Z",
+      "side": 1,
+      "message": "return here otherwise you will have out of bounds accesses below",
+      "revId": "3939cbbdde77146919702bcfe5b3d0b96efe86a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fe5bd63c_e7cf62cd",
+        "filename": "drivers/gpu/drm/mediatek/mediatek_drm_crtc.c",
+        "patchSetId": 16
+      },
+      "lineNbr": 236,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2015-06-18T04:03:03Z",
+      "side": 1,
+      "message": "this returns an error value, please test",
+      "revId": "3939cbbdde77146919702bcfe5b3d0b96efe86a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "be24fead_4d13f9e8",
+        "filename": "drivers/gpu/drm/mediatek/mediatek_drm_crtc.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2015-06-18T04:03:03Z",
+      "side": 1,
+      "message": "both unused",
+      "revId": "3939cbbdde77146919702bcfe5b3d0b96efe86a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "be24fead_6d37d572",
+        "filename": "drivers/gpu/drm/mediatek/mediatek_drm_drv.c",
+        "patchSetId": 16
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2015-06-18T04:03:03Z",
+      "side": 1,
+      "message": "you need to do a of_node_put in the exit paths to release the reference that you obtain on the device node",
+      "range": {
+        "startLine": 77,
+        "startChar": 8,
+        "endLine": 77,
+        "endChar": 23
+      },
+      "revId": "3939cbbdde77146919702bcfe5b3d0b96efe86a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "de29b286_113cee7f",
+        "filename": "drivers/gpu/drm/mediatek/mediatek_drm_drv.c",
+        "patchSetId": 16
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2015-06-18T04:03:03Z",
+      "side": 1,
+      "message": "isn\u0027t this fatal?",
+      "revId": "3939cbbdde77146919702bcfe5b3d0b96efe86a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "de29b286_b12aba2e",
+        "filename": "drivers/gpu/drm/mediatek/mediatek_drm_drv.c",
+        "patchSetId": 16
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2015-06-18T04:03:03Z",
+      "side": 1,
+      "message": "not fatal?",
+      "revId": "3939cbbdde77146919702bcfe5b3d0b96efe86a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "de29b286_5167169f",
+        "filename": "drivers/gpu/drm/mediatek/mediatek_drm_drv.c",
+        "patchSetId": 16
+      },
+      "lineNbr": 321,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2015-06-18T04:03:03Z",
+      "side": 1,
+      "message": "this whole function is:\nreturn platform_driver_register()",
+      "revId": "3939cbbdde77146919702bcfe5b3d0b96efe86a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5e5f8227_6a621791",
+        "filename": "drivers/gpu/drm/mediatek/mediatek_drm_drv.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2015-06-18T04:03:03Z",
+      "side": 1,
+      "message": "this is unused",
+      "revId": "3939cbbdde77146919702bcfe5b3d0b96efe86a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "be24fead_2d31cd7a",
+        "filename": "drivers/gpu/drm/mediatek/mediatek_drm_fb.c",
+        "patchSetId": 16
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2015-06-18T04:03:03Z",
+      "side": 1,
+      "message": "you need to kfree(fb) somewhere",
+      "revId": "3939cbbdde77146919702bcfe5b3d0b96efe86a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5e5f8227_ca72235c",
+        "filename": "drivers/gpu/drm/mediatek/mediatek_drm_fb.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2015-06-18T04:03:03Z",
+      "side": 1,
+      "message": "unused",
+      "revId": "3939cbbdde77146919702bcfe5b3d0b96efe86a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
