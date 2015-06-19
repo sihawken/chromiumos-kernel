@@ -415,14 +415,14 @@ static int powergate_show(struct seq_file *s, void *data)
 {
 	unsigned int i;
 
-	seq_printf(s, " powergate powered\n");
-	seq_printf(s, "------------------\n");
+	seq_printf(s, "id powergate powered\n");
+	seq_printf(s, "--------------------\n");
 
 	for (i = 0; i < pmc->soc->num_powergates; i++) {
 		if (!pmc->soc->powergates[i])
 			continue;
 
-		seq_printf(s, " %9s %7s\n", pmc->soc->powergates[i],
+		seq_printf(s, "%2d %9s %7s\n", i, pmc->soc->powergates[i],
 			   tegra_powergate_is_powered(i) ? "yes" : "no");
 	}
 
@@ -441,6 +441,21 @@ static const struct file_operations powergate_fops = {
 	.release = single_release,
 };
 
+static int powergate_toggle_op(void *data, u64 id)
+{
+	int status = tegra_powergate_is_powered(id);
+	if (status < 0)
+		return status;
+
+	if (status)
+		return tegra_powergate_power_off(id);
+	return tegra_powergate_power_on(id);
+}
+
+
+DEFINE_SIMPLE_ATTRIBUTE(powergate_toggle_fops, NULL, powergate_toggle_op,
+			"%llu\n");
+
 static int tegra_powergate_debugfs_init(void)
 {
 	struct dentry *d;
@@ -449,6 +464,10 @@ static int tegra_powergate_debugfs_init(void)
 				&powergate_fops);
 	if (!d)
 		return -ENOMEM;
+
+
+	d = debugfs_create_file("powergate_toggle", S_IWUGO, NULL, NULL,
+				&powergate_toggle_fops);
 
 	return 0;
 }
