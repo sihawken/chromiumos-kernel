@@ -16,6 +16,24 @@
       "revId": "a993196be528bfd7384193a12e321053a4716830",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3e700ec3_e7174175",
+        "filename": "drivers/trusty/trusty-fiq-arm64.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1130769
+      },
+      "writtenOn": "2015-06-19T23:48:10Z",
+      "side": 1,
+      "message": "I don\u0027t think that would be a good idea. If another failure case is added, that is not exclusive to the first call, you could corrupt the list.",
+      "parentUuid": "f9ba1036_6400d033",
+      "revId": "a993196be528bfd7384193a12e321053a4716830",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
