@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9e7adaa8_743bddfc",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000298
+      },
+      "writtenOn": "2015-06-19T19:09:04Z",
+      "side": 1,
+      "message": "When you cherry-pick a change from an upstream repository, please use -x option to get the (cherry picked from commit \u003chash\u003e) line in the commit message.",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 8
+      },
+      "revId": "644558c84db2a5c8f7bea68c0816fe8997b32e4e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3e700ec3_bb440aca",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1000298
+      },
+      "writtenOn": "2015-06-19T19:09:04Z",
+      "side": 1,
+      "message": "Please add BUG\u003d and TEST\u003d",
+      "revId": "644558c84db2a5c8f7bea68c0816fe8997b32e4e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
