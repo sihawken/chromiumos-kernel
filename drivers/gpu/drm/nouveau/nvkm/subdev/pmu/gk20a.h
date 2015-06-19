@@ -41,6 +41,13 @@
 
 #define MUTEX_CNT			0x10
 
+#define PMU_UNIT_ACR			(0x0A)
+
+/* Writen by sw, read by Pmu, protected by sw mutex lock High Prio Q. */
+#define PMU_COMMAND_QUEUE_HPQ		0
+/* Writen by sw, read by Pmu, protected by sw mutex lock Low Prio Q. */
+#define PMU_COMMAND_QUEUE_LPQ		1
+
 /* Choices for pmu_state */
 enum {
 	PMU_STATE_OFF,             /* 0  PMU is off */
@@ -165,12 +172,15 @@ struct pmu_init_msg_pmu_gk20a {
 	u16 sw_managed_area_size;
 };
 
+/* PMU perfmon generic msg structure */
 struct pmu_perfmon_msg_generic {
 	u8 msg_type;
 	u8 state_id;
 	u8 group_id;
 	u8 data;
 };
+
+/* PMU perfmon msg structure */
 
 struct pmu_perfmon_msg {
 	union {
@@ -179,18 +189,116 @@ struct pmu_perfmon_msg {
 	};
 };
 
+/*
+ * Bootstrap ACR message structure
+ *	error_code     -  error code if error occurred.
+ *	falcon_id      -  falcon_id specifying falcon i.e booted.
+ */
+struct pmu_acr_msg_bootstrap_falcon {
+	u32 error_code;
+	u32 falcon_id;
+};
+
+/*
+ * PMU ACR message structure
+ *	msg_type   - type of message.
+ *	acrmsg     - bootstrap ACR message.
+ */
+struct pmu_acr_msg {
+	u8 msg_type;
+	struct pmu_acr_msg_bootstrap_falcon acrmsg;
+};
+
+/* ACR Commands/Message structures */
+enum {
+	PMU_ACR_CMD_ID_INIT_WPR_REGION = 0x0          ,
+	PMU_ACR_CMD_ID_BOOTSTRAP_FALCON,
+};
+
+/*
+ * ACR WPR init command structure
+ *	cmd_type   - type of command.
+ *	regionid   - specifying region ID in WPR.
+ *	wpr_offset - wpr offset in WPR region.
+ */
+struct pmu_acr_cmd_init_wpr_details {
+	u8  cmd_type;
+	u32 region_id;
+	u32 wpr_offset;
+
+};
+
+/*
+ * ACR bootstrap falcon command structure
+ *	cmd_type   - type of command.
+ *	flags      - Flag specifying RESET or no RESET.
+ *	falcon id  - Falcon id specifying falcon to bootstrap.
+ */
+struct pmu_acr_cmd_bootstrap_falcon {
+	u8 cmd_type;
+	u32 flags;
+	u32 falcon_id;
+};
+
+#define PMU_ACR_CMD_BOOTSTRAP_FALCON_FLAGS_RESET_NO  1
+#define PMU_ACR_CMD_BOOTSTRAP_FALCON_FLAGS_RESET_YES 0
+
+/*
+ * Generic acr command structure
+ *	cmd_type     -   type of ACR command.
+ *	union:
+ *		bootstrap_falcon  - ACR command to bootstrap FALCON.
+ *		init_wpr          - ACR command to initialise WPR details.
+ */
+struct pmu_acr_cmd {
+	u8 cmd_type;
+	union {
+		struct pmu_acr_cmd_bootstrap_falcon bootstrap_falcon;
+		struct pmu_acr_cmd_init_wpr_details init_wpr;
+	};
+};
+
+/* ACR messages */
+
+/*
+ * Returns the WPR region init information.
+ */
+#define PMU_ACR_MSG_ID_INIT_WPR_REGION   0
+/*
+ * Returns the Bootstrapped falcon ID to Nouveau
+ */
+#define PMU_ACR_MSG_ID_BOOTSTRAP_FALCON  1
+
+/*
+ * Returns the WPR init status
+ */
+#define PMU_ACR_SUCCESS                  0
+#define PMU_ACR_ERROR                    1
+
+#define PMU_CMD_HDR_SIZE	sizeof(struct pmu_hdr)
+
+/* Struct to contain PMU init msg format */
 struct pmu_init_msg {
 	u8 msg_type;
 	struct pmu_init_msg_pmu_gk20a pmu_init_gk20a;
 };
 
-/* Struct to contain PMU generic msg format. */
+/*
+ * Struct to contain PMU generic msg format.
+ * hdr          -    header structure for all types of msgs.
+ * union:
+ *	init    -    PMU init related PMU msg
+ *	rc      -    pmu_rc related PMU msg
+ *	perfmon -    Perfmon related PMU msg
+ *	acr     -    ACR related PMU msg
+ */
 struct pmu_msg {
 	struct pmu_hdr hdr;
 	union {
 		struct pmu_init_msg init;
 		struct pmu_rc_msg rc;
 		struct pmu_perfmon_msg perfmon;
+		struct pmu_acr_msg acr;
 	} msg;
 };
 
@@ -364,6 +472,70 @@ struct pmu_queue {
 	bool opened;
 };
 
+struct pmu_payload {
+	struct {
+		void *buf;
+		u32 offset;
+		u32 size;
+	} in, out;
+};
+
+/* Struct to contain PMU perfmon start cmd */
+struct pmu_perfmon_cmd_start_gk20a {
+	u8 cmd_type;
+	u8 group_id;
+	u8 state_id;
+	u8 flags;
+	struct pmu_allocation_gk20a counter_alloc;
+};
+
+/* Struct to contain PMU perfmon stop cmd */
+struct pmu_perfmon_cmd_stop {
+	u8 cmd_type;
+};
+
+/* Struct to contain PMU perfmon init cmd */
+struct pmu_perfmon_cmd_init_gk20a {
+	u8 cmd_type;
+	u8 to_decrease_count;
+	u8 base_counter_id;
+	u32 sample_period_us;
+	struct pmu_allocation_gk20a counter_alloc;
+	u8 num_counters;
+	u8 samples_in_moving_avg;
+	u16 sample_buffer;
+};
+
+/* Struct to contain PMU perfmon cmd format.
+ * cmd_type          -   type of perfmon command.
+ * union:
+ *	start_gk20a  -   cmd to start perfmon for gk20a
+ *	stop         -   cmd to stop perfmon for gk20a
+ *	init_gk20a   -   cmd to initialise perfmon for gk20a.
+ */
+struct pmu_perfmon_cmd {
+	u8 cmd_type;
+	union {
+		struct pmu_perfmon_cmd_start_gk20a start_gk20a;
+		struct pmu_perfmon_cmd_stop stop;
+		struct pmu_perfmon_cmd_init_gk20a init_gk20a;
+	};
+};
+
+/* Struct to contain PMU cmd format.
+ * hdr            -   Common header for all types of PMU commands
+ * union:
+ *	perfmon   -   Perfmon command type
+ *	acr       -   ACR command type
+ */
+struct pmu_cmd {
+	struct pmu_hdr hdr;
+	union {
+		struct pmu_perfmon_cmd perfmon;
+		struct pmu_acr_cmd acr;
+	} cmd;
+};
+
 struct gk20a_pmu_priv {
 	struct nvkm_pmu base;
 	struct nvkm_alarm alarm;
@@ -376,6 +548,8 @@ struct gk20a_pmu_priv {
 	struct mutex pmu_copy_lock;
 	struct mutex pmu_seq_lock;
 	bool pmu_ready;
+	bool recovery_in_progress;
+	bool lspmu_wpr_init_done;
 	int pmu_state;
 	struct nvkm_pmu_priv_vm pmuvm;
 	struct gm20b_ctxsw_ucode_info ucode_info;
@@ -446,6 +620,14 @@ gk20a_pmu_process_message(struct work_struct *work);
 
 void
 gk20a_pmu_allocator_destroy(struct nvkm_pmu_allocator *allocator);
+
+int
+gk20a_pmu_cmd_post(struct nvkm_pmu *pmu, struct pmu_cmd *cmd,
+		struct pmu_msg *msg, struct pmu_payload *payload,
+		u32 queue_id, pmu_callback callback, void *cb_param,
+		u32 *seq_desc, unsigned long timeout);
+int
+gm20b_pmu_init_acr(struct nvkm_pmu *pmu);
 
 #define to_gk20a_priv(ptr) container_of(ptr, struct gk20a_pmu_priv, base)
 

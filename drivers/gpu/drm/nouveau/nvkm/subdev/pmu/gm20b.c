@@ -1836,6 +1836,132 @@ err_release_acr_fw:
 	return err;
 }
 
+static void
+pmu_handle_acr_init_wpr_msg(struct nvkm_pmu *pmu, struct pmu_msg *msg,
+			void *param, u32 handle, u32 status)
+{
+	struct gk20a_pmu_priv *priv = param;
+
+	nv_debug(pmu, "reply PMU_ACR_CMD_ID_INIT_WPR_REGION");
+
+	if (msg->msg.acr.acrmsg.error_code == PMU_ACR_SUCCESS)
+		priv->lspmu_wpr_init_done = true;
+}
+
+int
+gm20b_pmu_init_acr(struct nvkm_pmu *pmu)
+{
+	struct gk20a_pmu_priv *priv = to_gk20a_priv(pmu);
+	struct pmu_cmd cmd;
+	u32 seq;
+
+	/* init ACR */
+	memset(&cmd, 0, sizeof(cmd));
+
+	cmd.hdr.unit_id = PMU_UNIT_ACR;
+	cmd.hdr.size = PMU_CMD_HDR_SIZE +
+				sizeof(struct pmu_acr_cmd_init_wpr_details);
+	cmd.cmd.acr.init_wpr.cmd_type = PMU_ACR_CMD_ID_INIT_WPR_REGION;
+	cmd.cmd.acr.init_wpr.region_id = 0x01;
+	cmd.cmd.acr.init_wpr.wpr_offset = 0x00;
+
+	nv_debug(pmu, "cmd post PMU_ACR_CMD_ID_INIT_WPR_REGION");
+
+	gk20a_pmu_cmd_post(pmu, &cmd, NULL, NULL, PMU_COMMAND_QUEUE_HPQ,
+			pmu_handle_acr_init_wpr_msg, priv, &seq, ~0);
+
+	return 0;
+}
+
+static void
+pmu_handle_fecs_boot_acr_msg(struct nvkm_pmu *pmu,
+		struct pmu_msg *msg, void *param, u32 handle, u32 status)
+{
+	struct gk20a_pmu_priv *priv = param;
+
+	if (msg->msg.acr.acrmsg.falcon_id == LSF_FALCON_ID_FECS) {
+		nv_debug(pmu, "reply PMU_ACR_CMD_ID_BOOTSTRAP_FALCON\n");
+		priv->recovery_in_progress = false;
+	} else {
+		nv_error(pmu, "ERROR in PMU_ACR_CMD_ID_BOOTSTRAP_FALCON\n");
+	}
+
+	nv_debug(pmu, "response code = %x\n", msg->msg.acr.acrmsg.falcon_id);
+}
+
+int
+gm20b_pmu_load_lsf(struct nvkm_pmu *pmu, u8 falcon_id)
+{
+	struct gk20a_pmu_priv *priv = to_gk20a_priv(pmu);
+	struct pmu_cmd cmd;
+	u32 seq;
+
+	nv_debug(pmu, "wprinit status = %x\n", priv->lspmu_wpr_init_done);
+
+	if (!priv->lspmu_wpr_init_done) {
+		nv_error(pmu, "lspmu WPR init not done\n");
+		return -EAGAIN;
+	}
+
+	/* send message to load FECS falcon */
+	memset(&cmd, 0, sizeof(struct pmu_cmd));
+
+	cmd.hdr.unit_id = PMU_UNIT_ACR;
+	cmd.hdr.size = PMU_CMD_HDR_SIZE +
+			sizeof(struct pmu_acr_cmd_bootstrap_falcon);
+	cmd.cmd.acr.bootstrap_falcon.cmd_type =
+			PMU_ACR_CMD_ID_BOOTSTRAP_FALCON;
+	cmd.cmd.acr.bootstrap_falcon.flags =
+			PMU_ACR_CMD_BOOTSTRAP_FALCON_FLAGS_RESET_YES;
+	cmd.cmd.acr.bootstrap_falcon.falcon_id = falcon_id;
+
+	nv_debug(pmu, "cmd post PMU_ACR_CMD_ID_BOOTSTRAP_FALCON");
+
+	gk20a_pmu_cmd_post(pmu, &cmd, NULL, NULL, PMU_COMMAND_QUEUE_HPQ,
+			pmu_handle_fecs_boot_acr_msg, priv, &seq, ~0);
+
+	return 0;
+}
+
+int
+gm20b_boot_fecs(struct nvkm_pmu *pmu)
+{
+	struct gk20a_pmu_priv *priv = to_gk20a_priv(pmu);
+	int ret, max_tries;
+
+	priv->recovery_in_progress = true;
+	max_tries = 10;
+
+	while (!priv->lspmu_wpr_init_done && (max_tries != 0)) {
+		udelay(5);
+		max_tries--;
+		continue;
+	}
+
+	if (max_tries == 0)
+		goto timeout;
+
+	ret = gm20b_pmu_load_lsf(pmu, LSF_FALCON_ID_FECS);
+	if (ret) {
+		nv_error(pmu, "loading/booting LSF falcon failed\n");
+		return ret;
+	}
+
+	max_tries = 10;
+
+	while (priv->recovery_in_progress && (max_tries != 0)) {
+		udelay(5);
+		max_tries--;
+		continue;
+	}
+
+	if (!priv->recovery_in_progress)
+		return 0;
+timeout:
+
+	return -ETIMEDOUT;
+}
+
 int gm20b_boot_secure(struct nvkm_pmu *ppmu)
 {
 	struct gk20a_pmu_priv *priv = to_gk20a_priv(ppmu);
@@ -1846,12 +1972,14 @@ int gm20b_boot_secure(struct nvkm_pmu *ppmu)
 		nv_error(ppmu, "%s failed\n", __func__);
 		return ret;
 	}
+
 	ret = gm20b_bootstrap_hs_flcn(ppmu);
 	if (ret) {
 		nv_error(ppmu, "%s failed\n", __func__);
 		return ret;
 	}
 
+	ppmu->cold_boot = false;
 	/* Have to re-init the idle count ctrl after secure boot */
 	gk20a_pmu_dvfs_init(priv);
 
@@ -1876,6 +2004,7 @@ gm20b_pmu_ctor(struct nvkm_object *parent, struct nvkm_object *engine,
 
 	ppmu = &priv->base;
 	mc = ioremap(TEGRA_MC_BASE, 0x00000d00);
+	ppmu->cold_boot = true;
 
 	nv_subdev(ppmu)->intr = gk20a_pmu_intr;
 
@@ -1924,6 +2053,7 @@ gm20b_pmu_dtor(struct nvkm_object *object)
 	nvkm_gpuobj_ref(NULL, &pmu->acr.acr_ucode.obj);
 	nvkm_gpuobj_unmap(&pmu->acr.hsbl_ucode.vma);
 	nvkm_gpuobj_ref(NULL, &pmu->acr.hsbl_ucode.obj);
+	ppmu->cold_boot = true;
 	gk20a_pmu_allocator_destroy(&pmu->dmem);
 }
 
@@ -1943,6 +2073,7 @@ gm20b_pmu_init(struct nvkm_object *object) {
 	mutex_init(&priv->pmu_copy_lock);
 	mutex_init(&priv->pmu_seq_lock);
 	ppmu->secure_bootstrap = gm20b_boot_secure;
+	ppmu->boot_fecs = gm20b_boot_fecs;
 	ppmu->fecs_secure_boot = true;
 	ppmu->gpccs_secure_boot = false;
 
