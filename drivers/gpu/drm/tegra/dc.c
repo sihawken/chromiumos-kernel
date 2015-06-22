@@ -385,7 +385,7 @@ static void tegra_dc_setup_window(struct tegra_dc *dc, unsigned int index,
 
 	tegra_dc_writel(dc, value, DC_WIN_WIN_OPTIONS);
 
-	if (dc->soc->has_v2_blend) {
+	if (dc->soc->has_v2_blend && false) {
 		/* Assume pre-mult alpha blending */
 		tegra_dc_writel(dc, 0xff00, DC_WIN_BLEND_LAYER_CONTROL);
 		tegra_dc_writel(dc, 0x3262, DC_WIN_BLEND_MATCH_SELECT);
