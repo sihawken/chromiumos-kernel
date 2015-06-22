@@ -318,7 +318,7 @@ static inline void vbus_detected(struct nv_udc_s *nvudc)
 		return; /* nothing to do */
 
 	msg_info(nvudc->dev, "%s: vbus on detected\n", __func__);
-	pm_runtime_get_sync(nvudc->dev);
+	pm_runtime_get(nvudc->dev);
 
 	tegra_xusb_utmi_set_vbus_override(nvudc->usb2_phy);
 
@@ -470,6 +470,7 @@ static int extcon_notifications(struct notifier_block *nb,
 			"device is in Suspend status, ignore this event\n");
 		goto out;
 	}
+	/* TODO: When do we set it to false?*/
 	nvudc->extcon_event_processing = true;
 	if (extcon_get_cable_state(nvudc->vbus_extcon_dev, "USB"))
 		vbus_detected(nvudc);
@@ -4825,6 +4826,26 @@ static void nvudc_plat_fpci_ipfs_init(struct nv_udc_s *nvudc)
 
 }
 
+static void nvudc_plat_phy_power_on(struct nv_udc_s *nvudc)
+{
+	pr_debug("%s\n", __func__);
+	phy_power_on(nvudc->usb2_phy);
+	phy_power_on(nvudc->usb3_phy);
+}
+
+static void nvudc_plat_phy_power_off(struct nv_udc_s *nvudc)
+{
+	pr_debug("%s\n", __func__);
+	phy_power_off(nvudc->usb2_phy);
+	phy_power_off(nvudc->usb3_phy);
+}
+
+static void nvudc_plat_phy_exit(struct nv_udc_s *nvudc)
+{
+	phy_exit(nvudc->usb2_phy);
+	phy_exit(nvudc->usb3_phy);
+}
+
 static int tegra_xudc_exit_elpg(struct nv_udc_s *nvudc)
 {
 	int ret = 0;
@@ -4851,6 +4872,8 @@ static int tegra_xudc_exit_elpg(struct nv_udc_s *nvudc)
 	ret = tegra_powergate_power_on(TEGRA_POWERGATE_XUSBB);
 	if (ret)
 		dev_err(dev, "failed to unpowergate XUSB Device partition\n");
+
+	nvudc_plat_phy_power_on(nvudc);
 
 	spin_lock_irqsave(&nvudc->lock, flags);
 	nvudc->elpg_is_processing = false;
@@ -4905,6 +4928,8 @@ static int tegra_xudc_enter_elpg(struct nv_udc_s *nvudc)
 	spin_lock_irqsave(&nvudc->lock, flags);
 	nvudc->elpg_is_processing = true;
 	spin_unlock_irqrestore(&nvudc->lock, flags);
+
+	nvudc_plat_phy_power_off(nvudc);
 
 	ret = tegra_powergate_power_off(TEGRA_POWERGATE_XUSBB);
 	if (ret)
@@ -4997,24 +5022,6 @@ static int nvudc_plat_phy_init(struct nv_udc_s *nvudc)
 	return 0;
 }
 
-static void nvudc_plat_phy_power_on(struct nv_udc_s *nvudc)
-{
-	phy_power_on(nvudc->usb2_phy);
-	phy_power_on(nvudc->usb3_phy);
-}
-
-static void nvudc_plat_phy_power_off(struct nv_udc_s *nvudc)
-{
-	phy_power_off(nvudc->usb2_phy);
-	phy_power_off(nvudc->usb3_phy);
-}
-
-static void nvudc_plat_phy_exit(struct nv_udc_s *nvudc)
-{
-	phy_exit(nvudc->usb2_phy);
-	phy_exit(nvudc->usb3_phy);
-}
-
 static int nvudc_suspend_platform(struct device *dev)
 {
 	struct nv_udc_s *nvudc;
@@ -5043,6 +5050,9 @@ static int nvudc_suspend_platform(struct device *dev)
 		tegra_xudc_enter_elpg(nvudc);
 	}
 
+	phy_exit(nvudc->usb2_phy);
+	phy_exit(nvudc->usb3_phy);
+
 	clk_disable(nvudc->pll_e);
 	clk_disable(nvudc->pll_u_480M);
 
@@ -5070,6 +5080,9 @@ static int nvudc_resume_platform(struct device *dev)
 	clk_enable(nvudc->pll_e);
 	clk_enable(nvudc->pll_u_480M);
 
+	phy_init(nvudc->usb3_phy);
+	phy_init(nvudc->usb2_phy);
+
 	spin_lock_irqsave(&nvudc->lock, flags);
 	nvudc->is_suspended = false;
 	spin_unlock_irqrestore(&nvudc->lock, flags);
@@ -5079,8 +5092,10 @@ static int nvudc_resume_platform(struct device *dev)
 		vbus_detected(nvudc);
 	}
 
+#if 0   /* FIXME: to enable */
 	/* Update current status of cable */
 	extcon_notifications(&nvudc->vbus_extcon_nb, 0, NULL);
+#endif
 
 	return 0;
 }
