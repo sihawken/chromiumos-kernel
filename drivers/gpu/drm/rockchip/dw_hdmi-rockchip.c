@@ -63,6 +63,7 @@ static const int dw_hdmi_rates[] = {
 	85500000,
 	88800000,	/* for 88.75 MHz, .056% off */
 	148500000,
+	297000000,
 };
 
 static const struct dw_hdmi_mpll_config rockchip_mpll_cfg[] = {
@@ -113,6 +114,12 @@ static const struct dw_hdmi_mpll_config rockchip_mpll_cfg[] = {
 			{ 0x0051, 0x0002},
 		},
 	}, {
+		CLK_PLUS_SLOP(297000000), {
+			{ 0x0040, 0x0003},
+			{ 0x3b4c, 0x0003},
+			{ 0x5a64, 0x0003},
+		},
+	}, {
 		~0UL, {
 			{ 0x00a0, 0x000a },
 			{ 0x2001, 0x000f },
@@ -132,7 +139,7 @@ static const struct dw_hdmi_curr_ctrl rockchip_cur_ctr[] = {
 	}, {
 		CLK_PLUS_SLOP(88750000),  { 0x0028, 0x0038, 0x0038 },
 	}, {
-		CLK_PLUS_SLOP(172800000), { 0x0038, 0x0038, 0x0038 },
+		CLK_PLUS_SLOP(297000000), { 0x0038, 0x0038, 0x0038 },
 	}, {
 		~0UL,                     { 0x0000, 0x0000, 0x0000},
 	}
@@ -142,7 +149,7 @@ static const struct dw_hdmi_phy_config rockchip_phy_config[] = {
 	/*pixelclk   symbol   term   vlev*/
 	{ CLK_PLUS_SLOP(74250000),  0x8009, 0x0004, 0x0272},
 	{ CLK_PLUS_SLOP(148500000), 0x802b, 0x0004, 0x028d},
-	{ CLK_PLUS_SLOP(297000000), 0x8039, 0x0005, 0x028d},
+	{ CLK_PLUS_SLOP(297000000), 0x8029, 0x0004, 0x01cd},
 	{ ~0UL,	                    0x0000, 0x0000, 0x0000}
 };
 
