@@ -105,5 +105,7 @@ struct mtk_afe {
 	struct regmap *regmap;
 	struct mtk_afe_memif memif[MTK_AFE_MEMIF_NUM];
 	struct clk *clocks[MTK_CLK_NUM];
+	unsigned int backup_regs[32];
+	bool suspended;
 };
 #endif
