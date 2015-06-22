@@ -129,6 +129,10 @@ gk20a_instobj_lock(struct nvkm_object *object)
 	struct gk20a_instmem_priv *priv = (void *)nvkm_instmem(object);
 	unsigned long flags;
 	spin_lock_irqsave(&priv->lock, flags);
+
+	/* Dummy -- ensure ordering with the GPU */
+	nv_wr32(priv, 0x700000, nv_rd32(priv, 0x700000));
+
 	return flags;
 }
 
@@ -136,6 +140,10 @@ void
 gk20a_instobj_unlock(struct nvkm_object *object, unsigned long flags)
 {
 	struct gk20a_instmem_priv *priv = (void *)nvkm_instmem(object);
+	struct device *dev = nv_device_base(nv_device(priv));
+
+	/* Dummy -- ensure ordering with the GPU */
+	nv_wr32(priv, 0x700000, nv_rd32(priv, 0x700000));
 	spin_unlock_irqrestore(&priv->lock, flags);
 }
 
@@ -144,14 +152,12 @@ gk20a_instobj_wr32_unlocked(struct nvkm_object *object, u64 offset, u32 data)
 {
 	struct gk20a_instmem_priv *priv = (void *)nvkm_instmem(object);
 	struct gk20a_instobj_priv *node = (void *)object;
+	struct gk20a_instobj_dma *node_dma = (void*)object;
 	u64 base = (node->mem->offset + offset) & 0xffffff00000ULL;
 	u64 addr = (node->mem->offset + offset) & 0x000000fffffULL;
+	u32 *ramin_ptr = node_dma->cpuaddr;
 
-	if (unlikely(priv->addr != base)) {
-		nv_wr32(priv, 0x001700, base >> 16);
-		priv->addr = base;
-	}
-	nv_wr32(priv, 0x700000 + addr, data);
+	ramin_ptr[offset / 4] = data;
 }
 
 static void
@@ -443,7 +449,6 @@ gk20a_instmem_ctor(struct nvkm_object *parent, struct nvkm_object *engine,
 		dma_set_attr(DMA_ATTR_NON_CONSISTENT, &priv->attrs);
 		dma_set_attr(DMA_ATTR_WEAK_ORDERING, &priv->attrs);
 		dma_set_attr(DMA_ATTR_WRITE_COMBINE, &priv->attrs);
-		dma_set_attr(DMA_ATTR_NO_KERNEL_MAPPING, &priv->attrs);
 
 		nv_info(priv, "using DMA API\n");
 	}
