@@ -27,6 +27,7 @@
 #include <linux/reset.h>
 #include <linux/slab.h>
 #include <linux/workqueue.h>
+#include <linux/extcon.h>
 
 #include <soc/tegra/pmc.h>
 #include <soc/tegra/xusb.h>
@@ -182,6 +183,7 @@ struct tegra_xhci_soc_data {
 	const struct tegra_xhci_phy_type *phy_types;
 	unsigned int num_types;
 	bool scale_ss_clock;
+	void (*reset_sspi)(struct work_struct *work);
 };
 
 struct tegra_xhci_hcd {
@@ -189,9 +191,6 @@ struct tegra_xhci_hcd {
 	struct usb_hcd *hcd;
 
 	int host_irq;
-	int padctl_irq;
-	int usb2_irq;
-	int usb3_irq;
 
 	void __iomem *ipfs_base;
 	struct regmap *fpci_regs;
@@ -229,6 +228,12 @@ struct tegra_xhci_hcd {
 	size_t fw_size;
 	dma_addr_t fw_dma_addr;
 	bool fw_loaded;
+
+	/* extcon */
+	bool vbus_detected;
+	struct extcon_dev *vbus_extcon_dev;
+	struct notifier_block vbus_extcon_nb;
+	struct work_struct reset_sspi_work;
 };
 
 static struct hc_driver __read_mostly tegra_xhci_hc_driver;
@@ -680,6 +685,38 @@ static inline struct tegra_xhci_hcd *hcd_to_tegra_xhci(struct usb_hcd *hcd)
 	return (struct tegra_xhci_hcd *) dev_get_drvdata(hcd->self.controller);
 }
 
+static void tegra210_xhci_reset_sspi_work(struct work_struct *work)
+{
+	struct tegra_xhci_hcd *tegra =
+		container_of(work, struct tegra_xhci_hcd, reset_sspi_work);
+	struct xhci_hcd *xhci = hcd_to_xhci(tegra->hcd);
+	struct tegra_xusb_mbox_msg msg;
+	int ret;
+
+	/* skip if xhci-tegra isn't loaded */
+	if (!tegra->fw_loaded)
+		return;
+
+	dev_dbg(tegra->dev, "%s\n", __func__);
+
+	/* TODO: OTG support. Use mutex for protection for these 3 steps */
+	/* set PP=0 for port 0 (1-based) */
+	xhci_hub_control(xhci->shared_hcd, ClearPortFeature,
+			USB_PORT_FEAT_POWER, 1, NULL, 0);
+
+	/* send RESET_SSPI mbox to FW, wait for ACK */
+	msg.cmd = MBOX_CMD_RESET_SSPI;
+	msg.data = 1; /* 1-based port number */
+	ret = mbox_send_message(tegra->mbox_chan, &msg);
+	if (ret < 0)
+		dev_warn(tegra->dev, "%s: error sending RESET_SSPI:%d\n",
+				__func__, ret);
+
+	/* set PP=1 for port 0 (1-based) */
+	xhci_hub_control(xhci->shared_hcd, SetPortFeature,
+			USB_PORT_FEAT_POWER, 1, NULL, 0);
+}
+
 static void tegra_xhci_quirks(struct device *dev, struct xhci_hcd *xhci)
 {
 	xhci->quirks |= XHCI_PLAT;
@@ -743,6 +780,7 @@ static const struct tegra_xhci_soc_data tegra210_soc_data = {
 	.phy_types = tegra210_phy_types,
 	.num_types = ARRAY_SIZE(tegra210_phy_types),
 	.scale_ss_clock = false,
+	.reset_sspi = tegra210_xhci_reset_sspi_work,
 };
 MODULE_FIRMWARE("nvidia/tegra210/xusb.bin");
 
@@ -838,6 +876,7 @@ static int tegra_xhci_probe(struct platform_device *pdev)
 	struct phy *phy;
 	unsigned int i, j, k;
 	int ret;
+	int irq;
 
 	BUILD_BUG_ON(sizeof(struct tegra_xhci_fw_cfgtbl) != 256);
 
@@ -880,15 +919,15 @@ static int tegra_xhci_probe(struct platform_device *pdev)
 		goto put_hcd;
 	}
 
-	tegra->padctl_irq = platform_get_irq_byname(pdev, "padctl");
-	if (tegra->padctl_irq < 0) {
-		ret = tegra->padctl_irq;
+	irq = platform_get_irq_byname(pdev, "padctl");
+	if (irq < 0) {
+		ret = irq;
 		dev_err(tegra->dev, "%s: padctl IRQ request failed!\n",
 				__func__);
 		goto put_hcd;
 	}
 
-	ret = devm_request_threaded_irq(&pdev->dev, tegra->padctl_irq, NULL,
+	ret = devm_request_threaded_irq(&pdev->dev, irq, NULL,
 			tegra_xhci_padctl_irq,
 			IRQ_TYPE_LEVEL_HIGH | IRQF_ONESHOT,
 			dev_name(&pdev->dev), tegra);
@@ -1036,6 +1075,10 @@ static int tegra_xhci_probe(struct platform_device *pdev)
 				      tegra_xhci_probe_finish);
 	if (ret < 0)
 		goto disable_phy;
+
+	/* OTG support for switching from dev->host mode */
+	if (tegra->soc->reset_sspi)
+		INIT_WORK(&tegra->reset_sspi_work, tegra->soc->reset_sspi);
 
 	return 0;
 
@@ -1266,6 +1309,7 @@ static int tegra_xhci_powergate(struct tegra_xhci_hcd *tegra)
 
 		tegra_xusb_utmi_phy_get_t_p_rpd_ctrl(phy,
 				&tctrl, &pctrl, &rpd_ctrl);
+
 		/* utmi port starts at 4 */
 		speed = port_speed(tegra, i + NUM_PHY(TEGRA_XUSB_USB3_PHY));
 		tegra_pmc_utmi_sleep_enter(i, speed, tctrl, pctrl, rpd_ctrl);
@@ -1383,6 +1427,7 @@ static int tegra_xhci_suspend(struct device *dev)
 {
 	struct tegra_xhci_hcd *tegra = dev_get_drvdata(dev);
 	int ret;
+	int i;
 
 	dev_dbg(tegra->dev, "%s: system suspend: begin\n", __func__);
 
@@ -1394,6 +1439,14 @@ static int tegra_xhci_suspend(struct device *dev)
 				__func__, ret);
 			return ret;
 		}
+	}
+
+	/* exiting phy */
+	for (i = 0; i < tegra->num_phys; i++) {
+		ret = phy_exit(tegra->phys[i]);
+		if (ret)
+			dev_warn(tegra->dev, "%s: failed to exit phy %d\n",
+					__func__, i);
 	}
 
 	pm_runtime_disable(dev);
@@ -1416,6 +1469,7 @@ static int tegra_xhci_resume(struct device *dev)
 {
 	struct tegra_xhci_hcd *tegra = dev_get_drvdata(dev);
 	int ret;
+	int i;
 
 	dev_dbg(tegra->dev, "%s: system resume: begin\n", __func__);
 
@@ -1429,6 +1483,14 @@ static int tegra_xhci_resume(struct device *dev)
 		dev_err(tegra->dev, "%s: failed to enable regulators: %d",
 				__func__, ret);
 		return ret;
+	}
+
+	/* re-init phy */
+	for (i = 0; i < tegra->num_phys; i++) {
+		ret = phy_init(tegra->phys[i]);
+		if (ret)
+			dev_warn(tegra->dev, "%s: failed to init phy %d\n",
+					__func__, i);
 	}
 
 	ret = tegra_xhci_unpowergate(tegra);
