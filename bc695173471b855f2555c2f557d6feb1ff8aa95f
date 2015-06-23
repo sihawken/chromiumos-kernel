@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "fe23d6e9_3005ee83",
+        "filename": "drivers/mfd/cros_ec_debugfs.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1117055
+      },
+      "writtenOn": "2015-06-23T21:28:34Z",
+      "side": 1,
+      "message": "This array can\u0027t be static anymore, in this case. I\u0027d rather not have memory management going on here.",
+      "parentUuid": "79254042_fc4f5839",
+      "revId": "bc695173471b855f2555c2f557d6feb1ff8aa95f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "59e07c3c_d6fea47c",
         "filename": "drivers/mfd/cros_ec_debugfs.c",
         "patchSetId": 2
@@ -53,6 +71,24 @@
     },
     {
       "key": {
+        "uuid": "fe23d6e9_90cc9ada",
+        "filename": "drivers/mfd/cros_ec_debugfs.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1117055
+      },
+      "writtenOn": "2015-06-23T21:28:34Z",
+      "side": 1,
+      "message": "Can we push this first and worry about this after the relevant bits get backported? It shouldn\u0027t change the way the EC log buffer works from userspace, since all userspace knows is that we block until the kernel has collected some data.",
+      "parentUuid": "992af412_29b915b7",
+      "revId": "bc695173471b855f2555c2f557d6feb1ff8aa95f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "79254042_fc3bd88b",
         "filename": "drivers/mfd/cros_ec_debugfs.c",
         "patchSetId": 2
@@ -81,6 +117,24 @@
       "writtenOn": "2015-06-11T19:56:20Z",
       "side": 1,
       "message": "check cros_ec_get_host_command_version_mask()\nThis function is still static, we should open it.",
+      "revId": "bc695173471b855f2555c2f557d6feb1ff8aa95f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7e0fe678_fd48477d",
+        "filename": "drivers/mfd/cros_ec_debugfs.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 209,
+      "author": {
+        "id": 1117055
+      },
+      "writtenOn": "2015-06-23T21:28:34Z",
+      "side": 1,
+      "message": "This function only exists in 3.18, should we backport it?",
+      "parentUuid": "59e07c3c_d652243c",
       "revId": "bc695173471b855f2555c2f557d6feb1ff8aa95f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
