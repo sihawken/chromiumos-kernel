@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9efbba85_afadf573",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8173-oak.dtsi",
+        "patchSetId": 25
+      },
+      "lineNbr": 222,
+      "author": {
+        "id": 1116939
+      },
+      "writtenOn": "2015-06-23T16:41:43Z",
+      "side": 1,
+      "message": "can you uncomment this and add three other attributes so it becomes:\n\nsd-uhs-sdr12;\nsd-uhs-sdr25;\nsd-uhs-sdr50;\nsd-uhs-sdr104;\n\nWe need mmc to operate in UHS mode so we can get fast wifi.",
+      "range": {
+        "startLine": 222,
+        "startChar": 1,
+        "endLine": 222,
+        "endChar": 15
+      },
+      "revId": "94d30874b2cb67966d4cfef32ec8eb7e99bd58cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
