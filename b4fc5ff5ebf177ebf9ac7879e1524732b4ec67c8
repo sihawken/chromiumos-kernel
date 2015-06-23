@@ -1,0 +1,113 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7e0fe678_43f42682",
+        "filename": "drivers/gpu/arm/midgard/platform/rk/mali_kbase_rk.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 234,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2015-06-23T17:54:37Z",
+      "side": 1,
+      "message": "Remove the word \"backwards\"",
+      "range": {
+        "startLine": 234,
+        "startChar": 50,
+        "endLine": 234,
+        "endChar": 60
+      },
+      "revId": "b4fc5ff5ebf177ebf9ac7879e1524732b4ec67c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7e0fe678_c3281611",
+        "filename": "drivers/gpu/arm/midgard/platform/rk/mali_kbase_rk.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 401,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2015-06-23T17:54:37Z",
+      "side": 1,
+      "message": "Possibly wrong now?  I think this used to pick the lowest voltage / freq and now picks the highest.  Is that OK?",
+      "range": {
+        "startLine": 401,
+        "startChar": 41,
+        "endLine": 401,
+        "endChar": 42
+      },
+      "revId": "b4fc5ff5ebf177ebf9ac7879e1524732b4ec67c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9e149a89_84cc66da",
+        "filename": "drivers/gpu/arm/midgard/platform/rk/mali_kbase_rk.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 413,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2015-06-23T17:54:37Z",
+      "side": 1,
+      "message": "If you change above, probably also change this...",
+      "range": {
+        "startLine": 413,
+        "startChar": 11,
+        "endLine": 413,
+        "endChar": 28
+      },
+      "revId": "b4fc5ff5ebf177ebf9ac7879e1524732b4ec67c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5ecce27c_82af1a9b",
+        "filename": "drivers/gpu/arm/midgard/platform/rk/mali_kbase_rk.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 451,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2015-06-23T17:54:37Z",
+      "side": 1,
+      "message": "How about adding:\n\n if ((kbase_rk-\u003efv_table_length \u003e 1) \u0026\u0026 \n     (be32_to_cpup(val[0]) \u003c (be32_to_cpup(val[2])) {\n   dev_warn(..., \"Old backward DVFS table; converting\\n\");\n   start \u003d kbase_rk-\u003efv_table_length - 1;\n   end \u003d 0;\n   dir \u003d -1;\n } else {\n   start \u003d 0;\n   end \u003d kbase_rk-\u003efv_table_length - 1\n   dir \u003d 1;\n }\n for (i \u003d start; i !\u003d kbase_rk-\u003efv_table_length + dir; i +\u003d dir) {\n   ...\n }\n\n...then you can put this CL first...",
+      "revId": "b4fc5ff5ebf177ebf9ac7879e1524732b4ec67c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9e149a89_04f4f652",
+        "filename": "drivers/gpu/arm/midgard/platform/rk/mali_kbase_rk_dvfs.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2015-06-23T17:54:37Z",
+      "side": 1,
+      "message": "Not a new bug for you, but doesn\u0027t this need to match the set of entries in the device tree?  ...because it doesn\u0027t.  500000 is commented out in the device tree...\n\nYou\u0027re setting \"current_level\" directly here and that needs to match exactly what\u0027s in the device tree...\n\nPlease fix that (possibly by just commenting out the 500000000 line here) first before doing the rest of these changes.",
+      "range": {
+        "startLine": 27,
+        "startChar": 1,
+        "endLine": 32,
+        "endChar": 22
+      },
+      "revId": "b4fc5ff5ebf177ebf9ac7879e1524732b4ec67c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
