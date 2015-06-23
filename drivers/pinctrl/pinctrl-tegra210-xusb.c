@@ -53,6 +53,8 @@
 #define XUSB_PADCTL_USB2_PAD_MUX_USB2_BIAS_PAD_MASK 0x3
 #define XUSB_PADCTL_USB2_PAD_MUX_USB2_BIAS_PAD_XUSB 0x1
 
+#define XUSB_PADCTL_USB3_PAD_MUX 0x028
+
 #define XUSB_PADCTL_USB2_PORT_CAP 0x008
 #define XUSB_PADCTL_USB2_PORT_CAP_PORTX_CAP_SHIFT(x) ((x) * 4)
 #define XUSB_PADCTL_USB2_PORT_CAP_PORT_CAP_MASK 0x3
@@ -250,6 +252,9 @@
 
 #define XUSB_PADCTL_USB2_VBUS_ID 0xc60
 #define XUSB_PADCTL_USB2_VBUS_ID_VBUS_OVERRIDE (1 << 14)
+#define XUSB_PADCTL_USB2_VBUS_ID_ID_OVERRIDE   (0xf << 18)
+#define XUSB_PADCTL_USB2_VBUS_ID_ID_OVERRIDE_RID_FLOAT    (0x8 << 18)
+#define XUSB_PADCTL_USB2_VBUS_ID_ID_OVERRIDE_RID_GND      (0x0 << 18)
 
 struct tegra210_xusb_fuse_calibration {
 	u32 hs_curr_level[4];
@@ -270,6 +275,9 @@ struct tegra210_xusb_padctl {
 	unsigned int pex_enable;
 	unsigned int sata_enable;
 };
+
+/* for LP0 */
+static u32 usb2_pad_mux, usb3_pad_mux;
 
 static int tegra210_pex_uphy_enable(struct tegra_xusb_padctl *padctl)
 {
@@ -1215,8 +1223,18 @@ static void tegra210_utmi_vbus_override(struct tegra_xusb_utmi_phy *utmi,
 	value = padctl_readl(padctl, XUSB_PADCTL_USB2_VBUS_ID);
 	if (set)
 		value |= XUSB_PADCTL_USB2_VBUS_ID_VBUS_OVERRIDE;
+		/*
+		 * TODO: need to set ID override here for device mode
+		 * value &= ~XUSB_PADCTL_USB2_VBUS_ID_ID_OVERRIDE;
+		 * value |= XUSB_PADCTL_USB2_VBUS_ID_ID_OVERRIDE_RID_FLOAT;
+		 */
 	else
 		value &= ~XUSB_PADCTL_USB2_VBUS_ID_VBUS_OVERRIDE;
+		/*
+		 * TODO: need to set ID override here for host mode
+		 * value &= ~XUSB_PADCTL_USB2_VBUS_ID_ID_OVERRIDE;
+		 * value |= XUSB_PADCTL_USB2_VBUS_ID_ID_OVERRIDE_RID_GND;
+		 */
 	padctl_writel(padctl, value, XUSB_PADCTL_USB2_VBUS_ID);
 }
 
@@ -1242,7 +1260,6 @@ static int tegra210_xusb_utmi_phy_get_t_p_rpd_ctrl(struct phy *phy,
 
 	return 0;
 }
-EXPORT_SYMBOL(tegra210_xusb_utmi_phy_get_t_p_rpd_ctrl);
 
 static const struct phy_ops tegra210_utmi_phy_ops = {
 	.init = tegra210_utmi_phy_init,
@@ -1844,6 +1861,24 @@ static int tegra210_xusb_phy_wake_disable(struct phy *phy)
 	return 0;
 }
 
+static int tegra210_xusb_padctl_suspend(struct tegra_xusb_padctl *padctl)
+{
+	usb2_pad_mux = padctl_readl(padctl, XUSB_PADCTL_USB2_PAD_MUX);
+	usb3_pad_mux = padctl_readl(padctl, XUSB_PADCTL_USB3_PAD_MUX);
+	dev_dbg(padctl->dev, "%s save usb2_mux:%#x usb3_mux:%#x\n",
+			__func__, usb2_pad_mux, usb3_pad_mux);
+	return 0;
+}
+
+static int tegra210_xusb_padctl_resume(struct tegra_xusb_padctl *padctl)
+{
+	padctl_writel(padctl, usb2_pad_mux, XUSB_PADCTL_USB2_PAD_MUX);
+	padctl_writel(padctl, usb3_pad_mux, XUSB_PADCTL_USB3_PAD_MUX);
+	dev_dbg(padctl->dev, "%s restore usb2_mux:%#x usb3_mux:%#x\n",
+			__func__, usb2_pad_mux, usb3_pad_mux);
+	return 0;
+}
+
 const struct tegra_xusb_padctl_soc tegra210_xusb_padctl_soc = {
 	.num_pins = ARRAY_SIZE(tegra210_pins),
 	.pins = tegra210_pins,
@@ -1869,6 +1904,8 @@ const struct tegra_xusb_padctl_soc tegra210_xusb_padctl_soc = {
 	.utmi_phy_get_t_p_rpd_ctrl = tegra210_xusb_utmi_phy_get_t_p_rpd_ctrl,
 	.probe = tegra210_xusb_padctl_probe,
 	.remove = tegra210_xusb_padctl_remove,
+	.suspend = tegra210_xusb_padctl_suspend,
+	.resume = tegra210_xusb_padctl_resume,
 };
 EXPORT_SYMBOL_GPL(tegra210_xusb_padctl_soc);
 
