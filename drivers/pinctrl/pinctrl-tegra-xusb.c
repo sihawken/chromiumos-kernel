@@ -1118,9 +1118,37 @@ static int tegra_xusb_padctl_remove(struct platform_device *pdev)
 	return err;
 }
 
+#ifdef CONFIG_PM_SLEEP
+static int tegra_xusb_padctl_suspend(struct device *dev)
+{
+	struct tegra_xusb_padctl *padctl = dev_get_drvdata(dev);
+	int err = 0;
+
+	if (padctl->soc->suspend)
+		err = padctl->soc->suspend(padctl);
+	return err;
+}
+
+static int tegra_xusb_padctl_resume(struct device *dev)
+{
+	struct tegra_xusb_padctl *padctl = dev_get_drvdata(dev);
+	int err = 0;
+
+	if (padctl->soc->resume)
+		err = padctl->soc->resume(padctl);
+	return err;
+}
+
+SIMPLE_DEV_PM_OPS(tegra_xusb_pm_ops,
+		tegra_xusb_padctl_suspend, tegra_xusb_padctl_resume);
+#endif
+
 static struct platform_driver tegra_xusb_padctl_driver = {
 	.driver = {
 		.name = "tegra-xusb-padctl",
+#ifdef CONFIG_PM_SLEEP
+		.pm = &tegra_xusb_pm_ops,
+#endif
 		.of_match_table = tegra_xusb_padctl_of_match,
 	},
 	.probe = tegra_xusb_padctl_probe,
