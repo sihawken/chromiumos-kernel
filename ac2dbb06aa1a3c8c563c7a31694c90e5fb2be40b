@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3ec48e7c_99dadb10",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-06-24T04:16:31Z",
+      "side": 1,
+      "message": "We should probably also compile test for other chromeos-3.18 platforms:\n\n emerge-glados chromeos-kernel-3_18\n emerge-oak chromeos-kernel-3_18\n emerge-strago chromeos-kernel-3_18\n emerge-smaug chromeos-kernel-3_18",
+      "range": {
+        "startLine": 23,
+        "startChar": 4,
+        "endLine": 23,
+        "endChar": 28
+      },
+      "revId": "ac2dbb06aa1a3c8c563c7a31694c90e5fb2be40b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
