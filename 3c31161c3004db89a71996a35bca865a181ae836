@@ -22,6 +22,30 @@
       "revId": "3c31161c3004db89a71996a35bca865a181ae836",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fe0bd6a6_ad3669a1",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_vop.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1243,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2015-06-24T19:43:21Z",
+      "side": 1,
+      "message": "The input clock here is in kHz.  ...so we end up in Mhz.\n\nIn [8]: hex(594000000)\nOut[8]: \u00270x2367b880\u0027\n\n...also note that clk_set_rate() takes an \"unsigned long\", so doing 64-bit math here doesn\u0027t seem worthwhile?",
+      "parentUuid": "de02928c_6c5f4fb9",
+      "range": {
+        "startLine": 1243,
+        "startChar": 32,
+        "endLine": 1243,
+        "endChar": 34
+      },
+      "revId": "3c31161c3004db89a71996a35bca865a181ae836",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
