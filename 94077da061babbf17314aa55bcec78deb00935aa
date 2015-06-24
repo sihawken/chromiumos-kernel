@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "feecb63d_5fb58bb8",
+        "filename": "drivers/net/wireless/bcmdhd/dhd_custom_platdev.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 642,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2015-06-24T22:27:31Z",
+      "side": 1,
+      "message": "kfree() takes NULLs just fine, no need to test. Same for dev_kfree_skb().",
+      "revId": "94077da061babbf17314aa55bcec78deb00935aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9efd7aeb_3cf891bb",
+        "filename": "drivers/net/wireless/bcmdhd/dhd_custom_platdev.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 661,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2015-06-24T22:27:31Z",
+      "side": 1,
+      "message": "Why do you need this naked return?",
+      "revId": "94077da061babbf17314aa55bcec78deb00935aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
