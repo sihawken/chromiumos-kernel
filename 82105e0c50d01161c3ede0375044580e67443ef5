@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1ebb4af3_b817d9d2",
+        "filename": "drivers/gpu/arm/midgard/platform/rk/mali_kbase_rk.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 465,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2015-06-24T15:09:50Z",
+      "side": 1,
+      "message": "nit: can just loop to \"end + dir\" and avoid the extra copy at the end.",
+      "revId": "82105e0c50d01161c3ede0375044580e67443ef5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
