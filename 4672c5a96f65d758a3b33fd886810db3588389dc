@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "be707e50_4dca7990",
+        "filename": "arch/arm64/boot/dts/tegra/tegra210-smaug-sysedp.dtsi",
+        "patchSetId": 2
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1108834
+      },
+      "writtenOn": "2015-06-24T20:58:12Z",
+      "side": 1,
+      "message": "The values in this table are suspect.",
+      "revId": "4672c5a96f65d758a3b33fd886810db3588389dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7e252642_b3c4b884",
+        "filename": "arch/arm64/boot/dts/tegra/tegra210-smaug-sysedp.dtsi",
+        "patchSetId": 2
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1108834
+      },
+      "writtenOn": "2015-06-24T20:58:12Z",
+      "side": 1,
+      "message": "This value is also suspect.",
+      "revId": "4672c5a96f65d758a3b33fd886810db3588389dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
