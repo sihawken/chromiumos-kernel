@@ -29,6 +29,12 @@
 	mediatek,height = <768>;
 };
 
+&hdmi0 {
+	gpios = <&pio 42 GPIO_ACTIVE_HIGH>, /* flt_n_5v */
+		<&pio 127 GPIO_ACTIVE_HIGH>;/* 5v enable */
+	status = "okay";
+};
+
 &i2c3 {
 	ite6151: edp-bridge@5c {
 		compatible = "ite,it6151";
