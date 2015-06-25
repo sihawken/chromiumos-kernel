@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5ee0623c_45313ca8",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8173-oak.dtsi",
+        "patchSetId": 2
+      },
+      "lineNbr": 236,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-06-25T13:50:21Z",
+      "side": 1,
+      "message": "please add a blank line before enumerating devices on the bus.",
+      "range": {
+        "startLine": 236,
+        "startChar": 1,
+        "endLine": 236,
+        "endChar": 8
+      },
+      "revId": "21f7fc00fb55489dffa1b544df6facffd2e2beb9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5ee0623c_852b4434",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8173-oak.dtsi",
+        "patchSetId": 2
+      },
+      "lineNbr": 238,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-06-25T13:50:21Z",
+      "side": 1,
+      "message": "This is not required here, and we usually spell it out \"okay\".",
+      "range": {
+        "startLine": 238,
+        "startChar": 2,
+        "endLine": 238,
+        "endChar": 16
+      },
+      "revId": "21f7fc00fb55489dffa1b544df6facffd2e2beb9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7e5366ca_83303e78",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8173-oak.dtsi",
+        "patchSetId": 2
+      },
+      "lineNbr": 244,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-06-25T13:50:21Z",
+      "side": 1,
+      "message": "These parameters need to be described in a dt binding doc.",
+      "range": {
+        "startLine": 240,
+        "startChar": 0,
+        "endLine": 244,
+        "endChar": 29
+      },
+      "revId": "21f7fc00fb55489dffa1b544df6facffd2e2beb9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
