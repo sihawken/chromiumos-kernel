@@ -25,6 +25,14 @@
 
 #include "priv.h"
 
+#ifdef __KERNEL__
+#include <linux/debugfs.h>
+#endif
+
+#ifdef CONFIG_DEBUG_FS
+static int nvkm_ltc_debug_init(struct nvkm_ltc_priv *priv);
+#endif
+
 struct nvkm_ltc_tags {
 	struct kref ref;
 	struct list_head head;
@@ -227,5 +235,48 @@ nvkm_ltc_create_(struct nvkm_object *parent, struct nvkm_object *engine,
 
 	mutex_init(&tags_lock);
 
+#ifdef CONFIG_DEBUG_FS
+	nvkm_ltc_debug_init(priv);
+#endif
+
 	return 0;
 }
+
+#ifdef CONFIG_DEBUG_FS
+
+static int ltc_show(struct seq_file *s, void *data)
+{
+	struct nvkm_ltc_priv *priv = s->private;
+	struct nvkm_ltc_tags *tags;
+
+	mutex_lock(&tags_lock);
+	list_for_each_entry(tags, &tags_list, head) {
+		seq_printf(s, "phys=0x%016llx, length=0x%08x, refcount=%d\n",
+				tags->phys, tags->length, atomic_read(&tags->ref.refcount));
+	}
+	mutex_unlock(&tags_lock);
+
+	return 0;
+}
+
+static int ltc_open(struct inode *inode, struct file *file)
+{
+	return single_open(file, ltc_show, inode->i_private);
+}
+
+static const struct file_operations ltc_fops = {
+	.open		= ltc_open,
+	.read		= seq_read,
+	.llseek		= seq_lseek,
+	.release	= single_release,
+};
+static int nvkm_ltc_debug_init(struct nvkm_ltc_priv *priv)
+{
+	if (!debugfs_create_file("ltc", S_IRUGO | S_IWUSR,
+				 NULL, priv, &ltc_fops))
+		return -EINVAL;
+
+	return 0;
+}
+
+#endif /* CONFIG_DEBUG_FS */
