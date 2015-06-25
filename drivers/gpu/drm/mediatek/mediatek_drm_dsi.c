@@ -1266,6 +1266,60 @@ static int mtk_dsi_remove(struct platform_device *pdev)
 	return 0;
 }
 
+#ifdef CONFIG_PM_SLEEP
+static int mtk_dsi_suspend(struct device *dev)
+{
+	struct mtk_dsi *dsi = NULL;
+	int ret = 0;
+
+	dsi = dev_get_drvdata(dev);
+	if (!dsi) {
+		mtk_dsi_err("dsi is null\n");
+		ret = -EINVAL;
+		goto errcode;
+	}
+
+
+	mtk_output_dsi_disable(dsi);
+	mtk_dsi_info("dsi suspend success!\n");
+
+	return 0;
+
+errcode:
+	mtk_dsi_err("dsi suspend failed!\n");
+	return ret;
+}
+
+static int mtk_dsi_resume(struct device *dev)
+{
+	struct mtk_dsi *dsi = NULL;
+	int ret = 0;
+
+	dsi = dev_get_drvdata(dev);
+	if (!dsi) {
+		mtk_dsi_err("dsi is null\n");
+		ret = -EINVAL;
+		goto errcode;
+	}
+
+
+	mtk_output_dsi_enable(dsi);
+	mtk_dsi_info("dsi resume success!\n");
+
+	return 0;
+
+errcode:
+	mtk_dsi_err("dsi resume failed!\n");
+	return ret;
+}
+
+static const struct dev_pm_ops mediatek_dsi_pm_ops = {
+	SET_SYSTEM_SLEEP_PM_OPS(mtk_dsi_suspend, mtk_dsi_resume)
+};
+
+#endif
+
+
 static const struct of_device_id mtk_dsi_of_match[] = {
 	{ .compatible = "mediatek,mt8173-dsi" },
 	{ },
@@ -1278,6 +1332,10 @@ struct platform_driver mtk_dsi_driver = {
 		.name = "mtk-dsi",
 		.of_match_table = mtk_dsi_of_match,
 		.owner	= THIS_MODULE,
+#ifdef CONFIG_PM_SLEEP
+		.pm = &mediatek_dsi_pm_ops,
+#endif
+
 	},
 };
 
