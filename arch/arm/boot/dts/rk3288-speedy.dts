@@ -12,6 +12,7 @@
 #include "rk3288-veyron-chromebook.dtsi"
 #include "rk3288-veyron-lpddr.dtsi"
 #include "cros-ec-sbs.dtsi"
+#include "marvell_caldata_speedy.dtsi"
 
 / {
 	model = "Google Speedy";
