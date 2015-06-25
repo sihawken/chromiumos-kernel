@@ -21,7 +21,6 @@
 #include <linux/gpio/consumer.h>
 #include <linux/acpi.h>
 #include <linux/dmi.h>
-#include <linux/regulator/consumer.h>
 #include <sound/core.h>
 #include <sound/pcm.h>
 #include <sound/pcm_params.h>
@@ -222,6 +221,11 @@ static const struct reg_default rt5645_reg[] = {
 	{ 0xfd, 0x0002 },
 	{ 0xfe, 0x10ec },
 	{ 0xff, 0x6308 },
+};
+
+static const char *const rt5645_supply_names[RT5645_NUM_SUPPLIES] = {
+	"avdd",
+	"cpvdd",
 };
 
 static int rt5645_reset(struct snd_soc_codec *codec)
@@ -3160,8 +3164,7 @@ static int rt5645_i2c_probe(struct i2c_client *i2c,
 {
 	struct rt5645_platform_data *pdata = dev_get_platdata(&i2c->dev);
 	struct rt5645_priv *rt5645;
-	struct regulator *reg_avdd;
-	int ret;
+	int ret, i;
 	unsigned int val;
 
 	rt5645 = devm_kzalloc(&i2c->dev, sizeof(struct rt5645_priv),
@@ -3195,23 +3198,21 @@ static int rt5645_i2c_probe(struct i2c_client *i2c,
 		return ret;
 	}
 
-	/* set AVDD/DACREF/DBVDD voltage */
-	reg_avdd = devm_regulator_get(&i2c->dev, "avdd");
-	if (IS_ERR(reg_avdd)) {
-		dev_err(&i2c->dev, "failed to get avdd\n");
-		return PTR_ERR(reg_avdd);
-	}
-	ret = regulator_set_voltage(reg_avdd, 1710000, 1900000);
-	if (ret != 0) {
-		dev_err(&i2c->dev, "Failed to set avdd: %d\n", ret);
+	for (i = 0; i < ARRAY_SIZE(rt5645->supplies); i++)
+		rt5645->supplies[i].supply = rt5645_supply_names[i];
+
+	ret = devm_regulator_bulk_get(&i2c->dev,
+				      ARRAY_SIZE(rt5645->supplies),
+				      rt5645->supplies);
+	if (ret) {
+		dev_err(&i2c->dev, "Failed to request supplies: %d\n", ret);
 		return ret;
 	}
-	dev_info(&i2c->dev, "avdd = %d uv\n",
-		 regulator_get_voltage(reg_avdd));
 
-	ret = regulator_enable(reg_avdd);
-	if (ret != 0) {
-		dev_err(&i2c->dev, "Failed to enable avdd: %d\n", ret);
+	ret = regulator_bulk_enable(ARRAY_SIZE(rt5645->supplies),
+				    rt5645->supplies);
+	if (ret) {
+		dev_err(&i2c->dev, "Failed to enable supplies: %d\n", ret);
 		return ret;
 	}
 
@@ -3228,7 +3229,7 @@ static int rt5645_i2c_probe(struct i2c_client *i2c,
 		dev_err(&i2c->dev,
 			"Device with ID register %x is not rt5645 or rt5650\n",
 			val);
-		return -ENODEV;
+		goto err_enable;
 	}
 
 	regmap_write(rt5645->regmap, RT5645_RESET, 0);
@@ -3364,8 +3365,16 @@ static int rt5645_i2c_probe(struct i2c_client *i2c,
 			dev_err(&i2c->dev, "Failed to reguest IRQ: %d\n", ret);
 	}
 
-	return snd_soc_register_codec(&i2c->dev, &soc_codec_dev_rt5645,
+	ret =  snd_soc_register_codec(&i2c->dev, &soc_codec_dev_rt5645,
 				      rt5645_dai, ARRAY_SIZE(rt5645_dai));
+	if (ret)
+		goto err_enable;
+
+	return 0;
+
+err_enable:
+	regulator_bulk_disable(ARRAY_SIZE(rt5645->supplies), rt5645->supplies);
+	return ret;
 }
 
 static int rt5645_i2c_remove(struct i2c_client *i2c)
@@ -3378,6 +3387,7 @@ static int rt5645_i2c_remove(struct i2c_client *i2c)
 	cancel_delayed_work_sync(&rt5645->jack_detect_work);
 
 	snd_soc_unregister_codec(&i2c->dev);
+	regulator_bulk_disable(ARRAY_SIZE(rt5645->supplies), rt5645->supplies);
 
 	return 0;
 }

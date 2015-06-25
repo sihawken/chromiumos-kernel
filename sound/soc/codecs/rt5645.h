@@ -12,6 +12,7 @@
 #ifndef __RT5645_H__
 #define __RT5645_H__
 
+#include <linux/regulator/consumer.h>
 #include <sound/rt5645.h>
 
 /* Info */
@@ -2177,6 +2178,8 @@ enum {
 int rt5645_sel_asrc_clk_src(struct snd_soc_codec *codec,
 		unsigned int filter_mask, unsigned int clk_src);
 
+#define RT5645_NUM_SUPPLIES 2
+
 struct rt5645_priv {
 	struct snd_soc_codec *codec;
 	struct rt5645_platform_data pdata;
@@ -2187,6 +2190,7 @@ struct rt5645_priv {
 	struct snd_soc_jack *mic_jack;
 	struct snd_soc_jack *btn_jack;
 	struct delayed_work jack_detect_work;
+	struct regulator_bulk_data supplies[RT5645_NUM_SUPPLIES];
 
 	int codec_type;
 	int sysclk;
