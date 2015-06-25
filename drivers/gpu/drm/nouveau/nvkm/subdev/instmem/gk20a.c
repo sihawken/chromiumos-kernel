@@ -216,9 +216,11 @@ gk20a_instobj_dtor(struct nvkm_object *object)
 	struct gk20a_instobj_priv *node = (void *)object;
 	struct gk20a_instmem_priv *priv = (void *)nvkm_instmem(node);
 
+#if 0
 	if (priv->domain)
 		gk20a_instobj_dtor_iommu(node);
 	else
+#endif
 		gk20a_instobj_dtor_dma(node);
 
 	nvkm_instobj_destroy(&node->base);
@@ -368,10 +370,12 @@ gk20a_instobj_ctor(struct nvkm_object *parent, struct nvkm_object *engine,
 	size = max(roundup(args->size, PAGE_SIZE), PAGE_SIZE);
 	align = max(roundup(args->align, PAGE_SIZE), PAGE_SIZE);
 
+#if 0
 	if (priv->domain)
 		ret = gk20a_instobj_ctor_iommu(parent, engine, oclass,
 					      size >> PAGE_SHIFT, align, &node);
 	else
+#endif
 		ret = gk20a_instobj_ctor_dma(parent, engine, oclass,
 					     size >> PAGE_SHIFT, align, &node);
 	*pobject = nv_object(node);
