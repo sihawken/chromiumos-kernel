@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1e542ae3_100844dd",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/pmu/gk20a.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1644,
+      "author": {
+        "id": 1129445
+      },
+      "writtenOn": "2015-06-26T10:07:00Z",
+      "side": 1,
+      "message": "I would suggest to move init acr messaging function to be moved here.",
+      "revId": "948e7e06a29db6fcd5ef507443872407dd934e20",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7e6d26b3_561b92a2",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/pmu/gm20b.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1869,
+      "author": {
+        "id": 1129445
+      },
+      "writtenOn": "2015-06-26T10:07:00Z",
+      "side": 1,
+      "message": "If response code is not falcon id, please report immediately with error.",
+      "range": {
+        "startLine": 1869,
+        "startChar": 0,
+        "endLine": 1869,
+        "endChar": 1
+      },
+      "revId": "948e7e06a29db6fcd5ef507443872407dd934e20",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5e4a2243_98de1d4f",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/pmu/gm20b.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1915,
+      "author": {
+        "id": 1129445
+      },
+      "writtenOn": "2015-06-26T10:07:00Z",
+      "side": 1,
+      "message": "Please add code to return error if PMU responded with error",
+      "range": {
+        "startLine": 1915,
+        "startChar": 0,
+        "endLine": 1915,
+        "endChar": 1
+      },
+      "revId": "948e7e06a29db6fcd5ef507443872407dd934e20",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
