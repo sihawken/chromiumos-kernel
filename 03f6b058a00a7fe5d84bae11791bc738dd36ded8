@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "de8ff2ab_a75028de",
+        "filename": "drivers/gpu/drm/i915/intel_display.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 4720,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2015-06-26T00:10:04Z",
+      "side": 1,
+      "message": "unrelated whiteline",
+      "revId": "03f6b058a00a7fe5d84bae11791bc738dd36ded8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
