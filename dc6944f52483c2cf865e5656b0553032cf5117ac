@@ -421,6 +421,30 @@
     },
     {
       "key": {
+        "uuid": "fe5676ec_efb84137",
+        "filename": "drivers/gpu/drm/mediatek/mediatek_drm_dsi.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1130236
+      },
+      "writtenOn": "2015-06-26T06:50:05Z",
+      "side": 1,
+      "message": "Hi Daniel，\n\nI have fixed these coding style in below commit.\nPls help check it.\n\nhttps://chromium-review.googlesource.com/#/c/274706/\n\nThanks",
+      "parentUuid": "ed05e9c3_91ff0c2c",
+      "range": {
+        "startLine": 58,
+        "startChar": 0,
+        "endLine": 58,
+        "endChar": 1
+      },
+      "revId": "dc6944f52483c2cf865e5656b0553032cf5117ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ed05e9c3_71fcf836",
         "filename": "drivers/gpu/drm/mediatek/mediatek_drm_dsi.c",
         "patchSetId": 1
