@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3e4d6e5a_91135c19",
+        "filename": "drivers/gpu/drm/mediatek/mediatek_drm_crtc.c",
+        "patchSetId": 22
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-06-26T13:26:25Z",
+      "side": 1,
+      "message": "drivers/gpu/drm/mediatek/mediatek_drm_crtc.c: In function \u0027mtk_drm_crtc_page_flip\u0027:\ndrivers/gpu/drm/mediatek/mediatek_drm_crtc.c:91:10: error: \u0027struct mtk_drm_crtc\u0027 has no member named \u0027flip_buffer\u0027\n  mtk_crtc-\u003eflip_buffer \u003d to_mtk_gem_obj(mtk_fb-\u003egem_obj[0])-\u003ebuffer;\n          ^\ndrivers/gpu/drm/mediatek/mediatek_drm_crtc.c:91:210: error: \u0027struct mtk_drm_gem_obj\u0027 has no member named \u0027buffer\u0027\n  mtk_crtc-\u003eflip_buffer \u003d to_mtk_gem_obj(mtk_fb-\u003egem_obj[0])-\u003ebuffer;\n                                                                                                                                                                                                                  ^\ndrivers/gpu/drm/mediatek/mediatek_drm_crtc.c:94:11: error: \u0027struct mtk_drm_crtc\u0027 has no member named \u0027flip_buffer\u0027\n   mtk_crtc-\u003eflip_buffer-\u003emva_addr);\n           ^",
+      "range": {
+        "startLine": 91,
+        "startChar": 0,
+        "endLine": 91,
+        "endChar": 68
+      },
+      "revId": "7dbd6cfbc534abfc683978551f9d731569c02421",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7e6d26b3_769b2e7a",
+        "filename": "drivers/gpu/drm/mediatek/mediatek_drm_crtc.c",
+        "patchSetId": 22
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-06-26T13:26:25Z",
+      "side": 1,
+      "message": "drivers/gpu/drm/mediatek/mediatek_drm_crtc.c: In function \u0027mtk_drm_crtc_mode_set\u0027:\ndrivers/gpu/drm/mediatek/mediatek_drm_crtc.c:145:195: error: \u0027struct mtk_drm_gem_obj\u0027 has no member named \u0027buffer\u0027\n  buffer \u003d to_mtk_gem_obj(mtk_fb-\u003egem_obj[0])-\u003ebuffer;\n                                                                                                                                                                                                   ^\ndrivers/gpu/drm/mediatek/mediatek_drm_crtc.c:148:9: error: dereferencing pointer to incomplete type\n   buffer-\u003emva_addr);\n         ^",
+      "range": {
+        "startLine": 145,
+        "startChar": 0,
+        "endLine": 145,
+        "endChar": 53
+      },
+      "revId": "7dbd6cfbc534abfc683978551f9d731569c02421",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
