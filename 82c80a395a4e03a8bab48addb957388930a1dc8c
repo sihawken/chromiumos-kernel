@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "7e6d26b3_f39110a7",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-06-26T05:55:47Z",
+      "side": 1,
+      "message": "Good catch.",
+      "parentUuid": "5e0942dc_da0c0545",
+      "revId": "82c80a395a4e03a8bab48addb957388930a1dc8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7ef8c6fa_5b192380",
         "filename": "drivers/media/platform/s5p-mfc/s5p_mfc_opr.c",
         "patchSetId": 5
@@ -30,6 +48,24 @@
       "writtenOn": "2015-06-25T04:45:27Z",
       "side": 1,
       "message": "We seem to WARN_ON on all invocations of this, perhaps move WARN_ON here?",
+      "revId": "82c80a395a4e03a8bab48addb957388930a1dc8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5e4a2243_729ef8b2",
+        "filename": "drivers/media/platform/s5p-mfc/s5p_mfc_opr.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-06-26T05:55:47Z",
+      "side": 1,
+      "message": "No, we don\u0027t in s5p_mfc_suspend() (s5p_mfc.c). IMHO it would be against the semantics of general trylock to always print a warning.",
+      "parentUuid": "7ef8c6fa_5b192380",
       "revId": "82c80a395a4e03a8bab48addb957388930a1dc8c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
