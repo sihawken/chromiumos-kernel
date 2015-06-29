@@ -136,6 +136,7 @@ nouveau_cli_destroy(struct nouveau_cli *cli)
 static void
 nouveau_accel_fini(struct nouveau_drm *drm)
 {
+	flush_workqueue(drm->gem_delete_wq);
 	nouveau_channel_del(&drm->channel);
 	nvif_object_fini(&drm->ntfy);
 	nvkm_gpuobj_ref(NULL, &drm->notify);
@@ -144,6 +145,7 @@ nouveau_accel_fini(struct nouveau_drm *drm)
 	nvif_object_fini(&drm->ttm.copy);
 	if (drm->fence)
 		nouveau_fence(drm)->dtor(drm);
+	destroy_workqueue(drm->gem_delete_wq);
 }
 
 static void
@@ -283,6 +285,11 @@ nouveau_accel_init(struct nouveau_drm *drm)
 		}
 	}
 
+	drm->gem_delete_wq = alloc_ordered_workqueue("nouveau-delete", 0);
+	if (!drm->gem_delete_wq) {
+		nouveau_accel_fini(drm);
+		return;
+	}
 
 	nouveau_bo_move_init(drm);
 }
