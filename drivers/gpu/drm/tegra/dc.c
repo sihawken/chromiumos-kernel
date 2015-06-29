@@ -1347,6 +1347,7 @@ static void tegra_crtc_atomic_begin(struct drm_crtc *crtc)
 static int tegra_dc_program_bandwidth(struct tegra_dc *dc,
 				      unsigned long bandwidth)
 {
+	static const unsigned long min_rate = 400 * 1000 * 1000;
 	unsigned long freq;
 	struct clk *emc_master;
 
@@ -1365,6 +1366,10 @@ static int tegra_dc_program_bandwidth(struct tegra_dc *dc,
 		bandwidth += bandwidth / 10;
 
 	freq = tegra_emc_bw_to_freq_req(bandwidth) * 1000;
+
+	if (freq < min_rate)
+		freq = min_rate;
+	freq = clk_round_rate(emc_master, freq);
 
 	return clk_set_rate(dc->emc_clk, freq);
 }
