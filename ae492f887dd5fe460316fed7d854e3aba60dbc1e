@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "934d75b1_bcfa61b1",
+        "filename": "include/uapi/linux/videodev2.h",
+        "patchSetId": 40
+      },
+      "lineNbr": 362,
+      "author": {
+        "id": 1001027
+      },
+      "writtenOn": "2015-06-29T01:01:21Z",
+      "side": 1,
+      "message": "This should be in the \"* two non contiguous planes - one Y, one Cr + Cb interleaved  */\" section below, this section is for single-plane formats.\n\nAlso probably directly under V4L2_PIX_FMT_NV12MT. We should also probably call it V4L2_PIX_FMT_NV21MT to match. I\u0027m confirming whether the layout is similar.",
+      "revId": "ae492f887dd5fe460316fed7d854e3aba60dbc1e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
