@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b367d930_9552e45b",
+        "filename": "drivers/gpu/drm/nouveau/nouveau_gem.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1122014
+      },
+      "writtenOn": "2015-06-29T21:37:18Z",
+      "side": 1,
+      "message": "It\u0027s a bit awkward that we have these two levels of asynchronous handling in case of implicit dma-buf fences, first in gem_unmap_wq and then using nouveau_fence_work.. But I can\u0027t really suggest anything better so I\u0027m fine with this.",
+      "revId": "fb7d886e20eab1f909d7e8a2724ee7587fe553de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
