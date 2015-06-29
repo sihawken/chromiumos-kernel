@@ -1,0 +1,165 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "93a1f560_2b1e6566",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1000016
+      },
+      "writtenOn": "2015-06-29T15:23:50Z",
+      "side": 1,
+      "message": "ideally we would need to re-test the keyboard\n(but that\u0027s on Oak, I\u0027m not sure somebody has a currently working setup here)",
+      "range": {
+        "startLine": 13,
+        "startChar": 5,
+        "endLine": 13,
+        "endChar": 28
+      },
+      "revId": "67f58463c152dfe2d1b036f99145f108c5d3da38",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5384ddcb_31849a15",
+        "filename": "drivers/mfd/cros_ec.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 357,
+      "author": {
+        "id": 1000016
+      },
+      "writtenOn": "2015-06-29T15:23:50Z",
+      "side": 1,
+      "message": "we are on kernel side, should be (u8 *) ?",
+      "range": {
+        "startLine": 357,
+        "startChar": 13,
+        "endLine": 357,
+        "endChar": 22
+      },
+      "revId": "67f58463c152dfe2d1b036f99145f108c5d3da38",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f390710b_540caa45",
+        "filename": "include/linux/mfd/cros_ec.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1000016
+      },
+      "writtenOn": "2015-06-29T15:23:50Z",
+      "side": 1,
+      "message": "typo",
+      "range": {
+        "startLine": 91,
+        "startChar": 4,
+        "endLine": 91,
+        "endChar": 13
+      },
+      "revId": "67f58463c152dfe2d1b036f99145f108c5d3da38",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5384ddcb_d1420e5d",
+        "filename": "include/linux/mfd/cros_ec.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1000016
+      },
+      "writtenOn": "2015-06-29T15:23:50Z",
+      "side": 1,
+      "message": "the whitespaces for alignment look off by one",
+      "range": {
+        "startLine": 95,
+        "startChar": 0,
+        "endLine": 96,
+        "endChar": 40
+      },
+      "revId": "67f58463c152dfe2d1b036f99145f108c5d3da38",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "138ee5ef_4f7f395d",
+        "filename": "include/linux/mfd/cros_ec.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1000016
+      },
+      "writtenOn": "2015-06-29T15:23:50Z",
+      "side": 1,
+      "message": "you are replacing 23 characters :\n-\u003eevent_data.event_type\nby 20 characters :\nCROS_EC_EVENT_TYPE()\nis that worth the effort / the macro ?",
+      "range": {
+        "startLine": 98,
+        "startChar": 8,
+        "endLine": 98,
+        "endChar": 62
+      },
+      "revId": "67f58463c152dfe2d1b036f99145f108c5d3da38",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "138ee5ef_0f913120",
+        "filename": "include/linux/mfd/cros_ec.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1000016
+      },
+      "writtenOn": "2015-06-29T15:23:50Z",
+      "side": 1,
+      "message": "you have twice the event_data field definition now",
+      "range": {
+        "startLine": 134,
+        "startChar": 0,
+        "endLine": 135,
+        "endChar": 60
+      },
+      "revId": "67f58463c152dfe2d1b036f99145f108c5d3da38",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "934c958c_cbdc668b",
+        "filename": "include/linux/mfd/cros_ec.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 285,
+      "author": {
+        "id": 1000016
+      },
+      "writtenOn": "2015-06-29T15:23:50Z",
+      "side": 1,
+      "message": "you have removed the double underscore,\nthat was more accurate before.",
+      "range": {
+        "startLine": 285,
+        "startChar": 11,
+        "endLine": 285,
+        "endChar": 30
+      },
+      "revId": "67f58463c152dfe2d1b036f99145f108c5d3da38",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
