@@ -19,8 +19,8 @@ Optional properties:
 		registers control the regulator enabling/disabling.
 			- max8973: Has enable pin.  Will be set LOW if
 				provided and no "maxim,externally-enable"
-			- max77621: Has shutdown pin.  Will be set HIGH
-				if provided and no "maxim,externally,enable"
+			- max77621: Has enable pin or shutdown pin.  Will be set
+				HIGH if provided and no "maxim,externally,enable"
 -maxim,dvs-gpios: GPIO which is connected to DVS pin of device.
 -maxim,dvs-default-state: Default state of GPIO during initialisation.
 		1 for HIGH and 0 for LOW.
