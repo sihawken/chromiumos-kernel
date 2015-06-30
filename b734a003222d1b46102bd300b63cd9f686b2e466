@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "53b5bdd8_da68259d",
+        "filename": "drivers/gpu/drm/nouveau/nouveau_platform.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1128402
+      },
+      "writtenOn": "2015-06-30T12:16:23Z",
+      "side": 1,
+      "message": "Note that upstream doesn\u0027t like this API. For Smaug that\u0027s fine though.",
+      "range": {
+        "startLine": 62,
+        "startChar": 45,
+        "endLine": 62,
+        "endChar": 47
+      },
+      "revId": "b734a003222d1b46102bd300b63cd9f686b2e466",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
