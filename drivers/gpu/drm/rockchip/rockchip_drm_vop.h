@@ -169,6 +169,14 @@
 /* for use special outface */
 #define ROCKCHIP_OUT_MODE_AAAA	15
 
+#define DRM_PLANE_RESERVE_FOR_HWC (DRM_PLANE_TYPE_OVERLAY + 1)
+enum hwc_size {
+	HWC_32x32,
+	HWC_64x64,
+	HWC_96x96,
+	HWC_128x128,
+};
+
 enum alpha_mode {
 	ALPHA_STRAIGHT,
 	ALPHA_INVERSE,

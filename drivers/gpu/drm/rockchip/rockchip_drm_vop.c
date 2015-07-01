@@ -135,6 +135,7 @@ struct vop {
 
 	int pipe;
 
+	struct vop_win *reserve_hwc;
 	struct vop_win win[];
 };
 
@@ -194,6 +195,7 @@ struct vop_win_phy {
 	struct vop_reg uv_mst;
 	struct vop_reg yrgb_vir;
 	struct vop_reg uv_vir;
+	struct vop_reg hwc_size;
 
 	struct vop_reg dst_alpha_ctl;
 	struct vop_reg src_alpha_ctl;
@@ -272,11 +274,14 @@ static const struct vop_win_phy win23_data = {
 static const struct vop_win_phy cursor_data = {
 	.data_formats = formats_234,
 	.nformats = ARRAY_SIZE(formats_234),
+	.hwc_size = VOP_REG(HWC_CTRL0, 0x3, 5), 
 	.enable = VOP_REG(HWC_CTRL0, 0x1, 0),
 	.format = VOP_REG(HWC_CTRL0, 0x7, 1),
 	.rb_swap = VOP_REG(HWC_CTRL0, 0x1, 12),
 	.dsp_st = VOP_REG(HWC_DSP_ST, 0x1fff1fff, 0),
 	.yrgb_mst = VOP_REG(HWC_MST, 0xffffffff, 0),
+	.src_alpha_ctl = VOP_REG(HWC_SRC_ALPHA_CTRL, 0xff, 0),
+	.dst_alpha_ctl = VOP_REG(HWC_DST_ALPHA_CTRL, 0xff, 0),
 };
 
 static const struct vop_ctrl ctrl_data = {
@@ -323,8 +328,8 @@ static const struct vop_win_data rk3288_vop_win_data[] = {
 	{ .base = 0x00, .phy = &win01_data, .type = DRM_PLANE_TYPE_PRIMARY },
 	{ .base = 0x40, .phy = &win01_data, .type = DRM_PLANE_TYPE_OVERLAY },
 	{ .base = 0x00, .phy = &win23_data, .type = DRM_PLANE_TYPE_OVERLAY },
-	{ .base = 0x50, .phy = &win23_data, .type = DRM_PLANE_TYPE_CURSOR },
-	{ .base = 0x00, .phy = &cursor_data, .type = DRM_PLANE_TYPE_OVERLAY },
+	{ .base = 0x50, .phy = &win23_data, .type = DRM_PLANE_TYPE_OVERLAY },
+	{ .base = 0x00, .phy = &cursor_data, .type = DRM_PLANE_TYPE_CURSOR },
 };
 
 static const struct vop_data rk3288_vop = {
@@ -743,6 +748,8 @@ static void vop_win_update_commit(struct vop_win *vop_win, bool needs_vblank)
 	VOP_WIN_SET(vop, win, dsp_info, vop_win->pending_dsp_info);
 	VOP_WIN_SET(vop, win, dsp_st, vop_win->pending_dsp_st);
 	VOP_WIN_SET(vop, win, rb_swap, rb_swap);
+	VOP_WIN_SET(vop, win, hwc_size, HWC_64x64);
+	
 
 	/* this completion doesn't need to protect the pending_* vars anymore */
 	if (!needs_vblank)
@@ -874,6 +881,26 @@ static int vop_update_plane_event(struct drm_plane *plane,
 	};
 	bool can_position = plane->type != DRM_PLANE_TYPE_PRIMARY;
 
+	if (plane->type == DRM_PLANE_TYPE_CURSOR) {
+		if (crtc_x < 0 || crtc_y < 0) {
+			const struct vop_win_data *win = vop_win->data;
+
+			spin_lock(&vop->reg_lock);
+
+			VOP_WIN_SET(vop, win, enable, 0);
+
+			spin_unlock(&vop->reg_lock);
+			vop_win = vop->reserve_hwc;
+		} else if (vop->reserve_hwc->front_fb) {
+			const struct vop_win_data *win = vop->reserve_hwc->data;
+		
+			spin_lock(&vop->reg_lock);
+
+			VOP_WIN_SET(vop, win, enable, 0);
+
+			spin_unlock(&vop->reg_lock);
+		}
+	}
 	ret = drm_plane_helper_check_update(plane, crtc, fb,
 					    &src, &dest, &clip,
 					    DRM_PLANE_HELPER_NO_SCALING,
@@ -1562,6 +1589,7 @@ static int vop_create_crtc(struct vop *vop)
 		if (win_data->type != DRM_PLANE_TYPE_OVERLAY)
 			continue;
 
+		vop->reserve_hwc = vop_win;	
 		ret = drm_universal_plane_init(vop->drm_dev, &vop_win->base,
 					       possible_crtcs,
 					       &vop_plane_funcs,
