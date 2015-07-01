@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d3d9ad70_6e22afde",
+        "filename": "drivers/media/platform/s5p-mfc/s5p_mfc_opr.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1001027
+      },
+      "writtenOn": "2015-07-01T02:31:02Z",
+      "side": 1,
+      "message": "This is done on fop release() as well, in s5p_mfc_free_inst(), I\u0027m wondering if we need this here? It also does release_codec_buffers in addition to this. Should we be calling s5p_mfc_free_inst() from here, or let release() do this?",
+      "revId": "3e95ba1405627603cf15abfa937a6d62d842c849",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
