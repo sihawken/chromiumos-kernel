@@ -16,6 +16,24 @@
       "revId": "ee91f875ece8aa81d8257463015daa1406f18dc1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "73b0010a_fb6aef98",
+        "filename": "drivers/media/platform/s5p-mfc/s5p_mfc_enc.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 2098,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-07-01T05:35:28Z",
+      "side": 1,
+      "message": "Ah right, good catch. This probably worked only because we never start streaming again in encoder, just creating a new instance instead.",
+      "parentUuid": "13f0a5db_905054d8",
+      "revId": "ee91f875ece8aa81d8257463015daa1406f18dc1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
