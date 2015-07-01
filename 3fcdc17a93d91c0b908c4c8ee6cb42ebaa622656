@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "d3d9ad70_2e46e772",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1000271
+      },
+      "writtenOn": "2015-07-01T08:26:23Z",
+      "side": 1,
+      "message": "The EMC table will be completely removed from kernel device tree. Only Firmware has the table. It will save the table address and size in a dt property for kernel to use.",
+      "parentUuid": "53ccdd7c_45e43c5b",
+      "range": {
+        "startLine": 13,
+        "startChar": 0,
+        "endLine": 15,
+        "endChar": 17
+      },
+      "revId": "3fcdc17a93d91c0b908c4c8ee6cb42ebaa622656",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "132185e2_dd9aa7bb",
         "filename": "Documentation/devicetree/bindings/arm/tegra/nvidia,tegra210-emc.txt",
         "patchSetId": 2
@@ -36,6 +60,30 @@
       "writtenOn": "2015-06-30T16:11:34Z",
       "side": 1,
       "message": "Should document the child node and its properties.",
+      "range": {
+        "startLine": 17,
+        "startChar": 0,
+        "endLine": 18,
+        "endChar": 16
+      },
+      "revId": "3fcdc17a93d91c0b908c4c8ee6cb42ebaa622656",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "13f0a5db_90797472",
+        "filename": "Documentation/devicetree/bindings/arm/tegra/nvidia,tegra210-emc.txt",
+        "patchSetId": 2
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1000271
+      },
+      "writtenOn": "2015-07-01T08:26:23Z",
+      "side": 1,
+      "message": "The paragraph will be removed in next version. Thanks.",
+      "parentUuid": "132185e2_dd9aa7bb",
       "range": {
         "startLine": 17,
         "startChar": 0,
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "b371991d_c5411abb",
+        "filename": "drivers/memory/tegra/tegra210-emc.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1296,
+      "author": {
+        "id": 1000271
+      },
+      "writtenOn": "2015-07-01T08:26:23Z",
+      "side": 1,
+      "message": "Sorry for the typo. Will fix this in next version. Thanks.",
+      "parentUuid": "93fbb585_162b7910",
+      "range": {
+        "startLine": 1296,
+        "startChar": 41,
+        "endLine": 1296,
+        "endChar": 47
+      },
+      "revId": "3fcdc17a93d91c0b908c4c8ee6cb42ebaa622656",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "93fbb585_761c7df4",
         "filename": "drivers/memory/tegra/tegra210-emc.c",
         "patchSetId": 2
@@ -82,6 +154,30 @@
       "writtenOn": "2015-06-30T16:11:34Z",
       "side": 1,
       "message": "Use devm_kcalloc",
+      "range": {
+        "startLine": 1378,
+        "startChar": 0,
+        "endLine": 1381,
+        "endChar": 19
+      },
+      "revId": "3fcdc17a93d91c0b908c4c8ee6cb42ebaa622656",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b371991d_c8876f95",
+        "filename": "drivers/memory/tegra/tegra210-emc.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1381,
+      "author": {
+        "id": 1000271
+      },
+      "writtenOn": "2015-07-01T08:26:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "93fbb585_761c7df4",
       "range": {
         "startLine": 1378,
         "startChar": 0,
@@ -117,6 +213,30 @@
     },
     {
       "key": {
+        "uuid": "d3d9ad70_2ee4a7cc",
+        "filename": "drivers/memory/tegra/tegra210-emc.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1427,
+      "author": {
+        "id": 1000271
+      },
+      "writtenOn": "2015-07-01T08:26:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "53277df4_39a95bed",
+      "range": {
+        "startLine": 1427,
+        "startChar": 11,
+        "endLine": 1427,
+        "endChar": 17
+      },
+      "revId": "3fcdc17a93d91c0b908c4c8ee6cb42ebaa622656",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "93fbb585_3612f5e1",
         "filename": "drivers/memory/tegra/tegra210-emc.c",
         "patchSetId": 2
@@ -128,6 +248,30 @@
       "writtenOn": "2015-06-30T16:11:34Z",
       "side": 1,
       "message": "struct platform_driver should not be marked __initdata",
+      "range": {
+        "startLine": 1503,
+        "startChar": 50,
+        "endLine": 1503,
+        "endChar": 60
+      },
+      "revId": "3fcdc17a93d91c0b908c4c8ee6cb42ebaa622656",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f3f231e5_cfd3ddfc",
+        "filename": "drivers/memory/tegra/tegra210-emc.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1503,
+      "author": {
+        "id": 1000271
+      },
+      "writtenOn": "2015-07-01T08:26:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "93fbb585_3612f5e1",
       "range": {
         "startLine": 1503,
         "startChar": 50,
