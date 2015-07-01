@@ -16,6 +16,24 @@
       "revId": "3e95ba1405627603cf15abfa937a6d62d842c849",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "13f0a5db_b020f85e",
+        "filename": "drivers/media/platform/s5p-mfc/s5p_mfc_opr.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-07-01T04:41:45Z",
+      "side": 1,
+      "message": "This is not done in s5p_mfc_free_inst() and not directly in s5p_mfc_release(). However you are right, vb2_queue_release() called from s5p_mfc_release() will stop streaming and this will trigger cleanup_queue on respective queue and giving back in flight buffers to VB2 with error status.\n\nSo in the end no need to keep this code here indeed. I\u0027ll remove it.",
+      "parentUuid": "d3d9ad70_6e22afde",
+      "revId": "3e95ba1405627603cf15abfa937a6d62d842c849",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
