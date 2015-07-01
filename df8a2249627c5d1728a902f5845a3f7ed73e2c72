@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f37f91e4_2a563f2e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1000298
+      },
+      "writtenOn": "2015-07-01T14:45:45Z",
+      "side": 1,
+      "message": "Please add the following line for this FROMLIST commit :\n \n(git am from https://patchwork.ozlabs.org/patch/489644/)\n\nAlso, please remember to add your own Signed-off-by\nIn the future, don\u0027t forget to add these links so we can have a pointer to the discussion on the mailing list.",
+      "revId": "df8a2249627c5d1728a902f5845a3f7ed73e2c72",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
