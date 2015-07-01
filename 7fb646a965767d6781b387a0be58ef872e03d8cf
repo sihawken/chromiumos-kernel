@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f3f231e5_2f56e9a0",
+        "filename": "drivers/gpu/drm/mediatek/mediatek_drm_drv.c",
+        "patchSetId": 24
+      },
+      "lineNbr": 194,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-07-01T12:50:22Z",
+      "side": 1,
+      "message": "Drop this line; it is 0 by default, plus it will be overridden later.",
+      "range": {
+        "startLine": 194,
+        "startChar": 0,
+        "endLine": 194,
+        "endChar": 17
+      },
+      "revId": "7fb646a965767d6781b387a0be58ef872e03d8cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d3d9ad70_aebc1759",
+        "filename": "drivers/gpu/drm/mediatek/mediatek_drm_drv.c",
+        "patchSetId": 24
+      },
+      "lineNbr": 231,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-07-01T12:50:22Z",
+      "side": 1,
+      "message": "Connectors are not components, only crtcs.\n\nconnectors are added by traversing the enabled endpoints connected to the crtc port nodes.\n\nSee rockchip_drm_drv.c and its devicetree binding.",
+      "range": {
+        "startLine": 217,
+        "startChar": 0,
+        "endLine": 231,
+        "endChar": 2
+      },
+      "revId": "7fb646a965767d6781b387a0be58ef872e03d8cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "13f0a5db_d39dc642",
+        "filename": "drivers/gpu/drm/mediatek/mediatek_drm_drv.c",
+        "patchSetId": 24
+      },
+      "lineNbr": 272,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-07-01T12:50:22Z",
+      "side": 1,
+      "message": "probe() should traverse the \"display-subsystem\" \"ports\" phandle list, and add each (enabled) port node to a \"component_match\".  Each port node corresponds to the \"output port\" of one of the crtcs.  For MTK, the \"crtc\" ouput port nodes will probably be called \"ddp\" or something like that.\n\nOnce the \"match\" is built, probe should propagate error codes (in particular, -EPROBE_DEFER), like this:\n\n  return component_master_add_with_match(dev, \u0026rockchip_drm_ops, match)\n\n\nThe whole device tree port graph should look something like this:\n\ndisplay-subsystem {\n  compatible \u003d \"rockchip,display-subsystem\";\n  ports \u003d \u003c\u0026ddp0_out\u003e, \u003c\u0026ddp1_out\u003e;\n};\n\nddp0: ddp@XXX {\n  compatible \u003d \"mediatek,mt8173-ddp\";\n  ...\n  ddp0_out: port@0 {\n     reg \u003d \u003c0\u003e;\n     ddp0_out_dsi: endpoint@0 {\n       reg \u003d \u003c0\u003e;\n       remote-endpoint \u003d \u003c\u0026dsi_in_ddp0\u003e;\n     }\n     ddp0_out_hdmi: endpoint@1 {\n       reg \u003d \u003c1\u003e;\n       remote-endpoint \u003d \u003c\u0026hdmi_in_ddp0\u003e;\n     }\n  };\n};\n\n\nddp1: ddp@XXX {\n  compatible \u003d \"mediatek,mt8173-ddp\";\n  ...\n  ddp1_out: port@0 {\n     reg \u003d \u003c0\u003e;\n     ddp1_out_dsi: endpoint@0 {\n       reg \u003d \u003c0\u003e;\n       remote-endpoint \u003d \u003c\u0026dsi_in_ddp1\u003e;\n     }\n     ddp1_out_hdmi: endpoint@1 {\n       reg \u003d \u003c1\u003e;\n       remote-endpoint \u003d \u003c\u0026hdmi_in_ddp1\u003e;\n     }\n  };\n};\n\ndsi: dsi@XXX {\n  compatible \u003d \"mediatek,mt8173-dsi\";\n  ...\n  dsi_in: port@0 {\n     reg \u003d \u003c0\u003e;\n     dsi_in_ddp0: endpoint@0 {\n       reg \u003d \u003c0\u003e;\n       remote-endpoint \u003d \u003c\u0026ddp0_out_dsi\u003e;\n     }\n     dsi_in_ddp1: endpoint@1 {\n       reg \u003d \u003c1\u003e;\n       remote-endpoint \u003d \u003c\u0026ddp1_out_dsi\u003e;\n     }\n  };\n};\n\nhdmi: hdmi@XXX {\n  compatible \u003d \"mediatek,mt8173-hdmi\";\n  ...\n  hdmi_in: port@0 {\n     reg \u003d \u003c0\u003e;\n     hdmi_in_ddp0: endpoint@0 {\n       reg \u003d \u003c0\u003e;\n       remote-endpoint \u003d \u003c\u0026ddp0_out_hdmi\u003e;\n     }\n     hdmi_in_ddp1: endpoint@1 {\n       reg \u003d \u003c1\u003e;\n       remote-endpoint \u003d \u003c\u0026ddp1_out_hdmi\u003e;\n     }\n  };\n};",
+      "range": {
+        "startLine": 272,
+        "startChar": 8,
+        "endLine": 272,
+        "endChar": 9
+      },
+      "revId": "7fb646a965767d6781b387a0be58ef872e03d8cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
