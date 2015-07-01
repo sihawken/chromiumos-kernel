@@ -45,13 +45,7 @@ enum {
 };
 
 /* ADC counts per 1G. */
-#define ACCEL_G 1024
 #define UNKNOWN_SENSOR_NUM -1
-
-enum accel_data_format {
-	RAW,
-	CALIBRATED,
-};
 
 /*
  * Scalar to use for the calibration scale. Typically the calibration
@@ -60,9 +54,14 @@ enum accel_data_format {
  */
 #define CALIB_SCALE_SCALAR 1024
 
+/*
+ * EC returns sensor values using signed 16 bit registers
+ */
+#define SENSOR_BITS 16
+
 typedef int (*read_ec_accel_data_t)(struct iio_dev *indio_dev,
-		long unsigned int scan_mask, s16 *data,
-		enum accel_data_format ret_format);
+		long unsigned int scan_mask, s16 *data);
+
 /* State data for ec_accel iio driver. */
 struct cros_ec_accel_state {
 	struct cros_ec_device *ec;
@@ -85,8 +84,8 @@ struct cros_ec_accel_state {
 	 * provide the calibrated values.
 	 */
 	struct calib_data {
-		int scale;
-		int offset;
+		u16 scale;
+		s16 offset;
 	} *calib;
 
 	/*
@@ -154,24 +153,6 @@ static unsigned idx_to_reg(struct cros_ec_accel_state *st,
 }
 
 /*
- * apply_calibration - apply calibration to raw data from a sensor
- *
- * @st Pointer to state information for device.
- * @data Raw data to convert.
- * @sensor_id The sensor id that the data belongs to.
- * @return calibrated value
- *
- * The processed value can be calculated as:
- * processed = (raw * calib_scale/CALIB_SCALE_SCALAR) + calib_offset.
- */
-static s16 apply_calibration(struct cros_ec_accel_state *st,
-			     s16 data, unsigned sensor_id)
-{
-	return (data * st->calib[sensor_id].scale / CALIB_SCALE_SCALAR) +
-		st->calib[sensor_id].offset;
-}
-
-/*
  * read_ec_until_not_busy - read from EC status byte until it reads not busy.
  *
  * @st Pointer to state information for device.
@@ -205,14 +186,12 @@ static int read_ec_until_not_busy(struct cros_ec_accel_state *st)
  * @st Pointer to state information for device.
  * @scan_mask Bitmap of the sensor indices to scan.
  * @data Location to store data.
- * @ret_format Return data format (RAW or CALIBRATED)
  *
  * Note this is the unsafe function for reading the EC data. It does not
  * guarantee that the EC will not modify the data as it is being read in.
  */
 static void read_ec_accel_data_unsafe(struct iio_dev *indio_dev,
-			 long unsigned int scan_mask, s16 *data,
-			 enum accel_data_format ret_format)
+			 long unsigned int scan_mask, s16 *data)
 {
 	struct cros_ec_accel_state *st = iio_priv(indio_dev);
 	struct cros_ec_device *ec = st->ec;
@@ -224,11 +203,6 @@ static void read_ec_accel_data_unsafe(struct iio_dev *indio_dev,
 	 */
 	for_each_set_bit(i, &scan_mask, indio_dev->masklength) {
 		ec->cmd_read_u16(st->ec, idx_to_reg(st, i), data);
-
-		/* Calibrate the data if desired. */
-		if (ret_format == CALIBRATED)
-			*data = apply_calibration(st, *data, i);
-
 		data++;
 	}
 }
@@ -239,15 +213,13 @@ static void read_ec_accel_data_unsafe(struct iio_dev *indio_dev,
  * @st Pointer to state information for device.
  * @scan_mask Bitmap of the sensor indices to scan.
  * @data Location to store data.
- * @ret_format Return data format (RAW or CALIBRATED)
  * @return 0 if ok, -ve on error
  *
  * Note: this is the safe function for reading the EC data. It guarantees
  * that the data sampled was not modified by the EC while being read.
  */
 static int read_ec_accel_data_lpc(struct iio_dev *indio_dev,
-			      long unsigned int scan_mask, s16 *data,
-			      enum accel_data_format ret_format)
+			      long unsigned int scan_mask, s16 *data)
 {
 	struct cros_ec_accel_state *st = iio_priv(indio_dev);
 	struct cros_ec_device *ec = st->ec;
@@ -278,8 +250,7 @@ static int read_ec_accel_data_lpc(struct iio_dev *indio_dev,
 		samp_id = status & EC_MEMMAP_ACC_STATUS_SAMPLE_ID_MASK;
 
 		/* Read all EC data, format it, and store it into data. */
-		read_ec_accel_data_unsafe(indio_dev, scan_mask, data,
-					  ret_format);
+		read_ec_accel_data_unsafe(indio_dev, scan_mask, data);
 
 		/* Read status byte. */
 		ec->cmd_read_u8(st->ec, EC_MEMMAP_ACC_STATUS, &status);
@@ -312,8 +283,7 @@ static int send_motion_host_cmd(struct cros_ec_accel_state *st,
 }
 
 static int read_ec_accel_data_cmd(struct iio_dev *indio_dev,
-			      long unsigned int scan_mask, s16 *data,
-			      enum accel_data_format ret_format)
+			      long unsigned int scan_mask, s16 *data)
 {
 	struct cros_ec_accel_state *st = iio_priv(indio_dev);
 	int ret, sensor_num;
@@ -338,10 +308,6 @@ static int read_ec_accel_data_cmd(struct iio_dev *indio_dev,
 		else
 			*data = st->resp->dump.sensor[
 				sensor_num].data[i % MAX_AXIS];
-		/* Calibrate the data if desired. */
-		if (ret_format == CALIBRATED)
-			*data = apply_calibration(st, *data, i);
-
 		data++;
 	}
 	return 0;
@@ -354,38 +320,50 @@ static int ec_accel_read(struct iio_dev *indio_dev,
 {
 	struct cros_ec_accel_state *st = iio_priv(indio_dev);
 	s16 data = 0;
+	int i;
 	int ret = IIO_VAL_INT;
-	int sensor_num = idx_to_sensor_num(st, chan->scan_index);
+	int idx = chan->scan_index;
+	int sensor_num = idx_to_sensor_num(st, idx);
 	mutex_lock(&st->cmd_lock);
 
 	switch (mask) {
 	case IIO_CHAN_INFO_RAW:
-		if (st->read_ec_accel_data(indio_dev, (1 << chan->scan_index),
-					&data, RAW) < 0)
+		if (st->read_ec_accel_data(indio_dev, (1 << idx), &data) < 0)
 			ret = -EIO;
 		*val = (s16)data;
-		break;
-	case IIO_CHAN_INFO_PROCESSED:
-		if (st->read_ec_accel_data(indio_dev, (1 << chan->scan_index),
-					&data, CALIBRATED) < 0)
-			ret = -EIO;
-		*val = (s16)data;
-		break;
-	case IIO_CHAN_INFO_SCALE:
-		*val = ACCEL_G;
 		break;
 	case IIO_CHAN_INFO_CALIBSCALE:
-		*val = st->calib[chan->scan_index].scale;
+		*val = 1;
+		*val2 = st->calib[idx].scale;
+		ret = IIO_VAL_FRACTIONAL_LOG2;
 		break;
 	case IIO_CHAN_INFO_CALIBBIAS:
-		*val = st->calib[chan->scan_index].offset;
+		if (sensor_num == UNKNOWN_SENSOR_NUM) {
+			dev_err(&indio_dev->dev,
+				"peak scale: index must not channel angle\n");
+			return -EIO;
+		}
+
+		st->param.cmd = MOTIONSENSE_CMD_SENSOR_OFFSET;
+		st->param.sensor_offset.flags = 0;
+		st->param.sensor_offset.sensor_num = sensor_num;
+
+		if (send_motion_host_cmd(st, st->resp, 0) <= 0)
+			return -EIO;
+
+		/* Save values */
+		for (i = X; i < MAX_AXIS; i++)
+			st->calib[i + (idx / MAX_AXIS) * MAX_AXIS].offset =
+				st->resp->sensor_offset.offset[i];
+
+		*val = st->calib[idx].offset;
 		break;
 	case IIO_CHAN_INFO_OFFSET:
 		/* Only lid angle supports offset field. */
 		if (sensor_num != UNKNOWN_SENSOR_NUM) {
 			dev_err(&indio_dev->dev,
 				"offset only for angle - not %d - channel\n",
-				chan->scan_index);
+				idx);
 			return -EIO;
 		}
 
@@ -394,8 +372,7 @@ static int ec_accel_read(struct iio_dev *indio_dev,
 
 		if (send_motion_host_cmd(st, st->resp, 0) <= 0)
 			return -EIO;
-		else
-			*val = st->resp->kb_wake_angle.ret;
+		*val = st->resp->kb_wake_angle.ret;
 		break;
 	case IIO_CHAN_INFO_SAMP_FREQ:
 		st->param.cmd = MOTIONSENSE_CMD_EC_RATE;
@@ -403,10 +380,9 @@ static int ec_accel_read(struct iio_dev *indio_dev,
 
 		if (send_motion_host_cmd(st, st->resp, 0) <= 0)
 			return -EIO;
-		else
-			*val = st->resp->ec_rate.ret;
+		*val = st->resp->ec_rate.ret;
 		break;
-	case IIO_CHAN_INFO_PEAK_SCALE:
+	case IIO_CHAN_INFO_SCALE:
 		if (sensor_num == UNKNOWN_SENSOR_NUM) {
 			dev_err(&indio_dev->dev,
 				"peak scale: index must not channel angle\n");
@@ -419,9 +395,9 @@ static int ec_accel_read(struct iio_dev *indio_dev,
 
 		if (send_motion_host_cmd(st, st->resp, 0) <= 0)
 			return -EIO;
-		else
-			*val = st->resp->sensor_range.ret;
-
+		*val = st->resp->sensor_range.ret;
+		*val2 = SENSOR_BITS - 1;
+		ret = IIO_VAL_FRACTIONAL_LOG2;
 		break;
 	case IIO_CHAN_INFO_FREQUENCY:
 		if (sensor_num == UNKNOWN_SENSOR_NUM) {
@@ -436,9 +412,7 @@ static int ec_accel_read(struct iio_dev *indio_dev,
 
 		if (send_motion_host_cmd(st, st->resp, 0) <= 0)
 			ret = -EIO;
-		else
-			*val = st->resp->sensor_odr.ret;
-
+		*val = st->resp->sensor_odr.ret;
 		break;
 	default:
 		ret = -EINVAL;
@@ -453,22 +427,44 @@ static int ec_accel_write(struct iio_dev *indio_dev,
 			       int val, int val2, long mask)
 {
 	struct cros_ec_accel_state *st = iio_priv(indio_dev);
-	int ret = 0, sensor_num = idx_to_sensor_num(st, chan->scan_index);
+	int i;
+	int idx = chan->scan_index;
+	int ret = 0;
+	int sensor_num = idx_to_sensor_num(st, idx);
 	mutex_lock(&st->cmd_lock);
 
 	switch (mask) {
-	case IIO_CHAN_INFO_CALIBSCALE:
-		st->calib[chan->scan_index].scale = val;
-		break;
 	case IIO_CHAN_INFO_CALIBBIAS:
-		st->calib[chan->scan_index].offset = val;
+		if (sensor_num == UNKNOWN_SENSOR_NUM) {
+			dev_err(&indio_dev->dev,
+				"peak scale: index must not channel angle\n");
+			return -EIO;
+		}
+
+		st->calib[idx].offset = val;
+		/* Send to EC only when writing Z axis. */
+		if (idx % MAX_AXIS != Z)
+			break;
+
+		st->param.cmd = MOTIONSENSE_CMD_SENSOR_OFFSET;
+		st->param.sensor_offset.flags = 1;
+		st->param.sensor_offset.sensor_num = sensor_num;
+		for (i = X; i < MAX_AXIS; i++)
+			st->param.sensor_offset.offset[i] =
+				st->calib[i + (idx / MAX_AXIS) *
+				MAX_AXIS].offset;
+		st->param.sensor_offset.temp =
+			EC_MOTION_SENSE_INVALID_CALIB_TEMP;
+
+		if (send_motion_host_cmd(st, st->resp, 0) <= 0)
+			return -EIO;
 		break;
 	case IIO_CHAN_INFO_OFFSET:
 		/* Only lid angle supports offset field. */
 		if (sensor_num != UNKNOWN_SENSOR_NUM) {
 			dev_err(&indio_dev->dev,
 				"offset only for angle - not %d - channel\n",
-				chan->scan_index);
+				idx);
 			return -EIO;
 		}
 
@@ -489,7 +485,7 @@ static int ec_accel_write(struct iio_dev *indio_dev,
 
 		break;
 
-	case IIO_CHAN_INFO_PEAK_SCALE:
+	case IIO_CHAN_INFO_SCALE:
 		if (sensor_num == UNKNOWN_SENSOR_NUM) {
 			dev_err(&indio_dev->dev,
 				"peak scale: index must not channel angle\n");
@@ -566,7 +562,7 @@ static irqreturn_t accel_capture(int irq, void *p)
 	 * that on a capture we are always reading the calibrated data.
 	 */
 	st->read_ec_accel_data(indio_dev, *(indio_dev->active_scan_mask),
-			   (s16 *)st->samples, CALIBRATED);
+			   (s16 *)st->samples);
 
 	/* Store the timestamp last 8 bytes of data. */
 	if (indio_dev->scan_timestamp)
@@ -687,11 +683,17 @@ static int ec_accel_probe(struct platform_device *pdev)
 			GFP_KERNEL);
 	if (channels == NULL)
 		return -ENOMEM;
+	/* Set nominal calibration offset and scale. */
+	state->calib = devm_kcalloc(&pdev->dev, channel_num,
+			sizeof(struct calib_data), GFP_KERNEL);
+	if (state->calib == NULL)
+		return -ENOMEM;
+
 
 	/* For each retrieve type and location */
 	for (i = 0, idx = 0, channel = channels; i < state->sensor_num; i++) {
-		state->param.cmd = MOTIONSENSE_CMD_INFO;
 		state->param.sensor_odr.sensor_num = i;
+		state->param.cmd = MOTIONSENSE_CMD_INFO;
 		ret =  send_motion_host_cmd(state, &resp, 0);
 		if (ret <= 0) {
 			dev_warn(&pdev->dev,
@@ -701,13 +703,17 @@ static int ec_accel_probe(struct platform_device *pdev)
 		}
 		if (resp.info.type == MOTIONSENSE_TYPE_ACCEL)
 			state->accel_num++;
-		for (j = X; j <= Z; j++, channel++, idx++) {
+		for (j = X; j < MAX_AXIS; j++, channel++, idx++) {
 			switch (resp.info.type) {
 			case MOTIONSENSE_TYPE_ACCEL:
 				channel->type = IIO_ACCEL;
+				/* Offset is in 1/1024 of a g */
+				state->calib[idx].scale = 10;
 				break;
 			case MOTIONSENSE_TYPE_GYRO:
 				channel->type = IIO_ANGL_VEL;
+				/* Offset is in 1/1024 of a dps */
+				state->calib[idx].scale = 10;
 				break;
 			default:
 				dev_warn(&pdev->dev, "unknown\n");
@@ -715,22 +721,21 @@ static int ec_accel_probe(struct platform_device *pdev)
 			channel->modified = 1;
 			channel->info_mask_separate =
 				BIT(IIO_CHAN_INFO_RAW) |
-				BIT(IIO_CHAN_INFO_PROCESSED) |
 				BIT(IIO_CHAN_INFO_CALIBSCALE) |
 				BIT(IIO_CHAN_INFO_CALIBBIAS);
 			channel->info_mask_shared_by_type =
 				BIT(IIO_CHAN_INFO_SCALE) |
-				BIT(IIO_CHAN_INFO_PEAK_SCALE) |
 				BIT(IIO_CHAN_INFO_FREQUENCY) |
 				BIT(IIO_CHAN_INFO_SAMP_FREQ);
 			channel->scan_type.sign = 's';
-			channel->scan_type.realbits = 16;
-			channel->scan_type.storagebits = 16;
+			channel->scan_type.realbits = SENSOR_BITS;
+			channel->scan_type.storagebits = SENSOR_BITS;
 			channel->scan_type.shift = 0;
 			channel->channel2 = IIO_MOD_X + j;
 			channel->extend_name =
 				cros_ec_loc[resp.info.location];
 			channel->scan_index = idx;
+			state->calib[idx].offset = 0;
 		}
 	}
 	/* Hack to display the lid angle. Not all firmware has it. */
@@ -739,12 +744,12 @@ static int ec_accel_probe(struct platform_device *pdev)
 		channel->type = IIO_ANGL;
 		channel->channel = 0;
 		channel->info_mask_separate =
-			BIT(IIO_CHAN_INFO_PROCESSED) |
+			BIT(IIO_CHAN_INFO_RAW) |
 			BIT(IIO_CHAN_INFO_OFFSET);
 		channel->scan_index = idx++;
 		channel->scan_type.sign = 's';
 		channel->scan_type.realbits = 9;
-		channel->scan_type.storagebits = 16;
+		channel->scan_type.storagebits = SENSOR_BITS;
 		channel->scan_type.shift = 0;
 		channel++;
 	} else {
@@ -764,15 +769,7 @@ static int ec_accel_probe(struct platform_device *pdev)
 	indio_dev->channels = channels;
 	indio_dev->num_channels = idx;
 
-	/* Set nominal calibration offset and scale. */
-	state->calib = devm_kcalloc(&pdev->dev, channel_num,
-			sizeof(struct calib_data), GFP_KERNEL);
-	if (state->calib == NULL)
-		return -ENOMEM;
-
 	for (i = 0; i < channel_num; i++) {
-		state->calib[i].offset = 0;
-		state->calib[i].scale = CALIB_SCALE_SCALAR;
 	}
 
 	/*
