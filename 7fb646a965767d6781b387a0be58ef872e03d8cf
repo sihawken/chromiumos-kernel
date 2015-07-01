@@ -48,6 +48,30 @@
     },
     {
       "key": {
+        "uuid": "73b0010a_bb5b477d",
+        "filename": "drivers/gpu/drm/mediatek/mediatek_drm_drv.c",
+        "patchSetId": 24
+      },
+      "lineNbr": 231,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-07-01T12:52:40Z",
+      "side": 1,
+      "message": "Sorry, Connectors are components too, what I mean is, do not add them directly here in probe.  Find them by traversing the crtc node port graph.",
+      "parentUuid": "d3d9ad70_aebc1759",
+      "range": {
+        "startLine": 217,
+        "startChar": 0,
+        "endLine": 231,
+        "endChar": 2
+      },
+      "revId": "7fb646a965767d6781b387a0be58ef872e03d8cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "13f0a5db_d39dc642",
         "filename": "drivers/gpu/drm/mediatek/mediatek_drm_drv.c",
         "patchSetId": 24
