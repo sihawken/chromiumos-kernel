@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "53985d8f_a5d328cb",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1000298
+      },
+      "writtenOn": "2015-07-01T14:44:52Z",
+      "side": 1,
+      "message": "Please add the following line for this FROMLIST commit : \n\n(git am from https://patchwork.ozlabs.org/patch/489643/)\n\nAlso, please remember to add your own Signed-off-by\n\nIn the future, don\u0027t forget to add these links so we can have a pointer to the discussion on the mailing list.",
+      "revId": "db012e703a62939fa5aae21b447f322dcf22c8b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b3a6f9d3_57ead4ec",
         "filename": "drivers/i2c/busses/i2c-tegra.c",
         "patchSetId": 1
