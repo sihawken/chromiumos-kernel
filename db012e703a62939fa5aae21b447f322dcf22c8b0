@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b3a6f9d3_57ead4ec",
+        "filename": "drivers/i2c/busses/i2c-tegra.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 430,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-07-01T14:30:34Z",
+      "side": 1,
+      "message": "timeout should not be calculated until right before the polling loop is started.\n\nAlso, please use msecs_to_jiffies() instead of HZ.",
+      "range": {
+        "startLine": 430,
+        "startChar": 1,
+        "endLine": 430,
+        "endChar": 38
+      },
+      "revId": "db012e703a62939fa5aae21b447f322dcf22c8b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
