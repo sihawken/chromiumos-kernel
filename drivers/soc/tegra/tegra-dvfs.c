@@ -1242,9 +1242,10 @@ static int dvfs_tree_show(struct seq_file *s, void *data)
 	struct dvfs *d;
 	struct dvfs_rail *rail;
 	struct dvfs_relationship *rel;
+	int count;
 
-	seq_puts(s, "   clock           rate       mV\n");
-	seq_puts(s, "-------------------------------------\n");
+	seq_puts(s, "   id clock           rate       mV\n");
+	seq_puts(s, "----------------------------------------\n");
 
 	mutex_lock(&dvfs_lock);
 
@@ -1282,9 +1283,11 @@ static int dvfs_tree_show(struct seq_file *s, void *data)
 
 		list_sort(NULL, &rail->dvfs, dvfs_tree_sort_cmp);
 
+		count = 0;
 		list_for_each_entry(d, &rail->dvfs, reg_node) {
-			seq_printf(s, "   %-15s %-10lu %-4d mV\n", d->clk_name,
-				d->cur_rate, d->cur_millivolts);
+			seq_printf(s, "   %2d %-15s %-10lu %-4d mV\n", count,
+				d->clk_name, d->cur_rate, d->cur_millivolts);
+			count++;
 		}
 	}
 
@@ -1304,6 +1307,36 @@ static const struct file_operations dvfs_tree_fops = {
 	.llseek		= seq_lseek,
 	.release	= single_release,
 };
+
+
+static int dvfs_clk_toggle_ops(void *data, u64 id)
+{
+	struct dvfs *d;
+	struct dvfs_rail *rail;
+	struct dvfs_relationship *rel;
+	int count;
+
+	list_for_each_entry(rail, &dvfs_rail_list, node) {
+		if (strcmp(rail->reg_id, "vdd-core"))
+			continue;
+		count = 0;
+		list_for_each_entry(d, &rail->dvfs, reg_node) {
+			if (count++ < id)
+				continue;
+			if (d->cur_millivolts > 0)
+				clk_disable_unprepare(d->clk);
+			else
+				clk_prepare_enable(d->clk);
+			break;
+		}
+	}
+
+	return 0;
+}
+
+
+DEFINE_SIMPLE_ATTRIBUTE(dvfs_clk_toggle_fops, NULL, dvfs_clk_toggle_ops,
+			"%llu\n");
 
 static int dvfs_table_show(struct seq_file *s, void *data)
 {
@@ -1460,6 +1493,9 @@ static int dvfs_debugfs_init(void)
 		&rail_stats_fops);
 	if (!d)
 		return -ENOMEM;
+
+	d = debugfs_create_file("clk_toggle", S_IWUGO, d_root, NULL,
+				&dvfs_clk_toggle_fops);
 
 	return 0;
 }
