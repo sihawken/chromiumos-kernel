@@ -115,7 +115,7 @@ static int platform_clock_control(struct snd_soc_dapm_widget *w,
 }
 
 static const struct snd_soc_dapm_widget cht_dapm_widgets[] = {
-	SND_SOC_DAPM_HP("Headphone", NULL),
+	SND_SOC_DAPM_HP("Ext HP", NULL),
 	SND_SOC_DAPM_MIC("Headset Mic", NULL),
 	SND_SOC_DAPM_MIC("Int Mic", NULL),
 	SND_SOC_DAPM_MIC("Int Analog Mic", NULL),
@@ -131,11 +131,11 @@ static const struct snd_soc_dapm_route cht_rt5645_audio_map[] = {
 	{"DMIC R1", NULL, "Int Mic"},
 	{"IN2P", NULL, "Int Analog Mic"},
 	{"IN2N", NULL, "Int Analog Mic"},
-	{"Headphone", NULL, "HPOL"},
-	{"Headphone", NULL, "HPOR"},
+	{"Ext HP", NULL, "HPOL"},
+	{"Ext HP", NULL, "HPOR"},
 	{"Ext Spk", NULL, "SPOL"},
 	{"Ext Spk", NULL, "SPOR"},
-	{"Headphone", NULL, "Platform Clock"},
+	{"Ext HP", NULL, "Platform Clock"},
 	{"Headset Mic", NULL, "Platform Clock"},
 	{"Int Mic", NULL, "Platform Clock"},
 	{"Int Analog Mic", NULL, "Platform Clock"},
@@ -149,11 +149,11 @@ static const struct snd_soc_dapm_route cht_rt5650_audio_map[] = {
 	{"IN1N", NULL, "Headset Mic"},
 	{"DMIC L2", NULL, "Int Mic"},
 	{"DMIC R2", NULL, "Int Mic"},
-	{"Headphone", NULL, "HPOL"},
-	{"Headphone", NULL, "HPOR"},
+	{"Ext HP", NULL, "HPOL"},
+	{"Ext HP", NULL, "HPOR"},
 	{"Ext Spk", NULL, "SPOL"},
 	{"Ext Spk", NULL, "SPOR"},
-	{"Headphone", NULL, "Platform Clock"},
+	{"Ext HP", NULL, "Platform Clock"},
 	{"Headset Mic", NULL, "Platform Clock"},
 	{"Int Mic", NULL, "Platform Clock"},
 	{"Ext Spk", NULL, "Platform Clock"},
@@ -192,7 +192,7 @@ static const struct snd_soc_dapm_route cht_rt5645_ssp0_aif2_map[] = {
 };
 
 static const struct snd_kcontrol_new cht_mc_controls[] = {
-	SOC_DAPM_PIN_SWITCH("Headphone"),
+	SOC_DAPM_PIN_SWITCH("Ext HP"),
 	SOC_DAPM_PIN_SWITCH("Headset Mic"),
 	SOC_DAPM_PIN_SWITCH("Int Mic"),
 	SOC_DAPM_PIN_SWITCH("Int Analog Mic"),
