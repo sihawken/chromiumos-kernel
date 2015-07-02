@@ -189,6 +189,30 @@
     },
     {
       "key": {
+        "uuid": "33b12958_940b6a60",
+        "filename": "include/linux/mfd/cros_ec.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2015-07-02T01:04:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "138ee5ef_4f7f395d",
+      "range": {
+        "startLine": 98,
+        "startChar": 8,
+        "endLine": 98,
+        "endChar": 62
+      },
+      "revId": "67f58463c152dfe2d1b036f99145f108c5d3da38",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "138ee5ef_0f913120",
         "filename": "include/linux/mfd/cros_ec.h",
         "patchSetId": 4
@@ -247,6 +271,30 @@
       "writtenOn": "2015-06-29T15:23:50Z",
       "side": 1,
       "message": "you have removed the double underscore,\nthat was more accurate before.",
+      "range": {
+        "startLine": 285,
+        "startChar": 11,
+        "endLine": 285,
+        "endChar": 30
+      },
+      "revId": "67f58463c152dfe2d1b036f99145f108c5d3da38",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "33b12958_f410f689",
+        "filename": "include/linux/mfd/cros_ec.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 285,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2015-07-02T01:04:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "934c958c_cbdc668b",
       "range": {
         "startLine": 285,
         "startChar": 11,
