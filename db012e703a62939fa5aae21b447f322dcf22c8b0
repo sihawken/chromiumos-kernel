@@ -39,6 +39,30 @@
       "revId": "db012e703a62939fa5aae21b447f322dcf22c8b0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d3a1ad0d_f1312219",
+        "filename": "drivers/i2c/busses/i2c-tegra.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 430,
+      "author": {
+        "id": 1110399
+      },
+      "writtenOn": "2015-07-02T12:24:31Z",
+      "side": 1,
+      "message": "Agree on this, the initialization should be done on 473 line and msecs_to_jiffies() is more accurate function instead of HZ.\n\nThanks, We will also fix this on the downstream code.",
+      "parentUuid": "b3a6f9d3_57ead4ec",
+      "range": {
+        "startLine": 430,
+        "startChar": 1,
+        "endLine": 430,
+        "endChar": 38
+      },
+      "revId": "db012e703a62939fa5aae21b447f322dcf22c8b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
