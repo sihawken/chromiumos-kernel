@@ -2184,6 +2184,12 @@ static int ath10k_update_channel_list(struct ath10k *ar)
 			if (channel->flags & IEEE80211_CHAN_DISABLED)
 				continue;
 
+			if (!(config_enabled(CONFIG_ATH10K_DFS_CERTIFIED)) &&
+				channel->flags & IEEE80211_CHAN_RADAR) {
+				channel->flags |= IEEE80211_CHAN_DISABLED;
+				continue;
+			}
+
 			ch->allow_ht   = true;
 
 			/* FIXME: when should we really allow VHT? */
