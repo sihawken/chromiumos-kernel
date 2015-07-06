@@ -55,6 +55,8 @@ struct rk808_regulator_data {
 	struct gpio_desc *dvsok_gpio;
 	struct gpio_desc *dvs_gpio[2];
 };
+/* max steps for increase voltage of Buck1/2, equal 300mv*/
+#define MAX_STEPS_ONE_TIME 24
 
 static const int rk808_buck_config_regs[] = {
 	RK808_BUCK1_CONFIG_REG,
@@ -175,6 +177,45 @@ int rk808_buck1_2_set_voltage_time_sel(struct regulator_dev *rdev,
 	return regulator_set_voltage_time_sel(rdev, old_selector, new_selector);
 }
 
+int rk808_buck_set_voltage_sel(struct regulator_dev *rdev, unsigned sel)
+{
+	int ret, delta_sel;
+	unsigned int tmp, val;
+	unsigned old_sel, mid_sel;
+	unsigned int mask = rdev->desc->vsel_mask;
+
+	mid_sel = (rdev->desc->linear_ranges->min_sel +
+		   rdev->desc->linear_ranges->max_sel) / 2;
+
+	ret = regmap_read(rdev->regmap, rdev->desc->vsel_reg, &val);
+	if (ret != 0)
+		return ret;
+
+	tmp = val & ~mask;
+	old_sel = val & mask;
+	old_sel >>= ffs(rdev->desc->vsel_mask) - 1;
+	delta_sel = sel - old_sel;
+
+	if (delta_sel > 8)
+		delta_sel = 8;
+
+	while (delta_sel > 0) {
+		old_sel += delta_sel;
+		old_sel <<= ffs(rdev->desc->vsel_mask) - 1;
+		val = tmp | (old_sel & mask);
+		ret = regmap_write(rdev->regmap, rdev->desc->vsel_reg, val);
+		delta_sel = sel - old_sel;
+		if (delta_sel > 8)
+			delta_sel = 8;
+	}
+
+	sel <<= ffs(rdev->desc->vsel_mask) - 1;
+	val = tmp | (sel & mask);
+	ret = regmap_write(rdev->regmap, rdev->desc->vsel_reg, val);
+
+	return ret;
+}
+
 static int rk808_set_ramp_delay(struct regulator_dev *rdev, int ramp_delay)
 {
 	unsigned int ramp_value = RK808_RAMP_RATE_10MV_PER_US;
@@ -242,9 +283,8 @@ int rk808_set_suspend_disable(struct regulator_dev *rdev)
 static struct regulator_ops rk808_buck1_2_ops = {
 	.list_voltage		= regulator_list_voltage_linear_range,
 	.map_voltage		= regulator_map_voltage_linear_range,
-	.get_voltage_sel	= rk808_buck1_2_get_voltage_sel_regmap,
-	.set_voltage_sel	= rk808_buck1_2_set_voltage_sel,
-	.set_voltage_time_sel	= rk808_buck1_2_set_voltage_time_sel,
+	.get_voltage_sel	= regulator_get_voltage_sel_regmap,
+	.set_voltage_sel	= rk808_buck_set_voltage_sel,
 	.enable			= regulator_enable_regmap,
 	.disable		= regulator_disable_regmap,
 	.is_enabled		= regulator_is_enabled_regmap,
