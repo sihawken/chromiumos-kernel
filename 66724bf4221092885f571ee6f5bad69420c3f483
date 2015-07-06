@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "53d77d7e_34e71dd5",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8173.dtsi",
+        "patchSetId": 36
+      },
+      "lineNbr": 523,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-07-06T12:55:54Z",
+      "side": 1,
+      "message": "I believe this should be something generic, like:\n\n  audio-controller",
+      "range": {
+        "startLine": 523,
+        "startChar": 7,
+        "endLine": 523,
+        "endChar": 21
+      },
+      "revId": "66724bf4221092885f571ee6f5bad69420c3f483",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
