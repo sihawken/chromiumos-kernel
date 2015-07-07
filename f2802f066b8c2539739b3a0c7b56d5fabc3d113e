@@ -22,6 +22,30 @@
       "revId": "f2802f066b8c2539739b3a0c7b56d5fabc3d113e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "383906d1_11d3cccd",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_gem.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-07-07T04:31:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "130345c0_7b2cdb4e",
+      "range": {
+        "startLine": 71,
+        "startChar": 8,
+        "endLine": 71,
+        "endChar": 12
+      },
+      "revId": "f2802f066b8c2539739b3a0c7b56d5fabc3d113e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
