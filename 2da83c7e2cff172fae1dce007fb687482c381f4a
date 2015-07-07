@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "736d61b3_6840a706",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1000298
+      },
+      "writtenOn": "2015-07-07T16:57:27Z",
+      "side": 1,
+      "message": "I\u0027m not sure where this commit hash comes from... It should be 07f438df22886432ff50772446768f65fbbf3ee0, I think.",
+      "range": {
+        "startLine": 26,
+        "startChar": 27,
+        "endLine": 26,
+        "endChar": 67
+      },
+      "revId": "2da83c7e2cff172fae1dce007fb687482c381f4a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
