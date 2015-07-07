@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "981e7258_946464c7",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_gem.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-07-07T08:55:22Z",
+      "side": 1,
+      "message": "drm_gem_mmap_obj() sets VM_PFNMAP, but this triggers the\nBUG_ON(vma-\u003evm_flags \u0026 VM_PFNMAP) in the if (!(vma-\u003evm_flags \u0026 VM_MIXEDMAP)) path of vm_insert_page().\n\nWe also need:\n vma-\u003evm_flags \u0026\u003d ~VM_PFNMAP;",
+      "range": {
+        "startLine": 69,
+        "startChar": 7,
+        "endLine": 69,
+        "endChar": 23
+      },
+      "revId": "80750051e1d97f6ba612060932c2a2b3c7d0a3c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
