@@ -1,0 +1,326 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5836badf_12062c8f",
+        "filename": "drivers/gpu/drm/mediatek/mediatek_drm_dsi.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 273,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-07-07T17:19:32Z",
+      "side": 1,
+      "message": "it might be a good idea to mask data, too:\n\n  | (data \u0026 mask)\n\nand in mtk_dsi_mask, too.",
+      "range": {
+        "startLine": 273,
+        "startChar": 24,
+        "endLine": 273,
+        "endChar": 29
+      },
+      "revId": "2db101e399a712d4100d3443128fbc16ddefdb0e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5836badf_f2fa88e9",
+        "filename": "drivers/gpu/drm/mediatek/mediatek_drm_dsi.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 288,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-07-07T17:19:32Z",
+      "side": 1,
+      "message": "indentation",
+      "range": {
+        "startLine": 288,
+        "startChar": 0,
+        "endLine": 288,
+        "endChar": 2
+      },
+      "revId": "2db101e399a712d4100d3443128fbc16ddefdb0e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "981e7258_37a23288",
+        "filename": "drivers/gpu/drm/mediatek/mediatek_drm_dsi.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 314,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-07-07T17:19:32Z",
+      "side": 1,
+      "message": "why * (63 / 10000) ?\n\nIn any case, do this math above the if (data_rate ...), where you actually use the result.",
+      "range": {
+        "startLine": 314,
+        "startChar": 44,
+        "endLine": 314,
+        "endChar": 72
+      },
+      "revId": "2db101e399a712d4100d3443128fbc16ddefdb0e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "981e7258_7798aa51",
+        "filename": "drivers/gpu/drm/mediatek/mediatek_drm_dsi.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 324,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-07-07T17:19:32Z",
+      "side": 1,
+      "message": "Can you #define a mask for this",
+      "range": {
+        "startLine": 322,
+        "startChar": 40,
+        "endLine": 324,
+        "endChar": 53
+      },
+      "revId": "2db101e399a712d4100d3443128fbc16ddefdb0e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f8420e4b_efbbc12c",
+        "filename": "drivers/gpu/drm/mediatek/mediatek_drm_dsi.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 331,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-07-07T17:19:32Z",
+      "side": 1,
+      "message": "I would put these on the same line:\n  RG_DSI_LNT_IMP_CAL_CODE | RG_DSI_LNT_HS_BIAS_EN",
+      "range": {
+        "startLine": 330,
+        "startChar": 42,
+        "endLine": 331,
+        "endChar": 23
+      },
+      "revId": "2db101e399a712d4100d3443128fbc16ddefdb0e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "383906d1_f76dd82c",
+        "filename": "drivers/gpu/drm/mediatek/mediatek_drm_dsi.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 369,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-07-07T17:19:32Z",
+      "side": 1,
+      "message": "Isn\u0027t this an error? txdiv \u003d 0 will make all the math below 0.",
+      "range": {
+        "startLine": 365,
+        "startChar": 3,
+        "endLine": 369,
+        "endChar": 2
+      },
+      "revId": "2db101e399a712d4100d3443128fbc16ddefdb0e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f8420e4b_cfb8fd32",
+        "filename": "drivers/gpu/drm/mediatek/mediatek_drm_dsi.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 397,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-07-07T17:19:32Z",
+      "side": 1,
+      "message": "reg \u0026\u003d ~RG_DSI0_MPPLL_PREDIV;",
+      "range": {
+        "startLine": 397,
+        "startChar": 1,
+        "endLine": 397,
+        "endChar": 13
+      },
+      "revId": "2db101e399a712d4100d3443128fbc16ddefdb0e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5836badf_d2f78401",
+        "filename": "drivers/gpu/drm/mediatek/mediatek_drm_dsi.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 405,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-07-07T17:19:32Z",
+      "side": 1,
+      "message": "7-0",
+      "range": {
+        "startLine": 405,
+        "startChar": 12,
+        "endLine": 405,
+        "endChar": 16
+      },
+      "revId": "2db101e399a712d4100d3443128fbc16ddefdb0e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f8420e4b_afc5b9a0",
+        "filename": "drivers/gpu/drm/mediatek/mediatek_drm_dsi.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 406,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-07-07T17:19:32Z",
+      "side": 1,
+      "message": "This is assuming a 26 MHz clock?\nWhy aren\u0027t we using a real ccf clock here?",
+      "range": {
+        "startLine": 406,
+        "startChar": 29,
+        "endLine": 406,
+        "endChar": 31
+      },
+      "revId": "2db101e399a712d4100d3443128fbc16ddefdb0e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5836badf_92f1fc0d",
+        "filename": "drivers/gpu/drm/mediatek/mediatek_drm_dsi.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 413,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-07-07T17:19:32Z",
+      "side": 1,
+      "message": "How about:\n\n pcw \u003d (data_rate * txdiv) \u003c\u003c 24;\n pcw /\u003d 13;\n writel(pcw, dsi-\u003edsi_tx_reg_base + MIPITX_DSI_PLL_CON2);",
+      "range": {
+        "startLine": 400,
+        "startChar": 0,
+        "endLine": 413,
+        "endChar": 57
+      },
+      "revId": "2db101e399a712d4100d3443128fbc16ddefdb0e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "981e7258_97e106c0",
+        "filename": "drivers/gpu/drm/mediatek/mediatek_drm_dsi.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 432,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-07-07T17:19:32Z",
+      "side": 1,
+      "message": "open loop wait?\nDon\u0027t you want to check some PLL lock signal here?",
+      "range": {
+        "startLine": 432,
+        "startChar": 1,
+        "endLine": 432,
+        "endChar": 23
+      },
+      "revId": "2db101e399a712d4100d3443128fbc16ddefdb0e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7819be71_530ca4ae",
+        "filename": "drivers/gpu/drm/mediatek/mediatek_drm_dsi.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 454,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-07-07T17:19:32Z",
+      "side": 1,
+      "message": "space",
+      "range": {
+        "startLine": 454,
+        "startChar": 14,
+        "endLine": 454,
+        "endChar": 15
+      },
+      "revId": "2db101e399a712d4100d3443128fbc16ddefdb0e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "981e7258_17a73698",
+        "filename": "drivers/gpu/drm/mediatek/mediatek_drm_dsi.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 463,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-07-07T17:19:32Z",
+      "side": 1,
+      "message": "nit, clean up all of the extra spaces",
+      "range": {
+        "startLine": 463,
+        "startChar": 11,
+        "endLine": 463,
+        "endChar": 12
+      },
+      "revId": "2db101e399a712d4100d3443128fbc16ddefdb0e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5836badf_32013077",
+        "filename": "drivers/gpu/drm/mediatek/mediatek_drm_dsi.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-07-07T17:19:32Z",
+      "side": 1,
+      "message": "Remove this",
+      "range": {
+        "startLine": 60,
+        "startChar": 0,
+        "endLine": 67,
+        "endChar": 29
+      },
+      "revId": "2db101e399a712d4100d3443128fbc16ddefdb0e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
