@@ -16,6 +16,24 @@
       "revId": "7be1c124ba29498f047a781874da5d526eaeec7c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5836badf_52b95417",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/mmu/gk20a.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 373,
+      "author": {
+        "id": 1128402
+      },
+      "writtenOn": "2015-07-07T00:33:52Z",
+      "side": 1,
+      "message": "In the CL below, we check the storage type before updating the kind.\n\nhttps://chromium-review.googlesource.com/#/c/275836/8",
+      "parentUuid": "58e87a65_a2cefe9f",
+      "revId": "7be1c124ba29498f047a781874da5d526eaeec7c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
