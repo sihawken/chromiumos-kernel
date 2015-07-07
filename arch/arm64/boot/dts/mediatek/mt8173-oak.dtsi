@@ -84,6 +84,7 @@
 
 	sound {
 		compatible = "mediatek,mt8173-rt5650-rt5676";
+		mediatek,platform = <&afe>;
 		mediatek,audio-codec = <&rt5650 &rt5676>;
 		rt5650-clk-en-gpios = <&pio6397 16 GPIO_ACTIVE_HIGH>;
 		rt5676-clk-en-gpios = <&pio6397 17 GPIO_ACTIVE_HIGH>;
