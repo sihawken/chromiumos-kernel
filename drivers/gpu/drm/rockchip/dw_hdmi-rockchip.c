@@ -74,6 +74,7 @@ static const int dw_hdmi_rates[] = {
 	154000000,
 	162000000,
 	172800000,
+	181333333,	/* for 181.25 MHz, .046% off */
 };
 
 static const struct dw_hdmi_mpll_config rockchip_mpll_cfg[] = {
@@ -120,8 +121,10 @@ static const struct dw_hdmi_mpll_config rockchip_mpll_cfg[] = {
 			{ 0x4064, 0x0003}
 		},
 	}, {
-		CLK_PLUS_SLOP(172800000), {
+		CLK_PLUS_SLOP(181333333), {
 			{ 0x0051, 0x0002},
+			{ 0x214c, 0x0003},
+			{ 0x4064, 0x0003},
 		},
 	}, {
 		~0UL, {
@@ -143,7 +146,7 @@ static const struct dw_hdmi_curr_ctrl rockchip_cur_ctr[] = {
 	}, {
 		CLK_PLUS_SLOP(88750000),  { 0x0028, 0x0038, 0x0038 },
 	}, {
-		CLK_PLUS_SLOP(172800000), { 0x0038, 0x0038, 0x0038 },
+		CLK_PLUS_SLOP(181333333), { 0x0038, 0x0038, 0x0038 },
 	}, {
 		~0UL,                     { 0x0000, 0x0000, 0x0000},
 	}
