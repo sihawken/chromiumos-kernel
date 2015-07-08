@@ -8,3 +8,12 @@ config DRM_DW_HDMI
 	bool
 	depends on DRM
 	select DRM_KMS_HELPER
+
+config DRM_DW_HDMI_CEC
+	tristate "Synopsis Designware CEC interface"
+	depends on DRM_DW_HDMI != n
+	select HDMI_CEC_CORE
+	help
+	  Support the CEC interface which is part of the Synposis
+	  Designware HDMI block. This is used in conjunction with
+	  the DW HDMI driver.
