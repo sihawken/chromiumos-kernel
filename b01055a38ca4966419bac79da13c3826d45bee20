@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "383906d1_2048b4ff",
+        "filename": "drivers/soc/mediatek/mtk-scpsys.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-07-08T14:06:51Z",
+      "side": 1,
+      "message": "please separate out this change and send to list separately for review.",
+      "revId": "b01055a38ca4966419bac79da13c3826d45bee20",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
