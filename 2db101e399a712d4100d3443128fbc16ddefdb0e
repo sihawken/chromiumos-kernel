@@ -471,6 +471,30 @@
     },
     {
       "key": {
+        "uuid": "f8420e4b_12486aff",
+        "filename": "drivers/gpu/drm/mediatek/mediatek_drm_dsi.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 432,
+      "author": {
+        "id": 1130236
+      },
+      "writtenOn": "2015-07-08T12:44:50Z",
+      "side": 1,
+      "message": "This delay is for PLL locked and there isn\u0027t status to check.",
+      "parentUuid": "981e7258_97e106c0",
+      "range": {
+        "startLine": 432,
+        "startChar": 1,
+        "endLine": 432,
+        "endChar": 23
+      },
+      "revId": "2db101e399a712d4100d3443128fbc16ddefdb0e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7819be71_530ca4ae",
         "filename": "drivers/gpu/drm/mediatek/mediatek_drm_dsi.c",
         "patchSetId": 11
