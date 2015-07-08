@@ -17,6 +17,7 @@ obj-y				+= pwm/
 obj-$(CONFIG_PCI)		+= pci/
 obj-$(CONFIG_PARISC)		+= parisc/
 obj-$(CONFIG_RAPIDIO)		+= rapidio/
+obj-$(CONFIG_CEC)		+= cec/
 obj-y				+= video/
 obj-y				+= idle/
 
