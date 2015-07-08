@@ -22,6 +22,30 @@
       "revId": "2da83c7e2cff172fae1dce007fb687482c381f4a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7819be71_d61f828c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-07-08T04:27:50Z",
+      "side": 1,
+      "message": "Yeah, me neither.  Weird.  I\u0027ll go through and double check all the hashes.\n\nAlso, some of the later ones have now been merged from maintainer trees (psci/unification) to 4.2-rc1, so their hashes have changed.",
+      "parentUuid": "736d61b3_6840a706",
+      "range": {
+        "startLine": 26,
+        "startChar": 27,
+        "endLine": 26,
+        "endChar": 67
+      },
+      "revId": "2da83c7e2cff172fae1dce007fb687482c381f4a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
