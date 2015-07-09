@@ -39,6 +39,24 @@
       "revId": "b734a003222d1b46102bd300b63cd9f686b2e466",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "981e7258_ba506955",
+        "filename": "drivers/gpu/drm/nouveau/nouveau_platform.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1128402
+      },
+      "writtenOn": "2015-07-09T02:17:14Z",
+      "side": 1,
+      "message": "Yes, it\u0027s in https://chromium-review.googlesource.com/#/c/281579/4.",
+      "parentUuid": "b3219987_19215b30",
+      "revId": "b734a003222d1b46102bd300b63cd9f686b2e466",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
