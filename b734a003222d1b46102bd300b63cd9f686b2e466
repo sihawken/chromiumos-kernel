@@ -22,6 +22,23 @@
       "revId": "b734a003222d1b46102bd300b63cd9f686b2e466",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b3219987_19215b30",
+        "filename": "drivers/gpu/drm/nouveau/nouveau_platform.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2015-07-09T00:25:28Z",
+      "side": 1,
+      "message": "by the way should we reclamp here?",
+      "revId": "b734a003222d1b46102bd300b63cd9f686b2e466",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
