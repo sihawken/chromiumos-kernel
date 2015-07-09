@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "586ddaeb_e0fad6e9",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1002073
+      },
+      "writtenOn": "2015-07-09T19:09:10Z",
+      "side": 1,
+      "message": "If you\u0027re the author of this patch then you need to sign off.",
+      "revId": "042b2521c0c94b7c3118f010de85d63caaa336b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
