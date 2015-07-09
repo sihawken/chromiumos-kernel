@@ -16,6 +16,24 @@
       "revId": "b01055a38ca4966419bac79da13c3826d45bee20",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f8420e4b_55a7fcc8",
+        "filename": "drivers/soc/mediatek/mtk-scpsys.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1130159
+      },
+      "writtenOn": "2015-07-09T01:54:24Z",
+      "side": 1,
+      "message": "Ok, I will do it today",
+      "parentUuid": "383906d1_2048b4ff",
+      "revId": "b01055a38ca4966419bac79da13c3826d45bee20",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
