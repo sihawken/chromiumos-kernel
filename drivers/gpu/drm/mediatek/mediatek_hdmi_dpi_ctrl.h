@@ -71,4 +71,6 @@ struct mediatek_hdmi_dpi_context {
 int mtk_hdmi_dpi_init(void *private_data);
 int mtk_hdmi_dpi_set_display_mode(struct drm_display_mode *display_mode,
 				  void *private_data);
+int mtk_hdmi_dpi_power_off(struct mediatek_hdmi_dpi_context *dpi_ctx);
+int mtk_hdmi_dpi_power_on(struct mediatek_hdmi_dpi_context *dpi_ctx);
 #endif /*  */

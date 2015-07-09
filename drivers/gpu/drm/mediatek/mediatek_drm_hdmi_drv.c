@@ -149,9 +149,6 @@ static void hdmi_encoder_mode_set(struct drm_encoder *encoder,
 		      adjusted_mode->vscan, adjusted_mode->flags);
 	mtk_hdmi_display_set_vid_format(hdmi_context->display_node,
 					adjusted_mode);
-
-	memcpy(&hdmi_context->display_node->mode, adjusted_mode,
-	       sizeof(struct drm_display_mode));
 }
 
 static void hdmi_encoder_prepare(struct drm_encoder *encoder)
@@ -359,6 +356,8 @@ static int mtk_hdmi_bind(struct device *dev, struct device *master, void *data)
 		return -EFAULT;
 	}
 
+	mtk_hdmi_power_on(hdmi_context);
+
 	if (!mtk_hdmi_display_init(hdmi_context->display_node))
 		mtk_hdmi_err("init display failed!\n");
 
@@ -398,6 +397,7 @@ static void mtk_hdmi_unbind(struct device *dev,
 	mtk_hdmi_destroy_conn_enc(hdmi_context);
 
 	platform_device_unregister(hdmi_context->audio_pdev);
+	mtk_hdmi_power_off(hdmi_context);
 
 	hdmi_context->drm_dev = NULL;
 }
@@ -630,7 +630,7 @@ static int mtk_hdmi_suspend(struct device *dev)
 		mtk_hdmi_info("hdmi suspend failed!\n");
 		return PTR_ERR(hctx);
 	}
-
+	mtk_hdmi_power_off(hctx);
 	mtk_hdmi_clk_all_disable(hctx);
 	mtk_hdmi_info("hdmi suspend success!\n");
 	return 0;
@@ -653,6 +653,7 @@ static int mtk_hdmi_resume(struct device *dev)
 		return ret;
 	}
 
+	mtk_hdmi_power_on(hctx);
 	mtk_hdmi_display_set_vid_format(hctx->display_node,
 					&hctx->display_node->mode);
 	mtk_hdmi_info("hdmi resume success!\n");

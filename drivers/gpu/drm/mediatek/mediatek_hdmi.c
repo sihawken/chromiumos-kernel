@@ -264,7 +264,7 @@ static int mtk_hdmi_aud_set_input(struct mediatek_hdmi *hdmi_context)
 }
 
 static int mtk_hdmi_aud_set_src(struct mediatek_hdmi *hdmi_context,
-				 struct drm_display_mode *mode)
+				struct drm_display_mode *mode)
 {
 	mtk_hdmi_aud_on_off_hw_ncts(hdmi_context, false);
 
@@ -373,7 +373,7 @@ static int mtk_hdmi_setup_avi_infoframe(struct mediatek_hdmi
 	ssize_t err;
 
 	err = drm_hdmi_avi_infoframe_from_display_mode(&frame, mode);
-	if(err) {
+	if (err) {
 		mtk_hdmi_err
 		    (" failed, err = %ld\n",
 		     err);
@@ -381,7 +381,7 @@ static int mtk_hdmi_setup_avi_infoframe(struct mediatek_hdmi
 	}
 
 	err = hdmi_avi_infoframe_pack(&frame, buffer, sizeof(buffer));
-	if(err) {
+	if (err) {
 		mtk_hdmi_err("hdmi_avi_infoframe_pack failed, err = %ld\n",
 			     err);
 		return err;
@@ -400,14 +400,14 @@ static int mtk_hdmi_setup_spd_infoframe(struct mediatek_hdmi
 	ssize_t err;
 
 	err = hdmi_spd_infoframe_init(&frame, vendor, product);
-	if(err) {
+	if (err) {
 		mtk_hdmi_err("hdmi_spd_infoframe_init failed! ,err = %ld\n",
 			     err);
 		return err;
 	}
 
 	err = hdmi_spd_infoframe_pack(&frame, buffer, sizeof(buffer));
-	if(err) {
+	if (err) {
 		mtk_hdmi_err("hdmi_spd_infoframe_pack failed! ,err = %ld\n",
 			     err);
 		return err;
@@ -425,7 +425,7 @@ static int mtk_hdmi_setup_audio_infoframe(struct mediatek_hdmi
 	ssize_t err;
 
 	err = hdmi_audio_infoframe_init(&frame);
-	if(err) {
+	if (err) {
 		mtk_hdmi_err("hdmi_audio_infoframe_init failed! ,err = %ld\n",
 			     err);
 		return err;
@@ -439,7 +439,7 @@ static int mtk_hdmi_setup_audio_infoframe(struct mediatek_hdmi
 						  aud_input_chan_type);
 
 	err = hdmi_audio_infoframe_pack(&frame, buffer, sizeof(buffer));
-	if(err) {
+	if (err) {
 		mtk_hdmi_err("hdmi_audio_infoframe_pack failed! ,err = %ld\n",
 			     err);
 		return err;
@@ -460,7 +460,7 @@ static int mtk_hdmi_setup_vendor_specific_infoframe(struct
 	ssize_t err;
 
 	err = drm_hdmi_vendor_infoframe_from_display_mode(&frame, mode);
-	if(err) {
+	if (err) {
 		mtk_hdmi_err
 		    ("failed! err = %ld\n",
 		     err);
@@ -468,7 +468,7 @@ static int mtk_hdmi_setup_vendor_specific_infoframe(struct
 	}
 
 	err = hdmi_vendor_infoframe_pack(&frame, buffer, sizeof(buffer));
-	if(err) {
+	if (err) {
 		mtk_hdmi_err("hdmi_vendor_infoframe_pack failed! ,err = %ld\n",
 			     err);
 		return err;
@@ -488,10 +488,8 @@ void mtk_hdmi_htplg_irq_clr(struct mediatek_hdmi *hdmi_context)
 	mtk_hdmi_hw_clear_htplg_irq(hdmi_context);
 }
 
-int mtk_hdmi_output_init(void *private_data)
+int mtk_hdmi_output_init(struct mediatek_hdmi *hdmi_context)
 {
-	struct mediatek_hdmi *hdmi_context = private_data;
-
 	if (hdmi_context->init)
 		return -EINVAL;
 
@@ -511,14 +509,23 @@ int mtk_hdmi_output_init(void *private_data)
 	hdmi_context->aud_input_chan_type = HDMI_AUD_CHAN_TYPE_2_0;
 	hdmi_context->hdmi_l_channel_state[2] = 2;
 	hdmi_context->hdmi_r_channel_state[2] = 2;
-
-	mtk_hdmi_hw_make_reg_writabe(hdmi_context, true);
-	mtk_hdmi_hw_1p4_verseion_enable(hdmi_context, true);
-	mtk_hdmi_hw_htplg_irq_enable(hdmi_context);
-
 	hdmi_context->init = true;
 
 	return 0;
+}
+
+void mtk_hdmi_power_on(struct mediatek_hdmi *hdmi_context)
+{
+	mtk_hdmi_hw_make_reg_writabe(hdmi_context, true);
+	mtk_hdmi_hw_1p4_verseion_enable(hdmi_context, true);
+	mtk_hdmi_hw_htplg_irq_enable(hdmi_context);
+}
+
+void mtk_hdmi_power_off(struct mediatek_hdmi *hdmi_context)
+{
+	mtk_hdmi_hw_make_reg_writabe(hdmi_context, false);
+	mtk_hdmi_hw_1p4_verseion_enable(hdmi_context, true);
+	mtk_hdmi_hw_htplg_irq_disable(hdmi_context);
 }
 
 void mtk_hdmi_audio_enable(struct mediatek_hdmi *hctx)
@@ -534,7 +541,7 @@ void mtk_hdmi_audio_disabe(struct mediatek_hdmi *hctx)
 }
 
 int mtk_hdmi_audio_set_param(struct mediatek_hdmi *hctx,
-			      struct hdmi_audio_param *param)
+			     struct hdmi_audio_param *param)
 {
 	if (!hctx->audio_enable) {
 		mtk_hdmi_err("hdmi audio is in disable state!\n");
@@ -563,7 +570,7 @@ int mtk_hdmi_detect_dvi_monitor(struct mediatek_hdmi *hctx)
 }
 
 int mtk_hdmi_output_set_display_mode(struct drm_display_mode *display_mode,
-				      void *private_data)
+				     void *private_data)
 {
 	struct mediatek_hdmi *hdmi_context = private_data;
 	int ret;
@@ -578,9 +585,10 @@ int mtk_hdmi_output_set_display_mode(struct drm_display_mode *display_mode,
 	mtk_hdmi_setup_av_mute_packet(hdmi_context);
 	mtk_hdmi_signal_off(hdmi_context);
 
-	ret = mtk_hdmi_video_change_vpll(hdmi_context, display_mode->clock * 1000,
-				   hdmi_context->depth);
-	if (ret){
+	ret = mtk_hdmi_video_change_vpll(hdmi_context,
+					 display_mode->clock * 1000,
+					 hdmi_context->depth);
+	if (ret) {
 		mtk_hdmi_err("set vpll failed!\n");
 		return ret;
 	}

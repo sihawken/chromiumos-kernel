@@ -134,6 +134,7 @@ bool mtk_hdmi_display_set_vid_format(struct mediatek_hdmi_display_node *
 			ret &=
 			    node->display_ops->set_format(mode,
 							  node->private_data);
+			memcpy(&node->mode, mode, sizeof(*mode));
 		}
 		node = mtk_hdmi_display_get_next_node(node);
 	}

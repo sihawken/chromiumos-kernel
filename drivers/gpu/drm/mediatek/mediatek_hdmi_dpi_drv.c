@@ -96,6 +96,8 @@ static int mtk_hdmi_dpi_probe(struct platform_device *pdev)
 		goto errcode;
 	}
 
+	platform_set_drvdata(pdev, dpi);
+
 	spin_lock_init(&dpi->lock);
 
 	dpi->display_node =
@@ -123,6 +125,53 @@ static int mtk_hdmi_dpi_remove(struct platform_device *pdev)
 	return 0;
 }
 
+#ifdef CONFIG_PM_SLEEP
+static int mtk_hdmi_dpi_suspend(struct device *dev)
+{
+	struct mediatek_hdmi_dpi_context *dpi = NULL;
+	int ret;
+
+	dpi = dev_get_drvdata(dev);
+	if (IS_ERR(dpi)) {
+		mtk_hdmi_info("hdmi dpi suspend failed!\n");
+		return PTR_ERR(dpi);
+	}
+
+	ret = mtk_hdmi_dpi_power_off(dpi);
+	if (ret) {
+		mtk_hdmi_info("hdmi dpi suspend failed!\n");
+		return ret;
+	}
+
+	mtk_hdmi_info("hdmi dpi suspend success!\n");
+	return 0;
+}
+
+static int mtk_hdmi_dpi_resume(struct device *dev)
+{
+	struct mediatek_hdmi_dpi_context *dpi = NULL;
+	int ret = 0;
+
+	dpi = dev_get_drvdata(dev);
+	if (IS_ERR(dpi)) {
+		mtk_hdmi_info("hdmi dpi resume failed!\n");
+		return PTR_ERR(dpi);
+	}
+
+	ret = mtk_hdmi_dpi_power_on(dpi);
+	if (ret) {
+		mtk_hdmi_info("hdmi dpi suspend failed!\n");
+		return ret;
+	}
+	mtk_hdmi_info("hdmi dpi resume success!\n");
+	return 0;
+}
+
+static const struct dev_pm_ops mediatek_hdmi_dpi_pm_ops = {
+	SET_SYSTEM_SLEEP_PM_OPS(mtk_hdmi_dpi_suspend, mtk_hdmi_dpi_resume)
+};
+#endif
+
 static const struct of_device_id mediatek_hdmi_dpi_of_ids[] = {
 	{.compatible = "mediatek,mt8173-hdmi-dpi",},
 	{}
@@ -135,6 +184,9 @@ struct platform_driver mediate_hdmi_dpi_driver = {
 		   .owner = THIS_MODULE,
 		   .name = "mediatek-hdmi-dpi",
 		   .of_match_table = mediatek_hdmi_dpi_of_ids,
+#ifdef CONFIG_PM_SLEEP
+		   .pm = &mediatek_hdmi_dpi_pm_ops,
+#endif
 		   },
 };
 

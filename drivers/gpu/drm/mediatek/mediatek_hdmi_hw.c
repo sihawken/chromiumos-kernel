@@ -1187,6 +1187,12 @@ void mtk_hdmi_hw_htplg_irq_enable(struct mediatek_hdmi *hdmi)
 	mtk_hdmi_mask_cec(hdmi, RX_EVENT, HDMI_HTPLG_INT_EN, HDMI_HTPLG_INT_EN);
 }
 
+void mtk_hdmi_hw_htplg_irq_disable(struct mediatek_hdmi *hdmi)
+{
+	mtk_hdmi_mask_cec(hdmi, RX_EVENT, 0, HDMI_PORD_INT_EN);
+	mtk_hdmi_mask_cec(hdmi, RX_EVENT, 0, HDMI_HTPLG_INT_EN);
+}
+
 void mtk_hdmi_hw_clear_htplg_irq(struct mediatek_hdmi *hdmi)
 {
 	mtk_hdmi_mask_cec(hdmi, TR_CONFIG, CLEAR_CEC_IRQ, CLEAR_CEC_IRQ);
