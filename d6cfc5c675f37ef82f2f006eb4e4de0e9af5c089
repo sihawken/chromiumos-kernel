@@ -55,6 +55,24 @@
     },
     {
       "key": {
+        "uuid": "58115a41_37158f78",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/mmu/gm20b.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1128402
+      },
+      "writtenOn": "2015-07-09T02:05:28Z",
+      "side": 1,
+      "message": "I can\u0027t find any other nouveau headers include linux header. Maybe I should include it in nvif/os.h?",
+      "parentUuid": "135425e3_9cae021d",
+      "revId": "d6cfc5c675f37ef82f2f006eb4e4de0e9af5c089",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f80dae2c_03cff1d0",
         "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/mmu/gm20b.c",
         "patchSetId": 8
