@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d8970a01_d23d3498",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1002073
+      },
+      "writtenOn": "2015-07-09T19:05:40Z",
+      "side": 1,
+      "message": "Please prefix the title with \"UPSTREAM: \".",
+      "revId": "955bb27ef43e2d4ab12c7569cefd39763ce2344e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
