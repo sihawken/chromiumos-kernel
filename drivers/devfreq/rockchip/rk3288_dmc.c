@@ -61,6 +61,15 @@ struct dmc_usage {
 	u32 read;
 	u32 active;
 	u32 time;
+
+	/* service modules */
+	u32 cpum;
+	u32 gpu;
+	u32 peri;
+	u32 video;
+	u32 vio0;
+	u32 vio1;
+	u32 vio2;
 };
 
 struct rk3288_dmcfreq {
@@ -120,6 +129,141 @@ static int rk3288_dmcfreq_target(struct device *dev, unsigned long *freq,
 	*freq = dmcfreq.rate;
 
 	return dmcfreq.err;
+}
+
+/**
+ * Todo:
+ */
+static void rk3288_dmc_monitor_start(void)
+{
+	int i;
+
+	for (i = 1; i < 8; i++) {
+		regmap_write(dmcfreq.noc, (0x400*i+0x8), 0x8);
+		regmap_write(dmcfreq.noc, (0x400*i+0xc), 0x1);
+		regmap_write(dmcfreq.noc, (0x400*i+0x138), 0x6);
+		regmap_write(dmcfreq.noc, (0x400*i+0x14c), 0x10);
+		regmap_write(dmcfreq.noc, (0x400*i+0x160), 0x8);
+		regmap_write(dmcfreq.noc, (0x400*i+0x174), 0x10);
+	}
+
+	for (i = 1; i < 8; i++)
+		regmap_write(dmcfreq.noc, (0x400*i+0x28), 0x1);
+}
+
+static void rk3288_dmc_monitor_stop(void)
+{
+	regmap_write(dmcfreq.grf, 0x254, 0xc0000000);
+}
+
+static void rk3288_dmc_bandwidth_get(void)
+{
+	unsigned long high, low;
+
+	regmap_read(dmcfreq.noc, (0x400+0x178), &high);
+	regmap_read(dmcfreq.noc, (0x400+0x164), &low);
+	dmcfreq.ch_usage[0].cpum = (high << 16) + low;
+
+	regmap_read(dmcfreq.noc, (0x800+0x178), &high);
+	regmap_read(dmcfreq.noc, (0x800+0x164), &low);
+	dmcfreq.ch_usage[0].gpu = (high << 16) + low;
+
+	regmap_read(dmcfreq.noc, (0xc00+0x178), &high);
+	regmap_read(dmcfreq.noc, (0xc00+0x164), &low);
+	dmcfreq.ch_usage[0].peri = (high << 16) + low;
+
+	regmap_read(dmcfreq.noc, (0x1000+0x178), &high);
+	regmap_read(dmcfreq.noc, (0x1000+0x164), &low);
+	dmcfreq.ch_usage[0].video = (high << 16) + low;
+
+	regmap_read(dmcfreq.noc, (0x1400+0x178), &high);
+	regmap_read(dmcfreq.noc, (0x1400+0x164), &low);
+	dmcfreq.ch_usage[0].vio0 = (high << 16) + low;
+
+	regmap_read(dmcfreq.noc, (0x1800+0x178), &high);
+	regmap_read(dmcfreq.noc, (0x1800+0x164), &low);
+	dmcfreq.ch_usage[0].vio1 = (high << 16) + low;
+
+	regmap_read(dmcfreq.noc, (0x1c00+0x178), &high);
+	regmap_read(dmcfreq.noc, (0x1c00+0x164), &low);
+	dmcfreq.ch_usage[0].vio2 = (high << 16) + low;
+/*
+	pr_info("Usage: cpum=%lu\n, gpu=%ld, peri=%lu \n
+		video=%lu, vio0=%lu, vio1=%lu, vio2=%lu\n",
+		dmcfreq.ch_usage[0].cpum, dmcfreq.ch_usage[0].gpu,
+		dmcfreq.ch_usage[0].peri, dmcfreq.ch_usage[0].video,
+		dmcfreq.ch_usage[0].vio0, dmcfreq.ch_usage[0].vio1,
+		dmcfreq.ch_usage[0].vio2);
+*/
+	return 0;
+}
+
+static ssize_t dmc_cpum_show(struct device *dev,
+				struct device_attribute *attr, char *buf)
+{
+	struct platform_device *pdev = to_platform_device(dev);
+
+	rk3288_dmc_bandwidth_get();
+
+	return sprintf(buf, "CPUM:%lu\n", dmcfreq.ch_usage[0].cpum);
+}
+
+static ssize_t dmc_gpu_show(struct device *dev,
+				struct device_attribute *attr, char *buf)
+{
+	struct platform_device *pdev = to_platform_device(dev);
+
+	rk3288_dmc_bandwidth_get();
+
+	return sprintf(buf, "GPU:%lu\n", dmcfreq.ch_usage[0].gpu);
+}
+static ssize_t dmc_peri_show(struct device *dev,
+				struct device_attribute *attr, char *buf)
+{
+	struct platform_device *pdev = to_platform_device(dev);
+
+	rk3288_dmc_bandwidth_get();
+
+	return sprintf(buf, "PERI:%lu\n", dmcfreq.ch_usage[0].peri);
+}
+static ssize_t dmc_video_show(struct device *dev,
+				struct device_attribute *attr, char *buf)
+{
+	struct platform_device *pdev = to_platform_device(dev);
+
+	rk3288_dmc_bandwidth_get();
+
+	return sprintf(buf, "VIDEO:%lu\n", dmcfreq.ch_usage[0].video);
+}
+
+static ssize_t dmc_vio0_show(struct device *dev,
+				struct device_attribute *attr, char *buf)
+{
+	struct platform_device *pdev = to_platform_device(dev);
+
+	rk3288_dmc_bandwidth_get();
+
+	return sprintf(buf, "VIO0:%lu\n", dmcfreq.ch_usage[0].vio0);
+}
+
+static ssize_t dmc_vio1_show(struct device *dev,
+				struct device_attribute *attr, char *buf)
+{
+	struct platform_device *pdev = to_platform_device(dev);
+
+	rk3288_dmc_bandwidth_get();
+
+	return sprintf(buf, "VIO1:%lu\n", dmcfreq.ch_usage[0].vio1);
+}
+
+static ssize_t dmc_vio2_show(struct device *dev,
+				struct device_attribute *attr, char *buf)
+{
+	struct platform_device *pdev = to_platform_device(dev);
+
+	rk3288_dmc_bandwidth_get();
+
+	return sprintf(buf, "VIO2:%lu\n", dmcfreq.ch_usage[0].vio2);
 }
 
 static void rk3288_dmc_start_hardware_counter(void)
@@ -348,11 +492,35 @@ static struct syscore_ops rk3288_dmcfreq_syscore_ops = {
 	.shutdown = rk3288_dmcfreq_shutdown,
 };
 
+static DEVICE_ATTR(dmc_cpum_show, 0444, dmc_cpum_show, NULL);
+static DEVICE_ATTR(dmc_gpu_show, 0444, dmc_gpu_show, NULL);
+static DEVICE_ATTR(dmc_peri_show, 0444, dmc_peri_show, NULL);
+static DEVICE_ATTR(dmc_video_show, 0444, dmc_video_show, NULL);
+static DEVICE_ATTR(dmc_vio0_show, 0444, dmc_vio0_show, NULL);
+static DEVICE_ATTR(dmc_vio1_show, 0444, dmc_vio1_show, NULL);
+static DEVICE_ATTR(dmc_vio2_show, 0444, dmc_vio2_show, NULL);
+
+static struct attribute *dmc_attributes[] = {
+	&dev_attr_dmc_cpum_show.attr,
+	&dev_attr_dmc_gpu_show.attr,
+	&dev_attr_dmc_peri_show.attr,
+	&dev_attr_dmc_video_show.attr,
+	&dev_attr_dmc_vio0_show.attr,
+	&dev_attr_dmc_vio1_show.attr,
+	&dev_attr_dmc_vio2_show.attr,
+	NULL,
+};
+
+static const struct attribute_group dmc_attr_group = {
+	.attrs = dmc_attributes,
+};
+
 static int rk3288_dmcfreq_probe(struct platform_device *pdev)
 {
 	struct device *dev = &pdev->dev;
 	unsigned long freq;
 	u32 tmp;
+	int ret;
 
 	dmcfreq.clk_dev = dev->parent;
 	dmcfreq.dmc = syscon_regmap_lookup_by_compatible("rockchip,rk3288-dmc");
@@ -423,6 +591,13 @@ static int rk3288_dmcfreq_probe(struct platform_device *pdev)
 	rockchip_dmc_en_unlock();
 
 	register_syscore_ops(&rk3288_dmcfreq_syscore_ops);
+
+	ret = sysfs_create_group(&dev->kobj, &dmc_attr_group);
+	if (ret) {
+		dev_err(dev,
+			"failed to register sysfs. err: %d\n", ret);
+		return ret;
+	}
 
 	return 0;
 }
