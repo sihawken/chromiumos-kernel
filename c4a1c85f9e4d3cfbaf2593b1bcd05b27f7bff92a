@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "981e7258_e3e75cd3",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2015-07-10T07:51:28Z",
+      "side": 1,
+      "message": "Was an official ID ever assigned?",
+      "revId": "c4a1c85f9e4d3cfbaf2593b1bcd05b27f7bff92a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f8420e4b_385d8d70",
         "filename": "sound/soc/codecs/rt5677-spi.c",
         "patchSetId": 1
