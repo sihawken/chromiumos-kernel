@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "58ccfa7c_a52268db",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8173-oak.dtsi",
+        "patchSetId": 36
+      },
+      "lineNbr": 194,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-07-13T19:25:45Z",
+      "side": 1,
+      "message": "Please make status \u003d \"okay\" the first property.  (makes it easier to find.",
+      "range": {
+        "startLine": 194,
+        "startChar": 1,
+        "endLine": 194,
+        "endChar": 17
+      },
+      "revId": "442697705c63ba020d8a396d340ba174c30623db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "78f61e9f_eb77f1f7",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8173-oak.dtsi",
+        "patchSetId": 36
+      },
+      "lineNbr": 246,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-07-13T19:25:45Z",
+      "side": 1,
+      "message": "too many tabs",
+      "range": {
+        "startLine": 246,
+        "startChar": 3,
+        "endLine": 246,
+        "endChar": 4
+      },
+      "revId": "442697705c63ba020d8a396d340ba174c30623db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b815f684_ebea45e9",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8173-oak.dtsi",
+        "patchSetId": 36
+      },
+      "lineNbr": 317,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-07-13T19:25:45Z",
+      "side": 1,
+      "message": "Is there a way of adding just these properties to mmc0_pins_default so we need not duplicate the pinmux?",
+      "range": {
+        "startLine": 315,
+        "startChar": 0,
+        "endLine": 317,
+        "endChar": 41
+      },
+      "revId": "442697705c63ba020d8a396d340ba174c30623db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
