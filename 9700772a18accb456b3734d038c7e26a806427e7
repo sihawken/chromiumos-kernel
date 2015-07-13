@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b8ec16cf_6d4dd541",
+        "filename": "Documentation/devicetree/bindings/iommu/mediatek,iommu.txt",
+        "patchSetId": 10
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-07-13T05:02:16Z",
+      "side": 1,
+      "message": "vendor bindings should be prefixed.  Also, this is a list so should be plural.  So, like this:\n \n mediatek,larbs \u003d",
+      "range": {
+        "startLine": 44,
+        "startChar": 2,
+        "endLine": 44,
+        "endChar": 6
+      },
+      "revId": "9700772a18accb456b3734d038c7e26a806427e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b8ec16cf_0d5891ff",
+        "filename": "Documentation/devicetree/bindings/iommu/mediatek,iommu.txt",
+        "patchSetId": 10
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-07-13T05:02:16Z",
+      "side": 1,
+      "message": "Rather than enforcing a sort order, I believe it might be better to have a larb-names field that allows associating th elarbs with their names, as you show in your diagram above.\n\n  mediatek,larb-names \u003d \"vdec\", \"disp\";",
+      "range": {
+        "startLine": 45,
+        "startChar": 41,
+        "endLine": 46,
+        "endChar": 49
+      },
+      "revId": "9700772a18accb456b3734d038c7e26a806427e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "98fbd285_0ca7f7c9",
+        "filename": "include/dt-bindings/iommu/mt8173-iommu-port.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-07-13T05:02:16Z",
+      "side": 1,
+      "message": "remove ()",
+      "range": {
+        "startLine": 24,
+        "startChar": 23,
+        "endLine": 24,
+        "endChar": 26
+      },
+      "revId": "9700772a18accb456b3734d038c7e26a806427e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "58ccfa7c_c2be82ad",
+        "filename": "include/dt-bindings/iommu/mt8173-iommu-port.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-07-13T05:02:16Z",
+      "side": 1,
+      "message": "no tabs here",
+      "range": {
+        "startLine": 32,
+        "startChar": 7,
+        "endLine": 32,
+        "endChar": 8
+      },
+      "revId": "9700772a18accb456b3734d038c7e26a806427e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
