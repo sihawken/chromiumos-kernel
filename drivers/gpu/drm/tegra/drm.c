@@ -754,6 +754,8 @@ static int tegra_gem_get_tiling(struct drm_device *drm, void *data,
 static int tegra_gem_set_flags(struct drm_device *drm, void *data,
 			       struct drm_file *file)
 {
+	struct drm_crtc *crtc;
+	struct tegra_dc *dc;
 	struct drm_tegra_gem_set_flags *args = data;
 	struct drm_gem_object *gem;
 	struct tegra_bo *bo;
@@ -765,11 +767,25 @@ static int tegra_gem_set_flags(struct drm_device *drm, void *data,
 	if (!gem)
 		return -ENOENT;
 
+	crtc = list_first_entry(&drm->mode_config.crtc_list,
+			struct drm_crtc, head);
+	dc = to_tegra_dc(crtc);
+
 	bo = to_tegra_bo(gem);
 	bo->flags = 0;
 
 	if (args->flags & DRM_TEGRA_GEM_BOTTOM_UP)
 		bo->flags |= TEGRA_BO_BOTTOM_UP;
+
+	if (args->flags & DRM_TEGRA_GEM_RIGHT_LEFT)
+		bo->flags |= TEGRA_BO_RIGHT_LEFT;
+
+	if (args->flags & DRM_TEGRA_GEM_SCAN_COLUMN) {
+		if (tegra_dc_feature_has_scan_column(dc))
+			bo->flags |= TEGRA_BO_SCAN_COLUMN;
+		else
+			return -EINVAL;
+	}
 
 	drm_gem_object_unreference(gem);
 
@@ -792,6 +808,12 @@ static int tegra_gem_get_flags(struct drm_device *drm, void *data,
 
 	if (bo->flags & TEGRA_BO_BOTTOM_UP)
 		args->flags |= DRM_TEGRA_GEM_BOTTOM_UP;
+
+	if (bo->flags & TEGRA_BO_RIGHT_LEFT)
+		args->flags |= DRM_TEGRA_GEM_RIGHT_LEFT;
+
+	if (bo->flags & TEGRA_BO_SCAN_COLUMN)
+		args->flags |= DRM_TEGRA_GEM_SCAN_COLUMN;
 
 	drm_gem_object_unreference(gem);
 

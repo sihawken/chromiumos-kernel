@@ -17,7 +17,9 @@
 #include <drm/drmP.h>
 #include <drm/drm_gem.h>
 
-#define TEGRA_BO_BOTTOM_UP (1 << 0)
+#define TEGRA_BO_BOTTOM_UP   (1 << 0)
+#define TEGRA_BO_RIGHT_LEFT  (1 << 1)
+#define TEGRA_BO_SCAN_COLUMN (1 << 2)
 
 enum tegra_bo_tiling_mode {
 	TEGRA_BO_TILING_MODE_PITCH,

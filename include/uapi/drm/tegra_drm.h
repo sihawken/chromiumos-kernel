@@ -25,8 +25,10 @@
 
 #include <drm/drm.h>
 
-#define DRM_TEGRA_GEM_CREATE_TILED     (1 << 0)
-#define DRM_TEGRA_GEM_CREATE_BOTTOM_UP (1 << 1)
+#define DRM_TEGRA_GEM_CREATE_TILED       (1 << 0)
+#define DRM_TEGRA_GEM_CREATE_BOTTOM_UP   (1 << 1)
+#define DRM_TEGRA_GEM_CREATE_RIGHT_LEFT  (1 << 2)
+#define DRM_TEGRA_GEM_CREATE_SCAN_COLUMN (1 << 3)
 
 struct drm_tegra_gem_create {
 	__u64 size;
@@ -152,8 +154,10 @@ struct drm_tegra_gem_get_tiling {
 	__u32 pad;
 };
 
-#define DRM_TEGRA_GEM_BOTTOM_UP		(1 << 0)
-#define DRM_TEGRA_GEM_FLAGS		(DRM_TEGRA_GEM_BOTTOM_UP)
+#define DRM_TEGRA_GEM_BOTTOM_UP   (1 << 0)
+#define DRM_TEGRA_GEM_RIGHT_LEFT  (1 << 1)
+#define DRM_TEGRA_GEM_SCAN_COLUMN (1 << 2)
+#define DRM_TEGRA_GEM_FLAGS       (DRM_TEGRA_GEM_SCAN_COLUMN)
 
 struct drm_tegra_gem_set_flags {
 	/* input */

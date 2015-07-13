@@ -283,6 +283,8 @@ static int tegra_bo_alloc(struct drm_device *drm, struct tegra_bo *bo)
 struct tegra_bo *tegra_bo_create(struct drm_device *drm, size_t size,
 				 unsigned long flags)
 {
+	struct drm_crtc *crtc;
+	struct tegra_dc *dc;
 	struct tegra_bo *bo;
 	int err;
 
@@ -294,11 +296,25 @@ struct tegra_bo *tegra_bo_create(struct drm_device *drm, size_t size,
 	if (err < 0)
 		goto release;
 
+	crtc = list_first_entry(&drm->mode_config.crtc_list,
+			struct drm_crtc, head);
+	dc = to_tegra_dc(crtc);
+
 	if (flags & DRM_TEGRA_GEM_CREATE_TILED)
 		bo->tiling.mode = TEGRA_BO_TILING_MODE_TILED;
 
 	if (flags & DRM_TEGRA_GEM_CREATE_BOTTOM_UP)
 		bo->flags |= TEGRA_BO_BOTTOM_UP;
+
+	if (flags & DRM_TEGRA_GEM_CREATE_RIGHT_LEFT)
+		bo->flags |= TEGRA_BO_RIGHT_LEFT;
+
+	if (flags & DRM_TEGRA_GEM_CREATE_SCAN_COLUMN) {
+		if (tegra_dc_feature_has_scan_column(dc))
+			bo->flags |= TEGRA_BO_SCAN_COLUMN;
+		else
+			goto release;
+	}
 
 	return bo;
 

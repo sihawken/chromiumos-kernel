@@ -671,6 +671,8 @@ static void tegra_plane_atomic_update(struct drm_plane *plane,
 	window.dst.h = plane->state->crtc_h;
 	window.bits_per_pixel = fb->bits_per_pixel;
 	window.bottom_up = tegra_fb_is_bottom_up(fb);
+	window.right_left = tegra_fb_is_right_left(fb);
+	window.scan_column = tegra_fb_is_scan_column(fb);
 
 	/* copy from state */
 	window.tiling = state->tiling;
