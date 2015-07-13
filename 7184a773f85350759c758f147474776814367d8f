@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "187d22ed_cb3209f9",
+        "filename": "drivers/iio/common/cros_ec_sensors/cros_ec_sensors_ring.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 252,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2015-07-13T23:54:20Z",
+      "side": 1,
+      "message": "for_each_set_bit()?",
+      "revId": "7184a773f85350759c758f147474776814367d8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
