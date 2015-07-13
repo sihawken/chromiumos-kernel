@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "187d22ed_48b29f56",
+        "filename": "drivers/iio/common/cros_ec_sensors/Kconfig",
+        "patchSetId": 6
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2015-07-13T22:23:20Z",
+      "side": 1,
+      "message": "Hmm, why do we need to mention STMicroelectronics here?",
+      "revId": "dfbb28f4aa250b2de7f168b8a5ed16db65ce4e42",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "98975254_4090be51",
+        "filename": "drivers/iio/common/cros_ec_sensors/Kconfig",
+        "patchSetId": 6
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2015-07-13T22:23:20Z",
+      "side": 1,
+      "message": "Please indent with 1 tab, for help text use 1 tab + 2 spaces.",
+      "range": {
+        "startLine": 5,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 1
+      },
+      "revId": "dfbb28f4aa250b2de7f168b8a5ed16db65ce4e42",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
