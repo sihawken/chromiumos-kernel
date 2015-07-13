@@ -215,6 +215,11 @@ static int rockchip_hdmi_parse_dt(struct rockchip_hdmi *hdmi)
 	return 0;
 }
 
+#include <linux/moduleparam.h>
+static int force_hdmi_clk;
+module_param(force_hdmi_clk, int, S_IRUGO | S_IWUSR);
+MODULE_PARM_DESC(force_hdmi_clk, "Force HDMI clock to this Hz; 0 disables");
+
 static enum drm_mode_status
 dw_hdmi_rockchip_mode_valid(struct drm_connector *connector,
 			    struct drm_display_mode *mode)
@@ -222,6 +227,9 @@ dw_hdmi_rockchip_mode_valid(struct drm_connector *connector,
 	int pclk = mode->clock * 1000;
 	int num_rates = ARRAY_SIZE(dw_hdmi_rates);
 	int i;
+
+	if (force_hdmi_clk)
+		return MODE_OK;
 
 	/*
 	 * Pixel clocks we support are always < 2GHz and so fit in an
@@ -265,6 +273,11 @@ dw_hdmi_rockchip_encoder_mode_fixup(struct drm_encoder *encoder,
 	int best_clock = 0;
 	int slop;
 	int i;
+
+	if (force_hdmi_clk) {
+		adj_mode->clock = DIV_ROUND_UP(force_hdmi_clk, 1000);
+		return true;
+	}
 
 	/* Pick the best clock */
 	for (i = 0; i < ARRAY_SIZE(dw_hdmi_rates); i++) {
