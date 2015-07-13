@@ -48,6 +48,30 @@
     },
     {
       "key": {
+        "uuid": "98fbd285_8c0c8744",
+        "filename": "Documentation/devicetree/bindings/iommu/mediatek,iommu.txt",
+        "patchSetId": 10
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1130087
+      },
+      "writtenOn": "2015-07-13T05:46:48Z",
+      "side": 1,
+      "message": "If I add this string in mtk iommu, our code can not be common.\n   In some IC, the module sequence and names may be different. I can\u0027t list all of it in current code.",
+      "parentUuid": "b8ec16cf_0d5891ff",
+      "range": {
+        "startLine": 45,
+        "startChar": 41,
+        "endLine": 46,
+        "endChar": 49
+      },
+      "revId": "9700772a18accb456b3734d038c7e26a806427e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "98fbd285_0ca7f7c9",
         "filename": "include/dt-bindings/iommu/mt8173-iommu-port.h",
         "patchSetId": 10
