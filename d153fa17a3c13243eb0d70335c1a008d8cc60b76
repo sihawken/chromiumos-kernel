@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "d8ab8a9c_9e6e3d78",
+        "filename": "drivers/firmware/google/coreboot_table.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1116939
+      },
+      "writtenOn": "2015-07-14T06:01:42Z",
+      "side": 1,
+      "message": "I think that would make the driver more complicate since we need to deal with inter-module communication. What about just adding a function say:\n\n  struct platform_device* coreboot_table_platform_device_register(const char* name);\n\nWhich create the platform device and \u0027coreboot\u0027 device node, then return the platform device?",
+      "parentUuid": "389d8670_f14d08be",
+      "range": {
+        "startLine": 34,
+        "startChar": 24,
+        "endLine": 34,
+        "endChar": 53
+      },
+      "revId": "d153fa17a3c13243eb0d70335c1a008d8cc60b76",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "18a442b9_701bd0fb",
         "filename": "drivers/firmware/google/coreboot_table.c",
         "patchSetId": 1
@@ -42,6 +66,24 @@
     },
     {
       "key": {
+        "uuid": "98b592fa_bc7a216b",
+        "filename": "drivers/firmware/google/coreboot_table.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1116939
+      },
+      "writtenOn": "2015-07-14T06:01:42Z",
+      "side": 1,
+      "message": "Noted, but I\u0027m not familiar with x86 and ACPI related stuff, maybe someone can help added in a new CL?",
+      "parentUuid": "18a442b9_701bd0fb",
+      "revId": "d153fa17a3c13243eb0d70335c1a008d8cc60b76",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "589a3a79_7234b868",
         "filename": "drivers/firmware/google/coreboot_table.h",
         "patchSetId": 1
@@ -53,6 +95,24 @@
       "writtenOn": "2015-07-14T04:54:26Z",
       "side": 1,
       "message": "This seems like a really weird API with that callback. We probably want something like void *coreboot_get_table_entry(int id); that returns the physical address of the coreboot table entry for that tag (to be iomapped and interpreted by the caller, since not all of them wrap addresses).",
+      "revId": "d153fa17a3c13243eb0d70335c1a008d8cc60b76",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "78929e67_cbe13598",
+        "filename": "drivers/firmware/google/coreboot_table.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1116939
+      },
+      "writtenOn": "2015-07-14T06:01:42Z",
+      "side": 1,
+      "message": "Yes that make more sense. I originally want to make as little change as possible to your original code. I\u0027ve fixed this in a new patchset.",
+      "parentUuid": "589a3a79_7234b868",
       "revId": "d153fa17a3c13243eb0d70335c1a008d8cc60b76",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
