@@ -1,0 +1,157 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "78b0de09_bee695a9",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/clk/gm20b.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 1440,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2015-07-14T02:45:41Z",
+      "side": 1,
+      "message": "same with this prototype, move it towards the top of the file with the other prototypes (after struct declarations but before the first function)",
+      "revId": "b06ae9742ef3c73ec1c1bb547fff05b65b2495fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "98975254_c6912623",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/clk/gm20b.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 1465,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2015-07-14T02:45:41Z",
+      "side": 1,
+      "message": "can\u0027t that live in cdev-\u003edevdata?",
+      "revId": "b06ae9742ef3c73ec1c1bb547fff05b65b2495fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "78b0de09_9eebd971",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/clk/gm20b.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 1592,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2015-07-14T02:45:41Z",
+      "side": 1,
+      "message": "please put the struct defines after the #defines higher in this file",
+      "revId": "b06ae9742ef3c73ec1c1bb547fff05b65b2495fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9870321a_ea85038f",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/clk/gm20b.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 1600,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2015-07-14T02:45:41Z",
+      "side": 1,
+      "message": "this grabs a reference to the node, you need a of_node_put in the exit and error paths",
+      "revId": "b06ae9742ef3c73ec1c1bb547fff05b65b2495fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "78b0de09_3efba53e",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/clk/gm20b.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 1660,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2015-07-14T02:45:41Z",
+      "side": 1,
+      "message": "that\u0027s DIV_ROUND_UP",
+      "revId": "b06ae9742ef3c73ec1c1bb547fff05b65b2495fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "98975254_0665eec1",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/clk/gm20b.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 1733,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2015-07-14T02:45:41Z",
+      "side": 1,
+      "message": "this can return an error which we need to handle (like above with IS_ERR_OR_NULL).",
+      "revId": "b06ae9742ef3c73ec1c1bb547fff05b65b2495fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "78b0de09_5e0791d0",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/clk/gm20b.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 1736,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2015-07-14T02:45:41Z",
+      "side": 1,
+      "message": "same thing, this can return an error",
+      "revId": "b06ae9742ef3c73ec1c1bb547fff05b65b2495fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "78b0de09_9e24f972",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/clk/gm20b.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 1750,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2015-07-14T02:45:41Z",
+      "side": 1,
+      "message": "please put this on 3 lines",
+      "revId": "b06ae9742ef3c73ec1c1bb547fff05b65b2495fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9870321a_2a11dbdd",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/clk/gm20b.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 1753,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2015-07-14T02:45:41Z",
+      "side": 1,
+      "message": "same",
+      "revId": "b06ae9742ef3c73ec1c1bb547fff05b65b2495fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
