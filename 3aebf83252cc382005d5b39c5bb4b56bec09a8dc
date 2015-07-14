@@ -16,6 +16,52 @@
       "revId": "3aebf83252cc382005d5b39c5bb4b56bec09a8dc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "58831a1d_b38b8aa2",
+        "filename": "drivers/gpu/drm/tegra/dc.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 747,
+      "author": {
+        "id": 1000225
+      },
+      "writtenOn": "2015-07-14T13:23:05Z",
+      "side": 1,
+      "message": "It would be nice to log an error here, and return something more meaningful than -1. -ENOENT perhaps?",
+      "range": {
+        "startLine": 747,
+        "startChar": 10,
+        "endLine": 747,
+        "endChar": 13
+      },
+      "revId": "3aebf83252cc382005d5b39c5bb4b56bec09a8dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f87f6ee4_d0b552ba",
+        "filename": "drivers/gpu/drm/tegra/dc.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 750,
+      "author": {
+        "id": 1000225
+      },
+      "writtenOn": "2015-07-14T13:23:05Z",
+      "side": 1,
+      "message": "This check isn\u0027t necessary, I don\u0027t think it\u0027s possible to fail it",
+      "range": {
+        "startLine": 750,
+        "startChar": 1,
+        "endLine": 750,
+        "endChar": 40
+      },
+      "revId": "3aebf83252cc382005d5b39c5bb4b56bec09a8dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
