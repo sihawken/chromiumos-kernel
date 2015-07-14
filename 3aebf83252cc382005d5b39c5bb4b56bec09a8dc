@@ -104,6 +104,29 @@
       "revId": "3aebf83252cc382005d5b39c5bb4b56bec09a8dc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b871761d_8e949f14",
+        "filename": "drivers/gpu/drm/tegra/dc.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 753,
+      "author": {
+        "id": 1000225
+      },
+      "writtenOn": "2015-07-14T14:24:58Z",
+      "side": 1,
+      "message": "This is causing a crash on boot for me. You can just init to 0 anyways.",
+      "range": {
+        "startLine": 753,
+        "startChar": 4,
+        "endLine": 753,
+        "endChar": 31
+      },
+      "revId": "3aebf83252cc382005d5b39c5bb4b56bec09a8dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
