@@ -1,0 +1,123 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9870321a_cd6781ca",
+        "filename": "drivers/firmware/google/coreboot_table.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1002124
+      },
+      "writtenOn": "2015-07-14T15:05:08Z",
+      "side": 1,
+      "message": "Why are these types marked as __iomem? The pointers should be marked that way.",
+      "revId": "86581d4fbf14b7e099a3c3d1d128a7b3431e2d97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "58987a8f_2b1a499c",
+        "filename": "drivers/firmware/google/coreboot_table.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1002124
+      },
+      "writtenOn": "2015-07-14T15:05:08Z",
+      "side": 1,
+      "message": "I just suggest making this u8 *. That way we aren\u0027t doing void *arithmetic. And it makes incrementing very easy:\n\nptr_entry +\u003d size;",
+      "revId": "86581d4fbf14b7e099a3c3d1d128a7b3431e2d97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "98975254_21a2d4b9",
+        "filename": "drivers/firmware/google/coreboot_table.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1002124
+      },
+      "writtenOn": "2015-07-14T15:05:08Z",
+      "side": 1,
+      "message": "phys_addr_t is an unsigned type.",
+      "revId": "86581d4fbf14b7e099a3c3d1d128a7b3431e2d97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9870321a_ad5a45fb",
+        "filename": "drivers/firmware/google/coreboot_table.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1002124
+      },
+      "writtenOn": "2015-07-14T15:05:08Z",
+      "side": 1,
+      "message": "How do we ensure header.header_bytes doesn\u0027t exceed the mapping from of_iomap()?",
+      "revId": "86581d4fbf14b7e099a3c3d1d128a7b3431e2d97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "58987a8f_8b2395e1",
+        "filename": "drivers/firmware/google/coreboot_table.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1002124
+      },
+      "writtenOn": "2015-07-14T15:05:08Z",
+      "side": 1,
+      "message": "tag should be u32 type.\n\nAlso, please add a comment as to the API. i.e. returns 0 on failure.",
+      "revId": "86581d4fbf14b7e099a3c3d1d128a7b3431e2d97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "98975254_a195e448",
+        "filename": "drivers/firmware/google/memconsole-of.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1002124
+      },
+      "writtenOn": "2015-07-14T15:05:08Z",
+      "side": 1,
+      "message": "memconsole_coreboot_init() returns 0 on success. Did you mean if (ret) ?",
+      "revId": "86581d4fbf14b7e099a3c3d1d128a7b3431e2d97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "78b0de09_41d21647",
+        "filename": "drivers/firmware/google/memconsole-of.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1002124
+      },
+      "writtenOn": "2015-07-14T15:05:08Z",
+      "side": 1,
+      "message": "Some how this entire file is not tab indented any more.",
+      "revId": "86581d4fbf14b7e099a3c3d1d128a7b3431e2d97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
