@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "389bc68e_c15ce275",
+        "filename": "drivers/gpu/drm/tegra/dc.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 675,
+      "author": {
+        "id": 1128790
+      },
+      "writtenOn": "2015-07-14T14:53:33Z",
+      "side": 1,
+      "message": "Also this drops support for tegra_fb_is_bottom_up(fb). Why?",
+      "parentUuid": "b8c33659_d5af1c19",
+      "revId": "3aebf83252cc382005d5b39c5bb4b56bec09a8dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "58831a1d_b38b8aa2",
         "filename": "drivers/gpu/drm/tegra/dc.c",
         "patchSetId": 2
@@ -124,6 +142,23 @@
         "endLine": 753,
         "endChar": 31
       },
+      "revId": "3aebf83252cc382005d5b39c5bb4b56bec09a8dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d88d4a46_511fb660",
+        "filename": "drivers/gpu/drm/tegra/dc.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 977,
+      "author": {
+        "id": 1128790
+      },
+      "writtenOn": "2015-07-14T14:53:33Z",
+      "side": 1,
+      "message": "This isn\u0027t valid for the cursor plane. The cursor plane does not have any of the registers required for rotation.",
       "revId": "3aebf83252cc382005d5b39c5bb4b56bec09a8dc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
