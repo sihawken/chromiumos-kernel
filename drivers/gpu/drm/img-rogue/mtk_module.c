@@ -53,6 +53,7 @@ CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 #include "module_common.h"
 #include "syscommon.h"
 #include "pvr_drm.h"
+#include "mt8173/mt8173_mfgsys.h"
 
 #if defined(SUPPORT_SHARED_SLC)
 #include "rgxapi_km.h"
@@ -74,7 +75,6 @@ MODULE_SUPPORTED_DEVICE(DEVNAME);
 EXPORT_SYMBOL(RGXInitSLC);
 #endif
 
-extern int MTKMFGGetClocks(struct platform_device* pDevice);
 static int PVRSRVDriverRemove(struct platform_device *device);
 static int PVRSRVDriverProbe(struct platform_device *device);
 
@@ -178,7 +178,7 @@ static int PVRSRVDriverProbe(struct platform_device *pDevice)
 
 	if (OSStringCompare(pDevice->name,DEVNAME) != 0)
 	{
-		result = MTKMFGGetClocks(pDevice);
+		result = MTKMFGBaseInit(pDevice);
 		if (result != 0)
 			return result;
 	}
@@ -214,6 +214,7 @@ static int PVRSRVDriverRemove(struct platform_device *pDevice)
 	PVR_TRACE(("PVRSRVDriverRemove (pDevice=%p)", pDevice));
 
 	PVRSRVDeviceDeinit();
+	MTKMFGBaseDeInit(pDevice);
 	drm_put_dev(platform_get_drvdata(pDevice));
 	return 0;
 }
