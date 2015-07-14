@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "98b592fa_dc64cd9d",
+        "filename": "drivers/gpu/drm/tegra/dc.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 675,
+      "author": {
+        "id": 1001463
+      },
+      "writtenOn": "2015-07-14T09:31:34Z",
+      "side": 1,
+      "message": "DRM_ROTATE_180 also means \"Y reflect\". So we need to add that check here as well.",
+      "revId": "3aebf83252cc382005d5b39c5bb4b56bec09a8dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
