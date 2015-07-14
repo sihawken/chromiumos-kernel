@@ -80,6 +80,30 @@
       "revId": "3aebf83252cc382005d5b39c5bb4b56bec09a8dc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "389d8670_14251ab9",
+        "filename": "drivers/gpu/drm/tegra/dc.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 750,
+      "author": {
+        "id": 1128790
+      },
+      "writtenOn": "2015-07-14T13:36:07Z",
+      "side": 1,
+      "message": "I think this should follow what i915 does. Don\u0027t return an error on failure, but simply continue without supporting rotation (it\u0027s an optional feature after all). In that case the check would need to stay to avoid trying to attach a non-existing property.",
+      "parentUuid": "f87f6ee4_d0b552ba",
+      "range": {
+        "startLine": 750,
+        "startChar": 1,
+        "endLine": 750,
+        "endChar": 40
+      },
+      "revId": "3aebf83252cc382005d5b39c5bb4b56bec09a8dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
