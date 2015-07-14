@@ -2,6 +2,40 @@
   "comments": [
     {
       "key": {
+        "uuid": "58987a8f_16ed6c87",
+        "filename": "drivers/firmware/google/coreboot_table.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1002133
+      },
+      "writtenOn": "2015-07-14T20:53:49Z",
+      "side": 1,
+      "message": "Coreboot table entries generally only have the \u0027tag\u0027 and \u0027size\u0027 fields in common, everything else is variable. Even though both the CBMEM console and VPD entries both have the \u0027physaddr\u0027 after that, I think we should keep this interface more generic. So I think you should:\n\n1. remove the \u0027physaddr\u0027 here",
+      "revId": "86581d4fbf14b7e099a3c3d1d128a7b3431e2d97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "58987a8f_1660cc87",
+        "filename": "drivers/firmware/google/coreboot_table.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1002133
+      },
+      "writtenOn": "2015-07-14T20:53:49Z",
+      "side": 1,
+      "message": "2. Add \u0027void *data\u0027 and \u0027size_t data_size\u0027 parameters here that are passed in from the caller. (Yesterday I thought returning the address of the entry would be good enough, but due to the way the iomapping works I now think copying the entry in this function is better.)",
+      "revId": "86581d4fbf14b7e099a3c3d1d128a7b3431e2d97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9870321a_cd6781ca",
         "filename": "drivers/firmware/google/coreboot_table.c",
         "patchSetId": 4
@@ -13,6 +47,24 @@
       "writtenOn": "2015-07-14T15:05:08Z",
       "side": 1,
       "message": "Why are these types marked as __iomem? The pointers should be marked that way.",
+      "revId": "86581d4fbf14b7e099a3c3d1d128a7b3431e2d97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "58987a8f_d6cdc42a",
+        "filename": "drivers/firmware/google/coreboot_table.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1002133
+      },
+      "writtenOn": "2015-07-14T20:53:49Z",
+      "side": 1,
+      "message": "Good point. Leftover from when this was switched from ioremap_cached() to memcpy_fromio(), I think.",
+      "parentUuid": "9870321a_cd6781ca",
       "revId": "86581d4fbf14b7e099a3c3d1d128a7b3431e2d97",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -70,6 +122,41 @@
     },
     {
       "key": {
+        "uuid": "9870321a_9395a649",
+        "filename": "drivers/firmware/google/coreboot_table.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1002133
+      },
+      "writtenOn": "2015-07-14T20:53:49Z",
+      "side": 1,
+      "message": "IIRC the idea was to trust the firmware, since we\u0027re already iomapping some random physical address we got from the DT anyway. If we assume that\u0027s correct, the associated size and the header fields should hopefully also be.",
+      "parentUuid": "9870321a_ad5a45fb",
+      "revId": "86581d4fbf14b7e099a3c3d1d128a7b3431e2d97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "78b0de09_641d20ec",
+        "filename": "drivers/firmware/google/coreboot_table.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1002133
+      },
+      "writtenOn": "2015-07-14T20:53:49Z",
+      "side": 1,
+      "message": "3. Do memcpy_fromio(\u0026data, ptr_entry, entry.size); here (check for data_size \u003c entry.size before and return -EINVAL or something in that case).\n\nThen your caller should have the full structure definition for the coreboot table entry it was looking for and interpret it.",
+      "revId": "86581d4fbf14b7e099a3c3d1d128a7b3431e2d97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "58987a8f_8b2395e1",
         "filename": "drivers/firmware/google/coreboot_table.h",
         "patchSetId": 4
@@ -115,6 +202,23 @@
       "writtenOn": "2015-07-14T15:05:08Z",
       "side": 1,
       "message": "Some how this entire file is not tab indented any more.",
+      "revId": "86581d4fbf14b7e099a3c3d1d128a7b3431e2d97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "98975254_5696c19f",
+        "filename": "drivers/firmware/google/memconsole.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1002133
+      },
+      "writtenOn": "2015-07-14T20:53:49Z",
+      "side": 1,
+      "message": "This is also called from memconsole-x86.c. If you change its interface, please make sure you adapt that accordingly.",
       "revId": "86581d4fbf14b7e099a3c3d1d128a7b3431e2d97",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
