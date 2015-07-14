@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "58987a8f_f639e861",
+        "filename": "drivers/firmware/google/coreboot_table.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1002133
+      },
+      "writtenOn": "2015-07-14T20:53:49Z",
+      "side": 1,
+      "message": "I don\u0027t know... maybe? Would look a little cleaner than this right now, I guess. I still don\u0027t think the platform device framework was meant to do stuff like this (and I\u0027m not sure if binding multipe drivers to the same compatible string could be a problem), but I don\u0027t know what would the right way to this either.",
+      "parentUuid": "d8ab8a9c_9e6e3d78",
+      "range": {
+        "startLine": 34,
+        "startChar": 24,
+        "endLine": 34,
+        "endChar": 53
+      },
+      "revId": "d153fa17a3c13243eb0d70335c1a008d8cc60b76",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "18a442b9_701bd0fb",
         "filename": "drivers/firmware/google/coreboot_table.c",
         "patchSetId": 1
@@ -96,6 +120,24 @@
       "side": 1,
       "message": "drivers/firmware/google/memconsole-x86.c has some of the differences. We took it upon ourselves to *not* parse coreboot tables and exported the regions proper in ACPI. We may want to think about this for VPD as well.\n\nThat said we could export the coreboot table region proper. That would align some of these modules even though we\u0027d be parsing the tables to find the info.",
       "parentUuid": "98b592fa_bc7a216b",
+      "revId": "d153fa17a3c13243eb0d70335c1a008d8cc60b76",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "78b0de09_a4056883",
+        "filename": "drivers/firmware/google/coreboot_table.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1002133
+      },
+      "writtenOn": "2015-07-14T20:53:49Z",
+      "side": 1,
+      "message": "I think sharing more code between the two is probably worth it... it\u0027s only parsed once anyway, and there\u0027s just a dozen entries or so. (The kernel is also scanning through the *whole* DT every time a device driver binds to a certain compatible string AFAIK, so they probably don\u0027t see excessive parsing as a big deal.)\n\nAnyway, doesn\u0027t need to be dealt with right now.",
+      "parentUuid": "78b0de09_e1e12215",
       "revId": "d153fa17a3c13243eb0d70335c1a008d8cc60b76",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
