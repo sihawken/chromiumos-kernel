@@ -670,7 +670,14 @@ static void tegra_plane_atomic_update(struct drm_plane *plane,
 	window.dst.w = plane->state->crtc_w;
 	window.dst.h = plane->state->crtc_h;
 	window.bits_per_pixel = fb->bits_per_pixel;
-	window.bottom_up = tegra_fb_is_bottom_up(fb);
+	if (BIT(DRM_REFLECT_X) & plane->state->rotation)
+		window.right_left = true;
+	if (BIT(DRM_REFLECT_Y) & plane->state->rotation)
+		window.bottom_up = true;
+	if (dc->soc->has_scan_column &&
+			((BIT(DRM_ROTATE_90) | BIT(DRM_ROTATE_270)) &
+			 plane->state->rotation))
+		window.scan_column = true;
 
 	/* copy from state */
 	window.tiling = state->tiling;
@@ -721,6 +728,32 @@ static const struct drm_plane_helper_funcs tegra_primary_plane_helper_funcs = {
 	.atomic_disable = tegra_plane_atomic_disable,
 };
 
+static int tegra_plane_add_rotation_property(struct drm_device *drm,
+		struct tegra_dc *dc, struct tegra_plane *plane)
+{
+	unsigned int supported_rotations;
+
+	if (!drm->mode_config.rotation_property) {
+		supported_rotations = BIT(DRM_ROTATE_0) | BIT(DRM_ROTATE_180) |
+			BIT(DRM_REFLECT_X) | BIT(DRM_REFLECT_Y);
+		if (dc->soc->has_scan_column)
+			supported_rotations |= BIT(DRM_ROTATE_90) |
+				BIT(DRM_ROTATE_270);
+
+		drm->mode_config.rotation_property =
+			drm_mode_create_rotation_property(drm,
+					supported_rotations);
+		if (drm->mode_config.rotation_property == NULL)
+			return -1;
+	}
+
+	if (drm->mode_config.rotation_property)
+		drm_object_attach_property(&plane->base.base,
+				drm->mode_config.rotation_property,
+				plane->base.state->rotation);
+	return 0;
+}
+
 static struct drm_plane *tegra_dc_primary_plane_create(struct drm_device *drm,
 						       struct tegra_dc *dc)
 {
@@ -758,6 +791,12 @@ static struct drm_plane *tegra_dc_primary_plane_create(struct drm_device *drm,
 	}
 
 	drm_plane_helper_add(&plane->base, &tegra_primary_plane_helper_funcs);
+
+	err = tegra_plane_add_rotation_property(drm, dc, plane);
+	if (err < 0) {
+		kfree(plane);
+		return ERR_PTR(err);
+	}
 
 	return &plane->base;
 }
@@ -931,6 +970,12 @@ static struct drm_plane *tegra_dc_cursor_plane_create(struct drm_device *drm,
 
 	drm_plane_helper_add(&plane->base, &tegra_cursor_plane_helper_funcs);
 
+	err = tegra_plane_add_rotation_property(drm, dc, plane);
+	if (err < 0) {
+		kfree(plane);
+		return ERR_PTR(err);
+	}
+
 	return &plane->base;
 }
 
@@ -996,6 +1041,12 @@ static struct drm_plane *tegra_dc_overlay_plane_create(struct drm_device *drm,
 	}
 
 	drm_plane_helper_add(&plane->base, &tegra_overlay_plane_helper_funcs);
+
+	err = tegra_plane_add_rotation_property(drm, dc, plane);
+	if (err < 0) {
+		kfree(plane);
+		return ERR_PTR(err);
+	}
 
 	return &plane->base;
 }
