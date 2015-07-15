@@ -73,6 +73,30 @@
     },
     {
       "key": {
+        "uuid": "98e3d21e_6c399bdd",
+        "filename": "drivers/firmware/google/coreboot_table.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1116939
+      },
+      "writtenOn": "2015-07-15T08:28:53Z",
+      "side": 1,
+      "message": "Let me first upload a version with the above change, then I\u0027ll think about making this into a separate driver.",
+      "parentUuid": "58987a8f_f639e861",
+      "range": {
+        "startLine": 34,
+        "startChar": 24,
+        "endLine": 34,
+        "endChar": 53
+      },
+      "revId": "d153fa17a3c13243eb0d70335c1a008d8cc60b76",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "18a442b9_701bd0fb",
         "filename": "drivers/firmware/google/coreboot_table.c",
         "patchSetId": 1
