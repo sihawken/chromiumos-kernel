@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "78f7fee1_69f181de",
+        "filename": "drivers/iio/common/cros_ec_sensors/Kconfig",
+        "patchSetId": 15
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2015-07-15T17:07:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d8d9ca70_2e6ee7f6",
+      "revId": "6cdc1d8b2371054adf3d494ccaefcb2c26464748",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b8d41638_8d5e0142",
         "filename": "drivers/iio/common/cros_ec_sensors/Kconfig",
         "patchSetId": 15
@@ -42,6 +60,30 @@
     },
     {
       "key": {
+        "uuid": "5834fa65_e2c34600",
+        "filename": "drivers/iio/common/cros_ec_sensors/Kconfig",
+        "patchSetId": 15
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2015-07-15T17:07:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b8d41638_8d5e0142",
+      "range": {
+        "startLine": 5,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 32
+      },
+      "revId": "6cdc1d8b2371054adf3d494ccaefcb2c26464748",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f80beea6_a7320a1c",
         "filename": "drivers/iio/common/cros_ec_sensors/Makefile",
         "patchSetId": 15
@@ -53,6 +95,24 @@
       "writtenOn": "2015-07-15T07:02:42Z",
       "side": 1,
       "message": "The option is called CONFIG_IIO_CROS_EC_SENSORS.",
+      "revId": "6cdc1d8b2371054adf3d494ccaefcb2c26464748",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5834fa65_a269be73",
+        "filename": "drivers/iio/common/cros_ec_sensors/Makefile",
+        "patchSetId": 15
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2015-07-15T17:07:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f80beea6_a7320a1c",
       "revId": "6cdc1d8b2371054adf3d494ccaefcb2c26464748",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
