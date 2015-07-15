@@ -97,6 +97,30 @@
     },
     {
       "key": {
+        "uuid": "1809a2af_e83e9379",
+        "filename": "drivers/firmware/google/coreboot_table.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1116939
+      },
+      "writtenOn": "2015-07-15T09:42:30Z",
+      "side": 1,
+      "message": "I\u0027ve uploaded a new version which turn this into a separate kernel module.",
+      "parentUuid": "98e3d21e_6c399bdd",
+      "range": {
+        "startLine": 34,
+        "startChar": 24,
+        "endLine": 34,
+        "endChar": 53
+      },
+      "revId": "d153fa17a3c13243eb0d70335c1a008d8cc60b76",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "18a442b9_701bd0fb",
         "filename": "drivers/firmware/google/coreboot_table.c",
         "patchSetId": 1
