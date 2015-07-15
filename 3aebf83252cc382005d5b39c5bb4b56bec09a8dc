@@ -162,6 +162,24 @@
       "revId": "3aebf83252cc382005d5b39c5bb4b56bec09a8dc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b8c33659_f83ded97",
+        "filename": "drivers/gpu/drm/tegra/dc.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 977,
+      "author": {
+        "id": 1001463
+      },
+      "writtenOn": "2015-07-15T01:33:30Z",
+      "side": 1,
+      "message": "Thierry, the comments above saying that \"We\u0027ll treat the cursor as an overlay plane with index 6 here\", so my understanding is that, tegradrm doesn\u0027t use the HW cursor here. If we treat the cursor as a plane, it has rotation/scale.\nSo why we treat cursor as an overlay plane?",
+      "parentUuid": "d88d4a46_511fb660",
+      "revId": "3aebf83252cc382005d5b39c5bb4b56bec09a8dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
