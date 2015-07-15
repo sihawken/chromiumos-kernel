@@ -55,6 +55,42 @@
     },
     {
       "key": {
+        "uuid": "389d8670_77d3c8cc",
+        "filename": "drivers/gpu/drm/tegra/dc.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 675,
+      "author": {
+        "id": 1117824
+      },
+      "writtenOn": "2015-07-15T01:39:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "389bc68e_c15ce275",
+      "revId": "3aebf83252cc382005d5b39c5bb4b56bec09a8dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "389d8670_57cec427",
+        "filename": "drivers/gpu/drm/tegra/dc.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 675,
+      "author": {
+        "id": 1117824
+      },
+      "writtenOn": "2015-07-15T01:39:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b8c33659_d5af1c19",
+      "revId": "3aebf83252cc382005d5b39c5bb4b56bec09a8dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "58831a1d_b38b8aa2",
         "filename": "drivers/gpu/drm/tegra/dc.c",
         "patchSetId": 2
@@ -125,6 +161,30 @@
     },
     {
       "key": {
+        "uuid": "589a3a79_7b5f3340",
+        "filename": "drivers/gpu/drm/tegra/dc.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 750,
+      "author": {
+        "id": 1117824
+      },
+      "writtenOn": "2015-07-15T01:39:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "389d8670_14251ab9",
+      "range": {
+        "startLine": 750,
+        "startChar": 1,
+        "endLine": 750,
+        "endChar": 40
+      },
+      "revId": "3aebf83252cc382005d5b39c5bb4b56bec09a8dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b871761d_8e949f14",
         "filename": "drivers/gpu/drm/tegra/dc.c",
         "patchSetId": 2
@@ -136,6 +196,30 @@
       "writtenOn": "2015-07-14T14:24:58Z",
       "side": 1,
       "message": "This is causing a crash on boot for me. You can just init to 0 anyways.",
+      "range": {
+        "startLine": 753,
+        "startChar": 4,
+        "endLine": 753,
+        "endChar": 31
+      },
+      "revId": "3aebf83252cc382005d5b39c5bb4b56bec09a8dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "589a3a79_fb6a43e0",
+        "filename": "drivers/gpu/drm/tegra/dc.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 753,
+      "author": {
+        "id": 1117824
+      },
+      "writtenOn": "2015-07-15T01:39:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b871761d_8e949f14",
       "range": {
         "startLine": 753,
         "startChar": 4,
@@ -176,6 +260,24 @@
       "writtenOn": "2015-07-15T01:33:30Z",
       "side": 1,
       "message": "Thierry, the comments above saying that \"We\u0027ll treat the cursor as an overlay plane with index 6 here\", so my understanding is that, tegradrm doesn\u0027t use the HW cursor here. If we treat the cursor as a plane, it has rotation/scale.\nSo why we treat cursor as an overlay plane?",
+      "parentUuid": "d88d4a46_511fb660",
+      "revId": "3aebf83252cc382005d5b39c5bb4b56bec09a8dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "98c2f255_ddcbbf40",
+        "filename": "drivers/gpu/drm/tegra/dc.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 977,
+      "author": {
+        "id": 1117824
+      },
+      "writtenOn": "2015-07-15T01:39:43Z",
+      "side": 1,
+      "message": "Done",
       "parentUuid": "d88d4a46_511fb660",
       "revId": "3aebf83252cc382005d5b39c5bb4b56bec09a8dc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
