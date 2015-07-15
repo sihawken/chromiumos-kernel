@@ -282,6 +282,24 @@
       "revId": "3aebf83252cc382005d5b39c5bb4b56bec09a8dc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f80beea6_e7a122b6",
+        "filename": "drivers/gpu/drm/tegra/dc.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 977,
+      "author": {
+        "id": 1128790
+      },
+      "writtenOn": "2015-07-15T08:18:10Z",
+      "side": 1,
+      "message": "We fake up an index as if it was an overlay plane. None of the code is shared with overlay planes, as you see by the use of separate plane_funcs for the cursor.\n\nThe reason why the index is faked up is so that tegra_plane_state_add() will set the proper bitmask so that the cursor updates can be atomically applied with the overlay planes.\n\nPerhaps the comment isn\u0027t clear enough.",
+      "parentUuid": "b8c33659_f83ded97",
+      "revId": "3aebf83252cc382005d5b39c5bb4b56bec09a8dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
