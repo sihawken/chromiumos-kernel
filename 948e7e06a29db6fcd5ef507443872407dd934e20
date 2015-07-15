@@ -2,6 +2,108 @@
   "comments": [
     {
       "key": {
+        "uuid": "98e3d21e_8c2de7ce",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/engine/gr/gf100.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1292,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-07-15T06:10:30Z",
+      "side": 1,
+      "message": "Coding style: Braces should be consistent among all if branches.",
+      "revId": "948e7e06a29db6fcd5ef507443872407dd934e20",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "78de1e5c_2b1db993",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/engine/gr/gf100.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1326,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-07-15T06:10:30Z",
+      "side": 1,
+      "message": "Is the else block necessary? Could the call be moved after the if?",
+      "revId": "948e7e06a29db6fcd5ef507443872407dd934e20",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3812e6d8_e9fb3589",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/engine/gr/gf100.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1336,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-07-15T06:10:30Z",
+      "side": 1,
+      "message": "Is the else block necessary? Could the call be moved after the if?",
+      "revId": "948e7e06a29db6fcd5ef507443872407dd934e20",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "78de1e5c_0b1afd9b",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/engine/gr/gf100.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1345,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-07-15T06:10:30Z",
+      "side": 1,
+      "message": "Is the else block necessary? Could the call be moved after the if?",
+      "revId": "948e7e06a29db6fcd5ef507443872407dd934e20",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3812e6d8_c900710e",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/engine/gr/gf100.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1426,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-07-15T06:10:30Z",
+      "side": 1,
+      "message": "Is this new code suitable for all gf100 GPUs, as the location would suggest?",
+      "revId": "948e7e06a29db6fcd5ef507443872407dd934e20",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1809a2af_a8f09b8d",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/engine/gr/gf100.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1663,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-07-15T06:10:30Z",
+      "side": 1,
+      "message": "Why is this? Either priv-\u003efirmware gets set in then block of the if above or we won\u0027t even hit this line.",
+      "revId": "948e7e06a29db6fcd5ef507443872407dd934e20",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1e542ae3_100844dd",
         "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/pmu/gk20a.c",
         "patchSetId": 1
@@ -13,6 +115,142 @@
       "writtenOn": "2015-06-26T10:07:00Z",
       "side": 1,
       "message": "I would suggest to move init acr messaging function to be moved here.",
+      "revId": "948e7e06a29db6fcd5ef507443872407dd934e20",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "78de1e5c_cb54f527",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/pmu/gk20a.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-07-15T06:10:30Z",
+      "side": 1,
+      "message": "Please align with tabs.",
+      "revId": "948e7e06a29db6fcd5ef507443872407dd934e20",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "580f9ab1_8a2dcbce",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/pmu/gk20a.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 219,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-07-15T06:10:30Z",
+      "side": 1,
+      "message": "Please add kerneldoc-style documentation for all new structs defined in headers.",
+      "revId": "948e7e06a29db6fcd5ef507443872407dd934e20",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1809a2af_28e5cbca",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/pmu/gk20a.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 231,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-07-15T06:10:30Z",
+      "side": 1,
+      "message": "msg_type could be moved before the union and removed from involved structs.",
+      "revId": "948e7e06a29db6fcd5ef507443872407dd934e20",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "98e3d21e_ac59c35d",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/pmu/gk20a.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 618,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-07-15T06:10:30Z",
+      "side": 1,
+      "message": "whataverynicenamewehavehere ;)",
+      "revId": "948e7e06a29db6fcd5ef507443872407dd934e20",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1809a2af_88f5d77d",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/pmu/gm20b.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1846,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-07-15T06:10:30Z",
+      "side": 1,
+      "message": "nit: Blank line here would be nice.",
+      "revId": "948e7e06a29db6fcd5ef507443872407dd934e20",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "98e3d21e_2c1dd393",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/pmu/gm20b.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1849,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-07-15T06:10:30Z",
+      "side": 1,
+      "message": "Please indent with tabs.",
+      "revId": "948e7e06a29db6fcd5ef507443872407dd934e20",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "98e3d21e_0c1a179c",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/pmu/gm20b.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1852,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-07-15T06:10:30Z",
+      "side": 1,
+      "message": "nit: Blank line here would be nice.",
+      "revId": "948e7e06a29db6fcd5ef507443872407dd934e20",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "98e3d21e_ec4fcb92",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/pmu/gm20b.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1853,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-07-15T06:10:30Z",
+      "side": 1,
+      "message": "nit: Blank line here would be nice.",
       "revId": "948e7e06a29db6fcd5ef507443872407dd934e20",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -36,6 +274,23 @@
         "endLine": 1869,
         "endChar": 1
       },
+      "revId": "948e7e06a29db6fcd5ef507443872407dd934e20",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "580f9ab1_aa288fbe",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/pmu/gm20b.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1882,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-07-15T06:10:30Z",
+      "side": 1,
+      "message": "What about\n\nif (!...)\n        return;\n\nOr maybe it would be better to make this function return an error code if this happens? Is this an error or a usual situation?",
       "revId": "948e7e06a29db6fcd5ef507443872407dd934e20",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
