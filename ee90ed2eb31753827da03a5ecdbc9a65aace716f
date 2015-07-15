@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1809a2af_68574350",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8173.dtsi",
+        "patchSetId": 4
+      },
+      "lineNbr": 831,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-07-15T17:39:21Z",
+      "side": 1,
+      "message": "please sort by reg",
+      "range": {
+        "startLine": 831,
+        "startChar": 11,
+        "endLine": 831,
+        "endChar": 27
+      },
+      "revId": "ee90ed2eb31753827da03a5ecdbc9a65aace716f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1809a2af_88615734",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8173.dtsi",
+        "patchSetId": 4
+      },
+      "lineNbr": 841,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-07-15T17:39:21Z",
+      "side": 1,
+      "message": "These two custom properties should be \"mediatek,...\"",
+      "range": {
+        "startLine": 840,
+        "startChar": 0,
+        "endLine": 841,
+        "endChar": 30
+      },
+      "revId": "ee90ed2eb31753827da03a5ecdbc9a65aace716f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
