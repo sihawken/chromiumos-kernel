@@ -299,6 +299,24 @@
     },
     {
       "key": {
+        "uuid": "78de1e5c_8b6eed77",
+        "filename": "drivers/firmware/google/memconsole-of.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1116939
+      },
+      "writtenOn": "2015-07-15T08:38:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "98975254_a195e448",
+      "revId": "86581d4fbf14b7e099a3c3d1d128a7b3431e2d97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "78b0de09_41d21647",
         "filename": "drivers/firmware/google/memconsole-of.c",
         "patchSetId": 4
@@ -310,6 +328,24 @@
       "writtenOn": "2015-07-14T15:05:08Z",
       "side": 1,
       "message": "Some how this entire file is not tab indented any more.",
+      "revId": "86581d4fbf14b7e099a3c3d1d128a7b3431e2d97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "580f9ab1_8a24ab72",
+        "filename": "drivers/firmware/google/memconsole-of.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1116939
+      },
+      "writtenOn": "2015-07-15T08:38:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "78b0de09_41d21647",
       "revId": "86581d4fbf14b7e099a3c3d1d128a7b3431e2d97",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
