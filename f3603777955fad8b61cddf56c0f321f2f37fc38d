@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3837466d_756e102a",
+        "filename": "sound/soc/intel/byt-max98090.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1000994
+      },
+      "writtenOn": "2015-07-16T17:00:57Z",
+      "side": 1,
+      "message": "this member seems unnecessary.",
+      "revId": "f3603777955fad8b61cddf56c0f321f2f37fc38d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "183e024a_7457f04f",
+        "filename": "sound/soc/intel/byt-max98090.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1000994
+      },
+      "writtenOn": "2015-07-16T17:00:57Z",
+      "side": 1,
+      "message": "Why is this assignment here?  it gets over written before it is used.",
+      "revId": "f3603777955fad8b61cddf56c0f321f2f37fc38d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
