@@ -68,6 +68,30 @@
       "revId": "442697705c63ba020d8a396d340ba174c30623db",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1809a2af_2b2dc549",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8173-oak.dtsi",
+        "patchSetId": 36
+      },
+      "lineNbr": 317,
+      "author": {
+        "id": 1126319
+      },
+      "writtenOn": "2015-07-16T08:30:11Z",
+      "side": 1,
+      "message": "We add this just because that the 3.3V and 1.8V IO signal may need different driving strength.",
+      "parentUuid": "b815f684_ebea45e9",
+      "range": {
+        "startLine": 315,
+        "startChar": 0,
+        "endLine": 317,
+        "endChar": 41
+      },
+      "revId": "442697705c63ba020d8a396d340ba174c30623db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
