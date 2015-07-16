@@ -22,6 +22,30 @@
       "revId": "1ca903e17392eaaaa3ac6bd02df53b480d8402e9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b8709650_4d103957",
+        "filename": "arch/arm/boot/dts/rk3288-veyron-ddr3.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2015-07-16T21:00:16Z",
+      "side": 1,
+      "message": "They have a different number of levels.",
+      "parentUuid": "586b1a6a_0a477b70",
+      "range": {
+        "startLine": 29,
+        "startChar": 4,
+        "endLine": 29,
+        "endChar": 30
+      },
+      "revId": "1ca903e17392eaaaa3ac6bd02df53b480d8402e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
