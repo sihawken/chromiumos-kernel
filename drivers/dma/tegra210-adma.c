@@ -1272,6 +1272,7 @@ static int tegra_adma_probe(struct platform_device *pdev)
 
 	INIT_LIST_HEAD(&tdma->dma_dev.channels);
 	for (i = 0; i < tdma->nr_channels; i++) {
+		static int adma_irq = INT_ADMA_EOT0; /* 32 + 24 = 56 */
 		struct tegra_adma_chan *tdc = &tdma->channels[i];
 
 		tdc->chan_base_offset = cdata->channel_reg_size * i;
@@ -1283,7 +1284,7 @@ static int tegra_adma_probe(struct platform_device *pdev)
 			goto err_irq;
 		}
 
-		tdc->irq = res->start;
+		tdc->irq = adma_irq++;
 		snprintf(tdc->name, sizeof(tdc->name), "adma.%d", i);
 		ret = devm_request_irq(&pdev->dev,
 				tegra_agic_irq_get_virq(tdc->irq),
