@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "183e024a_0f9d3140",
+        "filename": "drivers/iio/common/cros_ec_sensors/cros_ec_sensors.c",
+        "patchSetId": 17
+      },
+      "lineNbr": 469,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2015-07-16T21:56:37Z",
+      "side": 1,
+      "message": "Let me file a bug: FIFO_FLUSH is not supported if FIFO is not compiled by the EC, but I need a mechansim to empty the sensor hardware FIFO.\n\nAll sensors support flush but android requires a flush event per sensor.\n\nFixed compilation.",
+      "parentUuid": "3837466d_958cf4bb",
+      "revId": "8cee5fad786e09f66ccc7eb02d5e166e96004797",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3837466d_b52ed818",
         "filename": "drivers/iio/common/cros_ec_sensors/cros_ec_sensors_ring.c",
         "patchSetId": 17
@@ -53,6 +71,24 @@
     },
     {
       "key": {
+        "uuid": "f8404ed5_ae2e8718",
+        "filename": "drivers/iio/common/cros_ec_sensors/cros_ec_sensors_ring.c",
+        "patchSetId": 17
+      },
+      "lineNbr": 270,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2015-07-16T21:56:37Z",
+      "side": 1,
+      "message": "Actually, I can remove that code because of for_each_set_bit.",
+      "parentUuid": "5834fa65_cb617d33",
+      "revId": "8cee5fad786e09f66ccc7eb02d5e166e96004797",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f8404ed5_ae28c7be",
         "filename": "drivers/iio/common/cros_ec_sensors/cros_ec_sensors_ring.c",
         "patchSetId": 17
@@ -64,6 +100,30 @@
       "writtenOn": "2015-07-16T16:57:06Z",
       "side": 1,
       "message": "It looks like we do not have devm_iio_trigger_register in our 3.18 and anyway the triggerred buffer does not have devm option either so you need to do proper error unwinding below.",
+      "range": {
+        "startLine": 464,
+        "startChar": 0,
+        "endLine": 467,
+        "endChar": 13
+      },
+      "revId": "8cee5fad786e09f66ccc7eb02d5e166e96004797",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "183e024a_ba2801bf",
+        "filename": "drivers/iio/common/cros_ec_sensors/cros_ec_sensors_ring.c",
+        "patchSetId": 17
+      },
+      "lineNbr": 467,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2015-07-16T21:56:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f8404ed5_ae28c7be",
       "range": {
         "startLine": 464,
         "startChar": 0,
@@ -93,6 +153,24 @@
     },
     {
       "key": {
+        "uuid": "3837466d_fba1afb5",
+        "filename": "drivers/iio/common/cros_ec_sensors/cros_ec_sensors_ring.c",
+        "patchSetId": 17
+      },
+      "lineNbr": 495,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2015-07-16T21:56:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5834fa65_b60fc069",
+      "revId": "8cee5fad786e09f66ccc7eb02d5e166e96004797",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5834fa65_0b7f65d6",
         "filename": "drivers/mfd/cros_ec_dev.c",
         "patchSetId": 17
@@ -104,6 +182,30 @@
       "writtenOn": "2015-07-16T16:57:06Z",
       "side": 1,
       "message": "If you are propagating the \"ret\" here (so failure to add the sensor ring device is considered fatal) you need to do:\n\nif (ret) {\n    dev_err(...);\n    mfd_remove_devices(ec-\u003edev);\n}\n\nso that other devices are also destroyed and not left dangling.\n\nBy the way, how do they get destroyed on remove()? I do not see a call to mfd_remove_devices() there either.",
+      "range": {
+        "startLine": 510,
+        "startChar": 0,
+        "endLine": 512,
+        "endChar": 19
+      },
+      "revId": "8cee5fad786e09f66ccc7eb02d5e166e96004797",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f8404ed5_f48a1e24",
+        "filename": "drivers/mfd/cros_ec_dev.c",
+        "patchSetId": 17
+      },
+      "lineNbr": 512,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2015-07-16T21:56:37Z",
+      "side": 1,
+      "message": "The caller function printed a message and leave everything as is. Let me do it here and make these function void.",
+      "parentUuid": "5834fa65_0b7f65d6",
       "range": {
         "startLine": 510,
         "startChar": 0,
