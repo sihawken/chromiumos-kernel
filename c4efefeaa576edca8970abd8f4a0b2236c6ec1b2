@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5834fa65_d11a8ef7",
+        "filename": "drivers/iio/common/cros_ec_sensors/cros_ec_sensors_ring.c",
+        "patchSetId": 18
+      },
+      "lineNbr": 249,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2015-07-16T19:25:46Z",
+      "side": 1,
+      "message": "Instead of fls() just supply size of the mask; I do not think you save anything by using fls here.",
+      "revId": "c4efefeaa576edca8970abd8f4a0b2236c6ec1b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5834fa65_d1336e7f",
+        "filename": "drivers/mfd/cros_ec_dev.c",
+        "patchSetId": 18
+      },
+      "lineNbr": 571,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2015-07-16T19:25:46Z",
+      "side": 1,
+      "message": "No curly braces around single-line body please.",
+      "range": {
+        "startLine": 569,
+        "startChar": 0,
+        "endLine": 571,
+        "endChar": 2
+      },
+      "revId": "c4efefeaa576edca8970abd8f4a0b2236c6ec1b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "183e024a_75eb6aa1",
+        "filename": "drivers/mfd/cros_ec_dev.c",
+        "patchSetId": 18
+      },
+      "lineNbr": 575,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2015-07-16T19:25:46Z",
+      "side": 1,
+      "message": "Here as well.",
+      "range": {
+        "startLine": 573,
+        "startChar": 0,
+        "endLine": 575,
+        "endChar": 2
+      },
+      "revId": "c4efefeaa576edca8970abd8f4a0b2236c6ec1b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
