@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "386e667b_490a61da",
+        "filename": "drivers/iio/common/cros_ec_sensors/cros_ec_sensors_ring.c",
+        "patchSetId": 18
+      },
+      "lineNbr": 249,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2015-07-16T21:56:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5834fa65_d11a8ef7",
+      "revId": "c4efefeaa576edca8970abd8f4a0b2236c6ec1b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5834fa65_d1336e7f",
         "filename": "drivers/mfd/cros_ec_dev.c",
         "patchSetId": 18
@@ -42,6 +60,30 @@
     },
     {
       "key": {
+        "uuid": "f88e8e7f_0f78e5e6",
+        "filename": "drivers/mfd/cros_ec_dev.c",
+        "patchSetId": 18
+      },
+      "lineNbr": 571,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2015-07-16T21:56:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5834fa65_d1336e7f",
+      "range": {
+        "startLine": 569,
+        "startChar": 0,
+        "endLine": 571,
+        "endChar": 2
+      },
+      "revId": "c4efefeaa576edca8970abd8f4a0b2236c6ec1b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "183e024a_75eb6aa1",
         "filename": "drivers/mfd/cros_ec_dev.c",
         "patchSetId": 18
@@ -53,6 +95,30 @@
       "writtenOn": "2015-07-16T19:25:46Z",
       "side": 1,
       "message": "Here as well.",
+      "range": {
+        "startLine": 573,
+        "startChar": 0,
+        "endLine": 575,
+        "endChar": 2
+      },
+      "revId": "c4efefeaa576edca8970abd8f4a0b2236c6ec1b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "38858659_117ecc24",
+        "filename": "drivers/mfd/cros_ec_dev.c",
+        "patchSetId": 18
+      },
+      "lineNbr": 575,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2015-07-16T21:56:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "183e024a_75eb6aa1",
       "range": {
         "startLine": 573,
         "startChar": 0,
