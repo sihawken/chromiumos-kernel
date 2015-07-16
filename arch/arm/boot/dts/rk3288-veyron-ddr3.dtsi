@@ -11,6 +11,7 @@
 &dmc {
 	status = "okay";
 	rockchip,pd-enable-freq = <533000000>;
+	#cooling-cells = <2>; /* min followed by max */
 	operating-points = <
 		/* KHz    uV */
 		200000 1050000
@@ -18,4 +19,20 @@
 		533000 1150000
 		666000 1200000
 	>;
+};
+
+&cpu_thermal {
+	cooling-maps {
+		dmc_map1 {
+			trip = <&cpu_alert0>;
+			cooling-device =
+				<&dmc THERMAL_NO_LIMIT 2>;
+		};
+
+		dmc_map2 {
+			trip = <&cpu_alert1>;
+			cooling-device =
+				<&dmc THERMAL_NO_LIMIT THERMAL_NO_LIMIT>;
+		};
+	};
 };

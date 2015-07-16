@@ -17,6 +17,7 @@
 #include <linux/cpufreq.h>
 #include <linux/delay.h>
 #include <linux/devfreq.h>
+#include <linux/device_cooling.h>
 #include <linux/io.h>
 #include <linux/mfd/syscon.h>
 #include <linux/module.h>
@@ -80,6 +81,11 @@ struct rk3288_dmcfreq {
 	unsigned long rate, target_rate;
 	unsigned long volt, target_volt;
 	int err;
+
+	struct notifier_block thermal_change_nb;
+	unsigned long *freq_table;
+	unsigned long num_levels;
+	unsigned long thermal_throttling_rate;
 };
 
 /*
@@ -100,6 +106,16 @@ static int rk3288_dmcfreq_target(struct device *dev, unsigned long *freq,
 		rcu_read_unlock();
 		return PTR_ERR(opp);
 	}
+
+	if (*freq > dmcfreq.thermal_throttling_rate) {
+		dev_dbg(dev, "Thermal throttling %lu to %lu\n", *freq,
+			dmcfreq.thermal_throttling_rate);
+
+		*freq = dmcfreq.thermal_throttling_rate;
+		opp = devfreq_recommended_opp(dev, freq,
+					      DEVFREQ_FLAG_LEAST_UPPER_BOUND);
+	}
+
 	dmcfreq.target_rate = dev_pm_opp_get_freq(opp);
 	dmcfreq.target_volt = dev_pm_opp_get_voltage(opp);
 	opp = devfreq_recommended_opp(dev, &dmcfreq.rate, flags);
@@ -120,6 +136,33 @@ static int rk3288_dmcfreq_target(struct device *dev, unsigned long *freq,
 	*freq = dmcfreq.rate;
 
 	return dmcfreq.err;
+}
+
+/**
+ * rk3288_dmcfreq_thermal_notifier - notifier callback for devfreq_cooling.
+ * @nb:	struct notifier_block * with callback info.
+ * @event: value showing gpu thermal throttling frequency state.
+ *
+ * Return: 0 (success)
+ */
+static int rk3288_dmcfreq_thermal_notifier(struct notifier_block *nb,
+				    unsigned long event, void *data)
+{
+	unsigned long level = event;
+
+	if (level >= dmcfreq.num_levels) {
+		pr_err("%s: Invalid thermal level: %d\n", __func__, level);
+		return NOTIFY_BAD;
+	}
+
+	/*
+	 * Set it and then we'll get to it whenever dmc fires next.
+	 * Not bothering with a mutex since setting an int should be atomic.
+	 */
+	dmcfreq.thermal_throttling_rate = dmcfreq.freq_table[level];
+	dsb();
+
+	return 0;
 }
 
 static void rk3288_dmc_start_hardware_counter(void)
@@ -423,6 +466,52 @@ static int rk3288_dmcfreq_probe(struct platform_device *pdev)
 	rockchip_dmc_en_unlock();
 
 	register_syscore_ops(&rk3288_dmcfreq_syscore_ops);
+
+	dmcfreq.thermal_throttling_rate = ULONG_MAX;
+	if (of_find_property(dmcfreq.clk_dev->of_node, "#cooling-cells", NULL)) {
+		struct thermal_cooling_device *cdev;
+		unsigned long freq;
+		int length;
+		int i;
+
+		/*
+		 * Make a table of frequencies as of probe time, just like
+		 * everyone else using OPP.  Kinda defeats the purpose of
+		 * OPP (doesn't handle someone else adding to the list), but
+		 * oh well.
+		 */
+		rcu_read_lock();
+		length = dev_pm_opp_get_opp_count(dmcfreq.clk_dev);
+		dmcfreq.freq_table =
+			devm_kzalloc(dmcfreq.clk_dev, length * sizeof(*dmcfreq.freq_table),
+				     GFP_KERNEL);
+
+		freq = ULONG_MAX;
+		for (i = 0; i < length; i++) {
+			struct dev_pm_opp *opp;
+
+			opp = dev_pm_opp_find_freq_floor(dmcfreq.clk_dev, &freq);
+			if (IS_ERR(opp)) {
+				dev_err(dmcfreq.clk_dev, "Error getting opp %d\n", i);
+				length = i;
+				break;
+			}
+			dmcfreq.freq_table[i] = freq;
+
+			freq--;
+		}
+		rcu_read_unlock();
+
+		dmcfreq.num_levels = length;
+		cdev = devfreq_cooling_register(dmcfreq.clk_dev, dmcfreq.num_levels);
+		if (IS_ERR(cdev))
+			pr_err("running gpufreq without cooling device: %ld\n",
+			       PTR_ERR(cdev));
+
+		dmcfreq.thermal_change_nb.notifier_call =
+				rk3288_dmcfreq_thermal_notifier;
+		register_devfreq_cooling_notifier(&dmcfreq.thermal_change_nb);
+	}
 
 	return 0;
 }

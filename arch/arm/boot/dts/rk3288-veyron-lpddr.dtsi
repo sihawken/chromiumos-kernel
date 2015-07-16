@@ -12,10 +12,27 @@
 	status = "okay";
 	rockchip,odt-disable-freq = <666000000>;
 	rockchip,pd-enable-freq = <333000000>;
+	#cooling-cells = <2>; /* min followed by max */
 	operating-points = <
 		/* KHz    uV */
 		200000 1050000
 		333000 1100000
 		533000 1150000
 	>;
+};
+
+&cpu_thermal {
+	cooling-maps {
+		dmc_map1 {
+			trip = <&cpu_alert0>;
+			cooling-device =
+				<&dmc THERMAL_NO_LIMIT 1>;
+		};
+
+		dmc_map2 {
+			trip = <&cpu_alert1>;
+			cooling-device =
+				<&dmc THERMAL_NO_LIMIT THERMAL_NO_LIMIT>;
+		};
+	};
 };
