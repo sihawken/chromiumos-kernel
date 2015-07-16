@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "580f9ab1_ed80e1d6",
+        "filename": "drivers/firmware/google/coreboot_table.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1116939
+      },
+      "writtenOn": "2015-07-16T03:25:31Z",
+      "side": 1,
+      "message": "right.. we don\u0027t need pdev in coreboot_table_find now.",
+      "parentUuid": "d8d9ca70_11446e68",
+      "range": {
+        "startLine": 39,
+        "startChar": 39,
+        "endLine": 39,
+        "endChar": 43
+      },
+      "revId": "1c5d18bc98c911cefe5e723ed69a18cf4a51cc9f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b82b3616_55c8ac97",
         "filename": "drivers/firmware/google/coreboot_table.c",
         "patchSetId": 13
