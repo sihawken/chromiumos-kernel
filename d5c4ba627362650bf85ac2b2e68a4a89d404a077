@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f8404ed5_59f8e33e",
+        "filename": "drivers/dma/tegra210-adma.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1280,
+      "author": {
+        "id": 1114964
+      },
+      "writtenOn": "2015-07-16T18:14:03Z",
+      "side": 1,
+      "message": "res variable and \"irq\" dts property are not used anymore. We hardcode IRQ number to the driver. Is it right solution?\n\nDo you know why platform_get_resource() returns IRQ registered to other domain (interrupt-controller@50041000 instead of agic-controller)?",
+      "revId": "d5c4ba627362650bf85ac2b2e68a4a89d404a077",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3837466d_70bcde25",
+        "filename": "drivers/irqchip/irq-gic.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1300,
+      "author": {
+        "id": 1114964
+      },
+      "writtenOn": "2015-07-16T18:14:03Z",
+      "side": 1,
+      "message": "This can be squashed back to your previous commit.",
+      "revId": "d5c4ba627362650bf85ac2b2e68a4a89d404a077",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
