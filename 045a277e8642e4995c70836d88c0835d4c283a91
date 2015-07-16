@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5834fa65_4811f306",
+        "filename": "drivers/iio/common/cros_ec_sensors/cros_ec_sensors_ring.c",
+        "patchSetId": 16
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2015-07-16T16:57:06Z",
+      "side": 1,
+      "message": "dev_[v]dbg() and then you do not need \"#if 0\"",
+      "revId": "045a277e8642e4995c70836d88c0835d4c283a91",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
