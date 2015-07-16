@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "3812e6d8_cc007f0e",
+        "filename": "drivers/firmware/google/coreboot_table.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1116939
+      },
+      "writtenOn": "2015-07-16T00:24:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f8404ed5_02118cdd",
+      "range": {
+        "startLine": 47,
+        "startChar": 8,
+        "endLine": 47,
+        "endChar": 29
+      },
+      "revId": "635af74c7cf528a987efdfea1b0e362ec9e57952",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "183e024a_e3cd8c5c",
         "filename": "drivers/firmware/google/coreboot_table.c",
         "patchSetId": 7
@@ -36,6 +60,24 @@
       "writtenOn": "2015-07-15T20:36:56Z",
       "side": 1,
       "message": "So now we\u0027re dependent on the order these drivers are probed in, right? Maybe this should return -EPROBE_DEFER so that if another driver calls coreboot_table_find() before platform_coreboot_table_init() has been called, it will be deferred and retried later (assuming it passes on the error code to the caller). Is that how this works?\n\n(In fact, it should maybe return -EPROBE_DEFER or -ENODEV depending on whether platform_coreboot_table_init() hasn\u0027t run yet or has run and failed. Maybe we should initialize pdev to ERR_PTR(-EPROBE_DEFER), change that later if necessary, and use if (IS_ERR(pdev)) return PTR_ERR(pdev); here.)",
+      "revId": "635af74c7cf528a987efdfea1b0e362ec9e57952",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "580f9ab1_cd3d1dee",
+        "filename": "drivers/firmware/google/coreboot_table.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1116939
+      },
+      "writtenOn": "2015-07-16T00:24:41Z",
+      "side": 1,
+      "message": "That sounds more right, thanks!",
+      "parentUuid": "183e024a_e3cd8c5c",
       "revId": "635af74c7cf528a987efdfea1b0e362ec9e57952",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -59,6 +101,24 @@
     },
     {
       "key": {
+        "uuid": "3812e6d8_8c0a8728",
+        "filename": "drivers/firmware/google/coreboot_table.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1116939
+      },
+      "writtenOn": "2015-07-16T00:24:41Z",
+      "side": 1,
+      "message": "Done\nsorry I didn\u0027t notice that earlier too.",
+      "parentUuid": "5834fa65_a54c6846",
+      "revId": "635af74c7cf528a987efdfea1b0e362ec9e57952",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "183e024a_43e238c4",
         "filename": "drivers/firmware/google/coreboot_table.c",
         "patchSetId": 7
@@ -76,6 +136,24 @@
     },
     {
       "key": {
+        "uuid": "78de1e5c_2e41470b",
+        "filename": "drivers/firmware/google/coreboot_table.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1116939
+      },
+      "writtenOn": "2015-07-16T00:24:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "183e024a_43e238c4",
+      "revId": "635af74c7cf528a987efdfea1b0e362ec9e57952",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5834fa65_85928425",
         "filename": "drivers/firmware/google/coreboot_table.c",
         "patchSetId": 7
@@ -87,6 +165,24 @@
       "writtenOn": "2015-07-15T20:36:56Z",
       "side": 1,
       "message": "This node is the only thing we really need, right? So why not make that the static global we store instead of pdev? (Also, you\u0027re shadowing a global with a local in this function, which is pretty ugly.)",
+      "revId": "635af74c7cf528a987efdfea1b0e362ec9e57952",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "78de1e5c_6e474f22",
+        "filename": "drivers/firmware/google/coreboot_table.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1116939
+      },
+      "writtenOn": "2015-07-16T00:24:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5834fa65_85928425",
       "revId": "635af74c7cf528a987efdfea1b0e362ec9e57952",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
