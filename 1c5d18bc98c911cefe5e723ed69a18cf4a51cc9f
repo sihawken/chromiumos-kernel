@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d8d9ca70_11446e68",
+        "filename": "drivers/firmware/google/coreboot_table.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1002133
+      },
+      "writtenOn": "2015-07-16T03:23:29Z",
+      "side": 1,
+      "message": "Why two globals now? You could just store PTR_ERRs in ptr_header as well...",
+      "range": {
+        "startLine": 39,
+        "startChar": 39,
+        "endLine": 39,
+        "endChar": 43
+      },
+      "revId": "1c5d18bc98c911cefe5e723ed69a18cf4a51cc9f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b82b3616_55c8ac97",
+        "filename": "drivers/firmware/google/coreboot_table.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1002133
+      },
+      "writtenOn": "2015-07-16T03:23:29Z",
+      "side": 1,
+      "message": "Actually, does it even make sense to keep the node around the whole time? I think we could just put() it again in probe() after we have the mapping (of_iomap() just calls ioremap() with raw addresses in the end so the DT node itself doesn\u0027t need to survive after that).",
+      "revId": "1c5d18bc98c911cefe5e723ed69a18cf4a51cc9f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
