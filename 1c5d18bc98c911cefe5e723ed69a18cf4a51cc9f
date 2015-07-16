@@ -63,6 +63,24 @@
       "revId": "1c5d18bc98c911cefe5e723ed69a18cf4a51cc9f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3812e6d8_eca7c317",
+        "filename": "drivers/firmware/google/coreboot_table.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1116939
+      },
+      "writtenOn": "2015-07-16T03:33:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b82b3616_55c8ac97",
+      "revId": "1c5d18bc98c911cefe5e723ed69a18cf4a51cc9f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
