@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "982af212_148f94ff",
+        "filename": "drivers/iio/light/acpi-als.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2015-07-16T16:20:54Z",
+      "side": 1,
+      "message": "This is not following the iio documentation: \nhttps://www.kernel.org/doc/Documentation/ABI/testing/sysfs-bus-iio\n\nRAW should already have offset and scale applied.\n\nPROCESSED (aka _input) is for more advanced processing.",
+      "revId": "889a0679fce1831147ea0fe9767fc9d07fe78199",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
