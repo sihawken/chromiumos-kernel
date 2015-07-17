@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "58095adc_5ab3d5d4",
+        "filename": "drivers/memory/tegra/mc.c",
+        "patchSetId": 19
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1114056
+      },
+      "writtenOn": "2015-07-17T02:30:30Z",
+      "side": 1,
+      "message": "Got it, thanks",
+      "parentUuid": "981672ff_f4d758e7",
+      "revId": "e6beadafbf5f0e91e4b3e56c7ae876ab5d03168e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "188c4286_d9dce757",
         "filename": "drivers/memory/tegra/mc.c",
         "patchSetId": 19
