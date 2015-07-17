@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "b8c5f6ce_8554e226",
+        "filename": "sound/soc/intel/byt-max98090.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1001485
+      },
+      "writtenOn": "2015-07-17T05:21:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3837466d_756e102a",
+      "revId": "f3603777955fad8b61cddf56c0f321f2f37fc38d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "183e024a_7457f04f",
         "filename": "sound/soc/intel/byt-max98090.c",
         "patchSetId": 1
@@ -30,6 +48,24 @@
       "writtenOn": "2015-07-16T17:00:57Z",
       "side": 1,
       "message": "Why is this assignment here?  it gets over written before it is used.",
+      "revId": "f3603777955fad8b61cddf56c0f321f2f37fc38d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "58095adc_bd4f8b93",
+        "filename": "sound/soc/intel/byt-max98090.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1001485
+      },
+      "writtenOn": "2015-07-17T05:21:02Z",
+      "side": 1,
+      "message": "Ah! i see!",
+      "parentUuid": "183e024a_7457f04f",
       "revId": "f3603777955fad8b61cddf56c0f321f2f37fc38d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
