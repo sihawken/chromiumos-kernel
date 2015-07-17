@@ -16,6 +16,24 @@
       "revId": "b806ee629d7c1144973091bfbf89cd1d0e5bccb9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "38858659_4517aa4c",
+        "filename": "drivers/leds/leds-lp5523.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1108389
+      },
+      "writtenOn": "2015-07-17T20:54:31Z",
+      "side": 1,
+      "message": "We see a specific i2c error currently happening on whirlwind, and the investigation is underway. The error is not completely random. We just statistically know this is the function that returns an error when the controller probe fails. This patch is a workaround for the particular problem and we should revert it once we fix it.",
+      "parentUuid": "586b1a6a_7ed599ac",
+      "revId": "b806ee629d7c1144973091bfbf89cd1d0e5bccb9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
