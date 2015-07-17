@@ -90,6 +90,24 @@
     },
     {
       "key": {
+        "uuid": "d8caaadd_c614227e",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/clk/gm20b.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 1880,
+      "author": {
+        "id": 1000376
+      },
+      "writtenOn": "2015-07-17T03:26:03Z",
+      "side": 1,
+      "message": "sorry, didn\u0027t noticed that, will fix it.",
+      "parentUuid": "586b1a6a_b0eb4071",
+      "revId": "7e99212903bc916514a706ef18cdcc516f3d639d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f88e8e7f_58c8f197",
         "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/clk/gm20b.c",
         "patchSetId": 11
