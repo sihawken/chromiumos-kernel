@@ -16,6 +16,24 @@
       "revId": "e6beadafbf5f0e91e4b3e56c7ae876ab5d03168e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "78a61e29_8b54ed26",
+        "filename": "drivers/memory/tegra/mc.c",
+        "patchSetId": 19
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1114056
+      },
+      "writtenOn": "2015-07-17T02:15:06Z",
+      "side": 1,
+      "message": "Thanks, you are correct. I will update it",
+      "parentUuid": "188c4286_d9dce757",
+      "revId": "e6beadafbf5f0e91e4b3e56c7ae876ab5d03168e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
