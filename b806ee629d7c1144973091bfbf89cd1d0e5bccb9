@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "586b1a6a_7ed599ac",
+        "filename": "drivers/leds/leds-lp5523.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1000073
+      },
+      "writtenOn": "2015-07-17T19:32:25Z",
+      "side": 1,
+      "message": "I notice we only retry if one of the lp5523_init_program_engine() xfers fails.  What if one of the xfers higher up in this function fails?",
+      "revId": "b806ee629d7c1144973091bfbf89cd1d0e5bccb9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
