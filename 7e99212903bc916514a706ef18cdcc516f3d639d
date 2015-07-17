@@ -1,0 +1,89 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "787a9e34_91d63c34",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/clk/gm20b.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 1490,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2015-07-17T01:41:47Z",
+      "side": 1,
+      "message": "shouldn\u0027t we unregister the throttle after stopping edp?",
+      "revId": "7e99212903bc916514a706ef18cdcc516f3d639d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b8709650_b3a6e098",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/clk/gm20b.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 1880,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2015-07-17T01:41:47Z",
+      "side": 1,
+      "message": "in all the error paths you leak a reference to cdev_np",
+      "revId": "7e99212903bc916514a706ef18cdcc516f3d639d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f88e8e7f_58c8f197",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/clk/gm20b.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 1926,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2015-07-17T01:41:47Z",
+      "side": 1,
+      "message": "leaks:\n- edp_dir\n- fv_relation_destroy()",
+      "revId": "7e99212903bc916514a706ef18cdcc516f3d639d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d8754a3f_947aac6b",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/clk/gm20b.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 1938,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2015-07-17T01:41:47Z",
+      "side": 1,
+      "message": "here you leak:\n- ctx-\u003eppm\n- pm_qos_remove_notifier()\n- fv_relation_destroy()\n- edp_dir",
+      "revId": "7e99212903bc916514a706ef18cdcc516f3d639d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "987f5221_2fc3659c",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/clk/gm20b.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 1956,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2015-07-17T01:41:47Z",
+      "side": 1,
+      "message": "fv_relation_destroy() here",
+      "revId": "7e99212903bc916514a706ef18cdcc516f3d639d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
