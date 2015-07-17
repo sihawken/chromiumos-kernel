@@ -2559,6 +2559,11 @@ static int tegra_dc_probe(struct platform_device *pdev)
 		dc->emc_clk = NULL;
 	clk_prepare_enable(dc->emc_clk);
 
+	dc->emc_la_clk = devm_clk_get(&pdev->dev, "emc_la");
+	if (IS_ERR(dc->emc_la_clk))
+		dc->emc_la_clk = NULL;
+	clk_prepare_enable(dc->emc_la_clk);
+
 	regs = platform_get_resource(pdev, IORESOURCE_MEM, 0);
 	dc->regs = devm_ioremap_resource(&pdev->dev, regs);
 	if (IS_ERR(dc->regs))
@@ -2623,6 +2628,7 @@ static int tegra_dc_remove(struct platform_device *pdev)
 
 	clk_disable_unprepare(dc->clk);
 	clk_disable_unprepare(dc->emc_clk);
+	clk_disable_unprepare(dc->emc_la_clk);
 
 	return 0;
 }
