@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "987f5221_d2a124b6",
+        "filename": "drivers/clk/tegra/clk-pll.c",
+        "patchSetId": 16
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1000298
+      },
+      "writtenOn": "2015-07-17T04:36:37Z",
+      "side": 1,
+      "message": "Can you explain why these values are necessary compared to the PLLSS_* versions of these defines further down?",
+      "range": {
+        "startLine": 102,
+        "startChar": 0,
+        "endLine": 113,
+        "endChar": 18
+      },
+      "revId": "16d0e13e24efefe33282a5dd60d8f368a75fd54b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "386e667b_6f616507",
+        "filename": "drivers/clk/tegra/clk-pll.c",
+        "patchSetId": 16
+      },
+      "lineNbr": 2059,
+      "author": {
+        "id": 1000298
+      },
+      "writtenOn": "2015-07-17T04:36:37Z",
+      "side": 1,
+      "message": "So, i\u0027m trying to understand why these values here are different in this version of this patch compared to the one for Tegra124 that was done a couple of years ago.\n\nI\u0027m comparing this with this version : https://chromium-review.googlesource.com/#/c/176945/5\n\nIn that version, this pllss_set_defaults function looks different, and writes different default values into these misc registers.\n\nThis file is supposed to be common for all architectures, so I\u0027m just trying to understand why the defaults are different in this version.",
+      "range": {
+        "startLine": 2057,
+        "startChar": 0,
+        "endLine": 2059,
+        "endChar": 71
+      },
+      "revId": "16d0e13e24efefe33282a5dd60d8f368a75fd54b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
