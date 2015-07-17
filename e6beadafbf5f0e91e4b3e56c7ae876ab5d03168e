@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "188c4286_d9dce757",
+        "filename": "drivers/memory/tegra/mc.c",
+        "patchSetId": 19
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2015-07-17T01:56:21Z",
+      "side": 1,
+      "message": "would it make sense to put this in the tegra_mc struct?",
+      "revId": "e6beadafbf5f0e91e4b3e56c7ae876ab5d03168e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
