@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "18860297_6079b2a3",
+        "filename": "arch/arm/boot/dts/rk3288-veyron-lpddr.dtsi",
+        "patchSetId": 2
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1113139
+      },
+      "writtenOn": "2015-07-20T10:34:30Z",
+      "side": 1,
+      "message": "i think i should modify to \noperating-points \u003d \u003c\n\t\t/* KHz    uV */\n\t        533000 1150000\n\t\t333000 1100000\n\t\t200000 1100000\n\u003e\n since in step_wise.c, 0 mean highest frequency",
+      "revId": "4dff88a8e569e2b7c0a35738f292be41ca080959",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
