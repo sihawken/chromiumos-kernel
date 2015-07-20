@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "981672ff_fa28e1bf",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8173-oak.dtsi",
+        "patchSetId": 40
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2015-07-20T07:10:57Z",
+      "side": 1,
+      "message": "For this one I think it\u0027s ok to keep \"0\" (instead of GPIO_ACTIVE_HIGH), it looks like the fixed regulator device tree entry has strange semantics...",
+      "revId": "017e8a2710f6238d81a56bec1bcc57f3c7e4f878",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "98abd2ef_4c117f07",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8173-oak.dtsi",
+        "patchSetId": 40
+      },
+      "lineNbr": 226,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2015-07-20T07:10:57Z",
+      "side": 1,
+      "message": "GPIO_ACTIVE_HIGH instead of hard-coding 0.",
+      "revId": "017e8a2710f6238d81a56bec1bcc57f3c7e4f878",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
