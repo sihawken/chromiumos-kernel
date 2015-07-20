@@ -16,6 +16,24 @@
       "revId": "4dff88a8e569e2b7c0a35738f292be41ca080959",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d81c6a21_dc61a533",
+        "filename": "arch/arm/boot/dts/rk3288-veyron-lpddr.dtsi",
+        "patchSetId": 2
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2015-07-20T16:49:15Z",
+      "side": 1,
+      "message": "It doesn\u0027t matter terribly I think.  This stuff is all parsed by code that should work with either direction.",
+      "parentUuid": "18860297_6079b2a3",
+      "revId": "4dff88a8e569e2b7c0a35738f292be41ca080959",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
