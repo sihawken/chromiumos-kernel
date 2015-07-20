@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "387f464e_c48530e5",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2015-07-20T18:11:41Z",
+      "side": 1,
+      "message": "Did you confirm the power savings?",
+      "revId": "43c1d6deb586bfbc0659cb92bda3ea4c54d332c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
