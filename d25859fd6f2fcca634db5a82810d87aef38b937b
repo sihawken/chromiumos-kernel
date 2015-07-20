@@ -22,6 +22,30 @@
       "revId": "d25859fd6f2fcca634db5a82810d87aef38b937b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "78f8defa_cab39b3a",
+        "filename": "arch/arm/boot/dts/rk3288-rialto-rev0.dts",
+        "patchSetId": 1
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1124309
+      },
+      "writtenOn": "2015-07-20T17:43:26Z",
+      "side": 1,
+      "message": "Jason, can you cherry pick this change and give it a try?",
+      "parentUuid": "f8612ebc_77017039",
+      "range": {
+        "startLine": 125,
+        "startChar": 10,
+        "endLine": 125,
+        "endChar": 11
+      },
+      "revId": "d25859fd6f2fcca634db5a82810d87aef38b937b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
