@@ -69,6 +69,30 @@
       "revId": "16d0e13e24efefe33282a5dd60d8f368a75fd54b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d8caaadd_46f8323f",
+        "filename": "drivers/clk/tegra/clk-pll.c",
+        "patchSetId": 16
+      },
+      "lineNbr": 2059,
+      "author": {
+        "id": 1000335
+      },
+      "writtenOn": "2015-07-20T02:31:04Z",
+      "side": 1,
+      "message": "Sorry, some mistake happened when integrating the t124/132 code with t210. The old one is correct. Will fix.",
+      "parentUuid": "386e667b_6f616507",
+      "range": {
+        "startLine": 2057,
+        "startChar": 0,
+        "endLine": 2059,
+        "endChar": 71
+      },
+      "revId": "16d0e13e24efefe33282a5dd60d8f368a75fd54b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
