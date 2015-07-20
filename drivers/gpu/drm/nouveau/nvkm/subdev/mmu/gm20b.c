@@ -89,7 +89,7 @@ gm20b_mmu_ctor(struct nvkm_object *parent, struct nvkm_object *engine,
 
 	priv = (void *)*pobject;
 	priv->base.storage_type_map = gm20b_pte_storage_type_map;
-	priv->base.map_sg = gm20b_vm_map_sg;
+	//priv->base.map_sg = gm20b_vm_map_sg;
 
 	return 0;
 }
