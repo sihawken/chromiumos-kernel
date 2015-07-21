@@ -1517,6 +1517,7 @@ static int gm20b_init_pmu_setup_hw1(struct nvkm_pmu *ppmu,
 	int err, i;
 	struct pmu_cmdline_args_v1 args;
 
+	pmu->perfmon_sampling_enabled = true;
 	pmu->mutex_cnt = MUTEX_CNT;
 	pmu->mutex = kzalloc(pmu->mutex_cnt *
 				sizeof(struct pmu_mutex), GFP_KERNEL);
