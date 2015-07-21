@@ -21,6 +21,7 @@
 #include <linux/host1x.h>
 #include <linux/module.h>
 #include <linux/platform_device.h>
+#include <linux/pm_runtime.h>
 #include <linux/reset.h>
 #include <soc/tegra/pmc.h>
 #include <linux/iommu.h>
@@ -175,6 +176,9 @@ static int nvjpg_open_channel(struct tegra_drm_client *client,
 	struct nvjpg *nvjpg = to_nvjpg(client);
 	int err;
 
+	pm_runtime_mark_last_busy(nvjpg->dev);
+	pm_runtime_forbid(nvjpg->dev);
+
 	err = falcon_boot(&nvjpg->falcon, nvjpg->config->ucode_name);
 	if (err)
 		return err;
@@ -188,11 +192,16 @@ static int nvjpg_open_channel(struct tegra_drm_client *client,
 
 static void nvjpg_close_channel(struct tegra_drm_context *context)
 {
+	struct nvjpg *nvjpg = to_nvjpg(context->client);
+
 	if (!context->channel)
 		return;
 
 	host1x_channel_put(context->channel);
 	context->channel = NULL;
+
+	pm_runtime_mark_last_busy(nvjpg->dev);
+	pm_runtime_allow(nvjpg->dev);
 }
 
 static int nvjpg_is_addr_reg(struct device *dev, u32 class, u32 offset)
@@ -340,6 +349,14 @@ static int nvjpg_probe(struct platform_device *pdev)
 		goto error_nvjpg_power_off;
 	}
 
+	pm_runtime_use_autosuspend(dev);
+	pm_runtime_set_autosuspend_delay(dev, 5000);
+	pm_runtime_set_active(dev);
+	pm_runtime_allow(dev);
+	pm_runtime_mark_last_busy(dev);
+	pm_runtime_put(dev);
+	pm_runtime_enable(dev);
+
 	dev_info(&pdev->dev, "initialized");
 
 	return 0;
@@ -368,10 +385,29 @@ static int nvjpg_remove(struct platform_device *pdev)
 	return err;
 }
 
+#ifdef CONFIG_PM_RUNTIME
+static int nvjpg_runtime_suspend(struct device *dev)
+{
+	dev_info(dev, "%s\n", __func__);
+	return nvjpg_power_off(dev);
+}
+
+static int nvjpg_runtime_resume(struct device *dev)
+{
+	dev_info(dev, "%s\n", __func__);
+	return nvjpg_power_on(dev);
+}
+#endif
+
+static const struct dev_pm_ops nvjpg_pm_ops = {
+	SET_RUNTIME_PM_OPS(nvjpg_runtime_suspend, nvjpg_runtime_resume, NULL)
+};
+
 struct platform_driver tegra_nvjpg_driver = {
 	.driver = {
 		.name = "tegra-nvjpg",
 		.of_match_table = nvjpg_match,
+		.pm = &nvjpg_pm_ops,
 	},
 	.probe = nvjpg_probe,
 	.remove = nvjpg_remove,
