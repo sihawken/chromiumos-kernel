@@ -794,9 +794,6 @@ static u32 ddr_update_mr(u32 ch)
 		ddr_send_command(ch, cs, MRS_CMD,
 				 lpddr2_ma(0x2) |
 				 lpddr2_op((p_phy_timing->mr[2])));
-		ddr_send_command(ch, cs, MRS_CMD,
-				 lpddr2_ma(0x3) |
-				 lpddr2_op((p_phy_timing->mr[3])));
 		if (ddr_ch[ch].mem_type == LPDDR3) {
 			ddr_send_command(ch, cs, MRS_CMD,
 					 lpddr2_ma(11) |
