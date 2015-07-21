@@ -18,9 +18,9 @@
 #include <drm/drm_crtc_helper.h>
 #include <linux/of_platform.h>
 #include <linux/component.h>
-#include <linux/mtk-smi.h>
 #include <linux/pm_runtime.h>
 #include <linux/dma-iommu.h>
+#include <soc/mediatek/smi.h>
 #include <drm/mediatek_drm.h>
 
 #include "mediatek_drm_ddp.h"
