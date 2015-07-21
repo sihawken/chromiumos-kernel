@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2d8e26f0_e01bc2a7",
+        "filename": "arch/arm/boot/dts/rk3288-mickey-thermal.dtsi",
+        "patchSetId": 3
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1113139
+      },
+      "writtenOn": "2015-07-21T10:13:30Z",
+      "side": 1,
+      "message": "i think we should throttle the ddr frequency to 433M, if not it will vary between 533Mhz and 433Mhz, since the temperature we get alway change",
+      "revId": "a3fd73073420b66171b96d50995718dfaf2fec9d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
