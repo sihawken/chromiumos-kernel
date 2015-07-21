@@ -70,6 +70,30 @@
       "revId": "d25859fd6f2fcca634db5a82810d87aef38b937b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8d2e328f_eb1bb1a7",
+        "filename": "arch/arm/boot/dts/rk3288-rialto-rev0.dts",
+        "patchSetId": 1
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1121105
+      },
+      "writtenOn": "2015-07-21T04:31:42Z",
+      "side": 1,
+      "message": "OK, I see. As the issue #18 Daniel\u0027s reply.\nI think we need enable the GPU to solve that. but we can limit the gpu frequency.",
+      "parentUuid": "9847523e_0cf117df",
+      "range": {
+        "startLine": 125,
+        "startChar": 10,
+        "endLine": 125,
+        "endChar": 11
+      },
+      "revId": "d25859fd6f2fcca634db5a82810d87aef38b937b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
