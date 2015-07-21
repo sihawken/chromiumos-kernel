@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6d6d7eec_bd2c0b99",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1113904
+      },
+      "writtenOn": "2015-07-21T21:22:40Z",
+      "side": 1,
+      "message": "You should have this as 2 separate patches, there\u0027s rather unrelated.",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 8,
+        "endChar": 15
+      },
+      "revId": "90a1cb80c521aa406117ca1b72944a822321e4c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ada13660_bfddd3db",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1113904
+      },
+      "writtenOn": "2015-07-21T21:22:40Z",
+      "side": 1,
+      "message": "This line usually explains how you can check if you have this patch or not. If the RunIn tests worked before this patch then it\u0027s not a good thing to put as the TEST\u003d line.",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 15,
+        "endChar": 33
+      },
+      "revId": "90a1cb80c521aa406117ca1b72944a822321e4c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b83896b1_c764429e",
+        "filename": "arch/arm/boot/dts/rk3288-rialto-rev0.dts",
+        "patchSetId": 2
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1113904
+      },
+      "writtenOn": "2015-07-21T21:22:40Z",
+      "side": 1,
+      "message": "MHz",
+      "range": {
+        "startLine": 125,
+        "startChar": 22,
+        "endLine": 125,
+        "endChar": 23
+      },
+      "revId": "90a1cb80c521aa406117ca1b72944a822321e4c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d83d4aa0_4836a3ef",
+        "filename": "arch/arm/boot/dts/rk3288-rialto-rev0.dts",
+        "patchSetId": 2
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1113904
+      },
+      "writtenOn": "2015-07-21T21:22:40Z",
+      "side": 1,
+      "message": "above",
+      "range": {
+        "startLine": 125,
+        "startChar": 13,
+        "endLine": 125,
+        "endChar": 18
+      },
+      "revId": "90a1cb80c521aa406117ca1b72944a822321e4c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
