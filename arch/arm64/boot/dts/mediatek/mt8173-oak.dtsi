@@ -176,11 +176,6 @@
 	};
 };
 
-&gpu {
-	mfgsys-power-supply = <&mt6397_vgpu_reg>;
-	status = "okay";
-};
-
 &hdmi0 {
 	flt_n_5v-gpios = <&pio 42 GPIO_ACTIVE_HIGH>;  /* flt_n_5v */
 	status = "okay";

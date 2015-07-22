@@ -59,10 +59,21 @@
 				regulator-min-microamp	= <2000000>;
 				regulator-max-microamp	= <3000000>;
 				regulator-ramp-delay = <10000>;
-				regulator-always-on;
 			};
 		};
 	};
+};
+
+&gpu {
+	mfgsys-power-supply = <&da9211_vgpu_reg>;
+	operating-points = <
+		253500 1000000
+		299000 1000000
+		396500 1000000
+		455000 1000000
+		494000 1130000
+	>;
+	status = "okay";
 };
 
 &mt6311 {
