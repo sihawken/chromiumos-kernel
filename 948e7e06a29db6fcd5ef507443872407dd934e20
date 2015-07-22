@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "6d849ecc_22cd2e2d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1127814
+      },
+      "writtenOn": "2015-07-22T06:37:16Z",
+      "side": 1,
+      "message": "changed",
+      "parentUuid": "787a9e34_91ab9c92",
+      "revId": "948e7e06a29db6fcd5ef507443872407dd934e20",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "98e3d21e_8c2de7ce",
         "filename": "drivers/gpu/drm/nouveau/nvkm/engine/gr/gf100.c",
         "patchSetId": 1
@@ -30,6 +48,24 @@
       "writtenOn": "2015-07-15T06:10:30Z",
       "side": 1,
       "message": "Coding style: Braces should be consistent among all if branches.",
+      "revId": "948e7e06a29db6fcd5ef507443872407dd934e20",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "78429e31_9fdc4357",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/engine/gr/gf100.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1292,
+      "author": {
+        "id": 1127814
+      },
+      "writtenOn": "2015-07-22T06:37:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "98e3d21e_8c2de7ce",
       "revId": "948e7e06a29db6fcd5ef507443872407dd934e20",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "185442e3_cafb6770",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/engine/gr/gf100.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1326,
+      "author": {
+        "id": 1127814
+      },
+      "writtenOn": "2015-07-22T06:37:16Z",
+      "side": 1,
+      "message": "agreed",
+      "parentUuid": "78de1e5c_2b1db993",
+      "revId": "948e7e06a29db6fcd5ef507443872407dd934e20",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3812e6d8_e9fb3589",
         "filename": "drivers/gpu/drm/nouveau/nvkm/engine/gr/gf100.c",
         "patchSetId": 1
@@ -64,6 +118,24 @@
       "writtenOn": "2015-07-15T06:10:30Z",
       "side": 1,
       "message": "Is the else block necessary? Could the call be moved after the if?",
+      "revId": "948e7e06a29db6fcd5ef507443872407dd934e20",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8d471267_c3a69609",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/engine/gr/gf100.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1336,
+      "author": {
+        "id": 1127814
+      },
+      "writtenOn": "2015-07-22T06:37:16Z",
+      "side": 1,
+      "message": "agreed",
+      "parentUuid": "3812e6d8_e9fb3589",
       "revId": "948e7e06a29db6fcd5ef507443872407dd934e20",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -87,6 +159,24 @@
     },
     {
       "key": {
+        "uuid": "383666c8_387c5594",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/engine/gr/gf100.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1345,
+      "author": {
+        "id": 1127814
+      },
+      "writtenOn": "2015-07-22T06:37:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "78de1e5c_0b1afd9b",
+      "revId": "948e7e06a29db6fcd5ef507443872407dd934e20",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3812e6d8_c900710e",
         "filename": "drivers/gpu/drm/nouveau/nvkm/engine/gr/gf100.c",
         "patchSetId": 1
@@ -98,6 +188,24 @@
       "writtenOn": "2015-07-15T06:10:30Z",
       "side": 1,
       "message": "Is this new code suitable for all gf100 GPUs, as the location would suggest?",
+      "revId": "948e7e06a29db6fcd5ef507443872407dd934e20",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "cd4d8a87_e57ab630",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/engine/gr/gf100.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1426,
+      "author": {
+        "id": 1127814
+      },
+      "writtenOn": "2015-07-22T06:37:16Z",
+      "side": 1,
+      "message": "earlier this change got merged in secure boot patch, i am reverting that, it should not impact.",
+      "parentUuid": "3812e6d8_c900710e",
       "revId": "948e7e06a29db6fcd5ef507443872407dd934e20",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -121,6 +229,24 @@
     },
     {
       "key": {
+        "uuid": "185442e3_8ae23fc1",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/engine/gr/gf100.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1663,
+      "author": {
+        "id": 1127814
+      },
+      "writtenOn": "2015-07-22T06:37:16Z",
+      "side": 1,
+      "message": "agree",
+      "parentUuid": "1809a2af_a8f09b8d",
+      "revId": "948e7e06a29db6fcd5ef507443872407dd934e20",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1e542ae3_100844dd",
         "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/pmu/gk20a.c",
         "patchSetId": 1
@@ -132,6 +258,24 @@
       "writtenOn": "2015-06-26T10:07:00Z",
       "side": 1,
       "message": "I would suggest to move init acr messaging function to be moved here.",
+      "revId": "948e7e06a29db6fcd5ef507443872407dd934e20",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ed808ec6_599627a6",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/pmu/gk20a.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1644,
+      "author": {
+        "id": 1127814
+      },
+      "writtenOn": "2015-07-22T06:37:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1e542ae3_100844dd",
       "revId": "948e7e06a29db6fcd5ef507443872407dd934e20",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -155,6 +299,24 @@
     },
     {
       "key": {
+        "uuid": "cdc02a18_536dbca9",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/pmu/gk20a.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1127814
+      },
+      "writtenOn": "2015-07-22T06:37:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "78de1e5c_cb54f527",
+      "revId": "948e7e06a29db6fcd5ef507443872407dd934e20",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "580f9ab1_8a2dcbce",
         "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/pmu/gk20a.h",
         "patchSetId": 1
@@ -166,6 +328,24 @@
       "writtenOn": "2015-07-15T06:10:30Z",
       "side": 1,
       "message": "Please add kerneldoc-style documentation for all new structs defined in headers.",
+      "revId": "948e7e06a29db6fcd5ef507443872407dd934e20",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "cdc02a18_b390a021",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/pmu/gk20a.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 219,
+      "author": {
+        "id": 1127814
+      },
+      "writtenOn": "2015-07-22T06:37:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "580f9ab1_8a2dcbce",
       "revId": "948e7e06a29db6fcd5ef507443872407dd934e20",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -189,6 +369,24 @@
     },
     {
       "key": {
+        "uuid": "4dd51ace_bdcceacd",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/pmu/gk20a.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 231,
+      "author": {
+        "id": 1127814
+      },
+      "writtenOn": "2015-07-22T06:37:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1809a2af_28e5cbca",
+      "revId": "948e7e06a29db6fcd5ef507443872407dd934e20",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "98e3d21e_ac59c35d",
         "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/pmu/gk20a.h",
         "patchSetId": 1
@@ -200,6 +398,24 @@
       "writtenOn": "2015-07-15T06:10:30Z",
       "side": 1,
       "message": "whataverynicenamewehavehere ;)",
+      "revId": "948e7e06a29db6fcd5ef507443872407dd934e20",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8d7552bb_19618b03",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/pmu/gk20a.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 618,
+      "author": {
+        "id": 1127814
+      },
+      "writtenOn": "2015-07-22T06:37:16Z",
+      "side": 1,
+      "message": "fixed :)",
+      "parentUuid": "98e3d21e_ac59c35d",
       "revId": "948e7e06a29db6fcd5ef507443872407dd934e20",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -223,6 +439,24 @@
     },
     {
       "key": {
+        "uuid": "0ddfa2f3_d22be231",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/pmu/gm20b.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1846,
+      "author": {
+        "id": 1127814
+      },
+      "writtenOn": "2015-07-22T06:37:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1809a2af_88f5d77d",
+      "revId": "948e7e06a29db6fcd5ef507443872407dd934e20",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "98e3d21e_2c1dd393",
         "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/pmu/gm20b.c",
         "patchSetId": 1
@@ -234,6 +468,24 @@
       "writtenOn": "2015-07-15T06:10:30Z",
       "side": 1,
       "message": "Please indent with tabs.",
+      "revId": "948e7e06a29db6fcd5ef507443872407dd934e20",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ad7a16a8_5dc92f51",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/pmu/gm20b.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1849,
+      "author": {
+        "id": 1127814
+      },
+      "writtenOn": "2015-07-22T06:37:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "98e3d21e_2c1dd393",
       "revId": "948e7e06a29db6fcd5ef507443872407dd934e20",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -257,6 +509,24 @@
     },
     {
       "key": {
+        "uuid": "6dd2dee8_5554bed3",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/pmu/gm20b.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1852,
+      "author": {
+        "id": 1127814
+      },
+      "writtenOn": "2015-07-22T06:37:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "98e3d21e_0c1a179c",
+      "revId": "948e7e06a29db6fcd5ef507443872407dd934e20",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "98e3d21e_ec4fcb92",
         "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/pmu/gm20b.c",
         "patchSetId": 1
@@ -268,6 +538,24 @@
       "writtenOn": "2015-07-15T06:10:30Z",
       "side": 1,
       "message": "nit: Blank line here would be nice.",
+      "revId": "948e7e06a29db6fcd5ef507443872407dd934e20",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "cdc02a18_73055884",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/pmu/gm20b.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1853,
+      "author": {
+        "id": 1127814
+      },
+      "writtenOn": "2015-07-22T06:37:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "98e3d21e_ec4fcb92",
       "revId": "948e7e06a29db6fcd5ef507443872407dd934e20",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
