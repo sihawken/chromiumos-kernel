@@ -1145,6 +1145,7 @@ static bool vop_crtc_mode_fixup(struct drm_crtc *crtc,
 				struct drm_display_mode *adjusted_mode)
 {
 	if (adjusted_mode->htotal == 0 || adjusted_mode->vtotal == 0 ||
+	    (adjusted_mode->htotal > 3840 && adjusted_mode->htotal > 2160) ||
 	    (adjusted_mode->flags & DRM_MODE_FLAG_INTERLACE))
 		return false;
 
