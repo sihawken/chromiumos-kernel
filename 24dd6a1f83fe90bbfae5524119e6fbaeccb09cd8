@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "cdc02a18_16af229b",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/pmu/gk20a.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-07-22T08:42:26Z",
+      "side": 1,
+      "message": "Please see Documentation/kernel-doc-nano-HOWTO.txt for kernel doc syntax.",
+      "revId": "24dd6a1f83fe90bbfae5524119e6fbaeccb09cd8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "cd7bcaab_9ed6e16d",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/pmu/gm20b.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1935,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-07-22T08:42:26Z",
+      "side": 1,
+      "message": "What context is this function called in? Do we need to busy wait? If the context is not atomic, please implement a properly synchronized wait using a completion and wait_for_completion_timeout().",
+      "revId": "24dd6a1f83fe90bbfae5524119e6fbaeccb09cd8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "cd7bcaab_bed39d7c",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/pmu/gm20b.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1952,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-07-22T08:42:26Z",
+      "side": 1,
+      "message": "Similarly here.",
+      "revId": "24dd6a1f83fe90bbfae5524119e6fbaeccb09cd8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
