@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "8d7552bb_42214ca1",
+        "filename": "drivers/char/tpm/tpm.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 426,
+      "author": {
+        "id": 1000028
+      },
+      "writtenOn": "2015-07-22T20:35:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8d7552bb_a70e32ec",
+      "range": {
+        "startLine": 420,
+        "startChar": 0,
+        "endLine": 426,
+        "endChar": 5
+      },
+      "revId": "b44e4121eae67202d99fc9c53e7c1ef4065b6377",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8d7552bb_474dde12",
         "filename": "drivers/char/tpm/tpm.c",
         "patchSetId": 7
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "6dd2dee8_9b4b377d",
+        "filename": "drivers/char/tpm/tpm.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 437,
+      "author": {
+        "id": 1000028
+      },
+      "writtenOn": "2015-07-22T20:35:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8d7552bb_474dde12",
+      "range": {
+        "startLine": 434,
+        "startChar": 0,
+        "endLine": 437,
+        "endChar": 41
+      },
+      "revId": "b44e4121eae67202d99fc9c53e7c1ef4065b6377",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "cdc02a18_5c67099b",
         "filename": "drivers/char/tpm/tpm.c",
         "patchSetId": 7
@@ -59,6 +107,24 @@
       "writtenOn": "2015-07-22T19:04:48Z",
       "side": 1,
       "message": "cancel_delayed_work_sync()?",
+      "revId": "b44e4121eae67202d99fc9c53e7c1ef4065b6377",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2ddc66fc_4453aee9",
+        "filename": "drivers/char/tpm/tpm.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 1527,
+      "author": {
+        "id": 1000028
+      },
+      "writtenOn": "2015-07-22T20:35:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cdc02a18_5c67099b",
       "revId": "b44e4121eae67202d99fc9c53e7c1ef4065b6377",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
