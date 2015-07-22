@@ -111,6 +111,10 @@ nouveau_gem_object_delete(void *data)
 	struct nvkm_vma *vma = data;
 	nvkm_vm_unmap(vma);
 	nvkm_vm_put(vma);
+	if (vma->as) {
+		vma->as->unmap_pending--;
+		wake_up_interruptible(&vma->as->unmap_wq);
+	}
 	kfree(vma);
 }
 
@@ -156,6 +160,10 @@ static void gem_unmap_work(struct work_struct *__work)
 		if (mapped)
 			nvkm_vm_unmap(vma);
 		nvkm_vm_put(vma);
+		if (vma->as) {
+			vma->as->unmap_pending--;
+			wake_up_interruptible(&vma->as->unmap_wq);
+		}
 		kfree(vma);
 	}
 
@@ -186,6 +194,9 @@ nouveau_gem_object_unmap(struct nouveau_bo *nvbo, struct nvkm_vma *vma)
 	INIT_WORK(&del_work->work, gem_unmap_work);
 	del_work->vma = vma;
 	del_work->nvbo = nvbo;
+
+	if (vma->as)
+		vma->as->unmap_pending++;
 
 	queue_work(drm->gem_unmap_wq, &del_work->work);
 }
