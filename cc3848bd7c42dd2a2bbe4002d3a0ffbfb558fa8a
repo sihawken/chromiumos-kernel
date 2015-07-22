@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4dd51ace_dfed1d2e",
+        "filename": "drivers/watchdog/tegra_wdt.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 279,
+      "author": {
+        "id": 1000298
+      },
+      "writtenOn": "2015-07-22T22:55:08Z",
+      "side": 1,
+      "message": "So, if the tegra210\u0027s timer is compatible with tegra30, you should make a change in the tegra210.dtsi instead to add \"nvidia,tegra30-timer\" to the compatible property instead of adding another one here.\n\nYou\u0027d only add another distinct entry if tegra210 timer support requires differences in the driver, which appears not to be the case.",
+      "range": {
+        "startLine": 279,
+        "startChar": 1,
+        "endLine": 279,
+        "endChar": 44
+      },
+      "revId": "cc3848bd7c42dd2a2bbe4002d3a0ffbfb558fa8a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
