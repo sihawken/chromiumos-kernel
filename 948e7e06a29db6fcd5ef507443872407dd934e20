@@ -585,6 +585,30 @@
     },
     {
       "key": {
+        "uuid": "ad7a16a8_fde03bb6",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/pmu/gm20b.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1869,
+      "author": {
+        "id": 1127814
+      },
+      "writtenOn": "2015-07-22T06:39:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7e6d26b3_561b92a2",
+      "range": {
+        "startLine": 1869,
+        "startChar": 0,
+        "endLine": 1869,
+        "endChar": 1
+      },
+      "revId": "948e7e06a29db6fcd5ef507443872407dd934e20",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "580f9ab1_aa288fbe",
         "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/pmu/gm20b.c",
         "patchSetId": 1
@@ -602,6 +626,24 @@
     },
     {
       "key": {
+        "uuid": "ad7a16a8_9ddd8705",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/pmu/gm20b.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1882,
+      "author": {
+        "id": 1127814
+      },
+      "writtenOn": "2015-07-22T06:39:06Z",
+      "side": 1,
+      "message": "handled.\nWE will return a EAGAIN in this case.",
+      "parentUuid": "580f9ab1_aa288fbe",
+      "revId": "948e7e06a29db6fcd5ef507443872407dd934e20",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5e4a2243_98de1d4f",
         "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/pmu/gm20b.c",
         "patchSetId": 1
@@ -613,6 +655,30 @@
       "writtenOn": "2015-06-26T10:07:00Z",
       "side": 1,
       "message": "Please add code to return error if PMU responded with error",
+      "range": {
+        "startLine": 1915,
+        "startChar": 0,
+        "endLine": 1915,
+        "endChar": 1
+      },
+      "revId": "948e7e06a29db6fcd5ef507443872407dd934e20",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "cdc02a18_f36dc826",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/pmu/gm20b.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1915,
+      "author": {
+        "id": 1127814
+      },
+      "writtenOn": "2015-07-22T06:39:06Z",
+      "side": 1,
+      "message": "added :)",
+      "parentUuid": "5e4a2243_98de1d4f",
       "range": {
         "startLine": 1915,
         "startChar": 0,
