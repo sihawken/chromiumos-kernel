@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2ddc66fc_ea35cbe0",
+        "filename": "drivers/devfreq/rockchip/rk3288_dmc.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 510,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2015-07-23T00:18:03Z",
+      "side": 1,
+      "message": "Just use thermal_of_cooling_device_register() directly.  We get so little with devfreq_cooling_register() that trying to fix the GPU/memory controller confusion is just not worth it.",
+      "revId": "8d43485a1394b3276a5990002d412d6419c9621e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
