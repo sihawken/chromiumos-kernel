@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "cd7bcaab_d79f5769",
+        "filename": "drivers/iommu/mtk_iommu.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 210,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-07-23T13:21:05Z",
+      "side": 1,
+      "message": "If you are brave, you can try reading this thread:\n http://thread.gmane.org/gmane.linux.ports.arm.kernel/117626/focus\u003d118765\n\nreadl() inserts a memory barrier immediately after reading the register.  This guarantees that the register is read before any following (normal) memory accesses.\n\nSince we do not care here if our registers are read before any later memory transactions, readl_relaxed() is correct.",
+      "parentUuid": "8d7552bb_9c058487",
+      "revId": "9bd21165409237f24c91d266c4e04a039004c7a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0ddfa2f3_e9a87910",
         "filename": "drivers/iommu/mtk_iommu.c",
         "patchSetId": 2
@@ -30,6 +48,24 @@
       "writtenOn": "2015-07-23T08:51:47Z",
       "side": 1,
       "message": "Here regval is normal buffer, I also use writel.",
+      "revId": "9bd21165409237f24c91d266c4e04a039004c7a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6dfe5e71_f54b527b",
+        "filename": "drivers/iommu/mtk_iommu.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 311,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-07-23T13:21:05Z",
+      "side": 1,
+      "message": "writel() includes a memory barrier before the write.  This ensures that all previous memory transactions are complete before the register write.\n\nWe do not care if all previous accesses memory accesses are complete before any of these register writes.  So, we can just use writel_relaxed() for all of them.",
+      "parentUuid": "0ddfa2f3_e9a87910",
       "revId": "9bd21165409237f24c91d266c4e04a039004c7a8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
