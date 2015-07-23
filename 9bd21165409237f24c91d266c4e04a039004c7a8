@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8d7552bb_9c058487",
+        "filename": "drivers/iommu/mtk_iommu.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 210,
+      "author": {
+        "id": 1130087
+      },
+      "writtenOn": "2015-07-23T08:51:47Z",
+      "side": 1,
+      "message": "According Will\u0027s suggestion today[1]. I should change from writel to writel_relaxed.\n\nso I change in this version. It test ok while local test.\nbut I don\u0027t know *_relaxed enough,so I would like to send for your confirm.\n\nThanks very much.\n\n[1]:http://lists.linuxfoundation.org/pipermail/iommu/2015-July/013690.html",
+      "revId": "9bd21165409237f24c91d266c4e04a039004c7a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0ddfa2f3_e9a87910",
+        "filename": "drivers/iommu/mtk_iommu.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 311,
+      "author": {
+        "id": 1130087
+      },
+      "writtenOn": "2015-07-23T08:51:47Z",
+      "side": 1,
+      "message": "Here regval is normal buffer, I also use writel.",
+      "revId": "9bd21165409237f24c91d266c4e04a039004c7a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
