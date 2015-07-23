@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8d7552bb_3c1550ce",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-07-23T07:13:36Z",
+      "side": 1,
+      "message": "BACKPORT:\n\nWe use \"BACKPORT\" for upstream patches that need significant modifications like this.",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 8
+      },
+      "revId": "65ea511edb166fa3830d5917d28a9ae8c283aade",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "edc5ee24_78644e3e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-07-23T07:13:36Z",
+      "side": 1,
+      "message": "nit, we usually format the fixup comment like this:\n\n [yong.wu: chromeos-3.18 {has/is missing} commit [1] which causes conflict @domain_init and domain_alloc.\n    [1] commit XXXXXXXXX\n    {commit message}\n ]",
+      "revId": "65ea511edb166fa3830d5917d28a9ae8c283aade",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "cd7bcaab_7701a340",
+        "filename": "drivers/iommu/iommu.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-07-23T07:13:36Z",
+      "side": 1,
+      "message": "Please don\u0027t make source code executable.  \n\ncheckpatch.pl (run during repo upload) should be yelling at you about this :-).",
+      "revId": "65ea511edb166fa3830d5917d28a9ae8c283aade",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
