@@ -33,6 +33,7 @@
 #define RT286_HP_OUT					0x21
 #define RT286_MIXER_IN1					0x22
 #define RT286_MIXER_IN2					0x23
+#define RT286_WIND_FILTER_CTRL				0x46
 
 #define RT286_SET_PIN_SFT				6
 #define RT286_SET_PIN_ENABLE				0x40

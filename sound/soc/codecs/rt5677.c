@@ -15,12 +15,13 @@
 #include <linux/init.h>
 #include <linux/delay.h>
 #include <linux/pm.h>
+#include <linux/of_gpio.h>
 #include <linux/regmap.h>
 #include <linux/i2c.h>
 #include <linux/platform_device.h>
 #include <linux/spi/spi.h>
 #include <linux/firmware.h>
-#include <linux/property.h>
+#include <linux/gpio.h>
 #include <sound/core.h>
 #include <sound/pcm.h>
 #include <sound/pcm_params.h>
@@ -61,9 +62,6 @@ static const struct reg_default init_list[] = {
 	{RT5677_PR_BASE + 0x1e,	0x0000},
 	{RT5677_PR_BASE + 0x12,	0x0eaa},
 	{RT5677_PR_BASE + 0x14,	0x018a},
-	{RT5677_PR_BASE + 0x15,	0x0490},
-	{RT5677_PR_BASE + 0x38,	0x0f71},
-	{RT5677_PR_BASE + 0x39,	0x0f71},
 };
 #define RT5677_INIT_REG_LEN ARRAY_SIZE(init_list)
 
@@ -916,7 +914,7 @@ static int set_dmic_clk(struct snd_soc_dapm_widget *w,
 {
 	struct snd_soc_codec *codec = snd_soc_dapm_to_codec(w->dapm);
 	struct rt5677_priv *rt5677 = snd_soc_codec_get_drvdata(codec);
-	int idx = rl6231_calc_dmic_clk(rt5677->lrck[RT5677_AIF1] << 8);
+	int idx = rl6231_calc_dmic_clk(rt5677->sysclk);
 
 	if (idx < 0)
 		dev_err(codec->dev, "Failed to set DMIC clock\n");
@@ -1032,268 +1030,6 @@ static int can_use_asrc(struct snd_soc_dapm_widget *source,
 
 	if (rt5677->sysclk > rt5677->lrck[RT5677_AIF1] * 384)
 		return 1;
-
-	return 0;
-}
-
-/**
- * rt5677_sel_asrc_clk_src - select ASRC clock source for a set of filters
- * @codec: SoC audio codec device.
- * @filter_mask: mask of filters.
- * @clk_src: clock source
- *
- * The ASRC function is for asynchronous MCLK and LRCK. Also, since RT5677 can
- * only support standard 32fs or 64fs i2s format, ASRC should be enabled to
- * support special i2s clock format such as Intel's 100fs(100 * sampling rate).
- * ASRC function will track i2s clock and generate a corresponding system clock
- * for codec. This function provides an API to select the clock source for a
- * set of filters specified by the mask. And the codec driver will turn on ASRC
- * for these filters if ASRC is selected as their clock source.
- */
-int rt5677_sel_asrc_clk_src(struct snd_soc_codec *codec,
-		unsigned int filter_mask, unsigned int clk_src)
-{
-	struct rt5677_priv *rt5677 = snd_soc_codec_get_drvdata(codec);
-	unsigned int asrc3_mask = 0, asrc3_value = 0;
-	unsigned int asrc4_mask = 0, asrc4_value = 0;
-	unsigned int asrc5_mask = 0, asrc5_value = 0;
-	unsigned int asrc6_mask = 0, asrc6_value = 0;
-	unsigned int asrc7_mask = 0, asrc7_value = 0;
-	unsigned int asrc8_mask = 0, asrc8_value = 0;
-
-	switch (clk_src) {
-	case RT5677_CLK_SEL_SYS:
-	case RT5677_CLK_SEL_I2S1_ASRC:
-	case RT5677_CLK_SEL_I2S2_ASRC:
-	case RT5677_CLK_SEL_I2S3_ASRC:
-	case RT5677_CLK_SEL_I2S4_ASRC:
-	case RT5677_CLK_SEL_I2S5_ASRC:
-	case RT5677_CLK_SEL_I2S6_ASRC:
-	case RT5677_CLK_SEL_SYS2:
-	case RT5677_CLK_SEL_SYS3:
-	case RT5677_CLK_SEL_SYS4:
-	case RT5677_CLK_SEL_SYS5:
-	case RT5677_CLK_SEL_SYS6:
-	case RT5677_CLK_SEL_SYS7:
-		break;
-
-	default:
-		return -EINVAL;
-	}
-
-	/* ASRC 3 */
-	if (filter_mask & RT5677_DA_STEREO_FILTER) {
-		asrc3_mask |= RT5677_DA_STO_CLK_SEL_MASK;
-		asrc3_value = (asrc3_value & ~RT5677_DA_STO_CLK_SEL_MASK)
-			| (clk_src << RT5677_DA_STO_CLK_SEL_SFT);
-	}
-
-	if (filter_mask & RT5677_DA_MONO2_L_FILTER) {
-		asrc3_mask |= RT5677_DA_MONO2L_CLK_SEL_MASK;
-		asrc3_value = (asrc3_value & ~RT5677_DA_MONO2L_CLK_SEL_MASK)
-			| (clk_src << RT5677_DA_MONO2L_CLK_SEL_SFT);
-	}
-
-	if (filter_mask & RT5677_DA_MONO2_R_FILTER) {
-		asrc3_mask |= RT5677_DA_MONO2R_CLK_SEL_MASK;
-		asrc3_value = (asrc3_value & ~RT5677_DA_MONO2R_CLK_SEL_MASK)
-			| (clk_src << RT5677_DA_MONO2R_CLK_SEL_SFT);
-	}
-
-	if (asrc3_mask)
-		regmap_update_bits(rt5677->regmap, RT5677_ASRC_3, asrc3_mask,
-			asrc3_value);
-
-	/* ASRC 4 */
-	if (filter_mask & RT5677_DA_MONO3_L_FILTER) {
-		asrc4_mask |= RT5677_DA_MONO3L_CLK_SEL_MASK;
-		asrc4_value = (asrc4_value & ~RT5677_DA_MONO3L_CLK_SEL_MASK)
-			| (clk_src << RT5677_DA_MONO3L_CLK_SEL_SFT);
-	}
-
-	if (filter_mask & RT5677_DA_MONO3_R_FILTER) {
-		asrc4_mask |= RT5677_DA_MONO3R_CLK_SEL_MASK;
-		asrc4_value = (asrc4_value & ~RT5677_DA_MONO3R_CLK_SEL_MASK)
-			| (clk_src << RT5677_DA_MONO3R_CLK_SEL_SFT);
-	}
-
-	if (filter_mask & RT5677_DA_MONO4_L_FILTER) {
-		asrc4_mask |= RT5677_DA_MONO4L_CLK_SEL_MASK;
-		asrc4_value = (asrc4_value & ~RT5677_DA_MONO4L_CLK_SEL_MASK)
-			| (clk_src << RT5677_DA_MONO4L_CLK_SEL_SFT);
-	}
-
-	if (filter_mask & RT5677_DA_MONO4_R_FILTER) {
-		asrc4_mask |= RT5677_DA_MONO4R_CLK_SEL_MASK;
-		asrc4_value = (asrc4_value & ~RT5677_DA_MONO4R_CLK_SEL_MASK)
-			| (clk_src << RT5677_DA_MONO4R_CLK_SEL_SFT);
-	}
-
-	if (asrc4_mask)
-		regmap_update_bits(rt5677->regmap, RT5677_ASRC_4, asrc4_mask,
-			asrc4_value);
-
-	/* ASRC 5 */
-	if (filter_mask & RT5677_AD_STEREO1_FILTER) {
-		asrc5_mask |= RT5677_AD_STO1_CLK_SEL_MASK;
-		asrc5_value = (asrc5_value & ~RT5677_AD_STO1_CLK_SEL_MASK)
-			| (clk_src << RT5677_AD_STO1_CLK_SEL_SFT);
-	}
-
-	if (filter_mask & RT5677_AD_STEREO2_FILTER) {
-		asrc5_mask |= RT5677_AD_STO2_CLK_SEL_MASK;
-		asrc5_value = (asrc5_value & ~RT5677_AD_STO2_CLK_SEL_MASK)
-			| (clk_src << RT5677_AD_STO2_CLK_SEL_SFT);
-	}
-
-	if (filter_mask & RT5677_AD_STEREO3_FILTER) {
-		asrc5_mask |= RT5677_AD_STO3_CLK_SEL_MASK;
-		asrc5_value = (asrc5_value & ~RT5677_AD_STO3_CLK_SEL_MASK)
-			| (clk_src << RT5677_AD_STO3_CLK_SEL_SFT);
-	}
-
-	if (filter_mask & RT5677_AD_STEREO4_FILTER) {
-		asrc5_mask |= RT5677_AD_STO4_CLK_SEL_MASK;
-		asrc5_value = (asrc5_value & ~RT5677_AD_STO4_CLK_SEL_MASK)
-			| (clk_src << RT5677_AD_STO4_CLK_SEL_SFT);
-	}
-
-	if (asrc5_mask)
-		regmap_update_bits(rt5677->regmap, RT5677_ASRC_5, asrc5_mask,
-			asrc5_value);
-
-	/* ASRC 6 */
-	if (filter_mask & RT5677_AD_MONO_L_FILTER) {
-		asrc6_mask |= RT5677_AD_MONOL_CLK_SEL_MASK;
-		asrc6_value = (asrc6_value & ~RT5677_AD_MONOL_CLK_SEL_MASK)
-			| (clk_src << RT5677_AD_MONOL_CLK_SEL_SFT);
-	}
-
-	if (filter_mask & RT5677_AD_MONO_R_FILTER) {
-		asrc6_mask |= RT5677_AD_MONOR_CLK_SEL_MASK;
-		asrc6_value = (asrc6_value & ~RT5677_AD_MONOR_CLK_SEL_MASK)
-			| (clk_src << RT5677_AD_MONOR_CLK_SEL_SFT);
-	}
-
-	if (asrc6_mask)
-		regmap_update_bits(rt5677->regmap, RT5677_ASRC_6, asrc6_mask,
-			asrc6_value);
-
-	/* ASRC 7 */
-	if (filter_mask & RT5677_DSP_OB_0_3_FILTER) {
-		asrc7_mask |= RT5677_DSP_OB_0_3_CLK_SEL_MASK;
-		asrc7_value = (asrc7_value & ~RT5677_DSP_OB_0_3_CLK_SEL_MASK)
-			| (clk_src << RT5677_DSP_OB_0_3_CLK_SEL_SFT);
-	}
-
-	if (filter_mask & RT5677_DSP_OB_4_7_FILTER) {
-		asrc7_mask |= RT5677_DSP_OB_4_7_CLK_SEL_MASK;
-		asrc7_value = (asrc7_value & ~RT5677_DSP_OB_4_7_CLK_SEL_MASK)
-			| (clk_src << RT5677_DSP_OB_4_7_CLK_SEL_SFT);
-	}
-
-	if (asrc7_mask)
-		regmap_update_bits(rt5677->regmap, RT5677_ASRC_7, asrc7_mask,
-			asrc7_value);
-
-	/* ASRC 8 */
-	if (filter_mask & RT5677_I2S1_SOURCE) {
-		asrc8_mask |= RT5677_I2S1_CLK_SEL_MASK;
-		asrc8_value = (asrc8_value & ~RT5677_I2S1_CLK_SEL_MASK)
-			| ((clk_src - 1) << RT5677_I2S1_CLK_SEL_SFT);
-	}
-
-	if (filter_mask & RT5677_I2S2_SOURCE) {
-		asrc8_mask |= RT5677_I2S2_CLK_SEL_MASK;
-		asrc8_value = (asrc8_value & ~RT5677_I2S2_CLK_SEL_MASK)
-			| ((clk_src - 1) << RT5677_I2S2_CLK_SEL_SFT);
-	}
-
-	if (filter_mask & RT5677_I2S3_SOURCE) {
-		asrc8_mask |= RT5677_I2S3_CLK_SEL_MASK;
-		asrc8_value = (asrc8_value & ~RT5677_I2S3_CLK_SEL_MASK)
-			| ((clk_src - 1) << RT5677_I2S3_CLK_SEL_SFT);
-	}
-
-	if (filter_mask & RT5677_I2S4_SOURCE) {
-		asrc8_mask |= RT5677_I2S4_CLK_SEL_MASK;
-		asrc8_value = (asrc8_value & ~RT5677_I2S4_CLK_SEL_MASK)
-			| ((clk_src - 1) << RT5677_I2S4_CLK_SEL_SFT);
-	}
-
-	if (asrc8_mask)
-		regmap_update_bits(rt5677->regmap, RT5677_ASRC_8, asrc8_mask,
-			asrc8_value);
-
-	return 0;
-}
-EXPORT_SYMBOL_GPL(rt5677_sel_asrc_clk_src);
-
-static int rt5677_dmic_use_asrc(struct snd_soc_dapm_widget *source,
-			 struct snd_soc_dapm_widget *sink)
-{
-	struct snd_soc_codec *codec = snd_soc_dapm_to_codec(source->dapm);
-	struct rt5677_priv *rt5677 = snd_soc_codec_get_drvdata(codec);
-	unsigned int asrc_setting;
-
-	switch (source->shift) {
-	case 11:
-		regmap_read(rt5677->regmap, RT5677_ASRC_5, &asrc_setting);
-		asrc_setting = (asrc_setting & RT5677_AD_STO1_CLK_SEL_MASK) >>
-				RT5677_AD_STO1_CLK_SEL_SFT;
-		if (asrc_setting >= RT5677_CLK_SEL_I2S1_ASRC &&
-			asrc_setting <= RT5677_CLK_SEL_I2S6_ASRC)
-			return 1;
-		break;
-
-	case 10:
-		regmap_read(rt5677->regmap, RT5677_ASRC_5, &asrc_setting);
-		asrc_setting = (asrc_setting & RT5677_AD_STO2_CLK_SEL_MASK) >>
-				RT5677_AD_STO2_CLK_SEL_SFT;
-		if (asrc_setting >= RT5677_CLK_SEL_I2S1_ASRC &&
-			asrc_setting <= RT5677_CLK_SEL_I2S6_ASRC)
-			return 1;
-		break;
-
-	case 9:
-		regmap_read(rt5677->regmap, RT5677_ASRC_5, &asrc_setting);
-		asrc_setting = (asrc_setting & RT5677_AD_STO3_CLK_SEL_MASK) >>
-				RT5677_AD_STO3_CLK_SEL_SFT;
-		if (asrc_setting >= RT5677_CLK_SEL_I2S1_ASRC &&
-			asrc_setting <= RT5677_CLK_SEL_I2S6_ASRC)
-			return 1;
-		break;
-
-	case 8:
-		regmap_read(rt5677->regmap, RT5677_ASRC_5, &asrc_setting);
-		asrc_setting = (asrc_setting & RT5677_AD_STO4_CLK_SEL_MASK) >>
-			RT5677_AD_STO4_CLK_SEL_SFT;
-		if (asrc_setting >= RT5677_CLK_SEL_I2S1_ASRC &&
-			asrc_setting <= RT5677_CLK_SEL_I2S6_ASRC)
-			return 1;
-		break;
-
-	case 7:
-		regmap_read(rt5677->regmap, RT5677_ASRC_6, &asrc_setting);
-		asrc_setting = (asrc_setting & RT5677_AD_MONOL_CLK_SEL_MASK) >>
-			RT5677_AD_MONOL_CLK_SEL_SFT;
-		if (asrc_setting >= RT5677_CLK_SEL_I2S1_ASRC &&
-			asrc_setting <= RT5677_CLK_SEL_I2S6_ASRC)
-			return 1;
-		break;
-
-	case 6:
-		regmap_read(rt5677->regmap, RT5677_ASRC_6, &asrc_setting);
-		asrc_setting = (asrc_setting & RT5677_AD_MONOR_CLK_SEL_MASK) >>
-			RT5677_AD_MONOR_CLK_SEL_SFT;
-		if (asrc_setting >= RT5677_CLK_SEL_I2S1_ASRC &&
-			asrc_setting <= RT5677_CLK_SEL_I2S6_ASRC)
-			return 1;
-		break;
-
-	default:
-		break;
-	}
 
 	return 0;
 }
@@ -3155,12 +2891,12 @@ static const struct snd_soc_dapm_widget rt5677_dapm_widgets[] = {
 };
 
 static const struct snd_soc_dapm_route rt5677_dapm_routes[] = {
-	{ "Stereo1 DMIC Mux", NULL, "DMIC STO1 ASRC", rt5677_dmic_use_asrc },
-	{ "Stereo2 DMIC Mux", NULL, "DMIC STO2 ASRC", rt5677_dmic_use_asrc },
-	{ "Stereo3 DMIC Mux", NULL, "DMIC STO3 ASRC", rt5677_dmic_use_asrc },
-	{ "Stereo4 DMIC Mux", NULL, "DMIC STO4 ASRC", rt5677_dmic_use_asrc },
-	{ "Mono DMIC L Mux", NULL, "DMIC MONO L ASRC", rt5677_dmic_use_asrc },
-	{ "Mono DMIC R Mux", NULL, "DMIC MONO R ASRC", rt5677_dmic_use_asrc },
+	{ "Stereo1 DMIC Mux", NULL, "DMIC STO1 ASRC", can_use_asrc },
+	{ "Stereo2 DMIC Mux", NULL, "DMIC STO2 ASRC", can_use_asrc },
+	{ "Stereo3 DMIC Mux", NULL, "DMIC STO3 ASRC", can_use_asrc },
+	{ "Stereo4 DMIC Mux", NULL, "DMIC STO4 ASRC", can_use_asrc },
+	{ "Mono DMIC L Mux", NULL, "DMIC MONO L ASRC", can_use_asrc },
+	{ "Mono DMIC R Mux", NULL, "DMIC MONO R ASRC", can_use_asrc },
 	{ "I2S1", NULL, "I2S1 ASRC", can_use_asrc},
 	{ "I2S2", NULL, "I2S2 ASRC", can_use_asrc},
 	{ "I2S3", NULL, "I2S3 ASRC", can_use_asrc},
@@ -4719,7 +4455,7 @@ static int rt5677_probe(struct snd_soc_codec *codec)
 			ARRAY_SIZE(rt5677_dmic2_clk_1));
 	}
 
-	snd_soc_codec_force_bias_level(codec, SND_SOC_BIAS_OFF);
+	rt5677_set_bias_level(codec, SND_SOC_BIAS_OFF);
 
 	regmap_write(rt5677->regmap, RT5677_DIG_MISC, 0x0020);
 	regmap_write(rt5677->regmap, RT5677_PWR_DSP2, 0x0c00);
@@ -4763,10 +4499,8 @@ static int rt5677_remove(struct snd_soc_codec *codec)
 	struct rt5677_priv *rt5677 = snd_soc_codec_get_drvdata(codec);
 
 	regmap_write(rt5677->regmap, RT5677_RESET, 0x10ec);
-	if (rt5677->pow_ldo2)
-		gpiod_set_value_cansleep(rt5677->pow_ldo2, 0);
-	if (rt5677->reset_pin)
-		gpiod_set_value_cansleep(rt5677->reset_pin, 0);
+	if (gpio_is_valid(rt5677->pow_ldo2))
+		gpio_set_value_cansleep(rt5677->pow_ldo2, 0);
 
 	return 0;
 }
@@ -4780,10 +4514,8 @@ static int rt5677_suspend(struct snd_soc_codec *codec)
 		regcache_cache_only(rt5677->regmap, true);
 		regcache_mark_dirty(rt5677->regmap);
 
-		if (rt5677->pow_ldo2)
-			gpiod_set_value_cansleep(rt5677->pow_ldo2, 0);
-		if (rt5677->reset_pin)
-			gpiod_set_value_cansleep(rt5677->reset_pin, 0);
+		if (gpio_is_valid(rt5677->pow_ldo2))
+			gpio_set_value_cansleep(rt5677->pow_ldo2, 0);
 	}
 
 	return 0;
@@ -4794,12 +4526,10 @@ static int rt5677_resume(struct snd_soc_codec *codec)
 	struct rt5677_priv *rt5677 = snd_soc_codec_get_drvdata(codec);
 
 	if (!rt5677->dsp_vad_en) {
-		if (rt5677->pow_ldo2)
-			gpiod_set_value_cansleep(rt5677->pow_ldo2, 1);
-		if (rt5677->reset_pin)
-			gpiod_set_value_cansleep(rt5677->reset_pin, 1);
-		if (rt5677->pow_ldo2 || rt5677->reset_pin)
+		if (gpio_is_valid(rt5677->pow_ldo2)) {
+			gpio_set_value_cansleep(rt5677->pow_ldo2, 1);
 			msleep(10);
+		}
 
 		regcache_cache_only(rt5677->regmap, false);
 		regcache_sync(rt5677->regmap);
@@ -5022,29 +4752,40 @@ static const struct i2c_device_id rt5677_i2c_id[] = {
 };
 MODULE_DEVICE_TABLE(i2c, rt5677_i2c_id);
 
-static void rt5677_read_device_properties(struct rt5677_priv *rt5677,
-		struct device *dev)
+static int rt5677_parse_dt(struct rt5677_priv *rt5677, struct device_node *np)
 {
-	rt5677->pdata.in1_diff = device_property_read_bool(dev,
-			"realtek,in1-differential");
-	rt5677->pdata.in2_diff = device_property_read_bool(dev,
-			"realtek,in2-differential");
-	rt5677->pdata.lout1_diff = device_property_read_bool(dev,
-			"realtek,lout1-differential");
-	rt5677->pdata.lout2_diff = device_property_read_bool(dev,
-			"realtek,lout2-differential");
-	rt5677->pdata.lout3_diff = device_property_read_bool(dev,
-			"realtek,lout3-differential");
+	rt5677->pdata.in1_diff = of_property_read_bool(np,
+					"realtek,in1-differential");
+	rt5677->pdata.in2_diff = of_property_read_bool(np,
+					"realtek,in2-differential");
+	rt5677->pdata.lout1_diff = of_property_read_bool(np,
+					"realtek,lout1-differential");
+	rt5677->pdata.lout2_diff = of_property_read_bool(np,
+					"realtek,lout2-differential");
+	rt5677->pdata.lout3_diff = of_property_read_bool(np,
+					"realtek,lout3-differential");
 
-	device_property_read_u8_array(dev, "realtek,gpio-config",
-			rt5677->pdata.gpio_config, RT5677_GPIO_NUM);
+	rt5677->pow_ldo2 = of_get_named_gpio(np,
+					"realtek,pow-ldo2-gpio", 0);
 
-	device_property_read_u32(dev, "realtek,jd1-gpio",
-			&rt5677->pdata.jd1_gpio);
-	device_property_read_u32(dev, "realtek,jd2-gpio",
-			&rt5677->pdata.jd2_gpio);
-	device_property_read_u32(dev, "realtek,jd3-gpio",
-			&rt5677->pdata.jd3_gpio);
+	/*
+	 * POW_LDO2 is optional (it may be statically tied on the board).
+	 * -ENOENT means that the property doesn't exist, i.e. there is no
+	 * GPIO, so is not an error. Any other error code means the property
+	 * exists, but could not be parsed.
+	 */
+	if (!gpio_is_valid(rt5677->pow_ldo2) &&
+			(rt5677->pow_ldo2 != -ENOENT))
+		return rt5677->pow_ldo2;
+
+	of_property_read_u8_array(np, "realtek,gpio-config",
+		rt5677->pdata.gpio_config, RT5677_GPIO_NUM);
+
+	of_property_read_u32(np, "realtek,jd1-gpio", &rt5677->pdata.jd1_gpio);
+	of_property_read_u32(np, "realtek,jd2-gpio", &rt5677->pdata.jd2_gpio);
+	of_property_read_u32(np, "realtek,jd3-gpio", &rt5677->pdata.jd3_gpio);
+
+	return 0;
 }
 
 static struct regmap_irq rt5677_irqs[] = {
@@ -5127,29 +4868,27 @@ static int rt5677_i2c_probe(struct i2c_client *i2c,
 
 	if (pdata)
 		rt5677->pdata = *pdata;
-	else
-		rt5677_read_device_properties(rt5677, &i2c->dev);
 
-	/* pow-ldo2 and reset are optional. The codec pins may be statically
-	 * connected on the board without gpios. If the gpio device property
-	 * isn't specified, devm_gpiod_get_optional returns NULL.
-	 */
-	rt5677->pow_ldo2 = devm_gpiod_get_optional(&i2c->dev,
-			"realtek,pow-ldo2", GPIOD_OUT_HIGH);
-	if (IS_ERR(rt5677->pow_ldo2)) {
-		ret = PTR_ERR(rt5677->pow_ldo2);
-		dev_err(&i2c->dev, "Failed to request POW_LDO2: %d\n", ret);
-		rt5677->pow_ldo2 = 0;
-	}
-	rt5677->reset_pin = devm_gpiod_get_optional(&i2c->dev,
-			"realtek,reset", GPIOD_OUT_HIGH);
-	if (IS_ERR(rt5677->reset_pin)) {
-		ret = PTR_ERR(rt5677->reset_pin);
-		dev_err(&i2c->dev, "Failed to request RESET: %d\n", ret);
-		rt5677->reset_pin = 0;
+	if (i2c->dev.of_node) {
+		ret = rt5677_parse_dt(rt5677, i2c->dev.of_node);
+		if (ret) {
+			dev_err(&i2c->dev, "Failed to parse device tree: %d\n",
+				ret);
+			return ret;
+		}
+	} else {
+		rt5677->pow_ldo2 = -EINVAL;
 	}
 
-	if (rt5677->pow_ldo2 || rt5677->reset_pin) {
+	if (gpio_is_valid(rt5677->pow_ldo2)) {
+		ret = devm_gpio_request_one(&i2c->dev, rt5677->pow_ldo2,
+					    GPIOF_OUT_INIT_HIGH,
+					    "RT5677 POW_LDO2");
+		if (ret < 0) {
+			dev_err(&i2c->dev, "Failed to request POW_LDO2 %d: %d\n",
+				rt5677->pow_ldo2, ret);
+			return ret;
+		}
 		/* Wait a while until I2C bus becomes available. The datasheet
 		 * does not specify the exact we should wait but startup
 		 * sequence mentiones at least a few milliseconds.

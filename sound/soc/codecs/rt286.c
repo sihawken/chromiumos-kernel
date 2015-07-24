@@ -377,7 +377,8 @@ static void rt286_jack_detect_work(struct work_struct *work)
 	bool hp = false;
 	bool mic = false;
 
-	rt286_jack_detect(rt286, &hp, &mic);
+	if (rt286_jack_detect(rt286, &hp, &mic) < 0)
+		return;
 
 	if (hp == true)
 		status |= SND_JACK_HEADPHONE;
@@ -385,8 +386,14 @@ static void rt286_jack_detect_work(struct work_struct *work)
 	if (mic == true)
 		status |= SND_JACK_MICROPHONE;
 
+	dev_info(rt286->codec->dev, "polled: jacktype = 0x%x\n", status);
+
 	snd_soc_jack_report(rt286->jack, status,
 		SND_JACK_MICROPHONE | SND_JACK_HEADPHONE);
+
+	/* Enable interrupt after the initial polling */
+	if (rt286->i2c->irq)
+		regmap_update_bits(rt286->regmap, RT286_IRQ_CTRL, 0x2, 0x2);
 }
 
 int rt286_mic_detect(struct snd_soc_codec *codec, struct snd_soc_jack *jack)
@@ -397,7 +404,7 @@ int rt286_mic_detect(struct snd_soc_codec *codec, struct snd_soc_jack *jack)
 
 	if (jack) {
 		/* enable IRQ */
-		if (rt286->jack->status & SND_JACK_HEADPHONE)
+		if (rt286->jack->status | SND_JACK_HEADPHONE)
 			snd_soc_dapm_force_enable_pin(&codec->dapm, "LDO1");
 		regmap_update_bits(rt286->regmap, RT286_IRQ_CTRL, 0x2, 0x2);
 		/* Send an initial empty report */
@@ -409,6 +416,12 @@ int rt286_mic_detect(struct snd_soc_codec *codec, struct snd_soc_jack *jack)
 		snd_soc_dapm_disable_pin(&codec->dapm, "LDO1");
 	}
 	snd_soc_dapm_sync(&codec->dapm);
+
+
+	INIT_DELAYED_WORK(&rt286->jack_detect_work,
+			rt286_jack_detect_work);
+	schedule_delayed_work(&rt286->jack_detect_work,
+			msecs_to_jiffies(1250));
 
 	return 0;
 }
@@ -1022,12 +1035,16 @@ static irqreturn_t rt286_irq(int irq, void *data)
 	struct rt286_priv *rt286 = data;
 	bool hp = false;
 	bool mic = false;
-	int status = 0;
+	int ret, status = 0;
 
-	rt286_jack_detect(rt286, &hp, &mic);
+	ret = rt286_jack_detect(rt286, &hp, &mic);
 
 	/* Clear IRQ */
 	regmap_update_bits(rt286->regmap, RT286_IRQ_CTRL, 0x1, 0x1);
+
+	/* if jack detect returned error, do not procced with jack reporting */
+	if (ret)
+		return IRQ_HANDLED;
 
 	if (hp == true)
 		status |= SND_JACK_HEADPHONE;
@@ -1037,6 +1054,8 @@ static irqreturn_t rt286_irq(int irq, void *data)
 
 	snd_soc_jack_report(rt286->jack, status,
 		SND_JACK_MICROPHONE | SND_JACK_HEADPHONE);
+
+	dev_info(rt286->codec->dev, "irq: jacktype = 0x%x\n", status);
 
 	pm_wakeup_event(&rt286->i2c->dev, 300);
 
@@ -1048,16 +1067,7 @@ static int rt286_probe(struct snd_soc_codec *codec)
 	struct rt286_priv *rt286 = snd_soc_codec_get_drvdata(codec);
 
 	rt286->codec = codec;
-
-	if (rt286->i2c->irq) {
-		regmap_update_bits(rt286->regmap,
-					RT286_IRQ_CTRL, 0x2, 0x2);
-
-		INIT_DELAYED_WORK(&rt286->jack_detect_work,
-					rt286_jack_detect_work);
-		schedule_delayed_work(&rt286->jack_detect_work,
-					msecs_to_jiffies(1250));
-	}
+	codec->dapm.bias_level = SND_SOC_BIAS_OFF;
 
 	return 0;
 }
@@ -1187,8 +1197,14 @@ static const struct i2c_device_id rt286_i2c_id[] = {
 };
 MODULE_DEVICE_TABLE(i2c, rt286_i2c_id);
 
+/* the default platform data for acpi devices */
+static struct rt286_platform_data rt286_acpi_data = {
+	.cbj_en = true,
+	.gpio2_en = false,
+};
+
 static const struct acpi_device_id rt286_acpi_match[] = {
-	{ "INT343A", 0 },
+	{ "INT343A", (unsigned long)&rt286_acpi_data },
 	{},
 };
 MODULE_DEVICE_TABLE(acpi, rt286_acpi_match);
@@ -1219,7 +1235,9 @@ static int rt286_i2c_probe(struct i2c_client *i2c,
 {
 	struct rt286_platform_data *pdata = dev_get_platdata(&i2c->dev);
 	struct rt286_priv *rt286;
-	int i, ret, val;
+	struct device *dev = &i2c->dev;
+	const struct acpi_device_id *acpiid;
+	int i, ret;
 
 	rt286 = devm_kzalloc(&i2c->dev,	sizeof(*rt286),
 				GFP_KERNEL);
@@ -1234,15 +1252,11 @@ static int rt286_i2c_probe(struct i2c_client *i2c,
 		return ret;
 	}
 
-	ret = regmap_read(rt286->regmap,
-		RT286_GET_PARAM(AC_NODE_ROOT, AC_PAR_VENDOR_ID), &val);
-	if (ret != 0) {
-		dev_err(&i2c->dev, "I2C error %d\n", ret);
-		return ret;
-	}
-	if (val != RT286_VENDOR_ID && val != RT288_VENDOR_ID) {
+	regmap_read(rt286->regmap,
+		RT286_GET_PARAM(AC_NODE_ROOT, AC_PAR_VENDOR_ID), &ret);
+	if (ret != RT286_VENDOR_ID && ret != RT288_VENDOR_ID) {
 		dev_err(&i2c->dev,
-			"Device with ID register %x is not rt286\n", val);
+			"Device with ID register %x is not rt286\n", ret);
 		return -ENODEV;
 	}
 
@@ -1250,20 +1264,20 @@ static int rt286_i2c_probe(struct i2c_client *i2c,
 	rt286->i2c = i2c;
 	i2c_set_clientdata(i2c, rt286);
 
-	/* restore codec default */
-	for (i = 0; i < INDEX_CACHE_SIZE; i++)
-		regmap_write(rt286->regmap, rt286->index_cache[i].reg,
-				rt286->index_cache[i].def);
-	for (i = 0; i < ARRAY_SIZE(rt286_reg); i++)
-		regmap_write(rt286->regmap, rt286_reg[i].reg,
-				rt286_reg[i].def);
-
 	if (pdata)
 		rt286->pdata = *pdata;
 
 	if (dmi_check_system(force_combo_jack_table) ||
 		dmi_check_system(dmi_dell_dino))
 		rt286->pdata.cbj_en = true;
+
+	/* enable jack combo mode on supported devices */
+	acpiid = acpi_match_device(dev->driver->acpi_match_table, dev);
+	if (acpiid) {
+		rt286->pdata = *(struct rt286_platform_data *)
+			acpiid->driver_data;
+	}
+
 
 	regmap_write(rt286->regmap, RT286_SET_AUDIO_POWER, AC_PWRST_D3);
 
@@ -1300,6 +1314,11 @@ static int rt286_i2c_probe(struct i2c_client *i2c,
 	regmap_update_bits(rt286->regmap, RT286_DEPOP_CTRL2, 0x403a, 0x401a);
 	regmap_update_bits(rt286->regmap, RT286_DEPOP_CTRL3, 0xf777, 0x4737);
 	regmap_update_bits(rt286->regmap, RT286_DEPOP_CTRL4, 0x00ff, 0x003f);
+
+	/* Keep the interrupt disabled initially */
+	regmap_update_bits(rt286->regmap, RT286_IRQ_CTRL, 0x2, 0x0);
+	regmap_update_bits(rt286->regmap, RT286_WIND_FILTER_CTRL, 0x0082, 0x0082);
+
 
 	if (dmi_check_system(dmi_dell_dino)) {
 		regmap_update_bits(rt286->regmap,

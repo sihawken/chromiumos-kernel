@@ -2422,8 +2422,6 @@ static int max98090_probe(struct snd_soc_codec *codec)
 	struct max98090_cdata *cdata;
 	enum max98090_type devtype;
 	int ret = 0;
-	int err;
-	unsigned int micbias;
 
 	dev_dbg(codec->dev, "max98090_probe\n");
 
@@ -2508,17 +2506,8 @@ static int max98090_probe(struct snd_soc_codec *codec)
 	snd_soc_write(codec, M98090_REG_BIAS_CONTROL,
 		M98090_VCM_MODE_MASK);
 
-	err = device_property_read_u32(codec->dev, "maxim,micbias", &micbias);
-	if (err) {
-		micbias = M98090_MBVSEL_2V8;
-		dev_info(codec->dev, "use default 2.8v micbias\n");
-	} else if (micbias < M98090_MBVSEL_2V2 || micbias > M98090_MBVSEL_2V8) {
-		dev_err(codec->dev, "micbias out of range 0x%x\n", micbias);
-		micbias = M98090_MBVSEL_2V8;
-	}
-
 	snd_soc_update_bits(codec, M98090_REG_MIC_BIAS_VOLTAGE,
-		M98090_MBVSEL_MASK, micbias);
+		M98090_MBVSEL_MASK, M98090_MBVSEL_2V8);
 
 	max98090_add_widgets(codec);
 
@@ -2616,24 +2605,8 @@ err_enable:
 	return ret;
 }
 
-static void max98090_i2c_shutdown(struct i2c_client *i2c)
-{
-	struct max98090_priv *max98090 = dev_get_drvdata(&i2c->dev);
-
-	/*
-	 * Enable volume smoothing, disable zero cross.  This will cause
-	 * a quick 40ms ramp to mute on shutdown.
-	 */
-	regmap_write(max98090->regmap,
-		M98090_REG_LEVEL_CONTROL, M98090_VSENN_MASK);
-	regmap_write(max98090->regmap,
-		M98090_REG_DEVICE_SHUTDOWN, 0x00);
-	msleep(40);
-}
-
 static int max98090_i2c_remove(struct i2c_client *client)
 {
-	max98090_i2c_shutdown(client);
 	snd_soc_unregister_codec(&client->dev);
 	return 0;
 }
@@ -2723,7 +2696,6 @@ static struct i2c_driver max98090_i2c_driver = {
 		.acpi_match_table = ACPI_PTR(max98090_acpi_match),
 	},
 	.probe  = max98090_i2c_probe,
-	.shutdown = max98090_i2c_shutdown,
 	.remove = max98090_i2c_remove,
 	.id_table = max98090_i2c_id,
 };
