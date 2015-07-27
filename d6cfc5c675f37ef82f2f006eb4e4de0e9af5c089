@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "6d0f3eb2_2a425f11",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 8
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-07-27T06:55:43Z",
+      "side": 1,
+      "message": "Please add some explanation of what and why is changed by this CL.",
+      "revId": "d6cfc5c675f37ef82f2f006eb4e4de0e9af5c089",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d3260d9c_a6b9061c",
         "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/mmu/gm20b.c",
         "patchSetId": 8
@@ -67,6 +84,24 @@
       "side": 1,
       "message": "I can\u0027t find any other nouveau headers include linux header. Maybe I should include it in nvif/os.h?",
       "parentUuid": "135425e3_9cae021d",
+      "revId": "d6cfc5c675f37ef82f2f006eb4e4de0e9af5c089",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6d0f3eb2_0a3f9b8f",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/mmu/gm20b.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-07-27T06:55:43Z",
+      "side": 1,
+      "message": "I don\u0027t like this kind of forced poor man\u0027s OS-independence, but to be consistent with existing nouveau code, I\u0027m afraid nvif/os.h is the only place (basically forcing all source files in the driver to also include a lot of cruft they don\u0027t need...).",
+      "parentUuid": "58115a41_37158f78",
       "revId": "d6cfc5c675f37ef82f2f006eb4e4de0e9af5c089",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
