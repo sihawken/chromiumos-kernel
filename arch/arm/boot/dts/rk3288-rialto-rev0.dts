@@ -125,6 +125,17 @@
 	>;
 };
 
+&gpu {
+	/* Don't go above 200MHz, the rialto didn't need high gpu performance
+          * to waster power consumption since didn't have the monitor.
+          */
+	operating-points = <
+		/* KHz uV */
+		200000 950000
+		100000 950000
+	>;
+};
+
 &dmc {
 	status = "disabled";
 };
