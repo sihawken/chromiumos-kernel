@@ -109,6 +109,11 @@
 	};
 };
 
+&cortex_a17 {
+	/delete-node/ cpu@502;
+	/delete-node/ cpu@503;
+};
+
 &cpu0 {
 	/* Don't go above 1.4GHz */
 	operating-points = <

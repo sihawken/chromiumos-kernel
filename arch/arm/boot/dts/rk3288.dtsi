@@ -49,7 +49,7 @@
 		spi2 = &spi2;
 	};
 
-	cpus {
+	cortex_a17: cpus {
 		#address-cells = <1>;
 		#size-cells = <0>;
 		enable-method = "rockchip,rk3066-smp";
