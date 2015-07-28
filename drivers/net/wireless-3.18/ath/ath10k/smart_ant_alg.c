@@ -259,12 +259,115 @@ static void smart_ant_alg_init_param(struct ath10k *ar)
 void ath10k_smart_ant_alg_proc_rx_feedback(struct ath10k *ar,
 					struct htt_rx_desc *rx_desc)
 {
-	return;
+	struct ath10k_smart_ant_info *sa_info = &ar->smart_ant_info;
+
+	if (!ath10k_smart_ant_enabled(ar) || !sa_info->enabled)
+		return;
+
+	if (!(__le32_to_cpu(rx_desc->attention.flags) &
+		RX_ATTENTION_FLAGS_LAST_MPDU))
+		return;
+
+	sa_info->rx_antenna = __le32_to_cpu(rx_desc->ppdu_end.common.info0) &
+				ATH10K_RX_ANT_MASK;
 }
 
 void ath10k_smart_ant_alg_proc_tx_feedback(struct ath10k *ar, u8 *data)
 {
-	return;
+	struct ath10k_pktlog_hdr *pl_hdr = (struct ath10k_pktlog_hdr *)data;
+	u16 log_type = __le16_to_cpu(pl_hdr->log_type);
+	struct ath10k_peer *peer;
+	struct ath10k_smart_ant_info *info = &ar->smart_ant_info;
+
+	if (!ath10k_smart_ant_enabled(ar) || !info->enabled)
+		return;
+
+	if (!(info->enabled_feedback & ATH10K_SMART_ANT_TX_FEEDBACK))
+		return;
+
+	if (log_type != ATH10K_SMART_ANT_PKTLOG_TYPE_TXCTL &&
+		log_type != ATH10K_SMART_ANT_PKTLOG_TYPE_TXSTATS)
+		return;
+
+	if (log_type == ATH10K_SMART_ANT_PKTLOG_TYPE_TXSTATS) {
+		memcpy((u8 *)info->tx_ppdu_end, pl_hdr->payload,
+			sizeof(info->tx_ppdu_end));
+	} else {
+		struct ieee80211_sta *sta;
+		struct ath10k_smart_ant_tx_fb feed_back;
+		struct ath10k_sta *arsta;
+		u32 *tx_ctrl_desc, *tx_status_desc;
+		u32 peer_id;
+		u32 ftype;
+		u8 peer_mac[ETH_ALEN];
+		u16 action = 0;
+		int ret;
+
+		tx_status_desc = info->tx_ppdu_end;
+		tx_ctrl_desc = (u32 *)pl_hdr->payload;
+
+		peer_id = __le32_to_cpu(tx_ctrl_desc[ATH10K_TXC_PEERID]);
+		ftype = TXCS_MS(tx_ctrl_desc, ATH10K_TXC_FTYPE);
+
+		if (ftype != ATH10K_FTYPE_DATA)
+			return;
+
+		if (!tx_status_desc[ATH10K_SMART_ANT_FEEDBACK])
+			return;
+
+		spin_lock_bh(&ar->data_lock);
+		peer = ath10k_peer_find_by_id(ar, peer_id);
+		if (!peer) {
+			spin_unlock_bh(&ar->data_lock);
+			return;
+		}
+		ether_addr_copy(peer_mac, peer->addr);
+		spin_unlock_bh(&ar->data_lock);
+
+		rcu_read_lock();
+		sta = ieee80211_find_sta_by_ifaddr(ar->hw, peer_mac, NULL);
+		if (!sta) {
+			rcu_read_unlock();
+			ath10k_dbg(ar, ATH10K_DBG_SMART_ANT,
+				"Sta entry for %pM not found\n", peer_mac);
+			return;
+		}
+
+		arsta = (struct ath10k_sta *)sta->drv_priv;
+
+		if (!arsta->smart_ant_sta)
+			goto exit;
+
+		memset(&feed_back, 0, sizeof(feed_back));
+		ath10k_dbg(ar, ATH10K_DBG_SMART_ANT, "Tx feedback from sta: %pM\n",
+				peer_mac);
+		smart_ant_alg_tx_fb_fill(ar, tx_ctrl_desc, &feed_back);
+
+		smart_ant_alg_tx_stats_update(ar, arsta->smart_ant_sta,
+					&feed_back, &action);
+		if (action & ATH10K_SMART_ANT_ACT_TX_CFG) {
+			ret = smart_ant_alg_config_tx(ar, arsta->smart_ant_sta,
+					peer_mac,
+					arsta->arvif->vdev_id);
+			if (ret)
+				goto exit;
+		}
+
+		if (action & ATH10K_SMART_ANT_ACT_RX_CFG) {
+			ret = smart_ant_alg_config_rx(ar, arsta->smart_ant_sta);
+			if (ret)
+				goto exit;
+		}
+
+		if (action & ATH10K_SMART_ANT_ACT_TRAIN) {
+			smart_ant_alg_config_train_info(ar,
+					arsta->smart_ant_sta,
+					peer_mac,
+					arsta->arvif->vdev_id);
+		}
+exit:
+		rcu_read_unlock();
+	}
 }
 
 void ath10k_smart_ant_alg_sta_disconnect(struct ath10k *ar,
