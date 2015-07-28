@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6dae5efb_728a58a3",
+        "filename": "drivers/firmware/google/coreboot_table.c",
+        "patchSetId": 18
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2015-07-28T17:13:34Z",
+      "side": 1,
+      "message": "You\u0027re missing \u003clinux/io.h\u003e here. More below",
+      "revId": "cc27c869c48c80ec7d89629f6cf112ef89818c78",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0dbb223c_72941616",
+        "filename": "drivers/firmware/google/coreboot_table.c",
+        "patchSetId": 18
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2015-07-28T17:13:34Z",
+      "side": 1,
+      "message": "This fails to build:\n\ndrivers/firmware/google/coreboot_table.c: In function ‘coreboot_table_find’:\ndrivers/firmware/google/coreboot_table.c:56:2: error: implicit declaration of function ‘memcpy_fromio’ [-Werror\u003dimplicit-function-declaration]\n  memcpy_fromio(\u0026header, ptr_header, sizeof(header));\n  ^",
+      "revId": "cc27c869c48c80ec7d89629f6cf112ef89818c78",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0dbb223c_b26cbeaf",
+        "filename": "drivers/firmware/google/coreboot_table.c",
+        "patchSetId": 18
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2015-07-28T17:13:34Z",
+      "side": 1,
+      "message": "drivers/firmware/google/coreboot_table.c: In function ‘coreboot_table_of_remove’:\ndrivers/firmware/google/coreboot_table.c:108:3: error: implicit declaration of function ‘iounmap’ [-Werror\u003dimplicit-function-declaration]\n   iounmap(ptr_header);\n   ^\n\n\nSo this breaks the build, and it\u0027s already checked in. Please follow up.",
+      "revId": "cc27c869c48c80ec7d89629f6cf112ef89818c78",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
