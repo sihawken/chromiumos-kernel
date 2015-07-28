@@ -1,0 +1,84 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4db19a56_b1d9606f",
+        "filename": "drivers/devfreq/rockchip/rk3288_dmc.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2015-07-28T02:52:21Z",
+      "side": 1,
+      "message": "I think this header should no longer be needed, right?",
+      "revId": "0e2566c7b626963f2490092ad7b16aaa981fdd5a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6dae5efb_12eb0cec",
+        "filename": "drivers/devfreq/rockchip/rk3288_dmc.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2015-07-28T02:52:21Z",
+      "side": 1,
+      "message": "Not needed",
+      "revId": "0e2566c7b626963f2490092ad7b16aaa981fdd5a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ed1c0e21_167dbc8f",
+        "filename": "drivers/devfreq/rockchip/rk3288_dmc.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 528,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2015-07-28T02:52:21Z",
+      "side": 1,
+      "message": "No need for extra struct, right?",
+      "range": {
+        "startLine": 525,
+        "startChar": 2,
+        "endLine": 528,
+        "endChar": 12
+      },
+      "revId": "0e2566c7b626963f2490092ad7b16aaa981fdd5a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0dbb223c_4ffccda9",
+        "filename": "drivers/devfreq/rockchip/rk3288_dmc.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 531,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2015-07-28T02:52:21Z",
+      "side": 1,
+      "message": "Just pass \u0026dmcfreq",
+      "range": {
+        "startLine": 531,
+        "startChar": 20,
+        "endLine": 531,
+        "endChar": 32
+      },
+      "revId": "0e2566c7b626963f2490092ad7b16aaa981fdd5a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
