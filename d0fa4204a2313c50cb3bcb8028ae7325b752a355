@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8d11d20b_1a4dbd90",
+        "filename": "drivers/mfd/intel-lpss.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1001880
+      },
+      "writtenOn": "2015-07-29T03:05:51Z",
+      "side": 1,
+      "message": "This could be defined in intel-lpss.c and then the intel_lpss_prepare/suspend/resume functions can be removed from this header.",
+      "range": {
+        "startLine": 59,
+        "startChar": 0,
+        "endLine": 59,
+        "endChar": 2
+      },
+      "revId": "d0fa4204a2313c50cb3bcb8028ae7325b752a355",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
