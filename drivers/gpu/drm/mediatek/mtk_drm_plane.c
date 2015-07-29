@@ -36,8 +36,7 @@ void mtk_plane_finish_page_flip(struct mtk_drm_plane *mtk_plane)
 {
 	if (mtk_plane->fence)
 		drm_fence_signal_and_put(&mtk_plane->fence);
-	mtk_plane->fence = mtk_plane->pending_fence;
-	mtk_plane->pending_fence = NULL;
+	mtk_plane->fence = NULL;
 }
 
 static void mtk_plane_update_cb(struct drm_reservation_cb *rcb, void *params)
@@ -58,8 +57,7 @@ static void mtk_plane_update_cb(struct drm_reservation_cb *rcb, void *params)
 	if (!mtk_crtc->event) {
 		if (mtk_plane->fence)
 			drm_fence_signal_and_put(&mtk_plane->fence);
-		mtk_plane->fence = mtk_plane->pending_fence;
-		mtk_plane->pending_fence = NULL;
+		mtk_plane->fence = NULL;
 	}
 	spin_unlock_irqrestore(&dev->event_lock, flags);
 }
@@ -86,7 +84,7 @@ static int mtk_plane_update_sync(struct mtk_drm_crtc *mtk_crtc,
 		goto err_mutex;
 	}
 	mtk_crtc->pending_update |= 1 << mtk_plane->idx;
-	mtk_plane->pending_fence = fence;
+	mtk_plane->fence = fence;
 	drm_reservation_cb_init(&mtk_plane->rcb, mtk_plane_update_cb, mtk_plane);
 	ret = drm_reservation_cb_add(&mtk_plane->rcb, resv, false);
 	if (ret < 0) {
@@ -94,12 +92,12 @@ static int mtk_plane_update_sync(struct mtk_drm_crtc *mtk_crtc,
 		goto err_fence;
 	}
 	drm_reservation_cb_done(&mtk_plane->rcb);
-	reservation_object_add_shared_fence(resv, mtk_plane->pending_fence);
+	reservation_object_add_shared_fence(resv, mtk_plane->fence);
 	ww_mutex_unlock(&resv->lock);
 	return 0;
 err_fence:
-	fence_put(mtk_plane->pending_fence);
-	mtk_plane->pending_fence = NULL;
+	fence_put(mtk_plane->fence);
+	mtk_plane->fence = NULL;
 err_mutex:
 	ww_mutex_unlock(&resv->lock);
 
@@ -112,9 +110,6 @@ static void mtk_plane_destroy(struct drm_plane *plane)
 
 	if (mtk_plane->fence)
 		drm_fence_signal_and_put(&mtk_plane->fence);
-
-	if (mtk_plane->pending_fence)
-		drm_fence_signal_and_put(&mtk_plane->pending_fence);
 
 	drm_plane_cleanup(plane);
 }
@@ -228,9 +223,6 @@ static void mtk_plane_atomic_disable(struct drm_plane *plane,
 		mtk_drm_crtc_plane_config(mtk_crtc, mtk_plane->idx, false, 0);
 
 	mtk_drm_crtc_commit(mtk_crtc);
-
-	if (mtk_plane->pending_fence)
-		drm_fence_signal_and_put(&mtk_plane->pending_fence);
 
 	if (mtk_plane->fence)
 		drm_fence_signal_and_put(&mtk_plane->fence);
