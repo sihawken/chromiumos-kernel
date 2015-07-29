@@ -30,84 +30,6 @@
 #include "mediatek_drm_crtc.h"
 #include "mediatek_drm_drv.h"
 
-struct crtc_main_context {
-	struct device		*dev;
-	struct drm_device	*drm_dev;
-	struct mtk_drm_crtc	*crtc;
-	struct mediatek_drm_plane		planes[OVL_LAYER_NR];
-	int	pipe;
-
-	struct device		*ddp_dev;
-	struct clk		*ovl0_disp_clk;
-	struct clk		*rdma0_disp_clk;
-	struct clk		*color0_disp_clk;
-	struct clk		*aal_disp_clk;
-	struct clk		*ufoe_disp_clk;
-	struct clk		*od_disp_clk;
-
-	void __iomem		*ovl0_regs;
-	void __iomem		*rdma0_regs;
-	void __iomem		*color0_regs;
-	void __iomem		*aal_regs;
-	void __iomem		*ufoe_regs;
-	void __iomem		*od_regs;
-
-	bool			pending_config;
-	unsigned int		pending_width;
-	unsigned int		pending_height;
-
-	bool			pending_ovl_config;
-	bool			pending_ovl_enable;
-	unsigned int		pending_ovl_addr;
-	unsigned int		pending_ovl_width;
-	unsigned int		pending_ovl_height;
-	unsigned int		pending_ovl_pitch;
-	unsigned int		pending_ovl_format;
-
-	bool			pending_ovl_cursor_config;
-	bool			pending_ovl_cursor_enable;
-	unsigned int		pending_ovl_cursor_addr;
-	int			pending_ovl_cursor_x;
-	int			pending_ovl_cursor_y;
-};
-
-struct crtc_ext_context {
-	struct device		*dev;
-	struct drm_device	*drm_dev;
-	struct mtk_drm_crtc	*crtc;
-	struct mediatek_drm_plane		planes[OVL_LAYER_NR];
-	int	pipe;
-
-	struct device		*ddp_dev;
-	struct clk		*ovl1_disp_clk;
-	struct clk		*rdma1_disp_clk;
-	struct clk		*color1_disp_clk;
-	struct clk		*gamma_disp_clk;
-
-	void __iomem		*ovl1_regs;
-	void __iomem		*rdma1_regs;
-	void __iomem		*color1_regs;
-	void __iomem		*gamma_regs;
-
-	bool			pending_config;
-	unsigned int		pending_width;
-	unsigned int		pending_height;
-
-	bool			pending_ovl_config;
-	bool			pending_ovl_enable;
-	unsigned int		pending_ovl_addr;
-	unsigned int		pending_ovl_width;
-	unsigned int		pending_ovl_height;
-	unsigned int		pending_ovl_pitch;
-	unsigned int		pending_ovl_format;
-
-	bool			pending_ovl_cursor_config;
-	bool			pending_ovl_cursor_enable;
-	unsigned int		pending_ovl_cursor_addr;
-	int			pending_ovl_cursor_x;
-	int			pending_ovl_cursor_y;
-};
-
 struct ddp_context {
 	struct device			*dev;
 	struct drm_device		*drm_dev;
@@ -118,48 +40,45 @@ struct ddp_context {
 
 	void __iomem			*config_regs;
 	void __iomem			*mutex_regs;
-
-	bool				pending_ovl_config;
-	bool				pending_ovl_enable;
-	unsigned int			pending_ovl_addr;
-	unsigned int			pending_ovl_width;
-	unsigned int			pending_ovl_height;
-	unsigned int			pending_ovl_pitch;
-	unsigned int			pending_ovl_format;
-
-	bool pending_ovl_cursor_config;
-	bool pending_ovl_cursor_enable;
-	unsigned int pending_ovl_cursor_addr;
-	int pending_ovl_cursor_x;
-	int pending_ovl_cursor_y;
 };
 
-struct mtk_dsi {
-	struct drm_device *drm_dev;
-	struct drm_encoder encoder;
-	struct drm_connector conn;
-	struct drm_panel *panel;
-	struct drm_bridge *bridge;
-	struct mipi_dsi_host host;
-	struct regulator *disp_supplies;
+struct crtc_ddp_context {
+	struct device		*dev;
+	struct drm_device	*drm_dev;
+	struct mtk_drm_crtc	*crtc;
+	struct mediatek_drm_plane		planes[OVL_LAYER_NR];
+	int	pipe;
 
-	void __iomem *dsi_reg_base;
-	void __iomem *dsi_tx_reg_base;
+	struct device		*ddp_dev;
+	u32			ddp_comp_nr;
+	struct clk		**ddp_comp_clk;
+	void __iomem		**ddp_comp_regs;
+	struct mediatek_ddp_component **ddp_comp;
 
-	struct clk *dsi_disp_clk_cg;
-	struct clk *dsi_dsi_clk_cg;
-	struct clk *dsi_div2_clk_cg;
+	bool			pending_config;
+	unsigned int		pending_width;
+	unsigned int		pending_height;
 
-	struct clk *dsi0_engine_clk_cg;
-	struct clk *dsi0_digital_clk_cg;
+	bool			pending_ovl_config;
+	bool			pending_ovl_enable;
+	unsigned int		pending_ovl_addr;
+	unsigned int		pending_ovl_width;
+	unsigned int		pending_ovl_height;
+	unsigned int		pending_ovl_pitch;
+	unsigned int		pending_ovl_format;
 
-	u32 pll_clk_rate;
+	bool			pending_ovl_cursor_config;
+	bool			pending_ovl_cursor_enable;
+	unsigned int		pending_ovl_cursor_addr;
+	int			pending_ovl_cursor_x;
+	int			pending_ovl_cursor_y;
+};
 
-	unsigned long mode_flags;
-	enum mipi_dsi_pixel_format format;
-	unsigned int lanes;
-	struct videomode vm;
-	bool enabled;
+struct mediatek_drm_debugfs_table {
+	char name[8];
+	unsigned int reg_base;
+	unsigned int offset[2];
+	unsigned int length[2];
 };
 
 /* ------------------------------------------------------------------------- */
@@ -168,24 +87,24 @@ struct mtk_dsi {
 static char debug_buffer[2048];
 void __iomem *gdrm_disp_base[8];
 void __iomem *gdrm_hdmi_base[6];
-int gdrm_disp_table[8] = {
-	0x14000000,
-	0x1400c000,	/* OVL0 */
-	0x1400e000,	/* RDMA0 */
-	0x14013000,	/* COLOR0 */
-	0x14015000,	/* AAL */
-	0x1401a000,	/* UFOE */
-	0x14020000,
-	0x14023000	/* OD */
+struct mediatek_drm_debugfs_table gdrm_disp_table[8] = {
+	{"OVL0 ", 0x1400c000, {0, 0xf40}, {0x260, 0x80}},
+	{"COLOR0 ", 0x14013000, {0x400, 0xc00}, {0x100, 0x100}},
+	{"AAL ", 0x14015000, {0, 0}, {0x100, 0}},
+	{"OD ", 0x14023000, {0, 0}, {0x100, 0}},
+	{"RDMA0", 0x1400e000, {0, 0}, {0x100, 0}},
+	{"UFOE ", 0x1401a000, {0, 0}, {0x100, 0}},
+	{"CONFIG ", 0x14000000, {0, 0}, {0x120, 0}},
+	{"MUTEX ", 0x14020000, {0, 0}, {0x100, 0}}
 };
 
-int gdrm_hdmi_table[6] = {
-	0x14000000,	/* CONFIG */
-	0x1400d000,	/* OVL1 */
-	0x1400f000,	/* RDMA1 */
-	0x14014000,	/* COLOR1 */
-	0x14016000,	/* GAMMA */
-	0x1401b000	/* DSI0 */
+struct mediatek_drm_debugfs_table gdrm_hdmi_table[6] = {
+	{"OVL1 ", 0x1400d000, {0, 0xf40}, {0x260, 0x80}},
+	{"COLOR1 ", 0x14014000, {0x400, 0xc00}, {0x100, 0x100}},
+	{"GAMMA ", 0x14016000, {0, 0}, {0x100, 0}},
+	{"RDMA1 ", 0x1400f000, {0, 0}, {0x100, 0}},
+	{"CONFIG ", 0x14000000, {0, 0}, {0x120, 0}},
+	{"MUTEX ", 0x14020000, {0, 0}, {0x100, 0}}
 };
 
 struct drm_device* gdev;
@@ -231,20 +150,18 @@ static void process_dbg_opt(const char *opt)
 		if (kstrtoul(np, 16, &val))
 			goto error;
 
-		for (i = 0; i < sizeof(gdrm_disp_table)/sizeof(int); i++) {
-			if (addr > gdrm_disp_table[i] &&
-			addr < gdrm_disp_table[i] + 0x1000) {
-				addr -= gdrm_disp_table[i];
-				writel(val, gdrm_disp_base[i] + addr);
+		for (i = 0; i < sizeof(gdrm_disp_table)/sizeof(struct mediatek_drm_debugfs_table); i++) {
+			if (addr > gdrm_disp_table[i].reg_base &&
+			addr < gdrm_disp_table[i].reg_base + 0x1000) {
+				writel(val, gdrm_disp_base[i] + addr - gdrm_disp_table[i].reg_base);
 				break;
 			}
 		}
 
-		for (i = 0; i < sizeof(gdrm_hdmi_table)/sizeof(int); i++) {
-			if (addr > gdrm_hdmi_table[i] &&
-			addr < gdrm_hdmi_table[i] + 0x1000) {
-				addr -= gdrm_hdmi_table[i];
-				writel(val, gdrm_hdmi_base[i] + addr);
+		for (i = 0; i < sizeof(gdrm_hdmi_table)/sizeof(struct mediatek_drm_debugfs_table); i++) {
+			if (addr > gdrm_hdmi_table[i].reg_base &&
+			addr < gdrm_hdmi_table[i].reg_base + 0x1000) {
+				writel(val, gdrm_hdmi_base[i] + addr - gdrm_hdmi_table[i].reg_base);
 				break;
 			}
 		}
@@ -256,194 +173,69 @@ static void process_dbg_opt(const char *opt)
 		if (kstrtoul(p, 16, &addr))
 			goto error;
 
-		for (i = 0; i < sizeof(gdrm_disp_table)/sizeof(int); i++) {
-			if (addr >= gdrm_disp_table[i] &&
-			addr < gdrm_disp_table[i] + 0x1000) {
-				addr -= gdrm_disp_table[i];
-				DRM_INFO("Read register 0x%08X: 0x%08X\n",
-					(unsigned int)addr + gdrm_disp_table[i],
-					readl(gdrm_disp_base[i] + addr));
+		for (i = 0; i < sizeof(gdrm_disp_table)/sizeof(struct mediatek_drm_debugfs_table); i++) {
+			if (addr >= gdrm_disp_table[i].reg_base &&
+			addr < gdrm_disp_table[i].reg_base + 0x1000) {
+				DRM_INFO("%8s Read register 0x%08lX: 0x%08X\n",
+					gdrm_disp_table[i].name, addr,
+					readl(gdrm_disp_base[i] + addr - gdrm_disp_table[i].reg_base));
 				break;
 			}
 		}
 
-		for (i = 0; i < sizeof(gdrm_hdmi_table)/sizeof(int); i++) {
-			if (addr >= gdrm_hdmi_table[i] &&
-			addr < gdrm_hdmi_table[i] + 0x1000) {
-				addr -= gdrm_hdmi_table[i];
-				DRM_INFO("Read register 0x%08X: 0x%08X\n",
-					(unsigned int)addr + gdrm_hdmi_table[i],
-					readl(gdrm_hdmi_base[i] + addr));
+		for (i = 0; i < sizeof(gdrm_hdmi_table)/sizeof(struct mediatek_drm_debugfs_table); i++) {
+			if (addr >= gdrm_hdmi_table[i].reg_base &&
+			addr < gdrm_hdmi_table[i].reg_base + 0x1000) {
+				DRM_INFO("%8s Read register 0x%08lX: 0x%08X\n",
+					gdrm_hdmi_table[i].name, addr,
+					readl(gdrm_hdmi_base[i] + addr - gdrm_hdmi_table[i].reg_base));
 				break;
 			}
 		}
-	} else if (0 == strncmp(opt, "ovl0:", 5)) {
-		int i;
-
-		/* OVL */
-		for (i = 0; i < 0x260; i += 16)
-			DRM_INFO("OVL   0x%08X: %08X %08X %08X %08X\n",
-			gdrm_disp_table[1] + i,
-			readl(gdrm_disp_base[1] + i),
-			readl(gdrm_disp_base[1] + i + 4),
-			readl(gdrm_disp_base[1] + i + 8),
-			readl(gdrm_disp_base[1] + i + 12));
-		for (i = 0xf40; i < 0xfc0; i += 16)
-			DRM_INFO("OVL   0x%08X: %08X %08X %08X %08X\n",
-			gdrm_disp_table[1] + i,
-			readl(gdrm_disp_base[1] + i),
-			readl(gdrm_disp_base[1] + i + 4),
-			readl(gdrm_disp_base[1] + i + 8),
-			readl(gdrm_disp_base[1] + i + 12));
 	} else if (0 == strncmp(opt, "dump:", 5)) {
-		int i;
+		int i, j;
 
-		/* CONFIG */
-		for (i = 0; i < 0x120; i += 16)
-			DRM_INFO("CFG   0x%08X: %08X %08X %08X %08X\n",
-			gdrm_disp_table[0] + i,
-			readl(gdrm_disp_base[0] + i),
-			readl(gdrm_disp_base[0] + i + 4),
-			readl(gdrm_disp_base[0] + i + 8),
-			readl(gdrm_disp_base[0] + i + 12));
+		for (i = 0; i < sizeof(gdrm_disp_table)/sizeof(struct mediatek_drm_debugfs_table); i++) {
+			for (j = gdrm_disp_table[i].offset[0]; j < gdrm_disp_table[i].offset[0] + gdrm_disp_table[i].length[0]; j += 16)
+			DRM_INFO("%8s 0x%08X: %08X %08X %08X %08X\n",
+					gdrm_disp_table[i].name,
+					gdrm_disp_table[i].reg_base + j,
+					readl(gdrm_disp_base[i] + j),
+					readl(gdrm_disp_base[i] + j + 0x4),
+					readl(gdrm_disp_base[i] + j + 0x8),
+					readl(gdrm_disp_base[i] + j + 0xc));
 
-		/* OVL */
-		for (i = 0; i < 0x260; i += 16)
-			DRM_INFO("OVL   0x%08X: %08X %08X %08X %08X\n",
-			gdrm_disp_table[1] + i,
-			readl(gdrm_disp_base[1] + i),
-			readl(gdrm_disp_base[1] + i + 4),
-			readl(gdrm_disp_base[1] + i + 8),
-			readl(gdrm_disp_base[1] + i + 12));
-		for (i = 0xf40; i < 0xfc0; i += 16)
-			DRM_INFO("OVL   0x%08X: %08X %08X %08X %08X\n",
-			gdrm_disp_table[1] + i,
-			readl(gdrm_disp_base[1] + i),
-			readl(gdrm_disp_base[1] + i + 4),
-			readl(gdrm_disp_base[1] + i + 8),
-			readl(gdrm_disp_base[1] + i + 12));
-
-		/* RDMA */
-		for (i = 0; i < 0x100; i += 16)
-			DRM_INFO("RDMA  0x%08X: %08X %08X %08X %08X\n",
-			gdrm_disp_table[2] + i,
-			readl(gdrm_disp_base[2] + i),
-			readl(gdrm_disp_base[2] + i + 4),
-			readl(gdrm_disp_base[2] + i + 8),
-			readl(gdrm_disp_base[2] + i + 12));
-
-		/* COLOR0 */
-		for (i = 0x400; i < 0x500; i += 16)
-			DRM_INFO("COLOR 0x%08X: %08X %08X %08X %08X\n",
-			gdrm_disp_table[3] + i,
-			readl(gdrm_disp_base[3] + i),
-			readl(gdrm_disp_base[3] + i + 4),
-			readl(gdrm_disp_base[3] + i + 8),
-			readl(gdrm_disp_base[3] + i + 12));
-		for (i = 0xC00; i < 0xD00; i += 16)
-			DRM_INFO("COLOR 0x%08X: %08X %08X %08X %08X\n",
-			gdrm_disp_table[3] + i,
-			readl(gdrm_disp_base[3] + i),
-			readl(gdrm_disp_base[3] + i + 4),
-			readl(gdrm_disp_base[3] + i + 8),
-			readl(gdrm_disp_base[3] + i + 12));
-
-		/* AAL */
-		for (i = 0; i < 0x100; i += 16)
-			DRM_INFO("AAL   0x%08X: %08X %08X %08X %08X\n",
-			gdrm_disp_table[4] + i,
-			readl(gdrm_disp_base[4] + i),
-			readl(gdrm_disp_base[4] + i + 4),
-			readl(gdrm_disp_base[4] + i + 8),
-			readl(gdrm_disp_base[4] + i + 12));
-
-		/* UFOE */
-		for (i = 0; i < 0x100; i += 16)
-			DRM_INFO("UFOE  0x%08X: %08X %08X %08X %08X\n",
-			gdrm_disp_table[5] + i,
-			readl(gdrm_disp_base[5] + i),
-			readl(gdrm_disp_base[5] + i + 4),
-			readl(gdrm_disp_base[5] + i + 8),
-			readl(gdrm_disp_base[5] + i + 12));
-
-		/* MUTEX */
-		for (i = 0; i < 0x100; i += 16)
-			DRM_INFO("MUTEX 0x%08X: %08X %08X %08X %08X\n",
-			gdrm_disp_table[6] + i,
-			readl(gdrm_disp_base[6] + i),
-			readl(gdrm_disp_base[6] + i + 4),
-			readl(gdrm_disp_base[6] + i + 8),
-			readl(gdrm_disp_base[6] + i + 12));
-
-		/* OD */
-		for (i = 0; i < 0x100; i += 16)
-			DRM_INFO("OD    0x%08X: %08X %08X %08X %08X\n",
-			gdrm_disp_table[7] + i,
-			readl(gdrm_disp_base[7] + i),
-			readl(gdrm_disp_base[7] + i + 4),
-			readl(gdrm_disp_base[7] + i + 8),
-			readl(gdrm_disp_base[7] + i + 12));
+			for (j = gdrm_disp_table[i].offset[1]; j < gdrm_disp_table[i].offset[1] + gdrm_disp_table[i].length[1]; j += 16)
+			DRM_INFO("%8s 0x%08X: %08X %08X %08X %08X\n",
+					gdrm_disp_table[i].name,
+					gdrm_disp_table[i].reg_base + j,
+					readl(gdrm_disp_base[i] + j),
+					readl(gdrm_disp_base[i] + j + 0x4),
+					readl(gdrm_disp_base[i] + j + 0x8),
+					readl(gdrm_disp_base[i] + j + 0xc));
+		}
 	} else if (0 == strncmp(opt, "hdmi:", 5)) {
-		int i;
+		int i, j;
 
-		/* CONFIG */
-		for (i = 0; i < 0x120; i += 16)
-			DRM_INFO("CFG    0x%08X: %08X %08X %08X %08X\n",
-			gdrm_hdmi_table[0] + i,
-			readl(gdrm_hdmi_base[0] + i),
-			readl(gdrm_hdmi_base[0] + i + 4),
-			readl(gdrm_hdmi_base[0] + i + 8),
-			readl(gdrm_hdmi_base[0] + i + 12));
+		for (i = 0; i < sizeof(gdrm_hdmi_table)/sizeof(struct mediatek_drm_debugfs_table); i++) {
+			for (j = gdrm_hdmi_table[i].offset[0]; j < gdrm_hdmi_table[i].offset[0] + gdrm_hdmi_table[i].length[0]; j += 16)
+			DRM_INFO("%8s 0x%08X: %08X %08X %08X %08X\n",
+					gdrm_hdmi_table[i].name,
+					gdrm_hdmi_table[i].reg_base + j,
+					readl(gdrm_hdmi_base[i] + j),
+					readl(gdrm_hdmi_base[i] + j + 0x4),
+					readl(gdrm_hdmi_base[i] + j + 0x8),
+					readl(gdrm_hdmi_base[i] + j + 0xc));
 
-		/* OVL1 */
-		for (i = 0; i < 0x260; i += 16)
-			DRM_INFO("OVL1   0x%08X: %08X %08X %08X %08X\n",
-			gdrm_hdmi_table[1] + i,
-			readl(gdrm_hdmi_base[1] + i),
-			readl(gdrm_hdmi_base[1] + i + 4),
-			readl(gdrm_hdmi_base[1] + i + 8),
-			readl(gdrm_hdmi_base[1] + i + 12));
-		for (i = 0xf40; i < 0xfc0; i += 16)
-			DRM_INFO("OVL1   0x%08X: %08X %08X %08X %08X\n",
-			gdrm_hdmi_table[1] + i,
-			readl(gdrm_hdmi_base[1] + i),
-			readl(gdrm_hdmi_base[1] + i + 4),
-			readl(gdrm_hdmi_base[1] + i + 8),
-			readl(gdrm_hdmi_base[1] + i + 12));
-
-		/* RDMA1 */
-		for (i = 0; i < 0x100; i += 16)
-			DRM_INFO("RDMA1  0x%08X: %08X %08X %08X %08X\n",
-			gdrm_hdmi_table[2] + i,
-			readl(gdrm_hdmi_base[2] + i),
-			readl(gdrm_hdmi_base[2] + i + 4),
-			readl(gdrm_hdmi_base[2] + i + 8),
-			readl(gdrm_hdmi_base[2] + i + 12));
-
-		/* COLOR1 */
-		for (i = 0x400; i < 0x500; i += 16)
-			DRM_INFO("COLOR1 0x%08X: %08X %08X %08X %08X\n",
-			gdrm_hdmi_table[3] + i,
-			readl(gdrm_hdmi_base[3] + i),
-			readl(gdrm_hdmi_base[3] + i + 4),
-			readl(gdrm_hdmi_base[3] + i + 8),
-			readl(gdrm_hdmi_base[3] + i + 12));
-		for (i = 0xC00; i < 0xD00; i += 16)
-			DRM_INFO("COLOR1 0x%08X: %08X %08X %08X %08X\n",
-			gdrm_hdmi_table[3] + i,
-			readl(gdrm_hdmi_base[3] + i),
-			readl(gdrm_hdmi_base[3] + i + 4),
-			readl(gdrm_hdmi_base[3] + i + 8),
-			readl(gdrm_hdmi_base[3] + i + 12));
-
-		/* GAMMA */
-		for (i = 0; i < 0x100; i += 16)
-			DRM_INFO("GAMMA  0x%08X: %08X %08X %08X %08X\n",
-			gdrm_hdmi_table[4] + i,
-			readl(gdrm_hdmi_base[4] + i),
-			readl(gdrm_hdmi_base[4] + i + 4),
-			readl(gdrm_hdmi_base[4] + i + 8),
-			readl(gdrm_hdmi_base[4] + i + 12));
+			for (j = gdrm_hdmi_table[i].offset[1]; j < gdrm_hdmi_table[i].offset[1] + gdrm_hdmi_table[i].length[1]; j += 16)
+			DRM_INFO("%8s 0x%08X: %08X %08X %08X %08X\n",
+					gdrm_hdmi_table[i].name,
+					gdrm_hdmi_table[i].reg_base + j,
+					readl(gdrm_hdmi_base[i] + j),
+					readl(gdrm_hdmi_base[i] + j + 0x4),
+					readl(gdrm_hdmi_base[i] + j + 0x8),
+					readl(gdrm_hdmi_base[i] + j + 0xc));
+		}
 	} else {
 	    goto error;
 	}
@@ -516,50 +308,35 @@ void mediatek_drm_debugfs_init(struct drm_device *dev)
 {
 	struct mtk_drm_private *priv = dev->dev_private;
 	struct mtk_drm_crtc *mtk_crtc;
-	struct crtc_main_context *ctx0;
-	struct crtc_ext_context  *ctx1;
+	struct crtc_ddp_context *crtc_ddp;
 	struct ddp_context *ddp;
 
-	struct device_node *node;
-	struct platform_device *pdev;
+	int i;
 
 	DRM_INFO("mediatek_drm_debugfs_init\n");
 	mtkdrm_dbgfs = debugfs_create_file("mtkdrm", S_IFREG | S_IRUGO |
 			S_IWUSR | S_IWGRP, NULL, (void *)0, &debug_fops);
 
 	mtk_crtc = to_mtk_crtc(priv->crtc[0]);
-	ctx0 = (struct crtc_main_context *)mtk_crtc->ctx;
-	ddp = dev_get_drvdata(ctx0->ddp_dev);
-	gdev = ctx0->drm_dev;
+	crtc_ddp = (struct crtc_ddp_context *)mtk_crtc->ctx;
 
-	node = of_parse_phandle(dev->dev->of_node, "connectors", 0);
-	if (!node) {
-		dev_err(dev->dev, "mediatek_drm_debugfs_init: Get dsi node fail.\n");
-		return;
-	}
+	gdev = crtc_ddp->drm_dev;
+	ddp = dev_get_drvdata(crtc_ddp->ddp_dev);
+	//ddp = crtc_ddp->ddp_dev;
 
-	pdev = of_find_device_by_node(node);
-	if (WARN_ON(!pdev)) {
-		dev_err(dev->dev, "mediatek_drm_debugfs_init: Find dsi device fail.\n");
-		return;
-	}
-
-	gdrm_disp_base[0] = ddp->config_regs;
-	gdrm_disp_base[1] = ctx0->ovl0_regs;
-	gdrm_disp_base[2] = ctx0->rdma0_regs;
-	gdrm_disp_base[3] = ctx0->color0_regs;
-	gdrm_disp_base[4] = ctx0->aal_regs;
-	gdrm_disp_base[5] = ctx0->ufoe_regs;
-	gdrm_disp_base[6] = ddp->mutex_regs;
-	gdrm_disp_base[7] = ctx0->od_regs;
+	for (i = 0; i < crtc_ddp->ddp_comp_nr; i++)
+		gdrm_disp_base[i] = crtc_ddp->ddp_comp_regs[i];
+	gdrm_disp_base[i++] = ddp->config_regs;
+	gdrm_disp_base[i++] = ddp->mutex_regs;
 
 	mtk_crtc = to_mtk_crtc(priv->crtc[1]);
-	ctx1 = (struct crtc_ext_context *)mtk_crtc->ctx;
-	gdrm_hdmi_base[0] = ddp->config_regs;
-	gdrm_hdmi_base[1] = ctx1->ovl1_regs;
-	gdrm_hdmi_base[2] = ctx1->rdma1_regs;
-	gdrm_hdmi_base[3] = ctx1->color1_regs;
-	gdrm_hdmi_base[4] = ctx1->gamma_regs;
+	crtc_ddp = (struct crtc_ddp_context *)mtk_crtc->ctx;
+	for (i = 0; i < crtc_ddp->ddp_comp_nr; i++)
+		gdrm_hdmi_base[i] = crtc_ddp->ddp_comp_regs[i];
+	gdrm_hdmi_base[i++] = ddp->config_regs;
+	gdrm_hdmi_base[i++] = ddp->mutex_regs;
+
+	DRM_INFO("mediatek_drm_debugfs_init..done\n");
 }
 
 void mediatek_drm_debugfs_deinit(void)
