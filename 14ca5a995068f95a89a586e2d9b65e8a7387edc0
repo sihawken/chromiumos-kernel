@@ -22,6 +22,30 @@
       "revId": "14ca5a995068f95a89a586e2d9b65e8a7387edc0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0d57a2ea_2fba49b9",
+        "filename": "arch/arm/boot/dts/rk3288-rialto-rev0.dts",
+        "patchSetId": 2
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1121105
+      },
+      "writtenOn": "2015-07-29T05:32:56Z",
+      "side": 1,
+      "message": "In generally, I think we should need CL:288413. The rialto will be always pass with runin tests.                                                                                                    In some case, the system maybe need the gpu to run on chromium, but I believe we don\u0027t need the high gpu frequency to waste power consumption, since they don\u0027t have the monitor and have the enough performance.",
+      "parentUuid": "6dae5efb_f51472d3",
+      "range": {
+        "startLine": 129,
+        "startChar": 13,
+        "endLine": 129,
+        "endChar": 18
+      },
+      "revId": "14ca5a995068f95a89a586e2d9b65e8a7387edc0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
