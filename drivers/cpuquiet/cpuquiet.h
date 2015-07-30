@@ -34,6 +34,10 @@ extern int cpuquiet_sysfs_init(void);
 extern void cpuquiet_sysfs_exit(void);
 extern int cpuquiet_add_dev(struct device *dev, unsigned int cpu);
 extern void cpuquiet_remove_dev(unsigned int cpu);
+extern int cpuquiet_stats_init(void);
+extern void cpuquiet_stats_exit(void);
+extern void cpuquiet_stats_update(unsigned int cpu, bool up,
+		u64 trans_overhead_us);
 #else
 static inline int cpuquiet_sysfs_init(void)
 {
@@ -50,6 +54,19 @@ static inline int cpuquiet_add_dev(struct device *dev, unsigned int cpu)
 }
 
 static inline void cpuquiet_remove_dev(unsigned int cpu)
+{
+}
+static inline int cpuquiet_stats_init(void)
+{
+	return 0;
+}
+
+static inline void cpuquiet_stats_exit(void)
+{
+}
+
+static inline void cpuquiet_stats_update(unsigned int cpu, bool up,
+		u64 trans_overhead_us)
 {
 }
 #endif

@@ -26,6 +26,7 @@
 #define CPUQUIET_NAME_LEN 16
 
 #define NR_BOOST_CPUS 		CONFIG_NR_BOOST_CPUS
+#define CPUQUIET_DEFAULT_AVG_HOTPLUG_LATENCY_MS	2
 
 struct cpuquiet_governor {
 	char			name[CPUQUIET_NAME_LEN];
@@ -49,16 +50,30 @@ struct cpuquiet_platform_info {
 
 extern int cpuquiet_register_governor(struct cpuquiet_governor *gov);
 extern void cpuquiet_unregister_governor(struct cpuquiet_governor *gov);
-extern int cpuquiet_quiesce_cpu(unsigned int cpunumber, bool sync);
-extern int cpuquiet_wake_cpu(unsigned int cpunumber, bool sync);
-extern int cpuquiet_register_driver(struct cpuquiet_driver *drv);
-extern void cpuquiet_unregister_driver(struct cpuquiet_driver *drv);
 extern int cpuquiet_get_avg_hotplug_latency(void);
-extern int cpuquiet_cpu_up(unsigned int cpunumber, bool sync);
-extern int cpuquiet_cpu_down(unsigned int cpunumber, bool sync);
-extern int cpuquiet_remove_common(struct platform_device *pdev);
-extern int cpuquiet_probe_common(struct platform_device *pdev);
-extern int cpuquiet_probe_common_post(struct platform_device *pdev);
+extern int cpuquiet_init(struct cpuquiet_platform_info *plat_info);
+
+/**
+ * cpuquiet_wake_quiesce_cpu - brings cpu up/down and collects stats
+ *
+ * @cpunumber: number of cpu to bring up/down
+ * @sync: whether or not we are collecting hotplug overhead
+ * @up: whether we want to bring the cpu up or down
+ *
+ * Returns 0 on success, an error otherwise
+ */
+extern int cpuquiet_wake_quiesce_cpu(unsigned int cpunumber, bool sync,
+								bool up);
+
+static inline int cpuquiet_wake_cpu(unsigned int cpunumber, bool sync)
+{
+	return cpuquiet_wake_quiesce_cpu(cpunumber, sync, true);
+}
+
+static inline int cpuquiet_quiesce_cpu(unsigned int cpunumber, bool sync)
+{
+	return cpuquiet_wake_quiesce_cpu(cpunumber, sync, false);
+}
 
 #ifdef CONFIG_CPU_QUIET_STATS
 /* Sysfs support */

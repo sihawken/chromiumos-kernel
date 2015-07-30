@@ -1,5 +1,5 @@
 /*
- * Derived from drivers/cpuquiet/cpuquiet-tegra.c
+ * drivers/cpuquiet/cpuquiet.c - Core cpuquiet functionality
  *
  * Copyright (c) 2012-2013 NVIDIA CORPORATION.  All rights reserved.
  *
@@ -27,15 +27,10 @@
 
 #include "cpuquiet.h"
 
-#define DEFAULT_AVG_HOTPLUG_LATENCY_MS	2
-#define DEFAULT_HOTPLUG_DELAY_MS	100
-
-static struct cpuquiet_driver cpuquiet_drv = {
-	.name			= "cpuquiet_drv",
-	.avg_hotplug_latency_ms	= DEFAULT_AVG_HOTPLUG_LATENCY_MS,
-};
+#define DEFAULT_HOTPLUG_TIMEOUT_MS	100
 
 static DEFINE_MUTEX(cpuquiet_cpu_lock);
+DEFINE_MUTEX(cpuquiet_lock);
 
 static struct workqueue_struct *cpuquiet_wq;
 static struct work_struct cpuquiet_work;
@@ -47,12 +42,18 @@ static unsigned long hotplug_timeout;
 static struct cpumask cr_online_requests;
 static struct cpumask cr_offline_requests;
 
+static struct platform_device *cpuquiet_pdev;
+
 static void cpuquiet_work_func(struct work_struct *work);
 
+/**
+ * update_core_config - queues the work of onlining/offlining cpus
+ *
+ * @cpunumber: number of cpu to bring up/down
+ * @up: whether we want to bring the cpu up or down
+ */
 static int update_core_config(unsigned int cpunumber, bool up)
 {
-	int ret = 0;
-
 	mutex_lock(&cpuquiet_cpu_lock);
 
 	if (up) {
@@ -67,15 +68,24 @@ static int update_core_config(unsigned int cpunumber, bool up)
 
 	mutex_unlock(&cpuquiet_cpu_lock);
 
-	return ret;
+	return 0;
 }
 
-int cpuquiet_cpu_down(unsigned int cpunumber, bool sync)
+/**
+ * cpuquiet_cpu_up_down - brings cpu up/down
+ *
+ * @cpunumber: number of cpu to bring up/down
+ * @sync: whether or not we are collecting hotplug overhead
+ * @up: whether we want to bring the cpu up or down
+ *
+ * Returns 0 on success, ETIMEDOUT on timeout (or other error)
+ */
+static int cpuquiet_cpu_up_down(unsigned int cpunumber, bool sync, bool up)
 {
 	unsigned long timeout = msecs_to_jiffies(hotplug_timeout);
 	int err = 0;
 
-	err = update_core_config(cpunumber, false);
+	err = update_core_config(cpunumber, up);
 	if (err || !sync)
 		return err;
 
@@ -89,29 +99,40 @@ int cpuquiet_cpu_down(unsigned int cpunumber, bool sync)
 	else
 		return -ETIMEDOUT;
 }
-EXPORT_SYMBOL(cpuquiet_cpu_down);
+EXPORT_SYMBOL(cpuquiet_cpu_up_down);
 
-int cpuquiet_cpu_up(unsigned int cpunumber, bool sync)
+int cpuquiet_wake_quiesce_cpu(unsigned int cpunumber, bool sync, bool up)
 {
-	unsigned long timeout = msecs_to_jiffies(hotplug_timeout);
-	int err = 0;
+	int err = -EPERM;
+	ktime_t before, after;
+	u64 delta;
 
-	err = update_core_config(cpunumber, true);
-	if (err || !sync)
-		return err;
+	mutex_lock(&cpuquiet_lock);
 
-	err = wait_event_interruptible_timeout(wait_cpu, cpu_online(cpunumber),
-						timeout);
+	/*
+	 * If sync is false, we will not be collecting hotplug overhead
+	 * and this value should be ignored.
+	 */
+	before = ktime_get();
+	err = cpuquiet_cpu_up_down(cpunumber, sync, up);
+	after = ktime_get();
+	delta = (u64) ktime_to_us(ktime_sub(after, before));
 
-	if (err < 0)
-		return err;
-	if (err > 0)
-		return 0;
-	else
-		return -ETIMEDOUT;
+	mutex_unlock(&cpuquiet_lock);
+
+	if (!err)
+		cpuquiet_stats_update(cpunumber, up, delta);
+
+	return err;
 }
-EXPORT_SYMBOL(cpuquiet_cpu_up);
+EXPORT_SYMBOL(cpuquiet_wake_quiesce_cpu);
 
+/**
+ * cpuquiet_work_func - does work of bringing CPUs up/down
+ *
+ * @cr_online_requests: specifies which CPUs to be brought online
+ * @cr_offline_requests: specifies which CPUs to be taken offline
+ */
 static void __cpuinit cpuquiet_work_func(struct work_struct *work)
 {
 	int count = -1;
@@ -167,6 +188,9 @@ static void __cpuinit cpuquiet_work_func(struct work_struct *work)
 	wake_up_interruptible(&wait_cpu);
 }
 
+/**
+ * minmax_cpus_notify - callback on changing the min/max number of CPUs
+ */
 static int minmax_cpus_notify(struct notifier_block *nb, unsigned long n,
 				void *p)
 {
@@ -194,7 +218,75 @@ static struct attribute_group cpuquiet_attrs_group = {
 };
 #endif /* CONFIG_CPU_QUIET_STATS */
 
-int __init cpuquiet_probe(struct platform_device *pdev)
+int cpuquiet_get_avg_hotplug_latency(void)
+{
+	struct cpuquiet_platform_info *plat_info =
+				cpuquiet_pdev->dev.platform_data;
+
+	/*
+	 * Our cpuquiet platform device should have been initialized with a
+	 * valid struct cpuquiet_platform_info
+	 */
+	BUG_ON(!plat_info);
+	return plat_info->avg_hotplug_latency_ms;
+}
+
+
+static int cpuquiet_register_devices(void)
+{
+	int err = 0;
+	unsigned int cpu;
+	struct device *dev;
+
+	mutex_lock(&cpuquiet_lock);
+
+	err = cpuquiet_sysfs_init();
+	if (err)
+		goto out_busy;
+
+	for_each_possible_cpu(cpu) {
+		dev = get_cpu_device(cpu);
+		if (dev) {
+			err = cpuquiet_add_dev(dev, cpu);
+			if (err)
+				goto out_add_dev;
+		}
+	}
+
+	err = cpuquiet_stats_init();
+	if (err)
+		goto out_add_dev;
+
+	cpuquiet_switch_governor(cpuquiet_get_first_governor());
+	mutex_unlock(&cpuquiet_lock);
+
+	return 0;
+
+out_add_dev:
+	for_each_possible_cpu(cpu)
+		cpuquiet_remove_dev(cpu);
+out_busy:
+	mutex_unlock(&cpuquiet_lock);
+
+	return err;
+}
+
+static void cpuquiet_unregister_devices(void)
+{
+	unsigned int cpu;
+
+
+	mutex_lock(&cpuquiet_lock);
+	/* stop current governor first */
+	cpuquiet_switch_governor(NULL);
+	for_each_possible_cpu(cpu)
+		cpuquiet_remove_dev(cpu);
+	cpuquiet_stats_exit();
+	cpuquiet_sysfs_exit();
+	mutex_unlock(&cpuquiet_lock);
+}
+
+static int __init cpuquiet_probe(struct platform_device *pdev)
 {
 	int err = 0;
 
@@ -212,36 +304,38 @@ int __init cpuquiet_probe(struct platform_device *pdev)
 
 	INIT_WORK(&cpuquiet_work, cpuquiet_work_func);
 
-	hotplug_timeout = DEFAULT_HOTPLUG_DELAY_MS;
+	hotplug_timeout = DEFAULT_HOTPLUG_TIMEOUT_MS;
 	cpumask_clear(&cr_online_requests);
 	cpumask_clear(&cr_offline_requests);
 
-	err = pm_qos_add_notifier(PM_QOS_MIN_ONLINE_CPUS, &minmax_cpus_notifier);
+	err = pm_qos_add_notifier(PM_QOS_MIN_ONLINE_CPUS,
+						&minmax_cpus_notifier);
 	if (err) {
 		pr_err("Failed to register min cpus PM QoS notifier\n");
 		goto destroy_wq;
 	}
-	err = pm_qos_add_notifier(PM_QOS_MAX_ONLINE_CPUS, &minmax_cpus_notifier);
+	err = pm_qos_add_notifier(PM_QOS_MAX_ONLINE_CPUS,
+						&minmax_cpus_notifier);
 	if (err) {
 		pr_err("Failed to register max cpus PM QoS notifier\n");
 		goto remove_min;
 	}
 
-	err = cpuquiet_register_driver(&cpuquiet_drv);
+	err = cpuquiet_register_devices();
 	if (err)
 		goto remove_max;
 
 #ifdef CONFIG_QPU_QUIET_STATS
 	err = cpuquiet_register_attrs(&cpuquiet_attrs_group);
 	if (err)
-		goto unreg_driver;
+		goto unreg_devices;
 #endif
 
 	return 0;
 
 #ifdef CONFIG_QPU_QUIET_STATS
 unreg_driver:
-	cpuquiet_unregsiter_driver(cpuquiet_drv);
+	cpuquiet_unregsiter_devices();
 #endif
 remove_max:
 	pm_qos_remove_notifier(PM_QOS_MAX_ONLINE_CPUS, &minmax_cpus_notifier);
@@ -252,9 +346,8 @@ destroy_wq:
 
 	return err;
 }
-EXPORT_SYMBOL(cpuquiet_probe);
 
-int cpuquiet_remove(struct platform_device *pdev)
+static int cpuquiet_remove(struct platform_device *pdev)
 {
 
 #ifdef CONFIG_CPU_QUIET_STATS
@@ -262,12 +355,11 @@ int cpuquiet_remove(struct platform_device *pdev)
 #endif
 	pm_qos_remove_notifier(PM_QOS_MAX_ONLINE_CPUS, &minmax_cpus_notifier);
 	pm_qos_remove_notifier(PM_QOS_MIN_ONLINE_CPUS, &minmax_cpus_notifier);
-	cpuquiet_unregister_driver(&cpuquiet_drv);
+	cpuquiet_unregister_devices();
 	destroy_workqueue(cpuquiet_wq);
 
 	return 0;
 }
-EXPORT_SYMBOL(cpuquiet_remove);
 
 static struct platform_driver cpuquiet_platdrv __refdata = {
 	.driver = {
@@ -279,25 +371,20 @@ static struct platform_driver cpuquiet_platdrv __refdata = {
 };
 module_platform_driver(cpuquiet_platdrv);
 
-/*
- * Requires a plat_info with at least the name field filled in
+/**
+ * cpuquiet_init - Initializes the cpuquiet module
+ *
+ * @plat_info: A valid struct containing info for current platform
  */
 int __init cpuquiet_init(struct cpuquiet_platform_info *plat_info)
 {
 	struct platform_device_info devinfo = { .name = "cpuquiet", };
 
-	if (!plat_info)
+	if (!plat_info || plat_info->avg_hotplug_latency_ms <= 0)
 		return -EINVAL;
 
-	if (plat_info->avg_hotplug_latency_ms > 0)
-		cpuquiet_drv.avg_hotplug_latency_ms =
-			plat_info->avg_hotplug_latency_ms;
-	else
-		pr_warn("Using default average hotplug latency for %s",
-			devinfo.name);
 
-
-	platform_device_register_full(&devinfo);
+	cpuquiet_pdev = platform_device_register_full(&devinfo);
 
 	return 0;
 }

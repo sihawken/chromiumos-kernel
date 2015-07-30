@@ -36,6 +36,8 @@ static struct regulator *cpu_reg;
 static struct cpufreq_frequency_table *freq_table;
 static struct thermal_cooling_device *cdev;
 
+static unsigned int nr_boost_cpus = NR_BOOST_CPUS;
+
 static int cpu0_set_target(struct cpufreq_policy *policy, unsigned int index)
 {
 	struct dev_pm_opp *opp;

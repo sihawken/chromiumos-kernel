@@ -1,4 +1,6 @@
 /*
+ * drivers/cpuquiet/governor.c - Utilities to manage the cpuquiet governor
+ *
  * Copyright (c) 2012 NVIDIA CORPORATION.  All rights reserved.
  *
  * This program is free software; you can redistribute it and/or modify
@@ -81,7 +83,7 @@ int cpuquiet_register_governor(struct cpuquiet_governor *gov)
 	if (cpuquiet_find_governor(gov->name) == NULL) {
 		ret = 0;
 		list_add_tail(&gov->governor_list, &cpuquiet_governors);
-		if (!cpuquiet_curr_governor && cpuquiet_get_driver())
+		if (!cpuquiet_curr_governor)
 			cpuquiet_switch_governor(gov);
 	}
 	mutex_unlock(&cpuquiet_lock);

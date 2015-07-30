@@ -21,14 +21,14 @@
 #include <linux/of_platform.h>
 #include <linux/irqchip.h>
 #include <linux/memblock.h>
-#include <linux/rockchip_soc.h>
+#include <linux/cpuquiet.h>
 #include <asm/mach/arch.h>
 #include <asm/mach/map.h>
 #include <asm/hardware/cache-l2x0.h>
 #include "core.h"
 #include "pm.h"
 
-#define ROCKCHIP_AVG_HOTPLUG_LATENCY_MS 2
+#define ROCKCHIP_CPUQUIET_AVG_HOTPLUG_LATENCY_MS 2
 
 static void __init rockchip_dt_init(void)
 {
@@ -40,12 +40,15 @@ static void __init rockchip_dt_init(void)
 
 static void __init rockchip_dt_init_late(void)
 {
+#ifdef CONFIG_CPU_QUIET
 	struct cpuquiet_platform_info plat_info = {
 		.plat_name = "rockchip",
-		.avg_hotplug_latency_ms = ROCKCHIP_AVG_HOTPLUG_LATENCY_MS,
+		.avg_hotplug_latency_ms =
+				ROCKCHIP_CPUQUIET_AVG_HOTPLUG_LATENCY_MS,
 	};
 
 	cpuquiet_init(&plat_info);
+#endif /* CONFIG_CPU_QUIET */
 }
 
 static void __init rockchip_memory_init(void)
