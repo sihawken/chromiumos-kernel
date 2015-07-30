@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ed3dee9f_cef9c3f8",
+        "filename": "Documentation/devicetree/bindings/video/rockchip-vop.txt",
+        "patchSetId": 2
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1118006
+      },
+      "writtenOn": "2015-07-30T09:37:16Z",
+      "side": 1,
+      "message": "Should this set to \"rockchip,rk3288-vop-little\"\", \"rockchip,rk3288-vop\" ?",
+      "range": {
+        "startLine": 9,
+        "startChar": 2,
+        "endLine": 10,
+        "endChar": 47
+      },
+      "revId": "ef36341307bdfc10c8e6c3a490be35af34650d31",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2a40cc41_500f0cbe",
+        "filename": "drivers/gpu/drm/bridge/dw_hdmi.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1831,
+      "author": {
+        "id": 1118006
+      },
+      "writtenOn": "2015-07-30T09:37:16Z",
+      "side": 1,
+      "message": "I don\u0027t think we need this change, and I do think we should delete it directy, cause I think this is the reason why we need double confirm the \"connector-\u003eencoder\" \u0026\u0026 \"connector-\u003eencoder-\u003ecrtc\".\n\nIf we leave connector \u0026 encoder to  drm_crtc_helper_set_config() only, it would match connector and best_encoder, and most important it would give encoder an right crtc handler at the same time, so we can simple our judge condition to \"connector-\u003eencoder\" (But it\u0027s better to not delete \"connector-\u003eencoder-\u003ecrtc\").\n\nAny way I think we should delete this \"hdmi-\u003econnector.encoder \u003d encoder;\"",
+      "range": {
+        "startLine": 1831,
+        "startChar": 0,
+        "endLine": 1831,
+        "endChar": 35
+      },
+      "revId": "ef36341307bdfc10c8e6c3a490be35af34650d31",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8d6d52b6_5352c463",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_drv.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1118006
+      },
+      "writtenOn": "2015-07-30T09:37:16Z",
+      "side": 1,
+      "message": "corresponding to previous function name , rockchip_drm_crtc_mode_valid() would be better,",
+      "range": {
+        "startLine": 70,
+        "startChar": 21,
+        "endLine": 70,
+        "endChar": 48
+      },
+      "revId": "ef36341307bdfc10c8e6c3a490be35af34650d31",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
