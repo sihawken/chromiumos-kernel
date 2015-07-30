@@ -48,6 +48,30 @@
     },
     {
       "key": {
+        "uuid": "ad72168f_dd37bf08",
+        "filename": "drivers/gpu/drm/bridge/dw_hdmi.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1831,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2015-07-30T15:46:50Z",
+      "side": 1,
+      "message": "If I don\u0027t have this change and I have an HDMI cable plugged in at bootup time then the modes are not properly filtered.\n\nI\u0027ll try to figure out exactly how low I can move this, but we need something like this.",
+      "parentUuid": "2a40cc41_500f0cbe",
+      "range": {
+        "startLine": 1831,
+        "startChar": 0,
+        "endLine": 1831,
+        "endChar": 35
+      },
+      "revId": "ef36341307bdfc10c8e6c3a490be35af34650d31",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8d6d52b6_5352c463",
         "filename": "drivers/gpu/drm/rockchip/rockchip_drm_drv.h",
         "patchSetId": 2
