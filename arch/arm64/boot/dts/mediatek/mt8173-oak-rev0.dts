@@ -40,14 +40,6 @@
 	status = "disabled";
 };
 
-&rt5676 {
-	status = "disabled";
-};
-
-&rt5676_irq {
-	status = "disabled";
-};
-
 &trackpad {
 	interrupts = <7 IRQ_TYPE_LEVEL_LOW>;
 };

@@ -63,7 +63,7 @@
 
 	sound {
 		compatible = "mediatek,mt8173-rt5650-rt5676";
-		mediatek,audio-codec = <&rt5650 &rt5676>;
+		mediatek,audio-codec = <&rt5650>;
 		mediatek,platform = <&afe>;
 		pinctrl-names = "default";
 		pinctrl-0 = <&aud_i2s2>;
@@ -113,16 +113,8 @@
 		interrupts = <3 IRQ_TYPE_EDGE_BOTH>;
 		pinctrl-names = "default";
 		pinctrl-0 = <&rt5650_irq>;
+		realtek,dmic2-data-pin = <1>; /* IN2P/PIN4 */
 		realtek,jd-mode = <3>;
-	};
-
-	rt5676: audio-codec@2c {
-		compatible = "realtek,rt5676";
-		reg = <0x2c>;
-		interrupt-parent = <&pio>;
-		interrupts = <2 IRQ_TYPE_EDGE_BOTH>;
-		pinctrl-names = "default";
-		pinctrl-0 = <&rt5676_irq>;
 	};
 };
 
@@ -389,13 +381,6 @@
 	rt5650_irq: rt5650_irq {
 		pins1 {
 			pinmux = <MT8173_PIN_3_EINT3__FUNC_GPIO3>;
-			bias-pull-down;
-		};
-	};
-
-	rt5676_irq: rt5676_irq {
-		pins1 {
-			pinmux = <MT8173_PIN_2_EINT2__FUNC_GPIO2>;
 			bias-pull-down;
 		};
 	};
