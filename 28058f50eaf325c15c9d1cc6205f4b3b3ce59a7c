@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6d83be1d_cabcc3a5",
+        "filename": "Documentation/devicetree/bindings/video/rockchip-vop.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1118006
+      },
+      "writtenOn": "2015-07-30T09:01:50Z",
+      "side": 1,
+      "message": "I though this should be \n\"rockchip,rk3288-vop-little\", \"rockchip,rk3288-vop\"",
+      "range": {
+        "startLine": 9,
+        "startChar": 2,
+        "endLine": 9,
+        "endChar": 23
+      },
+      "revId": "28058f50eaf325c15c9d1cc6205f4b3b3ce59a7c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
