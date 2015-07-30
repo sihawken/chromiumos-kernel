@@ -84,19 +84,5 @@ config CPU_QUIET_DEFAULT_GOV_SMARTCORES
 
 endchoice
 
-menu "Rockchip CPUquiet Driver"
-depends on ARCH_ROCKCHIP
-
-config ROCKCHIP_CPUQUIET
-    bool "Rockchip SoCs"
-    depends on HOTPLUG_CPU && ARM
-    default n
-    help
-      This is the CPUquiet driver for Rockchip SoCs. It supports
-      auto hotplug the secondary CPU cores by the CPUquiet governor.
-
-      If unsure, say N.
-endmenu
-
 endif
 endmenu

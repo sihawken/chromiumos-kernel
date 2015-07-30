@@ -25,7 +25,15 @@
 #include <linux/pm_qos.h>
 #include <linux/sched.h>
 
+#include "cpuquiet.h"
+
+#define DEFAULT_AVG_HOTPLUG_LATENCY_MS	2
 #define DEFAULT_HOTPLUG_DELAY_MS	100
+
+static struct cpuquiet_driver cpuquiet_drv = {
+	.name			= "cpuquiet_drv",
+	.avg_hotplug_latency_ms	= DEFAULT_AVG_HOTPLUG_LATENCY_MS,
+};
 
 static DEFINE_MUTEX(cpuquiet_cpu_lock);
 
@@ -186,8 +194,10 @@ static struct attribute_group cpuquiet_attrs_group = {
 };
 #endif /* CONFIG_CPU_QUIET_STATS */
 
-int cpuquiet_probe_common(struct platform_device *pdev)
+int __init cpuquiet_probe(struct platform_device *pdev)
 {
+	int err = 0;
+
 	init_waitqueue_head(&wait_cpu);
 
 	/*
@@ -206,35 +216,89 @@ int cpuquiet_probe_common(struct platform_device *pdev)
 	cpumask_clear(&cr_online_requests);
 	cpumask_clear(&cr_offline_requests);
 
-	if (pm_qos_add_notifier(PM_QOS_MIN_ONLINE_CPUS, &minmax_cpus_notifier))
+	err = pm_qos_add_notifier(PM_QOS_MIN_ONLINE_CPUS, &minmax_cpus_notifier);
+	if (err) {
 		pr_err("Failed to register min cpus PM QoS notifier\n");
-	if (pm_qos_add_notifier(PM_QOS_MAX_ONLINE_CPUS, &minmax_cpus_notifier))
+		goto destroy_wq;
+	}
+	err = pm_qos_add_notifier(PM_QOS_MAX_ONLINE_CPUS, &minmax_cpus_notifier);
+	if (err) {
 		pr_err("Failed to register max cpus PM QoS notifier\n");
+		goto remove_min;
+	}
 
-	return 0;
-}
-EXPORT_SYMBOL(cpuquiet_probe_common);
+	err = cpuquiet_register_driver(&cpuquiet_drv);
+	if (err)
+		goto remove_max;
 
-#ifdef CONFIG_CPU_QUIET_STATS
-int cpuquiet_probe_common_post(struct platform_device *pdev)
-{
-
-	int err;
+#ifdef CONFIG_QPU_QUIET_STATS
 	err = cpuquiet_register_attrs(&cpuquiet_attrs_group);
 	if (err)
-		cpuquiet_remove_common(pdev);
-	return err;
-}
-EXPORT_SYMBOL(cpuquiet_probe_common_post);
+		goto unreg_driver;
 #endif
 
-int cpuquiet_remove_common(struct platform_device *pdev)
-{
+	return 0;
+
+#ifdef CONFIG_QPU_QUIET_STATS
+unreg_driver:
+	cpuquiet_unregsiter_driver(cpuquiet_drv);
+#endif
+remove_max:
+	pm_qos_remove_notifier(PM_QOS_MAX_ONLINE_CPUS, &minmax_cpus_notifier);
+remove_min:
+	pm_qos_remove_notifier(PM_QOS_MIN_ONLINE_CPUS, &minmax_cpus_notifier);
+destroy_wq:
 	destroy_workqueue(cpuquiet_wq);
+
+	return err;
+}
+EXPORT_SYMBOL(cpuquiet_probe);
+
+int cpuquiet_remove(struct platform_device *pdev)
+{
+
 #ifdef CONFIG_CPU_QUIET_STATS
 	cpuquiet_unregister_attrs(&cpuquiet_attrs_group);
 #endif
+	pm_qos_remove_notifier(PM_QOS_MAX_ONLINE_CPUS, &minmax_cpus_notifier);
+	pm_qos_remove_notifier(PM_QOS_MIN_ONLINE_CPUS, &minmax_cpus_notifier);
+	cpuquiet_unregister_driver(&cpuquiet_drv);
+	destroy_workqueue(cpuquiet_wq);
 
 	return 0;
 }
-EXPORT_SYMBOL(cpuquiet_remove_common);
+EXPORT_SYMBOL(cpuquiet_remove);
+
+static struct platform_driver cpuquiet_platdrv __refdata = {
+	.driver = {
+		.name	= "cpuquiet",
+		.owner	= THIS_MODULE,
+	},
+	.probe		= cpuquiet_probe,
+	.remove		= cpuquiet_remove,
+};
+module_platform_driver(cpuquiet_platdrv);
+
+/*
+ * Requires a plat_info with at least the name field filled in
+ */
+int __init cpuquiet_init(struct cpuquiet_platform_info *plat_info)
+{
+	struct platform_device_info devinfo = { .name = "cpuquiet", };
+
+	if (!plat_info)
+		return -EINVAL;
+
+	if (plat_info->avg_hotplug_latency_ms > 0)
+		cpuquiet_drv.avg_hotplug_latency_ms =
+			plat_info->avg_hotplug_latency_ms;
+	else
+		pr_warn("Using default average hotplug latency for %s",
+			devinfo.name);
+
+
+	platform_device_register_full(&devinfo);
+
+	return 0;
+}
+EXPORT_SYMBOL(cpuquiet_init);

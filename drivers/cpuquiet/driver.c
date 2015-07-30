@@ -187,16 +187,16 @@ int cpuquiet_quiesce_cpu(unsigned int cpunumber, bool sync)
 	u64 delta;
 
 	mutex_lock(&cpuquiet_lock);
-	if (cpuquiet_curr_driver && cpuquiet_curr_driver->quiesce_cpu) {
-		/*
-		 * If sync is false, we will not be collecting hotplug overhead
-		 * and this value should be ignored.
-		 */
-		before = ktime_get();
-		err = cpuquiet_curr_driver->quiesce_cpu(cpunumber, sync);
-		after = ktime_get();
-		delta = (u64) ktime_to_us(ktime_sub(after, before));
-	}
+
+	/*
+	 * If sync is false, we will not be collecting hotplug overhead
+	 * and this value should be ignored.
+	 */
+	before = ktime_get();
+	err = cpuquiet_cpu_down(cpunumber, sync);
+	after = ktime_get();
+	delta = (u64) ktime_to_us(ktime_sub(after, before));
+
 	mutex_unlock(&cpuquiet_lock);
 
 	if (!err)
@@ -213,16 +213,16 @@ int cpuquiet_wake_cpu(unsigned int cpunumber, bool sync)
 	u64 delta;
 
 	mutex_lock(&cpuquiet_lock);
-	if (cpuquiet_curr_driver && cpuquiet_curr_driver->wake_cpu) {
-		/*
-		 * If sync is false, we will not be collecting hotplug overhead
-		 * and this value should be ignored.
-		 */
-		before = ktime_get();
-		err = cpuquiet_curr_driver->wake_cpu(cpunumber, sync);
-		after = ktime_get();
-		delta = (u64) ktime_to_us(ktime_sub(after, before));
-	}
+
+	/*
+	 * If sync is false, we will not be collecting hotplug overhead
+	 * and this value should be ignored.
+	 */
+	before = ktime_get();
+	err = cpuquiet_cpu_up(cpunumber, sync);
+	after = ktime_get();
+	delta = (u64) ktime_to_us(ktime_sub(after, before));
+
 	mutex_unlock(&cpuquiet_lock);
 
 	if (!err)

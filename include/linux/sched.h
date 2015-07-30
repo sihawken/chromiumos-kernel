@@ -173,6 +173,10 @@ extern unsigned long this_cpu_load(void);
 extern u64 nr_running_integral(unsigned int cpu);
 #endif
 
+extern void get_iowait_load(unsigned long *nr_waiters, unsigned long *load);
+#ifdef CONFIG_CPU_QUIET
+extern u64 nr_running_integral(unsigned int cpu);
+#endif
 
 extern void calc_global_load(unsigned long ticks);
 extern void update_cpu_load_nohz(void);
