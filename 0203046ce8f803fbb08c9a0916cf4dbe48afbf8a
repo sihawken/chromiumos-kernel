@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ed3dee9f_d17fa659",
+        "filename": "drivers/media/pci/go2001/go2001_hw.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 330,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-07-31T07:13:52Z",
+      "side": 1,
+      "message": "Hmm, I wonder if this check wouldn\u0027t become more readable after wrapping around next_off, i.e.\n\n    next_off \u003d r-\u003edesc.wr_off + r-\u003edesc.msg_size;\n    if (next_off \u003d\u003d r-\u003edesc.end_off) // Assuming that ring size is a multiple of msg size\n        next_off \u003d r-\u003edesc.start_off;\n\n    return next_off \u003d\u003d r-\u003edesc.rd_off;",
+      "revId": "0203046ce8f803fbb08c9a0916cf4dbe48afbf8a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
