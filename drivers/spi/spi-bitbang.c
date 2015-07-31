@@ -215,8 +215,12 @@ int spi_bitbang_setup(struct spi_device *spi)
 	/* deselect chip (low or high) */
 	spin_lock_irqsave(&bitbang->lock, flags);
 	if (!bitbang->busy) {
+		bitbang->busy = 1;
+		spin_unlock_irqrestore(&bitbang->lock, flags);
 		bitbang->chipselect(spi, BITBANG_CS_INACTIVE);
 		ndelay(cs->nsecs);
+		spin_lock_irqsave(&bitbang->lock, flags);
+		bitbang->busy = 0;
 	}
 	spin_unlock_irqrestore(&bitbang->lock, flags);
 
