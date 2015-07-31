@@ -393,8 +393,33 @@ static int __maybe_unused nvjpg_runtime_resume(struct device *dev)
 	return nvjpg_power_on(dev);
 }
 
+static int __maybe_unused nvjpg_suspend(struct device *dev)
+{
+	dev_info(dev, "%s\n", __func__);
+
+	if (!pm_runtime_active(dev))
+		return 0;
+
+	return nvjpg_power_off(dev);
+}
+
+static int __maybe_unused nvjpg_resume(struct device *dev)
+{
+	struct nvjpg *nvjpg = dev_get_drvdata(dev);
+
+	dev_info(dev, "%s\n", __func__);
+
+	if (!pm_runtime_active(dev))
+		return 0;
+
+	nvjpg_power_on(dev);
+
+	return falcon_boot(&nvjpg->falcon, nvjpg->config->ucode_name);
+}
+
 static const struct dev_pm_ops nvjpg_pm_ops = {
 	SET_RUNTIME_PM_OPS(nvjpg_runtime_suspend, nvjpg_runtime_resume, NULL)
+	SET_SYSTEM_SLEEP_PM_OPS(nvjpg_suspend, nvjpg_resume)
 };
 
 struct platform_driver tegra_nvjpg_driver = {
