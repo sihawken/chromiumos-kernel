@@ -22,6 +22,30 @@
       "revId": "4419e8656f0a81fdbe93ccb469f6a96caf633c3c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0d6242c0_5a0f31e9",
+        "filename": "drivers/soc/tegra/tegra-bpmp-mailman.c",
+        "patchSetId": 23
+      },
+      "lineNbr": 804,
+      "author": {
+        "id": 1000335
+      },
+      "writtenOn": "2015-07-31T06:34:45Z",
+      "side": 1,
+      "message": "Okay, make sense to me.",
+      "parentUuid": "aa33dcf3_959e866c",
+      "range": {
+        "startLine": 804,
+        "startChar": 8,
+        "endLine": 804,
+        "endChar": 23
+      },
+      "revId": "4419e8656f0a81fdbe93ccb469f6a96caf633c3c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
