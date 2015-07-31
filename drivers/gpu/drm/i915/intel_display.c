@@ -11641,11 +11641,6 @@ void intel_modeset_setup_hw_state(struct drm_device *dev,
 
 	intel_modeset_readout_hw_state(dev);
 
-	if (dev_dark_resume_active(dev->dev)) {
-		dev_info(dev->dev, "disabled for dark resume\n");
-		return;
-	}
-
 	/*
 	 * Now that we have the config, copy it to each CRTC struct
 	 * Note that this could go away if we move to using crtc_config
