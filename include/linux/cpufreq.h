@@ -481,6 +481,7 @@ ssize_t cpufreq_show_cpus(const struct cpumask *mask, char *buf);
 int cpufreq_boost_trigger_state(int state);
 int cpufreq_boost_supported(void);
 int cpufreq_boost_enabled(void);
+int cpufreq_boost_set_sw(int state);
 #else
 static inline int cpufreq_boost_trigger_state(int state)
 {
@@ -491,6 +492,10 @@ static inline int cpufreq_boost_supported(void)
 	return 0;
 }
 static inline int cpufreq_boost_enabled(void)
+{
+	return 0;
+}
+static inline int cpufreq_boost_set_sw(int state)
 {
 	return 0;
 }

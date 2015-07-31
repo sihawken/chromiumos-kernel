@@ -2212,7 +2212,7 @@ static struct notifier_block __refdata cpufreq_cpu_notifier = {
 /*********************************************************************
  *               BOOST						     *
  *********************************************************************/
-static int cpufreq_boost_set_sw(int state)
+int cpufreq_boost_set_sw(int state)
 {
 	struct cpufreq_frequency_table *freq_table;
 	struct cpufreq_policy *policy;
@@ -2241,6 +2241,9 @@ int cpufreq_boost_trigger_state(int state)
 	unsigned long flags;
 	int ret = 0;
 
+	if (!cpufreq_boost_supported())
+		return -EINVAL;
+
 	if (cpufreq_driver->boost_enabled == state)
 		return 0;
 
@@ -2254,7 +2257,8 @@ int cpufreq_boost_trigger_state(int state)
 		cpufreq_driver->boost_enabled = !state;
 		write_unlock_irqrestore(&cpufreq_driver_lock, flags);
 
-		pr_err("%s: Cannot %s BOOST\n", __func__,
+		/* ignore this log */
+		pr_debug("%s: Cannot %s BOOST\n", __func__,
 		       state ? "enable" : "disable");
 	}
 

@@ -14,6 +14,7 @@ obj-$(CONFIG_CPU_FREQ_GOV_COMMON)		+= cpufreq_governor.o
 
 obj-$(CONFIG_GENERIC_CPUFREQ_CPU0)	+= cpufreq-cpu0.o
 obj-$(CONFIG_GENERIC_CPUFREQ_KRAIT)	+= cpufreq-krait.o
+obj-$(CONFIG_GENERIC_CPUFREQ_ROCKCHIP)	+= cpufreq-rockchip.o
 
 ##################################################################################
 # x86 drivers.
