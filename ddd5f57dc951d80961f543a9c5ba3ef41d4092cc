@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2a59ac45_dca42d3c",
+        "filename": "include/soc/tegra/bpmp.h",
+        "patchSetId": 24
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-07-31T17:54:39Z",
+      "side": 1,
+      "message": "Are there any users of this outside the bpmp-mailman driver?",
+      "range": {
+        "startLine": 85,
+        "startChar": 0,
+        "endLine": 96,
+        "endChar": 53
+      },
+      "revId": "ddd5f57dc951d80961f543a9c5ba3ef41d4092cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
