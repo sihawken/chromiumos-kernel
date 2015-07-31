@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "8d6d52b6_1662fa7e",
+        "filename": "drivers/media/platform/rk3288-vpu/rk3288_vpu.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-07-31T04:18:04Z",
+      "side": 1,
+      "message": "The hardware doesn\u0027t seem to support multi-plane destination formats, so I\u0027m not sure if it\u0027s worth complicating the code and making the structs bigger.",
+      "parentUuid": "4d4d1a59_54f8023f",
+      "revId": "b64b529337fc5f222e10bb203787fb7abf369a06",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0d57a2ea_b505a84e",
         "filename": "drivers/media/platform/rk3288-vpu/rk3288_vpu_common.h",
         "patchSetId": 1
@@ -30,6 +48,24 @@
       "writtenOn": "2015-07-31T04:13:05Z",
       "side": 1,
       "message": "Just use VIDEO_MAX_PLANES?",
+      "revId": "b64b529337fc5f222e10bb203787fb7abf369a06",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ad72168f_dde25f48",
+        "filename": "drivers/media/platform/rk3288-vpu/rk3288_vpu_common.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-07-31T04:18:04Z",
+      "side": 1,
+      "message": "If we don\u0027t mind wasting some space in the structure, then I will change it.",
+      "parentUuid": "0d57a2ea_b505a84e",
       "revId": "b64b529337fc5f222e10bb203787fb7abf369a06",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
