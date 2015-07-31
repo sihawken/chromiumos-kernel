@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "aa33dcf3_959e866c",
+        "filename": "drivers/soc/tegra/tegra-bpmp-mailman.c",
+        "patchSetId": 23
+      },
+      "lineNbr": 804,
+      "author": {
+        "id": 1000298
+      },
+      "writtenOn": "2015-07-31T04:57:11Z",
+      "side": 1,
+      "message": "Since tegra_bpmp_mailmain_probe is just a wrapper for tegra_bpmp_init and both have exactly the same input and output, you might as well have just one function. Just rename tegra_bpmp_init  to tegra_bpmp_mailmain_probe.",
+      "range": {
+        "startLine": 804,
+        "startChar": 8,
+        "endLine": 804,
+        "endChar": 23
+      },
+      "revId": "4419e8656f0a81fdbe93ccb469f6a96caf633c3c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
