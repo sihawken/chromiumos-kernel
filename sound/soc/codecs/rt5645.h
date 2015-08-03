@@ -1055,6 +1055,12 @@
 #define RT5645_DMIC_1_DP_IN2N			(0x1 << 0)
 #define RT5645_DMIC_1_DP_GPIO11			(0x2 << 0)
 
+/* I2S2 registers (FIXME: find a better place for these...) */
+#define RT5645_I2S2_DAC_PIN_MASK		(0x1 << 4)
+#define RT5645_I2S2_DAC_PIN_SFT			4
+#define RT5645_I2S2_DAC_PIN_I2S			(0x0 << 4)
+#define RT5645_I2S2_DAC_PIN_GPIO		(0x1 << 4)
+
 /* TDM Control 1 (0x77) */
 #define RT5645_IF1_ADC_IN_MASK			(0x3 << 8)
 #define RT5645_IF1_ADC_IN_SFT			8
