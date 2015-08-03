@@ -7,7 +7,7 @@
 
 / {
 	vii2c: i2c@546c0000 {
-		imx219@10 {
+		imx219: imx219@10 {
 			compatible = "sony,imx219";
 			reg = <0x10>;
 			vana-supply = <&pp2800l_rcam>;
@@ -27,7 +27,7 @@
 			af-pwdn-gpios = <&gpio CAM_AF_PWDN GPIO_ACTIVE_HIGH>;
 			vdd_af = "vdd";
 		};
-		imx208@37 {
+		imx208: imx208@37 {
 			compatible = "sony,imx208";
 			reg = <0x37>;
 			vana-supply = <&pp2800l_rcam>;
