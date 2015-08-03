@@ -16,6 +16,24 @@
       "revId": "2cef8f5c11f4f4ac723a9b080e768044f7aad1b9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4acfc072_e169c698",
+        "filename": "include/linux/wlan_plat.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1124799
+      },
+      "writtenOn": "2015-08-03T21:46:19Z",
+      "side": 1,
+      "message": "Broadcom is copying this flag in dhd_linux.h in case this file doesn\u0027t exist.",
+      "parentUuid": "ca157084_658166d8",
+      "revId": "2cef8f5c11f4f4ac723a9b080e768044f7aad1b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
