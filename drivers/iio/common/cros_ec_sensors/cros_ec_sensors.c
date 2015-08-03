@@ -258,6 +258,7 @@ static int cros_ec_sensors_probe(struct platform_device *pdev)
 			BIT(IIO_CHAN_INFO_CALIBBIAS);
 		channel->info_mask_shared_by_all =
 			BIT(IIO_CHAN_INFO_SCALE) |
+			BIT(IIO_CHAN_INFO_FREQUENCY) |
 			BIT(IIO_CHAN_INFO_SAMP_FREQ);
 		channel->scan_type.realbits = CROS_EC_SENSOR_BITS;
 		channel->scan_type.storagebits = CROS_EC_SENSOR_BITS;
@@ -266,8 +267,6 @@ static int cros_ec_sensors_probe(struct platform_device *pdev)
 		channel->ext_info = cros_ec_sensors_ext_info;
 		channel->modified = 1;
 		channel->channel2 = IIO_MOD_X + i;
-		channel->info_mask_shared_by_all |=
-			BIT(IIO_CHAN_INFO_FREQUENCY);
 		channel->scan_type.sign = 's';
 
 		state->core.calib[i].offset = 0;
@@ -341,7 +340,6 @@ MODULE_DEVICE_TABLE(platform, cros_ec_sensors_ids);
 static struct platform_driver cros_ec_sensors_platform_driver = {
 	.driver = {
 		.name	= "cros-ec-sensors",
-		.owner	= THIS_MODULE,
 	},
 	.probe		= cros_ec_sensors_probe,
 	.remove		= cros_ec_sensors_remove,
