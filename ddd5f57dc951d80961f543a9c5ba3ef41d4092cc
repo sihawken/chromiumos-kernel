@@ -22,6 +22,30 @@
       "revId": "ddd5f57dc951d80961f543a9c5ba3ef41d4092cc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ad72168f_c868df14",
+        "filename": "include/soc/tegra/bpmp.h",
+        "patchSetId": 24
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1000335
+      },
+      "writtenOn": "2015-08-03T06:30:21Z",
+      "side": 1,
+      "message": "No, not yet. And only 3 APIs (tegra_bpmp_send, tegra_send_receive and tegra_bpmp_send_receive_atomic) would be used externally in the future. So I\u0027ll leave the 3 and remove others. Thanks.",
+      "parentUuid": "2a59ac45_dca42d3c",
+      "range": {
+        "startLine": 85,
+        "startChar": 0,
+        "endLine": 96,
+        "endChar": 53
+      },
+      "revId": "ddd5f57dc951d80961f543a9c5ba3ef41d4092cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
