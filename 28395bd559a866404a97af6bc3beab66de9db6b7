@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0a56a845_9af049d1",
+        "filename": "chromeos/config/arm64/chromiumos-mediatek.flavour.config",
+        "patchSetId": 11
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-08-03T14:36:51Z",
+      "side": 1,
+      "message": "To support Chrome OS Recovery images, please add:\n  CONFIG_DRM_MEDIATEK_FBDEV\u003dy\n\nSee: crosbug.com/p/43252 and CL:288525",
+      "range": {
+        "startLine": 20,
+        "startChar": 0,
+        "endLine": 20,
+        "endChar": 38
+      },
+      "revId": "28395bd559a866404a97af6bc3beab66de9db6b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
