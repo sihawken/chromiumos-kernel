@@ -34,6 +34,24 @@
       "revId": "2cef8f5c11f4f4ac723a9b080e768044f7aad1b9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0ad9483e_5f4fab3c",
+        "filename": "include/linux/wlan_plat.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2015-08-03T21:49:45Z",
+      "side": 1,
+      "message": "Right, but why does it have to be here? What is using it?",
+      "parentUuid": "4acfc072_e169c698",
+      "revId": "2cef8f5c11f4f4ac723a9b080e768044f7aad1b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
