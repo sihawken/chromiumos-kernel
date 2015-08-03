@@ -35,6 +35,8 @@
 #include <linux/of_device.h>
 #include <linux/of_gpio.h>
 
+#include <soc/tegra/sysedp.h>
+
 #include "imx219_tables.h"
 
 #define MCLK_INIT_RATE 24000000
@@ -62,6 +64,7 @@ struct imx219_info {
 	/* AF data */
 	u8 afdat[4];
 	bool afdat_read;
+	struct sysedp_consumer *sysedpc;
 };
 
 /* Return number of registers */
@@ -480,10 +483,15 @@ imx219_ioctl(struct file *file,
 
 	switch (cmd) {
 	case IMX219_IOCTL_SET_POWER:
-		if (arg)
+		if (arg) {
+			if (info->sysedpc)
+				sysedp_set_state(info->sysedpc, 1);
 			err = imx219_power_on(info);
-		else
+		} else {
 			err = imx219_power_off(info);
+			if (info->sysedpc)
+				sysedp_set_state(info->sysedpc, 0);
+		}
 		if (err) {
 
 			dev_err(&info->i2c_client->dev,
@@ -735,6 +743,8 @@ imx219_probe(struct i2c_client *client,
 		goto imx219_probe_fail;
 	}
 
+	info->sysedpc = sysedp_create_consumer(np, np->name);
+
 	i2c_set_clientdata(client, info);
 	return 0;
 
@@ -749,7 +759,11 @@ imx219_remove(struct i2c_client *client)
 	struct imx219_info *info;
 
 	info = i2c_get_clientdata(client);
-	misc_deregister(&imx219_device);
+
+	sysedp_free_consumer(info->sysedpc);
+	info->sysedpc = NULL;
+
+	misc_deregister((struct miscdevice *)&imx219_device);
 
 #ifdef CONFIG_DEBUG_FS
 	debugfs_remove_recursive(info->debugfs_root);
