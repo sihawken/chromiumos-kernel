@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ca157084_658166d8",
+        "filename": "include/linux/wlan_plat.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2015-08-03T21:44:13Z",
+      "side": 1,
+      "message": "Why do we need it here? Doesn\u0027t it clash with the same flag defined in drivers/net/wireless/bcmdhd/dhd_linux.h?",
+      "revId": "2cef8f5c11f4f4ac723a9b080e768044f7aad1b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
