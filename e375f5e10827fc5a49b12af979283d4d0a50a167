@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2a536c56_38330983",
+        "filename": "drivers/net/wireless-3.18/ath/ath10k/smart_ant_alg.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 527,
+      "author": {
+        "id": 1126234
+      },
+      "writtenOn": "2015-08-03T06:59:57Z",
+      "side": 1,
+      "message": "As updated in https://chromium-review.googlesource.com/#/c/287678 part of the change adding a new file smart_ant_alg.c with empty global smart antenna algorithm function can be integrated into gerrit #287678",
+      "range": {
+        "startLine": 527,
+        "startChar": 0,
+        "endLine": 527,
+        "endChar": 1
+      },
+      "revId": "e375f5e10827fc5a49b12af979283d4d0a50a167",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
