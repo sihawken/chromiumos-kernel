@@ -35,6 +35,8 @@
 #include <linux/of_device.h>
 #include <linux/of_gpio.h>
 
+#include <soc/tegra/sysedp.h>
+
 #define IMX208_TABLE_WAIT_MS		0
 #define IMX208_TABLE_END		1
 #define IMX208_MAX_RETRIES		3
@@ -123,6 +125,7 @@ struct imx208_info {
 	struct regmap			*regmap;
 	struct mutex			imx208_camera_lock;
 	atomic_t			in_use;
+	struct sysedp_consumer		*sysedpc;
 };
 
 static const struct regmap_config sensor_regmap_config = {
@@ -495,10 +498,15 @@ imx208_ioctl(struct file *file,
 
 	switch (cmd) {
 	case IMX208_IOCTL_SET_POWER:
-		if (arg)
+		if (arg) {
+			if (info->sysedpc)
+				sysedp_set_state(info->sysedpc, 1);
 			err = imx208_power_on(&info->power);
-		else
+		} else {
 			err = imx208_power_off(&info->power);
+			if (info->sysedpc)
+				sysedp_set_state(info->sysedpc, 0);
+		}
 		break;
 	case IMX208_IOCTL_SET_MODE:
 	{
@@ -703,6 +711,9 @@ imx208_probe(struct i2c_client *client,
 		return err;
 	}
 
+	info->sysedpc = sysedp_create_consumer(client->dev.of_node,
+					client->dev.of_node->name);
+
 	i2c_set_clientdata(client, info);
 
 	mutex_init(&info->imx208_camera_lock);
@@ -717,6 +728,8 @@ imx208_remove(struct i2c_client *client)
 	struct imx208_info *info;
 
 	info = i2c_get_clientdata(client);
+	sysedp_free_consumer(info->sysedpc);
+	info->sysedpc = NULL;
 	misc_deregister(&imx208_device);
 	mutex_destroy(&info->imx208_camera_lock);
 
