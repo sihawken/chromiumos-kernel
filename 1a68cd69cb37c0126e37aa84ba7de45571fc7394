@@ -45,6 +45,30 @@
       "revId": "1a68cd69cb37c0126e37aa84ba7de45571fc7394",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "eadf9421_a1e418cc",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2015-08-03T22:53:18Z",
+      "side": 1,
+      "message": "Ugh, made that mistake a few too many times, and only fixed some of them... Will fix",
+      "parentUuid": "aa14bc88_249db2f0",
+      "range": {
+        "startLine": 36,
+        "startChar": 5,
+        "endLine": 36,
+        "endChar": 23
+      },
+      "revId": "1a68cd69cb37c0126e37aa84ba7de45571fc7394",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
