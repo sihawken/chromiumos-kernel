@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8a0ff877_86ebcce8",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1103939
+      },
+      "writtenOn": "2015-08-04T00:01:00Z",
+      "side": 1,
+      "message": "Were this an application of Jay\u0027s original patch, I\u0027d agree with this being FROMLIST. However, since danvet\u0027s async loader bits were ported, I\u0027m inclined to prefix this CHROMIUM.\n\nI can see the argument going either way, but fwiw my vote is for CHROMIUM.",
+      "revId": "28ebbe00ba300f409101a3e05b12d95f443b79bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "eadf9421_a45fc6f3",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1103939
+      },
+      "writtenOn": "2015-08-04T00:01:00Z",
+      "side": 1,
+      "message": "Incorporate this into the larger commit message as opposed to hanging it off a Link: tag.",
+      "revId": "28ebbe00ba300f409101a3e05b12d95f443b79bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6acc847d_058874a5",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1103939
+      },
+      "writtenOn": "2015-08-04T00:01:00Z",
+      "side": 1,
+      "message": "Link: http://lists.freedesktop.org/archives/intel-gfx/2015-July/071606.html",
+      "revId": "28ebbe00ba300f409101a3e05b12d95f443b79bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
