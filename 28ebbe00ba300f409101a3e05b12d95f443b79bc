@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "eadf9421_486610a1",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1120930
+      },
+      "writtenOn": "2015-08-04T21:59:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8a0ff877_86ebcce8",
+      "revId": "28ebbe00ba300f409101a3e05b12d95f443b79bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "eadf9421_a45fc6f3",
         "filename": "/COMMIT_MSG",
         "patchSetId": 1
@@ -36,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "8a0ff877_779758d0",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1120930
+      },
+      "writtenOn": "2015-08-04T21:59:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "eadf9421_a45fc6f3",
+      "revId": "28ebbe00ba300f409101a3e05b12d95f443b79bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6acc847d_058874a5",
         "filename": "/COMMIT_MSG",
         "patchSetId": 1
@@ -47,6 +83,24 @@
       "writtenOn": "2015-08-04T00:01:00Z",
       "side": 1,
       "message": "Link: http://lists.freedesktop.org/archives/intel-gfx/2015-July/071606.html",
+      "revId": "28ebbe00ba300f409101a3e05b12d95f443b79bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "aae91cd1_76765081",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1120930
+      },
+      "writtenOn": "2015-08-04T21:59:18Z",
+      "side": 1,
+      "message": "I used the \"new standard\".",
+      "parentUuid": "6acc847d_058874a5",
       "revId": "28ebbe00ba300f409101a3e05b12d95f443b79bc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
