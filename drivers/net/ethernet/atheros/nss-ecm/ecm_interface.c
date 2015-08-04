@@ -1390,6 +1390,35 @@ static struct notifier_block ecm_interface_netdev_notifier __read_mostly = {
 	.notifier_call		= ecm_interface_netdev_notifier_callback,
 };
 
+#if defined(ECM_BAND_STEERING_ENABLE)
+/*
+ * ecm_interfae_node_br_fdb_notify_event()
+ *	This is a call back for "bridge fdb update event/ageing timer expire
+ *	event".
+ */
+static int ecm_interface_node_br_fdb_notify_event(struct notifier_block *nb,
+							unsigned long val,
+							void *data)
+{
+	uint8_t *mac =  (uint8_t *)data;
+	if(unlikely(!mac)) {
+		DEBUG_WARN("mac address passed to ecm_interface_node_br_fdb_notify_event is null \n");
+		return NOTIFY_DONE;
+	}
+
+	/*
+	 * Defunct the entire database
+	 */
+	ecm_db_connection_defunct_all();
+
+	return NOTIFY_DONE;
+}
+
+static struct notifier_block ecm_interface_node_br_fdb_update_nb = {
+	.notifier_call = ecm_interface_node_br_fdb_notify_event,
+};
+#endif
+
 /*
  * ecm_interface_get_stop()
  */
@@ -1522,7 +1551,12 @@ int ecm_interface_init(void)
 		DEBUG_ERROR("Failed to register netdevice notifier %d\n", result);
 		goto task_cleanup_2;
 	}
-
+#if defined(ECM_BAND_STEERING_ENABLE)
+	/*
+	 * register for bridge fdb database modificationevents
+	 */
+        br_fdb_update_register_notify(&ecm_interface_node_br_fdb_update_nb);
+#endif
 	return 0;
 
 task_cleanup_2:
@@ -1550,5 +1584,11 @@ void ecm_interface_exit(void)
 	device_remove_file(&ecm_interface_dev, &dev_attr_stop);
 	device_unregister(&ecm_interface_dev);
 	bus_unregister(&ecm_interface_subsys);
+#if defined(ECM_BAND_STEERING_ENABLE)
+	/*
+	 * unregister for bridge fdb update events
+	 */
+        br_fdb_update_unregister_notify(&ecm_interface_node_br_fdb_update_nb);
+#endif
 }
 EXPORT_SYMBOL(ecm_interface_exit);

@@ -40,7 +40,7 @@ ccflags-y += -DECM_TRACKER_DATAGRAM_DEBUG_LEVEL=1
 ccflags-y += -DECM_TRACKER_TCP_DEBUG_LEVEL=1
 ccflags-y += -DECM_TRACKER_UDP_DEBUG_LEVEL=1
 ccflags-y += -DECM_STATE_DEBUG_LEVEL=1
-
+ccflags-y += -DECM_BAND_STEERING_ENABLE=1
 ccflags-y += -DECM_NSS
 
 ccflags-y += -I$(obj)/ -I$(obj)/frontends/include -I$(obj)/frontends/nss
