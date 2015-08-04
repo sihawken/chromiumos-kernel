@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4acfc072_4ac8c24d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1000945
+      },
+      "writtenOn": "2015-08-04T22:44:49Z",
+      "side": 1,
+      "message": "One note: you can either wait until the autotest change lands before marking this one, or you can add a \"CQ-DEPEND\u003d...changeid-for-autotest-CL\" line here, and the commit queue with do the right thing.",
+      "revId": "8ca771062aa434c174eced8f4fcb622f48133e7f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
