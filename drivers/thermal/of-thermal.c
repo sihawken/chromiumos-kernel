@@ -962,6 +962,7 @@ int __init of_parse_thermal_zones(void)
 	}
 
 	for_each_child_of_node(np, child) {
+		const char *governor_name;
 		struct thermal_zone_device *zone;
 		struct thermal_zone_params *tzp;
 		int i, mask = 0;
@@ -987,6 +988,15 @@ int __init of_parse_thermal_zones(void)
 		if (!tzp) {
 			kfree(ops);
 			goto exit_free;
+		}
+
+		/* Select a preferred governor if declared */
+		if (!of_property_read_string(child,
+					     "thermal-governor-name",
+					     &governor_name)) {
+			strncpy(tzp->governor_name,
+				governor_name,
+				sizeof(tzp->governor_name) - 1);
 		}
 
 		/*

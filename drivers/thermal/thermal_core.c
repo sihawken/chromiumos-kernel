@@ -1861,6 +1861,7 @@ struct thermal_zone_device *thermal_zone_device_register(const char *type,
 	else
 		governor = def_governor;
 
+	dev_info(&tz->device, "governor: %s", governor->name);
 	result = thermal_set_governor(tz, governor);
 	if (result) {
 		mutex_unlock(&thermal_governor_lock);
