@@ -485,6 +485,12 @@ void ath10k_smart_ant_debugfs_init(struct ath10k *ar)
 	ar->debug.debugfs_smartant = debugfs_create_dir("smart_antenna",
 							ar->debug.debugfs_phy);
 
+	if (IS_ERR(ar->debug.debugfs_smartant) || !ar->debug.debugfs_smartant) {
+		pr_warn("failed to create smart antenna debugfs directory\n");
+		ar->debug.debugfs_smartant = NULL;
+		return;
+	}
+
 	debugfs_create_file("smart_ant_enable", S_IRUSR | S_IWUSR,
 			ar->debug.debugfs_smartant, ar, &fops_sa_enable_ops);
 
