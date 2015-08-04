@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0ad9483e_48929361",
+        "filename": "net/bridge/br_fdb.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 257,
+      "author": {
+        "id": 1118439
+      },
+      "writtenOn": "2015-08-04T04:26:11Z",
+      "side": 1,
+      "message": "The ordering of these lines is reversed from what is in the CAF reference.  Which is the proper ordering?",
+      "range": {
+        "startLine": 254,
+        "startChar": 3,
+        "endLine": 257,
+        "endChar": 23
+      },
+      "revId": "e3262d76bf70bbd5de4baeed4dfd94d511ac7445",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "eadf9421_329e9845",
+        "filename": "net/bridge/br_fdb.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 532,
+      "author": {
+        "id": 1118439
+      },
+      "writtenOn": "2015-08-04T04:26:11Z",
+      "side": 1,
+      "message": "This ordering of lines is the reverse from what is in the CAF reference.  Which order has been tested?",
+      "range": {
+        "startLine": 529,
+        "startChar": 4,
+        "endLine": 532,
+        "endChar": 22
+      },
+      "revId": "e3262d76bf70bbd5de4baeed4dfd94d511ac7445",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
