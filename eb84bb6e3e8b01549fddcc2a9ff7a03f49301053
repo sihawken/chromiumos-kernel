@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0ad9483e_e845221b",
+        "filename": "security/tlk_driver/ote_comms.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 207,
+      "author": {
+        "id": 1108834
+      },
+      "writtenOn": "2015-08-04T23:56:04Z",
+      "side": 1,
+      "message": "Why the extra scopes?  Why not just declare ret and local_cpu_mask up above in the #ifdef CONFIG_SMP?",
+      "revId": "eb84bb6e3e8b01549fddcc2a9ff7a03f49301053",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
