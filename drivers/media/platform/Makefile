@@ -57,3 +57,4 @@ obj-$(CONFIG_ARCH_MEDIATEK)		+= mtk-vcodec/
 
 obj-$(CONFIG_VIDEO_MEDIATEK_MDP) += mtk-mdp/
 
+obj-$(CONFIG_VIDEO_MEDIATEK_JPEG) += mtk-jpeg/
