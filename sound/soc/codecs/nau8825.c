@@ -1,9 +1,10 @@
 /*
- * NAU8825 audio codec driver
+ * Nuvoton NAU8825 audio codec driver
  *
- * Copyright 2015 Nuvoton Technology Corp.
  * Copyright 2015 Google Chromium project.
  *  Author: Anatol Pomozov <anatol@chromium.org>
+ * Copyright 2015 Nuvoton Technology Corp.
+ *  Co-author: Meng-Huang Kuo <mhkuo@nuvoton.com>
  *
  * Licensed under the GPL-2.
  */
@@ -16,7 +17,6 @@
 #include <linux/slab.h>
 #include <sound/initval.h>
 #include <sound/tlv.h>
-#include <linux/input.h>
 
 #include <sound/core.h>
 #include <sound/pcm.h>
@@ -33,6 +33,15 @@ struct nau8825 {
 	int irq;
 	struct snd_soc_jack *jack;
 	int button_pressed;
+	int micbias_voltage;
+	bool jkdet_pullup;
+	int sar_threshold_num;
+	int sar_threshold[8];
+	int sar_hysteresis;
+	int sar_voltage;
+	int key_debounce;
+	int jack_insert_debounce;
+	int jack_eject_debounce;
 };
 
 static const struct reg_default nau8825_reg_defaults[] = {
@@ -177,12 +186,28 @@ static bool nau8825_volatile_reg(struct device *dev, unsigned int reg)
 	}
 }
 
+static const char * const nau8825_adc_decimation[] = {
+	"32", "64", "128", "256"
+};
+
+static const struct soc_enum nau8825_adc_decimation_enum =
+	SOC_ENUM_SINGLE(NAU8825_REG_ADC_RATE, NAU8825_ADC_SYNC_DOWN_SFT,
+		ARRAY_SIZE(nau8825_adc_decimation), nau8825_adc_decimation);
+
+static const char * const nau8825_dac_oversampl[] = {
+	"64", "256", "128", "", "32"
+};
+
+static const struct soc_enum nau8825_dac_oversampl_enum =
+	SOC_ENUM_SINGLE(NAU8825_REG_DAC_CTRL1, NAU8825_DAC_OVERSAMPLE_SFT,
+		ARRAY_SIZE(nau8825_dac_oversampl), nau8825_dac_oversampl);
+
 static const DECLARE_TLV_DB_MINMAX_MUTE(adc_vol_tlv, -10300, 2400);
 static const DECLARE_TLV_DB_MINMAX_MUTE(sidetone_vol_tlv, -4200, 0);
 static const DECLARE_TLV_DB_MINMAX(dac_vol_tlv, -5400, 0);
 static const DECLARE_TLV_DB_MINMAX(fepga_gain_tlv, -100, 3600);
 
-static const struct snd_kcontrol_new nau8825_snd_controls[] = {
+static const struct snd_kcontrol_new nau8825_controls[] = {
 	SOC_SINGLE_TLV("MIC Volume", NAU8825_REG_ADC_DGAIN_CTRL,
 		0, 0xff, 0, adc_vol_tlv),
 	SOC_DOUBLE_TLV("HP Sidetone Volume", NAU8825_REG_ADC_DGAIN_CTRL,
@@ -191,49 +216,13 @@ static const struct snd_kcontrol_new nau8825_snd_controls[] = {
 		6, 0, 0x3f, 1, dac_vol_tlv),
 	SOC_SINGLE_TLV("Frontend PGA Gain", NAU8825_REG_POWER_UP_CONTROL,
 		8, 37, 0, fepga_gain_tlv),
+
+	SOC_ENUM("ADC Decimation Rate", nau8825_adc_decimation_enum),
+	SOC_ENUM("DAC Oversampling Rate", nau8825_dac_oversampl_enum),
 };
 
-static int nau8825_charge_pump_event(struct snd_soc_dapm_widget *w,
-        struct snd_kcontrol *kcontrol, int event)
-{
-	struct snd_soc_codec *codec = snd_soc_dapm_to_codec(w->dapm);
-	struct nau8825 *nau8825 = snd_soc_codec_get_drvdata(codec);
-	struct regmap *regmap = nau8825->regmap;
-
-	if (SND_SOC_DAPM_EVENT_ON(event)) {
-		regmap_update_bits(regmap, NAU8825_REG_CHARGE_PUMP,
-			NAU8825_JAMNODCLOW, NAU8825_JAMNODCLOW);
-	} else {
-		regmap_update_bits(regmap, NAU8825_REG_CHARGE_PUMP,
-			NAU8825_JAMNODCLOW, 0);
-	}
-
-	return 0;
-}
-
-static int nau8825_output_driver_event(struct snd_soc_dapm_widget *w,
-        struct snd_kcontrol *kcontrol, int event)
-{
-	struct snd_soc_codec *codec = snd_soc_dapm_to_codec(w->dapm);
-	struct nau8825 *nau8825 = snd_soc_codec_get_drvdata(codec);
-	struct regmap *regmap = nau8825->regmap;
-
-	if (SND_SOC_DAPM_EVENT_ON(event)) {
-		/* Power Up L and R Output Drivers */
-		regmap_update_bits(regmap, NAU8825_REG_POWER_UP_CONTROL, 0x3c, 0x3c);
-		/* Power up Main Output Drivers (The main driver must be turned on after
-		   the predriver to avoid pops) */
-		regmap_update_bits(regmap, NAU8825_REG_POWER_UP_CONTROL, 0x3, 0x3);
-	} else {
-		/* Power Down L and R Output Drivers */
-		regmap_update_bits(regmap, NAU8825_REG_POWER_UP_CONTROL, 0x3f, 0x0);
-	}
-
-	return 0;
-}
-
 /* DAC Mux 0x33[9] and 0x34[9] */
-static const char *nau8825_dac_src[] = {
+static const char * const nau8825_dac_src[] = {
 	"DACL", "DACR",
 };
 
@@ -251,19 +240,25 @@ static const struct snd_kcontrol_new nau8825_dacl_mux =
 static const struct snd_kcontrol_new nau8825_dacr_mux =
 	SOC_DAPM_ENUM("DACR Source", nau8825_dacr_enum);
 
+
 static const struct snd_soc_dapm_widget nau8825_dapm_widgets[] = {
+	SND_SOC_DAPM_AIF_OUT("AIFTX", "Capture", 0, NAU8825_REG_I2S_PCM_CTRL2,
+		15, 1),
+
 	SND_SOC_DAPM_INPUT("MIC"),
 	SND_SOC_DAPM_MICBIAS("MICBIAS", NAU8825_REG_MIC_BIAS, 8, 0),
 
-	SND_SOC_DAPM_PGA("Frontend PGA", NAU8825_REG_POWER_UP_CONTROL, 14, 0, NULL,
-		0),
+	SND_SOC_DAPM_PGA("Frontend PGA", NAU8825_REG_POWER_UP_CONTROL, 14, 0,
+		NULL, 0),
 
 	SND_SOC_DAPM_ADC("ADC", NULL, NAU8825_REG_ENA_CTRL, 8, 0),
 	SND_SOC_DAPM_SUPPLY("ADC Clock", NAU8825_REG_ENA_CTRL, 7, 0, NULL, 0),
+	SND_SOC_DAPM_SUPPLY("ADC Power", NAU8825_REG_ANALOG_ADC_2, 6, 0, NULL,
+		0),
 
 	/* ADC for button press detection */
-	SND_SOC_DAPM_ADC("SAR", NULL, NAU8825_REG_SAR_CTRL, NAU8825_SAR_ADC_EN_SFT,
-		0),
+	SND_SOC_DAPM_ADC("SAR", NULL, NAU8825_REG_SAR_CTRL,
+		NAU8825_SAR_ADC_EN_SFT, 0),
 
 	SND_SOC_DAPM_DAC("ADACL", NULL, NAU8825_REG_RDAC, 12, 0),
 	SND_SOC_DAPM_DAC("ADACR", NULL, NAU8825_REG_RDAC, 13, 0),
@@ -276,38 +271,45 @@ static const struct snd_soc_dapm_widget nau8825_dapm_widgets[] = {
 		NAU8825_ENABLE_DACL_SFT, 0),
 	SND_SOC_DAPM_SUPPLY("DDAC Clock", NAU8825_REG_ENA_CTRL, 6, 0, NULL, 0),
 
-	SND_SOC_DAPM_MUX("DACL Mux", SND_SOC_NOPM, 0, 0,
-			&nau8825_dacl_mux),
-	SND_SOC_DAPM_MUX("DACR Mux", SND_SOC_NOPM, 0, 0,
-			&nau8825_dacr_mux),
+	SND_SOC_DAPM_MUX("DACL Mux", SND_SOC_NOPM, 0, 0, &nau8825_dacl_mux),
+	SND_SOC_DAPM_MUX("DACR Mux", SND_SOC_NOPM, 0, 0, &nau8825_dacr_mux),
 
 	SND_SOC_DAPM_PGA("HP amp L", NAU8825_REG_CLASSG_CTRL, 1, 0, NULL, 0),
 	SND_SOC_DAPM_PGA("HP amp R", NAU8825_REG_CLASSG_CTRL, 2, 0, NULL, 0),
-	SND_SOC_DAPM_SUPPLY("HP amp power", NAU8825_REG_CLASSG_CTRL, 0, 0, NULL, 0),
+	SND_SOC_DAPM_SUPPLY("HP amp power", NAU8825_REG_CLASSG_CTRL, 0, 0, NULL,
+		0),
 
-	SND_SOC_DAPM_SUPPLY("Change Pump", NAU8825_REG_CHARGE_PUMP, 5, 0,
-		nau8825_charge_pump_event, SND_SOC_DAPM_PRE_PMU | SND_SOC_DAPM_POST_PMD),
+	SND_SOC_DAPM_SUPPLY("Change Pump", NAU8825_REG_CHARGE_PUMP, 5, 0, NULL,
+		0),
 
-	// Datasheet says 'power down disable'. What exactly block is powers down? Ask Nuvoton
-	SND_SOC_DAPM_SUPPLY("DACL Power", NAU8825_REG_CHARGE_PUMP, 8, 1, NULL, 0),
-	SND_SOC_DAPM_SUPPLY("DACR Power", NAU8825_REG_CHARGE_PUMP, 9, 1, NULL, 0),
+	SND_SOC_DAPM_SUPPLY("DACL Power", NAU8825_REG_CHARGE_PUMP, 8, 1, NULL,
+		0),
+	SND_SOC_DAPM_SUPPLY("DACR Power", NAU8825_REG_CHARGE_PUMP, 9, 1, NULL,
+		0),
 
-	// Ask upstream: this widget manages 6 power widgets for different drivers.
-	// Or it is better to have 6 separate widgets?
-	SND_SOC_DAPM_OUT_DRV_E("Output Driver", SND_SOC_NOPM, 0, 0, NULL, 0,
-		nau8825_output_driver_event, SND_SOC_DAPM_POST_PMU | SND_SOC_DAPM_PRE_PMD),
+	SND_SOC_DAPM_OUT_DRV("Output Driver R Stage 1",
+		NAU8825_REG_POWER_UP_CONTROL, 5, 0, NULL, 0),
+	SND_SOC_DAPM_OUT_DRV("Output Driver L Stage 1",
+		NAU8825_REG_POWER_UP_CONTROL, 4, 0, NULL, 0),
+	SND_SOC_DAPM_OUT_DRV("Output Driver R Stage 2",
+		NAU8825_REG_POWER_UP_CONTROL, 3, 0, NULL, 0),
+	SND_SOC_DAPM_OUT_DRV("Output Driver L Stage 2",
+		NAU8825_REG_POWER_UP_CONTROL, 2, 0, NULL, 0),
+	SND_SOC_DAPM_OUT_DRV("Output Driver R Stage 3",
+		NAU8825_REG_POWER_UP_CONTROL, 1, 0, NULL, 0),
+	SND_SOC_DAPM_OUT_DRV("Output Driver L Stage 3",
+		NAU8825_REG_POWER_UP_CONTROL, 0, 0, NULL, 0),
 
 	SND_SOC_DAPM_OUTPUT("HPOL"),
 	SND_SOC_DAPM_OUTPUT("HPOR"),
-
-	// add mixer Reg0x33[14:15]
 };
 
 static const struct snd_soc_dapm_route nau8825_dapm_routes[] = {
 	{"Frontend PGA", NULL, "MIC"},
 	{"ADC", NULL, "Frontend PGA"},
 	{"ADC", NULL, "ADC Clock"},
-	{"Capture", NULL, "ADC"},
+	{"ADC", NULL, "ADC Power"},
+	{"AIFTX", NULL, "ADC"},
 
 	{"DDACL", NULL, "Playback"},
 	{"DDACR", NULL, "Playback"},
@@ -329,10 +331,14 @@ static const struct snd_soc_dapm_route nau8825_dapm_routes[] = {
 	{"ADACR", NULL, "HP amp R"},
 	{"ADACL", NULL, "ADACL Clock"},
 	{"ADACR", NULL, "ADACR Clock"},
-	{"Output Driver", NULL, "ADACL"},
-	{"Output Driver", NULL, "ADACR"},
-	{"HPOL", NULL, "Output Driver"},
-	{"HPOR", NULL, "Output Driver"},
+	{"Output Driver L Stage 1", NULL, "ADACL"},
+	{"Output Driver R Stage 1", NULL, "ADACR"},
+	{"Output Driver L Stage 2", NULL, "Output Driver L Stage 1"},
+	{"Output Driver R Stage 2", NULL, "Output Driver R Stage 1"},
+	{"Output Driver L Stage 3", NULL, "Output Driver L Stage 2"},
+	{"Output Driver R Stage 3", NULL, "Output Driver R Stage 2"},
+	{"HPOL", NULL, "Output Driver L Stage 3"},
+	{"HPOR", NULL, "Output Driver R Stage 3"},
 };
 
 static int nau8825_hw_params(struct snd_pcm_substream *substream,
@@ -479,11 +485,6 @@ int nau8825_enable_jack_detect(struct snd_soc_codec *codec,
 {
 	struct nau8825 *nau8825 = snd_soc_codec_get_drvdata(codec);
 
-	snd_jack_set_key(jack->jack, SND_JACK_BTN_0, KEY_MEDIA);
-	snd_jack_set_key(jack->jack, SND_JACK_BTN_1, KEY_VOICECOMMAND);
-	snd_jack_set_key(jack->jack, SND_JACK_BTN_2, KEY_VOLUMEUP);
-	snd_jack_set_key(jack->jack, SND_JACK_BTN_3, KEY_VOLUMEDOWN);
-
 	nau8825->jack = jack;
 
 	return 0;
@@ -531,6 +532,7 @@ static int nau8825_button_decode(int value)
 {
 	int buttons;
 
+	/* The chip supports up to 8 buttons, but ALSA defines only 6 buttons */
 	if (value & BIT(0))
 		buttons |= SND_JACK_BTN_0;
 	if (value & BIT(1))
@@ -539,6 +541,10 @@ static int nau8825_button_decode(int value)
 		buttons |= SND_JACK_BTN_2;
 	if (value & BIT(3))
 		buttons |= SND_JACK_BTN_3;
+	if (value & BIT(4))
+		buttons |= SND_JACK_BTN_4;
+	if (value & BIT(5))
+		buttons |= SND_JACK_BTN_5;
 
 	return buttons;
 }
@@ -553,17 +559,18 @@ static int nau8825_jack_insert(struct nau8825 *nau8825)
 	regmap_read(regmap, NAU8825_REG_GENERAL_STATUS, &jack_status_reg);
 	mic_detected = (jack_status_reg >> 10) & 3;
 
-	switch(mic_detected) {
+	switch (mic_detected) {
 	case 0:
 		/* no mic */
 		type = SND_JACK_HEADPHONE;
 		break;
 	case 1:
-		dev_info(nau8825->dev, "OMTP (micgnd1) mic connected\n");
+		dev_dbg(nau8825->dev, "OMTP (micgnd1) mic connected\n");
 		type = SND_JACK_HEADSET;
 
 		/* Unground MICGND1 */
-		regmap_update_bits(regmap, NAU8825_REG_HSD_CTRL, 3 << 2, 1 << 2);
+		regmap_update_bits(regmap, NAU8825_REG_HSD_CTRL, 3 << 2,
+			1 << 2);
 		/* Unground HPL/R */
 		regmap_update_bits(regmap, NAU8825_REG_HSD_CTRL, 0x3, 0);
 		/* Attach 2kOhm Resistor from MICBIAS to MICGND1 */
@@ -581,11 +588,12 @@ static int nau8825_jack_insert(struct nau8825 *nau8825)
 		break;
 	case 2:
 	case 3:
-		dev_info(nau8825->dev, "CTIA (micgnd2) mic connected\n");
+		dev_dbg(nau8825->dev, "CTIA (micgnd2) mic connected\n");
 		type = SND_JACK_HEADSET;
 
 		/* Unground MICGND2 */
-		regmap_update_bits(regmap, NAU8825_REG_HSD_CTRL, 3 << 2, 2 << 2);
+		regmap_update_bits(regmap, NAU8825_REG_HSD_CTRL, 3 << 2,
+			2 << 2);
 		/* Unground HPL/R */
 		regmap_update_bits(regmap, NAU8825_REG_HSD_CTRL, 0x3, 0);
 		/* Attach 2kOhm Resistor from MICBIAS to MICGND2 */
@@ -607,7 +615,7 @@ static int nau8825_jack_insert(struct nau8825 *nau8825)
 }
 
 #define NAU8825_BUTTONS (SND_JACK_BTN_0 | SND_JACK_BTN_1 | \
-                         SND_JACK_BTN_2 | SND_JACK_BTN_3)
+		SND_JACK_BTN_2 | SND_JACK_BTN_3)
 
 static irqreturn_t nau8825_interrupt(int irq, void *data)
 {
@@ -626,11 +634,13 @@ static irqreturn_t nau8825_interrupt(int irq, void *data)
 	} else if (active_irq & NAU8825_KEY_SHORT_PRESS_IRQ) {
 		int key_status;
 
-		regmap_read(regmap, NAU8825_REG_INT_CLR_KEY_STATUS, &key_status);
+		regmap_read(regmap, NAU8825_REG_INT_CLR_KEY_STATUS,
+			&key_status);
 
 		/* upper 8 bits of the register are for short pressed keys,
 		   lower 8 bits - for long pressed buttons */
-		nau8825->button_pressed = nau8825_button_decode(key_status >> 8);
+		nau8825->button_pressed = nau8825_button_decode(
+			key_status >> 8);
 
 		event |= nau8825->button_pressed;
 		event_mask |= NAU8825_BUTTONS;
@@ -661,28 +671,46 @@ static irqreturn_t nau8825_interrupt(int irq, void *data)
 	return IRQ_HANDLED;
 }
 
-static void nau8825_setup_buttons(struct regmap *regmap)
+static void nau8825_setup_buttons(struct nau8825 *nau8825)
 {
-	/* Setup Button Detect (Debounce, number of buttons, and Hysteresis) */
-	regmap_write(regmap, NAU8825_REG_KEYDET_CTRL, 0x7311);
+	struct regmap *regmap = nau8825->regmap;
 
-	/* Setup 4 buttons impedane according to Android specification
-	 * https://source.android.com/accessories/headset-spec.html
-	 * Button 0 - 0-70 Ohm
-	 * Button 1 - 110-180 Ohm
-	 * Button 2 - 210-290 Ohm
-	 * Button 3 - 360-680 Ohm
-	 */
-	regmap_write(regmap, NAU8825_REG_VDET_THRESHOLD_1, 0x0f1f);
-	regmap_write(regmap, NAU8825_REG_VDET_THRESHOLD_2, 0x325f);
+	regmap_update_bits(regmap, NAU8825_REG_SAR_CTRL,
+		NAU8825_SAR_TRACKING_GAIN_MASK,
+		nau8825->sar_voltage << NAU8825_SAR_TRACKING_GAIN_SFT);
+
+	regmap_update_bits(regmap, NAU8825_REG_KEYDET_CTRL,
+		NAU8825_KEYDET_LEVELS_NR_MASK,
+		(nau8825->sar_threshold_num - 1) << NAU8825_KEYDET_LEVELS_NR_SFT);
+	regmap_update_bits(regmap, NAU8825_REG_KEYDET_CTRL,
+		NAU8825_KEYDET_HYSTERESIS_MASK,
+		nau8825->sar_hysteresis << NAU8825_KEYDET_HYSTERESIS_SFT);
+	regmap_update_bits(regmap, NAU8825_REG_KEYDET_CTRL,
+		NAU8825_KEYDET_SHORTKEY_DEBOUNCE_MASK,
+		nau8825->key_debounce << NAU8825_KEYDET_SHORTKEY_DEBOUNCE_SFT);
+
+	regmap_write(regmap, NAU8825_REG_VDET_THRESHOLD_1,
+		(nau8825->sar_threshold[0] << 8) | nau8825->sar_threshold[1]);
+	regmap_write(regmap, NAU8825_REG_VDET_THRESHOLD_2,
+		(nau8825->sar_threshold[2] << 8) | nau8825->sar_threshold[3]);
+	regmap_write(regmap, NAU8825_REG_VDET_THRESHOLD_3,
+		(nau8825->sar_threshold[4] << 8) | nau8825->sar_threshold[5]);
+	regmap_write(regmap, NAU8825_REG_VDET_THRESHOLD_4,
+		(nau8825->sar_threshold[6] << 8) | nau8825->sar_threshold[7]);
+
+	/* Enable short press and release interruptions */
+	regmap_update_bits(regmap, NAU8825_REG_INTERRUPT_MASK,
+		NAU8825_IRQ_KEY_SHORT_PRESS_EN | NAU8825_IRQ_KEY_RELEASE_EN, 0);
+
+	/* Enable DDACR needed for interrupts
+	 * It is the same as force_enable_pin("DDACR") we do later */
+	regmap_update_bits(regmap, NAU8825_REG_ENA_CTRL, 0x0400, 0x0400);
 }
 
-static void nau8825_init_regs(struct regmap *regmap)
+static void nau8825_init_regs(struct nau8825 *nau8825)
 {
-	/* Power down DACs for power savings */
-	regmap_write(regmap, NAU8825_REG_CHARGE_PUMP, 0x0300);
-	/* DAC Zero Crossing Enable */
-	regmap_write(regmap, NAU8825_REG_MUTE_CTRL, 0x1000);
+	struct regmap *regmap = nau8825->regmap;
+
 	/* VMID Enable and Tieoff */
 	regmap_write(regmap, NAU8825_REG_BIAS_ADJ, 0x0060);
 	/* Analog Bias Enable, Disable Boost Driver,
@@ -692,40 +720,29 @@ static void nau8825_init_regs(struct regmap *regmap)
 	   Enable Automatic Mic/Gnd switching reading on insert interrupt[6] */
 	regmap_write(regmap, NAU8825_REG_HSD_CTRL, 0x004f);
 
-	regmap_write(regmap, NAU8825_REG_JACK_DET_CTRL, 0x01e0);
-	/* IRQ Output Enable, Mask Insert Interrupt */
-	regmap_write(regmap, NAU8825_REG_INTERRUPT_MASK, 0x0801);
-	/* Jack Detect pull up (High=eject, Low=insert) */
-	regmap_write(regmap, NAU8825_REG_GPIO12_CTRL, 0x0800);
-	/* Setup SAR ADC */
-	regmap_write(regmap, NAU8825_REG_SAR_CTRL, 0x0280);
-	nau8825_setup_buttons(regmap);
+	regmap_update_bits(regmap, NAU8825_REG_GPIO12_CTRL,
+		NAU8825_JKDET_PULL_SELECT,
+		nau8825->jkdet_pullup ? NAU8825_JKDET_PULL_SELECT : 0);
 
-	/* Setup ADC x128 OSR */
-	regmap_write(regmap, NAU8825_REG_ADC_RATE, 0x0002);
-	/* Setup DAC x128 OSR */
-	regmap_write(regmap, NAU8825_REG_DAC_CTRL1, 0x0082);
-	/* DAC bias settings */
-	regmap_write(regmap, NAU8825_REG_ANALOG_CONTROL_2, 0x1003);
-	/* ADC Bias Settings */
-	regmap_write(regmap, NAU8825_REG_ANALOG_ADC_2, 0x0260);
-	/* Maximize Jack Insert Debounce */
-	regmap_write(regmap, NAU8825_REG_JACK_DET_CTRL, 0x00e0);
+	regmap_update_bits(regmap, NAU8825_REG_JACK_DET_CTRL,
+		NAU8825_JACK_INSERT_DEBOUNCE_MASK,
+		nau8825->jack_insert_debounce << NAU8825_JACK_INSERT_DEBOUNCE_SFT);
+	regmap_update_bits(regmap, NAU8825_REG_JACK_DET_CTRL,
+		NAU8825_JACK_EJECT_DEBOUNCE_MASK,
+		nau8825->jack_eject_debounce << NAU8825_JACK_EJECT_DEBOUNCE_SFT);
 
-	/* Setup clocks */
-	regmap_write(regmap, NAU8825_REG_ENA_CTRL, 0x0416);
+	/* IRQ Output Enable */
+	regmap_update_bits(regmap, NAU8825_REG_INTERRUPT_MASK,
+		NAU8825_IRQ_OUTPUT_EN, NAU8825_IRQ_OUTPUT_EN);
+	/* Unmask needed IRQs: 1 - disable, 0 - enable */
+	regmap_update_bits(regmap, NAU8825_REG_INTERRUPT_MASK,
+		NAU8825_IRQ_HEADSET_COMPLETE_EN | NAU8825_IRQ_EJECT_EN, 0);
 
-	/* chip needs one FSCLK cycle in order to generate interrupts,
-	   as we cannot guarantee one will be provided by the system turning
-	   master mode on then off enables us to generate that FSCLK cycle
-	   with a minimum of contention on the clock bus.
-	   Enables master mode and correctly divides BCLK and FSCLK from MCLK.
-	*/
-	regmap_write(regmap, NAU8825_REG_I2S_PCM_CTRL2, 0x2019);
-	regmap_write(regmap, NAU8825_REG_I2S_PCM_CTRL2, 0x0010);
+	regmap_update_bits(regmap, NAU8825_REG_MIC_BIAS,
+		NAU8825_MICBIAS_VOLTAGE_MASK, nau8825->micbias_voltage);
 
-	/* Mask jack insert interruption */
-	regmap_write(regmap, NAU8825_REG_INTERRUPT_DIS_CTRL, 0x0011);
+	if (nau8825->sar_threshold_num)
+		nau8825_setup_buttons(nau8825);
 }
 
 static const struct regmap_config nau8825_regmap_config = {
@@ -745,37 +762,64 @@ static const struct regmap_config nau8825_regmap_config = {
 static int nau8825_codec_probe(struct snd_soc_codec *codec)
 {
 	struct nau8825 *nau8825 = snd_soc_codec_get_drvdata(codec);
-	struct device *dev = codec->dev;
 
 	nau8825->dapm = &codec->dapm;
 
-	nau8825_init_regs(nau8825->regmap);
 	/* The interrupt clock is gated by x1[10:8],
-	 * one of them needs to be enabled all time for
+	 * one of them needs to be enabled all the time for
 	 * interrupts to happen. */
 	snd_soc_dapm_force_enable_pin(&codec->dapm, "DDACR");
 	snd_soc_dapm_sync(&codec->dapm);
 
-	if (nau8825->irq) {
-		int ret = devm_request_threaded_irq(dev, nau8825->irq, NULL,
-			nau8825_interrupt, IRQF_TRIGGER_LOW | IRQF_ONESHOT,
-			"nau8825", nau8825);
-
-		if (ret) {
-			dev_err(dev, "Cannot request irq %d (%d)\n", nau8825->irq, ret);
-			return ret;
-		}
-	}
+	/* Unmask interruptions. Handler uses dapm object so we can enable
+	 * interruptions only after dapm is fully initialized. */
+	regmap_write(nau8825->regmap, NAU8825_REG_INTERRUPT_DIS_CTRL, 0);
 	nau8825_restart_jack_detection(nau8825->regmap);
 
 	return 0;
 }
 
+static int nau8825_configure_sysclk(struct nau8825 *nau8825, int clk_id,
+	unsigned int freq)
+{
+	struct regmap *regmap = nau8825->regmap;
+
+	switch (clk_id) {
+	case NAU8825_CLK_MCLK:
+		regmap_update_bits(regmap, NAU8825_REG_CLK_DIVIDER,
+			NAU8825_CLK_SRC_MASK, NAU8825_CLK_SRC_MCLK);
+		regmap_update_bits(regmap, NAU8825_REG_FLL6, NAU8825_DCO_EN, 0);
+		break;
+	case NAU8825_CLK_INTERNAL:
+		regmap_update_bits(regmap, NAU8825_REG_FLL6, NAU8825_DCO_EN,
+			NAU8825_DCO_EN);
+		regmap_update_bits(regmap, NAU8825_REG_CLK_DIVIDER,
+			NAU8825_CLK_SRC_MASK, NAU8825_CLK_SRC_VCO);
+		break;
+	default:
+		dev_err(nau8825->dev, "Invalid clock id (%d)\n", clk_id);
+		return -EINVAL;
+	}
+
+	dev_dbg(nau8825->dev, "Sysclk is %dHz and clock id is %d\n", freq,
+		clk_id);
+	return 0;
+}
+
+int nau8825_set_sysclk(struct snd_soc_codec *codec, int clk_id, int source,
+	unsigned int freq, int dir)
+{
+	struct nau8825 *nau8825 = snd_soc_codec_get_drvdata(codec);
+
+	return nau8825_configure_sysclk(nau8825, clk_id, freq);
+}
+
 static struct snd_soc_codec_driver nau8825_codec_driver = {
 	.probe = nau8825_codec_probe,
+	.set_sysclk = nau8825_set_sysclk,
 
-	.controls = nau8825_snd_controls,
-	.num_controls = ARRAY_SIZE(nau8825_snd_controls),
+	.controls = nau8825_controls,
+	.num_controls = ARRAY_SIZE(nau8825_controls),
 	.dapm_widgets = nau8825_dapm_widgets,
 	.num_dapm_widgets = ARRAY_SIZE(nau8825_dapm_widgets),
 	.dapm_routes = nau8825_dapm_routes,
@@ -807,6 +851,26 @@ static int nau8825_i2c_probe(struct i2c_client *i2c,
 	nau8825->irq = i2c->irq;
 	nau8825->dev = dev;
 
+	nau8825->jkdet_pullup = device_property_read_bool(dev,
+		"nuvoton,jkdet-pullup");
+	device_property_read_u32(dev, "nuvoton,micbias-voltage",
+		&nau8825->micbias_voltage);
+	device_property_read_u32(dev, "nuvoton,sar-threshold-num",
+		&nau8825->sar_threshold_num);
+	device_property_read_u32_array(dev, "nuvoton,sar-threshold",
+		nau8825->sar_threshold, nau8825->sar_threshold_num);
+	device_property_read_u32(dev, "nuvoton,sar-hysteresis",
+		&nau8825->sar_hysteresis);
+	device_property_read_u32(dev, "nuvoton,sar-voltage",
+		&nau8825->sar_voltage);
+	device_property_read_u32(dev, "nuvoton,short-key-debounce",
+		&nau8825->key_debounce);
+	device_property_read_u32(dev, "nuvoton,jack-insert-debounce",
+		&nau8825->jack_insert_debounce);
+	device_property_read_u32(dev, "nuvoton,jack-eject-debounce",
+		&nau8825->jack_eject_debounce);
+
+
 	nau8825_reset_chip(nau8825->regmap);
 	ret = regmap_read(nau8825->regmap, NAU8825_REG_I2C_DEVICE_ID, &value);
 	if (ret < 0) {
@@ -820,8 +884,36 @@ static int nau8825_i2c_probe(struct i2c_client *i2c,
 		return -ENODEV;
 	}
 
+	nau8825_init_regs(nau8825);
+
+	/* Enable internal VCO needed for interruptions */
+	nau8825_configure_sysclk(nau8825, NAU8825_CLK_INTERNAL, 0);
+
+	/* Chip needs one FSCLK cycle in order to generate interrupts,
+	 * as we cannot guarantee one will be provided by the system. Turning
+	 * master mode on then off enables us to generate that FSCLK cycle
+	 * with a minimum of contention on the clock bus.
+	 * Enables master mode and correctly divides BCLK and FSCLK from MCLK.
+	 */
+	regmap_update_bits(nau8825->regmap, NAU8825_REG_I2S_PCM_CTRL2,
+		NAU8825_I2S_MS_MASK, NAU8825_I2S_MS_MASTER);
+	regmap_update_bits(nau8825->regmap, NAU8825_REG_I2S_PCM_CTRL2,
+		NAU8825_I2S_MS_MASK, NAU8825_I2S_MS_SLAVE);
+
+	if (nau8825->irq) {
+		int ret = devm_request_threaded_irq(dev, nau8825->irq, NULL,
+			nau8825_interrupt, IRQF_TRIGGER_LOW | IRQF_ONESHOT,
+			"nau8825", nau8825);
+
+		if (ret) {
+			dev_err(dev, "Cannot request irq %d (%d)\n",
+				nau8825->irq, ret);
+			return ret;
+		}
+	}
+
 	return snd_soc_register_codec(&i2c->dev, &nau8825_codec_driver,
-			&nau8825_dai, 1);
+		&nau8825_dai, 1);
 }
 
 static int nau8825_i2c_remove(struct i2c_client *client)

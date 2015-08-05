@@ -819,6 +819,16 @@
 		reg = <0x1a>;
 		interrupt-parent = <&gpio>;
 		interrupts = <TEGRA_GPIO(E, 6) IRQ_TYPE_LEVEL_LOW>;
+		nuvoton,jkdet-pullup;
+		nuvoton,micbias-voltage = <6>;
+		// Setup 4 buttons impedane according to Android specification
+		nuvoton,sar-threshold-num = <4>;
+		nuvoton,sar-threshold = <0x14 0x29 0x40 0x78>;
+		nuvoton,sar-hysteresis = <1>;
+		nuvoton,sar-voltage = <0>;
+		nuvoton,short-key-debounce = <2>;
+		nuvoton,jack-insert-debounce = <7>;
+		nuvoton,jack-eject-debounce = <7>;
 	};
 
 	backlight: lp8557-backlight@2c {
