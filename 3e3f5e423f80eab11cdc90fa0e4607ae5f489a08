@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6a2724f5_8da4853b",
+        "filename": "drivers/soc/tegra/tegra-bpmp-mailman.c",
+        "patchSetId": 26
+      },
+      "lineNbr": 232,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-08-05T17:10:32Z",
+      "side": 1,
+      "message": "static",
+      "range": {
+        "startLine": 232,
+        "startChar": 0,
+        "endLine": 232,
+        "endChar": 45
+      },
+      "revId": "3e3f5e423f80eab11cdc90fa0e4607ae5f489a08",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6a2724f5_edb1c17b",
+        "filename": "drivers/soc/tegra/tegra-bpmp-mailman.c",
+        "patchSetId": 26
+      },
+      "lineNbr": 241,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-08-05T17:10:32Z",
+      "side": 1,
+      "message": "static",
+      "range": {
+        "startLine": 241,
+        "startChar": 0,
+        "endLine": 241,
+        "endChar": 52
+      },
+      "revId": "3e3f5e423f80eab11cdc90fa0e4607ae5f489a08",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6a2724f5_cdae7d17",
+        "filename": "drivers/soc/tegra/tegra-bpmp-mailman.c",
+        "patchSetId": 26
+      },
+      "lineNbr": 461,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-08-05T17:10:32Z",
+      "side": 1,
+      "message": "Are we ever going to use this mrq stuff?",
+      "range": {
+        "startLine": 414,
+        "startChar": 0,
+        "endLine": 461,
+        "endChar": 45
+      },
+      "revId": "3e3f5e423f80eab11cdc90fa0e4607ae5f489a08",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4a2a60c0_4ce72f59",
+        "filename": "drivers/soc/tegra/tegra-bpmp-mailman.c",
+        "patchSetId": 26
+      },
+      "lineNbr": 496,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-08-05T17:10:32Z",
+      "side": 1,
+      "message": "static",
+      "range": {
+        "startLine": 496,
+        "startChar": 0,
+        "endLine": 496,
+        "endChar": 34
+      },
+      "revId": "3e3f5e423f80eab11cdc90fa0e4607ae5f489a08",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
