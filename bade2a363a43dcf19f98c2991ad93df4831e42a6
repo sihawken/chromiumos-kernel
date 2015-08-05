@@ -16,6 +16,24 @@
       "revId": "bade2a363a43dcf19f98c2991ad93df4831e42a6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0d57a2ea_430206c3",
+        "filename": "chromeos/config/x86_64/common.config",
+        "patchSetId": 1
+      },
+      "lineNbr": 854,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-08-05T09:54:38Z",
+      "side": 1,
+      "message": "Because CL:290021 incorrectly tried to set  IIO_TRIGGERED_BUFFER\u003dy\n\nHowever, since IIO_TRIGGERED_BUFFER is tristate, and since it is selected by IIO_CROS_EC_SENSORS, which is itself \u003dm, IIO_TRIGGERED_BUFFER actually becomes \u003dm as well.",
+      "parentUuid": "0d57a2ea_e37f7a59",
+      "revId": "bade2a363a43dcf19f98c2991ad93df4831e42a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
