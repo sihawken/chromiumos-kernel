@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6ac1e46b_9a8bed27",
+        "filename": "drivers/i2c/busses/i2c-tegra.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 541,
+      "author": {
+        "id": 1131214
+      },
+      "writtenOn": "2015-08-05T19:15:27Z",
+      "side": 1,
+      "message": "My two cents here: i2c-vi needs VI partition to be powered up. It\u0027s in the same partition as VI, so that\u0027s probably the reason why new pm runtime code can break this.",
+      "revId": "72ee8421cad2885a73ca005b6a83884a0b97c10d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
