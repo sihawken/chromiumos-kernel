@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2a7d2ced_c8304ff1",
+        "filename": "security/tlk_driver/ote_log.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1108834
+      },
+      "writtenOn": "2015-08-05T18:26:13Z",
+      "side": 1,
+      "message": "Can TLK log asynchronously?",
+      "revId": "87ef380135e75a9dc7fbc1c725d6fece0af9d2c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ea76b411_a60a6627",
+        "filename": "security/tlk_driver/ote_log.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1108834
+      },
+      "writtenOn": "2015-08-05T18:26:13Z",
+      "side": 1,
+      "message": "Would rather this be a pr_warn/pr_err without the extra newlines.",
+      "revId": "87ef380135e75a9dc7fbc1c725d6fece0af9d2c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8abd38cc_5397a4cf",
+        "filename": "security/tlk_driver/ote_log.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1108834
+      },
+      "writtenOn": "2015-08-05T18:26:13Z",
+      "side": 1,
+      "message": "I don\u0027t understand this null termination.  Should it be null terminating text?",
+      "revId": "87ef380135e75a9dc7fbc1c725d6fece0af9d2c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0aa788c0_8f9015d6",
+        "filename": "security/tlk_driver/ote_protocol.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1108834
+      },
+      "writtenOn": "2015-08-05T18:26:13Z",
+      "side": 1,
+      "message": "Keep these in ascending order?",
+      "revId": "87ef380135e75a9dc7fbc1c725d6fece0af9d2c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
