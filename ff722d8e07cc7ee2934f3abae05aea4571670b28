@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "aae91cd1_469e0346",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2015-08-05T08:53:24Z",
+      "side": 1,
+      "message": "CHROMIUM: dvfs: tegra210: Eliminate a build warning",
+      "revId": "ff722d8e07cc7ee2934f3abae05aea4571670b28",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
