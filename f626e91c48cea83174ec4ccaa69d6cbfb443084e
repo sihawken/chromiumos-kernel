@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "eaab149c_1edd8dd8",
+        "filename": "drivers/clk/tegra/clk-cbus-shared.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 270,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-08-05T20:02:28Z",
+      "side": 1,
+      "message": "Are we ever planning on setting request_rate to something other than rate?",
+      "range": {
+        "startLine": 269,
+        "startChar": 0,
+        "endLine": 270,
+        "endChar": 37
+      },
+      "revId": "f626e91c48cea83174ec4ccaa69d6cbfb443084e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0abea8e2_b7ea4897",
+        "filename": "drivers/clk/tegra/clk-cbus-shared.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 488,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-08-05T20:02:28Z",
+      "side": 1,
+      "message": "IMO, it would be better to write this as:\n\nclk_set_rate(skipper, clk_get_rate(sclk_div));\n\nAlso, shouldn\u0027t we only do this if TEGRA_HAS_SKIPPER_PARENT?",
+      "range": {
+        "startLine": 487,
+        "startChar": 0,
+        "endLine": 488,
+        "endChar": 41
+      },
+      "revId": "f626e91c48cea83174ec4ccaa69d6cbfb443084e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6ac1e46b_1add9dd8",
+        "filename": "drivers/clk/tegra/clk-cbus-shared.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 568,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-08-05T20:02:28Z",
+      "side": 1,
+      "message": "Only if TEGRA_HAS_SKIPPER_PARENT?",
+      "range": {
+        "startLine": 562,
+        "startChar": 0,
+        "endLine": 568,
+        "endChar": 2
+      },
+      "revId": "f626e91c48cea83174ec4ccaa69d6cbfb443084e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
