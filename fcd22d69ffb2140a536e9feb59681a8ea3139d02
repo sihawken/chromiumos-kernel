@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "aa14bc88_10d6e16f",
+        "filename": "security/tlk_driver/ote_comms.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 248,
+      "author": {
+        "id": 1108834
+      },
+      "writtenOn": "2015-08-05T00:27:15Z",
+      "side": 1,
+      "message": "Shouldn\u0027t loading be skipped if saving was skipped?",
+      "revId": "fcd22d69ffb2140a536e9feb59681a8ea3139d02",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6acc847d_09f96a41",
+        "filename": "security/tlk_driver/ote_fs.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1108834
+      },
+      "writtenOn": "2015-08-05T00:27:15Z",
+      "side": 1,
+      "message": "How come cpumask doesn\u0027t need to be changed here?",
+      "revId": "fcd22d69ffb2140a536e9feb59681a8ea3139d02",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
