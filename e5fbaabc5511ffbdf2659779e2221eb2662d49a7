@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "aac4bcd2_44cdcea5",
+        "filename": "drivers/gpu/drm/mediatek/mediatek_drm_fb.c",
+        "patchSetId": 19
+      },
+      "lineNbr": 264,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2015-08-06T04:22:36Z",
+      "side": 1,
+      "message": "This makes coccinelle unhappy:\nWARNING: invalid free of devm_ allocated data\n\nfbdev is allocated with devm_kzalloc, so freeing it here is harmful.",
+      "revId": "e5fbaabc5511ffbdf2659779e2221eb2662d49a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
