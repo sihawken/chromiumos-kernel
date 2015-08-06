@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "cac570ce_6518c682",
+        "filename": "drivers/clk/tegra/clk-cbus-shared.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 270,
+      "author": {
+        "id": 1117369
+      },
+      "writtenOn": "2015-08-06T11:46:21Z",
+      "side": 1,
+      "message": "No. The request_rate is used for keeping rate before rounding.",
+      "parentUuid": "eaab149c_1edd8dd8",
+      "range": {
+        "startLine": 269,
+        "startChar": 0,
+        "endLine": 270,
+        "endChar": 37
+      },
+      "revId": "f626e91c48cea83174ec4ccaa69d6cbfb443084e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0abea8e2_b7ea4897",
         "filename": "drivers/clk/tegra/clk-cbus-shared.c",
         "patchSetId": 2
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "8abff831_e3867220",
+        "filename": "drivers/clk/tegra/clk-cbus-shared.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 488,
+      "author": {
+        "id": 1117369
+      },
+      "writtenOn": "2015-08-06T11:46:21Z",
+      "side": 1,
+      "message": "OK. Will do it.\nBasically yes, we should do this only if TEGRA_HAS_SKIPPER_PARENT. But I don\u0027t add it because clk_system_table_ops is only used by t210. Is it OK?",
+      "parentUuid": "0abea8e2_b7ea4897",
+      "range": {
+        "startLine": 487,
+        "startChar": 0,
+        "endLine": 488,
+        "endChar": 41
+      },
+      "revId": "f626e91c48cea83174ec4ccaa69d6cbfb443084e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6ac1e46b_1add9dd8",
         "filename": "drivers/clk/tegra/clk-cbus-shared.c",
         "patchSetId": 2
@@ -59,6 +107,30 @@
       "writtenOn": "2015-08-05T20:02:28Z",
       "side": 1,
       "message": "Only if TEGRA_HAS_SKIPPER_PARENT?",
+      "range": {
+        "startLine": 562,
+        "startChar": 0,
+        "endLine": 568,
+        "endChar": 2
+      },
+      "revId": "f626e91c48cea83174ec4ccaa69d6cbfb443084e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2ad1ac8c_083487e2",
+        "filename": "drivers/clk/tegra/clk-cbus-shared.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 568,
+      "author": {
+        "id": 1117369
+      },
+      "writtenOn": "2015-08-06T11:46:21Z",
+      "side": 1,
+      "message": "As above.",
+      "parentUuid": "6ac1e46b_1add9dd8",
       "range": {
         "startLine": 562,
         "startChar": 0,
