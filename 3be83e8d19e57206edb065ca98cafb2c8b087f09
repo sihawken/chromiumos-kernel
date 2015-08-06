@@ -34,6 +34,24 @@
       "revId": "3be83e8d19e57206edb065ca98cafb2c8b087f09",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "eaa1540d_d1d066c8",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1120930
+      },
+      "writtenOn": "2015-08-06T18:08:12Z",
+      "side": 1,
+      "message": "Done (the only change between revision 1 and 2)",
+      "parentUuid": "2abb6cf3_eca23382",
+      "revId": "3be83e8d19e57206edb065ca98cafb2c8b087f09",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
