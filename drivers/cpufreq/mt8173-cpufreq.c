@@ -48,6 +48,9 @@ struct mtk_cpu_dvfs_info {
 	struct clk *cpu_clk;
 	struct clk *inter_clk;
 	struct thermal_cooling_device *cdev;
+#ifdef CONFIG_THERMAL_GOV_POWER_ALLOCATOR
+        struct thermal_cooling_device *cdev1;
+#endif
 	int intermediate_voltage;
 	bool need_voltage_tracking;
 };
@@ -59,26 +62,26 @@ struct mtk_cpu_static_power {
 };
 
 static const struct mtk_cpu_static_power mtk_ca53_static_power[] = {
-	{859000, 55},
-	{908000, 79},
-	{983000, 122},
-	{1009000, 181},
-	{1028000, 175},
-	{1083000, 233},
-	{1109000, 315},
-	{1125000, 240},
+	{859000, 43},
+	{908000, 52},
+	{983000, 86},
+	{1009000, 123},
+	{1028000, 138},
+	{1083000, 172},
+	{1109000, 180},
+	{1125000, 192},
 };
 #define MTK_CA53_STATIC_POWER_TABLE_LEN ARRAY_SIZE(mtk_ca53_static_power)
 
 static const struct mtk_cpu_static_power mtk_ca57_static_power[] = {
-	{828000, 95},
-	{867000, 148},
-	{927000, 167},
-	{968000, 236},
-	{1007000, 404},
-	{1049000, 349},
-	{1089000, 550},
-	{1125000, 547},
+	{828000, 72},
+	{867000, 90},
+	{927000, 156},
+	{968000, 181},
+	{1007000, 298},
+	{1049000, 435},
+	{1089000, 533},
+	{1125000, 533},
 };
 #define MTK_CA57_STATIC_POWER_TABLE_LEN ARRAY_SIZE(mtk_ca57_static_power)
 
@@ -87,7 +90,7 @@ int plat_get_static(cpumask_t *cpumask, int interval,
 
 	int nr_cpus = cpumask_weight(cpumask), i;
 
-	*power = 0;
+	*power = NULL;
 
 	if (nr_cpus) {
 		if (cpumask_test_cpu(0, cpumask)) {
@@ -106,6 +109,10 @@ int plat_get_static(cpumask_t *cpumask, int interval,
 			}
 		}
 	}
+
+	if (*power == NULL)
+		return -ENODEV;
+
 	return 0;
 }
 #endif
@@ -338,7 +345,7 @@ static void mtk_cpufreq_ready(struct cpufreq_policy *policy)
 				CAPACITANCE_LITTLE,
 				plat_get_static);
 		else
-			info->cdev = of_cpufreq_power_cooling_register(np,
+			info->cdev1 = of_cpufreq_power_cooling_register(np,
 				policy->related_cpus,
 				CAPACITANCE_BIG,
 				plat_get_static);
@@ -353,6 +360,15 @@ static void mtk_cpufreq_ready(struct cpufreq_policy *policy)
 
 			info->cdev = NULL;
 		}
+#ifdef  CONFIG_THERMAL_GOV_POWER_ALLOCATOR
+                if (IS_ERR(info->cdev1)) {
+                        dev_err(info->cpu_dev,
+                                "running cpufreq without cooling device: %ld\n",
+                                PTR_ERR(info->cdev1));
+
+                        info->cdev = NULL;
+                }
+#endif
 	}
 
 	of_node_put(np);
@@ -531,7 +547,14 @@ static int mtk_cpufreq_exit(struct cpufreq_policy *policy)
 {
 	struct mtk_cpu_dvfs_info *info = policy->driver_data;
 
+#ifdef  CONFIG_THERMAL_GOV_POWER_ALLOCATOR
+	if (cpumask_test_cpu(0, policy->related_cpus))
+		cpufreq_cooling_unregister(info->cdev);
+	else
+		cpufreq_cooling_unregister(info->cdev1);
+#else
 	cpufreq_cooling_unregister(info->cdev);
+#endif
 	dev_pm_opp_free_cpufreq_table(info->cpu_dev, &policy->freq_table);
 	mtk_cpu_dvfs_info_release(info);
 	kfree(info);
