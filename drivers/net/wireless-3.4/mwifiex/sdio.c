@@ -746,6 +746,8 @@ static int mwifiex_prog_fw_w_helper(struct mwifiex_adapter *adapter,
 			"unable to alloc buffer for FW. Terminating dnld\n");
 		return -ENOMEM;
 	}
+  
+	sdio_claim_host(card->func);
 
 	/* Perform firmware data transfer */
 	do {
@@ -847,6 +849,8 @@ static int mwifiex_prog_fw_w_helper(struct mwifiex_adapter *adapter,
 
 		offset += txlen;
 	} while (true);
+
+	sdio_release_host(card->func);
 
 	dev_dbg(adapter->dev, "info: FW download over, size %d bytes\n",
 		offset);
