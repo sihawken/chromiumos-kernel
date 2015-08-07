@@ -410,19 +410,19 @@ static void allow_maximum_power(struct thermal_zone_device *tz)
 static int power_allocator_bind(struct thermal_zone_device *tz)
 {
 	int ret;
-	struct power_allocator_params *params;
+	struct power_allocator_params *params = NULL;
 	unsigned long switch_on_temp, control_temp;
 	u32 temperature_threshold;
 
 	if (!tz->tzp || !tz->tzp->sustainable_power) {
 		dev_err(&tz->device,
 			"power_allocator: missing sustainable_power\n");
-		return -EINVAL;
+		goto free;
 	}
 
 	params = devm_kzalloc(&tz->device, sizeof(*params), GFP_KERNEL);
 	if (!params)
-		return -ENOMEM;
+		goto free;
 
 	ret = get_governor_trips(tz, params);
 	if (ret) {
@@ -462,15 +462,22 @@ static int power_allocator_bind(struct thermal_zone_device *tz)
 	return 0;
 
 free:
-	devm_kfree(&tz->device, params);
-	return ret;
+	/*
+	 * Allow binding with all kinds of thermal zones no matter if there is
+	 * correct setting for throttling.
+	 */
+	if (params)
+		devm_kfree(&tz->device, params);
+	return 0;
 }
 
 static void power_allocator_unbind(struct thermal_zone_device *tz)
 {
 	dev_dbg(&tz->device, "Unbinding from thermal zone %d\n", tz->id);
-	devm_kfree(&tz->device, tz->governor_data);
-	tz->governor_data = NULL;
+	if (tz->governor_data) {
+		devm_kfree(&tz->device, tz->governor_data);
+		tz->governor_data = NULL;
+	}
 }
 
 static int power_allocator_throttle(struct thermal_zone_device *tz, int trip)
@@ -479,6 +486,9 @@ static int power_allocator_throttle(struct thermal_zone_device *tz, int trip)
 	unsigned long switch_on_temp, control_temp, current_temp;
 	struct power_allocator_params *params = tz->governor_data;
 
+	/* Do nothing if there is no governor data for throttling */
+	if (!tz->governor_data)
+		return 0;
 	/*
 	 * We get called for every trip point but we only need to do
 	 * our calculations once
