@@ -14,6 +14,7 @@
  */
 
 #include <linux/slab.h>
+#include <linux/clk-private.h>
 #include <linux/clk-provider.h>
 #include "clk.h"
 
@@ -72,6 +73,19 @@ static int rockchip_mmc_get_phase(struct clk_hw *hw)
 	return degrees % 360;
 }
 
+int _rockchip_mmc_set_phase(struct clk *clk, int delay_num, int v, u8 nineties)
+{
+	struct clk_hw *hw = clk->hw;
+	struct rockchip_mmc_clock *mmc_clock = to_mmc_clock(hw);
+
+	u32 raw_value = 0;
+
+	raw_value = delay_num ? ROCKCHIP_MMC_DELAY_SEL : 0;
+	raw_value |= delay_num << ROCKCHIP_MMC_DELAYNUM_OFFSET;
+	raw_value |= nineties;
+	writel(HIWORD_UPDATE(raw_value, 0x07ff, mmc_clock->shift), mmc_clock->reg);
+}
+
 static int rockchip_mmc_set_phase(struct clk_hw *hw, int degrees)
 {
 	struct rockchip_mmc_clock *mmc_clock = to_mmc_clock(hw);
@@ -79,7 +93,7 @@ static int rockchip_mmc_set_phase(struct clk_hw *hw, int degrees)
 	u8 nineties, remainder;
 	u8 delay_num;
 	u32 raw_value;
-	u64 delay;
+	u64 delay = PSECS_PER_SEC;
 
 	/* allow 22 to be 22.5 */
 	degrees++;
@@ -87,16 +101,14 @@ static int rockchip_mmc_set_phase(struct clk_hw *hw, int degrees)
 	degrees -= ((degrees) * 10 % 225) / 10;
 
 	nineties = degrees / 90;
-	/* 22.5 multiples */
-	remainder = (degrees % 90) / 22;
-
-	delay = PSECS_PER_SEC;
-	do_div(delay, rate);
-	/* / 360 / 22.5 */
-	do_div(delay, 16);
-	do_div(delay, ROCKCHIP_MMC_DELAY_ELEMENT_PSEC);
-
+	/* 11.25 multiples */
+	remainder = DIV_ROUND_CLOSEST((degrees * 10 % 900), 56);
 	delay *= remainder;
+	do_div(delay, rate);
+	/* / 360 / 5.625 */
+	do_div(delay, 64);
+
+	do_div(delay, ROCKCHIP_MMC_DELAY_ELEMENT_PSEC);
 	delay_num = (u8) min(delay, 255ULL);
 
 	raw_value = delay_num ? ROCKCHIP_MMC_DELAY_SEL : 0;

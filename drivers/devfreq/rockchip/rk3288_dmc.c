@@ -113,6 +113,8 @@ static int rk3288_dmcfreq_target(struct device *dev, unsigned long *freq,
 	rcu_read_unlock();
 
 	if (dmcfreq.rate == dmcfreq.target_rate) {
+		dmcfreq.err = regulator_set_voltage(dmcfreq.vdd_logic,
+			dmcfreq.target_volt, dmcfreq.target_volt);
 		*freq = dmcfreq.rate;
 		return 0;
 	}
@@ -283,6 +285,8 @@ static void rk3288_dmcfreq_work(struct work_struct *work)
 
 	dmcfreq.cpu_min_freq = cpu_max_freq;
 	rk3288_cpufreq_apply_set_min();
+
+	dev_info(dev, "%d rate=%ld, target_rate = %ld\n", __LINE__, rate, target_rate);
 
 	if (rate < target_rate)
 		err = regulator_set_voltage(dmcfreq.vdd_logic, target_volt,

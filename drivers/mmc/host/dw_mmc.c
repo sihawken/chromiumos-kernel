@@ -1357,8 +1357,10 @@ static int dw_mci_tuning_test(struct dw_mci_slot *slot, u32 opcode,
 	}
 }
 
-#define NUM_PHASES			16
-#define TUNING_ITERATION_TO_PHASE(i)	(DIV_ROUND_UP((i) * 360, NUM_PHASES))
+#define NUM_PHASES			64
+#define TUNING_ITERATION_TO_PHASE(i)	(DIV_ROUND_CLOSEST((i) * 360, NUM_PHASES))
+
+extern int _rockchip_mmc_set_phase(struct clk *clk, int delay_num, u8 nineties);
 
 static int dw_mci_execute_generic_tuning(struct dw_mci_slot *slot, u32 opcode,
 					 struct dw_mci_tuning_data *tuning_data)
@@ -1378,6 +1380,9 @@ static int dw_mci_execute_generic_tuning(struct dw_mci_slot *slot, u32 opcode,
 	int longest_range_len = -1;
 	int longest_range = -1;
 	int middle_phase;
+
+	int tuning_buf[300] = {0};
+	int degree_base;
 
 	if (IS_ERR(host->sample_clk)) {
 		dev_err(host->dev, "Tuning clock (sample_clk) not defined.\n");
@@ -1406,13 +1411,17 @@ static int dw_mci_execute_generic_tuning(struct dw_mci_slot *slot, u32 opcode,
 		}
 		if (v) {
 			ranges[range_count-1].end = i;
-		}
+		} else
+			tuning_buf[i]++;
 
 		if (i == 0)
 			first_v = v;
 
 		prev_v = v;
 	}
+
+	print_hex_dump(KERN_WARNING, "first tbl:", DUMP_PREFIX_OFFSET,
+			16, 4, tuning_buf, NUM_PHASES*4, 0);
 
 	if (range_count == 0) {
 		dev_info(host->dev, "All phases bad!");
@@ -1444,14 +1453,14 @@ static int dw_mci_execute_generic_tuning(struct dw_mci_slot *slot, u32 opcode,
 			longest_range = i;
 		}
 
-		dev_dbg(host->dev, "Good phase range %d-%d (%d len)\n",
+		dev_info(host->dev, "Good phase range %d-%d (%d len)\n",
 			TUNING_ITERATION_TO_PHASE(ranges[i].start),
 			TUNING_ITERATION_TO_PHASE(ranges[i].end),
 			len
 		);
 	}
 
-	dev_dbg(host->dev, "Best phase range %d-%d (%d len)\n",
+	dev_info(host->dev, "Best phase range %d-%d (%d len)\n",
 		TUNING_ITERATION_TO_PHASE(ranges[longest_range].start),
 		TUNING_ITERATION_TO_PHASE(ranges[longest_range].end),
 		longest_range_len
@@ -1462,10 +1471,119 @@ static int dw_mci_execute_generic_tuning(struct dw_mci_slot *slot, u32 opcode,
 	dev_info(host->dev, "Successfully tuned phase to %d\n",
 		 TUNING_ITERATION_TO_PHASE(middle_phase));
 
+free:
+#if 1
+	degree_base = 0;
+	memset(tuning_buf, 0, sizeof(tuning_buf));
+
+	for (i = 1; i < 256; i ++) {
+		/* set delay_num */
+		_rockchip_mmc_set_phase(host->sample_clk, i, degree_base / 90);
+		if (dw_mci_tuning_test(slot, opcode, tuning_data, blk_test)) {
+			/* record error state */
+			tuning_buf[i] ++;
+			dev_info(host->dev,
+				 "degree %d, first delay number error:%d\n", degree_base, i);
+			break;
+		}
+	}
+
+	degree_base = 90;
+	memset(tuning_buf, 0x00, sizeof(tuning_buf));
+	for (i = 1; i < 256; i ++) {
+		/* set delay_num */
+		_rockchip_mmc_set_phase(host->sample_clk, i, degree_base / 90);
+
+		if (dw_mci_tuning_test(slot, opcode, tuning_data, blk_test)) {
+			/* record error state */
+			tuning_buf[i] ++;
+			dev_info(host->dev,
+				 "degree %d, first delay number error:%d\n", degree_base, i);
+			break;
+		}
+	}
+
+	degree_base = 180;
+	memset(tuning_buf, 0x00, sizeof(tuning_buf));
+	for (i = 1; i < 256; i ++) {
+		/* set delay_num */
+		_rockchip_mmc_set_phase(host->sample_clk, i, degree_base / 90);
+
+		if (dw_mci_tuning_test(slot, opcode,
+		tuning_data, blk_test)) {
+			/* record error state */
+			tuning_buf[i] ++;
+			dev_info(host->dev,
+				 "degree %d, first delay number error:%d\n", degree_base, i);
+			break;
+		}
+	}
+
+	degree_base = 270;
+	memset(tuning_buf, 0x00, sizeof(tuning_buf));
+	for (i = 1; i < 256; i ++) {
+		/* set delay_num */
+		_rockchip_mmc_set_phase(host->sample_clk, i, degree_base / 90);
+
+		if (dw_mci_tuning_test(slot, opcode, tuning_data, blk_test)) {
+			/* record error state */
+			tuning_buf[i] ++;
+			dev_info(host->dev,
+				 "degree %d, first delay number error:%d\n", degree_base, i);
+			break;
+		}
+	}
+
+	degree_base = 0;
+	memset(tuning_buf, 0x00, sizeof(tuning_buf));
+	for (i = 0; i < 104; i ++) {
+		/* set delay_num */
+		_rockchip_mmc_set_phase(host->sample_clk, i, degree_base / 90);
+
+		if (dw_mci_tuning_test(slot, opcode, tuning_data, blk_test)) {
+		/* record error state */
+		tuning_buf[i] ++;
+		}
+	}
+	print_hex_dump(KERN_WARNING, "tbl 0 :", DUMP_PREFIX_OFFSET,
+	16, 4, tuning_buf, 104*4, 0);
+
+	pr_info("--------------------------------------\n");
+
+	degree_base = 90;
+	memset(tuning_buf, 0x00, sizeof(tuning_buf));
+	for (i = 0; i < 110; i ++) {
+		/* set delay_num */
+		_rockchip_mmc_set_phase(host->sample_clk, i, degree_base / 90);
+
+		if (dw_mci_tuning_test(slot, opcode, tuning_data, blk_test)) {
+			/* record error state */
+			tuning_buf[i] ++;
+		}
+	}
+	print_hex_dump(KERN_WARNING, "tbl 90 :", DUMP_PREFIX_OFFSET,
+	16, 4, tuning_buf, 110*4, 0);
+
+	pr_info("--------------------------------------\n");
+
+	degree_base = 180;
+	memset(tuning_buf, 0x00, sizeof(tuning_buf));
+	for (i = 0; i < 90; i ++) {
+		/* set delay_num */
+		_rockchip_mmc_set_phase(host->sample_clk, i, degree_base / 90);
+
+		if (dw_mci_tuning_test(slot, opcode, tuning_data, blk_test)) {
+			/* record error state */
+			tuning_buf[i] ++;
+		}
+	}
+	print_hex_dump(KERN_WARNING, "tbl 180 :", DUMP_PREFIX_OFFSET,
+	16, 4, tuning_buf, 90*4, 0);
+#endif
+
 	clk_set_phase(host->sample_clk,
 		      TUNING_ITERATION_TO_PHASE(middle_phase));
 
-free:
 	kfree(ranges);
 free_blk_test:
 	kfree(blk_test);
