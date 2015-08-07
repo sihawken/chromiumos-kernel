@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "270ba719_0c1de7f2",
+        "filename": "drivers/gpu/drm/tegra/nvdec.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 451,
+      "author": {
+        "id": 1000315
+      },
+      "writtenOn": "2015-08-07T17:43:01Z",
+      "side": 1,
+      "message": "Not sure what we should do about it if this fails...I guess I\u0027ll emit an error and return without booting the falcon.",
+      "parentUuid": "ca3810b3_d05fa244",
+      "revId": "2fb737340b14de50766708e826748da1ccc4813c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6784bfcc_82ac3aa9",
         "filename": "drivers/gpu/drm/tegra/nvenc.c",
         "patchSetId": 2
