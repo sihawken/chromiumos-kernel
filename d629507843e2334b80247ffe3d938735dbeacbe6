@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0a3068cc_e7186207",
+        "filename": "security/tlk_driver/ote_device.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1108834
+      },
+      "writtenOn": "2015-08-07T00:27:20Z",
+      "side": 1,
+      "message": "This still has the potential to leak memory.",
+      "revId": "d629507843e2334b80247ffe3d938735dbeacbe6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
