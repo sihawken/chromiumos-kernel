@@ -16,6 +16,24 @@
       "revId": "02179fe84bd7c30df0c5f434a9359ad45302aacd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "27b567ac_6e932b62",
+        "filename": "include/uapi/drm/nouveau_drm.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1000182
+      },
+      "writtenOn": "2015-08-08T16:34:36Z",
+      "side": 1,
+      "message": "Right now there is only one flag it seems; in the future if more flags are added this comment would hold I think.  IN any case I went ahead and modified the comment.",
+      "parentUuid": "07b863a5_a7c5ca32",
+      "revId": "02179fe84bd7c30df0c5f434a9359ad45302aacd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
