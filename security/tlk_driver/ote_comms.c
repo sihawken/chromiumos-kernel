@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2013 NVIDIA Corporation. All rights reserved.
+ * Copyright (c) 2012-2015 NVIDIA Corporation. All rights reserved.
  *
  * This program is free software; you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -36,7 +36,7 @@ core_param(verbose_smc, verbose_smc, bool, 0644);
 #define SET_RESULT(req, r, ro)	{ req->result = r; req->result_origin = ro; }
 
 static int te_pin_user_pages(void *buffer, size_t size,
-		unsigned long *pages_ptr, uint32_t buf_type, uint32_t nr_pages)
+		struct page ***pages_ptr, uint32_t buf_type, uint32_t nr_pages)
 {
 	int ret = 0;
 	struct page **pages = NULL;
@@ -63,7 +63,7 @@ static int te_pin_user_pages(void *buffer, size_t size,
 		goto error;
 	}
 
-	*pages_ptr = (unsigned long) pages;
+	*pages_ptr = pages;
 
 	return OTE_SUCCESS;
 error:
@@ -77,7 +77,7 @@ static int te_prep_mem_buffer(uint32_t session_id,
 		void *buffer, size_t size, uint32_t buf_type,
 		struct te_session *session)
 {
-	unsigned long pages = 0;
+	struct page **pages = NULL;
 	struct te_shmem_desc *shmem_desc = NULL;
 	int ret = 0;
 	uint32_t nr_pages;
@@ -85,7 +85,7 @@ static int te_prep_mem_buffer(uint32_t session_id,
 	/* allocate new shmem descriptor */
 	shmem_desc = kzalloc(sizeof(struct te_shmem_desc), GFP_KERNEL);
 	if (!shmem_desc) {
-		pr_err("%s: te_add_shmem_desc failed\n", __func__);
+		pr_err("%s: memory allocation failed\n", __func__);
 		ret = OTE_ERROR_OUT_OF_MEMORY;
 		goto error;
 	}
@@ -107,7 +107,7 @@ static int te_prep_mem_buffer(uint32_t session_id,
 	shmem_desc->buffer = buffer;
 	shmem_desc->size = size;
 	shmem_desc->nr_pages = nr_pages;
-	shmem_desc->pages = (struct page **)(uintptr_t)pages;
+	shmem_desc->pages = pages;
 
 	/* add shmem descriptor to proper list */
 	if ((buf_type == TE_PARAM_TYPE_MEM_RO) ||
@@ -267,6 +267,15 @@ static long tlk_generic_smc_on_cpu0(void *args)
 	return retval;
 }
 
+/*
+ * This routine is called both from normal threads and worker threads.
+ * The worker threads are per-cpu and have PF_NO_SETAFFINITY set, so
+ * any calls to sched_setaffinity will fail.
+ *
+ * If it's a worker thread on CPU0, just invoke the SMC directly. If
+ * it's running on a non-CPU0, use work_on_cpu() to schedule the SMC
+ * on CPU0.
+ */
 uint32_t send_smc(uint32_t arg0, uintptr_t arg1, uintptr_t arg2)
 {
 	long ret;
@@ -323,14 +332,6 @@ static void do_smc(struct te_request *request, struct tlk_device *dev)
 
 /*
  * VPR programming SMC
- *
- * This routine is called both from normal threads and worker threads.
- * The worker threads are per-cpu and have PF_NO_SETAFFINITY set, so
- * any calls to sched_setaffinity will fail.
- *
- * If it's a worker thread on CPU0, just invoke the SMC directly. If
- * it's running on a non-CPU0, use work_on_cpu() to schedule the SMC
- * on CPU0.
  */
 int te_set_vpr_params(void *vpr_base, size_t vpr_size)
 {
@@ -397,8 +398,7 @@ void te_open_session(struct te_opensession *cmd,
 		pr_err("%s: te_prep_mem_buffers failed err (0x%x)\n",
 			__func__, ret);
 		SET_RESULT(request, ret, OTE_RESULT_ORIGIN_API);
-		kfree(session);
-		return;
+		goto error;
 	}
 
 	memcpy(&request->dest_uuid,
@@ -413,25 +413,26 @@ void te_open_session(struct te_opensession *cmd,
 
 	do_smc(request, context->dev);
 
-	if (request->result) {
-		/* release all mem buffers if we failed */
-		te_release_mem_buffers(&session->inactive_persist_shmem_list);
-		te_release_mem_buffers(&session->temp_shmem_list);
+	if (request->result)
+		goto error;
 
-		kfree(session);
+	/* release temporary mem buffers */
+	te_release_mem_buffers(&session->temp_shmem_list);
 
-		return;
-	}
-
-	/* mark active any persistent mem buffers */
+	/* move persistent mem buffers to active list */
 	te_activate_persist_mem_buffers(session);
 
 	/* save off session_id and add to list */
 	session->session_id = request->session_id;
 	list_add_tail(&session->list, &context->session_list);
 
-	/* release temporary mem buffers */
+	return;
+error:
+	/* release mem buffers */
 	te_release_mem_buffers(&session->temp_shmem_list);
+	te_release_mem_buffers(&session->inactive_persist_shmem_list);
+
+	kfree(session);
 }
 
 /*
@@ -478,6 +479,8 @@ void te_launch_operation(struct te_launchop *cmd,
 	if (!session) {
 		pr_info("%s: session_id not found: 0x%x\n",
 			__func__, cmd->session_id);
+		SET_RESULT(request, OTE_ERROR_BAD_PARAMETERS,
+				OTE_RESULT_ORIGIN_API);
 		return;
 	}
 
@@ -490,18 +493,24 @@ void te_launch_operation(struct te_launchop *cmd,
 		pr_err("%s: te_prep_mem_buffers failed err (0x%x)\n",
 			__func__, ret);
 		SET_RESULT(request, ret, OTE_RESULT_ORIGIN_API);
-		return;
+		goto error;
 	}
 
 	do_smc(request, context->dev);
 
-	if (request->result) {
-		/* release any inactive persistent mem buffers if we failed */
-		te_release_mem_buffers(&session->inactive_persist_shmem_list);
-	} else {
-		/* otherwise mark active any persistent mem buffers */
-		te_activate_persist_mem_buffers(session);
-	}
+	if (request->result)
+		goto error;
 
+	/* move persistent mem buffers to active list */
+	te_activate_persist_mem_buffers(session);
+
+	/* release temporary mem buffers */
 	te_release_mem_buffers(&session->temp_shmem_list);
+
+	return;
+
+error:
+	/* release mem buffers */
+	te_release_mem_buffers(&session->temp_shmem_list);
+	te_release_mem_buffers(&session->inactive_persist_shmem_list);
 }
