@@ -16,6 +16,24 @@
       "revId": "3e6771a606f2f54e3a759436f37507441197153a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a7ceb7a1_03cbf84e",
+        "filename": "drivers/gpu/drm/tegra/nvjpg.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 396,
+      "author": {
+        "id": 1000315
+      },
+      "writtenOn": "2015-08-10T22:58:32Z",
+      "side": 1,
+      "message": "Puthikorn, I was following your lead with the __maybe_unused.  Is there are particular reason you used that mechanism for the runtime pm CLs?  If not, I\u0027ll change it.",
+      "parentUuid": "c7cf2b9d_fea655c7",
+      "revId": "3e6771a606f2f54e3a759436f37507441197153a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
