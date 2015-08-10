@@ -42,10 +42,10 @@ static unsigned long rockchip_mmc_recalc(struct clk_hw *hw,
 #define PSECS_PER_SEC 1000000000000LL
 
 /*
- * Each fine delay is between 40ps-80ps. Assume each fine delay is 60ps to
- * simplify calculations. So 45degs could be anywhere between 33deg and 66deg.
+ * Each fine delay is between 44ps-77ps. Assume each fine delay is 50ps to
+ * simplify calculations. So 45degs could be anywhere between 40deg and 69deg.
  */
-#define ROCKCHIP_MMC_DELAY_ELEMENT_PSEC 60
+#define ROCKCHIP_MMC_DELAY_ELEMENT_PSEC 50
 
 static int rockchip_mmc_get_phase(struct clk_hw *hw)
 {
@@ -81,22 +81,19 @@ static int rockchip_mmc_set_phase(struct clk_hw *hw, int degrees)
 	u32 raw_value;
 	u64 delay;
 
-	/* allow 22 to be 22.5 */
-	degrees++;
-	/* floor to 22.5 increment */
-	degrees -= ((degrees) * 10 % 225) / 10;
-
+	/* floor to 5.625 increment */
 	nineties = degrees / 90;
-	/* 22.5 multiples */
-	remainder = (degrees % 90) / 22;
+	/* 5.625 multiples */
+	remainder = DIV_ROUND_CLOSEST((degrees * 10 % 900), 56);
 
 	delay = PSECS_PER_SEC;
+	delay *= remainder;
+
 	do_div(delay, rate);
-	/* / 360 / 22.5 */
-	do_div(delay, 16);
+	/* / 360 / 5.625 */
+	do_div(delay, 64);
 	do_div(delay, ROCKCHIP_MMC_DELAY_ELEMENT_PSEC);
 
-	delay *= remainder;
 	delay_num = (u8) min(delay, 255ULL);
 
 	raw_value = delay_num ? ROCKCHIP_MMC_DELAY_SEL : 0;
