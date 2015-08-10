@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c7cf2b9d_fea655c7",
+        "filename": "drivers/gpu/drm/tegra/nvjpg.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 396,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2015-08-10T21:29:24Z",
+      "side": 1,
+      "message": "The normal way to do this isn\u0027t __maybe_unused, it\u0027s #ifdef CONFIG_PM and CONFIG_RUNTIME_PM. Otherwise you are wasting memory with useless functions. This should be fixed elsewhere as well.",
+      "revId": "3e6771a606f2f54e3a759436f37507441197153a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
