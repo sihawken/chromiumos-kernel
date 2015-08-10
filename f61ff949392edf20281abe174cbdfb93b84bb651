@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "87c9b39e_ed690971",
+        "filename": "security/tlk_driver/ote_comms.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 344,
+      "author": {
+        "id": 1108834
+      },
+      "writtenOn": "2015-08-10T23:58:14Z",
+      "side": 1,
+      "message": "Feels like more effort should be made to share code between this function and tlk_generic_smc -- also, that function has handling that\u0027s not done here which seems to indicate that contrary to name, they aren\u0027t really the same generic smc.",
+      "revId": "f61ff949392edf20281abe174cbdfb93b84bb651",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "47e97bf9_c0d16841",
+        "filename": "security/tlk_driver/ote_comms.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 354,
+      "author": {
+        "id": 1108834
+      },
+      "writtenOn": "2015-08-10T23:58:14Z",
+      "side": 1,
+      "message": "Magic value that should be replaced with an enum, same as below.",
+      "revId": "f61ff949392edf20281abe174cbdfb93b84bb651",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c7cf2b9d_49c9114e",
+        "filename": "security/tlk_driver/ote_comms.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 357,
+      "author": {
+        "id": 1108834
+      },
+      "writtenOn": "2015-08-10T23:58:14Z",
+      "side": 1,
+      "message": "How about logging?",
+      "revId": "f61ff949392edf20281abe174cbdfb93b84bb651",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e7d42f30_9034ece2",
+        "filename": "security/tlk_driver/ote_comms.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 389,
+      "author": {
+        "id": 1108834
+      },
+      "writtenOn": "2015-08-10T23:58:14Z",
+      "side": 1,
+      "message": "work_on_cpu shouldn\u0027t be called while holding smc_lock -- how about if CPU0 is blocked on smc_locK?",
+      "revId": "f61ff949392edf20281abe174cbdfb93b84bb651",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
