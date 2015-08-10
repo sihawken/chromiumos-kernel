@@ -52,6 +52,8 @@
 #include <linux/balloon_compaction.h>
 
 #include "internal.h"
+#define LATEST(x) extern int x;
+#include "latest.h"
 
 #define CREATE_TRACE_POINTS
 #include <trace/events/vmscan.h>
@@ -95,7 +97,10 @@ struct scan_control {
 	 * are scanned.
 	 */
 	nodemask_t	*nodemask;
+
+        bool aggressive_swap;
 };
+
 
 #define lru_to_page(_head) (list_entry((_head)->prev, struct page, lru))
 
@@ -407,6 +412,11 @@ unsigned long shrink_slab(struct shrink_control *shrinkctl,
 	struct shrinker *shrinker;
 	unsigned long freed = 0;
 
+	static unsigned long shrink_slab_wait;
+
+	if (shrink_slab_wait && !time_after(jiffies, shrink_slab_wait))
+		return 0;
+
 	if (nr_pages_scanned == 0)
 		nr_pages_scanned = SWAP_CLUSTER_MAX;
 
@@ -438,6 +448,9 @@ unsigned long shrink_slab(struct shrink_control *shrinkctl,
 	}
 	up_read(&shrinker_rwsem);
 out:
+	if (!freed)
+		shrink_slab_wait = jiffies + 10;
+
 	cond_resched();
 	return freed;
 }
@@ -840,6 +853,7 @@ static unsigned long shrink_page_list(struct list_head *page_list,
 	LIST_HEAD(ret_pages);
 	LIST_HEAD(free_pages);
 	int pgactivate = 0;
+	int pgforceswap = 0;
 	unsigned long nr_unqueued_dirty = 0;
 	unsigned long nr_dirty = 0;
 	unsigned long nr_congested = 0;
@@ -982,6 +996,8 @@ static unsigned long shrink_page_list(struct list_head *page_list,
 
 		switch (references) {
 		case PAGEREF_ACTIVATE:
+                        if (sc->aggressive_swap)
+                                break;
 			goto activate_locked;
 		case PAGEREF_KEEP:
 			goto keep_locked;
@@ -997,8 +1013,10 @@ static unsigned long shrink_page_list(struct list_head *page_list,
 		if (PageAnon(page) && !PageSwapCache(page)) {
 			if (!(sc->gfp_mask & __GFP_IO))
 				goto keep_locked;
-			if (!add_to_swap(page, page_list))
+			if (!add_to_swap(page, page_list)) {
+                		pgactivate--;
 				goto activate_locked;
+                        }
 			may_enter_fs = 1;
 
 			/* Adding to swap updated mapping */
@@ -1012,6 +1030,7 @@ static unsigned long shrink_page_list(struct list_head *page_list,
 		if (page_mapped(page) && mapping) {
 			switch (try_to_unmap(page, ttu_flags)) {
 			case SWAP_FAIL:
+                		pgactivate--;
 				goto activate_locked;
 			case SWAP_AGAIN:
 				goto keep_locked;
@@ -1055,8 +1074,11 @@ static unsigned long shrink_page_list(struct list_head *page_list,
 			case PAGE_KEEP:
 				goto keep_locked;
 			case PAGE_ACTIVATE:
+                		pgactivate--;
 				goto activate_locked;
 			case PAGE_SUCCESS:
+				if (references == PAGEREF_ACTIVATE)
+					pgforceswap++;
 				if (PageWriteback(page))
 					goto keep;
 				if (PageDirty(page))
@@ -1098,8 +1120,10 @@ static unsigned long shrink_page_list(struct list_head *page_list,
 		 * Otherwise, leave the page on the LRU so it is swappable.
 		 */
 		if (page_has_private(page)) {
-			if (!try_to_release_page(page, sc->gfp_mask))
+			if (!try_to_release_page(page, sc->gfp_mask)) {
+                		pgactivate--;
 				goto activate_locked;
+                        }
 			if (!mapping && page_count(page) == 1) {
 				unlock_page(page);
 				if (put_page_testzero(page))
@@ -1164,6 +1188,7 @@ keep:
 
 	list_splice(&ret_pages, page_list);
 	count_vm_events(PGACTIVATE, pgactivate);
+	count_vm_events(PGFORCESWAP, pgforceswap);
 	mem_cgroup_uncharge_end();
 	*ret_nr_dirty += nr_dirty;
 	*ret_nr_congested += nr_congested;
@@ -2047,16 +2072,21 @@ static void get_scan_count(struct lruvec *lruvec, struct scan_control *sc,
 	fraction[1] = fp;
 	denominator = ap + fp + 1;
 out:
+        scan_balance = SCAN_EQUAL;
+
 	for_each_evictable_lru(lru) {
 		int file = is_file_lru(lru);
 		unsigned long size;
 		unsigned long scan;
 
 		size = get_lru_size(lruvec, lru);
+		scan = size;
+#if 0
 		scan = size >> sc->priority;
 
 		if (!scan && force_scan)
 			scan = min(size, SWAP_CLUSTER_MAX);
+#endif
 
 		switch (scan_balance) {
 		case SCAN_EQUAL:
@@ -2102,6 +2132,7 @@ static void shrink_lruvec(struct lruvec *lruvec, struct scan_control *sc)
 	/* Record the original scan target for proportional adjustments later */
 	memcpy(targets, nr, sizeof(nr));
 
+	count_vm_events(PGVX, 1);
 	blk_start_plug(&plug);
 	while (nr[LRU_INACTIVE_ANON] || nr[LRU_ACTIVE_FILE] ||
 					nr[LRU_INACTIVE_FILE]) {
@@ -2117,6 +2148,9 @@ static void shrink_lruvec(struct lruvec *lruvec, struct scan_control *sc)
 							    lruvec, sc);
 			}
 		}
+
+              	count_vm_events(PGVY, 1);
+              	count_vm_events(PGVZ, nr_reclaimed);
 
 		if (nr_reclaimed < nr_to_reclaim || scan_adjusted)
 			continue;
@@ -2212,6 +2246,11 @@ static inline bool should_continue_reclaim(struct zone *zone,
 	unsigned long pages_for_compaction;
 	unsigned long inactive_lru_pages;
 
+        latest_compaction_suitable = false;
+        latest_reclaimed_or_scanned = true;
+        latest_reclaimed = true;
+        latest_more_reclaim_needed = false;
+
 	/* If not in reclaim/compaction mode, stop */
 	if (!in_reclaim_compaction(sc))
 		return false;
@@ -2224,8 +2263,10 @@ static inline bool should_continue_reclaim(struct zone *zone,
 		 * to reclaim pages. This full LRU scan is potentially
 		 * expensive but a __GFP_REPEAT caller really wants to succeed
 		 */
-		if (!nr_reclaimed && !nr_scanned)
+		if (!nr_reclaimed && !nr_scanned) {
+                        latest_reclaimed_or_scanned = false;
 			return false;
+                }
 	} else {
 		/*
 		 * For non-__GFP_REPEAT allocations which can presumably
@@ -2235,8 +2276,10 @@ static inline bool should_continue_reclaim(struct zone *zone,
 		 * caller faster at the risk reclaim/compaction and
 		 * the resulting allocation attempt fails
 		 */
-		if (!nr_reclaimed)
+		if (!nr_reclaimed) {
+                        latest_reclaimed = false;
 			return false;
+                }
 	}
 
 	/*
@@ -2248,8 +2291,10 @@ static inline bool should_continue_reclaim(struct zone *zone,
 	if (get_nr_swap_pages() > 0)
 		inactive_lru_pages += zone_page_state(zone, NR_INACTIVE_ANON);
 	if (sc->nr_reclaimed < pages_for_compaction &&
-			inactive_lru_pages > pages_for_compaction)
+            inactive_lru_pages > pages_for_compaction) {
+                latest_more_reclaim_needed = true;
 		return true;
+        }
 
 	/* If compaction would go ahead or the allocation would succeed, stop */
 	switch (compaction_suitable(zone, sc->order)) {
@@ -2257,6 +2302,7 @@ static inline bool should_continue_reclaim(struct zone *zone,
 	case COMPACT_CONTINUE:
 		return false;
 	default:
+                latest_compaction_suitable = true;
 		return true;
 	}
 }
@@ -2264,6 +2310,7 @@ static inline bool should_continue_reclaim(struct zone *zone,
 static void shrink_zone(struct zone *zone, struct scan_control *sc)
 {
 	unsigned long nr_reclaimed, nr_scanned;
+        latest_reclaimed_enough = false;
 
 	do {
 		struct mem_cgroup *root = sc->target_mem_cgroup;
@@ -2296,6 +2343,7 @@ static void shrink_zone(struct zone *zone, struct scan_control *sc)
 			 */
 			if (!global_reclaim(sc) &&
 					sc->nr_reclaimed >= sc->nr_to_reclaim) {
+                                latest_reclaimed_enough = true;
 				mem_cgroup_iter_break(root, memcg);
 				break;
 			}
@@ -2664,7 +2712,8 @@ out:
 }
 
 unsigned long try_to_free_pages(struct zonelist *zonelist, int order,
-				gfp_t gfp_mask, nodemask_t *nodemask)
+				gfp_t gfp_mask, nodemask_t *nodemask,
+                                bool aggressive_swap)
 {
 	unsigned long nr_reclaimed;
 	struct scan_control sc = {
@@ -2677,6 +2726,7 @@ unsigned long try_to_free_pages(struct zonelist *zonelist, int order,
 		.priority = DEF_PRIORITY,
 		.target_mem_cgroup = NULL,
 		.nodemask = nodemask,
+                .aggressive_swap = aggressive_swap,
 	};
 	struct shrink_control shrink = {
 		.gfp_mask = sc.gfp_mask,
@@ -3467,6 +3517,8 @@ int kswapd_run(int nid)
 {
 	pg_data_t *pgdat = NODE_DATA(nid);
 	int ret = 0;
+
+        return 0;
 
 	if (pgdat->kswapd)
 		return 0;

@@ -786,6 +786,13 @@ const char * const vmstat_text[] = {
 	"pgfree",
 	"pgactivate",
 	"pgdeactivate",
+        "pgforceswap",
+        "pgvx",
+        "pgvy",
+        "pgvz",
+        "pgvu",
+        "pgvv",
+        "pgvw",
 
 	"pgfault",
 	"pgmajfault",

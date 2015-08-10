@@ -17,6 +17,7 @@
 #include <linux/stddef.h>
 #include <linux/mm.h>
 #include <linux/swap.h>
+#include <linux/swapfile.h>
 #include <linux/interrupt.h>
 #include <linux/pagemap.h>
 #include <linux/jiffies.h>
@@ -121,6 +122,15 @@ unsigned long dirty_balance_reserve __read_mostly;
 
 int percpu_pagelist_fraction;
 gfp_t gfp_allowed_mask __read_mostly = GFP_BOOT_MASK;
+
+#define LATEST(x) int x;
+#include "latest.h"
+
+void print_latest(void)
+{
+#define LATEST(x)    printk("%s: %d\n", #x, x);
+#include "latest.h"
+}
 
 #ifdef CONFIG_PM_SLEEP
 /*
@@ -2335,7 +2345,7 @@ __alloc_pages_direct_compact(gfp_t gfp_mask, unsigned int order,
 /* Perform direct synchronous page reclaim */
 static int
 __perform_reclaim(gfp_t gfp_mask, unsigned int order, struct zonelist *zonelist,
-		  nodemask_t *nodemask)
+		  nodemask_t *nodemask, bool aggressive_swap)
 {
 	struct reclaim_state reclaim_state;
 	int progress;
@@ -2349,7 +2359,8 @@ __perform_reclaim(gfp_t gfp_mask, unsigned int order, struct zonelist *zonelist,
 	reclaim_state.reclaimed_slab = 0;
 	current->reclaim_state = &reclaim_state;
 
-	progress = try_to_free_pages(zonelist, order, gfp_mask, nodemask);
+	progress = try_to_free_pages(zonelist, order, gfp_mask, nodemask,
+		aggressive_swap);
 
 	current->reclaim_state = NULL;
 	lockdep_clear_current_reclaim_state();
@@ -2365,13 +2376,13 @@ static inline struct page *
 __alloc_pages_direct_reclaim(gfp_t gfp_mask, unsigned int order,
 	struct zonelist *zonelist, enum zone_type high_zoneidx,
 	nodemask_t *nodemask, int alloc_flags, struct zone *preferred_zone,
-	int migratetype, unsigned long *did_some_progress)
+	int migratetype, bool aggressive_swap, unsigned long *did_some_progress)
 {
 	struct page *page = NULL;
 	bool drained = false;
 
 	*did_some_progress = __perform_reclaim(gfp_mask, order, zonelist,
-					       nodemask);
+					       nodemask, aggressive_swap);
 	if (unlikely(!(*did_some_progress)))
 		return NULL;
 
@@ -2633,7 +2644,7 @@ rebalance:
 					zonelist, high_zoneidx,
 					nodemask,
 					alloc_flags, preferred_zone,
-					migratetype, &did_some_progress);
+					migratetype, false, &did_some_progress);
 	if (page)
 		goto got_pg;
 
@@ -2643,12 +2654,32 @@ rebalance:
 	 */
 	if (!did_some_progress) {
 		if (oom_gfp_allowed(gfp_mask)) {
+			/*
+			 * If there is still swap space available, the inactive
+			 * lists are probably empty.  Make another attempt and
+			 * allow swapping from the active list.
+			 */
+			struct swap_info_struct *si = swap_info[0];
+			if (si->flags & SWP_USED &&
+			    si->pages - si->inuse_pages > 25000) {
+				page = __alloc_pages_direct_reclaim(
+					gfp_mask, order,
+					zonelist, high_zoneidx,
+					nodemask,
+					alloc_flags, preferred_zone,
+					migratetype, true, &did_some_progress);
+			}
+			if (page)
+				goto got_pg;
+			if (did_some_progress)
+				goto skip_oom;
 			if (oom_killer_disabled)
 				goto nopage;
 			/* Coredumps can quickly deplete all memory reserves */
 			if ((current->flags & PF_DUMPCORE) &&
 			    !(gfp_mask & __GFP_NOFAIL))
 				goto nopage;
+                        print_latest();
 			page = __alloc_pages_may_oom(gfp_mask, order,
 					zonelist, high_zoneidx,
 					nodemask, preferred_zone,
@@ -2677,6 +2708,8 @@ rebalance:
 			goto restart;
 		}
 	}
+
+skip_oom:
 
 	/* Check if we should retry the allocation */
 	pages_reclaimed += did_some_progress;
