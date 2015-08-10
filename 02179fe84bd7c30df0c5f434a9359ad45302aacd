@@ -34,6 +34,24 @@
       "revId": "02179fe84bd7c30df0c5f434a9359ad45302aacd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "47c41b7d_1c57d9a0",
+        "filename": "include/uapi/drm/nouveau_drm.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2015-08-10T18:21:10Z",
+      "side": 1,
+      "message": "sooo that typo wasn\u0027t fixed?",
+      "parentUuid": "27b567ac_6e932b62",
+      "revId": "02179fe84bd7c30df0c5f434a9359ad45302aacd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
