@@ -10383,6 +10383,10 @@ static int intel_crtc_set_config(struct drm_mode_set *set)
 	 * such cases. */
 	intel_set_config_compute_mode_changes(set, config);
 
+	if (dev_dark_resume_active(dev->dev)) {
+		dev_info(dev->dev, "in dark resume\n");
+		intel_modeset_update_staged_output_state(dev);
+	}
 	ret = intel_modeset_stage_output_state(dev, set, config);
 	if (ret)
 		goto fail;
