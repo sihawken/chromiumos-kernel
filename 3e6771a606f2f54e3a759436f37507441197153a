@@ -153,6 +153,24 @@
       "revId": "3e6771a606f2f54e3a759436f37507441197153a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "67ae7ffb_92341c66",
+        "filename": "drivers/gpu/drm/tegra/nvjpg.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 396,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-08-11T19:32:45Z",
+      "side": 1,
+      "message": "There are quite a few upstream drivers that use __maybe_unused rather then #ifdef CONFIG_PM_SLEEP.\n\nAlso, from Documentation/CodingStyle:\n\n\"If you have a function or variable which may potentially go unused in a\nparticular configuration, and the compiler would warn about its definition\ngoing unused, mark the definition as __maybe_unused rather than wrapping it in\na preprocessor conditional.  (However, if a function or variable *always* goes\nunused, delete it.)\"",
+      "parentUuid": "67ae7ffb_d238648a",
+      "revId": "3e6771a606f2f54e3a759436f37507441197153a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
