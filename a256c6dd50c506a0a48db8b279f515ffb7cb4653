@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a41eb557_948fc401",
+        "filename": "drivers/gpu/drm/tegra/dsi.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1277,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2015-08-11T23:15:27Z",
+      "side": 1,
+      "message": "hmmm are you leaking the mutex?",
+      "revId": "a256c6dd50c506a0a48db8b279f515ffb7cb4653",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "04f5c13c_fff6df02",
+        "filename": "drivers/gpu/drm/tegra/dsi.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1283,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2015-08-11T23:15:27Z",
+      "side": 1,
+      "message": "and here",
+      "revId": "a256c6dd50c506a0a48db8b279f515ffb7cb4653",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "44141933_19cf6b27",
+        "filename": "drivers/gpu/drm/tegra/dsi.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1345,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2015-08-11T23:15:27Z",
+      "side": 1,
+      "message": "and here",
+      "revId": "a256c6dd50c506a0a48db8b279f515ffb7cb4653",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "64111d42_3ac0e1c5",
+        "filename": "drivers/gpu/drm/tegra/dsi.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1351,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2015-08-11T23:15:27Z",
+      "side": 1,
+      "message": "and here",
+      "revId": "a256c6dd50c506a0a48db8b279f515ffb7cb4653",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
