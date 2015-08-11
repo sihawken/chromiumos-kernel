@@ -13,12 +13,13 @@
  * Designware High-Definition Multimedia Interface (HDMI) driver
  *
  */
-#include <linux/module.h>
-#include <linux/irq.h>
+
+#include <linux/clk.h>
 #include <linux/delay.h>
 #include <linux/err.h>
-#include <linux/clk.h>
 #include <linux/hdmi.h>
+#include <linux/irq.h>
+#include <linux/module.h>
 #include <linux/mutex.h>
 #include <linux/of_device.h>
 #include <linux/reset.h>
@@ -120,7 +121,6 @@ struct hdmi_data_info {
 	unsigned int enc_color_depth;
 	unsigned int colorimetry;
 	unsigned int pix_repet_factor;
-	unsigned int hdcp_enable;
 	struct hdmi_vmode video_mode;
 };
 
@@ -175,6 +175,17 @@ struct dw_hdmi {
 	/* this mutex protects HPD config; used in threaded IRQ handler */
 	struct mutex hpd_mutex;
 	bool plugged;
+
+	/* this mutex is used for sync hdcp key content */
+	struct mutex hdcp_key_mutex;
+	struct dw_hdmi_hdcp_key_1x hdcp_key;
+	bool is_hdcp_key_present;
+
+	/* this mutex protect HDCP config; used in workqueue thread */
+	bool hdcp_enable;
+	struct mutex hdcp_state_mutex;
+	struct work_struct hdcp_work;
+	struct workqueue_struct *workq;
 
 	void (*write)(struct dw_hdmi *hdmi, u8 val, int offset);
 	u8 (*read)(struct dw_hdmi *hdmi, int offset);
@@ -1110,23 +1121,163 @@ static int dw_hdmi_phy_init(struct dw_hdmi *hdmi)
 	return 0;
 }
 
-static void hdmi_tx_hdcp_config(struct dw_hdmi *hdmi)
+static int hdmi_hdcp_wait_rmsts_ok(struct dw_hdmi *hdmi)
 {
-	u8 de;
+	unsigned long timeout;
 
-	if (hdmi->hdmi_data.video_mode.mdataenablepolarity)
-		de = HDMI_A_VIDPOLCFG_DATAENPOL_ACTIVE_HIGH;
-	else
-		de = HDMI_A_VIDPOLCFG_DATAENPOL_ACTIVE_LOW;
+	timeout = jiffies + msecs_to_jiffies(100);
+	while ((hdmi_readb(hdmi, HDMI_HDCPREG_RMSTS) & DPK_WR_OK_STS) == 0) {
+		if (time_after(jiffies, timeout))
+			return -EBUSY;
+		usleep_range(10, 15);
+	}
 
-	/* disable rx detect */
-	hdmi_modb(hdmi, HDMI_A_HDCPCFG0_RXDETECT_DISABLE,
-		  HDMI_A_HDCPCFG0_RXDETECT_MASK, HDMI_A_HDCPCFG0);
+	return 0;
+}
 
-	hdmi_modb(hdmi, de, HDMI_A_VIDPOLCFG_DATAENPOL_MASK, HDMI_A_VIDPOLCFG);
+static int _hdmi_hdcp_write_key(struct dw_hdmi *hdmi)
+{
+	struct dw_hdmi_hdcp_key_1x *key = &hdmi->hdcp_key;
+	int i, j;
+	int ret;
 
+	/* Disable decryption logic */
+	hdmi_writeb(hdmi, 0, HDMI_HDCPREG_RMCTL);
+	ret = hdmi_hdcp_wait_rmsts_ok(hdmi);
+	if (ret)
+		return ret;
+
+	/* The useful data in ksv should be 5 byte */
+	for (i = 4; i >= 0; i--)
+		hdmi_writeb(hdmi, key->ksv[i], HDMI_HDCPREG_DPK0 + i);
+
+	ret = hdmi_hdcp_wait_rmsts_ok(hdmi);
+	if (ret)
+		return ret;
+
+	/* Enable decryption logic */
+	hdmi_writeb(hdmi, 1, HDMI_HDCPREG_RMCTL);
+	hdmi_writeb(hdmi, key->seed[1], HDMI_HDCPREG_SEED1);
+	hdmi_writeb(hdmi, key->seed[0], HDMI_HDCPREG_SEED0);
+
+	/* Write encrypt device private key */
+	for (i = 0; i < DW_HDMI_HDCP_DPK_LEN - 6; i += 7) {
+		for (j = 6; j >= 0; j--)
+			hdmi_writeb(hdmi, key->device_key[i + j],
+				    HDMI_HDCPREG_DPK0 + j);
+		ret = hdmi_hdcp_wait_rmsts_ok(hdmi);
+		if (ret)
+			return ret;
+	}
+
+	return 0;
+}
+
+static int hdmi_write_hdcp_key(struct dw_hdmi *hdmi)
+{
+	int ret;
+
+	mutex_lock(&hdmi->hdcp_key_mutex);
+
+	if (!hdmi->is_hdcp_key_present) {
+		mutex_unlock(&hdmi->hdcp_key_mutex);
+		return -EINVAL;
+	}
+
+	ret = _hdmi_hdcp_write_key(hdmi);
+	if (ret)
+		dev_err(hdmi->dev, "Failed to write key to HDCP module.\n");
+
+	mutex_unlock(&hdmi->hdcp_key_mutex);
+
+	return ret;
+}
+
+static void hdmi_start_hdcp_auth(struct dw_hdmi *hdmi)
+{
+	/* Disbale hdcp encryption */
 	hdmi_modb(hdmi, HDMI_A_HDCPCFG1_ENCRYPTIONDISABLE_DISABLE,
 		  HDMI_A_HDCPCFG1_ENCRYPTIONDISABLE_MASK, HDMI_A_HDCPCFG1);
+
+	/* Enable the RX detect */
+	hdmi_modb(hdmi, HDMI_A_HDCPCFG0_RXDETECT_ENABLE,
+		  HDMI_A_HDCPCFG0_RXDETECT_MASK, HDMI_A_HDCPCFG0);
+}
+
+static void hdmi_close_hdcp_auth(struct dw_hdmi *hdmi)
+{
+	/* Disable the RX detect */
+	hdmi_modb(hdmi, HDMI_A_HDCPCFG0_RXDETECT_DISABLE,
+		  HDMI_A_HDCPCFG0_RXDETECT_MASK, HDMI_A_HDCPCFG0);
+}
+
+static void hdmi_enable_hdcp_encry(struct dw_hdmi *hdmi)
+{
+	/* Enable hdcp encryption */
+	hdmi_modb(hdmi, HDMI_A_HDCPCFG1_ENCRYPTIONDISABLE_ENABLE,
+		  HDMI_A_HDCPCFG1_ENCRYPTIONDISABLE_MASK, HDMI_A_HDCPCFG1);
+}
+
+static void hdmi_disable_hdcp_encry(struct dw_hdmi *hdmi)
+{
+	/* Disbale hdcp encryption */
+	hdmi_modb(hdmi, HDMI_A_HDCPCFG1_ENCRYPTIONDISABLE_DISABLE,
+		  HDMI_A_HDCPCFG1_ENCRYPTIONDISABLE_MASK, HDMI_A_HDCPCFG1);
+}
+
+static void hdmi_tx_hdcp_config(struct dw_hdmi *hdmi)
+{
+	struct hdmi_vmode *vmode = &hdmi->hdmi_data.video_mode;
+	u8 vsync_pol, hsync_pol, data_pol, hdmi_dvi;
+
+	/* Reset HDCP Engine */
+	hdmi_modb(hdmi, HDMI_A_HDCPCFG1_SWRESET_ASSERT,
+		  HDMI_A_HDCPCFG1_SWRESET_MASK, HDMI_A_HDCPCFG1);
+
+	/* config the signal polarity */
+	vsync_pol = vmode->mvsyncpolarity ?
+		    HDMI_A_VIDPOLCFG_VSYNCPOL_ACTIVE_HIGH :
+		    HDMI_A_VIDPOLCFG_VSYNCPOL_ACTIVE_LOW;
+	hsync_pol = vmode->mhsyncpolarity ?
+		    HDMI_A_VIDPOLCFG_HSYNCPOL_ACTIVE_HIGH :
+		    HDMI_A_VIDPOLCFG_HSYNCPOL_ACTIVE_LOW;
+	data_pol  = vmode->mdataenablepolarity ?
+		    HDMI_A_VIDPOLCFG_DATAENPOL_ACTIVE_HIGH :
+		    HDMI_A_VIDPOLCFG_DATAENPOL_ACTIVE_LOW;
+	hdmi_modb(hdmi, vsync_pol | hsync_pol | data_pol,
+		  HDMI_A_VIDPOLCFG_VSYNCPOL_MASK |
+		  HDMI_A_VIDPOLCFG_HSYNCPOL_MASK |
+		  HDMI_A_VIDPOLCFG_DATAENPOL_MASK,
+		  HDMI_A_VIDPOLCFG);
+
+	/* config the display mode */
+	hdmi_dvi = vmode->mdvi ? HDMI_A_HDCPCFG0_HDMIDVI_DVI :
+		   HDMI_A_HDCPCFG0_HDMIDVI_HDMI;
+	hdmi_modb(hdmi, hdmi_dvi, HDMI_A_HDCPCFG0_HDMIDVI_MASK,
+		  HDMI_A_HDCPCFG0);
+
+	/* vendor suggest that a_oesswcfg should write this magic number */
+	hdmi_writeb(hdmi, 0x40, HDMI_A_OESSWCFG);
+
+	hdmi_modb(hdmi, HDMI_A_HDCPCFG0_BYPENCRYPTION_DISABLE |
+		  HDMI_A_HDCPCFG0_EN11FEATURE_DISABLE |
+		  HDMI_A_HDCPCFG0_SYNCRICHECK_ENABLE,
+		  HDMI_A_HDCPCFG0_BYPENCRYPTION_MASK |
+		  HDMI_A_HDCPCFG0_EN11FEATURE_MASK |
+		  HDMI_A_HDCPCFG0_SYNCRICHECK_MASK, HDMI_A_HDCPCFG0);
+
+	hdmi_modb(hdmi, HDMI_A_HDCPCFG1_ENCRYPTIONDISABLE_DISABLE |
+		  HDMI_A_HDCPCFG1_PH2UPSHFTENC_ENABLE,
+		  HDMI_A_HDCPCFG1_ENCRYPTIONDISABLE_MASK |
+		  HDMI_A_HDCPCFG1_PH2UPSHFTENC_MASK, HDMI_A_HDCPCFG1);
+
+	hdmi_modb(hdmi, HDMI_FC_INVIDCONF_HDCP_KEEPOUT_ACTIVE,
+		  HDMI_FC_INVIDCONF_HDCP_KEEPOUT_MASK, HDMI_FC_INVIDCONF);
+
+	/* enable hdcp clock */
+	hdmi_modb(hdmi, 0x00, HDMI_MC_CLKDIS_HDCPCLK_DISABLE, HDMI_MC_CLKDIS);
+
+	queue_work(hdmi->workq, &hdmi->hdcp_work);
 }
 
 static void hdmi_config_AVI(struct dw_hdmi *hdmi, struct drm_display_mode *mode)
@@ -1245,7 +1396,7 @@ static void hdmi_av_composer(struct dw_hdmi *hdmi,
 	dev_dbg(hdmi->dev, "final pixclk = %d\n", vmode->mpixelclock);
 
 	/* Set up HDMI_FC_INVIDCONF */
-	inv_val = (hdmi->hdmi_data.hdcp_enable ?
+	inv_val = (hdmi->hdcp_enable ?
 		HDMI_FC_INVIDCONF_HDCP_KEEPOUT_ACTIVE :
 		HDMI_FC_INVIDCONF_HDCP_KEEPOUT_INACTIVE);
 
@@ -1497,7 +1648,6 @@ static int dw_hdmi_setup(struct dw_hdmi *hdmi, struct drm_display_mode *mode)
 
 	hdmi->hdmi_data.enc_color_depth = 8;
 	hdmi->hdmi_data.pix_repet_factor = 0;
-	hdmi->hdmi_data.hdcp_enable = 0;
 	hdmi->hdmi_data.video_mode.mdataenablepolarity = true;
 
 	/* HDMI Initialization Step B.1 */
@@ -1686,12 +1836,13 @@ static int hdmi_controller_reset(struct dw_hdmi *hdmi)
 	reset_control_deassert(hdmi->rst);
 
 	/*
-	 * After the HDMI controller has been reset, interrupt
-	 * registers reset default to mute, so we need to need to
-	 * reconfigure the interrupt, otherwise driver would no
-	 * longer trigger the interrupt again.
+	 * After the HDMI controller has been reset, the interrupt
+	 * registers would be reseted default to mute, and HDCP key
+	 * be cleared at same time, so we need to need to reconfigure
+	 * the interrupt and re-write HDCP key.
 	 */
 	hdmi_init_interrupts(hdmi);
+	hdmi_write_hdcp_key(hdmi);
 
 	return 0;
 }
@@ -1707,6 +1858,9 @@ static void dw_hdmi_poweron(struct dw_hdmi *hdmi)
 static void dw_hdmi_poweroff(struct dw_hdmi *hdmi)
 {
 	dw_hdmi_phy_disable(hdmi);
+
+	hdmi_disable_hdcp_encry(hdmi);
+	hdmi_close_hdcp_auth(hdmi);
 }
 
 static void dw_hdmi_bridge_mode_set(struct drm_bridge *bridge,
@@ -1826,10 +1980,74 @@ static struct drm_encoder *dw_hdmi_connector_best_encoder(struct drm_connector
 	return hdmi->encoder;
 }
 
+static void dw_hdmi_hdcp_state_control(struct work_struct *work)
+{
+	struct dw_hdmi *hdmi = container_of(work, struct dw_hdmi, hdcp_work);
+
+	mutex_lock(&hdmi->hdcp_state_mutex);
+
+	if (hdmi->hdcp_enable) {
+		hdmi_start_hdcp_auth(hdmi);
+		/*
+		 * At this moment HDMI video signal is already translating,
+		 * so if we want to enable and don't want break the video
+		 * signal flip the screen, we need wait until the HDMI HDCP
+		 * authentication process is over, that's why driver need a
+		 * sleep here.
+		 *
+		 * And the 150ms just come from test data, with this delay
+		 * monitor could switch HDCP status without any flip.
+		 */
+		msleep(150);
+		hdmi_enable_hdcp_encry(hdmi);
+	} else {
+		hdmi_disable_hdcp_encry(hdmi);
+		/* Same reason to the HDCP enable method */
+		msleep(150);
+		hdmi_close_hdcp_auth(hdmi);
+	}
+
+	mutex_unlock(&hdmi->hdcp_state_mutex);
+}
+
 static void dw_hdmi_connector_destroy(struct drm_connector *connector)
 {
 	drm_connector_unregister(connector);
 	drm_connector_cleanup(connector);
+}
+
+static void dw_hdmi_set_content_protection(struct dw_hdmi *hdmi,
+					   struct drm_mode_object *obj,
+					   struct drm_property *property,
+					   uint64_t val)
+{
+	mutex_lock(&hdmi->hdcp_state_mutex);
+
+	hdmi->hdcp_enable = (val == DRM_MODE_CONTENT_PROTECTION_DESIRED);
+
+	mutex_unlock(&hdmi->hdcp_state_mutex);
+
+	queue_work(hdmi->workq, &hdmi->hdcp_work);
+}
+
+static int dw_hdmi_connector_set_property(struct drm_connector *connector,
+					  struct drm_atomic_state *state,
+					  struct drm_property *property,
+					  uint64_t val, void *blob_data)
+{
+	struct dw_hdmi *hdmi = container_of(connector, struct dw_hdmi,
+					    connector);
+	struct drm_mode_config *mc = &connector->dev->mode_config;
+
+	DRM_DEBUG_KMS("[PROPERTY:%s] = %llu\n", property->name, val);
+
+	mutex_lock(&mc->mutex);
+	if (property == mc->content_protection_property)
+		dw_hdmi_set_content_protection(hdmi, &connector->base,
+					       property, val);
+	mutex_unlock(&mc->mutex);
+
+	return 0;
 }
 
 static struct drm_connector_funcs dw_hdmi_connector_funcs = {
@@ -1837,6 +2055,7 @@ static struct drm_connector_funcs dw_hdmi_connector_funcs = {
 	.fill_modes = drm_helper_probe_single_connector_modes,
 	.detect = dw_hdmi_connector_detect,
 	.destroy = dw_hdmi_connector_destroy,
+	.set_property = dw_hdmi_connector_set_property,
 };
 
 static struct drm_connector_helper_funcs dw_hdmi_connector_helper_funcs = {
@@ -2010,6 +2229,50 @@ static int dw_hdmi_register(struct drm_device *drm, struct dw_hdmi *hdmi)
 	return 0;
 }
 
+int dw_hdmi_config_hdcp_key(struct device *dev,
+			    const struct dw_hdmi_hdcp_key_1x *keys)
+{
+	struct dw_hdmi *hdmi = dev_get_drvdata(dev);
+	struct drm_connector *connector = &hdmi->connector;
+	struct drm_mode_config *mode_config = &connector->dev->mode_config;
+	int ret;
+
+	if (!keys)
+		return -EINVAL;
+
+	mutex_lock(&hdmi->hdcp_key_mutex);
+
+	if (hdmi->is_hdcp_key_present) {
+		mutex_unlock(&hdmi->hdcp_key_mutex);
+		return -EBUSY;
+	}
+
+	hdmi->is_hdcp_key_present = true;
+	hdmi->hdcp_key = *keys;
+
+	mutex_unlock(&hdmi->hdcp_key_mutex);
+
+	ret = hdmi_write_hdcp_key(hdmi);
+	if (ret) {
+		dev_err(dev, "Failed to write HDCP key to HDMI IP\n");
+		return ret;
+	}
+
+	/*
+	 * Init the content protection property after HDCP key is
+	 * presented, and we can avoid that user space tries to
+	 * enabled HDCP encryption when the HDCP key isn't presented,
+	 * caused "Content Protection" drm property would only be
+	 * found after property attached.
+	 */
+	drm_object_attach_property(&hdmi->connector.base,
+				   mode_config->content_protection_property,
+				   DRM_MODE_CONTENT_PROTECTION_UNDESIRED);
+
+	return 0;
+}
+EXPORT_SYMBOL_GPL(dw_hdmi_config_hdcp_key);
+
 int dw_hdmi_bind(struct device *dev, struct device *master,
 		 void *data, struct drm_encoder *encoder,
 		 struct resource *iores, int irq,
@@ -2036,6 +2299,16 @@ int dw_hdmi_bind(struct device *dev, struct device *master,
 	hdmi->audio_enable = false;
 	mutex_init(&hdmi->audio_mutex);
 	mutex_init(&hdmi->hpd_mutex);
+
+	hdmi->workq = alloc_ordered_workqueue("dw_hdmi", 0);
+	if (IS_ERR(hdmi->workq)) {
+		DRM_ERROR("Failed to create our workqueue.\n");
+		return -ENOMEM;
+	}
+
+	mutex_init(&hdmi->hdcp_key_mutex);
+	mutex_init(&hdmi->hdcp_state_mutex);
+	INIT_WORK(&hdmi->hdcp_work, dw_hdmi_hdcp_state_control);
 
 	of_property_read_u32(np, "reg-io-width", &val);
 
@@ -2237,7 +2510,15 @@ int dw_hdmi_resume(struct device *dev)
 	if (!hdmi)
 		return 0;
 
+	/*
+	 * After the suspend/resume, powerdomain would operate the PD_VIO,
+	 * this would caused the HDMI controller reset, that would caused
+	 * interrupt registers reset default to mute, and HDCP key be
+	 * cleared, so we need to need to reconfigure the interrupt and
+	 * re-write HDCP key.
+	 */
 	hdmi_init_interrupts(hdmi);
+	hdmi_write_hdcp_key(hdmi);
 
 	return 0;
 }
