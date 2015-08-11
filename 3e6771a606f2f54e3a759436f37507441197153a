@@ -135,6 +135,24 @@
       "revId": "3e6771a606f2f54e3a759436f37507441197153a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "67ae7ffb_d238648a",
+        "filename": "drivers/gpu/drm/tegra/nvjpg.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 396,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2015-08-11T18:50:27Z",
+      "side": 1,
+      "message": "All the other upstream drivers use #ifdef instead for that; I\u0027d rather follow upstream instead of creating divergence. I\u0027ll add Thierry to this change, we\u0027ll see where he wants to go.",
+      "parentUuid": "c7172bfa_5580cc98",
+      "revId": "3e6771a606f2f54e3a759436f37507441197153a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
