@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "47e97bf9_803480e2",
+        "filename": "arch/arm/mach-rockchip/rockchip.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-08-11T00:17:08Z",
+      "side": 1,
+      "message": "The changes here are pretty small... not really necessary to update the header.",
+      "range": {
+        "startLine": 6,
+        "startChar": 0,
+        "endLine": 6,
+        "endChar": 46
+      },
+      "revId": "2a98cd3236d805f07b28bb17a5ef72d9845917cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "47c41b7d_e8dc5b5b",
+        "filename": "arch/arm/mach-rockchip/rockchip.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-08-11T00:17:08Z",
+      "side": 1,
+      "message": "IMO it\u0027s better to have a stub cpuquiet_init() rather than require all platforms to use #ifdefs here.",
+      "range": {
+        "startLine": 41,
+        "startChar": 0,
+        "endLine": 41,
+        "endChar": 23
+      },
+      "revId": "2a98cd3236d805f07b28bb17a5ef72d9845917cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
