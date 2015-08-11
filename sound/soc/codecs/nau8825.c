@@ -43,6 +43,10 @@ struct nau8825 {
 	int key_debounce;
 	int jack_insert_debounce;
 	int jack_eject_debounce;
+
+	int fll_source;
+	unsigned int fll_freq_in;
+	unsigned int fll_freq_out;
 };
 
 static const struct reg_default nau8825_reg_defaults[] = {
@@ -780,20 +784,153 @@ static int nau8825_codec_probe(struct snd_soc_codec *codec)
 	return 0;
 }
 
+static int nau8825_configure_fll(struct nau8825 *nau8825, int source,
+		unsigned int freq_in, unsigned int freq_out)
+{
+	struct device *dev = nau8825->dev;
+	unsigned int fref, fref_div, fdco, mi, ri;
+	u64 fll_input;
+	static const unsigned int mclk_src_div[][2] = {
+			{ 1, 0x0}, { 2, 0x2}, { 3, 0x7}, { 4, 0x3}, { 5, 0xf},
+			{ 6, 0xa}, { 8, 0x4}, {12, 0xb}, {16, 0x5}, {24, 0xc},
+			{32, 0x6}, {48, 0xd}, {96, 0xe},
+	};
+	static const unsigned int ratio[][2] = {
+			{512000, 0x01}, {256000, 0x02}, {128000, 0x04},
+			{ 64000, 0x08}, { 32000, 0x10}, {  8000, 0x20},
+			{  4000, 0x40},
+	};
+
+	dev_dbg(dev, "FLL source=%d, freq_in=%u, freq_out=%u\n",
+			source, freq_in, freq_out);
+
+	/* Skip if FLL is already configured */
+	if (nau8825->fll_source == source && nau8825->fll_freq_in == freq_in &&
+			nau8825->fll_freq_out == freq_out)
+		return 0;
+
+	/* Ensure the reference clock frequency (FREF) is <= 13.5MHz by dividing
+	 * freq_in by 1, 2, 4, or 8 using FLL pre-scalar.
+	 * FREF = freq_in / NAU8825_FLL_REF_DIV_MASK
+	 */
+	for (fref_div = 0U; fref_div < 4U; fref_div++)
+		if ((freq_in >> fref_div) <= 13500000U)
+			break;
+	if (fref_div == 4U) {
+		dev_err(dev, "FLL freq_in too large %u\n", freq_in);
+		goto error;
+	}
+	fref = freq_in >> fref_div;
+
+	/* Choose the FLL ratio based on FREF */
+	for (ri = 0U; ri < ARRAY_SIZE(ratio); ri++)
+		if (fref >= ratio[ri][0])
+			break;
+	if (ri == ARRAY_SIZE(ratio)) {
+		dev_err(dev, "FLL freq_in unsupported %u\n", freq_in);
+		goto error;
+	}
+
+	/* Calculate the frequency of DCO (FDCO) given freq_out.
+	 * FDCO must be within the 90MHz - 100MHz or the FFL cannot be
+	 * guaranteed across the full range of operation.
+	 * FDCO = freq_out * 2 * mclk_src_div[...][0]
+	 */
+	for (mi = 0U; mi < ARRAY_SIZE(mclk_src_div); mi++) {
+		fdco = freq_out * 2U * mclk_src_div[mi][0];
+		if (90000000U <= fdco && fdco <= 100000000U)
+			break;
+	}
+	if (mi == ARRAY_SIZE(mclk_src_div)) {
+		dev_err(dev, "FLL freq_out unsupported %u\n", freq_out);
+		goto error;
+	}
+
+	/* Calculate the FLL 10-bit integer input and the FLL 16-bit fractional
+	 * input based on FDCO, FREF and FLL ratio.
+	 */
+	fll_input = ((u64)fdco << 16) / ((u64)fref * ratio[ri][1]);
+	if ((fll_input >> 16) & ~(u64)NAU8825_FLL_INTEGER_MASK) {
+		dev_err(dev, "FLL freq_in/freq_out unsupported %u, %u\n",
+				freq_in, freq_out);
+		goto error;
+	}
+
+	/* freq_in and freq_out are validated. Start FLL register write seq. */
+	dev_dbg(dev, "FLL fref=%u, fdco=%u ratio=%u, input=0x%llx\n",
+			fref, fdco, ratio[ri][1], fll_input);
+
+	switch (source) {
+	case NAU8825_FLL_REF_MCLK:
+	case NAU8825_FLL_REF_BCLK:
+	case NAU8825_FLL_REF_FS:
+		regmap_update_bits(nau8825->regmap, NAU8825_REG_FLL6,
+				NAU8825_DCO_EN_MASK, NAU8825_DCO_DIS);
+		break;
+	case NAU8825_FLL_REF_FREE_RUN:
+		regmap_update_bits(nau8825->regmap, NAU8825_REG_FLL6,
+				NAU8825_DCO_EN_MASK, NAU8825_DCO_EN);
+		/* TODO How is the frequency calculated in free running mode? */
+		regmap_write(nau8825->regmap, NAU8825_REG_FLL_VCO_RSV, 0xf13c);
+		/* TODO NAU8825_G_BIAS_EN should be controlled by
+		 * nau8825_set_bias_level
+		 */
+		regmap_update_bits(nau8825->regmap, NAU8825_REG_BOOST,
+				NAU8825_G_BIAS_MASK, NAU8825_G_BIAS_EN);
+		break;
+	default:
+		dev_err(dev, "FLL source invalid %u\n", source);
+		goto error;
+	}
+
+	regmap_update_bits(nau8825->regmap, NAU8825_REG_FLL3,
+			NAU8825_FLL_REF_SRC_MASK,
+			source << NAU8825_CLK_SRC_SFT);
+	regmap_update_bits(nau8825->regmap, NAU8825_REG_FLL4,
+			NAU8825_FLL_REF_DIV_MASK, fref_div);
+	regmap_update_bits(nau8825->regmap, NAU8825_REG_FLL1,
+			NAU8825_FLL_RATIO_MASK, ratio[ri][1]);
+	regmap_update_bits(nau8825->regmap, NAU8825_REG_CLK_DIVIDER,
+			NAU8825_CLK_MCLK_SRC_MASK, mclk_src_div[mi][1]);
+	regmap_update_bits(nau8825->regmap, NAU8825_REG_FLL3,
+			NAU8825_FLL_INTEGER_MASK, (fll_input >> 16));
+	regmap_write(nau8825->regmap, NAU8825_REG_FLL2, fll_input & 0xFFFF);
+	/* Config the FLL sigma delta modulator for fractional mode */
+	regmap_update_bits(nau8825->regmap, NAU8825_REG_FLL6,
+			NAU8825_SDM_EN_MASK,
+			fll_input & 0xFFFF ? NAU8825_SDM_EN : NAU8825_SDM_DIS);
+	/* TODO When is this FLL Loop Filter enable needed? */
+	regmap_update_bits(nau8825->regmap, NAU8825_REG_FLL5,
+			NAU8825_FLL_FILTER_SW_MASK, 0x0000);
+	/* TODO may need mdelay(2) here? */
+
+	nau8825->fll_source = source;
+	nau8825->fll_freq_in = freq_in;
+	nau8825->fll_freq_out = freq_out;
+	return 0;
+error:
+	return -EINVAL;
+}
+
+static int nau8825_set_fll(struct snd_soc_codec *codec, int fll_id, int source,
+		unsigned int freq_in, unsigned int freq_out)
+{
+	struct nau8825 *nau8825 = snd_soc_codec_get_drvdata(codec);
+	return nau8825_configure_fll(nau8825, source, freq_in, freq_out);
+}
+
 static int nau8825_configure_sysclk(struct nau8825 *nau8825, int clk_id,
 	unsigned int freq)
 {
 	struct regmap *regmap = nau8825->regmap;
 
 	switch (clk_id) {
-	case NAU8825_CLK_MCLK:
+	case NAU8825_SYSCLK_SRC_MCLK:
 		regmap_update_bits(regmap, NAU8825_REG_CLK_DIVIDER,
 			NAU8825_CLK_SRC_MASK, NAU8825_CLK_SRC_MCLK);
 		regmap_update_bits(regmap, NAU8825_REG_FLL6, NAU8825_DCO_EN, 0);
 		break;
-	case NAU8825_CLK_INTERNAL:
-		regmap_update_bits(regmap, NAU8825_REG_FLL6, NAU8825_DCO_EN,
-			NAU8825_DCO_EN);
+	case NAU8825_SYSCLK_SRC_FLL:
 		regmap_update_bits(regmap, NAU8825_REG_CLK_DIVIDER,
 			NAU8825_CLK_SRC_MASK, NAU8825_CLK_SRC_VCO);
 		break;
@@ -811,13 +948,13 @@ int nau8825_set_sysclk(struct snd_soc_codec *codec, int clk_id, int source,
 	unsigned int freq, int dir)
 {
 	struct nau8825 *nau8825 = snd_soc_codec_get_drvdata(codec);
-
 	return nau8825_configure_sysclk(nau8825, clk_id, freq);
 }
 
 static struct snd_soc_codec_driver nau8825_codec_driver = {
 	.probe = nau8825_codec_probe,
 	.set_sysclk = nau8825_set_sysclk,
+	.set_pll = nau8825_set_fll,
 
 	.controls = nau8825_controls,
 	.num_controls = ARRAY_SIZE(nau8825_controls),
@@ -888,7 +1025,10 @@ static int nau8825_i2c_probe(struct i2c_client *i2c,
 	nau8825_init_regs(nau8825);
 
 	/* Enable internal VCO needed for interruptions */
-	nau8825_configure_sysclk(nau8825, NAU8825_CLK_INTERNAL, 0);
+	/* TODO figure how how free running FLL works and uncomment this:
+	 * nau8825_configure_fll(nau8825, NAU8825_FLL_REF_FREE_RUN, ?, ?);
+	 */
+	nau8825_configure_sysclk(nau8825, NAU8825_SYSCLK_SRC_FLL, 0);
 
 	/* Chip needs one FSCLK cycle in order to generate interrupts,
 	 * as we cannot guarantee one will be provided by the system. Turning

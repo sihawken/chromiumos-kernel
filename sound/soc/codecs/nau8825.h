@@ -104,9 +104,32 @@
 #define NAU8825_CLK_SRC_MASK	(1 << NAU8825_CLK_SRC_SFT)
 #define NAU8825_CLK_SRC_VCO	(1 << NAU8825_CLK_SRC_SFT)
 #define NAU8825_CLK_SRC_MCLK	(0 << NAU8825_CLK_SRC_SFT)
+#define NAU8825_CLK_MCLK_SRC_MASK		(0xf << 0)
 
-/* FLL6 (0x9) */
-#define NAU8825_DCO_EN	(1 << 15)
+/* FLL_1 (0x4) */
+#define NAU8825_FLL_RATIO_MASK			(0x7f << 0)
+
+/* FLL_3 (0x6) */
+#define NAU8825_FLL_REF_SRC_MASK		(0x3 << 10)
+#define NAU8825_FLL_REF_SRC_SFT			10
+#define NAU8825_FLL_REF_SRC_MCLK		(0x0 << 10)
+#define NAU8825_FLL_REF_SRC_BCLK		(0x2 << 10)
+#define NAU8825_FLL_REF_SRC_FS			(0x3 << 10)
+#define NAU8825_FLL_INTEGER_MASK		(0x3ff << 0)
+
+/* FLL_4 (0x7) */
+#define NAU8825_FLL_REF_DIV_MASK		(0x3 << 10)
+
+/* FLL_5 (0x8) */
+#define NAU8825_FLL_FILTER_SW_MASK		(0x1 << 14)
+
+/* FLL_6 (0x9) */
+#define NAU8825_DCO_EN_MASK			(0x1 << 15)
+#define NAU8825_DCO_EN				(0x1 << 15)
+#define NAU8825_DCO_DIS				(0x0 << 15)
+#define NAU8825_SDM_EN_MASK			(0x1 << 14)
+#define NAU8825_SDM_EN				(0x1 << 14)
+#define NAU8825_SDM_DIS				(0x0 << 14)
 
 /* HSD_CTRL (0xc) */
 #define NAU8825_HSD_AUTO_MODE	(1 << 6)
@@ -243,9 +266,12 @@
 #define NAU8825_MICBIAS_VOLTAGE_MASK	0x7
 
 /* BOOST (0x76) */
-#define NAU8825_PRECHARGE_DIS	(1 << 13)
-#define NAU8825_GLOBAL_BIAS_EN	(1 << 12)
-#define NAU8825_HP_BOOST_DIS	(1 << 12)
+#define NAU8825_PRECHARGE_DIS		(1 << 13)
+#define NAU8825_GLOBAL_BIAS_EN		(1 << 12)
+#define NAU8825_G_BIAS_MASK		(0x1 << 12)
+#define NAU8825_G_BIAS_SFT		12
+#define NAU8825_G_BIAS_EN		(0x1 << 12)
+#define NAU8825_G_BIAS_DIS		(0x0 << 12)
 #define NAU8825_SHORT_SHUTDOWN_EN	(1 << 6)
 
 /* POWER_UP_CONTROL (0x7f) */
@@ -263,10 +289,23 @@
 #define NAU8825_CHANRGE_PUMP_EN	(1 << 5)
 
 
-/* System Clock Source */
+/* System Clock Source
+ * NAU8825_SYSCLK_SRC_MCLK - SYSCLK is directly from MCLK pin, bypassing FLL
+ * NAU8825_SYSCLK_SRC_FLL  - SYSCLK is from FLL
+ */
 enum {
-	NAU8825_CLK_MCLK = 0,
-	NAU8825_CLK_INTERNAL,
+	NAU8825_SYSCLK_SRC_MCLK = 0,
+	NAU8825_SYSCLK_SRC_FLL  = 1,
+};
+
+/* FLL Reference Clock Source
+ * To use FLL, NAU8825_SYSCLK_SRC_FLL must be selected with set_sysclk
+ */
+enum {
+	NAU8825_FLL_REF_MCLK     = 0,
+	NAU8825_FLL_REF_BCLK     = 2,
+	NAU8825_FLL_REF_FS       = 3,
+	NAU8825_FLL_REF_FREE_RUN = 4,
 };
 
 int nau8825_enable_jack_detect(struct snd_soc_codec *codec,
