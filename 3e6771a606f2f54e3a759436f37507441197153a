@@ -34,6 +34,24 @@
       "revId": "3e6771a606f2f54e3a759436f37507441197153a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c7172bfa_55144c4a",
+        "filename": "drivers/gpu/drm/tegra/nvjpg.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 396,
+      "author": {
+        "id": 1000315
+      },
+      "writtenOn": "2015-08-11T17:49:12Z",
+      "side": 1,
+      "message": "Ping Puthikorn",
+      "parentUuid": "a7ceb7a1_03cbf84e",
+      "revId": "3e6771a606f2f54e3a759436f37507441197153a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
