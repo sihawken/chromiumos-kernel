@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a41eb557_b4cd20ac",
+        "filename": "drivers/gpu/drm/tegra/dsi.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 377,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2015-08-11T22:41:48Z",
+      "side": 1,
+      "message": "Hmm, we already have a wait_for macro in falcon.c -- we should move it to a header and share it. Open coding this makes me uneasy since it\u0027s easy to have subtle bugs (for example here you have a bug, if you go into the usleep_range() for 2ms and run into the timeout after that, you don\u0027t retest the condition before exiting the loop, essentially shortening the timeout by at most 2ms).",
+      "revId": "caae1ef089730992d352189e8cc1c455f2ba0e08",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
