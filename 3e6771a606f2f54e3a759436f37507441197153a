@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "07bb033c_0f95a510",
+        "filename": "drivers/gpu/drm/tegra/nvenc.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 401,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-08-11T18:27:07Z",
+      "side": 1,
+      "message": "Use pm_runtime_status_suspended(dev) here instead.  It only takes into account the power state of the device and not whether or not runtime PM is enabled (which could be changed via sysfs).  Same goes for resume() and the other drivers.",
+      "range": {
+        "startLine": 401,
+        "startChar": 5,
+        "endLine": 401,
+        "endChar": 28
+      },
+      "revId": "3e6771a606f2f54e3a759436f37507441197153a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c7cf2b9d_fea655c7",
         "filename": "drivers/gpu/drm/tegra/nvjpg.c",
         "patchSetId": 3
@@ -67,6 +90,24 @@
       "side": 1,
       "message": "+dtor\nI was following dtor advice",
       "parentUuid": "c7172bfa_55144c4a",
+      "revId": "3e6771a606f2f54e3a759436f37507441197153a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c7172bfa_5580cc98",
+        "filename": "drivers/gpu/drm/tegra/nvjpg.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 396,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-08-11T18:27:07Z",
+      "side": 1,
+      "message": "It\u0027s perfectly fine (and even preferred) to use __maybe_unused.  It gives us more compile-time coverage and they\u0027ll get stripped out in the linker stage if they end up not being used.",
+      "parentUuid": "2703a7c0_1895e510",
       "revId": "3e6771a606f2f54e3a759436f37507441197153a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
