@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c42489af_a141460f",
+        "filename": "security/tlk_driver/ote_comms.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1108834
+      },
+      "writtenOn": "2015-08-12T20:15:24Z",
+      "side": 1,
+      "message": "I\u0027m not familiar enough with the MM code to say what a proper implementation is here, but this seems awfully racey, hacky and dirty, and probably wrong.\n\nIs there a better solution available?",
+      "revId": "0d47d7519087401e15895ce3d8a015f108f42844",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a41eb557_c8d7df68",
+        "filename": "security/tlk_driver/ote_comms.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1108834
+      },
+      "writtenOn": "2015-08-12T20:15:24Z",
+      "side": 1,
+      "message": "This can leave pages locked.",
+      "revId": "0d47d7519087401e15895ce3d8a015f108f42844",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
