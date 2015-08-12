@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "046a21d9_5a8ff138",
+        "filename": "security/tlk_driver/ote_comms.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 248,
+      "author": {
+        "id": 1130017
+      },
+      "writtenOn": "2015-08-12T21:05:31Z",
+      "side": 1,
+      "message": "Loading/storing registers is nolonger present in the HEAD version.",
+      "parentUuid": "aa14bc88_10d6e16f",
+      "revId": "fcd22d69ffb2140a536e9feb59681a8ea3139d02",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6acc847d_09f96a41",
         "filename": "security/tlk_driver/ote_fs.c",
         "patchSetId": 2
@@ -30,6 +48,24 @@
       "writtenOn": "2015-08-05T00:27:15Z",
       "side": 1,
       "message": "How come cpumask doesn\u0027t need to be changed here?",
+      "revId": "fcd22d69ffb2140a536e9feb59681a8ea3139d02",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a41eb557_43785067",
+        "filename": "security/tlk_driver/ote_fs.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1130017
+      },
+      "writtenOn": "2015-08-12T21:05:31Z",
+      "side": 1,
+      "message": "It should be there. AFAIK, except for fastcalls, all SMC calls should go through cpu0. \nAnyway, This SMC call is no longer exist in head version. So we are good now :).",
+      "parentUuid": "6acc847d_09f96a41",
       "revId": "fcd22d69ffb2140a536e9feb59681a8ea3139d02",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
