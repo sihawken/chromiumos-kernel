@@ -354,6 +354,30 @@
     },
     {
       "key": {
+        "uuid": "8447f166_e3c3d27f",
+        "filename": "drivers/gpu/drm/mediatek/mediatek_drm_dsi.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 405,
+      "author": {
+        "id": 1130236
+      },
+      "writtenOn": "2015-08-12T01:34:46Z",
+      "side": 1,
+      "message": "yes,it should be 7-0",
+      "parentUuid": "5836badf_d2f78401",
+      "range": {
+        "startLine": 405,
+        "startChar": 12,
+        "endLine": 405,
+        "endChar": 16
+      },
+      "revId": "2db101e399a712d4100d3443128fbc16ddefdb0e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f8420e4b_afc5b9a0",
         "filename": "drivers/gpu/drm/mediatek/mediatek_drm_dsi.c",
         "patchSetId": 11
