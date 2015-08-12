@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "847531bb_b35758a0",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/pmu/gk20a.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1127814
+      },
+      "writtenOn": "2015-08-12T13:30:43Z",
+      "side": 1,
+      "message": "handled",
+      "parentUuid": "cdc02a18_16af229b",
+      "revId": "24dd6a1f83fe90bbfae5524119e6fbaeccb09cd8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "cd7bcaab_9ed6e16d",
         "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/pmu/gm20b.c",
         "patchSetId": 3
@@ -36,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "847531bb_935a5cc7",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/pmu/gm20b.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1935,
+      "author": {
+        "id": 1127814
+      },
+      "writtenOn": "2015-08-12T13:30:43Z",
+      "side": 1,
+      "message": "it runs in process context.\n\nUsing completion as per your suggestion.",
+      "parentUuid": "cd7bcaab_9ed6e16d",
+      "revId": "24dd6a1f83fe90bbfae5524119e6fbaeccb09cd8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "cd7bcaab_bed39d7c",
         "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/pmu/gm20b.c",
         "patchSetId": 3
@@ -47,6 +83,24 @@
       "writtenOn": "2015-07-22T08:42:26Z",
       "side": 1,
       "message": "Similarly here.",
+      "revId": "24dd6a1f83fe90bbfae5524119e6fbaeccb09cd8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "04df81f3_8f71b5d2",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/pmu/gm20b.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1952,
+      "author": {
+        "id": 1127814
+      },
+      "writtenOn": "2015-08-12T13:30:43Z",
+      "side": 1,
+      "message": "re-using the above used completion.",
+      "parentUuid": "cd7bcaab_bed39d7c",
       "revId": "24dd6a1f83fe90bbfae5524119e6fbaeccb09cd8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
