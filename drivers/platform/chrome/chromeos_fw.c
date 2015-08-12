@@ -16,7 +16,7 @@
  *  Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA  02111-1307  USA
  */
 
-#define pr_fmt(fmt) "chromeos_arm: " fmt
+#define pr_fmt(fmt) "chromeos_fw: " fmt
 
 #include <linux/bcd.h>
 #include <linux/gpio.h>
@@ -30,7 +30,7 @@
 #include "chromeos.h"
 #include "elog.h"
 
-struct chromeos_arm_elog_panic_buffer {
+struct chromeos_fw_elog_panic_buffer {
 	uint32_t start;
 	uint32_t size;
 	void __iomem *virt_addr;
@@ -96,10 +96,10 @@ void elog_prepare_event(struct event_header *event, u8 event_type, void *data,
 	elog_update_checksum(event, -(elog_checksum_event(event)));
 }
 
-static int chromeos_arm_elog_panic(struct notifier_block *this,
+static int chromeos_fw_elog_panic(struct notifier_block *this,
 				   unsigned long p_event, void *ptr)
 {
-	struct chromeos_arm_elog_panic_buffer *buf;
+	struct chromeos_fw_elog_panic_buffer *buf;
 	uint32_t reason = ELOG_SHUTDOWN_PANIC;
 	const u8 data_size = sizeof(reason);
 	union {
@@ -107,18 +107,18 @@ static int chromeos_arm_elog_panic(struct notifier_block *this,
 		u8 bytes[sizeof(struct event_header) + data_size + 1];
 	} event;
 
-	buf = container_of(this, struct chromeos_arm_elog_panic_buffer, nb);
+	buf = container_of(this, struct chromeos_fw_elog_panic_buffer, nb);
 	elog_prepare_event(&event.hdr, ELOG_TYPE_OS_EVENT, &reason, data_size);
 	memcpy_toio(buf->virt_addr, event.bytes, sizeof(event.bytes));
 
 	return NOTIFY_DONE;
 }
 
-static int chromeos_arm_panic_init(struct platform_device *pdev, u32 start,
+static int chromeos_fw_panic_init(struct platform_device *pdev, u32 start,
 				   u32 size)
 {
 	int ret = -EINVAL;
-	struct chromeos_arm_elog_panic_buffer *buf;
+	struct chromeos_fw_elog_panic_buffer *buf;
 
 	buf = kmalloc(sizeof(*buf), GFP_KERNEL);
 	if (!buf) {
@@ -129,7 +129,7 @@ static int chromeos_arm_panic_init(struct platform_device *pdev, u32 start,
 
 	buf->start = start;
 	buf->size = size;
-	buf->nb.notifier_call = chromeos_arm_elog_panic;
+	buf->nb.notifier_call = chromeos_fw_elog_panic;
 
 	if (!request_mem_region(start, size, "elog panic event")) {
 		dev_err(&pdev->dev, "failed to request panic event buffer.\n");
@@ -183,7 +183,7 @@ static int dt_gpio_init(struct platform_device *pdev, const char *of_list_name,
 	return 0;
 }
 
-static int chromeos_arm_probe(struct platform_device *pdev)
+static int chromeos_fw_probe(struct platform_device *pdev)
 {
 	int err;
 	u32 elog_panic_event[2];
@@ -206,7 +206,7 @@ static int chromeos_arm_probe(struct platform_device *pdev)
 	if (!of_property_read_u32_array(np, "elog-panic-event",
 					elog_panic_event,
 					ARRAY_SIZE(elog_panic_event))) {
-		err = chromeos_arm_panic_init(pdev, elog_panic_event[0],
+		err = chromeos_fw_panic_init(pdev, elog_panic_event[0],
 					      elog_panic_event[1]);
 		if (err)
 			goto err;
@@ -221,9 +221,9 @@ err:
 	return err;
 }
 
-static int chromeos_arm_remove(struct platform_device *pdev)
+static int chromeos_fw_remove(struct platform_device *pdev)
 {
-	struct chromeos_arm_elog_panic_buffer *buf;
+	struct chromeos_fw_elog_panic_buffer *buf;
 
 	buf = platform_get_drvdata(pdev);
 	platform_set_drvdata(pdev, NULL);
@@ -237,15 +237,15 @@ static int chromeos_arm_remove(struct platform_device *pdev)
 	return 0;
 }
 
-static struct platform_driver chromeos_arm_driver = {
-	.probe = chromeos_arm_probe,
-	.remove = chromeos_arm_remove,
+static struct platform_driver chromeos_fw_driver = {
+	.probe = chromeos_fw_probe,
+	.remove = chromeos_fw_remove,
 	.driver = {
-		.name = "chromeos_arm",
+		.name = "chromeos_fw",
 	},
 };
 
-static int __init chromeos_arm_init(void)
+static int __init chromeos_fw_init(void)
 {
 	struct device_node *fw_dn;
 	struct platform_device *pdev;
@@ -254,11 +254,11 @@ static int __init chromeos_arm_init(void)
 	if (!fw_dn)
 		return -ENODEV;
 
-	pdev = platform_device_register_simple("chromeos_arm", -1, NULL, 0);
+	pdev = platform_device_register_simple("chromeos_fw", -1, NULL, 0);
 	pdev->dev.of_node = fw_dn;
 
-	platform_driver_register(&chromeos_arm_driver);
+	platform_driver_register(&chromeos_fw_driver);
 
 	return 0;
 }
-subsys_initcall(chromeos_arm_init);
+subsys_initcall(chromeos_fw_init);

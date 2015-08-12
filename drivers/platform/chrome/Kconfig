@@ -13,7 +13,7 @@ menuconfig CHROME_PLATFORMS
 
 if CHROME_PLATFORMS
 
-config ARM_CHROMEOS_FIRMWARE
+config CHROMEOS_FIRMWARE
 	bool "ChromeOS firmware interface driver"
 	depends on OF && MFD_CROS_EC
 	select CHROMEOS
@@ -25,7 +25,7 @@ config ARM_CHROMEOS_FIRMWARE
 
 config CHROMEOS
 	bool
-	depends on ARM_CHROMEOS_FIRMWARE || (NVRAM && ACPI_CHROMEOS)
+	depends on CHROMEOS_FIRMWARE || (NVRAM && ACPI_CHROMEOS)
 
 	---help---
 	  Provides abstracted interfaces to the firmware features provided on
