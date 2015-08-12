@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a41eb557_832b08b8",
+        "filename": "security/tlk_driver/ote_comms.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 499,
+      "author": {
+        "id": 1108834
+      },
+      "writtenOn": "2015-08-12T20:33:10Z",
+      "side": 1,
+      "message": "Why not just do this above",
+      "revId": "dc28bf4a1f459d74ff0b286eaaab3468b48e4e8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
