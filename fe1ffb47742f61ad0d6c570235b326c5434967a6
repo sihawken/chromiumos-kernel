@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "c4c00918_cd990987",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/instmem/gk20a.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 356,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-08-12T15:48:55Z",
+      "side": 1,
+      "message": "We allocate memory for pages and page addresses together inside one objects. So this is the beginning of memory after the gk20a_instobj_iommu struct. I\u0027m not really sure how I could set the pointer in a more readable way.",
+      "parentUuid": "847531bb_d3a9b414",
+      "revId": "fe1ffb47742f61ad0d6c570235b326c5434967a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c47ba9ab_558fcc38",
         "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/instmem/gk20a.c",
         "patchSetId": 1
@@ -36,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "04df81f3_ef4de193",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/instmem/gk20a.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 357,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-08-12T15:48:55Z",
+      "side": 1,
+      "message": "No, pages and page_addrs are only pointers and they need to point to correct arrays allocated by nvkm_instobj_create() after the gk20a_instobj_iommu struct. The loop below will initialize contents of those arrays, not the pointers.",
+      "parentUuid": "c47ba9ab_558fcc38",
+      "revId": "fe1ffb47742f61ad0d6c570235b326c5434967a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "847531bb_f3a63044",
         "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/instmem/gk20a.c",
         "patchSetId": 1
@@ -47,6 +83,24 @@
       "writtenOn": "2015-08-12T14:28:31Z",
       "side": 1,
       "message": "this is not needed. \"free_pages\" section will handle releasing all pages.",
+      "revId": "fe1ffb47742f61ad0d6c570235b326c5434967a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "04df81f3_8f4a1579",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/instmem/gk20a.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 371,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-08-12T15:48:55Z",
+      "side": 1,
+      "message": "It will not. The allocated page is not yet assigned to node-\u003epages[i]. And assigning it earlier would only complicate error handling, because the loop on error path would have to check for both pages[i] !\u003d NULL and dma_mapping_error(dev, pages_addr[i]). So I\u0027d prefer to keep this as is.",
+      "parentUuid": "847531bb_f3a63044",
       "revId": "fe1ffb47742f61ad0d6c570235b326c5434967a6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
