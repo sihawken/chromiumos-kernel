@@ -485,15 +485,17 @@ int lp55xx_register_leds(struct lp55xx_led *led, struct lp55xx_chip *chip)
 
 	for (i = 0; i < num_channels; i++) {
 
-		/* do not initialize channels that are not connected */
-		if (pdata->led_config[i].led_current == 0)
-			continue;
-
 		led_current = pdata->led_config[i].led_current;
 		each = led + i;
 		ret = lp55xx_init_led(each, chip, i);
 		if (ret)
 			goto err_init_led;
+
+		/* do not initialize channels that are not connected */
+		if (pdata->led_config[i].led_current == 0) {
+			each->chip = chip;
+			continue;
+		}
 
 		INIT_WORK(&each->brightness_work, cfg->brightness_work_fn);
 
