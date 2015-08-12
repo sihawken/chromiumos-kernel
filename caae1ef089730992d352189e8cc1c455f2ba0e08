@@ -16,6 +16,24 @@
       "revId": "caae1ef089730992d352189e8cc1c455f2ba0e08",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6733dfd7_2a66bf1b",
+        "filename": "drivers/gpu/drm/tegra/dsi.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 377,
+      "author": {
+        "id": 1000225
+      },
+      "writtenOn": "2015-08-12T01:17:24Z",
+      "side": 1,
+      "message": "FWIW, this is a copy of the existing code from below. Would you still prefer to replace with the falcon version?",
+      "parentUuid": "a41eb557_b4cd20ac",
+      "revId": "caae1ef089730992d352189e8cc1c455f2ba0e08",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
