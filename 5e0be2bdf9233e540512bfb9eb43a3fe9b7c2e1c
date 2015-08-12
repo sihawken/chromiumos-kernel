@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "64111d42_ee7f4784",
+        "filename": "security/tlk_driver/ote_comms.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 477,
+      "author": {
+        "id": 1108834
+      },
+      "writtenOn": "2015-08-12T20:18:10Z",
+      "side": 1,
+      "message": "This could be using freed memory.",
+      "revId": "5e0be2bdf9233e540512bfb9eb43a3fe9b7c2e1c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
