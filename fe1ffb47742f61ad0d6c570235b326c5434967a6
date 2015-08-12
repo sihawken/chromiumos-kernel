@@ -72,6 +72,23 @@
     },
     {
       "key": {
+        "uuid": "c4f6494b_a68f2c01",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/instmem/gk20a.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 369,
+      "author": {
+        "id": 1107724
+      },
+      "writtenOn": "2015-08-12T19:31:12Z",
+      "side": 1,
+      "message": "Are you calling this to perform cache clean? If yes, can you avoid calling this API and call cache clean API directly?\nThe usual way to map into IOVA space is through DMA API.\nAs iommu_map is called directly from this file, I would avoid calling DMA API directly.",
+      "revId": "fe1ffb47742f61ad0d6c570235b326c5434967a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "847531bb_f3a63044",
         "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/instmem/gk20a.c",
         "patchSetId": 1
@@ -101,6 +118,23 @@
       "side": 1,
       "message": "It will not. The allocated page is not yet assigned to node-\u003epages[i]. And assigning it earlier would only complicate error handling, because the loop on error path would have to check for both pages[i] !\u003d NULL and dma_mapping_error(dev, pages_addr[i]). So I\u0027d prefer to keep this as is.",
       "parentUuid": "847531bb_f3a63044",
+      "revId": "fe1ffb47742f61ad0d6c570235b326c5434967a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e4298d86_c2b9f2b0",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/instmem/gk20a.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 423,
+      "author": {
+        "id": 1107724
+      },
+      "writtenOn": "2015-08-12T19:31:12Z",
+      "side": 1,
+      "message": "dma_map_page is replaced with cache clean API, call to dma_unmap_page is not necessary.\n\nIn the cases where HW writes and CPU need to read through cached mapping, cache invalidate should be performed as necessary.",
       "revId": "fe1ffb47742f61ad0d6c570235b326c5434967a6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
