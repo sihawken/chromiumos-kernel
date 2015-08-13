@@ -1,0 +1,106 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "84ca9137_2b8439e9",
+        "filename": "drivers/gpu/drm/mediatek/mediatek_drm_fb.c",
+        "patchSetId": 22
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2015-08-13T03:07:21Z",
+      "side": 1,
+      "message": "Align with (",
+      "revId": "1b3f574184205bd5ab09eb933b472cc7c083efd6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "44d5f9cd_b1dd0001",
+        "filename": "drivers/gpu/drm/mediatek/mediatek_drm_fb.c",
+        "patchSetId": 22
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2015-08-13T03:07:21Z",
+      "side": 1,
+      "message": "align with (",
+      "revId": "1b3f574184205bd5ab09eb933b472cc7c083efd6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "84ca9137_eb95d112",
+        "filename": "drivers/gpu/drm/mediatek/mediatek_drm_fb.c",
+        "patchSetId": 22
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2015-08-13T03:07:21Z",
+      "side": 1,
+      "message": "This variable is used exactly once, remove it.",
+      "revId": "1b3f574184205bd5ab09eb933b472cc7c083efd6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "04df81f3_4f218da7",
+        "filename": "drivers/gpu/drm/mediatek/mediatek_drm_fb.c",
+        "patchSetId": 22
+      },
+      "lineNbr": 241,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2015-08-13T03:07:21Z",
+      "side": 1,
+      "message": "No need to cast void*.",
+      "revId": "1b3f574184205bd5ab09eb933b472cc7c083efd6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e480adc6_562114a7",
+        "filename": "drivers/gpu/drm/mediatek/mediatek_drm_fb.c",
+        "patchSetId": 22
+      },
+      "lineNbr": 243,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2015-08-13T03:07:21Z",
+      "side": 1,
+      "message": "fbdev-\u003efbdev? Then maybe fbdev isn\u0027t a great variable name...",
+      "revId": "1b3f574184205bd5ab09eb933b472cc7c083efd6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "44d5f9cd_31ab505f",
+        "filename": "drivers/gpu/drm/mediatek/mediatek_drm_fb.c",
+        "patchSetId": 22
+      },
+      "lineNbr": 264,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2015-08-13T03:07:21Z",
+      "side": 1,
+      "message": "As mentioned before, remove this (you allocate with devm_kalloc).",
+      "revId": "1b3f574184205bd5ab09eb933b472cc7c083efd6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
