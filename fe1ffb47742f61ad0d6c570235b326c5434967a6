@@ -124,6 +124,24 @@
     },
     {
       "key": {
+        "uuid": "84ca9137_abb6e9be",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/instmem/gk20a.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 369,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-08-13T02:26:05Z",
+      "side": 1,
+      "message": "No, please no!\n\nThe _only_proper_ way to obtain a guarantee from the Linux kernel that a memory is safe for DMA is to either use dma_alloc_*() for allocation or allocate using another allocator and call appropriate DMA-API synchronization primitives.\n\nThere is nothing wrong in calling DMA API, even if IOMMU is managed manually. The driver managing IOMMU manually _must_ detach respective devices from their default IOMMU domains in this case, so that DMA API manages the memory without the IOMMU.",
+      "parentUuid": "c4f6494b_a68f2c01",
+      "revId": "fe1ffb47742f61ad0d6c570235b326c5434967a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "847531bb_f3a63044",
         "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/instmem/gk20a.c",
         "patchSetId": 1
