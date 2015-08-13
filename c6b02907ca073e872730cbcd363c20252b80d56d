@@ -16,6 +16,24 @@
       "revId": "c6b02907ca073e872730cbcd363c20252b80d56d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "84ca9137_4b6e65aa",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8173.dtsi",
+        "patchSetId": 28
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1130012
+      },
+      "writtenOn": "2015-08-13T03:41:57Z",
+      "side": 1,
+      "message": "Hi Daniel,\n\nYes, our psci driver doesn\u0027t need this dt node anymore.",
+      "parentUuid": "847531bb_b67986a0",
+      "revId": "c6b02907ca073e872730cbcd363c20252b80d56d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
