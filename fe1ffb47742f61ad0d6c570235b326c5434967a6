@@ -195,6 +195,24 @@
     },
     {
       "key": {
+        "uuid": "c4f6494b_d77c2492",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/instmem/gk20a.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 369,
+      "author": {
+        "id": 1107724
+      },
+      "writtenOn": "2015-08-13T05:46:39Z",
+      "side": 1,
+      "message": "Is dma_mask set for the devices passed to dma_map_page API correctly? If it is not set, bounce buffers get used when  dma_map_page is called.  If the DRAM is present beyond 32-bit, dma_mask need to be set to 34-bit or 64-bit so that phys address \u003e 32-bit don\u0027t use bounce buffers unnecessarily for devices that use IOMMU manually.\nEven though all devices don\u0027t support 34-bit addresses, as IOVA is 32-bit, Devices can work with IOVA mapped to phys addr \u003e32-bit.",
+      "parentUuid": "84ca9137_abb6e9be",
+      "revId": "fe1ffb47742f61ad0d6c570235b326c5434967a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "847531bb_f3a63044",
         "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/instmem/gk20a.c",
         "patchSetId": 1
