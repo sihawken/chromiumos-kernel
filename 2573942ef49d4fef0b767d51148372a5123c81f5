@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "04b861a5_1bc0abc5",
+        "filename": "drivers/leds/leds-lp55xx-common.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 496,
+      "author": {
+        "id": 1000073
+      },
+      "writtenOn": "2015-08-14T17:57:22Z",
+      "side": 1,
+      "message": "Why do you move this block of code down?\nI get the impression it is to call lp55xx_init_led(), but that function is a NOP in the led_current\u003d\u003d0 case.\n\nIt appears to actually be to initialize \"each\" so we can easily set each-\u003echip.  Can\u0027t we just do that before the led_current\u003d\u003d0 check?",
+      "revId": "2573942ef49d4fef0b767d51148372a5123c81f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e4aeed64_ef4151c0",
+        "filename": "drivers/leds/leds-lp55xx-common.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 502,
+      "author": {
+        "id": 1000073
+      },
+      "writtenOn": "2015-08-14T17:57:22Z",
+      "side": 1,
+      "message": "These two lines are adjacent, but are they meaningful?\nWe appear to want to set each-\u003echip even in the led_current\u003d\u003d0 case, but we do not want to num_leds++.\n\nI know you are not changing this code, but understanding it will help understand the change.  How is num_leds used?",
+      "revId": "2573942ef49d4fef0b767d51148372a5123c81f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
