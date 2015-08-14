@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "84ca9137_4e12f318",
+        "filename": "drivers/gpu/drm/mediatek/mediatek_drm_fb.c",
+        "patchSetId": 25
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2015-08-14T11:18:43Z",
+      "side": 1,
+      "message": "It looks like this works, but it took me a while to realise that the cast was actually ok...\n\nSorry, I think the version with the intermediate variable is preferable...",
+      "revId": "fa965431b94617ff8263761de2de3ea08d439e6c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c4c00918_508ff238",
+        "filename": "drivers/gpu/drm/mediatek/mediatek_drm_fb.c",
+        "patchSetId": 25
+      },
+      "lineNbr": 240,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2015-08-14T11:18:43Z",
+      "side": 1,
+      "message": "helper-\u003efbdev",
+      "revId": "fa965431b94617ff8263761de2de3ea08d439e6c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
