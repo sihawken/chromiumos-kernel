@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "64591d73_b4ac4074",
+        "filename": "sound/soc/tegra-alt/tegra210_admaif_alt.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 214,
+      "author": {
+        "id": 1114964
+      },
+      "writtenOn": "2015-08-14T23:12:41Z",
+      "side": 1,
+      "message": "just delete whole #if block",
+      "revId": "5a954a14f87b77c6d1c81a0fd96c5843c5a8ff97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c43e49ec_8c12cfe3",
+        "filename": "sound/soc/tegra-alt/tegra210_admaif_alt.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 806,
+      "author": {
+        "id": 1114964
+      },
+      "writtenOn": "2015-08-14T23:12:41Z",
+      "side": 1,
+      "message": "merge lines. Ditto for other files.",
+      "revId": "5a954a14f87b77c6d1c81a0fd96c5843c5a8ff97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
