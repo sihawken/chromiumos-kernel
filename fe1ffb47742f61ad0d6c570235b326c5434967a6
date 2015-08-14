@@ -355,6 +355,30 @@
     },
     {
       "key": {
+        "uuid": "e4aeed64_da60d57a",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/instmem/gk20a.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 393,
+      "author": {
+        "id": 1107724
+      },
+      "writtenOn": "2015-08-14T20:50:56Z",
+      "side": 1,
+      "message": "dma_map_page() returns dma address, which is get from phys_to_dma(). \n\nThough the dma address returned is same as phys address here, to be technically correct, the right way to pass phys address to iommu_map would be to pass it as dma_to_phys(node-\u003epage_addrs[]).",
+      "parentUuid": "e4aeed64_5a6e25aa",
+      "range": {
+        "startLine": 393,
+        "startChar": 0,
+        "endLine": 393,
+        "endChar": 60
+      },
+      "revId": "fe1ffb47742f61ad0d6c570235b326c5434967a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e4298d86_c2b9f2b0",
         "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/instmem/gk20a.c",
         "patchSetId": 1
