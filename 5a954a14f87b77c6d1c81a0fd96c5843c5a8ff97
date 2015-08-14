@@ -33,6 +33,29 @@
       "revId": "5a954a14f87b77c6d1c81a0fd96c5843c5a8ff97",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e4434d7f_e59285da",
+        "filename": "sound/soc/tegra-alt/tegra210_i2s_alt.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 284,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-08-14T23:20:34Z",
+      "side": 1,
+      "message": "Unrelated change?  Also if this block is dead, just remove it for now.",
+      "range": {
+        "startLine": 284,
+        "startChar": 0,
+        "endLine": 284,
+        "endChar": 0
+      },
+      "revId": "5a954a14f87b77c6d1c81a0fd96c5843c5a8ff97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
