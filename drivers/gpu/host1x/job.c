@@ -180,6 +180,7 @@ static int do_waitchks(struct host1x_job *job, struct host1x *host,
 static unsigned int pin_job(struct host1x_job *job)
 {
 	unsigned int i;
+	int ret;
 
 	job->num_unpins = 0;
 
@@ -192,8 +193,8 @@ static unsigned int pin_job(struct host1x_job *job)
 		if (!reloc->target.bo)
 			goto unpin;
 
-		phys_addr = host1x_bo_pin(reloc->target.bo, &sgt);
-		if (!phys_addr)
+		ret = host1x_bo_pin(reloc->target.bo, &sgt, &phys_addr);
+		if (ret < 0)
 			goto unpin;
 
 		job->addr_phys[job->num_unpins] = phys_addr;
@@ -211,8 +212,8 @@ static unsigned int pin_job(struct host1x_job *job)
 		if (!g->bo)
 			goto unpin;
 
-		phys_addr = host1x_bo_pin(g->bo, &sgt);
-		if (!phys_addr)
+		ret = host1x_bo_pin(g->bo, &sgt, &phys_addr);
+		if (ret < 0)
 			goto unpin;
 
 		job->addr_phys[job->num_unpins] = phys_addr;
