@@ -33,6 +33,41 @@
       "revId": "2573942ef49d4fef0b767d51148372a5123c81f5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "04b861a5_dbbf7315",
+        "filename": "drivers/leds/leds-lp55xx-common.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 502,
+      "author": {
+        "id": 1000073
+      },
+      "writtenOn": "2015-08-14T18:21:04Z",
+      "side": 1,
+      "message": "It looks like num_leds is only used in lp55xx_unregister_leds().\nAnd it needs to access the whole lp55xx_led array.  That is, the last led in the array may have a non-zero led_current, but if previous leds have led_current\u003d\u003d0, the unregister_leds loop will not reach the last led.\nSo num_leds should be incremented even in the led_current\u003d\u003d0 case.\n\nNext question: what is led_current\u003d\u003d0 supposed to imply?  A nonstuffed LED?",
+      "parentUuid": "e4aeed64_ef4151c0",
+      "revId": "2573942ef49d4fef0b767d51148372a5123c81f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c4a9e95f_d94463d3",
+        "filename": "drivers/leds/leds-lp55xx-common.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 524,
+      "author": {
+        "id": 1000073
+      },
+      "writtenOn": "2015-08-14T18:21:04Z",
+      "side": 1,
+      "message": "It looks to me like we should put the \"if (each-\u003eled_current\u003d\u003d0) continue;\" check here to conditionally unregister and flush.\n\nNo, that is not right.  each-\u003eled_current changes over time.  chip-\u003epdata-\u003eled_config[i].led_current.\nThis is less attractive but more correct.",
+      "revId": "2573942ef49d4fef0b767d51148372a5123c81f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
