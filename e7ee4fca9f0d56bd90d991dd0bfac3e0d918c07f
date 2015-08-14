@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e4434d7f_45a1b97e",
+        "filename": "sound/soc/tegra-alt/tegra210_i2s_alt.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 284,
+      "author": {
+        "id": 1114964
+      },
+      "writtenOn": "2015-08-14T23:12:41Z",
+      "side": 1,
+      "message": "unneeded change",
+      "revId": "e7ee4fca9f0d56bd90d991dd0bfac3e0d918c07f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
