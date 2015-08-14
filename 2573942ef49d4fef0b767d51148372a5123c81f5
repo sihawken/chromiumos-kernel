@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "e4434d7f_b318ca01",
+        "filename": "drivers/leds/leds-lp55xx-common.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 496,
+      "author": {
+        "id": 1127930
+      },
+      "writtenOn": "2015-08-14T21:51:48Z",
+      "side": 1,
+      "message": "Have removed the each initialization outside if. Also not incrementing the num_leds would have caused a hidden bug (because we rarely unload the driver). I have fixed that too. num_leds is used just as counter. Its initialized in register and used to control the number of iterations in unregister. It\u0027s also not used in any of the other dependent drivers (lp5521, lp5523, lp8501 and lp5562).",
+      "parentUuid": "04b861a5_1bc0abc5",
+      "revId": "2573942ef49d4fef0b767d51148372a5123c81f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e4aeed64_ef4151c0",
         "filename": "drivers/leds/leds-lp55xx-common.c",
         "patchSetId": 1
@@ -54,6 +72,24 @@
     },
     {
       "key": {
+        "uuid": "243ac5f6_d450dc2c",
+        "filename": "drivers/leds/leds-lp55xx-common.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 502,
+      "author": {
+        "id": 1127930
+      },
+      "writtenOn": "2015-08-14T21:51:48Z",
+      "side": 1,
+      "message": "You are right about the bug. Fixed it.\n\nYes. led_current \u003d 0 means a non-stuffer LED. More info Documentation/leds/leds-lp55xx.txt",
+      "parentUuid": "04b861a5_dbbf7315",
+      "revId": "2573942ef49d4fef0b767d51148372a5123c81f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c4a9e95f_d94463d3",
         "filename": "drivers/leds/leds-lp55xx-common.c",
         "patchSetId": 1
@@ -65,6 +101,24 @@
       "writtenOn": "2015-08-14T18:21:04Z",
       "side": 1,
       "message": "It looks to me like we should put the \"if (each-\u003eled_current\u003d\u003d0) continue;\" check here to conditionally unregister and flush.\n\nNo, that is not right.  each-\u003eled_current changes over time.  chip-\u003epdata-\u003eled_config[i].led_current.\nThis is less attractive but more correct.",
+      "revId": "2573942ef49d4fef0b767d51148372a5123c81f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8448d1a1_8aa63396",
+        "filename": "drivers/leds/leds-lp55xx-common.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 524,
+      "author": {
+        "id": 1127930
+      },
+      "writtenOn": "2015-08-14T21:51:48Z",
+      "side": 1,
+      "message": "Added",
+      "parentUuid": "c4a9e95f_d94463d3",
       "revId": "2573942ef49d4fef0b767d51148372a5123c81f5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
