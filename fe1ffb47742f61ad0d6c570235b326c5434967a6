@@ -403,6 +403,30 @@
     },
     {
       "key": {
+        "uuid": "8448d1a1_7020f6a1",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/instmem/gk20a.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 393,
+      "author": {
+        "id": 1107724
+      },
+      "writtenOn": "2015-08-15T06:53:48Z",
+      "side": 1,
+      "message": "CPU phys address is represented by phys_addr_t. \nDevice phys address is represented by dma_addr_t.\n\ndma_map_page is returning dma_addr_t type.\niommu_map_page is taking phys_addr_t type. \npassing dma_addr_t as phys_addr_t to iommu_map_page is not right way.\n\nif CPU phys address need to be converted to device phys address, before it is mapped to iova passed, iommu_map_page should take care of it.",
+      "parentUuid": "04d9413e_bfc0b774",
+      "range": {
+        "startLine": 393,
+        "startChar": 0,
+        "endLine": 393,
+        "endChar": 60
+      },
+      "revId": "fe1ffb47742f61ad0d6c570235b326c5434967a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e4298d86_c2b9f2b0",
         "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/instmem/gk20a.c",
         "patchSetId": 1
