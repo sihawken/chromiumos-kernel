@@ -34,6 +34,7 @@
 #include <bcmsdbus.h>	/* bcmsdh to/from specific controller APIs */
 #include <sdiovar.h>	/* ioctl/iovars */
 
+#include <linux/debugfs.h>
 #include <linux/mmc/core.h>
 #include <linux/mmc/host.h>
 #include <linux/mmc/card.h>
@@ -92,6 +93,46 @@ DHD_PM_RESUME_WAIT_INIT(sdioh_request_buffer_wait);
 
 int sdioh_sdmmc_card_regread(sdioh_info_t *sd, int func, uint32 regaddr, int regsize, uint32 *data);
 
+static bool sdio_broken;
+static void *orig_cardp;
+
+static bool valid_kptr(void *p)
+{
+	return ((unsigned long)p & 0xffffffff00000000) == 0xffffffc000000000;
+}
+
+static void printhex(const char *name, void *p, int len)
+{
+	if (!valid_kptr(p)) {
+		pr_info("can't dump %s @ %p\n", name, p);
+		return;
+	}
+	pr_info("XXX dumping %s @ %p:\n", name, p);
+	print_hex_dump_bytes("", DUMP_PREFIX_ADDRESS, p - 0x40, len + 0x80);
+}
+
+static int break_sdio_open(struct inode *inode, struct file *file)
+{
+	sdio_broken = true;
+	return -EINVAL;
+}
+
+static const struct file_operations break_sdio_fops = {
+	.open = break_sdio_open,
+};
+
+static int create_dbg_file(void)
+{
+	static bool done;
+
+	if (done)
+		return 0;
+	WARN_ON(debugfs_create_file("break_sdio", S_IWUSR, NULL, NULL,
+				    &break_sdio_fops) == NULL);
+	done = true;
+	return 0;
+}
+
 static int
 sdioh_sdmmc_card_enablefuncs(sdioh_info_t *sd)
 {
@@ -139,6 +180,8 @@ sdioh_attach(osl_t *osh, struct sdio_func *func)
 
 	sd_trace(("%s\n", __FUNCTION__));
 
+	create_dbg_file();
+
 	if (func == NULL) {
 		sd_err(("%s: sdio function device is NULL\n", __FUNCTION__));
 		return NULL;
@@ -155,6 +198,10 @@ sdioh_attach(osl_t *osh, struct sdio_func *func)
 	sd->func[0] = &sd->fake_func0;
 	sd->func[1] = func->card->sdio_func[0];
 	sd->func[2] = func->card->sdio_func[1];
+
+	orig_cardp = sd->func[2]->card;
+	printhex("orig_cardp", orig_cardp, sizeof(struct mmc_card));
+
 	sd->num_funcs = 2;
 	sd->sd_blockmode = TRUE;
 	sd->use_client_ints = TRUE;
@@ -1088,6 +1135,21 @@ sdioh_buffer_tofrom_bus(sdioh_info_t *sd, uint fix_inc, uint write, uint func,
 	 * For reads, the alignment is doen in sdioh_request_buffer.
 	 *
 	 */
+
+	if (sdio_broken)
+		sd->func[func]->card = (void *)0x123456789;
+	if (valid_kptr(sd->func[func]) &&
+	    !valid_kptr(sd->func[func]->card)) {
+		pr_info("original sd->func[2]->card: %p\n", orig_cardp);
+		pr_info("func: %d\n", func);
+		printhex("sd->sg_list", &sd->sg_list, sizeof(sd->sg_list) +
+						      sizeof(sd->fake_func0) +
+						      sizeof(sd->func));
+		printhex("sd->func[func]", sd->func[func],
+			 sizeof(struct sdio_func));
+
+	}
+
 	sdio_claim_host(sd->func[func]);
 
 	if ((write) && (!fifo))
