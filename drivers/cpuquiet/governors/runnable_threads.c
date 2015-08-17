@@ -188,9 +188,9 @@ static void runnables_work_func(struct work_struct *work)
 		return;
 
 	if (action > 0)
-		cpuquiet_wake_cpu(cpu, false);
+		cpuquiet_wake_cpu(cpu);
 	if (action < 0)
-		cpuquiet_quiesce_cpu(cpu, false);
+		cpuquiet_quiesce_cpu(cpu);
 }
 
 #ifdef CONFIG_CPU_QUIET_STATS

@@ -62,7 +62,7 @@ static void update_status(void)
 	if (cpumask_equal(&cpu_busy_mask, cpu_online_mask)) {
 		cpu = cpumask_next_zero(-1, cpu_online_mask);
 		if (cpu_possible(cpu))
-			cpuquiet_wake_cpu(cpu, true);
+			cpuquiet_wake_cpu(cpu);
 	}
 
 	if (cpus_weight(cpu_idle_mask) > 1) {
@@ -70,7 +70,7 @@ static void update_status(void)
 		cpu_clear(cpu, cpu_idle_mask);
 
 		for_each_cpu(cpu, &cpu_idle_mask)
-			cpuquiet_quiesce_cpu(cpu, true);
+			cpuquiet_quiesce_cpu(cpu);
 	}
 
 	if (!cpumask_empty(&cpu_busy_mask))

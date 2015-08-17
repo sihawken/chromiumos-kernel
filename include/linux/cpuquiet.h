@@ -62,21 +62,19 @@ extern void cpuquiet_unregister_governor(struct cpuquiet_governor *gov);
  * cpuquiet_wake_quiesce_cpu - brings cpu up/down and collects stats
  *
  * @cpunumber: number of cpu to bring up/down
- * @sync: whether or not we are collecting hotplug overhead
  * @up: whether we want to bring the cpu up or down
  *
  * Returns 0 on success, an error otherwise
  */
-extern int cpuquiet_wake_quiesce_cpu(unsigned int cpunumber, bool sync,
-								bool up);
+extern int cpuquiet_wake_quiesce_cpu(unsigned int cpunumber, bool up);
 
-static inline int cpuquiet_quiesce_cpu(unsigned int cpunumber, bool sync)
+static inline int cpuquiet_quiesce_cpu(unsigned int cpunumber)
 {
-	return cpuquiet_wake_quiesce_cpu(cpunumber, sync, false);
+	return cpuquiet_wake_quiesce_cpu(cpunumber, false);
 }
-static inline int cpuquiet_wake_cpu(unsigned int cpunumber, bool sync)
+static inline int cpuquiet_wake_cpu(unsigned int cpunumber)
 {
-	return cpuquiet_wake_quiesce_cpu(cpunumber, sync, true);
+	return cpuquiet_wake_quiesce_cpu(cpunumber, true);
 }
 
 #ifdef CONFIG_CPU_QUIET_STATS

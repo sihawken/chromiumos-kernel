@@ -29,6 +29,8 @@
 
 #define DEFAULT_HOTPLUG_TIMEOUT_MS	100
 
+DEFINE_MUTEX(cpuquiet_lock);
+
 static DEFINE_MUTEX(cpuquiet_cpu_lock);
 
 static struct workqueue_struct *cpuquiet_wq;
@@ -70,6 +72,7 @@ static int update_core_config(unsigned int cpunumber, bool up)
 	return 0;
 }
 
+#ifdef CONFIG_CPU_QUIET_STATS
 static int cpu_in_wanted_state(unsigned int cpunumber, bool up)
 {
 	if (up)
@@ -77,28 +80,29 @@ static int cpu_in_wanted_state(unsigned int cpunumber, bool up)
 	else
 		return !cpu_online(cpunumber);
 }
+#endif
 
 /**
  * cpuquiet_cpu_up_down - brings cpu up/down
  *
  * @cpunumber: number of cpu to bring up/down
- * @sync: whether or not we are collecting hotplug overhead
  * @up: whether we want to bring the cpu up or down
  *
  * Returns 0 on success, ETIMEDOUT on timeout (or other error)
  */
-static int cpuquiet_cpu_up_down(unsigned int cpunumber, bool sync, bool up)
+static int cpuquiet_cpu_up_down(unsigned int cpunumber, bool up)
 {
-	unsigned long timeout = msecs_to_jiffies(hotplug_timeout);
 	int err = 0;
 
 	err = update_core_config(cpunumber, up);
-	if (err || !sync)
+	if (err)
 		return err;
 
+#ifdef CONFIG_CPU_QUIET_STATS
 	err = wait_event_interruptible_timeout(wait_cpu,
 					cpu_in_wanted_state(cpunumber, up),
-					timeout);
+					msec_to_jiffies(hotplug_timeout));
+#endif
 
 	if (err < 0)
 		return err;
@@ -108,7 +112,7 @@ static int cpuquiet_cpu_up_down(unsigned int cpunumber, bool sync, bool up)
 		return -ETIMEDOUT;
 }
 
-int cpuquiet_wake_quiesce_cpu(unsigned int cpunumber, bool sync, bool up)
+int cpuquiet_wake_quiesce_cpu(unsigned int cpunumber, bool up)
 {
 	int err = -EPERM;
 	ktime_t before, after;
@@ -117,11 +121,11 @@ int cpuquiet_wake_quiesce_cpu(unsigned int cpunumber, bool sync, bool up)
 	mutex_lock(&cpuquiet_lock);
 
 	/*
-	 * If sync is false, we will not be collecting hotplug overhead
-	 * and this value should be ignored.
+	 * If CONFIG_CPU_QUIET_STATS is false, we will not be collecting
+	 * hotplug overhead and this value should be ignored.
 	 */
 	before = ktime_get();
-	err = cpuquiet_cpu_up_down(cpunumber, sync, up);
+	err = cpuquiet_cpu_up_down(cpunumber, up);
 	after = ktime_get();
 	delta = (u64) ktime_to_us(ktime_sub(after, before));
 

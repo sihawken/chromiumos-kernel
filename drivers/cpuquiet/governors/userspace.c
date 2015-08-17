@@ -25,9 +25,9 @@ static int governor_set(unsigned int cpu, bool active)
 	int err;
 
 	if (active)
-		err = cpuquiet_wake_cpu(cpu, true);
+		err = cpuquiet_wake_cpu(cpu);
 	else
-		err = cpuquiet_quiesce_cpu(cpu, true);
+		err = cpuquiet_quiesce_cpu(cpu);
 
 	return err;
 }
