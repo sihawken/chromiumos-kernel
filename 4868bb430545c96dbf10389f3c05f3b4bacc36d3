@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e48d0d46_77bbc22b",
+        "filename": "drivers/gpu/drm/nouveau/nouveau_bo.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 222,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-08-17T12:13:26Z",
+      "side": 1,
+      "message": "Unrelated to your patch, but this is actually interesting. Shouldn\u0027t it also check the alignment? Are all mappings bigger than 256KiB rounded to a multiple of large page?",
+      "revId": "4868bb430545c96dbf10389f3c05f3b4bacc36d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "649afd79_32cf9059",
+        "filename": "drivers/gpu/drm/nouveau/nouveau_bo.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 1721,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-08-17T12:13:26Z",
+      "side": 1,
+      "message": "If I\u0027m not blind, exactly the same thing is happening in both branches of this if clause. Should the conditions be merged with || into a single if-then? It would also eliminate the need for this helper function.",
+      "revId": "4868bb430545c96dbf10389f3c05f3b4bacc36d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
