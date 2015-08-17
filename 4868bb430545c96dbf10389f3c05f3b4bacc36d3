@@ -55,6 +55,24 @@
     },
     {
       "key": {
+        "uuid": "c4dac934_e0fffc9a",
+        "filename": "drivers/gpu/drm/nouveau/nouveau_bo.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 222,
+      "author": {
+        "id": 1128402
+      },
+      "writtenOn": "2015-08-17T13:03:19Z",
+      "side": 1,
+      "message": "We only use large page for compression, and the buffer is aligned to large page size. Padding might complicate the code and have no benefit.",
+      "parentUuid": "c4880939_adacfd73",
+      "revId": "4868bb430545c96dbf10389f3c05f3b4bacc36d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "649afd79_32cf9059",
         "filename": "drivers/gpu/drm/nouveau/nouveau_bo.c",
         "patchSetId": 14
