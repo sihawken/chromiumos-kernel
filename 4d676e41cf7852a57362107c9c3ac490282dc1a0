@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "cd7bcaab_fec915ce",
+        "filename": "sound/soc/codecs/mtk-hdmi.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2015-08-17T08:37:25Z",
+      "side": 1,
+      "message": "\"not supported\"",
+      "revId": "4d676e41cf7852a57362107c9c3ac490282dc1a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8d7552bb_b9ddf7db",
+        "filename": "sound/soc/codecs/mtk-hdmi.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2015-08-17T08:37:25Z",
+      "side": 1,
+      "message": "\"not supported\"",
+      "revId": "4d676e41cf7852a57362107c9c3ac490282dc1a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0ddfa2f3_9228fa0d",
+        "filename": "sound/soc/codecs/mtk-hdmi.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 293,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2015-08-17T08:37:25Z",
+      "side": 1,
+      "message": "Remove empty line.",
+      "revId": "4d676e41cf7852a57362107c9c3ac490282dc1a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
