@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "c4880939_8daf4168",
+        "filename": "drivers/gpu/drm/nouveau/nouveau_bo.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 222,
+      "author": {
+        "id": 1128402
+      },
+      "writtenOn": "2015-08-17T12:25:42Z",
+      "side": 1,
+      "message": "Sorry that I don\u0027t know why dGPU has this limitation either.",
+      "parentUuid": "e48d0d46_77bbc22b",
+      "revId": "4868bb430545c96dbf10389f3c05f3b4bacc36d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "649afd79_32cf9059",
         "filename": "drivers/gpu/drm/nouveau/nouveau_bo.c",
         "patchSetId": 14
@@ -30,6 +48,24 @@
       "writtenOn": "2015-08-17T12:13:26Z",
       "side": 1,
       "message": "If I\u0027m not blind, exactly the same thing is happening in both branches of this if clause. Should the conditions be merged with || into a single if-then? It would also eliminate the need for this helper function.",
+      "revId": "4868bb430545c96dbf10389f3c05f3b4bacc36d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "44b899d4_39cf6f59",
+        "filename": "drivers/gpu/drm/nouveau/nouveau_bo.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 1721,
+      "author": {
+        "id": 1128402
+      },
+      "writtenOn": "2015-08-17T12:25:42Z",
+      "side": 1,
+      "message": "I just don\u0027t want to have an extremely long if() here. Maybe I should add a helper, e.g. nouveau_bo_vma_mappable(), here?",
+      "parentUuid": "649afd79_32cf9059",
       "revId": "4868bb430545c96dbf10389f3c05f3b4bacc36d3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
