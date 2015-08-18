@@ -22,6 +22,30 @@
       "revId": "eb21d7978f65fb77188961c782e457425f111bf1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "243ac5f6_0ad5fc5f",
+        "filename": "arch/arm64/boot/dts/tegra/tegra210-smaug.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 907,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2015-08-18T05:48:53Z",
+      "side": 1,
+      "message": "Not at this time, because nvidia,pmc-wakeup attribute only gets handled when a driver gets bound to a device, and currently Broadcom DHD driver does not actually bind to this device.",
+      "parentUuid": "243ac5f6_a7fd29e2",
+      "range": {
+        "startLine": 906,
+        "startChar": 1,
+        "endLine": 907,
+        "endChar": 47
+      },
+      "revId": "eb21d7978f65fb77188961c782e457425f111bf1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
