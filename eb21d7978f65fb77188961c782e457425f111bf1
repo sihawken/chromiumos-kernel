@@ -70,6 +70,30 @@
       "revId": "eb21d7978f65fb77188961c782e457425f111bf1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c471e91c_399a17c6",
+        "filename": "arch/arm64/boot/dts/tegra/tegra210-smaug.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 907,
+      "author": {
+        "id": 1111839
+      },
+      "writtenOn": "2015-08-18T18:07:32Z",
+      "side": 1,
+      "message": "I meant bt_bcm4354 but not wifi_bcm4354.",
+      "parentUuid": "243ac5f6_0ad5fc5f",
+      "range": {
+        "startLine": 906,
+        "startChar": 1,
+        "endLine": 907,
+        "endChar": 47
+      },
+      "revId": "eb21d7978f65fb77188961c782e457425f111bf1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
