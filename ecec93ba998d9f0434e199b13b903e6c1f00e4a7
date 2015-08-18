@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a4a8755c_358faf88",
+        "filename": "include/linux/cpuquiet.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-08-18T00:20:13Z",
+      "side": 0,
+      "message": "nit: unrelated change",
+      "revId": "ecec93ba998d9f0434e199b13b903e6c1f00e4a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
