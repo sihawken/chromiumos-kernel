@@ -46,6 +46,30 @@
       "revId": "eb21d7978f65fb77188961c782e457425f111bf1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c4a9e95f_bd3e2a3f",
+        "filename": "arch/arm64/boot/dts/tegra/tegra210-smaug.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 907,
+      "author": {
+        "id": 1124799
+      },
+      "writtenOn": "2015-08-18T15:36:54Z",
+      "side": 1,
+      "message": "@Dmitry, I was under impression that this is related to BT, not Wifi (dhd driver). And BT is not using SDIO.",
+      "parentUuid": "243ac5f6_0ad5fc5f",
+      "range": {
+        "startLine": 906,
+        "startChar": 1,
+        "endLine": 907,
+        "endChar": 47
+      },
+      "revId": "eb21d7978f65fb77188961c782e457425f111bf1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
