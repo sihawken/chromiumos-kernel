@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e48d0d46_3d303b21",
+        "filename": "drivers/media/v4l2-core/v4l2-event.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 315,
+      "author": {
+        "id": 1001027
+      },
+      "writtenOn": "2015-08-18T07:46:05Z",
+      "side": 1,
+      "message": "This function is not in the original patch. Is it required?",
+      "revId": "a3636bb4e4c441e28aa7fac6c8a2597dd729a355",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
