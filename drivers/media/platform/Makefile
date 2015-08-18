@@ -51,4 +51,6 @@ obj-y	+= omap/
 
 obj-$(CONFIG_ARCH_MEDIATEK)		+= mediatek/
 
+obj-$(CONFIG_VIDEO_MEDIATEK_IMAGE_PROCESSOR) += mt81xx-image-proc/
+
 ccflags-y += -I$(srctree)/drivers/media/i2c
