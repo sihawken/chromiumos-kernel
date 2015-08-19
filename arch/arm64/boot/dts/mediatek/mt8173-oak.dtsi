@@ -38,7 +38,7 @@
 		default-brightness-level = <9>;
 		power-supply = <&bl_fixed_reg>;
 		enable-gpios = <&pio 95 GPIO_ACTIVE_HIGH>;
-
+		regulator-delay-us = <1000>;
 		pinctrl-names = "default";
 		pinctrl-0 = <&disp_pwm0_pins>;
 		status = "okay";

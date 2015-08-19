@@ -31,6 +31,7 @@ struct pwm_bl_data {
 	unsigned int		period;
 	unsigned int		lth_brightness;
 	unsigned int		*levels;
+	unsigned int		regulator_delay;
 	unsigned int		pwm_delay;
 	bool			enabled;
 	struct regulator	*power_supply;
@@ -54,6 +55,9 @@ static void pwm_backlight_power_on(struct pwm_bl_data *pb, int brightness)
 	err = regulator_enable(pb->power_supply);
 	if (err < 0)
 		dev_err(pb->dev, "failed to enable power supply\n");
+
+	if (pb->regulator_delay)
+		usleep_range(pb->regulator_delay, pb->regulator_delay + 2000);
 
 	pwm_enable(pb->pwm);
 
@@ -79,6 +83,9 @@ static void pwm_backlight_power_off(struct pwm_bl_data *pb)
 
 	pwm_config(pb->pwm, 0, pb->period);
 	pwm_disable(pb->pwm);
+
+	if (pb->regulator_delay)
+		usleep_range(pb->regulator_delay, pb->regulator_delay + 2000);
 
 	regulator_disable(pb->power_supply);
 	pb->enabled = false;
@@ -249,6 +256,8 @@ static int pwm_backlight_probe(struct platform_device *pdev)
 	pb->dev = &pdev->dev;
 	pb->enabled = false;
 
+	of_property_read_u32(pdev->dev.of_node, "regulator-delay-us",
+			     &pb->regulator_delay);
 	of_property_read_u32(pdev->dev.of_node, "pwm-delay-us", &pb->pwm_delay);
 
 	pb->enable_gpio = devm_gpiod_get_optional(&pdev->dev, "enable");
@@ -274,7 +283,7 @@ static int pwm_backlight_probe(struct platform_device *pdev)
 	}
 
 	if (pb->enable_gpio)
-		gpiod_direction_output(pb->enable_gpio, 1);
+		gpiod_direction_output(pb->enable_gpio, 0);
 
 	pb->power_supply = devm_regulator_get(&pdev->dev, "power");
 	if (IS_ERR(pb->power_supply)) {
