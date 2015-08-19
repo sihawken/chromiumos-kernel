@@ -51,6 +51,8 @@
 		regulator-max-microvolt = <1800000>;
 		enable-active-high;
 		gpio = <&pio 29 0>;
+		pinctrl-names = "default";
+		pinctrl-0 = <&bl_fixed_pins>;
 	};
 
 	chosen {
@@ -371,10 +373,17 @@
 		};
 	};
 
+	bl_fixed_pins: bl_fixed_pins {
+		pins1 {
+			pinmux = <MT8173_PIN_29_UCTS2__FUNC_GPIO29>;
+			output-low;
+		};
+	};
+
 	disp_pwm0_pins: disp_pwm0_pins {
 		pins1 {
 			pinmux = <MT8173_PIN_87_DISP_PWM0__FUNC_DISP_PWM0>;
-			bias-pull-up;
+			output-low;
 		};
 	};
 
