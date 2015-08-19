@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "84929164_ee8fdfff",
+        "filename": "drivers/gpu/drm/mediatek/mediatek_drm_dsi.c",
+        "patchSetId": 40
+      },
+      "lineNbr": 1116,
+      "author": {
+        "id": 1130236
+      },
+      "writtenOn": "2015-08-19T13:40:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "24af2591_5b35f78f",
+      "revId": "4b5db7641ea77d77d2c1b4ced499558b478d0ef5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "649afd79_35f85a70",
         "filename": "drivers/gpu/drm/mediatek/mediatek_drm_dsi.h",
         "patchSetId": 40
@@ -30,6 +48,24 @@
       "writtenOn": "2015-08-19T11:39:37Z",
       "side": 1,
       "message": "Does it really need to be u64? I only see small numbers being put in that variable...",
+      "revId": "4b5db7641ea77d77d2c1b4ced499558b478d0ef5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e4ab4d9c_be1a1973",
+        "filename": "drivers/gpu/drm/mediatek/mediatek_drm_dsi.h",
+        "patchSetId": 40
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1130236
+      },
+      "writtenOn": "2015-08-19T13:40:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "649afd79_35f85a70",
       "revId": "4b5db7641ea77d77d2c1b4ced499558b478d0ef5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
