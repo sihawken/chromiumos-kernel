@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "24af2591_db0f47e9",
+        "filename": "drivers/gpu/drm/mediatek/mediatek_drm_dsi.c",
+        "patchSetId": 34
+      },
+      "lineNbr": 353,
+      "author": {
+        "id": 1130236
+      },
+      "writtenOn": "2015-08-19T11:28:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e480adc6_3907ab28",
+      "revId": "05e312095d9c5b9eebc18c68f496cd337f45e3da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "84ca9137_8ef69b50",
         "filename": "drivers/gpu/drm/mediatek/mediatek_drm_dsi.c",
         "patchSetId": 34
@@ -30,6 +48,24 @@
       "writtenOn": "2015-08-14T10:44:40Z",
       "side": 1,
       "message": "You can set this in one line:\ntimcon0 \u003d 8 \u003c\u003c 24 | 0xa \u003c\u003c 16 | 0x6 \u003c\u003c 8 | lpx.\n\nSo can many of the statements below (as long as it does not become too long, then, sure, keep multiple lines where it makes sense)",
+      "revId": "05e312095d9c5b9eebc18c68f496cd337f45e3da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e4dfcd21_814c7c1a",
+        "filename": "drivers/gpu/drm/mediatek/mediatek_drm_dsi.c",
+        "patchSetId": 34
+      },
+      "lineNbr": 452,
+      "author": {
+        "id": 1130236
+      },
+      "writtenOn": "2015-08-19T11:28:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "84ca9137_8ef69b50",
       "revId": "05e312095d9c5b9eebc18c68f496cd337f45e3da",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "84929164_aeacf773",
+        "filename": "drivers/gpu/drm/mediatek/mediatek_drm_dsi.c",
+        "patchSetId": 34
+      },
+      "lineNbr": 461,
+      "author": {
+        "id": 1130236
+      },
+      "writtenOn": "2015-08-19T11:28:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e480adc6_f9085334",
+      "revId": "05e312095d9c5b9eebc18c68f496cd337f45e3da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e4c50d25_f1086234",
         "filename": "drivers/gpu/drm/mediatek/mediatek_drm_dsi.c",
         "patchSetId": 34
@@ -70,6 +124,24 @@
     },
     {
       "key": {
+        "uuid": "649afd79_f5c41238",
+        "filename": "drivers/gpu/drm/mediatek/mediatek_drm_dsi.c",
+        "patchSetId": 34
+      },
+      "lineNbr": 567,
+      "author": {
+        "id": 1130236
+      },
+      "writtenOn": "2015-08-19T11:28:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e4c50d25_f1086234",
+      "revId": "05e312095d9c5b9eebc18c68f496cd337f45e3da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "24dc85fc_3656e0d9",
         "filename": "drivers/gpu/drm/mediatek/mediatek_drm_dsi.c",
         "patchSetId": 34
@@ -81,6 +153,24 @@
       "writtenOn": "2015-08-14T10:44:40Z",
       "side": 1,
       "message": "I don\u0027t think you need this test. You\u0027re it very, very, big trouble if this happens anyway, so you might as well panic...",
+      "revId": "05e312095d9c5b9eebc18c68f496cd337f45e3da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e4dfcd21_a1609879",
+        "filename": "drivers/gpu/drm/mediatek/mediatek_drm_dsi.c",
+        "patchSetId": 34
+      },
+      "lineNbr": 1117,
+      "author": {
+        "id": 1130236
+      },
+      "writtenOn": "2015-08-19T11:28:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "24dc85fc_3656e0d9",
       "revId": "05e312095d9c5b9eebc18c68f496cd337f45e3da",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
