@@ -94,6 +94,30 @@
       "revId": "eb21d7978f65fb77188961c782e457425f111bf1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "04806112_d38f17b2",
+        "filename": "arch/arm64/boot/dts/tegra/tegra210-smaug.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 907,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2015-08-19T00:31:12Z",
+      "side": 1,
+      "message": "We have similar change for BT, but this one is for WiFi.",
+      "parentUuid": "c4a9e95f_bd3e2a3f",
+      "range": {
+        "startLine": 906,
+        "startChar": 1,
+        "endLine": 907,
+        "endChar": 47
+      },
+      "revId": "eb21d7978f65fb77188961c782e457425f111bf1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
