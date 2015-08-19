@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "243ac5f6_6cb66079",
+        "filename": "security/tlk_driver/ote_comms.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 344,
+      "author": {
+        "id": 1130017
+      },
+      "writtenOn": "2015-08-19T22:08:00Z",
+      "side": 1,
+      "message": "\"tlk_generic_smc\" is no longer present in HEAD version. This function handles everything now.",
+      "parentUuid": "87c9b39e_ed690971",
+      "revId": "f61ff949392edf20281abe174cbdfb93b84bb651",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "47e97bf9_c0d16841",
         "filename": "security/tlk_driver/ote_comms.c",
         "patchSetId": 2
@@ -30,6 +48,24 @@
       "writtenOn": "2015-08-10T23:58:14Z",
       "side": 1,
       "message": "Magic value that should be replaced with an enum, same as below.",
+      "revId": "f61ff949392edf20281abe174cbdfb93b84bb651",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e4434d7f_2961d87c",
+        "filename": "security/tlk_driver/ote_comms.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 354,
+      "author": {
+        "id": 1130017
+      },
+      "writtenOn": "2015-08-19T22:08:00Z",
+      "side": 1,
+      "message": "Already fixed in HEAD.",
+      "parentUuid": "47e97bf9_c0d16841",
       "revId": "f61ff949392edf20281abe174cbdfb93b84bb651",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "c4a9e95f_628d6684",
+        "filename": "security/tlk_driver/ote_comms.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 357,
+      "author": {
+        "id": 1130017
+      },
+      "writtenOn": "2015-08-19T22:08:00Z",
+      "side": 1,
+      "message": "Already fixed in the HEAD version.\nYou can see the call for ote_print_logs at the end of this function in HEAD version.",
+      "parentUuid": "c7cf2b9d_49c9114e",
+      "revId": "f61ff949392edf20281abe174cbdfb93b84bb651",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e7d42f30_9034ece2",
         "filename": "security/tlk_driver/ote_comms.c",
         "patchSetId": 2
@@ -64,6 +118,24 @@
       "writtenOn": "2015-08-10T23:58:14Z",
       "side": 1,
       "message": "work_on_cpu shouldn\u0027t be called while holding smc_lock -- how about if CPU0 is blocked on smc_locK?",
+      "revId": "f61ff949392edf20281abe174cbdfb93b84bb651",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "64591d73_65e77f20",
+        "filename": "security/tlk_driver/ote_comms.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 389,
+      "author": {
+        "id": 1130017
+      },
+      "writtenOn": "2015-08-19T22:08:00Z",
+      "side": 1,
+      "message": "I don\u0027t think we ever enter into this situation.\nWe don\u0027t reach this point if SMC lock is already occupied by some one else.",
+      "parentUuid": "e7d42f30_9034ece2",
       "revId": "f61ff949392edf20281abe174cbdfb93b84bb651",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
