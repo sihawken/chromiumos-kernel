@@ -16,6 +16,24 @@
       "revId": "d629507843e2334b80247ffe3d938735dbeacbe6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a4fb1585_41109608",
+        "filename": "security/tlk_driver/ote_device.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1130017
+      },
+      "writtenOn": "2015-08-19T06:49:05Z",
+      "side": 1,
+      "message": "These buffers need to be freed incase of error. I will do that.  Thanks for pointing this out.",
+      "parentUuid": "0a3068cc_e7186207",
+      "revId": "d629507843e2334b80247ffe3d938735dbeacbe6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
