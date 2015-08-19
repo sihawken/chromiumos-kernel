@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "24af2591_5b35f78f",
+        "filename": "drivers/gpu/drm/mediatek/mediatek_drm_dsi.c",
+        "patchSetId": 40
+      },
+      "lineNbr": 1116,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2015-08-19T11:39:37Z",
+      "side": 1,
+      "message": "You don\u0027t need these.\n\nIf you look at the definition of SIMPLE_DEV_PM_OPS, it will ignore the last 2 parameters if !CONFIG_PM.",
+      "revId": "4b5db7641ea77d77d2c1b4ced499558b478d0ef5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "649afd79_35f85a70",
+        "filename": "drivers/gpu/drm/mediatek/mediatek_drm_dsi.h",
+        "patchSetId": 40
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2015-08-19T11:39:37Z",
+      "side": 1,
+      "message": "Does it really need to be u64? I only see small numbers being put in that variable...",
+      "revId": "4b5db7641ea77d77d2c1b4ced499558b478d0ef5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
