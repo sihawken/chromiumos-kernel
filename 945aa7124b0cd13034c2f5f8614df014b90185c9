@@ -1,0 +1,89 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e4dfcd21_8411ea91",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/pmu/gk20a.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-08-20T07:14:31Z",
+      "side": 1,
+      "message": "Please don\u0027t include cosmetic changes in a CL adding new functionality.",
+      "revId": "945aa7124b0cd13034c2f5f8614df014b90185c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e48d0d46_f825de37",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/pmu/gk20a.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-08-20T07:14:31Z",
+      "side": 1,
+      "message": "Please avoid mixing cosmetic changes with CLs adding functionality.",
+      "revId": "945aa7124b0cd13034c2f5f8614df014b90185c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e4dfcd21_c4f212d6",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/pmu/gk20a.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 373,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-08-20T07:14:31Z",
+      "side": 1,
+      "message": "Should the acr structs be added in separate CL?",
+      "revId": "945aa7124b0cd13034c2f5f8614df014b90185c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e4dfcd21_6425bee2",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/pmu/gm20b.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 1630,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-08-20T07:14:31Z",
+      "side": 1,
+      "message": "We have direct acr pointer already, why not use it here?\n\nAlso, wouldn\u0027t hsbl_ucode.size be safer than looking at internal fields of vma?",
+      "revId": "945aa7124b0cd13034c2f5f8614df014b90185c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e4ab4d9c_fe11c113",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/pmu/gm20b.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 1743,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-08-20T07:14:31Z",
+      "side": 1,
+      "message": "See 1630.",
+      "revId": "945aa7124b0cd13034c2f5f8614df014b90185c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
