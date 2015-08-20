@@ -34,6 +34,24 @@
       "revId": "5a64a7a47c955bde64286c60520f16212b489f84",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c41729fa_95b4241f",
+        "filename": "drivers/gpu/drm/nouveau/nouveau_platform.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 298,
+      "author": {
+        "id": 1115039
+      },
+      "writtenOn": "2015-08-20T14:07:29Z",
+      "side": 1,
+      "message": "How about we set the DMA mask in nouveau_platform_probe_iommu(), since we have two different code paths for when we run with and without IOMMU?",
+      "parentUuid": "e48d0d46_ebb3467f",
+      "revId": "5a64a7a47c955bde64286c60520f16212b489f84",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
