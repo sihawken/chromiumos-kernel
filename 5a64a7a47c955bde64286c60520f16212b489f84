@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "449df96e_14b6fa77",
+        "filename": "drivers/gpu/drm/nouveau/nouveau_platform.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 298,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-08-20T08:34:04Z",
+      "side": 1,
+      "message": "Hmm, this is hacky in the aspect of assuming that IOMMU has the same physical address space. However, I\u0027m not sure if we can do anything better at the moment.\n\nIdeally the IOMMU driver should set the correct mask to IOMMU device and then this code should read that mask and set it to the GPU device.",
+      "revId": "5a64a7a47c955bde64286c60520f16212b489f84",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
