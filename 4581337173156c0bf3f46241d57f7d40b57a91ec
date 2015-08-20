@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a47f9520_1593162f",
+        "filename": "chromeos/config/x86_64/common.config",
+        "patchSetId": 2
+      },
+      "lineNbr": 572,
+      "author": {
+        "id": 1116939
+      },
+      "writtenOn": "2015-08-20T23:17:38Z",
+      "side": 1,
+      "message": "this line shouldn\u0027t even be here, since x86_64 does not have CONFIG_OF enabled in the 3.14 kernel (it\u0027s enabled in 3.18 kernel). Did you run \u0027chromeos/scripts/kernelconfig oldconfig\u0027?",
+      "revId": "4581337173156c0bf3f46241d57f7d40b57a91ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
