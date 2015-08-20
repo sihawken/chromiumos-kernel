@@ -55,6 +55,24 @@
     },
     {
       "key": {
+        "uuid": "64591d73_9600083c",
+        "filename": "security/tlk_driver/ote_log.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1130017
+      },
+      "writtenOn": "2015-08-20T02:55:00Z",
+      "side": 1,
+      "message": "May be, I was not clear in my last update.\n\nLogging flow is like this:\nlinux driver issues SMC --\u003e SMC executes in secure world/TLK TAs update this buffer with logs --\u003e linux kernel driver prints the log after control is back to it.  \n\nI don\u0027t think we have thread safety issues with this flow.",
+      "parentUuid": "a4fb1585_737e40d8",
+      "revId": "87ef380135e75a9dc7fbc1c725d6fece0af9d2c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ea76b411_a60a6627",
         "filename": "security/tlk_driver/ote_log.c",
         "patchSetId": 2
@@ -137,6 +155,24 @@
       "side": 1,
       "message": "Where is cb-\u003ebuf used for string processing functions?  I was asking if the variable \"text\" should be the one that is null terminated",
       "parentUuid": "c471e91c_2e21e6a8",
+      "revId": "87ef380135e75a9dc7fbc1c725d6fece0af9d2c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "64591d73_b626ecbe",
+        "filename": "security/tlk_driver/ote_log.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1130017
+      },
+      "writtenOn": "2015-08-20T02:55:00Z",
+      "side": 1,
+      "message": "\"text\" is already initialized with zero, so that shouldn\u0027t be a problem. \nI think this is just the initialization after processing the buffer.",
+      "parentUuid": "243ac5f6_b24c3e1a",
       "revId": "87ef380135e75a9dc7fbc1c725d6fece0af9d2c6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
