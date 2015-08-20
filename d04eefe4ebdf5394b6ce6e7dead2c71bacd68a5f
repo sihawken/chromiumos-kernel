@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "e48d0d46_6be3d697",
+        "filename": "drivers/input/touchscreen/elants_i2c.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 428,
+      "author": {
+        "id": 1126171
+      },
+      "writtenOn": "2015-08-20T08:58:32Z",
+      "side": 1,
+      "message": "I already ask firmware team to fix it.\nSo, it is no need to expend the delay time.\nI will abandon this patch.",
+      "parentUuid": "e4434d7f_92e30c97",
+      "revId": "d04eefe4ebdf5394b6ce6e7dead2c71bacd68a5f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "04b861a5_7b42076a",
         "filename": "drivers/input/touchscreen/elants_i2c.c",
         "patchSetId": 1
@@ -30,6 +48,24 @@
       "writtenOn": "2015-08-14T17:04:37Z",
       "side": 1,
       "message": "No, given that calibration timeout is bumped up to 15 seconds I do not think it is acceptable. I would rather we fired off calibration request asynchronously (via a work queue). Hopefully by the time user is ready to interact with the device it will get calibrated.",
+      "revId": "d04eefe4ebdf5394b6ce6e7dead2c71bacd68a5f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "24af2591_1ea60dca",
+        "filename": "drivers/input/touchscreen/elants_i2c.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1363,
+      "author": {
+        "id": 1126171
+      },
+      "writtenOn": "2015-08-20T08:58:32Z",
+      "side": 1,
+      "message": "Thank you for your suggestion.\nWe plan to add this function in sysfs for system to qurry it and do calibration.",
+      "parentUuid": "04b861a5_7b42076a",
       "revId": "d04eefe4ebdf5394b6ce6e7dead2c71bacd68a5f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
