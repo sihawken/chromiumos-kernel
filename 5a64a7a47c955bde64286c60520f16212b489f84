@@ -52,6 +52,24 @@
       "revId": "5a64a7a47c955bde64286c60520f16212b489f84",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "64091ddd_9aaa8d8a",
+        "filename": "drivers/gpu/drm/nouveau/nouveau_platform.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 298,
+      "author": {
+        "id": 1128402
+      },
+      "writtenOn": "2015-08-20T14:24:16Z",
+      "side": 1,
+      "message": "Maybe no? I think nouveau_platform_probe_iommu() should just *probe* iommu, and we set the dma mask later when we know if the iommu is available or not.\n\nOriginally here should be like\nif (gpu-\u003eiommu.domain)\n    dma_set_mask(\u0026pdev-\u003edev, DMA_BIT_MASK(iommu_bit_mask));\nelse\n    dma_set_mask(\u0026pdev-\u003edev, DMA_BIT_MASK(dev_bit_mask));\n\nBecause iommu_bit_mask equals to dev_bit_mask, so I just removed the if-else condition.",
+      "parentUuid": "c41729fa_95b4241f",
+      "revId": "5a64a7a47c955bde64286c60520f16212b489f84",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
