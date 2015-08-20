@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "a4fb1585_737e40d8",
+        "filename": "security/tlk_driver/ote_log.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1108834
+      },
+      "writtenOn": "2015-08-20T00:21:15Z",
+      "side": 1,
+      "message": "If logs happen asynchronously, does that mean there are thread safety issues for the circular buffer?",
+      "parentUuid": "a4fb1585_583b6a86",
+      "revId": "87ef380135e75a9dc7fbc1c725d6fece0af9d2c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ea76b411_a60a6627",
         "filename": "security/tlk_driver/ote_log.c",
         "patchSetId": 2
@@ -101,6 +119,24 @@
       "side": 1,
       "message": "sorry, I couldn\u0027t follow your question.\n\nIt is made as null terminated such that we can use string processing functions.\nPlease let me know if you meant something else.",
       "parentUuid": "8abd38cc_5397a4cf",
+      "revId": "87ef380135e75a9dc7fbc1c725d6fece0af9d2c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "243ac5f6_b24c3e1a",
+        "filename": "security/tlk_driver/ote_log.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1108834
+      },
+      "writtenOn": "2015-08-20T00:21:15Z",
+      "side": 1,
+      "message": "Where is cb-\u003ebuf used for string processing functions?  I was asking if the variable \"text\" should be the one that is null terminated",
+      "parentUuid": "c471e91c_2e21e6a8",
       "revId": "87ef380135e75a9dc7fbc1c725d6fece0af9d2c6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
