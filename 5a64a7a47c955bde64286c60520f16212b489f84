@@ -16,6 +16,24 @@
       "revId": "5a64a7a47c955bde64286c60520f16212b489f84",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e48d0d46_ebb3467f",
+        "filename": "drivers/gpu/drm/nouveau/nouveau_platform.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 298,
+      "author": {
+        "id": 1128402
+      },
+      "writtenOn": "2015-08-20T09:23:33Z",
+      "side": 1,
+      "message": "Yeah, this is indeed hacky. \nI think the dma mask should be set in some DTS and the IOMMU or device driver should take it from DTS. But maybe we should merge this patch first at this moment.",
+      "parentUuid": "449df96e_14b6fa77",
+      "revId": "5a64a7a47c955bde64286c60520f16212b489f84",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
