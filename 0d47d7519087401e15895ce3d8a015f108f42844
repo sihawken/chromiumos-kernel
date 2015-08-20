@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "c4700952_16a482b9",
+        "filename": "security/tlk_driver/ote_comms.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1130017
+      },
+      "writtenOn": "2015-08-20T23:48:09Z",
+      "side": 1,
+      "message": "This is done to fix the translation failures we observed in TLK kernel during a stress test. \nWe don\u0027t have any alternative solution at present.",
+      "parentUuid": "c42489af_a141460f",
+      "revId": "0d47d7519087401e15895ce3d8a015f108f42844",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a41eb557_c8d7df68",
         "filename": "security/tlk_driver/ote_comms.c",
         "patchSetId": 2
@@ -30,6 +48,24 @@
       "writtenOn": "2015-08-12T20:15:24Z",
       "side": 1,
       "message": "This can leave pages locked.",
+      "revId": "0d47d7519087401e15895ce3d8a015f108f42844",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a42a3512_a898c3fc",
+        "filename": "security/tlk_driver/ote_comms.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1130017
+      },
+      "writtenOn": "2015-08-20T23:48:09Z",
+      "side": 1,
+      "message": "Correct, pinned pages need to be released here.\nHridya is uploading a patch to fix this.",
+      "parentUuid": "a41eb557_c8d7df68",
       "revId": "0d47d7519087401e15895ce3d8a015f108f42844",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
