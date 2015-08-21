@@ -16,6 +16,24 @@
       "revId": "7535861ab0795d50a8836de52785deed989d228b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c42ba915_49c57130",
+        "filename": "security/tlk_driver/ote_protocol.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 244,
+      "author": {
+        "id": 1130017
+      },
+      "writtenOn": "2015-08-21T00:36:43Z",
+      "side": 1,
+      "message": "This structure is used send reprogram keys request from\nmultimedia kernel driver(nvdec). This is to make sure that keys are available in NVDEC keyslots after LP0 resume.\nPlease note that keys can only be programmed from secure world (TLK).",
+      "parentUuid": "64111d42_ae126f5e",
+      "revId": "7535861ab0795d50a8836de52785deed989d228b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
