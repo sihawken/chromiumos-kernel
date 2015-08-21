@@ -16,6 +16,24 @@
       "revId": "5e0be2bdf9233e540512bfb9eb43a3fe9b7c2e1c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "84253145_c77c0e5d",
+        "filename": "security/tlk_driver/ote_comms.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 477,
+      "author": {
+        "id": 1130017
+      },
+      "writtenOn": "2015-08-21T00:05:06Z",
+      "side": 1,
+      "message": "fixed in the HEAD already.",
+      "parentUuid": "64111d42_ee7f4784",
+      "revId": "5e0be2bdf9233e540512bfb9eb43a3fe9b7c2e1c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
