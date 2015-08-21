@@ -137,8 +137,10 @@ static void tegra_atomic_complete(struct tegra_drm *tegra,
 	 * composition of the next frame right after having submitted the
 	 * current layout.
 	 */
-	for_each_crtc_in_state(state, crtc, crtc_state, i)
+	for_each_crtc_in_state(state, crtc, crtc_state, i) {
+		tegra_dc_enable_clk(crtc);
 		tegra_dc_update_emc_pre_commit(crtc, crtc_state);
+	}
 
 	drm_atomic_helper_commit_modeset_disables(drm, state);
 	drm_atomic_helper_commit_planes(drm, state);
