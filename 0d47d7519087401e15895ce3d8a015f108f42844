@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "e41c2d21_56ee142a",
+        "filename": "security/tlk_driver/ote_comms.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1000153
+      },
+      "writtenOn": "2015-08-24T22:56:48Z",
+      "side": 1,
+      "message": "I don\u0027t think you can take the mmap sem, grab the vma and then drop the mmap_sem and then take it again -- it all should happen under the mmap sem -- I would again say let\u0027s look at get_user_pages() and see if it\u0027s return value is \u003c nr_pages which would indicate that some pages weren\u0027t getting pinned properly",
+      "parentUuid": "c4700952_16a482b9",
+      "revId": "0d47d7519087401e15895ce3d8a015f108f42844",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a41eb557_c8d7df68",
         "filename": "security/tlk_driver/ote_comms.c",
         "patchSetId": 2
