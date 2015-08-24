@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "64091ddd_bd7dcbdb",
+        "filename": "drivers/gpu/drm/nouveau/nouveau_bo.c",
+        "patchSetId": 19
+      },
+      "lineNbr": 1724,
+      "author": {
+        "id": 1128402
+      },
+      "writtenOn": "2015-08-24T06:30:36Z",
+      "side": 1,
+      "message": "Will fix.",
+      "parentUuid": "c41729fa_b5632091",
+      "revId": "a27bcb72283724b8628e0e4033ddd92c053bdd68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c4ee4936_3daa4f09",
         "filename": "drivers/gpu/drm/nouveau/nouveau_bo.c",
         "patchSetId": 19
