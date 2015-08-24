@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c4ee4936_5dee3b2a",
+        "filename": "security/tlk_driver/ote_comms.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1000153
+      },
+      "writtenOn": "2015-08-24T22:01:30Z",
+      "side": 1,
+      "message": "I think here you should check to see if ret is less than nr_pages, because get_user_pages() is returning the number of pages that were pinned, so anything less than nr_pages is at least a partial failure and should be undone.  A better thing might be to backport the get_user_pages_locked() API which is present in 4.0 that seems to retry if things don\u0027t get locked right away.",
+      "range": {
+        "startLine": 68,
+        "startChar": 1,
+        "endLine": 68,
+        "endChar": 16
+      },
+      "revId": "bb28f08bb6f8fe68957f808515e01ca0b43df4fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
