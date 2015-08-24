@@ -73,6 +73,24 @@
     },
     {
       "key": {
+        "uuid": "64091ddd_bd94ab9b",
+        "filename": "drivers/gpu/drm/nouveau/nouveau_bo.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 222,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-08-24T05:56:31Z",
+      "side": 1,
+      "message": "I\u0027m not sure how much a simple ROUND_UP() in VMA allocation would complicate the code, but I guess it\u0027s unnecessary if we take care in userspace to always allocate properly aligned buffers. So let\u0027s ignore this problem for now.",
+      "parentUuid": "c4dac934_e0fffc9a",
+      "revId": "4868bb430545c96dbf10389f3c05f3b4bacc36d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "649afd79_32cf9059",
         "filename": "drivers/gpu/drm/nouveau/nouveau_bo.c",
         "patchSetId": 14
