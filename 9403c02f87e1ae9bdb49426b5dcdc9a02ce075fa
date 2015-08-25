@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a4fcf5c5_ca16270a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-08-25T21:30:42Z",
+      "side": 1,
+      "message": "this commit message needs:\n 1) a proper commit title\n 2) a proper commit message body\n 3) BUG\u003d/TEST\u003d lines:\n\nBUG\u003dchrome-os-partner:43890\n\nAlso, if this is a fix of upstream common code, please send upstream for review ASAP.",
+      "revId": "9403c02f87e1ae9bdb49426b5dcdc9a02ce075fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "041a2103_bd3b27f3",
+        "filename": "drivers/media/v4l2-core/videobuf2-dma-contig.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-08-25T21:30:42Z",
+      "side": 1,
+      "message": "This patch makes a source file executable.  Please fix your git settings.",
+      "revId": "9403c02f87e1ae9bdb49426b5dcdc9a02ce075fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
