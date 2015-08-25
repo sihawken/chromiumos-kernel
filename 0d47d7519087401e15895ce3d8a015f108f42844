@@ -55,6 +55,24 @@
     },
     {
       "key": {
+        "uuid": "048f817d_a748d533",
+        "filename": "security/tlk_driver/ote_comms.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1130017
+      },
+      "writtenOn": "2015-08-25T00:46:06Z",
+      "side": 1,
+      "message": "IIRC, we did this because mlock will acquire \"write\" lock for mmap_sem.\n\nYes, we should throw error if get_user_pages doesn\u0027t pin all pages. We are addressing in the next patch.",
+      "parentUuid": "e41c2d21_56ee142a",
+      "revId": "0d47d7519087401e15895ce3d8a015f108f42844",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a41eb557_c8d7df68",
         "filename": "security/tlk_driver/ote_comms.c",
         "patchSetId": 2
