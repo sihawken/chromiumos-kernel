@@ -46,6 +46,30 @@
       "revId": "d761b517ba9303999272749678a798c2d55cfa2a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a42a3512_6955c347",
+        "filename": "drivers/net/wireless/mwifiex/sdio.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 2226,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2015-08-25T17:42:32Z",
+      "side": 1,
+      "message": "OK, fair enough, although I am overall not happy with this implementation that only allows resetting one card.\n\nAny chance you could copy me on upstream submissions for mwifiex driver (either as dtor@chromium.org or dmitry.torokhov@gmail.com)? Since it will end up in our kernel trees anyway I\u0027d like to offer early feedback when I can.",
+      "parentUuid": "c41729fa_b8c95556",
+      "range": {
+        "startLine": 2224,
+        "startChar": 0,
+        "endLine": 2226,
+        "endChar": 39
+      },
+      "revId": "d761b517ba9303999272749678a798c2d55cfa2a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
