@@ -22,6 +22,30 @@
       "revId": "bb28f08bb6f8fe68957f808515e01ca0b43df4fe",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c4700952_8f092c39",
+        "filename": "security/tlk_driver/ote_comms.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1130017
+      },
+      "writtenOn": "2015-08-25T00:46:06Z",
+      "side": 1,
+      "message": "Hridya is uploading a patch to throw the eror when all pages are not pinned.\n\nI am not sure who can back port get_user_pages 4.0 version into chrome os kernel.",
+      "parentUuid": "c4ee4936_5dee3b2a",
+      "range": {
+        "startLine": 68,
+        "startChar": 1,
+        "endLine": 68,
+        "endChar": 16
+      },
+      "revId": "bb28f08bb6f8fe68957f808515e01ca0b43df4fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
