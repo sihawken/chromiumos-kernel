@@ -117,6 +117,30 @@
       "revId": "5a404f2679c67e33e79beeb9a496fe002fa5ed67",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "849451c2_dbb5133a",
+        "filename": "drivers/i2c/busses/i2c-tegra.c",
+        "patchSetId": 17
+      },
+      "lineNbr": 446,
+      "author": {
+        "id": 1131214
+      },
+      "writtenOn": "2015-08-26T18:56:48Z",
+      "side": 1,
+      "message": "Honestly I don\u0027t know. Reset seems important.",
+      "parentUuid": "84f8d1fb_6ac52731",
+      "range": {
+        "startLine": 442,
+        "startChar": 0,
+        "endLine": 446,
+        "endChar": 41
+      },
+      "revId": "5a404f2679c67e33e79beeb9a496fe002fa5ed67",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
