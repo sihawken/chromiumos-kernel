@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "447fb94c_41c11277",
+        "filename": "drivers/i2c/busses/i2c-tegra.c",
+        "patchSetId": 17
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-08-26T08:16:20Z",
+      "side": 1,
+      "message": "I believe it\u0027s always better to have finer granularity. I can image regulator and powergate not being specific to VI I2C, while the specific register layout is much more likely to be present only there.",
+      "parentUuid": "c42ba915_f4bf7178",
+      "range": {
+        "startLine": 165,
+        "startChar": 0,
+        "endLine": 166,
+        "endChar": 20
+      },
+      "revId": "5a404f2679c67e33e79beeb9a496fe002fa5ed67",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a42a3512_cfd2de45",
         "filename": "drivers/i2c/busses/i2c-tegra.c",
         "patchSetId": 17
@@ -60,6 +84,30 @@
       "side": 1,
       "message": "Checked datasheet, all of the numbers are reset value.",
       "parentUuid": "a42a3512_cfd2de45",
+      "range": {
+        "startLine": 442,
+        "startChar": 0,
+        "endLine": 446,
+        "endChar": 41
+      },
+      "revId": "5a404f2679c67e33e79beeb9a496fe002fa5ed67",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "84f8d1fb_6ac52731",
+        "filename": "drivers/i2c/busses/i2c-tegra.c",
+        "patchSetId": 17
+      },
+      "lineNbr": 446,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-08-26T08:16:20Z",
+      "side": 1,
+      "message": "If I knew what they mean...\n\nWenjia, are you saying that I can just remove them and things should still work?",
+      "parentUuid": "e4750d3f_1c033787",
       "range": {
         "startLine": 442,
         "startChar": 0,
