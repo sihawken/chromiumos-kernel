@@ -2326,6 +2326,8 @@ static void mwifiex_pcie_fw_dump_work(struct work_struct *work)
 		return;
 	}
 
+	mwifiex_dump_drv_info(adapter);
+
 	mwifiex_dbg(adapter, DUMP, "== mwifiex firmware dump start ==\n");
 
 	/* Read the number of the memories which will dump */
