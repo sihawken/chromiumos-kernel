@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e4750d3f_11b0f829",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-08-26T01:07:35Z",
+      "side": 1,
+      "message": "IMO \"Leave LCD regulators on at boot\" is a more accurate subject - we want to leave the regulators in the state the firmware left them.\n\n(Also, prefix should be \"CHROMIUM: ARM64: tegra: ...\")",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 52
+      },
+      "revId": "70b2cc0d3d6ac8c2bd98d2a954c18e5cc268364d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4485f957_24837f5e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-08-26T01:07:35Z",
+      "side": 1,
+      "message": "chrome-os-partner:44401",
+      "range": {
+        "startLine": 13,
+        "startChar": 4,
+        "endLine": 13,
+        "endChar": 8
+      },
+      "revId": "70b2cc0d3d6ac8c2bd98d2a954c18e5cc268364d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
