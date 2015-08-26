@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "24656596_ee3f9b6f",
+        "filename": "drivers/gpu/drm/mediatek/mediatek_drm_dsi.c",
+        "patchSetId": 52
+      },
+      "lineNbr": 1021,
+      "author": {
+        "id": 1134514
+      },
+      "writtenOn": "2015-08-26T14:02:39Z",
+      "side": 1,
+      "message": "So of-graph bindings are used to find attached bridge chips. This should be mentioned in the binding document.",
+      "range": {
+        "startLine": 1021,
+        "startChar": 12,
+        "endLine": 1021,
+        "endChar": 38
+      },
+      "revId": "994efb3a6d83dca3e9310862e4d5e58807e6fb31",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "64e03d3d_88107b0a",
+        "filename": "drivers/gpu/drm/mediatek/mediatek_drm_dsi.c",
+        "patchSetId": 52
+      },
+      "lineNbr": 1059,
+      "author": {
+        "id": 1134514
+      },
+      "writtenOn": "2015-08-26T14:02:39Z",
+      "side": 1,
+      "message": "Better also use of-graph bindings to connect the panel (or dsi bus bindings, for panels with dsi control channel).",
+      "range": {
+        "startLine": 1059,
+        "startChar": 46,
+        "endLine": 1059,
+        "endChar": 60
+      },
+      "revId": "994efb3a6d83dca3e9310862e4d5e58807e6fb31",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
