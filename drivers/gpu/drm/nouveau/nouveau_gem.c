@@ -25,6 +25,7 @@
  */
 
 #include <linux/workqueue.h>
+#include <linux/dma-buf.h>
 #include <sync.h>
 
 #include "nouveau_drm.h"
@@ -132,6 +133,7 @@ static void gem_unmap_work(struct work_struct *__work)
 	struct reservation_object *resv = nvbo->bo.resv;
 	struct reservation_object_list *fobj;
 	struct fence *fence = NULL;
+	struct dma_buf *dmabuf;
 
 	if (mapped)
 		WARN_ON(nvkm_vm_wait(vma->vm));
@@ -158,7 +160,10 @@ static void gem_unmap_work(struct work_struct *__work)
 	}
 
 	mutex_lock(&dev->struct_mutex);
+	dmabuf = nvbo->gem.dma_buf;
 	drm_gem_object_unreference(&nvbo->gem);
+	if (dmabuf)
+		dma_buf_put(dmabuf);
 	mutex_unlock(&dev->struct_mutex);
 
 	kfree(del_work);
@@ -181,6 +186,8 @@ nouveau_gem_object_unmap(struct nouveau_bo *nvbo, struct nvkm_vma *vma)
 		return;
 
 	drm_gem_object_reference(&nvbo->gem);
+	if (nvbo->gem.dma_buf)
+		get_dma_buf(nvbo->gem.dma_buf);
 
 	INIT_WORK(&del_work->work, gem_unmap_work);
 	del_work->vma = vma;
