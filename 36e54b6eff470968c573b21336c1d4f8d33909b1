@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "84253145_0e252ce2",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2015-08-26T23:37:46Z",
+      "side": 1,
+      "message": "nit: kernel CLs don\u0027t end with a period on the first line.",
+      "revId": "36e54b6eff470968c573b21336c1d4f8d33909b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
