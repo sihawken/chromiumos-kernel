@@ -18,6 +18,7 @@
  * Power supply driver for ChromeOS EC based USB PD Charger.
  */
 
+#define DEBUG 1
 #include <linux/ktime.h>
 #include <linux/module.h>
 #include <linux/mfd/cros_ec.h>
