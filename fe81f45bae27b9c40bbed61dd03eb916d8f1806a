@@ -16,6 +16,24 @@
       "revId": "fe81f45bae27b9c40bbed61dd03eb916d8f1806a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "849451c2_84424c11",
+        "filename": "drivers/gpu/drm/i915/intel_csr.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 393,
+      "author": {
+        "id": 1120930
+      },
+      "writtenOn": "2015-08-27T00:10:05Z",
+      "side": 1,
+      "message": "Thx Stéphane, the wait_for() macro looks great, should not be a problem.\n\nIs there any polling interval you would recommend? Give or take?\n\nReminder: this firmware is required for power management only (and not to bring the display up).",
+      "parentUuid": "048f817d_3b52b5b7",
+      "revId": "fe81f45bae27b9c40bbed61dd03eb916d8f1806a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
