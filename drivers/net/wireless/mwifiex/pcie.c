@@ -2300,7 +2300,7 @@ mwifiex_pcie_rdwr_firmware(struct mwifiex_adapter *adapter, u8 doneflag)
 }
 
 /* This function dump firmware memory to file */
-static void mwifiex_pcie_fw_dump_work(struct work_struct *work)
+static void mwifiex_pcie_fw_dump(struct work_struct *work)
 {
 	struct mwifiex_adapter *adapter =
 			container_of(work, struct mwifiex_adapter, iface_work);
@@ -2325,8 +2325,6 @@ static void mwifiex_pcie_fw_dump_work(struct work_struct *work)
 		pr_err("Could not dump firmwware info\n");
 		return;
 	}
-
-	mwifiex_dump_drv_info(adapter);
 
 	mwifiex_dbg(adapter, DUMP, "== mwifiex firmware dump start ==\n");
 
@@ -2456,19 +2454,26 @@ done:
 	return;
 }
 
-static void mwifiex_pcie_work(struct work_struct *work)
+static void mwifiex_pcie_device_dump_work(struct mwifiex_adapter *adapter)
 {
-	if (test_and_clear_bit(MWIFIEX_PCIE_WORK_FW_DUMP, &pcie_work_flags))
-		mwifiex_pcie_fw_dump_work(work);
+	mwifiex_drv_info_dump(adapter);
+	mwifiex_pcie_fw_dump(adapter);
 }
 
-/* This function dumps FW information */
-static void mwifiex_pcie_fw_dump(struct mwifiex_adapter *adapter)
+static void mwifiex_pcie_work(struct work_struct *work)
 {
-	if (test_bit(MWIFIEX_PCIE_WORK_FW_DUMP, &pcie_work_flags))
+	if (test_and_clear_bit(MWIFIEX_PCIE_WORK_DEVICE_DUMP, &pcie_work_flags))
+		mwifiex_pcie_device_dump_work(work);
+}
+static DECLARE_WORK(pcie_work, mwifiex_pcie_work);
+
+/* This function dumps FW information */
+static void mwifiex_pcie_device_dump(struct mwifiex_adapter *adapter)
+{
+	if (test_bit(MWIFIEX_PCIE_WORK_DEVICE_DUMP, &pcie_work_flags))
 		return;
 
-	set_bit(MWIFIEX_PCIE_WORK_FW_DUMP, &pcie_work_flags);
+	set_bit(MWIFIEX_PCIE_WORK_DEVICE_DUMP, &pcie_work_flags);
 
 	schedule_work(&adapter->iface_work);
 }
@@ -2741,7 +2746,7 @@ static struct mwifiex_if_ops pcie_ops = {
 	.cleanup_mpa_buf =		NULL,
 	.init_fw_port =			mwifiex_pcie_init_fw_port,
 	.clean_pcie_ring =		mwifiex_clean_pcie_ring_buf,
-	.fw_dump =			mwifiex_pcie_fw_dump,
+	.device_dump =			mwifiex_pcie_device_dump,
 	.iface_work =			mwifiex_pcie_work,
 	.read_regs =			mwifiex_pcie_read_regs,
 };

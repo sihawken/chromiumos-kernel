@@ -2248,7 +2248,7 @@ sdio_status mwifiex_cmd52_rdwr_firmware(struct mwifiex_adapter *adapter,
 }
 
 /* This function dump firmware memory to file */
-static void mwifiex_sdio_fw_dump_worker(struct mwifiex_adapter *adapter)
+static void mwifiex_sdio_fw_dump(struct mwifiex_adapter *adapter)
 {
 	struct sdio_mmc_card *card = adapter->card;
 	int ret = 0;
@@ -2266,8 +2266,6 @@ static void mwifiex_sdio_fw_dump_worker(struct mwifiex_adapter *adapter)
 	mm_segment_t fs;
 	loff_t pos;
 	u8 *end_ptr = NULL;
-
-	mwifiex_dump_drv_info(adapter);
 
 	if (!adapter) {
 		mwifiex_dbg(adapter, ERROR, "Could not dump firmwware info\n");
@@ -2426,11 +2424,16 @@ done:
 	return;
 }
 
+static void mwifiex_sdio_device_dump_worker(struct mwifiex_adapter *adapter)
+{
+	mwifiex_drv_info_dump(adapter);
+	mwifiex_sdio_fw_dump(adapter);
+}
 
 static void sdio_work_worker(struct work_struct *work)
 {
-	if (test_and_clear_bit(MWIFIEX_SDIO_WORK_FW_DUMP, &sdio_work_flags))
-		mwifiex_sdio_fw_dump_worker(saved_adapter);
+	if (test_and_clear_bit(MWIFIEX_SDIO_WORK_DEVICE_DUMP, &sdio_work_flags))
+		mwifiex_sdio_device_dump_worker(saved_adapter);
 	if (test_and_clear_bit(MWIFIEX_SDIO_WORK_RESET, &sdio_work_flags))
 		mwifiex_sdio_card_reset_worker(saved_adapter);
 }
@@ -2451,13 +2454,13 @@ static void mwifiex_sdio_card_reset(struct mwifiex_adapter *adapter)
 }
 
 /* This function dumps FW information */
-static void mwifiex_sdio_fw_dump(struct mwifiex_adapter *adapter)
+static void mwifiex_sdio_device_dump(struct mwifiex_adapter *adapter)
 {
-	if (test_bit(MWIFIEX_SDIO_WORK_FW_DUMP, &sdio_work_flags))
+	if (test_bit(MWIFIEX_SDIO_WORK_DEVICE_DUMP, &sdio_work_flags))
 		return;
 
 	saved_adapter = adapter;
-	set_bit(MWIFIEX_SDIO_WORK_FW_DUMP, &sdio_work_flags);
+	set_bit(MWIFIEX_SDIO_WORK_DEVICE_DUMP, &sdio_work_flags);
 	schedule_work(&sdio_work);
 }
 
@@ -2483,7 +2486,7 @@ static struct mwifiex_if_ops sdio_ops = {
 	.event_complete = mwifiex_sdio_event_complete,
 	.card_reset = mwifiex_sdio_card_reset,
 	.read_regs = mwifiex_sdio_read_regs,
-	.fw_dump = mwifiex_sdio_fw_dump,
+	.device_dump = mwifiex_sdio_device_dump,
 	.deaggr_pkt = mwifiex_deaggr_sdio_pkt,
 };
 

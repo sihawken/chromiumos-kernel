@@ -347,7 +347,7 @@ mwifiex_pcie_txbd_not_full(struct pcie_service_card *card)
 }
 
 enum mwifiex_pcie_work_flags {
-	MWIFIEX_PCIE_WORK_FW_DUMP,
+	MWIFIEX_PCIE_WORK_DEVICE_DUMP,
 };
 
 #endif /* _MWIFIEX_PCIE_H */

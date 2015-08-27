@@ -994,8 +994,8 @@ mwifiex_cmd_timeout_func(unsigned long function_context)
 	if (adapter->if_ops.read_regs)
 		adapter->if_ops.read_regs(adapter, NULL);
 
-	if (adapter->if_ops.fw_dump)
-		adapter->if_ops.fw_dump(adapter);
+	if (adapter->if_ops.device_dump)
+		adapter->if_ops.device_dump(adapter);
 
 	if (adapter->if_ops.card_reset)
 		adapter->if_ops.card_reset(adapter);

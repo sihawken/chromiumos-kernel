@@ -643,7 +643,7 @@ static inline void mp_rx_aggr_setup(struct sdio_mmc_card *card,
 
 enum mwifiex_sdio_work_flags {
 	MWIFIEX_SDIO_WORK_RESET,
-	MWIFIEX_SDIO_WORK_FW_DUMP,
+	MWIFIEX_SDIO_WORK_DEVICE_DUMP,
 };
 
 #endif /* _MWIFIEX_SDIO_H */
