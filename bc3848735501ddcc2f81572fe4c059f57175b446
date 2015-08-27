@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a47f9520_b9e786d0",
+        "filename": "security/tlk_driver/ote_device.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1130017
+      },
+      "writtenOn": "2015-08-27T20:49:39Z",
+      "side": 1,
+      "message": "oops. I should use \"list_for_each_entry_safe\" as we are freeing the entry. I will update the patch accordingly.",
+      "revId": "bc3848735501ddcc2f81572fe4c059f57175b446",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
