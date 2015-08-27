@@ -90,6 +90,24 @@
     },
     {
       "key": {
+        "uuid": "048f817d_565bd0cc",
+        "filename": "security/tlk_driver/ote_comms.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 218,
+      "author": {
+        "id": 1130017
+      },
+      "writtenOn": "2015-08-27T02:11:12Z",
+      "side": 1,
+      "message": "Got it.Thanks for pointing this out. I will address this shortly.",
+      "parentUuid": "c4700952_a4e766d0",
+      "revId": "e57f9d494fcf1eba42db30e4d0775bad93c5daba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a47f9520_b660052c",
         "filename": "security/tlk_driver/ote_comms.c",
         "patchSetId": 6
