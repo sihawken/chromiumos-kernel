@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "c4700952_8f804c05",
+        "filename": "arch/arm/mach-rockchip/rockchip.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1131119
+      },
+      "writtenOn": "2015-08-27T00:11:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c42ba915_cfd8a11d",
+      "revId": "f36fc29ada8c71d000f4be14c99274f733d7510b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4485f957_e08ecc3b",
         "filename": "include/linux/cpuquiet.h",
         "patchSetId": 4
@@ -30,6 +48,30 @@
       "writtenOn": "2015-08-21T18:10:56Z",
       "side": 1,
       "message": "Seems like a strange change to make in a Rockchip patch.  Does this belong in the previous?",
+      "range": {
+        "startLine": 43,
+        "startChar": 0,
+        "endLine": 50,
+        "endChar": 6
+      },
+      "revId": "f36fc29ada8c71d000f4be14c99274f733d7510b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e4750d3f_7c903b20",
+        "filename": "include/linux/cpuquiet.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1131119
+      },
+      "writtenOn": "2015-08-27T00:11:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4485f957_e08ecc3b",
       "range": {
         "startLine": 43,
         "startChar": 0,
