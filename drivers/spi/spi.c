@@ -658,6 +658,17 @@ static int __spi_map_msg(struct spi_master *master, struct spi_message *msg)
 	if (!master->can_dma)
 		return 0;
 
+	if (WARN_ON(!master) || WARN_ON(!master->dma_tx) ||
+		WARN_ON(!master->dma_tx->device) || WARN_ON(!master->dma_rx) ||
+		WARN_ON(!master->dma_rx->device)) {
+//		ftrace_dump(DUMP_ALL);
+		printk("master: %p\n", master);
+		printk("master->dma_tx: %p\n", master->dma_tx);
+//		printk("master->dma_tx->device: %p\n", master->dma_tx->device);
+		printk("master->dma_rx: %p\n", master->dma_rx);
+//		printk("master->dma_rx->device: %p\n", master->dma_rx->device);
+	}
+
 	tx_dev = master->dma_tx->device->dev;
 	rx_dev = master->dma_rx->device->dev;
 
