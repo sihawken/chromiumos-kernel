@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "248c8586_ccf40b4a",
+        "filename": "security/tlk_driver/ote_comms.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1130017
+      },
+      "writtenOn": "2015-08-27T01:00:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c4700952_8296e81c",
+      "revId": "e57f9d494fcf1eba42db30e4d0775bad93c5daba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "84253145_df65ae3a",
         "filename": "security/tlk_driver/ote_comms.c",
         "patchSetId": 6
@@ -30,6 +48,24 @@
       "writtenOn": "2015-08-22T05:58:01Z",
       "side": 1,
       "message": "Both failure cases can leak parameters.",
+      "revId": "e57f9d494fcf1eba42db30e4d0775bad93c5daba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "048f817d_10b6b077",
+        "filename": "security/tlk_driver/ote_comms.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 218,
+      "author": {
+        "id": 1130017
+      },
+      "writtenOn": "2015-08-27T01:00:28Z",
+      "side": 1,
+      "message": "We are not allocating memory for any params here.\nPlease let me know which params that you are referring to.",
+      "parentUuid": "84253145_df65ae3a",
       "revId": "e57f9d494fcf1eba42db30e4d0775bad93c5daba",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "4485f957_42df9285",
+        "filename": "security/tlk_driver/ote_comms.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 396,
+      "author": {
+        "id": 1130017
+      },
+      "writtenOn": "2015-08-27T01:00:28Z",
+      "side": 1,
+      "message": "moved to send_smc which is actually doing this work.",
+      "parentUuid": "a47f9520_b660052c",
+      "revId": "e57f9d494fcf1eba42db30e4d0775bad93c5daba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a42a3512_11523bb7",
         "filename": "security/tlk_driver/ote_comms.c",
         "patchSetId": 6
@@ -70,6 +124,24 @@
     },
     {
       "key": {
+        "uuid": "c4700952_41b55418",
+        "filename": "security/tlk_driver/ote_comms.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 526,
+      "author": {
+        "id": 1130017
+      },
+      "writtenOn": "2015-08-27T01:00:28Z",
+      "side": 1,
+      "message": "only persistent buffers are maintained for the session duration.\nOther buffers(temp buffers/inactive buffers) are released after the command execution is completed.",
+      "parentUuid": "a42a3512_11523bb7",
+      "revId": "e57f9d494fcf1eba42db30e4d0775bad93c5daba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c42ba915_e11fb161",
         "filename": "security/tlk_driver/ote_comms.c",
         "patchSetId": 6
@@ -81,6 +153,24 @@
       "writtenOn": "2015-08-22T05:58:01Z",
       "side": 1,
       "message": "SET_RESULT?",
+      "revId": "e57f9d494fcf1eba42db30e4d0775bad93c5daba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c42ba915_d2d27c45",
+        "filename": "security/tlk_driver/ote_comms.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 545,
+      "author": {
+        "id": 1130017
+      },
+      "writtenOn": "2015-08-27T01:00:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c42ba915_e11fb161",
       "revId": "e57f9d494fcf1eba42db30e4d0775bad93c5daba",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -121,6 +211,24 @@
     },
     {
       "key": {
+        "uuid": "4485f957_252b78ba",
+        "filename": "security/tlk_driver/ote_device.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1130017
+      },
+      "writtenOn": "2015-08-27T01:00:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "248c8586_ab58a281",
+      "revId": "e57f9d494fcf1eba42db30e4d0775bad93c5daba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "248c8586_8b5b5e7e",
         "filename": "security/tlk_driver/ote_device.c",
         "patchSetId": 6
@@ -132,6 +240,24 @@
       "writtenOn": "2015-08-22T05:58:01Z",
       "side": 1,
       "message": "req_addr and param_addr don\u0027t need to be checked, and this can be done before setting req_addr and param_addr.",
+      "revId": "e57f9d494fcf1eba42db30e4d0775bad93c5daba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c4700952_a1be78a8",
+        "filename": "security/tlk_driver/ote_device.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1130017
+      },
+      "writtenOn": "2015-08-27T01:00:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "248c8586_8b5b5e7e",
       "revId": "e57f9d494fcf1eba42db30e4d0775bad93c5daba",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -155,6 +281,24 @@
     },
     {
       "key": {
+        "uuid": "4485f957_e52490e8",
+        "filename": "security/tlk_driver/ote_device.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1130017
+      },
+      "writtenOn": "2015-08-27T01:00:28Z",
+      "side": 1,
+      "message": "moved the allocation before SMC call.",
+      "parentUuid": "c4700952_82bb48b9",
+      "revId": "e57f9d494fcf1eba42db30e4d0775bad93c5daba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a47f9520_964e298e",
         "filename": "security/tlk_driver/ote_device.c",
         "patchSetId": 6
@@ -166,6 +310,24 @@
       "writtenOn": "2015-08-22T05:58:01Z",
       "side": 1,
       "message": "The partially allocated free list will be leaked.",
+      "revId": "e57f9d494fcf1eba42db30e4d0775bad93c5daba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "84253145_aed51861",
+        "filename": "security/tlk_driver/ote_device.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1130017
+      },
+      "writtenOn": "2015-08-27T01:00:28Z",
+      "side": 1,
+      "message": "Freed the list incase of error.",
+      "parentUuid": "a47f9520_964e298e",
       "revId": "e57f9d494fcf1eba42db30e4d0775bad93c5daba",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -189,6 +351,24 @@
     },
     {
       "key": {
+        "uuid": "84253145_2e02687f",
+        "filename": "security/tlk_driver/ote_fs.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1130017
+      },
+      "writtenOn": "2015-08-27T01:00:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "84253145_df936eaf",
+      "revId": "e57f9d494fcf1eba42db30e4d0775bad93c5daba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4485f957_26106c08",
         "filename": "security/tlk_driver/ote_log.c",
         "patchSetId": 6
@@ -200,6 +380,24 @@
       "writtenOn": "2015-08-22T05:58:01Z",
       "side": 1,
       "message": "available",
+      "revId": "e57f9d494fcf1eba42db30e4d0775bad93c5daba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "84253145_eef470fb",
+        "filename": "security/tlk_driver/ote_log.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1130017
+      },
+      "writtenOn": "2015-08-27T01:00:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4485f957_26106c08",
       "revId": "e57f9d494fcf1eba42db30e4d0775bad93c5daba",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -223,6 +421,24 @@
     },
     {
       "key": {
+        "uuid": "048f817d_56167056",
+        "filename": "security/tlk_driver/ote_log.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1130017
+      },
+      "writtenOn": "2015-08-27T01:00:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e4750d3f_0e8a20f8",
+      "revId": "e57f9d494fcf1eba42db30e4d0775bad93c5daba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e4750d3f_ae7e6c5a",
         "filename": "security/tlk_driver/ote_log.c",
         "patchSetId": 6
@@ -234,6 +450,24 @@
       "writtenOn": "2015-08-22T05:58:01Z",
       "side": 1,
       "message": "Handle gracefully.",
+      "revId": "e57f9d494fcf1eba42db30e4d0775bad93c5daba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "248c8586_15c2127d",
+        "filename": "security/tlk_driver/ote_log.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1130017
+      },
+      "writtenOn": "2015-08-27T01:00:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e4750d3f_ae7e6c5a",
       "revId": "e57f9d494fcf1eba42db30e4d0775bad93c5daba",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -257,6 +491,24 @@
     },
     {
       "key": {
+        "uuid": "048f817d_76c5b430",
+        "filename": "security/tlk_driver/ote_log.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 1130017
+      },
+      "writtenOn": "2015-08-27T01:00:28Z",
+      "side": 1,
+      "message": "This basically describes the strsep function.\nUpdates the comments accordingly.",
+      "parentUuid": "c42ba915_016e6da8",
+      "revId": "e57f9d494fcf1eba42db30e4d0775bad93c5daba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a47f9520_b601e514",
         "filename": "security/tlk_driver/ote_log.c",
         "patchSetId": 6
@@ -268,6 +520,24 @@
       "writtenOn": "2015-08-22T05:58:01Z",
       "side": 1,
       "message": "Why is this a failure?",
+      "revId": "e57f9d494fcf1eba42db30e4d0775bad93c5daba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "248c8586_f568aee9",
+        "filename": "security/tlk_driver/ote_log.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 190,
+      "author": {
+        "id": 1130017
+      },
+      "writtenOn": "2015-08-27T01:00:28Z",
+      "side": 1,
+      "message": "We don\u0027t expect TLK config options(CONFIG_TRUSTED_LITTLE_KERNEL) is present but not device node.",
+      "parentUuid": "a47f9520_b601e514",
       "revId": "e57f9d494fcf1eba42db30e4d0775bad93c5daba",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
