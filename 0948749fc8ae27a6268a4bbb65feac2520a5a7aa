@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4485f957_882fd48d",
+        "filename": "security/tlk_driver/ote_comms.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1108834
+      },
+      "writtenOn": "2015-08-28T21:49:20Z",
+      "side": 1,
+      "message": "Is there going to be a subsequent change to loop on this failure?",
+      "revId": "0948749fc8ae27a6268a4bbb65feac2520a5a7aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "046221c0_51c1d476",
+        "filename": "security/tlk_driver/ote_comms.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1108834
+      },
+      "writtenOn": "2015-08-28T21:49:20Z",
+      "side": 1,
+      "message": "Are you going to address the previous comments in this change or a different one?",
+      "revId": "0948749fc8ae27a6268a4bbb65feac2520a5a7aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
