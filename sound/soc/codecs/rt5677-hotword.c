@@ -50,6 +50,13 @@ struct rt5677_dsp {
 	size_t avail_bytes;	/* number of new bytes since last period */
 	u32 mic_read_offset;	/* zero-based offset into DSP's mic buffer */
 	enum rt5677_hotword_state state;
+
+	/* Firmware debug ring buffer */
+	struct delayed_work debug_work;
+	u32 debug_print_num_read;
+	u32 debug_buffer_wp_off;
+	u32 debug_buffer_off;
+	u32 debug_buffer_size;
 };
 
 static const struct snd_pcm_hardware rt5677_hotword_pcm_hardware = {
@@ -65,6 +72,138 @@ static const struct snd_pcm_hardware rt5677_hotword_pcm_hardware = {
 	.channels_max		= 1,
 	.buffer_bytes_max	= 0x20000,
 };
+
+
+int rt5677_i2c_burst_read(struct rt5677_priv *rt5677, u32 addr, u8 *rxbuf,
+			  size_t len)
+{
+       int ret = 0;
+       u32 offset = 0, value;
+       while (offset < len) {
+               ret = rt5677_dsp_mode_i2c_read_addr(rt5677, addr + offset,
+                               &value);
+               if (ret)
+                       break;
+               if (offset + 1 == len) {
+                       rxbuf[offset + 0] = (value >> 0);
+               } else if (offset + 2 == len) {
+                       rxbuf[offset + 0] = (value >> 0);
+                       rxbuf[offset + 1] = (value >> 8);
+               } else if (offset + 3 == len) {
+                       rxbuf[offset + 0] = (value >> 0);
+                       rxbuf[offset + 1] = (value >> 8);
+                       rxbuf[offset + 2] = (value >> 16);
+               } else {
+                       *(u32 *)(rxbuf + offset) = value;
+               }
+               offset += 4;
+       }
+       return ret;
+}
+
+static void rt5677_debug_work_dump_firmware_log(struct rt5677_dsp *dsp)
+{
+	struct rt5677_priv *rt5677 = dsp->priv;
+	struct snd_soc_codec *codec = rt5677->codec;
+	static char buf[1024*8];
+	u32 num_written = 0;
+	u32 amount, start, end, lost;
+
+	if (!rt5677->is_dsp_mode)
+		return;
+	if (!dsp->debug_buffer_off)
+		return;
+
+	rt5677_dsp_mode_i2c_read_addr(rt5677, dsp->debug_buffer_wp_off,
+			&num_written);
+	if (dsp->debug_print_num_read < num_written) {
+		amount = num_written - dsp->debug_print_num_read;
+		if (amount >= dsp->debug_buffer_size) {
+			lost = amount / dsp->debug_buffer_size
+				* dsp->debug_buffer_size;
+			dev_err(codec->dev, "<PRINTF BUFFER OVERRUN, amount=%u, lost=%u>\x1b[0m\n",
+					amount, lost);
+			dsp->debug_print_num_read += lost;
+		}
+
+		start = dsp->debug_buffer_off + dsp->debug_print_num_read
+			% dsp->debug_buffer_size;
+		end = min(start + amount, dsp->debug_buffer_off +
+				dsp->debug_buffer_size);
+
+		memset(buf, 0, sizeof(buf));
+		rt5677_i2c_burst_read(rt5677, start, buf, end - start);
+
+		dev_info(codec->dev, "\x1b[34m%s\x1b[0m", buf);
+		dsp->debug_print_num_read += end - start;
+	}
+}
+
+static void rt5677_debug_work(struct work_struct *work)
+{
+       struct rt5677_dsp *dsp =
+               container_of(work, struct rt5677_dsp, debug_work.work);
+
+       rt5677_debug_work_dump_firmware_log(dsp);
+       schedule_delayed_work(&dsp->debug_work, msecs_to_jiffies(100));
+}
+
+static void rt5677_extract_debug_buffer_symbol_from_elf(
+               struct rt5677_dsp *dsp, const u8 *buf)
+{
+	struct rt5677_priv *rt5677 = dsp->priv;
+	struct snd_soc_codec *codec = rt5677->codec;
+	Elf32_Ehdr *elf_hdr;
+	Elf32_Shdr *se_hdr;
+	Elf32_Sym *sym = 0;
+	const char *shstrtab;
+	const char *strtab;
+	Elf32_Half i;
+	Elf32_Word j;
+
+	dsp->debug_buffer_wp_off = 0;
+	dsp->debug_buffer_off = 0;
+	dsp->debug_buffer_size = 0;
+
+	elf_hdr = (Elf32_Ehdr *)buf;
+	/* This is the section header table */
+	se_hdr = (Elf32_Shdr *)(buf + elf_hdr->e_shoff);
+	/* This is the section name section */
+	shstrtab = buf + se_hdr[elf_hdr->e_shstrndx].sh_offset;
+
+	/* Find the string section */
+	for (i = 0; i < elf_hdr->e_shnum; i++) {
+		if (!strcmp(shstrtab + se_hdr[i].sh_name, ".strtab")) {
+			strtab = buf + se_hdr[i].sh_offset;
+			break;
+		}
+	}
+
+	/* Find the symbol section */
+	for (i = 0; i < elf_hdr->e_shnum; i++) {
+		if (!strcmp(shstrtab + se_hdr[i].sh_name, ".symtab")) {
+			sym = (Elf32_Sym *)(buf + se_hdr[i].sh_offset);
+			break;
+		}
+	}
+	if (!sym)
+		return;
+
+	/* Scan the symbol section to find the log buffer symbols */
+	for (j = 0; j < se_hdr[i].sh_size / se_hdr[i].sh_entsize; j++) {
+		if (!strcmp(strtab + sym[j].st_name, "LogWritePointer")) {
+			dsp->debug_buffer_wp_off = sym[j].st_value;
+			dev_info(codec->dev, "LogWritePointer=0x%X\n",
+					dsp->debug_buffer_wp_off);
+		} else if (!strcmp(strtab + sym[j].st_name, "LogBuffer")) {
+			dsp->debug_buffer_off = sym[j].st_value;
+			dsp->debug_buffer_size = sym[j].st_size;
+			dev_info(codec->dev, "LogBuffer=0x%X(%u)\n",
+					dsp->debug_buffer_off,
+					dsp->debug_buffer_size);
+		}
+	}
+}
 
 static int rt5677_hotword_load_fw(struct rt5677_dsp *dsp, const u8 *buf,
 		unsigned int len)
@@ -130,7 +269,9 @@ static int rt5677_hotword_load_fw_from_file(struct rt5677_dsp *dsp)
 	dev_info(dsp->spi, "Requested rt5677_elf_vad (%zu)\n", fwp->size);
 
 	ret = rt5677_hotword_load_fw(dsp, fwp->data, fwp->size);
+	rt5677_extract_debug_buffer_symbol_from_elf(dsp, fwp->data);
 	release_firmware(fwp);
+
 	return ret;
 }
 
@@ -223,11 +364,17 @@ static void rt5677_hotword_start(struct rt5677_dsp *dsp)
 	/* Set DSP CPU to Run */
 	regmap_update_bits(rt5677->regmap, RT5677_PWR_DSP1, 0x1, 0x0);
 	dsp->state = RT5677_HOTWORD_ARMED;
+
+	dsp->debug_print_num_read = 0;
+	schedule_delayed_work(&dsp->debug_work, msecs_to_jiffies(100));
 }
 
 static void rt5677_hotword_stop(struct rt5677_dsp *dsp)
 {
 	struct rt5677_priv *rt5677 = dsp->priv;
+
+	cancel_delayed_work_sync(&dsp->debug_work);
+
 	/* Set DSP CPU to Stop */
 	regmap_update_bits(rt5677->regmap, RT5677_PWR_DSP1, 0x1, 0x1);
 	/* Power off DSP */
@@ -602,6 +749,7 @@ static int rt5677_hotword_pcm_probe(struct snd_soc_platform *platform)
 	dsp->spi = platform->dev;
 	mutex_init(&dsp->lock);
 	INIT_DELAYED_WORK(&dsp->work, rt5677_hotword_work);
+	INIT_DELAYED_WORK(&dsp->debug_work, rt5677_debug_work);
 
 	snd_soc_platform_set_drvdata(platform, dsp);
 	return 0;
@@ -660,6 +808,7 @@ int rt5677_hotword_init(struct device *dev)
 		dev_err(dev, "Failed to register component.\n");
 		goto err_comp;
 	}
+
 	return 0;
 
 err_comp:

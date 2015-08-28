@@ -1791,5 +1791,7 @@ struct rt5677_priv {
 
 int rt5677_sel_asrc_clk_src(struct snd_soc_codec *codec,
 		unsigned int filter_mask, unsigned int clk_src);
+int rt5677_dsp_mode_i2c_read_addr(struct rt5677_priv *rt5677,
+				  unsigned int addr, unsigned int *value);
 
 #endif /* __RT5677_H__ */

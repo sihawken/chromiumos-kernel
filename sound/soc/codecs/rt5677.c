@@ -613,8 +613,8 @@ err:
  *
  * Returns 0 for success or negative error code.
  */
-static int rt5677_dsp_mode_i2c_read_addr(
-	struct rt5677_priv *rt5677, unsigned int addr, unsigned int *value)
+int rt5677_dsp_mode_i2c_read_addr(struct rt5677_priv *rt5677,
+				  unsigned int addr, unsigned int *value)
 {
 	struct snd_soc_codec *codec = rt5677->codec;
 	int ret;
