@@ -90,6 +90,24 @@
     },
     {
       "key": {
+        "uuid": "84253145_1d66b71c",
+        "filename": "security/tlk_driver/ote_comms.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1130017
+      },
+      "writtenOn": "2015-08-28T22:48:29Z",
+      "side": 1,
+      "message": "I understand your thoughts. But, I have done this such that we don\u0027t have to do same cleanup at two places.",
+      "parentUuid": "248c8586_a1f2de8e",
+      "revId": "0948749fc8ae27a6268a4bbb65feac2520a5a7aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "046221c0_11567cd8",
         "filename": "security/tlk_driver/ote_comms.c",
         "patchSetId": 9
@@ -101,6 +119,24 @@
       "writtenOn": "2015-08-28T22:43:34Z",
       "side": 1,
       "message": "This should call put_page for consistency.",
+      "revId": "0948749fc8ae27a6268a4bbb65feac2520a5a7aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "248c8586_c157e2d5",
+        "filename": "security/tlk_driver/ote_comms.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1130017
+      },
+      "writtenOn": "2015-08-28T22:48:29Z",
+      "side": 1,
+      "message": "Sure. I will update the patch.",
+      "parentUuid": "046221c0_11567cd8",
       "revId": "0948749fc8ae27a6268a4bbb65feac2520a5a7aa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
