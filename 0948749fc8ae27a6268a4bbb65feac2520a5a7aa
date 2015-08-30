@@ -108,6 +108,24 @@
     },
     {
       "key": {
+        "uuid": "248c8586_27703ecb",
+        "filename": "security/tlk_driver/ote_comms.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1108834
+      },
+      "writtenOn": "2015-08-30T15:38:39Z",
+      "side": 1,
+      "message": "It ha to be done in both te_open_session and te_launch_buffer already, and doing it one more when the failure happens will make future callers not have to be aware of some very subtle, undocumented required clean up behaviour.\n\nI found numerous incidents of improper clean up handling in these code reviews.  By always cleaning up as things go along and not relying on callers to do so will help to prevent future potential cases from creeping in.",
+      "parentUuid": "84253145_1d66b71c",
+      "revId": "0948749fc8ae27a6268a4bbb65feac2520a5a7aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "046221c0_11567cd8",
         "filename": "security/tlk_driver/ote_comms.c",
         "patchSetId": 9
