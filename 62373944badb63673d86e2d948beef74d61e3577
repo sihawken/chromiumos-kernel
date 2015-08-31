@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8497f201_a13ff8ea",
+        "filename": "drivers/gpu/drm/tegra/dc.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1566,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-08-31T21:42:31Z",
+      "side": 1,
+      "message": "Declarations can be combined onto a single line.",
+      "range": {
+        "startLine": 1562,
+        "startChar": 0,
+        "endLine": 1566,
+        "endChar": 16
+      },
+      "revId": "62373944badb63673d86e2d948beef74d61e3577",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e4618eea_ec96230c",
+        "filename": "drivers/gpu/drm/tegra/dc.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1570,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-08-31T21:42:31Z",
+      "side": 1,
+      "message": "Is this situation even possible?  Also, I doubt it could be either NULL or IS_ERR().",
+      "range": {
+        "startLine": 1569,
+        "startChar": 0,
+        "endLine": 1570,
+        "endChar": 11
+      },
+      "revId": "62373944badb63673d86e2d948beef74d61e3577",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "84529221_6cafcfb8",
+        "filename": "drivers/gpu/drm/tegra/dc.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1602,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-08-31T21:42:31Z",
+      "side": 1,
+      "message": "No need to cast.",
+      "range": {
+        "startLine": 1602,
+        "startChar": 8,
+        "endLine": 1602,
+        "endChar": 23
+      },
+      "revId": "62373944badb63673d86e2d948beef74d61e3577",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e4618eea_ac770b9a",
+        "filename": "drivers/gpu/drm/tegra/dc.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1667,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-08-31T21:42:31Z",
+      "side": 1,
+      "message": "Should this be a \u0027+\u003d\u0027?",
+      "range": {
+        "startLine": 1667,
+        "startChar": 26,
+        "endLine": 1667,
+        "endChar": 27
+      },
+      "revId": "62373944badb63673d86e2d948beef74d61e3577",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
