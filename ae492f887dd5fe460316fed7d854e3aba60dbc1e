@@ -34,6 +34,24 @@
       "revId": "ae492f887dd5fe460316fed7d854e3aba60dbc1e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c41729fa_3ee7edd2",
+        "filename": "include/uapi/linux/videodev2.h",
+        "patchSetId": 40
+      },
+      "lineNbr": 362,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-08-31T10:25:23Z",
+      "side": 1,
+      "message": "Last time MTK said \"Each picture contains one buffer which has two logical planes (Y plane + VU plane)\". One buffer should mean contiguous. I\u0027m checking with MTK if the planes are contiguous.",
+      "parentUuid": "24dc85fc_f0f38010",
+      "revId": "ae492f887dd5fe460316fed7d854e3aba60dbc1e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
