@@ -30,6 +30,10 @@
 #include <linux/reset.h>
 #include <linux/slab.h>
 #include <linux/workqueue.h>
+#include <linux/debugfs.h>
+#include <linux/uaccess.h>
+#include <linux/kthread.h>
+#include <linux/circ_buf.h>
 
 #include <soc/tegra/mc.h>
 #include <soc/tegra/pmc.h>
@@ -54,6 +58,7 @@
 #define XUSB_CFG_FPCICFG			0x0f8
 #define XUSB_CFG_ARU_C11_CSBRANGE		0x41c
 #define XUSB_CFG_ARU_CONTEXT			0x43c
+#define XUSB_CFG_ARU_FW_SCRATCH			0x440
 #define XUSB_CFG_ARU_CONTEXT_HS_PLS		0x478
 #define XUSB_CFG_ARU_CONTEXT_FS_PLS		0x47c
 #define XUSB_CFG_ARU_CONTEXT_HSFS_SPEED		0x480
@@ -116,6 +121,30 @@
 
 #define IMEM_BLOCK_SIZE				256
 
+#define FW_IOCTL_LOG_DEQUEUE_LOW		4
+#define FW_IOCTL_LOG_DEQUEUE_HIGH		5
+#define FW_IOCTL_TYPE_SHIFT			24
+#define FW_IOCTL_TYPE_MASK			0xff000000
+#define FW_LOG_SIZE				((int) sizeof(struct log_entry))
+#define FW_LOG_COUNT				4096
+#define FW_LOG_RING_SIZE			(FW_LOG_SIZE * FW_LOG_COUNT)
+#define FW_LOG_PAYLOAD_SIZE			27
+#define DRIVER					0x01
+#define CIRC_BUF_SIZE				(4 * (1 << 20))	/* 4MB */
+#define FW_LOG_THREAD_RELAX_MS			500
+
+/* tegra_xhci_firmware_log.flags bits */
+#define FW_LOG_CONTEXT_VALID			0
+#define FW_LOG_FILE_OPENED			1
+
+#define FW_MAJOR_VERSION(x)			(((x) >> 24) & 0xff)
+#define FW_MINOR_VERSION(x)			(((x) >> 16) & 0xff)
+
+enum build_info_log {
+	LOG_NONE = 0,
+	LOG_MEMORY
+};
+
 struct tegra_xhci_fw_cfgtbl {
 	u32 boot_loadaddr_in_imem;
 	u32 boot_codedfi_offset;
@@ -147,7 +176,32 @@ struct tegra_xhci_fw_cfgtbl {
 	u8 magic[8];
 	u32 ss_low_power_entry_timeout;
 	u8 num_hsic_port;
-	u8 padding[139]; /* Pad to 256 bytes */
+	u8 ss_portmap;
+	u8 build_log:4;
+	u8 build_type:4;
+	u8 padding[137]; /* Pad to 256 bytes */
+};
+
+struct log_entry {
+	u32 sequence_no;
+	u8 data[FW_LOG_PAYLOAD_SIZE];
+	u8 owner;
+};
+
+struct tegra_xhci_firmware_log {
+	dma_addr_t phys_addr;		/* dma-able address */
+	void *virt_addr;		/* kernel va of the shared log buffer */
+	struct log_entry *dequeue;	/* current dequeue pointer (va) */
+	struct circ_buf circ;		/* big circular buffer */
+	u32 seq;			/* log sequence number */
+
+	struct task_struct *thread;	/* a thread to consume log */
+	struct mutex mutex;
+	wait_queue_head_t read_wait;
+	wait_queue_head_t write_wait;
+	wait_queue_head_t intr_wait;
+	struct dentry *log_file;
+	unsigned long flags;
 };
 
 struct tegra_xhci_ipfs_context {
@@ -249,6 +303,9 @@ struct tegra_xhci_hcd {
 	size_t fw_size;
 	dma_addr_t fw_dma_addr;
 	bool fw_loaded;
+
+	struct dentry *debugfs_dir;
+	struct tegra_xhci_firmware_log log;
 };
 
 static struct hc_driver __read_mostly tegra_xhci_hc_driver;
@@ -303,6 +360,363 @@ static void csb_writel(struct tegra_xhci_hcd *tegra, u32 val, u32 addr)
 	fpci_writel(tegra, val, XUSB_CFG_CSB_BASE_ADDR + offset);
 }
 
+/* find next log entry in a tegra_xhci_firmware_log context */
+static inline struct log_entry *fw_log_next(
+		struct tegra_xhci_firmware_log *log, struct log_entry *this)
+{
+	struct log_entry *first = (struct log_entry *) log->virt_addr;
+	struct log_entry *last = first + FW_LOG_COUNT - 1;
+
+	WARN((this < first) || (this > last), "%s: invalid input\n", __func__);
+
+	return (this == last) ? first : (this + 1);
+}
+
+/* update dequeue pointer to firmware and tegra_xhci_firmware_log.dequeue */
+static inline void fw_log_update_deq_pointer(
+		struct tegra_xhci_firmware_log *log, int n)
+{
+	struct tegra_xhci_hcd *tegra =
+			container_of(log, struct tegra_xhci_hcd, log);
+	struct device *dev = tegra->dev;
+	struct log_entry *deq = tegra->log.dequeue;
+	dma_addr_t physical_addr;
+	u32 reg;
+
+	dev_vdbg(dev, "curr 0x%p fast-forward %d entries\n", deq, n);
+	while (n-- > 0)
+		deq = fw_log_next(log, deq);
+
+	tegra->log.dequeue = deq;
+	physical_addr = tegra->log.phys_addr +
+			((u8 *)deq - (u8 *)tegra->log.virt_addr);
+
+	/* update dequeue pointer to firmware */
+	reg = (FW_IOCTL_LOG_DEQUEUE_LOW << FW_IOCTL_TYPE_SHIFT);
+	reg |= (physical_addr & 0xffff); /* lower 16-bits */
+	fpci_writel(tegra, reg, XUSB_CFG_ARU_FW_SCRATCH);
+
+	reg = (FW_IOCTL_LOG_DEQUEUE_HIGH << FW_IOCTL_TYPE_SHIFT);
+	reg |= ((physical_addr >> 16) & 0xffff); /* higher 16-bits */
+	fpci_writel(tegra, reg, XUSB_CFG_ARU_FW_SCRATCH);
+
+	dev_vdbg(dev, "new 0x%p physical addr 0x%x\n", deq, (u32)physical_addr);
+}
+
+static inline bool circ_buffer_full(struct circ_buf *circ)
+{
+	int space = CIRC_SPACE(circ->head, circ->tail, CIRC_BUF_SIZE);
+
+	return (space <= FW_LOG_SIZE);
+}
+
+static inline bool fw_log_available(struct tegra_xhci_hcd *tegra)
+{
+	return (tegra->log.dequeue->owner == DRIVER);
+}
+
+/* wait firmware log thread to clean up shared log buffer with timeout value
+ *  in millisecond */
+static inline bool fw_log_wait_empty_timeout(struct tegra_xhci_hcd *tegra,
+		unsigned timeout)
+{
+	unsigned long target = jiffies + msecs_to_jiffies(timeout);
+	bool ret;
+
+	mutex_lock(&tegra->log.mutex);
+
+	while (fw_log_available(tegra) && time_is_after_jiffies(target)) {
+		mutex_unlock(&tegra->log.mutex);
+		usleep_range(1000, 2000);
+		mutex_lock(&tegra->log.mutex);
+	}
+
+	ret = fw_log_available(tegra);
+	mutex_unlock(&tegra->log.mutex);
+
+	return ret;
+}
+
+/*
+ * copy firmware log from device's buffer to driver's circular buffer.
+ * Return true if we still have firmware log in device's buffer to copy.
+ * This function returned due the driver's circular buffer is full. Caller
+ * should invoke this function again as soon as there is space in driver's
+ * circular buffer.
+ * Return false if device's buffer is empty.
+ */
+static inline bool fw_log_copy(struct tegra_xhci_hcd *tegra)
+{
+	struct device *dev = tegra->dev;
+	struct circ_buf *circ = &tegra->log.circ;
+	int head, tail;
+	int buffer_len, copy_len;
+	struct log_entry *entry;
+	struct log_entry *first = tegra->log.virt_addr;
+
+	while (fw_log_available(tegra)) {
+
+		/* calculate maximum contiguous driver buffer length */
+		head = circ->head;
+		tail = ACCESS_ONCE(circ->tail);
+		buffer_len = CIRC_SPACE_TO_END(head, tail, CIRC_BUF_SIZE);
+		/* round down to FW_LOG_SIZE */
+		buffer_len -= (buffer_len % FW_LOG_SIZE);
+		if (!buffer_len)
+			return true; /* log available but no space left */
+
+		/* calculate maximum contiguous log copy length */
+		entry = tegra->log.dequeue;
+		copy_len = 0;
+		do {
+			if (tegra->log.seq != entry->sequence_no) {
+				dev_warn(dev,
+				"%s: discontinuous seq no, expect %u get %u\n",
+				__func__, tegra->log.seq, entry->sequence_no);
+			}
+			tegra->log.seq = entry->sequence_no + 1;
+
+			copy_len += FW_LOG_SIZE;
+			buffer_len -= FW_LOG_SIZE;
+			if (!buffer_len)
+				break; /* no space left */
+			entry = fw_log_next(&tegra->log, entry);
+		} while ((entry->owner == DRIVER) && (entry != first));
+
+		memcpy(&circ->buf[head], tegra->log.dequeue, copy_len);
+		memset(tegra->log.dequeue, 0, copy_len);
+		circ->head = (circ->head + copy_len) & (CIRC_BUF_SIZE - 1);
+
+		mb(); /* make sure controller sees it */
+
+		fw_log_update_deq_pointer(&tegra->log, copy_len/FW_LOG_SIZE);
+
+		dev_vdbg(dev, "copied %d entries, new dequeue 0x%p\n",
+				copy_len/FW_LOG_SIZE, tegra->log.dequeue);
+		wake_up_interruptible(&tegra->log.read_wait);
+	}
+
+	return false;
+}
+
+static int fw_log_thread(void *data)
+{
+	struct tegra_xhci_hcd *tegra = data;
+	struct device *dev = tegra->dev;
+	struct circ_buf *circ = &tegra->log.circ;
+	bool logs_left;
+
+	dev_dbg(dev, "start firmware log thread\n");
+
+	do {
+		mutex_lock(&tegra->log.mutex);
+		if (circ_buffer_full(circ)) {
+			mutex_unlock(&tegra->log.mutex);
+			dev_info(dev, "%s: circ buffer full\n", __func__);
+			wait_event_interruptible(tegra->log.write_wait,
+			    kthread_should_stop() || !circ_buffer_full(circ));
+			mutex_lock(&tegra->log.mutex);
+		}
+
+		logs_left = fw_log_copy(tegra);
+		mutex_unlock(&tegra->log.mutex);
+
+		/* relax if no logs left  */
+		if (!logs_left)
+			wait_event_interruptible_timeout(tegra->log.intr_wait,
+				fw_log_available(tegra),
+				msecs_to_jiffies(FW_LOG_THREAD_RELAX_MS));
+	} while (!kthread_should_stop());
+
+	dev_dbg(dev, "stop firmware log thread\n");
+	return 0;
+}
+
+static inline bool circ_buffer_empty(struct circ_buf *circ)
+{
+	return (CIRC_CNT(circ->head, circ->tail, CIRC_BUF_SIZE) == 0);
+}
+
+static int fw_log_file_open(struct inode *inode, struct file *file)
+{
+	struct tegra_xhci_hcd *tegra;
+
+	file->private_data = inode->i_private;
+	tegra = file->private_data;
+
+	if (test_and_set_bit(FW_LOG_FILE_OPENED, &tegra->log.flags)) {
+		dev_info(tegra->dev, "%s: already opened\n", __func__);
+		return -EBUSY;
+	}
+
+	return 0;
+}
+
+static int fw_log_file_close(struct inode *inode, struct file *file)
+{
+	struct tegra_xhci_hcd *tegra = file->private_data;
+
+	clear_bit(FW_LOG_FILE_OPENED, &tegra->log.flags);
+
+	return 0;
+}
+
+static ssize_t fw_log_file_read(struct file *file, char __user *buf,
+		size_t count, loff_t *offp)
+{
+	struct tegra_xhci_hcd *tegra = file->private_data;
+	struct device *dev = tegra->dev;
+	struct circ_buf *circ = &tegra->log.circ;
+	int head, tail;
+	size_t n = 0;
+	int s;
+
+	mutex_lock(&tegra->log.mutex);
+
+	while (circ_buffer_empty(circ)) {
+		mutex_unlock(&tegra->log.mutex);
+		if (file->f_flags & O_NONBLOCK)
+			return -EAGAIN; /* non-blocking read */
+
+		dev_dbg(dev, "%s: nothing to read\n", __func__);
+
+		if (wait_event_interruptible(tegra->log.read_wait,
+				!circ_buffer_empty(circ)))
+			return -ERESTARTSYS;
+
+		if (mutex_lock_interruptible(&tegra->log.mutex))
+			return -ERESTARTSYS;
+	}
+
+	while (count > 0) {
+		head = ACCESS_ONCE(circ->head);
+		tail = circ->tail;
+		s = min_t(int, count,
+				CIRC_CNT_TO_END(head, tail, CIRC_BUF_SIZE));
+
+		if (s > 0) {
+			if (copy_to_user(&buf[n], &circ->buf[tail], s)) {
+				dev_warn(dev, "copy_to_user failed\n");
+				mutex_unlock(&tegra->log.mutex);
+				return -EFAULT;
+			}
+			circ->tail = (circ->tail + s) & (CIRC_BUF_SIZE - 1);
+
+			count -= s;
+			n += s;
+		} else
+			break;
+	}
+
+	mutex_unlock(&tegra->log.mutex);
+
+	wake_up_interruptible(&tegra->log.write_wait);
+
+	dev_dbg(dev, "%s: %zu bytes\n", __func__, n);
+
+	return n;
+}
+
+static const struct file_operations firmware_log_fops = {
+	.open		= fw_log_file_open,
+	.release	= fw_log_file_close,
+	.read		= fw_log_file_read,
+	.owner		= THIS_MODULE,
+};
+
+static int fw_log_init(struct tegra_xhci_hcd *tegra)
+{
+	struct device *dev = tegra->dev;
+	int rc = 0;
+
+	if (!tegra->debugfs_dir)
+		return -ENODEV; /* no debugfs support */
+
+	/* allocate buffer to be shared between driver and firmware */
+	tegra->log.virt_addr = dma_alloc_writecombine(dev,
+			FW_LOG_RING_SIZE, &tegra->log.phys_addr, GFP_KERNEL);
+
+	if (!tegra->log.virt_addr) {
+		dev_err(dev, "dma_alloc_writecombine() size %d failed\n",
+				FW_LOG_RING_SIZE);
+		return -ENOMEM;
+	}
+
+	dev_info(dev, "%d bytes log buffer physical 0x%u virtual 0x%p\n",
+		FW_LOG_RING_SIZE, (u32)tegra->log.phys_addr,
+		tegra->log.virt_addr);
+
+	memset(tegra->log.virt_addr, 0, FW_LOG_RING_SIZE);
+	tegra->log.dequeue = tegra->log.virt_addr;
+
+	tegra->log.circ.buf = vmalloc(CIRC_BUF_SIZE);
+	if (!tegra->log.circ.buf) {
+		rc = -ENOMEM;
+		goto error_free_dma;
+	}
+
+	tegra->log.circ.head = 0;
+	tegra->log.circ.tail = 0;
+
+	init_waitqueue_head(&tegra->log.read_wait);
+	init_waitqueue_head(&tegra->log.write_wait);
+	init_waitqueue_head(&tegra->log.intr_wait);
+
+	mutex_init(&tegra->log.mutex);
+
+	tegra->log.log_file = debugfs_create_file("firmware_log", S_IRUGO,
+			tegra->debugfs_dir, tegra, &firmware_log_fops);
+	if ((!tegra->log.log_file) ||
+			(tegra->log.log_file == ERR_PTR(-ENODEV))) {
+		dev_warn(dev, "debugfs_create_file() failed\n");
+		rc = -ENOMEM;
+		goto error_free_mem;
+	}
+
+	tegra->log.thread = kthread_run(fw_log_thread, tegra, "xusb-fw-log");
+	if (IS_ERR(tegra->log.thread)) {
+		dev_warn(dev, "kthread_run() failed\n");
+		rc = -ENOMEM;
+		goto error_remove_debugfs_file;
+	}
+
+	set_bit(FW_LOG_CONTEXT_VALID, &tegra->log.flags);
+	return rc;
+
+error_remove_debugfs_file:
+	debugfs_remove(tegra->log.log_file);
+error_free_mem:
+	vfree(tegra->log.circ.buf);
+error_free_dma:
+	dma_free_writecombine(dev, FW_LOG_RING_SIZE,
+			tegra->log.virt_addr, tegra->log.phys_addr);
+	memset(&tegra->log, 0, sizeof(tegra->log));
+	return rc;
+}
+
+static void fw_log_deinit(struct tegra_xhci_hcd *tegra)
+{
+	struct device *dev = tegra->dev;
+
+	if (test_and_clear_bit(FW_LOG_CONTEXT_VALID, &tegra->log.flags)) {
+
+		debugfs_remove(tegra->log.log_file);
+
+		wake_up_interruptible(&tegra->log.read_wait);
+		wake_up_interruptible(&tegra->log.write_wait);
+		kthread_stop(tegra->log.thread);
+
+		mutex_lock(&tegra->log.mutex);
+		dma_free_writecombine(dev, FW_LOG_RING_SIZE,
+			tegra->log.virt_addr, tegra->log.phys_addr);
+		vfree(tegra->log.circ.buf);
+		tegra->log.circ.head = tegra->log.circ.tail = 0;
+		mutex_unlock(&tegra->log.mutex);
+
+		mutex_destroy(&tegra->log.mutex);
+	}
+}
+
 static void tegra_xhci_ipfs_config(struct tegra_xhci_hcd *tegra)
 {
 	u32 reg;
@@ -351,6 +765,12 @@ static int tegra_xhci_load_firmware(struct tegra_xhci_hcd *tegra)
 	}
 
 	cfg_tbl = (struct tegra_xhci_fw_cfgtbl *)tegra->fw_data;
+
+	/* update the phys_log_buffer and total_entries */
+	if (test_bit(FW_LOG_CONTEXT_VALID, &tegra->log.flags)) {
+		cfg_tbl->phys_addr_log_buffer = tegra->log.phys_addr;
+		cfg_tbl->total_log_entries = FW_LOG_COUNT;
+	}
 
 	/* Program the size of DFI into ILOAD_ATTR. */
 	csb_writel(tegra, tegra->fw_size, XUSB_CSB_MP_ILOAD_ATTR);
@@ -427,9 +847,13 @@ static int tegra_xhci_load_firmware(struct tegra_xhci_hcd *tegra)
 
 	fw_time = le32_to_cpu(cfg_tbl->fwimg_created_time);
 	time_to_tm(fw_time, 0, &fw_tm);
-	dev_info(dev, "Firmware timestamp: %ld-%02d-%02d %02d:%02d:%02d UTC\n",
+	dev_info(dev, "Firmware timestamp: %ld-%02d-%02d %02d:%02d:%02d UTC, "\
+		      "Version: %02x.%02x %s\n",
 		 fw_tm.tm_year + 1900, fw_tm.tm_mon + 1, fw_tm.tm_mday,
-		 fw_tm.tm_hour, fw_tm.tm_min, fw_tm.tm_sec);
+		 fw_tm.tm_hour, fw_tm.tm_min, fw_tm.tm_sec,
+		 FW_MAJOR_VERSION(cfg_tbl->version_id),
+		 FW_MINOR_VERSION(cfg_tbl->version_id),
+		 (cfg_tbl->build_log == LOG_MEMORY) ? "debug" : "release");
 
 	return 0;
 }
@@ -781,6 +1205,8 @@ static irqreturn_t tegra_xhci_padctl_irq(int irq, void *dev_id)
 
 	pm_runtime_resume(tegra->dev);
 
+	wake_up_interruptible(&tegra->log.intr_wait);
+
 	return IRQ_HANDLED;
 }
 
@@ -884,6 +1310,24 @@ static const struct of_device_id tegra_xhci_of_match[] = {
 };
 MODULE_DEVICE_TABLE(of, tegra_xhci_of_match);
 
+static void tegra_xhci_debugfs_init(struct tegra_xhci_hcd *tegra)
+{
+	struct device *dev = tegra->dev;
+
+	tegra->debugfs_dir = debugfs_create_dir("tegra_xhci", NULL);
+	if (IS_ERR_OR_NULL(tegra->debugfs_dir)) {
+		tegra->debugfs_dir = NULL;
+		dev_warn(dev, "debugfs_create_dir() for tegra_xhci failed\n");
+		return;
+	}
+}
+
+static void tegra_xhci_debugfs_deinit(struct tegra_xhci_hcd *tegra)
+{
+	debugfs_remove(tegra->debugfs_dir);
+	tegra->debugfs_dir = NULL;
+}
+
 static void tegra_xhci_probe_finish(const struct firmware *fw, void *context)
 {
 	struct tegra_xhci_hcd *tegra = context;
@@ -905,6 +1349,9 @@ static void tegra_xhci_probe_finish(const struct firmware *fw, void *context)
 	if (!tegra->fw_data)
 		goto put_usb2_hcd;
 	memcpy(tegra->fw_data, fw->data, tegra->fw_size);
+
+	if (cfg_tbl->build_log == LOG_MEMORY)
+		fw_log_init(tegra);
 
 	ret = tegra_xhci_load_firmware(tegra);
 	if (ret < 0)
@@ -1186,6 +1633,8 @@ static int tegra_xhci_probe(struct platform_device *pdev)
 	if (ret < 0)
 		goto put_mbox;
 
+	tegra_xhci_debugfs_init(tegra);
+
 	tegra_xhci_update_data_role(tegra);
 
 	ret = request_firmware_nowait(THIS_MODULE, true,
@@ -1198,6 +1647,7 @@ static int tegra_xhci_probe(struct platform_device *pdev)
 	return 0;
 
 disable_phy:
+	tegra_xhci_debugfs_deinit(tegra);
 	tegra_xhci_phy_disable(tegra);
 put_mbox:
 	mbox_free_channel(tegra->mbox_chan);
@@ -1231,6 +1681,8 @@ static int tegra_xhci_remove(struct platform_device *pdev)
 
 	pm_runtime_get_sync(tegra->dev);
 
+	fw_log_deinit(tegra);
+	tegra_xhci_debugfs_deinit(tegra);
 	if (tegra->fw_loaded) {
 		xhci = hcd_to_xhci(hcd);
 		usb_remove_hcd(xhci->shared_hcd);
@@ -1488,6 +1940,13 @@ static int tegra_xhci_powergate(struct tegra_xhci_hcd *tegra, bool runtime)
 	clk_disable_unprepare(tegra->emc_clk);
 	clk_disable_unprepare(tegra->pll_e);
 
+	/* Rewind log buffer since firmware log context is gone in ELPG */
+	if (test_bit(FW_LOG_CONTEXT_VALID, &tegra->log.flags)) {
+		if (fw_log_wait_empty_timeout(tegra, 100))
+			xhci_warn(xhci, "still has logs\n");
+		tegra->log.dequeue = tegra->log.virt_addr;
+		tegra->log.seq = 0;
+	}
 unlock:
 	mutex_unlock(&tegra->lock);
 	dev_info(tegra->dev, "entering ELPG done\n");
