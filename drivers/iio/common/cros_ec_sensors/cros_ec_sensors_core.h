@@ -16,6 +16,8 @@
 #ifndef __CROS_EC_SENSORS_CORE_H
 #define __CROS_EC_SENSORS_CORE_H
 
+#include <linux/irqreturn.h>
+
 enum {
 	X,
 	Y,
@@ -117,6 +119,7 @@ int cros_ec_motion_send_host_cmd(struct cros_ec_sensors_core_state *state);
 
 /* List of extended channel specification for all sensors */
 extern const struct iio_chan_spec_ext_info cros_ec_sensors_ext_info[];
+extern const struct iio_chan_spec_ext_info cros_ec_sensors_limited_info[];
 
 #endif  /* __CROS_EC_SENSORS_CORE_H */
 
