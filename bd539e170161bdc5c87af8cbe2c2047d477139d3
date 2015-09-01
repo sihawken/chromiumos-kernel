@@ -22,6 +22,30 @@
       "revId": "bd539e170161bdc5c87af8cbe2c2047d477139d3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e486eed4_b6f97ef0",
+        "filename": "arch/arm64/boot/dts/tegra/tegra210-smaug.dtsi",
+        "patchSetId": 3
+      },
+      "lineNbr": 460,
+      "author": {
+        "id": 1000376
+      },
+      "writtenOn": "2015-09-01T23:30:51Z",
+      "side": 1,
+      "message": "it\u0027s not 15ms, it\u0027s 15s, and we change it to 6s in this CL, our thermal team tuned this value.",
+      "parentUuid": "444c1a8b_6ae7b3e7",
+      "range": {
+        "startLine": 460,
+        "startChar": 28,
+        "endLine": 460,
+        "endChar": 32
+      },
+      "revId": "bd539e170161bdc5c87af8cbe2c2047d477139d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
