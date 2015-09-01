@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e4618eea_630b5eef",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-09-01T21:56:19Z",
+      "side": 1,
+      "message": "Again, a little bit of prose in the commit description would be nice.  Generally anything other than super trivial changes (e.g. the one where you removed the useless variable) should have some description in the commit message.",
+      "revId": "c2d5eb11b20131e5b9ada1ab5131325949e4c502",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
