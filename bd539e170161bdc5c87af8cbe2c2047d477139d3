@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "444c1a8b_6ae7b3e7",
+        "filename": "arch/arm64/boot/dts/tegra/tegra210-smaug.dtsi",
+        "patchSetId": 3
+      },
+      "lineNbr": 460,
+      "author": {
+        "id": 1000256
+      },
+      "writtenOn": "2015-09-01T15:29:52Z",
+      "side": 1,
+      "message": "Just curiosity ... why decrease ... 15ms seems pretty fast?",
+      "range": {
+        "startLine": 460,
+        "startChar": 28,
+        "endLine": 460,
+        "endChar": 32
+      },
+      "revId": "bd539e170161bdc5c87af8cbe2c2047d477139d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
