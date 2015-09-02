@@ -16,6 +16,24 @@
       "revId": "d3edd9bd1bebd9c672ffbdcdf87aa10948015248",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "84ae1264_a922797d",
+        "filename": "drivers/net/wireless-3.8/mwifiex/pcie.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1801,
+      "author": {
+        "id": 1113759
+      },
+      "writtenOn": "2015-09-02T16:52:39Z",
+      "side": 1,
+      "message": "We have preallocated set of buffers whose physical addresses are shared with firmware for DMA. They are reused for events.\n\nData is zeroed out so that firmware can write new event to it.",
+      "parentUuid": "045f8228_91b33b44",
+      "revId": "d3edd9bd1bebd9c672ffbdcdf87aa10948015248",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
