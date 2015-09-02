@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "644d9e85_9f958bbf",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-09-02T17:26:16Z",
+      "side": 1,
+      "message": "drm/tegra",
+      "range": {
+        "startLine": 7,
+        "startChar": 10,
+        "endLine": 7,
+        "endChar": 15
+      },
+      "revId": "c0dbe830173aac98a590658fde4558a66d50740f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e4bd0e95_8977799a",
         "filename": "/COMMIT_MSG",
         "patchSetId": 2
@@ -13,6 +36,489 @@
       "writtenOn": "2015-09-02T12:45:10Z",
       "side": 1,
       "message": "Add bug number and test fields",
+      "revId": "c0dbe830173aac98a590658fde4558a66d50740f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "045f8228_94afa9b7",
+        "filename": "drivers/gpu/drm/tegra/Kconfig",
+        "patchSetId": 2
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-09-02T17:26:16Z",
+      "side": 1,
+      "message": "A little more description here would be nice, e.g. under what circumstances would we want to enable this?\n\nAlso, should this really even be a config option?  Can this not be detected at runtime, maybe by the presence of certain firmware files?",
+      "range": {
+        "startLine": 21,
+        "startChar": 3,
+        "endLine": 21,
+        "endChar": 52
+      },
+      "revId": "c0dbe830173aac98a590658fde4558a66d50740f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "644d9e85_9fa46bec",
+        "filename": "drivers/gpu/drm/tegra/nvdec.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-09-02T17:26:16Z",
+      "side": 1,
+      "message": "Ugh... this file really shouldn\u0027t exist.",
+      "range": {
+        "startLine": 27,
+        "startChar": 0,
+        "endLine": 27,
+        "endChar": 28
+      },
+      "revId": "c0dbe830173aac98a590658fde4558a66d50740f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6492fe15_f72aa012",
+        "filename": "drivers/gpu/drm/tegra/nvdec.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-09-02T17:26:16Z",
+      "side": 1,
+      "message": "nit: To be consistent with the rest of this function, use goto for error handling.",
+      "range": {
+        "startLine": 125,
+        "startChar": 0,
+        "endLine": 128,
+        "endChar": 3
+      },
+      "revId": "c0dbe830173aac98a590658fde4558a66d50740f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8497f201_45087930",
+        "filename": "drivers/gpu/drm/tegra/nvdec.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-09-02T17:26:16Z",
+      "side": 1,
+      "message": "Unnecessary braces.",
+      "range": {
+        "startLine": 158,
+        "startChar": 42,
+        "endLine": 158,
+        "endChar": 43
+      },
+      "revId": "c0dbe830173aac98a590658fde4558a66d50740f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e486eed4_cd7eecef",
+        "filename": "drivers/gpu/drm/tegra/nvdec.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 301,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-09-02T17:26:16Z",
+      "side": 1,
+      "message": "These filenames should be part of struct nvdec_config.",
+      "range": {
+        "startLine": 301,
+        "startChar": 45,
+        "endLine": 301,
+        "endChar": 80
+      },
+      "revId": "c0dbe830173aac98a590658fde4558a66d50740f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0484e2ca_ffd83892",
+        "filename": "drivers/gpu/drm/tegra/nvdec.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 303,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-09-02T17:26:16Z",
+      "side": 1,
+      "message": "Need to call host1x_module_idle() on error here.",
+      "range": {
+        "startLine": 302,
+        "startChar": 2,
+        "endLine": 303,
+        "endChar": 14
+      },
+      "revId": "c0dbe830173aac98a590658fde4558a66d50740f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6492fe15_97431cdd",
+        "filename": "drivers/gpu/drm/tegra/nvdec.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 311,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-09-02T17:26:16Z",
+      "side": 1,
+      "message": "And here.",
+      "range": {
+        "startLine": 310,
+        "startChar": 0,
+        "endLine": 311,
+        "endChar": 14
+      },
+      "revId": "c0dbe830173aac98a590658fde4558a66d50740f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0484e2ca_9f11ecd0",
+        "filename": "drivers/gpu/drm/tegra/nvdec.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 315,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-09-02T17:26:16Z",
+      "side": 1,
+      "message": "Unnecessary initialization.",
+      "range": {
+        "startLine": 315,
+        "startChar": 9,
+        "endLine": 315,
+        "endChar": 28
+      },
+      "revId": "c0dbe830173aac98a590658fde4558a66d50740f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8497f201_8583e1cd",
+        "filename": "drivers/gpu/drm/tegra/nvdec.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 320,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-09-02T17:26:16Z",
+      "side": 1,
+      "message": "Spaces around binary operators.",
+      "range": {
+        "startLine": 320,
+        "startChar": 37,
+        "endLine": 320,
+        "endChar": 38
+      },
+      "revId": "c0dbe830173aac98a590658fde4558a66d50740f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "84f1b2a4_8ebf5be4",
+        "filename": "drivers/gpu/drm/tegra/nvdec.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 327,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-09-02T17:26:16Z",
+      "side": 1,
+      "message": "If you need to get a mmio region, please use device-tree.  The iomap headers are deprecated and shouldn\u0027t even exist for arm64.",
+      "range": {
+        "startLine": 325,
+        "startChar": 0,
+        "endLine": 327,
+        "endChar": 33
+      },
+      "revId": "c0dbe830173aac98a590658fde4558a66d50740f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a40a365b_4fbe0dec",
+        "filename": "drivers/gpu/drm/tegra/nvdec.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 332,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-09-02T17:26:16Z",
+      "side": 1,
+      "message": "Unnecessary mask.",
+      "range": {
+        "startLine": 332,
+        "startChar": 48,
+        "endLine": 332,
+        "endChar": 58
+      },
+      "revId": "c0dbe830173aac98a590658fde4558a66d50740f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "84f1b2a4_0eb40b0a",
+        "filename": "drivers/gpu/drm/tegra/nvdec.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 333,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-09-02T17:26:16Z",
+      "side": 1,
+      "message": "Hex constants should be lower case.",
+      "range": {
+        "startLine": 333,
+        "startChar": 30,
+        "endLine": 333,
+        "endChar": 38
+      },
+      "revId": "c0dbe830173aac98a590658fde4558a66d50740f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c4072a51_10b4240a",
+        "filename": "drivers/gpu/drm/tegra/nvdec.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 335,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-09-02T17:26:16Z",
+      "side": 1,
+      "message": "Use dev_dbg()",
+      "range": {
+        "startLine": 335,
+        "startChar": 2,
+        "endLine": 335,
+        "endChar": 86
+      },
+      "revId": "c0dbe830173aac98a590658fde4558a66d50740f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c4072a51_50beaceb",
+        "filename": "drivers/gpu/drm/tegra/nvdec.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 343,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-09-02T17:26:16Z",
+      "side": 1,
+      "message": "Since the ucode is already loaded, let\u0027s pass NULL here.",
+      "range": {
+        "startLine": 343,
+        "startChar": 38,
+        "endLine": 343,
+        "endChar": 63
+      },
+      "revId": "c0dbe830173aac98a590658fde4558a66d50740f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6492fe15_97ea3c1d",
+        "filename": "drivers/gpu/drm/tegra/nvdec.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 360,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-09-02T17:26:16Z",
+      "side": 1,
+      "message": "Didn\u0027t this already get iounmap()\u0027ed above?",
+      "range": {
+        "startLine": 360,
+        "startChar": 2,
+        "endLine": 360,
+        "endChar": 15
+      },
+      "revId": "c0dbe830173aac98a590658fde4558a66d50740f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8497f201_457ab9b8",
+        "filename": "drivers/gpu/drm/tegra/nvdec.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 408,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-09-02T17:26:16Z",
+      "side": 1,
+      "message": "Why was this changed?",
+      "range": {
+        "startLine": 408,
+        "startChar": 4,
+        "endLine": 408,
+        "endChar": 20
+      },
+      "revId": "c0dbe830173aac98a590658fde4558a66d50740f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6492fe15_d79a04d6",
+        "filename": "drivers/gpu/drm/tegra/nvdec.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 422,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-09-02T17:26:16Z",
+      "side": 1,
+      "message": "Not an issue with this patch, but this should really be using container_of().",
+      "range": {
+        "startLine": 422,
+        "startChar": 23,
+        "endLine": 422,
+        "endChar": 45
+      },
+      "revId": "c0dbe830173aac98a590658fde4558a66d50740f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e486eed4_edcdf0bc",
+        "filename": "drivers/gpu/drm/tegra/nvdec.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 452,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-09-02T17:26:16Z",
+      "side": 1,
+      "message": "Don\u0027t assume that falcon_ls is the first member of struct nvdec (it isn\u0027t) - just use container_of().",
+      "range": {
+        "startLine": 452,
+        "startChar": 23,
+        "endLine": 452,
+        "endChar": 45
+      },
+      "revId": "c0dbe830173aac98a590658fde4558a66d50740f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8497f201_c56d69fa",
+        "filename": "drivers/gpu/drm/tegra/nvdec.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 466,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-09-02T17:26:16Z",
+      "side": 1,
+      "message": "These ops are mostly the same.  Maybe pull out the common parts into separate functions?",
+      "range": {
+        "startLine": 458,
+        "startChar": 0,
+        "endLine": 466,
+        "endChar": 2
+      },
+      "revId": "c0dbe830173aac98a590658fde4558a66d50740f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6492fe15_f7bce042",
+        "filename": "drivers/gpu/drm/tegra/nvdec.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 605,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-09-02T17:26:16Z",
+      "side": 1,
+      "message": "Unnecessary braces.",
+      "range": {
+        "startLine": 605,
+        "startChar": 42,
+        "endLine": 605,
+        "endChar": 43
+      },
+      "revId": "c0dbe830173aac98a590658fde4558a66d50740f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "84529221_5c215a36",
+        "filename": "drivers/gpu/drm/tegra/nvdec.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 626,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-09-02T17:26:16Z",
+      "side": 1,
+      "message": "More unnecessary braces.",
+      "range": {
+        "startLine": 626,
+        "startChar": 42,
+        "endLine": 626,
+        "endChar": 43
+      },
       "revId": "c0dbe830173aac98a590658fde4558a66d50740f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
