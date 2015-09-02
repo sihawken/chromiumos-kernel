@@ -1,0 +1,113 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e4bd0e95_c95ed15d",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8173-oak.dtsi",
+        "patchSetId": 73
+      },
+      "lineNbr": 248,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-09-02T04:02:55Z",
+      "side": 1,
+      "message": "add blank line here",
+      "revId": "9761e5ee40311316ce6501d7c5a35b824dcd38b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "444dfaad_5c235de7",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8173-oak.dtsi",
+        "patchSetId": 73
+      },
+      "lineNbr": 249,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-09-02T04:02:55Z",
+      "side": 1,
+      "message": "Perhaps something more generic, like:\n\n  anx7816: hdmi-bridge@72",
+      "range": {
+        "startLine": 249,
+        "startChar": 1,
+        "endLine": 249,
+        "endChar": 11
+      },
+      "revId": "9761e5ee40311316ce6501d7c5a35b824dcd38b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "04594273_5a7fd5a6",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8173-oak.dtsi",
+        "patchSetId": 73
+      },
+      "lineNbr": 251,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-09-02T04:02:55Z",
+      "side": 1,
+      "message": "okay",
+      "range": {
+        "startLine": 251,
+        "startChar": 12,
+        "endLine": 251,
+        "endChar": 14
+      },
+      "revId": "9761e5ee40311316ce6501d7c5a35b824dcd38b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "444dfaad_bc170180",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8173-oak.dtsi",
+        "patchSetId": 73
+      },
+      "lineNbr": 253,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-09-02T04:02:55Z",
+      "side": 1,
+      "message": "these should all be GPIO_ACTIVE_HIGH",
+      "range": {
+        "startLine": 253,
+        "startChar": 33,
+        "endLine": 253,
+        "endChar": 36
+      },
+      "revId": "9761e5ee40311316ce6501d7c5a35b824dcd38b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "244806a0_5b0d233f",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8173-oak.dtsi",
+        "patchSetId": 73
+      },
+      "lineNbr": 366,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-09-02T04:02:55Z",
+      "side": 1,
+      "message": "Move anx7816_ before aud_",
+      "range": {
+        "startLine": 366,
+        "startChar": 1,
+        "endLine": 366,
+        "endChar": 13
+      },
+      "revId": "9761e5ee40311316ce6501d7c5a35b824dcd38b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
