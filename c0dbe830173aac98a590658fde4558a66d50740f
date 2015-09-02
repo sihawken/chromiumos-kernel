@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e4bd0e95_8977799a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1001704
+      },
+      "writtenOn": "2015-09-02T12:45:10Z",
+      "side": 1,
+      "message": "Add bug number and test fields",
+      "revId": "c0dbe830173aac98a590658fde4558a66d50740f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
