@@ -26,7 +26,6 @@
 #include <linux/module.h>
 #include <linux/moduleparam.h>
 #include <linux/init.h>
-#include <linux/async.h>
 #include <linux/delay.h>
 #include <linux/pm.h>
 #include <linux/bitops.h>
@@ -1646,12 +1645,11 @@ static void dapm_widget_update(struct snd_soc_card *card)
 	}
 }
 
-/* Async callback run prior to DAPM sequences - brings to _PREPARE if
+/* Function run prior to DAPM sequences - brings to _PREPARE if
  * they're changing state.
  */
-static void dapm_pre_sequence_async(void *data, async_cookie_t cookie)
+static void dapm_pre_sequence(struct snd_soc_dapm_context *d)
 {
-	struct snd_soc_dapm_context *d = data;
 	int ret;
 
 	/* If we're off and we're not supposed to be go into STANDBY */
@@ -1678,12 +1676,11 @@ static void dapm_pre_sequence_async(void *data, async_cookie_t cookie)
 	}
 }
 
-/* Async callback run prior to DAPM sequences - brings to their final
+/* Function run prior to DAPM sequences - brings to their final
  * state.
  */
-static void dapm_post_sequence_async(void *data, async_cookie_t cookie)
+static void dapm_post_sequence(struct snd_soc_dapm_context *d)
 {
-	struct snd_soc_dapm_context *d = data;
 	int ret;
 
 	/* If we just powered the last thing off drop to standby bias */
@@ -1816,7 +1813,6 @@ static int dapm_power_widgets(struct snd_soc_card *card, int event)
 	struct snd_soc_dapm_context *d;
 	LIST_HEAD(up_list);
 	LIST_HEAD(down_list);
-	ASYNC_DOMAIN_EXCLUSIVE(async_domain);
 	enum snd_soc_bias_level bias;
 
 	lockdep_assert_held(&card->dapm_mutex);
@@ -1896,14 +1892,12 @@ static int dapm_power_widgets(struct snd_soc_card *card, int event)
 	trace_snd_soc_dapm_walk_done(card);
 
 	/* Run card bias changes at first */
-	dapm_pre_sequence_async(&card->dapm, 0);
-	/* Run other bias changes in parallel */
+	dapm_pre_sequence(&card->dapm);
+	/* Run other bias changes */
 	list_for_each_entry(d, &card->dapm_list, list) {
 		if (d != &card->dapm)
-			async_schedule_domain(dapm_pre_sequence_async, d,
-						&async_domain);
+			dapm_pre_sequence(d);
 	}
-	async_synchronize_full_domain(&async_domain);
 
 	list_for_each_entry(w, &down_list, power_list) {
 		dapm_seq_check_event(card, w, SND_SOC_DAPM_WILL_PMD);
@@ -1921,15 +1915,13 @@ static int dapm_power_widgets(struct snd_soc_card *card, int event)
 	/* Now power up. */
 	dapm_seq_run(card, &up_list, event, true);
 
-	/* Run all the bias changes in parallel */
+	/* Run all the bias changes */
 	list_for_each_entry(d, &card->dapm_list, list) {
 		if (d != &card->dapm)
-			async_schedule_domain(dapm_post_sequence_async, d,
-						&async_domain);
+			dapm_post_sequence(d);
 	}
-	async_synchronize_full_domain(&async_domain);
 	/* Run card bias changes at last */
-	dapm_post_sequence_async(&card->dapm, 0);
+	dapm_post_sequence(&card->dapm);
 
 	/* do we need to notify any clients that DAPM event is complete */
 	list_for_each_entry(d, &card->dapm_list, list) {
