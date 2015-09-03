@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "84529221_5e002475",
+        "filename": "drivers/gpu/drm/tegra/nvdec.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 336,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-09-03T23:23:39Z",
+      "side": 1,
+      "message": "nit: space around binary operators (also maybe a #define for this?)",
+      "range": {
+        "startLine": 336,
+        "startChar": 26,
+        "endLine": 336,
+        "endChar": 34
+      },
+      "revId": "6d7ca8e305e77d1d5a0c5f6c5a2eac27a1ad6c9f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
