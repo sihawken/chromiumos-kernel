@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "44a89a5b_045b7620",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2015-09-03T02:53:44Z",
+      "side": 1,
+      "message": "Is there a bug to track the MTK SPI-NOR effort? Maybe chrome-os-partner:40138 ? If that does not fit please file a new bug and assign these UPSTREAM to it.\n\nThanks.",
+      "revId": "24fc3f1489a6e8303fffa548256163c47966f1e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
