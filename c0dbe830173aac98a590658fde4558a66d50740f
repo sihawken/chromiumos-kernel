@@ -131,6 +131,30 @@
     },
     {
       "key": {
+        "uuid": "44141a88_d848fdf5",
+        "filename": "drivers/gpu/drm/tegra/Kconfig",
+        "patchSetId": 2
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-09-03T23:22:23Z",
+      "side": 1,
+      "message": "Ok, fair enough.",
+      "parentUuid": "44a89a5b_0485b68f",
+      "range": {
+        "startLine": 21,
+        "startChar": 3,
+        "endLine": 21,
+        "endChar": 52
+      },
+      "revId": "c0dbe830173aac98a590658fde4558a66d50740f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "644d9e85_9fa46bec",
         "filename": "drivers/gpu/drm/tegra/nvdec.c",
         "patchSetId": 2
@@ -554,6 +578,30 @@
     },
     {
       "key": {
+        "uuid": "644d9e85_1d2bde18",
+        "filename": "drivers/gpu/drm/tegra/nvdec.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 327,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-09-03T23:22:23Z",
+      "side": 1,
+      "message": "This memory range should be specified in the device-tree, i.e. in the nvdec\u0027s \"reg\" property.  It should be acquired in probe() like the nvdec registers.",
+      "parentUuid": "244806a0_3ee765e8",
+      "range": {
+        "startLine": 325,
+        "startChar": 0,
+        "endLine": 327,
+        "endChar": 33
+      },
+      "revId": "c0dbe830173aac98a590658fde4558a66d50740f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a40a365b_4fbe0dec",
         "filename": "drivers/gpu/drm/tegra/nvdec.c",
         "patchSetId": 2
@@ -730,6 +778,30 @@
       "side": 1,
       "message": "This is needed when we do not set config_nvdec_bootloader i.e. to always have a clear content decode like YouTube or local media player.",
       "parentUuid": "c4072a51_50beaceb",
+      "range": {
+        "startLine": 343,
+        "startChar": 38,
+        "endLine": 343,
+        "endChar": 63
+      },
+      "revId": "c0dbe830173aac98a590658fde4558a66d50740f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0484e2ca_76bd2a0e",
+        "filename": "drivers/gpu/drm/tegra/nvdec.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 343,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-09-03T23:22:23Z",
+      "side": 1,
+      "message": "But we\u0027ve already done a falcon_read_ucode() in both cases above.",
+      "parentUuid": "643e7eee_5d619b95",
       "range": {
         "startLine": 343,
         "startChar": 38,
