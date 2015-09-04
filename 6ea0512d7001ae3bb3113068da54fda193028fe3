@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "44a89a5b_44688e2e",
+        "filename": "drivers/soc/tegra/pmc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 2599,
+      "author": {
+        "id": 1001463
+      },
+      "writtenOn": "2015-09-04T06:14:13Z",
+      "side": 1,
+      "message": "This function ignores param \"id\" and register the notifier handler in a global notifier.\nSo this means everytime in \"tegra_powergate_sequence_power_up\", when the notifier call chain starts working, all registered notifier handles will be called, while in dc\u0027s handler, it will not check whether this notify is for dc power sequence up.\nSo I think the easiest way to fix this is, add a \"id\" param in notify handler, so that every handler can check whether this notify is for itself.",
+      "revId": "6ea0512d7001ae3bb3113068da54fda193028fe3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
