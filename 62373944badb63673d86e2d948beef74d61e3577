@@ -71,6 +71,47 @@
     },
     {
       "key": {
+        "uuid": "644d9e85_7d1c1200",
+        "filename": "drivers/gpu/drm/tegra/dc.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1602,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2015-09-04T01:56:47Z",
+      "side": 1,
+      "message": "Arguably everything should be of type u64 including the return value for this function; there is no reason to use an architecture-specific type which means that some architectures will overflow and others won\u0027t.",
+      "parentUuid": "84529221_6cafcfb8",
+      "range": {
+        "startLine": 1602,
+        "startChar": 8,
+        "endLine": 1602,
+        "endChar": 23
+      },
+      "revId": "62373944badb63673d86e2d948beef74d61e3577",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0484e2ca_79d3dd96",
+        "filename": "drivers/gpu/drm/tegra/dc.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1629,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2015-09-04T01:56:47Z",
+      "side": 1,
+      "message": "this I don\u0027t understand. If a plane overlaps another plane in the Y direction, then we count the whole plane. But if there is no overlap then somehow this plane isn\u0027t counted?\n\nAlso shouldn\u0027t this take blending into account?",
+      "revId": "62373944badb63673d86e2d948beef74d61e3577",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e4618eea_ac770b9a",
         "filename": "drivers/gpu/drm/tegra/dc.c",
         "patchSetId": 2
