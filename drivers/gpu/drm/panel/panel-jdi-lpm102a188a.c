@@ -17,6 +17,8 @@
 #include <linux/of_gpio.h>
 #include <linux/gpio/machine.h>
 #include <linux/regulator/consumer.h>
+#include <linux/regulator/driver.h>
+#include <linux/regulator/of_regulator.h>
 
 #include <drm/drmP.h>
 #include <drm/drm_crtc.h>
@@ -45,6 +47,10 @@ struct panel_jdi {
 
 	struct dentry *debugfs_entry;
 	u8 current_register;
+
+	struct regulator_dev *rdev;
+	struct regulator *sequence_supply;
+	bool sequence_enabled;
 };
 
 static inline struct panel_jdi *to_panel_jdi(struct drm_panel *panel)
@@ -162,8 +168,13 @@ static int panel_jdi_unprepare(struct drm_panel *panel)
 {
 	struct panel_jdi *jdi = to_panel_jdi(panel);
 
+printk("panel_jdi_unprepare: enabled %d\n", jdi->enabled);
+dump_stack();
 	if (!jdi->enabled)
 		return 0;
+
+	/* T8 = 1ms */
+	usleep_range(1000, 3000);
 
 	gpio_set_value(jdi->reset_gpio,
 		(jdi->reset_gpio_flags & GPIO_ACTIVE_LOW) ? 0 : 1);
@@ -174,8 +185,7 @@ static int panel_jdi_unprepare(struct drm_panel *panel)
 	gpio_set_value(jdi->enable_gpio,
 		(jdi->enable_gpio_flags & GPIO_ACTIVE_LOW) ? 1 : 0);
 
-	/* T5 = 2ms */
-	usleep_range(2000, 4000);
+	regulator_disable(jdi->sequence_supply);
 
 	jdi->enabled = false;
 
@@ -187,13 +197,21 @@ static int panel_jdi_prepare(struct drm_panel *panel)
 	struct panel_jdi *jdi = to_panel_jdi(panel);
 	int ret;
 
+printk("panel_jdi_prepare: enabled %d\n", jdi->enabled);
+dump_stack();
 	if (jdi->enabled)
 		return 0;
+
+	ret = regulator_enable(jdi->sequence_supply);
+	if (ret < 0) {
+		DRM_ERROR("panel power sequence regulator failed: %d\n", ret);
+		return ret;
+	}
 
 	gpio_set_value(jdi->enable_gpio,
 		(jdi->enable_gpio_flags & GPIO_ACTIVE_LOW) ? 0 : 1);
 
-	/* T2 = 10ms */
+	/* T3 = 10ms */
 	usleep_range(10000, 15000);
 
 	gpio_set_value(jdi->reset_gpio,
@@ -430,14 +448,91 @@ static const struct of_device_id jdi_of_match[] = {
 };
 MODULE_DEVICE_TABLE(of, jdi_of_match);
 
+
+static int sequence_regulator_enable(struct regulator_dev *rdev)
+{
+	struct panel_jdi *jdi = rdev_get_drvdata(rdev);
+	int ret;
+
+	ret = regulator_enable(jdi->supply);
+	if (ret < 0) {
+		DRM_ERROR("failed to enable supply: %d\n", ret);
+		return ret;
+	}
+
+	/* T1 = 2ms */
+	usleep_range(2000, 4000);
+
+	ret = regulator_enable(jdi->ddi_supply);
+	if (ret < 0) {
+		DRM_ERROR("failed to enable ddi_supply: %d\n", ret);
+		return ret;
+	}
+
+	/* T2 = 1ms */
+	usleep_range(1000, 3000);
+
+	jdi->sequence_enabled = true;
+
+	return 0;
+}
+
+static int sequence_regulator_disable(struct regulator_dev *rdev)
+{
+	struct panel_jdi *jdi = rdev_get_drvdata(rdev);
+
+	/* T5 = 2ms */
+	usleep_range(2000, 4000);
+
+	regulator_disable(jdi->ddi_supply);
+
+	/* T6 + T_power_fall2 = 2ms + 10us */
+	usleep_range(2010, 4000);
+
+	regulator_disable(jdi->supply);
+
+	/* T_v_power_down_period = 20ms */
+	msleep(20);
+
+	jdi->sequence_enabled = false;
+
+	return 0;
+}
+
+static int sequence_regulator_is_enabled(struct regulator_dev *rdev)
+{
+	struct panel_jdi *jdi = rdev_get_drvdata(rdev);
+
+	return jdi->sequence_enabled;
+}
+
+
+static struct regulator_ops sequence_regulator_ops = {
+	.is_enabled = sequence_regulator_is_enabled,
+	.enable = sequence_regulator_enable,
+	.disable = sequence_regulator_disable,
+};
+
+struct regulator_desc rdesc = {
+	.name = "jdi-panel-sequence-regulator",
+	.ops = &sequence_regulator_ops,
+	.type = REGULATOR_VOLTAGE,
+	.owner = THIS_MODULE,
+};
+
+static struct of_regulator_match panel_regulator_match = { .name = "virtual_reg", };
+
+extern struct regulator_dev *rdev_dbg;
 static int panel_jdi_setup_primary(struct mipi_dsi_device *dsi,
 			struct device_node *np)
 {
 	struct panel_jdi *jdi;
 	struct mipi_dsi_device *slave;
+	struct regulator_config config = { };
 	enum of_gpio_flags gpio_flags;
 	int ret;
 
+printk("panel_jdi_setup_primary:\n");
 	slave = of_find_mipi_dsi_device_by_node(np);
 	of_node_put(np);
 
@@ -493,23 +588,40 @@ static int panel_jdi_setup_primary(struct mipi_dsi_device *dsi,
 		return ret;
 	}
 
-	ret = regulator_enable(jdi->supply);
+	np = of_get_child_by_name(dsi->dev.of_node, "regulators");
+	if (!np) {
+		dev_err(&dsi->dev, "Device lacks regulator node\n");
+		return -ENODEV;
+	}
+	/* dsi->dev.of_node = np; */
+
+printk("panel_jdi_setup_primary: of_regulator_match\n");
+	ret = of_regulator_match(&dsi->dev, np, &panel_regulator_match, 1);
 	if (ret < 0) {
-		DRM_ERROR("failed to enable supply: %d\n", ret);
+		dev_err(&dsi->dev, "Parsing of regulator node failed: %d\n",
+			ret);
 		return ret;
 	}
+printk("panel_jdi_setup_primary: of_regulator_match returns %d\n", ret);
 
-	/* T1 = 2ms */
-	usleep_range(2000, 4000);
+	config.dev = &jdi->slave->dev;
+	config.init_data = panel_regulator_match.init_data;
+	config.driver_data = jdi;
+	config.of_node = panel_regulator_match.of_node;
 
-	ret = regulator_enable(jdi->ddi_supply);
-	if (ret < 0) {
-		DRM_ERROR("failed to enable ddi_supply: %d\n", ret);
+	jdi->rdev = devm_regulator_register(&jdi->slave->dev, &rdesc, &config);
+	if (IS_ERR(jdi->rdev)) {
+		ret = PTR_ERR(jdi->rdev);
+		DRM_ERROR("sequencing regulator %s register failed: %d\n",
+			  rdesc.name, ret);
 		return ret;
 	}
+	rdev_dbg = jdi->rdev;
 
-	/* T2 = 1ms */
-	usleep_range(1000, 3000);
+	jdi->sequence_supply = devm_regulator_get(&dsi->dev, "sequence");
+	if (IS_ERR(jdi->sequence_supply))
+		return PTR_ERR(jdi->sequence_supply);
+printk("panel_jdi_setup_primary: rdev %p, sequence reg %p, ddi reg %p, power reg %p\n", jdi->rdev, jdi->sequence_supply, jdi->ddi_supply, jdi->supply);
 
 	drm_panel_init(&jdi->base);
 	jdi->base.dev = &dsi->dev;
@@ -561,15 +673,10 @@ static int panel_jdi_dsi_remove(struct mipi_dsi_device *dsi)
 
 	panel_jdi_disable(&jdi->base);
 
-	regulator_disable(jdi->supply);
-
-	/* T6 = 2ms */
-	usleep_range(2000, 4000);
-
-	regulator_disable(jdi->ddi_supply);
-
-	/* Specified by JDI @ 50ms, subject to change */
-	msleep(50);
+	if (regulator_is_enabled(jdi->sequence_supply)) {
+		DRM_ERROR("cannot remove sequence regulator, still in use\n");
+		return -EBUSY;
+	}
 
 	drm_panel_detach(&jdi->base);
 	drm_panel_remove(&jdi->base);

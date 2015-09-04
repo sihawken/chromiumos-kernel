@@ -145,7 +145,7 @@ static struct device_node *of_get_regulator(struct device *dev, const char *supp
 	regnode = of_parse_phandle(dev->of_node, prop_name, 0);
 
 	if (!regnode) {
-		dev_dbg(dev, "Looking up %s property in node %s failed",
+		dev_warn(dev, "Looking up %s property in node %s failed",
 				prop_name, dev->of_node->full_name);
 		return NULL;
 	}
@@ -301,15 +301,27 @@ static int regulator_check_drms(struct regulator_dev *rdev)
 	return 0;
 }
 
+static void my_rdev_lock(struct regulator_dev *rdev, const char *func)
+{
+	printk("rdev %p (%s): %s mutex_lock\n", rdev, rdev->desc->name, func);
+	mutex_lock(&rdev->mutex);
+}
+
+static void my_rdev_unlock(struct regulator_dev *rdev, const char *func)
+{
+	mutex_unlock(&rdev->mutex);
+	printk("rdev %p (%s): %s mutex_unlock\n", rdev, rdev->desc->name, func);
+}
+
 static ssize_t regulator_uV_show(struct device *dev,
 				struct device_attribute *attr, char *buf)
 {
 	struct regulator_dev *rdev = dev_get_drvdata(dev);
 	ssize_t ret;
 
-	mutex_lock(&rdev->mutex);
+	my_rdev_lock(rdev, __func__);
 	ret = sprintf(buf, "%d\n", _regulator_get_voltage(rdev));
-	mutex_unlock(&rdev->mutex);
+	my_rdev_unlock(rdev, __func__);
 
 	return ret;
 }
@@ -373,9 +385,9 @@ static ssize_t regulator_state_show(struct device *dev,
 	struct regulator_dev *rdev = dev_get_drvdata(dev);
 	ssize_t ret;
 
-	mutex_lock(&rdev->mutex);
+	my_rdev_lock(rdev, __func__);
 	ret = regulator_print_state(buf, _regulator_is_enabled(rdev));
-	mutex_unlock(&rdev->mutex);
+	my_rdev_unlock(rdev, __func__);
 
 	return ret;
 }
@@ -483,10 +495,10 @@ static ssize_t regulator_total_uA_show(struct device *dev,
 	struct regulator *regulator;
 	int uA = 0;
 
-	mutex_lock(&rdev->mutex);
+	my_rdev_lock(rdev, __func__);
 	list_for_each_entry(regulator, &rdev->consumer_list, list)
 		uA += regulator->uA_load;
-	mutex_unlock(&rdev->mutex);
+	my_rdev_unlock(rdev, __func__);
 	return sprintf(buf, "%d\n", uA);
 }
 static DEVICE_ATTR(requested_microamps, 0444, regulator_total_uA_show, NULL);
@@ -1170,7 +1182,7 @@ static struct regulator *create_regulator(struct regulator_dev *rdev,
 	if (regulator == NULL)
 		return NULL;
 
-	mutex_lock(&rdev->mutex);
+	my_rdev_lock(rdev, __func__);
 	regulator->rdev = rdev;
 	list_add(&regulator->list, &rdev->consumer_list);
 
@@ -1222,12 +1234,12 @@ static struct regulator *create_regulator(struct regulator_dev *rdev,
 	    _regulator_is_enabled(rdev))
 		regulator->always_on = true;
 
-	mutex_unlock(&rdev->mutex);
+	my_rdev_unlock(rdev, __func__);
 	return regulator;
 overflow_err:
 	list_del(&regulator->list);
 	kfree(regulator);
-	mutex_unlock(&rdev->mutex);
+	my_rdev_unlock(rdev, __func__);
 	return NULL;
 }
 
@@ -1398,6 +1410,7 @@ found:
 		module_put(rdev->owner);
 		goto out;
 	}
+printk("created regulator %p for rdev %p (%s)\n", regulator, rdev, rdev->desc->name);
 
 	rdev->open_count++;
 	if (exclusive) {
@@ -1798,6 +1811,7 @@ static void _regulator_enable_delay(unsigned int delay)
 		udelay(us);
 }
 
+struct regulator_dev *rdev_dbg = NULL;
 static int _regulator_do_enable(struct regulator_dev *rdev)
 {
 	int ret, delay;
@@ -1868,6 +1882,7 @@ static int _regulator_enable(struct regulator_dev *rdev)
 {
 	int ret;
 
+	if (rdev == rdev_dbg) printk("_regulator_enable %s, use_count %d\n", rdev_get_name(rdev), rdev->use_count);
 	/* check voltage and requested load before enabling */
 	if (rdev->constraints &&
 	    (rdev->constraints->valid_ops_mask & REGULATOR_CHANGE_DRMS))
@@ -1921,9 +1936,11 @@ int regulator_enable(struct regulator *regulator)
 			return ret;
 	}
 
-	mutex_lock(&rdev->mutex);
+printk("regulator_enable: mutex_lock rdev %p\n", rdev);
+	my_rdev_lock(rdev, __func__);
 	ret = _regulator_enable(rdev);
-	mutex_unlock(&rdev->mutex);
+	my_rdev_unlock(rdev, __func__);
+printk("regulator_enable: mutex_unlocked rdev %p\n", rdev);
 
 	if (ret != 0 && rdev->supply)
 		regulator_disable(rdev->supply);
@@ -1966,6 +1983,7 @@ static int _regulator_disable(struct regulator_dev *rdev)
 {
 	int ret = 0;
 
+	if (rdev == rdev_dbg) printk("_regulator_disable %s, use_count %d\n", rdev_get_name(rdev), rdev->use_count);
 	if (WARN(rdev->use_count <= 0,
 		 "unbalanced disables for %s\n", rdev_get_name(rdev)))
 		return -EIO;
@@ -2019,9 +2037,11 @@ int regulator_disable(struct regulator *regulator)
 	if (regulator->always_on)
 		return 0;
 
-	mutex_lock(&rdev->mutex);
+printk("regulator_disable: mutex_lock rdev %p\n", rdev);
+	my_rdev_lock(rdev, __func__);
 	ret = _regulator_disable(rdev);
-	mutex_unlock(&rdev->mutex);
+	my_rdev_unlock(rdev, __func__);
+printk("regulator_disable: mutex_unlocked rdev %p\n", rdev);
 
 	if (ret == 0 && rdev->supply)
 		regulator_disable(rdev->supply);
@@ -2061,10 +2081,10 @@ int regulator_force_disable(struct regulator *regulator)
 	struct regulator_dev *rdev = regulator->rdev;
 	int ret;
 
-	mutex_lock(&rdev->mutex);
+	my_rdev_lock(rdev, __func__);
 	regulator->uA_load = 0;
 	ret = _regulator_force_disable(regulator->rdev);
-	mutex_unlock(&rdev->mutex);
+	my_rdev_unlock(rdev, __func__);
 
 	if (rdev->supply)
 		while (rdev->open_count--)
@@ -2080,7 +2100,8 @@ static void regulator_disable_work(struct work_struct *work)
 						  disable_work.work);
 	int count, i, ret;
 
-	mutex_lock(&rdev->mutex);
+printk("regulator_disable_work: mutex_lock rdev %p\n", rdev);
+	my_rdev_lock(rdev, __func__);
 
 	BUG_ON(!rdev->deferred_disables);
 
@@ -2093,7 +2114,8 @@ static void regulator_disable_work(struct work_struct *work)
 			rdev_err(rdev, "Deferred disable failed: %d\n", ret);
 	}
 
-	mutex_unlock(&rdev->mutex);
+	my_rdev_unlock(rdev, __func__);
+printk("regulator_disable_work: mutex_unlocked rdev %p\n", rdev);
 
 	if (rdev->supply) {
 		for (i = 0; i < count; i++) {
@@ -2129,9 +2151,9 @@ int regulator_disable_deferred(struct regulator *regulator, int ms)
 	if (!ms)
 		return regulator_disable(regulator);
 
-	mutex_lock(&rdev->mutex);
+	my_rdev_lock(rdev, __func__);
 	rdev->deferred_disables++;
-	mutex_unlock(&rdev->mutex);
+	my_rdev_unlock(rdev, __func__);
 
 	ret = queue_delayed_work(system_power_efficient_wq,
 				 &rdev->disable_work,
@@ -2255,9 +2277,9 @@ int regulator_list_voltage(struct regulator *regulator, unsigned selector)
 	if (ops->list_voltage) {
 		if (selector >= rdev->desc->n_voltages)
 			return -EINVAL;
-		mutex_lock(&rdev->mutex);
+		my_rdev_lock(rdev, __func__);
 		ret = ops->list_voltage(rdev, selector);
-		mutex_unlock(&rdev->mutex);
+		my_rdev_unlock(rdev, __func__);
 	} else if (rdev->supply) {
 		ret = regulator_list_voltage(rdev->supply, selector);
 	} else {
@@ -2315,9 +2337,9 @@ int regulator_get_hardware_vsel_register(struct regulator *regulator,
 		*vsel_reg = rdev->desc->vsel_reg;
 		*vsel_mask = rdev->desc->vsel_mask;
 	} else if (ops->get_voltage_sel_register) {
-		mutex_lock(&rdev->mutex);
+		my_rdev_lock(rdev, __func__);
 		ret = ops->get_voltage_sel_register(rdev, vsel_reg, vsel_mask);
-		mutex_unlock(&rdev->mutex);
+		my_rdev_unlock(rdev, __func__);
 	} else {
 		return -EOPNOTSUPP;
 	}
@@ -2593,7 +2615,7 @@ int regulator_set_voltage(struct regulator *regulator, int min_uV, int max_uV)
 	int old_min_uV, old_max_uV;
 	int current_uV;
 
-	mutex_lock(&rdev->mutex);
+	my_rdev_lock(rdev, __func__);
 
 	/* If we're setting the same range as last time the change
 	 * should be a noop (some cpufreq implementations use the same
@@ -2642,12 +2664,12 @@ int regulator_set_voltage(struct regulator *regulator, int min_uV, int max_uV)
 		goto out2;
 
 out:
-	mutex_unlock(&rdev->mutex);
+	my_rdev_unlock(rdev, __func__);
 	return ret;
 out2:
 	regulator->min_uV = old_min_uV;
 	regulator->max_uV = old_max_uV;
-	mutex_unlock(&rdev->mutex);
+	my_rdev_unlock(rdev, __func__);
 	return ret;
 }
 EXPORT_SYMBOL_GPL(regulator_set_voltage);
@@ -2750,7 +2772,7 @@ int regulator_sync_voltage(struct regulator *regulator)
 	struct regulator_dev *rdev = regulator->rdev;
 	int ret, min_uV, max_uV;
 
-	mutex_lock(&rdev->mutex);
+	my_rdev_lock(rdev, __func__);
 
 	if (!rdev->desc->ops->set_voltage &&
 	    !rdev->desc->ops->set_voltage_sel) {
@@ -2779,7 +2801,7 @@ int regulator_sync_voltage(struct regulator *regulator)
 	ret = _regulator_do_set_voltage(rdev, min_uV, max_uV);
 
 out:
-	mutex_unlock(&rdev->mutex);
+	my_rdev_unlock(rdev, __func__);
 	return ret;
 }
 EXPORT_SYMBOL_GPL(regulator_sync_voltage);
@@ -2855,7 +2877,7 @@ int regulator_set_current_limit(struct regulator *regulator,
 	struct regulator_dev *rdev = regulator->rdev;
 	int ret;
 
-	mutex_lock(&rdev->mutex);
+	my_rdev_lock(rdev, __func__);
 
 	/* sanity check */
 	if (!rdev->desc->ops->set_current_limit) {
@@ -2870,7 +2892,7 @@ int regulator_set_current_limit(struct regulator *regulator,
 
 	ret = rdev->desc->ops->set_current_limit(rdev, min_uA, max_uA);
 out:
-	mutex_unlock(&rdev->mutex);
+	my_rdev_unlock(rdev, __func__);
 	return ret;
 }
 EXPORT_SYMBOL_GPL(regulator_set_current_limit);
@@ -2879,7 +2901,7 @@ static int _regulator_get_current_limit(struct regulator_dev *rdev)
 {
 	int ret;
 
-	mutex_lock(&rdev->mutex);
+	my_rdev_lock(rdev, __func__);
 
 	/* sanity check */
 	if (!rdev->desc->ops->get_current_limit) {
@@ -2889,7 +2911,7 @@ static int _regulator_get_current_limit(struct regulator_dev *rdev)
 
 	ret = rdev->desc->ops->get_current_limit(rdev);
 out:
-	mutex_unlock(&rdev->mutex);
+	my_rdev_unlock(rdev, __func__);
 	return ret;
 }
 
@@ -2925,7 +2947,7 @@ int regulator_set_mode(struct regulator *regulator, unsigned int mode)
 	int ret;
 	int regulator_curr_mode;
 
-	mutex_lock(&rdev->mutex);
+	my_rdev_lock(rdev, __func__);
 
 	/* sanity check */
 	if (!rdev->desc->ops->set_mode) {
@@ -2949,7 +2971,7 @@ int regulator_set_mode(struct regulator *regulator, unsigned int mode)
 
 	ret = rdev->desc->ops->set_mode(rdev, mode);
 out:
-	mutex_unlock(&rdev->mutex);
+	my_rdev_unlock(rdev, __func__);
 	return ret;
 }
 EXPORT_SYMBOL_GPL(regulator_set_mode);
@@ -2958,7 +2980,7 @@ static unsigned int _regulator_get_mode(struct regulator_dev *rdev)
 {
 	int ret;
 
-	mutex_lock(&rdev->mutex);
+	my_rdev_lock(rdev, __func__);
 
 	/* sanity check */
 	if (!rdev->desc->ops->get_mode) {
@@ -2968,7 +2990,7 @@ static unsigned int _regulator_get_mode(struct regulator_dev *rdev)
 
 	ret = rdev->desc->ops->get_mode(rdev);
 out:
-	mutex_unlock(&rdev->mutex);
+	my_rdev_unlock(rdev, __func__);
 	return ret;
 }
 
@@ -3020,7 +3042,7 @@ int regulator_set_optimum_mode(struct regulator *regulator, int uA_load)
 	if (rdev->supply)
 		input_uV = regulator_get_voltage(rdev->supply);
 
-	mutex_lock(&rdev->mutex);
+	my_rdev_lock(rdev, __func__);
 
 	/*
 	 * first check to see if we can set modes at all, otherwise just
@@ -3081,7 +3103,7 @@ int regulator_set_optimum_mode(struct regulator *regulator, int uA_load)
 	}
 	ret = mode;
 out:
-	mutex_unlock(&rdev->mutex);
+	my_rdev_unlock(rdev, __func__);
 	return ret;
 }
 EXPORT_SYMBOL_GPL(regulator_set_optimum_mode);
@@ -3109,7 +3131,7 @@ int regulator_allow_bypass(struct regulator *regulator, bool enable)
 	    !(rdev->constraints->valid_ops_mask & REGULATOR_CHANGE_BYPASS))
 		return 0;
 
-	mutex_lock(&rdev->mutex);
+	my_rdev_lock(rdev, __func__);
 
 	if (enable && !regulator->bypass) {
 		rdev->bypass_count++;
@@ -3133,7 +3155,7 @@ int regulator_allow_bypass(struct regulator *regulator, bool enable)
 	if (ret == 0)
 		regulator->bypass = enable;
 
-	mutex_unlock(&rdev->mutex);
+	my_rdev_unlock(rdev, __func__);
 
 	return ret;
 }
@@ -3580,12 +3602,14 @@ regulator_register(const struct regulator_desc *regulator_desc,
 	int ret, i;
 	const char *supply = NULL;
 
+
 	if (regulator_desc == NULL || config == NULL)
 		return ERR_PTR(-EINVAL);
 
 	dev = config->dev;
 	WARN_ON(!dev);
 
+printk("regulator_register %s\n", regulator_desc->name);
 	if (regulator_desc->name == NULL || regulator_desc->ops == NULL)
 		return ERR_PTR(-EINVAL);
 
@@ -3616,6 +3640,7 @@ regulator_register(const struct regulator_desc *regulator_desc,
 	init_data = regulator_of_get_init_data(dev, regulator_desc,
 					       &rdev->dev.of_node);
 	if (!init_data) {
+printk("regulator_register: !initdata, use config->init_data %p\n", config->init_data);
 		init_data = config->init_data;
 		rdev->dev.of_node = of_node_get(config->of_node);
 	}
@@ -3640,6 +3665,7 @@ regulator_register(const struct regulator_desc *regulator_desc,
 	/* preform any regulator specific init */
 	if (init_data && init_data->regulator_init) {
 		ret = init_data->regulator_init(rdev->reg_data);
+printk("regulator_register: regulator_init returns %d\n", ret);
 		if (ret < 0)
 			goto clean;
 	}
@@ -3650,6 +3676,7 @@ regulator_register(const struct regulator_desc *regulator_desc,
 	dev_set_name(&rdev->dev, "regulator.%d",
 		     atomic_inc_return(&regulator_no) - 1);
 	ret = device_register(&rdev->dev);
+printk("regulator_register: device_register returns %d\n", ret);
 	if (ret != 0) {
 		put_device(&rdev->dev);
 		goto clean;
@@ -3812,9 +3839,9 @@ int regulator_suspend_prepare(suspend_state_t state)
 	mutex_lock(&regulator_list_mutex);
 	list_for_each_entry(rdev, &regulator_list, list) {
 
-		mutex_lock(&rdev->mutex);
+		my_rdev_lock(rdev, __func__);
 		ret = suspend_prepare(rdev, state);
-		mutex_unlock(&rdev->mutex);
+		my_rdev_unlock(rdev, __func__);
 
 		if (ret < 0) {
 			rdev_err(rdev, "failed to prepare\n");
@@ -3840,7 +3867,7 @@ int regulator_suspend_finish(void)
 
 	mutex_lock(&regulator_list_mutex);
 	list_for_each_entry(rdev, &regulator_list, list) {
-		mutex_lock(&rdev->mutex);
+		my_rdev_lock(rdev, __func__);
 		if (rdev->use_count > 0  || rdev->constraints->always_on) {
 			if (!_regulator_is_enabled(rdev)) {
 				error = _regulator_do_enable(rdev);
@@ -3858,7 +3885,7 @@ int regulator_suspend_finish(void)
 				ret = error;
 		}
 unlock:
-		mutex_unlock(&rdev->mutex);
+		my_rdev_unlock(rdev, __func__);
 	}
 	mutex_unlock(&regulator_list_mutex);
 	return ret;
@@ -4034,7 +4061,8 @@ static int __init regulator_init_complete(void)
 		if (c && !(c->valid_ops_mask & REGULATOR_CHANGE_STATUS))
 			continue;
 
-		mutex_lock(&rdev->mutex);
+printk("regulator_init_complete: mutex_lock rdev %p (%s)\n", rdev, rdev->desc->name);
+		my_rdev_lock(rdev, __func__);
 
 		if (rdev->use_count)
 			goto unlock;
@@ -4065,7 +4093,8 @@ static int __init regulator_init_complete(void)
 		}
 
 unlock:
-		mutex_unlock(&rdev->mutex);
+		my_rdev_unlock(rdev, __func__);
+printk("regulator_init_complete: mutex_unlocked rdev %p (%s)\n", rdev, rdev->desc->name);
 	}
 
 	mutex_unlock(&regulator_list_mutex);

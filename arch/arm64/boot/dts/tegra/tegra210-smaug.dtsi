@@ -56,9 +56,23 @@
 				reg = <0 0 0 0>;
 				power-supply = <&pplcd_vdd>;
 				ddi-supply = <&pp1800_lcdio>;
+				sequence-supply = <&panel_reg>;
 				enable-gpio = <&gpio TEGRA_GPIO(V, 1) GPIO_ACTIVE_HIGH>;
 				reset-gpio = <&gpio TEGRA_GPIO(V, 2) GPIO_ACTIVE_LOW>;
 				slave = <&secondary_panel>;
+
+				regulators {
+					compatible = "simple-bus";
+					device_type = "fixed-regulators";
+					#address-cells = <1>;
+					#size-cells = <0>;
+					panel_reg: virtual_reg {
+						compatible = "regulator-fixed";
+						reg = <0>;
+						regulator-name = "panel-sequence";
+						regulator-boot-on;
+					};
+				};
 			};
 		};
 	};
@@ -301,6 +315,7 @@
 			regulator-min-microvolt = <5000000>;
 			regulator-max-microvolt = <5000000>;
 		};
+
 	};
 
 	cpu_edp: cpu-edp {
@@ -489,6 +504,7 @@
 		reg = <0x20>;
 		status = "okay";
 		hid-descr-addr = <0x0020>;
+		touch-supply = <&panel_reg>;
 		interrupt-parent = <&gpio>;
 		interrupts = <TEGRA_GPIO(X, 1) IRQ_TYPE_EDGE_FALLING>;
 	};
@@ -876,8 +892,6 @@
 	backlight: lp8557-backlight@2c {
 		compatible = "ti,lp8557";
 		reg = <0x2c>;
-
-		power-supply = <&pplcd_vdd>;
 
 		bl-name = "lp8557-backlight";
 		dev-ctrl = /bits/ 8 <0x02>;
