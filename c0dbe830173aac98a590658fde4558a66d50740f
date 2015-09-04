@@ -602,6 +602,30 @@
     },
     {
       "key": {
+        "uuid": "e4bd0e95_cc457f7f",
+        "filename": "drivers/gpu/drm/tegra/nvdec.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 327,
+      "author": {
+        "id": 1002836
+      },
+      "writtenOn": "2015-09-04T05:39:36Z",
+      "side": 1,
+      "message": "We are only reading 3 MC registers here to determine WPR address and WPR size. If we acquire these regs in nvdec_probe like we do for nvdec\u0027s falcon regs, it may add more complexity just to read 3 MC regs. Also this code looks more aligned to downstream kernel. Should we still go ahead with adding memory range into device-tree?",
+      "parentUuid": "644d9e85_1d2bde18",
+      "range": {
+        "startLine": 325,
+        "startChar": 0,
+        "endLine": 327,
+        "endChar": 33
+      },
+      "revId": "c0dbe830173aac98a590658fde4558a66d50740f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a40a365b_4fbe0dec",
         "filename": "drivers/gpu/drm/tegra/nvdec.c",
         "patchSetId": 2
