@@ -626,6 +626,30 @@
     },
     {
       "key": {
+        "uuid": "0484e2ca_248d2827",
+        "filename": "drivers/gpu/drm/tegra/nvdec.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 327,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-09-04T16:29:16Z",
+      "side": 1,
+      "message": "Yes, those registers should be acquired via DT.  That is the proper way to map registers upstream.",
+      "parentUuid": "e4bd0e95_cc457f7f",
+      "range": {
+        "startLine": 325,
+        "startChar": 0,
+        "endLine": 327,
+        "endChar": 33
+      },
+      "revId": "c0dbe830173aac98a590658fde4558a66d50740f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a40a365b_4fbe0dec",
         "filename": "drivers/gpu/drm/tegra/nvdec.c",
         "patchSetId": 2
