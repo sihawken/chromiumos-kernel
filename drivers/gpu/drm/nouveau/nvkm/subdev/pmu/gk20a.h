@@ -732,6 +732,13 @@ struct gk20a_pmu_priv {
 	void *pmu_chip_data;
 	int (*pmu_setup_elpg)(struct nvkm_pmu *pmu);
 };
+
+struct gating_desc {
+	u32 addr;
+	u32 prod;
+	u32 disable;
+};
+
 void
 gpu_obj_memwr(struct nvkm_gpuobj *ucodeobj, int offset, void *src, int size);
 
@@ -795,6 +802,10 @@ gk20a_pmu_enable_elpg(struct nvkm_pmu *pmu, bool enable);
 
 void
 gk20a_pmu_setup_hw(struct work_struct *work);
+
+void
+gk20a_load_gating_prod(struct nvkm_pmu *pmu,
+			const struct gating_desc *desc, int size, bool enable);
 #define to_gk20a_priv(ptr) container_of(ptr, struct gk20a_pmu_priv, base)
 
 #endif

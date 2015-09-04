@@ -462,6 +462,321 @@ gm20b_pmu_setup_elpg(struct nvkm_pmu *pmu)
 	return ret;
 }
 
+/* slcg bus */
+static const
+struct gating_desc gm20b_slcg_bus[] = {
+	{.addr = 0x00001c04, .prod = 0x00000000, .disable = 0x000003fe},
+};
+
+/* slcg ce2 */
+static const
+struct gating_desc gm20b_slcg_ce2[] = {
+	{.addr = 0x00106f28, .prod = 0x00000000, .disable = 0x000007fe},
+};
+
+/* slcg chiplet */
+static const
+struct gating_desc gm20b_slcg_chiplet[] = {
+	{.addr = 0x0010c07c, .prod = 0x00000000, .disable = 0x00000007},
+	{.addr = 0x0010e07c, .prod = 0x00000000, .disable = 0x00000007},
+	{.addr = 0x0010d07c, .prod = 0x00000000, .disable = 0x00000007},
+	{.addr = 0x0010e17c, .prod = 0x00000000, .disable = 0x00000007},
+};
+
+/* slcg fb */
+static const
+struct gating_desc gm20b_slcg_fb[] = {
+	{.addr = 0x00100d14, .prod = 0x00000000, .disable = 0xfffffffe},
+	{.addr = 0x00100c9c, .prod = 0x00000000, .disable = 0x000001fe},
+};
+
+/* slcg fifo */
+static const
+struct gating_desc gm20b_slcg_fifo[] = {
+	{.addr = 0x000026ac, .prod = 0x00000100, .disable = 0x0001fffe},
+};
+
+/* slcg gr */
+static const
+struct gating_desc gm20b_slcg_gr[] = {
+	{.addr = 0x004041f4, .prod = 0x00000000, .disable = 0x03fffffe},
+	{.addr = 0x0040917c, .prod = 0x00020008, .disable = 0x0003fffe},
+	{.addr = 0x00409894, .prod = 0x00000040, .disable = 0x0003fffe},
+	{.addr = 0x004078c4, .prod = 0x00000000, .disable = 0x000001fe},
+	{.addr = 0x00406004, .prod = 0x00000000, .disable = 0x0001fffe},
+	{.addr = 0x00405864, .prod = 0x00000000, .disable = 0x000001fe},
+	{.addr = 0x00405910, .prod = 0xfffffff0, .disable = 0xfffffffe},
+	{.addr = 0x00408044, .prod = 0x00000000, .disable = 0x000007fe},
+	{.addr = 0x00407004, .prod = 0x00000000, .disable = 0x0000007e},
+	{.addr = 0x0041a17c, .prod = 0x00020008, .disable = 0x0003fffe},
+	{.addr = 0x0041a894, .prod = 0x00000040, .disable = 0x0003fffe},
+	{.addr = 0x00418504, .prod = 0x00000000, .disable = 0x0007fffe},
+	{.addr = 0x0041860c, .prod = 0x00000000, .disable = 0x000001fe},
+	{.addr = 0x0041868c, .prod = 0x00000000, .disable = 0x0000001e},
+	{.addr = 0x0041871c, .prod = 0x00000000, .disable = 0x0000003e},
+	{.addr = 0x00418388, .prod = 0x00000000, .disable = 0x00000001},
+	{.addr = 0x0041882c, .prod = 0x00000000, .disable = 0x0001fffe},
+	{.addr = 0x00418bc0, .prod = 0x00000000, .disable = 0x000001fe},
+	{.addr = 0x00418974, .prod = 0x00000000, .disable = 0x0001fffe},
+	{.addr = 0x00418c74, .prod = 0xffffffc0, .disable = 0xfffffffe},
+	{.addr = 0x00418cf4, .prod = 0xfffffffc, .disable = 0xfffffffe},
+	{.addr = 0x00418d74, .prod = 0xffffffe0, .disable = 0xfffffffe},
+	{.addr = 0x00418f10, .prod = 0xffffffe0, .disable = 0xfffffffe},
+	{.addr = 0x00418e10, .prod = 0xfffffffe, .disable = 0xfffffffe},
+	{.addr = 0x00419024, .prod = 0x000001fe, .disable = 0x000001fe},
+	{.addr = 0x0041889c, .prod = 0x00000000, .disable = 0x000001fe},
+	{.addr = 0x00419d64, .prod = 0x00000000, .disable = 0x000001ff},
+	{.addr = 0x00419a44, .prod = 0x00000000, .disable = 0x0000000e},
+	{.addr = 0x00419a4c, .prod = 0x00000000, .disable = 0x000001fe},
+	{.addr = 0x00419a54, .prod = 0x00000000, .disable = 0x0000003e},
+	{.addr = 0x00419a5c, .prod = 0x00000000, .disable = 0x0000000e},
+	{.addr = 0x00419a64, .prod = 0x00000000, .disable = 0x000001fe},
+	{.addr = 0x00419a6c, .prod = 0x00000000, .disable = 0x0000000e},
+	{.addr = 0x00419a74, .prod = 0x00000000, .disable = 0x0000000e},
+	{.addr = 0x00419a7c, .prod = 0x00000000, .disable = 0x0000003e},
+	{.addr = 0x00419a84, .prod = 0x00000000, .disable = 0x0000000e},
+	{.addr = 0x0041986c, .prod = 0x00000104, .disable = 0x00fffffe},
+	{.addr = 0x00419cd8, .prod = 0x00000000, .disable = 0x001ffffe},
+	{.addr = 0x00419ce0, .prod = 0x00000000, .disable = 0x001ffffe},
+	{.addr = 0x00419c74, .prod = 0x0000001e, .disable = 0x0000001e},
+	{.addr = 0x00419fd4, .prod = 0x00000000, .disable = 0x0003fffe},
+	{.addr = 0x00419fdc, .prod = 0xffedff00, .disable = 0xfffffffe},
+	{.addr = 0x00419fe4, .prod = 0x00001b00, .disable = 0x00001ffe},
+	{.addr = 0x00419ff4, .prod = 0x00000000, .disable = 0x00003ffe},
+	{.addr = 0x00419ffc, .prod = 0x00000000, .disable = 0x0001fffe},
+	{.addr = 0x0041be2c, .prod = 0x04115fc0, .disable = 0xfffffffe},
+	{.addr = 0x0041bfec, .prod = 0xfffffff0, .disable = 0xfffffffe},
+	{.addr = 0x0041bed4, .prod = 0xfffffff6, .disable = 0xfffffffe},
+	{.addr = 0x00408814, .prod = 0x00000000, .disable = 0x0001fffe},
+	{.addr = 0x0040881c, .prod = 0x00000000, .disable = 0x0001fffe},
+	{.addr = 0x00408a84, .prod = 0x00000000, .disable = 0x0001fffe},
+	{.addr = 0x00408a8c, .prod = 0x00000000, .disable = 0x0001fffe},
+	{.addr = 0x00408a94, .prod = 0x00000000, .disable = 0x0001fffe},
+	{.addr = 0x00408a9c, .prod = 0x00000000, .disable = 0x0001fffe},
+	{.addr = 0x00408aa4, .prod = 0x00000000, .disable = 0x0001fffe},
+	{.addr = 0x00408aac, .prod = 0x00000000, .disable = 0x0001fffe},
+	{.addr = 0x004089ac, .prod = 0x00000000, .disable = 0x0001fffe},
+	{.addr = 0x00408a24, .prod = 0x00000000, .disable = 0x000001ff},
+};
+
+/* slcg ltc */
+static const
+struct gating_desc gm20b_slcg_ltc[] = {
+	{.addr = 0x0017e050, .prod = 0x00000000, .disable = 0xfffffffe},
+	{.addr = 0x0017e35c, .prod = 0x00000000, .disable = 0xfffffffe},
+};
+
+/* slcg perf */
+static const
+struct gating_desc gm20b_slcg_perf[] = {
+	{.addr = 0x001be018, .prod = 0x000001ff, .disable = 0x00000000},
+	{.addr = 0x001bc018, .prod = 0x000001ff, .disable = 0x00000000},
+	{.addr = 0x001b8018, .prod = 0x000001ff, .disable = 0x00000000},
+	{.addr = 0x001b4124, .prod = 0x00000001, .disable = 0x00000000},
+};
+
+/* slcg PriRing */
+static const
+struct gating_desc gm20b_slcg_priring[] = {
+	{.addr = 0x001200a8, .prod = 0x00000000, .disable = 0x00000001},
+};
+
+/* slcg pwr_csb */
+static const
+struct gating_desc gm20b_slcg_pwr_csb[] = {
+	{.addr = 0x0000017c, .prod = 0x00020008, .disable = 0x0003fffe},
+	{.addr = 0x00000e74, .prod = 0x00000000, .disable = 0x0000000f},
+	{.addr = 0x00000a74, .prod = 0x00000000, .disable = 0x00007ffe},
+	{.addr = 0x000016b8, .prod = 0x00000000, .disable = 0x0000000f},
+};
+
+/* slcg pmu */
+static const
+struct gating_desc gm20b_slcg_pmu[] = {
+	{.addr = 0x0010a17c, .prod = 0x00020008, .disable = 0x0003fffe},
+	{.addr = 0x0010aa74, .prod = 0x00000000, .disable = 0x00007ffe},
+	{.addr = 0x0010ae74, .prod = 0x00000000, .disable = 0x0000000f},
+};
+
+/* therm gr */
+static const
+struct gating_desc gm20b_slcg_therm[] = {
+	{.addr = 0x000206b8, .prod = 0x00000000, .disable = 0x0000000f},
+};
+
+/* slcg Xbar */
+static const
+struct gating_desc gm20b_slcg_xbar[] = {
+	{.addr = 0x0013cbe4, .prod = 0x00000000, .disable = 0x1ffffffe},
+	{.addr = 0x0013cc04, .prod = 0x00000000, .disable = 0x1ffffffe},
+};
+
+/* blcg bus */
+static const
+struct gating_desc gm20b_blcg_bus[] = {
+	{.addr = 0x00001c00, .prod = 0x00000042, .disable = 0x00000000},
+};
+
+/* blcg fb */
+static const
+struct gating_desc gm20b_blcg_fb[] = {
+	{.addr = 0x00100d10, .prod = 0x0000c242, .disable = 0x00000000},
+	{.addr = 0x00100d30, .prod = 0x0000c242, .disable = 0x00000000},
+	{.addr = 0x00100d3c, .prod = 0x00000242, .disable = 0x00000000},
+	{.addr = 0x00100d48, .prod = 0x0000c242, .disable = 0x00000000},
+	{.addr = 0x00100d1c, .prod = 0x00000042, .disable = 0x00000000},
+	{.addr = 0x00100c98, .prod = 0x00000242, .disable = 0x00000000},
+};
+
+/* blcg fifo */
+static const
+struct gating_desc gm20b_blcg_fifo[] = {
+	{.addr = 0x000026a4, .prod = 0x0000c242, .disable = 0x00000000},
+};
+
+/* blcg gr */
+static const
+struct gating_desc gm20b_blcg_gr[] = {
+	{.addr = 0x004041f0, .prod = 0x00004046, .disable = 0x00000000},
+	{.addr = 0x00409890, .prod = 0x0000007f, .disable = 0x00000000},
+	{.addr = 0x004098b0, .prod = 0x0000007f, .disable = 0x00000000},
+	{.addr = 0x004078c0, .prod = 0x00000042, .disable = 0x00000000},
+	{.addr = 0x00406000, .prod = 0x00004044, .disable = 0x00000000},
+	{.addr = 0x00405860, .prod = 0x00004042, .disable = 0x00000000},
+	{.addr = 0x0040590c, .prod = 0x00004044, .disable = 0x00000000},
+	{.addr = 0x00408040, .prod = 0x00004044, .disable = 0x00000000},
+	{.addr = 0x00407000, .prod = 0x00004041, .disable = 0x00000000},
+	{.addr = 0x00405bf0, .prod = 0x00004044, .disable = 0x00000000},
+	{.addr = 0x0041a890, .prod = 0x0000007f, .disable = 0x00000000},
+	{.addr = 0x0041a8b0, .prod = 0x0000007f, .disable = 0x00000000},
+	{.addr = 0x00418500, .prod = 0x00004044, .disable = 0x00000000},
+	{.addr = 0x00418608, .prod = 0x00004042, .disable = 0x00000000},
+	{.addr = 0x00418688, .prod = 0x00004042, .disable = 0x00000000},
+	{.addr = 0x00418718, .prod = 0x00000042, .disable = 0x00000000},
+	{.addr = 0x00418828, .prod = 0x00000044, .disable = 0x00000000},
+	{.addr = 0x00418bbc, .prod = 0x00004042, .disable = 0x00000000},
+	{.addr = 0x00418970, .prod = 0x00004042, .disable = 0x00000000},
+	{.addr = 0x00418c70, .prod = 0x00004044, .disable = 0x00000000},
+	{.addr = 0x00418cf0, .prod = 0x00004044, .disable = 0x00000000},
+	{.addr = 0x00418d70, .prod = 0x00004044, .disable = 0x00000000},
+	{.addr = 0x00418f0c, .prod = 0x00004044, .disable = 0x00000000},
+	{.addr = 0x00418e0c, .prod = 0x00004044, .disable = 0x00000000},
+	{.addr = 0x00419020, .prod = 0x00004042, .disable = 0x00000000},
+	{.addr = 0x00419038, .prod = 0x00000042, .disable = 0x00000000},
+	{.addr = 0x00418898, .prod = 0x00000042, .disable = 0x00000000},
+	{.addr = 0x00419a40, .prod = 0x00000042, .disable = 0x00000000},
+	{.addr = 0x00419a48, .prod = 0x00004042, .disable = 0x00000000},
+	{.addr = 0x00419a50, .prod = 0x00004042, .disable = 0x00000000},
+	{.addr = 0x00419a58, .prod = 0x00004042, .disable = 0x00000000},
+	{.addr = 0x00419a60, .prod = 0x00004042, .disable = 0x00000000},
+	{.addr = 0x00419a68, .prod = 0x00004042, .disable = 0x00000000},
+	{.addr = 0x00419a70, .prod = 0x00004042, .disable = 0x00000000},
+	{.addr = 0x00419a78, .prod = 0x00004042, .disable = 0x00000000},
+	{.addr = 0x00419a80, .prod = 0x00004042, .disable = 0x00000000},
+	{.addr = 0x00419868, .prod = 0x00000042, .disable = 0x00000000},
+	{.addr = 0x00419cd4, .prod = 0x00000002, .disable = 0x00000000},
+	{.addr = 0x00419cdc, .prod = 0x00000002, .disable = 0x00000000},
+	{.addr = 0x00419c70, .prod = 0x00004044, .disable = 0x00000000},
+	{.addr = 0x00419fd0, .prod = 0x00004044, .disable = 0x00000000},
+	{.addr = 0x00419fd8, .prod = 0x00004046, .disable = 0x00000000},
+	{.addr = 0x00419fe0, .prod = 0x00004044, .disable = 0x00000000},
+	{.addr = 0x00419fe8, .prod = 0x00000042, .disable = 0x00000000},
+	{.addr = 0x00419ff0, .prod = 0x00004045, .disable = 0x00000000},
+	{.addr = 0x00419ff8, .prod = 0x00000002, .disable = 0x00000000},
+	{.addr = 0x00419f90, .prod = 0x00000002, .disable = 0x00000000},
+	{.addr = 0x0041be28, .prod = 0x00000042, .disable = 0x00000000},
+	{.addr = 0x0041bfe8, .prod = 0x00004044, .disable = 0x00000000},
+	{.addr = 0x0041bed0, .prod = 0x00004044, .disable = 0x00000000},
+	{.addr = 0x00408810, .prod = 0x00004042, .disable = 0x00000000},
+	{.addr = 0x00408818, .prod = 0x00004042, .disable = 0x00000000},
+	{.addr = 0x00408a80, .prod = 0x00004042, .disable = 0x00000000},
+	{.addr = 0x00408a88, .prod = 0x00004042, .disable = 0x00000000},
+	{.addr = 0x00408a90, .prod = 0x00004042, .disable = 0x00000000},
+	{.addr = 0x00408a98, .prod = 0x00004042, .disable = 0x00000000},
+	{.addr = 0x00408aa0, .prod = 0x00004042, .disable = 0x00000000},
+	{.addr = 0x00408aa8, .prod = 0x00004042, .disable = 0x00000000},
+	{.addr = 0x004089a8, .prod = 0x00004042, .disable = 0x00000000},
+	{.addr = 0x004089b0, .prod = 0x00000042, .disable = 0x00000000},
+	{.addr = 0x004089b8, .prod = 0x00004042, .disable = 0x00000000},
+};
+
+/* blcg ltc */
+static const
+struct gating_desc gm20b_blcg_ltc[] = {
+	{.addr = 0x0017e030, .prod = 0x00000044, .disable = 0x00000000},
+	{.addr = 0x0017e040, .prod = 0x00000044, .disable = 0x00000000},
+	{.addr = 0x0017e3e0, .prod = 0x00000044, .disable = 0x00000000},
+	{.addr = 0x0017e3c8, .prod = 0x00000044, .disable = 0x00000000},
+};
+
+/* blcg pwr_csb  */
+static const
+struct gating_desc gm20b_blcg_pwr_csb[] = {
+	{.addr = 0x00000a70, .prod = 0x00000045, .disable = 0x00000000},
+};
+
+/* blcg pmu */
+static const
+struct gating_desc gm20b_blcg_pmu[] = {
+	{.addr = 0x0010aa70, .prod = 0x00000045, .disable = 0x00000000},
+};
+
+/* blcg Xbar */
+static const
+struct gating_desc gm20b_blcg_xbar[] = {
+	{.addr = 0x0013cbe0, .prod = 0x00000042, .disable = 0x00000000},
+	{.addr = 0x0013cc00, .prod = 0x00000042, .disable = 0x00000000},
+};
+
+static int
+gm20b_pmu_enable_clk_gating(struct nvkm_pmu *pmu, bool enable)
+{
+	gk20a_load_gating_prod(pmu, gm20b_slcg_bus,
+					ARRAY_SIZE(gm20b_slcg_bus), enable);
+	gk20a_load_gating_prod(pmu, gm20b_slcg_ce2,
+					ARRAY_SIZE(gm20b_slcg_ce2), enable);
+	gk20a_load_gating_prod(pmu, gm20b_slcg_chiplet,
+					ARRAY_SIZE(gm20b_slcg_chiplet), enable);
+	gk20a_load_gating_prod(pmu, gm20b_slcg_fb,
+					ARRAY_SIZE(gm20b_slcg_fb), enable);
+	gk20a_load_gating_prod(pmu, gm20b_slcg_fifo,
+					ARRAY_SIZE(gm20b_slcg_fifo), enable);
+	gk20a_load_gating_prod(pmu, gm20b_slcg_gr,
+					ARRAY_SIZE(gm20b_slcg_gr), enable);
+	gk20a_load_gating_prod(pmu, gm20b_slcg_ltc,
+					ARRAY_SIZE(gm20b_slcg_ltc), enable);
+	gk20a_load_gating_prod(pmu, gm20b_slcg_perf,
+					ARRAY_SIZE(gm20b_slcg_perf), enable);
+	gk20a_load_gating_prod(pmu, gm20b_slcg_priring,
+					ARRAY_SIZE(gm20b_slcg_priring), enable);
+	gk20a_load_gating_prod(pmu, gm20b_slcg_pwr_csb,
+					ARRAY_SIZE(gm20b_slcg_pwr_csb), enable);
+	gk20a_load_gating_prod(pmu, gm20b_slcg_therm,
+					ARRAY_SIZE(gm20b_slcg_therm), enable);
+	gk20a_load_gating_prod(pmu, gm20b_slcg_pmu,
+					ARRAY_SIZE(gm20b_slcg_pmu), enable);
+	gk20a_load_gating_prod(pmu, gm20b_slcg_xbar,
+					ARRAY_SIZE(gm20b_slcg_xbar), enable);
+	gk20a_load_gating_prod(pmu, gm20b_blcg_bus,
+					ARRAY_SIZE(gm20b_blcg_bus), enable);
+	gk20a_load_gating_prod(pmu, gm20b_blcg_fb,
+					ARRAY_SIZE(gm20b_blcg_fb), enable);
+	gk20a_load_gating_prod(pmu, gm20b_blcg_fifo,
+					ARRAY_SIZE(gm20b_blcg_fifo), enable);
+	gk20a_load_gating_prod(pmu, gm20b_blcg_gr,
+					ARRAY_SIZE(gm20b_blcg_gr), enable);
+	gk20a_load_gating_prod(pmu, gm20b_blcg_ltc,
+					ARRAY_SIZE(gm20b_blcg_ltc), enable);
+	gk20a_load_gating_prod(pmu, gm20b_blcg_pmu,
+					ARRAY_SIZE(gm20b_blcg_pmu), enable);
+	gk20a_load_gating_prod(pmu, gm20b_blcg_pwr_csb,
+					ARRAY_SIZE(gm20b_blcg_pwr_csb), enable);
+	gk20a_load_gating_prod(pmu, gm20b_blcg_xbar,
+					ARRAY_SIZE(gm20b_blcg_xbar), enable);
+
+	return 0;
+}
+
 int
 pmu_reset(struct nvkm_pmu *ppmu, struct nvkm_mc *pmc)
 {
@@ -2248,6 +2563,7 @@ gm20b_pmu_init(struct nvkm_object *object) {
 	ppmu->secure_bootstrap = gm20b_boot_secure;
 	ppmu->boot_fecs = gm20b_boot_fecs;
 	ppmu->enable_elpg = gk20a_pmu_enable_elpg;
+	ppmu->enable_clk_gating = gm20b_pmu_enable_clk_gating;
 	ppmu->fecs_secure_boot = true;
 	ppmu->gpccs_secure_boot = false;
 

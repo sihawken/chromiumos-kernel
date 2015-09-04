@@ -42,6 +42,7 @@ struct nvkm_pmu {
 	struct nvkm_pmu_priv_vm *pmu_vm;
 	int (*secure_bootstrap)(struct nvkm_pmu *);
 	int (*enable_elpg)(struct nvkm_pmu *, bool);
+	int (*enable_clk_gating)(struct nvkm_pmu *, bool);
 	int (*boot_fecs)(struct nvkm_pmu *);
 	int (*message)(struct nvkm_pmu *, u32[2], u32, u32, u32, u32);
 	void (*pgob)(struct nvkm_pmu *, bool);

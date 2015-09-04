@@ -96,10 +96,302 @@ enum {
 
 #define PMU_RC_MSG_TYPE_UNHANDLED_CMD	0
 
+/* slcg gr */
+static const
+struct gating_desc gk20a_slcg_gr[] = {
+	{.addr = 0x004041f4, .prod = 0x00000000, .disable = 0x03fffffe},
+	{.addr = 0x00409894, .prod = 0x00000040, .disable = 0x0003fffe},
+	{.addr = 0x004078c4, .prod = 0x00000000, .disable = 0x000001fe},
+	{.addr = 0x00406004, .prod = 0x00000000, .disable = 0x0001fffe},
+	{.addr = 0x00405864, .prod = 0x00000000, .disable = 0x000001fe},
+	{.addr = 0x00405910, .prod = 0x00000000, .disable = 0xfffffffe},
+	{.addr = 0x00408044, .prod = 0x00000000, .disable = 0x000007fe},
+	{.addr = 0x00407004, .prod = 0x00000000, .disable = 0x0000001e},
+	{.addr = 0x0041a894, .prod = 0x00000000, .disable = 0x0003fffe},
+	{.addr = 0x00418504, .prod = 0x00000000, .disable = 0x0001fffe},
+	{.addr = 0x0041860c, .prod = 0x00000000, .disable = 0x000001fe},
+	{.addr = 0x0041868c, .prod = 0x00000000, .disable = 0x0000001e},
+	{.addr = 0x0041871c, .prod = 0x00000000, .disable = 0x0000003e},
+	{.addr = 0x00418388, .prod = 0x00000000, .disable = 0x00000001},
+	{.addr = 0x0041882c, .prod = 0x00000000, .disable = 0x0001fffe},
+	{.addr = 0x00418bc0, .prod = 0x00000000, .disable = 0x000001fe},
+	{.addr = 0x00418974, .prod = 0x00000000, .disable = 0x0001fffe},
+	{.addr = 0x00418c74, .prod = 0x00000000, .disable = 0xfffffffe},
+	{.addr = 0x00418cf4, .prod = 0x00000000, .disable = 0xfffffffe},
+	{.addr = 0x00418d74, .prod = 0x00000000, .disable = 0xfffffffe},
+	{.addr = 0x00418f10, .prod = 0x00000000, .disable = 0xfffffffe},
+	{.addr = 0x00418e10, .prod = 0x00000000, .disable = 0xfffffffe},
+	{.addr = 0x00419024, .prod = 0x00000000, .disable = 0x000001fe},
+	{.addr = 0x00419a44, .prod = 0x00000000, .disable = 0x0000000e},
+	{.addr = 0x00419a4c, .prod = 0x00000000, .disable = 0x000001fe},
+	{.addr = 0x00419a54, .prod = 0x00000000, .disable = 0x0000003e},
+	{.addr = 0x00419a5c, .prod = 0x00000000, .disable = 0x0000000e},
+	{.addr = 0x00419a64, .prod = 0x00000000, .disable = 0x000001fe},
+	{.addr = 0x00419a6c, .prod = 0x00000000, .disable = 0x0000000e},
+	{.addr = 0x00419a74, .prod = 0x00000000, .disable = 0x0000000e},
+	{.addr = 0x00419a7c, .prod = 0x00000000, .disable = 0x0000003e},
+	{.addr = 0x00419a84, .prod = 0x00000000, .disable = 0x0000000e},
+	{.addr = 0x00419ad0, .prod = 0x00000000, .disable = 0x0000000e},
+	{.addr = 0x0041986c, .prod = 0x0000dfc0, .disable = 0x00fffffe},
+	{.addr = 0x00419cd8, .prod = 0x00000000, .disable = 0x001ffffe},
+	{.addr = 0x00419ce0, .prod = 0x00000000, .disable = 0x001ffffe},
+	{.addr = 0x00419c74, .prod = 0x00000000, .disable = 0x0000001e},
+	{.addr = 0x00419fd4, .prod = 0x00000000, .disable = 0x0003fffe},
+	{.addr = 0x00419fdc, .prod = 0x00000000, .disable = 0xfffffffe},
+	{.addr = 0x00419fe4, .prod = 0x00000000, .disable = 0x0000000e},
+	{.addr = 0x00419ff4, .prod = 0x00000000, .disable = 0x00003ffe},
+	{.addr = 0x00419ffc, .prod = 0x00000000, .disable = 0x0001fffe},
+	{.addr = 0x0041be2c, .prod = 0x020bbfc0, .disable = 0xfffffffe},
+	{.addr = 0x0041bfec, .prod = 0x00000000, .disable = 0xfffffffe},
+	{.addr = 0x0041bed4, .prod = 0x00000000, .disable = 0xfffffffe},
+	{.addr = 0x00408814, .prod = 0x00000000, .disable = 0x0001fffe},
+	{.addr = 0x0040881c, .prod = 0x00000000, .disable = 0x0001fffe},
+	{.addr = 0x00408a84, .prod = 0x00000000, .disable = 0x0001fffe},
+	{.addr = 0x00408a8c, .prod = 0x00000000, .disable = 0x0001fffe},
+	{.addr = 0x00408a94, .prod = 0x00000000, .disable = 0x0001fffe},
+	{.addr = 0x00408a9c, .prod = 0x00000000, .disable = 0x0001fffe},
+	{.addr = 0x00408aa4, .prod = 0x00000000, .disable = 0x0001fffe},
+	{.addr = 0x00408aac, .prod = 0x00000000, .disable = 0x0001fffe},
+	{.addr = 0x004089ac, .prod = 0x00000000, .disable = 0x0001fffe},
+	{.addr = 0x00408a24, .prod = 0x00000000, .disable = 0x000001ff},
+	{.addr = 0x0017e050, .prod = 0x00000000, .disable = 0x00fffffe},
+	{.addr = 0x001200a8, .prod = 0x00000000, .disable = 0x00000001},
+	{.addr = 0x0010e48c, .prod = 0x00000000, .disable = 0x0000003e},
+	{.addr = 0x00001c04, .prod = 0x00000000, .disable = 0x000000fe},
+	{.addr = 0x00106f28, .prod = 0x00000040, .disable = 0x000007fe},
+	{.addr = 0x000206b8, .prod = 0x00000000, .disable = 0x0000000f},
+	{.addr = 0x0017ea98, .prod = 0x00000000, .disable = 0xfffffffe},
+	{.addr = 0x00106f28, .prod = 0x00000040, .disable = 0x000007fe},
+	{.addr = 0x00120048, .prod = 0x00000000, .disable = 0x00000049},
+};
+
+/* slcg perf */
+static const
+struct gating_desc gk20a_slcg_perf[] = {
+	{.addr = 0x001be018, .prod = 0x000001ff, .disable = 0x00000000},
+	{.addr = 0x001bc018, .prod = 0x000001ff, .disable = 0x00000000},
+	{.addr = 0x001b8018, .prod = 0x000001ff, .disable = 0x00000000},
+	{.addr = 0x001b4124, .prod = 0x00000001, .disable = 0x00000000},
+};
+
+/* blcg gr */
+static const
+struct gating_desc gk20a_blcg_gr[] = {
+	{.addr = 0x004041f0, .prod = 0x00004046, .disable = 0x00000000},
+	{.addr = 0x00409890, .prod = 0x0000007f, .disable = 0x00000000},
+	{.addr = 0x004098b0, .prod = 0x0000007f, .disable = 0x00000000},
+	{.addr = 0x004078c0, .prod = 0x00000042, .disable = 0x00000000},
+	{.addr = 0x00406000, .prod = 0x00004044, .disable = 0x00000000},
+	{.addr = 0x00405860, .prod = 0x00004042, .disable = 0x00000000},
+	{.addr = 0x0040590c, .prod = 0x00004044, .disable = 0x00000000},
+	{.addr = 0x00408040, .prod = 0x00004044, .disable = 0x00000000},
+	{.addr = 0x00407000, .prod = 0x00004041, .disable = 0x00000000},
+	{.addr = 0x00405bf0, .prod = 0x00004044, .disable = 0x00000000},
+	{.addr = 0x0041a890, .prod = 0x0000007f, .disable = 0x00000000},
+	{.addr = 0x0041a8b0, .prod = 0x0000007f, .disable = 0x00000000},
+	{.addr = 0x00418500, .prod = 0x00004044, .disable = 0x00000000},
+	{.addr = 0x00418608, .prod = 0x00004042, .disable = 0x00000000},
+	{.addr = 0x00418688, .prod = 0x00004042, .disable = 0x00000000},
+	{.addr = 0x00418718, .prod = 0x00000042, .disable = 0x00000000},
+	{.addr = 0x00418828, .prod = 0x00000044, .disable = 0x00000000},
+	{.addr = 0x00418bbc, .prod = 0x00004042, .disable = 0x00000000},
+	{.addr = 0x00418970, .prod = 0x00004042, .disable = 0x00000000},
+	{.addr = 0x00418c70, .prod = 0x00004044, .disable = 0x00000000},
+	{.addr = 0x00418cf0, .prod = 0x00004044, .disable = 0x00000000},
+	{.addr = 0x00418d70, .prod = 0x00004044, .disable = 0x00000000},
+	{.addr = 0x00418f0c, .prod = 0x00004044, .disable = 0x00000000},
+	{.addr = 0x00418e0c, .prod = 0x00004044, .disable = 0x00000000},
+	{.addr = 0x00419020, .prod = 0x00004042, .disable = 0x00000000},
+	{.addr = 0x00419038, .prod = 0x00000042, .disable = 0x00000000},
+	{.addr = 0x00419a40, .prod = 0x00004042, .disable = 0x00000000},
+	{.addr = 0x00419a48, .prod = 0x00004042, .disable = 0x00000000},
+	{.addr = 0x00419a50, .prod = 0x00004042, .disable = 0x00000000},
+	{.addr = 0x00419a58, .prod = 0x00004042, .disable = 0x00000000},
+	{.addr = 0x00419a60, .prod = 0x00004042, .disable = 0x00000000},
+	{.addr = 0x00419a68, .prod = 0x00004042, .disable = 0x00000000},
+	{.addr = 0x00419a70, .prod = 0x00004042, .disable = 0x00000000},
+	{.addr = 0x00419a78, .prod = 0x00004042, .disable = 0x00000000},
+	{.addr = 0x00419a80, .prod = 0x00004042, .disable = 0x00000000},
+	{.addr = 0x00419acc, .prod = 0x00004047, .disable = 0x00000000},
+	{.addr = 0x00419868, .prod = 0x00000043, .disable = 0x00000000},
+	{.addr = 0x00419cd4, .prod = 0x00004042, .disable = 0x00000000},
+	{.addr = 0x00419cdc, .prod = 0x00004042, .disable = 0x00000000},
+	{.addr = 0x00419c70, .prod = 0x00004045, .disable = 0x00000000},
+	{.addr = 0x00419fd0, .prod = 0x00004043, .disable = 0x00000000},
+	{.addr = 0x00419fd8, .prod = 0x00004045, .disable = 0x00000000},
+	{.addr = 0x00419fe0, .prod = 0x00004042, .disable = 0x00000000},
+	{.addr = 0x00419fe8, .prod = 0x00004042, .disable = 0x00000000},
+	{.addr = 0x00419ff0, .prod = 0x00004044, .disable = 0x00000000},
+	{.addr = 0x00419ff8, .prod = 0x00004042, .disable = 0x00000000},
+	{.addr = 0x00419f90, .prod = 0x00004042, .disable = 0x00000000},
+	{.addr = 0x0041be28, .prod = 0x00000042, .disable = 0x00000000},
+	{.addr = 0x0041bfe8, .prod = 0x00004044, .disable = 0x00000000},
+	{.addr = 0x0041bed0, .prod = 0x00004044, .disable = 0x00000000},
+	{.addr = 0x00408810, .prod = 0x00004042, .disable = 0x00000000},
+	{.addr = 0x00408818, .prod = 0x00004042, .disable = 0x00000000},
+	{.addr = 0x00408a80, .prod = 0x00004042, .disable = 0x00000000},
+	{.addr = 0x00408a88, .prod = 0x00004042, .disable = 0x00000000},
+	{.addr = 0x00408a90, .prod = 0x00004042, .disable = 0x00000000},
+	{.addr = 0x00408a98, .prod = 0x00004042, .disable = 0x00000000},
+	{.addr = 0x00408aa0, .prod = 0x00004042, .disable = 0x00000000},
+	{.addr = 0x00408aa8, .prod = 0x00004042, .disable = 0x00000000},
+	{.addr = 0x004089a8, .prod = 0x00004042, .disable = 0x00000000},
+	{.addr = 0x004089b0, .prod = 0x00000042, .disable = 0x00000000},
+	{.addr = 0x004089b8, .prod = 0x00004042, .disable = 0x00000000},
+	{.addr = 0x0017ea60, .prod = 0x00000044, .disable = 0x00000000},
+	{.addr = 0x0017ea68, .prod = 0x00000044, .disable = 0x00000000},
+	{.addr = 0x00100d30, .prod = 0x0000c242, .disable = 0x00000000},
+	{.addr = 0x00100d48, .prod = 0x0000c242, .disable = 0x00000000},
+	{.addr = 0x00100d3c, .prod = 0x00000242, .disable = 0x00000000},
+	{.addr = 0x0017ea78, .prod = 0x00000044, .disable = 0x00000000},
+	{.addr = 0x0017e040, .prod = 0x00000044, .disable = 0x00000000},
+	{.addr = 0x00100d1c, .prod = 0x00000042, .disable = 0x00000000},
+	{.addr = 0x00106f24, .prod = 0x0000c242, .disable = 0x00000000},
+	{.addr = 0x0041be00, .prod = 0x00000004, .disable = 0x00000007},
+	{.addr = 0x00100d10, .prod = 0x0000c242, .disable = 0x00000000},
+	{.addr = 0x0017ea70, .prod = 0x00000044, .disable = 0x00000000},
+	{.addr = 0x00001c00, .prod = 0x00000042, .disable = 0x00000000},
+	{.addr = 0x00100c98, .prod = 0x00000242, .disable = 0x00000000},
+	{.addr = 0x0017e030, .prod = 0x00000044, .disable = 0x00000000},
+};
+
+/* pg gr */
+static const
+struct gating_desc gk20a_pg_gr[] = {
+	{.addr = 0x004041f8, .prod = 0x10940000, .disable = 0x00000000},
+	{.addr = 0x004041fc, .prod = 0xff00a725, .disable = 0x00000000},
+	{.addr = 0x00409898, .prod = 0x10140000, .disable = 0x00000000},
+	{.addr = 0x0040989c, .prod = 0xff00000a, .disable = 0x00000000},
+	{.addr = 0x004078c8, .prod = 0x10940000, .disable = 0x00000000},
+	{.addr = 0x004078cc, .prod = 0xff00a725, .disable = 0x00000000},
+	{.addr = 0x00406008, .prod = 0x10940000, .disable = 0x00000000},
+	{.addr = 0x0040600c, .prod = 0xff00a725, .disable = 0x00000000},
+	{.addr = 0x00405868, .prod = 0x10940000, .disable = 0x00000000},
+	{.addr = 0x0040586c, .prod = 0xff00a725, .disable = 0x00000000},
+	{.addr = 0x00405914, .prod = 0x10940000, .disable = 0x00000000},
+	{.addr = 0x00405924, .prod = 0xff00a725, .disable = 0x00000000},
+	{.addr = 0x00408048, .prod = 0x10940000, .disable = 0x00000000},
+	{.addr = 0x0040804c, .prod = 0xff00a725, .disable = 0x00000000},
+	{.addr = 0x00407008, .prod = 0x10140000, .disable = 0x00000000},
+	{.addr = 0x0040700c, .prod = 0xff00000a, .disable = 0x00000000},
+	{.addr = 0x00405bf8, .prod = 0x10940000, .disable = 0x00000000},
+	{.addr = 0x00405bfc, .prod = 0xff00a725, .disable = 0x00000000},
+	{.addr = 0x0041a898, .prod = 0x10140000, .disable = 0x00000000},
+	{.addr = 0x0041a89c, .prod = 0xff00000a, .disable = 0x00000000},
+	{.addr = 0x00418510, .prod = 0x10940000, .disable = 0x00000000},
+	{.addr = 0x00418514, .prod = 0xff00a725, .disable = 0x00000000},
+	{.addr = 0x00418610, .prod = 0x10940000, .disable = 0x00000000},
+	{.addr = 0x00418614, .prod = 0xff00a725, .disable = 0x00000000},
+	{.addr = 0x00418690, .prod = 0x10940000, .disable = 0x00000000},
+	{.addr = 0x00418694, .prod = 0xff00a725, .disable = 0x00000000},
+	{.addr = 0x00418720, .prod = 0x10940000, .disable = 0x00000000},
+	{.addr = 0x00418724, .prod = 0xff00a725, .disable = 0x00000000},
+	{.addr = 0x00418840, .prod = 0x10940000, .disable = 0x00000000},
+	{.addr = 0x00418844, .prod = 0xff00a725, .disable = 0x00000000},
+	{.addr = 0x00418bc4, .prod = 0x10940000, .disable = 0x00000000},
+	{.addr = 0x00418bc8, .prod = 0xff00a725, .disable = 0x00000000},
+	{.addr = 0x00418978, .prod = 0x10940000, .disable = 0x00000000},
+	{.addr = 0x0041897c, .prod = 0xff00a725, .disable = 0x00000000},
+	{.addr = 0x00418c78, .prod = 0x10940000, .disable = 0x00000000},
+	{.addr = 0x00418c7c, .prod = 0xff00a725, .disable = 0x00000000},
+	{.addr = 0x00418cf8, .prod = 0x10940000, .disable = 0x00000000},
+	{.addr = 0x00418cfc, .prod = 0xff00a725, .disable = 0x00000000},
+	{.addr = 0x00418d78, .prod = 0x10940000, .disable = 0x00000000},
+	{.addr = 0x00418d7c, .prod = 0xff00a725, .disable = 0x00000000},
+	{.addr = 0x00418f14, .prod = 0x10940000, .disable = 0x00000000},
+	{.addr = 0x00418f18, .prod = 0xff00a725, .disable = 0x00000000},
+	{.addr = 0x00418e14, .prod = 0x10940000, .disable = 0x00000000},
+	{.addr = 0x00418e18, .prod = 0xff00a725, .disable = 0x00000000},
+	{.addr = 0x00419030, .prod = 0x10940000, .disable = 0x00000000},
+	{.addr = 0x00419050, .prod = 0xff00a725, .disable = 0x00000000},
+	{.addr = 0x00419a88, .prod = 0x10940000, .disable = 0x00000000},
+	{.addr = 0x00419a8c, .prod = 0xff00a725, .disable = 0x00000000},
+	{.addr = 0x00419a90, .prod = 0x10940000, .disable = 0x00000000},
+	{.addr = 0x00419a94, .prod = 0xff00a725, .disable = 0x00000000},
+	{.addr = 0x00419a98, .prod = 0x10940000, .disable = 0x00000000},
+	{.addr = 0x00419a9c, .prod = 0xff00a725, .disable = 0x00000000},
+	{.addr = 0x00419aa0, .prod = 0x10940000, .disable = 0x00000000},
+	{.addr = 0x00419aa4, .prod = 0xff00a725, .disable = 0x00000000},
+	{.addr = 0x00419ad4, .prod = 0x10940000, .disable = 0x00000000},
+	{.addr = 0x00419ad8, .prod = 0xff00a725, .disable = 0x00000000},
+	{.addr = 0x00419870, .prod = 0x10940000, .disable = 0x00000000},
+	{.addr = 0x00419874, .prod = 0xff00a725, .disable = 0x00000000},
+	{.addr = 0x00419ce4, .prod = 0x10940000, .disable = 0x00000000},
+	{.addr = 0x00419cf0, .prod = 0xff00a725, .disable = 0x00000000},
+	{.addr = 0x00419c78, .prod = 0x10940000, .disable = 0x00000000},
+	{.addr = 0x00419c7c, .prod = 0xff00a725, .disable = 0x00000000},
+	{.addr = 0x00419fa0, .prod = 0x10940000, .disable = 0x00000000},
+	{.addr = 0x00419fa4, .prod = 0xff00a725, .disable = 0x00000000},
+	{.addr = 0x00419fa8, .prod = 0x10940000, .disable = 0x00000000},
+	{.addr = 0x00419fac, .prod = 0xff00a725, .disable = 0x00000000},
+	{.addr = 0x00419fb0, .prod = 0x10940000, .disable = 0x00000000},
+	{.addr = 0x00419fb4, .prod = 0xff00a725, .disable = 0x00000000},
+	{.addr = 0x00419fb8, .prod = 0x10940000, .disable = 0x00000000},
+	{.addr = 0x00419fbc, .prod = 0xff00a725, .disable = 0x00000000},
+	{.addr = 0x00419fc0, .prod = 0x10940000, .disable = 0x00000000},
+	{.addr = 0x00419fc4, .prod = 0xff00a725, .disable = 0x00000000},
+	{.addr = 0x00419fc8, .prod = 0x10940000, .disable = 0x00000000},
+	{.addr = 0x00419fcc, .prod = 0xff00a725, .disable = 0x00000000},
+	{.addr = 0x0041be30, .prod = 0x10940000, .disable = 0x00000000},
+	{.addr = 0x0041be34, .prod = 0xff00a725, .disable = 0x00000000},
+	{.addr = 0x0041bff0, .prod = 0x10747c00, .disable = 0x00000000},
+	{.addr = 0x0041bff4, .prod = 0xff00000a, .disable = 0x00000000},
+	{.addr = 0x0041bed8, .prod = 0x10240a00, .disable = 0x00000000},
+	{.addr = 0x0041bee0, .prod = 0xff00000a, .disable = 0x00000000},
+	{.addr = 0x00408820, .prod = 0x10940000, .disable = 0x00000000},
+	{.addr = 0x00408824, .prod = 0xff00a725, .disable = 0x00000000},
+	{.addr = 0x00408828, .prod = 0x10940000, .disable = 0x00000000},
+	{.addr = 0x0040882c, .prod = 0xff00a725, .disable = 0x00000000},
+	{.addr = 0x00408ac0, .prod = 0x10940000, .disable = 0x00000000},
+	{.addr = 0x00408ac4, .prod = 0xff00a725, .disable = 0x00000000},
+	{.addr = 0x00408ac8, .prod = 0x10940000, .disable = 0x00000000},
+	{.addr = 0x00408acc, .prod = 0xff00a725, .disable = 0x00000000},
+	{.addr = 0x00408ad0, .prod = 0x10940000, .disable = 0x00000000},
+	{.addr = 0x00408ad4, .prod = 0xff00a725, .disable = 0x00000000},
+	{.addr = 0x00408ad8, .prod = 0x10940000, .disable = 0x00000000},
+	{.addr = 0x00408adc, .prod = 0xff00a725, .disable = 0x00000000},
+	{.addr = 0x00408ae0, .prod = 0x10940000, .disable = 0x00000000},
+	{.addr = 0x00408ae4, .prod = 0xff00a725, .disable = 0x00000000},
+	{.addr = 0x00408ae8, .prod = 0x10940000, .disable = 0x00000000},
+	{.addr = 0x00408aec, .prod = 0xff00a725, .disable = 0x00000000},
+	{.addr = 0x004089c0, .prod = 0x10940000, .disable = 0x00000000},
+	{.addr = 0x004089c4, .prod = 0xff00a725, .disable = 0x00000000},
+	{.addr = 0x004089c8, .prod = 0x10940000, .disable = 0x00000000},
+	{.addr = 0x004089cc, .prod = 0xff00a725, .disable = 0x00000000},
+	{.addr = 0x004089d0, .prod = 0x10940000, .disable = 0x00000000},
+	{.addr = 0x004089d4, .prod = 0xff00a725, .disable = 0x00000000},
+};
+
+/* therm gr */
+static const
+struct gating_desc gk20a_slcg_therm[] = {
+	{.addr = 0x000206b8, .prod = 0x00000000, .disable = 0x0000000f},
+};
+
+void
+gk20a_load_gating_prod(struct nvkm_pmu *pmu,
+			  const struct gating_desc *desc, int size, bool enable)
+{
+	unsigned int i;
+
+	for (i = 0; i < size; i++) {
+		if (enable)
+			nv_wr32(pmu, desc[i].addr, desc[i].prod);
+		else
+			nv_wr32(pmu, desc[i].addr, desc[i].disable);
+	}
+}
+
 enum {
 	ENGINE_GR_GK20A	    = 0,
 	ENGINE_CE2_GK20A    = 1,
 	ENGINE_INVAL_GK20A
+};
+
+enum {
+	ELCG_RUN,  /* clk always run, i.e. disable elcg */
+	ELCG_STOP, /* clk is stopped */
+	ELCG_AUTO  /* clk will run when non-idle, standard elcg mode */
 };
 
 /* PERFMON */
@@ -1586,6 +1878,41 @@ gk20a_pmu_response_handle(struct gk20a_pmu_priv *priv, struct pmu_msg *msg)
 }
 
 static void
+gk20a_init_elcg_mode(struct nvkm_pmu *ppmu, u32 mode, u32 engine)
+{
+	u32 gate_ctrl, idle_filter;
+
+	gate_ctrl = nv_rd32(ppmu, 0x00020200 + engine * 4);
+	gate_ctrl = (gate_ctrl & ~0x3);
+
+	switch (mode) {
+	case ELCG_RUN:
+		/* set elpg to auto to meet hw expectation */
+		gate_ctrl = ((gate_ctrl & ~(0x3 << 4)) | 0x10);
+		break;
+	case ELCG_STOP:
+		gate_ctrl |= 0x2;
+		break;
+	case ELCG_AUTO:
+		gate_ctrl |= 0x1;
+		break;
+	default:
+		nv_error(ppmu, "invalid elcg mode %d", mode);
+	}
+
+	gate_ctrl = ((gate_ctrl & ~(0x1f << 8)) | ((9 & 0x1f) << 8));
+	gate_ctrl = ((gate_ctrl & ~(0x7 << 13)) | ((2 & 0x7) << 13));
+	nv_wr32(ppmu, 0x00020200 + engine * 4, gate_ctrl);
+
+	/* default fecs_idle_filter to 0 */
+	idle_filter &= ~(0xffffffff);
+	nv_wr32(ppmu, 0x00020288, idle_filter);
+	/* default hubmmu_idle_filter to 0 */
+	idle_filter &= ~(0xffffffff);
+	nv_wr32(ppmu, 0x0002028c, idle_filter);
+}
+
+static void
 gk20a_pmu_handle_pg_stat_msg(struct nvkm_pmu *pmu, struct pmu_msg *msg,
 					void *param, u32 handle, u32 status)
 {
@@ -1917,6 +2244,30 @@ gk20a_pmu_setup_hw_enable_elpg(struct nvkm_pmu *pmu)
 }
 
 static int
+gk20a_pmu_enable_clk_gating(struct nvkm_pmu *pmu, bool enable)
+{
+	gk20a_load_gating_prod(pmu, gk20a_slcg_gr,
+					  ARRAY_SIZE(gk20a_slcg_gr), enable);
+	gk20a_load_gating_prod(pmu, gk20a_slcg_therm,
+					  ARRAY_SIZE(gk20a_slcg_therm), enable);
+	gk20a_load_gating_prod(pmu, gk20a_slcg_perf,
+					  ARRAY_SIZE(gk20a_slcg_perf), enable);
+	gk20a_load_gating_prod(pmu, gk20a_blcg_gr,
+					  ARRAY_SIZE(gk20a_blcg_gr), enable);
+	gk20a_load_gating_prod(pmu, gk20a_pg_gr,
+					  ARRAY_SIZE(gk20a_pg_gr), enable);
+	if (enable) {
+		gk20a_init_elcg_mode(pmu, ELCG_AUTO, ENGINE_CE2_GK20A);
+		gk20a_init_elcg_mode(pmu, ELCG_AUTO, ENGINE_GR_GK20A);
+	} else {
+		gk20a_init_elcg_mode(pmu, ELCG_RUN, ENGINE_CE2_GK20A);
+		gk20a_init_elcg_mode(pmu, ELCG_RUN, ENGINE_GR_GK20A);
+	}
+
+	return 0;
+}
+
+static int
 gk20a_pmu_init_powergating(struct nvkm_pmu *pmu)
 {
 	struct gk20a_pmu_priv *priv = to_gk20a_priv(pmu);
@@ -1937,6 +2288,11 @@ gk20a_pmu_init_powergating(struct nvkm_pmu *pmu)
 	}
 
 	nv_debug(pmu, "gr_init done, initialize powergating\n");
+
+	/* INITIALIZE ELCG with disabled mode */
+	gk20a_init_elcg_mode(pmu, ELCG_RUN, ENGINE_GR_GK20A);
+	gk20a_init_elcg_mode(pmu, ELCG_RUN, ENGINE_CE2_GK20A);
+
 	/* init ELPG */
 	memset(&cmd, 0, sizeof(struct pmu_cmd));
 	cmd.hdr.unit_id = PMU_UNIT_PG;
@@ -2617,6 +2973,8 @@ gk20a_pmu_init(struct nvkm_object *object)
 	pmu->fecs_secure_boot = false;
 
 	priv->pmu_setup_elpg = NULL;
+
+	pmu->enable_clk_gating = gk20a_pmu_enable_clk_gating;
 
 	nvkm_timer_alarm(priv, 2000000000, &priv->alarm);
 
