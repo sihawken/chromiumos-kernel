@@ -156,6 +156,7 @@ MODULE_PARM_DESC(prefault_disable,
 
 static struct drm_driver driver;
 extern int intel_agp_enabled;
+static int i915_resume_finished;
 
 static const struct intel_device_info intel_i830_info = {
 	.gen = 2, .is_mobile = 1, .cursor_needs_physical = 1, .num_pipes = 2,
@@ -461,6 +462,7 @@ static int i915_drm_freeze(struct drm_device *dev)
 	struct drm_i915_private *dev_priv = dev->dev_private;
 	struct drm_crtc *crtc;
 
+	i915_resume_finished = 0;
 	/* ignore lid events during suspend */
 	mutex_lock(&dev_priv->modeset_restore_lock);
 	dev_priv->modeset_restore = MODESET_SUSPENDED;
@@ -528,6 +530,7 @@ int i915_suspend(struct drm_device *dev, pm_message_t state)
 {
 	int error;
 
+	i915_resume_finished = 0;
 	if (!dev || !dev->dev_private) {
 		DRM_ERROR("dev: %p\n", dev);
 		DRM_ERROR("DRM not initialized, aborting suspend.\n");
@@ -606,6 +609,7 @@ static int __i915_drm_thaw(struct drm_device *dev, bool restore_gtt_mappings)
 		vlv_set_power_well(dev_priv, 0xcfcf);
 		vlv_set_power_well(dev_priv, 0xf);
 	}
+	i915_resume_finished = 1;
 
 	i915_restore_state(dev);
 	intel_opregion_setup(dev);
@@ -674,11 +678,15 @@ int i915_resume(struct drm_device *dev)
 	struct drm_i915_private *dev_priv = dev->dev_private;
 	int ret;
 
-	if (dev->switch_power_state == DRM_SWITCH_POWER_OFF)
+	if (dev->switch_power_state == DRM_SWITCH_POWER_OFF) {
+		i915_resume_finished = 1;
 		return 0;
+	}
 
-	if (pci_enable_device(dev->pdev))
+	if (pci_enable_device(dev->pdev)) {
+		i915_resume_finished = 1;
 		return -EIO;
+	}
 
 	pci_set_master(dev->pdev);
 
@@ -694,6 +702,12 @@ int i915_resume(struct drm_device *dev)
 	drm_kms_helper_poll_enable(dev);
 	return 0;
 }
+
+int get_i915_resume_status(void)
+{
+	return i915_resume_finished;
+}
+EXPORT_SYMBOL(get_i915_resume_status);
 
 /**
  * i915_reset - reset chip after a hang

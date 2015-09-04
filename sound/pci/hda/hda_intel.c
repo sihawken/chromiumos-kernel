@@ -609,11 +609,14 @@ static int azx_suspend(struct device *dev)
 	return 0;
 }
 
+extern int get_i915_resume_status(void);
+
 static int azx_resume(struct device *dev)
 {
 	struct pci_dev *pci = to_pci_dev(dev);
 	struct snd_card *card = dev_get_drvdata(dev);
 	struct azx *chip;
+	int i;
 
 	if (!card)
 		return 0;
@@ -642,6 +645,11 @@ static int azx_resume(struct device *dev)
 
 	azx_init_chip(chip, 1);
 
+	for (i = 0; i < 80; i++) {
+		if (get_i915_resume_status())
+			break;
+		msleep(10);
+	}
 	snd_hda_resume(chip->bus);
 	snd_power_change_state(card, SNDRV_CTL_POWER_D0);
 	return 0;
