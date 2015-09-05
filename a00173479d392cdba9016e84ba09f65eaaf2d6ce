@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "e4bd0e95_ec416329",
+        "filename": "drivers/soc/tegra/pmc.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 2592,
+      "author": {
+        "id": 1000395
+      },
+      "writtenOn": "2015-09-05T03:33:17Z",
+      "side": 1,
+      "message": "Right, thanks.",
+      "parentUuid": "6492fe15_8b0c4cb8",
+      "range": {
+        "startLine": 2592,
+        "startChar": 4,
+        "endLine": 2592,
+        "endChar": 32
+      },
+      "revId": "a00173479d392cdba9016e84ba09f65eaaf2d6ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0484e2ca_6a85398f",
         "filename": "drivers/soc/tegra/pmc.c",
         "patchSetId": 2
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "44a89a5b_a76aa4de",
+        "filename": "drivers/soc/tegra/pmc.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 2594,
+      "author": {
+        "id": 1000395
+      },
+      "writtenOn": "2015-09-05T03:33:17Z",
+      "side": 1,
+      "message": "Right, thanks.",
+      "parentUuid": "0484e2ca_6a85398f",
+      "range": {
+        "startLine": 2594,
+        "startChar": 47,
+        "endLine": 2594,
+        "endChar": 49
+      },
+      "revId": "a00173479d392cdba9016e84ba09f65eaaf2d6ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "44141a88_0e4fec56",
         "filename": "drivers/soc/tegra/pmc.c",
         "patchSetId": 2
@@ -59,6 +107,30 @@
       "writtenOn": "2015-09-04T22:52:25Z",
       "side": 1,
       "message": "This is pretty ugly.  Maybe we could instead identify SLCG clocks by a name prefix instead?  e.g. all SLCG clocks are named \"slcg_*\".",
+      "range": {
+        "startLine": 2645,
+        "startChar": 0,
+        "endLine": 2647,
+        "endChar": 16
+      },
+      "revId": "a00173479d392cdba9016e84ba09f65eaaf2d6ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "84ae1264_5a0e2541",
+        "filename": "drivers/soc/tegra/pmc.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 2647,
+      "author": {
+        "id": 1000395
+      },
+      "writtenOn": "2015-09-05T03:33:17Z",
+      "side": 1,
+      "message": "Maybe named with \"war_\" instead?",
+      "parentUuid": "44141a88_0e4fec56",
       "range": {
         "startLine": 2645,
         "startChar": 0,
