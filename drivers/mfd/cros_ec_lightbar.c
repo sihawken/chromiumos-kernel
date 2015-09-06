@@ -44,6 +44,8 @@ static unsigned long lb_interval_jiffies = 50 * HZ / 1000;
  */
 static bool userspace_control;
 
+static bool has_lightbar;
+
 static ssize_t show_interval_msec(struct device *dev,
 				  struct device_attribute *attr, char *buf)
 {
@@ -315,6 +317,9 @@ int lb_manual_suspend_ctrl(struct cros_ec_dev *ec, uint8_t enable)
 					      manual_suspend_ctrl);
 	int ret;
 
+	if (!has_lightbar)
+		return 0;
+
 	param.cmd = LIGHTBAR_CMD_MANUAL_SUSPEND_CTRL;
 	param.manual_suspend_ctrl.enable = enable;
 	ret = lb_throttle();
@@ -330,7 +335,7 @@ int lb_manual_suspend_ctrl(struct cros_ec_dev *ec, uint8_t enable)
 
 int lb_suspend(struct cros_ec_dev *ec)
 {
-	if (userspace_control)
+	if (userspace_control || !has_lightbar)
 		return 0;
 
 	return lb_send_empty_cmd(ec, LIGHTBAR_CMD_SUSPEND);
@@ -338,7 +343,7 @@ int lb_suspend(struct cros_ec_dev *ec)
 
 int lb_resume(struct cros_ec_dev *ec)
 {
-	if (userspace_control)
+	if (userspace_control || !has_lightbar)
 		return 0;
 
 	return lb_send_empty_cmd(ec, LIGHTBAR_CMD_RESUME);
@@ -492,9 +497,9 @@ static umode_t cros_ec_lightbar_attrs_are_visible(struct kobject *kobj,
 	/* TODO(gwendal): Workaround for crbug/412434 */
 	if (pdev->id != 0)
 		return 0;
-
+	has_lightbar = ec_has_lightbar(ec);
 	/* Only instantiate this stuff if the EC has a lightbar */
-	if (ec_has_lightbar(ec))
+	if (has_lightbar)
 		return a->mode;
 
 	return 0;
