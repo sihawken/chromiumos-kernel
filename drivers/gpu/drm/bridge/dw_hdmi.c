@@ -2217,6 +2217,44 @@ static int dw_hdmi_register(struct drm_device *drm, struct dw_hdmi *hdmi)
 	return 0;
 }
 
+static ssize_t hdcp_state_control(struct device *dev,
+				  struct device_attribute *attr,
+				  const char *buf, ssize_t count)
+{
+	struct dw_hdmi *hdmi = dev_get_drvdata(dev);
+	int enable = 1;
+
+	if (count < 1)
+		return -EFAULT;
+
+	if (sscanf(buf, "%d", &enable) != 1)
+		return -EINVAL;
+
+	if (enable) {
+		hdmi_start_hdcp_auth(hdmi);
+		/*
+		 * At this moment HDMI video signal is already translating,
+		 * so if we want to enable and don't want break the video
+		 * signal flip the screen, we need wait until the HDMI HDCP
+		 * authentication process is over, that's why driver need a
+		 * sleep here.
+		 *
+		 * And the 150ms just come from test data, with this delay
+		 * monitor could switch HDCP status without any flip.
+		 */
+		msleep(150);
+		hdmi_enable_hdcp_encry(hdmi);
+	} else {
+		hdmi_disable_hdcp_encry(hdmi);
+		/* Same reason to the HDCP enable method */
+		msleep(150);
+		hdmi_close_hdcp_auth(hdmi);
+	}
+
+	return count;
+}
+static DEVICE_ATTR(hdcp_state, S_IWUSR, NULL, hdcp_state_control);
+
 int dw_hdmi_config_hdcp_key(struct device *dev,
 			    const struct dw_hdmi_hdcp_key_1x *keys)
 {
@@ -2419,6 +2457,8 @@ int dw_hdmi_bind(struct device *dev, struct device *master,
 	pdevinfo.size_data = sizeof(audio);
 	pdevinfo.dma_mask = DMA_BIT_MASK(32);
 	hdmi->audio_pdev = platform_device_register_full(&pdevinfo);
+
+	device_create_file(dev, &dev_attr_hdcp_state);
 
 	return 0;
 
