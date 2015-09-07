@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e4bd0e95_6cea5320",
+        "filename": "drivers/soc/tegra/pmc.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 657,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-09-07T11:30:51Z",
+      "side": 1,
+      "message": "Do you need to enable those clocks after MC flush or they could be enabled together with other clocks? If the latter is true, they could be just stored in the normal clk_list.",
+      "revId": "cad3c5aa929199bac9a3808af9341136b79d70c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "84ae1264_b5c64a26",
+        "filename": "drivers/soc/tegra/pmc.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 2615,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-09-07T11:30:51Z",
+      "side": 1,
+      "message": "This is hacky. At least the prefix could be \"slcg_\" to make it slightly better and strncmp() used to check for just the prefix.",
+      "revId": "cad3c5aa929199bac9a3808af9341136b79d70c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "84ae1264_558356ce",
+        "filename": "drivers/soc/tegra/pmc.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 2714,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-09-07T11:30:51Z",
+      "side": 1,
+      "message": "When (or rather what is the probability...) pg will be NULL?\n\nI\u0027d suggest inverting the topmost if and just returning from there and probably there is no need to check nb for NULL.",
+      "revId": "cad3c5aa929199bac9a3808af9341136b79d70c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
