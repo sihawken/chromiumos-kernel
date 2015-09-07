@@ -2273,6 +2273,34 @@ static int dw_hdmi_register(struct drm_device *drm, struct dw_hdmi *hdmi)
 	return 0;
 }
 
+ssize_t hdcp_state_control(struct device *dev, struct device_attribute *attr,
+		   const char *buf, ssize_t count)
+{
+	struct dw_hdmi *hdmi = dev_get_drvdata(dev);
+	int enable = 1;
+
+	if (count < 1)
+		return -EFAULT;
+
+	if (sscanf(buf, "%d", &enable) != 1)
+		return -EINVAL;
+
+	if (enable) {
+		/* enable hdcp encryption */
+		hdmi_modb(hdmi, HDMI_A_HDCPCFG1_ENCRYPTIONDISABLE_ENABLE,
+			  HDMI_A_HDCPCFG1_ENCRYPTIONDISABLE_MASK,
+			  HDMI_A_HDCPCFG1);
+	} else {
+		/* disbale hdcp envryption */
+		hdmi_modb(hdmi, HDMI_A_HDCPCFG1_ENCRYPTIONDISABLE_DISABLE,
+			  HDMI_A_HDCPCFG1_ENCRYPTIONDISABLE_MASK,
+			  HDMI_A_HDCPCFG1);
+	}
+
+	return count;
+}
+static DEVICE_ATTR(hdcp_state, S_IWUSR, NULL, hdcp_state_control);
+
 ssize_t hdcp_key_store(struct device *dev, struct device_attribute *attr,
 		       const char *buf, ssize_t count)
 {
@@ -2483,6 +2511,7 @@ int dw_hdmi_bind(struct device *dev, struct device *master,
 	}
 	device_create(hdmi->class, dev, dev->devt, "%s", "dw-hdmi");
 	device_create_file(dev, &dev_attr_hdcp_key);
+	device_create_file(dev, &dev_attr_hdcp_state);
 
 	return 0;
 
