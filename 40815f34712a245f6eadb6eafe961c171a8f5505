@@ -16,6 +16,24 @@
       "revId": "40815f34712a245f6eadb6eafe961c171a8f5505",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "44c25a58_57e94e77",
+        "filename": "drivers/media/v4l2-core/videobuf2-dma-contig.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1134114
+      },
+      "writtenOn": "2015-09-08T12:58:33Z",
+      "side": 1,
+      "message": "It will call to \"__iommu_sync_sg_for_device\".\nIn \"__iommu_sync_sg_for_device\", it use sg-\u003elength to map each entry.\nLook at \"vb2_dc_get_userptr\", if we donot enable DMA_ATTR_SKIP_CPU_SYNC,\"dma_set_attr(DMA_ATTR_SKIP_CPU_SYNC, \u0026attrs);\".\nWhen it call \"dma_map_sg_attrs\", it will use sgt-\u003eorig_nents to call \"__iommu_sync_sg_for_device\" in \"__iommu_map_sg_attrs\" function.\n\nIn \"vb2_dc_get_userptr\"\n/*\n * No need to sync to the device, this will happen later when \n * the prepare() memop is called.\n */\nsgt-\u003enents \u003d dma_map_sg_attrs(buf-\u003edev, sgt-\u003esgl,\n              sgt-\u003eorig_nents, buf-\u003edma_dir, \u0026attrs);\nnents is the output of dma_map_sg_attrs, it is the result of entry number after concatenate orig_nents to dma boundary.\nIf we use output of dma_map_sg_attrs, then we need to use sg_dma_len(seg) in \"__iommu_sync_sg_for_device\"",
+      "parentUuid": "44c25a58_375692f8",
+      "revId": "40815f34712a245f6eadb6eafe961c171a8f5505",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
