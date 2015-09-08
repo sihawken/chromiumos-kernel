@@ -96,6 +96,30 @@
     },
     {
       "key": {
+        "uuid": "846c5216_7c8d71f8",
+        "filename": "drivers/gpu/drm/tegra/dc.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1570,
+      "author": {
+        "id": 1000271
+      },
+      "writtenOn": "2015-09-08T03:02:32Z",
+      "side": 1,
+      "message": "The state-\u003efb will be 0 when display turning off.",
+      "parentUuid": "24cac639_ced82393",
+      "range": {
+        "startLine": 1569,
+        "startChar": 0,
+        "endLine": 1570,
+        "endChar": 11
+      },
+      "revId": "62373944badb63673d86e2d948beef74d61e3577",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "84529221_6cafcfb8",
         "filename": "drivers/gpu/drm/tegra/dc.c",
         "patchSetId": 2
