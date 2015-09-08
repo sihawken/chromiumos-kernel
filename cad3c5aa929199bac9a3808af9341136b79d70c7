@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "04594273_2e50df49",
+        "filename": "drivers/soc/tegra/pmc.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 657,
+      "author": {
+        "id": 1000395
+      },
+      "writtenOn": "2015-09-08T02:21:08Z",
+      "side": 1,
+      "message": "I think overriding SLCG should have some effect on the HW though I\u0027m not sure, I cannot find document saying we can do so as well, our downstream driver does the same and we\u0027re validating the WAR with the current sequence, so suggest not doing the change here.",
+      "parentUuid": "e4bd0e95_6cea5320",
+      "revId": "cad3c5aa929199bac9a3808af9341136b79d70c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "84ae1264_b5c64a26",
         "filename": "drivers/soc/tegra/pmc.c",
         "patchSetId": 3
@@ -36,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "84ae1264_75b5324e",
+        "filename": "drivers/soc/tegra/pmc.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 2615,
+      "author": {
+        "id": 1000395
+      },
+      "writtenOn": "2015-09-08T02:21:08Z",
+      "side": 1,
+      "message": "\"war_\" is chosen because those clocks are added as part of the MBIST WAR, some clocks are really not SLCG realated (just need to be enabled), and some clocks have already \"slcg\" wording is their name, prefixing all clocks with \"slcg_\" looks more hacky to me though, but it seems like you guys like \"slcg_\" more, so I\u0027ll change them anyway.\n\nWill use strncmp(), thanks.",
+      "parentUuid": "84ae1264_b5c64a26",
+      "revId": "cad3c5aa929199bac9a3808af9341136b79d70c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "84ae1264_558356ce",
         "filename": "drivers/soc/tegra/pmc.c",
         "patchSetId": 3
@@ -47,6 +83,24 @@
       "writtenOn": "2015-09-07T11:30:51Z",
       "side": 1,
       "message": "When (or rather what is the probability...) pg will be NULL?\n\nI\u0027d suggest inverting the topmost if and just returning from there and probably there is no need to check nb for NULL.",
+      "revId": "cad3c5aa929199bac9a3808af9341136b79d70c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e4bd0e95_2c99bbb5",
+        "filename": "drivers/soc/tegra/pmc.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 2714,
+      "author": {
+        "id": 1000395
+      },
+      "writtenOn": "2015-09-08T02:21:08Z",
+      "side": 1,
+      "message": "will do, thanks.",
+      "parentUuid": "84ae1264_558356ce",
       "revId": "cad3c5aa929199bac9a3808af9341136b79d70c7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
