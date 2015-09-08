@@ -17,14 +17,14 @@
 #include "drm.h"
 #include "falcon.h"
 
-#define FALCON_IDLE_TIMEOUT_DEFAULT_MS		10
+#define FALCON_IDLE_TIMEOUT_DEFAULT_MS	  100
 
 /**
  * This is a number (actually the NVIDIA PCI vendor ID) that is implanted in
  * the header of the firmware binary. Used as a sanity check vs bad firmware
  * binary or endianness issues.
  */
-#define FALCON_FW_MAGIC				0x10de
+#define FALCON_FW_MAGIC			 0x10de
 
 enum falcon_memory {
 	FALCON_MEMORY_IMEM,
@@ -69,9 +69,9 @@ static int falcon_wait_mem_scrubbing(struct falcon *falcon)
  * memory.
  */
 static int falcon_copy_chunk(struct falcon *falcon,
-			     phys_addr_t base,
-			     unsigned int offset,
-			     enum falcon_memory target)
+				 phys_addr_t base,
+				 unsigned int offset,
+				 enum falcon_memory target)
 {
 	u32 cmd = FALCON_DMATRFCMD_SIZE_256B;
 
@@ -86,7 +86,7 @@ static int falcon_copy_chunk(struct falcon *falcon,
 }
 
 static int falcon_setup_ucode_image(struct falcon *falcon,
-				    const struct firmware *ucode_fw)
+					const struct firmware *ucode_fw)
 {
 	/* image data is little endian. */
 	u32 *ucode_vaddr = falcon->ucode_vaddr;
@@ -127,7 +127,7 @@ static int falcon_setup_ucode_image(struct falcon *falcon,
 	return 0;
 }
 
-static void falcon_free_ucode(struct falcon *falcon)
+void falcon_free_ucode(struct falcon *falcon)
 {
 	if (falcon->ucode_vaddr) {
 		falcon->ops->free(falcon, falcon->ucode_size,
@@ -137,7 +137,7 @@ static void falcon_free_ucode(struct falcon *falcon)
 	}
 }
 
-static int falcon_read_ucode(struct falcon *falcon, const char *ucode_name)
+int falcon_read_ucode(struct falcon *falcon, const char *ucode_name)
 {
 	const struct firmware *ucode_fw;
 	int err;
@@ -216,8 +216,8 @@ int falcon_boot(struct falcon *falcon, const char *ucode_name)
 	falcon_writel(falcon, 0, FALCON_DMACTL);
 
 	falcon_writel(falcon, (falcon->ucode_paddr +
-			       falcon->os.bin_data_offset) >> 8,
-		      FALCON_DMATRFBASE);
+				   falcon->os.bin_data_offset) >> 8,
+			  FALCON_DMATRFBASE);
 
 	for (offset = 0; offset < falcon->os.data_size; offset += 256)
 		falcon_copy_chunk(falcon,
@@ -231,22 +231,22 @@ int falcon_boot(struct falcon *falcon, const char *ucode_name)
 
 	/* setup falcon interrupts and enable interface */
 	falcon_writel(falcon, FALCON_IRQMSET_EXT(0xff) |
-			      FALCON_IRQMSET_SWGEN1 |
-			      FALCON_IRQMSET_SWGEN0 |
-			      FALCON_IRQMSET_EXTERR |
-			      FALCON_IRQMSET_HALT |
-			      FALCON_IRQMSET_WDTMR,
-		      FALCON_IRQMSET);
+				  FALCON_IRQMSET_SWGEN1 |
+				  FALCON_IRQMSET_SWGEN0 |
+				  FALCON_IRQMSET_EXTERR |
+				  FALCON_IRQMSET_HALT |
+				  FALCON_IRQMSET_WDTMR,
+			  FALCON_IRQMSET);
 	falcon_writel(falcon, FALCON_IRQDEST_EXT(0xff) |
-			      FALCON_IRQDEST_SWGEN1 |
-			      FALCON_IRQDEST_SWGEN0 |
-			      FALCON_IRQDEST_EXTERR |
-			      FALCON_IRQDEST_HALT,
-		      FALCON_IRQDEST);
+				  FALCON_IRQDEST_SWGEN1 |
+				  FALCON_IRQDEST_SWGEN0 |
+				  FALCON_IRQDEST_EXTERR |
+				  FALCON_IRQDEST_HALT,
+			  FALCON_IRQDEST);
 
 	falcon_writel(falcon, FALCON_ITFEN_MTHDEN |
-			      FALCON_ITFEN_CTXEN,
-		      FALCON_ITFEN);
+				  FALCON_ITFEN_CTXEN,
+			  FALCON_ITFEN);
 
 	/* boot falcon */
 	falcon_writel(falcon, 0x00000000, FALCON_BOOTVEC);
