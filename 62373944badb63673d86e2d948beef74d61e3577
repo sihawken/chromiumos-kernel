@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "643e7eee_40b0905f",
+        "filename": "drivers/gpu/drm/tegra/dc.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1566,
+      "author": {
+        "id": 1001463
+      },
+      "writtenOn": "2015-09-08T02:19:58Z",
+      "side": 1,
+      "message": "Sure, will do.",
+      "parentUuid": "8497f201_a13ff8ea",
+      "range": {
+        "startLine": 1562,
+        "startChar": 0,
+        "endLine": 1566,
+        "endChar": 16
+      },
+      "revId": "62373944badb63673d86e2d948beef74d61e3577",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e4618eea_ec96230c",
         "filename": "drivers/gpu/drm/tegra/dc.c",
         "patchSetId": 2
@@ -36,6 +60,30 @@
       "writtenOn": "2015-08-31T21:42:31Z",
       "side": 1,
       "message": "Is this situation even possible?  Also, I doubt it could be either NULL or IS_ERR().",
+      "range": {
+        "startLine": 1569,
+        "startChar": 0,
+        "endLine": 1570,
+        "endChar": 11
+      },
+      "revId": "62373944badb63673d86e2d948beef74d61e3577",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "24cac639_ced82393",
+        "filename": "drivers/gpu/drm/tegra/dc.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1570,
+      "author": {
+        "id": 1001463
+      },
+      "writtenOn": "2015-09-08T02:19:58Z",
+      "side": 1,
+      "message": "According to Bill/Danny, this happens sometimes so we need this check. I will let Bill/Danny to comment on this as well.",
+      "parentUuid": "e4618eea_ec96230c",
       "range": {
         "startLine": 1569,
         "startChar": 0,
@@ -95,6 +143,54 @@
     },
     {
       "key": {
+        "uuid": "444dfaad_e218c27f",
+        "filename": "drivers/gpu/drm/tegra/dc.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1602,
+      "author": {
+        "id": 1001463
+      },
+      "writtenOn": "2015-09-08T02:19:58Z",
+      "side": 1,
+      "message": "Agree, we can use u32 as type of return value. The return bandwidth is KBps so u32 should be enough. We declare \"ret\" as u64 is to avoid the overflow during calculation.",
+      "parentUuid": "644d9e85_7d1c1200",
+      "range": {
+        "startLine": 1602,
+        "startChar": 8,
+        "endLine": 1602,
+        "endChar": 23
+      },
+      "revId": "62373944badb63673d86e2d948beef74d61e3577",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e4bd0e95_accdabbd",
+        "filename": "drivers/gpu/drm/tegra/dc.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1602,
+      "author": {
+        "id": 1001463
+      },
+      "writtenOn": "2015-09-08T02:19:58Z",
+      "side": 1,
+      "message": "Hm... I suspect we will get build warning if we don\u0027t do this. The type of return value is \"unsigned long\" and ret is \"u64\", so if we don\u0027t cast it explicitly, compiler may complain about it.",
+      "parentUuid": "84529221_6cafcfb8",
+      "range": {
+        "startLine": 1602,
+        "startChar": 8,
+        "endLine": 1602,
+        "endChar": 23
+      },
+      "revId": "62373944badb63673d86e2d948beef74d61e3577",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0484e2ca_79d3dd96",
         "filename": "drivers/gpu/drm/tegra/dc.c",
         "patchSetId": 2
@@ -112,6 +208,24 @@
     },
     {
       "key": {
+        "uuid": "444dfaad_42b536b7",
+        "filename": "drivers/gpu/drm/tegra/dc.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1629,
+      "author": {
+        "id": 1001463
+      },
+      "writtenOn": "2015-09-08T02:19:58Z",
+      "side": 1,
+      "message": "I admit this is tricky. :) So if you read this function again, you\u0027ll find in the inner loop, \"pb \u003d\u003d pa\" in one of the loops, so the \"if\" in the inner loop will be executed and the plane_bw of pa will be counted. So for each plane in this crtc, this function takes this plane\u0027s bandwidth plus the bandwidth of planes which overlap with it.",
+      "parentUuid": "0484e2ca_79d3dd96",
+      "revId": "62373944badb63673d86e2d948beef74d61e3577",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e4618eea_ac770b9a",
         "filename": "drivers/gpu/drm/tegra/dc.c",
         "patchSetId": 2
@@ -123,6 +237,30 @@
       "writtenOn": "2015-08-31T21:42:31Z",
       "side": 1,
       "message": "Should this be a \u0027+\u003d\u0027?",
+      "range": {
+        "startLine": 1667,
+        "startChar": 26,
+        "endLine": 1667,
+        "endChar": 27
+      },
+      "revId": "62373944badb63673d86e2d948beef74d61e3577",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "44c25a58_14b0b45e",
+        "filename": "drivers/gpu/drm/tegra/dc.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1667,
+      "author": {
+        "id": 1001463
+      },
+      "writtenOn": "2015-09-08T02:19:58Z",
+      "side": 1,
+      "message": "Nope. \"tegra_dc_calculate_overlap\" calculates each plane\u0027s bandwidth requirement by taking plane overlapping into account. So the return value of this function is, the largest bandwidth requirement among all planes in this crtc which is also the whole bandwidth requirement for this crtc.",
+      "parentUuid": "e4618eea_ac770b9a",
       "range": {
         "startLine": 1667,
         "startChar": 26,
