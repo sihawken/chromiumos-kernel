@@ -161,6 +161,7 @@ static int xhci_start(struct xhci_hcd *xhci)
 int xhci_reset(struct xhci_hcd *xhci)
 {
 	u32 command;
+	struct usb_hcd *hcd = xhci_to_hcd(xhci);
 	u32 state;
 	int ret, i;
 
@@ -169,6 +170,8 @@ int xhci_reset(struct xhci_hcd *xhci)
 		xhci_warn(xhci, "Host controller not halted, aborting reset.\n");
 		return 0;
 	}
+
+	xhci_pme_quirk(hcd, false);
 
 	xhci_dbg_trace(xhci, trace_xhci_dbg_init, "// Reset the HC");
 	command = readl(&xhci->op_regs->command);

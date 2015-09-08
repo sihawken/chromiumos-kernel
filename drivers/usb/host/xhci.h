@@ -33,6 +33,8 @@
 #include	"xhci-ext-caps.h"
 #include "pci-quirks.h"
 
+void xhci_pme_quirk(struct usb_hcd *hcd, bool suspend);
+
 /* xHCI PCI Configuration Registers */
 #define XHCI_SBRN_OFFSET	(0x60)
 

@@ -186,7 +186,7 @@ static void xhci_pci_quirks(struct device *dev, struct xhci_hcd *xhci)
  * Make sure PME works on some Intel xHCI controllers by writing 1 to clear
  * the Internal PME flag bit in vendor specific PMCTRL register at offset 0x80a4
  */
-static void xhci_pme_quirk(struct usb_hcd *hcd, bool suspend)
+void xhci_pme_quirk(struct usb_hcd *hcd, bool suspend)
 {
 	struct xhci_hcd	*xhci = hcd_to_xhci(hcd);
 	struct pci_dev		*pdev = to_pci_dev(hcd->self.controller);
@@ -221,6 +221,7 @@ static void xhci_pme_quirk(struct usb_hcd *hcd, bool suspend)
 	writel(val | BIT(28), reg);
 	readl(reg);
 }
+EXPORT_SYMBOL_GPL(xhci_pme_quirk);
 
 /* called during probe() after chip reset completes */
 static int xhci_pci_setup(struct usb_hcd *hcd)
