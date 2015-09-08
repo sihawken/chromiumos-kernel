@@ -568,9 +568,6 @@ static int panel_jdi_dsi_remove(struct mipi_dsi_device *dsi)
 
 	regulator_disable(jdi->ddi_supply);
 
-	/* Specified by JDI @ 50ms, subject to change */
-	msleep(50);
-
 	drm_panel_detach(&jdi->base);
 	drm_panel_remove(&jdi->base);
 
