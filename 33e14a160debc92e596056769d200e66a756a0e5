@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "643e7eee_206d843e",
+        "filename": "drivers/media/v4l2-core/videobuf2-dma-contig.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-09-08T10:34:30Z",
+      "side": 0,
+      "message": "If vb2_dc_prepare should use orig_nents, vb2_dc_finish should also use orig_nents. But please see my comment in  vb2_dc_prepare. It looks like using |nents| is correct.",
+      "revId": "33e14a160debc92e596056769d200e66a756a0e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

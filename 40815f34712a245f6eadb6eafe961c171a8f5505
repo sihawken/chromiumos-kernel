@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "44c25a58_375692f8",
+        "filename": "drivers/media/v4l2-core/videobuf2-dma-contig.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-09-08T10:34:30Z",
+      "side": 1,
+      "message": "What\u0027s the implementation of dma_sync_sg_for_device on oak? arm_dma_sync_sg_for_device?\nFrom third_party/kernel/v3.18/arch/arm/mm/dma-mapping.c, the comment of arm_dma_sync_sg_for_device() says:\n@nents: number of buffers to map (returned from dma_map_sg)\n\nSo using |nents| looks correct. Shouldn\u0027t for_each_sg in arm_dma_sync_sg_for_device() correctly handle the number of entries?",
+      "revId": "40815f34712a245f6eadb6eafe961c171a8f5505",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
