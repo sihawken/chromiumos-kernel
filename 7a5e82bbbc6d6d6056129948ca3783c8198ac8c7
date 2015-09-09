@@ -25,6 +25,29 @@
     },
     {
       "key": {
+        "uuid": "a4bdd6e7_1180dce8",
+        "filename": "drivers/power/cros_usbpd-charger.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 829,
+      "author": {
+        "id": 1000298
+      },
+      "writtenOn": "2015-09-09T22:27:52Z",
+      "side": 1,
+      "message": "Change these to dev_dbg to reduce log spam.",
+      "range": {
+        "startLine": 829,
+        "startChar": 2,
+        "endLine": 829,
+        "endChar": 10
+      },
+      "revId": "7a5e82bbbc6d6d6056129948ca3783c8198ac8c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "84d4522f_70c03065",
         "filename": "drivers/power/cros_usbpd-charger.c",
         "patchSetId": 2
