@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e4c34e74_d35a6c1b",
+        "filename": "Documentation/devicetree/bindings/arm/tegra/nvidia,tegra20-pmc.txt",
+        "patchSetId": 3
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1000298
+      },
+      "writtenOn": "2015-09-09T22:58:27Z",
+      "side": 1,
+      "message": "s/preperties/properties",
+      "range": {
+        "startLine": 140,
+        "startChar": 9,
+        "endLine": 140,
+        "endChar": 19
+      },
+      "revId": "f777322b257a5e8800fb8cb1a181252bc3b746fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e4c34e74_7342802f",
+        "filename": "Documentation/devicetree/bindings/arm/tegra/nvidia,tegra20-pmc.txt",
+        "patchSetId": 3
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1000298
+      },
+      "writtenOn": "2015-09-09T22:58:27Z",
+      "side": 1,
+      "message": "caught",
+      "range": {
+        "startLine": 143,
+        "startChar": 15,
+        "endLine": 143,
+        "endChar": 22
+      },
+      "revId": "f777322b257a5e8800fb8cb1a181252bc3b746fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "04c1426c_94ae1cce",
+        "filename": "Documentation/devicetree/bindings/arm/tegra/nvidia,tegra20-pmc.txt",
+        "patchSetId": 3
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1000298
+      },
+      "writtenOn": "2015-09-09T22:58:27Z",
+      "side": 1,
+      "message": "You should also say that this property is used to generate a synthetic button press in the case that the button press is short enough to have been released by the time the gpio_keys resume is called.",
+      "revId": "f777322b257a5e8800fb8cb1a181252bc3b746fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
