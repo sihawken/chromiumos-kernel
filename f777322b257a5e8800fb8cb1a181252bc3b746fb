@@ -62,6 +62,29 @@
       "revId": "f777322b257a5e8800fb8cb1a181252bc3b746fb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "44cedaa4_88f3a768",
+        "filename": "drivers/soc/tegra/pmc.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1831,
+      "author": {
+        "id": 1000298
+      },
+      "writtenOn": "2015-09-09T23:01:17Z",
+      "side": 1,
+      "message": "Really minor nit. Align like this : \n\t\tif (wake-\u003ewake_type \u003d\u003d PMC_WAKE_TYPE_GPIO \u0026\u0026\n\t\t    wake-\u003ereport_gpio_key_pressed)",
+      "range": {
+        "startLine": 1830,
+        "startChar": 0,
+        "endLine": 1831,
+        "endChar": 34
+      },
+      "revId": "f777322b257a5e8800fb8cb1a181252bc3b746fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
