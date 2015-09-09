@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "84d4522f_d036e4b1",
+        "filename": "drivers/power/cros_usbpd-charger.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 825,
+      "author": {
+        "id": 1000016
+      },
+      "writtenOn": "2015-09-09T23:46:29Z",
+      "side": 1,
+      "message": "should be: tmp_val, ext_voltage_lim ?",
+      "range": {
+        "startLine": 825,
+        "startChar": 34,
+        "endLine": 825,
+        "endChar": 58
+      },
+      "revId": "f92fcf1e7e8898f93f8f1c9e43c5de30d7094170",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
