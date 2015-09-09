@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a4bdd6e7_b125b044",
+        "filename": "drivers/mfd/cros_ec.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 433,
+      "author": {
+        "id": 1123084
+      },
+      "writtenOn": "2015-09-09T23:18:36Z",
+      "side": 1,
+      "message": "FWIW, when I look around the tree, this flag only seems to be used by kernel threads and when a process is exiting.\n\nWhat happens in other drivers if the kernel tries to freeze a process in the middle of an ioctl?",
+      "revId": "c2303985e60f689d59c261549f8729454b6e6449",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
