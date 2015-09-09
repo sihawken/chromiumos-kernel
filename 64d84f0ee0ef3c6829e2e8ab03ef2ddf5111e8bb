@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "244c8613_5b2c6376",
+        "filename": "drivers/gpu/drm/tegra/falcon.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1117824
+      },
+      "writtenOn": "2015-09-09T05:48:59Z",
+      "side": 1,
+      "message": "Viranjan/Parag, why did we increase falcon idle timeout to 100ms?",
+      "range": {
+        "startLine": 20,
+        "startChar": 41,
+        "endLine": 20,
+        "endChar": 44
+      },
+      "revId": "64d84f0ee0ef3c6829e2e8ab03ef2ddf5111e8bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "04c1426c_036ad4b7",
+        "filename": "drivers/gpu/drm/tegra/nvdec.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1117824
+      },
+      "writtenOn": "2015-09-09T05:48:59Z",
+      "side": 1,
+      "message": "we should call clk_disable_unprepare on these clocks in nvdec_power_off(). I don\u0027t see MMIO read faults after calling disable_unprepare on these clocks in nvdec_power_off().",
+      "range": {
+        "startLine": 155,
+        "startChar": 0,
+        "endLine": 159,
+        "endChar": 40
+      },
+      "revId": "64d84f0ee0ef3c6829e2e8ab03ef2ddf5111e8bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
