@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "a4ecf63c_c561ce9b",
+        "filename": "drivers/power/cros_usbpd-charger.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 826,
+      "author": {
+        "id": 1000256
+      },
+      "writtenOn": "2015-09-09T23:13:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "44cedaa4_48b34fcf",
+      "range": {
+        "startLine": 824,
+        "startChar": 1,
+        "endLine": 826,
+        "endChar": 12
+      },
+      "revId": "7a5e82bbbc6d6d6056129948ca3783c8198ac8c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a4bdd6e7_1180dce8",
         "filename": "drivers/power/cros_usbpd-charger.c",
         "patchSetId": 2
@@ -36,6 +60,30 @@
       "writtenOn": "2015-09-09T22:27:52Z",
       "side": 1,
       "message": "Change these to dev_dbg to reduce log spam.",
+      "range": {
+        "startLine": 829,
+        "startChar": 2,
+        "endLine": 829,
+        "endChar": 10
+      },
+      "revId": "7a5e82bbbc6d6d6056129948ca3783c8198ac8c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "24c9e69c_cd840d96",
+        "filename": "drivers/power/cros_usbpd-charger.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 829,
+      "author": {
+        "id": 1000256
+      },
+      "writtenOn": "2015-09-09T23:13:20Z",
+      "side": 1,
+      "message": "Was wanting these to be published to dmesg just in case we start to get complaints about minimal charging w/ zinger other high-V chargers.  Shouldn\u0027t occur to often for regular usage.  Going to leave as is for now.",
+      "parentUuid": "a4bdd6e7_1180dce8",
       "range": {
         "startLine": 829,
         "startChar": 2,
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "84d4522f_b0da4801",
+        "filename": "drivers/power/cros_usbpd-charger.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 831,
+      "author": {
+        "id": 1000256
+      },
+      "writtenOn": "2015-09-09T23:13:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "84d4522f_70c03065",
+      "range": {
+        "startLine": 831,
+        "startChar": 52,
+        "endLine": 831,
+        "endChar": 56
+      },
+      "revId": "7a5e82bbbc6d6d6056129948ca3783c8198ac8c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "84d4522f_50cd349b",
         "filename": "drivers/power/cros_usbpd-charger.c",
         "patchSetId": 2
@@ -82,6 +154,30 @@
       "writtenOn": "2015-09-09T22:25:36Z",
       "side": 1,
       "message": "\\n ?",
+      "range": {
+        "startLine": 862,
+        "startChar": 51,
+        "endLine": 862,
+        "endChar": 55
+      },
+      "revId": "7a5e82bbbc6d6d6056129948ca3783c8198ac8c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "244c8613_841fec67",
+        "filename": "drivers/power/cros_usbpd-charger.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 862,
+      "author": {
+        "id": 1000256
+      },
+      "writtenOn": "2015-09-09T23:13:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "84d4522f_50cd349b",
       "range": {
         "startLine": 862,
         "startChar": 51,
