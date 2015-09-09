@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "44cedaa4_48b34fcf",
+        "filename": "drivers/power/cros_usbpd-charger.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 826,
+      "author": {
+        "id": 1000016
+      },
+      "writtenOn": "2015-09-09T22:25:36Z",
+      "side": 1,
+      "message": "we are saving the user input in ext_current_lim even if the actual command to set it fails, that might be a bit misleading but it\u0027s probably fine for a non-debug usage.",
+      "range": {
+        "startLine": 824,
+        "startChar": 1,
+        "endLine": 826,
+        "endChar": 12
+      },
+      "revId": "7a5e82bbbc6d6d6056129948ca3783c8198ac8c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "84d4522f_70c03065",
+        "filename": "drivers/power/cros_usbpd-charger.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 831,
+      "author": {
+        "id": 1000016
+      },
+      "writtenOn": "2015-09-09T22:25:36Z",
+      "side": 1,
+      "message": "\\n ?",
+      "range": {
+        "startLine": 831,
+        "startChar": 52,
+        "endLine": 831,
+        "endChar": 56
+      },
+      "revId": "7a5e82bbbc6d6d6056129948ca3783c8198ac8c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "84d4522f_50cd349b",
+        "filename": "drivers/power/cros_usbpd-charger.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 862,
+      "author": {
+        "id": 1000016
+      },
+      "writtenOn": "2015-09-09T22:25:36Z",
+      "side": 1,
+      "message": "\\n ?",
+      "range": {
+        "startLine": 862,
+        "startChar": 51,
+        "endLine": 862,
+        "endChar": 55
+      },
+      "revId": "7a5e82bbbc6d6d6056129948ca3783c8198ac8c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
