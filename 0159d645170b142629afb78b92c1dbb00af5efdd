@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "244c8613_e4b4b0bd",
+        "filename": "sound/soc/tegra-alt/tegra_t210ref_mobile_rt5677_alt.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1114964
+      },
+      "writtenOn": "2015-09-09T23:15:02Z",
+      "side": 1,
+      "message": "Check that DMIC also works fine. Its PDM freq depends on MCLK.\n\nI wonder if this 512 multiplier comes from some clk divider setting and we can tell DSP to use other divider value (like current 256)",
+      "revId": "0159d645170b142629afb78b92c1dbb00af5efdd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
