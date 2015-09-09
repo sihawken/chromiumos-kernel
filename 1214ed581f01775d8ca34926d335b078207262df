@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "24cac639_71379018",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000715
+      },
+      "writtenOn": "2015-09-09T03:29:45Z",
+      "side": 1,
+      "message": "Yes, pstate 0 is the lowest state(76MHz), sluggish is observed if set the pstate to 0 after resume. 2(230MHz) is close to the gpu init rate(217Mhz) and no sluggish observed.",
+      "parentUuid": "44a89a5b_aa3eeb7c",
+      "revId": "1214ed581f01775d8ca34926d335b078207262df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "44c25a58_b78b82a1",
         "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/clk/base.c",
         "patchSetId": 1
