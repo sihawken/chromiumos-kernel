@@ -45,6 +45,30 @@
       "revId": "64d84f0ee0ef3c6829e2e8ab03ef2ddf5111e8bb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e4c34e74_424fa855",
+        "filename": "drivers/gpu/drm/tegra/nvdec.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1005723
+      },
+      "writtenOn": "2015-09-09T09:03:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "04c1426c_036ad4b7",
+      "range": {
+        "startLine": 155,
+        "startChar": 0,
+        "endLine": 159,
+        "endChar": 40
+      },
+      "revId": "64d84f0ee0ef3c6829e2e8ab03ef2ddf5111e8bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
