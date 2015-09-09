@@ -2012,6 +2012,7 @@ static irqreturn_t dw_hdmi_i2c_irq(struct dw_hdmi *hdmi)
 	hdmi_writeb(hdmi, stat, HDMI_IH_I2CM_STAT0);
 
 	i2c->stat = stat;
+	pr_info("DOUG: %s stat: %#04x\n", __func__, stat);
 
 	complete(&i2c->cmp);
 
@@ -2033,16 +2034,25 @@ static irqreturn_t dw_hdmi_hardirq(int irq, void *dev_id)
 		hdmi_writeb(hdmi, hdcp_stat, HDMI_A_APIINTCLR);
 		ret |= IRQ_HANDLED;
 
+		pr_info("DOUG: %s hdcp_stat: %#04x\n", __func__, hdcp_stat);
+
 		/*
 		 * For unknown reasons if we don't mask this we
 		 * just get it over and over again.
 		 */
-		if (hdcp_stat & 0x4)
+		if (hdcp_stat & 0x4) {
+			pr_info("DOUG: %s masking 0x04 **********************\n", __func__);
 			hdmi_writeb(hdmi, 0x04, HDMI_A_APIINTMSK);
+		}
 	}
 
 	intr_stat = hdmi_readb(hdmi, HDMI_IH_PHY_STAT0);
 	if (intr_stat) {
+		u8 mute = hdmi_readb(hdmi, HDMI_IH_MUTE_PHY_STAT0);
+		if (mute == 0xff)
+			pr_info("DOUG: %s intr_stat: %#04x, (muted)\n", __func__, intr_stat);
+		else
+			pr_info("DOUG: %s intr_stat: %#04x, (mute=%#04x)\n", __func__, intr_stat, mute);
 		hdmi_writeb(hdmi, ~0, HDMI_IH_MUTE_PHY_STAT0);
 		return IRQ_WAKE_THREAD;
 	}
@@ -2062,13 +2072,13 @@ static irqreturn_t dw_hdmi_irq(int irq, void *dev_id)
 
 	if (intr_stat & HDMI_IH_PHY_STAT0_HPD) {
 		if (phy_int_pol & HDMI_PHY_HPD) {
-			dev_dbg(hdmi->dev, "EVENT=plugin\n");
+			dev_info(hdmi->dev, "EVENT=plugin\n");
 
 			hdmi_modb(hdmi, 0, HDMI_PHY_HPD, HDMI_PHY_POL0);
 
 			dw_hdmi_poweron(hdmi);
 		} else {
-			dev_dbg(hdmi->dev, "EVENT=plugout\n");
+			dev_info(hdmi->dev, "EVENT=plugout\n");
 
 			hdmi_modb(hdmi, HDMI_PHY_HPD, HDMI_PHY_HPD,
 				  HDMI_PHY_POL0);
