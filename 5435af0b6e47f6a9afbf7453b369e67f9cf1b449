@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "44cedaa4_081797dd",
+        "filename": "drivers/net/wireless/bcmdhd/dhd_linux.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 3260,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2015-09-09T23:35:20Z",
+      "side": 1,
+      "message": "SDIO implementation of dhd_bus_watchfdog() may sleep, we can not execute it under a spinlock.",
+      "range": {
+        "startLine": 3257,
+        "startChar": 0,
+        "endLine": 3260,
+        "endChar": 33
+      },
+      "revId": "5435af0b6e47f6a9afbf7453b369e67f9cf1b449",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
