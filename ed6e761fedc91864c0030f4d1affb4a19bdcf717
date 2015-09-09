@@ -94,6 +94,30 @@
     },
     {
       "key": {
+        "uuid": "44cedaa4_7df12bcf",
+        "filename": "drivers/gpu/drm/tegra/falcon.c",
+        "patchSetId": 12
+      },
+      "lineNbr": 249,
+      "author": {
+        "id": 1005723
+      },
+      "writtenOn": "2015-09-09T18:14:25Z",
+      "side": 1,
+      "message": "Andrew,\n\nThe original file had weird space and tab combination and that resulted in this since my editor setting was just tabbing everything correctly. \nI think we take this once it will fix someone else runing into same problem again. \n\nI am following tabs with tabwidth\u003d4 I guess that is recommended setting right ? Please let me know if you still think i shall undo this ?",
+      "parentUuid": "a4ecf63c_1f7143d7",
+      "range": {
+        "startLine": 233,
+        "startChar": 0,
+        "endLine": 249,
+        "endChar": 19
+      },
+      "revId": "ed6e761fedc91864c0030f4d1affb4a19bdcf717",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "84d4522f_3ffa8be4",
         "filename": "drivers/gpu/drm/tegra/nvdec.c",
         "patchSetId": 12
@@ -105,6 +129,30 @@
       "writtenOn": "2015-09-09T16:47:55Z",
       "side": 1,
       "message": "My comment about getting this address range from DT still hasn\u0027t been addressed...",
+      "range": {
+        "startLine": 339,
+        "startChar": 0,
+        "endLine": 341,
+        "endChar": 33
+      },
+      "revId": "ed6e761fedc91864c0030f4d1affb4a19bdcf717",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "04c1426c_6e73b770",
+        "filename": "drivers/gpu/drm/tegra/nvdec.c",
+        "patchSetId": 12
+      },
+      "lineNbr": 341,
+      "author": {
+        "id": 1005723
+      },
+      "writtenOn": "2015-09-09T18:14:25Z",
+      "side": 1,
+      "message": "Viranjan tried that but ran into problems, I will look at it today.",
+      "parentUuid": "84d4522f_3ffa8be4",
       "range": {
         "startLine": 339,
         "startChar": 0,
