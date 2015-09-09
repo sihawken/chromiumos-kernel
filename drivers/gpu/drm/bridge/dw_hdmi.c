@@ -159,6 +159,7 @@ struct dw_hdmi {
 
 	bool phy_enabled;
 	struct drm_display_mode previous_mode;
+	struct drm_display_mode previous_adjusted_mode;
 
 	struct regmap *regmap;
 	struct i2c_adapter *ddc;
@@ -1448,7 +1449,8 @@ static void hdmi_audio_fifo_reset(struct dw_hdmi *hdmi)
 	hdmi_writeb(hdmi, 0x00, HDMI_AUD_INT1);
 }
 
-static int dw_hdmi_setup(struct dw_hdmi *hdmi, struct drm_display_mode *mode)
+static int dw_hdmi_setup(struct dw_hdmi *hdmi, struct drm_display_mode *mode,
+			 struct drm_display_mode *adjusted_mode)
 {
 	int ret;
 
@@ -1496,7 +1498,7 @@ static int dw_hdmi_setup(struct dw_hdmi *hdmi, struct drm_display_mode *mode)
 	hdmi->hdmi_data.video_mode.mdataenablepolarity = true;
 
 	/* HDMI Initialization Step B.1 */
-	hdmi_av_composer(hdmi, mode);
+	hdmi_av_composer(hdmi, adjusted_mode);
 
 	/* HDMI Initializateion Step B.2 */
 	ret = dw_hdmi_phy_init(hdmi);
@@ -1525,7 +1527,7 @@ static int dw_hdmi_setup(struct dw_hdmi *hdmi, struct drm_display_mode *mode)
 		hdmi_clk_regenerator_update_pixel_clock(hdmi);
 
 		/* HDMI Initialization Step F - Configure AVI InfoFrame */
-		hdmi_config_AVI(hdmi, mode);
+		hdmi_config_AVI(hdmi, adjusted_mode);
 	}
 
 	hdmi_video_packetize(hdmi);
@@ -1679,7 +1681,8 @@ static void hdmi_unmute_interrupts(struct dw_hdmi *hdmi)
 
 static void dw_hdmi_poweron(struct dw_hdmi *hdmi)
 {
-	dw_hdmi_setup(hdmi, &hdmi->previous_mode);
+	dw_hdmi_setup(hdmi, &hdmi->previous_mode,
+		      &hdmi->previous_adjusted_mode);
 }
 
 static void dw_hdmi_poweroff(struct dw_hdmi *hdmi)
@@ -1693,10 +1696,12 @@ static void dw_hdmi_bridge_mode_set(struct drm_bridge *bridge,
 {
 	struct dw_hdmi *hdmi = bridge->driver_private;
 
-	dw_hdmi_setup(hdmi, adjusted_mode);
+	dw_hdmi_setup(hdmi, mode, adjusted_mode);
 
 	/* Store the display mode for plugin/DKMS poweron events */
-	memcpy(&hdmi->previous_mode, adjusted_mode, sizeof(*adjusted_mode));
+	memcpy(&hdmi->previous_mode, mode, sizeof(*mode));
+	memcpy(&hdmi->previous_adjusted_mode, adjusted_mode,
+	       sizeof(*adjusted_mode));
 }
 
 static bool dw_hdmi_bridge_mode_fixup(struct drm_bridge *bridge,
