@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "44a89a5b_aa3eeb7c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1128402
+      },
+      "writtenOn": "2015-09-09T02:13:30Z",
+      "side": 1,
+      "message": "The pstate 2 is not the lowest state actually.",
+      "revId": "1214ed581f01775d8ca34926d335b078207262df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "44c25a58_b78b82a1",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/clk/base.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 509,
+      "author": {
+        "id": 1128402
+      },
+      "writtenOn": "2015-09-09T02:13:30Z",
+      "side": 1,
+      "message": "This is a hack. It should be fine for Smaug though.",
+      "revId": "1214ed581f01775d8ca34926d335b078207262df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
