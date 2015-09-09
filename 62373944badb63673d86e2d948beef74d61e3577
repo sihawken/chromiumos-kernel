@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "24cac639_518054e9",
+        "filename": "drivers/gpu/drm/tegra/dc.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1566,
+      "author": {
+        "id": 1000271
+      },
+      "writtenOn": "2015-09-09T06:01:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "643e7eee_40b0905f",
+      "range": {
+        "startLine": 1562,
+        "startChar": 0,
+        "endLine": 1566,
+        "endChar": 16
+      },
+      "revId": "62373944badb63673d86e2d948beef74d61e3577",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e4618eea_ec96230c",
         "filename": "drivers/gpu/drm/tegra/dc.c",
         "patchSetId": 2
@@ -203,6 +227,30 @@
       "side": 1,
       "message": "Hm... I suspect we will get build warning if we don\u0027t do this. The type of return value is \"unsigned long\" and ret is \"u64\", so if we don\u0027t cast it explicitly, compiler may complain about it.",
       "parentUuid": "84529221_6cafcfb8",
+      "range": {
+        "startLine": 1602,
+        "startChar": 8,
+        "endLine": 1602,
+        "endChar": 23
+      },
+      "revId": "62373944badb63673d86e2d948beef74d61e3577",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e4bd0e95_0f64e9e6",
+        "filename": "drivers/gpu/drm/tegra/dc.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1602,
+      "author": {
+        "id": 1000271
+      },
+      "writtenOn": "2015-09-09T06:01:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e4bd0e95_accdabbd",
       "range": {
         "startLine": 1602,
         "startChar": 8,
