@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "04e0623b_e27e86a9",
+        "filename": "drivers/gpu/drm/tegra/nvdec.c",
+        "patchSetId": 15
+      },
+      "lineNbr": 339,
+      "author": {
+        "id": 1002836
+      },
+      "writtenOn": "2015-09-10T06:06:29Z",
+      "side": 1,
+      "message": "Remove extra line here. Rest all looks good to me.",
+      "range": {
+        "startLine": 339,
+        "startChar": 0,
+        "endLine": 339,
+        "endChar": 0
+      },
+      "revId": "39f39962636021fea784c1b176d195b0f9de89f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
