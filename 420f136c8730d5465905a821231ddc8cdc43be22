@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "04c1426c_41668134",
+        "filename": "drivers/gpu/drm/tegra/dc.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2015-09-10T04:29:43Z",
+      "side": 1,
+      "message": "so why isn\u0027t this u64",
+      "revId": "420f136c8730d5465905a821231ddc8cdc43be22",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "04c1426c_21326d29",
+        "filename": "drivers/gpu/drm/tegra/dc.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1556,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2015-09-10T04:29:43Z",
+      "side": 1,
+      "message": "and this could return u64 too",
+      "revId": "420f136c8730d5465905a821231ddc8cdc43be22",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
