@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2453a6cb_435fa659",
+        "filename": "drivers/gpu/drm/tegra/nvjpg.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 194,
+      "author": {
+        "id": 1000395
+      },
+      "writtenOn": "2015-09-10T02:40:18Z",
+      "side": 1,
+      "message": "return err instead?",
+      "range": {
+        "startLine": 194,
+        "startChar": 0,
+        "endLine": 194,
+        "endChar": 1
+      },
+      "revId": "0bfb5a07589655a970584f23c2b3f623f7014bae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
