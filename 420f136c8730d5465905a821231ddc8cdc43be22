@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "046b026b_2a6b5fe6",
+        "filename": "drivers/gpu/drm/tegra/dc.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1000271
+      },
+      "writtenOn": "2015-09-10T07:10:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "04c1426c_41668134",
+      "revId": "420f136c8730d5465905a821231ddc8cdc43be22",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "04c1426c_21326d29",
         "filename": "drivers/gpu/drm/tegra/dc.c",
         "patchSetId": 3
@@ -30,6 +48,24 @@
       "writtenOn": "2015-09-10T04:29:43Z",
       "side": 1,
       "message": "and this could return u64 too",
+      "revId": "420f136c8730d5465905a821231ddc8cdc43be22",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e46d0e7f_89d5b9d3",
+        "filename": "drivers/gpu/drm/tegra/dc.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1556,
+      "author": {
+        "id": 1000271
+      },
+      "writtenOn": "2015-09-10T07:10:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "04c1426c_21326d29",
       "revId": "420f136c8730d5465905a821231ddc8cdc43be22",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
