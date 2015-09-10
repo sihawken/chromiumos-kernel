@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "44fdfae7_c2fc26af",
+        "filename": "drivers/gpu/drm/tegra/dsi.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 1430,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2015-09-10T20:25:57Z",
+      "side": 1,
+      "message": "do you also need to do this for dsi-\u003eslave?",
+      "revId": "61f9dfe55578aeb7f21dc989ed05ab5119848022",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
