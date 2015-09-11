@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "04e0623b_a2311ebd",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1001463
+      },
+      "writtenOn": "2015-09-11T00:44:33Z",
+      "side": 1,
+      "message": "nit: Does PSR stand for \"panel self refresh\"? If yes, can we explain it, like PSR(Panel Self Refresh) here?",
+      "revId": "583e63a895850675adb8541cad04980dd92ad3cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
