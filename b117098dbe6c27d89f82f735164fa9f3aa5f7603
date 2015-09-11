@@ -36,6 +36,24 @@
     },
     {
       "key": {
+        "uuid": "64591ee8_458faaaf",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/pmu/gk20a.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 213,
+      "author": {
+        "id": 1127814
+      },
+      "writtenOn": "2015-09-11T12:03:08Z",
+      "side": 1,
+      "message": "If we are wrting a wrapper on request_firmware().\nI think,\nJust to be on safer side, we can do this.\n\nusing WARN(1);",
+      "parentUuid": "2453a6cb_c3b4f6bd",
+      "revId": "b117098dbe6c27d89f82f735164fa9f3aa5f7603",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a467969e_274cfa5e",
         "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/pmu/gm20b.c",
         "patchSetId": 1
@@ -47,6 +65,24 @@
       "writtenOn": "2015-09-10T08:36:11Z",
       "side": 1,
       "message": "It\u0027s not readable to release firmware here but load them somewhere else. Could you try to arrange the code a little bit to fix this?",
+      "revId": "b117098dbe6c27d89f82f735164fa9f3aa5f7603",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e46d0e7f_094f8956",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/pmu/gm20b.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1534,
+      "author": {
+        "id": 1127814
+      },
+      "writtenOn": "2015-09-11T12:03:08Z",
+      "side": 1,
+      "message": "I need these firmwares in gm20b_pmu_ucode_get_details()\nand can free only after calling function i.e\n\ngm20b_lsfm_init_wpr_contents()....\n\ncan you suggest me some way ?",
+      "parentUuid": "a467969e_274cfa5e",
       "revId": "b117098dbe6c27d89f82f735164fa9f3aa5f7603",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -70,6 +106,24 @@
     },
     {
       "key": {
+        "uuid": "e4e26e45_c43d505a",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/pmu/gm20b.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1970,
+      "author": {
+        "id": 1127814
+      },
+      "writtenOn": "2015-09-11T12:03:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "04e0623b_82ca1a2c",
+      "revId": "b117098dbe6c27d89f82f735164fa9f3aa5f7603",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c4648a9c_2bf7e5fa",
         "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/pmu/gm20b.c",
         "patchSetId": 1
@@ -87,6 +141,24 @@
     },
     {
       "key": {
+        "uuid": "845e12ce_8c5aab1a",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/pmu/gm20b.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 2177,
+      "author": {
+        "id": 1127814
+      },
+      "writtenOn": "2015-09-11T12:03:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c4648a9c_2bf7e5fa",
+      "revId": "b117098dbe6c27d89f82f735164fa9f3aa5f7603",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c4648a9c_cbb2c940",
         "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/pmu/gm20b.c",
         "patchSetId": 1
@@ -98,6 +170,24 @@
       "writtenOn": "2015-09-10T08:36:11Z",
       "side": 1,
       "message": "Please use meaningful error message.",
+      "revId": "b117098dbe6c27d89f82f735164fa9f3aa5f7603",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "046b026b_ca3de359",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/pmu/gm20b.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 2185,
+      "author": {
+        "id": 1127814
+      },
+      "writtenOn": "2015-09-11T12:03:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c4648a9c_cbb2c940",
       "revId": "b117098dbe6c27d89f82f735164fa9f3aa5f7603",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
