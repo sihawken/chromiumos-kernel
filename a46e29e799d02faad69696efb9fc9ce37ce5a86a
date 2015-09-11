@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2453a6cb_8384be94",
+        "filename": "drivers/media/platform/Kconfig",
+        "patchSetId": 26
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-09-11T05:59:52Z",
+      "side": 1,
+      "message": "Please don\u0027t combine driver \u0026 config changes in the same CL.\n\nMove these changes to the patch that adds the driver to drivers/media/platform/mediatek.",
+      "revId": "a46e29e799d02faad69696efb9fc9ce37ce5a86a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
