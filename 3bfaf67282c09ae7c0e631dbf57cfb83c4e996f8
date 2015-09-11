@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c45e4afd_7e3dc9f0",
+        "filename": "drivers/net/ethernet/atheros/nss-ecm/ecm_classifier.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2015-09-11T23:19:51Z",
+      "side": 1,
+      "message": "Preferred kernel style is not to have assignments withing conditions. So it should be:\n\nresult \u003d action();\nif (result)\n    return result;\n\n...\n\nAlso bodies with a single statement do not require curly braces unless other branches of the same statement are multi-line bodies; then everything needs braces.",
+      "revId": "3bfaf67282c09ae7c0e631dbf57cfb83c4e996f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "44725a92_b73ce2ac",
+        "filename": "drivers/net/ethernet/atheros/nss-ecm/ecm_classifier.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2015-09-11T23:19:51Z",
+      "side": 1,
+      "message": "result \u003d ecm_state_write(sfi, \"drop\", pr-\u003edrop ? \"yes\" : \"no\");\nif (result)\n    return result;",
+      "revId": "3bfaf67282c09ae7c0e631dbf57cfb83c4e996f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
