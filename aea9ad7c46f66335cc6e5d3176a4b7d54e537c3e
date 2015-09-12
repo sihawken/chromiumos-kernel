@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e467cecb_9c80e933",
+        "filename": "drivers/gpu/drm/i915/i915_drv.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 533,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2015-09-12T00:50:13Z",
+      "side": 1,
+      "message": "you don\u0027t need to do this, it\u0027ll be set by i915_drm_freeze() below.",
+      "revId": "aea9ad7c46f66335cc6e5d3176a4b7d54e537c3e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8478d270_bcb929b6",
+        "filename": "sound/pci/hda/hda_intel.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 651,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2015-09-12T00:50:13Z",
+      "side": 1,
+      "message": "can you print a message if we timeout?",
+      "revId": "aea9ad7c46f66335cc6e5d3176a4b7d54e537c3e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
