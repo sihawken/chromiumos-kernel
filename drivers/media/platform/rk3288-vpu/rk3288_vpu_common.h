@@ -45,6 +45,7 @@
 #define DST_QUEUE_OFF_BASE		(TASK_SIZE / 2)
 
 #define RK3288_VPU_MAX_CTRLS		32
+#define RK3288_VPU_MAX_CONTEXTS		16
 
 #define MB_DIM				16
 #define MB_WIDTH(x_size)		DIV_ROUND_UP(x_size, MB_DIM)
@@ -161,6 +162,7 @@ enum rk3288_vpu_state {
  * @dummy_encode_src:	Source buffers used for dummy frame encoding.
  * @dummy_encode_dst:	Desintation buffer used for dummy frame encoding.
  * @was_decoding:	Indicates whether last run context was a decoder.
+ * @num_ctx:		Number of active contexts.
  */
 struct rk3288_vpu_dev {
 	struct v4l2_device v4l2_dev;
@@ -189,6 +191,7 @@ struct rk3288_vpu_dev {
 	struct rk3288_vpu_aux_buf dummy_encode_src[VIDEO_MAX_PLANES];
 	struct rk3288_vpu_aux_buf dummy_encode_dst;
 	bool was_decoding;
+	int num_ctx;
 };
 
 /**

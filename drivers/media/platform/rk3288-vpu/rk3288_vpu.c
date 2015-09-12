@@ -348,11 +348,22 @@ static int rk3288_vpu_open(struct file *filp)
 
 	vpu_debug_enter();
 
+	if (mutex_lock_interruptible(&dev->vpu_mutex))
+		return -ERESTARTSYS;
+	if (dev->num_ctx == RK3288_VPU_MAX_CONTEXTS) {
+		vpu_err("Too many open contexts\n");
+		ret = -EBUSY;
+		mutex_unlock(&dev->vpu_mutex);
+		goto err_leave;
+	}
+	dev->num_ctx++;
+	mutex_unlock(&dev->vpu_mutex);
+
 	/* Allocate memory for context */
 	ctx = kzalloc(sizeof(*ctx), GFP_KERNEL);
 	if (!ctx) {
 		ret = -ENOMEM;
-		goto err_leave;
+		goto err_alloc;
 	}
 
 	v4l2_fh_init(&ctx->fh, video_devdata(filp));
@@ -442,6 +453,11 @@ err_fh_free:
 	v4l2_fh_del(&ctx->fh);
 	v4l2_fh_exit(&ctx->fh);
 	kfree(ctx);
+err_alloc:
+	if (!mutex_lock_interruptible(&dev->vpu_mutex)) {
+		dev->num_ctx--;
+		mutex_unlock(&dev->vpu_mutex);
+	}
 err_leave:
 	vpu_debug_leave();
 
@@ -454,12 +470,17 @@ static int rk3288_vpu_release(struct file *filp)
 	struct video_device *vdev = video_devdata(filp);
 	struct rk3288_vpu_dev *dev = ctx->dev;
 
+	vpu_debug_enter();
+
+	if (mutex_lock_interruptible(&dev->vpu_mutex))
+		return -ERESTARTSYS;
+	dev->num_ctx--;
+	mutex_unlock(&dev->vpu_mutex);
+
 	/*
 	 * No need for extra locking because this was the last reference
 	 * to this file.
 	 */
-
-	vpu_debug_enter();
 
 	/*
 	 * vb2_queue_release() ensures that streaming is stopped, which
