@@ -89,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "e4350ebc_09fbc982",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/pmu/gm20b.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1968,
+      "author": {
+        "id": 1127814
+      },
+      "writtenOn": "2015-09-14T09:09:20Z",
+      "side": 1,
+      "message": "BL desc was always being used by pointing its pointer to loaded firmware.\nNow, i have\ncopied BL descriptor to a struct, so that firmware can be freed.",
+      "parentUuid": "c9f10352_60e3529b",
+      "revId": "19c3d0466a797cbc5aef296971854415c66790b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "89246ba5_b6952831",
         "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/pmu/gm20b.c",
         "patchSetId": 2
@@ -100,6 +118,24 @@
       "writtenOn": "2015-09-14T04:09:07Z",
       "side": 1,
       "message": "This will cause the warning about already released firmware.",
+      "revId": "19c3d0466a797cbc5aef296971854415c66790b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a42f966f_8ad5eb25",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/pmu/gm20b.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1972,
+      "author": {
+        "id": 1127814
+      },
+      "writtenOn": "2015-09-14T09:09:20Z",
+      "side": 1,
+      "message": "handled now.",
+      "parentUuid": "89246ba5_b6952831",
       "revId": "19c3d0466a797cbc5aef296971854415c66790b0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
