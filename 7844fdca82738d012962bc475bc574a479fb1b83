@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "69f6574d_bd429f03",
+        "filename": "drivers/gpu/drm/img-rogue/osfunc_arm64.c",
+        "patchSetId": 62
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-09-14T09:46:12Z",
+      "side": 1,
+      "message": "The documented semantics of flush_cache_all are not possible to provide for arm64, so it was removed from v4.2 by:\n\ncommit 68234df4ea7939f98431aa81113fbdce10c4a84b\n    arm64: kill flush_cache_all()\n\nSee:\n  http://thread.gmane.org/gmane.linux.ports.arm.kernel/407729\n\nSo, this code no longer compiles on a mainline kernel.",
+      "range": {
+        "startLine": 64,
+        "startChar": 1,
+        "endLine": 64,
+        "endChar": 19
+      },
+      "revId": "7844fdca82738d012962bc475bc574a479fb1b83",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
