@@ -48,6 +48,30 @@
     },
     {
       "key": {
+        "uuid": "241ba65c_a3101acc",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/pmu/gm20b.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1736,
+      "author": {
+        "id": 1127814
+      },
+      "writtenOn": "2015-09-14T09:04:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "89246ba5_d688a416",
+      "range": {
+        "startLine": 1734,
+        "startChar": 0,
+        "endLine": 1736,
+        "endChar": 12
+      },
+      "revId": "19c3d0466a797cbc5aef296971854415c66790b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c9f10352_60e3529b",
         "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/pmu/gm20b.c",
         "patchSetId": 2
@@ -93,6 +117,24 @@
       "writtenOn": "2015-09-14T04:09:07Z",
       "side": 1,
       "message": "Don\u0027t we need to undo some of the things done above?",
+      "revId": "19c3d0466a797cbc5aef296971854415c66790b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e4350ebc_29432d7b",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/pmu/gm20b.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 2176,
+      "author": {
+        "id": 1127814
+      },
+      "writtenOn": "2015-09-14T09:04:30Z",
+      "side": 1,
+      "message": "moved above all.",
+      "parentUuid": "89246ba5_96922c45",
       "revId": "19c3d0466a797cbc5aef296971854415c66790b0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
