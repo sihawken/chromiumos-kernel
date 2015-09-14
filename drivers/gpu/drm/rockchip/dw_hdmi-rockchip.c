@@ -11,6 +11,7 @@
 #include <linux/platform_device.h>
 #include <linux/mfd/syscon.h>
 #include <linux/regmap.h>
+#include <linux/reset.h>
 #include <drm/drm_of.h>
 #include <drm/drmP.h>
 #include <drm/drm_crtc_helper.h>
@@ -27,6 +28,7 @@
 struct rockchip_hdmi {
 	struct device *dev;
 	struct regmap *regmap;
+	struct reset_control *rst;
 	struct drm_encoder encoder;
 };
 
@@ -195,6 +197,12 @@ static int rockchip_hdmi_parse_dt(struct rockchip_hdmi *hdmi)
 		return PTR_ERR(hdmi->regmap);
 	}
 
+	hdmi->rst = devm_reset_control_get(hdmi->dev, "hdmi");
+	if (IS_ERR(hdmi->rst)) {
+		dev_err(hdmi->dev, "failed to get reset\n");
+		return PTR_ERR(hdmi->rst);
+	}
+
 	return 0;
 }
 
@@ -281,6 +289,12 @@ static void dw_hdmi_rockchip_encoder_mode_set(struct drm_encoder *encoder,
 					      struct drm_display_mode *mode,
 					      struct drm_display_mode *adj_mode)
 {
+	struct rockchip_hdmi *hdmi = to_rockchip_hdmi(encoder);
+
+	/* It's better to reset HDMI module by CRU */
+	reset_control_assert(hdmi->rst);
+	usleep_range(10, 20);
+	reset_control_deassert(hdmi->rst);
 }
 
 static void dw_hdmi_rockchip_encoder_commit(struct drm_encoder *encoder)
