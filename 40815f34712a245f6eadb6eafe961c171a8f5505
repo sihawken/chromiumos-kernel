@@ -70,6 +70,24 @@
       "revId": "40815f34712a245f6eadb6eafe961c171a8f5505",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c9f10352_e059a29b",
+        "filename": "drivers/media/v4l2-core/videobuf2-dma-contig.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-09-14T11:32:20Z",
+      "side": 1,
+      "message": "void arm_dma_sync_sg_for_device(struct device *dev, struct scatterlist *sg,\n\t\t\tint nents, enum dma_data_direction dir)\n{\n\tstruct dma_map_ops *ops \u003d get_dma_ops(dev);\n\tstruct scatterlist *s;\n\tint i;\n\n\tfor_each_sg(sg, s, nents, i)\n\t\tops-\u003esync_single_for_device(dev, sg_dma_address(s), s-\u003elength,\n\t\t\t\t\t    dir);\n}\n\nThe comment of arm_dma_sync_sg_for_device() says \"nents: number of buffers to map (returned from dma_map_sg)\". I don\u0027t understand why arm_dma_sync_sg_for_device uses s-\u003elength. Shouldn\u0027t it use sg_dma_len(s) to go with sg_dma_address(s)? Tiffany. Can you try if it fixes the corruption?\n\nPawel and Tomasz. Do you think arm_dma_sync_sg_for_device() should use sg_dma_len(s)?",
+      "parentUuid": "84ae1264_a09da6d0",
+      "revId": "40815f34712a245f6eadb6eafe961c171a8f5505",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
