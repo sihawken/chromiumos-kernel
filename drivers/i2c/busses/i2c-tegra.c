@@ -29,6 +29,7 @@
 #include <linux/module.h>
 #include <linux/regulator/consumer.h>
 #include <linux/reset.h>
+#include <linux/clk-provider.h>
 
 #include <soc/tegra/pmc.h>
 
@@ -735,6 +736,20 @@ err:
 	return IRQ_HANDLED;
 }
 
+static void dump_state(struct tegra_i2c_dev *i2c_dev)
+{
+	dev_info(i2c_dev->dev, "SOR partition: %d\n",
+		 tegra_powergate_is_powered(TEGRA_POWERGATE_SOR));
+	dev_info(i2c_dev->dev, "DPAUX clk: %d\n",
+		 __clk_is_enabled(i2c_dev->dpaux_clk));
+	dev_info(i2c_dev->dev, "SOR0 clk: %d\n",
+		 __clk_is_enabled(i2c_dev->sor_clk));
+	dev_info(i2c_dev->dev, "DPAUX_HYBRID_PADCTL: %x\n",
+		 readl(i2c_dev->dpaux_base + DPAUX_HYBRID_PADCTL));
+	dev_info(i2c_dev->dev, "DPAUX_HYBRID_SPARE: %x\n",
+		 readl(i2c_dev->dpaux_base + DPAUX_HYBRID_SPARE));
+}
+
 static int tegra_i2c_xfer_msg(struct tegra_i2c_dev *i2c_dev,
 	struct i2c_msg *msg, enum msg_end_type end_state)
 {
@@ -796,9 +811,11 @@ static int tegra_i2c_xfer_msg(struct tegra_i2c_dev *i2c_dev,
 	ret = wait_for_completion_timeout(&i2c_dev->msg_complete, TEGRA_I2C_TIMEOUT);
 	tegra_i2c_mask_irq(i2c_dev, int_mask);
 
-	if (ret == 0) {
+	if (WARN_ON(ret == 0)) {
 		dev_err(i2c_dev->dev, "i2c transfer timed out\n");
 
+		if (i2c_dev->hw->is_dpaux)
+			dump_state(i2c_dev);
 		tegra_i2c_init(i2c_dev);
 		return -ETIMEDOUT;
 	}
