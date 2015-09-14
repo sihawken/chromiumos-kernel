@@ -88,6 +88,24 @@
       "revId": "40815f34712a245f6eadb6eafe961c171a8f5505",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e913274a_79de67d2",
+        "filename": "drivers/media/v4l2-core/videobuf2-dma-contig.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-09-14T13:36:23Z",
+      "side": 1,
+      "message": "Tomasz pointed for iommu, the function should be arm_iommu_sync_sg_for_device.\n\nI found this in DMA-API.txt. \"With the sync_sg API, all the parameters must be the same as those passed into the single mapping API.\". So I think this change is correct. But we should also change sgt-\u003enents to sgt-\u003eorig_nents.",
+      "parentUuid": "c9f10352_e059a29b",
+      "revId": "40815f34712a245f6eadb6eafe961c171a8f5505",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
