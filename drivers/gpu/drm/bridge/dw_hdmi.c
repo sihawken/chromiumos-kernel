@@ -1197,6 +1197,9 @@ static void hdmi_start_hdcp_auth(struct dw_hdmi *hdmi)
 	/* Enable the RX detect */
 	hdmi_modb(hdmi, HDMI_A_HDCPCFG0_RXDETECT_ENABLE,
 		  HDMI_A_HDCPCFG0_RXDETECT_MASK, HDMI_A_HDCPCFG0);
+
+	/* unmask all HDCP interrupt */
+	hdmi_writeb(hdmi, 0x00, HDMI_A_APIINTMSK);
 }
 
 static void hdmi_close_hdcp_auth(struct dw_hdmi *hdmi)
@@ -2083,11 +2086,18 @@ static irqreturn_t dw_hdmi_i2c_irq(struct dw_hdmi *hdmi)
 static irqreturn_t dw_hdmi_hardirq(int irq, void *dev_id)
 {
 	struct dw_hdmi *hdmi = dev_id;
-	u8 intr_stat;
+	u8 intr_stat, hdcp_stat;
 	irqreturn_t ret = IRQ_NONE;
 
 	if (hdmi->i2c)
 		ret = dw_hdmi_i2c_irq(hdmi);
+
+	hdcp_stat = hdmi_readb(hdmi, HDMI_A_APIINTSTAT);
+	if (hdcp_stat) {
+		printk("YAKIR: %s: -------- hdcp_stat = %x\n", __func__, hdcp_stat);
+		hdmi_writeb(hdmi, hdcp_stat, HDMI_A_APIINTCLR);
+		ret |= IRQ_HANDLED;
+	}
 
 	intr_stat = hdmi_readb(hdmi, HDMI_IH_PHY_STAT0);
 	if (intr_stat) {
@@ -2103,6 +2113,7 @@ static irqreturn_t dw_hdmi_hardirq(int irq, void *dev_id)
 		 * - If some other call unmutes, worst case is that we'll just
 		 *   end up right back here and mute again.
 		 */
+		printk("YAKIR: %s: -------- intr_stat = %x\n", __func__, intr_stat);
 		hdmi_writeb(hdmi, ~0, HDMI_IH_MUTE_PHY_STAT0);
 		return IRQ_WAKE_THREAD;
 	}
@@ -2140,7 +2151,7 @@ static irqreturn_t dw_hdmi_irq(int irq, void *dev_id)
 
 		phy_int_pol = hdmi_readb(hdmi, HDMI_PHY_POL0);
 		if (phy_int_pol & HDMI_PHY_HPD) {
-			dev_dbg(hdmi->dev, "EVENT=plugin\n");
+			dev_info(hdmi->dev, "EVENT=plugin\n");
 
 			hdmi_modb(hdmi, 0, HDMI_PHY_HPD, HDMI_PHY_POL0);
 			hdmi_writeb(hdmi, HDMI_IH_PHY_STAT0_HPD,
@@ -2151,7 +2162,7 @@ static irqreturn_t dw_hdmi_irq(int irq, void *dev_id)
 
 			dw_hdmi_poweron(hdmi);
 		} else {
-			dev_dbg(hdmi->dev, "EVENT=plugout\n");
+			dev_info(hdmi->dev, "EVENT=plugout\n");
 
 			hdmi_modb(hdmi, HDMI_PHY_HPD, HDMI_PHY_HPD,
 				  HDMI_PHY_POL0);
@@ -2231,6 +2242,8 @@ static ssize_t hdcp_state_control(struct device *dev,
 		return -EINVAL;
 
 	if (enable) {
+		hdmi->hdmi_data.hdcp_enable = true;
+
 		hdmi_start_hdcp_auth(hdmi);
 		/*
 		 * At this moment HDMI video signal is already translating,
@@ -2245,6 +2258,8 @@ static ssize_t hdcp_state_control(struct device *dev,
 		msleep(150);
 		hdmi_enable_hdcp_encry(hdmi);
 	} else {
+		hdmi->hdmi_data.hdcp_enable = false;
+
 		hdmi_disable_hdcp_encry(hdmi);
 		/* Same reason to the HDCP enable method */
 		msleep(150);
@@ -2291,6 +2306,7 @@ int dw_hdmi_config_hdcp_key(struct device *dev,
 				   DRM_MODE_CONTENT_PROTECTION_UNDESIRED);
 
 	return 0;
+
 }
 EXPORT_SYMBOL_GPL(dw_hdmi_config_hdcp_key);
 
@@ -2358,7 +2374,7 @@ int dw_hdmi_bind(struct device *dev, struct device *master,
 
 	hdmi->rst = devm_reset_control_get(hdmi->dev, "master");
 	if (IS_ERR(hdmi->rst)) {
-		dev_dbg(hdmi->dev, "failed to find reset-controller\n");
+		dev_info(hdmi->dev, "failed to find reset-controller\n");
 		hdmi->rst = NULL;
 	}
 
