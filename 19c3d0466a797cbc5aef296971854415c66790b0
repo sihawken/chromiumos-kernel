@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "a90daf2d_17329426",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-09-14T04:09:47Z",
+      "side": 1,
+      "message": "Looks like material for 3 separate patches.",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 14,
+        "endChar": 30
+      },
+      "revId": "19c3d0466a797cbc5aef296971854415c66790b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "89246ba5_d688a416",
         "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/pmu/gm20b.c",
         "patchSetId": 2
