@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c9f10352_c0fa1ee2",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/pmu/gm20b.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1772,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-09-14T09:36:17Z",
+      "side": 1,
+      "message": "Please assign \u0026acr-\u003epmu_hsbl_desc to pmu_blk_gm10x_desc (why gm10x by the way?) directly in the declaration.\n\nThen there is no need to use memcpy, you can just use\n\n    *pmu_bl_gm10x_desc \u003d *pmu_hsbl_desc;",
+      "revId": "b0dddd139ad3cc88120a41910e6c39c23c972d2e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
