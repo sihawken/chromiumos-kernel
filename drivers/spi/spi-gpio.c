@@ -464,6 +464,9 @@ static int spi_gpio_probe(struct platform_device *pdev)
 		for (i = 0; i < SPI_N_CHIPSEL; i++)
 			spi_gpio->cs_gpios[i] =
 				of_get_named_gpio(np, "cs-gpios", i);
+
+		/* Enforce rt priority in case of preemption condition */
+		master->rt = of_property_read_bool(np, "gpio,rt");
 	}
 #endif
 

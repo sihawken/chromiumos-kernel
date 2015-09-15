@@ -10,6 +10,7 @@ Required properties:
  - gpio-mosi: GPIO spec for the MOSI line to use
  - cs-gpios: GPIOs to use for chipselect lines
  - num-chipselects: number of chipselect lines
+ - gpio,rt: enable rt priority in message transfer
 
 Example:
 
@@ -23,6 +24,7 @@ Example:
 		gpio-mosi = <&gpio 97 0>;
 		cs-gpios = <&gpio 125 0>;
 		num-chipselects = <1>;
+		gpio,rt = <1>;
 
 		/* clients */
 	};
