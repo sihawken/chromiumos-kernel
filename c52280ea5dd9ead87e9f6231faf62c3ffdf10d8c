@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0465c2c3_e45863fe",
+        "filename": "drivers/gpu/drm/tegra/nvenc.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 232,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-09-15T16:52:03Z",
+      "side": 1,
+      "message": "For NVDEC, the value passed to the kernel was already in Hz.  Is it different for NVENC?  And if so, why the inconsistency?",
+      "range": {
+        "startLine": 232,
+        "startChar": 4,
+        "endLine": 232,
+        "endChar": 41
+      },
+      "revId": "c52280ea5dd9ead87e9f6231faf62c3ffdf10d8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
