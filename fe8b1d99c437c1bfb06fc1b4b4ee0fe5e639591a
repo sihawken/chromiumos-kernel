@@ -1,0 +1,106 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c9f10352_2638c2b3",
+        "filename": "drivers/gpu/drm/tegra/nvenc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1001027
+      },
+      "writtenOn": "2015-09-15T10:34:23Z",
+      "side": 1,
+      "message": "nvdec disables emc after tegra_powergate_power_off(). Is that significant?",
+      "revId": "fe8b1d99c437c1bfb06fc1b4b4ee0fe5e639591a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2919bf72_73c8c0e1",
+        "filename": "drivers/gpu/drm/tegra/nvenc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1001027
+      },
+      "writtenOn": "2015-09-15T10:34:23Z",
+      "side": 1,
+      "message": "nvdec does this after tegra_powergate_sequence_power_up(). Is that significant?",
+      "revId": "fe8b1d99c437c1bfb06fc1b4b4ee0fe5e639591a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "69f6574d_a00f1463",
+        "filename": "drivers/gpu/drm/tegra/nvenc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1001027
+      },
+      "writtenOn": "2015-09-15T10:34:23Z",
+      "side": 1,
+      "message": "Please clean up after this fails before returning.",
+      "revId": "fe8b1d99c437c1bfb06fc1b4b4ee0fe5e639591a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "241ba65c_06d01cdf",
+        "filename": "drivers/gpu/drm/tegra/nvenc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 195,
+      "author": {
+        "id": 1001027
+      },
+      "writtenOn": "2015-09-15T10:34:23Z",
+      "side": 1,
+      "message": "This is incorrect indent (one left).",
+      "revId": "fe8b1d99c437c1bfb06fc1b4b4ee0fe5e639591a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e913274a_39390f6a",
+        "filename": "drivers/gpu/drm/tegra/nvenc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 197,
+      "author": {
+        "id": 1001027
+      },
+      "writtenOn": "2015-09-15T10:34:23Z",
+      "side": 1,
+      "message": "Please clean up the printks.",
+      "revId": "fe8b1d99c437c1bfb06fc1b4b4ee0fe5e639591a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e913274a_193e4b52",
+        "filename": "drivers/gpu/drm/tegra/nvenc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 238,
+      "author": {
+        "id": 1001027
+      },
+      "writtenOn": "2015-09-15T10:34:23Z",
+      "side": 1,
+      "message": "Please no empty line.",
+      "revId": "fe8b1d99c437c1bfb06fc1b4b4ee0fe5e639591a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
