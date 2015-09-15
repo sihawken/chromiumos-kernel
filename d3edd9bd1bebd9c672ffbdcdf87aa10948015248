@@ -52,6 +52,24 @@
       "revId": "d3edd9bd1bebd9c672ffbdcdf87aa10948015248",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2919bf72_939b5cd9",
+        "filename": "drivers/net/wireless-3.8/mwifiex/pcie.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1801,
+      "author": {
+        "id": 1113759
+      },
+      "writtenOn": "2015-09-15T15:41:02Z",
+      "side": 1,
+      "message": "I was under impression that as same buffer is being reused, if an event is smaller than earlier event, the buffer may contain some data of older event. But actual length of the event is specified in event header, so we won\u0027t read data of older event. I ran some tests to confirm this.\n\nI agree with you. We can save N cycles here.\nThis has been resolved in updated version.",
+      "parentUuid": "c4072a51_b67d507f",
+      "revId": "d3edd9bd1bebd9c672ffbdcdf87aa10948015248",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
