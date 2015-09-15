@@ -146,6 +146,7 @@
 		gpio-miso = <&pio 103 GPIO_ACTIVE_HIGH>;
 		gpio-mosi = <&pio 104 GPIO_ACTIVE_HIGH>;
 		cs-gpios = <&pio 105 GPIO_ACTIVE_HIGH>;
+		gpio,rt = <1>;
 		num-chipselects = <1>;
 		pinctrl-names = "default";
 		pinctrl-0 = <&spi_gpio0_pins>;
