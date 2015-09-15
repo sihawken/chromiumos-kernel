@@ -447,8 +447,9 @@ void nvmap_handle_put(struct nvmap_handle *h)
 {
 	int cnt;
 
-	if (WARN_ON(!virt_addr_valid(h)))
+	if (WARN_ON(!virt_addr_valid(h))) {
 		return;
+	}
 	cnt = atomic_dec_return(&h->ref);
 
 	if (WARN_ON(cnt < 0)) {

@@ -541,6 +541,13 @@ void _nvmap_handle_free(struct nvmap_handle *h)
 	BUG_ON(h->size & ~PAGE_MASK);
 	BUG_ON(!h->pgalloc.pages);
 
+	/*
+	 * The pages allocated by DMA-BUF exporters other than NVMAP will be
+	 * freed by themselves.
+	 */
+	if (h->flags & NVMAP_HANDLE_FOREIGN_DMABUF)
+		goto out;
+
 #ifdef CONFIG_NVMAP_PAGE_POOLS
 	if (h->flags < NVMAP_NUM_POOLS)
 		pool = &share->pools[h->flags];
@@ -594,6 +601,41 @@ static struct page *nvmap_alloc_pages_exact(gfp_t gfp, size_t size)
 		__free_page(p);
 
 	return page;
+}
+
+/*
+ * Initialize the page references for NVMAP handle and map them by DMABUF
+ * exporter.
+ */
+static int handle_page_alloc_dmabuf(struct nvmap_client *client,
+				    struct nvmap_handle *h)
+{
+	size_t size = PAGE_ALIGN(h->size);
+	unsigned int nr_page = size >> PAGE_SHIFT;
+	unsigned int i = 0;
+	struct page **pages;
+	struct sg_table *sg_table;
+	struct sg_page_iter sg_iter;
+
+	pages = altalloc(nr_page * sizeof(*pages));
+	if (!pages)
+		return -ENOMEM;
+
+	sg_table = dma_buf_map_attachment(h->attachment, DMA_BIDIRECTIONAL);
+	if (IS_ERR(sg_table)) {
+		altfree(pages, nr_page * sizeof(*pages));
+		return -ENOMEM;
+	}
+
+	for_each_sg_page(sg_table->sgl, &sg_iter, sg_table->nents, 0)
+                pages[i++] = sg_page_iter_page(&sg_iter);
+
+	h->size = size;
+	h->pgalloc.pages = pages;
+	h->pgalloc.contig = false;
+	h->flags |= NVMAP_HANDLE_FOREIGN_DMABUF;
+
+	return 0;
 }
 
 static int handle_page_alloc(struct nvmap_client *client,
@@ -957,6 +999,69 @@ static void add_handle_ref(struct nvmap_client *client,
 	nvmap_ref_unlock(client);
 }
 
+struct nvmap_handle_ref *nvmap_create_handle_dmabuf(struct nvmap_client *client,
+						    struct dma_buf *dmabuf)
+{
+	void *err = ERR_PTR(-ENOMEM);
+	struct nvmap_handle *h;
+	struct nvmap_handle_ref *ref = NULL;
+
+	if (!client)
+		return ERR_PTR(-EINVAL);
+
+	if (!dmabuf->size)
+		return ERR_PTR(-EINVAL);
+
+	h = kzalloc(sizeof(*h), GFP_KERNEL);
+	if (!h)
+		return ERR_PTR(-ENOMEM);
+
+	ref = kzalloc(sizeof(*ref), GFP_KERNEL);
+	if (!ref)
+		goto ref_alloc_fail;
+
+	atomic_set(&h->ref, 1);
+	atomic_set(&h->pin, 0);
+	h->owner = client;
+	h->owner_ref = ref;
+	h->dev = nvmap_dev;
+	BUG_ON(!h->owner);
+	h->size = h->orig_size = dmabuf->size;
+	h->flags = NVMAP_HANDLE_WRITE_COMBINE;
+	mutex_init(&h->lock);
+
+	h->dmabuf = dmabuf;
+
+	/*
+	 * Pre-attach nvmap to this dmabuf. This gets unattached during the
+	 * dma_buf_release() operation.
+	 */
+	h->attachment = dma_buf_attach(h->dmabuf, &nvmap_pdev->dev);
+	if (IS_ERR(h->attachment)) {
+		err = h->attachment;
+		goto dma_buf_attach_fail;
+	}
+
+	nvmap_handle_add(nvmap_dev, h);
+
+	/*
+	 * Major assumption here: the dma_buf object that the handle contains
+	 * is created with a ref count of 1.
+	 */
+	atomic_set(&ref->dupes, 1);
+	ref->handle = h;
+	atomic_set(&ref->pin, 0);
+	add_handle_ref(client, ref);
+	trace_nvmap_create_handle(client, client->name, h, dmabuf->size, ref);
+	return ref;
+
+dma_buf_attach_fail:
+	kfree(ref);
+ref_alloc_fail:
+	kfree(h);
+	return err;
+}
+
 struct nvmap_handle_ref *nvmap_create_handle(struct nvmap_client *client,
 					     size_t size)
 {
@@ -1104,16 +1209,44 @@ struct nvmap_handle_ref *nvmap_create_handle_from_fd(
 			struct nvmap_client *client, int fd)
 {
 	unsigned long id;
-	struct nvmap_handle_ref *ref;
+	struct nvmap_handle_ref *ref = NULL;
+	struct dma_buf *dmabuf;
 
 	BUG_ON(!client);
 
-	id = nvmap_get_id_from_dmabuf_fd(client, fd);
+	dmabuf = dma_buf_get(fd);
+	if (IS_ERR(dmabuf)) {
+		nvmap_err(client, "failed to get dmabuf for fd %d\n", fd);
+		return ERR_CAST(dmabuf);
+	}
+
+	id = nvmap_get_id_from_dmabuf(client, dmabuf);
 	if (IS_ERR_VALUE(id))
 		return ERR_PTR(id);
+
+	/* give foreign dmabuf some IOVM backing */
+	if (nvmap_dmabuf_is_foreign_dmabuf(dmabuf)) {
+		struct nvmap_handle *h = (struct nvmap_handle *)id;
+		size_t reserved = PAGE_ALIGN(h->size);
+		int ret;
+
+		atomic_add_return(reserved, &client->iovm_commit);
+		ret = handle_page_alloc_dmabuf(client, h);
+		if (ret) {
+			atomic_sub(reserved, &client->iovm_commit);
+			goto fail;
+		}
+		h->heap_pgalloc = true;
+		mb();
+		h->alloc = true;
+	}
+
 	ref = nvmap_duplicate_handle_id(client, id, 1);
+
+fail:
 	nvmap_handle_put((struct nvmap_handle *)id);
-	return ref;
+	dma_buf_put(dmabuf);
+	return ref ? ref : ERR_PTR(-EINVAL);
 }
 
 unsigned long nvmap_duplicate_handle_id_ex(struct nvmap_client *client,
@@ -1292,4 +1425,9 @@ int nvmap_get_handle_param(struct nvmap_client *client,
 		return -EINVAL;
 
 	return __nvmap_get_handle_param(client, ref->handle, param, result);
+}
+
+struct dma_buf_attachment *nvmap_get_dmabuf_attachment(struct nvmap_handle *h)
+{
+	return h->attachment;
 }

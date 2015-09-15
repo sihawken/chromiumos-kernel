@@ -51,16 +51,106 @@ static ssize_t rw_handle(struct nvmap_client *client, struct nvmap_handle *h,
 			 unsigned long sys_stride, unsigned long elem_size,
 			 unsigned long count);
 
+struct dmabuf_fd {
+	struct nvmap_handle *handle;
+	struct dma_buf *dmabuf;
+	int fd;
+	struct list_head node;
+};
+
+/* XXX */
+static LIST_HEAD(dmabuf_fd_list);
+static DEFINE_MUTEX(dmabuf_fd_mutex);
+
+static int nvmap_foreign_dmabuf_add(struct nvmap_handle *h,
+		struct dma_buf *dmabuf, int fd)
+{
+	struct dmabuf_fd *df = kzalloc(sizeof(*df), GFP_KERNEL);
+
+	BUG_ON(!df);
+
+	df->handle = h;
+	df->dmabuf = dmabuf;
+	df->fd = fd;
+
+	mutex_lock(&dmabuf_fd_mutex);
+	list_add(&df->node, &dmabuf_fd_list);
+	mutex_unlock(&dmabuf_fd_mutex);
+
+	pr_info("%s() added handle=%p, dmabuf=%p, fd=%d\n",
+			__func__, h, dmabuf, fd);
+
+	return 0;
+}
+
+static struct nvmap_handle *nvmap_foreign_dmabuf_find_by_fd(int fd)
+{
+	struct dmabuf_fd *df = NULL;
+	struct dma_buf *dmabuf;
+
+	mutex_lock(&dmabuf_fd_mutex);
+	list_for_each_entry(df, &dmabuf_fd_list, node) {
+		dmabuf = dma_buf_get(fd);
+
+		if (IS_ERR(dmabuf)) {
+			WARN(1, "failed to get dmabuf by fd %d\n", fd);
+			mutex_unlock(&dmabuf_fd_mutex);
+			return (struct nvmap_handle *)dmabuf;
+		}
+
+		if (df->fd == fd && df->dmabuf == dmabuf) {
+			pr_info("%s() found handle=%p, dmabuf=%p, fd=%d\n",
+					__func__, df->handle, df->dmabuf, df->fd);
+			if (!nvmap_handle_get(df->handle))
+				WARN(1, "failed to get ref for handle %p fd %d\n",
+						df->handle, fd);
+			mutex_unlock(&dmabuf_fd_mutex);
+			return df->handle;
+		}
+	}
+	mutex_unlock(&dmabuf_fd_mutex);
+
+	WARN(1, "failed to find dmabuf by fd %d\n", fd);
+	return ERR_PTR(-EINVAL);
+}
+
+struct dma_buf_attachment *nvmap_foreign_dmabuf_get_att(
+		struct dma_buf *dmabuf)
+{
+	struct dmabuf_fd *df = NULL;
+
+	mutex_lock(&dmabuf_fd_mutex);
+	list_for_each_entry(df, &dmabuf_fd_list, node) {
+		if (df->dmabuf == dmabuf) {
+			mutex_unlock(&dmabuf_fd_mutex);
+			return df->handle->attachment;
+		}
+	}
+	mutex_unlock(&dmabuf_fd_mutex);
+
+	WARN(1, "failed to find attachment from dmabuf %p\n", dmabuf);
+	return NULL;
+}
+
 /* NOTE: Callers of this utility function must invoke nvmap_handle_put after
  * using the returned handle id
  */
 static ulong __attribute__((unused)) fd_to_handle_id(int handle)
 {
-	ulong id;
+	ulong id = (unsigned long)-EINVAL;
 
-	id = nvmap_get_id_from_dmabuf_fd(NULL, (int)handle);
+	if (handle >= NVMAP_HANDLE_NATIVE_FD_START &&
+			handle < NVMAP_HANDLE_FOREIGN_FD_START)
+		/* nvmap dmabuf */
+		id = nvmap_get_id_from_dmabuf_fd(NULL, (int)handle);
+	else if (handle >= NVMAP_HANDLE_FOREIGN_FD_START &&
+			handle < NVMAP_HANDLE_FOREIGN_FD_END)
+		/* foreign dmabuf */
+		id = (ulong)nvmap_foreign_dmabuf_find_by_fd(handle);
+
 	if (!IS_ERR_VALUE(id))
 		return id;
+
 	return 0;
 }
 
@@ -388,6 +478,10 @@ int nvmap_create_fd(struct nvmap_handle *h)
 	 * to balance ref count, ref count dma_buf.
 	 */
 	get_dma_buf(h->dmabuf);
+
+	if (nvmap_dmabuf_is_foreign_dmabuf(h->dmabuf))
+		nvmap_foreign_dmabuf_add(h, h->dmabuf, fd);
+
 	return fd;
 }
 
