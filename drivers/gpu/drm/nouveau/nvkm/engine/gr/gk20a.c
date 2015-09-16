@@ -610,6 +610,13 @@ gk20a_gr_init(struct nvkm_object *object)
 			pmu->enable_elpg(pmu);
 	}
 
+	pmu->elcg_enabled = true;
+	pmu->slcg_enabled = true;
+	pmu->blcg_enabled = true;
+
+	if (pmu->enable_clk_gating)
+		pmu->enable_clk_gating(pmu);
+
 	return ret;
 }
 
