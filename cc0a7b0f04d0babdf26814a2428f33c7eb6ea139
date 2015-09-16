@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "a9420f4a_b19cf329",
+        "filename": "drivers/mmc/card/block.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 643,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2015-09-16T18:22:50Z",
+      "side": 1,
+      "message": "Sorry - yeah - the fix got folded into the wrong patch. (Fixed in next upload)",
+      "parentUuid": "44725a92_63619796",
+      "revId": "cc0a7b0f04d0babdf26814a2428f33c7eb6ea139",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a9420f4a_ce29164d",
         "filename": "drivers/mmc/card/block.c",
         "patchSetId": 1
