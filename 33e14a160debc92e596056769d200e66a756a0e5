@@ -52,6 +52,24 @@
       "revId": "33e14a160debc92e596056769d200e66a756a0e5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "69f6574d_60558ceb",
+        "filename": "drivers/media/v4l2-core/videobuf2-dma-contig.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1134114
+      },
+      "writtenOn": "2015-09-16T04:25:32Z",
+      "side": 0,
+      "message": "Done",
+      "parentUuid": "a42f966f_4a977336",
+      "revId": "33e14a160debc92e596056769d200e66a756a0e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
