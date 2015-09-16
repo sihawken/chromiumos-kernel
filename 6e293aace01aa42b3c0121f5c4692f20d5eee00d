@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a90daf2d_773f9051",
+        "filename": "sound/soc/codecs/mtk-hdmi.c",
+        "patchSetId": 48
+      },
+      "lineNbr": 261,
+      "author": {
+        "id": 1124569
+      },
+      "writtenOn": "2015-09-16T01:36:37Z",
+      "side": 1,
+      "message": "I don\u0027t see snd_soc_register_codec() returning EPROBE_DEFER, is this necessary?",
+      "range": {
+        "startLine": 261,
+        "startChar": 14,
+        "endLine": 261,
+        "endChar": 26
+      },
+      "revId": "6e293aace01aa42b3c0121f5c4692f20d5eee00d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
