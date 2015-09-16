@@ -621,18 +621,48 @@ static void tegra_smmu_pte_put_use(struct tegra_smmu_as *as, unsigned long iova)
 	}
 }
 
+static void tegra_smmu_pte_put_use_range(struct tegra_smmu_as *as,
+		unsigned long iova, unsigned int len)
+{
+	unsigned int i;
+
+	for (i = 0; i < len; i++)
+		tegra_smmu_pte_put_use(as, iova + i * PAGE_SIZE);
+}
+
 static void tegra_smmu_set_pte(struct tegra_smmu_as *as, unsigned long iova,
 			       u32 *pte, dma_addr_t pte_dma, u32 val)
 {
+	*pte = val;
+}
+
+static void tegra_smmu_flush_pte_range(struct tegra_smmu_as *as,
+				unsigned long iova, unsigned int len, u32 *pte,
+				dma_addr_t pte_dma)
+{
 	struct tegra_smmu *smmu = as->smmu;
 	unsigned long offset = offset_in_page(pte);
+	unsigned long aligned = offset & ~(smmu->mc->soc->atom_size - 1);
+	unsigned int tlb_cache_line = 32;
+	int i;
 
-	*pte = val;
+	WARN_ON(len > SMMU_NUM_PTE);
 
-	dma_sync_single_range_for_device(smmu->dev, pte_dma, offset,
-					 4, DMA_TO_DEVICE);
-	smmu_flush_ptc(smmu, pte_dma, offset);
-	smmu_flush_tlb_group(smmu, as->id, iova);
+	iova = round_down(iova,
+			(smmu->mc->soc->atom_size / sizeof(*pte)) * PAGE_SIZE);
+	len = round_up(len, smmu->mc->soc->atom_size / sizeof(*pte));
+	while (len) {
+		smmu_flush_ptc(smmu, pte_dma, aligned);
+		for (i = 0;
+			i < (smmu->mc->soc->atom_size / smmu->soc->tlb_line_size);
+			i++) {
+			smmu_flush_tlb_group(smmu, as->id, iova);
+			iova += (tlb_cache_line / sizeof(*pte)) * PAGE_SIZE;
+		}
+		aligned += smmu->mc->soc->atom_size;
+		len -= smmu->mc->soc->atom_size / sizeof(*pte);
+	}
+
 	smmu_flush(smmu);
 }
 
@@ -669,9 +699,44 @@ static size_t tegra_smmu_unmap(struct iommu_domain *domain, unsigned long iova,
 		return 0;
 
 	tegra_smmu_set_pte(as, iova, pte, pte_dma, 0);
-	tegra_smmu_pte_put_use(as, iova);
 
 	return size;
+}
+
+static void tegra_smmu_flush(struct iommu_domain *domain, unsigned long iova,
+			     size_t size)
+{
+	struct tegra_smmu_as *as = to_smmu_as(domain);
+	struct tegra_smmu *smmu = as->smmu;
+	u32 num = size >> PAGE_SHIFT;
+
+	while (num) {
+		unsigned int pt_index = iova_pt_index(iova);
+		unsigned int len, end;
+		unsigned long offset;
+		dma_addr_t pte_dma;
+		u32 *pte;
+
+		pte = tegra_smmu_pte_lookup(as, iova, &pte_dma);
+		if (!pte)
+			return;
+
+		end = pt_index + num;
+		if (unlikely(end > SMMU_NUM_PTE))
+			end = SMMU_NUM_PTE;
+		len = end - pt_index;
+
+		offset = offset_in_page(pte);
+		dma_sync_single_range_for_device(smmu->dev, pte_dma, offset,
+						 sizeof(*pte) * len, DMA_TO_DEVICE);
+
+		tegra_smmu_flush_pte_range(as, iova, len, pte, pte_dma);
+		if (*pte == 0)
+			tegra_smmu_pte_put_use_range(as, iova, len);
+
+		num -= len;
+		iova += len << PAGE_SHIFT;
+	}
 }
 
 static phys_addr_t tegra_smmu_iova_to_phys(struct iommu_domain *domain,
@@ -750,6 +815,7 @@ static const struct iommu_ops tegra_smmu_ops = {
 	.map = tegra_smmu_map,
 	.unmap = tegra_smmu_unmap,
 	.map_sg = default_iommu_map_sg,
+	.flush = tegra_smmu_flush,
 	.iova_to_phys = tegra_smmu_iova_to_phys,
 
 	.pgsize_bitmap = SZ_4K,
