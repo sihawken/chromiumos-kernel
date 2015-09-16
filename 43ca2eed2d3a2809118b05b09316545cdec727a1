@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "c453aafb_53b3b6ce",
+        "filename": "drivers/gpu/drm/tegra/isp.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 190,
+      "author": {
+        "id": 1000315
+      },
+      "writtenOn": "2015-09-16T20:04:04Z",
+      "side": 1,
+      "message": "That\u0027s a really good point.  I drilled down host1x_channel_get(), and don\u0027t see any hardware accesses, so I don\u0027t think we need to power on here.",
+      "parentUuid": "69f6574d_e0ee3c7d",
+      "revId": "43ca2eed2d3a2809118b05b09316545cdec727a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "493353f5_2c3673b4",
         "filename": "drivers/gpu/drm/tegra/nvdec.c",
         "patchSetId": 4
@@ -30,6 +48,24 @@
       "writtenOn": "2015-09-16T05:30:30Z",
       "side": 1,
       "message": "Why do we need falcon_boot here if we do it already in runtime resume? (+ The same for other modules.)",
+      "revId": "43ca2eed2d3a2809118b05b09316545cdec727a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c45e4afd_b911291b",
+        "filename": "drivers/gpu/drm/tegra/nvdec.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 257,
+      "author": {
+        "id": 1000315
+      },
+      "writtenOn": "2015-09-16T20:04:04Z",
+      "side": 1,
+      "message": "I\u0027m thinking if runtime PM is disabled, then runtime resume will never get called (is that true?)  If so, we\u0027d need it here.  If the falcon is already booted, then nothing happens.",
+      "parentUuid": "493353f5_2c3673b4",
       "revId": "43ca2eed2d3a2809118b05b09316545cdec727a1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
