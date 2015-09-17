@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c9666312_fb436b78",
+        "filename": "drivers/gpu/drm/bridge/dw_hdmi.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 239,
+      "author": {
+        "id": 1118006
+      },
+      "writtenOn": "2015-09-17T04:01:21Z",
+      "side": 1,
+      "message": "\u003e\u003e\u003e\u003eBit 0 is used for \"I2CMaster Error\", bit 1 is used for \"I2CMaster Done\", bit 2 is used for \"SCDC Read Request\".\nWhy we need unmute the whole i2cm interrupt? I don\u0027t think we need unmute the whole i2cm interrupts, just enable the interrupts that we need.\n\n\n\u003e\u003eIf you look at that change you should see I have simply moved the \u0027hdmi_writeb(hdmi, 0x00, HDMI_IH_MUTE_I2CM_STAT0);\u0027 from dw_hdmi_i2c_xfer() to here since it didn\u0027t make sense to mute/unmute now that I\u0027d moved where dw_hdmi_i2c_init() was called.\n\n\nOkay, I have noticed too, so I think we should fix this in dw_hdmi_i2x_xfer() with a separate patch. Enable the unrelated SCDC ReadRequest interrupt in i2c data xfer is not good, if we have the demand (like rr_capable is presented in EDID, or we want to read scdc status), then we can enable this interrupt, maybe I should post comment to \"Vladimir Zapolskiy\" \u0027s series. \n\nAnyway it\u0027s not the suitable place to enable SCDC Read_request interrupt.",
+      "range": {
+        "startLine": 238,
+        "startChar": 0,
+        "endLine": 239,
+        "endChar": 50
+      },
+      "revId": "69e931f74bc62df6bf2d2246a885e7697531a34a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
