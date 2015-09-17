@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "29753fb9_533fe450",
+        "filename": "arch/arm/mach-rockchip/efuse.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2015-09-17T15:26:45Z",
+      "side": 1,
+      "message": "You could just use hex_dump_to_buffer().  It will add spaces, but that ought to be fine.  Then you\u0027d probably want to return strlen() of the buffer, but again that should be fine (certainly less overhead than 16 calls to sprintf).",
+      "range": {
+        "startLine": 155,
+        "startChar": 1,
+        "endLine": 156,
+        "endChar": 37
+      },
+      "revId": "57d593c07f81989b4b51f9342df2f0a1eb75cc24",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
