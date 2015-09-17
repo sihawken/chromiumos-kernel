@@ -16,6 +16,24 @@
       "revId": "688ffe385df61c6ebd20d621ea2438a9fbfb64a8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "697bb7ad_186509e5",
+        "filename": "drivers/gpu/drm/tegra/dsi.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 702,
+      "author": {
+        "id": 1000225
+      },
+      "writtenOn": "2015-09-17T17:38:28Z",
+      "side": 1,
+      "message": "The old code does:\n\nmaster_disable\nslave_disable\nusleep(5000,10000)\nusleep(5000,10000)\n\nso we sleep twice, we only need one delay to protect the disable paths. \n\n\n\nThe new code does:\n\nmaster_disable\nslave_disable\nusleep(5000)\n\nwe save anywhere from 5-15ms",
+      "parentUuid": "29ca9f39_ebecf1f6",
+      "revId": "688ffe385df61c6ebd20d621ea2438a9fbfb64a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
