@@ -16,6 +16,24 @@
       "revId": "594bf978b23fb8de6f40f283e6aed7ad7c31fcb4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a9692fe6_7a3e75a5",
+        "filename": "drivers/gpu/drm/tegra/dsi.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 703,
+      "author": {
+        "id": 1000225
+      },
+      "writtenOn": "2015-09-17T17:35:59Z",
+      "side": 0,
+      "message": "vblank_disable is called in atomic context, so we can\u0027t lock a mutex in the call stack. Further, the lock is really just protecting dc_active, so it\u0027s no longer needed.",
+      "parentUuid": "e96fa7e4_7c9d155a",
+      "revId": "594bf978b23fb8de6f40f283e6aed7ad7c31fcb4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
