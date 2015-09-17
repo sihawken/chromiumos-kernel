@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "29ca9f39_ebecf1f6",
+        "filename": "drivers/gpu/drm/tegra/dsi.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 702,
+      "author": {
+        "id": 1001463
+      },
+      "writtenOn": "2015-09-17T06:52:46Z",
+      "side": 1,
+      "message": "Why slave dsi doesn\u0027t need the \"udelay\" below? We\u0027re going to shutdown both dsi controllers here so the delay after powering down them is necessary.",
+      "revId": "688ffe385df61c6ebd20d621ea2438a9fbfb64a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
