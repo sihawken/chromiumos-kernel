@@ -1006,6 +1006,7 @@
 	nvidia,pu-1v8-offset = <0x05>;
 	nvidia,pd-1v8-offset = <0x05>;
 	status = "okay";
+	max-frequency = <25000000>;
 	/* This wakeup event belongs in wifi_bcm4354 */
 	nvidia,pmc-wakeup = <&pmc
 		PMC_WAKE_TYPE_EVENT 8 PMC_TRIGGER_TYPE_HIGH>;
