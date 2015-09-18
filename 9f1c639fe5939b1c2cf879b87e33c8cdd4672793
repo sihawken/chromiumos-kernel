@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "099a3b78_58f0b59e",
+        "filename": "drivers/gpu/drm/panel/panel-jdi-lpm102a188a.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 449,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2015-09-18T02:00:20Z",
+      "side": 1,
+      "message": "maybe I\u0027m tired, but where is info initialized?",
+      "revId": "9f1c639fe5939b1c2cf879b87e33c8cdd4672793",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
