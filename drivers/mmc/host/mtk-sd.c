@@ -35,6 +35,14 @@
 #include <linux/mmc/sd.h>
 #include <linux/mmc/sdio.h>
 
+/* Allow the driver to compile on all architectures */
+#ifndef writel_relaxed
+# define writel_relaxed writel
+#endif
+#ifndef readl_relaxed
+# define readl_relaxed readl
+#endif
+
 #define MAX_BD_NUM          1024
 
 /*--------------------------------------------------------------------------*/
