@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c91663dc_1b41ff70",
+        "filename": "drivers/net/wireless-3.8/mwifiex/debugfs.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 608,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2015-09-18T18:49:19Z",
+      "side": 1,
+      "message": "Nit: please add spaces around \u0027+\u0027",
+      "revId": "c934275abc0d613a2f32862f9f275dd5a64282ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
