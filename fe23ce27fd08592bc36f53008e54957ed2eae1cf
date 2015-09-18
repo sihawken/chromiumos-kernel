@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a90befa7_873706c6",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2015-09-18T04:07:32Z",
+      "side": 1,
+      "message": "Can you specify the nature of the conflicts?\n\nNamely:\n\ndrivers/input/touchscreen/sun4i-ts.c, drivers/thermal/hisi_thermal.c, drivers/thermal/intel_quark_dts_thermal.c,\ndrivers/thermal/intel_soc_dts_iosf.c,\ndrivers/thermal/qcom-spmi-temp-alarm.c,\ndrivers/thermal/rockchip_thermal.c,\ndrivers/thermal/tegra_soctherm.c\n : not present in chromeos-3.18\n\ndrivers/platform/x86/acerhdf.c : no acerhdf_get_trip_hyst function in chromeos-3.18\ndrivers/thermal/samsung/exynos_tmu.c : I\u0027m not 100% sure what\u0027s going on, please check.\n\ndrivers/thermal/ti-soc-thermal/ti-thermal-common.c, include/linux/thermal.h: Minor context conflict",
+      "revId": "fe23ce27fd08592bc36f53008e54957ed2eae1cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e936c76e_4110f285",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2015-09-18T04:07:32Z",
+      "side": 1,
+      "message": "And then you can remove this.",
+      "revId": "fe23ce27fd08592bc36f53008e54957ed2eae1cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
