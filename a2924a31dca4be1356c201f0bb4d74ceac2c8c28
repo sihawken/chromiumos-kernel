@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c91663dc_b8bc99f1",
+        "filename": "arch/arm/mach-rockchip/efuse.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2015-09-18T13:39:27Z",
+      "side": 1,
+      "message": "From \u003chttps://www.kernel.org/doc/Documentation/filesystems/sysfs.txt\u003e I believe the length available is PAGE_SIZE, so that\u0027s what you should pass here.",
+      "range": {
+        "startLine": 155,
+        "startChar": 11,
+        "endLine": 155,
+        "endChar": 33
+      },
+      "revId": "a2924a31dca4be1356c201f0bb4d74ceac2c8c28",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
