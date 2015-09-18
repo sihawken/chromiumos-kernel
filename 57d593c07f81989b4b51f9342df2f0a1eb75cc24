@@ -22,6 +22,30 @@
       "revId": "57d593c07f81989b4b51f9342df2f0a1eb75cc24",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "09e6bb28_92d5fc23",
+        "filename": "arch/arm/mach-rockchip/efuse.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1118006
+      },
+      "writtenOn": "2015-09-18T02:19:48Z",
+      "side": 1,
+      "message": "Yeah, definitely a good suggestion, done. I\u0027m going to update.",
+      "parentUuid": "29753fb9_533fe450",
+      "range": {
+        "startLine": 155,
+        "startChar": 1,
+        "endLine": 156,
+        "endChar": 37
+      },
+      "revId": "57d593c07f81989b4b51f9342df2f0a1eb75cc24",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
