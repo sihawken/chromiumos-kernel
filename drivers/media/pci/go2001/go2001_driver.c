@@ -652,7 +652,7 @@ static int go2001_init_vb2_queue(struct vb2_queue *q, struct go2001_ctx *ctx,
 	q->mem_ops = &vb2_dma_sg_memops;
 	q->drv_priv = ctx;
 	q->buf_struct_size = sizeof(struct go2001_buffer);
-	q->timestamp_type = V4L2_BUF_FLAG_TIMESTAMP_COPY;
+	q->timestamp_flags = V4L2_BUF_FLAG_TIMESTAMP_COPY;
 
 	return vb2_queue_init(q);
 }
