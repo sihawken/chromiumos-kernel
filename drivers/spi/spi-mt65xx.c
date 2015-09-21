@@ -65,8 +65,6 @@
 #define SPI_CMD_FINISH_IE            BIT(16)
 #define SPI_CMD_PAUSE_IE             BIT(17)
 
-#define MT8173_SPI_MAX_PAD_SEL 3
-
 #define MTK_SPI_PAUSE_INT_STATUS 0x2
 
 #define MTK_SPI_IDLE 0
@@ -84,13 +82,21 @@ struct mtk_spi_compatible {
 struct mtk_spi {
 	void __iomem *base;
 	u32 state;
-	u32 pad_sel;
 	struct clk *parent_clk, *sel_clk, *spi_clk;
 	struct spi_transfer *cur_transfer;
 	u32 xfer_len;
 	struct scatterlist *tx_sgl, *rx_sgl;
 	u32 tx_sgl_len, rx_sgl_len;
 	const struct mtk_spi_compatible *dev_comp;
+	struct pinctrl *pinctrl;
+	struct pinctrl_state *pins_0_spi;
+	struct pinctrl_state *pins_0_gpio;
+	struct pinctrl_state *pins_1_spi;
+	struct pinctrl_state *pins_1_gpio;
+	struct pinctrl_state *pins_2_spi;
+	struct pinctrl_state *pins_2_gpio;
+	struct pinctrl_state *pins_3_spi;
+	struct pinctrl_state *pins_3_gpio;
 };
 
 static const struct mtk_spi_compatible mt6589_compat;
@@ -107,6 +113,7 @@ static const struct mtk_spi_compatible mt8173_compat = {
 static const struct mtk_chip_config mtk_default_chip_info = {
 	.rx_mlsb = 1,
 	.tx_mlsb = 1,
+	.pad_sel = 0,
 };
 
 static const struct of_device_id mtk_spi_of_match[] = {
@@ -169,8 +176,18 @@ static void mtk_spi_config(struct mtk_spi *mdata,
 	writel(reg_val, mdata->base + SPI_CMD_REG);
 
 	/* pad select */
-	if (mdata->dev_comp->need_pad_sel)
-		writel(mdata->pad_sel, mdata->base + SPI_PAD_SEL_REG);
+	if (mdata->dev_comp->need_pad_sel) {
+		writel(chip_config->pad_sel, mdata->base + SPI_PAD_SEL_REG);
+
+		if (chip_config->pad_sel == 0)
+			pinctrl_select_state(mdata->pinctrl, mdata->pins_0_spi);
+		else if (chip_config->pad_sel == 1)
+			pinctrl_select_state(mdata->pinctrl, mdata->pins_1_spi);
+		else if (chip_config->pad_sel == 2)
+			pinctrl_select_state(mdata->pinctrl, mdata->pins_2_spi);
+		else if (chip_config->pad_sel == 3)
+			pinctrl_select_state(mdata->pinctrl, mdata->pins_3_spi);
+	}
 }
 
 static int mtk_spi_prepare_message(struct spi_master *master,
@@ -198,10 +215,33 @@ static int mtk_spi_prepare_message(struct spi_master *master,
 
 	chip_config = spi->controller_data;
 	if (!chip_config) {
+		if (mdata->dev_comp->need_pad_sel)
+			dev_err(&spi->dev, "chip_config can't be NULL\n");
 		chip_config = (void *)&mtk_default_chip_info;
 		spi->controller_data = chip_config;
 	}
 	mtk_spi_config(mdata, chip_config);
+
+	return 0;
+}
+
+static int mtk_spi_unprepare_message(struct spi_master *master,
+				   struct spi_message *msg)
+{
+	struct spi_device *spi = msg->spi;
+	struct mtk_spi *mdata = spi_master_get_devdata(master);
+	struct mtk_chip_config *chip_config = spi->controller_data;
+
+	if (mdata->dev_comp->need_pad_sel) {
+		if (chip_config->pad_sel == 0)
+			pinctrl_select_state(mdata->pinctrl, mdata->pins_0_gpio);
+		else if (chip_config->pad_sel == 1)
+			pinctrl_select_state(mdata->pinctrl, mdata->pins_1_gpio);
+		else if (chip_config->pad_sel == 2)
+			pinctrl_select_state(mdata->pinctrl, mdata->pins_2_gpio);
+		else if (chip_config->pad_sel == 3)
+			pinctrl_select_state(mdata->pinctrl, mdata->pins_3_gpio);
+	}
 
 	return 0;
 }
@@ -492,15 +532,6 @@ static int mtk_spi_probe(struct platform_device *pdev)
 		return -ENOMEM;
 	}
 
-	master->auto_runtime_pm = true;
-	master->dev.of_node = pdev->dev.of_node;
-	master->mode_bits = SPI_CPOL | SPI_CPHA;
-
-	master->set_cs = mtk_spi_set_cs;
-	master->prepare_message = mtk_spi_prepare_message;
-	master->transfer_one = mtk_spi_transfer_one;
-	master->can_dma = mtk_spi_can_dma;
-
 	of_id = of_match_node(mtk_spi_of_match, pdev->dev.of_node);
 	if (!of_id) {
 		dev_err(&pdev->dev, "failed to probe of_node\n");
@@ -513,21 +544,58 @@ static int mtk_spi_probe(struct platform_device *pdev)
 	if (mdata->dev_comp->must_tx)
 		master->flags = SPI_MASTER_MUST_TX;
 
+	master->auto_runtime_pm = true;
+	master->dev.of_node = pdev->dev.of_node;
+	master->mode_bits = SPI_CPOL | SPI_CPHA;
+	master->set_cs = mtk_spi_set_cs;
+	master->prepare_message = mtk_spi_prepare_message;
+	master->unprepare_message = mtk_spi_unprepare_message;
+	master->transfer_one = mtk_spi_transfer_one;
+	master->can_dma = mtk_spi_can_dma;
+
 	if (mdata->dev_comp->need_pad_sel) {
-		ret = of_property_read_u32(pdev->dev.of_node,
-					   "mediatek,pad-select",
-					   &mdata->pad_sel);
-		if (ret) {
-			dev_err(&pdev->dev, "failed to read pad select: %d\n",
-				ret);
+		master->num_chipselect = 4;
+		mdata->pinctrl = devm_pinctrl_get(&pdev->dev);
+		if (IS_ERR(mdata->pinctrl)) {
+			dev_err(&pdev->dev, "cannot find pinctrl!\n");
+			ret = PTR_ERR(mdata->pinctrl);
 			goto err_put_master;
 		}
 
-		if (mdata->pad_sel > MT8173_SPI_MAX_PAD_SEL) {
-			dev_err(&pdev->dev, "wrong pad-select: %u\n",
-				mdata->pad_sel);
-			ret = -EINVAL;
-			goto err_put_master;
+		mdata->pins_0_spi = pinctrl_lookup_state(mdata->pinctrl, "pins_0_spi");
+		if (IS_ERR(mdata->pins_0_spi)) {
+			dev_dbg(&pdev->dev, "Cannot find pinctrl pins_0_spi!\n");
+		}
+		mdata->pins_0_gpio = pinctrl_lookup_state(mdata->pinctrl, "pins_0_gpio");
+		if (IS_ERR(mdata->pins_0_gpio)) {
+			dev_dbg(&pdev->dev, "Cannot find pinctrl pins_0_gpio!\n");
+		}
+
+		mdata->pins_1_spi = pinctrl_lookup_state(mdata->pinctrl, "pins_1_spi");
+		if (IS_ERR(mdata->pins_1_spi)) {
+			dev_dbg(&pdev->dev, "Cannot find pinctrl pins_1_spi!\n");
+		}
+		mdata->pins_1_gpio = pinctrl_lookup_state(mdata->pinctrl, "pins_1_gpio");
+		if (IS_ERR(mdata->pins_1_gpio)) {
+			dev_dbg(&pdev->dev, "Cannot find pinctrl pins_1_gpio!\n");
+		}
+
+		mdata->pins_2_spi = pinctrl_lookup_state(mdata->pinctrl, "pins_2_spi");
+		if (IS_ERR(mdata->pins_2_spi)) {
+			dev_dbg(&pdev->dev, "Cannot find pinctrl pins_2_spi!\n");
+		}
+		mdata->pins_2_gpio = pinctrl_lookup_state(mdata->pinctrl, "pins_2_gpio");
+		if (IS_ERR(mdata->pins_2_gpio)) {
+			dev_dbg(&pdev->dev, "Cannot find pinctrl pins_2_gpio!\n");
+		}
+
+		mdata->pins_3_spi = pinctrl_lookup_state(mdata->pinctrl, "pins_3_spi");
+		if (IS_ERR(mdata->pins_3_spi)) {
+			dev_dbg(&pdev->dev, "Cannot find pinctrl pins_3_spi!\n");
+		}
+		mdata->pins_3_gpio = pinctrl_lookup_state(mdata->pinctrl, "pins_3_gpio");
+		if (IS_ERR(mdata->pins_3_gpio)) {
+			dev_dbg(&pdev->dev, "Cannot find pinctrl pins_3_gpio!\n");
 		}
 	}
 
