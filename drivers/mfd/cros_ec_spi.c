@@ -22,7 +22,7 @@
 #include <linux/platform_device.h>
 #include <linux/slab.h>
 #include <linux/spi/spi.h>
-
+#include <linux/platform_data/spi-mt65xx.h>
 
 /* The header byte, which follows the preamble */
 #define EC_MSG_HEADER			0xec
@@ -646,6 +646,18 @@ static int cros_ec_spi_probe(struct spi_device *spi)
 	struct cros_ec_device *ec_dev;
 	struct cros_ec_spi *ec_spi;
 	int err;
+
+	struct mtk_chip_config *mtk_chip_cfg = kzalloc(sizeof(*mtk_chip_cfg), GFP_KERNEL);
+	if (mtk_chip_cfg == NULL) {
+		dev_err(dev, "failed to allocate memory\n");
+		return -1;
+	}
+
+	mtk_chip_cfg->rx_mlsb = 1;
+	mtk_chip_cfg->tx_mlsb = 1;
+	err = of_property_read_u32(dev->of_node, "mediatek,pad-select", &mtk_chip_cfg->pad_sel);
+	if (!err)
+		spi->controller_data = mtk_chip_cfg;
 
 	spi->bits_per_word = 8;
 	spi->mode = SPI_MODE_0;
