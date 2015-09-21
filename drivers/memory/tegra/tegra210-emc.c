@@ -1452,6 +1452,7 @@ static int tegra210_emc_probe(struct platform_device *pdev)
 	struct device_node *node;
 	struct resource *r;
 	int ret;
+	struct thermal_zone_device *tz_dev;
 
 	node = of_find_matching_node(NULL, mc_match);
 	if (!node) {
@@ -1489,7 +1490,10 @@ static int tegra210_emc_probe(struct platform_device *pdev)
 	if (ret)
 		return ret;
 
-	thermal_zone_of_sensor_register(&pdev->dev, 0, NULL, &dram_therm_ops);
+	tz_dev = thermal_zone_of_sensor_register(&pdev->dev, 0, NULL,
+						 &dram_therm_ops);
+	if (IS_ERR(tz_dev))
+		return PTR_ERR(tz_dev);
 
 	tegra_emc_init_done = true;
 
