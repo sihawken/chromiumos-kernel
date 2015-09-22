@@ -16,6 +16,24 @@
       "revId": "c934275abc0d613a2f32862f9f275dd5a64282ea",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a9192f10_17fb14e8",
+        "filename": "drivers/net/wireless-3.8/mwifiex/debugfs.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 608,
+      "author": {
+        "id": 1113759
+      },
+      "writtenOn": "2015-09-22T08:57:46Z",
+      "side": 1,
+      "message": "Sure.",
+      "parentUuid": "c91663dc_1b41ff70",
+      "revId": "c934275abc0d613a2f32862f9f275dd5a64282ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
