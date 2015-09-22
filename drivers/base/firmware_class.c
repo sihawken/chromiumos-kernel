@@ -1608,6 +1608,8 @@ static void device_uncache_fw_images_delay(unsigned long delay)
 static int fw_pm_notify(struct notifier_block *notify_block,
 			unsigned long mode, void *unused)
 {
+	pr_info("%s start, mode=%lu\n", __func__, mode);
+
 	switch (mode) {
 	case PM_HIBERNATION_PREPARE:
 	case PM_SUSPEND_PREPARE:
@@ -1630,6 +1632,8 @@ static int fw_pm_notify(struct notifier_block *notify_block,
 		device_uncache_fw_images_delay(10 * MSEC_PER_SEC);
 		break;
 	}
+
+	pr_info("%s end, mode=%lu\n", __func__, mode);
 
 	return 0;
 }
