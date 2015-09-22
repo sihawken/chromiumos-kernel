@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e936c76e_84bfe8e2",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 8
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2015-09-22T03:28:42Z",
+      "side": 1,
+      "message": "I see you backported a number of patches to make exynos apply cleanly... Why not backport upstream patches for those too?",
+      "revId": "e23e7bd5d5cddc3da34d7ed9eff581a9eedb9a30",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a9f20fe4_925e1a0c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 8
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2015-09-22T03:28:42Z",
+      "side": 1,
+      "message": "Well, not really, see (2)",
+      "revId": "e23e7bd5d5cddc3da34d7ed9eff581a9eedb9a30",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
