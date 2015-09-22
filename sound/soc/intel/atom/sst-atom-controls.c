@@ -47,8 +47,6 @@ static int sst_fill_byte_control(struct sst_data *drv,
 	}
 	byte_data->len = len;
 	memcpy(byte_data->bytes, cmd_data, len);
-	print_hex_dump_bytes("writing to lpe: ", DUMP_PREFIX_OFFSET,
-			     byte_data, len + sizeof(*byte_data));
 	return 0;
 }
 
