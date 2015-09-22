@@ -472,6 +472,8 @@ static void __fw_load_abort(struct firmware_buf *buf)
 	if (test_bit(FW_STATUS_DONE, &buf->status))
 		return;
 
+	pr_info("Aborting firmware load: %s\n", buf->fw_id);
+
 	list_del_init(&buf->pending_list);
 	set_bit(FW_STATUS_ABORT, &buf->status);
 	complete_all(&buf->completion);
