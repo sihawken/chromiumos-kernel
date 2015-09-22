@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "09e6bb28_f5fb12b3",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 8
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-09-22T03:33:07Z",
+      "side": 1,
+      "message": "Since these drivers do not exist at all in chromeos-3.18, the conflicts are trivial to resolve (we can just ignore all changes to the files).",
+      "parentUuid": "e936c76e_84bfe8e2",
+      "revId": "e23e7bd5d5cddc3da34d7ed9eff581a9eedb9a30",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a9f20fe4_925e1a0c",
         "filename": "/COMMIT_MSG",
         "patchSetId": 8
@@ -30,6 +48,24 @@
       "writtenOn": "2015-09-22T03:28:42Z",
       "side": 1,
       "message": "Well, not really, see (2)",
+      "revId": "e23e7bd5d5cddc3da34d7ed9eff581a9eedb9a30",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6942d7df_80183840",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 8
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-09-22T03:33:07Z",
+      "side": 1,
+      "message": "True enough.  This shows up b/c of the file move ... I\u0027ll update this commit message.",
+      "parentUuid": "a9f20fe4_925e1a0c",
       "revId": "e23e7bd5d5cddc3da34d7ed9eff581a9eedb9a30",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
