@@ -45,7 +45,7 @@ struct vdec_fb {
  *			before r/w info in mtk_video_buf
  */
 struct mtk_video_buf {
-	struct vb2_buffer	b;
+	struct vb2_v4l2_buffer	vb;
 	struct list_head	list;
 
 	bool	used;
