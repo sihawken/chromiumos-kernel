@@ -270,11 +270,6 @@ static int mt8173_nor_read(struct spi_nor *nor, loff_t from, size_t length,
 static int mt8173_nor_write_single_byte(struct mt8173_nor *mt8173_nor,
 					int addr, u8 data)
 {
-	if (addr >= mt8173_nor->mtd.size) {
-		dev_err(mt8173_nor->dev, "invalid write address!\n");
-		return -EINVAL;
-	}
-
 	writeb(data, mt8173_nor->base + MTK_NOR_WDATA_REG);
 	writeb(((addr >> 16) & 0xff), mt8173_nor->base + MTK_NOR_RADR2_REG);
 	writeb(((addr >> 8) & 0xff), mt8173_nor->base + MTK_NOR_RADR1_REG);
@@ -309,6 +304,10 @@ static void mt8173_nor_write(struct spi_nor *nor, loff_t to, size_t len,
 {
 	struct mt8173_nor *mt8173_nor = nor->priv;
 
+	if ((int)(to + len) > nor->mtd.size) {
+		dev_err(mt8173_nor->dev, "invalid write address!\n");
+		return;
+	}
 	if (buf == NULL) {
 		dev_err(mt8173_nor->dev, "write buffer is null!\n");
 		return;
