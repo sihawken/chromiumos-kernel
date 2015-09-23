@@ -136,6 +136,8 @@ struct dw_hdmi_i2c {
 };
 
 struct dw_hdmi {
+	bool fake_hpd;
+
 	struct drm_connector connector;
 	struct drm_encoder *encoder;
 	struct drm_bridge *bridge;
@@ -2236,7 +2238,7 @@ static irqreturn_t dw_hdmi_irq(int irq, void *dev_id)
 		mutex_lock(&hdmi->hpd_mutex);
 
 		phy_int_pol = hdmi_readb(hdmi, HDMI_PHY_POL0);
-		if (phy_int_pol & HDMI_PHY_HPD) {
+		if (!hdmi->fake_hpd && (phy_int_pol & HDMI_PHY_HPD)) {
 			dev_dbg(hdmi->dev, "EVENT=plugin\n");
 
 			hdmi_modb(hdmi, 0, HDMI_PHY_HPD, HDMI_PHY_POL0);
@@ -2249,6 +2251,8 @@ static irqreturn_t dw_hdmi_irq(int irq, void *dev_id)
 			dw_hdmi_poweron(hdmi);
 		} else {
 			dev_dbg(hdmi->dev, "EVENT=plugout\n");
+
+			hdmi->fake_hpd = false;
 
 			hdmi_modb(hdmi, HDMI_PHY_HPD, HDMI_PHY_HPD,
 				  HDMI_PHY_POL0);
@@ -2277,6 +2281,25 @@ static irqreturn_t dw_hdmi_irq(int irq, void *dev_id)
 
 	return IRQ_HANDLED;
 }
+
+static ssize_t dw_hdmi_fake_hpd(struct device *dev,
+				struct device_attribute *attr,
+				const char *buf, size_t count)
+{
+	struct dw_hdmi *hdmi = dev_get_drvdata(dev);
+
+	mutex_lock(&hdmi->hpd_mutex);
+	hdmi->fake_hpd = true;
+	hdmi_modb(hdmi, HDMI_PHY_HPD, HDMI_PHY_HPD, HDMI_PHY_POL0);
+	hdmi_modb(hdmi, 0, HDMI_PHY_HPD, HDMI_PHY_POL0);
+	mutex_unlock(&hdmi->hpd_mutex);
+
+	return count;
+}
+
+
+static DEVICE_ATTR(fake_hpd, S_IWUSR, NULL, dw_hdmi_fake_hpd);
+
 
 static int dw_hdmi_register(struct drm_device *drm, struct dw_hdmi *hdmi)
 {
@@ -2517,6 +2540,7 @@ int dw_hdmi_bind(struct device *dev, struct device *master,
 	hdmi_init_interrupts(hdmi);
 
 	dev_set_drvdata(dev, hdmi);
+	device_create_file(dev, &dev_attr_fake_hpd);
 
 	memset(&pdevinfo, 0, sizeof(pdevinfo));
 	pdevinfo.parent = dev;
