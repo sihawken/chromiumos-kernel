@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a9ba0f35_355398af",
+        "filename": "drivers/gpu/drm/tegra/dsi.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 1472,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2015-09-23T18:11:28Z",
+      "side": 1,
+      "message": "so, the slave? yes/no/maybe?",
+      "revId": "59208e3ffa5a6fc5defa05bff4577dff53bf4b0f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
