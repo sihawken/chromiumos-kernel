@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "09d79b7f_6a6ff7f0",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 8
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-09-23T15:21:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "09e6bb28_f5fb12b3",
+      "revId": "e23e7bd5d5cddc3da34d7ed9eff581a9eedb9a30",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a9f20fe4_925e1a0c",
         "filename": "/COMMIT_MSG",
         "patchSetId": 8
@@ -66,6 +84,24 @@
       "side": 1,
       "message": "True enough.  This shows up b/c of the file move ... I\u0027ll update this commit message.",
       "parentUuid": "a9f20fe4_925e1a0c",
+      "revId": "e23e7bd5d5cddc3da34d7ed9eff581a9eedb9a30",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "09d79b7f_4a6cb3fa",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 8
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-09-23T15:21:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6942d7df_80183840",
       "revId": "e23e7bd5d5cddc3da34d7ed9eff581a9eedb9a30",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
