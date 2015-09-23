@@ -150,6 +150,7 @@
 		pinctrl-names = "default";
 		pinctrl-0 = <&spi_gpio0_pins>;
 		status = "okay";
+		skip-resume-dummy-sync = <1>;
 
 		cros_ec: ec@0 {
 			compatible = "google,cros-ec-spi";
