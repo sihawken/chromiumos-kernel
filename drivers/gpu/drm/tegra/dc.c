@@ -1289,7 +1289,7 @@ static const struct drm_crtc_funcs tegra_crtc_funcs = {
 	.atomic_destroy_state = tegra_crtc_atomic_destroy_state,
 };
 
-static void tegra_dc_stop(struct tegra_dc *dc)
+void tegra_dc_stop(struct tegra_dc *dc)
 {
 	u32 value;
 
@@ -1860,6 +1860,23 @@ void tegra_dc_force_update(struct drm_crtc *crtc)
 	tegra_crtc_atomic_flush(crtc);
 	drm_crtc_wait_one_vblank(crtc);
 	drm_crtc_vblank_put(crtc);
+}
+
+void tegra_dc_start(struct tegra_dc *dc)
+{
+	struct tegra_dc_state *state = to_dc_state(dc->base.state);
+	u32 value;
+
+	/* enable the display controller */
+	value = tegra_dc_readl(dc, DC_CMD_DISPLAY_COMMAND);
+	value &= ~DISP_CTRL_MODE_MASK;
+	if (state->nc_mode)
+		value |= DISP_CTRL_MODE_NC_DISPLAY;
+	else
+		value |= DISP_CTRL_MODE_C_DISPLAY;
+	tegra_dc_writel(dc, value, DC_CMD_DISPLAY_COMMAND);
+
+	tegra_dc_commit(dc);
 }
 
 static int tegra_dc_show_regs(struct seq_file *s, void *data)

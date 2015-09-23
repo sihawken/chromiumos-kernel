@@ -245,6 +245,8 @@ void tegra_dc_update_emc_pre_commit(struct drm_crtc *crtc,
 void tegra_dc_update_emc_post_commit(struct drm_crtc *crtc);
 int tegra_dc_evaluate_bandwidth(struct drm_atomic_state *state);
 void tegra_dc_force_update(struct drm_crtc *crtc);
+void tegra_dc_start(struct tegra_dc *dc);
+void tegra_dc_stop(struct tegra_dc *dc);
 
 struct tegra_output {
 	struct device_node *of_node;

@@ -784,6 +784,31 @@ static const struct drm_encoder_funcs tegra_dsi_encoder_funcs = {
 	.destroy = tegra_output_encoder_destroy,
 };
 
+static void tegra_dsi_stop_dc(struct drm_encoder *encoder)
+{
+	struct tegra_dc *dc = to_tegra_dc(encoder->crtc);
+	u32 value;
+
+	value = tegra_dc_readl(dc, DC_DISP_DISP_WIN_OPTIONS);
+	value &= ~DSI_ENABLE;
+	tegra_dc_writel(dc, value, DC_DISP_DISP_WIN_OPTIONS);
+	tegra_dc_stop(dc);
+
+	udelay(500);
+}
+
+static void tegra_dsi_start_dc(struct drm_encoder *encoder)
+{
+	struct tegra_dc *dc = to_tegra_dc(encoder->crtc);
+	u32 value;
+
+	value = tegra_dc_readl(dc, DC_DISP_DISP_WIN_OPTIONS);
+	value |= DSI_ENABLE;
+	tegra_dc_writel(dc, value, DC_DISP_DISP_WIN_OPTIONS);
+	tegra_dc_start(dc);
+
+	udelay(500);
+}
 static void tegra_dsi_encoder_dpms(struct drm_encoder *encoder, int mode)
 {
 	struct tegra_output *output = encoder_to_output(encoder);
@@ -793,10 +818,12 @@ static void tegra_dsi_encoder_dpms(struct drm_encoder *encoder, int mode)
 	case DRM_MODE_DPMS_STANDBY:
 	case DRM_MODE_DPMS_SUSPEND:
 	case DRM_MODE_DPMS_OFF:
+		tegra_dsi_stop_dc(encoder);
 		tegra_dsi_disable(dsi);
 		break;
 	case DRM_MODE_DPMS_ON:
 		tegra_dsi_enable(dsi);
+		tegra_dsi_start_dc(encoder);
 		break;
 	}
 }
@@ -933,7 +960,7 @@ static void tegra_dsi_encoder_mode_set(struct drm_encoder *encoder,
 		dsi->slave->dc_active = true;
 
 	/* enable DSI controller */
-	tegra_dsi_encoder_dpms(encoder, DRM_MODE_DPMS_ON);
+	tegra_dsi_enable(dsi);
 
 	mutex_unlock(&dsi->dcs_lock);
 
