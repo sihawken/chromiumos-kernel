@@ -134,6 +134,7 @@ struct cros_ec_dev {
  * @event_notifier: interrupt event notifier for transport devices.
  * @event_data: raw payload transferred with the MKBP event.
  * @event_size: size in bytes of the event data.
+ * @skip_resume_dummy_sync: ec_get_version will be called in resume()
  */
 struct cros_ec_device {
 
@@ -174,6 +175,7 @@ struct cros_ec_device {
 	struct blocking_notifier_head event_notifier;
 	struct ec_response_get_next_event event_data;
 	int event_size;
+	bool skip_resume_dummy_sync;
 };
 
 /* struct cros_ec_dev_platform - ChromeOS EC platform information

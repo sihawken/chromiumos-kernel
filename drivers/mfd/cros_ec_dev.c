@@ -628,11 +628,13 @@ static int ec_device_resume(struct device *dev)
 		 sizeof(CROS_EC_DEV_VERSION)];
 	int ret;
 
-	/* Be sure the communication with the EC is reestablished */
-	ret = ec_get_version(ec, msg, sizeof(msg));
-	if (ret < 0) {
-		dev_err(ec->ec_dev->dev, "No EC response at resume: %d\n", ret);
-		return 0;
+	if (!ec->ec_dev->skip_resume_dummy_sync) {
+		/* Be sure the communication with the EC is reestablished */
+		ret = ec_get_version(ec, msg, sizeof(msg));
+		if (ret < 0) {
+			dev_err(ec->ec_dev->dev, "No EC response at resume: %d\n", ret);
+			return 0;
+		}
 	}
 	if (!dev_dark_resume_active(dev))
 		lb_resume(ec);

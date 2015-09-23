@@ -533,6 +533,9 @@ int cros_ec_register(struct cros_ec_device *ec_dev)
 		.name = name,
 		.id = 0,
 	};
+
+	ec_dev->skip_resume_dummy_sync = of_property_read_bool(dev->of_node,
+							       "skip-resume-dummy-sync");
 #endif
 
 	BLOCKING_INIT_NOTIFIER_HEAD(&ec_dev->event_notifier);
