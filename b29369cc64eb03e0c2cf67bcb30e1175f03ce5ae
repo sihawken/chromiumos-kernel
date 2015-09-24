@@ -108,6 +108,29 @@
       "revId": "b29369cc64eb03e0c2cf67bcb30e1175f03ce5ae",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ae5bf53d_c1a566eb",
+        "filename": "drivers/gpu/drm/drm_crtc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 186,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2015-09-24T22:36:42Z",
+      "side": 1,
+      "message": "Let\u0027s do this as a separate patch...\n\nFrom marcheu@:\n\n yeah upstream wanted a rw property to \n ask for it, and a separate property to \n read the state the second property never \n materialized\n\n...so doing it the way you\u0027re doing it makes sense, but let\u0027s make sure that\u0027s a separate patch.",
+      "range": {
+        "startLine": 186,
+        "startChar": 1,
+        "endLine": 186,
+        "endChar": 52
+      },
+      "revId": "b29369cc64eb03e0c2cf67bcb30e1175f03ce5ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
