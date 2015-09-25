@@ -46,6 +46,30 @@
       "revId": "4262982bef1d0177d1dea9d31e0b7dbbab9e5d19",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "73fd6abf_45efcaeb",
+        "filename": "drivers/gpu/drm/tegra/dsi.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 973,
+      "author": {
+        "id": 1000225
+      },
+      "writtenOn": "2015-09-25T21:10:40Z",
+      "side": 1,
+      "message": "Check out https://chromium-review.googlesource.com/#/c/302090/2/drivers/gpu/drm/tegra/dsi.c@810 for the change motivation",
+      "parentUuid": "ce582944_12abc95a",
+      "range": {
+        "startLine": 973,
+        "startChar": 34,
+        "endLine": 973,
+        "endChar": 36
+      },
+      "revId": "4262982bef1d0177d1dea9d31e0b7dbbab9e5d19",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
