@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "8e6c7116_b95c3b64",
+        "filename": "drivers/gpu/drm/bridge/dw_hdmi.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1295,
+      "author": {
+        "id": 1118006
+      },
+      "writtenOn": "2015-09-25T01:30:28Z",
+      "side": 1,
+      "message": "Done, thanks",
+      "parentUuid": "ee616dea_d82af95b",
+      "range": {
+        "startLine": 1295,
+        "startChar": 30,
+        "endLine": 1295,
+        "endChar": 58
+      },
+      "revId": "b29369cc64eb03e0c2cf67bcb30e1175f03ce5ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4e4c398b_f85db987",
         "filename": "drivers/gpu/drm/bridge/dw_hdmi.c",
         "patchSetId": 1
@@ -36,6 +60,30 @@
       "writtenOn": "2015-09-24T22:19:21Z",
       "side": 1,
       "message": "Is there some reason you can\u0027t do this from the timer?  If you can do this from the timer, we should just go back to using the timer, which is cleaner / simpler to understand.",
+      "range": {
+        "startLine": 1297,
+        "startChar": 1,
+        "endLine": 1305,
+        "endChar": 27
+      },
+      "revId": "b29369cc64eb03e0c2cf67bcb30e1175f03ce5ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "eebded94_ecef23eb",
+        "filename": "drivers/gpu/drm/bridge/dw_hdmi.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1305,
+      "author": {
+        "id": 1118006
+      },
+      "writtenOn": "2015-09-25T01:30:28Z",
+      "side": 1,
+      "message": "Yes, I do think timer is much cleaner/simpler, and this property could set from the timer. The only thing may have trouble do in timer is that the HDCP check auth status couldn\u0027t do in timer (if we want a delay try loop).\n\nBut I can also just check the HDCP auth status once after the timer delay, if check success then set property to \"Enable\", if check failed then keep property no changed.",
+      "parentUuid": "4e4c398b_f85db987",
       "range": {
         "startLine": 1297,
         "startChar": 1,
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "8eae3164_463c125b",
+        "filename": "drivers/gpu/drm/bridge/dw_hdmi.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1330,
+      "author": {
+        "id": 1118006
+      },
+      "writtenOn": "2015-09-25T01:30:28Z",
+      "side": 1,
+      "message": "Hmm... I think it little bit hard to handle in thread, here the places that I don\u0027t how to achieve:\n\nI think the \"hdmi_start_hdcp_auth\" would still keep in .set_property, and we need move the hdmi_enable_hdcp_encry / hdmi-\u003eset_property when interrupt thread receive the 0x80 (HDCP Success Flag).\n\nBut how can I set a timeout to this action, if driver receive a wrong HDCP key, then 0x80 would never come, so driver would never called hdmi_enable_hdcp_encryption(). If so HDMI could still show the normal screen even if HDCP failed. It\u0027s not right here.",
+      "parentUuid": "2e470569_f273966c",
+      "range": {
+        "startLine": 1315,
+        "startChar": 1,
+        "endLine": 1330,
+        "endChar": 2
+      },
+      "revId": "b29369cc64eb03e0c2cf67bcb30e1175f03ce5ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6e4d7d85_aee13b07",
         "filename": "drivers/gpu/drm/bridge/dw_hdmi.c",
         "patchSetId": 1
@@ -82,6 +154,24 @@
       "writtenOn": "2015-09-24T22:19:21Z",
       "side": 1,
       "message": "FYI: in this case you do need a devres_free() since you didn\u0027t call devres_add() on this pointer.  _devm_regulator_get() is the example I\u0027ve been copying.",
+      "revId": "b29369cc64eb03e0c2cf67bcb30e1175f03ce5ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6ea9fd5d_48d41f26",
+        "filename": "drivers/gpu/drm/bridge/dw_hdmi.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 2414,
+      "author": {
+        "id": 1118006
+      },
+      "writtenOn": "2015-09-25T01:30:28Z",
+      "side": 1,
+      "message": "Thanks",
+      "parentUuid": "6e4d7d85_aee13b07",
       "revId": "b29369cc64eb03e0c2cf67bcb30e1175f03ce5ae",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -111,6 +201,30 @@
     },
     {
       "key": {
+        "uuid": "8e6c7116_19356f0d",
+        "filename": "drivers/gpu/drm/bridge/dw_hdmi.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 2653,
+      "author": {
+        "id": 1118006
+      },
+      "writtenOn": "2015-09-25T01:30:28Z",
+      "side": 1,
+      "message": "Sure, original I just want this patch to show my idea, I would move the stable changes to the previous patches.",
+      "parentUuid": "2e470569_72cb26e2",
+      "range": {
+        "startLine": 2652,
+        "startChar": 1,
+        "endLine": 2653,
+        "endChar": 28
+      },
+      "revId": "b29369cc64eb03e0c2cf67bcb30e1175f03ce5ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ae5bf53d_c1a566eb",
         "filename": "drivers/gpu/drm/drm_crtc.c",
         "patchSetId": 1
@@ -122,6 +236,30 @@
       "writtenOn": "2015-09-24T22:36:42Z",
       "side": 1,
       "message": "Let\u0027s do this as a separate patch...\n\nFrom marcheu@:\n\n yeah upstream wanted a rw property to \n ask for it, and a separate property to \n read the state the second property never \n materialized\n\n...so doing it the way you\u0027re doing it makes sense, but let\u0027s make sure that\u0027s a separate patch.",
+      "range": {
+        "startLine": 186,
+        "startChar": 1,
+        "endLine": 186,
+        "endChar": 52
+      },
+      "revId": "b29369cc64eb03e0c2cf67bcb30e1175f03ce5ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "eebded94_ec164381",
+        "filename": "drivers/gpu/drm/drm_crtc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 186,
+      "author": {
+        "id": 1118006
+      },
+      "writtenOn": "2015-09-25T01:30:28Z",
+      "side": 1,
+      "message": "Okay, I would move this \"change\" in a separate patch that re-base on the previous patches.",
+      "parentUuid": "ae5bf53d_c1a566eb",
       "range": {
         "startLine": 186,
         "startChar": 1,
