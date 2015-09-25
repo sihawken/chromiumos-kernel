@@ -1,0 +1,6 @@
+config DRM_ANX78XX
+	tristate "Analogix ANX78XX bridge"
+	select REGMAP_I2C
+	help
+	  ANX78XX is a HD video transmitter chip over micro-USB
+	  connector for smartphone device.
