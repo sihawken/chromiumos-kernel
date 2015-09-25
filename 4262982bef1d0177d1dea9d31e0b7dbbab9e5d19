@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ce582944_12abc95a",
+        "filename": "drivers/gpu/drm/tegra/dsi.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 973,
+      "author": {
+        "id": 1001537
+      },
+      "writtenOn": "2015-09-25T20:58:20Z",
+      "side": 1,
+      "message": "I don\u0027t know this code well enough to judge, but are you sure this is equivalent to the original code? The old code would always set dsi-\u003edc_active to true and may conditionally set dsi-\u003eslave-\u003edc_active to true as well. The new path will only set dsi-\u003edc_active to true if (!dsi-\u003emaster)",
+      "range": {
+        "startLine": 973,
+        "startChar": 34,
+        "endLine": 973,
+        "endChar": 36
+      },
+      "revId": "4262982bef1d0177d1dea9d31e0b7dbbab9e5d19",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
