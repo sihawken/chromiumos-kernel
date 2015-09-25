@@ -45,6 +45,7 @@ struct imx219_power_rail {
 	struct regulator *iovdd;
 	struct regulator *vdd_af;
 	struct clk *mclk;
+	struct clk *emc_clk;
 	unsigned int reset_gpio;
 };
 
@@ -397,6 +398,9 @@ imx219_power_on(struct imx219_info *info)
 	/* Wait for internal XCLR low-to-high (max. 200 uS). */
 	usleep_range(300, 310);
 
+	clk_prepare_enable(pw->emc_clk);
+	clk_set_rate(pw->emc_clk, 1065600000);
+
 	info->powered_on = true;
 	return 0;
 
@@ -436,6 +440,7 @@ imx219_power_off(struct imx219_info *info)
 	usleep_range(30, 40);
 
 	clk_disable_unprepare(pw->mclk);
+	clk_disable_unprepare(pw->emc_clk);
 
 	info->powered_on = false;
 	return 0;
@@ -692,6 +697,13 @@ imx219_probe(struct i2c_client *client, const struct i2c_device_id *id)
 		dev_err(&info->i2c_client->dev, "%s: unable to get clk_out_3\n",
 			__func__);
 		return PTR_ERR(pw->mclk);
+	}
+
+	pw->emc_clk = devm_clk_get(&info->i2c_client->dev, "emc");
+	if (IS_ERR(pw->emc_clk)) {
+		dev_err(&info->i2c_client->dev, "%s: unable to get emc\n",
+			__func__);
+		return PTR_ERR(pw->emc_clk);
 	}
 
 	pw->avdd = devm_regulator_get(&info->i2c_client->dev, "vana");

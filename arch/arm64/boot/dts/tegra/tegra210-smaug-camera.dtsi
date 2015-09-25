@@ -12,8 +12,9 @@
 		vana-supply = <&pp2800l_rcam>;
 		vdig-supply = <&pp1200_rcam>;
 		dovdd-supply = <&pp1800_cam>;
-		clocks = <&tegra_car TEGRA210_CLK_CLK_OUT_3>;
-		clock-names = "clk_out_3";
+		clocks = <&tegra_car TEGRA210_CLK_CLK_OUT_3>,
+		         <&tegra_car TEGRA210_CLK_CAMERA_EMC>;
+		clock-names = "clk_out_3", "emc";
 		reset-gpios = <&gpio RCAM_RSTN GPIO_ACTIVE_HIGH>;
 	};
 
@@ -23,8 +24,9 @@
 		vana-supply = <&pp2800l_rcam>;
 		vdig-supply = <&pp1200_rcam>;
 		vif-supply = <&pp1800_cam>;
-		clocks = <&tegra_car TEGRA210_CLK_CLK_OUT_3>;
-		clock-names = "clk_out_3";
+		clocks = <&tegra_car TEGRA210_CLK_CLK_OUT_3>,
+		         <&tegra_car TEGRA210_CLK_CAMERA_EMC>;
+		clock-names = "clk_out_3", "emc";
 		cam2-gpios = <&gpio FCAM_RSTN GPIO_ACTIVE_HIGH>;
 	};
 

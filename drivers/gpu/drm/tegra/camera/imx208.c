@@ -120,6 +120,7 @@ struct imx208_info {
 	struct imx208_flash_control	flash_cap;
 	struct i2c_client		*i2c_client;
 	struct clk			*mclk;
+	struct clk                      *emc_clk;
 	struct regmap			*regmap;
 	atomic_t			in_use;
 	bool				powered_on;
@@ -455,6 +456,9 @@ static int imx208_power_on(struct imx208_power_rail *pw)
 	/* Wait for communication start (min. 300 uS). */
 	usleep_range(301, 310);
 
+	clk_prepare_enable(info->emc_clk);
+	clk_set_rate(info->emc_clk, 1065600000);
+
 	info->powered_on = true;
 	return 0;
 
@@ -478,6 +482,8 @@ static int imx208_power_off(struct imx208_power_rail *pw)
 		dev_err(&info->i2c_client->dev, "Already off\n");
 		return 0;
 	}
+
+	clk_disable_unprepare(info->emc_clk);
 
 	/* Frame output end -> XCLR falling/INCK end (min. 128 INCK cycles). */
 	usleep_range(1, 2);
@@ -688,6 +694,13 @@ imx208_probe(struct i2c_client *client, const struct i2c_device_id *id)
 		dev_err(&client->dev, "%s: unable to get mclk\n",
 			__func__);
 		return PTR_ERR(info->mclk);
+	}
+
+	info->emc_clk = devm_clk_get(&client->dev, "emc");
+	if (IS_ERR(info->emc_clk)) {
+		dev_err(&client->dev, "%s: unable to get emc\n",
+			__func__);
+		return PTR_ERR(info->emc_clk);
 	}
 
 	i2c_set_clientdata(client, info);
