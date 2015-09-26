@@ -298,7 +298,8 @@ nouveau_gem_object_unmap(struct nouveau_bo *nvbo, struct nvkm_vma *vma)
 	 * the mapping deferral flush that will happen on the next pushbuffer
 	 * submit doesn't try to access our just-freed vma.
 	 */
-        nouveau_cancel_defer_vm_map(vma, nvbo);
+	if (!vma->mapped)
+	        nouveau_cancel_defer_vm_map(vma, nvbo);
 
 	del_work = (struct nouveau_vma_delete_work*) kzalloc(sizeof(*del_work), GFP_KERNEL);
 	if (WARN_ON(!del_work))
