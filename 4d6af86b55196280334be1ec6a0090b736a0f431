@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ce582944_1eabd25a",
+        "filename": "drivers/net/wireless-3.18/ath/ath10k/debug_smart_ant.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1126209
+      },
+      "writtenOn": "2015-09-28T17:17:28Z",
+      "side": 1,
+      "message": "Hi, Ashok,\n\nPlease clarify if ath10k_wmi_pdev_disable_smart_ant() needs to be run first to disable sa, before ath10k_wmi_pdev_sa_disabled_ant_sel() sets the default ant while sa is disabled.\n\nDoes ath10k_wmi_pdev_sa_disabled_ant_sel() disable sa and then set default ant in one wmi call? if yes, why don\u0027t we make ath10k_wmi_pdev_disable_smart_ant() works the same way so that the code will look cleaner? \n\nThanks!\nOliver",
+      "revId": "4d6af86b55196280334be1ec6a0090b736a0f431",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
