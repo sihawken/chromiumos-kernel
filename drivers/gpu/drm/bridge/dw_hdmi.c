@@ -1278,6 +1278,9 @@ static void _hdmi_close_hdcp_auth(struct dw_hdmi *hdmi)
 {
 	WARN_ON(!mutex_is_locked(&hdmi->hdcp_state_mutex));
 
+	dev_info(hdmi->dev, "DOUG: %s %d (state was %d)\n",
+		 __func__, __LINE__, hdmi->hdcp_state);
+
 	/* Disable hdcp encryption */
 	hdmi_modb(hdmi, HDMI_A_HDCPCFG1_ENCRYPTIONDISABLE_DISABLE,
 		  HDMI_A_HDCPCFG1_ENCRYPTIONDISABLE_MASK, HDMI_A_HDCPCFG1);
@@ -1296,6 +1299,9 @@ static void _hdmi_start_hdcp_auth(struct dw_hdmi *hdmi)
 	/* Make sure RX detect is off before we start */
 	_hdmi_close_hdcp_auth(hdmi);
 
+	dev_info(hdmi->dev, "DOUG: %s %d (state was %d)\n",
+		 __func__, __LINE__, hdmi->hdcp_state);
+
 	/* Enable the RX detect; expect an interrupt after this */
 	hdmi_modb(hdmi, HDMI_A_HDCPCFG0_RXDETECT_ENABLE,
 		  HDMI_A_HDCPCFG0_RXDETECT_MASK, HDMI_A_HDCPCFG0);
@@ -1308,6 +1314,9 @@ static void _hdmi_enable_hdcp_encry(struct dw_hdmi *hdmi)
 	WARN_ON(!mutex_is_locked(&hdmi->hdcp_state_mutex));
 	WARN_ON(hdmi->hdcp_state != DW_HDMI_HDCP_STATE_AUTH_DONE);
 
+	dev_info(hdmi->dev, "DOUG: %s %d (state was %d)\n",
+		 __func__, __LINE__, hdmi->hdcp_state);
+
 	/* Enable hdcp encryption */
 	hdmi_modb(hdmi, HDMI_A_HDCPCFG1_ENCRYPTIONDISABLE_ENABLE,
 		  HDMI_A_HDCPCFG1_ENCRYPTIONDISABLE_MASK, HDMI_A_HDCPCFG1);
@@ -1318,6 +1327,9 @@ static void _hdmi_enable_hdcp_encry(struct dw_hdmi *hdmi)
 static void hdmi_disable_hdcp_encry(struct dw_hdmi *hdmi)
 {
 	mutex_lock(&hdmi->hdcp_state_mutex);
+
+	dev_info(hdmi->dev, "DOUG: %s %d (state was %d)\n",
+		 __func__, __LINE__, hdmi->hdcp_state);
 
 	/* Disable hdcp encryption */
 	hdmi_modb(hdmi, HDMI_A_HDCPCFG1_ENCRYPTIONDISABLE_DISABLE,
@@ -1339,6 +1351,9 @@ static int _hdmi_set_hdcp_drm_property(struct dw_hdmi *hdmi, uint64_t val)
 	struct drm_mode_config *mc = &connector->dev->mode_config;
 
 	WARN_ON(!mutex_is_locked(&mc->mutex));
+
+	dev_info(hdmi->dev, "DOUG: %s %d val = %d\n",
+		 __func__, __LINE__, (int)val);
 
 	return drm_object_property_set_value(&connector->base,
 					     &connector->propvals,
@@ -1520,6 +1535,10 @@ static void hdmi_av_composer(struct dw_hdmi *hdmi,
 	vmode->mpixelclock = mode->clock * 1000;
 
 	dev_dbg(hdmi->dev, "final pixclk = %d\n", vmode->mpixelclock);
+
+	dev_info(hdmi->dev, "DOUG: %s %d: encrypted = %d\n",
+		 __func__, __LINE__,
+		 (hdmi->hdcp_state == DW_HDMI_HDCP_STATE_ENCRY_EN));
 
 	/* Set up HDMI_FC_INVIDCONF */
 
@@ -2106,6 +2125,8 @@ static void dw_hdmi_set_content_protection(struct dw_hdmi *hdmi,
 	 * undo the HDCP auth.
 	 */
 
+	dev_info(hdmi->dev, "DOUG: HDCP %s = %d\n", __func__, (int)val);
+
 	switch (val) {
 	case DRM_MODE_CONTENT_PROTECTION_UNDESIRED:
 		hdmi_disable_hdcp_encry(hdmi);
@@ -2311,6 +2332,9 @@ static irqreturn_t dw_hdmi_irq(int irq, void *dev_id)
 	 */
 	hdcp_stat = hdmi_readb(hdmi, HDMI_A_APIINTSTAT);
 	if (hdcp_stat & HDMI_A_APIINTSTAT_HDCP_ENGAGED) {
+		dev_info(hdmi->dev, "DOUG: %s %d: HDCP Engaged\n",
+			 __func__, __LINE__);
+
 		hdmi_writeb(hdmi, HDMI_A_APIINTSTAT_HDCP_ENGAGED,
 			    HDMI_A_APIINTCLR);
 		hdcp_stat &= ~HDMI_A_APIINTSTAT_HDCP_ENGAGED;
