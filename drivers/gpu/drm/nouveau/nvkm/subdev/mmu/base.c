@@ -102,6 +102,8 @@ nvkm_vm_map_sg_table(struct nvkm_vma *vma, u64 delta, u64 length,
 	int i;
 	struct scatterlist *sg;
 
+	ltc->flush(ltc);
+
 	for_each_sg(mem->sg->sgl, sg, mem->sg->nents, i) {
 		dma_addr_t *addr_list;
 		struct nvkm_gpuobj *pgt = vm->pgt[pde].obj[big];
@@ -183,6 +185,8 @@ nvkm_vm_map_sg_table_with_iommu(struct nvkm_vma *vma, u64 delta, u64 length,
 	for (lpidx = 0; lpidx < num; lpidx++)
 		addr_list[lpidx] = iova + (lpidx << mmu->lpg_shift);
 
+	ltc->flush(ltc);
+
 	lpidx = 0;
 	list = addr_list;
 	delta = 0;
@@ -230,6 +234,8 @@ nvkm_vm_map_sg(struct nvkm_vma *vma, u64 delta, u64 length,
 	u32 pte  = (offset & ((1 << mmu->pgt_bits) - 1)) >> bits;
 	u32 max  = 1 << (mmu->pgt_bits - bits);
 	u32 end, len;
+
+	ltc->flush(ltc);
 
 	while (num) {
 		struct nvkm_gpuobj *pgt = vm->pgt[pde].obj[big];
@@ -287,6 +293,8 @@ nvkm_vm_unmap_at(struct nvkm_vma *vma, u64 delta, u64 length)
 	u32 max  = 1 << (mmu->pgt_bits - bits);
 	u32 end, len;
 
+	ltc->flush(ltc);
+
 	while (num) {
 		struct nvkm_gpuobj *pgt = vm->pgt[pde].obj[big];
 
@@ -305,7 +313,7 @@ nvkm_vm_unmap_at(struct nvkm_vma *vma, u64 delta, u64 length)
 		}
 	}
 
-	ltc->flush(ltc);
+	ltc->invalidate(ltc);
 	mmu->flush(vm);
 }
 
