@@ -16,6 +16,24 @@
       "revId": "4d6af86b55196280334be1ec6a0090b736a0f431",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0ed241e7_d5f0ae5b",
+        "filename": "drivers/net/wireless-3.18/ath/ath10k/debug_smart_ant.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1124334
+      },
+      "writtenOn": "2015-09-29T14:33:09Z",
+      "side": 1,
+      "message": "Hi Oliver,\n\nath10k_wmi_pdev_sa_disabled_ant_sel() disables the SA and sets the default antenna in a singe wmi call. Yes, I think we can remove the wmi_pdev_disable_smart_ant function altogether. I will resend a patch doing this.\n\nThanks,\nAshok",
+      "parentUuid": "ce582944_1eabd25a",
+      "revId": "4d6af86b55196280334be1ec6a0090b736a0f431",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
