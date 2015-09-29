@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6e7bbdad_78d0bd88",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 31
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-09-29T14:27:46Z",
+      "side": 1,
+      "message": "echo \"\nCONFIG_VIDEO_MEDIATEK_VCODEC\u003dy\nCONFIG_V4L_MEM2MEM_DRIVERS\u003dy\n# CONFIG_VIDEO_MEM2MEM_DEINTERLACE is not set\n# CONFIG_VIDEO_SH_VEU is not set\" \\\n  \u003e\u003e chromeos/config/arm64/chromiumos-mediatek.flavour.config\n\necho \"\nCONFIG_VIDEO_MEDIATEK_VCODEC\u003dy\nCONFIG_V4L_MEM2MEM_DRIVERS\u003dy\n# CONFIG_VIDEO_MEM2MEM_DEINTERLACE is not set\n# CONFIG_VIDEO_SH_VEU is not set\" \\\n  \u003e\u003e chromeos/config/arm64/chromiumos-arm64.flavour.config\n\nchromeos/scripts/kernelconfig oldconfig\n\n\nAlthough, I think maybe ARCH_MEDIATEK should \"select CONFIG_V4L_MEM2MEM_DRIVERS\".",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 19,
+        "endChar": 39
+      },
+      "revId": "9991f253cb7059591fe0de7a4e4b07cb4becd96f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
