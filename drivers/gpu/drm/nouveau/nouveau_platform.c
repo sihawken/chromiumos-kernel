@@ -540,5 +540,5 @@ struct platform_driver nouveau_platform_driver = {
 	},
 	.probe = nouveau_platform_probe,
 	.remove = nouveau_platform_remove,
-	.driver.pm = &nouveau_platform_pm_ops,
+//	.driver.pm = &nouveau_platform_pm_ops,
 };

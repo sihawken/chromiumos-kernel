@@ -374,11 +374,33 @@ int sync_fence_cancel_async(struct sync_fence *fence,
 }
 EXPORT_SYMBOL(sync_fence_cancel_async);
 
+bool sync_fence_is_signaled(struct sync_fence *fence)
+{
+	int i;
+
+	pr_alert("<<<<< %s >>>>>\n", __func__);
+
+	for (i = 0; i < fence->num_fences; i++) {
+		if (fence->cbs[i].sync_pt) {
+			if (!fence_is_signaled(fence->cbs[i].sync_pt))
+				return false;
+		} else if (fence->cbs[i].fence) {
+			if (!sync_fence_is_signaled(fence->cbs[i].fence))
+				return false;
+		}
+	}
+
+	atomic_set(&fence->status, 0);
+
+	return true;
+}
+
 int sync_fence_wait(struct sync_fence *fence, long timeout)
 {
 	long ret;
 	int i;
 
+	timeout = 10000;
 	if (timeout < 0)
 		timeout = MAX_SCHEDULE_TIMEOUT;
 	else
@@ -394,7 +416,7 @@ int sync_fence_wait(struct sync_fence *fence, long timeout)
 
 	if (ret < 0) {
 		return ret;
-	} else if (ret == 0) {
+	} else if (ret == 0 && !sync_fence_is_signaled(fence)) {
 		if (timeout) {
 			pr_info("fence timeout on [%p] after %dms\n", fence,
 				jiffies_to_msecs(timeout));

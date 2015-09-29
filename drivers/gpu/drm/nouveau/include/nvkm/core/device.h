@@ -66,7 +66,9 @@ nv_device_is_pci(struct nvkm_device *device)
 static inline bool
 nv_device_is_cpu_coherent(struct nvkm_device *device)
 {
-	return (!IS_ENABLED(CONFIG_ARM) && nv_device_is_pci(device));
+	return (!IS_ENABLED(CONFIG_ARM)
+		&& !IS_ENABLED(CONFIG_ARM64)
+		&& nv_device_is_pci(device));
 }
 
 static inline struct device *
