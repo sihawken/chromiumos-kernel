@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0e5fa128_fb9ecd20",
+        "filename": "drivers/net/wireless-3.18/ath/ath10k/smart_ant.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1454,
+      "author": {
+        "id": 1126209
+      },
+      "writtenOn": "2015-09-29T00:53:54Z",
+      "side": 1,
+      "message": "ATH10K_SMART_ANT_DEFAULT_ANT should be deleted from smart_ant.h as it is not used anymore.\n\nAlso, ATH10K_SMART_ANT_DEFAULT_ANT is used in debug_smart_ant.c, please replace it with ath10k_default_antenna_2/5g there",
+      "revId": "6692884ffe172701e649fa6e4cf45ba3542d426d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
