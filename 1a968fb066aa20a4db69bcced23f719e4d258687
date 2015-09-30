@@ -34,6 +34,24 @@
       "revId": "1a968fb066aa20a4db69bcced23f719e4d258687",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "15a33681_49b0a5c4",
+        "filename": "drivers/net/wireless/bcmdhd/bcmwifi_channels.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 318,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2015-09-30T21:03:15Z",
+      "side": 1,
+      "message": "OK, fair enough.",
+      "parentUuid": "b5526a4f_9bafafc5",
+      "revId": "1a968fb066aa20a4db69bcced23f719e4d258687",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
