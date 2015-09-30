@@ -25,6 +25,7 @@
 #include <linux/kernel_stat.h>
 #include <linux/module.h>
 #include <linux/mutex.h>
+#include <linux/of.h>
 #include <linux/slab.h>
 #include <linux/suspend.h>
 #include <linux/syscore_ops.h>
@@ -2169,6 +2170,91 @@ no_policy:
 	return ret;
 }
 EXPORT_SYMBOL(cpufreq_update_policy);
+
+static DEFINE_MUTEX(cpufreq_complexusb_mutex);
+static unsigned int cpufreq_complexusb_count;
+
+/**
+ * cpufreq_start_complex_usb
+ * @cpu: CPU number
+ *
+ * set cpu min frequency to complex-usb-min-frequency
+ * which define in dts
+ */
+void cpufreq_start_complex_usb(unsigned int cpu)
+{
+	struct device *dev = get_cpu_device(cpu);
+	struct cpufreq_policy *policy = cpufreq_cpu_get(cpu);
+	struct cpufreq_policy new_policy;
+	unsigned int min_freq;
+
+	mutex_lock(&cpufreq_complexusb_mutex);
+	if (cpufreq_complexusb_count) {
+		cpufreq_complexusb_count++;
+		mutex_unlock(&cpufreq_complexusb_mutex);
+		return;
+	}
+	cpufreq_complexusb_count++;
+	mutex_unlock(&cpufreq_complexusb_mutex);
+
+	if (of_property_read_u32(dev->of_node,
+			"complex-usb-min-frequency", &min_freq))
+		return;
+
+	down_write(&policy->rwsem);
+
+	memcpy(&new_policy, policy, sizeof(*policy));
+	new_policy.min = min_freq;
+	new_policy.max = policy->user_policy.max;
+	new_policy.policy = policy->user_policy.policy;
+	new_policy.governor = policy->user_policy.governor;
+
+	cpufreq_set_policy(policy, &new_policy);
+
+	up_write(&policy->rwsem);
+
+	cpufreq_cpu_put(policy);
+
+	return;
+}
+EXPORT_SYMBOL(cpufreq_start_complex_usb);
+
+/**
+ * cpufreq_end_complex_usb
+ * @cpu: CPU number
+ *
+ * revovery cpu min frequency
+ */
+void cpufreq_end_complex_usb(unsigned int cpu)
+{
+	struct cpufreq_policy *policy = cpufreq_cpu_get(cpu);
+	struct cpufreq_policy new_policy;
+
+	mutex_lock(&cpufreq_complexusb_mutex);
+	cpufreq_complexusb_count--;
+	if (cpufreq_complexusb_count) {
+		mutex_unlock(&cpufreq_complexusb_mutex);
+		return;
+	}
+	mutex_unlock(&cpufreq_complexusb_mutex);
+
+	down_write(&policy->rwsem);
+
+	memcpy(&new_policy, policy, sizeof(*policy));
+	new_policy.min = policy->user_policy.min;
+	new_policy.max = policy->user_policy.max;
+	new_policy.policy = policy->user_policy.policy;
+	new_policy.governor = policy->user_policy.governor;
+
+	cpufreq_set_policy(policy, &new_policy);
+
+	up_write(&policy->rwsem);
+
+	cpufreq_cpu_put(policy);
+
+	return;
+}
+EXPORT_SYMBOL(cpufreq_end_complex_usb);
 
 static int cpufreq_cpu_callback(struct notifier_block *nfb,
 					unsigned long action, void *hcpu)

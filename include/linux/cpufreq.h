@@ -159,6 +159,13 @@ static inline unsigned int cpufreq_quick_get_max(unsigned int cpu)
 static inline void disable_cpufreq(void) { }
 #endif
 
+#ifdef CONFIG_CPU_FREQ
+void cpufreq_start_complex_usb(unsigned int cpu);
+void cpufreq_end_complex_usb(unsigned int cpu);
+#else
+static inline void cpufreq_start_complex_usb(unsigned int cpu) { }
+static inline void cpufreq_end_complex_usb(unsigned int cpu) { }
+#endif
 /*********************************************************************
  *                      CPUFREQ DRIVER INTERFACE                     *
  *********************************************************************/
