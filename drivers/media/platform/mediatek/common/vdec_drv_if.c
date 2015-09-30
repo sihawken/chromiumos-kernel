@@ -26,6 +26,7 @@
 #include "vdec_drv_if.h"
 #include "vdec_h264_if.h"
 #include "vdec_vp8_if.h"
+#include "vdec_vp9_if.h"
 
 int vdec_if_create(void *ctx, unsigned int fourcc, unsigned long *handle)
 {
@@ -51,6 +52,9 @@ int vdec_if_create(void *ctx, unsigned int fourcc, unsigned long *handle)
 	case V4L2_PIX_FMT_VP8:
 		h_vdec->dec_if = get_vp8_dec_comm_if();
 		break;
+	case V4L2_PIX_FMT_VP9:
+		h_vdec->dec_if = get_vp9_dec_comm_if();
+		break;
 	default:
 		mtk_vcodec_err(h_vdec, "invalid fmt=%s", str);
 		goto err_out;
@@ -75,7 +79,8 @@ int vdec_if_init(unsigned long handle, struct mtk_vcodec_mem *bs,
 	mtk_vcodec_debug(h, "+ fmt=%s", str);
 
 	if (h->fourcc != V4L2_PIX_FMT_H264 &&
-	    h->fourcc != V4L2_PIX_FMT_VP8) {
+	    h->fourcc != V4L2_PIX_FMT_VP8 &&
+	    h->fourcc != V4L2_PIX_FMT_VP9) {
 		mtk_vcodec_err(h, "invalid fmt=%s", str);
 		return -EINVAL;
 	}

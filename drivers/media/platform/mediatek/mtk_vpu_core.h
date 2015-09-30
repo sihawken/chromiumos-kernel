@@ -39,6 +39,7 @@ enum ipi_id {
 	IPI_VENC_VP8,
 	IPI_VPU_INIT = 7,
 	IPI_MDP,
+	IPI_VDEC_VP9,
 	IPI_MAX,
 };
 
