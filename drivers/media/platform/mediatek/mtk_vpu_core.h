@@ -47,6 +47,7 @@ enum ipi_id {
 	IPI_VENC_H264,
 	IPI_VENC_VP8,
 	IPI_MDP,
+	IPI_VDEC_VP9,
 	IPI_MAX,
 };
 
