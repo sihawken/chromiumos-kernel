@@ -2708,6 +2708,7 @@ gm20b_pmu_init(struct nvkm_object *object) {
 	ppmu->elcg_enabled = false;
 	ppmu->slcg_enabled = false;
 	ppmu->blcg_enabled = false;
+	priv->allow_elpg = true;
 
 	priv->pmu_setup_elpg = gm20b_pmu_setup_elpg;
 
