@@ -16,6 +16,24 @@
       "revId": "1a968fb066aa20a4db69bcced23f719e4d258687",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b5526a4f_9bafafc5",
+        "filename": "drivers/net/wireless/bcmdhd/bcmwifi_channels.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 318,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2015-09-30T21:00:29Z",
+      "side": 1,
+      "message": "Sure, why not.\n\nHowever, it would, maybe, break if BCMDRIVER is not defined (I have no idea what that symbol means...).\n\nAlso, I cannot test this code so I just wanted to make sure I make no actual functional change (the code already called bcm_strtoul before, through a macro).",
+      "parentUuid": "9555663b_3ab5bd4d",
+      "revId": "1a968fb066aa20a4db69bcced23f719e4d258687",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
