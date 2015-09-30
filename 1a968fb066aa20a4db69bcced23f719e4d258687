@@ -52,6 +52,24 @@
       "revId": "1a968fb066aa20a4db69bcced23f719e4d258687",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "15a33681_095e2d13",
+        "filename": "drivers/net/wireless/bcmdhd/bcmwifi_channels.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 318,
+      "author": {
+        "id": 1123084
+      },
+      "writtenOn": "2015-09-30T21:20:33Z",
+      "side": 1,
+      "message": "I think BCMDRIVER just indicates that these functions are being built into a kernel driver, not a command line utility like \"wl\" or \"dhdutil\".\n\nbcmutils.c / bcmutils.h look a bit suspicious in general.  The first page or so of bcmutils.h seems to be copied from \u003clinux/ctype.h\u003e and then released under a slightly different license.  Almost all of these functions already have generic implementations in the kernel which could be wrapped.  But maybe that\u0027s a problem for another day.",
+      "parentUuid": "15a33681_49b0a5c4",
+      "revId": "1a968fb066aa20a4db69bcced23f719e4d258687",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
