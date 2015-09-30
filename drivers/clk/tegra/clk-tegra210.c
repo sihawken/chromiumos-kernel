@@ -54,18 +54,24 @@
 #define PLLC_BASE 0x80
 #define PLLC_OUT 0x84
 #define PLLC_MISC0 0x88
+#define PLLC_MISC0_LOOP_CTRL_OFFSET	0
+#define PLLC_MISC0_LOOP_CTRL_MASK	(0x3 << PLLC_MISC0_LOOP_CTRL_OFFSET)
 #define PLLC_MISC1 0x8c
 #define PLLC_MISC2 0x5d0
 #define PLLC_MISC3 0x5d4
 
 #define PLLC2_BASE 0x4e8
 #define PLLC2_MISC0 0x4ec
+#define PLLC2_MISC0_LOOP_CTRL_OFFSET	0
+#define PLLC2_MISC0_LOOP_CTRL_MASK	(0x3 << PLLC2_MISC0_LOOP_CTRL_OFFSET)
 #define PLLC2_MISC1 0x4f0
 #define PLLC2_MISC2 0x4f4
 #define PLLC2_MISC3 0x4f8
 
 #define PLLC3_BASE 0x4fc
 #define PLLC3_MISC0 0x500
+#define PLLC3_MISC0_LOOP_CTRL_OFFSET	0
+#define PLLC3_MISC0_LOOP_CTRL_MASK	(0x3 << PLLC3_MISC0_LOOP_CTRL_OFFSET)
 #define PLLC3_MISC1 0x504
 #define PLLC3_MISC2 0x508
 #define PLLC3_MISC3 0x50c
@@ -73,8 +79,18 @@
 #define PLLM_BASE 0x90
 #define PLLM_MISC0 0x9c
 #define PLLM_MISC1 0x98
+#define PLLM_MISC1_SETUP_OFFSET		0
+#define PLLM_MISC1_SETUP_MASK		(0xffff << PLLM_MISC1_SETUP_OFFSET)
 #define PLLP_BASE 0xa0
+#define PLLP_OUTA 0xa4
+#define PLLP_OUTA_OUT1_RSTN		BIT(0)
+#define PLLP_OUTA_OUT1_CLKEN		BIT(1)
+#define PLLP_OUTA_OUT1_OVRRIDE		BIT(2)
+#define PLLP_OUTA_OUT1_RATIO_OFFSET	8
+#define PLLP_OUTA_OUT1_RATIO_MASK	(0xff << PLLP_OUTA_OUT1_RATIO_OFFSET)
 #define PLLP_OUTB 0xa8
+#define PLLP_OUTB_OUT3_RATIO_OFFSET	8
+#define PLLP_OUTB_OUT3_RATIO_MASK	(0xff << PLLP_OUTB_OUT3_RATIO_OFFSET)
 #define PLLP_MISC0 0xac
 #define PLLP_MISC1 0x680
 #define PLLA_BASE 0xb0
@@ -86,11 +102,15 @@
 #define PLLD_MISC1 0xd8
 #define PLLU_BASE 0xc0
 #define PLLU_OUTA 0xc4
+#define PLLU_OUTA_OUT1_OVRRIDE		BIT(2)
+#define PLLU_OUTA_OUT2_OVRRIDE		BIT(18)
 #define PLLU_MISC0 0xcc
 #define PLLU_MISC1 0xc8
 #define PLLX_BASE 0xe0
 #define PLLX_MISC0 0xe4
 #define PLLX_MISC1 0x510
+#define PLLX_MISC1_SETUP_OFFSET		0
+#define PLLX_MISC1_SETUP_MASK		(0xffffff << PLLX_MISC1_SETUP_OFFSET)
 #define PLLX_MISC2 0x514
 #define PLLX_MISC3 0x518
 #define PLLX_MISC4 0x5f0
@@ -116,8 +136,12 @@
 #define PLLMB_MISC0 0x5ec
 #define PLLA1_BASE 0x6a4
 #define PLLA1_MISC0 0x6a8
+#define PLLA1_MISC0_EXT_FRU_OFFSET	4
+#define PLLA1_MISC0_EXT_FRU_MASK	(0xffff << PLLA1_MISC0_EXT_FRU_OFFSET)
 #define PLLA1_MISC1 0x6ac
 #define PLLA1_MISC2 0x6b0
+#define PLLA1_MISC2_FLL_LD_MEM_OFFSET	8
+#define PLLA1_MISC2_FLL_LD_MEM_MASK	(0xff << PLLA1_MISC2_FLL_LD_MEM_OFFSET)
 #define PLLA1_MISC3 0x6b4
 
 #define PLLU_IDDQ_BIT 31
@@ -186,18 +210,23 @@
 #define XUSBIO_PLL_CFG0_PADPLL_SLEEP_IDDQ	BIT(13)
 #define XUSBIO_PLL_CFG0_SEQ_ENABLE		BIT(24)
 
-#define SCLK_BURST_POLICY	0x28
-#define SYSTEM_CLK_RATE		0x30
-#define CLK_MASK_ARM		0x44
-#define MISC_CLK_ENB		0x48
-#define CCLKG_BURST_POLICY	0x368
-#define CCLKLP_BURST_POLICY	0x370
-#define CPU_SOFTRST_CTRL	0x380
-#define SYS_CLK_DIV		0x400
-#define SPARE_REG0 0x55c
-#define CLK_M_DIVISOR_SHIFT 2
-#define CLK_M_DIVISOR_MASK 0x3
-#define BURST_POLICY_REG_SIZE 2
+#define SCLK_BURST_POLICY			0x28
+#define SYSTEM_CLK_RATE				0x30
+#define SYSTEM_CLK_RATE_AHB_RATE_OFFSET		4
+#define SYSTEM_CLK_RATE_AHB_RATE_MASK		(3 << SYSTEM_CLK_RATE_AHB_RATE_OFFSET)
+#define CLK_MASK_ARM				0x44
+#define MISC_CLK_ENB				0x48
+#define OSC_CTRL				0x50
+#define OSC_CTRL_XOFS_OFFSET			4
+#define OSC_CTRL_XOFS_MASK			(0x3f << OSC_CTRL_XOFS_OFFSET)
+#define CCLKG_BURST_POLICY			0x368
+#define CCLKLP_BURST_POLICY			0x370
+#define CPU_SOFTRST_CTRL			0x380
+#define SYS_CLK_DIV				0x400
+#define SPARE_REG0 				0x55c
+#define CLK_M_DIVISOR_SHIFT 			2
+#define CLK_M_DIVISOR_MASK 			0x3
+#define BURST_POLICY_REG_SIZE 			2
 
 /*
  * SDM fractional divisor is 16-bit 2's complement signed number within
@@ -1706,6 +1735,7 @@ static struct tegra_clk_pll_params pll_e_params = {
 };
 
 static struct tegra_clk_pll_freq_table pll_re_vco_freq_table[] = {
+	{ 38400000, 624000000,  65, 4, 0},
 	{ 12000000, 672000000,  56, 1, 0},
 	{ 13000000, 672000000,  51, 1, 0},	/* actual: 663.0 MHz */
 	{ 38400000, 672000000,  70, 4, 0},
@@ -2716,8 +2746,8 @@ static void __init tegra210_pll_init(void __iomem *clk_base,
 			clk_base + PLLRE_OUT1, 0, TEGRA_DIVIDER_ROUND_UP,
 			8, 8, 1, NULL);
 	clk = tegra_clk_register_pll_out("pll_re_out1", "pll_re_out1_div",
-			clk_base + PLLRE_OUT1, 1, 0,
-			CLK_SET_RATE_PARENT, 0, NULL);
+				clk_base + PLLRE_OUT1, 1, 0,
+				CLK_SET_RATE_PARENT, 0, NULL);
 
 	/* PLLE */
 	clk = tegra_clk_register_plle_tegra210("pll_e", "pll_ref",
@@ -2927,7 +2957,7 @@ static struct tegra_clk_init_table common_init_table[] __initdata = {
 	{TEGRA210_CLK_DFLL_SOC, TEGRA210_CLK_PLL_P, 51000000, 1},
 	{TEGRA210_CLK_DFLL_REF, TEGRA210_CLK_PLL_P, 51000000, 1},
 	{TEGRA210_CLK_SBC4, TEGRA210_CLK_PLL_P, 12000000, 0},
-	{TEGRA210_CLK_PLL_RE_VCO, TEGRA210_CLK_CLK_MAX, 672000000, 0},
+	{TEGRA210_CLK_PLL_RE_VCO, TEGRA210_CLK_CLK_MAX, 624000000, 0},
 	{TEGRA210_CLK_PLL_U_OUT1, TEGRA210_CLK_CLK_MAX, 48000000, 1},
 	{TEGRA210_CLK_PLL_U_OUT2, TEGRA210_CLK_CLK_MAX, 60000000, 1},
 	{TEGRA210_CLK_XUSB_GATE, TEGRA210_CLK_CLK_MAX, 0, 1},
@@ -2951,6 +2981,7 @@ static struct tegra_clk_init_table common_init_table[] __initdata = {
 	{TEGRA210_CLK_I2C4, TEGRA210_CLK_PLL_P, 0, 0},
 	{TEGRA210_CLK_I2C5, TEGRA210_CLK_PLL_P, 0, 0},
 	{TEGRA210_CLK_I2C6, TEGRA210_CLK_PLL_P, 0, 0},
+	{TEGRA210_CLK_PLL_C2, TEGRA210_CLK_CLK_MAX, 0, 0},
 	{TEGRA210_CLK_PLL_C4, TEGRA210_CLK_CLK_MAX, 1000000000, 0},
 	{TEGRA210_CLK_SDMMC4, TEGRA210_CLK_PLL_C4_OUT2, 200000000, 0},
 	{TEGRA210_CLK_SDMMC2, TEGRA210_CLK_PLL_P, 204000000, 0},
@@ -2977,6 +3008,7 @@ static struct tegra_clk_init_table common_init_table[] __initdata = {
 	{TEGRA210_CLK_MC_CBPA, TEGRA210_CLK_CLK_MAX, 0, 1},
 	{TEGRA210_CLK_MC_CCPA, TEGRA210_CLK_CLK_MAX, 0, 1},
 	{TEGRA210_CLK_MC_CDPA, TEGRA210_CLK_CLK_MAX, 0, 1},
+	{TEGRA210_CLK_SDMMC_LEGACY, TEGRA210_CLK_PLL_P, 208000000, 0},
 	/* This MUST be the last entry. */
 	{TEGRA210_CLK_CLK_MAX, TEGRA210_CLK_CLK_MAX, 0, 0},
 };
@@ -3473,6 +3505,81 @@ static void __init tegra210_ovr_clk_init(void __iomem *clk_base)
 	clks[TEGRA210_CLK_SATA_SLCG_OVR_FPCI] = clk;
 }
 
+static void __init tegra210_clock_prod_settings(struct device_node *np)
+{
+	u32 val;
+	/* Set AHB_RATE to 0 */
+	val = car_readl(SYSTEM_CLK_RATE, 0);
+	val &= ~SYSTEM_CLK_RATE_AHB_RATE_MASK;
+	car_writel(val, SYSTEM_CLK_RATE, 0);
+
+	/* Set XOFS to 1 */
+	val = car_readl(OSC_CTRL, 0);
+	val &= ~OSC_CTRL_XOFS_MASK;
+	val |= (1 << OSC_CTRL_XOFS_OFFSET);
+	car_writel(val, OSC_CTRL, 0);
+
+	/* Clear PLLC LOOP CONTR0L */
+	val = car_readl(PLLC_MISC0, 0);
+	val &= ~PLLC_MISC0_LOOP_CTRL_MASK;
+	car_writel(val, PLLC_MISC0, 0);
+
+	/* Clear PLLM_SETUP */
+	val = car_readl(PLLM_MISC1, 0);
+	val &= ~PLLM_MISC1_SETUP_MASK;
+	car_writel(val, PLLM_MISC1, 0);
+
+	/* PLLP_OUTA clear bits*/
+	val = car_readl(PLLP_OUTA, 0);
+	val &= ~(PLLP_OUTA_OUT1_RSTN | PLLP_OUTA_OUT1_CLKEN |
+		 PLLP_OUTA_OUT1_OVRRIDE | PLLP_OUTA_OUT1_RATIO_MASK);
+	car_writel(val, PLLP_OUTA, 0);
+
+	/* PLLP_OUTB set out3 ratio to 6*/
+	val = car_readl(PLLP_OUTB, 0);
+	val &= ~PLLP_OUTB_OUT3_RATIO_MASK;
+	val |= 6 << PLLP_OUTB_OUT3_RATIO_OFFSET;
+	car_writel(val, PLLP_OUTB, 0);
+
+	/* Set PLLU_OUTA OUT1/2 OVRRIDE */
+	val = car_readl(PLLU_OUTA, 0);
+	val |= (PLLU_OUTA_OUT1_OVRRIDE | PLLU_OUTA_OUT2_OVRRIDE);
+	car_writel(val, PLLU_OUTA, 0);
+
+	/* setup LVL2_CLK_GATE_OVRD */
+	val = car_readl(LVL2_CLK_GATE_OVRD, 0);
+	val &= ~(1 << 24);
+	car_writel(val, LVL2_CLK_GATE_OVRD, 0);
+
+	/* setup PLL_C2 stuff */
+	val = car_readl(PLLC2_MISC0, 0);
+	val &= ~PLLC2_MISC0_LOOP_CTRL_MASK;
+	car_writel(val, PLLC2_MISC0, 0);
+
+	/* pllc2_misc0, reset unset :(, misc1 iddq */
+	/* setup pll_c3 stuff */
+	val = car_readl(PLLC3_MISC0, 0);
+	val &= ~PLLC3_MISC0_LOOP_CTRL_MASK;
+	car_writel(val, PLLC3_MISC0, 0);
+
+	/* pllx_misc1 */
+	val = car_readl(PLLX_MISC1, 0);
+	val &= ~PLLX_MISC1_SETUP_MASK;
+	car_writel(val, PLLX_MISC1, 0);
+
+	/* plla1_misc0 */
+	val = car_readl(PLLA1_MISC0, 0);
+	val &= ~PLLA1_MISC0_EXT_FRU_MASK;
+	val |= (0x8000 << PLLA1_MISC0_EXT_FRU_OFFSET);
+	car_writel(val, PLLA1_MISC0, 0);
+
+	/* plla1_misc2 */
+	val = car_readl(PLLA1_MISC2, 0);
+	val &= ~PLLA1_MISC2_FLL_LD_MEM_MASK;
+	val |= (0xf << PLLA1_MISC2_FLL_LD_MEM_OFFSET);
+	car_writel(val, PLLA1_MISC2, 0);
+}
+
 /**
  * tegra210_clock_init - Tegra210-specific clock initialization
  * @np: struct device_node * of the DT node for the SoC CAR IP block
@@ -3546,6 +3653,8 @@ static void __init tegra210_clock_init(struct device_node *np)
 
 	tegra_add_of_provider(np);
 	tegra_register_devclks(devclks, ARRAY_SIZE(devclks));
+
+	tegra210_clock_prod_settings(np);
 
 	tegra_cpu_car_ops = &tegra210_cpu_car_ops;
 
