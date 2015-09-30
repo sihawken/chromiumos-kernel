@@ -2070,18 +2070,13 @@ gk20a_pmu_elpg_ctrl_locked(struct nvkm_pmu *pmu, bool enable)
 			gk20a_pmu_handle_pg_elpg_msg, pmu, &seq, ~0);
 }
 
-int
-gk20a_pmu_enable_elpg(struct nvkm_pmu *pmu)
+static int gk20a_pmu_do_enable_elpg(struct nvkm_pmu *pmu)
 {
 	struct gk20a_pmu_priv *priv = to_gk20a_priv(pmu);
 	int ret;
 
-	mutex_lock(&priv->elpg_mutex);
-
-	if (--priv->elpg_disable_depth > 0) {
-		ret = 0;
-		goto exit_unlock;
-	}
+	if (!priv->allow_elpg)
+		return -EPERM;
 
 	/*
 	 * Don't enable elpg until golden ctx is created,
@@ -2090,10 +2085,21 @@ gk20a_pmu_enable_elpg(struct nvkm_pmu *pmu)
 
 	/* return if ELPG is already on or on_pending */
 	if (priv->elpg_stat == PMU_ELPG_STAT_ON)
-		goto exit_unlock;
+		return 1;
 
-	if (priv->elpg_stat == PMU_ELPG_STAT_ON_PENDING)
-		goto exit_unlock;
+	if (priv->elpg_stat == PMU_ELPG_STAT_ON_PENDING) {
+		ret = wait_for_completion_timeout(&priv->elpg_on_completion,
+						msecs_to_jiffies(2000));
+		if (!ret)
+			nv_error(pmu, "ELPG on timeout\n");
+
+		if (priv->elpg_stat != PMU_ELPG_STAT_ON) {
+			nv_error(pmu, "ELPG_ALLOW failed, elpg_stat = %d\n",
+						priv->elpg_stat);
+			return -EFAULT;
+		}
+		return 0;
+	}
 
 	if (priv->elpg_stat == PMU_ELPG_STAT_OFF_PENDING) {
 		ret = wait_for_completion_timeout(&priv->elpg_off_completion,
@@ -2103,8 +2109,7 @@ gk20a_pmu_enable_elpg(struct nvkm_pmu *pmu)
 
 		if (priv->elpg_stat != PMU_ELPG_STAT_OFF) {
 			nv_error(pmu, "ELPG_DISALLOW failed\n");
-			ret = -EFAULT;
-			goto exit_unlock;
+			return -EFAULT;
 		}
 	}
 
@@ -2112,21 +2117,104 @@ gk20a_pmu_enable_elpg(struct nvkm_pmu *pmu)
 
 	if (ret) {
 		nv_error(pmu, "ELPG enable failed\n");
-		goto exit_unlock;
+		return ret;
 	}
 
 	ret = wait_for_completion_timeout(&priv->elpg_on_completion,
 						msecs_to_jiffies(2000));
-	if (!ret)
+	if (!ret) {
 		nv_error(pmu, "ELPG on timeout\n");
+		return -EFAULT;
+	}
+
+	return 0;
+}
+
+/**
+ * Return: <0 if error, 1 if ELPG is already enabled, 0 for
+ * success
+*/
+int gk20a_pmu_enable_elpg(struct nvkm_pmu *pmu)
+{
+	struct gk20a_pmu_priv *priv = to_gk20a_priv(pmu);
+	int ret;
+
+	mutex_lock(&priv->elpg_mutex);
+
+	if (!priv->elpg_disable_depth) {
+		WARN(1, "Trying to enable ELPG without disable.\n");
+		ret = -EFAULT;
+		goto exit_unlock;
+	}
+
+	if (--priv->elpg_disable_depth > 0) {
+		ret = 0;
+		goto exit_unlock;
+	}
+
+	ret = gk20a_pmu_do_enable_elpg(pmu);
 
 exit_unlock:
 	mutex_unlock(&priv->elpg_mutex);
 	return ret;
 }
 
-int
-gk20a_pmu_disable_elpg(struct nvkm_pmu *pmu)
+static int gk20a_pmu_do_disable_elpg(struct nvkm_pmu *pmu)
+{
+	struct gk20a_pmu_priv *priv = to_gk20a_priv(pmu);
+	int ret = 0;
+
+	if (priv->elpg_stat == PMU_ELPG_STAT_OFF)
+		return 1;
+
+	if (priv->elpg_stat == PMU_ELPG_STAT_OFF_PENDING) {
+		ret = wait_for_completion_timeout(&priv->elpg_off_completion,
+						msecs_to_jiffies(2000));
+		if (!ret)
+			nv_error(pmu, "ELPG off timeout\n");
+
+		if (priv->elpg_stat != PMU_ELPG_STAT_OFF) {
+			nv_error(pmu, "ELPG_DISALLOW failed\n");
+			return -EFAULT;
+		}
+		return 0;
+	}
+
+	if (priv->elpg_stat == PMU_ELPG_STAT_ON_PENDING) {
+		ret = wait_for_completion_timeout(&priv->elpg_on_completion,
+						msecs_to_jiffies(2000));
+		if (!ret)
+			nv_error(pmu, "ELPG on timeout\n");
+
+		if (priv->elpg_stat != PMU_ELPG_STAT_ON) {
+			nv_error(pmu, "ELPG_ALLOW failed, elpg_stat = %d\n",
+						priv->elpg_stat);
+			return -EFAULT;
+		}
+	}
+
+	ret = gk20a_pmu_elpg_ctrl_locked(pmu, false);
+
+	if (ret) {
+		nv_error(pmu, "PMU ELPG disable failed\n");
+		return ret;
+	}
+
+	ret = wait_for_completion_timeout(&priv->elpg_off_completion,
+							msecs_to_jiffies(2000));
+	if (!ret) {
+		nv_error(pmu, "ELPG off timeout\n");
+		return -EFAULT;
+	}
+
+	return 0;
+}
+
+/**
+ * Return: <0 if error, 1 if ELPG is already disabled, 0 for
+ * success
+*/
+int gk20a_pmu_disable_elpg(struct nvkm_pmu *pmu)
 {
 	struct gk20a_pmu_priv *priv = to_gk20a_priv(pmu);
 	int ret;
@@ -2138,43 +2226,7 @@ gk20a_pmu_disable_elpg(struct nvkm_pmu *pmu)
 		goto exit_unlock;
 	}
 
-	if (priv->elpg_stat == PMU_ELPG_STAT_OFF)
-		goto exit_unlock;
-
-	if (priv->elpg_stat == PMU_ELPG_STAT_OFF_PENDING)
-		goto exit_unlock;
-
-	if (priv->elpg_stat == PMU_ELPG_STAT_ON_PENDING) {
-		ret = wait_for_completion_timeout(&priv->elpg_on_completion,
-						msecs_to_jiffies(2000));
-		if (!ret)
-			nv_error(pmu, "ELPG on timeout\n");
-
-		if (priv->elpg_stat != PMU_ELPG_STAT_ON) {
-			nv_error(pmu, "ELPG_ALLOW failed, elpg_stat = %d\n",
-						priv->elpg_stat);
-			ret = -EFAULT;
-			goto exit_unlock;
-		}
-	}
-
-	ret = gk20a_pmu_elpg_ctrl_locked(pmu, false);
-
-	if (ret) {
-		nv_error(pmu, "PMU ELPG disable failed\n");
-		goto exit_unlock;
-	}
-
-	ret = wait_for_completion_timeout(&priv->elpg_off_completion,
-							msecs_to_jiffies(2000));
-	if (!ret)
-		nv_error(pmu, "ELPG off timeout\n");
-
-	if (priv->elpg_stat != PMU_ELPG_STAT_OFF) {
-		nv_error(pmu, "ELPG_DISALLOW failed\n");
-		ret = -EBUSY;
-		goto exit_unlock;
-	}
+	ret = gk20a_pmu_do_disable_elpg(pmu);
 
 exit_unlock:
 	mutex_unlock(&priv->elpg_mutex);
@@ -3030,6 +3082,74 @@ static const struct file_operations elpg_stats_fops = {
 	.release	= single_release,
 };
 
+static int allow_elpg_show(struct seq_file *s, void *data)
+{
+	struct gk20a_pmu_priv *priv = s->private;
+	struct nvkm_pmu *pmu = &priv->base;
+
+	if (!priv->pmu_ready) {
+		nv_error(pmu, "PMU not ready\n");
+		return -EAGAIN;
+	}
+
+	seq_printf(s, "%d\n", priv->allow_elpg ? 1 : 0);
+	return 0;
+}
+
+static int allow_elpg_open(struct inode *inode, struct file *file)
+{
+	return single_open(file, allow_elpg_show, inode->i_private);
+}
+
+static ssize_t allow_elpg_write(struct file *file,
+	const char __user *userbuf, size_t count, loff_t *ppos)
+{
+	struct seq_file *s = file->private_data;
+	struct gk20a_pmu_priv *priv = s->private;
+	struct nvkm_pmu *pmu = &priv->base;
+	struct device *dev = nv_device_base(nv_device(priv));
+	unsigned long val = 0;
+	char buf[40];
+	int buf_size;
+	int ret;
+
+	memset(buf, 0, sizeof(buf));
+	buf_size = min(count, (sizeof(buf)-1));
+
+	if (kstrtoul_from_user(userbuf, buf_size, 10, &val) < 0)
+		return -EINVAL;
+
+	ret = pm_runtime_get_sync(dev);
+	if (ret < 0) {
+		nv_error(pmu, "power up gpu failed: %d\n", ret);
+		return ret;
+	}
+
+	/* Don't turn on gk20a unnecessarily */
+	mutex_lock(&priv->elpg_mutex);
+	if (val) {
+		priv->allow_elpg = true;
+	} else {
+		priv->allow_elpg = false;
+		/* Disable ELPG immediately since ELPG is not allowed now. */
+		gk20a_pmu_do_disable_elpg(pmu);
+	}
+
+	mutex_unlock(&priv->elpg_mutex);
+	pm_runtime_mark_last_busy(dev);
+	pm_runtime_put_autosuspend(dev);
+
+	return count;
+}
+
+static const struct file_operations allow_elpg_fops = {
+	.open		= allow_elpg_open,
+	.read		= seq_read,
+	.write		= allow_elpg_write,
+	.llseek		= seq_lseek,
+	.release	= single_release,
+};
+
 void
 gk20a_pmu_debugfs_unregister(struct gk20a_pmu_priv *priv)
 {
@@ -3051,6 +3171,15 @@ gk20a_pmu_debugfs_register(struct gk20a_pmu_priv *priv)
 		"elpg_stats", 0644, priv->dbgfs_dir, priv, &elpg_stats_fops);
 	if (!d) {
 		pr_err("elpg_stats register failed\n");
+		gk20a_pmu_debugfs_unregister(priv);
+		return -ENODEV;
+	}
+
+	d = debugfs_create_file(
+		"allow_elpg", S_IRUGO | S_IWUSR, priv->dbgfs_dir, priv,
+				&allow_elpg_fops);
+	if (!d) {
+		pr_err("allow_elpg register failed\n");
 		gk20a_pmu_debugfs_unregister(priv);
 		return -ENODEV;
 	}
@@ -3081,6 +3210,7 @@ gk20a_pmu_init(struct nvkm_object *object)
 	pmu->elcg_enabled = false;
 	pmu->slcg_enabled = false;
 	pmu->blcg_enabled = false;
+	priv->allow_elpg = true;
 
 	priv->pmu_setup_elpg = NULL;
 
@@ -3090,7 +3220,11 @@ gk20a_pmu_init(struct nvkm_object *object)
 	nvkm_timer_alarm(priv, 2000000000, &priv->alarm);
 
 	mutex_lock(&priv->elpg_mutex);
-	priv->elpg_disable_depth = 0;
+	/*
+	 * ELPG will be enabled when PMU finishes booting, so setting the
+	 * counter to 1 initialy.
+	 */
+	priv->elpg_disable_depth = 1;
 	mutex_unlock(&priv->elpg_mutex);
 
 	mutex_lock(&priv->clk_gating_mutex);
@@ -3111,10 +3245,6 @@ gk20a_pmu_fini(struct nvkm_object *object, bool suspend)
 
 	cancel_work_sync(&priv->base.recv.work);
 	cancel_work_sync(&priv->pg_init);
-
-	mutex_lock(&priv->elpg_mutex);
-	priv->elpg_disable_depth = 0;
-	mutex_unlock(&priv->elpg_mutex);
 
 	mutex_lock(&priv->clk_gating_mutex);
 	priv->clk_gating_disable_depth = 0;
