@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d55b5e6b_0e6cf70e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000298
+      },
+      "writtenOn": "2015-10-01T18:06:45Z",
+      "side": 1,
+      "message": "Remove UPSTREAM: tag, as it has not landed in Dmitry\u0027s input tree yet.\n\nAlso, please clean up these patches and send them to the linux-input list too!",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 8
+      },
+      "revId": "26b32133471b0496eb70d31f0e67de5fd441b5e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
