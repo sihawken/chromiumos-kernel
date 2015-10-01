@@ -22,6 +22,7 @@
 #include <linux/io.h>
 #include <linux/of.h>
 #include <linux/of_device.h>
+#include <linux/reset.h>
 #include <linux/mmc/card.h>
 #include <linux/mmc/host.h>
 #include <linux/mmc/slot-gpio.h>
@@ -120,6 +121,7 @@ struct sdhci_tegra {
 	u32 pd_3v3_offset;
 	bool use_bdsdmem_pads;
 	u32 trim_delay;
+	struct reset_control *rst;
 };
 
 static u16 sdhci_tegra_readw(struct sdhci_host *host, int reg)
@@ -640,6 +642,12 @@ static int sdhci_tegra_probe(struct platform_device *pdev)
 		goto err_power_req;
 	}
 
+	tegra_host->rst = devm_reset_control_get(&pdev->dev, "sdhci");
+	if (IS_ERR(tegra_host->rst)) {
+		dev_err(&pdev->dev, "Couldn't get the reset\n");
+		return PTR_ERR(tegra_host->rst);
+	}
+
 	clk = devm_clk_get(mmc_dev(host->mmc), NULL);
 	if (IS_ERR(clk)) {
 		dev_err(mmc_dev(host->mmc), "clk err\n");
@@ -716,9 +724,15 @@ static int tegra_sdhci_resume(struct device *dev)
 	struct sdhci_pltfm_host *pltfm_host = sdhci_priv(host);
 	struct sdhci_tegra *tegra_host = pltfm_host->priv;
 	int ret;
+	u32 vendor_ctrl;
 
 	pm_runtime_get_sync(dev);
 
+	reset_control_assert(tegra_host->rst);
+	udelay(2);
+	reset_control_deassert(tegra_host->rst);
+
+	vendor_ctrl = sdhci_readl(host, SDHCI_TEGRA_VENDOR_CLK_CTRL);
 	if (!mmc_card_keep_power(host->mmc))
 		if (tegra_host->power_gpio)
 			gpiod_direction_output(tegra_host->power_gpio, 1);
