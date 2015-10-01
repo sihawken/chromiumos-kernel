@@ -307,7 +307,7 @@ static void mt8173_nor_write(struct spi_nor *nor, loff_t to, size_t len,
 
 	if (len) {
 		ret = mt8173_nor_write_single_byte(mt8173_nor, to, (int)len,
-						   buf);
+						   (u8 *)buf);
 		if (ret < 0)
 			dev_warn(mt8173_nor->dev, "write single byte failed!\n");
 		(*retlen) += len;
