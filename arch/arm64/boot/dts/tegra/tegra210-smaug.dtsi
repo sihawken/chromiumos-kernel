@@ -1082,6 +1082,7 @@
 		otg {
 			nvidia,lanes = "otg-0";
 			nvidia,function = "xusb";
+			nvidia,otg-hs-curr-level-neg-offset = <4>;
 		};
 
 		usb3 {
