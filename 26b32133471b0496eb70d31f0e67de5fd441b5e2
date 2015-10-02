@@ -22,6 +22,30 @@
       "revId": "26b32133471b0496eb70d31f0e67de5fd441b5e2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "35975a56_8f4e5905",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1002804
+      },
+      "writtenOn": "2015-10-02T06:16:58Z",
+      "side": 1,
+      "message": "This patch only need for chrome, so i think it does not need to upstream to linux-input, and all the other pathes are upstrem to linux-input. Thank you.",
+      "parentUuid": "d55b5e6b_0e6cf70e",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 8
+      },
+      "revId": "26b32133471b0496eb70d31f0e67de5fd441b5e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
