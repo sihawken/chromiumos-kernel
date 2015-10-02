@@ -26,13 +26,19 @@
 #include <linux/iommu.h>
 #include <soc/tegra/pmc.h>
 #include <soc/tegra/tegra_emc.h>
+#include <soc/tegra/mc.h>
+#include <dt-bindings/memory/tegra210-mc.h>
 
 #include "drm.h"
 
-#define ISP_NUM_SYNCPTS 4
+#define ISP_NUM_SYNCPTS		4
+#define ISP_MAX_CLK_RATE	627200000
+#define ISP_SOFT_ISO_CLIENT	0
+#define ISP_HARD_ISO_CLIENT	1
 
 struct isp_config {
 	u32 class_id;
+	int mc_client_id;
 	int powergate_id;
 };
 
@@ -49,6 +55,7 @@ struct isp {
 	struct reset_control *rst;
 
 	struct iommu_domain *domain;
+	struct tegra_mc *mc;
 
 	/* Platform configuration */
 	const struct isp_config *config;
@@ -230,6 +237,39 @@ static int isp_set_clk_rate(struct host1x_client *client, u64 data, u32 type)
 	case DRM_TEGRA_REQ_TYPE_BW_KBPS:
 		return clk_set_rate(isp->emc_clk,
 				tegra_emc_bw_to_freq_req(data) * 1000);
+	case DRM_TEGRA_REQ_TYPE_LA_BW:
+      {
+#ifdef CONFIG_TEGRA_MC
+        struct isp_emc emc_info;
+        int la_client;
+        unsigned int isp_bw;
+        int ret;
+
+        if (copy_from_user(&emc_info, (const void __user *)data,
+               sizeof(emc_info))) {
+          dev_err(isp->dev, "Failed to copy from user\n");
+          return -EFAULT;
+        }
+
+        if (emc_info.bpp_output && emc_info.bpp_input)
+          la_client = ISP_SOFT_ISO_CLIENT;
+        else
+          la_client = ISP_HARD_ISO_CLIENT;
+
+        isp_bw = (((emc_info.isp_clk/1000) * emc_info.bpp_output) >> 3);
+
+        /* Set latency allowance for given BW of ISP clients */
+        ret = tegra_la_set_camera_la(isp->mc, isp->config->mc_client_id,
+                   isp_bw, la_client);
+        if (ret) {
+          dev_err(isp->dev,
+            "%s: failed to set la for isp_bw %u MBps\n",
+            __func__, isp_bw);
+          return -EINVAL;
+        }
+#endif
+        return 0;
+      }
 	default:
 		dev_err(isp->dev, "Unknown Clock request type\n");
 		return -EINVAL;
@@ -279,11 +319,13 @@ static const struct tegra_drm_client_ops isp_ops = {
 
 static const struct isp_config ispa_t210_config = {
 	.class_id = HOST1X_CLASS_ISPA,
+	.mc_client_id = TEGRA_CLIENT_ISPWA,
 	.powergate_id = TEGRA_POWERGATE_VENC,
 };
 
 static const struct isp_config ispb_t210_config = {
 	.class_id = HOST1X_CLASS_ISPB,
+	.mc_client_id = TEGRA_CLIENT_ISPWAB,
 	.powergate_id = TEGRA_POWERGATE_VE2,
 };
 
@@ -305,6 +347,8 @@ static int isp_probe(struct platform_device *pdev)
 	struct host1x_syncpt **syncpts;
 	struct resource *regs;
 	struct isp *isp;
+	struct device_node *np;
+	struct platform_device *mc_pdev;
 	int alias_id;
 	int err;
 
@@ -366,10 +410,30 @@ static int isp_probe(struct platform_device *pdev)
 
 	platform_set_drvdata(pdev, isp);
 
+	np = of_parse_phandle(pdev->dev.of_node, "mc-clients", 0);
+	if (!np) {
+		dev_err(&pdev->dev, "Can't get mc node");
+		return -ENODEV;
+	}
+
+	mc_pdev = of_find_device_by_node(np);
+	if (!mc_pdev) {
+		dev_err(&pdev->dev, "Can't get mc node");
+		err = -ENODEV;
+		goto err_find_mc;
+	}
+
+	isp->mc = platform_get_drvdata(mc_pdev);
+	if (!isp->mc) {
+		dev_err(&pdev->dev, "Can't get mc driver data");
+		err = -EPROBE_DEFER;
+		goto err_find_mc;
+	}
+
 	err = host1x_client_register(&isp->client.base);
 	if (err < 0) {
 		dev_err(dev, "failed to register host1x client: %d\n", err);
-		return err;
+		goto err_find_mc;
 	}
 
 	err = isp_power_on(&pdev->dev);
@@ -383,12 +447,16 @@ static int isp_probe(struct platform_device *pdev)
 	pm_runtime_use_autosuspend(dev);
 	pm_runtime_set_autosuspend_delay(dev, 5000);
 
+	of_node_put(np);
+
 	dev_info(&pdev->dev, "initialized");
 
 	return 0;
 
 error_client_unregister:
 	host1x_client_unregister(&isp->client.base);
+err_find_mc:
+	of_node_put(np);
 	return err;
 }
 
