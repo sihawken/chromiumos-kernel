@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4b9c302a_01b26e73",
+        "filename": "drivers/iio/light/ap3223.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1000073
+      },
+      "writtenOn": "2015-10-05T22:10:56Z",
+      "side": 1,
+      "message": "CLR_MNR has a mask of 0x01 according to my spec.",
+      "revId": "e92602d42f3181c944a2ef0df99b988674fa79bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
