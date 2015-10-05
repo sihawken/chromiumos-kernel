@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "35c2fa57_f76fbae9",
+        "filename": "drivers/staging/android/sync_debug.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-10-05T05:34:12Z",
+      "side": 1,
+      "message": "It might be a good idea to make the print a bit more meaningful for people that haven\u0027t seen this code. For example by using \" drv %s\" format string.",
+      "range": {
+        "startLine": 115,
+        "startChar": 17,
+        "endLine": 115,
+        "endChar": 20
+      },
+      "revId": "1a5dfaf10989eea76320a89ad8389d26e3d23369",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "758d5244_4e67135a",
+        "filename": "drivers/staging/android/sync_debug.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-10-05T05:34:12Z",
+      "side": 1,
+      "message": "And here maybe \"tl %s\".",
+      "range": {
+        "startLine": 118,
+        "startChar": 17,
+        "endLine": 118,
+        "endChar": 20
+      },
+      "revId": "1a5dfaf10989eea76320a89ad8389d26e3d23369",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
