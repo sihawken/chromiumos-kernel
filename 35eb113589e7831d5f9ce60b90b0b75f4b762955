@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "75439281_af4b3627",
+        "filename": "drivers/iio/light/ap3223.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1000073
+      },
+      "writtenOn": "2015-10-05T22:10:56Z",
+      "side": 1,
+      "message": "Space before \"The\".",
+      "revId": "35eb113589e7831d5f9ce60b90b0b75f4b762955",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b5526a4f_b8ea6e63",
+        "filename": "drivers/iio/light/ap3223.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1000073
+      },
+      "writtenOn": "2015-10-05T22:10:56Z",
+      "side": 1,
+      "message": "Space before \"The\".",
+      "revId": "35eb113589e7831d5f9ce60b90b0b75f4b762955",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
