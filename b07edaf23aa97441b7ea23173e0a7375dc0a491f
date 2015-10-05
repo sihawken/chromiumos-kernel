@@ -22,6 +22,30 @@
       "revId": "b07edaf23aa97441b7ea23173e0a7375dc0a491f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "15925666_cef5c3b8",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-10-05T04:36:47Z",
+      "side": 1,
+      "message": "Hmm, I read this as description of the default behavior which needs to be overridden.",
+      "parentUuid": "a90befa7_8d904513",
+      "range": {
+        "startLine": 12,
+        "startChar": 40,
+        "endLine": 12,
+        "endChar": 48
+      },
+      "revId": "b07edaf23aa97441b7ea23173e0a7375dc0a491f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
