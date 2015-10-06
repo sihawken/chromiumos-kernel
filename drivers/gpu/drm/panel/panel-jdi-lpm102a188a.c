@@ -19,6 +19,7 @@
 #include <linux/of_gpio.h>
 #include <linux/gpio/machine.h>
 #include <linux/regulator/consumer.h>
+#include <linux/pm_runtime.h>
 
 #include <drm/drmP.h>
 #include <drm/drm_crtc.h>
@@ -61,6 +62,7 @@ struct panel_jdi {
 	struct mipi_dsi_device *slave;
 	struct backlight_device *bl;
 	struct i2c_client *client;
+	struct i2c_client *ts_client;
 
 	struct regulator *supply;
 	struct regulator *ddi_supply;
@@ -217,6 +219,7 @@ static int panel_jdi_write_adaptive_brightness_control(struct panel_jdi *jdi)
 static int panel_jdi_disable(struct drm_panel *panel)
 {
 	struct panel_jdi *jdi = to_panel_jdi(panel);
+	struct device *ts_dev = &jdi->ts_client->dev;
 	int ret = 0;
 
 	mutex_lock(&jdi->lock);
@@ -225,6 +228,8 @@ static int panel_jdi_disable(struct drm_panel *panel)
 
 	if (!panel->connector || panel->connector->dpms == DRM_MODE_DPMS_ON)
 		goto out;
+
+	pm_runtime_force_suspend(ts_dev);
 
 	ret = backlight_jdi_write_display_brightness(jdi, 0);
 	if (ret < 0)
@@ -442,6 +447,7 @@ out:
 static int panel_jdi_enable(struct drm_panel *panel)
 {
 	struct panel_jdi *jdi = to_panel_jdi(panel);
+	struct device *ts_dev = &jdi->ts_client->dev;
 	int ret;
 
 	mutex_lock(&jdi->lock);
@@ -464,6 +470,9 @@ out:
 	ret = backlight_jdi_update_status(jdi->bl);
 	if (ret)
 		DRM_ERROR("failed to update backlight: %d\n", ret);
+
+	if (pm_runtime_status_suspended(ts_dev))
+		pm_runtime_force_resume(ts_dev);
 
 	return ret;
 }
@@ -707,6 +716,47 @@ static int panel_jdi_setup_primary(struct mipi_dsi_device *dsi,
 	if (ret < 0) {
 		DRM_ERROR("Request reset gpio failed: %d\n", ret);
 		goto out_slave;
+	}
+
+	i2c_np = of_parse_phandle(dsi->dev.of_node, "touchscreen", 0);
+	if (i2c_np) {
+		struct i2c_board_info info = {};
+		struct i2c_adapter *adap;
+		struct i2c_client *client;
+		const __be32 *addr;
+		int len;
+
+		if (of_modalias_node(i2c_np, info.type,
+				     sizeof(info.type)) < 0) {
+			DRM_ERROR("modalias failure on %s\n",
+				  i2c_np->full_name);
+			goto out_slave;
+		}
+
+		addr = of_get_property(i2c_np, "reg", &len);
+		if (!addr || (len < sizeof(int))) {
+			DRM_ERROR("invalid reg on %s\n", i2c_np->full_name);
+			goto out_slave;
+		}
+
+		info.addr = be32_to_cpup(addr);
+		if (info.addr > (1 << 10) - 1) {
+			DRM_ERROR("invalid addr=%x on %s\n",
+				info.addr, i2c_np->full_name);
+			goto out_slave;
+		}
+		info.of_node = of_node_get(i2c_np);
+
+		/* hard code i2c bus for now */
+		adap = i2c_get_adapter(0);
+		client = i2c_new_device(adap, &info);
+		if (client == NULL) {
+			DRM_ERROR("Failure registering %s\n",
+				  i2c_np->full_name);
+			of_node_put(i2c_np);
+			goto out_slave;
+		}
+		jdi->ts_client = client;
 	}
 
 	i2c_np = of_parse_phandle(dsi->dev.of_node, "backlight", 0);
