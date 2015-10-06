@@ -42,6 +42,9 @@ CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 */ /**************************************************************************/
 
 #include <linux/devfreq.h>
+#if defined(CONFIG_DEVFREQ_THERMAL)
+#include <linux/devfreq_cooling.h>
+#endif
 #include <linux/version.h>
 
 #if (LINUX_VERSION_CODE >= KERNEL_VERSION(3,13,0))
@@ -403,6 +406,32 @@ PVRSRV_ERROR InitDVFS(PVRSRV_DATA *psPVRSRVData, void *hDevice)
 		goto err_exit;
 	}
 
+#if defined(CONFIG_DEVFREQ_THERMAL)
+	if (!psDVFSDeviceCfg->psPowerOps)
+	{
+		PVR_DPF((PVR_DBG_ERROR,"power ops not registered"));
+		return PVRSRV_ERROR_INIT_FAILURE;
+	}
+
+	/*
+	 * Retrieve the device tree node from struct device.
+	 * If device tree is not supported, returned value will be NULL.
+	 * It is valid to pass NULL value on registering devfreq cooling device hence
+	 * no need to check for error.
+	 */
+	psDVFSDevice->psDeviceNode = of_node_get(psDev->of_node);
+
+	psDVFSDevice->psDevfreqCoolingDevice = of_devfreq_cooling_register_power(
+							psDVFSDevice->psDeviceNode,
+							psDVFSDevice->psDevFreq,
+							psDVFSDeviceCfg->psPowerOps);
+	if (IS_ERR(psDVFSDevice->psDevfreqCoolingDevice))
+	{
+		PVR_DPF((PVR_DBG_ERROR, "Failed to register as devfreq cooling device %p", psDVFSDevice->psDevfreqCoolingDevice));
+		return PVRSRV_ERROR_INIT_FAILURE;
+	}
+#endif
+
 	PVR_TRACE(("PVR DVFS activated: %lu-%lu Hz, Period: %ums", min_freq,
 			max_freq, psDVFSDeviceCfg->ui32PollMs));
 
@@ -419,6 +448,21 @@ void DeinitDVFS(PVRSRV_DATA *psPVRSRVData, void *hDevice)
 	struct DEVICE_STRUCT	*psPlatDev = (struct DEVICE_STRUCT *) hDevice;
 	struct device		*psDev = &psPlatDev->dev;
 	IMG_INT32		i32Error;
+
+	if (!psDVFSDevice)
+		return;
+
+#if defined(CONFIG_DEVFREQ_THERMAL)
+	if (!IS_ERR_OR_NULL(psDVFSDevice->psDevfreqCoolingDevice))
+	{
+		devfreq_cooling_unregister(psDVFSDevice->psDevfreqCoolingDevice);
+	}
+
+	if (psDVFSDevice->psDeviceNode)
+	{
+		of_node_put(psDVFSDevice->psDeviceNode);
+	}
+#endif
 
 	if (psDVFSDevice->psDevFreq)
 	{
