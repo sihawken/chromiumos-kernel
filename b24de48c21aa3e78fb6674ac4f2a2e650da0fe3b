@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b0435d80_21ae280a",
+        "filename": "drivers/iio/light/ap3223.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1000073
+      },
+      "writtenOn": "2015-10-06T23:17:44Z",
+      "side": 1,
+      "message": "Hmm...  I think this is a regression in patch set 4.\nThe other IIO drivers use mutex_lock(), and I think it is justified when using I2C operations.",
+      "revId": "b24de48c21aa3e78fb6674ac4f2a2e650da0fe3b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "90673931_1b8f23fb",
+        "filename": "drivers/iio/light/ap3223.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 499,
+      "author": {
+        "id": 1000073
+      },
+      "writtenOn": "2015-10-06T23:17:44Z",
+      "side": 1,
+      "message": "Good point!\nThis is already threaded.",
+      "revId": "b24de48c21aa3e78fb6674ac4f2a2e650da0fe3b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d00a915c_75fe409c",
+        "filename": "drivers/iio/light/ap3223.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 508,
+      "author": {
+        "id": 1000073
+      },
+      "writtenOn": "2015-10-06T23:17:44Z",
+      "side": 1,
+      "message": "It is not clear to me that you need this.\nI suspect you do not since the irq subsystem masks the irq while we are in the handler (even if it is threaded?!?).",
+      "revId": "b24de48c21aa3e78fb6674ac4f2a2e650da0fe3b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "504861a0_de93e1c8",
+        "filename": "drivers/iio/light/ap3223.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 539,
+      "author": {
+        "id": 1000073
+      },
+      "writtenOn": "2015-10-06T23:17:44Z",
+      "side": 1,
+      "message": "And I suspect this is similarly unneeded.",
+      "revId": "b24de48c21aa3e78fb6674ac4f2a2e650da0fe3b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
