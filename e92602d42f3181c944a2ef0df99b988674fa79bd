@@ -108,6 +108,24 @@
     },
     {
       "key": {
+        "uuid": "d00a915c_75b0001f",
+        "filename": "drivers/iio/light/ap3223.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1000073
+      },
+      "writtenOn": "2015-10-06T23:17:44Z",
+      "side": 1,
+      "message": "Please use event_enabled.  This is what it truly represents.\nNote that you disable interrupts in ap3223_irq() without clearing int_enabled.",
+      "parentUuid": "cb6900e6_abd121db",
+      "revId": "e92602d42f3181c944a2ef0df99b988674fa79bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ab804cc5_aa603710",
         "filename": "drivers/iio/light/ap3223.c",
         "patchSetId": 2
