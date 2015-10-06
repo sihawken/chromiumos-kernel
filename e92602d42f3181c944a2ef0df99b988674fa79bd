@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "5061411e_f65fde4c",
+        "filename": "drivers/iio/light/ap3223.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1000073
+      },
+      "writtenOn": "2015-10-06T23:00:50Z",
+      "side": 1,
+      "message": "I2C transfers may occur.",
+      "parentUuid": "cb90200c_0857eb90",
+      "revId": "e92602d42f3181c944a2ef0df99b988674fa79bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "cb6900e6_206c50c8",
         "filename": "drivers/iio/light/ap3223.c",
         "patchSetId": 2
@@ -65,6 +83,24 @@
       "writtenOn": "2015-10-06T22:40:46Z",
       "side": 1,
       "message": "When the request for disabling the events are made, internally I am disabling the irq (since the work handler is the one which pushes the event). I am fine with either names.",
+      "parentUuid": "cb6900e6_206c50c8",
+      "revId": "e92602d42f3181c944a2ef0df99b988674fa79bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "504861a0_9bdccb7c",
+        "filename": "drivers/iio/light/ap3223.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1000073
+      },
+      "writtenOn": "2015-10-06T23:00:50Z",
+      "side": 1,
+      "message": "Right.  This is a user configurable value through ap3223_write_event_config().",
       "parentUuid": "cb6900e6_206c50c8",
       "revId": "e92602d42f3181c944a2ef0df99b988674fa79bd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
@@ -142,6 +178,24 @@
     },
     {
       "key": {
+        "uuid": "105c2963_59cfe3df",
+        "filename": "drivers/iio/light/ap3223.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 466,
+      "author": {
+        "id": 1000073
+      },
+      "writtenOn": "2015-10-06T23:00:50Z",
+      "side": 1,
+      "message": "Agreed.",
+      "parentUuid": "ab804cc5_ea562f3c",
+      "revId": "e92602d42f3181c944a2ef0df99b988674fa79bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8b92a812_b17f486b",
         "filename": "drivers/iio/light/ap3223.c",
         "patchSetId": 2
@@ -153,6 +207,109 @@
       "writtenOn": "2015-10-06T01:58:41Z",
       "side": 1,
       "message": "One reason for the mutex might be to protect code called through other interfaces (like ap3223_info) from access to data in the work_handler. But I don\u0027t see anything protecting the setup of data to iio_push_event().\n\nI was expecting some locking around ap3223_get* calls but don\u0027t know if those are necessary here too.",
+      "revId": "e92602d42f3181c944a2ef0df99b988674fa79bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b0435d80_41f414bd",
+        "filename": "drivers/iio/light/ap3223.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 511,
+      "author": {
+        "id": 1000073
+      },
+      "writtenOn": "2015-10-06T23:00:50Z",
+      "side": 1,
+      "message": "Locking is appropriate here.  Irq handling here is asynchronous with the user space calls that come through the ap3223_info operations.",
+      "parentUuid": "8b92a812_b17f486b",
+      "revId": "e92602d42f3181c944a2ef0df99b988674fa79bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "704d65ae_df7d9f72",
+        "filename": "drivers/iio/light/ap3223.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 513,
+      "author": {
+        "id": 1000073
+      },
+      "writtenOn": "2015-10-06T23:00:50Z",
+      "side": 1,
+      "message": "Both get_instat() and get_object() read the same volatile register.  I recommend we regmap_read() it once and use the result twice.",
+      "revId": "e92602d42f3181c944a2ef0df99b988674fa79bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "504861a0_5e16b15f",
+        "filename": "drivers/iio/light/ap3223.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 515,
+      "author": {
+        "id": 1000073
+      },
+      "writtenOn": "2015-10-06T23:00:50Z",
+      "side": 1,
+      "message": "In general, it is dangerous to mask int_stat with AP3223_REG_SYS_INT_PMASK because the former has been shifted by ap3223_read_reg() right by AP3223_REG_SYS_INT_MASK bits.\nWe got lucky because AP3223_REG_SYS_INT_MASK happens to be 0.\nIf we use int_stat \u003d regmap_read() directly, this mask is valid.",
+      "revId": "e92602d42f3181c944a2ef0df99b988674fa79bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "90673931_98d5f9ca",
+        "filename": "drivers/iio/light/ap3223.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 516,
+      "author": {
+        "id": 1000073
+      },
+      "writtenOn": "2015-10-06T23:00:50Z",
+      "side": 1,
+      "message": "get_object() rereads the intstat register.",
+      "revId": "e92602d42f3181c944a2ef0df99b988674fa79bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "30592d74_3d15bbc5",
+        "filename": "drivers/iio/light/ap3223.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 520,
+      "author": {
+        "id": 1000073
+      },
+      "writtenOn": "2015-10-06T23:00:50Z",
+      "side": 1,
+      "message": "psvalue is unused here.  Why?\nIt looks like only ev_dir makes it into the event.\nAh, I see.  We use this read to clear the interrupt flag since AP3223_REG_SYS_INTCTRL has the AP3223_SYS_INT_CLEAR_AUTO value set.\nThis took a long time to figure out.  I think it is safer and more efficient to just write AMASK and PMASK to AP3223_REG_SYS_INT_MASK.\nAnd it reduces the race between user space and ap3223_work_handler() that can occur when ap3223_read_raw() before ap3223_work_handler() reads the interrupt status.  The datasheet is not clear on which interrupt flags get cleared when which data registers are read.  Presumably, the proximity interrupt can automatically clear when user space reads the lux sysfs file.",
+      "revId": "e92602d42f3181c944a2ef0df99b988674fa79bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "90673931_f896adba",
+        "filename": "drivers/iio/light/ap3223.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 526,
+      "author": {
+        "id": 1000073
+      },
+      "writtenOn": "2015-10-06T23:00:50Z",
+      "side": 1,
+      "message": "It would be nice to know what these case values mean.  If you set int_stat \u003d regmap_read(), you could use the AP3223_REG_SYS_INT_OBJ_MASK here.",
       "revId": "e92602d42f3181c944a2ef0df99b988674fa79bd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -188,6 +345,75 @@
       "side": 1,
       "message": "Moved the code in to interrupt handler as the iio_push_event doesn\u0027t sleep.",
       "parentUuid": "4b9c302a_d55d1c57",
+      "revId": "e92602d42f3181c944a2ef0df99b988674fa79bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1001893d_1447fa8b",
+        "filename": "drivers/iio/light/ap3223.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 542,
+      "author": {
+        "id": 1000073
+      },
+      "writtenOn": "2015-10-06T23:00:50Z",
+      "side": 1,
+      "message": "regmap_read() will block during I2C transfers.  get_object and get_intstat read volatile registers.  It is a bit odd that they both read the same volatile register.  I recommend we just call regmap_read() once for the two fields.\n\nWe rely on the device\u0027s interrupt state to remain unchanged while we process the interrupt.  I think that is the best we can do.\n\ndisable_irq_nosync() below seems appropriate since we return IRQ_HANDLED from ap3223_irq() without clearing the interrupt.\nThe interrupt is only cleared when we read one of the data registers.",
+      "parentUuid": "4b9c302a_d55d1c57",
+      "revId": "e92602d42f3181c944a2ef0df99b988674fa79bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b0435d80_c14024f9",
+        "filename": "drivers/iio/light/ap3223.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 588,
+      "author": {
+        "id": 1000073
+      },
+      "writtenOn": "2015-10-06T23:00:50Z",
+      "side": 1,
+      "message": "Why do we have both data-\u003eirq and client-\u003eirq?",
+      "revId": "e92602d42f3181c944a2ef0df99b988674fa79bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5061411e_59cec38c",
+        "filename": "drivers/iio/light/ap3223.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 590,
+      "author": {
+        "id": 1000073
+      },
+      "writtenOn": "2015-10-06T23:00:50Z",
+      "side": 1,
+      "message": "Since you have two CONFIG_OF sections, please replace them with a single call to ap3223_init_of(data) which is a NOP when CONFIG_OF is not defined.",
+      "revId": "e92602d42f3181c944a2ef0df99b988674fa79bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b0435d80_414d3431",
+        "filename": "drivers/iio/light/ap3223.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 606,
+      "author": {
+        "id": 1000073
+      },
+      "writtenOn": "2015-10-06T23:00:50Z",
+      "side": 1,
+      "message": "\u003e\u003d since 0 can be a valid irq.",
       "revId": "e92602d42f3181c944a2ef0df99b988674fa79bd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
