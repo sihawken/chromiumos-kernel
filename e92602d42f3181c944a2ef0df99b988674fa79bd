@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "5061411e_3615d6c5",
+        "filename": "drivers/iio/light/ap3223.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1127930
+      },
+      "writtenOn": "2015-10-06T22:40:46Z",
+      "side": 1,
+      "message": "I had used mutex just to be consistent with the other IIO drivers. Changing it to spin_lock",
+      "parentUuid": "cb90200c_0857eb90",
+      "revId": "e92602d42f3181c944a2ef0df99b988674fa79bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "cb6900e6_206c50c8",
         "filename": "drivers/iio/light/ap3223.c",
         "patchSetId": 2
@@ -30,6 +48,24 @@
       "writtenOn": "2015-10-06T01:58:41Z",
       "side": 1,
       "message": "int_enabled is misnamed. Maybe \"events_enabled\"?\nThe intr is disabled in IRQ handler and re-enabled after the work_handler completes.",
+      "revId": "e92602d42f3181c944a2ef0df99b988674fa79bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "cb6900e6_abd121db",
+        "filename": "drivers/iio/light/ap3223.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1127930
+      },
+      "writtenOn": "2015-10-06T22:40:46Z",
+      "side": 1,
+      "message": "When the request for disabling the events are made, internally I am disabling the irq (since the work handler is the one which pushes the event). I am fine with either names.",
+      "parentUuid": "cb6900e6_206c50c8",
       "revId": "e92602d42f3181c944a2ef0df99b988674fa79bd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "cb6900e6_6b8b09f0",
+        "filename": "drivers/iio/light/ap3223.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 424,
+      "author": {
+        "id": 1127930
+      },
+      "writtenOn": "2015-10-06T22:40:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ab804cc5_aa603710",
+      "revId": "e92602d42f3181c944a2ef0df99b988674fa79bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ab804cc5_ea562f3c",
         "filename": "drivers/iio/light/ap3223.c",
         "patchSetId": 2
@@ -64,6 +118,24 @@
       "writtenOn": "2015-10-06T01:58:41Z",
       "side": 1,
       "message": "Do we really need a mutex around this reference?\n*data is set outside of the \"critical section\".\nAnd \"int_enable\" is an atomic unsigned integer read.\n\nI think this could just be \"return data-\u003eint_enabled;\" and drop use of lock here.",
+      "revId": "e92602d42f3181c944a2ef0df99b988674fa79bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6ba1f45d_707218aa",
+        "filename": "drivers/iio/light/ap3223.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 466,
+      "author": {
+        "id": 1127930
+      },
+      "writtenOn": "2015-10-06T22:40:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ab804cc5_ea562f3c",
       "revId": "e92602d42f3181c944a2ef0df99b988674fa79bd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -98,6 +170,24 @@
       "writtenOn": "2015-10-06T01:58:41Z",
       "side": 1,
       "message": "This feels very \"racy\". We will miss any events reported between reading the \"intstat\" and re-enabling the interrupt.\n\nNot sure what the right solution is though.\nget_object() and get_intstat() are essentially calls to ap3223_read_reg() (which in turn calls regmap_read()). I\u0027m thinking we shouldn\u0027t need a work_queue if regmap_read() is \"fast enough\". Maybe iio_push_event() can sleep?\n\nBryan, any comment on that?\n\n(I suspect the code enables/disables the interrupts only because this driver is using a work queue.)\n\nAnother solution might be to set a private watchdog timer (once per second?) to trigger checking intstat if no interrupt is sent in a \"reasonable\" time.",
+      "revId": "e92602d42f3181c944a2ef0df99b988674fa79bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d00a915c_3247aee5",
+        "filename": "drivers/iio/light/ap3223.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 542,
+      "author": {
+        "id": 1127930
+      },
+      "writtenOn": "2015-10-06T22:40:46Z",
+      "side": 1,
+      "message": "Moved the code in to interrupt handler as the iio_push_event doesn\u0027t sleep.",
+      "parentUuid": "4b9c302a_d55d1c57",
       "revId": "e92602d42f3181c944a2ef0df99b988674fa79bd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
