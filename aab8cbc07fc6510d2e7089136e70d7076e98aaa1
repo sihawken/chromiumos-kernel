@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "704d65ae_05d338e4",
+        "filename": "drivers/iio/light/ap3223.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 489,
+      "author": {
+        "id": 1127930
+      },
+      "writtenOn": "2015-10-07T09:53:27Z",
+      "side": 1,
+      "message": "In case the interrupt is not registered, then we can\u0027t really support enabling and disabling of the events. Hence the error.",
+      "revId": "aab8cbc07fc6510d2e7089136e70d7076e98aaa1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1001893d_37720072",
+        "filename": "drivers/iio/light/ap3223.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 606,
+      "author": {
+        "id": 1127930
+      },
+      "writtenOn": "2015-10-07T09:53:27Z",
+      "side": 1,
+      "message": "I checked many drivers and the check is always \nif ( client-\u003eirq \u003e 0)\nSo, I printed the value of client-irq both in case of failure and success and noted that it was 0, in failure and a +ve value in success case. Hence changing it back to \u003e instead of \u003e\u003d",
+      "revId": "aab8cbc07fc6510d2e7089136e70d7076e98aaa1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
