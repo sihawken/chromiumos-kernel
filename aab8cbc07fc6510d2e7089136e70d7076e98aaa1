@@ -2,6 +2,57 @@
   "comments": [
     {
       "key": {
+        "uuid": "5061411e_67e4bac0",
+        "filename": "drivers/iio/light/ap3223.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 370,
+      "author": {
+        "id": 1000073
+      },
+      "writtenOn": "2015-10-07T15:21:20Z",
+      "side": 1,
+      "message": "Supposed to return int, not u32.\nAnd the caller just checks for error, in case regmap_read fails.\nSo just return 0 here.",
+      "revId": "aab8cbc07fc6510d2e7089136e70d7076e98aaa1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d03c51f4_48d6f3b2",
+        "filename": "drivers/iio/light/ap3223.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 418,
+      "author": {
+        "id": 1000073
+      },
+      "writtenOn": "2015-10-07T15:21:20Z",
+      "side": 1,
+      "message": "if *val \u003c 0, how do we return the error?\nShould probably use ret.",
+      "revId": "aab8cbc07fc6510d2e7089136e70d7076e98aaa1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "90673931_c917a110",
+        "filename": "drivers/iio/light/ap3223.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 486,
+      "author": {
+        "id": 1000073
+      },
+      "writtenOn": "2015-10-07T15:21:20Z",
+      "side": 1,
+      "message": "This expression can be simplified.\nIf irq \u003c\u003d 0.",
+      "revId": "aab8cbc07fc6510d2e7089136e70d7076e98aaa1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "704d65ae_05d338e4",
         "filename": "drivers/iio/light/ap3223.c",
         "patchSetId": 8
@@ -19,6 +70,40 @@
     },
     {
       "key": {
+        "uuid": "704d65ae_250474e5",
+        "filename": "drivers/iio/light/ap3223.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 524,
+      "author": {
+        "id": 1000073
+      },
+      "writtenOn": "2015-10-07T15:21:20Z",
+      "side": 1,
+      "message": "nit: ap3223_exit_irq_threaded_fn seems wordy.  \"out\" is sufficient.",
+      "revId": "aab8cbc07fc6510d2e7089136e70d7076e98aaa1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1001893d_5714e4c5",
+        "filename": "drivers/iio/light/ap3223.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 529,
+      "author": {
+        "id": 1000073
+      },
+      "writtenOn": "2015-10-07T15:21:20Z",
+      "side": 1,
+      "message": "Hmm...  Usually the use of gotos simplifies code that has to release resources like locks.  But in this case, we duplicate mutex_lock here and in the error path below.  That is unfortunate.\n\nWhat if we do this instead:\nret \u003d regmap_read1;\nif (ret \u003e\u003d 0)\n  ret \u003d regmap_read 2;\nmutex_unlock();\nif (ret \u003e\u003d0 \u0026\u0026 int_stat \u0026 PMASK)\n :\n\nThis will unconditionally unlock the mutex as soon as safe and get rid of the gotos.",
+      "revId": "aab8cbc07fc6510d2e7089136e70d7076e98aaa1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1001893d_37720072",
         "filename": "drivers/iio/light/ap3223.c",
         "patchSetId": 8
@@ -30,6 +115,24 @@
       "writtenOn": "2015-10-07T09:53:27Z",
       "side": 1,
       "message": "I checked many drivers and the check is always \nif ( client-\u003eirq \u003e 0)\nSo, I printed the value of client-irq both in case of failure and success and noted that it was 0, in failure and a +ve value in success case. Hence changing it back to \u003e instead of \u003e\u003d",
+      "revId": "aab8cbc07fc6510d2e7089136e70d7076e98aaa1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "105c2963_9f3ddb8d",
+        "filename": "drivers/iio/light/ap3223.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 606,
+      "author": {
+        "id": 1000073
+      },
+      "writtenOn": "2015-10-07T15:21:20Z",
+      "side": 1,
+      "message": "Hmmm  Perhaps I was thinking of gpios, instead.  There is an is_valid_gpio() check because 0 is sometimes valid.\nI will confirm with I get back to the office.",
+      "parentUuid": "1001893d_37720072",
       "revId": "aab8cbc07fc6510d2e7089136e70d7076e98aaa1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
