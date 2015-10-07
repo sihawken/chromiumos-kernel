@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "704d65ae_82fe1e99",
+        "filename": "drivers/iio/light/ap3223.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2015-10-07T00:24:51Z",
+      "side": 1,
+      "message": "To elaborate: read_regmap() goes across the I2C bus and these transactions might be retried and/or timeout after 1 second. We never want to be hold a spinlock() that long.",
+      "parentUuid": "b0435d80_21ae280a",
+      "revId": "b24de48c21aa3e78fb6674ac4f2a2e650da0fe3b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "90673931_3b72df71",
         "filename": "drivers/iio/light/ap3223.c",
         "patchSetId": 4
