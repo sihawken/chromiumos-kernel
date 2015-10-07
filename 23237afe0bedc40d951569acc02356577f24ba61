@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "90673931_4a47ffe3",
+        "filename": "drivers/hid/i2c-hid/i2c-hid.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1133,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2015-10-07T22:38:49Z",
+      "side": 1,
+      "message": "This may cause communication with hardware, you need to push it into first runtime resume as well.",
+      "range": {
+        "startLine": 1130,
+        "startChar": 0,
+        "endLine": 1133,
+        "endChar": 2
+      },
+      "revId": "23237afe0bedc40d951569acc02356577f24ba61",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
