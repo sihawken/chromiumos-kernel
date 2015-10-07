@@ -262,6 +262,24 @@
       "revId": "aab8cbc07fc6510d2e7089136e70d7076e98aaa1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5061411e_4da39df3",
+        "filename": "drivers/iio/light/ap3223.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 606,
+      "author": {
+        "id": 1000073
+      },
+      "writtenOn": "2015-10-07T20:31:07Z",
+      "side": 1,
+      "message": "I see this in drivers/i2c/i2c-core.c:\n                if (irq \u003c 0)\n                        irq \u003d 0;\nSo it looks that at least for I2C irqs, 0 is invalid.",
+      "parentUuid": "90673931_64cf94e0",
+      "revId": "aab8cbc07fc6510d2e7089136e70d7076e98aaa1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
