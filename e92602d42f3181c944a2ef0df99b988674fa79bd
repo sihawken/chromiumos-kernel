@@ -55,6 +55,24 @@
     },
     {
       "key": {
+        "uuid": "5061411e_d91e5329",
+        "filename": "drivers/iio/light/ap3223.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1127930
+      },
+      "writtenOn": "2015-10-07T06:50:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5061411e_f65fde4c",
+      "revId": "e92602d42f3181c944a2ef0df99b988674fa79bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "cb6900e6_206c50c8",
         "filename": "drivers/iio/light/ap3223.c",
         "patchSetId": 2
@@ -120,6 +138,24 @@
       "side": 1,
       "message": "Please use event_enabled.  This is what it truly represents.\nNote that you disable interrupts in ap3223_irq() without clearing int_enabled.",
       "parentUuid": "cb6900e6_abd121db",
+      "revId": "e92602d42f3181c944a2ef0df99b988674fa79bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b0435d80_2747588c",
+        "filename": "drivers/iio/light/ap3223.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1127930
+      },
+      "writtenOn": "2015-10-07T06:50:04Z",
+      "side": 1,
+      "message": "Name changed to event_enabled. Also ap3223_irq doesn\u0027t disable and enable the irq anymore. So modifying the flag is not necessary anymore.",
+      "parentUuid": "d00a915c_75b0001f",
       "revId": "e92602d42f3181c944a2ef0df99b988674fa79bd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -214,6 +250,24 @@
     },
     {
       "key": {
+        "uuid": "90673931_c9d84102",
+        "filename": "drivers/iio/light/ap3223.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 466,
+      "author": {
+        "id": 1127930
+      },
+      "writtenOn": "2015-10-07T06:50:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "105c2963_59cfe3df",
+      "revId": "e92602d42f3181c944a2ef0df99b988674fa79bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8b92a812_b17f486b",
         "filename": "drivers/iio/light/ap3223.c",
         "patchSetId": 2
@@ -249,6 +303,24 @@
     },
     {
       "key": {
+        "uuid": "90673931_a9d505ca",
+        "filename": "drivers/iio/light/ap3223.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 511,
+      "author": {
+        "id": 1127930
+      },
+      "writtenOn": "2015-10-07T06:50:04Z",
+      "side": 1,
+      "message": "Moved this in to threaded IRQ handler protected with mutex.",
+      "parentUuid": "b0435d80_41f414bd",
+      "revId": "e92602d42f3181c944a2ef0df99b988674fa79bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "704d65ae_df7d9f72",
         "filename": "drivers/iio/light/ap3223.c",
         "patchSetId": 2
@@ -260,6 +332,24 @@
       "writtenOn": "2015-10-06T23:00:50Z",
       "side": 1,
       "message": "Both get_instat() and get_object() read the same volatile register.  I recommend we regmap_read() it once and use the result twice.",
+      "revId": "e92602d42f3181c944a2ef0df99b988674fa79bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d00a915c_b8b37d78",
+        "filename": "drivers/iio/light/ap3223.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 513,
+      "author": {
+        "id": 1127930
+      },
+      "writtenOn": "2015-10-07T06:50:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "704d65ae_df7d9f72",
       "revId": "e92602d42f3181c944a2ef0df99b988674fa79bd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -283,6 +373,24 @@
     },
     {
       "key": {
+        "uuid": "704d65ae_8573c8da",
+        "filename": "drivers/iio/light/ap3223.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 515,
+      "author": {
+        "id": 1127930
+      },
+      "writtenOn": "2015-10-07T06:50:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "504861a0_5e16b15f",
+      "revId": "e92602d42f3181c944a2ef0df99b988674fa79bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "90673931_98d5f9ca",
         "filename": "drivers/iio/light/ap3223.c",
         "patchSetId": 2
@@ -294,6 +402,24 @@
       "writtenOn": "2015-10-06T23:00:50Z",
       "side": 1,
       "message": "get_object() rereads the intstat register.",
+      "revId": "e92602d42f3181c944a2ef0df99b988674fa79bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5061411e_07f226cb",
+        "filename": "drivers/iio/light/ap3223.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 516,
+      "author": {
+        "id": 1127930
+      },
+      "writtenOn": "2015-10-07T06:50:04Z",
+      "side": 1,
+      "message": "Replaced with a single regmap_read and reusing the result.",
+      "parentUuid": "90673931_98d5f9ca",
       "revId": "e92602d42f3181c944a2ef0df99b988674fa79bd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -317,6 +443,24 @@
     },
     {
       "key": {
+        "uuid": "504861a0_e4073053",
+        "filename": "drivers/iio/light/ap3223.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 520,
+      "author": {
+        "id": 1127930
+      },
+      "writtenOn": "2015-10-07T06:50:04Z",
+      "side": 1,
+      "message": "Changed the function name to reflect what its actually doing. Also commented the code appropriately.\n\nNow that this is done inside the threaded handler and also protected by a mutex (the same used by read_raw), there shouldn\u0027t be any race condition.",
+      "parentUuid": "30592d74_3d15bbc5",
+      "revId": "e92602d42f3181c944a2ef0df99b988674fa79bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "90673931_f896adba",
         "filename": "drivers/iio/light/ap3223.c",
         "patchSetId": 2
@@ -328,6 +472,24 @@
       "writtenOn": "2015-10-06T23:00:50Z",
       "side": 1,
       "message": "It would be nice to know what these case values mean.  If you set int_stat \u003d regmap_read(), you could use the AP3223_REG_SYS_INT_OBJ_MASK here.",
+      "revId": "e92602d42f3181c944a2ef0df99b988674fa79bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b0435d80_67516045",
+        "filename": "drivers/iio/light/ap3223.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 526,
+      "author": {
+        "id": 1127930
+      },
+      "writtenOn": "2015-10-07T06:50:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "90673931_f896adba",
       "revId": "e92602d42f3181c944a2ef0df99b988674fa79bd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -404,6 +566,24 @@
     },
     {
       "key": {
+        "uuid": "30592d74_4e5b93e0",
+        "filename": "drivers/iio/light/ap3223.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 588,
+      "author": {
+        "id": 1127930
+      },
+      "writtenOn": "2015-10-07T06:50:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b0435d80_c14024f9",
+      "revId": "e92602d42f3181c944a2ef0df99b988674fa79bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5061411e_59cec38c",
         "filename": "drivers/iio/light/ap3223.c",
         "patchSetId": 2
@@ -421,6 +601,24 @@
     },
     {
       "key": {
+        "uuid": "504861a0_2447588c",
+        "filename": "drivers/iio/light/ap3223.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 590,
+      "author": {
+        "id": 1127930
+      },
+      "writtenOn": "2015-10-07T06:50:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5061411e_59cec38c",
+      "revId": "e92602d42f3181c944a2ef0df99b988674fa79bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b0435d80_414d3431",
         "filename": "drivers/iio/light/ap3223.c",
         "patchSetId": 2
@@ -432,6 +630,24 @@
       "writtenOn": "2015-10-06T23:00:50Z",
       "side": 1,
       "message": "\u003e\u003d since 0 can be a valid irq.",
+      "revId": "e92602d42f3181c944a2ef0df99b988674fa79bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b0435d80_a7524846",
+        "filename": "drivers/iio/light/ap3223.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 606,
+      "author": {
+        "id": 1127930
+      },
+      "writtenOn": "2015-10-07T06:50:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b0435d80_414d3431",
       "revId": "e92602d42f3181c944a2ef0df99b988674fa79bd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
