@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "90673931_af522546",
+        "filename": "drivers/iio/light/ap3223.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1127930
+      },
+      "writtenOn": "2015-10-07T19:14:36Z",
+      "side": 1,
+      "message": "Renamed to ap3223_mutex",
+      "parentUuid": "105c2963_42c088b2",
+      "revId": "af8f5dbe1be74be7891373f15ad4390bd7fe932f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d03c51f4_d34bd440",
         "filename": "drivers/iio/light/ap3223.c",
         "patchSetId": 9
@@ -36,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "105c2963_8228e024",
+        "filename": "drivers/iio/light/ap3223.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1127930
+      },
+      "writtenOn": "2015-10-07T19:14:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d03c51f4_d34bd440",
+      "revId": "af8f5dbe1be74be7891373f15ad4390bd7fe932f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5061411e_ed070953",
         "filename": "drivers/iio/light/ap3223.c",
         "patchSetId": 9
@@ -47,6 +83,24 @@
       "writtenOn": "2015-10-07T19:01:22Z",
       "side": 1,
       "message": "\u0027\u0026\u0027 is not correct. the symbol is treated as an address which the linker will resolve.\n\nSee example here:\n    http://lxr.free-electrons.com/source/drivers/hid/i2c-hid/i2c-hid.c#L793\n\nReading docs isn\u0027t as good as the examples:\n   https://www.kernel.org/doc/htmldocs/kernel-api/API-request-threaded-irq.html",
+      "revId": "af8f5dbe1be74be7891373f15ad4390bd7fe932f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "30592d74_b461e03f",
+        "filename": "drivers/iio/light/ap3223.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 603,
+      "author": {
+        "id": 1127930
+      },
+      "writtenOn": "2015-10-07T19:14:36Z",
+      "side": 1,
+      "message": "Agreed and changed. There are many drivers still using it with \u0026.",
+      "parentUuid": "5061411e_ed070953",
       "revId": "af8f5dbe1be74be7891373f15ad4390bd7fe932f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
