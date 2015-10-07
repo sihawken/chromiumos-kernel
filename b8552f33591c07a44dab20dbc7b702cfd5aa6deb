@@ -19,6 +19,23 @@
     },
     {
       "key": {
+        "uuid": "30592d74_4ec0b3b2",
+        "filename": "drivers/iio/light/ap3223.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 525,
+      "author": {
+        "id": 1000073
+      },
+      "writtenOn": "2015-10-07T06:55:46Z",
+      "side": 1,
+      "message": "It looks a little dangerous to only clear interrupts if a particular flag is set.  Although it should not happen, what if only the INT_AMASK flag is set?  That would cause an IRQ storm: the irq fires, during which the irq is masked.  But the handler does not clear the irq in the device and returns IRQ_HANDLED to unmask the irq.\n\nSafer would be to clear the device irq as soon as reasonable, like right after reading INTSTATUS.\n\nThen, we can mutex_unlock since the rest of the code does not touch the data object.",
+      "revId": "b8552f33591c07a44dab20dbc7b702cfd5aa6deb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "90673931_09d359e4",
         "filename": "drivers/iio/light/ap3223.c",
         "patchSetId": 6
@@ -47,6 +64,40 @@
       "writtenOn": "2015-10-07T06:40:45Z",
       "side": 1,
       "message": "I think this unlock can be moved way up, to after the clear_irq.",
+      "revId": "b8552f33591c07a44dab20dbc7b702cfd5aa6deb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d03c51f4_c86cc3f8",
+        "filename": "drivers/iio/light/ap3223.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 591,
+      "author": {
+        "id": 1000073
+      },
+      "writtenOn": "2015-10-07T06:55:46Z",
+      "side": 1,
+      "message": "Perfect.  Thanks!",
+      "revId": "b8552f33591c07a44dab20dbc7b702cfd5aa6deb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b0435d80_2730f826",
+        "filename": "drivers/iio/light/ap3223.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 659,
+      "author": {
+        "id": 1000073
+      },
+      "writtenOn": "2015-10-07T06:55:46Z",
+      "side": 1,
+      "message": "Hmm...  Maybe that is one reason to use data-\u003eirq.\nWe do not usually touch the client fields too much.\nI will take a look at other drivers tomorrow to see if this is appropriate.",
       "revId": "b8552f33591c07a44dab20dbc7b702cfd5aa6deb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
