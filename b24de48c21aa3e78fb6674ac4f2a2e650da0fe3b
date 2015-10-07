@@ -72,6 +72,42 @@
     },
     {
       "key": {
+        "uuid": "b0435d80_07605c0f",
+        "filename": "drivers/iio/light/ap3223.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1127930
+      },
+      "writtenOn": "2015-10-07T06:50:04Z",
+      "side": 1,
+      "message": "Removed workqueue.",
+      "parentUuid": "30592d74_836bc41f",
+      "revId": "b24de48c21aa3e78fb6674ac4f2a2e650da0fe3b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "504861a0_c455d432",
+        "filename": "drivers/iio/light/ap3223.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1127930
+      },
+      "writtenOn": "2015-10-07T06:50:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "30592d74_836bc41f",
+      "revId": "b24de48c21aa3e78fb6674ac4f2a2e650da0fe3b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1001893d_54fd026c",
         "filename": "drivers/iio/light/ap3223.c",
         "patchSetId": 4
@@ -107,6 +143,24 @@
     },
     {
       "key": {
+        "uuid": "d03c51f4_687817b5",
+        "filename": "drivers/iio/light/ap3223.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 482,
+      "author": {
+        "id": 1127930
+      },
+      "writtenOn": "2015-10-07T06:50:04Z",
+      "side": 1,
+      "message": "Replacing disable_irq_nosync() with disable_irq will end up waiting for IRQ to complete. If this function ends up being called after the actual IRQ handler finishes but before the threaded handler starts executing, we might have a deadlock because the mutex held by this function is also required by the threaded handler for completion.",
+      "parentUuid": "704d65ae_82c45e96",
+      "revId": "b24de48c21aa3e78fb6674ac4f2a2e650da0fe3b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "90673931_1b8f23fb",
         "filename": "drivers/iio/light/ap3223.c",
         "patchSetId": 4
@@ -118,6 +172,24 @@
       "writtenOn": "2015-10-06T23:17:44Z",
       "side": 1,
       "message": "Good point!\nThis is already threaded.",
+      "revId": "b24de48c21aa3e78fb6674ac4f2a2e650da0fe3b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5061411e_8717568b",
+        "filename": "drivers/iio/light/ap3223.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 499,
+      "author": {
+        "id": 1127930
+      },
+      "writtenOn": "2015-10-07T06:50:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "90673931_1b8f23fb",
       "revId": "b24de48c21aa3e78fb6674ac4f2a2e650da0fe3b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -152,6 +224,42 @@
       "writtenOn": "2015-10-06T23:47:26Z",
       "side": 1,
       "message": "the interrupt handler does not need to disable the IRQ it\u0027s servicing. Please memove this and the enable_irq() at the bottom of this IRQ handler.",
+      "revId": "b24de48c21aa3e78fb6674ac4f2a2e650da0fe3b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b0435d80_e75c505b",
+        "filename": "drivers/iio/light/ap3223.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 508,
+      "author": {
+        "id": 1127930
+      },
+      "writtenOn": "2015-10-07T06:50:04Z",
+      "side": 1,
+      "message": "The interrupt remains disabled until the threaded handler completes.",
+      "parentUuid": "30592d74_00f20acb",
+      "revId": "b24de48c21aa3e78fb6674ac4f2a2e650da0fe3b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "704d65ae_e508cc3c",
+        "filename": "drivers/iio/light/ap3223.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 508,
+      "author": {
+        "id": 1127930
+      },
+      "writtenOn": "2015-10-07T06:50:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d00a915c_75fe409c",
       "revId": "b24de48c21aa3e78fb6674ac4f2a2e650da0fe3b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -193,6 +301,24 @@
     },
     {
       "key": {
+        "uuid": "d00a915c_98b0396d",
+        "filename": "drivers/iio/light/ap3223.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 510,
+      "author": {
+        "id": 1127930
+      },
+      "writtenOn": "2015-10-07T06:50:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1001893d_577864b4",
+      "revId": "b24de48c21aa3e78fb6674ac4f2a2e650da0fe3b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "504861a0_de93e1c8",
         "filename": "drivers/iio/light/ap3223.c",
         "patchSetId": 4
@@ -221,6 +347,24 @@
       "writtenOn": "2015-10-06T23:47:26Z",
       "side": 1,
       "message": "instead of \"enable_irq\", release the spinlock here.",
+      "revId": "b24de48c21aa3e78fb6674ac4f2a2e650da0fe3b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b0435d80_472b84ba",
+        "filename": "drivers/iio/light/ap3223.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 539,
+      "author": {
+        "id": 1127930
+      },
+      "writtenOn": "2015-10-07T06:50:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d03c51f4_c2314492",
       "revId": "b24de48c21aa3e78fb6674ac4f2a2e650da0fe3b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
