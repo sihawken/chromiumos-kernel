@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "105c2963_c29db831",
+        "filename": "drivers/iio/light/ap3223.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 370,
+      "author": {
+        "id": 1127930
+      },
+      "writtenOn": "2015-10-07T18:23:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5061411e_67e4bac0",
+      "revId": "aab8cbc07fc6510d2e7089136e70d7076e98aaa1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d03c51f4_48d6f3b2",
         "filename": "drivers/iio/light/ap3223.c",
         "patchSetId": 8
@@ -30,6 +48,24 @@
       "writtenOn": "2015-10-07T15:21:20Z",
       "side": 1,
       "message": "if *val \u003c 0, how do we return the error?\nShould probably use ret.",
+      "revId": "aab8cbc07fc6510d2e7089136e70d7076e98aaa1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "105c2963_a29a4435",
+        "filename": "drivers/iio/light/ap3223.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 418,
+      "author": {
+        "id": 1127930
+      },
+      "writtenOn": "2015-10-07T18:23:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d03c51f4_48d6f3b2",
       "revId": "aab8cbc07fc6510d2e7089136e70d7076e98aaa1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "1001893d_1a23a14b",
+        "filename": "drivers/iio/light/ap3223.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 486,
+      "author": {
+        "id": 1127930
+      },
+      "writtenOn": "2015-10-07T18:23:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "90673931_c917a110",
+      "revId": "aab8cbc07fc6510d2e7089136e70d7076e98aaa1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "704d65ae_05d338e4",
         "filename": "drivers/iio/light/ap3223.c",
         "patchSetId": 8
@@ -64,6 +118,24 @@
       "writtenOn": "2015-10-07T09:53:27Z",
       "side": 1,
       "message": "In case the interrupt is not registered, then we can\u0027t really support enabling and disabling of the events. Hence the error.",
+      "revId": "aab8cbc07fc6510d2e7089136e70d7076e98aaa1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "504861a0_0fd355e4",
+        "filename": "drivers/iio/light/ap3223.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 489,
+      "author": {
+        "id": 1127930
+      },
+      "writtenOn": "2015-10-07T18:23:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "704d65ae_05d338e4",
       "revId": "aab8cbc07fc6510d2e7089136e70d7076e98aaa1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -87,6 +159,24 @@
     },
     {
       "key": {
+        "uuid": "504861a0_4f8a7deb",
+        "filename": "drivers/iio/light/ap3223.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 524,
+      "author": {
+        "id": 1127930
+      },
+      "writtenOn": "2015-10-07T18:23:59Z",
+      "side": 1,
+      "message": "made it ap3223_exit_irq",
+      "parentUuid": "704d65ae_250474e5",
+      "revId": "aab8cbc07fc6510d2e7089136e70d7076e98aaa1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1001893d_5714e4c5",
         "filename": "drivers/iio/light/ap3223.c",
         "patchSetId": 8
@@ -98,6 +188,24 @@
       "writtenOn": "2015-10-07T15:21:20Z",
       "side": 1,
       "message": "Hmm...  Usually the use of gotos simplifies code that has to release resources like locks.  But in this case, we duplicate mutex_lock here and in the error path below.  That is unfortunate.\n\nWhat if we do this instead:\nret \u003d regmap_read1;\nif (ret \u003e\u003d 0)\n  ret \u003d regmap_read 2;\nmutex_unlock();\nif (ret \u003e\u003d0 \u0026\u0026 int_stat \u0026 PMASK)\n :\n\nThis will unconditionally unlock the mutex as soon as safe and get rid of the gotos.",
+      "revId": "aab8cbc07fc6510d2e7089136e70d7076e98aaa1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b0435d80_52e504be",
+        "filename": "drivers/iio/light/ap3223.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 529,
+      "author": {
+        "id": 1127930
+      },
+      "writtenOn": "2015-10-07T18:23:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1001893d_5714e4c5",
       "revId": "aab8cbc07fc6510d2e7089136e70d7076e98aaa1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -133,6 +241,24 @@
       "side": 1,
       "message": "Hmmm  Perhaps I was thinking of gpios, instead.  There is an is_valid_gpio() check because 0 is sometimes valid.\nI will confirm with I get back to the office.",
       "parentUuid": "1001893d_37720072",
+      "revId": "aab8cbc07fc6510d2e7089136e70d7076e98aaa1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "90673931_64cf94e0",
+        "filename": "drivers/iio/light/ap3223.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 606,
+      "author": {
+        "id": 1127930
+      },
+      "writtenOn": "2015-10-07T18:23:59Z",
+      "side": 1,
+      "message": "I will resubmit another CL with other changes, but will wait for you to comment on this again.",
+      "parentUuid": "105c2963_9f3ddb8d",
       "revId": "aab8cbc07fc6510d2e7089136e70d7076e98aaa1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
