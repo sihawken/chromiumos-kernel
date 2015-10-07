@@ -54,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "30592d74_836bc41f",
+        "filename": "drivers/iio/light/ap3223.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1000073
+      },
+      "writtenOn": "2015-10-07T03:02:11Z",
+      "side": 1,
+      "message": "No, you mentioned earlier that we are actually already using a threaded interrupt handler.  So the work queue is unnecessary.",
+      "parentUuid": "90673931_3b72df71",
+      "revId": "b24de48c21aa3e78fb6674ac4f2a2e650da0fe3b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1001893d_54fd026c",
         "filename": "drivers/iio/light/ap3223.c",
         "patchSetId": 4
@@ -65,6 +83,24 @@
       "writtenOn": "2015-10-06T23:47:26Z",
       "side": 1,
       "message": "I think this should just be \"disable_irq()\". process context should not be racing with interrupts once it thinks interrupts are disabled.",
+      "revId": "b24de48c21aa3e78fb6674ac4f2a2e650da0fe3b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "704d65ae_82c45e96",
+        "filename": "drivers/iio/light/ap3223.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 482,
+      "author": {
+        "id": 1000073
+      },
+      "writtenOn": "2015-10-07T03:02:11Z",
+      "side": 1,
+      "message": "You might be right.  What is the difference?",
+      "parentUuid": "1001893d_54fd026c",
       "revId": "b24de48c21aa3e78fb6674ac4f2a2e650da0fe3b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -133,6 +169,24 @@
       "writtenOn": "2015-10-06T23:47:26Z",
       "side": 1,
       "message": "I think the above needs to be protected with spin_lock(\u0026data-\u003elock);\n\nDisabling interrupts prevents a deadlock/race on the SAME CPU.\nAcquiring a lock prevents races BETWEEN CPUS.",
+      "revId": "b24de48c21aa3e78fb6674ac4f2a2e650da0fe3b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1001893d_577864b4",
+        "filename": "drivers/iio/light/ap3223.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 510,
+      "author": {
+        "id": 1000073
+      },
+      "writtenOn": "2015-10-07T03:02:11Z",
+      "side": 1,
+      "message": "Agreed, though it should be a mutex_lock.\nAnd as I mentioned in patch set 2, this can be reworked to read the INTSTAT register just once and to more clearly check the PINT field.",
+      "parentUuid": "30592d74_e0071653",
       "revId": "b24de48c21aa3e78fb6674ac4f2a2e650da0fe3b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
