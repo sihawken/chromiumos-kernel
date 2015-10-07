@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "704d65ae_65fddc6c",
+        "filename": "drivers/iio/light/ap3223.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 489,
+      "author": {
+        "id": 1127930
+      },
+      "writtenOn": "2015-10-07T06:50:04Z",
+      "side": 1,
+      "message": "Since enable/disable _irq function calls can be nested, preventing the userspace from calling disable/enable more than once.",
+      "revId": "adc6953d9e4074a1bd214f1bc8b52f037a85612f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5061411e_e7ee0ae3",
+        "filename": "drivers/iio/light/ap3223.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 493,
+      "author": {
+        "id": 1127930
+      },
+      "writtenOn": "2015-10-07T06:50:04Z",
+      "side": 1,
+      "message": "Replacing disable_irq_nosync() with disable_irq will end up waiting for IRQ to complete. If this function ends up being called after the actual IRQ handler finishes but before the threaded handler starts executing, we might have a deadlock because the mutex held by this function is also required by the threaded handler for completion.",
+      "revId": "adc6953d9e4074a1bd214f1bc8b52f037a85612f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b0435d80_874c6cad",
+        "filename": "drivers/iio/light/ap3223.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 524,
+      "author": {
+        "id": 1127930
+      },
+      "writtenOn": "2015-10-07T06:50:04Z",
+      "side": 1,
+      "message": "Changed the function name to reflect what its actually doing. Also commented the code appropriately.\n\nNow that this is done inside the threaded handler and also protected by a mutex (the same used by read_raw), there shouldn\u0027t be any race condition.",
+      "revId": "adc6953d9e4074a1bd214f1bc8b52f037a85612f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
