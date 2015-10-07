@@ -280,6 +280,24 @@
       "revId": "aab8cbc07fc6510d2e7089136e70d7076e98aaa1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1001893d_65fb2eea",
+        "filename": "drivers/iio/light/ap3223.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 606,
+      "author": {
+        "id": 1127930
+      },
+      "writtenOn": "2015-10-07T20:50:26Z",
+      "side": 1,
+      "message": "Thanks for confirming.",
+      "parentUuid": "5061411e_4da39df3",
+      "revId": "aab8cbc07fc6510d2e7089136e70d7076e98aaa1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
