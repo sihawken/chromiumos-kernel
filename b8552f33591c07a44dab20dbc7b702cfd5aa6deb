@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1001893d_f70cf809",
+        "filename": "drivers/iio/light/ap3223.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1000073
+      },
+      "writtenOn": "2015-10-07T06:40:45Z",
+      "side": 1,
+      "message": "This seems unnecessary.\nWe already have AP3223_REG_SYS_INT_OBJ_MASK defined as 0x10.",
+      "revId": "b8552f33591c07a44dab20dbc7b702cfd5aa6deb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "90673931_09d359e4",
+        "filename": "drivers/iio/light/ap3223.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 529,
+      "author": {
+        "id": 1000073
+      },
+      "writtenOn": "2015-10-07T06:40:45Z",
+      "side": 1,
+      "message": "I dislike having to define AP3223_CLOSE_PROXIMITY and AP3223_FAR_PROXIMITY for these case statements.\nI think we can replace the switch with cleaner code: \"if (int_stat \u0026 AP3223_REG_SYS_INT_OBJ_MASK) ev_dir \u003d IIO_EV_DIR_FALLING; else ev_dir \u003d IIO_EV_DIR_RISING;\"\nOr \"ev_dir \u003d (int_stat \u0026 AP3223_REG_SYS_INT_OBJ_MASK) ? IIO_EV_DIR_FALLING : IIO_EV_DIR_RISING;\"",
+      "revId": "b8552f33591c07a44dab20dbc7b702cfd5aa6deb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b0435d80_c755d432",
+        "filename": "drivers/iio/light/ap3223.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 545,
+      "author": {
+        "id": 1000073
+      },
+      "writtenOn": "2015-10-07T06:40:45Z",
+      "side": 1,
+      "message": "I think this unlock can be moved way up, to after the clear_irq.",
+      "revId": "b8552f33591c07a44dab20dbc7b702cfd5aa6deb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
