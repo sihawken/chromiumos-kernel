@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "105c2963_42c088b2",
+        "filename": "drivers/iio/light/ap3223.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2015-10-07T19:01:22Z",
+      "side": 1,
+      "message": "Since this isn\u0027t a spin lock, can this be renamed \"ap_mutex\" or something?",
+      "revId": "af8f5dbe1be74be7891373f15ad4390bd7fe932f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d03c51f4_d34bd440",
+        "filename": "drivers/iio/light/ap3223.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2015-10-07T19:01:22Z",
+      "side": 1,
+      "message": "I want to move this field to the bottom of the struct so any padding in the struct is at the end. The compiler has to align the next pointer (*client) inside this struct.",
+      "revId": "af8f5dbe1be74be7891373f15ad4390bd7fe932f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5061411e_ed070953",
+        "filename": "drivers/iio/light/ap3223.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 603,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2015-10-07T19:01:22Z",
+      "side": 1,
+      "message": "\u0027\u0026\u0027 is not correct. the symbol is treated as an address which the linker will resolve.\n\nSee example here:\n    http://lxr.free-electrons.com/source/drivers/hid/i2c-hid/i2c-hid.c#L793\n\nReading docs isn\u0027t as good as the examples:\n   https://www.kernel.org/doc/htmldocs/kernel-api/API-request-threaded-irq.html",
+      "revId": "af8f5dbe1be74be7891373f15ad4390bd7fe932f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
