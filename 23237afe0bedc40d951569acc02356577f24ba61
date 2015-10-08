@@ -22,6 +22,30 @@
       "revId": "23237afe0bedc40d951569acc02356577f24ba61",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "704d65ae_03832d41",
+        "filename": "drivers/hid/i2c-hid/i2c-hid.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1133,
+      "author": {
+        "id": 1000298
+      },
+      "writtenOn": "2015-10-08T18:50:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "90673931_4a47ffe3",
+      "range": {
+        "startLine": 1130,
+        "startChar": 0,
+        "endLine": 1133,
+        "endChar": 2
+      },
+      "revId": "23237afe0bedc40d951569acc02356577f24ba61",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
