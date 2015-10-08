@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1001893d_3aa820cc",
+        "filename": "drivers/gpu/drm/nouveau/nouveau_fence.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1133259
+      },
+      "writtenOn": "2015-10-08T21:35:38Z",
+      "side": 1,
+      "message": "Do we need to acquire fctx-\u003elock to do this?",
+      "range": {
+        "startLine": 121,
+        "startChar": 9,
+        "endLine": 121,
+        "endChar": 36
+      },
+      "revId": "07e8df03b767d25cda801cdb57b7678ccc389106",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
