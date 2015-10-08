@@ -74,6 +74,9 @@ struct mtk_mfg_base {
 
 	u32 curr_freq; /* kHz */
 	u32 curr_volt; /* uV  */
+#if defined(PVR_DVFS) && defined(CONFIG_DEVFREQ_THERMAL)
+	struct thermal_zone_device *tz;
+#endif
 #if !defined(PVR_DVFS)
 	/* for dvfs control*/
 	bool dvfs_enable;

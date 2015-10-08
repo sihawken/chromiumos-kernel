@@ -11,17 +11,20 @@
 * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
 * GNU General Public License for more details.
 */
-#include <linux/delay.h>
-#include <linux/mutex.h>
 #include <linux/clk.h>
+#include <linux/delay.h>
 #include <linux/io.h>
-#include <linux/platform_device.h>
+#include <linux/mutex.h>
 #include <linux/of.h>
 #include <linux/of_irq.h>
 #include <linux/of_address.h>
+#include <linux/platform_device.h>
+#include <linux/pm_runtime.h>
+#if defined(PVR_DVFS) && defined(CONFIG_DEVFREQ_THERMAL)
+#include <linux/thermal.h>
+#endif
 #include <linux/regulator/consumer.h>
 #include <linux/version.h>
-#include <linux/pm_runtime.h>
 
 #include "mt8173_mfgsys.h"
 #include "mt8173_mfgdvfs.h"
@@ -385,6 +388,13 @@ int MTKMFGBaseInit(struct platform_device *pdev)
 	mutex_init(&mfg_base->set_power_state);
 
 	mtk_mfg_prepare_clock(mfg_base);
+#if defined(PVR_DVFS) && defined(CONFIG_DEVFREQ_THERMAL)
+	mfg_base->tz = thermal_zone_get_zone_by_name("cpu_thermal");
+	if (IS_ERR(mfg_base->tz)) {
+		pr_err("Failed to cpu_thermal zone\n");
+		mfg_base->tz = NULL;
+	}
+#endif
 #if !defined(PVR_DVFS) && !defined(MTK_MFG_DVFS)
 	mtk_mfg_gpu_dvfs_init(mfg_base);
 #endif
