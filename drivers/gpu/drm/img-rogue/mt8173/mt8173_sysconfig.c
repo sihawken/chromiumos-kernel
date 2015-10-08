@@ -55,6 +55,9 @@ CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 #include <linux/of_address.h>
 #include <linux/of_irq.h>
 #include <linux/platform_device.h>
+#if defined(CONFIG_DEVFREQ_THERMAL)
+#include <linux/thermal.h>
+#endif
 #endif
 
 #define RGX_CR_ISP_GRIDOFFSET                             (0x0FA0U)
@@ -115,6 +118,7 @@ void UMAPhysHeapDevPAddrToCpuPAddr(IMG_HANDLE hPrivData,
 
 #if defined(PVR_DVFS)
 #if defined(CONFIG_DEVFREQ_THERMAL)
+#define FALLBACK_STATIC_TEMPERATURE 65000
 static IMG_UINT32 GetStaticPower(IMG_UINT32 voltage, IMG_INT32 temperature)
 {
 	#define	NUM_RANGE 5
@@ -127,9 +131,23 @@ static IMG_UINT32 GetStaticPower(IMG_UINT32 voltage, IMG_INT32 temperature)
 	int low_idx = 0, high_idx = NUM_RANGE - 1;
 	int i;
 
-	if (voltage < 1000000)
+	if (temperature == INT_MAX) {
+		struct mtk_mfg_base *mfg_base = gsDevices[0].hSysData;
+		int temper = FALLBACK_STATIC_TEMPERATURE;
+
+		if (mfg_base && mfg_base->tz) {
+			struct thermal_zone_device *tz = mfg_base->tz;
+			if (tz->ops->get_temp(tz, &temper))
+				pr_err("Failed to read temperature\n");
+		}
+
+		do_div(temper, 1000);
+		temperature = temper;
+	}
+
+	if (voltage < 1000)
 		lookup = &lookup_table_0p_9v[0];
-	else if (voltage > 1100000)
+	else if (voltage > 1100)
 		lookup = &lookup_table_1p_1v[0];
 
 	for (i = 0; i < NUM_RANGE; i++)	{
@@ -150,8 +168,8 @@ static IMG_UINT32 GetStaticPower(IMG_UINT32 voltage, IMG_INT32 temperature)
 		power += lookup[low_idx];
 	}
 
-	PVR_TRACE(("voltage = %d, T = %d, power = %d [%d, %d]\n",
-		  voltage, temperature, power, low_idx, high_idx));
+	/*convert to mw*/
+	do_div(power, 1000);
 
 	return power;
 	#undef NUM_RANGE

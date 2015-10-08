@@ -401,55 +401,65 @@ PVRSRV_ERROR DeinitPowerActor(void)
 static IMG_INT32 GetTargetFreq(struct devfreq *df, unsigned long *freq)
 {
 	IMG_DVFS_GOVERNOR_CFG		*psDVFSGovernorCfg = &gpsDeviceNode->psDevConfig->sDVFS.sDVFSGovernorCfg;
-	IMG_DVFS_DEVICE			*psDVFSDevice = &gpsDeviceNode->psDevConfig->sDVFS.sDVFSDevice;
 	IMG_INT32			err;
 	IMG_UINT64			ui64a, ui64b, ui64max = df->max_freq;
 	IMG_UINT32			ui32Remainder, dfso_upthreshold = psDVFSGovernorCfg->ui32UpThreshold;
 	IMG_UINT32			dfso_downdifferential = psDVFSGovernorCfg->ui32DownDifferential;
-	struct devfreq_dev_status	stat;
+	struct devfreq_dev_status	*stat;
 #if defined(PVR_POWER_ACTOR)
+	IMG_DVFS_DEVICE			*psDVFSDevice = &gpsDeviceNode->psDevConfig->sDVFS.sDVFSDevice;
+	struct devfreq_dev_status	stat_rec;
 	IMG_UINT32			ui32Energy;
 	PVRSRV_ERROR			eError;
 	/* Filled by devfreq device */
-	stat.private_data = &ui32Energy;
+	stat = &stat_rec;
+	stat->private_data = &ui32Energy;
 #endif
 
-	err = psDVFSDevice->psDevFreq->profile->get_dev_status(psDVFSDevice->psDevFreq->dev.parent, &stat);
+#if !defined(PVR_POWER_ACTOR)
+	err = devfreq_update_stats(df);
 	if (err)
 	{
 		return 0;
 	}
-
+	stat = &df->last_status;
+#else
+	err = psDVFSDevice->psDevFreq->profile->get_dev_status(psDVFSDevice->psDevFreq->dev.parent, stat);
+	if (err)
+	{
+		return 0;
+	}
+#endif
 	/* Assume MAX if it is going to be divided by zero */
-	if (stat.total_time == 0) {
+	if (stat->total_time == 0) {
 		*freq = ui64max;
 		goto EnvelopeCheck;
 	}
 
 	/* Prevent overflow */
-	if (stat.busy_time >= (DVFS_MAX_TIME) || stat.total_time >= (DVFS_MAX_TIME)) {
-		stat.busy_time >>= DVFS_OVERFLOW_SHIFT;
-		stat.total_time >>= DVFS_OVERFLOW_SHIFT;
+	if (stat->busy_time >= (DVFS_MAX_TIME) || stat->total_time >= (DVFS_MAX_TIME)) {
+		stat->busy_time >>= DVFS_OVERFLOW_SHIFT;
+		stat->total_time >>= DVFS_OVERFLOW_SHIFT;
 	}
 
 	/* Set MAX if it's busy enough */
-	if (stat.busy_time * 100 > stat.total_time * dfso_upthreshold)
+	if (stat->busy_time * 100 > stat->total_time * dfso_upthreshold)
 	{
 		*freq = ui64max;
 		goto EnvelopeCheck;
 	}
 
 	/* Keep the current frequency */
-	if (stat.busy_time * 100 > stat.total_time * (dfso_upthreshold - dfso_downdifferential))
+	if (stat->busy_time * 100 > stat->total_time * (dfso_upthreshold - dfso_downdifferential))
 	{
-		*freq = stat.current_frequency;
+		*freq = stat->current_frequency;
 		goto EnvelopeCheck;
 	}
 
 	/* Set the desired frequency based on the load */
-	ui64a = stat.busy_time;
-	ui64a *= stat.current_frequency;
-	ui64b = OSDivide64(ui64a, stat.total_time, &ui32Remainder);
+	ui64a = stat->busy_time;
+	ui64a *= stat->current_frequency;
+	ui64b = OSDivide64(ui64a, stat->total_time, &ui32Remainder);
 	ui64b *= 100;
 	ui64b = OSDivide64(ui64b, (dfso_upthreshold - dfso_downdifferential / 2), &ui32Remainder);
 	*freq = (unsigned long) ui64b;
