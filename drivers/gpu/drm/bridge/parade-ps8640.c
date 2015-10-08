@@ -183,6 +183,7 @@ static void ps8640_prepare(struct ps8640 *ps_bridge)
 	gpiod_set_value(ps_bridge->gpio_slp_n, 1);
 	gpiod_set_value(ps_bridge->gpio_rst_n, 0);
 	usleep_range(500, 700);
+
 	gpiod_set_value(ps_bridge->gpio_rst_n, 1);
 
 	do {
@@ -234,9 +235,6 @@ static void ps8640_disable(struct drm_bridge *bridge)
 	if (err < 0)
 		DRM_ERROR("failed to disable panel: %d\n", err);
 
-	regulator_disable(ps_bridge->pwr_1v2_supply);
-	regulator_disable(ps_bridge->pwr_3v3_supply);
-	gpiod_set_value(ps_bridge->gpio_rst_n, 0);
 	gpiod_set_value(ps_bridge->gpio_slp_n, 0);
 }
 
@@ -354,7 +352,7 @@ static int ps8640_probe(struct i2c_client *client,
 	struct device_node *np = dev->of_node;
 	struct device_node *port, *out_ep;
 	struct device_node *panel_node = NULL;
-	int i, ret;
+	int err, i, ret;
 
 	ps_bridge = devm_kzalloc(dev, sizeof(*ps_bridge), GFP_KERNEL);
 	if (!ps_bridge)
@@ -420,6 +418,23 @@ static int ps8640_probe(struct i2c_client *client,
 		return ret;
 	}
 
+	err = regulator_enable(ps_bridge->pwr_1v2_supply);
+	if (err < 0) {
+		DRM_ERROR("failed to enable pwr_1v2_supply: %d\n", err);
+		return err;
+	}
+
+	err = regulator_enable(ps_bridge->pwr_3v3_supply);
+	if (err < 0) {
+		DRM_ERROR("failed to enable pwr_3v3_supply: %d\n", err);
+		return err;
+	}
+
+	gpiod_set_value(ps_bridge->gpio_slp_n, 1);
+	gpiod_set_value(ps_bridge->gpio_rst_n, 0);
+	usleep_range(500, 700);
+	gpiod_set_value(ps_bridge->gpio_rst_n, 1);
+
 	ps_bridge->bridge.funcs = &ps8640_bridge_funcs;
 	ps_bridge->bridge.of_node = dev->of_node;
 	ret = drm_bridge_add(&ps_bridge->bridge);
@@ -441,6 +456,43 @@ static int ps8640_remove(struct i2c_client *client)
 
 	return 0;
 }
+
+#ifdef CONFIG_PM
+static int ps8640_suspend(struct device *dev)
+{
+	struct i2c_client *client = to_i2c_client(dev);
+	struct ps8640 *ps_bridge = i2c_get_clientdata(client);
+
+	regulator_disable(ps_bridge->pwr_1v2_supply);
+	regulator_disable(ps_bridge->pwr_3v3_supply);
+	DRM_INFO("ps8640 suspend success!\n");
+
+	return 0;
+}
+
+static int ps8640_resume(struct device *dev)
+{
+	struct i2c_client *client = to_i2c_client(dev);
+	struct ps8640 *ps_bridge = i2c_get_clientdata(client);
+	int err;
+
+	err = regulator_enable(ps_bridge->pwr_1v2_supply);
+	if (err < 0) {
+		DRM_ERROR("failed to enable pwr_1v2_supply: %d\n", err);
+		return err;
+	}
+
+	err = regulator_enable(ps_bridge->pwr_3v3_supply);
+	if (err < 0) {
+		DRM_ERROR("failed to enable pwr_3v3_supply: %d\n", err);
+		return err;
+	}
+	DRM_INFO("ps8640 resume success!\n");
+
+	return 0;
+}
+#endif
+SIMPLE_DEV_PM_OPS(ps8640_pm_ops, ps8640_suspend, ps8640_resume);
 
 static const struct i2c_device_id ps8640_i2c_table[] = {
 	{"parade,ps8640", 0},
