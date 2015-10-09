@@ -2614,7 +2614,7 @@ static int ath10k_pci_probe(struct pci_dev *pdev,
 		return -ENOMEM;
 	}
 
-	ath10k_dbg(ar, ATH10K_DBG_PCI, "pci probe\n");
+	ath10k_dbg(ar, ATH10K_DBG_PCI, "calling pci probe\n");
 
 	ar_pci = ath10k_pci_priv(ar);
 	ar_pci->pdev = pdev;
