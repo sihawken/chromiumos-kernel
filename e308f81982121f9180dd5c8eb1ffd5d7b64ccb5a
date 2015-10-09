@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6a149288_e48d5abf",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1001233
+      },
+      "writtenOn": "2015-10-09T20:29:18Z",
+      "side": 1,
+      "message": "Initially GFP_ATOMIC was used, but upstream we changed it to GFP_KERNEL.",
+      "revId": "e308f81982121f9180dd5c8eb1ffd5d7b64ccb5a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "aa1a0ab2_065fda02",
+        "filename": "drivers/net/wireless-3.8/brcm80211/brcmfmac/msgbuf.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1286,
+      "author": {
+        "id": 1001233
+      },
+      "writtenOn": "2015-10-09T20:29:18Z",
+      "side": 1,
+      "message": "So here you can safely change to GFP_KERNEL.",
+      "range": {
+        "startLine": 1286,
+        "startChar": 34,
+        "endLine": 1286,
+        "endChar": 35
+      },
+      "revId": "e308f81982121f9180dd5c8eb1ffd5d7b64ccb5a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
