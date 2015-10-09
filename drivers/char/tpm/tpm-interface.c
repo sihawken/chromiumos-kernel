@@ -431,8 +431,9 @@ out_recv:
 			"tpm_transmit: tpm_recv: error %zd\n", rc);
 out:
 	mutex_unlock(&chip->tpm_mutex);
-	dev_info(chip->dev, "command 0x%x (size %d) returned code 0x%x\n",
-		 ordinal, count, be32_to_cpu(*((__be32 *) (buf + 6))));
+	dev_printk(KERN_DEBUG, chip->dev,
+		   "command 0x%x (size %d) returned code 0x%x\n",
+		   ordinal, count, be32_to_cpu(*((__be32 *) (buf + 6))));
 	return rc;
 }
 
