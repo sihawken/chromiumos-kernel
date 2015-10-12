@@ -22,6 +22,30 @@
       "revId": "f4861a20279a85e19037158395e01c314840d492",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "dfb462b2_5174c6ff",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2015-10-12T23:30:33Z",
+      "side": 1,
+      "message": "Indeed - I\u0027ll cherry-pick b2b49ccbdd54.\n\nSince we already enable PM_RUNTIME in the top level base config, this shouldn\u0027t change anything in the kernel configs.",
+      "parentUuid": "bfb7aeb4_10cf2ae7",
+      "range": {
+        "startLine": 9,
+        "startChar": 13,
+        "endLine": 10,
+        "endChar": 9
+      },
+      "revId": "f4861a20279a85e19037158395e01c314840d492",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
