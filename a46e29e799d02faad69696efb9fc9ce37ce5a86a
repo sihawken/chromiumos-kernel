@@ -16,6 +16,24 @@
       "revId": "a46e29e799d02faad69696efb9fc9ce37ce5a86a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4aca6e3a_0b6b7db3",
+        "filename": "drivers/media/platform/Kconfig",
+        "patchSetId": 26
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1134114
+      },
+      "writtenOn": "2015-10-12T09:00:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2453a6cb_8384be94",
+      "revId": "a46e29e799d02faad69696efb9fc9ce37ce5a86a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
