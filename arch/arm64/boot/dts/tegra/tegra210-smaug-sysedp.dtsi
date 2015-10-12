@@ -7,6 +7,8 @@
 		update-interval = <30000>;
 		vsys-min = <3000000>;
 
+		imax-mode;
+
 		ocv-curve = <
 			100	4335000
 			97	4304000
