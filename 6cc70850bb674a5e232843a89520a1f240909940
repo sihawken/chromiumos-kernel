@@ -22,6 +22,30 @@
       "revId": "6cc70850bb674a5e232843a89520a1f240909940",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bfb7aeb4_a71cea7e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2015-10-12T16:52:37Z",
+      "side": 1,
+      "message": "Yes! I ran \"git checkout v4.2\" after clone but forgot to include that in the list of commands. I\u0027ll update the commit message to include the \"git checkout v4.2\" below. Thanks for catching this. :)",
+      "parentUuid": "bfb7aeb4_4712ce71",
+      "range": {
+        "startLine": 22,
+        "startChar": 1,
+        "endLine": 22,
+        "endChar": 79
+      },
+      "revId": "6cc70850bb674a5e232843a89520a1f240909940",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
