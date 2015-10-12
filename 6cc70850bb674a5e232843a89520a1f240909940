@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "bfb7aeb4_4712ce71",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1124994
+      },
+      "writtenOn": "2015-10-12T16:48:29Z",
+      "side": 1,
+      "message": "I assume you used the v4.2 tag here to pull 4.2 version. if so should the command include v4.2 tag ?",
+      "range": {
+        "startLine": 22,
+        "startChar": 1,
+        "endLine": 22,
+        "endChar": 79
+      },
+      "revId": "6cc70850bb674a5e232843a89520a1f240909940",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
