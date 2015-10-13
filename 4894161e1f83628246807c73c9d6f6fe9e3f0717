@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "df39c202_7a11f967",
+        "filename": "arch/arm64/boot/dts/tegra/tegra210-smaug-p1.dts",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1003000
+      },
+      "writtenOn": "2015-10-13T19:26:32Z",
+      "side": 1,
+      "message": "Do we want to restrict this to rev8? Board ids can only go from 0 to 8.",
+      "range": {
+        "startLine": 7,
+        "startChar": 28,
+        "endLine": 7,
+        "endChar": 32
+      },
+      "revId": "4894161e1f83628246807c73c9d6f6fe9e3f0717",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
