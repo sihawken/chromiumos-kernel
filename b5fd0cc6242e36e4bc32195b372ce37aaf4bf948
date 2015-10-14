@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5fa8725b_b9e3a336",
+        "filename": "drivers/gpu/drm/nouveau/nouveau_chan.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2015-10-14T07:55:19Z",
+      "side": 1,
+      "message": "why include this twice?",
+      "revId": "b5fd0cc6242e36e4bc32195b372ce37aaf4bf948",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
