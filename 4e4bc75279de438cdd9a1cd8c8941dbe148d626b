@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4aca6e3a_ae36f782",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8173.dtsi",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-10-14T11:41:47Z",
+      "side": 1,
+      "message": "Please change your git settings to not set the \u0027x\u0027 bit on source files.",
+      "revId": "4e4bc75279de438cdd9a1cd8c8941dbe148d626b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
