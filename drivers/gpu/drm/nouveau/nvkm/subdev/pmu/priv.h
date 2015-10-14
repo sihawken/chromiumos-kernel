@@ -16,6 +16,9 @@
 	_nvkm_pmu_fini(nv_object(_pmu), (s));                              \
 })
 
+/* ns */
+#define PMU_DVFS_INTERVAL (10 * 1000 * 1000)
+
 int nvkm_pmu_create_(struct nvkm_object *, struct nvkm_object *,
 			struct nvkm_oclass *, int, void **);
 
