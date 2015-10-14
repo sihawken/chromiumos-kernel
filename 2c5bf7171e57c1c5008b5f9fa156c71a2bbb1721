@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7f2b7617_af2a0548",
+        "filename": "drivers/gpu/drm/nouveau/nouveau_chan.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 539,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2015-10-14T22:28:53Z",
+      "side": 1,
+      "message": "don\u0027t we need to call nouveau_channel_del here?",
+      "revId": "2c5bf7171e57c1c5008b5f9fa156c71a2bbb1721",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
