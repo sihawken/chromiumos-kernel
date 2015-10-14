@@ -16,6 +16,24 @@
       "revId": "b5fd0cc6242e36e4bc32195b372ce37aaf4bf948",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "df39c202_80e28b85",
+        "filename": "drivers/gpu/drm/nouveau/nouveau_chan.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1133259
+      },
+      "writtenOn": "2015-10-14T21:47:32Z",
+      "side": 1,
+      "message": "Not sure... I think I initially added it to expose nouveau_gem_pushbuf_queue_kthread_fn, might become duplicated during some rebase.  Removed.",
+      "parentUuid": "5fa8725b_b9e3a336",
+      "revId": "b5fd0cc6242e36e4bc32195b372ce37aaf4bf948",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
