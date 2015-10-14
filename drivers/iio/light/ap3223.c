@@ -35,6 +35,7 @@
  * http://www.dyna-image.com/english/product/optical-sensor-detail.php?cpid=2&dpid=8#doc
  */
 
+#include <linux/delay.h>
 #include <linux/module.h>
 #include <linux/init.h>
 #include <linux/i2c.h>
@@ -65,6 +66,9 @@
 #define AP3223_PS_LOW_THD_H_INIT		0x00
 #define AP3223_PS_HIGH_THD_L_INIT		0xF4
 #define AP3223_PS_HIGH_THD_H_INIT		0x00
+
+#define AP3223_MAX_INIT_RETRIES			15
+#define AP3223_INIT_REG_WRITE_DELAY		1000
 
 struct ap3223_data {
 	struct mutex ap3223_mutex;
@@ -541,15 +545,29 @@ static irqreturn_t ap3223_irq_threaded_fn(int irq, void *ptr)
 	return IRQ_HANDLED;
 }
 
+/*
+ * Due to the bug
+ * https://code.google.com/p/chrome-os-partner/issues/detail?id=46145
+ * writing to AP3223_REG_SYS_INTCTRL fails because of a NACK. QCA is looking in
+ * to this. In the meanwhile, we have this workaround of retrying the writes at
+ * init and also delay. We will revert it once we have the actual fix from QCA.
+ */
 static int ap3223_init_reg_config(struct i2c_client *client)
 {
 	struct ap3223_data *data = iio_priv(i2c_get_clientdata(client));
-	int i;
+	int i, retry;
 
 	for (i = 0; i < ARRAY_SIZE(ap3223_initial_reg_conf); i += 2) {
-		if (regmap_write(data->regmap, ap3223_initial_reg_conf[i],
-			     ap3223_initial_reg_conf[i + 1]) < 0)
-			return -EINVAL;
+		retry = AP3223_MAX_INIT_RETRIES;
+
+		while (regmap_write(data->regmap, ap3223_initial_reg_conf[i],
+			     ap3223_initial_reg_conf[i + 1]) < 0) {
+			udelay(AP3223_INIT_REG_WRITE_DELAY);
+			retry--;
+
+			if (!retry)
+				return -EINVAL;
+		}
 	}
 
 	return 0;
