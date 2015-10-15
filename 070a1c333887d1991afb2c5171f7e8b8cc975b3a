@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "dfb462b2_6076c8c8",
+        "filename": "drivers/gpu/drm/i915/intel_csr.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 409,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2015-10-15T01:50:08Z",
+      "side": 1,
+      "message": "why turn this into DRM_INFO?",
+      "revId": "070a1c333887d1991afb2c5171f7e8b8cc975b3a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
