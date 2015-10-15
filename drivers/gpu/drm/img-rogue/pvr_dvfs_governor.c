@@ -103,9 +103,7 @@ static IMG_INT32 GetTargetFreq(struct devfreq *df, unsigned long *freq)
 #else
 	err = psDVFSDevice->psDevFreq->profile->get_dev_status(psDVFSDevice->psDevFreq->dev.parent, &stat);
 	if (err)
-	{
 		return 0;
-	}
 #endif
 
 	/* Assume MAX if it is going to be divided by zero */

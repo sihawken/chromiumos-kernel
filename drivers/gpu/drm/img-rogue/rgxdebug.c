@@ -3268,7 +3268,7 @@ void RGXDebugRequestProcess(DUMPDEBUG_PRINTF_FUNC *pfnDumpDebugPrintf,
 
 			/* Dump the IRQ info */
 			{
-				PVR_DUMPDEBUG_LOG(("RGX FW IRQ count = %d, last sampled in MISR = %d",
+				PVR_DUMPDEBUG_LOG(("RGX FW IRQ count = %d, last sampled in LISR = %d",
 				                  psDevInfo->psRGXFWIfTraceBuf->ui32InterruptCount,
 				                  g_ui32HostSampleIRQCount));
 			}
@@ -3437,8 +3437,11 @@ void RGXDebugRequestProcess(DUMPDEBUG_PRINTF_FUNC *pfnDumpDebugPrintf,
 			}
 
 			{
+#if defined(PVRSRV_ENABLE_FULL_SYNC_TRACKING) || defined(PVRSRV_ENABLE_FULL_CCB_DUMP)
+				PVR_DUMPDEBUG_LOG(("------[ Full CCB Status ]------"));
+#else
 				PVR_DUMPDEBUG_LOG(("------[ Stalled FWCtxs ]------"));
-
+#endif
 				CheckForStalledTransferCtxt(psDevInfo, pfnDumpDebugPrintf);
 				CheckForStalledRenderCtxt(psDevInfo, pfnDumpDebugPrintf);
 #if defined(RGX_FEATURE_COMPUTE)
