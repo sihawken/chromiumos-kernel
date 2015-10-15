@@ -16,6 +16,24 @@
       "revId": "41e308a16d2445da5b20d0e96eda7d5b905b60ca",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9943ea80_6dc78176",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2015-10-15T23:05:13Z",
+      "side": 1,
+      "message": "True. I just learned that last week. :)  I\u0027ll update the commit message. I updated my local \"linux tree\" last week to use:\n  git://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git\n\nUntil last week, I wasn\u0027t using kernel.org either - but rather a clone hosted on googlecode servers (I\u0027ve lost the remote reference since I deleted it). I had cut/pasted the line in the commit message from my original notes when I setup the local git repo years ago. /o\\",
+      "parentUuid": "1927faf5_305fb009",
+      "revId": "41e308a16d2445da5b20d0e96eda7d5b905b60ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
