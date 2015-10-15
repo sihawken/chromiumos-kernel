@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "996cca16_9c9ded34",
+        "filename": "drivers/regulator/max8973-regulator.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 425,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-10-15T21:41:25Z",
+      "side": 1,
+      "message": "If that\u0027s the case, maybe we should just set this bit unconditionally?  i.e. no DT property needed.",
+      "parentUuid": "9c26789b_4663f241",
+      "range": {
+        "startLine": 424,
+        "startChar": 0,
+        "endLine": 425,
+        "endChar": 44
+      },
+      "revId": "6fc4ec9b3be4903827b2beb5b96a460103d39421",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1927faf5_302cd0d0",
         "filename": "drivers/regulator/max8973-regulator.c",
         "patchSetId": 1
