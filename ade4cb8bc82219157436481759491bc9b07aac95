@@ -1,0 +1,165 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b9550e3b_e0a7187c",
+        "filename": "drivers/gpu/host1x/acm.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-10-15T23:27:54Z",
+      "side": 1,
+      "message": "nit: use ARRAY_SIZE(client-\u003eclocks) instead of this constant (here and other places HOST1X_CLOCK_INDEX_MAX is used).",
+      "range": {
+        "startLine": 99,
+        "startChar": 17,
+        "endLine": 99,
+        "endChar": 39
+      },
+      "revId": "ade4cb8bc82219157436481759491bc9b07aac95",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "39611e20_99669b52",
+        "filename": "drivers/gpu/host1x/acm.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-10-15T23:27:54Z",
+      "side": 1,
+      "message": "Since we requested the clock with devm_clk_get(), I\u0027m not sure there\u0027s a need to explicitly put.",
+      "range": {
+        "startLine": 115,
+        "startChar": 2,
+        "endLine": 115,
+        "endChar": 14
+      },
+      "revId": "ade4cb8bc82219157436481759491bc9b07aac95",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "39611e20_f9634f40",
+        "filename": "drivers/gpu/host1x/acm.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-10-15T23:27:54Z",
+      "side": 1,
+      "message": "Same as above.",
+      "range": {
+        "startLine": 130,
+        "startChar": 2,
+        "endLine": 130,
+        "endChar": 51
+      },
+      "revId": "ade4cb8bc82219157436481759491bc9b07aac95",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d952c250_414088cf",
+        "filename": "drivers/gpu/host1x/acm.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-10-15T23:27:54Z",
+      "side": 1,
+      "message": "Why void * and not struct host1x_user *?",
+      "range": {
+        "startLine": 20,
+        "startChar": 57,
+        "endLine": 20,
+        "endChar": 63
+      },
+      "revId": "ade4cb8bc82219157436481759491bc9b07aac95",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f9bdc694_d5309fcc",
+        "filename": "drivers/gpu/host1x/acm.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-10-15T23:27:54Z",
+      "side": 1,
+      "message": "This should probably have a forward declaration.",
+      "range": {
+        "startLine": 20,
+        "startChar": 27,
+        "endLine": 20,
+        "endChar": 47
+      },
+      "revId": "ade4cb8bc82219157436481759491bc9b07aac95",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "996cca16_1f4b8f45",
+        "filename": "drivers/gpu/host1x/channel.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-10-15T23:27:54Z",
+      "side": 1,
+      "message": "nit: sort alphabetically",
+      "range": {
+        "startLine": 25,
+        "startChar": 0,
+        "endLine": 25,
+        "endChar": 16
+      },
+      "revId": "ade4cb8bc82219157436481759491bc9b07aac95",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "996cca16_ff205367",
+        "filename": "include/linux/host1x.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-10-15T23:27:54Z",
+      "side": 1,
+      "message": "Instead of storing a deep-copy of the name, maybe just make this a const char *?",
+      "range": {
+        "startLine": 62,
+        "startChar": 1,
+        "endLine": 62,
+        "endChar": 19
+      },
+      "revId": "ade4cb8bc82219157436481759491bc9b07aac95",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
