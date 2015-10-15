@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "996cca16_d91ad77f",
+        "filename": "drivers/usb/dwc2/hcd.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1497,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2015-10-15T19:42:58Z",
+      "side": 1,
+      "message": "Note that later patches put a spin lock around this, too.",
+      "range": {
+        "startLine": 1494,
+        "startChar": 1,
+        "endLine": 1497,
+        "endChar": 43
+      },
+      "revId": "e038c1f94f0acad9de9d204f2d02aa2d0b6e3596",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
