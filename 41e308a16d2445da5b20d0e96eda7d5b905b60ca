@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1927faf5_305fb009",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2015-10-15T21:49:19Z",
+      "side": 1,
+      "message": "Nitpick: there hasn\u0027t been linux-2.6.git for a while now.",
+      "revId": "41e308a16d2445da5b20d0e96eda7d5b905b60ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
