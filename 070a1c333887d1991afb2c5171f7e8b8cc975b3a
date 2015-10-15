@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "9fae6a64_41add1bf",
+        "filename": "drivers/gpu/drm/i915/intel_csr.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 395,
+      "author": {
+        "id": 1120930
+      },
+      "writtenOn": "2015-10-15T02:25:27Z",
+      "side": 1,
+      "message": "Staring at the logs for some time I noticed this creates a race condition to run security/chromiumos/lsm.c#check_pinning.c first.\n\nSometimes this comes first:\n| Chromium OS LSM: init_module locked obj\u003d\"/lib/modules/3.18.0-xxx/kernel/drivers/net/tun.ko\" pid\u003d97 cmdline\u003d\"modprobe tun\"\n\nOther times this comes first:\n| Chromium OS LSM: request_firmware locked obj\u003d\"/lib/firmware/i915/skl_dmc_ver1_21.bin\" pid\u003d19 cmdline\u003d(null)\n\nThis race looks harmless... to me. Is it?",
+      "revId": "070a1c333887d1991afb2c5171f7e8b8cc975b3a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "dfb462b2_6076c8c8",
         "filename": "drivers/gpu/drm/i915/intel_csr.c",
         "patchSetId": 3
@@ -13,6 +30,24 @@
       "writtenOn": "2015-10-15T01:50:08Z",
       "side": 1,
       "message": "why turn this into DRM_INFO?",
+      "revId": "070a1c333887d1991afb2c5171f7e8b8cc975b3a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7f2b7617_ea1a2b11",
+        "filename": "drivers/gpu/drm/i915/intel_csr.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 409,
+      "author": {
+        "id": 1120930
+      },
+      "writtenOn": "2015-10-15T02:25:27Z",
+      "side": 1,
+      "message": "Since upstream i915 does not really seem ready to officially support such a \"delayed\" loading configuration soon, I think having a cheap, one-line once-off time stamp marking the exact delay is useful. (It proved useful for the race condition mentioned above.)\n\nIt\u0027s also much easier to search for a success message than the lack of a corresponding error message - a lot of the kernel boot logs are like this. It\u0027s even more useful at this moment considering some log spamming issues overrunning the dmesg ring and forcing a fallback to /var/log/messages instead, the latter spanning multiple boots.\n\nThoughts?",
+      "parentUuid": "dfb462b2_6076c8c8",
       "revId": "070a1c333887d1991afb2c5171f7e8b8cc975b3a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
