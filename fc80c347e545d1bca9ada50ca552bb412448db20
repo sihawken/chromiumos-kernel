@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f9bdc694_5584afa0",
+        "filename": "drivers/gpu/drm/tegra/drm.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 965,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-10-15T23:29:43Z",
+      "side": 1,
+      "message": "nit: unrelated change",
+      "revId": "fc80c347e545d1bca9ada50ca552bb412448db20",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f9bdc694_357fbb33",
+        "filename": "drivers/gpu/drm/tegra/drm.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1027,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-10-15T23:29:43Z",
+      "side": 1,
+      "message": "nit: blank line after the closing }",
+      "range": {
+        "startLine": 1027,
+        "startChar": 0,
+        "endLine": 1027,
+        "endChar": 1
+      },
+      "revId": "fc80c347e545d1bca9ada50ca552bb412448db20",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
