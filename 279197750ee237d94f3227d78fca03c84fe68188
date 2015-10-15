@@ -16,6 +16,24 @@
       "revId": "279197750ee237d94f3227d78fca03c84fe68188",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9943ea80_92d14c8a",
+        "filename": "include/wireless-4.2/net/net_namespace.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 238,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2015-10-15T22:29:41Z",
+      "side": 1,
+      "message": "I added for two reasons:\n1) the ifdefs to clearly mark the changes so anyone looking at the code in the future knows why and what the original was without having to dig through git blame/log output.\n\n2) I was thinking not all changes will be needed for chromeos-3.18 (this one will) and marking with kernel version will help me drop changes that 3.18 doesn\u0027t need.",
+      "parentUuid": "f9bdc694_52fa85e1",
+      "revId": "279197750ee237d94f3227d78fca03c84fe68188",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
