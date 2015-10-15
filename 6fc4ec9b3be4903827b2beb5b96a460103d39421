@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "9c26789b_4663f241",
+        "filename": "drivers/regulator/max8973-regulator.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 425,
+      "author": {
+        "id": 1000314
+      },
+      "writtenOn": "2015-10-15T21:40:08Z",
+      "side": 1,
+      "message": "The previous version listed it as the Limit Debounce Timer Enable bit. The latest version does list it as RSVD, but I was told we still want to set it to 1. I could use the RSVD name instead, which might be more accurate, but then setting a RSVD bit seems a little weird. I wasn\u0027t sure what exactly to do here.",
+      "parentUuid": "996cca16_7cdc51f9",
+      "range": {
+        "startLine": 424,
+        "startChar": 0,
+        "endLine": 425,
+        "endChar": 44
+      },
+      "revId": "6fc4ec9b3be4903827b2beb5b96a460103d39421",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1927faf5_302cd0d0",
         "filename": "drivers/regulator/max8973-regulator.c",
         "patchSetId": 1
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "d9f1e251_20d66a80",
+        "filename": "drivers/regulator/max8973-regulator.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 431,
+      "author": {
+        "id": 1000314
+      },
+      "writtenOn": "2015-10-15T21:40:08Z",
+      "side": 1,
+      "message": "I\u0027ll double check with Laurent, I think this might not be needed.",
+      "parentUuid": "1927faf5_302cd0d0",
+      "range": {
+        "startLine": 430,
+        "startChar": 0,
+        "endLine": 431,
+        "endChar": 32
+      },
+      "revId": "6fc4ec9b3be4903827b2beb5b96a460103d39421",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9943ea80_f23090cc",
         "filename": "drivers/regulator/max8973-regulator.c",
         "patchSetId": 1
@@ -59,6 +107,30 @@
       "writtenOn": "2015-10-15T21:37:18Z",
       "side": 1,
       "message": "Also, this masks TJINT_I, right?  If we want to \"enable-junction-temp\", shouldn\u0027t we be unmasking instead?",
+      "range": {
+        "startLine": 667,
+        "startChar": 1,
+        "endLine": 668,
+        "endChar": 62
+      },
+      "revId": "6fc4ec9b3be4903827b2beb5b96a460103d39421",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5c47a03e_8fca597d",
+        "filename": "drivers/regulator/max8973-regulator.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 668,
+      "author": {
+        "id": 1000314
+      },
+      "writtenOn": "2015-10-15T21:40:08Z",
+      "side": 1,
+      "message": "I think you are right and this is backwards. This should probably be \"UNMASK\"",
+      "parentUuid": "9943ea80_f23090cc",
       "range": {
         "startLine": 667,
         "startChar": 1,
