@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "d952c250_81f580f2",
+        "filename": "drivers/gpu/drm/tegra/drm.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 965,
+      "author": {
+        "id": 1000315
+      },
+      "writtenOn": "2015-10-15T23:50:09Z",
+      "side": 1,
+      "message": "Thanks, done.  Little inconsistencies like this drive me crazy, and I can\u0027t help but unconsciously fix them :)  We\u0027re gonna get rid of the tegra_get_clk_rate() and tegra_set_clk_rate() ioctls anyway, after userspace finishes migrating to this new API, so my jimmies aren\u0027t too rustled :)",
+      "parentUuid": "f9bdc694_5584afa0",
+      "revId": "fc80c347e545d1bca9ada50ca552bb412448db20",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f9bdc694_357fbb33",
         "filename": "drivers/gpu/drm/tegra/drm.c",
         "patchSetId": 3
@@ -30,6 +48,30 @@
       "writtenOn": "2015-10-15T23:29:43Z",
       "side": 1,
       "message": "nit: blank line after the closing }",
+      "range": {
+        "startLine": 1027,
+        "startChar": 0,
+        "endLine": 1027,
+        "endChar": 1
+      },
+      "revId": "fc80c347e545d1bca9ada50ca552bb412448db20",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f9b786e1_594fc3a7",
+        "filename": "drivers/gpu/drm/tegra/drm.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1027,
+      "author": {
+        "id": 1000315
+      },
+      "writtenOn": "2015-10-15T23:50:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f9bdc694_357fbb33",
       "range": {
         "startLine": 1027,
         "startChar": 0,
