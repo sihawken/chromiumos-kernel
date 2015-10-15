@@ -16,6 +16,24 @@
       "revId": "59aa94e7082646ecf53ac3bd1fee3b4fa2cd4fe7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "dfb462b2_80abbcf3",
+        "filename": "drivers/gpu/drm/nouveau/nouveau_abi16.c",
+        "patchSetId": 12
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 1133259
+      },
+      "writtenOn": "2015-10-15T04:02:33Z",
+      "side": 1,
+      "message": "nouveau_abi16_chan_fini unlocks the mutex first.  That part is the equivalant of removed part in nouveau_abi16_ioctl_channel_free().",
+      "parentUuid": "9fae6a64_c1646122",
+      "revId": "59aa94e7082646ecf53ac3bd1fee3b4fa2cd4fe7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
