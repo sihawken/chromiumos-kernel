@@ -769,6 +769,11 @@ PVRSRV_BridgeDispatchKM(struct file *pFile, unsigned int ioctlCmd, unsigned long
 		return -EFAULT;
 	}
 
+	if(OSGetDriverSuspended())
+	{
+		return -EINTR;
+	}
+
 #if defined(SUPPORT_DRM)
 	psBridgePackageKM = (PVRSRV_BRIDGE_PACKAGE *)arg;
 	PVR_ASSERT(psBridgePackageKM != NULL);
@@ -853,6 +858,11 @@ PVRSRV_BridgeCompatDispatchKM(struct file *pFile,
 		return -EFAULT;
 	}
 
+	if(OSGetDriverSuspended())
+	{
+		return -EINTR;
+	}
+
 	/* make sure there is no padding inserted by compiler */
 	BUILD_BUG_ON(sizeof(struct bridge_package_from_32) != 7 * sizeof(IMG_UINT32));
 
@@ -928,20 +938,14 @@ PVRSRV_MMap(struct file *pFile, struct vm_area_struct *ps_vma)
 		goto e0;
 	}
 
-	/*
-	 * Take a reference so that we can drop the PMRLock early. We must then
-	 * drop the reference later as PMRMMapPMR will also take a reference.
-	 */
-	PMRRefPMR(psPMR);
-	PMRUnlock();
-
+	/* Note: PMRMMapPMR will take a reference on the PMR */
 	eError = PMRMMapPMR(psPMR, ps_vma);
 	if (eError != PVRSRV_OK)
 	{
 		goto e1;
 	}
 
-	PMRUnrefPMR(psPMR);
+	PMRUnlock();
 	mutex_unlock(&g_sMMapMutex);
 
 	return 0;

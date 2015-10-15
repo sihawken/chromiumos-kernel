@@ -1368,7 +1368,8 @@ static PVRSRV_ERROR CreateLMASubArenas(PVRSRV_DEVICE_NODE *psDeviceNode)
 					  RA_LOCKCLASS_0,			/* This arena doesn't use any other arenas. */
 					  NULL,					/* No Import */
 					  NULL,					/* No free import */
-					  NULL);				/* No import handle */
+					  NULL,					/* No import handle */
+					  IMG_FALSE);
 
 		if (psDeviceNode->psOSidSubArena[uiCounter] == NULL)
 		{
@@ -1553,7 +1554,8 @@ static PVRSRV_ERROR IMG_CALLCONV PVRSRVRegisterDevice(PVRSRV_DEVICE_CONFIG *psDe
 						RA_LOCKCLASS_0,     /* This arena doesn't use any other arenas. */
 						NULL,			/* No Import */
 						NULL,			/* No free import */
-						NULL);			/* No import handle */
+						NULL,			/* No import handle */
+						IMG_FALSE);
 
 		if (psDeviceNode->psLocalDevMemArena == NULL)
 		{
@@ -1843,11 +1845,18 @@ PVRSRV_ERROR IMG_CALLCONV PVRSRVFinaliseSystem(IMG_BOOL bInitSuccessful, IMG_UIN
 			{
 				psRGXDeviceNode = psDeviceNode; 
 			}
+#if defined(SUPPORT_KERNEL_SRVINIT)
+			/* take the PMR lock, because there isn't a bridge call to take it */
+			PMRLock();
+#endif
 			eError = SyncPrimContextCreate(psDeviceNode,
 								  &psDeviceNode->hSyncPrimContext);
 			if (eError != PVRSRV_OK)
 			{
 				PVR_DPF((PVR_DBG_ERROR,"PVRSRVFinaliseSystem: Failed to create SyncPrimContext (%u)", eError));
+#if defined(SUPPORT_KERNEL_SRVINIT)
+				PMRUnlock();
+#endif
 				return eError;
 			}
 
@@ -1856,8 +1865,14 @@ PVRSRV_ERROR IMG_CALLCONV PVRSRVFinaliseSystem(IMG_BOOL bInitSuccessful, IMG_UIN
 			if (eError != PVRSRV_OK)
 			{
 				PVR_DPF((PVR_DBG_ERROR,"PVRSRVFinaliseSystem: Failed to allocate sync primitive with error (%u)", eError));
+#if defined(SUPPORT_KERNEL_SRVINIT)
+				PMRUnlock();
+#endif
 				return eError;
 			}
+#if defined(SUPPORT_KERNEL_SRVINIT)
+			PMRUnlock();
+#endif
 		}
 
 		eError = PVRSRVPowerLock();
