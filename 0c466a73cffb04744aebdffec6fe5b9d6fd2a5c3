@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "996cca16_9cab2d5c",
+        "filename": "drivers/gpu/drm/tegra/nvdec.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 464,
+      "author": {
+        "id": 1000315
+      },
+      "writtenOn": "2015-10-15T21:32:53Z",
+      "side": 1,
+      "message": "I\u0027d like to make as few changes between what\u0027s being done now and what this new, unified approach does...as in, I\u0027m trying hard not to change actual behavior.",
+      "parentUuid": "7f4d3685_657c86a9",
+      "range": {
+        "startLine": 464,
+        "startChar": 15,
+        "endLine": 464,
+        "endChar": 25
+      },
+      "revId": "0c466a73cffb04744aebdffec6fe5b9d6fd2a5c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ff13e649_b9b63fc1",
         "filename": "drivers/gpu/host1x/acm.c",
         "patchSetId": 1
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "bfb7aeb4_0af5bb81",
+        "filename": "drivers/gpu/host1x/acm.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1000315
+      },
+      "writtenOn": "2015-10-15T21:32:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ff13e649_b9b63fc1",
+      "range": {
+        "startLine": 44,
+        "startChar": 2,
+        "endLine": 44,
+        "endChar": 50
+      },
+      "revId": "0c466a73cffb04744aebdffec6fe5b9d6fd2a5c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ca557e3a_97630448",
         "filename": "drivers/gpu/host1x/acm.c",
         "patchSetId": 1
@@ -59,6 +107,30 @@
       "writtenOn": "2015-10-12T14:20:11Z",
       "side": 1,
       "message": "Consider using clk_set_min_rate() here to avoid issues with EMC frequency.",
+      "range": {
+        "startLine": 69,
+        "startChar": 1,
+        "endLine": 69,
+        "endChar": 39
+      },
+      "revId": "0c466a73cffb04744aebdffec6fe5b9d6fd2a5c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f9bdc694_f20b79f7",
+        "filename": "drivers/gpu/host1x/acm.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1000315
+      },
+      "writtenOn": "2015-10-15T21:32:53Z",
+      "side": 1,
+      "message": "We don\u0027t have clk_set_min_rate() in this kernel.  In any case, this patch mimics what\u0027s already done for userspace clock setting, just in a unified way to prepare for actmon.",
+      "parentUuid": "ca557e3a_97630448",
       "range": {
         "startLine": 69,
         "startChar": 1,
