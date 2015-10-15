@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "99ae8a64_80cc2af5",
+        "filename": "drivers/gpu/host1x/acm.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1000315
+      },
+      "writtenOn": "2015-10-15T23:49:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b9550e3b_e0a7187c",
+      "range": {
+        "startLine": 99,
+        "startChar": 17,
+        "endLine": 99,
+        "endChar": 39
+      },
+      "revId": "ade4cb8bc82219157436481759491bc9b07aac95",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "39611e20_99669b52",
         "filename": "drivers/gpu/host1x/acm.c",
         "patchSetId": 3
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "1959ba73_83dc64fa",
+        "filename": "drivers/gpu/host1x/acm.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1000315
+      },
+      "writtenOn": "2015-10-15T23:49:54Z",
+      "side": 1,
+      "message": "Done.\n\nYeah, it\u0027s not necessary...but I thought since this is error path, I\u0027d try to restore things to its previous state as completely as possible.  And then as you point it out, I realize we do this sort of thing all the time in our driver probe funcs, so yeah okay, let\u0027s just not do this.",
+      "parentUuid": "39611e20_99669b52",
+      "range": {
+        "startLine": 115,
+        "startChar": 2,
+        "endLine": 115,
+        "endChar": 14
+      },
+      "revId": "ade4cb8bc82219157436481759491bc9b07aac95",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "39611e20_f9634f40",
         "filename": "drivers/gpu/host1x/acm.c",
         "patchSetId": 3
@@ -59,6 +107,30 @@
       "writtenOn": "2015-10-15T23:27:54Z",
       "side": 1,
       "message": "Same as above.",
+      "range": {
+        "startLine": 130,
+        "startChar": 2,
+        "endLine": 130,
+        "endChar": 51
+      },
+      "revId": "ade4cb8bc82219157436481759491bc9b07aac95",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "99f12aa5_c2dbf24d",
+        "filename": "drivers/gpu/host1x/acm.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1000315
+      },
+      "writtenOn": "2015-10-15T23:49:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "39611e20_f9634f40",
       "range": {
         "startLine": 130,
         "startChar": 2,
@@ -117,6 +189,54 @@
     },
     {
       "key": {
+        "uuid": "996cca16_ffffb3c3",
+        "filename": "drivers/gpu/host1x/acm.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1000315
+      },
+      "writtenOn": "2015-10-15T23:49:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f9bdc694_d5309fcc",
+      "range": {
+        "startLine": 20,
+        "startChar": 27,
+        "endLine": 20,
+        "endChar": 47
+      },
+      "revId": "ade4cb8bc82219157436481759491bc9b07aac95",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "996cca16_7f0c43c3",
+        "filename": "drivers/gpu/host1x/acm.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1000315
+      },
+      "writtenOn": "2015-10-15T23:49:54Z",
+      "side": 1,
+      "message": "You\u0027re absolutely right.  I started with void *, since that\u0027s what the downstream host1x stuff did, but then realised that upstream host1x is structured differently such that I can use struct host1x_user instead...and then at some point must have reverted this prototype (the actual function implementation has the correct type).",
+      "parentUuid": "d952c250_414088cf",
+      "range": {
+        "startLine": 20,
+        "startChar": 57,
+        "endLine": 20,
+        "endChar": 63
+      },
+      "revId": "ade4cb8bc82219157436481759491bc9b07aac95",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "996cca16_1f4b8f45",
         "filename": "drivers/gpu/host1x/channel.c",
         "patchSetId": 3
@@ -140,6 +260,30 @@
     },
     {
       "key": {
+        "uuid": "996cca16_7f23a346",
+        "filename": "drivers/gpu/host1x/channel.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1000315
+      },
+      "writtenOn": "2015-10-15T23:49:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "996cca16_1f4b8f45",
+      "range": {
+        "startLine": 25,
+        "startChar": 0,
+        "endLine": 25,
+        "endChar": 16
+      },
+      "revId": "ade4cb8bc82219157436481759491bc9b07aac95",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "996cca16_ff205367",
         "filename": "include/linux/host1x.h",
         "patchSetId": 3
@@ -151,6 +295,30 @@
       "writtenOn": "2015-10-15T23:27:54Z",
       "side": 1,
       "message": "Instead of storing a deep-copy of the name, maybe just make this a const char *?",
+      "range": {
+        "startLine": 62,
+        "startChar": 1,
+        "endLine": 62,
+        "endChar": 19
+      },
+      "revId": "ade4cb8bc82219157436481759491bc9b07aac95",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f9bdc694_f56fe377",
+        "filename": "include/linux/host1x.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1000315
+      },
+      "writtenOn": "2015-10-15T23:49:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "996cca16_ff205367",
       "range": {
         "startLine": 62,
         "startChar": 1,
