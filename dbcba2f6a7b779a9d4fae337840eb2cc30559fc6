@@ -70,6 +70,74 @@
     },
     {
       "key": {
+        "uuid": "b9f26ee4_52faf26f",
+        "filename": "drivers/iio/light/ap3223.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 213,
+      "author": {
+        "id": 1000073
+      },
+      "writtenOn": "2015-10-16T20:48:59Z",
+      "side": 1,
+      "message": "Why did you change the event type from Threshold to Rate Of Change?  It looks like the device supports threshold.",
+      "revId": "dbcba2f6a7b779a9d4fae337840eb2cc30559fc6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "59e3321f_d2f704b8",
+        "filename": "drivers/iio/light/ap3223.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 219,
+      "author": {
+        "id": 1000073
+      },
+      "writtenOn": "2015-10-16T20:48:59Z",
+      "side": 1,
+      "message": "Why add separate rising and falling event specs?  Isn\u0027t EITHER going to cover both cases?\nOh, never mind.  Looks like we need to specify direction for threshold configuration.",
+      "revId": "dbcba2f6a7b779a9d4fae337840eb2cc30559fc6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "59e3321f_2fe9451b",
+        "filename": "drivers/iio/light/ap3223.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 223,
+      "author": {
+        "id": 1000073
+      },
+      "writtenOn": "2015-10-16T20:48:59Z",
+      "side": 1,
+      "message": "remove blank line.",
+      "revId": "dbcba2f6a7b779a9d4fae337840eb2cc30559fc6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "39de7e5b_8e727b9e",
+        "filename": "drivers/iio/light/ap3223.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 235,
+      "author": {
+        "id": 1000073
+      },
+      "writtenOn": "2015-10-16T20:48:59Z",
+      "side": 1,
+      "message": "Where is .address used?",
+      "revId": "dbcba2f6a7b779a9d4fae337840eb2cc30559fc6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "99020a8c_a9dbf900",
         "filename": "drivers/iio/light/ap3223.c",
         "patchSetId": 1
@@ -98,6 +166,23 @@
       "writtenOn": "2015-10-16T19:10:07Z",
       "side": 1,
       "message": "My impression is we don\u0027t really need lsb/msb. I\u0027ve not looked at write_reg() function and am assuming it can be called like this:\n   ap3223_write_reg(client, \u003creg\u003e, \u003cmask\u003e, \u003cshift\u003e, val);\n\nand\n    ap3223_write_reg(client, \u003creg\u003e, \u003cmask\u003e, \u003cshift\u003e, val \u003e\u003e 8);",
+      "revId": "dbcba2f6a7b779a9d4fae337840eb2cc30559fc6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b9f26ee4_3293eee6",
+        "filename": "drivers/iio/light/ap3223.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 446,
+      "author": {
+        "id": 1000073
+      },
+      "writtenOn": "2015-10-16T20:48:59Z",
+      "side": 1,
+      "message": "These cases are equivalent except for the addresses.  We can reduce duplicate code by passing in (and appropriately initializing) chan-\u003eaddress.\nThe masks look the same between high and low thresholds.",
       "revId": "dbcba2f6a7b779a9d4fae337840eb2cc30559fc6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -138,6 +223,23 @@
     },
     {
       "key": {
+        "uuid": "b90b4ea8_6aa1776b",
+        "filename": "drivers/iio/light/ap3223.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 569,
+      "author": {
+        "id": 1000073
+      },
+      "writtenOn": "2015-10-16T20:48:59Z",
+      "side": 1,
+      "message": "This initialization is unused.",
+      "revId": "dbcba2f6a7b779a9d4fae337840eb2cc30559fc6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "99304a80_96dbac01",
         "filename": "drivers/iio/light/ap3223.c",
         "patchSetId": 1
@@ -149,6 +251,91 @@
       "writtenOn": "2015-10-16T20:17:46Z",
       "side": 1,
       "message": "No unlock of ap3223_mutex before return?",
+      "revId": "dbcba2f6a7b779a9d4fae337840eb2cc30559fc6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b9f26ee4_b2db5e01",
+        "filename": "drivers/iio/light/ap3223.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 574,
+      "author": {
+        "id": 1000073
+      },
+      "writtenOn": "2015-10-16T20:48:59Z",
+      "side": 1,
+      "message": "Oops, we still have the mutex.",
+      "revId": "dbcba2f6a7b779a9d4fae337840eb2cc30559fc6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "39de7e5b_0e356b9a",
+        "filename": "drivers/iio/light/ap3223.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 575,
+      "author": {
+        "id": 1000073
+      },
+      "writtenOn": "2015-10-16T20:48:59Z",
+      "side": 1,
+      "message": "We should probably verify we have the PROXIMITY channel here as we do in read_raw() above.",
+      "revId": "dbcba2f6a7b779a9d4fae337840eb2cc30559fc6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b9f26ee4_32b9aeb1",
+        "filename": "drivers/iio/light/ap3223.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 577,
+      "author": {
+        "id": 1000073
+      },
+      "writtenOn": "2015-10-16T20:48:59Z",
+      "side": 1,
+      "message": "Remove this blank line between ret set and ret check.",
+      "revId": "dbcba2f6a7b779a9d4fae337840eb2cc30559fc6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "59e3321f_2f4ee5ff",
+        "filename": "drivers/iio/light/ap3223.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 583,
+      "author": {
+        "id": 1000073
+      },
+      "writtenOn": "2015-10-16T20:48:59Z",
+      "side": 1,
+      "message": "return ret?",
+      "revId": "dbcba2f6a7b779a9d4fae337840eb2cc30559fc6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b9f26ee4_72705656",
+        "filename": "drivers/iio/light/ap3223.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 600,
+      "author": {
+        "id": 1000073
+      },
+      "writtenOn": "2015-10-16T20:48:59Z",
+      "side": 1,
+      "message": "Do we really want the event to indicate the threshold that was crossed, or do we want the actual proximity value?\nNothing seems to return the actual proximity.",
       "revId": "dbcba2f6a7b779a9d4fae337840eb2cc30559fc6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
