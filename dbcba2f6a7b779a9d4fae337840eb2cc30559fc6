@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "39de7e5b_0b8afd5a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1127930
+      },
+      "writtenOn": "2015-10-16T23:11:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "39de7e5b_0b679d9e",
+      "revId": "dbcba2f6a7b779a9d4fae337840eb2cc30559fc6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "79d47637_70e72e09",
         "filename": "/COMMIT_MSG",
         "patchSetId": 1
@@ -30,6 +48,24 @@
       "writtenOn": "2015-10-16T19:10:07Z",
       "side": 1,
       "message": "Can you include an example of what the VPD data will look like?\nWhich App?\n\nWordsmithing suggestion: \"\u003cApp\u003e will read the VPD values and write them to the following sysfs files exported by the driver:\"",
+      "revId": "dbcba2f6a7b779a9d4fae337840eb2cc30559fc6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "99d92a72_d4a5b4db",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1127930
+      },
+      "writtenOn": "2015-10-16T23:11:46Z",
+      "side": 1,
+      "message": "Any app trying to use the driver is considered. It could even be a user typing command manually. I changed the wording to app/user (along with your suggestions)",
+      "parentUuid": "79d47637_70e72e09",
       "revId": "dbcba2f6a7b779a9d4fae337840eb2cc30559fc6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "99020a8c_69df4174",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1127930
+      },
+      "writtenOn": "2015-10-16T23:11:46Z",
+      "side": 1,
+      "message": "I don\u0027t have those commands, but will try to come up with one and update the arkham care and feed document, which exists at go/arkham-care",
+      "parentUuid": "b90b4ea8_e7ada20d",
+      "revId": "dbcba2f6a7b779a9d4fae337840eb2cc30559fc6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f91146d4_0c90d7d5",
         "filename": "drivers/iio/light/ap3223.c",
         "patchSetId": 1
@@ -64,6 +118,24 @@
       "writtenOn": "2015-10-16T19:10:07Z",
       "side": 1,
       "message": "can the field names be consistent with the constants used in ap3223_set_ps_thres() or in the documentation?\n\nmaybe \"ps_low_thd_l\"?",
+      "revId": "dbcba2f6a7b779a9d4fae337840eb2cc30559fc6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "99020a8c_e9a331ef",
+        "filename": "drivers/iio/light/ap3223.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1127930
+      },
+      "writtenOn": "2015-10-16T23:11:46Z",
+      "side": 1,
+      "message": "plthres -\u003e ps_low_thresh\nphthres -\u003e ps_high_thresh\n\nno \u0027l\u0027 and \u0027h\u0027 and the end as its the whole value.",
+      "parentUuid": "f91146d4_0c90d7d5",
       "revId": "dbcba2f6a7b779a9d4fae337840eb2cc30559fc6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -105,6 +177,24 @@
     },
     {
       "key": {
+        "uuid": "99d92a72_d460148d",
+        "filename": "drivers/iio/light/ap3223.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 213,
+      "author": {
+        "id": 1127930
+      },
+      "writtenOn": "2015-10-16T23:11:46Z",
+      "side": 1,
+      "message": "There was no particular reason. I was looking for an example driver which has implemented this (and found drivers/iio/light/gp2ap020a00f.c using it). Hence changed it. \nMy sample app worked with both the interface types without any modifications.\n\nHad a chat with Bryan and decided to retain Threshold interface.",
+      "parentUuid": "39259e43_b3011853",
+      "revId": "dbcba2f6a7b779a9d4fae337840eb2cc30559fc6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "59e3321f_d2f704b8",
         "filename": "drivers/iio/light/ap3223.c",
         "patchSetId": 1
@@ -116,6 +206,24 @@
       "writtenOn": "2015-10-16T20:48:59Z",
       "side": 1,
       "message": "Why add separate rising and falling event specs?  Isn\u0027t EITHER going to cover both cases?\nOh, never mind.  Looks like we need to specify direction for threshold configuration.",
+      "revId": "dbcba2f6a7b779a9d4fae337840eb2cc30559fc6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b9f26ee4_75b5e004",
+        "filename": "drivers/iio/light/ap3223.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 219,
+      "author": {
+        "id": 1127930
+      },
+      "writtenOn": "2015-10-16T23:11:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "59e3321f_d2f704b8",
       "revId": "dbcba2f6a7b779a9d4fae337840eb2cc30559fc6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -139,6 +247,24 @@
     },
     {
       "key": {
+        "uuid": "39de7e5b_11eeace2",
+        "filename": "drivers/iio/light/ap3223.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 223,
+      "author": {
+        "id": 1127930
+      },
+      "writtenOn": "2015-10-16T23:11:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "59e3321f_2fe9451b",
+      "revId": "dbcba2f6a7b779a9d4fae337840eb2cc30559fc6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "39de7e5b_8e727b9e",
         "filename": "drivers/iio/light/ap3223.c",
         "patchSetId": 1
@@ -150,6 +276,24 @@
       "writtenOn": "2015-10-16T20:48:59Z",
       "side": 1,
       "message": "Where is .address used?",
+      "revId": "dbcba2f6a7b779a9d4fae337840eb2cc30559fc6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b9f26ee4_f519d0c3",
+        "filename": "drivers/iio/light/ap3223.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 235,
+      "author": {
+        "id": 1127930
+      },
+      "writtenOn": "2015-10-16T23:11:46Z",
+      "side": 1,
+      "message": "Was experimenting with it, forgot to remove during review submission. Removed it now.",
+      "parentUuid": "39de7e5b_8e727b9e",
       "revId": "dbcba2f6a7b779a9d4fae337840eb2cc30559fc6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -173,6 +317,24 @@
     },
     {
       "key": {
+        "uuid": "d90802ae_0bafa1cf",
+        "filename": "drivers/iio/light/ap3223.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 415,
+      "author": {
+        "id": 1127930
+      },
+      "writtenOn": "2015-10-16T23:11:46Z",
+      "side": 1,
+      "message": "Done. It was a copy paste from the earlier code.",
+      "parentUuid": "99020a8c_a9dbf900",
+      "revId": "dbcba2f6a7b779a9d4fae337840eb2cc30559fc6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "39de7e5b_6b83c149",
         "filename": "drivers/iio/light/ap3223.c",
         "patchSetId": 1
@@ -184,6 +346,24 @@
       "writtenOn": "2015-10-16T19:10:07Z",
       "side": 1,
       "message": "My impression is we don\u0027t really need lsb/msb. I\u0027ve not looked at write_reg() function and am assuming it can be called like this:\n   ap3223_write_reg(client, \u003creg\u003e, \u003cmask\u003e, \u003cshift\u003e, val);\n\nand\n    ap3223_write_reg(client, \u003creg\u003e, \u003cmask\u003e, \u003cshift\u003e, val \u003e\u003e 8);",
+      "revId": "dbcba2f6a7b779a9d4fae337840eb2cc30559fc6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b90b4ea8_0ae67b49",
+        "filename": "drivers/iio/light/ap3223.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 441,
+      "author": {
+        "id": 1127930
+      },
+      "writtenOn": "2015-10-16T23:11:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "39de7e5b_6b83c149",
       "revId": "dbcba2f6a7b779a9d4fae337840eb2cc30559fc6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -207,6 +387,24 @@
     },
     {
       "key": {
+        "uuid": "d90802ae_0e31efce",
+        "filename": "drivers/iio/light/ap3223.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 446,
+      "author": {
+        "id": 1127930
+      },
+      "writtenOn": "2015-10-16T23:11:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b9f26ee4_3293eee6",
+      "revId": "dbcba2f6a7b779a9d4fae337840eb2cc30559fc6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f91146d4_ecc6a3d3",
         "filename": "drivers/iio/light/ap3223.c",
         "patchSetId": 1
@@ -218,6 +416,24 @@
       "writtenOn": "2015-10-16T19:10:07Z",
       "side": 1,
       "message": "why is the mask here? doesn\u0027t write_reg() do that?",
+      "revId": "dbcba2f6a7b779a9d4fae337840eb2cc30559fc6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "59e3321f_f249e02d",
+        "filename": "drivers/iio/light/ap3223.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 448,
+      "author": {
+        "id": 1127930
+      },
+      "writtenOn": "2015-10-16T23:11:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f91146d4_ecc6a3d3",
       "revId": "dbcba2f6a7b779a9d4fae337840eb2cc30559fc6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -241,6 +457,24 @@
     },
     {
       "key": {
+        "uuid": "59e3321f_d24ee433",
+        "filename": "drivers/iio/light/ap3223.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 473,
+      "author": {
+        "id": 1127930
+      },
+      "writtenOn": "2015-10-16T23:11:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b9f26ee4_d2f702b8",
+      "revId": "dbcba2f6a7b779a9d4fae337840eb2cc30559fc6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b90b4ea8_6aa1776b",
         "filename": "drivers/iio/light/ap3223.c",
         "patchSetId": 1
@@ -252,6 +486,24 @@
       "writtenOn": "2015-10-16T20:48:59Z",
       "side": 1,
       "message": "This initialization is unused.",
+      "revId": "dbcba2f6a7b779a9d4fae337840eb2cc30559fc6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d90802ae_0e37af14",
+        "filename": "drivers/iio/light/ap3223.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 569,
+      "author": {
+        "id": 1127930
+      },
+      "writtenOn": "2015-10-16T23:11:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b90b4ea8_6aa1776b",
       "revId": "dbcba2f6a7b779a9d4fae337840eb2cc30559fc6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -310,6 +562,24 @@
     },
     {
       "key": {
+        "uuid": "39de7e5b_111b4c86",
+        "filename": "drivers/iio/light/ap3223.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 574,
+      "author": {
+        "id": 1127930
+      },
+      "writtenOn": "2015-10-16T23:11:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f91146d4_afc65da0",
+      "revId": "dbcba2f6a7b779a9d4fae337840eb2cc30559fc6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "39de7e5b_0e356b9a",
         "filename": "drivers/iio/light/ap3223.c",
         "patchSetId": 1
@@ -321,6 +591,24 @@
       "writtenOn": "2015-10-16T20:48:59Z",
       "side": 1,
       "message": "We should probably verify we have the PROXIMITY channel here as we do in read_raw() above.",
+      "revId": "dbcba2f6a7b779a9d4fae337840eb2cc30559fc6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "99020a8c_ac5547ad",
+        "filename": "drivers/iio/light/ap3223.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 575,
+      "author": {
+        "id": 1127930
+      },
+      "writtenOn": "2015-10-16T23:11:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "39de7e5b_0e356b9a",
       "revId": "dbcba2f6a7b779a9d4fae337840eb2cc30559fc6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -344,6 +632,24 @@
     },
     {
       "key": {
+        "uuid": "99020a8c_6c706f56",
+        "filename": "drivers/iio/light/ap3223.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 577,
+      "author": {
+        "id": 1127930
+      },
+      "writtenOn": "2015-10-16T23:11:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b9f26ee4_32b9aeb1",
+      "revId": "dbcba2f6a7b779a9d4fae337840eb2cc30559fc6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "59e3321f_2f4ee5ff",
         "filename": "drivers/iio/light/ap3223.c",
         "patchSetId": 1
@@ -355,6 +661,24 @@
       "writtenOn": "2015-10-16T20:48:59Z",
       "side": 1,
       "message": "return ret?",
+      "revId": "dbcba2f6a7b779a9d4fae337840eb2cc30559fc6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "99d92a72_b7db4a01",
+        "filename": "drivers/iio/light/ap3223.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 583,
+      "author": {
+        "id": 1127930
+      },
+      "writtenOn": "2015-10-16T23:11:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "59e3321f_2f4ee5ff",
       "revId": "dbcba2f6a7b779a9d4fae337840eb2cc30559fc6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -390,6 +714,24 @@
       "side": 1,
       "message": "I\u0027m guessing the difference between read_event_value vs read_event_config is lost. The latter is to get/set the event threshholds and I assumed the read_event_value should return the most recent value for the given event (ie every time the value is above or below the respective threshold).\n\nBut I haven\u0027t read struct iio documentation to learn the intended nuances of the API.",
       "parentUuid": "b9f26ee4_72705656",
+      "revId": "dbcba2f6a7b779a9d4fae337840eb2cc30559fc6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "79fd56bf_6ba2951a",
+        "filename": "drivers/iio/light/ap3223.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 600,
+      "author": {
+        "id": 1127930
+      },
+      "writtenOn": "2015-10-16T23:11:46Z",
+      "side": 1,
+      "message": "Reverted to earlier behavior. Since I had changed the event type based on drivers/iio/light/gp2ap020a00f.c, I had changed this interface also.",
+      "parentUuid": "d90802ae_ae2543e3",
       "revId": "dbcba2f6a7b779a9d4fae337840eb2cc30559fc6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
