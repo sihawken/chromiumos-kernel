@@ -34,6 +34,24 @@
       "revId": "7b1176335d7f44d3b51fbf454a1032f770c55f1a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "99020a8c_466fd2e8",
+        "filename": "drivers/memory/tegra/tegra210.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1400,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-10-16T16:55:08Z",
+      "side": 1,
+      "message": "Only static or global variables are initialized to 0.",
+      "parentUuid": "99c84a77_560a3438",
+      "revId": "7b1176335d7f44d3b51fbf454a1032f770c55f1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
