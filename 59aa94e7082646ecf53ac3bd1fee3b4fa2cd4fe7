@@ -88,6 +88,24 @@
       "revId": "59aa94e7082646ecf53ac3bd1fee3b4fa2cd4fe7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b9d8ae3b_ff687fdf",
+        "filename": "drivers/gpu/drm/nouveau/nouveau_abi16.c",
+        "patchSetId": 12
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-10-16T06:27:39Z",
+      "side": 1,
+      "message": "Well, but even if you SIGKILL a process it won\u0027t terminate instantly when in kernel mode. The process will be killed only after the ioctl system call returns.\n\nSo the only thing this mutex might protect from would be concurrent accesses to cli or abi16, but again I believe there would be no other references to it, if nouveau_abi16_fini() was called.\n\nActually it\u0027s called from DRM device preclose callback, which is called from drm_relase, which is the release file operation.",
+      "parentUuid": "99f12aa5_c2d01254",
+      "revId": "59aa94e7082646ecf53ac3bd1fee3b4fa2cd4fe7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
