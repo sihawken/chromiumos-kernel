@@ -52,6 +52,24 @@
       "revId": "59aa94e7082646ecf53ac3bd1fee3b4fa2cd4fe7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d952c250_6c32e3c0",
+        "filename": "drivers/gpu/drm/nouveau/nouveau_abi16.c",
+        "patchSetId": 12
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 1133259
+      },
+      "writtenOn": "2015-10-16T01:11:50Z",
+      "side": 1,
+      "message": "I am not sure.  Are we covered in the case process crashes and kernel tries to reclaim resources by closing all open file descriptors?",
+      "parentUuid": "79dab636_9db4e30b",
+      "revId": "59aa94e7082646ecf53ac3bd1fee3b4fa2cd4fe7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
