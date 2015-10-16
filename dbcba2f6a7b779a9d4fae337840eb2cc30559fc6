@@ -292,6 +292,24 @@
     },
     {
       "key": {
+        "uuid": "f91146d4_afc65da0",
+        "filename": "drivers/iio/light/ap3223.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 574,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2015-10-16T21:59:48Z",
+      "side": 1,
+      "message": "Good catch Garret! :)\n\nSince mask is an input parameter, we don\u0027t need to hold the mutex to test the value. Just move acquiring the mutex to below this test.",
+      "parentUuid": "b9f26ee4_b2db5e01",
+      "revId": "dbcba2f6a7b779a9d4fae337840eb2cc30559fc6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "39de7e5b_0e356b9a",
         "filename": "drivers/iio/light/ap3223.c",
         "patchSetId": 1
@@ -354,6 +372,24 @@
       "writtenOn": "2015-10-16T20:48:59Z",
       "side": 1,
       "message": "Do we really want the event to indicate the threshold that was crossed, or do we want the actual proximity value?\nNothing seems to return the actual proximity.",
+      "revId": "dbcba2f6a7b779a9d4fae337840eb2cc30559fc6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d90802ae_ae2543e3",
+        "filename": "drivers/iio/light/ap3223.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 600,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2015-10-16T21:59:48Z",
+      "side": 1,
+      "message": "I\u0027m guessing the difference between read_event_value vs read_event_config is lost. The latter is to get/set the event threshholds and I assumed the read_event_value should return the most recent value for the given event (ie every time the value is above or below the respective threshold).\n\nBut I haven\u0027t read struct iio documentation to learn the intended nuances of the API.",
+      "parentUuid": "b9f26ee4_72705656",
       "revId": "dbcba2f6a7b779a9d4fae337840eb2cc30559fc6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
