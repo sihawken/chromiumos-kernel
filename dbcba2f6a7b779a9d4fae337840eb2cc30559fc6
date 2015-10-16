@@ -1,0 +1,140 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "39de7e5b_0b679d9e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2015-10-16T19:10:07Z",
+      "side": 1,
+      "message": "typo: offset",
+      "revId": "dbcba2f6a7b779a9d4fae337840eb2cc30559fc6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "79d47637_70e72e09",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2015-10-16T19:10:07Z",
+      "side": 1,
+      "message": "Can you include an example of what the VPD data will look like?\nWhich App?\n\nWordsmithing suggestion: \"\u003cApp\u003e will read the VPD values and write them to the following sysfs files exported by the driver:\"",
+      "revId": "dbcba2f6a7b779a9d4fae337840eb2cc30559fc6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b90b4ea8_e7ada20d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2015-10-16T19:10:07Z",
+      "side": 1,
+      "message": "This is a good summary.\n\nIs there a script or series of commands one can run to update the VPD for EVT units in the \"Arkham Care and Feeding\" doc? (assuming this doc exists)\n\nThis could include a calibration step to determine the right values if there is a lot of variance.",
+      "revId": "dbcba2f6a7b779a9d4fae337840eb2cc30559fc6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f91146d4_0c90d7d5",
+        "filename": "drivers/iio/light/ap3223.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2015-10-16T19:10:07Z",
+      "side": 1,
+      "message": "can the field names be consistent with the constants used in ap3223_set_ps_thres() or in the documentation?\n\nmaybe \"ps_low_thd_l\"?",
+      "revId": "dbcba2f6a7b779a9d4fae337840eb2cc30559fc6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "99020a8c_a9dbf900",
+        "filename": "drivers/iio/light/ap3223.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 415,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2015-10-16T19:10:07Z",
+      "side": 1,
+      "message": "why is the mask here? doesn\u0027t write_reg() do that?",
+      "revId": "dbcba2f6a7b779a9d4fae337840eb2cc30559fc6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "39de7e5b_6b83c149",
+        "filename": "drivers/iio/light/ap3223.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 441,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2015-10-16T19:10:07Z",
+      "side": 1,
+      "message": "My impression is we don\u0027t really need lsb/msb. I\u0027ve not looked at write_reg() function and am assuming it can be called like this:\n   ap3223_write_reg(client, \u003creg\u003e, \u003cmask\u003e, \u003cshift\u003e, val);\n\nand\n    ap3223_write_reg(client, \u003creg\u003e, \u003cmask\u003e, \u003cshift\u003e, val \u003e\u003e 8);",
+      "revId": "dbcba2f6a7b779a9d4fae337840eb2cc30559fc6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f91146d4_ecc6a3d3",
+        "filename": "drivers/iio/light/ap3223.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 448,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2015-10-16T19:10:07Z",
+      "side": 1,
+      "message": "why is the mask here? doesn\u0027t write_reg() do that?",
+      "revId": "dbcba2f6a7b779a9d4fae337840eb2cc30559fc6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b9f26ee4_d2f702b8",
+        "filename": "drivers/iio/light/ap3223.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 473,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2015-10-16T19:10:07Z",
+      "side": 1,
+      "message": "why is the mask here? doesn\u0027t write_reg() do that?",
+      "revId": "dbcba2f6a7b779a9d4fae337840eb2cc30559fc6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
