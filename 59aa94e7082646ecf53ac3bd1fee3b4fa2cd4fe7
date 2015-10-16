@@ -70,6 +70,24 @@
       "revId": "59aa94e7082646ecf53ac3bd1fee3b4fa2cd4fe7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "99f12aa5_c2d01254",
+        "filename": "drivers/gpu/drm/nouveau/nouveau_abi16.c",
+        "patchSetId": 12
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 1133259
+      },
+      "writtenOn": "2015-10-16T01:48:13Z",
+      "side": 1,
+      "message": "In fs/ioctl.c, SyS_ioctl() uses fdget() which in the end goes to __fget_light().  The tricky part of __fget_light() is it does not do refcounting unless file table is shared.  So technically if we have a single-threaded process that uses gpu and somehow crashed or gets terminated in the middle of an nouveau ioctl, things could be messed up.\nThis would be a really really rare case though. Most processes that ever use GPU are multi-threaded.  Plus, being weirdly signaled to death is probably the only way a single-threaded process would ever crash in the middle of nouveau ioctl (without nouveau being faulty in that ioctl call).",
+      "parentUuid": "d952c250_6c32e3c0",
+      "revId": "59aa94e7082646ecf53ac3bd1fee3b4fa2cd4fe7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
