@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "99020a8c_ac9d47ae",
+        "filename": "drivers/iio/light/ap3223.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 461,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2015-10-16T23:54:12Z",
+      "side": 1,
+      "message": "Don\u0027t bother with a loop here. It\u0027s just obfuscating the code.\n\nJust call write_reg() twice with AP3223_REG_PS_THDH_L_MASK and AP3223_REG_PS_THDH_H_MASK.\n\nOn err \u003c 0, dev_err() and then \"goto out;\" (standard linux kernel error handling)",
+      "revId": "31449206ca61815358b19809a795a2bab8b1de33",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "79fd56bf_cef757b8",
         "filename": "drivers/iio/light/ap3223.c",
         "patchSetId": 5
