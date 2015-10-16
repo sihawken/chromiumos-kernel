@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "59e972ce_3c83d104",
+        "filename": "drivers/memory/tegra/tegra210.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1400,
+      "author": {
+        "id": 1001463
+      },
+      "writtenOn": "2015-10-16T08:09:40Z",
+      "side": 1,
+      "message": "I was told(not remember who told me) that compiler will init variables on stack to 0 by default. So are you sure dda is not zero without this change?",
+      "revId": "7b1176335d7f44d3b51fbf454a1032f770c55f1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
