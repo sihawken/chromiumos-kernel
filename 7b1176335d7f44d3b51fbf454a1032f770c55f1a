@@ -16,6 +16,24 @@
       "revId": "7b1176335d7f44d3b51fbf454a1032f770c55f1a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "99c84a77_560a3438",
+        "filename": "drivers/memory/tegra/tegra210.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1400,
+      "author": {
+        "id": 1000271
+      },
+      "writtenOn": "2015-10-16T08:49:31Z",
+      "side": 1,
+      "message": "Yes, I printed the dda value at the begining of the following for loop. The initial value is not 0.",
+      "parentUuid": "59e972ce_3c83d104",
+      "revId": "7b1176335d7f44d3b51fbf454a1032f770c55f1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
