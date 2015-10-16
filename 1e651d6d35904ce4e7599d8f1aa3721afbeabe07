@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b9f26ee4_950e0449",
+        "filename": "chromeos/config/x86_64/common.config",
+        "patchSetId": 1
+      },
+      "lineNbr": 472,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2015-10-16T22:21:55Z",
+      "side": 1,
+      "message": "Please enable these in your config, no reason to diverge.",
+      "revId": "1e651d6d35904ce4e7599d8f1aa3721afbeabe07",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
