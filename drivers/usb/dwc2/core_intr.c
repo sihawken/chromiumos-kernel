@@ -45,6 +45,7 @@
 #include <linux/dma-mapping.h>
 #include <linux/io.h>
 #include <linux/slab.h>
+#include <linux/reset.h>
 #include <linux/usb.h>
 
 #include <linux/usb/hcd.h>
@@ -373,9 +374,16 @@ static void dwc2_handle_wakeup_detected_intr(struct dwc2_hsotg *hsotg)
 			return;
 		}
 		if (hsotg->lx_state != DWC2_L1) {
-			u32 pcgcctl = dwc2_readl(hsotg->regs + PCGCTL);
+			u32 pcgcctl;
+
+			if (hsotg->reset_phy_on_wakeup) {
+				reset_control_assert(hsotg->phy_reset);
+				udelay(50);
+				reset_control_deassert(hsotg->phy_reset);
+			}
 
 			/* Restart the Phy Clock */
+			pcgcctl = dwc2_readl(hsotg->regs + PCGCTL);
 			pcgcctl &= ~PCGCTL_STOPPCLK;
 			dwc2_writel(pcgcctl, hsotg->regs + PCGCTL);
 			mod_timer(&hsotg->wkp_timer,

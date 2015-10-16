@@ -42,6 +42,7 @@
 #include <linux/of_device.h>
 #include <linux/mutex.h>
 #include <linux/platform_device.h>
+#include <linux/reset.h>
 #include <linux/usb.h>
 
 #include <linux/usb/hcd.h>
@@ -257,6 +258,9 @@ static int dwc2_driver_probe(struct platform_device *dev)
 	hsotg->need_phy_for_wake =
 		of_property_read_bool(dev->dev.of_node,
 				      "snps,need-phy-for-wake");
+	hsotg->reset_phy_on_wakeup =
+		of_property_read_bool(dev->dev.of_node,
+				      "snps,reset-phy-on-wakeup");
 
 	/*
 	 * Attempt to find a generic PHY, then look for an old style
@@ -274,6 +278,12 @@ static int dwc2_driver_probe(struct platform_device *dev)
 		hsotg->phy = phy;
 		phy_power_on(hsotg->phy);
 		phy_init(hsotg->phy);
+	}
+
+	hsotg->phy_reset = devm_reset_control_get(hsotg->dev, "usbphy");
+	if (hsotg->phy_reset == NULL && hsotg->reset_phy_on_wakeup) {
+		dev_warn(hsotg->dev, "Missing phy reset source\n");
+		hsotg->reset_phy_on_wakeup = false;
 	}
 
 	spin_lock_init(&hsotg->lock);
