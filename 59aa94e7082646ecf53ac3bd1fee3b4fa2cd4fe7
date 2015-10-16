@@ -34,6 +34,24 @@
       "revId": "59aa94e7082646ecf53ac3bd1fee3b4fa2cd4fe7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "79dab636_9db4e30b",
+        "filename": "drivers/gpu/drm/nouveau/nouveau_abi16.c",
+        "patchSetId": 12
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-10-16T00:19:22Z",
+      "side": 1,
+      "message": "Actually, at the point nouveau_abi16_fini() is called (isn\u0027t it after dropping last reference to it?), can we still have any concurrent accesses to abi16/cli?",
+      "parentUuid": "dfb462b2_80abbcf3",
+      "revId": "59aa94e7082646ecf53ac3bd1fee3b4fa2cd4fe7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
