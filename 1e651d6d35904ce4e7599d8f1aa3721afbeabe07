@@ -34,6 +34,24 @@
       "revId": "1e651d6d35904ce4e7599d8f1aa3721afbeabe07",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "79fd56bf_cb274982",
+        "filename": "chromeos/config/x86_64/common.config",
+        "patchSetId": 1
+      },
+      "lineNbr": 472,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2015-10-16T22:49:15Z",
+      "side": 1,
+      "message": "Trivial fix for the warning in https://chromium-review.googlesource.com/#/c/306712/.",
+      "parentUuid": "f91146d4_32abf64d",
+      "revId": "1e651d6d35904ce4e7599d8f1aa3721afbeabe07",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
