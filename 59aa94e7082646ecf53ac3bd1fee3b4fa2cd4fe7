@@ -106,6 +106,24 @@
       "revId": "59aa94e7082646ecf53ac3bd1fee3b4fa2cd4fe7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "79fd56bf_6853bbff",
+        "filename": "drivers/gpu/drm/nouveau/nouveau_abi16.c",
+        "patchSetId": 12
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 1133259
+      },
+      "writtenOn": "2015-10-16T20:15:19Z",
+      "side": 1,
+      "message": "Oh you are right.  In single threaded case the only one could response to the signal is the one possibly doing ioctl.",
+      "parentUuid": "b9d8ae3b_ff687fdf",
+      "revId": "59aa94e7082646ecf53ac3bd1fee3b4fa2cd4fe7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
