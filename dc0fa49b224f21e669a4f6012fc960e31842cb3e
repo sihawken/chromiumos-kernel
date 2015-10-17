@@ -70,6 +70,30 @@
       "revId": "dc0fa49b224f21e669a4f6012fc960e31842cb3e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "79d47637_21fdd6cb",
+        "filename": "drivers/gpu/drm/nouveau/nouveau_abi16.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1133259
+      },
+      "writtenOn": "2015-10-17T03:23:47Z",
+      "side": 1,
+      "message": "nouveau_gem_do_pushbuf() does not really access cli.  It was nouveau abusing that mutex to prevent coherent GPFIFO access on the same channel.  It would be a big change to introduce a proper per channel spinlock/mutex to do that, thus I left it that way.  Since kthread_stop() is synchronized and there is no operation going to GPFIFO until nouveau_channel_del() calls that, it will not be any coherent GPFIFO access channel-wise.",
+      "parentUuid": "7942b6df_1df1f3bf",
+      "range": {
+        "startLine": 152,
+        "startChar": 2,
+        "endLine": 152,
+        "endChar": 29
+      },
+      "revId": "dc0fa49b224f21e669a4f6012fc960e31842cb3e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
