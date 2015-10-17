@@ -46,6 +46,30 @@
       "revId": "dc0fa49b224f21e669a4f6012fc960e31842cb3e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7942b6df_1df1f3bf",
+        "filename": "drivers/gpu/drm/nouveau/nouveau_abi16.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-10-17T03:03:58Z",
+      "side": 1,
+      "message": "But don\u0027t we need to flush the pushbuffers before proceeding with clean-up, like in nouveau_abi16_ioctl_channel_free()? Otherwise we will have cleaning and pushbuffer threads accessing cli/chan at the same time...",
+      "parentUuid": "79fd56bf_ce44f7e4",
+      "range": {
+        "startLine": 152,
+        "startChar": 2,
+        "endLine": 152,
+        "endChar": 29
+      },
+      "revId": "dc0fa49b224f21e669a4f6012fc960e31842cb3e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
