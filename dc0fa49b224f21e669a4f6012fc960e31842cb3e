@@ -22,6 +22,30 @@
       "revId": "dc0fa49b224f21e669a4f6012fc960e31842cb3e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "79fd56bf_ce44f7e4",
+        "filename": "drivers/gpu/drm/nouveau/nouveau_abi16.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1133259
+      },
+      "writtenOn": "2015-10-17T02:15:10Z",
+      "side": 1,
+      "message": "nouveau_channel_del() will do it.",
+      "parentUuid": "995e8ace_c6a082ce",
+      "range": {
+        "startLine": 152,
+        "startChar": 2,
+        "endLine": 152,
+        "endChar": 29
+      },
+      "revId": "dc0fa49b224f21e669a4f6012fc960e31842cb3e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
