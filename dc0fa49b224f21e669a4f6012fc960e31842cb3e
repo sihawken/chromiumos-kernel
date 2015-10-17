@@ -193,6 +193,30 @@
     },
     {
       "key": {
+        "uuid": "39de7e5b_5488a223",
+        "filename": "drivers/gpu/drm/nouveau/nouveau_abi16.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1133259
+      },
+      "writtenOn": "2015-10-17T04:23:45Z",
+      "side": 1,
+      "message": "We can go back to that version if you prefer.",
+      "parentUuid": "597fb221_acaf63b9",
+      "range": {
+        "startLine": 152,
+        "startChar": 2,
+        "endLine": 152,
+        "endChar": 29
+      },
+      "revId": "dc0fa49b224f21e669a4f6012fc960e31842cb3e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f96dc67e_89fcd99d",
         "filename": "drivers/gpu/drm/nouveau/nouveau_abi16.c",
         "patchSetId": 13
@@ -204,6 +228,30 @@
       "writtenOn": "2015-10-17T04:16:52Z",
       "side": 1,
       "message": "So now actually do we still need to release this mutex? I thought you said that new kthread func is not taking cli mutex anymore.",
+      "range": {
+        "startLine": 367,
+        "startChar": 0,
+        "endLine": 375,
+        "endChar": 25
+      },
+      "revId": "dc0fa49b224f21e669a4f6012fc960e31842cb3e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "99d92a72_dd1ef7a9",
+        "filename": "drivers/gpu/drm/nouveau/nouveau_abi16.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 375,
+      "author": {
+        "id": 1133259
+      },
+      "writtenOn": "2015-10-17T04:23:45Z",
+      "side": 1,
+      "message": "Not sure if I said that...  But nouveau_gem_do_pushbuf() takes cli-\u003emutex and I did not change that.  kthread_stop() is asynchronous so if there is possibly anything pending in a channel\u0027s pushbuf queue, we have to give up the mutex in order to free the channel without getting deadlocked.",
+      "parentUuid": "f96dc67e_89fcd99d",
       "range": {
         "startLine": 367,
         "startChar": 0,
