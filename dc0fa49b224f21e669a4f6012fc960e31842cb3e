@@ -381,6 +381,30 @@
       "revId": "dc0fa49b224f21e669a4f6012fc960e31842cb3e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "397afe33_0bf1bdbf",
+        "filename": "drivers/gpu/drm/nouveau/nouveau_abi16.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 375,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-10-17T14:44:42Z",
+      "side": 1,
+      "message": "Fair enough, thanks for explanation. Let\u0027s go back to version 12 and land this CL finally.",
+      "parentUuid": "79d47637_81b80a18",
+      "range": {
+        "startLine": 367,
+        "startChar": 0,
+        "endLine": 375,
+        "endChar": 25
+      },
+      "revId": "dc0fa49b224f21e669a4f6012fc960e31842cb3e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
