@@ -357,6 +357,30 @@
       "revId": "dc0fa49b224f21e669a4f6012fc960e31842cb3e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "79d47637_81b80a18",
+        "filename": "drivers/gpu/drm/nouveau/nouveau_abi16.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 375,
+      "author": {
+        "id": 1133259
+      },
+      "writtenOn": "2015-10-17T07:14:22Z",
+      "side": 1,
+      "message": "\"... won the race.\"\n\nI really need to get my fingers under control...",
+      "parentUuid": "d90802ae_7c59416e",
+      "range": {
+        "startLine": 367,
+        "startChar": 0,
+        "endLine": 375,
+        "endChar": 25
+      },
+      "revId": "dc0fa49b224f21e669a4f6012fc960e31842cb3e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
