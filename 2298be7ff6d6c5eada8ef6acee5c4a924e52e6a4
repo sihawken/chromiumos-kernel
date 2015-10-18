@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d90802ae_9c3195bd",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 7
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1000073
+      },
+      "writtenOn": "2015-10-18T18:59:51Z",
+      "side": 1,
+      "message": "All references to VPD should be removed from the upstream submission.",
+      "revId": "2298be7ff6d6c5eada8ef6acee5c4a924e52e6a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d90802ae_7c170113",
+        "filename": "drivers/iio/light/ap3223.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 444,
+      "author": {
+        "id": 1000073
+      },
+      "writtenOn": "2015-10-18T18:59:51Z",
+      "side": 1,
+      "message": "The address can be set in the iio_chan_spec address field.\nIf it is passed in to this function, and ps_*_thresh is removed (I do not see where we actually used those values), this whole switch can be removed.",
+      "revId": "2298be7ff6d6c5eada8ef6acee5c4a924e52e6a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
