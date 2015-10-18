@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "99020a8c_af5539ad",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 7
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1127930
+      },
+      "writtenOn": "2015-10-18T19:39:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d90802ae_9c3195bd",
+      "revId": "2298be7ff6d6c5eada8ef6acee5c4a924e52e6a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d90802ae_7c170113",
         "filename": "drivers/iio/light/ap3223.c",
         "patchSetId": 7
@@ -30,6 +48,24 @@
       "writtenOn": "2015-10-18T18:59:51Z",
       "side": 1,
       "message": "The address can be set in the iio_chan_spec address field.\nIf it is passed in to this function, and ps_*_thresh is removed (I do not see where we actually used those values), this whole switch can be removed.",
+      "revId": "2298be7ff6d6c5eada8ef6acee5c4a924e52e6a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b9ec2e3d_fffc5f9e",
+        "filename": "drivers/iio/light/ap3223.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 444,
+      "author": {
+        "id": 1127930
+      },
+      "writtenOn": "2015-10-18T19:39:21Z",
+      "side": 1,
+      "message": "ps_*_thresh values were being used to begin with, but not used anymore. So removed. I will still need one check to determine if its rising or falling to bump the address by 2 (in case rising). I have moved that to the write_event handler (so that I can avoid one argument to this function).",
+      "parentUuid": "d90802ae_7c170113",
       "revId": "2298be7ff6d6c5eada8ef6acee5c4a924e52e6a4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
