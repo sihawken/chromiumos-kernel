@@ -52,6 +52,8 @@
 
 #define DISP_COLOR_CFG_MAIN			0x0400
 #define DISP_COLOR_START			0x0c00
+#define DISP_COLOR_WIDTH			0x0c50
+#define DISP_COLOR_HEIGHT			0x0c54
 
 enum OVL_INPUT_FORMAT {
 	OVL_INFMT_RGB565 = 0,
@@ -70,6 +72,13 @@ enum OVL_INPUT_FORMAT {
 
 #define	COLOR_BYPASS_ALL	BIT(7)
 #define	COLOR_SEQ_SEL		BIT(13)
+
+static void mtk_color_config(void __iomem *color_base, unsigned int w,
+		unsigned int h)
+{
+	writel(w, color_base + DISP_COLOR_WIDTH);
+	writel(h, color_base + DISP_COLOR_HEIGHT);
+}
 
 static void mtk_color_start(void __iomem *color_base)
 {
@@ -237,11 +246,13 @@ static const struct mtk_ddp_comp_funcs ddp_aal = {
 
 static const struct mtk_ddp_comp_funcs ddp_color0 = {
 	.comp_type = DDP_COMPONENT_COLOR0,
+	.comp_config = mtk_color_config,
 	.comp_power_on = mtk_color_start,
 };
 
 static const struct mtk_ddp_comp_funcs ddp_color1 = {
 	.comp_type = DDP_COMPONENT_COLOR1,
+	.comp_config = mtk_color_config,
 	.comp_power_on = mtk_color_start,
 };
 
