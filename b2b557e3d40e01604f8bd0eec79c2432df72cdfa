@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "79d47637_3c64dd48",
+        "filename": "drivers/regulator/max8973-regulator.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 667,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-10-19T16:56:54Z",
+      "side": 1,
+      "message": "nit: extra space here (and below)",
+      "range": {
+        "startLine": 667,
+        "startChar": 22,
+        "endLine": 667,
+        "endChar": 23
+      },
+      "revId": "b2b557e3d40e01604f8bd0eec79c2432df72cdfa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
