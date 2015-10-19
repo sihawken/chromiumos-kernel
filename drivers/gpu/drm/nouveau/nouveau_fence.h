@@ -53,7 +53,8 @@ struct nouveau_fence_chan {
 	char name[32];
 
 	struct nvif_notify notify;
-	int notify_ref, dead;
+	atomic_t notify_ref;
+	int dead;
 };
 
 struct nouveau_fence_priv {
