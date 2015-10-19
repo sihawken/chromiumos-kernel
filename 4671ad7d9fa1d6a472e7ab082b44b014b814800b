@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "79d47637_9cc99144",
+        "filename": "drivers/iio/light/ap3223.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 585,
+      "author": {
+        "id": 1000073
+      },
+      "writtenOn": "2015-10-19T01:28:39Z",
+      "side": 1,
+      "message": "There is no reason to hold the lock for this initialization.  Please put it on the declaration above.\nThat way, we can more closely sandwich the set_ps_thresh() call with the lock/unlock.",
+      "revId": "4671ad7d9fa1d6a472e7ab082b44b014b814800b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
