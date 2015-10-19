@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b90b4ea8_bba0df9a",
+        "filename": "drivers/iio/light/ap3223.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 589,
+      "author": {
+        "id": 1000073
+      },
+      "writtenOn": "2015-10-19T00:05:28Z",
+      "side": 1,
+      "message": "Sorry to flip flop on this, Suresh, but it looks like we get cleaner code if we hardwire in the addresses here.\nFor some reason I though we had two different channels with two different channel specs that could specify the two different addresses.\nBut we really have two different iio event specs, but we cannot specify address in the event spec.\n\nSo the simplest code is \"address \u003d (dir \u003d\u003d IIO_EV_DIR_RISING) ? AP3223_REG_PS_THDL_L : AP3223_REG_PS_THDH_L\";\nUnfortunately, chan-\u003eaddress does not completely specify the address.",
+      "revId": "de98b4df1a577e8ca45a32b35cefd1fe7a31827e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
