@@ -437,6 +437,9 @@
 		dr_mode = "host";
 		phys = <&usbphy2>;
 		phy-names = "usb2-phy";
+		resets = <&cru SRST_USBHOST1_PHY>;
+		reset-names = "usbphy";
+		snps,reset-phy-on-wakeup;
 		status = "disabled";
 	};
 
@@ -454,6 +457,8 @@
 		g-use-dma;
 		phys = <&usbphy0>;
 		phy-names = "usb2-phy";
+		resets = <&cru SRST_USBOTG_PHY>;
+		reset-names = "usbphy";
 		status = "disabled";
 	};
 
