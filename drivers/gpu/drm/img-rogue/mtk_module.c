@@ -1,6 +1,6 @@
 /*************************************************************************/ /*!
 @File
-@Title          MT8173 module setup
+@Title          MT8173 DRM module setup
 @Copyright      Copyright (c) Imagination Technologies Ltd. All Rights Reserved
 @License        Dual MIT/GPLv2
 
@@ -45,6 +45,7 @@ CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 #include <linux/device.h>
 #include <linux/dma-mapping.h>
 #include <drm/drmP.h>
+#include "pvrversion.h"
 #include "pvr_debug.h"
 #include "srvkm.h"
 #include "pvrmodule.h"
@@ -55,15 +56,16 @@ CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 #include "pvr_drm.h"
 #include "mt8173/mt8173_mfgsys.h"
 
-#if defined(SUPPORT_SHARED_SLC)
-#include "rgxapi_km.h"
-#endif
+#if PVRVERSION_MIN < 7
+
+#define PVRSRVCommonDriverInit   PVRSRVDriverInit
+#define PVRSRVCommonDriverDeinit PVRSRVDriverDeinit
 
 /*
  * DRVNAME is the name we use to register our driver.
  * DEVNAME is the name we use to register actual device nodes.
  */
-#define	DRVNAME		PVR_LDM_DRIVER_REGISTRATION_NAME
+#define DRVNAME		PVR_LDM_DRIVER_REGISTRATION_NAME
 #define DEVNAME		PVRSRV_MODNAME
 
 /*
@@ -71,8 +73,6 @@ CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
  */
 MODULE_SUPPORTED_DEVICE(DEVNAME);
 
-#if defined(SUPPORT_SHARED_SLC)
-EXPORT_SYMBOL(RGXInitSLC);
 #endif
 
 static int PVRSRVDriverRemove(struct platform_device *device);
@@ -102,8 +102,7 @@ static struct platform_driver powervr_driver = {
 	.shutdown	= PVRSRVDriverShutdown,
 };
 
-static IMG_BOOL bCalledSysInit = IMG_FALSE;
-
+#if PVRVERSION_MIN < 7
 /*!
 ******************************************************************************
 
@@ -120,9 +119,10 @@ static IMG_BOOL bCalledSysInit = IMG_FALSE;
 *****************************************************************************/
 int PVRSRVSystemInit(struct drm_device *pDrmDevice)
 {
+	static IMG_BOOL bCalledSysInit = IMG_FALSE;
 	struct platform_device *pDevice = pDrmDevice->platformdev;
 
-	PVR_TRACE(("PVRSRVSystemInit (pDevice=%p)", pDevice));
+	PVR_TRACE(("%s (pDevice=%p)", __func__, pDevice));
 
 	/* PVRSRVInit is only designed to be called once */
 	if (bCalledSysInit == IMG_FALSE)
@@ -154,9 +154,11 @@ int PVRSRVSystemInit(struct drm_device *pDrmDevice)
 *****************************************************************************/
 void PVRSRVSystemDeInit(struct platform_device *pDevice)
 {
-	PVR_TRACE(("PVRSRVSystemDeInit"));
+	PVR_TRACE(("%s (pDevice=%p)", __func__, pDevice));
+
 	PVRSRVDeInit(pDevice);
 }
+#endif
 
 /*!
 ******************************************************************************
@@ -174,10 +176,11 @@ void PVRSRVSystemDeInit(struct platform_device *pDevice)
 *****************************************************************************/
 static int PVRSRVDriverProbe(struct platform_device *pDevice)
 {
-	int result = 0;
-	PVR_TRACE(("PVRSRVDriverProbe (pDevice=%p)", pDevice));
+	int result;
 
-	if (OSStringCompare(pDevice->name,DEVNAME) != 0)
+	PVR_TRACE(("%s (pDevice=%p)", __func__, pDevice));
+
+	if (OSStringCompare(pDevice->name, DEVNAME) != 0)
 	{
 		result = MTKMFGBaseInit(pDevice);
 		if (result != 0)
@@ -185,11 +188,12 @@ static int PVRSRVDriverProbe(struct platform_device *pDevice)
 	}
 
 	result = drm_platform_init(&sPVRDRMDriver, pDevice);
-
+#if PVRVERSION_MIN < 7
 	if (result == 0)
 	{
 		PVRSRVDeviceInit();
 	}
+#endif
 
 	return result;
 }
@@ -212,11 +216,14 @@ static int PVRSRVDriverProbe(struct platform_device *pDevice)
 *****************************************************************************/
 static int PVRSRVDriverRemove(struct platform_device *pDevice)
 {
-	PVR_TRACE(("PVRSRVDriverRemove (pDevice=%p)", pDevice));
+	PVR_TRACE(("%s (pDevice=%p)", __func__, pDevice));
 
+#if PVRVERSION_MIN < 7
 	PVRSRVDeviceDeinit();
+#endif
 	MTKMFGBaseDeInit(pDevice);
 	drm_put_dev(platform_get_drvdata(pDevice));
+
 	return 0;
 }
 
@@ -239,9 +246,8 @@ static int PVRSRVDriverRemove(struct platform_device *pDevice)
 *****************************************************************************/
 int PVRSRVOpen(struct drm_device unref__ *dev, struct drm_file *pDRMFile)
 {
-	int err;
-
 	struct file *pFile = PVR_FILE_FROM_DRM_FILE(pDRMFile);
+	int err;
 
 	if (!try_module_get(THIS_MODULE))
 	{
@@ -298,7 +304,8 @@ void PVRSRVRelease(struct drm_device unref__ *dev, struct drm_file *pDRMFile)
  information about the device (eg. 'cat /sys/kernel/debug/pvr/nodes')
 
  __init places the function in a special memory section that the kernel frees
- once the function has been run.  Refer also to module_init() macro call below.
+ once the function has been run.  Refer also to late_initcall() macro call
+ below.
 
  @input none
 
@@ -309,7 +316,7 @@ static int __init PVRCore_Init(void)
 {
 	int error = 0;
 
-	PVR_TRACE(("PVRCore_Init"));
+	PVR_TRACE(("%s", __func__));
 
 #if defined(PDUMP)
 	error = dbgdrv_init();
@@ -319,7 +326,7 @@ static int __init PVRCore_Init(void)
 	}
 #endif
 
-	if ((error = PVRSRVDriverInit()) != 0)
+	if ((error = PVRSRVCommonDriverInit()) != 0)
 	{
 		return error;
 	}
@@ -327,7 +334,9 @@ static int __init PVRCore_Init(void)
 	error = platform_driver_register(&powervr_driver);
 	if (error != 0)
 	{
-		PVR_DPF((PVR_DBG_ERROR, "PVRCore_Init: unable to register platform driver (%d)", error));
+		PVR_DPF((PVR_DBG_ERROR,
+				 "%s: unable to register platform driver (err=%d)",
+				 __func__, error));
 		return error;
 	}
 
@@ -340,7 +349,7 @@ static int __init PVRCore_Init(void)
 
  @Function		PVRCore_Cleanup
 
- @Description	
+ @Description
 
  Remove the driver from the kernel.
 
@@ -357,16 +366,17 @@ static int __init PVRCore_Init(void)
 *****************************************************************************/
 static void __exit PVRCore_Cleanup(void)
 {
-	PVR_TRACE(("PVRCore_Cleanup"));
+	PVR_TRACE(("%s", __func__));
 
 	platform_driver_unregister(&powervr_driver);
 
-	PVRSRVDriverDeinit();
+	PVRSRVCommonDriverDeinit();
 
 #if defined(PDUMP)
 	dbgdrv_cleanup();
 #endif
-	PVR_TRACE(("PVRCore_Cleanup: unloading"));
+
+	PVR_TRACE(("%s: unloaded", __func__));
 }
 
 /*
@@ -375,5 +385,5 @@ static void __exit PVRCore_Cleanup(void)
  * statically as well; in both cases they define the function the kernel will
  * run to start/stop the driver.
 */
-module_init(PVRCore_Init);
+late_initcall(PVRCore_Init);
 module_exit(PVRCore_Cleanup);

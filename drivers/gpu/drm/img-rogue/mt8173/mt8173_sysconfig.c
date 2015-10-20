@@ -41,6 +41,7 @@ IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN
 CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 */ /**************************************************************************/
 
+#include "pvrversion.h"
 #include "pvrsrv_device.h"
 #include "syscommon.h"
 #include "mt8173_sysconfig.h"
@@ -66,6 +67,9 @@ static PVRSRV_SYSTEM_CONFIG 	gsSysConfig;
 
 static PHYS_HEAP_FUNCTIONS	gsPhysHeapFuncs;
 static PHYS_HEAP_CONFIG		gsPhysHeapConfig;
+#if PVRVERSION_MIN >= 7
+static PHYS_HEAP_REGION		gsPhysHeapRegion;
+#endif
 
 /*
 	CPU to Device physcial address translation
@@ -281,14 +285,21 @@ PVRSRV_ERROR SysCreateConfigData(PVRSRV_SYSTEM_CONFIG **ppsSysConfig, void *hDev
 	gsPhysHeapConfig.pszPDumpMemspaceName = "SYSMEM";
 	gsPhysHeapConfig.eType = PHYS_HEAP_TYPE_UMA;
 	gsPhysHeapConfig.psMemFuncs = &gsPhysHeapFuncs;
+#if PVRVERSION_MIN >= 7
+	gsPhysHeapConfig.hPrivData = NULL;
+	gsPhysHeapRegion.sStartAddr.uiAddr = 0;
+	gsPhysHeapRegion.uiSize = 0;
+
+	gsPhysHeapConfig.pasRegions = &gsPhysHeapRegion;
+#else
 	gsPhysHeapConfig.hPrivData = (IMG_HANDLE)&gsSysConfig;
-	#if 1
 	gsPhysHeapConfig.sStartAddr.uiAddr = 0;
 	gsPhysHeapConfig.uiSize = 0;
-	#endif
 
 	gsSysConfig.pasPhysHeaps = &gsPhysHeapConfig;
 	gsSysConfig.ui32PhysHeapCount = sizeof(gsPhysHeapConfig) / sizeof(PHYS_HEAP_CONFIG);
+#endif
+
 /*
 add for new DDK 1.1.2550513
 */
@@ -335,6 +346,12 @@ add for new DDK 1.1.2550513
 		PVR_DPF((PVR_DBG_ERROR, "irq_res = NULL!"));
 		return PVRSRV_ERROR_INIT_FAILURE;
 	}
+
+#if PVRVERSION_MIN >= 7
+	/* Device's physical heaps */
+	gsDevices[0].pasPhysHeaps			= &gsPhysHeapConfig;
+	gsDevices[0].ui32PhysHeapCount		= sizeof(gsPhysHeapConfig) / sizeof(PHYS_HEAP_CONFIG);
+#endif
 
 	reg_res = platform_get_resource(pDevice, IORESOURCE_MEM, 0);
 	if (reg_res) {
