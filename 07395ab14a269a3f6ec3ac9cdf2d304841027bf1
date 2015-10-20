@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "79d47637_0ceb2a1b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2015-10-20T16:29:48Z",
+      "side": 1,
+      "message": "s/cause/caused/ \nCheck previous patches as well.",
+      "revId": "07395ab14a269a3f6ec3ac9cdf2d304841027bf1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
