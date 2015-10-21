@@ -40,6 +40,7 @@ COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER
 IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN
 CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 */ /**************************************************************************/
+#define DEBUG
 /* for the offsetof macro */
 #include <stddef.h> 
 
@@ -2717,6 +2718,8 @@ PVRSRV_ERROR PVRSRVRGXKickTA3DKM(RGX_SERVER_RENDER_CONTEXT	*psRenderContext,
 	*pbCommittedRefCountsTA = IMG_FALSE;
 	*pbCommittedRefCounts3D = IMG_FALSE;
 
+	pr_debug("%s(%s, pmr: %u) BEGIN\n", __func__, szFenceName, ui32SyncPMRCount);
+
 	eError = SyncAddrListPopulate(&psRenderContext->sSyncAddrListTAFence,
 										ui32ClientTAFenceCount,
 										apsClientTAFenceSyncPrimBlock,
@@ -3362,6 +3365,7 @@ PVRSRV_ERROR PVRSRVRGXKickTA3DKM(RGX_SERVER_RENDER_CONTEXT	*psRenderContext,
 
 	*pi32UpdateFenceFD = i32UpdateFenceFD;
 
+	pr_debug("%s(%s, pmr: %u) DONE\n", __func__, szFenceName, ui32SyncPMRCount);
 	return PVRSRV_OK;
 
 fail_3dacquirecmd:

@@ -116,8 +116,14 @@ reservation_object_get_list(struct reservation_object *obj)
 static inline struct fence *
 reservation_object_get_excl(struct reservation_object *obj)
 {
-	return rcu_dereference_protected(obj->fence_excl,
+	struct fence *fence;
+	fence = rcu_dereference_protected(obj->fence_excl,
 					 reservation_object_held(obj));
+	if (fence)
+		pr_debug("%s(ro: %p) => %u#%u\n", __func__, obj, fence->context, fence->seqno);
+	else
+		pr_debug("%s(ro: %p) => NULL\n", __func__, obj);
+	return fence;
 }
 
 int reservation_object_reserve_shared(struct reservation_object *obj);

@@ -13,7 +13,7 @@
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
  * GNU General Public License for more details.
  */
-
+#define DEBUG
 #include <linux/module.h>
 #include <drm/drm_sync_helper.h>
 #include <linux/slab.h>
@@ -27,6 +27,8 @@ void drm_add_reservation(struct reservation_object *resv,
 			 unsigned int *num_resvs, bool exclusive)
 {
 	unsigned int r;
+
+	pr_debug("%s(ro: %p, excl: %u)\n", __func__, resv, exclusive);
 
 	for (r = 0; r < *num_resvs; r++) {
 		if (resvs[r] == resv)
@@ -44,6 +46,8 @@ int drm_lock_reservations(struct reservation_object **resvs,
 {
 	unsigned int r;
 	struct reservation_object *slow_res = NULL;
+
+	pr_debug("%s(num_resvs: %u)\n", __func__, num_resvs);
 
 	ww_acquire_init(ctx, &reservation_ww_class);
 
@@ -89,6 +93,8 @@ void drm_unlock_reservations(struct reservation_object **resvs,
 {
 	unsigned int r;
 
+	pr_debug("%s(num_resvs: %u)\n", __func__, num_resvs);
+
 	for (r = 0; r < num_resvs; r++)
 		ww_mutex_unlock(&resvs[r]->lock);
 
@@ -96,20 +102,24 @@ void drm_unlock_reservations(struct reservation_object **resvs,
 }
 EXPORT_SYMBOL(drm_unlock_reservations);
 
-static void reservation_cb_fence_cb(struct fence *fence, struct fence_cb *cb)
+static void drm_reservation_cb_fence_cb(struct fence *fence, struct fence_cb *cb)
 {
 	struct drm_reservation_fence_cb *rfcb =
 		container_of(cb, struct drm_reservation_fence_cb, base);
 	struct drm_reservation_cb *rcb = rfcb->parent;
+
+	pr_debug("%s(%u#%u, cb: %p)\n", __func__, fence->context, fence->seqno, cb);
 
 	if (atomic_dec_and_test(&rcb->count))
 		schedule_work(&rcb->work);
 }
 
 static void
-reservation_cb_cleanup(struct drm_reservation_cb *rcb)
+drm_reservation_cb_cleanup(struct drm_reservation_cb *rcb)
 {
 	unsigned cb;
+
+	pr_debug("%s(rcb: %p) num_fence_cbs: %u\n", __func__, rcb, rcb->num_fence_cbs);
 
 	for (cb = 0; cb < rcb->num_fence_cbs; cb++) {
 		if (rcb->fence_cbs[cb]) {
@@ -125,7 +135,7 @@ reservation_cb_cleanup(struct drm_reservation_cb *rcb)
 	rcb->num_fence_cbs = 0;
 }
 
-static void reservation_cb_work(struct work_struct *pwork)
+static void drm_reservation_cb_work(struct work_struct *pwork)
 {
 	struct drm_reservation_cb *rcb =
 		container_of(pwork, struct drm_reservation_cb, work);
@@ -133,16 +143,20 @@ static void reservation_cb_work(struct work_struct *pwork)
 	 * clean up everything before calling the callback, because the callback
 	 * may free structure containing rcb and work_struct
 	 */
-	reservation_cb_cleanup(rcb);
+	pr_debug("%s(rcb: %p)\n", __func__, rcb);
+	drm_reservation_cb_cleanup(rcb);
+	pr_debug("%s(rcb: %p) calling: %p(%p)\n", __func__, rcb, rcb->func, rcb->context);
 	rcb->func(rcb, rcb->context);
 }
 
 static int
-reservation_cb_add_fence_cb(struct drm_reservation_cb *rcb, struct fence *fence)
+drm_reservation_cb_add_fence_cb(struct drm_reservation_cb *rcb, struct fence *fence)
 {
 	int ret = 0;
 	struct drm_reservation_fence_cb *fence_cb;
 	struct drm_reservation_fence_cb **new_fence_cbs;
+
+	pr_debug("%s(rcb: %p, %u#%u)\n", __func__, rcb, fence->context, fence->seqno);
 
 	new_fence_cbs = krealloc(rcb->fence_cbs,
 				(rcb->num_fence_cbs + 1)
@@ -166,7 +180,9 @@ reservation_cb_add_fence_cb(struct drm_reservation_cb *rcb, struct fence *fence)
 	rcb->fence_cbs[rcb->num_fence_cbs] = fence_cb;
 	atomic_inc(&rcb->count);
 	ret = fence_add_callback(fence, &fence_cb->base,
-					reservation_cb_fence_cb);
+				 drm_reservation_cb_fence_cb);
+	pr_debug("%s(rcb: %p, %u#%u) fence_add_callback(fcb:%p, drm_reservation_cb_fence_cb:%p) => %d count: %u\n", __func__, rcb, fence->context, fence->seqno,
+		 &fence_cb->base, drm_reservation_cb_fence_cb, ret, atomic_read(&rcb->count));
 	if (ret == -ENOENT) {
 		/* already signaled */
 		atomic_dec(&rcb->count);
@@ -188,12 +204,14 @@ void
 drm_reservation_cb_init(struct drm_reservation_cb *rcb,
 			drm_reservation_cb_func_t func, void *context)
 {
-	INIT_WORK(&rcb->work, reservation_cb_work);
+	INIT_WORK(&rcb->work, drm_reservation_cb_work);
 	atomic_set(&rcb->count, 1);
 	rcb->num_fence_cbs = 0;
 	rcb->fence_cbs = NULL;
 	rcb->func = func;
 	rcb->context = context;
+
+	pr_debug("%s(rcb: %p, func: %p ctx: %p) count: %u\n", __func__, rcb, func, context, atomic_read(&rcb->count));
 }
 EXPORT_SYMBOL(drm_reservation_cb_init);
 
@@ -206,6 +224,8 @@ drm_reservation_cb_add(struct drm_reservation_cb *rcb,
 	unsigned shared_count = 0, f;
 	struct fence **shared_fences = NULL;
 
+	pr_debug("%s(rcb: %p, ro: %p, excl: %u) count: %u\n", __func__, rcb, resv, exclusive, atomic_read(&rcb->count));
+
 	/* enum all the fences in the reservation and add callbacks */
 	ret = reservation_object_get_fences_rcu(resv, &fence,
 					&shared_count, &shared_fences);
@@ -213,19 +233,19 @@ drm_reservation_cb_add(struct drm_reservation_cb *rcb,
 		return ret;
 
 	if (fence) {
-		ret = reservation_cb_add_fence_cb(rcb, fence);
+		ret = drm_reservation_cb_add_fence_cb(rcb, fence);
 		if (ret < 0) {
-			reservation_cb_cleanup(rcb);
+			drm_reservation_cb_cleanup(rcb);
 			goto error;
 		}
 	}
 
 	if (exclusive) {
 		for (f = 0; f < shared_count; f++) {
-			ret = reservation_cb_add_fence_cb(rcb,
+			ret = drm_reservation_cb_add_fence_cb(rcb,
 						shared_fences[f]);
 			if (ret < 0) {
-				reservation_cb_cleanup(rcb);
+				drm_reservation_cb_cleanup(rcb);
 				goto error;
 			}
 		}
@@ -246,6 +266,8 @@ EXPORT_SYMBOL(drm_reservation_cb_add);
 void
 drm_reservation_cb_done(struct drm_reservation_cb *rcb)
 {
+	pr_debug("%s(rcb: %p) count: %u\n", __func__, rcb, atomic_read(&rcb->count));
+
 	/*
 	 * we need to decrement from initial 1
 	 * and trigger the callback in case all the
@@ -266,15 +288,17 @@ EXPORT_SYMBOL(drm_reservation_cb_done);
 void
 drm_reservation_cb_fini(struct drm_reservation_cb *rcb)
 {
+	pr_debug("%s(rcb: %p) count: %u\n", __func__, rcb, atomic_read(&rcb->count));
 	/* make sure no work will be triggered */
 	atomic_set(&rcb->count, 0);
 	cancel_work_sync(&rcb->work);
-	reservation_cb_cleanup(rcb);
+	drm_reservation_cb_cleanup(rcb);
 }
 EXPORT_SYMBOL(drm_reservation_cb_fini);
 
 static bool sw_fence_enable_signaling(struct fence *f)
 {
+	pr_debug("%s(%u#%u)\n", __func__, f->context, f->seqno);
 	return true;
 }
 
@@ -308,6 +332,8 @@ struct fence *drm_sw_fence_new(unsigned int context, unsigned seqno)
 		   &sw_fence_ops,
 		   &sw_fence_lock,
 		   context, seqno);
+
+	pr_debug("%s(%u#%u)\n", __func__, fence->context, fence->seqno);
 
 	return fence;
 }

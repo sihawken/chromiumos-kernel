@@ -17,7 +17,7 @@
  * FITNESS FOR A PARTICULAR PURPOSE.  See the GNU General Public License for
  * more details.
  */
-
+#define DEBUG
 #include <linux/slab.h>
 #include <linux/export.h>
 #include <linux/atomic.h>
@@ -71,6 +71,10 @@ int fence_signal_locked(struct fence *fence)
 	if (WARN_ON(!fence))
 		return -EINVAL;
 
+	pr_debug("%s(%u#%u) en: %u sig: %u\n", __func__, fence->context, fence->seqno,
+		 test_bit(FENCE_FLAG_ENABLE_SIGNAL_BIT, &fence->flags),
+		 test_bit(FENCE_FLAG_SIGNALED_BIT, &fence->flags));
+
 	if (!ktime_to_ns(fence->timestamp)) {
 		fence->timestamp = ktime_get();
 		smp_mb__before_atomic();
@@ -88,6 +92,7 @@ int fence_signal_locked(struct fence *fence)
 
 	list_for_each_entry_safe(cur, tmp, &fence->cb_list, node) {
 		list_del_init(&cur->node);
+		pr_debug("%s(%u#%u) calling %p\n", __func__, fence->context, fence->seqno, cur->func);
 		cur->func(fence, cur);
 	}
 	return ret;
@@ -111,13 +116,19 @@ int fence_signal(struct fence *fence)
 	if (!fence)
 		return -EINVAL;
 
+	pr_debug("%s(%u#%u) en: %u sig: %u\n", __func__, fence->context, fence->seqno,
+		 test_bit(FENCE_FLAG_ENABLE_SIGNAL_BIT, &fence->flags),
+		 test_bit(FENCE_FLAG_SIGNALED_BIT, &fence->flags));
+
 	if (!ktime_to_ns(fence->timestamp)) {
 		fence->timestamp = ktime_get();
 		smp_mb__before_atomic();
 	}
 
-	if (test_and_set_bit(FENCE_FLAG_SIGNALED_BIT, &fence->flags))
+	if (test_and_set_bit(FENCE_FLAG_SIGNALED_BIT, &fence->flags)) {
+		pr_debug("%s(%u#%u) already signaled\n", __func__, fence->context, fence->seqno);
 		return -EINVAL;
+	}
 
 	trace_fence_signaled(fence);
 
@@ -127,6 +138,7 @@ int fence_signal(struct fence *fence)
 		spin_lock_irqsave(fence->lock, flags);
 		list_for_each_entry_safe(cur, tmp, &fence->cb_list, node) {
 			list_del_init(&cur->node);
+			pr_debug("%s(%u#%u) calling %p\n", __func__, fence->context, fence->seqno, cur->func);
 			cur->func(fence, cur);
 		}
 		spin_unlock_irqrestore(fence->lock, flags);
@@ -160,7 +172,9 @@ fence_wait_timeout(struct fence *fence, bool intr, signed long timeout)
 		return -EINVAL;
 
 	trace_fence_wait_start(fence);
+	pr_debug("%s(%u#%u) wait start intr: %u timeout: %ld\n", __func__, fence->context, fence->seqno, intr, timeout);
 	ret = fence->ops->wait(fence, intr, timeout);
+	pr_debug("%s(%u#%u) wait end => %ld\n", __func__, fence->context, fence->seqno, ret);
 	trace_fence_wait_end(fence);
 	return ret;
 }
@@ -172,6 +186,9 @@ void fence_release(struct kref *kref)
 			container_of(kref, struct fence, refcount);
 
 	trace_fence_destroy(fence);
+	pr_debug("%s(%u#%u) en: %u sig: %u\n", __func__, fence->context, fence->seqno,
+		 test_bit(FENCE_FLAG_ENABLE_SIGNAL_BIT, &fence->flags),
+		 test_bit(FENCE_FLAG_SIGNALED_BIT, &fence->flags));
 
 	BUG_ON(!list_empty(&fence->cb_list));
 
@@ -184,6 +201,10 @@ EXPORT_SYMBOL(fence_release);
 
 void fence_free(struct fence *fence)
 {
+	pr_debug("%s(%u#%u) en: %u sig: %u\n", __func__, fence->context, fence->seqno,
+		 test_bit(FENCE_FLAG_ENABLE_SIGNAL_BIT, &fence->flags),
+		 test_bit(FENCE_FLAG_SIGNALED_BIT, &fence->flags));
+
 	kfree_rcu(fence, rcu);
 }
 EXPORT_SYMBOL(fence_free);
@@ -198,6 +219,10 @@ EXPORT_SYMBOL(fence_free);
 void fence_enable_sw_signaling(struct fence *fence)
 {
 	unsigned long flags;
+
+	pr_debug("%s(%u#%u) en: %u sig: %u\n", __func__, fence->context, fence->seqno,
+		 test_bit(FENCE_FLAG_ENABLE_SIGNAL_BIT, &fence->flags),
+		 test_bit(FENCE_FLAG_SIGNALED_BIT, &fence->flags));
 
 	if (!test_and_set_bit(FENCE_FLAG_ENABLE_SIGNAL_BIT, &fence->flags) &&
 	    !test_bit(FENCE_FLAG_SIGNALED_BIT, &fence->flags)) {
@@ -245,6 +270,10 @@ int fence_add_callback(struct fence *fence, struct fence_cb *cb,
 
 	if (WARN_ON(!fence || !func))
 		return -EINVAL;
+
+	pr_debug("%s(%u#%u, cb: %p, func: %p) en: %u sig: %u\n", __func__, fence->context, fence->seqno, cb, func,
+		 test_bit(FENCE_FLAG_ENABLE_SIGNAL_BIT, &fence->flags),
+		 test_bit(FENCE_FLAG_SIGNALED_BIT, &fence->flags));
 
 	if (test_bit(FENCE_FLAG_SIGNALED_BIT, &fence->flags)) {
 		INIT_LIST_HEAD(&cb->node);
@@ -298,6 +327,10 @@ fence_remove_callback(struct fence *fence, struct fence_cb *cb)
 	unsigned long flags;
 	bool ret;
 
+	pr_debug("%s(%u#%u, cb: %p) en: %u sig: %u\n", __func__, fence->context, fence->seqno, cb,
+		 test_bit(FENCE_FLAG_ENABLE_SIGNAL_BIT, &fence->flags),
+		 test_bit(FENCE_FLAG_SIGNALED_BIT, &fence->flags));
+
 	spin_lock_irqsave(fence->lock, flags);
 
 	ret = !list_empty(&cb->node);
@@ -325,6 +358,10 @@ fence_default_wait_cb(struct fence *fence, struct fence_cb *cb)
 	struct default_wait_cb *wait =
 		container_of(cb, struct default_wait_cb, base);
 
+	pr_debug("%s(%u#%u, cb: %p) en: %u sig: %u\n", __func__, fence->context, fence->seqno, cb,
+		 test_bit(FENCE_FLAG_ENABLE_SIGNAL_BIT, &fence->flags),
+		 test_bit(FENCE_FLAG_SIGNALED_BIT, &fence->flags));
+
 	wake_up_state(wait->task, TASK_NORMAL);
 }
 
@@ -345,6 +382,10 @@ fence_default_wait(struct fence *fence, bool intr, signed long timeout)
 	unsigned long flags;
 	signed long ret = timeout;
 	bool was_set;
+
+	pr_debug("%s(%u#%u, intr: %u, timeout: %ld) en: %u sig: %u\n", __func__, fence->context, fence->seqno, intr, timeout,
+		 test_bit(FENCE_FLAG_ENABLE_SIGNAL_BIT, &fence->flags),
+		 test_bit(FENCE_FLAG_SIGNALED_BIT, &fence->flags));
 
 	if (test_bit(FENCE_FLAG_SIGNALED_BIT, &fence->flags))
 		return timeout;
@@ -431,5 +472,7 @@ fence_init(struct fence *fence, const struct fence_ops *ops,
 	fence->flags = 0UL;
 
 	trace_fence_init(fence);
+
+	pr_debug("%s(%u#%u)\n", __func__, fence->context, fence->seqno);
 }
 EXPORT_SYMBOL(fence_init);

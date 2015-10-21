@@ -191,8 +191,10 @@ void fence_free(struct fence *fence);
  */
 static inline struct fence *fence_get(struct fence *fence)
 {
-	if (fence)
+	if (fence) {
+		pr_debug("%s(%u#%u)\n", __func__, fence->context, fence->seqno);
 		kref_get(&fence->refcount);
+	}
 	return fence;
 }
 
@@ -204,6 +206,7 @@ static inline struct fence *fence_get(struct fence *fence)
  */
 static inline struct fence *fence_get_rcu(struct fence *fence)
 {
+	pr_debug("%s(%u#%u)\n", __func__, fence->context, fence->seqno);
 	if (kref_get_unless_zero(&fence->refcount))
 		return fence;
 	else
@@ -216,6 +219,7 @@ static inline struct fence *fence_get_rcu(struct fence *fence)
  */
 static inline void fence_put(struct fence *fence)
 {
+	pr_debug("%s(%u#%u)\n", __func__, fence->context, fence->seqno);
 	if (fence)
 		kref_put(&fence->refcount, fence_release);
 }
@@ -242,6 +246,10 @@ void fence_enable_sw_signaling(struct fence *fence);
 static inline bool
 fence_is_signaled_locked(struct fence *fence)
 {
+	pr_debug("%s(%u#%u) en: %u sig: %u\n", __func__, fence->context, fence->seqno,
+		 test_bit(FENCE_FLAG_ENABLE_SIGNAL_BIT, &fence->flags),
+		 test_bit(FENCE_FLAG_SIGNALED_BIT, &fence->flags));
+
 	if (test_bit(FENCE_FLAG_SIGNALED_BIT, &fence->flags))
 		return true;
 
@@ -270,6 +278,10 @@ fence_is_signaled_locked(struct fence *fence)
 static inline bool
 fence_is_signaled(struct fence *fence)
 {
+	pr_debug("%s(%u#%u) en: %u sig: %u\n", __func__, fence->context, fence->seqno,
+		 test_bit(FENCE_FLAG_ENABLE_SIGNAL_BIT, &fence->flags),
+		 test_bit(FENCE_FLAG_SIGNALED_BIT, &fence->flags));
+
 	if (test_bit(FENCE_FLAG_SIGNALED_BIT, &fence->flags))
 		return true;
 
@@ -325,6 +337,10 @@ signed long fence_wait_timeout(struct fence *, bool intr, signed long timeout);
 static inline signed long fence_wait(struct fence *fence, bool intr)
 {
 	signed long ret;
+
+	pr_debug("%s(%u#%u, intr: %u) en: %u sig: %u\n", __func__, fence->context, fence->seqno, intr,
+		 test_bit(FENCE_FLAG_ENABLE_SIGNAL_BIT, &fence->flags),
+		 test_bit(FENCE_FLAG_SIGNALED_BIT, &fence->flags));
 
 	/* Since fence_wait_timeout cannot timeout with
 	 * MAX_SCHEDULE_TIMEOUT, only valid return values are

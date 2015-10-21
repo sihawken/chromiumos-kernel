@@ -74,7 +74,7 @@ extern "C" {
 #define DBGPRIV_LAST			0x200UL  /*!< Always set to highest mask value. Privately used by pvr_debug. */
 
 
-#if !defined(PVRSRV_NEED_PVR_ASSERT) && defined(DEBUG)
+#if !defined(PVRSRV_NEED_PVR_ASSERT) && defined(DRM_POWERVR_ROGUE_DEBUG)
 #define PVRSRV_NEED_PVR_ASSERT
 #endif
 
@@ -82,7 +82,7 @@ extern "C" {
 #define PVRSRV_NEED_PVR_DPF
 #endif
 
-#if !defined(PVRSRV_NEED_PVR_TRACE) && (defined(DEBUG) || defined(TIMING))
+#if !defined(PVRSRV_NEED_PVR_TRACE) && (defined(DRM_POWERVR_ROGUE_DEBUG) || defined(TIMING))
 #define PVRSRV_NEED_PVR_TRACE
 #endif
 
@@ -238,7 +238,7 @@ IMG_IMPORT void IMG_CALLCONV PVRSRVDebugAssertFail(const IMG_CHAR *pszFile,
 #endif
 
 	/* Some are compiled out completely in release builds */
-#if defined(DEBUG)
+#if defined(DRM_POWERVR_ROGUE_DEBUG)
 	#define __PVR_DPF_0x004UL(...) PVRSRVDebugPrintf(DBGPRIV_WARNING, __VA_ARGS__)
 	#define __PVR_DPF_0x008UL(...) PVRSRVDebugPrintf(DBGPRIV_MESSAGE, __VA_ARGS__)
 	#define __PVR_DPF_0x010UL(...) PVRSRVDebugPrintf(DBGPRIV_VERBOSE, __VA_ARGS__)
@@ -257,7 +257,7 @@ IMG_IMPORT void IMG_CALLCONV PVRSRVDebugAssertFail(const IMG_CHAR *pszFile,
 	/* Translate the different log levels to separate macros
 	 * so they can each be compiled out.
 	 */
-#if defined(DEBUG)
+#if defined(DRM_POWERVR_ROGUE_DEBUG)
 	#define __PVR_DPF(lvl, ...) __PVR_DPF_ ## lvl (__FILE__, __LINE__, __VA_ARGS__)
 #else
 	#define __PVR_DPF(lvl, ...) __PVR_DPF_ ## lvl ("", 0, __VA_ARGS__)
@@ -375,7 +375,7 @@ IMG_IMPORT void IMG_CALLCONV PVRSRVDebugPrintfDumpCCB(void);
 	#define PVR_DPF_RETURN \
 		do { PVR_DPF((PVR_DBG_CALLTRACE, "-< %s:%d returned", __func__, __LINE__)); return; MSC_SUPPRESS_4127 } while (0)
 
-	#if !defined(DEBUG)
+	#if !defined(DRM_POWERVR_ROGUE_DEBUG)
 	#error PVR DPF Function trace enabled in release build, rectify
 	#endif
 
@@ -457,7 +457,7 @@ IMG_IMPORT void IMG_CALLCONV PVRSRVTrace(const IMG_CHAR* pszFormat, ... )
 #endif /* defined(PVRSRV_NEED_PVR_ASSERT) */
 
 /* Macros used to trace calls */
-#if defined(DEBUG)
+#if defined(DRM_POWERVR_ROGUE_DEBUG)
 	#define PVR_DBG_FILELINE , __FILE__, __LINE__
 	#define PVR_DBG_FILELINE_PARAM , const IMG_CHAR *pszaFile, IMG_UINT32 ui32Line
 	#define PVR_DBG_FILELINE_ARG , pszaFile, ui32Line

@@ -41,7 +41,7 @@ COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER
 IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN
 CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 */ /**************************************************************************/
-
+#define DEBUG
 #include <linux/kernel.h>
 #include <linux/slab.h>
 
@@ -173,10 +173,11 @@ pvr_fence_context_signal_fences(struct work_struct *data)
 	spin_unlock_irqrestore(&fctx->list_lock, flags);
 
 	list_for_each_entry_safe(pvr_fence, tmp, &signal_list, signal_head) {
-
+		struct fence *fence = pvr_fence->fence;
 		PVR_FENCE_TRACE(&pvr_fence->base, "signalled fence (%s)\n",
 				pvr_fence->name);
 		list_del(&pvr_fence->signal_head);
+		pr_debug("%s: signal fence(%u#%u) (%s)\n", __func__, fence->context, fence->seqno, pvr_fence->name);
 		fence_signal(pvr_fence->fence);
 		fence_put(pvr_fence->fence);
 	}
@@ -328,6 +329,8 @@ pvr_fence_enable_signaling(struct fence *fence)
 	struct pvr_fence_context *fctx = pvr_fence->fctx;
 	unsigned long flags;
 
+	pr_debug("%s(%u#%u) (%s)\n", __func__, fence->context, fence->seqno, pvr_fence->name);
+
 	WARN_ON_SMP(!spin_is_locked(&fctx->lock));
 
 	if (pvr_fence_sync_value_met(pvr_fence,
@@ -350,8 +353,11 @@ static bool
 pvr_fence_is_signaled(struct fence *fence)
 {
 	struct pvr_fence *pvr_fence = to_pvr_fence(fence);
+	bool ret;
 
-	return pvr_fence_sync_value_met(pvr_fence, PVR_FENCE_SYNC_VAL_SIGNALED);
+	ret = pvr_fence_sync_value_met(pvr_fence, PVR_FENCE_SYNC_VAL_SIGNALED);
+	pr_debug("%s(%u#%u) (%s) => %u\n", __func__, fence->context, fence->seqno, pvr_fence->name, ret);
+	return ret;
 }
 
 static void
@@ -360,6 +366,8 @@ pvr_fence_release(struct fence *fence)
 	struct pvr_fence *pvr_fence = to_pvr_fence(fence);
 	struct pvr_fence_context *fctx = pvr_fence->fctx;
 	unsigned long flags;
+
+	pr_debug("%s(%u#%u) (%s)\n", __func__, fence->context, fence->seqno, pvr_fence->name);
 
 	PVR_FENCE_TRACE(&pvr_fence->base, "released fence (%s)\n",
 			pvr_fence->name);
@@ -398,6 +406,7 @@ pvr_fence_create(struct pvr_fence_context *fctx, const char *name)
 	unsigned seqno;
 	unsigned long flags;
 	PVRSRV_ERROR srv_err;
+	struct fence *fence;
 
 	pvr_fence = kzalloc(sizeof(*pvr_fence), GFP_KERNEL);
 	if (!pvr_fence)
@@ -413,7 +422,7 @@ pvr_fence_create(struct pvr_fence_context *fctx, const char *name)
 	INIT_LIST_HEAD(&pvr_fence->signal_head);
 	pvr_fence->fctx = fctx;
 	pvr_fence->name = name;
-	pvr_fence->fence = &pvr_fence->base;
+	fence = pvr_fence->fence = &pvr_fence->base;
 
 	seqno = pvr_fence_context_seqno_next(fctx);
 	fence_init(&pvr_fence->base, &pvr_fence_ops, &fctx->lock,
@@ -424,6 +433,7 @@ pvr_fence_create(struct pvr_fence_context *fctx, const char *name)
 	spin_unlock_irqrestore(&fctx->list_lock, flags);
 
 	PVR_FENCE_TRACE(&pvr_fence->base, "created fence (%s)\n", name);
+	pr_debug("%s(%s) => %u#%u)\n", __func__, name, fence->context, fence->seqno);
 
 	return pvr_fence;
 
@@ -470,6 +480,8 @@ pvr_fence_foreign_release(struct fence *fence)
 			pvr_fence->fence->context, pvr_fence->fence->seqno,
 			pvr_fence->name);
 
+	pr_debug("%s(%u#%u) (%s)\n", __func__, fence->context, fence->seqno, pvr_fence->name);
+
 	pvr_fence_sync_value_set(pvr_fence, PVR_FENCE_SYNC_VAL_DONE);
 
 	spin_lock_irqsave(&fctx->list_lock, flags);
@@ -490,6 +502,8 @@ pvr_fence_foreign_signal_sync(struct fence *fence, struct fence_cb *cb)
 {
 	struct pvr_fence *pvr_fence = container_of(cb, struct pvr_fence, cb);
 	struct pvr_fence_context *fctx = pvr_fence->fctx;
+
+	pr_debug("%s(%u#%u, cb: %p) (%s)\n", __func__, fence->context, fence->seqno, cb, pvr_fence->name);
 
 	if (WARN_ON_ONCE(is_pvr_fence(fence)))
 		return;
@@ -531,6 +545,8 @@ pvr_fence_create_from_fence(struct pvr_fence_context *fctx,
 	unsigned long flags;
 	PVRSRV_ERROR srv_err;
 	int err;
+
+	pr_debug("%s(%u#%u) (%s)\n", __func__, fence->context, fence->seqno, name);
 
 	if (pvr_fence) {
 		if (WARN_ON(fence->ops == &pvr_fence_foreign_ops))
@@ -583,6 +599,8 @@ pvr_fence_create_from_fence(struct pvr_fence_context *fctx,
 
 	err = fence_add_callback(fence, &pvr_fence->cb,
 				 pvr_fence_foreign_signal_sync);
+	pr_debug("%s: fence_add_callback(%u#%u (%s), fcb: %p, pvr_fence_foreign_signal_sync:%p) => %d\n", __func__,
+		 fence->context, fence->seqno, name, &pvr_fence->cb, pvr_fence_foreign_signal_sync, err);
 	if (err) {
 		if (err != -ENOENT)
 			goto err_list_del;
@@ -622,8 +640,11 @@ err_free_pvr_fence:
 void
 pvr_fence_destroy(struct pvr_fence *pvr_fence)
 {
+	struct fence *fence = &pvr_fence->base;
 	PVR_FENCE_TRACE(&pvr_fence->base, "destroyed fence (%s)\n",
 			pvr_fence->name);
+
+	pr_debug("%s(%u#%u) (%s)\n", __func__, fence->context, fence->seqno, pvr_fence->name);
 
 	fence_put(&pvr_fence->base);
 }
@@ -639,8 +660,12 @@ pvr_fence_destroy(struct pvr_fence *pvr_fence)
 int
 pvr_fence_sync_sw_signal(struct pvr_fence *pvr_fence)
 {
+	struct fence *fence = &pvr_fence->base;
+
 	if (!is_our_fence(pvr_fence->fctx, &pvr_fence->base))
 		return -EINVAL;
+
+	pr_debug("%s(%u#%u) (%s)\n", __func__, fence->context, fence->seqno, pvr_fence->name);
 
 	pvr_fence_sync_value_set(pvr_fence, PVR_FENCE_SYNC_VAL_SIGNALED);
 

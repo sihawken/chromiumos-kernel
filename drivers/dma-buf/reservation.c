@@ -31,7 +31,7 @@
 /*
  * Authors: Thomas Hellstrom <thellstrom-at-vmware-dot-com>
  */
-
+#define DEBUG
 #include <linux/reservation.h>
 #include <linux/export.h>
 
@@ -51,6 +51,8 @@ int reservation_object_reserve_shared(struct reservation_object *obj)
 {
 	struct reservation_object_list *fobj, *old;
 	u32 max;
+
+	pr_debug("%s(ro: %p)\n", __func__, obj);
 
 	old = reservation_object_get_list(obj);
 
@@ -86,6 +88,8 @@ reservation_object_add_shared_inplace(struct reservation_object *obj,
 				      struct fence *fence)
 {
 	u32 i;
+
+	pr_debug("%s(ro: %p, %u#%u)\n", __func__, obj, fence->context, fence->seqno);
 
 	fence_get(fence);
 
@@ -128,6 +132,8 @@ reservation_object_add_shared_replace(struct reservation_object *obj,
 {
 	unsigned i;
 	struct fence *old_fence = NULL;
+
+	pr_debug("%s(ro: %p, %u#%u)\n", __func__, obj, fence->context, fence->seqno);
 
 	fence_get(fence);
 
@@ -189,6 +195,8 @@ void reservation_object_add_shared_fence(struct reservation_object *obj,
 {
 	struct reservation_object_list *old, *fobj = obj->staged;
 
+	pr_debug("%s(ro: %p, %u#%u)\n", __func__, obj, fence->context, fence->seqno);
+
 	old = reservation_object_get_list(obj);
 	obj->staged = NULL;
 
@@ -206,6 +214,8 @@ void reservation_object_add_excl_fence(struct reservation_object *obj,
 	struct fence *old_fence = reservation_object_get_excl(obj);
 	struct reservation_object_list *old;
 	u32 i = 0;
+
+	pr_debug("%s(ro: %p, %u#%u)\n", __func__, obj, fence->context, fence->seqno);
 
 	old = reservation_object_get_list(obj);
 	if (old)
@@ -242,6 +252,8 @@ int reservation_object_get_fences_rcu(struct reservation_object *obj,
 	unsigned retry = 1;
 	struct fence **shared = NULL, *fence_excl = NULL;
 	int ret = 0;
+
+	pr_debug("%s(ro: %p)\n", __func__, obj);
 
 	while (retry) {
 		struct reservation_object_list *fobj;
@@ -326,6 +338,8 @@ long reservation_object_wait_timeout_rcu(struct reservation_object *obj,
 	struct fence *fence;
 	unsigned seq, shared_count, i = 0;
 	long ret = timeout;
+
+	pr_debug("%s(ro: %p, wait_all: %u, intr: %u, timeout: %lu)\n", __func__, obj, wait_all, intr, timeout);
 
 retry:
 	fence = NULL;
@@ -420,6 +434,8 @@ bool reservation_object_test_signaled_rcu(struct reservation_object *obj,
 	unsigned seq, shared_count;
 	int ret = true;
 
+	pr_debug("%s(ro: %p, test_all: %u)\n", __func__, obj, test_all);
+
 retry:
 	shared_count = 0;
 	seq = read_seqcount_begin(&obj->seq);
@@ -440,6 +456,7 @@ retry:
 			struct fence *fence = rcu_dereference(fobj->shared[i]);
 
 			ret = reservation_object_test_signaled_single(fence);
+			pr_debug("%s(ro: %p) fence[%d]:(%u#%u) => %d\n", __func__, obj, i, fence->context, fence->seqno, ret);
 			if (ret < 0)
 				goto unlock_retry;
 			else if (!ret)

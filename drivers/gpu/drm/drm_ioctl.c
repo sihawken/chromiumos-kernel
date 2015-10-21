@@ -27,7 +27,7 @@
  * ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR
  * OTHER DEALINGS IN THE SOFTWARE.
  */
-
+#define DEBUG
 #include <drm/drmP.h>
 #include <drm/drm_core.h>
 #include "drm_legacy.h"
@@ -700,7 +700,7 @@ long drm_ioctl(struct file *filp,
 	} else
 		goto err_i1;
 
-	DRM_DEBUG("pid=%d, dev=0x%lx, auth=%d, %s\n",
+	dev_dbg(dev->dev, "pid=%d, dev=0x%lx, auth=%d, %s\n",
 		  task_pid_nr(current),
 		  (long)old_encode_dev(file_priv->minor->kdev->devt),
 		  file_priv->authenticated, ioctl->name);
@@ -774,8 +774,7 @@ long drm_ioctl(struct file *filp,
 
 	if (kdata != stack_kdata)
 		kfree(kdata);
-	if (retcode)
-		DRM_DEBUG("ret = %d\n", retcode);
+	dev_dbg(dev->dev, "%s => %d\n", ioctl->name, retcode);
 	return retcode;
 }
 EXPORT_SYMBOL(drm_ioctl);

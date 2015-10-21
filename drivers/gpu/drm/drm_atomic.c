@@ -25,7 +25,7 @@
  * Daniel Vetter <daniel.vetter@ffwll.ch>
  */
 
-
+#define DEBUG
 #include <drm/drmP.h>
 #include <drm/drm_atomic.h>
 #include <drm/drm_plane_helper.h>
@@ -1463,6 +1463,8 @@ int drm_mode_atomic_ioctl(struct drm_device *dev,
 	if (!state)
 		return -ENOMEM;
 
+	pr_debug("%s(%#x) BEGIN\n", __func__, arg->flags);
+
 	state->acquire_ctx = &ctx;
 	state->allow_modeset = !!(arg->flags & DRM_MODE_ATOMIC_ALLOW_MODESET);
 
@@ -1577,6 +1579,8 @@ retry:
 	drm_modeset_drop_locks(&ctx);
 	drm_modeset_acquire_fini(&ctx);
 
+	pr_debug("%s(%#x) END => %d\n", __func__, arg->flags, ret);
+
 	return ret;
 
 fail:
@@ -1594,6 +1598,8 @@ fail:
 
 	drm_modeset_drop_locks(&ctx);
 	drm_modeset_acquire_fini(&ctx);
+
+	pr_debug("%s(%#x) END => %d\n", __func__, arg->flags, ret);
 
 	return ret;
 

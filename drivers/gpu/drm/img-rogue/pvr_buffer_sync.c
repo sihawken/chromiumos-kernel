@@ -41,7 +41,7 @@ COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER
 IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN
 CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 */ /**************************************************************************/
-
+#define DEBUG
 #include <linux/reservation.h>
 
 #include "pvr_buffer_sync.h"
@@ -236,6 +236,7 @@ pvr_buffer_sync_check_fences_create(u32 nr_pmrs, PMR **pmrs, u32 *pmr_flags)
 			continue;
 
 		exclusive = !!(pmr_flags[i] & PVR_BUFFER_FLAG_WRITE);
+		pr_debug("%s(p[%d/%d]: exclusive: %u\n", __func__, i+1, nr_pmrs, exclusive);
 		if (!exclusive) {
 			err = reservation_object_reserve_shared(resv);
 			if (err)
@@ -244,6 +245,9 @@ pvr_buffer_sync_check_fences_create(u32 nr_pmrs, PMR **pmrs, u32 *pmr_flags)
 
 		resv_list = reservation_object_get_list(resv);
 		fence = reservation_object_get_excl(resv);
+		pr_debug("%s(p[%d/%d]: list: %p (%u) excl_fence: %u#%u\n", __func__, i+1, nr_pmrs,
+			 resv_list, resv_list ? resv_list->shared_count : 0,
+			 fence ? fence->context : 0, fence ? fence->seqno : 0);
 
 		if (fence &&
 		    (!exclusive || !resv_list || !resv_list->shared_count)) {
@@ -253,7 +257,7 @@ pvr_buffer_sync_check_fences_create(u32 nr_pmrs, PMR **pmrs, u32 *pmr_flags)
 							    "exclusive check fence");
 			if (!data->fences[data->nr_fences - 1]) {
 				data->nr_fences--;
-				PVR_FENCE_TRACE(fence, "waiting on exclusive fence\n");
+				pr_debug("%s: waiting on exclusive fence\n", __func__);
 				WARN_ON(fence_wait(fence, true) <= 0);
 			}
 		}
@@ -268,7 +272,7 @@ pvr_buffer_sync_check_fences_create(u32 nr_pmrs, PMR **pmrs, u32 *pmr_flags)
 								    "check fence");
 				if (!data->fences[data->nr_fences - 1]) {
 					data->nr_fences--;
-					PVR_FENCE_TRACE(fence, "waiting on non-exclusive fence\n");
+					pr_debug("%s: waiting on non-exclusive fence\n", __func__);
 					WARN_ON(fence_wait(fence, true) <= 0);
 				}
 			}
@@ -307,6 +311,8 @@ pvr_buffer_sync_check_data_cleanup(struct fence *fence, struct fence_cb *cb)
 		container_of(cb, struct pvr_buffer_sync_check_data, base);
 	struct pvr_fence *pvr_fence = to_pvr_fence(fence);
 
+	pr_debug("%s(%u:%u, fcb: %p)\n", __func__, fence->context, fence->seqno, cb);
+
 	pvr_buffer_sync_check_fences_destroy(data);
 
 	pvr_fence_destroy(pvr_fence);
@@ -327,6 +333,8 @@ pvr_buffer_sync_append_fences(u32 nr,
 	u32 *values_new = NULL;
 	int i;
 	int err;
+
+	pr_debug("%s(%u)\n", __func__, nr);
 
 	if (!nr_new)
 		goto finish;
@@ -383,6 +391,8 @@ pvr_buffer_sync_append_start(u32 nr_pmrs,
 	struct pvr_buffer_sync_check_data *check_data;
 	int i;
 	int err;
+
+	pr_debug("%s(%u)\n", __func__, nr_pmrs);
 
 	if ((nr_pmrs && !(pmrs && pmr_flags)) ||
 	    (nr_updates && (!update_ufo_addresses || !update_values)) ||
@@ -482,6 +492,12 @@ pvr_buffer_sync_append_start(u32 nr_pmrs,
 
 	err = fence_add_callback(&data->update_fence->base, &check_data->base,
 				 pvr_buffer_sync_check_data_cleanup);
+	{
+		struct fence *fence = &data->update_fence->base;
+		struct fence_cb *fcb = &check_data->base;
+		pr_debug("%s: fence_add_callback(%u#%u, fcb: %p, pvr_buffer_sync_check_data_cleanup: %p) => %d\n", __func__,
+			 fence->context, fence->seqno, fcb, pvr_buffer_sync_check_data_cleanup, err);
+	}
 	if (err) {
 		/*
 		 * We should only ever get -ENOENT if the fence has already
@@ -519,6 +535,8 @@ pvr_buffer_sync_append_finish(struct pvr_buffer_sync_append_data *data)
 	struct reservation_object *resv;
 	int i;
 
+	pr_debug("%s\n", __func__);
+
 	if (!data->appended)
 		goto finish;
 
@@ -528,15 +546,21 @@ pvr_buffer_sync_append_finish(struct pvr_buffer_sync_append_data *data)
 			continue;
 
 		if (data->pmr_flags[i] & PVR_BUFFER_FLAG_WRITE) {
+			struct fence *fence = &data->update_fence->base;
 			PVR_FENCE_TRACE(&data->update_fence->base,
 					"added exclusive fence (%s) to resv %p\n",
 					data->update_fence->name, resv);
+			pr_debug("%s: reservation_object_add_excl_fence(ro: %p, %u#%u (%s))\n", __func__,
+				 resv, fence->context, fence->seqno, data->update_fence->name);
 			reservation_object_add_excl_fence(resv,
 							  &data->update_fence->base);
 		} else if (data->pmr_flags[i] & PVR_BUFFER_FLAG_READ) {
+			struct fence *fence = &data->update_fence->base;
 			PVR_FENCE_TRACE(&data->update_fence->base,
 					"added non-exclusive fence (%s) to resv %p\n",
 					data->update_fence->name, resv);
+			pr_debug("%s: reservation_object_add_shared_fence(ro: %p, %u#%u (%s))\n", __func__,
+				 resv, fence->context, fence->seqno, data->update_fence->name);
 			reservation_object_add_shared_fence(resv,
 							    &data->update_fence->base);
 		}

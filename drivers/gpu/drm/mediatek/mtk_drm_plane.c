@@ -11,7 +11,7 @@
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
  * GNU General Public License for more details.
  */
-
+#define DEBUG
 #include <drm/drmP.h>
 #include <drm/drm_atomic.h>
 #include <drm/drm_atomic_helper.h>
@@ -34,8 +34,11 @@ static const uint32_t formats[] = {
 
 void mtk_plane_finish_page_flip(struct mtk_drm_plane *mtk_plane)
 {
-	if (mtk_plane->fence)
+	if (mtk_plane->fence) {
+		struct fence *fence = mtk_plane->fence;
+		pr_debug("%s: drm_fence_signal_and_put(%u#%u)\n", __func__, fence->context, fence->seqno);
 		drm_fence_signal_and_put(&mtk_plane->fence);
+	}
 	mtk_plane->fence = mtk_plane->pending_fence;
 	mtk_plane->pending_fence = NULL;
 }
@@ -47,6 +50,8 @@ static void mtk_plane_update_cb(struct drm_reservation_cb *rcb, void *params)
 	struct drm_device *dev = mtk_crtc->base.dev;
 	unsigned long flags;
 
+	pr_debug("%s(rcb: %p)\n", __func__, rcb);
+
 	if (mtk_plane->flip_obj)
 		mtk_drm_crtc_plane_config(mtk_crtc, mtk_plane->idx, true,
 					    mtk_plane->flip_obj->dma_addr);
@@ -56,8 +61,11 @@ static void mtk_plane_update_cb(struct drm_reservation_cb *rcb, void *params)
 
 	spin_lock_irqsave(&dev->event_lock, flags);
 	if (!mtk_crtc->event) {
-		if (mtk_plane->fence)
+		if (mtk_plane->fence) {
+			struct fence *fence = mtk_plane->fence;
+			pr_debug("%s: drm_fence_signal_and_put(%u#%u)\n", __func__, fence->context, fence->seqno);
 			drm_fence_signal_and_put(&mtk_plane->fence);
+		}
 		mtk_plane->fence = mtk_plane->pending_fence;
 		mtk_plane->pending_fence = NULL;
 	}
@@ -70,6 +78,8 @@ static int mtk_plane_update_sync(struct mtk_drm_crtc *mtk_crtc,
 {
 	struct fence *fence;
 	int ret;
+
+	pr_debug("%s(ro: %p)\n", __func__, resv);
 
 	ww_mutex_lock(&resv->lock, NULL);
 	ret = reservation_object_reserve_shared(resv);
@@ -85,8 +95,10 @@ static int mtk_plane_update_sync(struct mtk_drm_crtc *mtk_crtc,
 		DRM_ERROR("Failed to create fence: %d.\n", ret);
 		goto err_mutex;
 	}
+	pr_debug("%s(ro: %p) created fence: %u#%u\n", __func__, resv, fence->context, fence->seqno);
 	mtk_crtc->pending_update |= 1 << mtk_plane->idx;
 	mtk_plane->pending_fence = fence;
+	pr_debug("%s(ro: %p) drm_reservation_cb_init(rcb: %p, mtk_plane_update_cb: %p)\n", __func__, resv, &mtk_plane->rcb, mtk_plane_update_cb);
 	drm_reservation_cb_init(&mtk_plane->rcb, mtk_plane_update_cb, mtk_plane);
 	ret = drm_reservation_cb_add(&mtk_plane->rcb, resv, false);
 	if (ret < 0) {
@@ -110,11 +122,17 @@ static void mtk_plane_destroy(struct drm_plane *plane)
 {
 	struct mtk_drm_plane *mtk_plane = to_mtk_plane(plane);
 
-	if (mtk_plane->fence)
+	if (mtk_plane->fence) {
+		struct fence *fence = mtk_plane->fence;
+		pr_debug("%s: drm_fence_signal_and_put(%u#%u)\n", __func__, fence->context, fence->seqno);
 		drm_fence_signal_and_put(&mtk_plane->fence);
+	}
 
-	if (mtk_plane->pending_fence)
+	if (mtk_plane->pending_fence) {
+		struct fence *fence = mtk_plane->pending_fence;
+		pr_debug("%s: drm_fence_signal_and_put(%u#%u)\n", __func__, fence->context, fence->seqno);
 		drm_fence_signal_and_put(&mtk_plane->pending_fence);
+	}
 
 	drm_plane_cleanup(plane);
 }
@@ -229,11 +247,17 @@ static void mtk_plane_atomic_disable(struct drm_plane *plane,
 
 	mtk_drm_crtc_commit(mtk_crtc);
 
-	if (mtk_plane->pending_fence)
+	if (mtk_plane->pending_fence) {
+		struct fence *fence = mtk_plane->pending_fence;
+		pr_debug("%s: drm_fence_signal_and_put(%u#%u)\n", __func__, fence->context, fence->seqno);
 		drm_fence_signal_and_put(&mtk_plane->pending_fence);
+	}
 
-	if (mtk_plane->fence)
+	if (mtk_plane->fence) {
+		struct fence *fence = mtk_plane->fence;
+		pr_debug("%s: drm_fence_signal_and_put(%u#%u)\n", __func__, fence->context, fence->seqno);
 		drm_fence_signal_and_put(&mtk_plane->fence);
+	}
 }
 
 static const struct drm_plane_helper_funcs mtk_plane_helper_funcs = {
