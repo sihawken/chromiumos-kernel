@@ -64,6 +64,7 @@ struct mtk_crtc_ddp_context {
 	bool				pending_config;
 	unsigned int			pending_width;
 	unsigned int			pending_height;
+	unsigned int			pending_framerate;
 
 	bool				pending_ovl_config[OVL_LAYER_NR];
 	bool				pending_ovl_enable[OVL_LAYER_NR];

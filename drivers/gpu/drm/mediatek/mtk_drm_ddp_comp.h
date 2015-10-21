@@ -34,7 +34,7 @@ enum mtk_ddp_comp_type {
 struct mtk_ddp_comp_funcs {
 	enum mtk_ddp_comp_type comp_type;
 	void (*comp_config)(void __iomem *ovl_base,
-			unsigned int w, unsigned int h);
+			unsigned int w, unsigned int h, unsigned int framerate);
 	void (*comp_power_on)(void __iomem *ovl_base);
 	void (*comp_power_off)(void __iomem *ovl_base);
 	void (*comp_enable_vblank)(void __iomem *ovl_base);

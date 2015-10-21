@@ -78,7 +78,8 @@ static void mtk_color_start(void __iomem *color_base)
 	writel(0x1, color_base + DISP_COLOR_START);
 }
 
-static void mtk_od_config(void __iomem *od_base, unsigned int w, unsigned int h)
+static void mtk_od_config(void __iomem *od_base, unsigned int w, unsigned int h,
+		unsigned int fr)
 {
 	writel(w << 16 | h, od_base + DISP_OD_SIZE);
 }
@@ -110,7 +111,7 @@ static void mtk_ovl_start(void __iomem *ovl_base)
 }
 
 static void mtk_ovl_config(void __iomem *ovl_base,
-		unsigned int w, unsigned int h)
+		unsigned int w, unsigned int h, unsigned int fr)
 {
 	if (w != 0 && h != 0)
 		writel(h << 16 | w, ovl_base + DISP_REG_OVL_ROI_SIZE);
@@ -211,9 +212,10 @@ static void mtk_rdma_start(void __iomem *rdma_base)
 }
 
 static void mtk_rdma_config(void __iomem *rdma_base,
-		unsigned width, unsigned height)
+		unsigned width, unsigned height, unsigned framerate)
 {
 	unsigned int reg;
+	unsigned int consumed_per_sec;
 
 	reg = readl(rdma_base + DISP_REG_RDMA_SIZE_CON_0);
 	reg = (reg & ~(0xFFF)) | (width & 0xFFF);
@@ -223,7 +225,12 @@ static void mtk_rdma_config(void __iomem *rdma_base,
 	reg = (reg & ~(0xFFFFF)) | (height & 0xFFFFF);
 	writel(reg, rdma_base + DISP_REG_RDMA_SIZE_CON_1);
 
-	writel(0x80F00008, rdma_base + DISP_REG_RDMA_FIFO_CON);
+	/* consumed_per_sec (pre ultra low time) = */
+	/* n * (width * height * frame_rate * blank_overhead * bpp) / rdma_fifo_width) */
+	/* /1000000 for pre ultra low time in unit of us */
+	consumed_per_sec = ((width * height * framerate / 4) * 7) / 1000000;
+	reg = 0x82000000 | consumed_per_sec;
+	writel(reg, rdma_base + DISP_REG_RDMA_FIFO_CON);
 }
 
 static void mtk_ufoe_start(void __iomem *ufoe_base)

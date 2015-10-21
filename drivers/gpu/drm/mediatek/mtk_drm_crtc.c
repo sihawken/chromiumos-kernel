@@ -82,6 +82,7 @@ static void mtk_drm_crtc_mode_set_nofb(struct drm_crtc *crtc)
 
 	ctx->pending_width = crtc->mode.hdisplay;
 	ctx->pending_height = crtc->mode.vdisplay;
+	ctx->pending_framerate = crtc->mode.vrefresh;
 	ctx->pending_config = true;
 }
 
@@ -135,16 +136,18 @@ static void mtk_crtc_ddp_hw_init(struct mtk_drm_crtc *crtc)
 {
 	struct mtk_crtc_ddp_context *ctx = crtc->ctx;
 	struct drm_device *drm = crtc->base.dev;
-	unsigned int width, height;
+	unsigned int width, height, fr;
 	int ret;
 	int i;
 
 	if (ctx->crtc->base.state) {
 		width = crtc->base.state->adjusted_mode.hdisplay;
 		height = crtc->base.state->adjusted_mode.vdisplay;
+		fr = crtc->base.state->adjusted_mode.vrefresh;
 	} else {
 		width = 1920;
 		height = 1080;
+		fr = 60;
 	}
 
 	DRM_INFO("mtk_crtc_ddp_hw_init\n");
@@ -172,7 +175,7 @@ static void mtk_crtc_ddp_hw_init(struct mtk_drm_crtc *crtc)
 		struct mtk_ddp_comp *comp = &ctx->ddp_comp[i];
 
 		if (comp->funcs->comp_config)
-			comp->funcs->comp_config(comp->regs, width, height);
+			comp->funcs->comp_config(comp->regs, width, height, fr);
 
 		if (comp->funcs->comp_power_on)
 			comp->funcs->comp_power_on(comp->regs);
@@ -373,7 +376,8 @@ static void mtk_crtc_ddp_irq(struct mtk_crtc_ddp_context *ctx)
 		for (i = 0; i < OVL_LAYER_NR; i++)
 			ovl->funcs->comp_layer_off(ovl->regs, i);
 		ovl->funcs->comp_config(ovl->regs, ctx->pending_width,
-						   ctx->pending_height);
+						   ctx->pending_height,
+						   ctx->pending_framerate);
 	}
 
 	for (i = 0; i < OVL_LAYER_NR; i++) {
