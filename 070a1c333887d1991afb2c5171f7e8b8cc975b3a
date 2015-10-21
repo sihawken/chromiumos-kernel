@@ -51,6 +51,24 @@
       "revId": "070a1c333887d1991afb2c5171f7e8b8cc975b3a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "39111e0a_553a7fb0",
+        "filename": "drivers/gpu/drm/i915/intel_csr.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 409,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2015-10-21T03:32:54Z",
+      "side": 1,
+      "message": "I think if everyone adds a bit of logging, the logs will be full of information that\u0027s not directly relevant to everyone, and won\u0027t be useful any more :) Logs should really be reserved for important messages/errors.",
+      "parentUuid": "7f2b7617_ea1a2b11",
+      "revId": "070a1c333887d1991afb2c5171f7e8b8cc975b3a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
