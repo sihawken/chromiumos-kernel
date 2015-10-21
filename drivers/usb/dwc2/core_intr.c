@@ -45,6 +45,7 @@
 #include <linux/dma-mapping.h>
 #include <linux/io.h>
 #include <linux/slab.h>
+#include <linux/regmap.h>
 #include <linux/reset.h>
 #include <linux/usb.h>
 
@@ -377,9 +378,20 @@ static void dwc2_handle_wakeup_detected_intr(struct dwc2_hsotg *hsotg)
 			u32 pcgcctl;
 
 			if (hsotg->reset_phy_on_wakeup) {
-				reset_control_assert(hsotg->phy_reset);
-				udelay(50);
-				reset_control_deassert(hsotg->phy_reset);
+				if (strcmp(dev_name(hsotg->dev), "ff540000.usb") == 0) {
+					struct regmap *rockchip_clk_get_grf(void);
+					struct regmap *grf;
+
+					grf = rockchip_clk_get_grf();
+					regmap_write(grf, 0x348, (0x00010001 << 12));
+					dev_info(hsotg->dev, "DOUG: Port reset through GRF\n");
+					regmap_write(grf, 0x348, (0x00010000 << 12));
+				}
+
+// 				dev_info(hsotg->dev, "DOUG: asserting wakeup\n");
+// 				reset_control_assert(hsotg->phy_reset);
+// 				udelay(50);
+// 				reset_control_deassert(hsotg->phy_reset);
 			}
 
 			/* Restart the Phy Clock */
