@@ -266,6 +266,10 @@ static inline void __kernel_param_unlock(void)
 }
 #endif
 
+/* wireless-4.2 likes without underscores. */
+#define kernel_param_lock	__kernel_param_lock
+#define kernel_param_unlock	__kernel_param_unlock
+
 #ifndef MODULE
 /**
  * core_param - define a historical core kernel parameter.
