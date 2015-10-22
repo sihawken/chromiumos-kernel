@@ -34,6 +34,24 @@
       "revId": "279197750ee237d94f3227d78fca03c84fe68188",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d6661112_1871850c",
+        "filename": "include/wireless-4.2/net/net_namespace.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 238,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2015-10-22T20:53:57Z",
+      "side": 1,
+      "message": "This works well first time around, but quickly goes out of hand if you need to add more changes on top (and you never know if you will). We had this practice at my former company and it was great PITA.\n\nPlease juts straightforward implementation and put all necessary background data in CL description.\n\nThanks!",
+      "parentUuid": "9943ea80_92d14c8a",
+      "revId": "279197750ee237d94f3227d78fca03c84fe68188",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
