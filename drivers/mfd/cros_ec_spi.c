@@ -180,11 +180,19 @@ static int cros_ec_spi_receive_packet(struct cros_ec_device *ec_dev,
 	int ret;
 	unsigned long deadline;
 	int todo;
+	int tries;
+	char buffer[512];
+	char *bufptr;
 
 	BUG_ON(EC_MSG_PREAMBLE_COUNT > ec_dev->din_size);
 
+	trace_printk("start\n");
+	trace_dump_stack(1);
+
 	/* Receive data until we see the header byte */
 	deadline = jiffies + msecs_to_jiffies(EC_MSG_DEADLINE_MS);
+
+	tries = 0;
 	while (true) {
 		unsigned long start_jiffies = jiffies;
 
@@ -194,14 +202,21 @@ static int cros_ec_spi_receive_packet(struct cros_ec_device *ec_dev,
 		if (ret < 0)
 			return ret;
 
+		trace_printk("looping now-deadline=%ld tries=%d\n",
+			(long)jiffies-deadline, tries);
+
 		ptr = ec_dev->din;
+		bufptr = buffer;
 		for (end = ptr + EC_MSG_PREAMBLE_COUNT; ptr != end; ptr++) {
+			bufptr += sprintf(bufptr, "%02x/", *ptr);
 			if (*ptr == EC_SPI_FRAME_START) {
 				dev_dbg(ec_dev->dev, "msg found at %zd\n",
 					ptr - ec_dev->din);
 				break;
 			}
 		}
+		*bufptr = 0;
+		trace_printk("data:%s\n", buffer);
 		if (ptr != end)
 			break;
 
@@ -212,9 +227,15 @@ static int cros_ec_spi_receive_packet(struct cros_ec_device *ec_dev,
 		 */
 		if (time_after(start_jiffies, deadline)) {
 			dev_warn(ec_dev->dev, "EC failed to respond in time\n");
+			trace_printk("loop failed now-deadline=%ld tries=%d\n",
+				(long)jiffies-deadline, tries);
 			return -ETIMEDOUT;
 		}
+		tries++;
 	}
+
+	trace_printk("loop done now-deadline=%ld tries=%d\n",
+		(long)jiffies-deadline, tries);
 
 	/*
 	 * ptr now points to the header byte. Copy any valid data to the
@@ -736,6 +757,7 @@ static struct spi_driver cros_ec_driver_spi = {
 
 static int __init cros_ec_init(void)
 {
+	trace_printk("ec init\n");
 	return spi_register_driver(&cros_ec_driver_spi);
 }
 subsys_initcall(cros_ec_init);
