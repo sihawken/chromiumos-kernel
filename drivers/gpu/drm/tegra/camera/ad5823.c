@@ -59,6 +59,13 @@
 #define NV_FOCUSER_SET_MAX              10
 #define NV_FOCUSER_SET_DISTANCE_PAIR    16
 
+enum {
+	MODE = 0,
+	VCM_MOVE_TIME,
+	VCM_CODE_MSB,
+	VCM_CODE_LSB
+};
+
 struct nv_focuser_set_dist_pairs {
 	__s32 fdn;
 	__s32 distance;
@@ -114,16 +121,28 @@ struct ad5823_info {
 	struct nv_focuser_config config;
 	struct miscdevice miscdev;
 	struct regmap *regmap;
+	struct camera_mfi_dev *cmfi_dev;
 	int shutdown_gpio;
 	u32 active_features;
 	u32 supported_features;
 	atomic_t in_use;
 };
 
+static int ad5823_prepare_set_position_data(u8 *data, u32 position)
+{
+	data[MODE] = 0;
+	data[VCM_MOVE_TIME] = AD5823_MOVE_TIME_VALUE;
+	data[VCM_CODE_MSB] = ((position >> 8) & 0x3) | (1 << 2);
+	data[VCM_CODE_LSB] = position & 0xFF;
+
+	return 0;
+}
+
 static int ad5823_set_position(struct ad5823_info *info, u32 position)
 {
 	int ret = 0;
 	u32 position_clamped = 0;
+	u8 data[VCM_CODE_LSB];
 
 	position_clamped = clamp(position, info->config.pos_actual_low,
 				info->config.pos_actual_high);
@@ -135,17 +154,14 @@ static int ad5823_set_position(struct ad5823_info *info, u32 position)
 			info->config.pos_actual_high);
 	}
 
-	ret = regmap_write(info->regmap, AD5823_VCM_MOVE_TIME,
-				AD5823_MOVE_TIME_VALUE);
+	ad5823_prepare_set_position_data(data, position);
+
+	ret = regmap_bulk_write(info->regmap, AD5823_MODE, data, VCM_CODE_LSB);
 	if (ret) {
-		dev_err(&info->i2c_client->dev, "regmap write failed.\n");
+		dev_err(&info->i2c_client->dev,
+			"regmap bulk write failed.\n");
 		return ret;
 	}
-	ret |= regmap_write(info->regmap, AD5823_MODE, 0);
-	ret |= regmap_write(info->regmap, AD5823_VCM_CODE_MSB,
-		((position >> 8) & 0x3) | (1 << 2));
-	ret |= regmap_write(info->regmap, AD5823_VCM_CODE_LSB,
-		position & 0xFF);
 
 	return ret;
 }
@@ -304,7 +320,10 @@ static int ad5823_probe(struct i2c_client *client,
 	int err;
 	struct ad5823_info *info;
 	struct device_node *np = client->dev.of_node;
+	bool enable_regmap_mfi = false;
+
 	static struct regmap_config ad5823_regmap_config = {
+		.name = "ad5823",
 		.reg_bits = 8,
 		.val_bits = 8,
 	};
@@ -335,13 +354,6 @@ static int ad5823_probe(struct i2c_client *client,
 		return PTR_ERR(info->regulator);
 	}
 
-	info->regmap = devm_regmap_init_i2c(client, &ad5823_regmap_config);
-	if (IS_ERR(info->regmap)) {
-		dev_err(&client->dev,
-			"Failed to allocate register map: %d\n", err);
-		return PTR_ERR(info->regmap);
-	}
-
 	info->i2c_client = client;
 	info->miscdev = ad5823_device;
 	info->miscdev.parent = &client->dev;
@@ -362,8 +374,20 @@ static int ad5823_probe(struct i2c_client *client,
 	info->config.focuser_set[0].inf = AD5823_FOCUS_INFINITY;
 	info->config.focuser_set[0].settle_time = SETTLETIME_MS;
 
-	info->active_features = 0;
-	info->supported_features = 0;
+	enable_regmap_mfi = of_property_read_bool(np, "support_mfi");
+	if (enable_regmap_mfi) {
+		info->regmap = devm_regmap_init_mfi(&client->dev,
+							&ad5823_regmap_config);
+	} else {
+		info->regmap = devm_regmap_init_i2c(client,
+							&ad5823_regmap_config);
+	}
+
+	if (IS_ERR(info->regmap)) {
+		dev_err(&client->dev,
+			"Failed to allocate register map: %d\n", err);
+		return PTR_ERR(info->regmap);
+	}
 
 	i2c_set_clientdata(client, info);
 
