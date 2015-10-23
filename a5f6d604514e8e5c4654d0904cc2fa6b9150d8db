@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "76c00516_0d6f11bc",
+        "filename": "Documentation/devicetree/bindings/usb/dwc2.txt",
+        "patchSetId": 5
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1114265
+      },
+      "writtenOn": "2015-10-23T11:12:44Z",
+      "side": 1,
+      "message": "see naming remark in the other file",
+      "revId": "a5f6d604514e8e5c4654d0904cc2fa6b9150d8db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b6defdf4_af059953",
+        "filename": "drivers/usb/dwc2/platform.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 263,
+      "author": {
+        "id": 1114265
+      },
+      "writtenOn": "2015-10-23T11:12:44Z",
+      "side": 1,
+      "message": "nit: need-phy-port-reset-on-wake to at least somewhat match the other quirk?",
+      "range": {
+        "startLine": 263,
+        "startChar": 0,
+        "endLine": 263,
+        "endChar": 46
+      },
+      "revId": "a5f6d604514e8e5c4654d0904cc2fa6b9150d8db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
