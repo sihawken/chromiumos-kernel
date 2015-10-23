@@ -134,7 +134,8 @@ static void mtk_hdmi_video_set_display_mode(struct mtk_hdmi *hdmi,
 	mtk_hdmi_hw_reset(hdmi, false);
 	mtk_hdmi_hw_enable_notice(hdmi, true);
 	mtk_hdmi_hw_write_int_mask(hdmi, 0xff);
-	mtk_hdmi_hw_enable_dvi_mode(hdmi, hdmi->dvi_mode);
+//	mtk_hdmi_hw_enable_dvi_mode(hdmi, hdmi->dvi_mode);
+	mtk_hdmi_hw_enable_dvi_mode(hdmi, false);
 	mtk_hdmi_hw_ncts_auto_write_enable(hdmi, true);
 
 	mtk_hdmi_hw_msic_setting(hdmi, mode);
