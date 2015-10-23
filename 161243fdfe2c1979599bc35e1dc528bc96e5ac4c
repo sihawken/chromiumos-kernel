@@ -22,6 +22,30 @@
       "revId": "161243fdfe2c1979599bc35e1dc528bc96e5ac4c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b6551d3b_1791b421",
+        "filename": "drivers/gpu/drm/tegra/nvdec.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1001704
+      },
+      "writtenOn": "2015-10-23T18:51:31Z",
+      "side": 1,
+      "message": "Opps. You are right. Patchset coming up.",
+      "parentUuid": "369ccd29_6fba39ac",
+      "range": {
+        "startLine": 151,
+        "startChar": 1,
+        "endLine": 151,
+        "endChar": 23
+      },
+      "revId": "161243fdfe2c1979599bc35e1dc528bc96e5ac4c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
