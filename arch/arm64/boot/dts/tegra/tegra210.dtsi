@@ -1979,4 +1979,11 @@
 
 		#cooling-cells = <2>; /* min followed by max */
 	};
+
+	tegra-camera-ctrl {
+		compatible = "nvidia, tegra-camera-platform";
+		clocks = <&tegra_car TEGRA210_CLK_CAMERA_EMC>,
+				<&tegra_car TEGRA210_CLK_CAMERA_ISO_EMC>;
+		clock-names = "emc", "iso.emc";
+	};
 };
