@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "d6d53101_a67272cd",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1120930
+      },
+      "writtenOn": "2015-10-23T23:34:46Z",
+      "side": 1,
+      "message": "chrome-os-partner:41884 is missing.",
+      "revId": "5dac1095433975ed8ddd7384ac01a52f7416cf09",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b9f26ee4_cc487e28",
         "filename": "drivers/gpu/drm/i915/intel_csr.c",
         "patchSetId": 5
