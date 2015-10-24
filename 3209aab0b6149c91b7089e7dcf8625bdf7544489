@@ -107,6 +107,24 @@
     },
     {
       "key": {
+        "uuid": "56e941ce_ffaf9bcb",
+        "filename": "chromeos/config/armel/chromiumos-armada38x.flavour.config",
+        "patchSetId": 4
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1126395
+      },
+      "writtenOn": "2015-10-24T01:38:37Z",
+      "side": 1,
+      "message": "Kernel crashes when it is enabled, likely due to coreboot part is not ready. We are working on it.",
+      "parentUuid": "76dac536_4620c8e3",
+      "revId": "3209aab0b6149c91b7089e7dcf8625bdf7544489",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "16b509da_bd7e0be0",
         "filename": "chromeos/config/armel/chromiumos-armada38x.flavour.config",
         "patchSetId": 4
