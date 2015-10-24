@@ -22,6 +22,64 @@
       "revId": "dfd199da062c6731aa23dea1cdea4e891f210621",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "76dac536_919bec3e",
+        "filename": "include/wireless-4.2/net/net_namespace.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2015-10-24T00:28:12Z",
+      "side": 1,
+      "message": "True. I might one or two more in other patches. I\u0027ll get rid those as well.",
+      "parentUuid": "56e941ce_7c6d59b8",
+      "range": {
+        "startLine": 11,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 26
+      },
+      "revId": "dfd199da062c6731aa23dea1cdea4e891f210621",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "56e941ce_a2d6dad5",
+        "filename": "include/wireless-4.2/net/net_namespace.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 238,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2015-10-24T00:28:12Z",
+      "side": 1,
+      "message": "I\u0027m going to move this comment to the commit log instead (per feedback from dtor on 3.14).",
+      "revId": "dfd199da062c6731aa23dea1cdea4e891f210621",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d6d53101_a615120d",
+        "filename": "include/wireless-4.2/net/net_namespace.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 248,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2015-10-24T00:28:12Z",
+      "side": 1,
+      "message": "ditto.",
+      "revId": "dfd199da062c6731aa23dea1cdea4e891f210621",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
