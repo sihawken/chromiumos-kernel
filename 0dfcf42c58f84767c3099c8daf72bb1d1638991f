@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b6d8bd3b_d34e5457",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2015-10-26T10:06:11Z",
+      "side": 1,
+      "message": "Please add bug, and a clearer test (e.g. emerge-celes chromeos-kernel-3_18)",
+      "revId": "0dfcf42c58f84767c3099c8daf72bb1d1638991f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
