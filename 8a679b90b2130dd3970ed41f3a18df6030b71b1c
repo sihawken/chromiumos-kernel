@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f6b795e1_a2898429",
+        "filename": "drivers/base/power/domain.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1452,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-10-26T12:44:08Z",
+      "side": 1,
+      "message": "Actually, this is quite a bit different from the actual FROMLIST patch.\n\nAre we missing preliminary patches in chromeos-3.18 that would let this apply cleanly?",
+      "range": {
+        "startLine": 1452,
+        "startChar": 1,
+        "endLine": 1452,
+        "endChar": 40
+      },
+      "revId": "8a679b90b2130dd3970ed41f3a18df6030b71b1c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
