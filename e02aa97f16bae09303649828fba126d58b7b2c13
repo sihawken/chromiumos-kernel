@@ -1,0 +1,176 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b6d8bd3b_937e8c9a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-10-26T02:28:36Z",
+      "side": 1,
+      "message": "Could you write a bit more on what MFI is, how it affects this driver and why we need it??",
+      "revId": "e02aa97f16bae09303649828fba126d58b7b2c13",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "36e4cdf6_0a59631a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-10-26T02:28:36Z",
+      "side": 1,
+      "message": "What kind of bug numbers these are? We should refer to either chromium or chrome-os-partner issue trackers using the\n\nBUG\u003dchromium:bug_number or BUG\u003dchrome-os-partner:bug_number\n\nsyntax.\n\nAlso this CL is missing TEST\u003dtest_description tag.",
+      "range": {
+        "startLine": 12,
+        "startChar": 0,
+        "endLine": 13,
+        "endChar": 11
+      },
+      "revId": "e02aa97f16bae09303649828fba126d58b7b2c13",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "16b509da_8e83cb99",
+        "filename": "drivers/gpu/drm/tegra/camera/ad5823.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-10-26T02:28:36Z",
+      "side": 1,
+      "message": "Including headers using the \"\" syntax is usually a sign of doing something wrong. If this is supposed to be a header available for all Tegra DRM subdrivers then it should be somewhere in include/ or the Makefiles should be updated appropriately to let it be included using \u003ctegra-camera-dev-mfi.h\u003e syntax.",
+      "revId": "e02aa97f16bae09303649828fba126d58b7b2c13",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "76d48537_2d6dcded",
+        "filename": "drivers/gpu/drm/tegra/camera/ad5823.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-10-26T02:28:36Z",
+      "side": 1,
+      "message": "nit: No need for parentheses.",
+      "range": {
+        "startLine": 63,
+        "startChar": 25,
+        "endLine": 63,
+        "endChar": 28
+      },
+      "revId": "e02aa97f16bae09303649828fba126d58b7b2c13",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f6ceb575_f0b7cebb",
+        "filename": "drivers/gpu/drm/tegra/camera/ad5823.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-10-26T02:28:36Z",
+      "side": 1,
+      "message": "What kind of operation is this? Shouldn\u0027t this be AND operator? Has this CL been tested without MFI enabled?",
+      "range": {
+        "startLine": 142,
+        "startChar": 26,
+        "endLine": 142,
+        "endChar": 27
+      },
+      "revId": "e02aa97f16bae09303649828fba126d58b7b2c13",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d6ae1193_4c161f64",
+        "filename": "drivers/gpu/drm/tegra/camera/ad5823.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-10-26T02:28:36Z",
+      "side": 1,
+      "message": "This looks like, instead of this special casing, a MFI backend for regmap could be implemented...",
+      "range": {
+        "startLine": 143,
+        "startChar": 0,
+        "endLine": 155,
+        "endChar": 21
+      },
+      "revId": "e02aa97f16bae09303649828fba126d58b7b2c13",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "16b509da_ee91a7dd",
+        "filename": "drivers/gpu/drm/tegra/camera/ad5823.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 372,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-10-26T02:28:36Z",
+      "side": 1,
+      "message": "Following my advice to make this a backend for the regmap API, ideally this would be fully transparent for the driver and we wouldn\u0027t even need to call any special function. Another alternative would be to make this function take the original regmap and return a new one going through MFI.",
+      "range": {
+        "startLine": 365,
+        "startChar": 0,
+        "endLine": 372,
+        "endChar": 2
+      },
+      "revId": "e02aa97f16bae09303649828fba126d58b7b2c13",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d6d53101_497a997a",
+        "filename": "drivers/gpu/drm/tegra/camera/ad5823.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 397,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-10-26T02:28:36Z",
+      "side": 1,
+      "message": "I guess we don\u0027t need this flag if we call tegra_camera_dev_mfi_add_regmap() before anyway?",
+      "range": {
+        "startLine": 396,
+        "startChar": 0,
+        "endLine": 397,
+        "endChar": 66
+      },
+      "revId": "e02aa97f16bae09303649828fba126d58b7b2c13",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
