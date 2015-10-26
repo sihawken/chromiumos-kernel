@@ -185,7 +185,9 @@ static IMG_INT32 devfreq_get_dev_status(struct device *dev, struct devfreq_dev_s
 #if defined(PVR_POWER_ACTOR)
 	*(IMG_UINT32*)stat->private_data = sGpuUtilStats.ui32GpuEnergy;
 #endif
-
+	pr_info("devfreq_get_dev_status: util %d, busy_time %lu, total_time %lu, frequenecy %lu\n",
+		(int)(stat->busy_time *100 / stat->total_time),
+		stat->busy_time, stat->total_time,stat->current_frequency);
 	return 0;
 }
 
