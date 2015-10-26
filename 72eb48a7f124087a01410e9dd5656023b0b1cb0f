@@ -16,6 +16,41 @@
       "revId": "72eb48a7f124087a01410e9dd5656023b0b1cb0f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "56e941ce_10b514b4",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1120930
+      },
+      "writtenOn": "2015-10-26T17:36:01Z",
+      "side": 1,
+      "message": "I second this: not ideal but many people have scripts to automatically extract such SHA1s from a series of commits. Manually entering this information is very likely to break such extraction scripts. Simply use the \"-x\" option of cherry-pick  (and \"-s\" too) and everything will be fine.",
+      "parentUuid": "16b509da_e9352176",
+      "revId": "72eb48a7f124087a01410e9dd5656023b0b1cb0f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d6ae1193_c785a8d5",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1120930
+      },
+      "writtenOn": "2015-10-26T17:36:01Z",
+      "side": 1,
+      "message": "While this does not seem to be requirement, I think it\u0027s clearer when the Signed-off-by of the cherry-picker is the line immediately after the cherry-pick SHA1.",
+      "revId": "72eb48a7f124087a01410e9dd5656023b0b1cb0f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
