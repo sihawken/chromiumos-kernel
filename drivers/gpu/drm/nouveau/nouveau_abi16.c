@@ -116,7 +116,7 @@ nouveau_abi16_chan_fini(struct nouveau_abi16 *abi16,
 
 	list_del(&chan->head);
 	mutex_unlock(&cli->mutex);
-	if (chan->chan->pushbuf_thread) {
+	if (chan->chan && chan->chan->pushbuf_thread) {
 		kthread_stop(chan->chan->pushbuf_thread);
 		chan->chan->pushbuf_thread = NULL;
 		nouveau_channel_idle(chan->chan);
