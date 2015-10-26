@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "16b509da_e9352176",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1103939
+      },
+      "writtenOn": "2015-10-26T16:24:30Z",
+      "side": 1,
+      "message": "Consider tweaking your changes to the \u0027cherry-pick -x\u0027 default format.\n\nI don\u0027t see this particular variation of \u0027cherry-pick -x\u0027 format in recent git history. I see a near-match to the format by a Googler (Jakub) or two-- mainly in the bluetooth subsystem-- but not an exact match.",
+      "revId": "72eb48a7f124087a01410e9dd5656023b0b1cb0f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
