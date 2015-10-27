@@ -111,6 +111,33 @@ scrub:
 }
 #endif
 
+static void max77260_clear_alarms(void)
+{
+	int ret, i;
+
+	if (!max77620_pm_poweroff) {
+		pr_err("MAX77620 poweroff is not initialized\n");
+		return;
+	}
+
+	/* Clear alarm1.  Note, alarm2 not implemented in rtc-max77620 */
+	for (i = MAX77620_REG_RTCSECA1; i <= MAX77620_REG_RTCDOMA1; i++) {
+		ret = max77620_reg_write(max77620_pm_poweroff->max77620->dev,
+				MAX77620_RTC_SLAVE, i, 0);
+		if (ret < 0)
+			dev_err(max77620_pm_poweroff->dev,
+				"reg 0x%02x clear failed, %d\n", i, ret);
+	}
+
+	ret = max77620_reg_write(max77620_pm_poweroff->max77620->dev,
+			MAX77620_RTC_SLAVE, MAX77620_REG_RTCUPDATE0,
+			MAX77620_RTC_UDR_MASK | MAX77620_RTC_FCUR_MASK |
+			MAX77620_RTC_WAKE_MASK);
+	if (ret < 0)
+		dev_err(max77620_pm_poweroff->dev,
+			"RTCUPDATE0 write failed, %d\n", ret);
+}
+
 static void max77620_pm_power_off(void)
 {
 	int ret;
@@ -126,6 +153,11 @@ static void max77620_pm_power_off(void)
 	if (max77620_pm_poweroff->need_rtc_power_on)
 		max77620_auto_power_on(max77620_pm_poweroff);
 #endif
+	/*
+	 * While there are bits within ONOFFCNFG2 which disable wake events from
+	 * alarms outstanding alarms still wake the device so clear regardless.
+	 */
+	max77260_clear_alarms();
 
 	ret = max77620_reg_update(max77620_pm_poweroff->max77620->dev,
 		MAX77620_PWR_SLAVE, MAX77620_REG_ONOFFCNFG2,

@@ -208,6 +208,11 @@
 #define MAX77620_IRQ_TJALRM1_MASK	BIT(2)
 #define MAX77620_IRQ_TJALRM2_MASK	BIT(1)
 
+#define MAX77620_RTC_UDR_MASK           BIT(0)
+#define MAX77620_RTC_FCUR_MASK          BIT(1)
+/* Undocumented bit: see rtc-max77620 for usage */
+#define MAX77620_RTC_WAKE_MASK          BIT(3)
+
 #define MAX77620_PWR_I2C_ADDR		0x3c
 #define MAX77620_RTC_I2C_ADDR		0x68
 
