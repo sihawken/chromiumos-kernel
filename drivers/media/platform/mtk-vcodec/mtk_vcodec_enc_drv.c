@@ -155,7 +155,7 @@ static int fops_vcodec_open(struct file *file)
 		goto err_alloc;
 	}
 
-	if (dev->num_instances > MTK_VCODEC_MAX_INSTANCES) {
+	if (dev->num_instances >= MTK_VCODEC_MAX_INSTANCES) {
 		mtk_v4l2_err("Too many open contexts\n");
 		ret = -EBUSY;
 		goto err_no_ctx;
