@@ -62,13 +62,32 @@ struct crtc_ddp_context {
 	bool				pending_ovl_dirty[OVL_LAYER_NR];
 };
 
-void mtk_drm_crtc_finish_page_flip(struct mtk_drm_crtc *mtk_crtc)
+static void mtk_drm_crtc_finish_page_flip(struct mtk_drm_crtc *mtk_crtc)
 {
 	struct drm_device *dev = mtk_crtc->base.dev;
+	unsigned long flags;
 
+	spin_lock_irqsave(&dev->event_lock, flags);
 	drm_send_vblank_event(dev, mtk_crtc->event->pipe, mtk_crtc->event);
 	drm_crtc_vblank_put(&mtk_crtc->base);
 	mtk_crtc->event = NULL;
+	spin_unlock_irqrestore(&dev->event_lock, flags);
+}
+
+static void mtk_drm_finish_page_flip(struct mtk_drm_crtc *mtk_crtc)
+{
+	struct crtc_ddp_context *ctx = mtk_crtc->ctx;
+	unsigned int i;
+
+	drm_handle_vblank(ctx->drm_dev, ctx->pipe);
+	if (mtk_crtc->pending_needs_vblank) {
+
+		mtk_drm_crtc_finish_page_flip(mtk_crtc);
+		mtk_crtc->pending_needs_vblank = false;
+
+		for (i = 0; i < OVL_LAYER_NR; i++)
+			mtk_plane_finish_page_flip(&ctx->planes[i]);
+	}
 }
 
 static void mtk_drm_crtc_destroy(struct drm_crtc *crtc)
@@ -212,11 +231,13 @@ static void mtk_drm_crtc_disable(struct drm_crtc *crtc)
 	if (!mtk_crtc->enabled)
 		return;
 
+	mtk_crtc_ddp_hw_fini(mtk_crtc);
+	mtk_drm_finish_page_flip(mtk_crtc);
+	mtk_crtc->do_flush = false;
+	if (mtk_crtc->event)
+		mtk_drm_crtc_finish_page_flip(mtk_crtc);
 	drm_crtc_vblank_put(crtc);
 	drm_crtc_vblank_off(crtc);
-
-	mtk_crtc_ddp_hw_fini(mtk_crtc);
-
 	mtk_crtc->enabled = false;
 }
 
@@ -358,11 +379,9 @@ void mtk_drm_crtc_plane_config(struct mtk_drm_crtc *crtc, unsigned int idx,
 
 static void mtk_crtc_ddp_irq(struct crtc_ddp_context *ctx)
 {
-	struct drm_device *dev = ctx->drm_dev;
 	struct mtk_drm_crtc *mtk_crtc = ctx->crtc;
 	struct mtk_ddp_comp *ovl = &ctx->ddp_comp[0];
 	unsigned int i;
-	unsigned long flags;
 
 	if (ctx->pending_config) {
 		ctx->pending_config = false;
@@ -393,16 +412,7 @@ static void mtk_crtc_ddp_irq(struct crtc_ddp_context *ctx)
 		ctx->pending_ovl_config[i] = false;
 	}
 
-	drm_handle_vblank(ctx->drm_dev, ctx->pipe);
-	spin_lock_irqsave(&dev->event_lock, flags);
-	if (mtk_crtc->pending_needs_vblank) {
-		mtk_drm_crtc_finish_page_flip(mtk_crtc);
-		mtk_crtc->pending_needs_vblank = false;
-
-		for (i = 0; i < OVL_LAYER_NR; i++)
-			mtk_plane_finish_page_flip(&ctx->planes[i]);
-	}
-	spin_unlock_irqrestore(&dev->event_lock, flags);
+	mtk_drm_finish_page_flip(mtk_crtc);
 }
 
 static irqreturn_t mtk_crtc_ddp_irq_handler(int irq, void *dev_id)
