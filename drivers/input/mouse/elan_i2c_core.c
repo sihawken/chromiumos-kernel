@@ -888,7 +888,9 @@ static void elan_report_contact(struct elan_tp_data *data,
 		input_mt_slot(input, contact_num);
 		input_mt_report_slot_state(input, MT_TOOL_FINGER, true);
 		input_report_abs(input, ABS_MT_POSITION_X, pos_x);
+		printk(KERN_ERR "start report Y: %llu ns\n", ktime_to_ns(ktime_get()));
 		input_report_abs(input, ABS_MT_POSITION_Y, data->max_y - pos_y);
+		printk(KERN_ERR "stop report Y: %llu ns\n", ktime_to_ns(ktime_get()));
 		input_report_abs(input, ABS_MT_PRESSURE, scaled_pressure);
 		input_report_abs(input, ABS_TOOL_WIDTH, mk_x);
 		input_report_abs(input, ABS_MT_TOUCH_MAJOR, major);
@@ -920,7 +922,9 @@ static void elan_report_absolute(struct elan_tp_data *data, u8 *packet)
 	input_report_key(input, BTN_LEFT, tp_info & 0x01);
 	input_report_abs(input, ABS_DISTANCE, hover_event != 0);
 	input_mt_report_pointer_emulation(input, true);
+	printk(KERN_ERR "start sync: %llu ns\n", ktime_to_ns(ktime_get()));
 	input_sync(input);
+	printk(KERN_ERR "stop sync: %llu ns\n", ktime_to_ns(ktime_get()));
 }
 
 static irqreturn_t elan_isr(int irq, void *dev_id)
