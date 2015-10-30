@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "760e462a_dd60bb12",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8173.dtsi",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-10-30T16:17:55Z",
+      "side": 1,
+      "message": "DO NOT make source files exectutable.\n\nPlease fix your git settings.",
+      "revId": "62b4ba3b4265dc5dd9ad88cd61a25a6f6f7ea8c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5625c29e_5c96f570",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8173.dtsi",
+        "patchSetId": 12
+      },
+      "lineNbr": 1021,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-10-30T16:17:55Z",
+      "side": 1,
+      "message": "This looks really awkward.  It looks like you are combining several devices into one.\n\nPlease discuss with Philipp Zabel from Pengutronix to see how he is solving this problem for drm/mediatek.",
+      "range": {
+        "startLine": 998,
+        "startChar": 0,
+        "endLine": 1021,
+        "endChar": 53
+      },
+      "revId": "62b4ba3b4265dc5dd9ad88cd61a25a6f6f7ea8c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "161fca56_887327cc",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8173.dtsi",
+        "patchSetId": 12
+      },
+      "lineNbr": 1037,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-10-30T16:17:55Z",
+      "side": 1,
+      "message": "leave a blank line between each node.",
+      "revId": "62b4ba3b4265dc5dd9ad88cd61a25a6f6f7ea8c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
