@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7643a650_98feb985",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8173.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 267,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-10-30T06:30:06Z",
+      "side": 1,
+      "message": "I don\u0027t really think we want to add dummy platform devices like this just so we can toggle power domains.",
+      "range": {
+        "startLine": 267,
+        "startChar": 2,
+        "endLine": 267,
+        "endChar": 25
+      },
+      "revId": "862801c4e60efddf31d1ef66cc4bdaedaff9ba15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "96401a44_d30c26c4",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8173.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 269,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-10-30T06:30:06Z",
+      "side": 1,
+      "message": "space not tab here and below",
+      "range": {
+        "startLine": 269,
+        "startChar": 18,
+        "endLine": 269,
+        "endChar": 19
+      },
+      "revId": "862801c4e60efddf31d1ef66cc4bdaedaff9ba15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
