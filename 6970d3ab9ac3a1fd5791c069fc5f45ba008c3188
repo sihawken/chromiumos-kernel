@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f6195673_7c3d2da0",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-10-30T15:58:27Z",
+      "side": 1,
+      "message": "Whenever uploading patches to gerrit, please include:\n\nBUG\u003d\nTEST\u003d",
+      "revId": "6970d3ab9ac3a1fd5791c069fc5f45ba008c3188",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
