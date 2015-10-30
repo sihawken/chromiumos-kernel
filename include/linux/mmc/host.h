@@ -331,7 +331,6 @@ struct mmc_host {
 #endif
 	unsigned int		can_retune:1;	/* re-tuning can be used */
 	unsigned int		doing_retune:1;	/* re-tuning in progress */
-	unsigned int		retune_now:1;	/* do re-tuning at next req */
 
 	int			rescan_disable;	/* disable card detection */
 	int			rescan_entered;	/* used with nonremovable devices */
@@ -554,12 +553,6 @@ static inline void mmc_retune_needed(struct mmc_host *host)
 {
 	if (host->can_retune)
 		host->need_retune = 1;
-}
-
-static inline void mmc_retune_recheck(struct mmc_host *host)
-{
-	if (host->hold_retune <= 1)
-		host->retune_now = 1;
 }
 
 #endif /* LINUX_MMC_HOST_H */

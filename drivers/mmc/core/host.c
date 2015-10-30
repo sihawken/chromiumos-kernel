@@ -309,7 +309,6 @@ void mmc_retune_disable(struct mmc_host *host)
 {
 	host->can_retune = 0;
 	del_timer_sync(&host->retune_timer);
-	host->retune_now = 0;
 	host->need_retune = 0;
 }
 
@@ -321,8 +320,6 @@ EXPORT_SYMBOL(mmc_retune_timer_stop);
 
 void mmc_retune_hold(struct mmc_host *host)
 {
-	if (!host->hold_retune)
-		host->retune_now = 1;
 	host->hold_retune += 1;
 }
 
@@ -339,12 +336,8 @@ int mmc_retune(struct mmc_host *host)
 	bool return_to_hs400 = false;
 	int err;
 
-	if (host->retune_now)
-		host->retune_now = 0;
-	else
-		return 0;
-
-	if (!host->need_retune || host->doing_retune || !host->card)
+	if (host->hold_retune || !host->need_retune || host->doing_retune ||
+	    !host->card)
 		return 0;
 
 	host->need_retune = 0;
