@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7643a650_98b6b9a4",
+        "filename": "drivers/gpu/drm/mediatek/mtk_drm_plane.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-10-30T08:35:41Z",
+      "side": 1,
+      "message": "What is the point of this fence?\n\nIt looks like we are currently creating a fence on the buffer being flipped to, and then signalling it once that flip has completed.\n\nWhy would we do this?\nWho would wait on this fence?\n\nWhy not just add our callback (mtk_plane_update_cb) directly to the existing fence in the reservation object (if there is one)?",
+      "range": {
+        "startLine": 87,
+        "startChar": 1,
+        "endLine": 87,
+        "endChar": 26
+      },
+      "revId": "0deb76d227517b545528d8d86f82bf8b520d3067",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
