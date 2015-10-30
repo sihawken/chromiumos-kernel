@@ -162,6 +162,7 @@ static void ps8640_prepare(struct ps8640 *ps_bridge)
 		DRM_ERROR("failed to prepare panel\n");
 		return;
 	}
+	usleep_range(500, 700);
 
 	err = regulator_enable(ps_bridge->pwr_1v2_supply);
 	if (err < 0) {
