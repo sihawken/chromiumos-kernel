@@ -21,6 +21,7 @@
 #include <linux/of.h>
 #include <linux/of_address.h>
 #include <linux/of_platform.h>
+#include <linux/debugfs.h>
 #include <linux/delay.h>
 #include <linux/export.h>
 #include <linux/clk/tegra.h>
@@ -3547,6 +3548,52 @@ static void __init tegra210_clock_prod_settings(struct device_node *np)
 	car_writel(val, PLLA1_MISC2, 0);
 }
 
+struct dbg_clk_info {
+	const char *name;
+	unsigned long addr;
+};
+
+static struct dbg_clk_info dbg_clk_list[] = {
+	{ .name = "PLLC_MISC0", .addr = PLLC_MISC0, },
+	{ .name = "PLLC2_MISC0", .addr = PLLC2_MISC0, },
+	{ .name = "PLLC3_MISC0", .addr = PLLC3_MISC0, },
+	{ .name = "PLLC2_BASE", .addr = PLLC2_BASE, },
+	{ .name = "PLLP_OUTA", .addr = PLLP_OUTA, },
+	{ .name = "PLLP_OUTB", .addr = PLLP_OUTB, },
+	{ .name = "CLK_SYSTEM_RATE", .addr = SYSTEM_CLK_RATE, },
+	{ .name = "OSC_CTRL", .addr = OSC_CTRL, },
+	{ .name = "PLLU_OUTA", .addr = PLLU_OUTA, },
+	{ .name = "LVL2_CLK_GATE_OVRD", .addr = LVL2_CLK_GATE_OVRD, },
+	{ .name = "PLLA1_MISC_0", .addr = PLLA1_MISC0, },
+	{ .name = "PLLA1_MISC_2", .addr = PLLA1_MISC2, },
+};
+
+static int dbg_clk_settings(struct seq_file *m, void *data)
+{
+	//struct device_node *np = m->private;
+	int length = ARRAY_SIZE(dbg_clk_list);
+	int i;
+
+	for (i = 0; i < length; i++) {
+		u32 val = car_readl(dbg_clk_list[i].addr, 0);
+		seq_printf(m, "%s - 0x%x\n", dbg_clk_list[i].name, val);
+	}
+
+	return 0;
+}
+
+static int dbg_clk_settings_open(struct inode *inode, struct file *file)
+{
+	return single_open(file, dbg_clk_settings, inode->i_private);
+}
+
+static const struct file_operations dbg_clk_settings_fops = {
+	.open		= dbg_clk_settings_open,
+	.read		= seq_read,
+	.llseek		= seq_lseek,
+	.release	= single_release,
+};
+
 /**
  * tegra210_clock_init - Tegra210-specific clock initialization
  * @np: struct device_node * of the DT node for the SoC CAR IP block
@@ -3629,3 +3676,24 @@ static void __init tegra210_clock_init(struct device_node *np)
 		register_syscore_ops(&tegra_clk_syscore_ops);
 }
 CLK_OF_DECLARE(tegra210, "nvidia,tegra210-car", tegra210_clock_init);
+
+static int __init tegra210_clk_debug_init(void)
+{
+	struct dentry *dentry, *d;
+
+	/* init debugfs */
+	dentry = debugfs_create_dir("clk-debug", NULL);
+	if (!dentry)
+		return -ENOMEM;
+
+	d = debugfs_create_file("debug_clk_settings", S_IRUGO, dentry,
+				clk_base, &dbg_clk_settings_fops);
+	if (!d) {
+		printk("%s:%d: Failed to create debugfs entry\n",
+			__func__,__LINE__);
+		return -ENOMEM;
+	}
+
+	return 0;
+}
+late_initcall(tegra210_clk_debug_init);
