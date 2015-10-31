@@ -37,6 +37,23 @@ enum typec_partner_type {
 	TYPEC_PARTNER_DEBUG,
 };
 
+enum typec_cc_status {
+	TYPEC_CC_OPEN,
+	TYPEC_CC_RA,
+	TYPEC_CC_RD,
+	TYPEC_CC_RP_DEF,
+	TYPEC_CC_RP_1_5,
+	TYPEC_CC_RP_3_0,
+};
+
+enum typec_cc_polarity {
+	TYPEC_POLARITY_CC1,
+	TYPEC_POLARITY_CC2,
+};
+
+#define TYPEC_T_CC_DEBOUNCE	100	/* Between 100ms and 200ms */
+#define TYPEC_T_PD_DEBOUNCE	10	/* Between 10ms and 20ms */
+
 struct typec_alt_mode {
 	u16 svid;
 	u32 mid;
