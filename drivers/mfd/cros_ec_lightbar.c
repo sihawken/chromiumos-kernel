@@ -45,6 +45,22 @@ static unsigned long lb_interval_jiffies = 50 * HZ / 1000;
 static bool userspace_control;
 static struct cros_ec_dev *ec_with_lightbar;
 
+/*
+ * For debugging suspend/resume transitions.
+ */
+static bool debug_suspend;
+static char debug_program[] = {
+	0x0a, 0xf0, 0xff, 0xff, 0xff,	/* set.rgb {0,1,2,3}.beg [color] */
+	0x06, 0x00, 0x00, 0x00, 0x00,	/* delay.r 0 */
+	0x05, 0x00, 0x0f, 0x42, 0x40,	/* delay.w 1000000 */
+	0x0e,				/* cycle.1 */
+	0x07,				/* wait */
+	0x0d,				/* ramp.1 */
+	0x10,				/* halt */
+};
+/* Smash colors into the program binary at this location. */
+static char *debug_color = &debug_program[2];
+
 static ssize_t show_interval_msec(struct device *dev,
 				  struct device_attribute *attr, char *buf)
 {
@@ -332,8 +348,18 @@ int lb_manual_suspend_ctrl(struct cros_ec_dev *ec, uint8_t enable)
 	return 0;
 }
 
+static void lb_debug_flash(struct cros_ec_dev *ec, const char color[3]);
+
 int lb_suspend(struct cros_ec_dev *ec)
 {
+	if (ec == ec_with_lightbar && userspace_control && debug_suspend) {
+		/* flash red */
+		const char color[3] = {0xff, 0x00, 0x00};
+
+		lb_debug_flash(ec, color);
+		return 0;
+	}
+
 	if (userspace_control || ec != ec_with_lightbar)
 		return 0;
 
@@ -342,6 +368,14 @@ int lb_suspend(struct cros_ec_dev *ec)
 
 int lb_resume(struct cros_ec_dev *ec)
 {
+	if (ec == ec_with_lightbar && userspace_control && debug_suspend) {
+		/* flash cyan */
+		const char color[3] = {0x00, 0xff, 0xff};
+
+		lb_debug_flash(ec, color);
+		return 0;
+	}
+
 	if (userspace_control || ec != ec_with_lightbar)
 		return 0;
 
@@ -455,6 +489,29 @@ static ssize_t store_userspace_control(struct device *dev,
 	return count;
 }
 
+static ssize_t show_debug_suspend(struct device *dev,
+				  struct device_attribute *attr,
+				  char *buf)
+{
+	return scnprintf(buf, PAGE_SIZE, "%d\n", debug_suspend);
+}
+
+static ssize_t store_debug_suspend(struct device *dev,
+				   struct device_attribute *attr,
+				   const char *buf,
+				   size_t count)
+{
+	bool enable;
+	int ret;
+
+	ret = strtobool(buf, &enable);
+	if (ret < 0)
+		return ret;
+
+	debug_suspend = enable;
+	return count;
+}
+
 /* Module initialization */
 
 static DEVICE_ATTR(interval_msec, S_IWUSR | S_IRUGO,
@@ -467,6 +524,9 @@ static DEVICE_ATTR(program, S_IWUSR | S_IWGRP, NULL, store_program);
 static DEVICE_ATTR(userspace_control, S_IWUSR | S_IWGRP | S_IRUGO,
 		   show_userspace_control,
 		   store_userspace_control);
+static DEVICE_ATTR(debug_suspend, S_IWUSR | S_IWGRP | S_IRUGO,
+		   show_debug_suspend,
+		   store_debug_suspend);
 
 static struct attribute *__lb_cmds_attrs[] = {
 	&dev_attr_interval_msec.attr,
@@ -476,8 +536,22 @@ static struct attribute *__lb_cmds_attrs[] = {
 	&dev_attr_sequence.attr,
 	&dev_attr_program.attr,
 	&dev_attr_userspace_control.attr,
+	&dev_attr_debug_suspend.attr,
 	NULL,
 };
+
+static void lb_debug_flash(struct cros_ec_dev *ec, const char color[3])
+{
+	memcpy(debug_color, color, 3);
+	store_program(&ec->class_dev,
+		      &dev_attr_program,
+		      debug_program,
+		      sizeof(debug_program));
+	store_seq(&ec->class_dev,
+		  &dev_attr_sequence,
+		  "PROGRAM",
+		  7);
+}
 
 bool ec_has_lightbar(struct cros_ec_dev *ec)
 {
