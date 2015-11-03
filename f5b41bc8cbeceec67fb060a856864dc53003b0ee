@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5625c29e_364a2da9",
+        "filename": "drivers/mmc/core/ffu.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 362,
+      "author": {
+        "id": 1002053
+      },
+      "writtenOn": "2015-11-03T09:08:47Z",
+      "side": 1,
+      "message": "does it compile? mmc_get_ext_csd needs a \"u8 **new_ext_csd\".\nSee other patches that does the migration: https://patches.linaro.org/39207/",
+      "revId": "f5b41bc8cbeceec67fb060a856864dc53003b0ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
