@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "f6a3167e_a3d37a80",
+        "filename": "drivers/gpu/host1x/acm.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1000315
+      },
+      "writtenOn": "2015-11-03T21:52:36Z",
+      "side": 1,
+      "message": "I think it\u0027s actually okay, but to me, it makes more sense to do the notify idle before the pm_runtime_put (so that host1x_module_idle() is appropriately mirrored in reverse from host1x_module_busy()).  Plus, host1x_actmon_notify_idle() potentially sets clock rates, which doesn\u0027t make sense if we\u0027re suspended.\n\nSo, done.  Thanks.",
+      "parentUuid": "d63612de_c8b4680f",
+      "range": {
+        "startLine": 92,
+        "startChar": 1,
+        "endLine": 92,
+        "endChar": 35
+      },
+      "revId": "270f6f15d8cfc3a53a32c86bca8a731550c478c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5625c29e_6047bb31",
         "filename": "drivers/gpu/host1x/actmon.c",
         "patchSetId": 2
@@ -36,6 +60,30 @@
       "writtenOn": "2015-11-02T23:57:26Z",
       "side": 1,
       "message": "instead of hard-coding these cases, maybe just loop over the array looking for duplicates?",
+      "range": {
+        "startLine": 68,
+        "startChar": 0,
+        "endLine": 79,
+        "endChar": 2
+      },
+      "revId": "270f6f15d8cfc3a53a32c86bca8a731550c478c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "16d0aae3_ac7cc34e",
+        "filename": "drivers/gpu/host1x/actmon.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1000315
+      },
+      "writtenOn": "2015-11-03T21:52:36Z",
+      "side": 1,
+      "message": "I think this is doing more than looking for duplicates.  It\u0027s also culling off frequencies at the low and high ends, according to min_freq and max_freq.\n\nInterestingly, it doesn\u0027t actually remove duplicate frequencies in the middle of the frequency array.  Doing so would involve making a copy of the frequency array.\n\nLet\u0027s do that.  I\u0027ll rewrite this so that we remove all duplicate frequencies.",
+      "parentUuid": "5625c29e_6047bb31",
       "range": {
         "startLine": 68,
         "startChar": 0,
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "161fca56_4aa97cb6",
+        "filename": "drivers/gpu/host1x/actmon.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 260,
+      "author": {
+        "id": 1000315
+      },
+      "writtenOn": "2015-11-03T21:52:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "161fca56_4f04eea2",
+      "range": {
+        "startLine": 260,
+        "startChar": 5,
+        "endLine": 260,
+        "endChar": 52
+      },
+      "revId": "270f6f15d8cfc3a53a32c86bca8a731550c478c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "562a227b_b5373fb9",
         "filename": "drivers/gpu/host1x/actmon.c",
         "patchSetId": 2
@@ -82,6 +154,30 @@
       "writtenOn": "2015-11-02T23:57:26Z",
       "side": 1,
       "message": "This doesn\u0027t make much sense :)",
+      "range": {
+        "startLine": 297,
+        "startChar": 2,
+        "endLine": 297,
+        "endChar": 23
+      },
+      "revId": "270f6f15d8cfc3a53a32c86bca8a731550c478c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "161fca56_2abe40f2",
+        "filename": "drivers/gpu/host1x/actmon.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 297,
+      "author": {
+        "id": 1000315
+      },
+      "writtenOn": "2015-11-03T21:52:36Z",
+      "side": 1,
+      "message": "Done.  Lol, I think I meant err \u003d -EINVAL;",
+      "parentUuid": "562a227b_b5373fb9",
       "range": {
         "startLine": 297,
         "startChar": 2,
@@ -117,6 +213,30 @@
     },
     {
       "key": {
+        "uuid": "96401a44_9a1c6afa",
+        "filename": "drivers/gpu/host1x/hw/actmon_hw.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 190,
+      "author": {
+        "id": 1000315
+      },
+      "writtenOn": "2015-11-03T21:52:36Z",
+      "side": 1,
+      "message": "Yeah, you\u0027re right.  This is silly...these functions always return 0 regardless.\n\nDone.",
+      "parentUuid": "760e462a_6cf45f43",
+      "range": {
+        "startLine": 190,
+        "startChar": 2,
+        "endLine": 190,
+        "endChar": 11
+      },
+      "revId": "270f6f15d8cfc3a53a32c86bca8a731550c478c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "765c8636_b03bd9c5",
         "filename": "drivers/gpu/host1x/hw/actmon_hw.c",
         "patchSetId": 2
@@ -128,6 +248,30 @@
       "writtenOn": "2015-11-02T23:57:26Z",
       "side": 1,
       "message": "What\u0027s the barrier for?  (here and in the below functions)",
+      "range": {
+        "startLine": 195,
+        "startChar": 1,
+        "endLine": 195,
+        "endChar": 7
+      },
+      "revId": "270f6f15d8cfc3a53a32c86bca8a731550c478c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "36204e91_2d99b83c",
+        "filename": "drivers/gpu/host1x/hw/actmon_hw.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 195,
+      "author": {
+        "id": 1000315
+      },
+      "writtenOn": "2015-11-03T21:52:36Z",
+      "side": 1,
+      "message": "I confess I don\u0027t know.  This was in the code that I ported, and I was hoping it would be obvious to someone smarter than me.  I\u0027m tempted to remove them and do some additional testing to see if that causes any subtle problems.",
+      "parentUuid": "765c8636_b03bd9c5",
       "range": {
         "startLine": 195,
         "startChar": 1,
