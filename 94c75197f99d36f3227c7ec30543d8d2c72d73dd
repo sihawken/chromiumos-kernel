@@ -22,6 +22,30 @@
       "revId": "94c75197f99d36f3227c7ec30543d8d2c72d73dd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d63612de_5ef712b7",
+        "filename": "drivers/gpu/drm/tegra/vic.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 455,
+      "author": {
+        "id": 1000315
+      },
+      "writtenOn": "2015-11-03T21:53:00Z",
+      "side": 1,
+      "message": "Yeah, that\u0027s a good idea.  In fact, I remember having the exact same thought at some point...guess I forgot about it.  Thanks!",
+      "parentUuid": "5625c29e_009c87da",
+      "range": {
+        "startLine": 451,
+        "startChar": 0,
+        "endLine": 455,
+        "endChar": 2
+      },
+      "revId": "94c75197f99d36f3227c7ec30543d8d2c72d73dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
