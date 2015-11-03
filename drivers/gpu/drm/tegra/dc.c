@@ -32,6 +32,12 @@ enum la_ptsa_update {
 	LA_PTSA_POST_UPDATE,
 };
 
+enum tegra_dc_clk_status {
+	TEGRA_DC_CLK_ON,
+	TEGRA_DC_CLK_STANDBY,
+	TEGRA_DC_CLK_OFF,
+};
+
 struct tegra_dc_window_soc_info {
 	bool supports_h_filter;
 	bool supports_v_filter;
@@ -126,17 +132,12 @@ static void tegra_dc_stats_reset(struct tegra_dc_stats *stats)
 	stats->overflow = 0;
 }
 
-static void tegra_dc_clk_enable(struct tegra_dc *dc, bool enable)
+static void  tegra_dc_clk_standby(struct tegra_dc *dc, bool standby)
 {
 	int err;
 
-	if (enable) {
-		err = clk_prepare_enable(dc->clk);
-		if (err < 0) {
-			dev_err(dc->dev,
-				"failed to enable dc clock: %d\n", err);
-			return;
-		}
+	if (!standby) {
+		tegra_dvfs_set_rate(dc->clk, dc->clk_save);
 
 		if (dc->emc_clk) {
 			err = clk_prepare_enable(dc->emc_clk);
@@ -144,7 +145,7 @@ static void tegra_dc_clk_enable(struct tegra_dc *dc, bool enable)
 				dev_err(dc->dev,
 					"failed to enable emc clock: %d\n",
 					err);
-				goto err_emc_clk;
+				return;
 			}
 		}
 
@@ -158,7 +159,7 @@ static void tegra_dc_clk_enable(struct tegra_dc *dc, bool enable)
 			}
 		}
 	} else {
-		clk_disable_unprepare(dc->clk);
+		tegra_dvfs_set_rate(dc->clk, 153600000);
 		if (dc->emc_clk)
 			clk_disable_unprepare(dc->emc_clk);
 		if (dc->emc_la_clk)
@@ -169,8 +170,78 @@ static void tegra_dc_clk_enable(struct tegra_dc *dc, bool enable)
 
 err_emc_la_clk:
 	clk_disable_unprepare(dc->emc_clk);
-err_emc_clk:
-	clk_disable_unprepare(dc->clk);
+}
+
+static void tegra_dc_clk_gate(struct tegra_dc *dc, bool gate)
+{
+	int err;
+
+	if (!gate) {
+		err = clk_prepare_enable(dc->clk);
+		if (err < 0) {
+			dev_err(dc->dev,
+				"failed to enable dc clock: %d\n", err);
+			return;
+		}
+	} else
+		clk_disable_unprepare(dc->clk);
+}
+
+static void tegra_dc_clk_update_status(struct tegra_dc *dc,
+					enum tegra_dc_clk_status status)
+{
+	mutex_lock(&dc->clk_lock);
+
+	if (dc->clk_status == status) {
+		mutex_unlock(&dc->clk_lock);
+		return;
+	}
+
+	switch (status) {
+	case TEGRA_DC_CLK_ON:
+		if (dc->clk_status ==
+			TEGRA_DC_CLK_OFF) {
+			tegra_dc_clk_gate(dc, false);
+			tegra_dc_clk_standby(dc, false);
+		} else
+			tegra_dc_clk_standby(dc, false);
+		break;
+	case TEGRA_DC_CLK_STANDBY:
+		tegra_dc_clk_standby(dc, true);
+		break;
+	case TEGRA_DC_CLK_OFF:
+		if (dc->clk_status ==
+			TEGRA_DC_CLK_ON) {
+			tegra_dc_clk_standby(dc, true);
+			tegra_dc_clk_gate(dc, true);
+		} else
+			tegra_dc_clk_gate(dc, true);
+		break;
+	}
+	dc->clk_status = status;
+
+	mutex_unlock(&dc->clk_lock);
+}
+
+void tegra_dc_exit_standby(struct drm_atomic_state *state)
+{
+	struct drm_crtc *crtc;
+	struct drm_crtc_state *crtc_state;
+	struct tegra_dc *dc;
+	int i;
+	struct tegra_dc_state *dc_state;
+
+	for_each_crtc_in_state(state, crtc, crtc_state, i) {
+		dc = to_tegra_dc(crtc);
+		dc_state = to_dc_state(dc->base.state);
+		if (!dc_state->nc_mode)
+			continue;
+
+		if (dc->dpms == DRM_MODE_DPMS_STANDBY) {
+			tegra_dc_clk_update_status(dc, TEGRA_DC_CLK_ON);
+			tegra_dc_enable_vblank(dc);
+		}
+	}
 }
 
 /*
@@ -972,7 +1043,7 @@ static void tegra_plane_atomic_update(struct drm_plane *plane,
 		window.base[i] = bo->paddr + fb->offsets[i];
 		if (i < 2)
 			window.stride[i] = fb->pitches[i];
-		
+
 	}
 
 	/* for semiplanar modes both U and V planes should point to the same
@@ -1422,8 +1493,10 @@ void tegra_dc_disable_vblank(struct tegra_dc *dc)
 	tegra_dc_writel(dc, value, DC_CMD_INT_MASK);
 
 #if TEGRA_DC_ENABLE_STANDBY
-	if (state->nc_mode && dc->dpms == DRM_MODE_DPMS_ON)
+	if (state->nc_mode && dc->dpms == DRM_MODE_DPMS_ON) {
 		tegra_dc_dpms(dc, DRM_MODE_DPMS_STANDBY);
+		schedule_delayed_work(&dc->standby_work, 100);
+	}
 #endif
 
 	spin_unlock_irqrestore(&dc->lock, flags);
@@ -1592,7 +1665,7 @@ static void tegra_crtc_disable(struct drm_crtc *crtc)
 
 	drm_crtc_vblank_off(crtc);
 
-	tegra_dc_clk_enable(dc, false);
+	tegra_dc_clk_update_status(dc, TEGRA_DC_CLK_OFF);
 
 	if (dc->soc->has_powergate)
 		tegra_pmc_powergate(dc->powergate);
@@ -1706,6 +1779,8 @@ static void tegra_dc_commit_state(struct tegra_dc *dc,
 		 */
 		tegra_dvfs_set_rate(dc->clk, crtc_state->adjusted_mode.clock * 1000);
 	}
+
+	dc->clk_save = tegra_dvfs_get_rate(dc->clk);
 }
 
 static void tegra_dc_init_hw(struct tegra_dc *dc)
@@ -1795,7 +1870,7 @@ static void tegra_crtc_mode_set_nofb(struct drm_crtc *crtc)
 	if (dc->dpms == DRM_MODE_DPMS_OFF) {
 		if (dc->soc->has_powergate)
 			tegra_pmc_unpowergate(dc->powergate);
-		tegra_dc_clk_enable(dc, true);
+		tegra_dc_clk_update_status(dc, TEGRA_DC_CLK_ON);
 	}
 
 	/*
@@ -2675,6 +2750,24 @@ void tegra_dc_force_update(struct drm_crtc *crtc)
 	drm_crtc_vblank_put(crtc);
 }
 
+static void tegra_dc_standby_work(struct work_struct *work)
+{
+	struct tegra_dc *dc =
+		container_of(work, struct tegra_dc, standby_work.work);
+	struct drm_device *drm = dc->base.dev;
+	struct tegra_drm *tegra = drm->dev_private;
+
+
+	if (dc->dpms == DRM_MODE_DPMS_OFF)
+		return;
+
+	mutex_lock(&tegra->commit.lock);
+	if (dc->dpms == DRM_MODE_DPMS_STANDBY
+		&& !dc->vblank_enabled)
+			tegra_dc_clk_update_status(dc, TEGRA_DC_CLK_STANDBY);
+	mutex_unlock(&tegra->commit.lock);
+}
+
 static int tegra_dc_show_regs(struct seq_file *s, void *data)
 {
 	struct drm_info_node *node = s->private;
@@ -3095,7 +3188,7 @@ static int tegra_dc_init(struct host1x_client *client)
 	 * the dvfs range.
 	 */
 	clk_set_rate(dc->clk, 480000000);
-	tegra_dc_clk_enable(dc, false);
+	tegra_dc_clk_update_status(dc, TEGRA_DC_CLK_OFF);
 
 	/* Matches the ungate in probe() */
 	if (dc->soc->has_powergate)
@@ -3116,7 +3209,7 @@ cleanup:
 	}
 
 	clk_set_rate(dc->clk, 480000000);
-	tegra_dc_clk_enable(dc, false);
+	tegra_dc_clk_update_status(dc, TEGRA_DC_CLK_OFF);
 
 	/* Matches the ungate in probe() */
 	if (dc->soc->has_powergate)
@@ -3133,7 +3226,7 @@ static int tegra_dc_exit(struct host1x_client *client)
 	if (dc->soc->has_powergate)
 		tegra_pmc_unpowergate(dc->powergate);
 
-	tegra_dc_clk_enable(dc, true);
+	tegra_dc_clk_update_status(dc, TEGRA_DC_CLK_ON);
 
 	devm_free_irq(dc->dev, dc->irq, dc);
 
@@ -3154,7 +3247,7 @@ static int tegra_dc_exit(struct host1x_client *client)
 		dc->domain = NULL;
 	}
 
-	tegra_dc_clk_enable(dc, false);
+	tegra_dc_clk_update_status(dc, TEGRA_DC_CLK_OFF);
 
 	if (dc->soc->has_powergate)
 		tegra_pmc_powergate(dc->powergate);
@@ -3651,6 +3744,10 @@ static int tegra_dc_probe(struct platform_device *pdev)
 	if (!dc->syncpt)
 		dev_warn(&pdev->dev, "failed to allocate syncpoint\n");
 
+	dc->clk_status = TEGRA_DC_CLK_ON;
+	mutex_init(&dc->clk_lock);
+	INIT_DELAYED_WORK(&dc->standby_work, tegra_dc_standby_work);
+
 	platform_set_drvdata(pdev, dc);
 
 	return 0;
@@ -3681,10 +3778,12 @@ static int tegra_dc_remove(struct platform_device *pdev)
 	tegra_slcg_unregister_notifier(dc->powergate,
 		&dc->slcg_notifier);
 
-	tegra_dc_clk_enable(dc, false);
+	tegra_dc_clk_update_status(dc, TEGRA_DC_CLK_OFF);
 
 	if (dc->soc->has_powergate)
 		tegra_pmc_powergate(dc->powergate);
+
+	mutex_destroy(&dc->clk_lock);
 
 	return 0;
 }
