@@ -1093,6 +1093,9 @@ static void iwl_mvm_report_wakeup_reasons(struct iwl_mvm *mvm,
 	}
 
  report:
+	if (wakeup_report != NULL)
+		pm_wakeup_event(mvm->dev, 0);
+
 	ieee80211_report_wowlan_wakeup(vif, wakeup_report, GFP_KERNEL);
 	kfree_skb(pkt);
 }
