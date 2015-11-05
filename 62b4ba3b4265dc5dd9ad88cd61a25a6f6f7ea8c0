@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "568ea242_bd318be8",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 12
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1134114
+      },
+      "writtenOn": "2015-11-05T09:08:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "36204e91_3ef9ed3a",
+      "range": {
+        "startLine": 7,
+        "startChar": 29,
+        "endLine": 7,
+        "endChar": 34
+      },
+      "revId": "62b4ba3b4265dc5dd9ad88cd61a25a6f6f7ea8c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "760e462a_dd60bb12",
         "filename": "arch/arm64/boot/dts/mediatek/mt8173.dtsi",
         "patchSetId": 12
@@ -36,6 +60,24 @@
       "writtenOn": "2015-10-30T16:17:55Z",
       "side": 1,
       "message": "DO NOT make source files exectutable.\n\nPlease fix your git settings.",
+      "revId": "62b4ba3b4265dc5dd9ad88cd61a25a6f6f7ea8c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "96a49abb_44036e25",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8173.dtsi",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1134114
+      },
+      "writtenOn": "2015-11-05T09:08:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "760e462a_dd60bb12",
       "revId": "62b4ba3b4265dc5dd9ad88cd61a25a6f6f7ea8c0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -65,6 +107,30 @@
     },
     {
       "key": {
+        "uuid": "76a726c0_63ba2a31",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8173.dtsi",
+        "patchSetId": 12
+      },
+      "lineNbr": 1021,
+      "author": {
+        "id": 1134114
+      },
+      "writtenOn": "2015-11-05T09:08:17Z",
+      "side": 1,
+      "message": "M4U_LARB1_ID is for decode hw.\nWe need enable port that hw need.",
+      "parentUuid": "5625c29e_5c96f570",
+      "range": {
+        "startLine": 998,
+        "startChar": 0,
+        "endLine": 1021,
+        "endChar": 53
+      },
+      "revId": "62b4ba3b4265dc5dd9ad88cd61a25a6f6f7ea8c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "161fca56_887327cc",
         "filename": "arch/arm64/boot/dts/mediatek/mt8173.dtsi",
         "patchSetId": 12
@@ -76,6 +142,24 @@
       "writtenOn": "2015-10-30T16:17:55Z",
       "side": 1,
       "message": "leave a blank line between each node.",
+      "revId": "62b4ba3b4265dc5dd9ad88cd61a25a6f6f7ea8c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f6923665_5f45fb96",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8173.dtsi",
+        "patchSetId": 12
+      },
+      "lineNbr": 1037,
+      "author": {
+        "id": 1134114
+      },
+      "writtenOn": "2015-11-05T09:08:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "161fca56_887327cc",
       "revId": "62b4ba3b4265dc5dd9ad88cd61a25a6f6f7ea8c0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
