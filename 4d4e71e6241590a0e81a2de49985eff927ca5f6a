@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "76a726c0_1e27f15f",
+        "filename": "drivers/base/power/wakeup.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1088,
+      "author": {
+        "id": 1117055
+      },
+      "writtenOn": "2015-11-05T18:59:40Z",
+      "side": 1,
+      "message": "Can we do this in wakeup_source_ops instead and avoid calling it in freeze_enter?",
+      "range": {
+        "startLine": 1088,
+        "startChar": 11,
+        "endLine": 1088,
+        "endChar": 34
+      },
+      "revId": "4d4e71e6241590a0e81a2de49985eff927ca5f6a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
