@@ -25,6 +25,29 @@
 #include "mtk_drm_plane.h"
 #include "mtk_drm_ddp_comp.h"
 
+#ifdef CONFIG_MTK_CMDQ
+#include <linux/mm.h>
+#include <soc/mediatek/cmdq/cmdq_record.h>
+
+static phys_addr_t addr_va2pa(void __iomem *va)
+{
+	struct page *pg = vmalloc_to_page(va);
+
+	return (page_to_pfn(pg) << PAGE_SHIFT) + ((unsigned long)va & 0xfff);
+}
+
+#define cmdq_write(handle, val, reg) \
+	do { \
+		/* DRM_INFO("CMDQ: %8lx %8lx\n", (unsigned long)(val), \
+					            (unsigned long)addr_va2pa(reg)); */ \
+		cmdq_rec_write((handle), (val), addr_va2pa(reg)); \
+	} while (0)
+#define cmdq_write_mask(handle, val, reg, mask) \
+	do { \
+		cmdq_rec_write_mask((handle), (val), addr_va2pa(reg), (mask)); \
+	} while (0)
+#endif
+
 #define DISP_REG_OVL_INTEN			0x0004
 #define OVL_FME_CPL_INT					BIT(1)
 #define DISP_REG_OVL_INTSTA			0x0008
@@ -83,60 +106,63 @@ enum OVL_INPUT_FORMAT {
 #define	COLOR_SEQ_SEL		BIT(13)
 
 static void mtk_color_config(void __iomem *color_base, unsigned int w,
-		unsigned int h, unsigned int vrefresh)
+		unsigned int h, unsigned int vrefresh, struct cmdq_rec *handle)
 {
-	writel(w, color_base + DISP_COLOR_WIDTH);
-	writel(h, color_base + DISP_COLOR_HEIGHT);
+	cmdq_write(handle, w, color_base + DISP_COLOR_WIDTH);
+	cmdq_write(handle, h, color_base + DISP_COLOR_HEIGHT);
 }
 
-static void mtk_color_start(void __iomem *color_base)
+static void mtk_color_start(void __iomem *color_base, struct cmdq_rec *handle)
 {
-	writel(COLOR_BYPASS_ALL | COLOR_SEQ_SEL,
+	cmdq_write(handle, COLOR_BYPASS_ALL | COLOR_SEQ_SEL,
 		color_base + DISP_COLOR_CFG_MAIN);
-	writel(0x1, color_base + DISP_COLOR_START);
+	cmdq_write(handle, 0x1, color_base + DISP_COLOR_START);
 }
 
 static void mtk_od_config(void __iomem *od_base, unsigned int w, unsigned int h,
-		unsigned int vrefresh)
+		unsigned int vrefresh, struct cmdq_rec *handle)
 {
-	writel(w << 16 | h, od_base + DISP_OD_SIZE);
+	cmdq_write(handle, w << 16 | h, od_base + DISP_OD_SIZE);
 }
 
-static void mtk_od_start(void __iomem *od_base)
+static void mtk_od_start(void __iomem *od_base, struct cmdq_rec *handle)
 {
-	writel(OD_RELAY_MODE, od_base + DISP_OD_CFG);
-	writel(1, od_base + DISP_OD_EN);
+	cmdq_write(handle, OD_RELAY_MODE, od_base + DISP_OD_CFG);
+	cmdq_write(handle, 1, od_base + DISP_OD_EN);
 }
 
-static void mtk_ovl_enable_vblank(void __iomem *disp_base)
+static void mtk_ovl_enable_vblank(void __iomem *disp_base,
+		struct cmdq_rec *handle)
 {
-	writel(OVL_FME_CPL_INT, disp_base + DISP_REG_OVL_INTEN);
+	cmdq_write(handle, OVL_FME_CPL_INT, disp_base + DISP_REG_OVL_INTEN);
 }
 
-static void mtk_ovl_disable_vblank(void __iomem *disp_base)
+static void mtk_ovl_disable_vblank(void __iomem *disp_base,
+		struct cmdq_rec *handle)
 {
-	writel(0x0, disp_base + DISP_REG_OVL_INTEN);
+	cmdq_write(handle, 0x0, disp_base + DISP_REG_OVL_INTEN);
 }
 
-static void mtk_ovl_clear_vblank(void __iomem *disp_base)
+static void mtk_ovl_clear_vblank(void __iomem *disp_base,
+		struct cmdq_rec *handle)
 {
 	writel(0x0, disp_base + DISP_REG_OVL_INTSTA);
 }
 
-static void mtk_ovl_start(void __iomem *ovl_base)
+static void mtk_ovl_start(void __iomem *ovl_base, struct cmdq_rec *handle)
 {
-	writel(0x1, ovl_base + DISP_REG_OVL_EN);
+	cmdq_write(handle, 0x1, ovl_base + DISP_REG_OVL_EN);
 }
 
-static void mtk_ovl_config(void __iomem *ovl_base,
-		unsigned int w, unsigned int h, unsigned int vrefresh)
+static void mtk_ovl_config(void __iomem *ovl_base, unsigned int w,
+		unsigned int h, unsigned int vrefresh, struct cmdq_rec *handle)
 {
 	if (w != 0 && h != 0)
-		writel(h << 16 | w, ovl_base + DISP_REG_OVL_ROI_SIZE);
-	writel(0x0, ovl_base + DISP_REG_OVL_ROI_BGCLR);
+		cmdq_write(handle, h << 16 | w, ovl_base + DISP_REG_OVL_ROI_SIZE);
+	cmdq_write(handle, 0x0, ovl_base + DISP_REG_OVL_ROI_BGCLR);
 
-	writel(0x1, ovl_base + DISP_REG_OVL_RST);
-	writel(0x0, ovl_base + DISP_REG_OVL_RST);
+	cmdq_write(handle, 0x1, ovl_base + DISP_REG_OVL_RST);
+	cmdq_write(handle, 0x0, ovl_base + DISP_REG_OVL_RST);
 }
 
 static bool has_rb_swapped(unsigned int fmt)
@@ -179,31 +205,25 @@ static unsigned int ovl_fmt_convert(unsigned int fmt)
 	}
 }
 
-static void mtk_ovl_layer_on(void __iomem *ovl_base, unsigned int idx)
+static void mtk_ovl_layer_on(void __iomem *ovl_base, unsigned int idx,
+		struct cmdq_rec *handle)
 {
-	unsigned int reg;
-
-	writel(0x1, ovl_base + DISP_REG_OVL_RDMA_CTRL(idx));
-	writel(OVL_RDMA_MEM_GMC, ovl_base + DISP_REG_OVL_RDMA_GMC(idx));
-
-	reg = readl(ovl_base + DISP_REG_OVL_SRC_CON);
-	reg = reg | (1 << idx);
-	writel(reg, ovl_base + DISP_REG_OVL_SRC_CON);
+	cmdq_write(handle, 0x1, ovl_base + DISP_REG_OVL_RDMA_CTRL(idx));
+	cmdq_write(handle, OVL_RDMA_MEM_GMC,
+			ovl_base + DISP_REG_OVL_RDMA_GMC(idx));
+	cmdq_write_mask(handle, 1 << idx, ovl_base + DISP_REG_OVL_SRC_CON,
+			1 << idx);
 }
 
-static void mtk_ovl_layer_off(void __iomem *ovl_base, unsigned int idx)
+static void mtk_ovl_layer_off(void __iomem *ovl_base, unsigned int idx,
+		struct cmdq_rec *handle)
 {
-	unsigned int reg;
-
-	reg = readl(ovl_base + DISP_REG_OVL_SRC_CON);
-	reg = reg & ~(1 << idx);
-	writel(reg, ovl_base + DISP_REG_OVL_SRC_CON);
-
-	writel(0x0, ovl_base + DISP_REG_OVL_RDMA_CTRL(idx));
+	cmdq_write_mask(handle, 0x0, ovl_base + DISP_REG_OVL_SRC_CON, 1 << idx);
+	cmdq_write(handle, 0x0, ovl_base + DISP_REG_OVL_RDMA_CTRL(idx));
 }
 
 static void mtk_ovl_layer_config(void __iomem *ovl_base, unsigned int idx,
-		struct mtk_plane_state *state)
+		struct mtk_plane_state *state, struct cmdq_rec *handle)
 {
 	unsigned int addr = state->pending_addr;
 	unsigned int pitch = state->pending_pitch & 0xffff;
@@ -217,36 +237,29 @@ static void mtk_ovl_layer_config(void __iomem *ovl_base, unsigned int idx,
 	if (idx != 0)
 		con |= OVL_AEN | OVL_ALPHA;
 
-	writel(con, ovl_base + DISP_REG_OVL_CON(idx));
-	writel(pitch, ovl_base + DISP_REG_OVL_PITCH(idx));
-	writel(src_size, ovl_base + DISP_REG_OVL_SRC_SIZE(idx));
-	writel(offset, ovl_base + DISP_REG_OVL_OFFSET(idx));
-	writel(addr, ovl_base + DISP_REG_OVL_ADDR(idx));
+	cmdq_write(handle, con, ovl_base + DISP_REG_OVL_CON(idx));
+	cmdq_write(handle, pitch, ovl_base + DISP_REG_OVL_PITCH(idx));
+	cmdq_write(handle, src_size, ovl_base + DISP_REG_OVL_SRC_SIZE(idx));
+	cmdq_write(handle, offset, ovl_base + DISP_REG_OVL_OFFSET(idx));
+	cmdq_write(handle, addr, ovl_base + DISP_REG_OVL_ADDR(idx));
 }
 
-static void mtk_rdma_start(void __iomem *rdma_base)
+static void mtk_rdma_start(void __iomem *rdma_base, struct cmdq_rec *handle)
 {
-	unsigned int reg;
-
-	writel(0x4, rdma_base + DISP_REG_RDMA_INT_ENABLE);
-	reg = readl(rdma_base + DISP_REG_RDMA_GLOBAL_CON);
-	reg |= 1;
-	writel(reg, rdma_base + DISP_REG_RDMA_GLOBAL_CON);
+	cmdq_write(handle, 0x4, rdma_base + DISP_REG_RDMA_INT_ENABLE);
+	cmdq_write_mask(handle, 1, rdma_base + DISP_REG_RDMA_GLOBAL_CON, 1);
 }
 
-static void mtk_rdma_config(void __iomem *rdma_base,
-		unsigned width, unsigned height, unsigned int vrefresh)
+static void mtk_rdma_config(void __iomem *rdma_base, unsigned width,
+		unsigned height, unsigned int vrefresh,	struct cmdq_rec *handle)
 {
 	unsigned int threshold;
 	unsigned int reg;
 
-	reg = readl(rdma_base + DISP_REG_RDMA_SIZE_CON_0);
-	reg = (reg & ~(0xfff)) | (width & 0xfff);
-	writel(reg, rdma_base + DISP_REG_RDMA_SIZE_CON_0);
-
-	reg = readl(rdma_base + DISP_REG_RDMA_SIZE_CON_1);
-	reg = (reg & ~(0xfffff)) | (height & 0xfffff);
-	writel(reg, rdma_base + DISP_REG_RDMA_SIZE_CON_1);
+	cmdq_write_mask(handle, width, rdma_base + DISP_REG_RDMA_SIZE_CON_0,
+			0x1fff);
+	cmdq_write_mask(handle, height, rdma_base + DISP_REG_RDMA_SIZE_CON_1,
+			0xfffff);
 
 	/*
 	 * Enable FIFO underflow since DSI and DPI can't be blocked.
@@ -258,12 +271,12 @@ static void mtk_rdma_config(void __iomem *rdma_base,
 	reg = RDMA_FIFO_UNDERFLOW_EN |
 	      RDMA_FIFO_PSEUDO_SIZE(SZ_8K) |
 	      RDMA_OUTPUT_VALID_FIFO_THRESHOLD(threshold);
-	writel(reg, rdma_base + DISP_REG_RDMA_FIFO_CON);
+	cmdq_write(handle, reg, rdma_base + DISP_REG_RDMA_FIFO_CON);
 }
 
-static void mtk_ufoe_start(void __iomem *ufoe_base)
+static void mtk_ufoe_start(void __iomem *ufoe_base, struct cmdq_rec *handle)
 {
-	writel(UFO_BYPASS, ufoe_base + DISP_REG_UFO_START);
+	cmdq_write(handle, UFO_BYPASS, ufoe_base + DISP_REG_UFO_START);
 }
 
 static const struct mtk_ddp_comp_funcs ddp_nop = {
