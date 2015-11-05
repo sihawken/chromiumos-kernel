@@ -72,7 +72,8 @@ static void mtk_plane_config(struct mtk_drm_plane *mtk_plane, bool enable,
 	state->pending_y = y;
 	state->pending_width = dest->x2 - dest->x1;
 	state->pending_height = dest->y2 - dest->y1;
-	state->pending_dirty = true;
+
+	mtk_crtc_plane_config(mtk_plane, state);
 }
 
 static struct drm_plane_state *mtk_plane_duplicate_state(struct drm_plane *plane)
