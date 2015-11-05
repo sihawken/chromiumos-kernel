@@ -29,9 +29,53 @@ struct mtk_drm_debugfs_table {
 	unsigned int reg_base;
 };
 
+/*
+ * MediaTek specific crtc structure.
+ *
+ * @base: crtc object.
+ * @pipe: a crtc index created at load() with a new crtc object creation
+ *	and the crtc object would be set to private->crtc array
+ *	to get a crtc object corresponding to this pipe from private->crtc
+ *	array when irq interrupt occurred. the reason of using this pipe is that
+ *	drm framework doesn't support multiple irq yet.
+ *	we can refer to the crtc to current hardware interrupt occurred through
+ *	this pipe value.
+ */
+struct mtk_drm_crtc {
+	struct drm_crtc			base;
+	unsigned int			pipe;
+
+	bool				do_flush;
+	bool				pending_needs_vblank;
+	struct drm_pending_vblank_event	*event;
+	struct completion		completion;
+	bool				enabled;
+
+	bool				cmdq_set;
+	bool				cmdq_busy;
+	bool				cmdq_wait;
+	int				cmdq_scenario;
+	int				cmdq_event;
+	struct cmdq_rec			*cmdq_handle;
+	struct cmdq_rec			*cmdq_flush;
+
+	struct mtk_drm_plane		planes[OVL_LAYER_NR];
+
+	void __iomem			*config_regs;
+	struct mtk_disp_mutex		*mutex;
+	u32				ddp_comp_nr;
+	struct mtk_ddp_comp		**ddp_comp;
+};
+
+static inline struct mtk_drm_crtc *to_mtk_crtc(struct drm_crtc *c)
+{
+	return container_of(c, struct mtk_drm_crtc, base);
+}
+
 /* ------------------------------------------------------------------------- */
 /* External variable declarations */
 /* ------------------------------------------------------------------------- */
+struct drm_device *gdrm;
 void __iomem *gdrm_disp_base[8];
 void __iomem *gdrm_hdmi_base[6];
 struct mtk_drm_debugfs_table gdrm_disp_table[8] = {
@@ -193,6 +237,20 @@ static void process_dbg_opt(const char *opt)
 					readl(gdrm_hdmi_base[i] + j + 0x8),
 					readl(gdrm_hdmi_base[i] + j + 0xc));
 		}
+	} else if (0 == strncmp(opt, "cmdq:", 5)) {
+		struct drm_crtc *crtc;
+
+		list_for_each_entry(crtc, &gdrm->mode_config.crtc_list, head) {
+			struct mtk_drm_crtc *mtk_crtc = to_mtk_crtc(crtc);
+
+			DRM_INFO("%d: set %d busy %d wait %d %p => %p\n",
+					mtk_crtc->pipe,
+					mtk_crtc->cmdq_set,
+					mtk_crtc->cmdq_busy,
+					mtk_crtc->cmdq_wait,
+					mtk_crtc->cmdq_handle,
+					mtk_crtc->cmdq_flush);
+		}
 	} else {
 	    goto error;
 	}
@@ -291,6 +349,7 @@ void mtk_drm_debugfs_init(struct drm_device *dev,
 	gdrm_hdmi_base[i++] = priv->config_regs;
 	gdrm_hdmi_base[i] = mutex_regs;
 	gdrm_hdmi_table[i].reg_base = mutex_phys;
+	gdrm = dev;
 
 	DRM_INFO("mtk_drm_debugfs_init..done\n");
 }
