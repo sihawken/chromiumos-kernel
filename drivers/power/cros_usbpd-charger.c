@@ -248,13 +248,15 @@ static int get_ec_usb_pd_power_info(struct port_data *port)
 	case USB_CHG_TYPE_PROPRIETARY:
 	case USB_CHG_TYPE_C:
 	case USB_CHG_TYPE_BC12_DCP:
-	case USB_CHG_TYPE_BC12_CDP:
-	case USB_CHG_TYPE_BC12_SDP:
 	case USB_CHG_TYPE_VBUS:
 		if (resp.dualrole)
 			port->psy_type = POWER_SUPPLY_TYPE_USB;
 		else
 			port->psy_type = POWER_SUPPLY_TYPE_MAINS;
+		break;
+	case USB_CHG_TYPE_BC12_SDP:
+	case USB_CHG_TYPE_BC12_CDP:
+		port->psy_type = POWER_SUPPLY_TYPE_USB;
 		break;
 	case USB_CHG_TYPE_UNKNOWN:
 		/*
