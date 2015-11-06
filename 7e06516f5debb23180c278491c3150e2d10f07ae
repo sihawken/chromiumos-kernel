@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "36892e3b_a2e88413",
+        "filename": "drivers/gpu/drm/tegra/nvdec.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 409,
+      "author": {
+        "id": 1001027
+      },
+      "writtenOn": "2015-11-06T09:03:01Z",
+      "side": 1,
+      "message": "Do we still want to continue if this fails?",
+      "revId": "7e06516f5debb23180c278491c3150e2d10f07ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "36892e3b_c2e5903a",
+        "filename": "drivers/gpu/drm/tegra/nvdec.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 413,
+      "author": {
+        "id": 1001027
+      },
+      "writtenOn": "2015-11-06T09:03:01Z",
+      "side": 1,
+      "message": "Here too, and perhaps at l.404 as well...",
+      "revId": "7e06516f5debb23180c278491c3150e2d10f07ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1698aa84_827d4399",
+        "filename": "drivers/gpu/drm/tegra/nvdec.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 415,
+      "author": {
+        "id": 1001027
+      },
+      "writtenOn": "2015-11-06T09:03:01Z",
+      "side": 1,
+      "message": "We should probably handle return value from this as well?",
+      "revId": "7e06516f5debb23180c278491c3150e2d10f07ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
