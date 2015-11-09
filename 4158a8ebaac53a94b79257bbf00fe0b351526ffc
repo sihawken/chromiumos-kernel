@@ -1,0 +1,89 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b6851e5b_b16ee006",
+        "filename": "drivers/memory/tegra/tegra210.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1505,
+      "author": {
+        "id": 1000395
+      },
+      "writtenOn": "2015-11-09T11:20:03Z",
+      "side": 1,
+      "message": "In downstream we feed the second argument as \u00274\u0027 directly instead of here \"la_soc-\u003edda_div\" which is \u00271\u0027 for LPDDR4.",
+      "revId": "4158a8ebaac53a94b79257bbf00fe0b351526ffc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "56314281_76bb7001",
+        "filename": "drivers/memory/tegra/tegra210.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1511,
+      "author": {
+        "id": 1000395
+      },
+      "writtenOn": "2015-11-09T11:20:03Z",
+      "side": 1,
+      "message": "same above",
+      "revId": "4158a8ebaac53a94b79257bbf00fe0b351526ffc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "162b4a19_342df0cf",
+        "filename": "drivers/memory/tegra/tegra210.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1521,
+      "author": {
+        "id": 1000395
+      },
+      "writtenOn": "2015-11-09T11:20:03Z",
+      "side": 1,
+      "message": "same above.",
+      "revId": "4158a8ebaac53a94b79257bbf00fe0b351526ffc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "162b4a19_d4883c0d",
+        "filename": "drivers/memory/tegra/tegra210.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1532,
+      "author": {
+        "id": 1000395
+      },
+      "writtenOn": "2015-11-09T11:20:03Z",
+      "side": 1,
+      "message": "same above",
+      "revId": "4158a8ebaac53a94b79257bbf00fe0b351526ffc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "362cce2d_d5fd9c61",
+        "filename": "drivers/memory/tegra/tegra210.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1543,
+      "author": {
+        "id": 1000395
+      },
+      "writtenOn": "2015-11-09T11:20:03Z",
+      "side": 1,
+      "message": "same above",
+      "revId": "4158a8ebaac53a94b79257bbf00fe0b351526ffc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
