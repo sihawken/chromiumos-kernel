@@ -109,6 +109,8 @@ static void mtk_drm_crtc_destroy(struct drm_crtc *crtc)
 struct drm_crtc_state *mtk_drm_crtc_duplicate_state(struct drm_crtc *crtc)
 {
 	struct mtk_crtc_state *crtc_state;
+	struct mtk_crtc_state *s = to_mtk_crtc_state(crtc->state);
+	int i;
 
 	crtc_state = kzalloc(sizeof(*crtc_state), GFP_KERNEL);
 	if (!crtc_state)
@@ -117,6 +119,17 @@ struct drm_crtc_state *mtk_drm_crtc_duplicate_state(struct drm_crtc *crtc)
 	__drm_atomic_helper_crtc_duplicate_state(crtc, &crtc_state->base);
 
 	crtc_state->base.crtc = crtc;
+	for (i = 0; i<OVL_LAYER_NR; i++) {
+		crtc_state->pending_ovl_config[i] = s->pending_ovl_config[i];
+		crtc_state->pending_ovl_enable[i] = s->pending_ovl_enable[i];
+		crtc_state->pending_ovl_addr[i] = s->pending_ovl_addr[i];
+		crtc_state->pending_ovl_pitch[i] = s->pending_ovl_pitch[i];
+		crtc_state->pending_ovl_format[i] = s->pending_ovl_format[i];
+		crtc_state->pending_ovl_x[i] = s->pending_ovl_x[i];
+		crtc_state->pending_ovl_y[i] = s->pending_ovl_y[i];
+		crtc_state->pending_ovl_size[i] = s->pending_ovl_size[i];
+		crtc_state->pending_ovl_dirty[i] = s->pending_ovl_dirty[i];
+	}
 
 	return &crtc_state->base;
 }
