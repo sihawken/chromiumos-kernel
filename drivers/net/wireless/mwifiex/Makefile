@@ -54,3 +54,6 @@ obj-$(CONFIG_MWIFIEX_PCIE) += mwifiex_pcie.o
 
 mwifiex_usb-y += usb.o
 obj-$(CONFIG_MWIFIEX_USB) += mwifiex_usb.o
+
+mtk_rf_wake-y += rf_wake.o
+obj-$(CONFIG_MTK_RF_WAKE) += mtk_rf_wake.o
