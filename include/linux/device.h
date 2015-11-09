@@ -649,6 +649,9 @@ struct device_dma_parameters {
 	 */
 	unsigned int max_segment_size;
 	unsigned long segment_boundary_mask;
+
+	#define DMA_SEG_ATTR_NO_SPAN_BOUND BIT(0)
+	unsigned int seg_attrs;
 };
 
 struct acpi_device;
