@@ -40,3 +40,10 @@ config MWIFIEX_USB
 
 	  If you choose to build it as a module, it will be called
 	  mwifiex_usb.
+
+config MTK_RF_WAKE
+	tristate "MEDIATEK RF Wake support"
+	depends on MWIFIEX
+	default n
+	---help---
+	  This driver configures wireless chipset wake source
