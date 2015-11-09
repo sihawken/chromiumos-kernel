@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b66efe78_6c83b372",
+        "filename": "net/mac80211-4.2/tx.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1372,
+      "author": {
+        "id": 1126189
+      },
+      "writtenOn": "2015-11-09T19:04:36Z",
+      "side": 1,
+      "message": "Can you replace 500 by a define. Also can you provide some reasoning on how it was decided to be 500?",
+      "revId": "a8057cc38c2b315cf459a09b506f054da411b784",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
