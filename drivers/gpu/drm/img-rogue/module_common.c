@@ -135,10 +135,6 @@ DEFINE_MUTEX(gPVRSRVLock);
 #if defined(PVRSRV_GPUVIRT_GUESTDRV) && defined(PVRSRV_GPUVIRT_MULTIDRV_MODEL)
 /* Functionality is n/a for guest drivers in multi-driver model */
 #else
-static DEFINE_MUTEX(gsPMMutex);
-static IMG_BOOL bDriverIsSuspended;
-static IMG_BOOL bDriverIsShutdown;
-
 #if !defined(SUPPORT_DRM_EXT)
 LDM_DEV *gpsPVRLDMDev;
 #endif
@@ -163,24 +159,7 @@ void PVRSRVDriverShutdown(LDM_DEV *pDevice)
 {
 	PVR_TRACE(("PVRSRVDriverShutdown (pDevice=%p)", pDevice));
 
-	mutex_lock(&gsPMMutex);
-
-	if (!bDriverIsShutdown && !bDriverIsSuspended)
-	{
-		/*
-		 * Take the bridge mutex, and never release it, to stop
-		 * processes trying to use the driver after it has been
-		 * shutdown.
-		 */
-		OSAcquireBridgeLock();
-
-		(void) PVRSRVSetPowerStateKM(PVRSRV_SYS_POWER_STATE_OFF, IMG_TRUE);
-	}
-
-	bDriverIsShutdown = IMG_TRUE;
-
-	/* The bridge mutex is held on exit */
-	mutex_unlock(&gsPMMutex);
+	PVRSRVSetPowerStateKM(PVRSRV_SYS_POWER_STATE_OFF, IMG_TRUE);
 }
 
 /*!
@@ -199,31 +178,14 @@ void PVRSRVDriverShutdown(LDM_DEV *pDevice)
 *****************************************************************************/
 int PVRSRVDriverSuspend(struct device *pDevice)
 {
-	int res = 0;
+	OSAcquireBridgeLock();
 
-	PVR_TRACE(( "PVRSRVDriverSuspend (pDevice=%p)", pDevice));
-
-	mutex_lock(&gsPMMutex);
-
-	if (!bDriverIsSuspended && !bDriverIsShutdown)
-	{
-		OSAcquireBridgeLock();
-
-		if (PVRSRVSetPowerStateKM(PVRSRV_SYS_POWER_STATE_OFF, IMG_TRUE) == PVRSRV_OK)
-		{
-			/* The bridge mutex will be held until we resume */
-			bDriverIsSuspended = IMG_TRUE;
-		}
-		else
-		{
-			OSReleaseBridgeLock();
-			res = -EINVAL;
-		}
+	if (PVRSRVSetPowerStateKM(PVRSRV_SYS_POWER_STATE_OFF, IMG_TRUE) != PVRSRV_OK) {
+		OSReleaseBridgeLock();
+		return -EINVAL;
 	}
 
-	mutex_unlock(&gsPMMutex);
-
-	return res;
+	return 0;
 }
 
 /*!
@@ -242,29 +204,14 @@ int PVRSRVDriverSuspend(struct device *pDevice)
 *****************************************************************************/
 int PVRSRVDriverResume(struct device *pDevice)
 {
-	int res = 0;
-
-	PVR_TRACE(("PVRSRVDriverResume (pDevice=%p)", pDevice));
-
-	mutex_lock(&gsPMMutex);
-
-	if (bDriverIsSuspended && !bDriverIsShutdown)
-	{
-		if (PVRSRVSetPowerStateKM(PVRSRV_SYS_POWER_STATE_ON, IMG_TRUE) == PVRSRV_OK)
-		{
-			bDriverIsSuspended = IMG_FALSE;
-			OSReleaseBridgeLock();
-		}
-		else
-		{
-			/* The bridge mutex is not released on failure */
-			res = -EINVAL;
-		}
+	if (PVRSRVSetPowerStateKM(PVRSRV_SYS_POWER_STATE_ON, IMG_TRUE) != PVRSRV_OK) {
+		/* The bridge mutex is not released on failure */
+		return -EINVAL;
 	}
 
-	mutex_unlock(&gsPMMutex);
+	OSReleaseBridgeLock();
 
-	return res;
+	return 0;
 }
 #endif /* defined(PVRSRV_GPUVIRT_GUESTDRV) && defined(PVRSRV_GPUVIRT_MULTIDRV_MODEL) */
 
