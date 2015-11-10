@@ -51,9 +51,13 @@
 #define RSP_MFG_POWER_CONTROL_PARAM2_DEFAULT		(9 << 4)
 
 #define I2C_LP8557_COMMAND				0x00
-#define I2C_LP8557_BRIGHTNESS_CTRL			0x04
+#define I2C_LP8557_BRTLO				0x03
+#define LP8557_BRTLO(x)					((x & 0x0F) << 4)
+#define I2C_LP8557_BRTHI				0x04
+#define LP8557_BRTHI(x)					((x & 0xFF) << 0)
 #define I2C_LP8557_CONFIG				0x10
 #define LP8557_CONFIG_BRTMODE_PWM			(0x00 << 0)
+#define LP8557_CONFIG_BRTMODE_HYBRID			(0x02 << 0)
 #define LP8557_CONFIG_AUTO_LEDEN			(0x00 << 2)
 #define I2C_LP8557_CURRENT				0x11
 #define LP8557_CURRENT_MAXCUR_18MA			(0x04 << 0)

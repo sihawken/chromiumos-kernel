@@ -30,13 +30,18 @@
 
 #include <video/mipi_display.h>
 
+#define FLICKER_VALUE_HIGH LP8557_BRTHI(0xFF)
+#define FLICKER_VALUE_LOW LP8557_BRTHI(0xFE)
+#define FLICKER_PERIOD_MS 500
+
 static struct backlight_jdi_init {
 	u8 reg;
 	u8 value;
 } backlight_init_table[] = {
 	{
 		.reg = I2C_LP8557_CONFIG,
-		.value = LP8557_CONFIG_BRTMODE_PWM | LP8557_CONFIG_AUTO_LEDEN,
+		.value = LP8557_CONFIG_BRTMODE_HYBRID |
+			 LP8557_CONFIG_AUTO_LEDEN,
 	},
 	{
 		.reg = I2C_LP8557_CURRENT,
@@ -54,6 +59,10 @@ static struct backlight_jdi_init {
 		.reg = I2C_LP8557_SMOOTHING_STEP,
 		.value = LP8557_SMOOTHING_HEAVY | LP8557_SMOOTHING_STEP_200MS,
 	},
+	{
+		.reg = I2C_LP8557_BRTHI,
+		.value = FLICKER_VALUE_LOW,
+	},
 };
 
 struct panel_jdi {
@@ -61,6 +70,7 @@ struct panel_jdi {
 	struct mipi_dsi_device *dsi;
 	struct mipi_dsi_device *slave;
 	struct backlight_device *bl;
+	struct delayed_work flicker_work;
 	struct i2c_client *client;
 	struct i2c_client *touch;
 
@@ -78,6 +88,7 @@ struct panel_jdi {
 	struct mutex lock;
 	bool enabled;
 	int brightness;
+	u8 flicker_value;
 
 	struct dentry *debugfs_entry;
 	u8 current_register;
@@ -161,9 +172,48 @@ static int backlight_jdi_update_status(struct backlight_device *bl)
 	}
 
 	jdi->brightness = brightness;
+
+	if (jdi->brightness != 0)
+		mod_delayed_work(system_wq, &jdi->flicker_work,
+				 msecs_to_jiffies(FLICKER_PERIOD_MS));
 out:
 	mutex_unlock(&jdi->lock);
+
+	if (jdi->brightness == 0)
+		cancel_delayed_work_sync(&jdi->flicker_work);
+
 	return ret;
+}
+
+static void backlight_jdi_flicker_work(struct work_struct *work)
+{
+	struct panel_jdi *jdi;
+	int ret;
+	u8 value;
+
+	jdi = container_of(work, struct panel_jdi, flicker_work.work);
+
+	mutex_lock(&jdi->lock);
+	if (jdi->brightness == 0)
+		goto out;
+
+	if (jdi->flicker_value == FLICKER_VALUE_LOW)
+		value = FLICKER_VALUE_HIGH;
+	else
+		value = FLICKER_VALUE_LOW;
+
+	ret = i2c_smbus_write_byte_data(jdi->client, I2C_LP8557_BRTHI, value);
+	if (ret < 0) {
+		DRM_ERROR("Failed to write flicker value %d\n", ret);
+		goto out;
+	}
+	jdi->flicker_value = value;
+
+	mod_delayed_work(system_wq, &jdi->flicker_work,
+			 msecs_to_jiffies(FLICKER_PERIOD_MS));
+
+out:
+	mutex_unlock(&jdi->lock);
 }
 
 static int panel_jdi_write_control_display(struct panel_jdi *jdi)
@@ -886,6 +936,10 @@ static int panel_jdi_setup_primary(struct mipi_dsi_device *dsi,
 					&backlight_jdi_props);
 		if (IS_ERR(jdi->bl))
 			goto out_panel;
+
+		INIT_DELAYED_WORK(&jdi->flicker_work,
+				  backlight_jdi_flicker_work);
+		jdi->flicker_value = FLICKER_VALUE_LOW;
 	}
 
 	/* ensure we put the panel under reset on panic */
