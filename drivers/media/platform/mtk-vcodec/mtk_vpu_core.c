@@ -192,55 +192,44 @@ struct mtk_vpu_dev {
 static inline void vpu_cfg_writel(struct mtk_vpu_dev *vpu_dev, u32 val,
 				  u32 offset)
 {
+	WARN_ON(vpu_dev->in_use <= 0);
 	writel(val, vpu_dev->vpureg.cfg + offset);
 }
 
 static inline u32 vpu_cfg_readl(struct mtk_vpu_dev *vpu_dev, u32 offset)
 {
+	WARN_ON(vpu_dev->in_use <= 0);
 	return readl(vpu_dev->vpureg.cfg + offset);
 }
 
 static int vpu_disable_wdt(struct platform_device *pdev)
 {
-	int ret;
 	struct mtk_vpu_dev *vpu_dev = platform_get_drvdata(pdev);
 
-	ret = clk_prepare_enable(vpu_dev->clk);
-	if (ret) {
-		pr_err("[VPU] Enable VPU clock failed\n");
-		return ret;
-	}
 	/* Disable VPU watchdog */
 	vpu_cfg_writel(vpu_dev,
 		       vpu_cfg_readl(vpu_dev, VPU_WDT_REG) & ~(1L<<31),
 		       VPU_WDT_REG);
-	clk_disable_unprepare(vpu_dev->clk);
 
-	return ret;
+	return 0;
 }
 
 static int vpu_enable_wdt(struct platform_device *pdev)
 {
-	int ret;
 	struct mtk_vpu_dev *vpu_dev = platform_get_drvdata(pdev);
 
-	ret = clk_prepare_enable(vpu_dev->clk);
-	if (ret) {
-		pr_err("[VPU] Enable VPU clock failed\n");
-		return ret;
-	}
 	vpu_cfg_writel(vpu_dev, vpu_cfg_readl(vpu_dev, VPU_WDT_REG) | (1L<<31),
 		       VPU_WDT_REG);
-	clk_disable_unprepare(vpu_dev->clk);
 
-	return ret;
+	return 0;
 }
 
 void vpu_disable_clock(struct platform_device *pdev)
 {
 	struct mtk_vpu_dev *vpu_dev = platform_get_drvdata(pdev);
 
-	vpu_disable_wdt(pdev);
+	if (vpu_dev->in_use == 1)
+		vpu_disable_wdt(pdev);
 	vpu_dev->in_use--;
 	clk_disable_unprepare(vpu_dev->clk);
 }
@@ -248,10 +237,14 @@ void vpu_disable_clock(struct platform_device *pdev)
 int vpu_enable_clock(struct platform_device *pdev)
 {
 	struct mtk_vpu_dev *vpu_dev = platform_get_drvdata(pdev);
+	int ret;
 
-	vpu_enable_wdt(pdev);
 	vpu_dev->in_use++;
-	return clk_prepare_enable(vpu_dev->clk);
+	ret = clk_prepare_enable(vpu_dev->clk);
+	/* FIXME: Figure out proper error handling */
+	if (!ret)
+		vpu_enable_wdt(pdev);
+	return ret;
 }
 
 int vpu_ipi_registration(struct platform_device *pdev,
@@ -677,7 +670,13 @@ static int vpu_ipi_init(struct mtk_vpu_dev *vpu_dev)
 static irqreturn_t vpu_irq_handler(int irq, void *priv)
 {
 	struct mtk_vpu_dev *vpu_dev = priv;
-	uint32_t vpu_to_host = vpu_cfg_readl(vpu_dev, VPU_TO_HOST);
+	uint32_t vpu_to_host;
+
+	if (WARN_ON(vpu_dev->in_use <= 0)) {
+		return IRQ_HANDLED;
+	}
+
+	vpu_to_host = vpu_cfg_readl(vpu_dev, VPU_TO_HOST);
 
 	if (vpu_to_host & VPU_IPC_INT)
 		vpu_ipi_handler(vpu_dev);
