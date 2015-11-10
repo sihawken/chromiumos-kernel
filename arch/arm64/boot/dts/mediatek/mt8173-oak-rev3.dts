@@ -31,6 +31,17 @@
 	gpio = <&pio 29 GPIO_ACTIVE_HIGH>;
 };
 
+&gpu {
+	operating-points = <
+		253500 1000000
+		299000 1000000
+		396500 1000000
+		455000 1000000
+		494000 1130000
+		598000 1130000
+	>;
+};
+
 &ps8640_fixed_1v2 {
 	gpio = <&pio 30 GPIO_ACTIVE_HIGH>;
 };
