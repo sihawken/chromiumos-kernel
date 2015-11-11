@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "96d1fa8e_9ddd4f96",
+        "filename": "drivers/usb/dwc2/hcd.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1161,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2015-11-11T23:12:08Z",
+      "side": 1,
+      "message": "Seems like a bad idea.  It will just drop things then, right?",
+      "range": {
+        "startLine": 1159,
+        "startChar": 2,
+        "endLine": 1161,
+        "endChar": 9
+      },
+      "revId": "6585c046519a53887a27cbeab39eda18683dcdf7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
