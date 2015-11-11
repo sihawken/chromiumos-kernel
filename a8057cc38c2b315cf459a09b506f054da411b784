@@ -16,6 +16,24 @@
       "revId": "a8057cc38c2b315cf459a09b506f054da411b784",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3bf75749_fd6ee7d5",
+        "filename": "net/mac80211-4.2/tx.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1372,
+      "author": {
+        "id": 1124334
+      },
+      "writtenOn": "2015-11-11T13:51:51Z",
+      "side": 1,
+      "message": "Sure we can add a define for this value.\n\nThis value is decided per our experiments/tests. With this change performance is improved (as mentioned in the commit log)",
+      "parentUuid": "b66efe78_6c83b372",
+      "revId": "a8057cc38c2b315cf459a09b506f054da411b784",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
