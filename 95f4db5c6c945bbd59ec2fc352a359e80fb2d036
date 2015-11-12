@@ -153,6 +153,24 @@
       "revId": "95f4db5c6c945bbd59ec2fc352a359e80fb2d036",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fb005ff1_3bbb3734",
+        "filename": "drivers/cpufreq/mt8173-cpufreq.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 593,
+      "author": {
+        "id": 1001646
+      },
+      "writtenOn": "2015-11-12T15:45:35Z",
+      "side": 1,
+      "message": "I think the CPU hot-plug/unplug is handled by the kernel directly, not by the cpuidle driver. On oak when a CPU is hot-unplugged, the idle task will notice that a CPU is offline, and then calls down to the PSCI cpu_die() function. So I guess it\u0027s up to the firmware implementation to control the clocks and regulators?\n\nMy question is actually about the mtk_cpu_dvfs_info_release() function above. Currently it is called by the exit() callback to put the references to the clocks and regulators, which happens during CPU hot-unplug. On CPU hot-plug it relies on init() to obtain the references again. Are you saying that we should not put the refs in exit()?",
+      "parentUuid": "bbeb4762_e10d26be",
+      "revId": "95f4db5c6c945bbd59ec2fc352a359e80fb2d036",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
