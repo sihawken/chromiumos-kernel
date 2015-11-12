@@ -117,6 +117,24 @@
       "revId": "95f4db5c6c945bbd59ec2fc352a359e80fb2d036",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7bf54f3c_28ad2fab",
+        "filename": "drivers/cpufreq/mt8173-cpufreq.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 593,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-11-12T14:53:31Z",
+      "side": 1,
+      "message": "In theory drivers can load in any order.  In particular, the regulator drivers may not have been probed yet, in which case regulator_get() will return -EPROBE_DEFER.\n\nI see what the conflict here is now.  We have a platform_driver, but it is being bound to a throw-away dummy device, that has no relation to the cpu nodes themselves, and therefore can\u0027t directly find their regulators and clocks, etc via its own node.\n\nI think what we could do here, is to have this find each of the cpu nodes in the device tree (possibly by searching for, and/or binding directly to, the cpu-map node).  For each cpu, this driver probe() could then do all of the gets for its opp, regulator, clks, etc., and store them in some mt8173_cpufreq state struct.\nIt would then store this struct in mt8173_cpufreq_driver\u0027s \n.driver_data\n\nLater, during per-cpu policy init, the policy will pass in the driver\u0027s .driver_data.  So at that time we do not need to kzalloc/free it in .init/.exit.\n\nLater in the callbacks, we\u0027ll just use the passed in policy-\u003ecpu to figure out which set of regulators/clocks etc to control.",
+      "parentUuid": "1b06130b_7cf419f5",
+      "revId": "95f4db5c6c945bbd59ec2fc352a359e80fb2d036",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
