@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "bbeb4762_019ecad4",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1001646
+      },
+      "writtenOn": "2015-11-12T08:15:15Z",
+      "side": 1,
+      "message": "I\u0027ll upstream it if Mediatek thinks this approach is okay. Let\u0027s do the code review here first.",
+      "parentUuid": "bbeb4762_2199ceec",
+      "revId": "0d6171f49a526364e0dbfc9252408b3ff3ded824",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5bfc0b2b_7ed891a3",
         "filename": "drivers/cpufreq/mt8173-cpufreq.c",
         "patchSetId": 1
@@ -30,6 +48,30 @@
       "writtenOn": "2015-11-12T08:09:44Z",
       "side": 1,
       "message": "does this mean init actually get called everytime the device resume?",
+      "range": {
+        "startLine": 537,
+        "startChar": 0,
+        "endLine": 538,
+        "endChar": 11
+      },
+      "revId": "0d6171f49a526364e0dbfc9252408b3ff3ded824",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bbeb4762_e19ac6de",
+        "filename": "drivers/cpufreq/mt8173-cpufreq.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 538,
+      "author": {
+        "id": 1001646
+      },
+      "writtenOn": "2015-11-12T08:15:15Z",
+      "side": 1,
+      "message": "Yes.",
+      "parentUuid": "5bfc0b2b_7ed891a3",
       "range": {
         "startLine": 537,
         "startChar": 0,
