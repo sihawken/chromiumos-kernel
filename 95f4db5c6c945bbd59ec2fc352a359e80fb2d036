@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "bbeb4762_c1a7c228",
+        "filename": "drivers/cpufreq/mt8173-cpufreq.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 549,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-11-12T08:22:31Z",
+      "side": 1,
+      "message": "nit: Can you move this above the suspend() to keep init/exit \u0026 suspend/resume together (to match the fields in the struct)",
+      "range": {
+        "startLine": 543,
+        "startChar": 2,
+        "endLine": 549,
+        "endChar": 1
+      },
+      "revId": "95f4db5c6c945bbd59ec2fc352a359e80fb2d036",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9bf20354_23fb14a3",
+        "filename": "drivers/cpufreq/mt8173-cpufreq.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 593,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-11-12T08:22:31Z",
+      "side": 1,
+      "message": "Or, just do the init stuff here in probe() and store a struct mtk_cpu_dvfs_info in dev data?",
+      "revId": "95f4db5c6c945bbd59ec2fc352a359e80fb2d036",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
