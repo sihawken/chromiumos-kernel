@@ -22,6 +22,30 @@
       "revId": "8a679b90b2130dd3970ed41f3a18df6030b71b1c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "96d1fa8e_f2763520",
+        "filename": "drivers/base/power/domain.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1452,
+      "author": {
+        "id": 1001880
+      },
+      "writtenOn": "2015-11-12T01:06:09Z",
+      "side": 1,
+      "message": "This is just an old version of the patch. Will submit a fixup.",
+      "parentUuid": "f6b795e1_a2898429",
+      "range": {
+        "startLine": 1452,
+        "startChar": 1,
+        "endLine": 1452,
+        "endChar": 40
+      },
+      "revId": "8a679b90b2130dd3970ed41f3a18df6030b71b1c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
