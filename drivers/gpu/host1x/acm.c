@@ -281,11 +281,31 @@ int host1x_module_set_rate(struct host1x_client *client,
 	if (err)
 		return err;
 
-	user->constraint[index].rate = rate;
-	user->constraint[index].type = type;
+	if (user) {
+		user->constraint[index].rate = rate;
+		user->constraint[index].type = type;
 
-	err = host1x_module_update_rate(client, index);
+		err = host1x_module_update_rate(client, index);
+	} else {
+		switch (type) {
+		case HOST1X_USER_CONSTRAINT_TYPE_BW_KBPS:
+			rate = tegra_emc_bw_to_freq_req(rate);
+			break;
+		case HOST1X_USER_CONSTRAINT_TYPE_PIXELRATE:
+			if (!client->clocks[index].pixels_per_cycle) {
+				err = -EINVAL;
+				goto done;
+			}
+			rate = rate / client->clocks[index].pixels_per_cycle;
+			break;
+		default:
+			break;
+		}
 
+		err = clk_set_rate(client->clocks[index].clk, rate);
+	}
+
+done:
 	host1x_module_idle(client);
 
 	return err;
