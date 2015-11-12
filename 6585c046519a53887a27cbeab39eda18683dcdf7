@@ -73,6 +73,30 @@
     },
     {
       "key": {
+        "uuid": "b6da7ea7_ab7c4804",
+        "filename": "drivers/usb/dwc2/hcd.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1161,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2015-11-12T00:48:03Z",
+      "side": 1,
+      "message": "...and looking closer at the screen capture, I see this:\n\n* Begin OUT at time 1.000.036\n* Begin  IN at time 1.005.083\n* Presumably boatloads of idle time\n* Next  SOF at time 1.124.783\n* End   OUT at time 1.125.417\n\nIn other words: if we had scheduled things properly there would have been plenty of time for both in the microframe, no?",
+      "parentUuid": "b6da7ea7_6bf090f9",
+      "range": {
+        "startLine": 1159,
+        "startChar": 2,
+        "endLine": 1161,
+        "endChar": 9
+      },
+      "revId": "6585c046519a53887a27cbeab39eda18683dcdf7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f6a6b626_aa8f1aa1",
         "filename": "drivers/usb/dwc2/hcd.c",
         "patchSetId": 1
