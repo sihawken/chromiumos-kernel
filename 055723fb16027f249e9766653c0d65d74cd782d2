@@ -22,6 +22,30 @@
       "revId": "055723fb16027f249e9766653c0d65d74cd782d2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "dbe8fb67_622eb683",
+        "filename": "kernel/sched/fair.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 681,
+      "author": {
+        "id": 1001646
+      },
+      "writtenOn": "2015-11-12T04:32:37Z",
+      "side": 1,
+      "message": "This is because we already have this CL: https://chromium-review.googlesource.com/#/c/271785/ in our tree, which was merged upstream after the patch this CL is based on. So we don\u0027t have the same commit sequence as upstream.",
+      "parentUuid": "16218a86_44804e64",
+      "range": {
+        "startLine": 681,
+        "startChar": 30,
+        "endLine": 681,
+        "endChar": 55
+      },
+      "revId": "055723fb16027f249e9766653c0d65d74cd782d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
