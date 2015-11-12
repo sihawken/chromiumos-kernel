@@ -284,5 +284,6 @@ source "drivers/net/wireless-4.2/zd1211rw/Kconfig"
 source "drivers/net/wireless-4.2/mwifiex/Kconfig"
 source "drivers/net/wireless-4.2/cw1200/Kconfig"
 source "drivers/net/wireless-4.2/rsi/Kconfig"
+source "drivers/net/wireless-4.2/marvell/Kconfig"
 
 endif # WLAN

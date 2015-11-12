@@ -1,0 +1,8 @@
+menuconfig WL_MARVELL
+	bool "Marvell Wireless LAN support"
+	---help---
+	  Enable community drivers for Marvell Wi-Fi devices.
+
+if WL_MARVELL
+source "drivers/net/wireless-4.2/marvell/mwlwifi/Kconfig"
+endif # WL_MARVELL
