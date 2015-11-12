@@ -50,6 +50,7 @@ struct mtk_cpu_dvfs_info {
 	struct thermal_cooling_device *cdev;
 	int intermediate_voltage;
 	bool need_voltage_tracking;
+	bool suspended;
 };
 
 struct mtk_cpu_static_power {
@@ -480,7 +481,7 @@ static void mtk_cpu_dvfs_info_release(struct mtk_cpu_dvfs_info *info)
 	of_free_opp_table(info->cpu_dev);
 }
 
-static int mtk_cpufreq_init(struct cpufreq_policy *policy)
+static int _mtk_cpufreq_init(struct cpufreq_policy *policy)
 {
 	struct mtk_cpu_dvfs_info *info;
 	struct cpufreq_frequency_table *freq_table;
@@ -529,9 +530,29 @@ out_free_dvfs_info:
 	return ret;
 }
 
+static int mtk_cpufreq_init(struct cpufreq_policy *policy)
+{
+	struct mtk_cpu_dvfs_info *info = policy->driver_data;
+
+	if (info && info->suspended)
+		return 0;
+
+	return _mtk_cpufreq_init(policy);
+}
+
+static int mtk_cpufreq_resume(struct cpufreq_policy *policy) {
+	struct mtk_cpu_dvfs_info *info = policy->driver_data;
+
+	info->suspended = 0;
+	return _mtk_cpufreq_init(policy);
+}
+
 static int mtk_cpufreq_exit(struct cpufreq_policy *policy)
 {
 	struct mtk_cpu_dvfs_info *info = policy->driver_data;
+
+	if (info->suspended)
+		return 0;
 
 	if (info->cdev)
 		cpufreq_cooling_unregister(info->cdev);
@@ -543,6 +564,12 @@ static int mtk_cpufreq_exit(struct cpufreq_policy *policy)
 	return 0;
 }
 
+static int mtk_cpufreq_suspend(struct cpufreq_policy *policy) {
+	struct mtk_cpu_dvfs_info *info = policy->driver_data;
+	info->suspended = 1;
+	return 0;
+}
+
 static struct cpufreq_driver mt8173_cpufreq_driver = {
 	.flags = CPUFREQ_STICKY | CPUFREQ_NEED_INITIAL_FREQ_CHECK,
 	.verify = cpufreq_generic_frequency_table_verify,
@@ -550,6 +577,8 @@ static struct cpufreq_driver mt8173_cpufreq_driver = {
 	.get = cpufreq_generic_get,
 	.init = mtk_cpufreq_init,
 	.exit = mtk_cpufreq_exit,
+	.suspend = mtk_cpufreq_suspend,
+	.resume = mtk_cpufreq_resume,
 	.ready = mtk_cpufreq_ready,
 	.name = "mtk-cpufreq",
 	.attr = cpufreq_generic_attr,
