@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "16218a86_44804e64",
+        "filename": "kernel/sched/fair.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 681,
+      "author": {
+        "id": 1116939
+      },
+      "writtenOn": "2015-11-12T04:03:49Z",
+      "side": 1,
+      "message": "I noticed that the upstream code does not have this. Did you missed some patches?",
+      "range": {
+        "startLine": 681,
+        "startChar": 30,
+        "endLine": 681,
+        "endChar": 55
+      },
+      "revId": "055723fb16027f249e9766653c0d65d74cd782d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
