@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "b6da7ea7_6bf090f9",
+        "filename": "drivers/usb/dwc2/hcd.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1161,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2015-11-12T00:40:53Z",
+      "side": 1,
+      "message": "I\u0027m still trying to wrap my head around all these concepts.  It seems like:\n* there\u0027s a bunch of stuff just not implemented in dwc2.\n* stuff is implemented but I just can\u0027t find it.\n* my understanding is totally wrong.\n* all of the above.\n\nIn any case, my current understanding is that the begin/mid/end is for when you\u0027ve got an ISOC OUT transfer that is \u003e 188 bytes but that all should be in one microframe.  \n\nI don\u0027t think there\u0027s a requirement that we eat up the whole microframe just because we started one of these transactions, is there?\n\nObviously I\u0027m probably grossly misunderstanding.\n\n\nI\u0027m still pretty confused about how the \"microframe scheduler\" that I looked at earlier is supposed to do anything.  It seems like it should be very involved here but really all it does is figure out what frame something is supposed to start at based on the \"total usecs\"",
+      "parentUuid": "f6a6b626_ca6386c1",
+      "range": {
+        "startLine": 1159,
+        "startChar": 2,
+        "endLine": 1161,
+        "endChar": 9
+      },
+      "revId": "6585c046519a53887a27cbeab39eda18683dcdf7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f6a6b626_aa8f1aa1",
         "filename": "drivers/usb/dwc2/hcd.c",
         "patchSetId": 1
@@ -60,6 +84,24 @@
       "writtenOn": "2015-11-12T00:19:04Z",
       "side": 1,
       "message": "I cannot for the life of me figure out how this loop ever terminates if we get down here but these conditions are not true. I don\u0027t see qh_ptr get advanced or hsotg-\u003eperiodic_sched_assigned get modified anywhere else... is this if() just dead code, should it be a WARN_ON(!...) instead?",
+      "revId": "6585c046519a53887a27cbeab39eda18683dcdf7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f6a6b626_4a1036d8",
+        "filename": "drivers/usb/dwc2/hcd.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1171,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2015-11-12T00:40:53Z",
+      "side": 1,
+      "message": "A few days ago I tried setting dma_enable to false and the system didn\u0027t boot.  Maybe this is why?",
+      "parentUuid": "f6a6b626_aa8f1aa1",
       "revId": "6585c046519a53887a27cbeab39eda18683dcdf7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
