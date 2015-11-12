@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "16c50ace_24e6c745",
+        "filename": "drivers/mmc/host/sdhci-pxav3.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2015-11-12T20:20:57Z",
+      "side": 1,
+      "message": "\"SD_CE_MMC_CARD\" - please follow existing naming schemes.",
+      "revId": "e1e56a1fb992571fd475e0d8f3ddce47e3dfa9a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
