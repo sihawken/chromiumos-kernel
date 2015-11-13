@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "7b5c6f36_ca0fc344",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1132584
+      },
+      "writtenOn": "2015-11-13T08:56:46Z",
+      "side": 1,
+      "message": "This is a temparary patch to fix the bug that there is no get_direction function for mediatek gpio_chip implementation. The official patch to fix the bug will be sent to public soon.",
+      "parentUuid": "565f82cb_a6e546cc",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 8
+      },
+      "revId": "2c45086506d7f8f5bc991f42a727b374956c3fc1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1680aa4d_ac81a3b4",
         "filename": "/COMMIT_MSG",
         "patchSetId": 2
@@ -36,6 +60,24 @@
       "writtenOn": "2015-11-10T01:04:02Z",
       "side": 1,
       "message": "We need a commit message here explaining the problem that this patch attempts to solve, and why.",
+      "revId": "2c45086506d7f8f5bc991f42a727b374956c3fc1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fb005ff1_fbd5cf39",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1132584
+      },
+      "writtenOn": "2015-11-13T08:56:46Z",
+      "side": 1,
+      "message": "ok, reason of sending this patch will be explained in patch set4",
+      "parentUuid": "1680aa4d_ac81a3b4",
       "revId": "2c45086506d7f8f5bc991f42a727b374956c3fc1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -65,6 +107,30 @@
     },
     {
       "key": {
+        "uuid": "7b5c6f36_2aae5f59",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1132584
+      },
+      "writtenOn": "2015-11-13T08:56:46Z",
+      "side": 1,
+      "message": "the function has been test ok when called by backlight module.",
+      "parentUuid": "565f82cb_46eb32a0",
+      "range": {
+        "startLine": 10,
+        "startChar": 5,
+        "endLine": 10,
+        "endChar": 33
+      },
+      "revId": "2c45086506d7f8f5bc991f42a727b374956c3fc1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "768f267d_afb3d9c0",
         "filename": "drivers/pinctrl/mediatek/pinctrl-mtk-common.c",
         "patchSetId": 2
@@ -82,6 +148,24 @@
     },
     {
       "key": {
+        "uuid": "3bf75749_00e008e9",
+        "filename": "drivers/pinctrl/mediatek/pinctrl-mtk-common.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 754,
+      "author": {
+        "id": 1132584
+      },
+      "writtenOn": "2015-11-13T08:56:46Z",
+      "side": 1,
+      "message": "the bland lines will be removed",
+      "parentUuid": "768f267d_afb3d9c0",
+      "revId": "2c45086506d7f8f5bc991f42a727b374956c3fc1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "56314281_19eb4fcf",
         "filename": "drivers/pinctrl/mediatek/pinctrl-mtk-common.c",
         "patchSetId": 2
@@ -93,6 +177,30 @@
       "writtenOn": "2015-11-10T01:04:02Z",
       "side": 1,
       "message": "This is not correct.\n\nWe should always read from din_offset, even if the pin is configured as an output.\n\nThis will provide the correct value for the pin when the pin is being used as an alternate function.\n\nMore importantly, this will also provide the correct result when the pin is configured as a high-Z/open-drain output, and is externally being pulled high or low.",
+      "range": {
+        "startLine": 770,
+        "startChar": 0,
+        "endLine": 775,
+        "endChar": 30
+      },
+      "revId": "2c45086506d7f8f5bc991f42a727b374956c3fc1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5bfc0b2b_a1ff1881",
+        "filename": "drivers/pinctrl/mediatek/pinctrl-mtk-common.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 775,
+      "author": {
+        "id": 1132584
+      },
+      "writtenOn": "2015-11-13T08:56:46Z",
+      "side": 1,
+      "message": "thx, this part will be corrected.",
+      "parentUuid": "56314281_19eb4fcf",
       "range": {
         "startLine": 770,
         "startChar": 0,
