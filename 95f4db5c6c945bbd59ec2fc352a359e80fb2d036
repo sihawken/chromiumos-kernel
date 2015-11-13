@@ -189,6 +189,24 @@
       "revId": "95f4db5c6c945bbd59ec2fc352a359e80fb2d036",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fb005ff1_bb43c7f0",
+        "filename": "drivers/cpufreq/mt8173-cpufreq.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 593,
+      "author": {
+        "id": 1001646
+      },
+      "writtenOn": "2015-11-13T01:43:45Z",
+      "side": 1,
+      "message": "Ah I see. So you\u0027re suggesting a platform device specific approach instead of the current policy specific approach.",
+      "parentUuid": "1b06130b_9ceec51a",
+      "revId": "95f4db5c6c945bbd59ec2fc352a359e80fb2d036",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
