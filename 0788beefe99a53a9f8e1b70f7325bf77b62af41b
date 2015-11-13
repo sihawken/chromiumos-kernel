@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "bb3987d2_10b29d0d",
+        "filename": "drivers/usb/phy/class-dual-role.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1123729
+      },
+      "writtenOn": "2015-11-13T17:39:29Z",
+      "side": 1,
+      "message": "Is there any way to limit the runtime permission update to \"power_role\" and \"data_role\" nodes ? Seems to me that vendors might have the option of updating the permissions of \"MODE\" node as well.",
+      "range": {
+        "startLine": 84,
+        "startChar": 1,
+        "endLine": 84,
+        "endChar": 65
+      },
+      "revId": "0788beefe99a53a9f8e1b70f7325bf77b62af41b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
