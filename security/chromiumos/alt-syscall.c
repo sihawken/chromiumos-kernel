@@ -46,11 +46,37 @@ struct syscall_whitelist {
 
 #ifdef CONFIG_COMPAT
 #ifdef CONFIG_X86
+#define __NR_compat_exit	__NR_ia32_exit
+#define __NR_compat_open	__NR_ia32_open
+#define __NR_compat_close	__NR_ia32_close
+#define __NR_compat_read	__NR_ia32_read
+#define __NR_compat_write	__NR_ia32_write
 #define __NR_compat_prctl	__NR_ia32_prctl
 #endif
 #endif
 
+static unsigned int read_write_test_whitelist[] = {
+	__NR_exit,
+	__NR_open,
+	__NR_close,
+	__NR_read,
+	__NR_write,
+	__NR_prctl,
+};
+
+#ifdef CONFIG_COMPAT
+static unsigned int read_write_test_compat_whitelist[] = {
+	__NR_compat_exit,
+	__NR_compat_open,
+	__NR_compat_close,
+	__NR_compat_read,
+	__NR_compat_write,
+	__NR_compat_prctl,
+};
+#endif
+
 static struct syscall_whitelist whitelists[] = {
+	SYSCALL_WHITELIST(read_write_test),
 };
 
 /*
