@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3b2597a9_f6d2714f",
+        "filename": "drivers/usb/host/xhci-hub.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 609,
+      "author": {
+        "id": 1002133
+      },
+      "writtenOn": "2015-11-14T00:22:43Z",
+      "side": 1,
+      "message": "I\u0027d say the real bug is that this should check for resuming_ports being set as well.",
+      "revId": "cc34a73b093632ca1fd7fa35c1afc06d013b31a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
