@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5b25eb9e_36222de5",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2015-11-16T06:54:00Z",
+      "side": 1,
+      "message": "Kernel commit tag is missing. See https://www.chromium.org/chromium-os/chromiumos-design-docs/chromium-os-kernel#Classification_tags_8732926258_9482246106490493\n\nFor now, please prefix the first line with \"CHROMIUM:\"\n\nPlease also include \"AX88772x\" in the first line. E.g:\n\nCHROMIUM: net: usb: asix: fix AX88772x resume failures\n\n\nBTW, has this been posted upstream?\n\nLastly, I expect upstream might want to split this up into three (trivial) patches to fix each item described below. This is more about the ability to revert or replace part of this patch later.",
+      "revId": "3deb1bc650c7dbf09f7a5f85d9e103a4e586115b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1b3453db_e9617216",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2015-11-16T06:54:00Z",
+      "side": 1,
+      "message": "Almost exactly one year ago, I had worked on a patch to make calling sequence for mii_nway_restart() consistent. Just for your reference:\n\nhttps://chromium-review.googlesource.com/#/c/229620/\n\nAnd one more patch making the phy reset sequence \"Spec Compliant\":\nhttps://chromium-review.googlesource.com/#/c/231162/\n\nPlease let me know if those are still relevant today.",
+      "revId": "3deb1bc650c7dbf09f7a5f85d9e103a4e586115b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1b3453db_29709ae4",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2015-11-16T06:54:00Z",
+      "side": 1,
+      "message": "The number needs to be prefix\u0027ed with the bug tracking system \"short name\". In this case:\n   BUG\u003dchromium:349264\n\nSee \"git log\" output for other examples.",
+      "revId": "3deb1bc650c7dbf09f7a5f85d9e103a4e586115b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5b2a4b7b_0b871281",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2015-11-16T06:54:00Z",
+      "side": 1,
+      "message": "Is there a specific test? sequence of commands?\n\nIn email I gave an example of \"test_that\". One should just include the test method so other people can try it (if necessary).",
+      "revId": "3deb1bc650c7dbf09f7a5f85d9e103a4e586115b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
