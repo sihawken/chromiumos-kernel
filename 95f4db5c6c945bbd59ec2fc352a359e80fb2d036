@@ -243,6 +243,24 @@
       "revId": "95f4db5c6c945bbd59ec2fc352a359e80fb2d036",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "16218a86_a7dd8495",
+        "filename": "drivers/cpufreq/mt8173-cpufreq.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 593,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-11-16T06:19:05Z",
+      "side": 1,
+      "message": "Yes.  It looks like you already identified the issue, but Viresh didn\u0027t really understand.\n\nIn the previous discussion, your argument sounded theoretical.\n\nLet\u0027s try harder to explain it to him it detail, especially the part about the very real issue where interrupts are disabled during resumes which means i2c transactions will timeout.",
+      "parentUuid": "bbeb4762_4411802d",
+      "revId": "95f4db5c6c945bbd59ec2fc352a359e80fb2d036",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
