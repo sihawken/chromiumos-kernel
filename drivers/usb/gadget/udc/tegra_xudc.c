@@ -37,6 +37,8 @@
 #include <linux/usb/ch9.h>
 #include <linux/usb/gadget.h>
 #include <linux/workqueue.h>
+#include <linux/cpufreq.h>
+#include <linux/smp.h>
 
 #include <soc/tegra/mc.h>
 #include <soc/tegra/pmc.h>
@@ -493,6 +495,14 @@ struct tegra_xudc {
 	bool powergated;
 
 	struct completion disconnect_complete;
+
+	struct mutex boost_cpufreq_lock;
+	struct work_struct boost_cpufreq_work;
+	struct delayed_work restore_cpufreq_work;
+	unsigned long cpufreq_last_boosted_jiffies;
+	bool cpufreq_boosted;
+	bool restore_cpufreq_scheduled;
+	char saved_governor_name[CPUFREQ_NAME_LEN];
 };
 
 #define XUDC_TRB_MAX_BUFFER_SIZE 65536
@@ -515,6 +525,105 @@ struct tegra_xudc_soc_data {
 	bool lpm_enable;
 	bool invalid_seq_num;
 };
+
+#define BOOST_PERIOD		msecs_to_jiffies(2*1000) /* 2 seconds */
+#define BOOST_TRIGGER_SIZE	4096
+static void tegra_xudc_boost_cpu_freq_fn(struct work_struct *work)
+{
+	struct tegra_xudc *xudc = container_of(work, struct tegra_xudc,
+							boost_cpufreq_work);
+	unsigned long delay = BOOST_PERIOD;
+	struct cpufreq_policy *policy;
+
+	mutex_lock(&xudc->boost_cpufreq_lock);
+
+	if (!xudc->cpufreq_boosted) {
+		dev_dbg(xudc->dev, "boost cpu freq to MAX\n");
+
+		/* Switch to performance mode */
+		policy = cpufreq_cpu_get(smp_processor_id());
+		memcpy(&xudc->saved_governor_name, policy->governor->name,
+							CPUFREQ_NAME_LEN);
+		down_write(&policy->rwsem);
+		store_scaling_governor(policy, "performance", 12);
+		up_write(&policy->rwsem);
+		cpufreq_cpu_put(policy);
+
+		if (cpufreq_boost_supported())
+			cpufreq_boost_trigger_state(1);
+
+		xudc->cpufreq_boosted = true;
+	}
+
+	if (!xudc->restore_cpufreq_scheduled) {
+		dev_dbg(xudc->dev, "%s schedule restore work\n", __func__);
+		schedule_delayed_work(&xudc->restore_cpufreq_work, delay);
+		xudc->restore_cpufreq_scheduled = true;
+	}
+
+	xudc->cpufreq_last_boosted_jiffies = jiffies;
+
+	mutex_unlock(&xudc->boost_cpufreq_lock);
+}
+
+static void tegra_xudc_restore_cpu_freq_fn(struct work_struct *work)
+{
+	struct delayed_work *dwork = to_delayed_work(work);
+	struct tegra_xudc *xudc =
+		container_of(dwork, struct tegra_xudc, restore_cpufreq_work);
+	unsigned long delay = BOOST_PERIOD;
+	struct cpufreq_policy *policy;
+
+	mutex_lock(&xudc->boost_cpufreq_lock);
+
+	if (time_is_after_jiffies(xudc->cpufreq_last_boosted_jiffies + delay)) {
+		dev_dbg(xudc->dev, "%s schedule restore work\n", __func__);
+		schedule_delayed_work(&xudc->restore_cpufreq_work, delay);
+		goto done;
+	}
+
+	dev_dbg(xudc->dev, "%s restore cpufreq\n", __func__);
+
+	/* Switch back to previous saved governor mode */
+	policy = cpufreq_cpu_get(smp_processor_id());
+	down_write(&policy->rwsem);
+	store_scaling_governor(policy,
+		(const char *) &xudc->saved_governor_name, CPUFREQ_NAME_LEN);
+	up_write(&policy->rwsem);
+	cpufreq_cpu_put(policy);
+
+	if (cpufreq_boost_supported())
+		cpufreq_boost_trigger_state(0);
+
+	cpufreq_update_policy(smp_processor_id());
+
+	xudc->cpufreq_boosted = false;
+	xudc->restore_cpufreq_scheduled = false;
+
+done:
+	mutex_unlock(&xudc->boost_cpufreq_lock);
+}
+
+static void tegra_xudc_boost_cpu_init(struct tegra_xudc *xudc)
+{
+	INIT_WORK(&xudc->boost_cpufreq_work, tegra_xudc_boost_cpu_freq_fn);
+
+	INIT_DELAYED_WORK(&xudc->restore_cpufreq_work,
+				tegra_xudc_restore_cpu_freq_fn);
+	mutex_init(&xudc->boost_cpufreq_lock);
+}
+
+static void tegra_xudc_boost_cpu_deinit(struct tegra_xudc *xudc)
+{
+	cancel_work_sync(&xudc->boost_cpufreq_work);
+	cancel_delayed_work_sync(&xudc->restore_cpufreq_work);
+	mutex_destroy(&xudc->boost_cpufreq_lock);
+}
+
+static bool tegra_xudc_boost_cpu_freq(struct tegra_xudc *xudc)
+{
+	return schedule_work(&xudc->boost_cpufreq_work);
+}
 
 static inline u32 fpci_readl(struct tegra_xudc *xudc, u32 addr)
 {
@@ -1075,6 +1184,9 @@ tegra_xudc_ep_queue(struct usb_ep *usb_ep, struct usb_request *usb_req,
 	ret = __tegra_xudc_ep_queue(ep, req);
 unlock:
 	spin_unlock_irqrestore(&xudc->lock, flags);
+
+	if (usb_req->length >= BOOST_TRIGGER_SIZE)
+		tegra_xudc_boost_cpu_freq(xudc);
 
 	return ret;
 }
@@ -3278,6 +3390,7 @@ static int tegra_xudc_probe(struct platform_device *pdev)
 	extcon_register_notifier(xudc->data_role_extcon, &xudc->data_role_nb);
 
 	tegra_xudc_update_data_role(xudc);
+	tegra_xudc_boost_cpu_init(xudc);
 
 	pm_runtime_set_active(&pdev->dev);
 	pm_runtime_enable(&pdev->dev);
@@ -3307,6 +3420,7 @@ static int tegra_xudc_remove(struct platform_device *pdev)
 
 	pm_runtime_get_sync(xudc->dev);
 
+	tegra_xudc_boost_cpu_deinit(xudc);
 	extcon_unregister_notifier(xudc->data_role_extcon, &xudc->data_role_nb);
 	cancel_work_sync(&xudc->data_role_work);
 	usb_del_gadget_udc(&xudc->gadget);
