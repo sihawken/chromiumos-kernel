@@ -225,6 +225,24 @@
       "revId": "95f4db5c6c945bbd59ec2fc352a359e80fb2d036",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bbeb4762_4411802d",
+        "filename": "drivers/cpufreq/mt8173-cpufreq.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 593,
+      "author": {
+        "id": 1128929
+      },
+      "writtenOn": "2015-11-16T05:06:51Z",
+      "side": 1,
+      "message": "Should I retry the approach in v4[1] and re-start the discussion on mailing list?\n\n[1] http://linux-arm-kernel.infradead.narkive.com/nVglFyGB/patch-1-2-dt-bindings-mediatek-add-mt8173-cpufreq-driver-binding#selection:2.313.44",
+      "parentUuid": "16218a86_a774a4db",
+      "revId": "95f4db5c6c945bbd59ec2fc352a359e80fb2d036",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
