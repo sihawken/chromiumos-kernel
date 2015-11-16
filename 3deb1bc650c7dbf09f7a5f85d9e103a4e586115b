@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "16218a86_8726c860",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1139339
+      },
+      "writtenOn": "2015-11-16T08:53:22Z",
+      "side": 1,
+      "message": "Hi Grant,\n\nI\u0027ll add kernel commit tag. This commit change is not upstreamed. The reason is previous AX88772x Chromium fix \"CHROMIUM: net: usb: asix: add in_pm parameter\" is not upstreamed. Hence I can\u0027t get this change upstreamed solely.",
+      "parentUuid": "5b25eb9e_36222de5",
+      "revId": "3deb1bc650c7dbf09f7a5f85d9e103a4e586115b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1b3453db_e9617216",
         "filename": "/COMMIT_MSG",
         "patchSetId": 2
@@ -30,6 +48,24 @@
       "writtenOn": "2015-11-16T06:54:00Z",
       "side": 1,
       "message": "Almost exactly one year ago, I had worked on a patch to make calling sequence for mii_nway_restart() consistent. Just for your reference:\n\nhttps://chromium-review.googlesource.com/#/c/229620/\n\nAnd one more patch making the phy reset sequence \"Spec Compliant\":\nhttps://chromium-review.googlesource.com/#/c/231162/\n\nPlease let me know if those are still relevant today.",
+      "revId": "3deb1bc650c7dbf09f7a5f85d9e103a4e586115b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "dbe8fb67_e582d0b5",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1139339
+      },
+      "writtenOn": "2015-11-16T08:53:22Z",
+      "side": 1,
+      "message": "Will check these two patches with ASIX.",
+      "parentUuid": "1b3453db_e9617216",
       "revId": "3deb1bc650c7dbf09f7a5f85d9e103a4e586115b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "7bf54f3c_8e3a0317",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1139339
+      },
+      "writtenOn": "2015-11-16T08:53:22Z",
+      "side": 1,
+      "message": "Thanks, will amend that.",
+      "parentUuid": "1b3453db_29709ae4",
+      "revId": "3deb1bc650c7dbf09f7a5f85d9e103a4e586115b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5b2a4b7b_0b871281",
         "filename": "/COMMIT_MSG",
         "patchSetId": 2
@@ -64,6 +118,24 @@
       "writtenOn": "2015-11-16T06:54:00Z",
       "side": 1,
       "message": "Is there a specific test? sequence of commands?\n\nIn email I gave an example of \"test_that\". One should just include the test method so other people can try it (if necessary).",
+      "revId": "3deb1bc650c7dbf09f7a5f85d9e103a4e586115b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7b5c6f36_4d540da8",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1139339
+      },
+      "writtenOn": "2015-11-16T08:53:22Z",
+      "side": 1,
+      "message": "We use a test script to stress test. Basically the script puts DUT to suspend, wake up DUT with a clock, then ping router (and retry to ping if unable to ping successfully) to check if network is connected.",
+      "parentUuid": "5b2a4b7b_0b871281",
       "revId": "3deb1bc650c7dbf09f7a5f85d9e103a4e586115b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
