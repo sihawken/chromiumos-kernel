@@ -104,6 +104,8 @@ bool anx78xx_cable_is_detected(struct anx78xx *anx78xx)
 		mdelay(5);
 	}
 
+	dev_err(&anx78xx->client->dev, "cable_is_detected count=%d...\n", count);
+
 	return (count > 5);
 }
 

@@ -12,6 +12,8 @@
  *
  */
 
+#define DEBUG 1
+
 #include <drm/drm_crtc.h>
 #include <drm/drm_edid.h>
 
@@ -1033,12 +1035,14 @@ static int sp_tx_edid_read(struct anx78xx *anx78xx)
 
 	/* for every block */
 	for (count = 0; count < blocks; count++) {
+		dev_dbg(dev, "count = %d\n", count);
 		switch (count) {
 		case 0:
 			for (i = 0; i < 8; i++) {
 				offset = (i + count * 8) * 16;
 				if (sp_edid_read(anx78xx, offset, buf))
 					return -1;
+				dev_dbg(dev, "write %d (16 bytes)\n", offset);
 				for (j = 0; j < 16; j++)
 					sp.edid_blocks[offset + j] = buf[j];
 			}
@@ -1588,6 +1592,8 @@ static bool sp_link_training(struct anx78xx *anx78xx)
 			return true;
 		break;
 	default:
+		dev_err(dev, "Invalid sp.tx_lt_state : %x\n",
+			(int)sp.tx_lt_state);
 		break;
 	}
 
@@ -3091,6 +3097,11 @@ static void sp_task_handler(struct anx78xx *anx78xx)
 bool sp_main_process(struct anx78xx *anx78xx)
 {
 	struct device *dev = &anx78xx->client->dev;
+
+	dev_info(&anx78xx->client->dev, "sp_main_process\n");
+	sp_print_system_state(anx78xx, sp.tx_system_state);
+	dev_dbg(&anx78xx->client->dev, "sp.tx_lt_state : %x\n",
+		(int)sp.tx_lt_state);
 
 	if (!anx78xx_cable_is_detected(anx78xx)) {
 		anx78xx_poweroff(anx78xx);
