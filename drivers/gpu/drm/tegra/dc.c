@@ -686,6 +686,10 @@ static int tegra_plane_atomic_check(struct drm_plane *plane,
 	if (err < 0)
 		return err;
 
+	if (((state->src_w >> 16) / state->crtc_w > 2) ||
+	    ((state->src_h >> 16) / state->crtc_h > 2))
+		return -EINVAL;
+
 	err = tegra_fb_get_tiling(state->fb, tiling);
 	if (err < 0)
 		return err;
