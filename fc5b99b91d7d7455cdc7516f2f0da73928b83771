@@ -1,0 +1,157 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7b5c6f36_3baeaf59",
+        "filename": "drivers/media/platform/Kconfig",
+        "patchSetId": 7
+      },
+      "lineNbr": 179,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-11-17T09:02:16Z",
+      "side": 1,
+      "message": "s/MEDIATEK_VPU/VIDEO_MEDIATEK_VPU/ to be consistent with other configs. For now VPU driver is still for video, DRAM DVFS.",
+      "revId": "fc5b99b91d7d7455cdc7516f2f0da73928b83771",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7bf54f3c_79a9c74f",
+        "filename": "drivers/media/platform/Kconfig",
+        "patchSetId": 7
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-11-17T09:02:16Z",
+      "side": 1,
+      "message": "s/firmware vpu/VPU firmware/\n\ns/vpu/VPU/",
+      "revId": "fc5b99b91d7d7455cdc7516f2f0da73928b83771",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "16218a86_2a4cfbc0",
+        "filename": "drivers/media/platform/mtk-vpu/Makefile",
+        "patchSetId": 7
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-11-17T09:02:16Z",
+      "side": 1,
+      "message": "Maybe just mtk_vpu.c. There\u0027s no other .c files that will cause confusion.",
+      "revId": "fc5b99b91d7d7455cdc7516f2f0da73928b83771",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7b5c6f36_9b9ebb20",
+        "filename": "drivers/media/platform/mtk-vpu/venc_h264_vpu.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-11-17T09:02:16Z",
+      "side": 1,
+      "message": "Change the file names for consistency.\ns/venc_h264_vpu.h/mtk_vpu_venc_h264.h/\n\ns/venc_ipi_msg.h/mtk_vpu_venc_ipi.h/\n\ns/venc_vp8_vpu.h/mtk_vpu_venc_vp8.h/",
+      "revId": "fc5b99b91d7d7455cdc7516f2f0da73928b83771",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3bf75749_c0aea0ec",
+        "filename": "drivers/media/platform/mtk-vpu/venc_h264_vpu.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-11-17T09:02:16Z",
+      "side": 1,
+      "message": "s/VENC_H264_VPU_H_/_VENC_H264_VPU_H_/ to be consistent. Same for venc_vp8_vpu.h.",
+      "revId": "fc5b99b91d7d7455cdc7516f2f0da73928b83771",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7b5c6f36_dbfe731f",
+        "filename": "drivers/media/platform/mtk-vpu/venc_h264_vpu.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-11-17T09:02:16Z",
+      "side": 1,
+      "message": "This looks like bus (dma) address. For example, in h264_enc_alloc_work_buf, |pa| is set to |dma_addr|. s/pa/dma_addr/?\n\nwb[i].pa \u003d hndl-\u003ework_bufs[i].dma_addr;",
+      "revId": "fc5b99b91d7d7455cdc7516f2f0da73928b83771",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9bf20354_06d6de45",
+        "filename": "drivers/media/platform/mtk-vpu/venc_h264_vpu.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-11-17T09:02:16Z",
+      "side": 1,
+      "message": "Move struct venc_h264_vpu_inst, h264_enc_vpu_init(), h264_enc_vpu_set_param(), h264_enc_vpu_encode(), and h264_enc_vpu_deinit() to mtk-vcodec/. These do not belong to VPU IPI interface.\n\nstruct venc_h264_vpu_drv should still stay in this file.",
+      "revId": "fc5b99b91d7d7455cdc7516f2f0da73928b83771",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9bf20354_66b00a20",
+        "filename": "drivers/media/platform/mtk-vpu/venc_vp8_vpu.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-11-17T09:02:16Z",
+      "side": 1,
+      "message": "This looks like bus (dma) address. For example, in vp8_enc_alloc_work_buf, |pa| is set to |dma_addr|. s/pa/dma_addr/?\n\nwb[i].pa \u003d hndl-\u003ework_bufs[i].dma_addr;",
+      "revId": "fc5b99b91d7d7455cdc7516f2f0da73928b83771",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "16218a86_4a30572a",
+        "filename": "drivers/media/platform/mtk-vpu/venc_vp8_vpu.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-11-17T09:02:16Z",
+      "side": 1,
+      "message": "Move struct venc_vp8_vpu_inst, vp8_enc_vpu_init(), vp8_enc_vpu_set_param(), vp8_enc_vpu_encode(), and vp8_enc_vpu_deinit() to mtk-vcodec/. These do not belong to VPU IPI interface.\nstruct venc_vp8_vpu_drv should still stay in this file.",
+      "revId": "fc5b99b91d7d7455cdc7516f2f0da73928b83771",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

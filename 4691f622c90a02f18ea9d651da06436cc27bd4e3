@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fb005ff1_beba9588",
+        "filename": "drivers/media/platform/Kconfig",
+        "patchSetId": 7
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-11-17T09:02:16Z",
+      "side": 0,
+      "message": "Swap the order of patches. Codec driver should depend on VPU driver. That is, VPU driver patches should be the ancestor of codec drivers and MDP driver.",
+      "revId": "4691f622c90a02f18ea9d651da06436cc27bd4e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
