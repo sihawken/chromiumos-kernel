@@ -3092,21 +3092,26 @@ bool sp_main_process(struct anx78xx *anx78xx)
 {
 	struct device *dev = &anx78xx->client->dev;
 
+	if (!anx78xx_cable_is_detected(anx78xx)) {
+		anx78xx_poweroff(anx78xx);
+		/* FIXME: Is there any other cleanup we want to do? */
+		sp.tx_system_state = STATE_WAITING_CABLE_PLUG;
+		dev_dbg(dev, ">> System State Transition (unplug)\n");
+		sp_print_system_state(anx78xx, sp.tx_system_state);
+		return false;
+	}
+
 	/*
 	 * SlimPort State Process
 	 */
 	switch (sp.tx_system_state) {
 	case STATE_WAITING_CABLE_PLUG:
+		/* If we reach here, a cable has been detected */
 		sp_variable_init();
-		if (anx78xx_cable_is_detected(anx78xx)) {
-			anx78xx_poweron(anx78xx);
-			sp.tx_system_state = STATE_SP_INITIALIZED;
-			dev_dbg(dev, ">> System State Transition\n");
-			sp_print_system_state(anx78xx, sp.tx_system_state);
-		} else {
-			anx78xx_poweroff(anx78xx);
-			return false;
-		}
+		anx78xx_poweron(anx78xx);
+		sp.tx_system_state = STATE_SP_INITIALIZED;
+		dev_dbg(dev, ">> System State Transition\n");
+		sp_print_system_state(anx78xx, sp.tx_system_state);
 	/* fallthrough */
 	case STATE_SP_INITIALIZED:
 		sp_initialization(anx78xx);
