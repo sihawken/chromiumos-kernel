@@ -72,6 +72,24 @@
     },
     {
       "key": {
+        "uuid": "16218a86_aacaab70",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1105821
+      },
+      "writtenOn": "2015-11-17T03:39:11Z",
+      "side": 1,
+      "message": "Here are my comments on below changes. FYI.\n\nFor Change #229620,it is OK to write the default value firstly before invoking the mii_nway_restart() as below.\n\n\u003d\u003d\u003d\u003d\u003d\u003d\n\tret \u003d asix_write_medium_mode(dev, AX88772_MEDIUM_DEFAULT);\n\tif (ret \u003c 0)\n\t\tgoto out; \n\tasix_mdio_write(dev-\u003enet, dev-\u003emii.phy_id, MII_BMCR, BMCR_RESET);\n\tasix_mdio_write(dev-\u003enet, dev-\u003emii.phy_id, MII_ADVERTISE,\n\t\t\tADVERTISE_ALL | ADVERTISE_CSMA);\n\tmii_nway_restart(\u0026dev-\u003emii);\n\nFor Change #231162, normally the PHY RESET should be very fast and should not be failed so we don\u0027t add a delay time to wait for the PHY RESET complete. If you do encounter a problem, to add a delay time might be helpful.",
+      "parentUuid": "1b3453db_e9617216",
+      "revId": "3deb1bc650c7dbf09f7a5f85d9e103a4e586115b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1b3453db_29709ae4",
         "filename": "/COMMIT_MSG",
         "patchSetId": 2
