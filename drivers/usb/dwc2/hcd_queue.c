@@ -92,11 +92,11 @@ static void dwc2_do_unreserve(struct dwc2_hsotg *hsotg, struct dwc2_qh *qh)
 
 	bitmap_clear(hsotg->periodic_bitmap, start, utime);
 
-	if (qh->do_split) {
+	if (qh->do_split && qh->dwc_tt && !qh->dwc_tt->usb_tt->multi) {
 		for (i = start / EARLY_FRAME_USEC;
 		     i < DIV_ROUND_UP(start + utime - 1, EARLY_FRAME_USEC);
 		     i++)
-			hsotg->has_split[i] = false;
+			qh->dwc_tt->has_split[i] = false;
 	}
 }
 
@@ -155,10 +155,11 @@ static void dwc2_unreserve_timer_fn(unsigned long data)
  * @qh:    The QH to init
  * @urb:   Holds the information about the device/endpoint needed to initialize
  *         the QH
+ * @mem_flags: Flags for allocating memory.
  */
 #define SCHEDULE_SLOP 10
 static void dwc2_qh_init(struct dwc2_hsotg *hsotg, struct dwc2_qh *qh,
-			 struct dwc2_hcd_urb *urb)
+			 struct dwc2_hcd_urb *urb, gfp_t mem_flags)
 {
 	int dev_speed, hub_addr, hub_port;
 	char *speed, *type;
@@ -181,6 +182,7 @@ static void dwc2_qh_init(struct dwc2_hsotg *hsotg, struct dwc2_qh *qh,
 	dev_speed = dwc2_host_get_speed(hsotg, urb->priv);
 
 	dwc2_host_hub_info(hsotg, urb->priv, &hub_addr, &hub_port);
+	qh->dwc_tt = dwc2_host_get_tt_info(hsotg, urb->priv, mem_flags);
 
 	if ((dev_speed == USB_SPEED_LOW || dev_speed == USB_SPEED_FULL) &&
 	    hub_addr != 0 && hub_addr != 1) {
@@ -314,7 +316,7 @@ struct dwc2_qh *dwc2_hcd_qh_create(struct dwc2_hsotg *hsotg,
 	if (!qh)
 		return NULL;
 
-	dwc2_qh_init(hsotg, qh, urb);
+	dwc2_qh_init(hsotg, qh, urb, mem_flags);
 
 	if (hsotg->core_params->dma_desc_enable > 0 &&
 	    dwc2_hcd_qh_init_ddma(hsotg, qh, mem_flags) < 0) {
@@ -346,6 +348,7 @@ void dwc2_hcd_qh_free(struct dwc2_hsotg *hsotg, struct dwc2_qh *qh)
 		dwc2_do_unreserve(hsotg, qh);
 		spin_unlock_irqrestore(&hsotg->lock, flags);
 	}
+	dwc2_host_put_tt_info(hsotg, qh->dwc_tt);
 
 	if (hsotg->core_params->dma_desc_enable > 0)
 		dwc2_hcd_qh_free_ddma(hsotg, qh);
@@ -485,19 +488,17 @@ static int dwc2_find_multi_uframe(struct dwc2_hsotg *hsotg, struct dwc2_qh *qh)
 	unsigned long start;
 	int i;
 
-	if (qh->do_split) {
+	if (qh->do_split && qh->dwc_tt && !qh->dwc_tt->usb_tt->multi) {
 		/*
-		 * Eventually we'll only want to exclude out microframes used by
-		 * other people on the same TT as us, and then only if we're on
-		 * a single_tt hub.  ...but until we have that logic, just
-		 * schedule everyone together.
+		 * Fully block out microframes used by other splits
+		 * on the same tt if we're on a single_tt hub.
 		 */
 		bmp = tmp_bmp;
 		memcpy(bmp, hsotg->periodic_bitmap, sizeof(tmp_bmp));
 		start = 0;
 
 		for (i = 0; i < ARRAY_SIZE(max_uframe_usecs); i++) {
-			if (hsotg->has_split[i])
+			if (qh->dwc_tt->has_split[i])
 				bitmap_set(bmp, start, max_uframe_usecs[i]);
 			start += max_uframe_usecs[i];
 		}
@@ -508,23 +509,23 @@ static int dwc2_find_multi_uframe(struct dwc2_hsotg *hsotg, struct dwc2_qh *qh)
 	start = bitmap_find_next_zero_area(bmp,
 					   TOTAL_PERIODIC_USEC, 0, utime, 0);
 	if (start >= TOTAL_PERIODIC_USEC) {
-		dwc2_sch_dbg(hsotg, "%s: failed to assign %d us\n",
-			     __func__, qh->usecs);
+		dwc2_sch_dbg(hsotg, "%s: tt=%p failed to assign %d us\n",
+			     __func__, qh->dwc_tt, qh->usecs);
 		return -ENOSPC;
 	}
 
 	bitmap_set(hsotg->periodic_bitmap, start, qh->usecs);
 	qh->start_usecs = start;
 
-	if (qh->do_split) {
+	if (qh->do_split && qh->dwc_tt && !qh->dwc_tt->usb_tt->multi) {
 		for (i = start / EARLY_FRAME_USEC;
 		     i < DIV_ROUND_UP(start + utime - 1, EARLY_FRAME_USEC);
 		     i++)
-			hsotg->has_split[i] = true;
+			qh->dwc_tt->has_split[i] = true;
 	}
 
-	dwc2_sch_dbg(hsotg, "%s: assigned %d us @ %d us\n",
-		     __func__, qh->usecs, qh->start_usecs);
+	dwc2_sch_dbg(hsotg, "%s: tt=%p assigned %d us @ %d us\n",
+		     __func__, qh->dwc_tt, qh->usecs, qh->start_usecs);
 
 	return start / EARLY_FRAME_USEC;
 }
