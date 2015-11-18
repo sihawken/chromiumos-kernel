@@ -18,6 +18,9 @@
 #include "cmdq_def.h"
 #include "cmdq_event.h"
 
+/* gce capability */
+bool cmdq_core_support_sync_non_suspendable(void);
+
 /* scenario related functions */
 bool cmdq_core_should_enable_prefetch(enum cmdq_scenario scenario);
 int cmdq_core_get_thread_index_from_scenario(enum cmdq_scenario scenario);
@@ -30,6 +33,10 @@ const char *cmdq_core_parse_module_from_reg_addr(u32 reg_addr);
 /* clock related functions */
 int cmdq_core_enable_gce_clock_locked_impl(struct cmdq_context *cqctx,
 					   bool enable);
+
+/* debug */
+bool cmdq_core_should_profile(enum cmdq_scenario scenario);
+void cmdq_core_print_event_seq(struct seq_file *m, struct cmdq_context *cqctx);
 
 /* cmdq_rec related functions */
 u64 cmdq_rec_flag_from_scenario(struct cmdq_context *cqctx,

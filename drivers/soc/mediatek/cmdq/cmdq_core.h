@@ -30,6 +30,8 @@
 
 #define CMDQ_MAX_THREAD_COUNT		6
 
+#define CMDQ_MAX_RECORD_COUNT		1024
+#define CMDQ_MAX_ERROR_COUNT		2
 #define CMDQ_MAX_RETRY_COUNT		1
 #define CMDQ_MAX_TASK_IN_THREAD		16
 
@@ -56,13 +58,94 @@
 
 #define CMDQ_ARG_A_SUBSYS_MASK		0x001f0000
 
+/* CMDQ_DEFAULT_TIMEOUT_MS = CMDQ_PREDUMP_TIMEOUT_MS * CMDQ_PREDUMP_RETRY_COUNT */
 #define CMDQ_DEFAULT_TIMEOUT_MS		1000
 #define CMDQ_ACQUIRE_THREAD_TIMEOUT_MS	2000
-#define CMDQ_PREALARM_TIMEOUT_MS	200
+#define CMDQ_PREDUMP_TIMEOUT_MS		200
+#define CMDQ_PREDUMP_RETRY_COUNT	5
 
 #define CMDQ_INVALID_THREAD		-1
 
 #define CMDQ_DRIVER_DEVICE_NAME		"mtk_cmdq"
+
+/* debug - begin */
+
+struct cmdq_record {
+	pid_t			user;		/* SW thread tid */
+	int			scenario;	/* task scenario */
+	int			priority;	/* task priority */
+	int			thread;		/* HW thread tid */
+	int			reorder;
+	u64			engine_flag;	/* task engine flag */
+
+	/*
+	 * submit: submit time
+	 * trigger: trigger time
+	 * begin_wait: begin wait time
+	 * got_irq: got IRQ time
+	 * waked_up: wake up time
+	 * done: task done time
+	 * send_wake_up: send "wake up" time
+	 * receive_wake_up: receive "wake up" time
+	 */
+	unsigned long long	submit;
+	unsigned long long	trigger;
+	unsigned long long	begin_wait;
+	unsigned long long	got_irq;
+	unsigned long long	waked_up;
+	unsigned long long	done;
+#ifdef CMDQ_CORE_PROFILE_WAKE_UP
+	unsigned long long	send_wake_up;
+	unsigned long long	receive_wake_up;
+#endif
+
+	/* if profile enabled, the time of command execution */
+	u32			write_time_ns;
+	unsigned long long	write_time_ns_begin;
+	unsigned long long	write_time_ns_end;
+};
+
+struct cmdq_error {
+	/* the record of the error task */
+	struct cmdq_record	error_rec;
+	/* kernel time of attach_error_task */
+	u64			ts_nsec;
+};
+
+struct cmdq_error_task_item {
+	const struct cmdq_task	*task;
+	int			command_size;
+	unsigned long long	trigger;
+	u32			*va_base;
+};
+
+struct cmdq_error_task {
+	struct cmdq_error_task_item	error_task_buffer[CMDQ_MAX_ERROR_COUNT];
+	int				err_task_count;
+};
+
+struct cmdq_print {
+	struct cmdq_context	*cqctx;
+	struct work_struct	cmdq_print_work;
+	struct workqueue_struct	*cmdq_print_wq;
+	bool			enable_print;
+};
+
+/* debug - end */
+
+enum cmdq_data_register {
+	/*
+	 * Value Reg, we use 32-bit, Rx
+	 * Address Reg, we use 64-bit, Px
+	 * (R1 cannot be used. Reserved.)
+	 */
+
+	CMDQ_DATA_REG_R0 = 0x00,
+	CMDQ_DATA_REG_P1 = 0x11,
+
+	/* invalid register ID */
+	CMDQ_DATA_REG_INVALID = -1,
+};
 
 enum cmdq_eng {
 	CMDQ_ENG_DISP_UFOE = 0,
@@ -105,6 +188,7 @@ enum cmdq_clk {
 
 enum cmdq_code {
 	/* These are actual HW op code. */
+	CMDQ_CODE_READ = 0x01,
 	CMDQ_CODE_MOVE = 0x02,
 	CMDQ_CODE_WRITE = 0x04,
 	CMDQ_CODE_JUMP = 0x10,
@@ -163,7 +247,33 @@ struct cmdq_task {
 	/* work item when auto release is used */
 	struct work_struct	auto_release_work;
 
-	unsigned long long	submit; /* submit time */
+	/* output section for "read from reg to mem" */
+	u32			reg_count;
+	u32			*reg_results;
+	dma_addr_t		reg_results_mva;
+
+	/*
+	 * profile or debug
+	 * submit: submit time
+	 * trigger: trigger time
+	 * begin_wait: begin wait time
+	 * got_irq: got IRQ time
+	 * send_wake_up: send "wake up" time
+	 * receive_wake_up: receive "wake up" time
+	 * profile_data: profile command
+	 * profile_data_pa: profile command
+	 */
+	unsigned long long	submit;
+	unsigned long long	trigger;
+	unsigned long long	begin_wait;
+	unsigned long long	got_irq;
+#ifdef CMDQ_CORE_PROFILE_WAKE_UP
+	unsigned long long	send_wake_up;
+	unsigned long long	receive_wake_up;
+#endif
+	unsigned long long	waked_up;
+	u32			*profile_data;
+	dma_addr_t		profile_data_pa;
 
 	pid_t			caller_pid;
 	char			caller_name[TASK_COMM_LEN];
@@ -171,6 +281,7 @@ struct cmdq_task {
 
 struct cmdq_engine {
 	int	curr_owner;
+	int	fail_count;
 };
 
 struct cmdq_thread {
@@ -217,12 +328,23 @@ struct cmdq_context {
 	struct cmdq_engine	engine[CMDQ_MAX_ENGINE_COUNT];
 	struct cmdq_thread	thread[CMDQ_MAX_THREAD_COUNT];
 
+	/* profile and debug */
+	int			last_id;
+	int			rec_num;
+	struct cmdq_record	record[CMDQ_MAX_RECORD_COUNT];
+	struct cmdq_error_task	error_task;
+
+	/* debug or error information */
+	int			err_num;
+	struct cmdq_error	error[CMDQ_MAX_ERROR_COUNT];
+
 	/* mutex, spinlock, flag */
 	struct mutex		task_mutex;	/* for task list */
 	struct mutex		clock_mutex;	/* for clock operation */
 	spinlock_t		thread_lock;	/* for cmdq hardware thread */
 	int			thread_usage;
 	spinlock_t		exec_lock;	/* for exec task */
+	spinlock_t		record_lock;	/* for cmdq record statistics */
 
 	/* suspend */
 	bool			suspended;
@@ -241,6 +363,14 @@ struct cmdq_context {
 
 	/* ccf */
 	struct clk		*clk_map[CMDQ_CLK_NUM];
+
+	/* regular log printing task */
+	bool			regular_count;
+	u32			task_count_buf[CMDQ_MAX_THREAD_COUNT];
+	bool			occupied_thread[CMDQ_MAX_THREAD_COUNT];
+	u32			occupied_next_cookie[CMDQ_MAX_THREAD_COUNT];
+	struct task_struct	*print_log_task;
+	struct cmdq_print	print_log_struct;
 };
 
 struct cmdq_context *cmdq_core_initialize(struct platform_device *pdev);
