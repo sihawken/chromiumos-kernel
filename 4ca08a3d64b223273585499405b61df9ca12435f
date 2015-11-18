@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "76d4867d_3290b2c2",
+        "filename": "drivers/net/wireless/bcmdhd/wl_cfg_btcoex.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 298,
+      "author": {
+        "id": 1124799
+      },
+      "writtenOn": "2015-11-18T21:08:03Z",
+      "side": 1,
+      "message": "Don\u0027t we need some kind of read memory barrier here?",
+      "range": {
+        "startLine": 298,
+        "startChar": 19,
+        "endLine": 298,
+        "endChar": 27
+      },
+      "revId": "4ca08a3d64b223273585499405b61df9ca12435f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5b816bc7_4b5ac532",
+        "filename": "drivers/net/wireless/bcmdhd/wl_cfg_btcoex.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 339,
+      "author": {
+        "id": 1124799
+      },
+      "writtenOn": "2015-11-18T21:08:03Z",
+      "side": 1,
+      "message": "Can you please also remove this goto from one case to another?",
+      "range": {
+        "startLine": 339,
+        "startChar": 0,
+        "endLine": 339,
+        "endChar": 13
+      },
+      "revId": "4ca08a3d64b223273585499405b61df9ca12435f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3b2597a9_b04f4012",
+        "filename": "drivers/net/wireless/bcmdhd/wl_cfg_btcoex.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 341,
+      "author": {
+        "id": 1124799
+      },
+      "writtenOn": "2015-11-18T21:08:03Z",
+      "side": 1,
+      "message": "Do we want to cancel btcx_inf-\u003ework here?",
+      "range": {
+        "startLine": 341,
+        "startChar": 3,
+        "endLine": 341,
+        "endChar": 8
+      },
+      "revId": "4ca08a3d64b223273585499405b61df9ca12435f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
