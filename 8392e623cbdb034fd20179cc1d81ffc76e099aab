@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1b06130b_c2ba268a",
+        "filename": "drivers/gpu/drm/tegra/dc.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1788,
+      "author": {
+        "id": 1001463
+      },
+      "writtenOn": "2015-11-18T06:32:40Z",
+      "side": 1,
+      "message": "This doesn\u0027t sound right. For all the YUV format tegra drm supports now, it should be 2 bytes per pixel. I didn\u0027t check fb-\u003ebits_per_pixel is for YUV cases, but if it\u0027s not 8, that might be a problem here.",
+      "revId": "8392e623cbdb034fd20179cc1d81ffc76e099aab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fb005ff1_bed5f568",
+        "filename": "drivers/gpu/drm/tegra/dc.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 2013,
+      "author": {
+        "id": 1001463
+      },
+      "writtenOn": "2015-11-18T06:32:40Z",
+      "side": 1,
+      "message": "So the purpose of this change is just removing the \"clk_round_rate\"? Anything wrong in our \"clk_round_rate\"?",
+      "revId": "8392e623cbdb034fd20179cc1d81ffc76e099aab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
