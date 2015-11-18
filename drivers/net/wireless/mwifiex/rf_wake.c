@@ -36,6 +36,8 @@ struct mtk_rf_wake_dev {
 
 static irqreturn_t mtk_rf_wake_irq_wifi(int irq, void *priv)
 {
+	struct mtk_rf_wake_dev *rf = priv;
+	pm_wakeup_event(rf->dev, 0);
 	return IRQ_HANDLED;
 }
 
@@ -78,7 +80,7 @@ static int mtk_rf_wake_probe(struct platform_device *pdev)
 	if (rf->irq_wifi >= 0) {
 		ret = devm_request_irq(&pdev->dev, rf->irq_wifi,
 				       mtk_rf_wake_irq_wifi, IRQF_TRIGGER_LOW,
-				       "wifi_wake", NULL);
+				       "wifi_wake", rf);
 		if (ret) {
 			dev_err(&pdev->dev,
 				"Failed to request irq_wifi %d (%d)\n",
@@ -101,6 +103,10 @@ static int mtk_rf_wake_probe(struct platform_device *pdev)
 	}
 
 	platform_set_drvdata(pdev, rf);
+
+	ret = device_init_wakeup(&pdev->dev, true);
+	if (ret)
+		return ret;
 
 	return 0;
 }
