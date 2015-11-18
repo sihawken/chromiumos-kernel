@@ -47,6 +47,8 @@
 #define CMDQ_THR_INST_THRESX_OFFSET	0x154
 #define CMDQ_THR_STATUS_OFFSET		0x18c
 
+#define CMDQ_APXGPT2_COUNT		0x10008028	/* each count is 76ns */
+
 /* get lsb for subsys encoding in arg_a (range: 0 - 31) */
 #define CMDQ_SUBSYS_LSB	16
 
@@ -59,12 +61,20 @@ int cmdq_subsys_base_addr_to_id(u32 base_addr);
 u32 cmdq_subsys_id_to_base_addr(int id);
 const char *cmdq_subsys_base_addr_to_grp_name(u32 base_addr);
 
+/* gce capability */
+bool cmdq_core_support_sync_non_suspendable(void);
+
 /* scenario related functions */
 bool cmdq_core_should_enable_prefetch(enum cmdq_scenario scenario);
 int cmdq_core_get_thread_index_from_scenario(enum cmdq_scenario scenario);
 
 /* module related functions */
 const char *cmdq_core_module_from_event_id(enum cmdq_event event);
+const char *cmdq_core_parse_module_from_reg_addr(u32 reg_addr);
+
+/* debug */
+bool cmdq_core_should_profile(enum cmdq_scenario scenario);
+void cmdq_core_print_event_seq(struct seq_file *m, struct cmdq_context *cqctx);
 
 /* cmdq_rec related functions */
 u64 cmdq_rec_flag_from_scenario(struct cmdq_context *cqctx,
