@@ -20,6 +20,7 @@
 #include <linux/suspend.h>
 
 #include "cmdq_core.h"
+#include "cmdq_debug.h"
 #include "cmdq_reg.h"
 
 static const struct of_device_id cmdq_of_ids[] = {
@@ -140,6 +141,8 @@ static int cmdq_probe(struct platform_device *pdev)
 		ret = -ENODEV;
 		goto fail_pm;
 	}
+
+	cmdq_create_debugfs_entries();
 
 	return ret;
 

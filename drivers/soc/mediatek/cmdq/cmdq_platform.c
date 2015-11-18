@@ -23,6 +23,11 @@ struct reg_def {
 	const char *name;
 };
 
+bool cmdq_core_support_sync_non_suspendable(void)
+{
+	return true;
+}
+
 bool cmdq_core_should_enable_prefetch(enum cmdq_scenario scenario)
 {
 	switch (scenario) {
@@ -225,3 +230,47 @@ u64 cmdq_rec_flag_from_scenario(struct cmdq_context *cqctx,
 
 	return flag;
 }
+
+/* debug - begin */
+
+#include "cmdq_debug.h"
+
+bool cmdq_core_should_profile(enum cmdq_scenario scenario)
+{
+	/* need to modify */
+	/*
+	switch (scenario) {
+	case CMDQ_SCENARIO_PRIMARY_DISP:
+		return true;
+	default:
+		return false;
+	}
+	*/
+	return false;
+}
+
+void cmdq_core_print_event_seq(struct seq_file *m, struct cmdq_context *cqctx)
+{
+	const u32 events[] = {
+		CMDQ_EVENT_MUTEX0_STREAM_EOF,
+		CMDQ_EVENT_MUTEX1_STREAM_EOF
+	};
+	int i;
+
+	seq_puts(m, "====== Events =======\n");
+
+	for (i = 0; i < (sizeof(events) / sizeof(u32)); ++i) {
+		const u32 e = 0x3ff & events[i];
+		u32 event_value;
+		void __iomem *gce_base_va = cqctx->cqdev.base_va;
+
+		cmdq_reg_writel_offset(e, gce_base_va,
+				       CMDQ_SYNC_TOKEN_ID_OFFSET);
+		event_value = cmdq_reg_readl_offset(gce_base_va,
+						    CMDQ_SYNC_TOKEN_VAL_OFFSET);
+		seq_printf(m, "[EVENT]%s = %d\n",
+			   cmdq_core_get_event_name(e), event_value);
+	}
+}
+
+/* debug - end */
