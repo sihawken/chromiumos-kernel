@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "fb75bfb9_2d49a10b",
+        "filename": "drivers/gpu/drm/tegra/dc.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1788,
+      "author": {
+        "id": 1117824
+      },
+      "writtenOn": "2015-11-18T06:53:39Z",
+      "side": 1,
+      "message": "yes Mark I can revert this to 2 but when I printed bits_per_pixel inside this if condition and atleast once I saw value like \"32\" instead of \"8\", and then checked downstream driver and saw they used 2 * bits_per_pixel in their calculation, so assumed that should be correct.",
+      "parentUuid": "1b06130b_c2ba268a",
+      "revId": "8392e623cbdb034fd20179cc1d81ffc76e099aab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "fb005ff1_bed5f568",
         "filename": "drivers/gpu/drm/tegra/dc.c",
         "patchSetId": 3
@@ -30,6 +48,24 @@
       "writtenOn": "2015-11-18T06:32:40Z",
       "side": 1,
       "message": "So the purpose of this change is just removing the \"clk_round_rate\"? Anything wrong in our \"clk_round_rate\"?",
+      "revId": "8392e623cbdb034fd20179cc1d81ffc76e099aab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5b2a4b7b_cb4fbf3a",
+        "filename": "drivers/gpu/drm/tegra/dc.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 2013,
+      "author": {
+        "id": 1117824
+      },
+      "writtenOn": "2015-11-18T06:53:39Z",
+      "side": 1,
+      "message": "Nothing, I can add call to clk_round_rate. Motivation of moving this here was earlier call to increase emc_la_clk and thereby emc_clk as soon as window\u0027s la/ptsa settings are applied successfully.",
+      "parentUuid": "fb005ff1_bed5f568",
       "revId": "8392e623cbdb034fd20179cc1d81ffc76e099aab",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
