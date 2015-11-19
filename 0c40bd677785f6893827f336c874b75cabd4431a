@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "bbeb4762_076dba49",
+        "filename": "drivers/gpu/drm/mediatek/mtk_hdmi_phy.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 266,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-11-19T13:29:28Z",
+      "side": 1,
+      "message": "What is this function doing?",
+      "range": {
+        "startLine": 259,
+        "startChar": 0,
+        "endLine": 266,
+        "endChar": 1
+      },
+      "revId": "0c40bd677785f6893827f336c874b75cabd4431a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7bf54f3c_8b1c3048",
+        "filename": "drivers/gpu/drm/mediatek/mtk_hdmi_phy.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 336,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-11-19T13:29:28Z",
+      "side": 1,
+      "message": "If no fuses, shouldn\u0027t we read values from device tree to allow over-riding defaults?",
+      "range": {
+        "startLine": 336,
+        "startChar": 17,
+        "endLine": 336,
+        "endChar": 56
+      },
+      "revId": "0c40bd677785f6893827f336c874b75cabd4431a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7b5c6f36_30e5a9cc",
+        "filename": "drivers/gpu/drm/mediatek/mtk_hdmi_phy.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 342,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-11-19T13:29:28Z",
+      "side": 1,
+      "message": "dev_dbg for all of these; definitely no naked printk.",
+      "range": {
+        "startLine": 342,
+        "startChar": 2,
+        "endLine": 342,
+        "endChar": 10
+      },
+      "revId": "0c40bd677785f6893827f336c874b75cabd4431a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
