@@ -16,6 +16,24 @@
       "revId": "db8190d4a11704f2be5fd4ba1b30a398c467ded4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fb005ff1_41ae165a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1113759
+      },
+      "writtenOn": "2015-11-19T15:09:11Z",
+      "side": 1,
+      "message": "Thanks. I have corrected this in updated version.",
+      "parentUuid": "3bf75749_83730285",
+      "revId": "db8190d4a11704f2be5fd4ba1b30a398c467ded4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
