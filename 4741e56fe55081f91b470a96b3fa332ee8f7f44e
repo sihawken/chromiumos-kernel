@@ -65,6 +65,30 @@
     },
     {
       "key": {
+        "uuid": "56278298_0f866d82",
+        "filename": "drivers/gpu/drm/mediatek/mtk_drm_drv.c",
+        "patchSetId": 85
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1134514
+      },
+      "writtenOn": "2015-11-19T14:41:18Z",
+      "side": 1,
+      "message": "That is a good question. I am under the impression that the async drmModePageFlip should return immediately. At least from userspace perspective I don\u0027t see any reason to wait for rendering to finish, but not for the flip to execute. The userspace parameter to cause async commit is called DRM_MODE_ATOMIC_NONBLOCK.",
+      "parentUuid": "7bf54f3c_eb0bbcfe",
+      "range": {
+        "startLine": 52,
+        "startChar": 1,
+        "endLine": 52,
+        "endChar": 47
+      },
+      "revId": "4741e56fe55081f91b470a96b3fa332ee8f7f44e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "bbeb4762_4773c233",
         "filename": "drivers/gpu/drm/mediatek/mtk_drm_plane.c",
         "patchSetId": 85
@@ -99,6 +123,30 @@
       "writtenOn": "2015-11-19T13:12:32Z",
       "side": 1,
       "message": "Hmm. This should have disappeared when we dropped support for multi-plane formats.",
+      "range": {
+        "startLine": 205,
+        "startChar": 7,
+        "endLine": 205,
+        "endChar": 25
+      },
+      "revId": "4741e56fe55081f91b470a96b3fa332ee8f7f44e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "169a6aee_3008d06e",
+        "filename": "drivers/gpu/drm/mediatek/mtk_drm_plane.c",
+        "patchSetId": 85
+      },
+      "lineNbr": 205,
+      "author": {
+        "id": 1134514
+      },
+      "writtenOn": "2015-11-19T14:41:18Z",
+      "side": 1,
+      "message": "Do you mean to get rid off the plane parameter, or of the mtk_fb_get_gem_obj function altogether? (Currently mtk_drm_fb is private to mtk_drm_fb.c)",
+      "parentUuid": "3bf75749_6378f65e",
       "range": {
         "startLine": 205,
         "startChar": 7,
