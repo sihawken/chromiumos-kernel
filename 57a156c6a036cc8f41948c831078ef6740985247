@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3bf75749_2372ee7e",
+        "filename": "drivers/gpu/drm/mediatek/mtk_drm_drv.c",
+        "patchSetId": 86
+      },
+      "lineNbr": 194,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-11-19T13:23:23Z",
+      "side": 1,
+      "message": "#ifdef CONFIG_DRM_MEDIATEK_FBDEV",
+      "revId": "57a156c6a036cc8f41948c831078ef6740985247",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7b5c6f36_70db2110",
+        "filename": "drivers/gpu/drm/mediatek/mtk_drm_fb.h",
+        "patchSetId": 86
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-11-19T13:23:23Z",
+      "side": 1,
+      "message": "move to fb.c",
+      "range": {
+        "startLine": 18,
+        "startChar": 8,
+        "endLine": 18,
+        "endChar": 17
+      },
+      "revId": "57a156c6a036cc8f41948c831078ef6740985247",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
