@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "5b25eb9e_4b285460",
+        "filename": "drivers/gpu/drm/tegra/dc.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1788,
+      "author": {
+        "id": 1117824
+      },
+      "writtenOn": "2015-11-19T06:45:51Z",
+      "side": 1,
+      "message": "Mark,\nDo you want me to make it 2?",
+      "parentUuid": "fb75bfb9_2d49a10b",
+      "revId": "8392e623cbdb034fd20179cc1d81ffc76e099aab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "fb005ff1_bed5f568",
         "filename": "drivers/gpu/drm/tegra/dc.c",
         "patchSetId": 3
