@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "169a6aee_7030982a",
+        "filename": "drivers/gpu/drm/mediatek/mtk_drm_crtc.c",
+        "patchSetId": 85
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1134514
+      },
+      "writtenOn": "2015-11-19T15:22:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bbeb4762_677ec6fd",
+      "revId": "4741e56fe55081f91b470a96b3fa332ee8f7f44e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "bbeb4762_8779ca15",
         "filename": "drivers/gpu/drm/mediatek/mtk_drm_crtc.h",
         "patchSetId": 85
@@ -30,6 +48,30 @@
       "writtenOn": "2015-11-19T13:12:32Z",
       "side": 1,
       "message": "remove this",
+      "range": {
+        "startLine": 18,
+        "startChar": 0,
+        "endLine": 18,
+        "endChar": 32
+      },
+      "revId": "4741e56fe55081f91b470a96b3fa332ee8f7f44e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "368beea4_665e2455",
+        "filename": "drivers/gpu/drm/mediatek/mtk_drm_crtc.h",
+        "patchSetId": 85
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1134514
+      },
+      "writtenOn": "2015-11-19T15:22:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bbeb4762_8779ca15",
       "range": {
         "startLine": 18,
         "startChar": 0,
@@ -100,6 +142,30 @@
       "writtenOn": "2015-11-19T13:12:32Z",
       "side": 1,
       "message": "drm_plane_cleanup",
+      "range": {
+        "startLine": 113,
+        "startChar": 12,
+        "endLine": 113,
+        "endChar": 29
+      },
+      "revId": "4741e56fe55081f91b470a96b3fa332ee8f7f44e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "db11db43_e30d20be",
+        "filename": "drivers/gpu/drm/mediatek/mtk_drm_plane.c",
+        "patchSetId": 85
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1134514
+      },
+      "writtenOn": "2015-11-19T15:22:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bbeb4762_4773c233",
       "range": {
         "startLine": 113,
         "startChar": 12,
@@ -183,6 +249,30 @@
     },
     {
       "key": {
+        "uuid": "56278298_6fd44169",
+        "filename": "drivers/gpu/drm/mediatek/mtk_drm_plane.c",
+        "patchSetId": 85
+      },
+      "lineNbr": 205,
+      "author": {
+        "id": 1134514
+      },
+      "writtenOn": "2015-11-19T15:22:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dbe8fb67_4b550d02",
+      "range": {
+        "startLine": 205,
+        "startChar": 7,
+        "endLine": 205,
+        "endChar": 25
+      },
+      "revId": "4741e56fe55081f91b470a96b3fa332ee8f7f44e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7b5c6f36_d05e4d52",
         "filename": "drivers/gpu/drm/mediatek/mtk_drm_plane.c",
         "patchSetId": 85
@@ -200,6 +290,24 @@
     },
     {
       "key": {
+        "uuid": "96865a95_0fe81133",
+        "filename": "drivers/gpu/drm/mediatek/mtk_drm_plane.c",
+        "patchSetId": 85
+      },
+      "lineNbr": 225,
+      "author": {
+        "id": 1134514
+      },
+      "writtenOn": "2015-11-19T15:22:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7b5c6f36_d05e4d52",
+      "revId": "4741e56fe55081f91b470a96b3fa332ee8f7f44e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1b06130b_62959263",
         "filename": "drivers/gpu/drm/mediatek/mtk_drm_plane.h",
         "patchSetId": 85
@@ -211,6 +319,24 @@
       "writtenOn": "2015-11-19T13:12:32Z",
       "side": 1,
       "message": "Looks like this needs to be merged into a patch earlier in the patch set.",
+      "revId": "4741e56fe55081f91b470a96b3fa332ee8f7f44e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d67c5259_4bca0dc8",
+        "filename": "drivers/gpu/drm/mediatek/mtk_drm_plane.h",
+        "patchSetId": 85
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1134514
+      },
+      "writtenOn": "2015-11-19T15:22:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1b06130b_62959263",
       "revId": "4741e56fe55081f91b470a96b3fa332ee8f7f44e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
