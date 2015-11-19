@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "fb75bfb9_92956d66",
+        "filename": "drivers/net/wireless/bcmdhd/wl_cfg_btcoex.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 298,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2015-11-19T01:54:55Z",
+      "side": 1,
+      "message": "When work is running we only change the state from within the work, so we do not need barrier here.",
+      "parentUuid": "76d4867d_3290b2c2",
+      "range": {
+        "startLine": 298,
+        "startChar": 19,
+        "endLine": 298,
+        "endChar": 27
+      },
+      "revId": "4ca08a3d64b223273585499405b61df9ca12435f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5b816bc7_4b5ac532",
         "filename": "drivers/net/wireless/bcmdhd/wl_cfg_btcoex.c",
         "patchSetId": 1
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "76d4867d_382c1141",
+        "filename": "drivers/net/wireless/bcmdhd/wl_cfg_btcoex.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 339,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2015-11-19T01:54:55Z",
+      "side": 1,
+      "message": "In the subsequent change (where we remove btcx_inf-\u003edhcp_done as it is not set anywhere) it is gone.",
+      "parentUuid": "5b816bc7_4b5ac532",
+      "range": {
+        "startLine": 339,
+        "startChar": 0,
+        "endLine": 339,
+        "endChar": 13
+      },
+      "revId": "4ca08a3d64b223273585499405b61df9ca12435f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3b2597a9_b04f4012",
         "filename": "drivers/net/wireless/bcmdhd/wl_cfg_btcoex.c",
         "patchSetId": 1
@@ -59,6 +107,30 @@
       "writtenOn": "2015-11-18T21:08:03Z",
       "side": 1,
       "message": "Do we want to cancel btcx_inf-\u003ework here?",
+      "range": {
+        "startLine": 341,
+        "startChar": 3,
+        "endLine": 341,
+        "endChar": 8
+      },
+      "revId": "4ca08a3d64b223273585499405b61df9ca12435f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "96d1fa8e_8bd7b43f",
+        "filename": "drivers/net/wireless/bcmdhd/wl_cfg_btcoex.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 341,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2015-11-19T01:54:55Z",
+      "side": 1,
+      "message": "We are inside the work so if we won\u0027t reschedule it it will go away once we leave the function.",
+      "parentUuid": "3b2597a9_b04f4012",
       "range": {
         "startLine": 341,
         "startChar": 3,
