@@ -1,0 +1,147 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "bbeb4762_677ec6fd",
+        "filename": "drivers/gpu/drm/mediatek/mtk_drm_crtc.c",
+        "patchSetId": 85
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-11-19T13:12:32Z",
+      "side": 1,
+      "message": "nit: remove this blank line.",
+      "revId": "4741e56fe55081f91b470a96b3fa332ee8f7f44e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bbeb4762_8779ca15",
+        "filename": "drivers/gpu/drm/mediatek/mtk_drm_crtc.h",
+        "patchSetId": 85
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-11-19T13:12:32Z",
+      "side": 1,
+      "message": "remove this",
+      "range": {
+        "startLine": 18,
+        "startChar": 0,
+        "endLine": 18,
+        "endChar": 32
+      },
+      "revId": "4741e56fe55081f91b470a96b3fa332ee8f7f44e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7bf54f3c_eb0bbcfe",
+        "filename": "drivers/gpu/drm/mediatek/mtk_drm_drv.c",
+        "patchSetId": 85
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-11-19T13:12:32Z",
+      "side": 1,
+      "message": "Does this belong in here, or in mtk_atomic_commit() after drm_atomic_helper_swap_state()?\n\nWhat does an \"async commit\" really mean?  Does it mean that drmModePageFlip() returns immediately - or does it return once the page flip has been staged (ie, once all fences have been acquired)?\n\nPlacing the wait in mtk_atomic_commit() has two advantages, I think:\n\n (a) currently we are using the global kernel workqueue (schedule_work()).  Work done on the shared workqueue really shouldn\u0027t sleep for a long time; which is exactly what we may be doing when waiting for rendering to complete (we could fix this by using a dedicated workqueue).\n\n (b) if the wait is here in mtk_atomic_complete, it means that another drmModePageFlip() (or any other commit, such as a cursor update), may get scheduled and complete while this worker is still waiting; this could result in unexpected out-of-order operations.  Putting the wait in the mtk_atomic_commit (while holding the mutex) ensures mtk_atomic_commit() operations are fully serialized.",
+      "range": {
+        "startLine": 52,
+        "startChar": 1,
+        "endLine": 52,
+        "endChar": 47
+      },
+      "revId": "4741e56fe55081f91b470a96b3fa332ee8f7f44e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bbeb4762_4773c233",
+        "filename": "drivers/gpu/drm/mediatek/mtk_drm_plane.c",
+        "patchSetId": 85
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-11-19T13:12:32Z",
+      "side": 1,
+      "message": "drm_plane_cleanup",
+      "range": {
+        "startLine": 113,
+        "startChar": 12,
+        "endLine": 113,
+        "endChar": 29
+      },
+      "revId": "4741e56fe55081f91b470a96b3fa332ee8f7f44e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3bf75749_6378f65e",
+        "filename": "drivers/gpu/drm/mediatek/mtk_drm_plane.c",
+        "patchSetId": 85
+      },
+      "lineNbr": 205,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-11-19T13:12:32Z",
+      "side": 1,
+      "message": "Hmm. This should have disappeared when we dropped support for multi-plane formats.",
+      "range": {
+        "startLine": 205,
+        "startChar": 7,
+        "endLine": 205,
+        "endChar": 25
+      },
+      "revId": "4741e56fe55081f91b470a96b3fa332ee8f7f44e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7b5c6f36_d05e4d52",
+        "filename": "drivers/gpu/drm/mediatek/mtk_drm_plane.c",
+        "patchSetId": 85
+      },
+      "lineNbr": 225,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-11-19T13:12:32Z",
+      "side": 1,
+      "message": "remove blank line",
+      "revId": "4741e56fe55081f91b470a96b3fa332ee8f7f44e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1b06130b_62959263",
+        "filename": "drivers/gpu/drm/mediatek/mtk_drm_plane.h",
+        "patchSetId": 85
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-11-19T13:12:32Z",
+      "side": 1,
+      "message": "Looks like this needs to be merged into a patch earlier in the patch set.",
+      "revId": "4741e56fe55081f91b470a96b3fa332ee8f7f44e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
