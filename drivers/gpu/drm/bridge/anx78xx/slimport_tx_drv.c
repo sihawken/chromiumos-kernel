@@ -12,6 +12,8 @@
  *
  */
 
+#define DEBUG 1
+
 #include <drm/drm_crtc.h>
 #include <drm/drm_edid.h>
 
@@ -39,7 +41,7 @@ struct slimport {
 	u8	hdcp_fail_count;
 	u8	audio_stable_count;	/* Audio stable counter */
 
-	u8	edid_blocks[EDID_LENGTH];
+	u8	edid_blocks[2*EDID_LENGTH];
 
 	bool	read_edid_flag;
 
@@ -853,7 +855,7 @@ static int sp_edid_read(struct anx78xx *anx78xx, u8 offset,
 			u8 *buf)
 {
 	u8 data_cnt, errcnt;
-	u8 val, ret;
+	u8 val, ret, i;
 
 	sp_tx_aux_wr(anx78xx, offset);
 	sp_tx_aux_rd(anx78xx, 0xf5);
@@ -863,22 +865,25 @@ static int sp_edid_read(struct anx78xx *anx78xx, u8 offset,
 	while (data_cnt < 16) {
 		sp_reg_read(anx78xx, TX_P0, SP_BUF_DATA_COUNT_REG, &val);
 
+		//dev_dbg(&anx78xx->client->dev, "sp edid read %d %d\n", data_cnt, val);
+
 		if (val & 0x1f) {
-			data_cnt = data_cnt + (val & 0x1f);
-			do {
+			for (i = 0; i < (val & 0x1f); i++) {
 				sp_reg_read(anx78xx, TX_P0,
-					    SP_DP_BUF_DATA0_REG + val - 1,
-					    &buf[val - 1]);
-			} while (--val);
+					    SP_DP_BUF_DATA0_REG + i,
+					    &buf[data_cnt + i]);
+				//dev_dbg(&anx78xx->client->dev, "sp edid read %02x\n", buf[data_cnt + i]);
+			}
+			data_cnt = data_cnt + (val & 0x1f);
 		} else {
 			if (errcnt++ <= 2) {
 				sp_reset_aux(anx78xx);
-				val = 0x05 | ((0x0f - data_cnt) << 4);
-				sp_tx_aux_rd(anx78xx, val);
 			} else {
 				return -1;
 			}
 		}
+		val = 0x05 | ((0x0f - data_cnt) << 4);
+		sp_tx_aux_rd(anx78xx, val);
 	}
 	sp_reg_write(anx78xx, TX_P0, SP_DP_AUX_CH_CTRL1_REG, 0x01);
 	sp_reg_set_bits(anx78xx, TX_P0, SP_DP_AUX_CH_CTRL2_REG,
@@ -1020,17 +1025,16 @@ static int sp_tx_edid_read(struct anx78xx *anx78xx)
 	for (count = 0; count < blocks; count++) {
 		switch (count) {
 		case 0:
+		case 1:
 			for (i = 0; i < 8; i++) {
 				offset = (i + count * 8) * 16;
 				if (sp_edid_read(anx78xx, offset, buf))
 					return -1;
-				for (j = 0; j < 16; j++)
+				for (j = 0; j < 16; j++) {
+					dev_dbg(dev, "%02x\n", buf[j]);
 					sp.edid_blocks[offset + j] = buf[j];
+				}
 			}
-			break;
-		case 1:
-			dev_err(dev,
-"No idea what to do with count 1, but writing it into edid_blocks corrupts memory.\n");
 			break;
 		case 2:
 		case 3:
@@ -1053,6 +1057,11 @@ static int sp_tx_edid_read(struct anx78xx *anx78xx)
 		dev_err(dev, "EDID block is invalid\n");
 		return -1;
 	}
+
+	/* FIXME: Dump the EDID */
+	printk(KERN_DEBUG "Raw EDID:\n");
+	print_hex_dump(KERN_DEBUG, " \t", DUMP_PREFIX_NONE, 16, 1,
+		sp.edid_blocks, sizeof(sp.edid_blocks), false);
 
 	sp_aux_dpcdread_bytes(anx78xx, 0x00, 0x02, 0x18, 1, &val);
 	if (val & 0x04) {
