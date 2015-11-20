@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "db30fb14_62e79665",
+        "filename": "drivers/gpu/drm/tegra/dc.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 831,
+      "author": {
+        "id": 1001537
+      },
+      "writtenOn": "2015-11-20T18:39:21Z",
+      "side": 1,
+      "message": "are you sure |rotation| can just have the BIT(REFLECT_Y) set?\n\nwhat if it is set to BIT(DRM_ROTATE_0) | BIT(REFLECT_Y)? then the above \"\u003d\u003d\" check would fail.\n\nmaybe we should just always get rid of the BIT(DRM_ROTATE_0) bit in the simplification step.",
+      "revId": "7e63ec59ee34a90e23e6ae774688a597189dacd9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
