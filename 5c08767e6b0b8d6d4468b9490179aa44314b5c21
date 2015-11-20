@@ -2,6 +2,46 @@
   "comments": [
     {
       "key": {
+        "uuid": "fba3ff7d_631ca247",
+        "filename": "drivers/gpu/drm/tegra/dc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 746,
+      "author": {
+        "id": 1001537
+      },
+      "writtenOn": "2015-11-20T18:09:53Z",
+      "side": 1,
+      "message": "why not remove BIT(DRM_ROTATE_0) as well?\n\nsuppose the input rotation has BIT(DRM_ROTATE_0) | BIT(DRM_ROTATE_180), you calculate that rotations \u003d\u003d 2, then this block will fail to simplify the rotation to just BIT(DRM_ROTATE_180)",
+      "revId": "5c08767e6b0b8d6d4468b9490179aa44314b5c21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fba3ff7d_c301d6e3",
+        "filename": "drivers/gpu/drm/tegra/dc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 804,
+      "author": {
+        "id": 1001537
+      },
+      "writtenOn": "2015-11-20T18:09:53Z",
+      "side": 1,
+      "message": "sorry but what is a TRM?",
+      "range": {
+        "startLine": 804,
+        "startChar": 17,
+        "endLine": 804,
+        "endChar": 20
+      },
+      "revId": "5c08767e6b0b8d6d4468b9490179aa44314b5c21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b64d1e5c_5a96640c",
         "filename": "drivers/gpu/drm/tegra/dc.c",
         "patchSetId": 1
