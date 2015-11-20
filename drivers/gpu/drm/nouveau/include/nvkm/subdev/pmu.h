@@ -44,6 +44,7 @@ struct nvkm_pmu {
 	struct pmu_buf_desc pg_buf;
 	struct nvkm_pmu_priv_vm *pmu_vm;
 	int (*secure_bootstrap)(struct nvkm_pmu *);
+	int (*restart_sampling)(struct nvkm_pmu *, int state);
 	int (*enable_elpg)(struct nvkm_pmu *);
 	int (*disable_elpg)(struct nvkm_pmu *);
 	int (*enable_clk_gating)(struct nvkm_pmu *);

@@ -2015,7 +2015,7 @@ static int gm20b_init_pmu_setup_hw1(struct nvkm_pmu *ppmu,
 	struct pmu_cmdline_args_v1 args;
 
 	/* TODO remove this when perfmon is used for pstate/dvfs scaling */
-	pmu->perfmon_sampling_enabled = false;
+	pmu->perfmon_sampling_enabled = true;
 
 	for (i = 0; i < pmu->mutex_cnt; i++)
 		pmu->mutex[i].index = i;
@@ -2557,7 +2557,8 @@ gm20b_pmu_ctor(struct nvkm_object *parent, struct nvkm_object *engine,
 	nv_subdev(ppmu)->intr = gk20a_pmu_intr;
 
 	priv->data = &gk20a_dvfs_data;
-	nvkm_alarm_init(&priv->alarm, gk20a_pmu_dvfs_work);
+	ppmu->restart_sampling = gk20a_pmu_perfmon_start_sampling;
+	//nvkm_alarm_init(&priv->alarm, gk20a_pmu_dvfs_work);
 	mutex_init(&priv->isr_mutex);
 	mutex_init(&priv->allow_elpg_mutex);
 	init_completion(&priv->lspmu_completion);
@@ -2583,7 +2584,7 @@ gm20b_pmu_fini(struct nvkm_object *object, bool suspend)
 	struct nvkm_mc *pmc = nvkm_mc(object);
 	struct nvkm_pmu *pmu = &priv->base;
 
-	nvkm_timer_alarm_cancel(priv, &priv->alarm);
+	//nvkm_timer_alarm_cancel(priv, &priv->alarm);
 
 	if (suspend) {
 		cancel_work_sync(&priv->base.recv.work);
@@ -2603,6 +2604,7 @@ gm20b_pmu_fini(struct nvkm_object *object, bool suspend)
 		pmu->slcg_enabled = false;
 		pmu->blcg_enabled = false;
 		priv->pmu_ready = false;
+		priv->perfmon_ready = 0;
 		pmu->cold_boot = true;
 		priv->lspmu_wpr_init_done = false;
 		nv_wr32(priv, 0x10a014, 0x00000060);
@@ -2680,7 +2682,7 @@ gm20b_pmu_init(struct nvkm_object *object) {
 
 	gk20a_pmu_dvfs_init(priv);
 
-	nvkm_timer_alarm(priv, PMU_DVFS_INTERVAL, &priv->alarm);
+	//nvkm_timer_alarm(priv, PMU_DVFS_INTERVAL, &priv->alarm);
 
 	return ret;
 }

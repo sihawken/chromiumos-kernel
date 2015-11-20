@@ -27,6 +27,7 @@
 #include <subdev/bios/cstep.h>
 #include <subdev/bios/perf.h>
 #include <subdev/fb.h>
+#include <subdev/pmu.h>
 #include <subdev/therm.h>
 #include <subdev/volt.h>
 
@@ -201,6 +202,7 @@ static void
 nvkm_pstate_work(struct work_struct *work)
 {
 	struct nvkm_clk *clk = container_of(work, typeof(*clk), work);
+	struct nvkm_pmu *pmu = nvkm_pmu(clk);
 	struct nvkm_ustate *ustate;
 	int pstate = 0;
 
@@ -228,13 +230,17 @@ nvkm_pstate_work(struct work_struct *work)
 		pstate = clk->pstate = -1;
 	}
 
-	nv_trace(clk, "-> %d\n", pstate);
-	if (pstate >= 0 && pstate != clk->pstate) {
+	nv_trace(clk, "cal pstate-> %d tstate-> %d ustate min-> %d ustate max-> %d astate-> %d\n", pstate, clk->state_nr - 1 + clk->tstate, ustate->min, ustate->max, clk->astate);
+
+	if (clk->astate >= 0 && clk->pstate != pstate) {
 		int ret = nvkm_pstate_prog(clk, pstate);
 		if (ret) {
 			nv_error(clk, "error setting pstate %d: %d\n",
 				 pstate, ret);
 		}
+		pmu->restart_sampling(pmu, clk->pstate);
+	} else {
+		nv_debug(clk, "pstates are same i.e y not changing\n");
 	}
 
 	complete(&clk->pstate_done);

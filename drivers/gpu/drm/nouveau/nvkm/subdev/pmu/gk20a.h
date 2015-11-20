@@ -115,6 +115,7 @@ struct pmu_perfmon_counter_gk20a {
 	u8 valid;
 	u16 upper_threshold; /* units of 0.01% */
 	u16 lower_threshold; /* units of 0.01% */
+	u32 scale;
 };
 
 struct pmu_gk20a_data {
@@ -882,6 +883,10 @@ gk20a_pmu_debugfs_register(struct gk20a_pmu_priv *priv);
 
 void
 gk20a_pmu_debugfs_unregister(struct gk20a_pmu_priv *priv);
+
+int
+gk20a_pmu_perfmon_start_sampling(struct nvkm_pmu *pmu, int state);
+
 #define to_gk20a_priv(ptr) container_of(ptr, struct gk20a_pmu_priv, base)
 
 #endif
