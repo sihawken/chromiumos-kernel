@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "56794272_f0e020be",
+        "filename": "drivers/gpu/drm/tegra/dc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 746,
+      "author": {
+        "id": 1000225
+      },
+      "writtenOn": "2015-11-20T18:15:02Z",
+      "side": 1,
+      "message": "Good catch, will fix",
+      "parentUuid": "fba3ff7d_631ca247",
+      "revId": "5c08767e6b0b8d6d4468b9490179aa44314b5c21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "fba3ff7d_c301d6e3",
         "filename": "drivers/gpu/drm/tegra/dc.c",
         "patchSetId": 1
@@ -30,6 +48,30 @@
       "writtenOn": "2015-11-20T18:09:53Z",
       "side": 1,
       "message": "sorry but what is a TRM?",
+      "range": {
+        "startLine": 804,
+        "startChar": 17,
+        "endLine": 804,
+        "endChar": 20
+      },
+      "revId": "5c08767e6b0b8d6d4468b9490179aa44314b5c21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fb613f20_339e8879",
+        "filename": "drivers/gpu/drm/tegra/dc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 804,
+      "author": {
+        "id": 1000225
+      },
+      "writtenOn": "2015-11-20T18:15:02Z",
+      "side": 1,
+      "message": "Technical Reference Manual, the doc with the register definitions.\n\nI was thinking this morning that perhaps this code would be easier to read if I transfer the TRM info into a table in the comments. I\u0027m convinced now.",
+      "parentUuid": "fba3ff7d_c301d6e3",
       "range": {
         "startLine": 804,
         "startChar": 17,
