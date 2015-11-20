@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1b4e13ac_9c0de5bf",
+        "filename": "drivers/gpu/drm/tegra/dc.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 752,
+      "author": {
+        "id": 1001537
+      },
+      "writtenOn": "2015-11-20T18:49:26Z",
+      "side": 1,
+      "message": "I think this needs to happen regardless of whether rotations is 0 or not.\n\nSuppose r \u003d BIT(DRM_ROTATE_90) | BIT(DRM_ROTATE_270), so you calculate rotations \u003d (1 + 3) % 4 \u003d 0, then this part is skipped.",
+      "range": {
+        "startLine": 751,
+        "startChar": 1,
+        "endLine": 752,
+        "endChar": 30
+      },
+      "revId": "a6babd18b041127e065568d0e7a61e3985d6cf1e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
