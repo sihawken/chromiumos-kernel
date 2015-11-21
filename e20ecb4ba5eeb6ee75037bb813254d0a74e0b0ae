@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9b2123e5_8ed2bf4e",
+        "filename": "drivers/gpu/drm/i915/intel_csr.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 418,
+      "author": {
+        "id": 1120930
+      },
+      "writtenOn": "2015-11-21T01:05:52Z",
+      "side": 1,
+      "message": "Not done - see patchset 3 and 5.",
+      "revId": "e20ecb4ba5eeb6ee75037bb813254d0a74e0b0ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
