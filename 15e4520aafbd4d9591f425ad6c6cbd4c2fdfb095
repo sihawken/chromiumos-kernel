@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3b72f720_c5e91ad5",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-11-22T16:18:17Z",
+      "side": 1,
+      "message": "If BT driver needs SDIO clock, it should ensure that the SDIO clock is still on.\n\nIt sounds like the real problem here is somehow the system is not being modeled correctly.\n\nI think the problem here is that the BT device is not properly modeled as being on the \"SDIO\" bus.  If the BT device was on the SDIO bus, then the SDIO driver would be the BT device\u0027s parent, and it would not suspend until after all of its children (ie BT \u0026 WiFi).",
+      "range": {
+        "startLine": 11,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 33
+      },
+      "revId": "15e4520aafbd4d9591f425ad6c6cbd4c2fdfb095",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
