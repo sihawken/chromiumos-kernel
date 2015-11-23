@@ -275,10 +275,10 @@ void mtk_drm_debugfs_init(struct drm_device *dev,
 		of_address_to_resource(np, 0, &res);
 		gdrm_disp_table[i].reg_base = res.start;
 	}
-	gdrm_disp_base[i++] = priv->config_regs;
 	mutex_regs = of_iomap(priv->mutex_node, 0);
 	of_address_to_resource(priv->mutex_node, 0, &res);
 	mutex_phys = res.start;
+	gdrm_disp_base[i++] = priv->config_regs;
 	gdrm_disp_base[i] = mutex_regs;
 	gdrm_disp_table[i++].reg_base = mutex_phys;
 
@@ -290,7 +290,7 @@ void mtk_drm_debugfs_init(struct drm_device *dev,
 	}
 	gdrm_hdmi_base[i++] = priv->config_regs;
 	gdrm_hdmi_base[i] = mutex_regs;
-	gdrm_disp_table[i].reg_base = mutex_phys;
+	gdrm_hdmi_table[i].reg_base = mutex_phys;
 
 	DRM_INFO("mtk_drm_debugfs_init..done\n");
 }

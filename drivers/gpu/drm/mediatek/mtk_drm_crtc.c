@@ -32,8 +32,6 @@
 #include "mtk_drm_gem.h"
 #include "mtk_drm_plane.h"
 
-struct mtk_crtc_ddp_context;
-
 /*
  * MediaTek specific crtc structure.
  *
@@ -376,6 +374,7 @@ static int mtk_drm_crtc_init(struct drm_device *drm,
 	int ret;
 
 	priv->crtc[pipe] = &mtk_crtc->base;
+	mtk_crtc->pipe = pipe;
 
 	ret = drm_crtc_init_with_planes(drm, &mtk_crtc->base, primary, cursor,
 			&mtk_crtc_funcs);
