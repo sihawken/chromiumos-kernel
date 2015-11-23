@@ -78,7 +78,6 @@ static void vp9_dec_vpu_ipi_handler(void *data, unsigned int len, void *priv)
 		break;
 	}
 	inst->vpu.signaled = 1;
-	wake_up_interruptible(&inst->vpu.wq_hd);
 
 }
 

@@ -55,7 +55,6 @@ static void mdp_vpu_ipi_handler(void *data, unsigned int len, void *priv)
 	}
 
 	atomic_set(&vpu->event, 1);
-	wake_up_interruptible(&vpu->wq);
 }
 
 static int mdp_vpu_send_msg(void *msg, int len, struct mtk_mdp_vpu *vpu,

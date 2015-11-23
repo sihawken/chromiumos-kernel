@@ -54,7 +54,6 @@ static void vp8_enc_vpu_ipi_handler(void *data, unsigned int len, void *priv)
 
 	hndl->vpu_inst.signaled = 1;
 	hndl->vpu_inst.failure = (msg->status != VENC_IPI_MSG_STATUS_OK);
-	wake_up_interruptible(&hndl->vpu_inst.wq_hd);
 
 	mtk_vcodec_debug_leave(hndl);
 }

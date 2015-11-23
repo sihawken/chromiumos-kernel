@@ -93,7 +93,6 @@ static void vp8_dec_vpu_ipi_handler(void *data, unsigned int len, void *priv)
 
 	mtk_vcodec_debug(inst, "- id=%X", msg->msg_id);
 	inst->vpu.signaled = 1;
-	wake_up_interruptible(&inst->vpu.wq_hd);
 }
 
 static int vp8_dec_vpu_send_msg(struct vdec_vp8_inst *inst, void *msg,

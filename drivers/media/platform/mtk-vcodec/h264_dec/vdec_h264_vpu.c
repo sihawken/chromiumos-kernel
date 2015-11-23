@@ -145,7 +145,6 @@ static void h264_dec_vpu_ipi_handler(void *data, unsigned int len, void *priv)
 
 	mtk_vcodec_debug(inst, "- id=%X", msg->msg_id);
 	inst->vpu.signaled = 1;
-	wake_up_interruptible(&inst->vpu.wq);
 }
 
 static int h264_dec_vpu_send_msg(struct vdec_h264_inst *inst,
