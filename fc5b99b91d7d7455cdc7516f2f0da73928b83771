@@ -211,6 +211,24 @@
     },
     {
       "key": {
+        "uuid": "5bac0bb5_be6a19f3",
+        "filename": "drivers/media/platform/mtk-vpu/venc_h264_vpu.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1121436
+      },
+      "writtenOn": "2015-11-23T09:02:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9bf20354_06d6de45",
+      "revId": "fc5b99b91d7d7455cdc7516f2f0da73928b83771",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9bf20354_66b00a20",
         "filename": "drivers/media/platform/mtk-vpu/venc_vp8_vpu.h",
         "patchSetId": 7
@@ -228,6 +246,24 @@
     },
     {
       "key": {
+        "uuid": "7ba54fc6_ff72df80",
+        "filename": "drivers/media/platform/mtk-vpu/venc_vp8_vpu.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1121436
+      },
+      "writtenOn": "2015-11-23T09:02:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9bf20354_66b00a20",
+      "revId": "fc5b99b91d7d7455cdc7516f2f0da73928b83771",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "16218a86_4a30572a",
         "filename": "drivers/media/platform/mtk-vpu/venc_vp8_vpu.h",
         "patchSetId": 7
@@ -239,6 +275,24 @@
       "writtenOn": "2015-11-17T09:02:16Z",
       "side": 1,
       "message": "Move struct venc_vp8_vpu_inst, vp8_enc_vpu_init(), vp8_enc_vpu_set_param(), vp8_enc_vpu_encode(), and vp8_enc_vpu_deinit() to mtk-vcodec/. These do not belong to VPU IPI interface.\nstruct venc_vp8_vpu_drv should still stay in this file.",
+      "revId": "fc5b99b91d7d7455cdc7516f2f0da73928b83771",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bb9b478c_01ff6a59",
+        "filename": "drivers/media/platform/mtk-vpu/venc_vp8_vpu.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1121436
+      },
+      "writtenOn": "2015-11-23T09:02:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "16218a86_4a30572a",
       "revId": "fc5b99b91d7d7455cdc7516f2f0da73928b83771",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
