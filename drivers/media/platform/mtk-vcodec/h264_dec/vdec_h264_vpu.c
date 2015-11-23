@@ -145,7 +145,6 @@ static void h264_dec_vpu_ipi_handler(void *data, unsigned int len, void *priv)
 
 	mtk_vcodec_debug(inst, "- id=%X", msg->msg_id);
 	inst->vpu.signaled = 1;
-	wake_up_interruptible(&inst->vpu.wq);
 }
 
 static int h264_dec_vpu_send_msg(struct vdec_h264_inst *inst,
@@ -159,7 +158,7 @@ static int h264_dec_vpu_send_msg(struct vdec_h264_inst *inst,
 	vpu->failure = 0;
 	vpu->signaled = 0;
 
-	err = vpu_ipi_send(inst->dev, IPI_VDEC_H264, msg, len, &vpu->wq);
+	err = vpu_ipi_send(inst->dev, IPI_VDEC_H264, msg, len);
 	if (err) {
 		mtk_vcodec_err(inst, "vpu_ipi_send fail status=%d", err);
 		return err;

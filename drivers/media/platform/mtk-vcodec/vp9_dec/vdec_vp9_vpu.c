@@ -78,7 +78,6 @@ static void vp9_dec_vpu_ipi_handler(void *data, unsigned int len, void *priv)
 		break;
 	}
 	inst->vpu.signaled = 1;
-	wake_up_interruptible(&inst->vpu.wq_hd);
 
 }
 
@@ -89,7 +88,7 @@ static int vp9_dec_vpu_send_msg(struct vdec_vp9_inst *inst, void *msg,
 
 	mtk_vcodec_debug(inst, "id=%X", *(unsigned int *)msg);
 
-	err = vpu_ipi_send(inst->dev, IPI_VDEC_VP9, msg, len, &inst->vpu.wq_hd);
+	err = vpu_ipi_send(inst->dev, IPI_VDEC_VP9, msg, len);
 	if (err) {
 		mtk_vcodec_err(inst, "vpu_ipi_send fail status=%d", err);
 		return err;

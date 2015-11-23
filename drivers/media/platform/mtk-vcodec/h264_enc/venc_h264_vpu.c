@@ -118,7 +118,6 @@ static void h264_enc_vpu_ipi_handler(void *data, unsigned int len, void *priv)
 
 	hndl->vpu_inst.signaled = 1;
 	hndl->vpu_inst.failure = (msg->status != VENC_IPI_MSG_STATUS_OK);
-	wake_up_interruptible(&hndl->vpu_inst.wq_hd);
 
 	mtk_vcodec_debug_leave(hndl);
 }
@@ -130,8 +129,7 @@ static int h264_enc_vpu_send_msg(struct venc_h264_handle *hndl, void *msg,
 
 	mtk_vcodec_debug_enter(hndl);
 
-	status = vpu_ipi_send(hndl->dev, IPI_VENC_H264, msg, len,
-			      &hndl->vpu_inst.wq_hd);
+	status = vpu_ipi_send(hndl->dev, IPI_VENC_H264, msg, len);
 	if (status) {
 		mtk_vcodec_err(hndl, "vpu_ipi_send msg %x len %d fail %d",
 			       *(unsigned int *)msg, len, status);

@@ -93,7 +93,6 @@ static void vp8_dec_vpu_ipi_handler(void *data, unsigned int len, void *priv)
 
 	mtk_vcodec_debug(inst, "- id=%X", msg->msg_id);
 	inst->vpu.signaled = 1;
-	wake_up_interruptible(&inst->vpu.wq_hd);
 }
 
 static int vp8_dec_vpu_send_msg(struct vdec_vp8_inst *inst, void *msg,
@@ -106,7 +105,7 @@ static int vp8_dec_vpu_send_msg(struct vdec_vp8_inst *inst, void *msg,
 	inst->vpu.signaled = 0;
 	inst->vpu.failure = 0;
 
-	err = vpu_ipi_send(inst->dev, IPI_VDEC_VP8, msg, len, &inst->vpu.wq_hd);
+	err = vpu_ipi_send(inst->dev, IPI_VDEC_VP8, msg, len);
 	if (err) {
 		mtk_vcodec_err(inst, "vpu_ipi_send fail status=%d", err);
 		return -EINVAL;

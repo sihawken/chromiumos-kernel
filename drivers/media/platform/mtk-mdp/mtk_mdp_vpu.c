@@ -55,7 +55,6 @@ static void mdp_vpu_ipi_handler(void *data, unsigned int len, void *priv)
 	}
 
 	atomic_set(&vpu->event, 1);
-	wake_up_interruptible(&vpu->wq);
 }
 
 static int mdp_vpu_send_msg(void *msg, int len, struct mtk_mdp_vpu *vpu,
@@ -65,7 +64,7 @@ static int mdp_vpu_send_msg(void *msg, int len, struct mtk_mdp_vpu *vpu,
 	int err;
 
 	mutex_lock(&ctx->mdp_dev->vpulock);
-	err = vpu_ipi_send(vpu->pdev, IPI_MDP, msg, len, &vpu->wq);
+	err = vpu_ipi_send(vpu->pdev, (enum ipi_id)id, msg, len);
 	if (err != 0) {
 		mutex_unlock(&ctx->mdp_dev->vpulock);
 		dev_err(&ctx->mdp_dev->pdev->dev,

@@ -173,8 +173,12 @@ struct share_obj {
  *			it has to wait until VP8 decode completes.
  * @wdt_refcnt		WDT reference count to make sure the watchdog can be
  *			disabled if no other client is using VPU service
- * @ipi_id_ack:		The ACK for registered IPI function sending
-			interrupt to VPU
+ * @ipi_ack_signaled:	The ACK for registered IPI function sending
+ *			interrupt to VPU
+ * @ack_wq:		The wait queue for each codec and mdp. When sleeping
+ *			processes wake up, they will check the condition
+ *			"ipi_ack_signaled" to run the corresponding action or
+ *			go back to sleep.
  *
  */
 struct mtk_vpu {
@@ -188,6 +192,7 @@ struct mtk_vpu {
 	struct clk *clk;
 	struct mutex vpu_mutex; /* for protecting vpu data data structure */
 	atomic_t wdt_refcnt;
+	wait_queue_head_t ack_wq;
 	bool ipi_id_ack[IPI_MAX];
 };
 
@@ -265,7 +270,7 @@ int vpu_ipi_register(struct platform_device *pdev,
 
 int vpu_ipi_send(struct platform_device *pdev,
 		 enum ipi_id id, void *buf,
-		 unsigned int len, wait_queue_head_t *wq)
+		 unsigned int len)
 {
 	struct mtk_vpu *vpu = platform_get_drvdata(pdev);
 	struct share_obj *send_obj = vpu->send_buf;
@@ -290,17 +295,7 @@ int vpu_ipi_send(struct platform_device *pdev,
 
 	mutex_lock(&vpu->vpu_mutex);
 
-	WARN_ON(vpu_cfg_readl(vpu, HOST_TO_VPU));
-
-	memcpy((void *)send_obj->share_buf, buf, len);
-	send_obj->len = len;
-	send_obj->id = id;
-
-	 vpu->ipi_id_ack[id] = false;
-	/* send the command to VPU */
-	vpu_cfg_writel(vpu, 0x1, HOST_TO_VPU);
-
-	/* Wait until VPU receives the command */
+	 /* Wait until VPU receives the last command */
 	timeout = jiffies + msecs_to_jiffies(IPI_TIMEOUT_MS);
 	do {
 		if (time_after(jiffies, timeout)) {
@@ -310,24 +305,31 @@ int vpu_ipi_send(struct platform_device *pdev,
 		}
 	} while (vpu_cfg_readl(vpu, HOST_TO_VPU));
 
+	memcpy((void *)send_obj->share_buf, buf, len);
+	send_obj->len = len;
+	send_obj->id = id;
+
+	vpu->ipi_id_ack[id] = false;
+	/* send the command to VPU */
+	vpu_cfg_writel(vpu, 0x1, HOST_TO_VPU);
+
 	mutex_unlock(&vpu->vpu_mutex);
 
 	/* wait for VPU's ACK */
 	timeout = msecs_to_jiffies(IPI_TIMEOUT_MS);
-	ret = wait_event_interruptible_timeout(*wq,
+	ret = wait_event_interruptible_timeout(vpu->ack_wq,
 					       vpu->ipi_id_ack[id], timeout);
+	vpu->ipi_id_ack[id] = false;
 	if (0 == ret) {
-		dev_err(vpu->dev, "vpu [%d] ack wait time out !", id);
+		dev_err(vpu->dev, "vpu ipi %d ack time out !", id);
 		ret = -EIO;
 		goto clock_disable;
 	} else if (-ERESTARTSYS == ret) {
-		dev_err(vpu->dev, "vpu [%d] ack wait interrupted by a signal",
+		dev_err(vpu->dev, "vpu ipi %d ack wait interrupted by a signal",
 			id);
 		ret = -ERESTARTSYS;
 		goto clock_disable;
 	}
-
-	vpu->ipi_id_ack[id] = false;
 	vpu_clock_disable(pdev);
 	return 0;
 
@@ -738,8 +740,10 @@ static void vpu_ipi_handler(struct mtk_vpu *vpu)
 		ipi_desc[rcv_obj->id].handler(rcv_obj->share_buf,
 					      rcv_obj->len,
 					      ipi_desc[rcv_obj->id].priv);
-		if (rcv_obj->id > IPI_VPU_INIT)
+		if (rcv_obj->id > IPI_VPU_INIT) {
 			vpu->ipi_id_ack[rcv_obj->id] = true;
+			wake_up_interruptible(&vpu->ack_wq);
+		}
 	} else {
 		dev_err(vpu->dev, "No such ipi id = %d\n", rcv_obj->id);
 	}
@@ -874,6 +878,7 @@ static int mtk_vpu_probe(struct platform_device *pdev)
 	}
 
 	init_waitqueue_head(&vpu->run.wq);
+	init_waitqueue_head(&vpu->ack_wq);
 
 	res = platform_get_resource(pdev, IORESOURCE_IRQ, 0);
 	if (res == NULL) {

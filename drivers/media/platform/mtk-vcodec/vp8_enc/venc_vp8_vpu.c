@@ -54,7 +54,6 @@ static void vp8_enc_vpu_ipi_handler(void *data, unsigned int len, void *priv)
 
 	hndl->vpu_inst.signaled = 1;
 	hndl->vpu_inst.failure = (msg->status != VENC_IPI_MSG_STATUS_OK);
-	wake_up_interruptible(&hndl->vpu_inst.wq_hd);
 
 	mtk_vcodec_debug_leave(hndl);
 }
@@ -65,8 +64,7 @@ static int vp8_enc_vpu_send_msg(struct venc_vp8_handle *hndl, void *msg,
 	int status;
 
 	mtk_vcodec_debug_enter(hndl);
-	status = vpu_ipi_send(hndl->dev, IPI_VENC_VP8, (void *)msg, len,
-			      &hndl->vpu_inst.wq_hd);
+	status = vpu_ipi_send(hndl->dev, IPI_VENC_VP8, (void *)msg, len);
 	if (status) {
 		mtk_vcodec_err(hndl,
 			       "vpu_ipi_send msg_id=%x len=%d failed status=%d",
