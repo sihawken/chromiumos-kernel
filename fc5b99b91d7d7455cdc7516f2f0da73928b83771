@@ -158,6 +158,42 @@
     },
     {
       "key": {
+        "uuid": "db98fb91_c2ad025d",
+        "filename": "drivers/media/platform/mtk-vpu/venc_h264_vpu.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1121436
+      },
+      "writtenOn": "2015-11-23T08:11:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7b5c6f36_dbfe731f",
+      "revId": "fc5b99b91d7d7455cdc7516f2f0da73928b83771",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3b72f720_65fea65b",
+        "filename": "drivers/media/platform/mtk-vpu/venc_h264_vpu.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1121436
+      },
+      "writtenOn": "2015-11-23T08:11:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1b06130b_22ad4aab",
+      "revId": "fc5b99b91d7d7455cdc7516f2f0da73928b83771",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9bf20354_06d6de45",
         "filename": "drivers/media/platform/mtk-vpu/venc_h264_vpu.h",
         "patchSetId": 7
