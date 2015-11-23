@@ -59,50 +59,19 @@ static void vp8_enc_vpu_ipi_handler(void *data, unsigned int len, void *priv)
 	mtk_vcodec_debug_leave(hndl);
 }
 
-static int vp8_enc_vpu_wait_ack(struct venc_vp8_handle *hndl,
-				unsigned int timeout_ms)
-{
-	int ret;
-
-	mtk_vcodec_debug_enter(hndl);
-	ret = wait_event_interruptible_timeout(hndl->vpu_inst.wq_hd,
-					       (hndl->vpu_inst.signaled == 1),
-					       msecs_to_jiffies(timeout_ms));
-	if (0 == ret) {
-		mtk_vcodec_err(hndl, "wait vpu ack time out");
-		return -EINVAL;
-	}
-	if (-ERESTARTSYS == ret) {
-		mtk_vcodec_err(hndl, "wait vpu ack interrupted by a signal");
-		return -EINVAL;
-	}
-
-	hndl->vpu_inst.signaled = 0;
-
-	mtk_vcodec_debug_leave(hndl);
-	return 0;
-}
-
 static int vp8_enc_vpu_send_msg(struct venc_vp8_handle *hndl, void *msg,
 				int len, int wait_ack)
 {
 	int status;
 
 	mtk_vcodec_debug_enter(hndl);
-	status = vpu_ipi_send(hndl->dev, IPI_VENC_VP8, (void *)msg, len, 1);
+	status = vpu_ipi_send(hndl->dev, IPI_VENC_VP8, (void *)msg, len, &hndl->vpu_inst.wq_hd);
 	if (status) {
 		mtk_vcodec_err(hndl,
 			       "vpu_ipi_send msg_id=%x len=%d failed status=%d",
 			       *(unsigned int *)msg, len, status);
 		return -EINVAL;
 	}
-
-	if (wait_ack && vp8_enc_vpu_wait_ack(hndl,
-					     VENC_VP8_WAIT_VPU_TIMEOUT_MS)) {
-		mtk_vcodec_err(hndl, "vp8_enc_vpu_wait_ack failed");
-		return -EINVAL;
-	}
-
 	mtk_vcodec_debug_leave(hndl);
 	return 0;
 }

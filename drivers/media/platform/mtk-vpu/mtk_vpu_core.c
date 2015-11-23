@@ -181,6 +181,7 @@ struct mtk_vpu {
 	struct device *dev;
 	struct clk *clk;
 	struct mutex vpu_mutex; /* for protecting vpu data data structure */
+	bool ipi_id_ack[IPI_MAX];
 };
 
 /* the thread calls the function should hold the |vpu_mutex| */
@@ -208,7 +209,7 @@ void vpu_disable_clock(struct platform_device *pdev)
 		       vpu_cfg_readl(vpu, VPU_WDT_REG) & ~(1L<<31),
 		       VPU_WDT_REG);
 
-	clk_disable_unprepare(vpu->clk);
+	clk_disable(vpu->clk);
 }
 
 int vpu_enable_clock(struct platform_device *pdev)
@@ -216,7 +217,7 @@ int vpu_enable_clock(struct platform_device *pdev)
 	struct mtk_vpu *vpu = platform_get_drvdata(pdev);
 	int ret;
 
-	ret = clk_prepare_enable(vpu->clk);
+	ret = clk_enable(vpu->clk);
 	if (ret)
 		return ret;
 	/* Enable VPU watchdog */
@@ -252,35 +253,37 @@ int vpu_ipi_register(struct platform_device *pdev,
 
 int vpu_ipi_send(struct platform_device *pdev,
 		 enum ipi_id id, void *buf,
-		 unsigned int len, unsigned int wait)
+		 unsigned int len, wait_queue_head_t *wq)
 {
 	struct mtk_vpu *vpu = platform_get_drvdata(pdev);
 	struct share_obj *send_obj = vpu->send_buf;
 	unsigned long timeout;
+	int ret = 0;
 
 	if (id >= IPI_MAX || len > sizeof(send_obj->share_buf) || buf == NULL) {
 		dev_err(vpu->dev, "failed to send ipi message\n");
 		return -EINVAL;
 	}
 
+	ret = vpu_enable_clock(pdev);
+	if (ret) {
+		dev_err(vpu->dev, "failed to enable vpu clock\n");
+		return ret;
+	}
 	if (!vpu_running(vpu)) {
 		dev_err(vpu->dev, "vpu_ipi_send: VPU is not running\n");
-		return -ENXIO;
+		ret = -ENXIO;
+		goto clock_disable;
 	}
 
 	mutex_lock(&vpu->vpu_mutex);
-	if (vpu_cfg_readl(vpu, HOST_TO_VPU) && !wait) {
-		mutex_unlock(&vpu->vpu_mutex);
-		return -EBUSY;
-	}
-
-	if (wait)
-		while (vpu_cfg_readl(vpu, HOST_TO_VPU))
-			;
 
 	memcpy((void *)send_obj->share_buf, buf, len);
 	send_obj->len = len;
 	send_obj->id = id;
+	if (id > IPI_VPU_INIT && id <= IPI_MDP)
+		vpu->ipi_id_ack[id] = false;
+	/* send the command to VPU */
 	vpu_cfg_writel(vpu, 0x1, HOST_TO_VPU);
 
 	/* Wait until VPU receives the command */
@@ -288,13 +291,41 @@ int vpu_ipi_send(struct platform_device *pdev,
 	do {
 		if (time_after(jiffies, timeout)) {
 			dev_err(vpu->dev, "vpu_ipi_send: IPI timeout!\n");
-			return -EIO;
+			ret = -EIO;
+			goto mut_unlock;
 		}
 	} while (vpu_cfg_readl(vpu, HOST_TO_VPU));
 
 	mutex_unlock(&vpu->vpu_mutex);
 
+	/* wait for VPU's ACK */
+	timeout = msecs_to_jiffies(IPI_TIMEOUT_MS);
+	ret = wait_event_interruptible_timeout(*wq,
+					       vpu->ipi_id_ack[id], timeout);
+	if (0 == ret) {
+		dev_err(vpu->dev, "vpu [%d] ack wait time out !", id);
+		ret = -EBUSY;
+		goto clock_disable;
+	} else if (-ERESTARTSYS == ret) {
+		dev_err(vpu->dev, "vpu [%d] ack wait interrupted by a signal",
+			id);
+		ret = -ERESTARTSYS;
+		goto clock_disable;
+	}
+
+	if (id > IPI_VPU_INIT && id <= IPI_MDP)
+		vpu->ipi_id_ack[id] = false;
+
+	vpu_disable_clock(pdev);
 	return 0;
+
+mut_unlock:
+	vpu->ipi_id_ack[id] = false;
+	mutex_unlock(&vpu->vpu_mutex);
+clock_disable:
+	vpu_disable_clock(pdev);
+
+	return ret;
 }
 
 void *vpu_mapping_dm_addr(struct platform_device *pdev,
@@ -629,6 +660,8 @@ static void vpu_ipi_handler(struct mtk_vpu *vpu)
 	struct vpu_ipi_desc *ipi_desc = vpu->ipi_desc;
 
 	if (rcv_obj->id < IPI_MAX && ipi_desc[rcv_obj->id].handler) {
+		if (rcv_obj->id > IPI_VPU_INIT && rcv_obj->id <= IPI_MDP)
+			vpu->ipi_id_ack[rcv_obj->id] = true;
 		ipi_desc[rcv_obj->id].handler(rcv_obj->share_buf,
 					      rcv_obj->len,
 					      ipi_desc[rcv_obj->id].priv);
@@ -657,6 +690,7 @@ static irqreturn_t vpu_irq_handler(int irq, void *priv)
 	struct mtk_vpu *vpu = priv;
 	uint32_t vpu_to_host = vpu_cfg_readl(vpu, VPU_TO_HOST);
 
+	clk_enable(vpu->clk);
 	if (vpu_to_host & VPU_IPC_INT)
 		vpu_ipi_handler(vpu);
 	else
@@ -664,6 +698,7 @@ static irqreturn_t vpu_irq_handler(int irq, void *priv)
 
 	/* VPU won't send another interrupt until we set VPU_TO_HOST to 0. */
 	vpu_cfg_writel(vpu, 0x0, VPU_TO_HOST);
+	clk_disable(vpu->clk);
 
 	return IRQ_HANDLED;
 }
@@ -701,15 +736,20 @@ static int mtk_vpu_probe(struct platform_device *pdev)
 	/* Get VPU clock */
 	vpu->clk = devm_clk_get(dev, "main");
 	if (vpu->clk == NULL) {
-		dev_err(dev, "get vpu clock fail\n");
+		dev_err(dev, "get vpu clock failed\n");
 		return -EINVAL;
 	}
 
 	platform_set_drvdata(pdev, vpu);
 
+	ret = clk_prepare(vpu->clk);
+	if (ret) {
+		dev_err(dev, "prepare vpu clock failed\n");
+		return ret;
+	}
 	ret = vpu_enable_clock(pdev);
 	if (ret) {
-		ret = -EINVAL;
+		dev_err(dev, "enable vpu clock failed\n");
 		return ret;
 	}
 
@@ -803,6 +843,7 @@ static int mtk_vpu_remove(struct platform_device *pdev)
 
 	vpu_free_p_ext_mem(vpu);
 	vpu_free_d_ext_mem(vpu);
+	clk_unprepare(vpu->clk);
 
 	return 0;
 }

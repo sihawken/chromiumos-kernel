@@ -116,7 +116,7 @@ int vpu_ipi_register(struct platform_device *pdev, enum ipi_id id,
  * @id:		IPI ID
  * @buf:	the data buffer
  * @len:	the data buffer length
- * @wait:	wait for the last ipi completed.
+ * @wq:		each codec's and mdp's wait queues to wait for VPU ack
  *
  * This function is thread-safe. When this function returns,
  * VPU has received the data and starts the processing.
@@ -128,7 +128,7 @@ int vpu_ipi_register(struct platform_device *pdev, enum ipi_id id,
 int vpu_ipi_send(struct platform_device *pdev,
 		 enum ipi_id id, void *buf,
 		 unsigned int len,
-		 unsigned int wait);
+		 wait_queue_head_t *wq);
 
 /**
  * vpu_get_plat_device - get VPU's platform device

@@ -52,31 +52,9 @@ static void mdp_vpu_ipi_handler(void *data, unsigned int len, void *priv)
 	wake_up_interruptible(&vpu->wq);
 }
 
-static int mdp_vpu_wait_ack(struct mtk_mdp_vpu *vpu, unsigned int ms)
-{
-	int ret;
-
-	ret = wait_event_interruptible_timeout(vpu->wq,
-					       atomic_read(&vpu->event),
-					       msecs_to_jiffies(ms));
-	if (ret == 0) {
-		dev_err(&vpu->pdev->dev, "wait vpu ack time out %dms\n", ms);
-		return 1;
-	} else if (-ERESTARTSYS == ret) {
-		dev_err(&vpu->pdev->dev,
-			"wait vpu ack interrupted by a signal\n");
-		return 1;
-	}
-
-	atomic_set(&vpu->event, 0);
-
-	return MDP_IPI_MSG_STATUS_OK;
-}
-
 static int mdp_vpu_send_msg(void *msg, int len, struct mtk_mdp_vpu *vpu)
 {
 	int err;
-	unsigned int wait = 1;
 
 	err = vpu_enable_clock(vpu->pdev);
 	if (err) {
@@ -84,17 +62,13 @@ static int mdp_vpu_send_msg(void *msg, int len, struct mtk_mdp_vpu *vpu)
 		return err;
 	}
 
-	err = vpu_ipi_send(vpu->pdev, IPI_MDP, msg, len, wait);
+	err = vpu_ipi_send(vpu->pdev, IPI_MDP, msg, len, &vpu->wq);
 	if (err != 0) {
 		vpu_disable_clock(vpu->pdev);
 		dev_err(&vpu->pdev->dev, "vpu_ipi_send fail status %d\n", err);
 		return -EBUSY;
 	}
 
-	if (mdp_vpu_wait_ack(vpu, 2000)) {
-		vpu_disable_clock(vpu->pdev);
-		return -EBUSY;
-	}
 	vpu_disable_clock(vpu->pdev);
 
 	return MDP_IPI_MSG_STATUS_OK;
