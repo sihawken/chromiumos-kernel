@@ -22,6 +22,30 @@
       "revId": "15e4520aafbd4d9591f425ad6c6cbd4c2fdfb095",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fbb05f0b_bbe10753",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-11-23T17:36:20Z",
+      "side": 1,
+      "message": "\u003e I think the problem here is that the BT device is not properly modeled as being on the \"SDIO\" bus.  If the BT device was on the SDIO bus, then the SDIO driver would be the BT device\u0027s parent, and it would not suspend until after all of its children (ie BT \u0026 WiFi).\n\n+1.  Why is the BT not an SDIO device?  Is it a platform device?",
+      "parentUuid": "3b72f720_c5e91ad5",
+      "range": {
+        "startLine": 11,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 33
+      },
+      "revId": "15e4520aafbd4d9591f425ad6c6cbd4c2fdfb095",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
