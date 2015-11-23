@@ -333,6 +333,9 @@ static u32 airtime_link_metric_get(struct ieee80211_local *local,
 	u32 tx_time, estimated_retx;
 	u64 result;
 
+    if (sta->plink_fixed_air_time_metric) 
+		return sta->plink_fixed_air_time_metric; 
+
 	if (sta->fail_avg >= 100)
 		return MAX_METRIC;
 
@@ -349,6 +352,7 @@ static u32 airtime_link_metric_get(struct ieee80211_local *local,
 	tx_time = (device_constant + 10 * test_frame_len / rate);
 	estimated_retx = ((1 << (2 * ARITH_SHIFT)) / (s_unit - err));
 	result = (tx_time * estimated_retx) >> (2 * ARITH_SHIFT) ;
+	sta->plink_cur_air_time_metric = result;
 	return (u32)result;
 }
 
@@ -875,6 +879,9 @@ void mesh_rx_path_sel_frame(struct ieee80211_sub_if_data *sdata,
 	if (elems.preq) {
 		if (elems.preq_len != 37)
 			/* Right now we support just 1 destination and no AE */
+			return;
+		/* Hack ignore path req if link metric is large */
+		if (sta->plink_fixed_air_time_metric > 4000) 
 			return;
 		path_metric = hwmp_route_info_get(sdata, mgmt, elems.preq,
 						  MPATH_PREQ);

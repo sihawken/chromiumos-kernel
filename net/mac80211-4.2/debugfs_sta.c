@@ -320,6 +320,47 @@ static ssize_t sta_vht_capa_read(struct file *file, char __user *userbuf,
 }
 STA_OPS(vht_capa);
 
+#ifdef CONFIG_MAC80211_MESH
+
+static ssize_t sta_mesh_link_metric_read(struct file *file,
+					char __user *userbuf,
+					size_t count, loff_t *ppos)
+{
+	struct sta_info *sta = file->private_data;
+	char buf[10], *p = buf;
+	u32 link_metric = sta->plink_fixed_air_time_metric;
+
+    if (!link_metric) 
+		link_metric = sta->plink_cur_air_time_metric;
+	p += scnprintf(p, sizeof(buf)+buf-p, "%d\n", link_metric);
+	return simple_read_from_buffer(userbuf, count, ppos, buf, p - buf);
+
+}
+
+static ssize_t sta_mesh_link_metric_write(struct file *file,
+					       const char __user *userbuf,
+					       size_t count, loff_t *ppos)
+{
+	char _buf[12] = {}, *buf = _buf;
+	struct sta_info *sta = file->private_data;
+    unsigned long link_metric;
+    int ret;
+
+	if (count > sizeof(_buf))
+		return -EINVAL;
+
+	if (copy_from_user(buf, userbuf, count))
+		return -EFAULT;
+
+	buf[sizeof(_buf) - 1] = '\0';
+	ret = kstrtoul(buf, 0, &link_metric);
+    sta->plink_fixed_air_time_metric = link_metric;
+	return ret ?: count;
+}
+
+STA_OPS_RW(mesh_link_metric);
+
+#endif
 
 #define DEBUGFS_ADD(name) \
 	debugfs_create_file(#name, 0400, \
@@ -372,6 +413,9 @@ void ieee80211_sta_debugfs_add(struct sta_info *sta)
 	DEBUGFS_ADD_COUNTER(rx_fragments, rx_fragments);
 	DEBUGFS_ADD_COUNTER(tx_filtered, tx_filtered_count);
 
+#ifdef CONFIG_MAC80211_MESH
+	DEBUGFS_ADD(mesh_link_metric);
+#endif
 	if (sizeof(sta->driver_buffered_tids) == sizeof(u32))
 		debugfs_create_x32("driver_buffered_tids", 0400,
 				   sta->debugfs.dir,
