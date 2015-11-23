@@ -148,31 +148,10 @@ static void h264_dec_vpu_ipi_handler(void *data, unsigned int len, void *priv)
 	wake_up_interruptible(&inst->vpu.wq);
 }
 
-static int h264_dec_vpu_wait_ack(struct vdec_h264_inst *inst, unsigned int ms)
-{
-	int ret;
-	struct vdec_h264_vpu_inst *vpu = &inst->vpu;
-
-	ret = wait_event_interruptible_timeout(vpu->wq,
-					       vpu->signaled == 1,
-					       msecs_to_jiffies(ms));
-	if (0 == ret) {
-		mtk_vcodec_err(inst, "wait time out !");
-		return -EBUSY;
-	} else if (-ERESTARTSYS == ret) {
-		mtk_vcodec_err(inst, "wait interrupted by a signal");
-		return -ERESTARTSYS;
-	}
-
-	vpu->signaled = 0;
-	return 0;
-}
-
 static int h264_dec_vpu_send_msg(struct vdec_h264_inst *inst,
 				 void *msg, int len)
 {
 	int err;
-	unsigned int wait = 1;
 	struct vdec_h264_vpu_inst *vpu = &inst->vpu;
 
 	mtk_vcodec_debug(inst, "id=%X", *(unsigned int *)msg);
@@ -180,13 +159,13 @@ static int h264_dec_vpu_send_msg(struct vdec_h264_inst *inst,
 	vpu->failure = 0;
 	vpu->signaled = 0;
 
-	err = vpu_ipi_send(inst->dev, IPI_VDEC_H264, msg, len, wait);
-	if (err != 0) {
+	err = vpu_ipi_send(inst->dev, IPI_VDEC_H264, msg, len, &vpu->wq);
+	if (err) {
 		mtk_vcodec_err(inst, "vpu_ipi_send fail status=%d", err);
 		return err;
 	}
 
-	return h264_dec_vpu_wait_ack(inst, VDEC_H264_WAIT_VPU_TIMEOUT_MS);
+	return err;
 }
 
 int vdec_h264_vpu_init(void *vdec_inst, uint64_t bs_dma, uint32_t bs_sz)

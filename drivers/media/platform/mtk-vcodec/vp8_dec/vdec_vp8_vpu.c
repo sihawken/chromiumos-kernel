@@ -96,44 +96,23 @@ static void vp8_dec_vpu_ipi_handler(void *data, unsigned int len, void *priv)
 	wake_up_interruptible(&inst->vpu.wq_hd);
 }
 
-static int vp8_dec_vpu_wait_ack(struct vdec_vp8_inst *inst,
-				unsigned int timeout_ms)
-{
-	int ret;
-
-	ret = wait_event_interruptible_timeout(inst->vpu.wq_hd,
-					       inst->vpu.signaled == 1,
-					       msecs_to_jiffies(timeout_ms));
-	if (0 == ret) {
-		mtk_vcodec_err(inst, "wait time out !");
-		return -EBUSY;
-	} else if (-ERESTARTSYS == ret) {
-		mtk_vcodec_err(inst, "wait interrupted by a signal");
-		return -ERESTARTSYS;
-	}
-
-	inst->vpu.signaled = 0;
-	return 0;
-}
-
 static int vp8_dec_vpu_send_msg(struct vdec_vp8_inst *inst, void *msg,
 				int len)
 {
 	int err;
-	unsigned int wait = 1;
 
 	mtk_vcodec_debug(inst, "id=%X", *(unsigned int *)msg);
 
 	inst->vpu.signaled = 0;
 	inst->vpu.failure = 0;
 
-	err = vpu_ipi_send(inst->dev, IPI_VDEC_VP8, msg, len, wait);
-	if (err != 0) {
+	err = vpu_ipi_send(inst->dev, IPI_VDEC_VP8, msg, len, &inst->vpu.wq_hd);
+	if (err) {
 		mtk_vcodec_err(inst, "vpu_ipi_send fail status=%d", err);
 		return -EINVAL;
 	}
 
-	return vp8_dec_vpu_wait_ack(inst, VDEC_VP8_WAIT_VPU_TIMEOUT_MS);
+	return err;
 }
 
 int vdec_vp8_vpu_init(void *vdec_inst, unsigned int data)
