@@ -32,6 +32,11 @@ typedef void (*ipi_handler_t) (void *data,
  *
  * @IPI_VPU_INIT:	 The interrupt from vpu is to notfiy kernel
 			 VPU initialization completed.
+			 IPI_VPU_INIT is sent from VPU when firmware is
+			 loaded. AP doesn't need to send IPI_VPU_INIT
+			 command to VPU.
+			 For other IPI below, AP should send the request
+			 to VPU to trigger the interrupt.
  * @IPI_VDEC_H264:	 The interrupt from vpu is to notify kernel to
 			 handle H264 vidoe decoder job, and vice versa.
 			 Decode output format is always MT21 no matter what
@@ -110,7 +115,7 @@ int vpu_ipi_register(struct platform_device *pdev, enum ipi_id id,
  * @id:		IPI ID
  * @buf:	the data buffer
  * @len:	the data buffer length
- * @wait:	wait for the last ipi completed.
+ * @wq:		each codec's and mdp's wait queues to wait for VPU ack
  *
  * This function is thread-safe. When this function returns,
  * VPU has received the data and starts the processing.
@@ -122,7 +127,7 @@ int vpu_ipi_register(struct platform_device *pdev, enum ipi_id id,
 int vpu_ipi_send(struct platform_device *pdev,
 		 enum ipi_id id, void *buf,
 		 unsigned int len,
-		 unsigned int wait);
+		 wait_queue_head_t *wq);
 
 /**
  * vpu_get_plat_device - get VPU's platform device

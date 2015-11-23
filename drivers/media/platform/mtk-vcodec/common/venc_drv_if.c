@@ -73,9 +73,7 @@ int venc_if_init(unsigned long handle)
 
 	mtk_venc_lock(h->ctx);
 	mtk_vcodec_enc_clock_on();
-	vpu_clock_enable(vpu_get_plat_device(h->ctx->dev->plat_dev));
 	ret = h->enc_if->init(h->ctx, (unsigned long *)&h->drv_handle);
-	vpu_clock_disable(vpu_get_plat_device(h->ctx->dev->plat_dev));
 	mtk_vcodec_enc_clock_off();
 	mtk_venc_unlock(h->ctx);
 
@@ -92,9 +90,7 @@ int venc_if_set_param(unsigned long handle,
 
 	mtk_venc_lock(h->ctx);
 	mtk_vcodec_enc_clock_on();
-	vpu_clock_enable(vpu_get_plat_device(h->ctx->dev->plat_dev));
 	ret = h->enc_if->set_param(h->drv_handle, type, in);
-	vpu_clock_disable(vpu_get_plat_device(h->ctx->dev->plat_dev));
 	mtk_vcodec_enc_clock_off();
 	mtk_venc_unlock(h->ctx);
 
@@ -115,13 +111,11 @@ int venc_if_encode(unsigned long handle,
 
 	mtk_venc_lock(h->ctx);
 	mtk_vcodec_enc_clock_on();
-	vpu_clock_enable(vpu_get_plat_device(h->ctx->dev->plat_dev));
 	enable_irq((h->fourcc == V4L2_PIX_FMT_H264) ?
 		h->ctx->dev->enc_irq : h->ctx->dev->enc_lt_irq);
 	ret = h->enc_if->encode(h->drv_handle, opt, frm_buf, bs_buf, result);
 	disable_irq((h->fourcc == V4L2_PIX_FMT_H264) ?
 		h->ctx->dev->enc_irq : h->ctx->dev->enc_lt_irq);
-	vpu_clock_disable(vpu_get_plat_device(h->ctx->dev->plat_dev));
 	mtk_vcodec_enc_clock_off();
 	mtk_venc_unlock(h->ctx);
 
@@ -139,9 +133,7 @@ int venc_if_deinit(unsigned long handle)
 
 	mtk_venc_lock(h->ctx);
 	mtk_vcodec_enc_clock_on();
-	vpu_clock_enable(vpu_get_plat_device(h->ctx->dev->plat_dev));
 	ret = h->enc_if->deinit(h->drv_handle);
-	vpu_clock_disable(vpu_get_plat_device(h->ctx->dev->plat_dev));
 	mtk_vcodec_enc_clock_off();
 	mtk_venc_unlock(h->ctx);
 

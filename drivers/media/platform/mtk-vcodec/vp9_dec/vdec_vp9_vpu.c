@@ -82,42 +82,20 @@ static void vp9_dec_vpu_ipi_handler(void *data, unsigned int len, void *priv)
 
 }
 
-static int vp9_dec_vpu_wait_ack(struct vdec_vp9_inst *inst,
-				unsigned int timeout_ms)
-{
-	int ret;
-
-	ret = wait_event_interruptible_timeout(inst->vpu.wq_hd,
-					       inst->vpu.signaled == 1,
-					       msecs_to_jiffies(timeout_ms));
-	if (0 == ret) {
-		mtk_vcodec_err(inst, "wait vpu ack time out !");
-		return -EINVAL;
-	} else if (-ERESTARTSYS == ret) {
-		mtk_vcodec_err(inst, "wait m32 ack interrupted by a signal");
-		return -EINVAL;
-	}
-
-	inst->vpu.signaled = 0;
-
-	return 0;
-}
-
 static int vp9_dec_vpu_send_msg(struct vdec_vp9_inst *inst, void *msg,
 				int len)
 {
 	int err;
-	unsigned int wait = 1;
 
 	mtk_vcodec_debug(inst, "id=%X", *(unsigned int *)msg);
 
-	err = vpu_ipi_send(inst->dev, IPI_VDEC_VP9, msg, len, wait);
-	if (0 != err) {
+	err = vpu_ipi_send(inst->dev, IPI_VDEC_VP9, msg, len, &inst->vpu.wq_hd);
+	if (err) {
 		mtk_vcodec_err(inst, "vpu_ipi_send fail status=%d", err);
 		return err;
 	}
 
-	return vp9_dec_vpu_wait_ack(inst, VDEC_VP9_WAIT_VPU_TIMEOUT_MS);
+	return err;
 
 }
 

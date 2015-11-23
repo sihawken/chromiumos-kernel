@@ -87,9 +87,7 @@ int vdec_if_init(unsigned long handle, struct mtk_vcodec_mem *bs,
 
 	mtk_vdec_lock(h->ctx);
 	mtk_vcodec_dec_clock_on();
-	vpu_clock_enable(vpu_get_plat_device(h->ctx->dev->plat_dev));
 	ret = h->dec_if->init(h->ctx, bs, &h->drv_handle, pic);
-	vpu_clock_disable(vpu_get_plat_device(h->ctx->dev->plat_dev));
 	mtk_vcodec_dec_clock_off();
 	mtk_vdec_unlock(h->ctx);
 
@@ -130,11 +128,9 @@ int vdec_if_decode(unsigned long handle, struct mtk_vcodec_mem *bs,
 
 	mtk_vdec_lock(h->ctx);
 	mtk_vcodec_dec_clock_on();
-	vpu_clock_enable(vpu_get_plat_device(h->ctx->dev->plat_dev));
 	enable_irq(h->ctx->dev->dec_irq);
 	ret = h->dec_if->decode(h->drv_handle, bs, fb, res_chg);
 	disable_irq(h->ctx->dev->dec_irq);
-	vpu_clock_disable(vpu_get_plat_device(h->ctx->dev->plat_dev));
 	mtk_vcodec_dec_clock_off();
 	mtk_vdec_unlock(h->ctx);
 
@@ -166,9 +162,7 @@ int vdec_if_deinit(unsigned long handle)
 	if (h->drv_init_flag) {
 		mtk_vdec_lock(h->ctx);
 		mtk_vcodec_dec_clock_on();
-		vpu_clock_enable(vpu_get_plat_device(h->ctx->dev->plat_dev));
 		ret = h->dec_if->deinit(h->drv_handle);
-		vpu_clock_disable(vpu_get_plat_device(h->ctx->dev->plat_dev));
 		mtk_vcodec_dec_clock_off();
 		mtk_vdec_unlock(h->ctx);
 		h->drv_init_flag = false;

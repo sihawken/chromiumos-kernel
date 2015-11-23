@@ -201,7 +201,6 @@ static int fops_vcodec_open(struct file *file)
 	mtk_vcodec_clean_ctx_int_flags(ctx);
 	set_bit(ctx->idx, &dev->instance_mask[0]);
 	dev->ctx[ctx->idx] = ctx;
-	vpu_clock_enable(vpu_get_plat_device(dev->plat_dev));
 
 	mutex_unlock(&dev->dev_mutex);
 	return ret;
@@ -237,9 +236,6 @@ static int fops_vcodec_release(struct file *file)
 	v4l2_fh_exit(&ctx->fh);
 	dev->ctx[ctx->idx] = NULL;
 	dev->num_instances--;
-	if (dev->num_instances == 0) {
-		vpu_clock_disable(vpu_get_plat_device(dev->plat_dev));
-	}
 	clear_bit(ctx->idx, &dev->instance_mask[0]);
 	devm_kfree(&dev->plat_dev->dev, ctx);
 	mutex_unlock(&dev->dev_mutex);

@@ -171,6 +171,10 @@ struct share_obj {
  *			suppose a client is using VPU to decode VP8.
  *			If the other client wants to encode VP8,
  *			it has to wait until VP8 decode completes.
+ * @wdt_refcnt		WDT reference count to make sure the watchdog can be
+ *			disabled if no other client is using VPU service
+ * @ipi_id_ack:		The ACK for registered IPI function sending
+			interrupt to VPU
  *
  */
 struct mtk_vpu {
@@ -184,6 +188,7 @@ struct mtk_vpu {
 	struct clk *clk;
 	struct mutex vpu_mutex; /* for protecting vpu data data structure */
 	atomic_t wdt_refcnt;
+	bool ipi_id_ack[IPI_MAX];
 };
 
 /* the thread calls the function should hold the |vpu_mutex| */
@@ -260,20 +265,27 @@ int vpu_ipi_register(struct platform_device *pdev,
 
 int vpu_ipi_send(struct platform_device *pdev,
 		 enum ipi_id id, void *buf,
-		 unsigned int len, unsigned int wait)
+		 unsigned int len, wait_queue_head_t *wq)
 {
 	struct mtk_vpu *vpu = platform_get_drvdata(pdev);
 	struct share_obj *send_obj = vpu->send_buf;
 	unsigned long timeout;
+	int ret = 0;
 
-	if (id >= IPI_MAX || len > sizeof(send_obj->share_buf) || buf == NULL) {
+	if (id <= IPI_VPU_INIT || id >= IPI_MAX ||
+	    len > sizeof(send_obj->share_buf) || buf == NULL) {
 		dev_err(vpu->dev, "failed to send ipi message\n");
 		return -EINVAL;
 	}
 
+	ret = vpu_clock_enable(pdev);
+	if (ret) {
+		dev_err(vpu->dev, "failed to enable vpu clock\n");
+		return ret;
+	}
 	if (!vpu_running(vpu)) {
 		dev_err(vpu->dev, "vpu_ipi_send: VPU is not running\n");
-		return -ENXIO;
+		goto clock_disable;
 	}
 
 	mutex_lock(&vpu->vpu_mutex);
@@ -284,6 +296,7 @@ int vpu_ipi_send(struct platform_device *pdev,
 	send_obj->len = len;
 	send_obj->id = id;
 
+	 vpu->ipi_id_ack[id] = false;
 	/* send the command to VPU */
 	vpu_cfg_writel(vpu, 0x1, HOST_TO_VPU);
 
@@ -292,14 +305,39 @@ int vpu_ipi_send(struct platform_device *pdev,
 	do {
 		if (time_after(jiffies, timeout)) {
 			dev_err(vpu->dev, "vpu_ipi_send: IPI timeout!\n");
-			mutex_unlock(&vpu->vpu_mutex);
-			return -EIO;
+			ret = -EIO;
+			goto mut_unlock;
 		}
 	} while (vpu_cfg_readl(vpu, HOST_TO_VPU));
 
 	mutex_unlock(&vpu->vpu_mutex);
 
+	/* wait for VPU's ACK */
+	timeout = msecs_to_jiffies(IPI_TIMEOUT_MS);
+	ret = wait_event_interruptible_timeout(*wq,
+					       vpu->ipi_id_ack[id], timeout);
+	if (0 == ret) {
+		dev_err(vpu->dev, "vpu [%d] ack wait time out !", id);
+		ret = -EIO;
+		goto clock_disable;
+	} else if (-ERESTARTSYS == ret) {
+		dev_err(vpu->dev, "vpu [%d] ack wait interrupted by a signal",
+			id);
+		ret = -ERESTARTSYS;
+		goto clock_disable;
+	}
+
+	vpu->ipi_id_ack[id] = false;
+	vpu_clock_disable(pdev);
 	return 0;
+
+mut_unlock:
+	vpu->ipi_id_ack[id] = false;
+	mutex_unlock(&vpu->vpu_mutex);
+clock_disable:
+	vpu_clock_disable(pdev);
+
+	return ret;
 }
 
 unsigned int vpu_get_vdec_hw_capa(struct platform_device *pdev)
@@ -700,6 +738,8 @@ static void vpu_ipi_handler(struct mtk_vpu *vpu)
 		ipi_desc[rcv_obj->id].handler(rcv_obj->share_buf,
 					      rcv_obj->len,
 					      ipi_desc[rcv_obj->id].priv);
+		if (rcv_obj->id > IPI_VPU_INIT)
+			vpu->ipi_id_ack[rcv_obj->id] = true;
 	} else {
 		dev_err(vpu->dev, "No such ipi id = %d\n", rcv_obj->id);
 	}
@@ -723,8 +763,15 @@ static int vpu_ipi_init(struct mtk_vpu *vpu)
 static irqreturn_t vpu_irq_handler(int irq, void *priv)
 {
 	struct mtk_vpu *vpu = priv;
-	uint32_t vpu_to_host = vpu_cfg_readl(vpu, VPU_TO_HOST);
+	uint32_t vpu_to_host;
 
+	/*
+	 * Clock should have been enabled already.
+	 * Enable again in case vpu_ipi_send times out
+	 * and has disabled the clock.
+	 */
+	clk_enable(vpu->clk);
+	vpu_to_host = vpu_cfg_readl(vpu, VPU_TO_HOST);
 	if (vpu_to_host & VPU_IPC_INT)
 		vpu_ipi_handler(vpu);
 	else
@@ -732,6 +779,7 @@ static irqreturn_t vpu_irq_handler(int irq, void *priv)
 
 	/* VPU won't send another interrupt until we set VPU_TO_HOST to 0. */
 	vpu_cfg_writel(vpu, 0x0, VPU_TO_HOST);
+	clk_disable(vpu->clk);
 
 	return IRQ_HANDLED;
 }
