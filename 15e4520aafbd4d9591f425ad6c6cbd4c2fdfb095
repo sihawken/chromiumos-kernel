@@ -46,6 +46,30 @@
       "revId": "15e4520aafbd4d9591f425ad6c6cbd4c2fdfb095",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5bac0bb5_1e090d07",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1126319
+      },
+      "writtenOn": "2015-11-24T11:10:34Z",
+      "side": 1,
+      "message": "BT is a sdio device.\nit is a sdio_func\nthe code is located at drivers/mmc/core/sdio.c\n\nsdio_init_func()--\u003esdio_alloc_func(), and it will set func-\u003edev.parent \u003d \u0026card-\u003edev;\n\ncard-\u003edev.parent \u003d mmc_classdev(host);\n\nmmc_alloc_host() will set host-\u003eclass_dev.parent \u003d dev;\n\nthis dev is the MSDC host platform device.",
+      "parentUuid": "fbb05f0b_bbe10753",
+      "range": {
+        "startLine": 11,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 33
+      },
+      "revId": "15e4520aafbd4d9591f425ad6c6cbd4c2fdfb095",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
