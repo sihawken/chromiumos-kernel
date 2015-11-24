@@ -37,10 +37,22 @@ enum mdp_ipi_msg_status {
 
 struct mdp_ipi_init {
 	uint32_t msg_id;
+	uint32_t ipi_id;
+	uint64_t mdp_priv;
 };
 
 struct mdp_ipi_deinit {
 	uint32_t msg_id;
+	uint32_t ipi_id;
+	uint32_t h_drv;
+	uint64_t mdp_priv;
+};
+
+struct mdp_ipi_config {
+	uint32_t msg_id;
+	uint32_t ipi_id;
+	uint32_t h_drv;
+	uint64_t mdp_priv;
 };
 
 struct mdp_src_config {
@@ -96,16 +108,33 @@ struct mdp_process_param {
 	struct mdp_dst_config dst_config;
 	struct mdp_dst_buffer dst_buffer;
 	struct mdp_config_misc misc;
+	uint32_t h_drv;
+	uint64_t mdp_priv;
 };
 
 struct mdp_ipi_process {
 	uint32_t msg_id;
+	uint32_t ipi_id;
+	uint32_t h_drv;
+	uint64_t mdp_priv;
+};
+
+struct mdp_ipi_init_ack {
+	uint32_t msg_id;
+	uint32_t ipi_id;
+	int32_t status;
+	int32_t reserved;
+	uint64_t mdp_priv;
+	uint32_t shmem_addr;
+	uint32_t h_drv;
 };
 
 struct mdp_ipi_comm_ack {
 	uint32_t msg_id;
+	uint32_t ipi_id;
 	int32_t status;
-	uint32_t shmem_addr;
+	int32_t reserved;
+	uint64_t mdp_priv;
 };
 
 #pragma pack(pop)

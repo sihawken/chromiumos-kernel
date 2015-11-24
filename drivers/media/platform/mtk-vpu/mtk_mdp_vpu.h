@@ -22,21 +22,19 @@
 
 
 struct mtk_mdp_vpu {
+	void		*mdp_ctx;
 	struct platform_device *pdev; /* VPU platform device */
 	atomic_t event;
 	wait_queue_head_t wq;
 	unsigned int failure;
 
-	/* parameters */
-	struct mdp_ipi_init init;
-	struct mdp_ipi_deinit deinit;
-	struct mdp_ipi_process proc;
 	void *shmem_va;
 
 	struct mdp_process_param *param;
 };
 
-int mtk_mdp_vpu_init(struct mtk_mdp_vpu *vpu, struct platform_device *pdev);
+int mtk_mdp_vpu_register(struct platform_device *pdev);
+int mtk_mdp_vpu_init(struct mtk_mdp_vpu *vpu, void *mdp_ctx);
 int mtk_mdp_vpu_deinit(struct mtk_mdp_vpu *vpu);
 int mtk_mdp_vpu_process(struct mtk_mdp_vpu *vpu);
 
