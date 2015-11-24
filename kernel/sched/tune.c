@@ -48,55 +48,13 @@ threshold_gains[] = {
 /*
  * System energy normalization constants
  */
-struct target_nrg {
+static struct target_nrg {
 	unsigned long min_power;
 	unsigned long max_power;
 	unsigned long nrg_shift;
 	unsigned long nrg_mult;
 	struct reciprocal_value rdiv;
-};
-
-/*
- * Target specific system energy normalization constants
- * NOTE: These values are specific for ARM TC2 and they are derived from the
- *       energy model data defined in: arch/arm/kernel/topology.c
- */
-static struct target_nrg
-schedtune_target_nrg = {
-
-	/*
-	 * OAK Min CPUs power:
-	 * all CPUs idle, all clusters in deep idle:
-	 *   0 * 4 + 0 * 2 + 105 + 231
-	 */
-	.min_power = 336,
-
-	/*
-	 * OAK Max CPUs power:
-	 * all CPUs fully utilized while running at max OPP:
-	 *   217 * 2 + 1098 * 2 + 220 + 252
-	 */
-
-	.max_power = 3102,
-
-	/*
-	 * Fast integer division by constant:
-	 *  Constant   : Max - Min       (C) = 3102 - 336 = 2766
-	 *  Precision  : 0.1%            (P) = 0.1
-	 *  Reference  : C * 100 / P     (R) = 2766000
-	 *
-	 * Thus:
-	 *  Shift bifs : ceil(log(R,2))  (S) = 22
-	 *  Mult const : round(2^S/C)    (M) = 1041
-	 *
-	 * This allows to compute the normalized energy:
-	 *   system_energy / C
-	 * as:
-	 *   (system_energy * M) >> S
-	 */
-	.nrg_shift = 22,	/* S */
-	.nrg_mult  = 1516,	/* M */
-};
+} schedtune_target_nrg;
 
 /*
  * System energy normalization
@@ -118,8 +76,9 @@ schedtune_normalize_energy(int energy_diff)
 	normalized_nrg <<= SCHED_LOAD_SHIFT;
 
 	/* Normalize on max energy for target platform */
-	normalized_nrg  *= schedtune_target_nrg.nrg_mult;
-	normalized_nrg >>= schedtune_target_nrg.nrg_shift;
+	normalized_nrg = reciprocal_divide(
+			normalized_nrg,
+			schedtune_target_nrg.rdiv);
 
 	return normalized_nrg;
 }
