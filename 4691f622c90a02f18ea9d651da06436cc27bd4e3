@@ -16,6 +16,24 @@
       "revId": "4691f622c90a02f18ea9d651da06436cc27bd4e3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9ba203be_602d1268",
+        "filename": "drivers/media/platform/Kconfig",
+        "patchSetId": 7
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 1134114
+      },
+      "writtenOn": "2015-11-24T03:46:34Z",
+      "side": 0,
+      "message": "Done in https://chromium-review.googlesource.com/#/c/294218/35",
+      "parentUuid": "fb005ff1_beba9588",
+      "revId": "4691f622c90a02f18ea9d651da06436cc27bd4e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
