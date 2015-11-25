@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "5bd5eb28_9613cca6",
+        "filename": "drivers/net/usb/asix_devices.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 517,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2015-11-25T02:01:32Z",
+      "side": 1,
+      "message": "Yes. It\u0027s faster.\n\nAnd no, I haven\u0027t measured it. :) But it\u0027s a fairly common construct in the linux kernel when dealing with \"external\" devices.",
+      "parentUuid": "3bed97ca_0cbc0add",
+      "range": {
+        "startLine": 493,
+        "startChar": 0,
+        "endLine": 517,
+        "endChar": 35
+      },
+      "revId": "179b00c3054bb10091c9ca1188e8e46f044fb0c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5bd5eb28_16d21c27",
         "filename": "drivers/net/usb/asix_devices.c",
         "patchSetId": 3
@@ -36,6 +60,30 @@
       "writtenOn": "2015-11-25T01:48:53Z",
       "side": 1,
       "message": "what is this _read_ for ?\nis a read needed after the write or is this for debugging ?",
+      "range": {
+        "startLine": 585,
+        "startChar": 1,
+        "endLine": 585,
+        "endChar": 42
+      },
+      "revId": "179b00c3054bb10091c9ca1188e8e46f044fb0c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3bed97ca_ccdfa227",
+        "filename": "drivers/net/usb/asix_devices.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 585,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2015-11-25T02:01:32Z",
+      "side": 1,
+      "message": "It\u0027s just for debugging. AFAIK, read-after-write isn\u0027t needed for phy access operations.\n\nI\u0027ll restructure this to be directly called from netdev_dbg() (or rather, only when netdev_dbg() is enabled.)",
+      "parentUuid": "5bd5eb28_16d21c27",
       "range": {
         "startLine": 585,
         "startChar": 1,
