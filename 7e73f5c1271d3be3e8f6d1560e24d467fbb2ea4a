@@ -16,6 +16,24 @@
       "revId": "7e73f5c1271d3be3e8f6d1560e24d467fbb2ea4a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9baf638f_7e6469c8",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1131340
+      },
+      "writtenOn": "2015-11-25T08:04:36Z",
+      "side": 1,
+      "message": "or even\n\n  drm/nouveau/fifo/gk104:\n\nand i\u0027d also say \"engine bit mask\" instead.",
+      "parentUuid": "9ba203be_e3cb6c74",
+      "revId": "7e73f5c1271d3be3e8f6d1560e24d467fbb2ea4a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
