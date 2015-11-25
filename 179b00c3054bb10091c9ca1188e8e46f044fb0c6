@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3bed97ca_0cbc0add",
+        "filename": "drivers/net/usb/asix_devices.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 517,
+      "author": {
+        "id": 1000016
+      },
+      "writtenOn": "2015-11-25T01:48:53Z",
+      "side": 1,
+      "message": "is this any better than unconditionally writing the default values ?",
+      "range": {
+        "startLine": 493,
+        "startChar": 0,
+        "endLine": 517,
+        "endChar": 35
+      },
+      "revId": "179b00c3054bb10091c9ca1188e8e46f044fb0c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5bd5eb28_16d21c27",
+        "filename": "drivers/net/usb/asix_devices.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 585,
+      "author": {
+        "id": 1000016
+      },
+      "writtenOn": "2015-11-25T01:48:53Z",
+      "side": 1,
+      "message": "what is this _read_ for ?\nis a read needed after the write or is this for debugging ?",
+      "range": {
+        "startLine": 585,
+        "startChar": 1,
+        "endLine": 585,
+        "endChar": 42
+      },
+      "revId": "179b00c3054bb10091c9ca1188e8e46f044fb0c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
