@@ -16,6 +16,24 @@
       "revId": "3201dd44d0b57e490a57e1afdc6e5f27b7a03006",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3bed97ca_6aee4e74",
+        "filename": "drivers/gpu/drm/tegra/dc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 3270,
+      "author": {
+        "id": 1131399
+      },
+      "writtenOn": "2015-11-26T02:18:34Z",
+      "side": 1,
+      "message": "t124 has the same limitation.",
+      "parentUuid": "5bd5eb28_fc1c21f9",
+      "revId": "3201dd44d0b57e490a57e1afdc6e5f27b7a03006",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
