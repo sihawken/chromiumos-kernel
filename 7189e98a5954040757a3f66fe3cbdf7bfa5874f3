@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7ba54fc6_f3cb3874",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-11-26T07:57:25Z",
+      "side": 1,
+      "message": "Enable the devfreq_thermal to allow thermal control of devices whose DVFS is managed by devfreq.  In particular, this enables IPA control of the Imagination GPU.\n\necho \"CONFIG_DEVFREQ_THERMAL\u003dy\" \\\n  \u003e\u003e chromeos/config/arm64/chromiumos-mediatek.flavour.config\n\necho \"CONFIG_DEVFREQ_THERMAL\u003dy\" \\\n  \u003e\u003e chromeos/config/arm64/chromiumos-arm64.flavour.config\n\nchromeos/scripts/kernelconfig oldconfig",
+      "revId": "7189e98a5954040757a3f66fe3cbdf7bfa5874f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
