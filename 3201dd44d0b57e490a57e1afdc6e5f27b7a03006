@@ -52,6 +52,24 @@
       "revId": "3201dd44d0b57e490a57e1afdc6e5f27b7a03006",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bbc4277e_82601b83",
+        "filename": "drivers/gpu/drm/tegra/dc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 3270,
+      "author": {
+        "id": 1117824
+      },
+      "writtenOn": "2015-11-26T03:03:01Z",
+      "side": 1,
+      "message": "Stephane, incorporated.\n\nSeason, didn\u0027t find any reference to display_caps in hwcomposer for chips before T124, so marked them as not supporting planar format. I will correct it if I get access to older TRMs. If you already know any of them support planar, please let me know.",
+      "parentUuid": "bbc4277e_e22fd732",
+      "revId": "3201dd44d0b57e490a57e1afdc6e5f27b7a03006",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
