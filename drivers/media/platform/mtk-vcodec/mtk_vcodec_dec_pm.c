@@ -129,7 +129,7 @@ void mtk_vcodec_dec_clock_on(void)
 	mtk_v4l2_debug_enter();
 
 	//clk_set_rate(pm->mmpll, 600 * 1000000);
-	clk_set_rate(pm->vcodecpll, 1482 * 1000000);
+	//clk_set_rate(pm->vcodecpll, 1482 * 1000000);
 
 	ret = clk_prepare_enable(pm->mmpll);
 	if (ret)

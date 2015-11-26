@@ -91,7 +91,7 @@ void mtk_vcodec_enc_clock_on(void)
 {
 	int ret;
 
-	clk_set_rate(pm->vencpll, 800 * 1000000);
+	//clk_set_rate(pm->vencpll, 800 * 1000000);
 
 	ret = clk_prepare_enable(pm->vcodecpll_370p5_ck);
 	if (ret)
