@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3ba757d3_204144e8",
+        "filename": "drivers/gpu/drm/img-rogue/mt8173/mt8173_mfgsys.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-11-26T07:51:04Z",
+      "side": 1,
+      "message": "I\u0027d be ok if the #if here are removed, and we just make this driver \u0027select\u0027 CONFIG_DEVFREQ_THERMAL and make PVR_DVFS mandatory.",
+      "range": {
+        "startLine": 48,
+        "startChar": 0,
+        "endLine": 48,
+        "endChar": 56
+      },
+      "revId": "368bc909ae7885b444ab4c03ae880864e3951fb7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
