@@ -266,7 +266,7 @@ static int mtk_mfg_bind_device_resource(struct mtk_mfg *mfg)
 {
 	struct device *dev = mfg->dev;
 	struct platform_device *pdev = to_platform_device(dev);
-	int i, err;
+	int i;
 	struct resource *res;
 
 	mfg->top_clk = devm_kcalloc(dev, MAX_TOP_MFG_CLK,
@@ -308,18 +308,13 @@ static int mtk_mfg_bind_device_resource(struct mtk_mfg *mfg)
 	if (IS_ERR(mfg->vgpu))
 		return PTR_ERR(mfg->vgpu);
 
-	err = of_init_opp_table(dev);
-	if (err) {
-		dev_err(dev, "failed to init opp table, %d\n", err);
-		return err;
-	}
-
 	if (!sMFGASYNCDev || !sMFG2DDev) {
-		dev_err(dev, "Failed to sMFGASYNCDev || sMFG2DDev\n");
+		dev_err(dev, "Failed to initialise sMFGASYNCDev || sMFG2DDev\n");
 		return -EPROBE_DEFER;
 	}
 	mfg->pm_2d_dev = &sMFG2DDev->dev;
 	mfg->pm_async_dev = &sMFGASYNCDev->dev;
+
 	pm_runtime_enable(dev);
 
 	return 0;
@@ -330,7 +325,6 @@ static void mtk_mfg_unbind_device_resource(struct mtk_mfg *mfg)
 	struct device *dev = mfg->dev;
 
 	pm_runtime_disable(dev);
-	of_free_opp_table(dev);
 }
 
 int MTKMFGBaseInit(struct device *dev)
