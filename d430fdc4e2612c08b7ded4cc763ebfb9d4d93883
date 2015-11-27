@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fb6bff2e_065b3c39",
+        "filename": "drivers/memory/mtk-smi.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 202,
+      "author": {
+        "id": 1130087
+      },
+      "writtenOn": "2015-11-27T07:04:25Z",
+      "side": 1,
+      "message": "Component don\u0027t support NULL here.\nso I have to add two null function here. mtk_smi_larb_bind/unbinder.\n\nCurrent I add component only for the sequence for smi and m4u.\ndon\u0027t need implement the bind/unbind.",
+      "revId": "d430fdc4e2612c08b7ded4cc763ebfb9d4d93883",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
