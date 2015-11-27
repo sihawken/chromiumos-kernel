@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9ba203be_06889e08",
+        "filename": "sound/soc/soc-pcm.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1448,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2015-11-27T08:26:39Z",
+      "side": 1,
+      "message": "Can\u0027t you use be_substream-\u003eruntime below?",
+      "revId": "feba2ffa80a2224004abd9863ae5155412b419bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fb6bff2e_861c8c55",
+        "filename": "sound/soc/soc-pcm.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1462,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2015-11-27T08:26:39Z",
+      "side": 1,
+      "message": "s/for/with/",
+      "revId": "feba2ffa80a2224004abd9863ae5155412b419bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bb9b478c_8463888f",
+        "filename": "sound/soc/soc-pcm.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1472,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2015-11-27T08:26:39Z",
+      "side": 1,
+      "message": "ret\n\nActually, drop ret and use err everywhere.",
+      "revId": "feba2ffa80a2224004abd9863ae5155412b419bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
