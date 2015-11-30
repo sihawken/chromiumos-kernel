@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "bbe987fc_f7c6786e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 1460,
+      "author": {
+        "id": 1111839
+      },
+      "writtenOn": "2015-11-30T22:41:47Z",
+      "side": 1,
+      "message": "s/3_8/3_10",
+      "range": {
+        "startLine": 1460,
+        "startChar": 37,
+        "endLine": 1460,
+        "endChar": 40
+      },
+      "revId": "acb5900f149d15fa380a940e0d5a6d84b24d260e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
