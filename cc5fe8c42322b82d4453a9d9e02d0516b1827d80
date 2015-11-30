@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "db0f1bb0_2abb7f90",
+        "filename": "drivers/input/touchscreen/elants_i2c.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1378,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2015-11-30T18:08:40Z",
+      "side": 1,
+      "message": "This means that you keep the touchscreen at full power in suspend, which is a no-go.\n\nThe idea of the above check was: if device is a wakeup source, or we do not know how to cut off the power to the controller completely, we put it into sleep (which should still allow it to generate wakeup interrupt if device is marked as wakeup enabled).",
+      "range": {
+        "startLine": 1376,
+        "startChar": 0,
+        "endLine": 1378,
+        "endChar": 2
+      },
+      "revId": "cc5fe8c42322b82d4453a9d9e02d0516b1827d80",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
