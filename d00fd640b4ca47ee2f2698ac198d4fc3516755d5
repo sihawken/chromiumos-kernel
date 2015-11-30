@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "bb1267d6_89bf191d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-11-30T19:08:09Z",
+      "side": 1,
+      "message": "How would this situation even come about?  Is a function driver enabling the same EP multiple times?  Or is an EP getting left in the enabled state after a de-configuration?",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 69
+      },
+      "revId": "d00fd640b4ca47ee2f2698ac198d4fc3516755d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
