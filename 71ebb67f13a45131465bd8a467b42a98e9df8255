@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fb6bff2e_26f918eb",
+        "filename": "drivers/gpu/drm/img-rogue/pvr_dvfs_device.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-11-30T12:44:52Z",
+      "side": 1,
+      "message": "This function should be returning a real linux error code, since this is a devfreq callback.\n\nIn fact, PVRSRV_ERROR_INIT_FAILURE \u003d 4.\n\nAnd with this patch I see the following at boot:\n\n2015-11-30T04:30:37.174531-08:00 ERR kernel: [    2.639767] devfreq 13000000.mfgsys-gpu: dvfs failed with (4) error\n2015-11-30T04:30:37.176150-08:00 ERR kernel: [    3.202027] devfreq 13000000.mfgsys-gpu: dvfs failed with (4) error\n2015-11-30T04:30:37.176198-08:00 ERR kernel: [    3.503723] devfreq 13000000.mfgsys-gpu: dvfs failed with (4) error\n2015-11-30T04:30:37.176995-08:00 ERR kernel: [    3.806544] devfreq 13000000.mfgsys-gpu: dvfs failed with (4) error\n2015-11-30T04:30:37.177036-08:00 ERR kernel: [    4.194644] devfreq 13000000.mfgsys-gpu: dvfs failed with (4) error\n2015-11-30T04:30:37.177096-08:00 ERR kernel: [    4.494495] devfreq 13000000.mfgsys-gpu: dvfs failed with (4) error\n2015-11-30T04:30:37.308512-08:00 ERR kernel: [    4.798728] devfreq 13000000.mfgsys-gpu: dvfs failed with (4) error\n2015-11-30T04:30:38.284200-08:00 ERR kernel: [    5.774584] devfreq 13000000.mfgsys-gpu: dvfs failed with (4) error\n\n\nIt looks like it takes several secods for pfnGetGpuUtilStats to be set to something.  It looks like this happens in:\n\nrgxinit.c:PVRSRVRGXInitDevPart2KM()\n    psDevInfo-\u003epfnGetGpuUtilStats \u003d RGXGetGpuUtilStats;",
+      "range": {
+        "startLine": 163,
+        "startChar": 0,
+        "endLine": 163,
+        "endChar": 35
+      },
+      "revId": "71ebb67f13a45131465bd8a467b42a98e9df8255",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3ba757d3_63607682",
+        "filename": "drivers/gpu/drm/img-rogue/pvr_dvfs_device.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 441,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-11-30T12:44:52Z",
+      "side": 1,
+      "message": "For these two, instead of custom suspend/resume dvfs callbacks, we should probably be calling devfreq_suspend_device() / devfreq_resume_device() from the device\u0027s pm callbacks.\n\nFor now we might be able to call devfreq_monitor_suspend()/\ndevfreq_monitor_resume().\n\nHowever, we can\u0027t call these two functions here a the moment because it will cause a deadlock:\n\n devfreq_monitor_suspend() grabs \u0026devfreq-\u003elock\n SuspendDVFS is called w/ psPVRSRVData-\u003ehPowerLock\n\nHowever:\n\n devfreq_target() is called w/ \u0026devfreq-\u003elock held, but it calls PVRSRVDevicePreClockSpeedChange() which tries to grab psPVRSRVData-\u003ehPowerLock.",
+      "range": {
+        "startLine": 425,
+        "startChar": 0,
+        "endLine": 441,
+        "endChar": 1
+      },
+      "revId": "71ebb67f13a45131465bd8a467b42a98e9df8255",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
