@@ -22,6 +22,30 @@
       "revId": "21e32413d4e265002f184bd024a2a7fa9faa1551",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9ba203be_06cd3e39",
+        "filename": "drivers/soc/mediatek/cmdq/Makefile",
+        "patchSetId": 4
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1132319
+      },
+      "writtenOn": "2015-11-30T02:08:02Z",
+      "side": 1,
+      "message": "Done.\nI have already removed it in https://chromium-review.googlesource.com/#/c/311966 . Thanks.",
+      "parentUuid": "3b72f720_ee5eee51",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 37
+      },
+      "revId": "21e32413d4e265002f184bd024a2a7fa9faa1551",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
