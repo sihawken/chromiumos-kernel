@@ -102,8 +102,13 @@ static int tegra_t210ref_dai_init(struct snd_soc_pcm_runtime *rtd,
 		break;
 	}
 
-	pr_debug("Setting pll_a = %d Hz clk_out = %d Hz\n",
-			mclk, clk_out_rate);
+
+
+	clk_out_rate=mclk=19200000;
+	//clk_out_rate=mclk=24576000;
+
+	PK(2, "rate=%i, Setting pll_a = %d Hz clk_out = %d Hz\n",
+			rate, mclk, clk_out_rate);
 	err = tegra_alt_asoc_utils_set_rate(&machine->audio_clock,
 				rate, mclk, clk_out_rate);
 	if (err < 0) {
@@ -116,8 +121,15 @@ static int tegra_t210ref_dai_init(struct snd_soc_pcm_runtime *rtd,
 	if (idx != -EINVAL) {
 		dai_params =
 			(struct snd_soc_pcm_stream *)card->rtd[idx].dai_link->params;
+
+		snd_soc_dai_set_pll(card->rtd[idx].codec_dai, 0,
+			RT5677_PLL1_S_MCLK, clk_out_rate, 24576000);
+		if (err < 0) {
+			dev_err(card->dev, "codec_dai pll not set\n");
+			return err;
+		}
 		err = snd_soc_dai_set_sysclk(card->rtd[idx].codec_dai,
-			RT5677_SCLK_S_MCLK, clk_out_rate, SND_SOC_CLOCK_IN);
+			RT5677_SCLK_S_PLL1, 24576000, SND_SOC_CLOCK_IN);
 		if (err < 0) {
 			dev_err(card->dev, "codec_dai clock not set\n");
 			return err;
@@ -202,6 +214,7 @@ static int tegra_t210ref_sfc_init(struct snd_soc_pcm_runtime *rtd)
 	in_srate = 48000;
 	out_srate = 8000;
 
+	PK(2, "%p:%s", codec_dai, (codec_dai ? codec_dai->name : ""));
 	err = snd_soc_dai_set_sysclk(codec_dai, 0, out_srate,
 					SND_SOC_CLOCK_OUT);
 	err = snd_soc_dai_set_sysclk(codec_dai, 0, in_srate,
@@ -300,6 +313,7 @@ static int tegra_t210ref_suspend_pre(struct snd_soc_card *card)
 {
 	unsigned int idx;
 
+	PK(2, "");
 	/* DAPM dai link stream work for non pcm links */
 	for (idx = 0; idx < card->num_rtd; idx++) {
 		if (card->rtd[idx].dai_link->params)
@@ -311,24 +325,26 @@ static int tegra_t210ref_suspend_pre(struct snd_soc_card *card)
 
 static int tegra_t210ref_suspend_post(struct snd_soc_card *card)
 {
-	struct tegra_t210ref *machine = snd_soc_card_get_drvdata(card);
+	//struct tegra_t210ref *machine = snd_soc_card_get_drvdata(card);
 
-	if (machine->clock_enabled) {
-		machine->clock_enabled = 0;
-		tegra_alt_asoc_utils_clk_disable(&machine->audio_clock);
-	}
+	PK(2, "");
+	//if (machine->clock_enabled) {
+	//	machine->clock_enabled = 0;
+	//	tegra_alt_asoc_utils_clk_disable(&machine->audio_clock);
+	//}
 
 	return 0;
 }
 
 static int tegra_t210ref_resume_pre(struct snd_soc_card *card)
 {
-	struct tegra_t210ref *machine = snd_soc_card_get_drvdata(card);
+	//struct tegra_t210ref *machine = snd_soc_card_get_drvdata(card);
 
-	if (!machine->clock_enabled) {
-		machine->clock_enabled = 1;
-		tegra_alt_asoc_utils_clk_enable(&machine->audio_clock);
-	}
+	PK(2, "");
+	//if (!machine->clock_enabled) {
+	//	machine->clock_enabled = 1;
+	//	tegra_alt_asoc_utils_clk_enable(&machine->audio_clock);
+	//}
 
 	return 0;
 }

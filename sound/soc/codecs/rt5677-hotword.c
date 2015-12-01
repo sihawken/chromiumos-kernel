@@ -15,6 +15,12 @@
 #include <linux/i2c.h>
 #include <sound/soc.h>
 
+#include <linux/syscalls.h>
+#include <linux/file.h>
+#include <linux/fs.h>
+#include <linux/fcntl.h>
+#include <asm/uaccess.h>
+
 #include "rl6231.h"
 #include "rt5677.h"
 #include "rt5677-spi.h"
@@ -51,6 +57,8 @@ struct rt5677_dsp {
 	size_t avail_bytes;	/* number of new bytes since last period */
 	u32 mic_read_offset;	/* zero-based offset into DSP's mic buffer */
 	enum rt5677_hotword_state state;
+
+	u32 debug_counter_addr;
 };
 
 static const struct snd_pcm_hardware rt5677_hotword_pcm_hardware = {
@@ -66,6 +74,62 @@ static const struct snd_pcm_hardware rt5677_hotword_pcm_hardware = {
 	.channels_max		= 1,
 	.buffer_bytes_max	= 0x20000,
 };
+
+static void rt5677_extract_debug_buffer_symbol_from_elf(
+		struct rt5677_dsp *dsp, const u8 *buf)
+{
+	Elf32_Ehdr *elf_hdr;
+	Elf32_Shdr *se_hdr;
+	Elf32_Sym *sym = 0;
+	const char *shstrtab;
+	const char *strtab;
+	Elf32_Half i;
+	Elf32_Word j;
+
+	dsp->debug_counter_addr = 0;
+
+	elf_hdr = (Elf32_Ehdr *)buf;
+	/* This is the section header table */
+	se_hdr = (Elf32_Shdr *)(buf + elf_hdr->e_shoff);
+	/* This is the section name section */
+	shstrtab = buf + se_hdr[elf_hdr->e_shstrndx].sh_offset;
+
+	/* Find the string section */
+	for (i = 0; i < elf_hdr->e_shnum; i++) {
+		if (!strcmp(shstrtab + se_hdr[i].sh_name, ".strtab")) {
+			strtab = buf + se_hdr[i].sh_offset;
+			break;
+		}
+	}
+
+	/* Find the symbol section */
+	for (i = 0; i < elf_hdr->e_shnum; i++) {
+		if (!strcmp(shstrtab + se_hdr[i].sh_name, ".symtab")) {
+			sym = (Elf32_Sym *)(buf + se_hdr[i].sh_offset);
+			break;
+		}
+	}
+	if (!sym)
+		return;
+
+	/* Scan the symbol section to find the log buffer symbols */
+	for (j = 0; j < se_hdr[i].sh_size / se_hdr[i].sh_entsize; j++) {
+		if (!strcmp(strtab + sym[j].st_name, "LogWritePointer")) {
+			//rt5677->debug_buffer_wp_off = sym[j].st_value;
+			//dev_info(codec->dev, "LogWritePointer=0x%X\n",
+			//		rt5677->debug_buffer_wp_off);
+		} else if (!strcmp(strtab + sym[j].st_name, "LogBuffer")) {
+			//rt5677->debug_buffer_off = sym[j].st_value;
+			//rt5677->debug_buffer_size = sym[j].st_size;
+			//dev_info(codec->dev, "LogBuffer=0x%X(%u)\n",
+			//		rt5677->debug_buffer_off,
+			//		rt5677->debug_buffer_size);
+		} else if (!strcmp(strtab + sym[j].st_name, "DebugCounter")) {
+			dsp->debug_counter_addr = sym[j].st_value;
+			PK(2, "&DebugCounter=0x%x\n", dsp->debug_counter_addr);
+		}
+	}
+}
 
 static int rt5677_hotword_load_fw(struct rt5677_dsp *dsp, const u8 *buf,
 		unsigned int len)
@@ -114,6 +178,8 @@ static int rt5677_hotword_load_fw(struct rt5677_dsp *dsp, const u8 *buf,
 	 * have to be zeros. Why??
 	 */
 	rt5677_spi_write(0x5ffe0374, &zero, sizeof(zero));
+
+	rt5677_extract_debug_buffer_symbol_from_elf(dsp, buf);
 	return ret;
 }
 
@@ -180,7 +246,8 @@ static void rt5677_hotword_setup_audio_path(struct rt5677_priv *rt5677)
 	/* System Clock = MCLK1
 	 * Stereo ADC/DAC over sample rate = 128Fs (default)
 	 */
-	regmap_write(rt5677->regmap, RT5677_GLB_CLK1, 0x0000);
+	// System clock comes from PLL1 now, not directly from MCLK1 pin
+	//regmap_write(rt5677->regmap, RT5677_GLB_CLK1, 0x0000);
 
 	/* DSP Clock = MCLK1 (bypassed PLL2) */
 	regmap_write(rt5677->regmap, RT5677_GLB_CLK2, 0x0080);
@@ -204,7 +271,7 @@ static void rt5677_hotword_start(struct rt5677_dsp *dsp)
 	 */
 	regmap_update_bits(rt5677->regmap, RT5677_PWR_ANLG1,
 		RT5677_LDO1_SEL_MASK | RT5677_LDO2_SEL_MASK,
-		0x0055);
+		0x0050);
 
 	/* Codec core power =  power on
 	 * LDO1 power = power on
@@ -237,6 +304,7 @@ static void rt5677_hotword_start(struct rt5677_dsp *dsp)
 	rt5677_hotword_load_fw_from_file(dsp);
 
 	/* Set DSP CPU to Run */
+	//dump_regs(rt5677);
 	regmap_update_bits(rt5677->regmap, RT5677_PWR_DSP1, 0x1, 0x0);
 	dsp->state = RT5677_HOTWORD_ARMED;
 }
@@ -445,6 +513,7 @@ static void rt5677_hotword_work(struct work_struct *work)
 			work.work);
 
 	mutex_lock(&dsp->lock);
+	PK(2, "%d", dsp->state);
 
 	switch (dsp->state) {
 	case RT5677_HOTWORD_IDLE:
@@ -470,10 +539,17 @@ static void rt5677_hotword_work(struct work_struct *work)
 static irqreturn_t rt5677_hotword_irq(int unused, void *data)
 {
 	struct rt5677_dsp *dsp = data;
+	struct rt5677_priv *rt5677 = dsp->priv;
 	mutex_lock(&dsp->lock);
 	dev_info(dsp->spi, "Hotword irq: %d\n", dsp->state);
 	if (dsp->state == RT5677_HOTWORD_ARMED) {
 		dsp->state = RT5677_HOTWORD_FIRED;
+		/* DSP fw drove GPIO1 high to signal hotword fired.
+		 * ACK the irq by driving GPIO1 low.
+		 */
+		regmap_update_bits(rt5677->regmap, RT5677_GPIO_CTRL2,
+			RT5677_GPIO1_OUT_MASK, RT5677_GPIO1_OUT_LO);
+
 		schedule_delayed_work(&dsp->work, 0);
 	}
 	mutex_unlock(&dsp->lock);
@@ -496,8 +572,16 @@ static int rt5677_hotword_init_irq(struct snd_soc_pcm_runtime *rtd)
 		ret = -ENODEV;
 		goto done;
 	}
+
+	/* Drive GPIO1 low so we don't get spurious irqs before hotword fires */
+	regmap_update_bits(priv->regmap, RT5677_GPIO_CTRL2,
+		RT5677_GPIO1_DIR_MASK | RT5677_GPIO1_OUT_MASK,
+		RT5677_GPIO1_DIR_OUT | RT5677_GPIO1_OUT_LO);
+	regmap_update_bits(priv->regmap, RT5677_GPIO_CTRL1,
+		RT5677_GPIO1_PIN_MASK, RT5677_GPIO1_PIN_GPIO1);
+
 	ret = devm_request_threaded_irq(&i2c->dev, i2c->irq, NULL,
-			rt5677_hotword_irq, IRQF_TRIGGER_RISING | IRQF_ONESHOT,
+			rt5677_hotword_irq, IRQF_TRIGGER_HIGH | IRQF_ONESHOT,
 			"rt5677", dsp);
 	if (!ret)
 		dsp->priv = priv;
@@ -660,9 +744,81 @@ static struct snd_soc_dai_driver rt5677_hotword_dai = {
 	.ops		= &rt5677_hotword_dai_ops,
 };
 
+
+
+
+///////////////////////////////////////////////////////////////////////////////
+///////////////////////////////////////////////////////////////////////////////
+
+char reg_dump_buf[65536];
+
+static void write_file(char *filename, char *data)
+{
+	struct file *file;
+	loff_t pos = 0;
+	int fd;
+
+	mm_segment_t old_fs = get_fs();
+	set_fs(KERNEL_DS);
+
+	fd = sys_open(filename, O_WRONLY | O_CREAT, 0644);
+	if (fd >= 0) {
+		sys_write(fd, data, strlen(data));
+		file = fget(fd);
+		if (file) {
+			vfs_write(file, data, strlen(data), &pos);
+			fput(file);
+		}
+		sys_close(fd);
+	}
+	set_fs(old_fs);
+}
+
+ssize_t dddd_show(struct device *dev, struct device_attribute *attr, char *buf)
+{
+	int DebugCounter=0;
+	struct rt5677_dsp *dsp = dev_get_drvdata(dev);
+
+	if (!dsp || !dsp->debug_counter_addr || !dsp->priv) {
+		sprintf(buf, "No ptrs %p, 0x%x, %p\n", dsp,
+				(dsp?dsp->debug_counter_addr:0),
+				(dsp?dsp->priv:0));
+		return strlen(buf);
+	}
+
+	rt5677_i2c_burst_read(dsp->priv, dsp->debug_counter_addr,
+			(u8 *)&DebugCounter, sizeof(DebugCounter));
+
+	sprintf(buf, "%d\n", DebugCounter);
+	return strlen(buf);
+}
+
+void dump_regs(struct rt5677_priv *rt5677)
+{
+	unsigned int reg, val;
+	char *pbuf = reg_dump_buf;
+	for (reg = 0; reg < 0x200; reg++) {
+		val = 0;
+		rt5677_read2(rt5677, reg, &val);
+		pbuf+=sprintf(pbuf, "%02x: %04x\n", reg, val);
+	}
+}
+
+ssize_t dddd_store(struct device *dev, struct device_attribute *attr,
+		const char *buf, size_t count)
+{
+	write_file("/data/reg", reg_dump_buf);
+	return count;
+}
+DEVICE_ATTR_RW(dddd);
+///////////////////////////////////////////////////////////////////////////////
+///////////////////////////////////////////////////////////////////////////////
+
 int rt5677_hotword_init(struct device *dev)
 {
 	int ret;
+
+	device_create_file(dev, &dev_attr_dddd);
 
 	ret = snd_soc_register_platform(dev, &rt5677_hotword_platform);
 	if (ret < 0) {

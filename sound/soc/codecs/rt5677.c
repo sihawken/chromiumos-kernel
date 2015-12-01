@@ -655,6 +655,33 @@ err:
 	return ret;
 }
 
+int rt5677_i2c_burst_read(struct rt5677_priv *rt5677, u32 addr, u8 *rxbuf,
+		size_t len)
+{
+	int ret = 0;
+	u32 offset = 0, value;
+	while (offset < len) {
+		ret = rt5677_dsp_mode_i2c_read_addr(rt5677, addr + offset,
+				&value);
+		if (ret)
+			break;
+		if (offset + 1 == len) {
+			rxbuf[offset + 0] = (value >> 0);
+		} else if (offset + 2 == len) {
+			rxbuf[offset + 0] = (value >> 0);
+			rxbuf[offset + 1] = (value >> 8);
+		} else if (offset + 3 == len) {
+			rxbuf[offset + 0] = (value >> 0);
+			rxbuf[offset + 1] = (value >> 8);
+			rxbuf[offset + 2] = (value >> 16);
+		} else {
+			*(u32 *)(rxbuf + offset) = value;
+		}
+		offset += 4;
+	}
+	return ret;
+}
+
 /**
  * rt5677_dsp_mode_i2c_write - Write register on DSP mode.
  * rt5677: Private Data.
@@ -932,6 +959,8 @@ static int set_dmic_clk(struct snd_soc_dapm_widget *w,
 	else
 		regmap_update_bits(rt5677->regmap, RT5677_DMIC_CTRL1,
 			RT5677_DMIC_CLK_MASK, idx << RT5677_DMIC_CLK_SFT);
+
+	PK(2, "idx=%d", idx);
 	return idx;
 }
 
@@ -2467,6 +2496,7 @@ static int rt5677_set_pll1_event(struct snd_soc_dapm_widget *w,
 	struct snd_soc_codec *codec = snd_soc_dapm_to_codec(w->dapm);
 	struct rt5677_priv *rt5677 = snd_soc_codec_get_drvdata(codec);
 
+	PK(2, "event=%d", event);
 	switch (event) {
 	case SND_SOC_DAPM_PRE_PMU:
 		regmap_update_bits(rt5677->regmap, RT5677_PLL1_CTRL2, 0x2, 0x2);
@@ -2489,6 +2519,7 @@ static int rt5677_set_pll2_event(struct snd_soc_dapm_widget *w,
 	struct snd_soc_codec *codec = snd_soc_dapm_to_codec(w->dapm);
 	struct rt5677_priv *rt5677 = snd_soc_codec_get_drvdata(codec);
 
+	PK(2, "event=%d");
 	switch (event) {
 	case SND_SOC_DAPM_PRE_PMU:
 		regmap_update_bits(rt5677->regmap, RT5677_PLL2_CTRL2, 0x2, 0x2);
@@ -4289,7 +4320,8 @@ static int rt5677_set_dai_sysclk(struct snd_soc_dai *dai,
 	rt5677->sysclk = freq;
 	rt5677->sysclk_src = clk_id;
 
-	dev_dbg(dai->dev, "Sysclk is %dHz and clock id is %d\n", freq, clk_id);
+	PK(2, "Sysclk is %dHz and clock id is %d\n", freq, clk_id);
+	dump_stack();
 
 	return 0;
 }
@@ -4376,7 +4408,8 @@ static int rt5677_set_dai_pll(struct snd_soc_dai *dai, int pll_id, int source,
 		return ret;
 	}
 
-	dev_dbg(codec->dev, "m_bypass=%d m=%d n=%d k=%d\n",
+	PK(2, "source=%d, in=%u, out=%u, m_bypass=%d m=%d n=%d k=%d\n",
+		source, freq_in, freq_out,
 		pll_code.m_bp, (pll_code.m_bp ? 0 : pll_code.m_code),
 		pll_code.n_code, pll_code.k_code);
 
@@ -4460,6 +4493,7 @@ static int rt5677_set_bias_level(struct snd_soc_codec *codec,
 {
 	struct rt5677_priv *rt5677 = snd_soc_codec_get_drvdata(codec);
 
+	PK(2, "level=%d", level);
 	switch (level) {
 	case SND_SOC_BIAS_ON:
 		break;
@@ -4470,7 +4504,7 @@ static int rt5677_set_bias_level(struct snd_soc_codec *codec,
 
 			regmap_update_bits(rt5677->regmap, RT5677_PWR_ANLG1,
 				RT5677_LDO1_SEL_MASK | RT5677_LDO2_SEL_MASK,
-				0x0055);
+				0x0050);
 			regmap_update_bits(rt5677->regmap,
 				RT5677_PR_BASE + RT5677_BIAS_CUR4,
 				0x0f00, 0x0f00);
@@ -4794,11 +4828,19 @@ static int rt5677_suspend(struct snd_soc_codec *codec)
 	struct rt5677_priv *rt5677 = snd_soc_codec_get_drvdata(codec);
 
 	if (!rt5677->dsp_vad_en) {
+		if (rt5677->pdata.gpio_ctl_volatile) {
+			regmap_read(rt5677->regmap, RT5677_GPIO_CTRL1,
+				&rt5677->gpio_ctrl_regcache[0]);
+			regmap_read(rt5677->regmap, RT5677_GPIO_CTRL2,
+				&rt5677->gpio_ctrl_regcache[1]);
+		}
+
 		regcache_cache_only(rt5677->regmap, true);
 		regcache_mark_dirty(rt5677->regmap);
 
 		gpiod_set_value_cansleep(rt5677->pow_ldo2, 0);
 		gpiod_set_value_cansleep(rt5677->reset_pin, 1);
+
 	}
 
 	return 0;
@@ -4816,6 +4858,13 @@ static int rt5677_resume(struct snd_soc_codec *codec)
 
 		regcache_cache_only(rt5677->regmap, false);
 		regcache_sync(rt5677->regmap);
+
+		if (rt5677->pdata.gpio_ctl_volatile) {
+			regmap_write(rt5677->regmap, RT5677_GPIO_CTRL1,
+				rt5677->gpio_ctrl_regcache[0]);
+			regmap_write(rt5677->regmap, RT5677_GPIO_CTRL2,
+				rt5677->gpio_ctrl_regcache[1]);
+		}
 	}
 
 	/* All private registers are volatile so we have to restore it
@@ -4836,6 +4885,11 @@ static int rt5677_read(void *context, unsigned int reg, unsigned int *val)
 {
 	struct i2c_client *client = context;
 	struct rt5677_priv *rt5677 = i2c_get_clientdata(client);
+
+	//if (reg == RT5677_GPIO_CTRL1 || reg == RT5677_GPIO_CTRL2) {
+	//	PK(2, "MX%02x: %04x", reg, val);
+	//	dump_stack();
+	//}
 
 	if (rt5677->is_dsp_mode) {
 		if (reg > 0xff) {
@@ -4859,6 +4913,8 @@ static int rt5677_write(void *context, unsigned int reg, unsigned int val)
 	struct i2c_client *client = context;
 	struct rt5677_priv *rt5677 = i2c_get_clientdata(client);
 
+	PK(2, "%02x: %04x", reg, val);
+
 	if (rt5677->is_dsp_mode) {
 		if (reg > 0xff) {
 			mutex_lock(&rt5677->dsp_pri_lock);
@@ -4876,6 +4932,26 @@ static int rt5677_write(void *context, unsigned int reg, unsigned int val)
 
 	return 0;
 }
+
+int rt5677_read2(struct rt5677_priv *rt5677, unsigned int reg, unsigned int *val)
+{
+	if (rt5677->is_dsp_mode) {
+		if (reg > 0xff) {
+			mutex_lock(&rt5677->dsp_pri_lock);
+			rt5677_dsp_mode_i2c_write(rt5677, RT5677_PRIV_INDEX,
+				reg & 0xff);
+			rt5677_dsp_mode_i2c_read(rt5677, RT5677_PRIV_DATA, val);
+			mutex_unlock(&rt5677->dsp_pri_lock);
+		} else {
+			rt5677_dsp_mode_i2c_read(rt5677, reg, val);
+		}
+	} else {
+		regmap_read(rt5677->regmap_physical, reg, val);
+	}
+
+	return 0;
+}
+
 
 #define RT5677_STEREO_RATES SNDRV_PCM_RATE_8000_96000
 #define RT5677_FORMATS (SNDRV_PCM_FMTBIT_S16_LE | SNDRV_PCM_FMTBIT_S20_3LE | \

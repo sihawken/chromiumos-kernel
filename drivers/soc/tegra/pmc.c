@@ -1977,6 +1977,7 @@ static int tegra_pmc_suspend(void)
 	if (pmc->pmc_clk1_out_en) {
 		u32 val;
 
+		PK(2, "keep pmc_clk_out on");
 		val = tegra_pmc_readl(PMC_CLK_OUT_CNTRL);
 		val &= ~(PMC_CLK_OUT_CLK1_SRC_SEL_MASK);
 		switch (pmc->pmc_clk1_out_src) {
@@ -2021,6 +2022,7 @@ static void tegra_pmc_resume(void)
 	u32 val;
 
 	if (pmc->pmc_clk1_out_en) {
+		PK(2, "restore pmc_clk_out to CAR");
 		val = tegra_pmc_readl(PMC_CLK_OUT_CNTRL);
 		val &= ~PMC_CLK_OUT_CLK1_SRC_SEL_MASK;
 		val |= PMC_CLK_OUT_CLK1_SRC_SEL_CAR;

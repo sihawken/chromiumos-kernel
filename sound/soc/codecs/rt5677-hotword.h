@@ -12,6 +12,12 @@
 #ifndef __RT5677_HOTWORD_H__
 #define __RT5677_HOTWORD_H__
 
+struct rt5677_priv;
+int rt5677_i2c_burst_read(struct rt5677_priv *rt5677, u32 addr, u8 *rxbuf,
+		size_t len);
+int rt5677_read2(struct rt5677_priv *rt5677, unsigned int reg, unsigned int *val);
+void dump_regs(struct rt5677_priv *rt5677);
+
 #ifdef CONFIG_SND_SOC_RT5677_HOTWORD
 
 int rt5677_hotword_init(struct device *dev);

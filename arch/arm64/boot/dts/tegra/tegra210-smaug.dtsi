@@ -982,6 +982,8 @@
 
 		// Workaround for hissing problem b/24679173
 		realtek,i2s1-pulldown;
+		// DSP fw drives GPIO1 for hotword irq
+		realtek,gpio_ctl_volatile;
 
 		gpio-controller;
 		#gpio-cells = <2>;
