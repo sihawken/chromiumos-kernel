@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1b2b7319_d4f35c0c",
+        "filename": "drivers/gpu/drm/bridge/dw_hdmi.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 599,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2015-12-02T01:17:44Z",
+      "side": 1,
+      "message": "The revert won\u0027t hurt but is terribly non obvious.  Roughly I think what this is doing is the same as:\n\nif (freq \u003d\u003d 44100)\n  return 6272\nelse\n  return (128 * freq / 1000)\n\n...I\u0027d rather just do that since it\u0027s more obvious.  \n\nAlso: can you please test with this same piece of audio equipment with other resolutions so we get other clock rates besides 148.5?\n\nThe reason this helps is that 44100 doesn\u0027t divide by 1000 evenly.  I think I overlooked this originally.  So:\n\n  (128 * 44100 / 1000.)\n  \u003d\u003e 5644.8\n\n...and then we round that down to 5644 and means we don\u0027t get a nice recovery.\n\nI guess we should go through our clock table and:\n* Try to make more exact rates for more numbers now that we know we can use high FVCO.\n* Test these formulas with the actual clocks being made and see if things are exact.\n\nNote that if we pick some other random clocks out of the table, things don\u0027t work so well...  Like 106500000:\n\n  106500000 * (6272) / (128 * 44100.)\n  \u003d\u003e 118333.33333333333\n\nThat particular pixel clock rate will get a better solution with 9408:\n\n  106500000 * (9408) / (128 * 44100.)\n  \u003d\u003e 177500.0\n\nOur bizarre pixel clock of 101052632 will probably match in this table as 101052000 or 101053000.  We\u0027re probably out of luck trying to find something nice there, but if we can add PLL settings to get us exactly 101MHz then we can use 7056:\n\n  101000000 * (7056) / (128 * 44100.)\n  \u003d\u003e 126250.0\n\nMost of the original complexity of the tables was handling that weird 59.9 kHz.",
+      "revId": "baa014544aeeb3621d2a56609bfee554abcfafd2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3b2cb72d_5886a1cc",
+        "filename": "drivers/gpu/drm/bridge/dw_hdmi.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 612,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2015-12-02T01:17:44Z",
+      "side": 1,
+      "message": "Looking at \u003chttps://chromium.googlesource.com/chromiumos/third_party/kernel/+/chromeos-3.14/drivers/gpu/drm/rockchip/dw_hdmi-rockchip.c\u003e, we never make any of these, so they are total no-ops.\n\nFor this to really be right we need to not only have these rates in the table but we also need to actually make the rate that was truly intended by the HDMI spec (which is not necessarily an even number of kHz).",
+      "range": {
+        "startLine": 608,
+        "startChar": 2,
+        "endLine": 612,
+        "endChar": 59
+      },
+      "revId": "baa014544aeeb3621d2a56609bfee554abcfafd2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5b76cb4b_f1a222be",
+        "filename": "drivers/gpu/drm/bridge/dw_hdmi.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 612,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2015-12-02T01:17:44Z",
+      "side": 1,
+      "message": "Looking at \u003chttps://chromium.googlesource.com/chromiumos/third_party/kernel/+/chromeos-3.14/drivers/gpu/drm/rockchip/dw_hdmi-rockchip.c\u003e, we never make any of these, so they are total no-ops.\n\nFor this to really be right we need to not only have these rates in the table but we also need to actually make the rate that was truly intended by the HDMI spec (which is not necessarily an even number of kHz).",
+      "range": {
+        "startLine": 608,
+        "startChar": 2,
+        "endLine": 612,
+        "endChar": 59
+      },
+      "revId": "baa014544aeeb3621d2a56609bfee554abcfafd2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
