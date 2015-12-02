@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "7b62afc1_17659422",
+        "filename": "drivers/gpu/drm/bridge/dw_hdmi.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 599,
+      "author": {
+        "id": 1118006
+      },
+      "writtenOn": "2015-12-02T06:54:59Z",
+      "side": 1,
+      "message": "Yeah, great idea, agree.",
+      "parentUuid": "5bcb2be2_f470daea",
+      "revId": "baa014544aeeb3621d2a56609bfee554abcfafd2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3b2cb72d_5886a1cc",
         "filename": "drivers/gpu/drm/bridge/dw_hdmi.c",
         "patchSetId": 1
@@ -71,6 +89,30 @@
       "writtenOn": "2015-12-02T01:17:44Z",
       "side": 1,
       "message": "Looking at \u003chttps://chromium.googlesource.com/chromiumos/third_party/kernel/+/chromeos-3.14/drivers/gpu/drm/rockchip/dw_hdmi-rockchip.c\u003e, we never make any of these, so they are total no-ops.\n\nFor this to really be right we need to not only have these rates in the table but we also need to actually make the rate that was truly intended by the HDMI spec (which is not necessarily an even number of kHz).",
+      "range": {
+        "startLine": 608,
+        "startChar": 2,
+        "endLine": 612,
+        "endChar": 59
+      },
+      "revId": "baa014544aeeb3621d2a56609bfee554abcfafd2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3b8bd7a4_5d581b7e",
+        "filename": "drivers/gpu/drm/bridge/dw_hdmi.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 612,
+      "author": {
+        "id": 1118006
+      },
+      "writtenOn": "2015-12-02T06:54:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3b2cb72d_5886a1cc",
       "range": {
         "startLine": 608,
         "startChar": 2,
