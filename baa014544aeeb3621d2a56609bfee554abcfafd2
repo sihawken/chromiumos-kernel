@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "5bcb2be2_f470daea",
+        "filename": "drivers/gpu/drm/bridge/dw_hdmi.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 599,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2015-12-02T03:01:06Z",
+      "side": 1,
+      "message": "Here\u0027s a bit of test code in python:\n\ndef DIV_ROUND_UP(x, y): return (x + y - 1) / y\nfreq \u003d 44100\nmin_n \u003d DIV_ROUND_UP((128 * freq), 1500)\nmax_n \u003d (128 * freq) / 300\nideal_n \u003d (128 * freq) / 1000\ntmds_real \u003d 101052632\nbest \u003d 0xffffffff\n# System gives us kHz\ntmds \u003d (tmds_real // 1000) * 1000\nfor n in xrange(min_n, max_n + 1):\n  cts \u003d tmds * n / (128 * freq)\n  diff \u003d tmds * n - cts * (128 * freq)\n  if (diff \u003c best) or \\\n     (diff \u003d\u003d best and \n      abs(n - ideal_n) \u003c abs(best_n - ideal_n)):\n    best \u003d diff\n    best_n \u003d n\n# Want a number that\u0027s close to an integer here\nprint best_n, tmds_real * (best_n) / (128. * freq)\n\nNote that it won\u0027t work terribly well in any case where \"tmds\" and \"tmds_real\" aren\u0027t the same (we could either make our clocks actually all even kHz or we could use clk_get_rate or something).  ...but otherwise it should work well.  ...we could add a table for \"standard\" rates and then just do the \"exhaustive\" search over ~10000 numbers if we don\u0027t get a table match.",
+      "parentUuid": "1b2b7319_d4f35c0c",
+      "revId": "baa014544aeeb3621d2a56609bfee554abcfafd2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3b2cb72d_5886a1cc",
         "filename": "drivers/gpu/drm/bridge/dw_hdmi.c",
         "patchSetId": 1
