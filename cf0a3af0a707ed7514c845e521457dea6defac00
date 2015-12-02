@@ -94,6 +94,30 @@
       "revId": "cf0a3af0a707ed7514c845e521457dea6defac00",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fba69f26_5a8da9e1",
+        "filename": "lib/rhashtable.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 926,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2015-12-02T21:35:08Z",
+      "side": 1,
+      "message": "Right, there is no ordering guarantee, but the whole code is wonky and they end up removing the flag altogether. I guess they require that nobody inserts/deletes element concurrently with destroying the table (which is reasonable request IMO).",
+      "parentUuid": "5ba24b12_8325ec8a",
+      "range": {
+        "startLine": 924,
+        "startChar": 0,
+        "endLine": 926,
+        "endChar": 0
+      },
+      "revId": "cf0a3af0a707ed7514c845e521457dea6defac00",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
