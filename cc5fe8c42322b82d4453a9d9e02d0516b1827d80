@@ -46,6 +46,30 @@
       "revId": "cc5fe8c42322b82d4453a9d9e02d0516b1827d80",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "800e1027_f733a034",
+        "filename": "drivers/input/touchscreen/elants_i2c.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1378,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2015-12-03T17:44:27Z",
+      "side": 1,
+      "message": "I do not believe we can afford to keep the touchscreen at full power in S3 state.\n\nSo you are saying that after sending the \"0x54, 0x50, 0x00, 0x01\" command the controller does not process touches at all and thus can not wake up the system, correct? Does the touch controller have another mode with reduced power consumption that still allows waking up from touch? For example, I see that your touchpad modules have separate power control register and sleep command.",
+      "parentUuid": "1b59b3e9_24b952ed",
+      "range": {
+        "startLine": 1376,
+        "startChar": 0,
+        "endLine": 1378,
+        "endChar": 2
+      },
+      "revId": "cc5fe8c42322b82d4453a9d9e02d0516b1827d80",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
