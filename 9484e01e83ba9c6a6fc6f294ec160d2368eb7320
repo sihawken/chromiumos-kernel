@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "40933818_fc9a802e",
+        "filename": "drivers/gpu/drm/bridge/dw_hdmi.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2015-12-06T05:44:39Z",
+      "side": 1,
+      "message": "Add a small comment about this saying that HDMI spec has special cases for these but we don\u0027t understand why.",
+      "revId": "9484e01e83ba9c6a6fc6f294ec160d2368eb7320",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
