@@ -1,0 +1,174 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e027ccf2_ea036750",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 10
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2015-12-07T01:16:08Z",
+      "side": 1,
+      "message": "\"supports symmetry\", or \"has support for symmetry\"",
+      "revId": "973e477f5c3899cf571cd4c8c87c1d4d682b7b83",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a02154e4_a8e21bf2",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 10
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2015-12-07T01:16:08Z",
+      "side": 1,
+      "message": "define \"our\"",
+      "revId": "973e477f5c3899cf571cd4c8c87c1d4d682b7b83",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "20156484_a4e242f2",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 10
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2015-12-07T01:16:08Z",
+      "side": 1,
+      "message": "s/later/second/",
+      "revId": "973e477f5c3899cf571cd4c8c87c1d4d682b7b83",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e027ccf2_ca002347",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 10
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2015-12-07T01:16:08Z",
+      "side": 1,
+      "message": "refers // which used to be skipped",
+      "revId": "973e477f5c3899cf571cd4c8c87c1d4d682b7b83",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a0087464_30a7a882",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 10
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2015-12-07T01:16:08Z",
+      "side": 1,
+      "message": "creates a dpcm_set_rumtime_symmetric function to apply it.",
+      "revId": "973e477f5c3899cf571cd4c8c87c1d4d682b7b83",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a02154e4_68f943a8",
+        "filename": "sound/soc/soc-pcm.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 1590,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2015-12-07T01:16:08Z",
+      "side": 1,
+      "message": "Empty line before this",
+      "revId": "973e477f5c3899cf571cd4c8c87c1d4d682b7b83",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "20672434_94066462",
+        "filename": "sound/soc/soc-pcm.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 1592,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2015-12-07T01:16:08Z",
+      "side": 1,
+      "message": "\u003c 0, same for below",
+      "revId": "973e477f5c3899cf571cd4c8c87c1d4d682b7b83",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "20156484_44feee91",
+        "filename": "sound/soc/soc-pcm.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 1602,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2015-12-07T01:16:08Z",
+      "side": 1,
+      "message": "no need to assign to zero",
+      "revId": "973e477f5c3899cf571cd4c8c87c1d4d682b7b83",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "20fc847c_2cef53e3",
+        "filename": "sound/soc/soc-pcm.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 1623,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2015-12-07T01:16:08Z",
+      "side": 1,
+      "message": "Empty line before this",
+      "revId": "973e477f5c3899cf571cd4c8c87c1d4d682b7b83",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "00f7809a_6bf941a8",
+        "filename": "sound/soc/soc-pcm.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 1656,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2015-12-07T01:16:08Z",
+      "side": 1,
+      "message": "set runtime symmetric?",
+      "revId": "973e477f5c3899cf571cd4c8c87c1d4d682b7b83",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
