@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "80d9b040_c56a0e34",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_vop.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1270,
+      "author": {
+        "id": 1001880
+      },
+      "writtenOn": "2015-12-07T23:17:20Z",
+      "side": 1,
+      "message": "Use what the rate will be (clk_round_rate?).",
+      "range": {
+        "startLine": 1270,
+        "startChar": 21,
+        "endLine": 1270,
+        "endChar": 33
+      },
+      "revId": "4f7511969dea5a380aeed31e8e23fc9b17e8504b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "80b290f4_3d5d972a",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_vop.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1347,
+      "author": {
+        "id": 1001880
+      },
+      "writtenOn": "2015-12-07T23:17:20Z",
+      "side": 1,
+      "message": "We need to handle errors if errors are ever handled properly for this function.",
+      "range": {
+        "startLine": 1347,
+        "startChar": 9,
+        "endLine": 1347,
+        "endChar": 12
+      },
+      "revId": "4f7511969dea5a380aeed31e8e23fc9b17e8504b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
