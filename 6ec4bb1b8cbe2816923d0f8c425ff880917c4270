@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "20fc847c_2cce333a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-12-07T23:52:06Z",
+      "side": 1,
+      "message": "Perhaps:\n\ndmc_notify() configures a VOP LINE_FLAG interrupt to fire when the last line of pixels has been displayed on screen based on the current vop-\u003ecrtc.hwmode, and then synchronously waits for this interrupt.\n\nDuring mode_set, the drm crtc helper first calls the vop_crtc_mode_set(), and only updates vop-\u003ecrtc.hwmode after it returns.  However, it is vop_crtc_mode_set() that actually changes the pixel clock.\n\nThus, there is a short window in time where vop-\u003ecrtc.hwmode does not match the actual hardware mode - it still has old mode parameters, but the vop is actually scanning out using a new mode and clock.\n\nIf we call dmc_notify() during this time, it may configure a LINE_FLAG interrupt that will never fire. \n\nIn fact, this is exactly what happens when we transition from a mode where vblank *was* long enough to do DMC, to a mode where DMC must be disabled.\n\nFix this by disabling DMC earlier in vop_crtc_mode_set(), before changing the pixel clock, to ensure vop-\u003ecrtc.hwmode still accurately reflects the real hw mode.",
+      "range": {
+        "startLine": 10,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 30
+      },
+      "revId": "6ec4bb1b8cbe2816923d0f8c425ff880917c4270",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
