@@ -1,0 +1,188 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "20672434_f4a4f877",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 11
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1124569
+      },
+      "writtenOn": "2015-12-07T06:48:37Z",
+      "side": 1,
+      "message": "Make symmetry possible for DPCM",
+      "range": {
+        "startLine": 7,
+        "startChar": 23,
+        "endLine": 7,
+        "endChar": 63
+      },
+      "revId": "e12119e4d537aa4e622770e2a638a022f91a621e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a0087464_301e88f0",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 11
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1124569
+      },
+      "writtenOn": "2015-12-07T06:48:37Z",
+      "side": 1,
+      "message": "Just replace by \"DPCM does not support symmetry attribute\"",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 18
+      },
+      "revId": "e12119e4d537aa4e622770e2a638a022f91a621e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "606d9c10_762470a2",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 11
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1124569
+      },
+      "writtenOn": "2015-12-07T06:48:37Z",
+      "side": 1,
+      "message": "Just replace by \"Therefore\" and put in last paragraph.",
+      "range": {
+        "startLine": 14,
+        "startChar": 0,
+        "endLine": 15,
+        "endChar": 24
+      },
+      "revId": "e12119e4d537aa4e622770e2a638a022f91a621e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a0087464_900e54bb",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 11
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1124569
+      },
+      "writtenOn": "2015-12-07T06:48:37Z",
+      "side": 1,
+      "message": "This patch adds soc_pcm_apply_symmetry() for FE, BE, and codec DAIs in DPCM path that was skipped in soc_pcm_open().",
+      "range": {
+        "startLine": 19,
+        "startChar": 0,
+        "endLine": 20,
+        "endChar": 62
+      },
+      "revId": "e12119e4d537aa4e622770e2a638a022f91a621e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c02ac8be_a9005de0",
+        "filename": "sound/soc/soc-pcm.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 1579,
+      "author": {
+        "id": 1124569
+      },
+      "writtenOn": "2015-12-07T06:48:37Z",
+      "side": 1,
+      "message": "\"dpcm_apply_symmetry\" may be better.",
+      "range": {
+        "startLine": 1579,
+        "startChar": 11,
+        "endLine": 1579,
+        "endChar": 37
+      },
+      "revId": "e12119e4d537aa4e622770e2a638a022f91a621e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "20156484_e45f1a4c",
+        "filename": "sound/soc/soc-pcm.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 1611,
+      "author": {
+        "id": 1124569
+      },
+      "writtenOn": "2015-12-07T06:48:37Z",
+      "side": 1,
+      "message": "\u003c",
+      "range": {
+        "startLine": 1611,
+        "startChar": 11,
+        "endLine": 1611,
+        "endChar": 13
+      },
+      "revId": "e12119e4d537aa4e622770e2a638a022f91a621e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a02154e4_e809b343",
+        "filename": "sound/soc/soc-pcm.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 1656,
+      "author": {
+        "id": 1124569
+      },
+      "writtenOn": "2015-12-07T06:48:37Z",
+      "side": 1,
+      "message": "\"dpcm_apply_symmetry\" may be better.",
+      "range": {
+        "startLine": 1656,
+        "startChar": 7,
+        "endLine": 1656,
+        "endChar": 33
+      },
+      "revId": "e12119e4d537aa4e622770e2a638a022f91a621e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "802450f4_e70a82fe",
+        "filename": "sound/soc/soc-pcm.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 1658,
+      "author": {
+        "id": 1124569
+      },
+      "writtenOn": "2015-12-07T06:48:37Z",
+      "side": 1,
+      "message": "apply dpcm symmetry",
+      "range": {
+        "startLine": 1658,
+        "startChar": 36,
+        "endLine": 1658,
+        "endChar": 57
+      },
+      "revId": "e12119e4d537aa4e622770e2a638a022f91a621e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
