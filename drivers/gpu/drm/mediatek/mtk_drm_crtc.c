@@ -54,6 +54,7 @@ struct mtk_drm_crtc {
 	struct drm_pending_vblank_event	*event;
 	struct completion		completion;
 	bool				enabled;
+	bool				cursor_disabled;
 
 	bool				cmdq_set;
 	bool				cmdq_busy;
@@ -263,8 +264,10 @@ void mtk_crtc_plane_config(struct mtk_drm_plane *plane,
 
 	ovl = mtk_crtc->ddp_comp[0];
 
-	if (!state->pending_enable)
+	if (!state->pending_enable) {
 		mtk_ddp_comp_layer_off(ovl, plane->idx, mtk_crtc->cmdq_handle);
+		mtk_crtc->cursor_disabled = true;
+	}
 
 	mtk_ddp_comp_layer_config(ovl, plane->idx, state, mtk_crtc->cmdq_handle);
 
@@ -305,6 +308,8 @@ static int ddp_cmdq_cb(void *data)
 		mtk_drm_crtc_finish_page_flip(mtk_crtc);
 		mtk_crtc->pending_needs_vblank = false;
 	}
+	if (mtk_crtc->cursor_disabled)
+		mtk_crtc->cursor_disabled = false;
 
 	return 0;
 }
@@ -385,26 +390,23 @@ static void mtk_drm_crtc_atomic_begin(struct drm_crtc *crtc,
 void mtk_drm_crtc_commit(struct drm_crtc *crtc)
 {
 	struct mtk_drm_crtc *mtk_crtc = to_mtk_crtc(crtc);
+	struct cmdq_rec *handle = mtk_crtc->cmdq_flush;
 
-	if (mtk_crtc->enabled && !mtk_crtc->cmdq_busy) {
-		struct cmdq_rec *handle = mtk_crtc->cmdq_flush;
-
-		mtk_crtc->cmdq_flush = NULL;
-		mtk_crtc->cmdq_wait = false;
-		if (mtk_crtc->cmdq_set == true) {
-			mtk_crtc->cmdq_set = false;
-			mtk_crtc->cmdq_busy = true;
-			reinit_completion(&mtk_crtc->completion);
-			cmdq_rec_flush_async_callback(
-				handle, ddp_cmdq_cb, crtc, NULL, NULL);
-			cmdq_rec_destroy(handle);
-		} else {
-			mtk_crtc->cmdq_busy = true;
-			reinit_completion(&mtk_crtc->completion);
-			cmdq_rec_flush_async_callback(
-				handle, ddp_cmdq_cb, crtc, NULL, NULL);
-			cmdq_rec_destroy(handle);
-		}
+	mtk_crtc->cmdq_flush = NULL;
+	mtk_crtc->cmdq_wait = false;
+	if (mtk_crtc->cmdq_set == true) {
+		mtk_crtc->cmdq_set = false;
+		mtk_crtc->cmdq_busy = true;
+		reinit_completion(&mtk_crtc->completion);
+		cmdq_rec_flush_async_callback(
+			handle, ddp_cmdq_cb, crtc, NULL, NULL);
+		cmdq_rec_destroy(handle);
+	} else {
+		mtk_crtc->cmdq_busy = true;
+		reinit_completion(&mtk_crtc->completion);
+		cmdq_rec_flush_async_callback(
+			handle, ddp_cmdq_cb, crtc, NULL, NULL);
+		cmdq_rec_destroy(handle);
 	}
 }
 
@@ -415,7 +417,10 @@ void mtk_drm_crtc_check_flush(struct drm_crtc *crtc)
 	if (mtk_crtc->do_flush && mtk_crtc->enabled) {
 		if (mtk_crtc->event)
 			mtk_crtc->pending_needs_vblank = true;
-		mtk_drm_crtc_commit(crtc);
+		if (!mtk_crtc->cmdq_busy)
+			mtk_drm_crtc_commit(crtc);
+		else if (mtk_crtc->cursor_disabled)
+			mtk_drm_crtc_commit(crtc);
 		mtk_crtc->do_flush = false;
 	}
 }
