@@ -94,6 +94,30 @@
       "revId": "15e4520aafbd4d9591f425ad6c6cbd4c2fdfb095",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c012c8d7_49980136",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-12-08T18:48:17Z",
+      "side": 1,
+      "message": "\u003e Why is the SDIO host device suspending before the BT device suspend has completed?\n\nI don\u0027t get this either.  The SDIO bus and its devices should be suspended before the host-controller is suspended.  Chaotian, what exactly are you observing running after the host-controller suspends?",
+      "parentUuid": "00f7809a_2b89f9a0",
+      "range": {
+        "startLine": 11,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 33
+      },
+      "revId": "15e4520aafbd4d9591f425ad6c6cbd4c2fdfb095",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
