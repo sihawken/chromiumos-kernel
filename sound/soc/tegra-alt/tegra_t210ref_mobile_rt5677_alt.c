@@ -50,13 +50,20 @@
 #define GPIO_INT_MIC_EN BIT(2)
 #define GPIO_EXT_MIC_EN BIT(3)
 #define GPIO_HP_DET     BIT(4)
+/* RT5677_MCLK is the frequency received by rt5677 MCLK1 pin. */
+#define RT5677_MCLK	19200000
+/* RT5677_SYSCLK is the frequency of the System clock in rt5677 used for
+ * DACs/ADCs/DMICs. PLL1 converts 19200000 to 24576000.
+ */
+#define RT5677_SYSCLK	24576000
 
 struct tegra_t210ref {
 	struct tegra_asoc_platform_data *pdata;
 	struct tegra_asoc_audio_clock_info audio_clock;
 	unsigned int num_codec_links;
 	int gpio_requested;
-	int clock_enabled;
+	bool clock_enabled;
+	bool hotword_stream_active;
 	struct snd_soc_jack jack;
 	struct sysedp_consumer *sysedpc;
 	const char *edp_name;
@@ -80,27 +87,18 @@ static int tegra_t210ref_dai_init(struct snd_soc_pcm_runtime *rtd,
 	unsigned int idx, mclk, clk_out_rate;
 	int err, tdm_mask;
 
-	switch (rate) {
-	case 11025:
-	case 22050:
-	case 44100:
-	case 88200:
-	case 176000:
-		clk_out_rate = 11289600 * 2; /* Codec rate */
-		mclk = 11289600 * 2; /* PLL_A rate */
-		break;
-	case 8000:
-	case 16000:
-	case 32000:
-	case 48000:
-	case 64000:
-	case 96000:
-	case 192000:
-	default:
-		clk_out_rate = 12288000 * 2;
-		mclk = 12288000 * 2;
-		break;
-	}
+	/* A constant frequency is used to avoid switching MCLK while the
+	 * rt5677 DSP fw is running for hotwording. The DSP expects a fixed
+	 * 16KHz mono stream from a DMIC. This also avoids MCLK clock frequeny
+	 * change at suspend/resume since tegra can output only a limited number
+	 * of frequencies during suspend. e.g. 19.2MHz is supported, but not
+	 * 24.576MHz.
+	 *
+	 * RT5677 ASRC function ensures the constant MCLK works with various
+	 * BCLK/LRCK frequencies on I2S1/2/3.
+	 */
+	clk_out_rate = RT5677_MCLK;
+	mclk = RT5677_MCLK;
 
 	pr_debug("Setting pll_a = %d Hz clk_out = %d Hz\n",
 			mclk, clk_out_rate);
@@ -116,8 +114,15 @@ static int tegra_t210ref_dai_init(struct snd_soc_pcm_runtime *rtd,
 	if (idx != -EINVAL) {
 		dai_params =
 			(struct snd_soc_pcm_stream *)card->rtd[idx].dai_link->params;
+
+		err = snd_soc_dai_set_pll(card->rtd[idx].codec_dai, 0,
+			RT5677_PLL1_S_MCLK, clk_out_rate, RT5677_SYSCLK);
+		if (err < 0) {
+			dev_err(card->dev, "codec_dai pll not set\n");
+			return err;
+		}
 		err = snd_soc_dai_set_sysclk(card->rtd[idx].codec_dai,
-			RT5677_SCLK_S_MCLK, clk_out_rate, SND_SOC_CLOCK_IN);
+			RT5677_SCLK_S_PLL1, RT5677_SYSCLK, SND_SOC_CLOCK_IN);
 		if (err < 0) {
 			dev_err(card->dev, "codec_dai clock not set\n");
 			return err;
@@ -313,8 +318,8 @@ static int tegra_t210ref_suspend_post(struct snd_soc_card *card)
 {
 	struct tegra_t210ref *machine = snd_soc_card_get_drvdata(card);
 
-	if (machine->clock_enabled) {
-		machine->clock_enabled = 0;
+	if (!machine->hotword_stream_active && machine->clock_enabled) {
+		machine->clock_enabled = false;
 		tegra_alt_asoc_utils_clk_disable(&machine->audio_clock);
 	}
 
@@ -326,7 +331,7 @@ static int tegra_t210ref_resume_pre(struct snd_soc_card *card)
 	struct tegra_t210ref *machine = snd_soc_card_get_drvdata(card);
 
 	if (!machine->clock_enabled) {
-		machine->clock_enabled = 1;
+		machine->clock_enabled = true;
 		tegra_alt_asoc_utils_clk_enable(&machine->audio_clock);
 	}
 
@@ -369,6 +374,20 @@ static int tegra_rt5677_hotword_init(struct snd_soc_pcm_runtime *runtime)
 {
 	struct snd_soc_card *card = runtime->card;
 	struct snd_soc_codec *codec = runtime->codec;
+	int ret;
+
+	ret = snd_soc_dai_set_pll(runtime->codec_dai, 0,
+		RT5677_PLL1_S_MCLK, RT5677_MCLK, RT5677_SYSCLK);
+	if (ret < 0) {
+		dev_err(card->dev, "codec_dai pll not set\n");
+		return ret;
+	}
+	ret = snd_soc_dai_set_sysclk(runtime->codec_dai,
+		RT5677_SCLK_S_PLL1, RT5677_SYSCLK, SND_SOC_CLOCK_IN);
+	if (ret < 0) {
+		dev_err(card->dev, "codec_dai clock not set\n");
+		return ret;
+	}
 
 	snd_soc_dapm_ignore_suspend(&card->dapm, "Int Mic");
 	snd_soc_dapm_ignore_suspend(&codec->dapm, "DSP Buffer");
@@ -380,6 +399,30 @@ static const struct snd_kcontrol_new tegra_t210ref_controls[] = {
 	SOC_DAPM_PIN_SWITCH("Headphone Jack"),
 	SOC_DAPM_PIN_SWITCH("Mic Jack"),
 	SOC_DAPM_PIN_SWITCH("Int Mic"),
+};
+
+static int tegra_rt5677_hotword_startup(struct snd_pcm_substream *substream)
+{
+	struct snd_soc_pcm_runtime *rtd = substream->private_data;
+	struct snd_soc_card *card = rtd->card;
+	struct tegra_t210ref *machine = snd_soc_card_get_drvdata(card);
+
+	machine->hotword_stream_active = true;
+	return 0;
+}
+
+static void tegra_rt5677_hotword_shutdown(struct snd_pcm_substream *substream)
+{
+	struct snd_soc_pcm_runtime *rtd = substream->private_data;
+	struct snd_soc_card *card = rtd->card;
+	struct tegra_t210ref *machine = snd_soc_card_get_drvdata(card);
+
+	machine->hotword_stream_active = false;
+}
+
+static struct snd_soc_ops tegra_rt5677_hotword_ops = {
+	.startup = tegra_rt5677_hotword_startup,
+	.shutdown = tegra_rt5677_hotword_shutdown,
 };
 
 static struct snd_soc_card snd_soc_tegra_t210ref = {
@@ -429,6 +472,7 @@ static struct snd_soc_dai_link tegra_rt5677_dai[] = {
 		.platform_name = "spi32766.0",
 		.ignore_suspend = 1,
 		.init = tegra_rt5677_hotword_init,
+		.ops = &tegra_rt5677_hotword_ops,
 	},
 };
 
@@ -436,7 +480,7 @@ static int tegra_t210ref_set_mclk(struct tegra_t210ref *machine, struct device *
 {
 	int err;
 	int rate = 48000;
-	int clk_out_rate = rate * 512; /* Codec rate */
+	int clk_out_rate = RT5677_MCLK; /* Codec rate */
 	int mclk = clk_out_rate; /* PLL_A rate */
 
 	pr_debug("Setting pll_a = %d Hz clk_out = %d Hz\n",
@@ -593,6 +637,7 @@ static int tegra_t210ref_driver_probe(struct platform_device *pdev)
 					card);
 	if (ret)
 		goto err_alloc_dai_link;
+	machine->clock_enabled = true;
 
 	ret = tegra_t210ref_set_mclk(machine, &pdev->dev);
 	if (ret)
