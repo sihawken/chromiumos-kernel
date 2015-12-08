@@ -22,6 +22,30 @@
       "revId": "24754398f0493839b4e96762f61e8ede8221fa33",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c0e3a848_21aeaea8",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1103939
+      },
+      "writtenOn": "2015-12-08T21:19:41Z",
+      "side": 1,
+      "message": "Correct. Tried to bring in only minimal set of patches.",
+      "parentUuid": "8041b0d9_1f0b2305",
+      "range": {
+        "startLine": 24,
+        "startChar": 11,
+        "endLine": 24,
+        "endChar": 69
+      },
+      "revId": "24754398f0493839b4e96762f61e8ede8221fa33",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
