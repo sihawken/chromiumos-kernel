@@ -14,6 +14,7 @@
 #include <linux/regmap.h>
 #include <linux/i2c.h>
 #include <sound/soc.h>
+#include <linux/wakelock.h>
 
 #include "rl6231.h"
 #include "rt5677.h"
@@ -51,6 +52,7 @@ struct rt5677_dsp {
 	size_t avail_bytes;	/* number of new bytes since last period */
 	u32 mic_read_offset;	/* zero-based offset into DSP's mic buffer */
 	enum rt5677_hotword_state state;
+	struct wake_lock wake_lock;
 };
 
 static const struct snd_pcm_hardware rt5677_hotword_pcm_hardware = {
@@ -258,6 +260,7 @@ static void rt5677_hotword_stop(struct rt5677_dsp *dsp)
 	rt5677->is_dsp_mode = false;
 	regmap_write(rt5677->regmap, RT5677_PWR_DSP1, 0x0001);
 	dsp->state = RT5677_HOTWORD_IDLE;
+	wake_unlock(&dsp->wake_lock);
 }
 
 static int rt5677_hotword_mic_write_offset(u32 *mic_write_offset)
@@ -510,6 +513,7 @@ static irqreturn_t rt5677_hotword_irq(int unused, void *data)
 			goto done;
 		}
 		dsp->state = RT5677_HOTWORD_FIRED;
+		wake_lock(&dsp->wake_lock);
 		schedule_delayed_work(&dsp->work, 0);
 	}
 done:
@@ -663,13 +667,23 @@ static int rt5677_hotword_pcm_probe(struct snd_soc_platform *platform)
 	dsp->spi = platform->dev;
 	mutex_init(&dsp->lock);
 	INIT_DELAYED_WORK(&dsp->work, rt5677_hotword_work);
+	wake_lock_init(&dsp->wake_lock, WAKE_LOCK_SUSPEND, "rt5677_hotword");
 
 	snd_soc_platform_set_drvdata(platform, dsp);
 	return 0;
 }
 
+static int rt5677_hotword_pcm_remove(struct snd_soc_platform *platform)
+{
+	struct rt5677_dsp *dsp = snd_soc_platform_get_drvdata(platform);
+
+	wake_lock_destroy(&dsp->wake_lock);
+	return 0;
+}
+
 static struct snd_soc_platform_driver rt5677_hotword_platform = {
 	.probe		= rt5677_hotword_pcm_probe,
+	.remove		= rt5677_hotword_pcm_remove,
 	.ops		= &rt5677_hotword_pcm_ops,
 };
 
