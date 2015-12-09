@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "65984e34_1e940d24",
+        "filename": "drivers/input/touchscreen/elants_i2c.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1365,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2015-12-09T17:12:41Z",
+      "side": 1,
+      "message": "Please indent with one more tab to be on the same level as the \"ts-\u003ewake_irq_enabled\" statement.",
+      "range": {
+        "startLine": 1362,
+        "startChar": 0,
+        "endLine": 1365,
+        "endChar": 4
+      },
+      "revId": "8e4c6de897375c2e440cf4ebc08fbe9ec35abb1d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
