@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6553ee27_4c8d33aa",
+        "filename": "sound/soc/codecs/rt5677-hotword.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1114964
+      },
+      "writtenOn": "2015-12-09T22:19:02Z",
+      "side": 1,
+      "message": "Is this code Android specific? Should it be guarded by some CONFIG_ define?",
+      "revId": "5d4f47c8ec4d8edea8e502dac82102b1a5f10b7d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
