@@ -142,6 +142,30 @@
       "revId": "15e4520aafbd4d9591f425ad6c6cbd4c2fdfb095",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "40efb832_c36f0a98",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-12-09T02:28:09Z",
+      "side": 1,
+      "message": "\u003e The host controller suspend will disable the source clock and HCLK of the host, which result in access any host register will get the same value(the value is the last access register value before host controller suspend).\n\nMy question is why something is trying to access the host-controller registers after it has suspended and what that something is.  Nothing should be touching the host-controller after it has suspended.  It\u0027s perfectly reasonable for the host-controller\u0027s suspend() callback to disable the clock (in fact, nearly all host-controller drivers do just that).",
+      "parentUuid": "c00c88f0_f9a637d1",
+      "range": {
+        "startLine": 11,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 33
+      },
+      "revId": "15e4520aafbd4d9591f425ad6c6cbd4c2fdfb095",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
