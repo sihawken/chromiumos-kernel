@@ -45,6 +45,7 @@
 #include "gk20a.h"
 #include <core/gpuobj.h>
 #include <core/device.h>
+#include <nouveau_platform.h>
 #include <subdev/fb.h>
 #include <subdev/mc.h>
 #include <linux/firmware.h>
@@ -2013,9 +2014,11 @@ static int gm20b_init_pmu_setup_hw1(struct nvkm_pmu *ppmu,
 	struct gm20b_acr *acr = &pmu->acr;
 	int err, i;
 	struct pmu_cmdline_args_v1 args;
+	struct nouveau_platform_device *plat;
 
 	/* TODO remove this when perfmon is used for pstate/dvfs scaling */
 	pmu->perfmon_sampling_enabled = false;
+	plat = nv_device_to_platform(nv_device(ppmu));
 
 	for (i = 0; i < pmu->mutex_cnt; i++)
 		pmu->mutex[i].index = i;
@@ -2086,7 +2089,7 @@ static int gm20b_init_pmu_setup_hw1(struct nvkm_pmu *ppmu,
 	nv_wr32(ppmu, 0x0010ae00 + 4 * (GK20A_PMU_DMAIDX_PHYS_SYS_NCOH),
 			0x4 | 0x2);
 
-	args.cpu_freq_hz = 0;
+	args.cpu_freq_hz = clk_get_rate(plat->gpu->clk_pwr);
 	args.secure_mode = 1;
 	args.falc_trace_size = GK20A_PMU_TRACE_BUFSIZE;
 	args.falc_trace_dma_base = ((u32)pmu->trace_buf.vma.offset) >> 8;
