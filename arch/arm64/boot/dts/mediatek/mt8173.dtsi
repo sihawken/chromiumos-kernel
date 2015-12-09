@@ -448,7 +448,7 @@
 			interrupts = <GIC_SPI 166 IRQ_TYPE_LEVEL_HIGH>;
 			clocks = <&topckgen CLK_TOP_SCP_SEL>;
 			clock-names = "main";
-			iommus = <&iommu M4U_LARB3_ID M4U_PORT_VENC_RCPU>;
+			iommus = <&iommu M4U_PORT_VENC_RCPU>;
 		};
 
 		sysirq: intpol-controller@10200620 {
@@ -870,11 +870,11 @@
 				      "mdp_mutex_clk";
 			power-domains = <&scpsys MT8173_POWER_DOMAIN_MM>;
 			larb = <&larb0 &larb4>;
-			iommus = <&iommu M4U_LARB0_ID M4U_PORT_MDP_RDMA0>,
-				 <&iommu M4U_LARB0_ID M4U_PORT_MDP_WDMA>,
-				 <&iommu M4U_LARB0_ID M4U_PORT_MDP_WROT0>,
-				 <&iommu M4U_LARB4_ID M4U_PORT_MDP_RDMA1>,
-				 <&iommu M4U_LARB4_ID M4U_PORT_MDP_WROT1>;
+			iommus = <&iommu M4U_PORT_MDP_RDMA0>,
+				 <&iommu M4U_PORT_MDP_WDMA>,
+				 <&iommu M4U_PORT_MDP_WROT0>,
+				 <&iommu M4U_PORT_MDP_RDMA1>,
+				 <&iommu M4U_PORT_MDP_WROT1>;
 			vpu = <&vpu>;
 		};
 
@@ -885,8 +885,8 @@
 			#clock-cells = <1>;
 
 			/* FIXME - remove iommus here */
-			iommus = <&iommu M4U_LARB0_ID M4U_PORT_DISP_OVL0>,
-				 <&iommu M4U_LARB4_ID M4U_PORT_DISP_OVL1>;
+			iommus = <&iommu M4U_PORT_DISP_OVL0>,
+				 <&iommu M4U_PORT_DISP_OVL1>;
 			/* Use gce to set display registers */
 			gce = <&gce>;
 		};
@@ -896,7 +896,7 @@
 			reg = <0 0x1400c000 0 0x1000>;
 			interrupts = <GIC_SPI 180 IRQ_TYPE_LEVEL_LOW>;
 			clocks = <&mmsys CLK_MM_DISP_OVL0>;
-			iommus = <&iommu M4U_LARB0_ID M4U_PORT_DISP_OVL0>;
+			iommus = <&iommu M4U_PORT_DISP_OVL0>;
 			mediatek,larb = <&larb0>;
 		};
 
@@ -905,7 +905,7 @@
 			reg = <0 0x1400d000 0 0x1000>;
 			interrupts = <GIC_SPI 181 IRQ_TYPE_LEVEL_LOW>;
 			clocks = <&mmsys CLK_MM_DISP_OVL1>;
-			iommus = <&iommu M4U_LARB4_ID M4U_PORT_DISP_OVL1>;
+			iommus = <&iommu M4U_PORT_DISP_OVL1>;
 			mediatek,larb = <&larb4>;
 		};
 
@@ -914,7 +914,7 @@
 			reg = <0 0x1400e000 0 0x1000>;
 			interrupts = <GIC_SPI 182 IRQ_TYPE_LEVEL_LOW>;
 			clocks = <&mmsys CLK_MM_DISP_RDMA0>;
-			iommus = <&iommu M4U_LARB0_ID M4U_PORT_DISP_RDMA0>;
+			iommus = <&iommu M4U_PORT_DISP_RDMA0>;
 			mediatek,larb = <&larb0>;
 		};
 
@@ -923,7 +923,7 @@
 			reg = <0 0x1400f000 0 0x1000>;
 			interrupts = <GIC_SPI 183 IRQ_TYPE_LEVEL_LOW>;
 			clocks = <&mmsys CLK_MM_DISP_RDMA1>;
-			iommus = <&iommu M4U_LARB4_ID M4U_PORT_DISP_RDMA1>;
+			iommus = <&iommu M4U_PORT_DISP_RDMA1>;
 			mediatek,larb = <&larb4>;
 		};
 
@@ -932,7 +932,7 @@
 			reg = <0 0x14010000 0 0x1000>;
 			interrupts = <GIC_SPI 184 IRQ_TYPE_LEVEL_LOW>;
 			clocks = <&mmsys CLK_MM_DISP_RDMA2>;
-			iommus = <&iommu M4U_LARB4_ID M4U_PORT_DISP_RDMA2>;
+			iommus = <&iommu M4U_PORT_DISP_RDMA2>;
 			mediatek,larb = <&larb4>;
 		};
 
@@ -941,7 +941,7 @@
 			reg = <0 0x14011000 0 0x1000>;
 			interrupts = <GIC_SPI 185 IRQ_TYPE_LEVEL_LOW>;
 			clocks = <&mmsys CLK_MM_DISP_WDMA0>;
-			iommus = <&iommu M4U_LARB0_ID M4U_PORT_DISP_WDMA0>;
+			iommus = <&iommu M4U_PORT_DISP_WDMA0>;
 			mediatek,larb = <&larb0>;
 		};
 
@@ -950,7 +950,7 @@
 			reg = <0 0x14012000 0 0x1000>;
 			interrupts = <GIC_SPI 186 IRQ_TYPE_LEVEL_LOW>;
 			clocks = <&mmsys CLK_MM_DISP_WDMA1>;
-			iommus = <&iommu M4U_LARB4_ID M4U_PORT_DISP_WDMA1>;
+			iommus = <&iommu M4U_PORT_DISP_WDMA1>;
 			mediatek,larb = <&larb4>;
 		};
 
@@ -1179,14 +1179,14 @@
 			      <0 0x16028400 0 0x400>;	/* VP9_VD */
 			interrupts = <GIC_SPI 204 IRQ_TYPE_LEVEL_LOW>;
 			larb = <&larb1>;
-			iommus = <&iommu M4U_LARB1_ID M4U_PORT_HW_VDEC_MC_EXT>,
-				 <&iommu M4U_LARB1_ID M4U_PORT_HW_VDEC_PP_EXT>,
-				 <&iommu M4U_LARB1_ID M4U_PORT_HW_VDEC_AVC_MV_EXT>,
-				 <&iommu M4U_LARB1_ID M4U_PORT_HW_VDEC_PRED_RD_EXT>,
-				 <&iommu M4U_LARB1_ID M4U_PORT_HW_VDEC_PRED_WR_EXT>,
-				 <&iommu M4U_LARB1_ID M4U_PORT_HW_VDEC_UFO_EXT>,
-				 <&iommu M4U_LARB1_ID M4U_PORT_HW_VDEC_VLD_EXT>,
-				 <&iommu M4U_LARB1_ID M4U_PORT_HW_VDEC_VLD2_EXT>;
+			iommus = <&iommu M4U_PORT_HW_VDEC_MC_EXT>,
+				 <&iommu M4U_PORT_HW_VDEC_PP_EXT>,
+				 <&iommu M4U_PORT_HW_VDEC_AVC_MV_EXT>,
+				 <&iommu M4U_PORT_HW_VDEC_PRED_RD_EXT>,
+				 <&iommu M4U_PORT_HW_VDEC_PRED_WR_EXT>,
+				 <&iommu M4U_PORT_HW_VDEC_UFO_EXT>,
+				 <&iommu M4U_PORT_HW_VDEC_VLD_EXT>,
+				 <&iommu M4U_PORT_HW_VDEC_VLD2_EXT>;
 			vpu = <&vpu>;
 			power-domains = <&scpsys MT8173_POWER_DOMAIN_VDEC>;
 			clocks = <&apmixedsys CLK_APMIXED_MMPLL>,
@@ -1237,26 +1237,26 @@
 				     <GIC_SPI 202 IRQ_TYPE_LEVEL_LOW>;
 			larb = <&larb3>,
 			       <&larb5>;
-			iommus = <&iommu M4U_LARB3_ID M4U_PORT_VENC_RCPU>,
-				 <&iommu M4U_LARB3_ID M4U_PORT_VENC_REC>,
-				 <&iommu M4U_LARB3_ID M4U_PORT_VENC_BSDMA>,
-				 <&iommu M4U_LARB3_ID M4U_PORT_VENC_SV_COMV>,
-				 <&iommu M4U_LARB3_ID M4U_PORT_VENC_RD_COMV>,
-				 <&iommu M4U_LARB3_ID M4U_PORT_VENC_CUR_LUMA>,
-				 <&iommu M4U_LARB3_ID M4U_PORT_VENC_CUR_CHROMA>,
-				 <&iommu M4U_LARB3_ID M4U_PORT_VENC_REF_LUMA>,
-				 <&iommu M4U_LARB3_ID M4U_PORT_VENC_REF_CHROMA>,
-				 <&iommu M4U_LARB3_ID M4U_PORT_VENC_NBM_RDMA>,
-				 <&iommu M4U_LARB3_ID M4U_PORT_VENC_NBM_WDMA>,
-				 <&iommu M4U_LARB5_ID M4U_PORT_VENC_RCPU_SET2>,
-				 <&iommu M4U_LARB5_ID M4U_PORT_VENC_REC_FRM_SET2>,
-				 <&iommu M4U_LARB5_ID M4U_PORT_VENC_BSDMA_SET2>,
-				 <&iommu M4U_LARB5_ID M4U_PORT_VENC_SV_COMA_SET2>,
-				 <&iommu M4U_LARB5_ID M4U_PORT_VENC_RD_COMA_SET2>,
-				 <&iommu M4U_LARB5_ID M4U_PORT_VENC_CUR_LUMA_SET2>,
-				 <&iommu M4U_LARB5_ID M4U_PORT_VENC_CUR_CHROMA_SET2>,
-				 <&iommu M4U_LARB5_ID M4U_PORT_VENC_REF_LUMA_SET2>,
-				 <&iommu M4U_LARB5_ID M4U_PORT_VENC_REC_CHROMA_SET2>;
+			iommus = <&iommu M4U_PORT_VENC_RCPU>,
+				 <&iommu M4U_PORT_VENC_REC>,
+				 <&iommu M4U_PORT_VENC_BSDMA>,
+				 <&iommu M4U_PORT_VENC_SV_COMV>,
+				 <&iommu M4U_PORT_VENC_RD_COMV>,
+				 <&iommu M4U_PORT_VENC_CUR_LUMA>,
+				 <&iommu M4U_PORT_VENC_CUR_CHROMA>,
+				 <&iommu M4U_PORT_VENC_REF_LUMA>,
+				 <&iommu M4U_PORT_VENC_REF_CHROMA>,
+				 <&iommu M4U_PORT_VENC_NBM_RDMA>,
+				 <&iommu M4U_PORT_VENC_NBM_WDMA>,
+				 <&iommu M4U_PORT_VENC_RCPU_SET2>,
+				 <&iommu M4U_PORT_VENC_REC_FRM_SET2>,
+				 <&iommu M4U_PORT_VENC_BSDMA_SET2>,
+				 <&iommu M4U_PORT_VENC_SV_COMA_SET2>,
+				 <&iommu M4U_PORT_VENC_RD_COMA_SET2>,
+				 <&iommu M4U_PORT_VENC_CUR_LUMA_SET2>,
+				 <&iommu M4U_PORT_VENC_CUR_CHROMA_SET2>,
+				 <&iommu M4U_PORT_VENC_REF_LUMA_SET2>,
+				 <&iommu M4U_PORT_VENC_REC_CHROMA_SET2>;
 			vpu = <&vpu>;
 			clocks = <&apmixedsys CLK_APMIXED_VENCPLL>,
 				 <&topckgen CLK_TOP_VENC_LT_SEL>,
