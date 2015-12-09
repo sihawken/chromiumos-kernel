@@ -118,6 +118,30 @@
       "revId": "15e4520aafbd4d9591f425ad6c6cbd4c2fdfb095",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c00c88f0_f9a637d1",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1126319
+      },
+      "writtenOn": "2015-12-09T00:57:37Z",
+      "side": 1,
+      "message": "The host controller suspend will disable the source clock and HCLK of the host, which result in access any host register will get the same value(the value is the last access register value before host controller suspend).",
+      "parentUuid": "c012c8d7_49980136",
+      "range": {
+        "startLine": 11,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 33
+      },
+      "revId": "15e4520aafbd4d9591f425ad6c6cbd4c2fdfb095",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
