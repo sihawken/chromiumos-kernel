@@ -34,6 +34,24 @@
       "revId": "5d4f47c8ec4d8edea8e502dac82102b1a5f10b7d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "05487277_e93171c7",
+        "filename": "sound/soc/codecs/rt5677-hotword.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1103880
+      },
+      "writtenOn": "2015-12-09T22:58:46Z",
+      "side": 1,
+      "message": "Looks like this is available everywhere.\n\n\ninclude/linux/wakelock.h is added by https://chromium.googlesource.com/chromiumos/third_party/kernel/+/012ce32a330ade8b3dd6f050f938414b8fc3b5bf\n\n\nThe CL adds CONFIG_HAS_WAKELOCK and CONFIG_WAKELOCK, but they don\u0027t gate the implementation of the wakelock at all. The two configs are default \"y\", never set to \"n\" in any configs, and only referenced in a wireless driver.\n\n\nThe implementation of wakelock is in drivers/base/power/wakeup.c which is included by CONFIG_PM_SLEEP which is \"y\" in base.config\n\n\nNot quite sure if we should guard this by CONFIG_HAS_WAKELOCK",
+      "parentUuid": "6553ee27_ec84df7e",
+      "revId": "5d4f47c8ec4d8edea8e502dac82102b1a5f10b7d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
