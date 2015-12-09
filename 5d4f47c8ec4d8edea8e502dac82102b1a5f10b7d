@@ -16,6 +16,24 @@
       "revId": "5d4f47c8ec4d8edea8e502dac82102b1a5f10b7d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6553ee27_ec84df7e",
+        "filename": "sound/soc/codecs/rt5677-hotword.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1000994
+      },
+      "writtenOn": "2015-12-09T22:25:09Z",
+      "side": 1,
+      "message": "good point.  There is a kconfig for wakelocks that this should be guarded by.",
+      "parentUuid": "6553ee27_4c8d33aa",
+      "revId": "5d4f47c8ec4d8edea8e502dac82102b1a5f10b7d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
