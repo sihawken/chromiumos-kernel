@@ -1787,6 +1787,110 @@ clean_up:
 
 }
 
+
+static void
+ap_callback_init_and_enable_ctrl(struct nvkm_pmu *pmu,
+		     struct pmu_msg *msg, void *param, u32 seq_desc, u32 status)
+{
+	WARN_ON(!msg);
+
+	if (!status) {
+		switch (msg->msg.pg.ap_msg.cmn.msg_id) {
+		case PMU_AP_MSG_ID_INIT_ACK:
+			nv_debug(pmu, "reply PMU_AP_CMD_ID_INIT\n");
+			break;
+		default:
+			nv_error(pmu, "Invalid Adaptive Power Message: %x\n",
+						 msg->msg.pg.ap_msg.cmn.msg_id);
+			break;
+		}
+	}
+}
+
+/* Send an Adaptive Power (AP) related command to PMU */
+static int
+gk20a_pmu_ap_send_command(struct gk20a_pmu_priv *priv,
+						     union pmu_ap_cmd *p_ap_cmd)
+{
+	struct nvkm_pmu *pmu = &priv->base;
+	u32 status = 0;
+	struct pmu_cmd cmd;
+	u32 seq;
+	pmu_callback p_callback = NULL;
+
+	memset(&cmd, 0, sizeof(struct pmu_cmd));
+
+	/* Copy common members */
+	cmd.hdr.unit_id = PMU_UNIT_PG;
+	cmd.hdr.size = PMU_CMD_HDR_SIZE + sizeof(union pmu_ap_cmd);
+
+	cmd.cmd.pg.ap_cmd.cmn.cmd_type = PMU_PG_CMD_ID_AP;
+	cmd.cmd.pg.ap_cmd.cmn.cmd_id = p_ap_cmd->cmn.cmd_id;
+
+	/* Copy/Fill other members of command struct */
+	switch (p_ap_cmd->cmn.cmd_id) {
+	case PMU_AP_CMD_ID_INIT:
+		nv_debug(pmu, "cmd post PMU_AP_CMD_ID_INIT\n");
+		cmd.cmd.pg.ap_cmd.init.pg_sampling_period_us =
+					p_ap_cmd->init.pg_sampling_period_us;
+		break;
+
+	case PMU_AP_CMD_ID_INIT_AND_ENABLE_CTRL:
+		nv_debug(pmu, "cmd post PMU_AP_CMD_ID_INIT_AND_ENABLE_CTRL\n");
+		cmd.cmd.pg.ap_cmd.init_and_enable_ctrl.ctrl_id =
+					p_ap_cmd->init_and_enable_ctrl.ctrl_id;
+		memcpy((void *)&(cmd.cmd.pg.ap_cmd.init_and_enable_ctrl.params),
+			(void *)&(p_ap_cmd->init_and_enable_ctrl.params),
+			sizeof(struct pmu_ap_ctrl_init_params));
+
+		p_callback = ap_callback_init_and_enable_ctrl;
+		break;
+	default:
+		nv_error(pmu, "Invalid AP command %d\n", p_ap_cmd->cmn.cmd_id);
+		return -EINVAL;
+	}
+
+	status = gk20a_pmu_cmd_post(pmu, &cmd, NULL, NULL,
+			      PMU_COMMAND_QUEUE_HPQ, p_callback, pmu, &seq, ~0);
+
+	if (status)
+		nv_error(pmu, "AP Command post failed\n");
+
+	return status;
+}
+
+static int
+gk20a_aelpg_init(struct gk20a_pmu_priv *priv)
+{
+	union pmu_ap_cmd ap_cmd;
+
+	ap_cmd.init.cmd_id = PMU_AP_CMD_ID_INIT;
+	ap_cmd.init.pg_sampling_period_us =
+				APCTRL_SAMPLING_PERIOD_PG_DEFAULT_US;
+
+	return gk20a_pmu_ap_send_command(priv, &ap_cmd);
+}
+
+static int
+gk20a_aelpg_init_and_enable(struct gk20a_pmu_priv *priv, u8 ctrl_id)
+{
+	union pmu_ap_cmd ap_cmd;
+
+	ap_cmd.init_and_enable_ctrl.cmd_id = PMU_AP_CMD_ID_INIT_AND_ENABLE_CTRL;
+	ap_cmd.init_and_enable_ctrl.ctrl_id = ctrl_id;
+	ap_cmd.init_and_enable_ctrl.params.min_idle_filter_us =
+					APCTRL_MINIMUM_IDLE_FILTER_DEFAULT_US;
+	ap_cmd.init_and_enable_ctrl.params.min_target_saving_us =
+					APCTRL_MINIMUM_TARGET_SAVING_DEFAULT_US;
+	ap_cmd.init_and_enable_ctrl.params.power_break_even_us =
+					APCTRL_POWER_BREAKEVEN_DEFAULT_US;
+	ap_cmd.init_and_enable_ctrl.params.cycles_per_sample_max =
+					APCTRL_CYCLES_PER_SAMPLE_MAX_DEFAULT;
+
+	return gk20a_pmu_ap_send_command(priv, &ap_cmd);
+}
+
+
 static int
 gk20a_pmu_response_handle(struct gk20a_pmu_priv *priv, struct pmu_msg *msg)
 {
@@ -2401,6 +2505,8 @@ gk20a_pmu_setup_hw(struct work_struct *work)
 		break;
 	case PMU_STATE_STARTED:
 		gk20a_pmu_enable_elpg(pmu);
+		gk20a_aelpg_init(priv);
+		gk20a_aelpg_init_and_enable(priv, PMU_AP_CTRL_ID_GRAPHICS);
 		nv_debug(pmu, "PMU booted\n");
 		break;
 	default:

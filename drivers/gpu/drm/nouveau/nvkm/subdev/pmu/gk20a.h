@@ -63,6 +63,138 @@ enum {
 	PMU_STATE_STARTED          /* 7  Fully unitialized */
 };
 
+/* Adaptive Power Controls (AP_CTRL) */
+enum {
+	PMU_AP_CTRL_ID_GRAPHICS = 0x0,
+	PMU_AP_CTRL_ID_MAX           ,
+};
+
+/*
+ * Parameters initialized by INIT and APCTRL commands
+ *
+ * min_idle_filter_us       - Min. idle filter value in Us.
+ * min_target_saving_us     - Min. Targeted Saving in Us.
+ *			      AP will update idle thresholds only if power
+ *			      saving achieved by updating idle thresholds is
+ *			      greater than Minimum targeted saving.
+ * power_break_even_us      - Min. targeted residency of power feature in Us
+ * cycles_per_sample_max    - Max. allowed power feature cycles per sample.
+ */
+struct pmu_ap_ctrl_init_params {
+	u32 min_idle_filter_us;
+	u32 min_target_saving_us;
+	u32 power_break_even_us;
+	u32 cycles_per_sample_max;
+};
+
+/*
+ * Structure for containing Generic Adaptive Power(AP) Command fields
+ *
+ * cmd_type   -  TYPE of command i.e. PMU_PG_CMD_ID_AP here.
+ * cmd_id     -  TYPE of AP command.
+ */
+struct pmu_ap_cmd_common {
+	u8 cmd_type;
+	u16 cmd_id;
+};
+
+/*
+ * Structure for INIT Adaptive Power(AP) Command.
+ *
+ * cmd_type              - TYPE of command i.e. PMU_PG_CMD_ID_AP here.
+ * cmd_id                - TYPE of AP command.
+ * pg_sampling_period_us - Default Power Gating sampling period.
+ */
+struct pmu_ap_cmd_init {
+	u8 cmd_type;
+	u16 cmd_id;
+	u8 rsvd;
+	u32 pg_sampling_period_us;
+};
+
+/*
+ * Structure for INIT & ENABLE Adaptive Power(AP) Command.
+ *
+ * cmd_type              -  TYPE of command i.e. PMU_PG_CMD_ID_AP here.
+ * cmd_id                -  TYPE of AP command.
+ * ctrl_id               -  ID of controller.
+ * params                -  Struct for params to be passed for enable ctrl
+ */
+struct pmu_ap_cmd_init_and_enable_ctrl {
+	u8 cmd_type;
+	u16 cmd_id;
+	u8 ctrl_id;
+	struct pmu_ap_ctrl_init_params params;
+};
+
+/* Adaptive Power(AP) command IDs */
+enum {
+	PMU_AP_CMD_ID_INIT = 0x0,
+	PMU_AP_CMD_ID_INIT_AND_ENABLE_CTRL,
+};
+
+/*
+ * Union to contain all Adaptive Power(AP) Commands.
+ *
+ * cmd_type             - TYPE of command. i.e. PMU_PG_CMD_ID_AP here.
+ * cmn                  - Strucute containing common fields for all AP commands.
+ * init                 - Structure to contain AP INIT command.
+ * init_and_enable_ctrl - Structure to contain AP init_and_enable command.
+ */
+union pmu_ap_cmd {
+	u8 cmd_type;
+	struct pmu_ap_cmd_common cmn;
+	struct pmu_ap_cmd_init init;
+	struct pmu_ap_cmd_init_and_enable_ctrl init_and_enable_ctrl;
+};
+
+/*
+ * Structure for containing generic/common  Adaptive Power(AP) Message fields.
+ *
+ * msg_type  - TYPE of msg. i.e AP related msg here.
+ * msg_id    - ID of a Adaptive Power(AP) message.
+ */
+struct pmu_ap_msg_common {
+	u8 msg_type;
+	u16 msg_id;
+};
+
+/*
+ * Structure for INIT_ACK Message for Adaptive Power
+ *
+ * msg_type          - TYPE of msg. i.e AP related msg here.
+ * msg_id            - ID of a Adaptive Power(AP) message.
+ * ctrl_id           - ID of controller.
+ * stats_dmem_offset - offset in DMEM for stats from AP.
+ */
+struct pmu_ap_msg_init_ack {
+	u8 msg_type;
+	u16 msg_id;
+	u8 ctrl_id;
+	u32 stats_dmem_offset;
+};
+
+/* INIT ACK for AP message */
+enum {
+	PMU_AP_MSG_ID_INIT_ACK = 0x0,
+};
+
+/* Struct for containing all AP Messages From PMU */
+union pmu_ap_msg {
+	u8 msg_type;
+	struct pmu_ap_msg_common cmn;
+	struct pmu_ap_msg_init_ack init_ack;
+};
+
+/* Default Sampling Period of AELPG */
+#define APCTRL_SAMPLING_PERIOD_PG_DEFAULT_US                    (1000000)
+
+/* Default values of APCTRL parameters */
+#define APCTRL_MINIMUM_IDLE_FILTER_DEFAULT_US                   (100)
+#define APCTRL_MINIMUM_TARGET_SAVING_DEFAULT_US                 (10000)
+#define APCTRL_POWER_BREAKEVEN_DEFAULT_US                       (2000)
+#define APCTRL_CYCLES_PER_SAMPLE_MAX_DEFAULT                    (200)
+
 struct pmu_mutex {
 	u32 index;
 	u32 ref_cnt;
@@ -282,6 +414,7 @@ struct pmu_pg_cmd {
 		struct pmu_pg_cmd_elpg_cmd elpg_cmd;
 		struct pmu_pg_cmd_eng_buf_load eng_buf_load;
 		struct pmu_pg_cmd_stat stat;
+		union pmu_ap_cmd ap_cmd;
 	};
 };
 
@@ -399,6 +532,7 @@ struct pmu_pg_msg {
 		struct pmu_pg_msg_elpg_msg elpg_msg;
 		struct pmu_pg_msg_stat stat;
 		struct pmu_pg_msg_eng_buf_stat eng_buf_stat;
+		union pmu_ap_msg ap_msg;
 	};
 };
 
@@ -775,6 +909,7 @@ struct gk20a_pmu_priv {
 	bool sw_ready;
 	bool perfmon_ready;
 	bool out_of_reset;
+	bool aelpg_enabled;
 	u32 sample_buffer;
 	bool buf_loaded;
 	void *pmu_chip_data;
