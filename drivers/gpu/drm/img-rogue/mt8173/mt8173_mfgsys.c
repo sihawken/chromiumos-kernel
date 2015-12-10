@@ -48,11 +48,6 @@ static struct platform_device *sMFG2DDev;
 #define REG_MFG_CG_SET 0x04
 #define REG_MFG_CG_CLR 0x08
 
-static void mtk_mfg_set_clock_gating(void __iomem *reg)
-{
-	writel(REG_MFG_ALL, reg + REG_MFG_CG_SET);
-}
-
 static void mtk_mfg_clr_clock_gating(void __iomem *reg)
 {
 	writel(REG_MFG_ALL, reg + REG_MFG_CG_CLR);
@@ -151,7 +146,6 @@ static void mtk_mfg_disable_clock(struct mtk_mfg *mfg)
 {
 	int i;
 
-	mtk_mfg_set_clock_gating(mfg->reg_base);
 	for (i = MAX_TOP_MFG_CLK - 1; i >= 0; i--)
 		clk_disable(mfg->top_clk[i]);
 }
@@ -165,17 +159,6 @@ static void mtk_mfg_enable_hw_apm(struct mtk_mfg *mfg)
 	writel(0x002b0234, mfg->reg_base + 0xe8);
 	writel(0x80000000, mfg->reg_base + 0xec);
 	writel(0x08000000, mfg->reg_base + 0xa0);
-}
-
-static void mtk_mfg_disable_hw_apm(struct mtk_mfg *mfg)
-{
-	writel(0x00, mfg->reg_base + 0x24);
-	writel(0x00, mfg->reg_base + 0x28);
-	writel(0x00, mfg->reg_base + 0xe0);
-	writel(0x00, mfg->reg_base + 0xe4);
-	writel(0x00, mfg->reg_base + 0xe8);
-	writel(0x00, mfg->reg_base + 0xec);
-	writel(0x00, mfg->reg_base + 0xa0);
 }
 
 int mtk_mfg_enable(struct mtk_mfg *mfg)
@@ -218,9 +201,26 @@ err_regulator_disable:
 	return ret;
 }
 
+static void wait_gpu_3d_idle(struct mtk_mfg *mfg)
+{
+	int loop_count = 10;
+	u32 val;
+
+	do {
+		val = readl(mfg->reg_base + REG_MFG_CG_STA);
+		val = val & BIT(16);
+		if (!loop_count) {
+			dev_err(mfg->dev, "Failed wait GPU idle 0x%x\n",
+				readl(mfg->reg_base + REG_MFG_CG_STA));
+			return;
+		}
+		loop_count--;
+	}while(!val);
+}
+
 void mtk_mfg_disable(struct mtk_mfg *mfg)
 {
-	mtk_mfg_disable_hw_apm(mfg);
+	wait_gpu_3d_idle(mfg);
 	mtk_mfg_disable_clock(mfg);
 	mtk_mfg_pm_runtime_put(mfg->dev);
 	mtk_mfg_pm_runtime_put(mfg->pm_2d_dev);
