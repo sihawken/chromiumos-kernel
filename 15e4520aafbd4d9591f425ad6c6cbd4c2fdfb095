@@ -166,6 +166,30 @@
       "revId": "15e4520aafbd4d9591f425ad6c6cbd4c2fdfb095",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "403978b3_0dd83146",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1126319
+      },
+      "writtenOn": "2015-12-10T01:09:30Z",
+      "side": 1,
+      "message": "That is the root cause of this issue, Host suspend() and BT suspend() are running concurrently at different CPU core.\nBT suspend() has not return, but host suspend() has completed",
+      "parentUuid": "40efb832_c36f0a98",
+      "range": {
+        "startLine": 11,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 33
+      },
+      "revId": "15e4520aafbd4d9591f425ad6c6cbd4c2fdfb095",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
