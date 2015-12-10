@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "457c2aa4_b5b98094",
+        "filename": "drivers/gpu/drm/img-rogue/mt8173/mt8173_mfgsys.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 312,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-12-10T18:06:22Z",
+      "side": 1,
+      "message": "unrelated change...",
+      "range": {
+        "startLine": 312,
+        "startChar": 26,
+        "endLine": 312,
+        "endChar": 36
+      },
+      "revId": "575cbd5cb6e7c184e1f3c6ff70a473fd57d8fb7d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "457c2aa4_55702cbe",
+        "filename": "drivers/gpu/drm/img-rogue/pvr_dvfs_device.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 336,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-12-10T18:06:22Z",
+      "side": 1,
+      "message": "of_free_opp_table() here and in other error paths; use a goto/label.",
+      "revId": "575cbd5cb6e7c184e1f3c6ff70a473fd57d8fb7d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
