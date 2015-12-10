@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "403978b3_edb5a5a3",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-12-10T12:07:28Z",
+      "side": 1,
+      "message": "aef9dbb8f779ae0ffb46313b07700cac72b58ff4",
+      "range": {
+        "startLine": 39,
+        "startChar": 27,
+        "endLine": 39,
+        "endChar": 66
+      },
+      "revId": "015998e3470c97a8763a53494d14d5c7f64639fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e5e8be67_62d476c6",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-12-10T12:07:28Z",
+      "side": 1,
+      "message": "These upstream patches still need BUG/TEST; something like (including build test for other cros boards that use chromeos-kernel-3_18):\n\nBUG\u003dchrome-os-partner:40578\nTEST\u003dbuild and boot oak-rev4, sanity test UI\nTEST\u003demerge-smaug chromeos-kernel-3_18\nTEST\u003demerge-strago chromeos-kernel-3_18",
+      "revId": "015998e3470c97a8763a53494d14d5c7f64639fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
