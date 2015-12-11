@@ -219,7 +219,7 @@
 #define GSC_IN_BASE_ADDR_CR_CUR(n)	(0xC0 + (n) * 0x4)
 
 /* G-Scaler input address mask */
-#define GSC_IN_CURR_ADDR_INDEX	(0xf << 24)
+#define GSC_IN_CURR_ADDR_INDEX		(0x3 << 24)
 #define GSC_IN_CURR_GET_INDEX(x)	((x) >> 24)
 #define GSC_IN_BASE_ADDR_PINGPONG(x)	((x) << 16)
 #define GSC_IN_BASE_ADDR_MASK		(0xff << 0)

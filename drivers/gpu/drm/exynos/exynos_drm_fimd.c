@@ -33,6 +33,7 @@
 #include "exynos_drm_fb.h"
 #include "exynos_drm_fbdev.h"
 #include "exynos_drm_gem.h"
+#include "exynos_drm_gsc_master.h"
 #include "exynos_drm_iommu.h"
 #include "exynos_trace.h"
 #include "exynos_drm_fimd.h"
@@ -71,6 +72,12 @@
 static const uint32_t plane_formats[] = {
 	DRM_FORMAT_XRGB8888,
 	DRM_FORMAT_ARGB8888,
+};
+
+static const uint32_t plane_formats_gsc[] = {
+	DRM_FORMAT_XRGB8888,
+	DRM_FORMAT_ARGB8888,
+	DRM_FORMAT_NV12,
 };
 
 #define exynos_plane_to_win_idx(ctx, x) (unsigned int)(x - ctx->planes)
@@ -281,6 +288,8 @@ static int fimd_plane_helper_commit(struct drm_plane *plane,
 	unsigned int last_x;
 	unsigned int last_y;
 	uint32_t offset, line_size;
+	bool is_using_gsc = (fb->pixel_format == DRM_FORMAT_NV12);
+	int ret = 0;
 
 	if (ctx->suspended)
 		return -ENODEV;
@@ -293,6 +302,14 @@ static int fimd_plane_helper_commit(struct drm_plane *plane,
 	dma_addr = fimd_dma_addr_from_fb(fb, exynos_plane->src_x,
 			exynos_plane->src_y);
 	DRM_DEBUG_KMS("buffer: dma_addr = %p\n", (void *)dma_addr);
+
+	if (is_using_gsc) {
+		ret = gsc_master_fimd_plane_commit(ctx->drm_dev, win, fb,
+			exynos_plane->src_w, exynos_plane->src_h,
+			exynos_plane->crtc_w, exynos_plane->crtc_h);
+		if (ret)
+			return ret;
+	}
 
 	/*
 	 * SHADOWCON register is used for enabling timing.
@@ -377,8 +394,12 @@ static int fimd_plane_helper_commit(struct drm_plane *plane,
 		DRM_DEBUG_KMS("osd size = 0x%x\n", (unsigned int)val);
 	}
 
-	val = WINCONx_ENWIN | WINCON1_BPPMODE_28BPP_A4888 | WINCON1_BLD_PIX |
-		WINCON1_ALPHA_SEL | WINCONx_WSWP;
+	if (is_using_gsc)
+		val = WINCON1_BPPMODE_24BPP_888 | WINCONx_ENLOCAL |
+		WINCONx_YCbCr | WINCONx_CSCWIDTH_NARROW | WINCON1_ALPHA_SEL;
+	else
+		val = WINCONx_ENWIN | WINCON1_BPPMODE_28BPP_A4888 |
+		WINCON1_BLD_PIX | WINCON1_ALPHA_SEL | WINCONx_WSWP;
 	/* Restrict the burst length to 4WORD for cursor */
 	if (exynos_plane->src_w <= 96)
 		val |= WINCONx_BURSTLEN_4WORD;
@@ -400,6 +421,8 @@ static int fimd_plane_helper_commit(struct drm_plane *plane,
 	spin_lock_irqsave(&ctx->shadowcon_lock, flags);
 	val = readl(ctx->regs + SHADOWCON);
 	val |= SHADOWCON_CHx_ENABLE(win);
+	if (is_using_gsc)
+		val |= SHADOWCON_CHx_LOCAL_ENABLE(win);
 	val &= ~SHADOWCON_WINx_PROTECT(win);
 	writel(val, ctx->regs + SHADOWCON);
 	spin_unlock_irqrestore(&ctx->shadowcon_lock, flags);
@@ -414,6 +437,8 @@ static int fimd_plane_helper_disable(struct drm_plane *plane)
 	int win = exynos_plane_to_win_idx(ctx, exynos_plane);
 	unsigned long flags;
 	u32 val;
+	int ret = 0;
+	bool is_using_gsc;
 
 	DRM_DEBUG_KMS("[WIN:%d]\n", win);
 
@@ -435,7 +460,8 @@ static int fimd_plane_helper_disable(struct drm_plane *plane)
 	/* unprotect windows */
 	spin_lock_irqsave(&ctx->shadowcon_lock, flags);
 	val = readl(ctx->regs + SHADOWCON);
-	val &= ~SHADOWCON_CHx_ENABLE(win);
+	is_using_gsc = val & SHADOWCON_CHx_LOCAL_ENABLE(win);
+	val &= ~(SHADOWCON_CHx_ENABLE(win) | SHADOWCON_CHx_LOCAL_ENABLE(win));
 	val &= ~SHADOWCON_WINx_PROTECT(win);
 	writel(val, ctx->regs + SHADOWCON);
 	spin_unlock_irqrestore(&ctx->shadowcon_lock, flags);
@@ -443,7 +469,11 @@ static int fimd_plane_helper_disable(struct drm_plane *plane)
 	/* Synchronously wait for window to be disabled */
 	fimd_wait_for_vblank(ctx);
 
-	return 0;
+	/* disable GSC */
+	if (is_using_gsc)
+		ret = gsc_master_fimd_plane_disable(ctx->drm_dev, win);
+
+	return ret;
 }
 
 static const struct exynos_plane_helper_funcs fimd_plane_helper_funcs = {
@@ -592,7 +622,9 @@ static int fimd_poweron(struct fimd_context *ctx)
 
 	ctx->suspended = false;
 
-	pm_runtime_get_sync(ctx->dev);
+	ret = pm_runtime_get_sync(ctx->dev);
+	if (ret < 0)
+		DRM_ERROR("pm_runtime_get_sync returned %d\n", ret);
 
 	ret = clk_prepare_enable(ctx->bus_clk);
 	if (ret < 0) {
@@ -696,10 +728,16 @@ static irqreturn_t fimd_irq_handler(int irq, void *dev_id)
 		if (!exynos_plane->pending_fb)
 			continue;
 
-		start = readl(ctx->regs + VIDWx_BUF_START(i, 0));
-		start_s = readl(ctx->regs + VIDWx_BUF_START_S(i, 0));
 		dma_addr = fimd_dma_addr_from_fb(exynos_plane->pending_fb,
 				exynos_plane->src_x, exynos_plane->src_y);
+
+		if (exynos_plane->pending_fb->pixel_format == DRM_FORMAT_NV12) {
+			start_s = start = gsc_master_get_current_plane_addr(
+					ctx->drm_dev, i);
+		} else {
+			start = readl(ctx->regs + VIDWx_BUF_START(i, 0));
+			start_s = readl(ctx->regs + VIDWx_BUF_START_S(i, 0));
+		}
 
 		/* pending fb is still not on the screen */
 		if (start != start_s || start != dma_addr)
@@ -1063,15 +1101,25 @@ static int fimd_subdrv_probe(struct drm_device *drm_dev, struct device *dev)
 	for (i = 0; i < FIMD_WIN_NR; i++) {
 		struct exynos_drm_plane *exynos_plane = &ctx->planes[i];
 		enum drm_plane_type plane_type;
+		const uint32_t *formats;
+		uint32_t format_count;
+
 		if (i == ctx->default_win)
 			plane_type = DRM_PLANE_TYPE_PRIMARY;
 		else if (i == ctx->cursor_win)
 			plane_type = DRM_PLANE_TYPE_CURSOR;
 		else
 			plane_type = DRM_PLANE_TYPE_OVERLAY;
+		if (gsc_master_fimd_win_supported(drm_dev, i)) {
+			formats = plane_formats_gsc;
+			format_count = ARRAY_SIZE(plane_formats_gsc);
+		} else {
+			formats = plane_formats;
+			format_count = ARRAY_SIZE(plane_formats);
+		}
 		ret = drm_universal_plane_init(drm_dev, &exynos_plane->base,
-			1 << ctx->pipe, &fimd_plane_funcs, plane_formats,
-			ARRAY_SIZE(plane_formats), plane_type);
+			1 << ctx->pipe, &fimd_plane_funcs, formats,
+			format_count, plane_type);
 		if (ret) {
 			DRM_ERROR("Init plane %d failed (ret=%d)\n", i, ret);
 			goto err_plane_cleanup;

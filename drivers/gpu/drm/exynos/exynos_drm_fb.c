@@ -19,9 +19,7 @@
 #include <uapi/drm/exynos_drm.h>
 #include <linux/dma-buf.h>
 
-#include "exynos_drm_drv.h"
 #include "exynos_drm_fb.h"
-#include "exynos_drm_gem.h"
 #include "exynos_drm_iommu.h"
 
 static int check_fb_gem_memory_type(struct drm_device *drm_dev,

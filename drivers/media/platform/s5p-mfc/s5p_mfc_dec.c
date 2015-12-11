@@ -809,6 +809,24 @@ static int vidioc_enum_fmt_vid_out_mplane(struct file *file, void *priv,
 	return vidioc_enum_fmt(file, f, true);
 }
 
+static int s5p_mfc_get_plane_size(struct s5p_mfc_ctx *ctx, int plane,
+					unsigned int *psize)
+{
+	if (plane == 0) {
+		*psize = ctx->luma_size;
+	} else if (plane == 1) {
+		*psize = ctx->chroma_size;
+	} else {
+		mfc_err("Invalid plane index %d\n", plane);
+		return -EINVAL;
+	}
+
+	/* MFCv8 needs additional 64 bytes for luma,chroma dpb*/
+	if (IS_MFCV8(ctx->dev))
+		*psize += S5P_FIMV_D_ALIGN_PLANE_SIZE_V8;
+	return 0;
+}
+
 /* Get format */
 static int vidioc_g_fmt(struct file *file, void *priv, struct v4l2_format *f)
 {
@@ -827,6 +845,7 @@ static int vidioc_g_fmt(struct file *file, void *priv, struct v4l2_format *f)
 	if (f->type == V4L2_BUF_TYPE_VIDEO_CAPTURE_MPLANE &&
 	    ctx->state >= MFCINST_HEAD_PARSED &&
 	    ctx->state < MFCINST_ERROR) {
+		int i, ret;
 		/* This is run on CAPTURE (decode output) */
 		/* Width and height are set to the dimensions of the buffer,
 		   The movie's dimensions may be smaller; the cropping rectangle
@@ -838,10 +857,13 @@ static int vidioc_g_fmt(struct file *file, void *priv, struct v4l2_format *f)
 		/* Set pixelformat to the format in which MFC
 		   outputs the decoded frame */
 		pix_mp->pixelformat = ctx->dst_fmt->fourcc;
-		pix_mp->plane_fmt[0].bytesperline = ctx->buf_width;
-		pix_mp->plane_fmt[0].sizeimage = ctx->luma_size;
-		pix_mp->plane_fmt[1].bytesperline = ctx->buf_width;
-		pix_mp->plane_fmt[1].sizeimage = ctx->chroma_size;
+		for (i = 0; i < pix_mp->num_planes; i++) {
+			pix_mp->plane_fmt[i].bytesperline = ctx->buf_width;
+			ret = s5p_mfc_get_plane_size(ctx, i,
+					&pix_mp->plane_fmt[i].sizeimage);
+			if (ret)
+				return ret;
+		}
 	} else if (f->type == V4L2_BUF_TYPE_VIDEO_OUTPUT_MPLANE) {
 		/* This is run on OUTPUT
 		   The buffer contains compressed image
@@ -1050,15 +1072,19 @@ static int reqbufs_capture(struct s5p_mfc_dev *dev, struct s5p_mfc_ctx *ctx,
 		goto err_reqbufs;
 	}
 
-	WARN_ON(ctx->dst_bufs_cnt != ctx->total_dpb_count);
-	ctx->capture_state = QUEUE_BUFS_MMAPED;
+	if (reqbufs->memory == V4L2_MEMORY_MMAP) {
+		WARN_ON(ctx->dst_bufs_cnt != ctx->total_dpb_count);
+		ctx->capture_state = QUEUE_BUFS_MMAPED;
 
-	s5p_mfc_try_ctx(ctx);
-	ret = s5p_mfc_wait_for_done_ctx(ctx);
-	if (ret) {
-		mfc_err("CMD_INIT_BUFFERS failed\n");
-		ret = -EIO;
-		goto err_alloc;
+		s5p_mfc_try_ctx(ctx);
+		ret = s5p_mfc_wait_for_done_ctx(ctx);
+		if (ret) {
+			mfc_err("CMD_INIT_BUFFERS failed\n");
+			ret = -EIO;
+			goto err_alloc;
+		}
+	} else {
+		ctx->capture_state = QUEUE_BUFS_REQUESTED;
 	}
 
 	return 0;
@@ -1418,13 +1444,12 @@ static int s5p_mfc_queue_setup(struct vb2_queue *vq,
 						*buf_count, *plane_count);
 	if (ctx->state == MFCINST_HEAD_PARSED &&
 	    vq->type == V4L2_BUF_TYPE_VIDEO_CAPTURE_MPLANE) {
-		psize[0] = ctx->luma_size;
-		psize[1] = ctx->chroma_size;
+		int i, ret;
 
-		if (IS_MFCV8(dev)) {
-			/* MFCv8 needs additional 64 bytes for luma,chroma dpb*/
-			psize[0] += S5P_FIMV_D_ALIGN_PLANE_SIZE_V8;
-			psize[1] += S5P_FIMV_D_ALIGN_PLANE_SIZE_V8;
+		for (i = 0; i < *plane_count; i++) {
+			ret = s5p_mfc_get_plane_size(ctx, i, &psize[i]);
+			if (ret)
+				return ret;
 		}
 
 		if (IS_MFCV6(dev))
@@ -1489,6 +1514,8 @@ static int s5p_mfc_buf_init(struct vb2_buffer *vb)
 		ctx->dst_bufs[i].cookie.raw.chroma =
 					vb2_dma_contig_plane_dma_addr(vb, 1);
 		ctx->dst_bufs_cnt++;
+		if (ctx->dst_bufs_cnt == ctx->total_dpb_count)
+			ctx->capture_state = QUEUE_BUFS_MMAPED;
 	} else if (vq->type == V4L2_BUF_TYPE_VIDEO_OUTPUT_MPLANE) {
 		if (IS_ERR_OR_NULL(ERR_PTR(
 					vb2_dma_contig_plane_dma_addr(vb, 0)))) {

@@ -17,6 +17,9 @@
 #include <linux/kref.h>
 #include <drm/drm_sync_helper.h>
 
+#include "exynos_drm_drv.h"
+#include "exynos_drm_gem.h"
+
 #define to_exynos_fb(x)	container_of(x, struct exynos_drm_fb, fb)
 
 /*

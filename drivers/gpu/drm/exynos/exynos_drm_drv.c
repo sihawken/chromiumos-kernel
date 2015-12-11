@@ -584,6 +584,16 @@ static int __init exynos_drm_init(void)
 
 	DRM_DEBUG_DRIVER("\n");
 
+#ifdef CONFIG_DRM_EXYNOS_GSC_OVERLAY
+	ret = platform_driver_register(&gsc_master_driver);
+	if (ret < 0)
+		goto out_gsc_master;
+
+	ret = platform_driver_register(&gsc_overlay_driver);
+	if (ret < 0)
+		goto out_gsc_overlay;
+#endif
+
 #ifdef CONFIG_DRM_EXYNOS_DP
 	ret = platform_driver_register(&dp_driver);
 	if (ret < 0)
@@ -705,6 +715,12 @@ out_fimd:
 out_dp:
 #endif
 
+#ifdef CONFIG_DRM_EXYNOS_GSC_OVERLAY
+	platform_driver_unregister(&gsc_overlay_driver);
+out_gsc_overlay:
+	platform_driver_unregister(&gsc_master_driver);
+out_gsc_master:
+#endif
 	return ret;
 }
 
@@ -750,6 +766,11 @@ static void __exit exynos_drm_exit(void)
 #endif
 #ifdef CONFIG_DRM_EXYNOS_DP
 	platform_driver_unregister(&dp_driver);
+#endif
+
+#ifdef CONFIG_DRM_EXYNOS_GSC_OVERLAY
+	platform_driver_unregister(&gsc_overlay_driver);
+	platform_driver_unregister(&gsc_master_driver);
 #endif
 }
 
