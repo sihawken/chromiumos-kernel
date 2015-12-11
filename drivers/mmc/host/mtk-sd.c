@@ -116,6 +116,7 @@
 #define MSDC_PS_CDSTS           (0x1 << 1)	/* R  */
 #define MSDC_PS_CDDEBOUNCE      (0xf << 12)	/* RW */
 #define MSDC_PS_DAT             (0xff << 16)	/* R  */
+#define MSDC_PS_DATA1		(0x1 << 17)	/* R  */
 #define MSDC_PS_CMD             (0x1 << 24)	/* R  */
 #define MSDC_PS_WP              (0x1 << 31)	/* R  */
 
@@ -211,6 +212,7 @@
 
 #define MSDC_PAD_TUNE_DATRRDLY	  (0x1f <<  8)	/* RW */
 #define MSDC_PAD_TUNE_CMDRDLY	  (0x1f << 16)  /* RW */
+#define MSDC_PAD_TUNE_CLKTDLY	  (0x1f << 27)  /* RW */
 
 #define PAD_DS_TUNE_DLY1	  (0x1f << 2)   /* RW */
 #define PAD_DS_TUNE_DLY2	  (0x1f << 7)   /* RW */
@@ -298,6 +300,7 @@ struct msdc_host {
 	int cmd_rsp;
 
 	spinlock_t lock;
+	spinlock_t irqlock;
 	struct mmc_request *mrq;
 	struct mmc_command *cmd;
 	struct mmc_data *data;
@@ -325,50 +328,67 @@ struct msdc_host {
 	unsigned char timing;
 	bool vqmmc_enabled;
 	u32 hs400_ds_delay;
+	u32 sdr104_clk_delay;
 	struct msdc_save_para save_para; /* used when gate HCLK */
 };
 
-static void sdr_set_bits(void __iomem *reg, u32 bs)
+static void sdr_set_bits(void __iomem *reg, u32 bs, spinlock_t *lock)
 {
-	u32 val = readl(reg);
+	u32 val;
+	unsigned long flags;
 
+	spin_lock_irqsave(lock, flags);
+	val = readl(reg);
 	val |= bs;
 	writel(val, reg);
+	spin_unlock_irqrestore(lock, flags);
 }
 
-static void sdr_clr_bits(void __iomem *reg, u32 bs)
+static void sdr_clr_bits(void __iomem *reg, u32 bs, spinlock_t *lock)
 {
-	u32 val = readl(reg);
+	u32 val;
+	unsigned long flags;
 
+	spin_lock_irqsave(lock, flags);
+	val = readl(reg);
 	val &= ~bs;
 	writel(val, reg);
+	spin_unlock_irqrestore(lock, flags);
 }
 
-static void sdr_set_field(void __iomem *reg, u32 field, u32 val)
+static void sdr_set_field(void __iomem *reg, u32 field, u32 val, spinlock_t *lock)
 {
-	unsigned int tv = readl(reg);
+	unsigned int tv;
+	unsigned long flags;
 
+	spin_lock_irqsave(lock, flags);
+	tv = readl(reg);
 	tv &= ~field;
 	tv |= ((val) << (ffs((unsigned int)field) - 1));
 	writel(tv, reg);
+	spin_unlock_irqrestore(lock, flags);
 }
 
-static void sdr_get_field(void __iomem *reg, u32 field, u32 *val)
+static void sdr_get_field(void __iomem *reg, u32 field, u32 *val, spinlock_t *lock)
 {
-	unsigned int tv = readl(reg);
+	unsigned int tv;
+	unsigned long flags;
 
+	spin_lock_irqsave(lock, flags);
+	tv = readl(reg);
 	*val = ((tv & field) >> (ffs((unsigned int)field) - 1));
+	spin_unlock_irqrestore(lock, flags);
 }
 
 static void msdc_reset_hw(struct msdc_host *host)
 {
 	u32 val;
 
-	sdr_set_bits(host->base + MSDC_CFG, MSDC_CFG_RST);
+	sdr_set_bits(host->base + MSDC_CFG, MSDC_CFG_RST, &host->lock);
 	while (readl(host->base + MSDC_CFG) & MSDC_CFG_RST)
 		cpu_relax();
 
-	sdr_set_bits(host->base + MSDC_FIFOCS, MSDC_FIFOCS_CLR);
+	sdr_set_bits(host->base + MSDC_FIFOCS, MSDC_FIFOCS_CLR, &host->lock);
 	while (readl(host->base + MSDC_FIFOCS) & MSDC_FIFOCS_CLR)
 		cpu_relax();
 
@@ -439,7 +459,7 @@ static inline void msdc_dma_setup(struct msdc_host *host, struct msdc_dma *dma,
 		bd[j].bd_info |= msdc_dma_calcs((u8 *)(&bd[j]), 16) << 8;
 	}
 
-	sdr_set_field(host->base + MSDC_DMA_CFG, MSDC_DMA_CFG_DECSEN, 1);
+	sdr_set_field(host->base + MSDC_DMA_CFG, MSDC_DMA_CFG_DECSEN, 1, &host->lock);
 	dma_ctrl = readl_relaxed(host->base + MSDC_DMA_CTRL);
 	dma_ctrl &= ~(MSDC_DMA_CTRL_BRUSTSZ | MSDC_DMA_CTRL_MODE);
 	dma_ctrl |= (MSDC_BURST_64B << 12 | 1 << 8);
@@ -491,13 +511,13 @@ static void msdc_set_timeout(struct msdc_host *host, u32 ns, u32 clks)
 		timeout = (ns + clk_ns - 1) / clk_ns + clks;
 		/* in 1048576 sclk cycle unit */
 		timeout = (timeout + (0x1 << 20) - 1) >> 20;
-		sdr_get_field(host->base + MSDC_CFG, MSDC_CFG_CKMOD, &mode);
+		sdr_get_field(host->base + MSDC_CFG, MSDC_CFG_CKMOD, &mode, &host->lock);
 		/*DDR mode will double the clk cycles for data timeout */
 		timeout = mode >= 2 ? timeout * 2 : timeout;
 		timeout = timeout > 1 ? timeout - 1 : 0;
 		timeout = timeout > 255 ? 255 : timeout;
 	}
-	sdr_set_field(host->base + SDC_CFG, SDC_CFG_DTOC, timeout);
+	sdr_set_field(host->base + SDC_CFG, SDC_CFG_DTOC, timeout, &host->lock);
 }
 
 static void msdc_gate_clock(struct msdc_host *host)
@@ -524,13 +544,13 @@ static void msdc_set_mclk(struct msdc_host *host, unsigned char timing, u32 hz)
 	if (!hz) {
 		dev_dbg(host->dev, "set mclk to 0\n");
 		host->mclk = 0;
-		sdr_clr_bits(host->base + MSDC_CFG, MSDC_CFG_CKPDN);
+		sdr_clr_bits(host->base + MSDC_CFG, MSDC_CFG_CKPDN, &host->lock);
 		return;
 	}
 
 	flags = readl(host->base + MSDC_INTEN);
-	sdr_clr_bits(host->base + MSDC_INTEN, flags);
-	sdr_clr_bits(host->base + MSDC_CFG, MSDC_CFG_HS400_CK_MODE);
+	sdr_clr_bits(host->base + MSDC_INTEN, flags, &host->lock);
+	sdr_clr_bits(host->base + MSDC_CFG, MSDC_CFG_HS400_CK_MODE, &host->lock);
 	if (timing == MMC_TIMING_UHS_DDR50 ||
 	    timing == MMC_TIMING_MMC_DDR52 ||
 	    timing == MMC_TIMING_MMC_HS400) {
@@ -551,7 +571,7 @@ static void msdc_set_mclk(struct msdc_host *host, unsigned char timing, u32 hz)
 		if (timing == MMC_TIMING_MMC_HS400 &&
 		    hz >= (host->src_clk_freq >> 1)) {
 			sdr_set_bits(host->base + MSDC_CFG,
-				     MSDC_CFG_HS400_CK_MODE);
+				     MSDC_CFG_HS400_CK_MODE, &host->lock);
 			sclk = host->src_clk_freq >> 1;
 			div = 0; /* div is ignore when bit18 is set */
 		}
@@ -570,8 +590,8 @@ static void msdc_set_mclk(struct msdc_host *host, unsigned char timing, u32 hz)
 		}
 	}
 	sdr_set_field(host->base + MSDC_CFG, MSDC_CFG_CKMOD | MSDC_CFG_CKDIV,
-			(mode << 8) | (div % 0xff));
-	sdr_set_bits(host->base + MSDC_CFG, MSDC_CFG_CKPDN);
+			(mode << 8) | (div % 0xff), &host->lock);
+	sdr_set_bits(host->base + MSDC_CFG, MSDC_CFG_CKPDN, &host->lock);
 	while (!(readl(host->base + MSDC_CFG) & MSDC_CFG_CKSTB))
 		cpu_relax();
 	host->sclk = sclk;
@@ -579,9 +599,9 @@ static void msdc_set_mclk(struct msdc_host *host, unsigned char timing, u32 hz)
 	host->timing = timing;
 	/* need because clk changed. */
 	msdc_set_timeout(host, host->timeout_ns, host->timeout_clks);
-	sdr_set_bits(host->base + MSDC_INTEN, flags);
+	sdr_set_bits(host->base + MSDC_INTEN, flags, &host->lock);
 
-	dev_dbg(host->dev, "sclk: %d, timing: %d\n", host->sclk, timing);
+	dev_err(host->dev, "sclk: %d, timing: %d\n", host->sclk, timing);
 }
 
 static inline u32 msdc_cmd_find_resp(struct msdc_host *host,
@@ -625,7 +645,8 @@ static inline u32 msdc_cmd_prepare_raw_cmd(struct msdc_host *host,
 
 	host->cmd_rsp = resp;
 
-	if ((opcode == SD_IO_RW_DIRECT && cmd->flags == (unsigned int) -1) ||
+	if ((opcode == SD_IO_RW_DIRECT &&
+	    ((cmd->arg >> 9) & 0x1FFFF) == SDIO_CCCR_ABORT) ||
 	    opcode == MMC_STOP_TRANSMISSION)
 		rawcmd |= (0x1 << 14);
 	else if (opcode == SD_SWITCH_VOLTAGE)
@@ -654,7 +675,7 @@ static inline u32 msdc_cmd_prepare_raw_cmd(struct msdc_host *host,
 		else
 			rawcmd |= (0x1 << 11);
 		/* Always use dma mode */
-		sdr_clr_bits(host->base + MSDC_CFG, MSDC_CFG_PIO);
+		sdr_clr_bits(host->base + MSDC_CFG, MSDC_CFG_PIO, &host->lock);
 
 		if (host->timeout_ns != data->timeout_ns ||
 		    host->timeout_clks != data->timeout_clks)
@@ -670,15 +691,18 @@ static void msdc_start_data(struct msdc_host *host, struct mmc_request *mrq,
 			    struct mmc_command *cmd, struct mmc_data *data)
 {
 	bool read;
+	unsigned long flags;
 
 	WARN_ON(host->data);
+	spin_lock_irqsave(&host->irqlock, flags);
 	host->data = data;
+	spin_unlock_irqrestore(&host->irqlock, flags);
 	read = data->flags & MMC_DATA_READ;
 
 	mod_delayed_work(system_wq, &host->req_timeout, DAT_TIMEOUT);
 	msdc_dma_setup(host, &host->dma, data);
-	sdr_set_bits(host->base + MSDC_INTEN, data_ints_mask);
-	sdr_set_field(host->base + MSDC_DMA_CTRL, MSDC_DMA_CTRL_START, 1);
+	sdr_set_bits(host->base + MSDC_INTEN, data_ints_mask, &host->lock);
+	sdr_set_field(host->base + MSDC_DMA_CTRL, MSDC_DMA_CTRL_START, 1, &host->lock);
 	dev_dbg(host->dev, "DMA start\n");
 	dev_dbg(host->dev, "%s: cmd=%d DMA data: %d blocks; read=%d\n",
 			__func__, cmd->opcode, data->blocks, read);
@@ -719,17 +743,18 @@ static void msdc_track_cmd_data(struct msdc_host *host,
 
 static void msdc_request_done(struct msdc_host *host, struct mmc_request *mrq)
 {
-	unsigned long flags;
 	bool ret;
+	unsigned long flags;
 
 	ret = cancel_delayed_work(&host->req_timeout);
 	if (!ret) {
 		/* delay work already running */
 		return;
 	}
-	spin_lock_irqsave(&host->lock, flags);
+
+	spin_lock_irqsave(&host->irqlock, flags);
 	host->mrq = NULL;
-	spin_unlock_irqrestore(&host->lock, flags);
+	spin_unlock_irqrestore(&host->irqlock, flags);
 
 	msdc_track_cmd_data(host, mrq->cmd, mrq->data);
 	if (mrq->data)
@@ -746,8 +771,8 @@ static bool msdc_cmd_done(struct msdc_host *host, int events,
 {
 	bool done = false;
 	bool sbc_error;
-	unsigned long flags;
 	u32 *rsp = cmd->resp;
+	unsigned long flags;
 
 	if (mrq->sbc && cmd == mrq->cmd &&
 	    (events & (MSDC_INT_ACMDRDY | MSDC_INT_ACMDCRCERR
@@ -758,18 +783,20 @@ static bool msdc_cmd_done(struct msdc_host *host, int events,
 
 	if (!sbc_error && !(events & (MSDC_INT_CMDRDY
 					| MSDC_INT_RSPCRCERR
-					| MSDC_INT_CMDTMO)))
+					| MSDC_INT_CMDTMO))) {
+		dev_err(host->dev, "jct debug: fail::: events: 0x%x\n", events);
 		return done;
+	}
 
-	spin_lock_irqsave(&host->lock, flags);
 	done = !host->cmd;
+	spin_lock_irqsave(&host->irqlock, flags);
 	host->cmd = NULL;
-	spin_unlock_irqrestore(&host->lock, flags);
+	spin_unlock_irqrestore(&host->irqlock, flags);
 
 	if (done)
 		return true;
 
-	sdr_clr_bits(host->base + MSDC_INTEN, cmd_ints_mask);
+	sdr_clr_bits(host->base + MSDC_INTEN, cmd_ints_mask, &host->lock);
 
 	if (cmd->flags & MMC_RSP_PRESENT) {
 		if (cmd->flags & MMC_RSP_136) {
@@ -793,7 +820,7 @@ static bool msdc_cmd_done(struct msdc_host *host, int events,
 		}
 	}
 	if (cmd->error)
-		dev_dbg(host->dev,
+		dev_err(host->dev,
 				"%s: cmd=%d arg=%08X; rsp %08X; cmd_error=%d\n",
 				__func__, cmd->opcode, cmd->arg, rsp[0],
 				cmd->error);
@@ -842,9 +869,7 @@ static void msdc_start_command(struct msdc_host *host,
 		struct mmc_request *mrq, struct mmc_command *cmd)
 {
 	u32 rawcmd;
-
-	WARN_ON(host->cmd);
-	host->cmd = cmd;
+	unsigned long flags;
 
 	if (!msdc_cmd_is_ready(host, mrq, cmd))
 		return;
@@ -859,7 +884,16 @@ static void msdc_start_command(struct msdc_host *host,
 	rawcmd = msdc_cmd_prepare_raw_cmd(host, mrq, cmd);
 	mod_delayed_work(system_wq, &host->req_timeout, DAT_TIMEOUT);
 
-	sdr_set_bits(host->base + MSDC_INTEN, cmd_ints_mask);
+	sdr_set_bits(host->base + MSDC_INTEN, cmd_ints_mask, &host->lock);
+	mb();
+	if (cmd->opcode == 53 && !(readl(host->base + MSDC_INTEN))) {
+		pr_err("JCT debug inten is 0!\n");
+		BUG();
+	}
+	WARN_ON(host->cmd);
+	spin_lock_irqsave(&host->irqlock, flags);
+	host->cmd = cmd;
+	spin_unlock_irqrestore(&host->irqlock, flags);
 	writel(cmd->arg, host->base + SDC_ARG);
 	writel(rawcmd, host->base + SDC_CMD);
 }
@@ -880,10 +914,14 @@ static void msdc_cmd_next(struct msdc_host *host,
 static void msdc_ops_request(struct mmc_host *mmc, struct mmc_request *mrq)
 {
 	struct msdc_host *host = mmc_priv(mmc);
+	unsigned long flags;
 
 	host->error = 0;
 	WARN_ON(host->mrq);
+
+	spin_lock_irqsave(&host->irqlock, flags);
 	host->mrq = mrq;
+	spin_unlock_irqrestore(&host->irqlock, flags);
 
 	pm_runtime_get_sync(host->dev);
 
@@ -943,18 +981,18 @@ static bool msdc_data_xfer_done(struct msdc_host *host, u32 events,
 				struct mmc_request *mrq, struct mmc_data *data)
 {
 	struct mmc_command *stop = data->stop;
-	unsigned long flags;
 	bool done;
+	unsigned long flags;
 	unsigned int check_data = events &
 	    (MSDC_INT_XFER_COMPL | MSDC_INT_DATCRCERR | MSDC_INT_DATTMO
 	     | MSDC_INT_DMA_BDCSERR | MSDC_INT_DMA_GPDCSERR
 	     | MSDC_INT_DMA_PROTECT);
 
-	spin_lock_irqsave(&host->lock, flags);
 	done = !host->data;
+	spin_lock_irqsave(&host->irqlock, flags);
 	if (check_data)
 		host->data = NULL;
-	spin_unlock_irqrestore(&host->lock, flags);
+	spin_unlock_irqrestore(&host->irqlock, flags);
 
 	if (done)
 		return true;
@@ -963,10 +1001,10 @@ static bool msdc_data_xfer_done(struct msdc_host *host, u32 events,
 		dev_dbg(host->dev, "DMA status: 0x%8X\n",
 				readl(host->base + MSDC_DMA_CFG));
 		sdr_set_field(host->base + MSDC_DMA_CTRL, MSDC_DMA_CTRL_STOP,
-				1);
+				1, &host->lock);
 		while (readl(host->base + MSDC_DMA_CFG) & MSDC_DMA_CFG_STS)
 			cpu_relax();
-		sdr_clr_bits(host->base + MSDC_INTEN, data_ints_mask);
+		sdr_clr_bits(host->base + MSDC_INTEN, data_ints_mask, &host->lock);
 		dev_dbg(host->dev, "DMA stop\n");
 
 		if ((events & MSDC_INT_XFER_COMPL) && (!stop || !stop->error)) {
@@ -1074,14 +1112,15 @@ static void msdc_request_timeout(struct work_struct *work)
 		dev_err(host->dev, "%s: aborting mrq=%p cmd=%d\n", __func__,
 				host->mrq, host->mrq->cmd->opcode);
 		if (host->cmd) {
-			dev_err(host->dev, "%s: aborting cmd=%d\n",
-					__func__, host->cmd->opcode);
+			dev_err(host->dev, "%s: aborting cmd=%d, arg=0x%x, MSDC_INT: 0x%x, MSDC_INTEN: 0x%x\n",
+					__func__, host->cmd->opcode, host->cmd->arg,
+					readl(host->base + MSDC_INT), readl(host->base + MSDC_INTEN));
 			msdc_cmd_done(host, MSDC_INT_CMDTMO, host->mrq,
 					host->cmd);
 		} else if (host->data) {
-			dev_err(host->dev, "%s: abort data: cmd%d; %d blocks\n",
+			dev_err(host->dev, "%s: abort data: cmd%d; %d blocks, MSDC_INT: 0x%x, MSDC_INTEN: 0x%x\n",
 					__func__, host->mrq->cmd->opcode,
-					host->data->blocks);
+					host->data->blocks, readl(host->base + MSDC_INT), readl(host->base + MSDC_INTEN));
 			msdc_data_xfer_done(host, MSDC_INT_DATTMO, host->mrq,
 					host->data);
 		}
@@ -1091,43 +1130,46 @@ static void msdc_request_timeout(struct work_struct *work)
 static irqreturn_t msdc_irq(int irq, void *dev_id)
 {
 	struct msdc_host *host = (struct msdc_host *) dev_id;
+	unsigned long flags;
+	struct mmc_request *mrq;
+	struct mmc_command *cmd;
+	struct mmc_data *data;
+	u32 events, event_mask;
 
-	while (true) {
-		unsigned long flags;
-		struct mmc_request *mrq;
-		struct mmc_command *cmd;
-		struct mmc_data *data;
-		u32 events, event_mask;
+	events = readl(host->base + MSDC_INT);
+	event_mask = readl(host->base + MSDC_INTEN);
+	/* clear interrupts */
+	writel(events & event_mask, host->base + MSDC_INT);
 
-		spin_lock_irqsave(&host->lock, flags);
-		events = readl(host->base + MSDC_INT);
-		event_mask = readl(host->base + MSDC_INTEN);
-		/* clear interrupts */
-		writel(events & event_mask, host->base + MSDC_INT);
+	spin_lock_irqsave(&host->irqlock, flags);
+	mrq = ACCESS_ONCE(host->mrq);
+	cmd = ACCESS_ONCE(host->cmd);
+	data = ACCESS_ONCE(host->data);
+	spin_unlock_irqrestore(&host->irqlock, flags);
 
-		mrq = host->mrq;
-		cmd = host->cmd;
-		data = host->data;
-		spin_unlock_irqrestore(&host->lock, flags);
+	if ((events & event_mask)& MSDC_INT_SDIOIRQ) {
+		mmc_signal_sdio_irq(host->mmc);
+		if (!mrq)
+			return IRQ_HANDLED;
+	}
 
-		if (!(events & event_mask))
-			break;
+	if (!(events & (event_mask & ~MSDC_INT_SDIOIRQ)))
+		return IRQ_HANDLED;
 
-		if (!mrq) {
-			dev_err(host->dev,
+	if (!mrq) {
+		dev_err(host->dev,
 				"%s: MRQ=NULL; events=%08X; event_mask=%08X\n",
 				__func__, events, event_mask);
-			WARN_ON(1);
-			break;
-		}
-
-		dev_dbg(host->dev, "%s: events=%08X\n", __func__, events);
-
-		if (cmd)
-			msdc_cmd_done(host, events, mrq, cmd);
-		else if (data)
-			msdc_data_xfer_done(host, events, mrq, data);
+		WARN_ON(1);
+		return IRQ_HANDLED;
 	}
+
+	dev_dbg(host->dev, "%s: events=%08X\n", __func__, events);
+
+	if (cmd)
+		msdc_cmd_done(host, events, mrq, cmd);
+	else if (data)
+		msdc_data_xfer_done(host, events, mrq, data);
 
 	return IRQ_HANDLED;
 }
@@ -1137,37 +1179,39 @@ static void msdc_init_hw(struct msdc_host *host)
 	u32 val;
 
 	/* Configure to MMC/SD mode, clock free running */
-	sdr_set_bits(host->base + MSDC_CFG, MSDC_CFG_MODE | MSDC_CFG_CKPDN);
+	sdr_set_bits(host->base + MSDC_CFG, MSDC_CFG_MODE | MSDC_CFG_CKPDN, &host->lock);
 
 	/* Reset */
 	msdc_reset_hw(host);
 
 	/* Disable card detection */
-	sdr_clr_bits(host->base + MSDC_PS, MSDC_PS_CDEN);
+	sdr_clr_bits(host->base + MSDC_PS, MSDC_PS_CDEN, &host->lock);
 
 	/* Disable and clear all interrupts */
 	writel(0, host->base + MSDC_INTEN);
 	val = readl(host->base + MSDC_INT);
 	writel(val, host->base + MSDC_INT);
 
-	writel(0, host->base + MSDC_PAD_TUNE);
+	sdr_set_field(host->base + MSDC_PAD_TUNE, MSDC_PAD_TUNE_CLKTDLY, host->sdr104_clk_delay, &host->lock);
 	writel(0, host->base + MSDC_IOCON);
-	sdr_set_field(host->base + MSDC_IOCON, MSDC_IOCON_DDLSEL, 0);
+	sdr_set_field(host->base + MSDC_IOCON, MSDC_IOCON_DDLSEL, 0, &host->lock);
 	writel(0x403c0046, host->base + MSDC_PATCH_BIT);
-	sdr_set_field(host->base + MSDC_PATCH_BIT, MSDC_CKGEN_MSDC_DLY_SEL, 1);
+	sdr_set_field(host->base + MSDC_PATCH_BIT, MSDC_CKGEN_MSDC_DLY_SEL, 1, &host->lock);
 	writel(0xffff0089, host->base + MSDC_PATCH_BIT1);
-	sdr_set_bits(host->base + EMMC50_CFG0, EMMC50_CFG_CFCSTS_SEL);
+	sdr_set_bits(host->base + EMMC50_CFG0, EMMC50_CFG_CFCSTS_SEL, &host->lock);
 
 	/* Configure to enable SDIO mode.
 	 * it's must otherwise sdio cmd5 failed
 	 */
-	sdr_set_bits(host->base + SDC_CFG, SDC_CFG_SDIO);
+	sdr_set_bits(host->base + SDC_CFG, SDC_CFG_SDIO, &host->lock);
 
-	/* disable detect SDIO device interrupt function */
-	sdr_clr_bits(host->base + SDC_CFG, SDC_CFG_SDIOIDE);
-
+	if (host->mmc->caps & MMC_CAP_SDIO_IRQ)
+		sdr_set_bits(host->base + SDC_CFG, SDC_CFG_SDIOIDE, &host->lock);
+	else
+		/* disable detect SDIO device interrupt function */
+		sdr_clr_bits(host->base + SDC_CFG, SDC_CFG_SDIOIDE, &host->lock);
 	/* Configure to default data timeout */
-	sdr_set_field(host->base + SDC_CFG, SDC_CFG_DTOC, 3);
+	sdr_set_field(host->base + SDC_CFG, SDC_CFG_DTOC, 3, &host->lock);
 
 	dev_dbg(host->dev, "init hardware done!");
 }
@@ -1318,19 +1362,19 @@ static int msdc_tune_response(struct mmc_host *mmc, u32 opcode)
 	int cmd_err;
 	int i;
 
-	sdr_clr_bits(host->base + MSDC_IOCON, MSDC_IOCON_RSPL);
+	sdr_clr_bits(host->base + MSDC_IOCON, MSDC_IOCON_RSPL, &host->lock);
 	for (i = 0 ; i < PAD_DELAY_MAX; i++) {
 		sdr_set_field(host->base + MSDC_PAD_TUNE,
-			      MSDC_PAD_TUNE_CMDRDLY, i);
+			      MSDC_PAD_TUNE_CMDRDLY, i, &host->lock);
 		mmc_send_tuning(mmc, opcode, &cmd_err);
 		if (!cmd_err)
 			rise_delay |= (1 << i);
 	}
 
-	sdr_set_bits(host->base + MSDC_IOCON, MSDC_IOCON_RSPL);
+	sdr_set_bits(host->base + MSDC_IOCON, MSDC_IOCON_RSPL, &host->lock);
 	for (i = 0; i < PAD_DELAY_MAX; i++) {
 		sdr_set_field(host->base + MSDC_PAD_TUNE,
-			      MSDC_PAD_TUNE_CMDRDLY, i);
+			      MSDC_PAD_TUNE_CMDRDLY, i, &host->lock);
 		mmc_send_tuning(mmc, opcode, &cmd_err);
 		if (!cmd_err)
 			fall_delay |= (1 << i);
@@ -1341,14 +1385,14 @@ static int msdc_tune_response(struct mmc_host *mmc, u32 opcode)
 
 	final_maxlen = max(final_rise_delay.maxlen, final_fall_delay.maxlen);
 	if (final_maxlen == final_rise_delay.maxlen) {
-		sdr_clr_bits(host->base + MSDC_IOCON, MSDC_IOCON_RSPL);
+		sdr_clr_bits(host->base + MSDC_IOCON, MSDC_IOCON_RSPL, &host->lock);
 		sdr_set_field(host->base + MSDC_PAD_TUNE, MSDC_PAD_TUNE_CMDRDLY,
-			      final_rise_delay.final_phase);
+			      final_rise_delay.final_phase, &host->lock);
 		final_delay = final_rise_delay.final_phase;
 	} else {
-		sdr_set_bits(host->base + MSDC_IOCON, MSDC_IOCON_RSPL);
+		sdr_set_bits(host->base + MSDC_IOCON, MSDC_IOCON_RSPL, &host->lock);
 		sdr_set_field(host->base + MSDC_PAD_TUNE, MSDC_PAD_TUNE_CMDRDLY,
-			      final_fall_delay.final_phase);
+			      final_fall_delay.final_phase, &host->lock);
 		final_delay = final_fall_delay.final_phase;
 	}
 
@@ -1363,21 +1407,21 @@ static int msdc_tune_data(struct mmc_host *mmc, u32 opcode)
 	u8 final_delay, final_maxlen;
 	int i, ret;
 
-	sdr_clr_bits(host->base + MSDC_IOCON, MSDC_IOCON_DSPL);
-	sdr_clr_bits(host->base + MSDC_IOCON, MSDC_IOCON_W_DSPL);
+	sdr_clr_bits(host->base + MSDC_IOCON, MSDC_IOCON_DSPL, &host->lock);
+	sdr_clr_bits(host->base + MSDC_IOCON, MSDC_IOCON_W_DSPL, &host->lock);
 	for (i = 0 ; i < PAD_DELAY_MAX; i++) {
 		sdr_set_field(host->base + MSDC_PAD_TUNE,
-			      MSDC_PAD_TUNE_DATRRDLY, i);
+			      MSDC_PAD_TUNE_DATRRDLY, i, &host->lock);
 		ret = mmc_send_tuning(mmc, opcode, NULL);
 		if (!ret)
 			rise_delay |= (1 << i);
 	}
 
-	sdr_set_bits(host->base + MSDC_IOCON, MSDC_IOCON_DSPL);
-	sdr_set_bits(host->base + MSDC_IOCON, MSDC_IOCON_W_DSPL);
+	sdr_set_bits(host->base + MSDC_IOCON, MSDC_IOCON_DSPL, &host->lock);
+	sdr_set_bits(host->base + MSDC_IOCON, MSDC_IOCON_W_DSPL, &host->lock);
 	for (i = 0; i < PAD_DELAY_MAX; i++) {
 		sdr_set_field(host->base + MSDC_PAD_TUNE,
-			      MSDC_PAD_TUNE_DATRRDLY, i);
+			      MSDC_PAD_TUNE_DATRRDLY, i, &host->lock);
 		ret = mmc_send_tuning(mmc, opcode, NULL);
 		if (!ret)
 			fall_delay |= (1 << i);
@@ -1391,18 +1435,18 @@ static int msdc_tune_data(struct mmc_host *mmc, u32 opcode)
 	if (final_rise_delay.maxlen >= 10)
 		final_maxlen = final_rise_delay.maxlen;
 	if (final_maxlen == final_rise_delay.maxlen) {
-		sdr_clr_bits(host->base + MSDC_IOCON, MSDC_IOCON_DSPL);
-		sdr_clr_bits(host->base + MSDC_IOCON, MSDC_IOCON_W_DSPL);
+		sdr_clr_bits(host->base + MSDC_IOCON, MSDC_IOCON_DSPL, &host->lock);
+		sdr_clr_bits(host->base + MSDC_IOCON, MSDC_IOCON_W_DSPL, &host->lock);
 		sdr_set_field(host->base + MSDC_PAD_TUNE,
 			      MSDC_PAD_TUNE_DATRRDLY,
-			      final_rise_delay.final_phase);
+			      final_rise_delay.final_phase, &host->lock);
 		final_delay = final_rise_delay.final_phase;
 	} else {
-		sdr_set_bits(host->base + MSDC_IOCON, MSDC_IOCON_DSPL);
-		sdr_set_bits(host->base + MSDC_IOCON, MSDC_IOCON_W_DSPL);
+		sdr_set_bits(host->base + MSDC_IOCON, MSDC_IOCON_DSPL, &host->lock);
+		sdr_set_bits(host->base + MSDC_IOCON, MSDC_IOCON_W_DSPL, &host->lock);
 		sdr_set_field(host->base + MSDC_PAD_TUNE,
 			      MSDC_PAD_TUNE_DATRRDLY,
-			      final_fall_delay.final_phase);
+			      final_fall_delay.final_phase, &host->lock);
 		final_delay = final_fall_delay.final_phase;
 	}
 
@@ -1442,9 +1486,46 @@ static void msdc_hw_reset(struct mmc_host *mmc)
 {
 	struct msdc_host *host = mmc_priv(mmc);
 
-	sdr_set_bits(host->base + EMMC_IOCON, 1);
+	sdr_set_bits(host->base + EMMC_IOCON, 1, &host->lock);
 	udelay(10); /* 10us is enough */
-	sdr_clr_bits(host->base + EMMC_IOCON, 1);
+	sdr_clr_bits(host->base + EMMC_IOCON, 1, &host->lock);
+}
+
+/**
+ * msdc_recheck_sdio_irq - recheck whether the SDIO IRQ is lost
+ * @host: The host to check.
+ *
+ * Host controller may lost interrupt in some special case.
+ * Add sdio IRQ recheck mechanism to make sure all interrupts
+ * can be processed immediately
+ *
+*/
+static void msdc_recheck_sdio_irq(struct msdc_host *host)
+{
+	u32 reg_int, reg_ps;
+
+	if (host->mmc->caps & MMC_CAP_SDIO_IRQ) {
+		reg_int = readl(host->base + MSDC_INT);
+		reg_ps  = readl(host->base + MSDC_PS);
+		if (!((reg_int & MSDC_INT_SDIOIRQ) || (reg_ps & MSDC_PS_DATA1)))
+			mmc_signal_sdio_irq(host->mmc);
+	}
+}
+
+static void msdc_enable_sdio_irq(struct mmc_host *mmc, int enable)
+{
+	struct msdc_host *host = mmc_priv(mmc);
+
+	if (enable) {
+		pm_runtime_get_sync(host->dev);
+		msdc_recheck_sdio_irq(host);
+		sdr_set_bits(host->base + SDC_CFG, SDC_CFG_SDIOIDE, &host->lock);
+		sdr_set_bits(host->base + MSDC_INTEN, MSDC_INTEN_SDIOIRQ, &host->lock);
+	} else {
+		sdr_clr_bits(host->base + MSDC_INTEN, MSDC_INTEN_SDIOIRQ, &host->lock);
+		pm_runtime_mark_last_busy(host->dev);
+		pm_runtime_put_autosuspend(host->dev);
+	}
 }
 
 static struct mmc_host_ops mt_msdc_ops = {
@@ -1457,6 +1538,7 @@ static struct mmc_host_ops mt_msdc_ops = {
 	.execute_tuning = msdc_execute_tuning,
 	.prepare_hs400_tuning = msdc_prepare_hs400_tuning,
 	.hw_reset = msdc_hw_reset,
+	.enable_sdio_irq = msdc_enable_sdio_irq,
 };
 
 static int msdc_drv_probe(struct platform_device *pdev)
@@ -1535,6 +1617,12 @@ static int msdc_drv_probe(struct platform_device *pdev)
 		dev_dbg(&pdev->dev, "hs400-ds-delay: %x\n",
 			host->hs400_ds_delay);
 
+
+	if (!of_property_read_u32(pdev->dev.of_node, "sdr104-clk-delay",
+				&host->sdr104_clk_delay));
+		dev_dbg(&pdev->dev, "sdr104-clk-delay: %x\n",
+			host->sdr104_clk_delay);
+
 	host->dev = &pdev->dev;
 	host->mmc = mmc;
 	host->src_clk_freq = clk_get_rate(host->src_clk);
@@ -1567,6 +1655,7 @@ static int msdc_drv_probe(struct platform_device *pdev)
 	msdc_init_gpd_bd(host, &host->dma);
 	INIT_DELAYED_WORK(&host->req_timeout, msdc_request_timeout);
 	spin_lock_init(&host->lock);
+	spin_lock_init(&host->irqlock);
 
 	platform_set_drvdata(pdev, mmc);
 	msdc_ungate_clock(host);
