@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "856aa2d7_b7a2e818",
+        "filename": "drivers/gpu/drm/bridge/dw_hdmi.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 2581,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-12-11T01:31:46Z",
+      "side": 1,
+      "message": "The \"may be called with irqs disabled\" documentation should probably go near the definition of these callbacks in this struct.",
+      "range": {
+        "startLine": 2581,
+        "startChar": 8,
+        "endLine": 2581,
+        "endChar": 26
+      },
+      "revId": "c1ec5735c13b8802d16c515d86abe0cd72bf8858",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
