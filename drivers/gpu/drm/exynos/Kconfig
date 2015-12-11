@@ -82,4 +82,10 @@ config DRM_EXYNOS_GSC
 	bool "Exynos DRM GSC"
 	depends on DRM_EXYNOS_IPP && ARCH_EXYNOS5
 	help
-	  Choose this option if you want to use Exynos GSC for DRM.
+	  Choose this option if you want to use Exynos GSC for DRM IPP.
+
+config DRM_EXYNOS_GSC_OVERLAY
+	bool "Exynos DRM GSC overlay"
+	depends on DRM_EXYNOS && ARCH_EXYNOS5 && !DRM_EXYNOS_GSC
+	help
+	  Choose this option if you want to use Exynos GSC for DRM overlay.

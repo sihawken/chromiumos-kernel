@@ -190,6 +190,7 @@ struct exynos_drm_private {
 	unsigned int cpu_fence_context;
 	atomic_t cpu_fence_seqno;
 #endif
+	struct device *gsc_master_dev;
 };
 
 /*
@@ -269,5 +270,7 @@ extern struct platform_driver g2d_driver;
 extern struct platform_driver fimc_driver;
 extern struct platform_driver rotator_driver;
 extern struct platform_driver gsc_driver;
+extern struct platform_driver gsc_overlay_driver;
+extern struct platform_driver gsc_master_driver;
 extern struct platform_driver ipp_driver;
 #endif

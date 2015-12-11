@@ -489,7 +489,7 @@
 		reg = <0x10044120 0x20>;
 	};
 
-	gsc_0:  gsc@13e00000 {
+	gsc_0:  gsc@0x13e00000 {
 		compatible = "samsung,exynos5-gsc";
 		reg = <0x13e00000 0x1000>;
 		interrupts = <0 85 0>;
@@ -499,12 +499,18 @@
 	};
 
 	gsc_1:  gsc@0x13e10000 {
-		compatible = "samsung,exynos5-gsc";
+		compatible = "samsung,exynos-drm-gsc";
 		reg = <0x13e10000 0x1000>;
 		interrupts = <0 86 0>;
 		clocks = <&clock 466>;
 		clock-names = "gscl";
 		samsung,power-domain = <&gsc_pd>;
+	};
+
+	gsc_master: gsc_master@0x10050214 {
+		compatible = "samsung,exynos-drm-gsc-master";
+		reg = <0x10050214 0x4>,
+		      <0x10050220 0x4>;
 	};
 
 	dwmmc_0: dwmmc0@12200000 {

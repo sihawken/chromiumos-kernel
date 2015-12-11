@@ -1067,6 +1067,10 @@ static int __qbuf_dmabuf(struct vb2_buffer *vb, const struct v4l2_buffer *b)
 
 		vb->planes[plane].dbuf = dbuf;
 		vb->planes[plane].mem_priv = mem_priv;
+
+		vb->v4l2_planes[plane].m.fd = planes[plane].m.fd;
+		vb->v4l2_planes[plane].length = planes[plane].length;
+		vb->v4l2_planes[plane].data_offset = planes[plane].data_offset;
 	}
 
 	/* TODO: This pins the buffer(s) with  dma_buf_map_attachment()).. but

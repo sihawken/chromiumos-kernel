@@ -1,0 +1,15 @@
+Device-Tree bindings for drm gsc master driver
+
+Required properties:
+- compatible: should be "samsung,exynos-drm-gsc-master"
+- reg: should contain physical addresses locations and lengths
+	of SYSREG registers. DISP_BLK registers should be first,
+	followed by GSC_BLK registers.
+
+Example:
+
+	gsc_master: gsc_master@0x10050214 {
+		compatible = "samsung,exynos-drm-gsc-master";
+		reg = <0x10050214 0x4>,
+		      <0x10050220 0x4>;
+	};

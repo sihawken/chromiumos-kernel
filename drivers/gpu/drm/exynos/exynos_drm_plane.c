@@ -360,6 +360,7 @@ static int do_update_plane(struct drm_plane *plane,
 	struct kds_resource *res_list;
 	unsigned long shared = 0UL;
 #endif
+	bool is_using_gsc = (fb->pixel_format == DRM_FORMAT_NV12);
 
 	/* Copy the plane parameters so we can restore it later */
 	exynos_plane->crtc_x = crtc_x;
@@ -371,7 +372,8 @@ static int do_update_plane(struct drm_plane *plane,
 	exynos_plane->src_w = src_w >> 16;
 	exynos_plane->src_h = src_h >> 16;
 
-	exynos_sanitize_plane_coords(plane, crtc);
+	if (!is_using_gsc)
+		exynos_sanitize_plane_coords(plane, crtc);
 
 	cookie = kzalloc(sizeof(*cookie), GFP_KERNEL);
 	if (!cookie) {
