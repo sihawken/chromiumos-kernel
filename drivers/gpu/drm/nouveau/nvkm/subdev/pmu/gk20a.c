@@ -1788,9 +1788,25 @@ clean_up:
 }
 
 static void
+ap_callback_enable_ctrl(struct nvkm_pmu *pmu,
+		     struct pmu_msg *msg, void *param, u32 seq_desc, u32 status)
+{
+	nv_debug(pmu, "reply PMU_AP_CMD_ID_ENABLE_CTRL\n");
+}
+
+static void
+ap_callback_disable_ctrl(struct nvkm_pmu *pmu,
+		     struct pmu_msg *msg, void *param, u32 seq_desc, u32 status)
+{
+	nv_debug(pmu, "reply PMU_AP_CMD_ID_DISABLE_CTRL\n");
+}
+
+static void
 ap_callback_init_and_enable_ctrl(struct nvkm_pmu *pmu,
 		     struct pmu_msg *msg, void *param, u32 seq_desc, u32 status)
 {
+	struct gk20a_pmu_priv *priv = to_gk20a_priv(pmu);
+
 	if (WARN_ON(!msg))
 		return;
 
@@ -1799,6 +1815,8 @@ ap_callback_init_and_enable_ctrl(struct nvkm_pmu *pmu,
 
 	switch (msg->msg.pg.ap_msg.cmn.msg_id) {
 	case PMU_AP_MSG_ID_INIT_ACK:
+		priv->aelpg_initialised = true;
+		complete_all(&priv->aelpg_on_completion);
 		nv_debug(pmu, "reply PMU_AP_CMD_ID_INIT\n");
 		break;
 	default:
@@ -1847,6 +1865,19 @@ gk20a_pmu_ap_send_command(struct gk20a_pmu_priv *priv,
 			sizeof(struct pmu_ap_ctrl_init_params));
 
 		p_callback = ap_callback_init_and_enable_ctrl;
+		break;
+	case PMU_AP_CMD_ID_ENABLE_CTRL:
+	case PMU_AP_CMD_ID_DISABLE_CTRL:
+		cmd.cmd.pg.ap_cmd.init.cmd_type = PMU_PG_CMD_ID_AP;
+		cmd.cmd.pg.ap_cmd.init.cmd_id = cmd_id;
+		if (cmd_id == PMU_AP_CMD_ID_ENABLE_CTRL) {
+			nv_debug(pmu, "cmd post PMU_AP_CMD_ID_ENABLE_CTRL\n");
+			p_callback = ap_callback_enable_ctrl;
+		}
+		if (cmd_id == PMU_AP_CMD_ID_DISABLE_CTRL) {
+			nv_debug(pmu, "cmd post PMU_AP_CMD_ID_DISABLE_CTRL\n");
+			p_callback = ap_callback_disable_ctrl;
+		}
 		break;
 	default:
 		nv_error(pmu, "Invalid AP command %d\n", cmd_id);
@@ -2509,8 +2540,19 @@ gk20a_pmu_setup_hw(struct work_struct *work)
 		break;
 	case PMU_STATE_STARTED:
 		gk20a_pmu_enable_elpg(pmu);
-		gk20a_aelpg_init(priv);
-		gk20a_aelpg_init_and_enable(priv, PMU_AP_CTRL_ID_GRAPHICS);
+		mutex_lock(&priv->allow_aelpg_mutex);
+		reinit_completion(&priv->aelpg_on_completion);
+		if (priv->allow_aelpg) {
+			gk20a_aelpg_init(priv);
+			gk20a_aelpg_init_and_enable(priv,
+						       PMU_AP_CTRL_ID_GRAPHICS);
+			err =
+			wait_for_completion_timeout(&priv->aelpg_on_completion,
+							msecs_to_jiffies(2000));
+			if (!err)
+				nv_error(pmu, "AELPG on timeout\n");
+		}
+		mutex_unlock(&priv->allow_aelpg_mutex);
 		nv_debug(pmu, "PMU booted\n");
 		break;
 	default:
@@ -3167,6 +3209,70 @@ static const struct file_operations elpg_stats_fops = {
 	.release	= single_release,
 };
 
+static int allow_aelpg_show(struct seq_file *s, void *data)
+{
+	struct gk20a_pmu_priv *priv = s->private;
+
+	seq_printf(s, "%d\n", priv->allow_aelpg);
+	return 0;
+}
+
+static int allow_aelpg_open(struct inode *inode, struct file *file)
+{
+	return single_open(file, allow_aelpg_show, inode->i_private);
+}
+
+static ssize_t allow_aelpg_write(struct file *file,
+	const char __user *userbuf, size_t count, loff_t *ppos)
+{
+	struct seq_file *s = file->private_data;
+	struct gk20a_pmu_priv *priv = s->private;
+	struct nvkm_pmu *pmu = &priv->base;
+	struct device *dev = nv_device_base(nv_device(priv));
+	unsigned long val = 0;
+	union pmu_ap_cmd ap_cmd;
+	int ret;
+
+	if (kstrtoul_from_user(userbuf, count, 0, &val) < 0)
+		return -EINVAL;
+
+	ret = pm_runtime_get_sync(dev);
+	if (ret < 0) {
+		nv_error(pmu, "power up gpu failed: %d\n", ret);
+		return ret;
+	}
+
+	/* Don't turn on gk20a unnecessarily */
+	mutex_lock(&priv->allow_aelpg_mutex);
+	reinit_completion(&priv->aelpg_on_completion);
+	if (val && !priv->allow_aelpg && priv->pmu_ready) {
+		if (priv->aelpg_initialised)
+			gk20a_pmu_ap_send_command(priv, &ap_cmd,
+						    PMU_AP_CMD_ID_ENABLE_CTRL);
+		else {
+			gk20a_aelpg_init(priv);
+			gk20a_aelpg_init_and_enable(priv,
+						       PMU_AP_CTRL_ID_GRAPHICS);
+			ret =
+			wait_for_completion_timeout(&priv->aelpg_on_completion,
+							msecs_to_jiffies(2000));
+			if (!ret)
+				nv_error(pmu, "AELPG on timeout\n");
+		}
+	} else if (!val && priv->allow_aelpg && priv->pmu_ready) {
+		if (priv->aelpg_initialised)
+			gk20a_pmu_ap_send_command(priv, &ap_cmd,
+						    PMU_AP_CMD_ID_DISABLE_CTRL);
+	}
+
+	priv->allow_aelpg = !!val;
+	mutex_unlock(&priv->allow_aelpg_mutex);
+
+	pm_runtime_mark_last_busy(dev);
+	pm_runtime_put_autosuspend(dev);
+	return count;
+}
+
 static int allow_elpg_show(struct seq_file *s, void *data)
 {
 	struct gk20a_pmu_priv *priv = s->private;
@@ -3221,6 +3327,14 @@ static const struct file_operations allow_elpg_fops = {
 	.release	= single_release,
 };
 
+static const struct file_operations allow_aelpg_fops = {
+	.open		= allow_aelpg_open,
+	.read		= seq_read,
+	.write		= allow_aelpg_write,
+	.llseek		= seq_lseek,
+	.release	= single_release,
+};
+
 void
 gk20a_pmu_debugfs_unregister(struct gk20a_pmu_priv *priv)
 {
@@ -3230,32 +3344,48 @@ gk20a_pmu_debugfs_unregister(struct gk20a_pmu_priv *priv)
 int
 gk20a_pmu_debugfs_register(struct gk20a_pmu_priv *priv)
 {
+	struct nvkm_pmu *pmu = &priv->base;
 	struct dentry *d;
+	int ret;
 
 	priv->dbgfs_dir = debugfs_create_dir("PMU", NULL);
 	if (!priv->dbgfs_dir) {
-		pr_err("%s: Failed to make debugfs node\n", __func__);
+		nv_error(pmu, "%s: Failed to make debugfs node\n", __func__);
 		return -ENOMEM;
 	}
 
 	d = debugfs_create_file(
 		"elpg_stats", 0644, priv->dbgfs_dir, priv, &elpg_stats_fops);
 	if (!d) {
-		pr_err("elpg_stats register failed\n");
-		gk20a_pmu_debugfs_unregister(priv);
-		return -ENODEV;
+		nv_error(pmu, "elpg_stats register failed\n");
+		ret = -ENODEV;
+		goto error;
 	}
 
 	d = debugfs_create_file(
 		"allow_elpg", S_IRUGO | S_IWUSR, priv->dbgfs_dir, priv,
 				&allow_elpg_fops);
 	if (!d) {
-		pr_err("allow_elpg register failed\n");
-		gk20a_pmu_debugfs_unregister(priv);
-		return -ENODEV;
+		nv_error(pmu, "allow_elpg register failed\n");
+		ret = -ENODEV;
+		goto error;
+	}
+
+	d = debugfs_create_file(
+		"allow_aelpg", S_IRUGO | S_IWUSR, priv->dbgfs_dir, priv,
+				&allow_aelpg_fops);
+	if (!d) {
+		nv_error(pmu, "allow_aelpg register failed\n");
+		ret = -ENODEV;
+		goto error;
 	}
 
 	return 0;
+
+error:
+	gk20a_pmu_debugfs_unregister(priv);
+	return ret;
+
 }
 
 static int
@@ -3334,6 +3464,7 @@ gk20a_pmu_fini(struct nvkm_object *object, bool suspend)
 	pmu->elcg_enabled = false;
 	pmu->slcg_enabled = false;
 	pmu->blcg_enabled = false;
+	priv->aelpg_initialised = false;
 
 	nv_wr32(priv, 0x10a014, 0x00000060);
 
@@ -3359,6 +3490,7 @@ gk20a_pmu_dtor(struct nvkm_object *object)
 	kfree(priv->pmu_chip_data);
 	gk20a_pmu_debugfs_unregister(priv);
 	mutex_destroy(&priv->allow_elpg_mutex);
+	mutex_destroy(&priv->allow_aelpg_mutex);
 }
 
 struct gk20a_pmu_dvfs_data gk20a_dvfs_data = {
@@ -3387,6 +3519,7 @@ gk20a_pmu_ctor(struct nvkm_object *parent, struct nvkm_object *engine,
 	mutex_init(&priv->pmu_copy_lock);
 	mutex_init(&priv->pmu_seq_lock);
 	mutex_init(&priv->allow_elpg_mutex);
+	mutex_init(&priv->allow_aelpg_mutex);
 	mutex_init(&priv->elpg_mutex);
 	mutex_init(&priv->clk_gating_mutex);
 	init_completion(&pmu->gr_init);
@@ -3397,8 +3530,11 @@ gk20a_pmu_ctor(struct nvkm_object *parent, struct nvkm_object *engine,
 	pmu->enable_elpg = gk20a_pmu_enable_elpg;
 	pmu->disable_elpg = gk20a_pmu_disable_elpg;
 	priv->allow_elpg = true;
+	priv->allow_aelpg = true;
+	priv->aelpg_initialised = false;
 	init_completion(&priv->elpg_off_completion);
 	init_completion(&priv->elpg_on_completion);
+	init_completion(&priv->aelpg_on_completion);
 
 	priv->pmu_chip_data = kzalloc(sizeof(struct pmu_gk20a_data),
 			GFP_KERNEL);

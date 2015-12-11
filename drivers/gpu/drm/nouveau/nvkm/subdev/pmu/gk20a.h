@@ -120,6 +120,8 @@ struct pmu_ap_cmd_init_and_enable_ctrl {
 enum {
 	PMU_AP_CMD_ID_INIT = 0x0,
 	PMU_AP_CMD_ID_INIT_AND_ENABLE_CTRL,
+	PMU_AP_CMD_ID_ENABLE_CTRL,
+	PMU_AP_CMD_ID_DISABLE_CTRL,
 };
 
 /*
@@ -866,11 +868,15 @@ struct gk20a_pmu_priv {
 	bool pmu_ready;
 	bool allow_elpg;
 	struct mutex allow_elpg_mutex;
+	bool allow_aelpg;
+	bool aelpg_initialised;
+	struct mutex allow_aelpg_mutex;
 	bool recovery_in_progress;
 	bool lspmu_wpr_init_done;
 	struct completion lspmu_completion;
 	struct completion elpg_off_completion;
 	struct completion elpg_on_completion;
+	struct completion aelpg_on_completion;
 	int pmu_state;
 	int elpg_disable_depth;
 	int clk_gating_disable_depth;

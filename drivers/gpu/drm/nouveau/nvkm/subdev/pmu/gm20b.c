@@ -2556,6 +2556,8 @@ gm20b_pmu_ctor(struct nvkm_object *parent, struct nvkm_object *engine,
 	mc = ioremap(TEGRA_MC_BASE, 0x00000d00);
 	ppmu->cold_boot = true;
 	priv->allow_elpg = true;
+	priv->allow_aelpg = true;
+	priv->aelpg_initialised = false;
 
 	nv_subdev(ppmu)->intr = gk20a_pmu_intr;
 
@@ -2563,9 +2565,11 @@ gm20b_pmu_ctor(struct nvkm_object *parent, struct nvkm_object *engine,
 	nvkm_alarm_init(&priv->alarm, gk20a_pmu_dvfs_work);
 	mutex_init(&priv->isr_mutex);
 	mutex_init(&priv->allow_elpg_mutex);
+	mutex_init(&priv->allow_aelpg_mutex);
 	init_completion(&priv->lspmu_completion);
 	init_completion(&priv->elpg_off_completion);
 	init_completion(&priv->elpg_on_completion);
+	init_completion(&priv->aelpg_on_completion);
 	init_completion(&ppmu->gr_init);
 
 	ret = gm20b_prepare_ucode_blob(ppmu);
@@ -2608,6 +2612,7 @@ gm20b_pmu_fini(struct nvkm_object *object, bool suspend)
 		priv->pmu_ready = false;
 		priv->out_of_reset = false;
 		pmu->cold_boot = true;
+		priv->aelpg_initialised = false;
 		priv->lspmu_wpr_init_done = false;
 		nv_wr32(priv, 0x10a014, 0x00000060);
 	} else {
@@ -2639,6 +2644,7 @@ gm20b_pmu_dtor(struct nvkm_object *object)
 	gk20a_pmu_allocator_destroy(&pmu->dmem);
 	gk20a_pmu_debugfs_unregister(pmu);
 	mutex_destroy(&pmu->allow_elpg_mutex);
+	mutex_destroy(&pmu->allow_aelpg_mutex);
 	kfree(pmu->mutex);
 	kfree(pmu->seq);
 	kfree(pmu->pmu_chip_data);
