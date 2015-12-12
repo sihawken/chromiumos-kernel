@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "25c3b65c_74aba899",
+        "filename": "include/soc/mediatek/smi.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1130087
+      },
+      "writtenOn": "2015-12-12T03:59:54Z",
+      "side": 1,
+      "message": "Delete the config_port interface.\n\nPass the larb\u0027s iommu information via component_bind.\n\nthen we can move bus_set_iommu before, then\nthe consumer may could call dma_xx while its probe.",
+      "revId": "a1deaa0bd26b60decc63f7b25f6242a32cefede7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
