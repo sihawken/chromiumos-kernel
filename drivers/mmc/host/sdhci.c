@@ -1856,6 +1856,7 @@ static int sdhci_execute_tuning(struct mmc_host *mmc, u32 opcode)
 	unsigned long flags;
 	unsigned int tuning_count = 0;
 	bool hs400_tuning;
+	printk(KERN_ERR "CPF: begin tuning\n");
 
 	sdhci_runtime_pm_get(host);
 	spin_lock_irqsave(&host->lock, flags);
@@ -1937,6 +1938,7 @@ static int sdhci_execute_tuning(struct mmc_host *mmc, u32 opcode)
 		struct mmc_command cmd = {0};
 		struct mmc_request mrq = {NULL};
 		u16 clk;
+		int val = 0;
 
 		cmd.opcode = opcode;
 		cmd.arg = 0;
@@ -2011,7 +2013,7 @@ static int sdhci_execute_tuning(struct mmc_host *mmc, u32 opcode)
 		spin_unlock_irqrestore(&host->lock, flags);
 
 		/* Wait for Buffer Read Ready interrupt */
-		wait_event_timeout(host->buf_ready_int,
+		val = wait_event_timeout(host->buf_ready_int,
 					(host->tuning_done == 1),
 					msecs_to_jiffies(50));
 		spin_lock_irqsave(&host->lock, flags);
@@ -2021,10 +2023,13 @@ static int sdhci_execute_tuning(struct mmc_host *mmc, u32 opcode)
 				"Buffer Read Ready interrupt during tuning "
 				"procedure, falling back to fixed sampling "
 				"clock\n");
+			pr_err("CPF: wait_event_timeout: %d tuning_loop_counter: %d\n",
+					val, tuning_loop_counter);
 			ctrl = sdhci_readw(host, SDHCI_HOST_CONTROL2);
 			ctrl &= ~SDHCI_CTRL_TUNED_CLK;
 			ctrl &= ~SDHCI_CTRL_EXEC_TUNING;
 			sdhci_writew(host, ctrl, SDHCI_HOST_CONTROL2);
+			BUG_ON(1);
 
 			err = -EIO;
 			goto out;

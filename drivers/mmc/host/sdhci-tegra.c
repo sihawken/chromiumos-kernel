@@ -288,6 +288,7 @@ static int sdhci_tegra_do_calibration(struct sdhci_host *host)
 	const struct sdhci_tegra_soc_data *soc_data = tegra_host->soc_data;
 	u32 val, pu_offset, pd_offset, vref_sel;
 	unsigned long timeout;
+	printk(KERN_ERR "CPF: do calibration\n");
 
 	vref_sel = SDHCI_PAD_CTRL_VREF_DEFAULT;
 	switch (host->mmc->ios.signal_voltage) {
