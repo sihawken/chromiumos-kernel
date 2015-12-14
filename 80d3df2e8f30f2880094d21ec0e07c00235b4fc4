@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e5cc3e7f_cb813d6d",
+        "filename": "sound/soc/codecs/hdac_hdmi.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 559,
+      "author": {
+        "id": 1107394
+      },
+      "writtenOn": "2015-12-14T22:46:05Z",
+      "side": 1,
+      "message": "rogue whitespace? still exists in v4 so we might as well take this as-is.",
+      "revId": "80d3df2e8f30f2880094d21ec0e07c00235b4fc4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "25ead6c4_2571f47a",
+        "filename": "sound/soc/codecs/hdac_hdmi.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 715,
+      "author": {
+        "id": 1107394
+      },
+      "writtenOn": "2015-12-14T22:46:05Z",
+      "side": 1,
+      "message": "In v3 this switches to calling hdac_hdmi_present_sense directly. I\u0027m guessing that\u0027s because we don\u0027t need as many protections while in probe.",
+      "revId": "80d3df2e8f30f2880094d21ec0e07c00235b4fc4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0593126b_b157f8d5",
+        "filename": "sound/soc/codecs/hdac_hdmi.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 861,
+      "author": {
+        "id": 1107394
+      },
+      "writtenOn": "2015-12-14T22:46:05Z",
+      "side": 1,
+      "message": "rogue whitespace? still exists in v4 so we might as well take this as-is.",
+      "revId": "80d3df2e8f30f2880094d21ec0e07c00235b4fc4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
