@@ -97,7 +97,6 @@ typedef struct _IMG_DVFS_DEVICE_
 	IMG_HANDLE			hGpuUtilUserDVFS;
 	struct devfreq_simple_ondemand_data data;
 #if defined(CONFIG_DEVFREQ_THERMAL)
-	struct device_node		*psDeviceNode;
 	struct thermal_cooling_device	*psDevfreqCoolingDevice;
 #endif
 } IMG_DVFS_DEVICE;

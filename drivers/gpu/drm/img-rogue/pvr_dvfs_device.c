@@ -300,6 +300,36 @@ exit:
 	return err;
 }
 
+#if defined(CONFIG_DEVFREQ_THERMAL)
+int RegisterCoolingDevice(struct device *dev,
+                          IMG_DVFS_DEVICE *psDVFSDevice,
+                          struct devfreq_cooling_power *powerOps)
+{
+	struct device_node *of_node;
+	int err = 0;
+
+	if (!powerOps)
+	{
+		dev_info(dev, "Cooling: power ops not registered, not enabling cooling");
+		return 0;
+	}
+
+	of_node = of_node_get(dev->of_node);
+
+	psDVFSDevice->psDevfreqCoolingDevice = of_devfreq_cooling_register_power(
+		of_node, psDVFSDevice->psDevFreq, powerOps);
+
+	if (IS_ERR(psDVFSDevice->psDevfreqCoolingDevice))
+	{
+		err = PTR_ERR(psDVFSDevice->psDevfreqCoolingDevice);
+		dev_err(dev, "Failed to register as devfreq cooling device %d", err);
+	}
+
+	of_node_put(of_node);
+	return err;
+}
+#endif
+
 #define TO_IMG_ERR(err) ((err == -EPROBE_DEFER) ? PVRSRV_ERROR_PROBE_DEFER : PVRSRV_ERROR_INIT_FAILURE)
 
 PVRSRV_ERROR InitDVFS(PVRSRV_DATA *psPVRSRVData, void *hDevice)
@@ -383,7 +413,7 @@ PVRSRV_ERROR InitDVFS(PVRSRV_DATA *psPVRSRVData, void *hDevice)
 	if (IS_ERR(psDVFSDevice->psDevFreq))
 	{
 		PVR_DPF((PVR_DBG_ERROR, "Failed to add as devfreq device %p, %ld",
-		         psDVFSDevice->psDevFreq, PTR_ERR(psDVFSDevice->psDevFreq)));
+			psDVFSDevice->psDevFreq, PTR_ERR(psDVFSDevice->psDevFreq)));
 		eError = TO_IMG_ERR(PTR_ERR(psDVFSDevice->psDevFreq));
 		goto err_exit;
 	}
@@ -407,28 +437,11 @@ PVRSRV_ERROR InitDVFS(PVRSRV_DATA *psPVRSRVData, void *hDevice)
 	}
 
 #if defined(CONFIG_DEVFREQ_THERMAL)
-	if (!psDVFSDeviceCfg->psPowerOps)
-	{
-		PVR_DPF((PVR_DBG_ERROR,"power ops not registered"));
-		return PVRSRV_ERROR_INIT_FAILURE;
-	}
-
-	/*
-	 * Retrieve the device tree node from struct device.
-	 * If device tree is not supported, returned value will be NULL.
-	 * It is valid to pass NULL value on registering devfreq cooling device hence
-	 * no need to check for error.
-	 */
-	psDVFSDevice->psDeviceNode = of_node_get(psDev->of_node);
-
-	psDVFSDevice->psDevfreqCoolingDevice = of_devfreq_cooling_register_power(
-							psDVFSDevice->psDeviceNode,
-							psDVFSDevice->psDevFreq,
-							psDVFSDeviceCfg->psPowerOps);
-	if (IS_ERR(psDVFSDevice->psDevfreqCoolingDevice))
-	{
-		PVR_DPF((PVR_DBG_ERROR, "Failed to register as devfreq cooling device %p", psDVFSDevice->psDevfreqCoolingDevice));
-		return PVRSRV_ERROR_INIT_FAILURE;
+	err = RegisterCoolingDevice(psDev, psDVFSDevice,
+			psDVFSDeviceCfg->psPowerOps);
+	if (err) {
+		eError = TO_IMG_ERR(err);
+		goto err_exit;
 	}
 #endif
 
@@ -456,11 +469,7 @@ void DeinitDVFS(PVRSRV_DATA *psPVRSRVData, void *hDevice)
 	if (!IS_ERR_OR_NULL(psDVFSDevice->psDevfreqCoolingDevice))
 	{
 		devfreq_cooling_unregister(psDVFSDevice->psDevfreqCoolingDevice);
-	}
-
-	if (psDVFSDevice->psDeviceNode)
-	{
-		of_node_put(psDVFSDevice->psDeviceNode);
+		psDVFSDevice->psDevfreqCoolingDevice = NULL;
 	}
 #endif
 
