@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "65776e0f_e65d3e54",
+        "filename": "drivers/memory/mtk-smi.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1130087
+      },
+      "writtenOn": "2015-12-14T10:10:01Z",
+      "side": 1,
+      "message": "Hi Daniel,\n   These patch could work well, It could boot successfully. don\u0027t need change vpu.\n\n  and also the consumer should call this mtk_smi_larb_get after SMI-larb probe done. Otherwise, the larb-\u003emmu here will be NULL.",
+      "revId": "9363e02ffc74a18a0e53d65222c17ea3a7f3877f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
