@@ -154,6 +154,7 @@ struct mtk_i2c {
 	u16 timing_reg;
 	u16 high_speed_reg;
 	bool auto_restart;
+	bool ignore_restart_irq;
 	const struct mtk_i2c_compatible *dev_comp;
 };
 
@@ -178,21 +179,21 @@ static const struct mtk_i2c_compatible mt6577_compat = {
 	.quirks = &mt6577_i2c_quirks,
 	.pmic_i2c = 0,
 	.dcm = 1,
-	.auto_restart = 0,
+	.auto_restart = false,
 };
 
 static const struct mtk_i2c_compatible mt6589_compat = {
 	.quirks = &mt6577_i2c_quirks,
 	.pmic_i2c = 1,
 	.dcm = 0,
-	.auto_restart = 0,
+	.auto_restart = false,
 };
 
 static const struct mtk_i2c_compatible mt8173_compat = {
 	.quirks = &mt8173_i2c_quirks,
 	.pmic_i2c = 0,
 	.dcm = 1,
-	.auto_restart = 1,
+	.auto_restart = true,
 };
 
 static const struct of_device_id mtk_i2c_of_match[] = {
@@ -526,14 +527,18 @@ static int mtk_i2c_transfer(struct i2c_adapter *adap,
 		return ret;
 
 	i2c->auto_restart = i2c->dev_comp->auto_restart;
-
 	/* checking if we can skip restart and optimize using WRRD mode */
 	if (i2c->auto_restart && num == 2) {
 		if (!(msgs[0].flags & I2C_M_RD) && (msgs[1].flags & I2C_M_RD) &&
 		    msgs[0].addr == msgs[1].addr) {
-			i2c->auto_restart = 0;
+			i2c->auto_restart = false;
 		}
 	}
+
+	if (i2c->auto_restart && num >= 2 && i2c->speed_hz > MAX_FS_MODE_SPEED)
+		i2c->ignore_restart_irq = true;
+	else
+		i2c->ignore_restart_irq = false;
 
 	while (left_num--) {
 		if (!msgs->buf) {
@@ -588,8 +593,16 @@ static irqreturn_t mtk_i2c_irq(int irqno, void *dev_id)
 	 * i2c->irq_stat need keep the two interrupt value.
 	 */
 	i2c->irq_stat |= intr_stat;
-	if (i2c->irq_stat & (I2C_TRANSAC_COMP | restart_flag))
-		complete(&i2c->msg_complete);
+
+	if (i2c->ignore_restart_irq) {
+		i2c->ignore_restart_irq = false;
+		i2c->irq_stat = 0;
+		writew(I2C_RS_MUL_CNFG | I2C_RS_MUL_TRIG | I2C_TRANSAC_START,
+		       i2c->base + OFFSET_START);
+	} else {
+		if (i2c->irq_stat & (I2C_TRANSAC_COMP | restart_flag))
+			complete(&i2c->msg_complete);
+	}
 
 	return IRQ_HANDLED;
 }
