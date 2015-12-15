@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e598be91_ebc46191",
+        "filename": "drivers/input/touchscreen/elants_i2c.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1365,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2015-12-15T17:35:21Z",
+      "side": 1,
+      "message": "One more space on this line so the astericks are aligned.\n\nJust post it upstream, not in gerrit and I\u0027ll adjust as needed and we\u0027ll fetch the version from upstream into ChromeOS trees.",
+      "revId": "8d3c6ca852759d1a4610e1b93e02d3c17fbfd27d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
