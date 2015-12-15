@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "05107294_77de38fe",
+        "filename": "net/mac80211-3.18/rx.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1277,
+      "author": {
+        "id": 1124994
+      },
+      "writtenOn": "2015-12-15T16:53:47Z",
+      "side": 1,
+      "message": "Can we add a debugfs control where we can enable disable this stats collection logic to measure impact on performancewith  and with out this logic ?",
+      "revId": "28b753f305cfe3aafa193cd398ae651fb54b55bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "05107294_57e33cca",
+        "filename": "net/mac80211-3.18/rx.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1300,
+      "author": {
+        "id": 1124994
+      },
+      "writtenOn": "2015-12-15T16:53:47Z",
+      "side": 1,
+      "message": "are these flags set by ath10k ? is that change in a separate CL ?",
+      "range": {
+        "startLine": 1289,
+        "startChar": 0,
+        "endLine": 1300,
+        "endChar": 13
+      },
+      "revId": "28b753f305cfe3aafa193cd398ae651fb54b55bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
