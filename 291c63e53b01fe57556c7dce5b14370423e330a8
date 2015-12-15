@@ -1,0 +1,113 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c59bba8b_4140d236",
+        "filename": "drivers/gpu/drm/tegra/camera/ad5823.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-12-15T08:30:50Z",
+      "side": 1,
+      "message": "Is it really necessary to change this?",
+      "range": {
+        "startLine": 157,
+        "startChar": 0,
+        "endLine": 164,
+        "endChar": 2
+      },
+      "revId": "291c63e53b01fe57556c7dce5b14370423e330a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c59bba8b_a150be08",
+        "filename": "drivers/gpu/drm/tegra/camera/ad5823.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 326,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-12-15T08:30:50Z",
+      "side": 1,
+      "message": "Could we avoid using this name?",
+      "revId": "291c63e53b01fe57556c7dce5b14370423e330a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a5afa68e_1b8a9f04",
+        "filename": "drivers/gpu/drm/tegra/camera/ad5823.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 377,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-12-15T08:30:50Z",
+      "side": 1,
+      "message": "support_mfi is not a valid property name. Property name should only contain lowercase letters, dash or comma. I\u0027d suggest something like \"nvidia,uses-mfi\", with the \"nvidia,\" prefix due to the property not being generic.",
+      "range": {
+        "startLine": 377,
+        "startChar": 48,
+        "endLine": 377,
+        "endChar": 59
+      },
+      "revId": "291c63e53b01fe57556c7dce5b14370423e330a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "25c3b65c_d4547cd3",
+        "filename": "drivers/gpu/drm/tegra/camera/ad5823.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 377,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-12-15T08:30:50Z",
+      "side": 1,
+      "message": "I guess you can put the call directly inside the if condition, if you use the result only once.",
+      "range": {
+        "startLine": 377,
+        "startChar": 1,
+        "endLine": 377,
+        "endChar": 18
+      },
+      "revId": "291c63e53b01fe57556c7dce5b14370423e330a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "25c3b65c_b45700d6",
+        "filename": "drivers/gpu/drm/tegra/camera/ad5823.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 384,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-12-15T08:30:50Z",
+      "side": 1,
+      "message": "How does devm_regmap_init_mfi() know that real accesses are backed using i2c? Shouldn\u0027t devm_regmap_init_i2c() be called first and then, in mfi case, devm_regmap_init_mfi() with the original regmap as argument?",
+      "range": {
+        "startLine": 377,
+        "startChar": 0,
+        "endLine": 384,
+        "endChar": 2
+      },
+      "revId": "291c63e53b01fe57556c7dce5b14370423e330a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
