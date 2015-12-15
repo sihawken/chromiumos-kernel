@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c501fa3e_74bf66cd",
+        "filename": "drivers/memory/mtk-smi.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1130087
+      },
+      "writtenOn": "2015-12-15T04:26:53Z",
+      "side": 1,
+      "message": "I made a mistake while add writing 0 to SMI_LARB_MMU_EN here.\n\nCurrently I delete it.\n\nhttp://lists.linuxfoundation.org/pipermail/iommu/2015-December/015152.html",
+      "revId": "01de6a0dff2f8c920be572d75731f7adde77a5ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
