@@ -742,6 +742,8 @@ information.</para>
     &sub-y12;
     &sub-y10b;
     &sub-y16;
+    &sub-y8i;
+    &sub-y12i;
     &sub-uv8;
     &sub-yuyv;
     &sub-uyvy;
@@ -761,6 +763,14 @@ information.</para>
     &sub-nv16m;
     &sub-nv24;
     &sub-m420;
+  </section>
+
+  <section id="depth-formats">
+    <title>Depth Formats</title>
+    <para>Depth data provides distance to points, mapped onto the image plane
+    </para>
+
+    &sub-z16;
   </section>
 
   <section>
