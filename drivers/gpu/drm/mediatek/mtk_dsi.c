@@ -487,6 +487,14 @@ static void mtk_dsi_encoder_mode_set(struct drm_encoder *encoder,
 	dsi->vm.vback_porch = adjusted->vtotal - adjusted->vsync_end;
 	dsi->vm.vfront_porch = adjusted->vsync_start - adjusted->vdisplay;
 	dsi->vm.vsync_len = adjusted->vsync_end - adjusted->vsync_start;
+
+	DRM_INFO("dsi->vm.pixelclock %d\n", (unsigned int) dsi->vm.pixelclock);
+	DRM_INFO("dsi->vm.hactive %d\n", (unsigned int) dsi->vm.hactive);
+	DRM_INFO("dsi->vm.hback_porch %d\n", (unsigned int) dsi->vm.hback_porch);
+	DRM_INFO("dsi->vm.vactive %d\n", (unsigned int) dsi->vm.vactive);
+	DRM_INFO("dsi->vm.vback_porch %d\n", (unsigned int) dsi->vm.vback_porch);
+	DRM_INFO("dsi->vm.vfront_porch %d\n", (unsigned int) dsi->vm.vfront_porch);
+	DRM_INFO("dsi->vm.vsync_len %d\n", (unsigned int) dsi->vm.vsync_len);
 }
 
 static void mtk_dsi_encoder_disable(struct drm_encoder *encoder)
