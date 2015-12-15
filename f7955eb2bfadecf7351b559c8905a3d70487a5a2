@@ -62,6 +62,63 @@
       "revId": "f7955eb2bfadecf7351b559c8905a3d70487a5a2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c59bba8b_21394eab",
+        "filename": "drivers/i2c/busses/i2c-mt65xx.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-12-15T12:56:01Z",
+      "side": 1,
+      "message": "do not set executable bit on source files (check your git settings).",
+      "revId": "f7955eb2bfadecf7351b559c8905a3d70487a5a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a5088664_10fb84e2",
+        "filename": "drivers/i2c/busses/i2c-mt65xx.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 440,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-12-15T12:56:01Z",
+      "side": 1,
+      "message": "kernel has 80-col limit.\nPerhaps for all of these you can do:\n\n if (i2c-\u003edev_comp-\u003esupport_33bits) {\n   u32 val \u003d (rpaddr \u0026 0x100000000ULL) ?\n       I2C_DMA_4G_MODE : 0;\n   writel(val, i2c-\u003epdmabase + OFFSET_RX_4G_MODE);\n }",
+      "revId": "f7955eb2bfadecf7351b559c8905a3d70487a5a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a5088664_50050ca1",
+        "filename": "drivers/i2c/busses/i2c-mt65xx.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 731,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-12-15T12:56:01Z",
+      "side": 1,
+      "message": "return the error code from dma_set_mask().",
+      "range": {
+        "startLine": 731,
+        "startChar": 6,
+        "endLine": 731,
+        "endChar": 18
+      },
+      "revId": "f7955eb2bfadecf7351b559c8905a3d70487a5a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
