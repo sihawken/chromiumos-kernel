@@ -1335,6 +1335,7 @@ static void *arm_iommu_alloc_attrs(struct device *dev, size_t size,
 	pgprot_t prot = __get_dma_pgprot(attrs, PAGE_KERNEL);
 	struct page **pages;
 	void *addr = NULL;
+	ktime_t start;
 
 	*handle = DMA_ERROR_CODE;
 	size = PAGE_ALIGN(size);
@@ -1351,9 +1352,13 @@ static void *arm_iommu_alloc_attrs(struct device *dev, size_t size,
 	 */
 	gfp &= ~(__GFP_COMP);
 
+	start = ktime_get();
 	pages = __iommu_alloc_buffer(dev, size, gfp, attrs);
 	if (!pages)
 		return NULL;
+
+	dev_info(dev, "%s: alloc %zu bytes: %lld ns\n",
+		 __func__, size,  ktime_to_ns(ktime_sub(ktime_get(), start)));
 
 	*handle = __iommu_create_mapping(dev, pages, size);
 	if (*handle == DMA_ERROR_CODE)
