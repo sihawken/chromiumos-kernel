@@ -2204,6 +2204,9 @@ void intel_runtime_pm_get(struct drm_i915_private *dev_priv)
 
 	pm_runtime_get_sync(device);
 	WARN(dev_priv->pm.suspended, "Device still suspended.\n");
+
+	atomic_inc(&dev_priv->pm.wakeref_count);
+	assert_rpm_wakelock_held(dev_priv);
 }
 
 /**
@@ -2233,6 +2236,8 @@ void intel_runtime_pm_get_noresume(struct drm_i915_private *dev_priv)
 
 	WARN(dev_priv->pm.suspended, "Getting nosync-ref while suspended.\n");
 	pm_runtime_get_noresume(device);
+
+	atomic_inc(&dev_priv->pm.wakeref_count);
 }
 
 /**
@@ -2250,6 +2255,8 @@ void intel_runtime_pm_put(struct drm_i915_private *dev_priv)
 
 	if (!HAS_RUNTIME_PM(dev))
 		return;
+
+	atomic_dec(&dev_priv->pm.wakeref_count);
 
 	pm_runtime_mark_last_busy(device);
 	pm_runtime_put_autosuspend(device);
