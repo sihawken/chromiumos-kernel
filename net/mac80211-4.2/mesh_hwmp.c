@@ -19,6 +19,8 @@
 
 #define MAX_PREQ_QUEUE_LEN	64
 
+const u8 magic[] = {0xaa, 0x00, 0x00, 0x00, 0x00, 0x00};
+
 static void mesh_queue_preq(struct mesh_path *, u8);
 
 static inline u32 u32_field_get(const u8 *preq_elem, int offset, bool ae)
@@ -1124,10 +1126,21 @@ int mesh_nexthop_lookup(struct ieee80211_sub_if_data *sdata,
 	int err = -ENOENT;
 
 	rcu_read_lock();
+
 	mpath = mesh_path_lookup(sdata, target_addr);
 
-	if (!mpath || !(mpath->flags & MESH_PATH_ACTIVE))
+	if (!mpath || !(mpath->flags & MESH_PATH_ACTIVE)) {
+		if (is_local_ether_addr(target_addr) &&
+			ether_addr_equal(target_addr, magic)) {
+			/* copy addr2 to RA/DA and mesh vif to TA/SA */
+			memcpy(hdr->addr1, hdr->addr2, ETH_ALEN);
+			memcpy(hdr->addr3, hdr->addr2, ETH_ALEN);
+			memcpy(hdr->addr2, sdata->vif.addr, ETH_ALEN);
+			memcpy(hdr->addr4, sdata->vif.addr, ETH_ALEN);
+			err = 0;
+		}
 		goto endlookup;
+	}
 
 	if (time_after(jiffies,
 		       mpath->exp_time -

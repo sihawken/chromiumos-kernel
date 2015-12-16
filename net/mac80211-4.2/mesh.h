@@ -206,6 +206,8 @@ struct mesh_rmc {
 /* Moving average weight of mesh peer link bitrate (in percent) */
 #define MESH_BITRATE_AVG_WEIGHT 5
 
+extern const u8 magic[];
+
 /* Public interfaces */
 /* Various */
 int ieee80211_fill_mesh_addresses(struct ieee80211_hdr *hdr, __le16 *fc,

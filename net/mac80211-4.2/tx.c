@@ -2126,8 +2126,10 @@ static struct sk_buff *ieee80211_build_hdr(struct ieee80211_sub_if_data *sdata,
 		 * is being proxied by a portal (i.e. portal address
 		 * differs from proxied address)
 		 */
-		if (ether_addr_equal(sdata->vif.addr, skb->data + ETH_ALEN) &&
-		    !(mppath && !ether_addr_equal(mppath->mpp, skb->data))) {
+		if ((ether_addr_equal(sdata->vif.addr, skb->data + ETH_ALEN) &&
+			!(mppath && !ether_addr_equal(mppath->mpp, skb->data))) ||
+			(is_local_ether_addr(skb->data) &&
+			ether_addr_equal(skb->data, magic))) {
 			hdrlen = ieee80211_fill_mesh_addresses(&hdr, &fc,
 					skb->data, skb->data + ETH_ALEN);
 			meshhdrlen = ieee80211_new_mesh_header(sdata, &mesh_hdr,
