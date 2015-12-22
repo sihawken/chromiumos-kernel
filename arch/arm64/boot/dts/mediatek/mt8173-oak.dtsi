@@ -38,10 +38,8 @@
 		default-brightness-level = <9>;
 		power-supply = <&bl_fixed_reg>;
 		enable-gpios = <&pio 95 GPIO_ACTIVE_HIGH>;
-
 		pinctrl-names = "default";
 		pinctrl-0 = <&disp_pwm0_pins>;
-		status = "okay";
 	};
 
 	bl_fixed_reg: fixedregulator@2 {
@@ -51,7 +49,7 @@
 		regulator-max-microvolt = <1800000>;
 		startup-delay-us = <1000>;
 		enable-active-high;
-		gpio = <&pio 88 GPIO_ACTIVE_HIGH>;
+		gpio = <&pio 32 GPIO_ACTIVE_HIGH>;
 		pinctrl-names = "default";
 		pinctrl-0 = <&bl_fixed_pins>;
 	};
@@ -73,7 +71,7 @@
 		};
 	};
 
-	gpio-keys {
+	gpio_keys: gpio-keys {
 		compatible = "gpio-keys";
 
 		power {
@@ -122,7 +120,7 @@
 		regulator-min-microvolt = <1200000>;
 		regulator-max-microvolt = <1200000>;
 		enable-active-high;
-		gpio = <&pio 89 GPIO_ACTIVE_HIGH>;
+		gpio = <&pio 30 GPIO_ACTIVE_HIGH>;
 	};
 
 	sdio_fixed_3v3: fixedregulator@0 {
@@ -134,9 +132,9 @@
 		enable-active-high;
 	};
 
-	sound {
-		compatible = "mediatek,mt8173-rt5650-rt5676";
-		mediatek,audio-codec = <&rt5650 &rt5676 &hdmi0>;
+	sound: sound {
+		compatible = "mediatek,mt8173-rt5650-rt5514";
+		mediatek,audio-codec = <&rt5650 &rt5514 &hdmi0>;
 		mediatek,platform = <&afe>;
 		pinctrl-names = "default";
 		pinctrl-0 = <&aud_i2s2>;
@@ -152,12 +150,12 @@
 };
 
 &cpu2 {
-	proc-supply = <&mt6311_vcpu_reg>;
+	proc-supply = <&da9211_vcpu_reg>;
 	sram-supply = <&mt6397_vsramca7_reg>;
 };
 
 &cpu3 {
-	proc-supply = <&mt6311_vcpu_reg>;
+	proc-supply = <&da9211_vcpu_reg>;
 	sram-supply = <&mt6397_vsramca7_reg>;
 };
 
@@ -177,7 +175,7 @@
 };
 
 &gpu {
-	mfgsys-power-supply = <&mt6397_vgpu_reg>;
+	mfgsys-power-supply = <&da9211_vgpu_reg>;
 	operating-points = <
 		253500 1000000
 		299000 1000000
@@ -221,13 +219,13 @@
 		realtek,jd-mode = <3>;
 	};
 
-	rt5676: audio-codec@2c {
-		compatible = "realtek,rt5676";
-		reg = <0x2c>;
+	rt5514: audio-codec@57 {
+		compatible = "realtek,rt5514";
+		reg = <0x57>;
 		interrupt-parent = <&pio>;
 		interrupts = <2 IRQ_TYPE_EDGE_BOTH>;
 		pinctrl-names = "default";
-		pinctrl-0 = <&rt5676_irq>;
+		pinctrl-0 = <&rt5514_irq>;
 	};
 };
 
@@ -235,22 +233,28 @@
 	clock-frequency = <1500000>;
 	status = "okay";
 
-	mt6311: mt6311@6b {
-		compatible = "mediatek,mt6311";
-		reg = <0x6b>;
+	da9211: da9211@68 {
+		compatible = "dlg,da9211";
+		reg = <0x68>;
 
 		regulators {
-			mt6311_vcpu_reg: VDVFS {
-				regulator-name = "VDVFS";
-				regulator-min-microvolt = < 600000>;
-				regulator-max-microvolt = <1400000>;
+			da9211_vcpu_reg: BUCKA {
+				regulator-name = "VBUCKA";
+				regulator-min-microvolt = < 700000>;
+				regulator-max-microvolt = <1310000>;
+				regulator-min-microamp	= <2000000>;
+				regulator-max-microamp	= <4400000>;
 				regulator-ramp-delay = <10000>;
 				regulator-always-on;
 			};
-			mt6311_ldo_reg: VBIASN {
-				regulator-name = "VBIASN";
-				regulator-min-microvolt = <200000>;
-				regulator-max-microvolt = <800000>;
+
+			da9211_vgpu_reg: BUCKB {
+				regulator-name = "VBUCKB";
+				regulator-min-microvolt = < 700000>;
+				regulator-max-microvolt = <1310000>;
+				regulator-min-microamp	= <2000000>;
+				regulator-max-microamp	= <3000000>;
+				regulator-ramp-delay = <10000>;
 			};
 		};
 	};
@@ -275,7 +279,7 @@
 		reg = <0x72>;
 		cable-det-gpios = <&pio 36 GPIO_ACTIVE_HIGH>;
 		pd-gpios = <&pio 33 GPIO_ACTIVE_HIGH>;
-		reset-gpios = <&pio 98 GPIO_ACTIVE_HIGH>;
+		reset-gpios = <&pio 83 GPIO_ACTIVE_HIGH>;
 		v10-gpios = <&pio 35 GPIO_ACTIVE_HIGH>;
 		pinctrl-names = "default";
 		pinctrl-0 = <&anx7814_pins>;
@@ -287,6 +291,14 @@
 			};
 		};
 	};
+
+	touchscreen: touchscreen@10 {
+		compatible = "elan,ekth3500";
+		reg = <0x10>;
+		interrupt-parent = <&pio>;
+		interrupts = <88 IRQ_TYPE_EDGE_FALLING>;
+		wakeup-source;
+	};
 };
 
 &i2c4 {
@@ -295,7 +307,7 @@
 	trackpad: trackpad@15 {
 		compatible = "elan,ekth3000";
 		interrupt-parent = <&pio>;
-		interrupts = <124 IRQ_TYPE_LEVEL_LOW>;
+		interrupts = <117 IRQ_TYPE_LEVEL_LOW>;
 		reg = <0x15>;
 		vcc-supply = <&mt6397_vgp6_reg>;
 		wakeup-source;
@@ -304,7 +316,7 @@
 	ps8640: edp-bridge@18 {
 		compatible = "parade,ps8640";
 		reg = <0x18>;
-		sleep-gpios = <&pio 116 GPIO_ACTIVE_HIGH>;
+		sleep-gpios = <&pio 127 GPIO_ACTIVE_HIGH>;
 		reset-gpios = <&pio 115 GPIO_ACTIVE_HIGH>;
 		mode-sel-gpios = <&pio 92 GPIO_ACTIVE_HIGH>;
 		vdd12-supply = <&ps8640_fixed_1v2>;
@@ -409,6 +421,7 @@
 				 <MT8173_PIN_129_I2S0_BCK__FUNC_I2S1_BCK>,
 				 <MT8173_PIN_130_I2S0_MCK__FUNC_I2S1_MCK>,
 				 <MT8173_PIN_131_I2S0_DATA0__FUNC_I2S1_DO_1>,
+				 <MT8173_PIN_116_UCTS0__FUNC_I2S2_DI_1>,
 				 <MT8173_PIN_132_I2S0_DATA1__FUNC_I2S2_DI_2>;
 			bias-pull-down;
 		};
@@ -423,7 +436,7 @@
 
 	bl_fixed_pins: bl_fixed_pins {
 		pins1 {
-			pinmux = <MT8173_PIN_88_SRCLKENAI__FUNC_GPIO88>;
+			pinmux = <MT8173_PIN_32_UTXD2__FUNC_GPIO32>;
 			output-low;
 		};
 	};
@@ -480,6 +493,12 @@
 
 		pins_insert {
 			pinmux = <MT8173_PIN_1_EINT1__FUNC_GPIO1>;
+			bias-pull-up;
+		};
+
+		pins_wp {
+			pinmux = <MT8173_PIN_42_DSI_TE__FUNC_GPIO42>;
+			input-enable;
 			bias-pull-up;
 		};
 	};
@@ -623,7 +642,7 @@
 		};
 	};
 
-	rt5676_irq: rt5676_irq {
+	rt5514_irq: rt5514_irq {
 		pins1 {
 			pinmux = <MT8173_PIN_2_EINT2__FUNC_GPIO2>;
 			bias-pull-down;
