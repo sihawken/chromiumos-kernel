@@ -28,6 +28,10 @@
 	regulator-always-on = "false";
 };
 
+&panel {
+	compatible = "innolux,n116bge";
+};
+
 &pmic {
 	interrupts = <5 IRQ_TYPE_LEVEL_HIGH>;
 };
@@ -40,11 +44,11 @@
 	status = "disabled";
 };
 
-&rt5676 {
+&rt5514 {
 	status = "disabled";
 };
 
-&rt5676_irq {
+&rt5514_irq {
 	status = "disabled";
 };
 
