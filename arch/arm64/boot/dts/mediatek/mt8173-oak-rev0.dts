@@ -24,8 +24,18 @@
 	};
 };
 
+&mmc1_pins_default {
+	pins_wp {
+		status = "disabled";
+	};
+};
+
 &mt6397_vpca7_reg {
 	regulator-always-on = "false";
+};
+
+&panel {
+	compatible = "innolux,n116bge";
 };
 
 &pmic {
@@ -40,11 +50,15 @@
 	status = "disabled";
 };
 
-&rt5676 {
+&rt5514 {
 	status = "disabled";
 };
 
-&rt5676_irq {
+&rt5514_irq {
+	status = "disabled";
+};
+
+&touchscreen {
 	status = "disabled";
 };
 
