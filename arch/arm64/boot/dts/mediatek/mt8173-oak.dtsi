@@ -297,6 +297,14 @@
 &i2c4 {
 	status = "okay";
 
+	touchscreen: touchscreen@10 {
+		compatible = "elan,ekth3500";
+		reg = <0x10>;
+		interrupt-parent = <&pio>;
+		interrupts = <88 IRQ_TYPE_EDGE_FALLING>;
+		wakeup-source;
+	};
+
 	trackpad: trackpad@15 {
 		compatible = "elan,ekth3000";
 		interrupt-parent = <&pio>;
