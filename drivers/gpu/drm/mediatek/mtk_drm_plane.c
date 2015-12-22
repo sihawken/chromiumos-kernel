@@ -26,6 +26,8 @@
 #include "mtk_drm_gem.h"
 #include "mtk_drm_plane.h"
 
+extern bool dump_buf_falg;
+
 static const uint32_t formats[] = {
 	DRM_FORMAT_XRGB8888,
 	DRM_FORMAT_ARGB8888,
@@ -199,6 +201,7 @@ static void mtk_plane_atomic_update(struct drm_plane *plane,
 	};
 	struct drm_rect clip = { 0, };
 
+
 	if (!crtc)
 		return;
 
@@ -208,6 +211,25 @@ static void mtk_plane_atomic_update(struct drm_plane *plane,
 
 	gem = mtk_fb_get_gem_obj(state->base.fb);
 	mtk_gem = to_mtk_gem_obj(gem);
+
+	if (dump_buf_falg) {
+		char filename[256];
+		mm_segment_t old_fs;
+		struct file *file;
+		loff_t pos = 0;
+		old_fs = get_fs();
+		set_fs(get_ds());
+		sprintf(filename, "/tmp/tmp.bin");
+		file = filp_open(filename, O_WRONLY|O_CREAT, 0644);
+		if (file) {
+			vfs_write(file, mtk_gem->kvaddr,
+				mtk_gem->base.size, &pos);
+			filp_close(file, NULL);
+		}
+		set_fs(old_fs);
+		dump_buf_falg = false;
+	}
+	
 	mtk_plane_config(mtk_plane, true, mtk_gem->dma_addr, &dest);
 
 	mtk_drm_crtc_check_flush(crtc);
