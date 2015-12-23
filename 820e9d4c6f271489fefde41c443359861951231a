@@ -16,6 +16,24 @@
       "revId": "820e9d4c6f271489fefde41c443359861951231a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "eafecb6e_b8a26114",
+        "filename": "sound/soc/codecs/max98357a.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1110669
+      },
+      "writtenOn": "2015-12-23T19:07:20Z",
+      "side": 1,
+      "message": "Mark has asked us to remove the ifdef before you can check  other codec driver in sound/soc/codec\n\ni think ACPI_PTR in acpi.h has different define which will take care of this.",
+      "parentUuid": "ca2ae7be_f2acfe0a",
+      "revId": "820e9d4c6f271489fefde41c443359861951231a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
