@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ca2ae7be_f2acfe0a",
+        "filename": "sound/soc/codecs/max98357a.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1001880
+      },
+      "writtenOn": "2015-12-23T04:28:50Z",
+      "side": 1,
+      "message": "This should also be wrapped in an ifdef.",
+      "revId": "820e9d4c6f271489fefde41c443359861951231a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
