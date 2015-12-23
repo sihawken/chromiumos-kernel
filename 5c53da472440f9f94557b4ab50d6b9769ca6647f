@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8ad9cf40_3f3107df",
+        "filename": "drivers/gpu/drm/img-rogue/mt8173/mt8173_mfgsys.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1114894
+      },
+      "writtenOn": "2015-12-23T06:32:51Z",
+      "side": 1,
+      "message": "What will happen if it is failed to wait? Any error handling required?",
+      "revId": "5c53da472440f9f94557b4ab50d6b9769ca6647f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
