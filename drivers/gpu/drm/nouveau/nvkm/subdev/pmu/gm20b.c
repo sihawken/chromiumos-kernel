@@ -2016,8 +2016,7 @@ static int gm20b_init_pmu_setup_hw1(struct nvkm_pmu *ppmu,
 	struct pmu_cmdline_args_v1 args;
 	struct nouveau_platform_device *plat;
 
-	/* TODO remove this when perfmon is used for pstate/dvfs scaling */
-	pmu->perfmon_sampling_enabled = false;
+	pmu->perfmon_sampling_enabled = true;
 	plat = nv_device_to_platform(nv_device(ppmu));
 
 	if (!pmu->trace_buf.size) {
@@ -2493,7 +2492,10 @@ int gm20b_boot_secure(struct nvkm_pmu *ppmu)
 
 	ppmu->cold_boot = false;
 	/* Have to re-init the idle count ctrl after secure boot */
-	gk20a_pmu_dvfs_init(priv);
+	if (priv->poll_dvfs_enabled)
+		gk20a_pmu_dvfs_init(priv);
+	else
+		gk20a_pmu_perfmon_dvfs_init(priv);
 
 	return ret;
 
@@ -2557,12 +2559,14 @@ gm20b_pmu_ctor(struct nvkm_object *parent, struct nvkm_object *engine,
 	ppmu->cold_boot = true;
 	priv->allow_elpg = true;
 	priv->allow_aelpg = true;
+	priv->poll_dvfs_enabled = false;
 	priv->aelpg_initialised = false;
 
 	nv_subdev(ppmu)->intr = gk20a_pmu_intr;
 
 	priv->data = &gk20a_dvfs_data;
-	nvkm_alarm_init(&priv->alarm, gk20a_pmu_dvfs_work);
+	if (priv->poll_dvfs_enabled)
+		nvkm_alarm_init(&priv->alarm, gk20a_pmu_dvfs_work);
 	mutex_init(&priv->isr_mutex);
 	mutex_init(&priv->allow_elpg_mutex);
 	mutex_init(&priv->allow_aelpg_mutex);
@@ -2589,7 +2593,7 @@ gm20b_pmu_fini(struct nvkm_object *object, bool suspend)
 	struct nvkm_mc *pmc = nvkm_mc(object);
 	struct nvkm_pmu *pmu = &priv->base;
 
-	nvkm_timer_alarm_cancel(priv, &priv->alarm);
+	//nvkm_timer_alarm_cancel(priv, &priv->alarm);
 
 	if (suspend) {
 		cancel_work_sync(&priv->base.recv.work);
@@ -2609,6 +2613,7 @@ gm20b_pmu_fini(struct nvkm_object *object, bool suspend)
 		pmu->slcg_enabled = false;
 		pmu->blcg_enabled = false;
 		priv->pmu_ready = false;
+		priv->perfmon_ready = 0;
 		priv->out_of_reset = false;
 		pmu->cold_boot = true;
 		priv->aelpg_initialised = false;
@@ -2688,9 +2693,10 @@ gm20b_pmu_init(struct nvkm_object *object) {
 	priv->clk_gating_disable_depth = 0;
 	mutex_unlock(&priv->clk_gating_mutex);
 
-	gk20a_pmu_dvfs_init(priv);
-
-	nvkm_timer_alarm(priv, PMU_DVFS_INTERVAL, &priv->alarm);
+	if (priv->poll_dvfs_enabled) {
+		gk20a_pmu_dvfs_init(priv);
+		nvkm_timer_alarm(priv, PMU_DVFS_INTERVAL, &priv->alarm);
+	 }
 
 	return ret;
 }

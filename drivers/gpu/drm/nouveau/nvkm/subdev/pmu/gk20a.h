@@ -236,6 +236,7 @@ struct pmu_perfmon_counter_gk20a {
 	u8 valid;
 	u16 upper_threshold; /* units of 0.01% */
 	u16 lower_threshold; /* units of 0.01% */
+	u32 scale;
 };
 
 struct pmu_gk20a_data {
@@ -885,6 +886,7 @@ struct gk20a_pmu_priv {
 	struct mutex elpg_mutex;
 	struct mutex clk_gating_mutex;
 	bool isr_enabled;
+	bool poll_dvfs_enabled;
 	u32 stat_dmem_offset;
 	u8 pmu_mode;
 	u32 falcon_id;
@@ -959,6 +961,9 @@ gk20a_pmu_copy_to_dmem(struct gk20a_pmu_priv *priv, u32 dst,
 
 void
 gk20a_pmu_dvfs_init(struct gk20a_pmu_priv *priv);
+
+void
+gk20a_pmu_perfmon_dvfs_init(struct gk20a_pmu_priv *priv);
 
 void
 gk20a_pmu_dvfs_work(struct nvkm_alarm *alarm);
