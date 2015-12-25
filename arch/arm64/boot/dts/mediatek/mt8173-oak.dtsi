@@ -401,6 +401,14 @@
 		interrupts = <119 IRQ_TYPE_LEVEL_LOW>;
 		btmrvl,wakeuppin-gap = <0x0d64>;
 	};
+
+	mwifiex: mwifiex@3 {
+		compatible = "marvell,sd8897";
+		reg = <1>;
+		interrupt-parent = <&pio>;
+		interrupts = <38 IRQ_TYPE_LEVEL_LOW>;
+		marvell,wakeup-pin = <3>;
+	};
 };
 
 &nor_flash {
@@ -718,6 +726,13 @@
 	bt_wake_pins: bt_wake_pins {
 		pins1 {
 			pinmux = <MT8173_PIN_119_KPROW0__FUNC_GPIO119>;
+			bias-pull-up;
+		};
+	};
+
+	wifi_wake_pins: wifi_wake_pins {
+		pins1 {
+			pinmux = <MT8173_PIN_38_CONN_RST__FUNC_GPIO38>;
 			bias-pull-up;
 		};
 	};
