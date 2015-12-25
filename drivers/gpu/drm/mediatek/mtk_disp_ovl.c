@@ -187,6 +187,9 @@ static void mtk_ovl_layer_config(void __iomem *ovl_base, unsigned int idx,
 	unsigned int src_size = (pending->height << 16) | pending->width;
 	unsigned int con;
 
+	cmdq_write(handle, 0x1, ovl_base + DISP_REG_OVL_RST);
+	cmdq_write(handle, 0x0, ovl_base + DISP_REG_OVL_RST);
+
 	con = has_rb_swapped(fmt) << 24 | ovl_fmt_convert(fmt) << 12;
 	if (idx != 0)
 		con |= OVL_AEN | OVL_ALPHA;
