@@ -1,5 +1,3 @@
-#ifndef TPM_H
-#define TPM_H
 /*
  * Copyright (C) 2004 IBM Corporation
  *
@@ -170,9 +168,6 @@ struct tpm_chip {
 	unsigned long is_open;	/* only one allowed */
 	int time_expired;
 
-	int needs_resume;
-	struct mutex resume_mutex;
-
 	struct mutex tpm_mutex;	/* tpm is processing */
 
 	struct tpm_vendor_specific vendor;
@@ -185,7 +180,6 @@ struct tpm_chip {
 #endif /* CONFIG_ACPI */
 
 	struct list_head list;
-	struct notifier_block shutdown_nb;
 };
 
 #define to_tpm_chip(n) container_of(n, struct tpm_chip, vendor)
@@ -417,8 +411,6 @@ void tpm_sysfs_del_device(struct tpm_chip *chip);
 
 int tpm_pcr_read_dev(struct tpm_chip *chip, int pcr_idx, u8 *res_buf);
 
-void tpm_resume_if_needed(struct tpm_chip *chip);
-
 #ifdef CONFIG_ACPI
 extern int tpm_add_ppi(struct tpm_chip *chip);
 extern void tpm_remove_ppi(struct tpm_chip *chip);
@@ -445,4 +437,3 @@ extern unsigned long tpm2_calc_ordinal_duration(struct tpm_chip *, u32);
 extern int tpm2_do_selftest(struct tpm_chip *chip);
 extern int tpm2_gen_interrupt(struct tpm_chip *chip);
 extern int tpm2_probe(struct tpm_chip *chip);
-#endif
