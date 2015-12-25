@@ -56,11 +56,6 @@
 		pinctrl-0 = <&bl_fixed_pins>;
 	};
 
-	btmrvl {
-		compatible = "btmrvl,cfgdata";
-		btmrvl,gpio-gap = <0x0d64>;
-	};
-
 	chosen {
 		linux,stdout-path = &uart0;
 	};
@@ -457,6 +452,15 @@
 		interrupts = <38 IRQ_TYPE_LEVEL_LOW>;
 		marvell,wakeup-pin = <3>;
 	};
+
+	btmrvl: btmrvl@2 {
+		compatible = "marvell,sd8897-bt";
+		reg = <2>;
+		interrupt-parent = <&pio>;
+		interrupts = <119 IRQ_TYPE_LEVEL_LOW>;
+		marvell,wakeup-pin = <0x0d>;
+		marvell,wakeup-gap-ms = <0x64>;
+	};
 };
 
 &nor_flash {
@@ -784,6 +788,13 @@
 	wifi_wake_pins: wifi_wake_pins {
 		pins1 {
 			pinmux = <MT8173_PIN_38_CONN_RST__FUNC_GPIO38>;
+			bias-pull-up;
+		};
+	};
+
+	bt_wake_pins: bt_wake_pins {
+		pins1 {
+			pinmux = <MT8173_PIN_119_KPROW0__FUNC_GPIO119>;
 			bias-pull-up;
 		};
 	};
