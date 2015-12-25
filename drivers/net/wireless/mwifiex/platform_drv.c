@@ -33,6 +33,9 @@ static irqreturn_t mwifiex_wake_irq_wifi(int irq, void *priv)
 		disable_irq_nosync(ctx->irq_wifi);
 	}
 
+	/* Notify PM core we are wakeup source */
+	pm_wakeup_event(ctx->dev, 0);
+
 	return IRQ_HANDLED;
 }
 
@@ -74,6 +77,10 @@ static int mwifiex_plt_probe(struct platform_device *pdev)
 	}
 
 	platform_set_drvdata(pdev, ctx);
+
+	ret = device_init_wakeup(&pdev->dev, true);
+	if (ret)
+		return ret;
 
 	return 0;
 }
