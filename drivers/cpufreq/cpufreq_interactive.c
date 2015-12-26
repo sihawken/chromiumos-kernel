@@ -781,12 +781,17 @@ static const struct input_device_id cpufreq_interactive_ids[] = {
 	{ },
 };
 
+static struct cpufreq_interactive_input_handler_data {
+	int ref;
+} input_handler_data;
+
 static struct input_handler cpufreq_interactive_input_handler = {
 	.event          = cpufreq_interactive_input_event,
 	.connect        = cpufreq_interactive_input_connect,
 	.disconnect     = cpufreq_interactive_input_disconnect,
 	.name           = "cpufreq_interactive",
 	.id_table       = cpufreq_interactive_ids,
+	.private	= &input_handler_data,
 };
 
 static unsigned int *get_tokenized_data(const char *buf, int *num_tokens)
@@ -1253,6 +1258,7 @@ static int cpufreq_governor_interactive(struct cpufreq_policy *policy,
 	struct cpufreq_interactive_cpuinfo *pcpu;
 	struct cpufreq_frequency_table *freq_table;
 	struct cpufreq_interactive_tunables *tunables;
+	struct cpufreq_interactive_input_handler_data *input_handler_data;
 	unsigned long flags;
 
 	if (have_governor_per_policy())
@@ -1311,10 +1317,15 @@ static int cpufreq_governor_interactive(struct cpufreq_policy *policy,
 			return rc;
 		}
 
-		rc = input_register_handler(&cpufreq_interactive_input_handler);
-		if (rc)
-			pr_warn("%s: failed to register input handler\n",
-				__func__);
+		input_handler_data = cpufreq_interactive_input_handler.private;
+		if (!input_handler_data->ref) {
+			rc = input_register_handler(
+					&cpufreq_interactive_input_handler);
+			if (rc)
+				pr_warn("%s: failed to register input handler\n",
+					__func__);
+		}
+		input_handler_data->ref++;
 
 		if (!policy->governor->initialized) {
 			idle_notifier_register(&cpufreq_interactive_idle_nb);
@@ -1330,6 +1341,11 @@ static int cpufreq_governor_interactive(struct cpufreq_policy *policy,
 				cpufreq_unregister_notifier(&cpufreq_notifier_block,
 						CPUFREQ_TRANSITION_NOTIFIER);
 				idle_notifier_unregister(&cpufreq_interactive_idle_nb);
+			}
+			input_handler_data =
+				cpufreq_interactive_input_handler.private;
+			input_handler_data->ref--;
+			if (!input_handler_data->ref) {
 				input_unregister_handler(
 					&cpufreq_interactive_input_handler);
 			}
