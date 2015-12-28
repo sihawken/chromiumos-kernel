@@ -2190,6 +2190,15 @@ static void intel_read_wm_latency(struct drm_device *dev, uint16_t wm[8])
 
 				break;
 			}
+
+		/* WA for Arbitary display bandwidth. Should be done only when
+		 * bandwidth > 60 % of memory bandwidth. FOr now we are seeing
+		 * flickers so lets assume the situation is happenning and increase
+		 * for experimentation
+		 */
+		for (level = 0; level <= max_level; level++)
+			wm[level] += 15; /* 15us */
+
 	} else if (IS_HASWELL(dev) || IS_BROADWELL(dev)) {
 		uint64_t sskpd = I915_READ64(MCH_SSKPD);
 
