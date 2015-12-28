@@ -34,6 +34,24 @@
       "revId": "820e9d4c6f271489fefde41c443359861951231a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ca2ae7be_e330ae26",
+        "filename": "sound/soc/codecs/max98357a.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1001880
+      },
+      "writtenOn": "2015-12-28T23:34:33Z",
+      "side": 1,
+      "message": "I see.",
+      "parentUuid": "eafecb6e_b8a26114",
+      "revId": "820e9d4c6f271489fefde41c443359861951231a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
