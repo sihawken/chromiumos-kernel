@@ -24,6 +24,7 @@
 #include <linux/of_reserved_mem.h>
 #include <linux/sched.h>
 #include <linux/sizes.h>
+#include <linux/uaccess.h>
 
 #include "mtk_vpu.h"
 
@@ -146,6 +147,7 @@ struct vpu_run {
 	char fw_ver[VPU_FW_VER_LEN];
 	unsigned int	dec_capability;
 	unsigned int	enc_capability;
+	u32 wdt_reset;
 	wait_queue_head_t wq;
 };
 
@@ -238,10 +240,12 @@ static inline bool vpu_running(struct mtk_vpu *vpu)
 void vpu_clock_disable(struct mtk_vpu *vpu)
 {
 	/* Disable VPU watchdog */
+#if 0
 	if (atomic_dec_and_test(&vpu->wdt_refcnt))
 		vpu_cfg_writel(vpu,
 			       vpu_cfg_readl(vpu, VPU_WDT_REG) & ~(1L << 31),
 			       VPU_WDT_REG);
+#endif
 
 	clk_disable(vpu->clk);
 }
@@ -253,6 +257,7 @@ int vpu_clock_enable(struct mtk_vpu *vpu)
 	ret = clk_enable(vpu->clk);
 	if (ret)
 		return ret;
+#if 0
 	/* Enable VPU watchdog */
 	if (!atomic_read(&vpu->wdt_refcnt))
 		vpu_cfg_writel(vpu,
@@ -260,6 +265,7 @@ int vpu_clock_enable(struct mtk_vpu *vpu)
 			       VPU_WDT_REG);
 
 	atomic_inc(&vpu->wdt_refcnt);
+#endif
 
 	return ret;
 }
@@ -650,6 +656,7 @@ static void vpu_init_ipi_handler(void *data, unsigned int len, void *priv)
 	strncpy(vpu->run.fw_ver, run->fw_ver, VPU_FW_VER_LEN);
 	vpu->run.dec_capability = run->dec_capability;
 	vpu->run.enc_capability = run->enc_capability;
+	vpu->run.wdt_reset = run->wdt_reset;
 	wake_up_interruptible(&vpu->run.wq);
 }
 
@@ -700,9 +707,34 @@ static ssize_t vpu_debug_read(struct file *file, char __user *user_buf,
 	return simple_read_from_buffer(user_buf, count, ppos, buf, len);
 }
 
+static ssize_t vpu_debug_write(struct file *file, const char __user *user_buf,
+			       size_t count, loff_t *ppos)
+{
+	struct device *dev = file->private_data;
+	struct mtk_vpu *vpu = dev_get_drvdata(dev);
+	char buf[10];
+	ssize_t ret;
+	unsigned int enable;
+
+	if (copy_from_user(buf, user_buf, min(count, sizeof(buf)))) {
+		pr_err("vpu_debug_write failed\n");
+		return -EFAULT;
+	}
+
+	ret = kstrtouint(buf, 10, &enable);
+	if (enable > 1) {
+		pr_err("%s invalid settings\n", __func__);
+		return 0;
+	}
+	writel(enable, vpu->reg.tcm + VPU_DTCM_OFFSET + vpu->run.wdt_reset);
+
+	return count;
+}
+
 static const struct file_operations vpu_debug_fops = {
 	.open = vpu_debug_open,
 	.read = vpu_debug_read,
+	.write = vpu_debug_write,
 };
 #endif /* CONFIG_DEBUG_FS */
 
@@ -939,7 +971,7 @@ static int mtk_vpu_probe(struct platform_device *pdev)
 		goto free_p_mem;
 	}
 
-	vpu_clock_disable(vpu);
+	/* vpu_clock_disable(vpu); */
 	dev_dbg(dev, "initialization completed\n");
 
 	return 0;
