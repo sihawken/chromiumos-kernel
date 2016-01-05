@@ -22,6 +22,30 @@
       "revId": "8e4c6de897375c2e440cf4ebc08fbe9ec35abb1d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a5afa68e_db8747f6",
+        "filename": "drivers/input/touchscreen/elants_i2c.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1365,
+      "author": {
+        "id": 1126171
+      },
+      "writtenOn": "2016-01-05T07:24:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "65984e34_1e940d24",
+      "range": {
+        "startLine": 1362,
+        "startChar": 0,
+        "endLine": 1365,
+        "endChar": 4
+      },
+      "revId": "8e4c6de897375c2e440cf4ebc08fbe9ec35abb1d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
