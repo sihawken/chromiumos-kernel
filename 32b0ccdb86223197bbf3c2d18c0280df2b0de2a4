@@ -1,0 +1,106 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2a80e34d_ec2a4bba",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1001027
+      },
+      "writtenOn": "2016-01-06T02:19:27Z",
+      "side": 1,
+      "message": "Nit: \"media:\" is usually added by maintainer\u0027s script. \"v4l:\" may be useful though.",
+      "revId": "32b0ccdb86223197bbf3c2d18c0280df2b0de2a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "aa65b397_4881ffe4",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1001027
+      },
+      "writtenOn": "2016-01-06T02:19:27Z",
+      "side": 1,
+      "message": "Please add a description.",
+      "revId": "32b0ccdb86223197bbf3c2d18c0280df2b0de2a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "aa03f3bd_b8c1595c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1001027
+      },
+      "writtenOn": "2016-01-06T02:19:27Z",
+      "side": 1,
+      "message": "Could we test this with veatest (the force keyframe test) while using the new control?",
+      "revId": "32b0ccdb86223197bbf3c2d18c0280df2b0de2a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2a80e34d_8c1f079f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1001027
+      },
+      "writtenOn": "2016-01-06T02:19:27Z",
+      "side": 1,
+      "message": "Please also:\n- update documentation in Documentation/DocBook/media/v4l/controls.xml.\n- add relevant code to drivers/media/v4l2-core/v4l2-ctrls.c\n\nPlease also split the patch into two:\n1) API + Docbook + core changes\n2) driver changes",
+      "revId": "32b0ccdb86223197bbf3c2d18c0280df2b0de2a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ea824b50_f291c83b",
+        "filename": "include/uapi/linux/v4l2-controls.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 383,
+      "author": {
+        "id": 1001027
+      },
+      "writtenOn": "2016-01-06T02:19:27Z",
+      "side": 1,
+      "message": "Duplicate line.",
+      "revId": "32b0ccdb86223197bbf3c2d18c0280df2b0de2a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0a7b1f38_ebd791e5",
+        "filename": "include/uapi/linux/v4l2-controls.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 386,
+      "author": {
+        "id": 1001027
+      },
+      "writtenOn": "2016-01-06T02:19:27Z",
+      "side": 1,
+      "message": "I think this should be a volatile control with just different frame types on the menu list. In that case DISABLED shouldn\u0027t be needed. Something to discuss on the list, we should mention this in the cover letter of the series. We should also probably mention that this is a general, codec-agnostic keyframe control, and that we may later want to add codec-specific controls to trigger codec-specific frames (such as golden/prev/alt for VPX). These controls would be used interchangeably with this one.",
+      "revId": "32b0ccdb86223197bbf3c2d18c0280df2b0de2a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
