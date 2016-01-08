@@ -30,6 +30,12 @@ enum mtk_dpi_polarity {
 	MTK_DPI_POLARITY_FALLING,
 };
 
+enum mtk_dpi_power_ctl {
+	DPI_POWER_START = BIT(0),
+	DPI_POWER_ENABLE = BIT(1),
+	DPI_POWER_RESUME = BIT(2),
+};
+
 struct mtk_dpi_polarities {
 	enum mtk_dpi_polarity de_pol;
 	enum mtk_dpi_polarity ck_pol;
@@ -302,46 +308,57 @@ static void mtk_dpi_config_color_format(struct mtk_dpi *dpi,
 	}
 }
 
-static void mtk_dpi_power_off(struct mtk_dpi *dpi)
+static void mtk_dpi_power_off(struct mtk_dpi *dpi, enum mtk_dpi_power_ctl pctl)
 {
-	if (WARN_ON(dpi->refcount == 0))
-		return;
+	dpi->power_ctl &= ~pctl;
 
-	if (--dpi->refcount != 0)
-		return;
+	if (dpi->power_ctl & DPI_POWER_START)
+		return ;
+
+	if ((dpi->power_ctl & DPI_POWER_ENABLE) && ((dpi->power_ctl & DPI_POWER_RESUME)))
+		return ;
+
+	if (!dpi->power_sta)
+		return ;
 
 	mtk_dpi_disable(dpi);
 	clk_disable_unprepare(dpi->pixel_clk);
 	clk_disable_unprepare(dpi->engine_clk);
+	dpi->power_sta = false;
 }
 
-static int mtk_dpi_power_on(struct mtk_dpi *dpi)
+static int mtk_dpi_power_on(struct mtk_dpi *dpi, enum mtk_dpi_power_ctl pctl)
 {
 	int ret;
 
-	if (++dpi->refcount != 1)
+	dpi->power_ctl |= pctl;
+
+	if (!(dpi->power_ctl & DPI_POWER_START) &&
+		!((dpi->power_ctl & DPI_POWER_ENABLE) && ((dpi->power_ctl & DPI_POWER_RESUME))))
+		return 0;
+
+	if (dpi->power_sta)
 		return 0;
 
 	ret = clk_prepare_enable(dpi->engine_clk);
 	if (ret) {
 		dev_err(dpi->dev, "Failed to enable engine clock: %d\n", ret);
-		goto err_dec;
+		goto err_eng;
 	}
 
 	ret = clk_prepare_enable(dpi->pixel_clk);
 	if (ret) {
 		dev_err(dpi->dev, "Failed to enable pixel clock: %d\n", ret);
-		goto err_clk;
+		goto err_pixel;
 	}
 
 	mtk_dpi_enable(dpi);
-
+	dpi->power_sta = true;
 	return 0;
 
-err_clk:
+err_pixel:
 	clk_disable_unprepare(dpi->engine_clk);
-err_dec:
-	dpi->refcount--;
+err_eng:
 	return ret;
 }
 
@@ -477,14 +494,14 @@ static void mtk_dpi_encoder_disable(struct drm_encoder *encoder)
 {
 	struct mtk_dpi *dpi = mtk_dpi_from_encoder(encoder);
 
-	mtk_dpi_power_off(dpi);
+	mtk_dpi_power_off(dpi, DPI_POWER_ENABLE);
 }
 
 static void mtk_dpi_encoder_enable(struct drm_encoder *encoder)
 {
 	struct mtk_dpi *dpi = mtk_dpi_from_encoder(encoder);
 
-	mtk_dpi_power_on(dpi);
+	mtk_dpi_power_on(dpi, DPI_POWER_ENABLE);
 	mtk_dpi_set_display_mode(dpi, &dpi->mode);
 }
 
@@ -507,14 +524,14 @@ static void mtk_dpi_start(struct mtk_ddp_comp *comp, struct cmdq_rec *handle)
 {
 	struct mtk_dpi *dpi = container_of(comp, struct mtk_dpi, ddp_comp);
 
-	mtk_dpi_power_on(dpi);
+	mtk_dpi_power_on(dpi, DPI_POWER_START);
 }
 
 static void mtk_dpi_stop(struct mtk_ddp_comp *comp, struct cmdq_rec *handle)
 {
 	struct mtk_dpi *dpi = container_of(comp, struct mtk_dpi, ddp_comp);
 
-	mtk_dpi_power_off(dpi);
+	mtk_dpi_power_off(dpi, DPI_POWER_START);
 }
 
 static const struct mtk_ddp_comp_funcs mtk_dpi_funcs = {
@@ -670,6 +687,8 @@ static int mtk_dpi_probe(struct platform_device *pdev)
 		return ret;
 	}
 
+	dpi->power_ctl |= DPI_POWER_RESUME;
+
 	return 0;
 }
 
@@ -690,7 +709,7 @@ static int mtk_dpi_suspend(struct device *dev)
 		return PTR_ERR(dpi);
 	}
 
-	mtk_dpi_power_off(dpi);
+	mtk_dpi_power_off(dpi, DPI_POWER_RESUME);
 
 	dev_info(dev, "dpi suspend success!\n");
 
@@ -707,7 +726,7 @@ static int mtk_dpi_resume(struct device *dev)
 		return PTR_ERR(dpi);
 	}
 
-	ret = mtk_dpi_power_on(dpi);
+	ret = mtk_dpi_power_on(dpi, DPI_POWER_RESUME);
 	if (ret) {
 		dev_err(dev, "dpi resume failed!\n");
 		return ret;
