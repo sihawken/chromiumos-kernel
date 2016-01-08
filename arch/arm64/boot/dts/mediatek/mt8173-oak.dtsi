@@ -122,6 +122,7 @@
 		regulator-min-microvolt = <1200000>;
 		regulator-max-microvolt = <1200000>;
 		enable-active-high;
+		regulator-boot-on;
 		gpio = <&pio 89 GPIO_ACTIVE_HIGH>;
 	};
 
