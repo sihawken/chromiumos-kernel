@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6ad57b29_bcbd8924",
+        "filename": "chromeos/config/arm64/chromiumos-arm64.flavour.config",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2016-01-08T08:56:05Z",
+      "side": 1,
+      "message": "don\u0027t you want to keep it enabled in the common one ?",
+      "revId": "04358418d8294b4115c309cb09e9a1c4a88d1354",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
