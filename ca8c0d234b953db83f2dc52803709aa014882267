@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "aa65b397_eb9f8d76",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2016-01-08T06:25:05Z",
+      "side": 1,
+      "message": "In the commit message, please state *why* you are making this change.",
+      "revId": "ca8c0d234b953db83f2dc52803709aa014882267",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
