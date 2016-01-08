@@ -304,12 +304,6 @@ static void mtk_dpi_config_color_format(struct mtk_dpi *dpi,
 
 static void mtk_dpi_power_off(struct mtk_dpi *dpi)
 {
-	if (WARN_ON(dpi->refcount == 0))
-		return;
-
-	if (--dpi->refcount != 0)
-		return;
-
 	mtk_dpi_disable(dpi);
 	clk_disable_unprepare(dpi->pixel_clk);
 	clk_disable_unprepare(dpi->engine_clk);
@@ -319,13 +313,10 @@ static int mtk_dpi_power_on(struct mtk_dpi *dpi)
 {
 	int ret;
 
-	if (++dpi->refcount != 1)
-		return 0;
-
 	ret = clk_prepare_enable(dpi->engine_clk);
 	if (ret) {
 		dev_err(dpi->dev, "Failed to enable engine clock: %d\n", ret);
-		goto err_dec;
+		return ret;
 	}
 
 	ret = clk_prepare_enable(dpi->pixel_clk);
@@ -340,8 +331,6 @@ static int mtk_dpi_power_on(struct mtk_dpi *dpi)
 
 err_clk:
 	clk_disable_unprepare(dpi->engine_clk);
-err_dec:
-	dpi->refcount--;
 	return ret;
 }
 
@@ -507,12 +496,22 @@ static void mtk_dpi_start(struct mtk_ddp_comp *comp, struct cmdq_rec *handle)
 {
 	struct mtk_dpi *dpi = container_of(comp, struct mtk_dpi, ddp_comp);
 
-	mtk_dpi_power_on(dpi);
+	if (++dpi->refcount != 1)
+		return ;
+
+	if (mtk_dpi_power_on(dpi))
+		dpi->refcount--;
 }
 
 static void mtk_dpi_stop(struct mtk_ddp_comp *comp, struct cmdq_rec *handle)
 {
 	struct mtk_dpi *dpi = container_of(comp, struct mtk_dpi, ddp_comp);
+
+	if (WARN_ON(dpi->refcount == 0))
+		return;
+
+	if (--dpi->refcount != 0)
+		return;
 
 	mtk_dpi_power_off(dpi);
 }
