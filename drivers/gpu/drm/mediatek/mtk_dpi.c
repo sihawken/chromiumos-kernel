@@ -477,12 +477,30 @@ static void mtk_dpi_encoder_disable(struct drm_encoder *encoder)
 {
 	struct mtk_dpi *dpi = mtk_dpi_from_encoder(encoder);
 
+	if (!dpi->enabled)
+		return;
+
+	dpi->enabled = false;
+
+	if (dpi->suspended)
+		return;
+
 	mtk_dpi_power_off(dpi);
 }
 
 static void mtk_dpi_encoder_enable(struct drm_encoder *encoder)
 {
 	struct mtk_dpi *dpi = mtk_dpi_from_encoder(encoder);
+
+	if (dpi->enabled)
+		return;
+
+	dpi->enabled = false;
+
+	if (dpi->suspended) {
+		mtk_dpi_set_display_mode(dpi, &dpi->mode);
+		return;
+	}
 
 	mtk_dpi_power_on(dpi);
 	mtk_dpi_set_display_mode(dpi, &dpi->mode);
@@ -690,7 +708,10 @@ static int mtk_dpi_suspend(struct device *dev)
 		return PTR_ERR(dpi);
 	}
 
-	mtk_dpi_power_off(dpi);
+	dpi->suspended = true;
+
+	if (dpi->enabled)
+		mtk_dpi_power_off(dpi);
 
 	dev_info(dev, "dpi suspend success!\n");
 
@@ -707,10 +728,14 @@ static int mtk_dpi_resume(struct device *dev)
 		return PTR_ERR(dpi);
 	}
 
-	ret = mtk_dpi_power_on(dpi);
-	if (ret) {
-		dev_err(dev, "dpi resume failed!\n");
-		return ret;
+	dpi->suspended = false;
+
+	if (dpi->enabled) {
+		ret = mtk_dpi_power_on(dpi);
+		if (ret) {
+			dev_err(dev, "dpi resume failed!\n");
+			return ret;
+		}
 	}
 
 	dev_info(dev, "dpi resume success!\n");
