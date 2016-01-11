@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "87562a44_9ad84944",
+        "filename": "sound/soc/codecs/hdac_hdmi.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1299,
+      "author": {
+        "id": 1000994
+      },
+      "writtenOn": "2016-01-11T22:37:38Z",
+      "side": 1,
+      "message": "Will this be called by the board driver?  Based on ACPI info?",
+      "revId": "82cbbc9f4a69d0f1602b9b04845b424fc644d35e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
