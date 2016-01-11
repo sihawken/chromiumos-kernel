@@ -16,6 +16,24 @@
       "revId": "82cbbc9f4a69d0f1602b9b04845b424fc644d35e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4768b202_78c3bd11",
+        "filename": "sound/soc/codecs/hdac_hdmi.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1299,
+      "author": {
+        "id": 1110669
+      },
+      "writtenOn": "2016-01-11T22:41:37Z",
+      "side": 1,
+      "message": "yes. it is called in machine driver.  please refer to https://chromium-review.googlesource.com/#/c/320947/",
+      "parentUuid": "87562a44_9ad84944",
+      "revId": "82cbbc9f4a69d0f1602b9b04845b424fc644d35e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
