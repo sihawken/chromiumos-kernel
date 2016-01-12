@@ -457,7 +457,7 @@ static int mtk_hdmi_audio_hw_params(struct device *dev,
 	dev_dbg(hdmi->dev, "%s: %u Hz, %d bit, %d channels\n", __func__,
 		params->sample_rate, params->sample_width, chan);
 
-	if (!hdmi->bridge.encoder || !hdmi->bridge.encoder->crtc)
+	if (!hdmi->bridge.encoder)
 		return -ENODEV;
 
 	switch (chan) {
