@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4768b202_cf932120",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1001880
+      },
+      "writtenOn": "2016-01-12T21:30:40Z",
+      "side": 1,
+      "message": "Should \"be\" be \"between\"? What does PB mean? I assume that the latency is to prevent runtime suspend from happening when the device is being reconfigured?\n\nAlso, it seems there should be a comma after \"With autosuspend\".",
+      "range": {
+        "startLine": 10,
+        "startChar": 34,
+        "endLine": 10,
+        "endChar": 36
+      },
+      "revId": "1290dc97467c26a1a2026c814d18f655a26b6dfa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
