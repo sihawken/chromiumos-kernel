@@ -1,6 +1,7 @@
 config SUSPEND
 	bool "Suspend to RAM and standby"
 	depends on ARCH_SUSPEND_POSSIBLE
+	select RTC_CLASS
 	default y
 	---help---
 	  Allow the system to enter sleep states in which main memory is
