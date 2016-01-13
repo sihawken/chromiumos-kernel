@@ -57,6 +57,23 @@
       "revId": "6a5c1f4f9fd3f784470b2a40b8b0b1618d11fafa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c75ca266_b84ef0bb",
+        "filename": "drivers/i2c/busses/i2c-tegra.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 935,
+      "author": {
+        "id": 1000393
+      },
+      "writtenOn": "2016-01-13T22:13:07Z",
+      "side": 1,
+      "message": "You should call tegra_i2c_wait_for_config_load().",
+      "revId": "6a5c1f4f9fd3f784470b2a40b8b0b1618d11fafa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
