@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "87562a44_3143209c",
+        "filename": "arch/arm64/boot/dts/tegra/tegra210.dtsi",
+        "patchSetId": 2
+      },
+      "lineNbr": 1330,
+      "author": {
+        "id": 1000620
+      },
+      "writtenOn": "2016-01-13T01:33:01Z",
+      "side": 1,
+      "message": "Do we need both needs_cl_dvfs_clock and require-cldvfs-clock?",
+      "range": {
+        "startLine": 1330,
+        "startChar": 2,
+        "endLine": 1330,
+        "endChar": 8
+      },
+      "revId": "adb63fb548d62ed475decb2eacb9987bf1d6262a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
