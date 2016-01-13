@@ -34,6 +34,29 @@
       "revId": "6a5c1f4f9fd3f784470b2a40b8b0b1618d11fafa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e759a674_da20fa88",
+        "filename": "drivers/i2c/busses/i2c-tegra.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 909,
+      "author": {
+        "id": 1000402
+      },
+      "writtenOn": "2016-01-13T22:10:08Z",
+      "side": 1,
+      "message": "Since isr function sets errors by bits, we should use \u0027\u0026\u0027 instead of \"\u003d\u003d\" here and a few lines below to check NO_ACK and ARB_LOST to handle multiple errors occurred simultaneously. \n\nThis problem is found when I tried to simulate ARB_LOST conditions by shorting sda wire to ground.",
+      "range": {
+        "startLine": 909,
+        "startChar": 0,
+        "endLine": 909,
+        "endChar": 2
+      },
+      "revId": "6a5c1f4f9fd3f784470b2a40b8b0b1618d11fafa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
