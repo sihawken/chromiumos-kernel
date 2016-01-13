@@ -22,6 +22,30 @@
       "revId": "adb63fb548d62ed475decb2eacb9987bf1d6262a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e7b526db_1dc9b731",
+        "filename": "arch/arm64/boot/dts/tegra/tegra210.dtsi",
+        "patchSetId": 2
+      },
+      "lineNbr": 1330,
+      "author": {
+        "id": 1000314
+      },
+      "writtenOn": "2016-01-13T15:56:42Z",
+      "side": 1,
+      "message": "ahh no. not sure when this property snuck in, i didn\u0027t see it when i did the patch. I\u0027ll change the driver to use this though, as it will simplify the patches.",
+      "parentUuid": "87562a44_3143209c",
+      "range": {
+        "startLine": 1330,
+        "startChar": 2,
+        "endLine": 1330,
+        "endChar": 8
+      },
+      "revId": "adb63fb548d62ed475decb2eacb9987bf1d6262a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
