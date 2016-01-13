@@ -16,6 +16,24 @@
       "revId": "6a5c1f4f9fd3f784470b2a40b8b0b1618d11fafa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "07b15a0d_5bd9e345",
+        "filename": "drivers/i2c/busses/i2c-tegra.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 672,
+      "author": {
+        "id": 1000314
+      },
+      "writtenOn": "2016-01-13T22:05:49Z",
+      "side": 1,
+      "message": "interesting, that is consistent with the logic that was already there. I have a patch to fix this, but I am going to do some testing to make sure things are still happy.",
+      "parentUuid": "07495aa4_e7e56dc8",
+      "revId": "6a5c1f4f9fd3f784470b2a40b8b0b1618d11fafa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
