@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "678e9643_159b5336",
+        "filename": "drivers/i2c/busses/i2c-tegra.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 730,
+      "author": {
+        "id": 1000402
+      },
+      "writtenOn": "2016-01-14T00:16:52Z",
+      "side": 1,
+      "message": "-static int tegra_i2c_disable_packet_mode(struct tegra_i2c_dev *i2c_dev)\n-{\n-       u32 cnfg;\n-\n-       cnfg \u003d i2c_readl(i2c_dev, I2C_CNFG);\n-       if (cnfg \u0026 I2C_CNFG_PACKET_MODE_EN)\n-               i2c_writel(i2c_dev, cnfg \u0026 (~I2C_CNFG_PACKET_MODE_EN),\n-                       I2C_CNFG);\n-\n-       return tegra_i2c_wait_for_config_load(i2c_dev);\n-}\n-",
+      "revId": "5d74b408742cf265158445b8b15256015a7583e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "07623a24_3f6482f5",
+        "filename": "drivers/i2c/busses/i2c-tegra.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 758,
+      "author": {
+        "id": 1000402
+      },
+      "writtenOn": "2016-01-14T00:16:52Z",
+      "side": 1,
+      "message": "-               tegra_i2c_disable_packet_mode(i2c_dev);\n+               /* flush fifos */\n+               u32 val \u003d i2c_readl(i2c_dev, I2C_FIFO_CONTROL);\n+               val \u003d i2c_readl(i2c_dev, I2C_FIFO_CONTROL);\n+               val |\u003d I2C_FIFO_CONTROL_TX_FLUSH | I2C_FIFO_CONTROL_RX_FLUSH;\n+               i2c_writel(i2c_dev, val, I2C_FIFO_CONTROL);\n+",
+      "revId": "5d74b408742cf265158445b8b15256015a7583e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
