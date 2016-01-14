@@ -243,12 +243,6 @@ enum gm20b_throt_type {
 	GM20B_NUM_THROT_TYPE,
 };
 
-static const char *cdev_type[GM20B_NUM_THROT_TYPE] = {
-	[GM20B_THROT_BALANCED_CPU_GPU] = "gpu-balanced-cpu",
-	[GM20B_THROT_BALANCED_GPU_GPU] = "gpu-balanced-gpu",
-	[GM20B_THROT_BALANCED_TSKIN_GPU] = "gpu-balanced-tskin",
-};
-
 struct gm20b_clk_thermal {
 	bool in_suspend;
 	struct mutex suspend_lock;
@@ -1717,6 +1711,12 @@ err:
 	of_node_put(t_np);
 	return ret;
 }
+
+static const char *cdev_type[GM20B_NUM_THROT_TYPE] = {
+	[GM20B_THROT_BALANCED_CPU_GPU] = "gpu-balanced-cpu",
+	[GM20B_THROT_BALANCED_GPU_GPU] = "gpu-balanced-gpu",
+	[GM20B_THROT_BALANCED_TSKIN_GPU] = "gpu-balanced-tskin",
+};
 
 static int
 gm20b_clk_throttle_cdev_register(struct gm20b_clk_priv *priv,
