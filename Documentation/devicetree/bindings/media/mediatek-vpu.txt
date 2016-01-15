@@ -13,6 +13,12 @@ Required properties:
   - clocks : clock name from clock manager
   - clock-names: must be main. It is the main clock of VPU
 
+Optional properties:
+  - memory-region: phandle to a node describing memory (see
+    Documentation/devicetree/bindings/reserved-memory/reserved-memory.txt)
+    to be used for VPU extended memory; if not present, VPU may be located
+    anywhere in the memory
+
 Example:
 	vpu: vpu@10020000 {
 		compatible = "mediatek,mt8173-vpu";
