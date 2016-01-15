@@ -11,6 +11,8 @@
  * GNU General Public License for more details.
  *
  */
+#define DEBUG
+
 #include <drm/drm_dp_helper.h>
 
 #include <linux/async.h>
