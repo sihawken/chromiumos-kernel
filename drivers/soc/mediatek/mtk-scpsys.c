@@ -536,6 +536,9 @@ static int scpsys_probe(struct platform_device *pdev)
 
 		genpd->dev_ops.active_wakeup = scpsys_active_wakeup;
 
+		if (i == MT8173_POWER_DOMAIN_MFG_2D ||
+		    i == MT8173_POWER_DOMAIN_MFG_ASYNC)
+			continue;
 		/*
 		 * Initially turn on all domains to make the domains usable
 		 * with !CONFIG_PM and to get the hardware in sync with the
@@ -543,10 +546,6 @@ static int scpsys_probe(struct platform_device *pdev)
 		 * late_init time.
 		 */
 		genpd->power_on(genpd);
-
-		if (i == MT8173_POWER_DOMAIN_MFG_2D ||
-		    i == MT8173_POWER_DOMAIN_MFG_ASYNC)
-			continue;
 
 		pm_genpd_init(genpd, NULL, false);
 	}
