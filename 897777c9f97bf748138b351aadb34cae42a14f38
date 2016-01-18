@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "07623a24_4e1b895e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2016-01-18T09:54:30Z",
+      "side": 1,
+      "message": "For FROMLIST patches, please include a patchwork URL for where this patch was cherry-picked, like this:\n\n(am from http://patchwork.kernel.org/...)\nSigned-off-by: You \u003cyou@email...\u003e",
+      "revId": "897777c9f97bf748138b351aadb34cae42a14f38",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
