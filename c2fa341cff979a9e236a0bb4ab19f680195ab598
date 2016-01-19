@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "a717aed7_ded135f6",
+        "filename": "drivers/i2c/busses/i2c-tegra.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 675,
+      "author": {
+        "id": 1000314
+      },
+      "writtenOn": "2016-01-19T23:03:37Z",
+      "side": 1,
+      "message": "that was our logic here.",
+      "parentUuid": "27673e34_f5d98078",
+      "range": {
+        "startLine": 674,
+        "startChar": 1,
+        "endLine": 675,
+        "endChar": 13
+      },
+      "revId": "c2fa341cff979a9e236a0bb4ab19f680195ab598",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "87562a44_5e432f9a",
         "filename": "drivers/i2c/busses/i2c-tegra.c",
         "patchSetId": 6
