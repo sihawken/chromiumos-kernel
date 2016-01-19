@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "27673e34_f5d98078",
+        "filename": "drivers/i2c/busses/i2c-tegra.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 675,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2016-01-19T23:01:31Z",
+      "side": 1,
+      "message": "Should this check be done before tegra_i2c_clock_disable() as it was before? (I guess it makes more sense here so that we avoid leaking the clock references though).",
+      "range": {
+        "startLine": 674,
+        "startChar": 1,
+        "endLine": 675,
+        "endChar": 13
+      },
+      "revId": "c2fa341cff979a9e236a0bb4ab19f680195ab598",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "87562a44_5e432f9a",
+        "filename": "drivers/i2c/busses/i2c-tegra.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 734,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2016-01-19T23:01:31Z",
+      "side": 1,
+      "message": "Newline here.",
+      "range": {
+        "startLine": 734,
+        "startChar": 0,
+        "endLine": 734,
+        "endChar": 1
+      },
+      "revId": "c2fa341cff979a9e236a0bb4ab19f680195ab598",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
