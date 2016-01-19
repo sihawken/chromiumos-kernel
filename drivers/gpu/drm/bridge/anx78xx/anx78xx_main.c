@@ -153,6 +153,10 @@ static bool anx78xx_bridge_mode_fixup(struct drm_bridge *bridge,
 	    mode->clock > 74250)
 		return false;
 
+	if (sp_get_link_bandwidth_from_edid(anx78xx) < DP_LINK_BW_2_7 &&
+	    mode->clock > 54000)
+		return false;
+
 	return true;
 }
 
