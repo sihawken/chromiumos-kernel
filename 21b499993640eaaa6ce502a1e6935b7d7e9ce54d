@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "676db610_040a09a9",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2016-01-20T00:21:02Z",
+      "side": 1,
+      "message": "nit: emptty",
+      "revId": "21b499993640eaaa6ce502a1e6935b7d7e9ce54d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
