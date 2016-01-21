@@ -21,6 +21,7 @@
 #include <linux/delay.h>
 #include <linux/device-mapper.h>
 #include <linux/mount.h>
+#include <linux/semaphore.h>
 #include <crypto/hash.h>
 #include "dm-verity.h"
 
@@ -67,6 +68,9 @@ struct dm_verity {
 
 	/* starting blocks for each tree level. 0 is the lowest level. */
 	sector_t hash_level_block[DM_VERITY_MAX_LEVELS];
+
+	/* mutex for ensuring IO operations are completed before free. */
+	struct semaphore sem;
 };
 
 struct dm_verity_io {
@@ -509,6 +513,8 @@ static void verity_finish_io(struct dm_verity_io *io, int error)
 	bio->bi_private = io->orig_bi_private;
 
 	bio_endio_nodec(bio, error);
+
+	up(&v->sem);
 }
 
 static void verity_work(struct work_struct *w)
@@ -626,6 +632,7 @@ static int verity_map(struct dm_target *ti, struct bio *bio)
 	bio->bi_private = io;
 	io->iter = bio->bi_iter;
 
+	down(&v->sem);
 	verity_submit_prefetch(v, io);
 
 	generic_make_request(bio);
@@ -724,6 +731,9 @@ static void verity_dtr(struct dm_target *ti)
 {
 	struct dm_verity *v = ti->private;
 
+	/* Wait till IO operations are completed */
+	down(&v->sem);
+
 	if (v->verify_wq)
 		destroy_workqueue(v->verify_wq);
 
@@ -747,6 +757,7 @@ static void verity_dtr(struct dm_target *ti)
 	if (v->data_dev)
 		dm_put_device(ti, v->data_dev);
 
+	up(&v->sem);
 	kfree(v);
 }
 
@@ -1139,6 +1150,9 @@ static int verity_ctr(struct dm_target *ti, unsigned argc, char **argv)
 		r = -EINVAL;
 		goto bad;
 	}
+
+	/* Initializig the semaphore. */
+	sema_init(&v->sem, 1);
 
 	return 0;
 
