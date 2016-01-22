@@ -80,7 +80,7 @@ static irqreturn_t mtk_disp_ovl_irq_handler(int irq, void *dev_id)
 	/* Clear frame completion interrupt */
 	writel(0x0, ovl->regs + DISP_REG_OVL_INTSTA);
 
-	mtk_crtc_ddp_irq(priv->drm_dev, ovl);
+	mtk_crtc_ovl_irq(priv->drm_dev, ovl);
 
 	return IRQ_HANDLED;
 }
@@ -179,15 +179,14 @@ static void mtk_ovl_layer_off(struct mtk_ddp_comp *comp, unsigned int idx,
 }
 
 static void mtk_ovl_layer_config(struct mtk_ddp_comp *comp, unsigned int idx,
-				 struct mtk_plane_state *state,
+				 struct mtk_plane_pending_state pending,
 				 struct cmdq_rec *handle)
 {
-	struct mtk_plane_pending_state *pending = &state->pending;
-	unsigned int addr = pending->addr;
-	unsigned int pitch = pending->pitch & 0xffff;
-	unsigned int fmt = pending->format;
-	unsigned int offset = (pending->y << 16) | pending->x;
-	unsigned int src_size = (pending->height << 16) | pending->width;
+	unsigned int addr = pending.addr;
+	unsigned int pitch = pending.pitch & 0xffff;
+	unsigned int fmt = pending.format;
+	unsigned int offset = (pending.y << 16) | pending.x;
+	unsigned int src_size = (pending.height << 16) | pending.width;
 	unsigned int con;
 
 	con = has_rb_swapped(fmt) << 24 | ovl_fmt_convert(fmt) << 12;
@@ -250,9 +249,7 @@ static int mtk_disp_ovl_probe(struct platform_device *pdev)
 {
 	struct device *dev = &pdev->dev;
 	struct mtk_disp_ovl *priv;
-	int comp_id;
-	int irq;
-	int ret;
+	int comp_id, irq, ret;
 
 	priv = devm_kzalloc(dev, sizeof(*priv), GFP_KERNEL);
 	if (!priv)

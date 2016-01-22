@@ -37,13 +37,17 @@ struct mtk_drm_crtc {
 	bool				do_flush;
 	bool				pending_needs_vblank;
 	struct drm_pending_vblank_event	*event;
+	struct completion		completion;
+	bool				cmdq_needs_event;
+	struct drm_pending_vblank_event	*cmdq_vblank_event;
 
 	bool				cmdq_busy;
-	bool				cmdq_wait;
 	int				cmdq_scenario;
 	int				cmdq_event;
 	struct cmdq_rec			*cmdq_handle;
-	struct work_struct		cmdq_wait_work;
+	struct work_struct		cmdq_work;
+	struct mutex			lock;
+	struct mtk_plane_pending_state	cmdq_pending[OVL_LAYER_NR];
 
 	struct mtk_drm_plane		planes[OVL_LAYER_NR];
 	bool				pending_planes;
@@ -52,7 +56,9 @@ struct mtk_drm_crtc {
 	struct mtk_disp_mutex		*mutex;
 	unsigned int			ddp_comp_nr;
 	struct mtk_ddp_comp		**ddp_comp;
+	struct mtk_ddp_comp		*rdma;
 };
+
 
 static inline struct mtk_drm_crtc *to_mtk_crtc(struct drm_crtc *c)
 {
@@ -230,10 +236,10 @@ static void process_dbg_opt(const char *opt)
 		list_for_each_entry(crtc, &gdrm->mode_config.crtc_list, head) {
 			struct mtk_drm_crtc *mtk_crtc = to_mtk_crtc(crtc);
 
-			DRM_INFO("%d: busy %d wait %d %p\n",
+			DRM_INFO("%d: busy %d cmdq_needs_event %d %p\n",
 					drm_crtc_index(&mtk_crtc->base),
 					mtk_crtc->cmdq_busy,
-					mtk_crtc->cmdq_wait,
+					mtk_crtc->cmdq_needs_event,
 					mtk_crtc->cmdq_handle);
 		}
 	} else {

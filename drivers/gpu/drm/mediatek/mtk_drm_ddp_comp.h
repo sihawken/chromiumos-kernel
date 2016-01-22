@@ -15,6 +15,7 @@
 #define MTK_DRM_DDP_COMP_H
 
 #include <linux/io.h>
+#include "mtk_drm_plane.h"
 
 struct device;
 struct device_node;
@@ -76,7 +77,7 @@ struct mtk_ddp_comp_funcs {
 	void (*layer_off)(struct mtk_ddp_comp *comp, unsigned int idx,
 			  struct cmdq_rec *handle);
 	void (*layer_config)(struct mtk_ddp_comp *comp, unsigned int idx,
-			     struct mtk_plane_state *state,
+			     struct mtk_plane_pending_state pending,
 			     struct cmdq_rec *handle);
 };
 
@@ -86,6 +87,7 @@ struct mtk_ddp_comp {
 	int irq;
 	struct device *larb_dev;
 	enum mtk_ddp_comp_id id;
+	enum mtk_ddp_comp_type type;
 	const struct mtk_ddp_comp_funcs *funcs;
 };
 
@@ -143,12 +145,12 @@ static inline void mtk_ddp_comp_layer_off(struct mtk_ddp_comp *comp,
 }
 
 static inline void mtk_ddp_comp_layer_config(struct mtk_ddp_comp *comp,
-					     unsigned int idx,
-					     struct mtk_plane_state *state,
-					     struct cmdq_rec *handle)
+					unsigned int idx,
+					struct mtk_plane_pending_state pending,
+					struct cmdq_rec *handle)
 {
 	if (comp->funcs && comp->funcs->layer_config)
-		comp->funcs->layer_config(comp, idx, state, handle);
+		comp->funcs->layer_config(comp, idx, pending, handle);
 }
 
 int mtk_ddp_comp_get_id(struct device_node *node,
