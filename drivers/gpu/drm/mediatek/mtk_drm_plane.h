@@ -39,6 +39,7 @@ struct mtk_plane_pending_state {
 struct mtk_plane_state {
 	struct drm_plane_state		base;
 	struct mtk_plane_pending_state	pending;
+	struct mtk_plane_pending_state	cmdq_pending;
 };
 
 static inline struct mtk_drm_plane *to_mtk_plane(struct drm_plane *plane)

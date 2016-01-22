@@ -86,7 +86,9 @@ struct mtk_ddp_comp {
 	int irq;
 	struct device *larb_dev;
 	enum mtk_ddp_comp_id id;
+	enum mtk_ddp_comp_type type;
 	const struct mtk_ddp_comp_funcs *funcs;
+
 };
 
 static inline void mtk_ddp_comp_config(struct mtk_ddp_comp *comp,
