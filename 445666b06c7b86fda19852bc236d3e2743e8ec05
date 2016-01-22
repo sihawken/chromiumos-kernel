@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "940e5a27_7d2e4f83",
+        "filename": "drivers/net/wireless-4.2/ath/ath10k/mac.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 3915,
+      "author": {
+        "id": 1124994
+      },
+      "writtenOn": "2016-01-22T02:39:26Z",
+      "side": 1,
+      "message": "looks like the adaptive CCa is enabled by default if FW supports it. does the latest FW  10.2.4.70.17-2 support the adaptive CCA ? if not what if a later FW supports it then it will be turned on automatically . correct ?",
+      "revId": "445666b06c7b86fda19852bc236d3e2743e8ec05",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
