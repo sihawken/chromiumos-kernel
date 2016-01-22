@@ -16,6 +16,24 @@
       "revId": "445666b06c7b86fda19852bc236d3e2743e8ec05",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "34d04ee4_958c6620",
+        "filename": "drivers/net/wireless-4.2/ath/ath10k/mac.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 3915,
+      "author": {
+        "id": 1119409
+      },
+      "writtenOn": "2016-01-22T22:34:30Z",
+      "side": 1,
+      "message": "this feature is already in firmware, howerver adaptive CCA flag is at firmware IE field added when firmware.bin created and it\u0027s not enabled by default. Hence feature enablement is separated from feature support.",
+      "parentUuid": "940e5a27_7d2e4f83",
+      "revId": "445666b06c7b86fda19852bc236d3e2743e8ec05",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
