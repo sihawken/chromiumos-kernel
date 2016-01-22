@@ -34,6 +34,24 @@
       "revId": "445666b06c7b86fda19852bc236d3e2743e8ec05",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d45c5266_d9e5b3f6",
+        "filename": "drivers/net/wireless-4.2/ath/ath10k/mac.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 3915,
+      "author": {
+        "id": 1124994
+      },
+      "writtenOn": "2016-01-22T23:09:55Z",
+      "side": 1,
+      "message": "is it enabled in the latest version (10.2.4.70.17-2) of firmware.bin ?\nMy point is what if a future version of the firmware.bin has the feature enabled ? Can we disable it in ath10k by default ?",
+      "parentUuid": "34d04ee4_958c6620",
+      "revId": "445666b06c7b86fda19852bc236d3e2743e8ec05",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
