@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "34d04ee4_e0b96a33",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2016-01-23T02:53:43Z",
+      "side": 1,
+      "message": "usually we prefix config changes like this:\n\nCHROMIUM: CONFIG: Enable evdi",
+      "revId": "2e3e151d580374b68b33b11a5da6ac31dd0608ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
