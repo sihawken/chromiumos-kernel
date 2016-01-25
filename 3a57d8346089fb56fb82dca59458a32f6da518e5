@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "34676e34_740c688b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2016-01-25T06:04:42Z",
+      "side": 1,
+      "message": "Add (cherry picked from commit ...)\n\nAnd your signed-off-by line.\n\n`git cherry-pick -x -s commit_id` does the right thing.",
+      "revId": "3a57d8346089fb56fb82dca59458a32f6da518e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
