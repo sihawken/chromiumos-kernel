@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "14cb4a3e_b404069e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1124994
+      },
+      "writtenOn": "2016-01-25T01:59:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "14cb4a3e_d40d12c6",
+      "range": {
+        "startLine": 7,
+        "startChar": 23,
+        "endLine": 7,
+        "endChar": 32
+      },
+      "revId": "4f53e463b10d888342c0f2c465949035877aac54",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d4be1290_3d4c87c9",
         "filename": "/COMMIT_MSG",
         "patchSetId": 1
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "94b81aa8_d6698afd",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1124994
+      },
+      "writtenOn": "2016-01-25T01:59:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d4be1290_3d4c87c9",
+      "range": {
+        "startLine": 9,
+        "startChar": 50,
+        "endLine": 9,
+        "endChar": 52
+      },
+      "revId": "4f53e463b10d888342c0f2c465949035877aac54",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "74c64632_22ba16da",
         "filename": "/COMMIT_MSG",
         "patchSetId": 1
@@ -59,6 +107,30 @@
       "writtenOn": "2016-01-25T01:08:35Z",
       "side": 1,
       "message": "Is this tunable?  If not, how did you pick it?  Is it the same as what the path mgmt code uses as its threshold?",
+      "range": {
+        "startLine": 12,
+        "startChar": 7,
+        "endLine": 12,
+        "endChar": 12
+      },
+      "revId": "4f53e463b10d888342c0f2c465949035877aac54",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f4bb169e_04bb6a8b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1124994
+      },
+      "writtenOn": "2016-01-25T01:59:21Z",
+      "side": 1,
+      "message": "I picked arbitrary number. no path management code does not use this. I think 10% might be chatty as julan pointed out. let me change it to 30/40%.",
+      "parentUuid": "74c64632_22ba16da",
       "range": {
         "startLine": 12,
         "startChar": 7,
@@ -185,6 +257,30 @@
       "writtenOn": "2016-01-25T01:08:35Z",
       "side": 1,
       "message": "You\u0027re not consistent here with doing the debug logging work inside an rcu_read_lock(). In this case, it is inside the lock.  On line 2310 it is not.",
+      "range": {
+        "startLine": 2295,
+        "startChar": 3,
+        "endLine": 2295,
+        "endChar": 16
+      },
+      "revId": "4f53e463b10d888342c0f2c465949035877aac54",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d42a92be_a934dd82",
+        "filename": "net/mac80211-4.2/rx.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 2295,
+      "author": {
+        "id": 1124994
+      },
+      "writtenOn": "2016-01-25T01:59:21Z",
+      "side": 1,
+      "message": "good catch. I carefully avoided all the cases  .",
+      "parentUuid": "54c14218_16fde2d0",
       "range": {
         "startLine": 2295,
         "startChar": 3,
