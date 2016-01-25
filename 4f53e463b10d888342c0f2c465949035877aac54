@@ -1,0 +1,199 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "14cb4a3e_d40d12c6",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1118439
+      },
+      "writtenOn": "2016-01-25T01:08:35Z",
+      "side": 1,
+      "message": "\"whenever\" is one word, not two",
+      "range": {
+        "startLine": 7,
+        "startChar": 23,
+        "endLine": 7,
+        "endChar": 32
+      },
+      "revId": "4f53e463b10d888342c0f2c465949035877aac54",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d4be1290_3d4c87c9",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1118439
+      },
+      "writtenOn": "2016-01-25T01:08:35Z",
+      "side": 1,
+      "message": "\"a a\" -\u003e \"a\"",
+      "range": {
+        "startLine": 9,
+        "startChar": 50,
+        "endLine": 9,
+        "endChar": 52
+      },
+      "revId": "4f53e463b10d888342c0f2c465949035877aac54",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "74c64632_22ba16da",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1118439
+      },
+      "writtenOn": "2016-01-25T01:08:35Z",
+      "side": 1,
+      "message": "Is this tunable?  If not, how did you pick it?  Is it the same as what the path mgmt code uses as its threshold?",
+      "range": {
+        "startLine": 12,
+        "startChar": 7,
+        "endLine": 12,
+        "endChar": 12
+      },
+      "revId": "4f53e463b10d888342c0f2c465949035877aac54",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d42a92be_89b63940",
+        "filename": "net/mac80211-4.2/mesh_hwmp.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 378,
+      "author": {
+        "id": 1118439
+      },
+      "writtenOn": "2016-01-25T01:08:35Z",
+      "side": 1,
+      "message": "Coding guidelines require space before an after \u003d in initializer.",
+      "revId": "4f53e463b10d888342c0f2c465949035877aac54",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "14cb4a3e_f40a8eab",
+        "filename": "net/mac80211-4.2/mesh_hwmp.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 467,
+      "author": {
+        "id": 1118439
+      },
+      "writtenOn": "2016-01-25T01:08:35Z",
+      "side": 1,
+      "message": "You might well run into a namespace conflict here now, or later.  Probably best to use more specific name such as \"MP_DIFF\" or something.  Also, do coding guidelines allow macro defn here, or is it recommended to be at top?",
+      "range": {
+        "startLine": 467,
+        "startChar": 8,
+        "endLine": 467,
+        "endChar": 12
+      },
+      "revId": "4f53e463b10d888342c0f2c465949035877aac54",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "54c14218_76f8e6e1",
+        "filename": "net/mac80211-4.2/mesh_hwmp.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 470,
+      "author": {
+        "id": 1118439
+      },
+      "writtenOn": "2016-01-25T01:08:35Z",
+      "side": 1,
+      "message": "No blank at end of line allowed (by gerrit).  Also see lines 520, 521m 526.",
+      "revId": "4f53e463b10d888342c0f2c465949035877aac54",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d42a92be_4930c18e",
+        "filename": "net/mac80211-4.2/mesh_pathtbl.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1118439
+      },
+      "writtenOn": "2016-01-25T01:08:35Z",
+      "side": 1,
+      "message": "need spaces around \u003d",
+      "range": {
+        "startLine": 72,
+        "startChar": 8,
+        "endLine": 72,
+        "endChar": 11
+      },
+      "revId": "4f53e463b10d888342c0f2c465949035877aac54",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f4bb169e_64d106f1",
+        "filename": "net/mac80211-4.2/mesh_pathtbl.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1118439
+      },
+      "writtenOn": "2016-01-25T01:08:35Z",
+      "side": 1,
+      "message": "Need space after comma for function params",
+      "range": {
+        "startLine": 98,
+        "startChar": 22,
+        "endLine": 98,
+        "endChar": 28
+      },
+      "revId": "4f53e463b10d888342c0f2c465949035877aac54",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "54c14218_16fde2d0",
+        "filename": "net/mac80211-4.2/rx.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 2295,
+      "author": {
+        "id": 1118439
+      },
+      "writtenOn": "2016-01-25T01:08:35Z",
+      "side": 1,
+      "message": "You\u0027re not consistent here with doing the debug logging work inside an rcu_read_lock(). In this case, it is inside the lock.  On line 2310 it is not.",
+      "range": {
+        "startLine": 2295,
+        "startChar": 3,
+        "endLine": 2295,
+        "endChar": 16
+      },
+      "revId": "4f53e463b10d888342c0f2c465949035877aac54",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
