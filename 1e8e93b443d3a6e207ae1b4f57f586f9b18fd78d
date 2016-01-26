@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d4b8d2d6_b3fc7824",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1110669
+      },
+      "writtenOn": "2016-01-26T23:54:35Z",
+      "side": 1,
+      "message": "need a Branch information after this line. same thing applied to the rest of patches on top of this commit.",
+      "range": {
+        "startLine": 11,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 68
+      },
+      "revId": "1e8e93b443d3a6e207ae1b4f57f586f9b18fd78d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
