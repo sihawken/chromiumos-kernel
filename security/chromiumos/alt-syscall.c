@@ -279,6 +279,7 @@ static asmlinkage long alt_sys_prctl(int option, unsigned long arg2,
 #define __NR_compat_setgid	__NR_ia32_setgid
 #define __NR_compat_setgroups	__NR_ia32_setgroups
 #define __NR_compat_setitimer	__NR_ia32_setitimer
+#define __NR_compat_setns	__NR_ia32_setns
 #define __NR_compat_setpgid	__NR_ia32_setpgid
 #define __NR_compat_setpriority	__NR_ia32_setpriority
 #define __NR_compat_setregid	__NR_ia32_setregid
@@ -499,6 +500,7 @@ static struct syscall_whitelist_entry android_whitelist[] = {
 	SYSCALL_ENTRY(setgid),
 	SYSCALL_ENTRY(setgroups),
 	SYSCALL_ENTRY(setitimer),
+	SYSCALL_ENTRY(setns),
 	SYSCALL_ENTRY(setpgid),
 	SYSCALL_ENTRY(setpriority),
 	SYSCALL_ENTRY(setregid),
@@ -809,6 +811,7 @@ static struct syscall_whitelist_entry android_compat_whitelist[] = {
 	COMPAT_SYSCALL_ENTRY(setgid),
 	COMPAT_SYSCALL_ENTRY(setgroups),
 	COMPAT_SYSCALL_ENTRY(setitimer),
+	COMPAT_SYSCALL_ENTRY(setns),
 	COMPAT_SYSCALL_ENTRY(setpgid),
 	COMPAT_SYSCALL_ENTRY(setpriority),
 	COMPAT_SYSCALL_ENTRY(setregid),
