@@ -22,6 +22,30 @@
       "revId": "1e8e93b443d3a6e207ae1b4f57f586f9b18fd78d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "14f8aad1_e32d9285",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1127987
+      },
+      "writtenOn": "2016-01-27T02:58:59Z",
+      "side": 1,
+      "message": "This is commit from Vinod tree in kernel.org. I\u0027m not aware if this sufficient. Hence posted to RK and Vedang as well. Will update as suggested.",
+      "parentUuid": "d4b8d2d6_b3fc7824",
+      "range": {
+        "startLine": 11,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 68
+      },
+      "revId": "1e8e93b443d3a6e207ae1b4f57f586f9b18fd78d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
