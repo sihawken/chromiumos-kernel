@@ -286,6 +286,22 @@
 		};
 	};
 
+	reserved-memory {
+		#address-cells = <2>;
+		#size-cells = <2>;
+		ranges;
+
+		vcore_dvfs_reserved: dumyreadbuffer@5ffff000 {
+			compatible = "vcore_dvfs-reserve-memory";
+			reg = <0 0x5ffff000 0 0x2000>;
+			no-map;
+		};
+	};
+
+	mtvcoredvfs: mtvcoredvfs {
+		compatible = "mediatek,mt8173-vcoredvfs";
+	};
+
 	timer {
 		compatible = "arm,armv8-timer";
 		interrupt-parent = <&gic>;
@@ -458,6 +474,11 @@
 			clock-names = "spi", "wrap";
 		};
 
+		ddrphy: ddrphy@1000f000 {
+			compatible = "mediatek,mt8173-ddrphy";
+			reg = <0 0x1000f000 0 0x1000>;
+		};
+
 		cec: cec@10013000 {
 			compatible = "mediatek,mt8173-cec";
 			reg = <0 0x10013000 0 0xbc>;
@@ -483,6 +504,11 @@
 			#interrupt-cells = <3>;
 			interrupt-parent = <&gic>;
 			reg = <0 0x10200620 0 0x20>;
+		};
+
+		emi: emi@10203000 {
+			compatible = "mediatek,mt8173-emi";
+			reg = <0 0x10203000 0 0x1000>;
 		};
 
 		iommu: iommu@10205000 {
