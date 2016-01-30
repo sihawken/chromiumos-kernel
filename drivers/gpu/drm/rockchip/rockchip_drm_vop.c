@@ -1216,9 +1216,25 @@ static bool vop_crtc_mode_fixup(struct drm_crtc *crtc,
 				const struct drm_display_mode *mode,
 				struct drm_display_mode *adjusted_mode)
 {
+	struct vop *vop = to_vop(crtc);
+	unsigned long actual_rate_hz;
+	unsigned long actual_rate_khz;
+
 	if (adjusted_mode->htotal == 0 || adjusted_mode->vtotal == 0 ||
 	    (adjusted_mode->flags & DRM_MODE_FLAG_INTERLACE))
 		return false;
+
+	actual_rate_hz = clk_round_rate(vop->dclk, adjusted_mode->clock * 1000);
+
+	/* Always round UP since CCF will pick rate <= */
+	actual_rate_khz = DIV_ROUND_UP(actual_rate_hz, 1000);
+
+	if (actual_rate_khz != adjusted_mode->clock) {
+		pr_info("DOUG: %s: adjusting %d to %lu (actual %lu)\n", __func__, adjusted_mode->clock, actual_rate_khz, actual_rate_hz);
+		adjusted_mode->clock = actual_rate_khz;
+	} else {
+		pr_info("DOUG: %s: %d kHz is fine\n", __func__, adjusted_mode->clock);
+	}
 
 	return true;
 }

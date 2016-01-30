@@ -561,6 +561,7 @@ rockchip_drm_encoder_mode_fixup(struct drm_encoder *encoder,
 				const struct drm_display_mode *mode,
 				struct drm_display_mode *adjusted_mode)
 {
+	pr_info("DOUG: %s: %d kHz\n", __func__, adjusted_mode->clock);
 	return true;
 }
 
