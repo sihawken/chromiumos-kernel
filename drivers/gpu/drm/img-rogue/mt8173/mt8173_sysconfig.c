@@ -247,15 +247,18 @@ static u32 interpolate(int value, const int *x, const unsigned int *y, int len)
 
 static unsigned long mtk_mfg_get_static_power(unsigned long voltage)
 {
+#if 0
 	struct mtk_mfg *mfg = gsDevice.hSysData;
 	struct thermal_zone_device *tz = mfg->tz;
+#endif
 	unsigned long power;
 	int temperature = FALLBACK_STATIC_TEMPERATURE;
 	int low_idx = 0, high_idx = POWER_TABLE_NUM_VOLT - 1;
 	int i;
-
+#if 0
 	if (tz->ops->get_temp(tz, &temperature))
 		dev_warn(mfg->dev, "Failed to read temperature\n");
+#endif
 	do_div(temperature, 1000);
 
 	for (i = 0; i < POWER_TABLE_NUM_VOLT; i++) {
