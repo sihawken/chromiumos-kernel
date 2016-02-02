@@ -1604,6 +1604,9 @@ static void dwc2_hc_set_even_odd_frame(struct dwc2_hsotg *hsotg,
 		u16 fifo_space;
 		u16 frame_number;
 		u16 wire_frame;
+		u16 now_frame;
+		u16 old_wire_frame;
+		bool use_old = true;
 
 		/*
 		 * Try to figure out if we're an even or odd frame. If we set
@@ -1658,13 +1661,46 @@ static void dwc2_hc_set_even_odd_frame(struct dwc2_hsotg *hsotg,
 		wire_frame = dwc2_frame_num_inc(chan->qh->next_active_frame, 1);
 
 		/*
+		 * This is when the old code would schedule it.  Remember that
+		 * the old code had a backward even/odd test below, so adding
+		 * by one here makes the test below behave like the old code
+		 * would have done things.
+		 */
+		now_frame = dwc2_hcd_get_frame_number(hsotg);
+		old_wire_frame = dwc2_frame_num_inc(now_frame, 1);
+
+		if ((old_wire_frame & 1) != (wire_frame & 1)) {
+			dwc2_sch_vdbg(
+				hsotg,
+				"QH=%p, wire=%04x, old_wire=%04x, EO diff (use %s)\n",
+				chan->qh, wire_frame, old_wire_frame,
+				use_old ? "OLD" : "NEW"
+			);
+		}
+
+
+		if (use_old) {
+			if (chan->qh->next_active_frame != now_frame)
+				dwc2_sch_vdbg(
+					hsotg,
+					"QH=%p EO MISS w/ old (%04x != %04x)\n",
+					chan->qh,
+					chan->qh->next_active_frame, now_frame);
+
+
+			wire_frame = old_wire_frame;
+
+			/* Indicate when it's going on the wire */
+			chan->qh->next_active_frame = now_frame;
+		}
+		/*
 		 * If we'd finish _after_ the frame we're scheduled in then
 		 * it's hopeless.  Just schedule right away and hope for the
 		 * best.  Note that it _might_ be wise to call back into the
 		 * scheduler to pick a better frame, but this is better than
 		 * nothing.
 		 */
-		if (dwc2_frame_num_gt(frame_number, wire_frame)) {
+		else if (dwc2_frame_num_gt(frame_number, wire_frame)) {
 			dwc2_sch_vdbg(hsotg,
 				      "QH=%p EO MISS fr=%04x=>%04x (%+d)\n",
 				      chan->qh, wire_frame, frame_number,
