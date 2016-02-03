@@ -167,8 +167,6 @@ struct mtk_hdmi {
 	struct platform_device *audio_pdev;
 	struct drm_display_mode mode;
 	bool dvi_mode;
-	int flt_n_5v_gpio;
-	int flt_n_5v_irq;
 	u32 min_clock;
 	u32 max_clock;
 	u32 max_hdisplay;

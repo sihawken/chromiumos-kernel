@@ -326,13 +326,6 @@ static int mtk_hdmi_dt_parse_pdata(struct mtk_hdmi *hdmi,
 	struct resource *mem;
 	int ret;
 
-	hdmi->flt_n_5v_gpio = of_get_named_gpio(np, "flt_n_5v-gpios", 0);
-	if (hdmi->flt_n_5v_gpio < 0) {
-		dev_err(dev, "Failed to get flt_n_5v gpio: %d\n",
-			hdmi->flt_n_5v_gpio);
-		return hdmi->flt_n_5v_gpio;
-	}
-
 	ret = mtk_hdmi_get_all_clk(hdmi, np);
 	if (ret) {
 		dev_err(dev, "Failed to get clocks: %d\n", ret);
@@ -431,14 +424,6 @@ static int mtk_hdmi_dt_parse_pdata(struct mtk_hdmi *hdmi,
 	}
 
 	return 0;
-}
-
-static irqreturn_t hdmi_flt_n_5v_irq_thread(int irq, void *arg)
-{
-	struct mtk_hdmi *hdmi = arg;
-
-	dev_err(hdmi->dev, "detected 5v pin error status\n");
-	return IRQ_HANDLED;
 }
 
 /*
@@ -598,23 +583,6 @@ static int mtk_drm_hdmi_probe(struct platform_device *pdev)
 	ret = mtk_hdmi_dt_parse_pdata(hdmi, pdev);
 	if (ret)
 		return ret;
-
-	hdmi->flt_n_5v_irq = gpio_to_irq(hdmi->flt_n_5v_gpio);
-	if (hdmi->flt_n_5v_irq < 0) {
-		dev_err(dev, "hdmi->flt_n_5v_irq = %d\n",
-			hdmi->flt_n_5v_irq);
-		return hdmi->flt_n_5v_irq;
-	}
-
-	ret = devm_request_threaded_irq(dev, hdmi->flt_n_5v_irq,
-					NULL, hdmi_flt_n_5v_irq_thread,
-					IRQF_TRIGGER_RISING |
-					IRQF_TRIGGER_FALLING | IRQF_ONESHOT,
-					"hdmi flt_n_5v", hdmi);
-	if (ret) {
-		dev_err(dev, "Failed to register hdmi flt_n_5v interrupt\n");
-		return ret;
-	}
 
 	hdmi->phy = devm_phy_get(dev, "hdmi");
 	if (IS_ERR(hdmi->phy)) {
