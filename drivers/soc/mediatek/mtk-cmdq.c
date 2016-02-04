@@ -44,6 +44,8 @@
 #include "mtk-cmdq-debug.h"
 #include "mtk-cmdq-private.h"
 
+static atomic_t wait_count, active_count, free_count;
+
 struct cmdq_event_name {
 	enum cmdq_event	event;
 	char		*name;
@@ -730,8 +732,10 @@ static void cmdq_task_release_unlocked(struct cmdq_task *task)
 
 	/* remove from active/waiting list */
 	list_del_init(&task->list_entry);
+	atomic_dec(&active_count);
 	/* insert into free list. Currently we don't shrink free list. */
 	list_add_tail(&task->list_entry, &cqctx->task_free_list);
+	atomic_inc(&free_count);
 }
 
 static void cmdq_task_release_internal(struct cmdq_task *task)
@@ -762,6 +766,7 @@ static struct cmdq_task *cmdq_core_find_free_task(struct cmdq *cqctx)
 					struct cmdq_task, list_entry);
 		/* remove from free list */
 		list_del_init(&task->list_entry);
+		atomic_dec(&free_count);
 	}
 
 	mutex_unlock(&cqctx->task_mutex);
@@ -1068,6 +1073,7 @@ static struct cmdq_task *cmdq_core_acquire_task(struct cmdq_command *cmd_desc,
 		}
 
 		list_add(&task->list_entry, in_item);
+		atomic_inc(&wait_count);
 	}
 	mutex_unlock(&cqctx->task_mutex);
 
@@ -2504,6 +2510,11 @@ static int cmdq_core_resumed_notifier(struct cmdq *cqctx)
 
 	unsigned long flags = 0L;
 
+	printk(KERN_INFO"[CMDQ] func=%s line=%d active=%d wait=%d free=%d\n",
+		__func__, __LINE__,
+		atomic_read(&active_count), atomic_read(&wait_count),
+		atomic_read(&free_count));
+
 	CMDQ_MSG("[RESUME] %s\n", __func__);
 
 	spin_lock_irqsave(&cqctx->thread_lock, flags);
@@ -2678,8 +2689,10 @@ static void cmdq_core_consume_waiting_list(struct work_struct *work)
 		 * remove from wait list and put into active list
 		 */
 		list_del_init(&task->list_entry);
+		atomic_dec(&wait_count);
 		list_add_tail(&task->list_entry,
 			      &cqctx->task_active_list);
+		atomic_inc(&active_count);
 
 		CMDQ_MSG("<--THREAD: acquire thread w/flag: 0x%llx on thread(%d): 0x%p end\n",
 			 task->engine_flag, tid, thread);
@@ -3108,6 +3121,7 @@ static int cmdq_task_wait_done(struct cmdq_task *task)
 				 * so that it won't be consumed in the future
 				 */
 				list_del_init(&task->list_entry);
+				atomic_dec(&wait_count);
 
 				mutex_unlock(&cqctx->task_mutex);
 				return -EINVAL;
@@ -4111,6 +4125,11 @@ static int cmdq_suspend(struct device *dev)
 	struct cmdq_task *task;
 	struct list_head *p;
 	int i;
+
+	printk(KERN_INFO"[CMDQ] func=%s line=%d active=%d wait=%d free=%d\n",
+		__func__, __LINE__,
+		atomic_read(&active_count), atomic_read(&wait_count),
+		atomic_read(&free_count));
 
 	cqctx = dev_get_drvdata(dev);
 	gce_base_va = cqctx->base_va;
