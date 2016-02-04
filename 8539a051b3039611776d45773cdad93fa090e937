@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "716d7810_599b67e7",
+        "filename": "README",
+        "patchSetId": 1
+      },
+      "lineNbr": 413,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2016-02-04T13:49:59Z",
+      "side": 1,
+      "message": "It took me a bit to figure out this was causing me merge conflicts ... ;-).",
+      "range": {
+        "startLine": 413,
+        "startChar": 0,
+        "endLine": 413,
+        "endChar": 6
+      },
+      "revId": "8539a051b3039611776d45773cdad93fa090e937",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
