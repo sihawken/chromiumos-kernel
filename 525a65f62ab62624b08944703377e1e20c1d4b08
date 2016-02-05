@@ -1,0 +1,242 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "31e4e025_eccfcb4e",
+        "filename": "drivers/media/platform/mtk-vpu/mtk_vpu.c",
+        "patchSetId": 51
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-02-05T14:53:51Z",
+      "side": 1,
+      "message": "This should be device memory address? If yes, s/physical/device/ and s/pa/dma_addr/.",
+      "revId": "525a65f62ab62624b08944703377e1e20c1d4b08",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d112a4d7_29014d4f",
+        "filename": "drivers/media/platform/mtk-vpu/mtk_vpu.c",
+        "patchSetId": 51
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-02-05T14:53:51Z",
+      "side": 1,
+      "message": "We should document the meaning of the bit used. Since no bit is used by the codec driver, document this is not used for now and the value is reserved for future use.",
+      "revId": "525a65f62ab62624b08944703377e1e20c1d4b08",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "91be6ce1_574d2cc1",
+        "filename": "drivers/media/platform/mtk-vpu/mtk_vpu.c",
+        "patchSetId": 51
+      },
+      "lineNbr": 196,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-02-05T14:53:51Z",
+      "side": 1,
+      "message": "s/ipi_ack_signaled/ipi_id_ack/. Move to after |ack_wq| to be consistent with the order of variable declaration.",
+      "revId": "525a65f62ab62624b08944703377e1e20c1d4b08",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b109b0b1_68074366",
+        "filename": "drivers/media/platform/mtk-vpu/mtk_vpu.c",
+        "patchSetId": 51
+      },
+      "lineNbr": 217,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-02-05T14:53:51Z",
+      "side": 1,
+      "message": "Remove the comment here. It should be documented in function comment above.",
+      "revId": "525a65f62ab62624b08944703377e1e20c1d4b08",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "31e4e025_8c75e7d1",
+        "filename": "drivers/media/platform/mtk-vpu/mtk_vpu.c",
+        "patchSetId": 51
+      },
+      "lineNbr": 241,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-02-05T14:53:51Z",
+      "side": 1,
+      "message": "Checking wdt_refcnt and doing vpu_cfg_writel should be done atomically. For example, if vpu_clock_enable is called after atomic_dec_and_test(\u0026vpu-\u003ewdt_refcnt) and before vpu_cfg_writel(...), the state of watchdog could be wrong. Adding a spinlock to protect wdt_refcnt and vpu_cfg_writel together. Then wdt_refcnt doesn\u0027t need to be atomic_t.",
+      "revId": "525a65f62ab62624b08944703377e1e20c1d4b08",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "31e4e025_2c65d31e",
+        "filename": "drivers/media/platform/mtk-vpu/mtk_vpu.c",
+        "patchSetId": 51
+      },
+      "lineNbr": 257,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-02-05T14:53:51Z",
+      "side": 1,
+      "message": "Do we need to enable the watchdog other than vpu_ipi_send? The only place that AP waits for VPU is in vpu_ipi_send. Right? If yes, can we just enable and disable the watchdog in vpu_ipi_send?",
+      "revId": "525a65f62ab62624b08944703377e1e20c1d4b08",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "31e4e025_6c6bdbf5",
+        "filename": "drivers/media/platform/mtk-vpu/mtk_vpu.c",
+        "patchSetId": 51
+      },
+      "lineNbr": 262,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-02-05T14:53:51Z",
+      "side": 1,
+      "message": "Same above. atomic_read, vpu_cfg_writel, and atomic_inc should be done atomically.",
+      "revId": "525a65f62ab62624b08944703377e1e20c1d4b08",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "11dfdc57_8b75cdd1",
+        "filename": "drivers/media/platform/mtk-vpu/mtk_vpu.c",
+        "patchSetId": 51
+      },
+      "lineNbr": 279,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-02-05T14:53:51Z",
+      "side": 1,
+      "message": "Check if id \u003e\u003d 0 because type of enum is implementation dependent.",
+      "revId": "525a65f62ab62624b08944703377e1e20c1d4b08",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "714818fe_fe40c191",
+        "filename": "drivers/media/platform/mtk-vpu/mtk_vpu.c",
+        "patchSetId": 51
+      },
+      "lineNbr": 287,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-02-05T14:53:51Z",
+      "side": 1,
+      "message": "print id",
+      "revId": "525a65f62ab62624b08944703377e1e20c1d4b08",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b13e1048_40e54ef4",
+        "filename": "drivers/media/platform/mtk-vpu/mtk_vpu.c",
+        "patchSetId": 51
+      },
+      "lineNbr": 359,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-02-05T14:53:51Z",
+      "side": 1,
+      "message": "I don\u0027t see why we need to set it to false here. Remove if not needed.",
+      "revId": "525a65f62ab62624b08944703377e1e20c1d4b08",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d112a4d7_a91e5d9e",
+        "filename": "drivers/media/platform/mtk-vpu/mtk_vpu.c",
+        "patchSetId": 51
+      },
+      "lineNbr": 377,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-02-05T14:53:51Z",
+      "side": 1,
+      "message": "This is missing mutex_unlock. Move mutex_lock right before vpu_cfg_writel(vpu, 0x0, VPU_RESET);. So we don\u0027t need to unlock when vpu_clock_enable fails.",
+      "revId": "525a65f62ab62624b08944703377e1e20c1d4b08",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b109b0b1_285a6b79",
+        "filename": "drivers/media/platform/mtk-vpu/mtk_vpu.c",
+        "patchSetId": 51
+      },
+      "lineNbr": 405,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-02-05T14:53:51Z",
+      "side": 1,
+      "message": "Check id \u003e\u003d 0",
+      "revId": "525a65f62ab62624b08944703377e1e20c1d4b08",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b13e1048_8004b660",
+        "filename": "drivers/media/platform/mtk-vpu/mtk_vpu.c",
+        "patchSetId": 51
+      },
+      "lineNbr": 704,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-02-05T14:53:51Z",
+      "side": 1,
+      "message": "check rcv_obj-\u003eid \u003e\u003d 0",
+      "revId": "525a65f62ab62624b08944703377e1e20c1d4b08",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "71d57829_361d1850",
+        "filename": "drivers/media/platform/mtk-vpu/mtk_vpu.c",
+        "patchSetId": 51
+      },
+      "lineNbr": 753,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-02-05T14:53:51Z",
+      "side": 1,
+      "message": "Remove. mtk_vpu_probe makes sure wdt.wq is not NULL.",
+      "revId": "525a65f62ab62624b08944703377e1e20c1d4b08",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
