@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9de920fd_e5859ef9",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1124249
+      },
+      "writtenOn": "2016-02-11T05:46:34Z",
+      "side": 1,
+      "message": "UPSTREAM:",
+      "revId": "58e75d40271c1ec54c34e22f2e7bcb601329e896",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
