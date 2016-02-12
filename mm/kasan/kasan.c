@@ -728,6 +728,13 @@ EXPORT_SYMBOL(__asan_storeN_noabort);
 void __asan_handle_no_return(void) {}
 EXPORT_SYMBOL(__asan_handle_no_return);
 
+void kasan_cpu_resume() {
+	char *sp = __builtin_frame_address(0);
+	kasan_unpoison_shadow(sp - 1024, 1024);
+}
+
+EXPORT_SYMBOL_GPL(kasan_cpu_resume);
+
 #ifdef CONFIG_MEMORY_HOTPLUG
 static int kasan_mem_notifier(struct notifier_block *nb,
 			unsigned long action, void *data)

@@ -105,6 +105,10 @@ int cpu_suspend(unsigned long arg, int (*fn)(unsigned long))
 		 */
 		if (hw_breakpoint_restore)
 			hw_breakpoint_restore(NULL);
+#ifdef CONFIG_KASAN
+		// Unpoison the stack above the current frame.
+		kasan_cpu_resume();
+#endif
 	}
 
 	/*
