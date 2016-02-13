@@ -157,6 +157,7 @@ struct cros_ec_device {
 	int dout_size;
 	bool wake_enabled;
 	bool suspended;
+	const char * const (*dev_name)(void);
 	int (*cmd_xfer)(struct cros_ec_device *ec,
 			struct cros_ec_command *msg);
 	int (*cmd_readmem)(struct cros_ec_device *ec, unsigned int offset,

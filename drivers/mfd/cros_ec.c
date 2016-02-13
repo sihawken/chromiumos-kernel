@@ -504,10 +504,15 @@ static int cros_ec_dev_register(struct cros_ec_device *ec_dev,
 #ifdef CONFIG_OF
 		ec_p.ec_name = of_get_property(dev->of_node, "devname", NULL);
 		if (ec_p.ec_name == NULL) {
-			dev_dbg(dev, "Name of device not found, using default");
-			ec_p.ec_name = CROS_EC_DEV_NAME;
+			if (ec_dev->dev_name)
+				ec_p.ec_name = ec_dev->dev_name();
+			else {
+				dev_dbg(dev, "Name of device not found, using default");
+				ec_p.ec_name = CROS_EC_DEV_NAME;
+			}
 		}
 #else
+
 		ec_p.ec_name = CROS_EC_DEV_NAME;
 #endif
 		break;
