@@ -28,6 +28,10 @@
 
 
 #define ENABLE_MMDVFS_VDEC             1
+#if ENABLE_MMDVFS_VDEC
+#define DRAM_BOOST_API_SUPPORT	1
+#define SDIO_INTEGRATION		0
+#endif
 #define MTK_VCODEC_MAX_INSTANCES		10
 #define MTK_VCODEC_MAX_ENCODER_INSTANCES	3
 
@@ -208,11 +212,14 @@ struct mtk_enc_params {
  * struct mtk_vcodec_pm - Power management data structure
  */
 struct mtk_vcodec_pm {
+	int		curr_vcore;
+	struct regulator	*reg_vcore_dvfs;
+	unsigned int	vdec_mm_dvfs;
+
 	struct clk	*vcodecpll;
 	struct clk	*univpll_d2;
 	struct clk	*clk_cci400_sel;
 	struct clk	*vdecpll;
-	unsigned int	vdec_mm_dvfs;
 	struct clk	*vdec_sel;
 	struct clk	*vencpll;
 	struct clk	*venc_lt_sel;
