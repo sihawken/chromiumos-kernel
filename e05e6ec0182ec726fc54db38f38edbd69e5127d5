@@ -22,6 +22,30 @@
       "revId": "e05e6ec0182ec726fc54db38f38edbd69e5127d5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1dd0d03a_6adcbb5b",
+        "filename": "security/selinux/ss/policydb.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1124249
+      },
+      "writtenOn": "2016-02-15T16:31:12Z",
+      "side": 0,
+      "message": "POLICYDB_VERSION 30 re-added in\nhttps://chromium-review.googlesource.com/#/c/327263/4",
+      "parentUuid": "dd6b982f_e90ef1bf",
+      "range": {
+        "startLine": 152,
+        "startChar": 0,
+        "endLine": 152,
+        "endChar": 47
+      },
+      "revId": "e05e6ec0182ec726fc54db38f38edbd69e5127d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
