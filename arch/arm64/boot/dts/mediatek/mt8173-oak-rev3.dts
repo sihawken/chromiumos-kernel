@@ -104,6 +104,13 @@
 	};
 };
 
+&mmc3_pins_default {
+	pins_pdn {
+		pinmux = <MT8173_PIN_100_MSDC2_DAT0__FUNC_GPIO100>;
+		output-high;
+	};
+};
+
 &panel {
 	compatible = "innolux,n116bge";
 };
@@ -143,6 +150,11 @@
 
 &rt5514_irq {
 	status = "disabled";
+};
+
+&sdio_fixed_3v3 {
+	gpio = <&pio 100 GPIO_ACTIVE_HIGH>;
+	enable-active-high;
 };
 
 &sound {

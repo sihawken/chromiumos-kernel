@@ -128,8 +128,7 @@
 		regulator-name = "3V3";
 		regulator-min-microvolt = <3300000>;
 		regulator-max-microvolt = <3300000>;
-		gpio = <&pio 100 GPIO_ACTIVE_HIGH>;
-		enable-active-high;
+		gpio = <&pio 85 GPIO_ACTIVE_HIGH>;
 	};
 
 	sound: sound {
@@ -548,8 +547,8 @@
 		};
 
 		pins_pdn {
-			pinmux = <MT8173_PIN_100_MSDC2_DAT0__FUNC_GPIO100>;
-			output-high;
+			pinmux = <MT8173_PIN_85_AUD_DAT_MOSI__FUNC_GPIO85>;
+			output-low;
 		};
 	};
 
