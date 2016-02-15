@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "dd6b982f_e90ef1bf",
+        "filename": "security/selinux/ss/policydb.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1108259
+      },
+      "writtenOn": "2016-02-15T08:18:11Z",
+      "side": 0,
+      "message": "I think with this change, POLICYDB_VERSION \u003d\u003d 30 check fails.",
+      "range": {
+        "startLine": 152,
+        "startChar": 0,
+        "endLine": 152,
+        "endChar": 47
+      },
+      "revId": "e05e6ec0182ec726fc54db38f38edbd69e5127d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
