@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fd477c3c_4cfa3f8d",
+        "filename": "sound/soc/mediatek/mt8173-rt5650.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2016-02-18T08:45:46Z",
+      "side": 1,
+      "message": "Won\u0027t build with this in here.  Needs #if 0 / or to be removed with all of the other HDMI #if 0 stuff.",
+      "range": {
+        "startLine": 21,
+        "startChar": 0,
+        "endLine": 21,
+        "endChar": 29
+      },
+      "revId": "ff2d442e3b57a413bec676ee4e58f358a0b3f245",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
