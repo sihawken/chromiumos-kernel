@@ -94,6 +94,30 @@
       "revId": "f382bb739d2dfc3cd07c257b0fc5ae586ea67769",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0206ad0a_6568fcc4",
+        "filename": "drivers/tty/n_tty.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 325,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2016-02-18T22:14:05Z",
+      "side": 1,
+      "message": "Hoo boy.  OK, are you ready for this?\n\nI dug through all this and I found:\n\n* Upstream _did_ first try the simple memory barriers.  See v1 at \u003chttps://patchwork.kernel.org/patch/5241271/\u003e.  Apparently that wasn\u0027t enough.\n* The version I pointed you at before \u003chttps://patchwork.kernel.org/patch/5318651/\u003e was apparently v2 of the SMP fix.\n* I believe that the patch \u003chttps://patchwork.kernel.org/patch/5551981/\u003e was the next attempt to fix the problem, this time by Peter Hurley.  Followed by v2 at \u003chttps://patchwork.kernel.org/patch/5617211/\u003e which says \"do not submit\".\n* Finally v3 was posted, but now we have a 6-part series.  Those appear to have landed.  Specifically:\n\n 5650241 [v3,1/6] n_tty: Eliminate receive_room() from consumer/exclusive paths\n 5650281 [v3,2/6] n_tty: Fix throttle for canon lines \u003e 3967 chars\n 5650271 [v3,3/6] n_tty: Simplify throttle threshold calculation\n 5650261 [v3,4/6] n_tty: Fix unordered accesses to lockless read buffer\n 5650231 [v3,5/6] n_tty: Fix PARMRK over-throttling\n 5650251 [v3,6/6] n_tty: Fix read buffer overwrite when no newline\n\n fb5ef9e7da39 n_tty: Fix read buffer overwrite when no newline\n 06c49f9fa31f n_tty: Fix PARMRK over-throttling\n 70aca71f92ca n_tty: Fix unordered accesses to lockless read buffer\n 5e28cca1539f n_tty: Simplify throttle threshold calculation\n a342846f9b04 n_tty: Fix throttle for canon lines \u003e 3967 chars\n 2c5dc4641ca0 n_tty: Eliminate receive_room() from consumer/exclusive paths\n\nThose 6 patches don\u0027t seem to be in linux-stable.  Picking them doesn\u0027t appear to be trivial because they are based on other patches.\n\n---\n\nSo my vote would be to:\n* Take this patch here.  It\u0027s in linux-stable, it\u0027s in upstream, and it doesn\u0027t appear to be incorrect.  It should only make things better and not worse (right?)\n* Don\u0027t send any other patches upstream.\n* Don\u0027t try to add a barrier locally because (presumably) that\u0027s not enough.\n* Don\u0027t pick the other 6 patches, yet.\n* Keep an eye on crashes.  If we still see Bluetooth crashes, re-evaluate.",
+      "parentUuid": "820b7d17_7e7ac999",
+      "range": {
+        "startLine": 324,
+        "startChar": 0,
+        "endLine": 325,
+        "endChar": 20
+      },
+      "revId": "f382bb739d2dfc3cd07c257b0fc5ae586ea67769",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
