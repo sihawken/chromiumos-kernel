@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0206ad0a_9c61257e",
+        "filename": "drivers/tty/n_tty.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 325,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2016-02-18T18:07:03Z",
+      "side": 1,
+      "message": "So don\u0027t we need a write memory barrier here? I believe even commit log mentions it.",
+      "range": {
+        "startLine": 324,
+        "startChar": 0,
+        "endLine": 325,
+        "endChar": 20
+      },
+      "revId": "f382bb739d2dfc3cd07c257b0fc5ae586ea67769",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
