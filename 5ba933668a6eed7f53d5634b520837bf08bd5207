@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9d4da05c_d13c041d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2016-02-18T08:43:32Z",
+      "side": 1,
+      "message": "Missing BUG\u003d and TEST\u003d lines.\n\nSuggest we use chrome-os-partner:43362, unless there is another tracking bug.",
+      "revId": "5ba933668a6eed7f53d5634b520837bf08bd5207",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
