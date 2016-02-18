@@ -118,6 +118,30 @@
       "revId": "f382bb739d2dfc3cd07c257b0fc5ae586ea67769",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "620e892a_0b514ddc",
+        "filename": "drivers/tty/n_tty.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 325,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2016-02-18T23:12:36Z",
+      "side": 1,
+      "message": "FYI: I did get those 6 changes (plus a few dependencies) backported, but I haven\u0027t analyzed them extensively:\n\n* https://chromium-review.googlesource.com/328343 UPSTREAM: n_tty: Simplify input_available_p()\n* https://chromium-review.googlesource.com/328344 UPSTREAM: pty, n_tty: Simplify input processing on final close\n* https://chromium-review.googlesource.com/328345 UPSTREAM: n_tty: Eliminate receive_room() from consumer/exclusive paths\n* https://chromium-review.googlesource.com/328346 UPSTREAM: n_tty: Fix throttle for canon lines \u003e 3967 chars\n* https://chromium-review.googlesource.com/328347 UPSTREAM: n_tty: Simplify throttle threshold calculation\n* https://chromium-review.googlesource.com/328348 BACKPORT: n_tty: Fix unordered accesses to lockless read buffer\n* https://chromium-review.googlesource.com/328349 UPSTREAM: n_tty: Fix PARMRK over-throttling\n* https://chromium-review.googlesource.com/328460 UPSTREAM: n_tty: Fix read buffer overwrite when no newline\n\nI also haven\u0027t confirmed that these patches have no extra dependencies.",
+      "parentUuid": "0206ad0a_6568fcc4",
+      "range": {
+        "startLine": 324,
+        "startChar": 0,
+        "endLine": 325,
+        "endChar": 20
+      },
+      "revId": "f382bb739d2dfc3cd07c257b0fc5ae586ea67769",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
