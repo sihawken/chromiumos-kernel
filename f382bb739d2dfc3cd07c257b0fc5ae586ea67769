@@ -46,6 +46,30 @@
       "revId": "f382bb739d2dfc3cd07c257b0fc5ae586ea67769",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "021f8d56_94f6a4ed",
+        "filename": "drivers/tty/n_tty.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 325,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2016-02-18T18:39:56Z",
+      "side": 1,
+      "message": "Hmm, that one is more complex and the author even said it is not exactly right, that\u0027s why it did not land I guess. But as it is we still have a good chance that we advance head before storing the data. Maybe we should have a tiny CHROMIUM patch with write barrier here?",
+      "parentUuid": "e200b9f1_9b424b33",
+      "range": {
+        "startLine": 324,
+        "startChar": 0,
+        "endLine": 325,
+        "endChar": 20
+      },
+      "revId": "f382bb739d2dfc3cd07c257b0fc5ae586ea67769",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
