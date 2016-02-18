@@ -22,6 +22,30 @@
       "revId": "f382bb739d2dfc3cd07c257b0fc5ae586ea67769",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e200b9f1_9b424b33",
+        "filename": "drivers/tty/n_tty.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 325,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2016-02-18T18:18:03Z",
+      "side": 1,
+      "message": "I haven\u0027t looked in detail, but I did find the patch that (I think) the commit message talked about.  I believe it is \u003chttps://patchwork.kernel.org/patch/5318651/\u003e.  It didn\u0027t land.\n\nLooking at linuxnext/master I see no barrier.",
+      "parentUuid": "0206ad0a_9c61257e",
+      "range": {
+        "startLine": 324,
+        "startChar": 0,
+        "endLine": 325,
+        "endChar": 20
+      },
+      "revId": "f382bb739d2dfc3cd07c257b0fc5ae586ea67769",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
