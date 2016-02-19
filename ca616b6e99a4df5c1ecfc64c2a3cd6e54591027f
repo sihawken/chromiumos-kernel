@@ -16,6 +16,24 @@
       "revId": "ca616b6e99a4df5c1ecfc64c2a3cd6e54591027f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e2f6f99c_0b123dac",
+        "filename": "Documentation/devicetree/bindings/sound/mt8173-rt5650.txt",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2016-02-19T04:01:37Z",
+      "side": 1,
+      "message": "In general, yes, but broonie takes them together, AFAICT ,-)",
+      "parentUuid": "e2f6f99c_4bf3a5c2",
+      "revId": "ca616b6e99a4df5c1ecfc64c2a3cd6e54591027f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
