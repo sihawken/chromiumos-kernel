@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "82b53dae_ebd4ed05",
+        "filename": "security/chromiumos/alt-syscall.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 178,
+      "author": {
+        "id": 1124249
+      },
+      "writtenOn": "2016-02-19T16:57:16Z",
+      "side": 1,
+      "message": "GDB doesn\u0027t use bionic? Bummer",
+      "range": {
+        "startLine": 178,
+        "startChar": 8,
+        "endLine": 178,
+        "endChar": 24
+      },
+      "revId": "edb8a8f5c34982cab04de89c7b2c433e012e43c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
