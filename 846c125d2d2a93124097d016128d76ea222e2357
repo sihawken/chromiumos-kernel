@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c2e65528_92617ce2",
+        "filename": "drivers/media/pci/go2001/go2001_driver.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 672,
+      "author": {
+        "id": 1001027
+      },
+      "writtenOn": "2016-02-22T10:52:16Z",
+      "side": 1,
+      "message": "Nit: braces are not needed anymore.",
+      "range": {
+        "startLine": 672,
+        "startChar": 43,
+        "endLine": 672,
+        "endChar": 44
+      },
+      "revId": "846c125d2d2a93124097d016128d76ea222e2357",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
