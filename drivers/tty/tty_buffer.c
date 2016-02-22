@@ -438,6 +438,8 @@ static void flush_to_ldisc(struct work_struct *work)
 	struct tty_bufhead *buf = &port->buf;
 	struct tty_struct *tty;
 	struct tty_ldisc *disc;
+	unsigned long start_jiffies = jiffies;
+	unsigned long timeout = start_jiffies + msecs_to_jiffies(500);
 
 	tty = port->itty;
 	if (tty == NULL)
@@ -453,6 +455,12 @@ static void flush_to_ldisc(struct work_struct *work)
 		struct tty_buffer *head = buf->head;
 		struct tty_buffer *next;
 		int count;
+
+		if (time_after(jiffies, timeout)) {
+			pr_warn("%s: slow, so_far=%lu\n",
+				__func__, jiffies - start_jiffies);
+			timeout = jiffies + msecs_to_jiffies(500);
+		}
 
 		/* Ldisc or user is trying to gain exclusive access */
 		if (atomic_read(&buf->priority))
