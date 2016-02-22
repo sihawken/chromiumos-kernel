@@ -162,9 +162,16 @@ static int fops_vcodec_open(struct file *file)
 			goto err_load_fw;
 		}
 
+		if (vpu_compare_version(dev->vpu_plat_dev, MTK_VPU_FW_VERSION) != 0) {
+			mtk_v4l2_err("Invalid vpu firmware, should be %s!",
+					MTK_VPU_FW_VERSION);
+			ret = -EPERM;
+			goto err_load_fw;
+		}
+
 		dev->dec_capability =
 			vpu_get_vdec_hw_capa(dev->vpu_plat_dev);
-		mtk_v4l2_debug(0, "decoder capability %x",
+		mtk_v4l2_debug(1, "decoder capability %x",
 			       dev->dec_capability);
 	}
 

@@ -220,10 +220,15 @@ static int fops_vcodec_open(struct file *file)
 			mtk_v4l2_err("vpu_load_firmware failed!\n");
 			goto err_load_fw;
 		}
+		if (vpu_compare_version(dev->vpu_plat_dev, MTK_VPU_FW_VERSION) != 0) {
+			mtk_v4l2_err("Invalid vpu firmware, should be %s!",
+					MTK_VPU_FW_VERSION);
+			ret = -EPERM;
+			goto err_load_fw;
+		}
 
 		dev->enc_capability =
 			vpu_get_venc_hw_capa(dev->vpu_plat_dev);
-		mtk_v4l2_debug(0, "encoder capability %x", dev->enc_capability);
 	}
 
 	mtk_v4l2_debug(2, "Create instance [%d]@%p m2m_ctx=%p type=%d\n",
