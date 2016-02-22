@@ -132,7 +132,8 @@ static int h4_recv(struct hci_uart *hu, const void *data, int count)
 				 h4_recv_pkts, ARRAY_SIZE(h4_recv_pkts));
 	if (IS_ERR(h4->rx_skb)) {
 		int err = PTR_ERR(h4->rx_skb);
-		BT_ERR("%s: Frame reassembly failed (%d)", hu->hdev->name, err);
+		BT_ERR("%s: H4 Frame reassembly failed (%d) count=%d",
+		       hu->hdev->name, err, count);
 		h4->rx_skb = NULL;
 		return err;
 	}
@@ -171,8 +172,17 @@ struct sk_buff *h4_recv_buf(struct hci_dev *hdev, struct sk_buff *skb,
 			    const unsigned char *buffer, int count,
 			    const struct h4_recv_pkt *pkts, int pkts_count)
 {
+	unsigned long start_jiffies = jiffies;
+	unsigned long timeout = start_jiffies + msecs_to_jiffies(500);
+
 	while (count) {
 		int i, len;
+
+		if (time_after(jiffies, timeout)) {
+			BT_ERR("%s: slow, so_far=%lu, count=%d",
+			       __func__, jiffies - start_jiffies, count);
+			timeout = jiffies + msecs_to_jiffies(500);
+		}
 
 		if (!skb) {
 			for (i = 0; i < pkts_count; i++) {
@@ -190,8 +200,11 @@ struct sk_buff *h4_recv_buf(struct hci_dev *hdev, struct sk_buff *skb,
 			}
 
 			/* Check for invalid packet type */
-			if (!skb)
+			if (!skb) {
+				BT_ERR("%s: Bad type b[0]=%#04x, pkts_count=%d",
+				       __func__, buffer[0], pkts_count);
 				return ERR_PTR(-EILSEQ);
+			}
 
 			count -= 1;
 			buffer += 1;
@@ -213,6 +226,9 @@ struct sk_buff *h4_recv_buf(struct hci_dev *hdev, struct sk_buff *skb,
 		}
 
 		if (i >= pkts_count) {
+			BT_ERR("%s: Illegal seq type=%d pkts_count=%d len=%u",
+			       __func__, hci_skb_pkt_type(skb), pkts_count,
+			       len);
 			kfree_skb(skb);
 			return ERR_PTR(-EILSEQ);
 		}
@@ -249,6 +265,9 @@ struct sk_buff *h4_recv_buf(struct hci_dev *hdev, struct sk_buff *skb,
 			default:
 				/* Unsupported variable length */
 				kfree_skb(skb);
+				BT_ERR("%s: Bad lsize i=%d pkts_count=%d len=%u, lsize=%d",
+				       __func__, i, pkts_count, len,
+				       (&pkts[i])->lsize);
 				return ERR_PTR(-EILSEQ);
 			}
 
