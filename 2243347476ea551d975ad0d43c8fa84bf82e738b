@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "22d0113b_846b905e",
+        "filename": "net/mac80211-4.2/debugfs_sta.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 705,
+      "author": {
+        "id": 1124994
+      },
+      "writtenOn": "2016-02-22T17:48:50Z",
+      "side": 1,
+      "message": "I guess we might have to create a separate entry for destination mac address from the routing table and add the mesh_path_stats. If you add it to the station entry here then we wont get stats for destinations that are not direct stations.",
+      "revId": "2243347476ea551d975ad0d43c8fa84bf82e738b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
