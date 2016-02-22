@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "22d0113b_4471f8ad",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8173-sched-energy.dtsi",
+        "patchSetId": 2
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1133104
+      },
+      "writtenOn": "2016-02-22T15:33:30Z",
+      "side": 1,
+      "message": "Overall, from energy consumption perspective the OPPs should be selected such that with increasing frequency there is decreasing efficiency, i.e., the ratio of capacity to power should be decreasing.\n\nThere are many caveats though - you may want to keep lower OPPs that maybe inefficient for thermal management which is more about power management than total energy consumption.\n\nAlso this table only looks at the CPU view - certain OPPs make sense in the wider system - better alignment with GPU OPP as an example so the first paragraph needs to be taken with a pinch of salt.",
+      "range": {
+        "startLine": 107,
+        "startChar": 3,
+        "endLine": 114,
+        "endChar": 10
+      },
+      "revId": "61f548110c0fe1a4e004c68846ede9404f18f912",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "02e4ed24_f224404c",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8173-sched-energy.dtsi",
+        "patchSetId": 2
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1133104
+      },
+      "writtenOn": "2016-02-22T15:33:30Z",
+      "side": 1,
+      "message": "The cost of idling the cluster (27) is higher than the power consumption of the cluster when running at lowest OPP (17).\n\nAlso, compare the capacities and the power consumption of the two lowest OPP\n\n245/174 ~ 1.41\n45/17 ~ 2.64\n\nThe cluster compoenent of power consumption of the lowest OPP seems a bit low - can you check if it makes sense?",
+      "range": {
+        "startLine": 117,
+        "startChar": 3,
+        "endLine": 118,
+        "endChar": 5
+      },
+      "revId": "61f548110c0fe1a4e004c68846ede9404f18f912",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c2981592_8b74b5d9",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8173-sched-energy.dtsi",
+        "patchSetId": 2
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1133104
+      },
+      "writtenOn": "2016-02-22T15:33:30Z",
+      "side": 1,
+      "message": "Similar argument to the little cluster exists here but the problem seems less pronounced.",
+      "range": {
+        "startLine": 135,
+        "startChar": 3,
+        "endLine": 136,
+        "endChar": 5
+      },
+      "revId": "61f548110c0fe1a4e004c68846ede9404f18f912",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
