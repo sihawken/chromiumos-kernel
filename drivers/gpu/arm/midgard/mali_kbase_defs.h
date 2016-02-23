@@ -323,6 +323,9 @@ enum kbase_atom_gpu_rb_state {
 struct kbase_ext_res {
 	u64 gpu_address;
 	struct kbase_mem_phy_alloc *alloc;
+#ifdef CONFIG_DRM_DMA_SYNC
+	struct dma_buf *dmabuf;
+#endif
 };
 
 struct kbase_jd_atom {

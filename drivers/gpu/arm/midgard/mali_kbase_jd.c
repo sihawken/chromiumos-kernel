@@ -412,6 +412,8 @@ static void kbase_atom_release_sync(struct kbase_jd_atom *katom)
 #ifdef CONFIG_KDS
 	kds_resource_set_release_sync(&katom->kds_rset);
 #elif defined(CONFIG_DRM_DMA_SYNC)
+	int res_no;
+
 	/* clean up rcb in case context was zapped and callback wasn't called */
 	drm_reservation_cb_fini(&katom->rcb);
 	drm_fence_signal_and_put(&katom->rendered_fence);
@@ -478,6 +480,11 @@ static void kbase_jd_post_external_resources(struct kbase_jd_atom *katom)
 								kbase_reg_current_backed_size(reg));
 
 					kbase_jd_umm_unmap(katom->kctx, alloc);
+				}
+
+				if (katom->extres[res_no].dmabuf) {
+					fput(katom->extres[res_no].dmabuf->file);
+					katom->extres[res_no].dmabuf = NULL;
 				}
 			}
 			break;
@@ -692,7 +699,9 @@ static int kbase_jd_pre_external_resources(struct kbase_jd_atom *katom, const st
 	for (res_no = 0; res_no < katom->nr_extres; res_no++) {
 		struct base_external_resource *res;
 		struct kbase_va_region *reg;
+		struct dma_buf *dmabuf;
 
+		dmabuf = NULL;
 		res = &input_extres[res_no];
 		reg = kbase_region_tracker_find_region_enclosing_address(
 				katom->kctx,
@@ -766,6 +775,7 @@ static int kbase_jd_pre_external_resources(struct kbase_jd_atom *katom, const st
 						&num_resvs,
 						!!(res->ext_resource & BASE_EXT_RES_ACCESS_EXCLUSIVE));
 				}
+				dmabuf = reg->gpu_alloc->imported.umm.dma_buf;
 #endif
 				reg->gpu_alloc->imported.umm.current_mapping_usage_count++;
 				if (1 == reg->gpu_alloc->imported.umm.current_mapping_usage_count) {
@@ -797,6 +807,11 @@ static int kbase_jd_pre_external_resources(struct kbase_jd_atom *katom, const st
 		 * */
 		katom->extres[res_no].gpu_address = reg->start_pfn << PAGE_SHIFT; /* save the start_pfn (as an address, not pfn) to use fast lookup later */
 		katom->extres[res_no].alloc = kbase_mem_phy_alloc_get(reg->gpu_alloc);
+#ifdef CONFIG_DRM_DMA_SYNC
+		if (dmabuf)
+			get_file(dmabuf->file);
+		katom->extres[res_no].dmabuf = dmabuf;
+#endif
 	}
 	/* successfully parsed the extres array */
 	/* drop the vm lock before we call into kds */
@@ -876,6 +891,8 @@ static int kbase_jd_pre_external_resources(struct kbase_jd_atom *katom, const st
 		}
 #endif				/* CONFIG_DMA_SHARED_BUFFER */
 		kbase_mem_phy_alloc_put(alloc);
+		if (katom->extres[res_no].dmabuf)
+			fput(katom->extres[res_no].dmabuf->file);
 	}
 	kbase_gpu_vm_unlock(katom->kctx);
 
