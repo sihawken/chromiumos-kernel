@@ -48,6 +48,30 @@
     },
     {
       "key": {
+        "uuid": "620cc9c0_4720ee81",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8173-sched-energy.dtsi",
+        "patchSetId": 2
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1132341
+      },
+      "writtenOn": "2016-02-23T07:05:30Z",
+      "side": 1,
+      "message": "Hi Punit, thanks for your comment. I\u0027ll update our latest idle number soon.",
+      "parentUuid": "02e4ed24_f224404c",
+      "range": {
+        "startLine": 117,
+        "startChar": 3,
+        "endLine": 118,
+        "endChar": 5
+      },
+      "revId": "61f548110c0fe1a4e004c68846ede9404f18f912",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c2981592_8b74b5d9",
         "filename": "arch/arm64/boot/dts/mediatek/mt8173-sched-energy.dtsi",
         "patchSetId": 2
