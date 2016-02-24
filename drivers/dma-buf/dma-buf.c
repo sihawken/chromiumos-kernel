@@ -53,6 +53,8 @@ static int dma_buf_release(struct inode *inode, struct file *file)
 
 	dmabuf = file->private_data;
 
+	trace_printk("DOUG: %s: dmabuf=%p\n", __func__, dmabuf);
+
 	BUG_ON(dmabuf->vmapping_counter);
 
 	dmabuf->ops->release(dmabuf);
@@ -61,8 +63,11 @@ static int dma_buf_release(struct inode *inode, struct file *file)
 	list_del(&dmabuf->list_node);
 	mutex_unlock(&db_list.lock);
 
-	if (dmabuf->resv == (struct reservation_object *)&dmabuf[1])
+	if (dmabuf->resv == (struct reservation_object *)&dmabuf[1]) {
+		trace_printk("DOUG: %s: dmabuf->resv=%p\n",
+			     __func__, dmabuf->resv);
 		reservation_object_fini(dmabuf->resv);
+	}
 
 	kfree(dmabuf);
 	return 0;
@@ -220,6 +225,7 @@ struct dma_buf *dma_buf_export_named(void *priv, const struct dma_buf_ops *ops,
 	if (!resv) {
 		resv = (struct reservation_object *)&dmabuf[1];
 		reservation_object_init(resv);
+		trace_printk("DOUG: %s: dmabuf=%p, resv=%p\n", __func__, dmabuf, resv);
 	}
 	dmabuf->resv = resv;
 
@@ -290,6 +296,8 @@ struct dma_buf *dma_buf_get(int fd)
 		return ERR_PTR(-EINVAL);
 	}
 
+	trace_printk("DOUG: %s: dmabuf=%p\n", __func__, file->private_data);
+
 	return file->private_data;
 }
 EXPORT_SYMBOL_GPL(dma_buf_get);
@@ -304,6 +312,8 @@ void dma_buf_put(struct dma_buf *dmabuf)
 {
 	if (WARN_ON(!dmabuf || !dmabuf->file))
 		return;
+
+	trace_printk("DOUG: %s: dmabuf=%p\n", __func__, dmabuf);
 
 	fput(dmabuf->file);
 }
