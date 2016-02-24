@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "62a5a9c6_8dc160a4",
+        "filename": "sound/soc/codecs/hdac_hdmi.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1508,
+      "author": {
+        "id": 1103880
+      },
+      "writtenOn": "2016-02-24T03:27:01Z",
+      "side": 1,
+      "message": "How long does it typically take for the power state change to happen after set? Does this delay depend on the external monitor or skylake?",
+      "revId": "4261c530bf731e38d64e6c18bb46e0f46e321bee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e2b0b90b_e456cbd6",
+        "filename": "sound/soc/codecs/hdac_hdmi.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1517,
+      "author": {
+        "id": 1103880
+      },
+      "writtenOn": "2016-02-24T03:27:01Z",
+      "side": 1,
+      "message": "copy paste error, also in upstream.",
+      "range": {
+        "startLine": 1517,
+        "startChar": 33,
+        "endLine": 1517,
+        "endChar": 35
+      },
+      "revId": "4261c530bf731e38d64e6c18bb46e0f46e321bee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
