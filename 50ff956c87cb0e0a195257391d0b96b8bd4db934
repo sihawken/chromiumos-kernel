@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "22d0113b_a6720623",
+        "filename": "drivers/cpufreq/intel_pstate.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 478,
+      "author": {
+        "id": 1000298
+      },
+      "writtenOn": "2016-02-24T18:58:22Z",
+      "side": 1,
+      "message": "extra line.",
+      "revId": "50ff956c87cb0e0a195257391d0b96b8bd4db934",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e2def959_1d9d9192",
+        "filename": "drivers/cpufreq/intel_pstate.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 484,
+      "author": {
+        "id": 1000298
+      },
+      "writtenOn": "2016-02-24T18:58:22Z",
+      "side": 1,
+      "message": "two extra lines here.",
+      "revId": "50ff956c87cb0e0a195257391d0b96b8bd4db934",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
