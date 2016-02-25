@@ -347,10 +347,32 @@ static int cros_ec_lpc_remove(struct platform_device *pdev)
 	return 0;
 }
 
+#ifdef CONFIG_PM_SLEEP
+static int cros_ec_lpc_suspend(struct device *dev)
+{
+	struct cros_ec_device *ec_dev = dev_get_drvdata(dev);
+
+	return cros_ec_suspend(ec_dev);
+}
+
+static int cros_ec_lpc_resume(struct device *dev)
+{
+	struct cros_ec_device *ec_dev = dev_get_drvdata(dev);
+
+	return cros_ec_resume(ec_dev);
+}
+#endif
+
+const struct dev_pm_ops cros_ec_lpc_pm_ops = {
+	.suspend_noirq = cros_ec_lpc_suspend,
+	.resume_noirq = cros_ec_lpc_resume,
+};
+
 static struct platform_driver cros_ec_lpc_driver = {
 	.driver = {
 		.name = MYNAME,
 		.owner = THIS_MODULE,
+		.pm	= &cros_ec_lpc_pm_ops,
 	},
 	.probe = cros_ec_lpc_probe,
 	.remove = cros_ec_lpc_remove,
