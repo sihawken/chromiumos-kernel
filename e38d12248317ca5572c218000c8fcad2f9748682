@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a21241d6_8f403981",
+        "filename": "drivers/gpu/drm/mediatek/mtk_drm_crtc.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 285,
+      "author": {
+        "id": 1114732
+      },
+      "writtenOn": "2016-02-25T09:41:37Z",
+      "side": 1,
+      "message": "disable planes here will let screen black if no pageflip later\n\nmtk_drm_crtc_enable -\u003e mtk_crtc_ddp_hw_init -\u003e disable planes\n\ntest by using modetest without pageflip option",
+      "range": {
+        "startLine": 274,
+        "startChar": 0,
+        "endLine": 285,
+        "endChar": 2
+      },
+      "revId": "e38d12248317ca5572c218000c8fcad2f9748682",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c2e65528_9555e69b",
+        "filename": "drivers/gpu/drm/mediatek/mtk_drm_gem.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1114732
+      },
+      "writtenOn": "2016-02-25T09:41:37Z",
+      "side": 1,
+      "message": "the type is mismatch between mtk_drm_gem.c / mtk_drm_gem.h",
+      "range": {
+        "startLine": 46,
+        "startChar": 8,
+        "endLine": 46,
+        "endChar": 21
+      },
+      "revId": "e38d12248317ca5572c218000c8fcad2f9748682",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
