@@ -705,23 +705,27 @@ static int cros_ec_spi_remove(struct spi_device *spi)
 }
 
 #ifdef CONFIG_PM_SLEEP
-static int cros_ec_spi_suspend(struct device *dev)
+static int cros_ec_spi_suspend_noirq(struct device *dev)
 {
 	struct cros_ec_device *ec_dev = dev_get_drvdata(dev);
 
-	return cros_ec_suspend(ec_dev);
+	return cros_ec_suspend_noirq(ec_dev);
 }
 
-static int cros_ec_spi_resume(struct device *dev)
+static int cros_ec_spi_resume_noirq(struct device *dev)
 {
 	struct cros_ec_device *ec_dev = dev_get_drvdata(dev);
 
-	return cros_ec_resume(ec_dev);
+	return cros_ec_resume_noirq(ec_dev);
 }
+
+const struct dev_pm_ops cros_ec_spi_pm_ops = {
+	.suspend_noirq = cros_ec_spi_suspend_noirq,
+	.resume_noirq = cros_ec_spi_resume_noirq,
+};
+#else
+const struct dev_pm_ops cros_ec_spi_pm_ops = {};
 #endif
-
-static SIMPLE_DEV_PM_OPS(cros_ec_spi_pm_ops, cros_ec_spi_suspend,
-			 cros_ec_spi_resume);
 
 static const struct spi_device_id cros_ec_spi_id[] = {
 	{ "cros-ec-spi", 0 },
