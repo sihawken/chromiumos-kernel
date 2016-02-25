@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c2c1f56d_2b6c6d74",
+        "filename": "net/mac80211-4.2/debugfs_sta.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 495,
+      "author": {
+        "id": 1124994
+      },
+      "writtenOn": "2016-02-25T01:01:20Z",
+      "side": 1,
+      "message": "could you add is_gate and is_root flags here after verifying that the info is updated in the mac80211 ?",
+      "revId": "214e59c346f040fbb4c23046b32944a573af8277",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
