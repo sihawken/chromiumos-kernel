@@ -202,7 +202,6 @@ struct cros_ec_sensor_platform {
 };
 
 
-
 /**
  * cros_ec_suspend - Handle a suspend operation for the ChromeOS EC device
  *
@@ -214,14 +213,24 @@ struct cros_ec_sensor_platform {
 int cros_ec_suspend(struct cros_ec_device *ec_dev);
 
 /**
- * cros_ec_resume - Handle a resume operation for the ChromeOS EC device
+ * cros_ec_suspend_noirq - Handle a suspend operation for the ChromeOS EC device
+ *
+ * This can be called by drivers to handle a suspend event.
+ *
+ * ec_dev: Device to suspend
+ * @return 0 if ok, -ve on error
+ */
+int cros_ec_suspend_noirq(struct cros_ec_device *ec_dev);
+
+/**
+ * cros_ec_resume_noirq - Handle a resume operation for the ChromeOS EC device
  *
  * This can be called by drivers to handle a resume event.
  *
  * @ec_dev: Device to resume
  * @return 0 if ok, -ve on error
  */
-int cros_ec_resume(struct cros_ec_device *ec_dev);
+int cros_ec_resume_noirq(struct cros_ec_device *ec_dev);
 
 /**
  * cros_ec_prepare_tx - Prepare an outgoing message in the output buffer
