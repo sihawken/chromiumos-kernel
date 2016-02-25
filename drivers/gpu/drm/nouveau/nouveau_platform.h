@@ -31,6 +31,7 @@ struct clk;
 struct regulator;
 struct iommu_domain;
 struct platform_driver;
+struct nouveau_drm;
 
 struct nouveau_platform_gpu {
 	struct reset_control *rst;
@@ -88,5 +89,7 @@ struct nouveau_platform_data {
 	container_of(d, struct nouveau_platform_device, device)
 
 extern struct platform_driver nouveau_platform_driver;
+
+void nouveau_platform_suspend_release(struct nouveau_drm *drm);
 
 #endif

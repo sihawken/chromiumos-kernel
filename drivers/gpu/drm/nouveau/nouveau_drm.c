@@ -610,6 +610,9 @@ nouveau_do_suspend(struct drm_device *dev, bool runtime)
 		mutex_unlock(&cli->mutex);
 	}
 
+	nouveau_platform_suspend_release(drm);
+
+
 	NV_INFO(drm, "suspending client object trees...\n");
 	if (drm->fence && nouveau_fence(drm)->suspend) {
 		if (!nouveau_fence(drm)->suspend(drm)) {
@@ -645,6 +648,9 @@ fail_display:
 		NV_INFO(drm, "resuming display...\n");
 		nouveau_display_resume(dev, runtime);
 	}
+
+	nouveau_platform_suspend_release(drm);
+
 	NV_ERROR(drm, "suspend aborted!\n");
 	return ret;
 }
