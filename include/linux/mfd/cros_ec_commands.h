@@ -2963,6 +2963,23 @@ struct ec_response_hibernation_delay {
 	uint32_t hibernate_delay;
 };
 
+/* Inform the EC when entering a sleep state */
+#define EC_CMD_HOST_SLEEP_EVENT 0xa9
+
+enum host_sleep_event {
+	HOST_SLEEP_EVENT_S3_SUSPEND   = 0x01,
+	HOST_SLEEP_EVENT_S3_RESUME    = 0x02,
+	HOST_SLEEP_EVENT_S0IX_SUSPEND = 0x04,
+	HOST_SLEEP_EVENT_S0IX_RESUME  = 0x08,
+};
+
+struct ec_params_host_sleep_event {
+	uint32_t sleep_event;
+} __packed;
+
+struct ec_response_host_sleep_event {
+	uint32_t sleep_event;
+} __packed;
 
 /*****************************************************************************/
 /* Smart battery pass-through */
