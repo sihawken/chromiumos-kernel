@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "42c98578_ca4db33e",
+        "filename": "drivers/gpu/drm/mediatek/mtk_drm_crtc.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 285,
+      "author": {
+        "id": 1134514
+      },
+      "writtenOn": "2016-02-26T09:53:09Z",
+      "side": 1,
+      "message": "So that was introduced by Change-Id: I7ad9d8bdd74c6974e7e06fb378e0c005a6224a0a\nto make the chrome splash screen display. I\u0027ll revert it, but we\u0027ll need to find a proper fix for this issue.",
+      "parentUuid": "a21241d6_8f403981",
+      "range": {
+        "startLine": 274,
+        "startChar": 0,
+        "endLine": 285,
+        "endChar": 2
+      },
+      "revId": "e38d12248317ca5572c218000c8fcad2f9748682",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c2e65528_9555e69b",
         "filename": "drivers/gpu/drm/mediatek/mtk_drm_gem.h",
         "patchSetId": 6
