@@ -16,6 +16,24 @@
       "revId": "214e59c346f040fbb4c23046b32944a573af8277",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "62be89e4_97cde57d",
+        "filename": "net/mac80211-4.2/debugfs_sta.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 495,
+      "author": {
+        "id": 1136209
+      },
+      "writtenOn": "2016-02-26T22:42:21Z",
+      "side": 1,
+      "message": "is_root is populated when RANN mode is used. It doesn\u0027t get populated in proactive PREQ mode.\n\nis_gate is populated only when GANN frames are sent.\n\nRight now both of these flags will always show false. Do you want me to add them anyway and perhaps switch to rootmode\u003d4 separately?",
+      "parentUuid": "c2c1f56d_2b6c6d74",
+      "revId": "214e59c346f040fbb4c23046b32944a573af8277",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
