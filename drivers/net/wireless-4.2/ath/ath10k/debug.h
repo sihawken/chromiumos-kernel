@@ -60,6 +60,8 @@ enum ath10k_dbg_aggr_mode {
 
 /* FIXME: How to calculate the buffer size sanely? */
 #define ATH10K_FW_STATS_BUF_SIZE (1024*1024)
+#define ATH10K_TPC_MAX_VAL 30
+#define ATH10K_TPC_MIN_VAL 0
 
 extern unsigned int ath10k_debug_mask;
 
