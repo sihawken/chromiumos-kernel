@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a2e961fc_d736d43b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2016-02-26T07:19:41Z",
+      "side": 1,
+      "message": "CHROMIUM: \n\n\nand space after \"rogue:\"",
+      "revId": "990b2bf0962518f1edd7956114199149fbbaf9e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "620cc9c0_4a7c7346",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2016-02-26T07:19:41Z",
+      "side": 1,
+      "message": "What other mediatek platform?\n\nWhy?\n\nWhat problem does this fix?\n\nPlease add details in your commit message.",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 8
+      },
+      "revId": "990b2bf0962518f1edd7956114199149fbbaf9e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
