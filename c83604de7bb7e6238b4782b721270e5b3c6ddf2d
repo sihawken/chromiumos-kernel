@@ -16,6 +16,24 @@
       "revId": "c83604de7bb7e6238b4782b721270e5b3c6ddf2d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c2981592_85980e2f",
+        "filename": "arch/arm/mm/proc-v7.S",
+        "patchSetId": 1
+      },
+      "lineNbr": 338,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2016-02-26T22:44:18Z",
+      "side": 1,
+      "message": "Yeah, I have a feeling it\u0027s slightly broken since there\u0027s also a 1: below.  We don\u0027t enable that errata though and upstream is totally different code.  I decided not to touch this one.",
+      "parentUuid": "c26bb568_d3683ef8",
+      "revId": "c83604de7bb7e6238b4782b721270e5b3c6ddf2d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
