@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "02cf8da0_7e7c7e46",
+        "filename": "kernel/sched/fair.c",
+        "patchSetId": 12
+      },
+      "lineNbr": 4752,
+      "author": {
+        "id": 1001646
+      },
+      "writtenOn": "2016-03-01T15:42:59Z",
+      "side": 1,
+      "message": "I think so. If we get here then it probably means that the dst_cpu is gone and returning 0 here will make the task stay on src_cpu as there is no energy difference.",
+      "parentUuid": "e27a7932_8049fa08",
+      "range": {
+        "startLine": 4751,
+        "startChar": 0,
+        "endLine": 4752,
+        "endChar": 23
+      },
+      "revId": "3fb4edd19b7d52e3309ba3705f1584676019e498",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e27a7932_e050feac",
         "filename": "kernel/sched/fair.c",
         "patchSetId": 12
@@ -36,6 +60,30 @@
       "writtenOn": "2016-03-01T03:26:33Z",
       "side": 1,
       "message": "nit: Space around binary operator.",
+      "range": {
+        "startLine": 4770,
+        "startChar": 20,
+        "endLine": 4770,
+        "endChar": 21
+      },
+      "revId": "3fb4edd19b7d52e3309ba3705f1584676019e498",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "02cf8da0_fe364e3b",
+        "filename": "kernel/sched/fair.c",
+        "patchSetId": 12
+      },
+      "lineNbr": 4770,
+      "author": {
+        "id": 1001646
+      },
+      "writtenOn": "2016-03-01T15:42:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e27a7932_e050feac",
       "range": {
         "startLine": 4770,
         "startChar": 20,
