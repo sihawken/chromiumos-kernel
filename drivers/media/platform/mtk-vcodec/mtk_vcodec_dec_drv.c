@@ -239,6 +239,7 @@ static int mtk_vcodec_probe(struct platform_device *pdev)
 	struct resource *res;
 	int i, ret;
 	int reg_base_num;
+	DEFINE_DMA_ATTRS(attrs);
 
 	dev = devm_kzalloc(&pdev->dev, sizeof(*dev), GFP_KERNEL);
 	if (!dev)
@@ -334,7 +335,10 @@ static int mtk_vcodec_probe(struct platform_device *pdev)
 	mtk_v4l2_debug(0, "decoder registered as /dev/video%d\n",
 			 vfd_dec->num);
 
-	dev->alloc_ctx = vb2_dma_contig_init_ctx(&pdev->dev);
+	/* Avoid the iommu eat big hunks */
+	dma_set_attr(DMA_ATTR_ALLOC_SINGLE_PAGES, &attrs);
+
+	dev->alloc_ctx = vb2_dma_contig_init_ctx_attrs(&pdev->dev, &attrs);
 	if (IS_ERR(dev->alloc_ctx)) {
 		mtk_v4l2_err("Failed to alloc vb2 dma context 0\n");
 		ret = PTR_ERR(dev->alloc_ctx);
