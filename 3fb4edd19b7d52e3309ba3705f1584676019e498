@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e27a7932_8049fa08",
+        "filename": "kernel/sched/fair.c",
+        "patchSetId": 12
+      },
+      "lineNbr": 4752,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2016-03-01T03:26:33Z",
+      "side": 1,
+      "message": "How do we get here?  Race with CPU hotplug?\n\nI guess we just have to deal with a potentially wrong decision when this race happens?",
+      "range": {
+        "startLine": 4751,
+        "startChar": 0,
+        "endLine": 4752,
+        "endChar": 23
+      },
+      "revId": "3fb4edd19b7d52e3309ba3705f1584676019e498",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e27a7932_e050feac",
+        "filename": "kernel/sched/fair.c",
+        "patchSetId": 12
+      },
+      "lineNbr": 4770,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2016-03-01T03:26:33Z",
+      "side": 1,
+      "message": "nit: Space around binary operator.",
+      "range": {
+        "startLine": 4770,
+        "startChar": 20,
+        "endLine": 4770,
+        "endChar": 21
+      },
+      "revId": "3fb4edd19b7d52e3309ba3705f1584676019e498",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
