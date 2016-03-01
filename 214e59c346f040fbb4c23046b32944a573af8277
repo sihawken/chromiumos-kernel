@@ -34,6 +34,24 @@
       "revId": "214e59c346f040fbb4c23046b32944a573af8277",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "82bb7df1_8a8010ec",
+        "filename": "net/mac80211-4.2/debugfs_sta.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 495,
+      "author": {
+        "id": 1124994
+      },
+      "writtenOn": "2016-03-01T00:17:45Z",
+      "side": 1,
+      "message": "sounds good. please add the flags now and we can play with the root mode separately.",
+      "parentUuid": "62be89e4_97cde57d",
+      "revId": "214e59c346f040fbb4c23046b32944a573af8277",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
