@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "c26bb568_c79f0679",
+        "filename": "kernel/sched/fair.c",
+        "patchSetId": 12
+      },
+      "lineNbr": 4752,
+      "author": {
+        "id": 1133104
+      },
+      "writtenOn": "2016-03-02T13:53:28Z",
+      "side": 1,
+      "message": "Without this check there is a likelihood of crash during boot as the domain hierarchy changes when secondary cpus come online.\n\nWe just have to accept that if the system changes under our feet we might make wrong decisions. Hopefully we should recover and adapt to the new topology.\n\nNote that offline cpus aren\u0027t considered in scheduling decisions. The energy model data for the offlined cpu is dropped as it is removed from the sched_domain hierarchy when it is offlined.",
+      "parentUuid": "e27a7932_8049fa08",
+      "range": {
+        "startLine": 4751,
+        "startChar": 0,
+        "endLine": 4752,
+        "endChar": 23
+      },
+      "revId": "3fb4edd19b7d52e3309ba3705f1584676019e498",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e27a7932_e050feac",
         "filename": "kernel/sched/fair.c",
         "patchSetId": 12
