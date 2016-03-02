@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "22fe51bd_eb6a057e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1128402
+      },
+      "writtenOn": "2016-03-02T11:02:30Z",
+      "side": 1,
+      "message": "nit: redundant space. It seems there are some other redundant spaces in the commit messages of this series. Is this your editor setting or I miss something?",
+      "revId": "b38f328476b6d6024164afb0d146205b9e3b12ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
