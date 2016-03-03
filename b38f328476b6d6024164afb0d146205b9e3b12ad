@@ -34,6 +34,24 @@
       "revId": "b38f328476b6d6024164afb0d146205b9e3b12ad",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8209bdb1_b78b529c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1128402
+      },
+      "writtenOn": "2016-03-03T01:21:25Z",
+      "side": 1,
+      "message": "Weird... I see two spaces before \"We then set...\"",
+      "parentUuid": "e27a7932_af7e55b4",
+      "revId": "b38f328476b6d6024164afb0d146205b9e3b12ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
