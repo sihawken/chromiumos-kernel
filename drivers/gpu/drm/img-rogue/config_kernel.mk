@@ -3,7 +3,6 @@ override PVR_BUILD_DIR := mt8173_linux
 override PVR_DVFS := 1
 override PVR_HANDLE_BACKEND := idr
 override PVR_SYSTEM := mt8173
-override SUPPORT_BUFFER_SYNC := 1
 override SUPPORT_COMPUTE := 1
 override SUPPORT_DRM := 1
 override SUPPORT_ES32 := 1
