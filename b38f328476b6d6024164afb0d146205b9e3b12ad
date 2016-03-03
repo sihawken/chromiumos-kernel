@@ -52,6 +52,24 @@
       "revId": "b38f328476b6d6024164afb0d146205b9e3b12ad",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e211990a_5f745ed8",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1000315
+      },
+      "writtenOn": "2016-03-03T01:37:14Z",
+      "side": 1,
+      "message": "Oh.  Does that really bother you?  Some people do it, especially if you\u0027re older than a certain age.  It\u0027s kind of a holdover from typewriter days, and is something I\u0027m just used to doing, and I have a hard time breaking the habit.  http://www.cultofpedagogy.com/two-spaces-after-period/\n\nI\u0027m amazed that this is the first time you\u0027ve seen this.  If it really bothers you, I\u0027ll fix it.  But seriously?  Search git log in the kernel for \".  \".",
+      "parentUuid": "8209bdb1_b78b529c",
+      "revId": "b38f328476b6d6024164afb0d146205b9e3b12ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
