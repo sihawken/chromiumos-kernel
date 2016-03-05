@@ -1,0 +1,412 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "77f2cd56_803776c6",
+        "filename": "drivers/i2c/busses/i2c-msm-v2.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2016-03-05T01:59:48Z",
+      "side": 1,
+      "message": "dtor(Feb 12) Looking at the use of the debug level I think that it would be preferable to simply convert everything to dev_dbg() and rely on dynamic debug facilities in kernel to activate needed portions.",
+      "revId": "3431cb8c03e301167fb82c465770dd8824814d78",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "57f5c93b_a2cde0d7",
+        "filename": "drivers/i2c/busses/i2c-msm-v2.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 510,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2016-03-05T01:59:48Z",
+      "side": 1,
+      "message": "dtor (Feb 12)\n\nInstead of checking the indices of holes why don\u0027t you do:\n\n        static const char invalid_tag[] \u003d \"Invalid_tag\";\n        const char *tag;\n\n        if (tag_val \u003c 0x80 || tag_val \u003e 0x96)\n                return invalid_tag;\n\n        tag \u003d i2c_msm_dbg_tag_val_to_str_tbl[tag_val - 0x80];\n        return tag ?: invalid_tag;",
+      "revId": "3431cb8c03e301167fb82c465770dd8824814d78",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f705ddfe_9fffd710",
+        "filename": "drivers/i2c/busses/i2c-msm-v2.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 644,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2016-03-05T01:59:48Z",
+      "side": 1,
+      "message": "dtor (Feb 12): Why is this and the bunch below are not \"static\"?",
+      "revId": "3431cb8c03e301167fb82c465770dd8824814d78",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "770bad18_f81f113e",
+        "filename": "drivers/i2c/busses/i2c-msm-v2.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 2389,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2016-03-05T01:59:48Z",
+      "side": 1,
+      "message": "dtor (Feb 12) Obsolete comment?\n\nggg: I suspect not - i2c_msm_bam_xfer_prepare() and ~xfer_process seems to handle that number of buffers.",
+      "revId": "3431cb8c03e301167fb82c465770dd8824814d78",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "02214d86_a76f448c",
+        "filename": "drivers/i2c/busses/i2c-msm-v2.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 2398,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2016-03-05T01:59:48Z",
+      "side": 1,
+      "message": "dtor (Feb 12)\nWhy do we need to wait initialization until first transfer? Can we init ahead of time.\n\nggg: I suspect this is due to when it\u0027s needed and where it\u0027s module_init is called.",
+      "revId": "3431cb8c03e301167fb82c465770dd8824814d78",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "57f5c93b_c2e6a42e",
+        "filename": "drivers/i2c/busses/i2c-msm-v2.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 2602,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2016-03-05T01:59:48Z",
+      "side": 1,
+      "message": "dtor (Feb 12) It looks like we re-allocate buffers on every suspend/resume at least. Why?",
+      "revId": "3431cb8c03e301167fb82c465770dd8824814d78",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e21b5959_46cdb47a",
+        "filename": "drivers/i2c/busses/i2c-msm-v2.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 3336,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2016-03-05T01:59:48Z",
+      "side": 1,
+      "message": "dtor (Feb 12)\nThis is suspicious. I\u0027d expect PM core to take care about transitioning between states properly.",
+      "revId": "3431cb8c03e301167fb82c465770dd8824814d78",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "57f5c93b_829bfc9e",
+        "filename": "drivers/i2c/busses/i2c-msm-v2.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 3613,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2016-03-05T01:59:48Z",
+      "side": 1,
+      "message": "dtor (Feb 12)\nWhy don\u0027t you do:\n\n        res \u003d platform_get_resource_byname(pdev, IORESOURCE_MEM,\n                                           \"qup_phys_addr\");\n        ctrl-\u003ersrcs.base \u003d devm_ioremap_resource(...);\n        if (IS_ERR(ctrl-\u003ersrcs.base)) {\n                dev_err(...);\n                return ERR_PTR(ctrl-\u003ersrcs.base);\n        }\n\nThis way you can drop i2c_msm_rsrcs_mem_teardown (which is not quite correct anyway as with it you will end up releasing memory region that is still ioremap()ed.",
+      "revId": "3431cb8c03e301167fb82c465770dd8824814d78",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "97ebc162_c44b502a",
+        "filename": "drivers/i2c/busses/i2c-msm-v2.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 3639,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2016-03-05T01:59:48Z",
+      "side": 1,
+      "message": "dtor (Feb 12) Can we use 0 for IRQ flags here (and expect platform to parse and set up trigger properly)?\n\nAnd why not devm_request_irq()?",
+      "revId": "3431cb8c03e301167fb82c465770dd8824814d78",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "02214d86_a732e4a6",
+        "filename": "drivers/i2c/busses/i2c-msm-v2.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 3665,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2016-03-05T01:59:48Z",
+      "side": 1,
+      "message": "dtor (Feb 12) dev_dbg()?",
+      "revId": "3431cb8c03e301167fb82c465770dd8824814d78",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "37fcd52a_2140a87f",
+        "filename": "drivers/i2c/busses/i2c-msm-v2.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 3714,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2016-03-05T01:59:48Z",
+      "side": 1,
+      "message": "dtor (Feb 12) Is it really error? Maybe dev_dbg()?",
+      "revId": "3431cb8c03e301167fb82c465770dd8824814d78",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "77f2cd56_c09e9ed9",
+        "filename": "drivers/i2c/busses/i2c-msm-v2.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 3742,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2016-03-05T01:59:48Z",
+      "side": 1,
+      "message": "dtor (Feb 12) devm_clk_get()?",
+      "revId": "3431cb8c03e301167fb82c465770dd8824814d78",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "02214d86_e755bc9a",
+        "filename": "drivers/i2c/busses/i2c-msm-v2.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 3756,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2016-03-05T01:59:48Z",
+      "side": 1,
+      "message": "dtor (Feb 12) devm_clk_get()?",
+      "revId": "3431cb8c03e301167fb82c465770dd8824814d78",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "97ebc162_0495b8b5",
+        "filename": "drivers/i2c/busses/i2c-msm-v2.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 3783,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2016-03-05T01:59:48Z",
+      "side": 1,
+      "message": "Empty line after variable declarations please.",
+      "revId": "3431cb8c03e301167fb82c465770dd8824814d78",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "97ebc162_e491b4c9",
+        "filename": "drivers/i2c/busses/i2c-msm-v2.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 3929,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2016-03-05T01:59:48Z",
+      "side": 1,
+      "message": "dtor (Feb 12) In what cases does this happen?",
+      "revId": "3431cb8c03e301167fb82c465770dd8824814d78",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "770bad18_189085c5",
+        "filename": "drivers/i2c/busses/i2c-msm-v2.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 3953,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2016-03-05T01:59:48Z",
+      "side": 1,
+      "message": "dtor (Feb 12) Should this be CONFIG_PM_SLEEP ?",
+      "revId": "3431cb8c03e301167fb82c465770dd8824814d78",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b7e8c566_058db4f0",
+        "filename": "drivers/i2c/busses/i2c-msm-v2.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 3996,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2016-03-05T01:59:48Z",
+      "side": 1,
+      "message": "dtor (Feb 12) Why do we need this?",
+      "revId": "3431cb8c03e301167fb82c465770dd8824814d78",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "02214d86_6762ac82",
+        "filename": "drivers/i2c/busses/i2c-msm-v2.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 4084,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2016-03-05T01:59:48Z",
+      "side": 1,
+      "message": "dtor (Feb 12) I find use of such wrappers quite confusing. Why do we need to have them instead of simply calling i2c_del_adapter()?",
+      "revId": "3431cb8c03e301167fb82c465770dd8824814d78",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "17f7d148_6088ec13",
+        "filename": "drivers/i2c/busses/i2c-msm-v2.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 4092,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2016-03-05T01:59:48Z",
+      "side": 1,
+      "message": "dtor (Feb 12) dev_dbg().",
+      "revId": "3431cb8c03e301167fb82c465770dd8824814d78",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "02214d86_47fa10d4",
+        "filename": "drivers/i2c/busses/i2c-msm-v2.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 4106,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2016-03-05T01:59:48Z",
+      "side": 1,
+      "message": "dtor (Feb 12) Umm, not ENXIO, EINVAL or similar?",
+      "revId": "3431cb8c03e301167fb82c465770dd8824814d78",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "770bad18_b89e39d8",
+        "filename": "drivers/i2c/busses/i2c-msm-v2.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 4186,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2016-03-05T01:59:48Z",
+      "side": 1,
+      "message": "dtor (Feb 12) Why?",
+      "revId": "3431cb8c03e301167fb82c465770dd8824814d78",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "02214d86_8724084c",
+        "filename": "drivers/i2c/busses/i2c-msm-v2.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 4220,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2016-03-05T01:59:48Z",
+      "side": 1,
+      "message": "dtor (Feb 12) MODULE_DEVICE_TABLE(of, i2c_msm_dt_match);",
+      "revId": "3431cb8c03e301167fb82c465770dd8824814d78",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "17f7d148_806ad8ef",
+        "filename": "drivers/i2c/busses/i2c-msm-v2.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 4228,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2016-03-05T01:59:48Z",
+      "side": 1,
+      "message": "dtor (Feb 12) I do not think we need to set owner explicitly.",
+      "revId": "3431cb8c03e301167fb82c465770dd8824814d78",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "02214d86_e723fc3e",
+        "filename": "drivers/i2c/busses/i2c-msm-v2.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 4238,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2016-03-05T01:59:48Z",
+      "side": 1,
+      "message": "dtor (Feb 12) Other i2c controllers use subsys_initcall() instead of arch_initcall(), why do we use arch_initcall()?\n\n(ggg: this probably explains why the deferred initialization called out earlier.)",
+      "revId": "3431cb8c03e301167fb82c465770dd8824814d78",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
