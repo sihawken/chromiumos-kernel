@@ -407,6 +407,23 @@
       "revId": "3431cb8c03e301167fb82c465770dd8824814d78",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "17f7d148_20ec24b1",
+        "filename": "drivers/i2c/busses/i2c-msm-v2.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 4247,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2016-03-05T02:03:05Z",
+      "side": 1,
+      "message": "ggg: I\u0027m a big fan of MODULE_VERSION() though it\u0027s a somewhat religous topic it seems.  It\u0027s not really important here since this won\u0027t ever be loaded dynamically. It does help distro kernel maintainers keep track of driver updates though.",
+      "revId": "3431cb8c03e301167fb82c465770dd8824814d78",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
