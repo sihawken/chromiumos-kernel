@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1720b190_b5fac05f",
+        "filename": "drivers/gpu/drm/mediatek/mtk_drm_crtc.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 412,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2016-03-07T10:37:56Z",
+      "side": 1,
+      "message": "Can we just move this here:\n\n  mtk_crtc-\u003ecmdq_flush \u003d true;\n\nI think cmdq_flush is still useful - IIUC, this way it will ensure that mtk_drm_crtc_commit_cmdq() does not create the next cmdq record until mtk_drm_crtc_atomic_flush() has completed copying the pending change from the pending crtc_state/plane_state to the \"cmdq_pending\" fields.",
+      "revId": "9a9ad61b556c671d9510f4a1a903f7ddc072dd4b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
