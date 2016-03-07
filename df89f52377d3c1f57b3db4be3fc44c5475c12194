@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3725b5a0_36e7d8d0",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2016-03-07T04:27:19Z",
+      "side": 1,
+      "message": "Please give this fix its own commit message title, like:\n\nCHROMIUM: drm/mediatek: Remove cmdq_flush flag",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 44
+      },
+      "revId": "df89f52377d3c1f57b3db4be3fc44c5475c12194",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d72e1990_4bc1a54d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2016-03-07T04:27:19Z",
+      "side": 1,
+      "message": "Move this after the commit message body, before the \"BUG/TEST\" lines",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 53
+      },
+      "revId": "df89f52377d3c1f57b3db4be3fc44c5475c12194",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d719b973_730e808b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2016-03-07T04:27:19Z",
+      "side": 1,
+      "message": "Please precisely describe the exact situation where the current code causes a problem, and how the current code fixes it.\n\nFrom a brief glance at the code, it looks like setting cmdq_flush \u003d true in the middle of mtk_drm_crtc_atomic_flush() may race with reading it in mtk_crtc_target_line_irq().\n\nIt was possible for mtk_crtc_target_line_irq() to schedule cmdq_work, and for mtk_drm_crtc_cmdq_work() to call mtk_drm_crtc_commit_cmdq(), before the section of mtk_drm_crtc_atomic_flush() after \u0027mtk_crtc-\u003ecmdq_flush \u003d true;\u0027 completed.  (ie before lines 391-414).\n\n\nIs this race causing issue 50740 (or other issues)?",
+      "revId": "df89f52377d3c1f57b3db4be3fc44c5475c12194",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
