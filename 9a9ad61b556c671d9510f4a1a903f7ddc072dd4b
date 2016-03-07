@@ -16,6 +16,24 @@
       "revId": "9a9ad61b556c671d9510f4a1a903f7ddc072dd4b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "575ce935_c7ed7ead",
+        "filename": "drivers/gpu/drm/mediatek/mtk_drm_crtc.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 412,
+      "author": {
+        "id": 1138144
+      },
+      "writtenOn": "2016-03-07T13:12:17Z",
+      "side": 1,
+      "message": "Yes, you are correct. I will move the cmdq_flush here, and play video over night to check.",
+      "parentUuid": "1720b190_b5fac05f",
+      "revId": "9a9ad61b556c671d9510f4a1a903f7ddc072dd4b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
