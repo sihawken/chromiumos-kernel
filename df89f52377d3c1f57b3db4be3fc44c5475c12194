@@ -164,6 +164,24 @@
       "revId": "df89f52377d3c1f57b3db4be3fc44c5475c12194",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "570ea929_57092c4e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1138144
+      },
+      "writtenOn": "2016-03-07T06:26:03Z",
+      "side": 1,
+      "message": "I try to update the commit message as below:\n\nAsserting cmdq_flush may race with reading it in mtk_crtc_target_line_irq().\n                                                                                                                   Once the mtk_drm_crtc_cmdq_work() to call mtk_drm_crtc_commit_cmdq(),\nand deassert the cmdq_flush before the section of mtk_drm_crtc_atomic_flush()\nafter assert cmdq_flush completed.This race may cause this issue.\n\nThis patch remove cmdq_flush flag to avoid this situation like the above.\n\nPlease let me know if there is any problem. :)",
+      "parentUuid": "575ce935_07f6f6af",
+      "revId": "df89f52377d3c1f57b3db4be3fc44c5475c12194",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
