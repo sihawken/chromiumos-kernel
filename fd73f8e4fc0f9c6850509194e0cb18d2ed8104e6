@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "b78445cd_22644e21",
+        "filename": "drivers/gpu/drm/mediatek/mtk_drm_crtc.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 494,
+      "author": {
+        "id": 1138144
+      },
+      "writtenOn": "2016-03-08T04:49:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d719b973_1353ccb4",
+      "range": {
+        "startLine": 494,
+        "startChar": 0,
+        "endLine": 494,
+        "endChar": 4
+      },
+      "revId": "fd73f8e4fc0f9c6850509194e0cb18d2ed8104e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "575ce935_8793060f",
         "filename": "drivers/gpu/drm/mediatek/mtk_drm_crtc.c",
         "patchSetId": 6
@@ -36,6 +60,30 @@
       "writtenOn": "2016-03-08T03:20:32Z",
       "side": 1,
       "message": "Why are you moving this here, before actually consuming the pending update?",
+      "range": {
+        "startLine": 504,
+        "startChar": 1,
+        "endLine": 504,
+        "endChar": 30
+      },
+      "revId": "fd73f8e4fc0f9c6850509194e0cb18d2ed8104e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d72e1990_4b6d2597",
+        "filename": "drivers/gpu/drm/mediatek/mtk_drm_crtc.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 504,
+      "author": {
+        "id": 1138144
+      },
+      "writtenOn": "2016-03-08T04:49:29Z",
+      "side": 1,
+      "message": "This issue still exists, if we move this after mtk_drm_crtc_commit_cmdq() done.\n\nAs your understanding, cmdq_flush just ensure that mtk_drm_crtc_commit_cmdq() does not work until mtk_drm_crtc_atomic_flush() has completed copying the\nhe pending crtc_state/plane_state to the \"cmdq_pending\" fields.\n\nI think we need to deassert the cmdq_flush after check this flag and enter mtk_drm_crtc_commit_cmdq();\n\nWhat do you think about this?",
+      "parentUuid": "575ce935_8793060f",
       "range": {
         "startLine": 504,
         "startChar": 1,
