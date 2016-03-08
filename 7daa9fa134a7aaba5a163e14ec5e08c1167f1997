@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "570ea929_5786cc98",
+        "filename": "drivers/bluetooth/btmrvl_sdio.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1066,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2016-03-08T04:03:09Z",
+      "side": 1,
+      "message": "It seems like you use \"MAX_POLL_TRIES\" in 3 different places:\n - Once it means x times 1 ms\n - Once it means x times 10us\n - Once it means x times 100-200us\n\nWouldn\u0027t it be better to use MAX_POLL_TRIES*10 here (or a new macro with that value...), instead of lengthening the msleep?",
+      "revId": "7daa9fa134a7aaba5a163e14ec5e08c1167f1997",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b711a544_aec02ff5",
+        "filename": "drivers/bluetooth/btmrvl_sdio.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1073,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2016-03-08T04:03:09Z",
+      "side": 1,
+      "message": "Can you pass \"10\" here instead?",
+      "revId": "7daa9fa134a7aaba5a163e14ec5e08c1167f1997",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
