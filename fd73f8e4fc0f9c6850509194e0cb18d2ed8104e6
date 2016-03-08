@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d719b973_1353ccb4",
+        "filename": "drivers/gpu/drm/mediatek/mtk_drm_crtc.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 494,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2016-03-08T03:20:32Z",
+      "side": 1,
+      "message": "Note: This should be static.",
+      "range": {
+        "startLine": 494,
+        "startChar": 0,
+        "endLine": 494,
+        "endChar": 4
+      },
+      "revId": "fd73f8e4fc0f9c6850509194e0cb18d2ed8104e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "575ce935_8793060f",
+        "filename": "drivers/gpu/drm/mediatek/mtk_drm_crtc.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 504,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2016-03-08T03:20:32Z",
+      "side": 1,
+      "message": "Why are you moving this here, before actually consuming the pending update?",
+      "range": {
+        "startLine": 504,
+        "startChar": 1,
+        "endLine": 504,
+        "endChar": 30
+      },
+      "revId": "fd73f8e4fc0f9c6850509194e0cb18d2ed8104e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
