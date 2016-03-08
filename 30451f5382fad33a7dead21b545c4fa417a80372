@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "d70ff976_639fa27a",
+        "filename": "drivers/gpu/drm/mediatek/mtk_drm_crtc.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2016-03-08T07:58:34Z",
+      "side": 1,
+      "message": "Give this a better name, like \"cmdq_pending_lock\".",
+      "range": {
+        "startLine": 72,
+        "startChar": 16,
+        "endLine": 72,
+        "endChar": 21
+      },
+      "revId": "30451f5382fad33a7dead21b545c4fa417a80372",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d72e1990_ab4a49fd",
         "filename": "drivers/gpu/drm/mediatek/mtk_drm_crtc.c",
         "patchSetId": 8
@@ -13,6 +36,24 @@
       "writtenOn": "2016-03-08T07:20:12Z",
       "side": 1,
       "message": "After discuss with CK, we can add mutex to protect here, avoid these variables are accessed by multi threads.",
+      "revId": "30451f5382fad33a7dead21b545c4fa417a80372",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b727e5f3_4aa433d1",
+        "filename": "drivers/gpu/drm/mediatek/mtk_drm_crtc.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 548,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2016-03-08T07:58:34Z",
+      "side": 1,
+      "message": "Using the mutex like this does not help.  You need to lock mtk_drm_crtc_atomic_flush() too.",
+      "parentUuid": "d72e1990_ab4a49fd",
       "revId": "30451f5382fad33a7dead21b545c4fa417a80372",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
