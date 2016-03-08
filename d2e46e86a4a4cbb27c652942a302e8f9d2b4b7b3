@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "773acdf7_266da298",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2016-03-08T17:25:21Z",
+      "side": 1,
+      "message": "Still wrong commit ID.",
+      "revId": "d2e46e86a4a4cbb27c652942a302e8f9d2b4b7b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
