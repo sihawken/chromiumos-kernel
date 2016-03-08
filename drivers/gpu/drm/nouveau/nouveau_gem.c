@@ -1761,16 +1761,6 @@ nouveau_gem_ioctl_map(struct drm_device *dev, void *data,
 	}
 
 	/*
-	 * Do we still have the start of nvbo implicit mapping in place?  If
-	 * so, get rid of it.
-	 */
-	vma = nouveau_bo_subvma_find(nvbo, cli->vm, 0, nvbo_size);
-	if (vma) {
-		nouveau_cancel_defer_vm_map(vma, nvbo);
-		nouveau_bo_vma_del(nvbo, vma);
-	}
-
-	/*
 	 * If this offset falls within an address space allocation, then honor
 	 * the address space allocation's alignment request (as->align_shift).
 	 * This may result in changing the nvbo to map with small page size
@@ -1824,12 +1814,11 @@ success:
 
 error:
 	/*
-	 * On failure, give up the gem object reference, delete the new vma,
-	 * and roll back to the old vma.
+	 * On failure, give up the gem object reference and delete the new vma.
+	 * Also need to restore the old page_shift.
 	 */
 	kfree(new_vma);
 	nvbo->page_shift = old_page_shift;
-	nouveau_bo_vma_add_offset(nvbo, cli->vm, vma, vma->offset, true);
 
 unreference:
 	drm_gem_object_unreference_unlocked(gem);
