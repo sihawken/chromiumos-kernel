@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d72e1990_ab4a49fd",
+        "filename": "drivers/gpu/drm/mediatek/mtk_drm_crtc.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 548,
+      "author": {
+        "id": 1138144
+      },
+      "writtenOn": "2016-03-08T07:20:12Z",
+      "side": 1,
+      "message": "After discuss with CK, we can add mutex to protect here, avoid these variables are accessed by multi threads.",
+      "revId": "30451f5382fad33a7dead21b545c4fa417a80372",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
