@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "773acdf7_064cde41",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2016-03-08T17:03:46Z",
+      "side": 1,
+      "message": "This needs \"UPSTREAM: \" prefix.",
+      "revId": "93595ccaf1a411286fe3cd59a71f0be30a52641a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "773acdf7_e648da2f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2016-03-08T17:03:46Z",
+      "side": 1,
+      "message": "Please insert line break before \"(cherry picked from ...)\"",
+      "revId": "93595ccaf1a411286fe3cd59a71f0be30a52641a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
