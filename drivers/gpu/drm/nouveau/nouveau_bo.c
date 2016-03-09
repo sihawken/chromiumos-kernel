@@ -1704,12 +1704,13 @@ nouveau_bo_vma_find(struct nouveau_bo *nvbo, struct nvkm_vm *vm)
 
 struct nvkm_vma *
 nouveau_bo_subvma_find(struct nouveau_bo *nvbo, struct nvkm_vm *vm,
-		       u64 delta, u64 length)
+		       u64 offset, u64 delta, u64 length)
 {
 	struct nvkm_vma *vma;
 
 	list_for_each_entry(vma, &nvbo->vma_list, head)
 		if ((vma->vm == vm) &&
+		    (vma->offset == offset) &&
 		    (vma->delta == delta) &&
 		    (vma->length == length))
 			return vma;

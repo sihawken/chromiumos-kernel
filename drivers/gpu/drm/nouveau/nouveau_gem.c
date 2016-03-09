@@ -1742,7 +1742,6 @@ nouveau_gem_ioctl_map(struct drm_device *dev, void *data,
 	struct nouveau_bo *nvbo;
 	u64 nvbo_size;
 	struct nvkm_vma *vma, *new_vma;
-	struct nvkm_as *as;
 	unsigned old_page_shift;
 	int ret = 0;
 
@@ -1752,28 +1751,38 @@ nouveau_gem_ioctl_map(struct drm_device *dev, void *data,
 
 	nvbo = nouveau_gem_object(gem);
 	nvbo_size = nvbo->bo.mem.num_pages << PAGE_SHIFT;
-
-	/* Does this mapping already exist?  If so, we're done. */
-	vma = nouveau_bo_subvma_find(nvbo, cli->vm, req->delta, req->length);
-	if (vma) {
-		req->offset = vma->offset;
-		goto unreference;
-	}
+	old_page_shift = nvbo->page_shift;
 
 	/*
-	 * If this offset falls within an address space allocation, then honor
-	 * the address space allocation's alignment request (as->align_shift).
-	 * This may result in changing the nvbo to map with small page size
-	 * when previously it was mapped with large page size.
-	 *
-	 * Note that if the nvbo was originally mapped with small page size
-	 * (if, for example, its size was not a multiple of large page size),
-	 * we cannot just promote to large page size.
+	 * Only need to check for address space allocation and existing mapping
+	 * if this is a fixed address mapping.
 	 */
-	old_page_shift = nvbo->page_shift;
-	as = nvkm_vm_find_as(cli->vm, req->offset);
-	if (as)
-		nvbo->page_shift = min(nvbo->page_shift, as->align_shift);
+	if (req->offset) {
+		struct nvkm_as *as;
+
+		/* Does this mapping already exist?  If so, we're done. */
+		vma = nouveau_bo_subvma_find(nvbo, cli->vm, req->offset,
+					     req->delta, req->length);
+		if (vma) {
+			req->offset = vma->offset;
+			goto unreference;
+		}
+
+		/*
+		 * If this offset falls within an address space allocation,
+		 * then honor the address space allocation's alignment request
+		 * (as->align_shift).  This may result in changing the nvbo to
+		 * map with small page size when previously it was mapped with
+		 * large page size.
+		 *
+		 * Note that if the nvbo was originally mapped with small page
+		 * size (if, for example, its size was not a multiple of large
+		 * page size), we cannot just promote to large page size.
+		 */
+		as = nvkm_vm_find_as(cli->vm, req->offset);
+		if (as)
+			nvbo->page_shift = min(nvbo->page_shift, as->align_shift);
+	}
 
 	/* Make our new vma. */
 	new_vma = kzalloc(sizeof(*vma), GFP_KERNEL);
@@ -1842,7 +1851,8 @@ nouveau_gem_ioctl_unmap(struct drm_device *dev, void *data,
 
 	nvbo = nouveau_gem_object(gem);
 
-	vma = nouveau_bo_subvma_find(nvbo, cli->vm, req->delta, req->length);
+	vma = nouveau_bo_subvma_find(nvbo, cli->vm, req->offset, req->delta,
+				     req->length);
 	if (!vma) {
 		ret = -ENOENT;
 		goto error;
