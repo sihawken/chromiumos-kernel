@@ -200,13 +200,14 @@ alloc_err:
 }
 
 static int
-nouveau_gem_init_tags(struct nouveau_drm *drm, struct nouveau_bo *nvbo)
+nouveau_gem_init_tags(struct nouveau_drm *drm, struct nouveau_bo *nvbo,
+		u32 *memtype)
 {
 	struct nvkm_mmu *mmu = nvxx_mmu(&drm->device);
 	struct nvkm_fb *fb = nvxx_fb(&drm->device);
 	struct ttm_mem_reg *mem = &(nvbo->bo.mem);
 	struct nvkm_mem *node = mem->mm_node;
-	u32 type = (node->memtype & 0x0ff);
+	u32 type = !memtype ? (node->memtype & 0x0ff) : *memtype;
 	int ret = -EINVAL;
 
 	if (!mmu->uc_type)
@@ -234,7 +235,11 @@ nouveau_gem_init_tags(struct nouveau_drm *drm, struct nouveau_bo *nvbo)
 		if (unlikely(ret))
 			type = mmu->uc_type(mmu, type);
 	}
-	node->memtype = type;
+
+	if (!memtype)
+		node->memtype = type;
+	else
+		*memtype = type;
 
 	return 0;
 }
@@ -402,7 +407,7 @@ nouveau_gem_ioctl_set_tiling(struct drm_device *dev, void *data,
 		/* Need to rewrite page tables */
 		mem->memtype = (nvbo->tile_flags >> 8) & 0xff;
 		if (gem->import_attach) {
-			ret = nouveau_gem_init_tags(drm, nvbo);
+			ret = nouveau_gem_init_tags(drm, nvbo, NULL);
 			if (ret)
 				NV_PRINTK(error, cli, "failed to allocate tagline\n");
 		}
@@ -626,7 +631,7 @@ nouveau_gem_ioctl_set_info(struct drm_device *dev, void *data,
 		mem->memtype = (nvbo->tile_flags >> 8) & 0xff;
 		mem->cached = nvbo->gpu_cacheable;
 		if (gem->import_attach) {
-			ret = nouveau_gem_init_tags(drm, nvbo);
+			ret = nouveau_gem_init_tags(drm, nvbo, NULL);
 			if (ret)
 				NV_PRINTK(error, cli, "failed to allocate tagline\n");
 		}
@@ -1737,6 +1742,7 @@ nouveau_gem_ioctl_map(struct drm_device *dev, void *data,
 {
 	struct nouveau_drm *drm = nouveau_drm(dev);
 	struct nouveau_cli *cli = nouveau_cli(file_priv);
+	struct nvkm_fb *pfb = nvxx_fb(&drm->device);
 	struct drm_nouveau_gem_map *req = data;
 	struct drm_gem_object *gem;
 	struct nouveau_bo *nvbo;
@@ -1745,6 +1751,11 @@ nouveau_gem_ioctl_map(struct drm_device *dev, void *data,
 	bool gpu_cacheable = !(req->domain & NOUVEAU_GEM_DOMAIN_COHERENT);
 	struct nvkm_mem *mem;
 	int ret = 0;
+
+	if (!pfb->memtype_valid(pfb, req->tile_flags)) {
+		NV_PRINTK(error, cli, "bad memtype: 0x%08x\n", req->tile_flags);
+		return -EINVAL;
+	}
 
 	gem = drm_gem_object_lookup(dev, file_priv, req->handle);
 	if (!gem)
@@ -1802,14 +1813,14 @@ nouveau_gem_ioctl_map(struct drm_device *dev, void *data,
 	mem->memtype = (nvbo->tile_flags >> 8) & 0xff;
 	mem->cached = nvbo->gpu_cacheable;
 
-	if (gem->import_attach) {
-		ret = nouveau_gem_init_tags(drm, nvbo);
+	if (gem->import_attach && !mem->tag) {
+		ret = nouveau_gem_init_tags(drm, nvbo, &mem->memtype);
 		if (ret)
 			NV_PRINTK(error, cli, "failed to allocate tagline\n");
 	}
 
 	ret = nouveau_bo_subvma_add(nvbo, cli->vm, vma, req->offset,
-				    req->delta, req->length, true);
+				    req->delta, req->length, mem->memtype, true);
 	if (!ret)
 		goto success;
 
@@ -1820,7 +1831,7 @@ nouveau_gem_ioctl_map(struct drm_device *dev, void *data,
 	 */
 	flush_workqueue(drm->gem_unmap_wq);
 	ret = nouveau_bo_subvma_add(nvbo, cli->vm, vma, req->offset,
-				    req->delta, req->length, true);
+				    req->delta, req->length, mem->memtype, true);
 	if (ret)
 		goto error;
 

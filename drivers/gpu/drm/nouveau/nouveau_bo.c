@@ -1829,7 +1829,7 @@ nouveau_bo_vma_del(struct nouveau_bo *nvbo, struct nvkm_vma *vma)
 int
 nouveau_bo_subvma_add(struct nouveau_bo *nvbo, struct nvkm_vm *vm,
 		      struct nvkm_vma *vma, u64 offset, u64 delta, u64 length,
-		      bool lazy)
+		      u32 memtype, bool lazy)
 {
 	int ret;
 
@@ -1840,6 +1840,7 @@ nouveau_bo_subvma_add(struct nouveau_bo *nvbo, struct nvkm_vm *vm,
 
 	vma->delta = delta;
 	vma->length = length;
+	vma->memtype = memtype;
 
 	if (nouveau_bo_vma_mappable(nvbo, vma)) {
 		if (lazy)

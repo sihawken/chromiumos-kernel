@@ -68,6 +68,9 @@ struct nvkm_vma {
 	 * object is created.
 	 */
 	bool implicit;
+
+	/* Memory type for partial mapping */
+	u32 memtype;
 };
 
 struct nvkm_dirty_vma {
