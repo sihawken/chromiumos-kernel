@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b7d7e57d_ea0807c5",
+        "filename": "drivers/devfreq/rockchip/rk3288_dmc.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 534,
+      "author": {
+        "id": 1001880
+      },
+      "writtenOn": "2016-03-10T23:16:58Z",
+      "side": 1,
+      "message": "I assume we have to find the freqs with the rcu read lock still held?",
+      "revId": "33693fa32839b244b563a154d154d4f1520aeb96",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
