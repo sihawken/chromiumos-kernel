@@ -62,6 +62,12 @@ struct nvkm_vma {
 
 	u64 delta;
 	u64 length;
+
+	/*
+	 * Marks this vma as having been made implicitly when the buffer
+	 * object is created.
+	 */
+	bool implicit;
 };
 
 struct nvkm_dirty_vma {

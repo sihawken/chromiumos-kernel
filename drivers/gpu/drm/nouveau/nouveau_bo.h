@@ -98,7 +98,10 @@ struct nvkm_vma *
 nouveau_bo_vma_find(struct nouveau_bo *, struct nvkm_vm *);
 
 struct nvkm_vma *
-nouveau_bo_subvma_find(struct nouveau_bo *, struct nvkm_vm *, u64, u64);
+nouveau_bo_subvma_find(struct nouveau_bo *, struct nvkm_vm *, u64, u64, u64);
+
+struct nvkm_vma *
+nouveau_bo_subvma_find_offset(struct nouveau_bo *, struct nvkm_vm *, u64);
 
 int  nouveau_bo_vma_add(struct nouveau_bo *, struct nvkm_vm *,
 			struct nvkm_vma *, bool lazy);
