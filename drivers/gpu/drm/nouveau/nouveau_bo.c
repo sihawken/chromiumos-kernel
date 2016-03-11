@@ -1695,7 +1695,8 @@ nouveau_bo_vma_find(struct nouveau_bo *nvbo, struct nvkm_vm *vm)
 {
 	struct nvkm_vma *vma;
 	list_for_each_entry(vma, &nvbo->vma_list, head) {
-		if (vma->vm == vm)
+		if (vma->implicit &&
+		    (vma->vm == vm))
 			return vma;
 	}
 
@@ -1703,15 +1704,14 @@ nouveau_bo_vma_find(struct nouveau_bo *nvbo, struct nvkm_vm *vm)
 }
 
 struct nvkm_vma *
-nouveau_bo_subvma_find(struct nouveau_bo *nvbo, struct nvkm_vm *vm,
-		       u64 delta, u64 length)
+nouveau_bo_subvma_find(struct nouveau_bo *nvbo, struct nvkm_vm *vm, u64 offset)
 {
 	struct nvkm_vma *vma;
 
 	list_for_each_entry(vma, &nvbo->vma_list, head)
-		if ((vma->vm == vm) &&
-		    (vma->delta == delta) &&
-		    (vma->length == length))
+		if (!vma->implicit &&
+		    (vma->vm == vm) &&
+		    (vma->offset == offset))
 			return vma;
 
 	return NULL;
@@ -1804,6 +1804,7 @@ nouveau_bo_vma_add_offset(struct nouveau_bo *nvbo, struct nvkm_vm *vm,
 
 	list_add_tail(&vma->head, &nvbo->vma_list);
 	vma->refcount = 1;
+	vma->implicit = true;
 	return 0;
 }
 

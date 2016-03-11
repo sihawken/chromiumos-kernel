@@ -1740,10 +1740,10 @@ nouveau_gem_ioctl_map(struct drm_device *dev, void *data,
 	struct drm_nouveau_gem_map *req = data;
 	struct drm_gem_object *gem;
 	struct nouveau_bo *nvbo;
-	u64 nvbo_size;
-	struct nvkm_vma *vma, *new_vma;
-	struct nvkm_as *as;
+	struct nvkm_vma *vma;
 	unsigned old_page_shift;
+	bool gpu_cacheable = !(req->domain & NOUVEAU_GEM_DOMAIN_COHERENT);
+	struct nvkm_mem *mem;
 	int ret = 0;
 
 	gem = drm_gem_object_lookup(dev, file_priv, req->handle);
@@ -1751,48 +1751,64 @@ nouveau_gem_ioctl_map(struct drm_device *dev, void *data,
 		return -ENOENT;
 
 	nvbo = nouveau_gem_object(gem);
-	nvbo_size = nvbo->bo.mem.num_pages << PAGE_SHIFT;
-
-	/* Does this mapping already exist?  If so, we're done. */
-	vma = nouveau_bo_subvma_find(nvbo, cli->vm, req->delta, req->length);
-	if (vma) {
-		req->offset = vma->offset;
-		goto unreference;
-	}
-
-	/*
-	 * Do we still have the start of nvbo implicit mapping in place?  If
-	 * so, get rid of it.
-	 */
-	vma = nouveau_bo_subvma_find(nvbo, cli->vm, 0, nvbo_size);
-	if (vma) {
-		nouveau_cancel_defer_vm_map(vma, nvbo);
-		nouveau_bo_vma_del(nvbo, vma);
-	}
-
-	/*
-	 * If this offset falls within an address space allocation, then honor
-	 * the address space allocation's alignment request (as->align_shift).
-	 * This may result in changing the nvbo to map with small page size
-	 * when previously it was mapped with large page size.
-	 *
-	 * Note that if the nvbo was originally mapped with small page size
-	 * (if, for example, its size was not a multiple of large page size),
-	 * we cannot just promote to large page size.
-	 */
 	old_page_shift = nvbo->page_shift;
-	as = nvkm_vm_find_as(cli->vm, req->offset);
-	if (as)
-		nvbo->page_shift = min(nvbo->page_shift, as->align_shift);
+
+	/*
+	 * Only need to check for address space allocation and existing mapping
+	 * if this is a fixed address mapping.
+	 */
+	if (req->offset) {
+		struct nvkm_as *as;
+
+		/* Does this mapping already exist?  If so, we're done. */
+		vma = nouveau_bo_subvma_find(nvbo, cli->vm, req->offset);
+		if (vma) {
+			req->offset = vma->offset;
+			goto unreference;
+		}
+
+		/*
+		 * If this offset falls within an address space allocation,
+		 * then honor the address space allocation's alignment request
+		 * (as->align_shift).  This may result in changing the nvbo to
+		 * map with small page size when previously it was mapped with
+		 * large page size.
+		 *
+		 * Note that if the nvbo was originally mapped with small page
+		 * size (if, for example, its size was not a multiple of large
+		 * page size), we cannot just promote to large page size.
+		 */
+		as = nvkm_vm_find_as(cli->vm, req->offset);
+		if (as)
+			nvbo->page_shift = min(nvbo->page_shift,
+					       as->align_shift);
+	}
 
 	/* Make our new vma. */
-	new_vma = kzalloc(sizeof(*vma), GFP_KERNEL);
-	if (!new_vma) {
+	vma = kzalloc(sizeof(*vma), GFP_KERNEL);
+	if (!vma) {
 		ret = -ENOMEM;
 		goto error;
 	}
 
-	ret = nouveau_bo_subvma_add(nvbo, cli->vm, new_vma, req->offset,
+	/*
+	 * Apply page flags and domain. This stuff needs to move out of the
+	 * nvbo and into the vma, since this stuff should be per mapping.
+	 */
+	mem = nvbo->bo.mem.mm_node;
+	nvbo->tile_mode = req->tile_mode;
+	nvbo->tile_flags = req->tile_flags;
+	nvbo->gpu_cacheable = gpu_cacheable;
+	mem->memtype = (nvbo->tile_flags >> 8) & 0xff;
+	mem->cached = nvbo->gpu_cacheable;
+
+	if (gem->import_attach) {
+		ret = nouveau_gem_init_tags(drm, nvbo);
+		if (ret)
+			NV_PRINTK(error, cli, "failed to allocate tagline\n");
+	}
+
+	ret = nouveau_bo_subvma_add(nvbo, cli->vm, vma, req->offset,
 				    req->delta, req->length, true);
 	if (!ret)
 		goto success;
@@ -1803,7 +1819,7 @@ nouveau_gem_ioctl_map(struct drm_device *dev, void *data,
 	 * unmaps and try again.
 	 */
 	flush_workqueue(drm->gem_unmap_wq);
-	ret = nouveau_bo_subvma_add(nvbo, cli->vm, new_vma, req->offset,
+	ret = nouveau_bo_subvma_add(nvbo, cli->vm, vma, req->offset,
 				    req->delta, req->length, true);
 	if (ret)
 		goto error;
@@ -1813,23 +1829,27 @@ success:
 	 * If input offset was zero, we'll get an arbitrary address back
 	 * from nouveau_bo_subvma_add(), so report that back up the stack.
 	 */
-	req->offset = new_vma->offset;
+	req->offset = vma->offset;
 
 	/*
 	 * On success, we delete the old vma, and hang on to the gem object
 	 * reference so that while this mapping exists, we don't free the bo.
+	 *
+	 * Do we still have the start of nvbo implicit mapping in place?  If
+	 * so, get rid of it.
 	 */
-	kfree(vma);
+	vma = nouveau_bo_vma_find(nvbo, cli->vm);
+	if (vma) {
+		nouveau_cancel_defer_vm_map(vma, nvbo);
+		nouveau_bo_vma_del(nvbo, vma);
+		kfree(vma);
+	}
+
 	return ret;
 
 error:
-	/*
-	 * On failure, give up the gem object reference, delete the new vma,
-	 * and roll back to the old vma.
-	 */
-	kfree(new_vma);
-	nvbo->page_shift = old_page_shift;
-	nouveau_bo_vma_add_offset(nvbo, cli->vm, vma, vma->offset, true);
+	/* On failure, give up the gem object reference, delete the new vma. */
+	kfree(vma);
 
 unreference:
 	drm_gem_object_unreference_unlocked(gem);
@@ -1853,7 +1873,7 @@ nouveau_gem_ioctl_unmap(struct drm_device *dev, void *data,
 
 	nvbo = nouveau_gem_object(gem);
 
-	vma = nouveau_bo_subvma_find(nvbo, cli->vm, req->delta, req->length);
+	vma = nouveau_bo_subvma_find(nvbo, cli->vm, req->offset);
 	if (!vma) {
 		ret = -ENOENT;
 		goto error;
