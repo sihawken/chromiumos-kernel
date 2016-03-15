@@ -36,6 +36,24 @@
     },
     {
       "key": {
+        "uuid": "578949a7_535ba45a",
+        "filename": "net/mac80211-4.2/debugfs_sta.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 304,
+      "author": {
+        "id": 1124994
+      },
+      "writtenOn": "2016-03-15T23:53:18Z",
+      "side": 1,
+      "message": "It can be a function. I don\u0027t see any issue.\nagreed that has a minor advantage of  reducing\n the code size.",
+      "parentUuid": "578949a7_889c1be1",
+      "revId": "75f86dfd949675fdac96ec1bddd25020f390eb46",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "578949a7_c8d70368",
         "filename": "net/mac80211-4.2/debugfs_sta.c",
         "patchSetId": 2
@@ -47,6 +65,24 @@
       "writtenOn": "2016-03-15T22:34:51Z",
       "side": 1,
       "message": "How do you know 4096 is ok?  Isn\u0027t this a function of the amount of MCS data in the table?  Could we make the function work correctly without a static-sized buffer?",
+      "revId": "75f86dfd949675fdac96ec1bddd25020f390eb46",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "578949a7_b34a3054",
+        "filename": "net/mac80211-4.2/debugfs_sta.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 311,
+      "author": {
+        "id": 1124994
+      },
+      "writtenOn": "2016-03-15T23:53:18Z",
+      "side": 1,
+      "message": "We could make it a macro calculating the total size from individual sizes of mcs. It is based on MCS data in the table and the table is sparsely filled not fully.",
+      "parentUuid": "578949a7_c8d70368",
       "revId": "75f86dfd949675fdac96ec1bddd25020f390eb46",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
