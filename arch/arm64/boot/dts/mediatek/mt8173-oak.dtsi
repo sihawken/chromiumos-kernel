@@ -327,7 +327,8 @@
 		status = "okay";
 		reg = <0x72>;
 		interrupt-parent = <&pio>;
-		interrupts = <36 IRQ_TYPE_LEVEL_HIGH>;	/* cable-det */
+		interrupts = <99 IRQ_TYPE_LEVEL_LOW>;   /* INTP */
+		cable-det-gpios = <&pio 36 GPIO_ACTIVE_HIGH>;
 		pd-gpios = <&pio 33 GPIO_ACTIVE_HIGH>;
 		reset-gpios = <&pio 83 GPIO_ACTIVE_HIGH>;
 		v10-gpios = <&pio 35 GPIO_ACTIVE_HIGH>;
