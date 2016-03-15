@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "578949a7_53ee44a9",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1113539
+      },
+      "writtenOn": "2016-03-15T23:58:02Z",
+      "side": 1,
+      "message": "This also fixes chrome-os-partner:51005. Will add it to this field part of next patchset.",
+      "revId": "b4a9f12ac655f62f1d3a5ecf20a8c7f794db53a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
