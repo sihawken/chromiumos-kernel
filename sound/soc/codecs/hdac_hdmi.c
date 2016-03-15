@@ -1503,7 +1503,22 @@ static void hdmi_codec_complete(struct device *dev)
 	struct hdac_hdmi_priv *hdmi = edev->private_data;
 	struct hdac_hdmi_pin *pin;
 	struct hdac_device *hdac = &edev->hdac;
+	struct hdac_bus *bus = hdac->bus;
 	unsigned long timeout;
+	int ret;
+
+	/*
+	 * If the S3 is aborted for some reason, there is chance of
+	 * controller not entering S3 and thus not resumed. So codec
+	 * power will not be ON in this case. Turn the codec ON.
+	 */
+	if (!bus->i915_power_refcount) {
+		ret = snd_hdac_display_power(bus, true);
+			if (ret < 0)
+				dev_err(bus->dev,
+					"Can't turn ON i915 display pwr, err: %d\n",
+					ret);
+	}
 
 	hdac_hdmi_skl_enable_all_pins(&edev->hdac);
 	hdac_hdmi_skl_enable_dp12(&edev->hdac);
