@@ -398,6 +398,10 @@ static int mt6397_regulator_probe(struct platform_device *pdev)
 				mt6397_regulators[i].desc.name);
 			return PTR_ERR(rdev);
 		}
+		rdev->constraints->valid_modes_mask |=
+			REGULATOR_MODE_FAST | REGULATOR_MODE_NORMAL;
+		rdev->constraints->valid_ops_mask |=
+			REGULATOR_CHANGE_MODE;
 	}
 
 	return 0;
