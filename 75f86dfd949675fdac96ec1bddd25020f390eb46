@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "578949a7_889c1be1",
+        "filename": "net/mac80211-4.2/debugfs_sta.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 304,
+      "author": {
+        "id": 1130604
+      },
+      "writtenOn": "2016-03-15T22:34:51Z",
+      "side": 1,
+      "message": "Why is this a #define?",
+      "revId": "75f86dfd949675fdac96ec1bddd25020f390eb46",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "578949a7_689fd7d5",
+        "filename": "net/mac80211-4.2/debugfs_sta.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 304,
+      "author": {
+        "id": 1130604
+      },
+      "writtenOn": "2016-03-15T22:34:51Z",
+      "side": 1,
+      "message": "Why is this a #define instead of a function?",
+      "revId": "75f86dfd949675fdac96ec1bddd25020f390eb46",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "578949a7_c8d70368",
+        "filename": "net/mac80211-4.2/debugfs_sta.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 311,
+      "author": {
+        "id": 1130604
+      },
+      "writtenOn": "2016-03-15T22:34:51Z",
+      "side": 1,
+      "message": "How do you know 4096 is ok?  Isn\u0027t this a function of the amount of MCS data in the table?  Could we make the function work correctly without a static-sized buffer?",
+      "revId": "75f86dfd949675fdac96ec1bddd25020f390eb46",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
