@@ -1393,6 +1393,9 @@ int dev_pm_opp_adjust_voltage(struct device *dev, unsigned long freq,
 	/* Is update really needed? */
 	if (opp->u_volt == u_volt)
 		goto unlock;
+
+	dev_err(dev, "adjust new_opp freq(%lu) old(%lu) new(%lu)\n", opp->rate, opp->u_volt, u_volt);
+
 	/* copy the old data over */
 	*new_opp = *opp;
 
