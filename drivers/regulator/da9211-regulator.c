@@ -337,6 +337,8 @@ static int da9211_regulator_init(struct da9211 *chip)
 	struct regulator_config config = { };
 	int i, ret;
 	unsigned int data;
+	struct regulation_constraints *c;
+	struct regulator_dev *rdev;
 
 	ret = regmap_read(chip->regmap, DA9211_REG_CONFIG_E, &data);
 	if (ret < 0) {
@@ -368,12 +370,18 @@ static int da9211_regulator_init(struct da9211 *chip)
 
 		chip->rdev[i] = devm_regulator_register(chip->dev,
 			&da9211_regulators[i], &config);
+		rdev = chip->rdev[i];
 		if (IS_ERR(chip->rdev[i])) {
 			dev_err(chip->dev,
 				"Failed to register DA9211 regulator\n");
 			return PTR_ERR(chip->rdev[i]);
 		}
-
+		/* Constrain board-specific capabilities according to what
+		 * this driver and the chip itself can actually do.
+		 */
+		c = rdev->constraints;
+		c->valid_modes_mask |= REGULATOR_MODE_NORMAL | REGULATOR_MODE_STANDBY | REGULATOR_MODE_FAST;
+		c->valid_ops_mask |= REGULATOR_CHANGE_MODE;
 		if (chip->chip_irq != 0) {
 			ret = regmap_update_bits(chip->regmap,
 				DA9211_REG_MASK_B, DA9211_M_OV_CURR_A << i, 0);
