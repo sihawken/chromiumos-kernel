@@ -68,6 +68,8 @@ struct nvkm_vma {
 	 * object is created.
 	 */
 	bool implicit;
+
+	bool unmap_pending;
 };
 
 struct nvkm_dirty_vma {
