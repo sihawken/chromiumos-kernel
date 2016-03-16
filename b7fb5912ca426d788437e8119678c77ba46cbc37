@@ -22,6 +22,30 @@
       "revId": "b7fb5912ca426d788437e8119678c77ba46cbc37",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1774317a_1e95b1b5",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2016-03-16T12:56:02Z",
+      "side": 1,
+      "message": "Ok, I see that this one is already in linus\u0027 mainline tree, so we can just do:\n\n(cherry picked from commit 1c29f25bf5d6c557017f619b638c619cbbf798c4)",
+      "parentUuid": "1774317a_9e5d41f5",
+      "range": {
+        "startLine": 49,
+        "startChar": 0,
+        "endLine": 49,
+        "endChar": 68
+      },
+      "revId": "b7fb5912ca426d788437e8119678c77ba46cbc37",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
