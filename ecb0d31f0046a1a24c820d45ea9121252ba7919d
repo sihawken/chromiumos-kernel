@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "1774317a_fe0ab501",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1129175
+      },
+      "writtenOn": "2016-03-16T11:22:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1774317a_7e6b05bf",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 18
+      },
+      "revId": "ecb0d31f0046a1a24c820d45ea9121252ba7919d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1774317a_be4f5d63",
         "filename": "/COMMIT_MSG",
         "patchSetId": 2
@@ -36,6 +60,30 @@
       "writtenOn": "2016-03-16T08:54:47Z",
       "side": 1,
       "message": "Which maintainer\u0027s tree and branch is these patches taken from?\n\nI do see them in linux-next, next-20160307, but it isn\u0027t clear to me from which maintainer\u0027s tree they were merged.",
+      "range": {
+        "startLine": 48,
+        "startChar": 27,
+        "endLine": 48,
+        "endChar": 67
+      },
+      "revId": "ecb0d31f0046a1a24c820d45ea9121252ba7919d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1774317a_be3bddb1",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1129175
+      },
+      "writtenOn": "2016-03-16T11:22:57Z",
+      "side": 1,
+      "message": "Done.\ntree: https://git.kernel.org/pub/scm/linux/kernel/git/tip/tip.git\nbranch: tip/master",
+      "parentUuid": "1774317a_be4f5d63",
       "range": {
         "startLine": 48,
         "startChar": 27,
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "1774317a_5e1ac94e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1129175
+      },
+      "writtenOn": "2016-03-16T11:22:57Z",
+      "side": 1,
+      "message": "We are missing these patches as followings from upstream.\neb7d78c9e7f6418932bd5fbee45eb46d5ab05002 devm_memremap_pages: fix vmem_altmap lifetime + alignment handling\n3565fce3a6597e91b8dee3e8e36ebf70f8b7ef9b mm, x86: get_user_pages() for dax mappings\n5c2c2587b13235bf8b5c9027589f22eff68bdf49 mm, dax, pmem: introduce {get|put}_dev_pagemap() for dax-gup\n4b94ffdc4163bae1ec73b6e977ffb7a7da3d06d3 x86, mm: introduce vmem_altmap to augment vmemmap_populate()\n9476df7d80dfc425b37bfecf1d89edf8ec81fcb6 mm: introduce find_dev_pagemap()\n34c0fd540e79fb49ef9ce864dae1058cca265780 mm, dax, pmem: introduce pfn_t\n264015f8a83fefc62c5125d761fbbadf924e520c Merge tag \u0027libnvdimm-for-4.4\u0027 of git://git.kernel.org/pub/scm/linux/kernel/git/nvdimm/nvdimm\n182475b7a2831abf7e6ca83b2aced0bef5dcdfd3 memremap: fix highmem support\n538ea4aa44737127ce2b5c8511c7349d2abdcf9c pmem, memremap: convert to numa aware allocations\n7eff93b7c99f5d0024aee677c6c92e32af22e1d2 devm_memremap_pages: use numa_mem_id\nb36f47617f6ce7c5e8e7c264b9d9ea0654d9f20a devm_memremap: convert to return ERR_PTR\nd741314fe8318c1af497b8cf04ea3976b9509eca devm_memunmap: use devres_release()\n41e94a851304f7acac840adec4004f8aeee53ad4 add devm_memremap_pages\n\nI try to cherrypick these patches, but getting more conflicts. I pick this one and resolve the conflicts since we only need memremap/memunmap for dma memory reservation with MEMREMAP_WC.",
+      "parentUuid": "1774317a_5e6e49d0",
+      "range": {
+        "startLine": 49,
+        "startChar": 17,
+        "endLine": 49,
+        "endChar": 51
+      },
+      "revId": "ecb0d31f0046a1a24c820d45ea9121252ba7919d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1774317a_3e718dad",
         "filename": "/COMMIT_MSG",
         "patchSetId": 2
@@ -82,6 +154,30 @@
       "writtenOn": "2016-03-16T08:54:47Z",
       "side": 1,
       "message": "this part is not needed.",
+      "range": {
+        "startLine": 50,
+        "startChar": 0,
+        "endLine": 52,
+        "endChar": 18
+      },
+      "revId": "ecb0d31f0046a1a24c820d45ea9121252ba7919d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1774317a_1e205183",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1129175
+      },
+      "writtenOn": "2016-03-16T11:22:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1774317a_3e718dad",
       "range": {
         "startLine": 50,
         "startChar": 0,
