@@ -16,6 +16,23 @@
       "revId": "b4a9f12ac655f62f1d3a5ecf20a8c7f794db53a6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "578949a7_aefe47c9",
+        "filename": "sound/soc/codecs/hdac_hdmi.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1521,
+      "author": {
+        "id": 1001880
+      },
+      "writtenOn": "2016-03-16T04:15:31Z",
+      "side": 1,
+      "message": "If we can turn on power here, why do we have to turn on power in the PCI device driver? Can it be moved to this driver and save the work?\n\nAlso, if we can perform this work here, why was the codec resume callback used before?",
+      "revId": "b4a9f12ac655f62f1d3a5ecf20a8c7f794db53a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
