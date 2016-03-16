@@ -46,7 +46,7 @@ void ath10k_update_peer_tx_stats(struct ath10k *ar,
 				 struct ath10k_per_peer_tx_stats *peer_stats)
 {
 	u8 pream, bw, mcs, nss, rate, pkts, gi;
-	int i, idx;
+	int i, idx, ht_idx;
 	struct ath10k_tx_stats *tx_stats;
 	bool legacy_rate;
 
@@ -90,18 +90,33 @@ void ath10k_update_peer_tx_stats(struct ath10k *ar,
 		} else {
 			bw = ATH10K_HW_BW(peer_stats->flags[i]);
 			nss = ATH10K_HW_NSS(peer_stats->ratecode[i]) - 1;
-			gi = 0; /*TODO needs to be updated from flags*/
 			mcs = ATH10K_HW_MCS_RATE(peer_stats->ratecode[i]);
 			idx = mcs * 8 + 8 * 10 * (nss);
 			idx += bw * 2 + gi;
 
-			if (nss > 2 || bw > 2 || mcs > 9) {
+			if (nss >= VHT_NSS_NUM || bw >= VHT_BW_NUM
+					|| mcs >= VHT_MCS_NUM)
 				continue;
-			}
+
+			if (pream == WMI_RATE_PREAMBLE_HT)
+				ht_idx = mcs + nss * 8;
+
 			if (ATH10K_HW_AMPDU(peer_stats->flags[i])) {
-				tx_stats->ampdu_bytes_mcs[mcs] +=
-					__le16_to_cpu(peer_stats->success_bytes[i]) +
-					__le16_to_cpu(peer_stats->retry_bytes[i]);
+				if (pream == WMI_RATE_PREAMBLE_HT) {
+					tx_stats->ampdu_bytes_ht[ht_idx] +=
+						__le16_to_cpu(peer_stats->success_bytes[i]) +
+						__le16_to_cpu(peer_stats->retry_bytes[i]);
+					tx_stats->ampdu_pkts_ht[ht_idx] +=
+						(peer_stats->success_pkts[i] +
+						 peer_stats->retry_pkts[i]);
+				} else {
+					tx_stats->ampdu_bytes_vht[mcs] +=
+						__le16_to_cpu(peer_stats->success_bytes[i]) +
+						__le16_to_cpu(peer_stats->retry_bytes[i]);
+					tx_stats->ampdu_pkts_vht[mcs] +=
+						(peer_stats->success_pkts[i] +
+						 peer_stats->retry_pkts[i]);
+				}
 				tx_stats->ampdu_bytes_bw[bw] +=
 					__le16_to_cpu(peer_stats->success_bytes[i]) +
 					__le16_to_cpu(peer_stats->retry_bytes[i]);
@@ -114,9 +129,6 @@ void ath10k_update_peer_tx_stats(struct ath10k *ar,
 				tx_stats->ampdu_bytes_rate_num[idx] +=
 					__le16_to_cpu(peer_stats->success_bytes[i]) +
 					__le16_to_cpu(peer_stats->retry_bytes[i]);
-				tx_stats->ampdu_pkts_mcs[mcs] +=
-						(peer_stats->success_pkts[i] +
-						 peer_stats->retry_pkts[i]);
 				tx_stats->ampdu_pkts_bw[bw] +=
 						(peer_stats->success_pkts[i] +
 						 peer_stats->retry_pkts[i]);
@@ -130,8 +142,49 @@ void ath10k_update_peer_tx_stats(struct ath10k *ar,
 						(peer_stats->success_pkts[i] +
 						 peer_stats->retry_pkts[i]);
 			}
-			tx_stats->succ_bytes_mcs[mcs] +=
-				__le16_to_cpu(peer_stats->success_bytes[i]);
+			if (pream == WMI_RATE_PREAMBLE_HT) {
+				tx_stats->succ_bytes_ht[ht_idx] +=
+					__le16_to_cpu(peer_stats->success_bytes[i]);
+				tx_stats->succ_pkts_ht[ht_idx] +=
+					(peer_stats->success_pkts[i]);
+				tx_stats->fail_bytes_ht[ht_idx] +=
+					__le16_to_cpu(peer_stats->failed_bytes[i]);
+				tx_stats->fail_pkts_ht[ht_idx] +=
+					(peer_stats->failed_pkts[i]);
+				tx_stats->retry_bytes_ht[ht_idx] +=
+					__le16_to_cpu(peer_stats->retry_bytes[i]);
+				tx_stats->retry_pkts_ht[ht_idx] +=
+					(peer_stats->retry_pkts[i]);
+				tx_stats->total_bytes_ht[ht_idx] +=
+					__le16_to_cpu(peer_stats->success_bytes[i]) +
+					__le16_to_cpu(peer_stats->failed_bytes[i]) +
+					__le16_to_cpu(peer_stats->retry_bytes[i]);
+				tx_stats->total_pkts_ht[ht_idx] +=
+					peer_stats->success_pkts[i] +
+					peer_stats->failed_pkts[i] +
+					peer_stats->retry_pkts[i];
+			} else {
+				tx_stats->succ_bytes_vht[mcs] +=
+					__le16_to_cpu(peer_stats->success_bytes[i]);
+				tx_stats->succ_pkts_vht[mcs] +=
+					(peer_stats->success_pkts[i]);
+				tx_stats->fail_bytes_vht[mcs] +=
+					__le16_to_cpu(peer_stats->failed_bytes[i]);
+				tx_stats->fail_pkts_vht[mcs] +=
+					(peer_stats->failed_pkts[i]);
+				tx_stats->retry_bytes_vht[mcs] +=
+					__le16_to_cpu(peer_stats->retry_bytes[i]);
+				tx_stats->retry_pkts_vht[mcs] +=
+					(peer_stats->retry_pkts[i]);
+				tx_stats->total_bytes_vht[mcs] +=
+					__le16_to_cpu(peer_stats->success_bytes[i]) +
+					__le16_to_cpu(peer_stats->failed_bytes[i]) +
+					__le16_to_cpu(peer_stats->retry_bytes[i]);
+				tx_stats->total_pkts_vht[mcs] +=
+					peer_stats->success_pkts[i] +
+					peer_stats->failed_pkts[i] +
+					peer_stats->retry_pkts[i];
+			}
 			tx_stats->succ_bytes_bw[bw] +=
 				__le16_to_cpu(peer_stats->success_bytes[i]);
 			tx_stats->succ_bytes_nss[nss] +=
@@ -140,8 +193,6 @@ void ath10k_update_peer_tx_stats(struct ath10k *ar,
 				__le16_to_cpu(peer_stats->success_bytes[i]);
 			tx_stats->succ_bytes_rate_num[idx] +=
 				__le16_to_cpu(peer_stats->success_bytes[i]);
-			tx_stats->succ_pkts_mcs[mcs] +=
-				(peer_stats->success_pkts[i]);
 			tx_stats->succ_pkts_bw[bw] +=
 				(peer_stats->success_pkts[i]);
 			tx_stats->succ_pkts_nss[nss] +=
@@ -150,8 +201,6 @@ void ath10k_update_peer_tx_stats(struct ath10k *ar,
 				(peer_stats->success_pkts[i]);
 			tx_stats->succ_pkts_rate_num[idx] +=
 				(peer_stats->success_pkts[i]);
-			tx_stats->fail_bytes_mcs[mcs] +=
-				__le16_to_cpu(peer_stats->failed_bytes[i]);
 			tx_stats->fail_bytes_bw[bw] +=
 				__le16_to_cpu(peer_stats->failed_bytes[i]);
 			tx_stats->fail_bytes_nss[nss] +=
@@ -160,8 +209,6 @@ void ath10k_update_peer_tx_stats(struct ath10k *ar,
 				__le16_to_cpu(peer_stats->failed_bytes[i]);
 			tx_stats->fail_bytes_rate_num[idx] +=
 				__le16_to_cpu(peer_stats->failed_bytes[i]);
-			tx_stats->fail_pkts_mcs[mcs] +=
-				(peer_stats->failed_pkts[i]);
 			tx_stats->fail_pkts_bw[bw] +=
 				(peer_stats->failed_pkts[i]);
 			tx_stats->fail_pkts_nss[nss] +=
@@ -170,8 +217,6 @@ void ath10k_update_peer_tx_stats(struct ath10k *ar,
 				(peer_stats->failed_pkts[i]);
 			tx_stats->fail_pkts_rate_num[idx] +=
 				(peer_stats->failed_pkts[i]);
-			tx_stats->retry_bytes_mcs[mcs] +=
-				__le16_to_cpu(peer_stats->retry_bytes[i]);
 			tx_stats->retry_bytes_bw[bw] +=
 				__le16_to_cpu(peer_stats->retry_bytes[i]);
 			tx_stats->retry_bytes_nss[nss] +=
@@ -180,8 +225,6 @@ void ath10k_update_peer_tx_stats(struct ath10k *ar,
 				__le16_to_cpu(peer_stats->retry_bytes[i]);
 			tx_stats->retry_bytes_rate_num[idx] +=
 				__le16_to_cpu(peer_stats->retry_bytes[i]);
-			tx_stats->retry_pkts_mcs[mcs] +=
-				(peer_stats->retry_pkts[i]);
 			tx_stats->retry_pkts_bw[bw] +=
 				(peer_stats->retry_pkts[i]);
 			tx_stats->retry_pkts_nss[nss] +=
@@ -190,10 +233,6 @@ void ath10k_update_peer_tx_stats(struct ath10k *ar,
 				(peer_stats->retry_pkts[i]);
 			tx_stats->retry_pkts_rate_num[idx] +=
 				(peer_stats->retry_pkts[i]);
-			tx_stats->total_bytes_mcs[mcs] +=
-				__le16_to_cpu(peer_stats->success_bytes[i]) +
-				__le16_to_cpu(peer_stats->failed_bytes[i]) +
-				__le16_to_cpu(peer_stats->retry_bytes[i]);
 			tx_stats->total_bytes_bw[bw] +=
 				__le16_to_cpu(peer_stats->success_bytes[i]) +
 				__le16_to_cpu(peer_stats->failed_bytes[i]) +
@@ -210,10 +249,6 @@ void ath10k_update_peer_tx_stats(struct ath10k *ar,
 				__le16_to_cpu(peer_stats->success_bytes[i]) +
 				__le16_to_cpu(peer_stats->failed_bytes[i]) +
 				__le16_to_cpu(peer_stats->retry_bytes[i]);
-			tx_stats->total_pkts_mcs[mcs] +=
-				peer_stats->success_pkts[i] +
-				peer_stats->failed_pkts[i] +
-				peer_stats->retry_pkts[i];
 			tx_stats->total_pkts_bw[bw] +=
 				(peer_stats->success_pkts[i] +
 				peer_stats->failed_pkts[i] +
@@ -232,12 +267,14 @@ void ath10k_update_peer_tx_stats(struct ath10k *ar,
 				peer_stats->retry_pkts[i]);
 		}
 	}
+
 	tx_stats->tx_duration += __le32_to_cpu(peer_stats->tx_duration);
 	spin_unlock_bh(&ar->data_lock);
 }
 
 void ath10k_sta_update_rx_duration(struct ath10k *ar, struct list_head *head)
-{	struct ieee80211_sta *sta;
+{
+	struct ieee80211_sta *sta;
 	struct ath10k_fw_stats_peer *peer;
 	struct ath10k_sta *arsta;
 
@@ -492,67 +529,54 @@ static const struct file_operations fops_rx_duration = {
 #define str(s) #s
 #define STATS_OUTPUT_FORMAT(name) 					\
 	do {								\
-	len += scnprintf(buf + len, size - len, "%s: \n", str(name));	\
-	len += scnprintf(buf + len, size - len, "MCS %s: ",		\
+	len += scnprintf(buf + len, size - len, "%s\n", str(name));	\
+	len += scnprintf(buf + len, size - len, " VHT MCS %s\n  ",	\
 		(strstr(str(name), "pkts")) ? "packets" : "bytes");	\
 	for (i = 0; i < VHT_MCS_NUM; i++)				\
-		len += scnprintf(buf + len, size - len, "%llu, ",	\
-				arsta->tx_stats.name## _mcs[i]);	\
+		len += scnprintf(buf + len, size - len, "%llu ",	\
+				arsta->tx_stats.name## _vht[i]);	\
+	len += scnprintf(buf + len, size - len, "\n");			\
+	len += scnprintf(buf + len, size - len, " HT MCS %s\n  ",	\
+		(strstr(str(name), "pkts")) ? "packets" : "bytes");	\
+	for (i = 0; i < HT_MCS_NUM; i++)				\
+		len += scnprintf(buf + len, size - len, "%llu ",	\
+				arsta->tx_stats.name## _ht[i]);		\
 	len += scnprintf(buf + len, size - len, "\n");			\
 	len += scnprintf(buf + len, size - len,				\
-			"BW %s:  20Mhz: %llu\t40Mhz: %llu\t80Mhz: %llu\t",\
-		(strstr(str(name), "pkts")) ? "packets" : "bytes",	\
+			" BW %s (20,40,80,160 MHz)\n  ",		\
+		(strstr(str(name), "pkts")) ? "packets" : "bytes");	\
+	len += scnprintf(buf + len, size - len, "%llu %llu %llu %llu\n",\
 			arsta->tx_stats.name## _bw[0],			\
 			arsta->tx_stats.name## _bw[1],			\
-			arsta->tx_stats.name## _bw[2]);			\
-	len += scnprintf(buf + len, size - len, "160Mhz: %llu\n",	\
+			arsta->tx_stats.name## _bw[2],			\
 			arsta->tx_stats.name## _bw[3]);			\
 	len += scnprintf(buf + len, size - len,				\
-			"NSS %s: 1x1: %llu\t2x2: %llu\t3x3: %llu\t",	\
-		(strstr(str(name), "pkts")) ? "packets" : "bytes",	\
+			" NSS %s (1x1,2x2,3x3,4x4)\n  ",		\
+		(strstr(str(name), "pkts")) ? "packets" : "bytes");	\
+	len += scnprintf(buf + len, size - len, "%llu %llu %llu %llu\n",\
 			arsta->tx_stats.name## _nss[0],			\
 			arsta->tx_stats.name## _nss[1],			\
-			arsta->tx_stats.name## _nss[2]);		\
-	len += scnprintf(buf + len, size - len, "4x4: %llu\n",		\
+			arsta->tx_stats.name## _nss[2],			\
 			arsta->tx_stats.name## _nss[3]);		\
-	len += scnprintf(buf + len, size - len, "GI %s:  LGI: %llu\t",	\
-		(strstr(str(name), "pkts")) ? "packets" : "bytes",	\
-			arsta->tx_stats.name## _gi[0]);			\
-	len += scnprintf(buf + len, size - len, "SGI: %llu\n",		\
-		arsta->tx_stats.name## _gi[1]);			\
-	len += scnprintf(buf + len, size - len, "legacy rate %s: ",	\
+	len += scnprintf(buf + len, size - len, " GI %s (LGI,SGI)\n  ",	\
 		(strstr(str(name), "pkts")) ? "packets" : "bytes");	\
-	len += scnprintf(buf + len, size - len,				\
-			"\t1Mbps: %llu\t2Mbps: %llu\t",			\
-			arsta->tx_stats.name## _legacy_rates[0],	\
-			arsta->tx_stats.name## _legacy_rates[1]);	\
-	len += scnprintf(buf + len, size - len,				\
-			"5.5Mbps: %llu\t11Mbps: %llu\n",		\
-			arsta->tx_stats.name## _legacy_rates[2],	\
-			arsta->tx_stats.name## _legacy_rates[3]);	\
-	len += scnprintf(buf + len, size - len,				\
-			"\t\t\t6Mbps: %llu\t9Mbps: %llu\t",		\
-			arsta->tx_stats.name## _legacy_rates[4],	\
-			arsta->tx_stats.name## _legacy_rates[5]);	\
-	len += scnprintf(buf + len, size - len,				\
-			"12Mbps: %llu\t18Mbps: %llu\n",			\
-			arsta->tx_stats.name## _legacy_rates[6],	\
-			arsta->tx_stats.name## _legacy_rates[7]);	\
-	len += scnprintf(buf + len, size - len,				\
-			"\t\t\t24Mbps: %llu\t36Mbps: %llu\t",		\
-			arsta->tx_stats.name## _legacy_rates[8],	\
-			arsta->tx_stats.name## _legacy_rates[9]);	\
-	len += scnprintf(buf + len, size - len,				\
-			"48Mbps: %llu\t54Mbps: %llu\n",			\
-			arsta->tx_stats.name## _legacy_rates[10],	\
-			arsta->tx_stats.name## _legacy_rates[11]);	\
-	len += scnprintf(buf + len, size - len, "Rate table %s :\n",	\
+	len += scnprintf(buf + len, size - len, "%llu %llu\n",		\
+			arsta->tx_stats.name## _gi[0],			\
+			arsta->tx_stats.name## _gi[1]);			\
+	len += scnprintf(buf + len, size - len, " legacy rate %s",	\
+			"(1,2 ... Mbps)\n  ",				\
+		(strstr(str(name), "pkts")) ? "packets" : "bytes");	\
+	for (i = 0; i < LEGACY_RATE_NUM; i++)				\
+		len += scnprintf(buf + len, size - len, "%llu ",	\
+			arsta->tx_stats.name## _legacy_rates[i]);	\
+	len += scnprintf(buf + len, size - len, "\n");			\
+	len += scnprintf(buf + len, size - len, " Rate table %s\n  ",	\
 		(strstr(str(name), "pkts")) ? "packets" : "bytes");	\
 	for (i = 0; i < VHT_RATE_NUM; i++) {				\
-		len += scnprintf(buf + len, size - len, "\t%llu",	\
+		len += scnprintf(buf + len, size - len, "%llu\t",	\
 			arsta->tx_stats.name## _rate_num[i]);		\
 		if (!((i + 1) % 8))					\
-			len += scnprintf(buf + len, size - len, "\n");	\
+			len += scnprintf(buf + len, size - len, "\n  ");\
 	}								\
 	len += scnprintf(buf + len, size - len, "\n");			\
 	} while (0)
@@ -564,7 +588,7 @@ static ssize_t ath10k_dbg_sta_dump_tx_stats(struct file *file,
 	struct ieee80211_sta *sta = file->private_data;
 	struct ath10k_sta *arsta = (struct ath10k_sta *)sta->drv_priv;
 	char *buf;
-	int len = 0, i, retval = 0, size = 16*1024;
+	int len = 0, i, retval = 0, size = 16 * 1024;
 
 	buf = kzalloc(size, GFP_KERNEL);
 	if (buf == NULL)
@@ -580,8 +604,7 @@ static ssize_t ath10k_dbg_sta_dump_tx_stats(struct file *file,
 	STATS_OUTPUT_FORMAT(retry_bytes);
 
 	len += scnprintf(buf + len, size - len,
-			 "\nTX duration:\t %llu usecs\n",
-			 arsta->tx_stats.tx_duration);
+			"\nTX duration:\t %llu usecs\n", arsta->tx_stats.tx_duration);
 
 	len += scnprintf(buf + len, size - len,
 			"BA fails:\t %llu\n", arsta->tx_stats.ba_fails);

@@ -4359,6 +4359,7 @@ enum wmi_rate_preamble {
 
 #define LEGACY_RATE_NUM	12
 #define VHT_MCS_NUM	10
+#define HT_MCS_NUM	32
 #define VHT_BW_NUM	4
 #define VHT_NSS_NUM	4
 #define VHT_GI_NUM	2
