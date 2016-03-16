@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1774317a_9e5d41f5",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2016-03-16T12:21:36Z",
+      "side": 1,
+      "message": "Like this:\n\n(cherry picked from commit 1c29f25bf5d6c557017f619b638c619cbbf798c4\n https://git.kernel.org/pub/scm/linux/kernel/git/tip/tip.git tip/master)\n\n\nAre all of the patches in this series from this same repo \u0026 branch?",
+      "range": {
+        "startLine": 49,
+        "startChar": 0,
+        "endLine": 49,
+        "endChar": 68
+      },
+      "revId": "b7fb5912ca426d788437e8119678c77ba46cbc37",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
