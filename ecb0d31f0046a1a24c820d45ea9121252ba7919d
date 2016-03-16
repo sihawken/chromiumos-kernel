@@ -143,6 +143,30 @@
     },
     {
       "key": {
+        "uuid": "1774317a_7e3225d1",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2016-03-16T12:21:36Z",
+      "side": 1,
+      "message": "So, this is detail we would want to see in the [ ].\n\nIt will be more readable if you just use the short hash, like from git log --oneline.",
+      "parentUuid": "1774317a_5e1ac94e",
+      "range": {
+        "startLine": 49,
+        "startChar": 17,
+        "endLine": 49,
+        "endChar": 51
+      },
+      "revId": "ecb0d31f0046a1a24c820d45ea9121252ba7919d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1774317a_3e718dad",
         "filename": "/COMMIT_MSG",
         "patchSetId": 2
