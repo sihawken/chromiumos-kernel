@@ -2131,6 +2131,10 @@ void ath10k_process_tx_stats(struct ath10k *ar, u8 *data)
 	u16 log_type = __le16_to_cpu(pl_hdr->log_type);
 	struct ath10k_peer *peer;
 	struct ath10k_per_peer_tx_stats *p_tx_stats = &ar->peer_tx_stats;
+	struct ieee80211_sta *sta;
+	struct ath10k_sta *arsta;
+	u32 peer_id;
+	u8 peer_mac[ETH_ALEN];
 
 	if (log_type != ATH10K_SMART_ANT_PKTLOG_TYPE_TXCTL &&
 	    log_type != ATH10K_SMART_ANT_PKTLOG_TYPE_TXSTATS)
@@ -2139,43 +2143,36 @@ void ath10k_process_tx_stats(struct ath10k *ar, u8 *data)
 	if (log_type == ATH10K_SMART_ANT_PKTLOG_TYPE_TXSTATS) {
 		memcpy(p_tx_stats, (pl_hdr->payload) +
 			ATH10K_TX_STATS_OFFSET, sizeof(*p_tx_stats));
+		peer_id = p_tx_stats->peer_id;
 	} else {
-		struct ieee80211_sta *sta;
-		struct ath10k_sta *arsta;
 		u32 *tx_ctrl_desc;
-		u32 peer_id;
-		u32 ftype;
-		u8 peer_mac[ETH_ALEN];
-
 		tx_ctrl_desc = (u32 *)pl_hdr->payload;
 
 		peer_id = __le32_to_cpu(tx_ctrl_desc[ATH10K_TXC_PEERID]);
-		ftype = TXCS_MS(tx_ctrl_desc, ATH10K_TXC_FTYPE);
-
-		if (ftype != ATH10K_FTYPE_DATA)
-			return;
-
-		spin_lock_bh(&ar->data_lock);
-		peer = ath10k_peer_find_by_id(ar, peer_id);
-		if (!peer) {
-			spin_unlock_bh(&ar->data_lock);
-			return;
-		}
-		ether_addr_copy(peer_mac, peer->addr);
-		spin_unlock_bh(&ar->data_lock);
-
-		rcu_read_lock();
-		sta = ieee80211_find_sta_by_ifaddr(ar->hw, peer_mac, NULL);
-		if (!sta) {
-			rcu_read_unlock();
-			ath10k_dbg(ar, ATH10K_DBG_HTT,
-				   "Sta entry for %pM not found\n", peer_mac);
-			return;
-		}
-		arsta = (struct ath10k_sta *)sta->drv_priv;
-		ath10k_update_peer_tx_stats(ar, arsta, p_tx_stats);
-		rcu_read_unlock();
 	}
+	if (!p_tx_stats->tx_ppdu_cnt)
+		return;
+
+	spin_lock_bh(&ar->data_lock);
+	peer = ath10k_peer_find_by_id(ar, peer_id);
+	if (!peer) {
+		spin_unlock_bh(&ar->data_lock);
+		return;
+	}
+	ether_addr_copy(peer_mac, peer->addr);
+	spin_unlock_bh(&ar->data_lock);
+
+	rcu_read_lock();
+	sta = ieee80211_find_sta_by_ifaddr(ar->hw, peer_mac, NULL);
+	if (!sta) {
+		rcu_read_unlock();
+		ath10k_dbg(ar, ATH10K_DBG_HTT,
+			   "Sta entry for %pM not found\n", peer_mac);
+		return;
+	}
+	arsta = (struct ath10k_sta *)sta->drv_priv;
+	ath10k_update_peer_tx_stats(ar, arsta, p_tx_stats);
+	rcu_read_unlock();
 }
 
 void ath10k_htt_t2h_msg_handler(struct ath10k *ar, struct sk_buff *skb)
