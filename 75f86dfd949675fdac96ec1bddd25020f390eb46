@@ -54,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "1774317a_1e185196",
+        "filename": "net/mac80211-4.2/debugfs_sta.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 304,
+      "author": {
+        "id": 1144454
+      },
+      "writtenOn": "2016-03-16T07:33:41Z",
+      "side": 1,
+      "message": "Hi Paul,\n\ni will upload a new change removing this, but any way if you look into mac80211 debugfs the format specifiers are defined within a function and undefined later, for uniformity sake its better to follow the same, kindly check\nhttp://lxr.free-electrons.com/source/net/mac80211/debugfs_sta.c\nand there is no point in adding new functions for each new format specifiers. ..\n\nregards\nshafi",
+      "parentUuid": "578949a7_689fd7d5",
+      "revId": "75f86dfd949675fdac96ec1bddd25020f390eb46",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "578949a7_c8d70368",
         "filename": "net/mac80211-4.2/debugfs_sta.c",
         "patchSetId": 2
@@ -101,6 +119,24 @@
       "side": 1,
       "message": "macro cane explicitly compute the total size required statically \n  by  doing the math\n#define BUF_SIZE (IEEE80211_VHT_MCS_NUM * size of (VHT mcs entry)) + IEEE80211_HT_MCS_NUM * sizeof(MCS entry) + ....etc",
       "parentUuid": "578949a7_b34a3054",
+      "revId": "75f86dfd949675fdac96ec1bddd25020f390eb46",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1774317a_9eae2164",
+        "filename": "net/mac80211-4.2/debugfs_sta.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 311,
+      "author": {
+        "id": 1144454
+      },
+      "writtenOn": "2016-03-16T07:33:41Z",
+      "side": 1,
+      "message": "i think 4096 (4 *1024) is good enough, and as Srini told based on long run tests the buffer size varies and we cannot determine it at the start ??.. its like the buffer size is RATE_TABLE_NUM * 8 bytes (u64)\n320 * 8 \u003d 2560\n\nbut this increases when the rate table gets populated ..IMHO 4096 should be fine (more than sufficient).. test results (by putting a printf at the end indicates a value of around  ~ 3100 is ok, but better to have sufficient space for long run tests), thoughts ? i do agree we can have a macro",
+      "parentUuid": "578949a7_c8d70368",
       "revId": "75f86dfd949675fdac96ec1bddd25020f390eb46",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
