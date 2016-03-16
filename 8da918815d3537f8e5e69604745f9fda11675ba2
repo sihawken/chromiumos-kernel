@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "1774317a_3e3eed6e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 9
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2016-03-16T14:25:04Z",
+      "side": 1,
+      "message": "only need one of these...",
+      "range": {
+        "startLine": 42,
+        "startChar": 0,
+        "endLine": 42,
+        "endChar": 52
+      },
+      "revId": "8da918815d3537f8e5e69604745f9fda11675ba2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1774317a_7e9ce5df",
         "filename": "/COMMIT_MSG",
         "patchSetId": 9
