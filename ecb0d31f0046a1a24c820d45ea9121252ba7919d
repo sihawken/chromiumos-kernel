@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1774317a_7e6b05bf",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2016-03-16T08:54:47Z",
+      "side": 1,
+      "message": "Just BACKPORT:  (no UPSTREAM:)",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 18
+      },
+      "revId": "ecb0d31f0046a1a24c820d45ea9121252ba7919d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1774317a_be4f5d63",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2016-03-16T08:54:47Z",
+      "side": 1,
+      "message": "Which maintainer\u0027s tree and branch is these patches taken from?\n\nI do see them in linux-next, next-20160307, but it isn\u0027t clear to me from which maintainer\u0027s tree they were merged.",
+      "range": {
+        "startLine": 48,
+        "startChar": 27,
+        "endLine": 48,
+        "endChar": 67
+      },
+      "revId": "ecb0d31f0046a1a24c820d45ea9121252ba7919d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1774317a_5e6e49d0",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2016-03-16T08:54:47Z",
+      "side": 1,
+      "message": "What patch is causing the conflict?  Are we missing something from upstream, or do we have extra CHROMIUM patches?",
+      "range": {
+        "startLine": 49,
+        "startChar": 17,
+        "endLine": 49,
+        "endChar": 51
+      },
+      "revId": "ecb0d31f0046a1a24c820d45ea9121252ba7919d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1774317a_3e718dad",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2016-03-16T08:54:47Z",
+      "side": 1,
+      "message": "this part is not needed.",
+      "range": {
+        "startLine": 50,
+        "startChar": 0,
+        "endLine": 52,
+        "endChar": 18
+      },
+      "revId": "ecb0d31f0046a1a24c820d45ea9121252ba7919d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
