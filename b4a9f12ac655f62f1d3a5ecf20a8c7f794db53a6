@@ -51,6 +51,24 @@
       "revId": "b4a9f12ac655f62f1d3a5ecf20a8c7f794db53a6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1774317a_beebddcb",
+        "filename": "sound/soc/codecs/hdac_hdmi.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1521,
+      "author": {
+        "id": 1142954
+      },
+      "writtenOn": "2016-03-16T05:35:12Z",
+      "side": 1,
+      "message": "On the first question, the controller sequencing requires the codec power to be active before the controller initialization for proper enumeration of codec. Otherwise for this special case it is required to keep the codec ON since the skl_resume didn\u0027t happen to put codec power to ON.\n\nCan you please elaborate more on the second comment?",
+      "parentUuid": "578949a7_aefe47c9",
+      "revId": "b4a9f12ac655f62f1d3a5ecf20a8c7f794db53a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
