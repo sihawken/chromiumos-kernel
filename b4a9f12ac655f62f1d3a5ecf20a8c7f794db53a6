@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "1774317a_db7b4b00",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1127987
+      },
+      "writtenOn": "2016-03-16T04:18:54Z",
+      "side": 1,
+      "message": "This is fix for the ELD issue and not FW error 21.\nso 51020 is not the right bug.\nPlease correct in next patch set",
+      "parentUuid": "578949a7_53ee44a9",
+      "revId": "b4a9f12ac655f62f1d3a5ecf20a8c7f794db53a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "578949a7_aefe47c9",
         "filename": "sound/soc/codecs/hdac_hdmi.c",
         "patchSetId": 1
