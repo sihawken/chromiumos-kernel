@@ -157,6 +157,7 @@ static int ec_i2c_construct_message(u8 *buf, const struct i2c_msg i2c_msgs[],
 		   num * sizeof(struct ec_params_i2c_passthru_msg);
 
 	params = (struct ec_params_i2c_passthru *)buf;
+//	pr_info("%s: num %d bus num %d\n", __func__, num, bus_num);
 	params->port = bus_num;
 	params->num_msgs = num;
 	for (i = 0; i < num; i++) {
@@ -345,6 +346,8 @@ static int ec_i2c_probe(struct platform_device *pdev)
 	u32 remote_bus;
 	int err;
 
+//	WARN_ON(1);
+
 	if (!ec->cmd_xfer) {
 		dev_err(dev, "Missing sendrecv\n");
 		return -EINVAL;
@@ -354,11 +357,14 @@ static int ec_i2c_probe(struct platform_device *pdev)
 	if (bus == NULL)
 		return -ENOMEM;
 
+	pr_info("%s: pdev %p node %p\n", __func__, pdev, pdev->dev.of_node);
+
 	err = of_property_read_u32(np, "google,remote-bus", &remote_bus);
 	if (err) {
 		dev_err(dev, "Couldn't read remote-bus property\n");
 		return err;
 	}
+	pr_info("%s: %p bus num %d\n", __func__, np, remote_bus);
 	bus->remote_bus = remote_bus;
 
 	bus->ec = ec;
