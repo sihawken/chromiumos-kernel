@@ -86,6 +86,24 @@
       "revId": "75f86dfd949675fdac96ec1bddd25020f390eb46",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "578949a7_130bdc07",
+        "filename": "net/mac80211-4.2/debugfs_sta.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 311,
+      "author": {
+        "id": 1124994
+      },
+      "writtenOn": "2016-03-16T00:02:26Z",
+      "side": 1,
+      "message": "macro cane explicitly compute the total size required statically \n  by  doing the math\n#define BUF_SIZE (IEEE80211_VHT_MCS_NUM * size of (VHT mcs entry)) + IEEE80211_HT_MCS_NUM * sizeof(MCS entry) + ....etc",
+      "parentUuid": "578949a7_b34a3054",
+      "revId": "75f86dfd949675fdac96ec1bddd25020f390eb46",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
