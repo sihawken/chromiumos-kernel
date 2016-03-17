@@ -301,10 +301,9 @@ STA_OPS(ht_capa);
 static ssize_t sta_rx_stats_read(struct file *file, char __user *userbuf,
 				 size_t count, loff_t *ppos)
 {
-#define PRINT_LINE_TAB(n,max) \
+#define RX_STATS_FMT(str) \
 	do { \
-		if (((i + 1) % n == 0) && (i != (max-1))) \
-			len += scnprintf(buf + len, size - len, "\n\t\t"); \
+		len += scnprintf(buf + len, size - len, "\n %s\n  ", str); \
 	} while (0)
 	int retval = 0, len = 0;
 	char *buf;
@@ -312,13 +311,7 @@ static ssize_t sta_rx_stats_read(struct file *file, char __user *userbuf,
 	struct sta_info *sta = file->private_data;
 	struct ieee80211_local *local = sta->local;
 	int i;
-	char *bw_str[IEEE80211_BW_NUM] = {"20", "40", "80", "160"};
-	char *nss_str[IEEE80211_NSS_NUM] = {"1x1", "2x2", "3x3", "4x4"};
-	char *gi_str[IEEE80211_GI_NUM] = {"LGI", "SGI"};
-	char *legacy_str[IEEE80211_LEGACY_RATE_NUM] = {"1", "2", "5.5",
-						       "11", "6", "9",
-						       "12", "18", "24",
-						       "36", "48", "54"};
+
 	if (!local->rx_stats_enabled)
 		return -ENOTSUPP;
 
@@ -326,101 +319,90 @@ static ssize_t sta_rx_stats_read(struct file *file, char __user *userbuf,
 	if (!buf)
 		return -ENOMEM;
 
-	len += scnprintf(buf + len, size - len, "rx_succ_pkts:\n");
-	len += scnprintf(buf + len, size - len, "VHT MCS packets: ");
-	for (i = 0; i < IEEE80211_VHT_MCS_NUM; i++) {
-		len += scnprintf(buf + len, size - len, "MCS %d: %llu, ",
-				 i, sta->rx_vht_pkt[i]);
-		PRINT_LINE_TAB(5, IEEE80211_VHT_MCS_NUM);
-	}
+	len += scnprintf(buf + len, size - len, "rx_succ_pkts");
+	RX_STATS_FMT("VHT MCS packets");
+	for (i = 0; i < IEEE80211_VHT_MCS_NUM; i++)
+		len += scnprintf(buf + len, size - len, "%llu ",
+				 sta->rx_vht_pkt[i]);
 
-	len += scnprintf(buf + len, size - len, "\nHT MCS packets: ");
-	for (i = 0; i < IEEE80211_HT_MCS_NUM; i++) {
-		len += scnprintf(buf + len, size - len, "MCS %d: %llu, ",
-				 i, sta->rx_ht_pkt[i]);
-		PRINT_LINE_TAB(5, IEEE80211_HT_MCS_NUM);
-	}
+	RX_STATS_FMT("HT MCS packets");
+	for (i = 0; i < IEEE80211_HT_MCS_NUM; i++)
+		len += scnprintf(buf + len, size - len, "%llu ",
+				 sta->rx_ht_pkt[i]);
 
-	len += scnprintf(buf + len, size - len, "\nBW packets: ");
+	RX_STATS_FMT("BW packets (20, 40, 80, 160)");
 	for (i = 0; i < IEEE80211_BW_NUM; i++)
-		len += scnprintf(buf + len, size - len, "\t%sMhz: %llu",
-				 bw_str[i], sta->rx_bw_pkt[i]);
+		len += scnprintf(buf + len, size - len, "%llu ",
+				 sta->rx_bw_pkt[i]);
 
-	len += scnprintf(buf + len, size - len, "\nNSS packets: ");
+	RX_STATS_FMT("NSS packets (1x1, 2x2, 3x3, 4x4)");
 	for (i = 0; i < IEEE80211_NSS_NUM; i++)
-		len += scnprintf(buf + len, size - len, "\t%s: %llu",
-				 nss_str[i], sta->rx_nss_pkt[i]);
+		len += scnprintf(buf + len, size - len, "%llu ",
+				 sta->rx_nss_pkt[i]);
 
-	len += scnprintf(buf + len, size - len, "\nGI packets: ");
+	RX_STATS_FMT("GI packets (LGI, SGI)");
 	for (i = 0; i < IEEE80211_GI_NUM; i++)
-		len += scnprintf(buf + len, size - len, "\t%s: %llu",
-				 gi_str[i], sta->rx_gi_pkt[i]);
+		len += scnprintf(buf + len, size - len, "%llu ",
+				 sta->rx_gi_pkt[i]);
 
-	len += scnprintf(buf + len, size - len, "\nlegacy rate packets: ");
-	for (i = 0; i < IEEE80211_LEGACY_RATE_NUM; i++) {
-		len += scnprintf(buf + len, size - len, "\t%sMbps: %llu",
-				 legacy_str[i], sta->rx_legacy_pkt[i]);
-		PRINT_LINE_TAB(4, IEEE80211_LEGACY_RATE_NUM);
-	}
+	RX_STATS_FMT("legacy rate packets (1, 2 ... Mbps)");
+	for (i = 0; i < IEEE80211_LEGACY_RATE_NUM; i++)
+		len += scnprintf(buf + len, size - len, "%llu ",
+				 sta->rx_legacy_pkt[i]);
 
-	len += scnprintf(buf + len, size - len, "\nRate table packets:  ");
+	RX_STATS_FMT("Rate table packets");
 	for (i = 0; i < IEEE80211_RATE_TABLE_NUM; i++) {
-		len += scnprintf(buf + len, size - len, "\t%llu",
+		len += scnprintf(buf + len, size - len, "%llu ",
 				 sta->rx_rate_pkt[i]);
-		PRINT_LINE_TAB(8, IEEE80211_RATE_TABLE_NUM);
+		if ((i + 1) % 8 == 0)
+			len += scnprintf(buf + len, size - len, "\n  ");
 	}
 
-	len += scnprintf(buf + len, size - len, "\n\nrx_succ_bytes: ");
-	len += scnprintf(buf + len, size - len, "\nVHT MCS bytes: ");
-	for (i = 0; i < IEEE80211_VHT_MCS_NUM; i++) {
-		len += scnprintf(buf + len, size - len, "MCS %d: %llu, ",
-				 i, sta->rx_vht_byte[i]);
-		PRINT_LINE_TAB(5, IEEE80211_VHT_MCS_NUM);
-	}
+	len += scnprintf(buf + len, size - len, "\nrx_succ_bytes");
+	RX_STATS_FMT("VHT MCS bytes");
+	for (i = 0; i < IEEE80211_VHT_MCS_NUM; i++)
+		len += scnprintf(buf + len, size - len, "%llu ",
+				 sta->rx_vht_byte[i]);
 
-	len += scnprintf(buf + len, size - len, "\nHT MCS bytes: ");
-	for (i = 0; i < IEEE80211_HT_MCS_NUM; i++) {
-		len += scnprintf(buf + len, size - len, "MCS %d: %llu, ",
-				 i, sta->rx_ht_byte[i]);
-		PRINT_LINE_TAB(5, IEEE80211_HT_MCS_NUM);
-	}
+	RX_STATS_FMT("HT MCS bytes");
+	for (i = 0; i < IEEE80211_HT_MCS_NUM; i++)
+		len += scnprintf(buf + len, size - len, "%llu ",
+				 sta->rx_ht_byte[i]);
 
-	len += scnprintf(buf + len, size - len, "\nNSS bytes: ");
+	RX_STATS_FMT("NSS bytes (1x1, 2x2, 3x3, 4x4)");
 	for (i = 0; i < IEEE80211_NSS_NUM; i++)
-		len += scnprintf(buf + len, size - len, "\t%s: %llu",
-				 nss_str[i], sta->rx_nss_byte[i]);
+		len += scnprintf(buf + len, size - len, "%llu ",
+				 sta->rx_nss_byte[i]);
 
-	len += scnprintf(buf + len, size - len, "\nBW bytes: ");
+	RX_STATS_FMT("BW bytes (20, 40, 80, 160)");
 	for (i = 0; i < IEEE80211_BW_NUM; i++)
-		len += scnprintf(buf + len, size - len, "\t%sMhz: %llu",
-				 bw_str[i], sta->rx_bw_byte[i]);
+		len += scnprintf(buf + len, size - len, "%llu ",
+				 sta->rx_bw_byte[i]);
 
-	len += scnprintf(buf + len, size - len, "\nGI bytes: ");
+	RX_STATS_FMT("GI bytes (LGI, SGI)");
 	for (i = 0; i < IEEE80211_GI_NUM; i++)
-		len += scnprintf(buf + len, size - len, "\t%s: %llu",
-				 gi_str[i], sta->rx_gi_byte[i]);
+		len += scnprintf(buf + len, size - len, "%llu ",
+				 sta->rx_gi_byte[i]);
 
-	len += scnprintf(buf + len, size - len, "\nlegacy rate bytes: ");
-	for (i = 0; i < IEEE80211_LEGACY_RATE_NUM; i++) {
-		len += scnprintf(buf + len, size - len, "\t%sMbps: %llu",
-				 legacy_str[i], sta->rx_legacy_byte[i]);
-		PRINT_LINE_TAB(4, IEEE80211_LEGACY_RATE_NUM);
-	}
+	RX_STATS_FMT("legacy rate bytes (1, 2 ... Mbps)");
+	for (i = 0; i < IEEE80211_LEGACY_RATE_NUM; i++)
+		len += scnprintf(buf + len, size - len, "%llu ",
+				 sta->rx_legacy_byte[i]);
 
-	len += scnprintf(buf + len, size - len, "\nRate table bytes:  ");
+	RX_STATS_FMT("Rate table bytes");
 	for (i = 0; i < IEEE80211_RATE_TABLE_NUM; i++) {
-		len += scnprintf(buf + len, size - len, "\t%llu",
+		len += scnprintf(buf + len, size - len, "%llu ",
 				 sta->rx_rate_byte[i]);
-		PRINT_LINE_TAB(8, IEEE80211_RATE_TABLE_NUM);
+		if ((i + 1) % 8 == 0)
+			len += scnprintf(buf + len, size - len, "\n  ");
 	}
-	len += scnprintf(buf + len, size - len, "\n");
 
 	if (len > size)
 		len = size;
 	retval = simple_read_from_buffer(userbuf, count, ppos, buf, len);
 	kfree(buf);
 
-#undef PRINT_LINE_TAB
+#undef RX_STATS_FMT
 	return retval;
 }
 STA_OPS(rx_stats);
