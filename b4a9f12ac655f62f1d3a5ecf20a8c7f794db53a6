@@ -123,6 +123,24 @@
       "revId": "b4a9f12ac655f62f1d3a5ecf20a8c7f794db53a6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "dc0f1e77_09640dc3",
+        "filename": "sound/soc/codecs/hdac_hdmi.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1521,
+      "author": {
+        "id": 1001880
+      },
+      "writtenOn": "2016-03-17T23:10:58Z",
+      "side": 1,
+      "message": "Where is the codec enumerated in the controller resume? Are you referring to skl_init_chip?",
+      "parentUuid": "bcfeea6d_b218c096",
+      "revId": "b4a9f12ac655f62f1d3a5ecf20a8c7f794db53a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
