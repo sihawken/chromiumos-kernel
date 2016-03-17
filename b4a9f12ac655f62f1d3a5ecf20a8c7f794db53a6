@@ -87,6 +87,24 @@
       "revId": "b4a9f12ac655f62f1d3a5ecf20a8c7f794db53a6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "dc471e66_a6472847",
+        "filename": "sound/soc/codecs/hdac_hdmi.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1521,
+      "author": {
+        "id": 1001880
+      },
+      "writtenOn": "2016-03-17T04:22:40Z",
+      "side": 1,
+      "message": "Before this set of changes, the resume callback in struct snd_soc_codec_driver was used instead of this dev_pm_ops callback. Was there a reason for that? Is there some sequencing that has to be maintained on resume?",
+      "parentUuid": "1774317a_beebddcb",
+      "revId": "b4a9f12ac655f62f1d3a5ecf20a8c7f794db53a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
