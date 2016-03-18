@@ -1,0 +1,89 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5c808e13_a7ab4ae6",
+        "filename": "drivers/gpu/drm/mediatek/mtk_drm_crtc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 321,
+      "author": {
+        "id": 1138144
+      },
+      "writtenOn": "2016-03-18T11:42:38Z",
+      "side": 0,
+      "message": "Once DUT resume, mtk_crtc_ddp_hw_init() was called.\nddp_cmdq_cb() will be called, after CMDQ finish its work.\nmtk_crtc-\u003eold_fb \u003d (x+1)_buf【BE FREED!!!】\nmtk_crtc-\u003enew_fb \u003d NULL\n\nBut the AP do not remove (x+1)_buf from fb list.\nOnce the getresource() access the freed fb, the crash will occur.",
+      "revId": "8406df52a4e973f0283cb772a681af1bf420cb8b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5c808e13_27c03a9b",
+        "filename": "drivers/gpu/drm/mediatek/mtk_drm_crtc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 444,
+      "author": {
+        "id": 1138144
+      },
+      "writtenOn": "2016-03-18T11:42:38Z",
+      "side": 0,
+      "message": "【START Here】\nAssume the buffer status after suspend:\nmtk_crtc-\u003eold_fb \u003d (x-1)_buf【on screen】\nmtk_crtc-\u003enew_fb \u003d (x)_buf",
+      "revId": "8406df52a4e973f0283cb772a681af1bf420cb8b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5c808e13_47b52e44",
+        "filename": "drivers/gpu/drm/mediatek/mtk_drm_crtc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 466,
+      "author": {
+        "id": 1138144
+      },
+      "writtenOn": "2016-03-18T11:42:38Z",
+      "side": 0,
+      "message": "mtk_crtc-\u003eold_fb \u003d NULL\nmtk_crtc-\u003enew_fb \u003d (x)_buf【on screen】",
+      "revId": "8406df52a4e973f0283cb772a681af1bf420cb8b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5c808e13_67ba3235",
+        "filename": "drivers/gpu/drm/mediatek/mtk_drm_crtc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 470,
+      "author": {
+        "id": 1138144
+      },
+      "writtenOn": "2016-03-18T11:42:38Z",
+      "side": 0,
+      "message": "mtk_crtc-\u003eold_fb \u003d NULL\nmtk_crtc-\u003enew_fb \u003d (x+1)_buf【on screen】",
+      "revId": "8406df52a4e973f0283cb772a681af1bf420cb8b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5c808e13_87ae46f7",
+        "filename": "drivers/gpu/drm/mediatek/mtk_drm_crtc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 477,
+      "author": {
+        "id": 1138144
+      },
+      "writtenOn": "2016-03-18T11:42:38Z",
+      "side": 0,
+      "message": "The AP call mtk_drm_crtc_atomic_flush again, after mtk_drm_crtc_disable()\nmtk_crtc-\u003eold_fb \u003d (x+1)_buf【on screen】\nmtk_crtc-\u003enew_fb \u003d NULL",
+      "revId": "8406df52a4e973f0283cb772a681af1bf420cb8b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

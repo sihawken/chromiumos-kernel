@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5c808e13_673b1280",
+        "filename": "drivers/gpu/drm/mediatek/mtk_drm_crtc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 322,
+      "author": {
+        "id": 1138144
+      },
+      "writtenOn": "2016-03-18T11:42:38Z",
+      "side": 1,
+      "message": "Once DUT resume, mtk_crtc_ddp_hw_init() was called.\nddp_cmdq_cb() will be called, after CMDQ finish its work.\nmtk_crtc-\u003eonscreen_fb \u003d (x)_buf\nmtk_crtc-\u003enouse_fb \u003d NULL\nmtk_crtc-\u003enext_fb \u003d NULL",
+      "revId": "c1cd9fdc674f853288b5e1b8e498c727f2b35b0f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5c808e13_c7a83eec",
+        "filename": "drivers/gpu/drm/mediatek/mtk_drm_crtc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 447,
+      "author": {
+        "id": 1138144
+      },
+      "writtenOn": "2016-03-18T11:42:38Z",
+      "side": 1,
+      "message": "【START Here】\nIf we have three temporary buffers, we can make sure that the buffer has been already used.\nWe assume the buffer status in mtk_drm_crtc.c mtk_drm_crtc_disable() after suspend:\nmtk_crtc-\u003eonscreen_fb \u003d (x-1)_buf\nmtk_crtc-\u003enouse_fb \u003d (x-2)_buf\nmtk_crtc-\u003enext_fb \u003d (x)_buf",
+      "revId": "c1cd9fdc674f853288b5e1b8e498c727f2b35b0f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5c808e13_27311aa2",
+        "filename": "drivers/gpu/drm/mediatek/mtk_drm_crtc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 469,
+      "author": {
+        "id": 1138144
+      },
+      "writtenOn": "2016-03-18T11:42:38Z",
+      "side": 1,
+      "message": "mtk_crtc-\u003eonscreen_fb \u003d (x)_buf\nmtk_crtc-\u003enouse_fb \u003d (x-1)_buf\nmtk_crtc-\u003enext_fb \u003d NULL",
+      "revId": "c1cd9fdc674f853288b5e1b8e498c727f2b35b0f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5c808e13_47360e9b",
+        "filename": "drivers/gpu/drm/mediatek/mtk_drm_crtc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 475,
+      "author": {
+        "id": 1138144
+      },
+      "writtenOn": "2016-03-18T11:42:38Z",
+      "side": 1,
+      "message": "The AP call mtk_drm_crtc_atomic_flush again, after mtk_drm_crtc_disable()\nmtk_crtc-\u003eonscreen_fb \u003d (x)_buf\nmtk_crtc-\u003enouse_fb \u003d NULL\nmtk_crtc-\u003enext_fb \u003d NULL",
+      "revId": "c1cd9fdc674f853288b5e1b8e498c727f2b35b0f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
