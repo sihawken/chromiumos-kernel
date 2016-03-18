@@ -19,6 +19,47 @@
     },
     {
       "key": {
+        "uuid": "5c808e13_07c8969a",
+        "filename": "drivers/gpu/drm/mediatek/mtk_drm_crtc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 321,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2016-03-18T16:47:19Z",
+      "side": 0,
+      "message": "I think this should still (continued from crtc_disable() below) be:\n\n old_fb \u003d\u003d (x+1)_buf\n new_fb \u003d\u003d (x+2)_buf\n\nThe flush/ddp_cmdq_cb/unreference_work here unrefs old_fb.",
+      "parentUuid": "5c808e13_a7ab4ae6",
+      "revId": "8406df52a4e973f0283cb772a681af1bf420cb8b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5c808e13_6754f29c",
+        "filename": "drivers/gpu/drm/mediatek/mtk_drm_crtc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 410,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2016-03-18T16:47:19Z",
+      "side": 0,
+      "message": "FYI:  the \"if\" here is actually redundant.\n\nWe can just do:\n  mtk_crtc-\u003enew_fb[i] \u003d plane_state-\u003ebase.fb;",
+      "range": {
+        "startLine": 409,
+        "startChar": 0,
+        "endLine": 410,
+        "endChar": 47
+      },
+      "revId": "8406df52a4e973f0283cb772a681af1bf420cb8b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5c808e13_27c03a9b",
         "filename": "drivers/gpu/drm/mediatek/mtk_drm_crtc.c",
         "patchSetId": 1
@@ -81,6 +122,24 @@
       "writtenOn": "2016-03-18T11:42:38Z",
       "side": 0,
       "message": "The AP call mtk_drm_crtc_atomic_flush again, after mtk_drm_crtc_disable()\nmtk_crtc-\u003eold_fb \u003d (x+1)_buf【on screen】\nmtk_crtc-\u003enew_fb \u003d NULL",
+      "revId": "8406df52a4e973f0283cb772a681af1bf420cb8b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5c808e13_871ac6fc",
+        "filename": "drivers/gpu/drm/mediatek/mtk_drm_crtc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 477,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2016-03-18T16:47:19Z",
+      "side": 0,
+      "message": "Why do you think new_fb \u003d NULL here?\nI think this should be:\n\n old_fb \u003d\u003d (x+1)_buf\n new_fb \u003d\u003d (x+2)_buf\n\nWhere (x+2)_buf was whatever was in drm_plane_state-\u003efb (usually exactly the same FB as (x+1)_buf).\n\nFurthermore, since this is after mtk_crtc_ddp_hw_fini(), there will be no more IRQs, and thus ddp_cmdq_cb() is not called, nor is mtk_drm_crtc_unreference_work(), so, on resume,\n\nold_fb will still have (x+1)_buf.",
+      "parentUuid": "5c808e13_87ae46f7",
       "revId": "8406df52a4e973f0283cb772a681af1bf420cb8b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
