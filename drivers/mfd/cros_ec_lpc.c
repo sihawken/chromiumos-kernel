@@ -351,14 +351,12 @@ static int cros_ec_lpc_remove(struct platform_device *pdev)
 static int cros_ec_lpc_suspend(struct device *dev)
 {
 	struct cros_ec_device *ec_dev = dev_get_drvdata(dev);
-
 	return cros_ec_suspend(ec_dev);
 }
 
 static int cros_ec_lpc_resume(struct device *dev)
 {
 	struct cros_ec_device *ec_dev = dev_get_drvdata(dev);
-
 	return cros_ec_resume(ec_dev);
 }
 #endif
