@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "dc0f1e77_a2c7cb0f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2016-03-21T19:38:51Z",
+      "side": 1,
+      "message": "Wrong bug number, you want 26976388 (vs ... 338)",
+      "revId": "a0966c5995fbf057a1ad17565458e20037c35b34",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
