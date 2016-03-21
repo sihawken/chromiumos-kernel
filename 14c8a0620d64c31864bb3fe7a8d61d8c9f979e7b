@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "dc0f1e77_cf1af0fd",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2016-03-21T18:22:40Z",
+      "side": 1,
+      "message": "commit subject nit: \"CHROMIUM: ARM64: smaug: Enable serial output for KASAN builds\"",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 53
+      },
+      "revId": "14c8a0620d64c31864bb3fe7a8d61d8c9f979e7b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
