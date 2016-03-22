@@ -86,6 +86,7 @@ struct vop_win {
 	uint32_t pending_lb_mode;
 	struct drm_pending_vblank_event *pending_event;
 	struct completion completion;
+	struct completion win_displayed;
 
 #ifdef CONFIG_DRM_DMA_SYNC
 	unsigned fence_context;
@@ -695,8 +696,8 @@ static void vop_disable(struct drm_crtc *crtc)
 	for (i = 0; i < vop->data->win_size; i++) {
 		struct vop_win *vop_win = &vop->win[i];
 
-		wait_for_completion(&vop_win->completion);
-		complete(&vop_win->completion);
+		wait_for_completion(&vop_win->win_displayed);
+		complete(&vop_win->win_displayed);
 	}
 
 	vop->lut_active = false;
@@ -830,6 +831,8 @@ static void vop_win_update_commit(struct vop_win *vop_win, bool needs_vblank)
 		vop_win->pending = true;
 	} else
 		vop_win_update(vop_win);
+
+	wait_for_completion(&vop_win->win_displayed);
 
 	spin_lock(&vop->reg_lock);
 
@@ -1565,6 +1568,7 @@ static void vop_win_process_pending(struct vop_win *vop_win)
 	vop_win->pending = false;
 
 	complete(&vop_win->completion);
+	complete(&vop_win->win_displayed);
 }
 
 static irqreturn_t vop_isr_thread(int irq, void *data)
@@ -1880,8 +1884,10 @@ static void vop_win_init(struct vop *vop)
 		vop_win->data = win_data;
 		vop_win->vop = vop;
 		init_completion(&vop_win->completion);
+		init_completion(&vop_win->win_displayed);
 		/* completion is initially available */
 		complete(&vop_win->completion);
+		complete(&vop_win->win_displayed);
 #ifdef CONFIG_DRM_DMA_SYNC
 		vop_win->fence_context = fence_context_alloc(1);
 		atomic_set(&vop_win->fence_seqno, 0);
