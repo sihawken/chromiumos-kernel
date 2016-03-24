@@ -188,6 +188,7 @@ struct tegra_dc {
 	int dpms;
 	bool vblank_enabled;
 	bool in_modeset;
+	u32 vblank_count;
 
 	struct tegra_mc *mc;
 	unsigned int *mc_win_clients;

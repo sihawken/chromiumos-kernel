@@ -177,6 +177,19 @@ static void tegra_dc_clk_disable(struct tegra_dc *dc)
 		clk_disable_unprepare(dc->emc_la_clk);
 }
 
+static bool tegra_vblank_count_updated(struct drm_crtc *crtc)
+{
+	struct tegra_dc *dc = to_tegra_dc(crtc);
+	unsigned long flags;
+	u32 vblank_count;
+
+	spin_lock_irqsave(&dc->lock, flags);
+	vblank_count = dc->vblank_count;
+	spin_unlock_irqrestore(&dc->lock, flags);
+
+	return (tegra_dc_get_vblank_counter(dc) != vblank_count);
+}
+
 /*
  * Reads the active copy of a register. This takes the dc->lock spinlock to
  * prevent races with the VBLANK processing which also needs access to the
@@ -1410,6 +1423,7 @@ void tegra_dc_enable_vblank(struct tegra_dc *dc)
 	if (dc->soc->has_powergate && dc->dpms != DRM_MODE_DPMS_OFF)
 		tegra_dc_enable_vblank_impl(dc);
 
+	dc->vblank_count = tegra_dc_get_vblank_counter(dc);
 	spin_unlock_irqrestore(&dc->lock, flags);
 }
 
@@ -1446,7 +1460,7 @@ static void tegra_dc_finish_page_flip(struct tegra_dc *dc)
 
 	spin_lock_irqsave(&drm->event_lock, flags);
 
-	if (!fb || !crtc->state->event)
+	if (!fb || !crtc->state->event || !tegra_vblank_count_updated(crtc))
 		goto out;
 
 	bo = tegra_fb_get_plane(fb, 0);
