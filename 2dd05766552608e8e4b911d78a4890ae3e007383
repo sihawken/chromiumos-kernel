@@ -46,6 +46,30 @@
       "revId": "2dd05766552608e8e4b911d78a4890ae3e007383",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "71f57d3c_1fcf432e",
+        "filename": "drivers/gpu/drm/mediatek/mtk_disp_ovl.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2016-03-25T05:56:39Z",
+      "side": 1,
+      "message": "How long is the display black?  Just one frame or permanently until reset?\n\nSo this is not required with the cmdq.\nPlease remove these from the cmdq integration patch.\n\nAlso, it should not be needed in the firmware, which starts with the display disabled.\n\n\nLastly - this indicates that the non-cmdq version of this driver should do mode setting while the display is off.  Hopefully, this is a moot point w/ the cmdq integration.",
+      "parentUuid": "71f57d3c_7fd08fcf",
+      "range": {
+        "startLine": 112,
+        "startChar": 0,
+        "endLine": 113,
+        "endChar": 44
+      },
+      "revId": "2dd05766552608e8e4b911d78a4890ae3e007383",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
