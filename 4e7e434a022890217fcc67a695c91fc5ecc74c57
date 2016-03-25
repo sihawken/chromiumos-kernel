@@ -1,0 +1,303 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "71f57d3c_5fa26bd2",
+        "filename": "drivers/gpu/drm/bridge/anx78xx.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2016-03-25T09:19:04Z",
+      "side": 1,
+      "message": "Can you look at include/linux/iopoll.h and see if you can use something in there.",
+      "range": {
+        "startLine": 51,
+        "startChar": 0,
+        "endLine": 78,
+        "endChar": 72
+      },
+      "revId": "4e7e434a022890217fcc67a695c91fc5ecc74c57",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "71f57d3c_3fa7a7e2",
+        "filename": "drivers/gpu/drm/bridge/anx78xx.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 221,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2016-03-25T09:19:04Z",
+      "side": 1,
+      "message": "regmap_bulk_write",
+      "range": {
+        "startLine": 221,
+        "startChar": 9,
+        "endLine": 221,
+        "endChar": 21
+      },
+      "revId": "4e7e434a022890217fcc67a695c91fc5ecc74c57",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "71f57d3c_1face3c2",
+        "filename": "drivers/gpu/drm/bridge/anx78xx.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 249,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2016-03-25T09:19:04Z",
+      "side": 1,
+      "message": "regmap_bulk_read",
+      "range": {
+        "startLine": 249,
+        "startChar": 9,
+        "endLine": 249,
+        "endChar": 20
+      },
+      "revId": "4e7e434a022890217fcc67a695c91fc5ecc74c57",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "71f57d3c_22a2f0bf",
+        "filename": "drivers/gpu/drm/bridge/anx78xx.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 555,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2016-03-25T09:19:04Z",
+      "side": 1,
+      "message": "Leaving reset \u003d 1?\n\nIt sounds like the polarity is wrong on this gpio.",
+      "range": {
+        "startLine": 555,
+        "startChar": 0,
+        "endLine": 555,
+        "endChar": 49
+      },
+      "revId": "4e7e434a022890217fcc67a695c91fc5ecc74c57",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "71f57d3c_429df485",
+        "filename": "drivers/gpu/drm/bridge/anx78xx.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 569,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2016-03-25T09:19:04Z",
+      "side": 1,
+      "message": "SHouldn\u0027t we turn off v10 last?  That would mirror the poweron sequece.",
+      "range": {
+        "startLine": 565,
+        "startChar": 0,
+        "endLine": 569,
+        "endChar": 0
+      },
+      "revId": "4e7e434a022890217fcc67a695c91fc5ecc74c57",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "71f57d3c_02a7eccf",
+        "filename": "drivers/gpu/drm/bridge/anx78xx.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 597,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2016-03-25T09:19:04Z",
+      "side": 1,
+      "message": "don\u0027t forget to turn it back off!",
+      "range": {
+        "startLine": 597,
+        "startChar": 0,
+        "endLine": 597,
+        "endChar": 14
+      },
+      "revId": "4e7e434a022890217fcc67a695c91fc5ecc74c57",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "71f57d3c_bfc3b773",
+        "filename": "drivers/gpu/drm/bridge/anx78xx.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 846,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2016-03-25T09:19:04Z",
+      "side": 1,
+      "message": "no, in this error case you should jump straight to the mutex_unlock, and not call anx78xx_poweroff().",
+      "range": {
+        "startLine": 846,
+        "startChar": 0,
+        "endLine": 846,
+        "endChar": 12
+      },
+      "revId": "4e7e434a022890217fcc67a695c91fc5ecc74c57",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "71f57d3c_dfc67b85",
+        "filename": "drivers/gpu/drm/bridge/anx78xx.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 905,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2016-03-25T09:19:04Z",
+      "side": 1,
+      "message": "I don\u0027t think this mutex does anything.\n\nWhatever you are synchronizing against could happen immediately before or after reading the gpio value anyway.",
+      "range": {
+        "startLine": 905,
+        "startChar": 1,
+        "endLine": 905,
+        "endChar": 11
+      },
+      "revId": "4e7e434a022890217fcc67a695c91fc5ecc74c57",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "71f57d3c_c2b0e407",
+        "filename": "drivers/gpu/drm/bridge/anx78xx.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1033,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2016-03-25T09:19:04Z",
+      "side": 1,
+      "message": "Hmm... you shouldn\u0027t be able to get here without first going through pre_enable / enable, right?",
+      "range": {
+        "startLine": 1026,
+        "startChar": 0,
+        "endLine": 1033,
+        "endChar": 2
+      },
+      "revId": "4e7e434a022890217fcc67a695c91fc5ecc74c57",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "71f57d3c_c2c7c45f",
+        "filename": "drivers/gpu/drm/bridge/anx78xx.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1137,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2016-03-25T09:19:04Z",
+      "side": 1,
+      "message": "Hmm...  I don\u0027t think we should power off here.  Shouldn\u0027t this happen once the DRM realizes that the connector is gone and disables the bridge?",
+      "range": {
+        "startLine": 1137,
+        "startChar": 0,
+        "endLine": 1137,
+        "endChar": 28
+      },
+      "revId": "4e7e434a022890217fcc67a695c91fc5ecc74c57",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "71f57d3c_a2c4c05b",
+        "filename": "drivers/gpu/drm/bridge/anx78xx.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1140,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2016-03-25T09:19:04Z",
+      "side": 1,
+      "message": "Actually, I think you should free any cached EDID here, so you can read a new EDID on any plug event.  Do SP_HPD_LOST/SP_HDP_PLUG always arrive in a pair?",
+      "range": {
+        "startLine": 1140,
+        "startChar": 0,
+        "endLine": 1140,
+        "endChar": 15
+      },
+      "revId": "4e7e434a022890217fcc67a695c91fc5ecc74c57",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "71f57d3c_3fb0c720",
+        "filename": "drivers/gpu/drm/bridge/anx78xx.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1217,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2016-03-25T09:19:04Z",
+      "side": 1,
+      "message": "How could this possibly change while holding the mutex?\n\nIf it can, what is the point of the mutex?",
+      "range": {
+        "startLine": 1216,
+        "startChar": 0,
+        "endLine": 1217,
+        "endChar": 11
+      },
+      "revId": "4e7e434a022890217fcc67a695c91fc5ecc74c57",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "71f57d3c_62bfd8d5",
+        "filename": "drivers/gpu/drm/bridge/anx78xx.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1353,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2016-03-25T09:19:04Z",
+      "side": 1,
+      "message": "From here down, jump past that \"poweroff()\" in error case",
+      "range": {
+        "startLine": 1353,
+        "startChar": 7,
+        "endLine": 1353,
+        "endChar": 14
+      },
+      "revId": "4e7e434a022890217fcc67a695c91fc5ecc74c57",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
