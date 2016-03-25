@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "71f57d3c_22eaf090",
+        "filename": "drivers/usb/host/xhci-mtk.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2016-03-25T11:23:23Z",
+      "side": 1,
+      "message": "Don\u0027t make source files executable.\n\nDoesn\u0027t repo upload complain about this?",
+      "revId": "728763d9d59b48298f38e9930fa7972a82a9b54c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
