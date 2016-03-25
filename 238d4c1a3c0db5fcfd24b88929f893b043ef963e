@@ -1,0 +1,786 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "71f57d3c_7fd52f67",
+        "filename": "Documentation/devicetree/bindings/media/mediatek-vcodec.txt",
+        "patchSetId": 3
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2016-03-25T09:20:12Z",
+      "side": 1,
+      "message": "please clean up the trailing whitespace.",
+      "range": {
+        "startLine": 54,
+        "startChar": 44,
+        "endLine": 54,
+        "endChar": 46
+      },
+      "revId": "238d4c1a3c0db5fcfd24b88929f893b043ef963e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "71f57d3c_5fda6b99",
+        "filename": "drivers/media/platform/mtk-mdp/mtk_mdp_core.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2016-03-25T09:20:12Z",
+      "side": 1,
+      "message": "You typically don\u0027t need to change this.",
+      "range": {
+        "startLine": 2,
+        "startChar": 17,
+        "endLine": 2,
+        "endChar": 26
+      },
+      "revId": "238d4c1a3c0db5fcfd24b88929f893b043ef963e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "71f57d3c_3fdfa789",
+        "filename": "drivers/media/platform/mtk-mdp/mtk_mdp_m2m.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 744,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2016-03-25T09:20:12Z",
+      "side": 1,
+      "message": "Print the \u0027bad\u0027 firmware version, too.",
+      "range": {
+        "startLine": 744,
+        "startChar": 0,
+        "endLine": 744,
+        "endChar": 53
+      },
+      "revId": "238d4c1a3c0db5fcfd24b88929f893b043ef963e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "71f57d3c_ffc81fcc",
+        "filename": "drivers/media/platform/mtk-mdp/mtk_mdp_vpu.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2016-03-25T09:20:12Z",
+      "side": 1,
+      "message": "no explicit cast from/to (void *)",
+      "range": {
+        "startLine": 31,
+        "startChar": 11,
+        "endLine": 31,
+        "endChar": 38
+      },
+      "revId": "238d4c1a3c0db5fcfd24b88929f893b043ef963e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "71f57d3c_bfd29778",
+        "filename": "drivers/media/platform/mtk-mdp/mtk_mdp_vpu.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2016-03-25T09:20:12Z",
+      "side": 1,
+      "message": "Simplifying this is one reason to use struct device, not platform_device.",
+      "range": {
+        "startLine": 71,
+        "startChar": 10,
+        "endLine": 71,
+        "endChar": 25
+      },
+      "revId": "238d4c1a3c0db5fcfd24b88929f893b043ef963e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "71f57d3c_dfc55bb2",
+        "filename": "drivers/media/platform/mtk-mdp/mtk_mdp_vpu.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2016-03-25T09:20:12Z",
+      "side": 1,
+      "message": "This is your own function, right?  So just make sure it returns the right value, and propagate it.",
+      "range": {
+        "startLine": 74,
+        "startChar": 10,
+        "endLine": 74,
+        "endChar": 15
+      },
+      "revId": "238d4c1a3c0db5fcfd24b88929f893b043ef963e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "71f57d3c_5fc14b9f",
+        "filename": "drivers/media/platform/mtk-mdp/mtk_mdp_vpu.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2016-03-25T09:20:12Z",
+      "side": 1,
+      "message": "yuck.  the void * should be a generic vpu_msg, common, perhaps, to both struct mdp_ipi_comm and struct mdp_ipi_init, etc.  Perhaps a union, or a common struct embedded in the other two structs, etc.",
+      "range": {
+        "startLine": 80,
+        "startChar": 32,
+        "endLine": 80,
+        "endChar": 41
+      },
+      "revId": "238d4c1a3c0db5fcfd24b88929f893b043ef963e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "71f57d3c_7fbc0f31",
+        "filename": "drivers/media/platform/mtk-mdp/mtk_mdp_vpu.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2016-03-25T09:20:12Z",
+      "side": 1,
+      "message": "always use size_t for counting bytes.",
+      "range": {
+        "startLine": 80,
+        "startChar": 43,
+        "endLine": 80,
+        "endChar": 46
+      },
+      "revId": "238d4c1a3c0db5fcfd24b88929f893b043ef963e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "71f57d3c_3fb6874f",
+        "filename": "drivers/media/platform/mtk-mdp/mtk_mdp_vpu.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2016-03-25T09:20:12Z",
+      "side": 1,
+      "message": "vpu_ipi_send is your own function.  Propagate its error code.",
+      "range": {
+        "startLine": 92,
+        "startChar": 9,
+        "endLine": 92,
+        "endChar": 16
+      },
+      "revId": "238d4c1a3c0db5fcfd24b88929f893b043ef963e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "71f57d3c_9fcfd3d0",
+        "filename": "drivers/media/platform/mtk-mdp/mtk_mdp_vpu.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2016-03-25T09:20:12Z",
+      "side": 1,
+      "message": "no need to cast to/from void",
+      "range": {
+        "startLine": 109,
+        "startChar": 28,
+        "endLine": 109,
+        "endChar": 36
+      },
+      "revId": "238d4c1a3c0db5fcfd24b88929f893b043ef963e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "71f57d3c_1fe4e351",
+        "filename": "drivers/media/platform/mtk-mdp/mtk_mdp_vpu.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2016-03-25T09:20:12Z",
+      "side": 1,
+      "message": "I think I mentioned this before.\nAlways use the more general \"struct device\" not platform_device.  The fact that it is a platform_device shouldn\u0027t matter.",
+      "range": {
+        "startLine": 32,
+        "startChar": 8,
+        "endLine": 32,
+        "endChar": 23
+      },
+      "revId": "238d4c1a3c0db5fcfd24b88929f893b043ef963e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "71f57d3c_5f302b9a",
+        "filename": "drivers/media/platform/mtk-vcodec/h264_dec/vdec_h264_if.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2016-03-25T09:20:12Z",
+      "side": 1,
+      "message": "do not NULL init.",
+      "range": {
+        "startLine": 44,
+        "startChar": 28,
+        "endLine": 44,
+        "endChar": 34
+      },
+      "revId": "238d4c1a3c0db5fcfd24b88929f893b043ef963e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "71f57d3c_7f2bef2f",
+        "filename": "drivers/media/platform/mtk-vcodec/h264_dec/vdec_h264_if.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2016-03-25T09:20:12Z",
+      "side": 1,
+      "message": "do not NULL init.",
+      "range": {
+        "startLine": 68,
+        "startChar": 28,
+        "endLine": 68,
+        "endChar": 34
+      },
+      "revId": "238d4c1a3c0db5fcfd24b88929f893b043ef963e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "71f57d3c_9fa6b316",
+        "filename": "drivers/media/platform/mtk-vcodec/h264_dec/vdec_h264_if.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2016-03-25T09:20:12Z",
+      "side": 1,
+      "message": "do not 0 init",
+      "range": {
+        "startLine": 87,
+        "startChar": 8,
+        "endLine": 87,
+        "endChar": 12
+      },
+      "revId": "238d4c1a3c0db5fcfd24b88929f893b043ef963e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "71f57d3c_1fbbc337",
+        "filename": "drivers/media/platform/mtk-vcodec/h264_dec/vdec_h264_if.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2016-03-25T09:20:12Z",
+      "side": 1,
+      "message": "if (!fb)\n  return;",
+      "range": {
+        "startLine": 104,
+        "startChar": 0,
+        "endLine": 104,
+        "endChar": 10
+      },
+      "revId": "238d4c1a3c0db5fcfd24b88929f893b043ef963e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "71f57d3c_bfa977ea",
+        "filename": "drivers/media/platform/mtk-vcodec/h264_dec/vdec_h264_if.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2016-03-25T09:20:12Z",
+      "side": 1,
+      "message": "do not NULL init.  Doing so can hide subtle errors.",
+      "range": {
+        "startLine": 157,
+        "startChar": 28,
+        "endLine": 157,
+        "endChar": 35
+      },
+      "revId": "238d4c1a3c0db5fcfd24b88929f893b043ef963e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "71f57d3c_dfac3bfc",
+        "filename": "drivers/media/platform/mtk-vcodec/h264_dec/vdec_h264_if.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2016-03-25T09:20:12Z",
+      "side": 1,
+      "message": "use devm_ allocators.",
+      "range": {
+        "startLine": 160,
+        "startChar": 8,
+        "endLine": 160,
+        "endChar": 15
+      },
+      "revId": "238d4c1a3c0db5fcfd24b88929f893b043ef963e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "71f57d3c_df3b1b7b",
+        "filename": "drivers/media/platform/mtk-vcodec/h264_enc/venc_h264_vpu.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 245,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2016-03-25T09:20:12Z",
+      "side": 1,
+      "message": "I think this fits on the line above.",
+      "range": {
+        "startLine": 245,
+        "startChar": 0,
+        "endLine": 245,
+        "endChar": 49
+      },
+      "revId": "238d4c1a3c0db5fcfd24b88929f893b043ef963e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "71f57d3c_1f5183b0",
+        "filename": "drivers/media/platform/mtk-vcodec/h264_enc/venc_h264_vpu.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 278,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2016-03-25T09:20:12Z",
+      "side": 1,
+      "message": "This is more readable:\n\n\tif (frm_buf) {\n\t\tif ((frm_buf-\u003efb_addr[0].dma_addr % 16 !\u003d 0) ||\n\t\t    (frm_buf-\u003efb_addr[1].dma_addr % 16 !\u003d 0) ||\n\t\t    (frm_buf-\u003efb_addr[2].dma_addr % 16 !\u003d 0)) {\n\t\t\tmtk_vcodec_err(inst, \"dma_addr not align to 16\");\n\t\t\treturn -EINVAL;\n\t\t}\n\t\tout.input_addr[0] \u003d frm_buf-\u003efb_addr[0].dma_addr;\n\t\tout.input_addr[1] \u003d frm_buf-\u003efb_addr[1].dma_addr;\n\t\tout.input_addr[2] \u003d frm_buf-\u003efb_addr[2].dma_addr;\n\t}\n\n\nWhat happens if frm_buf \u003d\u003d NULL?\nThen the out.input_addr all have random junk. Is that ok?",
+      "range": {
+        "startLine": 267,
+        "startChar": 0,
+        "endLine": 278,
+        "endChar": 2
+      },
+      "revId": "238d4c1a3c0db5fcfd24b88929f893b043ef963e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "71f57d3c_7f52cfb9",
+        "filename": "drivers/media/platform/mtk-vcodec/h264_enc/venc_h264_vpu.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 285,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2016-03-25T09:20:12Z",
+      "side": 1,
+      "message": "I think this fits on the line above.",
+      "range": {
+        "startLine": 285,
+        "startChar": 0,
+        "endLine": 285,
+        "endChar": 19
+      },
+      "revId": "238d4c1a3c0db5fcfd24b88929f893b043ef963e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "71f57d3c_df62fb7c",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_dec.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 822,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2016-03-25T09:20:12Z",
+      "side": 1,
+      "message": "80-cols, please.",
+      "range": {
+        "startLine": 822,
+        "startChar": 0,
+        "endLine": 822,
+        "endChar": 75
+      },
+      "revId": "238d4c1a3c0db5fcfd24b88929f893b043ef963e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "71f57d3c_5ffeebc9",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_dec.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1028,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2016-03-25T09:20:12Z",
+      "side": 1,
+      "message": "erroring out from a void function?\nNot just here, but several times below.\n\nLooks like this function needs some major refactoring.",
+      "range": {
+        "startLine": 1028,
+        "startChar": 0,
+        "endLine": 1028,
+        "endChar": 11
+      },
+      "revId": "238d4c1a3c0db5fcfd24b88929f893b043ef963e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "71f57d3c_7ff9afdf",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_dec.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1031,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2016-03-25T09:20:12Z",
+      "side": 1,
+      "message": "no tab here",
+      "range": {
+        "startLine": 1031,
+        "startChar": 9,
+        "endLine": 1031,
+        "endChar": 10
+      },
+      "revId": "238d4c1a3c0db5fcfd24b88929f893b043ef963e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "71f57d3c_bf5f37bb",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_dec.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1053,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2016-03-25T09:20:12Z",
+      "side": 1,
+      "message": "0 !\u003d is not needed.",
+      "range": {
+        "startLine": 1053,
+        "startChar": 7,
+        "endLine": 1053,
+        "endChar": 12
+      },
+      "revId": "238d4c1a3c0db5fcfd24b88929f893b043ef963e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "71f57d3c_3f0327aa",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_drv.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2016-03-25T09:20:12Z",
+      "side": 1,
+      "message": "trailing whitespace",
+      "range": {
+        "startLine": 29,
+        "startChar": 44,
+        "endLine": 29,
+        "endChar": 45
+      },
+      "revId": "238d4c1a3c0db5fcfd24b88929f893b043ef963e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "71f57d3c_1f0863c2",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_enc.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 477,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2016-03-25T09:20:12Z",
+      "side": 1,
+      "message": "propagate error",
+      "range": {
+        "startLine": 477,
+        "startChar": 10,
+        "endLine": 477,
+        "endChar": 16
+      },
+      "revId": "238d4c1a3c0db5fcfd24b88929f893b043ef963e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "71f57d3c_bff617e9",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_enc.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 976,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2016-03-25T09:20:12Z",
+      "side": 1,
+      "message": "are field changes to enc_prm supposed to (a) accumulate over this function, or (b) is \"enc_prm\" supposed to be used fresh in each of the if() clauses below?\n\nIf (b), then I prefer the way the code was, where each if () block had its own locally scoped enc_prm variable.",
+      "range": {
+        "startLine": 976,
+        "startChar": 0,
+        "endLine": 976,
+        "endChar": 29
+      },
+      "revId": "238d4c1a3c0db5fcfd24b88929f893b043ef963e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "71f57d3c_9ff353f9",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_enc.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1072,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2016-03-25T09:20:12Z",
+      "side": 1,
+      "message": "use tabs for indetation",
+      "range": {
+        "startLine": 1072,
+        "startChar": 2,
+        "endLine": 1072,
+        "endChar": 3
+      },
+      "revId": "238d4c1a3c0db5fcfd24b88929f893b043ef963e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "71f57d3c_7f208f31",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_enc.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1081,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2016-03-25T09:20:12Z",
+      "side": 1,
+      "message": "use %pad",
+      "range": {
+        "startLine": 1081,
+        "startChar": 3,
+        "endLine": 1081,
+        "endChar": 8
+      },
+      "revId": "238d4c1a3c0db5fcfd24b88929f893b043ef963e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "71f57d3c_3f1a0708",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_enc.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1098,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2016-03-25T09:20:12Z",
+      "side": 1,
+      "message": "For all of these, make them one line.",
+      "range": {
+        "startLine": 1097,
+        "startChar": 27,
+        "endLine": 1098,
+        "endChar": 27
+      },
+      "revId": "238d4c1a3c0db5fcfd24b88929f893b043ef963e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "71f57d3c_1f1f43f8",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_enc_drv.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2016-03-25T09:20:12Z",
+      "side": 1,
+      "message": "what?",
+      "range": {
+        "startLine": 171,
+        "startChar": 0,
+        "endLine": 171,
+        "endChar": 58
+      },
+      "revId": "238d4c1a3c0db5fcfd24b88929f893b043ef963e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "71f57d3c_ff137fee",
+        "filename": "drivers/media/platform/mtk-vcodec/vdec_ipi_msg.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2016-03-25T09:20:12Z",
+      "side": 1,
+      "message": "hex are always lower case in kernel.",
+      "range": {
+        "startLine": 25,
+        "startChar": 24,
+        "endLine": 25,
+        "endChar": 25
+      },
+      "revId": "238d4c1a3c0db5fcfd24b88929f893b043ef963e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "71f57d3c_df10bbe4",
+        "filename": "drivers/media/platform/mtk-vcodec/vdec_ipi_msg.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2016-03-25T09:20:12Z",
+      "side": 1,
+      "message": "Everywhere else in this patch, spaces were changed to tabs.  Here tabs become spaces!  Please be consistent :-).",
+      "range": {
+        "startLine": 28,
+        "startChar": 21,
+        "endLine": 28,
+        "endChar": 22
+      },
+      "revId": "238d4c1a3c0db5fcfd24b88929f893b043ef963e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "71f57d3c_bf0df7ca",
+        "filename": "drivers/media/platform/mtk-vcodec/vdec_ipi_msg.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2016-03-25T09:20:12Z",
+      "side": 1,
+      "message": "Hmm. this looks like a \"wire\" protocol.  Should these structs all be \u0027packed\u0027?",
+      "range": {
+        "startLine": 43,
+        "startChar": 0,
+        "endLine": 46,
+        "endChar": 2
+      },
+      "revId": "238d4c1a3c0db5fcfd24b88929f893b043ef963e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
