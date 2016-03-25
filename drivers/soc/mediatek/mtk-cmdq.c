@@ -251,6 +251,7 @@ struct cmdq {
 	spinlock_t		exec_lock;	/* for exec task */
 
 	/* suspend */
+	atomic_t		suspending;
 	bool			suspended;
 
 	/* command buffer pool */
@@ -1684,7 +1685,7 @@ static int cmdq_core_resumed_notifier(struct cmdq *cqctx)
 	cqctx->suspended = false;
 
 	/*
-	 * during suspending, there may be queued tasks.
+	 * after suspended, there may be queued tasks.
 	 * we should process them if any.
 	 */
 	queue_work(cqctx->task_consume_wq,
@@ -1728,7 +1729,7 @@ static void cmdq_core_consume_waiting_list(struct work_struct *work)
 	dev = cqctx->dev;
 
 	/*
-	 * when we're suspending,
+	 * when we're suspended,
 	 * do not execute any tasks. delay & hold them.
 	 */
 	if (cqctx->suspended)
@@ -2162,6 +2163,9 @@ static int cmdq_task_wait_done(struct cmdq_task *task)
 				    (task->task_state != TASK_STATE_BUSY &&
 				     task->task_state != TASK_STATE_WAITING),
 				    msecs_to_jiffies(CMDQ_DEFAULT_TIMEOUT_MS));
+	if (atomic_read(&cqctx->suspending) &&
+	    task->task_state == TASK_STATE_KILLED)
+		return 0;
 	if (!wait_q)
 		dev_dbg(dev, "timeout!\n");
 
@@ -2191,18 +2195,21 @@ static int cmdq_task_wait_and_release(struct cmdq_task *task)
 
 	/* release */
 	cmdq_task_remove_thread(task);
-	cmdq_task_release_internal(task);
+	if (!atomic_read(&cqctx->suspending))
+		cmdq_task_release_internal(task);
 
 	return status;
 }
 
 static void cmdq_core_auto_release_work(struct work_struct *work_item)
 {
+	struct cmdq *cqctx;
 	struct cmdq_task *task;
 	int status;
 	struct cmdq_task_cb cb;
 
 	task = container_of(work_item, struct cmdq_task, auto_release_work);
+	cqctx = task->cqctx;
 	cb = task->cb;
 	status = cmdq_task_wait_and_release(task);
 
@@ -2210,7 +2217,7 @@ static void cmdq_core_auto_release_work(struct work_struct *work_item)
 	if (status && cb.isr_cb)
 		cb.isr_cb(cb.isr_data);
 
-	if (cb.done_cb)
+	if (!atomic_read(&cqctx->suspending) && cb.done_cb)
 		cb.done_cb(cb.done_data);
 }
 
@@ -2249,7 +2256,7 @@ static int cmdq_core_submit_task(struct cmdq_command *cmd_desc)
 static void cmdq_core_deinitialize(struct platform_device *pdev)
 {
 	struct cmdq *cqctx = platform_get_drvdata(pdev);
-	struct list_head *p;
+	struct list_head *p, *n;
 	int i;
 	struct list_head *lists[] = {
 		&cqctx->task_free_list,
@@ -2269,20 +2276,16 @@ static void cmdq_core_deinitialize(struct platform_device *pdev)
 
 	/* release all tasks in both list */
 	for (i = 0; i < ARRAY_SIZE(lists); i++) {
-		list_for_each(p, lists[i]) {
+		mutex_lock(&cqctx->task_mutex);
+		list_for_each_safe(p, n, lists[i]) {
 			struct cmdq_task *task;
 
-			mutex_lock(&cqctx->task_mutex);
-
 			task = list_entry(p, struct cmdq_task, list_entry);
-
-			/* free allocated DMA buffer */
 			cmdq_task_free_command_buffer(task);
 			kmem_cache_free(cqctx->task_cache, task);
 			list_del(p);
-
-			mutex_unlock(&cqctx->task_mutex);
 		}
+		mutex_unlock(&cqctx->task_mutex);
 	}
 
 	kmem_cache_destroy(cqctx->task_cache);
@@ -2750,17 +2753,19 @@ static int cmdq_suspend(struct device *dev)
 	u32 exec_threads;
 	int ref_count;
 	struct cmdq_task *task;
-	struct list_head *p;
+	struct list_head *p, *n;
 	int i;
 
 	cqctx = dev_get_drvdata(dev);
 	exec_threads = readl(cqctx->base + CMDQ_CURR_LOADED_THR_OFFSET);
 	ref_count = cqctx->thread_usage;
+	atomic_set(&cqctx->suspending, 1);
 
 	if ((ref_count > 0) || (exec_threads & CMDQ_THR_EXECUTING)) {
-		dev_err(dev,
-			"[SUSPEND] other running, kill tasks. threads:0x%08x, ref:%d\n",
-			exec_threads, ref_count);
+		dev_err(dev, "suspend: tasks running, kill tasks.\n");
+		dev_err(dev, "threads:0x%08x, ref:%d, AL empty:%d, base:0x%p\n",
+			exec_threads, ref_count,
+			list_empty(&cqctx->task_active_list), cqctx->base);
 
 		/*
 		 * We need to ensure the system is ready to suspend,
@@ -2768,10 +2773,12 @@ static int cmdq_suspend(struct device *dev)
 		 */
 
 		/* remove all active task from thread */
-		dev_err(dev, "[SUSPEND] remove all active tasks\n");
-		list_for_each(p, &cqctx->task_active_list) {
+		list_for_each_safe(p, n, &cqctx->task_active_list) {
 			task = list_entry(p, struct cmdq_task, list_entry);
 			if (task->thread != CMDQ_INVALID_THREAD) {
+				dev_err(dev, "suspend: thread=%d\n",
+					task->thread);
+
 				spin_lock_irqsave(&cqctx->exec_lock, flags);
 				cmdq_thread_force_remove_task(
 						task, task->thread);
@@ -2780,21 +2787,24 @@ static int cmdq_suspend(struct device *dev)
 						&cqctx->exec_lock, flags);
 
 				/*
-				 * release all thread and
-				 * mark all active tasks as "KILLED"
-				 * (so that thread won't release again)
+				 * TASK_STATE_KILLED will unlock
+				 * wait_event_timeout in cmdq_task_wait_done(),
+				 * so flush_work to wait auto release flow.
+				 *
+				 * We don't know processes running order,
+				 * so call cmdq_task_release_internal() here to
+				 * prevent releasing task before flush_work.
 				 */
-				dev_err(dev,
-					"[SUSPEND] release all threads and HW clocks\n");
-				cmdq_task_remove_thread(task);
-
-				/* release cmdq_task resources */
+				flush_work(&task->auto_release_work);
 				cmdq_task_release_internal(task);
 			}
 		}
+		dev_err(dev, "suspend: ref:%d AL empty:%d\n",
+			cqctx->thread_usage,
+			list_empty(&cqctx->task_active_list));
 
 		/* disable all HW thread */
-		dev_err(dev, "[SUSPEND] disable all HW threads\n");
+		dev_err(dev, "suspend: disable all HW threads\n");
 		for (i = 0; i < CMDQ_MAX_THREAD_COUNT; i++)
 			cmdq_thread_disable(cqctx, i);
 
@@ -2805,6 +2815,7 @@ static int cmdq_suspend(struct device *dev)
 	spin_lock_irqsave(&cqctx->thread_lock, flags);
 	cqctx->suspended = true;
 	spin_unlock_irqrestore(&cqctx->thread_lock, flags);
+	atomic_set(&cqctx->suspending, 0);
 
 	/* ALWAYS allow suspend */
 	return 0;
