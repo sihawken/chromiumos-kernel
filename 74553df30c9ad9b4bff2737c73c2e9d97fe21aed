@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "71f57d3c_226550e7",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 16
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2016-03-25T13:52:57Z",
+      "side": 1,
+      "message": "Needs BUG\u003d\n\nDidn\u0027t repo upload complain?",
+      "revId": "74553df30c9ad9b4bff2737c73c2e9d97fe21aed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "71f57d3c_027a4c89",
+        "filename": "arch/arm64/boot/dts/mediatek/Makefile",
+        "patchSetId": 16
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2016-03-25T13:52:57Z",
+      "side": 1,
+      "message": "alphabetize",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 50
+      },
+      "revId": "74553df30c9ad9b4bff2737c73c2e9d97fe21aed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "71f57d3c_e27648a3",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8173-elm-rev0.dts",
+        "patchSetId": 16
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2016-03-25T13:52:57Z",
+      "side": 1,
+      "message": "Why did the panel lose its ddc bus?\nHow are we supposed to read its EDID?",
+      "range": {
+        "startLine": 129,
+        "startChar": 18,
+        "endLine": 129,
+        "endChar": 30
+      },
+      "revId": "74553df30c9ad9b4bff2737c73c2e9d97fe21aed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
