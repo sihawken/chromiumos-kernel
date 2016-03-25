@@ -250,6 +250,10 @@
 	mediatek,ibias = <0x3f>;
 };
 
+&mtvcoredvfs {
+	reg-vcore-supply = <&mt6397_vcore_reg>;
+};
+
 &i2c0 {
 	status = "okay";
 
