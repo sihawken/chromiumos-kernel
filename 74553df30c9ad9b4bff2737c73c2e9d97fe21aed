@@ -55,6 +55,24 @@
     },
     {
       "key": {
+        "uuid": "71801d14_c7a67e80",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 16
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2016-03-28T03:51:57Z",
+      "side": 1,
+      "message": "I created one for you:\n chrome-os-partner:51725",
+      "parentUuid": "71801d14_a7eb4a91",
+      "revId": "74553df30c9ad9b4bff2737c73c2e9d97fe21aed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "71f57d3c_027a4c89",
         "filename": "arch/arm64/boot/dts/mediatek/Makefile",
         "patchSetId": 16
