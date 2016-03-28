@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "71801d14_47e52ebf",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 16
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1120027
+      },
+      "writtenOn": "2016-03-28T01:25:56Z",
+      "side": 1,
+      "message": "Which BUG ID should it refer to?\nIf there is no existing for it, Paris, could you help to create one?",
+      "parentUuid": "71f57d3c_226550e7",
+      "revId": "74553df30c9ad9b4bff2737c73c2e9d97fe21aed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "71f57d3c_027a4c89",
         "filename": "arch/arm64/boot/dts/mediatek/Makefile",
         "patchSetId": 16
