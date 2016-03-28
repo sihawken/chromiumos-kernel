@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "71801d14_a7eb4a91",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 16
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1138669
+      },
+      "writtenOn": "2016-03-28T01:37:11Z",
+      "side": 1,
+      "message": "You should be able to create your owned bug through partner issue trackers.",
+      "parentUuid": "71801d14_47e52ebf",
+      "revId": "74553df30c9ad9b4bff2737c73c2e9d97fe21aed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "71f57d3c_027a4c89",
         "filename": "arch/arm64/boot/dts/mediatek/Makefile",
         "patchSetId": 16
