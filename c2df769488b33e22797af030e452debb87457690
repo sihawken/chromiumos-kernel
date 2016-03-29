@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "51e079e0_ad1de94e",
+        "filename": "drivers/hid/hid-rmi.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1071,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2016-03-29T00:22:51Z",
+      "side": 1,
+      "message": "Can we set \"data-\u003einhibited \u003d true\" only after rmi_set_sleep_mode succeeds?",
+      "revId": "c2df769488b33e22797af030e452debb87457690",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
