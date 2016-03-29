@@ -2,6 +2,46 @@
   "comments": [
     {
       "key": {
+        "uuid": "71801d14_ea142727",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2016-03-29T04:26:49Z",
+      "side": 1,
+      "message": "Should be some tag up here like other patches in this subsystem; check git log",
+      "revId": "72dfd74358a9a7ba19278246a1d8de2489335224",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "71801d14_ca176329",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2016-03-29T04:26:49Z",
+      "side": 1,
+      "message": "pressure",
+      "range": {
+        "startLine": 10,
+        "startChar": 7,
+        "endLine": 10,
+        "endChar": 15
+      },
+      "revId": "72dfd74358a9a7ba19278246a1d8de2489335224",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "71801d14_4a3b73af",
         "filename": "/COMMIT_MSG",
         "patchSetId": 2
@@ -13,6 +53,23 @@
       "writtenOn": "2016-03-29T04:25:30Z",
       "side": 1,
       "message": "Might be better to open another bug, though...",
+      "revId": "72dfd74358a9a7ba19278246a1d8de2489335224",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "71801d14_aa1a2f52",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2016-03-29T04:26:49Z",
+      "side": 1,
+      "message": "Missing Signed-off-By",
       "revId": "72dfd74358a9a7ba19278246a1d8de2489335224",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
