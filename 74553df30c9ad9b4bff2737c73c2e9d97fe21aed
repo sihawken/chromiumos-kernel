@@ -116,6 +116,30 @@
       "revId": "74553df30c9ad9b4bff2737c73c2e9d97fe21aed",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "91659198_48825f7c",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8173-elm-rev0.dts",
+        "patchSetId": 16
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1130236
+      },
+      "writtenOn": "2016-03-30T06:16:12Z",
+      "side": 1,
+      "message": "We read the edid through ps8640 driver\u0027s ps8640_get_modes(). And buf the edid and save the read edid time.\n\nThe ddc-i2c-bus is used by panel_simple.c. panel_simple.c will read the edid really every time.",
+      "parentUuid": "71f57d3c_e27648a3",
+      "range": {
+        "startLine": 129,
+        "startChar": 18,
+        "endLine": 129,
+        "endChar": 30
+      },
+      "revId": "74553df30c9ad9b4bff2737c73c2e9d97fe21aed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
