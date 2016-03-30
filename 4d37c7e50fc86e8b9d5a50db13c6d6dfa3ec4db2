@@ -16,6 +16,24 @@
       "revId": "4d37c7e50fc86e8b9d5a50db13c6d6dfa3ec4db2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "91659198_683e43be",
+        "filename": "drivers/net/wireless/mwifiex/init.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 302,
+      "author": {
+        "id": 1116939
+      },
+      "writtenOn": "2016-03-30T04:02:55Z",
+      "side": 1,
+      "message": "This patch is post 3.18. The lines you are referring to come from cf0523350c6f12bdffb06c7000326edb296ec450, which we also don\u0027t have in 3.14. I think it is okay to not have them.",
+      "parentUuid": "91659198_a8643beb",
+      "revId": "4d37c7e50fc86e8b9d5a50db13c6d6dfa3ec4db2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
