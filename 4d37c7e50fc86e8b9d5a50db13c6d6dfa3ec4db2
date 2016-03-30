@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "91659198_a8643beb",
+        "filename": "drivers/net/wireless/mwifiex/init.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 302,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2016-03-30T03:49:12Z",
+      "side": 1,
+      "message": "tiny nit: upstream patch removes this blank line...  it also has quite a bit different context here.  Are we missing some other patches?\n\n - \tadapter-\u003eiface_limit.sta_intf \u003d MWIFIEX_MAX_STA_NUM;\n - \tadapter-\u003eiface_limit.uap_intf \u003d MWIFIEX_MAX_UAP_NUM;\n - \tadapter-\u003eiface_limit.p2p_intf \u003d MWIFIEX_MAX_P2P_NUM;",
+      "revId": "4d37c7e50fc86e8b9d5a50db13c6d6dfa3ec4db2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
