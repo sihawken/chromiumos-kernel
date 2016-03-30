@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "11fe01e6_9c5605aa",
+        "filename": "drivers/net/wireless-4.2/ath/ath10k/core.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 1588,
+      "author": {
+        "id": 1124994
+      },
+      "writtenOn": "2016-03-30T04:40:01Z",
+      "side": 1,
+      "message": "1) This code gets executed at load time.\n2) ar_peer_stats_enabled  has the following check (test_bit(ATH10K_FLAG_PEER_STATS, \u0026ar-\u003edev_flags).\n\n3) the flag ATH10K_FLAG_PEER_STATS is enabled/disabled via debugfs. If the ATH10K_FLAG_PEER_STATS is enabled after loading the driver then the max_num_peers and max_num_stations wont  be changed. since these are passed to FW during load time. correct ? \nIf so then FW would crash if the stats is enabled after loading the driver and when the peer/station limit is reached  .",
+      "revId": "0e4dbb98204622a23e53ada923c0f925689c7a23",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
