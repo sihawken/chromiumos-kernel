@@ -16,6 +16,24 @@
       "revId": "0e4dbb98204622a23e53ada923c0f925689c7a23",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "91659198_280b6bb6",
+        "filename": "drivers/net/wireless-4.2/ath/ath10k/core.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 1588,
+      "author": {
+        "id": 1144454
+      },
+      "writtenOn": "2016-03-30T09:02:49Z",
+      "side": 1,
+      "message": "Hi Srini,\n\natleast the code in upstream which has peer stats disabled by default did not crash, when we enabled it by debugfs, let me know if i am missing something.\n\nregards,\nshafi",
+      "parentUuid": "11fe01e6_9c5605aa",
+      "revId": "0e4dbb98204622a23e53ada923c0f925689c7a23",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
