@@ -34,6 +34,24 @@
       "revId": "0e4dbb98204622a23e53ada923c0f925689c7a23",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "11736196_49ea1100",
+        "filename": "drivers/net/wireless-4.2/ath/ath10k/core.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 1588,
+      "author": {
+        "id": 1124994
+      },
+      "writtenOn": "2016-03-31T22:23:31Z",
+      "side": 1,
+      "message": "when the stats is disabled at load time , the number of peers send to FW is TARGET_10X_NUM_PEERS. If you enable peer stats via debug fs,  the peer count in FW wont be changed to TARGET_10X_TX_STATS_NUM_PEERS, it remains at TARGET_10X_NUM_PEERS that was set at load time. \nI would say we don\u0027t need this change. num peers is set to TARGET_10X_TX_STATS_NUM_PEERS if the wmi service bitmap has the bit set.",
+      "parentUuid": "91659198_280b6bb6",
+      "revId": "0e4dbb98204622a23e53ada923c0f925689c7a23",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
