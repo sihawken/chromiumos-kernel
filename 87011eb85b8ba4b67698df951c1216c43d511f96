@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2e2560a9_6d859536",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8173-elm-rev0.dts",
+        "patchSetId": 19
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1130399
+      },
+      "writtenOn": "2016-03-31T09:56:58Z",
+      "side": 1,
+      "message": "change ibias to 12mv to let eye diagram pass",
+      "revId": "87011eb85b8ba4b67698df951c1216c43d511f96",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
