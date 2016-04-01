@@ -164,6 +164,30 @@
       "revId": "74553df30c9ad9b4bff2737c73c2e9d97fe21aed",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2e2560a9_10e98a9a",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8173-elm-rev0.dts",
+        "patchSetId": 16
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1130236
+      },
+      "writtenOn": "2016-04-01T03:33:23Z",
+      "side": 1,
+      "message": "Sorry, we need another commit for oak to fix it.",
+      "parentUuid": "91659198_087c6741",
+      "range": {
+        "startLine": 129,
+        "startChar": 18,
+        "endLine": 129,
+        "endChar": 30
+      },
+      "revId": "74553df30c9ad9b4bff2737c73c2e9d97fe21aed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
