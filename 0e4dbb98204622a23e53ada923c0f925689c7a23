@@ -52,6 +52,24 @@
       "revId": "0e4dbb98204622a23e53ada923c0f925689c7a23",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ce6da4ee_da49c5ae",
+        "filename": "drivers/net/wireless-4.2/ath/ath10k/core.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 1588,
+      "author": {
+        "id": 1144454
+      },
+      "writtenOn": "2016-04-01T06:10:09Z",
+      "side": 1,
+      "message": "thanks, let me check this, the change is already present in upstream, atleast f/w did not crash, you can ignore this change since we need peer stats to be enabled by default ?",
+      "parentUuid": "11736196_49ea1100",
+      "revId": "0e4dbb98204622a23e53ada923c0f925689c7a23",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
