@@ -34,6 +34,7 @@ LIST_HEAD(cpuidle_detected_devices);
 static int enabled_devices;
 static int off __read_mostly;
 static int initialized __read_mostly;
+static bool freeze_tick = 1;
 
 int cpuidle_disabled(void)
 {
@@ -106,7 +107,8 @@ int cpuidle_find_deepest_state(struct cpuidle_driver *drv,
 static void enter_freeze_proper(struct cpuidle_driver *drv,
 				struct cpuidle_device *dev, int index)
 {
-	tick_freeze();
+	if (freeze_tick)
+		tick_freeze();
 	/*
 	 * The state used here cannot be a "coupled" one, because the "coupled"
 	 * cpuidle mechanism enables interrupts and doing that with timekeeping
@@ -302,10 +304,15 @@ void cpuidle_pause(void)
 	mutex_unlock(&cpuidle_lock);
 }
 
-/* Currently used in suspend/resume path to resume cpuidle */
-void cpuidle_resume(void)
+/*
+ * Currently used in suspend/resume path to resume cpuidle
+ * @freeze_tick_enable: enable/disable freeze_tick
+ *
+ */
+void cpuidle_resume(bool freeze_tick_enable)
 {
 	mutex_lock(&cpuidle_lock);
+	freeze_tick = freeze_tick_enable;
 	cpuidle_install_idle_handler();
 	mutex_unlock(&cpuidle_lock);
 }

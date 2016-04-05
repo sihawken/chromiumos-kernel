@@ -51,7 +51,6 @@ static DEFINE_SPINLOCK(suspend_freeze_lock);
  * freeze path.
  */
 unsigned int freeze_timeout_interval = 1000;// default is 1000 milliseconds
-bool freeze_path = 0; // default freeze path is the wait_event with no timeout
 bool freeze_wake_type = 1;// default freeze wake is interrupts
 
 void freeze_set_ops(const struct platform_freeze_ops *ops)
@@ -78,9 +77,14 @@ static int platform_freeze_enter(suspend_state_t state)
 
 static void freeze_enter(void)
 {
+	int freeze_with_timeout;
 
-	platform_freeze_enter(PM_SUSPEND_FREEZE);
-	dpm_freeze_enter(PMSG_FREEZE);
+	/*
+	 * Select freeze with timeout if either dpm_freeze or
+	 * plarform_freeze returns 1
+	 */
+	freeze_with_timeout = dpm_freeze_enter(PMSG_FREEZE);
+	freeze_with_timeout |= platform_freeze_enter(PM_SUSPEND_FREEZE);
 
 	spin_lock_irq(&suspend_freeze_lock);
 
@@ -91,12 +95,12 @@ static void freeze_enter(void)
 	spin_unlock_irq(&suspend_freeze_lock);
 
 	get_online_cpus();
-	cpuidle_resume();
+	cpuidle_resume(!freeze_with_timeout);
 
 	/* Push all the CPUs into the idle loop. */
 	wake_up_all_idle_cpus();
 	pr_debug("PM: suspend-to-idle\n");
-	if (freeze_path) {
+	if (freeze_with_timeout) {
 		/* Make the current CPU wait with a timeout. Timers are expected to be enabled */
 		freeze_wake_type = wait_event_timeout(suspend_freeze_wait_head,
 			   suspend_freeze_state == FREEZE_STATE_WAKE, msecs_to_jiffies(freeze_timeout_interval));
