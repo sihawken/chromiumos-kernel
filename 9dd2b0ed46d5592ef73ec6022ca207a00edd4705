@@ -1,0 +1,208 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8eb56cae_174dde13",
+        "filename": "drivers/mfd/cros_ec.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 504,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2016-04-05T15:52:16Z",
+      "side": 1,
+      "message": "Using dev, we need a way to find out that we are dealing with the ISH, fall back to CROS_EC_DEV_NAME when we don\u0027t know.",
+      "revId": "9dd2b0ed46d5592ef73ec6022ca207a00edd4705",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8eb56cae_b7a73214",
+        "filename": "drivers/mfd/cros_ec.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 517,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2016-04-05T15:52:16Z",
+      "side": 1,
+      "message": "this code will not be invoked, dev_id for ISH will always be 0, it is directly connected to the AP, not through another EC.",
+      "revId": "9dd2b0ed46d5592ef73ec6022ca207a00edd4705",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8eb56cae_17b71e4d",
+        "filename": "drivers/mfd/cros_ec_dev.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 416,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2016-04-05T15:52:16Z",
+      "side": 1,
+      "message": "static is not allowed.\nWe call this function once per ec, why does it need to be static?",
+      "revId": "9dd2b0ed46d5592ef73ec6022ca207a00edd4705",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8eb56cae_f7adaaf5",
+        "filename": "drivers/mfd/cros_ec_dev.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 444,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2016-04-05T15:52:16Z",
+      "side": 1,
+      "message": "why? You control the number of sensor in the firmware.",
+      "revId": "9dd2b0ed46d5592ef73ec6022ca207a00edd4705",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8eb56cae_57d4b66c",
+        "filename": "drivers/mfd/cros_ec_dev.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 504,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2016-04-05T15:52:16Z",
+      "side": 1,
+      "message": "if you define CONFIG_LID_ANGLE in the firmware, you can remove this. You need to define a function in board.c to [do nothing] when the lid angle is below a certain value.",
+      "revId": "9dd2b0ed46d5592ef73ec6022ca207a00edd4705",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8eb56cae_025efe4f",
+        "filename": "drivers/mfd/cros_ec_ish.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2016-04-05T15:52:16Z",
+      "side": 1,
+      "message": "Given this is a driver for a real piece of hardware, it should not be in mfd directory.",
+      "revId": "9dd2b0ed46d5592ef73ec6022ca207a00edd4705",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8eb56cae_d2a0b115",
+        "filename": "drivers/mfd/cros_ec_ish.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 501,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2016-04-05T15:52:16Z",
+      "side": 1,
+      "message": "set to NULL to be sure.",
+      "revId": "9dd2b0ed46d5592ef73ec6022ca207a00edd4705",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8eb56cae_32690d84",
+        "filename": "drivers/mfd/cros_ec_ish.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 501,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2016-04-05T15:52:16Z",
+      "side": 1,
+      "message": "set it to NULL then.",
+      "revId": "9dd2b0ed46d5592ef73ec6022ca207a00edd4705",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8eb56cae_526e018d",
+        "filename": "drivers/mfd/cros_ec_ish.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 502,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2016-04-05T15:52:16Z",
+      "side": 1,
+      "message": "_pkt_xfer",
+      "revId": "9dd2b0ed46d5592ef73ec6022ca207a00edd4705",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ee0fc876_06107c36",
+        "filename": "include/linux/mfd/cros_ec.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2016-04-05T15:52:16Z",
+      "side": 1,
+      "message": "document",
+      "revId": "9dd2b0ed46d5592ef73ec6022ca207a00edd4705",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8eb56cae_d7666693",
+        "filename": "include/linux/mfd/cros_ec_dev.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2016-04-05T15:52:16Z",
+      "side": 1,
+      "message": "Define CROS_EC_DEV_SH_NAME \"cros_sh\"",
+      "revId": "9dd2b0ed46d5592ef73ec6022ca207a00edd4705",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8eb56cae_375262b7",
+        "filename": "include/linux/mfd/cros_ec_dev.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2016-04-05T15:52:16Z",
+      "side": 1,
+      "message": "not needed.",
+      "revId": "9dd2b0ed46d5592ef73ec6022ca207a00edd4705",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
