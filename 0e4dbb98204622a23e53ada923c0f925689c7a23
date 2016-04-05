@@ -70,6 +70,24 @@
       "revId": "0e4dbb98204622a23e53ada923c0f925689c7a23",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ce6da4ee_5ada9509",
+        "filename": "drivers/net/wireless-4.2/ath/ath10k/core.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 1588,
+      "author": {
+        "id": 1144454
+      },
+      "writtenOn": "2016-04-05T06:00:58Z",
+      "side": 1,
+      "message": "Hi Srni,\n\nthe target\u0027s reset via ath10k_start -\u003e ath10k_hif_power_up and ath10k_core_start , while it goes for a chip / target reset (warm reset) and the full sequence gets executed and that is why there is no f/w crash",
+      "parentUuid": "ce6da4ee_da49c5ae",
+      "revId": "0e4dbb98204622a23e53ada923c0f925689c7a23",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
