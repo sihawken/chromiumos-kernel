@@ -42,6 +42,14 @@ config CHROMEOS_LAPTOP
 	  If you have a supported Chromebook, choose Y or M here.
 	  The module will be called chromeos_laptop.
 
+config CHROMEOS_POWER
+	tristate "Chrome OS Power"
+	depends on X86
+	---help---
+
+	  If you have a supported Chromebook, choose Y or M here.
+	  The module will be called chromeos_power.
+
 config CHROMEOS_PSTORE
 	tristate "Chrome OS pstore support"
 	depends on X86
