@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8e3e4c48_60ee52a4",
+        "filename": "drivers/platform/chrome/chromeos_power.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1134099
+      },
+      "writtenOn": "2016-04-06T08:26:36Z",
+      "side": 1,
+      "message": "Better check would be if (current_pmc_counter !\u003d prev_pmc_counter) to take care of any overflow scenarios.",
+      "range": {
+        "startLine": 70,
+        "startChar": 44,
+        "endLine": 70,
+        "endChar": 45
+      },
+      "revId": "c9735e27ce3ef1eab9129ff89f88123bb20233c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
