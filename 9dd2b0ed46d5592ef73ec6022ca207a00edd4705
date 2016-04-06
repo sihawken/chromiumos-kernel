@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "0eb6dc04_d7513bb3",
+        "filename": "drivers/mfd/cros_ec.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 504,
+      "author": {
+        "id": 1109315
+      },
+      "writtenOn": "2016-04-06T22:54:47Z",
+      "side": 1,
+      "message": "The issue is that device tree functions are non-functional on IA platforms even though CONFIG_OF seems to be defined. For an alternate mechanism: how about defining a name retrieval callback in struct cros_ec_device which can be used as a fallback and if !NULL?",
+      "parentUuid": "8eb56cae_174dde13",
+      "revId": "9dd2b0ed46d5592ef73ec6022ca207a00edd4705",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8eb56cae_b7a73214",
         "filename": "drivers/mfd/cros_ec.c",
         "patchSetId": 1
@@ -30,6 +48,24 @@
       "writtenOn": "2016-04-05T15:52:16Z",
       "side": 1,
       "message": "this code will not be invoked, dev_id for ISH will always be 0, it is directly connected to the AP, not through another EC.",
+      "revId": "9dd2b0ed46d5592ef73ec6022ca207a00edd4705",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0eb6dc04_77614778",
+        "filename": "drivers/mfd/cros_ec.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 517,
+      "author": {
+        "id": 1109315
+      },
+      "writtenOn": "2016-04-06T22:54:47Z",
+      "side": 1,
+      "message": "Agreed and we don\u0027t really need ISH PD.",
+      "parentUuid": "8eb56cae_b7a73214",
       "revId": "9dd2b0ed46d5592ef73ec6022ca207a00edd4705",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "0eb6dc04_17a1e3cd",
+        "filename": "drivers/mfd/cros_ec_dev.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 416,
+      "author": {
+        "id": 1109315
+      },
+      "writtenOn": "2016-04-06T22:54:47Z",
+      "side": 1,
+      "message": "Maybe it\u0027s not needed: i was thinking of a case where two sensors of a given type exist and one is connected to EC and one to SH. this way we have accel.0 for EC and accel.1 for SH, for example. else, we will have two accel.0. but maybe this scenario is invalid.",
+      "parentUuid": "8eb56cae_17b71e4d",
+      "revId": "9dd2b0ed46d5592ef73ec6022ca207a00edd4705",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8eb56cae_f7adaaf5",
         "filename": "drivers/mfd/cros_ec_dev.c",
         "patchSetId": 1
@@ -70,6 +124,24 @@
     },
     {
       "key": {
+        "uuid": "0eb6dc04_d7aa5ba7",
+        "filename": "drivers/mfd/cros_ec_dev.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 444,
+      "author": {
+        "id": 1109315
+      },
+      "writtenOn": "2016-04-06T22:54:47Z",
+      "side": 1,
+      "message": "not needed: will remove.",
+      "parentUuid": "8eb56cae_f7adaaf5",
+      "revId": "9dd2b0ed46d5592ef73ec6022ca207a00edd4705",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8eb56cae_57d4b66c",
         "filename": "drivers/mfd/cros_ec_dev.c",
         "patchSetId": 1
@@ -81,6 +153,24 @@
       "writtenOn": "2016-04-05T15:52:16Z",
       "side": 1,
       "message": "if you define CONFIG_LID_ANGLE in the firmware, you can remove this. You need to define a function in board.c to [do nothing] when the lid angle is below a certain value.",
+      "revId": "9dd2b0ed46d5592ef73ec6022ca207a00edd4705",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0eb6dc04_b790ef7d",
+        "filename": "drivers/mfd/cros_ec_dev.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 504,
+      "author": {
+        "id": 1109315
+      },
+      "writtenOn": "2016-04-06T22:54:47Z",
+      "side": 1,
+      "message": "will remove.",
+      "parentUuid": "8eb56cae_57d4b66c",
       "revId": "9dd2b0ed46d5592ef73ec6022ca207a00edd4705",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -121,6 +211,24 @@
     },
     {
       "key": {
+        "uuid": "0eb6dc04_57976b72",
+        "filename": "drivers/mfd/cros_ec_ish.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1109315
+      },
+      "writtenOn": "2016-04-06T22:54:47Z",
+      "side": 1,
+      "message": "not needed: will remove.",
+      "parentUuid": "8eb56cae_fa7ee7b0",
+      "revId": "9dd2b0ed46d5592ef73ec6022ca207a00edd4705",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8eb56cae_7a6c3703",
         "filename": "drivers/mfd/cros_ec_ish.c",
         "patchSetId": 1
@@ -138,6 +246,24 @@
     },
     {
       "key": {
+        "uuid": "0eb6dc04_3785ff36",
+        "filename": "drivers/mfd/cros_ec_ish.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1109315
+      },
+      "writtenOn": "2016-04-06T22:54:47Z",
+      "side": 1,
+      "message": "not needed: will remove.",
+      "parentUuid": "8eb56cae_7a6c3703",
+      "revId": "9dd2b0ed46d5592ef73ec6022ca207a00edd4705",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8eb56cae_da5a035a",
         "filename": "drivers/mfd/cros_ec_ish.c",
         "patchSetId": 1
@@ -149,6 +275,24 @@
       "writtenOn": "2016-04-05T17:42:49Z",
       "side": 1,
       "message": "This?",
+      "revId": "9dd2b0ed46d5592ef73ec6022ca207a00edd4705",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0eb6dc04_3284ed01",
+        "filename": "drivers/mfd/cros_ec_ish.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1109315
+      },
+      "writtenOn": "2016-04-06T22:54:47Z",
+      "side": 1,
+      "message": "not needed: will remove.",
+      "parentUuid": "8eb56cae_da5a035a",
       "revId": "9dd2b0ed46d5592ef73ec6022ca207a00edd4705",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -257,6 +401,24 @@
     },
     {
       "key": {
+        "uuid": "0eb6dc04_97761313",
+        "filename": "drivers/mfd/cros_ec_ish.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 502,
+      "author": {
+        "id": 1109315
+      },
+      "writtenOn": "2016-04-06T22:54:47Z",
+      "side": 1,
+      "message": "I guess you mean we should set pkt_xfer to NULL: will do.",
+      "parentUuid": "8eb56cae_526e018d",
+      "revId": "9dd2b0ed46d5592ef73ec6022ca207a00edd4705",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8eb56cae_ba6cefd5",
         "filename": "drivers/mfd/cros_ec_ish.c",
         "patchSetId": 1
@@ -359,6 +521,24 @@
     },
     {
       "key": {
+        "uuid": "0eb6dc04_f2668524",
+        "filename": "include/linux/mfd/cros_ec_dev.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1109315
+      },
+      "writtenOn": "2016-04-06T22:54:47Z",
+      "side": 1,
+      "message": "okay: makes sense.",
+      "parentUuid": "8eb56cae_d7666693",
+      "revId": "9dd2b0ed46d5592ef73ec6022ca207a00edd4705",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8eb56cae_375262b7",
         "filename": "include/linux/mfd/cros_ec_dev.h",
         "patchSetId": 1
@@ -370,6 +550,24 @@
       "writtenOn": "2016-04-05T15:52:16Z",
       "side": 1,
       "message": "not needed.",
+      "revId": "9dd2b0ed46d5592ef73ec6022ca207a00edd4705",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0eb6dc04_32daad09",
+        "filename": "include/linux/mfd/cros_ec_dev.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1109315
+      },
+      "writtenOn": "2016-04-06T22:54:47Z",
+      "side": 1,
+      "message": "will remove.",
+      "parentUuid": "8eb56cae_375262b7",
       "revId": "9dd2b0ed46d5592ef73ec6022ca207a00edd4705",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
