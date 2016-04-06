@@ -36,6 +36,24 @@
     },
     {
       "key": {
+        "uuid": "8e3e4c48_c0063eb8",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/mmu/base.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 949,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2016-04-06T15:26:49Z",
+      "side": 1,
+      "message": "In theory nvkm_vm_unmap_pgt() will call mmu-\u003eflush(). However it will do it only if there is at least one page table actually unmapped (i.e. with its refcount dropping to 0), so it might not be called if the address space is not covering at least one full page table (i.e. only sharing 1 or 2 page tables with other mappings), unless we have the address spaces always aligned to never share page tables with other.",
+      "parentUuid": "0eb6dc04_2335c9d4",
+      "revId": "f17c0118fec3448d36b9ea6ac0ee64c6674171e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ce2764f3_4a9553bd",
         "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/mmu/base.c",
         "patchSetId": 1
