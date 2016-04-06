@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0eb6dc04_bc0696b6",
+        "filename": "drivers/hid/hid-rmi.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1086,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2016-04-06T20:38:36Z",
+      "side": 1,
+      "message": "Please do the same as in rmi_inhibit() and only reset the flag is operation was successful.",
+      "range": {
+        "startLine": 1085,
+        "startChar": 0,
+        "endLine": 1086,
+        "endChar": 50
+      },
+      "revId": "335ecacc35b3474c9296617c88033930af09a36c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
