@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "0eb6dc04_28a80051",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1130085
+      },
+      "writtenOn": "2016-04-07T06:36:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2e2560a9_ed9985f8",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 2
+      },
+      "revId": "06518cf326adc39c61d0e0fff6168ee2ebb79f54",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2e2560a9_2d90adcd",
         "filename": "Documentation/devicetree/bindings/media/mediatek-jpeg-codec.txt",
         "patchSetId": 5
@@ -36,6 +60,24 @@
       "writtenOn": "2016-03-31T06:19:59Z",
       "side": 1,
       "message": "Not sure what this suppose to mean.",
+      "revId": "06518cf326adc39c61d0e0fff6168ee2ebb79f54",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0eb6dc04_08ad4460",
+        "filename": "Documentation/devicetree/bindings/media/mediatek-jpeg-codec.txt",
+        "patchSetId": 5
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1130085
+      },
+      "writtenOn": "2016-04-07T06:36:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2e2560a9_2d90adcd",
       "revId": "06518cf326adc39c61d0e0fff6168ee2ebb79f54",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -59,6 +101,24 @@
     },
     {
       "key": {
+        "uuid": "0eb6dc04_e8b1f8bf",
+        "filename": "Documentation/devicetree/bindings/media/mediatek-jpeg-codec.txt",
+        "patchSetId": 5
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1130085
+      },
+      "writtenOn": "2016-04-07T06:36:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2e2560a9_0d95f1bd",
+      "revId": "06518cf326adc39c61d0e0fff6168ee2ebb79f54",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2e2560a9_4d8bf9a1",
         "filename": "arch/arm64/boot/dts/mediatek/mt8173.dtsi",
         "patchSetId": 5
@@ -70,6 +130,24 @@
       "writtenOn": "2016-03-31T06:19:59Z",
       "side": 1,
       "message": "clock-names doesn\u0027t match binding.",
+      "revId": "06518cf326adc39c61d0e0fff6168ee2ebb79f54",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0eb6dc04_c8b63cb6",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8173.dtsi",
+        "patchSetId": 5
+      },
+      "lineNbr": 1283,
+      "author": {
+        "id": 1130085
+      },
+      "writtenOn": "2016-04-07T06:36:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2e2560a9_4d8bf9a1",
       "revId": "06518cf326adc39c61d0e0fff6168ee2ebb79f54",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
