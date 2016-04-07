@@ -22,6 +22,30 @@
       "revId": "5252cd4c59b2cfd82bfae22a89d0c0c013ae9e58",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0eb6dc04_487a2c47",
+        "filename": "drivers/platform/chrome/chromeos_power.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1123361
+      },
+      "writtenOn": "2016-04-07T09:14:47Z",
+      "side": 1,
+      "message": "The WIP PMC driver has been provided a few days back at https://chromium-review.googlesource.com/#/c/334324/. Plus the two line change needed to experiment with PMC counters can be seen below as well.\n\nDesign details including comments on the RTC IRQ based approach have been added in the design document. We need to consider the merits and demerits of both approaches - using timers or interrupts.",
+      "parentUuid": "0eb6dc04_0d6c36d3",
+      "range": {
+        "startLine": 45,
+        "startChar": 1,
+        "endLine": 45,
+        "endChar": 3
+      },
+      "revId": "5252cd4c59b2cfd82bfae22a89d0c0c013ae9e58",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
