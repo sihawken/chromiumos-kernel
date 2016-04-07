@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0eb6dc04_0d6c36d3",
+        "filename": "drivers/platform/chrome/chromeos_power.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1001880
+      },
+      "writtenOn": "2016-04-07T01:16:29Z",
+      "side": 1,
+      "message": "Can Intel focus on providing this driver? I\u0027m working on a common suspend_again framework for periodically waking the system with the RTC (or another IRQ). Having this driver would make completing that a ~1 line change.",
+      "range": {
+        "startLine": 45,
+        "startChar": 1,
+        "endLine": 45,
+        "endChar": 3
+      },
+      "revId": "5252cd4c59b2cfd82bfae22a89d0c0c013ae9e58",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
