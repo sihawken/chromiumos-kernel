@@ -39,6 +39,24 @@
       "revId": "243ae6fee85698240044582578d37916a3595dcd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4ecb74e2_66b0ce07",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/mmu/base.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 967,
+      "author": {
+        "id": 1001463
+      },
+      "writtenOn": "2016-04-08T03:22:36Z",
+      "side": 1,
+      "message": "If so can we remove the \"ltc-\u003eflush\" in \"nvkm_vm_unmap_at\" as well? I can barely remember why we add that flush before... is it because we were using PRAMIN read/write page table?",
+      "parentUuid": "4ecb74e2_8696aa6a",
+      "revId": "243ae6fee85698240044582578d37916a3595dcd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
