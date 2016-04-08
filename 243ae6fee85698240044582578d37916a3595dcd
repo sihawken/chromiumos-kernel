@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4ecb74e2_c6a0a2ba",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/mmu/base.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 883,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2016-04-08T03:05:31Z",
+      "side": 1,
+      "message": "This is a good cleanup change, but I\u0027d rather see a separate CL for already existing code. My comment was only for the newly added code.",
+      "range": {
+        "startLine": 870,
+        "startChar": 0,
+        "endLine": 883,
+        "endChar": 11
+      },
+      "revId": "243ae6fee85698240044582578d37916a3595dcd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4ecb74e2_8696aa6a",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/mmu/base.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 967,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2016-04-08T03:05:31Z",
+      "side": 1,
+      "message": "I don\u0027t think we need ltc-\u003eflush() here, because only the CPU writes to the page tables.",
+      "revId": "243ae6fee85698240044582578d37916a3595dcd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
