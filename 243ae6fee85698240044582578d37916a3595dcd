@@ -57,6 +57,24 @@
       "revId": "243ae6fee85698240044582578d37916a3595dcd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4ecb74e2_065e3a4f",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/mmu/base.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 967,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2016-04-08T04:46:04Z",
+      "side": 1,
+      "message": "There is a comment explaining the flush there. Basically that\u0027s because of the unmap semantics. We just can\u0027t allow any memory writes after unmap returns and having some dirty lines in the L2 cache would cause a write back at some point in the future.\n\nFor sparse pages, do we have actual pages (with potentially written data) mapped there or just dummy entries in the PTE?",
+      "parentUuid": "4ecb74e2_66b0ce07",
+      "revId": "243ae6fee85698240044582578d37916a3595dcd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
