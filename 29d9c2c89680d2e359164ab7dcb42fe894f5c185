@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4ecb74e2_a64be659",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/mmu/base.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 955,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2016-04-08T07:34:48Z",
+      "side": 1,
+      "message": "This line can be removed as well.",
+      "range": {
+        "startLine": 955,
+        "startChar": 0,
+        "endLine": 955,
+        "endChar": 14
+      },
+      "revId": "29d9c2c89680d2e359164ab7dcb42fe894f5c185",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4ecb74e2_86506a09",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/mmu/base.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 959,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2016-04-08T07:34:48Z",
+      "side": 1,
+      "message": "I don\u0027t think we really need this comment. I believe it\u0027s clear from the code.",
+      "range": {
+        "startLine": 956,
+        "startChar": 0,
+        "endLine": 959,
+        "endChar": 6
+      },
+      "revId": "29d9c2c89680d2e359164ab7dcb42fe894f5c185",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
