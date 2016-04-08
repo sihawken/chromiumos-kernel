@@ -122,6 +122,24 @@
       "revId": "f17c0118fec3448d36b9ea6ac0ee64c6674171e1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8e3e4c48_a302245c",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/mmu/base.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 953,
+      "author": {
+        "id": 1001463
+      },
+      "writtenOn": "2016-04-08T01:14:41Z",
+      "side": 1,
+      "message": "Done. Can we do the same in \"nvkm_vm_unmap_at\" and \"nvkm_vm_map*\" functions?",
+      "parentUuid": "0eb6dc04_4897cc72",
+      "revId": "f17c0118fec3448d36b9ea6ac0ee64c6674171e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
