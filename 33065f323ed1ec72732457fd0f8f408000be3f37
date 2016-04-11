@@ -16,6 +16,24 @@
       "revId": "33065f323ed1ec72732457fd0f8f408000be3f37",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0b06ce0a_1f8ce7f8",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1000853
+      },
+      "writtenOn": "2016-04-11T12:17:29Z",
+      "side": 1,
+      "message": "The next line starts with \"#else\" which is probably eaten by repo, not git. I\u0027ll add a space in front of it.",
+      "parentUuid": "0eb6dc04_ced4050b",
+      "revId": "33065f323ed1ec72732457fd0f8f408000be3f37",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
