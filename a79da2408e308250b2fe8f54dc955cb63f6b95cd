@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0e217c86_5eec9507",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2016-04-11T09:55:23Z",
+      "side": 1,
+      "message": "CHROMIUM:",
+      "revId": "a79da2408e308250b2fe8f54dc955cb63f6b95cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0e217c86_bea029cb",
+        "filename": "drivers/gpu/drm/img-rogue/ra.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 187,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2016-04-11T09:55:23Z",
+      "side": 1,
+      "message": "This patch would be a lot smaller if you defined this as an RA_Alloc_Array()\u0027 in addition to RA_Alloc:\n\n IMG_BOOL\n RA_Alloc_Array (RA_ARENA *pArena, \n          RA_LENGTH_T uSize,\n          IMG_UINT8 uNum,\n          RA_FLAGS_T uFlags,\n          RA_LENGTH_T uAlignment,\n          RA_BASE_T *pBase,\n          RA_LENGTH_T *pActualSize,\n          RA_PERISPAN_HANDLE *phPriv);\n\nAnd then just implemented the old RA_Alloc(), like this in this header file:\n\n static inline IMG_BOOL\n RA_Alloc (RA_ARENA *pArena, \n          RA_LENGTH_T uSize,\n          RA_FLAGS_T uFlags,\n          RA_LENGTH_T uAlignment,\n          RA_BASE_T *pBase,\n          RA_LENGTH_T *pActualSize,\n          RA_PERISPAN_HANDLE *phPriv)\n {\n   return RA_Alloc_Array(pArena, uSize, 1, uFlags,\n                         uAlignment, pBase, pActualSize,\n                         phPriv);\n }",
+      "range": {
+        "startLine": 187,
+        "startChar": 0,
+        "endLine": 187,
+        "endChar": 8
+      },
+      "revId": "a79da2408e308250b2fe8f54dc955cb63f6b95cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0e217c86_1ecbfd8f",
+        "filename": "drivers/gpu/drm/img-rogue/rgx_options_km.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2016-04-11T09:55:23Z",
+      "side": 1,
+      "message": "Why is this changing in this patch?",
+      "revId": "a79da2408e308250b2fe8f54dc955cb63f6b95cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
