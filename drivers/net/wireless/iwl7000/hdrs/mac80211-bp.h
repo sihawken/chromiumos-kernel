@@ -1563,7 +1563,7 @@ cfg80211_scan_req_bssid(struct cfg80211_scan_request *scan_req)
 	return NULL;
 }
 
-#if CFG80211_VERSION < KERNEL_VERSION(4,7,0)
+#if CFG80211_VERSION < KERNEL_VERSION(4,4,0)
 /* this was originally in 3.10, but causes nasty warnings
  * due to the enum ieee80211_band removal - use the inline
  * to avoid that.
