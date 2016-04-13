@@ -16,6 +16,24 @@
       "revId": "629f743f9ddf941d6e08a0e7bc6f586bad82395d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "cb1d96f8_5db20f58",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1146300
+      },
+      "writtenOn": "2016-04-13T01:34:28Z",
+      "side": 1,
+      "message": "You may have a point, especially since the watchdog is supposed to be used to reset the system only as a last resort if everything else fails. There should be a better way to achieve a \"standard\" reset. I\u0027ll look into it some more.",
+      "parentUuid": "cb1d96f8_ddd61f72",
+      "revId": "629f743f9ddf941d6e08a0e7bc6f586bad82395d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
