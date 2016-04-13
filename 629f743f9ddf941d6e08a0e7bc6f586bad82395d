@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "cb1d96f8_ddd61f72",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1000039
+      },
+      "writtenOn": "2016-04-13T01:30:08Z",
+      "side": 1,
+      "message": "my recollections of how this watchdog operates are very vague, sorry, I don\u0027t know why it does not boot if a different watchdog is used.\n\nBut in general - if the system was reboot by the watchdog bite, even if intentional, it seems to make sense to report the reset reason as \u0027reset by watchdog\u0027.",
+      "revId": "629f743f9ddf941d6e08a0e7bc6f586bad82395d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
