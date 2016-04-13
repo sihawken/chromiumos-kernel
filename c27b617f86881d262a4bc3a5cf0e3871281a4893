@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0bc5eecd_078e38f0",
+        "filename": "drivers/spi/spi-qup.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 438,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2016-04-13T18:07:17Z",
+      "side": 1,
+      "message": "As you might guess, this doesn\u0027t address my question in the previous CL. I\u0027d like the comment to explain why v1 doesn\u0027t need this.\n\nMy hunch is based on the code in the irq handler below: it\u0027s already calling complete() in \"done\" case and \"v1\" might already be hitting that case.",
+      "revId": "c27b617f86881d262a4bc3a5cf0e3871281a4893",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0bc5eecd_2778948e",
+        "filename": "drivers/spi/spi-qup.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 585,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2016-04-13T18:07:17Z",
+      "side": 1,
+      "message": "Is complete() called twice for !qup_v1 case where there is a completion handler that also calls complete()?",
+      "revId": "c27b617f86881d262a4bc3a5cf0e3871281a4893",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
