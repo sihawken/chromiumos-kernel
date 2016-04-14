@@ -532,7 +532,7 @@ static ssize_t show_set_fw(struct device *dev,
 	u8 rbuf[32];
 	struct i2c_client *client = to_i2c_client(dev);
 
-	ret = elan_fw_update(client);
+	ret = elan_fw_update(client, buf);
 	if (ret)
 		sprintf(rbuf, "firmware update failed.\n");
 	else
