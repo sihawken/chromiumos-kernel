@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "cb4af641_f5bc922d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1107229
+      },
+      "writtenOn": "2016-04-15T12:36:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0e217c86_5eec9507",
+      "revId": "a79da2408e308250b2fe8f54dc955cb63f6b95cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0e217c86_bea029cb",
         "filename": "drivers/gpu/drm/img-rogue/ra.h",
         "patchSetId": 1
@@ -42,6 +60,30 @@
     },
     {
       "key": {
+        "uuid": "cb4af641_15b2f656",
+        "filename": "drivers/gpu/drm/img-rogue/ra.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 187,
+      "author": {
+        "id": 1107229
+      },
+      "writtenOn": "2016-04-15T12:36:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0e217c86_bea029cb",
+      "range": {
+        "startLine": 187,
+        "startChar": 0,
+        "endLine": 187,
+        "endChar": 8
+      },
+      "revId": "a79da2408e308250b2fe8f54dc955cb63f6b95cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0e217c86_1ecbfd8f",
         "filename": "drivers/gpu/drm/img-rogue/rgx_options_km.h",
         "patchSetId": 1
@@ -53,6 +95,24 @@
       "writtenOn": "2016-04-11T09:55:23Z",
       "side": 1,
       "message": "Why is this changing in this patch?",
+      "revId": "a79da2408e308250b2fe8f54dc955cb63f6b95cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "cb4af641_35affaf1",
+        "filename": "drivers/gpu/drm/img-rogue/rgx_options_km.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1107229
+      },
+      "writtenOn": "2016-04-15T12:36:42Z",
+      "side": 1,
+      "message": "Probably a merge error on my part.  I\u0027ve fixed it now.",
+      "parentUuid": "0e217c86_1ecbfd8f",
       "revId": "a79da2408e308250b2fe8f54dc955cb63f6b95cd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
