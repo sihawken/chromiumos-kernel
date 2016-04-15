@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8859e447_68b903ed",
+        "filename": "kernel/sched/fair.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 4797,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2016-04-15T18:17:05Z",
+      "side": 1,
+      "message": "AFAICT, \"too many migrations\" \u003d\u003d (migrations that cost more to do than what we would save).\n\nThis function is just computing the energy_diff.  Adding a dead zone sounds like policy.\n\nI would rather keep this function simple, and let it do as advertised (compute the energy difference).\n\nLet the consumer of this value apply a dead-zone when taking a decision.\n\n\n\n\nAlthough, it sounds like what we would really want to do is quantify/compute the cost of changing the energy distribution, and then do the comparison between what we would save, versus what it costs:\n\n expected_savings \u003d energy_diff();\n\n if (expected_savings \u003e energy_cost(eenv))\n   do_migration;",
+      "range": {
+        "startLine": 4797,
+        "startChar": 32,
+        "endLine": 4797,
+        "endChar": 51
+      },
+      "revId": "45046892b3ec41e15ac935dcf51d2cca4eaa16ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8859e447_c8a0efb9",
+        "filename": "kernel/sched/fair.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 4802,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2016-04-15T18:17:05Z",
+      "side": 1,
+      "message": "nit: space around operators.  Hmm... didn\u0027t repo upload complain about this?",
+      "range": {
+        "startLine": 4802,
+        "startChar": 20,
+        "endLine": 4802,
+        "endChar": 21
+      },
+      "revId": "45046892b3ec41e15ac935dcf51d2cca4eaa16ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
