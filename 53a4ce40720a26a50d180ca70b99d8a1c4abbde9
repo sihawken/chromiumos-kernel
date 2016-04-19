@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a8c4e87d_b9b23f08",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2016-04-19T17:29:37Z",
+      "side": 1,
+      "message": "Please change the subject to:\n\nCHROMIUM: platform/chrome: remove the dependency on CHROMEOS_VBC_EC from CHROMEOS_OF_FIRMWARE",
+      "revId": "53a4ce40720a26a50d180ca70b99d8a1c4abbde9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a8c4e87d_79cdc782",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2016-04-19T17:29:37Z",
+      "side": 1,
+      "message": "s/remove/Remove/\ns/hvae/have/\nadd empty line before \"BUG\"",
+      "revId": "53a4ce40720a26a50d180ca70b99d8a1c4abbde9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
