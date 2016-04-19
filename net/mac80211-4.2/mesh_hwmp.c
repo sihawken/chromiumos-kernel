@@ -335,6 +335,7 @@ u32 airtime_link_metric_get(struct ieee80211_local *local,
 	int err;
 	u32 tx_time, estimated_retx;
 	u64 result;
+	u32 bitrate_avg = sta->mesh->bitrate_avg;
 
 	if (sta->mesh->fail_avg >= 100)
 		return MAX_METRIC;
@@ -344,11 +345,33 @@ u32 airtime_link_metric_get(struct ieee80211_local *local,
 
 	err = (sta->mesh->fail_avg << ARITH_SHIFT) / 100;
 
+#ifdef CONFIG_MAC80211_DEBUGFS
+	/* 
+	 * degra rate with the following rules.
+	 * - assume -100db the lowest signal strength. 
+	 * - the rate remains same until -40 and drops by half every 6 db there after.
+	 */
+	if ( sta->link_degrade_db) {
+		if ((ewma_read(&sta->avg_signal)) < 99 && bitrate_avg > 6000) {
+			int avg_signal;
+			avg_signal = (s8) -ewma_read(&sta->avg_signal);
+			if ((avg_signal - (int)sta->link_degrade_db) < -99) {
+				bitrate_avg = 6000;
+			} else {
+				int db_change=0;
+				if ((avg_signal - sta->link_degrade_db) < -40) {
+					/* the new degraded signal falls below -40, calculate how much below 40 */
+					db_change =  -40 - (avg_signal - sta->link_degrade_db);
+				}
+				bitrate_avg =  6000 + (bitrate_avg - 6000)/(1 << (db_change/6));
+			}
+		}
+	}
+#endif
 	/* bitrate is in units of 1 Kbps, while we need rate in units of
 	 * 1Mbps. This will be corrected on tx_time computation.
 	 */
-	tx_time = (device_constant + 1000 * test_frame_len /
-		sta->mesh->bitrate_avg);
+	tx_time = (device_constant + 1000 * test_frame_len / bitrate_avg);
 	estimated_retx = ((1 << (2 * ARITH_SHIFT)) / (s_unit - err));
 	result = (tx_time * estimated_retx) >> (2 * ARITH_SHIFT) ;
 	return (u32)result;
