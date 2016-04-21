@@ -387,6 +387,24 @@
     },
     {
       "key": {
+        "uuid": "c8e03c3f_22fb435e",
+        "filename": "drivers/mfd/cros_ec_ish.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 203,
+      "author": {
+        "id": 1109315
+      },
+      "writtenOn": "2016-04-21T18:35:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8eb56cae_7ae99799",
+      "revId": "9dd2b0ed46d5592ef73ec6022ca207a00edd4705",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8eb56cae_1aee5ba3",
         "filename": "drivers/mfd/cros_ec_ish.c",
         "patchSetId": 1
@@ -398,6 +416,24 @@
       "writtenOn": "2016-04-05T17:42:49Z",
       "side": 1,
       "message": "static?",
+      "revId": "9dd2b0ed46d5592ef73ec6022ca207a00edd4705",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c8e03c3f_0200bf24",
+        "filename": "drivers/mfd/cros_ec_ish.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 215,
+      "author": {
+        "id": 1109315
+      },
+      "writtenOn": "2016-04-21T18:35:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8eb56cae_1aee5ba3",
       "revId": "9dd2b0ed46d5592ef73ec6022ca207a00edd4705",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -490,6 +526,24 @@
     },
     {
       "key": {
+        "uuid": "c8e03c3f_82816ff0",
+        "filename": "drivers/mfd/cros_ec_ish.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 568,
+      "author": {
+        "id": 1109315
+      },
+      "writtenOn": "2016-04-21T18:35:44Z",
+      "side": 1,
+      "message": "This check is probably unnecessary. In the early phase of this driver, when the driver was a module, I thought I had hit a condition after several cycles of modprobe/rmmod that was fixed with this check. But this condition is not unreproducible. Removed check.",
+      "parentUuid": "8eb56cae_ba6cefd5",
+      "revId": "9dd2b0ed46d5592ef73ec6022ca207a00edd4705",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8eb56cae_5a6133db",
         "filename": "drivers/mfd/cros_ec_ish.c",
         "patchSetId": 1
@@ -501,6 +555,24 @@
       "writtenOn": "2016-04-05T17:42:49Z",
       "side": 1,
       "message": "How can this happen?",
+      "revId": "9dd2b0ed46d5592ef73ec6022ca207a00edd4705",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c8e03c3f_026efffc",
+        "filename": "drivers/mfd/cros_ec_ish.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 574,
+      "author": {
+        "id": 1109315
+      },
+      "writtenOn": "2016-04-21T18:35:44Z",
+      "side": 1,
+      "message": "Same explanation as above: I can no longer reproduce the condition that this was meant to fix after multiple cycles of modprobe/rmmod. Removed check.",
+      "parentUuid": "8eb56cae_5a6133db",
       "revId": "9dd2b0ed46d5592ef73ec6022ca207a00edd4705",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
