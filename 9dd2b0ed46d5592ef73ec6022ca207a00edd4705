@@ -596,6 +596,24 @@
     },
     {
       "key": {
+        "uuid": "c8e03c3f_02d27fd4",
+        "filename": "drivers/mfd/cros_ec_ish.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 593,
+      "author": {
+        "id": 1109315
+      },
+      "writtenOn": "2016-04-21T18:39:32Z",
+      "side": 1,
+      "message": "Makes sense: done.",
+      "parentUuid": "8eb56cae_1a7bbb8d",
+      "revId": "9dd2b0ed46d5592ef73ec6022ca207a00edd4705",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8eb56cae_9a4c8b73",
         "filename": "drivers/mfd/cros_ec_ish.c",
         "patchSetId": 1
