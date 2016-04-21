@@ -34,6 +34,7 @@
 #include <linux/module.h>
 #include <linux/moduleparam.h>
 #include <linux/slab.h>
+#include <linux/sched.h>
 #include <drm/drmP.h>
 #include <drm/drm_core.h>
 
@@ -232,16 +233,23 @@ int drm_setmaster_ioctl(struct drm_device *dev, void *data,
 	if (file_priv->is_master)
 		return 0;
 
+	printk("DDD drm_master_relax is: %d sysadmin: %d pid %d %d", drm_master_relax, capable(CAP_SYS_ADMIN), task_pid_nr(current), pid_nr(file_priv->pid));
 	if (!drm_master_relax || !capable(CAP_SYS_ADMIN)) {
 		if (file_priv->minor->master &&
-				file_priv->minor->master != file_priv->master)
+				file_priv->minor->master != file_priv->master) {
+			printk("DDD fail reason minor->master = %p master = %p", file_priv->minor->master, file_priv->master);
 			return -EINVAL;
+		}
 
-		if (!file_priv->master)
+		if (!file_priv->master) {
+			printk("DDD fail we dont have master object");
 			return -EINVAL;
+		}
 
-		if (file_priv->minor->master)
+		if (file_priv->minor->master) {
+			printk("DDD fail there is no minor master object");
 			return -EINVAL;
+		}
 	}
 
 	mutex_lock(&dev->struct_mutex);
@@ -262,11 +270,16 @@ int drm_setmaster_ioctl(struct drm_device *dev, void *data,
 int drm_dropmaster_ioctl(struct drm_device *dev, void *data,
 			 struct drm_file *file_priv)
 {
-	if (!file_priv->is_master)
+	printk("DDD called dropmaster pid %d %d", task_pid_nr(current), pid_nr(file_priv->pid));
+	if (!file_priv->is_master) {
+		printk("DDD failed to drop master because we are not master");
 		return -EINVAL;
+	}
 
-	if (!file_priv->minor->master)
+	if (!file_priv->minor->master) {
+		printk("DDD failed to drop master because there is no minor->master");
 		return -EINVAL;
+	}
 
 	mutex_lock(&dev->struct_mutex);
 	if (dev->driver->master_drop)

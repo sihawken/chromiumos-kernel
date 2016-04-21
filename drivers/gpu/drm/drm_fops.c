@@ -38,6 +38,7 @@
 #include <linux/poll.h>
 #include <linux/slab.h>
 #include <linux/module.h>
+#include <linux/sched.h>
 
 /* from BKL pushdown: note that nothing else serializes idr_find() */
 DEFINE_MUTEX(drm_global_mutex);
@@ -289,6 +290,13 @@ static int drm_open_helper(struct inode *inode, struct file *filp,
 			goto out_free;
 	}
 
+	{
+		char comm[TASK_COMM_LEN];
+		get_task_comm(comm, current);
+		comm[TASK_COMM_LEN-1] = 0;
+		printk("DDD creating %s DRM task by %s %d\n", dev->driver->name, comm, task_pid_nr(current));
+	}
+
 	/* if there is no current master make this fd it, but do not create
 	 * any master object for render clients */
 	mutex_lock(&dev->struct_mutex);
@@ -303,6 +311,7 @@ static int drm_open_helper(struct inode *inode, struct file *filp,
 			goto out_free;
 		}
 
+		printk("DDD creating new DRM object as master pid %d %d\n", task_pid_nr(current), pid_nr(priv->pid));
 		priv->is_master = 1;
 		/* take another reference for the copy in the local file priv */
 		priv->master = drm_master_get(master_ptr);
@@ -334,6 +343,7 @@ static int drm_open_helper(struct inode *inode, struct file *filp,
 		}
 		priv->minor->master = master_ptr;
 	} else if (!drm_is_render_client(priv)) {
+		printk("DDD creating new DRM object as slave pid = %d %d\n", task_pid_nr(current), pid_nr(priv->pid));
 		/* get a reference to the master */
 		priv->master = drm_master_get(priv->minor->master);
 	}
@@ -450,6 +460,8 @@ int drm_release(struct inode *inode, struct file *filp)
 		  task_pid_nr(current),
 		  (long)old_encode_dev(file_priv->minor->device),
 		  dev->open_count);
+
+	printk("DDD drm_release %s count %d pid %d %d", dev->driver->name, dev->open_count, task_pid_nr(current), pid_nr(file_priv->pid));
 
 	/* Release any auth tokens that might point to this file_priv,
 	   (do that under the drm_global_mutex) */
