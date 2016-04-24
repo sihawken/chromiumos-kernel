@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c8e03c3f_7a5fa81c",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8173-elm.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1138669
+      },
+      "writtenOn": "2016-04-24T10:55:19Z",
+      "side": 1,
+      "message": "Refer to http://www.serverphorums.com/read.php?12,1318013, we need to find a \"best\" value to cover HS400 mode if default value( 0x14015) does not work.\n\nWhere do you derive this value for Elm? Is this value subject to new eMMC or board?\n\nThanks",
+      "revId": "3de8208a6a50739c3e01dc13478efa3342e0424f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
