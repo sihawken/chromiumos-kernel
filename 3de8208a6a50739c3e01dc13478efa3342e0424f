@@ -52,6 +52,24 @@
       "revId": "3de8208a6a50739c3e01dc13478efa3342e0424f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c8e03c3f_4d5dcc19",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8173-elm.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1126319
+      },
+      "writtenOn": "2016-04-25T07:48:43Z",
+      "side": 1,
+      "message": "Hi Paris,\n\nIn Our MT8173 tablet board, 0x19000 can support Hynix/Samsung eMMC.\n\nIf one day, We find that this parameter is not suitable for some EMMC chip, We may also add a supported list array at DTS, each eMMC part number has a independent hs400-ds-delay.\n\nThx!",
+      "parentUuid": "c8e03c3f_6d5ff01c",
+      "revId": "3de8208a6a50739c3e01dc13478efa3342e0424f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
