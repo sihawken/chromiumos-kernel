@@ -16,6 +16,24 @@
       "revId": "3de8208a6a50739c3e01dc13478efa3342e0424f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c8e03c3f_7aa848b2",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8173-elm.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1126319
+      },
+      "writtenOn": "2016-04-25T01:42:12Z",
+      "side": 1,
+      "message": "Hi, the 0x19000 is from other MT8173 boards with Samsung eMMC.\nusually, this value subject to eMMC chip, different chip may give a different timing.",
+      "parentUuid": "c8e03c3f_7a5fa81c",
+      "revId": "3de8208a6a50739c3e01dc13478efa3342e0424f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
