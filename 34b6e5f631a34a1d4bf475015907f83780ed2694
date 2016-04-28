@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "480b6d61_58ffec11",
+        "filename": "drivers/gpu/drm/mediatek/mtk_drm_hdmi_drv.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1126649
+      },
+      "writtenOn": "2016-04-28T11:53:30Z",
+      "side": 1,
+      "message": "Remove this blank line",
+      "range": {
+        "startLine": 147,
+        "startChar": 0,
+        "endLine": 147,
+        "endChar": 3
+      },
+      "revId": "34b6e5f631a34a1d4bf475015907f83780ed2694",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "48d9ad3d_a5942a55",
         "filename": "drivers/gpu/drm/mediatek/mtk_hdmi_hdcp.c",
         "patchSetId": 13
@@ -53,6 +76,75 @@
       "writtenOn": "2016-04-27T08:40:35Z",
       "side": 1,
       "message": "add..\n\tdrm_modeset_unlock(\u0026mc-\u003econnection_mutex);\n\tmutex_unlock(\u0026mc-\u003emutex);",
+      "revId": "34b6e5f631a34a1d4bf475015907f83780ed2694",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "480b6d61_9820348d",
+        "filename": "drivers/gpu/drm/mediatek/mtk_hdmi_hw.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1126649
+      },
+      "writtenOn": "2016-04-28T11:53:30Z",
+      "side": 1,
+      "message": "Max 80 characters in one line.",
+      "range": {
+        "startLine": 69,
+        "startChar": 0,
+        "endLine": 70,
+        "endChar": 151
+      },
+      "revId": "34b6e5f631a34a1d4bf475015907f83780ed2694",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "480b6d61_b80ff81d",
+        "filename": "drivers/gpu/drm/mediatek/mtk_hdmi_regs.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1126649
+      },
+      "writtenOn": "2016-04-28T11:53:30Z",
+      "side": 1,
+      "message": "One more \u0027tab\u0027.",
+      "range": {
+        "startLine": 114,
+        "startChar": 21,
+        "endLine": 114,
+        "endChar": 25
+      },
+      "revId": "34b6e5f631a34a1d4bf475015907f83780ed2694",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "480b6d61_181d6457",
+        "filename": "drivers/gpu/drm/mediatek/mtk_hdmi_regs.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1126649
+      },
+      "writtenOn": "2016-04-28T11:53:30Z",
+      "side": 1,
+      "message": "One more \u0027tab\u0027.",
+      "range": {
+        "startLine": 116,
+        "startChar": 22,
+        "endLine": 116,
+        "endChar": 26
+      },
       "revId": "34b6e5f631a34a1d4bf475015907f83780ed2694",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
