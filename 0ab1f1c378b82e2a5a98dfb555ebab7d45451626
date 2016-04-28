@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "480b6d61_44b6eced",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 10
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2016-04-28T04:00:48Z",
+      "side": 1,
+      "message": "This was in January too, any update?",
+      "revId": "0ab1f1c378b82e2a5a98dfb555ebab7d45451626",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
