@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "08689501_e9f52fdc",
+        "filename": "drivers/spi/spi-qup.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 648,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2016-04-28T18:58:12Z",
+      "side": 1,
+      "message": "\"case\" should be on the same indentation level as \"switch\".",
+      "revId": "bed534af06789b8585064ed98be57bdb1721a834",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
