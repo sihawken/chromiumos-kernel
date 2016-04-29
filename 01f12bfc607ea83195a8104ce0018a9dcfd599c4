@@ -1,0 +1,208 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "08d5f532_a148a678",
+        "filename": "drivers/gpu/drm/mediatek/mtk_drm_hdmi_drv.c",
+        "patchSetId": 16
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2016-04-29T08:05:44Z",
+      "side": 1,
+      "message": "Alphabetical order?",
+      "revId": "01f12bfc607ea83195a8104ce0018a9dcfd599c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "08d5f532_4158e246",
+        "filename": "drivers/gpu/drm/mediatek/mtk_drm_hdmi_drv.c",
+        "patchSetId": 16
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2016-04-29T08:05:44Z",
+      "side": 1,
+      "message": "Really? Why is that an error?",
+      "revId": "01f12bfc607ea83195a8104ce0018a9dcfd599c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "08d5f532_815eca33",
+        "filename": "drivers/gpu/drm/mediatek/mtk_drm_hdmi_drv.c",
+        "patchSetId": 16
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2016-04-29T08:05:44Z",
+      "side": 1,
+      "message": "Drop this line",
+      "revId": "01f12bfc607ea83195a8104ce0018a9dcfd599c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "08d5f532_0131bafb",
+        "filename": "drivers/gpu/drm/mediatek/mtk_drm_hdmi_drv.c",
+        "patchSetId": 16
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2016-04-29T08:05:44Z",
+      "side": 1,
+      "message": "goto is not really necessary here, you can just call return in the code, and please return a sensible -E* value, not just -1.",
+      "revId": "01f12bfc607ea83195a8104ce0018a9dcfd599c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "08d5f532_e1358ee7",
+        "filename": "drivers/gpu/drm/mediatek/mtk_hdmi_ddc_drv.c",
+        "patchSetId": 16
+      },
+      "lineNbr": 227,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2016-04-29T08:05:44Z",
+      "side": 1,
+      "message": "Can you do that with a loop instead?",
+      "revId": "01f12bfc607ea83195a8104ce0018a9dcfd599c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "08d5f532_c13a92d7",
+        "filename": "drivers/gpu/drm/mediatek/mtk_hdmi_ddc_drv.c",
+        "patchSetId": 16
+      },
+      "lineNbr": 235,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2016-04-29T08:05:44Z",
+      "side": 1,
+      "message": "Please don\u0027t. I think there is a function to test the first bit that is set.",
+      "revId": "01f12bfc607ea83195a8104ce0018a9dcfd599c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "08d5f532_a13f86c5",
+        "filename": "drivers/gpu/drm/mediatek/mtk_hdmi_hdcp.c",
+        "patchSetId": 16
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2016-04-29T08:05:44Z",
+      "side": 1,
+      "message": "buf[i]",
+      "revId": "01f12bfc607ea83195a8104ce0018a9dcfd599c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "08d5f532_412fc291",
+        "filename": "drivers/gpu/drm/mediatek/mtk_hdmi_hdcp.c",
+        "patchSetId": 16
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2016-04-29T08:05:44Z",
+      "side": 1,
+      "message": "it\u0027s more like set_bits ?",
+      "revId": "01f12bfc607ea83195a8104ce0018a9dcfd599c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "08d5f532_212cb69a",
+        "filename": "drivers/gpu/drm/mediatek/mtk_hdmi_hdcp.c",
+        "patchSetId": 16
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2016-04-29T08:05:44Z",
+      "side": 1,
+      "message": "return 0;",
+      "revId": "01f12bfc607ea83195a8104ce0018a9dcfd599c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "08d5f532_01189a73",
+        "filename": "drivers/gpu/drm/mediatek/mtk_hdmi_hdcp.c",
+        "patchSetId": 16
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2016-04-29T08:05:44Z",
+      "side": 1,
+      "message": "Suggest you use a loop.",
+      "revId": "01f12bfc607ea83195a8104ce0018a9dcfd599c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "08d5f532_e11c6e69",
+        "filename": "drivers/gpu/drm/mediatek/mtk_hdmi_hdcp.c",
+        "patchSetId": 16
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2016-04-29T08:05:44Z",
+      "side": 1,
+      "message": "same",
+      "revId": "01f12bfc607ea83195a8104ce0018a9dcfd599c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "08d5f532_c111724f",
+        "filename": "drivers/gpu/drm/mediatek/mtk_hdmi_hdcp.c",
+        "patchSetId": 16
+      },
+      "lineNbr": 256,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2016-04-29T08:05:44Z",
+      "side": 1,
+      "message": "Split those in functions.",
+      "revId": "01f12bfc607ea83195a8104ce0018a9dcfd599c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
