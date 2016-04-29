@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "08d5f532_4720f2e7",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2016-04-29T16:56:04Z",
+      "side": 1,
+      "message": "\"git cherry-pick -x\" generates a very specific format for this line. When adding this line by hand, please use exactly this format:\n(cherry picked from commit f3262e6d20cf91ad964b565128a6e16976e01cf2)\n\nSome of the other commits in the series have \"from the\" or something other than four words and a SHA1. Please fix the commit messages.",
+      "revId": "cc18a1d1565ba32021205759f04b2b64021462f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
