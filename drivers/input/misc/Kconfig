@@ -735,4 +735,10 @@ config INPUT_DRV2667_HAPTICS
 	  To compile this driver as a module, choose M here: the
 	  module will be called drv260x-haptics.
 
+config INPUT_CROS_EC
+	tristate "ChromeOS EC general input devices support"
+	depends on MFD_CROS_EC
+	help
+	  Say Y to ...
+
 endif
