@@ -768,6 +768,29 @@
     },
     {
       "key": {
+        "uuid": "8d149734_dfd673d4",
+        "filename": "drivers/gpu/drm/mediatek/mtk_hdmi_hw.c",
+        "patchSetId": 16
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2016-05-03T12:09:11Z",
+      "side": 1,
+      "message": "80-cols everywhere in the kernel.",
+      "range": {
+        "startLine": 69,
+        "startChar": 0,
+        "endLine": 69,
+        "endChar": 105
+      },
+      "revId": "01f12bfc607ea83195a8104ce0018a9dcfd599c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8d149734_1f12aba2",
         "filename": "drivers/gpu/drm/mediatek/mtk_hdmi_regs.h",
         "patchSetId": 16
