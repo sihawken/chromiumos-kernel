@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "8d5c9765_79f2a718",
+        "filename": "arch/arm64/boot/dts/rockchip/rk3399-gru.dtsi",
+        "patchSetId": 2
+      },
+      "lineNbr": 545,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2016-05-03T20:51:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8d149734_224af46f",
+      "range": {
+        "startLine": 544,
+        "startChar": 0,
+        "endLine": 545,
+        "endChar": 13
+      },
+      "revId": "8c255623bef5169d8d40529ae53c68bb43733b09",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8d149734_e25bdc41",
         "filename": "arch/arm64/boot/dts/rockchip/rk3399-gru.dtsi",
         "patchSetId": 2
@@ -71,6 +95,30 @@
     },
     {
       "key": {
+        "uuid": "8d5c9765_59f7e306",
+        "filename": "arch/arm64/boot/dts/rockchip/rk3399-gru.dtsi",
+        "patchSetId": 2
+      },
+      "lineNbr": 587,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2016-05-03T20:51:53Z",
+      "side": 1,
+      "message": "Not that I know of. Dropped.",
+      "parentUuid": "8d149734_423a88d7",
+      "range": {
+        "startLine": 587,
+        "startChar": 2,
+        "endLine": 587,
+        "endChar": 26
+      },
+      "revId": "8c255623bef5169d8d40529ae53c68bb43733b09",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8d149734_c2069811",
         "filename": "arch/arm64/boot/dts/rockchip/rk3399-gru.dtsi",
         "patchSetId": 2
@@ -82,6 +130,30 @@
       "writtenOn": "2016-05-03T17:19:04Z",
       "side": 1,
       "message": "Can we enable now with Shawn\u0027s latest?",
+      "range": {
+        "startLine": 609,
+        "startChar": 1,
+        "endLine": 610,
+        "endChar": 21
+      },
+      "revId": "8c255623bef5169d8d40529ae53c68bb43733b09",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8d5c9765_b9db9f8b",
+        "filename": "arch/arm64/boot/dts/rockchip/rk3399-gru.dtsi",
+        "patchSetId": 2
+      },
+      "lineNbr": 610,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2016-05-03T20:51:53Z",
+      "side": 1,
+      "message": "Still get a lot of errors on the EC console, and my kernel hangs. The hang is probably not (entirely) the EC\u0027s fault, but AFAIK, the other errors are.",
+      "parentUuid": "8d149734_c2069811",
       "range": {
         "startLine": 609,
         "startChar": 1,
@@ -117,6 +189,30 @@
     },
     {
       "key": {
+        "uuid": "8d5c9765_f9e5174a",
+        "filename": "arch/arm64/boot/dts/rockchip/rk3399-gru.dtsi",
+        "patchSetId": 2
+      },
+      "lineNbr": 765,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2016-05-03T20:51:53Z",
+      "side": 1,
+      "message": "Will do. I thought I already synced with the changes in the private kernel.",
+      "parentUuid": "8d149734_824c2067",
+      "range": {
+        "startLine": 765,
+        "startChar": 1,
+        "endLine": 765,
+        "endChar": 11
+      },
+      "revId": "8c255623bef5169d8d40529ae53c68bb43733b09",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8d149734_225b141f",
         "filename": "arch/arm64/boot/dts/rockchip/rk3399-gru.dtsi",
         "patchSetId": 2
@@ -128,6 +224,24 @@
       "writtenOn": "2016-05-03T17:19:04Z",
       "side": 1,
       "message": "Think we want touchscreen and backlight pinctrl here even though they\u0027re not used yet?",
+      "revId": "8c255623bef5169d8d40529ae53c68bb43733b09",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8d5c9765_39d14f69",
+        "filename": "arch/arm64/boot/dts/rockchip/rk3399-gru.dtsi",
+        "patchSetId": 2
+      },
+      "lineNbr": 768,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2016-05-03T20:51:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8d149734_225b141f",
       "revId": "8c255623bef5169d8d40529ae53c68bb43733b09",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
