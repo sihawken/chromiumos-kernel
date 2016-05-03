@@ -25,6 +25,29 @@
     },
     {
       "key": {
+        "uuid": "8d5c9765_9c9329b4",
+        "filename": "arch/arm64/boot/dts/rockchip/rk3399-gru.dtsi",
+        "patchSetId": 3
+      },
+      "lineNbr": 322,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2016-05-03T22:43:20Z",
+      "side": 1,
+      "message": "Remove the TODO.  There was a Do Not Stuff option to source this from 3.3 instead of 1.8, presumably if we found that the LDO drop out was too much and we weren\u0027t making 1.5.\n\nI just sent an email asking about this.",
+      "range": {
+        "startLine": 322,
+        "startChar": 29,
+        "endLine": 322,
+        "endChar": 50
+      },
+      "revId": "062b140bbfba0a5c8d26dbcfa297035527ed663c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8d5c9765_1c1ef95f",
         "filename": "arch/arm64/boot/dts/rockchip/rk3399-gru.dtsi",
         "patchSetId": 3
