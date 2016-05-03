@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8d5c9765_fc2d0599",
+        "filename": "arch/arm64/boot/dts/rockchip/rk3399-gru.dtsi",
+        "patchSetId": 3
+      },
+      "lineNbr": 322,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2016-05-03T21:58:09Z",
+      "side": 1,
+      "message": "I don\u0027t know what this comment means.",
+      "range": {
+        "startLine": 322,
+        "startChar": 2,
+        "endLine": 322,
+        "endChar": 50
+      },
+      "revId": "062b140bbfba0a5c8d26dbcfa297035527ed663c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8d5c9765_1c1ef95f",
+        "filename": "arch/arm64/boot/dts/rockchip/rk3399-gru.dtsi",
+        "patchSetId": 3
+      },
+      "lineNbr": 414,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2016-05-03T21:58:09Z",
+      "side": 1,
+      "message": "I meant to remove this, since we\u0027re not bringing up display yet. I\u0027ll remove the properties but leave a TODO comment.",
+      "range": {
+        "startLine": 411,
+        "startChar": 2,
+        "endLine": 414,
+        "endChar": 19
+      },
+      "revId": "062b140bbfba0a5c8d26dbcfa297035527ed663c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8d5c9765_5c187170",
+        "filename": "arch/arm64/boot/dts/rockchip/rk3399-gru.dtsi",
+        "patchSetId": 3
+      },
+      "lineNbr": 533,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2016-05-03T21:58:09Z",
+      "side": 1,
+      "message": "I\u0027m going to take another crack at these. The private kernel has these on already, so presumably we *can* get them working.",
+      "range": {
+        "startLine": 529,
+        "startChar": 1,
+        "endLine": 533,
+        "endChar": 17
+      },
+      "revId": "062b140bbfba0a5c8d26dbcfa297035527ed663c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8d5c9765_bc0c2d33",
+        "filename": "arch/arm64/boot/dts/rockchip/rk3399-gru.dtsi",
+        "patchSetId": 3
+      },
+      "lineNbr": 547,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2016-05-03T21:58:09Z",
+      "side": 1,
+      "message": "Last time I tested the SPI flash, it didn\u0027t work properly from Linux. I\u0027ll take another look at this one.",
+      "range": {
+        "startLine": 546,
+        "startChar": 2,
+        "endLine": 547,
+        "endChar": 32
+      },
+      "revId": "062b140bbfba0a5c8d26dbcfa297035527ed663c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
