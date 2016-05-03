@@ -190,6 +190,30 @@
     },
     {
       "key": {
+        "uuid": "8d5c9765_5ceb51bf",
+        "filename": "arch/arm64/boot/dts/rockchip/rk3399-gru.dtsi",
+        "patchSetId": 2
+      },
+      "lineNbr": 610,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2016-05-03T21:21:08Z",
+      "side": 1,
+      "message": "Works without crashing now. There\u0027s still some significant noise (EC console is extra spammy with \u0027+\u0027 symbols; the kernel driver still shows some timeouts; and \u0027ectool\u0027 still gives an -ENOTTY error before getting the correct ioctl), but it\u0027s probably OK to turn this node back on now. Will do in next rev.",
+      "parentUuid": "8d5c9765_19a56bc6",
+      "range": {
+        "startLine": 609,
+        "startChar": 1,
+        "endLine": 610,
+        "endChar": 21
+      },
+      "revId": "8c255623bef5169d8d40529ae53c68bb43733b09",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8d149734_824c2067",
         "filename": "arch/arm64/boot/dts/rockchip/rk3399-gru.dtsi",
         "patchSetId": 2
