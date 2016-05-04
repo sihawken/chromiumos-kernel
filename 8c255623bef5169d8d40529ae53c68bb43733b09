@@ -72,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "ed70b31a_c753e0d1",
+        "filename": "arch/arm64/boot/dts/rockchip/rk3399-gru.dtsi",
+        "patchSetId": 2
+      },
+      "lineNbr": 548,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2016-05-04T20:08:52Z",
+      "side": 1,
+      "message": "BTW, Rockchip removed that in their private kernel, but if I do that, it isn\u0027t too happy. Still need to track down our differences.",
+      "parentUuid": "8d149734_e25bdc41",
+      "range": {
+        "startLine": 547,
+        "startChar": 0,
+        "endLine": 548,
+        "endChar": 67
+      },
+      "revId": "8c255623bef5169d8d40529ae53c68bb43733b09",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8d149734_423a88d7",
         "filename": "arch/arm64/boot/dts/rockchip/rk3399-gru.dtsi",
         "patchSetId": 2
