@@ -196,6 +196,18 @@ nvkm_fifo_uevent(struct nvkm_fifo *fifo)
 	nvkm_event_send(&fifo->uevent, 1, 0, &rep, sizeof(rep));
 }
 
+void
+nvkm_fifo_uevent_fault(struct nvkm_fifo *fifo, u32 chid)
+{
+	struct nvif_notify_uevent_rep rep = {
+		.type = 0xdeadbeef,
+		.chid = chid
+	};
+	pr_err("%s() send event for mmu fault\n", __func__);
+	nvkm_event_send(&fifo->uevent, 1, 0, &rep, sizeof(rep));
+	pr_err("%s() send event for mmu fault, done\n", __func__);
+}
+
 static int
 nvkm_fifo_eevent_ctor(struct nvkm_object *object, void *data, u32 size,
 		      struct nvkm_notify *notify)

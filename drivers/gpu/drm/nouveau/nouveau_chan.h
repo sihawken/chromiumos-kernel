@@ -47,12 +47,16 @@ struct nouveau_channel {
 	struct list_head pushbuf_queue;
 	struct task_struct *pushbuf_thread;
 	wait_queue_head_t pushbuf_waitqueue;
+	struct work_struct mmu_fault_work; 
 
 	struct {
 		struct nouveau_bo *buffer;
 		u32 offset;
 		struct nvif_notify notify;
 	} error_notifier;
+
+	bool recovery_pending;
+	struct mutex recovery_lock;
 };
 
 

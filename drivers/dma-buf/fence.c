@@ -63,10 +63,14 @@ EXPORT_SYMBOL(fence_context_alloc);
  *
  * Unlike fence_signal, this function must be called with fence->lock held.
  */
+extern bool dump_fence_read;
 int fence_signal_locked(struct fence *fence)
 {
 	struct fence_cb *cur, *tmp;
 	int ret = 0;
+
+	if (dump_fence_read)
+		pr_err("%s() fence=%p\n", __func__, fence);
 
 	if (WARN_ON(!fence))
 		return -EINVAL;
@@ -172,6 +176,10 @@ void fence_release(struct kref *kref)
 			container_of(kref, struct fence, refcount);
 
 	trace_fence_destroy(fence);
+
+	if (!list_empty(&fence->cb_list))
+		pr_err("%s() releasing fence %p but cb_list is not empty!\n",
+				__func__, fence);
 
 	BUG_ON(!list_empty(&fence->cb_list));
 

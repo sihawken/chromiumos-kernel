@@ -44,6 +44,8 @@ MODULE_PARM_DESC(vram_pushbuf, "Create DMA push buffers in VRAM");
 int nouveau_vram_pushbuf;
 module_param_named(vram_pushbuf, nouveau_vram_pushbuf, int, 0400);
 
+bool dump_fence_read = false;
+
 int
 nouveau_channel_idle(struct nouveau_channel *chan)
 {
@@ -60,9 +62,55 @@ nouveau_channel_idle(struct nouveau_channel *chan)
 	}
 
 	if (ret)
-		NV_PRINTK(error, cli, "failed to idle channel 0x%08x [%s]\n",
-			  chan->object->handle, nvxx_client(&cli->base)->name);
+		NV_PRINTK(error, cli, "failed to idle channel 0x%08x [%s] %d\n",
+			  chan->object->handle, nvxx_client(&cli->base)->name, chan->chid);
 	return ret;
+}
+
+static void
+nouveau_channel_mmu_fault_work(struct work_struct *work)
+{
+	struct nouveau_channel *chan = container_of(work, typeof(*chan),
+			mmu_fault_work);
+	struct nouveau_cli *cli = (void *)nvif_client(chan->object);
+	struct nv84_fence_priv *priv = chan->drm->fence;
+	struct nv84_fence_chan *fctx = chan->fence;
+	struct device *dev = chan->drm->dev->dev;
+	int ret;
+
+	NV_PRINTK(error, cli, "recovering mmu fault for ch %d\n", chan->chid);
+
+	if (chan->pushbuf_thread) {
+		NV_PRINTK(error, cli, "stopping pushbuf thread for ch %d\n",
+				chan->chid);
+		kthread_stop(chan->pushbuf_thread);
+		chan->pushbuf_thread = NULL;
+	}
+
+	nouveau_gem_pushbuf_drain_queue(chan);
+
+	NV_PRINTK(error, cli, "signaling fence for ch %d, writing sequence %d\n",
+			chan->chid, fctx->base.sequence);
+	nouveau_bo_wr32(priv->bo, chan->chid * 16 / 4, fctx->base.sequence);
+	nouveau_bo_rd32(priv->bo, chan->chid * 16 / 4);
+	nouveau_fence_context_clear(&fctx->base);
+
+	//NV_PRINTK(error, cli, "idling channel %d\n", chan->chid);
+	//nouveau_channel_idle(chan);
+
+	if (!chan->pushbuf_thread) {
+		NV_PRINTK(error, cli, "creating pushbuf thread for ch %d\n",
+				chan->chid);
+		chan->pushbuf_thread = kthread_run(nouveau_gem_pushbuf_queue_kthread_fn,
+				(void *)chan, "nouveau_pushbuf_2");
+	}
+
+	ret = pm_runtime_put(dev);
+	if (ret)
+		NV_PRINTK(error, cli, "pm_runtime_put failed\n");
+
+	chan->recovery_pending = false;
+	NV_PRINTK(error, cli, "%s() done\n", __func__);
 }
 
 void
@@ -82,6 +130,22 @@ nouveau_channel_set_error_notifier(struct nouveau_channel *chan, u32 error)
 	nouveau_bo_wr32(nvbo, off + 1, nsec >> 32);
 	nouveau_bo_wr32(nvbo, off + 2, error);
 	nouveau_bo_wr32(nvbo, off + 3, 0xffffffff);
+
+	if (error == NOUVEAU_GEM_CHANNEL_FIFO_ERROR_MMU_ERR_FLT) {
+		struct device *dev = chan->drm->dev->dev;
+		int ret;
+		
+		//chan->recovery_pending = true;
+
+		pr_err("%s() for mmu fault\n", __func__);
+		ret = pm_runtime_get(dev);
+		if (unlikely(ret < 0 && ret != -EACCES))
+			NV_PRINTK(error, cli, "pm_runtime_get failed\n");
+
+		pr_err("%s() scheduling mmu fault work\n", __func__);
+		//schedule_work(&chan->mmu_fault_work);
+		//queue_work(system_highpri_wq, &chan->mmu_fault_work);
+	}
 
 	NV_PRINTK(error, cli, "error notifier set to %d for ch %d\n",
 			error, chan->chid);
@@ -139,6 +203,8 @@ nouveau_channel_del(struct nouveau_channel **pchan)
 {
 	struct nouveau_channel *chan = *pchan;
 	bool idle = false;
+
+	pr_err("deleting ch %d\n", chan->chid);
 
 	if (chan) {
 		if (chan->pushbuf_thread) {
@@ -538,8 +604,10 @@ nouveau_channel_new(struct nouveau_drm *drm, struct nvif_device *device,
 
 	chan = *pchan;
 	mutex_init(&chan->fifo_lock);
+	mutex_init(&chan->recovery_lock);
 	spin_lock_init(&chan->pushbuf_lock);
 	INIT_LIST_HEAD(&chan->pushbuf_queue);
+	INIT_WORK(&chan->mmu_fault_work, nouveau_channel_mmu_fault_work);
 
 	init_waitqueue_head(&chan->pushbuf_waitqueue);
 	chan->pushbuf_thread = kthread_run(nouveau_gem_pushbuf_queue_kthread_fn,

@@ -28,10 +28,15 @@
 
 #include "nv50_display.h"
 
+extern bool dump_fence_read;
+extern u32 mmu_fault_chid;
+
 static int
 nvc0_fence_emit32(struct nouveau_channel *chan, u64 virtual, u32 sequence)
 {
 	int ret = RING_SPACE(chan, 6);
+	if (dump_fence_read)
+		pr_err("%s() s=%d, ch=%d\n", __func__, sequence, chan->chid);
 	if (ret == 0) {
 		BEGIN_NVC0(chan, 0, NV84_SUBCHAN_SEMAPHORE_ADDRESS_HIGH, 5);
 		OUT_RING  (chan, upper_32_bits(virtual));
@@ -48,6 +53,8 @@ static int
 nvc0_fence_sync32(struct nouveau_channel *chan, u64 virtual, u32 sequence)
 {
 	int ret = RING_SPACE(chan, 5);
+	if (dump_fence_read)
+		pr_err("%s() s=0x%d, ch=%d\n", __func__, sequence, chan->chid);
 	if (ret == 0) {
 		BEGIN_NVC0(chan, 0, NV84_SUBCHAN_SEMAPHORE_ADDRESS_HIGH, 4);
 		OUT_RING  (chan, upper_32_bits(virtual));

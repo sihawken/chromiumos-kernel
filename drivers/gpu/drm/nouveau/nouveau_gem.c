@@ -1174,6 +1174,23 @@ nouveau_gem_pushbuf_queue_head(struct nouveau_channel *chan)
 	return pb_data;
 }
 
+void
+nouveau_gem_pushbuf_drain_queue(struct nouveau_channel *chan)
+{
+	struct nouveau_cli *cli = (void *)nvif_client(chan->object);
+	struct nouveau_pushbuf_data *pb_data, *tmp;
+
+	NV_PRINTK(error, cli, "draining pushbuf queue for ch %d\n",
+			chan->chid);
+
+	spin_lock(&chan->pushbuf_lock);
+	list_for_each_entry_safe(pb_data, tmp, &chan->pushbuf_queue, queue) {
+		list_del(&pb_data->queue);
+		nouveau_free_pushbuf_data(pb_data);
+	}
+	spin_unlock(&chan->pushbuf_lock);
+}
+
 int
 nouveau_gem_pushbuf_queue_kthread_fn(void *data)
 {
@@ -1260,6 +1277,7 @@ nouveau_gem_ioctl_pushbuf_2(struct drm_device *dev, void *data,
 	struct nouveau_channel *chan = NULL;
 	struct sync_fence *input_fence = NULL;
 	struct nouveau_fence *fence = NULL;
+	struct fence *f = NULL;
 	uint32_t *push = NULL;
 	struct nouveau_pushbuf_data *pb_data = NULL;
 	int ret = 0;
@@ -1339,19 +1357,21 @@ nouveau_gem_ioctl_pushbuf_2(struct drm_device *dev, void *data,
 		goto out_input_fence;
 	}
 
+	mutex_lock(&drm->recovery_lock);
 	nouveau_fence_init(fence, chan);
 
 	if (req->flags & NOUVEAU_GEM_PUSHBUF_2_FENCE_EMIT) {
-		struct fence *f = fence_get(&fence->base);
+		f = fence_get(&fence->base);
 		ret = nouveau_fence_install(f, "nv-pushbuf", &req->fence);
 
 		if (ret) {
 			NV_PRINTK(error, cli, "fence install: %d\n", ret);
 			fence_put(f);
+			mutex_unlock(&drm->recovery_lock);
 			goto out_fence;
 		}
 	}
-	WARN_ON(nvkm_vm_fence(cli->vm, &fence->base));
+	mutex_unlock(&drm->recovery_lock);
 
 	pb_data->dev = dev;
 	pb_data->file_priv = file_priv;
@@ -1364,14 +1384,27 @@ nouveau_gem_ioctl_pushbuf_2(struct drm_device *dev, void *data,
 	pb_data->bo = bo;
 
 	spin_lock(&chan->pushbuf_lock);
+	if (chan->recovery_pending) {
+		ret = -EBUSY;
+		spin_unlock(&chan->pushbuf_lock);
+		goto out_recovery;
+	}
 	list_add_tail(&pb_data->queue, &chan->pushbuf_queue);
 	spin_unlock(&chan->pushbuf_lock);
+
+	WARN_ON(nvkm_vm_fence(cli->vm, &fence->base));
+
 	ret = nouveau_abi16_put(abi16, ret);
 
 	wake_up(&chan->pushbuf_waitqueue);
 
 	return ret;
 
+out_recovery:
+	if (f) {
+		//fence_signal(&fence->base);
+		fence_put(f);
+	}
 out_fence:
 	nouveau_fence_unref(&fence);
 out_input_fence:

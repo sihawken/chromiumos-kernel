@@ -89,6 +89,9 @@ static void sync_print_pt(struct seq_file *s, struct fence *pt, bool fence)
 	if (fence_is_signaled_locked(pt))
 		status = pt->status;
 
+	if (status == 0)
+		return;
+
 	if (fence)
 		seq_printf(s, "  %d_pt %s", pt->context,
 			   sync_status_str(status));
@@ -155,6 +158,9 @@ static void sync_print_fence(struct seq_file *s, struct sync_fence *fence)
 	unsigned long flags;
 	int i;
 
+	if (atomic_read(&fence->status) == 0)
+		return;
+
 	seq_printf(s, "[%p] %s: %s\n", fence, fence->name,
 		   sync_status_str(atomic_read(&fence->status)));
 
@@ -181,6 +187,8 @@ static int sync_debugfs_show(struct seq_file *s, void *unused)
 	unsigned long flags;
 	struct list_head *pos;
 
+	goto print_fence_only;
+
 	seq_puts(s, "objs:\n--------------\n");
 
 	spin_lock_irqsave(&sync_timeline_list_lock, flags);
@@ -195,6 +203,8 @@ static int sync_debugfs_show(struct seq_file *s, void *unused)
 	spin_unlock_irqrestore(&sync_timeline_list_lock, flags);
 
 	seq_puts(s, "fences:\n--------------\n");
+
+print_fence_only:
 
 	spin_lock_irqsave(&sync_fence_list_lock, flags);
 	list_for_each(pos, &sync_fence_list_head) {

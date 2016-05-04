@@ -465,6 +465,7 @@ gk104_fifo_context_ctor(struct nvkm_object *parent, struct nvkm_object *engine,
 		goto err_ref;
 
 	*pobject = nv_object(base);
+
 	return 0;
 
 err_ref:
@@ -575,6 +576,117 @@ gk104_fifo_recover(struct gk104_fifo_priv *priv, struct nvkm_engine *engine,
 	priv->mask |= 1ULL << nv_engidx(engine);
 	spin_unlock_irqrestore(&priv->base.lock, flags);
 	schedule_work(&priv->fault);
+}
+
+struct gk104_fifo_chan *mmu_fault_chan;
+u32 mmu_fault_chid;
+extern bool dump_fence_read;
+DECLARE_COMPLETION(recovery_seq_completion);
+
+static void
+gk104_fifo_mmu_fault_recover_work(struct work_struct *work)
+{
+	struct gk104_fifo_priv *priv = container_of(work, typeof(*priv), mmu_fault);
+	struct nvkm_pmu *pmu = nvkm_pmu(priv);
+	struct nvkm_gr *gr = nvkm_gr(priv);
+	struct nvkm_object *engine;
+	unsigned long flags;
+	u32 engn, engm = 0;
+	u64 mask, todo;
+	bool halt_fecs = false;
+	u32 gfifo_ctrl;
+
+#if 0
+	if (pmu->disable_elpg)
+		pmu->disable_elpg(pmu);
+#endif
+	if (pmu->disable_clk_gating)
+		pmu->disable_clk_gating(pmu);
+
+	//dump_fence_read = false;
+
+	spin_lock_irqsave(&priv->base.lock, flags);
+	mask = priv->mask;
+	priv->mask = 0ULL;
+	spin_unlock_irqrestore(&priv->base.lock, flags);
+	nv_error(priv, "engine mask to reset 0x%016llx\n", mask);
+
+	for (todo = mask; engn = __ffs64(todo), todo; todo &= ~(1 << engn)) {
+		engm |= 1 << gk104_fifo_engidx(priv, engn);
+		if (engn == NVDEV_ENGINE_GR)
+			halt_fecs = true;
+	}
+	nv_error(priv, "disabling scheduling runlist 0x%08x\n", engm);
+	nv_mask(priv, 0x002630, engm, engm);
+	if (halt_fecs && gr->halt_fecs)
+		gr->halt_fecs(gr);
+
+	for (todo = mask; engn = __ffs64(todo), todo; todo &= ~(1 << engn)) {
+		if ((engine = (void *)nvkm_engine(priv, engn))) {
+			nv_error(priv, "finalizing engine 0x%x\n", engn);
+			nv_ofuncs(engine)->fini(engine, false);
+			nv_error(priv, "initializing engine 0x%x\n", engn);
+			WARN_ON(nv_ofuncs(engine)->init(engine));
+			nv_error(priv, "resetting engine 0x%x completed\n", engn);
+		}
+	}
+
+	nvkm_fifo_chan_enable(&priv->base, &mmu_fault_chan->base);
+	mmu_fault_chan->state = RUNNING;
+
+	gfifo_ctrl = nv_rd32(priv, 0x400500);
+	gfifo_ctrl |= 0x1 << 16; /* semaphore access */
+	gfifo_ctrl |= 0x1 << 0; /* access */
+	nv_wr32(priv, 0x400500, gfifo_ctrl);
+
+	for (todo = mask; engn = __ffs64(todo), todo; todo &= ~(1 << engn)) {
+		nv_error(priv, "updating runlist\n");
+		gk104_fifo_runlist_update(priv, gk104_fifo_engidx(priv, engn));
+	}
+
+	nvkm_fifo_chan_enable(&priv->base, &mmu_fault_chan->base);
+
+	nv_error(priv, "clearing mmu fault ID\n");
+	nv_wr32(priv, 0x00259c, 0x1);
+	nv_error(priv, "restarting runlist\n");
+	nv_wr32(priv, 0x00262c, engm);
+	nv_error(priv, "enabling scheduling runlist 0x%08x\n", engm);
+	nv_mask(priv, 0x002630, engm, 0x00000000);
+	nv_error(priv, "clearing mmu fault interrupt\n");
+	nv_wr32(priv, 0x002100, 0x10000000);
+
+	complete(&recovery_seq_completion);
+	pr_err("0x400504=0x%08x\n", nv_rd32(priv, 0x400504));
+	nv_error(priv, "recovery done!\n");
+}
+
+static void
+gk104_fifo_mmu_fault_handler(struct gk104_fifo_priv *priv,
+		struct nvkm_engine *engine, struct gk104_fifo_chan *chan)
+{
+	u32 chid = chan->base.chid;
+	unsigned long flags;
+	u32 gfifo_ctrl;
+
+	dump_fence_read = true;
+	mmu_fault_chan = chan;
+
+	nv_error(priv, "%s engine fault on channel %d, recovering...\n",
+		       nv_subdev(engine)->name, chid);
+
+	gfifo_ctrl = nv_rd32(priv, 0x400500);
+	gfifo_ctrl &= ~(0x1 << 16); /* semaphore access */
+	gfifo_ctrl &= ~(0x1 << 0); /* access */
+	nv_wr32(priv, 0x400500, gfifo_ctrl);
+
+	nvkm_fifo_chan_disable(&priv->base, &chan->base);
+	chan->state = KILLED;
+
+	spin_lock_irqsave(&priv->base.lock, flags);
+	priv->mask |= 1ULL << nv_engidx(engine);
+	spin_unlock_irqrestore(&priv->base.lock, flags);
+	nvkm_fifo_uevent_fault(&priv->base, chid);
+	schedule_work(&priv->mmu_fault);
 }
 
 static int
@@ -852,6 +964,8 @@ gk104_fifo_intr_fault(struct gk104_fifo_priv *priv, int unit)
 	char ecunk[6] = "";
 	char gpcid[3] = "";
 
+	nv_error(priv, "faulting unit is %d\n", unit);
+
 	er = nvkm_enum_find(gk104_fifo_fault_reason, reason);
 	if (!er)
 		snprintf(erunk, sizeof(erunk), "UNK%02X", reason);
@@ -900,10 +1014,15 @@ gk104_fifo_intr_fault(struct gk104_fifo_priv *priv, int unit)
 		switch (nv_mclass(object)) {
 		case KEPLER_CHANNEL_GPFIFO_A:
 		case MAXWELL_CHANNEL_GPFIFO_A:
+#if 1
 			nvkm_fifo_eevent(&priv->base,
 					((struct nvkm_fifo_chan*)object)->chid,
 					NOUVEAU_GEM_CHANNEL_FIFO_ERROR_MMU_ERR_FLT);
-			gk104_fifo_recover(priv, engine, (void *)object);
+			mmu_fault_chid = ((struct nvkm_fifo_chan*)object)->chid;
+#else
+			mmu_fault_fifo = &priv->base;
+#endif
+			gk104_fifo_mmu_fault_handler(priv, engine, (void *)object);
 			break;
 		}
 		object = object->parent;
@@ -1085,10 +1204,12 @@ gk104_fifo_intr(struct nvkm_subdev *subdev)
 		while (mask) {
 			u32 unit = __ffs(mask);
 			gk104_fifo_intr_fault(priv, unit);
-			nv_wr32(priv, 0x00259c, (1 << unit));
+			/* Clear interrupt later in mmu fault handler */
+			//nv_wr32(priv, 0x00259c, (1 << unit));
 			mask &= ~(1 << unit);
 		}
-		stat &= ~0x10000000;
+		/* Clear interrupt later in mmu fault handler */
+		//stat &= ~0x10000000;
 	}
 
 	if (stat & 0x20000000) {
@@ -1232,6 +1353,7 @@ gk104_fifo_ctor(struct nvkm_object *parent, struct nvkm_object *engine,
 		return ret;
 
 	INIT_WORK(&priv->fault, gk104_fifo_recover_work);
+	INIT_WORK(&priv->mmu_fault, gk104_fifo_mmu_fault_recover_work);
 
 	priv->engine = kzalloc(impl->num_engine * sizeof(priv->engine[0]),
 			GFP_KERNEL);

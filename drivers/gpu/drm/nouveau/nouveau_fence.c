@@ -26,6 +26,7 @@
 
 #include <drm/drmP.h>
 
+#include <linux/kthread.h>
 #include <linux/ktime.h>
 #include <linux/hrtimer.h>
 #include <trace/events/fence.h>
@@ -41,8 +42,13 @@
 #include "../drivers/staging/android/sync.h"
 #endif
 
+extern u32 mmu_fault_chid;
+
 static const struct fence_ops nouveau_fence_ops_uevent;
 static const struct fence_ops nouveau_fence_ops_legacy;
+
+extern bool dump_fence_read;
+extern u32 mmu_fault_chid;
 
 static inline struct nouveau_fence *
 from_fence(struct fence *fence)
@@ -62,6 +68,8 @@ nouveau_fence_signal(struct nouveau_fence *fence)
 	int drop = 0;
 
 	fence_signal_locked(&fence->base);
+	if (dump_fence_read)
+		pr_err("%s() deleting fence %p\n", __func__, &fence->base);
 	list_del(&fence->head);
 	rcu_assign_pointer(fence->channel, NULL);
 
@@ -92,7 +100,7 @@ nouveau_local_fence(struct fence *fence, struct nouveau_drm *drm) {
 }
 
 void
-nouveau_fence_context_del(struct nouveau_fence_chan *fctx)
+nouveau_fence_context_clear(struct nouveau_fence_chan *fctx)
 {
 	struct nouveau_fence *fence;
 
@@ -100,6 +108,30 @@ nouveau_fence_context_del(struct nouveau_fence_chan *fctx)
 	while (!list_empty(&fctx->pending)) {
 		fence = list_entry(fctx->pending.next, typeof(*fence), head);
 
+		pr_err("%s() signaling fence=%p\n", __func__, &fence->base);
+		if (nouveau_fence_signal(fence))
+			nvif_notify_put(&fctx->notify);
+	}
+	fctx->recovery_pending = false;
+	spin_unlock_irq(&fctx->lock);
+
+	synchronize_rcu();
+}
+
+void
+nouveau_fence_context_del(struct nouveau_fence_chan *fctx)
+{
+	struct nouveau_fence *fence;
+
+	if (list_empty(&fctx->pending)) {
+		pr_err("%s() fctx %p has no pending fence\n", __func__, fctx);
+	}
+
+	spin_lock_irq(&fctx->lock);
+	while (!list_empty(&fctx->pending)) {
+		fence = list_entry(fctx->pending.next, typeof(*fence), head);
+
+		pr_err("%s() signaling fence=%p\n", __func__, &fence->base);
 		if (nouveau_fence_signal(fence))
 			nvif_notify_put(&fctx->notify);
 	}
@@ -154,21 +186,114 @@ nouveau_fence_update(struct nouveau_channel *chan, struct nouveau_fence_chan *fc
 	return drop;
 }
 
+extern void nouveau_gem_pushbuf_drain_queue(struct nouveau_channel *chan);
+extern int nouveau_gem_pushbuf_queue_kthread_fn(void *data);
+extern struct completion recovery_seq_completion;
+
+static void
+nouveau_fence_fault_work(struct work_struct *work)
+{
+	struct nouveau_fence_chan *fctx = container_of(work, typeof(*fctx),
+			fault_work);
+	struct nouveau_channel *chan = fctx->chan;
+	struct nv84_fence_priv *priv = chan->drm->fence;
+	//struct device *dev = chan->drm->dev->dev;
+	struct nouveau_drm *drm = chan->drm;
+	//int ret;
+
+	pr_err("recovering mmu fault for ch %d\n", chan->chid);
+
+	mutex_lock(&chan->drm->recovery_lock);
+
+	if (chan->pushbuf_thread) {
+		pr_err("stopping pushbuf thread for ch %d\n",
+				chan->chid);
+		kthread_stop(chan->pushbuf_thread);
+		chan->pushbuf_thread = NULL;
+	}
+
+	pr_err("waiting for hardware reset\n");
+	wait_for_completion_interruptible(&recovery_seq_completion);
+
+	nouveau_gem_pushbuf_drain_queue(chan);
+
+	pr_err("signaling fence for ch %d, writing sequence %d\n",
+			chan->chid, fctx->sequence);
+	nouveau_bo_wr32(priv->bo, chan->chid * 16 / 4, fctx->sequence);
+	nouveau_bo_rd32(priv->bo, chan->chid * 16 / 4);
+
+	pr_err("%s() clear all fences for ch %d\n", __func__, chan->chid);
+	nouveau_fence_context_clear(fctx);
+	pr_err("%s() clear all fences - done\n", __func__);
+
+	pr_err("%s() idling chan %d\n", __func__, chan->chid);
+	nouveau_channel_idle(chan);
+	pr_err("%s() idling chan %d, done\n", __func__, chan->chid);
+
+	pr_err("%s() idling CE chan\n", __func__);
+	if (drm->cechan)
+		nouveau_channel_idle(drm->cechan);
+
+	pr_err("%s() idling DRM chan\n", __func__);
+	if (drm->channel)
+		nouveau_channel_idle(drm->channel);
+
+	if (!chan->pushbuf_thread) {
+		pr_err("creating pushbuf thread for ch %d\n",
+				chan->chid);
+		chan->pushbuf_thread = kthread_run(nouveau_gem_pushbuf_queue_kthread_fn,
+				(void *)chan, "nouveau_pushbuf_2");
+	}
+
+#if 0
+	ret = pm_runtime_put(dev);
+	if (ret)
+		pr_err("pm_runtime_put failed\n");
+#endif
+
+	mutex_unlock(&chan->drm->recovery_lock);
+
+	spin_lock(&chan->pushbuf_lock);
+	chan->recovery_pending = false;
+	spin_unlock(&chan->pushbuf_lock);
+	if (dump_fence_read)
+		dump_fence_read = false;
+	pr_err("%s() done\n", __func__);
+}
+
 static int
 nouveau_fence_wait_uevent_handler(struct nvif_notify *notify)
 {
 	struct nouveau_fence_chan *fctx =
 		container_of(notify, typeof(*fctx), notify);
+	const struct nvif_notify_uevent_rep *rep = notify->data;
 	int ret = NVIF_NOTIFY_KEEP;
+
+	if (rep->type == 0xdeadbeef && rep->chid == fctx->chan->chid) {
+		if (!fctx->recovery_pending) {
+			spin_lock(&fctx->chan->pushbuf_lock);
+			fctx->recovery_pending = true;
+			spin_unlock(&fctx->chan->pushbuf_lock);
+			fctx->chan->recovery_pending = true;
+			pr_err("%s() mmu fault occurred fctx=%p!\n", __func__, fctx);
+			schedule_work(&fctx->fault_work);
+		}
+		return ret;
+	}
 
 	if (!list_empty(&fctx->pending)) {
 		struct nouveau_fence *fence;
 		struct nouveau_channel *chan;
+		u32 seq;
 
 		fence = list_entry(fctx->pending.next, typeof(*fence), head);
 		chan = rcu_dereference_protected(fence->channel, lockdep_is_held(&fctx->lock));
+		seq = fctx->read(fence->channel);
+		//pr_err("%s() seq=%d, chid=%d\n", __func__, seq, fence->channel->chid);
 		if (nouveau_fence_update(fence->channel, fctx))
 			ret = NVIF_NOTIFY_DROP;
+	} else {
+		//pr_err("%s() no pending fence\n", __func__);
 	}
 
 	return ret;
@@ -184,7 +309,9 @@ nouveau_fence_context_new(struct nouveau_channel *chan, struct nouveau_fence_cha
 	INIT_LIST_HEAD(&fctx->flip);
 	INIT_LIST_HEAD(&fctx->pending);
 	spin_lock_init(&fctx->lock);
+	INIT_WORK(&fctx->fault_work, nouveau_fence_fault_work);
 	fctx->context = priv->context_base + chan->chid;
+	fctx->chan = chan;
 
 	if (chan == chan->drm->cechan)
 		strcpy(fctx->name, "copy engine channel");
@@ -291,11 +418,16 @@ nouveau_fence_emit_initted(struct nouveau_fence *fence,
 	int ret;
 
 	trace_fence_emit(&fence->base);
+	//pr_err("%s() start, chid=%d\n", __func__, chan->chid);
 	ret = fctx->emit(fence);
+	//pr_err("%s() done, chid=%d\n", __func__, chan->chid);
 	if (!ret) {
 		fence_get(&fence->base);
 		spin_lock_irq(&fctx->lock);
 		list_add_tail(&fence->head, &fctx->pending);
+		if (dump_fence_read)
+			pr_err("%s() added fence %p to fctx list for ch %d\n",
+					__func__, &fence->base, chan->chid);
 
 		if (nouveau_fence_update(chan, fctx))
 			nvif_notify_put(&fctx->notify);
@@ -402,7 +534,7 @@ nouveau_fence_wait(struct nouveau_fence *fence, bool lazy, bool intr)
 	if (!lazy)
 		return nouveau_fence_wait_busy(fence, intr);
 
-	ret = fence_wait_timeout(&fence->base, intr, 15 * HZ);
+	ret = fence_wait_timeout(&fence->base, intr, 1 * HZ);
 	if (ret < 0)
 		return ret;
 	else if (!ret)
@@ -503,6 +635,13 @@ static bool nouveau_fence_is_signaled(struct fence *f)
 		ret = (int)(fctx->read(chan) - fence->base.seqno) >= 0;
 	rcu_read_unlock();
 
+#if 0
+	if (dump_fence_read)
+		pr_err("%s() read=0x%08x, (%p).seqno=0x%08x\n", __func__, fctx->read(chan),
+				&fence->base,
+				fence->base.seqno);
+#endif
+
 	return ret;
 }
 
@@ -522,6 +661,7 @@ static bool nouveau_fence_no_signaling(struct fence *f)
 	 * just not right away.
 	 */
 	if (nouveau_fence_is_signaled(f)) {
+		pr_err("%s() deleting fence %p\n", __func__, f);
 		list_del(&fence->head);
 
 		fence_put(&fence->base);

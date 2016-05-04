@@ -175,6 +175,7 @@ err:
 	return NULL;
 }
 
+extern bool dump_fence_read;
 static void fence_check_cb_func(struct fence *f, struct fence_cb *cb)
 {
 	struct sync_fence_cb *check;
@@ -182,6 +183,9 @@ static void fence_check_cb_func(struct fence *f, struct fence_cb *cb)
 
 	check = container_of(cb, struct sync_fence_cb, cb);
 	fence = check->fence;
+
+	if (dump_fence_read)
+		pr_err("%s() fence=%p, sync_fence=%p\n", __func__, f, fence);
 
 	if (atomic_dec_and_test(&fence->status))
 		wake_up_all(&fence->wq);
@@ -378,6 +382,7 @@ int sync_fence_wait(struct sync_fence *fence, long timeout)
 {
 	long ret;
 	int i;
+	static int printed = 0;
 
 	if (timeout < 0)
 		timeout = MAX_SCHEDULE_TIMEOUT;
@@ -391,6 +396,11 @@ int sync_fence_wait(struct sync_fence *fence, long timeout)
 					       atomic_read(&fence->status) <= 0,
 					       timeout);
 	trace_sync_wait(fence, 0);
+	if (dump_fence_read) {
+		pr_err("%s() sync_fence=%p\n", __func__, fence);
+		for (i = 0; i < fence->num_fences; ++i)
+			pr_err(">>>> fence=%p\n", fence->cbs[i].sync_pt);
+	}
 
 	if (ret < 0) {
 		return ret;
@@ -398,7 +408,11 @@ int sync_fence_wait(struct sync_fence *fence, long timeout)
 		if (timeout) {
 			pr_info("fence timeout on [%p] after %dms\n", fence,
 				jiffies_to_msecs(timeout));
-			sync_dump();
+			//WARN_ON(1);
+			if (dump_fence_read && printed <= 6) {
+				printed++;
+				sync_dump();
+			}
 		}
 		return -ETIME;
 	}
@@ -406,7 +420,8 @@ int sync_fence_wait(struct sync_fence *fence, long timeout)
 	ret = atomic_read(&fence->status);
 	if (ret) {
 		pr_info("fence error %ld on [%p]\n", ret, fence);
-		sync_dump();
+		//atomic_set(&fence->status, 0);
+		//sync_dump();
 	}
 	return ret;
 }

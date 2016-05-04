@@ -106,7 +106,8 @@ nvkm_notify_send(struct nvkm_notify *notify, void *data, u32 size)
 
 	if (test_bit(NVKM_NOTIFY_WORK, &notify->flags)) {
 		memcpy((void *)notify->data, data, size);
-		schedule_work(&notify->work);
+		//schedule_work(&notify->work);
+		queue_work(system_highpri_wq, &notify->work);
 	} else {
 		notify->data = data;
 		nvkm_notify_func(notify);

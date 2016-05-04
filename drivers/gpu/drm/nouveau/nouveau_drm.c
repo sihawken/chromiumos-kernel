@@ -397,6 +397,7 @@ nouveau_drm_load(struct drm_device *dev, unsigned long flags)
 
 	INIT_LIST_HEAD(&drm->clients);
 	spin_lock_init(&drm->tile.lock);
+	mutex_init(&drm->recovery_lock);
 
 	nouveau_get_hdmi_dev(drm);
 
@@ -871,6 +872,7 @@ nouveau_drm_open(struct drm_device *dev, struct drm_file *fpriv)
 	if (drm->device.info.family >= NV_DEVICE_INFO_V0_TESLA) {
 		ret = nvkm_vm_new(nvxx_device(&drm->device), 0, (1ULL << 40),
 				  0x2000000, &cli->vm);
+		//WARN(1, "%s() vm %p created\n", __func__, cli->vm);
 		if (ret) {
 			nouveau_cli_destroy(cli);
 			goto out_suspend;
