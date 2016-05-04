@@ -162,6 +162,30 @@
       "revId": "062b140bbfba0a5c8d26dbcfa297035527ed663c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8d5c9765_eea7035f",
+        "filename": "arch/arm64/boot/dts/rockchip/rk3399-gru.dtsi",
+        "patchSetId": 3
+      },
+      "lineNbr": 547,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2016-05-04T15:29:44Z",
+      "side": 1,
+      "message": "I believe it is measured by an EE with a scope.  I think you hook up a scope close the the SoC to the clock and data lines and measure how long from the clock edge to the data lines react.\n\nTechnically this ought to be set per-board depending on board layout, but I\u0027d bet that some small delay would work OK everywhere.  That\u0027s what we did with veyron.\n\nYou could probably start by putting in the number from veyron?  I bet it would just magically work.\n\nSee \u003chttps://chromium-review.googlesource.com/262469\u003e for a starting point for history, then \u003chttp://crosbug.com/p/38339\u003e for so many details that you might accidentally start down the path of becoming an EE.  ;)\n\nHmmm, so looking at that bug it seems like the delay of \"12\" was a bit of a trial-and-error type of thing since hooking up a scope affects the measurement...  Maybe just do that again?",
+      "parentUuid": "8d5c9765_4d4c3966",
+      "range": {
+        "startLine": 546,
+        "startChar": 2,
+        "endLine": 547,
+        "endChar": 32
+      },
+      "revId": "062b140bbfba0a5c8d26dbcfa297035527ed663c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
