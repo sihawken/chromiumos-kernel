@@ -1495,8 +1495,10 @@ gf100_gr_init_ctxctl(struct gf100_gr_priv *priv)
 			pmu->secure_bootstrap(pmu);
 			priv->gr_recovery_in_progress = false;
 		} else if (pmu->fecs_secure_boot && !pmu->cold_boot) {
+#if 0
 			if (pmu->disable_elpg)
 				pmu->disable_elpg(pmu);
+#endif
 			ret = pmu->boot_fecs(pmu);
 			if (ret) {
 				nv_error(priv, "secure boot FECS failed\n");
@@ -1594,12 +1596,10 @@ gf100_gr_init_ctxctl(struct gf100_gr_priv *priv)
 			nv_wr32(priv, 0x40802c, 0x00000001);
 		}
 
-		if (priv->data == NULL) {
-			int ret = gf100_grctx_generate(priv);
-			if (ret) {
-				nv_error(priv, "failed to construct context\n");
-				return ret;
-			}
+		ret = gf100_grctx_generate(priv);
+		if (ret) {
+			nv_error(priv, "failed to construct context\n");
+			return ret;
 		}
 
 		return 0;
@@ -1649,13 +1649,12 @@ gf100_gr_init_ctxctl(struct gf100_gr_priv *priv)
 	}
 
 	priv->size = nv_rd32(priv, 0x409804);
-	if (priv->data == NULL) {
-		int ret = gf100_grctx_generate(priv);
-		if (ret) {
-			nv_error(priv, "failed to construct context\n");
-			return ret;
-		}
+	ret = gf100_grctx_generate(priv);
+	if (ret) {
+		nv_error(priv, "failed to construct context\n");
+		return ret;
 	}
+	WARN(1, "second\n");
 
 	return 0;
 }
