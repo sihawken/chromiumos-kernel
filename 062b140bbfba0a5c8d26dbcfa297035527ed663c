@@ -186,6 +186,30 @@
       "revId": "062b140bbfba0a5c8d26dbcfa297035527ed663c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ed70b31a_a720a4a2",
+        "filename": "arch/arm64/boot/dts/rockchip/rk3399-gru.dtsi",
+        "patchSetId": 3
+      },
+      "lineNbr": 547,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2016-05-04T19:33:25Z",
+      "side": 1,
+      "message": "OK, thanks for the tips. As I already had some issue when fiddling with rx-delay and frequency, I\u0027ll leave these alone (works for me), and follow up on this later. I may even file a bug for it, if I\u0027m not too lazy.",
+      "parentUuid": "8d5c9765_eea7035f",
+      "range": {
+        "startLine": 546,
+        "startChar": 2,
+        "endLine": 547,
+        "endChar": 32
+      },
+      "revId": "062b140bbfba0a5c8d26dbcfa297035527ed663c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
