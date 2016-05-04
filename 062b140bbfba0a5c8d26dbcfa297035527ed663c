@@ -48,6 +48,30 @@
     },
     {
       "key": {
+        "uuid": "8d5c9765_adffd542",
+        "filename": "arch/arm64/boot/dts/rockchip/rk3399-gru.dtsi",
+        "patchSetId": 3
+      },
+      "lineNbr": 322,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2016-05-04T01:45:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8d5c9765_9c9329b4",
+      "range": {
+        "startLine": 322,
+        "startChar": 29,
+        "endLine": 322,
+        "endChar": 50
+      },
+      "revId": "062b140bbfba0a5c8d26dbcfa297035527ed663c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8d5c9765_1c1ef95f",
         "filename": "arch/arm64/boot/dts/rockchip/rk3399-gru.dtsi",
         "patchSetId": 3
@@ -105,6 +129,30 @@
       "writtenOn": "2016-05-03T21:58:09Z",
       "side": 1,
       "message": "Last time I tested the SPI flash, it didn\u0027t work properly from Linux. I\u0027ll take another look at this one.",
+      "range": {
+        "startLine": 546,
+        "startChar": 2,
+        "endLine": 547,
+        "endChar": 32
+      },
+      "revId": "062b140bbfba0a5c8d26dbcfa297035527ed663c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8d5c9765_4d4c3966",
+        "filename": "arch/arm64/boot/dts/rockchip/rk3399-gru.dtsi",
+        "patchSetId": 3
+      },
+      "lineNbr": 547,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2016-05-04T01:45:47Z",
+      "side": 1,
+      "message": "How is the rx delay computed? Just by trial-and-error? I have this all working at 10MHz now, but I get some corruption when I turn up to 50MHz.",
+      "parentUuid": "8d5c9765_bc0c2d33",
       "range": {
         "startLine": 546,
         "startChar": 2,
