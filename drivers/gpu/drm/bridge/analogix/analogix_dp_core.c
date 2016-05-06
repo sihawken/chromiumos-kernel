@@ -33,6 +33,7 @@
 
 #include "analogix_dp_core.h"
 #include "analogix_dp_reg.h"
+#include "analogix_dp_qual_test.h"
 
 #define to_dp(nm)	container_of(nm, struct analogix_dp_device, nm)
 
@@ -1503,6 +1504,12 @@ int analogix_dp_bind(struct device *dev, struct drm_device *drm_dev,
 		DRM_ERROR("failed to create bridge (%d)\n", ret);
 		drm_encoder_cleanup(dp->encoder);
 		goto err_disable_pm_runtime;
+	}
+
+	ret = sysfs_create_group(&dev->kobj, &analogix_dp_attr_group);
+	if (ret) {
+		dev_err(dev, "failed to register sysfs. err: %d\n", ret);
+		return ret;
 	}
 
 	return 0;
