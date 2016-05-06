@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4d1a9f04_91c2cc95",
+        "filename": "include/linux/pm_opp.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2016-05-06T12:46:22Z",
+      "side": 1,
+      "message": "Missed one in m/master:drivers/cpufreq/tegra210-cpufreq.c:    of_init_opp_table(priv.cpu_dev);",
+      "range": {
+        "startLine": 135,
+        "startChar": 4,
+        "endLine": 135,
+        "endChar": 20
+      },
+      "revId": "adb218d25fddf41f29604c53321645b40160ca73",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
