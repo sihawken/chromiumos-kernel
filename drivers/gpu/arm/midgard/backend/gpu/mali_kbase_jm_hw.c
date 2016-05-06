@@ -1204,6 +1204,7 @@ static void kbasep_reset_timeout_worker(struct work_struct *data)
 								RESET_TIMEOUT);
 
 	spin_lock_irqsave(&kbdev->hwcnt.lock, flags);
+	dump_stack();
 
 	if (kbdev->hwcnt.backend.state == KBASE_INSTR_STATE_RESETTING) {
 		/* the same interrupt handler preempted itself */

@@ -47,6 +47,11 @@ void update_pm_runtime_accounting(struct device *dev)
 
 static void __update_runtime_status(struct device *dev, enum rpm_status status)
 {
+	if (strstr(dev_name(dev), "gpu")) {
+		dev_info(dev, "DOUG: %s %d, status=%d, usage_count=%d\n", __func__, __LINE__, (int)status, (int)atomic_read(&dev->power.usage_count));
+		dump_stack();
+	}
+
 	update_pm_runtime_accounting(dev);
 	dev->power.runtime_status = status;
 }
@@ -890,6 +895,10 @@ int __pm_runtime_idle(struct device *dev, int rpmflags)
 	might_sleep_if(!(rpmflags & RPM_ASYNC) && !dev->power.irq_safe);
 
 	if (rpmflags & RPM_GET_PUT) {
+		if (strstr(dev_name(dev), "gpu")) {
+			dev_info(dev, "DOUG: %s %d, usage_count=%d\n", __func__, __LINE__, (int)atomic_read(&dev->power.usage_count));
+			dump_stack();
+		}
 		if (!atomic_dec_and_test(&dev->power.usage_count))
 			return 0;
 	}
@@ -922,6 +931,10 @@ int __pm_runtime_suspend(struct device *dev, int rpmflags)
 	might_sleep_if(!(rpmflags & RPM_ASYNC) && !dev->power.irq_safe);
 
 	if (rpmflags & RPM_GET_PUT) {
+		if (strstr(dev_name(dev), "gpu")) {
+			dev_info(dev, "DOUG: %s %d, usage_count=%d\n", __func__, __LINE__, (int)atomic_read(&dev->power.usage_count));
+			dump_stack();
+		}
 		if (!atomic_dec_and_test(&dev->power.usage_count))
 			return 0;
 	}
@@ -952,8 +965,13 @@ int __pm_runtime_resume(struct device *dev, int rpmflags)
 
 	might_sleep_if(!(rpmflags & RPM_ASYNC) && !dev->power.irq_safe);
 
-	if (rpmflags & RPM_GET_PUT)
+	if (rpmflags & RPM_GET_PUT) {
+		if (strstr(dev_name(dev), "gpu")) {
+			dev_info(dev, "DOUG: %s %d, usage_count=%d\n", __func__, __LINE__, (int)atomic_read(&dev->power.usage_count));
+			dump_stack();
+		}
 		atomic_inc(&dev->power.usage_count);
+	}
 
 	spin_lock_irqsave(&dev->power.lock, flags);
 	retval = rpm_resume(dev, rpmflags);

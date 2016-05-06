@@ -172,12 +172,18 @@ static int rockchip_pd_power_on(struct generic_pm_domain *domain)
 {
 	struct rockchip_pm_domain *pd = to_rockchip_pd(domain);
 
+	pr_info("DOUG: %s on\n", domain->name);
+	dump_stack();
+
 	return rockchip_pd_power(pd, true);
 }
 
 static int rockchip_pd_power_off(struct generic_pm_domain *domain)
 {
 	struct rockchip_pm_domain *pd = to_rockchip_pd(domain);
+
+	pr_info("DOUG: %s off\n", domain->name);
+	dump_stack();
 
 	return rockchip_pd_power(pd, false);
 }

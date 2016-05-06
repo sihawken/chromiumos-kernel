@@ -69,7 +69,7 @@ static int kbase_rk_power_on_callback(struct kbase_device *kbdev)
 		return 0;
 	}
 
-	dev_dbg(kbdev->dev, "%s: powering on\n", __func__);
+	dev_info(kbdev->dev, "%s: powering on\n", __func__);
 
 	error = pm_runtime_get_sync(kbdev->dev);
 	if (error < 0 && error != -EACCES) {
@@ -109,7 +109,7 @@ static void kbase_rk_power_off_callback(struct kbase_device *kbdev)
 		return;
 	}
 
-	dev_dbg(kbdev->dev, "%s: powering off\n", __func__);
+	dev_info(kbdev->dev, "%s: powering off\n", __func__);
 
 	kbase_rk->is_powered = false;
 	KBASE_TIMELINE_GPU_POWER(kbdev, 0);

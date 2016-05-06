@@ -3881,6 +3881,8 @@ static int kbase_device_suspend(struct device *dev)
 {
 	struct kbase_device *kbdev = to_kbase_device(dev);
 
+	dev_info(dev, "DOUG: %s\n", __func__);
+
 	if (!kbdev)
 		return -ENODEV;
 
@@ -3890,6 +3892,7 @@ static int kbase_device_suspend(struct device *dev)
 #endif
 
 	kbase_pm_suspend(kbdev);
+	dev_info(dev, "DOUG: %s end\n", __func__);
 	return 0;
 }
 
@@ -3905,6 +3908,8 @@ static int kbase_device_resume(struct device *dev)
 {
 	struct kbase_device *kbdev = to_kbase_device(dev);
 
+	dev_info(dev, "DOUG: %s start\n", __func__);
+
 	if (!kbdev)
 		return -ENODEV;
 
@@ -3914,6 +3919,8 @@ static int kbase_device_resume(struct device *dev)
 		(LINUX_VERSION_CODE >= KERNEL_VERSION(3, 8, 0))
 	devfreq_resume_device(kbdev->devfreq);
 #endif
+	dev_info(dev, "DOUG: %s end\n", __func__);
+
 	return 0;
 }
 

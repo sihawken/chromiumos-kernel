@@ -68,6 +68,8 @@ static int wait_ready(struct kbase_device *kbdev,
 	unsigned int max_loops = KBASE_AS_INACTIVE_MAX_LOOPS;
 	u32 val = kbase_reg_read(kbdev, MMU_AS_REG(as_nr, AS_STATUS), kctx);
 
+	KBASE_DEBUG_ASSERT(kbdev->pm.backend.gpu_powered);
+
 	/* Wait for the MMU status to indicate there is no active command, in
 	 * case one is pending. Do not log remaining register accesses. */
 	while (--max_loops && (val & AS_STATUS_AS_ACTIVE))
@@ -75,6 +77,7 @@ static int wait_ready(struct kbase_device *kbdev,
 
 	if (max_loops == 0) {
 		dev_err(kbdev->dev, "AS_ACTIVE bit stuck\n");
+		dump_stack();
 		return -1;
 	}
 
@@ -89,6 +92,8 @@ static int write_cmd(struct kbase_device *kbdev, int as_nr, u32 cmd,
 		struct kbase_context *kctx)
 {
 	int status;
+
+	KBASE_DEBUG_ASSERT(kbdev->pm.backend.gpu_powered);
 
 	/* write AS_COMMAND when MMU is ready to accept another command */
 	status = wait_ready(kbdev, as_nr, kctx);
