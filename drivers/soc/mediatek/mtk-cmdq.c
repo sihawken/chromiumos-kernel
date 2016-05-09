@@ -1360,6 +1360,7 @@ exit:
 	mutex_unlock(&cmdq->task_mutex);
 	atomic_set(&cmdq->suspending, 0);
 	/* ALWAYS allow suspend */
+	dev_err(dev, "[suspend] WL empty:%d\n", list_empty(&cmdq->task_wait_list));
 	return 0;
 }
 
@@ -1367,6 +1368,7 @@ static int cmdq_resume(struct device *dev)
 {
 	struct cmdq *cmdq = dev_get_drvdata(dev);
 
+	dev_err(dev, "[resume] WL empty:%d\n", list_empty(&cmdq->task_wait_list));
 	cmdq->suspended = false;
 	return 0;
 }
