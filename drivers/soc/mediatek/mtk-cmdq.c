@@ -438,6 +438,16 @@ static int cmdq_task_insert_into_thread(struct cmdq_task *task)
 	struct cmdq_task *prev_task = list_last_entry(
 			&thread->task_busy_list, typeof(*task), list_entry);
 	u32 *prev_task_base;
+	struct device *dev = task->cmdq->dev;
+
+	if (list_empty(&thread->task_busy_list))
+		dev_err(dev, "task_busy_list is empty, but count=%d\n", thread->task_count);
+
+	if (prev_task->num_cmd == 0)
+		dev_err(dev, "prev_task->num_cmd == 0\n");
+
+	if (!((unsigned long)prev_task->va_base & 0xffff000000000000 ))
+		dev_err(dev, "invalide va=%p\n", prev_task->va_base);
 
 	/* insert task, and let previous task jump to this task */
 	list_move_tail(&task->list_entry, &thread->task_busy_list);
@@ -1382,6 +1392,10 @@ exit:
 	mutex_unlock(&cmdq->task_mutex);
 	atomic_set(&cmdq->suspending, 0);
 	/* ALWAYS allow suspend */
+	dev_err(dev, "[suspend] WL empty:%d task_count: %d, %d, %d\n",
+		list_empty(&cmdq->task_wait_list),
+		cmdq->thread[0].task_count, cmdq->thread[1].task_count,
+		cmdq->thread[2].task_count);
 	return 0;
 }
 
@@ -1389,6 +1403,10 @@ static int cmdq_resume(struct device *dev)
 {
 	struct cmdq *cmdq = dev_get_drvdata(dev);
 
+	dev_err(dev, "[resume] WL empty:%d task_count: %d, %d, %d\n",
+		list_empty(&cmdq->task_wait_list),
+		cmdq->thread[0].task_count, cmdq->thread[1].task_count,
+		cmdq->thread[2].task_count);
 	cmdq->suspended = false;
 	return 0;
 }
