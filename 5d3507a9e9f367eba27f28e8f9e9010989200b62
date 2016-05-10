@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b2e0dc3d_abd5792a",
+        "filename": "arch/x86/kernel/apic/apic.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 500,
+      "author": {
+        "id": 1001880
+      },
+      "writtenOn": "2016-05-10T21:24:59Z",
+      "side": 1,
+      "message": "Is this a valid way to check if the event expired? The TSC_DEADLINE register is set to 0 when it expires, but is that documented behavior?",
+      "revId": "5d3507a9e9f367eba27f28e8f9e9010989200b62",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
