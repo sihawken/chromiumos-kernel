@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b2e0dc3d_08590b25",
+        "filename": "drivers/firmware/qcom_scm-32.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 507,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2016-05-10T19:31:22Z",
+      "side": 1,
+      "message": "ret \u003d -ENOMEM; /* assume page alloc will fail */",
+      "revId": "3eaaec4a7dea3dfbca852e3667ed25c3c70a08ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b2e0dc3d_c898c3dd",
+        "filename": "drivers/firmware/qcom_scm-32.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 512,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2016-05-10T19:31:22Z",
+      "side": 1,
+      "message": "scm_cmd would be easier to find with cscope. chromes-3.18 has almost 600 references to \"cmd_buf\" all over the place.\n\nIf there is any alignment requirement on the address of this struct, odds are better if it\u0027s declared first.",
+      "revId": "3eaaec4a7dea3dfbca852e3667ed25c3c70a08ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b2e0dc3d_c87f2356",
+        "filename": "drivers/firmware/qcom_scm-32.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 516,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2016-05-10T19:31:22Z",
+      "side": 1,
+      "message": "If we never free this page, can this be statically declared? (make it part of kernel BSS)\nIf yes, then do not need code to handle allocation failure.\n\nOr is there a page alignment requirement?",
+      "revId": "3eaaec4a7dea3dfbca852e3667ed25c3c70a08ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
