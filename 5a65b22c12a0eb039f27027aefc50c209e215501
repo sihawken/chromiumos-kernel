@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d242b02f_31f7089b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2016-05-11T23:45:49Z",
+      "side": 1,
+      "message": "CHROMIUM: spi: qup: ...",
+      "revId": "5a65b22c12a0eb039f27027aefc50c209e215501",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
