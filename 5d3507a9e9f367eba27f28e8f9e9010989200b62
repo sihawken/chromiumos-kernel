@@ -16,6 +16,24 @@
       "revId": "5d3507a9e9f367eba27f28e8f9e9010989200b62",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d242b02f_2e940750",
+        "filename": "arch/x86/kernel/apic/apic.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 500,
+      "author": {
+        "id": 1001880
+      },
+      "writtenOn": "2016-05-11T23:33:39Z",
+      "side": 1,
+      "message": "Documentation from Intel\u0027s Software Developer Manual Volume 3 addresses this in section 10.5.4.1",
+      "parentUuid": "b2e0dc3d_abd5792a",
+      "revId": "5d3507a9e9f367eba27f28e8f9e9010989200b62",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
