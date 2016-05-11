@@ -107,6 +107,24 @@
     },
     {
       "key": {
+        "uuid": "b2e0dc3d_89751a21",
+        "filename": "drivers/firmware/qcom_scm-32.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 516,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2016-05-11T17:41:06Z",
+      "side": 1,
+      "message": "Ok - sounds good...hrm, if it\u0027s at boot and one call, why not statically allocate this page? Much simpler to deal with.",
+      "parentUuid": "b2e0dc3d_c91e025e",
+      "revId": "3eaaec4a7dea3dfbca852e3667ed25c3c70a08ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b2653cc6_3dd6fbd1",
         "filename": "drivers/firmware/qcom_scm.h",
         "patchSetId": 1
