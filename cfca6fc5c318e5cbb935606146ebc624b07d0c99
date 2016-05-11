@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "926838a0_f9df3746",
+        "filename": "include/media/v4l2-mediabus.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-05-11T09:18:36Z",
+      "side": 1,
+      "message": "These two lines should be removed. 11ff030c73655ecd7b153c6bd00d26d27e6cc199 should be cherry-picked.",
+      "revId": "cfca6fc5c318e5cbb935606146ebc624b07d0c99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
