@@ -68,6 +68,23 @@
       "revId": "3eaaec4a7dea3dfbca852e3667ed25c3c70a08ec",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b2653cc6_3dd6fbd1",
+        "filename": "drivers/firmware/qcom_scm.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1145464
+      },
+      "writtenOn": "2016-05-11T15:45:49Z",
+      "side": 1,
+      "message": "It doesn\u0027t make sense to pass the SVC id when you know what that ID is for regsave, right?",
+      "revId": "3eaaec4a7dea3dfbca852e3667ed25c3c70a08ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
