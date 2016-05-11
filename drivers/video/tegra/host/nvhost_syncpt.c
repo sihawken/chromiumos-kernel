@@ -842,7 +842,8 @@ u32 nvhost_syncpt_read_ext(struct platform_device *dev, u32 id)
 	}
 
 	/* get the parent */
-	pdev = to_platform_device(dev->dev.parent);
+	//pdev = to_platform_device(dev->dev.parent);
+	pdev = dev;
 	sp = &(nvhost_get_host(pdev)->syncpt);
 
 	return nvhost_syncpt_read(sp, id);
