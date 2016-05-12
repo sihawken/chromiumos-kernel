@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "926838a0_9c19c979",
+        "filename": "drivers/usb/gadget/function/f_fs.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 2856,
+      "author": {
+        "id": 1000298
+      },
+      "writtenOn": "2016-05-12T01:31:38Z",
+      "side": 1,
+      "message": "Minor nit. Please align these with the open paren.",
+      "range": {
+        "startLine": 2853,
+        "startChar": 0,
+        "endLine": 2856,
+        "endChar": 43
+      },
+      "revId": "0ca4858463b5502d828faf400f71f4c8032af130",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
