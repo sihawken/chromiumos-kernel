@@ -1,0 +1,106 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d242b02f_f12d6ef0",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 7
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2016-05-14T01:33:16Z",
+      "side": 1,
+      "message": "More specific test documentation please - e.g. how should I reproduce/validate this at my desk?",
+      "revId": "150bc237bfc3c090791c327ff16ac47c01de7a60",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d242b02f_d147926a",
+        "filename": "drivers/clk/qcom/clk-qcapll.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2016-05-14T01:33:16Z",
+      "side": 1,
+      "message": "Is bug.h needed?",
+      "revId": "150bc237bfc3c090791c327ff16ac47c01de7a60",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d242b02f_516f221d",
+        "filename": "drivers/clk/qcom/clk-qcapll.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2016-05-14T01:33:16Z",
+      "side": 1,
+      "message": "While the comment is good (helpful), can you add a document reference for the 50usec delay? Other HW might need a longer delay and knowning which documentation to read before changing this would be smart.",
+      "revId": "150bc237bfc3c090791c327ff16ac47c01de7a60",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d242b02f_f14c8e91",
+        "filename": "drivers/clk/qcom/clk-qcapll.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 196,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2016-05-14T01:33:16Z",
+      "side": 1,
+      "message": "Just curious, which GPL module is referencing clk_qcapll_ops?\n\nI suspect this doesn\u0027t need to be exported...but I haven\u0027t looked at all the code changes for audio yet.",
+      "revId": "150bc237bfc3c090791c327ff16ac47c01de7a60",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d242b02f_b144c6a9",
+        "filename": "drivers/clk/qcom/clk-qcapll.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2016-05-14T01:33:16Z",
+      "side": 1,
+      "message": "I\u0027ve seen \"suboptimal\" ordering for many structs and I\u0027d like to share some observations about this.\n\nThis is a RISC processor. RISC prefers u32 memory loads to be 4 byte aligned.  I expect the compiler to add padding to the structure to make sure it\u0027s aligned. If the compiler didn\u0027t the kernel would have to handle the misaligned access when a fault is triggered. Usually the former is what happens though.\n\nBut by moving the u32 to right after the unsigned long, no padding is needed. Can this be re-ordered please?\n\n\nBTW, even on x86 alignment matters. Unaligned memory loads used to cost one cycle more to complete than \"naturally\" aligned memory loads.",
+      "revId": "150bc237bfc3c090791c327ff16ac47c01de7a60",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d242b02f_512482ff",
+        "filename": "drivers/clk/qcom/clk-qcapll.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2016-05-14T01:33:16Z",
+      "side": 1,
+      "message": "For a 32-bit architecture, the order in this example, it doesn\u0027t really matter like it would for a 64-bit architecture. For 64-bit, I\u0027d strongly prefer pointers get declared first (at the top) of the structure.",
+      "revId": "150bc237bfc3c090791c327ff16ac47c01de7a60",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
