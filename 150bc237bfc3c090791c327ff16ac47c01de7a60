@@ -87,6 +87,24 @@
     },
     {
       "key": {
+        "uuid": "d242b02f_fc28dee2",
+        "filename": "drivers/clk/qcom/clk-qcapll.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2016-05-16T21:59:25Z",
+      "side": 1,
+      "message": "The scalar types in C are self-aligned (i.e. u16 is aligned on word boundary, u32 is on double-word boundary, pointers are either double- or quad-word, etc). For structures \"Each non-bit-field member of a structure or union object is aligned in an implementation defined manner appropriate to its type.\"\n\nThe unaligned access is important when the structure is either packed or one works with a byte stream coming from the wire.",
+      "parentUuid": "d242b02f_b144c6a9",
+      "revId": "150bc237bfc3c090791c327ff16ac47c01de7a60",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d242b02f_512482ff",
         "filename": "drivers/clk/qcom/clk-qcapll.h",
         "patchSetId": 7
