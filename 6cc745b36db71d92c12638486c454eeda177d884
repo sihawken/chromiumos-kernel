@@ -22,6 +22,30 @@
       "revId": "6cc745b36db71d92c12638486c454eeda177d884",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7767360f_5b49377e",
+        "filename": "drivers/regulator/mt6397-regulator.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 265,
+      "author": {
+        "id": 1128927
+      },
+      "writtenOn": "2016-05-16T11:35:00Z",
+      "side": 1,
+      "message": "Because some member of mt6397_regulator_info will be change on probe by different chip. Should it be const too?",
+      "parentUuid": "7767360f_9b502f4e",
+      "range": {
+        "startLine": 265,
+        "startChar": 0,
+        "endLine": 265,
+        "endChar": 13
+      },
+      "revId": "6cc745b36db71d92c12638486c454eeda177d884",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
