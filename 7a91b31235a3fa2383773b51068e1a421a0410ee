@@ -1,0 +1,101 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d242b02f_1cbdaae5",
+        "filename": "drivers/clk/qcom/clk-qcapll.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2016-05-16T22:05:53Z",
+      "side": 1,
+      "message": "Extra empty line.",
+      "revId": "7a91b31235a3fa2383773b51068e1a421a0410ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d242b02f_5cb73203",
+        "filename": "drivers/clk/qcom/clk-qcapll.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2016-05-16T22:05:53Z",
+      "side": 1,
+      "message": "Please add empty line between variable declarations and code.",
+      "range": {
+        "startLine": 70,
+        "startChar": 0,
+        "endLine": 71,
+        "endChar": 57
+      },
+      "revId": "7a91b31235a3fa2383773b51068e1a421a0410ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d242b02f_bcc65678",
+        "filename": "drivers/clk/qcom/clk-qcapll.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2016-05-16T22:05:53Z",
+      "side": 1,
+      "message": "Error handling? We do not want to use garbage in calculations.",
+      "range": {
+        "startLine": 82,
+        "startChar": 0,
+        "endLine": 83,
+        "endChar": 55
+      },
+      "revId": "7a91b31235a3fa2383773b51068e1a421a0410ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d242b02f_fca29ebf",
+        "filename": "drivers/clk/qcom/clk-qcapll.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2016-05-16T22:05:53Z",
+      "side": 1,
+      "message": "Hmm, I do not think you want to return (ulong)-1 result.",
+      "revId": "7a91b31235a3fa2383773b51068e1a421a0410ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d242b02f_ff8c5042",
+        "filename": "drivers/clk/qcom/clk-qcapll.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2016-05-16T22:05:53Z",
+      "side": 1,
+      "message": "Do we want to return with disabled clock..? I guess nearly all failures are pretty much fatal...",
+      "revId": "7a91b31235a3fa2383773b51068e1a421a0410ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
