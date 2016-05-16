@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7767360f_180bc56f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1000298
+      },
+      "writtenOn": "2016-05-16T01:56:43Z",
+      "side": 1,
+      "message": "Minor nit. A lot of these upstream picks now have this unnecessary cherry-picked-from and duplicated s-o-b. These hashes are from an earlier version of this patch series and is actually not useful.",
+      "range": {
+        "startLine": 27,
+        "startChar": 0,
+        "endLine": 28,
+        "endChar": 46
+      },
+      "revId": "8de1628f6b80b807c7df42adc333827b20bb50a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
