@@ -105,6 +105,24 @@
     },
     {
       "key": {
+        "uuid": "d242b02f_5f9c846b",
+        "filename": "drivers/clk/qcom/clk-qcapll.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2016-05-16T22:38:41Z",
+      "side": 1,
+      "message": "\"self-aligned\" means the compiler is silently padding the structure. My point is we can arrange fields so the padding isn\u0027t needed and more efficiently (on average) use memory.\n\nIs this (in general) a \"don\u0027t care\" for kernel code or should the code attempt to \"naturally align\" each field based on data type?",
+      "parentUuid": "d242b02f_fc28dee2",
+      "revId": "150bc237bfc3c090791c327ff16ac47c01de7a60",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d242b02f_512482ff",
         "filename": "drivers/clk/qcom/clk-qcapll.h",
         "patchSetId": 7
