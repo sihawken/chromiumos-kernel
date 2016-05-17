@@ -364,6 +364,29 @@
     },
     {
       "key": {
+        "uuid": "7767360f_fbc92b8b",
+        "filename": "drivers/thermal/mtk_thermal.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 869,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2016-05-17T09:26:42Z",
+      "side": 1,
+      "message": "I\u0027d do all of this in one function.",
+      "range": {
+        "startLine": 861,
+        "startChar": 0,
+        "endLine": 869,
+        "endChar": 52
+      },
+      "revId": "f18c92336c32c35c80310eb950a7df14a470562f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7767360f_3bb803f2",
         "filename": "drivers/thermal/mtk_thermal.c",
         "patchSetId": 13
@@ -380,6 +403,75 @@
         "startChar": 19,
         "endLine": 900,
         "endChar": 36
+      },
+      "revId": "f18c92336c32c35c80310eb950a7df14a470562f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7767360f_bbc3b369",
+        "filename": "drivers/thermal/mtk_thermal.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 909,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2016-05-17T09:26:42Z",
+      "side": 1,
+      "message": "Do you need to write to this register to clear the interrupts?\n\nOr... is it automatically cleared when you clear all pending per-bank intst registers...",
+      "range": {
+        "startLine": 909,
+        "startChar": 1,
+        "endLine": 909,
+        "endChar": 52
+      },
+      "revId": "f18c92336c32c35c80310eb950a7df14a470562f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7767360f_9bc6ef7a",
+        "filename": "drivers/thermal/mtk_thermal.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 913,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2016-05-17T09:26:42Z",
+      "side": 1,
+      "message": "if (svs_intst \u0026 BIT(i))",
+      "range": {
+        "startLine": 913,
+        "startChar": 5,
+        "endLine": 913,
+        "endChar": 29
+      },
+      "revId": "f18c92336c32c35c80310eb950a7df14a470562f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7767360f_5ba297c2",
+        "filename": "drivers/thermal/mtk_thermal.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 964,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2016-05-17T09:26:42Z",
+      "side": 1,
+      "message": "Is this a real scenario?  How can this happen?",
+      "range": {
+        "startLine": 953,
+        "startChar": 0,
+        "endLine": 964,
+        "endChar": 29
       },
       "revId": "f18c92336c32c35c80310eb950a7df14a470562f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
@@ -426,6 +518,29 @@
         "startChar": 3,
         "endLine": 1045,
         "endChar": 14
+      },
+      "revId": "f18c92336c32c35c80310eb950a7df14a470562f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7767360f_7ba75bd1",
+        "filename": "drivers/thermal/mtk_thermal.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 1097,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2016-05-17T09:26:42Z",
+      "side": 1,
+      "message": "how long do you expect this to take?\n\nWe are serializing all banks.  Is it possible to run PHASE_0 / PHASE_1 on all banks simultaneously to save time?\n\n\nAlso, since you are serialized here anyway, the driver would be much simpler if you disabled the irq during mtk_svs_hw_init, and just implemented PH_0 / PH_1 by polling.\n\nAnd then, once init was complete, enable the irq for continuous mode.",
+      "range": {
+        "startLine": 1097,
+        "startChar": 57,
+        "endLine": 1097,
+        "endChar": 59
       },
       "revId": "f18c92336c32c35c80310eb950a7df14a470562f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
