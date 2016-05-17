@@ -140,6 +140,52 @@
     },
     {
       "key": {
+        "uuid": "7767360f_db222745",
+        "filename": "drivers/thermal/mtk_thermal.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 234,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2016-05-17T08:21:20Z",
+      "side": 1,
+      "message": "don\u0027t do this.  Define the struct and instantiate an array of them separately.\n\nActually, this should not be static at all.  This struct should be embedded into struct mtk_thermal",
+      "range": {
+        "startLine": 234,
+        "startChar": 2,
+        "endLine": 234,
+        "endChar": 42
+      },
+      "revId": "f18c92336c32c35c80310eb950a7df14a470562f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7767360f_3b2ec332",
+        "filename": "drivers/thermal/mtk_thermal.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 237,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2016-05-17T08:21:20Z",
+      "side": 1,
+      "message": "don\u0027t put const in struct definition",
+      "range": {
+        "startLine": 237,
+        "startChar": 1,
+        "endLine": 237,
+        "endChar": 6
+      },
+      "revId": "f18c92336c32c35c80310eb950a7df14a470562f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7767360f_dbc6a7ad",
         "filename": "drivers/thermal/mtk_thermal.c",
         "patchSetId": 13
@@ -265,6 +311,167 @@
         "startChar": 8,
         "endLine": 778,
         "endChar": 16
+      },
+      "revId": "f18c92336c32c35c80310eb950a7df14a470562f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7767360f_3b1563e0",
+        "filename": "drivers/thermal/mtk_thermal.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 1035,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2016-05-17T08:21:20Z",
+      "side": 1,
+      "message": "nit, you could just do:\n\n  struct pm_qos_request qos_request \u003d { 0 };",
+      "range": {
+        "startLine": 1035,
+        "startChar": 1,
+        "endLine": 1035,
+        "endChar": 46
+      },
+      "revId": "f18c92336c32c35c80310eb950a7df14a470562f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7767360f_fbf60be6",
+        "filename": "drivers/thermal/mtk_thermal.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 1045,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2016-05-17T08:21:20Z",
+      "side": 1,
+      "message": "restore parent on error?",
+      "range": {
+        "startLine": 1045,
+        "startChar": 3,
+        "endLine": 1045,
+        "endChar": 14
+      },
+      "revId": "f18c92336c32c35c80310eb950a7df14a470562f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7767360f_7b343b82",
+        "filename": "drivers/thermal/mtk_thermal.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 1189,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2016-05-17T08:21:20Z",
+      "side": 1,
+      "message": "you don\u0027t check ret.\n\nIn any case, do this registration after mtk_svs_hw_init(), so you are ready to handle callbacks immediately.",
+      "range": {
+        "startLine": 1189,
+        "startChar": 1,
+        "endLine": 1189,
+        "endChar": 4
+      },
+      "revId": "f18c92336c32c35c80310eb950a7df14a470562f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7767360f_1b297f29",
+        "filename": "drivers/thermal/mtk_thermal.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 1207,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2016-05-17T08:21:20Z",
+      "side": 1,
+      "message": "Why always unregister the notifier here?  What if the cpufreq policy changes later?",
+      "range": {
+        "startLine": 1207,
+        "startChar": 1,
+        "endLine": 1207,
+        "endChar": 28
+      },
+      "revId": "f18c92336c32c35c80310eb950a7df14a470562f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7767360f_bb00939e",
+        "filename": "drivers/thermal/mtk_thermal.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 1212,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2016-05-17T08:21:20Z",
+      "side": 1,
+      "message": "why late_init?\n\nWhy not just do this at probe time?",
+      "range": {
+        "startLine": 1212,
+        "startChar": 0,
+        "endLine": 1212,
+        "endChar": 33
+      },
+      "revId": "f18c92336c32c35c80310eb950a7df14a470562f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7767360f_5b2ff730",
+        "filename": "drivers/thermal/mtk_thermal.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 1214,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2016-05-17T08:21:20Z",
+      "side": 1,
+      "message": "perhaps just:\n\nmtk_svs_probe()",
+      "range": {
+        "startLine": 1214,
+        "startChar": 11,
+        "endLine": 1214,
+        "endChar": 29
+      },
+      "revId": "f18c92336c32c35c80310eb950a7df14a470562f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7767360f_9b034fab",
+        "filename": "drivers/thermal/mtk_thermal.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 1364,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2016-05-17T08:21:20Z",
+      "side": 1,
+      "message": "Don\u0027t you need to unregister the thermal_zone on failure?\n\n\tthermal_zone_of_sensor_unregister(\u0026pdev-\u003edev, mt-\u003etzd);",
+      "range": {
+        "startLine": 1364,
+        "startChar": 11,
+        "endLine": 1364,
+        "endChar": 42
       },
       "revId": "f18c92336c32c35c80310eb950a7df14a470562f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
