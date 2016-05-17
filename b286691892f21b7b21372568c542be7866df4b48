@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b7e8ce66_b742ba9c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2016-05-17T21:05:52Z",
+      "side": 1,
+      "message": "this CL doesn\u0027t add any drivers. It updates the Make/Kconfig files to enable building the drivers added in previous CLs.\n\nperhaps:\nCHROMIUM: add IPQ4019 audio to Kconfig/Makefile",
+      "revId": "b286691892f21b7b21372568c542be7866df4b48",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b7e8ce66_570b6e6e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2016-05-17T21:05:52Z",
+      "side": 1,
+      "message": "Is there something I can run on gale to test this?\nI\u0027d like to see a simple \"sanity test\" included here.",
+      "revId": "b286691892f21b7b21372568c542be7866df4b48",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b7e8ce66_1725e6fc",
+        "filename": "sound/soc/qca/Kconfig",
+        "patchSetId": 3
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2016-05-17T21:05:52Z",
+      "side": 1,
+      "message": "add _audio_ support. It would be good to explain which inputs and output types this enables (e.g. code to support SPDIF is included).",
+      "revId": "b286691892f21b7b21372568c542be7866df4b48",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
