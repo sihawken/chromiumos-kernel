@@ -46,6 +46,30 @@
       "revId": "6cc745b36db71d92c12638486c454eeda177d884",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7767360f_7bbe7be3",
+        "filename": "drivers/regulator/mt6397-regulator.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 265,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2016-05-17T09:06:35Z",
+      "side": 1,
+      "message": "ok.  this sounds familiar.  Not worth solving now.",
+      "parentUuid": "7767360f_5b49377e",
+      "range": {
+        "startLine": 265,
+        "startChar": 0,
+        "endLine": 265,
+        "endChar": 13
+      },
+      "revId": "6cc745b36db71d92c12638486c454eeda177d884",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
