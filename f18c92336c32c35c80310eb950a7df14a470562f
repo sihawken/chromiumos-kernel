@@ -25,6 +25,29 @@
     },
     {
       "key": {
+        "uuid": "7767360f_fbe04b0d",
+        "filename": "drivers/thermal/mtk_thermal.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2016-05-17T09:09:28Z",
+      "side": 1,
+      "message": "These should be BIT(0), etc.  And PHASE_EN_MASK would be (0_EN | CON_EN | 1_EN)",
+      "range": {
+        "startLine": 147,
+        "startChar": 20,
+        "endLine": 147,
+        "endChar": 23
+      },
+      "revId": "f18c92336c32c35c80310eb950a7df14a470562f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7767360f_1bf41f00",
         "filename": "drivers/thermal/mtk_thermal.c",
         "patchSetId": 13
@@ -41,6 +64,29 @@
         "startChar": 0,
         "endLine": 169,
         "endChar": 58
+      },
+      "revId": "f18c92336c32c35c80310eb950a7df14a470562f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7767360f_9bed8f04",
+        "filename": "drivers/thermal/mtk_thermal.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 173,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2016-05-17T09:09:28Z",
+      "side": 1,
+      "message": "BIT(0) perhaps?",
+      "range": {
+        "startLine": 173,
+        "startChar": 24,
+        "endLine": 173,
+        "endChar": 27
       },
       "revId": "f18c92336c32c35c80310eb950a7df14a470562f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
@@ -311,6 +357,29 @@
         "startChar": 8,
         "endLine": 778,
         "endChar": 16
+      },
+      "revId": "f18c92336c32c35c80310eb950a7df14a470562f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7767360f_3bb803f2",
+        "filename": "drivers/thermal/mtk_thermal.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 900,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2016-05-17T09:09:28Z",
+      "side": 1,
+      "message": "How fast does this need to be?\n\nIt would be much simpler to just use a threaded interrupt.\n\nThat way you can keep the mutex, and wouldn\u0027t need the worker.",
+      "range": {
+        "startLine": 900,
+        "startChar": 19,
+        "endLine": 900,
+        "endChar": 36
       },
       "revId": "f18c92336c32c35c80310eb950a7df14a470562f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
