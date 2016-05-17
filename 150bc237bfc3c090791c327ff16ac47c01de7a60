@@ -159,6 +159,24 @@
     },
     {
       "key": {
+        "uuid": "d242b02f_f05b9fe5",
+        "filename": "drivers/clk/qcom/clk-qcapll.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2016-05-17T05:35:24Z",
+      "side": 1,
+      "message": "It really depends whether the savings are significant or not. If you are dealing with something like page or task structures then packing them is definitely important (and then you start paying attention to cache lines as well and grouping not only to minimize padding but to avoid invalidating too many cache lines). For a handful of objects logical grouping is quite often more important then tight packing...\n\nHere I moving tgt_div_frac over to freq would make structure smaller, but static initialization lists will have to be changed, not sure for better or for worse. And converting the value to u8 would require careful casting at use sites. All in all packing is probably not worth it.",
+      "parentUuid": "d242b02f_5f9c846b",
+      "revId": "150bc237bfc3c090791c327ff16ac47c01de7a60",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d242b02f_512482ff",
         "filename": "drivers/clk/qcom/clk-qcapll.h",
         "patchSetId": 7
