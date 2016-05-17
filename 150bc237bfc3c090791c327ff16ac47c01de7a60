@@ -36,6 +36,24 @@
     },
     {
       "key": {
+        "uuid": "d242b02f_15801dd2",
+        "filename": "drivers/clk/qcom/clk-qcapll.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2016-05-17T00:53:14Z",
+      "side": 1,
+      "message": "Not needed. Please remove.",
+      "parentUuid": "d242b02f_d147926a",
+      "revId": "150bc237bfc3c090791c327ff16ac47c01de7a60",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d242b02f_516f221d",
         "filename": "drivers/clk/qcom/clk-qcapll.c",
         "patchSetId": 7
@@ -64,6 +82,24 @@
       "writtenOn": "2016-05-14T01:33:16Z",
       "side": 1,
       "message": "Just curious, which GPL module is referencing clk_qcapll_ops?\n\nI suspect this doesn\u0027t need to be exported...but I haven\u0027t looked at all the code changes for audio yet.",
+      "revId": "150bc237bfc3c090791c327ff16ac47c01de7a60",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d242b02f_3a3fc676",
+        "filename": "drivers/clk/qcom/clk-qcapll.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 196,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2016-05-17T00:53:14Z",
+      "side": 1,
+      "message": "clk_qcapll_ops is used by CONFIG_IPQ_ADCC_4019 (added later) which can be a module.",
+      "parentUuid": "d242b02f_f14c8e91",
       "revId": "150bc237bfc3c090791c327ff16ac47c01de7a60",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
