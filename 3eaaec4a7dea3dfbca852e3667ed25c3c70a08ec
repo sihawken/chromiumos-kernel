@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "1716fa8f_7f10cff0",
+        "filename": "drivers/firmware/qcom_scm-32.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 507,
+      "author": {
+        "id": 1146134
+      },
+      "writtenOn": "2016-05-18T18:12:23Z",
+      "side": 1,
+      "message": "Done,",
+      "parentUuid": "b2e0dc3d_08590b25",
+      "revId": "3eaaec4a7dea3dfbca852e3667ed25c3c70a08ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b2e0dc3d_c898c3dd",
         "filename": "drivers/firmware/qcom_scm-32.c",
         "patchSetId": 1
@@ -30,6 +48,24 @@
       "writtenOn": "2016-05-10T19:31:22Z",
       "side": 1,
       "message": "scm_cmd would be easier to find with cscope. chromes-3.18 has almost 600 references to \"cmd_buf\" all over the place.\n\nIf there is any alignment requirement on the address of this struct, odds are better if it\u0027s declared first.",
+      "revId": "3eaaec4a7dea3dfbca852e3667ed25c3c70a08ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1716fa8f_1f0b9bc8",
+        "filename": "drivers/firmware/qcom_scm-32.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 512,
+      "author": {
+        "id": 1146134
+      },
+      "writtenOn": "2016-05-18T18:12:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b2e0dc3d_c898c3dd",
       "revId": "3eaaec4a7dea3dfbca852e3667ed25c3c70a08ec",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -119,6 +155,24 @@
       "side": 1,
       "message": "Ok - sounds good...hrm, if it\u0027s at boot and one call, why not statically allocate this page? Much simpler to deal with.",
       "parentUuid": "b2e0dc3d_c91e025e",
+      "revId": "3eaaec4a7dea3dfbca852e3667ed25c3c70a08ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1716fa8f_3f0657c2",
+        "filename": "drivers/firmware/qcom_scm-32.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 516,
+      "author": {
+        "id": 1146134
+      },
+      "writtenOn": "2016-05-18T18:12:23Z",
+      "side": 1,
+      "message": "Done,",
+      "parentUuid": "b2e0dc3d_89751a21",
       "revId": "3eaaec4a7dea3dfbca852e3667ed25c3c70a08ec",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
