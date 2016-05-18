@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1716fa8f_eef41397",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2016-05-18T02:51:33Z",
+      "side": 1,
+      "message": "can you do a proper cherry-pick -x or modify the message to match what cherry-pick -x does (\"cherry-picked from commit XXX\")?  It makes using scripts to find commits much simpler.",
+      "revId": "8a7fec980d8727eaf21420335b05a38f6943a40e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
