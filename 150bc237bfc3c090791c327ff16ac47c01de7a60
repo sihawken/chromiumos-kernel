@@ -107,6 +107,24 @@
     },
     {
       "key": {
+        "uuid": "1716fa8f_54ecdaa0",
+        "filename": "drivers/clk/qcom/clk-qcapll.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1146134
+      },
+      "writtenOn": "2016-05-18T16:00:23Z",
+      "side": 1,
+      "message": "Done, Updated the comment with appropriate info. \nThe settling time was defined based on the DPLL hardware reference document for IPQ4019 Chipset. It is specific to this chipset.",
+      "parentUuid": "d242b02f_516f221d",
+      "revId": "150bc237bfc3c090791c327ff16ac47c01de7a60",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d242b02f_f14c8e91",
         "filename": "drivers/clk/qcom/clk-qcapll.c",
         "patchSetId": 7
