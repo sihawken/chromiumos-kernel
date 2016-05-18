@@ -531,6 +531,11 @@
 			status = "ok";
 		};
 
+		adau7002: adau7002@0 {
+			compatible = "adi,adau7002";
+			status = "ok";
+		};
+
 		sound: sound@0 {
 		        status = "ok";
 		        pinctrl-0 = <&audio_pins>;

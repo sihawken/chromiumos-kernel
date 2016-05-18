@@ -43,6 +43,19 @@ static struct snd_soc_dai_link ipq4019_snd_dai[] = {
 		/*Codec Driver Name */
 		.codec_name = "soc:max98357a@7703000",
 	},
+	{
+		.name		= "IPQ40xx Capture Media",
+		.stream_name	= "I2S Capture",
+		/* Front End DAI Name */
+		.cpu_dai_name	= "soc:ipq4019-pcm-i2s@0",
+		/* Platform Driver Name */
+		.platform_name	= "7709000.qca-pcm-i2s",
+		/* Codec DAI Name */
+		.codec_dai_name = "adau7002-hifi",
+		/*Codec Driver Name */
+		.codec_name = "soc:adau7002@0",
+
+	},
 };
 
 static struct snd_soc_card snd_soc_card_qca = {

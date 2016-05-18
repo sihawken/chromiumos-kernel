@@ -29,6 +29,8 @@ config SND_QCA_SOC_IPQ4019
 	select SND_IPQ4019_SOC_ADSS
 	select SND_IPQ4019_SOC_STEREO
 	select SND_IPQ4019_SOC_MBOX
+	select SND_SOC_MAX98357A
+	select SND_SOC_ADAU7002
 	help
 	  Say Y or M if you want to add support for IPQ40xx platforms
 
