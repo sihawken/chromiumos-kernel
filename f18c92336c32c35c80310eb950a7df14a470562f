@@ -48,6 +48,30 @@
     },
     {
       "key": {
+        "uuid": "d7bd42cb_f319900f",
+        "filename": "drivers/thermal/mtk_thermal.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1128929
+      },
+      "writtenOn": "2016-05-18T17:13:35Z",
+      "side": 1,
+      "message": "will do it",
+      "parentUuid": "7767360f_fbe04b0d",
+      "range": {
+        "startLine": 147,
+        "startChar": 20,
+        "endLine": 147,
+        "endChar": 23
+      },
+      "revId": "f18c92336c32c35c80310eb950a7df14a470562f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7767360f_1bf41f00",
         "filename": "drivers/thermal/mtk_thermal.c",
         "patchSetId": 13
@@ -71,6 +95,30 @@
     },
     {
       "key": {
+        "uuid": "d7bd42cb_33a788d2",
+        "filename": "drivers/thermal/mtk_thermal.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1128929
+      },
+      "writtenOn": "2016-05-18T17:13:35Z",
+      "side": 1,
+      "message": "I will discuss this with thermal driver guy.",
+      "parentUuid": "7767360f_1bf41f00",
+      "range": {
+        "startLine": 161,
+        "startChar": 0,
+        "endLine": 169,
+        "endChar": 58
+      },
+      "revId": "f18c92336c32c35c80310eb950a7df14a470562f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7767360f_9bed8f04",
         "filename": "drivers/thermal/mtk_thermal.c",
         "patchSetId": 13
@@ -82,6 +130,30 @@
       "writtenOn": "2016-05-17T09:09:28Z",
       "side": 1,
       "message": "BIT(0) perhaps?",
+      "range": {
+        "startLine": 173,
+        "startChar": 24,
+        "endLine": 173,
+        "endChar": 27
+      },
+      "revId": "f18c92336c32c35c80310eb950a7df14a470562f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d7bd42cb_13d0cc39",
+        "filename": "drivers/thermal/mtk_thermal.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 173,
+      "author": {
+        "id": 1128929
+      },
+      "writtenOn": "2016-05-18T17:13:35Z",
+      "side": 1,
+      "message": "yes. will do it",
+      "parentUuid": "7767360f_9bed8f04",
       "range": {
         "startLine": 173,
         "startChar": 24,
@@ -140,6 +212,30 @@
     },
     {
       "key": {
+        "uuid": "d7bd42cb_53da4459",
+        "filename": "drivers/thermal/mtk_thermal.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 196,
+      "author": {
+        "id": 1128929
+      },
+      "writtenOn": "2016-05-18T17:13:35Z",
+      "side": 1,
+      "message": "will do it",
+      "parentUuid": "7767360f_9be7cf53",
+      "range": {
+        "startLine": 196,
+        "startChar": 5,
+        "endLine": 196,
+        "endChar": 14
+      },
+      "revId": "f18c92336c32c35c80310eb950a7df14a470562f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7767360f_dbdd477f",
         "filename": "drivers/thermal/mtk_thermal.c",
         "patchSetId": 13
@@ -151,6 +247,30 @@
       "writtenOn": "2016-05-17T07:53:19Z",
       "side": 1,
       "message": "not necessary",
+      "range": {
+        "startLine": 197,
+        "startChar": 9,
+        "endLine": 197,
+        "endChar": 13
+      },
+      "revId": "f18c92336c32c35c80310eb950a7df14a470562f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d7bd42cb_33d5c82a",
+        "filename": "drivers/thermal/mtk_thermal.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 197,
+      "author": {
+        "id": 1128929
+      },
+      "writtenOn": "2016-05-18T17:13:35Z",
+      "side": 1,
+      "message": "will remove it",
+      "parentUuid": "7767360f_dbdd477f",
       "range": {
         "startLine": 197,
         "startChar": 9,
@@ -186,6 +306,30 @@
     },
     {
       "key": {
+        "uuid": "d7bd42cb_73df4048",
+        "filename": "drivers/thermal/mtk_thermal.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 206,
+      "author": {
+        "id": 1128929
+      },
+      "writtenOn": "2016-05-18T17:13:35Z",
+      "side": 1,
+      "message": "yes, bitfields.\nwill move it to the top.",
+      "parentUuid": "7767360f_fbda8b84",
+      "range": {
+        "startLine": 206,
+        "startChar": 30,
+        "endLine": 206,
+        "endChar": 31
+      },
+      "revId": "f18c92336c32c35c80310eb950a7df14a470562f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7767360f_db222745",
         "filename": "drivers/thermal/mtk_thermal.c",
         "patchSetId": 13
@@ -197,6 +341,30 @@
       "writtenOn": "2016-05-17T08:21:20Z",
       "side": 1,
       "message": "don\u0027t do this.  Define the struct and instantiate an array of them separately.\n\nActually, this should not be static at all.  This struct should be embedded into struct mtk_thermal",
+      "range": {
+        "startLine": 234,
+        "startChar": 2,
+        "endLine": 234,
+        "endChar": 42
+      },
+      "revId": "f18c92336c32c35c80310eb950a7df14a470562f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d7bd42cb_b3e0f80c",
+        "filename": "drivers/thermal/mtk_thermal.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 234,
+      "author": {
+        "id": 1128929
+      },
+      "writtenOn": "2016-05-18T17:13:35Z",
+      "side": 1,
+      "message": "Yes. I will define the struct and instantiate the array separately. The reason why I declare the global array is that I don\u0027t have a good way to get mt reference in late_init function defined below. Please see my respond below why I need the late_init function.",
+      "parentUuid": "7767360f_db222745",
       "range": {
         "startLine": 234,
         "startChar": 2,
@@ -232,6 +400,30 @@
     },
     {
       "key": {
+        "uuid": "d7bd42cb_93e3fc18",
+        "filename": "drivers/thermal/mtk_thermal.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 237,
+      "author": {
+        "id": 1128929
+      },
+      "writtenOn": "2016-05-18T17:13:35Z",
+      "side": 1,
+      "message": "will remove it.",
+      "parentUuid": "7767360f_3b2ec332",
+      "range": {
+        "startLine": 237,
+        "startChar": 1,
+        "endLine": 237,
+        "endChar": 6
+      },
+      "revId": "f18c92336c32c35c80310eb950a7df14a470562f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7767360f_dbc6a7ad",
         "filename": "drivers/thermal/mtk_thermal.c",
         "patchSetId": 13
@@ -249,6 +441,24 @@
     },
     {
       "key": {
+        "uuid": "d7bd42cb_d3c6547b",
+        "filename": "drivers/thermal/mtk_thermal.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 679,
+      "author": {
+        "id": 1128929
+      },
+      "writtenOn": "2016-05-18T17:13:35Z",
+      "side": 1,
+      "message": "I am not sure. I will need thermal driver guy\u0027s comment for this change.",
+      "parentUuid": "7767360f_dbc6a7ad",
+      "revId": "f18c92336c32c35c80310eb950a7df14a470562f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7767360f_db70e764",
         "filename": "drivers/thermal/mtk_thermal.c",
         "patchSetId": 13
@@ -260,6 +470,30 @@
       "writtenOn": "2016-05-17T07:53:19Z",
       "side": 1,
       "message": "Calculate this factor outside of the loop",
+      "range": {
+        "startLine": 697,
+        "startChar": 23,
+        "endLine": 697,
+        "endChar": 65
+      },
+      "revId": "f18c92336c32c35c80310eb950a7df14a470562f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d7bd42cb_d3ed7403",
+        "filename": "drivers/thermal/mtk_thermal.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 697,
+      "author": {
+        "id": 1128929
+      },
+      "writtenOn": "2016-05-18T17:13:35Z",
+      "side": 1,
+      "message": "will do it.",
+      "parentUuid": "7767360f_db70e764",
       "range": {
         "startLine": 697,
         "startChar": 23,
@@ -318,6 +552,54 @@
     },
     {
       "key": {
+        "uuid": "d7bd42cb_13b9acf9",
+        "filename": "drivers/thermal/mtk_thermal.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 699,
+      "author": {
+        "id": 1128929
+      },
+      "writtenOn": "2016-05-18T17:13:35Z",
+      "side": 1,
+      "message": "will do it.",
+      "parentUuid": "7767360f_fb6dab8b",
+      "range": {
+        "startLine": 698,
+        "startChar": 10,
+        "endLine": 699,
+        "endChar": 5
+      },
+      "revId": "f18c92336c32c35c80310eb950a7df14a470562f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d7bd42cb_f3ea70e8",
+        "filename": "drivers/thermal/mtk_thermal.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 699,
+      "author": {
+        "id": 1128929
+      },
+      "writtenOn": "2016-05-18T17:13:35Z",
+      "side": 1,
+      "message": "will do it.",
+      "parentUuid": "7767360f_9b6a6f71",
+      "range": {
+        "startLine": 699,
+        "startChar": 18,
+        "endLine": 699,
+        "endChar": 30
+      },
+      "revId": "f18c92336c32c35c80310eb950a7df14a470562f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7767360f_5bd3776f",
         "filename": "drivers/thermal/mtk_thermal.c",
         "patchSetId": 13
@@ -329,6 +611,30 @@
       "writtenOn": "2016-05-17T07:53:19Z",
       "side": 1,
       "message": "cast not necessary.",
+      "range": {
+        "startLine": 723,
+        "startChar": 7,
+        "endLine": 723,
+        "endChar": 14
+      },
+      "revId": "f18c92336c32c35c80310eb950a7df14a470562f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d7bd42cb_33bea8e2",
+        "filename": "drivers/thermal/mtk_thermal.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 723,
+      "author": {
+        "id": 1128929
+      },
+      "writtenOn": "2016-05-18T17:13:35Z",
+      "side": 1,
+      "message": "will remove it",
+      "parentUuid": "7767360f_5bd3776f",
       "range": {
         "startLine": 723,
         "startChar": 7,
@@ -364,6 +670,30 @@
     },
     {
       "key": {
+        "uuid": "d7bd42cb_53b32419",
+        "filename": "drivers/thermal/mtk_thermal.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 778,
+      "author": {
+        "id": 1128929
+      },
+      "writtenOn": "2016-05-18T17:13:35Z",
+      "side": 1,
+      "message": "will do it",
+      "parentUuid": "7767360f_5b0617c3",
+      "range": {
+        "startLine": 778,
+        "startChar": 8,
+        "endLine": 778,
+        "endChar": 16
+      },
+      "revId": "f18c92336c32c35c80310eb950a7df14a470562f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7767360f_fbc92b8b",
         "filename": "drivers/thermal/mtk_thermal.c",
         "patchSetId": 13
@@ -375,6 +705,30 @@
       "writtenOn": "2016-05-17T09:26:42Z",
       "side": 1,
       "message": "I\u0027d do all of this in one function.",
+      "range": {
+        "startLine": 861,
+        "startChar": 0,
+        "endLine": 869,
+        "endChar": 52
+      },
+      "revId": "f18c92336c32c35c80310eb950a7df14a470562f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d7bd42cb_73b820f3",
+        "filename": "drivers/thermal/mtk_thermal.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 869,
+      "author": {
+        "id": 1128929
+      },
+      "writtenOn": "2016-05-18T17:13:35Z",
+      "side": 1,
+      "message": "will do it",
+      "parentUuid": "7767360f_fbc92b8b",
       "range": {
         "startLine": 861,
         "startChar": 0,
@@ -410,6 +764,30 @@
     },
     {
       "key": {
+        "uuid": "d7bd42cb_13a28cc1",
+        "filename": "drivers/thermal/mtk_thermal.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 900,
+      "author": {
+        "id": 1128929
+      },
+      "writtenOn": "2016-05-18T17:13:35Z",
+      "side": 1,
+      "message": "Because the global interrupt status can only be cleared automatically when all per-bank interrupt status are cleared, we need to iterate over all banks in ISR. Hence we have to replace the mutex with spinlock. In addition to spinlock acquiring, all others we need to do in ISR is register filling. I think it should not introduce too much  latency.",
+      "parentUuid": "7767360f_3bb803f2",
+      "range": {
+        "startLine": 900,
+        "startChar": 19,
+        "endLine": 900,
+        "endChar": 36
+      },
+      "revId": "f18c92336c32c35c80310eb950a7df14a470562f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7767360f_bbc3b369",
         "filename": "drivers/thermal/mtk_thermal.c",
         "patchSetId": 13
@@ -421,6 +799,30 @@
       "writtenOn": "2016-05-17T09:26:42Z",
       "side": 1,
       "message": "Do you need to write to this register to clear the interrupts?\n\nOr... is it automatically cleared when you clear all pending per-bank intst registers...",
+      "range": {
+        "startLine": 909,
+        "startChar": 1,
+        "endLine": 909,
+        "endChar": 52
+      },
+      "revId": "f18c92336c32c35c80310eb950a7df14a470562f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d7bd42cb_93ccdc9d",
+        "filename": "drivers/thermal/mtk_thermal.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 909,
+      "author": {
+        "id": 1128929
+      },
+      "writtenOn": "2016-05-18T17:13:35Z",
+      "side": 1,
+      "message": "The global interrupt status will be cleared automatically when per-bank status are all cleared.",
+      "parentUuid": "7767360f_bbc3b369",
       "range": {
         "startLine": 909,
         "startChar": 1,
@@ -456,6 +858,30 @@
     },
     {
       "key": {
+        "uuid": "d7bd42cb_b3c9d88c",
+        "filename": "drivers/thermal/mtk_thermal.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 913,
+      "author": {
+        "id": 1128929
+      },
+      "writtenOn": "2016-05-18T17:13:35Z",
+      "side": 1,
+      "message": "will do it",
+      "parentUuid": "7767360f_9bc6ef7a",
+      "range": {
+        "startLine": 913,
+        "startChar": 5,
+        "endLine": 913,
+        "endChar": 29
+      },
+      "revId": "f18c92336c32c35c80310eb950a7df14a470562f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7767360f_5ba297c2",
         "filename": "drivers/thermal/mtk_thermal.c",
         "patchSetId": 13
@@ -467,6 +893,30 @@
       "writtenOn": "2016-05-17T09:26:42Z",
       "side": 1,
       "message": "Is this a real scenario?  How can this happen?",
+      "range": {
+        "startLine": 953,
+        "startChar": 0,
+        "endLine": 964,
+        "endChar": 29
+      },
+      "revId": "f18c92336c32c35c80310eb950a7df14a470562f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d7bd42cb_f3c35068",
+        "filename": "drivers/thermal/mtk_thermal.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 964,
+      "author": {
+        "id": 1128929
+      },
+      "writtenOn": "2016-05-18T17:13:35Z",
+      "side": 1,
+      "message": "This might be caused by some hardware issue, e.g. the CPU enters power down state (C1/C2) when doing SVS init. In such cases, SVS hardware will assert abnormal interrupt, but the system should be able to work without SVS driver. If we don\u0027t disable SVS hardware in this case, the system will be stuck in interrupt storm. Though the CPU power state issue should already fixed by pm qos reuqest, we might still need do handle this.",
+      "parentUuid": "7767360f_5ba297c2",
       "range": {
         "startLine": 953,
         "startChar": 0,
@@ -502,6 +952,30 @@
     },
     {
       "key": {
+        "uuid": "d7bd42cb_73d3c0e4",
+        "filename": "drivers/thermal/mtk_thermal.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 1035,
+      "author": {
+        "id": 1128929
+      },
+      "writtenOn": "2016-05-18T17:13:35Z",
+      "side": 1,
+      "message": "will do it",
+      "parentUuid": "7767360f_3b1563e0",
+      "range": {
+        "startLine": 1035,
+        "startChar": 1,
+        "endLine": 1035,
+        "endChar": 46
+      },
+      "revId": "f18c92336c32c35c80310eb950a7df14a470562f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7767360f_fbf60be6",
         "filename": "drivers/thermal/mtk_thermal.c",
         "patchSetId": 13
@@ -513,6 +987,30 @@
       "writtenOn": "2016-05-17T08:21:20Z",
       "side": 1,
       "message": "restore parent on error?",
+      "range": {
+        "startLine": 1045,
+        "startChar": 3,
+        "endLine": 1045,
+        "endChar": 14
+      },
+      "revId": "f18c92336c32c35c80310eb950a7df14a470562f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d7bd42cb_53cec43f",
+        "filename": "drivers/thermal/mtk_thermal.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 1045,
+      "author": {
+        "id": 1128929
+      },
+      "writtenOn": "2016-05-18T17:13:35Z",
+      "side": 1,
+      "message": "will do it.",
+      "parentUuid": "7767360f_fbf60be6",
       "range": {
         "startLine": 1045,
         "startChar": 3,
@@ -548,6 +1046,30 @@
     },
     {
       "key": {
+        "uuid": "d7bd42cb_33c94837",
+        "filename": "drivers/thermal/mtk_thermal.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 1097,
+      "author": {
+        "id": 1128929
+      },
+      "writtenOn": "2016-05-18T17:13:35Z",
+      "side": 1,
+      "message": "The serialized init flow is suggested by HW designer. As you suggested, I will try polling instead of interrupt of PHASE_[0,1]. But since it changes the flow a little bit, I will need some more test on it.",
+      "parentUuid": "7767360f_7ba75bd1",
+      "range": {
+        "startLine": 1097,
+        "startChar": 57,
+        "endLine": 1097,
+        "endChar": 59
+      },
+      "revId": "f18c92336c32c35c80310eb950a7df14a470562f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7767360f_7b343b82",
         "filename": "drivers/thermal/mtk_thermal.c",
         "patchSetId": 13
@@ -559,6 +1081,30 @@
       "writtenOn": "2016-05-17T08:21:20Z",
       "side": 1,
       "message": "you don\u0027t check ret.\n\nIn any case, do this registration after mtk_svs_hw_init(), so you are ready to handle callbacks immediately.",
+      "range": {
+        "startLine": 1189,
+        "startChar": 1,
+        "endLine": 1189,
+        "endChar": 4
+      },
+      "revId": "f18c92336c32c35c80310eb950a7df14a470562f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d7bd42cb_13c44c20",
+        "filename": "drivers/thermal/mtk_thermal.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 1189,
+      "author": {
+        "id": 1128929
+      },
+      "writtenOn": "2016-05-18T17:13:35Z",
+      "side": 1,
+      "message": "The notifier is to workaround driver dependency issue. Please see my response below. Actually I should check the return value and SVS should fail if notifier registration fail. Will fix it.",
+      "parentUuid": "7767360f_7b343b82",
       "range": {
         "startLine": 1189,
         "startChar": 1,
@@ -594,6 +1140,30 @@
     },
     {
       "key": {
+        "uuid": "d7bd42cb_936dbc26",
+        "filename": "drivers/thermal/mtk_thermal.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 1207,
+      "author": {
+        "id": 1128929
+      },
+      "writtenOn": "2016-05-18T17:13:35Z",
+      "side": 1,
+      "message": "This notifier is only used to limit cpufreq OPP during SVS initialization, and won\u0027t be used anymore once init done.",
+      "parentUuid": "7767360f_1b297f29",
+      "range": {
+        "startLine": 1207,
+        "startChar": 1,
+        "endLine": 1207,
+        "endChar": 28
+      },
+      "revId": "f18c92336c32c35c80310eb950a7df14a470562f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7767360f_bb00939e",
         "filename": "drivers/thermal/mtk_thermal.c",
         "patchSetId": 13
@@ -605,6 +1175,30 @@
       "writtenOn": "2016-05-17T08:21:20Z",
       "side": 1,
       "message": "why late_init?\n\nWhy not just do this at probe time?",
+      "range": {
+        "startLine": 1212,
+        "startChar": 0,
+        "endLine": 1212,
+        "endChar": 33
+      },
+      "revId": "f18c92336c32c35c80310eb950a7df14a470562f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d7bd42cb_b36ab809",
+        "filename": "drivers/thermal/mtk_thermal.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 1212,
+      "author": {
+        "id": 1128929
+      },
+      "writtenOn": "2016-05-18T17:13:35Z",
+      "side": 1,
+      "message": "We have to force the CPU voltage to be 1.0 volt during SVS initialization. Currently we relies on cpufreq driver doing this, by changing OPP voltage and limit OPP during SVS init. The reason for late_init is to make sure cpufreq driver is working when doing SVS init. This might be a dirty hack but there\u0027s no clean way to handle the dependency issue in mainline kernel as I know.",
+      "parentUuid": "7767360f_bb00939e",
       "range": {
         "startLine": 1212,
         "startChar": 0,
@@ -640,6 +1234,30 @@
     },
     {
       "key": {
+        "uuid": "d7bd42cb_d37734f0",
+        "filename": "drivers/thermal/mtk_thermal.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 1214,
+      "author": {
+        "id": 1128929
+      },
+      "writtenOn": "2016-05-18T17:13:35Z",
+      "side": 1,
+      "message": "will do it.",
+      "parentUuid": "7767360f_5b2ff730",
+      "range": {
+        "startLine": 1214,
+        "startChar": 11,
+        "endLine": 1214,
+        "endChar": 29
+      },
+      "revId": "f18c92336c32c35c80310eb950a7df14a470562f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7767360f_9b034fab",
         "filename": "drivers/thermal/mtk_thermal.c",
         "patchSetId": 13
@@ -651,6 +1269,30 @@
       "writtenOn": "2016-05-17T08:21:20Z",
       "side": 1,
       "message": "Don\u0027t you need to unregister the thermal_zone on failure?\n\n\tthermal_zone_of_sensor_unregister(\u0026pdev-\u003edev, mt-\u003etzd);",
+      "range": {
+        "startLine": 1364,
+        "startChar": 11,
+        "endLine": 1364,
+        "endChar": 42
+      },
+      "revId": "f18c92336c32c35c80310eb950a7df14a470562f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d7bd42cb_93d77ccf",
+        "filename": "drivers/thermal/mtk_thermal.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 1364,
+      "author": {
+        "id": 1128929
+      },
+      "writtenOn": "2016-05-18T17:13:35Z",
+      "side": 1,
+      "message": "Thermal driver could work independently without SVS. So no need to unregister it.",
+      "parentUuid": "7767360f_9b034fab",
       "range": {
         "startLine": 1364,
         "startChar": 11,
