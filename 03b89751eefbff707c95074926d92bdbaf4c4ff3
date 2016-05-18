@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "1716fa8f_ae6a1609",
+        "filename": "drivers/clk/qcom/clk-qcapll.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1146134
+      },
+      "writtenOn": "2016-05-18T20:11:52Z",
+      "side": 1,
+      "message": "Ignored the error condition here, since the register\u0027s were read all the time.",
+      "parentUuid": "1716fa8f_9459324b",
+      "revId": "03b89751eefbff707c95074926d92bdbaf4c4ff3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1716fa8f_34bf9e70",
         "filename": "drivers/clk/qcom/clk-qcapll.c",
         "patchSetId": 10
@@ -66,6 +84,24 @@
       "side": 1,
       "message": "ideally the code never reaches here and the above calculation table return\u0027s the rate",
       "parentUuid": "1716fa8f_34bf9e70",
+      "revId": "03b89751eefbff707c95074926d92bdbaf4c4ff3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1716fa8f_ee740eee",
+        "filename": "drivers/clk/qcom/clk-qcapll.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1146134
+      },
+      "writtenOn": "2016-05-18T20:11:52Z",
+      "side": 1,
+      "message": "Changed to return 0",
+      "parentUuid": "1716fa8f_f456a618",
       "revId": "03b89751eefbff707c95074926d92bdbaf4c4ff3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
