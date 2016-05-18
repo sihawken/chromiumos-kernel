@@ -160,6 +160,24 @@
     },
     {
       "key": {
+        "uuid": "1716fa8f_d4f72a67",
+        "filename": "drivers/clk/qcom/clk-qcapll.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 196,
+      "author": {
+        "id": 1146134
+      },
+      "writtenOn": "2016-05-18T16:04:05Z",
+      "side": 1,
+      "message": "Nothing need to be changed here i believe?",
+      "parentUuid": "d242b02f_3a3fc676",
+      "revId": "150bc237bfc3c090791c327ff16ac47c01de7a60",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d242b02f_b144c6a9",
         "filename": "drivers/clk/qcom/clk-qcapll.h",
         "patchSetId": 7
@@ -231,6 +249,24 @@
     },
     {
       "key": {
+        "uuid": "1716fa8f_b489cedd",
+        "filename": "drivers/clk/qcom/clk-qcapll.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1146134
+      },
+      "writtenOn": "2016-05-18T16:04:05Z",
+      "side": 1,
+      "message": "believe, no change needed here.",
+      "parentUuid": "d242b02f_f05b9fe5",
+      "revId": "150bc237bfc3c090791c327ff16ac47c01de7a60",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d242b02f_512482ff",
         "filename": "drivers/clk/qcom/clk-qcapll.h",
         "patchSetId": 7
@@ -242,6 +278,24 @@
       "writtenOn": "2016-05-14T01:33:16Z",
       "side": 1,
       "message": "For a 32-bit architecture, the order in this example, it doesn\u0027t really matter like it would for a 64-bit architecture. For 64-bit, I\u0027d strongly prefer pointers get declared first (at the top) of the structure.",
+      "revId": "150bc237bfc3c090791c327ff16ac47c01de7a60",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1716fa8f_54a5fa64",
+        "filename": "drivers/clk/qcom/clk-qcapll.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1146134
+      },
+      "writtenOn": "2016-05-18T16:04:05Z",
+      "side": 1,
+      "message": "The dakota chip is 32 bit architecture. and have not plans right now to support 64 bit.",
+      "parentUuid": "d242b02f_512482ff",
       "revId": "150bc237bfc3c090791c327ff16ac47c01de7a60",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
