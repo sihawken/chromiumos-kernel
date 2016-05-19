@@ -119,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "d7bd42cb_f6741eee",
+        "filename": "drivers/thermal/mtk_thermal.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2016-05-19T02:10:59Z",
+      "side": 1,
+      "message": "You don\u0027t need to discuss this.  Just don\u0027t add the extra \u0027 \u0027 after the shift.  Just leave this block alone.",
+      "parentUuid": "d7bd42cb_33a788d2",
+      "range": {
+        "startLine": 161,
+        "startChar": 0,
+        "endLine": 169,
+        "endChar": 58
+      },
+      "revId": "f18c92336c32c35c80310eb950a7df14a470562f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7767360f_9bed8f04",
         "filename": "drivers/thermal/mtk_thermal.c",
         "patchSetId": 13
@@ -459,6 +483,24 @@
     },
     {
       "key": {
+        "uuid": "d7bd42cb_16635a36",
+        "filename": "drivers/thermal/mtk_thermal.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 679,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2016-05-19T02:10:59Z",
+      "side": 1,
+      "message": "No need to discuss really, this is very simple.",
+      "parentUuid": "d7bd42cb_d3c6547b",
+      "revId": "f18c92336c32c35c80310eb950a7df14a470562f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7767360f_db70e764",
         "filename": "drivers/thermal/mtk_thermal.c",
         "patchSetId": 13
@@ -788,6 +830,30 @@
     },
     {
       "key": {
+        "uuid": "d7bd42cb_3668560e",
+        "filename": "drivers/thermal/mtk_thermal.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 900,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2016-05-19T02:10:59Z",
+      "side": 1,
+      "message": "Just use a threaded interrupt.\n\nResponding to the SVS interrupt does not seem to be time critical.",
+      "parentUuid": "d7bd42cb_13a28cc1",
+      "range": {
+        "startLine": 900,
+        "startChar": 19,
+        "endLine": 900,
+        "endChar": 36
+      },
+      "revId": "f18c92336c32c35c80310eb950a7df14a470562f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7767360f_bbc3b369",
         "filename": "drivers/thermal/mtk_thermal.c",
         "patchSetId": 13
@@ -917,6 +983,30 @@
       "side": 1,
       "message": "This might be caused by some hardware issue, e.g. the CPU enters power down state (C1/C2) when doing SVS init. In such cases, SVS hardware will assert abnormal interrupt, but the system should be able to work without SVS driver. If we don\u0027t disable SVS hardware in this case, the system will be stuck in interrupt storm. Though the CPU power state issue should already fixed by pm qos reuqest, we might still need do handle this.",
       "parentUuid": "7767360f_5ba297c2",
+      "range": {
+        "startLine": 953,
+        "startChar": 0,
+        "endLine": 964,
+        "endChar": 29
+      },
+      "revId": "f18c92336c32c35c80310eb950a7df14a470562f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d7bd42cb_7662ce2f",
+        "filename": "drivers/thermal/mtk_thermal.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 964,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2016-05-19T02:10:59Z",
+      "side": 1,
+      "message": "Please add this comment to the code, but be a bit more specific about the actually scenario.\n\nBecause, I don\u0027t particularly see why the SVS hardware would know or care about particular CPUs entering C1/C2 states.  There are 4 CPUs, it shouldn\u0027t matter to SVS what state they are in, or which CPU is talking to it, right?\n\nIn other words, is this a problem:\n  CPU0 starting svs init\n  CPU0 going to C1 sleep\n  CPU1 finishing svs init\n\nPerhaps you just mean C2 state - since SVS seems to work on a cpu cluster, perhaps entering C2 state (powering off the cluster being calibrated) will cause svs init error?\n\nAlso, is this error case possible in at runtime?  Or only during svs init?",
+      "parentUuid": "d7bd42cb_f3c35068",
       "range": {
         "startLine": 953,
         "startChar": 0,
@@ -1070,6 +1160,30 @@
     },
     {
       "key": {
+        "uuid": "d7bd42cb_b6538659",
+        "filename": "drivers/thermal/mtk_thermal.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 1097,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2016-05-19T02:10:59Z",
+      "side": 1,
+      "message": "\"The serialized init flow is suggested by HW designer.\" \u003d\u003e why?",
+      "parentUuid": "d7bd42cb_33c94837",
+      "range": {
+        "startLine": 1097,
+        "startChar": 57,
+        "endLine": 1097,
+        "endChar": 59
+      },
+      "revId": "f18c92336c32c35c80310eb950a7df14a470562f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7767360f_7b343b82",
         "filename": "drivers/thermal/mtk_thermal.c",
         "patchSetId": 13
@@ -1164,6 +1278,30 @@
     },
     {
       "key": {
+        "uuid": "d7bd42cb_d650024f",
+        "filename": "drivers/thermal/mtk_thermal.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 1207,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2016-05-19T02:10:59Z",
+      "side": 1,
+      "message": "Why do you need to limit OPP during SVS initialization?\n\n\u003d\u003e answer the above in a comment in the code, too.",
+      "parentUuid": "d7bd42cb_936dbc26",
+      "range": {
+        "startLine": 1207,
+        "startChar": 1,
+        "endLine": 1207,
+        "endChar": 28
+      },
+      "revId": "f18c92336c32c35c80310eb950a7df14a470562f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7767360f_bb00939e",
         "filename": "drivers/thermal/mtk_thermal.c",
         "patchSetId": 13
@@ -1199,6 +1337,30 @@
       "side": 1,
       "message": "We have to force the CPU voltage to be 1.0 volt during SVS initialization. Currently we relies on cpufreq driver doing this, by changing OPP voltage and limit OPP during SVS init. The reason for late_init is to make sure cpufreq driver is working when doing SVS init. This might be a dirty hack but there\u0027s no clean way to handle the dependency issue in mainline kernel as I know.",
       "parentUuid": "7767360f_bb00939e",
+      "range": {
+        "startLine": 1212,
+        "startChar": 0,
+        "endLine": 1212,
+        "endChar": 33
+      },
+      "revId": "f18c92336c32c35c80310eb950a7df14a470562f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d7bd42cb_16c43a20",
+        "filename": "drivers/thermal/mtk_thermal.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 1212,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2016-05-19T02:10:59Z",
+      "side": 1,
+      "message": "This isn\u0027t obvious from the code.  Please add this as a comment somewhere.\n\n\n\nHmm...  Perhaps another approach would be to have the mtk cpufreq driver do the mtk_svs initialization when it starts (like from mt8173_cpufreq_probe() -\u003e mtk_cpu_dvfs_info_init().\n\nmtk_cpu_dvfs_info_init() is already doing a bunch of cluster specific operations; calibrating svs can be another one.\n\nTo facilitate this, the cpu (cluster) nodes could have a phandle over to this thermal/svs node.",
+      "parentUuid": "d7bd42cb_b36ab809",
       "range": {
         "startLine": 1212,
         "startChar": 0,
@@ -1293,6 +1455,30 @@
       "side": 1,
       "message": "Thermal driver could work independently without SVS. So no need to unregister it.",
       "parentUuid": "7767360f_9b034fab",
+      "range": {
+        "startLine": 1364,
+        "startChar": 11,
+        "endLine": 1364,
+        "endChar": 42
+      },
+      "revId": "f18c92336c32c35c80310eb950a7df14a470562f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d7bd42cb_f64dfeb5",
+        "filename": "drivers/thermal/mtk_thermal.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 1364,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2016-05-19T02:10:59Z",
+      "side": 1,
+      "message": "But you will error out of the probe (-EPROBE_DEFER), so you have to unregister, otherwise you will re-register it on the next probe attempt.",
+      "parentUuid": "d7bd42cb_93d77ccf",
       "range": {
         "startLine": 1364,
         "startChar": 11,
