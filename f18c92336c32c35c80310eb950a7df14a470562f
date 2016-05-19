@@ -920,6 +920,30 @@
     },
     {
       "key": {
+        "uuid": "d7de225a_8b0f0d79",
+        "filename": "drivers/thermal/mtk_thermal.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 900,
+      "author": {
+        "id": 1128929
+      },
+      "writtenOn": "2016-05-19T06:47:55Z",
+      "side": 1,
+      "message": "Thanks. I will try threaded interrupt. The PHASE_CON_IRQ will be triggered when the temperature of the corresponding bank crosses a certain boundary. The values of these boundaries are calculated by hardware. So basically the frequency of the continuous IRQ triggers depends on the bank temperature variation. If the temperature varies drastically in some workloads, the IRQ will trigger more frequently.",
+      "parentUuid": "d7bd42cb_76be4e71",
+      "range": {
+        "startLine": 900,
+        "startChar": 19,
+        "endLine": 900,
+        "endChar": 36
+      },
+      "revId": "f18c92336c32c35c80310eb950a7df14a470562f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d7bd42cb_96b20aa2",
         "filename": "drivers/thermal/mtk_thermal.c",
         "patchSetId": 13
@@ -931,6 +955,30 @@
       "writtenOn": "2016-05-19T04:54:57Z",
       "side": 1,
       "message": "You don\u0027t need this here; move inside the for loop, after checking if a particular bank has a pending interrup (ie before line 916).",
+      "range": {
+        "startLine": 907,
+        "startChar": 0,
+        "endLine": 907,
+        "endChar": 37
+      },
+      "revId": "f18c92336c32c35c80310eb950a7df14a470562f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d7de225a_2bf5b990",
+        "filename": "drivers/thermal/mtk_thermal.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 907,
+      "author": {
+        "id": 1128929
+      },
+      "writtenOn": "2016-05-19T06:47:55Z",
+      "side": 1,
+      "message": "Yes. will do it.",
+      "parentUuid": "d7bd42cb_96b20aa2",
       "range": {
         "startLine": 907,
         "startChar": 0,
@@ -1156,6 +1204,30 @@
     },
     {
       "key": {
+        "uuid": "d7de225a_cb0bd57e",
+        "filename": "drivers/thermal/mtk_thermal.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 964,
+      "author": {
+        "id": 1128929
+      },
+      "writtenOn": "2016-05-19T06:47:55Z",
+      "side": 1,
+      "message": "By adding a pm_qos_add_request() call in mtk_svs_hw_init() to restrict the maximum CPU latency and hence prevent CPU from entering deeper idle state. It will also wake up all CPUs already in idle state, so no idle callback/notifier needed.",
+      "parentUuid": "d7bd42cb_56b95286",
+      "range": {
+        "startLine": 953,
+        "startChar": 0,
+        "endLine": 964,
+        "endChar": 29
+      },
+      "revId": "f18c92336c32c35c80310eb950a7df14a470562f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7767360f_3b1563e0",
         "filename": "drivers/thermal/mtk_thermal.c",
         "patchSetId": 13
@@ -1357,6 +1429,30 @@
       "side": 1,
       "message": "this is lower priority.\n\nBy the way:\n (a) how long does the SVS initialization/calibration take?\n (b) is it only once per boot?",
       "parentUuid": "d7bd42cb_36f2167f",
+      "range": {
+        "startLine": 1097,
+        "startChar": 57,
+        "endLine": 1097,
+        "endChar": 59
+      },
+      "revId": "f18c92336c32c35c80310eb950a7df14a470562f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d7de225a_6b2501fc",
+        "filename": "drivers/thermal/mtk_thermal.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 1097,
+      "author": {
+        "id": 1128929
+      },
+      "writtenOn": "2016-05-19T06:47:55Z",
+      "side": 1,
+      "message": "It\u0027s only once per boot. I will do some profiling.",
+      "parentUuid": "d7bd42cb_36c4d607",
       "range": {
         "startLine": 1097,
         "startChar": 57,
@@ -1618,6 +1714,30 @@
       "side": 1,
       "message": "Well, this is the thermal driver.  The idea would be to make the thermal driver probe after regulators and clocks, but before cpufreq.  By having the thermal node in the cpufreq driver, cpufreq driver would -EPROBE_DEFER if the thermal driver wasn\u0027t probed yet.",
       "parentUuid": "d7bd42cb_d6e1e2af",
+      "range": {
+        "startLine": 1212,
+        "startChar": 0,
+        "endLine": 1212,
+        "endChar": 33
+      },
+      "revId": "f18c92336c32c35c80310eb950a7df14a470562f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d7de225a_4bf80589",
+        "filename": "drivers/thermal/mtk_thermal.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 1212,
+      "author": {
+        "id": 1128929
+      },
+      "writtenOn": "2016-05-19T06:47:55Z",
+      "side": 1,
+      "message": "I will investigate this. If this is feasible, then the global svs_banks array could be removed, the code should become cleaner.",
+      "parentUuid": "d7bd42cb_16bfda6f",
       "range": {
         "startLine": 1212,
         "startChar": 0,
