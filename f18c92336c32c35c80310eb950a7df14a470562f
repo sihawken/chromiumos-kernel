@@ -1275,6 +1275,29 @@
     },
     {
       "key": {
+        "uuid": "d7de225a_6bd861fe",
+        "filename": "drivers/thermal/mtk_thermal.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 1036,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2016-05-19T08:18:16Z",
+      "side": 1,
+      "message": "Thanks for the explanation below...  Please add a comment why you are doing this.\n\n\nbut...   how can you guarantee that some other driver or userspace won\u0027t add a different request during svs initialization?",
+      "range": {
+        "startLine": 1036,
+        "startChar": 1,
+        "endLine": 1036,
+        "endChar": 19
+      },
+      "revId": "f18c92336c32c35c80310eb950a7df14a470562f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7767360f_fbf60be6",
         "filename": "drivers/thermal/mtk_thermal.c",
         "patchSetId": 13
