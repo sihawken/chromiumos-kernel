@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "773e564b_7496105d",
+        "filename": "arch/arm/configs/ipq4019_gale_defconfig",
+        "patchSetId": 1
+      },
+      "lineNbr": 1866,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2016-05-19T23:18:34Z",
+      "side": 1,
+      "message": "What is the plan for turning this off again?",
+      "revId": "8838faaa6d2ae741992a285921e8e66536d75a44",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "773e564b_74cdb096",
+        "filename": "arch/arm/configs/ipq4019_gale_defconfig",
+        "patchSetId": 1
+      },
+      "lineNbr": 4130,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2016-05-19T23:18:34Z",
+      "side": 1,
+      "message": "Uh... No. Enable this locally when you need it. Not going to send this out to any users without security team blessing. \n\nPlease split this from ATH10K_TRACING if they are not dependent.",
+      "range": {
+        "startLine": 4128,
+        "startChar": 0,
+        "endLine": 4130,
+        "endChar": 23
+      },
+      "revId": "8838faaa6d2ae741992a285921e8e66536d75a44",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
