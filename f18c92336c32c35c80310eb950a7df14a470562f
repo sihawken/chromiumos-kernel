@@ -896,6 +896,53 @@
     },
     {
       "key": {
+        "uuid": "d7bd42cb_76be4e71",
+        "filename": "drivers/thermal/mtk_thermal.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 900,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2016-05-19T04:54:57Z",
+      "side": 1,
+      "message": "AFAICT, you do not need to ack the interrupt and save related status in hard interrupt context.\n\nRather, just let the threaded interrupt handler ack the individual bank interrupts in process context.  The irq will not be re-enabled until the threaded interrupt handler has completed anyway.\n\nThe resulting code will be much simpler, and means you can continue to use a mutex - and you will only need to lock the mutex once per bank, since you can then check the status, and then do the rest of the work at the same time.\n\n\nBy the way, when does the PHASE_CON_IRQ fire?  How often?  What triggers it?  How long does it take?",
+      "parentUuid": "d7bd42cb_b68626cb",
+      "range": {
+        "startLine": 900,
+        "startChar": 19,
+        "endLine": 900,
+        "endChar": 36
+      },
+      "revId": "f18c92336c32c35c80310eb950a7df14a470562f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d7bd42cb_96b20aa2",
+        "filename": "drivers/thermal/mtk_thermal.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 907,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2016-05-19T04:54:57Z",
+      "side": 1,
+      "message": "You don\u0027t need this here; move inside the for loop, after checking if a particular bank has a pending interrup (ie before line 916).",
+      "range": {
+        "startLine": 907,
+        "startChar": 0,
+        "endLine": 907,
+        "endChar": 37
+      },
+      "revId": "f18c92336c32c35c80310eb950a7df14a470562f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7767360f_bbc3b369",
         "filename": "drivers/thermal/mtk_thermal.c",
         "patchSetId": 13
@@ -1085,6 +1132,30 @@
     },
     {
       "key": {
+        "uuid": "d7bd42cb_56b95286",
+        "filename": "drivers/thermal/mtk_thermal.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 964,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2016-05-19T04:54:57Z",
+      "side": 1,
+      "message": "How do you ensure that all cpus in a cluster stay in C0 state during svs initialization?  Do you need a cpu idle callback/notifier, too?",
+      "parentUuid": "d7bd42cb_1696faff",
+      "range": {
+        "startLine": 953,
+        "startChar": 0,
+        "endLine": 964,
+        "endChar": 29
+      },
+      "revId": "f18c92336c32c35c80310eb950a7df14a470562f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7767360f_3b1563e0",
         "filename": "drivers/thermal/mtk_thermal.c",
         "patchSetId": 13
@@ -1262,6 +1333,30 @@
       "side": 1,
       "message": "I don\u0027t have a reason now. I will check if doing all banks\u0027 init flow in parallel causes some issue or not.",
       "parentUuid": "d7bd42cb_b6538659",
+      "range": {
+        "startLine": 1097,
+        "startChar": 57,
+        "endLine": 1097,
+        "endChar": 59
+      },
+      "revId": "f18c92336c32c35c80310eb950a7df14a470562f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d7bd42cb_36c4d607",
+        "filename": "drivers/thermal/mtk_thermal.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 1097,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2016-05-19T04:54:57Z",
+      "side": 1,
+      "message": "this is lower priority.\n\nBy the way:\n (a) how long does the SVS initialization/calibration take?\n (b) is it only once per boot?",
+      "parentUuid": "d7bd42cb_36f2167f",
       "range": {
         "startLine": 1097,
         "startChar": 57,
@@ -1499,6 +1594,30 @@
       "side": 1,
       "message": "In addition to cpufreq driver, we also need to make sure thermal driver is already initialized before initializing SVS. So we might encounter the same issue moving the code into cpufreq driver.",
       "parentUuid": "d7bd42cb_16c43a20",
+      "range": {
+        "startLine": 1212,
+        "startChar": 0,
+        "endLine": 1212,
+        "endChar": 33
+      },
+      "revId": "f18c92336c32c35c80310eb950a7df14a470562f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d7bd42cb_16bfda6f",
+        "filename": "drivers/thermal/mtk_thermal.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 1212,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2016-05-19T04:54:57Z",
+      "side": 1,
+      "message": "Well, this is the thermal driver.  The idea would be to make the thermal driver probe after regulators and clocks, but before cpufreq.  By having the thermal node in the cpufreq driver, cpufreq driver would -EPROBE_DEFER if the thermal driver wasn\u0027t probed yet.",
+      "parentUuid": "d7bd42cb_d6e1e2af",
       "range": {
         "startLine": 1212,
         "startChar": 0,
