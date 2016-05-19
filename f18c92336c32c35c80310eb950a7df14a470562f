@@ -501,6 +501,24 @@
     },
     {
       "key": {
+        "uuid": "d7bd42cb_96892ade",
+        "filename": "drivers/thermal/mtk_thermal.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 679,
+      "author": {
+        "id": 1128929
+      },
+      "writtenOn": "2016-05-19T04:14:49Z",
+      "side": 1,
+      "message": "Just want to make sure there\u0027s no special concern why o_slope_s is not considered in raw_to_mcelsius(). I will do it as you suggested.",
+      "parentUuid": "d7bd42cb_16635a36",
+      "revId": "f18c92336c32c35c80310eb950a7df14a470562f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7767360f_db70e764",
         "filename": "drivers/thermal/mtk_thermal.c",
         "patchSetId": 13
@@ -854,6 +872,30 @@
     },
     {
       "key": {
+        "uuid": "d7bd42cb_b68626cb",
+        "filename": "drivers/thermal/mtk_thermal.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 900,
+      "author": {
+        "id": 1128929
+      },
+      "writtenOn": "2016-05-19T04:14:49Z",
+      "side": 1,
+      "message": "Sorry, I am not sure. Shouldn\u0027t we ack the interrupt and save related status first before waking up the threaded_fn? Based on this, I don\u0027t see any difference between using hard interrupt and threaded interrupt. Would you please elaborate?",
+      "parentUuid": "d7bd42cb_3668560e",
+      "range": {
+        "startLine": 900,
+        "startChar": 19,
+        "endLine": 900,
+        "endChar": 36
+      },
+      "revId": "f18c92336c32c35c80310eb950a7df14a470562f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7767360f_bbc3b369",
         "filename": "drivers/thermal/mtk_thermal.c",
         "patchSetId": 13
@@ -1007,6 +1049,30 @@
       "side": 1,
       "message": "Please add this comment to the code, but be a bit more specific about the actually scenario.\n\nBecause, I don\u0027t particularly see why the SVS hardware would know or care about particular CPUs entering C1/C2 states.  There are 4 CPUs, it shouldn\u0027t matter to SVS what state they are in, or which CPU is talking to it, right?\n\nIn other words, is this a problem:\n  CPU0 starting svs init\n  CPU0 going to C1 sleep\n  CPU1 finishing svs init\n\nPerhaps you just mean C2 state - since SVS seems to work on a cpu cluster, perhaps entering C2 state (powering off the cluster being calibrated) will cause svs init error?\n\nAlso, is this error case possible in at runtime?  Or only during svs init?",
       "parentUuid": "d7bd42cb_f3c35068",
+      "range": {
+        "startLine": 953,
+        "startChar": 0,
+        "endLine": 964,
+        "endChar": 29
+      },
+      "revId": "f18c92336c32c35c80310eb950a7df14a470562f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d7bd42cb_1696faff",
+        "filename": "drivers/thermal/mtk_thermal.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 964,
+      "author": {
+        "id": 1128929
+      },
+      "writtenOn": "2016-05-19T04:14:49Z",
+      "side": 1,
+      "message": "Actually entering both C1/C2 state will cause svs init error since the SVS calibration is done under the condition that all CPUs are on and with 1.0 volt supplied. It\u0027s only in svs init.",
+      "parentUuid": "d7bd42cb_7662ce2f",
       "range": {
         "startLine": 953,
         "startChar": 0,
@@ -1184,6 +1250,30 @@
     },
     {
       "key": {
+        "uuid": "d7bd42cb_36f2167f",
+        "filename": "drivers/thermal/mtk_thermal.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 1097,
+      "author": {
+        "id": 1128929
+      },
+      "writtenOn": "2016-05-19T04:14:49Z",
+      "side": 1,
+      "message": "I don\u0027t have a reason now. I will check if doing all banks\u0027 init flow in parallel causes some issue or not.",
+      "parentUuid": "d7bd42cb_b6538659",
+      "range": {
+        "startLine": 1097,
+        "startChar": 57,
+        "endLine": 1097,
+        "endChar": 59
+      },
+      "revId": "f18c92336c32c35c80310eb950a7df14a470562f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7767360f_7b343b82",
         "filename": "drivers/thermal/mtk_thermal.c",
         "patchSetId": 13
@@ -1302,6 +1392,30 @@
     },
     {
       "key": {
+        "uuid": "d7bd42cb_f6dedee6",
+        "filename": "drivers/thermal/mtk_thermal.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 1207,
+      "author": {
+        "id": 1128929
+      },
+      "writtenOn": "2016-05-19T04:14:49Z",
+      "side": 1,
+      "message": "To get correct voltage results calculated by SVS hardware, we have to make sure all CPUs staying in the same power state with the state at which SVS hardware\u0027s offline calibration was done.",
+      "parentUuid": "d7bd42cb_d650024f",
+      "range": {
+        "startLine": 1207,
+        "startChar": 1,
+        "endLine": 1207,
+        "endChar": 28
+      },
+      "revId": "f18c92336c32c35c80310eb950a7df14a470562f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7767360f_bb00939e",
         "filename": "drivers/thermal/mtk_thermal.c",
         "patchSetId": 13
@@ -1361,6 +1475,30 @@
       "side": 1,
       "message": "This isn\u0027t obvious from the code.  Please add this as a comment somewhere.\n\n\n\nHmm...  Perhaps another approach would be to have the mtk cpufreq driver do the mtk_svs initialization when it starts (like from mt8173_cpufreq_probe() -\u003e mtk_cpu_dvfs_info_init().\n\nmtk_cpu_dvfs_info_init() is already doing a bunch of cluster specific operations; calibrating svs can be another one.\n\nTo facilitate this, the cpu (cluster) nodes could have a phandle over to this thermal/svs node.",
       "parentUuid": "d7bd42cb_b36ab809",
+      "range": {
+        "startLine": 1212,
+        "startChar": 0,
+        "endLine": 1212,
+        "endChar": 33
+      },
+      "revId": "f18c92336c32c35c80310eb950a7df14a470562f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d7bd42cb_d6e1e2af",
+        "filename": "drivers/thermal/mtk_thermal.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 1212,
+      "author": {
+        "id": 1128929
+      },
+      "writtenOn": "2016-05-19T04:14:49Z",
+      "side": 1,
+      "message": "In addition to cpufreq driver, we also need to make sure thermal driver is already initialized before initializing SVS. So we might encounter the same issue moving the code into cpufreq driver.",
+      "parentUuid": "d7bd42cb_16c43a20",
       "range": {
         "startLine": 1212,
         "startChar": 0,
@@ -1479,6 +1617,30 @@
       "side": 1,
       "message": "But you will error out of the probe (-EPROBE_DEFER), so you have to unregister, otherwise you will re-register it on the next probe attempt.",
       "parentUuid": "d7bd42cb_93d77ccf",
+      "range": {
+        "startLine": 1364,
+        "startChar": 11,
+        "endLine": 1364,
+        "endChar": 42
+      },
+      "revId": "f18c92336c32c35c80310eb950a7df14a470562f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d7bd42cb_76d3aee4",
+        "filename": "drivers/thermal/mtk_thermal.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 1364,
+      "author": {
+        "id": 1128929
+      },
+      "writtenOn": "2016-05-19T04:14:49Z",
+      "side": 1,
+      "message": "Yes, I will unregister it in this case. Thanks for figuring  me out this issue.",
+      "parentUuid": "d7bd42cb_f64dfeb5",
       "range": {
         "startLine": 1364,
         "startChar": 11,
