@@ -73,6 +73,24 @@
     },
     {
       "key": {
+        "uuid": "d7de225a_2badb941",
+        "filename": "drivers/clk/qcom/clk-qcapll.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1153255
+      },
+      "writtenOn": "2016-05-19T16:55:44Z",
+      "side": 1,
+      "message": "regmap_read will return error on certain cases. \nAs suggested if regmap_read returns non-zero then returning 0 is the right way. This change has been done.",
+      "parentUuid": "1716fa8f_6edf7e48",
+      "revId": "03b89751eefbff707c95074926d92bdbaf4c4ff3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1716fa8f_34bf9e70",
         "filename": "drivers/clk/qcom/clk-qcapll.c",
         "patchSetId": 10
