@@ -1298,6 +1298,30 @@
     },
     {
       "key": {
+        "uuid": "d7de225a_8ba4ad6a",
+        "filename": "drivers/thermal/mtk_thermal.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 1036,
+      "author": {
+        "id": 1128929
+      },
+      "writtenOn": "2016-05-19T09:33:09Z",
+      "side": 1,
+      "message": "pm_qos framework will aggregate all requests from different places and apply the minimum request to the framework consuming the request. In this case, it\u0027s cpuidle framework.",
+      "parentUuid": "d7de225a_6bd861fe",
+      "range": {
+        "startLine": 1036,
+        "startChar": 1,
+        "endLine": 1036,
+        "endChar": 19
+      },
+      "revId": "f18c92336c32c35c80310eb950a7df14a470562f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7767360f_fbf60be6",
         "filename": "drivers/thermal/mtk_thermal.c",
         "patchSetId": 13
