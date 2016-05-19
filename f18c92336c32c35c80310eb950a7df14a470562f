@@ -1322,6 +1322,30 @@
     },
     {
       "key": {
+        "uuid": "d7de225a_2b9499ef",
+        "filename": "drivers/thermal/mtk_thermal.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 1036,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2016-05-19T09:54:33Z",
+      "side": 1,
+      "message": "254 int pm_qos_update_target(struct pm_qos_constraints *c, struct plist_node *node,\n255                          enum pm_qos_req_action action, int value)\n...\n262         prev_value \u003d pm_qos_get_value(c);\n263         if (value \u003d\u003d PM_QOS_DEFAULT_VALUE)\n264                 new_value \u003d c-\u003edefault_value;\n265         else\n266                 new_value \u003d value;\n...\n288         curr_value \u003d pm_qos_get_value(c);\n289         pm_qos_set_value(c, curr_value);\n\nAha... pm_qos_set_value() does the \"aggregation as minimum request\", b/c PM_QOS_CPU_DMA_LATENCY is of type PM_QOS_MIN\n\n...\n294         if (prev_value !\u003d curr_value) {\n295                 ret \u003d 1;\n296                 if (c-\u003enotifiers)\n297                         blocking_notifier_call_chain(c-\u003enotifiers,\n298                                                      (unsigned long)curr_value,\n299                                                      NULL);\n\nAdd cpuidle has registered cpuidle_latency_notify() as a notifier for PM_QOS_CPU_DMA_LATENCY, which does:\n\n584 static int cpuidle_latency_notify(struct notifier_block *b,\n585                 unsigned long l, void *v)\n586 {\n587         wake_up_all_idle_cpus();\n588         return NOTIFY_OK;\n589 }\n\n\nOk, so now all idle cpus will be awake... and latency will be set to lowest requested to this point, which is \u003c\u003d1.\n\nCool!  Thanks for explaining!",
+      "parentUuid": "d7de225a_8ba4ad6a",
+      "range": {
+        "startLine": 1036,
+        "startChar": 1,
+        "endLine": 1036,
+        "endChar": 19
+      },
+      "revId": "f18c92336c32c35c80310eb950a7df14a470562f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7767360f_fbf60be6",
         "filename": "drivers/thermal/mtk_thermal.c",
         "patchSetId": 13
