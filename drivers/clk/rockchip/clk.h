@@ -34,6 +34,7 @@ struct clk;
 #define HIWORD_UPDATE(val, mask, shift) \
 		((val) << (shift) | (mask) << ((shift) + 16))
 
+/* register positions shared by RK2928, RK3036, RK3066 and RK3188 */
 #define RK2928_PLL_CON(x)		((x) * 0x4)
 #define RK2928_MODE_CON		0x40
 #define RK2928_CLKSEL_CON(x)	((x) * 0x4 + 0x44)
@@ -49,15 +50,6 @@ struct clk;
 #define RK3036_SDIO_CON1		0x150
 #define RK3036_EMMC_CON0		0x154
 #define RK3036_EMMC_CON1		0x158
-
-#define RK3228_GLB_SRST_FST		0x1f0
-#define RK3228_GLB_SRST_SND		0x1f4
-#define RK3228_SDMMC_CON0		0x1c0
-#define RK3228_SDMMC_CON1		0x1c4
-#define RK3228_SDIO_CON0		0x1c8
-#define RK3228_SDIO_CON1		0x1cc
-#define RK3228_EMMC_CON0		0x1d8
-#define RK3228_EMMC_CON1		0x1dc
 
 #define RK3288_PLL_CON(x)		RK2928_PLL_CON(x)
 #define RK3288_MODE_CON			0x50
@@ -111,10 +103,13 @@ struct clk;
 #define RK3399_PMU_CLKSEL_CON(x)	((x) * 0x4 + 0x80)
 #define RK3399_PMU_CLKGATE_CON(x)	((x) * 0x4 + 0x100)
 #define RK3399_PMU_SOFTRST_CON(x)	((x) * 0x4 + 0x110)
+#define RK3399_PMU_RSTNHOLD_CON(x)	((x) * 0x4 + 0x120)
+#define RK3399_PMU_GATEDIS_CON(x)	((x) * 0x4 + 0x130)
 
 enum rockchip_pll_type {
 	pll_rk3036,
 	pll_rk3066,
+	pll_rk3366,
 	pll_rk3399,
 };
 
@@ -252,7 +247,7 @@ struct rockchip_cpuclk_rate_table {
 };
 
 /**
- * struct rockchip_cpuclk_reg_data - register offsets and masks of the cpuclock
+ * struct rockchip_cpuclk_reg_data - describes register offsets and masks of the cpuclock
  * @core_reg:		register offset of the core settings register
  * @div_core_shift:	core divider offset used to divide the pll value
  * @div_core_mask:	core divider mask
