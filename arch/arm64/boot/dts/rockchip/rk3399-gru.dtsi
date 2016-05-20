@@ -480,6 +480,11 @@
 	status = "okay";
 };
 
+&gpu {
+	mali-supply = <&ppvar_gpu>;
+	status = "okay";
+};
+
 &i2s0 {
 	status = "okay";
 };
