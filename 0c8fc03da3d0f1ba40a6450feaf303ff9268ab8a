@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "97daeaa7_0306220f",
+        "filename": "arch/arm64/boot/dts/rockchip/rk3399-gru-gru.dts",
+        "patchSetId": 2
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2016-05-20T22:18:31Z",
+      "side": 1,
+      "message": "Seems to work even though we haven\u0027t landed the property.  ;)  Not sure what happens if we define \"enhanced strobe\" but not \"hs400\", but not planning to find out for this HACK...",
+      "range": {
+        "startLine": 102,
+        "startChar": 1,
+        "endLine": 102,
+        "endChar": 44
+      },
+      "revId": "0c8fc03da3d0f1ba40a6450feaf303ff9268ab8a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
