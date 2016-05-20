@@ -39,6 +39,30 @@
       "revId": "8838faaa6d2ae741992a285921e8e66536d75a44",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "37793e74_362298f5",
+        "filename": "arch/arm/configs/ipq4019_gale_defconfig",
+        "patchSetId": 1
+      },
+      "lineNbr": 4130,
+      "author": {
+        "id": 1124334
+      },
+      "writtenOn": "2016-05-20T07:00:26Z",
+      "side": 1,
+      "message": "Hey Grant,\n\nTracing support is needed for taking fwlogs and pktlogs. As far as I remember, this config is enabled by default as well for Whirlwind. Tracepoints are the only means through which we can take the above logs for debugging any fw/performance related issues.\n\nFor reference, if you would see chrome-os-partner 35254, this bug is all about getting pktlogs on WW. We would need the same feature here as well.\n\nZhifeng/Hisham/Srini any comments?",
+      "parentUuid": "773e564b_74cdb096",
+      "range": {
+        "startLine": 4128,
+        "startChar": 0,
+        "endLine": 4130,
+        "endChar": 23
+      },
+      "revId": "8838faaa6d2ae741992a285921e8e66536d75a44",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
