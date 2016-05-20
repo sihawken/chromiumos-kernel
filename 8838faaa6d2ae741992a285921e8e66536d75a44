@@ -63,6 +63,30 @@
       "revId": "8838faaa6d2ae741992a285921e8e66536d75a44",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "97daeaa7_b88b0528",
+        "filename": "arch/arm/configs/ipq4019_gale_defconfig",
+        "patchSetId": 1
+      },
+      "lineNbr": 4130,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2016-05-20T19:58:27Z",
+      "side": 1,
+      "message": "Sorry - you are partly correct. FTRACE\u003dY is enabled.\n\nThis is what is enabled in all arm/mips kernel versions and I was expecting no changes here to match that:\nCONFIG_FTRACE_MCOUNT_RECORD\u003dy\n# CONFIG_FTRACE_STARTUP_TEST is not set\n# CONFIG_FTRACE_SYSCALLS is not set\n\nNote that does not include FUNCTION_TRACER or DYNAMIC_TRACER.\n\nIIRC Dynamic Ftrace requires root access (not generally allowed in chromeos) and allows user space to control execute abitrary code in the kernel. Thus, security review first.",
+      "parentUuid": "37793e74_362298f5",
+      "range": {
+        "startLine": 4128,
+        "startChar": 0,
+        "endLine": 4130,
+        "endChar": 23
+      },
+      "revId": "8838faaa6d2ae741992a285921e8e66536d75a44",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
