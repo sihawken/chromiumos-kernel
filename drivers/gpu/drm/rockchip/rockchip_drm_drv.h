@@ -81,6 +81,7 @@ struct rockchip_drm_private {
 	const struct rockchip_crtc_funcs *crtc_funcs[ROCKCHIP_MAX_CRTC];
 
 	struct rockchip_atomic_commit commit;
+	struct iommu_domain *domain;
 #ifdef CONFIG_DRM_DMA_SYNC
 	unsigned int cpu_fence_context;
 	atomic_t cpu_fence_seqno;
