@@ -180,6 +180,9 @@ struct qup_i2c_dev {
 	/* To check if this is the last msg */
 	bool			is_last;
 
+	/* To Check if current message is rx */
+	bool			is_cur_rx;
+
 	/* To configure when bus is in run state */
 	int			config_run;
 
@@ -199,6 +202,7 @@ static irqreturn_t qup_i2c_interrupt(int irq, void *dev)
 	u32 bus_err;
 	u32 qup_err;
 	u32 opflags;
+	bool signal_complete = true;
 
 	bus_err = readl(qup->base + QUP_I2C_STATUS);
 	qup_err = readl(qup->base + QUP_ERROR_FLAGS);
@@ -233,10 +237,22 @@ static irqreturn_t qup_i2c_interrupt(int irq, void *dev)
 	if (opflags & QUP_OUT_SVC_FLAG)
 		writel(QUP_OUT_SVC_FLAG, qup->base + QUP_OPERATIONAL);
 
+	/*
+	* QUP generates the Interrupt for both Read and Write FIFO
+	* in case of RX transfer. Write FIFO interrupt is generated
+	* much before the READ FIFO interrupt. This will signal the
+	* completion of RX only after getting the INPUT done status
+	*/
+	if (qup->is_cur_rx & !(opflags & QUP_MX_INPUT_DONE))
+		signal_complete = false;
+
 done:
 	qup->qup_err = qup_err;
 	qup->bus_err = bus_err;
-	complete(&qup->xfer);
+
+	if (signal_complete)
+		complete(&qup->xfer);
+
 	return IRQ_HANDLED;
 }
 
@@ -569,8 +585,12 @@ static int qup_i2c_issue_xfer_v2(struct qup_i2c_dev *qup, struct i2c_msg *msg)
 	index = msg->len - qup->blk.data_len;
 
 	/* only tags are written for read */
-	if (!(msg->flags & I2C_M_RD))
+	if (!(msg->flags & I2C_M_RD)) {
+		qup->is_cur_rx = false;
 		data_len = qup_i2c_get_data_len(qup);
+	} else {
+		qup->is_cur_rx = true;
+	}
 
 	ret = qup_i2c_send_data(qup, tag_len, qup->blk.tags,
 				data_len, &msg->buf[index]);
@@ -1309,6 +1329,8 @@ static int qup_i2c_xfer_v2(struct i2c_adapter *adap,
 				ret = qup_i2c_read_one_v2(qup, &msgs[idx]);
 			else
 				ret = qup_i2c_write_one_v2(qup, &msgs[idx]);
+
+			qup->is_cur_rx = false;
 		}
 	} while ((idx++ < (num - 1)) && !use_dma && !ret);
 
