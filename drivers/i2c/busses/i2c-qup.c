@@ -348,7 +348,10 @@ static int qup_i2c_wait_ready(struct qup_i2c_dev *qup, int op, bool val,
 		if (time_after(jiffies, timeout))
 			return -ETIMEDOUT;
 
-		usleep_range(len, len * 2);
+		if (status & I2C_STATUS_BUS_ACTIVE)
+			udelay(1);
+		else
+			usleep_range(len, len * 2);
 	}
 }
 
