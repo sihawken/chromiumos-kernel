@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "37793e74_f9a4936b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2016-05-23T07:21:24Z",
+      "side": 1,
+      "message": "There is no mention about two suspicious pointer casts I mentioned in my comments.",
+      "revId": "deecedee47c8c3674a0eaa418aec642803ae675a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "37793e74_b99a1b20",
+        "filename": "drivers/gpu/arm/midgard/mali_kbase_core_linux.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1295,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2016-05-23T07:21:24Z",
+      "side": 1,
+      "message": "Casting pointer types sounds dangerous. if kctx-\u003einfinite_cache_active somehow is not an equivalent to bool (\u003d\u003d\u003d can be implicitly casted), then it should not be accessed directly like this, but rather through some wrapper.",
+      "revId": "deecedee47c8c3674a0eaa418aec642803ae675a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "37793e74_d99fd70e",
+        "filename": "drivers/gpu/arm/midgard/mali_kbase_core_linux.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 3217,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2016-05-23T07:21:24Z",
+      "side": 1,
+      "message": "Same here.",
+      "revId": "deecedee47c8c3674a0eaa418aec642803ae675a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
