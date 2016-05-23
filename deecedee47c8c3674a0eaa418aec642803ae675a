@@ -36,6 +36,24 @@
     },
     {
       "key": {
+        "uuid": "37793e74_d93b57d7",
+        "filename": "drivers/gpu/arm/midgard/mali_kbase_core_linux.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1295,
+      "author": {
+        "id": 1121105
+      },
+      "writtenOn": "2016-05-23T09:22:07Z",
+      "side": 1,
+      "message": "Sorry. I guess I blind transplant code from rockchip inside kernel.\n\nWe don\u0027t need to change it in here. \nThe chromeos 4.4 mali driver define:\narm/midgard/mali_kbase_defs.h\n1034:\tbool infinite_cache_active_default;\n1210:\tbool infinite_cache_active;\n\nThen the rockchip inside kernel define:\nmali_kbase_defs.h\n1019:\tu32 infinite_cache_active_default;",
+      "parentUuid": "37793e74_b99a1b20",
+      "revId": "deecedee47c8c3674a0eaa418aec642803ae675a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "37793e74_d99fd70e",
         "filename": "drivers/gpu/arm/midgard/mali_kbase_core_linux.c",
         "patchSetId": 3
