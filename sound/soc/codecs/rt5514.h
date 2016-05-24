@@ -243,6 +243,7 @@ enum {
 struct rt5514_priv {
 	struct snd_soc_codec *codec;
 	struct regmap *i2c_regmap, *regmap;
+	struct delayed_work wakeup_work;
 	int sysclk;
 	int sysclk_src;
 	int lrck;
