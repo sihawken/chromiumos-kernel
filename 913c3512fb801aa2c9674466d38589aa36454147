@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9ccccf7e_31edba33",
+        "filename": "drivers/gpu/drm/nouveau/nouveau_fence.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2016-05-24T23:22:49Z",
+      "side": 1,
+      "message": "why not use the _irqsave variant here?",
+      "revId": "913c3512fb801aa2c9674466d38589aa36454147",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9ccccf7e_91d3e670",
+        "filename": "drivers/gpu/drm/nouveau/nouveau_fence.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2016-05-24T23:22:49Z",
+      "side": 1,
+      "message": "why do you need to synchronize rcu here?",
+      "revId": "913c3512fb801aa2c9674466d38589aa36454147",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9ccccf7e_5c909556",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/engine/fifo/gk104.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 676,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2016-05-24T23:22:49Z",
+      "side": 1,
+      "message": "why do this in a worker? It seems like we should be able to do this synchronously, this is slow anyway?\n\nRight now this worker doesn\u0027t seem to be waited upon, so if we close the driver at the same time this is running, this could cause issues.",
+      "revId": "913c3512fb801aa2c9674466d38589aa36454147",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
