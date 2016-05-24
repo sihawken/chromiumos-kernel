@@ -58,6 +58,68 @@
 		     "rockchip,rk3399";
 };
 
+ap_i2c_dig: &i2c2 {
+    status = "okay";
+
+    clock-frequency = <400000>;
+
+    /* These are relatively safe rise/fall times; TODO: measure */
+    i2c-scl-falling-time-ns = <50>;
+    i2c-scl-rising-time-ns = <300>;
+
+    digitizer@9 {
+	    compatible = "hid-over-i2c";
+	    reg = <0x9>;
+
+	    pinctrl-names = "default";
+	    pinctrl-0 = <&pen_pwr_en &pen_detect_l &dig_irq_l>;
+
+	    interrupt-parent = <&gpio2>;
+	    interrupts = <4 IRQ_TYPE_LEVEL_LOW>;
+
+	    hid-descr-addr = <0x1>;
+    };
+};
+
+ap_i2c_ts: &i2c3 {
+    status = "okay";
+
+    clock-frequency = <400000>;
+
+    /* These are relatively safe rise/fall times; TODO: measure */
+    i2c-scl-falling-time-ns = <50>;
+    i2c-scl-rising-time-ns = <300>;
+
+    touchscreen@4b {
+        compatible = "atmel,atmel_mxt_ts";
+        reg = <0x4b>;
+        pinctrl-names = "default";
+        pinctrl-0 = <&touch_int_l>;
+        interrupt-parent = <&gpio3>;
+        interrupts = <13 IRQ_TYPE_LEVEL_LOW>;
+        atmel,reset = <&gpio4 34 GPIO_ACTIVE_LOW>;
+    };
+};
+
+ap_i2c_tp: &i2c5 {
+    status = "okay";
+
+    clock-frequency = <400000>;
+
+    /* These are relatively safe rise/fall times; TODO: measure */
+    i2c-scl-falling-time-ns = <50>;
+    i2c-scl-rising-time-ns = <300>;
+
+    trackpad@4a {
+        compatible = "atmel,atmel_mxt_tp";
+        reg = <0x4a>;
+        pinctrl-names = "default";
+        pinctrl-0 = <&trackpad_int_l &ap_i2c_tp_pu_en>;
+        interrupt-parent = <&gpio1>;
+        interrupts = <4 IRQ_TYPE_LEVEL_LOW>;
+    };
+};
+
 /* PINCTRL: always below everything else */
 
 &pinctrl {
@@ -67,4 +129,18 @@
 				&pcfg_pull_up>;
 		};
 	};
+
+    digitizer-enable {
+        pen_detect_l: pen-detect-l {
+                rockchip,pins = <2 5 RK_FUNC_GPIO &pcfg_pull_up>;
+        };
+
+        dig_irq_l: dig-irq-l {
+                rockchip,pins = <2 4 RK_FUNC_GPIO &pcfg_pull_up>;
+        };
+
+        pen_pwr_en: pen-pwr-en {
+                rockchip,pins = <4 30 RK_FUNC_GPIO &pcfg_output_high>;
+        };
+    };
 };
