@@ -49,6 +49,12 @@
 	model = "Google Kevin Rev 0";
 	compatible = "google,kevin-rev0",
 		     "google,kevin", "google,gru", "rockchip,rk3399";
+
+	sound {
+		compatible = "rockchip,rockchip-sound";
+		rockchip,cpu = <&i2s0 &i2s0 &i2s0>;
+		rockchip,codec = <&max98357a &headsetcodec &codec>;
+	};
 };
 
 /* Most rev-0s won't work so well with UHS.  Disable */
