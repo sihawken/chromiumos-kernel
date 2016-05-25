@@ -72,6 +72,24 @@
     },
     {
       "key": {
+        "uuid": "dc51e7a9_abf67504",
+        "filename": "drivers/gpu/drm/nouveau/nouveau_fence.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2016-05-25T21:49:14Z",
+      "side": 1,
+      "message": "Two things:\n- we should share the code with context_del since this is copy/paste\n- I don\u0027t think the rcu sync is needed since this doesn\u0027t free the channel afterwards?",
+      "parentUuid": "fc422bdd_80c3584d",
+      "revId": "913c3512fb801aa2c9674466d38589aa36454147",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9ccccf7e_5c909556",
         "filename": "drivers/gpu/drm/nouveau/nvkm/engine/fifo/gk104.c",
         "patchSetId": 5
@@ -101,6 +119,24 @@
       "side": 1,
       "message": "We do this in a worker because halt/boot_fecs require to run in sleepable context.",
       "parentUuid": "9ccccf7e_5c909556",
+      "revId": "913c3512fb801aa2c9674466d38589aa36454147",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "dc51e7a9_4bded1ef",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/engine/fifo/gk104.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 676,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2016-05-25T21:49:14Z",
+      "side": 1,
+      "message": "But you should wait for the worker to be done in the dtor then, right?",
+      "parentUuid": "fc422bdd_80ca7859",
       "revId": "913c3512fb801aa2c9674466d38589aa36454147",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
