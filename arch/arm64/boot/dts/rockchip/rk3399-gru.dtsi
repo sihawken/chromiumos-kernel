@@ -657,6 +657,12 @@ regulator-max-microvolt = <900000>;
 			#address-cells = <1>;
 			#size-cells = <0>;
 		};
+
+		cros_ec_pwm: ec-pwm {
+			compatible = "google,cros-ec-pwm";
+			#pwm-cells = <2>;
+			status = "disabled";
+		};
 	};
 };
 

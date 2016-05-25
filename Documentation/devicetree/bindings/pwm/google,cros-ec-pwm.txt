@@ -1,0 +1,28 @@
+* PWM controlled by ChromeOS EC
+
+Google's ChromeOS EC PWM is a simple PWM controlled attached to the Embedded
+Controller (EC) and controlled via a host-command interface.
+
+A EC PWM node should be only found as a sub-node of the EC node (see
+Documentation/devicetree/bindings/mfd/cros-ec.txt).
+
+Required properties:
+- compatible: Must contain "google,cros-ec-pwm"
+- #pwm-cells: Should be 2. The cells specify the PWM index and the period.
+	      Because duty cycles are represented in terms of percentages,
+	      period must be 100. (TODO: this should change to 1000. Should it
+	      even be specified in DT at all?)
+- google,max-pwms: Specifies the number of PWMs supported by the EC.
+
+Example:
+	cros-ec@0 {
+		compatible = "google,cros-ec-spi";
+
+		...
+
+		cros_ec_pwm: ec-pwm {
+			compatible = "google,cros-ec-pwm";
+			#pwm-cells = <2>;
+			google,max-pwms = <4>;
+		};
+	};
