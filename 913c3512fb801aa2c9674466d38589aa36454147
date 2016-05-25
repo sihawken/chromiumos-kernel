@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "fc422bdd_c0b080eb",
+        "filename": "drivers/gpu/drm/nouveau/nouveau_fence.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1117369
+      },
+      "writtenOn": "2016-05-25T13:10:02Z",
+      "side": 1,
+      "message": "OK.",
+      "parentUuid": "9ccccf7e_31edba33",
+      "revId": "913c3512fb801aa2c9674466d38589aa36454147",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9ccccf7e_91d3e670",
         "filename": "drivers/gpu/drm/nouveau/nouveau_fence.c",
         "patchSetId": 5
@@ -36,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "fc422bdd_80c3584d",
+        "filename": "drivers/gpu/drm/nouveau/nouveau_fence.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1117369
+      },
+      "writtenOn": "2016-05-25T13:10:02Z",
+      "side": 1,
+      "message": "In fact we mimic this from nouveau_fence_context_del() which will free fence-\u003echannel (which is protected by rcu) when calling nouveau_fence_signal(). And we just do the same in nouveau_fence_context_clear(). So we think it\u0027s supposed to be kept?",
+      "parentUuid": "9ccccf7e_91d3e670",
+      "revId": "913c3512fb801aa2c9674466d38589aa36454147",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9ccccf7e_5c909556",
         "filename": "drivers/gpu/drm/nouveau/nvkm/engine/fifo/gk104.c",
         "patchSetId": 5
@@ -47,6 +83,24 @@
       "writtenOn": "2016-05-24T23:22:49Z",
       "side": 1,
       "message": "why do this in a worker? It seems like we should be able to do this synchronously, this is slow anyway?\n\nRight now this worker doesn\u0027t seem to be waited upon, so if we close the driver at the same time this is running, this could cause issues.",
+      "revId": "913c3512fb801aa2c9674466d38589aa36454147",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fc422bdd_80ca7859",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/engine/fifo/gk104.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 676,
+      "author": {
+        "id": 1117369
+      },
+      "writtenOn": "2016-05-25T13:10:02Z",
+      "side": 1,
+      "message": "We do this in a worker because halt/boot_fecs require to run in sleepable context.",
+      "parentUuid": "9ccccf7e_5c909556",
       "revId": "913c3512fb801aa2c9674466d38589aa36454147",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
