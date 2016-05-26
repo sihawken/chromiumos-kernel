@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "dc51e7a9_397ab810",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1118439
+      },
+      "writtenOn": "2016-05-26T16:23:05Z",
+      "side": 1,
+      "message": "s/mad/MAC",
+      "range": {
+        "startLine": 9,
+        "startChar": 15,
+        "endLine": 9,
+        "endChar": 18
+      },
+      "revId": "1c92844539617ed525752da0d6915126d7f8014f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "dc51e7a9_bcf9d690",
+        "filename": "drivers/net/ethernet/atheros/nss-ecm/frontends/nss/ecm_nss_ported_ipv4.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 672,
+      "author": {
+        "id": 1118439
+      },
+      "writtenOn": "2016-05-26T16:23:05Z",
+      "side": 1,
+      "message": "It looks like this is going to fetch the MAC addr of the node that is the source of the flow.  Why is this not the bridge MAC address when bridging is enabled (with or without NAT)?",
+      "range": {
+        "startLine": 672,
+        "startChar": 1,
+        "endLine": 672,
+        "endChar": 89
+      },
+      "revId": "1c92844539617ed525752da0d6915126d7f8014f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
