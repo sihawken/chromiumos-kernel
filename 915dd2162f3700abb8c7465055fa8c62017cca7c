@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "fc422bdd_c06e40b4",
+        "filename": "drivers/spi/spi-qup.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 598,
+      "author": {
+        "id": 1147704
+      },
+      "writtenOn": "2016-05-26T04:38:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dc51e7a9_b0b100a0",
+      "revId": "915dd2162f3700abb8c7465055fa8c62017cca7c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "dc51e7a9_308f30e3",
         "filename": "drivers/spi/spi-qup.c",
         "patchSetId": 1
@@ -30,6 +48,30 @@
       "writtenOn": "2016-05-25T20:14:11Z",
       "side": 1,
       "message": "This is static function, do we need to check this?",
+      "range": {
+        "startLine": 603,
+        "startChar": 0,
+        "endLine": 604,
+        "endChar": 11
+      },
+      "revId": "915dd2162f3700abb8c7465055fa8c62017cca7c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fc422bdd_60640cd2",
+        "filename": "drivers/spi/spi-qup.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 604,
+      "author": {
+        "id": 1147704
+      },
+      "writtenOn": "2016-05-26T04:38:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dc51e7a9_308f30e3",
       "range": {
         "startLine": 603,
         "startChar": 0,
@@ -59,6 +101,24 @@
     },
     {
       "key": {
+        "uuid": "fc422bdd_806118c3",
+        "filename": "drivers/spi/spi-qup.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 613,
+      "author": {
+        "id": 1147704
+      },
+      "writtenOn": "2016-05-26T04:38:50Z",
+      "side": 1,
+      "message": "Have changed in new patchset, please review.",
+      "parentUuid": "dc51e7a9_30f89056",
+      "revId": "915dd2162f3700abb8c7465055fa8c62017cca7c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "dc51e7a9_50f51c5b",
         "filename": "drivers/spi/spi-qup.c",
         "patchSetId": 1
@@ -70,6 +130,30 @@
       "writtenOn": "2016-05-25T20:14:11Z",
       "side": 1,
       "message": "Why do we need this?\n\nAlso, if we get 0 from the above call, should we abort?",
+      "range": {
+        "startLine": 634,
+        "startChar": 0,
+        "endLine": 635,
+        "endChar": 32
+      },
+      "revId": "915dd2162f3700abb8c7465055fa8c62017cca7c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fc422bdd_205e0408",
+        "filename": "drivers/spi/spi-qup.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 635,
+      "author": {
+        "id": 1147704
+      },
+      "writtenOn": "2016-05-26T04:38:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dc51e7a9_50f51c5b",
       "range": {
         "startLine": 634,
         "startChar": 0,
