@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fc422bdd_207a8410",
+        "filename": "drivers/media/platform/s5p-mfc/s5p_mfc_enc.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 2181,
+      "author": {
+        "id": 1001027
+      },
+      "writtenOn": "2016-05-26T08:31:07Z",
+      "side": 1,
+      "message": "If force_frame_type was set to !\u003d 0 from V4L2_CID_MPEG_VIDEO_FORCE_KEY_FRAME\u0027s handler, the value of V4L2_CID_MPEG_MFC51_VIDEO_FORCE_FRAME_TYPE wasn\u0027t changed.\nIf we were to call v4l2_ctrl_s_ctrl for V4L2_CID_MPEG_MFC51_VIDEO_FORCE_FRAME_TYPE with V4L2_MPEG_MFC51_VIDEO_FORCE_FRAME_TYPE_DISABLED, it could have been ignored, as the value could have already been DISABLED. Explicitly set it to V4L2_MPEG_MFC51_VIDEO_FORCE_FRAME_TYPE_I_FRAME first, in order for the change back to DISABLED not to be ignored.",
+      "revId": "d05bed5b84033f6c823107ff7b8000f5a4884ecd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
