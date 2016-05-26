@@ -24,6 +24,7 @@
 #include <linux/of_platform.h>
 #include <linux/pm_runtime.h>
 #include <drm/mediatek_drm.h>
+#include <linux/clk.h>
 
 #include "mtk_drm_crtc.h"
 #include "mtk_drm_ddp.h"
@@ -409,6 +410,14 @@ static int mtk_drm_probe(struct platform_device *pdev)
 		dev_err(dev, "Failed to find gce platform device\n");
 		return -EINVAL;
 	}
+
+	private->vencpll_clk = devm_clk_get(dev, "vencpll");
+	if (IS_ERR(private->vencpll_clk)) {
+		ret = PTR_ERR(private->vencpll_clk);
+		dev_err(dev, "Failed to get vencpll clock: %d\n", ret);
+		return ret;
+	}
+	clk_set_rate(private->vencpll_clk, 800000000);
 
 	/* Iterate over sibling DISP function blocks */
 	for_each_child_of_node(dev->of_node->parent, node) {
