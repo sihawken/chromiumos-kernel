@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "dc51e7a9_4619e36d",
+        "filename": "arch/arm64/boot/dts/rockchip/rk3399.dtsi",
+        "patchSetId": 2
+      },
+      "lineNbr": 315,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2016-05-26T05:12:42Z",
+      "side": 1,
+      "message": "this change needs to move to gru-gru dts.",
+      "range": {
+        "startLine": 315,
+        "startChar": 2,
+        "endLine": 315,
+        "endChar": 37
+      },
+      "revId": "17dc56cbd70a92d0fb1c26b996dea9ec0da87151",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
