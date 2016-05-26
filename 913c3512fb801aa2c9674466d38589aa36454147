@@ -90,6 +90,24 @@
     },
     {
       "key": {
+        "uuid": "fc422bdd_003ae8d4",
+        "filename": "drivers/gpu/drm/nouveau/nouveau_fence.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1128402
+      },
+      "writtenOn": "2016-05-26T02:14:22Z",
+      "side": 1,
+      "message": "We set the fence-\u003echannel as NULL in nouveau_fence_signal(). Shouldn\u0027t we sync the rcu so that other readers, like nouveau_fence_is_signaled(), can finish their operations. The user space might close the channel after we hit a MMU fault, and if that happens before the rcu readers do their jobs, that could be a problem?",
+      "parentUuid": "dc51e7a9_abf67504",
+      "revId": "913c3512fb801aa2c9674466d38589aa36454147",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9ccccf7e_5c909556",
         "filename": "drivers/gpu/drm/nouveau/nvkm/engine/fifo/gk104.c",
         "patchSetId": 5
