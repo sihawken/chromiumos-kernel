@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fc422bdd_e09edccc",
+        "filename": "drivers/spi/spi-qup.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 641,
+      "author": {
+        "id": 1147704
+      },
+      "writtenOn": "2016-05-26T04:44:46Z",
+      "side": 1,
+      "message": "Matt/Dmitry,\n\nWe seem to repeat the functionality in the two functions, i.e. traverse the sg-list and add the sg entry\u0027s lengths. Would you mind merging the two functions and passing the address of nents and qup-\u003enwords to get those info.",
+      "range": {
+        "startLine": 635,
+        "startChar": 0,
+        "endLine": 641,
+        "endChar": 18
+      },
+      "revId": "f7a474a3bbca51f262008f6a54b612549a79f3e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
