@@ -42,6 +42,24 @@
     },
     {
       "key": {
+        "uuid": "dc51e7a9_68e8681c",
+        "filename": "drivers/mmc/host/sdhci-of-arasan.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2016-05-26T23:48:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3cbe83e3_5ad431ce",
+      "revId": "17dc56cbd70a92d0fb1c26b996dea9ec0da87151",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3cbe83e3_bae34dac",
         "filename": "drivers/mmc/host/sdhci-of-arasan.c",
         "patchSetId": 2
@@ -65,6 +83,30 @@
     },
     {
       "key": {
+        "uuid": "dc51e7a9_08d4445a",
+        "filename": "drivers/mmc/host/sdhci-of-arasan.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 310,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2016-05-26T23:48:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3cbe83e3_bae34dac",
+      "range": {
+        "startLine": 310,
+        "startChar": 52,
+        "endLine": 310,
+        "endChar": 66
+      },
+      "revId": "17dc56cbd70a92d0fb1c26b996dea9ec0da87151",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "fca6abd4_8047f811",
         "filename": "drivers/mmc/host/sdhci-of-arasan.c",
         "patchSetId": 2
@@ -76,6 +118,24 @@
       "writtenOn": "2016-05-26T15:51:33Z",
       "side": 1,
       "message": "on the phy-side the clock-field gets adapted on every phy-power-on, while here it is only during probe.\nNot sure if that matters at all, but the phy-side also has an init-callback.",
+      "revId": "17dc56cbd70a92d0fb1c26b996dea9ec0da87151",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "dc51e7a9_28d90094",
+        "filename": "drivers/mmc/host/sdhci-of-arasan.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 360,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2016-05-26T23:48:08Z",
+      "side": 1,
+      "message": "See how it looks now.",
+      "parentUuid": "fca6abd4_8047f811",
       "revId": "17dc56cbd70a92d0fb1c26b996dea9ec0da87151",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -111,6 +171,24 @@
       "side": 1,
       "message": "Are you certain?  During ID phase of eMMC then external clock will be 400 kHz.  What should it be then?  If we hook up a non-hs200 card then external clock will be 50 MHz.  Should it really be 50 MHz then?  Note that setting to 200 MHz here seems to work when talking to high speed eMMC, but maybe something isn\u0027t quite right on the signals then?\n\nThe Arasan docs talk about this being the speed that the DLL is running at.  The docs I have are very limited (just https://arasan.com/wp-content/media/eMMC-5-1-Total-Solution_Rev-1-3.pdf).  Is DLL speed the same as the clock rate going to the card?",
       "parentUuid": "fc422bdd_8019181a",
+      "revId": "17dc56cbd70a92d0fb1c26b996dea9ec0da87151",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "dc51e7a9_48eb2c1a",
+        "filename": "drivers/phy/phy-rockchip-emmc.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 178,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2016-05-26T23:48:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dc51e7a9_598224a9",
       "revId": "17dc56cbd70a92d0fb1c26b996dea9ec0da87151",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
