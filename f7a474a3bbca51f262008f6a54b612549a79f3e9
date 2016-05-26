@@ -22,6 +22,30 @@
       "revId": "f7a474a3bbca51f262008f6a54b612549a79f3e9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "dc51e7a9_39bdd826",
+        "filename": "drivers/spi/spi-qup.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 641,
+      "author": {
+        "id": 1145464
+      },
+      "writtenOn": "2016-05-26T15:01:12Z",
+      "side": 1,
+      "message": "I was thinking this as well, we could have one function closer to your original patch you shared only with me that does everything here.",
+      "parentUuid": "fc422bdd_e09edccc",
+      "range": {
+        "startLine": 635,
+        "startChar": 0,
+        "endLine": 641,
+        "endChar": 18
+      },
+      "revId": "f7a474a3bbca51f262008f6a54b612549a79f3e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
