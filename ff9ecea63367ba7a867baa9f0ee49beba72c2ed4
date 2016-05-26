@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fc422bdd_43bd5abc",
+        "filename": "drivers/media/platform/s5p-mfc/s5p_mfc_enc.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 1466,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-05-26T08:43:35Z",
+      "side": 1,
+      "message": "Pawel and I discussed offline. We cannot call v4l2_ctrl_find here because it will deadlock when trying to get v4l2_ctrl_handler.lock.\n\nv4l2_ctrl_s_ctrl(v4l2_ctrl_find(\u0026ctx-\u003ectrl_handler,\t\t\tV4L2_CID_MPEG_MFC51_VIDEO_FORCE_FRAME_TYPE),\t\t\t\tV4L2_MPEG_MFC51_VIDEO_FORCE_FRAME_TYPE_I_FRAME);",
+      "revId": "ff9ecea63367ba7a867baa9f0ee49beba72c2ed4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
