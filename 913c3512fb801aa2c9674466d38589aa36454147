@@ -108,6 +108,24 @@
     },
     {
       "key": {
+        "uuid": "fc422bdd_43f55a5b",
+        "filename": "drivers/gpu/drm/nouveau/nouveau_fence.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1128402
+      },
+      "writtenOn": "2016-05-26T09:13:34Z",
+      "side": 1,
+      "message": "Oh, I forgot when we close channel, the nouveau_channel_del() calls nouveau_fenct_context_del() which has synchronize_rcu() there already. So please ignore my previous comment.",
+      "parentUuid": "fc422bdd_003ae8d4",
+      "revId": "913c3512fb801aa2c9674466d38589aa36454147",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9ccccf7e_5c909556",
         "filename": "drivers/gpu/drm/nouveau/nvkm/engine/fifo/gk104.c",
         "patchSetId": 5
