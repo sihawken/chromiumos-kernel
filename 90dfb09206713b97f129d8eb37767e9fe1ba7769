@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "dc51e7a9_5cf5325b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1120930
+      },
+      "writtenOn": "2016-05-26T16:54:26Z",
+      "side": 1,
+      "message": "In future, similar cases could you please preserve the original Change-Id? I782e0a4501e81ba2c9925a2c9571333655cd6845\nIt makes tracking easier. Gerrit\u0027s \"cherry-pick\" button (among others) should do this.",
+      "revId": "90dfb09206713b97f129d8eb37767e9fe1ba7769",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
