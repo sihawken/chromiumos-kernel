@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "fc422bdd_068200de",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_enc.c",
+        "patchSetId": 19
+      },
+      "lineNbr": 646,
+      "author": {
+        "id": 1134114
+      },
+      "writtenOn": "2016-05-27T10:25:12Z",
+      "side": 1,
+      "message": "According to api description, we need to use V4L2_BUF_TYPE_VIDEO_OUTPUT\nhttps://linuxtv.org/downloads/v4l-dvb-apis/vidioc-g-selection.html",
+      "parentUuid": "fc422bdd_662ae4c9",
+      "revId": "cf3fcf5b598905400e60189eceea8d2f644bc75d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "fc422bdd_c6141893",
         "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_enc.c",
         "patchSetId": 19
