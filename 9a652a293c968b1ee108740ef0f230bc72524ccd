@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fc422bdd_63e17639",
+        "filename": "drivers/mmc/host/sdhci-of-arasan.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 383,
+      "author": {
+        "id": 1155294
+      },
+      "writtenOn": "2016-05-27T02:14:02Z",
+      "side": 1,
+      "message": "I understand what you do here. But I think I have to say something more straightly. \n\nyou need to enable sdclk of controller before calling phy_power_on, otherwise phy pll won\u0027t be locked forever. So your response was \"Could use common clock framework.\", right!?\n\n*Not* really... \n\nWhat I actually meant was that you should enable sdclk, wait for it to be stable and allow is to pass outside. All these ops should be done with the help of SDHCI. Please refer to http://lxr.free-electrons.com/source/drivers/mmc/host/sdhci.c\n line 1187 - 1209\n\n\nSo how could you use common clock framework? If I miss something,\nplease let me know.",
+      "revId": "9a652a293c968b1ee108740ef0f230bc72524ccd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
