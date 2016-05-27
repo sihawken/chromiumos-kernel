@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fc422bdd_83cfe291",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2016-05-27T06:42:20Z",
+      "side": 1,
+      "message": "s/open/turns on     (開燈 \u003d\u003d \u0027turn on the light\u0027)\ns/closes/turns off  (關燈 \u003d\u003d \u0027turn off the light\u0027)\n\nI have to correct my daughter about this all the time, too :-)",
+      "range": {
+        "startLine": 9,
+        "startChar": 13,
+        "endLine": 9,
+        "endChar": 18
+      },
+      "revId": "34265c568b44474cc7528bb0970d7097e11fcdd7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
