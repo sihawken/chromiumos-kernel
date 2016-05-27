@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "dc51e7a9_a2e1a83b",
+        "filename": "drivers/spi/spi-qup.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 569,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2016-05-27T18:49:46Z",
+      "side": 1,
+      "message": "No need to make scalar argument const...",
+      "revId": "67b7ef124364f5e185b3a737c4b6b19b58d1dff8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "dc51e7a9_42f22415",
+        "filename": "drivers/spi/spi-qup.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 581,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2016-05-27T18:49:46Z",
+      "side": 1,
+      "message": "Can we make it more explicit?\n\ntotal \u003d 0;\nfor (sg \u003d sgl; sg; sg \u003d sg_next(sg)) {\n        unsigned int len \u003d sg_dma_len(sg);\n        \n        /* check for overflow as well as limit */\n        if (total + len \u003c total || total + len \u003e max_len)\n                 break;\n\n        total +\u003d len;\n        (*nents)++;\n}",
+      "range": {
+        "startLine": 577,
+        "startChar": 0,
+        "endLine": 581,
+        "endChar": 2
+      },
+      "revId": "67b7ef124364f5e185b3a737c4b6b19b58d1dff8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
