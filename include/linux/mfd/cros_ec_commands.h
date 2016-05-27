@@ -1227,7 +1227,7 @@ enum ec_pwm_type {
 };
 
 struct ec_params_pwm_set_duty {
-	uint8_t duty;		/* Duty cycle percent on [0, 100] */
+	uint16_t duty;		/* Duty cycle, 65535 = 100% */
 	uint8_t pwm_type;	/* ec_pwm_type */
 	uint8_t index;		/* Type-specific index, or 0 if unique */
 } __packed;
@@ -1240,7 +1240,7 @@ struct ec_params_pwm_get_duty {
 } __packed;
 
 struct ec_response_pwm_get_duty {
-	uint8_t duty;
+	uint16_t duty;		/* Duty cycle, 65535 = 100% */
 } __packed;
 
 /*****************************************************************************/
