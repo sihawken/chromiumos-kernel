@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fc422bdd_267b7cdd",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 21
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-05-27T10:41:05Z",
+      "side": 1,
+      "message": "Please file a new issue. This is not related to \"add reader/writer comments for all VSI in video drivers\".",
+      "revId": "5ebbb270d72feabeb53c38276f2a9c8648e4ae91",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
