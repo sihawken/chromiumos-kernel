@@ -210,6 +210,24 @@
       "revId": "17dc56cbd70a92d0fb1c26b996dea9ec0da87151",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "dc51e7a9_14b45af3",
+        "filename": "drivers/phy/phy-rockchip-emmc.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 178,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2016-05-27T23:34:54Z",
+      "side": 1,
+      "message": "OK, thanks!  I\u0027m 1000% sure too now, since I\u0027ve seen evidence that the DLL lock time changes based on this clock...\n\nOne thing I\u0027m not 1000% sure about, though, is that this is only used on HS200 / HS400.  After what you said I did find something in the (terse) datasheet I have saying \"Integrate a Master Slave DLL for tuning the Receive clock (in HS200), STRB (in HS400) modes.\"\n\n...but...\n\nIf the DLL is really only used for HS200 / HS400, then we shouldn\u0027t even be enabling it for other modes, right?  I tried that and it definitely didn\u0027t work.  Maybe you can find the bug in my code or find something I should have been doing to properly disable the DLL.\n\nSee patch set v4.",
+      "parentUuid": "fc422bdd_c3fbaaed",
+      "revId": "17dc56cbd70a92d0fb1c26b996dea9ec0da87151",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
