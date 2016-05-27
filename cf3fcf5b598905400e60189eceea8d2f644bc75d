@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fc422bdd_662ae4c9",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_enc.c",
+        "patchSetId": 19
+      },
+      "lineNbr": 646,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-05-27T10:20:49Z",
+      "side": 1,
+      "message": "V4L2_BUF_TYPE_VIDEO_OUTPUT or V4L2_BUF_TYPE_VIDEO_OUTPUT_MPLANE?",
+      "revId": "cf3fcf5b598905400e60189eceea8d2f644bc75d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fc422bdd_c6141893",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_enc.c",
+        "patchSetId": 19
+      },
+      "lineNbr": 678,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-05-27T10:20:49Z",
+      "side": 1,
+      "message": "V4L2_BUF_TYPE_VIDEO_OUTPUT or V4L2_BUF_TYPE_VIDEO_OUTPUT_MPLANE?",
+      "revId": "cf3fcf5b598905400e60189eceea8d2f644bc75d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
