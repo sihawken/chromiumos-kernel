@@ -73,6 +73,30 @@
     },
     {
       "key": {
+        "uuid": "dc51e7a9_020adc14",
+        "filename": "drivers/pwm/pwm-cros-ec.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2016-05-27T18:35:34Z",
+      "side": 1,
+      "message": "Regarding \"ping\": perhaps. Does anybody know about status for that series?\n\nRegarding EECRESULT: in this case, PWM API return values can get returned to userspace, e.g. by poking at the /sys/class/pwm/pwmchip0/... sysfs interface. But maybe that\u0027s still OK.\n\nIt\u0027s really a trivial little change, and I think it\u0027s correct either way. If I get much pushback, or if the other series (or even a cherry-picking of one or two patches from that series) completely stalls, then maybe I\u0027ll open code it here and fix up later if/when cros_ec_cmd_xfer_status() moves forward.",
+      "parentUuid": "dc51e7a9_e23ed0c6",
+      "range": {
+        "startLine": 63,
+        "startChar": 0,
+        "endLine": 70,
+        "endChar": 2
+      },
+      "revId": "1d1688bb55fc1ffc2e87b11a04a59b94531433f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "dc51e7a9_f721b03c",
         "filename": "drivers/pwm/pwm-cros-ec.c",
         "patchSetId": 2
