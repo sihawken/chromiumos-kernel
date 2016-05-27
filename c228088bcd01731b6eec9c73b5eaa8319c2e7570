@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9cd76f7e_732412f8",
+        "filename": "drivers/phy/phy-rockchip-emmc.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2016-05-27T23:34:54Z",
+      "side": 1,
+      "message": "Whoops, extra blank line.  I\u0027ll fix next rev.",
+      "revId": "c228088bcd01731b6eec9c73b5eaa8319c2e7570",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9cd76f7e_332a9ac8",
+        "filename": "drivers/phy/phy-rockchip-emmc.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2016-05-27T23:34:54Z",
+      "side": 1,
+      "message": "I tried bailing out here if the clock speed was slow.  That would mean that the DLL would be left disabled.  That didn\u0027t work.  :(\n\nAny idea why the DLL needs to be enabled even when not using HS200/HS400?\n\nNote: I think your old patches were working because:\n* At boot time, the BIOS happened to leave the clock fast enough that the DLL would lock.\n* You powered on the PHY really early, which ensured that the BIOS clock was still in effect.\n* You avoided calling this function when the clock was \u003c 52MHz.\n* You ignored the fact that, presumably, the DLL would have lost its lock every time sdhci_set_clock() was called.  Note that each time that function is called it _turns off_ the clock, then turns it back on.\n\nAlso: note that the fact that the DLL takes much longer to lock when the card clock is slow really truly proves your 1000% sure assertion that the DLL input in the card clock.  :)",
+      "revId": "c228088bcd01731b6eec9c73b5eaa8319c2e7570",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
