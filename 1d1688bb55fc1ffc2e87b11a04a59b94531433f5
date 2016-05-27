@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "dc51e7a9_e23ed0c6",
+        "filename": "drivers/pwm/pwm-cros-ec.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1001696
+      },
+      "writtenOn": "2016-05-27T18:28:45Z",
+      "side": 1,
+      "message": "Should we send a \"friendly ping\" out on that patch series?\n\nRegarding our usage of EECRESULT, it was suggested to me before by gwendal. Regarding the correctness of making up non-standard error codes, I guess it would be fine as long as we\u0027re not returning them from system calls? I\u0027m very inexperienced on this subject though so my opinion isn\u0027t worth much.",
+      "parentUuid": "dc51e7a9_023e5c16",
+      "range": {
+        "startLine": 63,
+        "startChar": 0,
+        "endLine": 70,
+        "endChar": 2
+      },
+      "revId": "1d1688bb55fc1ffc2e87b11a04a59b94531433f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "dc51e7a9_f721b03c",
         "filename": "drivers/pwm/pwm-cros-ec.c",
         "patchSetId": 2
