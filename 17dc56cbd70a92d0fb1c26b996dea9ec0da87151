@@ -192,6 +192,24 @@
       "revId": "17dc56cbd70a92d0fb1c26b996dea9ec0da87151",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fc422bdd_c3fbaaed",
+        "filename": "drivers/phy/phy-rockchip-emmc.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 178,
+      "author": {
+        "id": 1155294
+      },
+      "writtenOn": "2016-05-27T02:14:02Z",
+      "side": 1,
+      "message": "I am 1000%  sure about this. So you need to get the internal divider value of sdhci for sdclk and do the calculation. This setting is only valid in HS200 and HS400(es) as it\u0027s triggered when configuring speed mode in the register of sdhci controller.\nOnly for these two modes, could phy do some tuning related stuff depending on the value you configureed.\n\nDLL speed is the same as the clock rate going to the card!\nAKA: clk_xin / internal divider value.",
+      "parentUuid": "dc51e7a9_598224a9",
+      "revId": "17dc56cbd70a92d0fb1c26b996dea9ec0da87151",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
