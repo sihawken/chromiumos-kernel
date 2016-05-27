@@ -16,6 +16,24 @@
       "revId": "9a652a293c968b1ee108740ef0f230bc72524ccd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "dc51e7a9_7724c0f7",
+        "filename": "drivers/mmc/host/sdhci-of-arasan.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 383,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2016-05-27T23:34:54Z",
+      "side": 1,
+      "message": "Do you mean phy PLL or phy DLL?\n\nTake a look at v4 and let me know what you think.  I\u0027ve attempted to solve a bunch of this stuff...",
+      "parentUuid": "fc422bdd_63e17639",
+      "revId": "9a652a293c968b1ee108740ef0f230bc72524ccd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
