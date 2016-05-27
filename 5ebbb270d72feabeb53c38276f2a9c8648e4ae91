@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "fc422bdd_e663542d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 21
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-05-27T10:42:44Z",
+      "side": 1,
+      "message": "Add \"This fixes testCropping test case in v4l2 compliance test.\"",
+      "revId": "5ebbb270d72feabeb53c38276f2a9c8648e4ae91",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "fc422bdd_267b7cdd",
         "filename": "/COMMIT_MSG",
         "patchSetId": 21
