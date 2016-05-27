@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fc422bdd_2624dcf6",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 20
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-05-27T10:23:30Z",
+      "side": 1,
+      "message": "s/WIP: media/CHROMIUM: mtk-vcodec/",
+      "revId": "a8cb668413e022aad04f0827bc5b57bf673ea74a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fc422bdd_4621e8e5",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 20
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-05-27T10:23:30Z",
+      "side": 1,
+      "message": "Please test apprtc loopback or VEA unittest.",
+      "revId": "a8cb668413e022aad04f0827bc5b57bf673ea74a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
