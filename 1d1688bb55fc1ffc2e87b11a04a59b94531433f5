@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "dc51e7a9_97138cf5",
+        "filename": "drivers/pwm/pwm-cros-ec.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1001696
+      },
+      "writtenOn": "2016-05-27T17:52:29Z",
+      "side": 1,
+      "message": "Do you want to use cros_ec_cmd_xfer_status() for this instead?",
+      "range": {
+        "startLine": 63,
+        "startChar": 0,
+        "endLine": 70,
+        "endChar": 2
+      },
+      "revId": "1d1688bb55fc1ffc2e87b11a04a59b94531433f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "dc51e7a9_f721b03c",
+        "filename": "drivers/pwm/pwm-cros-ec.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1001696
+      },
+      "writtenOn": "2016-05-27T17:52:29Z",
+      "side": 1,
+      "message": "Here too..",
+      "range": {
+        "startLine": 102,
+        "startChar": 0,
+        "endLine": 109,
+        "endChar": 2
+      },
+      "revId": "1d1688bb55fc1ffc2e87b11a04a59b94531433f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
