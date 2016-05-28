@@ -71,6 +71,30 @@
     },
     {
       "key": {
+        "uuid": "5cd1778b_28c6ab5e",
+        "filename": "chromeos/config/arm64/common.config",
+        "patchSetId": 8
+      },
+      "lineNbr": 371,
+      "author": {
+        "id": 1121105
+      },
+      "writtenOn": "2016-05-28T03:02:54Z",
+      "side": 1,
+      "message": "I\u0027m sure we should use the devfreq since the thermal IPA will use it.",
+      "parentUuid": "9cd76f7e_9ea38d0d",
+      "range": {
+        "startLine": 371,
+        "startChar": 0,
+        "endLine": 371,
+        "endChar": 21
+      },
+      "revId": "17c70b9bf6194b34bdbba300e54ed69704ccd441",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9cd76f7e_5e44753a",
         "filename": "chromeos/config/arm64/common.config",
         "patchSetId": 8
@@ -82,6 +106,30 @@
       "writtenOn": "2016-05-28T02:15:00Z",
       "side": 1,
       "message": "This should go away now that Guenter marked it BROKEN.",
+      "range": {
+        "startLine": 378,
+        "startChar": 0,
+        "endLine": 378,
+        "endChar": 32
+      },
+      "revId": "17c70b9bf6194b34bdbba300e54ed69704ccd441",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5cd1778b_08c3e74e",
+        "filename": "chromeos/config/arm64/common.config",
+        "patchSetId": 8
+      },
+      "lineNbr": 378,
+      "author": {
+        "id": 1121105
+      },
+      "writtenOn": "2016-05-28T03:02:54Z",
+      "side": 1,
+      "message": "Okay. the config should generate with lastest code.",
+      "parentUuid": "9cd76f7e_5e44753a",
       "range": {
         "startLine": 378,
         "startChar": 0,
