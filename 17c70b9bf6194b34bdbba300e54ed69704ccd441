@@ -48,6 +48,29 @@
     },
     {
       "key": {
+        "uuid": "9cd76f7e_9ea38d0d",
+        "filename": "chromeos/config/arm64/common.config",
+        "patchSetId": 8
+      },
+      "lineNbr": 371,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2016-05-28T02:30:51Z",
+      "side": 1,
+      "message": "Are you sure we\u0027re using DEVFREQ and not the MIDGARD_DVFS? I understand the DVS option says it\u0027s \"legacy\", so maybe that makes sense.\n\nBut anyway, if you use DEVFREQ, that means we hit this build error:\n\ndrivers/gpu/arm/midgard/mali_kbase_gpuprops.o: In function `kbase_rk_dvfs_utilisation\u0027:\n/mnt/host/source/src/third_party/kernel/v4.4/drivers/gpu/arm/midgard/platform/rk/mali_kbase_rk_dvfs.h:63: multiple definition of `kbase_rk_dvfs_utilisation\u0027\ndrivers/gpu/arm/midgard/mali_kbase_device.o:/mnt/host/source/src/third_party/kernel/v4.4/drivers/gpu/arm/midgard/platform/rk/mali_kbase_rk_dvfs.h:63: first defined here\n\n\nYou\u0027ll want this:\n\nhttps://chromium-review.googlesource.com/#/c/348055/\n\n(it\u0027s similar to one of your later CR-2\u0027d patches, which had more noise in it)",
+      "range": {
+        "startLine": 371,
+        "startChar": 0,
+        "endLine": 371,
+        "endChar": 21
+      },
+      "revId": "17c70b9bf6194b34bdbba300e54ed69704ccd441",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9cd76f7e_5e44753a",
         "filename": "chromeos/config/arm64/common.config",
         "patchSetId": 8
