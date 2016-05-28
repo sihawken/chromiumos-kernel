@@ -86,6 +86,24 @@
       "revId": "c228088bcd01731b6eec9c73b5eaa8319c2e7570",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5cd1778b_88dd172a",
+        "filename": "drivers/phy/phy-rockchip-emmc.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 1155294
+      },
+      "writtenOn": "2016-05-28T04:58:06Z",
+      "side": 1,
+      "message": "Re: A1) we can add a reset controller reference for sdhci as a option to make sure we use the default internal divider even for anything we want cleanly. And if you got my full phy patch when bring-up RK3399, you can find I add a property containing sdhci\u0027s MMIO address and enable SDHCI clock when calling phy_init. It looks ugly, but it makes world peace.\n\nRe: A3) No, we must wait for the locked whatever the speed mode is. That\u0027s what I do in phy_power_on. \n\nBut we only need to make it relocked when changing clock, because\nwe should ask phy to adjust the phase for the tuning block. So we don\u0027t need this extra ops if not running at HS200/400 as the tuning block doesn\u0027t work. That\u0027s what I did for sdhci_arasan_set_clock.\n\nSo when using the DLL for output delay, it also should be in locked state. \n\nTo sum up: we should wait DLL locked before starting to init eMMC. We shuld wait DLL relocked when changing clock under HS200/400.",
+      "parentUuid": "9cd76f7e_fe15693e",
+      "revId": "c228088bcd01731b6eec9c73b5eaa8319c2e7570",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
