@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "5cd1778b_289fcb66",
+        "filename": "arch/arm64/boot/dts/rockchip/rk3399-gru.dtsi",
+        "patchSetId": 4
+      },
+      "lineNbr": 591,
+      "author": {
+        "id": 1155294
+      },
+      "writtenOn": "2016-05-28T01:05:04Z",
+      "side": 1,
+      "message": "Ahh... I just have one eMMC running at HS400ES with 200Mhz clock which seems to get max to 330MB throughput on my EVB2 tested with\niozone assigning direct IO and  block size to be 1MB per packet.\n\nBut I shouldn\u0027t make any difference considering the user experience which I think is the most significant indication we should really care about, not the benchmark only.",
+      "revId": "c228088bcd01731b6eec9c73b5eaa8319c2e7570",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9cd76f7e_732412f8",
         "filename": "drivers/phy/phy-rockchip-emmc.c",
         "patchSetId": 4
@@ -30,6 +47,24 @@
       "writtenOn": "2016-05-27T23:34:54Z",
       "side": 1,
       "message": "I tried bailing out here if the clock speed was slow.  That would mean that the DLL would be left disabled.  That didn\u0027t work.  :(\n\nAny idea why the DLL needs to be enabled even when not using HS200/HS400?\n\nNote: I think your old patches were working because:\n* At boot time, the BIOS happened to leave the clock fast enough that the DLL would lock.\n* You powered on the PHY really early, which ensured that the BIOS clock was still in effect.\n* You avoided calling this function when the clock was \u003c 52MHz.\n* You ignored the fact that, presumably, the DLL would have lost its lock every time sdhci_set_clock() was called.  Note that each time that function is called it _turns off_ the clock, then turns it back on.\n\nAlso: note that the fact that the DLL takes much longer to lock when the card clock is slow really truly proves your 1000% sure assertion that the DLL input in the card clock.  :)",
+      "revId": "c228088bcd01731b6eec9c73b5eaa8319c2e7570",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5cd1778b_089c876e",
+        "filename": "drivers/phy/phy-rockchip-emmc.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 1155294
+      },
+      "writtenOn": "2016-05-28T01:05:04Z",
+      "side": 1,
+      "message": "DLL is not just for tuning. It also should be used for something like output delay and some other analog block inside the phy. So please enable it unconditionally. What I said is phyctrl_freqsel is only used under HS200/400 :)\n\nAnswer to your question;\nA1: NO, I asked Brain to assign clk rate to 200M on sdhci\u0027s node.\nIt can guarantee we achieve it.\n\nA2: see A1\n\nA3: yes, because it\u0027s unnecessary because we just need to relock the phy\u0027s tuning block to make sure its calculation circuit can get the right value. As you know, tuning block is only be used for HS200/400\n\nA4: I don\u0027t understand this question. Is it the same as what we do now for your question 3.",
+      "parentUuid": "9cd76f7e_332a9ac8",
       "revId": "c228088bcd01731b6eec9c73b5eaa8319c2e7570",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
