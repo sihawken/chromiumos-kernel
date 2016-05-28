@@ -1,0 +1,142 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9cd76f7e_fe528905",
+        "filename": "chromeos/config/arm64/chromiumos-arm64.flavour.config",
+        "patchSetId": 8
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2016-05-28T02:15:00Z",
+      "side": 1,
+      "message": "Hmm will this work right? Or maybe we don\u0027t actually want to enable Mali for the generic arm64 flavor? I don\u0027t know too much about Mali, but it really doesn\u0027t look like a multiplatform solution at all (at least, not in the kernel sense).\n\nIf I\u0027m right, then this would be an exception to the rule that the chromiumos-arm64 flavor should support everything that the rockchip64 flavor does. But perhaps I\u0027m wrong, and it can actually be used in a \"multiplatform\" setting.",
+      "range": {
+        "startLine": 43,
+        "startChar": 0,
+        "endLine": 43,
+        "endChar": 39
+      },
+      "revId": "17c70b9bf6194b34bdbba300e54ed69704ccd441",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9cd76f7e_7e19796e",
+        "filename": "chromeos/config/arm64/common.config",
+        "patchSetId": 8
+      },
+      "lineNbr": 370,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2016-05-28T02:15:00Z",
+      "side": 1,
+      "message": "These weren\u0027t on for veyron (rk3288). Do we need them?",
+      "range": {
+        "startLine": 369,
+        "startChar": 0,
+        "endLine": 370,
+        "endChar": 35
+      },
+      "revId": "17c70b9bf6194b34bdbba300e54ed69704ccd441",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9cd76f7e_5e44753a",
+        "filename": "chromeos/config/arm64/common.config",
+        "patchSetId": 8
+      },
+      "lineNbr": 378,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2016-05-28T02:15:00Z",
+      "side": 1,
+      "message": "This should go away now that Guenter marked it BROKEN.",
+      "range": {
+        "startLine": 378,
+        "startChar": 0,
+        "endLine": 378,
+        "endChar": 32
+      },
+      "revId": "17c70b9bf6194b34bdbba300e54ed69704ccd441",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9cd76f7e_be6f71b2",
+        "filename": "chromeos/config/arm64/common.config",
+        "patchSetId": 8
+      },
+      "lineNbr": 384,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2016-05-28T02:15:00Z",
+      "side": 1,
+      "message": "This should go away now that Guenter marked it BROKEN.",
+      "range": {
+        "startLine": 384,
+        "startChar": 0,
+        "endLine": 384,
+        "endChar": 39
+      },
+      "revId": "17c70b9bf6194b34bdbba300e54ed69704ccd441",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9cd76f7e_3e36e1d4",
+        "filename": "chromeos/config/armel/common.config",
+        "patchSetId": 8
+      },
+      "lineNbr": 449,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2016-05-28T02:15:00Z",
+      "side": 1,
+      "message": "It\u0027d be nice if we could bring this up to test on veyron too, but that\u0027s not urgent I suppose.",
+      "range": {
+        "startLine": 449,
+        "startChar": 0,
+        "endLine": 449,
+        "endChar": 32
+      },
+      "revId": "17c70b9bf6194b34bdbba300e54ed69704ccd441",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9cd76f7e_1e3afdb0",
+        "filename": "chromeos/config/i386/common.config",
+        "patchSetId": 8
+      },
+      "lineNbr": 594,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2016-05-28T02:15:00Z",
+      "side": 1,
+      "message": "With Guenter\u0027s patch to disable Mali for non-ARM/ARM64 builds means this goes away. Same for x86_64.",
+      "range": {
+        "startLine": 594,
+        "startChar": 0,
+        "endLine": 594,
+        "endChar": 32
+      },
+      "revId": "17c70b9bf6194b34bdbba300e54ed69704ccd441",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
