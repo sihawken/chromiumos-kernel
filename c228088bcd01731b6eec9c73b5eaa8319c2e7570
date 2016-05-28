@@ -68,6 +68,24 @@
       "revId": "c228088bcd01731b6eec9c73b5eaa8319c2e7570",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9cd76f7e_fe15693e",
+        "filename": "drivers/phy/phy-rockchip-emmc.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2016-05-28T01:51:00Z",
+      "side": 1,
+      "message": "A1) Yes, but if the SDHCI had happened to add an internal divider (or BIOS left an internal divider there), then setting the clk_xin to 200MHz would _not_ have forced the card clock to 200MHz.  Or if BIOS had actually left the SDHCI clock off (SDHCI_CLOCK_CONTROL \u003d 0) you would never lock.  Right?\n\nA3) So it\u0027s OK to proceed without waiting for the lock if we know we\u0027re not in hs200 / hs400?  Is that right?  So when using the DLL for output delay it\u0027s OK to use it in \"unlocked\" mode?  That seems strange.",
+      "parentUuid": "5cd1778b_089c876e",
+      "revId": "c228088bcd01731b6eec9c73b5eaa8319c2e7570",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
