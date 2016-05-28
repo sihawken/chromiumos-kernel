@@ -104,6 +104,24 @@
       "revId": "c228088bcd01731b6eec9c73b5eaa8319c2e7570",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9cd76f7e_7eccd99c",
+        "filename": "drivers/phy/phy-rockchip-emmc.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2016-05-28T15:49:18Z",
+      "side": 1,
+      "message": "\u003e Re: A1) we can add a reset controller reference for sdhci as a\n \u003e option to make sure we use the default internal divider even for\n \u003e anything we want cleanly. And if you got my full phy patch when\n \u003e bring-up RK3399, you can find I add a property containing sdhci\u0027s\n \u003e MMIO address and enable SDHCI clock when calling phy_init. It looks\n \u003e ugly, but it makes world peace.\n\nAh, I haven\u0027t looked at that code.\n\nI don\u0027t think upstream would accept the PHY messing with the SDHCI clock or even the PHY resetting the SDHCI itself.  If there\u0027s a dependency on the clock we need to make it more explicit.  My patch series makes it more explicit.\n\nIf we need the clock to be ~200MHz for the initial lock then sdhci-of-arasan should enforce that, then power the PHY on.  That seems legit.\n\n\n \u003e Re: A3) No, we must wait for the locked whatever the speed mode is.\n \u003e That\u0027s what I do in phy_power_on.\n \u003e \n \u003e But we only need to make it relocked when changing clock, because\n \u003e we should ask phy to adjust the phase for the tuning block. So we\n \u003e don\u0027t need this extra ops if not running at HS200/400 as the tuning\n \u003e block doesn\u0027t work. That\u0027s what I did for sdhci_arasan_set_clock.\n\nThis still doesn\u0027t make sense to me.  I think all of the following are true.  Please tell me which of these facts is wrong:\n\n A) If the card clock is ever turned off and turned on\n    again, the DLL will lose its lock and we need to \n    wait for it to be re-locked.\n\n B) If the card clock changes its rate, the DLL will \n    lose its lock and we need to wait for it to be \n    re-locked.\n\n C) The DLL is used for purposes other than just \n    tuning, like for output delay.\n\n D) It is not OK to use an unlocked DLL for any purpose.\n    AKA: not OK to use an unlocked DLL for output delay.\n\nI think you just told me that C) and D) are both true.  If A) and B) are true then we certainly need something like my solution.\n\nSpecifically, during ID phase we\u0027ll:\n* Turn the card clock off\n* Switch it to 400 kHz\n* Turn it on again.\n* Do communication at 400 kHz, which needs the output delay to be right.\n* Turn the card clock off\n* Switch to some faster speed\n* Turn it on again.\n* Do communication at the faster speed.\n\nIf A, B, C, and D are right then our 400 kHz communication might be using an incorrect output delay since the DLL is not locked.\n\nOn Tuesday I can try doing an experiment of stopping the SD card clock and seeing if the PHY DLL becomes unlocked.  If the PHY DLL lock detection is truly dynamic then we should see it unlock (note: some PLL/DLLs just use a simple timer instead of a detector for their \"locked\" bit, but hopefully that\u0027s not true here).",
+      "parentUuid": "5cd1778b_88dd172a",
+      "revId": "c228088bcd01731b6eec9c73b5eaa8319c2e7570",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
