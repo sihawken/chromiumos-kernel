@@ -22,6 +22,30 @@
       "revId": "f74ee577b2b34fdaadfe2063398da00bc7844837",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5cd1778b_688543af",
+        "filename": "arch/arm/boot/dts/rk3288-tiger-rev0.dts",
+        "patchSetId": 1
+      },
+      "lineNbr": 240,
+      "author": {
+        "id": 1111429
+      },
+      "writtenOn": "2016-05-30T09:23:45Z",
+      "side": 1,
+      "message": "I don\u0027t know too, but it exists on all veyron dts. Refer to:\nhttps://chromium-review.googlesource.com/#/c/224903/4/arch/arm/boot/dts/rk3288-veyron.dtsi\nAnd here since we override the pinctrl-0, so copy from veyron.dtsi.",
+      "parentUuid": "dc51e7a9_8d9aa6cc",
+      "range": {
+        "startLine": 238,
+        "startChar": 0,
+        "endLine": 240,
+        "endChar": 16
+      },
+      "revId": "f74ee577b2b34fdaadfe2063398da00bc7844837",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
