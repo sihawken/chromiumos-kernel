@@ -549,9 +549,19 @@ static const char *compat_hwcap2_str[] = {
 };
 #endif /* CONFIG_COMPAT */
 
+static const struct {
+	int part_id;
+	char *processor_name;
+} part_id_map[] = {
+	{ 0xd03, "Cortex A53" },
+	{ 0xd08, "Cortex A72" }
+};
+
 static int c_show(struct seq_file *m, void *v)
 {
 	int i, j;
+	int k;
+	char *processor_name = "Unknown";
 
 	for_each_online_cpu(i) {
 		struct cpuinfo_arm64 *cpuinfo = &per_cpu(cpu_data, i);
@@ -590,6 +600,13 @@ static int c_show(struct seq_file *m, void *v)
 		}
 		seq_puts(m, "\n");
 
+		for (k = 0; k < ARRAY_SIZE(part_id_map); k++) {
+			if (MIDR_PARTNUM(midr) == part_id_map[k].part_id) {
+				processor_name = part_id_map[k].processor_name;
+				break;
+			}
+		}
+		seq_printf(m, "model name\t: %s\n", processor_name);
 		seq_printf(m, "CPU implementer\t: 0x%02x\n",
 			   MIDR_IMPLEMENTOR(midr));
 		seq_printf(m, "CPU architecture: 8\n");
