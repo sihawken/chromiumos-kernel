@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5cd1778b_0833e7e4",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_enc.c",
+        "patchSetId": 23
+      },
+      "lineNbr": 647,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-05-30T13:43:04Z",
+      "side": 1,
+      "message": "I found it was a bug of chrome. The spec says g_crop should not be called with MPLANE. I\u0027ll see if I can fix it in chrome.\n\nhttps://linuxtv.org/downloads/v4l-dvb-apis/vidioc-g-crop.html",
+      "revId": "935031e613477cbf2cb125713b4a0407bbcac3a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
