@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "5cd1778b_484f9fb0",
+        "filename": "drivers/spi/spi-qup.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 569,
+      "author": {
+        "id": 1147704
+      },
+      "writtenOn": "2016-05-30T06:49:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dc51e7a9_a2e1a83b",
+      "revId": "67b7ef124364f5e185b3a737c4b6b19b58d1dff8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "dc51e7a9_42f22415",
         "filename": "drivers/spi/spi-qup.c",
         "patchSetId": 3
@@ -30,6 +48,30 @@
       "writtenOn": "2016-05-27T18:49:46Z",
       "side": 1,
       "message": "Can we make it more explicit?\n\ntotal \u003d 0;\nfor (sg \u003d sgl; sg; sg \u003d sg_next(sg)) {\n        unsigned int len \u003d sg_dma_len(sg);\n        \n        /* check for overflow as well as limit */\n        if (total + len \u003c total || total + len \u003e max_len)\n                 break;\n\n        total +\u003d len;\n        (*nents)++;\n}",
+      "range": {
+        "startLine": 577,
+        "startChar": 0,
+        "endLine": 581,
+        "endChar": 2
+      },
+      "revId": "67b7ef124364f5e185b3a737c4b6b19b58d1dff8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5cd1778b_6852635c",
+        "filename": "drivers/spi/spi-qup.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 581,
+      "author": {
+        "id": 1147704
+      },
+      "writtenOn": "2016-05-30T06:49:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dc51e7a9_42f22415",
       "range": {
         "startLine": 577,
         "startChar": 0,
