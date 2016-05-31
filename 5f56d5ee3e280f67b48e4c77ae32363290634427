@@ -16,6 +16,40 @@
       "revId": "5f56d5ee3e280f67b48e4c77ae32363290634427",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "79700dc4_026d901c",
+        "filename": "Documentation/devicetree/bindings/phy/phy-rockchip-typec.txt",
+        "patchSetId": 2
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2016-05-31T21:29:59Z",
+      "side": 1,
+      "message": "If you were to keep those properties, you would have to describe each of them.",
+      "revId": "5f56d5ee3e280f67b48e4c77ae32363290634427",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "79700dc4_2211b4a2",
+        "filename": "Documentation/devicetree/bindings/phy/phy-rockchip-typec.txt",
+        "patchSetId": 2
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2016-05-31T21:29:59Z",
+      "side": 1,
+      "message": "I agree with upstream comments - it would be better to keep those values in the driver. They are not really different from all the other magic constants in the driver except that they are port specific - but it should be easy to abstract this in the driver.",
+      "revId": "5f56d5ee3e280f67b48e4c77ae32363290634427",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
