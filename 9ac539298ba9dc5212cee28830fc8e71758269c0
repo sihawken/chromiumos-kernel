@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "79700dc4_3c28fd1d",
+        "filename": "chromeos/config/arm64/chromiumos-arm64.flavour.config",
+        "patchSetId": 11
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2016-05-31T19:57:18Z",
+      "side": 1,
+      "message": "(You didn\u0027t address this from my last review. More detail now:)\n\nThis is not valid. When I try to build a platform with this config:\n\nIn file included from /mnt/host/source/src/third_party/kernel/v4.4/drivers/gpu/arm/midgard/mali_kbase_device.c:34:0:\n/mnt/host/source/src/third_party/kernel/v4.4/drivers/gpu/arm/midgard/mali_kbase_config_defaults.h:29:40: fatal error: mali_kbase_config_platform.h: No such file or directory\n #include \u003cmali_kbase_config_platform.h\u003e\n                                        ^\n\nI think we just can\u0027t handle Mali on a \"multiplatform\" config like this. I think either we pick \"rk\" (since we only use Mali on Rockchip?) or we just exclude Mali from chromium-arm64.flavour.config entirely. I think we typically go with the latter.",
+      "range": {
+        "startLine": 43,
+        "startChar": 0,
+        "endLine": 43,
+        "endChar": 39
+      },
+      "revId": "9ac539298ba9dc5212cee28830fc8e71758269c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "79700dc4_bc13adf5",
+        "filename": "chromeos/config/arm64/common.config",
+        "patchSetId": 11
+      },
+      "lineNbr": 369,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2016-05-31T19:57:18Z",
+      "side": 1,
+      "message": "Disable?",
+      "range": {
+        "startLine": 369,
+        "startChar": 0,
+        "endLine": 369,
+        "endChar": 19
+      },
+      "revId": "9ac539298ba9dc5212cee28830fc8e71758269c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "79700dc4_7cdbd563",
+        "filename": "chromeos/config/arm64/common.config",
+        "patchSetId": 11
+      },
+      "lineNbr": 382,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2016-05-31T19:57:18Z",
+      "side": 1,
+      "message": "This should all move to chromiumos-rockchip64.flavour.config once you address my other comments.",
+      "range": {
+        "startLine": 370,
+        "startChar": 0,
+        "endLine": 382,
+        "endChar": 31
+      },
+      "revId": "9ac539298ba9dc5212cee28830fc8e71758269c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
