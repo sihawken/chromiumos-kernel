@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "9cd76f7e_e4203689",
+        "filename": "arch/arm64/boot/dts/rockchip/rk3399-gru.dtsi",
+        "patchSetId": 3
+      },
+      "lineNbr": 660,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2016-05-31T06:49:23Z",
+      "side": 1,
+      "message": "Sorry, I did not see this CL, just the patch you submitted yesterday.\nShould we avoid a DTS addition by adding an entry in enum ec_feature_code?",
+      "revId": "f2226b4de539707855979e07a12edf4f9d2afe8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "dc51e7a9_8216ec3b",
         "filename": "drivers/pwm/pwm-cros-ec.c",
         "patchSetId": 3
