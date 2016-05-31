@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "79700dc4_b9ebbfae",
+        "filename": "arch/arm64/boot/dts/rockchip/rk3399-gru.dtsi",
+        "patchSetId": 3
+      },
+      "lineNbr": 660,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2016-05-31T16:59:00Z",
+      "side": 1,
+      "message": "Eh, it\u0027s OK. I didn\u0027t know who (if any) would care to review it before upstream, so I didn\u0027t wait too long. I guess we can have some discussion here, but if it becomes upstream relevant, I guess we should move it to the list.\n\nAre you suggesting to remove the handling of the PWM from the device tree description entirely (i.e., the use of phandles, etc.), or just the use of the sub-node? I think the latter is feasible, but the former is much more difficult.\n\nTo do just the latter, we\u0027d need to know how many PWMs are attached (or else just poke all PWM indeces until we get the right error result?). Also, if we\u0027re going to still use device tree to represent the PWM\u0027s relation to other devices (e.g., phandles from the display/backlight devices), then we\u0027ll still need the #pwm-cells property moved to the main EC node. But otherwise I don\u0027t see problems.\n\nIf you want to remove DT from the equation entirely (i.e., the former), then we need to be able to express relationships between PWMs and various kernel devices. Right now, that\u0027s easy to describe flexibly using device tree. What do you propose to replace that with? e.g., how do I know that the PWM is associated with the backlight (and which GPIO enable? and which regulator?)? Or what if we have the PWM attached to a keyboard backlight? To move all of this out of the device tree means that we have to duplicate global device information into the EC/AP command interface. I\u0027m not sure how that\u0027s supposed to work.\n\nAnyway, I hope you just were suggesting ways to remove this sub-node description, and not to try to remove the DT description entirely.",
+      "parentUuid": "9cd76f7e_e4203689",
+      "revId": "f2226b4de539707855979e07a12edf4f9d2afe8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "dc51e7a9_8216ec3b",
         "filename": "drivers/pwm/pwm-cros-ec.c",
         "patchSetId": 3
