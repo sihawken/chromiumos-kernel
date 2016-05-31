@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "5cd1778b_0b2641b9",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1151594
+      },
+      "writtenOn": "2016-05-31T09:41:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5cd1778b_c8570ff4",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 6
+      },
+      "revId": "45903b1234eaf30f672b74316d8711544ab206c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5cd1778b_283d0ba9",
         "filename": "/COMMIT_MSG",
         "patchSetId": 1
@@ -42,6 +66,24 @@
     },
     {
       "key": {
+        "uuid": "5cd1778b_6b337dfb",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1151594
+      },
+      "writtenOn": "2016-05-31T09:41:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5cd1778b_283d0ba9",
+      "revId": "45903b1234eaf30f672b74316d8711544ab206c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5cd1778b_083ac7b0",
         "filename": "/COMMIT_MSG",
         "patchSetId": 1
@@ -53,6 +95,30 @@
       "writtenOn": "2016-05-30T13:48:22Z",
       "side": 1,
       "message": "This doesn\u0027t look correct.",
+      "range": {
+        "startLine": 13,
+        "startChar": 22,
+        "endLine": 13,
+        "endChar": 27
+      },
+      "revId": "45903b1234eaf30f672b74316d8711544ab206c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5cd1778b_4b3039ed",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1151594
+      },
+      "writtenOn": "2016-05-31T09:41:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5cd1778b_083ac7b0",
       "range": {
         "startLine": 13,
         "startChar": 22,
