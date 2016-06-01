@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "f9a95d5f_65a3460f",
+        "filename": "drivers/video/tegra/nvmap/nvmap_dmabuf.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1128402
+      },
+      "writtenOn": "2016-06-01T07:56:47Z",
+      "side": 1,
+      "message": "Yes, will fix.",
+      "parentUuid": "19af1163_4c8d1345",
+      "revId": "9dd97468b8f2878a922c19b83836a01fe334bd0c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "19af1163_6c924f6a",
         "filename": "drivers/video/tegra/nvmap/nvmap_dmabuf.c",
         "patchSetId": 10
@@ -36,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "f9a95d5f_05a852e6",
+        "filename": "drivers/video/tegra/nvmap/nvmap_dmabuf.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1128402
+      },
+      "writtenOn": "2016-06-01T07:56:47Z",
+      "side": 1,
+      "message": "Will fix. :)",
+      "parentUuid": "19af1163_6c924f6a",
+      "revId": "9dd97468b8f2878a922c19b83836a01fe334bd0c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "19af1163_0c871b27",
         "filename": "drivers/video/tegra/nvmap/nvmap_dmabuf.c",
         "patchSetId": 10
@@ -47,6 +83,24 @@
       "writtenOn": "2016-06-01T06:51:25Z",
       "side": 1,
       "message": "actually this comment is inaccurate, the freeing of handle is left to the caller. When I wrote it I didn\u0027t know that :)",
+      "revId": "9dd97468b8f2878a922c19b83836a01fe334bd0c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f9a95d5f_c5b1da55",
+        "filename": "drivers/video/tegra/nvmap/nvmap_dmabuf.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 841,
+      "author": {
+        "id": 1128402
+      },
+      "writtenOn": "2016-06-01T07:56:47Z",
+      "side": 1,
+      "message": "I have to admit I did not know it\u0027s meaning but just left it here. Will remove.",
+      "parentUuid": "19af1163_0c871b27",
       "revId": "9dd97468b8f2878a922c19b83836a01fe334bd0c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
