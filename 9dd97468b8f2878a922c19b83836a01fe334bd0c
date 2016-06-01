@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "19af1163_4c8d1345",
+        "filename": "drivers/video/tegra/nvmap/nvmap_dmabuf.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2016-06-01T06:51:25Z",
+      "side": 1,
+      "message": "can we instead propagate the error here?",
+      "revId": "9dd97468b8f2878a922c19b83836a01fe334bd0c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "19af1163_6c924f6a",
+        "filename": "drivers/video/tegra/nvmap/nvmap_dmabuf.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2016-06-01T06:51:25Z",
+      "side": 1,
+      "message": "why not initialize the kref with the resf of df above?",
+      "revId": "9dd97468b8f2878a922c19b83836a01fe334bd0c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "19af1163_0c871b27",
+        "filename": "drivers/video/tegra/nvmap/nvmap_dmabuf.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 841,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2016-06-01T06:51:25Z",
+      "side": 1,
+      "message": "actually this comment is inaccurate, the freeing of handle is left to the caller. When I wrote it I didn\u0027t know that :)",
+      "revId": "9dd97468b8f2878a922c19b83836a01fe334bd0c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
