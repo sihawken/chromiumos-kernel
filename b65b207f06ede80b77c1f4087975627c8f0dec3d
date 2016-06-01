@@ -39,6 +39,24 @@
       "revId": "b65b207f06ede80b77c1f4087975627c8f0dec3d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f9a95d5f_059a9226",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8173-oak.dtsi",
+        "patchSetId": 21
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1116939
+      },
+      "writtenOn": "2016-06-01T04:31:13Z",
+      "side": 1,
+      "message": "yes. They are using the exact same settings.",
+      "parentUuid": "f9a95d5f_25646e33",
+      "revId": "b65b207f06ede80b77c1f4087975627c8f0dec3d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
