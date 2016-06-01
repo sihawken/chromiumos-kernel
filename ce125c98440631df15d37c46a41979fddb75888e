@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "f9a95d5f_659586f7",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8173-oak.dtsi",
+        "patchSetId": 21
+      },
+      "lineNbr": 457,
+      "author": {
+        "id": 1116939
+      },
+      "writtenOn": "2016-06-01T04:31:08Z",
+      "side": 1,
+      "message": "mwifiex is reading this as 32 bit value, so no /bits/ 16 is needed. And gap-ms is not required.",
+      "parentUuid": "f9a95d5f_8552025a",
+      "range": {
+        "startLine": 457,
+        "startChar": 23,
+        "endLine": 457,
+        "endChar": 27
+      },
+      "revId": "ce125c98440631df15d37c46a41979fddb75888e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f9a95d5f_e555f644",
         "filename": "arch/arm64/boot/dts/mediatek/mt8173-oak.dtsi",
         "patchSetId": 21
