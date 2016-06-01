@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "19af1163_ba65d99d",
+        "filename": "drivers/net/wireless-4.2/ath/ath10k/wmi.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 6461,
+      "author": {
+        "id": 1124994
+      },
+      "writtenOn": "2016-06-01T17:23:16Z",
+      "side": 1,
+      "message": "is this default applicable to QCA4019?\nDo we need different default for QCA4019 ?",
+      "revId": "d995ae2c48747faa6e3130ae7a5cbe82e3a4c996",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
