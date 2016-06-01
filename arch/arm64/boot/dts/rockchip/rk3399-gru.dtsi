@@ -717,14 +717,6 @@ regulator-max-microvolt = <900000>;
 	status = "okay";
 };
 
-&vopl {
-	status = "okay";
-};
-
-&vopl_mmu {
-	status = "okay";
-};
-
 &display_subsystem {
 	status = "okay";
 };
