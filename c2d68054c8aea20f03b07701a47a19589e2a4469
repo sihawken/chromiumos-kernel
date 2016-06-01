@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "f9a95d5f_85bbe231",
+        "filename": "drivers/video/tegra/host/dmabuf.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1128402
+      },
+      "writtenOn": "2016-06-01T08:01:25Z",
+      "side": 1,
+      "message": "Will fix.",
+      "parentUuid": "19af1163_ec7ddf07",
+      "revId": "c2d68054c8aea20f03b07701a47a19589e2a4469",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "19af1163_8c7a2b0d",
         "filename": "drivers/video/tegra/host/dmabuf.c",
         "patchSetId": 10
@@ -30,6 +48,24 @@
       "writtenOn": "2016-06-01T06:59:45Z",
       "side": 1,
       "message": "here we should propagate the error",
+      "revId": "c2d68054c8aea20f03b07701a47a19589e2a4469",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f9a95d5f_a5b85e35",
+        "filename": "drivers/video/tegra/host/dmabuf.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1128402
+      },
+      "writtenOn": "2016-06-01T08:01:25Z",
+      "side": 1,
+      "message": "Will fix. :)",
+      "parentUuid": "19af1163_8c7a2b0d",
       "revId": "c2d68054c8aea20f03b07701a47a19589e2a4469",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "f9a95d5f_45872a78",
+        "filename": "drivers/video/tegra/host/dmabuf.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1128402
+      },
+      "writtenOn": "2016-06-01T08:01:25Z",
+      "side": 1,
+      "message": "Will fix too.",
+      "parentUuid": "19af1163_ac77e725",
+      "revId": "c2d68054c8aea20f03b07701a47a19589e2a4469",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "19af1163_4f8ae527",
         "filename": "drivers/video/tegra/host/dmabuf.c",
         "patchSetId": 10
@@ -70,6 +124,24 @@
     },
     {
       "key": {
+        "uuid": "f9a95d5f_658ca699",
+        "filename": "drivers/video/tegra/host/dmabuf.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 184,
+      "author": {
+        "id": 1128402
+      },
+      "writtenOn": "2016-06-01T08:01:25Z",
+      "side": 1,
+      "message": "The kind is now specified by MAP_BUFFER_EX ioctl. So leave the default kind as uncompressed.",
+      "parentUuid": "19af1163_4f8ae527",
+      "revId": "c2d68054c8aea20f03b07701a47a19589e2a4469",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "19af1163_0f94ed49",
         "filename": "drivers/video/tegra/host/nvmap.c",
         "patchSetId": 10
@@ -81,6 +153,24 @@
       "writtenOn": "2016-06-01T06:59:45Z",
       "side": 1,
       "message": "this message and the one below can probably go away now",
+      "revId": "c2d68054c8aea20f03b07701a47a19589e2a4469",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f9a95d5f_05813260",
+        "filename": "drivers/video/tegra/host/nvmap.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 1128402
+      },
+      "writtenOn": "2016-06-01T08:01:25Z",
+      "side": 1,
+      "message": "Yes, will remove them.",
+      "parentUuid": "19af1163_0f94ed49",
       "revId": "c2d68054c8aea20f03b07701a47a19589e2a4469",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
