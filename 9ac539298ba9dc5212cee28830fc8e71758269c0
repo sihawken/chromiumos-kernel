@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "19d5512a_1650dc50",
+        "filename": "chromeos/config/arm64/chromiumos-arm64.flavour.config",
+        "patchSetId": 11
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1121105
+      },
+      "writtenOn": "2016-06-02T03:41:53Z",
+      "side": 1,
+      "message": "Done.\nSorry, I forget it in here.",
+      "parentUuid": "79700dc4_3c28fd1d",
+      "range": {
+        "startLine": 43,
+        "startChar": 0,
+        "endLine": 43,
+        "endChar": 39
+      },
+      "revId": "9ac539298ba9dc5212cee28830fc8e71758269c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "79700dc4_bc13adf5",
         "filename": "chromeos/config/arm64/common.config",
         "patchSetId": 11
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "19d5512a_f6c1e013",
+        "filename": "chromeos/config/arm64/common.config",
+        "patchSetId": 11
+      },
+      "lineNbr": 369,
+      "author": {
+        "id": 1121105
+      },
+      "writtenOn": "2016-06-02T03:41:53Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "79700dc4_bc13adf5",
+      "range": {
+        "startLine": 369,
+        "startChar": 0,
+        "endLine": 369,
+        "endChar": 19
+      },
+      "revId": "9ac539298ba9dc5212cee28830fc8e71758269c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "79700dc4_7cdbd563",
         "filename": "chromeos/config/arm64/common.config",
         "patchSetId": 11
@@ -59,6 +107,30 @@
       "writtenOn": "2016-05-31T19:57:18Z",
       "side": 1,
       "message": "This should all move to chromiumos-rockchip64.flavour.config once you address my other comments.",
+      "range": {
+        "startLine": 370,
+        "startChar": 0,
+        "endLine": 382,
+        "endChar": 31
+      },
+      "revId": "9ac539298ba9dc5212cee28830fc8e71758269c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "19d5512a_d6c6e429",
+        "filename": "chromeos/config/arm64/common.config",
+        "patchSetId": 11
+      },
+      "lineNbr": 382,
+      "author": {
+        "id": 1121105
+      },
+      "writtenOn": "2016-06-02T03:41:53Z",
+      "side": 1,
+      "message": "Okay, done.",
+      "parentUuid": "79700dc4_7cdbd563",
       "range": {
         "startLine": 370,
         "startChar": 0,
