@@ -616,29 +616,6 @@ ap_i2c_audio: &i2c8 {
 	};
 };
 
-&spi5 {
-	status = "okay";
-
-	cros_ec: ec@0 {
-		compatible = "google,cros-ec-spi";
-		reg = <0>;
-		pinctrl-names = "default";
-		pinctrl-0 = <&ec_ap_int_l>;
-
-		google,cros-ec-spi-pre-delay = <30>;	// TODO: check
-		interrupt-parent = <&gpio0>;
-		interrupts = <1 IRQ_TYPE_LEVEL_LOW>;
-		spi-max-frequency = <3000000>;		// TODO: check; TODO: rx-sample-delay-ns?
-
-		i2c_tunnel: i2c-tunnel {
-			compatible = "google,cros-ec-i2c-tunnel";
-			google,remote-bus = <4>;
-			#address-cells = <1>;
-			#size-cells = <0>;
-		};
-	};
-};
-
 &uart2 {
 	status = "okay";
 };
@@ -701,9 +678,6 @@ ap_i2c_audio: &i2c8 {
 	status = "okay";
 };
 
-#include "common/cros-ec-keyboard.dtsi"
-#include "common/cros-ec-sbs.dtsi"
-
 /* PINCTRL: always below everything else */
 
 &pinctrl {
@@ -714,12 +688,6 @@ ap_i2c_audio: &i2c8 {
 	pcfg_pull_none_8ma: pcfg-pull-none-8ma {
 		bias-disable;
 		drive-strength = <8>;
-	};
-
-	cros-ec {
-		ec_ap_int_l: ec-ap-int-l {
-			rockchip,pins = <RK_GPIO0 1 RK_FUNC_GPIO &pcfg_pull_up>;
-		};
 	};
 
 	discrete-regulators {
