@@ -128,10 +128,12 @@ static void dp_psr_work(struct work_struct *psr_work)
 	int ret;
 
 	if (psr_state == EDP_VSC_PSR_STATE_ACTIVE) {
+	printk("------------------- %s:%d\n", __func__, __LINE__);
 		ret = rockchip_psr_ready_wait();
 		if (ret == 0)
 			analogix_dp_actice_psr(dp->dev);
 	} else {
+	printk("------------------- %s:%d\n", __func__, __LINE__);
 		ret = rockchip_psr_ready_wait();
 		if (ret == 0)
 			analogix_dp_inactice_psr(dp->dev);
