@@ -34,6 +34,24 @@
       "revId": "d995ae2c48747faa6e3130ae7a5cbe82e3a4c996",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "59a269c0_89b28158",
+        "filename": "drivers/net/wireless-4.2/ath/ath10k/wmi.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 6461,
+      "author": {
+        "id": 1124994
+      },
+      "writtenOn": "2016-06-02T17:01:40Z",
+      "side": 1,
+      "message": "so this does not affect Gale. correct ?\nso no harm in checking in the change and keeps the code\nin sync with the 4.2 stack under 3.14.",
+      "parentUuid": "19d5512a_b63b6886",
+      "revId": "d995ae2c48747faa6e3130ae7a5cbe82e3a4c996",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
