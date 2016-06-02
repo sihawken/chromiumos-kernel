@@ -883,6 +883,7 @@
 		clock-names = "clk_mali";
 		#cooling-cells = <2>; /* min followed by max */
 		operating-points-v2 = <&gpu_opp_table>;
+		power-off-delay-ms = <200>;
 		status = "disabled";
 
 		power_model {
