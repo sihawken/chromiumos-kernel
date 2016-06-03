@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "266d9211_961aec08",
+        "filename": "drivers/gpu/drm/img-rogue/pvr_debug.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 950,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2016-06-03T08:34:08Z",
+      "side": 1,
+      "message": "Why void *?  If this needs to be \"struct seq_file *\", let\u0027s just always make it struct seq_file * to keep type-safety.",
+      "range": {
+        "startLine": 950,
+        "startChar": 32,
+        "endLine": 950,
+        "endChar": 38
+      },
+      "revId": "452db51fdaee127d2a521f89fe0169096c02cf54",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "266d9211_16ac1caf",
+        "filename": "drivers/gpu/drm/img-rogue/pvr_debug.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 956,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2016-06-03T08:34:08Z",
+      "side": 1,
+      "message": "Keep NULL check of psSeqFile to avoid oops/doing extra work?",
+      "revId": "452db51fdaee127d2a521f89fe0169096c02cf54",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
