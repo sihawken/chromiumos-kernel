@@ -1125,6 +1125,7 @@ static void vb2ops_vdec_stop_streaming(struct vb2_queue *q)
 					VB2_BUF_STATE_ERROR);
 
 	} else if (q->type == V4L2_BUF_TYPE_VIDEO_CAPTURE_MPLANE) {
+
 		if (ctx->state >= MTK_STATE_HEADER) {
 
 			/* Until STREAMOFF is called on the CAPTURE queue
@@ -1153,6 +1154,7 @@ static void vb2ops_vdec_stop_streaming(struct vb2_queue *q)
 			v4l2_m2m_buf_done(to_vb2_v4l2_buffer(dst_buf),
 					VB2_BUF_STATE_ERROR);
 		}
+
 	}
 }
 
