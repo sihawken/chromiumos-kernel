@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "266d9211_f60080a3",
+        "filename": "drivers/gpu/drm/img-rogue/pvr_dvfs_device.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2016-06-03T07:14:39Z",
+      "side": 1,
+      "message": "nit: 80-col limit in kernel code",
+      "range": {
+        "startLine": 172,
+        "startChar": 55,
+        "endLine": 172,
+        "endChar": 92
+      },
+      "revId": "cb68d4056584196286c5f73620c8eb8dcc1e8f53",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
