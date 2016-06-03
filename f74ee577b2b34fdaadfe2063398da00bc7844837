@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "2644b287_a4cc06a1",
+        "filename": "arch/arm/boot/dts/rk3288-tiger-rev0.dts",
+        "patchSetId": 1
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2016-06-03T16:14:11Z",
+      "side": 1,
+      "message": "optional nit: This isn\u0027t really the multiline commenting convention for this file...",
+      "range": {
+        "startLine": 55,
+        "startChar": 1,
+        "endLine": 56,
+        "endChar": 24
+      },
+      "revId": "f74ee577b2b34fdaadfe2063398da00bc7844837",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "dc51e7a9_8d9aa6cc",
         "filename": "arch/arm/boot/dts/rk3288-tiger-rev0.dts",
         "patchSetId": 1
@@ -37,6 +60,30 @@
       "side": 1,
       "message": "I don\u0027t know too, but it exists on all veyron dts. Refer to:\nhttps://chromium-review.googlesource.com/#/c/224903/4/arch/arm/boot/dts/rk3288-veyron.dtsi\nAnd here since we override the pinctrl-0, so copy from veyron.dtsi.",
       "parentUuid": "dc51e7a9_8d9aa6cc",
+      "range": {
+        "startLine": 238,
+        "startChar": 0,
+        "endLine": 240,
+        "endChar": 16
+      },
+      "revId": "f74ee577b2b34fdaadfe2063398da00bc7844837",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2644b287_e4ef2ef5",
+        "filename": "arch/arm/boot/dts/rk3288-tiger-rev0.dts",
+        "patchSetId": 1
+      },
+      "lineNbr": 240,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2016-06-03T16:14:11Z",
+      "side": 1,
+      "message": "The first 3 elements here are commented as:\n\n /* Common for sleep and wake, but no owners */\n\nAKA: these three elements are identical for both the \"default\" and \"sleep\" state.\n\nWe effectively use pinctrl hogs (AKA: this list) for two reasons:\n* To setup pinctrl that has no real owners, but doesn\u0027t change across sleep / wake.\n* To setup pinctrl that has no real owners but _does_ change across sleep / wake.\n\nFor the 1st case, it\u0027s important to list the entries in both lists or the pinctrl hog code gets angry and rejiggers things in a bad way.",
+      "parentUuid": "5cd1778b_688543af",
       "range": {
         "startLine": 238,
         "startChar": 0,
