@@ -28,6 +28,10 @@
 #include "mesh.h"
 #include "wme.h"
 
+#ifdef CONFIG_MAC80211_PACKET_TRACE
+#include "packet_trace.h"
+#endif
+
 /**
  * DOC: STA information lifetime rules
  *
@@ -246,6 +250,10 @@ void sta_info_free(struct ieee80211_local *local, struct sta_info *sta)
 
 	sta_dbg(sta->sdata, "Destroyed STA %pM\n", sta->sta.addr);
 
+#ifdef CONFIG_MAC80211_PACKET_TRACE
+	packet_trace_sta_free(sta);
+#endif
+
 	if (sta->sta.txq[0])
 		kfree(to_txq_info(sta->sta.txq[0]));
 	kfree(rcu_dereference_raw(sta->sta.rates));
@@ -407,6 +415,10 @@ struct sta_info *sta_info_alloc(struct ieee80211_sub_if_data *sdata,
 	}
 
 	sta_dbg(sdata, "Allocated STA %pM\n", sta->sta.addr);
+
+#ifdef CONFIG_MAC80211_PACKET_TRACE
+	packet_trace_sta_alloc(sta);
+#endif
 
 	return sta;
 
