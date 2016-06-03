@@ -214,6 +214,7 @@ static void ps8640_pre_enable(struct drm_bridge *bridge)
 	u8 set_vdo_done;
 	ktime_t timeout;
 
+	DRM_INFO("[jitao test]ps8640_pre_enable entre\n");
 	if (ps_bridge->in_fw_update)
 		return;
 
@@ -225,7 +226,7 @@ static void ps8640_pre_enable(struct drm_bridge *bridge)
 		DRM_ERROR("failed to prepare panel: %d\n", err);
 		return;
 	}
-
+	DRM_INFO("[jitao test]ps8640_pre_enable 000\n");
 	err = regulator_bulk_enable(ARRAY_SIZE(ps_bridge->supplies),
 				    ps_bridge->supplies);
 	if (err < 0) {
@@ -267,7 +268,7 @@ static void ps8640_pre_enable(struct drm_bridge *bridge)
 	/* Switch access edp panel's edid through i2c */
 	ps8640_write_byte(client, PAGE2_I2C_BYPASS, I2C_BYPASS_EN);
 	ps_bridge->enabled = true;
-
+	DRM_INFO("[jitao test]ps8640_pre_enable end\n");
 	return;
 
 err_regulators_disable:
@@ -302,6 +303,8 @@ static void ps8640_post_disable(struct drm_bridge *bridge)
 	struct ps8640 *ps_bridge = bridge_to_ps8640(bridge);
 	int err;
 
+	DRM_INFO("[jitao test]ps8640_post_disable entre\n");
+
 	if (ps_bridge->in_fw_update)
 		return;
 
@@ -324,6 +327,8 @@ static void ps8640_post_disable(struct drm_bridge *bridge)
 	err = drm_panel_unprepare(ps_bridge->panel);
 	if (err)
 		DRM_ERROR("failed to unprepare panel: %d\n", err);
+
+	DRM_INFO("[jitao test]ps8640_post_disable end\n");
 }
 
 static int ps8640_get_modes(struct drm_connector *connector)
@@ -333,6 +338,8 @@ static int ps8640_get_modes(struct drm_connector *connector)
 	struct edid *edid;
 	int num_modes = 0;
 	bool power_off;
+
+	DRM_INFO("[jitao test]ps8640_get_modes\n");
 
 	if (ps_bridge->edid)
 		return drm_add_edid_modes(connector, ps_bridge->edid);

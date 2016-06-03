@@ -312,6 +312,8 @@ static int mtk_mipi_tx_power_on_signal(struct phy *phy)
 	struct mtk_mipi_tx *mipi_tx = phy_get_drvdata(phy);
 	unsigned int reg;
 
+	dev_info(mipi_tx->dev, "[jitao test]mtk_mipi_tx_power_on_signal\n");
+
 	for (reg = MIPITX_DSI_CLOCK_LANE;
 	     reg <= MIPITX_DSI_DATA_LANE3; reg += 4)
 		mtk_mipi_tx_set_bits(mipi_tx, reg, RG_DSI_LNTx_LDOOUT_EN);
@@ -324,14 +326,6 @@ static int mtk_mipi_tx_power_on_signal(struct phy *phy)
 
 static int mtk_mipi_tx_power_on(struct phy *phy)
 {
-	struct mtk_mipi_tx *mipi_tx = phy_get_drvdata(phy);
-	int ret;
-
-	/* Power up core and enable PLL */
-	ret = clk_prepare_enable(mipi_tx->pll);
-	if (ret < 0)
-		return ret;
-
 	/* Enable DSI Lane LDO outputs, disable pad tie low */
 	mtk_mipi_tx_power_on_signal(phy);
 
@@ -343,6 +337,8 @@ static void mtk_mipi_tx_power_off_signal(struct phy *phy)
 	struct mtk_mipi_tx *mipi_tx = phy_get_drvdata(phy);
 	unsigned int reg;
 
+	dev_info(mipi_tx->dev, "[jitao test]mtk_mipi_tx_power_off_signal\n");
+
 	mtk_mipi_tx_set_bits(mipi_tx, MIPITX_DSI_TOP_CON,
 			     RG_DSI_PAD_TIE_LOW_EN);
 
@@ -353,13 +349,10 @@ static void mtk_mipi_tx_power_off_signal(struct phy *phy)
 
 static int mtk_mipi_tx_power_off(struct phy *phy)
 {
-	struct mtk_mipi_tx *mipi_tx = phy_get_drvdata(phy);
-
 	/* Enable pad tie low, disable DSI Lane LDO outputs */
 	mtk_mipi_tx_power_off_signal(phy);
 
 	/* Disable PLL and power down core */
-	clk_disable_unprepare(mipi_tx->pll);
 
 	return 0;
 }

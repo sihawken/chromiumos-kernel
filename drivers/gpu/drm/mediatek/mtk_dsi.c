@@ -203,8 +203,11 @@ static int mtk_dsi_poweron(struct mtk_dsi *dsi)
 	struct device *dev = dsi->dev;
 	int ret;
 
+	DRM_INFO("[jitao test]mtk_dsi_poweron entre\n");
+
 	if (++dsi->refcount != 1)
 		return 0;
+	DRM_INFO("[jitao test]mtk_dsi_poweron 000\n");
 
 	/**
 	 * data_rate = (pixel_clock / 1000) * pixel_dipth * mipi_ratio;
@@ -220,12 +223,16 @@ static int mtk_dsi_poweron(struct mtk_dsi *dsi)
 		goto err_refcount;
 	}
 
-	phy_power_on(dsi->phy);
+	ret = clk_prepare_enable(dsi->hs_clk);
+	if (ret < 0) {
+		dev_err(dev, "Failed to enable hs_clk clock: %d\n", ret);
+		goto err_refcount;
+	}
 
 	ret = clk_prepare_enable(dsi->engine_clk);
 	if (ret < 0) {
 		dev_err(dev, "Failed to enable engine clock: %d\n", ret);
-		goto err_phy_power_off;
+		goto err_disable_hs_clk;
 	}
 
 	ret = clk_prepare_enable(dsi->digital_clk);
@@ -237,13 +244,14 @@ static int mtk_dsi_poweron(struct mtk_dsi *dsi)
 	mtk_dsi_enable(dsi);
 	mtk_dsi_reset(dsi);
 	dsi_phy_timconfig(dsi);
+	DRM_INFO("[jitao test]mtk_dsi_poweron end\n");
 
 	return 0;
 
 err_disable_engine_clk:
 	clk_disable_unprepare(dsi->engine_clk);
-err_phy_power_off:
-	phy_power_off(dsi->phy);
+err_disable_hs_clk:
+	clk_disable_unprepare(dsi->hs_clk);
 err_refcount:
 	dsi->refcount--;
 	return ret;
@@ -442,11 +450,15 @@ static void mtk_dsi_start(struct mtk_dsi *dsi)
 
 static void mtk_dsi_poweroff(struct mtk_dsi *dsi)
 {
+	DRM_INFO("[jitao test]mtk_dsi_poweroff entre\n");
+
 	if (WARN_ON(dsi->refcount == 0))
 		return;
+	DRM_INFO("[jitao test]mtk_dsi_poweroff 000\n");
 
 	if (--dsi->refcount != 0)
 		return;
+	DRM_INFO("[jitao test]mtk_dsi_poweroff 001\n");
 
 	dsi_lane0_ulp_mode_enter(dsi);
 	dsi_clk_ulp_mode_enter(dsi);
@@ -457,11 +469,16 @@ static void mtk_dsi_poweroff(struct mtk_dsi *dsi)
 	clk_disable_unprepare(dsi->digital_clk);
 
 	phy_power_off(dsi->phy);
+	clk_disable_unprepare(dsi->hs_clk);
+
+	DRM_INFO("[jitao test]mtk_dsi_poweroff end\n");
 }
 
 static void mtk_output_dsi_enable(struct mtk_dsi *dsi)
 {
 	int ret;
+
+	DRM_INFO("[jitao test]mtk_output_dsi_enable entre\n");
 
 	if (dsi->enabled)
 		return;
@@ -473,11 +490,15 @@ static void mtk_output_dsi_enable(struct mtk_dsi *dsi)
 		}
 	}
 
+	DRM_INFO("[jitao test]mtk_output_dsi_enable 000\n");
+
 	ret = mtk_dsi_poweron(dsi);
 	if (ret < 0) {
 		DRM_ERROR("failed to power on dsi\n");
 		return;
 	}
+
+	phy_power_on(dsi->phy);
 
 	dsi_rxtx_control(dsi);
 
@@ -494,11 +515,15 @@ static void mtk_output_dsi_enable(struct mtk_dsi *dsi)
 
 	mtk_dsi_start(dsi);
 
+	DRM_INFO("[jitao test]mtk_output_dsi_enable end\n");
+
 	dsi->enabled = true;
 }
 
 static void mtk_output_dsi_disable(struct mtk_dsi *dsi)
 {
+	DRM_INFO("[jitao test]mtk_output_dsi_disable entre\n");
+
 	if (!dsi->enabled)
 		return;
 
@@ -510,6 +535,8 @@ static void mtk_output_dsi_disable(struct mtk_dsi *dsi)
 	}
 
 	mtk_dsi_poweroff(dsi);
+
+	DRM_INFO("[jitao test]mtk_output_dsi_disable end\n");
 
 	dsi->enabled = false;
 }
@@ -536,6 +563,8 @@ static void mtk_dsi_encoder_mode_set(struct drm_encoder *encoder,
 {
 	struct mtk_dsi *dsi = encoder_to_dsi(encoder);
 
+	DRM_INFO("[jitao test]mtk_dsi_encoder_mode_set entre\n");
+
 	dsi->vm.pixelclock = adjusted->clock;
 	dsi->vm.hactive = adjusted->hdisplay;
 	dsi->vm.hback_porch = adjusted->htotal - adjusted->hsync_end;
@@ -546,6 +575,18 @@ static void mtk_dsi_encoder_mode_set(struct drm_encoder *encoder,
 	dsi->vm.vback_porch = adjusted->vtotal - adjusted->vsync_end;
 	dsi->vm.vfront_porch = adjusted->vsync_start - adjusted->vdisplay;
 	dsi->vm.vsync_len = adjusted->vsync_end - adjusted->vsync_start;
+
+	DRM_INFO("[jitao test]dsi->vm.pixelclock %ld\n", dsi->vm.pixelclock);
+	DRM_INFO("[jitao test]dsi->vm.hactive %d\n", dsi->vm.hactive);
+	DRM_INFO("[jitao test]dsi->vm.hback_porch %d\n", dsi->vm.hback_porch);
+	DRM_INFO("[jitao test]dsi->vm.hfront_porch %d\n", dsi->vm.hfront_porch);
+	DRM_INFO("[jitao test]dsi->vm.hsync_len %d\n", dsi->vm.hsync_len);
+
+	DRM_INFO("[jitao test]dsi->vm.vactive %d\n", dsi->vm.vactive);
+	DRM_INFO("[jitao test]dsi->vm.vback_porch %d\n", dsi->vm.vback_porch);
+	DRM_INFO("[jitao test]dsi->vm.vfront_porch %d\n", dsi->vm.vfront_porch);
+	DRM_INFO("[jitao test]dsi->vm.vsync_len %d\n", dsi->vm.vsync_len);
+
 }
 
 static void mtk_dsi_encoder_disable(struct drm_encoder *encoder)
@@ -704,12 +745,16 @@ static void mtk_dsi_ddp_start(struct mtk_ddp_comp *comp,
 {
 	struct mtk_dsi *dsi = container_of(comp, struct mtk_dsi, ddp_comp);
 
+	DRM_INFO("[jitao test]mtk_dsi_ddp_start\n");
+
 	mtk_dsi_poweron(dsi);
 }
 
 static void mtk_dsi_ddp_stop(struct mtk_ddp_comp *comp, struct cmdq_rec *handle)
 {
 	struct mtk_dsi *dsi = container_of(comp, struct mtk_dsi, ddp_comp);
+
+	DRM_INFO("[jitao test]mtk_dsi_ddp_stop\n");
 
 	mtk_dsi_poweroff(dsi);
 }
