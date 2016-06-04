@@ -16,6 +16,24 @@
       "revId": "a76707a4cd2181473710282e8ff34a3bab93b064",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e3052cff_9ceda5c7",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1153255
+      },
+      "writtenOn": "2016-06-04T07:47:03Z",
+      "side": 1,
+      "message": "1) Since, presently coherent buffers are being used, there are no issues. However, since we plan to move to non-coherent buffers to be able to flush/invalidate caches for individual buffers we need\nthem to be cache aligned.\n\n2)Yes. Will have to check more rigorously once we move to\nnon-coherent buffers.",
+      "parentUuid": "2644b287_27b598d9",
+      "revId": "a76707a4cd2181473710282e8ff34a3bab93b064",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
