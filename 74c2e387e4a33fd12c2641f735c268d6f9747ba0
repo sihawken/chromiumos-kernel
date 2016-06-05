@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "66030ac0_5241f49e",
+        "filename": "sound/soc/qca/ipq4019-mbox.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 457,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2016-06-05T01:34:16Z",
+      "side": 1,
+      "message": "AFAICT, lines 450-457 handle the last buffer and it\u0027s corresponding descriptor.\n\n1) I haven\u0027t worked out the exact math, but a few strategic printf()s should confirm this code can be moved outside (after) the loop. This will make it obvious the last buffer needs some special handling. Can also assign last desc-\u003eNextPtr there and simplify the assignment above.\n\n2) We\u0027ve already set desc-\u003esize to period_bytes. Use \"\u003e\" instead of \"\u003e\u003d\" and only need to assign \"% period_bytes\" case.  (And very much feels like a hack that this is necessary instead of just allocating ndesc worth of period_bytes sized buffers.)\n\n\nBTW, please do NOT make additional code changes to this CL to address this comment - please add another CL with the code changes I\u0027m asking for here.",
+      "range": {
+        "startLine": 450,
+        "startChar": 0,
+        "endLine": 457,
+        "endChar": 3
+      },
+      "revId": "74c2e387e4a33fd12c2641f735c268d6f9747ba0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
