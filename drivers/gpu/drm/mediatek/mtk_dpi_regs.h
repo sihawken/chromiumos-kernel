@@ -225,4 +225,8 @@
 
 #define DPI_H_FRE_CON		0xE0
 #define H_FRE_2N			BIT(25)
+#define DPI_PATTERN    0xf00
+#define DPI_PAT_EN		BIT(0)
+#define DPI_COLORBAR    (0x4 << 4)
+#define DPI_PAT_SEL		(0x7 << 4)
 #endif /* __MTK_DPI_REGS_H */

@@ -20,5 +20,8 @@ mediatek-drm-hdmi-objs := mtk_cec.o \
 			  mtk_hdmi.o \
 			  mtk_hdmi_ddc.o \
 			  mtk_mt8173_hdmi_phy.o
+ifeq ($(CONFIG_DEBUG_FS),y)
+mediatek-drm-hdmi-objs += mtk_hdmi_debugfs.o
+endif
 
 obj-$(CONFIG_DRM_MEDIATEK_HDMI) += mediatek-drm-hdmi.o

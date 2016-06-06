@@ -83,7 +83,7 @@ struct mtk_dpi {
 	u8 power_ctl;
 };
 
-static inline struct mtk_dpi *mtk_dpi_from_encoder(struct drm_encoder *e)
+struct mtk_dpi *mtk_dpi_from_encoder(struct drm_encoder *e)
 {
 	return container_of(e, struct mtk_dpi, encoder);
 }
@@ -125,6 +125,11 @@ static void mtk_dpi_mask(struct mtk_dpi *dpi, u32 offset, u32 val, u32 mask)
 
 	tmp |= (val & mask);
 	writel(tmp, dpi->regs + offset);
+}
+void mtk_dpi_colorbar(struct mtk_dpi *dpi, bool enable)
+{
+	mtk_dpi_mask(dpi, DPI_PATTERN, DPI_COLORBAR, DPI_PAT_SEL);
+	mtk_dpi_mask(dpi, DPI_PATTERN, enable, DPI_PAT_EN);
 }
 
 static void mtk_dpi_sw_reset(struct mtk_dpi *dpi, bool reset)
@@ -423,7 +428,7 @@ err_eng:
 	return ret;
 }
 
-static int mtk_dpi_set_display_mode(struct mtk_dpi *dpi,
+int mtk_dpi_set_display_mode(struct mtk_dpi *dpi,
 				    struct drm_display_mode *mode)
 {
 	struct mtk_dpi_yc_limit limit;
