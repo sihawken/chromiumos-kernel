@@ -228,6 +228,24 @@
       "revId": "17dc56cbd70a92d0fb1c26b996dea9ec0da87151",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fc422bdd_c3bc0ae8",
+        "filename": "drivers/phy/phy-rockchip-emmc.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 178,
+      "author": {
+        "id": 1128374
+      },
+      "writtenOn": "2016-06-06T07:55:48Z",
+      "side": 1,
+      "message": "phyctrl_freqsel influence DLL precision, and only for hs200 + hs400 mode. ie. Host output 400KHZ during ID phase, but phyctrl_freqsel is always 1b\u00270, right?",
+      "parentUuid": "dc51e7a9_598224a9",
+      "revId": "17dc56cbd70a92d0fb1c26b996dea9ec0da87151",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
