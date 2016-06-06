@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "e3052cff_5c315d44",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1153255
+      },
+      "writtenOn": "2016-06-06T12:16:04Z",
+      "side": 1,
+      "message": "Ok. Will do as suggested. Will update for other patches too.",
+      "parentUuid": "2644b287_926f8ceb",
+      "revId": "aeb5a099ad056f3af79b232ca085dbdc5d93a294",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2644b287_4d144592",
         "filename": "sound/soc/qca/ipq4019-pcm-i2s.c",
         "patchSetId": 1
@@ -30,6 +48,24 @@
       "writtenOn": "2016-06-03T18:09:23Z",
       "side": 1,
       "message": "Please confirm I understand the CAPTURE case correctly.\n\nFor playback, we copy data to the buffer, make sure data is visible for DMA, the pass ownership of the descriptor to the device. This sequence seems clear.\n\nFor capture, already owned the descriptor and filled the buffer with recorded audio, flushed CPU caches to make sure CPU sees the new data, and then copied that to user space. Is the intent to hand this buffer immediately back to the device so it can be filled again?",
+      "revId": "aeb5a099ad056f3af79b232ca085dbdc5d93a294",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e3052cff_3c36913e",
+        "filename": "sound/soc/qca/ipq4019-pcm-i2s.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 213,
+      "author": {
+        "id": 1153255
+      },
+      "writtenOn": "2016-06-06T12:16:04Z",
+      "side": 1,
+      "message": "yes correct.  As soon as the data is copied to the user space buffer give it back to the device so this can be filled again.",
+      "parentUuid": "2644b287_4d144592",
       "revId": "aeb5a099ad056f3af79b232ca085dbdc5d93a294",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
