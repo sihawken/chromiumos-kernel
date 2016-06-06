@@ -122,6 +122,24 @@
       "revId": "c228088bcd01731b6eec9c73b5eaa8319c2e7570",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e3052cff_3c6d71ba",
+        "filename": "drivers/phy/phy-rockchip-emmc.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 1128374
+      },
+      "writtenOn": "2016-06-06T08:04:02Z",
+      "side": 1,
+      "message": "My opinion:\n1.Disable DLL\n2.Change, wait for it to be stable\n3.Enable DLL\n4.Wait DLL locked.\nI agree with A/B/C/D, but the question is that no error occurred during ID phase. IMHO, the timing parameter for 400K are tighter than the timing parameters for the higher speed mode???",
+      "parentUuid": "9cd76f7e_7eccd99c",
+      "revId": "c228088bcd01731b6eec9c73b5eaa8319c2e7570",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
