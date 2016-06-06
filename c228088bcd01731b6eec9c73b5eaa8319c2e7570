@@ -140,6 +140,24 @@
       "revId": "c228088bcd01731b6eec9c73b5eaa8319c2e7570",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c3610821_b3f6189a",
+        "filename": "drivers/phy/phy-rockchip-emmc.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2016-06-06T23:50:58Z",
+      "side": 1,
+      "message": "\u003e My opinion:\n \u003e 1.Disable DLL\n \u003e 2.Change, wait for it to be stable\n \u003e 3.Enable DLL\n \u003e 4.Wait DLL locked.\n \u003e I agree with A/B/C/D, but the question is that no error occurred\n \u003e during ID phase. IMHO, the timing parameter for 400K are tighter\n \u003e than the timing parameters for the higher speed mode???\n\nOK, that\u0027s what this patch does now.  It means a bit longer time to go through eMMC enumeration but it does seem like the safest.",
+      "parentUuid": "e3052cff_3c6d71ba",
+      "revId": "c228088bcd01731b6eec9c73b5eaa8319c2e7570",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
