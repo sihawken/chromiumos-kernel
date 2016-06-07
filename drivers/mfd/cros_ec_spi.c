@@ -23,6 +23,9 @@
 #include <linux/slab.h>
 #include <linux/spi/spi.h>
 
+#include <linux/extcon.h>
+#include <linux/phy/phy-rockchip-typec.h>
+
 
 /* The header byte, which follows the preamble */
 #define EC_MSG_HEADER			0xec
@@ -633,6 +636,66 @@ static void cros_ec_spi_dt_probe(struct cros_ec_spi *ec_spi, struct device *dev)
 		ec_spi->end_of_msg_delay = val;
 }
 
+struct extcon_dev *extcon;
+static const unsigned int extcon_cable[] = {
+	EXTCON_USB,
+	EXTCON_NONE,
+};
+
+static ssize_t event_show(struct device *kdev, struct device_attribute *attr,
+			  char *buf)
+{
+	return snprintf(buf, PAGE_SIZE, "plugged, ori, dfp, pin_map\n");
+}
+
+static ssize_t event_store(struct device *kdev,
+			 struct device_attribute *attr,
+			 const char *buf, size_t count)
+{
+	int plugged, orientation, data_role,
+	    pin_assignment_def, ret;
+	char *token, *sptr;
+	int state;
+	char mem[50];
+
+	strcpy(mem, buf);
+	//	return -EFAULT;
+	sptr = mem;
+
+	token = strsep(&sptr, ",");
+	ret = kstrtou32(token, 0, &plugged);
+	if (ret)
+		return ret;
+
+	token = strsep(&sptr, ",");
+	ret = kstrtou32(token, 0, &orientation);
+	if (ret)
+		return ret;
+
+	token = strsep(&sptr, ",");
+	ret = kstrtou32(token, 0, &data_role);
+	if (ret)
+		return ret;
+
+	token = strsep(&sptr, ",");
+	ret = kstrtou32(token, 0, &pin_assignment_def);
+	if (ret)
+		return ret;
+
+	printk("ori = %d, dfp = %d, pin_map = %x \n",
+		orientation, data_role, pin_assignment_def);
+
+	state = SET_FLIP(orientation)
+		| SET_DFP(data_role)
+		| SET_PLUGGED(plugged)
+		| SET_PIN_MAP(pin_assignment_def);
+
+	extcon_set_state(extcon, state);
+
+	return count;
+}
+static DEVICE_ATTR(event_test,  S_IRUGO | S_IWUSR, event_show, event_store);
+
 static int cros_ec_spi_probe(struct spi_device *spi)
 {
 	struct device *dev = &spi->dev;
@@ -675,6 +738,20 @@ static int cros_ec_spi_probe(struct spi_device *spi)
 		dev_err(dev, "cannot register EC\n");
 		return err;
 	}
+
+	extcon = devm_extcon_dev_allocate(dev, extcon_cable);
+	if (IS_ERR(extcon)) {
+		printk("%s allocat extcon failed\n",__func__);
+		return PTR_ERR(extcon);
+	}
+
+	err = devm_extcon_dev_register(dev, extcon);
+	if (err) {
+		printk( "failed to register extcon: %d\n", err);
+		return err;
+	}
+
+	err = sysfs_create_file(&dev->kobj, &dev_attr_event_test.attr);
 
 	device_init_wakeup(&spi->dev, true);
 
