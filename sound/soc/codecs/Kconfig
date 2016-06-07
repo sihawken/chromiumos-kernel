@@ -460,7 +460,7 @@ config SND_SOC_DMIC
 	tristate
 
 config SND_SOC_HDMI_CODEC
-	tristate
+	tristate "hdmi codec"
 	select SND_PCM_ELD
 	select SND_PCM_IEC958
 	select HDMI
