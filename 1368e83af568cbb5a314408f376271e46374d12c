@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "038b20a4_602fec76",
+        "filename": "drivers/power/cros_usbpd-charger.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 933,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2016-06-08T19:44:50Z",
+      "side": 1,
+      "message": "Other entries in this structure don\u0027t use tabs.\n\nIs id_table really needed in this case ? Or is the problem you are trying to solve that MODULE_ALIAS should start with \"platform:\" and not with \"power_supply:\" ?",
+      "revId": "1368e83af568cbb5a314408f376271e46374d12c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
