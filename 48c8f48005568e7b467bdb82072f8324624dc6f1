@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "038b20a4_23408e9c",
+        "filename": "drivers/usb/core/hub.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1058,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2016-06-08T20:47:48Z",
+      "side": 1,
+      "message": "I believe this is only declared later.",
+      "range": {
+        "startLine": 1058,
+        "startChar": 24,
+        "endLine": 1058,
+        "endChar": 35
+      },
+      "revId": "48c8f48005568e7b467bdb82072f8324624dc6f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
