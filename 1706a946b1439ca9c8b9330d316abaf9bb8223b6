@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4f0b7c18_ecdf53df",
+        "filename": "net/wireless-4.2/nl80211.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 12791,
+      "author": {
+        "id": 1124994
+      },
+      "writtenOn": "2016-06-09T17:09:04Z",
+      "side": 1,
+      "message": "nl80211_get_mpath uses NL80211_CMD_NEW_STATION message to multicast mpath. It would be good to change it to  NL80211_CMD_NEW_MPATH so that the multicast receivers dont get confused.",
+      "revId": "1706a946b1439ca9c8b9330d316abaf9bb8223b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
