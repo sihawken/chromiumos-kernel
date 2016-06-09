@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4f0b7c18_ec5cf305",
+        "filename": "drivers/pwm/pwm-cros-ec.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 229,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2016-06-09T17:48:20Z",
+      "side": 1,
+      "message": "most likely won\u0027t load as a module until you name it properly to match the .ko file: pwm-cros-ec.",
+      "revId": "9e8fabb50150607c45fa31424c20aad5f9254a80",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4f0b7c18_eca3d313",
+        "filename": "drivers/pwm/pwm-cros-ec.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 235,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2016-06-09T17:48:20Z",
+      "side": 1,
+      "message": "Needed? It won\u0027t be loaded outside the the device tree.\nIf it was, I found out I needed to add an .id_table in the platform_driver structure.",
+      "revId": "9e8fabb50150607c45fa31424c20aad5f9254a80",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
