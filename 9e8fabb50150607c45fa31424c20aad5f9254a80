@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "4f0b7c18_e761ac25",
+        "filename": "drivers/pwm/pwm-cros-ec.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 229,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2016-06-09T18:39:28Z",
+      "side": 1,
+      "message": "Isn\u0027t that what the MODULE_ALIAS() (for platform devices) and MODULE_DEVICE_TABLE() (for OF-based devices) are for? I don\u0027t really want to do the backwards naming for the driver name if I can avoid it. Everything else in this driver (including the DT binding) put the \u0027cros-ec\u0027 first.\n\nIn any case, it loads just fine for me as a module eventually (I tested):\n\n# lsmod\nModule                  Size  Used by\npwm_cros_ec            16384  1 \n...\n\n\n(NB: it doesn\u0027t actually seem to bring up UI properly as a module though, even though the driver and  load just fine; possibly some ordering issues in the other WIP graphics code for rk3399 (since the panel driver initializes much later this way), but this goes back to Doug\u0027s comment on the \u0027CHROMIUM: config\u0027 patch; we want graphics\u0027 dependencies to be built in.)",
+      "parentUuid": "4f0b7c18_ec5cf305",
+      "revId": "9e8fabb50150607c45fa31424c20aad5f9254a80",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4f0b7c18_eca3d313",
         "filename": "drivers/pwm/pwm-cros-ec.c",
         "patchSetId": 7
@@ -30,6 +48,24 @@
       "writtenOn": "2016-06-09T17:48:20Z",
       "side": 1,
       "message": "Needed? It won\u0027t be loaded outside the the device tree.\nIf it was, I found out I needed to add an .id_table in the platform_driver structure.",
+      "revId": "9e8fabb50150607c45fa31424c20aad5f9254a80",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4f0b7c18_e7df6cdf",
+        "filename": "drivers/pwm/pwm-cros-ec.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 235,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2016-06-09T18:39:28Z",
+      "side": 1,
+      "message": "Needed? Not really. But it\u0027s there in case we want to use this as a regular platform driver. Don\u0027t you just need to match the name? e.g.:\n\nstruct platform_device mypwm \u003d {\n    .name \u003d \"cros-ec-pwm\",\n};\n\nDid you test this, or are you just guessing that you need .id_table?",
+      "parentUuid": "4f0b7c18_eca3d313",
       "revId": "9e8fabb50150607c45fa31424c20aad5f9254a80",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
