@@ -54,6 +54,23 @@
 	/delete-node/p3_3_v_dig;
 };
 
+&cluster0_opp {
+       /delete-node/opp04;
+       /delete-node/opp05;
+};
+&ppvar_bigcpu {
+       regulator-microvolt-offset = <200000>;
+};
+&ppvar_centerlogic {
+       regulator-microvolt-offset = <200000>;
+};
+&ppvar_gpu {
+       regulator-microvolt-offset = <200000>;
+};
+&ppvar_litcpu {
+       regulator-microvolt-offset = <200000>;
+};
+
 /* Most rev-0s won't work so well with UHS.  Disable */
 &sdmmc {
 	/delete-property/sd-uhs-sdr12;
