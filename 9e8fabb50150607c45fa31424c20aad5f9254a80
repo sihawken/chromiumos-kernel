@@ -69,6 +69,24 @@
       "revId": "9e8fabb50150607c45fa31424c20aad5f9254a80",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4f0b7c18_e7ebece4",
+        "filename": "drivers/pwm/pwm-cros-ec.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 235,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2016-06-09T19:19:13Z",
+      "side": 1,
+      "message": "BTW, if you need more examples for this, look at pwm-samsung, and how it\u0027s instantiated in arch/arm/plat-samsung/devs.c. Looks just about identical -- the driver file name is pwm-samsung.c, but the driver name is \"samsung-pwm\", with a MODULE_ALIAS(\"platform:samsung-pwm\") and no .id_table.",
+      "parentUuid": "4f0b7c18_e7df6cdf",
+      "revId": "9e8fabb50150607c45fa31424c20aad5f9254a80",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
