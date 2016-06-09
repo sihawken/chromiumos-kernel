@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4f0b7c18_ed7bcda6",
+        "filename": "drivers/video/tegra/nvmap/nvmap_dmabuf.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2016-06-09T22:54:30Z",
+      "side": 1,
+      "message": "isn\u0027t this getting and leaking tons of references on the incoming FD?",
+      "revId": "c784f0b53b2cedea97676b00e8a34cdc3aa733d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4f0b7c18_2d65459b",
+        "filename": "drivers/video/tegra/nvmap/nvmap_handle.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 624,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2016-06-09T22:54:30Z",
+      "side": 1,
+      "message": "where is the corresponding dma_buf_unmap_attachment?",
+      "revId": "c784f0b53b2cedea97676b00e8a34cdc3aa733d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4f0b7c18_7f2880e5",
+        "filename": "drivers/video/tegra/nvmap/nvmap_handle.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 1232,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2016-06-09T22:54:30Z",
+      "side": 1,
+      "message": "this return leaks a reference to dmabuf",
+      "revId": "c784f0b53b2cedea97676b00e8a34cdc3aa733d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
