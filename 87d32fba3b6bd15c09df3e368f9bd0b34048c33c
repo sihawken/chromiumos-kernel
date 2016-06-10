@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2f800813_072096a4",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2016-06-10T23:40:59Z",
+      "side": 1,
+      "message": "can we also make sure that the firmware finds its way to the linux-firmware project?",
+      "revId": "87d32fba3b6bd15c09df3e368f9bd0b34048c33c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2f800813_e75622e1",
+        "filename": "drivers/gpu/drm/rockchip/cdn-dp-core.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2016-06-10T23:40:59Z",
+      "side": 1,
+      "message": "should we even allow the driver to run if the fw isn\u0027t loaded? It seems to me like we should error out early on",
+      "revId": "87d32fba3b6bd15c09df3e368f9bd0b34048c33c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2f800813_c7b03e5c",
+        "filename": "drivers/gpu/drm/rockchip/cdn-dp-core.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2016-06-10T23:40:59Z",
+      "side": 1,
+      "message": "so what happens if you have display, and get_modes is called? It seems like this would break display.\n\nTo fix this, I would move this training at hotplug detect, instead of doing it on every get_modes.",
+      "revId": "87d32fba3b6bd15c09df3e368f9bd0b34048c33c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
