@@ -16,6 +16,24 @@
       "revId": "88fd6cc0d6117054ede73cedf85e6029c00e1f80",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4f0b7c18_bf1e1801",
+        "filename": "drivers/gpu/drm/panel/panel-simple.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1095,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2016-06-10T00:11:36Z",
+      "side": 1,
+      "message": "Thanks.  We\u0027ll need to post a fixup patch.",
+      "parentUuid": "4f0b7c18_9f34748d",
+      "revId": "88fd6cc0d6117054ede73cedf85e6029c00e1f80",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
