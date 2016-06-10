@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4f21bce1_2e93d3c9",
+        "filename": "include/linux/suspend.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 292,
+      "author": {
+        "id": 1001880
+      },
+      "writtenOn": "2016-06-10T21:50:01Z",
+      "side": 1,
+      "message": "We could do CONFIG_GENERIC_CLOCKEVENTS_BUILD \u0026 CONFIG_SUSPEND\n\nAlso, how common is it to not build with CONFIG_GENERIC_CLOCKEVENTS_BUILD? Should we try to handle this in another way, such as return ops-\u003eenter_freeze(data)?",
+      "revId": "3e953973a9f8c3da32e9cc586ca1dac057e3fb28",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
