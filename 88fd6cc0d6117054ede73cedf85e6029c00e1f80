@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4f0b7c18_9f34748d",
+        "filename": "drivers/gpu/drm/panel/panel-simple.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1095,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2016-06-10T00:10:43Z",
+      "side": 1,
+      "message": "these are physical, not pixel, dimensions",
+      "revId": "88fd6cc0d6117054ede73cedf85e6029c00e1f80",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
