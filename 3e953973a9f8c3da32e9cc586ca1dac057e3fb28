@@ -16,6 +16,24 @@
       "revId": "3e953973a9f8c3da32e9cc586ca1dac057e3fb28",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4f21bce1_4e79e768",
+        "filename": "include/linux/suspend.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 292,
+      "author": {
+        "id": 1001880
+      },
+      "writtenOn": "2016-06-10T21:51:45Z",
+      "side": 1,
+      "message": "We would have to put the actual code in a CONFIG_SUSPEND block to do the first part of course.",
+      "parentUuid": "4f21bce1_2e93d3c9",
+      "revId": "3e953973a9f8c3da32e9cc586ca1dac057e3fb28",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
