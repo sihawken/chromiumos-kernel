@@ -34,6 +34,24 @@
       "revId": "3e953973a9f8c3da32e9cc586ca1dac057e3fb28",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4f21bce1_b190c208",
+        "filename": "include/linux/suspend.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 292,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2016-06-10T22:35:32Z",
+      "side": 1,
+      "message": "Your call if you want to handle it differently. Let me know what you prefer; I don\u0027t really care as long as it gets fixed.\n\nAs for how common it is, I saw the failure with a large number of standard configurations (around 15-20 of the ~120 configurations for which I run a test build), which suggests that it is quite common.",
+      "parentUuid": "4f21bce1_4e79e768",
+      "revId": "3e953973a9f8c3da32e9cc586ca1dac057e3fb28",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
