@@ -16,6 +16,24 @@
       "revId": "1368e83af568cbb5a314408f376271e46374d12c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0f034492_867f0ac6",
+        "filename": "drivers/power/cros_usbpd-charger.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 933,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2016-06-11T00:14:36Z",
+      "side": 1,
+      "message": "\u003e Other entries in this structure don\u0027t use tabs.\n \u003e \n \u003e Is id_table really needed in this case ? Or is the problem you are\n \u003e trying to solve that MODULE_ALIAS should start with \"platform:\" and\n \u003e not with \"power_supply:\" ?\n\nI first tried using MODULE_ALIAS(platform:, but that would not help. The alias would show in /lib/modules/..., but looking at platform_match(), it looks like the driver names needs to match for having a hit.",
+      "parentUuid": "038b20a4_602fec76",
+      "revId": "1368e83af568cbb5a314408f376271e46374d12c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
