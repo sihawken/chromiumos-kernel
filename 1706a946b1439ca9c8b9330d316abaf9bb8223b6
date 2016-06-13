@@ -34,6 +34,24 @@
       "revId": "1706a946b1439ca9c8b9330d316abaf9bb8223b6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "748739d2_c185626d",
+        "filename": "net/wireless-4.2/nl80211.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 12791,
+      "author": {
+        "id": 1124994
+      },
+      "writtenOn": "2016-06-13T22:52:17Z",
+      "side": 1,
+      "message": "you are right.May be I was looking at the wrong version on the stack.",
+      "parentUuid": "748739d2_e132e6ec",
+      "revId": "1706a946b1439ca9c8b9330d316abaf9bb8223b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
