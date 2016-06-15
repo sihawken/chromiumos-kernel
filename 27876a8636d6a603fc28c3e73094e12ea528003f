@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "54b8753d_30156841",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_drv.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2016-06-15T06:53:55Z",
+      "side": 1,
+      "message": "djkurtz\u0027s comment from original line 166 could be also used here.",
+      "revId": "27876a8636d6a603fc28c3e73094e12ea528003f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "54b8753d_1035c4cb",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_drv.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2016-06-15T06:53:55Z",
+      "side": 1,
+      "message": "Is this necessary, considering that we\u0027re calling rockchip_drm_dma_attach_device() at the bottom, which will call dma_set_coherent_mask() and dma_set_max_seg_size() anyway?",
+      "range": {
+        "startLine": 157,
+        "startChar": 0,
+        "endLine": 163,
+        "endChar": 45
+      },
+      "revId": "27876a8636d6a603fc28c3e73094e12ea528003f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "54b8753d_502aac70",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_drv.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 173,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2016-06-15T06:53:55Z",
+      "side": 1,
+      "message": "Hmm, the comment of this function says that iommu driver should be calling this in its domain_alloc callback.",
+      "range": {
+        "startLine": 169,
+        "startChar": 0,
+        "endLine": 173,
+        "endChar": 2
+      },
+      "revId": "27876a8636d6a603fc28c3e73094e12ea528003f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
