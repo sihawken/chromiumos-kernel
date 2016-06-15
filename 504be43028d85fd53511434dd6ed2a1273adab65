@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3406a1d0_ab7461ec",
+        "filename": "drivers/video/tegra/host/nvhost_memmgr.c",
+        "patchSetId": 16
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2016-06-15T22:14:00Z",
+      "side": 1,
+      "message": "why add the case explicitly if it\u0027s already handled by the default: label?",
+      "revId": "504be43028d85fd53511434dd6ed2a1273adab65",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
