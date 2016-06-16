@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "54b8753d_73b37ab0",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_drv.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1111429
+      },
+      "writtenOn": "2016-06-16T02:07:48Z",
+      "side": 1,
+      "message": "This has moved to iommu driver in the latest patch.\nOne question is that do we actually need the \"iommu_get_dma_cookie()\" as Tomasz commented in upstream.\n\nI remember that it\u0027s for RK3288, I\u0027ll double check that.",
+      "parentUuid": "3406a1d0_0c7ac3d6",
+      "revId": "2f242cde692e962496809be0fe5cd45e8b768a14",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3406a1d0_ec7e6fc8",
         "filename": "drivers/gpu/drm/rockchip/rockchip_drm_drv.c",
         "patchSetId": 2
@@ -30,6 +48,24 @@
       "writtenOn": "2016-06-16T01:46:06Z",
       "side": 1,
       "message": "same for this I think",
+      "revId": "2f242cde692e962496809be0fe5cd45e8b768a14",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "54b8753d_53b0f6a1",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_drv.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1111429
+      },
+      "writtenOn": "2016-06-16T02:07:48Z",
+      "side": 1,
+      "message": "This is move to rockchip-iommu.c too.",
+      "parentUuid": "3406a1d0_ec7e6fc8",
       "revId": "2f242cde692e962496809be0fe5cd45e8b768a14",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
