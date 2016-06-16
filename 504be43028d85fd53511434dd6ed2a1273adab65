@@ -16,6 +16,24 @@
       "revId": "504be43028d85fd53511434dd6ed2a1273adab65",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "54b8753d_d3aa263b",
+        "filename": "drivers/video/tegra/host/nvhost_memmgr.c",
+        "patchSetId": 16
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1128402
+      },
+      "writtenOn": "2016-06-16T01:49:03Z",
+      "side": 1,
+      "message": "Because we do have the invalid case happen, so I added this case explicitly. Probably I should add a comment \"Fall through\"?",
+      "parentUuid": "3406a1d0_ab7461ec",
+      "revId": "504be43028d85fd53511434dd6ed2a1273adab65",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
