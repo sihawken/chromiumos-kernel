@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "09534428_c626a25f",
+        "filename": "drivers/gpu/drm/i915/intel_display.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 13735,
+      "author": {
+        "id": 1120930
+      },
+      "writtenOn": "2016-06-16T22:04:03Z",
+      "side": 1,
+      "message": "Is this CL still relevant considering the newer https://chromium-review.googlesource.com/#/c/346001/9/drivers/gpu/drm/i915/intel_display.c@13836 ? If not please abandon it to reduce Gerrit confusion, thanks.",
+      "revId": "d735b6cb202098237a7d334ef39e34bdb8d33c5d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
