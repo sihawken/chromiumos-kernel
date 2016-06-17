@@ -1235,6 +1235,13 @@ nouveau_gem_pushbuf_queue_kthread_fn(void *data)
 		if (unlikely(!pb_data))
 			break;
 
+		ret = pm_runtime_get_sync(dev);
+		if (unlikely(ret < 0 && ret != -EACCES)) {
+			NV_ERROR(chan->drm, "failed to get device %d\n", ret);
+			cond_resched();
+			continue;
+		}
+
 		fence = pb_data->input_fence;
 		if (fence) {
 			int i;
@@ -1247,13 +1254,6 @@ nouveau_gem_pushbuf_queue_kthread_fn(void *data)
 						 fence->name, fence,
 						 nvxx_client(chan)->name);
 			}
-		}
-
-		ret = pm_runtime_get_sync(dev);
-		if (unlikely(ret < 0 && ret != -EACCES)) {
-			NV_ERROR(chan->drm, "failed to get device %d\n", ret);
-			cond_resched();
-			continue;
 		}
 
 		ret = nouveau_gem_do_pushbuf(pb_data);
