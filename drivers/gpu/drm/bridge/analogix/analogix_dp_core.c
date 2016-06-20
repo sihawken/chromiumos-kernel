@@ -1020,9 +1020,29 @@ analogix_dp_best_encoder(struct drm_connector *connector)
 	return dp->encoder;
 }
 
+static enum drm_mode_status
+analogix_dp_mode_valid(struct drm_connector *connector,
+		       struct drm_display_mode *mode)
+{
+	// TODO: Use a device tree property to figure out which mode is
+	// best if there are two alternate modes with the same resolution and
+	// different pixel clocks?  ...or we could somehow ask common clock?
+
+	// HACK: This will avoid the builtin rate on gru
+	if (mode->clock == 147000)
+		return MODE_BAD;
+
+	// HACK: This will avoid the builtin rate on kevin
+	if (mode->clock == 252750)
+		return MODE_BAD;
+
+	return MODE_OK;
+}
+
 static const struct drm_connector_helper_funcs analogix_dp_connector_helper_funcs = {
 	.get_modes = analogix_dp_get_modes,
 	.best_encoder = analogix_dp_best_encoder,
+	.mode_valid = analogix_dp_mode_valid,
 };
 
 enum drm_connector_status
