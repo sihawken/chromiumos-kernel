@@ -24,6 +24,11 @@
  */
 struct rk_context {
 	bool is_powered;
+	unsigned int delay_ms;
+
+	struct delayed_work work;
+	struct kbase_device *kbdev;
+	struct workqueue_struct *power_off_wq;
 };
 
 #endif				/* _MALI_KBASE_RK_H_ */

@@ -11,37 +11,11 @@
 #include <mali_kbase_defs.h>
 #include <mali_kbase_config.h>
 
+#include <linux/of.h>
 #include <linux/pm_runtime.h>
 #include <linux/suspend.h>
 
 #include "mali_kbase_rk.h"
-
-static int kbase_platform_rk_init(struct kbase_device *kbdev)
-{
-	struct rk_context *platform;
-
-	platform = kzalloc(sizeof(*platform), GFP_KERNEL);
-	if (!platform)
-		return -ENOMEM;
-
-	platform->is_powered = false;
-
-	kbdev->platform_context = platform;
-
-	return 0;
-}
-
-static void kbase_platform_rk_term(struct kbase_device *kbdev)
-{
-	struct rk_context *platform = kbdev->platform_context;
-
-	kfree(platform);
-}
-
-struct kbase_platform_funcs_conf platform_funcs = {
-	.platform_init_func = &kbase_platform_rk_init,
-	.platform_term_func = &kbase_platform_rk_term,
-};
 
 /* TODO */
 static int rk_pm_callback_runtime_on(struct kbase_device *kbdev)
@@ -108,6 +82,76 @@ static void rk_pm_disable_clk(struct kbase_device *kbdev)
 		clk_disable(kbdev->clock);
 }
 
+static void rk_pm_power_off_delay_work(struct work_struct *work)
+{
+	struct rk_context *platform =
+		container_of(to_delayed_work(work), struct rk_context, work);
+	struct kbase_device *kbdev = platform->kbdev;
+
+	if (!platform->is_powered) {
+		dev_dbg(kbdev->dev, "mali_dev is already powered off.");
+		return;
+	}
+
+	pm_runtime_mark_last_busy(kbdev->dev);
+	pm_runtime_put_autosuspend(kbdev->dev);
+
+	rk_pm_disable_regulator(kbdev);
+
+	platform->is_powered = false;
+	KBASE_TIMELINE_GPU_POWER(kbdev, 0);
+}
+
+static int kbase_platform_rk_init(struct kbase_device *kbdev)
+{
+	struct rk_context *platform;
+
+	platform = kzalloc(sizeof(*platform), GFP_KERNEL);
+	if (!platform)
+		return -ENOMEM;
+
+	platform->is_powered = false;
+
+	platform->kbdev = kbdev;
+
+	platform->delay_ms = 200;
+	if (of_property_read_u32(kbdev->dev->of_node, "power-off-delay-ms",
+				 &platform->delay_ms))
+		dev_dbg(kbdev->dev, "power-off-delay-ms not available.");
+
+	platform->power_off_wq = create_freezable_workqueue("gpu_power_off_wq");
+	if (!platform->power_off_wq) {
+		dev_err(kbdev->dev, "couldn't create workqueue");
+		return -ENOMEM;
+	}
+	INIT_DEFERRABLE_WORK(&platform->work, rk_pm_power_off_delay_work);
+
+	kbdev->platform_context = platform;
+	pm_runtime_enable(kbdev->dev);
+
+	return 0;
+}
+
+static void kbase_platform_rk_term(struct kbase_device *kbdev)
+{
+	struct rk_context *platform = kbdev->platform_context;
+
+	pm_runtime_disable(kbdev->dev);
+	kbdev->platform_context = NULL;
+
+	if (platform) {
+		destroy_workqueue(platform->power_off_wq);
+		platform->is_powered = false;
+		platform->kbdev = NULL;
+		kfree(platform);
+	}
+}
+
+struct kbase_platform_funcs_conf platform_funcs = {
+	.platform_init_func = &kbase_platform_rk_init,
+	.platform_term_func = &kbase_platform_rk_term,
+};
+
 static int rk_pm_callback_power_on(struct kbase_device *kbdev)
 {
 	int ret = 1; /* Assume GPU has been powered off */
@@ -115,6 +159,17 @@ static int rk_pm_callback_power_on(struct kbase_device *kbdev)
 	struct rk_context *platform;
 
 	platform = kbdev->platform_context;
+
+	cancel_delayed_work_sync(&platform->work);
+
+	err = rk_pm_enable_clk(kbdev); /* clk is not relative to pd */
+	if (err) {
+		dev_err(kbdev->dev, "failed to enable clk: %d\n", err);
+		pm_runtime_put_sync(kbdev->dev);
+		rk_pm_disable_clk(kbdev);
+		return err;
+	}
+
 	if (platform->is_powered) {
 		dev_dbg(kbdev->dev, "mali_device is already powered\n");
 		return 0;
@@ -144,14 +199,6 @@ static int rk_pm_callback_power_on(struct kbase_device *kbdev)
 		ret = 0;
 	}
 
-	err = rk_pm_enable_clk(kbdev); /* clk is not relative to pd */
-	if (err) {
-		dev_err(kbdev->dev, "failed to enable clk: %d\n", err);
-		pm_runtime_put_sync(kbdev->dev);
-		rk_pm_disable_clk(kbdev);
-		return err;
-	}
-
 	platform->is_powered = true;
 	KBASE_TIMELINE_GPU_POWER(kbdev, 1);
 
@@ -162,38 +209,21 @@ static void rk_pm_callback_power_off(struct kbase_device *kbdev)
 {
 	struct rk_context *platform = kbdev->platform_context;
 
-	if (!platform->is_powered) {
-		dev_dbg(kbdev->dev, "mali_dev is already powered off\n");
-		return;
-	}
-
 	dev_dbg(kbdev->dev, "powering off\n");
-
-	platform->is_powered = false;
-	KBASE_TIMELINE_GPU_POWER(kbdev, 0);
 
 	rk_pm_disable_clk(kbdev);
 
-	pm_runtime_mark_last_busy(kbdev->dev);
-	pm_runtime_put_autosuspend(kbdev->dev);
-
-	rk_pm_disable_regulator(kbdev);
+	queue_delayed_work(platform->power_off_wq, &platform->work,
+			   msecs_to_jiffies(platform->delay_ms));
 }
 
 int rk_kbase_device_runtime_init(struct kbase_device *kbdev)
 {
-	pm_runtime_set_autosuspend_delay(kbdev->dev, 200);
-	pm_runtime_use_autosuspend(kbdev->dev);
-
-	/* no need to call pm_runtime_set_active here. */
-	pm_runtime_enable(kbdev->dev);
-
 	return 0;
 }
 
 void rk_kbase_device_runtime_disable(struct kbase_device *kbdev)
 {
-	pm_runtime_disable(kbdev->dev);
 }
 
 static void rk_pm_suspend_callback(struct kbase_device *kbdev)
