@@ -22,6 +22,30 @@
       "revId": "e83a51fe2d4231377c12cb09577928d76ace417f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a9f878fb_fb8e2f3e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1121105
+      },
+      "writtenOn": "2016-06-21T00:41:08Z",
+      "side": 1,
+      "message": "Sorry, I don\u0027t quite understand it. \nTh clocksource patches are exist in next kernel, then it\u0027s not in linus branch yet.\nSo  \" cherry puicked from commit .... \" should be used for the exist patches in linus branch, right?",
+      "parentUuid": "a97a3831_5acb0956",
+      "range": {
+        "startLine": 25,
+        "startChar": 1,
+        "endLine": 25,
+        "endChar": 67
+      },
+      "revId": "e83a51fe2d4231377c12cb09577928d76ace417f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
