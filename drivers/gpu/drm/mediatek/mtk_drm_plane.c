@@ -72,6 +72,8 @@ static void mtk_plane_enable(struct mtk_drm_plane *mtk_plane, bool enable,
 	state->pending.height = dest->y2 - dest->y1;
 	wmb(); /* Make sure the above parameters are set before update */
 	state->pending.dirty = true;
+
+	mtk_crtc_plane_config(mtk_plane, state);
 }
 
 static void mtk_plane_reset(struct drm_plane *plane)
@@ -153,7 +155,7 @@ static int mtk_plane_atomic_check(struct drm_plane *plane,
 	if (!fb)
 		return 0;
 
-	if (!mtk_fb_get_gem_obj(fb)) {
+	if (!to_mtk_fb(fb)) {
 		DRM_DEBUG_KMS("buffer is null\n");
 		return -EFAULT;
 	}
@@ -180,7 +182,7 @@ static void mtk_plane_atomic_update(struct drm_plane *plane,
 {
 	struct mtk_plane_state *state = to_mtk_plane_state(plane->state);
 	struct drm_crtc *crtc = state->base.crtc;
-	struct drm_gem_object *gem;
+	struct mtk_drm_fb *mtk_fb;
 	struct mtk_drm_gem_obj *mtk_gem;
 	struct mtk_drm_plane *mtk_plane = to_mtk_plane(plane);
 	struct drm_rect dest = {
@@ -198,8 +200,8 @@ static void mtk_plane_atomic_update(struct drm_plane *plane,
 	clip.y2 = state->base.crtc->state->mode.vdisplay;
 	drm_rect_intersect(&dest, &clip);
 
-	gem = mtk_fb_get_gem_obj(state->base.fb);
-	mtk_gem = to_mtk_gem_obj(gem);
+	mtk_fb = to_mtk_fb(state->base.fb);
+	mtk_gem = to_mtk_gem_obj(mtk_fb->gem_obj);
 	mtk_plane_enable(mtk_plane, true, mtk_gem->dma_addr, &dest);
 }
 
