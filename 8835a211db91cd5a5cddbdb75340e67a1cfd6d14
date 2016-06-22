@@ -46,6 +46,30 @@
       "revId": "8835a211db91cd5a5cddbdb75340e67a1cfd6d14",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ae923e64_4b8e2540",
+        "filename": "drivers/powercap/intel_rapl.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 971,
+      "author": {
+        "id": 1148694
+      },
+      "writtenOn": "2016-06-22T19:47:30Z",
+      "side": 1,
+      "message": "\u003e I think it was an error which was fixed in the next patch\n \u003e 323ee64aa175a67fbb \"powercap/rapl: track lead cpu per package\"\n\nWill be cherry-picking this patch 323ee64aa175a67fbb \"powercap/rapl: track lead cpu per package\" in next patchset.",
+      "parentUuid": "0ec6ea30_281d1768",
+      "range": {
+        "startLine": 970,
+        "startChar": 0,
+        "endLine": 971,
+        "endChar": 9
+      },
+      "revId": "8835a211db91cd5a5cddbdb75340e67a1cfd6d14",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
