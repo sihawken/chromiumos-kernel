@@ -34,6 +34,24 @@
       "revId": "61e38d795912f54b76f563ae739cabb7ca97b39f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "43a43dba_d310064c",
+        "filename": "drivers/net/wireless-4.2/ath/ath10k/mac.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 4078,
+      "author": {
+        "id": 1124994
+      },
+      "writtenOn": "2016-06-23T22:04:59Z",
+      "side": 1,
+      "message": "ok. makes sense.",
+      "parentUuid": "6e68469f_d917d3ef",
+      "revId": "61e38d795912f54b76f563ae739cabb7ca97b39f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
