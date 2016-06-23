@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6e68469f_798327b3",
+        "filename": "drivers/input/touchscreen/elants_i2c.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 766,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2016-06-23T03:51:33Z",
+      "side": 1,
+      "message": "What happens now when we return an error from the calibrate step?\n\nWill userspace retry the firmware update?",
+      "range": {
+        "startLine": 766,
+        "startChar": 0,
+        "endLine": 766,
+        "endChar": 35
+      },
+      "revId": "b1cf0fe9f8d9e6c3bf2e2bf1c0ed5f871decb20f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
