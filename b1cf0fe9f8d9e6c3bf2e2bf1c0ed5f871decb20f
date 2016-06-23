@@ -46,6 +46,30 @@
       "revId": "b1cf0fe9f8d9e6c3bf2e2bf1c0ed5f871decb20f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "23df49f4_afcb5953",
+        "filename": "drivers/input/touchscreen/elants_i2c.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 766,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2016-06-23T15:42:24Z",
+      "side": 1,
+      "message": "The bigger question is why calibration fails here.\n\nI do not believe that failing firmware upgrade is the right thing to do here. What would userspace do after getting error? The firmware values would match already, won\u0027t it simply skip the update process?",
+      "parentUuid": "6e68469f_9939dbec",
+      "range": {
+        "startLine": 766,
+        "startChar": 0,
+        "endLine": 766,
+        "endChar": 35
+      },
+      "revId": "b1cf0fe9f8d9e6c3bf2e2bf1c0ed5f871decb20f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
