@@ -22,6 +22,30 @@
       "revId": "b1cf0fe9f8d9e6c3bf2e2bf1c0ed5f871decb20f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6e68469f_9939dbec",
+        "filename": "drivers/input/touchscreen/elants_i2c.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 766,
+      "author": {
+        "id": 1155164
+      },
+      "writtenOn": "2016-06-23T04:32:44Z",
+      "side": 1,
+      "message": "Userspace will retry the firmware update.\n(https://chromium-review.googlesource.com/#/c/312356/)",
+      "parentUuid": "6e68469f_798327b3",
+      "range": {
+        "startLine": 766,
+        "startChar": 0,
+        "endLine": 766,
+        "endChar": 35
+      },
+      "revId": "b1cf0fe9f8d9e6c3bf2e2bf1c0ed5f871decb20f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
