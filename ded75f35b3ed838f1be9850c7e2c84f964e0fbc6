@@ -34,6 +34,23 @@
       "revId": "ded75f35b3ed838f1be9850c7e2c84f964e0fbc6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6e68469f_19630bcb",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2016-06-23T07:21:50Z",
+      "side": 1,
+      "message": "No space in front.\n\nBUG\u003dchrome-os-partner:54576",
+      "revId": "ded75f35b3ed838f1be9850c7e2c84f964e0fbc6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
