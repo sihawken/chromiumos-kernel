@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ee219686_c899afe5",
+        "filename": "drivers/net/wireless-4.2/ath/ath10k/mac.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 4078,
+      "author": {
+        "id": 1124994
+      },
+      "writtenOn": "2016-06-23T04:16:52Z",
+      "side": 1,
+      "message": "Looks like the the txq is unconditionally added to thelist bypassing the check ath10k_mac_tx_can_push call and moved at the time of pushing the frames in tx_push_pending  .\nCan you exaplain why this is needed ?\n\nLooks like all the 3 changes have addressed the issue.\nCan you explain why and how these changes are fixing the issue ?",
+      "revId": "61e38d795912f54b76f563ae739cabb7ca97b39f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
