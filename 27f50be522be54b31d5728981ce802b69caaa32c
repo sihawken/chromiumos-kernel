@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "637f814d_a4966cba",
+        "filename": "drivers/iio/common/cros_ec_sensors/cros_ec_activity.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 287,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2016-06-24T21:29:51Z",
+      "side": 1,
+      "message": "Please explain.",
+      "revId": "27f50be522be54b31d5728981ce802b69caaa32c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "637f814d_845328f5",
+        "filename": "drivers/iio/common/cros_ec_sensors/cros_ec_light_prox.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 280,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2016-06-24T21:29:51Z",
+      "side": 1,
+      "message": "Please explain.",
+      "revId": "27f50be522be54b31d5728981ce802b69caaa32c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "637f814d_645624e8",
+        "filename": "drivers/iio/common/cros_ec_sensors/cros_ec_sensors.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 309,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2016-06-24T21:29:51Z",
+      "side": 1,
+      "message": "I seem to recall that these are no longer needed and are being removed throughout the kernel. Are you sure this is needed, and why ? Please explain in the patch description.",
+      "revId": "27f50be522be54b31d5728981ce802b69caaa32c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "637f814d_e4eeb424",
+        "filename": "drivers/iio/common/cros_ec_sensors/cros_ec_sensors_ring.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 573,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2016-06-24T21:29:51Z",
+      "side": 1,
+      "message": "Why prepare / complete instead of the usual suspend / resume operations ? That is quite unusual.",
+      "revId": "27f50be522be54b31d5728981ce802b69caaa32c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
