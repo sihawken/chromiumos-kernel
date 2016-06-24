@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "63c4e17d_1956cbbd",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8173-elm.dtsi",
+        "patchSetId": 10
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2016-06-24T11:02:25Z",
+      "side": 0,
+      "message": "Do you really need to remove this block?\n\nThe hdmi connector is still there.",
+      "range": {
+        "startLine": 17,
+        "startChar": 0,
+        "endLine": 32,
+        "endChar": 11
+      },
+      "revId": "40de97d2492a434817b91db1ada527f5828638d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
