@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e370d151_addf5d15",
+        "filename": "Documentation/devicetree/bindings/vendor-prefixes.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 229,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2016-06-24T16:02:36Z",
+      "side": 1,
+      "message": "Sorted wrong, but so is the original patch.  :-/",
+      "range": {
+        "startLine": 229,
+        "startChar": 0,
+        "endLine": 229,
+        "endChar": 27
+      },
+      "revId": "4ffaf89d20dda2079031b143563eec963b017d2d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
