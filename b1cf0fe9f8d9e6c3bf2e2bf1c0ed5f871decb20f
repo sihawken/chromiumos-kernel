@@ -94,6 +94,30 @@
       "revId": "b1cf0fe9f8d9e6c3bf2e2bf1c0ed5f871decb20f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "637f814d_bb98473a",
+        "filename": "drivers/input/touchscreen/elants_i2c.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 766,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2016-06-27T17:47:40Z",
+      "side": 1,
+      "message": "OK, so chromeos-touch-common.sh does not re-check if firmware was updated or not before retrying...\n\nI am still uncomfortable with simply returning error here. Can we retry calibration in the driver? Also, if Elan was not able to reproduce nor find root cause of the failures, how are we validating the change? How do we know that this is due to calibration? I do not see any errors from elants_i2c_calibrate() in the referenced bug, not in screenshots, nor in feedback reports.",
+      "parentUuid": "03796573_3680d8a8",
+      "range": {
+        "startLine": 766,
+        "startChar": 0,
+        "endLine": 766,
+        "endChar": 35
+      },
+      "revId": "b1cf0fe9f8d9e6c3bf2e2bf1c0ed5f871decb20f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
