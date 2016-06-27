@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "03796573_767fb0f6",
+        "filename": "drivers/soc/mediatek/mtk-cmdq.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1132319
+      },
+      "writtenOn": "2016-06-27T10:24:29Z",
+      "side": 1,
+      "message": "Yes.",
+      "parentUuid": "03796573_1624bc50",
+      "range": {
+        "startLine": 41,
+        "startChar": 34,
+        "endLine": 41,
+        "endChar": 37
+      },
+      "revId": "c69d4c07ae054cb3f83304c7add52f9f6838fc32",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "03796573_761b3017",
         "filename": "drivers/soc/mediatek/mtk-cmdq.c",
         "patchSetId": 5
@@ -36,6 +60,30 @@
       "writtenOn": "2016-06-27T09:36:37Z",
       "side": 1,
       "message": "This is a no-op. Remove",
+      "range": {
+        "startLine": 119,
+        "startChar": 0,
+        "endLine": 119,
+        "endChar": 39
+      },
+      "revId": "c69d4c07ae054cb3f83304c7add52f9f6838fc32",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "03796573_9982bf15",
+        "filename": "drivers/soc/mediatek/mtk-cmdq.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1132319
+      },
+      "writtenOn": "2016-06-27T10:24:29Z",
+      "side": 1,
+      "message": "Correct it for cmdq_task_remove_wfe(). I think it is hard to understand cmdq_task_remove_wfe() if we don\u0027t correct it.",
+      "parentUuid": "03796573_761b3017",
       "range": {
         "startLine": 119,
         "startChar": 0,
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "03796573_b9877b24",
+        "filename": "drivers/soc/mediatek/mtk-cmdq.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1132319
+      },
+      "writtenOn": "2016-06-27T10:24:29Z",
+      "side": 1,
+      "message": "I think they will involve more display knowledge into CMDQ.",
+      "parentUuid": "03796573_f62e6033",
+      "range": {
+        "startLine": 138,
+        "startChar": 15,
+        "endLine": 138,
+        "endChar": 23
+      },
+      "revId": "c69d4c07ae054cb3f83304c7add52f9f6838fc32",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "03796573_3621b841",
         "filename": "drivers/soc/mediatek/mtk-cmdq.c",
         "patchSetId": 5
@@ -82,6 +154,30 @@
       "writtenOn": "2016-06-27T09:36:37Z",
       "side": 1,
       "message": "What is this MISC thread?  Is it even used?\nIf not, now may be a good time to remove it.",
+      "range": {
+        "startLine": 140,
+        "startChar": 1,
+        "endLine": 140,
+        "endChar": 23
+      },
+      "revId": "c69d4c07ae054cb3f83304c7add52f9f6838fc32",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "03796573_d98c374b",
+        "filename": "drivers/soc/mediatek/mtk-cmdq.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1132319
+      },
+      "writtenOn": "2016-06-27T10:24:29Z",
+      "side": 1,
+      "message": "This is for general display usage. Display may have some needs to access registers which are unrelated to main or sub display.",
+      "parentUuid": "03796573_3621b841",
       "range": {
         "startLine": 140,
         "startChar": 1,
@@ -117,6 +213,30 @@
     },
     {
       "key": {
+        "uuid": "03796573_f991f361",
+        "filename": "drivers/soc/mediatek/mtk-cmdq.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 757,
+      "author": {
+        "id": 1132319
+      },
+      "writtenOn": "2016-06-27T10:24:29Z",
+      "side": 1,
+      "message": "Please see the reason of CMDQ_JUMP_PASS definition.",
+      "parentUuid": "03796573_96de0c4c",
+      "range": {
+        "startLine": 757,
+        "startChar": 43,
+        "endLine": 757,
+        "endChar": 57
+      },
+      "revId": "c69d4c07ae054cb3f83304c7add52f9f6838fc32",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "03796573_96c52c70",
         "filename": "drivers/soc/mediatek/mtk-cmdq.c",
         "patchSetId": 5
@@ -128,6 +248,30 @@
       "writtenOn": "2016-06-27T09:36:37Z",
       "side": 1,
       "message": "This all looks like clean up to me.",
+      "range": {
+        "startLine": 865,
+        "startChar": 0,
+        "endLine": 903,
+        "endChar": 13
+      },
+      "revId": "c69d4c07ae054cb3f83304c7add52f9f6838fc32",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "03796573_19978f55",
+        "filename": "drivers/soc/mediatek/mtk-cmdq.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 903,
+      "author": {
+        "id": 1132319
+      },
+      "writtenOn": "2016-06-27T10:24:29Z",
+      "side": 1,
+      "message": "This is not just a clean up. These functions are modified for cmdq_core_consume_waiting_list() to keep the order of display tasks.",
+      "parentUuid": "03796573_96c52c70",
       "range": {
         "startLine": 865,
         "startChar": 0,
@@ -163,6 +307,30 @@
     },
     {
       "key": {
+        "uuid": "03796573_39944b4e",
+        "filename": "drivers/soc/mediatek/mtk-cmdq.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 1759,
+      "author": {
+        "id": 1132319
+      },
+      "writtenOn": "2016-06-27T10:24:29Z",
+      "side": 1,
+      "message": "Done. Revert it.",
+      "parentUuid": "03796573_36f0d8ce",
+      "range": {
+        "startLine": 1759,
+        "startChar": 0,
+        "endLine": 1759,
+        "endChar": 30
+      },
+      "revId": "c69d4c07ae054cb3f83304c7add52f9f6838fc32",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "03796573_16f3dcdd",
         "filename": "drivers/soc/mediatek/mtk-cmdq.c",
         "patchSetId": 5
@@ -186,6 +354,30 @@
     },
     {
       "key": {
+        "uuid": "03796573_59a107a7",
+        "filename": "drivers/soc/mediatek/mtk-cmdq.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 1784,
+      "author": {
+        "id": 1132319
+      },
+      "writtenOn": "2016-06-27T10:24:29Z",
+      "side": 1,
+      "message": "Done. Revert it.",
+      "parentUuid": "03796573_16f3dcdd",
+      "range": {
+        "startLine": 1781,
+        "startChar": 0,
+        "endLine": 1784,
+        "endChar": 4
+      },
+      "revId": "c69d4c07ae054cb3f83304c7add52f9f6838fc32",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "03796573_56fd54a5",
         "filename": "drivers/soc/mediatek/mtk-cmdq.c",
         "patchSetId": 5
@@ -197,6 +389,30 @@
       "writtenOn": "2016-06-27T09:36:37Z",
       "side": 1,
       "message": "unrelated change",
+      "range": {
+        "startLine": 1787,
+        "startChar": 28,
+        "endLine": 1787,
+        "endChar": 29
+      },
+      "revId": "c69d4c07ae054cb3f83304c7add52f9f6838fc32",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "03796573_99a9df91",
+        "filename": "drivers/soc/mediatek/mtk-cmdq.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 1787,
+      "author": {
+        "id": 1132319
+      },
+      "writtenOn": "2016-06-27T10:24:29Z",
+      "side": 1,
+      "message": "It has to be NULL to prevent undefined in previous flow, but it doesn\u0027t have to do that in new flow.",
+      "parentUuid": "03796573_56fd54a5",
       "range": {
         "startLine": 1787,
         "startChar": 28,
