@@ -144,6 +144,30 @@
     },
     {
       "key": {
+        "uuid": "03796573_5945879e",
+        "filename": "drivers/soc/mediatek/mtk-cmdq.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1132319
+      },
+      "writtenOn": "2016-06-27T11:39:47Z",
+      "side": 1,
+      "message": "If we want to jump to the beginning of the next task, we should use CMDQ_JUMP_BY_PA + physical address. If we use CMDQ_JUMP_BY_OFFSET + CMDQ_JUMP_PASS, this means we ask GCE to bypass this command.",
+      "parentUuid": "03796573_d930b74c",
+      "range": {
+        "startLine": 119,
+        "startChar": 0,
+        "endLine": 119,
+        "endChar": 39
+      },
+      "revId": "c69d4c07ae054cb3f83304c7add52f9f6838fc32",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "03796573_f62e6033",
         "filename": "drivers/soc/mediatek/mtk-cmdq.c",
         "patchSetId": 5
@@ -203,6 +227,30 @@
       "side": 1,
       "message": "It is better than adding a new layer of indirection by introducing the \"MAIN\", \"SUB\".  For now, please just use DSI0/DPI0 to show the explicit hard-coded relationship as implemented in cmdq_eng_get_thread().\n\nIf necessary, we\u0027ll clean this up upstream when we figure out the best way for gce consumers to find and register with the gce driver.",
       "parentUuid": "03796573_b9877b24",
+      "range": {
+        "startLine": 138,
+        "startChar": 15,
+        "endLine": 138,
+        "endChar": 23
+      },
+      "revId": "c69d4c07ae054cb3f83304c7add52f9f6838fc32",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "03796573_79424399",
+        "filename": "drivers/soc/mediatek/mtk-cmdq.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1132319
+      },
+      "writtenOn": "2016-06-27T11:39:47Z",
+      "side": 1,
+      "message": "OK. I will do.",
+      "parentUuid": "03796573_d9a357ab",
       "range": {
         "startLine": 138,
         "startChar": 15,
@@ -357,6 +405,30 @@
     },
     {
       "key": {
+        "uuid": "03796573_990d5f91",
+        "filename": "drivers/soc/mediatek/mtk-cmdq.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 757,
+      "author": {
+        "id": 1132319
+      },
+      "writtenOn": "2016-06-27T11:39:47Z",
+      "side": 1,
+      "message": "OK. I will move it to another patch.",
+      "parentUuid": "03796573_d9da7727",
+      "range": {
+        "startLine": 757,
+        "startChar": 43,
+        "endLine": 757,
+        "endChar": 57
+      },
+      "revId": "c69d4c07ae054cb3f83304c7add52f9f6838fc32",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "03796573_96c52c70",
         "filename": "drivers/soc/mediatek/mtk-cmdq.c",
         "patchSetId": 5
@@ -439,6 +511,30 @@
       "writtenOn": "2016-06-27T11:11:19Z",
       "side": 1,
       "message": "... I don\u0027t understand this one. Why are we removing wfe for display threads?",
+      "range": {
+        "startLine": 1490,
+        "startChar": 4,
+        "endLine": 1490,
+        "endChar": 24
+      },
+      "revId": "c69d4c07ae054cb3f83304c7add52f9f6838fc32",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "03796573_d907d76a",
+        "filename": "drivers/soc/mediatek/mtk-cmdq.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 1490,
+      "author": {
+        "id": 1132319
+      },
+      "writtenOn": "2016-06-27T11:39:47Z",
+      "side": 1,
+      "message": "Actually, I keep first wfe in the first task and remove wfe in the following tasks. After vsync is caught by first wfe, we expect GCE consumes all active tasks in this GCE thread.",
+      "parentUuid": "03796573_19c5cf41",
       "range": {
         "startLine": 1490,
         "startChar": 4,
