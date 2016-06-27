@@ -168,6 +168,30 @@
     },
     {
       "key": {
+        "uuid": "03796573_f95ad36d",
+        "filename": "drivers/soc/mediatek/mtk-cmdq.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1132319
+      },
+      "writtenOn": "2016-06-27T12:20:46Z",
+      "side": 1,
+      "message": "Done. Move to CL:356287.",
+      "parentUuid": "03796573_5945879e",
+      "range": {
+        "startLine": 119,
+        "startChar": 0,
+        "endLine": 119,
+        "endChar": 39
+      },
+      "revId": "c69d4c07ae054cb3f83304c7add52f9f6838fc32",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "03796573_f62e6033",
         "filename": "drivers/soc/mediatek/mtk-cmdq.c",
         "patchSetId": 5
@@ -251,6 +275,30 @@
       "side": 1,
       "message": "OK. I will do.",
       "parentUuid": "03796573_d9a357ab",
+      "range": {
+        "startLine": 138,
+        "startChar": 15,
+        "endLine": 138,
+        "endChar": 23
+      },
+      "revId": "c69d4c07ae054cb3f83304c7add52f9f6838fc32",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "03796573_b9605b1a",
+        "filename": "drivers/soc/mediatek/mtk-cmdq.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1132319
+      },
+      "writtenOn": "2016-06-27T12:20:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "03796573_79424399",
       "range": {
         "startLine": 138,
         "startChar": 15,
@@ -417,6 +465,30 @@
       "side": 1,
       "message": "OK. I will move it to another patch.",
       "parentUuid": "03796573_d9da7727",
+      "range": {
+        "startLine": 757,
+        "startChar": 43,
+        "endLine": 757,
+        "endChar": 57
+      },
+      "revId": "c69d4c07ae054cb3f83304c7add52f9f6838fc32",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "03796573_19506f4b",
+        "filename": "drivers/soc/mediatek/mtk-cmdq.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 757,
+      "author": {
+        "id": 1132319
+      },
+      "writtenOn": "2016-06-27T12:20:46Z",
+      "side": 1,
+      "message": "Done. Move to CL:356287.",
+      "parentUuid": "03796573_990d5f91",
       "range": {
         "startLine": 757,
         "startChar": 43,
