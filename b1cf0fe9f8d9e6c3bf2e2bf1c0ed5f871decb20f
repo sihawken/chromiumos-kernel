@@ -70,6 +70,30 @@
       "revId": "b1cf0fe9f8d9e6c3bf2e2bf1c0ed5f871decb20f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "03796573_3680d8a8",
+        "filename": "drivers/input/touchscreen/elants_i2c.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 766,
+      "author": {
+        "id": 1138669
+      },
+      "writtenOn": "2016-06-27T04:09:11Z",
+      "side": 1,
+      "message": "Agreed the real problem is why calibration fails. Given that https://crosbug.com/p/54018, Elan was unable to reproduce calibration failures and cannot find out root cause why it happened on Elm\u0027s dogfooders reported logs.\n\nThe userspace script(chromeos-touch-common.sh) will retry firmware update, including calibration (if not error is detected during FW update) at most five times after getting error.\n\nThe firmware version was checked at userspace. At the kernel driver side, the firmware version (represented by elants_data-\u003efw_version) is available only when elants_i2c_initialize()is executed. Two places to get this version, one is the driver\u0027s probing and the other is after finishing firmware update.  elants_i2c_fw_update() won\u0027t skip the FW update process once it is executed.\n\nI think this CL is to force to do firmware update, including calibration process to recover the failed cases once calibration was failed occasionally during firmware update.",
+      "parentUuid": "23df49f4_afcb5953",
+      "range": {
+        "startLine": 766,
+        "startChar": 0,
+        "endLine": 766,
+        "endChar": 35
+      },
+      "revId": "b1cf0fe9f8d9e6c3bf2e2bf1c0ed5f871decb20f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
