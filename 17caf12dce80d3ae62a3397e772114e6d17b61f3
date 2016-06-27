@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "03796573_766df07a",
+        "filename": "drivers/soc/mediatek/mtk-cmdq.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 256,
+      "author": {
+        "id": 1132319
+      },
+      "writtenOn": "2016-06-27T09:07:46Z",
+      "side": 1,
+      "message": "Done. Revert it.",
+      "parentUuid": "03796573_d6fc0411",
+      "range": {
+        "startLine": 256,
+        "startChar": 32,
+        "endLine": 256,
+        "endChar": 39
+      },
+      "revId": "17caf12dce80d3ae62a3397e772114e6d17b61f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "03796573_f6010000",
         "filename": "drivers/soc/mediatek/mtk-cmdq.c",
         "patchSetId": 4
@@ -36,6 +60,30 @@
       "writtenOn": "2016-06-27T07:17:19Z",
       "side": 1,
       "message": "don\u0027t change in this patch.",
+      "range": {
+        "startLine": 397,
+        "startChar": 9,
+        "endLine": 397,
+        "endChar": 31
+      },
+      "revId": "17caf12dce80d3ae62a3397e772114e6d17b61f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "03796573_9608ccd8",
+        "filename": "drivers/soc/mediatek/mtk-cmdq.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 397,
+      "author": {
+        "id": 1132319
+      },
+      "writtenOn": "2016-06-27T09:07:46Z",
+      "side": 1,
+      "message": "This modification is necessary since the thread definition in this function should be the same as line 1763~1765.",
+      "parentUuid": "03796573_f6010000",
       "range": {
         "startLine": 397,
         "startChar": 9,
@@ -65,6 +113,24 @@
     },
     {
       "key": {
+        "uuid": "03796573_b60dc8e7",
+        "filename": "drivers/soc/mediatek/mtk-cmdq.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 1339,
+      "author": {
+        "id": 1132319
+      },
+      "writtenOn": "2016-06-27T09:07:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "03796573_16075c13",
+      "revId": "17caf12dce80d3ae62a3397e772114e6d17b61f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "03796573_3604580c",
         "filename": "drivers/soc/mediatek/mtk-cmdq.c",
         "patchSetId": 4
@@ -76,6 +142,30 @@
       "writtenOn": "2016-06-27T07:17:19Z",
       "side": 1,
       "message": "Not in this patch.\n\nMove this to a separate clean-up patch.",
+      "range": {
+        "startLine": 1754,
+        "startChar": 0,
+        "endLine": 1756,
+        "endChar": 33
+      },
+      "revId": "17caf12dce80d3ae62a3397e772114e6d17b61f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "03796573_d6124406",
+        "filename": "drivers/soc/mediatek/mtk-cmdq.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 1756,
+      "author": {
+        "id": 1132319
+      },
+      "writtenOn": "2016-06-27T09:07:46Z",
+      "side": 1,
+      "message": "Done. Revert it.",
+      "parentUuid": "03796573_3604580c",
       "range": {
         "startLine": 1754,
         "startChar": 0,
@@ -111,6 +201,30 @@
     },
     {
       "key": {
+        "uuid": "03796573_16fd9cb8",
+        "filename": "drivers/soc/mediatek/mtk-cmdq.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 1778,
+      "author": {
+        "id": 1132319
+      },
+      "writtenOn": "2016-06-27T09:07:46Z",
+      "side": 1,
+      "message": "Done. Revert it.",
+      "parentUuid": "03796573_5611d44c",
+      "range": {
+        "startLine": 1778,
+        "startChar": 1,
+        "endLine": 1778,
+        "endChar": 25
+      },
+      "revId": "17caf12dce80d3ae62a3397e772114e6d17b61f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "03796573_760ed02d",
         "filename": "drivers/soc/mediatek/mtk-cmdq.c",
         "patchSetId": 4
@@ -122,6 +236,30 @@
       "writtenOn": "2016-06-27T07:17:19Z",
       "side": 1,
       "message": "clean up patch",
+      "range": {
+        "startLine": 1820,
+        "startChar": 3,
+        "endLine": 1820,
+        "endChar": 49
+      },
+      "revId": "17caf12dce80d3ae62a3397e772114e6d17b61f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "03796573_962fec32",
+        "filename": "drivers/soc/mediatek/mtk-cmdq.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 1820,
+      "author": {
+        "id": 1132319
+      },
+      "writtenOn": "2016-06-27T09:07:46Z",
+      "side": 1,
+      "message": "Done. Revert it.",
+      "parentUuid": "03796573_760ed02d",
       "range": {
         "startLine": 1820,
         "startChar": 3,
