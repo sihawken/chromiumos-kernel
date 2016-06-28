@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "80846bcd_2b1f4968",
+        "filename": "drivers/iio/common/cros_ec_sensors/cros_ec_sensors_ring.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 575,
+      "author": {
+        "id": 1146300
+      },
+      "writtenOn": "2016-06-28T16:36:37Z",
+      "side": 1,
+      "message": "What happened with the actual definition of cros_ec_ring_pm_ops ?",
+      "revId": "ab4b74b991443d6e4942e49a7d4d845c70b9bb87",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
