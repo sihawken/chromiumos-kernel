@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a0ca4f37_11516c22",
+        "filename": "drivers/thermal/thermal_core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 498,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2016-06-28T22:24:46Z",
+      "side": 0,
+      "message": "This looks like a gerrit \u003c-\u003e git interaction problem. The resulting code is as expected in both chromeos-4.14 and 4.4.14.",
+      "revId": "8c69eb6879e52f99a5cab8e06b906872db8bd6da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
