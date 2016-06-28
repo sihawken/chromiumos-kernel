@@ -16,6 +16,24 @@
       "revId": "ab4b74b991443d6e4942e49a7d4d845c70b9bb87",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "80846bcd_6b96b1bf",
+        "filename": "drivers/iio/common/cros_ec_sensors/cros_ec_sensors_ring.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 575,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2016-06-28T17:03:22Z",
+      "side": 1,
+      "message": "I reverted the THIS_MODULE change a little too far.",
+      "parentUuid": "80846bcd_2b1f4968",
+      "revId": "ab4b74b991443d6e4942e49a7d4d845c70b9bb87",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
