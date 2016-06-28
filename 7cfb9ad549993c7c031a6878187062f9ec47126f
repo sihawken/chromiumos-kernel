@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "03796573_dc8c254b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 7
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1132319
+      },
+      "writtenOn": "2016-06-28T12:32:34Z",
+      "side": 1,
+      "message": "Done. I try to explain in details. Please leave your comments here if you still have questions.",
+      "parentUuid": "03796573_79d1632c",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 72
+      },
+      "revId": "7cfb9ad549993c7c031a6878187062f9ec47126f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "03796573_b9b13b11",
         "filename": "drivers/soc/mediatek/mtk-cmdq.c",
         "patchSetId": 7
@@ -36,6 +60,30 @@
       "writtenOn": "2016-06-28T10:24:21Z",
       "side": 1,
       "message": "Previously, this was under mutex lock.  Now it is not.  Why?\n\nIf it didn\u0027t need to be under lock before, then move this to a separate patch:\n\nstatic int cmdq_core_acquire_thread(struct cmdq *cqctx, u64 flag)\n{\n\tint tid;\n\n\ttid \u003d cmdq_core_find_free_thread(cqctx, flag);\n\tif (tid !\u003d CMDQ_INVALID_THREAD) {\n\t      \tmutex_lock(\u0026cqctx-\u003eclock_mutex);\n\t\tcmdq_clk_enable(cqctx);\n\t\tmutex_unlock(\u0026cqctx-\u003eclock_mutex);\n\t}\n\n\treturn tid;\n}",
+      "range": {
+        "startLine": 895,
+        "startChar": 1,
+        "endLine": 895,
+        "endChar": 56
+      },
+      "revId": "7cfb9ad549993c7c031a6878187062f9ec47126f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "03796573_bcae8994",
+        "filename": "drivers/soc/mediatek/mtk-cmdq.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 895,
+      "author": {
+        "id": 1132319
+      },
+      "writtenOn": "2016-06-28T12:32:34Z",
+      "side": 1,
+      "message": "Done. Move to another patch.",
+      "parentUuid": "03796573_b9b13b11",
       "range": {
         "startLine": 895,
         "startChar": 1,
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "03796573_dca345ab",
+        "filename": "drivers/soc/mediatek/mtk-cmdq.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 1341,
+      "author": {
+        "id": 1132319
+      },
+      "writtenOn": "2016-06-28T12:32:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "03796573_399e0b81",
+      "range": {
+        "startLine": 1341,
+        "startChar": 4,
+        "endLine": 1341,
+        "endChar": 18
+      },
+      "revId": "7cfb9ad549993c7c031a6878187062f9ec47126f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "03796573_59abc799",
         "filename": "drivers/soc/mediatek/mtk-cmdq.c",
         "patchSetId": 7
@@ -82,6 +154,30 @@
       "writtenOn": "2016-06-28T10:24:21Z",
       "side": 1,
       "message": "why testing engine_flag here instead of tid?",
+      "range": {
+        "startLine": 1488,
+        "startChar": 7,
+        "endLine": 1488,
+        "endChar": 53
+      },
+      "revId": "7cfb9ad549993c7c031a6878187062f9ec47126f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "03796573_1cbe9dc5",
+        "filename": "drivers/soc/mediatek/mtk-cmdq.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 1488,
+      "author": {
+        "id": 1132319
+      },
+      "writtenOn": "2016-06-28T12:32:34Z",
+      "side": 1,
+      "message": "Upstream reviewer suggested to use engine_flag instead of thread.",
+      "parentUuid": "03796573_59abc799",
       "range": {
         "startLine": 1488,
         "startChar": 7,
