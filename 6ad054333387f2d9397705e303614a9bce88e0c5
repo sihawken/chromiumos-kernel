@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "80270bf4_ca47838f",
+        "filename": "sound/soc/soc-dapm.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 2204,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2016-06-28T22:24:46Z",
+      "side": 0,
+      "message": "This looks like a git\u003c-\u003egerrit interaction issue. Same commit applied in both chromeos-4.4 and 4.4.14. git cleaned this up; maybe gerrit got confused.",
+      "revId": "6ad054333387f2d9397705e303614a9bce88e0c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
