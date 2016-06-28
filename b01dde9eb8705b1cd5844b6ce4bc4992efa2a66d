@@ -22,6 +22,30 @@
       "revId": "b01dde9eb8705b1cd5844b6ce4bc4992efa2a66d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "03796573_9ca9cd91",
+        "filename": "drivers/soc/mediatek/mtk-cmdq.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1132319
+      },
+      "writtenOn": "2016-06-28T12:32:34Z",
+      "side": 1,
+      "message": "We still can allocate memory dynamically if buffer pool is full, so I change it to 140 (560 KB). What do you think?",
+      "parentUuid": "03796573_193b0f2f",
+      "range": {
+        "startLine": 40,
+        "startChar": 0,
+        "endLine": 41,
+        "endChar": 56
+      },
+      "revId": "b01dde9eb8705b1cd5844b6ce4bc4992efa2a66d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
