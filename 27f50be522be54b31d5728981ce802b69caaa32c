@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "80846bcd_2530d849",
+        "filename": "drivers/iio/common/cros_ec_sensors/cros_ec_activity.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 287,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2016-06-28T00:16:55Z",
+      "side": 1,
+      "message": "reverted.",
+      "parentUuid": "637f814d_a4966cba",
+      "revId": "27f50be522be54b31d5728981ce802b69caaa32c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "637f814d_845328f5",
         "filename": "drivers/iio/common/cros_ec_sensors/cros_ec_light_prox.c",
         "patchSetId": 1
@@ -30,6 +48,24 @@
       "writtenOn": "2016-06-24T21:29:51Z",
       "side": 1,
       "message": "Please explain.",
+      "revId": "27f50be522be54b31d5728981ce802b69caaa32c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "80846bcd_4535dc38",
+        "filename": "drivers/iio/common/cros_ec_sensors/cros_ec_light_prox.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 280,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2016-06-28T00:16:55Z",
+      "side": 1,
+      "message": "reverted.",
+      "parentUuid": "637f814d_845328f5",
       "revId": "27f50be522be54b31d5728981ce802b69caaa32c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "80846bcd_c5400c92",
+        "filename": "drivers/iio/common/cros_ec_sensors/cros_ec_sensors.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 309,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2016-06-28T00:16:55Z",
+      "side": 1,
+      "message": "I thought they were missing, the driver was not consistent with other iio drivers. Reverted.",
+      "parentUuid": "637f814d_645624e8",
+      "revId": "27f50be522be54b31d5728981ce802b69caaa32c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "637f814d_e4eeb424",
         "filename": "drivers/iio/common/cros_ec_sensors/cros_ec_sensors_ring.c",
         "patchSetId": 1
@@ -64,6 +118,24 @@
       "writtenOn": "2016-06-24T21:29:51Z",
       "side": 1,
       "message": "Why prepare / complete instead of the usual suspend / resume operations ? That is quite unusual.",
+      "revId": "27f50be522be54b31d5728981ce802b69caaa32c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "80846bcd_e522f0f6",
+        "filename": "drivers/iio/common/cros_ec_sensors/cros_ec_sensors_ring.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 573,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2016-06-28T00:16:55Z",
+      "side": 1,
+      "message": "The goal is to prevent an interrupt due to the sensors from the EC during the whole suspend process. (the interrupt from the EC is a wake-up interrupt).\nWe need to stop sensor interrupt generation as soon as the suspend starts for any device, not when it is the sensor turn.\nTherefore I stop the interrupts in the prepare phase.",
+      "parentUuid": "637f814d_e4eeb424",
       "revId": "27f50be522be54b31d5728981ce802b69caaa32c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
