@@ -637,6 +637,11 @@ ap_i2c_audio: &i2c8 {
 		compatible = "google,cr50", "tcg,tpm_tis-spi";
 		reg = <0>;
 		spi-max-frequency = <800000>; // TODO: review later
+
+		cs-wake-after-sleep;
+		cs-sleep-delay = <900>;
+		cs-wake-duration = <60>;
+		xfer-delay = <10>;
 	};
 };
 
