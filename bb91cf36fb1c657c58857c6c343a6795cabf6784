@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "c0b583f9_1c26b5a8",
+        "filename": "drivers/char/tpm/tpm_cr50.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2016-06-29T20:41:50Z",
+      "side": 1,
+      "message": "I don\u0027t believe this is right for the kernel.  Specifically we don\u0027t do the Chromium OS Authors there.  See \"drivers/pwm/pwm-cros-ec.c\", maybe?",
+      "range": {
+        "startLine": 4,
+        "startChar": 0,
+        "endLine": 4,
+        "endChar": 45
+      },
+      "revId": "bb91cf36fb1c657c58857c6c343a6795cabf6784",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "60b857d5_19954b59",
         "filename": "drivers/char/tpm/tpm_cr50.c",
         "patchSetId": 1
@@ -18,6 +41,75 @@
         "startChar": 24,
         "endLine": 14,
         "endChar": 25
+      },
+      "revId": "bb91cf36fb1c657c58857c6c343a6795cabf6784",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c0b583f9_9ca4051d",
+        "filename": "drivers/char/tpm/tpm_cr50.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2016-06-29T20:41:50Z",
+      "side": 1,
+      "message": "Please read into a local and copy.  You have to go through all the bytes anyway and it means I don\u0027t have to go and figure out if you have a buffer overflow in your boundary condition.",
+      "range": {
+        "startLine": 31,
+        "startChar": 2,
+        "endLine": 32,
+        "endChar": 44
+      },
+      "revId": "bb91cf36fb1c657c58857c6c343a6795cabf6784",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c0b583f9_bcc6a1a7",
+        "filename": "drivers/char/tpm/tpm_cr50.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2016-06-29T20:41:50Z",
+      "side": 1,
+      "message": "A bit of a bikeshed, but I\u0027d probably get rid of the ptr increment and just use \"fw_ver + len\" above.  It\u0027s probably just as fast or faster and I think it\u0027s also cleaner.",
+      "range": {
+        "startLine": 33,
+        "startChar": 2,
+        "endLine": 34,
+        "endChar": 4
+      },
+      "revId": "bb91cf36fb1c657c58857c6c343a6795cabf6784",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c0b583f9_dc296d8e",
+        "filename": "drivers/char/tpm/tpm_tis_core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 727,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2016-06-29T20:41:50Z",
+      "side": 1,
+      "message": "ifdefs in the middle of a function  are harmful in the kernel.  Please, no.\n\nIn general the way to do that is to have the ifdefs in a header file and have the header file have a single ifdef once that defines this function as a \"static inline\" function that is a noop.  There are plenty of examples in the kernel.  Let me know if you want a pointer.\n\nNote, though, that I think folks will find it distasteful to have a cr50 specific function crammed right here.  You should probably make a generic \"vendor/device\" version function and somehow populate that with a function pointer (maybe named print_vendor_version?) for cr50.\n\nProbably the best way to do this is to add documentation for the cr50 binding explicitly somewhere, then do OF matching to setup some basic data.  On Cr50 you can have functions point to the right place.  As an example that I\u0027ve worked on, grep for \"rk3x_i2c_match\" and see how that works.  That will also give us an easy way to hook in more stuff.",
+      "range": {
+        "startLine": 725,
+        "startChar": 0,
+        "endLine": 727,
+        "endChar": 6
       },
       "revId": "bb91cf36fb1c657c58857c6c343a6795cabf6784",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
