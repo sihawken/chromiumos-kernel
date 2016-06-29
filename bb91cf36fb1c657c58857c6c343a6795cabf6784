@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "60b857d5_19954b59",
+        "filename": "drivers/char/tpm/tpm_cr50.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1000039
+      },
+      "writtenOn": "2016-06-29T04:02:34Z",
+      "side": 1,
+      "message": "it took me a while to figure out that this is a lower case L as opposed to digit 1...",
+      "range": {
+        "startLine": 14,
+        "startChar": 24,
+        "endLine": 14,
+        "endChar": 25
+      },
+      "revId": "bb91cf36fb1c657c58857c6c343a6795cabf6784",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
