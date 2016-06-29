@@ -835,6 +835,7 @@ static int edma_axi_probe(struct platform_device *pdev)
 
 	for_each_available_child_of_node(np, pnp) {
 		const uint32_t *vlan_tag = NULL;
+		u32 poll_required;
 		int len;
 
 		/*
@@ -865,7 +866,10 @@ static int edma_axi_probe(struct platform_device *pdev)
 			portid_bmp &= ~(1 << (port_bit - 1));
 		}
 
-		if (!of_property_read_u32(pnp, "qcom,poll_required", &adapter[idx]->poll_required)) {
+		ret = of_property_read_u32(pnp, "qcom,poll_required",
+							&poll_required);
+		if (!ret) {
+			adapter[idx]->poll_required = poll_required;
 			if (adapter[idx]->poll_required) {
 				of_property_read_u32(pnp, "qcom,phy_mdio_addr",
 					&adapter[idx]->phy_mdio_addr);
