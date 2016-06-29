@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "c0b583f9_3cbbb124",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2016-06-29T20:42:35Z",
+      "side": 1,
+      "message": "chrome-os-partner:52019",
+      "range": {
+        "startLine": 20,
+        "startChar": 0,
+        "endLine": 20,
+        "endChar": 8
+      },
+      "revId": "bb91cf36fb1c657c58857c6c343a6795cabf6784",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c0b583f9_1c26b5a8",
         "filename": "drivers/char/tpm/tpm_cr50.c",
         "patchSetId": 1
