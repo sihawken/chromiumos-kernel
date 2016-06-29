@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "20b81fa6_47740ee9",
+        "filename": "drivers/phy/phy-rockchip-typec.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 919,
+      "author": {
+        "id": 1114394
+      },
+      "writtenOn": "2016-06-29T02:59:23Z",
+      "side": 1,
+      "message": "If someone want to test flip mode, please add: tcphy-\u003eflip \u003d 1; before tcphy_phy_init",
+      "revId": "c7e7fdaecd2e8fad348e460394f367c991e3e8ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
