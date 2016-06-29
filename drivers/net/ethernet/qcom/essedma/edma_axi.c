@@ -797,7 +797,7 @@ static int edma_axi_probe(struct platform_device *pdev)
 			netdev[i]->wanted_features |= NETIF_F_FRAGLIST;
 		}
 
-		edma_set_ethtool_ops(netdev[i]);
+		netdev[i]->ethtool_ops = &edma_ethtool_ops;
 
 		/*
 	 	 * This just fill in some default MAC address

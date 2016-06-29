@@ -375,12 +375,3 @@ struct ethtool_ops edma_ethtool_ops = {
 	.set_priv_flags = edma_set_priv_flags,
 	.get_ringparam = edma_get_ringparam,
 };
-
-/*
- * edma_set_ethtool_ops
- *	Set ethtool operations
- */
-void edma_set_ethtool_ops(struct net_device *netdev)
-{
-	SET_ETHTOOL_OPS(netdev, &edma_ethtool_ops);
-}

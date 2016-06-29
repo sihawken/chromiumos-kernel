@@ -173,6 +173,8 @@
 
 #define EDMA_GMAC_NO_MDIO_PHY	PHY_MAX_ADDR
 
+extern struct ethtool_ops edma_ethtool_ops;
+
 struct edma_ethtool_statistics {
 	uint32_t tx_q0_pkt;
 	uint32_t tx_q1_pkt;
@@ -432,7 +434,6 @@ int edma_rx_flow_steer(struct net_device *dev, const struct sk_buff *skb,
 int edma_register_rfs_filter(struct net_device *netdev,
 		set_rfs_filter_callback_t set_filter);
 void edma_flow_may_expire(unsigned long data);
-void edma_set_ethtool_ops(struct net_device *netdev);
 int edma_change_mtu(struct net_device *netdev, int new_mtu);
 void edma_set_stp_rstp(bool tag);
 void edma_assign_ath_hdr_type(int tag);
