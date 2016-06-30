@@ -444,7 +444,11 @@ void intel_prepare_ddi_buffer(struct intel_encoder *encoder)
 		ddi_translations_fdi = bdw_ddi_translations_fdi;
 		ddi_translations_dp = bdw_ddi_translations_dp;
 
+<<<<<<< HEAD   (a62c51 CHROMIUM: arm64: syscall: Define sys_call_ptr_t)
 		if (dev_priv->vbt.edp.low_vswing) {
+=======
+		if (dev_priv->edp_low_vswing) {
+>>>>>>> BRANCH (9ca1d5 Linux 4.4.14)
 			ddi_translations_edp = bdw_ddi_translations_edp;
 			n_edp_entries = ARRAY_SIZE(bdw_ddi_translations_edp);
 		} else {

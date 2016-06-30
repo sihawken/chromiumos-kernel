@@ -1989,6 +1989,7 @@ i915_dispatch_execbuffer(struct drm_i915_gem_request *req,
 	return 0;
 }
 
+<<<<<<< HEAD   (a62c51 CHROMIUM: arm64: syscall: Define sys_call_ptr_t)
 static void cleanup_phys_status_page(struct intel_engine_cs *engine)
 {
 	struct drm_i915_private *dev_priv = to_i915(engine->dev);
@@ -2001,6 +2002,20 @@ static void cleanup_phys_status_page(struct intel_engine_cs *engine)
 }
 
 static void cleanup_status_page(struct intel_engine_cs *engine)
+=======
+static void cleanup_phys_status_page(struct intel_engine_cs *ring)
+{
+	struct drm_i915_private *dev_priv = to_i915(ring->dev);
+
+	if (!dev_priv->status_page_dmah)
+		return;
+
+	drm_pci_free(ring->dev, dev_priv->status_page_dmah);
+	ring->status_page.page_addr = NULL;
+}
+
+static void cleanup_status_page(struct intel_engine_cs *ring)
+>>>>>>> BRANCH (9ca1d5 Linux 4.4.14)
 {
 	struct drm_i915_gem_object *obj;
 
@@ -2016,7 +2031,11 @@ static void cleanup_status_page(struct intel_engine_cs *engine)
 
 static int init_status_page(struct intel_engine_cs *engine)
 {
+<<<<<<< HEAD   (a62c51 CHROMIUM: arm64: syscall: Define sys_call_ptr_t)
 	struct drm_i915_gem_object *obj = engine->status_page.obj;
+=======
+	struct drm_i915_gem_object *obj = ring->status_page.obj;
+>>>>>>> BRANCH (9ca1d5 Linux 4.4.14)
 
 	if (obj == NULL) {
 		unsigned flags;
@@ -2254,8 +2273,13 @@ static int intel_init_ring_buffer(struct drm_device *dev,
 		if (ret)
 			goto error;
 	} else {
+<<<<<<< HEAD   (a62c51 CHROMIUM: arm64: syscall: Define sys_call_ptr_t)
 		WARN_ON(engine->id != RCS);
 		ret = init_phys_status_page(engine);
+=======
+		WARN_ON(ring->id != RCS);
+		ret = init_phys_status_page(ring);
+>>>>>>> BRANCH (9ca1d5 Linux 4.4.14)
 		if (ret)
 			goto error;
 	}
@@ -2300,11 +2324,19 @@ void intel_cleanup_engine(struct intel_engine_cs *engine)
 	if (engine->cleanup)
 		engine->cleanup(engine);
 
+<<<<<<< HEAD   (a62c51 CHROMIUM: arm64: syscall: Define sys_call_ptr_t)
 	if (I915_NEED_GFX_HWS(engine->dev)) {
 		cleanup_status_page(engine);
 	} else {
 		WARN_ON(engine->id != RCS);
 		cleanup_phys_status_page(engine);
+=======
+	if (I915_NEED_GFX_HWS(ring->dev)) {
+		cleanup_status_page(ring);
+	} else {
+		WARN_ON(ring->id != RCS);
+		cleanup_phys_status_page(ring);
+>>>>>>> BRANCH (9ca1d5 Linux 4.4.14)
 	}
 
 	i915_cmd_parser_fini_ring(engine);

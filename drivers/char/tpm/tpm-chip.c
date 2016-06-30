@@ -224,6 +224,8 @@ struct tpm_chip *tpmm_chip_alloc(struct device *pdev,
 
 	dev_set_drvdata(pdev, chip);
 
+	devm_add_action(dev, (void (*)(void *)) put_device, &chip->dev);
+
 	return chip;
 }
 EXPORT_SYMBOL_GPL(tpmm_chip_alloc);
@@ -265,6 +267,7 @@ static void tpm_del_char_device(struct tpm_chip *chip)
 {
 	cdev_del(&chip->cdev);
 	device_del(&chip->dev);
+<<<<<<< HEAD   (a62c51 CHROMIUM: arm64: syscall: Define sys_call_ptr_t)
 
 	/* Make the chip unavailable. */
 	mutex_lock(&idr_lock);
@@ -277,6 +280,8 @@ static void tpm_del_char_device(struct tpm_chip *chip)
 		tpm2_shutdown(chip, TPM2_SU_CLEAR);
 	chip->ops = NULL;
 	up_write(&chip->ops_sem);
+=======
+>>>>>>> BRANCH (9ca1d5 Linux 4.4.14)
 }
 
 static int tpm1_chip_register(struct tpm_chip *chip)
@@ -374,10 +379,15 @@ int tpm_chip_register(struct tpm_chip *chip)
 	tpm_add_ppi(chip);
 
 	rc = tpm_add_char_device(chip);
+<<<<<<< HEAD   (a62c51 CHROMIUM: arm64: syscall: Define sys_call_ptr_t)
 	if (rc) {
 		tpm1_chip_unregister(chip);
 		return rc;
 	}
+=======
+	if (rc)
+		goto out_err;
+>>>>>>> BRANCH (9ca1d5 Linux 4.4.14)
 
 	/* INFINEON TPM WORKAROUND: Register shutdown callback that ensures we
 	 * don't shut down in the middle of a TPM command, or we may trigger
