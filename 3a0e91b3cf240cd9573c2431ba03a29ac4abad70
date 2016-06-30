@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "20ed7f38_3f5d2704",
+        "filename": "drivers/soc/mediatek/mtk-cmdq.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 1489,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2016-06-30T11:10:48Z",
+      "side": 1,
+      "message": "I think we should only remove wfe if the gce PC is currently still in a wfe instructions.  Otherwise, we are currently some arbitrary time *after* the event, so, we might as well wait for the next one.",
+      "range": {
+        "startLine": 1487,
+        "startChar": 0,
+        "endLine": 1489,
+        "endChar": 31
+      },
+      "revId": "3a0e91b3cf240cd9573c2431ba03a29ac4abad70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
