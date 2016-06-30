@@ -150,7 +150,7 @@ struct elants_data {
 	u8 buf[MAX_PACKET_SIZE];
 
 	bool wake_irq_enabled;
-	bool keep_power_in_suspend;
+	bool power_off_in_suspend;
 	bool unbinding;
 };
 
@@ -1077,10 +1077,11 @@ static int elants_i2c_power_on(struct elants_data *ts)
 	 * If we do not have reset gpio assume platform firmware
 	 * controls regulators and does power them on for us.
 	 */
-	if (IS_ERR_OR_NULL(ts->reset_gpio))
+	if (!ts->power_off_in_suspend)
 		return 0;
 
-	gpiod_set_value_cansleep(ts->reset_gpio, 1);
+	if (!IS_ERR_OR_NULL(ts->reset_gpio))
+		gpiod_set_value_cansleep(ts->reset_gpio, 1);
 
 	error = regulator_enable(ts->vcc33);
 	if (error) {
@@ -1106,7 +1107,8 @@ static int elants_i2c_power_on(struct elants_data *ts)
 	udelay(ELAN_POWERON_DELAY_USEC);
 
 release_reset_gpio:
-	gpiod_set_value_cansleep(ts->reset_gpio, 0);
+	if (!IS_ERR_OR_NULL(ts->reset_gpio))
+		gpiod_set_value_cansleep(ts->reset_gpio, 0);
 	if (error)
 		return error;
 
@@ -1125,12 +1127,13 @@ static void elants_i2c_power_off(void *_data)
 		return;
 	}
 
-	if (!IS_ERR_OR_NULL(ts->reset_gpio)) {
+	if (ts->power_off_in_suspend) {
 		/*
 		 * Activate reset gpio to prevent leakage through the
 		 * pin once we shut off power to the controller.
 		 */
-		gpiod_set_value_cansleep(ts->reset_gpio, 1);
+		if (!IS_ERR_OR_NULL(ts->reset_gpio))
+			gpiod_set_value_cansleep(ts->reset_gpio, 1);
 		regulator_disable(ts->vccio);
 		regulator_disable(ts->vcc33);
 	}
@@ -1184,6 +1187,20 @@ static int elants_i2c_probe(struct i2c_client *client,
 	if (IS_ERR(ts->reset_gpio)) {
 		error = PTR_ERR(ts->reset_gpio);
 
+		/*
+		 * On Chromebooks vendors like to source touch panels from
+		 * different vendors, but they are connected to the same
+		 * regulators/GPIO pin. The drivers also use asynchronous
+		 * probing, which means that more than one driver will
+		 * attempt to claim the reset line. If we find it busy,
+		 * let's try again later.
+		 */
+		if (error == -EBUSY) {
+			dev_info(&client->dev,
+				"reset gpio is busy, deferring probe\n");
+			return -EPROBE_DEFER;
+		}
+
 		if (error == -EPROBE_DEFER)
 			return error;
 
@@ -1193,8 +1210,19 @@ static int elants_i2c_probe(struct i2c_client *client,
 				error);
 			return error;
 		}
+	}
 
-		ts->keep_power_in_suspend = true;
+	/*
+	 * Systems using device tree should set up wakeup via DTS,
+	 * the rest will configure device as wakeup source by default.
+	 */
+	if (!client->dev.of_node)
+		device_init_wakeup(&client->dev, true);
+	else{
+		if (of_property_read_bool(client->dev.of_node, "power_off_in_suspend"))
+			ts->power_off_in_suspend = true;
+		else
+			ts->power_off_in_suspend = false;
 	}
 
 	error = elants_i2c_power_on(ts);
@@ -1282,13 +1310,6 @@ static int elants_i2c_probe(struct i2c_client *client,
 		return error;
 	}
 
-	/*
-	 * Systems using device tree should set up wakeup via DTS,
-	 * the rest will configure device as wakeup source by default.
-	 */
-	if (!client->dev.of_node)
-		device_init_wakeup(&client->dev, true);
-
 	error = sysfs_create_group(&client->dev.kobj, &elants_attribute_group);
 	if (error) {
 		dev_err(&client->dev, "failed to create sysfs attributes: %d\n",
@@ -1342,7 +1363,7 @@ static int __maybe_unused elants_i2c_suspend(struct device *dev)
 		 * that has reduced power consumption.
 		 */
 		ts->wake_irq_enabled = (enable_irq_wake(client->irq) == 0);
-	} else if (ts->keep_power_in_suspend) {
+	} else if (!ts->power_off_in_suspend) {
 		for (retry_cnt = 0; retry_cnt < MAX_RETRIES; retry_cnt++) {
 			error = elants_i2c_send(client, set_sleep_cmd,
 						sizeof(set_sleep_cmd));
@@ -1371,7 +1392,7 @@ static int __maybe_unused elants_i2c_resume(struct device *dev)
 		if (ts->wake_irq_enabled)
 			disable_irq_wake(client->irq);
 		elants_i2c_sw_reset(client);
-	} else if (ts->keep_power_in_suspend) {
+	} else if (!ts->power_off_in_suspend) {
 		for (retry_cnt = 0; retry_cnt < MAX_RETRIES; retry_cnt++) {
 			error = elants_i2c_send(client, set_active_cmd,
 						sizeof(set_active_cmd));
