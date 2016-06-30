@@ -14,6 +14,7 @@
  */
 
 #include <linux/ethtool.h>
+#include <linux/kernel.h>	/* for min() */
 #include <linux/netdevice.h>
 #include <linux/string.h>
 #include "edma.h"
@@ -113,8 +114,12 @@ static void edma_get_strings(struct net_device *netdev, uint32_t stringset,
 	switch (stringset) {
 	case ETH_SS_STATS:
 		for (i = 0; i < EDMA_STATS_LEN; i++) {
+			size_t gstring_len;
+			gstring_len = strlen(edma_gstrings_stats[i].stat_string);
+			gstring_len += 1;
+			gstring_len = min((size_t) ETH_GSTRING_LEN, gstring_len);
 			memcpy(p, edma_gstrings_stats[i].stat_string,
-				min(ETH_GSTRING_LEN, strlen(edma_gstrings_stats[i].stat_string) + 1));
+								gstring_len);
 			p += ETH_GSTRING_LEN;
 		}
 		break;
