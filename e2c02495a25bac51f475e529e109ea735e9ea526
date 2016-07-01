@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "600cd7ee_53ed7cbc",
+        "filename": "Documentation/devicetree/bindings/extcon/extcon-cros-ec.txt",
+        "patchSetId": 2
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2016-07-01T18:36:47Z",
+      "side": 1,
+      "message": "I guess this isn\u0027t upstream anyway.  If it was upstream, we\u0027d have to make this optional and default to 0 I guess...",
+      "range": {
+        "startLine": 12,
+        "startChar": 0,
+        "endLine": 12,
+        "endChar": 55
+      },
+      "revId": "e2c02495a25bac51f475e529e109ea735e9ea526",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "600cd7ee_736fe00b",
+        "filename": "drivers/extcon/extcon-cros_ec.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 594,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2016-07-01T18:36:47Z",
+      "side": 1,
+      "message": "This is the same as:\n\n info-\u003eport_id \u003e numports\n\n...right?  Since port_id is 0 based and numports is 1 based, I\u0027d think you want \u003e\u003d there, so:\n\n if (info-\u003eport_id \u003e\u003d num_ports) {\n\nSpecifically, if numports is \u003d and info_port_id \u003d 1 you want to error out.",
+      "range": {
+        "startLine": 594,
+        "startChar": 5,
+        "endLine": 594,
+        "endChar": 29
+      },
+      "revId": "e2c02495a25bac51f475e529e109ea735e9ea526",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
