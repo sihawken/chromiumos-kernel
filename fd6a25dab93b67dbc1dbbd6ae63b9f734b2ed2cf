@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "600cd7ee_f32f702d",
+        "filename": "drivers/extcon/extcon-cros_ec.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2016-07-01T19:24:22Z",
+      "side": 1,
+      "message": "done",
+      "parentUuid": "600cd7ee_73ac0047",
+      "range": {
+        "startLine": 142,
+        "startChar": 5,
+        "endLine": 143,
+        "endChar": 26
+      },
+      "revId": "fd6a25dab93b67dbc1dbbd6ae63b9f734b2ed2cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "600cd7ee_33b288a9",
         "filename": "drivers/extcon/extcon-cros_ec.c",
         "patchSetId": 2
@@ -36,6 +60,30 @@
       "writtenOn": "2016-07-01T18:46:32Z",
       "side": 1,
       "message": "nit: Could probably be on on line?",
+      "range": {
+        "startLine": 200,
+        "startChar": 5,
+        "endLine": 201,
+        "endChar": 26
+      },
+      "revId": "fd6a25dab93b67dbc1dbbd6ae63b9f734b2ed2cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "600cd7ee_53257c4d",
+        "filename": "drivers/extcon/extcon-cros_ec.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 201,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2016-07-01T19:24:22Z",
+      "side": 1,
+      "message": "done",
+      "parentUuid": "600cd7ee_33b288a9",
       "range": {
         "startLine": 200,
         "startChar": 5,
