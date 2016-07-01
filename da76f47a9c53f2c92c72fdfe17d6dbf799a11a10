@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3dd68a0d_a3b50490",
+        "filename": "drivers/gpu/drm/rockchip/analogix_dp-rockchip.c",
+        "patchSetId": 33
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2016-07-01T22:42:27Z",
+      "side": 1,
+      "message": "same thing here, what is this 10ms delay?",
+      "revId": "da76f47a9c53f2c92c72fdfe17d6dbf799a11a10",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
