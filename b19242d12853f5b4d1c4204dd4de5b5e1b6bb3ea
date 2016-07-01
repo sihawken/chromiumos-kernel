@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "cec4d2d4_a70da4e5",
+        "filename": "drivers/gpu/drm/rockchip/analogix_dp-rockchip.c",
+        "patchSetId": 28
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2016-07-01T22:42:27Z",
+      "side": 1,
+      "message": "this is indented with tabs, but above fields are indented with spaces. Please keep consistency. I guess tabs since the above struct also uses tabs?",
+      "revId": "b19242d12853f5b4d1c4204dd4de5b5e1b6bb3ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
