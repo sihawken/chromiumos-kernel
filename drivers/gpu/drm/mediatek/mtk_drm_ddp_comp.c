@@ -169,6 +169,7 @@ int mtk_ddp_comp_init(struct device *dev, struct device_node *node,
 	enum mtk_ddp_comp_type type;
 	struct device_node *larb_node;
 	struct platform_device *larb_pdev;
+	int ret;
 
 	if (comp_id < 0 || comp_id >= DDP_COMPONENT_ID_MAX)
 		return -EINVAL;
@@ -217,6 +218,11 @@ int mtk_ddp_comp_init(struct device *dev, struct device_node *node,
 		return -EPROBE_DEFER;
 	}
 	of_node_put(larb_node);
+
+	ret = mtk_smi_larb_get(&larb_pdev->dev);
+	if (ret < 0)
+		return ret;
+	mtk_smi_larb_put(&larb_pdev->dev);
 
 	comp->larb_dev = &larb_pdev->dev;
 

@@ -86,6 +86,13 @@ int mtk_smi_larb_get(struct device *larbdev)
 		return ret;
 	}
 
+	/* The iommu info may initialied after iommu_present is ready.*/
+	if (!larb->mmu) {
+		mtk_smi_disable(common);
+		mtk_smi_disable(&larb->smi);
+		return EPROBE_DEFER;
+	}
+
 	/* Configure the iommu info for this larb */
 	writel(*larb->mmu, larb->base + SMI_LARB_MMU_EN);
 
