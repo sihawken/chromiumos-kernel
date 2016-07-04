@@ -1070,7 +1070,7 @@ void tegra_crtc_dpms(struct drm_crtc *crtc, int mode)
 	struct drm_device *drm = crtc->dev;
 	struct drm_plane *plane;
 
-	if (mode == DRM_MODE_DPMS_OFF && dc->enabled) {
+	if (mode == DRM_MODE_DPMS_OFF) {
 		list_for_each_entry(plane, &drm->mode_config.plane_list, head) {
 			if (plane->crtc == crtc) {
 				tegra_plane_disable(plane);
@@ -1083,14 +1083,17 @@ void tegra_crtc_dpms(struct drm_crtc *crtc, int mode)
 			}
 		}
 
-		drm_vblank_off(drm, dc->pipe);
-		if (dc->emc_clk)
-			clk_set_rate(dc->emc_clk, 0);
+		if (dc->enabled) {
+			drm_vblank_off(drm, dc->pipe);
+			if (dc->emc_clk)
+				clk_set_rate(dc->emc_clk, 0);
+			dc->enabled = false;
+		}
+
 		tegra_dc_powergate_locked(dc);
-		dc->enabled = false;
 	}
 
-	if (mode == DRM_MODE_DPMS_ON && !dc->enabled) {
+	if (mode == DRM_MODE_DPMS_ON) {
 		if (!tegra_powergate_is_powered(tegra_dc_get_powergate_id(dc)))
 			tegra_dc_unpowergate_locked(dc);
 	}
