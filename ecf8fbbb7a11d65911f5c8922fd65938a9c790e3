@@ -16,6 +16,24 @@
       "revId": "ecf8fbbb7a11d65911f5c8922fd65938a9c790e3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3dbbeaf3_98c095ee",
+        "filename": "sound/soc/codecs/rt5645.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1138905
+      },
+      "writtenOn": "2016-07-04T01:17:53Z",
+      "side": 1,
+      "message": "Yes, thanks for your help!",
+      "parentUuid": "dd156e84_e5af163e",
+      "revId": "ecf8fbbb7a11d65911f5c8922fd65938a9c790e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
