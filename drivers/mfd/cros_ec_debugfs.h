@@ -19,6 +19,7 @@
 #define _DRV_CROS_EC_DEBUGFS_H_
 
 #include <linux/circ_buf.h>
+#include <linux/debugfs.h>
 #include <linux/spinlock.h>
 #include <linux/wait.h>
 
@@ -33,10 +34,12 @@
  * @log_mutex: mutex to protect circular buffer
  * @log_wq: waitqueue for log readers
  * @log_poll_work: recurring task to poll EC for new console log data
+ * @panicinfo_blob: panicinfo debugfs blob
  */
 struct cros_ec_debugfs {
 	struct cros_ec_dev *ec;
 	struct dentry *dir;
+	/* EC log */
 	struct circ_buf log_buffer;
 	uint8_t *ec_buffer;
 	size_t ec_buffer_size;
@@ -44,6 +47,8 @@ struct cros_ec_debugfs {
 	struct mutex log_mutex;
 	wait_queue_head_t log_wq;
 	struct delayed_work log_poll_work;
+	/* EC panicinfo */
+	struct debugfs_blob_wrapper panicinfo_blob;
 };
 
 /* debugfs stuff */

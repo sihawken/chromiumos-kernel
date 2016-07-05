@@ -461,6 +461,52 @@ static int cros_ec_create_battery(struct cros_ec_debugfs *debug_info)
 	return 0;
 }
 
+static int cros_ec_create_panicinfo(struct cros_ec_debugfs *debug_info)
+{
+	struct cros_ec_device *ec_dev = debug_info->ec->ec_dev;
+	int ret;
+	u8 *pdata;
+	struct cros_ec_command msg = {
+		.version = 0,
+		.command = EC_CMD_GET_PANIC_INFO,
+		.outdata = NULL,
+		.outsize = 0,
+		.insize = ec_dev->max_response,
+	};
+
+	pdata = devm_kzalloc(debug_info->ec->dev, msg.insize, GFP_KERNEL);
+	if (!pdata)
+		return -ENOMEM;
+
+	msg.indata = pdata;
+
+	ret = cros_ec_cmd_xfer(ec_dev, &msg);
+	if (ret < 0) {
+		dev_warn(debug_info->ec->dev, "Cannot read panicinfo.\n");
+		ret = 0;
+		goto free;
+	}
+
+	/* No panic data */
+	if (ret == 0)
+		goto free;
+
+	debug_info->panicinfo_blob.data = pdata;
+	debug_info->panicinfo_blob.size = ret;
+
+	if (!debugfs_create_blob("panicinfo",
+				 S_IFREG | S_IRUGO,
+				 debug_info->dir,
+				 &debug_info->panicinfo_blob))
+		return -ENOMEM;
+
+	return 0;
+
+free:
+	devm_kfree(debug_info->ec->dev, pdata);
+	return ret;
+}
+
 int cros_ec_debugfs_init(struct cros_ec_dev *ec)
 {
 	struct cros_ec_dev_platform *ec_platform = dev_get_platdata(ec->dev);
@@ -478,6 +524,10 @@ int cros_ec_debugfs_init(struct cros_ec_dev *ec)
 		return -ENOMEM;
 
 	ret = cros_ec_create_battery(debug_info);
+	if (ret)
+		goto remove_debugfs;
+
+	ret = cros_ec_create_panicinfo(debug_info);
 	if (ret)
 		goto remove_debugfs;
 
