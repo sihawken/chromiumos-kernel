@@ -426,7 +426,7 @@ void edma_stop_rx_tx(struct edma_hw *hw);
 void edma_free_irqs(struct edma_adapter *adapter);
 irqreturn_t edma_interrupt(int irq, void *dev);
 void edma_write_reg(u16 reg_addr, u32 reg_value);
-void edma_read_reg(u16 reg_addr, volatile u32 *reg_value);
+void edma_read_reg(u16 reg_addr, u32 *reg_value);
 struct net_device_stats *edma_get_stats(struct net_device *netdev);
 int edma_set_mac_addr(struct net_device *netdev, void *p);
 int edma_rx_flow_steer(struct net_device *dev, const struct sk_buff *skb,

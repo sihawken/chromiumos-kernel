@@ -273,7 +273,7 @@ static void edma_init_desc(struct edma_common_info *edma_cinfo)
 	struct edma_rfd_desc_ring *rfd_ring;
 	struct edma_tx_desc_ring *etdr;
 	int i = 0, j = 0;
-	volatile u32 data = 0;
+	u32 data = 0;
 	u16 hw_cons_idx = 0;
 
 	/* Set the base address of every TPD ring. */
@@ -387,7 +387,7 @@ static void edma_rx_complete(struct edma_common_info *edma_cinfo,
 	struct edma_rx_return_desc *rd;
 	u16 hash_type, rrd[8], cleaned_count = 0, length = 0, num_rfds = 1,
 	    sw_next_to_clean, hw_next_to_clean = 0, vlan = 0, ret_count = 0;
-        volatile u32 data = 0;
+        u32 data = 0;
 	u8 *vaddr;
 	int port_id, priority, i, drop_count = 0;
 	u16 count = erdr->count, rfd_avail;
@@ -846,7 +846,7 @@ static void edma_tx_complete(struct edma_common_info *edma_cinfo, int queue_id)
 
 	u16 sw_next_to_clean = etdr->sw_next_to_clean;
 	u16 hw_next_to_clean = 0;
-	volatile u32 data = 0;
+	u32 data = 0;
 	edma_read_reg(EDMA_REG_TPD_IDX_Q(queue_id), &data);
 	hw_next_to_clean = (data >> EDMA_TPD_CONS_IDX_SHIFT) & EDMA_TPD_CONS_IDX_MASK;
 
@@ -945,7 +945,7 @@ static void edma_tx_update_hw_idx(struct edma_common_info *edma_cinfo,
 		struct sk_buff *skb, int queue_id)
 {
 	struct edma_tx_desc_ring *etdr = edma_cinfo->tpd_ring[queue_id];
-	volatile u32 tpd_idx_data;
+	u32 tpd_idx_data;
 
 	/* Read and update the producer index */
 	edma_read_reg(EDMA_REG_TPD_IDX_Q(queue_id), &tpd_idx_data);
@@ -1818,7 +1818,7 @@ void edma_free_irqs(struct edma_adapter *adapter)
  */
 void edma_enable_rx_ctrl(struct edma_hw *hw)
 {
-	volatile u32 data;
+	u32 data;
 
 	edma_read_reg(EDMA_REG_RXQ_CTRL, &data);
 	data |= EDMA_RXQ_CTRL_EN;
@@ -1831,7 +1831,7 @@ void edma_enable_rx_ctrl(struct edma_hw *hw)
  */
 void edma_enable_tx_ctrl(struct edma_hw *hw)
 {
-	volatile u32 data;
+	u32 data;
 
 	edma_read_reg(EDMA_REG_TXQ_CTRL, &data);
 	data |= EDMA_TXQ_CTRL_TXQ_EN;
@@ -1844,7 +1844,7 @@ void edma_enable_tx_ctrl(struct edma_hw *hw)
  */
 void edma_stop_rx_tx(struct edma_hw *hw)
 {
-	volatile u32 data;
+	u32 data;
 
 	edma_read_reg(EDMA_REG_RXQ_CTRL, &data);
 	data &= ~EDMA_RXQ_CTRL_EN;
@@ -2050,7 +2050,7 @@ int edma_poll(struct napi_struct *napi, int budget)
 	struct edma_per_cpu_queues_info *edma_percpu_info = container_of(napi,
 		struct edma_per_cpu_queues_info, napi);
 	struct edma_common_info *edma_cinfo = edma_percpu_info->edma_cinfo;
-	volatile u32 reg_data;
+	u32 reg_data;
 	u32 shadow_rx_status, shadow_tx_status;
 	int queue_id;
 	int i, work_done = 0;

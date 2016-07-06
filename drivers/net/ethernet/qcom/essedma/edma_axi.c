@@ -75,7 +75,7 @@ void edma_write_reg(u16 reg_addr, u32 reg_value)
 	writel(reg_value, ((void __iomem *)(edma_hw_addr + reg_addr)));
 }
 
-void edma_read_reg(u16 reg_addr, volatile u32 *reg_value)
+void edma_read_reg(u16 reg_addr, u32 *reg_value)
 {
 	*reg_value = readl((void __iomem *)(edma_hw_addr + reg_addr));
 }
