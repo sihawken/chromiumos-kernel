@@ -87,7 +87,8 @@ static const char *const compat_hwcap_str[] = {
 	"idivt",
 	"vfpd32",
 	"lpae",
-	"evtstrm"
+	"evtstrm",
+	NULL
 };
 
 static const char *const compat_hwcap2_str[] = {
@@ -103,8 +104,12 @@ static const char *const compat_hwcap2_str[] = {
 static int c_show(struct seq_file *m, void *v)
 {
 	int i, j;
+<<<<<<< HEAD   (56c061 CHROMIUM: config: turn on MTD/M25P80 for armel)
 	bool compat = IS_ENABLED(CONFIG_COMPAT) /* HACK, since our 32-bit tasks don't have PER_LINUX32... */
 		      || personality(current->personality) == PER_LINUX32;
+=======
+	bool compat = personality(current->personality) == PER_LINUX32;
+>>>>>>> BRANCH (9ca1d5 Linux 4.4.14)
 
 	for_each_online_cpu(i) {
 		struct cpuinfo_arm64 *cpuinfo = &per_cpu(cpu_data, i);
