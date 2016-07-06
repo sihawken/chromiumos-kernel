@@ -364,6 +364,13 @@ static int crb_acpi_remove(struct acpi_device *device)
 	struct device *dev = &device->dev;
 	struct tpm_chip *chip = dev_get_drvdata(dev);
 
+<<<<<<< HEAD   (56c061 CHROMIUM: config: turn on MTD/M25P80 for armel)
+	tpm_chip_unregister(chip);
+=======
+	if (chip->flags & TPM_CHIP_FLAG_TPM2)
+		tpm2_shutdown(chip, TPM2_SU_CLEAR);
+>>>>>>> BRANCH (9ca1d5 Linux 4.4.14)
+
 	tpm_chip_unregister(chip);
 
 	return 0;

@@ -169,12 +169,20 @@ struct stepping_info {
 	char substepping;
 };
 
+<<<<<<< HEAD   (56c061 CHROMIUM: config: turn on MTD/M25P80 for armel)
 /*
  * Kabylake derivated from Skylake H0, so SKL H0
  * is the right firmware for KBL A0 (revid 0).
  */
 static const struct stepping_info kbl_stepping_info[] = {
 	{'H', '0'}, {'I', '0'}
+=======
+static const struct stepping_info skl_stepping_info[] = {
+		{'A', '0'}, {'B', '0'}, {'C', '0'},
+		{'D', '0'}, {'E', '0'}, {'F', '0'},
+		{'G', '0'}, {'H', '0'}, {'I', '0'},
+		{'J', '0'}, {'K', '0'}
+>>>>>>> BRANCH (9ca1d5 Linux 4.4.14)
 };
 
 static const struct stepping_info skl_stepping_info[] = {

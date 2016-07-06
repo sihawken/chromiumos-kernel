@@ -165,10 +165,14 @@ static const struct rockchip_cpuclk_reg_data rk3368_cpuclkb_data = {
 	.core_reg = RK3368_CLKSEL_CON(0),
 	.div_core_shift = 0,
 	.div_core_mask = 0x1f,
+<<<<<<< HEAD   (56c061 CHROMIUM: config: turn on MTD/M25P80 for armel)
 	.mux_core_alt = 1,
 	.mux_core_main = 0,
 	.mux_core_shift = 7,
 	.mux_core_mask = 0x1,
+=======
+	.mux_core_shift = 7,
+>>>>>>> BRANCH (9ca1d5 Linux 4.4.14)
 };
 
 static const struct rockchip_cpuclk_reg_data rk3368_cpuclkl_data = {
