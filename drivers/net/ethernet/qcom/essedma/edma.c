@@ -18,7 +18,7 @@
 #include "ess_edma.h"
 #include "edma.h"
 
-extern struct net_device *netdev[EDMA_MAX_PORTID_SUPPORTED];
+extern struct net_device *edma_netdev[EDMA_MAX_PORTID_SUPPORTED];
 bool edma_stp_rstp;
 u16 edma_ath_eth_type;
 
@@ -203,7 +203,7 @@ static __always_inline int edma_alloc_rx_buf(struct edma_common_info *edma_cinfo
 			skb = sw_desc->skb;
 		else {
 			/* alloc skb */
-			skb = netdev_alloc_skb(netdev[0], length);
+			skb = netdev_alloc_skb(edma_netdev[0], length);
 			if (unlikely(!skb)) {
 				/* Better luck next round */
 				break;
@@ -1894,8 +1894,8 @@ int edma_fill_netdev(struct edma_common_info *edma_cinfo, int queue_id, int dev,
 		return -1;
 
 	/* Populate the netdev associated with the tpd ring */
-	etdr->netdev[i] = netdev[dev];
-	etdr->nq[i] = netdev_get_tx_queue(netdev[dev], txq_id);
+	etdr->netdev[i] = edma_netdev[dev];
+	etdr->nq[i] = netdev_get_tx_queue(edma_netdev[dev], txq_id);
 
 	return 0;
 }

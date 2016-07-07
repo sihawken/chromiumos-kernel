@@ -25,34 +25,29 @@
 /* Weight round robin and virtual QID shift */
 #define EDMA_WRR_VID_SCTL_SHIFT 16
 
-char edma_axi_driver_name[] = "ess_edma";
-static const u32 default_msg = NETIF_MSG_DRV | NETIF_MSG_PROBE |
-	NETIF_MSG_LINK | NETIF_MSG_TIMER | NETIF_MSG_IFDOWN | NETIF_MSG_IFUP;
-
+static char edma_axi_driver_name[] = "ess_edma";
 static unsigned long edma_hw_addr;
+static struct timer_list edma_stats_timer;
+static char edma_tx_irq[16][64];
+static char edma_rx_irq[8][64];
 
-struct timer_list edma_stats_timer;
-
-char edma_tx_irq[16][64];
-char edma_rx_irq[8][64];
-struct net_device *netdev[EDMA_MAX_PORTID_SUPPORTED];
-u16 tx_start[4] = {EDMA_TXQ_START_CORE0, EDMA_TXQ_START_CORE1,
+static u16 tx_start[4] = {EDMA_TXQ_START_CORE0, EDMA_TXQ_START_CORE1,
 			EDMA_TXQ_START_CORE2, EDMA_TXQ_START_CORE3};
-u32 tx_mask[4] = {EDMA_TXQ_IRQ_MASK_CORE0, EDMA_TXQ_IRQ_MASK_CORE1,
+static u32 tx_mask[4] = {EDMA_TXQ_IRQ_MASK_CORE0, EDMA_TXQ_IRQ_MASK_CORE1,
 			EDMA_TXQ_IRQ_MASK_CORE2, EDMA_TXQ_IRQ_MASK_CORE3};
 
-int edma_default_ltag  __read_mostly = EDMA_LAN_DEFAULT_VLAN;
-int edma_default_wtag  __read_mostly = EDMA_WAN_DEFAULT_VLAN;
-int edma_default_group1_vtag  __read_mostly = EDMA_DEFAULT_GROUP1_VLAN;
-int edma_default_group2_vtag  __read_mostly = EDMA_DEFAULT_GROUP2_VLAN;
-int edma_default_group3_vtag  __read_mostly = EDMA_DEFAULT_GROUP3_VLAN;
-int edma_default_group4_vtag  __read_mostly = EDMA_DEFAULT_GROUP4_VLAN;
-int edma_default_group5_vtag  __read_mostly = EDMA_DEFAULT_GROUP5_VLAN;
+static int edma_default_ltag  __read_mostly = EDMA_LAN_DEFAULT_VLAN;
+static int edma_default_wtag  __read_mostly = EDMA_WAN_DEFAULT_VLAN;
+static int edma_default_group1_vtag  __read_mostly = EDMA_DEFAULT_GROUP1_VLAN;
+static int edma_default_group2_vtag  __read_mostly = EDMA_DEFAULT_GROUP2_VLAN;
+static int edma_default_group3_vtag  __read_mostly = EDMA_DEFAULT_GROUP3_VLAN;
+static int edma_default_group4_vtag  __read_mostly = EDMA_DEFAULT_GROUP4_VLAN;
+static int edma_default_group5_vtag  __read_mostly = EDMA_DEFAULT_GROUP5_VLAN;
 
-int edma_weight_assigned_to_q __read_mostly;
-int edma_queue_to_virtual_q __read_mostly;
-bool edma_enable_rstp  __read_mostly;
-int edma_athr_hdr_eth_type __read_mostly;
+static int edma_weight_assigned_to_q __read_mostly;
+static int edma_queue_to_virtual_q __read_mostly;
+static bool edma_enable_rstp  __read_mostly;
+static int edma_athr_hdr_eth_type __read_mostly;
 
 static int page_mode;
 module_param(page_mode, int, 0);
@@ -69,6 +64,8 @@ MODULE_PARM_DESC(jumbo_mru, "enable fraglist support");
 static int num_rxq = 4;
 module_param(num_rxq, int, 0);
 MODULE_PARM_DESC(num_rxq, "change the number of rx queues");
+
+struct net_device *edma_netdev[EDMA_MAX_PORTID_SUPPORTED];
 
 void edma_write_reg(u16 reg_addr, u32 reg_value)
 {
@@ -188,12 +185,12 @@ static int edma_change_default_lan_vlan(struct ctl_table *table, int write,
 	struct edma_adapter *adapter;
 	int ret;
 
-	if (!netdev[1]) {
+	if (!edma_netdev[1]) {
 		pr_err("Netdevice for default_lan does not exist\n");
 		return -1;
 	}
 
-	adapter = netdev_priv(netdev[1]);
+	adapter = netdev_priv(edma_netdev[1]);
 
 	ret = proc_dointvec(table, write, buffer, lenp, ppos);
 
@@ -209,12 +206,12 @@ static int edma_change_default_wan_vlan(struct ctl_table *table, int write,
 	struct edma_adapter *adapter;
 	int ret;
 
-	if (!netdev[0]) {
+	if (!edma_netdev[0]) {
 		pr_err("Netdevice for default_wan does not exist\n");
 		return -1;
 	}
 
-	adapter = netdev_priv(netdev[0]);
+	adapter = netdev_priv(edma_netdev[0]);
 
 	ret = proc_dointvec(table, write, buffer, lenp, ppos);
 
@@ -231,12 +228,12 @@ static int edma_change_group1_vtag(struct ctl_table *table, int write,
 	struct edma_common_info *edma_cinfo;
 	int ret;
 
-	if (!netdev[0]) {
+	if (!edma_netdev[0]) {
 		pr_err("Netdevice for Group 1 does not exist\n");
 		return -1;
 	}
 
-	adapter = netdev_priv(netdev[0]);
+	adapter = netdev_priv(edma_netdev[0]);
 	edma_cinfo = adapter->edma_cinfo;
 
 	ret = proc_dointvec(table, write, buffer, lenp, ppos);
@@ -254,12 +251,12 @@ static int edma_change_group2_vtag(struct ctl_table *table, int write,
 	struct edma_common_info *edma_cinfo;
 	int ret;
 
-	if (!netdev[1]) {
+	if (!edma_netdev[1]) {
 		pr_err("Netdevice for Group 2 does not exist\n");
 		return -1;
 	}
 
-	adapter = netdev_priv(netdev[1]);
+	adapter = netdev_priv(edma_netdev[1]);
 	edma_cinfo = adapter->edma_cinfo;
 
 	ret = proc_dointvec(table, write, buffer, lenp, ppos);
@@ -277,12 +274,12 @@ static int edma_change_group3_vtag(struct ctl_table *table, int write,
 	struct edma_common_info *edma_cinfo;
 	int ret;
 
-	if (!netdev[2]) {
+	if (!edma_netdev[2]) {
 		pr_err("Netdevice for Group 3 does not exist\n");
 		return -1;
 	}
 
-	adapter = netdev_priv(netdev[2]);
+	adapter = netdev_priv(edma_netdev[2]);
 	edma_cinfo = adapter->edma_cinfo;
 
 	ret = proc_dointvec(table, write, buffer, lenp, ppos);
@@ -300,12 +297,12 @@ static int edma_change_group4_vtag(struct ctl_table *table, int write,
 	struct edma_common_info *edma_cinfo;
 	int ret;
 
-	if (!netdev[3]) {
+	if (!edma_netdev[3]) {
 		pr_err("Netdevice for Group 4 does not exist\n");
 		return -1;
 	}
 
-	adapter = netdev_priv(netdev[3]);
+	adapter = netdev_priv(edma_netdev[3]);
 	edma_cinfo = adapter->edma_cinfo;
 
 	ret = proc_dointvec(table, write, buffer, lenp, ppos);
@@ -323,12 +320,12 @@ static int edma_change_group5_vtag(struct ctl_table *table, int write,
 	struct edma_common_info *edma_cinfo;
 	int ret;
 
-	if (!netdev[4]) {
+	if (!edma_netdev[4]) {
 		pr_err("Netdevice for Group 5 does not exist\n");
 		return -1;
 	}
 
-	adapter = netdev_priv(netdev[4]);
+	adapter = netdev_priv(edma_netdev[4]);
 	edma_cinfo = adapter->edma_cinfo;
 
 	ret = proc_dointvec(table, write, buffer, lenp, ppos);
@@ -566,23 +563,23 @@ static int edma_axi_probe(struct platform_device *pdev)
 		goto err_cinfo;
 	}
 
-	/* Initialize the netdev array before allocation to avoid double free */
+	/* Initialize the edma_netdev array before allocation to avoid double free */
 	for (i = 0 ; i < edma_cinfo->num_gmac ; i++)
-		netdev[i] = NULL;
+		edma_netdev[i] = NULL;
 
 	for (i = 0 ; i < edma_cinfo->num_gmac ; i++) {
-		netdev[i] = alloc_etherdev_mqs(sizeof(struct edma_adapter),
+		edma_netdev[i] = alloc_etherdev_mqs(sizeof(struct edma_adapter),
 			EDMA_NETDEV_TX_QUEUE, EDMA_NETDEV_RX_QUEUE);
 
-		if (!netdev[i]) {
+		if (!edma_netdev[i]) {
 			dev_err(&pdev->dev, "net device alloc fails for index=%d\n", i);
 			err = -ENODEV;
 			goto err_ioremap;
 		}
 
-		SET_NETDEV_DEV(netdev[i], &pdev->dev);
-		platform_set_drvdata(pdev, netdev[i]);
-		edma_cinfo->netdev[i] = netdev[i];
+		SET_NETDEV_DEV(edma_netdev[i], &pdev->dev);
+		platform_set_drvdata(pdev, edma_netdev[i]);
+		edma_cinfo->netdev[i] = edma_netdev[i];
 	}
 
 	/* Fill ring details */
@@ -738,7 +735,7 @@ static int edma_axi_probe(struct platform_device *pdev)
 
 		mac_addr = of_get_mac_address(pnp);
 		if (mac_addr)
-			memcpy(netdev[idx_mac]->dev_addr, mac_addr, ETH_ALEN);
+			memcpy(edma_netdev[idx_mac]->dev_addr, mac_addr, ETH_ALEN);
 
 		idx_mac++;
 	}
@@ -746,8 +743,8 @@ static int edma_axi_probe(struct platform_device *pdev)
 	/* Populate the adapter structure register the netdevice */
 	for (i = 0; i < edma_cinfo->num_gmac; i++) {
 		int k, m;
-		adapter[i] = netdev_priv(netdev[i]);
-		adapter[i]->netdev = netdev[i];
+		adapter[i] = netdev_priv(edma_netdev[i]);
+		adapter[i]->netdev = edma_netdev[i];
 		adapter[i]->pdev = pdev;
 		for (j = 0; j < EDMA_NR_CPU; j++) {
 			m = i % 2;
@@ -764,56 +761,57 @@ static int edma_axi_probe(struct platform_device *pdev)
 		}
 
 		adapter[i]->edma_cinfo = edma_cinfo;
-		netdev[i]->netdev_ops = &edma_axi_netdev_ops;
-		netdev[i]->features = NETIF_F_HW_CSUM | NETIF_F_RXCSUM | NETIF_F_HW_VLAN_CTAG_TX
+
+		edma_netdev[i]->netdev_ops = &edma_axi_netdev_ops;
+		edma_netdev[i]->features = NETIF_F_HW_CSUM | NETIF_F_RXCSUM | NETIF_F_HW_VLAN_CTAG_TX
 				| NETIF_F_HW_VLAN_CTAG_RX | NETIF_F_SG | NETIF_F_TSO |
 					NETIF_F_TSO6 | NETIF_F_GRO;
-		netdev[i]->hw_features = NETIF_F_HW_CSUM | NETIF_F_RXCSUM | NETIF_F_HW_VLAN_CTAG_RX
+		edma_netdev[i]->hw_features = NETIF_F_HW_CSUM | NETIF_F_RXCSUM | NETIF_F_HW_VLAN_CTAG_RX
 				| NETIF_F_SG | NETIF_F_TSO | NETIF_F_TSO6 | NETIF_F_GRO;
-		netdev[i]->vlan_features = NETIF_F_HW_CSUM | NETIF_F_SG | NETIF_F_TSO | NETIF_F_TSO6 | NETIF_F_GRO;
-		netdev[i]->wanted_features = NETIF_F_HW_CSUM | NETIF_F_SG | NETIF_F_TSO | NETIF_F_TSO6 | NETIF_F_GRO;
+		edma_netdev[i]->vlan_features = NETIF_F_HW_CSUM | NETIF_F_SG | NETIF_F_TSO | NETIF_F_TSO6 | NETIF_F_GRO;
+		edma_netdev[i]->wanted_features = NETIF_F_HW_CSUM | NETIF_F_SG | NETIF_F_TSO | NETIF_F_TSO6 | NETIF_F_GRO;
 
 #ifdef CONFIG_RFS_ACCEL
-		netdev[i]->features |=  NETIF_F_RXHASH | NETIF_F_NTUPLE;
-		netdev[i]->hw_features |=  NETIF_F_RXHASH | NETIF_F_NTUPLE;
-		netdev[i]->vlan_features |= NETIF_F_RXHASH | NETIF_F_NTUPLE;
-		netdev[i]->wanted_features |= NETIF_F_RXHASH | NETIF_F_NTUPLE;
+		edma_netdev[i]->features |=  NETIF_F_RXHASH | NETIF_F_NTUPLE;
+		edma_netdev[i]->hw_features |=  NETIF_F_RXHASH | NETIF_F_NTUPLE;
+		edma_netdev[i]->vlan_features |= NETIF_F_RXHASH | NETIF_F_NTUPLE;
+		edma_netdev[i]->wanted_features |= NETIF_F_RXHASH | NETIF_F_NTUPLE;
 #endif
 
 		if (edma_cinfo->fraglist_mode) {
-			netdev[i]->features |= NETIF_F_FRAGLIST;
-			netdev[i]->hw_features |= NETIF_F_FRAGLIST;
-			netdev[i]->vlan_features |= NETIF_F_FRAGLIST;
-			netdev[i]->wanted_features |= NETIF_F_FRAGLIST;
+			edma_netdev[i]->features |= NETIF_F_FRAGLIST;
+			edma_netdev[i]->hw_features |= NETIF_F_FRAGLIST;
+			edma_netdev[i]->vlan_features |= NETIF_F_FRAGLIST;
+			edma_netdev[i]->wanted_features |= NETIF_F_FRAGLIST;
 		}
 
-		netdev[i]->ethtool_ops = &edma_ethtool_ops;
+		edma_netdev[i]->ethtool_ops = &edma_ethtool_ops;
 
 		/*
 	 	 * This just fill in some default MAC address
 	 	 */
-		if (!is_valid_ether_addr(netdev[i]->dev_addr)) {
-			random_ether_addr(netdev[i]->dev_addr);
+		if (!is_valid_ether_addr(edma_netdev[i]->dev_addr)) {
+			random_ether_addr(edma_netdev[i]->dev_addr);
 			pr_info("EDMA using MAC@ - using %02x:%02x:%02x:%02x:%02x:%02x\n",
-			*(netdev[i]->dev_addr), *(netdev[i]->dev_addr + 1),
-			*(netdev[i]->dev_addr + 2), *(netdev[i]->dev_addr + 3),
-			*(netdev[i]->dev_addr + 4), *(netdev[i]->dev_addr + 5));
+			*(edma_netdev[i]->dev_addr), *(edma_netdev[i]->dev_addr + 1),
+			*(edma_netdev[i]->dev_addr + 2), *(edma_netdev[i]->dev_addr + 3),
+			*(edma_netdev[i]->dev_addr + 4), *(edma_netdev[i]->dev_addr + 5));
 		}
 
-		err = register_netdev(netdev[i]);
+		err = register_netdev(edma_netdev[i]);
 		if (err)
 			goto err_register;
 
 		/* carrier off reporting is important to ethtool even BEFORE open */
-		netif_carrier_off(netdev[i]);
+		netif_carrier_off(edma_netdev[i]);
 
 		/* Allocate reverse irq cpu mapping structure for
 		* receive queues
 		*/
 #ifdef CONFIG_RFS_ACCEL
-		netdev[i]->rx_cpu_rmap =
+		edma_netdev[i]->rx_cpu_rmap =
 			alloc_irq_cpu_rmap(EDMA_NETDEV_RX_QUEUE);
-		if (!netdev[i]->rx_cpu_rmap) {
+		if (!edma_netdev[i]->rx_cpu_rmap) {
 			err = -ENOMEM;
 			goto err_rmap_alloc_fail;
 		}
@@ -852,7 +850,7 @@ static int edma_axi_probe(struct platform_device *pdev)
 			int port_bit = ffs(portid_bmp);
 			if (port_bit > EDMA_MAX_PORTID_SUPPORTED)
 				goto err_rmap_alloc_fail;
-			edma_cinfo->portid_netdev_lookup_tbl[port_bit] = netdev[idx];
+			edma_cinfo->portid_netdev_lookup_tbl[port_bit] = edma_netdev[idx];
 			portid_bmp &= ~(1 << (port_bit - 1));
 		}
 
@@ -902,7 +900,7 @@ static int edma_axi_probe(struct platform_device *pdev)
 	for (i = 0; i < EDMA_NR_CPU; i++) {
 		u8 rx_start;
 		edma_cinfo->edma_percpu_info[i].napi.state = 0;
-		netif_napi_add(netdev[0], &edma_cinfo->edma_percpu_info[i].napi,
+		netif_napi_add(edma_netdev[0], &edma_cinfo->edma_percpu_info[i].napi,
 					edma_poll, 64);
 		napi_enable(&edma_cinfo->edma_percpu_info[i].napi);
 		edma_cinfo->edma_percpu_info[i].tx_mask = tx_mask[i];
@@ -934,7 +932,7 @@ static int edma_axi_probe(struct platform_device *pdev)
 
 #ifdef CONFIG_RFS_ACCEL
 		for (j = edma_cinfo->edma_percpu_info[i].rx_start; j < rx_start + 2; j += 2) {
-			err = irq_cpu_rmap_add(netdev[0]->rx_cpu_rmap,
+			err = irq_cpu_rmap_add(edma_netdev[0]->rx_cpu_rmap,
 				edma_cinfo->rx_irq[j]);
 			if (err)
 				goto err_rmap_add_fail;
@@ -984,7 +982,7 @@ static int edma_axi_probe(struct platform_device *pdev)
 	for (i = 0; i < edma_cinfo->num_gmac; i++) {
 		if (adapter[i]->poll_required) {
 			adapter[i]->phydev =
-				phy_connect(netdev[i], (const char *)adapter[i]->phy_id,
+				phy_connect(edma_netdev[i], (const char *)adapter[i]->phy_id,
 					&edma_adjust_link, PHY_INTERFACE_MODE_SGMII);
 			if (IS_ERR(adapter[i]->phydev)) {
 				dev_dbg(&pdev->dev, "PHY attach FAIL");
@@ -1025,7 +1023,7 @@ err_reset:
 err_unregister_sysctl_tbl:
 err_rmap_alloc_fail:
 	for (i = 0; i < edma_cinfo->num_gmac; i++)
-		unregister_netdev(netdev[i]);
+		unregister_netdev(edma_netdev[i]);
 err_register:
 err_mdiobus_init_fail:
 	edma_free_rx_rings(edma_cinfo);
@@ -1037,8 +1035,8 @@ err_rx_qinit:
 err_tx_qinit:
 err_ioremap:
 	for (i = 0; i < edma_cinfo->num_gmac; i++) {
-		if (netdev[i])
-			free_netdev(netdev[i]);
+		if (edma_netdev[i])
+			free_netdev(edma_netdev[i]);
 	}
 err_cinfo:
 	vfree(edma_cinfo);
@@ -1055,12 +1053,12 @@ err_alloc:
  */
 static int edma_axi_remove(struct platform_device *pdev)
 {
-	struct edma_adapter *adapter = netdev_priv(netdev[0]);
+	struct edma_adapter *adapter = netdev_priv(edma_netdev[0]);
 	struct edma_common_info *edma_cinfo = adapter->edma_cinfo;
 	struct edma_hw *hw = &edma_cinfo->hw;
 	int i;
 	for (i = 0; i < edma_cinfo->num_gmac; i++)
-		unregister_netdev(netdev[i]);
+		unregister_netdev(edma_netdev[i]);
 
 	edma_stop_rx_tx(hw);
 	for (i = 0; i < EDMA_NR_CPU; i++)
@@ -1071,13 +1069,13 @@ static int edma_axi_remove(struct platform_device *pdev)
 	edma_write_reg(EDMA_REG_TX_ISR, 0xffff);
 #ifdef CONFIG_RFS_ACCEL
 	for (i = 0; i < edma_cinfo->num_gmac; i++) {
-		free_irq_cpu_rmap(netdev[0]->rx_cpu_rmap);
-		netdev[0]->rx_cpu_rmap = NULL;
+		free_irq_cpu_rmap(edma_netdev[0]->rx_cpu_rmap);
+		edma_netdev[0]->rx_cpu_rmap = NULL;
 	}
 #endif
 
 	for (i = 0; i < edma_cinfo->num_gmac; i++) {
-		struct edma_adapter *adapter = netdev_priv(netdev[i]);
+		struct edma_adapter *adapter = netdev_priv(edma_netdev[i]);
 		if (adapter->phydev)
 			phy_disconnect(adapter->phydev);
 	}
@@ -1091,7 +1089,7 @@ static int edma_axi_remove(struct platform_device *pdev)
 	edma_free_rx_rings(edma_cinfo);
 	edma_free_queues(edma_cinfo);
 	for (i = 0; i < edma_cinfo->num_gmac; i++)
-		free_netdev(netdev[i]);
+		free_netdev(edma_netdev[i]);
 
 	vfree(edma_cinfo);
 
