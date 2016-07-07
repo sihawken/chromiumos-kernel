@@ -280,6 +280,24 @@
     },
     {
       "key": {
+        "uuid": "3dbbeaf3_9b308f90",
+        "filename": "drivers/gpu/drm/rockchip/cdn-dp-reg.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 427,
+      "author": {
+        "id": 1114394
+      },
+      "writtenOn": "2016-07-07T02:08:19Z",
+      "side": 1,
+      "message": "Okay.\nActually, I can not find any property to changed this color space in drm framework, so set it to BT601 default.",
+      "parentUuid": "9d7a1632_ee2a3f84",
+      "revId": "3b2bacb0829e11ff5e9de040de8b64f82a3a5d94",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3dd68a0d_0714f542",
         "filename": "drivers/gpu/drm/rockchip/cdn-dp-reg.c",
         "patchSetId": 9
