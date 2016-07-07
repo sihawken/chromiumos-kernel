@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fd8f92ab_a417463d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1120930
+      },
+      "writtenOn": "2016-07-07T18:33:12Z",
+      "side": 1,
+      "message": "Maybe this other one too? Just guessing.\n\n  BUG\u003dchrome-os-partner:52727, chrome-os-partner:50715",
+      "revId": "449797680704f9a555736ba58f0bc287c059d122",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
