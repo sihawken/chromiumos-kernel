@@ -54,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "9d7a1632_4e335303",
+        "filename": "drivers/gpu/drm/rockchip/cdn-dp-core.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2016-07-07T01:36:26Z",
+      "side": 1,
+      "message": "Returning unknown state will mostly confuse user space. We should investigate why you can\u0027t load the firmware early on. I think it\u0027s fine to build the firmware into the kernel if we find out that it\u0027s required. The firmware API supports that.",
+      "parentUuid": "8f7c9458_82b95ae0",
+      "revId": "87d32fba3b6bd15c09df3e368f9bd0b34048c33c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2f800813_c7b03e5c",
         "filename": "drivers/gpu/drm/rockchip/cdn-dp-core.c",
         "patchSetId": 2
