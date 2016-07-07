@@ -299,7 +299,7 @@ static int edma_get_coalesce(struct net_device *netdev,
 {
 	u32 reg_val;
 
-	edma_get_tx_rx_coalesce(&reg_val);
+	edma_read_reg(EDMA_REG_IRQ_MODRT_TIMER_INIT, &reg_val);
 
 	/* We read the Interrupt Moderation Timer(IMT) register value,
 	 * use lower 16 bit for rx and higher 16 bit for Tx. We do a
