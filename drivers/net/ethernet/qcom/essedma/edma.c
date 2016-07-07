@@ -281,8 +281,7 @@ static void edma_init_desc(struct edma_common_info *edma_cinfo)
 		etdr = edma_cinfo->tpd_ring[i];
 
 		/* Update descriptor ring base address */
-		edma_write_reg(EDMA_REG_TPD_BASE_ADDR_Q(i),
-			(u32)(etdr->dma & 0xffffffff));
+		edma_write_reg(EDMA_REG_TPD_BASE_ADDR_Q(i), (u32) etdr->dma);
 		edma_read_reg(EDMA_REG_TPD_IDX_Q(i), &data);
 
 		/* Calculate hardware consumer index */
@@ -306,8 +305,7 @@ static void edma_init_desc(struct edma_common_info *edma_cinfo)
 	for (i = 0, j = 0; i < edma_cinfo->num_rx_queues; i++) {
 		rfd_ring = edma_cinfo->rfd_ring[j];
 		/* Update Receive Free descriptor ring base address */
-		edma_write_reg(EDMA_REG_RFD_BASE_ADDR_Q(j),
-			(u32)(rfd_ring->dma & 0xffffffff));
+		edma_write_reg(EDMA_REG_RFD_BASE_ADDR_Q(j), (u32)rfd_ring->dma);
 		j += ((edma_cinfo->num_rx_queues == 4) ? 2 : 1);
 	}
 
