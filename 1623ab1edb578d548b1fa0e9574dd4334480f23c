@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9d7a1632_6bd5e117",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1002133
+      },
+      "writtenOn": "2016-07-07T00:31:14Z",
+      "side": 1,
+      "message": "nit: Is that really what we want? I mean, I know that flashrom in Chrome OS wants that (and even there it\u0027s debatable... I think having separate --srwp-enable/--srwp-disable options would be better), but from a kernel interface point of view it seems unexpected. When I tell it to unlock some area I expect it to unlock that area, not mess with a completely independent register protection setting. There might be reasonable use cases for people to have both protected blocks without SRWP (I want to retain control but prevent accidental overwrites) and have no protection with locked SRWP (I want to be able to write the whole thing (maybe it\u0027s not the BIOS flash but some less important peripheral), but don\u0027t want any malware or accident to be able to permanently screw me). Wouldn\u0027t it make more sense to have a separate ioctl or some sysfs switch for this?",
+      "revId": "1623ab1edb578d548b1fa0e9574dd4334480f23c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
