@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "3dbbeaf3_acd79bca",
+        "filename": "drivers/soc/mediatek/mtk-cmdq.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 1488,
+      "author": {
+        "id": 1132319
+      },
+      "writtenOn": "2016-07-07T10:05:11Z",
+      "side": 1,
+      "message": "If we remove this checking, we should also remove CMDQ_THR_DISP_MISC related code. However, program will be failed if we remove CMDQ_THR_DISP_MISC before CL:357695. Do you want me to do this in this patch or in another patch?",
+      "parentUuid": "3dbbeaf3_8c529751",
+      "range": {
+        "startLine": 1487,
+        "startChar": 0,
+        "endLine": 1488,
+        "endChar": 55
+      },
+      "revId": "3a0e91b3cf240cd9573c2431ba03a29ac4abad70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "20ed7f38_3f5d2704",
         "filename": "drivers/soc/mediatek/mtk-cmdq.c",
         "patchSetId": 9
