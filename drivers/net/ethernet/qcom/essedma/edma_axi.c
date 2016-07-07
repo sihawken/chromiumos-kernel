@@ -31,9 +31,9 @@ static struct timer_list edma_stats_timer;
 static char edma_tx_irq[16][64];
 static char edma_rx_irq[8][64];
 
-static u16 tx_start[4] = {EDMA_TXQ_START_CORE0, EDMA_TXQ_START_CORE1,
+static u16 tx_start[EDMA_NR_CPU] = {EDMA_TXQ_START_CORE0, EDMA_TXQ_START_CORE1,
 			EDMA_TXQ_START_CORE2, EDMA_TXQ_START_CORE3};
-static u32 tx_mask[4] = {EDMA_TXQ_IRQ_MASK_CORE0, EDMA_TXQ_IRQ_MASK_CORE1,
+static u32 tx_mask[EDMA_NR_CPU] = {EDMA_TXQ_IRQ_MASK_CORE0, EDMA_TXQ_IRQ_MASK_CORE1,
 			EDMA_TXQ_IRQ_MASK_CORE2, EDMA_TXQ_IRQ_MASK_CORE3};
 
 static int edma_default_ltag  __read_mostly = EDMA_LAN_DEFAULT_VLAN;
@@ -584,7 +584,7 @@ static int edma_axi_probe(struct platform_device *pdev)
 
 	/* Fill ring details */
 	edma_cinfo->num_tx_queues = EDMA_MAX_TRANSMIT_QUEUE;
-	edma_cinfo->num_txq_per_core = (EDMA_MAX_TRANSMIT_QUEUE / 4);
+	edma_cinfo->num_txq_per_core = (EDMA_MAX_TRANSMIT_QUEUE / EDMA_NR_CPU);
 	edma_cinfo->tx_ring_count = EDMA_TX_RING_SIZE;
 
 	/* Update num rx queues based on module parameter */
