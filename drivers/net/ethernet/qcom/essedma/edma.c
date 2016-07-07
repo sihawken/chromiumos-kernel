@@ -309,12 +309,11 @@ static void edma_init_desc(struct edma_common_info *edma_cinfo)
 		j += ((edma_cinfo->num_rx_queues == 4) ? 2 : 1);
 	}
 
-	if (unlikely(edma_cinfo->page_mode))
-		data = (edma_cinfo->rx_page_buffer_len & EDMA_RX_BUF_SIZE_MASK)
-				<< EDMA_RX_BUF_SIZE_SHIFT;
-	else
-		data = (edma_cinfo->rx_head_buffer_len & EDMA_RX_BUF_SIZE_MASK)
-				<< EDMA_RX_BUF_SIZE_SHIFT;
+	data = edma_cinfo->rx_head_buffer_len;
+	if (edma_cinfo->page_mode)
+		data = edma_cinfo->rx_page_buffer_len;
+	data &= EDMA_RX_BUF_SIZE_MASK;
+	data <<= EDMA_RX_BUF_SIZE_SHIFT;
 
 	/* Update RFD ring size and RX buffer size */
 	data |= (edma_cinfo->rx_ring_count & EDMA_RFD_RING_SIZE_MASK)
