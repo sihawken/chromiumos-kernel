@@ -244,6 +244,24 @@
     },
     {
       "key": {
+        "uuid": "9d7a1632_ee2a3f84",
+        "filename": "drivers/gpu/drm/rockchip/cdn-dp-reg.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 427,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2016-07-07T01:36:26Z",
+      "side": 1,
+      "message": "Ah, can you document that this is color space conversion (and not sampling) in the code? I.e. please add some #define for these in the headers showing which color matrix this is.",
+      "parentUuid": "3dbbeaf3_1b547fb1",
+      "revId": "3b2bacb0829e11ff5e9de040de8b64f82a3a5d94",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3dd68a0d_0714f542",
         "filename": "drivers/gpu/drm/rockchip/cdn-dp-reg.c",
         "patchSetId": 9
