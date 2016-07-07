@@ -36,6 +36,24 @@
     },
     {
       "key": {
+        "uuid": "8f7c9458_82b95ae0",
+        "filename": "drivers/gpu/drm/rockchip/cdn-dp-core.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1114394
+      },
+      "writtenOn": "2016-07-07T01:31:27Z",
+      "side": 1,
+      "message": "After bind, the drm will trigger a detect, but the file system is not ready, this driver can not find the firmware, so maybe return a unknown state is fine?",
+      "parentUuid": "2f800813_e75622e1",
+      "revId": "87d32fba3b6bd15c09df3e368f9bd0b34048c33c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2f800813_c7b03e5c",
         "filename": "drivers/gpu/drm/rockchip/cdn-dp-core.c",
         "patchSetId": 2
@@ -47,6 +65,24 @@
       "writtenOn": "2016-06-10T23:40:59Z",
       "side": 1,
       "message": "so what happens if you have display, and get_modes is called? It seems like this would break display.\n\nTo fix this, I would move this training at hotplug detect, instead of doing it on every get_modes.",
+      "revId": "87d32fba3b6bd15c09df3e368f9bd0b34048c33c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8f7c9458_62bc56cf",
+        "filename": "drivers/gpu/drm/rockchip/cdn-dp-core.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1114394
+      },
+      "writtenOn": "2016-07-07T01:31:27Z",
+      "side": 1,
+      "message": "Yes, maybe move it to cdn_dp_pd_event_wq is good.",
+      "parentUuid": "2f800813_c7b03e5c",
       "revId": "87d32fba3b6bd15c09df3e368f9bd0b34048c33c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
