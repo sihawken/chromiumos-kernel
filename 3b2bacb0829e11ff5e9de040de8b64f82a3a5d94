@@ -141,6 +141,24 @@
     },
     {
       "key": {
+        "uuid": "3dbbeaf3_3b20633d",
+        "filename": "drivers/gpu/drm/rockchip/cdn-dp-core.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 223,
+      "author": {
+        "id": 1114394
+      },
+      "writtenOn": "2016-07-07T02:10:11Z",
+      "side": 1,
+      "message": "hmm, it should be dynamic, if we have \u003e2 encoder, and we only have 2 vop.",
+      "parentUuid": "9d7a1632_ee6ebfaf",
+      "revId": "3b2bacb0829e11ff5e9de040de8b64f82a3a5d94",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3dd68a0d_a7aa6938",
         "filename": "drivers/gpu/drm/rockchip/cdn-dp-core.c",
         "patchSetId": 9
