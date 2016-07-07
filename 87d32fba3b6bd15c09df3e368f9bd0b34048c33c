@@ -72,6 +72,24 @@
     },
     {
       "key": {
+        "uuid": "3dbbeaf3_7b26db5d",
+        "filename": "drivers/gpu/drm/rockchip/cdn-dp-core.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1114394
+      },
+      "writtenOn": "2016-07-07T02:08:19Z",
+      "side": 1,
+      "message": "Yes, if the firmware can built in kernel image, it would be easier. you mean define: CONFIG_FW_LOADER?",
+      "parentUuid": "9d7a1632_4e335303",
+      "revId": "87d32fba3b6bd15c09df3e368f9bd0b34048c33c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2f800813_c7b03e5c",
         "filename": "drivers/gpu/drm/rockchip/cdn-dp-core.c",
         "patchSetId": 2
