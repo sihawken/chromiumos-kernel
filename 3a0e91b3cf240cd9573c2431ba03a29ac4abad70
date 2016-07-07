@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "3dbbeaf3_0cf0c768",
+        "filename": "drivers/soc/mediatek/mtk-cmdq.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 1488,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2016-07-07T10:09:36Z",
+      "side": 1,
+      "message": "I don\u0027t follow.  Why must we remove DISP_MISC code?  Let\u0027s just leave it, and treat it the same as DSI0 \u0026 DPI0.",
+      "parentUuid": "3dbbeaf3_acd79bca",
+      "range": {
+        "startLine": 1487,
+        "startChar": 0,
+        "endLine": 1488,
+        "endChar": 55
+      },
+      "revId": "3a0e91b3cf240cd9573c2431ba03a29ac4abad70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "20ed7f38_3f5d2704",
         "filename": "drivers/soc/mediatek/mtk-cmdq.c",
         "patchSetId": 9
