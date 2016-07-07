@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9d7a1632_2b54b9b1",
+        "filename": "drivers/mtd/spi-nor/spi-nor.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 609,
+      "author": {
+        "id": 1002133
+      },
+      "writtenOn": "2016-07-07T00:32:06Z",
+      "side": 1,
+      "message": "nit: Make it clearer that this usually means that WP# pin is asserted?",
+      "revId": "ee8821baaa65bd349cd826560e11853e9d44dfdb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9d7a1632_8b592deb",
+        "filename": "drivers/mtd/spi-nor/spi-nor.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 614,
+      "author": {
+        "id": 1002133
+      },
+      "writtenOn": "2016-07-07T00:32:06Z",
+      "side": 1,
+      "message": "nit: This whole section could probably be refactored out into a helper (e.g. stm_update_sr(nor, old, new)).",
+      "revId": "ee8821baaa65bd349cd826560e11853e9d44dfdb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
