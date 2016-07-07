@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3dbbeaf3_4c26bfab",
+        "filename": "drivers/soc/mediatek/mtk-cmdq.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2016-07-07T17:36:53Z",
+      "side": 1,
+      "message": "oh, now I know what you mean.\n\nYou should probably:\n (1) move CL:357659 before this patch\n (2) make a new CL before this one that just removes support for tid\u003d\u003d2 (ie CMDQ_THR_DISP_MISC)\n (3) then this patch to do the WFE removal and update MAX_TASK_IN_THREAD/BUF_SIZE/BUF_NUM",
+      "range": {
+        "startLine": 140,
+        "startChar": 0,
+        "endLine": 140,
+        "endChar": 49
+      },
+      "revId": "c78520fc64f00df13f1a85b1c4240e550a98ed39",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
