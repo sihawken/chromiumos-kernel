@@ -36,6 +36,24 @@
     },
     {
       "key": {
+        "uuid": "3dbbeaf3_db3de782",
+        "filename": "drivers/gpu/drm/rockchip/cdn-dp-core.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1114394
+      },
+      "writtenOn": "2016-07-07T01:31:27Z",
+      "side": 1,
+      "message": "This hpd status is config in type-c phy, so this hpd status need update after power_on/power_off phy.",
+      "parentUuid": "3dd68a0d_071a35c1",
+      "revId": "3b2bacb0829e11ff5e9de040de8b64f82a3a5d94",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3dd68a0d_a75d0966",
         "filename": "drivers/gpu/drm/rockchip/cdn-dp-core.c",
         "patchSetId": 9
@@ -81,6 +99,24 @@
       "writtenOn": "2016-07-06T18:34:44Z",
       "side": 1,
       "message": "why do this at mode set time? you can do it on init and properly handle error cases",
+      "revId": "3b2bacb0829e11ff5e9de040de8b64f82a3a5d94",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3dbbeaf3_7b4dbb2b",
+        "filename": "drivers/gpu/drm/rockchip/cdn-dp-core.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 223,
+      "author": {
+        "id": 1114394
+      },
+      "writtenOn": "2016-07-07T01:31:27Z",
+      "side": 1,
+      "message": "this endpoint id will decided which vop can be used, and I copy it from edp driver, it is put in encoder_enable.",
+      "parentUuid": "3dd68a0d_a7d8a9fc",
       "revId": "3b2bacb0829e11ff5e9de040de8b64f82a3a5d94",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -138,6 +174,24 @@
     },
     {
       "key": {
+        "uuid": "3dbbeaf3_5b4af715",
+        "filename": "drivers/gpu/drm/rockchip/cdn-dp-core.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 524,
+      "author": {
+        "id": 1114394
+      },
+      "writtenOn": "2016-07-07T01:31:27Z",
+      "side": 1,
+      "message": "If request the firmware at init, we can not get userspace at that time, so I put it somewhere as late as possible. But it still failed when boot up with DP cable, then I add a 60 times retry below, it is a little ugly, Do you have a better solution?",
+      "parentUuid": "3dd68a0d_677221cb",
+      "revId": "3b2bacb0829e11ff5e9de040de8b64f82a3a5d94",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3dd68a0d_47251d0b",
         "filename": "drivers/gpu/drm/rockchip/cdn-dp-core.h",
         "patchSetId": 9
@@ -172,6 +226,24 @@
     },
     {
       "key": {
+        "uuid": "3dbbeaf3_1b547fb1",
+        "filename": "drivers/gpu/drm/rockchip/cdn-dp-reg.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 427,
+      "author": {
+        "id": 1114394
+      },
+      "writtenOn": "2016-07-07T01:31:27Z",
+      "side": 1,
+      "message": "for the BT_601, they are same. for BT_709, the YUV444 and YUV422 should be +8.",
+      "parentUuid": "3dd68a0d_8749e574",
+      "revId": "3b2bacb0829e11ff5e9de040de8b64f82a3a5d94",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3dd68a0d_0714f542",
         "filename": "drivers/gpu/drm/rockchip/cdn-dp-reg.c",
         "patchSetId": 9
@@ -189,6 +261,24 @@
     },
     {
       "key": {
+        "uuid": "3dbbeaf3_fb5f8bcd",
+        "filename": "drivers/gpu/drm/rockchip/cdn-dp-reg.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 464,
+      "author": {
+        "id": 1114394
+      },
+      "writtenOn": "2016-07-07T01:31:27Z",
+      "side": 1,
+      "message": "The YUV444 is same as RGB. and we do not support yuv420 right now, so I think remove the \"case YCBCR_4_2_0:\" in cdn_dp_get_msa_misc would be better",
+      "parentUuid": "3dd68a0d_0714f542",
+      "revId": "3b2bacb0829e11ff5e9de040de8b64f82a3a5d94",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3dd68a0d_4726fdc1",
         "filename": "drivers/gpu/drm/rockchip/cdn-dp-reg.c",
         "patchSetId": 9
@@ -200,6 +290,24 @@
       "writtenOn": "2016-07-06T18:34:44Z",
       "side": 1,
       "message": "is there a risk that val (32 bits) overflows for large pixel clocks?",
+      "revId": "3b2bacb0829e11ff5e9de040de8b64f82a3a5d94",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3dbbeaf3_db64c7a0",
+        "filename": "drivers/gpu/drm/rockchip/cdn-dp-reg.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 478,
+      "author": {
+        "id": 1114394
+      },
+      "writtenOn": "2016-07-07T01:31:27Z",
+      "side": 1,
+      "message": "Yes, it is a potential problems, 64 bits is safer",
+      "parentUuid": "3dd68a0d_4726fdc1",
       "revId": "3b2bacb0829e11ff5e9de040de8b64f82a3a5d94",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
