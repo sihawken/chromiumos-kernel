@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3dbbeaf3_db36078d",
+        "filename": "sound/soc/codecs/rt5645.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 815,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2016-07-07T01:58:33Z",
+      "side": 1,
+      "message": "Digital...",
+      "revId": "5cadeac2b3bdb019c4b07de3b1904db50d2bb66e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
