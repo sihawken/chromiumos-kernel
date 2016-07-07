@@ -97,6 +97,30 @@
     },
     {
       "key": {
+        "uuid": "3dbbeaf3_2c96eb03",
+        "filename": "drivers/soc/mediatek/mtk-cmdq.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 1488,
+      "author": {
+        "id": 1132319
+      },
+      "writtenOn": "2016-07-07T11:33:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3dbbeaf3_2cfb8b4a",
+      "range": {
+        "startLine": 1487,
+        "startChar": 0,
+        "endLine": 1488,
+        "endChar": 55
+      },
+      "revId": "3a0e91b3cf240cd9573c2431ba03a29ac4abad70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "20ed7f38_3f5d2704",
         "filename": "drivers/soc/mediatek/mtk-cmdq.c",
         "patchSetId": 9
@@ -120,6 +144,30 @@
     },
     {
       "key": {
+        "uuid": "3dbbeaf3_ecc6b30a",
+        "filename": "drivers/soc/mediatek/mtk-cmdq.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 1489,
+      "author": {
+        "id": 1132319
+      },
+      "writtenOn": "2016-07-07T11:33:07Z",
+      "side": 1,
+      "message": "Done. CL:358319",
+      "parentUuid": "20ed7f38_3f5d2704",
+      "range": {
+        "startLine": 1487,
+        "startChar": 0,
+        "endLine": 1489,
+        "endChar": 31
+      },
+      "revId": "3a0e91b3cf240cd9573c2431ba03a29ac4abad70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3dbbeaf3_6c4f43ad",
         "filename": "drivers/soc/mediatek/mtk-cmdq.c",
         "patchSetId": 9
@@ -131,6 +179,30 @@
       "writtenOn": "2016-07-07T09:40:38Z",
       "side": 1,
       "message": "And remove this part, too, since again the check will always be true.",
+      "range": {
+        "startLine": 1765,
+        "startChar": 0,
+        "endLine": 1767,
+        "endChar": 33
+      },
+      "revId": "3a0e91b3cf240cd9573c2431ba03a29ac4abad70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3dbbeaf3_8cb61799",
+        "filename": "drivers/soc/mediatek/mtk-cmdq.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 1767,
+      "author": {
+        "id": 1132319
+      },
+      "writtenOn": "2016-07-07T11:33:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3dbbeaf3_6c4f43ad",
       "range": {
         "startLine": 1765,
         "startChar": 0,
