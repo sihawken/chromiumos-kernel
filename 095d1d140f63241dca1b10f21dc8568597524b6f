@@ -46,6 +46,30 @@
       "revId": "095d1d140f63241dca1b10f21dc8568597524b6f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9d42162f_eb8f513c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1125159
+      },
+      "writtenOn": "2016-07-07T07:25:26Z",
+      "side": 1,
+      "message": "I ment here a wifi/bt card (combo) and this patch is to be able to recognize the BT chip",
+      "parentUuid": "dd380eb3_ad855d20",
+      "range": {
+        "startLine": 7,
+        "startChar": 25,
+        "endLine": 7,
+        "endChar": 32
+      },
+      "revId": "095d1d140f63241dca1b10f21dc8568597524b6f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
