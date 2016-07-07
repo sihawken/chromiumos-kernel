@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9d7a1632_2e0607c6",
+        "filename": "drivers/gpu/drm/tegra/sor.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 1252,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2016-07-07T02:30:36Z",
+      "side": 1,
+      "message": "what.",
+      "revId": "82ff44f7b04da32185271d6f58c3e870a626aafb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
