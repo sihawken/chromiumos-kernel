@@ -93,6 +93,30 @@
       "revId": "04a3cd9bbfe5145125af44ffa6d492a4d8464456",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5a142433_e232bcdd",
+        "filename": "drivers/char/tpm/tpm_tis_spi.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1152319
+      },
+      "writtenOn": "2016-07-08T05:52:16Z",
+      "side": 1,
+      "message": "I\u0027ve spotted a potential issue. Check if https://chromium-review.googlesource.com/#/c/359081/ fixes occasional ENOMEM/EINVAL cases. If it does, something is wrong with burstcnt reporting on the tpm side, but the driver must be more robust as well.",
+      "parentUuid": "5a142433_a28604c5",
+      "range": {
+        "startLine": 132,
+        "startChar": 1,
+        "endLine": 133,
+        "endChar": 17
+      },
+      "revId": "04a3cd9bbfe5145125af44ffa6d492a4d8464456",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
