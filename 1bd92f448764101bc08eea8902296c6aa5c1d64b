@@ -46,6 +46,30 @@
       "revId": "1bd92f448764101bc08eea8902296c6aa5c1d64b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5a142433_225e7460",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2016-07-08T03:33:18Z",
+      "side": 1,
+      "message": "OK, cool.  I figured I\u0027d upload this in case it helped you with testing.  When I see your new patch I\u0027ll adjust this one.",
+      "parentUuid": "5a142433_825f805e",
+      "range": {
+        "startLine": 10,
+        "startChar": 0,
+        "endLine": 12,
+        "endChar": 40
+      },
+      "revId": "1bd92f448764101bc08eea8902296c6aa5c1d64b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
