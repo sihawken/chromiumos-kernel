@@ -22,6 +22,30 @@
       "revId": "e1d0ab13e7b41424f2d54600c0bfe6e087504b1c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5a142433_ed7ced9a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2016-07-08T16:57:07Z",
+      "side": 1,
+      "message": "OK, new bug filed.",
+      "parentUuid": "5a142433_2d5e6560",
+      "range": {
+        "startLine": 12,
+        "startChar": 4,
+        "endLine": 12,
+        "endChar": 27
+      },
+      "revId": "e1d0ab13e7b41424f2d54600c0bfe6e087504b1c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
