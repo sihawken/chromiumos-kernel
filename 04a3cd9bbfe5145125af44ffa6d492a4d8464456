@@ -45,6 +45,30 @@
       "revId": "04a3cd9bbfe5145125af44ffa6d492a4d8464456",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5a142433_e27cfc9a",
+        "filename": "drivers/char/tpm/tpm_tis_spi.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1000294
+      },
+      "writtenOn": "2016-07-08T04:28:19Z",
+      "side": 1,
+      "message": "Yes let\u0027s change to a better error code and see. I\u0027ll try tomorrow.",
+      "parentUuid": "5a142433_227b14a5",
+      "range": {
+        "startLine": 132,
+        "startChar": 1,
+        "endLine": 133,
+        "endChar": 17
+      },
+      "revId": "04a3cd9bbfe5145125af44ffa6d492a4d8464456",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
