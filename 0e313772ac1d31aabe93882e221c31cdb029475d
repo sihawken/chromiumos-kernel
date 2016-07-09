@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5a142433_e20d1733",
+        "filename": "drivers/platform/chrome/cros_ec_dev.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 403,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2016-07-09T02:58:28Z",
+      "side": 1,
+      "message": "This\u0027ll be \"cros-ec-rtc\" if you change CL:351264.",
+      "range": {
+        "startLine": 403,
+        "startChar": 11,
+        "endLine": 403,
+        "endChar": 22
+      },
+      "revId": "0e313772ac1d31aabe93882e221c31cdb029475d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
