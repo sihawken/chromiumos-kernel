@@ -1300,7 +1300,11 @@ int vlv_force_gfx_clock(struct drm_i915_private *dev_priv, bool force_on)
 	if (!force_on)
 		return 0;
 
-	err = wait_for(COND, 20);
+	if (IS_VALLEYVIEW(dev_priv->dev))
+		err = wait_for(COND, 40);
+	else
+		err = wait_for(COND, 20);
+
 	if (err)
 		DRM_ERROR("timeout waiting for GFX clock force-on (%08x)\n",
 			  I915_READ(VLV_GTLC_SURVIVABILITY_REG));
