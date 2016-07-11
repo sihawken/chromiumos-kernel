@@ -16,6 +16,24 @@
       "revId": "82ff44f7b04da32185271d6f58c3e870a626aafb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3ad6900d_c6ebf6a9",
+        "filename": "drivers/gpu/drm/tegra/sor.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 1252,
+      "author": {
+        "id": 1113034
+      },
+      "writtenOn": "2016-07-11T23:55:49Z",
+      "side": 1,
+      "message": "Done. Did not apply the patch on drivers/gpu/drm/tegra/dsi.c\ndrivers/gpu/drm/tegra/sor.c",
+      "parentUuid": "9d7a1632_2e0607c6",
+      "revId": "82ff44f7b04da32185271d6f58c3e870a626aafb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
