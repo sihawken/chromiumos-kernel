@@ -16,6 +16,24 @@
       "revId": "a49ff5a633a3e81131c5e58e14650a2b51c2e721",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3ad6900d_a620b2f1",
+        "filename": "drivers/cpufreq/cpufreq.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 360,
+      "author": {
+        "id": 1001880
+      },
+      "writtenOn": "2016-07-11T23:58:11Z",
+      "side": 1,
+      "message": "Fixed by changing cur to an unsigned long long.",
+      "parentUuid": "5a142433_4213a851",
+      "revId": "a49ff5a633a3e81131c5e58e14650a2b51c2e721",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
