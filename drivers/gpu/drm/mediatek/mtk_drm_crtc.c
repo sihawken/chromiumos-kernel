@@ -339,6 +339,7 @@ static void mtk_crtc_ddp_hw_fini(struct mtk_drm_crtc *mtk_crtc)
 		mtk_ddp_comp_stop(mtk_crtc->ddp_comp[i], cmdq_handle);
 	cmdq_rec_flush(cmdq_handle);
 	cmdq_rec_destroy(cmdq_handle);
+	drm_crtc_vblank_off(&mtk_crtc->base);
 
 	for (i = 0; i < mtk_crtc->ddp_comp_nr; i++)
 		mtk_disp_mutex_remove_comp(mtk_crtc->mutex,
@@ -392,7 +393,6 @@ static void mtk_drm_crtc_disable(struct drm_crtc *crtc)
 		return;
 
 	mtk_crtc->enabled = false;
-	drm_crtc_vblank_off(crtc);
 	mtk_crtc_ddp_hw_fini(mtk_crtc);
 	mtk_smi_larb_put(ovl->larb_dev);
 }
