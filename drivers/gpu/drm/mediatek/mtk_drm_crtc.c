@@ -66,11 +66,6 @@ struct mtk_drm_crtc {
 struct mtk_crtc_state {
 	struct drm_crtc_state		base;
 	struct cmdq_rec			*cmdq_handle;
-
-	bool				pending_config;
-	unsigned int			pending_width;
-	unsigned int			pending_height;
-	unsigned int			pending_vrefresh;
 };
 
 static inline struct mtk_drm_crtc *to_mtk_crtc(struct drm_crtc *c)
@@ -173,17 +168,6 @@ static bool mtk_drm_crtc_mode_fixup(struct drm_crtc *crtc,
 {
 	/* Nothing to do here, but this callback is mandatory. */
 	return true;
-}
-
-static void mtk_drm_crtc_mode_set_nofb(struct drm_crtc *crtc)
-{
-	struct mtk_crtc_state *state = to_mtk_crtc_state(crtc->state);
-
-	state->pending_width = crtc->mode.hdisplay;
-	state->pending_height = crtc->mode.vdisplay;
-	state->pending_vrefresh = crtc->mode.vrefresh;
-	wmb();	/* Make sure the above parameters are set before update */
-	state->pending_config = true;
 }
 
 int mtk_drm_crtc_enable_vblank(struct drm_device *drm, unsigned int pipe)
@@ -505,7 +489,6 @@ static const struct drm_crtc_funcs mtk_crtc_funcs = {
 
 static const struct drm_crtc_helper_funcs mtk_crtc_helper_funcs = {
 	.mode_fixup	= mtk_drm_crtc_mode_fixup,
-	.mode_set_nofb	= mtk_drm_crtc_mode_set_nofb,
 	.enable		= mtk_drm_crtc_enable,
 	.disable	= mtk_drm_crtc_disable,
 	.atomic_begin	= mtk_drm_crtc_atomic_begin,
