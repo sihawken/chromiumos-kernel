@@ -16,6 +16,24 @@
       "revId": "a04aa32ffc2717ab41bf8468baef4ee94125b53f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1a80ec12_670cf291",
+        "filename": "kernel/sched/fair.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 4785,
+      "author": {
+        "id": 1001646
+      },
+      "writtenOn": "2016-07-12T03:07:04Z",
+      "side": 1,
+      "message": "SCHED_LOAD_SCALE or plain 1024 should be both acceptable in mainline.",
+      "parentUuid": "3ad6900d_090b311e",
+      "revId": "a04aa32ffc2717ab41bf8468baef4ee94125b53f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
