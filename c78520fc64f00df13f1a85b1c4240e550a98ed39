@@ -22,6 +22,30 @@
       "revId": "c78520fc64f00df13f1a85b1c4240e550a98ed39",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1a80ec12_277bdad6",
+        "filename": "drivers/soc/mediatek/mtk-cmdq.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1132319
+      },
+      "writtenOn": "2016-07-12T03:13:09Z",
+      "side": 1,
+      "message": "Done. Add CL:360010 for (2).",
+      "parentUuid": "3dbbeaf3_4c26bfab",
+      "range": {
+        "startLine": 140,
+        "startChar": 0,
+        "endLine": 140,
+        "endChar": 49
+      },
+      "revId": "c78520fc64f00df13f1a85b1c4240e550a98ed39",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
