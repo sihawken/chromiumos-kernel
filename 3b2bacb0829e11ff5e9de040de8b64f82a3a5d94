@@ -177,6 +177,24 @@
     },
     {
       "key": {
+        "uuid": "3ad6900d_c92ea99b",
+        "filename": "drivers/gpu/drm/rockchip/cdn-dp-core.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 223,
+      "author": {
+        "id": 1113144
+      },
+      "writtenOn": "2016-07-12T02:44:07Z",
+      "side": 1,
+      "message": "it\u0027s dynamic, encoder can connect to vop 0, or vop 1, it depends by user.\n\nusers can dynamic change it at runtime.",
+      "parentUuid": "fd8f92ab_67fe203b",
+      "revId": "3b2bacb0829e11ff5e9de040de8b64f82a3a5d94",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3dd68a0d_a7aa6938",
         "filename": "drivers/gpu/drm/rockchip/cdn-dp-core.c",
         "patchSetId": 9
