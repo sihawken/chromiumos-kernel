@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "1a80ec12_e73e2217",
+        "filename": "kernel/sched/fair.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 4759,
+      "author": {
+        "id": 1001646
+      },
+      "writtenOn": "2016-07-12T02:54:17Z",
+      "side": 1,
+      "message": "In CFS the load / util are scaled to 0..1024. ARM simply chose SCHED_CAPACITY_SCALE to be the same as the default CFS scale. If you look around in sched/fair.c you can see plain 1024 in many places. Using 1024 here is probably following the scheduler coding convention.",
+      "parentUuid": "3ad6900d_4670c689",
+      "revId": "ae463a386446715334e85daed90579a84cf7b76a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3ad6900d_866ace97",
         "filename": "kernel/sched/fair.c",
         "patchSetId": 5
