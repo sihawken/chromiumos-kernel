@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "1a80ec12_8a8d6bf6",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1115919
+      },
+      "writtenOn": "2016-07-13T18:48:04Z",
+      "side": 1,
+      "message": "SG. Done.",
+      "parentUuid": "3ad6900d_710f37e0",
+      "revId": "0ae01b52b6d464e3dfd9612fed7a4e438b2f9c50",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3ad6900d_91f03b02",
         "filename": "security/chromiumos/alt-syscall.c",
         "patchSetId": 1
@@ -30,6 +48,24 @@
       "writtenOn": "2016-07-13T18:23:52Z",
       "side": 1,
       "message": "this and below are both correct, can they go in a separate change?",
+      "revId": "0ae01b52b6d464e3dfd9612fed7a4e438b2f9c50",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1a80ec12_aa8a2fd9",
+        "filename": "security/chromiumos/alt-syscall.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 416,
+      "author": {
+        "id": 1115919
+      },
+      "writtenOn": "2016-07-13T18:48:04Z",
+      "side": 1,
+      "message": "Sure. Reverted in this CL.",
+      "parentUuid": "3ad6900d_91f03b02",
       "revId": "0ae01b52b6d464e3dfd9612fed7a4e438b2f9c50",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
