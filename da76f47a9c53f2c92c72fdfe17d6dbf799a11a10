@@ -16,6 +16,24 @@
       "revId": "da76f47a9c53f2c92c72fdfe17d6dbf799a11a10",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1a80ec12_4aa373af",
+        "filename": "drivers/gpu/drm/rockchip/analogix_dp-rockchip.c",
+        "patchSetId": 33
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1118006
+      },
+      "writtenOn": "2016-07-13T07:18:23Z",
+      "side": 1,
+      "message": ":(, 10ms is arbitrary, have thought too much here, just want a delay work.",
+      "parentUuid": "3dd68a0d_a3b50490",
+      "revId": "da76f47a9c53f2c92c72fdfe17d6dbf799a11a10",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
