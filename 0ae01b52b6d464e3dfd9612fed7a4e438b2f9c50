@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3ad6900d_710f37e0",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1000994
+      },
+      "writtenOn": "2016-07-13T18:23:52Z",
+      "side": 1,
+      "message": "Can you mention the following?\n\nBecause we use ecryptfs and it doesn\u0027t support fallocate, it needs to be emulated using ftruncate.\n\nThat way we\u0027ll know when we don\u0027t need it any more.",
+      "revId": "0ae01b52b6d464e3dfd9612fed7a4e438b2f9c50",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3ad6900d_91f03b02",
+        "filename": "security/chromiumos/alt-syscall.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 416,
+      "author": {
+        "id": 1000994
+      },
+      "writtenOn": "2016-07-13T18:23:52Z",
+      "side": 1,
+      "message": "this and below are both correct, can they go in a separate change?",
+      "revId": "0ae01b52b6d464e3dfd9612fed7a4e438b2f9c50",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
