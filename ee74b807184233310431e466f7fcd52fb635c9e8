@@ -1,0 +1,106 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3ad6900d_6cf5a021",
+        "filename": "drivers/char/tpm/tpm-sysfs.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2016-07-13T19:22:50Z",
+      "side": 1,
+      "message": "This file does not seem to used tab-aligned variable declarations. Also, those are frowned upon by most maintainers since it tends to result in lots of white-space changes.",
+      "revId": "ee74b807184233310431e466f7fcd52fb635c9e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3ad6900d_6c43e054",
+        "filename": "drivers/char/tpm/tpm-sysfs.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2016-07-13T19:22:50Z",
+      "side": 1,
+      "message": "No error but return a length of 0 ? Why ?\n\nOk, I see, tpm1 does the same. Oh well.",
+      "revId": "ee74b807184233310431e466f7fcd52fb635c9e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3ad6900d_4c3e1cd0",
+        "filename": "drivers/char/tpm/tpm-sysfs.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2016-07-13T19:22:50Z",
+      "side": 1,
+      "message": "Does this debug message really add any value ?",
+      "revId": "ee74b807184233310431e466f7fcd52fb635c9e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3ad6900d_ec6530f9",
+        "filename": "drivers/char/tpm/tpm-sysfs.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2016-07-13T19:22:50Z",
+      "side": 1,
+      "message": "Kind of unusual not to use sprintf like everywhere else, and not to have a newline at the end. Any special reason ?",
+      "revId": "ee74b807184233310431e466f7fcd52fb635c9e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3ad6900d_ac4de87e",
+        "filename": "drivers/char/tpm/tpm-sysfs.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 205,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2016-07-13T19:22:50Z",
+      "side": 1,
+      "message": "Same questions as above.",
+      "revId": "ee74b807184233310431e466f7fcd52fb635c9e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3ad6900d_cc1a2c72",
+        "filename": "drivers/char/tpm/tpm-sysfs.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 359,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2016-07-13T19:22:50Z",
+      "side": 1,
+      "message": "Normally one would split the groups and have one group which applies to both tpl1 and tpm2, plus a separate group which only applies to tpm1. The first group would always be added to the list of groups, the second only for tpm1.",
+      "revId": "ee74b807184233310431e466f7fcd52fb635c9e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
