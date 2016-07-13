@@ -16,6 +16,24 @@
       "revId": "1623ab1edb578d548b1fa0e9574dd4334480f23c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3ad6900d_cc906cb5",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2016-07-13T19:41:07Z",
+      "side": 1,
+      "message": "I provided some justification when I first sent the patch, and there\u0027s some comments from Ezequiel (who has touched similar things):\n\nhttp://patchwork.ozlabs.org/patch/574530/\n\nIf someone were to desire a SW write-protect, wouldn\u0027t it make sense to have a different interface, that doesn\u0027t even bother with the status register?\n\nI suppose a separate knob wouldn\u0027t hurt too much. Maybe a kernel boot param? Or maybe sysfs flag. (Module params actually would satisfy both, since they show up in /sys/module/FOO/parameters)\n\nAnyway, that\u0027s all future work, if at all.",
+      "parentUuid": "9d7a1632_6bd5e117",
+      "revId": "1623ab1edb578d548b1fa0e9574dd4334480f23c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
