@@ -34,6 +34,24 @@
       "revId": "1623ab1edb578d548b1fa0e9574dd4334480f23c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3ad6900d_982cdba0",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1002133
+      },
+      "writtenOn": "2016-07-13T23:48:53Z",
+      "side": 1,
+      "message": "I don\u0027t see how kernel command line or module params would really make sense here... SRWP is a parameter of an individual device, not the whole driver, and you need to be able to change it at runtime. I was thinking about something like echo 1 \u003e /sys/class/mtd/mtd0/device/srwp or such, so that you could individually flip it on or off for every SPI flash you have installed.",
+      "parentUuid": "3ad6900d_cc906cb5",
+      "revId": "1623ab1edb578d548b1fa0e9574dd4334480f23c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
