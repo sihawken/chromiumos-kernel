@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "3ad6900d_0c409421",
+        "filename": "drivers/char/tpm/tpm-sysfs.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1152319
+      },
+      "writtenOn": "2016-07-13T19:58:08Z",
+      "side": 1,
+      "message": "since I\u0027m making the changes anyways, will fix that",
+      "parentUuid": "3ad6900d_6cf5a021",
+      "revId": "ee74b807184233310431e466f7fcd52fb635c9e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3ad6900d_6c43e054",
         "filename": "drivers/char/tpm/tpm-sysfs.c",
         "patchSetId": 3
@@ -30,6 +48,24 @@
       "writtenOn": "2016-07-13T19:22:50Z",
       "side": 1,
       "message": "No error but return a length of 0 ? Why ?\n\nOk, I see, tpm1 does the same. Oh well.",
+      "revId": "ee74b807184233310431e466f7fcd52fb635c9e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3ad6900d_4c19bc70",
+        "filename": "drivers/char/tpm/tpm-sysfs.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1152319
+      },
+      "writtenOn": "2016-07-13T19:58:08Z",
+      "side": 1,
+      "message": "exactly",
+      "parentUuid": "3ad6900d_6c43e054",
       "revId": "ee74b807184233310431e466f7fcd52fb635c9e8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "3ad6900d_cc2cec8e",
+        "filename": "drivers/char/tpm/tpm-sysfs.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1152319
+      },
+      "writtenOn": "2016-07-13T19:58:08Z",
+      "side": 1,
+      "message": "shows all 32-bits of flags if we are interested of what\u0027s going on and why enabled/owned are reported as they are. not critical, of course. may be useful for debugging in the absence of other caps reported through sysfs.",
+      "parentUuid": "3ad6900d_4c3e1cd0",
+      "revId": "ee74b807184233310431e466f7fcd52fb635c9e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3ad6900d_ec6530f9",
         "filename": "drivers/char/tpm/tpm-sysfs.c",
         "patchSetId": 3
@@ -64,6 +118,24 @@
       "writtenOn": "2016-07-13T19:22:50Z",
       "side": 1,
       "message": "Kind of unusual not to use sprintf like everywhere else, and not to have a newline at the end. Any special reason ?",
+      "revId": "ee74b807184233310431e466f7fcd52fb635c9e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3ad6900d_8c4ca463",
+        "filename": "drivers/char/tpm/tpm-sysfs.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1152319
+      },
+      "writtenOn": "2016-07-13T19:58:08Z",
+      "side": 1,
+      "message": "No major reason, just looked better that way, esp without having to use double bang (!!) or \"!\u003d 0\" as with sprintf. good catch with \u0027\\n\u0027 - didn\u0027t check carefully what the original ones returned, wonder if the tests rely on having \u0027\\n\u0027 there. well, will switch to sprintf to stay consistent with the rest of the file.",
+      "parentUuid": "3ad6900d_ec6530f9",
       "revId": "ee74b807184233310431e466f7fcd52fb635c9e8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -98,6 +170,24 @@
       "writtenOn": "2016-07-13T19:22:50Z",
       "side": 1,
       "message": "Normally one would split the groups and have one group which applies to both tpl1 and tpm2, plus a separate group which only applies to tpm1. The first group would always be added to the list of groups, the second only for tpm1.",
+      "revId": "ee74b807184233310431e466f7fcd52fb635c9e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3ad6900d_8c9e64cf",
+        "filename": "drivers/char/tpm/tpm-sysfs.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 359,
+      "author": {
+        "id": 1152319
+      },
+      "writtenOn": "2016-07-13T19:58:08Z",
+      "side": 1,
+      "message": "ok, will address in the eventual patch that splits it into the upstreamable part that adds sysfs to tpm2 (with its own set of properties to report), and chromium-specific changes that define enabled and owned for tpm2. for this hack was easier that way.",
+      "parentUuid": "3ad6900d_cc1a2c72",
       "revId": "ee74b807184233310431e466f7fcd52fb635c9e8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
