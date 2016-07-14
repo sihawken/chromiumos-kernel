@@ -69,6 +69,52 @@
       "revId": "0ae01b52b6d464e3dfd9612fed7a4e438b2f9c50",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1a80ec12_0ac33bfe",
+        "filename": "security/chromiumos/alt-syscall.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 502,
+      "author": {
+        "id": 1108259
+      },
+      "writtenOn": "2016-07-14T01:36:43Z",
+      "side": 1,
+      "message": "so I see this mirrors regs_to_64.",
+      "range": {
+        "startLine": 502,
+        "startChar": 0,
+        "endLine": 502,
+        "endChar": 29
+      },
+      "revId": "0ae01b52b6d464e3dfd9612fed7a4e438b2f9c50",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1a80ec12_2ac8ff15",
+        "filename": "security/chromiumos/alt-syscall.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 508,
+      "author": {
+        "id": 1108259
+      },
+      "writtenOn": "2016-07-14T01:36:43Z",
+      "side": 1,
+      "message": "They should match ?\narch/arm64/kernel/entry32.S:compat_sys_fallocate_wrapper\nlinux-kernel/linux/arch/x86/ia32/sys_ia32.c:sys32_fallocate\n\nthe signature looks slightly different with \"unsigned long\" vs unsigned on x86.\n\nOther than that it does x2 \u003c- x2 and x3, x3 \u003c- x4 and x5 which is in entry32.",
+      "range": {
+        "startLine": 508,
+        "startChar": 0,
+        "endLine": 508,
+        "endChar": 48
+      },
+      "revId": "0ae01b52b6d464e3dfd9612fed7a4e438b2f9c50",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
