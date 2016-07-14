@@ -1,0 +1,84 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1a80ec12_0adc1b51",
+        "filename": "drivers/media/platform/rockchip-vpu/rockchip_vpu.c",
+        "patchSetId": 12
+      },
+      "lineNbr": 717,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2016-07-14T07:56:47Z",
+      "side": 1,
+      "message": "Let\u0027s put some base name in the variant struct (there is already name field there), e.g. rockchip-vpu for VPU and rockchip-vdec for VDEC and then append -dec or -enc in snprintf for both decoder and encoder.",
+      "range": {
+        "startLine": 711,
+        "startChar": 0,
+        "endLine": 717,
+        "endChar": 2
+      },
+      "revId": "1a8e4802bb46ea8f177b2bbeefc7043b569eae91",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1a80ec12_2ae1df07",
+        "filename": "drivers/media/platform/rockchip-vpu/rockchip_vpu_common.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2016-07-14T07:56:47Z",
+      "side": 1,
+      "message": "Why do we need separate modes for 3288 and 3399? This enum just determines what kind of processing is done to the stream. VP8 decode is just VP8 decode regardless of the hardware.",
+      "revId": "1a8e4802bb46ea8f177b2bbeefc7043b569eae91",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1a80ec12_6aebd7e5",
+        "filename": "drivers/media/platform/rockchip-vpu/rockchip_vpu_dec.c",
+        "patchSetId": 12
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2016-07-14T07:56:47Z",
+      "side": 1,
+      "message": "We should just snprintf variant-\u003ename here with -dec suffix.",
+      "range": {
+        "startLine": 166,
+        "startChar": 0,
+        "endLine": 172,
+        "endChar": 2
+      },
+      "revId": "1a8e4802bb46ea8f177b2bbeefc7043b569eae91",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1a80ec12_aaeceffb",
+        "filename": "drivers/media/platform/rockchip-vpu/rockchip_vpu_hw.c",
+        "patchSetId": 12
+      },
+      "lineNbr": 194,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2016-07-14T07:56:47Z",
+      "side": 1,
+      "message": "Perhaps !IS_ERR() would work better here. ;)\n\nIn any case, the need for this check should go away if we separate hw probe for particular variants.",
+      "revId": "1a8e4802bb46ea8f177b2bbeefc7043b569eae91",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
