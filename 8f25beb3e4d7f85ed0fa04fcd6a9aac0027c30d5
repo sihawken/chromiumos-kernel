@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "da3814b3_2d8b2de1",
+        "filename": "drivers/gpu/drm/mediatek/mtk_drm_ddp_comp.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 225,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2016-07-15T03:58:56Z",
+      "side": 1,
+      "message": "This seems a bit much.\n\nFor the hack, just add a new API call for mtk_smi to check if mmu is set yet.  Maybe:\n\n if (!mtk_smi_larb_is_ready(\u0026larb_pdev-\u003edev))\n    return -EPROBE_DEFER;\n\nAlso, can you add a comment above here, to say why we are doing this here?\n\nbool mtk_smi_larb_is_ready(struct device *larbdev)\n{\n\tstruct mtk_smi_larb *larb \u003d dev_get_drvdata(larbdev);\n\treturn larb-\u003emmu !\u003d NULL;\n}",
+      "range": {
+        "startLine": 221,
+        "startChar": 0,
+        "endLine": 225,
+        "endChar": 35
+      },
+      "revId": "8f25beb3e4d7f85ed0fa04fcd6a9aac0027c30d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
