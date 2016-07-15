@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "ba20c083_849326cb",
+        "filename": "kernel/sched/fair.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 4759,
+      "author": {
+        "id": 1133379
+      },
+      "writtenOn": "2016-07-15T17:14:37Z",
+      "side": 1,
+      "message": "I agree, in this case, hard coding 1024 does not really break the coding style.",
+      "parentUuid": "1a80ec12_e73e2217",
+      "revId": "ae463a386446715334e85daed90579a84cf7b76a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3ad6900d_866ace97",
         "filename": "kernel/sched/fair.c",
         "patchSetId": 5
