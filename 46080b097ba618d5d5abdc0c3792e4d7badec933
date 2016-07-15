@@ -154,6 +154,30 @@
     },
     {
       "key": {
+        "uuid": "da3814b3_add39d69",
+        "filename": "drivers/iommu/rockchip-iommu.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 1374,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2016-07-15T06:39:55Z",
+      "side": 1,
+      "message": "Aha, looks like we indeed need it to workaround order of creating platform devices, because IOMMU platform devices have to be created before their masters.",
+      "parentUuid": "da3814b3_ad11ddab",
+      "range": {
+        "startLine": 1372,
+        "startChar": 0,
+        "endLine": 1374,
+        "endChar": 23
+      },
+      "revId": "46080b097ba618d5d5abdc0c3792e4d7badec933",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1a80ec12_ad66c93a",
         "filename": "drivers/iommu/rockchip-iommu.c",
         "patchSetId": 7
