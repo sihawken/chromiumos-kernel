@@ -46,6 +46,30 @@
       "revId": "3d69894c575d5d5733de153531c4006aaf9e91b9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "faca38dd_fb7f33be",
+        "filename": "net/mac80211-4.2/rx.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1627,
+      "author": {
+        "id": 1118439
+      },
+      "writtenOn": "2016-07-15T20:30:27Z",
+      "side": 1,
+      "message": "Good point.\nThen CL 359605 should be modified to integrate the patch to the WW/Arkham codebase, for proper IOP with Gale.",
+      "parentUuid": "faca38dd_9bd6ff00",
+      "range": {
+        "startLine": 1627,
+        "startChar": 21,
+        "endLine": 1627,
+        "endChar": 38
+      },
+      "revId": "3d69894c575d5d5733de153531c4006aaf9e91b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
