@@ -116,6 +116,16 @@ config NF_CONNTRACK_TIMEOUT
 
 	  If unsure, say `N'.
 
+config NF_CONNTRACK_CHAIN_EVENTS
+	bool "Register multiple callbacks to ct events"
+	depends on NF_CONNTRACK_EVENTS
+	help
+	  This option allows more than a single callback to be registered to
+	  conntrack events. It is required for the software shortcut flow
+	  engine feature.
+
+	  If unsure, say `N'.
+
 config NF_CONNTRACK_TIMESTAMP
 	bool  'Connection tracking timestamping'
 	depends on NETFILTER_ADVANCED
@@ -413,6 +423,14 @@ config NF_NAT_TFTP
 
 config NETFILTER_SYNPROXY
 	tristate
+
+config NF_FLOW_COOKIE
+        bool "Enable use of flow cookie in skb (required by SFE)"
+        default n
+        depends on NF_CONNTRACK
+	help
+	  If this option is enabled, a flow cookie will be carried in the skb
+	  for acceleration of connections.
 
 endif # NF_CONNTRACK
 
