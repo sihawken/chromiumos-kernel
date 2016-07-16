@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "faca38dd_3002853d",
+        "filename": "drivers/platform/chrome/cros_ec_proto.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 441,
+      "author": {
+        "id": 1125984
+      },
+      "writtenOn": "2016-07-16T00:01:29Z",
+      "side": 1,
+      "message": "I\u0027m not a kernel guy, but I\u0027m curious as to why EPROTO was chosen instead of something else. EBADE? It\u0027s not necessarily a protocol error (or maybe I\u0027m just thinking of protocol in terms of the CrOS EC protocol :p ) I guess it doesn\u0027t matter if it\u0027s understood that \"something\" went wrong and you\u0027ll look at the EC return code anyways.",
+      "revId": "6e1baa586bb4a45889a3cc81ccdf7b9f4b309d84",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
