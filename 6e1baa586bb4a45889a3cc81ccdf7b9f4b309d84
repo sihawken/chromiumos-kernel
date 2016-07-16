@@ -16,6 +16,24 @@
       "revId": "6e1baa586bb4a45889a3cc81ccdf7b9f4b309d84",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "faca38dd_b02b1587",
+        "filename": "drivers/platform/chrome/cros_ec_proto.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 441,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2016-07-16T00:05:00Z",
+      "side": 1,
+      "message": "We had some discussion of that here:\n\nhttps://patchwork.kernel.org/patch/9184817/\n\nIt wasn\u0027t very conclusive but the top nominees looked like EPROTO, EINVAL, or maybe EBADE. EINVAL seemed to make even less sense as a generic error. I don\u0027t really care that much.",
+      "parentUuid": "faca38dd_3002853d",
+      "revId": "6e1baa586bb4a45889a3cc81ccdf7b9f4b309d84",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
