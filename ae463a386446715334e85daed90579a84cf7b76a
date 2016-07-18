@@ -55,6 +55,24 @@
     },
     {
       "key": {
+        "uuid": "2a08ff1a_186d259c",
+        "filename": "kernel/sched/fair.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 4759,
+      "author": {
+        "id": 1147680
+      },
+      "writtenOn": "2016-07-18T14:07:36Z",
+      "side": 1,
+      "message": "All we are doing here is comparing capacity to utilization, 80% * util \u003e 100% * capacity. The hard coded 1024 has nothing to do with the scale used for capacity/util. I could have used 100, and defined capacity_margin to 125 instead. I would not recommend to use SCHED_CAPACITY_SCALE here as it might confuse people to think there is a depending on the scale used for capacity/util.",
+      "parentUuid": "ba20c083_849326cb",
+      "revId": "ae463a386446715334e85daed90579a84cf7b76a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3ad6900d_866ace97",
         "filename": "kernel/sched/fair.c",
         "patchSetId": 5
