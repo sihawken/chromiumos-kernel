@@ -67,6 +67,26 @@
 	};
 };
 
+
+&cpu_thermal {
+	sustainable-power = <4500>; /* milliwatts */
+
+	trips {
+		threshold: trip-point@0 {
+			temperature = <60000>;
+			hysteresis = <2000>;
+			type = "passive";
+		};
+
+		target: trip-point@1 {
+			temperature = <65000>;
+			hysteresis = <2000>;
+			type = "passive";
+		};
+	};
+};
+
+
 &aud_i2s2 {
 	pins1 {
 		pinmux = <MT8173_PIN_128_I2S0_LRCK__FUNC_I2S1_WS>,
