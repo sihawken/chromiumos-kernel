@@ -46,6 +46,9 @@
  */
 
 / {
+	/delete-node/ cluster0_opp;
+	/delete-node/ cluster1_opp;
+
 	// NOTE: these are pre-ES2 values
 	cluster0_opp: opp_table0 {
 		compatible = "operating-points-v2";
@@ -105,28 +108,4 @@
 			opp-microvolt = <925000>;
 		};
 	};
-};
-
-&cpu_l0 {
-	operating-points-v2 = <&cluster0_opp>;
-};
-
-&cpu_l1 {
-	operating-points-v2 = <&cluster0_opp>;
-};
-
-&cpu_l2 {
-	operating-points-v2 = <&cluster0_opp>;
-};
-
-&cpu_l3 {
-	operating-points-v2 = <&cluster0_opp>;
-};
-
-&cpu_b0 {
-	operating-points-v2 = <&cluster1_opp>;
-};
-
-&cpu_b1 {
-	operating-points-v2 = <&cluster1_opp>;
 };
