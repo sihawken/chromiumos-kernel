@@ -294,7 +294,12 @@ static void iwl_mvm_allow_uapsd_iterator(void *_data, u8 *mac,
 		/* allow UAPSD if P2P interface and BSS station interface share
 		 * the same channel.
 		 */
+<<<<<<< HEAD   (ba8c7b UPSTREAM: Input: elan_i2c - fix calculating number of x and )
 		if (vif->bss_conf.assoc &&
+=======
+		if (vif->bss_conf.assoc && other_mvmvif->phy_ctxt &&
+		    curr_mvmvif->phy_ctxt &&
+>>>>>>> BRANCH (22c7fa CHROMIUM: iwl7000: add new 8265 series PCI IDs)
 		    (other_mvmvif->phy_ctxt->id != curr_mvmvif->phy_ctxt->id))
 			data->allow_uapsd = false;
 		break;
