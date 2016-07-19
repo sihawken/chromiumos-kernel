@@ -13690,6 +13690,98 @@ void intel_create_rotation_property(struct drm_device *dev, struct intel_plane *
 }
 
 static int
+intel_chv_clip_cursor(struct drm_plane *plane,
+			  struct intel_plane_state *state, bool clip)
+{
+	struct drm_device *dev = plane->dev;
+	struct drm_i915_private *dev_priv = dev->dev_private;
+	struct drm_i915_gem_object *obj = intel_fb_obj(state->base.fb);
+	struct drm_i915_gem_object *cur_obj = NULL;
+	struct drm_framebuffer *cur_fb = dev_priv->cursor_fb;
+	char __iomem *src, *dst;
+	bool pinned = true;
+	int retval = 0;
+
+	if (clip) {
+		int bytes_per_pixel = state->base.fb->bits_per_pixel / 8;
+		int x = state->base.crtc_x;
+		int width = state->base.crtc_w;
+		int height = state->base.crtc_h;
+		struct drm_mode_fb_cmd2 mode_cmd = { 0 };
+		int i;
+		if (!cur_fb) {
+			/* Allocate new gem object */
+			cur_obj = i915_gem_alloc_object(dev, obj->base.size);
+			if (IS_ERR(cur_obj))
+				return -ENOMEM;
+
+			/* Allocate a new bufffer and associate by gem bo */
+			mode_cmd.width = state->base.fb->width;
+			mode_cmd.height = state->base.fb->height;
+			mode_cmd.pitches[0] = state->base.fb->pitches[0];
+			mode_cmd.pixel_format = state->base.fb->pixel_format;
+
+			cur_fb = intel_framebuffer_create(dev, &mode_cmd, cur_obj);
+			if (IS_ERR(cur_fb)) {
+				drm_gem_object_unreference_unlocked(&cur_obj->base);
+				return -ENOMEM;
+			}
+
+			if (i915_gem_obj_ggtt_pin(cur_obj, 0, 0) < 0) {
+				pinned = false;
+				retval = -ENOMEM;
+				goto cleanup;
+			}
+
+			dev_priv->cursor_fb = cur_fb;
+		} else
+			cur_obj = intel_fb_obj(cur_fb);
+
+		src = ioremap_wc(dev_priv->gtt.mappable_base +
+				i915_gem_obj_ggtt_offset(obj),
+				obj->base.size);
+
+		dst = ioremap_wc(dev_priv->gtt.mappable_base +
+				i915_gem_obj_ggtt_offset(cur_obj),
+				cur_obj->base.size);
+
+		DRM_DEBUG_KMS("Cursor position < 0 on CHV PIPE C. Clipping for x = %d\n", x);
+		/* shift the original cusrsor in to copy buffer offsetting -ive pos */
+		x = -x;
+		for (i = 0; i < height; i++) {
+			src += x * bytes_per_pixel;
+			memcpy(dst, src, (width - x) * bytes_per_pixel);
+			dst += (width - x) * bytes_per_pixel;
+			memset(dst, 0, x * bytes_per_pixel);
+			dst += x * bytes_per_pixel;
+			src += (width -x) * bytes_per_pixel;
+		}
+
+		iounmap(src);
+		iounmap(dst);
+
+		return 0;
+	}
+
+cleanup:
+	/* free the framebuffer if cached */
+	if (cur_fb) {
+		struct intel_framebuffer *intel_fb = to_intel_framebuffer(cur_fb);
+		cur_obj = intel_fb_obj(cur_fb);
+		if (pinned)
+			i915_gem_object_ggtt_unpin(cur_obj);
+		drm_framebuffer_cleanup(cur_fb);
+		mutex_lock(&dev->struct_mutex);
+		drm_gem_object_unreference(&intel_fb->obj->base);
+		mutex_unlock(&dev->struct_mutex);
+		kfree(intel_fb);
+		dev_priv->cursor_fb = NULL;
+	}
+
+	return retval;
+}
+
+static int
 intel_check_cursor_plane(struct drm_plane *plane,
 			 struct intel_crtc_state *crtc_state,
 			 struct intel_plane_state *state)
@@ -13741,10 +13833,14 @@ intel_check_cursor_plane(struct drm_plane *plane,
 	 * display power well must be turned off and on again.
 	 * Refuse the put the cursor into that compromised position.
 	 */
-	if (IS_CHERRYVIEW(plane->dev) && pipe == PIPE_C &&
-	    state->visible && state->base.crtc_x < 0) {
-		DRM_DEBUG_KMS("CHV cursor C not allowed to straddle the left screen edge\n");
-		return -EINVAL;
+	if (IS_CHERRYVIEW(plane->dev) && pipe == PIPE_C) {
+		if (state->visible && state->base.crtc_x < 0) {
+			DRM_DEBUG_KMS("CHV cursor C not allowed to straddle the left screen edge\n");
+			if (intel_chv_clip_cursor(plane, state, true) < 0)
+				/* Fail the configuration */
+				return -EINVAL;
+		} else
+			intel_chv_clip_cursor(plane, state, false);
 	}
 
 	return 0;
@@ -13763,15 +13859,30 @@ intel_commit_cursor_plane(struct drm_plane *plane,
 {
 	struct drm_crtc *crtc = state->base.crtc;
 	struct drm_device *dev = plane->dev;
+	struct drm_i915_private *dev_priv = dev->dev_private;
 	struct intel_crtc *intel_crtc;
-	struct drm_i915_gem_object *obj = intel_fb_obj(state->base.fb);
+	struct drm_i915_gem_object *orig_obj = intel_fb_obj(state->base.fb);
+	struct drm_i915_gem_object *cur_obj = NULL, *obj = NULL;
+	struct drm_framebuffer *cur_fb = dev_priv->cursor_fb;
+	enum pipe pipe = to_intel_plane(plane)->pipe;
 	uint32_t addr;
 
 	crtc = crtc ? crtc : plane->crtc;
 	intel_crtc = to_intel_crtc(crtc);
 
-	plane->fb = state->base.fb;
-	crtc->cursor_x = state->base.crtc_x;
+	if (IS_CHERRYVIEW(plane->dev) && pipe == PIPE_C && cur_fb) {
+		/* Clipped cursor for CHV PIPE C available */
+		cur_obj = intel_fb_obj(cur_fb);
+		plane->fb = cur_fb;
+		crtc->cursor->state->crtc_x = 0;
+		crtc->cursor_x = 0;
+		obj = cur_obj;
+	} else {
+		plane->fb = state->base.fb;
+		crtc->cursor_x = state->base.crtc_x;
+		obj = orig_obj;
+	}
+
 	crtc->cursor_y = state->base.crtc_y;
 
 	if (intel_crtc->cursor_bo == obj)
@@ -13790,6 +13901,12 @@ intel_commit_cursor_plane(struct drm_plane *plane,
 update:
 	if (crtc->state->active)
 		intel_crtc_update_cursor(crtc, state->visible);
+
+	if (IS_CHERRYVIEW(plane->dev) && pipe == PIPE_C && cur_fb) {
+		/* retsore */
+		crtc->cursor_x = state->base.crtc_x;
+		crtc->cursor->state->crtc_x = state->base.crtc_x;
+	}
 }
 
 static struct drm_plane *intel_cursor_plane_create(struct drm_device *dev,
