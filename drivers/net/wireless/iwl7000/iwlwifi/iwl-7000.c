@@ -73,19 +73,36 @@
 /* Highest firmware API version supported */
 #define IWL7260_UCODE_API_MAX	17
 #define IWL7265_UCODE_API_MAX	17
+<<<<<<< HEAD   (55100d CHROMIUM: Scope SELinux enforcing to a PID namespace.)
 #define IWL7265D_UCODE_API_MAX	21
 #define IWL3168_UCODE_API_MAX	21
+=======
+#define IWL7265D_UCODE_API_MAX	22
+#define IWL3168_UCODE_API_MAX	22
+>>>>>>> BRANCH (d0f3cf CHROMIUM: iwl7000: add new 8265 series PCI IDs)
 
 /* Oldest version we won't warn about */
+<<<<<<< HEAD   (55100d CHROMIUM: Scope SELinux enforcing to a PID namespace.)
 #define IWL7260_UCODE_API_OK	13
 #define IWL7265_UCODE_API_OK	13
 #define IWL7265D_UCODE_API_OK	13
+=======
+#define IWL7260_UCODE_API_OK	16
+#define IWL7265_UCODE_API_OK	16
+#define IWL7265D_UCODE_API_OK	16
+>>>>>>> BRANCH (d0f3cf CHROMIUM: iwl7000: add new 8265 series PCI IDs)
 #define IWL3168_UCODE_API_OK	20
 
 /* Lowest firmware API version supported */
+<<<<<<< HEAD   (55100d CHROMIUM: Scope SELinux enforcing to a PID namespace.)
 #define IWL7260_UCODE_API_MIN	13
 #define IWL7265_UCODE_API_MIN	13
 #define IWL7265D_UCODE_API_MIN	13
+=======
+#define IWL7260_UCODE_API_MIN	16
+#define IWL7265_UCODE_API_MIN	16
+#define IWL7265D_UCODE_API_MIN	16
+>>>>>>> BRANCH (d0f3cf CHROMIUM: iwl7000: add new 8265 series PCI IDs)
 #define IWL3168_UCODE_API_MIN	20
 
 /* NVM versions */

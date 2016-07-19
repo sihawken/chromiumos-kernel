@@ -107,6 +107,10 @@ enum iwl_fw_error_dump_type {
 	IWL_FW_ERROR_DUMP_RB = 11,
 	IWL_FW_ERROR_DUMP_PAGING = 12,
 	IWL_FW_ERROR_DUMP_RADIO_REG = 13,
+<<<<<<< HEAD   (55100d CHROMIUM: Scope SELinux enforcing to a PID namespace.)
+=======
+	IWL_FW_ERROR_DUMP_INTERNAL_TXF = 14,
+>>>>>>> BRANCH (d0f3cf CHROMIUM: iwl7000: add new 8265 series PCI IDs)
 
 	IWL_FW_ERROR_DUMP_MAX,
 };
