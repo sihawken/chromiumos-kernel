@@ -37,7 +37,7 @@
 #include "rockchip_vpu_hw.h"
 
 #define ROCKCHIP_VPU_NAME		"rockchip-vpu"
-#define ROCKCHIP_VDEC_NAME		"rockchip-vdec"
+#define ROCKCHIP_VDEC_NAME		"rk3288-vpu"
 
 #define V4L2_CID_CUSTOM_BASE		(V4L2_CID_USER_BASE | 0x1000)
 
