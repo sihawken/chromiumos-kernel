@@ -1,0 +1,334 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0a7fbbe7_01cb1ea1",
+        "filename": "drivers/net/phy/swconfig.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2016-07-21T21:43:23Z",
+      "side": 1,
+      "message": "Eww, no, please do not include .c files.",
+      "revId": "0c20f28c9cebdf941d3cf217f1a038fb390d412c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0a7fbbe7_a1bed217",
+        "filename": "drivers/net/phy/swconfig.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 337,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2016-07-21T21:43:23Z",
+      "side": 1,
+      "message": "Please drop these, use spin_lock() directly where needed.",
+      "range": {
+        "startLine": 327,
+        "startChar": 0,
+        "endLine": 337,
+        "endChar": 1
+      },
+      "revId": "0c20f28c9cebdf941d3cf217f1a038fb390d412c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0a7fbbe7_2192e2a4",
+        "filename": "drivers/net/phy/swconfig.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 359,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2016-07-21T21:43:23Z",
+      "side": 1,
+      "message": "You can\u0027t take mutex while holding lock.\n\nIn general, how many switches do we expect to have in a system? If there only one or 2 switches maybe we should simply have a global mutex that protects both iterating the list and registering/unregistering/configuring switch.",
+      "revId": "0c20f28c9cebdf941d3cf217f1a038fb390d412c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0a7fbbe7_8191ce9e",
+        "filename": "drivers/net/phy/swconfig.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 367,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2016-07-21T21:43:23Z",
+      "side": 1,
+      "message": "No \"inline\" in C modules, let compiler decide what to inline.",
+      "revId": "0c20f28c9cebdf941d3cf217f1a038fb390d412c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0a7fbbe7_4197d693",
+        "filename": "drivers/net/phy/swconfig.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 368,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2016-07-21T21:43:23Z",
+      "side": 1,
+      "message": "_put usually means refcounting. You are not doing it here. Unlock directly, it helps understand the code.",
+      "revId": "0c20f28c9cebdf941d3cf217f1a038fb390d412c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0a7fbbe7_2184a26d",
+        "filename": "drivers/net/phy/swconfig.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1046,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2016-07-21T21:43:23Z",
+      "side": 1,
+      "message": "Hmm, your \"in_use\" can contain 32 or 64 entities, INT_MAX is a bit optimistic.",
+      "revId": "0c20f28c9cebdf941d3cf217f1a038fb390d412c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0a7fbbe7_a149726c",
+        "filename": "drivers/net/phy/swconfig.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1051,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2016-07-21T21:43:23Z",
+      "side": 1,
+      "message": "kcalloc() or kmalloc_array() if you do not need memory zeroed out.",
+      "revId": "0c20f28c9cebdf941d3cf217f1a038fb390d412c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0a7fbbe7_01415e3e",
+        "filename": "drivers/net/phy/swconfig.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1055,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2016-07-21T21:43:23Z",
+      "side": 1,
+      "message": "kcalloc() or kmalloc_array()",
+      "revId": "0c20f28c9cebdf941d3cf217f1a038fb390d412c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0a7fbbe7_61b5ba35",
+        "filename": "drivers/net/phy/swconfig.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1084,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2016-07-21T21:43:23Z",
+      "side": 1,
+      "message": "Why do we need all of this? Have your switch numbers monotonically grow from 0 to 2^64 and be happy.",
+      "range": {
+        "startLine": 1064,
+        "startChar": 0,
+        "endLine": 1084,
+        "endChar": 2
+      },
+      "revId": "0c20f28c9cebdf941d3cf217f1a038fb390d412c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0a7fbbe7_e171aaa6",
+        "filename": "drivers/net/phy/swconfig.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1086,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2016-07-21T21:43:23Z",
+      "side": 1,
+      "message": "Provide a stub for of_switch_load_portmap() so we do not need ifdef here.",
+      "revId": "0c20f28c9cebdf941d3cf217f1a038fb390d412c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0a7fbbe7_41899684",
+        "filename": "drivers/net/phy/swconfig.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1132,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2016-07-21T21:43:23Z",
+      "side": 1,
+      "message": "Drop.",
+      "range": {
+        "startLine": 1130,
+        "startChar": 0,
+        "endLine": 1132,
+        "endChar": 6
+      },
+      "revId": "0c20f28c9cebdf941d3cf217f1a038fb390d412c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0a7fbbe7_81838e62",
+        "filename": "drivers/net/phy/swconfig.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1147,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2016-07-21T21:43:23Z",
+      "side": 1,
+      "message": "Drop. In fact, drop all LINUX_VERSION_CODE checks and code not applicable to our version.",
+      "range": {
+        "startLine": 1137,
+        "startChar": 0,
+        "endLine": 1147,
+        "endChar": 5
+      },
+      "revId": "0c20f28c9cebdf941d3cf217f1a038fb390d412c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0a7fbbe7_019ddead",
+        "filename": "drivers/net/phy/swconfig_leds.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2016-07-21T21:43:23Z",
+      "side": 1,
+      "message": "list_for_each_entry",
+      "revId": "0c20f28c9cebdf941d3cf217f1a038fb390d412c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0a7fbbe7_6103fadc",
+        "filename": "drivers/net/phy/swconfig_leds.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2016-07-21T21:43:23Z",
+      "side": 1,
+      "message": "No need to lock here. You\u0027ll see a value, it may change at any time.",
+      "revId": "0c20f28c9cebdf941d3cf217f1a038fb390d412c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0a7fbbe7_c1e90617",
+        "filename": "drivers/net/phy/swconfig_leds.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 242,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2016-07-21T21:43:23Z",
+      "side": 1,
+      "message": "list_for_each_entry() and elsewhere too please.",
+      "revId": "0c20f28c9cebdf941d3cf217f1a038fb390d412c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0a7fbbe7_41e51634",
+        "filename": "drivers/net/phy/swconfig_leds.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 340,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2016-07-21T21:43:23Z",
+      "side": 1,
+      "message": "If you exited swconfig_create_led_trigger() early because there was no get_port_link you\u0027ll bomb here.",
+      "revId": "0c20f28c9cebdf941d3cf217f1a038fb390d412c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0a7fbbe7_61685a8d",
+        "filename": "include/linux/switchdev.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2016-07-21T21:43:23Z",
+      "side": 1,
+      "message": "This is quite unusual that a non device-derived structure has a device-tree node. Who is setting it?",
+      "revId": "0c20f28c9cebdf941d3cf217f1a038fb390d412c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0a7fbbe7_61513add",
+        "filename": "include/linux/switchdev.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2016-07-21T21:43:23Z",
+      "side": 1,
+      "message": "bool?",
+      "revId": "0c20f28c9cebdf941d3cf217f1a038fb390d412c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
