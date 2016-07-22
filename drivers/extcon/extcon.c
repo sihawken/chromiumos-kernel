@@ -266,7 +266,7 @@ static bool is_extcon_changed(struct extcon_dev *edev, int index,
 }
 
 #define IS_PROPERTY(name, type)						\
-	if (EXTCON_TYPE_##name | type) {				\
+	if (EXTCON_TYPE_##name & type) {				\
 		if (prop > EXTCON_PROP_##name##_MIN			\
 			&& prop <= EXTCON_PROP_##name##_MAX)		\
 			return true;					\
@@ -277,7 +277,7 @@ static bool is_extcon_property_supported(unsigned int id, unsigned int prop)
 	unsigned int type = extcon_info[id].type;
 
 	/* Check the relationship between extcon type and extcon id. */
-	if (!(extcon_info[id].type | type))
+	if (!(extcon_info[id].type & type))
 		return false;
 
 	/* Check the relationship between extcon type and extcon property. */
@@ -557,7 +557,7 @@ int extcon_get_property(struct extcon_dev *edev, unsigned int id,
 {
 	struct extcon_cable *cable;
 	unsigned long flags;
-	int index, ret, state;
+	int index, ret = 0;
 
 	if (!edev)
 		return -EINVAL;
@@ -587,6 +587,7 @@ int extcon_get_property(struct extcon_dev *edev, unsigned int id,
 		break;
 	case EXTCON_PROP_DISP_MIN ... EXTCON_PROP_DISP_MAX:
 		*prop_val = cable->disp_propval[prop - EXTCON_PROP_DISP_MIN];
+		break;
 	default:
 		ret = -EINVAL;
 		break;
