@@ -1,0 +1,123 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ca5cc3da_e589f6ce",
+        "filename": "drivers/media/platform/rockchip-vpu/rk3399_vdec_hw.c",
+        "patchSetId": 17
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2016-07-23T13:07:23Z",
+      "side": 1,
+      "message": "Please add your copyright instead. Neither me nor Google as a whole hasn\u0027t authored this particular file.",
+      "revId": "06fe2f3f8798f39447fe8c92a344b6d4359a87ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ca5cc3da_45f24a6e",
+        "filename": "drivers/media/platform/rockchip-vpu/rockchip_vpu.c",
+        "patchSetId": 17
+      },
+      "lineNbr": 669,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2016-07-23T13:07:23Z",
+      "side": 1,
+      "message": "Why are .dec_fmts and .mode_ops NULL? Also I think we can skip 0 or NULL values, as they are 0 by default. This will have the advantage of not listing fields irrelevant for given variant (e.g. enc_* for rk3399_vdec).",
+      "revId": "06fe2f3f8798f39447fe8c92a344b6d4359a87ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ca5cc3da_85d7e2b9",
+        "filename": "drivers/media/platform/rockchip-vpu/rockchip_vpu.c",
+        "patchSetId": 17
+      },
+      "lineNbr": 672,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2016-07-23T13:07:23Z",
+      "side": 1,
+      "message": "Let\u0027s move this to rk3399_vdec_hw.c to keep all the code specific for this variant in its own source files.",
+      "revId": "06fe2f3f8798f39447fe8c92a344b6d4359a87ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ca5cc3da_c584fab7",
+        "filename": "drivers/media/platform/rockchip-vpu/rockchip_vpu_common.h",
+        "patchSetId": 17
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2016-07-23T13:07:23Z",
+      "side": 1,
+      "message": "Let\u0027s just drop this and use device compatible string from the DT match.",
+      "revId": "06fe2f3f8798f39447fe8c92a344b6d4359a87ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ca5cc3da_65ef4683",
+        "filename": "drivers/media/platform/rockchip-vpu/rockchip_vpu_hw.c",
+        "patchSetId": 17
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2016-07-23T13:07:23Z",
+      "side": 1,
+      "message": "Let\u0027s move this to rk3399_vdec_hw.c.",
+      "revId": "06fe2f3f8798f39447fe8c92a344b6d4359a87ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ca5cc3da_05ec528b",
+        "filename": "drivers/media/platform/rockchip-vpu/rockchip_vpu_hw.c",
+        "patchSetId": 17
+      },
+      "lineNbr": 234,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2016-07-23T13:07:23Z",
+      "side": 1,
+      "message": "Let\u0027s move this to rk3399_vdec_hw.c.",
+      "revId": "06fe2f3f8798f39447fe8c92a344b6d4359a87ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ca5cc3da_25e94e7c",
+        "filename": "drivers/media/platform/rockchip-vpu/rockchip_vpu_hw.c",
+        "patchSetId": 17
+      },
+      "lineNbr": 242,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2016-07-23T13:07:23Z",
+      "side": 1,
+      "message": "This should rather happen only on time in .hw_probe call.",
+      "revId": "06fe2f3f8798f39447fe8c92a344b6d4359a87ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
