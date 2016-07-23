@@ -1,0 +1,89 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "aacb0f93_b7d6c2f4",
+        "filename": "drivers/media/platform/Kconfig",
+        "patchSetId": 12
+      },
+      "lineNbr": 277,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2016-07-23T06:34:52Z",
+      "side": 0,
+      "message": "Kconfig changes, as an exception, should be included in previous CL, to keep things compiling.",
+      "revId": "159b2dcb12690a78adbd25ea8fc12a7bf2608e2f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "aacb0f93_d7d13e00",
+        "filename": "drivers/media/platform/Makefile",
+        "patchSetId": 12
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2016-07-23T06:34:52Z",
+      "side": 0,
+      "message": "This particular change, as an exception to keep things compiling, should be moved to previous CL.",
+      "revId": "159b2dcb12690a78adbd25ea8fc12a7bf2608e2f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "aacb0f93_97dbc61e",
+        "filename": "drivers/media/platform/rockchip-vpu/Makefile",
+        "patchSetId": 12
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2016-07-23T06:34:52Z",
+      "side": 0,
+      "message": "Similarly to Kconfig and ../Makefile, this should be included in previous CL to keep things compiling.",
+      "revId": "159b2dcb12690a78adbd25ea8fc12a7bf2608e2f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ca5cc3da_452faaf3",
+        "filename": "drivers/media/platform/rockchip-vpu/rockchip_vpu_common.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2016-07-23T06:34:52Z",
+      "side": 0,
+      "message": "Why is this removed?",
+      "revId": "159b2dcb12690a78adbd25ea8fc12a7bf2608e2f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ca5cc3da_a500de57",
+        "filename": "drivers/media/platform/rockchip-vpu/rockchip_vpu_hw.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2016-07-23T06:34:52Z",
+      "side": 0,
+      "message": "Why is this removed?",
+      "revId": "159b2dcb12690a78adbd25ea8fc12a7bf2608e2f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
