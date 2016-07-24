@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ca5cc3da_65bc2620",
+        "filename": "drivers/media/platform/rockchip-vpu/rockchip_vpu_hw.h",
+        "patchSetId": 18
+      },
+      "lineNbr": 234,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2016-07-24T12:02:41Z",
+      "side": 1,
+      "message": "I think we don\u0027t need this declarations. These functions seem to be only used in rk3399_vdec_hw.c when initializing the variant struct.",
+      "revId": "b0e81805937f1c4ea7586f34a4c90b11ad046d0a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
