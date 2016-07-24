@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ca5cc3da_256f0ec2",
+        "filename": "drivers/media/platform/rockchip-vpu/rockchip_vpu_common.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2016-07-24T11:49:32Z",
+      "side": 1,
+      "message": "I guess this stylistic fix belongs to https://chromium-review.googlesource.com/#/c/360792/.",
+      "revId": "3a8685e1e11ed1fe8eae711161fa9032da8ae8ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ca5cc3da_c5aabad7",
+        "filename": "drivers/media/platform/rockchip-vpu/rockchip_vpu_enc.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 1486,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2016-07-24T11:49:32Z",
+      "side": 1,
+      "message": "Line longer than 80 characters.\n\nHint: \"repo upload\" without the \"--no-verify\" switch will catch things like this so that there is no need for more review cycles just because of such changes.\n\nIf you don\u0027t use \"repo\" then I guess you can run scripts/checkpatch.pl directly.",
+      "revId": "3a8685e1e11ed1fe8eae711161fa9032da8ae8ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
