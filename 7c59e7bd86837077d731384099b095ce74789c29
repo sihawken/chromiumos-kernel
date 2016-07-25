@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4a50d3ef_710d188b",
+        "filename": "chromeos/config/arm64/chromiumos-rockchip64.flavour.config",
+        "patchSetId": 2
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1146300
+      },
+      "writtenOn": "2016-07-25T19:16:33Z",
+      "side": 1,
+      "message": "IIO_HWMON is not needed.",
+      "revId": "7c59e7bd86837077d731384099b095ce74789c29",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
