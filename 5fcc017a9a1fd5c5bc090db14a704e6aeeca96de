@@ -2,6 +2,74 @@
   "comments": [
     {
       "key": {
+        "uuid": "4a50d3ef_fa00fd58",
+        "filename": "drivers/net/phy/mdio-ipq40xx.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2016-07-25T22:59:15Z",
+      "side": 1,
+      "message": "No need for parenthesis for simple values.",
+      "revId": "5fcc017a9a1fd5c5bc090db14a704e6aeeca96de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4a50d3ef_9a01b160",
+        "filename": "drivers/net/phy/mdio-ipq40xx.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2016-07-25T22:59:15Z",
+      "side": 1,
+      "message": "BIT(16)?",
+      "revId": "5fcc017a9a1fd5c5bc090db14a704e6aeeca96de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4a50d3ef_ba067573",
+        "filename": "drivers/net/phy/mdio-ipq40xx.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2016-07-25T22:59:15Z",
+      "side": 1,
+      "message": "BIT(8)?",
+      "revId": "5fcc017a9a1fd5c5bc090db14a704e6aeeca96de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4a50d3ef_5a39093e",
+        "filename": "drivers/net/phy/mdio-ipq40xx.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2016-07-25T22:59:15Z",
+      "side": 1,
+      "message": "You align the first 2 members but not htis one, why?",
+      "revId": "5fcc017a9a1fd5c5bc090db14a704e6aeeca96de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0a7fbbe7_c1590695",
         "filename": "drivers/net/phy/mdio-ipq40xx.c",
         "patchSetId": 1
@@ -115,6 +183,57 @@
       "writtenOn": "2016-07-21T21:21:56Z",
       "side": 1,
       "message": "Please add the following comment before this line:\n   /* edma_axi_probe() uses \"am\" drvdata. ipq40xx_mdio_probe() must be called first. */",
+      "revId": "5fcc017a9a1fd5c5bc090db14a704e6aeeca96de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4a50d3ef_da24191a",
+        "filename": "drivers/net/phy/mdio-ipq40xx.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2016-07-25T22:59:15Z",
+      "side": 1,
+      "message": "You are using devm* to allocate this resource, so either use devm* to free it as well, or (preferred) let devm free it for you - there must be a reason why you chose to use devm API.",
+      "revId": "5fcc017a9a1fd5c5bc090db14a704e6aeeca96de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4a50d3ef_fa29ddf0",
+        "filename": "drivers/net/phy/mdio-ipq40xx.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 178,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2016-07-25T22:59:15Z",
+      "side": 1,
+      "message": "Same here.",
+      "revId": "5fcc017a9a1fd5c5bc090db14a704e6aeeca96de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4a50d3ef_1a2f81f4",
+        "filename": "drivers/net/phy/mdio-ipq40xx.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 187,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2016-07-25T22:59:15Z",
+      "side": 1,
+      "message": "How can am be possibly NULL?",
       "revId": "5fcc017a9a1fd5c5bc090db14a704e6aeeca96de",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
