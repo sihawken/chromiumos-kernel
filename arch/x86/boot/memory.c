@@ -63,8 +63,18 @@ static int detect_memory_e820(void)
 			count = 0;
 			break;
 		}
-
+#ifdef __clang__
+		/*
+		 * Avoid struct assignments because of a clang bug
+		 * involving the use of intrinsics in code such as
+		 * this which is built with the regparm=3 directive.
+		 * https://llvm.org/bugs/show_bug.cgi?id=3997
+		 */
+		memcpy(desc, &buf, sizeof(*desc));
+		desc++;
+#else
 		*desc++ = buf;
+#endif
 		count++;
 	} while (ireg.ebx && count < ARRAY_SIZE(boot_params.e820_map));
 
