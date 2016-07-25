@@ -90,6 +90,24 @@
     },
     {
       "key": {
+        "uuid": "ca5cc3da_c5463a26",
+        "filename": "drivers/media/platform/rockchip-vpu/rk3288_vpu_hw_vp8e.c",
+        "patchSetId": 12
+      },
+      "lineNbr": 190,
+      "author": {
+        "id": 1114236
+      },
+      "writtenOn": "2016-07-25T04:46:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ca5cc3da_45780a8d",
+      "revId": "924dea0bbc2740358f4161ecff727603caf08822",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ca5cc3da_a529bef1",
         "filename": "drivers/media/platform/rockchip-vpu/rk3288_vpu_hw_vp8e.c",
         "patchSetId": 12
