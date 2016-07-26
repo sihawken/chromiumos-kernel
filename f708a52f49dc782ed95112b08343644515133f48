@@ -55,6 +55,24 @@
     },
     {
       "key": {
+        "uuid": "eff279a6_d745766d",
+        "filename": "drivers/input/keyboard/cros_ec_keyb.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2016-07-26T22:34:22Z",
+      "side": 1,
+      "message": "Perhaps this is what Doug was implying (and I have the same question):\n\nis it safe to share a notifier block between two semi-independent input devices? Is it possible for (e.g.) the keyboard device to be unregistered before the button/switch device is? That would unexpectedly cause the buttons/switches to stop working, no?\n\nAIUI, we should either have 2 of everything, or just 1 of everything. So which way should we go?",
+      "parentUuid": "eff279a6_34095836",
+      "revId": "f708a52f49dc782ed95112b08343644515133f48",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "eff279a6_d462943f",
         "filename": "drivers/input/keyboard/cros_ec_keyb.c",
         "patchSetId": 5
@@ -66,6 +84,30 @@
       "writtenOn": "2016-07-26T20:26:31Z",
       "side": 1,
       "message": "I\u0027d combine both switch and button maps, added event type to them and had report function accept u32 of values and type and check it when searching bits. This way you\u0027d have only one reporting function and one loop when setting capabilities.",
+      "range": {
+        "startLine": 80,
+        "startChar": 0,
+        "endLine": 96,
+        "endChar": 2
+      },
+      "revId": "f708a52f49dc782ed95112b08343644515133f48",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "eff279a6_f7f6b22e",
+        "filename": "drivers/input/keyboard/cros_ec_keyb.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2016-07-26T22:34:22Z",
+      "side": 1,
+      "message": "Will do.",
+      "parentUuid": "eff279a6_d462943f",
       "range": {
         "startLine": 80,
         "startChar": 0,
@@ -101,6 +143,30 @@
     },
     {
       "key": {
+        "uuid": "eff279a6_d7f3b63c",
+        "filename": "drivers/input/keyboard/cros_ec_keyb.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 677,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2016-07-26T22:34:22Z",
+      "side": 1,
+      "message": "I don\u0027t see a good reason. Will move.",
+      "parentUuid": "eff279a6_d4df34fc",
+      "range": {
+        "startLine": 673,
+        "startChar": 0,
+        "endLine": 677,
+        "endChar": 2
+      },
+      "revId": "f708a52f49dc782ed95112b08343644515133f48",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "eff279a6_b42d48fc",
         "filename": "drivers/input/keyboard/cros_ec_keyb.c",
         "patchSetId": 5
@@ -112,6 +178,30 @@
       "writtenOn": "2016-07-26T20:26:31Z",
       "side": 1,
       "message": "This belongs in cros_ec_keyb_register_bs()",
+      "range": {
+        "startLine": 686,
+        "startChar": 0,
+        "endLine": 698,
+        "endChar": 2
+      },
+      "revId": "f708a52f49dc782ed95112b08343644515133f48",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "eff279a6_17137e61",
+        "filename": "drivers/input/keyboard/cros_ec_keyb.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 698,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2016-07-26T22:34:22Z",
+      "side": 1,
+      "message": "Will move.",
+      "parentUuid": "eff279a6_b42d48fc",
       "range": {
         "startLine": 686,
         "startChar": 0,
