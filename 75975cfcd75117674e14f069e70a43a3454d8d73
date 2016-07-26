@@ -33,6 +33,24 @@
       "revId": "75975cfcd75117674e14f069e70a43a3454d8d73",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "cf7e959c_1524f417",
+        "filename": "chromeos/config/armel/common.config",
+        "patchSetId": 3
+      },
+      "lineNbr": 599,
+      "author": {
+        "id": 1121105
+      },
+      "writtenOn": "2016-07-26T06:50:34Z",
+      "side": 1,
+      "message": "Okay, I think  something broken the \"chromeos/scripts/kernelconfig oldconfig\"",
+      "parentUuid": "ef98b935_dea0e53c",
+      "revId": "75975cfcd75117674e14f069e70a43a3454d8d73",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
