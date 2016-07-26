@@ -51,6 +51,24 @@
       "revId": "75975cfcd75117674e14f069e70a43a3454d8d73",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "eff279a6_54f184d0",
+        "filename": "chromeos/config/armel/common.config",
+        "patchSetId": 3
+      },
+      "lineNbr": 599,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2016-07-26T21:33:21Z",
+      "side": 1,
+      "message": "Nothing\u0027s broken, we just haven\u0027t normalized the configs by landing this:\n\nhttps://chromium-review.googlesource.com/#/c/358701/\n\nSo that means you have to fiddle with the result of \u0027oldconfig\u0027 a little in the meantime.\n\nBut anyway, we should land the above CL ASAP to avoid this problem...",
+      "parentUuid": "cf7e959c_1524f417",
+      "revId": "75975cfcd75117674e14f069e70a43a3454d8d73",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
