@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "eff279a6_14bb7c8c",
+        "filename": "drivers/input/keyboard/cros_ec_keyb.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2016-07-26T20:26:31Z",
+      "side": 1,
+      "message": "Are you sure we need a separate notifier? I\u0027d used one and registered it as part of probe(): there is no power concerns with this driver even if there are no users of events; rate of events should be quite low.",
+      "revId": "f708a52f49dc782ed95112b08343644515133f48",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "eff279a6_d462943f",
+        "filename": "drivers/input/keyboard/cros_ec_keyb.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2016-07-26T20:26:31Z",
+      "side": 1,
+      "message": "I\u0027d combine both switch and button maps, added event type to them and had report function accept u32 of values and type and check it when searching bits. This way you\u0027d have only one reporting function and one loop when setting capabilities.",
+      "range": {
+        "startLine": 80,
+        "startChar": 0,
+        "endLine": 96,
+        "endChar": 2
+      },
+      "revId": "f708a52f49dc782ed95112b08343644515133f48",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "eff279a6_d4df34fc",
+        "filename": "drivers/input/keyboard/cros_ec_keyb.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 677,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2016-07-26T20:26:31Z",
+      "side": 1,
+      "message": "Why is this not part of cros_ec_keyb_register_matrix()?",
+      "range": {
+        "startLine": 673,
+        "startChar": 0,
+        "endLine": 677,
+        "endChar": 2
+      },
+      "revId": "f708a52f49dc782ed95112b08343644515133f48",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "eff279a6_b42d48fc",
+        "filename": "drivers/input/keyboard/cros_ec_keyb.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 698,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2016-07-26T20:26:31Z",
+      "side": 1,
+      "message": "This belongs in cros_ec_keyb_register_bs()",
+      "range": {
+        "startLine": 686,
+        "startChar": 0,
+        "endLine": 698,
+        "endChar": 2
+      },
+      "revId": "f708a52f49dc782ed95112b08343644515133f48",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
