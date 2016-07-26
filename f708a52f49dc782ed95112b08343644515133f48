@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "eff279a6_54dea4d6",
+        "filename": "drivers/input/keyboard/cros_ec_keyb.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2016-07-26T20:30:57Z",
+      "side": 1,
+      "message": "Funny.  I had this originally but changed it since I saw that the old code was registering / unregistering.",
+      "parentUuid": "eff279a6_14bb7c8c",
+      "revId": "f708a52f49dc782ed95112b08343644515133f48",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "eff279a6_d462943f",
         "filename": "drivers/input/keyboard/cros_ec_keyb.c",
         "patchSetId": 5
