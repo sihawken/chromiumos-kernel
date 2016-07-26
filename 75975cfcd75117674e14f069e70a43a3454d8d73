@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ef98b935_3eac6936",
+        "filename": "chromeos/config/arm64/common.config",
+        "patchSetId": 3
+      },
+      "lineNbr": 749,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2016-07-26T04:20:52Z",
+      "side": 1,
+      "message": "This change is unrelated and should not be part of this patch.",
+      "revId": "75975cfcd75117674e14f069e70a43a3454d8d73",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ef98b935_dea0e53c",
+        "filename": "chromeos/config/armel/common.config",
+        "patchSetId": 3
+      },
+      "lineNbr": 599,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2016-07-26T04:20:52Z",
+      "side": 1,
+      "message": "Unrelated change.",
+      "revId": "75975cfcd75117674e14f069e70a43a3454d8d73",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
