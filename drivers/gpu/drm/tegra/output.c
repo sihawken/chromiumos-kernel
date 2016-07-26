@@ -167,12 +167,6 @@ static bool tegra_encoder_mode_fixup(struct drm_encoder *encoder,
 
 static void tegra_encoder_prepare(struct drm_encoder *encoder)
 {
-	tegra_encoder_disable(encoder);
-}
-
-static void tegra_encoder_commit(struct drm_encoder *encoder)
-{
-	tegra_encoder_enable(encoder);
 }
 
 static void tegra_encoder_mode_set(struct drm_encoder *encoder,
@@ -185,7 +179,7 @@ static const struct drm_encoder_helper_funcs encoder_helper_funcs = {
 	.disable = tegra_encoder_disable,
 	.mode_fixup = tegra_encoder_mode_fixup,
 	.prepare = tegra_encoder_prepare,
-	.commit = tegra_encoder_commit,
+	.commit = tegra_encoder_enable,
 	.mode_set = tegra_encoder_mode_set,
 };
 

@@ -52,7 +52,7 @@ struct panel_desc {
 
 struct panel_simple {
 	struct drm_panel base;
-	bool enabled;
+	int enable_count;
 
 	const struct panel_desc *desc;
 
@@ -106,7 +106,8 @@ static int panel_simple_disable(struct drm_panel *panel)
 {
 	struct panel_simple *p = to_panel_simple(panel);
 
-	if (!p->enabled)
+	p->enable_count--;
+	if (p->enable_count != 0)
 		return 0;
 
 	if (p->backlight) {
@@ -122,8 +123,6 @@ static int panel_simple_disable(struct drm_panel *panel)
 	}
 
 	regulator_disable(p->supply);
-	p->enabled = false;
-
 	return 0;
 }
 
@@ -132,7 +131,8 @@ static int panel_simple_enable(struct drm_panel *panel)
 	struct panel_simple *p = to_panel_simple(panel);
 	int err;
 
-	if (p->enabled)
+	p->enable_count++;
+	if (p->enable_count != 1)
 		return 0;
 
 	err = regulator_enable(p->supply);
@@ -152,8 +152,6 @@ static int panel_simple_enable(struct drm_panel *panel)
 		p->backlight->props.power = FB_BLANK_UNBLANK;
 		backlight_update_status(p->backlight);
 	}
-
-	p->enabled = true;
 
 	return 0;
 }
@@ -196,7 +194,6 @@ static int panel_simple_probe(struct device *dev, const struct panel_desc *desc)
 	if (!panel)
 		return -ENOMEM;
 
-	panel->enabled = false;
 	panel->desc = desc;
 
 	panel->supply = devm_regulator_get(dev, "power");
@@ -260,7 +257,6 @@ static int panel_simple_probe(struct device *dev, const struct panel_desc *desc)
 		goto free_ddc;
 
 	dev_set_drvdata(dev, panel);
-
 	return 0;
 
 free_ddc:
