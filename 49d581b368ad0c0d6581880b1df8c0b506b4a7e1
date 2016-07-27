@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "eff279a6_f50ea7de",
+        "filename": "drivers/input/keyboard/cros_ec_keyb.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2016-07-27T18:40:28Z",
+      "side": 1,
+      "message": "Will do",
+      "parentUuid": "eff279a6_9503e314",
+      "revId": "49d581b368ad0c0d6581880b1df8c0b506b4a7e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "eff279a6_f56fc7bd",
         "filename": "drivers/input/keyboard/cros_ec_keyb.c",
         "patchSetId": 6
@@ -30,6 +48,24 @@
       "writtenOn": "2016-07-27T18:12:29Z",
       "side": 1,
       "message": "These 2 cases a very similar. Could we collapse them?",
+      "revId": "49d581b368ad0c0d6581880b1df8c0b506b4a7e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "eff279a6_b5db7f42",
+        "filename": "drivers/input/keyboard/cros_ec_keyb.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 289,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2016-07-27T18:40:28Z",
+      "side": 1,
+      "message": "At the expense of an additional conditional, sure. (And technically, the data.{switches,buttons} are unioned aliases for the same address, but we probably don\u0027t want to be that clever. With luck, maybe the compiler can figure that out for us.)",
+      "parentUuid": "eff279a6_f56fc7bd",
       "revId": "49d581b368ad0c0d6581880b1df8c0b506b4a7e1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "eff279a6_d5a3abad",
+        "filename": "drivers/input/keyboard/cros_ec_keyb.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 370,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2016-07-27T18:40:28Z",
+      "side": 1,
+      "message": "Makes sense.",
+      "parentUuid": "eff279a6_75b91730",
+      "revId": "49d581b368ad0c0d6581880b1df8c0b506b4a7e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "eff279a6_7592b7a3",
         "filename": "drivers/input/keyboard/cros_ec_keyb.c",
         "patchSetId": 6
@@ -64,6 +118,24 @@
       "writtenOn": "2016-07-27T18:12:29Z",
       "side": 1,
       "message": "Is it right endianness here?",
+      "revId": "49d581b368ad0c0d6581880b1df8c0b506b4a7e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "eff279a6_9593e356",
+        "filename": "drivers/input/keyboard/cros_ec_keyb.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 426,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2016-07-27T18:40:28Z",
+      "side": 1,
+      "message": "I think not? But now that you mention it, there\u0027s probably a lot of cros-ec kernel code that doesn\u0027t handle endianness correctly.\n\nI guess we assume that all data comes in off the wire in LE mode, and so all non-bytewise accesses should be done with leXX_to_cpu()-like accessors? Or do we actually want to assume unaligned in many cases and just do get_unaligned_le32() regardless? (I know ec-\u003eevent_data.data.{switches,buttons} are unaligned due to the first byte in ec_response_get_next_event.)\n\nBonus: the unaligned accessors don\u0027t (yet) do __leXX type checking, so we don\u0027t have to annotate all the EC-related structs :)",
+      "parentUuid": "eff279a6_7592b7a3",
       "revId": "49d581b368ad0c0d6581880b1df8c0b506b4a7e1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -87,6 +159,24 @@
     },
     {
       "key": {
+        "uuid": "eff279a6_38830600",
+        "filename": "drivers/input/keyboard/cros_ec_keyb.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 480,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2016-07-27T18:40:28Z",
+      "side": 1,
+      "message": "Same answer.",
+      "parentUuid": "eff279a6_9502c3d7",
+      "revId": "49d581b368ad0c0d6581880b1df8c0b506b4a7e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "eff279a6_f5cb479d",
         "filename": "drivers/input/keyboard/cros_ec_keyb.c",
         "patchSetId": 6
@@ -98,6 +188,24 @@
       "writtenOn": "2016-07-27T18:12:29Z",
       "side": 1,
       "message": "Phys is supposed to be unique withing the system. Since you have 2 devices, add \"/input0\" and \"/input1\" to the ec_dev-\u003ephys_name.",
+      "revId": "49d581b368ad0c0d6581880b1df8c0b506b4a7e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "eff279a6_78f46e8a",
+        "filename": "drivers/input/keyboard/cros_ec_keyb.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 564,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2016-07-27T18:40:28Z",
+      "side": 1,
+      "message": "Will do",
+      "parentUuid": "eff279a6_f5cb479d",
       "revId": "49d581b368ad0c0d6581880b1df8c0b506b4a7e1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
