@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "cf7e959c_d8ba31bc",
+        "filename": "drivers/iommu/rockchip-iommu.c",
+        "patchSetId": 16
+      },
+      "lineNbr": 1456,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2016-07-27T12:59:39Z",
+      "side": 1,
+      "message": "I think we should keep only these two run by an initcall and move anything else to rk_iommu_of_setup().",
+      "range": {
+        "startLine": 1450,
+        "startChar": 0,
+        "endLine": 1456,
+        "endChar": 54
+      },
+      "revId": "cfeae3c6f22f2456a5dc855e0fd9c29372d7f873",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "cf7e959c_f8b7edd2",
+        "filename": "drivers/iommu/rockchip-iommu.c",
+        "patchSetId": 16
+      },
+      "lineNbr": 1485,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2016-07-27T12:59:39Z",
+      "side": 1,
+      "message": "Hmm, I\u0027m not very familiar with sync initcalls, but it looks like they are not used very often. What was the reason to use it instead of normal arch_initcall() or maybe even subsys_initcall() as in original code (which seemed to probe the driver early enough).",
+      "revId": "cfeae3c6f22f2456a5dc855e0fd9c29372d7f873",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
