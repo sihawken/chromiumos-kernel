@@ -177,6 +177,29 @@
     },
     {
       "key": {
+        "uuid": "eff279a6_3819462f",
+        "filename": "drivers/input/keyboard/cros_ec_keyb.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 487,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2016-07-27T20:06:46Z",
+      "side": 1,
+      "message": "Same potential problem here, BTW.",
+      "range": {
+        "startLine": 487,
+        "startChar": 12,
+        "endLine": 487,
+        "endChar": 31
+      },
+      "revId": "49d581b368ad0c0d6581880b1df8c0b506b4a7e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "eff279a6_f5cb479d",
         "filename": "drivers/input/keyboard/cros_ec_keyb.c",
         "patchSetId": 6
