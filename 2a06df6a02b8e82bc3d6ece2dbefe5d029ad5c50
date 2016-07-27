@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "eff279a6_d591eb45",
+        "filename": "drivers/gpu/drm/bridge/analogix/analogix_dp_core.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 1176,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2016-07-27T17:10:18Z",
+      "side": 1,
+      "message": "\"turned off\"\n\n\"stops sending a valid video signal\"",
+      "revId": "2a06df6a02b8e82bc3d6ece2dbefe5d029ad5c50",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "eff279a6_159c1359",
+        "filename": "drivers/gpu/drm/bridge/analogix/analogix_dp_core.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 1177,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2016-07-27T17:10:18Z",
+      "side": 1,
+      "message": "\"would burn in and flicker\"",
+      "revId": "2a06df6a02b8e82bc3d6ece2dbefe5d029ad5c50",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
