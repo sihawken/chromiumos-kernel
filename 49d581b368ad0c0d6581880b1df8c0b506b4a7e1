@@ -1,0 +1,106 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "eff279a6_9503e314",
+        "filename": "drivers/input/keyboard/cros_ec_keyb.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2016-07-27T18:12:29Z",
+      "side": 1,
+      "message": "Why extra type? You can use EV_KEY/EV_SW directly here.",
+      "revId": "49d581b368ad0c0d6581880b1df8c0b506b4a7e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "eff279a6_f56fc7bd",
+        "filename": "drivers/input/keyboard/cros_ec_keyb.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 289,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2016-07-27T18:12:29Z",
+      "side": 1,
+      "message": "These 2 cases a very similar. Could we collapse them?",
+      "revId": "49d581b368ad0c0d6581880b1df8c0b506b4a7e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "eff279a6_75b91730",
+        "filename": "drivers/input/keyboard/cros_ec_keyb.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 370,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2016-07-27T18:12:29Z",
+      "side": 1,
+      "message": "Maybe switch to \"if (ret \u003c 0)\" and have the rest go \"else if\" without need of goto?",
+      "revId": "49d581b368ad0c0d6581880b1df8c0b506b4a7e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "eff279a6_7592b7a3",
+        "filename": "drivers/input/keyboard/cros_ec_keyb.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 426,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2016-07-27T18:12:29Z",
+      "side": 1,
+      "message": "Is it right endianness here?",
+      "revId": "49d581b368ad0c0d6581880b1df8c0b506b4a7e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "eff279a6_9502c3d7",
+        "filename": "drivers/input/keyboard/cros_ec_keyb.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 480,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2016-07-27T18:12:29Z",
+      "side": 1,
+      "message": "Right endianness?",
+      "revId": "49d581b368ad0c0d6581880b1df8c0b506b4a7e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "eff279a6_f5cb479d",
+        "filename": "drivers/input/keyboard/cros_ec_keyb.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 564,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2016-07-27T18:12:29Z",
+      "side": 1,
+      "message": "Phys is supposed to be unique withing the system. Since you have 2 devices, add \"/input0\" and \"/input1\" to the ec_dev-\u003ephys_name.",
+      "revId": "49d581b368ad0c0d6581880b1df8c0b506b4a7e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
