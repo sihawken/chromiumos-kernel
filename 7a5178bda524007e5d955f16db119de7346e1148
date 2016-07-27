@@ -22,6 +22,30 @@
       "revId": "7a5178bda524007e5d955f16db119de7346e1148",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "eff279a6_fdecd38d",
+        "filename": "drivers/char/tpm/tpm-sysfs.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 326,
+      "author": {
+        "id": 1152319
+      },
+      "writtenOn": "2016-07-27T01:39:24Z",
+      "side": 1,
+      "message": "Yes, nice idea, thanks for the hint. Should have thought about smth like that(\nWill fix",
+      "parentUuid": "eff279a6_5df4078a",
+      "range": {
+        "startLine": 313,
+        "startChar": 0,
+        "endLine": 326,
+        "endChar": 71
+      },
+      "revId": "7a5178bda524007e5d955f16db119de7346e1148",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
