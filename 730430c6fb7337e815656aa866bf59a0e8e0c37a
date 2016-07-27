@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "eff279a6_63a680aa",
+        "filename": "drivers/extcon/extcon-cros_ec.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 394,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2016-07-27T13:40:40Z",
+      "side": 1,
+      "message": "Are those properties set for completeness (to set the polarity flag for USB_HOST and DISP_DP), or do you envision that they are going to be used/needed ?\nI did not set the properties on purpose since I figured that any user will _have_ to retrieve the EXTCON_USB state anyway, and attaching the properties to the other \"cables\" seemed to be redundant.",
+      "revId": "730430c6fb7337e815656aa866bf59a0e8e0c37a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
