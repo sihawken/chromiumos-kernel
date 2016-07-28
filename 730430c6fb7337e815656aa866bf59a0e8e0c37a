@@ -16,6 +16,24 @@
       "revId": "730430c6fb7337e815656aa866bf59a0e8e0c37a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6fc20973_faa669aa",
+        "filename": "drivers/extcon/extcon-cros_ec.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 394,
+      "author": {
+        "id": 1114394
+      },
+      "writtenOn": "2016-07-28T01:39:11Z",
+      "side": 1,
+      "message": "The extcon only care about the cable ID which has attached. So sometimes the phy driver can not get a correct property from EXTCON_USB, such as DP only mode, or USB device mode. At least, we should set the property for the attached cable.",
+      "parentUuid": "eff279a6_63a680aa",
+      "revId": "730430c6fb7337e815656aa866bf59a0e8e0c37a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
