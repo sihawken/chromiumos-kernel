@@ -70,6 +70,24 @@
       "revId": "730430c6fb7337e815656aa866bf59a0e8e0c37a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8fdd7d60_e09d8863",
+        "filename": "drivers/extcon/extcon-cros_ec.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 394,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2016-07-28T16:54:46Z",
+      "side": 1,
+      "message": "You are right, except id is not set for EXTCON_USB_HOST (see comment in driver).",
+      "parentUuid": "6fc20973_1af47d24",
+      "revId": "730430c6fb7337e815656aa866bf59a0e8e0c37a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
