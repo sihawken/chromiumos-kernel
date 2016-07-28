@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6fc20973_1a98fd0b",
+        "filename": "drivers/media/platform/rk3288-vpu/rk3288_vpu.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 611,
+      "author": {
+        "id": 1002450
+      },
+      "writtenOn": "2016-07-28T03:52:05Z",
+      "side": 1,
+      "message": "To align with other error message, I think it should be something like\n\"Failed to probe VPU hardware\\n\"",
+      "revId": "4c8312b86fb1448cdbd2a9f2969dcfc13df6cd7b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
