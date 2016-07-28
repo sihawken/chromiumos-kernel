@@ -52,6 +52,24 @@
       "revId": "730430c6fb7337e815656aa866bf59a0e8e0c37a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6fc20973_1af47d24",
+        "filename": "drivers/extcon/extcon-cros_ec.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 394,
+      "author": {
+        "id": 1114394
+      },
+      "writtenOn": "2016-07-28T05:55:38Z",
+      "side": 1,
+      "message": "No, the V7 phy driver will get the property from the attached cable;\nret \u003d extcon_get_property(edev, id, EXTCON_PROP_USB_TYPEC_POLARITY,  \u0026property);",
+      "parentUuid": "8fdd7d60_9af071cf",
+      "revId": "730430c6fb7337e815656aa866bf59a0e8e0c37a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
