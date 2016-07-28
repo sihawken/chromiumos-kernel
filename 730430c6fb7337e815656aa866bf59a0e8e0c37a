@@ -34,6 +34,24 @@
       "revId": "730430c6fb7337e815656aa866bf59a0e8e0c37a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8fdd7d60_9af071cf",
+        "filename": "drivers/extcon/extcon-cros_ec.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 394,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2016-07-28T04:23:42Z",
+      "side": 1,
+      "message": "Ah yes, if the \"USB\" property is not set, extcon will ignore its properties. But that means that you\u0027ll have to read all three properties (for the three \"cables\") in the phy code, and pick one which reflects an \"active\" cable state. The current phy code only reads the property from \"USB\", but that may be wrong if the EXTCON_USB state is false. Or am I missing something ?\n\nSeems to me that HOST and DP mode should really be properties of EXTCON_USB, and that EXTCON_USB_HOST and EXTCON_DISP_DP should not exist.",
+      "parentUuid": "6fc20973_faa669aa",
+      "revId": "730430c6fb7337e815656aa866bf59a0e8e0c37a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
