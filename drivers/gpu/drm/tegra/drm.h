@@ -129,6 +129,7 @@ struct tegra_dc {
 	struct tegra_bo *shadow_cursor;
 
 	bool enabled;
+	bool powered;
 };
 
 static inline struct tegra_dc *

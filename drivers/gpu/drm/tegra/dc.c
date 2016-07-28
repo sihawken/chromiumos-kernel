@@ -49,6 +49,7 @@ static inline void tegra_dc_powergate_locked(struct tegra_dc *dc)
 	int ret;
 	int powergate_id = tegra_dc_get_powergate_id(dc);
 
+	dc->powered = false;
 	if (tegra_powergate_is_powered(powergate_id)) {
 		ret = tegra_powergate_partition(powergate_id);
 		if (ret < 0)
@@ -61,6 +62,7 @@ static inline void tegra_dc_unpowergate_locked(struct tegra_dc *dc)
 	int ret;
 	int powergate_id = tegra_dc_get_powergate_id(dc);
 
+	dc->powered = true;
 	ret = tegra_unpowergate_partition(powergate_id);
 	if (ret < 0)
 		dev_err(dc->dev, "could not unpowergate %d\n", ret);
@@ -849,7 +851,8 @@ static void tegra_crtc_disable(struct drm_crtc *crtc)
 	 * HDMI monitor is not present.
 	 * So here we powergate dc regardless whether it's enabled.
 	 */
-	tegra_dc_powergate_locked(dc);
+	if (dc->powered)
+		tegra_dc_powergate_locked(dc);
 }
 
 static bool tegra_crtc_mode_fixup(struct drm_crtc *crtc,
