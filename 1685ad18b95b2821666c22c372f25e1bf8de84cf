@@ -33,6 +33,52 @@
       "revId": "1685ad18b95b2821666c22c372f25e1bf8de84cf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "34ef8a71_40328e15",
+        "filename": "drivers/media/platform/rockchip-vpu/rk3399_vdec_regs.h",
+        "patchSetId": 27
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1002450
+      },
+      "writtenOn": "2016-07-29T08:03:54Z",
+      "side": 1,
+      "message": "Move it to just below RKVDEC_REG_H264_BASE_REFER(i)?\n\nBesides, why the offset is same as RKVDEC_VP9_LAST_FRAME_YSTRIDE?",
+      "range": {
+        "startLine": 84,
+        "startChar": 0,
+        "endLine": 84,
+        "endChar": 43
+      },
+      "revId": "1685ad18b95b2821666c22c372f25e1bf8de84cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "34ef8a71_20378a05",
+        "filename": "drivers/media/platform/rockchip-vpu/rk3399_vdec_regs.h",
+        "patchSetId": 27
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1002450
+      },
+      "writtenOn": "2016-07-29T08:03:54Z",
+      "side": 1,
+      "message": "Not used?",
+      "range": {
+        "startLine": 85,
+        "startChar": 0,
+        "endLine": 88,
+        "endChar": 38
+      },
+      "revId": "1685ad18b95b2821666c22c372f25e1bf8de84cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
