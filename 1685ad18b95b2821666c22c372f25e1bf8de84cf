@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "34ef8a71_606472f3",
+        "filename": "drivers/media/platform/rockchip-vpu/rk3399_vdec_hw.c",
+        "patchSetId": 27
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1114236
+      },
+      "writtenOn": "2016-07-29T08:37:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "34ef8a71_6056b237",
+      "revId": "1685ad18b95b2821666c22c372f25e1bf8de84cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "34ef8a71_0065a61b",
         "filename": "drivers/media/platform/rockchip-vpu/rk3399_vdec_hw.c",
         "patchSetId": 27
@@ -30,6 +48,24 @@
       "writtenOn": "2016-07-29T07:34:44Z",
       "side": 1,
       "message": "If there is only one IRQ for this device, then there is no point in getting it by name. Just platform_get_irq() should be okay.",
+      "revId": "1685ad18b95b2821666c22c372f25e1bf8de84cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "34ef8a71_40696ec9",
+        "filename": "drivers/media/platform/rockchip-vpu/rk3399_vdec_hw.c",
+        "patchSetId": 27
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1114236
+      },
+      "writtenOn": "2016-07-29T08:37:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "34ef8a71_0065a61b",
       "revId": "1685ad18b95b2821666c22c372f25e1bf8de84cf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -59,6 +95,30 @@
     },
     {
       "key": {
+        "uuid": "34ef8a71_402e0e95",
+        "filename": "drivers/media/platform/rockchip-vpu/rk3399_vdec_regs.h",
+        "patchSetId": 27
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1114236
+      },
+      "writtenOn": "2016-07-29T08:37:21Z",
+      "side": 1,
+      "message": "Done\n\nsome regs are shared between vp9d \u0026 h264d in vdec",
+      "parentUuid": "34ef8a71_40328e15",
+      "range": {
+        "startLine": 84,
+        "startChar": 0,
+        "endLine": 84,
+        "endChar": 43
+      },
+      "revId": "1685ad18b95b2821666c22c372f25e1bf8de84cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "34ef8a71_20378a05",
         "filename": "drivers/media/platform/rockchip-vpu/rk3399_vdec_regs.h",
         "patchSetId": 27
@@ -70,6 +130,30 @@
       "writtenOn": "2016-07-29T08:03:54Z",
       "side": 1,
       "message": "Not used?",
+      "range": {
+        "startLine": 85,
+        "startChar": 0,
+        "endLine": 88,
+        "endChar": 38
+      },
+      "revId": "1685ad18b95b2821666c22c372f25e1bf8de84cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "34ef8a71_20330af9",
+        "filename": "drivers/media/platform/rockchip-vpu/rk3399_vdec_regs.h",
+        "patchSetId": 27
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1114236
+      },
+      "writtenOn": "2016-07-29T08:37:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "34ef8a71_20378a05",
       "range": {
         "startLine": 85,
         "startChar": 0,
