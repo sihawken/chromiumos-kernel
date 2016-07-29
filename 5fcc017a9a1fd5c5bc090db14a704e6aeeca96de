@@ -177,6 +177,24 @@
     },
     {
       "key": {
+        "uuid": "4f39c5b7_d84a59b0",
+        "filename": "drivers/net/phy/mdio-ipq40xx.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2016-07-29T19:42:58Z",
+      "side": 1,
+      "message": "I know that udelay(5)+udelay(5) ~\u003d udelay(10).\n\nLet me repeat my question as a directive: please add a comment describing the range of times \"ACCESS_BUSY\" might take to be cleared.\n\nThe length of udelay() depends on two things:\n1) time for the writel() to complete (this is transport time + initial command processing time). A udelay() issued after the command is issued should deal with this. It\u0027s not a problem this function should deal with. \n\n2) frequency of polling: polling IO devices has a cost and sometimes can affect bus utilization/availability negatively. So don\u0027t want to poll too frequently - but frequently enough that we don\u0027t miss the opportunity to report completion \"in a timely fashion\".\n\nMy point here is implement (1) and (2) so that if we can catch the completion on the first iteration _most of the time_ with no additional udelay(), that would be perfect. The udelay() in this loop should only deal with (2).",
+      "parentUuid": "cf7e959c_b528a087",
+      "revId": "5fcc017a9a1fd5c5bc090db14a704e6aeeca96de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0a7fbbe7_8178eef6",
         "filename": "drivers/net/phy/mdio-ipq40xx.c",
         "patchSetId": 1
@@ -299,6 +317,24 @@
     },
     {
       "key": {
+        "uuid": "4f39c5b7_38f0d563",
+        "filename": "drivers/net/phy/mdio-ipq40xx.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2016-07-29T19:42:58Z",
+      "side": 1,
+      "message": "Uhm...this function isn\u0027t returning -ETIMEDOUT in this case, it\u0027s returning 0xffff which isn\u0027t a standard return code. I want this \"unusual\" return code documented: what does it mean and why is it used?\n\nI think it\u0027s ok that this function is returning \"int\" type. Returning 0xffff is not explained and should be in a comment at a minimum. Using #define is typically though how systems programmers document their API (return codes).",
+      "parentUuid": "cf7e959c_3536d0eb",
+      "revId": "5fcc017a9a1fd5c5bc090db14a704e6aeeca96de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0a7fbbe7_012a3e80",
         "filename": "drivers/net/phy/mdio-ipq40xx.c",
         "patchSetId": 1
@@ -363,6 +399,24 @@
       "side": 1,
       "message": "Done.\nOne question, in edma driver, in order to use am, it also define struct ipq40xx_mdio_data. Do you accept this way.",
       "parentUuid": "0a7fbbe7_e15a8a26",
+      "revId": "5fcc017a9a1fd5c5bc090db14a704e6aeeca96de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4f39c5b7_f8ab9d1d",
+        "filename": "drivers/net/phy/mdio-ipq40xx.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2016-07-29T19:42:58Z",
+      "side": 1,
+      "message": "For now, yes. But I just want it obvious this is an exception to \"best practices\" for kernel programming.\n\nAnd honestly, exporting the driver \"private\" data to another driver is asking for trouble. It\u0027s the reason we define abstractions and APIs to avoid one driver from stomping on the data of the other.\n\nMy advice is to figure out a better way of controlling the HW that doesn\u0027t require sharing \"private\" data - but this is a longer term problem.",
+      "parentUuid": "34ef8a71_8051b63f",
       "revId": "5fcc017a9a1fd5c5bc090db14a704e6aeeca96de",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -503,6 +557,24 @@
       "side": 1,
       "message": "After checked with our legal guys, they thought no need to change the license since ISC is compatible.",
       "parentUuid": "2a371f0e_0745f56a",
+      "revId": "5fcc017a9a1fd5c5bc090db14a704e6aeeca96de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4f39c5b7_7846cd79",
+        "filename": "drivers/net/phy/mdio-ipq40xx.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 218,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2016-07-29T19:42:58Z",
+      "side": 1,
+      "message": "Compatible is good. But I don\u0027t know if actually sufficient since it\u0027s not the actual GPL.  I\u0027ll check with our legal and hopefully we get the same answer.",
+      "parentUuid": "34ef8a71_a06b9aed",
       "revId": "5fcc017a9a1fd5c5bc090db14a704e6aeeca96de",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
