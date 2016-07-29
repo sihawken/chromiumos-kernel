@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "34ef8a71_6056b237",
+        "filename": "drivers/media/platform/rockchip-vpu/rk3399_vdec_hw.c",
+        "patchSetId": 27
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2016-07-29T07:34:44Z",
+      "side": 1,
+      "message": "nit: Missing spaces around the multiplication operator.",
+      "revId": "1685ad18b95b2821666c22c372f25e1bf8de84cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "34ef8a71_0065a61b",
+        "filename": "drivers/media/platform/rockchip-vpu/rk3399_vdec_hw.c",
+        "patchSetId": 27
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2016-07-29T07:34:44Z",
+      "side": 1,
+      "message": "If there is only one IRQ for this device, then there is no point in getting it by name. Just platform_get_irq() should be okay.",
+      "revId": "1685ad18b95b2821666c22c372f25e1bf8de84cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
