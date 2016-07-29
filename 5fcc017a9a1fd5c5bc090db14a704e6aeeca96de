@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "cf7e959c_d5219ca7",
+        "filename": "drivers/net/phy/mdio-ipq40xx.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1119434
+      },
+      "writtenOn": "2016-07-29T11:48:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4a50d3ef_fa00fd58",
+      "revId": "5fcc017a9a1fd5c5bc090db14a704e6aeeca96de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4a50d3ef_9a01b160",
         "filename": "drivers/net/phy/mdio-ipq40xx.c",
         "patchSetId": 1
@@ -30,6 +48,24 @@
       "writtenOn": "2016-07-25T22:59:15Z",
       "side": 1,
       "message": "BIT(16)?",
+      "revId": "5fcc017a9a1fd5c5bc090db14a704e6aeeca96de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "cf7e959c_f51e1863",
+        "filename": "drivers/net/phy/mdio-ipq40xx.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1119434
+      },
+      "writtenOn": "2016-07-29T11:48:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4a50d3ef_9a01b160",
       "revId": "5fcc017a9a1fd5c5bc090db14a704e6aeeca96de",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "34ef8a71_00f00660",
+        "filename": "drivers/net/phy/mdio-ipq40xx.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1119434
+      },
+      "writtenOn": "2016-07-29T11:48:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4a50d3ef_ba067573",
+      "revId": "5fcc017a9a1fd5c5bc090db14a704e6aeeca96de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4a50d3ef_5a39093e",
         "filename": "drivers/net/phy/mdio-ipq40xx.c",
         "patchSetId": 1
@@ -70,6 +124,24 @@
     },
     {
       "key": {
+        "uuid": "cf7e959c_952b2484",
+        "filename": "drivers/net/phy/mdio-ipq40xx.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1119434
+      },
+      "writtenOn": "2016-07-29T11:48:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4a50d3ef_5a39093e",
+      "revId": "5fcc017a9a1fd5c5bc090db14a704e6aeeca96de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0a7fbbe7_c1590695",
         "filename": "drivers/net/phy/mdio-ipq40xx.c",
         "patchSetId": 1
@@ -81,6 +153,24 @@
       "writtenOn": "2016-07-21T21:21:56Z",
       "side": 1,
       "message": "Why is there a udelay() both before and after the readl()?\nOne or the other should be sufficient.",
+      "revId": "5fcc017a9a1fd5c5bc090db14a704e6aeeca96de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "cf7e959c_b528a087",
+        "filename": "drivers/net/phy/mdio-ipq40xx.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1119434
+      },
+      "writtenOn": "2016-07-29T11:48:16Z",
+      "side": 1,
+      "message": "while{udelay(5) readl() udelay(5)} nearly same with while{readl() udelay(10)}, there is minor difference for writel then udelay(5) readl(), only one loop can be successful",
+      "parentUuid": "0a7fbbe7_c1590695",
       "revId": "5fcc017a9a1fd5c5bc090db14a704e6aeeca96de",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -121,6 +211,24 @@
     },
     {
       "key": {
+        "uuid": "cf7e959c_5537cce9",
+        "filename": "drivers/net/phy/mdio-ipq40xx.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1119434
+      },
+      "writtenOn": "2016-07-29T11:48:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0a7fbbe7_a15c1286",
+      "revId": "5fcc017a9a1fd5c5bc090db14a704e6aeeca96de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0a7fbbe7_210f4235",
         "filename": "drivers/net/phy/mdio-ipq40xx.c",
         "patchSetId": 1
@@ -132,6 +240,24 @@
       "writtenOn": "2016-07-21T21:21:56Z",
       "side": 1,
       "message": "Q: what guarantees two CPUs don\u0027t try to access am-\u003emembase at the same time?\nA: Caller is expected to acquire bus-\u003emdio_lock. Please enforce that here with lockdep_assert_held(bus-\u003emdio_lock).",
+      "revId": "5fcc017a9a1fd5c5bc090db14a704e6aeeca96de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "cf7e959c_153154f2",
+        "filename": "drivers/net/phy/mdio-ipq40xx.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1119434
+      },
+      "writtenOn": "2016-07-29T11:48:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0a7fbbe7_210f4235",
       "revId": "5fcc017a9a1fd5c5bc090db14a704e6aeeca96de",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -155,6 +281,24 @@
     },
     {
       "key": {
+        "uuid": "cf7e959c_3536d0eb",
+        "filename": "drivers/net/phy/mdio-ipq40xx.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1119434
+      },
+      "writtenOn": "2016-07-29T11:48:16Z",
+      "side": 1,
+      "message": "this function is declared to return int will match with bus-\u003eread, should return -ETIMEDOUT",
+      "parentUuid": "0a7fbbe7_41bc3684",
+      "revId": "5fcc017a9a1fd5c5bc090db14a704e6aeeca96de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0a7fbbe7_012a3e80",
         "filename": "drivers/net/phy/mdio-ipq40xx.c",
         "patchSetId": 1
@@ -166,6 +310,24 @@
       "writtenOn": "2016-07-21T21:21:56Z",
       "side": 1,
       "message": "same as line 67 (add lockdep_assert_held(bus-\u003emdio_lock))",
+      "revId": "5fcc017a9a1fd5c5bc090db14a704e6aeeca96de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "cf7e959c_d54afc5d",
+        "filename": "drivers/net/phy/mdio-ipq40xx.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1119434
+      },
+      "writtenOn": "2016-07-29T11:48:16Z",
+      "side": 1,
+      "message": "OK",
+      "parentUuid": "0a7fbbe7_012a3e80",
       "revId": "5fcc017a9a1fd5c5bc090db14a704e6aeeca96de",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -189,6 +351,24 @@
     },
     {
       "key": {
+        "uuid": "34ef8a71_8051b63f",
+        "filename": "drivers/net/phy/mdio-ipq40xx.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 1119434
+      },
+      "writtenOn": "2016-07-29T11:48:16Z",
+      "side": 1,
+      "message": "Done.\nOne question, in edma driver, in order to use am, it also define struct ipq40xx_mdio_data. Do you accept this way.",
+      "parentUuid": "0a7fbbe7_e15a8a26",
+      "revId": "5fcc017a9a1fd5c5bc090db14a704e6aeeca96de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4a50d3ef_da24191a",
         "filename": "drivers/net/phy/mdio-ipq40xx.c",
         "patchSetId": 1
@@ -206,6 +386,24 @@
     },
     {
       "key": {
+        "uuid": "cf7e959c_f547f854",
+        "filename": "drivers/net/phy/mdio-ipq40xx.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1119434
+      },
+      "writtenOn": "2016-07-29T11:48:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4a50d3ef_da24191a",
+      "revId": "5fcc017a9a1fd5c5bc090db14a704e6aeeca96de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4a50d3ef_fa29ddf0",
         "filename": "drivers/net/phy/mdio-ipq40xx.c",
         "patchSetId": 1
@@ -217,6 +415,24 @@
       "writtenOn": "2016-07-25T22:59:15Z",
       "side": 1,
       "message": "Same here.",
+      "revId": "5fcc017a9a1fd5c5bc090db14a704e6aeeca96de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "34ef8a71_405bae5d",
+        "filename": "drivers/net/phy/mdio-ipq40xx.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 178,
+      "author": {
+        "id": 1119434
+      },
+      "writtenOn": "2016-07-29T11:48:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4a50d3ef_fa29ddf0",
       "revId": "5fcc017a9a1fd5c5bc090db14a704e6aeeca96de",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -269,6 +485,24 @@
       "writtenOn": "2016-07-21T21:21:56Z",
       "side": 1,
       "message": "License at the top of the file is missing GPL statement. Please add.",
+      "revId": "5fcc017a9a1fd5c5bc090db14a704e6aeeca96de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "34ef8a71_a06b9aed",
+        "filename": "drivers/net/phy/mdio-ipq40xx.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 218,
+      "author": {
+        "id": 1119434
+      },
+      "writtenOn": "2016-07-29T11:48:16Z",
+      "side": 1,
+      "message": "After checked with our legal guys, they thought no need to change the license since ISC is compatible.",
+      "parentUuid": "2a371f0e_0745f56a",
       "revId": "5fcc017a9a1fd5c5bc090db14a704e6aeeca96de",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
