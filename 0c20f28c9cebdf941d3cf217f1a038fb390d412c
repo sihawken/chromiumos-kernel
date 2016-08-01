@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "34ef8a71_83f66091",
+        "filename": "drivers/net/phy/swconfig.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1119434
+      },
+      "writtenOn": "2016-08-01T10:26:05Z",
+      "side": 1,
+      "message": "I will discard swconfig_leds.c, in fact not need it.",
+      "parentUuid": "0a7fbbe7_01cb1ea1",
+      "revId": "0c20f28c9cebdf941d3cf217f1a038fb390d412c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0a7fbbe7_a1bed217",
         "filename": "drivers/net/phy/swconfig.c",
         "patchSetId": 1
@@ -30,6 +48,30 @@
       "writtenOn": "2016-07-21T21:43:23Z",
       "side": 1,
       "message": "Please drop these, use spin_lock() directly where needed.",
+      "range": {
+        "startLine": 327,
+        "startChar": 0,
+        "endLine": 337,
+        "endChar": 1
+      },
+      "revId": "0c20f28c9cebdf941d3cf217f1a038fb390d412c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "34ef8a71_63fb5c7b",
+        "filename": "drivers/net/phy/swconfig.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 337,
+      "author": {
+        "id": 1119434
+      },
+      "writtenOn": "2016-08-01T10:26:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0a7fbbe7_a1bed217",
       "range": {
         "startLine": 327,
         "startChar": 0,
@@ -59,6 +101,24 @@
     },
     {
       "key": {
+        "uuid": "34ef8a71_23f55483",
+        "filename": "drivers/net/phy/swconfig.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 359,
+      "author": {
+        "id": 1119434
+      },
+      "writtenOn": "2016-08-01T10:26:05Z",
+      "side": 1,
+      "message": "Generally not more than 2. I Will move mutex_lock out of interating the list.",
+      "parentUuid": "0a7fbbe7_2192e2a4",
+      "revId": "0c20f28c9cebdf941d3cf217f1a038fb390d412c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0a7fbbe7_8191ce9e",
         "filename": "drivers/net/phy/swconfig.c",
         "patchSetId": 1
@@ -70,6 +130,24 @@
       "writtenOn": "2016-07-21T21:43:23Z",
       "side": 1,
       "message": "No \"inline\" in C modules, let compiler decide what to inline.",
+      "revId": "0c20f28c9cebdf941d3cf217f1a038fb390d412c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "34ef8a71_e3e64cdf",
+        "filename": "drivers/net/phy/swconfig.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 367,
+      "author": {
+        "id": 1119434
+      },
+      "writtenOn": "2016-08-01T10:26:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0a7fbbe7_8191ce9e",
       "revId": "0c20f28c9cebdf941d3cf217f1a038fb390d412c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -93,6 +171,24 @@
     },
     {
       "key": {
+        "uuid": "34ef8a71_8319c0e0",
+        "filename": "drivers/net/phy/swconfig.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 368,
+      "author": {
+        "id": 1119434
+      },
+      "writtenOn": "2016-08-01T10:26:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0a7fbbe7_4197d693",
+      "revId": "0c20f28c9cebdf941d3cf217f1a038fb390d412c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0a7fbbe7_2184a26d",
         "filename": "drivers/net/phy/swconfig.c",
         "patchSetId": 1
@@ -104,6 +200,24 @@
       "writtenOn": "2016-07-21T21:43:23Z",
       "side": 1,
       "message": "Hmm, your \"in_use\" can contain 32 or 64 entities, INT_MAX is a bit optimistic.",
+      "revId": "0c20f28c9cebdf941d3cf217f1a038fb390d412c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "34ef8a71_4323b812",
+        "filename": "drivers/net/phy/swconfig.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1046,
+      "author": {
+        "id": 1119434
+      },
+      "writtenOn": "2016-08-01T10:26:05Z",
+      "side": 1,
+      "message": "Yes, but in a real system, it\u0027s enough.",
+      "parentUuid": "0a7fbbe7_2184a26d",
       "revId": "0c20f28c9cebdf941d3cf217f1a038fb390d412c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -127,6 +241,24 @@
     },
     {
       "key": {
+        "uuid": "34ef8a71_8300a05c",
+        "filename": "drivers/net/phy/swconfig.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1051,
+      "author": {
+        "id": 1119434
+      },
+      "writtenOn": "2016-08-01T10:26:05Z",
+      "side": 1,
+      "message": "I think it\u0027s ok to make memory zeroed out here",
+      "parentUuid": "0a7fbbe7_a149726c",
+      "revId": "0c20f28c9cebdf941d3cf217f1a038fb390d412c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0a7fbbe7_01415e3e",
         "filename": "drivers/net/phy/swconfig.c",
         "patchSetId": 1
@@ -138,6 +270,24 @@
       "writtenOn": "2016-07-21T21:43:23Z",
       "side": 1,
       "message": "kcalloc() or kmalloc_array()",
+      "revId": "0c20f28c9cebdf941d3cf217f1a038fb390d412c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "34ef8a71_43fa9866",
+        "filename": "drivers/net/phy/swconfig.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1055,
+      "author": {
+        "id": 1119434
+      },
+      "writtenOn": "2016-08-01T10:26:05Z",
+      "side": 1,
+      "message": "I think it\u0027s ok to make memory zeroed out here",
+      "parentUuid": "0a7fbbe7_01415e3e",
       "revId": "0c20f28c9cebdf941d3cf217f1a038fb390d412c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -167,6 +317,30 @@
     },
     {
       "key": {
+        "uuid": "34ef8a71_a333a45a",
+        "filename": "drivers/net/phy/swconfig.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1084,
+      "author": {
+        "id": 1119434
+      },
+      "writtenOn": "2016-08-01T10:26:05Z",
+      "side": 1,
+      "message": "if there is 3 switches in the system, so operator want to input swith0/switch1/switch2 in the swconfig command, the number is continues.",
+      "parentUuid": "0a7fbbe7_61b5ba35",
+      "range": {
+        "startLine": 1064,
+        "startChar": 0,
+        "endLine": 1084,
+        "endChar": 2
+      },
+      "revId": "0c20f28c9cebdf941d3cf217f1a038fb390d412c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0a7fbbe7_e171aaa6",
         "filename": "drivers/net/phy/swconfig.c",
         "patchSetId": 1
@@ -178,6 +352,24 @@
       "writtenOn": "2016-07-21T21:43:23Z",
       "side": 1,
       "message": "Provide a stub for of_switch_load_portmap() so we do not need ifdef here.",
+      "revId": "0c20f28c9cebdf941d3cf217f1a038fb390d412c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "34ef8a71_23ff9456",
+        "filename": "drivers/net/phy/swconfig.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1086,
+      "author": {
+        "id": 1119434
+      },
+      "writtenOn": "2016-08-01T10:26:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0a7fbbe7_e171aaa6",
       "revId": "0c20f28c9cebdf941d3cf217f1a038fb390d412c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -207,6 +399,30 @@
     },
     {
       "key": {
+        "uuid": "34ef8a71_03149098",
+        "filename": "drivers/net/phy/swconfig.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1132,
+      "author": {
+        "id": 1119434
+      },
+      "writtenOn": "2016-08-01T10:26:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0a7fbbe7_41899684",
+      "range": {
+        "startLine": 1130,
+        "startChar": 0,
+        "endLine": 1132,
+        "endChar": 6
+      },
+      "revId": "0c20f28c9cebdf941d3cf217f1a038fb390d412c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0a7fbbe7_81838e62",
         "filename": "drivers/net/phy/swconfig.c",
         "patchSetId": 1
@@ -218,6 +434,30 @@
       "writtenOn": "2016-07-21T21:43:23Z",
       "side": 1,
       "message": "Drop. In fact, drop all LINUX_VERSION_CODE checks and code not applicable to our version.",
+      "range": {
+        "startLine": 1137,
+        "startChar": 0,
+        "endLine": 1147,
+        "endChar": 5
+      },
+      "revId": "0c20f28c9cebdf941d3cf217f1a038fb390d412c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "34ef8a71_e3108ca6",
+        "filename": "drivers/net/phy/swconfig.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1147,
+      "author": {
+        "id": 1119434
+      },
+      "writtenOn": "2016-08-01T10:26:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0a7fbbe7_81838e62",
       "range": {
         "startLine": 1137,
         "startChar": 0,
@@ -326,6 +566,24 @@
       "writtenOn": "2016-07-21T21:43:23Z",
       "side": 1,
       "message": "bool?",
+      "revId": "0c20f28c9cebdf941d3cf217f1a038fb390d412c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "34ef8a71_836b0025",
+        "filename": "include/linux/switchdev.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1119434
+      },
+      "writtenOn": "2016-08-01T10:26:05Z",
+      "side": 1,
+      "message": "ok, change to bool",
+      "parentUuid": "0a7fbbe7_61513add",
       "revId": "0c20f28c9cebdf941d3cf217f1a038fb390d412c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
