@@ -195,6 +195,24 @@
     },
     {
       "key": {
+        "uuid": "34ef8a71_a0d27a21",
+        "filename": "drivers/net/phy/mdio-ipq40xx.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1119434
+      },
+      "writtenOn": "2016-08-01T06:43:24Z",
+      "side": 1,
+      "message": "It might take 15~20 times of loop for busy to be cleared, every loop 10 us. Totally 150~200 us.\nSo change the delay to 10 from 5, and put it after readl.\nNo need add additional time after writel and before this function.",
+      "parentUuid": "4f39c5b7_d84a59b0",
+      "revId": "5fcc017a9a1fd5c5bc090db14a704e6aeeca96de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0a7fbbe7_8178eef6",
         "filename": "drivers/net/phy/mdio-ipq40xx.c",
         "patchSetId": 1
@@ -335,6 +353,24 @@
     },
     {
       "key": {
+        "uuid": "34ef8a71_c0b0def1",
+        "filename": "drivers/net/phy/mdio-ipq40xx.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1119434
+      },
+      "writtenOn": "2016-08-01T06:43:24Z",
+      "side": 1,
+      "message": "change to return -ETIMEDOUT instead of 0xffff\nplease see new patch:\nhttps://chromium-review.googlesource.com/#/c/364302/",
+      "parentUuid": "4f39c5b7_38f0d563",
+      "revId": "5fcc017a9a1fd5c5bc090db14a704e6aeeca96de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0a7fbbe7_012a3e80",
         "filename": "drivers/net/phy/mdio-ipq40xx.c",
         "patchSetId": 1
@@ -417,6 +453,24 @@
       "side": 1,
       "message": "For now, yes. But I just want it obvious this is an exception to \"best practices\" for kernel programming.\n\nAnd honestly, exporting the driver \"private\" data to another driver is asking for trouble. It\u0027s the reason we define abstractions and APIs to avoid one driver from stomping on the data of the other.\n\nMy advice is to figure out a better way of controlling the HW that doesn\u0027t require sharing \"private\" data - but this is a longer term problem.",
       "parentUuid": "34ef8a71_8051b63f",
+      "revId": "5fcc017a9a1fd5c5bc090db14a704e6aeeca96de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "34ef8a71_00a7e6bd",
+        "filename": "drivers/net/phy/mdio-ipq40xx.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 1119434
+      },
+      "writtenOn": "2016-08-01T06:43:24Z",
+      "side": 1,
+      "message": "ar40xx register phy driver in platform driver probe which is concerned by Dimtry, the purpose I do in this way is to get the mii_bus. That\u0027s why I ask this question here. Because I don\u0027t want to use the private date of mdio driver in ar400x driver.",
+      "parentUuid": "4f39c5b7_f8ab9d1d",
       "revId": "5fcc017a9a1fd5c5bc090db14a704e6aeeca96de",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -575,6 +629,24 @@
       "side": 1,
       "message": "Compatible is good. But I don\u0027t know if actually sufficient since it\u0027s not the actual GPL.  I\u0027ll check with our legal and hopefully we get the same answer.",
       "parentUuid": "34ef8a71_a06b9aed",
+      "revId": "5fcc017a9a1fd5c5bc090db14a704e6aeeca96de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "34ef8a71_e0a3e2ad",
+        "filename": "drivers/net/phy/mdio-ipq40xx.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 218,
+      "author": {
+        "id": 1119434
+      },
+      "writtenOn": "2016-08-01T06:43:24Z",
+      "side": 1,
+      "message": "ok, waiting for your check result.",
+      "parentUuid": "4f39c5b7_7846cd79",
       "revId": "5fcc017a9a1fd5c5bc090db14a704e6aeeca96de",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
