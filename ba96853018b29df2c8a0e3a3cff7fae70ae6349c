@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "54d87e08_5acf095e",
+        "filename": "net/netfilter/xt_quota2.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2016-08-02T22:29:26Z",
+      "side": 1,
+      "message": "Before jumping into global root I think you want to try translating quota_list_uid in initial user namespace, like the original code did.",
+      "revId": "ba96853018b29df2c8a0e3a3cff7fae70ae6349c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
