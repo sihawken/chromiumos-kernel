@@ -785,9 +785,6 @@ current_data_role_store(struct device *dev, struct device_attribute *attr,
 		return -EOPNOTSUPP;
 	}
 
-	if (!port->connected)
-		return size;
-
 	ret = sysfs_strmatch(typec_data_roles, ARRAY_SIZE(typec_data_roles),
 			     buf);
 	if (ret < 0)
@@ -850,9 +847,6 @@ static ssize_t current_power_role_store(struct device *dev,
 		dev_dbg(dev, "partner unable to swap power role\n");
 		return -EIO;
 	}
-
-	if (!port->connected)
-		return size;
 
 	ret = sysfs_strmatch(typec_roles, ARRAY_SIZE(typec_roles), buf);
 	if (ret < 0)
