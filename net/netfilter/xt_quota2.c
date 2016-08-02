@@ -146,6 +146,19 @@ q2_new_counter(const struct xt_quota_mtinfo2 *q, bool anon)
 	return e;
 }
 
+static void set_proc_ownership(const struct net *net, struct proc_dir_entry *p)
+{
+	kuid_t uid = make_kuid(net->user_ns, quota_list_uid);
+	kgid_t gid = make_kgid(net->user_ns, quota_list_gid);
+
+	if (!uid_valid(uid))
+		uid = GLOBAL_ROOT_UID;
+	if (!gid_valid(gid))
+		gid = GLOBAL_ROOT_GID;
+
+	proc_set_user(p, uid, gid);
+}
+
 /**
  * q2_get_counter - get ref to counter or create new
  * @name:	name of counter
@@ -179,8 +192,7 @@ q2_get_counter(struct net *net, const struct xt_quota_mtinfo2 *q)
 		goto out;
 
 	e->procfs_entry = p;
-	proc_set_user(p, make_kuid(&init_user_ns, quota_list_uid),
-	              make_kgid(&init_user_ns, quota_list_gid));
+	set_proc_ownership(net, p);
 	list_add_tail(&e->list, &quota2_net->counter_list);
 	spin_unlock_bh(&counter_list_lock);
 	return e;
