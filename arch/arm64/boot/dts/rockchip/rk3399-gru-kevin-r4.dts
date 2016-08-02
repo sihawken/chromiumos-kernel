@@ -73,25 +73,6 @@
 	regulator-max-microvolt = <1500000>;
 };
 
-/* HACK for -rev4 to bump up voltage to make factory test more stable.
- * issue:55602(issue:54814?)
- *
- * With the new OPPs of bit/lit cpu, it's now more stable when changing
- * frequencies from 2088M/1608M to 600M/408M. But after testing stressapptest
- * on 5pcs, there is 1/5 failed.
- *
- */
-
-&ppvar_bigcpu {
-	regulator-microvolt-offset = <50000>;
-};
-&ppvar_centerlogic {
-	regulator-microvolt-offset = <50000>;
-};
-&ppvar_litcpu {
-	regulator-microvolt-offset = <50000>;
-};
-
 /* No i2c-based TPM */
 &ap_i2c_tpm {
 	status = "disabled";
