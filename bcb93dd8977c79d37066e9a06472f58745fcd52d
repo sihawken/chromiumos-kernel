@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "148e0681_8f7ff574",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2016-08-03T23:02:05Z",
+      "side": 1,
+      "message": "I don\u0027t see any refcounting (although it seems to me like this is needed -- currently I think this code is racy between modeset and a detection triggered by user space).",
+      "revId": "bcb93dd8977c79d37066e9a06472f58745fcd52d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
