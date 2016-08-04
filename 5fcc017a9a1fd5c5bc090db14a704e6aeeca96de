@@ -213,6 +213,24 @@
     },
     {
       "key": {
+        "uuid": "148e0681_bea22594",
+        "filename": "drivers/net/phy/mdio-ipq40xx.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2016-08-04T20:12:26Z",
+      "side": 1,
+      "message": "Done - looks good - thank you",
+      "parentUuid": "34ef8a71_a0d27a21",
+      "revId": "5fcc017a9a1fd5c5bc090db14a704e6aeeca96de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0a7fbbe7_8178eef6",
         "filename": "drivers/net/phy/mdio-ipq40xx.c",
         "patchSetId": 1
@@ -371,6 +389,24 @@
     },
     {
       "key": {
+        "uuid": "148e0681_5eb8d9c2",
+        "filename": "drivers/net/phy/mdio-ipq40xx.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2016-08-04T20:12:26Z",
+      "side": 1,
+      "message": "Done - ETIMEDOUT \"looks right\". Please abandon CL 364302. We are almost done here.",
+      "parentUuid": "34ef8a71_c0b0def1",
+      "revId": "5fcc017a9a1fd5c5bc090db14a704e6aeeca96de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0a7fbbe7_012a3e80",
         "filename": "drivers/net/phy/mdio-ipq40xx.c",
         "patchSetId": 1
@@ -471,6 +507,24 @@
       "side": 1,
       "message": "ar40xx register phy driver in platform driver probe which is concerned by Dimtry, the purpose I do in this way is to get the mii_bus. That\u0027s why I ask this question here. Because I don\u0027t want to use the private date of mdio driver in ar400x driver.",
       "parentUuid": "4f39c5b7_f8ab9d1d",
+      "revId": "5fcc017a9a1fd5c5bc090db14a704e6aeeca96de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "148e0681_9e2de198",
+        "filename": "drivers/net/phy/mdio-ipq40xx.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2016-08-04T20:12:26Z",
+      "side": 1,
+      "message": "I am not sure I understand what you mean with \"ar40xx register phy driver in platform driver probe which is concerned by Dimtry\". I will ask Dmitry about his concern - we might be concerned about the same thing. :)\n\nI understand edma_axi driver wants access to mii_bus (which this mdio driver sets up). I haven\u0027t investigated this enough to fully understand a good solution. My first guess is there needs to leverage of_mdiobus_register() call below so the edma driver can get access to the right mdio \"phy device\". Can edma driver use of_mdio_find_bus() to get access to mii_bus (or the services mii_bus represents)?\n\nof_mdio_find_bus() doesn\u0027t solve the \"tell me when this bus is registered\" case. initcall mechanism likely solves the init ordering problem already (see usage of __define_initcall() in include/linux/init.h).",
+      "parentUuid": "34ef8a71_00a7e6bd",
       "revId": "5fcc017a9a1fd5c5bc090db14a704e6aeeca96de",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -647,6 +701,24 @@
       "side": 1,
       "message": "ok, waiting for your check result.",
       "parentUuid": "4f39c5b7_7846cd79",
+      "revId": "5fcc017a9a1fd5c5bc090db14a704e6aeeca96de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "148e0681_fea8ad79",
+        "filename": "drivers/net/phy/mdio-ipq40xx.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 218,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2016-08-04T20:12:26Z",
+      "side": 1,
+      "message": "Done - moved comment to patch set 6.",
+      "parentUuid": "34ef8a71_e0a3e2ad",
       "revId": "5fcc017a9a1fd5c5bc090db14a704e6aeeca96de",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
