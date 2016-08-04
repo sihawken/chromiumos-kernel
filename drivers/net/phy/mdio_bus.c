@@ -41,7 +41,7 @@
 /**
  * mdiobus_alloc_size - allocate a mii_bus structure
  * @size: extra amount of memory to allocate for private storage.
- * If non-zero, then bus->priv is points to that memory.
+ * If non-zero, then bus->priv is points to  memory.
  *
  * Description: called by a bus driver to allocate an mii_bus
  * structure to fill in.
