@@ -16,6 +16,24 @@
       "revId": "bcb93dd8977c79d37066e9a06472f58745fcd52d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f48ed240_4ec2b35b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1000225
+      },
+      "writtenOn": "2016-08-04T00:38:16Z",
+      "side": 1,
+      "message": "I originally had an atomic bit that kept track of \"should the panel be on or off\", which then seemed to match up with dpms, so this is what I ended up with.\n\nHowever, on second glance, if we had a detect go through between bridge_pre_enable and bridge_enable, we would end up with the panel unprepared :(\n\nIt seems like even taking the modeset lock in detect() doesn\u0027t help since the bridge pre_enable/enable run outside of any locks now. I was really hoping to avoid introducing new state",
+      "parentUuid": "148e0681_8f7ff574",
+      "revId": "bcb93dd8977c79d37066e9a06472f58745fcd52d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
