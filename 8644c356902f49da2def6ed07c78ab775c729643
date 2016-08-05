@@ -1,0 +1,192 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9974efbe_738b00c8",
+        "filename": "drivers/net/phy/mdio-ipq40xx.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2016-08-05T16:00:10Z",
+      "side": 1,
+      "message": "return -ENXIO;",
+      "revId": "8644c356902f49da2def6ed07c78ab775c729643",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9974efbe_d3f0d464",
+        "filename": "drivers/net/phy/mdio-ipq40xx.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2016-08-05T16:00:10Z",
+      "side": 1,
+      "message": "On error devm_ioremap_resource() returns ERR_PTR() encoded value, not NULL. The proper check shoudl be \"if (IS_ERR(am-\u003emembase))\"",
+      "range": {
+        "startLine": 142,
+        "startChar": 0,
+        "endLine": 143,
+        "endChar": 20
+      },
+      "revId": "8644c356902f49da2def6ed07c78ab775c729643",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9974efbe_339588e0",
+        "filename": "drivers/net/phy/mdio-ipq40xx.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2016-08-05T16:00:10Z",
+      "side": 1,
+      "message": "return PTR_ERR(am-\u003emembase);",
+      "revId": "8644c356902f49da2def6ed07c78ab775c729643",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9974efbe_93ea5c71",
+        "filename": "drivers/net/phy/mdio-ipq40xx.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2016-08-05T16:00:10Z",
+      "side": 1,
+      "message": "devm_mdiobus_alloc()",
+      "revId": "8644c356902f49da2def6ed07c78ab775c729643",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9974efbe_f37630e6",
+        "filename": "drivers/net/phy/mdio-ipq40xx.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2016-08-05T16:00:10Z",
+      "side": 1,
+      "message": "if (!am-\u003emii_bus)\n        return -ENOMEM;",
+      "revId": "8644c356902f49da2def6ed07c78ab775c729643",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9974efbe_53afe430",
+        "filename": "drivers/net/phy/mdio-ipq40xx.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2016-08-05T16:00:10Z",
+      "side": 1,
+      "message": "error \u003d of_mdiobus_register();\nif (error)\n        return error;",
+      "range": {
+        "startLine": 174,
+        "startChar": 0,
+        "endLine": 176,
+        "endChar": 20
+      },
+      "revId": "8644c356902f49da2def6ed07c78ab775c729643",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9974efbe_73b46082",
+        "filename": "drivers/net/phy/mdio-ipq40xx.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 178,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2016-08-05T16:00:10Z",
+      "side": 1,
+      "message": "Please drop.",
+      "revId": "8644c356902f49da2def6ed07c78ab775c729643",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9974efbe_13a96c29",
+        "filename": "drivers/net/phy/mdio-ipq40xx.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 189,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2016-08-05T16:00:10Z",
+      "side": 1,
+      "message": "These are not needed.",
+      "range": {
+        "startLine": 182,
+        "startChar": 0,
+        "endLine": 189,
+        "endChar": 12
+      },
+      "revId": "8644c356902f49da2def6ed07c78ab775c729643",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9974efbe_33aee832",
+        "filename": "drivers/net/phy/mdio-ipq40xx.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 197,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2016-08-05T16:00:10Z",
+      "side": 1,
+      "message": "Not needed when using devm_mdiobus_alloc()",
+      "revId": "8644c356902f49da2def6ed07c78ab775c729643",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9974efbe_d3a21445",
+        "filename": "drivers/net/phy/mdio-ipq40xx.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 198,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2016-08-05T16:00:10Z",
+      "side": 1,
+      "message": "Not needed, I believe we clean up platform driver data automatically.",
+      "revId": "8644c356902f49da2def6ed07c78ab775c729643",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
