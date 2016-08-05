@@ -46,6 +46,29 @@
       "revId": "c78520fc64f00df13f1a85b1c4240e550a98ed39",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3dbbeaf3_0c432736",
+        "filename": "drivers/soc/mediatek/mtk-cmdq.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 1335,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2016-08-05T04:48:58Z",
+      "side": 1,
+      "message": "Define your helper cmdq_command_is_wfe() in this patch.",
+      "range": {
+        "startLine": 1334,
+        "startChar": 0,
+        "endLine": 1335,
+        "endChar": 50
+      },
+      "revId": "c78520fc64f00df13f1a85b1c4240e550a98ed39",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
