@@ -277,6 +277,24 @@
     },
     {
       "key": {
+        "uuid": "9974efbe_275a2259",
+        "filename": "drivers/net/phy/swconfig.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1051,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2016-08-05T21:57:32Z",
+      "side": 1,
+      "message": "Then use kcalloc.",
+      "parentUuid": "34ef8a71_8300a05c",
+      "revId": "0c20f28c9cebdf941d3cf217f1a038fb390d412c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0a7fbbe7_01415e3e",
         "filename": "drivers/net/phy/swconfig.c",
         "patchSetId": 1
@@ -371,6 +389,30 @@
       "side": 1,
       "message": "Sorry, I\u0027m not understanding this either. I don\u0027t see in the man page how the operator can specify the name of a new swdev using swconfig command:\nhttps://wiki.openwrt.org/doc/techref/swconfig\n\nIs this to handle the case where another driver has already discovered and created some swdev\u0027s and now this driver needs to continue enumerating them?\n\nI expect this file to control the enumeration and naming of switch devices. I think dtor has the same expectation.",
       "parentUuid": "34ef8a71_a333a45a",
+      "range": {
+        "startLine": 1064,
+        "startChar": 0,
+        "endLine": 1084,
+        "endChar": 2
+      },
+      "revId": "0c20f28c9cebdf941d3cf217f1a038fb390d412c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9974efbe_e7150a50",
+        "filename": "drivers/net/phy/swconfig.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1084,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2016-08-05T21:57:32Z",
+      "side": 1,
+      "message": "If i created and destroyed 100 switches I do not see why we need the 101th one to be switch0 and not switch100.",
+      "parentUuid": "9974efbe_b9f417ed",
       "range": {
         "startLine": 1064,
         "startChar": 0,
