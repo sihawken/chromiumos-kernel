@@ -224,6 +224,24 @@
     },
     {
       "key": {
+        "uuid": "9974efbe_991fdb6c",
+        "filename": "drivers/net/phy/swconfig.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1046,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2016-08-05T19:26:45Z",
+      "side": 1,
+      "message": "dtor\u0027s point is this condition will never be true. Why not test for max_switches instead?\n(and then -EINVAL might be more appropriate return code)\n\nI wonder if swdev_id might have once upon a time been a bit mask like in_use - and then \"INT_MAX\" would mean all bits are allocated. But the code below uses \"++swdev_id\" (meaning swdev_id is a monotonically increasing counter.)",
+      "parentUuid": "34ef8a71_4323b812",
+      "revId": "0c20f28c9cebdf941d3cf217f1a038fb390d412c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0a7fbbe7_a149726c",
         "filename": "drivers/net/phy/swconfig.c",
         "patchSetId": 1
@@ -329,6 +347,30 @@
       "side": 1,
       "message": "if there is 3 switches in the system, so operator want to input swith0/switch1/switch2 in the swconfig command, the number is continues.",
       "parentUuid": "0a7fbbe7_61b5ba35",
+      "range": {
+        "startLine": 1064,
+        "startChar": 0,
+        "endLine": 1084,
+        "endChar": 2
+      },
+      "revId": "0c20f28c9cebdf941d3cf217f1a038fb390d412c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9974efbe_b9f417ed",
+        "filename": "drivers/net/phy/swconfig.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1084,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2016-08-05T19:26:45Z",
+      "side": 1,
+      "message": "Sorry, I\u0027m not understanding this either. I don\u0027t see in the man page how the operator can specify the name of a new swdev using swconfig command:\nhttps://wiki.openwrt.org/doc/techref/swconfig\n\nIs this to handle the case where another driver has already discovered and created some swdev\u0027s and now this driver needs to continue enumerating them?\n\nI expect this file to control the enumeration and naming of switch devices. I think dtor has the same expectation.",
+      "parentUuid": "34ef8a71_a333a45a",
       "range": {
         "startLine": 1064,
         "startChar": 0,
