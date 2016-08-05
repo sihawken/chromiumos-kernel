@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7912db48_dabe85a5",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2016-08-05T02:23:41Z",
+      "side": 1,
+      "message": "I guess we\u0027re a bit lucky here -- we don\u0027t have any documented binding for the chromeos-firmware node, and it kinda fakes the \u0027of_node\u0027 like this:\n\n        pdev \u003d platform_device_register_simple(\"chromeos_arm\", -1, NULL, 0);\n        pdev-\u003edev.of_node \u003d fw_dn;\n\n        platform_driver_register(\u0026chromeos_arm_driver);\n\nI guess the driver core believes us that the of_node (including its pinctrl-0 property) actually belongs to this device, because we don\u0027t register a matching driver until after the of_node assignment.",
+      "range": {
+        "startLine": 21,
+        "startChar": 0,
+        "endLine": 29,
+        "endChar": 17
+      },
+      "revId": "0b0b1e1c8e147512f5f988c45f4e1e37d2db91f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
