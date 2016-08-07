@@ -22,6 +22,30 @@
       "revId": "a46392dc40af7e7ef1b9978ae9ae54ae0573882a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9974efbe_7cce6862",
+        "filename": "drivers/net/phy/mdio-ipq40xx.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2016-08-07T18:59:50Z",
+      "side": 1,
+      "message": "Google legal is still investigating but advised to include the code as-is for now.",
+      "parentUuid": "148e0681_9e9de152",
+      "range": {
+        "startLine": 1,
+        "startChar": 1,
+        "endLine": 14,
+        "endChar": 3
+      },
+      "revId": "a46392dc40af7e7ef1b9978ae9ae54ae0573882a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
