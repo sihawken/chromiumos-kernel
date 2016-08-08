@@ -16,6 +16,24 @@
       "revId": "4daee8e0cbab8507daa3358f2e35c0d944b29962",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9974efbe_ab1d94ca",
+        "filename": "drivers/gpu/drm/tegra/dpaux.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 658,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2016-08-08T21:50:16Z",
+      "side": 1,
+      "message": "I think this is happening because of the issue that I pointed out in the previous patch in this series? In any case, it seems to me that this warning should stay as it shows a real problem...",
+      "parentUuid": "19de3ff7_af991910",
+      "revId": "4daee8e0cbab8507daa3358f2e35c0d944b29962",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
