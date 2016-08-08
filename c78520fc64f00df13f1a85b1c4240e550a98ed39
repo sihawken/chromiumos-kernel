@@ -69,6 +69,30 @@
       "revId": "c78520fc64f00df13f1a85b1c4240e550a98ed39",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "19de3ff7_ef49618b",
+        "filename": "drivers/soc/mediatek/mtk-cmdq.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 1335,
+      "author": {
+        "id": 1132319
+      },
+      "writtenOn": "2016-08-08T03:39:02Z",
+      "side": 1,
+      "message": "If I define cmdq_command_is_wfe(), it will only be called by cmdq_task_remove_wfe() in this patch. Should I separate such a simple logic into another function? I define cmdq_command_is_wfe() in CL:358319 because it will be called by cmdq_task_remove_wfe() and cmdq_thread_is_in_wfe().",
+      "parentUuid": "3dbbeaf3_0c432736",
+      "range": {
+        "startLine": 1334,
+        "startChar": 0,
+        "endLine": 1335,
+        "endChar": 50
+      },
+      "revId": "c78520fc64f00df13f1a85b1c4240e550a98ed39",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
