@@ -93,6 +93,30 @@
       "revId": "c78520fc64f00df13f1a85b1c4240e550a98ed39",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "19de3ff7_af435969",
+        "filename": "drivers/soc/mediatek/mtk-cmdq.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 1335,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2016-08-08T03:42:41Z",
+      "side": 1,
+      "message": "Yes, it would have made the patch set cleaner if you had done this.\n\nBut it is too late, because we already merged these patches.",
+      "parentUuid": "19de3ff7_ef49618b",
+      "range": {
+        "startLine": 1334,
+        "startChar": 0,
+        "endLine": 1335,
+        "endChar": 50
+      },
+      "revId": "c78520fc64f00df13f1a85b1c4240e550a98ed39",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
