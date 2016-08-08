@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "19de3ff7_af991910",
+        "filename": "drivers/gpu/drm/tegra/dpaux.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 658,
+      "author": {
+        "id": 1128402
+      },
+      "writtenOn": "2016-08-08T02:01:05Z",
+      "side": 1,
+      "message": "This warning becomes verbose if I disable the UI by \"stop ui\". Probably we should remove it?",
+      "revId": "4daee8e0cbab8507daa3358f2e35c0d944b29962",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
