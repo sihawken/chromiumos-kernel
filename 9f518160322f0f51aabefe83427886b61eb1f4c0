@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9974efbe_25153097",
+        "filename": "chromeos/config/x86_64/chromiumos-amd-excavator.flavour.config",
+        "patchSetId": 1
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1000153
+      },
+      "writtenOn": "2016-08-09T01:03:53Z",
+      "side": 1,
+      "message": "added marcheu@ to comment on the DRM/KMS stuff -- but I don\u0027t think it should be a module, probably ought to be built in",
+      "range": {
+        "startLine": 11,
+        "startChar": 0,
+        "endLine": 22,
+        "endChar": 28
+      },
+      "revId": "9f518160322f0f51aabefe83427886b61eb1f4c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
