@@ -34,6 +34,24 @@
       "revId": "4daee8e0cbab8507daa3358f2e35c0d944b29962",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "19de3ff7_f243869a",
+        "filename": "drivers/gpu/drm/tegra/dpaux.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 658,
+      "author": {
+        "id": 1160766
+      },
+      "writtenOn": "2016-08-09T01:23:06Z",
+      "side": 1,
+      "message": "Yeah, we should keep this warning because it \"WARN\" us there is an issue happening.",
+      "parentUuid": "9974efbe_ab1d94ca",
+      "revId": "4daee8e0cbab8507daa3358f2e35c0d944b29962",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
