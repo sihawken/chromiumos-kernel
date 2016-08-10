@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9924ef48_9ca8a927",
+        "filename": "arch/arm64/boot/dts/rockchip/rk3399-gru.dtsi",
+        "patchSetId": 2
+      },
+      "lineNbr": 657,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2016-08-10T02:16:57Z",
+      "side": 1,
+      "message": "Do we need a corresponding pinctrl entry for this? Perhaps that would resolve the \"floating\" issues mentioned on the bug report. (Though I\u0027m not 100% clear on the questions raised there.)",
+      "range": {
+        "startLine": 657,
+        "startChar": 1,
+        "endLine": 657,
+        "endChar": 43
+      },
+      "revId": "5a155fb661c6c4eca1cee89b46f7724c8af62fea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
