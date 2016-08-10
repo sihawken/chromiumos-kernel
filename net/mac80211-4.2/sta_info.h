@@ -443,6 +443,8 @@ struct sta_info {
 
 #ifdef CONFIG_MAC80211_MESH
 	struct mesh_sta *mesh;
+	unsigned long last_tx;
+	struct ieee80211_tx_rate prev_tx_rate;
 #endif
 
 	struct work_struct drv_deliver_wk;

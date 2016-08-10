@@ -297,6 +297,8 @@ int mesh_path_error_tx(struct ieee80211_sub_if_data *sdata,
 	return 0;
 }
 
+#define T (HZ/2) // 500ms
+
 void ieee80211s_update_metric(struct ieee80211_local *local,
 		struct sta_info *sta, struct sk_buff *skb, int retry_count)
 {
@@ -304,7 +306,8 @@ void ieee80211s_update_metric(struct ieee80211_local *local,
 	struct ieee80211_hdr *hdr = (struct ieee80211_hdr *) skb->data;
 	int failed, rate;
 	struct rate_info rinfo;
-	u8 weight = sta->sdata->u.mesh.bitrate_avg_weight;
+//	u8 weight = sta->sdata->u.mesh.bitrate_avg_weight;
+	unsigned long now, delta;
 
 	if (!ieee80211_is_data(hdr->frame_control))
 		return;
@@ -317,12 +320,26 @@ void ieee80211s_update_metric(struct ieee80211_local *local,
 		 20 * (retry_count + failed) / (retry_count + 1));
 	if (sta->mesh->fail_avg > 95)
 		mesh_plink_broken(sta);
-
+#if 0
 	/* bitrate moving average, scaled to 100x, in units of 1Kbps */
 	sta_set_rate_info_tx(sta, &sta->last_tx_rate, &rinfo);
 	rate = cfg80211_calculate_bitrate(&rinfo);
 	sta->mesh->bitrate_avg = (((100 - weight) * sta->mesh->bitrate_avg + 5)
 			/ 100 + weight * rate);
+#endif
+	sta_set_rate_info_tx(sta, &sta->prev_tx_rate, &rinfo);
+	rate = cfg80211_calculate_bitrate(&rinfo);
+	sta->prev_tx_rate = sta->last_tx_rate;
+	now = jiffies;
+	delta = now - sta->last_tx;
+	sta->last_tx = now;
+	if (delta > T) {
+		delta = T;
+	}
+
+	delta = (delta * 63 / 100);
+	if (delta == 0) delta = 1;
+	sta->mesh->bitrate_avg = (delta*rate + (T - delta)*sta->mesh->bitrate_avg)/T;
 }
 
 u32 airtime_link_metric_get(struct ieee80211_local *local,
@@ -343,6 +360,7 @@ u32 airtime_link_metric_get(struct ieee80211_local *local,
 
 	if (!sta->mesh->bitrate_avg) {
 		sta_set_rate_info_tx(sta, &sta->last_tx_rate, &rinfo);
+		sta->prev_tx_rate = sta->last_tx_rate;
 		sta->mesh->bitrate_avg = cfg80211_calculate_bitrate(&rinfo);
 		if (WARN_ON(!sta->mesh->bitrate_avg))
 			return MAX_METRIC;
@@ -397,7 +415,7 @@ u32 airtime_link_metric_get(struct ieee80211_local *local,
 	/* bitrate is in units of 1 Kbps, while we need rate in units of
 	 * 1Mbps. This will be corrected on tx_time computation.
 	 */
-	tx_time = (device_constant + 1000 * test_frame_len / bitrate_avg);
+	tx_time = (device_constant + 10 * test_frame_len / bitrate_avg);
 	estimated_retx = ((1 << (2 * ARITH_SHIFT)) / (s_unit - err));
 	result = (tx_time * estimated_retx) >> (2 * ARITH_SHIFT) ;
 	return (u32)result;
