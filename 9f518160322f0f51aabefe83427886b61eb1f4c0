@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "b9137310_34527010",
+        "filename": "chromeos/config/x86_64/chromiumos-amd-excavator.flavour.config",
+        "patchSetId": 1
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1152408
+      },
+      "writtenOn": "2016-08-10T11:16:56Z",
+      "side": 1,
+      "message": "For building AMDGPU built in, firmware files needs to be added in kernel and need entry in cros-kernel2.eclass for builtin firmwarwe. Not sure if that is recommended now or we can take it later?",
+      "parentUuid": "9974efbe_25153097",
+      "range": {
+        "startLine": 11,
+        "startChar": 0,
+        "endLine": 22,
+        "endChar": 28
+      },
+      "revId": "9f518160322f0f51aabefe83427886b61eb1f4c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9974efbe_659008f1",
         "filename": "chromeos/config/x86_64/chromiumos-amd-excavator.flavour.config",
         "patchSetId": 1
@@ -36,6 +60,30 @@
       "writtenOn": "2016-08-09T01:21:29Z",
       "side": 1,
       "message": "Are these (and TTY_PRINTK) actually meaningful to you? Seems like something that should be turned on/off in the common configs.",
+      "range": {
+        "startLine": 61,
+        "startChar": 0,
+        "endLine": 63,
+        "endChar": 26
+      },
+      "revId": "9f518160322f0f51aabefe83427886b61eb1f4c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b9137310_144f7468",
+        "filename": "chromeos/config/x86_64/chromiumos-amd-excavator.flavour.config",
+        "patchSetId": 1
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1152408
+      },
+      "writtenOn": "2016-08-10T11:16:56Z",
+      "side": 1,
+      "message": "Working on it and will update",
+      "parentUuid": "9974efbe_659008f1",
       "range": {
         "startLine": 61,
         "startChar": 0,
