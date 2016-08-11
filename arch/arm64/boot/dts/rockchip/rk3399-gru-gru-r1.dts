@@ -74,3 +74,25 @@
 		pwm-delay-us = <10000>;
 	};
 };
+
+/* Adjust DVFS rails back to wider range */
+
+&ppvar_bigcpu {
+	regulator-min-microvolt = <800000>;
+	regulator-max-microvolt = <1500000>;
+};
+
+&ppvar_litcpu {
+	regulator-min-microvolt = <800000>;
+	regulator-max-microvolt = <1500000>;
+};
+
+&ppvar_gpu {
+	regulator-min-microvolt = <800000>;
+	regulator-max-microvolt = <1500000>;
+};
+
+&ppvar_centerlogic {
+	regulator-min-microvolt = <800000>;
+	regulator-max-microvolt = <1500000>;
+};
