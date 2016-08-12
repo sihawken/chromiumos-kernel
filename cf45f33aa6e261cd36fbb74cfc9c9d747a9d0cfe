@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "bee6f9fc_3cbaf1d4",
+        "filename": "net/netfilter/xt_qtaguid.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1123084
+      },
+      "writtenOn": "2016-08-12T05:23:51Z",
+      "side": 1,
+      "message": "The pattern from the original code is: data structure, then the lock that protects it.  This patch just moved the vars into a struct.",
+      "parentUuid": "9ec93547_4e9c336d",
+      "revId": "cf45f33aa6e261cd36fbb74cfc9c9d747a9d0cfe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9ec93547_71723015",
         "filename": "net/netfilter/xt_qtaguid.c",
         "patchSetId": 9
@@ -36,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "bee6f9fc_bcde0137",
+        "filename": "net/netfilter/xt_qtaguid.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 434,
+      "author": {
+        "id": 1123084
+      },
+      "writtenOn": "2016-08-12T05:23:51Z",
+      "side": 1,
+      "message": "Added \"static\".\n\nI\u0027d really prefer to pass qtaguid_net or net consistently.",
+      "parentUuid": "9ec93547_71723015",
+      "revId": "cf45f33aa6e261cd36fbb74cfc9c9d747a9d0cfe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9ec93547_11bdec7a",
         "filename": "net/netfilter/xt_qtaguid.c",
         "patchSetId": 9
@@ -47,6 +83,24 @@
       "writtenOn": "2016-08-12T00:40:32Z",
       "side": 1,
       "message": "nit: Lock being held across functions, is this normal in the kernel ? Asking for trouble.",
+      "revId": "cf45f33aa6e261cd36fbb74cfc9c9d747a9d0cfe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bee6f9fc_dcdbcd45",
+        "filename": "net/netfilter/xt_qtaguid.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 740,
+      "author": {
+        "id": 1123084
+      },
+      "writtenOn": "2016-08-12T05:23:51Z",
+      "side": 1,
+      "message": "I see a similar pattern for handling /proc file reads in net/netfilter/xt_recent.c and net/netfilter/xt_hashlimit.c which are from upstream.",
+      "parentUuid": "9ec93547_11bdec7a",
       "revId": "cf45f33aa6e261cd36fbb74cfc9c9d747a9d0cfe",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
