@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "de8bad31_d09562db",
+        "filename": "drivers/devfreq/rk3399_dmc.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 409,
+      "author": {
+        "id": 1001880
+      },
+      "writtenOn": "2016-08-12T22:49:03Z",
+      "side": 1,
+      "message": "This seems like something that should go into the clk driver.",
+      "revId": "1c9cdff5dc149a542a2c7af5e9096f885c1dcd82",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
