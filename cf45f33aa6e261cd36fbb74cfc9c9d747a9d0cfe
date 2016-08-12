@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9ec93547_4e9c336d",
+        "filename": "net/netfilter/xt_qtaguid.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1137924
+      },
+      "writtenOn": "2016-08-12T00:40:32Z",
+      "side": 1,
+      "message": "nit:This should be above the declaration and maybe \"Protected by uid_xxx_lock\".",
+      "revId": "cf45f33aa6e261cd36fbb74cfc9c9d747a9d0cfe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9ec93547_71723015",
+        "filename": "net/netfilter/xt_qtaguid.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 434,
+      "author": {
+        "id": 1137924
+      },
+      "writtenOn": "2016-08-12T00:40:32Z",
+      "side": 1,
+      "message": "nit: This is symmetric but would it make sense to send a pointer to the tree root instead of the whole struct ?. Also, if this is private  can we prefix static ?",
+      "revId": "cf45f33aa6e261cd36fbb74cfc9c9d747a9d0cfe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9ec93547_11bdec7a",
+        "filename": "net/netfilter/xt_qtaguid.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 740,
+      "author": {
+        "id": 1137924
+      },
+      "writtenOn": "2016-08-12T00:40:32Z",
+      "side": 1,
+      "message": "nit: Lock being held across functions, is this normal in the kernel ? Asking for trouble.",
+      "revId": "cf45f33aa6e261cd36fbb74cfc9c9d747a9d0cfe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
