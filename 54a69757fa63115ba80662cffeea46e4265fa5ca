@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "de8bad31_f0533e13",
+        "filename": "drivers/extcon/extcon-cros_ec.c",
+        "patchSetId": 28
+      },
+      "lineNbr": 363,
+      "author": {
+        "id": 1114394
+      },
+      "writtenOn": "2016-08-12T22:46:39Z",
+      "side": 1,
+      "message": "for DP only mode, this host_connected should not be true, otherwise, the DP always only get 2 lanes. So I tend to use :\nelse if (dr \u003d\u003d DUAL_ROLE_PROP_DR_HOST \u0026\u0026 mux)",
+      "revId": "54a69757fa63115ba80662cffeea46e4265fa5ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
