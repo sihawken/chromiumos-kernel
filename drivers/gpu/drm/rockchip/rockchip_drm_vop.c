@@ -49,7 +49,6 @@
 #define REG_SET_MASK(x, base, reg, mask, v, mode) \
 		__REG_SET_##mode(x, base + reg.offset, \
 				 mask, reg.shift, v, reg.write_mask)
-
 #define VOP_WIN_SET(x, win, name, v) \
 		REG_SET(x, win->base, win->phy->name, v, RELAXED)
 #define VOP_SCL_SET(x, win, name, v) \
@@ -93,6 +92,7 @@
 struct vop_plane_state {
 	struct drm_plane_state base;
 	int format;
+	int flags;
 	struct drm_rect src;
 	struct drm_rect dest;
 	dma_addr_t yrgb_mst;
@@ -112,6 +112,7 @@ struct vop {
 	struct device *dev;
 	struct drm_device *drm_dev;
 	bool is_enabled;
+	struct drm_property *afbdc_plane_id_prop;
 
 	/* mutex vsync_ work */
 	struct mutex vsync_mutex;
@@ -221,6 +222,26 @@ static bool has_rb_swapped(uint32_t format)
 		return true;
 	default:
 		return false;
+	}
+}
+
+static enum vop_data_format vop_convert_afbdc_format(uint32_t format)
+{
+	switch (format) {
+	case DRM_FORMAT_XRGB8888:
+	case DRM_FORMAT_ARGB8888:
+	case DRM_FORMAT_XBGR8888:
+	case DRM_FORMAT_ABGR8888:
+		return AFBDC_FMT_U8U8U8U8;
+	case DRM_FORMAT_RGB888:
+	case DRM_FORMAT_BGR888:
+		return AFBDC_FMT_U8U8U8;
+	case DRM_FORMAT_RGB565:
+	case DRM_FORMAT_BGR565:
+		return AFBDC_FMT_RGB565;
+	default:
+		DRM_ERROR("unsupport format[%08x]\n", format);
+		return -EINVAL;
 	}
 }
 
@@ -1108,15 +1129,77 @@ static void vop_crtc_enable(struct drm_crtc *crtc)
 	VOP_CTRL_SET(vop, standby, 0);
 }
 
+static int vop_afbdc_atomic_check(struct drm_plane *plane,
+				  struct drm_crtc_state *crtc_state)
+{
+	struct rockchip_crtc_state *s = to_rockchip_crtc_state(crtc_state);
+	struct drm_atomic_state *state = crtc_state->state;
+	struct drm_plane_state *pstate;
+	struct vop_plane_state *plane_state;
+	struct vop_win *win;
+	int width;
+	int afbdc_format;
+
+	if (!plane)
+		return -EINVAL;
+
+	win = to_vop_win(plane);
+	pstate = drm_atomic_get_plane_state(state, plane);
+	if (IS_ERR(pstate))
+		return PTR_ERR(pstate);
+
+	plane_state = to_vop_plane_state(pstate);
+	if (!plane_state->enable || !pstate->fb)
+		return -EINVAL;
+	width = drm_rect_width(&plane_state->src) >> 16;
+	if (width != pstate->fb->width) {
+		DRM_ERROR("win[%d] not support virtual display with afbdc\n",
+			  win->win_id);
+		DRM_ERROR("width = %d, virtual width = %d\n",
+			  width, pstate->fb->width);
+		return -EINVAL;
+	}
+
+	afbdc_format = vop_convert_afbdc_format(pstate->fb->pixel_format);
+	if (afbdc_format < 0)
+		return afbdc_format;
+
+
+	s->afbdc_win_format = afbdc_format;
+	s->afbdc_win_width = width;
+	s->afbdc_win_height = drm_rect_height(&plane_state->src) >> 16;
+	s->afbdc_win_id = win->win_id;
+	s->afbdc_en = 1;
+
+	return 0;
+}
+
 static void vop_crtc_atomic_flush(struct drm_crtc *crtc,
 				  struct drm_crtc_state *old_crtc_state)
 {
 	struct vop *vop = to_vop(crtc);
+	const struct vop_data *vop_data = vop->data;
+	struct drm_plane *plane;
+	struct drm_plane_state *pstate;
+	struct vop_plane_state *plane_state;
+	struct vop_zpos *pzpos;
+	int dsp_layer_sel = 0;
+	int i, j, cnt = 0, ret = 0;
+
+	plane = drm_plane_find(crtc->dev, s->afbdc_plane_id);
+	if (vop_afbdc_atomic_check(plane, crtc_state))
+		s->afbdc_en = 0;
 
 	if (WARN_ON(!vop->is_enabled))
 		return;
 
 	spin_lock(&vop->reg_lock);
+
+	VOP_CTRL_SET(vop, afbdc_format, s->afbdc_win_format);
+	VOP_CTRL_SET(vop, afbdc_en, s->afbdc_en);
+	VOP_CTRL_SET(vop, afbdc_sel, s->afbdc_win_id);
+	VOP_CTRL_SET(vop, afbdc_pic_size,
+		     (s->afbdc_win_width & 0xffff) | s->afbdc_win_height << 16);
 
 	vop_cfg_done(vop);
 
@@ -1162,9 +1245,14 @@ static void vop_crtc_reset(struct drm_crtc *crtc)
 
 static struct drm_crtc_state *vop_crtc_duplicate_state(struct drm_crtc *crtc)
 {
+	struct rockchip_crtc_state *s;
 	struct rockchip_crtc_state *rockchip_state;
 
-	rockchip_state = kzalloc(sizeof(*rockchip_state), GFP_KERNEL);
+	if (WARN_ON(!crtc->state))
+		return NULL;
+
+	s = to_rockchip_crtc_state(crtc->state);
+	rockchip_state = kmemdup(s, sizeof(*rockchip_state), GFP_KERNEL);
 	if (!rockchip_state)
 		return NULL;
 
@@ -1181,6 +1269,40 @@ static void vop_crtc_destroy_state(struct drm_crtc *crtc,
 	kfree(s);
 }
 
+static int vop_crtc_atomic_set_property(struct drm_crtc *crtc,
+		struct drm_crtc_state *state,
+		struct drm_property *property,
+		uint64_t val)
+{
+	struct rockchip_crtc_state *s = to_rockchip_crtc_state(state);
+	struct vop *vop = to_vop(crtc);
+
+	if (property == vop->afbdc_plane_id_prop) {
+		s->afbdc_plane_id = val;
+		return 0;
+	}
+
+	DRM_ERROR("failed to set vop crtc property\n");
+	return -EINVAL;
+}
+
+static int vop_crtc_atomic_get_property(struct drm_crtc *crtc,
+		const struct drm_crtc_state *state,
+		struct drm_property *property,
+		uint64_t *val)
+{
+	struct rockchip_crtc_state *s = to_rockchip_crtc_state(state);
+	struct vop *vop = to_vop(crtc);
+
+	if (property == vop->afbdc_plane_id_prop) {
+		*val = s->afbdc_plane_id;
+		return 0;
+	}
+
+	DRM_ERROR("failed to get vop plane property\n");
+	return -EINVAL;
+}
+
 static const struct drm_crtc_funcs vop_crtc_funcs = {
 	.set_config = drm_atomic_helper_set_config,
 	.page_flip = drm_atomic_helper_page_flip,
@@ -1188,6 +1310,8 @@ static const struct drm_crtc_funcs vop_crtc_funcs = {
 	.reset = vop_crtc_reset,
 	.atomic_duplicate_state = vop_crtc_duplicate_state,
 	.atomic_destroy_state = vop_crtc_destroy_state,
+	.atomic_set_property = vop_crtc_atomic_set_property,
+	.atomic_get_property = vop_crtc_atomic_get_property,
 };
 
 static bool vop_win_pending_is_complete(struct vop_win *vop_win)
@@ -1367,6 +1491,18 @@ static int vop_create_crtc(struct vop *vop)
 	init_completion(&vop->line_flag_completion);
 	crtc->port = port;
 	rockchip_register_crtc_funcs(crtc, &private_crtc_funcs);
+
+	if (VOP_CTRL_SUPPORT(vop, afbdc_en)) {
+		vop->afbdc_plane_id_prop = drm_property_create_object(vop->drm_dev,
+					DRM_MODE_PROP_ATOMIC, "AFBDC_PLANE_ID",
+					DRM_MODE_OBJECT_PLANE);
+		if (!vop->afbdc_plane_id_prop) {
+			DRM_ERROR("failed to create afbdc plane id property\n");
+			return -EINVAL;
+		}
+
+		drm_object_attach_property(&crtc->base, vop->afbdc_plane_id_prop, 0);
+	}
 
 	return 0;
 

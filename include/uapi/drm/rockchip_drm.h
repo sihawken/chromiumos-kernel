@@ -45,6 +45,8 @@ struct drm_rockchip_gem_map_off {
 	uint64_t offset;
 };
 
+#define ROCKCHIP_DRM_PLANE_FLAGS_AFBDC	0
+
 #define DRM_ROCKCHIP_GEM_CREATE		0x00
 #define DRM_ROCKCHIP_GEM_MAP_OFFSET	0x01
 
