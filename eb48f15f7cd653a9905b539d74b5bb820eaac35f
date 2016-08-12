@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "bee6f9fc_d0700ca1",
+        "filename": "drivers/extcon/extcon-cros_ec.c",
+        "patchSetId": 25
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2016-08-12T20:39:44Z",
+      "side": 1,
+      "message": "Fixed.",
+      "parentUuid": "ded2cd43_35575004",
+      "range": {
+        "startLine": 169,
+        "startChar": 3,
+        "endLine": 171,
+        "endChar": 9
+      },
+      "revId": "eb48f15f7cd653a9905b539d74b5bb820eaac35f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "bee6f9fc_c2984616",
         "filename": "drivers/extcon/extcon-cros_ec.c",
         "patchSetId": 25
@@ -83,6 +107,30 @@
     },
     {
       "key": {
+        "uuid": "bee6f9fc_c5de9038",
+        "filename": "drivers/extcon/extcon-cros_ec.c",
+        "patchSetId": 25
+      },
+      "lineNbr": 301,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2016-08-12T20:39:44Z",
+      "side": 1,
+      "message": "Leftover from using the type-c class code. I\u0027ll drop it.",
+      "parentUuid": "1ef2a5e6_cf0f5d35",
+      "range": {
+        "startLine": 301,
+        "startChar": 16,
+        "endLine": 301,
+        "endChar": 22
+      },
+      "revId": "eb48f15f7cd653a9905b539d74b5bb820eaac35f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5ec7bd81_791f0766",
         "filename": "drivers/extcon/extcon-cros_ec.c",
         "patchSetId": 25
@@ -94,6 +142,30 @@
       "writtenOn": "2016-08-12T17:46:58Z",
       "side": 1,
       "message": "this seems wrong, the mux is actually for SuperSpeed USB,\nyou might have the DP muxed on 4 lanes and still use USB2.0 for USB ports (that´s a common case if you are using a dock with some high resolution screen behind)",
+      "range": {
+        "startLine": 339,
+        "startChar": 3,
+        "endLine": 339,
+        "endChar": 31
+      },
+      "revId": "eb48f15f7cd653a9905b539d74b5bb820eaac35f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bee6f9fc_c5a5b0ae",
+        "filename": "drivers/extcon/extcon-cros_ec.c",
+        "patchSetId": 25
+      },
+      "lineNbr": 339,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2016-08-12T20:39:44Z",
+      "side": 1,
+      "message": "I used to see DP problems in this case, so I thought it was DP related. This is no longer the case, so I dropped the code.",
+      "parentUuid": "5ec7bd81_791f0766",
       "range": {
         "startLine": 339,
         "startChar": 3,
@@ -129,6 +201,30 @@
     },
     {
       "key": {
+        "uuid": "bee6f9fc_f06d08c6",
+        "filename": "drivers/extcon/extcon-cros_ec.c",
+        "patchSetId": 25
+      },
+      "lineNbr": 340,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2016-08-12T20:39:44Z",
+      "side": 1,
+      "message": "Fixed (dropped)",
+      "parentUuid": "ded2cd43_155454fb",
+      "range": {
+        "startLine": 340,
+        "startChar": 3,
+        "endLine": 340,
+        "endChar": 31
+      },
+      "revId": "eb48f15f7cd653a9905b539d74b5bb820eaac35f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ded2cd43_f57f9873",
         "filename": "drivers/extcon/extcon-cros_ec.c",
         "patchSetId": 25
@@ -140,6 +236,30 @@
       "writtenOn": "2016-08-12T17:46:58Z",
       "side": 1,
       "message": "vconn can change long after the connection (eg the other side triggering a VCONN_SWAP) are we going to catch it ?",
+      "range": {
+        "startLine": 536,
+        "startChar": 2,
+        "endLine": 536,
+        "endChar": 21
+      },
+      "revId": "eb48f15f7cd653a9905b539d74b5bb820eaac35f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bee6f9fc_05b078eb",
+        "filename": "drivers/extcon/extcon-cros_ec.c",
+        "patchSetId": 25
+      },
+      "lineNbr": 536,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2016-08-12T20:39:44Z",
+      "side": 1,
+      "message": "Good point. I thought there is a POWER_CHANGE event from the EC if that happens, but it looks that is not the case. I\u0027ll revert to the old code.",
+      "parentUuid": "ded2cd43_f57f9873",
       "range": {
         "startLine": 536,
         "startChar": 2,
