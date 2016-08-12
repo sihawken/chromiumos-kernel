@@ -16,6 +16,24 @@
       "revId": "54a69757fa63115ba80662cffeea46e4265fa5ca",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7e1e41f5_5ae455d1",
+        "filename": "drivers/extcon/extcon-cros_ec.c",
+        "patchSetId": 28
+      },
+      "lineNbr": 363,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2016-08-12T22:55:25Z",
+      "side": 1,
+      "message": "Makes sense, but this makes me wonder if we need a super-speed property. If I understand Vincent correctly, USB2 would still work with mux\u003d0, so we should really report USB_HOST\u003dtrue. What do you think ?",
+      "parentUuid": "de8bad31_f0533e13",
+      "revId": "54a69757fa63115ba80662cffeea46e4265fa5ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
