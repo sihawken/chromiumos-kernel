@@ -16,6 +16,24 @@
       "revId": "1c9cdff5dc149a542a2c7af5e9096f885c1dcd82",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5e233d3a_99c75b6c",
+        "filename": "drivers/devfreq/rk3399_dmc.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 409,
+      "author": {
+        "id": 1113139
+      },
+      "writtenOn": "2016-08-12T23:38:36Z",
+      "side": 1,
+      "message": "it is just relate dmc timing, do not relate any clock stuff, so i think it better stay here :)",
+      "parentUuid": "de8bad31_d09562db",
+      "revId": "1c9cdff5dc149a542a2c7af5e9096f885c1dcd82",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
