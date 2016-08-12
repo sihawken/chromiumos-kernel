@@ -280,7 +280,7 @@ static int mtk_crtc_ddp_hw_init(struct mtk_drm_crtc *mtk_crtc)
 	drm_crtc_vblank_on(crtc);
 
 	DRM_DEBUG_DRIVER("ddp_disp_path_power_on %dx%d\n", width, height);
-	cmdq_rec_create(gce_dev, mtk_crtc->cmdq_engine_flag, &cmdq_handle);
+	cmdq_rec_create(gce_dev, 0, &cmdq_handle);
 	/*
 	 * During an atomic update, Mediatek DRM disables/enables crtcs and
 	 * encoders first, and then applies plane state (enable/FB address)
