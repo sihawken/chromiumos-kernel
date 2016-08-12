@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "bee6f9fc_c2984616",
+        "filename": "drivers/extcon/extcon-cros_ec.c",
+        "patchSetId": 25
+      },
+      "lineNbr": 296,
+      "author": {
+        "id": 1114394
+      },
+      "writtenOn": "2016-08-12T17:02:25Z",
+      "side": 1,
+      "message": "I didn\u0027t see anybody use this \u0027force\u0027 below, so maybe this one can be removed",
+      "revId": "eb48f15f7cd653a9905b539d74b5bb820eaac35f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
