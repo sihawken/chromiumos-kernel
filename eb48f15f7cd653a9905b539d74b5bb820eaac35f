@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "ded2cd43_35575004",
+        "filename": "drivers/extcon/extcon-cros_ec.c",
+        "patchSetId": 25
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 1000016
+      },
+      "writtenOn": "2016-08-12T17:46:58Z",
+      "side": 1,
+      "message": "doc for ´ṕolarity´ and ´pd_capable´ is missing",
+      "range": {
+        "startLine": 169,
+        "startChar": 3,
+        "endLine": 171,
+        "endChar": 9
+      },
+      "revId": "eb48f15f7cd653a9905b539d74b5bb820eaac35f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "bee6f9fc_c2984616",
         "filename": "drivers/extcon/extcon-cros_ec.c",
         "patchSetId": 25
@@ -31,6 +54,98 @@
       "side": 1,
       "message": "Uuh, no, that needs to be part of the evaluation if cable states should be set unconditionally the first time the function is called. That must have gotten lost at some point from line ~358. Good catch.",
       "parentUuid": "bee6f9fc_c2984616",
+      "revId": "eb48f15f7cd653a9905b539d74b5bb820eaac35f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1ef2a5e6_cf0f5d35",
+        "filename": "drivers/extcon/extcon-cros_ec.c",
+        "patchSetId": 25
+      },
+      "lineNbr": 301,
+      "author": {
+        "id": 1000016
+      },
+      "writtenOn": "2016-08-12T17:46:58Z",
+      "side": 1,
+      "message": "what are you doing with this ?",
+      "range": {
+        "startLine": 301,
+        "startChar": 16,
+        "endLine": 301,
+        "endChar": 22
+      },
+      "revId": "eb48f15f7cd653a9905b539d74b5bb820eaac35f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5ec7bd81_791f0766",
+        "filename": "drivers/extcon/extcon-cros_ec.c",
+        "patchSetId": 25
+      },
+      "lineNbr": 339,
+      "author": {
+        "id": 1000016
+      },
+      "writtenOn": "2016-08-12T17:46:58Z",
+      "side": 1,
+      "message": "this seems wrong, the mux is actually for SuperSpeed USB,\nyou might have the DP muxed on 4 lanes and still use USB2.0 for USB ports (that´s a common case if you are using a dock with some high resolution screen behind)",
+      "range": {
+        "startLine": 339,
+        "startChar": 3,
+        "endLine": 339,
+        "endChar": 31
+      },
+      "revId": "eb48f15f7cd653a9905b539d74b5bb820eaac35f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ded2cd43_155454fb",
+        "filename": "drivers/extcon/extcon-cros_ec.c",
+        "patchSetId": 25
+      },
+      "lineNbr": 340,
+      "author": {
+        "id": 1000016
+      },
+      "writtenOn": "2016-08-12T17:46:58Z",
+      "side": 1,
+      "message": "not sure what is the logic, power and high speed lanes are totally independant",
+      "range": {
+        "startLine": 340,
+        "startChar": 3,
+        "endLine": 340,
+        "endChar": 31
+      },
+      "revId": "eb48f15f7cd653a9905b539d74b5bb820eaac35f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ded2cd43_f57f9873",
+        "filename": "drivers/extcon/extcon-cros_ec.c",
+        "patchSetId": 25
+      },
+      "lineNbr": 536,
+      "author": {
+        "id": 1000016
+      },
+      "writtenOn": "2016-08-12T17:46:58Z",
+      "side": 1,
+      "message": "vconn can change long after the connection (eg the other side triggering a VCONN_SWAP) are we going to catch it ?",
+      "range": {
+        "startLine": 536,
+        "startChar": 2,
+        "endLine": 536,
+        "endChar": 21
+      },
       "revId": "eb48f15f7cd653a9905b539d74b5bb820eaac35f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
