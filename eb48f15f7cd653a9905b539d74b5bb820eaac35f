@@ -16,6 +16,24 @@
       "revId": "eb48f15f7cd653a9905b539d74b5bb820eaac35f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bee6f9fc_82955e8f",
+        "filename": "drivers/extcon/extcon-cros_ec.c",
+        "patchSetId": 25
+      },
+      "lineNbr": 296,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2016-08-12T17:29:39Z",
+      "side": 1,
+      "message": "Uuh, no, that needs to be part of the evaluation if cable states should be set unconditionally the first time the function is called. That must have gotten lost at some point from line ~358. Good catch.",
+      "parentUuid": "bee6f9fc_c2984616",
+      "revId": "eb48f15f7cd653a9905b539d74b5bb820eaac35f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
