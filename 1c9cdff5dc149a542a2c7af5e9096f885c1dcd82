@@ -34,6 +34,24 @@
       "revId": "1c9cdff5dc149a542a2c7af5e9096f885c1dcd82",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5e233d3a_dca70151",
+        "filename": "drivers/devfreq/rk3399_dmc.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 409,
+      "author": {
+        "id": 1001880
+      },
+      "writtenOn": "2016-08-13T00:16:16Z",
+      "side": 1,
+      "message": "If you don\u0027t include these timings, can the ddrclk change rate properly? These are used by the DCF when changing the frequency, so it\u0027d make sense to include it in the clk code since it talks for the DCF to actually change the frequency.\n\nI don\u0027t consider changing this to be that important, but it might be better to pull this into the clk code for getting the code merged upstream.",
+      "parentUuid": "5e233d3a_99c75b6c",
+      "revId": "1c9cdff5dc149a542a2c7af5e9096f885c1dcd82",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
