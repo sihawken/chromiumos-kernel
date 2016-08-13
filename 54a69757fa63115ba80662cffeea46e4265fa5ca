@@ -52,6 +52,24 @@
       "revId": "54a69757fa63115ba80662cffeea46e4265fa5ca",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5e233d3a_5f19a38f",
+        "filename": "drivers/extcon/extcon-cros_ec.c",
+        "patchSetId": 28
+      },
+      "lineNbr": 363,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2016-08-13T03:07:06Z",
+      "side": 1,
+      "message": "Then EXTCON_USB_HOST would be set to false and reported as such to user space, even though USB2 devices may still be connected (if my understanding of Vincent\u0027s earlier comments is correct).",
+      "parentUuid": "5e233d3a_7f4fc792",
+      "revId": "54a69757fa63115ba80662cffeea46e4265fa5ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
