@@ -70,6 +70,24 @@
       "revId": "54a69757fa63115ba80662cffeea46e4265fa5ca",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5e233d3a_3ff70f27",
+        "filename": "drivers/extcon/extcon-cros_ec.c",
+        "patchSetId": 28
+      },
+      "lineNbr": 363,
+      "author": {
+        "id": 1114394
+      },
+      "writtenOn": "2016-08-13T03:17:02Z",
+      "side": 1,
+      "message": "Oh, yes, I saw Vincent\u0027s comments, We probably need a new property or cable.",
+      "parentUuid": "5e233d3a_5f19a38f",
+      "revId": "54a69757fa63115ba80662cffeea46e4265fa5ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
