@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5e233d3a_ffa677a4",
+        "filename": "drivers/gpu/drm/rockchip/cdn-dp-core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 872,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2016-08-13T01:44:38Z",
+      "side": 1,
+      "message": "dev_dbg, or better drop the message entirely.",
+      "revId": "aa47c2d70761d24593cb25c88b12a08cfc3b239b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5e233d3a_9f9bbb63",
+        "filename": "drivers/gpu/drm/rockchip/cdn-dp-core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 876,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2016-08-13T01:44:38Z",
+      "side": 1,
+      "message": "dev_dbg, or drop",
+      "revId": "aa47c2d70761d24593cb25c88b12a08cfc3b239b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5e233d3a_bfa0ff87",
+        "filename": "drivers/gpu/drm/rockchip/cdn-dp-core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 892,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2016-08-13T01:44:38Z",
+      "side": 1,
+      "message": "dev_dbg, or drop",
+      "revId": "aa47c2d70761d24593cb25c88b12a08cfc3b239b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
