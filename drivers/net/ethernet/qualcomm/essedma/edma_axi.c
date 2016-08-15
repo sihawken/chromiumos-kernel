@@ -1123,7 +1123,7 @@ err_ioremap:
 
 	class_destroy(essedma_class);
 err_cinfo:
-	vfree(edma_cinfo);
+	kfree(edma_cinfo);
 	return err;
 }
 
