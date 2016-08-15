@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9b74e7be_d35534ce",
+        "filename": "drivers/mfd/cros_ec.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 240,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2016-08-15T23:44:40Z",
+      "side": 1,
+      "message": "I think this is either \"sending resume\" or \"clearing suspend\", not \"clearing resume\".\n\nAlso: dev_err() messages are usually for serious messages.  I would expect that with a dev_err() here it should fail to probe.  If you think this error is non-fatal, please change to dev_warn().\n\nNOTE: if this error is expected (like on devices with an older version of the EC, for instance), you should add a comment to that effect and just change to dev_dbg().",
+      "range": {
+        "startLine": 239,
+        "startChar": 2,
+        "endLine": 240,
+        "endChar": 8
+      },
+      "revId": "75584a8784c4be0cc151f0ec4b1cd4d5cddf7af6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9b74e7be_b3751860",
+        "filename": "drivers/mfd/cros_ec.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 267,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2016-08-15T23:44:40Z",
+      "side": 1,
+      "message": "Are we regressing anyone without fixing this?  I think dbasehore was working on S0ix somewhere...\n\nUpstream tends not to like TODOs in the code if possible.  I\u0027d suggest removing and filing a bug?",
+      "range": {
+        "startLine": 267,
+        "startChar": 1,
+        "endLine": 267,
+        "endChar": 31
+      },
+      "revId": "75584a8784c4be0cc151f0ec4b1cd4d5cddf7af6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9b74e7be_731540f7",
+        "filename": "drivers/mfd/cros_ec.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 270,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2016-08-15T23:44:40Z",
+      "side": 1,
+      "message": "Again, if this is an error, it should fail the suspend...",
+      "range": {
+        "startLine": 270,
+        "startChar": 2,
+        "endLine": 270,
+        "endChar": 9
+      },
+      "revId": "75584a8784c4be0cc151f0ec4b1cd4d5cddf7af6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
