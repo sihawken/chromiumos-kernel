@@ -18,14 +18,15 @@
  */
 
 #include <linux/interrupt.h>
-#include <linux/slab.h>
 #include <linux/module.h>
 #include <linux/mfd/core.h>
 #include <linux/mfd/cros_ec.h>
 #include <linux/mfd/cros_ec_commands.h>
 #include <linux/module.h>
-#include <linux/of_platform.h>
 #include <linux/delay.h>
+#include <linux/of_platform.h>
+#include <linux/slab.h>
+#include <linux/suspend.h>
 
 #include "cros_ec_dev.h"
 
@@ -364,6 +365,24 @@ int cros_ec_cmd_xfer_status(struct cros_ec_device *ec_dev,
 }
 EXPORT_SYMBOL(cros_ec_cmd_xfer_status);
 
+static int cros_ec_sleep_event(struct cros_ec_device *ec_dev, u8 sleep_event)
+{
+	struct {
+		struct cros_ec_command msg;
+		struct ec_params_host_sleep_event data;
+	} __packed buf;
+	struct cros_ec_command *msg = &buf.msg;
+	struct ec_params_host_sleep_event *req = &buf.data;
+
+	memset(&buf, 0, sizeof(buf));
+	req->sleep_event = sleep_event;
+	msg->command = EC_CMD_HOST_SLEEP_EVENT;
+	msg->version = 0;
+	msg->outsize = sizeof(req);
+
+	return cros_ec_cmd_xfer(ec_dev, msg);
+}
+
 static const struct mfd_cell cros_accel_devs[] = {
 	{
 		.name = "cros-ec-accel",
@@ -504,6 +523,15 @@ int cros_ec_register(struct cros_ec_device *ec_dev)
 	if (err && err != -ENODEV)
 		dev_err(dev, "failed to add cros-ec-accel mfd devices\n");
 
+	/*
+	 * Clear sleep event - this will fail harmlessly on platforms that
+	 * don't implement the sleep event host command.
+	 */
+	err = cros_ec_sleep_event(ec_dev, 0);
+	if (err < 0)
+		dev_dbg(ec_dev->dev, "Error %d clearing sleep event to ec",
+			err);
+
 	dev_info(dev, "Chrome EC device registered\n");
 
 	return 0;
@@ -521,6 +549,12 @@ EXPORT_SYMBOL(cros_ec_remove);
 int cros_ec_suspend(struct cros_ec_device *ec_dev)
 {
 	struct device *dev = ec_dev->dev;
+	int ret;
+
+	ret = cros_ec_sleep_event(ec_dev, HOST_SLEEP_EVENT_S3_SUSPEND);
+	if (ret < 0)
+		dev_dbg(ec_dev->dev, "Error %d sending suspend event to ec",
+			ret);
 
 	if (device_may_wakeup(dev))
 		ec_dev->wake_enabled = !enable_irq_wake(ec_dev->irq);
@@ -535,8 +569,15 @@ EXPORT_SYMBOL(cros_ec_suspend);
 
 int cros_ec_resume(struct cros_ec_device *ec_dev)
 {
+	int ret;
+
 	ec_dev->suspended = false;
 	enable_irq(ec_dev->irq);
+
+	ret = cros_ec_sleep_event(ec_dev, HOST_SLEEP_EVENT_S3_RESUME);
+	if (ret < 0)
+		dev_dbg(ec_dev->dev, "Error %d sending resume event to ec",
+			ret);
 
 	if (ec_dev->wake_enabled) {
 		disable_irq_wake(ec_dev->irq);
