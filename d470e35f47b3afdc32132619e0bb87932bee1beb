@@ -1,0 +1,89 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9b74e7be_16eb9aa5",
+        "filename": "net/netfilter/xt_qtaguid.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 1494,
+      "author": {
+        "id": 1137924
+      },
+      "writtenOn": "2016-08-16T00:27:32Z",
+      "side": 1,
+      "message": "nit: qtaguid_net \u003d qtaguid_pernet() should be above the switch statement.",
+      "revId": "d470e35f47b3afdc32132619e0bb87932bee1beb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9b74e7be_760c4e99",
+        "filename": "net/netfilter/xt_qtaguid.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 1539,
+      "author": {
+        "id": 1137924
+      },
+      "writtenOn": "2016-08-16T00:27:32Z",
+      "side": 1,
+      "message": "nit: sizeof(*s) ? Not sure what the kernel style guide is.",
+      "revId": "d470e35f47b3afdc32132619e0bb87932bee1beb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9b74e7be_9669ea21",
+        "filename": "net/netfilter/xt_qtaguid.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 3028,
+      "author": {
+        "id": 1137924
+      },
+      "writtenOn": "2016-08-16T00:27:32Z",
+      "side": 1,
+      "message": "nit: sizeof(*pcpi)",
+      "revId": "d470e35f47b3afdc32132619e0bb87932bee1beb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9b74e7be_56559257",
+        "filename": "net/netfilter/xt_qtaguid.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 3076,
+      "author": {
+        "id": 1137924
+      },
+      "writtenOn": "2016-08-16T00:27:32Z",
+      "side": 1,
+      "message": "can we have a static const char* for this ?",
+      "revId": "d470e35f47b3afdc32132619e0bb87932bee1beb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9b74e7be_765a0e89",
+        "filename": "net/netfilter/xt_qtaguid.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 3081,
+      "author": {
+        "id": 1137924
+      },
+      "writtenOn": "2016-08-16T00:27:32Z",
+      "side": 1,
+      "message": "nit: same for this and others below",
+      "revId": "d470e35f47b3afdc32132619e0bb87932bee1beb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
