@@ -178,6 +178,24 @@
     },
     {
       "key": {
+        "uuid": "db273fb0_f69cb609",
+        "filename": "net/netfilter/xt_qtaguid.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 3076,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2016-08-16T02:36:21Z",
+      "side": 1,
+      "message": "1. Do not do \u0027const char *xt_qtaguid \u003d \"xt_qtaguid\";\u0027 - it wastes 4 or 8 bytes for the pointer.\n\n2. Unless the same string is used in several places defining const \u0027char xt_qtaguid_name[] \u003d \"xt_qtaguid\";\u0027 is as useful as defining \u0027const int constant_seven \u003d 7;\u0027.",
+      "parentUuid": "9b74e7be_b6ae668e",
+      "revId": "d470e35f47b3afdc32132619e0bb87932bee1beb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9b74e7be_765a0e89",
         "filename": "net/netfilter/xt_qtaguid.c",
         "patchSetId": 10
