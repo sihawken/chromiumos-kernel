@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "9b74e7be_3667b6f2",
+        "filename": "net/netfilter/xt_qtaguid.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 1494,
+      "author": {
+        "id": 1123084
+      },
+      "writtenOn": "2016-08-16T01:26:01Z",
+      "side": 1,
+      "message": "Unfortunately we can\u0027t set |qtaguid_net| until |dev| is assigned.",
+      "parentUuid": "9b74e7be_16eb9aa5",
+      "revId": "d470e35f47b3afdc32132619e0bb87932bee1beb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9b74e7be_760c4e99",
         "filename": "net/netfilter/xt_qtaguid.c",
         "patchSetId": 10
@@ -30,6 +48,24 @@
       "writtenOn": "2016-08-16T00:27:32Z",
       "side": 1,
       "message": "nit: sizeof(*s) ? Not sure what the kernel style guide is.",
+      "revId": "d470e35f47b3afdc32132619e0bb87932bee1beb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9b74e7be_167b9a87",
+        "filename": "net/netfilter/xt_qtaguid.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 1539,
+      "author": {
+        "id": 1123084
+      },
+      "writtenOn": "2016-08-16T01:26:01Z",
+      "side": 1,
+      "message": "Done.  Per Documentation/CodingStyle, \"Allocating memory\":\n\n    The preferred form for passing a size of a struct is the following:\n\n\tp \u003d kmalloc(sizeof(*p), ...);\n\n    The alternative form where struct name is spelled out hurts readability and\n    introduces an opportunity for a bug when the pointer variable type is changed\n    but the corresponding sizeof that is passed to a memory allocator is not.",
+      "parentUuid": "9b74e7be_760c4e99",
       "revId": "d470e35f47b3afdc32132619e0bb87932bee1beb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "9b74e7be_966ecabf",
+        "filename": "net/netfilter/xt_qtaguid.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 3028,
+      "author": {
+        "id": 1123084
+      },
+      "writtenOn": "2016-08-16T01:26:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9b74e7be_9669ea21",
+      "revId": "d470e35f47b3afdc32132619e0bb87932bee1beb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9b74e7be_56559257",
         "filename": "net/netfilter/xt_qtaguid.c",
         "patchSetId": 10
@@ -70,6 +124,24 @@
     },
     {
       "key": {
+        "uuid": "9b74e7be_16063af2",
+        "filename": "net/netfilter/xt_qtaguid.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 3076,
+      "author": {
+        "id": 1123084
+      },
+      "writtenOn": "2016-08-16T01:26:01Z",
+      "side": 1,
+      "message": "Named string constants (beyond e.g. MODULE_NAME) are not common in the Linux kernel.  I actually removed a couple of these because they made the code harder to follow.",
+      "parentUuid": "9b74e7be_56559257",
+      "revId": "d470e35f47b3afdc32132619e0bb87932bee1beb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9b74e7be_765a0e89",
         "filename": "net/netfilter/xt_qtaguid.c",
         "patchSetId": 10
@@ -81,6 +153,24 @@
       "writtenOn": "2016-08-16T00:27:32Z",
       "side": 1,
       "message": "nit: same for this and others below",
+      "revId": "d470e35f47b3afdc32132619e0bb87932bee1beb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9b74e7be_360b36f9",
+        "filename": "net/netfilter/xt_qtaguid.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 3081,
+      "author": {
+        "id": 1123084
+      },
+      "writtenOn": "2016-08-16T01:26:01Z",
+      "side": 1,
+      "message": "ack",
+      "parentUuid": "9b74e7be_765a0e89",
       "revId": "d470e35f47b3afdc32132619e0bb87932bee1beb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
