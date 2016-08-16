@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9b74e7be_99c59b3b",
+        "filename": "net/mac80211-4.2/mesh.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1400,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2016-08-16T02:28:33Z",
+      "side": 1,
+      "message": "In general, you should create stubs in the header file that exports the mesh_path_debugfs*() functions. The goal is to NOT use #ifdef CONFIG* in the C files since it makes the code harder to read.\n\ne.g. in the header \nstatic bool if_mesh_work_pending(wrkq_flags_type *flags)\n{\n#ifdef CONFIG_MAC80211_DEBUGFS\n     return test_and_clear_bit(MESH_WORK_UPDATE_PATH_DEBUGFS,\n\t\t\t       \u0026ifmsh-\u003ewrkq_flags);\n#else\n     return 0;\n#endif\n}\n\nthen use it:\n   if (if_mesh_work_pending(xxxx))\n        mesh_path_debugfs_work(sdata);\n\nThe function call becomes dead code and is removed by the compiler/linker. No additional #ifdefs needed.",
+      "revId": "b66df2a262d75dcdc475623388154d7dc7797046",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9b74e7be_19ebcba5",
+        "filename": "net/mac80211-4.2/mesh.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1459,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2016-08-16T02:28:33Z",
+      "side": 1,
+      "message": "Similar to above. In the header file:\n#ifdef CONFIG_MAC80211_DEBUGFS\nint path_debugfs_init(struct ieee80211_sub_if_data *sdata)\n#else\nstatic int path_debugfs_init(struct ieee80211_sub_if_data *sdata)\n{\n    return 0;\n}\n#endif",
+      "revId": "b66df2a262d75dcdc475623388154d7dc7797046",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9b74e7be_f9e12fc2",
+        "filename": "net/mac80211-4.2/mesh_pathtbl.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2016-08-16T02:28:33Z",
+      "side": 1,
+      "message": "Please don\u0027t add local function prototypes. Move the function definitions before the first use.\n\nAnd like the other file, the \"#else\" case should define stubs that are safe to use.",
+      "range": {
+        "startLine": 28,
+        "startChar": 0,
+        "endLine": 33,
+        "endChar": 6
+      },
+      "revId": "b66df2a262d75dcdc475623388154d7dc7797046",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
