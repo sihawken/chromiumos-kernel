@@ -142,6 +142,24 @@
     },
     {
       "key": {
+        "uuid": "9b74e7be_d6e202f7",
+        "filename": "net/netfilter/xt_qtaguid.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 3076,
+      "author": {
+        "id": 1149599
+      },
+      "writtenOn": "2016-08-16T01:51:45Z",
+      "side": 1,
+      "message": "The advantage of this becomes clear when you are looking for a module as an outsider. \ne.g. when I grep for \"xt_idletimer\" knowing nothing about it except that it appears in my bug, it is useful to have \n\n\"idletimer_tg_class \u003d class_create(THIS_MODULE,\"xt_idletimer\");\"\n\nand not \"#define IDLETIMER_DEV_NAME xt_idletimer\" which would need more grepping.",
+      "parentUuid": "9b74e7be_16063af2",
+      "revId": "d470e35f47b3afdc32132619e0bb87932bee1beb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9b74e7be_765a0e89",
         "filename": "net/netfilter/xt_qtaguid.c",
         "patchSetId": 10
