@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "9b74e7be_79a8bf70",
+        "filename": "drivers/mfd/cros_ec.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 240,
+      "author": {
+        "id": 1001696
+      },
+      "writtenOn": "2016-08-16T16:28:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9b74e7be_d35534ce",
+      "range": {
+        "startLine": 239,
+        "startChar": 2,
+        "endLine": 240,
+        "endChar": 8
+      },
+      "revId": "75584a8784c4be0cc151f0ec4b1cd4d5cddf7af6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9b74e7be_b3751860",
         "filename": "drivers/mfd/cros_ec.c",
         "patchSetId": 2
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "9b74e7be_39a24791",
+        "filename": "drivers/mfd/cros_ec.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 267,
+      "author": {
+        "id": 1001696
+      },
+      "writtenOn": "2016-08-16T16:28:15Z",
+      "side": 1,
+      "message": "Opened chromium:638070. Not regressing here, but the original support for this host command in 3.18 came from S0ix patches.",
+      "parentUuid": "9b74e7be_b3751860",
+      "range": {
+        "startLine": 267,
+        "startChar": 1,
+        "endLine": 267,
+        "endChar": 31
+      },
+      "revId": "75584a8784c4be0cc151f0ec4b1cd4d5cddf7af6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9b74e7be_731540f7",
         "filename": "drivers/mfd/cros_ec.c",
         "patchSetId": 2
@@ -59,6 +107,30 @@
       "writtenOn": "2016-08-15T23:44:40Z",
       "side": 1,
       "message": "Again, if this is an error, it should fail the suspend...",
+      "range": {
+        "startLine": 270,
+        "startChar": 2,
+        "endLine": 270,
+        "endChar": 9
+      },
+      "revId": "75584a8784c4be0cc151f0ec4b1cd4d5cddf7af6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9b74e7be_d9b6b3d5",
+        "filename": "drivers/mfd/cros_ec.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 270,
+      "author": {
+        "id": 1001696
+      },
+      "writtenOn": "2016-08-16T16:28:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9b74e7be_731540f7",
       "range": {
         "startLine": 270,
         "startChar": 2,
