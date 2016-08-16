@@ -16,6 +16,24 @@
       "revId": "2cb4575d15dd9a3399821a3d673d00f8909d96ba",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9b74e7be_993b5b32",
+        "filename": "net/netfilter/xt_qtaguid.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 3150,
+      "author": {
+        "id": 1123084
+      },
+      "writtenOn": "2016-08-16T02:46:23Z",
+      "side": 1,
+      "message": "That happens in CL:366802 which is part of the same series.  This commit only contains the netns plumbing (no new features) because the original driver did not support removal.",
+      "parentUuid": "db273fb0_b6962ee6",
+      "revId": "2cb4575d15dd9a3399821a3d673d00f8909d96ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
