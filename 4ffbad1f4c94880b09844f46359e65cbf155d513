@@ -22,6 +22,30 @@
       "revId": "4ffbad1f4c94880b09844f46359e65cbf155d513",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5b36ef10_c174a297",
+        "filename": "drivers/iommu/rockchip-iommu.c",
+        "patchSetId": 27
+      },
+      "lineNbr": 1315,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2016-08-16T13:15:59Z",
+      "side": 1,
+      "message": "Hmm, actually we might be able to avoid this by moving bus_set_iommu() back to rk_iommu_init(). Need to retest this.",
+      "parentUuid": "5b36ef10_a1999e18",
+      "range": {
+        "startLine": 1315,
+        "startChar": 13,
+        "endLine": 1315,
+        "endChar": 22
+      },
+      "revId": "4ffbad1f4c94880b09844f46359e65cbf155d513",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
