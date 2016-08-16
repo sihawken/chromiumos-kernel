@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5b36ef10_a1999e18",
+        "filename": "drivers/iommu/rockchip-iommu.c",
+        "patchSetId": 27
+      },
+      "lineNbr": 1315,
+      "author": {
+        "id": 1002450
+      },
+      "writtenOn": "2016-08-16T06:50:22Z",
+      "side": 1,
+      "message": "checkpatch: Don\u0027t initialize statics to false.",
+      "range": {
+        "startLine": 1315,
+        "startChar": 13,
+        "endLine": 1315,
+        "endChar": 22
+      },
+      "revId": "4ffbad1f4c94880b09844f46359e65cbf155d513",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
