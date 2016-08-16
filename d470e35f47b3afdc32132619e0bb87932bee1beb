@@ -160,6 +160,24 @@
     },
     {
       "key": {
+        "uuid": "9b74e7be_b6ae668e",
+        "filename": "net/netfilter/xt_qtaguid.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 3076,
+      "author": {
+        "id": 1123084
+      },
+      "writtenOn": "2016-08-16T02:01:36Z",
+      "side": 1,
+      "message": "I don\u0027t necessarily disagree, but this is not a standard practice in Linux kernel code.",
+      "parentUuid": "9b74e7be_d6e202f7",
+      "revId": "d470e35f47b3afdc32132619e0bb87932bee1beb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9b74e7be_765a0e89",
         "filename": "net/netfilter/xt_qtaguid.c",
         "patchSetId": 10
