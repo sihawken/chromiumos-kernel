@@ -1933,6 +1933,9 @@ struct drm_i915_private {
 
 	bool edp_low_vswing;
 
+	/* HDMI latency constraint */
+	struct pm_qos_request hdmi_pm_qos;
+
 	/* perform PHY state sanity checks? */
 	bool chv_phy_assert[2];
 

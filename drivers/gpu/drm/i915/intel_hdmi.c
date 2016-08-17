@@ -1825,6 +1825,8 @@ static void chv_hdmi_post_disable(struct intel_encoder *encoder)
 	chv_data_lane_soft_reset(encoder, true);
 
 	mutex_unlock(&dev_priv->sb_lock);
+
+	pm_qos_remove_request(&dev_priv->hdmi_pm_qos);
 }
 
 static void chv_hdmi_pre_enable(struct intel_encoder *encoder)
@@ -1841,6 +1843,9 @@ static void chv_hdmi_pre_enable(struct intel_encoder *encoder)
 	int pipe = intel_crtc->pipe;
 	int data, i, stagger;
 	u32 val;
+
+	/* Add a 3us latency requirement to prevent FIFO underruns in pipe C */
+	pm_qos_add_request(&dev_priv->hdmi_pm_qos, PM_QOS_CPU_DMA_LATENCY, 3);
 
 	mutex_lock(&dev_priv->sb_lock);
 
