@@ -533,7 +533,6 @@ typec_altmode_active_store(struct device *dev, struct device_attribute *attr,
 	if (ret)
 		return ret;
 
-	mode->active = activate;
 	return size;
 }
 
@@ -796,9 +795,6 @@ current_data_role_store(struct device *dev, struct device_attribute *attr,
 	if (ret)
 		return ret;
 
-	port->data_role = role;
-	sysfs_notify(&port->dev.kobj, NULL, "current_data_role");
-
 	return size;
 }
 
@@ -856,9 +852,6 @@ static ssize_t current_power_role_store(struct device *dev,
 
 	ret = port->cap->pr_set(port->cap, role);
 		return ret;
-
-	port->pwr_role = role;
-	sysfs_notify(&port->dev.kobj, NULL, "current_power_role");
 
 	return size;
 }
@@ -927,10 +920,8 @@ static ssize_t current_vconn_role_store(struct device *dev,
 	role = ret;
 
 	ret = port->cap->vconn_set(port->cap, role);
+	if (ret < 0)
 		return ret;
-
-	port->pwr_role = role;
-	sysfs_notify(&port->dev.kobj, NULL, "current_vconn_role");
 
 	return size;
 }
