@@ -46,6 +46,30 @@
       "revId": "4ffbad1f4c94880b09844f46359e65cbf155d513",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7b0ad3d3_1a5ddd82",
+        "filename": "drivers/iommu/rockchip-iommu.c",
+        "patchSetId": 27
+      },
+      "lineNbr": 1315,
+      "author": {
+        "id": 1114236
+      },
+      "writtenOn": "2016-08-18T04:19:02Z",
+      "side": 1,
+      "message": "Hi tomasz, if we move it back to rk_iommu_init, then it\u0027ll able to trigger add_device for some devices, and that would break our flow...\n\nmaybe we can just call bus_set_iommu multi times and ignore the return val, since it would return EBUSY if already set",
+      "parentUuid": "5b36ef10_c174a297",
+      "range": {
+        "startLine": 1315,
+        "startChar": 13,
+        "endLine": 1315,
+        "endChar": 22
+      },
+      "revId": "4ffbad1f4c94880b09844f46359e65cbf155d513",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
