@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9b794741_14155a9a",
+        "filename": "drivers/platform/chrome/cros_ec_proto.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 416,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2016-08-18T03:37:18Z",
+      "side": 1,
+      "message": "Wow, seems fragile to re-use the \"proto_msg\" structure here, but it follows the pattern used in cros_ec_get_host_command_version_mask() so I guess it\u0027s fine.",
+      "range": {
+        "startLine": 416,
+        "startChar": 48,
+        "endLine": 416,
+        "endChar": 57
+      },
+      "revId": "0f30c3202d548c868c9a8a9d879a24420f6bde67",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9b794741_94006a5e",
+        "filename": "drivers/platform/chrome/cros_ec_proto.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 420,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2016-08-18T03:37:18Z",
+      "side": 1,
+      "message": "It\u0027s just slightly ugly to reuse \"ver_mask\" here.  IMHO either rename it to \"mask\" or create a new variable for the wake mask.\n\nOr, why not just pass \u0026ec_dev-\u003ehost_event_wake_mask ?",
+      "range": {
+        "startLine": 420,
+        "startChar": 33,
+        "endLine": 420,
+        "endChar": 41
+      },
+      "revId": "0f30c3202d548c868c9a8a9d879a24420f6bde67",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
