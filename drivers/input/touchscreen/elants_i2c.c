@@ -311,7 +311,8 @@ static int elants_i2c_query_fw_id(struct elants_data *ts)
 						   resp, sizeof(resp));
 		if (!error) {
 			ts->hw_version = elants_i2c_parse_version(resp);
-			if (ts->hw_version != 0xffff)
+			if (ts->hw_version != 0x0000 &&
+			    ts->hw_version != 0xffff)
 				return 0;
 		}
 
@@ -320,7 +321,8 @@ static int elants_i2c_query_fw_id(struct elants_data *ts)
 	}
 
 	dev_err(&client->dev,
-		"Failed to read fw id or fw id is invalid\n");
+		"Failed to read fw id or fw id is invalid : 
+                				0x%x\n", ts->hw_version);
 
 	return -EINVAL;
 }
@@ -545,6 +547,7 @@ static int elants_i2c_initialize(struct elants_data *ts)
 			 * in recovery mode below.
 			 */
 			error = -EIO;
+			elants_i2c_query_fw_id(ts);
 			break;
 		} else {
 			error = -EINVAL;
@@ -558,13 +561,15 @@ static int elants_i2c_initialize(struct elants_data *ts)
 		error = elants_i2c_query_fw_id(ts);
 	if (!error)
 		error = elants_i2c_query_fw_version(ts);
+	if (!error)
+		error = elants_i2c_query_test_version(ts);
+	if (!error)
+		error = elants_i2c_query_bc_version(ts);
+	if (!error)
+		error = elants_i2c_query_ts_info(ts);
 
 	if (error) {
 		ts->iap_mode = ELAN_IAP_RECOVERY;
-	} else {
-		elants_i2c_query_test_version(ts);
-		elants_i2c_query_bc_version(ts);
-		elants_i2c_query_ts_info(ts);
 	}
 
 	return 0;
