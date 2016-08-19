@@ -22,6 +22,30 @@
       "revId": "e9adda9cfdcc4f5c3767bbc7e2e87d3a5698c256",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c8ccd355_0f65c9e9",
+        "filename": "drivers/net/ethernet/qualcomm/essedma/edma_axi.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 662,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2016-08-19T23:53:46Z",
+      "side": 1,
+      "message": "Because I didn\u0027t know there was a decent alternative to alloc_etherdev_mqs(). :)\n\nI\u0027m wondering if there is any reason we would have more than one eth* device associated with a gmac. But I don\u0027t think that is possible.",
+      "parentUuid": "c8ccd355_ef5f1d79",
+      "range": {
+        "startLine": 661,
+        "startChar": 0,
+        "endLine": 662,
+        "endChar": 47
+      },
+      "revId": "e9adda9cfdcc4f5c3767bbc7e2e87d3a5698c256",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
