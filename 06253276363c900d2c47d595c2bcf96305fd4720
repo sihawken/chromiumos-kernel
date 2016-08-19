@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "08fd0b27_c4ca32bb",
+        "filename": "drivers/devfreq/rk3399_dmc.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 391,
+      "author": {
+        "id": 1001880
+      },
+      "writtenOn": "2016-08-19T06:17:14Z",
+      "side": 1,
+      "message": "nit: remove",
+      "revId": "06253276363c900d2c47d595c2bcf96305fd4720",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "08fd0b27_e4bd2e17",
+        "filename": "drivers/devfreq/rk3399_dmc.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 391,
+      "author": {
+        "id": 1001880
+      },
+      "writtenOn": "2016-08-19T06:17:14Z",
+      "side": 1,
+      "message": "nit: remove",
+      "revId": "06253276363c900d2c47d595c2bcf96305fd4720",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "08fd0b27_a49e06ab",
+        "filename": "drivers/devfreq/rk3399_dmc.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 441,
+      "author": {
+        "id": 1001880
+      },
+      "writtenOn": "2016-08-19T06:17:14Z",
+      "side": 1,
+      "message": "These don\u0027t really belong in the device tree. These are policy decisions, so ideally there would be a default value in the code. The values aren\u0027t configurable through sysfs, though, so that would have to change first. This is because we probably need different values for these depending on display resolution.",
+      "revId": "06253276363c900d2c47d595c2bcf96305fd4720",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
