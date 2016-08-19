@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c8ccd355_ef5f1d79",
+        "filename": "drivers/net/ethernet/qualcomm/essedma/edma_axi.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 662,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2016-08-19T23:27:36Z",
+      "side": 1,
+      "message": "Instead if all of this why can\u0027t you do:\n\nedma_netdev[i] \u003d alloc_netdev_mqs(sizeof(struct edma_adapter), \"gmac%d\", NET_NAME_UNKNOWN, ether_setup,\t\t\tEDMA_NETDEV_TX_QUEUE, EDMA_NETDEV_RX_QUEUE);\n\nand be done with it?",
+      "range": {
+        "startLine": 661,
+        "startChar": 0,
+        "endLine": 662,
+        "endChar": 47
+      },
+      "revId": "e9adda9cfdcc4f5c3767bbc7e2e87d3a5698c256",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
