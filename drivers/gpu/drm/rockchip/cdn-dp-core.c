@@ -610,6 +610,7 @@ static void cdn_dp_pd_event_wq(struct work_struct *work)
 			dev_err(dp->dev, "phy power off failed: %d", ret);
 			return;
 		}
+		port->do_wait = false;
 		port->phy_status = false;
 		port->cap_lanes = 0;
 		for (i = 0; i < dp->ports; i++) {
@@ -655,9 +656,16 @@ static void cdn_dp_pd_event_wq(struct work_struct *work)
 				ret);
 			return;
 		}
-	} else {
+	} else if (!port->do_wait) {
 		cdn_dp_set_firmware_active(dp, true);
 	}
+
+	if (!port->do_wait) {
+		port->do_wait = true;
+		schedule_delayed_work(&port->event_wq, HZ * 3);
+		return;
+	}
+	port->do_wait = false;
 
 	ret = cdn_dp_grf_write(dp, GRF_SOC_CON26,
 			       (port->id << UPHY_SEL_BIT) | UPHY_SEL_MASK);

@@ -67,6 +67,7 @@ struct cdn_dp_port {
 	struct phy *phy;
 	u8 cap_lanes;
 	bool phy_status;
+	bool do_wait;
 	u8 id;
 };
 
