@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "08fd0b27_5b5f1c4e",
+        "filename": "arch/arm64/boot/dts/rockchip/rk3399-sched-energy.dtsi",
+        "patchSetId": 2
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1111429
+      },
+      "writtenOn": "2016-08-19T20:35:05Z",
+      "side": 1,
+      "message": "The cost value not changed, to be honest, 222 is exactly for 1512M, not the 1608M after double check the data from EVB.",
+      "range": {
+        "startLine": 53,
+        "startChar": 11,
+        "endLine": 53,
+        "endChar": 14
+      },
+      "revId": "d018d882a014c463fb55cebe748930805faac2b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
