@@ -52,6 +52,24 @@
       "revId": "1c9cdff5dc149a542a2c7af5e9096f885c1dcd82",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5e233d3a_dc0aa127",
+        "filename": "drivers/devfreq/rk3399_dmc.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 409,
+      "author": {
+        "id": 1113139
+      },
+      "writtenOn": "2016-08-19T17:41:33Z",
+      "side": 1,
+      "message": "if don\u0027t pass this timing, the atf will use default timing in atf, so it can change rate property. but we want to set some timing base on specific board, like ddr_odt , dq_drv....",
+      "parentUuid": "5e233d3a_dca70151",
+      "revId": "1c9cdff5dc149a542a2c7af5e9096f885c1dcd82",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
