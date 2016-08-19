@@ -50,6 +50,24 @@
       "revId": "06253276363c900d2c47d595c2bcf96305fd4720",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "08fd0b27_389339a9",
+        "filename": "drivers/devfreq/rk3399_dmc.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 441,
+      "author": {
+        "id": 1113139
+      },
+      "writtenOn": "2016-08-19T17:41:33Z",
+      "side": 1,
+      "message": "sorry, i don\u0027t get what you mean, you mean do not setting it through device tree, and just use a fix value in code.",
+      "parentUuid": "08fd0b27_a49e06ab",
+      "revId": "06253276363c900d2c47d595c2bcf96305fd4720",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
