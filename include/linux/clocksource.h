@@ -110,7 +110,12 @@ struct clocksource {
 #define CLOCK_SOURCE_RESELECT			0x100
 
 /* simplify initialization of mask field */
-#define CLOCKSOURCE_MASK(bits) (cycle_t)((bits) < 64 ? ((1ULL<<(bits))-1) : -1)
+#define CLOCKSOURCE_MASK(bits) ( \
+	CLANG_DIAGNOSTIC_PUSH \
+	CLANG_DIAGNOSTIC_IGNORE_SHIFT_COUNT_OVERFLOW \
+	(cycle_t)((bits) < 64 ? ((1ULL<<(bits))-1) : -1) \
+	CLANG_DIAGNOSTIC_POP \
+)
 
 /**
  * clocksource_khz2mult - calculates mult from khz and shift
