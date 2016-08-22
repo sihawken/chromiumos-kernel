@@ -718,6 +718,7 @@ KBUILD_CFLAGS += -fno-builtin
 KBUILD_CFLAGS += $(call cc-disable-warning, address-of-packed-member)
 KBUILD_CFLAGS += $(call cc-disable-warning, unused-function)
 KBUILD_CFLAGS += $(call cc-disable-warning, duplicate-decl-specifier)
+KBUILD_CFLAGS += $(call cc-disable-warning, enum-conversion)
 
 # Quiet clang warning: comparison of unsigned expression < 0 is always false
 
