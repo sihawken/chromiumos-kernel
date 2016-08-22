@@ -1710,15 +1710,12 @@ static bool _chan_ns(const struct pl330_dmac *pl330, int i)
 static struct pl330_thread *pl330_request_channel(struct pl330_dmac *pl330)
 {
 	struct pl330_thread *thrd = NULL;
-	unsigned long flags;
 	int chans, i;
 
 	if (pl330->state == DYING)
 		return NULL;
 
 	chans = pl330->pcfg.num_chan;
-
-	spin_lock_irqsave(&pl330->lock, flags);
 
 	for (i = 0; i < chans; i++) {
 		thrd = &pl330->channels[i];
@@ -1736,8 +1733,6 @@ static struct pl330_thread *pl330_request_channel(struct pl330_dmac *pl330)
 		}
 		thrd = NULL;
 	}
-
-	spin_unlock_irqrestore(&pl330->lock, flags);
 
 	return thrd;
 }
@@ -2136,7 +2131,8 @@ static int pl330_alloc_chan_resources(struct dma_chan *chan)
 	struct pl330_dmac *pl330 = pch->dmac;
 	unsigned long flags;
 
-	spin_lock_irqsave(&pch->lock, flags);
+	spin_lock_irqsave(&pl330->lock, flags);
+	spin_lock(&pch->lock);
 
 	dma_cookie_init(chan);
 	pch->cyclic = false;
@@ -2149,7 +2145,8 @@ static int pl330_alloc_chan_resources(struct dma_chan *chan)
 
 	tasklet_init(&pch->task, pl330_tasklet, (unsigned long) pch);
 
-	spin_unlock_irqrestore(&pch->lock, flags);
+	spin_unlock(&pch->lock);
+	spin_unlock_irqrestore(&pl330->lock, flags);
 
 	return 1;
 }
