@@ -1274,24 +1274,26 @@ static void mxt_input_touchevent_T100(struct mxt_data *data, u8 *message)
 		id,
 		touch_type,
 		(status & TOUCH_STATUS_DETECT) ? 'D' : '.',
-		(status & TOUCH_STATUS_EVENT_MOVE) ? 'M' : '.',
-		(status & TOUCH_STATUS_EVENT_UNSUP) ? 'U' : '.',
-		(status & TOUCH_STATUS_EVENT_SUP) ? 'S' : '.',
-		(status & TOUCH_STATUS_EVENT_DOWN) ? 'D' : '.',
-		(status & TOUCH_STATUS_EVENT_UP) ? 'U' : '.',
-		(status & TOUCH_STATUS_EVENT_UNSUPSUP) ? 'U' : '.',
-		(status & TOUCH_STATUS_EVENT_UNSUPUP) ? 'U' : '.',
-		(status & TOUCH_STATUS_EVENT_DOWNSUP) ? 'D' : '.',
-		(status & TOUCH_STATUS_EVENT_DOWNUP) ? 'D' : '.',
+		(event == TOUCH_STATUS_EVENT_MOVE) ? 'M' : '.',
+		(event == TOUCH_STATUS_EVENT_UNSUP) ? 'U' : '.',
+		(event == TOUCH_STATUS_EVENT_SUP) ? 'S' : '.',
+		(event == TOUCH_STATUS_EVENT_DOWN) ? 'D' : '.',
+		(event == TOUCH_STATUS_EVENT_UP) ? 'U' : '.',
+		(event == TOUCH_STATUS_EVENT_UNSUPSUP) ? 'U' : '.',
+		(event == TOUCH_STATUS_EVENT_UNSUPUP) ? 'U' : '.',
+		(event == TOUCH_STATUS_EVENT_DOWNSUP) ? 'D' : '.',
+		(event == TOUCH_STATUS_EVENT_DOWNUP) ? 'D' : '.',
 		x, y, area, pressure, touch_major, vector1, vector2);
 
 
 	data->current_id[id] = status & TOUCH_STATUS_DETECT;
 	if (touch_type != TOUCH_STATUS_TYPE_STYLUS) {
+
 		if (status & TOUCH_STATUS_DETECT) {
-			if (event & TOUCH_STATUS_EVENT_MOVE ||
-					event & TOUCH_STATUS_EVENT_DOWN ||
-					event & TOUCH_STATUS_EVENT_UNSUP ||
+
+			if (event == TOUCH_STATUS_EVENT_MOVE ||
+					event == TOUCH_STATUS_EVENT_DOWN ||
+					event == TOUCH_STATUS_EVENT_UNSUP ||
 					event == 0x00) {
 				input_mt_slot(input_dev, id);
 				input_mt_report_slot_state(
@@ -1309,11 +1311,21 @@ static void mxt_input_touchevent_T100(struct mxt_data *data, u8 *message)
 						 touch_major);
 			}
 		} else {
-			if (event & TOUCH_STATUS_EVENT_UP ||
-					event & TOUCH_STATUS_EVENT_SUP) {
+			if (event == TOUCH_STATUS_EVENT_UP) {
 				input_mt_slot(input_dev, id);
 				input_mt_report_slot_state(input_dev,
 							   MT_TOOL_FINGER,
+							   false);
+			} else if (event == TOUCH_STATUS_EVENT_SUP) {
+				int max = input_abs_get_max(input_dev,
+							    ABS_MT_TOUCH_MAJOR)
+				input_mt_slot(input_dev, id);
+				input_report_abs(input_dev,
+						 ABS_MT_TOUCH_MAJOR,
+						 max);
+				input_sync(input_dev);
+				input_mt_report_slot_state(input_dev,
+							   MT_TOOL_PALM,
 							   false);
 			}
 		}
