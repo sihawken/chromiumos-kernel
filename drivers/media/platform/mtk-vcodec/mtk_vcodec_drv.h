@@ -159,6 +159,7 @@ struct mtk_q_data {
  * @h264_profile: V4L2 defined H.264 profile
  * @h264_level: V4L2 defined H.264 level
  * @force_intra: force/insert intra frame
+ * @sps_pps_before_idr: insert sps and pps before idr
  */
 struct mtk_enc_params {
 	unsigned int	bitrate;
@@ -174,6 +175,7 @@ struct mtk_enc_params {
 	unsigned int	h264_profile;
 	unsigned int	h264_level;
 	unsigned int	force_intra;
+	unsigned int    sps_pps_before_idr;
 };
 
 /**

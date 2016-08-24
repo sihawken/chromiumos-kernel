@@ -134,6 +134,11 @@ static int vidioc_venc_s_ctrl(struct v4l2_ctrl *ctrl)
 			       ctrl->val);
 		p->h264_level = ctrl->val;
 		break;
+	case V4L2_CID_MPEG_VIDEO_H264_SPS_PPS_BEFORE_IDR:
+		mtk_v4l2_debug(2, "V4L2_CID_MPEG_VIDEO_H264_SPS_PPS_BEFORE_IDR val = %d",
+			       ctrl->val);
+		p->sps_pps_before_idr = ctrl->val;
+		break;
 	case V4L2_CID_MPEG_VIDEO_H264_I_PERIOD:
 		mtk_v4l2_debug(2, "V4L2_CID_MPEG_VIDEO_H264_I_PERIOD val = %d",
 			       ctrl->val);
@@ -1300,6 +1305,9 @@ int mtk_vcodec_enc_ctrls_setup(struct mtk_vcodec_ctx *ctx)
 			0, 1, 1, 0);
 	v4l2_ctrl_new_std(handler, ops, V4L2_CID_MPEG_VIDEO_FORCE_KEY_FRAME,
 			0, 0, 0, 0);
+	v4l2_ctrl_new_std(handler, ops,
+			V4L2_CID_MPEG_VIDEO_H264_SPS_PPS_BEFORE_IDR,
+			0, 1, 1, 0);
 	v4l2_ctrl_new_std_menu(handler, ops,
 			V4L2_CID_MPEG_VIDEO_HEADER_MODE,
 			V4L2_MPEG_VIDEO_HEADER_MODE_JOINED_WITH_1ST_FRAME,

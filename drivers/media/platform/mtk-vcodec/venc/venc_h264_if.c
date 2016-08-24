@@ -131,7 +131,10 @@ struct venc_h264_vsi {
  * struct venc_h264_inst - h264 encoder AP driver instance
  * @hw_base: h264 encoder hardware register base
  * @work_bufs: working buffer
+ * @pps_buf: buffer to store the sps bitstream
  * @pps_buf: buffer to store the pps bitstream
+ * @bs_sps_size: sps bitstream size
+ * @bs_pps_size: pps bitstream size
  * @work_buf_allocated: working buffer allocated flag
  * @frm_cnt: encoded frame count
  * @prepend_hdr: when the v4l2 layer send VENC_SET_PARAM_PREPEND_HEADER cmd
@@ -145,7 +148,10 @@ struct venc_h264_vsi {
 struct venc_h264_inst {
 	void __iomem *hw_base;
 	struct mtk_vcodec_mem work_bufs[VENC_H264_VPU_WORK_BUF_MAX];
+	struct mtk_vcodec_mem sps_buf;
 	struct mtk_vcodec_mem pps_buf;
+	unsigned int bs_sps_size;
+	unsigned int bs_pps_size;
 	bool work_buf_allocated;
 	unsigned int frm_cnt;
 	unsigned int prepend_hdr;
@@ -234,6 +240,7 @@ static void h264_enc_free_work_buf(struct venc_h264_inst *inst)
 			mtk_vcodec_mem_free(inst->ctx, &inst->work_bufs[i]);
 	}
 
+	mtk_vcodec_mem_free(inst->ctx, &inst->sps_buf);
 	mtk_vcodec_mem_free(inst->ctx, &inst->pps_buf);
 
 	mtk_vcodec_debug_leave(inst);
@@ -299,6 +306,14 @@ static int h264_enc_alloc_work_buf(struct venc_h264_inst *inst)
 				 i, inst->work_bufs[i].va,
 				 (void *)inst->work_bufs[i].dma_addr,
 				 inst->work_bufs[i].size);
+	}
+
+	/* the sps_buf is used by AP side only */
+	inst->sps_buf.size = 128;
+	ret = mtk_vcodec_mem_alloc(inst->ctx, &inst->sps_buf);
+	if (ret) {
+		mtk_vcodec_err(inst, "cannot allocate sps_buf");
+		goto err_alloc;
 	}
 
 	/* the pps_buf is used by AP side only */
@@ -394,7 +409,7 @@ static int h264_encode_header(struct venc_h264_inst *inst,
 	unsigned int bs_size_sps;
 	unsigned int bs_size_pps;
 
-	ret = h264_encode_sps(inst, bs_buf, &bs_size_sps);
+	ret = h264_encode_sps(inst, &inst->sps_buf, &bs_size_sps);
 	if (ret)
 		return ret;
 
@@ -402,7 +417,12 @@ static int h264_encode_header(struct venc_h264_inst *inst,
 	if (ret)
 		return ret;
 
+	memcpy(bs_buf->va, inst->sps_buf.va, bs_size_sps);
+	inst->bs_sps_size = bs_size_sps;
+
 	memcpy(bs_buf->va + bs_size_sps, inst->pps_buf.va, bs_size_pps);
+	inst->bs_pps_size = bs_size_pps;
+
 	*bs_size = bs_size_sps + bs_size_pps;
 
 	return ret;
@@ -443,6 +463,27 @@ static int h264_encode_frame(struct venc_h264_inst *inst,
 	}
 
 	*bs_size = h264_read_reg(inst, VENC_PIC_BITSTREAM_BYTE_CNT);
+
+	/*
+	 * for each IDR, we should repeat an SPS+PPS pair before it just for
+	 * resilience.
+	 */
+	if (inst->vpu_inst.is_key_frm && inst->frm_cnt != 0) {
+		if (bs_buf->size < *bs_size + inst->bs_sps_size +
+		    inst->bs_pps_size) {
+			mtk_vcodec_err(inst,
+				       "bitstream buf size is too small(%zu)",
+				       bs_buf->size);
+			return -EINVAL;
+		}
+		memmove(bs_buf->va + inst->bs_sps_size + inst->bs_pps_size,
+			bs_buf->va, *bs_size);
+		memcpy(bs_buf->va + inst->bs_sps_size, inst->pps_buf.va,
+		       inst->bs_pps_size);
+		memcpy(bs_buf->va, inst->sps_buf.va, inst->bs_sps_size);
+
+		*bs_size = *bs_size + inst->bs_sps_size + inst->bs_pps_size;
+	}
 
 	++inst->frm_cnt;
 	mtk_vcodec_debug(inst, "frm %d bs_size %d key_frm %d <-",
