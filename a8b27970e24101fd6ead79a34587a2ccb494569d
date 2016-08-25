@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "c54afe97_7082b867",
+        "filename": "drivers/gpu/drm/rockchip/cdn-dp-core.c",
+        "patchSetId": 33
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1114394
+      },
+      "writtenOn": "2016-08-25T23:41:23Z",
+      "side": 1,
+      "message": "the P is smaller than _",
+      "parentUuid": "c54afe97_45d9c0f0",
+      "revId": "a8b27970e24101fd6ead79a34587a2ccb494569d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c54afe97_e5ca8c18",
         "filename": "drivers/gpu/drm/rockchip/cdn-dp-core.c",
         "patchSetId": 33
@@ -30,6 +48,24 @@
       "writtenOn": "2016-08-25T23:07:13Z",
       "side": 1,
       "message": "why this blank line? Also once it is renamed, add includes in alphabetical order",
+      "revId": "a8b27970e24101fd6ead79a34587a2ccb494569d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c54afe97_d0762c9b",
+        "filename": "drivers/gpu/drm/rockchip/cdn-dp-core.c",
+        "patchSetId": 33
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1114394
+      },
+      "writtenOn": "2016-08-25T23:41:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c54afe97_e5ca8c18",
       "revId": "a8b27970e24101fd6ead79a34587a2ccb494569d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "c54afe97_d0758cd8",
+        "filename": "drivers/gpu/drm/rockchip/cdn-dp-core.c",
+        "patchSetId": 33
+      },
+      "lineNbr": 338,
+      "author": {
+        "id": 1114394
+      },
+      "writtenOn": "2016-08-25T23:41:23Z",
+      "side": 1,
+      "message": "\u003e can you print an error message here? Otherwise it\u0027s a silent\n \u003e failure\ncdn_dp_grf_write has err message, so I think it is fine with no err log here",
+      "parentUuid": "c54afe97_e5544cfe",
+      "revId": "a8b27970e24101fd6ead79a34587a2ccb494569d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c54afe97_a5a524fa",
         "filename": "drivers/gpu/drm/rockchip/cdn-dp-core.c",
         "patchSetId": 33
@@ -64,6 +118,24 @@
       "writtenOn": "2016-08-25T23:07:13Z",
       "side": 1,
       "message": "curly braces are not needed here",
+      "revId": "a8b27970e24101fd6ead79a34587a2ccb494569d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c54afe97_f07c08c1",
+        "filename": "drivers/gpu/drm/rockchip/cdn-dp-core.c",
+        "patchSetId": 33
+      },
+      "lineNbr": 662,
+      "author": {
+        "id": 1114394
+      },
+      "writtenOn": "2016-08-25T23:41:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c54afe97_a5a524fa",
       "revId": "a8b27970e24101fd6ead79a34587a2ccb494569d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -87,6 +159,24 @@
     },
     {
       "key": {
+        "uuid": "c54afe97_f09528d9",
+        "filename": "drivers/gpu/drm/rockchip/cdn-dp-core.c",
+        "patchSetId": 33
+      },
+      "lineNbr": 692,
+      "author": {
+        "id": 1114394
+      },
+      "writtenOn": "2016-08-25T23:41:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c54afe97_4540a010",
+      "revId": "a8b27970e24101fd6ead79a34587a2ccb494569d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c54afe97_e573ac76",
         "filename": "drivers/gpu/drm/rockchip/cdn-dp-core.c",
         "patchSetId": 33
@@ -98,6 +188,24 @@
       "writtenOn": "2016-08-25T23:07:13Z",
       "side": 1,
       "message": "\"if sink count became 0, this port phy can be powered off; if the sink count does not change\"\n\n\"to make it work again\"",
+      "revId": "a8b27970e24101fd6ead79a34587a2ccb494569d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c54afe97_107254dd",
+        "filename": "drivers/gpu/drm/rockchip/cdn-dp-core.c",
+        "patchSetId": 33
+      },
+      "lineNbr": 797,
+      "author": {
+        "id": 1114394
+      },
+      "writtenOn": "2016-08-25T23:41:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c54afe97_e573ac76",
       "revId": "a8b27970e24101fd6ead79a34587a2ccb494569d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -121,6 +229,24 @@
     },
     {
       "key": {
+        "uuid": "c54afe97_50269cd2",
+        "filename": "drivers/gpu/drm/rockchip/cdn-dp-core.c",
+        "patchSetId": 33
+      },
+      "lineNbr": 911,
+      "author": {
+        "id": 1114394
+      },
+      "writtenOn": "2016-08-25T23:41:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c54afe97_05297831",
+      "revId": "a8b27970e24101fd6ead79a34587a2ccb494569d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c54afe97_9082e4fd",
         "filename": "drivers/gpu/drm/rockchip/cdn-dp-core.h",
         "patchSetId": 33
@@ -132,6 +258,24 @@
       "writtenOn": "2016-08-25T23:07:13Z",
       "side": 1,
       "message": "\"phy_enabled\" is probably a better name for a boolean.",
+      "revId": "a8b27970e24101fd6ead79a34587a2ccb494569d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c54afe97_500fbc40",
+        "filename": "drivers/gpu/drm/rockchip/cdn-dp-core.h",
+        "patchSetId": 33
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1114394
+      },
+      "writtenOn": "2016-08-25T23:41:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c54afe97_9082e4fd",
       "revId": "a8b27970e24101fd6ead79a34587a2ccb494569d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -155,6 +299,24 @@
     },
     {
       "key": {
+        "uuid": "c54afe97_9009443c",
+        "filename": "drivers/gpu/drm/rockchip/cdn-dp-reg.c",
+        "patchSetId": 33
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1114394
+      },
+      "writtenOn": "2016-08-25T23:41:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c54afe97_45b6e0f0",
+      "revId": "a8b27970e24101fd6ead79a34587a2ccb494569d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c54afe97_659e7c61",
         "filename": "drivers/gpu/drm/rockchip/cdn-dp-reg.c",
         "patchSetId": 33
@@ -166,6 +328,24 @@
       "writtenOn": "2016-08-25T23:07:13Z",
       "side": 1,
       "message": "the DP helpers should be used here, you are open coding all of DP training.",
+      "revId": "a8b27970e24101fd6ead79a34587a2ccb494569d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c54afe97_103ff4b5",
+        "filename": "drivers/gpu/drm/rockchip/cdn-dp-reg.c",
+        "patchSetId": 33
+      },
+      "lineNbr": 529,
+      "author": {
+        "id": 1114394
+      },
+      "writtenOn": "2016-08-25T23:41:23Z",
+      "side": 1,
+      "message": "it is hard to use the DP helper, this DP training is done by DP firmware, it is different from other DP.",
+      "parentUuid": "c54afe97_659e7c61",
       "revId": "a8b27970e24101fd6ead79a34587a2ccb494569d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
