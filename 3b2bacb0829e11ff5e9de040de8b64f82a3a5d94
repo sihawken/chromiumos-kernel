@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "1a80ec12_07c8962e",
+        "filename": "drivers/gpu/drm/rockchip/cdn-dp-core.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1114394
+      },
+      "writtenOn": "2016-08-25T23:41:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3dd68a0d_872f25eb",
+      "revId": "3b2bacb0829e11ff5e9de040de8b64f82a3a5d94",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3dd68a0d_071a35c1",
         "filename": "drivers/gpu/drm/rockchip/cdn-dp-core.c",
         "patchSetId": 9
@@ -71,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "1a80ec12_47d28ede",
+        "filename": "drivers/gpu/drm/rockchip/cdn-dp-core.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1114394
+      },
+      "writtenOn": "2016-08-25T23:41:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3dd68a0d_a75d0966",
+      "revId": "3b2bacb0829e11ff5e9de040de8b64f82a3a5d94",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3dd68a0d_67630128",
         "filename": "drivers/gpu/drm/rockchip/cdn-dp-core.c",
         "patchSetId": 9
@@ -82,6 +118,42 @@
       "writtenOn": "2016-07-06T18:34:44Z",
       "side": 1,
       "message": "here I would return MODE_CLOCK_HIGH which is consistent with other drivers",
+      "revId": "3b2bacb0829e11ff5e9de040de8b64f82a3a5d94",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1a80ec12_67d792cd",
+        "filename": "drivers/gpu/drm/rockchip/cdn-dp-core.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1114394
+      },
+      "writtenOn": "2016-08-25T23:41:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3dd68a0d_67630128",
+      "revId": "3b2bacb0829e11ff5e9de040de8b64f82a3a5d94",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1a80ec12_87dba6f5",
+        "filename": "drivers/gpu/drm/rockchip/cdn-dp-core.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1114394
+      },
+      "writtenOn": "2016-08-25T23:41:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3dd68a0d_67630128",
       "revId": "3b2bacb0829e11ff5e9de040de8b64f82a3a5d94",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -212,6 +284,24 @@
     },
     {
       "key": {
+        "uuid": "1a80ec12_a7d8aaf9",
+        "filename": "drivers/gpu/drm/rockchip/cdn-dp-core.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 386,
+      "author": {
+        "id": 1114394
+      },
+      "writtenOn": "2016-08-25T23:41:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3dd68a0d_a7aa6938",
+      "revId": "3b2bacb0829e11ff5e9de040de8b64f82a3a5d94",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3dd68a0d_07b0759a",
         "filename": "drivers/gpu/drm/rockchip/cdn-dp-core.c",
         "patchSetId": 9
@@ -223,6 +313,24 @@
       "writtenOn": "2016-07-06T18:34:44Z",
       "side": 1,
       "message": "can you print an error and fail if the port isn\u0027t found",
+      "revId": "3b2bacb0829e11ff5e9de040de8b64f82a3a5d94",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1a80ec12_e7e2a2a5",
+        "filename": "drivers/gpu/drm/rockchip/cdn-dp-core.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 510,
+      "author": {
+        "id": 1114394
+      },
+      "writtenOn": "2016-08-25T23:41:23Z",
+      "side": 1,
+      "message": "it should not happen",
+      "parentUuid": "3dd68a0d_07b0759a",
       "revId": "3b2bacb0829e11ff5e9de040de8b64f82a3a5d94",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
