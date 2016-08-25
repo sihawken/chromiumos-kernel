@@ -1,0 +1,84 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "05c7b62d_118c0ee1",
+        "filename": "drivers/net/wireless-4.2/ath/ath10k/core.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 404,
+      "author": {
+        "id": 1124994
+      },
+      "writtenOn": "2016-08-25T18:11:45Z",
+      "side": 1,
+      "message": "what is this q ?",
+      "revId": "c1d9e1cecfcbd5612a2ceb5affc4c1e2bddcee04",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "05c7b62d_518296b2",
+        "filename": "drivers/net/wireless-4.2/ath/ath10k/debugfs_sta.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 751,
+      "author": {
+        "id": 1124994
+      },
+      "writtenOn": "2016-08-25T18:11:45Z",
+      "side": 1,
+      "message": "printing relative time should be goo as mentioned in the other comment.",
+      "range": {
+        "startLine": 740,
+        "startChar": 0,
+        "endLine": 751,
+        "endChar": 2
+      },
+      "revId": "c1d9e1cecfcbd5612a2ceb5affc4c1e2bddcee04",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "05c7b62d_516e1632",
+        "filename": "drivers/net/wireless-4.2/ath/ath10k/htt_rx.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 2245,
+      "author": {
+        "id": 1124994
+      },
+      "writtenOn": "2016-08-25T18:11:45Z",
+      "side": 1,
+      "message": "To avoid this call,\ncan we just store jiffies and while printing stats, just print the relative time (time in msec since last fetch) ?",
+      "revId": "c1d9e1cecfcbd5612a2ceb5affc4c1e2bddcee04",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "05c7b62d_31d82aea",
+        "filename": "drivers/net/wireless-4.2/ath/ath10k/htt_tx.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1124994
+      },
+      "writtenOn": "2016-08-25T18:11:45Z",
+      "side": 1,
+      "message": "very confusing. can you describe what this change is doing  ?",
+      "range": {
+        "startLine": 80,
+        "startChar": 0,
+        "endLine": 88,
+        "endChar": 2
+      },
+      "revId": "c1d9e1cecfcbd5612a2ceb5affc4c1e2bddcee04",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
