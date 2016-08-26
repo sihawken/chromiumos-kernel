@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "65d2321a_813c7ae4",
+        "filename": "drivers/net/wireless-4.2/ath/ath10k/core.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 404,
+      "author": {
+        "id": 1135564
+      },
+      "writtenOn": "2016-08-26T08:13:28Z",
+      "side": 1,
+      "message": "\u0027q\u0027 is ndev_sta_q id which will hold 0..63,  it is updated with below q value,\n\n/* The number of stations exposed via netdev queues. First 4 netdev queues are\n * mapped to vif\u0027s ACs. Subsequent ones, in groups of 4, are ACs for stations.\n * NUM_NDEV_STA + 1 station is wrapped around to 1st station. f.e. netdev queue\n * 5 corresponds to AC1 of STA0, STA16, STA32, ... and queue 8 corresponds\n * to AC0 of STA1, STA17, STA33, ...\n *\n * This is used only when driver implements wake_tx_queues() op.\n*/\n\n#define IEEE80211_NUM_NDEV_STA 16\n#define IEEE80211_NUM_NDEV_STA_Q (IEEE80211_NUM_NDEV_STA * IEEE80211_NUM_ACS)",
+      "parentUuid": "05c7b62d_118c0ee1",
+      "revId": "c1d9e1cecfcbd5612a2ceb5affc4c1e2bddcee04",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "05c7b62d_518296b2",
         "filename": "drivers/net/wireless-4.2/ath/ath10k/debugfs_sta.c",
         "patchSetId": 1
@@ -59,6 +77,24 @@
     },
     {
       "key": {
+        "uuid": "65d2321a_8169dac6",
+        "filename": "drivers/net/wireless-4.2/ath/ath10k/htt_rx.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 2245,
+      "author": {
+        "id": 1135564
+      },
+      "writtenOn": "2016-08-26T08:13:28Z",
+      "side": 1,
+      "message": "okay. I will store one jiffy here and other jiffy at debugfs_read, print that difference in msec.",
+      "parentUuid": "05c7b62d_516e1632",
+      "revId": "c1d9e1cecfcbd5612a2ceb5affc4c1e2bddcee04",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "05c7b62d_31d82aea",
         "filename": "drivers/net/wireless-4.2/ath/ath10k/htt_tx.c",
         "patchSetId": 1
@@ -70,6 +106,30 @@
       "writtenOn": "2016-08-25T18:11:45Z",
       "side": 1,
       "message": "very confusing. can you describe what this change is doing  ?",
+      "range": {
+        "startLine": 80,
+        "startChar": 0,
+        "endLine": 88,
+        "endChar": 2
+      },
+      "revId": "c1d9e1cecfcbd5612a2ceb5affc4c1e2bddcee04",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "65d2321a_4140b2f7",
+        "filename": "drivers/net/wireless-4.2/ath/ath10k/htt_tx.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1135564
+      },
+      "writtenOn": "2016-08-26T08:13:28Z",
+      "side": 1,
+      "message": "ieee80211_txq_get_q(txq, \u0026q); - gets netdev sta queue id.\n\nqueue depth for particular \u0027q+ac\u0027 is updated to \u0027txq_len\u0027\n\nqid is updated as q+ac.",
+      "parentUuid": "05c7b62d_31d82aea",
       "range": {
         "startLine": 80,
         "startChar": 0,
