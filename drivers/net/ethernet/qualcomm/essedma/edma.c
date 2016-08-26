@@ -37,14 +37,15 @@ static int edma_alloc_tx_ring(struct edma_common_info *edma_cinfo,
 			      struct edma_tx_desc_ring *etdr)
 {
 	struct platform_device *pdev = edma_cinfo->pdev;
+	u16 sw_size = sizeof(struct edma_sw_desc) * etdr->count;
 
 	/* Initialize ring */
-	etdr->size = sizeof(struct edma_sw_desc) * etdr->count;
+	etdr->size = sizeof(struct edma_tx_desc) * etdr->count;
 	etdr->sw_next_to_fill = 0;
 	etdr->sw_next_to_clean = 0;
 
 	/* Allocate SW descriptors */
-	etdr->sw_desc = vzalloc(etdr->size);
+	etdr->sw_desc = vzalloc(sw_size);
 	if (!etdr->sw_desc) {
 		dev_err(&pdev->dev, "buffer alloc of tx ring failed=%p", etdr);
 		return -ENOMEM;
@@ -56,6 +57,7 @@ static int edma_alloc_tx_ring(struct edma_common_info *edma_cinfo,
 	if (!etdr->hw_desc) {
 		dev_err(&pdev->dev, "descriptor allocation for tx ring failed");
 		vfree(etdr->sw_desc);
+		etdr->sw_desc = NULL;
 		return -ENOMEM;
 	}
 
@@ -70,28 +72,30 @@ static void edma_free_tx_ring(struct edma_common_info *edma_cinfo,
 {
 	struct platform_device *pdev = edma_cinfo->pdev;
 
-	if (likely(etdr->dma))
+	if (likely(etdr->hw_desc)) {
 		dma_free_coherent(&pdev->dev, etdr->size, etdr->hw_desc,
-				 etdr->dma);
+				  etdr->dma);
 
-	vfree(etdr->sw_desc);
-	etdr->sw_desc = NULL;
+		vfree(etdr->sw_desc);
+		etdr->sw_desc = NULL;
+	}
 }
 
 /* edma_alloc_rx_ring()
  *	allocate rx descriptor ring
  */
 static int edma_alloc_rx_ring(struct edma_common_info *edma_cinfo,
-			     struct edma_rfd_desc_ring *erxd)
+			      struct edma_rfd_desc_ring *erxd)
 {
 	struct platform_device *pdev = edma_cinfo->pdev;
+	u16 sw_size = sizeof(struct edma_sw_desc) * erxd->count;
 
-	erxd->size = sizeof(struct edma_sw_desc) * erxd->count;
+	erxd->size = sizeof(struct edma_rx_free_desc) * erxd->count;
 	erxd->sw_next_to_fill = 0;
 	erxd->sw_next_to_clean = 0;
 
 	/* Allocate SW descriptors */
-	erxd->sw_desc = vzalloc(erxd->size);
+	erxd->sw_desc = vzalloc(sw_size);
 	if (!erxd->sw_desc)
 		return -ENOMEM;
 
@@ -100,6 +104,7 @@ static int edma_alloc_rx_ring(struct edma_common_info *edma_cinfo,
 			GFP_KERNEL);
 	if (!erxd->hw_desc) {
 		vfree(erxd->sw_desc);
+		erxd->sw_desc = NULL;
 		return -ENOMEM;
 	}
 
@@ -110,16 +115,17 @@ static int edma_alloc_rx_ring(struct edma_common_info *edma_cinfo,
  *	Free rx ring allocated by alloc_rx_ring
  */
 static void edma_free_rx_ring(struct edma_common_info *edma_cinfo,
-			     struct edma_rfd_desc_ring *rxdr)
+		struct edma_rfd_desc_ring *erxd)
 {
 	struct platform_device *pdev = edma_cinfo->pdev;
 
-	if (likely(rxdr->dma))
-		dma_free_coherent(&pdev->dev, rxdr->size, rxdr->hw_desc,
-				 rxdr->dma);
+	if (likely(erxd->hw_desc)) {
+		dma_free_coherent(&pdev->dev, erxd->size, erxd->hw_desc,
+			erxd->dma);
 
-	vfree(rxdr->sw_desc);
-	rxdr->sw_desc = NULL;
+		vfree(erxd->sw_desc);
+		erxd->sw_desc = NULL;
+	}
 }
 
 /* edma_configure_tx()
@@ -215,10 +221,10 @@ static int edma_alloc_rx_buf(struct edma_common_info
 			}
 
 			sw_desc->dma = dma_map_page(&pdev->dev, pg, 0,
-						   edma_cinfo->rx_page_buffer_len,
-						   DMA_FROM_DEVICE);
+						    edma_cinfo->rx_page_buffer_len,
+						    DMA_FROM_DEVICE);
 			if (dma_mapping_error(&pdev->dev,
-				    sw_desc->dma)) {
+					      sw_desc->dma)) {
 				__free_page(pg);
 				dev_kfree_skb_any(skb);
 				break;
@@ -230,9 +236,8 @@ static int edma_alloc_rx_buf(struct edma_common_info
 			sw_desc->length = edma_cinfo->rx_page_buffer_len;
 		} else {
 			sw_desc->dma = dma_map_single(&pdev->dev, skb->data,
-						     length, DMA_FROM_DEVICE);
-			if (dma_mapping_error(&pdev->dev,
-			   sw_desc->dma)) {
+						      length, DMA_FROM_DEVICE);
+			if (dma_mapping_error(&pdev->dev, sw_desc->dma)) {
 				dev_kfree_skb_any(skb);
 				break;
 			}
@@ -243,7 +248,7 @@ static int edma_alloc_rx_buf(struct edma_common_info
 
 		/* Update the buffer info */
 		sw_desc->skb = skb;
-		rx_desc = (&((struct edma_rx_free_desc *)(erdr->hw_desc))[i]);
+		rx_desc = &erdr->hw_desc[i];
 		rx_desc->buffer_addr = cpu_to_le64(sw_desc->dma);
 		if (++i == erdr->count)
 			i = 0;
@@ -300,7 +305,7 @@ static void edma_init_desc(struct edma_common_info *edma_cinfo)
 		/* Set TPD ring size */
 		edma_write_reg(EDMA_REG_TPD_RING_SIZE,
 			       edma_cinfo->tx_ring_count &
-				    EDMA_TPD_RING_SIZE_MASK);
+			       EDMA_TPD_RING_SIZE_MASK);
 	}
 
 	for (i = 0, j = 0; i < edma_cinfo->num_rx_queues; i++) {
@@ -359,7 +364,7 @@ static void edma_clean_rfd(struct edma_rfd_desc_ring *erdr, u16 index)
 	struct edma_rx_free_desc *rx_desc;
 	struct edma_sw_desc *sw_desc;
 
-	rx_desc = (&((struct edma_rx_free_desc *)(erdr->hw_desc))[index]);
+	rx_desc = &erdr->hw_desc[index];
 	sw_desc = &erdr->sw_desc[index];
 	if (sw_desc->skb) {
 		dev_kfree_skb_any(sw_desc->skb);
@@ -380,7 +385,7 @@ static void edma_rx_complete_stp_rstp(struct sk_buff *skb, int port_id, struct e
 	u8 mac_addr[EDMA_ETH_HDR_LEN];
 
 	port_type = (rd->rrd1 >> EDMA_RRD_PORT_TYPE_SHIFT)
-		                & EDMA_RRD_PORT_TYPE_MASK;
+			& EDMA_RRD_PORT_TYPE_MASK;
 	/* if port type is 0x4, then only proceed with
 	 * other stp/rstp calculation
 	 */
@@ -416,7 +421,7 @@ static void edma_rx_complete_stp_rstp(struct sk_buff *skb, int port_id, struct e
  *	Complete Rx processing for fraglist skbs
  */
 static int edma_rx_complete_fraglist(struct sk_buff *skb, u16 num_rfds, u16 length, u32 sw_next_to_clean,
-					u16 *cleaned_count, struct edma_rfd_desc_ring *erdr, struct edma_common_info *edma_cinfo)
+					struct edma_rfd_desc_ring *erdr, struct edma_common_info *edma_cinfo)
 {
 	struct platform_device *pdev = edma_cinfo->pdev;
 	struct edma_hw *hw = &edma_cinfo->hw;
@@ -444,8 +449,7 @@ static int edma_rx_complete_fraglist(struct sk_buff *skb, u16 num_rfds, u16 leng
 		else
 			skb_put(skb_temp, hw->rx_head_buff_size);
 
-		/*
-		 * If we are processing the first rfd, we link
+		/* If we are processing the first rfd, we link
 		 * skb->frag_list to the skb corresponding to the
 		 * first RFD
 		 */
@@ -461,7 +465,6 @@ static int edma_rx_complete_fraglist(struct sk_buff *skb, u16 num_rfds, u16 leng
 
 		/* Increment SW index */
 		sw_next_to_clean = (sw_next_to_clean + 1) & (erdr->count - 1);
-		(*cleaned_count)++;
 	}
 
 	return sw_next_to_clean;
@@ -471,7 +474,7 @@ static int edma_rx_complete_fraglist(struct sk_buff *skb, u16 num_rfds, u16 leng
  *	Complete Rx processing for paged skbs
  */
 static int edma_rx_complete_paged(struct sk_buff *skb, u16 num_rfds, u16 length, u32 sw_next_to_clean,
-					u16 *cleaned_count, struct edma_rfd_desc_ring *erdr, struct edma_common_info *edma_cinfo)
+					struct edma_rfd_desc_ring *erdr, struct edma_common_info *edma_cinfo)
 {
 	struct platform_device *pdev = edma_cinfo->pdev;
 	struct sk_buff *skb_temp;
@@ -521,20 +524,18 @@ static int edma_rx_complete_paged(struct sk_buff *skb, u16 num_rfds, u16 length,
 
 			/* Increment SW index */
 			sw_next_to_clean = (sw_next_to_clean + 1) & (erdr->count - 1);
-			(*cleaned_count)++;
 		}
 	}
 
 	return sw_next_to_clean;
 }
 
-/*
- * edma_rx_complete()
+/* edma_rx_complete()
  *	Main api called from the poll function to process rx packets.
  */
 static void edma_rx_complete(struct edma_common_info *edma_cinfo,
-			    int *work_done, int work_to_do, int queue_id,
-			    struct napi_struct *napi)
+			     int *work_done, int work_to_do, int queue_id,
+			     struct napi_struct *napi)
 {
 	struct platform_device *pdev = edma_cinfo->pdev;
 	struct edma_rfd_desc_ring *erdr = edma_cinfo->rfd_ring[queue_id];
@@ -569,10 +570,10 @@ static void edma_rx_complete(struct edma_common_info *edma_cinfo,
 			/* Unmap the allocated buffer */
 			if (likely(sw_desc->flags & EDMA_SW_DESC_FLAG_SKB_HEAD))
 				dma_unmap_single(&pdev->dev, sw_desc->dma,
-					        sw_desc->length, DMA_FROM_DEVICE);
+						 sw_desc->length, DMA_FROM_DEVICE);
 			else
 				dma_unmap_page(&pdev->dev, sw_desc->dma,
-					      sw_desc->length, DMA_FROM_DEVICE);
+					       sw_desc->length, DMA_FROM_DEVICE);
 
 			/* Get RRD */
 			if (edma_cinfo->page_mode) {
@@ -609,6 +610,16 @@ static void edma_rx_complete(struct edma_common_info *edma_cinfo,
 			}
 
 			netdev = edma_cinfo->portid_netdev_lookup_tbl[port_id];
+			if (unlikely(!netdev)) {
+				dev_err(&pdev->dev, "Invalid netdev");
+				for (i = 0; i < num_rfds; i++) {
+					edma_clean_rfd(erdr, sw_next_to_clean);
+					sw_next_to_clean = (sw_next_to_clean + 1) & (erdr->count - 1);
+					cleaned_count++;
+				}
+				continue;
+			}
+
 			adapter = netdev_priv(netdev);
 
 			/* This code is added to handle a usecase where high
@@ -643,7 +654,7 @@ static void edma_rx_complete(struct edma_common_info *edma_cinfo,
 						/* If buffer clean count reaches 16, we replenish HW buffers. */
 						ret_count = edma_alloc_rx_buf(edma_cinfo, erdr, cleaned_count, queue_id);
 						edma_write_reg(EDMA_REG_RX_SW_CONS_IDX_Q(queue_id),
-							      sw_next_to_clean);
+							       sw_next_to_clean);
 						cleaned_count = ret_count;
 					}
 					continue;
@@ -657,15 +668,14 @@ static void edma_rx_complete(struct edma_common_info *edma_cinfo,
 			sw_next_to_clean = (sw_next_to_clean + 1) &
 					   (erdr->count - 1);
 
-			cleaned_count++;
-
 			/* Get the packet size and allocate buffer */
 			length = rd->rrd6 & EDMA_RRD_PKT_SIZE_MASK;
 
 			if (edma_cinfo->page_mode) {
 				/* paged skb */
-				sw_next_to_clean = edma_rx_complete_paged(skb, num_rfds, length, sw_next_to_clean, &cleaned_count, erdr, edma_cinfo);
+				sw_next_to_clean = edma_rx_complete_paged(skb, num_rfds, length, sw_next_to_clean, erdr, edma_cinfo);
 				if (!pskb_may_pull(skb, ETH_HLEN)) {
+					cleaned_count += num_rfds;
 					dev_kfree_skb_any(skb);
 					continue;
 				}
@@ -673,20 +683,20 @@ static void edma_rx_complete(struct edma_common_info *edma_cinfo,
 				/* single or fraglist skb */
 
 				/* Addition of 16 bytes is required, as in the packet
-			 	 * first 16 bytes are rrd descriptors, so actual data
-			 	 * starts from an offset of 16.
-			 	 */
+				 * first 16 bytes are rrd descriptors, so actual data
+				 * starts from an offset of 16.
+				 */
 				skb_reserve(skb, 16);
-				if (likely((num_rfds <= 1) || !edma_cinfo->fraglist_mode)) {
+				if (likely((num_rfds <= 1) || !edma_cinfo->fraglist_mode))
 					skb_put(skb, length);
-				} else {
-					sw_next_to_clean = edma_rx_complete_fraglist(skb, num_rfds, length, sw_next_to_clean, &cleaned_count, erdr, edma_cinfo);
-				}
+				else
+					sw_next_to_clean = edma_rx_complete_fraglist(skb, num_rfds, length, sw_next_to_clean, erdr, edma_cinfo);
 			}
 
-			if (edma_stp_rstp) {
+			cleaned_count += num_rfds;
+
+			if (edma_stp_rstp)
 				edma_rx_complete_stp_rstp(skb, port_id, rd);
-			}
 
 			skb->protocol = eth_type_trans(skb, netdev);
 
@@ -704,7 +714,7 @@ static void edma_rx_complete(struct edma_common_info *edma_cinfo,
 			edma_receive_checksum(rd, skb);
 
 			/* Process VLAN HW acceleration indication provided by HW */
-			if (unlikely(adapter->default_vlan_tag != rd->rrd4)) {
+			if (adapter->default_vlan_tag != rd->rrd4) {
 				vlan = rd->rrd4;
 				if (likely(rd->rrd7 & EDMA_RRD_CVLAN))
 					__vlan_hwaccel_put_tag(skb, htons(ETH_P_8021Q), vlan);
@@ -720,7 +730,7 @@ static void edma_rx_complete(struct edma_common_info *edma_cinfo,
 			if (cleaned_count == EDMA_RX_BUFFER_WRITE) {
 				ret_count = edma_alloc_rx_buf(edma_cinfo, erdr, cleaned_count, queue_id);
 				edma_write_reg(EDMA_REG_RX_SW_CONS_IDX_Q(queue_id),
-					      sw_next_to_clean);
+					       sw_next_to_clean);
 				cleaned_count = ret_count;
 			}
 
@@ -746,7 +756,7 @@ static void edma_rx_complete(struct edma_common_info *edma_cinfo,
 		if (ret_count)
 			dev_dbg(&pdev->dev, "Not all buffers was reallocated");
 		edma_write_reg(EDMA_REG_RX_SW_CONS_IDX_Q(queue_id),
-			      erdr->sw_next_to_clean);
+			       erdr->sw_next_to_clean);
 	}
 }
 
@@ -759,11 +769,14 @@ static int edma_delete_rfs_filter(struct edma_adapter *adapter,
 	int res = -1;
 
 	if (likely(adapter->set_rfs_rule))
-		res = (*adapter->set_rfs_rule)(adapter->netdev, filter_node->keys.src,
-			       	filter_node->keys.dst, filter_node->keys.port16[0],
-			       	filter_node->keys.port16[1],
+		res = (*adapter->set_rfs_rule)(adapter->netdev,
+				filter_node->keys.src,
+				filter_node->keys.dst,
+				filter_node->keys.port16[0],
+				filter_node->keys.port16[1],
 				filter_node->keys.ip_proto,
-			       	filter_node->rq_id, 0);
+				filter_node->rq_id,
+				0);
 
 	return res;
 }
@@ -772,8 +785,8 @@ static int edma_delete_rfs_filter(struct edma_adapter *adapter,
  *	Add RFS filter to switch
  */
 static int edma_add_rfs_filter(struct edma_adapter *adapter,
-		   	      struct flow_keys *keys, u16 rq,
-		    	      struct edma_rfs_filter_node *filter_node)
+			       struct flow_keys *keys, u16 rq,
+			       struct edma_rfs_filter_node *filter_node)
 {
 	int res = -1;
 
@@ -795,7 +808,7 @@ static int edma_add_rfs_filter(struct edma_adapter *adapter,
  *	Look for existing RFS entry
  */
 static struct edma_rfs_filter_node *edma_rfs_key_search(struct hlist_head *h,
-						       struct flow_keys *key)
+							struct flow_keys *key)
 {
 	struct edma_rfs_filter_node *p;
 
@@ -855,11 +868,11 @@ static void edma_free_rfs_flow_table(struct edma_adapter *adapter)
 
 		hhead = &adapter->rfs.hlist_head[i];
 		hlist_for_each_entry_safe(filter_node, tmp, hhead, node) {
-			res  = edma_delete_rfs_filter(adapter, filter_node);
+			res = edma_delete_rfs_filter(adapter, filter_node);
 			if (res < 0)
 				dev_warn(&adapter->netdev->dev,
 					"EDMA going down but RFS entry %d not allowed to be flushed by Switch",
-				        filter_node->flow_id);
+					filter_node->flow_id);
 			hlist_del(&filter_node->node);
 			kfree(filter_node);
 		}
@@ -883,7 +896,7 @@ static inline void edma_tx_unmap_and_free(struct platform_device *pdev,
 	else if (sw_desc->flags & EDMA_SW_DESC_FLAG_SKB_FRAG)
 		/* unmap page for paged fragments */
 		dma_unmap_page(&pdev->dev, sw_desc->dma,
-		  	      sw_desc->length, DMA_TO_DEVICE);
+		  	       sw_desc->length, DMA_TO_DEVICE);
 
 	if (likely(sw_desc->flags & EDMA_SW_DESC_FLAG_LAST))
 		dev_kfree_skb_any(skb);
@@ -936,6 +949,7 @@ static struct edma_sw_desc *edma_get_tx_buffer(struct edma_common_info *edma_cin
 					       struct edma_tx_desc *tpd, int queue_id)
 {
 	struct edma_tx_desc_ring *etdr = edma_cinfo->tpd_ring[queue_id];
+
 	return &etdr->sw_desc[tpd - (struct edma_tx_desc *)etdr->hw_desc];
 }
 
@@ -943,7 +957,7 @@ static struct edma_sw_desc *edma_get_tx_buffer(struct edma_common_info *edma_cin
  *	Return a TPD descriptor for transfer
  */
 static struct edma_tx_desc *edma_get_next_tpd(struct edma_common_info *edma_cinfo,
-					     int queue_id)
+					      int queue_id)
 {
 	struct edma_tx_desc_ring *etdr = edma_cinfo->tpd_ring[queue_id];
 	u16 sw_next_to_fill = etdr->sw_next_to_fill;
@@ -992,7 +1006,7 @@ static inline int edma_tx_queue_get(struct edma_adapter *adapter,
  *	update the producer index for the ring transmitted
  */
 static void edma_tx_update_hw_idx(struct edma_common_info *edma_cinfo,
-			         struct sk_buff *skb, int queue_id)
+				  struct sk_buff *skb, int queue_id)
 {
 	struct edma_tx_desc_ring *etdr = edma_cinfo->tpd_ring[queue_id];
 	u32 tpd_idx_data;
@@ -1010,7 +1024,7 @@ static void edma_tx_update_hw_idx(struct edma_common_info *edma_cinfo,
  *	Function to retrieve tx resources in case of error
  */
 static void edma_rollback_tx(struct edma_adapter *adapter,
-			    struct edma_tx_desc *start_tpd, int queue_id)
+			     struct edma_tx_desc *start_tpd, int queue_id)
 {
 	struct edma_tx_desc_ring *etdr = adapter->edma_cinfo->tpd_ring[queue_id];
 	struct edma_sw_desc *sw_desc;
@@ -1038,20 +1052,19 @@ static void edma_rollback_tx(struct edma_adapter *adapter,
  * gets mapped
  */
 static int edma_tx_map_and_fill(struct edma_common_info *edma_cinfo,
-			       struct edma_adapter *adapter, struct sk_buff *skb, int queue_id,
-			       unsigned int flags_transmit, u16 from_cpu, u16 dp_bitmap,
-		 	       bool packet_is_rstp, int nr_frags)
+				struct edma_adapter *adapter,
+				struct sk_buff *skb, int queue_id,
+				unsigned int flags_transmit,
+				u16 from_cpu, u16 dp_bitmap,
+				bool packet_is_rstp, int nr_frags)
 {
 	struct edma_sw_desc *sw_desc = NULL;
 	struct platform_device *pdev = edma_cinfo->pdev;
 	struct edma_tx_desc *tpd, *start_tpd = NULL;
 	struct sk_buff *iter_skb;
-	int i = 0;
+	int i;
 	u32 word1 = 0, word3 = 0, lso_word1 = 0, svlan_tag = 0;
 	u16 buf_len, lso_desc_len = 0;
-
-	/* It should either be a nr_frags skb or fraglist skb but not both */
-	BUG_ON(nr_frags && skb_has_frag_list(skb));
 
 	if (skb_is_gso(skb)) {
 		/* TODO: What additional checks need to be performed here */
@@ -1073,7 +1086,7 @@ static int edma_tx_map_and_fill(struct edma_common_info *edma_cinfo,
 	} else if (flags_transmit & EDMA_HW_CHECKSUM) {
 			u8 css, cso;
 			cso = skb_checksum_start_offset(skb);
-			css = cso  + skb->csum_offset;
+			css = cso + skb->csum_offset;
 
 			word1 |= (EDMA_TPD_CUSTOM_CSUM_EN);
 			word1 |= (cso >> 1) << EDMA_TPD_HDR_SHIFT;
@@ -1186,7 +1199,9 @@ static int edma_tx_map_and_fill(struct edma_common_info *edma_cinfo,
 		tpd->word3 = word3;
 	}
 
-	/* Walk through all paged fragments */
+	i = 0;
+
+	/* Walk through paged frags for head skb */
 	while (nr_frags--) {
 		skb_frag_t *frag = &skb_shinfo(skb)->frags[i];
 		buf_len = skb_frag_size(frag);
@@ -1227,6 +1242,32 @@ static int edma_tx_map_and_fill(struct edma_common_info *edma_cinfo,
 		tpd->word1 = word1 | lso_word1;
 		tpd->word3 = word3;
 		sw_desc->flags |= EDMA_SW_DESC_FLAG_SKB_FRAGLIST;
+
+		i = 0;
+
+		nr_frags = skb_shinfo(iter_skb)->nr_frags;
+
+		/* Walk through paged frags for this fraglist skb */
+		while (nr_frags--) {
+			skb_frag_t *frag = &skb_shinfo(iter_skb)->frags[i];
+			buf_len = skb_frag_size(frag);
+			tpd = edma_get_next_tpd(edma_cinfo, queue_id);
+			sw_desc = edma_get_tx_buffer(edma_cinfo, tpd, queue_id);
+			sw_desc->length = buf_len;
+			sw_desc->flags |= EDMA_SW_DESC_FLAG_SKB_FRAG;
+
+			sw_desc->dma = skb_frag_dma_map(&pdev->dev, frag,
+					0, buf_len, DMA_TO_DEVICE);
+			if (dma_mapping_error(NULL, sw_desc->dma))
+				goto dma_error;
+
+			tpd->addr = cpu_to_le32(sw_desc->dma);
+			tpd->len  = cpu_to_le16(buf_len);
+			tpd->svlan_tag = svlan_tag;
+			tpd->word1 = word1 | lso_word1;
+			tpd->word3 = word3;
+			i++;
+		}
 	}
 
 	tpd->word1 |= 1 << EDMA_TPD_EOP_SHIFT;
@@ -1301,25 +1342,28 @@ struct net_device_stats *edma_get_stats(struct net_device *netdev)
  *	Main api to be called by the core for packet transmission
  */
 netdev_tx_t edma_xmit(struct sk_buff *skb,
-		     struct net_device *net_dev)
+		      struct net_device *net_dev)
 {
 	struct edma_adapter *adapter = netdev_priv(net_dev);
 	struct edma_common_info *edma_cinfo = adapter->edma_cinfo;
 	struct edma_tx_desc_ring *etdr;
-	u16 from_cpu, dp_bitmap, txq_id;
-	int ret, nr_frags = 0, num_tpds_needed = 1, queue_id;
+	u16 from_cpu = 0, dp_bitmap = 0, txq_id;
+	int ret, nr_frags_first, num_tpds_needed = 1, queue_id = 0;
 	unsigned int flags_transmit = 0;
 	bool packet_is_rstp = false;
 	struct netdev_queue *nq = NULL;
 
-	if (skb_shinfo(skb)->nr_frags) {
-		nr_frags = skb_shinfo(skb)->nr_frags;
-		num_tpds_needed += nr_frags;
-	} else if (skb_has_frag_list(skb)) {
+	nr_frags_first = skb_shinfo(skb)->nr_frags;
+	num_tpds_needed += nr_frags_first;
+
+	if (skb_has_frag_list(skb)) {
 		struct sk_buff *iter_skb;
 
-		skb_walk_frags(skb, iter_skb)
-			num_tpds_needed++;
+		/* Walk through fraglist skbs making a note of nr_frags */
+		skb_walk_frags(skb, iter_skb) {
+			/* One TPD for skb->data and more for nr_frags */
+			num_tpds_needed += (1 + skb_shinfo(iter_skb)->nr_frags);
+		}
 	}
 
 	if (num_tpds_needed > EDMA_MAX_SKB_FRAGS) {
@@ -1380,7 +1424,8 @@ netdev_tx_t edma_xmit(struct sk_buff *skb,
 
 	/* Map and fill descriptor for Tx */
 	ret = edma_tx_map_and_fill(edma_cinfo, adapter, skb, queue_id,
-		flags_transmit, from_cpu, dp_bitmap, packet_is_rstp, nr_frags);
+		flags_transmit, from_cpu, dp_bitmap,
+		packet_is_rstp, nr_frags_first);
 	if (ret) {
 		dev_kfree_skb_any(skb);
 		adapter->stats.tx_errors++;
@@ -1443,7 +1488,7 @@ void edma_flow_may_expire(unsigned long data)
  *	Called by core to to steer the flow to CPU
  */
 int edma_rx_flow_steer(struct net_device *dev, const struct sk_buff *skb,
-	   	      u16 rxq, u32 flow_id)
+		       u16 rxq, u32 flow_id)
 {
 	struct flow_keys keys;
 	struct edma_rfs_filter_node *filter_node;
@@ -1533,7 +1578,7 @@ no_protocol_err:
  *	Add RFS filter callback
  */
 int edma_register_rfs_filter(struct net_device *netdev,
-			    set_rfs_filter_callback_t set_filter)
+			     set_rfs_filter_callback_t set_filter)
 {
 	struct edma_adapter *adapter = netdev_priv(netdev);
 
@@ -1665,7 +1710,7 @@ void edma_free_queues(struct edma_common_info *edma_cinfo)
  */
 void edma_free_rx_resources(struct edma_common_info *edma_cinfo)
 {
-        struct edma_rfd_desc_ring *erdr;
+	struct edma_rfd_desc_ring *erdr;
 	struct edma_sw_desc *sw_desc;
 	struct platform_device *pdev = edma_cinfo->pdev;
 	int i, j, k;

@@ -457,81 +457,81 @@ static int edma_queue_to_virtual_queue_map(struct ctl_table *table, int write,
 
 static struct ctl_table edma_table[] = {
 	{
-		.procname       = "default_lan_tag",
-		.data           = &edma_default_ltag,
-		.maxlen         = sizeof(int),
-		.mode           = 0644,
-		.proc_handler   = edma_change_default_lan_vlan
+		.procname	= "default_lan_tag",
+		.data		= &edma_default_ltag,
+		.maxlen		= sizeof(int),
+		.mode		= 0644,
+		.proc_handler	= edma_change_default_lan_vlan
 	},
 	{
-		.procname       = "default_wan_tag",
-		.data           = &edma_default_wtag,
-		.maxlen         = sizeof(int),
-		.mode           = 0644,
-		.proc_handler   = edma_change_default_wan_vlan
+		.procname	= "default_wan_tag",
+		.data		= &edma_default_wtag,
+		.maxlen		= sizeof(int),
+		.mode		= 0644,
+		.proc_handler	= edma_change_default_wan_vlan
 	},
 	{
-		.procname       = "weight_assigned_to_queues",
-		.data           = &edma_weight_assigned_to_q,
-		.maxlen         = sizeof(int),
-		.mode           = 0644,
-		.proc_handler   = edma_weight_assigned_to_queues
+		.procname	= "weight_assigned_to_queues",
+		.data		= &edma_weight_assigned_to_q,
+		.maxlen		= sizeof(int),
+		.mode		= 0644,
+		.proc_handler	= edma_weight_assigned_to_queues
 	},
 	{
-		.procname       = "queue_to_virtual_queue_map",
-		.data           = &edma_queue_to_virtual_q,
-		.maxlen         = sizeof(int),
-		.mode           = 0644,
-		.proc_handler   = edma_queue_to_virtual_queue_map
+		.procname	= "queue_to_virtual_queue_map",
+		.data		= &edma_queue_to_virtual_q,
+		.maxlen		= sizeof(int),
+		.mode		= 0644,
+		.proc_handler	= edma_queue_to_virtual_queue_map
 	},
 	{
-		.procname       = "enable_stp_rstp",
-		.data           = &edma_enable_rstp,
-		.maxlen         = sizeof(int),
-		.mode           = 0644,
-		.proc_handler   = edma_enable_stp_rstp
+		.procname	= "enable_stp_rstp",
+		.data		= &edma_enable_rstp,
+		.maxlen		= sizeof(int),
+		.mode		= 0644,
+		.proc_handler	= edma_enable_stp_rstp
 	},
 	{
-		.procname       = "athr_hdr_eth_type",
-		.data           = &edma_athr_hdr_eth_type,
-		.maxlen         = sizeof(int),
-		.mode           = 0644,
-		.proc_handler   = edma_ath_hdr_eth_type
+		.procname	= "athr_hdr_eth_type",
+		.data		= &edma_athr_hdr_eth_type,
+		.maxlen		= sizeof(int),
+		.mode		= 0644,
+		.proc_handler	= edma_ath_hdr_eth_type
 	},
 	{
-		.procname       = "default_group1_vlan_tag",
-		.data           = &edma_default_group1_vtag,
-		.maxlen         = sizeof(int),
-		.mode           = 0644,
-		.proc_handler   = edma_change_group1_vtag
+		.procname	= "default_group1_vlan_tag",
+		.data		= &edma_default_group1_vtag,
+		.maxlen		= sizeof(int),
+		.mode		= 0644,
+		.proc_handler	= edma_change_group1_vtag
 	},
 	{
-		.procname       = "default_group2_vlan_tag",
-		.data           = &edma_default_group2_vtag,
-		.maxlen         = sizeof(int),
-		.mode           = 0644,
-		.proc_handler   = edma_change_group2_vtag
+		.procname	= "default_group2_vlan_tag",
+		.data		= &edma_default_group2_vtag,
+		.maxlen		= sizeof(int),
+		.mode		= 0644,
+		.proc_handler	= edma_change_group2_vtag
 	},
 	{
-		.procname       = "default_group3_vlan_tag",
-		.data           = &edma_default_group3_vtag,
-		.maxlen         = sizeof(int),
-		.mode           = 0644,
-		.proc_handler   = edma_change_group3_vtag
+		.procname	= "default_group3_vlan_tag",
+		.data		= &edma_default_group3_vtag,
+		.maxlen		= sizeof(int),
+		.mode		= 0644,
+		.proc_handler	= edma_change_group3_vtag
 	},
 	{
-		.procname       = "default_group4_vlan_tag",
-		.data           = &edma_default_group4_vtag,
-		.maxlen         = sizeof(int),
-		.mode           = 0644,
-		.proc_handler   = edma_change_group4_vtag
+		.procname	= "default_group4_vlan_tag",
+		.data		= &edma_default_group4_vtag,
+		.maxlen		= sizeof(int),
+		.mode		= 0644,
+		.proc_handler	= edma_change_group4_vtag
 	},
 	{
-		.procname       = "default_group5_vlan_tag",
-		.data           = &edma_default_group5_vtag,
-		.maxlen         = sizeof(int),
-		.mode           = 0644,
-		.proc_handler   = edma_change_group5_vtag
+		.procname	= "default_group5_vlan_tag",
+		.data		= &edma_default_group5_vtag,
+		.maxlen		= sizeof(int),
+		.mode		= 0644,
+		.proc_handler	= edma_change_group5_vtag
 	},
 	{
 		.procname       = "edma_rss_idt_value",
@@ -554,10 +554,10 @@ static struct ctl_table edma_table[] = {
  *	Describe the operations supported by registered netdevices
  *
  * static const struct net_device_ops edma_axi_netdev_ops = {
- *	.ndo_open               = edma_open,
- *	.ndo_stop               = edma_close,
- *	.ndo_start_xmit         = edma_xmit_frame,
- *	.ndo_set_mac_address    = edma_set_mac_addr,
+ *	.ndo_open		= edma_open,
+ *	.ndo_stop		= edma_close,
+ *	.ndo_start_xmit		= edma_xmit_frame,
+ *	.ndo_set_mac_address	= edma_set_mac_addr,
  * }
  */
 static const struct net_device_ops edma_axi_netdev_ops = {
@@ -566,11 +566,11 @@ static const struct net_device_ops edma_axi_netdev_ops = {
 	.ndo_start_xmit         = edma_xmit,
 	.ndo_set_mac_address    = edma_set_mac_addr,
 #ifdef CONFIG_RFS_ACCEL
-	.ndo_rx_flow_steer      = edma_rx_flow_steer,
+	.ndo_rx_flow_steer	= edma_rx_flow_steer,
 	.ndo_register_rfs_filter = edma_register_rfs_filter,
 	.ndo_get_default_vlan_tag = edma_get_default_vlan_tag,
 #endif
-	.ndo_get_stats          = edma_get_stats,
+	.ndo_get_stats		= edma_get_stats,
 	.ndo_change_mtu		= edma_change_mtu,
 };
 
@@ -832,19 +832,19 @@ static int edma_axi_probe(struct platform_device *pdev)
 		adapter[i]->edma_cinfo = edma_cinfo;
 		edma_netdev[i]->netdev_ops = &edma_axi_netdev_ops;
 		edma_netdev[i]->features = NETIF_F_HW_CSUM | NETIF_F_RXCSUM
-				      | NETIF_F_HW_VLAN_CTAG_TX
-				      | NETIF_F_HW_VLAN_CTAG_RX | NETIF_F_SG |
-				      NETIF_F_TSO | NETIF_F_TSO6 | NETIF_F_GRO;
+				| NETIF_F_HW_VLAN_CTAG_TX
+				| NETIF_F_HW_VLAN_CTAG_RX | NETIF_F_SG |
+				NETIF_F_TSO | NETIF_F_TSO6 | NETIF_F_GRO;
 		edma_netdev[i]->hw_features = NETIF_F_HW_CSUM | NETIF_F_RXCSUM |
 				NETIF_F_HW_VLAN_CTAG_RX
 				| NETIF_F_SG | NETIF_F_TSO | NETIF_F_TSO6 |
 				NETIF_F_GRO;
 		edma_netdev[i]->vlan_features = NETIF_F_HW_CSUM | NETIF_F_SG |
-					   NETIF_F_TSO | NETIF_F_TSO6 |
-					   NETIF_F_GRO;
+					NETIF_F_TSO | NETIF_F_TSO6 |
+					NETIF_F_GRO;
 		edma_netdev[i]->wanted_features = NETIF_F_HW_CSUM | NETIF_F_SG |
-					     NETIF_F_TSO | NETIF_F_TSO6 |
-					     NETIF_F_GRO;
+					NETIF_F_TSO | NETIF_F_TSO6 |
+					NETIF_F_GRO;
 
 #ifdef CONFIG_RFS_ACCEL
 		edma_netdev[i]->features |=  NETIF_F_RXHASH | NETIF_F_NTUPLE;
@@ -1139,7 +1139,7 @@ err_ioremap:
 			free_netdev(edma_netdev[i]);
 	}
 err_cinfo:
-	vfree(edma_cinfo);
+	kfree(edma_cinfo);
 err_alloc:
 	return err;
 }
@@ -1192,7 +1192,7 @@ static int edma_axi_remove(struct platform_device *pdev)
 	for (i = 0; i < edma_cinfo->num_gmac; i++)
 		free_netdev(edma_netdev[i]);
 
-	vfree(edma_cinfo);
+	kfree(edma_cinfo);
 
 	return 0;
 }
@@ -1205,15 +1205,14 @@ MODULE_DEVICE_TABLE(of, edma_of_mtable);
 
 static struct platform_driver edma_axi_driver = {
 	.driver = {
-		.name    = edma_axi_driver_name,
+		.name	= edma_axi_driver_name,
 		.of_match_table = edma_of_mtable,
 	},
-	.probe    = edma_axi_probe,
-	.remove   = edma_axi_remove,
+	.probe	= edma_axi_probe,
+	.remove	= edma_axi_remove,
 };
 
 module_platform_driver(edma_axi_driver);
 
-MODULE_AUTHOR("Qualcomm Atheros Inc");
 MODULE_DESCRIPTION("QCA ESS EDMA driver");
-MODULE_LICENSE("GPL");
+MODULE_LICENSE("Dual BSD/GPL");

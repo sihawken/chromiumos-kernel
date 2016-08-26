@@ -350,7 +350,7 @@ struct edma_tx_desc_ring {
 
 /* receive free descriptor (rfd) ring */
 struct edma_rfd_desc_ring {
-	void *hw_desc; /* descriptor ring virtual address */
+	struct edma_rx_free_desc *hw_desc; /* descriptor ring virtual address */
 	struct edma_sw_desc *sw_desc; /* buffer associated with ring */
 	u16 size; /* bytes allocated to sw_desc */
 	u16 count; /* number of descriptors in the ring */
