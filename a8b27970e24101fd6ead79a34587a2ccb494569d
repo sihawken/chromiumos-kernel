@@ -349,6 +349,24 @@
       "revId": "a8b27970e24101fd6ead79a34587a2ccb494569d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c54afe97_11aff677",
+        "filename": "drivers/gpu/drm/rockchip/cdn-dp-reg.c",
+        "patchSetId": 33
+      },
+      "lineNbr": 529,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2016-08-26T03:24:37Z",
+      "side": 1,
+      "message": "What specifically is hard? Definitely all the dpcd/aux ch helpers can be used...",
+      "parentUuid": "c54afe97_103ff4b5",
+      "revId": "a8b27970e24101fd6ead79a34587a2ccb494569d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
