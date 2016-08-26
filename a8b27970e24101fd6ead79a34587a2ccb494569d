@@ -367,6 +367,24 @@
       "revId": "a8b27970e24101fd6ead79a34587a2ccb494569d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c54afe97_e353a1e5",
+        "filename": "drivers/gpu/drm/rockchip/cdn-dp-reg.c",
+        "patchSetId": 33
+      },
+      "lineNbr": 529,
+      "author": {
+        "id": 1114394
+      },
+      "writtenOn": "2016-08-26T16:52:25Z",
+      "side": 1,
+      "message": "Are we talking about: drm_dp_dpcd_read_link_status. If so, I think we should not use it. This API return the status of 4 lanes, to make driver can adjust the output. But at this cdn_dp_get_training_status, we just want to get the training result: what the rate, how many lanes.\nFor cdn-dp, the whole training is done by firmware. We just only need told firmware to start training, and wait the result. So I think the DP helper for training is not helpful.",
+      "parentUuid": "c54afe97_11aff677",
+      "revId": "a8b27970e24101fd6ead79a34587a2ccb494569d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
