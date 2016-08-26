@@ -139,6 +139,30 @@
       "revId": "c1d9e1cecfcbd5612a2ceb5affc4c1e2bddcee04",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c54afe97_63d951f1",
+        "filename": "drivers/net/wireless-4.2/ath/ath10k/htt_tx.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1124994
+      },
+      "writtenOn": "2016-08-26T16:02:47Z",
+      "side": 1,
+      "message": "ok got it. It could have been much simplified if the 4 vif AC  queues and per station queues were allocated separately. \n arsta-\u003etxq_stats.q \u003d q + txq-\u003eac  -\u003e stores the last AC queue . correct ? why do we need this ? what kind of info will it give us when we print ? is it the last active AC queue for the station ?",
+      "parentUuid": "65d2321a_4140b2f7",
+      "range": {
+        "startLine": 80,
+        "startChar": 0,
+        "endLine": 88,
+        "endChar": 2
+      },
+      "revId": "c1d9e1cecfcbd5612a2ceb5affc4c1e2bddcee04",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
