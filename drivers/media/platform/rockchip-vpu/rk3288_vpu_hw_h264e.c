@@ -712,6 +712,16 @@ static const s32 h264_context_init[H264E_CABAC_IDC_NUM][460][2] = {
 	}
 };
 
+static void swap_endianess(u64 *buf, u32 size)
+{
+	u32 i = 0;
+
+	while (i < size / 8) {
+		buf[i] = cpu_to_be64(buf[i]);
+		i++;
+	}
+}
+
 #define CLIP3(v, min, max)  ((v) < (min) ? (min) : ((v) > (max) ? (max) : (v)))
 
 static void rk3288_vpu_h264e_init_cabac_table(struct rockchip_vpu_ctx *ctx)
@@ -750,6 +760,7 @@ static void rk3288_vpu_h264e_init_cabac_table(struct rockchip_vpu_ctx *ctx)
 				}
 			}
 		}
+		swap_endianess((u64 *)table, 52 * 2 * 464);
 	}
 }
 
