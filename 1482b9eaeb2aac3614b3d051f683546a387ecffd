@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "05d6d636_6be4c1d3",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2016-08-29T16:01:30Z",
+      "side": 1,
+      "message": "Needs WIP: or FROMLIST: or CHROMIUM: tag.",
+      "revId": "1482b9eaeb2aac3614b3d051f683546a387ecffd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "05d6d636_eb20d105",
+        "filename": "drivers/usb/host/xhci-plat.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 238,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2016-08-29T16:01:30Z",
+      "side": 1,
+      "message": "This ignores returned errors.",
+      "revId": "1482b9eaeb2aac3614b3d051f683546a387ecffd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "05d6d636_cb251514",
+        "filename": "drivers/usb/host/xhci-plat.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 248,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2016-08-29T16:01:30Z",
+      "side": 1,
+      "message": "Errors are ignored.",
+      "revId": "1482b9eaeb2aac3614b3d051f683546a387ecffd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
