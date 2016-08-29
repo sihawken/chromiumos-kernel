@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "05d6d636_3d6e10c2",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_vop.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1495,
+      "author": {
+        "id": 1161469
+      },
+      "writtenOn": "2016-08-29T18:40:52Z",
+      "side": 1,
+      "message": "Where is the VOP_CTRL_SUPPORT macro defined?",
+      "revId": "a7ef4d5510cb64a15101ac0d96350e67121fc70f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
