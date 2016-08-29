@@ -236,6 +236,10 @@ struct iwl_dbg_cfg {
 	IWL_DBG_CFG_NODEF(u32, dbg_mon_buff_end_addr_reg_addr_b_step)
 	IWL_DBG_CFG_NODEF(u32, dbg_mon_wr_ptr_addr_b_step)
 #endif /* CPTCFG_IWLWIFI_DEVICE_TESTMODE */
+<<<<<<< HEAD   (742da6 CHROMIUM: arm64: dts: rockchip: Bump up 1.416 GHz little vol)
+=======
+	IWL_DBG_CFG_BIN(hw_address)
+>>>>>>> BRANCH (d0f3cf CHROMIUM: iwl7000: add new 8265 series PCI IDs)
 	IWL_DBG_CFG_STR(fw_dbg_conf)
 	IWL_DBG_CFG_NODEF(u8, wakelock_mode)
 	IWL_DBG_CFG_NODEF(u32, d0i3_debug)

@@ -749,7 +749,11 @@ enum iwl_plat_pm_mode {
 /* Max time to wait for trans to become idle/non-idle on d0i3
  * enter/exit (in msecs).
  */
+<<<<<<< HEAD   (742da6 CHROMIUM: arm64: dts: rockchip: Bump up 1.416 GHz little vol)
 #define IWL_TRANS_IDLE_TIMEOUT 2000
+=======
+#define IWL_TRANS_IDLE_TIMEOUT (CPTCFG_IWL_TIMEOUT_FACTOR * 2000)
+>>>>>>> BRANCH (d0f3cf CHROMIUM: iwl7000: add new 8265 series PCI IDs)
 
 /**
  * struct iwl_trans - transport common data
