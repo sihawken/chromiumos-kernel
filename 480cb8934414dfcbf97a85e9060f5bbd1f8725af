@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "25059ac3_37f8b8ad",
+        "filename": "drivers/devfreq/rk3399_dmc.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 202,
+      "author": {
+        "id": 1001880
+      },
+      "writtenOn": "2016-08-29T20:46:52Z",
+      "side": 1,
+      "message": "To make this irq driven, change this to 0, register an irq handler for ddrmon, and schedule work that calls update_devfreq from the irq.",
+      "revId": "480cb8934414dfcbf97a85e9060f5bbd1f8725af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
