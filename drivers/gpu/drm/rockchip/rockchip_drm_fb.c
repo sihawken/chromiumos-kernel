@@ -239,6 +239,18 @@ static void wait_for_fences(struct drm_device *dev,
 	}
 }
 
+static void rockchip_drm_atomic_cleanup_work(struct work_struct *work)
+{
+	struct rockchip_atomic_state *rk_state = container_of(work,
+				struct rockchip_atomic_state, commit_work);
+	struct drm_atomic_state *state = &rk_state->base;
+	struct drm_device *dev = state->dev;
+
+	drm_atomic_helper_cleanup_planes(dev, state);
+
+	drm_atomic_state_free(state);
+}
+
 static void
 rockchip_atomic_commit_complete(struct rockchip_atomic_state *rk_state)
 {
@@ -270,9 +282,8 @@ rockchip_atomic_commit_complete(struct rockchip_atomic_state *rk_state)
 
 	drm_atomic_helper_wait_for_vblanks(dev, state);
 
-	drm_atomic_helper_cleanup_planes(dev, state);
-
-	drm_atomic_state_free(state);
+	INIT_WORK(&rk_state->commit_work, rockchip_drm_atomic_cleanup_work);
+	schedule_work(&rk_state->commit_work);
 }
 
 static void rockchip_drm_atomic_work(struct work_struct *work)
