@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "a51a6a55_63c54239",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1120711
+      },
+      "writtenOn": "2016-08-30T01:14:22Z",
+      "side": 1,
+      "message": "Thanks， I\u0027ll fix it",
+      "parentUuid": "05d6d636_6be4c1d3",
+      "revId": "1482b9eaeb2aac3614b3d051f683546a387ecffd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "05d6d636_eb20d105",
         "filename": "drivers/usb/host/xhci-plat.c",
         "patchSetId": 1
@@ -36,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "a51a6a55_83f23e9a",
+        "filename": "drivers/usb/host/xhci-plat.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 238,
+      "author": {
+        "id": 1120711
+      },
+      "writtenOn": "2016-08-30T01:14:22Z",
+      "side": 1,
+      "message": "Oh, yes, I\u0027ll add return ret",
+      "parentUuid": "05d6d636_eb20d105",
+      "revId": "1482b9eaeb2aac3614b3d051f683546a387ecffd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "05d6d636_cb251514",
         "filename": "drivers/usb/host/xhci-plat.c",
         "patchSetId": 1
@@ -47,6 +83,24 @@
       "writtenOn": "2016-08-29T16:01:30Z",
       "side": 1,
       "message": "Errors are ignored.",
+      "revId": "1482b9eaeb2aac3614b3d051f683546a387ecffd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a51a6a55_a3f73a89",
+        "filename": "drivers/usb/host/xhci-plat.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 248,
+      "author": {
+        "id": 1120711
+      },
+      "writtenOn": "2016-08-30T01:14:22Z",
+      "side": 1,
+      "message": "Oh, yes, I\u0027ll add return ret",
+      "parentUuid": "05d6d636_cb251514",
       "revId": "1482b9eaeb2aac3614b3d051f683546a387ecffd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
