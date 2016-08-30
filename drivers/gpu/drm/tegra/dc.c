@@ -788,9 +788,13 @@ static int tegra_dc_page_flip(struct drm_crtc *crtc, struct drm_framebuffer *fb,
 {
 	struct tegra_dc *dc = to_tegra_dc(crtc);
 	struct drm_device *drm = crtc->dev;
+	unsigned long flags;
 
-	if (dc->event)
+	spin_lock_irqsave(&drm->event_lock, flags);
+	if (dc->event) {
+		spin_unlock_irqrestore(&drm->event_lock, flags);
 		return -EBUSY;
+	}
 
 	if (event) {
 		event->pipe = dc->pipe;
@@ -801,6 +805,7 @@ static int tegra_dc_page_flip(struct drm_crtc *crtc, struct drm_framebuffer *fb,
 	tegra_dc_set_base(dc, 0, 0, fb);
 	crtc->fb = fb;
 
+	spin_unlock_irqrestore(&drm->event_lock, flags);
 	return 0;
 }
 
