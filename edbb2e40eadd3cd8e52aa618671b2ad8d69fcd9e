@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a5934ad9_2a769fe3",
+        "filename": "arch/arm64/boot/dts/rockchip/rk3399-gru-gru.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 198,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2016-08-30T17:36:53Z",
+      "side": 1,
+      "message": "Isn\u0027t this an active low signal? So IRQ_TYPE_LEVEL_LOW?",
+      "range": {
+        "startLine": 198,
+        "startChar": 18,
+        "endLine": 198,
+        "endChar": 37
+      },
+      "revId": "edbb2e40eadd3cd8e52aa618671b2ad8d69fcd9e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a5934ad9_ca861bc4",
+        "filename": "arch/arm64/boot/dts/rockchip/rk3399-gru-gru.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 206,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2016-08-30T17:36:53Z",
+      "side": 1,
+      "message": "This is called fp_int_l on the schematic.",
+      "range": {
+        "startLine": 206,
+        "startChar": 2,
+        "endLine": 206,
+        "endChar": 16
+      },
+      "revId": "edbb2e40eadd3cd8e52aa618671b2ad8d69fcd9e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a5934ad9_caaffb29",
+        "filename": "arch/arm64/boot/dts/rockchip/rk3399-gru-gru.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 208,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2016-08-30T17:36:53Z",
+      "side": 1,
+      "message": "I\u0027m actually not 100% sure how to determine this one, but I don\u0027t see any external pulls, and given this is an active-low signal, I\u0027d expect to see pcfg_pull_up.",
+      "range": {
+        "startLine": 208,
+        "startChar": 7,
+        "endLine": 208,
+        "endChar": 21
+      },
+      "revId": "edbb2e40eadd3cd8e52aa618671b2ad8d69fcd9e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
