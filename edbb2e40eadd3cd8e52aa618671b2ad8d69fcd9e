@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "31908109_5fbfeb81",
+        "filename": "arch/arm64/boot/dts/rockchip/rk3399-gru-gru.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2016-08-30T20:18:49Z",
+      "side": 1,
+      "message": "We are lowering it to 5 in a subsequent CL as 2050 chip only supports 1 to 5 range.",
+      "parentUuid": "716599f4_69c58531",
+      "revId": "edbb2e40eadd3cd8e52aa618671b2ad8d69fcd9e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a5934ad9_2a769fe3",
         "filename": "arch/arm64/boot/dts/rockchip/rk3399-gru-gru.dtsi",
         "patchSetId": 1
@@ -30,6 +48,30 @@
       "writtenOn": "2016-08-30T17:36:53Z",
       "side": 1,
       "message": "Isn\u0027t this an active low signal? So IRQ_TYPE_LEVEL_LOW?",
+      "range": {
+        "startLine": 198,
+        "startChar": 18,
+        "endLine": 198,
+        "endChar": 37
+      },
+      "revId": "edbb2e40eadd3cd8e52aa618671b2ad8d69fcd9e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "31908109_7fc42f05",
+        "filename": "arch/arm64/boot/dts/rockchip/rk3399-gru-gru.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 198,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2016-08-30T20:18:49Z",
+      "side": 1,
+      "message": "No, it is high.",
+      "parentUuid": "a5934ad9_2a769fe3",
       "range": {
         "startLine": 198,
         "startChar": 18,
@@ -100,6 +142,30 @@
       "side": 1,
       "message": "Assuming you trust David and Catherine\u0027s master \"RK3399 pinmux and settings\" spreadsheet, it suggests software pullup on this pin.",
       "parentUuid": "a5934ad9_caaffb29",
+      "range": {
+        "startLine": 208,
+        "startChar": 7,
+        "endLine": 208,
+        "endChar": 21
+      },
+      "revId": "edbb2e40eadd3cd8e52aa618671b2ad8d69fcd9e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "31908109_3fcea725",
+        "filename": "arch/arm64/boot/dts/rockchip/rk3399-gru-gru.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 208,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2016-08-30T20:18:49Z",
+      "side": 1,
+      "message": "Per the bug: \"FP sensor module IRQ is active high instead of active low, so SOC GPIO for FP_INT_L ( SoC GPIO1_A0 ) need to change from active L to active high, and the internal pull for that GPIO will need to use Pull down.\"",
+      "parentUuid": "a5934ad9_95f994e1",
       "range": {
         "startLine": 208,
         "startChar": 7,
