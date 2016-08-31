@@ -48,6 +48,30 @@
     },
     {
       "key": {
+        "uuid": "f16a69fa_b5ac40a8",
+        "filename": "drivers/regulator/pwm-regulator.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 238,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2016-08-31T04:44:48Z",
+      "side": 1,
+      "message": "I think this is OK.  The first is a percent and the second is a rate that\u0027s not expected to be big (10000 is a very fast ramp).\n\nAdded a check at probe time.",
+      "parentUuid": "f16a69fa_7511085d",
+      "range": {
+        "startLine": 237,
+        "startChar": 0,
+        "endLine": 238,
+        "endChar": 54
+      },
+      "revId": "51c92799f554973b31044d32961be43822532e6d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f16a69fa_b59d60bb",
         "filename": "drivers/regulator/pwm-regulator.c",
         "patchSetId": 2
@@ -59,6 +83,30 @@
       "writtenOn": "2016-08-31T00:28:09Z",
       "side": 1,
       "message": "DIV_ROUND_UP()?",
+      "range": {
+        "startLine": 257,
+        "startChar": 10,
+        "endLine": 257,
+        "endChar": 45
+      },
+      "revId": "51c92799f554973b31044d32961be43822532e6d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f16a69fa_d5b3bc03",
+        "filename": "drivers/regulator/pwm-regulator.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 257,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2016-08-31T04:44:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f16a69fa_b59d60bb",
       "range": {
         "startLine": 257,
         "startChar": 10,
@@ -94,6 +142,30 @@
     },
     {
       "key": {
+        "uuid": "f16a69fa_bb89cf5c",
+        "filename": "drivers/regulator/pwm-regulator.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 261,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2016-08-31T04:44:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f16a69fa_55168c56",
+      "range": {
+        "startLine": 259,
+        "startChar": 0,
+        "endLine": 261,
+        "endChar": 46
+      },
+      "revId": "51c92799f554973b31044d32961be43822532e6d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f16a69fa_557b2c82",
         "filename": "drivers/regulator/pwm-regulator.c",
         "patchSetId": 2
@@ -117,6 +189,30 @@
     },
     {
       "key": {
+        "uuid": "f16a69fa_d58a9c1b",
+        "filename": "drivers/regulator/pwm-regulator.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 270,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2016-08-31T04:44:48Z",
+      "side": 1,
+      "message": "I don\u0027t think so.  I\u0027m a little hesitant to introduce a wrapper here like I did in \u003chttps://chromium-review.googlesource.com/#/c/374482/1/drivers/regulator/pwm-regulator.c\u003e (see pwr_regulator_delay_us) unless we really think it\u0027s needed...\n\nThat could be a future optimization?",
+      "parentUuid": "f16a69fa_557b2c82",
+      "range": {
+        "startLine": 270,
+        "startChar": 2,
+        "endLine": 270,
+        "endChar": 55
+      },
+      "revId": "51c92799f554973b31044d32961be43822532e6d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f16a69fa_155414c6",
         "filename": "drivers/regulator/pwm-regulator.c",
         "patchSetId": 2
@@ -128,6 +224,30 @@
       "writtenOn": "2016-08-31T00:28:09Z",
       "side": 1,
       "message": "In addition to the signedness checking I mentioned above, should we range-check this for [0,100]?",
+      "range": {
+        "startLine": 405,
+        "startChar": 1,
+        "endLine": 406,
+        "endChar": 32
+      },
+      "revId": "51c92799f554973b31044d32961be43822532e6d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f16a69fa_38778532",
+        "filename": "drivers/regulator/pwm-regulator.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 406,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2016-08-31T04:44:48Z",
+      "side": 1,
+      "message": "Sure.",
+      "parentUuid": "f16a69fa_155414c6",
       "range": {
         "startLine": 405,
         "startChar": 1,
