@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f16a69fa_d83811dc",
+        "filename": "arch/arm64/boot/dts/rockchip/rk3399-gru-gru.dtsi",
+        "patchSetId": 3
+      },
+      "lineNbr": 198,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2016-08-31T01:25:39Z",
+      "side": 1,
+      "message": "Wait, now it became rising edge? Why?",
+      "range": {
+        "startLine": 198,
+        "startChar": 18,
+        "endLine": 198,
+        "endChar": 38
+      },
+      "revId": "8a2b862b4d4e58de426f166ff379e17c93b1125c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f16a69fa_f83b4dd5",
+        "filename": "arch/arm64/boot/dts/rockchip/rk3399-gru-gru.dtsi",
+        "patchSetId": 3
+      },
+      "lineNbr": 200,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2016-08-31T01:25:39Z",
+      "side": 1,
+      "message": "Nit: seems like it\u0027d make sense to add this in CL:377682, along with the other regulator. Or just squash all 3 of these.",
+      "range": {
+        "startLine": 200,
+        "startChar": 2,
+        "endLine": 200,
+        "endChar": 27
+      },
+      "revId": "8a2b862b4d4e58de426f166ff379e17c93b1125c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
