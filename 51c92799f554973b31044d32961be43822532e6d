@@ -1,0 +1,142 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f16a69fa_55d7ac41",
+        "filename": "Documentation/devicetree/bindings/regulator/pwm-regulator.txt",
+        "patchSetId": 2
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2016-08-31T00:28:09Z",
+      "side": 1,
+      "message": "A comma after this phrase, would help, reading comprehension.",
+      "range": {
+        "startLine": 42,
+        "startChar": 21,
+        "endLine": 42,
+        "endChar": 33
+      },
+      "revId": "51c92799f554973b31044d32961be43822532e6d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f16a69fa_7511085d",
+        "filename": "drivers/regulator/pwm-regulator.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 238,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2016-08-31T00:28:09Z",
+      "side": 1,
+      "message": "It\u0027s nice to do the arithmetic with signed integers, but this means we aren\u0027t safely handling provided values larger than (1 \u003c\u003c 31).",
+      "range": {
+        "startLine": 237,
+        "startChar": 0,
+        "endLine": 238,
+        "endChar": 54
+      },
+      "revId": "51c92799f554973b31044d32961be43822532e6d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f16a69fa_b59d60bb",
+        "filename": "drivers/regulator/pwm-regulator.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 257,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2016-08-31T00:28:09Z",
+      "side": 1,
+      "message": "DIV_ROUND_UP()?",
+      "range": {
+        "startLine": 257,
+        "startChar": 10,
+        "endLine": 257,
+        "endChar": 45
+      },
+      "revId": "51c92799f554973b31044d32961be43822532e6d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f16a69fa_55168c56",
+        "filename": "drivers/regulator/pwm-regulator.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 261,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2016-08-31T00:28:09Z",
+      "side": 1,
+      "message": "Obviously you\u0027ll want to drop this.",
+      "range": {
+        "startLine": 259,
+        "startChar": 0,
+        "endLine": 261,
+        "endChar": 46
+      },
+      "revId": "51c92799f554973b31044d32961be43822532e6d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f16a69fa_557b2c82",
+        "filename": "drivers/regulator/pwm-regulator.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 270,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2016-08-31T00:28:09Z",
+      "side": 1,
+      "message": "Does this ever get small enough that usleep doesn\u0027t make sense, and we\u0027d rather udelay? I see that \u0027delay\u0027 will get smaller and smaller, but AFAICT we\u0027re not approaching anywhere near zero, since the minimum voltage is well above zero. So maybe we\u0027re fine.\n\nI guess the same would apply to the ramp delays and settle up time too...",
+      "range": {
+        "startLine": 270,
+        "startChar": 2,
+        "endLine": 270,
+        "endChar": 55
+      },
+      "revId": "51c92799f554973b31044d32961be43822532e6d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f16a69fa_155414c6",
+        "filename": "drivers/regulator/pwm-regulator.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 406,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2016-08-31T00:28:09Z",
+      "side": 1,
+      "message": "In addition to the signedness checking I mentioned above, should we range-check this for [0,100]?",
+      "range": {
+        "startLine": 405,
+        "startChar": 1,
+        "endLine": 406,
+        "endChar": 32
+      },
+      "revId": "51c92799f554973b31044d32961be43822532e6d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
