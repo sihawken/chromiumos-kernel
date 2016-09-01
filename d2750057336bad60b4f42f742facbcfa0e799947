@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "f1d7c939_a742f6ed",
+        "filename": "drivers/usb/host/xhci-plat.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 239,
+      "author": {
+        "id": 1120711
+      },
+      "writtenOn": "2016-09-01T08:04:00Z",
+      "side": 1,
+      "message": "Yes, I\u0027ll fix it next patch",
+      "parentUuid": "a5934ad9_a459083c",
+      "revId": "d2750057336bad60b4f42f742facbcfa0e799947",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a5934ad9_c45e1421",
         "filename": "drivers/usb/host/xhci-plat.c",
         "patchSetId": 2
@@ -30,6 +48,24 @@
       "writtenOn": "2016-08-30T08:05:58Z",
       "side": 1,
       "message": "\"return xhci_resume(xhci, 0);\" seems sufficient, without extra variable.",
+      "revId": "d2750057336bad60b4f42f742facbcfa0e799947",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f1d7c939_87381a8e",
+        "filename": "drivers/usb/host/xhci-plat.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 250,
+      "author": {
+        "id": 1120711
+      },
+      "writtenOn": "2016-09-01T08:04:00Z",
+      "side": 1,
+      "message": "Yes, I\u0027ll fix it next patch",
+      "parentUuid": "a5934ad9_c45e1421",
       "revId": "d2750057336bad60b4f42f742facbcfa0e799947",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
