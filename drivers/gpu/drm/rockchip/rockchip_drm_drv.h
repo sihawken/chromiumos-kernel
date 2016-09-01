@@ -71,6 +71,7 @@ struct rockchip_drm_private {
 
 	struct mutex commit_mutex;
 	struct workqueue_struct *commit_wq;
+	bool modeset_pending;
 	struct iommu_domain *domain;
 	struct drm_mm mm;
 

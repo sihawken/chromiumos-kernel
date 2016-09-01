@@ -252,12 +252,17 @@ static void rockchip_drm_atomic_cleanup_work(struct work_struct *work)
 }
 
 static void
-rockchip_atomic_commit_complete(struct rockchip_atomic_state *rk_state)
+rockchip_atomic_commit_complete(struct rockchip_atomic_state *rk_state,
+				bool nonblock)
 {
 	struct drm_atomic_state *state = &rk_state->base;
 	struct drm_device *dev = state->dev;
+	struct rockchip_drm_private *private = dev->dev_private;
 
 	wait_for_fences(dev, state);
+
+	if (nonblock)
+		mutex_lock(&private->commit_mutex);
 
 	/*
 	 * Rockchip crtc support runtime PM, can't update display planes
@@ -280,6 +285,9 @@ rockchip_atomic_commit_complete(struct rockchip_atomic_state *rk_state)
 
 	drm_atomic_helper_commit_planes(dev, state, true);
 
+	if (nonblock)
+		mutex_unlock(&private->commit_mutex);
+
 	drm_atomic_helper_wait_for_vblanks(dev, state);
 
 	INIT_WORK(&rk_state->commit_work, rockchip_drm_atomic_cleanup_work);
@@ -291,7 +299,7 @@ static void rockchip_drm_atomic_work(struct work_struct *work)
 	struct rockchip_atomic_state *rk_state = container_of(work,
 				struct rockchip_atomic_state, commit_work);
 
-	rockchip_atomic_commit_complete(rk_state);
+	rockchip_atomic_commit_complete(rk_state, true);
 }
 
 int rockchip_drm_atomic_commit(struct drm_device *dev,
@@ -300,7 +308,10 @@ int rockchip_drm_atomic_commit(struct drm_device *dev,
 {
 	struct rockchip_drm_private *private = dev->dev_private;
 	struct rockchip_atomic_state *rk_state = to_rockchip_state(state);
+	struct drm_crtc_state *crtc_state;
+	struct drm_crtc *crtc;
 	int ret;
+	int i;
 
 	ret = drm_atomic_helper_prepare_planes(dev, state);
 	if (ret)
@@ -308,7 +319,23 @@ int rockchip_drm_atomic_commit(struct drm_device *dev,
 
 	/* serialize outstanding nonblocking commits */
 	mutex_lock(&private->commit_mutex);
-	flush_workqueue(private->commit_wq);
+
+	if (!state->legacy_cursor_update || private->modeset_pending)
+		flush_workqueue(private->commit_wq);
+
+	private->modeset_pending = false;
+	for_each_crtc_in_state(state, crtc, crtc_state, i) {
+		if (drm_atomic_crtc_needs_modeset(crtc_state))
+			private->modeset_pending = true;
+		/*
+		 * FIXME: HACK to avoid sending the event of the commit being
+		 * overtaken. Save the event of active state with the NULL in
+		 * our unused state. It will be restored after the cursor
+		 * commit completes.
+		 */
+		if (state->legacy_cursor_update)
+			swap(crtc->state->event, crtc_state->event);
+	}
 
 	drm_atomic_helper_swap_state(dev, state);
 
@@ -316,7 +343,17 @@ int rockchip_drm_atomic_commit(struct drm_device *dev,
 		INIT_WORK(&rk_state->commit_work, rockchip_drm_atomic_work);
 		queue_work(private->commit_wq, &rk_state->commit_work);
 	} else {
-		rockchip_atomic_commit_complete(rk_state);
+		rockchip_atomic_commit_complete(rk_state, false);
+	}
+
+	for_each_crtc_in_state(state, crtc, crtc_state, i) {
+		/*
+		 * FIXME: HACK to avoid sending the event of the commit being
+		 * overtaken. Restore the event, so that the right commit can
+		 * submit it for being signalled by right vblank IRQ.
+		 */
+		if (state->legacy_cursor_update)
+			swap(crtc->state->event, crtc_state->event);
 	}
 
 	mutex_unlock(&private->commit_mutex);
