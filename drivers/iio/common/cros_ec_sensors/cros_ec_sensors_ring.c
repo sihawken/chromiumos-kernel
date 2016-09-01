@@ -150,7 +150,7 @@ bool cros_ec_ring_process_event(const struct cros_ec_fifo_info *fifo_info,
 	/* Regular sample */
 	out->sensor_id = in->sensor_num;
 	out->timestamp = *current_timestamp;
-	out->flag = 0;
+	out->flag = in->flags;
 	for (axis = X; axis < MAX_AXIS; axis++)
 		out->vector[axis] = in->data[axis];
 	return true;
