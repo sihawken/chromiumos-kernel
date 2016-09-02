@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "917dad55_a89f1f64",
+        "filename": "drivers/usb/host/xhci-plat.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 241,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2016-09-02T01:17:38Z",
+      "side": 1,
+      "message": "Is this really what you want? For runtime suspend, I think we always want to wake (e.g., on plug/unplug), so maybe this should be \u00271\u0027.",
+      "range": {
+        "startLine": 241,
+        "startChar": 27,
+        "endLine": 241,
+        "endChar": 49
+      },
+      "revId": "d85d9727d04aaecc758e4fca6ebc2a7fbeaa45fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "917dad55_480e93eb",
+        "filename": "drivers/usb/host/xhci-plat.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 241,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2016-09-02T01:17:38Z",
+      "side": 1,
+      "message": "Will this possibly get double-called? i.e., can you get runtime suspended, and then system suspended, which will call xhci_suspend() again? Or I guess at the moment, xhci_plat_suspend() does make sure to grab a reference before suspending. So I guess that\u0027s OK?",
+      "range": {
+        "startLine": 241,
+        "startChar": 8,
+        "endLine": 241,
+        "endChar": 20
+      },
+      "revId": "d85d9727d04aaecc758e4fca6ebc2a7fbeaa45fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "917dad55_48877345",
+        "filename": "drivers/usb/host/xhci-plat.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 267,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2016-09-02T01:17:38Z",
+      "side": 1,
+      "message": "We never handled this...",
+      "range": {
+        "startLine": 265,
+        "startChar": 56,
+        "endLine": 267,
+        "endChar": 36
+      },
+      "revId": "d85d9727d04aaecc758e4fca6ebc2a7fbeaa45fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
