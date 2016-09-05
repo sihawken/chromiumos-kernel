@@ -48,6 +48,54 @@
     },
     {
       "key": {
+        "uuid": "9685a3ca_65d90077",
+        "filename": "drivers/usb/host/xhci-plat.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 241,
+      "author": {
+        "id": 1120711
+      },
+      "writtenOn": "2016-09-05T15:09:29Z",
+      "side": 1,
+      "message": "For the time being, I test the patch set on Kevin-rev6 board,\nbut the XHCI can\u0027t work normally, so I check the double-called problem on our RK3399-EVB board, and test result shows that xhci_suspend doesn\u0027t get double-called, here is the xhci suspend process while system enter suspend:\n1. PM: suspend entry\n2. xhci_plat_runtime_resume\n3. xhci_plat_suspend\n4. xhci_suspend",
+      "parentUuid": "917dad55_480e93eb",
+      "range": {
+        "startLine": 241,
+        "startChar": 8,
+        "endLine": 241,
+        "endChar": 20
+      },
+      "revId": "d85d9727d04aaecc758e4fca6ebc2a7fbeaa45fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9685a3ca_25fa18d7",
+        "filename": "drivers/usb/host/xhci-plat.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 241,
+      "author": {
+        "id": 1120711
+      },
+      "writtenOn": "2016-09-05T15:09:29Z",
+      "side": 1,
+      "message": "OK，it should be “1”， thanks.",
+      "parentUuid": "917dad55_a89f1f64",
+      "range": {
+        "startLine": 241,
+        "startChar": 27,
+        "endLine": 241,
+        "endChar": 49
+      },
+      "revId": "d85d9727d04aaecc758e4fca6ebc2a7fbeaa45fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "917dad55_48877345",
         "filename": "drivers/usb/host/xhci-plat.c",
         "patchSetId": 3
@@ -59,6 +107,30 @@
       "writtenOn": "2016-09-02T01:17:38Z",
       "side": 1,
       "message": "We never handled this...",
+      "range": {
+        "startLine": 265,
+        "startChar": 56,
+        "endLine": 267,
+        "endChar": 36
+      },
+      "revId": "d85d9727d04aaecc758e4fca6ebc2a7fbeaa45fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9685a3ca_85de845e",
+        "filename": "drivers/usb/host/xhci-plat.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 267,
+      "author": {
+        "id": 1120711
+      },
+      "writtenOn": "2016-09-05T15:09:29Z",
+      "side": 1,
+      "message": "Does it means that we can add xhci_suspend(xhci, 1) in runtime suspend?",
+      "parentUuid": "917dad55_48877345",
       "range": {
         "startLine": 265,
         "startChar": 56,
