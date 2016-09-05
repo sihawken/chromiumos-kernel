@@ -482,25 +482,6 @@
 
 	/* END REGULATORS */
 
-	cdn-dp-sound {
-		compatible = "simple-audio-card";
-		simple-audio-card,name = "rockchip,cdn-dp";
-		simple-audio-card,widgets = "Headphone", "Out Jack",
-					    "Line", "In Jack";
-		status = "okay";
-
-		simple-audio-card,dai-link@0 {
-			format = "spdif";
-			cpu {
-				sound-dai = <&spdif>;
-			};
-
-			codec {
-				sound-dai = <&cdn_dp 1>;
-			};
-		};
-	};
-
 	firmware {
 		chromeos {
 			pinctrl-names = "default";
@@ -540,8 +521,8 @@
 
 	sound {
 		compatible = "rockchip,rk3399-gru-sound";
-		rockchip,cpu = <&i2s0>;
-		rockchip,codec = <&max98357a &headsetcodec &codec>;
+		rockchip,cpu = <&i2s0 &spdif>;
+		rockchip,codec = <&max98357a &headsetcodec &codec &cdn_dp 1>;
 	};
 };
 
