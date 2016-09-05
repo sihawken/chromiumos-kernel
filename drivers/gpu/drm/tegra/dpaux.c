@@ -522,10 +522,9 @@ static int tegra_dpaux_probe(struct platform_device *pdev)
 		return err;
 
 	/* enable and clear all interrupts */
-	value = DPAUX_INTR_AUX_DONE | DPAUX_INTR_IRQ_EVENT |
-		DPAUX_INTR_UNPLUG_EVENT | DPAUX_INTR_PLUG_EVENT;
+	value = DPAUX_INTR_AUX_DONE | DPAUX_INTR_IRQ_EVENT;
 	tegra_dpaux_writel(dpaux, value, DPAUX_INTR_EN_AUX);
-	tegra_dpaux_writel(dpaux, value, DPAUX_INTR_AUX);
+	tegra_dpaux_writel(dpaux, 0xffffffff, DPAUX_INTR_AUX);
 
 	mutex_lock(&dpaux_lock);
 	list_add_tail(&dpaux->list, &dpaux_list);
@@ -690,8 +689,7 @@ int tegra_dpaux_enable(struct tegra_dpaux *dpaux)
 	udelay(10);
 
 	/* enable and clear all interrupts */
-	value = DPAUX_INTR_AUX_DONE | DPAUX_INTR_IRQ_EVENT |
-		DPAUX_INTR_UNPLUG_EVENT | DPAUX_INTR_PLUG_EVENT;
+	value = DPAUX_INTR_AUX_DONE | DPAUX_INTR_IRQ_EVENT;
 	tegra_dpaux_writel(dpaux, value, DPAUX_INTR_EN_AUX);
 	tegra_dpaux_writel(dpaux, value, DPAUX_INTR_AUX);
 
@@ -718,10 +716,8 @@ int tegra_dpaux_disable(struct tegra_dpaux *dpaux)
 		return 0;
 
 	/* disable and clear all interrupts */
-	value = DPAUX_INTR_AUX_DONE | DPAUX_INTR_IRQ_EVENT |
-		DPAUX_INTR_UNPLUG_EVENT | DPAUX_INTR_PLUG_EVENT;
 	tegra_dpaux_writel(dpaux, 0, DPAUX_INTR_EN_AUX);
-	tegra_dpaux_writel(dpaux, value, DPAUX_INTR_AUX);
+	tegra_dpaux_writel(dpaux, 0xffffffff, DPAUX_INTR_AUX);
 
 	value = tegra_dpaux_readl(dpaux, DPAUX_HYBRID_SPARE);
 	value |= DPAUX_HYBRID_SPARE_PAD_POWER_DOWN;
