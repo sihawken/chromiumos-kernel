@@ -17,8 +17,8 @@
 #include <linux/of_device.h>
 #include <linux/of_irq.h>
 #include <linux/platform_device.h>
+#include <linux/soc/mediatek/mtk-cmdq.h>
 
-#include "mtk_drm_crtc.h"
 #include "mtk_drm_ddp_comp.h"
 
 #define DISP_REG_RDMA_INT_ENABLE		0x0000
@@ -42,78 +42,34 @@
 /**
  * struct mtk_disp_rdma - DISP_RDMA driver structure
  * @ddp_comp - structure containing type enum and hardware resources
- * @crtc - associated crtc to report irq events to
  */
 struct mtk_disp_rdma {
 	struct mtk_ddp_comp		ddp_comp;
-	struct drm_crtc			*crtc;
 };
 
-static irqreturn_t mtk_disp_rdma_irq_handler(int irq, void *dev_id)
+static void mtk_rdma_start(struct mtk_ddp_comp *comp, struct cmdq_pkt *handle)
 {
-	struct mtk_disp_rdma *priv = dev_id;
-	struct mtk_ddp_comp *rdma = &priv->ddp_comp;
-
-	/* Clear frame completion interrupt */
-	writel(0x0, rdma->regs + DISP_REG_RDMA_INT_STATUS);
-
-	if (!priv->crtc)
-		return IRQ_NONE;
-
-	mtk_crtc_ddp_irq(priv->crtc, rdma);
-
-	return IRQ_HANDLED;
+	cmdq_pkt_write_mask(handle, RDMA_ENGINE_EN, comp->cmdq_base,
+			    DISP_REG_RDMA_GLOBAL_CON, RDMA_ENGINE_EN);
 }
 
-static void rdma_update_bits(struct mtk_ddp_comp *comp, unsigned int reg,
-			     unsigned int mask, unsigned int val)
+static void mtk_rdma_stop(struct mtk_ddp_comp *comp, struct cmdq_pkt *handle)
 {
-	unsigned int tmp = readl(comp->regs + reg);
-
-	tmp = (tmp & ~mask) | (val & mask);
-	writel(tmp, comp->regs + reg);
-}
-
-static void mtk_rdma_enable_vblank(struct mtk_ddp_comp *comp,
-				   struct drm_crtc *crtc)
-{
-	struct mtk_disp_rdma *priv = container_of(comp, struct mtk_disp_rdma,
-						  ddp_comp);
-
-	priv->crtc = crtc;
-	rdma_update_bits(comp, DISP_REG_RDMA_INT_ENABLE, RDMA_FRAME_END_INT,
-			 RDMA_FRAME_END_INT);
-}
-
-static void mtk_rdma_disable_vblank(struct mtk_ddp_comp *comp)
-{
-	struct mtk_disp_rdma *priv = container_of(comp, struct mtk_disp_rdma,
-						  ddp_comp);
-
-	priv->crtc = NULL;
-	rdma_update_bits(comp, DISP_REG_RDMA_INT_ENABLE, RDMA_FRAME_END_INT, 0);
-}
-
-static void mtk_rdma_start(struct mtk_ddp_comp *comp)
-{
-	rdma_update_bits(comp, DISP_REG_RDMA_GLOBAL_CON, RDMA_ENGINE_EN,
-			 RDMA_ENGINE_EN);
-}
-
-static void mtk_rdma_stop(struct mtk_ddp_comp *comp)
-{
-	rdma_update_bits(comp, DISP_REG_RDMA_GLOBAL_CON, RDMA_ENGINE_EN, 0);
+	cmdq_pkt_write_mask(handle, 0, comp->cmdq_base,
+			    DISP_REG_RDMA_GLOBAL_CON, RDMA_ENGINE_EN);
 }
 
 static void mtk_rdma_config(struct mtk_ddp_comp *comp, unsigned width,
 			    unsigned height, unsigned int vrefresh,
-			    unsigned int bpc)
+			    unsigned int bpc, struct cmdq_pkt *handle)
 {
 	unsigned int threshold;
 	unsigned int reg;
 
-	rdma_update_bits(comp, DISP_REG_RDMA_SIZE_CON_0, 0xfff, width);
-	rdma_update_bits(comp, DISP_REG_RDMA_SIZE_CON_1, 0xfffff, height);
+	cmdq_pkt_write_mask(handle, width, comp->cmdq_base,
+			    DISP_REG_RDMA_SIZE_CON_0, 0x1fff);
+	cmdq_pkt_write_mask(handle, height, comp->cmdq_base,
+			    DISP_REG_RDMA_SIZE_CON_1, 0xfffff);
 
 	/*
 	 * Enable FIFO underflow since DSI and DPI can't be blocked.
@@ -125,15 +81,13 @@ static void mtk_rdma_config(struct mtk_ddp_comp *comp, unsigned width,
 	reg = RDMA_FIFO_UNDERFLOW_EN |
 	      RDMA_FIFO_PSEUDO_SIZE(SZ_8K) |
 	      RDMA_OUTPUT_VALID_FIFO_THRESHOLD(threshold);
-	writel(reg, comp->regs + DISP_REG_RDMA_FIFO_CON);
+	cmdq_pkt_write(handle, reg, comp->cmdq_base, DISP_REG_RDMA_FIFO_CON);
 }
 
 static const struct mtk_ddp_comp_funcs mtk_disp_rdma_funcs = {
 	.config = mtk_rdma_config,
 	.start = mtk_rdma_start,
 	.stop = mtk_rdma_stop,
-	.enable_vblank = mtk_rdma_enable_vblank,
-	.disable_vblank = mtk_rdma_disable_vblank,
 };
 
 static int mtk_disp_rdma_bind(struct device *dev, struct device *master,
@@ -194,17 +148,6 @@ static int mtk_disp_rdma_probe(struct platform_device *pdev)
 				&mtk_disp_rdma_funcs);
 	if (ret) {
 		dev_err(dev, "Failed to initialize component: %d\n", ret);
-		return ret;
-	}
-
-	/* Disable and clear pending interrupts */
-	writel(0x0, priv->ddp_comp.regs + DISP_REG_RDMA_INT_ENABLE);
-	writel(0x0, priv->ddp_comp.regs + DISP_REG_RDMA_INT_STATUS);
-
-	ret = devm_request_irq(dev, irq, mtk_disp_rdma_irq_handler,
-			       IRQF_TRIGGER_NONE, dev_name(dev), priv);
-	if (ret < 0) {
-		dev_err(dev, "Failed to request irq %d: %d\n", irq, ret);
 		return ret;
 	}
 

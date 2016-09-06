@@ -30,58 +30,13 @@ static const u32 formats[] = {
 	DRM_FORMAT_RGB565,
 };
 
-static void mtk_plane_reset(struct drm_plane *plane)
-{
-	struct mtk_plane_state *state;
-
-	if (plane->state) {
-		__drm_atomic_helper_plane_destroy_state(plane, plane->state);
-
-		state = to_mtk_plane_state(plane->state);
-		memset(state, 0, sizeof(*state));
-	} else {
-		state = kzalloc(sizeof(*state), GFP_KERNEL);
-		if (!state)
-			return;
-		plane->state = &state->base;
-	}
-
-	state->base.plane = plane;
-	state->pending.format = DRM_FORMAT_RGB565;
-}
-
-static struct drm_plane_state *mtk_plane_duplicate_state(struct drm_plane *plane)
-{
-	struct mtk_plane_state *old_state = to_mtk_plane_state(plane->state);
-	struct mtk_plane_state *state;
-
-	state = kzalloc(sizeof(*state), GFP_KERNEL);
-	if (!state)
-		return NULL;
-
-	__drm_atomic_helper_plane_duplicate_state(plane, &state->base);
-
-	WARN_ON(state->base.plane != plane);
-
-	state->pending = old_state->pending;
-
-	return &state->base;
-}
-
-static void mtk_drm_plane_destroy_state(struct drm_plane *plane,
-					struct drm_plane_state *state)
-{
-	__drm_atomic_helper_plane_destroy_state(plane, state);
-	kfree(to_mtk_plane_state(state));
-}
-
 static const struct drm_plane_funcs mtk_plane_funcs = {
 	.update_plane = drm_atomic_helper_update_plane,
 	.disable_plane = drm_atomic_helper_disable_plane,
 	.destroy = drm_plane_cleanup,
-	.reset = mtk_plane_reset,
-	.atomic_duplicate_state = mtk_plane_duplicate_state,
-	.atomic_destroy_state = mtk_drm_plane_destroy_state,
+	.reset = drm_atomic_helper_plane_reset,
+	.atomic_duplicate_state = drm_atomic_helper_plane_duplicate_state,
+	.atomic_destroy_state = drm_atomic_helper_plane_destroy_state,
 };
 
 static int mtk_plane_atomic_check(struct drm_plane *plane,
@@ -118,13 +73,13 @@ static int mtk_plane_atomic_check(struct drm_plane *plane,
 static void mtk_plane_atomic_update(struct drm_plane *plane,
 				    struct drm_plane_state *old_state)
 {
-	struct mtk_plane_state *state = to_mtk_plane_state(plane->state);
 	struct drm_crtc *crtc = plane->state->crtc;
 	struct drm_framebuffer *fb = plane->state->fb;
 	struct drm_gem_object *gem;
 	struct mtk_drm_gem_obj *mtk_gem;
 	unsigned int pitch, format;
 	dma_addr_t addr;
+	struct mtk_plane_pending_state pending;
 
 	if (!crtc || WARN_ON(!fb))
 		return;
@@ -138,26 +93,27 @@ static void mtk_plane_atomic_update(struct drm_plane *plane,
 	addr += (plane->state->src.x1 >> 16) * drm_format_plane_cpp(format, 0);
 	addr += (plane->state->src.y1 >> 16) * pitch;
 
-	state->pending.enable = true;
-	state->pending.pitch = pitch;
-	state->pending.format = format;
-	state->pending.addr = addr;
-	state->pending.x = plane->state->dst.x1;
-	state->pending.y = plane->state->dst.y1;
-	state->pending.width = drm_rect_width(&plane->state->dst);
-	state->pending.height = drm_rect_height(&plane->state->dst);
-	wmb(); /* Make sure the above parameters are set before update */
-	state->pending.dirty = true;
+	pending.enable = true;
+	pending.pitch = pitch;
+	pending.format = format;
+	pending.addr = addr;
+	pending.x = plane->state->dst.x1;
+	pending.y = plane->state->dst.y1;
+	pending.width = drm_rect_width(&plane->state->dst);
+	pending.height = drm_rect_height(&plane->state->dst);
+
+	mtk_drm_crtc_plane_update(crtc, plane, &pending);
 }
 
 static void mtk_plane_atomic_disable(struct drm_plane *plane,
 				     struct drm_plane_state *old_state)
 {
-	struct mtk_plane_state *state = to_mtk_plane_state(plane->state);
+	struct mtk_plane_pending_state pending;
 
-	state->pending.enable = false;
-	wmb(); /* Make sure the above parameter is set before update */
-	state->pending.dirty = true;
+	pending.enable = false;
+
+	/* Fetch CRTC from old plane state when disabling. */
+	mtk_drm_crtc_plane_update(old_state->crtc, plane, &pending);
 }
 
 static const struct drm_plane_helper_funcs mtk_plane_helper_funcs = {
