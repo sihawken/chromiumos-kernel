@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "762d8fd5_d2ea9afe",
+        "filename": "drivers/gpu/drm/i915/intel_display.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 2733,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2016-09-06T23:01:17Z",
+      "side": 1,
+      "message": "you need to fix all the instances of the problem...",
+      "revId": "ab14f268e94989d7d78d028ae6a03d6c5e14536f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
