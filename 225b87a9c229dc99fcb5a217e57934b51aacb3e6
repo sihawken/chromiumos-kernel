@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "762d8fd5_d2957a8f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2016-09-06T22:59:50Z",
+      "side": 1,
+      "message": "CHROMIUM? WIP?\n\nCan we sent this to the list?",
+      "revId": "225b87a9c229dc99fcb5a217e57934b51aacb3e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "762d8fd5_32f056f8",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2016-09-06T22:59:50Z",
+      "side": 1,
+      "message": "TEST\u003dRun com.drawelements.deqp.gles2 on kevin",
+      "revId": "225b87a9c229dc99fcb5a217e57934b51aacb3e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
