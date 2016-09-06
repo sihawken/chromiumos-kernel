@@ -207,9 +207,10 @@ static inline phys_addr_t rk_pte_page_address(u32 pte)
 	return (phys_addr_t)pte & RK_PTE_PAGE_ADDRESS_MASK;
 }
 
-static inline bool rk_pte_is_page_valid(u32 pte)
+static inline bool rk_pte_is_page_valid(struct iommu_domain *domain, u32 pte)
 {
-	return pte & RK_PTE_PAGE_VALID;
+	return (pte & RK_PTE_PAGE_VALID) &&
+		(domain && !iommu_is_void(domain, rk_pte_page_address(pte)));
 }
 
 /* TODO: set cache flags per prot IOMMU_CACHE */
@@ -529,7 +530,8 @@ static void rk_iommu_disable_clocks(struct rk_iommu *iommu)
 		clk_disable(iommu->clocks[i]);
 }
 
-static void log_iova(struct rk_iommu *iommu, int index, dma_addr_t iova)
+static void log_iova(struct rk_iommu *iommu, int index, dma_addr_t iova,
+		     bool is_write)
 {
 	void __iomem *base = iommu->bases[index];
 	u32 dte_index, pte_index, page_offset;
@@ -561,54 +563,63 @@ static void log_iova(struct rk_iommu *iommu, int index, dma_addr_t iova)
 	pte_addr = phys_to_virt(pte_addr_phys);
 	pte = *pte_addr;
 
-	if (!rk_pte_is_page_valid(pte))
+	if (!rk_pte_is_page_valid(iommu->domain, pte))
 		goto print_it;
 
 	page_addr_phys = rk_pte_page_address(pte) + page_offset;
 	page_flags = pte & RK_PTE_PAGE_FLAGS_MASK;
 
+	/* Avoid log spew for switching between different void page types. */
+	if (iommu->domain && iommu_is_void(iommu->domain, page_addr_phys))
+		return;
+
 print_it:
+	dev_err(iommu->dev, "Page fault at %pad of type %s\n",
+		&iova, is_write ? "write" : "read");
 	dev_err(iommu->dev, "iova = %pad: dte_index: %#03x pte_index: %#03x page_offset: %#03x\n",
 		&iova, dte_index, pte_index, page_offset);
 	dev_err(iommu->dev, "mmu_dte_addr: %pa dte@%pa: %#08x valid: %u pte@%pa: %#08x valid: %u page@%pa flags: %#03x\n",
 		&mmu_dte_addr_phys, &dte_addr_phys, dte,
 		rk_dte_is_pt_valid(dte), &pte_addr_phys, pte,
-		rk_pte_is_page_valid(pte), &page_addr_phys, page_flags);
+		rk_pte_is_page_valid(iommu->domain, pte), &page_addr_phys,
+		page_flags);
 }
 
 static void rk_iommu_irq_handle_one(struct rk_iommu *iommu, int i,
 				    u32 int_status)
 {
 	dma_addr_t iova;
+	u32 status;
 
 	iova = rk_iommu_read(iommu->bases[i], RK_MMU_PAGE_FAULT_ADDR);
+	status = rk_iommu_read(iommu->bases[i], RK_MMU_STATUS);
+	rk_iommu_write(iommu->bases[i], RK_MMU_INT_CLEAR, int_status);
 
 	if (int_status & RK_MMU_IRQ_PAGE_FAULT) {
-		u32 status;
-		int flags;
+		bool is_write = status & RK_MMU_STATUS_PAGE_FAULT_IS_WRITE;
+		int flags = is_write ? IOMMU_FAULT_WRITE : IOMMU_FAULT_READ;
+		int ret;
 
-		status = rk_iommu_read(iommu->bases[i], RK_MMU_STATUS);
-		flags = (status & RK_MMU_STATUS_PAGE_FAULT_IS_WRITE) ?
-				IOMMU_FAULT_WRITE : IOMMU_FAULT_READ;
-
-		dev_err(iommu->dev, "Page fault at %pad of type %s\n",
-			&iova,
-			(flags == IOMMU_FAULT_WRITE) ? "write" : "read");
-
-		log_iova(iommu, i, iova);
+		log_iova(iommu, i, iova, is_write);
 
 		/*
 		 * Report page fault to any installed handlers.
-		 * Ignore the return code, though, since we always zap cache
-		 * and clear the page fault anyway.
+		 * If there is no installed handler or the handler returns
+		 * an error, ask the IOMMU framework to map a void page to
+		 * capture further faults and prevents the system from
+		 * a fault storm.
 		 */
-		if (iommu->domain)
-			report_iommu_fault(iommu->domain, iommu->dev, iova,
-					   flags);
-		else
+		if (iommu->domain) {
+			ret = report_iommu_fault(iommu->domain, iommu->dev,
+						 iova, flags);
+			if (ret)
+				iommu_map_void(iommu->domain, iova, is_write);
+		} else {
+			rk_iommu_base_command(iommu->bases[i],
+					      RK_MMU_CMD_ZAP_CACHE);
 			dev_err(iommu->dev, "Page fault while iommu not attached to domain?\n");
+		}
 
-		rk_iommu_base_command(iommu->bases[i], RK_MMU_CMD_ZAP_CACHE);
 		rk_iommu_base_command(iommu->bases[i],
 				      RK_MMU_CMD_PAGE_FAULT_DONE);
 	}
@@ -620,7 +631,6 @@ static void rk_iommu_irq_handle_one(struct rk_iommu *iommu, int i,
 		dev_err(iommu->dev, "unexpected int_status: %#08x\n",
 			int_status);
 
-	rk_iommu_write(iommu->bases[i], RK_MMU_INT_CLEAR, int_status);
 }
 
 static irqreturn_t rk_iommu_irq(int irq, void *dev_id)
@@ -664,7 +674,7 @@ static phys_addr_t rk_iommu_iova_to_phys(struct iommu_domain *domain,
 	pt_phys = rk_dte_pt_address(dte);
 	page_table = (u32 *)phys_to_virt(pt_phys);
 	pte = page_table[rk_iova_pte_index(iova)];
-	if (!rk_pte_is_page_valid(pte))
+	if (!rk_pte_is_page_valid(domain, pte))
 		goto out;
 
 	phys = rk_pte_page_address(pte) + rk_iova_page_offset(iova);
@@ -759,7 +769,7 @@ static size_t rk_iommu_unmap_iova(struct rk_iommu_domain *rk_domain,
 
 	for (pte_count = 0; pte_count < pte_total; pte_count++) {
 		u32 pte = pte_addr[pte_count];
-		if (!rk_pte_is_page_valid(pte))
+		if (!rk_pte_is_page_valid(&rk_domain->domain, pte))
 			break;
 
 		pte_addr[pte_count] = rk_mk_pte_invalid(pte);
@@ -783,7 +793,7 @@ static int rk_iommu_map_iova(struct rk_iommu_domain *rk_domain, u32 *pte_addr,
 	for (pte_count = 0; pte_count < pte_total; pte_count++) {
 		u32 pte = pte_addr[pte_count];
 
-		if (rk_pte_is_page_valid(pte))
+		if (rk_pte_is_page_valid(&rk_domain->domain, pte))
 			goto unwind;
 
 		pte_addr[pte_count] = rk_mk_pte(paddr, prot);
@@ -1276,6 +1286,7 @@ static const struct iommu_ops rk_iommu_ops = {
 
 static int rk_iommu_power_on(struct rk_iommu *iommu)
 {
+	unsigned long flags;
 	int ret = 0;
 
 	mutex_lock(&iommu->pm_mutex);
@@ -1283,9 +1294,9 @@ static int rk_iommu_power_on(struct rk_iommu *iommu)
 	if (iommu->domain)
 		ret = rk_iommu_startup(iommu);
 
-	spin_lock(&iommu->pm_lock);
+	spin_lock_irqsave(&iommu->pm_lock, flags);
 	iommu->is_powered = true;
-	spin_unlock(&iommu->pm_lock);
+	spin_unlock_irqrestore(&iommu->pm_lock, flags);
 
 	mutex_unlock(&iommu->pm_mutex);
 
@@ -1294,11 +1305,13 @@ static int rk_iommu_power_on(struct rk_iommu *iommu)
 
 static void rk_iommu_power_off(struct rk_iommu *iommu)
 {
+	unsigned long flags;
+
 	mutex_lock(&iommu->pm_mutex);
 
-	spin_lock(&iommu->pm_lock);
+	spin_lock_irqsave(&iommu->pm_lock, flags);
 	iommu->is_powered = false;
-	spin_unlock(&iommu->pm_lock);
+	spin_unlock_irqrestore(&iommu->pm_lock, flags);
 
 	if (iommu->domain)
 		rk_iommu_shutdown(iommu);
