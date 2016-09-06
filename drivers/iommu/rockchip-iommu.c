@@ -576,12 +576,57 @@ print_it:
 		rk_pte_is_page_valid(pte), &page_addr_phys, page_flags);
 }
 
+static void rk_iommu_irq_handle_one(struct rk_iommu *iommu, int i,
+				    u32 int_status)
+{
+	dma_addr_t iova;
+
+	iova = rk_iommu_read(iommu->bases[i], RK_MMU_PAGE_FAULT_ADDR);
+
+	if (int_status & RK_MMU_IRQ_PAGE_FAULT) {
+		u32 status;
+		int flags;
+
+		status = rk_iommu_read(iommu->bases[i], RK_MMU_STATUS);
+		flags = (status & RK_MMU_STATUS_PAGE_FAULT_IS_WRITE) ?
+				IOMMU_FAULT_WRITE : IOMMU_FAULT_READ;
+
+		dev_err(iommu->dev, "Page fault at %pad of type %s\n",
+			&iova,
+			(flags == IOMMU_FAULT_WRITE) ? "write" : "read");
+
+		log_iova(iommu, i, iova);
+
+		/*
+		 * Report page fault to any installed handlers.
+		 * Ignore the return code, though, since we always zap cache
+		 * and clear the page fault anyway.
+		 */
+		if (iommu->domain)
+			report_iommu_fault(iommu->domain, iommu->dev, iova,
+					   flags);
+		else
+			dev_err(iommu->dev, "Page fault while iommu not attached to domain?\n");
+
+		rk_iommu_base_command(iommu->bases[i], RK_MMU_CMD_ZAP_CACHE);
+		rk_iommu_base_command(iommu->bases[i],
+				      RK_MMU_CMD_PAGE_FAULT_DONE);
+	}
+
+	if (int_status & RK_MMU_IRQ_BUS_ERROR)
+		dev_err(iommu->dev, "BUS_ERROR occurred at %pad\n", &iova);
+
+	if (int_status & ~RK_MMU_IRQ_MASK)
+		dev_err(iommu->dev, "unexpected int_status: %#08x\n",
+			int_status);
+
+	rk_iommu_write(iommu->bases[i], RK_MMU_INT_CLEAR, int_status);
+}
+
 static irqreturn_t rk_iommu_irq(int irq, void *dev_id)
 {
 	struct rk_iommu *iommu = dev_id;
-	u32 status;
 	u32 int_status;
-	dma_addr_t iova;
 	irqreturn_t ret = IRQ_NONE;
 	int i;
 
@@ -593,44 +638,7 @@ static irqreturn_t rk_iommu_irq(int irq, void *dev_id)
 			continue;
 
 		ret = IRQ_HANDLED;
-		iova = rk_iommu_read(iommu->bases[i], RK_MMU_PAGE_FAULT_ADDR);
-
-		if (int_status & RK_MMU_IRQ_PAGE_FAULT) {
-			int flags;
-
-			status = rk_iommu_read(iommu->bases[i], RK_MMU_STATUS);
-			flags = (status & RK_MMU_STATUS_PAGE_FAULT_IS_WRITE) ?
-					IOMMU_FAULT_WRITE : IOMMU_FAULT_READ;
-
-			dev_err(iommu->dev, "Page fault at %pad of type %s\n",
-				&iova,
-				(flags == IOMMU_FAULT_WRITE) ? "write" : "read");
-
-			log_iova(iommu, i, iova);
-
-			/*
-			 * Report page fault to any installed handlers.
-			 * Ignore the return code, though, since we always zap cache
-			 * and clear the page fault anyway.
-			 */
-			if (iommu->domain)
-				report_iommu_fault(iommu->domain, iommu->dev, iova,
-						   flags);
-			else
-				dev_err(iommu->dev, "Page fault while iommu not attached to domain?\n");
-
-			rk_iommu_base_command(iommu->bases[i], RK_MMU_CMD_ZAP_CACHE);
-			rk_iommu_base_command(iommu->bases[i], RK_MMU_CMD_PAGE_FAULT_DONE);
-		}
-
-		if (int_status & RK_MMU_IRQ_BUS_ERROR)
-			dev_err(iommu->dev, "BUS_ERROR occurred at %pad\n", &iova);
-
-		if (int_status & ~RK_MMU_IRQ_MASK)
-			dev_err(iommu->dev, "unexpected int_status: %#08x\n",
-				int_status);
-
-		rk_iommu_write(iommu->bases[i], RK_MMU_INT_CLEAR, int_status);
+		rk_iommu_irq_handle_one(iommu, i, int_status);
 	}
 
 	rk_iommu_disable_clocks(iommu);
