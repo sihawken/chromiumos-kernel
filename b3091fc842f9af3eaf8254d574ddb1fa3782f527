@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9685a3ca_8b91b501",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_gem.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 224,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2016-09-06T14:35:07Z",
+      "side": 1,
+      "message": "Based on the fact that these offsets are counted in pages, (user_count + offset) can\u0027t really overflow, AFAICT the check below alone is enough.",
+      "range": {
+        "startLine": 223,
+        "startChar": 0,
+        "endLine": 224,
+        "endChar": 16
+      },
+      "revId": "b3091fc842f9af3eaf8254d574ddb1fa3782f527",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9685a3ca_2b9669f8",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_gem.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 225,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2016-09-06T14:35:07Z",
+      "side": 1,
+      "message": "nit: The typical convention is to keep the value being checked on left side and the value being checked against on the right, i.e. (end \u003e count).",
+      "range": {
+        "startLine": 225,
+        "startChar": 4,
+        "endLine": 225,
+        "endChar": 17
+      },
+      "revId": "b3091fc842f9af3eaf8254d574ddb1fa3782f527",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9685a3ca_4b9bad1d",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_gem.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 294,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2016-09-06T14:35:07Z",
+      "side": 1,
+      "message": "nit: Don\u0027t need this blank line.",
+      "revId": "b3091fc842f9af3eaf8254d574ddb1fa3782f527",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
