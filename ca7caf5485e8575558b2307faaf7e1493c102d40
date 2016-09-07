@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b64b87fc_412316c5",
+        "filename": "drivers/phy/phy-rockchip-typec.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 601,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2016-09-07T22:44:25Z",
+      "side": 1,
+      "message": "Should pm_runtime_put_sync() be called as part of error cleanup ?",
+      "revId": "ca7caf5485e8575558b2307faaf7e1493c102d40",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
