@@ -185,6 +185,12 @@ asmlinkage void secondary_start_kernel(void)
 	 */
 	pr_info("CPU%u: Booted secondary processor [%08x]\n",
 					 cpu, read_cpuid_id());
+	{
+		u32 reg;
+		asm volatile("mrs %0, REVIDR_EL1" : "=r" (reg));
+		pr_info("DOUG: REVIDR_EL1 %#010x\n", (int)reg);
+	}
+
 	set_cpu_online(cpu, true);
 	complete(&cpu_running);
 
