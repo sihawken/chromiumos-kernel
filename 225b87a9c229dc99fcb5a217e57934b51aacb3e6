@@ -19,6 +19,23 @@
     },
     {
       "key": {
+        "uuid": "762d8fd5_58152949",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2016-09-07T02:12:36Z",
+      "side": 1,
+      "message": "Please explain *why* we are making these changes in the commit message.",
+      "revId": "225b87a9c229dc99fcb5a217e57934b51aacb3e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "762d8fd5_32f056f8",
         "filename": "/COMMIT_MSG",
         "patchSetId": 2
@@ -30,6 +47,47 @@
       "writtenOn": "2016-09-06T22:59:50Z",
       "side": 1,
       "message": "TEST\u003dRun com.drawelements.deqp.gles2 on kevin",
+      "revId": "225b87a9c229dc99fcb5a217e57934b51aacb3e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "762d8fd5_7810ed5a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2016-09-07T02:12:36Z",
+      "side": 1,
+      "message": "For completeness, go back and double check that this doesn\u0027t regress the original yuv tests.\n\nTEST\u003dgraphics_GLBench",
+      "parentUuid": "762d8fd5_32f056f8",
+      "revId": "225b87a9c229dc99fcb5a217e57934b51aacb3e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "762d8fd5_b819c585",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_gem.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 291,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2016-09-07T02:12:36Z",
+      "side": 1,
+      "message": "this stuff is so tricky...\n\nPlease add a comment here why we need to explicitly clear vm_pgoff in this path.",
+      "range": {
+        "startLine": 291,
+        "startChar": 0,
+        "endLine": 291,
+        "endChar": 19
+      },
       "revId": "225b87a9c229dc99fcb5a217e57934b51aacb3e6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
