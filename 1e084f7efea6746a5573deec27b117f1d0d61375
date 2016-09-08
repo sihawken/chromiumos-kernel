@@ -46,6 +46,30 @@
       "revId": "1e084f7efea6746a5573deec27b117f1d0d61375",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "565c0b05_2c57ab22",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2016-09-08T18:24:34Z",
+      "side": 1,
+      "message": "Yes, understood. But not from reading your patch or description :)",
+      "parentUuid": "565c0b05_8cf27761",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 69
+      },
+      "revId": "1e084f7efea6746a5573deec27b117f1d0d61375",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
