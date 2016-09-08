@@ -16,6 +16,24 @@
       "revId": "7f94d233225a45cef3d0cc9f095ee3ea7710df2e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "565c0b05_4154a81b",
+        "filename": "drivers/phy/phy-rockchip-typec.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 989,
+      "author": {
+        "id": 1114394
+      },
+      "writtenOn": "2016-09-08T18:16:39Z",
+      "side": 1,
+      "message": "Ah, Kishon has applied, so I am going to post a fix patch",
+      "parentUuid": "565c0b05_3e88b154",
+      "revId": "7f94d233225a45cef3d0cc9f095ee3ea7710df2e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
