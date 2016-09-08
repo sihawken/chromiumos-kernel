@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "565c0b05_4cb5bfca",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2016-09-08T18:02:50Z",
+      "side": 1,
+      "message": "It\u0027s queued in the phy tree already, but this description is a little confusing to me -- you\u0027re not actually doing any runtime management yourself in this patch, you\u0027re just relying on the PHY core to do it. Would have been nice to have in the description here, as I didn\u0027t even realize what phy-core.c was doing...",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 69
+      },
+      "revId": "1e084f7efea6746a5573deec27b117f1d0d61375",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
