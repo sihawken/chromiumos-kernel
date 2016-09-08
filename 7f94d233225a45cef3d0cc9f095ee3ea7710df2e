@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "565c0b05_3e88b154",
+        "filename": "drivers/phy/phy-rockchip-typec.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 989,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2016-09-08T15:22:26Z",
+      "side": 1,
+      "message": "Does this now need pm_runtime_disable() in error cases ?",
+      "revId": "7f94d233225a45cef3d0cc9f095ee3ea7710df2e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
