@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "565c0b05_8c2d1701",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2016-09-08T18:12:15Z",
+      "side": 1,
+      "message": "CHROMIUM: arm: dts: add noise-reject-sc* properties",
+      "revId": "635a1a54485e5c1ce4bc9b822c68d27fbe725f70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "565c0b05_6c5e0374",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2016-09-08T18:12:15Z",
+      "side": 1,
+      "message": "wrong format. Use the following command line to reupload this patch series:\n  repo upload --br\u003di2c_noise_reject -t\n\nand say \"yes\" to run the pre-upload script (patch checker).",
+      "revId": "635a1a54485e5c1ce4bc9b822c68d27fbe725f70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
