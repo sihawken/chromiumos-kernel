@@ -1614,7 +1614,7 @@ int cpufreq_generic_suspend(struct cpufreq_policy *policy)
 		return 0;
 	}
 
-	pr_debug("%s: Setting suspend-freq: %u\n", __func__,
+	pr_info("%s: DOUG: Setting suspend-freq: %u\n", __func__,
 			policy->suspend_freq);
 
 	ret = __cpufreq_driver_target(policy, policy->suspend_freq,
