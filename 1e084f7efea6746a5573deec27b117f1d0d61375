@@ -70,6 +70,30 @@
       "revId": "1e084f7efea6746a5573deec27b117f1d0d61375",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "565c0b05_ac53bb10",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1114394
+      },
+      "writtenOn": "2016-09-08T18:37:39Z",
+      "side": 1,
+      "message": "Oh, yes, the code and description make us confused. Can we add some description in Gerrit, since the patch has merged to upsteam, it will make patch to be different.",
+      "parentUuid": "565c0b05_2c57ab22",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 69
+      },
+      "revId": "1e084f7efea6746a5573deec27b117f1d0d61375",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
