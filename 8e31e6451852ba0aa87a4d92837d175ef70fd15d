@@ -70,6 +70,24 @@
     },
     {
       "key": {
+        "uuid": "565c0b05_a2757fc3",
+        "filename": "drivers/gpu/drm/rockchip/cdn-dp-core.c",
+        "patchSetId": 46
+      },
+      "lineNbr": 656,
+      "author": {
+        "id": 1114394
+      },
+      "writtenOn": "2016-09-09T03:18:59Z",
+      "side": 1,
+      "message": "just to clean the dpcd information after unplugged",
+      "parentUuid": "565c0b05_df640c4c",
+      "revId": "8e31e6451852ba0aa87a4d92837d175ef70fd15d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "565c0b05_bf5f5873",
         "filename": "drivers/gpu/drm/rockchip/cdn-dp-core.c",
         "patchSetId": 46
@@ -98,6 +116,24 @@
       "writtenOn": "2016-09-09T01:01:37Z",
       "side": 1,
       "message": "why not sleep instead? You\u0027re already in the worker, there is no point re-scheduling yourself is it?",
+      "revId": "8e31e6451852ba0aa87a4d92837d175ef70fd15d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4bb2a2c6_88a9b780",
+        "filename": "drivers/gpu/drm/rockchip/cdn-dp-core.c",
+        "patchSetId": 46
+      },
+      "lineNbr": 680,
+      "author": {
+        "id": 1114394
+      },
+      "writtenOn": "2016-09-09T03:18:59Z",
+      "side": 1,
+      "message": "if use sleep, we should keep check the DP cable state. if it is unplugged, should return",
+      "parentUuid": "565c0b05_dff16c95",
       "revId": "8e31e6451852ba0aa87a4d92837d175ef70fd15d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -138,6 +174,24 @@
     },
     {
       "key": {
+        "uuid": "565c0b05_e2477770",
+        "filename": "drivers/gpu/drm/rockchip/cdn-dp-core.c",
+        "patchSetId": 46
+      },
+      "lineNbr": 786,
+      "author": {
+        "id": 1114394
+      },
+      "writtenOn": "2016-09-09T03:18:59Z",
+      "side": 1,
+      "message": "should be !ret",
+      "parentUuid": "565c0b05_5f02bc17",
+      "revId": "8e31e6451852ba0aa87a4d92837d175ef70fd15d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "565c0b05_ad1bb52f",
         "filename": "drivers/gpu/drm/rockchip/cdn-dp-core.c",
         "patchSetId": 46
@@ -149,6 +203,24 @@
       "writtenOn": "2016-09-09T01:01:37Z",
       "side": 1,
       "message": "this function doesn\u0027t return anything, yet you\u0027re returning a value? Does that even compile without warning?",
+      "revId": "8e31e6451852ba0aa87a4d92837d175ef70fd15d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d6963bc8_692ee098",
+        "filename": "drivers/gpu/drm/rockchip/cdn-dp-core.c",
+        "patchSetId": 46
+      },
+      "lineNbr": 799,
+      "author": {
+        "id": 1114394
+      },
+      "writtenOn": "2016-09-09T03:18:59Z",
+      "side": 1,
+      "message": "so:\nif (!new_cap_lanes) {\ncdn_dp_enter_standy(dp, port);\nreturn;\n}",
+      "parentUuid": "565c0b05_ad1bb52f",
       "revId": "8e31e6451852ba0aa87a4d92837d175ef70fd15d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -183,6 +255,24 @@
       "writtenOn": "2016-09-09T01:01:37Z",
       "side": 1,
       "message": "if you set -\u003esuspend to false before the dp is ready, you are racing too right?",
+      "revId": "8e31e6451852ba0aa87a4d92837d175ef70fd15d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4bb2a2c6_a88fdb25",
+        "filename": "drivers/gpu/drm/rockchip/cdn-dp-core.c",
+        "patchSetId": 46
+      },
+      "lineNbr": 965,
+      "author": {
+        "id": 1114394
+      },
+      "writtenOn": "2016-09-09T03:18:59Z",
+      "side": 1,
+      "message": "if dp is not ready, the event_wq will not be called here.",
+      "parentUuid": "565c0b05_8d68b1b0",
       "revId": "8e31e6451852ba0aa87a4d92837d175ef70fd15d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
