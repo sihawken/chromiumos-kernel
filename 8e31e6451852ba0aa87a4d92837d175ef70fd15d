@@ -1,0 +1,208 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "565c0b05_dfa6cc19",
+        "filename": "drivers/gpu/drm/rockchip/cdn-dp-core.c",
+        "patchSetId": 46
+      },
+      "lineNbr": 603,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2016-09-09T01:01:37Z",
+      "side": 1,
+      "message": "if the dock takes 5 seconds to power up, don\u0027t you get an interrupt then? IIRC the spec says you should. Have you tried relying on the short pulse irqs?\n\nOverall this loop below is a bit surprising since on other platforms, we can follow the spec (mostly) and find something in a few ms at the most.",
+      "revId": "8e31e6451852ba0aa87a4d92837d175ef70fd15d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "565c0b05_9f2d3401",
+        "filename": "drivers/gpu/drm/rockchip/cdn-dp-core.c",
+        "patchSetId": 46
+      },
+      "lineNbr": 634,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2016-09-09T01:01:37Z",
+      "side": 1,
+      "message": "what is \"standy\"? Do you mean standby?",
+      "revId": "8e31e6451852ba0aa87a4d92837d175ef70fd15d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "565c0b05_ff3c70f3",
+        "filename": "drivers/gpu/drm/rockchip/cdn-dp-core.c",
+        "patchSetId": 46
+      },
+      "lineNbr": 638,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2016-09-09T01:01:37Z",
+      "side": 1,
+      "message": "in general, before entering this, we should ensure that previous workers for cdn_dp_start_work have completed. Same thing for the other direction. i.e. the enable/disable calls should be serialized. Which begs the question, why even have a worker in the first place?",
+      "revId": "8e31e6451852ba0aa87a4d92837d175ef70fd15d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "565c0b05_df640c4c",
+        "filename": "drivers/gpu/drm/rockchip/cdn-dp-core.c",
+        "patchSetId": 46
+      },
+      "lineNbr": 656,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2016-09-09T01:01:37Z",
+      "side": 1,
+      "message": "why do this here? Instead if it is needed, I would do this at the beginning of get_dpcd(). But I\u0027m not sure it\u0027s needed...",
+      "revId": "8e31e6451852ba0aa87a4d92837d175ef70fd15d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "565c0b05_bf5f5873",
+        "filename": "drivers/gpu/drm/rockchip/cdn-dp-core.c",
+        "patchSetId": 46
+      },
+      "lineNbr": 657,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2016-09-09T01:01:37Z",
+      "side": 1,
+      "message": "for symmetry reasons, you should set hpd_status to disconnected in cdn_dp_pd_event_wq() since it also sets it to connected, otherwise it is hard to reason about these things.",
+      "revId": "8e31e6451852ba0aa87a4d92837d175ef70fd15d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "565c0b05_dff16c95",
+        "filename": "drivers/gpu/drm/rockchip/cdn-dp-core.c",
+        "patchSetId": 46
+      },
+      "lineNbr": 680,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2016-09-09T01:01:37Z",
+      "side": 1,
+      "message": "why not sleep instead? You\u0027re already in the worker, there is no point re-scheduling yourself is it?",
+      "revId": "8e31e6451852ba0aa87a4d92837d175ef70fd15d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "565c0b05_1fecc4b5",
+        "filename": "drivers/gpu/drm/rockchip/cdn-dp-core.c",
+        "patchSetId": 46
+      },
+      "lineNbr": 681,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2016-09-09T01:01:37Z",
+      "side": 1,
+      "message": "and once you sleep, you don\u0027t need to store the wait time in the dp struct any more and it can be removed.",
+      "revId": "8e31e6451852ba0aa87a4d92837d175ef70fd15d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "565c0b05_5f02bc17",
+        "filename": "drivers/gpu/drm/rockchip/cdn-dp-core.c",
+        "patchSetId": 46
+      },
+      "lineNbr": 786,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2016-09-09T01:01:37Z",
+      "side": 1,
+      "message": "here if ret \u003c 0  you will train. Is that expected? It sounds like when we get an error we should retry, or do nothing, but not train right away...",
+      "revId": "8e31e6451852ba0aa87a4d92837d175ef70fd15d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "565c0b05_ad1bb52f",
+        "filename": "drivers/gpu/drm/rockchip/cdn-dp-core.c",
+        "patchSetId": 46
+      },
+      "lineNbr": 799,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2016-09-09T01:01:37Z",
+      "side": 1,
+      "message": "this function doesn\u0027t return anything, yet you\u0027re returning a value? Does that even compile without warning?",
+      "revId": "8e31e6451852ba0aa87a4d92837d175ef70fd15d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "565c0b05_cd58e92d",
+        "filename": "drivers/gpu/drm/rockchip/cdn-dp-core.c",
+        "patchSetId": 46
+      },
+      "lineNbr": 951,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2016-09-09T01:01:37Z",
+      "side": 1,
+      "message": "what prevents races between this worker running and the suspend code?",
+      "revId": "8e31e6451852ba0aa87a4d92837d175ef70fd15d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "565c0b05_8d68b1b0",
+        "filename": "drivers/gpu/drm/rockchip/cdn-dp-core.c",
+        "patchSetId": 46
+      },
+      "lineNbr": 965,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2016-09-09T01:01:37Z",
+      "side": 1,
+      "message": "if you set -\u003esuspend to false before the dp is ready, you are racing too right?",
+      "revId": "8e31e6451852ba0aa87a4d92837d175ef70fd15d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "565c0b05_ed5dad1a",
+        "filename": "drivers/gpu/drm/rockchip/cdn-dp-core.c",
+        "patchSetId": 46
+      },
+      "lineNbr": 968,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2016-09-09T01:01:37Z",
+      "side": 1,
+      "message": "what prevents races between this worker running and the modeset code?",
+      "revId": "8e31e6451852ba0aa87a4d92837d175ef70fd15d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
