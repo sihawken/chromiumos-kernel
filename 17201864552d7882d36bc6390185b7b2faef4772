@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4bb2a2c6_e8ab938e",
+        "filename": "drivers/gpu/drm/rockchip/cdn-dp-reg.c",
+        "patchSetId": 47
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2016-09-09T10:25:43Z",
+      "side": 1,
+      "message": "the fw_actived part can be removed once we get rid of the worker. The force part seems useless in any case?",
+      "revId": "17201864552d7882d36bc6390185b7b2faef4772",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4bb2a2c6_a88cbb3a",
+        "filename": "drivers/gpu/drm/rockchip/cdn-dp-reg.c",
+        "patchSetId": 47
+      },
+      "lineNbr": 291,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2016-09-09T10:25:43Z",
+      "side": 1,
+      "message": "why is dpcd write printing an error message but not dpcd read?",
+      "revId": "17201864552d7882d36bc6390185b7b2faef4772",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4bb2a2c6_2b9be565",
+        "filename": "drivers/gpu/drm/rockchip/cdn-dp-reg.c",
+        "patchSetId": 47
+      },
+      "lineNbr": 455,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2016-09-09T10:25:43Z",
+      "side": 1,
+      "message": "why have retries here? There are already 4 retries in the common drm_edid.c code (drm_do_get_edid).",
+      "revId": "17201864552d7882d36bc6390185b7b2faef4772",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4bb2a2c6_cbafa984",
+        "filename": "drivers/gpu/drm/rockchip/cdn-dp-reg.c",
+        "patchSetId": 47
+      },
+      "lineNbr": 952,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2016-09-09T10:25:43Z",
+      "side": 1,
+      "message": "here I would say \"else if format \u003d\u003d SPDIF\" because later you test against that to disable the spdif clock...",
+      "revId": "17201864552d7882d36bc6390185b7b2faef4772",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
