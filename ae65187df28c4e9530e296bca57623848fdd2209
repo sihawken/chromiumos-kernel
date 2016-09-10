@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6ba046a6_6b63dd12",
+        "filename": "drivers/gpu/drm/rockchip/cdn-dp-core.c",
+        "patchSetId": 49
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2016-09-10T03:18:08Z",
+      "side": 1,
+      "message": "This error goto doen\u0027t seem correct. goto err_pclk is unnecessary to start with, but it isn\u0027t clear to me why this one doesn\u0027t need clk_disable_unprepare.",
+      "revId": "ae65187df28c4e9530e296bca57623848fdd2209",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6ba046a6_8b6801ef",
+        "filename": "drivers/gpu/drm/rockchip/cdn-dp-core.c",
+        "patchSetId": 49
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2016-09-10T03:18:08Z",
+      "side": 1,
+      "message": "u8 is odd here, since the function returns an int.",
+      "revId": "ae65187df28c4e9530e296bca57623848fdd2209",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6ba046a6_ab6ce501",
+        "filename": "drivers/gpu/drm/rockchip/cdn-dp-core.c",
+        "patchSetId": 49
+      },
+      "lineNbr": 222,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2016-09-10T03:18:08Z",
+      "side": 1,
+      "message": "Maybe this was discussed, but does this have to be a WARN_ON ?",
+      "revId": "ae65187df28c4e9530e296bca57623848fdd2209",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6ba046a6_8b3f21e4",
+        "filename": "drivers/gpu/drm/rockchip/cdn-dp-core.c",
+        "patchSetId": 49
+      },
+      "lineNbr": 599,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2016-09-10T03:18:08Z",
+      "side": 1,
+      "message": "Sure this isn\u0027t fatal ?",
+      "revId": "ae65187df28c4e9530e296bca57623848fdd2209",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
