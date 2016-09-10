@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "6ba046a6_ebffcdf7",
+        "filename": "drivers/gpu/drm/rockchip/cdn-dp-core.c",
+        "patchSetId": 49
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1114394
+      },
+      "writtenOn": "2016-09-10T04:05:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6ba046a6_6b63dd12",
+      "revId": "ae65187df28c4e9530e296bca57623848fdd2209",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6ba046a6_8b6801ef",
         "filename": "drivers/gpu/drm/rockchip/cdn-dp-core.c",
         "patchSetId": 49
@@ -30,6 +48,24 @@
       "writtenOn": "2016-09-10T03:18:08Z",
       "side": 1,
       "message": "u8 is odd here, since the function returns an int.",
+      "revId": "ae65187df28c4e9530e296bca57623848fdd2209",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6ba046a6_2b05551c",
+        "filename": "drivers/gpu/drm/rockchip/cdn-dp-core.c",
+        "patchSetId": 49
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1114394
+      },
+      "writtenOn": "2016-09-10T04:05:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6ba046a6_8b6801ef",
       "revId": "ae65187df28c4e9530e296bca57623848fdd2209",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "6ba046a6_4b0a992d",
+        "filename": "drivers/gpu/drm/rockchip/cdn-dp-core.c",
+        "patchSetId": 49
+      },
+      "lineNbr": 222,
+      "author": {
+        "id": 1114394
+      },
+      "writtenOn": "2016-09-10T04:05:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6ba046a6_ab6ce501",
+      "revId": "ae65187df28c4e9530e296bca57623848fdd2209",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6ba046a6_8b3f21e4",
         "filename": "drivers/gpu/drm/rockchip/cdn-dp-core.c",
         "patchSetId": 49
@@ -64,6 +118,24 @@
       "writtenOn": "2016-09-10T03:18:08Z",
       "side": 1,
       "message": "Sure this isn\u0027t fatal ?",
+      "revId": "ae65187df28c4e9530e296bca57623848fdd2209",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6ba046a6_8b14814c",
+        "filename": "drivers/gpu/drm/rockchip/cdn-dp-core.c",
+        "patchSetId": 49
+      },
+      "lineNbr": 599,
+      "author": {
+        "id": 1114394
+      },
+      "writtenOn": "2016-09-10T04:05:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6ba046a6_8b3f21e4",
       "revId": "ae65187df28c4e9530e296bca57623848fdd2209",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
