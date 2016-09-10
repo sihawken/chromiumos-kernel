@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "6ba046a6_4568ca1f",
+        "filename": "drivers/gpu/drm/rockchip/cdn-dp-reg.c",
+        "patchSetId": 47
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1114394
+      },
+      "writtenOn": "2016-09-10T03:08:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4bb2a2c6_e8ab938e",
+      "revId": "17201864552d7882d36bc6390185b7b2faef4772",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4bb2a2c6_a88cbb3a",
         "filename": "drivers/gpu/drm/rockchip/cdn-dp-reg.c",
         "patchSetId": 47
@@ -30,6 +48,24 @@
       "writtenOn": "2016-09-09T10:25:43Z",
       "side": 1,
       "message": "why is dpcd write printing an error message but not dpcd read?",
+      "revId": "17201864552d7882d36bc6390185b7b2faef4772",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6ba046a6_05908241",
+        "filename": "drivers/gpu/drm/rockchip/cdn-dp-reg.c",
+        "patchSetId": 47
+      },
+      "lineNbr": 291,
+      "author": {
+        "id": 1114394
+      },
+      "writtenOn": "2016-09-10T03:08:06Z",
+      "side": 1,
+      "message": "since the dpcd read will failed many times, so I just put the err log in to caller.",
+      "parentUuid": "4bb2a2c6_a88cbb3a",
       "revId": "17201864552d7882d36bc6390185b7b2faef4772",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "6ba046a6_5ac50951",
+        "filename": "drivers/gpu/drm/rockchip/cdn-dp-reg.c",
+        "patchSetId": 47
+      },
+      "lineNbr": 455,
+      "author": {
+        "id": 1114394
+      },
+      "writtenOn": "2016-09-10T03:08:06Z",
+      "side": 1,
+      "message": "the drm_edid retry only when we return a 0, and the edid data check invalid. So we retry it here",
+      "parentUuid": "4bb2a2c6_2b9be565",
+      "revId": "17201864552d7882d36bc6390185b7b2faef4772",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4bb2a2c6_cbafa984",
         "filename": "drivers/gpu/drm/rockchip/cdn-dp-reg.c",
         "patchSetId": 47
@@ -64,6 +118,24 @@
       "writtenOn": "2016-09-09T10:25:43Z",
       "side": 1,
       "message": "here I would say \"else if format \u003d\u003d SPDIF\" because later you test against that to disable the spdif clock...",
+      "revId": "17201864552d7882d36bc6390185b7b2faef4772",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6ba046a6_ba0fd5e7",
+        "filename": "drivers/gpu/drm/rockchip/cdn-dp-reg.c",
+        "patchSetId": 47
+      },
+      "lineNbr": 952,
+      "author": {
+        "id": 1114394
+      },
+      "writtenOn": "2016-09-10T03:08:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4bb2a2c6_cbafa984",
       "revId": "17201864552d7882d36bc6390185b7b2faef4772",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
