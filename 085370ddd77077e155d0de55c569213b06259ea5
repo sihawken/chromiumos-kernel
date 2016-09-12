@@ -1,0 +1,174 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4b3b825a_1a4b2d12",
+        "filename": "drivers/gpu/drm/rockchip/cdn-dp-core.c",
+        "patchSetId": 50
+      },
+      "lineNbr": 195,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2016-09-12T23:24:29Z",
+      "side": 1,
+      "message": "As a matter of caution: at this point the status may presumably change, since the lock is released, meaning the calling code does not necessarily get the accurate state. I have no idea if that is a problem.",
+      "revId": "085370ddd77077e155d0de55c569213b06259ea5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4b3b825a_5adbf538",
+        "filename": "drivers/gpu/drm/rockchip/cdn-dp-core.c",
+        "patchSetId": 50
+      },
+      "lineNbr": 975,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2016-09-12T23:24:29Z",
+      "side": 1,
+      "message": "No pm_runtime_disable() in error cases ?",
+      "revId": "085370ddd77077e155d0de55c569213b06259ea5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4b3b825a_f5c69a3f",
+        "filename": "drivers/gpu/drm/rockchip/cdn-dp-core.c",
+        "patchSetId": 50
+      },
+      "lineNbr": 1035,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2016-09-12T23:24:29Z",
+      "side": 1,
+      "message": "I don\u0027t see if and where the worker is canceled on error.\nAlso, if one of the workers executed, and if is successfully requested the firmware, I don\u0027t see where it would be released on error.",
+      "revId": "085370ddd77077e155d0de55c569213b06259ea5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4b3b825a_15f3fe9a",
+        "filename": "drivers/gpu/drm/rockchip/cdn-dp-core.c",
+        "patchSetId": 50
+      },
+      "lineNbr": 1053,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2016-09-12T23:24:29Z",
+      "side": 1,
+      "message": "Should this code cancel the worker ?",
+      "revId": "085370ddd77077e155d0de55c569213b06259ea5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4b3b825a_7acef9ae",
+        "filename": "drivers/gpu/drm/rockchip/cdn-dp-reg.c",
+        "patchSetId": 50
+      },
+      "lineNbr": 632,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2016-09-12T23:24:29Z",
+      "side": 1,
+      "message": "Why not just pass VIF_BYPASS_INTERLACE as argument ?",
+      "revId": "085370ddd77077e155d0de55c569213b06259ea5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4b3b825a_1af80ddd",
+        "filename": "drivers/gpu/drm/rockchip/cdn-dp-reg.c",
+        "patchSetId": 50
+      },
+      "lineNbr": 725,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2016-09-12T23:24:29Z",
+      "side": 1,
+      "message": "( ) are used widely inconsistent. Sometime way too many ( ) are used, sometimes none like in the first part of this expression. While the ( ) here are really all unnecessary, and even more so when the entire expression on the right side is enclosed in (), some consistency would be helpful.",
+      "revId": "085370ddd77077e155d0de55c569213b06259ea5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4b3b825a_3af151f4",
+        "filename": "drivers/gpu/drm/rockchip/cdn-dp-reg.c",
+        "patchSetId": 50
+      },
+      "lineNbr": 746,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2016-09-12T23:24:29Z",
+      "side": 1,
+      "message": "The above two lines are identical to \"val \u003d mode-\u003evdisplay;\".",
+      "revId": "085370ddd77077e155d0de55c569213b06259ea5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4b3b825a_bad32154",
+        "filename": "drivers/gpu/drm/rockchip/cdn-dp-reg.c",
+        "patchSetId": 50
+      },
+      "lineNbr": 753,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2016-09-12T23:24:29Z",
+      "side": 1,
+      "message": "Why not just pass mode-\u003evtotal ?",
+      "revId": "085370ddd77077e155d0de55c569213b06259ea5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4b3b825a_dad86572",
+        "filename": "drivers/gpu/drm/rockchip/cdn-dp-reg.c",
+        "patchSetId": 50
+      },
+      "lineNbr": 758,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2016-09-12T23:24:29Z",
+      "side": 1,
+      "message": "Why not just pass 0 as argument ?\nI can understand the use of val if it is used to store the result of a calculation, but otherwise it seems overkill.",
+      "revId": "085370ddd77077e155d0de55c569213b06259ea5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4b3b825a_fa4c4942",
+        "filename": "drivers/gpu/drm/rockchip/cdn-dp-reg.c",
+        "patchSetId": 50
+      },
+      "lineNbr": 783,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2016-09-12T23:24:29Z",
+      "side": 1,
+      "message": "clean ?",
+      "revId": "085370ddd77077e155d0de55c569213b06259ea5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
