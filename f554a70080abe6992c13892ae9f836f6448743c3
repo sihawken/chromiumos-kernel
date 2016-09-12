@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4b3b825a_e6627a40",
+        "filename": "arch/arm/boot/dts/rk3288-tiger-rev0.dts",
+        "patchSetId": 1
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2016-09-12T17:13:58Z",
+      "side": 0,
+      "message": "If the chip is indeed 3912 we can document it by specifying both compatibles:\n\ncompatible \u003d \"elan,ekth3912\", \"elan,ekth3500\";",
+      "revId": "f554a70080abe6992c13892ae9f836f6448743c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
