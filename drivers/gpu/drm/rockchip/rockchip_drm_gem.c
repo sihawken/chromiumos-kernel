@@ -253,6 +253,9 @@ static int rockchip_drm_gem_object_mmap(struct drm_gem_object *obj,
 	vma->vm_flags &= ~VM_PFNMAP;
 	vma->vm_pgoff = 0;
 
+	/* HACK: Restore cached pgprot. */
+	vma->vm_page_prot = vm_get_page_prot(vma->vm_flags);
+
 	if (rk_obj->pages)
 		ret = rockchip_drm_gem_object_mmap_iommu(obj, vma);
 	else
