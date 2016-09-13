@@ -67,6 +67,11 @@ static int send_command(struct cros_ec_device *ec_dev,
 		xfer_fxn = ec_dev->cmd_xfer;
 
 	ret = (*xfer_fxn)(ec_dev, msg);
+	if (ret == -ECONNRESET) {
+		dev_info(ec_dev->dev, "Retrying EC command due to conn rst\n");
+		ret = (*xfer_fxn)(ec_dev, msg);
+	}
+
 	if (msg->result == EC_RES_IN_PROGRESS) {
 		int i;
 		struct cros_ec_command *status_msg;

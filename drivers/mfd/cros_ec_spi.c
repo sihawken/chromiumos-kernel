@@ -177,6 +177,7 @@ static int cros_ec_spi_receive_packet(struct cros_ec_device *ec_dev,
 	int ret;
 	unsigned long deadline;
 	int todo;
+	int old_ready_rx_count = 0;
 
 	BUG_ON(EC_MSG_PREAMBLE_COUNT > ec_dev->din_size);
 
@@ -197,10 +198,29 @@ static int cros_ec_spi_receive_packet(struct cros_ec_device *ec_dev,
 				dev_dbg(ec_dev->dev, "msg found at %zd\n",
 					ptr - ec_dev->din);
 				break;
+			} else if (*ptr == EC_SPI_OLD_READY) {
+				/*
+				 * Count the number of times we've received
+				 * EC_SPI_OLD_READY. If we see it several times,
+				 * the EC's output ring buffer has likely
+				 * looped.
+				 */
+				old_ready_rx_count++;
 			}
 		}
 		if (ptr != end)
 			break;
+
+		/*
+		 * We have received EC_SPI_OLD_READY several times, so we can
+		 * conclude that the EC's ring buffer looped. The EC isn't
+		 * prepared to handle our transaction, possibly because we
+		 * failed to send data in time after chip select assertion.
+		 */
+		if (old_ready_rx_count > 3) {
+			dev_warn(ec_dev->dev, "EC likely missed packet\n");
+			return -ECONNRESET;
+		}
 
 		/*
 		 * Use the time at the start of the loop as a timeout.  This
