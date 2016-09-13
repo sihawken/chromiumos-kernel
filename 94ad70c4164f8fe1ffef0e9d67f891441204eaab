@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "abf6bee3_e6048021",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_vop.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2016-09-13T04:23:58Z",
+      "side": 1,
+      "message": "This is a bit complicated, because of the register abstraction used in this driver, which works on particular bit fields, but some registers read back different (latched at last vblank) values.\n\nHowever I think this custom code could be at least replaced by a cached regmap.",
+      "parentUuid": "abf6bee3_06743cc1",
+      "range": {
+        "startLine": 126,
+        "startChar": 0,
+        "endLine": 126,
+        "endChar": 19
+      },
+      "revId": "94ad70c4164f8fe1ffef0e9d67f891441204eaab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "abf6bee3_e63fe0e5",
         "filename": "drivers/gpu/drm/rockchip/rockchip_drm_vop.c",
         "patchSetId": 3
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "abf6bee3_6606502e",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_vop.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1480,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2016-09-13T04:23:58Z",
+      "side": 1,
+      "message": "AFAIK there are actually some registers that don\u0027t have their counterpart in DRM atomic state or even are not at all related to modesetting, for example some DMA burst lengths or other things like that.",
+      "parentUuid": "abf6bee3_e63fe0e5",
+      "range": {
+        "startLine": 1479,
+        "startChar": 0,
+        "endLine": 1480,
+        "endChar": 61
+      },
+      "revId": "94ad70c4164f8fe1ffef0e9d67f891441204eaab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "abf6bee3_a639e802",
         "filename": "drivers/gpu/drm/rockchip/rockchip_drm_vop.c",
         "patchSetId": 3
@@ -59,6 +107,30 @@
       "writtenOn": "2016-09-13T03:19:34Z",
       "side": 1,
       "message": "This should also not be necessary - we just reset all registers, so all windows would still be disabled if we didn\u0027t just re-enable them by over-writing their reset state with the \u0027regsbak\u0027 and/or \u0027initial register\u0027 loads.",
+      "range": {
+        "startLine": 1482,
+        "startChar": 0,
+        "endLine": 1489,
+        "endChar": 0
+      },
+      "revId": "94ad70c4164f8fe1ffef0e9d67f891441204eaab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "abf6bee3_4603541c",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_vop.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1489,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2016-09-13T04:23:58Z",
+      "side": 1,
+      "message": "Yeah, these window disables shouldn\u0027t be necessary, assuming that reset is working properly.",
+      "parentUuid": "abf6bee3_a639e802",
       "range": {
         "startLine": 1482,
         "startChar": 0,
