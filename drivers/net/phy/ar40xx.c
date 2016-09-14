@@ -180,20 +180,24 @@ ar40xx_phy_mmd_read(struct ar40xx_priv *priv, u32 phy_id,
 
 /* Start of swconfig support */
 
-static int
+static void
 ar40xx_phy_poll_reset(struct ar40xx_priv *priv)
 {
-	struct mii_bus *bus;
 	u32 reset_done = 0;
 	u32 retries = 500, i;
-
-	bus = priv->mii_bus;
+	struct mii_bus *bus = priv->mii_bus;
 
 	while (reset_done != GENMASK(AR40XX_NUM_PHYS - 1, 0)) {
-		if (retries-- == 0)
-			return -ETIMEDOUT;
+		if (retries-- == 0) {
+			pr_warn("Failed to reset all phys, result = 0x%x!\n",
+				reset_done);
+			return;
+		}
 
-		msleep(1);
+		/* 1ms should be plenty of time.
+		 * 802.3 spec allows for a max wait time of 500ms
+		 */
+		usleep_range(1000, 2000);
 
 		for (i = 0; i < AR40XX_NUM_PHYS; i++) {
 			int val;
@@ -204,14 +208,12 @@ ar40xx_phy_poll_reset(struct ar40xx_priv *priv)
 
 			val = mdiobus_read(bus, i, MII_BMCR);
 			if (val < 0)
-				return val;
+				continue;
 
 			if (!(val & BMCR_RESET))
 				reset_done |= BIT(i);
 		}
 	}
-
-	return 0;
 }
 
 static void
@@ -891,8 +893,8 @@ ar40xx_ess_reset(struct ar40xx_priv *priv)
 	reset_control_assert(priv->ess_rst);
 	mdelay(10);
 	reset_control_deassert(priv->ess_rst);
-	/* To wait for the end of ess reset
-	  * it cost 5~10ms for all inner tables init done
+	/* Waiting for all inner tables init done.
+	  * It cost 5~10ms.
 	  */
 	mdelay(10);
 
