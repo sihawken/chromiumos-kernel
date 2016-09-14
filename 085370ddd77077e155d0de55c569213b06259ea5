@@ -36,6 +36,24 @@
     },
     {
       "key": {
+        "uuid": "abf6bee3_69898124",
+        "filename": "drivers/gpu/drm/rockchip/cdn-dp-core.c",
+        "patchSetId": 50
+      },
+      "lineNbr": 975,
+      "author": {
+        "id": 1114394
+      },
+      "writtenOn": "2016-09-14T11:54:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4b3b825a_5adbf538",
+      "revId": "085370ddd77077e155d0de55c569213b06259ea5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4b3b825a_f5c69a3f",
         "filename": "drivers/gpu/drm/rockchip/cdn-dp-core.c",
         "patchSetId": 50
@@ -47,6 +65,24 @@
       "writtenOn": "2016-09-12T23:24:29Z",
       "side": 1,
       "message": "I don\u0027t see if and where the worker is canceled on error.\nAlso, if one of the workers executed, and if is successfully requested the firmware, I don\u0027t see where it would be released on error.",
+      "revId": "085370ddd77077e155d0de55c569213b06259ea5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "abf6bee3_29938952",
+        "filename": "drivers/gpu/drm/rockchip/cdn-dp-core.c",
+        "patchSetId": 50
+      },
+      "lineNbr": 1035,
+      "author": {
+        "id": 1114394
+      },
+      "writtenOn": "2016-09-14T11:54:42Z",
+      "side": 1,
+      "message": "Do we need check the return value of schedule_work?\nAnd someone requested the firmware, I think we do want to release it until remove/shut_down, since the firmware will be loaded every time when DP start work.",
+      "parentUuid": "4b3b825a_f5c69a3f",
       "revId": "085370ddd77077e155d0de55c569213b06259ea5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -70,6 +106,24 @@
     },
     {
       "key": {
+        "uuid": "abf6bee3_09a7adaa",
+        "filename": "drivers/gpu/drm/rockchip/cdn-dp-core.c",
+        "patchSetId": 50
+      },
+      "lineNbr": 1053,
+      "author": {
+        "id": 1114394
+      },
+      "writtenOn": "2016-09-14T11:54:42Z",
+      "side": 1,
+      "message": "why?",
+      "parentUuid": "4b3b825a_15f3fe9a",
+      "revId": "085370ddd77077e155d0de55c569213b06259ea5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4b3b825a_7acef9ae",
         "filename": "drivers/gpu/drm/rockchip/cdn-dp-reg.c",
         "patchSetId": 50
@@ -81,6 +135,24 @@
       "writtenOn": "2016-09-12T23:24:29Z",
       "side": 1,
       "message": "Why not just pass VIF_BYPASS_INTERLACE as argument ?",
+      "revId": "085370ddd77077e155d0de55c569213b06259ea5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8b0adad0_da5b65f3",
+        "filename": "drivers/gpu/drm/rockchip/cdn-dp-reg.c",
+        "patchSetId": 50
+      },
+      "lineNbr": 632,
+      "author": {
+        "id": 1114394
+      },
+      "writtenOn": "2016-09-14T11:54:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4b3b825a_7acef9ae",
       "revId": "085370ddd77077e155d0de55c569213b06259ea5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -104,6 +176,24 @@
     },
     {
       "key": {
+        "uuid": "8b0adad0_3a61c1a8",
+        "filename": "drivers/gpu/drm/rockchip/cdn-dp-reg.c",
+        "patchSetId": 50
+      },
+      "lineNbr": 725,
+      "author": {
+        "id": 1114394
+      },
+      "writtenOn": "2016-09-14T11:54:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4b3b825a_1af80ddd",
+      "revId": "085370ddd77077e155d0de55c569213b06259ea5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4b3b825a_3af151f4",
         "filename": "drivers/gpu/drm/rockchip/cdn-dp-reg.c",
         "patchSetId": 50
@@ -115,6 +205,24 @@
       "writtenOn": "2016-09-12T23:24:29Z",
       "side": 1,
       "message": "The above two lines are identical to \"val \u003d mode-\u003evdisplay;\".",
+      "revId": "085370ddd77077e155d0de55c569213b06259ea5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8b0adad0_1a5e7de2",
+        "filename": "drivers/gpu/drm/rockchip/cdn-dp-reg.c",
+        "patchSetId": 50
+      },
+      "lineNbr": 746,
+      "author": {
+        "id": 1114394
+      },
+      "writtenOn": "2016-09-14T11:54:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4b3b825a_3af151f4",
       "revId": "085370ddd77077e155d0de55c569213b06259ea5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -138,6 +246,24 @@
     },
     {
       "key": {
+        "uuid": "8b0adad0_7a6b3988",
+        "filename": "drivers/gpu/drm/rockchip/cdn-dp-reg.c",
+        "patchSetId": 50
+      },
+      "lineNbr": 753,
+      "author": {
+        "id": 1114394
+      },
+      "writtenOn": "2016-09-14T11:54:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4b3b825a_bad32154",
+      "revId": "085370ddd77077e155d0de55c569213b06259ea5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4b3b825a_dad86572",
         "filename": "drivers/gpu/drm/rockchip/cdn-dp-reg.c",
         "patchSetId": 50
@@ -155,6 +281,24 @@
     },
     {
       "key": {
+        "uuid": "8b0adad0_5a68f589",
+        "filename": "drivers/gpu/drm/rockchip/cdn-dp-reg.c",
+        "patchSetId": 50
+      },
+      "lineNbr": 758,
+      "author": {
+        "id": 1114394
+      },
+      "writtenOn": "2016-09-14T11:54:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4b3b825a_dad86572",
+      "revId": "085370ddd77077e155d0de55c569213b06259ea5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4b3b825a_fa4c4942",
         "filename": "drivers/gpu/drm/rockchip/cdn-dp-reg.c",
         "patchSetId": 50
@@ -166,6 +310,24 @@
       "writtenOn": "2016-09-12T23:24:29Z",
       "side": 1,
       "message": "clean ?",
+      "revId": "085370ddd77077e155d0de55c569213b06259ea5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8b0adad0_ba73117a",
+        "filename": "drivers/gpu/drm/rockchip/cdn-dp-reg.c",
+        "patchSetId": 50
+      },
+      "lineNbr": 783,
+      "author": {
+        "id": 1114394
+      },
+      "writtenOn": "2016-09-14T11:54:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4b3b825a_fa4c4942",
       "revId": "085370ddd77077e155d0de55c569213b06259ea5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
