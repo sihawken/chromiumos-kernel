@@ -89,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "6be6865b_9607fabd",
+        "filename": "drivers/gpu/drm/rockchip/cdn-dp-core.c",
+        "patchSetId": 50
+      },
+      "lineNbr": 1035,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2016-09-14T13:23:38Z",
+      "side": 1,
+      "message": "If the 1st port is successfully registered, the worker may be scheduled to run. If the 2nd port registration fails, I would have thought it prudent to ensure that it is canceled. If it already started, it may have requested the firmware, which will never be released in the error path.",
+      "parentUuid": "abf6bee3_29938952",
+      "revId": "085370ddd77077e155d0de55c569213b06259ea5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4b3b825a_15f3fe9a",
         "filename": "drivers/gpu/drm/rockchip/cdn-dp-core.c",
         "patchSetId": 50
@@ -118,6 +136,24 @@
       "side": 1,
       "message": "why?",
       "parentUuid": "4b3b825a_15f3fe9a",
+      "revId": "085370ddd77077e155d0de55c569213b06259ea5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6be6865b_b6eddef1",
+        "filename": "drivers/gpu/drm/rockchip/cdn-dp-core.c",
+        "patchSetId": 50
+      },
+      "lineNbr": 1053,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2016-09-14T13:23:38Z",
+      "side": 1,
+      "message": "Because it may be running ?",
+      "parentUuid": "abf6bee3_09a7adaa",
       "revId": "085370ddd77077e155d0de55c569213b06259ea5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
