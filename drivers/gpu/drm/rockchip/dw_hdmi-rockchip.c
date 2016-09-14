@@ -207,7 +207,7 @@ static const struct dw_hdmi_curr_ctrl rockchip_cur_ctr[] = {
 	},
 };
 
-static const struct dw_hdmi_phy_config rockchip_phy_config[] = {
+static struct dw_hdmi_phy_config rockchip_phy_config[] = {
 	/*pixelclk   symbol   term   vlev*/
 	{ CLK_PLUS_SLOP(74250000),  0x8009, 0x0004, 0x0272},
 	{ CLK_PLUS_SLOP(165000000), 0x802b, 0x0004, 0x0209},
@@ -217,12 +217,36 @@ static const struct dw_hdmi_phy_config rockchip_phy_config[] = {
 
 static int rockchip_hdmi_parse_dt(struct rockchip_hdmi *hdmi)
 {
+	u16 phy_cfg[(ARRAY_SIZE(rockchip_phy_config) - 1) * 3];
 	struct device_node *np = hdmi->dev->of_node;
+	struct property *prop;
+	int cnt;
+	int i;
 
 	hdmi->regmap = syscon_regmap_lookup_by_phandle(np, "rockchip,grf");
 	if (IS_ERR(hdmi->regmap)) {
 		dev_err(hdmi->dev, "Unable to get rockchip,grf\n");
 		return PTR_ERR(hdmi->regmap);
+	}
+
+	/* rewrite HDMI PHY configure parameters */
+	prop = of_find_property(np, "rockchip,hdmi-phy-config", NULL);
+	if (prop) {
+		cnt = of_property_count_u16_elems(np,
+						  "rockchip,hdmi-phy-config");
+		if (cnt != (ARRAY_SIZE(rockchip_phy_config) - 1) * 3) {
+			dev_err(hdmi->dev, "Invalid hdmi-phy-config params\n");
+			return -EINVAL;
+		}
+
+		of_property_read_u16_array(np, "rockchip,hdmi-phy-config",
+					   phy_cfg, cnt);
+
+		for (i = 0; i < ARRAY_SIZE(rockchip_phy_config) - 1; i++) {
+			rockchip_phy_config[i].sym_ctr = phy_cfg[i * 3];
+			rockchip_phy_config[i].term = phy_cfg[i * 3 + 1];
+			rockchip_phy_config[i].vlev_ctr = phy_cfg[i * 3 + 2];
+		}
 	}
 
 	return 0;
