@@ -2,6 +2,52 @@
   "comments": [
     {
       "key": {
+        "uuid": "8b0adad0_5def4f7a",
+        "filename": "drivers/mfd/cros_ec_spi.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 222,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2016-09-15T11:42:33Z",
+      "side": 1,
+      "message": "I\u0027m not an expert on the protocol, but we\u0027d have to think very carefully here and test a lot before doing this.  This code is shared among a lot of systems, and (I think) it\u0027s possible that on some systems it\u0027s normal and expected to get lots of EC_SPI_OLD_READY messages and then later proceed to get a normal message.",
+      "range": {
+        "startLine": 220,
+        "startChar": 0,
+        "endLine": 222,
+        "endChar": 2
+      },
+      "revId": "91b6af61899acb54190330b9b25c43402b9d6299",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8b0adad0_7df21362",
+        "filename": "drivers/platform/chrome/cros_ec_proto.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2016-09-15T11:42:33Z",
+      "side": 1,
+      "message": "Seems like you\u0027d want a loop in case you get more than one in a row?",
+      "range": {
+        "startLine": 70,
+        "startChar": 0,
+        "endLine": 73,
+        "endChar": 2
+      },
+      "revId": "91b6af61899acb54190330b9b25c43402b9d6299",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8b0adad0_bd9b0b67",
         "filename": "drivers/platform/chrome/cros_ec_proto.c",
         "patchSetId": 1
