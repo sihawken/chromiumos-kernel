@@ -154,11 +154,10 @@
 				};
 			};
 
-			i2c_1_pins: i2c_1_pinmux {
+			i2c_2_pins: i2c_2_pinmux {
 				mux {
 					pins = "gpio34", "gpio35";
-					function = "blsp_i2c1";
-					drive-open-drain;
+					function = "gpio";
 				};
 			};
 
@@ -321,10 +320,15 @@
 			};
 		};
 
-		i2c_1: i2c@78b8000 { /* BLSP1 QUP3 */
-			pinctrl-0 = <&i2c_1_pins>;
-			pinctrl-names = "default";
-			status = "ok";
+		i2c_2: i2c@0 {
+			pinctrl-0 = <&i2c_2_pins>;
+			compatible = "i2c-gpio";
+			gpios = <&tlmm 35 0 /* sda */
+				&tlmm 34 0 /* scl */
+				>;
+			//i2c-gpio,sda-open-drain;
+			//i2c-gpio,scl-open-drain;
+			i2c-gpio,delay-us = <2>;	/* ~100 kHz */
 			lp55231@32 {
 				compatible = "national,lp5523";
 				reg = <0x32>;
