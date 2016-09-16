@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "5008931b_18b64591",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2016-09-16T09:34:37Z",
+      "side": 1,
+      "message": "This should be \u0027PCI: rockchip:\u0027",
+      "range": {
+        "startLine": 7,
+        "startChar": 16,
+        "endLine": 7,
+        "endChar": 30
+      },
+      "revId": "d5dd959a9699c2437e8de3bcbb55b8167400b4d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5008931b_d8b68dd6",
         "filename": "/COMMIT_MSG",
         "patchSetId": 1
