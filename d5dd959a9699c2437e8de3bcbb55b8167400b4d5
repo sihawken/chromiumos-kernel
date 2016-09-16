@@ -117,6 +117,30 @@
     },
     {
       "key": {
+        "uuid": "eb243697_2ef88642",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1150214
+      },
+      "writtenOn": "2016-09-16T16:53:59Z",
+      "side": 1,
+      "message": "I think this is still not over. I sometimes see link not getting into L1 even though the wifi is powered off, and we\u0027ve set it to 24us. And I\u0027ve also seen it enter L1 (and apparently staying there) with heavy wifi activity (internet speed test). So I think we may need to look at more parameters.",
+      "parentUuid": "5008931b_78ef81b1",
+      "range": {
+        "startLine": 17,
+        "startChar": 0,
+        "endLine": 17,
+        "endChar": 37
+      },
+      "revId": "d5dd959a9699c2437e8de3bcbb55b8167400b4d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5008931b_58f4bd81",
         "filename": "/COMMIT_MSG",
         "patchSetId": 1
@@ -163,6 +187,30 @@
     },
     {
       "key": {
+        "uuid": "eb243697_3a93655b",
+        "filename": "drivers/pci/host/pcie-rockchip.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1150214
+      },
+      "writtenOn": "2016-09-16T16:53:59Z",
+      "side": 1,
+      "message": "Left overs from copy paste :-(. I\u0027ll send another version.",
+      "parentUuid": "5008931b_18d525e0",
+      "range": {
+        "startLine": 102,
+        "startChar": 0,
+        "endLine": 104,
+        "endChar": 41
+      },
+      "revId": "d5dd959a9699c2437e8de3bcbb55b8167400b4d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5008931b_f8b951c6",
         "filename": "drivers/pci/host/pcie-rockchip.c",
         "patchSetId": 1
@@ -174,6 +222,30 @@
       "writtenOn": "2016-09-16T02:59:02Z",
       "side": 1,
       "message": "Personally, I wouldn\u0027t use a fixed macro for 24us. It\u0027s a straightforward calculation of:\n\n  value \u003d time / 8ns\n\nso just encode that, and then the only magic constant is time\u003d24000ns",
+      "range": {
+        "startLine": 536,
+        "startChar": 11,
+        "endLine": 536,
+        "endChar": 43
+      },
+      "revId": "d5dd959a9699c2437e8de3bcbb55b8167400b4d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "eb243697_1a96a94a",
+        "filename": "drivers/pci/host/pcie-rockchip.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 536,
+      "author": {
+        "id": 1150214
+      },
+      "writtenOn": "2016-09-16T16:53:59Z",
+      "side": 1,
+      "message": "ok",
+      "parentUuid": "5008931b_f8b951c6",
       "range": {
         "startLine": 536,
         "startChar": 11,
