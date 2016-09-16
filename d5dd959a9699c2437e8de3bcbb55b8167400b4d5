@@ -1,0 +1,165 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5008931b_d8b68dd6",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2016-09-16T02:59:02Z",
+      "side": 1,
+      "message": "nit: likelihood",
+      "range": {
+        "startLine": 9,
+        "startChar": 19,
+        "endLine": 9,
+        "endChar": 29
+      },
+      "revId": "d5dd959a9699c2437e8de3bcbb55b8167400b4d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5008931b_b8c3d92a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2016-09-16T02:59:02Z",
+      "side": 1,
+      "message": "I\u0027m not so sure we can really come up with a \"better\" fix, so we might not take this out. Only caveat is...",
+      "range": {
+        "startLine": 14,
+        "startChar": 0,
+        "endLine": 14,
+        "endChar": 53
+      },
+      "revId": "d5dd959a9699c2437e8de3bcbb55b8167400b4d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5008931b_98c0151f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2016-09-16T02:59:02Z",
+      "side": 1,
+      "message": "...we haven\u0027t really proved what a good universal value should be. I guess a better value would require some survey of other PCIe devices?",
+      "range": {
+        "startLine": 15,
+        "startChar": 5,
+        "endLine": 15,
+        "endChar": 49
+      },
+      "revId": "d5dd959a9699c2437e8de3bcbb55b8167400b4d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5008931b_78ef81b1",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2016-09-16T02:59:02Z",
+      "side": 1,
+      "message": "I don\u0027t think we\u0027re worried about this. We just want to be able to *sometimes* get into L1, at least when the link is idle enough.",
+      "range": {
+        "startLine": 17,
+        "startChar": 0,
+        "endLine": 17,
+        "endChar": 37
+      },
+      "revId": "d5dd959a9699c2437e8de3bcbb55b8167400b4d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5008931b_58f4bd81",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2016-09-16T02:59:02Z",
+      "side": 1,
+      "message": "Well, it\u0027s just as hacky as the driver is currently. It assumes we never handle PCIe hotplug, and we do link training and width configuration exactly once: at probe time.",
+      "range": {
+        "startLine": 20,
+        "startChar": 26,
+        "endLine": 21,
+        "endChar": 16
+      },
+      "revId": "d5dd959a9699c2437e8de3bcbb55b8167400b4d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5008931b_18d525e0",
+        "filename": "drivers/pci/host/pcie-rockchip.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2016-09-16T02:59:02Z",
+      "side": 1,
+      "message": "What are these?",
+      "range": {
+        "startLine": 102,
+        "startChar": 0,
+        "endLine": 104,
+        "endChar": 41
+      },
+      "revId": "d5dd959a9699c2437e8de3bcbb55b8167400b4d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5008931b_f8b951c6",
+        "filename": "drivers/pci/host/pcie-rockchip.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 536,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2016-09-16T02:59:02Z",
+      "side": 1,
+      "message": "Personally, I wouldn\u0027t use a fixed macro for 24us. It\u0027s a straightforward calculation of:\n\n  value \u003d time / 8ns\n\nso just encode that, and then the only magic constant is time\u003d24000ns",
+      "range": {
+        "startLine": 536,
+        "startChar": 11,
+        "endLine": 536,
+        "endChar": 43
+      },
+      "revId": "d5dd959a9699c2437e8de3bcbb55b8167400b4d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
