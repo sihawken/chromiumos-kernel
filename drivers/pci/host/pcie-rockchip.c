@@ -95,6 +95,9 @@
 #define   PCIE_CORE_PL_CONF_SPEED_MASK		0x00000018
 #define   PCIE_CORE_PL_CONF_LANE_MASK		0x00000006
 #define   PCIE_CORE_PL_CONF_LANE_SHIFT		1
+#define PCIE_CORE_PL_CONF		(PCIE_CORE_CTRL_MGMT_BASE + 0x4)
+#define   PCIE_CORE_FTS_GEN1			(0xff << 8)
+#define   PCIE_CORE_FTS_GEN2			(0xff << 16)
 #define PCIE_CORE_INT_STATUS		(PCIE_CORE_CTRL_MGMT_BASE + 0x20c)
 #define   PCIE_CORE_INT_PRFPE			BIT(0)
 #define   PCIE_CORE_INT_CRFPE			BIT(1)
@@ -465,6 +468,15 @@ static int rockchip_pcie_init_port(struct rockchip_pcie *rockchip)
 	 */
 	status = rockchip_pcie_read(rockchip, PCIE_RC_CONFIG_L1_SUBSTATE_CTRL2);
 	rockchip_pcie_write(rockchip, status, PCIE_RC_CONFIG_L1_SUBSTATE_CTRL2);
+
+	/*
+	 * Set FTS packets required for LTSSM to exit from L0s when sending TS1,
+	 * otherwise unexpected fallback to recover state would increase the exit
+	 * latency.
+	 */
+	status = rockchip_pcie_read(rockchip, PCIE_CORE_PL_CONF);
+	status |= PCIE_CORE_FTS_GEN1 | PCIE_CORE_FTS_GEN2;
+	rockchip_pcie_write(rockchip, status, PCIE_CORE_PL_CONF);
 
 	/* Enable Gen1 training */
 	rockchip_pcie_write(rockchip, PCIE_CLIENT_LINK_TRAIN_ENABLE,
