@@ -73,6 +73,30 @@
     },
     {
       "key": {
+        "uuid": "eb243697_fcd45f0e",
+        "filename": "drivers/mfd/cros_ec_spi.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 222,
+      "author": {
+        "id": 1000294
+      },
+      "writtenOn": "2016-09-19T19:52:22Z",
+      "side": 1,
+      "message": "At least for keys we should be OK, since the protocol sends key states rather than changes. i8042 still uses the other interfaces, not cros_ec AFAIK.\n\nThe question is, what can we do for now...we have various ideas about what we could do for later :-) I\u0027d argue for the smallest change that resolves the issue. Maybe this is it. I don\u0027t have enough info to make a call.",
+      "parentUuid": "eb243697_fc8c5f91",
+      "range": {
+        "startLine": 220,
+        "startChar": 0,
+        "endLine": 222,
+        "endChar": 2
+      },
+      "revId": "91b6af61899acb54190330b9b25c43402b9d6299",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8b0adad0_7df21362",
         "filename": "drivers/platform/chrome/cros_ec_proto.c",
         "patchSetId": 1
