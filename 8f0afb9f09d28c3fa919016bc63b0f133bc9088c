@@ -49,6 +49,54 @@
     },
     {
       "key": {
+        "uuid": "eb243697_d9f255fe",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2016-09-19T18:30:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "eb243697_d6b5c486",
+      "range": {
+        "startLine": 7,
+        "startChar": 32,
+        "endLine": 7,
+        "endChar": 61
+      },
+      "revId": "8f0afb9f09d28c3fa919016bc63b0f133bc9088c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "eb243697_f9f711eb",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2016-09-19T18:30:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "508b33e0_03b7d0d3",
+      "range": {
+        "startLine": 7,
+        "startChar": 32,
+        "endLine": 7,
+        "endChar": 61
+      },
+      "revId": "8f0afb9f09d28c3fa919016bc63b0f133bc9088c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "eb243697_968d0ce1",
         "filename": "/COMMIT_MSG",
         "patchSetId": 2
@@ -60,6 +108,24 @@
       "writtenOn": "2016-09-19T15:25:59Z",
       "side": 1,
       "message": "This is a bit misleading. The cache should be unconditionally flushed if WCE is set. I think this needs some explanation why flushing the write cache is insufficient and why it is necessary to stop the drive.",
+      "revId": "8f0afb9f09d28c3fa919016bc63b0f133bc9088c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "eb243697_59e7453c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2016-09-19T18:30:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "eb243697_968d0ce1",
       "revId": "8f0afb9f09d28c3fa919016bc63b0f133bc9088c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -137,6 +203,54 @@
     },
     {
       "key": {
+        "uuid": "eb243697_b6520802",
+        "filename": "drivers/ata/ahci.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1172,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2016-09-19T18:30:24Z",
+      "side": 1,
+      "message": "yes. powercycling devices at reboot is not allowed.",
+      "parentUuid": "eb243697_d6622440",
+      "range": {
+        "startLine": 1172,
+        "startChar": 1,
+        "endLine": 1172,
+        "endChar": 44
+      },
+      "revId": "8f0afb9f09d28c3fa919016bc63b0f133bc9088c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "eb243697_b91af922",
+        "filename": "drivers/ata/ahci.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1172,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2016-09-19T18:30:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "708af7dc_4165d2e4",
+      "range": {
+        "startLine": 1172,
+        "startChar": 1,
+        "endLine": 1172,
+        "endChar": 44
+      },
+      "revId": "8f0afb9f09d28c3fa919016bc63b0f133bc9088c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "508b33e0_a3c3842a",
         "filename": "drivers/ata/ahci.c",
         "patchSetId": 2
@@ -148,6 +262,30 @@
       "writtenOn": "2016-09-19T11:33:09Z",
       "side": 1,
       "message": "it\u0027s likely not the only one ?",
+      "range": {
+        "startLine": 1178,
+        "startChar": 14,
+        "endLine": 1178,
+        "endChar": 39
+      },
+      "revId": "8f0afb9f09d28c3fa919016bc63b0f133bc9088c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "eb243697_367d3874",
+        "filename": "drivers/ata/ahci.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1178,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2016-09-19T18:30:24Z",
+      "side": 1,
+      "message": "Which other one(s) have the issue?\nThis patch is last resort, we should fix GPIO setup in coreboot to prevent power cycle.",
+      "parentUuid": "508b33e0_a3c3842a",
       "range": {
         "startLine": 1178,
         "startChar": 14,
