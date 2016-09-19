@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "eb243697_fc8c5f91",
+        "filename": "drivers/mfd/cros_ec_spi.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 222,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2016-09-19T19:28:57Z",
+      "side": 1,
+      "message": "\u003e This is a low-level change and will affect all commands.\n \u003e \n \u003e It is worth checking what EC commands are \u0027idempotent\u0027, i.e. can be\n \u003e performed multiple times without causing problems. Can it happen\n \u003e that the EC gets the command and tries to reply, but the reply gets\n \u003e lost going to the AP?\n \u003e \n \u003e My understanding (out of date) is that reading keys is not\n \u003e idempotent, but reading and writing EC flash are. Losing a key one\n \u003e time in a million is not the end of the world. But are there\n \u003e important commands that cannot be repeated and would cause failure?\n \u003e \n \u003e I recall (perhaps incorrectly) that this problem happened only with\n \u003e a few commands (reset / flash ops) so another approach in the short\n \u003e term might be to retry those commands when an error is received. It\n \u003e might be less risky at this stage of the project.\n\nIf you want to properly handle retries and you want to handle commands that are not idempotent, you\u0027d want to add a cookie in each request and cache the last response.  If you see the same cookie as last time you simply spit out the last response again.  Obviously this changes the protocol, though.\n\nNote that losing keys can actually be quite bad since you will actually lose _half_ of a key (down / up).  If you miss an up you\u0027ll end up with repeating keys.  If you miss a down you get a dropped key (not as bad, but still not so great).",
+      "parentUuid": "eb243697_b968398b",
+      "range": {
+        "startLine": 220,
+        "startChar": 0,
+        "endLine": 222,
+        "endChar": 2
+      },
+      "revId": "91b6af61899acb54190330b9b25c43402b9d6299",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8b0adad0_7df21362",
         "filename": "drivers/platform/chrome/cros_ec_proto.c",
         "patchSetId": 1
