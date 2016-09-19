@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "eb243697_676ff8bc",
+        "filename": "drivers/usb/dwc3/dwc3-rockchip.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 312,
+      "author": {
+        "id": 1112825
+      },
+      "writtenOn": "2016-09-19T21:26:23Z",
+      "side": 1,
+      "message": "This HCD removal/add business is confusing, especially in cases where the HCD is removed when a cable is connected (I understand that it is added again in the work routine). Please add a big fat comment explaining why this is needed.",
+      "revId": "3bedbf2b0a7637422c9630b3a55b117728e73324",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "eb243697_a769f0b7",
+        "filename": "drivers/usb/dwc3/dwc3-rockchip.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 362,
+      "author": {
+        "id": 1112825
+      },
+      "writtenOn": "2016-09-19T21:26:23Z",
+      "side": 1,
+      "message": "As above, the HCD being added in remove() deserves a big fat comment.",
+      "revId": "3bedbf2b0a7637422c9630b3a55b117728e73324",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
