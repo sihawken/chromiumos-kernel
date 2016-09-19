@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "508b33e0_03b7d0d3",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000016
+      },
+      "writtenOn": "2016-09-19T11:33:09Z",
+      "side": 1,
+      "message": "the bikeshedding part of me is finding this title confusing.\nyou are preventing only the \u0027unexpected\u0027 part of the power loss...",
+      "range": {
+        "startLine": 7,
+        "startChar": 32,
+        "endLine": 7,
+        "endChar": 61
+      },
+      "revId": "8f0afb9f09d28c3fa919016bc63b0f133bc9088c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "708af7dc_4165d2e4",
+        "filename": "drivers/ata/ahci.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1172,
+      "author": {
+        "id": 1000016
+      },
+      "writtenOn": "2016-09-19T11:33:09Z",
+      "side": 1,
+      "message": "Probably worth a more explicit comment, e.g.\nmachines cutting power to the SSD during a warm reboot must send a STANDY_IMMEDIATE before to prevent unclean shutdown of the disk.",
+      "range": {
+        "startLine": 1172,
+        "startChar": 1,
+        "endLine": 1172,
+        "endChar": 44
+      },
+      "revId": "8f0afb9f09d28c3fa919016bc63b0f133bc9088c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "508b33e0_a3c3842a",
+        "filename": "drivers/ata/ahci.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1178,
+      "author": {
+        "id": 1000016
+      },
+      "writtenOn": "2016-09-19T11:33:09Z",
+      "side": 1,
+      "message": "it\u0027s likely not the only one ?",
+      "range": {
+        "startLine": 1178,
+        "startChar": 14,
+        "endLine": 1178,
+        "endChar": 39
+      },
+      "revId": "8f0afb9f09d28c3fa919016bc63b0f133bc9088c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
