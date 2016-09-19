@@ -25,6 +25,47 @@
     },
     {
       "key": {
+        "uuid": "eb243697_d6b5c486",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2016-09-19T15:25:59Z",
+      "side": 1,
+      "message": "Yes, we are not really preventing an unexpected power loss, we are handling it.",
+      "parentUuid": "508b33e0_03b7d0d3",
+      "range": {
+        "startLine": 7,
+        "startChar": 32,
+        "endLine": 7,
+        "endChar": 61
+      },
+      "revId": "8f0afb9f09d28c3fa919016bc63b0f133bc9088c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "eb243697_968d0ce1",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2016-09-19T15:25:59Z",
+      "side": 1,
+      "message": "This is a bit misleading. The cache should be unconditionally flushed if WCE is set. I think this needs some explanation why flushing the write cache is insufficient and why it is necessary to stop the drive.",
+      "revId": "8f0afb9f09d28c3fa919016bc63b0f133bc9088c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "708af7dc_4165d2e4",
         "filename": "drivers/ata/ahci.c",
         "patchSetId": 2
