@@ -48,6 +48,30 @@
     },
     {
       "key": {
+        "uuid": "eb243697_d6622440",
+        "filename": "drivers/ata/ahci.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1172,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2016-09-19T13:26:16Z",
+      "side": 1,
+      "message": "Doesn\u0027t that mean that any machine with an SSD is vulnerable if it is powered off during the reboot ?",
+      "parentUuid": "708af7dc_4165d2e4",
+      "range": {
+        "startLine": 1172,
+        "startChar": 1,
+        "endLine": 1172,
+        "endChar": 44
+      },
+      "revId": "8f0afb9f09d28c3fa919016bc63b0f133bc9088c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "508b33e0_a3c3842a",
         "filename": "drivers/ata/ahci.c",
         "patchSetId": 2
