@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "eb243697_b968398b",
+        "filename": "drivers/mfd/cros_ec_spi.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 222,
+      "author": {
+        "id": 1165921
+      },
+      "writtenOn": "2016-09-19T18:26:57Z",
+      "side": 1,
+      "message": "This is a low-level change and will affect all commands.\n\nIt is worth checking what EC commands are \u0027idempotent\u0027, i.e. can be performed multiple times without causing problems. Can it happen that the EC gets the command and tries to reply, but the reply gets lost going to the AP?\n\nMy understanding (out of date) is that reading keys is not idempotent, but reading and writing EC flash are. Losing a key one time in a million is not the end of the world. But are there important commands that cannot be repeated and would cause failure?\n\nI recall (perhaps incorrectly) that this problem happened only with a few commands (reset / flash ops) so another approach in the short term might be to retry those commands when an error is received. It might be less risky at this stage of the project.",
+      "parentUuid": "8b0adad0_5def4f7a",
+      "range": {
+        "startLine": 220,
+        "startChar": 0,
+        "endLine": 222,
+        "endChar": 2
+      },
+      "revId": "91b6af61899acb54190330b9b25c43402b9d6299",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8b0adad0_7df21362",
         "filename": "drivers/platform/chrome/cros_ec_proto.c",
         "patchSetId": 1
