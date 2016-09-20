@@ -33,6 +33,23 @@
       "revId": "dd8bd93c0cac6957abc4aa27087ec8e26941272a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "708af7dc_01382a87",
+        "filename": "drivers/media/platform/s5p-mfc/s5p_mfc_enc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 813,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2016-09-20T13:38:13Z",
+      "side": 1,
+      "message": "Not sure how possibly it is for strm_size to be a negative error code, but I think it would generally make sense to explicitly check for \u003e 0 in the condition for vb2_set_plane_payload() to get some sensible size.",
+      "revId": "dd8bd93c0cac6957abc4aa27087ec8e26941272a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
