@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5008931b_bb2753d3",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-09-20T11:30:28Z",
+      "side": 1,
+      "message": "s/[media] //\nI remember Pawel said we no longer need to add [media] prefix. mfc-s5p prefix is enough.",
+      "revId": "dd8bd93c0cac6957abc4aa27087ec8e26941272a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5008931b_db1a0785",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-09-20T11:30:28Z",
+      "side": 1,
+      "message": "s/driver/encoder driver/\n\ns/a buffer/an empty buffer/",
+      "revId": "dd8bd93c0cac6957abc4aa27087ec8e26941272a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
