@@ -22,6 +22,30 @@
       "revId": "069900b7f3ffbc48bd69e29af780fc1df25253a5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b0af0fac_5e52f12f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1116530
+      },
+      "writtenOn": "2016-09-21T18:37:37Z",
+      "side": 1,
+      "message": "Yes, this fix is generic; applicable to other codecs also if they have set symmetry flags in Codec driver.\nIn reef board, Dialog DA7219 headset codec is used and symmetry flags are set in this Codec driver.",
+      "parentUuid": "10b0dbbd_ef7e31b5",
+      "range": {
+        "startLine": 20,
+        "startChar": 24,
+        "endLine": 20,
+        "endChar": 30
+      },
+      "revId": "069900b7f3ffbc48bd69e29af780fc1df25253a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
