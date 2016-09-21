@@ -63,7 +63,10 @@
 #define VPU_DMEM_EXT0_ADDR	0x0014
 #define VPU_DMEM_EXT1_ADDR	0x0018
 #define HOST_TO_VPU		0x0024
+#define VPU_INT_STATUS		0x0034
 #define VPU_PC_REG		0x0060
+#define VPU_SP_REG		0x0064
+#define VPU_RA_REG		0x0068
 #define VPU_WDT_REG		0x0084
 
 /* vpu inter-processor communication interrupt */
@@ -268,6 +271,35 @@ static int vpu_clock_enable(struct mtk_vpu *vpu)
 	return ret;
 }
 
+static void dump_hex_buf(unsigned char *prefix, unsigned char *buf,
+			 unsigned int len)
+{
+	print_hex_dump(KERN_INFO, prefix, DUMP_PREFIX_ADDRESS, 16, 1, buf,
+		       SHARE_BUF_SIZE, false);
+}
+
+static void vpu_dupm_status(struct mtk_vpu *vpu)
+{
+	unsigned char *send_buf = vpu->send_buf->share_buf;
+	unsigned char *recv_obj = vpu->recv_buf->share_buf;
+
+	dev_info(vpu->dev,
+		 "vpu: running %x, pc = 0x%x, ra = 0x%x, sp = 0x%x\n",
+		 vpu_running(vpu), vpu_cfg_readl(vpu, VPU_PC_REG),
+		 vpu_cfg_readl(vpu, VPU_RA_REG),
+		 vpu_cfg_readl(vpu, VPU_SP_REG));
+
+	dev_info(vpu->dev,
+		 "vpu: int = 0x%x, hv = 0x%x, vh = 0x%x, wdt = 0x%x\n",
+		 vpu_cfg_readl(vpu, VPU_INT_STATUS),
+		 vpu_cfg_readl(vpu, HOST_TO_VPU),
+		 vpu_cfg_readl(vpu, VPU_TO_HOST),
+		 vpu_cfg_readl(vpu, VPU_WDT_REG));
+
+	dump_hex_buf("send buffer: ", send_buf, SHARE_BUF_SIZE);
+	dump_hex_buf("recv buffer: ", recv_obj, SHARE_BUF_SIZE);
+}
+
 int vpu_ipi_register(struct platform_device *pdev,
 		     enum ipi_id id, ipi_handler_t handler,
 		     const char *name, void *priv)
@@ -327,6 +359,7 @@ int vpu_ipi_send(struct platform_device *pdev,
 	do {
 		if (time_after(jiffies, timeout)) {
 			dev_err(vpu->dev, "vpu_ipi_send: IPI timeout!\n");
+			vpu_dupm_status(vpu);
 			ret = -EIO;
 			goto mut_unlock;
 		}
@@ -347,7 +380,9 @@ int vpu_ipi_send(struct platform_device *pdev,
 	ret = wait_event_timeout(vpu->ack_wq, vpu->ipi_id_ack[id], timeout);
 	vpu->ipi_id_ack[id] = false;
 	if (ret == 0) {
-		dev_err(vpu->dev, "vpu ipi %d ack time out !", id);
+		dev_err(vpu->dev, "vpu ipi %d ack time out !\n", id);
+		/* vpu register status */
+		vpu_dupm_status(vpu);
 		ret = -EIO;
 		goto clock_disable;
 	}
