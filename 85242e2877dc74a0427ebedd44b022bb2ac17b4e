@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "30d87f3a_7fee2fb3",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2016-09-21T04:32:40Z",
+      "side": 1,
+      "message": "TEST\u003d mention here what systems this kernel was booted on as a sanity check.",
+      "range": {
+        "startLine": 74,
+        "startChar": 5,
+        "endLine": 74,
+        "endChar": 9
+      },
+      "revId": "85242e2877dc74a0427ebedd44b022bb2ac17b4e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "30d87f3a_5fe96ba8",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2016-09-21T04:32:40Z",
+      "side": 1,
+      "message": "nit: usually, I like to move this between Signed-off-by \u0026 Change-Id.  This would leave the original commit message intact.",
+      "range": {
+        "startLine": 73,
+        "startChar": 0,
+        "endLine": 75,
+        "endChar": 0
+      },
+      "revId": "85242e2877dc74a0427ebedd44b022bb2ac17b4e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
