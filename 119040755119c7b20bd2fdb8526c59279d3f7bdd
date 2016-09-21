@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "30a6bfc4_2f79e920",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2016-09-21T05:31:00Z",
+      "side": 1,
+      "message": "nit: I think mentioning here that it\u0027s because some codecs don\u0027t have a special header preceding the stream (e.g. VP8) would be useful.",
+      "revId": "119040755119c7b20bd2fdb8526c59279d3f7bdd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
