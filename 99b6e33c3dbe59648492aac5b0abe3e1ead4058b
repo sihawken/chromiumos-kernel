@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b0af0fac_c4f2b485",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2016-09-21T20:57:03Z",
+      "side": 1,
+      "message": "CHROMIUM: ARM: dts: rockchip: fix touchscreen binding on Tiger",
+      "revId": "99b6e33c3dbe59648492aac5b0abe3e1ead4058b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b0af0fac_a4f7a873",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2016-09-21T20:57:03Z",
+      "side": 1,
+      "message": "No, please keep the changes in the DTS binding.",
+      "revId": "99b6e33c3dbe59648492aac5b0abe3e1ead4058b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
