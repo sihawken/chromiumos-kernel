@@ -1019,7 +1019,7 @@ static ssize_t analogix_dp_get_psr_status(struct analogix_dp_device *dp)
 }
 
 int analogix_dp_send_psr_spd(struct analogix_dp_device *dp,
-			     struct edp_vsc_psr *vsc)
+			     struct edp_vsc_psr *vsc, bool check)
 {
 	unsigned int val;
 	int ret;
@@ -1065,14 +1065,16 @@ int analogix_dp_send_psr_spd(struct analogix_dp_device *dp,
 	val |= IF_EN;
 	writel(val, dp->reg_base + ANALOGIX_DP_PKT_SEND_CTL);
 
-	ret = readx_poll_timeout(analogix_dp_get_psr_status, dp, psr_status,
-		psr_status >= 0 &&
-		((vsc->DB1 && psr_status == DP_PSR_SINK_ACTIVE_RFB) ||
-		(!vsc->DB1 && psr_status == DP_PSR_SINK_INACTIVE)), 1500,
-		DP_TIMEOUT_PSR_LOOP_MS * 1000);
-	if (ret) {
-		dev_warn(dp->dev, "Failed to apply PSR %d\n", ret);
-		return ret;
+	if (check) {
+		ret = readx_poll_timeout(analogix_dp_get_psr_status, dp,
+			psr_status, psr_status >= 0 &&
+			((vsc->DB1 && psr_status == DP_PSR_SINK_ACTIVE_RFB) ||
+			(!vsc->DB1 && psr_status == DP_PSR_SINK_INACTIVE)),
+			1500, DP_TIMEOUT_PSR_LOOP_MS * 1000);
+		if (ret) {
+			dev_warn(dp->dev, "Failed to apply PSR %d\n", ret);
+			return ret;
+		}
 	}
 	return 0;
 }
