@@ -189,6 +189,30 @@
     },
     {
       "key": {
+        "uuid": "d04e430b_e274a264",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2016-09-22T19:31:07Z",
+      "side": 1,
+      "message": "Oops, I really thought I posted this comment days ago. I guess it was just left in my Drafts, and hung along when I commented again. Sorry about that...",
+      "parentUuid": "10b0dbbd_698ec189",
+      "range": {
+        "startLine": 17,
+        "startChar": 0,
+        "endLine": 17,
+        "endChar": 37
+      },
+      "revId": "d5dd959a9699c2437e8de3bcbb55b8167400b4d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5008931b_58f4bd81",
         "filename": "/COMMIT_MSG",
         "patchSetId": 1
