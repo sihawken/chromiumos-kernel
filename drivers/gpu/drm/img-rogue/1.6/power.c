@@ -1104,21 +1104,25 @@ PVRSRV_ERROR PVRSRVDevicePreClockSpeedChange(IMG_UINT32	ui32DeviceIndex,
 			} END_LOOP_UNTIL_TIMEOUT();
 		}
 
-		eError = psPowerDevice->pfnPreClockSpeedChange(psPowerDevice->hDevCookie,
-													   psPowerDevice->eCurrentPowerState);
-
-		if ((eError != PVRSRV_OK) && (eError != PVRSRV_ERROR_DEVICE_POWER_CHANGE_DENIED))
+		if (eError != PVRSRV_OK)
 		{
-			PVR_DPF((PVR_DBG_ERROR,
-					"PVRSRVDevicePreClockSpeedChange : Device %u failed, error:0x%x",
-					ui32DeviceIndex, eError));
-		}
-	}
+			/* Either the idle request was denied (this can happen in some cases,
+			 * e.g. HWR in progress) or it timed out (and this is an error)
+			 */
 
-	if (eError != PVRSRV_OK)
-	{
-		PVRSRVPowerUnlock();
-		return eError;
+			if (eError != PVRSRV_ERROR_DEVICE_IDLE_REQUEST_DENIED)
+			{
+				PVR_DPF((PVR_DBG_ERROR,
+				         "PVRSRVDevicePreClockSpeedChange : Device %u failed (%s)",
+				         ui32DeviceIndex, PVRSRVGetErrorStringKM(eError)));
+			}
+
+			PVRSRVPowerUnlock();
+			return eError;
+		}
+
+		eError = psPowerDevice->pfnPreClockSpeedChange(psPowerDevice->hDevCookie,
+		                                               psPowerDevice->eCurrentPowerState);
 	}
 
 	ui64StopTimer = OSClockus();
