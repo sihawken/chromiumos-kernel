@@ -16,6 +16,86 @@
       "revId": "4dd6b224f35aac2d49cc24d12797ec17ec83afb6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "30407fd3_730dc896",
+        "filename": "drivers/net/ethernet/qualcomm/essedma/edma.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2016-09-22T16:15:56Z",
+      "side": 1,
+      "message": "The same variable is declared \"static\" in edma_axi.c. Two declarations shouldn\u0027t be necessary. Pick one and use it.\n\nCan then delete edma_set_static_txq() function as well.",
+      "revId": "4dd6b224f35aac2d49cc24d12797ec17ec83afb6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "30407fd3_53c1a420",
+        "filename": "drivers/net/ethernet/qualcomm/essedma/edma.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1560,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2016-09-22T16:15:56Z",
+      "side": 1,
+      "message": "Invert the logic and drop \"likely()\":\n\nIf (edma_static_txq)\n    return EDMA...;\nelse\n    return smp_processor_id();",
+      "revId": "4dd6b224f35aac2d49cc24d12797ec17ec83afb6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "30407fd3_33c42032",
+        "filename": "drivers/net/ethernet/qualcomm/essedma/edma.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1564,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2016-09-22T16:15:56Z",
+      "side": 1,
+      "message": "return smp_processor_id();",
+      "range": {
+        "startLine": 1561,
+        "startChar": 0,
+        "endLine": 1564,
+        "endChar": 13
+      },
+      "revId": "4dd6b224f35aac2d49cc24d12797ec17ec83afb6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "30407fd3_13febc51",
+        "filename": "drivers/net/ethernet/qualcomm/essedma/edma.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1985,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2016-09-22T16:15:56Z",
+      "side": 1,
+      "message": "This function seems very unnecessary.",
+      "range": {
+        "startLine": 1982,
+        "startChar": 0,
+        "endLine": 1985,
+        "endChar": 1
+      },
+      "revId": "4dd6b224f35aac2d49cc24d12797ec17ec83afb6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
