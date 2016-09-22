@@ -16,6 +16,24 @@
       "revId": "f554a70080abe6992c13892ae9f836f6448743c3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "30d87f3a_bf527764",
+        "filename": "arch/arm/boot/dts/rk3288-tiger-rev0.dts",
+        "patchSetId": 1
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1116329
+      },
+      "writtenOn": "2016-09-22T03:12:35Z",
+      "side": 0,
+      "message": "Yes. I updated the device name in elants_i2c.c.",
+      "parentUuid": "4b3b825a_e6627a40",
+      "revId": "f554a70080abe6992c13892ae9f836f6448743c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
