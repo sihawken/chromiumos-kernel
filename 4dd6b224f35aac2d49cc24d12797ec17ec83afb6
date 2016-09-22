@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "30407fd3_ff799f59",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1118439
+      },
+      "writtenOn": "2016-09-22T00:43:08Z",
+      "side": 1,
+      "message": "It would be good to add this:\n\"...through the same core.  This change will only affect the codepath immediately before the AQM and we do not see significant throughput degradation. It is needed so that the AQM modules can shape their queues according to their aggregated performance, instead of to individual per-CPU levels.\"",
+      "revId": "4dd6b224f35aac2d49cc24d12797ec17ec83afb6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
