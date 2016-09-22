@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d04e430b_829a7ebc",
+        "filename": "drivers/pci/host/pcie-rockchip.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 531,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2016-09-22T19:30:01Z",
+      "side": 1,
+      "message": "Might deserve a short explanation here in the comment about why?",
+      "range": {
+        "startLine": 531,
+        "startChar": 4,
+        "endLine": 531,
+        "endChar": 26
+      },
+      "revId": "0d7343ee2740a0e43dd89b21ba56d946f73395af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
