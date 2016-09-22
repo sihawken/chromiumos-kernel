@@ -135,6 +135,9 @@ static int mwifiex_pcie_suspend(struct device *dev)
 
 	hs_actived = mwifiex_enable_hs(adapter);
 
+	adapter->if_ops.disable_int(adapter);
+	flush_workqueue(adapter->workqueue);
+
 	/* Indicate device suspended */
 	adapter->is_suspended = true;
 	adapter->hs_enabling = false;
@@ -168,6 +171,8 @@ static int mwifiex_pcie_resume(struct device *dev)
 	}
 
 	adapter = card->adapter;
+
+	adapter->if_ops.enable_int(adapter);
 
 	if (!adapter->is_suspended) {
 		mwifiex_dbg(adapter, WARN,
