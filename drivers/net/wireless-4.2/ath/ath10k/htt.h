@@ -44,6 +44,7 @@ struct ath10k_per_peer_tx_stats {
 	u8 flags[ATH10K_TX_STATS_NO_OF_COMB_FB];
 	__le32 tx_duration;
 	u8 tx_ppdu_cnt;
+	u8 pad[3];
 } __packed;
 
 enum htt_dbg_stats_type {
