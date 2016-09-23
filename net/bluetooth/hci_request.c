@@ -1235,7 +1235,7 @@ static void cancel_adv_timeout(struct hci_dev *hdev)
  *
  * For instance == 0x00:
  * - force == true: All instances will be removed regardless of their timeout
- *   setting.
+ *   setting. The advertising intervals will be reset to the default values.
  * - force == false: Only instances that have a timeout will be removed.
  */
 void hci_req_clear_adv_instance(struct hci_dev *hdev, struct hci_request *req,
@@ -1267,6 +1267,11 @@ void hci_req_clear_adv_instance(struct hci_dev *hdev, struct hci_request *req,
 			if (!err)
 				mgmt_advertising_removed(NULL, hdev, rem_inst);
 		}
+
+		/* Reset advertising intervals to the default values. */
+		hci_dev_clear_flag(hdev, HCI_ADVERTISING_INTERVALS);
+		hdev->le_adv_min_interval = HCI_DEFAULT_LE_ADV_MIN_INTERVAL;
+		hdev->le_adv_max_interval = HCI_DEFAULT_LE_ADV_MAX_INTERVAL;
 	} else {
 		adv_instance = hci_find_adv_instance(hdev, instance);
 
