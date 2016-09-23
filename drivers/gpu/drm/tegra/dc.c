@@ -853,11 +853,10 @@ static int tegra_dc_page_flip(struct drm_crtc *crtc, struct drm_framebuffer *fb,
 		event->pipe = dc->pipe;
 		dc->event = event;
 	}
-
-	tegra_dc_set_base(dc, 0, 0, fb);
 	crtc->fb = fb;
 	spin_unlock_irqrestore(&drm->event_lock, flags);
 
+	tegra_dc_set_base(dc, 0, 0, fb);
 	return 0;
 }
 
