@@ -32,6 +32,40 @@
 #include <backend/gpu/mali_kbase_js_internal.h>
 #include <backend/gpu/mali_kbase_pm_internal.h>
 
+static int
+rk_slowdown_clk_gpu_before_poweroff_pm_cores(struct kbase_device *kbdev)
+{
+	int ret = 0;
+	const unsigned long freq = 200 * 1000 * 1000;
+
+	mutex_lock(&kbdev->mutex_for_clk);
+	ret = clk_set_rate(kbdev->clock, freq);
+	if (ret)
+		dev_err(kbdev->dev, "Failed to set clock to %lu.", freq);
+
+	kbdev->is_power_off = true;
+	mutex_unlock(&kbdev->mutex_for_clk);
+
+	return ret;
+}
+
+static int rk_restore_clk_gpu(struct kbase_device *kbdev)
+{
+	int ret = 0;
+
+	mutex_lock(&kbdev->mutex_for_clk);
+	if(kbdev->freq != 0)
+		ret = clk_set_rate(kbdev->clock, kbdev->freq);
+	if (ret)
+		dev_err(kbdev->dev, "Failed to set clock to %lu.",
+			kbdev->freq);
+
+	kbdev->is_power_off = false;
+	mutex_unlock(&kbdev->mutex_for_clk);
+
+	return ret;
+}
+
 void kbase_pm_register_access_enable(struct kbase_device *kbdev)
 {
 	struct kbase_pm_callback_conf *callbacks;
@@ -155,6 +189,8 @@ void kbase_pm_do_poweron(struct kbase_device *kbdev, bool is_resume)
 
 	/* NOTE: We don't wait to reach the desired state, since running atoms
 	 * will wait for that state to be reached anyway */
+
+	rk_restore_clk_gpu(kbdev);
 }
 
 bool kbase_pm_do_poweroff(struct kbase_device *kbdev, bool is_suspend)
@@ -163,6 +199,8 @@ bool kbase_pm_do_poweroff(struct kbase_device *kbdev, bool is_suspend)
 	bool cores_are_available;
 
 	lockdep_assert_held(&kbdev->pm.lock);
+
+	rk_slowdown_clk_gpu_before_poweroff_pm_cores(kbdev);
 
 	spin_lock_irqsave(&kbdev->pm.power_change_lock, flags);
 

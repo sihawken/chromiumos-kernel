@@ -823,6 +823,11 @@ struct kbase_device {
 	} irqs[3];
 
 	struct clk *clock;
+
+	unsigned long freq; /* current freq of clk_gpu, in Hz */
+	struct mutex mutex_for_clk; /* mutex for setting freq of clk_gpu */
+	bool is_power_off;
+
 #ifdef CONFIG_REGULATOR
 	struct regulator *regulator;
 #endif
