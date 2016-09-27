@@ -25,6 +25,8 @@
 #include <linux/regulator/consumer.h>
 #include <linux/slab.h>
 #include <linux/uaccess.h>
+#include <linux/reboot.h>
+#include <linux/dmi.h>
 
 /* Version */
 #define MXT_VER_20		20
@@ -498,6 +500,19 @@ struct mxt_data {
 	bool sysfs_group_created;
 	bool power_sysfs_group_merged;
 	bool debugfs_initialized;
+
+	/* Flag to decide if we need shutdown callback or not */
+	bool required_shutdown_cb;
+
+	/* reboot notifier */
+	struct notifier_block shutdown_nb;
+};
+
+static struct dmi_system_id dmi_celes[] = {
+	{
+		.ident = "ChromeOS Celes",
+		.matches = {DMI_MATCH(DMI_PRODUCT_NAME, "Celes")}
+	}, { }
 };
 
 /* global root node of the atmel_mxt_ts debugfs directory. */
@@ -509,6 +524,7 @@ static void mxt_free_object_table(struct mxt_data *data);
 static int mxt_initialize(struct mxt_data *data);
 static int mxt_input_dev_create(struct mxt_data *data);
 static int get_touch_major_pixels(struct mxt_data *data, int touch_channels);
+static int mxt_shutdown_notify(struct notifier_block *nb, unsigned long unused, void *unused2);
 
 static inline bool is_mxt_33x_t(struct mxt_data *data)
 {
@@ -3403,7 +3419,9 @@ static int mxt_input_open(struct input_dev *dev)
 static void mxt_input_close(struct input_dev *dev)
 {
 	struct mxt_data *data = input_get_drvdata(dev);
-
+	if ( data->required_shutdown_cb ) {
+		unregister_reboot_notifier(&data->shutdown_nb);
+	}
 	mxt_stop(data);
 }
 
@@ -3578,6 +3596,16 @@ static int mxt_input_dev_create(struct mxt_data *data)
 		goto err_free_input_dev;
 
 	data->input_dev = input_dev;
+
+	if (dmi_check_system(dmi_celes)) {
+		data->required_shutdown_cb = true;
+		data->shutdown_nb.notifier_call = mxt_shutdown_notify;
+		register_reboot_notifier(&data->shutdown_nb);
+		dev_info(&data->client->dev, "Celes, need to register shutdown callback\n");
+	} else {
+		data->required_shutdown_cb = false;
+	}
+
 	return 0;
 
 err_free_input_dev:
@@ -3638,6 +3666,26 @@ static void mxt_power_off(void *_data)
 
 	regulator_disable(data->avdd);
 	regulator_disable(data->vdd);
+}
+
+static void mxt_enter_deepsleep_and_stop(struct mxt_data *data)
+{
+	static const u8 T7_config_deepsleep[3] = { 0x00, 0x00, 0x00 };
+	struct device *dev = &data->client->dev;
+	int ret;
+	dev_info(dev, "mxt power off, Set deepsleep\n");
+	ret = mxt_set_regs(data, MXT_GEN_POWER_T7, 0, 0,
+			   T7_config_deepsleep, 3);
+	if (ret)
+		dev_err(dev, "Set T7 Power config failed, %d\n", ret);
+	mxt_stop(data);
+}
+
+static int mxt_shutdown_notify(struct notifier_block *nb, unsigned long unused, void *unused2)
+{
+	struct mxt_data *data = container_of(nb, struct mxt_data, shutdown_nb);
+	mxt_enter_deepsleep_and_stop(data);
+	return NOTIFY_DONE;
 }
 
 static int mxt_check_device_present(struct mxt_data *data, bool probe_alternate)
