@@ -58,6 +58,7 @@ static int prepare_packet(struct cros_ec_device *ec_dev,
 static int send_command(struct cros_ec_device *ec_dev,
 			struct cros_ec_command *msg)
 {
+	int i;
 	int ret;
 	int (*xfer_fxn)(struct cros_ec_device *ec, struct cros_ec_command *msg);
 
@@ -66,9 +67,21 @@ static int send_command(struct cros_ec_device *ec_dev,
 	else
 		xfer_fxn = ec_dev->cmd_xfer;
 
-	ret = (*xfer_fxn)(ec_dev, msg);
+	for (i = 0; i < EC_COMMAND_RETRIES; i++) {
+		ret = (*xfer_fxn)(ec_dev, msg);
+		/* Retry command if requested */
+		if (ret != -EAGAIN || msg->result == EC_RES_IN_PROGRESS)
+			break;
+		usleep_range(10000, 11000);
+		dev_dbg(ec_dev->dev, "Retrying cmd 0x%02x\n", msg->command);
+	}
+
+	/*
+	 * EC_RES_IN_PROGRESS indicates that our command was successfully
+	 * received, but execution has not yet completed. Poll for command
+	 * completion status.
+	 */
 	if (msg->result == EC_RES_IN_PROGRESS) {
-		int i;
 		struct cros_ec_command *status_msg;
 		struct ec_response_get_comms_status *status;
 

@@ -427,8 +427,9 @@ static int cros_ec_pkt_xfer_spi(struct cros_ec_device *ec_dev,
 			case EC_SPI_PAST_END:
 			case EC_SPI_RX_BAD_DATA:
 			case EC_SPI_NOT_READY:
+				/* Request resend of entire command */
 				ret = -EAGAIN;
-				ec_msg->result = EC_RES_IN_PROGRESS;
+				ec_msg->result = EC_RES_UNAVAILABLE;
 			default:
 				break;
 			}
@@ -550,8 +551,9 @@ static int cros_ec_cmd_xfer_spi(struct cros_ec_device *ec_dev,
 			case EC_SPI_PAST_END:
 			case EC_SPI_RX_BAD_DATA:
 			case EC_SPI_NOT_READY:
+				/* Request resend of entire command */
 				ret = -EAGAIN;
-				ec_msg->result = EC_RES_IN_PROGRESS;
+				ec_msg->result = EC_RES_UNAVAILABLE;
 			default:
 				break;
 			}
