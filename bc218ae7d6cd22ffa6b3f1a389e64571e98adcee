@@ -1,0 +1,234 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c5be8336_468e742d",
+        "filename": "drivers/net/wireless/marvell/mwifiex/pcie.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 348,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2016-09-27T21:46:22Z",
+      "side": 1,
+      "message": "You\u0027re not using this, are you?",
+      "range": {
+        "startLine": 348,
+        "startChar": 1,
+        "endLine": 348,
+        "endChar": 32
+      },
+      "revId": "bc218ae7d6cd22ffa6b3f1a389e64571e98adcee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c5be8336_869eac5a",
+        "filename": "drivers/net/wireless/marvell/mwifiex/pcie.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 349,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2016-09-27T21:46:22Z",
+      "side": 1,
+      "message": "I think this can move to \u0027mwifiex_adapter\u0027.",
+      "range": {
+        "startLine": 349,
+        "startChar": 1,
+        "endLine": 349,
+        "endChar": 42
+      },
+      "revId": "bc218ae7d6cd22ffa6b3f1a389e64571e98adcee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c5be8336_43c2e698",
+        "filename": "drivers/net/wireless/marvell/mwifiex/util.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 778,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2016-09-27T21:46:22Z",
+      "side": 1,
+      "message": "I realize this is upstream for sdio already, but we probably shouldn\u0027t unconditionally print this (i.e., not KERN_INFO log level) IMO. If you need it at all, KERN_DEBUG is better. The pm_wakeup_event() should probably give you better reporting of wake events anyway (you can, e.g., check /sys/bus/pci/devices/*/power/wakeup_* for stats).\n\nI\u0027d recommend using mwifiex_dbg() (and turning \u0027priv\u0027 into a \u0027mwifiex_adapter\u0027 reference instead), or nothing at all.",
+      "range": {
+        "startLine": 778,
+        "startChar": 2,
+        "endLine": 778,
+        "endChar": 40
+      },
+      "revId": "bc218ae7d6cd22ffa6b3f1a389e64571e98adcee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c5be8336_63172203",
+        "filename": "drivers/net/wireless/marvell/mwifiex/util.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 798,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2016-09-27T21:46:22Z",
+      "side": 1,
+      "message": "All of_* APIs use the \u0027of_device_id *matches\u0027 convention, not the \u0027of_device_id match_table[]\u0027.",
+      "range": {
+        "startLine": 798,
+        "startChar": 33,
+        "endLine": 798,
+        "endChar": 46
+      },
+      "revId": "bc218ae7d6cd22ffa6b3f1a389e64571e98adcee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c5be8336_2386ca4e",
+        "filename": "drivers/net/wireless/marvell/mwifiex/util.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 799,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2016-09-27T21:46:22Z",
+      "side": 1,
+      "message": "This seems like an odd API. Can\u0027t we migrate the plt_wake_cfg structure pointer to be stored in the \u0027mwifiex_adapter\u0027 struct? Then you could make this API simpler; just 2 args -- \u0027adapter\u0027 and \u0027match_table\u0027?",
+      "range": {
+        "startLine": 797,
+        "startChar": 0,
+        "endLine": 799,
+        "endChar": 46
+      },
+      "revId": "bc218ae7d6cd22ffa6b3f1a389e64571e98adcee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c5be8336_a34aba25",
+        "filename": "drivers/net/wireless/marvell/mwifiex/util.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 805,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2016-09-27T21:46:22Z",
+      "side": 1,
+      "message": "Needs a \u0027\\n\u0027",
+      "range": {
+        "startLine": 805,
+        "startChar": 47,
+        "endLine": 805,
+        "endChar": 48
+      },
+      "revId": "bc218ae7d6cd22ffa6b3f1a389e64571e98adcee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c5be8336_834fbe35",
+        "filename": "drivers/net/wireless/marvell/mwifiex/util.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 816,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2016-09-27T21:46:22Z",
+      "side": 1,
+      "message": "Needs a \u0027\\n\u0027",
+      "range": {
+        "startLine": 816,
+        "startChar": 55,
+        "endLine": 816,
+        "endChar": 56
+      },
+      "revId": "bc218ae7d6cd22ffa6b3f1a389e64571e98adcee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c5be8336_c359b603",
+        "filename": "drivers/net/wireless/marvell/mwifiex/util.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 832,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2016-09-27T21:46:22Z",
+      "side": 1,
+      "message": "Needs a \u0027\\n\u0027",
+      "range": {
+        "startLine": 832,
+        "startChar": 47,
+        "endLine": 832,
+        "endChar": 48
+      },
+      "revId": "bc218ae7d6cd22ffa6b3f1a389e64571e98adcee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c5be8336_c33ed675",
+        "filename": "drivers/net/wireless/marvell/mwifiex/util.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 841,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2016-09-27T21:46:22Z",
+      "side": 1,
+      "message": "struct mwifiex_adapter?",
+      "range": {
+        "startLine": 841,
+        "startChar": 26,
+        "endLine": 841,
+        "endChar": 63
+      },
+      "revId": "bc218ae7d6cd22ffa6b3f1a389e64571e98adcee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c5be8336_03310ea3",
+        "filename": "drivers/net/wireless/marvell/mwifiex/util.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 852,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2016-09-27T21:46:22Z",
+      "side": 1,
+      "message": "Same, IMO.",
+      "range": {
+        "startLine": 852,
+        "startChar": 25,
+        "endLine": 852,
+        "endChar": 62
+      },
+      "revId": "bc218ae7d6cd22ffa6b3f1a389e64571e98adcee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
