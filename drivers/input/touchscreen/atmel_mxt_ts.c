@@ -499,6 +499,9 @@ struct mxt_data {
 	bool sysfs_group_created;
 	bool power_sysfs_group_merged;
 	bool debugfs_initialized;
+
+	/* reboot notifier */
+	struct notifier_block shutdown_nb;
 };
 
 /* global root node of the atmel_mxt_ts debugfs directory. */
@@ -3430,7 +3433,7 @@ static int mxt_input_open(struct input_dev *dev)
 static void mxt_input_close(struct input_dev *dev)
 {
 	struct mxt_data *data = input_get_drvdata(dev);
-
+	unregister_reboot_notifier(&data->shutdown_nb);
 	mxt_stop(data);
 }
 
@@ -3666,6 +3669,20 @@ static void mxt_power_off(void *_data)
 	regulator_disable(data->avdd);
 	regulator_disable(data->vdd);
 }
+
+static void mxt_shutdown(struct i2c_client *client)
+{
+	static const u8 T7_config_deepsleep[3] = { 0x00, 0x00, 0x00 };
+	struct device *dev = &data->client->dev;
+	int ret;
+
+	dev_info(dev, "deep sleep!\n");
+	ret = mxt_set_regs(data, MXT_GEN_POWER_T7, 0, 0,
+			   T7_config_deepsleep, 3);
+	if (ret)
+		dev_err(dev, "Set T7 Power config failed, %d\n", ret);
+}
+
 
 static int mxt_check_device_present(struct i2c_client *client)
 {
@@ -4151,6 +4168,7 @@ static struct i2c_driver mxt_driver = {
 		.probe_type = PROBE_PREFER_ASYNCHRONOUS,
 	},
 	.probe		= mxt_probe,
+	.shutdown	= mxt_shutdown,
 	.id_table	= mxt_id,
 };
 
