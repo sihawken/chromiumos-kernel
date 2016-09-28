@@ -105,6 +105,17 @@ static u8 cdc_ncm_setup(struct cdc_ncm_ctx *ctx)
 		return err; /* GET_NTB_PARAMETERS is required */
 	}
 
+	err = usbnet_read_cmd(dev, USB_CDC_GET_NET_ADDRESS,
+			      USB_TYPE_CLASS | USB_DIR_IN | USB_RECIP_INTERFACE,
+			      0, iface_no, dev->net->dev_addr,
+			      dev->net->addr_len);
+	if (err < 0) {
+		pr_debug("failed GET_NET_ADDRESS\n");
+	} else {
+		dev_info(&dev->udev->dev, "MAC-Address: %pM\n",
+			 dev->net->dev_addr);
+	}
+
 	/* read correct set of parameters according to device mode */
 	ctx->rx_max = le32_to_cpu(ctx->ncm_parm.dwNtbInMaxSize);
 	ctx->tx_max = le32_to_cpu(ctx->ncm_parm.dwNtbOutMaxSize);
