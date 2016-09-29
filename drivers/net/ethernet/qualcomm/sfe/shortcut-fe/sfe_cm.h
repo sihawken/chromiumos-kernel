@@ -68,10 +68,8 @@ struct sfe_connection_create {
 	u32 dest_td_end;
 	u32 dest_td_max_end;
 	u32 mark;
-#ifdef CONFIG_XFRM
 	u32 original_accel;
 	u32 reply_accel;
-#endif
 	u32 src_priority;
 	u32 dest_priority;
 	u32 src_dscp;

@@ -502,6 +502,12 @@ static unsigned int sfe_cm_post_routing(struct sk_buff *skb, int is_v4)
 			return NF_ACCEPT;
 		}
 		spin_unlock_bh(&ct->lock);
+
+		/*
+		 * TCP established, so we can accelerate in both direction now
+		 */
+		sic.original_accel = 1;
+		sic.reply_accel = 1;
 		break;
 
 	case IPPROTO_UDP:
@@ -509,6 +515,13 @@ static unsigned int sfe_cm_post_routing(struct sk_buff *skb, int is_v4)
 		sic.dest_port = orig_tuple.dst.u.udp.port;
 		sic.src_port_xlate = reply_tuple.dst.u.udp.port;
 		sic.dest_port_xlate = reply_tuple.src.u.udp.port;
+
+		/*
+		 * We accelerate traffic in one direction only when we see packet
+		 * in this direction
+		 */
+		sic.original_accel = (CTINFO2DIR(ctinfo) == IP_CT_DIR_ORIGINAL);
+		sic.reply_accel = (CTINFO2DIR(ctinfo) == IP_CT_DIR_REPLY);
 		break;
 
 	default:
@@ -518,9 +531,6 @@ static unsigned int sfe_cm_post_routing(struct sk_buff *skb, int is_v4)
 	}
 
 #ifdef CONFIG_XFRM
-	sic.original_accel = 1;
-	sic.reply_accel = 1;
-
 	/*
 	 * For packets de-capsulated from xfrm, we still can accelerate it
 	 * on the direction we just received the packet.
@@ -866,13 +876,9 @@ static int sfe_cm_device_event(struct notifier_block *this, unsigned long event,
 {
 	struct net_device *dev = SFE_DEV_EVENT_PTR(ptr);
 
-	switch (event) {
-	case NETDEV_DOWN:
-		if (dev) {
-			sfe_ipv4_destroy_all_rules_for_dev(dev);
-			sfe_ipv6_destroy_all_rules_for_dev(dev);
-		}
-		break;
+	if (dev && (event == NETDEV_DOWN)) {
+		sfe_ipv4_destroy_all_rules_for_dev(dev);
+		sfe_ipv6_destroy_all_rules_for_dev(dev);
 	}
 
 	return NOTIFY_DONE;
@@ -884,7 +890,12 @@ static int sfe_cm_device_event(struct notifier_block *this, unsigned long event,
 static int sfe_cm_inet_event(struct notifier_block *this, unsigned long event, void *ptr)
 {
 	struct net_device *dev = ((struct in_ifaddr *)ptr)->ifa_dev->dev;
-	return sfe_propagate_dev_event(sfe_cm_device_event, this, event, dev);
+
+	if (dev && (event == NETDEV_DOWN)) {
+		sfe_ipv4_destroy_all_rules_for_dev(dev);
+	}
+
+	return NOTIFY_DONE;
 }
 
 /*
@@ -893,7 +904,12 @@ static int sfe_cm_inet_event(struct notifier_block *this, unsigned long event, v
 static int sfe_cm_inet6_event(struct notifier_block *this, unsigned long event, void *ptr)
 {
 	struct net_device *dev = ((struct inet6_ifaddr *)ptr)->idev->dev;
-	return sfe_propagate_dev_event(sfe_cm_device_event, this, event, dev);
+
+	if (dev && (event == NETDEV_DOWN)) {
+		sfe_ipv6_destroy_all_rules_for_dev(dev);
+	}
+
+	return NOTIFY_DONE;
 }
 
 /*
