@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "42f44941_7fd76f1a",
+        "filename": "arch/arm64/kernel/armv8_deprecated.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 299,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2016-09-29T10:01:39Z",
+      "side": 1,
+      "message": "This \u0027\\n\u0027 actually comes from this patch:\n\ncommit 338d4f49d6f7114a017d294ccf7374df4f998edc\nAuthor: James Morse \u003cjames.morse@arm.com\u003e\nDate:   Wed Jul 22 19:05:54 2015 +0100\n\n    arm64: kernel: Add support for Privileged Access Never",
+      "range": {
+        "startLine": 299,
+        "startChar": 14,
+        "endLine": 299,
+        "endChar": 16
+      },
+      "revId": "7c7f336bc99a854ce909012b74d8eaec0b42062c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
