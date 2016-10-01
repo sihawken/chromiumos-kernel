@@ -749,7 +749,7 @@ ap_i2c_audio: &i2c8 {
 	status = "okay";
 	center-supply = <&ppvar_centerlogic>;
 	upthreshold = <45>;
-	downdifferential = <30>;
+	downdifferential = <20>;
 	rockchip,pd_idle = <0x40>;
 	rockchip,sr_idle = <0x2>;
 	rockchip,sr_mc_gate = <0x3>;
