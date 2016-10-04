@@ -8592,8 +8592,11 @@ static int nl80211_set_cqm_rssi(struct genl_info *info,
 		return -EOPNOTSUPP;
 
 	if (wdev->iftype != NL80211_IFTYPE_STATION &&
-	    wdev->iftype != NL80211_IFTYPE_P2P_CLIENT)
+	    wdev->iftype != NL80211_IFTYPE_P2P_CLIENT &&
+	    wdev->iftype != NL80211_IFTYPE_AP &&
+	    wdev->iftype != NL80211_IFTYPE_MESH_POINT) {
 		return -EOPNOTSUPP;
+	}
 
 	return rdev_set_cqm_rssi_config(rdev, dev, threshold, hysteresis);
 }
@@ -12136,15 +12139,15 @@ static void cfg80211_send_cqm(struct sk_buff *msg, gfp_t gfp)
 }
 
 void cfg80211_cqm_rssi_notify(struct net_device *dev,
-			      enum nl80211_cqm_rssi_threshold_event rssi_event,
+			      enum nl80211_cqm_rssi_threshold_event rssi,
 			      gfp_t gfp)
 {
 	struct sk_buff *msg;
 
-	trace_cfg80211_cqm_rssi_notify(dev, rssi_event);
+	trace_cfg80211_cqm_rssi_notify(dev, rssi);
 
-	if (WARN_ON(rssi_event != NL80211_CQM_RSSI_THRESHOLD_EVENT_LOW &&
-		    rssi_event != NL80211_CQM_RSSI_THRESHOLD_EVENT_HIGH))
+	if (WARN_ON(rssi != NL80211_CQM_RSSI_THRESHOLD_EVENT_LOW &&
+		    rssi != NL80211_CQM_RSSI_THRESHOLD_EVENT_HIGH))
 		return;
 
 	msg = cfg80211_prepare_cqm(dev, NULL, gfp);
@@ -12152,7 +12155,7 @@ void cfg80211_cqm_rssi_notify(struct net_device *dev,
 		return;
 
 	if (nla_put_u32(msg, NL80211_ATTR_CQM_RSSI_THRESHOLD_EVENT,
-			rssi_event))
+			rssi))
 		goto nla_put_failure;
 
 	cfg80211_send_cqm(msg, gfp);
@@ -12190,6 +12193,29 @@ void cfg80211_cqm_txe_notify(struct net_device *dev,
 	nlmsg_free(msg);
 }
 EXPORT_SYMBOL(cfg80211_cqm_txe_notify);
+
+void cfg80211_cqm_peer_rssi_notify(struct net_device *dev, const u8 *peer,
+				   enum nl80211_cqm_rssi_threshold_event evt,
+				   gfp_t gfp)
+{
+	struct sk_buff *msg;
+
+	trace_cfg80211_cqm_peer_rssi_notify(dev, peer, evt);
+
+	msg = cfg80211_prepare_cqm(dev, peer, gfp);
+	if (!msg)
+		return;
+
+	if (nla_put_s32(msg, NL80211_ATTR_CQM_RSSI_THRESHOLD_EVENT, evt))
+		goto nla_put_failure;
+
+	cfg80211_send_cqm(msg, gfp);
+	return;
+
+ nla_put_failure:
+	nlmsg_free(msg);
+}
+EXPORT_SYMBOL(cfg80211_cqm_peer_rssi_notify);
 
 void cfg80211_cqm_pktloss_notify(struct net_device *dev,
 				 const u8 *peer, u32 num_packets, gfp_t gfp)

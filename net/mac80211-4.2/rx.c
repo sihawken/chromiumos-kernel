@@ -1393,8 +1393,34 @@ ieee80211_rx_h_sta_process(struct ieee80211_rx_data *rx)
 	sta->rx_fragments++;
 	sta->rx_bytes += rx->skb->len;
 	if (!(status->flag & RX_FLAG_NO_SIGNAL_VAL)) {
+		struct ieee80211_sub_if_data *sdata = rx->sdata;
+		struct ieee80211_bss_conf *bss_conf = &sdata->vif.bss_conf;
+
 		sta->last_signal = status->signal;
 		ewma_add(&sta->avg_signal, -status->signal);
+
+		if (((sdata->vif.type == NL80211_IFTYPE_AP) ||
+		     (sdata->vif.type == NL80211_IFTYPE_MESH_POINT)) &&
+		      bss_conf->cqm_rssi_thold &&
+		      !(sdata->vif.driver_flags &
+			IEEE80211_VIF_SUPPORTS_CQM_RSSI)) {
+			int avg_signal = (int)ewma_read(&sta->avg_signal);
+
+			if (-avg_signal > bss_conf->cqm_rssi_thold) {
+			cfg80211_cqm_peer_rssi_notify(
+			sta->sdata->dev,
+			sta->sta.addr,
+			NL80211_CQM_RSSI_THRESHOLD_EVENT_HIGH,
+			GFP_ATOMIC);
+			} else if (-avg_signal < (bss_conf->cqm_rssi_thold +
+				bss_conf->cqm_rssi_hyst)) {
+			cfg80211_cqm_peer_rssi_notify(
+			sta->sdata->dev,
+			sta->sta.addr,
+			NL80211_CQM_RSSI_THRESHOLD_EVENT_LOW,
+			GFP_ATOMIC);
+			}
+		}
 	}
 
 	if (status->chains) {

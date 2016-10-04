@@ -2517,6 +2517,24 @@ TRACE_EVENT(cfg80211_probe_status,
 		  BOOL_TO_STR(__entry->acked))
 );
 
+TRACE_EVENT(cfg80211_cqm_peer_rssi_notify,
+	    TP_PROTO(struct net_device *netdev, const u8 *peer,
+		     enum nl80211_cqm_rssi_threshold_event rssi_event),
+	    TP_ARGS(netdev, peer, rssi_event),
+	    TP_STRUCT__entry(
+		NETDEV_ENTRY
+		MAC_ENTRY(peer)
+		__field(enum nl80211_cqm_rssi_threshold_event, rssi_event)
+	),
+	TP_fast_assign(
+		NETDEV_ASSIGN;
+		MAC_ASSIGN(peer, peer);
+		__entry->rssi_event = rssi_event;
+	),
+	TP_printk(NETDEV_PR_FMT ", peer: " MAC_PR_FMT ", rssi event: %u",
+		  NETDEV_PR_ARG, MAC_PR_ARG(peer), __entry->rssi_event)
+);
+
 TRACE_EVENT(cfg80211_cqm_pktloss_notify,
 	TP_PROTO(struct net_device *netdev, const u8 *peer, u32 num_packets),
 	TP_ARGS(netdev, peer, num_packets),
