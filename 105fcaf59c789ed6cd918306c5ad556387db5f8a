@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e2b29d10_227eea39",
+        "filename": "arch/arm/boot/dts/qcom-ipq4019-gale.dts",
+        "patchSetId": 1
+      },
+      "lineNbr": 569,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2016-10-04T16:47:22Z",
+      "side": 1,
+      "message": "Can you please explain why we have two properties?\n\nMy impression is the existence of wlan_btcoex_gpio property is sufficient to indicate btcoex is supported/needed by this radio. I\u0027d like to hear why btcoex_support property is required.",
+      "range": {
+        "startLine": 568,
+        "startChar": 0,
+        "endLine": 569,
+        "endChar": 29
+      },
+      "revId": "105fcaf59c789ed6cd918306c5ad556387db5f8a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
