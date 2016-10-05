@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "5f3d04bc_70d45012",
+        "filename": "drivers/net/wireless-4.2/ath/ath10k/core.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1126395
+      },
+      "writtenOn": "2016-10-05T18:59:32Z",
+      "side": 1,
+      "message": "ath10_dgb() is defined in athk10k_core.ko, but also being used by other ath10k modules like ath10k_pci.ko",
+      "parentUuid": "c293d9d8_7b831fb5",
+      "range": {
+        "startLine": 35,
+        "startChar": 31,
+        "endLine": 35,
+        "endChar": 33
+      },
+      "revId": "782b07b50fa06ef36208c11bad4233106b015b49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c293d9d8_bbb5a785",
         "filename": "drivers/net/wireless-4.2/ath/ath10k/debug.h",
         "patchSetId": 2
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "5f3d04bc_33cdb25f",
+        "filename": "drivers/net/wireless-4.2/ath/ath10k/debug.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 203,
+      "author": {
+        "id": 1126395
+      },
+      "writtenOn": "2016-10-05T18:59:32Z",
+      "side": 1,
+      "message": "I not actively doing ath10k development so will leave it to your team to make this call.\nHowever, ath10k_debug_mask cannot be changed on the fly in current driver. Module unload/load is necessary to change the debug mask, while trace event can be turn on at run time from debugfs. ath10k_dbg() is used in many places in data path, it will spew pretty heavy message into kernel log once turn on. Personally I prefer to have an option to just enable trace events without turn on debug messages.",
+      "parentUuid": "c293d9d8_bbb5a785",
+      "range": {
+        "startLine": 203,
+        "startChar": 44,
+        "endLine": 203,
+        "endChar": 45
+      },
+      "revId": "782b07b50fa06ef36208c11bad4233106b015b49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c293d9d8_9bb0eb96",
         "filename": "drivers/net/wireless-4.2/ath/ath10k/trace.c",
         "patchSetId": 2
@@ -59,6 +107,30 @@
       "writtenOn": "2016-10-05T07:44:57Z",
       "side": 1,
       "message": "I think we dont need this change if we agree not to trace debug log when the corresponding debug mask is not enabled.",
+      "range": {
+        "startLine": 22,
+        "startChar": 41,
+        "endLine": 22,
+        "endChar": 43
+      },
+      "revId": "782b07b50fa06ef36208c11bad4233106b015b49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5f3d04bc_f3b60ad2",
+        "filename": "drivers/net/wireless-4.2/ath/ath10k/trace.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1126395
+      },
+      "writtenOn": "2016-10-05T18:59:32Z",
+      "side": 1,
+      "message": "I will be glad to get rid of this line.",
+      "parentUuid": "c293d9d8_9bb0eb96",
       "range": {
         "startLine": 22,
         "startChar": 41,
