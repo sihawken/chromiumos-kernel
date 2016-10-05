@@ -412,6 +412,7 @@ static int mtk_mdp_m2m_start_streaming(struct vb2_queue *q, unsigned int count)
 	struct mtk_mdp_ctx *ctx = q->drv_priv;
 	int ret;
 
+pr_err("%s %d> ming, call pm_runtime_get_sync\n", __func__, __LINE__);
 	ret = pm_runtime_get_sync(&ctx->mdp_dev->pdev->dev);
 	if (ret < 0)
 		mtk_mdp_dbg(1, "[%d] pm_runtime_get_sync failed:%d",
@@ -440,6 +441,7 @@ static void mtk_mdp_m2m_stop_streaming(struct vb2_queue *q)
 		vb = mtk_mdp_m2m_buf_remove(ctx, q->type);
 	}
 
+pr_err("%s %d> ming, call pm_runtime_put\n", __func__, __LINE__);
 	pm_runtime_put(&ctx->mdp_dev->pdev->dev);
 }
 
@@ -1195,6 +1197,7 @@ static int mtk_mdp_m2m_release(struct file *file)
 	struct mtk_mdp_ctx *ctx = fh_to_ctx(file->private_data);
 	struct mtk_mdp_dev *mdp = ctx->mdp_dev;
 
+	mtk_mdp_dbg(0, "%s [%d]+", dev_name(&mdp->pdev->dev), ctx->id);
 	flush_workqueue(mdp->job_wq);
 	mutex_lock(&mdp->lock);
 	v4l2_m2m_ctx_release(ctx->m2m_ctx);
@@ -1205,7 +1208,7 @@ static int mtk_mdp_m2m_release(struct file *file)
 	mdp->ctx_num--;
 	list_del_init(&ctx->list);
 
-	mtk_mdp_dbg(0, "%s [%d]", dev_name(&mdp->pdev->dev), ctx->id);
+	mtk_mdp_dbg(0, "%s [%d]-", dev_name(&mdp->pdev->dev), ctx->id);
 
 	mutex_unlock(&mdp->lock);
 	kfree(ctx);

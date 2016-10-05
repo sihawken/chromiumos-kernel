@@ -130,6 +130,10 @@ void mtk_vcodec_dec_clock_on(struct mtk_vcodec_pm *pm)
 {
 	int ret;
 
+	ret = mtk_smi_larb_get(pm->larbvdec);
+	if (ret)
+		mtk_v4l2_err("mtk_smi_larb_get larbvdec fail %d", ret);
+
 	ret = clk_set_rate(pm->vcodecpll, 1482 * 1000000);
 	if (ret)
 		mtk_v4l2_err("clk_set_rate vcodecpll fail %d", ret);
@@ -185,16 +189,10 @@ void mtk_vcodec_dec_clock_on(struct mtk_vcodec_pm *pm)
 	ret = clk_set_parent(pm->vdec_sel, pm->vdecpll);
 	if (ret)
 		mtk_v4l2_err("clk_set_parent vdec_sel vdecpll fail %d", ret);
-
-	ret = mtk_smi_larb_get(pm->larbvdec);
-	if (ret)
-		mtk_v4l2_err("mtk_smi_larb_get larbvdec fail %d", ret);
-
 }
 
 void mtk_vcodec_dec_clock_off(struct mtk_vcodec_pm *pm)
 {
-	mtk_smi_larb_put(pm->larbvdec);
 	clk_disable_unprepare(pm->vdec_sel);
 	clk_disable_unprepare(pm->vdecpll);
 	clk_disable_unprepare(pm->univpll_d2);
@@ -203,5 +201,5 @@ void mtk_vcodec_dec_clock_off(struct mtk_vcodec_pm *pm)
 	clk_disable_unprepare(pm->vcodecpll_370p5_ck);
 	clk_disable_unprepare(pm->vencpll);
 	clk_disable_unprepare(pm->vcodecpll);
+	mtk_smi_larb_put(pm->larbvdec);
 }
-

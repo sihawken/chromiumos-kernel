@@ -288,6 +288,8 @@ static int vdec_h264_init(struct mtk_vcodec_ctx *ctx, unsigned long *h_vdec)
 		goto error_free_inst;
 	}
 
+	pr_emerg("%s() vpu=%p\n", __func__, &inst->vpu);
+
 	inst->vsi = (struct vdec_h264_vsi *)inst->vpu.vsi;
 	err = allocate_predication_buf(inst);
 	if (err)
@@ -312,6 +314,8 @@ static void vdec_h264_deinit(unsigned long h_vdec)
 
 	mtk_vcodec_debug_enter(inst);
 
+	pr_emerg("%s() vpu=%p\n", __func__, &inst->vpu);
+	
 	vpu_dec_deinit(&inst->vpu);
 	free_predication_buf(inst);
 	free_mv_buf(inst);

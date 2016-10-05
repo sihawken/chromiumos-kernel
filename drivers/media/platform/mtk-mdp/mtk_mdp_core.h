@@ -210,6 +210,9 @@ struct mtk_mdp_ctx {
 
 extern int mtk_mdp_dbg_level;
 
+void mtk_mdp_clock_on(struct mtk_mdp_dev *mdp);
+void mtk_mdp_clock_off(struct mtk_mdp_dev *mdp);
+
 #define DEBUG	1
 
 #if defined(DEBUG)

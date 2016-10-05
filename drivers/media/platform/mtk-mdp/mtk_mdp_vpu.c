@@ -86,7 +86,7 @@ static int mtk_mdp_vpu_send_msg(void *msg, int len, struct mtk_mdp_vpu *vpu,
 	mutex_lock(&ctx->mdp_dev->vpulock);
 	err = vpu_ipi_send(vpu->pdev, (enum ipi_id)id, msg, len);
 	if (err) {
-		mutex_unlock(&ctx->mdp_dev->vpulock);
+		//mutex_unlock(&ctx->mdp_dev->vpulock);
 		dev_err(&ctx->mdp_dev->pdev->dev,
 			"vpu_ipi_send fail status %d\n", err);
 	}
@@ -117,6 +117,8 @@ int mtk_mdp_vpu_init(struct mtk_mdp_vpu *vpu)
 	struct mdp_ipi_init msg;
 	struct mtk_mdp_ctx *ctx = vpu_to_ctx(vpu);
 
+	pr_emerg("mtk_mdp_vpu_init+\n");
+	
 	vpu->pdev = ctx->mdp_dev->vpu_dev;
 
 	msg.msg_id = AP_MDP_INIT;
@@ -126,12 +128,21 @@ int mtk_mdp_vpu_init(struct mtk_mdp_vpu *vpu)
 	if (!err && vpu->failure)
 		err = -EINVAL;
 
+	pr_emerg("mtk_mdp_vpu_init-\n");
 	return err;
 }
 
 int mtk_mdp_vpu_deinit(struct mtk_mdp_vpu *vpu)
 {
-	return mtk_mdp_vpu_send_ap_ipi(vpu, AP_MDP_DEINIT);
+	int err;
+	
+	pr_emerg("mtk_mdp_vpu_deinit+\n");
+
+	err = mtk_mdp_vpu_send_ap_ipi(vpu, AP_MDP_DEINIT);
+
+	pr_emerg("mtk_mdp_vpu_deinit-\n");
+
+	return err;
 }
 
 int mtk_mdp_vpu_process(struct mtk_mdp_vpu *vpu)

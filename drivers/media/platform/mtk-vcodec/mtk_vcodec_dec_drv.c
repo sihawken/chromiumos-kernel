@@ -185,7 +185,7 @@ static int fops_vcodec_release(struct file *file)
 	struct mtk_vcodec_dev *dev = video_drvdata(file);
 	struct mtk_vcodec_ctx *ctx = fh_to_ctx(file->private_data);
 
-	mtk_v4l2_debug(0, "[%d] decoder", ctx->id);
+	mtk_v4l2_debug(0, "[%d] decoder+", ctx->id);
 	mutex_lock(&dev->dev_mutex);
 
 	/*
@@ -205,6 +205,7 @@ static int fops_vcodec_release(struct file *file)
 
 	list_del_init(&ctx->list);
 	dev->num_instances--;
+	mtk_v4l2_debug(0, "[%d] decoder-", ctx->id);
 	kfree(ctx);
 	mutex_unlock(&dev->dev_mutex);
 	return 0;
@@ -398,12 +399,45 @@ static int mtk_vcodec_dec_remove(struct platform_device *pdev)
 	return 0;
 }
 
+static int mtk_vcodec_dec_suspend(struct device *dev)
+{
+	struct mtk_vcodec_dev *vcodec_dev = dev_get_drvdata(dev);
+
+	mutex_lock(&vcodec_dev->dev_mutex);
+pr_err("%s %d> ming, enter\n", __func__, __LINE__);
+	vpu_dump_v4l2_suspend(vcodec_dev->vpu_plat_dev);	
+pr_err("%s %d> ming, leave\n", __func__, __LINE__);
+	mutex_unlock(&vcodec_dev->dev_mutex);
+
+	return 0;
+}
+
+static int mtk_vcodec_dec_resume(struct device *dev)
+{
+	struct mtk_vcodec_dev *vcodec_dev = dev_get_drvdata(dev);
+pr_err("%s %d> ming, enter\n", __func__, __LINE__);
+	mutex_lock(&vcodec_dev->dev_mutex);
+pr_err("%s %d> ming, leave\n", __func__, __LINE__);
+	vpu_dump_v4l2_resume(vcodec_dev->vpu_plat_dev);	
+
+
+	mutex_unlock(&vcodec_dev->dev_mutex);
+
+	return 0;
+}
+
+static const struct dev_pm_ops mtk_vcodec_dec_pm = {
+	.suspend = mtk_vcodec_dec_suspend,
+	.resume = mtk_vcodec_dec_resume,
+};
+
 static struct platform_driver mtk_vcodec_dec_driver = {
 	.probe	= mtk_vcodec_probe,
 	.remove	= mtk_vcodec_dec_remove,
 	.driver	= {
 		.name	= MTK_VCODEC_DEC_NAME,
 		.owner	= THIS_MODULE,
+		.pm = &mtk_vcodec_dec_pm,
 		.of_match_table = mtk_vcodec_match,
 	},
 };

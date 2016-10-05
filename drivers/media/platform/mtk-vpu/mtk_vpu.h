@@ -191,4 +191,9 @@ int vpu_load_firmware(struct platform_device *pdev);
  **/
 void *vpu_mapping_dm_addr(struct platform_device *pdev,
 			  u32 dtcm_dmem_addr);
+
+void vpu_dump_v4l2_suspend(struct platform_device *pdev);
+void vpu_dump_v4l2_resume(struct platform_device *pdev);
+void vpu_dump_v4l2_init(struct platform_device *pdev);
+
 #endif /* _MTK_VPU_H */

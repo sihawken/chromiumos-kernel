@@ -12,6 +12,7 @@
 * GNU General Public License for more details.
 */
 #include <linux/clk.h>
+#include <linux/clk-provider.h>
 #include <linux/debugfs.h>
 #include <linux/firmware.h>
 #include <linux/interrupt.h>
@@ -35,6 +36,7 @@
 
 #define INIT_TIMEOUT_MS		2000U
 #define IPI_TIMEOUT_MS		2000U
+#define VPU_IDLE_TIMEOUT_MS	1000U
 #define VPU_FW_VER_LEN		16
 
 /* maximum program/data TCM (Tightly-Coupled Memory) size */
@@ -62,8 +64,12 @@
 #define VPU_TO_HOST		0x001C
 #define VPU_DMEM_EXT0_ADDR	0x0014
 #define VPU_DMEM_EXT1_ADDR	0x0018
+#define VPU_IDLE_REG		0x002C
 #define HOST_TO_VPU		0x0024
+#define VPU_INT_STATUS		0x0034
 #define VPU_PC_REG		0x0060
+#define VPU_SP_REG		0x0064
+#define VPU_RA_REG		0x0068
 #define VPU_WDT_REG		0x0084
 
 /* vpu inter-processor communication interrupt */
@@ -146,6 +152,8 @@ struct vpu_run {
 	char fw_ver[VPU_FW_VER_LEN];
 	unsigned int	dec_capability;
 	unsigned int	enc_capability;
+	u32 critical_cnt_addr;
+	u32 log_buf;
 	wait_queue_head_t wq;
 };
 
@@ -216,6 +224,7 @@ struct mtk_vpu {
 	struct clk *clk;
 	bool fw_loaded;
 	bool enable_4GB;
+	bool suspended;
 	struct mutex vpu_mutex; /* for protecting vpu data data structure */
 	u32 wdt_refcnt;
 	wait_queue_head_t ack_wq;
@@ -237,16 +246,35 @@ static inline bool vpu_running(struct mtk_vpu *vpu)
 	return vpu_cfg_readl(vpu, VPU_RESET) & BIT(0);
 }
 
+#define ENABLE_VPU_CHECK
+#ifdef ENABLE_VPU_CHECK
+#define VPU_CHK_MAGIC 8876
+static int g_vpu_chk;
+#endif
 static void vpu_clock_disable(struct mtk_vpu *vpu)
 {
 	/* Disable VPU watchdog */
+#ifdef ENABLE_VPU_CHECK
+if (g_vpu_chk != VPU_CHK_MAGIC)
+#endif
 	mutex_lock(&vpu->vpu_mutex);
 	if (!--vpu->wdt_refcnt)
 		vpu_cfg_writel(vpu,
 			       vpu_cfg_readl(vpu, VPU_WDT_REG) & ~(1L << 31),
 			       VPU_WDT_REG);
-	mutex_unlock(&vpu->vpu_mutex);
 
+	if (__clk_get_enable_count(vpu->clk) == 1) {
+		if (vpu_cfg_readl(vpu, HOST_TO_VPU) || 
+		    vpu_cfg_readl(vpu, VPU_TO_HOST))
+		    pr_emerg("bingo ! clock disable when hv=%d vh=%d\n",
+		    	      vpu_cfg_readl(vpu, HOST_TO_VPU),
+		    	      vpu_cfg_readl(vpu, VPU_TO_HOST));
+	}
+	
+#ifdef ENABLE_VPU_CHECK
+if (g_vpu_chk != VPU_CHK_MAGIC) 
+#endif
+	mutex_unlock(&vpu->vpu_mutex);
 	clk_disable(vpu->clk);
 }
 
@@ -258,14 +286,238 @@ static int vpu_clock_enable(struct mtk_vpu *vpu)
 	if (ret)
 		return ret;
 	/* Enable VPU watchdog */
+#ifdef ENABLE_VPU_CHECK
+	if (g_vpu_chk != VPU_CHK_MAGIC)
+#endif
 	mutex_lock(&vpu->vpu_mutex);
+
 	if (!vpu->wdt_refcnt++)
 		vpu_cfg_writel(vpu,
 			       vpu_cfg_readl(vpu, VPU_WDT_REG) | (1L << 31),
 			       VPU_WDT_REG);
+#ifdef ENABLE_VPU_CHECK
+	if (g_vpu_chk != VPU_CHK_MAGIC)
+#endif
 	mutex_unlock(&vpu->vpu_mutex);
 
+	if (__clk_get_enable_count(vpu->clk) == 0) {
+		    pr_emerg("ming, clock is stll disabled. hv=%d vh=%d\n",
+			     vpu_cfg_readl(vpu, HOST_TO_VPU),
+			     vpu_cfg_readl(vpu, VPU_TO_HOST));
+	}
+
 	return ret;
+}
+
+static void dump_hex_buf(unsigned char *prefix, unsigned char *buf,
+			 unsigned int len)
+{
+	print_hex_dump(KERN_INFO, prefix, DUMP_PREFIX_ADDRESS, 16, 1, buf,
+		       SHARE_BUF_SIZE, false);
+}
+
+void vpu_dump_v4l2_init(struct platform_device *pdev)
+{
+	struct mtk_vpu *vpu = platform_get_drvdata(pdev);
+	int ret = 0;
+
+	if (__clk_is_enabled(vpu->clk)) {
+		pr_emerg("init v4l2 vpu: running %x, pc = 0x%x, hv = 0x%x, vh = 0x%x\n",
+			 vpu_running(vpu), vpu_cfg_readl(vpu, VPU_PC_REG),
+			 vpu_cfg_readl(vpu, HOST_TO_VPU),
+			 vpu_cfg_readl(vpu, VPU_TO_HOST));
+	} else {
+		pr_emerg("init v4l2 vpu: clock is disabled\n");
+		ret = vpu_clock_enable(vpu);
+		if (ret) {
+			dev_err(vpu->dev, "failed to enable vpu clock\n");
+			return;
+		}
+
+		pr_emerg("init v4l2 vpu: running %x, pc = 0x%x, hv = 0x%x, vh = 0x%x\n",
+			 vpu_running(vpu), vpu_cfg_readl(vpu, VPU_PC_REG),
+			 vpu_cfg_readl(vpu, HOST_TO_VPU),
+			 vpu_cfg_readl(vpu, VPU_TO_HOST));
+		vpu_clock_disable(vpu);
+	}
+}
+
+void vpu_dump_v4l2_suspend(struct platform_device *pdev)
+{
+	struct mtk_vpu *vpu = platform_get_drvdata(pdev);
+
+	if (__clk_is_enabled(vpu->clk)) {
+		pr_emerg("suspend v4l2 vpu: running %x, pc = 0x%x, hv = 0x%x, vh = 0x%x\n",
+			 vpu_running(vpu), vpu_cfg_readl(vpu, VPU_PC_REG),
+			 vpu_cfg_readl(vpu, HOST_TO_VPU),
+			 vpu_cfg_readl(vpu, VPU_TO_HOST));
+	} else {
+		pr_emerg("suspend v4l2 vpu: clock is disabled\n");
+	}
+}
+
+void vpu_dump_v4l2_resume(struct platform_device *pdev)
+{
+	struct mtk_vpu *vpu = platform_get_drvdata(pdev);
+
+	if (__clk_is_enabled(vpu->clk)) {
+		pr_emerg("resume v4l2 vpu: running %x, pc = 0x%x, hv = 0x%x, vh = 0x%x\n",
+			 vpu_running(vpu), vpu_cfg_readl(vpu, VPU_PC_REG),
+			 vpu_cfg_readl(vpu, HOST_TO_VPU),
+			 vpu_cfg_readl(vpu, VPU_TO_HOST));
+	} else {
+		pr_emerg("resume v4l2 vpu: clock is disabled\n");
+	}
+}
+
+#ifdef ENABLE_VPU_CHECK
+static void vpu_dump_status(struct mtk_vpu *vpu);
+static void vpu_dump_reg_status(struct mtk_vpu *vpu, char *op);
+static struct mtk_vpu *g_vpu;
+void vpu_clk_check(int op)
+{
+	int ret;
+
+	if (!g_vpu)
+		return;
+	pr_emerg("%s start vpu_clk=%d\n", op ? "resume" : "suspend",
+		 __clk_is_enabled(g_vpu->clk));
+	g_vpu_chk = VPU_CHK_MAGIC;
+	ret = vpu_clock_enable(g_vpu);
+	if (ret) {
+		g_vpu_chk = 0;
+		pr_emerg("ming, failed to enable vpu clock\n");
+		return;
+	}
+	if (!vpu_running(g_vpu)) {
+		pr_emerg("ming, VPU is not running\n");
+		goto clock_disable;
+	}
+	vpu_dump_reg_status(g_vpu, op ? "resume" : "suspend");
+
+clock_disable:
+	vpu_clock_disable(g_vpu);
+	pr_emerg("%s end vpu_clk=%d\n", op ? "resume" : "suspend",
+		 __clk_is_enabled(g_vpu->clk));
+
+	g_vpu_chk = 0;
+}
+EXPORT_SYMBOL_GPL(vpu_clk_check);
+#else
+void vpu_clk_check(void) {}
+EXPORT_SYMBOL_GPL(vpu_clk_check);
+#endif
+
+void vpu_dump_pc_resume(struct mtk_vpu *vpu)
+{
+	if (__clk_is_enabled(vpu->clk)) {
+		pr_emerg("resume vpu: running %x, pc = 0x%x, hv = 0x%x, vh = 0x%x\n",
+			 vpu_running(vpu), vpu_cfg_readl(vpu, VPU_PC_REG),
+			 vpu_cfg_readl(vpu, HOST_TO_VPU),
+			 vpu_cfg_readl(vpu, VPU_TO_HOST));
+	} else {
+		pr_emerg("resume vpu: clock is disabled\n");
+	}
+}
+
+void vpu_dump_pc_suspend(struct mtk_vpu *vpu)
+{
+	if (__clk_is_enabled(vpu->clk)) {
+		pr_emerg("suspend vpu: running %x, pc = 0x%x, hv = 0x%x, vh = 0x%x\n",
+			 vpu_running(vpu), vpu_cfg_readl(vpu, VPU_PC_REG),
+			 vpu_cfg_readl(vpu, HOST_TO_VPU),
+			 vpu_cfg_readl(vpu, VPU_TO_HOST));
+	} else {
+		pr_emerg("suspend vpu: clock is disabled\n");
+	}
+}
+
+static void vpu_dump_reg_status(struct mtk_vpu *vpu, char *op)
+{
+	dev_info(vpu->dev, "vpu %s\n", op);
+
+	dev_info(vpu->dev,
+		 "vpu: running %x, pc = 0x%x, ra = 0x%x, sp = 0x%x, idle = 0x%x\n",
+		 vpu_running(vpu), vpu_cfg_readl(vpu, VPU_PC_REG),
+		 vpu_cfg_readl(vpu, VPU_RA_REG),
+		 vpu_cfg_readl(vpu, VPU_SP_REG),
+		 vpu_cfg_readl(vpu, VPU_IDLE_REG));
+
+	dev_info(vpu->dev,
+		 "vpu: int = 0x%x, hv = 0x%x, vh = 0x%x\n",
+		 vpu_cfg_readl(vpu, VPU_INT_STATUS),
+		 vpu_cfg_readl(vpu, HOST_TO_VPU),
+		 vpu_cfg_readl(vpu, VPU_TO_HOST));
+}
+
+static void vpu_dump_status(struct mtk_vpu *vpu)
+{
+	unsigned char *send_buf = vpu->send_buf->share_buf;
+	unsigned char *recv_obj = vpu->recv_buf->share_buf;
+	void *critical_cnt;
+	void *log_buf;
+
+	dev_info(vpu->dev,
+		 "vpu: running %x, pc = 0x%x, ra = 0x%x, sp = 0x%x, idle = 0x%x\n",
+		 vpu_running(vpu), vpu_cfg_readl(vpu, VPU_PC_REG),
+		 vpu_cfg_readl(vpu, VPU_RA_REG),
+		 vpu_cfg_readl(vpu, VPU_SP_REG),
+		 vpu_cfg_readl(vpu, VPU_IDLE_REG));
+
+	dev_info(vpu->dev,
+		 "vpu: running %x, pc = 0x%x, ra = 0x%x, sp = 0x%x, idle = 0x%x\n",
+		 vpu_running(vpu), vpu_cfg_readl(vpu, VPU_PC_REG),
+		 vpu_cfg_readl(vpu, VPU_RA_REG),
+		 vpu_cfg_readl(vpu, VPU_SP_REG),
+		 vpu_cfg_readl(vpu, VPU_IDLE_REG));
+
+	dev_info(vpu->dev,
+		 "vpu: running %x, pc = 0x%x, ra = 0x%x, sp = 0x%x, idle = 0x%x\n",
+		 vpu_running(vpu), vpu_cfg_readl(vpu, VPU_PC_REG),
+		 vpu_cfg_readl(vpu, VPU_RA_REG),
+		 vpu_cfg_readl(vpu, VPU_SP_REG),
+		 vpu_cfg_readl(vpu, VPU_IDLE_REG));
+
+	dev_info(vpu->dev,
+		 "vpu: running %x, pc = 0x%x, ra = 0x%x, sp = 0x%x, idle = 0x%x\n",
+		 vpu_running(vpu), vpu_cfg_readl(vpu, VPU_PC_REG),
+		 vpu_cfg_readl(vpu, VPU_RA_REG),
+		 vpu_cfg_readl(vpu, VPU_SP_REG),
+		 vpu_cfg_readl(vpu, VPU_IDLE_REG));
+
+	dev_info(vpu->dev,
+		 "vpu: running %x, pc = 0x%x, ra = 0x%x, sp = 0x%x, idle = 0x%x\n",
+		 vpu_running(vpu), vpu_cfg_readl(vpu, VPU_PC_REG),
+		 vpu_cfg_readl(vpu, VPU_RA_REG),
+		 vpu_cfg_readl(vpu, VPU_SP_REG),
+		 vpu_cfg_readl(vpu, VPU_IDLE_REG));
+
+	dev_info(vpu->dev,
+		 "vpu: int %x, hv = 0x%x, vh = 0x%x, wdt = 0x%x\n",
+		 vpu_cfg_readl(vpu, VPU_INT_STATUS),
+		 vpu_cfg_readl(vpu, HOST_TO_VPU),
+		 vpu_cfg_readl(vpu, VPU_TO_HOST),
+		 vpu_cfg_readl(vpu, VPU_WDT_REG));
+
+	critical_cnt = (__force void *)vpu->reg.tcm;
+	critical_cnt += VPU_DTCM_OFFSET;
+	critical_cnt += vpu->run.critical_cnt_addr;
+	dev_info(vpu->dev,
+		 "vpu critical section count addr = %x, value = %d\n",
+		 vpu->run.critical_cnt_addr,
+		 *((unsigned int *)critical_cnt));
+
+	dump_hex_buf("send buffer: ", send_buf, SHARE_BUF_SIZE);
+	dump_hex_buf("recv buffer: ", recv_obj, SHARE_BUF_SIZE);
+
+	log_buf = (__force void *)vpu->reg.tcm;
+	log_buf += VPU_DTCM_OFFSET;
+	log_buf += vpu->run.log_buf;
+
+	pr_info("\n");
+	pr_info("VPU log:\n");
+	pr_info("%s\n", (char *)log_buf);
+	pr_info("\n");
 }
 
 int vpu_ipi_register(struct platform_device *pdev,
@@ -322,11 +574,17 @@ int vpu_ipi_send(struct platform_device *pdev,
 
 	mutex_lock(&vpu->vpu_mutex);
 
+	if (vpu->suspended) {
+		dev_err(vpu->dev, "vpu suspended\n");
+		goto mut_unlock;
+	}
+
 	 /* Wait until VPU receives the last command */
 	timeout = jiffies + msecs_to_jiffies(IPI_TIMEOUT_MS);
 	do {
 		if (time_after(jiffies, timeout)) {
 			dev_err(vpu->dev, "vpu_ipi_send: IPI timeout!\n");
+			vpu_dump_status(vpu);
 			ret = -EIO;
 			goto mut_unlock;
 		}
@@ -347,7 +605,9 @@ int vpu_ipi_send(struct platform_device *pdev,
 	ret = wait_event_timeout(vpu->ack_wq, vpu->ipi_id_ack[id], timeout);
 	vpu->ipi_id_ack[id] = false;
 	if (ret == 0) {
-		dev_err(vpu->dev, "vpu ipi %d ack time out !", id);
+		dev_err(vpu->dev, "vpu ipi %d ack time out !\n", id);
+		/* vpu register status */
+		vpu_dump_status(vpu);
 		ret = -EIO;
 		goto clock_disable;
 	}
@@ -680,6 +940,8 @@ static void vpu_init_ipi_handler(void *data, unsigned int len, void *priv)
 	strncpy(vpu->run.fw_ver, run->fw_ver, VPU_FW_VER_LEN);
 	vpu->run.dec_capability = run->dec_capability;
 	vpu->run.enc_capability = run->enc_capability;
+	vpu->run.critical_cnt_addr = run->critical_cnt_addr;
+	vpu->run.log_buf = run->log_buf;
 	wake_up_interruptible(&vpu->run.wq);
 }
 
@@ -699,6 +961,8 @@ static ssize_t vpu_debug_read(struct file *file, char __user *user_buf,
 		dev_err(vpu->dev, "[VPU] enable clock failed %d\n", ret);
 		return 0;
 	}
+
+	vpu_dump_status(vpu);
 
 	/* vpu register status */
 	running = vpu_running(vpu);
@@ -822,8 +1086,10 @@ static irqreturn_t vpu_irq_handler(int irq, void *priv)
 	if (vpu_to_host & VPU_IPC_INT) {
 		vpu_ipi_handler(vpu);
 	} else {
-		dev_err(vpu->dev, "vpu watchdog timeout! 0x%x", vpu_to_host);
-		queue_work(vpu->wdt.wq, &vpu->wdt.ws);
+		dev_err(vpu->dev, "vpu watchdog timeout! 0x%x, but do nothing",
+			vpu_to_host);
+		vpu_dump_status(vpu);
+		/* queue_work(vpu->wdt.wq, &vpu->wdt.ws); */
 	}
 
 	/* VPU won't send another interrupt until we set VPU_TO_HOST to 0. */
@@ -879,6 +1145,9 @@ static int mtk_vpu_probe(struct platform_device *pdev)
 		dev_err(dev, "prepare vpu clock failed\n");
 		return ret;
 	}
+#ifdef ENABLE_VPU_CHECK
+	g_vpu = vpu;
+#endif
 
 	/* VPU watchdog */
 	vpu->wdt.wq = create_singlethread_workqueue("vpu_wdt");
@@ -961,7 +1230,9 @@ static int mtk_vpu_probe(struct platform_device *pdev)
 		goto free_p_mem;
 	}
 
+	/* for debug */
 	vpu_clock_disable(vpu);
+
 	dev_dbg(dev, "initialization completed\n");
 
 	return 0;
@@ -1009,16 +1280,106 @@ static int mtk_vpu_remove(struct platform_device *pdev)
 	vpu_free_ext_mem(vpu, P_FW);
 	vpu_free_ext_mem(vpu, D_FW);
 	mutex_destroy(&vpu->vpu_mutex);
+#ifdef ENABLE_VPU_CHECK
+	g_vpu = NULL;
+#endif
 	clk_unprepare(vpu->clk);
 
 	return 0;
 }
+
+static int mtk_vpu_suspend(struct device *dev)
+{
+	struct mtk_vpu *vpu = dev_get_drvdata(dev);
+	unsigned long timeout;
+	int ret;
+
+	if (__clk_get_enable_count(vpu->clk) == 1) {
+		pr_emerg("%s vpu's clock is on during suspend", __func__);
+		return -EBUSY;
+	}
+
+	ret = vpu_clock_enable(vpu);
+	if (ret) {
+		pr_emerg("%s failed to enable vpu clock\n", __func__);
+		return ret;
+	}
+
+	if (!vpu_running(vpu)) {
+		pr_emerg("%s VPU is not running\n", __func__);
+		vpu_clock_disable(vpu);
+		return -EINVAL;
+	}
+
+	mutex_lock(&vpu->vpu_mutex);
+	/* disable vpu timer interrupt */
+	vpu_cfg_writel(vpu, vpu_cfg_readl(vpu, VPU_INT_STATUS) | (1L << 23),
+		       VPU_INT_STATUS);
+	timeout = jiffies + msecs_to_jiffies(VPU_IDLE_TIMEOUT_MS);
+	do {
+		if (time_after(jiffies, timeout)) {
+			dev_err(vpu->dev, "vpu idle timeout\n");
+			vpu_dump_status(vpu);
+			mutex_unlock(&vpu->vpu_mutex);
+			return -EIO;
+		}
+	} while (!vpu_cfg_readl(vpu, VPU_IDLE_REG));
+	mutex_unlock(&vpu->vpu_mutex);
+	/* make sure that vpu is halt for system suspend */
+	vpu_dump_reg_status(vpu, "suspend");
+	vpu_clock_disable(vpu);
+	clk_unprepare(vpu->clk);
+
+	mutex_lock(&vpu->vpu_mutex);
+	vpu_dump_pc_suspend(vpu);
+	vpu->suspended = TRUE;
+	mutex_unlock(&vpu->vpu_mutex);
+
+	return 0;
+}
+
+static int mtk_vpu_resume(struct device *dev)
+{
+	struct mtk_vpu *vpu = dev_get_drvdata(dev);
+	int ret;
+
+	if (__clk_get_enable_count(vpu->clk) == 1) {
+		pr_emerg("%s vpu's clock is on during resume", __func__);
+		return -EBUSY;
+	}
+
+	clk_prepare(vpu->clk);
+	ret = vpu_clock_enable(vpu);
+	if (ret) {
+		pr_emerg("%s failed to enable vpu clock\n", __func__);
+		return ret;
+	}
+	mutex_lock(&vpu->vpu_mutex);
+	/* enable vpu timer interrupt */
+	vpu_cfg_writel(vpu, vpu_cfg_readl(vpu, VPU_INT_STATUS) & ~(1L << 23),
+		       VPU_INT_STATUS);
+	mutex_unlock(&vpu->vpu_mutex);
+	vpu_dump_reg_status(vpu, "resume");
+	vpu_clock_disable(vpu);
+	mutex_lock(&vpu->vpu_mutex);
+	vpu_dump_pc_resume(vpu);
+	vpu->suspended = FALSE;
+	mutex_unlock(&vpu->vpu_mutex);
+
+	return 0;
+}
+
+static const struct dev_pm_ops mtk_vpu_pm = {
+	.suspend = mtk_vpu_suspend,
+	.resume = mtk_vpu_resume,
+};
 
 static struct platform_driver mtk_vpu_driver = {
 	.probe	= mtk_vpu_probe,
 	.remove	= mtk_vpu_remove,
 	.driver	= {
 		.name	= "mtk_vpu",
+		.pm = &mtk_vpu_pm,
 		.of_match_table = mtk_vpu_match,
 	},
 };

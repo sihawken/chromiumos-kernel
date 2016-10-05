@@ -32,6 +32,9 @@ int vdec_if_init(struct mtk_vcodec_ctx *ctx, unsigned int fourcc)
 {
 	int ret = 0;
 
+	vpu_dump_v4l2_init(ctx->dev->vpu_plat_dev);
+	pr_emerg("vdec_if_init +!\n");
+
 	switch (fourcc) {
 	case V4L2_PIX_FMT_H264:
 		ctx->dec_if = get_h264_dec_comm_if();
@@ -52,6 +55,7 @@ int vdec_if_init(struct mtk_vcodec_ctx *ctx, unsigned int fourcc)
 	mtk_vcodec_dec_clock_off(&ctx->dev->pm);
 	mtk_vdec_unlock(ctx);
 
+	pr_emerg("vdec_if_init -!\n");
 	return ret;
 }
 
@@ -107,6 +111,8 @@ void vdec_if_deinit(struct mtk_vcodec_ctx *ctx)
 	if (ctx->drv_handle == 0)
 		return;
 
+	pr_emerg("vdec_if_deinit +!\n");
+
 	mtk_vdec_lock(ctx);
 	mtk_vcodec_dec_clock_on(&ctx->dev->pm);
 	ctx->dec_if->deinit(ctx->drv_handle);
@@ -114,4 +120,6 @@ void vdec_if_deinit(struct mtk_vcodec_ctx *ctx)
 	mtk_vdec_unlock(ctx);
 
 	ctx->drv_handle = 0;
+
+	pr_emerg("vdec_if_deinit -!\n");	
 }

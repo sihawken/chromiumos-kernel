@@ -29,6 +29,7 @@ static void handle_init_ack_msg(struct vdec_vpu_ipi_init_ack *msg)
 	vpu->inst_addr = msg->vpu_inst_addr;
 
 	mtk_vcodec_debug(vpu, "- vpu_inst_addr = 0x%x", vpu->inst_addr);
+	pr_emerg("init vdec_h264 ack vpu=0x%x, vsi=%p\n", msg->vpu_inst_addr, vpu->vsi);
 }
 
 /*

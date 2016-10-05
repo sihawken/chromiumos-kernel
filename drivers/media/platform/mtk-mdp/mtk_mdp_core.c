@@ -59,22 +59,26 @@ static const struct of_device_id mtk_mdp_of_ids[] = {
 };
 MODULE_DEVICE_TABLE(of, mtk_mdp_of_ids);
 
-static void mtk_mdp_clock_on(struct mtk_mdp_dev *mdp)
+void mtk_mdp_clock_on(struct mtk_mdp_dev *mdp)
 {
 	struct device *dev = &mdp->pdev->dev;
 	int i;
 
+pr_err("%s %d> ming, enter\n", __func__, __LINE__);
 	for (i = 0; i < ARRAY_SIZE(mdp->comp); i++)
 		mtk_mdp_comp_clock_on(dev, mdp->comp[i]);
+pr_err("%s %d> ming, leave\n", __func__, __LINE__);
 }
 
-static void mtk_mdp_clock_off(struct mtk_mdp_dev *mdp)
+void mtk_mdp_clock_off(struct mtk_mdp_dev *mdp)
 {
 	struct device *dev = &mdp->pdev->dev;
 	int i;
 
+pr_err("%s %d> ming, enter\n", __func__, __LINE__);
 	for (i = 0; i < ARRAY_SIZE(mdp->comp); i++)
 		mtk_mdp_comp_clock_off(dev, mdp->comp[i]);
+pr_err("%s %d> ming, leave\n", __func__, __LINE__);
 }
 
 static void mtk_mdp_wdt_worker(struct work_struct *work)
@@ -153,14 +157,16 @@ static int mtk_mdp_probe(struct platform_device *pdev)
 			goto err_comp;
 	}
 
-	mdp->job_wq = create_singlethread_workqueue(MTK_MDP_MODULE_NAME);
+	mdp->job_wq = alloc_ordered_workqueue(MTK_MDP_MODULE_NAME,
+			WQ_MEM_RECLAIM | WQ_FREEZABLE);
 	if (!mdp->job_wq) {
 		dev_err(&pdev->dev, "unable to alloc job workqueue\n");
 		ret = -ENOMEM;
 		goto err_alloc_job_wq;
 	}
 
-	mdp->wdt_wq = create_singlethread_workqueue("mdp_wdt_wq");
+	mdp->wdt_wq = alloc_ordered_workqueue("mdp_wdt_wq",
+			WQ_MEM_RECLAIM | WQ_FREEZABLE);
 	if (!mdp->wdt_wq) {
 		dev_err(&pdev->dev, "unable to alloc wdt workqueue\n");
 		ret = -ENOMEM;
@@ -240,13 +246,18 @@ static int mtk_mdp_remove(struct platform_device *pdev)
 	return 0;
 }
 
+#if 1
 #if defined(CONFIG_PM_RUNTIME) || defined(CONFIG_PM_SLEEP)
 static int mtk_mdp_pm_suspend(struct device *dev)
 {
 	struct mtk_mdp_dev *mdp = dev_get_drvdata(dev);
 
+	mutex_lock(&mdp->vpulock);
+pr_err("%s %d> ming, enter\n", __func__, __LINE__);
 	mtk_mdp_clock_off(mdp);
-
+pr_err("%s %d> ming, leave\n", __func__, __LINE__);
+	mutex_unlock(&mdp->vpulock);
+	
 	return 0;
 }
 
@@ -254,7 +265,11 @@ static int mtk_mdp_pm_resume(struct device *dev)
 {
 	struct mtk_mdp_dev *mdp = dev_get_drvdata(dev);
 
+	mutex_lock(&mdp->vpulock);
+pr_err("%s %d> ming, enter\n", __func__, __LINE__);
 	mtk_mdp_clock_on(mdp);
+pr_err("%s %d> ming, leave\n", __func__, __LINE__);
+	mutex_unlock(&mdp->vpulock);
 
 	return 0;
 }
@@ -263,18 +278,30 @@ static int mtk_mdp_pm_resume(struct device *dev)
 #ifdef CONFIG_PM_SLEEP
 static int mtk_mdp_suspend(struct device *dev)
 {
-	if (pm_runtime_suspended(dev))
+	int ret;
+pr_err("%s %d> ming, enter\n", __func__, __LINE__);
+	if (pm_runtime_suspended(dev)) {
+pr_err("%s %d> ming, suspended, leave\n", __func__, __LINE__);
 		return 0;
-
-	return mtk_mdp_pm_suspend(dev);
+	}
+pr_err("%s %d> ming, call mtk_mdp_pm_suspend\n", __func__, __LINE__);
+	ret = mtk_mdp_pm_suspend(dev);
+pr_err("%s %d> ming, ret=%d, leave\n", __func__, __LINE__, ret);
+	return ret;
 }
 
 static int mtk_mdp_resume(struct device *dev)
 {
-	if (pm_runtime_suspended(dev))
+	int ret;
+pr_err("%s %d> ming, enter\n", __func__, __LINE__);
+	if (pm_runtime_suspended(dev)) {
+pr_err("%s %d> ming, suspended, leave\n", __func__, __LINE__);
 		return 0;
-
-	return mtk_mdp_pm_resume(dev);
+	}
+pr_err("%s %d> ming, call mtk_mdp_pm_resume\n", __func__, __LINE__);
+	ret = mtk_mdp_pm_resume(dev);
+pr_err("%s %d> ming, ret=%d, leave\n", __func__, __LINE__, ret);
+	return ret;
 }
 #endif /* CONFIG_PM_SLEEP */
 
@@ -282,6 +309,7 @@ static const struct dev_pm_ops mtk_mdp_pm_ops = {
 	SET_SYSTEM_SLEEP_PM_OPS(mtk_mdp_suspend, mtk_mdp_resume)
 	SET_RUNTIME_PM_OPS(mtk_mdp_pm_suspend, mtk_mdp_pm_resume, NULL)
 };
+#endif
 
 static struct platform_driver mtk_mdp_driver = {
 	.probe		= mtk_mdp_probe,
