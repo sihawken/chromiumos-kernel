@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "7f8ac8dc_e128a6f2",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2016-10-05T21:14:09Z",
+      "side": 1,
+      "message": "How high is the CPU usage caused by a function call? Can you measure performance improvement achieved by this.\n\nFrom what I see it should be negligible and I\u0027d rather we did not merge this CL.",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 0
+      },
+      "revId": "782b07b50fa06ef36208c11bad4233106b015b49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c293d9d8_7b831fb5",
         "filename": "drivers/net/wireless-4.2/ath/ath10k/core.c",
         "patchSetId": 2
@@ -90,6 +113,24 @@
         "endLine": 203,
         "endChar": 45
       },
+      "revId": "782b07b50fa06ef36208c11bad4233106b015b49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5f3d04bc_b62cf0b3",
+        "filename": "drivers/net/wireless-4.2/ath/ath10k/debug.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 203,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2016-10-05T21:14:09Z",
+      "side": 1,
+      "message": "The permissions on the debug mask parameter is 0644, which means one can change the behavior \"on-fly\" without reloading the module.\n\nAlso using trace_ath10k_log_dbg_enabled() directly feels like poking into tracepoint internals; we should not be doing this.",
+      "parentUuid": "5f3d04bc_33cdb25f",
       "revId": "782b07b50fa06ef36208c11bad4233106b015b49",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
