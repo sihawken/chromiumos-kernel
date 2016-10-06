@@ -72,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "bf60c01c_33c32836",
+        "filename": "drivers/net/wireless-4.2/ath/ath10k/core.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1126234
+      },
+      "writtenOn": "2016-10-06T06:28:13Z",
+      "side": 1,
+      "message": "Ah, correct. May be we can have a member in struct ath10k instead of exporting symbol?",
+      "parentUuid": "5f3d04bc_70d45012",
+      "range": {
+        "startLine": 35,
+        "startChar": 31,
+        "endLine": 35,
+        "endChar": 33
+      },
+      "revId": "782b07b50fa06ef36208c11bad4233106b015b49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c293d9d8_bbb5a785",
         "filename": "drivers/net/wireless-4.2/ath/ath10k/debug.h",
         "patchSetId": 2
