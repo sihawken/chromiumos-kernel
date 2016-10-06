@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9fb69ce5_a0b89e2f",
+        "filename": "drivers/net/wireless/marvell/mwifiex/11n_rxreorder.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2016-10-06T20:12:28Z",
+      "side": 1,
+      "message": "NOTE: This function cannot be called while holding a spinlock held with spin_lock_irqsave.  Specifically, we\u0027ve got:\n\n* mwifiex_11n_dispatch_pkt()\n* \u003d\u003e mwifiex_process_rx_packet()\n* \u003d\u003e mwifiex_recv_packet()\n* \u003d\u003e netif_rx_ni()\n\nThat last function might enable soft IRQs / preemption which is an invalid thing to do while holding a spinlock.\n\nNote that having interrupts disabled because of spin_lock_irqsave() isn\u0027t something that\u0027s detected by the in_interrupt() function of mwifiex_recv_packet().  ...and I don\u0027t think the fix is to change mwifiex_recv_packet() do detect this case.",
+      "revId": "06b7be010d1ce5d65439cb9387b42e67a33f0651",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9fb69ce5_a09fbeb2",
+        "filename": "drivers/net/wireless/marvell/mwifiex/11n_rxreorder.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2016-10-06T20:12:28Z",
+      "side": 1,
+      "message": "Right now I\u0027m making the assertion that all \"tbl\" entries that are currently present in the reorder table can only be accessed with the rx_reorder_tbl_lock held.  That clashes with the assertion that we can\u0027t call mwifiex_11n_dispatch_pkt() while holding a spinlock.  :(\n\nI don\u0027t know how to resolve that without making even more major changes here.",
+      "range": {
+        "startLine": 102,
+        "startChar": 6,
+        "endLine": 102,
+        "endChar": 41
+      },
+      "revId": "06b7be010d1ce5d65439cb9387b42e67a33f0651",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
