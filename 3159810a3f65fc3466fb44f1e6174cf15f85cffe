@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "bf7440be_f6a85e79",
+        "filename": "net/ipv4/tcp_input.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 3329,
+      "author": {
+        "id": 1117355
+      },
+      "writtenOn": "2016-10-06T00:25:10Z",
+      "side": 1,
+      "message": "now is redefined here",
+      "revId": "3159810a3f65fc3466fb44f1e6174cf15f85cffe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bf7440be_56c35234",
+        "filename": "net/ipv4/tcp_input.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 3332,
+      "author": {
+        "id": 1117355
+      },
+      "writtenOn": "2016-10-06T00:25:10Z",
+      "side": 1,
+      "message": "This does not exist in 3.18.",
+      "range": {
+        "startLine": 3332,
+        "startChar": 5,
+        "endLine": 3332,
+        "endChar": 25
+      },
+      "revId": "3159810a3f65fc3466fb44f1e6174cf15f85cffe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
