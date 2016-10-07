@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3fa690c4_32622e0c",
+        "filename": "drivers/gpu/drm/rockchip/analogix_dp-rockchip.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2016-10-07T17:38:32Z",
+      "side": 1,
+      "message": "This is one massive race with modeset \u0026 enable/disable.",
+      "range": {
+        "startLine": 122,
+        "startChar": 1,
+        "endLine": 135,
+        "endChar": 2
+      },
+      "revId": "828168cbc0d735b413daae44ca5116b5a0c0e971",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
