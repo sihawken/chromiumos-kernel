@@ -260,6 +260,7 @@ static int pwm_regulator_set_voltage(struct regulator_dev *rdev,
 	int orig_uV = pwm_regulator_get_voltage(rdev);
 	int uV = orig_uV;
 	int ret;
+	u64 start_clock, finish_clock;
 
 	/* If we're rising or we're falling but don't need to slow; easy */
 	if (req_min_uV >= uV || !safe_fall_percent)
@@ -284,7 +285,11 @@ static int pwm_regulator_set_voltage(struct regulator_dev *rdev,
 			return ret;
 		}
 
+		start_clock = sched_clock();
 		usleep_range(delay, delay + DIV_ROUND_UP(delay, 10));
+		finish_clock = sched_clock();
+		pr_info("%s: regulator delay=%llu\n", __func__, (finish_clock-start_clock));
+
 		uV = next_uV;
 	}
 
