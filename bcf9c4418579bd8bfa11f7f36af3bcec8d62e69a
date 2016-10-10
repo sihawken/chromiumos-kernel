@@ -1,0 +1,84 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3fd3f097_2a585f52",
+        "filename": "drivers/net/ethernet/qualcomm/sfe/fast-classifier/fast-classifier.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1432,
+      "author": {
+        "id": 1118439
+      },
+      "writtenOn": "2016-10-10T21:21:40Z",
+      "side": 1,
+      "message": "The only advantage I see here is a very marginal performance improvement.  Is it really worth the change?",
+      "revId": "bcf9c4418579bd8bfa11f7f36af3bcec8d62e69a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3fd3f097_4a2af397",
+        "filename": "drivers/net/ethernet/qualcomm/sfe/fast-classifier/fast-classifier.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1449,
+      "author": {
+        "id": 1118439
+      },
+      "writtenOn": "2016-10-10T21:21:40Z",
+      "side": 1,
+      "message": "This change now excludes the notifier update.\nWhy is that not needed? Why does this CL to support asynchronous flow initiation result in this change?",
+      "range": {
+        "startLine": 1446,
+        "startChar": 0,
+        "endLine": 1449,
+        "endChar": 1
+      },
+      "revId": "bcf9c4418579bd8bfa11f7f36af3bcec8d62e69a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3fd3f097_6a1ff769",
+        "filename": "drivers/net/ethernet/qualcomm/sfe/shortcut-fe/sfe_cm.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 879,
+      "author": {
+        "id": 1118439
+      },
+      "writtenOn": "2016-10-10T21:21:40Z",
+      "side": 1,
+      "message": "Only a minor performance improvement here.  Is it necessary?",
+      "range": {
+        "startLine": 879,
+        "startChar": 5,
+        "endLine": 879,
+        "endChar": 8
+      },
+      "revId": "bcf9c4418579bd8bfa11f7f36af3bcec8d62e69a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3fd3f097_8a4d0b42",
+        "filename": "drivers/net/ethernet/qualcomm/sfe/shortcut-fe/sfe_ipv4.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 2301,
+      "author": {
+        "id": 1118439
+      },
+      "writtenOn": "2016-10-10T21:21:40Z",
+      "side": 1,
+      "message": "How does this get called in the case of the sfe_cm?",
+      "revId": "bcf9c4418579bd8bfa11f7f36af3bcec8d62e69a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

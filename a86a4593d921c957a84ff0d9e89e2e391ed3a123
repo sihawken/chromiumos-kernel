@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3fd3f097_6a7b77b2",
+        "filename": "drivers/net/ethernet/qualcomm/sfe/fast-classifier/fast-classifier.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 906,
+      "author": {
+        "id": 1118439
+      },
+      "writtenOn": "2016-10-10T21:21:40Z",
+      "side": 0,
+      "message": "Are you meaning to uniformly remove this CONFIG_XFRM ifdef?\n\nWas that ifdef originally created to support the XFRM protocol which also has the requirement of unlinked acceleration for each direction?",
+      "revId": "a86a4593d921c957a84ff0d9e89e2e391ed3a123",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
