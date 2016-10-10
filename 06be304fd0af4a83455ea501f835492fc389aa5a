@@ -52,6 +52,24 @@
       "revId": "06be304fd0af4a83455ea501f835492fc389aa5a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ff76b882_95b1a498",
+        "filename": "drivers/net/wireless/marvell/mwifiex/pcie.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 3042,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2016-10-10T23:44:01Z",
+      "side": 1,
+      "message": "OK, replied upstream. It is still racy there as well ;)",
+      "parentUuid": "ff76b882_95c2842f",
+      "revId": "06be304fd0af4a83455ea501f835492fc389aa5a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
