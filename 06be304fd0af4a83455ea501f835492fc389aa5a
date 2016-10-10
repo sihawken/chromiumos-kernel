@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ff76b882_558f0c2b",
+        "filename": "drivers/net/wireless/marvell/mwifiex/pcie.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 3042,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2016-10-10T23:23:31Z",
+      "side": 1,
+      "message": "Umm, no. Above you check \"if (card)\" which indicates that card might be null (which I doubt, but still), so at the very least the statement should go inside \"if\".\n\nBut it would be much better if you told exactly under which circumstances we might be accessing now-invalid card-\u003eadapter, as that indicates severe error in the driver. I mean, what happens if that code starts running just before you reset the pointer?",
+      "revId": "06be304fd0af4a83455ea501f835492fc389aa5a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
