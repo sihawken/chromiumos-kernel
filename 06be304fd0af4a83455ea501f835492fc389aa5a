@@ -34,6 +34,24 @@
       "revId": "06be304fd0af4a83455ea501f835492fc389aa5a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ff76b882_35b450c8",
+        "filename": "drivers/net/wireless/marvell/mwifiex/pcie.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 3042,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2016-10-10T23:26:37Z",
+      "side": 1,
+      "message": "\u003e \u003e Umm, no. Above you check \"if (card)\" which indicates that card\n \u003e \u003e might be null (which I doubt, but still), so at the very least\n \u003e the\n \u003e \u003e statement should go inside \"if\".\n \u003e \n \u003e Yeah, I kinda noticed this one after giving my \"reviewed-by\".\n\nOh, and to be clear, the above is not wrong in any noticeable way. It\u0027s just not ideal code structure.",
+      "parentUuid": "ff76b882_95c2842f",
+      "revId": "06be304fd0af4a83455ea501f835492fc389aa5a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
