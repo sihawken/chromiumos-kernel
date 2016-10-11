@@ -502,6 +502,12 @@ static unsigned int sfe_cm_post_routing(struct sk_buff *skb, int is_v4)
 			return NF_ACCEPT;
 		}
 		spin_unlock_bh(&ct->lock);
+
+		/*
+		 * TCP established, so we can accelerate in both direction now
+		 */
+		sic.original_accel = 1;
+		sic.reply_accel = 1;
 		break;
 
 	case IPPROTO_UDP:
@@ -509,6 +515,13 @@ static unsigned int sfe_cm_post_routing(struct sk_buff *skb, int is_v4)
 		sic.dest_port = orig_tuple.dst.u.udp.port;
 		sic.src_port_xlate = reply_tuple.dst.u.udp.port;
 		sic.dest_port_xlate = reply_tuple.src.u.udp.port;
+
+		/*
+		 * We accelerate traffic in one direction only when we see packet
+		 * in this direction
+		 */
+		sic.original_accel = 1;
+		sic.reply_accel = test_bit(IPS_SEEN_REPLY_BIT, &ct->status);
 		break;
 
 	default:
@@ -518,9 +531,6 @@ static unsigned int sfe_cm_post_routing(struct sk_buff *skb, int is_v4)
 	}
 
 #ifdef CONFIG_XFRM
-	sic.original_accel = 1;
-	sic.reply_accel = 1;
-
 	/*
 	 * For packets de-capsulated from xfrm, we still can accelerate it
 	 * on the direction we just received the packet.

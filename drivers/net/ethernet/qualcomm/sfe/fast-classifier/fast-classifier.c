@@ -903,10 +903,8 @@ static unsigned int fast_classifier_post_routing(struct sk_buff *skb, bool is_v4
 		return NF_ACCEPT;
 	}
 
-#ifdef CONFIG_XFRM
 	sic.original_accel = 1;
 	sic.reply_accel = 1;
-#endif
 
 	/*
 	 * Get QoS information

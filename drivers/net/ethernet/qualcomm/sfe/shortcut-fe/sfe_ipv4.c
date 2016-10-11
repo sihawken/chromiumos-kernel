@@ -202,9 +202,7 @@ struct sfe_ipv4_connection_match {
 	 * Control the operations of the match.
 	 */
 	u32 flags;			/* Bit flags */
-#ifdef CONFIG_XFRM
-	u32 flow_accel;             /* The flow accelerated or not */
-#endif
+	u32 flow_accel;			/* Accelerate or not, to support uni-direction acceleration */
 
 	/*
 	 * Connection state that we track once we match.
@@ -1169,7 +1167,6 @@ static int sfe_ipv4_recv_udp(struct sfe_ipv4 *si, struct sk_buff *skb, struct ne
 		return 0;
 	}
 
-#ifdef CONFIG_XFRM
 	/*
 	 * We can't accelerate the flow on this direction, just let it go
 	 * through the slow path.
@@ -1179,7 +1176,6 @@ static int sfe_ipv4_recv_udp(struct sfe_ipv4 *si, struct sk_buff *skb, struct ne
 		spin_unlock_bh(&si->lock);
 		return 0;
 	}
-#endif
 
 	/*
 	 * Does our TTL allow forwarding?
@@ -1543,7 +1539,6 @@ static int sfe_ipv4_recv_tcp(struct sfe_ipv4 *si, struct sk_buff *skb, struct ne
 		return 0;
 	}
 
-#ifdef CONFIG_XFRM
 	/*
 	 * We can't accelerate the flow on this direction, just let it go
 	 * through the slow path.
@@ -1553,7 +1548,7 @@ static int sfe_ipv4_recv_tcp(struct sfe_ipv4 *si, struct sk_buff *skb, struct ne
 		spin_unlock_bh(&si->lock);
 		return 0;
 	}
-#endif
+
 	/*
 	 * Does our TTL allow forwarding?
 	 */
@@ -2303,12 +2298,23 @@ sfe_ipv4_update_tcp_state(struct sfe_ipv4_connection *c,
 }
 
 static void
+sfe_ipv4_update_udp_state(struct sfe_ipv4_connection *c,
+			  struct sfe_connection_create *sic)
+{
+	c->original_match->flow_accel = sic->original_accel;
+	c->reply_match->flow_accel = sic->reply_accel;
+}
+
+static void
 sfe_ipv4_update_protocol_state(struct sfe_ipv4_connection *c,
 			       struct sfe_connection_create *sic)
 {
 	switch (sic->protocol) {
 	case IPPROTO_TCP:
 		sfe_ipv4_update_tcp_state(c, sic);
+		break;
+	case IPPROTO_UDP:
+		sfe_ipv4_update_udp_state(c, sic);
 		break;
 	}
 }
@@ -2445,9 +2451,7 @@ int sfe_ipv4_create_rule(struct sfe_connection_create *sic)
 		original_cm->dscp = sic->src_dscp << SFE_IPV4_DSCP_SHIFT;
 		original_cm->flags |= SFE_IPV4_CONNECTION_MATCH_FLAG_DSCP_REMARK;
 	}
-#ifdef CONFIG_XFRM
 	original_cm->flow_accel = sic->original_accel;
-#endif
 	original_cm->active_next = NULL;
 	original_cm->active_prev = NULL;
 	original_cm->active = false;
@@ -2501,9 +2505,7 @@ int sfe_ipv4_create_rule(struct sfe_connection_create *sic)
 		reply_cm->dscp = sic->dest_dscp << SFE_IPV4_DSCP_SHIFT;
 		reply_cm->flags |= SFE_IPV4_CONNECTION_MATCH_FLAG_DSCP_REMARK;
 	}
-#ifdef CONFIG_XFRM
 	reply_cm->flow_accel = sic->reply_accel;
-#endif
 	reply_cm->active_next = NULL;
 	reply_cm->active_prev = NULL;
 	reply_cm->active = false;
