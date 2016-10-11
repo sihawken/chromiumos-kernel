@@ -16,6 +16,24 @@
       "revId": "a86a4593d921c957a84ff0d9e89e2e391ed3a123",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ff76b882_de4df440",
+        "filename": "drivers/net/ethernet/qualcomm/sfe/fast-classifier/fast-classifier.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 906,
+      "author": {
+        "id": 1158641
+      },
+      "writtenOn": "2016-10-11T22:51:43Z",
+      "side": 0,
+      "message": "Yes.",
+      "parentUuid": "3fd3f097_6a7b77b2",
+      "revId": "a86a4593d921c957a84ff0d9e89e2e391ed3a123",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "ff76b882_9e161c02",
+        "filename": "drivers/net/ethernet/qualcomm/sfe/fast-classifier/fast-classifier.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1432,
+      "author": {
+        "id": 1158641
+      },
+      "writtenOn": "2016-10-11T22:51:43Z",
+      "side": 1,
+      "message": "With this change, we can eliminate function \"sfe_propagate_dev_event\". This can make our code simpler.",
+      "parentUuid": "3fd3f097_2a585f52",
+      "revId": "bcf9c4418579bd8bfa11f7f36af3bcec8d62e69a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3fd3f097_4a2af397",
         "filename": "drivers/net/ethernet/qualcomm/sfe/fast-classifier/fast-classifier.c",
         "patchSetId": 2
@@ -30,6 +48,30 @@
       "writtenOn": "2016-10-10T21:21:40Z",
       "side": 1,
       "message": "This change now excludes the notifier update.\nWhy is that not needed? Why does this CL to support asynchronous flow initiation result in this change?",
+      "range": {
+        "startLine": 1446,
+        "startChar": 0,
+        "endLine": 1449,
+        "endChar": 1
+      },
+      "revId": "bcf9c4418579bd8bfa11f7f36af3bcec8d62e69a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ff76b882_def174c6",
+        "filename": "drivers/net/ethernet/qualcomm/sfe/fast-classifier/fast-classifier.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1449,
+      "author": {
+        "id": 1158641
+      },
+      "writtenOn": "2016-10-11T22:51:43Z",
+      "side": 1,
+      "message": "We just need to flush IPv4 rules on IPv4 address event. Also We just need to flush IPv6 rules on IPv6 address event. \n\nActually the changes here is not related with uni-direction acceleration. I will split this CL to two independent changes.",
+      "parentUuid": "3fd3f097_4a2af397",
       "range": {
         "startLine": 1446,
         "startChar": 0,
@@ -76,6 +118,24 @@
       "writtenOn": "2016-10-10T21:21:40Z",
       "side": 1,
       "message": "How does this get called in the case of the sfe_cm?",
+      "revId": "bcf9c4418579bd8bfa11f7f36af3bcec8d62e69a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ff76b882_bebe78cd",
+        "filename": "drivers/net/ethernet/qualcomm/sfe/shortcut-fe/sfe_ipv4.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 2301,
+      "author": {
+        "id": 1158641
+      },
+      "writtenOn": "2016-10-11T22:51:43Z",
+      "side": 1,
+      "message": "When packet in reply direction hit acceleration entry in SFE, it will not be accelerated since its \"cm-\u003eflow_accel\" is false. So packet will go through Linux and sfe-cm again. Then the acceleration entry will be added one more time. SFE will detect this duplication, and just return after updating this \"cm-\u003eflow_accel\" flag. Packet in reply direction will be accelerated next time.",
+      "parentUuid": "3fd3f097_8a4d0b42",
       "revId": "bcf9c4418579bd8bfa11f7f36af3bcec8d62e69a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
