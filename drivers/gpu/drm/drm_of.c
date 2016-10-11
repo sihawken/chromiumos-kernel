@@ -151,19 +151,18 @@ int drm_of_component_probe(struct device *dev,
 EXPORT_SYMBOL(drm_of_component_probe);
 
 /*
- * drm_of_encoder_active_endpoint - return the active encoder endpoint
+ * drm_of_crtc_endpoint - return the crtc endpoint
  * @node: device tree node containing encoder input ports
- * @encoder: drm_encoder
+ * @crtc: drm_crtc
  *
- * Given an encoder device node and a drm_encoder with a connected crtc,
- * parse the encoder endpoint connecting to the crtc port.
+ * Given an encoder device node and a drm_crtc parse the encoder endpoint
+ * connecting to the crtc port.
  */
-int drm_of_encoder_active_endpoint(struct device_node *node,
-				   struct drm_encoder *encoder,
-				   struct of_endpoint *endpoint)
+int drm_of_crtc_endpoint(struct device_node *node,
+			 struct drm_crtc *crtc,
+			 struct of_endpoint *endpoint)
 {
 	struct device_node *ep;
-	struct drm_crtc *crtc = encoder->crtc;
 	struct device_node *port;
 	int ret;
 
@@ -181,5 +180,21 @@ int drm_of_encoder_active_endpoint(struct device_node *node,
 	}
 
 	return -EINVAL;
+}
+EXPORT_SYMBOL_GPL(drm_of_crtc_endpoint);
+
+/*
+ * drm_of_encoder_active_endpoint - return the active encoder endpoint
+ * @node: device tree node containing encoder input ports
+ * @encoder: drm_encoder
+ *
+ * Given an encoder device node and a drm_encoder with a connected crtc,
+ * parse the encoder endpoint connecting to the crtc port.
+ */
+int drm_of_encoder_active_endpoint(struct device_node *node,
+				   struct drm_encoder *encoder,
+				   struct of_endpoint *endpoint)
+{
+	return drm_of_crtc_endpoint(node, encoder->crtc, endpoint);
 }
 EXPORT_SYMBOL_GPL(drm_of_encoder_active_endpoint);

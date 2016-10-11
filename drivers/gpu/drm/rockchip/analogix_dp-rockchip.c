@@ -232,7 +232,18 @@ rockchip_dp_drm_encoder_atomic_check(struct drm_encoder *encoder,
 {
 	struct rockchip_crtc_state *s = to_rockchip_crtc_state(crtc_state);
 	struct rockchip_dp_device *dp = to_dp(encoder);
+	struct of_endpoint endpoint;
 	int ret;
+
+	/*
+	 * The encoder isn't active at atomic_check time so we can't use
+	 * drm_of_encoder_active_endpoint_id here. Instead we have to look at
+	 * the crtc in crtc_state to determine the endpoint.
+	 */
+	ret = drm_of_crtc_endpoint(dp->dev->of_node,
+				   crtc_state->crtc, &endpoint);
+	if (ret < 0)
+		return 0;
 
 	/*
 	 * The hardware IC designed that VOP must output the RGB10 video
@@ -241,18 +252,13 @@ rockchip_dp_drm_encoder_atomic_check(struct drm_encoder *encoder,
 	 * contoller, that's why we need to hardcode the VOP output mode
 	 * to RGA10 here.
 	 */
-
-	ret = drm_of_encoder_active_endpoint_id(dp->dev->of_node, encoder);
-	if (ret < 0)
-		return 0;
-
 	switch (dp->data->chip_type) {
 	case RK3399_EDP:
 		/*
 		 * For RK3399, VOP Lit must code the out mode to RGB888,
 		 * VOP Big must code the out mode to RGB10.
 		 */
-		if (ret)
+		if (endpoint.id)
 			s->output_mode = ROCKCHIP_OUT_MODE_P888;
 		else
 			s->output_mode = ROCKCHIP_OUT_MODE_AAAA;
