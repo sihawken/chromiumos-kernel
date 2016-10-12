@@ -841,6 +841,10 @@ follow_link(struct path *link, struct nameidata *nd, void **p)
 	touch_atime(link);
 	nd_set_link(nd, NULL);
 
+	error = -EACCES;
+	if (nd->path.mnt->mnt_flags & MNT_NOSYMLINKS)
+		goto out_put_nd_path;
+
 	error = security_inode_follow_link(link->dentry, nd);
 	if (error)
 		goto out_put_nd_path;
@@ -2561,7 +2565,6 @@ static int may_open(struct path *path, int acc_mode, int flag)
 	case S_IFIFO:
 	case S_IFSOCK:
 		flag &= ~O_TRUNC;
-		break;
 	}
 
 	error = inode_permission(inode, acc_mode);
