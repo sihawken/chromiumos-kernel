@@ -22,6 +22,30 @@
       "revId": "c718be971bf005440c801201a5972c64cba335e4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ff76b882_c1d35529",
+        "filename": "arch/arm64/boot/dts/rockchip/rk3399-gru-gru.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2016-10-12T00:07:50Z",
+      "side": 1,
+      "message": "No, the compatible in DTS should be in form \u003cvendor-id\u003e,\u003cproduct-id\u003e. It matches the entry in OF MODULE_DEVICE_TABLE() in the driver.",
+      "parentUuid": "9fb69ce5_23fc9856",
+      "range": {
+        "startLine": 182,
+        "startChar": 16,
+        "endLine": 182,
+        "endChar": 27
+      },
+      "revId": "c718be971bf005440c801201a5972c64cba335e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
