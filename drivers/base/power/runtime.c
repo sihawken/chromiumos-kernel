@@ -9,6 +9,7 @@
 
 #include <linux/sched.h>
 #include <linux/export.h>
+#include <linux/delay.h>
 #include <linux/pm_runtime.h>
 #include <linux/pm_wakeirq.h>
 #include <trace/events/rpm.h>
@@ -758,7 +759,8 @@ static int rpm_resume(struct device *dev, int rpmflags)
  out:
 	if (parent && !dev->power.irq_safe) {
 		spin_unlock_irq(&dev->power.lock);
-
+		
+		udelay(500);
 		pm_runtime_put(parent);
 
 		spin_lock_irq(&dev->power.lock);
