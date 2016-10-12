@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7c2d76d5_8924791d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2016-10-12T11:58:51Z",
+      "side": 1,
+      "message": "s/requested/mandatory/ ?\nIs there no means to find out what a monitor supports ? It seems a waste to select 8 bit if a monitor _does_ support 10 bit.",
+      "revId": "e083f8f160baf0c79c70269f4515a377050a08d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
