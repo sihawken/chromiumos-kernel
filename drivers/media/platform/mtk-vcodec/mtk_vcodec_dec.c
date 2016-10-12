@@ -378,6 +378,23 @@ static void mtk_vdec_worker(struct work_struct *work)
 			(u64)pfb->base_c.dma_addr, pfb->base_y.size);
 
 	if (src_buf_info->lastframe) {
+		mtk_v4l2_debug(0, "src_buf->planes[0].bytesused = %d", src_buf->planes[0].bytesused);
+
+
+		if (src_buf->planes[0].bytesused) {
+			mtk_v4l2_debug(0, "decode last buffer, src_buf->planes[0].bytesused = %d", src_buf->planes[0].bytesused);
+			dst_buf_info->vb.timestamp
+				= src_buf_info->vb.timestamp;
+			dst_buf_info->vb.timecode
+				= src_buf_info->vb.timecode;
+			mutex_lock(&ctx->lock);
+			dst_buf_info->used = true;
+			mutex_unlock(&ctx->lock);
+			src_buf_info->used = true;
+
+			ret = vdec_if_decode(ctx, &buf, pfb, &res_chg);
+		}
+
 		/* update src buf status */
 		src_buf = v4l2_m2m_src_buf_remove(ctx->m2m_ctx);
 		src_buf_info->lastframe = false;
@@ -389,6 +406,7 @@ static void mtk_vdec_worker(struct work_struct *work)
 
 		vdec_if_decode(ctx, NULL, NULL, &res_chg);
 		clean_display_buffer(ctx);
+		dst_buf_info->vb.flags |= V4L2_BUF_FLAG_LAST;
 		vb2_set_plane_payload(&dst_buf_info->vb.vb2_buf, 0, 0);
 		vb2_set_plane_payload(&dst_buf_info->vb.vb2_buf, 1, 0);
 		v4l2_m2m_buf_done(&dst_buf_info->vb, VB2_BUF_STATE_DONE);
@@ -452,6 +470,98 @@ static void mtk_vdec_worker(struct work_struct *work)
 	}
 
 	v4l2_m2m_job_finish(dev->m2m_dev_dec, ctx->m2m_ctx);
+}
+
+
+static void *vidioc_m2m_last_src_buf(struct v4l2_m2m_ctx *m2m_ctx)
+{
+	struct v4l2_m2m_queue_ctx *q_ctx = &m2m_ctx->out_q_ctx;
+	struct v4l2_m2m_buffer *b = NULL;
+	unsigned long flags;
+
+	spin_lock_irqsave(&q_ctx->rdy_spinlock, flags);
+
+	if (list_empty(&q_ctx->rdy_queue)) {
+		spin_unlock_irqrestore(&q_ctx->rdy_spinlock, flags);
+		return NULL;
+	}
+
+	b = list_last_entry(&q_ctx->rdy_queue, struct v4l2_m2m_buffer, list);
+	spin_unlock_irqrestore(&q_ctx->rdy_spinlock, flags);
+	return &b->vb;
+}
+
+static int vidioc_try_decoder_cmd(struct file *file, void *priv,
+								struct v4l2_decoder_cmd *cmd)
+{
+	struct mtk_vcodec_ctx *ctx = fh_to_ctx(priv);
+	struct vb2_queue *vq = v4l2_m2m_get_vq(ctx->m2m_ctx,
+			V4L2_BUF_TYPE_VIDEO_OUTPUT_MPLANE);
+
+	switch (cmd->cmd) {
+		case V4L2_ENC_CMD_STOP:
+			if (cmd->flags != 0) {
+				mtk_v4l2_err("cmd->flags =%d", cmd->flags);
+				return -EINVAL;
+			}
+
+			if (!vb2_start_streaming_called(vq)) {
+				mtk_v4l2_err("vb2_start_streaming_called(vq) =%d", vb2_start_streaming_called(vq));
+				//return -EINVAL;
+			}
+			break;
+		case V4L2_ENC_CMD_START:
+			break;
+		default:
+			return -EINVAL;
+	}
+	mtk_v4l2_debug(0, "try cmd : %d success", cmd->cmd);
+	return 0;
+}
+
+
+static int vidioc_decoder_cmd(struct file *file, void *priv,
+								struct v4l2_decoder_cmd *cmd)
+{
+	struct mtk_vcodec_ctx *ctx = fh_to_ctx(priv);
+	struct vb2_buffer *src_buf;
+	struct mtk_video_dec_buf *src_buf_info;
+	struct vb2_v4l2_buffer *src_vb2_v4l2;
+	struct vb2_queue *vq = v4l2_m2m_get_vq(ctx->m2m_ctx,
+			V4L2_BUF_TYPE_VIDEO_OUTPUT_MPLANE);
+
+	switch (cmd->cmd) {
+		case V4L2_ENC_CMD_STOP:
+			if (cmd->flags != 0) {
+				mtk_v4l2_err("cmd->flags =%d", cmd->flags);
+				return -EINVAL;
+			}
+
+			if (!vb2_start_streaming_called(vq)) {
+				mtk_v4l2_err("vb2_start_streaming_called(vq) =%d", vb2_start_streaming_called(vq));
+				return -EINVAL;
+			}
+
+			src_buf = v4l2_m2m_next_src_buf(ctx->m2m_ctx);
+			if (src_buf == NULL) {
+				mtk_v4l2_debug(0, "EOS: empty output queue, entering flush state");
+				mtk_vdec_flush_decoder(ctx);
+			} else {
+				mtk_v4l2_debug(0, "EOS: marking last buffer of stream");
+				src_buf = vidioc_m2m_last_src_buf(ctx->m2m_ctx);
+				src_vb2_v4l2 = container_of(src_buf, struct vb2_v4l2_buffer, vb2_buf);
+				src_buf_info = container_of(src_vb2_v4l2, struct mtk_video_dec_buf, vb);
+				src_buf_info->lastframe = true;
+			}
+			break;
+		case V4L2_ENC_CMD_START:
+			ctx->state = MTK_STATE_HEADER;
+			break;
+		default:
+			return -EINVAL;
+	}
+	mtk_v4l2_debug(0, "cmd : %d success", cmd->cmd);
+	return 0;
 }
 
 void mtk_vdec_unlock(struct mtk_vcodec_ctx *ctx)
@@ -1301,6 +1411,9 @@ const struct v4l2_ioctl_ops mtk_vdec_ioctl_ops = {
 	.vidioc_subscribe_event		= vidioc_vdec_subscribe_evt,
 	.vidioc_unsubscribe_event	= v4l2_event_unsubscribe,
 	.vidioc_g_crop			= vidioc_vdec_g_crop,
+
+	.vidioc_decoder_cmd = vidioc_decoder_cmd,
+	.vidioc_try_decoder_cmd = vidioc_try_decoder_cmd,
 };
 
 int mtk_vcodec_dec_queue_init(void *priv, struct vb2_queue *src_vq,
