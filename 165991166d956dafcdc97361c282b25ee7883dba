@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "dc7ca22f_b5d002f5",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2016-10-13T23:59:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bf7440be_b6a2e693",
+      "range": {
+        "startLine": 14,
+        "startChar": 6,
+        "endLine": 14,
+        "endChar": 57
+      },
+      "revId": "165991166d956dafcdc97361c282b25ee7883dba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "bf7440be_b390b84f",
         "filename": "drivers/net/wireless/marvell/mwifiex/11n.c",
         "patchSetId": 1
@@ -36,6 +60,30 @@
       "writtenOn": "2016-10-06T00:25:31Z",
       "side": 1,
       "message": "Unless the dev_dbg() is actually useful, isn\u0027t this another case of the redundant list_empty() check?",
+      "range": {
+        "startLine": 659,
+        "startChar": 0,
+        "endLine": 663,
+        "endChar": 2
+      },
+      "revId": "165991166d956dafcdc97361c282b25ee7883dba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "dc7ca22f_55b67ed4",
+        "filename": "drivers/net/wireless/marvell/mwifiex/11n.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 663,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2016-10-13T23:59:05Z",
+      "side": 1,
+      "message": "I did not change this since I have no idea how important the debug messages are.",
+      "parentUuid": "bf7440be_b390b84f",
       "range": {
         "startLine": 659,
         "startChar": 0,
