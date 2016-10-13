@@ -70,6 +70,24 @@
       "revId": "06be304fd0af4a83455ea501f835492fc389aa5a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7cd81609_113dec77",
+        "filename": "drivers/net/wireless/marvell/mwifiex/pcie.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 3042,
+      "author": {
+        "id": 1113759
+      },
+      "writtenOn": "2016-10-13T14:16:33Z",
+      "side": 1,
+      "message": "Thanks for pointing this out.\nI have corrected it in updated patch.",
+      "parentUuid": "ff76b882_95b1a498",
+      "revId": "06be304fd0af4a83455ea501f835492fc389aa5a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
