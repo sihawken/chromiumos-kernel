@@ -283,9 +283,6 @@ int kbase_process_soft_job(struct kbase_jd_atom *katom)
 		katom->fence = NULL;
 		break;
 	case BASE_JD_REQ_SOFT_FENCE_WAIT:
-#if defined(CONFIG_KDS) || defined(CONFIG_DRM_DMA_SYNC)
-		katom->kctx->jctx.implicit_sync = false;
-#endif				/* CONFIG_KDS or CONFIG_DRM_DMA_SYNC */
 		return kbase_fence_wait(katom);
 #endif				/* CONFIG_SYNC */
 	case BASE_JD_REQ_SOFT_REPLAY:
