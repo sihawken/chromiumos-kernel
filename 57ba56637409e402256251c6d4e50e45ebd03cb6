@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1cad5b6a_6e5c8308",
+        "filename": "include/linux/cgroup.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 622,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2016-10-17T19:39:05Z",
+      "side": 1,
+      "message": "Remove ?",
+      "revId": "57ba56637409e402256251c6d4e50e45ebd03cb6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1cad5b6a_aeda7b5c",
+        "filename": "mm/memcontrol.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 7271,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2016-10-17T19:39:05Z",
+      "side": 1,
+      "message": "Needs to be removed as well ?",
+      "revId": "57ba56637409e402256251c6d4e50e45ebd03cb6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
