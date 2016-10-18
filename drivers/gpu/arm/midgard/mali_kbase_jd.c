@@ -433,8 +433,6 @@ void kbase_jd_free_external_resources(struct kbase_jd_atom *katom)
 		mutex_lock(&jctx->lock);
 		kbase_jd_kds_waiters_remove(katom);
 		mutex_unlock(&jctx->lock);
-
-		kbase_atom_release_sync(katom);
 	}
 #endif				/* CONFIG_KDS or CONFIG_DRM_DMA_SYNC */
 }
@@ -513,6 +511,8 @@ static void kbase_jd_post_external_resources(struct kbase_jd_atom *katom)
 		katom->extres = NULL;
 	}
 	kbase_gpu_vm_unlock(katom->kctx);
+
+	kbase_atom_release_sync(katom);
 }
 
 #if (defined(CONFIG_KDS) && defined(CONFIG_UMP)) || defined(CONFIG_DMA_SHARED_BUFFER_USES_KDS)
