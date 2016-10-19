@@ -8,7 +8,6 @@
 volatile int gvoltageSwing;
 volatile int gpreEmphasis;
 
-
 void Afe_write(struct cdn_dp_device *dp, int addr, int val)
 {
 	writel(val, dp->phy_regs + (addr << 2));
@@ -31,7 +30,6 @@ void dbg_reg_log(int reg, int n)
 
 void Afe_ConfigLane(struct cdn_dp_device *dp, unsigned char lane, unsigned char voltageSwing, unsigned char preEmphasis)
 {
-
 	//voltageSwing = 3;
 	volatile unsigned short val;
 	gvoltageSwing = voltageSwing;
@@ -40,8 +38,6 @@ void Afe_ConfigLane(struct cdn_dp_device *dp, unsigned char lane, unsigned char 
 	val = Afe_read(dp, TX_TXCC_CPOST_MULT_00 + (0x200*lane));
 	val = Afe_read(dp, TX_TXCC_CPOST_MULT_01 + (0x200*lane));
 
-
-
 	switch (voltageSwing)
 	{
 		case 0:
@@ -49,24 +45,46 @@ void Afe_ConfigLane(struct cdn_dp_device *dp, unsigned char lane, unsigned char 
 			{
 			case 0:
 				Afe_write(dp, PHY_DP_TX_CTL ,0x0000);
-				Afe_write(dp, TX_TXCC_CPOST_MULT_00 +(0x200*lane),0);
-				Afe_write(dp, TX_TXCC_MGNFS_MULT_000 +(0x200*lane),0x002A);
-
+				if (dp->phy_regs == dp->phy1_regs && (lane == 2 || lane == 1)) {
+					Afe_write(dp, TX_TXCC_MGNFS_MULT_000 +(0x200*lane), 0x002a);
+					Afe_write(dp, TX_TXCC_CPOST_MULT_00 +(0x200*lane),0);
+				} else {
+					Afe_write(dp, TX_TXCC_MGNFS_MULT_000 +(0x200*lane),0x002A);
+					Afe_write(dp, TX_TXCC_CPOST_MULT_00 +(0x200*lane),0);
+				}
 				break;
 			case 1:
 				Afe_write(dp, PHY_DP_TX_CTL ,0);
-				Afe_write(dp, TX_TXCC_CPOST_MULT_00 +(0x200*lane),0x15);
-				Afe_write(dp, TX_TXCC_MGNFS_MULT_000+(0x200*lane) ,0x001F);
+				Afe_write(dp, TX_DIAG_TX_DRV + (0x200*lane), 0x500);
+				if (dp->phy_regs == dp->phy1_regs && (lane == 2 || lane == 1)) {
+					Afe_write(dp, TX_TXCC_MGNFS_MULT_000 +(0x200*lane), 0x001f);
+					Afe_write(dp, TX_TXCC_CPOST_MULT_00 +(0x200*lane),0x17);
+				} else {
+					Afe_write(dp, TX_TXCC_MGNFS_MULT_000+(0x200*lane) ,0x001F);
+					Afe_write(dp, TX_TXCC_CPOST_MULT_00 +(0x200*lane),0x17);
+				}
 				break;
 			case 2:
 				Afe_write(dp, PHY_DP_TX_CTL , 0);
-				Afe_write(dp, TX_TXCC_CPOST_MULT_00 +(0x200*lane),0x20);
-				Afe_write(dp, TX_TXCC_MGNFS_MULT_000+(0x200*lane) ,0x0014);
+				Afe_write(dp, TX_DIAG_TX_DRV + (0x200*lane), 0x600);
+				if (dp->phy_regs == dp->phy1_regs && (lane == 2 || lane == 1)) {
+					Afe_write(dp, TX_TXCC_MGNFS_MULT_000 +(0x200*lane), 0x0014);
+					Afe_write(dp, TX_TXCC_CPOST_MULT_00 +(0x200*lane),0x29);
+				} else {
+					Afe_write(dp, TX_TXCC_MGNFS_MULT_000+(0x200*lane) ,0x0014);
+					Afe_write(dp, TX_TXCC_CPOST_MULT_00 +(0x200*lane),0x29);
+				}
 				break;
 			case 3:
 				Afe_write(dp, PHY_DP_TX_CTL ,0);
-				Afe_write(dp, TX_TXCC_CPOST_MULT_00 +(0x200*lane),0x29);
-				Afe_write(dp, TX_TXCC_MGNFS_MULT_000+(0x200*lane), 0x0002);
+				Afe_write(dp, TX_DIAG_TX_DRV + (0x200*lane), 0x700);
+				if (dp->phy_regs == dp->phy1_regs && (lane == 2 || lane == 1)) {
+					Afe_write(dp, TX_TXCC_MGNFS_MULT_000 +(0x200*lane), 0x00);
+					Afe_write(dp, TX_TXCC_CPOST_MULT_00 +(0x200*lane),0x39);
+				} else {
+					Afe_write(dp, TX_TXCC_MGNFS_MULT_000+(0x200*lane), 0x0000);
+					Afe_write(dp, TX_TXCC_CPOST_MULT_00 +(0x200*lane),0x39);
+				}
 				break;
 			}
 			break;
@@ -75,18 +93,33 @@ void Afe_ConfigLane(struct cdn_dp_device *dp, unsigned char lane, unsigned char 
 			{
 			case 0:
 				Afe_write(dp, PHY_DP_TX_CTL, 0);
-				Afe_write(dp, TX_TXCC_MGNFS_MULT_000+(0x200*lane), 0x0021);
-				Afe_write(dp, TX_TXCC_CPOST_MULT_00 +(0x200*lane),0x0);
+				if (dp->phy_regs == dp->phy1_regs && (lane == 2 || lane == 1)) {
+					Afe_write(dp, TX_TXCC_MGNFS_MULT_000 +(0x200*lane), 0x0021);
+					Afe_write(dp, TX_TXCC_CPOST_MULT_00 +(0x200*lane),0);
+				} else {
+					Afe_write(dp, TX_TXCC_MGNFS_MULT_000+(0x200*lane), 0x0021);
+					Afe_write(dp, TX_TXCC_CPOST_MULT_00 +(0x200*lane),0x0);
+				}
 				break;
 			case 1:
 				Afe_write(dp, PHY_DP_TX_CTL, 0);
-				Afe_write(dp, TX_TXCC_MGNFS_MULT_000+(0x200*lane), 0x0012);
-				Afe_write(dp, TX_TXCC_CPOST_MULT_00 +(0x200*lane),0x15);
+				if (dp->phy_regs == dp->phy1_regs && (lane == 2 || lane == 1)) {
+					Afe_write(dp, TX_TXCC_MGNFS_MULT_000 +(0x200*lane), 0x000e);
+					Afe_write(dp, TX_TXCC_CPOST_MULT_00 +(0x200*lane), 0x1b);
+				} else {
+					Afe_write(dp, TX_TXCC_MGNFS_MULT_000+(0x200*lane), 0x0012);
+					Afe_write(dp, TX_TXCC_CPOST_MULT_00 +(0x200*lane),0x17);
+				}
 				break;
 			case 2:
 				Afe_write(dp, PHY_DP_TX_CTL, 0);
-				Afe_write(dp, TX_TXCC_MGNFS_MULT_000+(0x200*lane), 0x0002);
-				Afe_write(dp, TX_TXCC_CPOST_MULT_00 +(0x200*lane),0x20);
+				if (dp->phy_regs == dp->phy1_regs && (lane == 2 || lane == 1)) {
+					Afe_write(dp, TX_TXCC_MGNFS_MULT_000 +(0x200*lane), 0x0);
+					Afe_write(dp, TX_TXCC_CPOST_MULT_00 +(0x200*lane), 0x2f);
+				} else {
+					Afe_write(dp, TX_TXCC_MGNFS_MULT_000+(0x200*lane), 0x0002);
+					Afe_write(dp, TX_TXCC_CPOST_MULT_00 +(0x200*lane),0x29);
+				}
 				break;
 			case 3:
 				//Not allowed
@@ -98,17 +131,25 @@ void Afe_ConfigLane(struct cdn_dp_device *dp, unsigned char lane, unsigned char 
 			{
 			case 0:
 				Afe_write(dp, PHY_DP_TX_CTL, 0);
-				Afe_write(dp, TX_TXCC_MGNFS_MULT_000 +(0x200*lane), 0x0015);
-				Afe_write(dp, TX_TXCC_CPOST_MULT_00 +(0x200*lane),0);
-
-				/* C1 lane2 need increase boost for eye diagram */
-				if (dp->phy_regs == dp->phy1_regs && lane == 2)
-					Afe_write(dp, TX_DIAG_TX_DRV + (0x200*lane), 0x0700);
+				if (dp->phy_regs == dp->phy1_regs && (lane == 2 || lane == 1)) {
+					Afe_write(dp, TX_TXCC_MGNFS_MULT_000 +(0x200*lane), 0x0010);
+					Afe_write(dp, TX_TXCC_CPOST_MULT_00 +(0x200*lane),5);
+					Afe_write(dp, TX_DIAG_TX_DRV + (0x200*lane), 0x700);
+				} else {
+					Afe_write(dp, TX_TXCC_MGNFS_MULT_000 +(0x200*lane), 0x0015);
+					Afe_write(dp, TX_TXCC_CPOST_MULT_00 +(0x200*lane),0);
+				}
 				break;
 			case 1:
 				Afe_write(dp, PHY_DP_TX_CTL, 0);
-				Afe_write(dp, TX_TXCC_MGNFS_MULT_000+(0x200*lane), 0x0000);
-				Afe_write(dp, TX_TXCC_CPOST_MULT_00 +(0x200*lane),0x15);
+				if (dp->phy_regs == dp->phy1_regs && (lane == 2 || lane == 1)) {
+					Afe_write(dp, TX_TXCC_MGNFS_MULT_000+(0x200*lane), 0x0000);
+					Afe_write(dp, TX_TXCC_CPOST_MULT_00 +(0x200*lane),0x1d);
+					Afe_write(dp, TX_DIAG_TX_DRV + (0x200*lane), 0x0700);
+				} else {
+					Afe_write(dp, TX_TXCC_MGNFS_MULT_000+(0x200*lane), 0x0000);
+					Afe_write(dp, TX_TXCC_CPOST_MULT_00 +(0x200*lane),0x1a);
+				}
 				break;
 			case 2:
 				//not allowed
@@ -741,11 +782,7 @@ void AFE_Init(struct cdn_dp_device *dp, int link_rate)
 		Afe_write(dp, TX_TXCC_CPOST_MULT_00+ (0x200*i), 0);
 		Afe_write(dp, TX_TXCC_CPOST_MULT_11+ (0x200*i), 0);
 
-		/* C1 lane2 need increase the swing voltage */
-		if (dp->phy_regs == dp->phy1_regs && i == 2)
-			Afe_write(dp, TX_TXCC_CAL_SCLR_MULT+ (0x200*i), 0x13c);
-		else
-			Afe_write(dp, TX_TXCC_CAL_SCLR_MULT+ (0x200*i), 0x128);
+		Afe_write(dp, TX_TXCC_CAL_SCLR_MULT+ (0x200*i), 0x13c);
 		Afe_write(dp, TX_DIAG_TX_DRV + (0x200*i), 0x0400);
 
 		//Afe_write(dp, TX_TXCC_CAL_SCLR_MULT+ (0x200*i), 0x115);
