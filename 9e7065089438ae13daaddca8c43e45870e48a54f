@@ -16,6 +16,24 @@
       "revId": "9e7065089438ae13daaddca8c43e45870e48a54f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bc836f54_320c3057",
+        "filename": "drivers/net/wireless-4.2/ath/ath10k/debugfs_sta.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1001082
+      },
+      "writtenOn": "2016-10-20T17:12:59Z",
+      "side": 1,
+      "message": "hmm...but airtime_link_metric_get will use last_rate info. no?",
+      "parentUuid": "bc6c4f82_d3d91e42",
+      "revId": "9e7065089438ae13daaddca8c43e45870e48a54f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
