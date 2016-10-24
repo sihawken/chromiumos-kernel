@@ -531,7 +531,7 @@
 };
 
 &cdn_dp {
-	status = "okay";
+	//status = "okay";
 	extcon = <&usbc_extcon0>, <&usbc_extcon1>;
 
 	ports {
@@ -744,7 +744,7 @@ ap_i2c_audio: &i2c8 {
 };
 
 &pcie0 {
-	status = "okay";
+//	status = "okay";
 	pinctrl-names = "default";
 	pinctrl-0 = <&pcie_clkreqn>, <&wifi_perst_l>;
 	ep-gpios = <&gpio2 27 GPIO_ACTIVE_HIGH>;
