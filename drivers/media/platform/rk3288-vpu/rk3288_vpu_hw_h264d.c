@@ -22,6 +22,7 @@
 
 #include <linux/types.h>
 #include <linux/sort.h>
+#include <linux/swab.h>
 
 #include "rk3288_vpu_hw.h"
 #include "rk3288_vpu_regs.h"
@@ -219,11 +220,54 @@ void rk3288_vpu_h264d_exit(struct rk3288_vpu_ctx *ctx)
 	rk3288_vpu_aux_buf_free(ctx->dev, &ctx->hw.h264d.priv_tbl);
 }
 
+static const u32 zig_zag_4x4[16] = {
+	0, 1, 4, 8, 5, 2, 3, 6, 9, 12, 13, 10, 7, 11, 14, 15
+};
+
+static const u32 zig_zag_8x8[64] = {
+	0, 1, 8, 16, 9, 2, 3, 10, 17, 24, 32, 25, 18, 11, 4, 5,
+	12, 19, 26, 33, 40, 48, 41, 34, 27, 20, 13, 6, 7, 14, 21, 28,
+	35, 42, 49, 56, 57, 50, 43, 36, 29, 22, 15, 23, 30, 37, 44, 51,
+	58, 59, 52, 45, 38, 31, 39, 46, 53, 60, 61, 54, 47, 55, 62, 63
+};
+
+static void rk3288_vpu_h264d_reorder_scaling_list(struct rk3288_vpu_ctx *ctx)
+{
+	const struct v4l2_ctrl_h264_scaling_matrix *scaling =
+		ctx->run.h264d.scaling_matrix;
+	struct rk3288_vpu_h264d_priv_tbl *tbl =
+		ctx->hw.h264d.priv_tbl.cpu;
+	u8 after[SCALING_LIST_SIZE * 4];
+	u8 *before = NULL;
+	u32 *reorder;
+	u32 *afterzz;
+	int base;
+	int i, j;
+
+	before = (u8 *)scaling->scaling_list_4x4;
+
+	for (i = 0; i < 6; ++i)
+		for (j = 0; j < 16; ++j)
+			after[i * 16 + zig_zag_4x4[j]] = before[i * 16 + j];
+
+	base = 16 * 6;
+	before = (u8 *)scaling->scaling_list_8x8;
+
+	for (i = 0; i < 2; ++i)
+		for (j = 0; j < 64; ++j)
+			after[base + i * 64 + zig_zag_8x8[j]] =
+				before[i * 64 + j];
+
+	reorder = tbl->scaling_list;
+	afterzz = (u32 *)after;
+
+	for (i = 0; i < SCALING_LIST_SIZE; ++i)
+		reorder[i] = swab32(afterzz[i]);
+}
+
 static void rk3288_vpu_h264d_prepare_table(struct rk3288_vpu_ctx *ctx)
 {
 	struct rk3288_vpu_h264d_priv_tbl *tbl = ctx->hw.h264d.priv_tbl.cpu;
-	const struct v4l2_ctrl_h264_scaling_matrix *scaling =
-						ctx->run.h264d.scaling_matrix;
 	const struct v4l2_ctrl_h264_decode_param *dec_param =
 						ctx->run.h264d.decode_param;
 	const struct v4l2_h264_dpb_entry *dpb = ctx->run.h264d.dpb;
@@ -250,7 +294,7 @@ static void rk3288_vpu_h264d_prepare_table(struct rk3288_vpu_ctx *ctx)
 
 	vpu_debug(2, "poc curr: %08x %08x\n", tbl->poc[32], tbl->poc[33]);
 
-	memcpy(tbl->scaling_list, scaling, sizeof(tbl->scaling_list));
+	rk3288_vpu_h264d_reorder_scaling_list(ctx);
 }
 
 static void rk3288_vpu_h264d_set_params(struct rk3288_vpu_ctx *ctx)
