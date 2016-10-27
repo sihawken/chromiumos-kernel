@@ -22,6 +22,30 @@
       "revId": "06be9b7aa490e26326bb45094af948385afacac8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0145f435_8c46e76d",
+        "filename": "drivers/mfd/cros_ec.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1123350
+      },
+      "writtenOn": "2016-10-27T04:00:10Z",
+      "side": 1,
+      "message": "Yes - this is the right GPE which is currently hard coded in the above patch. We have a driver for cros_ec device in the kernel. The parent is the EC device whose another child is the LID0 device. I am working on a way to traverse the hierarchy and extract the PRW GPE from LID0 inside the cros_ec driver.\n\nAlso seeing if there is any better way of doing the GPE handler.",
+      "parentUuid": "c1e75c23_f22a08ae",
+      "range": {
+        "startLine": 37,
+        "startChar": 0,
+        "endLine": 37,
+        "endChar": 36
+      },
+      "revId": "06be9b7aa490e26326bb45094af948385afacac8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
