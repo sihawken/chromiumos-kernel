@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "218e78b3_72833e52",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2016-10-27T16:41:48Z",
+      "side": 1,
+      "message": "BUG\u003dchrome-os-partner:58705 ?",
+      "revId": "8a23e20dab596e571facc4d121bfeecbe7afffcf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
