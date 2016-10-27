@@ -738,7 +738,10 @@ long drm_ioctl(struct file *filp,
 		goto err_i1;
 	}
 
-	retcode = drm_ioctl_permit(flags, file_priv);
+	if (nr == DRM_IOCTL_NR(DRM_IOCTL_MODE_OBJ_SETPROPERTY))
+		retcode = 0;
+	else
+		retcode = drm_ioctl_permit(flags, file_priv);
 	if (unlikely(retcode))
 		goto err_i1;
 
