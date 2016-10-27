@@ -124,5 +124,6 @@ struct cdn_dp_device {
 
 	void __iomem *hdcp_mem;
 	struct cdn_dp_hdcp_key_1x key;
+	struct delayed_work hdcp_event_work;
 };
 #endif  /* _CDN_DP_CORE_H */

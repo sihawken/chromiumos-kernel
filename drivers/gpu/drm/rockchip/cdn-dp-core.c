@@ -38,6 +38,7 @@
 #include "rockchip_drm_vop.h"
 
 #define RK_SIP_HDCP_KEY_ALLOC_MEM	0x82000009
+#define RK_SIP_HDCP_SEND_KEYS		0x8200000A
 
 #define connector_to_dp(c) \
 		container_of(c, struct cdn_dp_device, connector)
@@ -186,6 +187,38 @@ static int cdn_dp_get_sink_count(struct cdn_dp_device *dp, u8 *sink_count)
 	return 0;
 }
 
+static int cdn_dp_start_hdcp1x_auth(struct cdn_dp_device *dp)
+{
+	int ret;
+	struct arm_smccc_res res;
+
+	mutex_lock(&dp->lock);
+	if (!dp->active) {
+		dev_dbg(dp->dev, "firmware is not active\n");
+		goto err_hdcp1x_auth;
+	}
+
+	if (!dp->hdcp_mem)
+		goto err_hdcp1x_auth;
+
+	memcpy(dp->hdcp_mem, &dp->key, sizeof(dp->key));
+	arm_smccc_smc(RK_SIP_HDCP_SEND_KEYS, 0, 0, 0, 0, 0, 0, 0, &res);
+	if (res.a0) {
+		ret = -EIO;
+		goto err_hdcp1x_auth;
+	}
+
+	ret = cdn_dp_hdcp_tx_configuration(dp, HDCP_TX_1, true);
+	if (ret)
+		goto err_hdcp1x_auth;
+
+	schedule_delayed_work(&dp->hdcp_event_work, msecs_to_jiffies(100));
+
+err_hdcp1x_auth:
+	mutex_unlock(&dp->lock);
+	return ret;
+}
+
 static struct cdn_dp_port *cdn_dp_connected_port(struct cdn_dp_device *dp)
 {
 	struct cdn_dp_port *port;
@@ -220,12 +253,74 @@ static void cdn_dp_connector_destroy(struct drm_connector *connector)
 	drm_connector_cleanup(connector);
 }
 
+static void cdn_dp_set_content_protection(struct cdn_dp_device *dp,
+					  struct drm_mode_object *obj,
+					  struct drm_property *property,
+					  uint64_t val)
+{
+	switch (val) {
+	case DRM_MODE_CONTENT_PROTECTION_UNDESIRED:
+		break;
+
+	case DRM_MODE_CONTENT_PROTECTION_DESIRED:
+		cdn_dp_start_hdcp1x_auth(dp);
+		break;
+
+	case DRM_MODE_CONTENT_PROTECTION_ENABLED:
+		/*
+		 * Don't expect to get here.  Userspace will just set to
+		 * desired and expects us to set to enabled.  When we set
+		 * to enabled we don't end up here.
+		 */
+		WARN_ON(1);
+		break;
+
+	default:
+		WARN_ON(1);
+	}
+}
+
+static int cdn_dp_connector_set_property(struct drm_connector *connector,
+					 struct drm_property *property,
+					 uint64_t val)
+{
+	struct cdn_dp_device *dp = connector_to_dp(connector);
+
+	if (strcmp(property->name, "Content Protection") == 0)
+		cdn_dp_set_content_protection(dp, &connector->base,
+					      property, val);
+
+	return 0;
+}
+
+int cdn_dp_connector_atomic_get_property(struct drm_connector *connector,
+					const struct drm_connector_state *state,
+					struct drm_property *property,
+					uint64_t *val)
+{
+	struct drm_mode_config *mc = &connector->dev->mode_config;
+	int i;
+
+	if (property == mc->content_protection_property) {
+		for (i = 0; i < connector->properties.count; i++) {
+			if (connector->properties.properties[i] == property) {
+				*val = connector->properties.values[i];
+				return 0;
+			}
+		}
+	}
+
+	return -EINVAL;
+}
+
 static struct drm_connector_funcs cdn_dp_atomic_connector_funcs = {
 	.dpms = drm_atomic_helper_connector_dpms,
 	.detect = cdn_dp_connector_detect,
 	.destroy = cdn_dp_connector_destroy,
 	.fill_modes = drm_helper_probe_single_connector_modes,
 	.reset = drm_atomic_helper_connector_reset,
+	.set_property = cdn_dp_connector_set_property,
+	.atomic_get_property = cdn_dp_connector_atomic_get_property,
 	.atomic_duplicate_state = drm_atomic_helper_connector_duplicate_state,
 	.atomic_destroy_state = drm_atomic_helper_connector_destroy_state,
 };
@@ -1012,6 +1107,69 @@ static int cdn_dp_pd_event(struct notifier_block *nb,
 	return NOTIFY_DONE;
 }
 
+static int cdn_dp_set_hdcp_drm_property(struct cdn_dp_device *dp, uint64_t val)
+{
+	struct drm_connector *connector = &dp->connector;
+	struct drm_mode_config *mc = &connector->dev->mode_config;
+
+	return drm_object_property_set_value(&connector->base,
+					     mc->content_protection_property,
+					     val);
+}
+
+static void cdn_dp_hdcp_event_work(struct work_struct *work)
+{
+	struct cdn_dp_device *dp = container_of(work, struct cdn_dp_device,
+						hdcp_event_work.work);
+	bool auth_done = false;
+	u16 tx_status;
+	u32 sw_event;
+	int ret;
+
+	mutex_lock(&dp->lock);
+
+	/*
+	 * HDCP authentication might cause the disconnect hpd event, just
+	 * stop the hdcp event SM.
+	 */
+	if (!dp->connected) {
+		auth_done = true;
+		goto out;
+	}
+
+	sw_event = cdn_dp_get_event(dp);
+
+	if (sw_event & HDCP_TX_STATUS_EVENT) {
+		ret = cdn_dp_hdcp_tx_status_req(dp, &tx_status);
+		if (ret || HDCP_TX_STATUS_ERROR(tx_status)) {
+			auth_done = true;
+			goto out;
+		} else if (tx_status & HDCP_TX_STATUS_AUTHENTIVATED) {
+			auth_done = true;
+			cdn_dp_set_hdcp_drm_property(dp,
+				DRM_MODE_CONTENT_PROTECTION_ENABLED);
+			goto out;
+		}
+	}
+	if (sw_event & HDCP_TX_IS_RECEIVER_ID_VALID_EVENT) {
+		ret = cdn_dp_hdcp_tx_is_receiver_id_valid_req(dp);
+		if (ret) {
+			auth_done = true;
+			goto out;
+		}
+		ret = cdn_dp_hdcp_tx_respond_id_valid(dp, true);
+		if (ret)
+			auth_done = true;
+	}
+
+out:
+	mutex_unlock(&dp->lock);
+
+	if (!auth_done)
+		schedule_delayed_work(&dp->hdcp_event_work,
+				      msecs_to_jiffies(100));
+}
+
 static int cdn_dp_bind(struct device *dev, struct device *master, void *data)
 {
 	struct cdn_dp_device *dp = dev_get_drvdata(dev);
@@ -1019,6 +1177,7 @@ static int cdn_dp_bind(struct device *dev, struct device *master, void *data)
 	struct drm_connector *connector;
 	struct cdn_dp_port *port;
 	struct drm_device *drm_dev = data;
+	struct drm_mode_config *mode_config;
 	int ret, i;
 
 	ret = cdn_dp_parse_dt(dp);
@@ -1031,6 +1190,7 @@ static int cdn_dp_bind(struct device *dev, struct device *master, void *data)
 
 	mutex_init(&dp->lock);
 	INIT_WORK(&dp->event_work, cdn_dp_pd_event_work);
+	INIT_DELAYED_WORK(&dp->hdcp_event_work, cdn_dp_hdcp_event_work);
 
 	encoder = &dp->encoder;
 
@@ -1086,6 +1246,11 @@ static int cdn_dp_bind(struct device *dev, struct device *master, void *data)
 	pm_runtime_enable(dev);
 
 	schedule_work(&dp->event_work);
+
+	mode_config = &connector->dev->mode_config;
+	drm_object_attach_property(&connector->base,
+				   mode_config->content_protection_property,
+				   DRM_MODE_CONTENT_PROTECTION_UNDESIRED);
 
 	return 0;
 

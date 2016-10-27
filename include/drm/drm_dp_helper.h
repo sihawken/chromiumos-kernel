@@ -526,6 +526,10 @@
 #define DP_RECEIVER_ALPM_STATUS		    0x200b  /* eDP 1.4 */
 # define DP_ALPM_LOCK_TIMEOUT_ERROR	    (1 << 0)
 
+#define DP_HDCP_SINK_BSTATUS		0x68029
+#define DP_HDCP_LINK_INTERTITY_FAILURE	bit(2)
+#define DP_HDCP_REAUTHENTICATION_REQ	bit(3)
+
 /* DP 1.2 Sideband message defines */
 /* peer device type - DP 1.2a Table 2-92 */
 #define DP_PEER_DEVICE_NONE		0x0
