@@ -28,6 +28,13 @@ struct drm_device;
 struct drm_property;
 struct regmap;
 
+struct mtk_atomic_state {
+	struct drm_atomic_state base;
+	struct list_head list;
+	struct kref kref;
+	struct work_struct work;
+};
+
 struct mtk_drm_private {
 	struct drm_device *drm;
 	struct device *dma_dev;
@@ -50,12 +57,17 @@ struct mtk_drm_private {
 	struct drm_atomic_state *suspend_state;
 	struct drm_fb_helper fb_helper;
 	struct drm_gem_object *fbdev_bo;
+	struct mtk_atomic_state *mtk_state;
 
 	struct {
 		struct work_struct	work;
 		struct list_head	list;
 		spinlock_t		lock;
 	} unreference;
+
+	struct mutex hw_lock;
+	bool needs_modeset;
+	bool has_cursor_plane;
 };
 
 extern struct platform_driver mtk_ddp_driver;
@@ -67,5 +79,6 @@ extern struct platform_driver mtk_mipi_tx_driver;
 
 void mtk_atomic_state_get(struct drm_atomic_state *state);
 void mtk_atomic_state_put_queue(struct drm_atomic_state *state);
+struct mtk_atomic_state *to_mtk_state(struct drm_atomic_state *s);
 
 #endif /* MTK_DRM_DRV_H */

@@ -16,6 +16,7 @@
 #include <drm/drm_atomic.h>
 #include <drm/drm_atomic_helper.h>
 #include <drm/drm_plane_helper.h>
+#include <soc/mediatek/cmdq.h>
 
 #include "mtk_drm_crtc.h"
 #include "mtk_drm_ddp_comp.h"
@@ -30,8 +31,93 @@ static const u32 formats[] = {
 	DRM_FORMAT_RGB565,
 };
 
+static int mtk_cursor_update(struct drm_plane *plane,
+			     struct drm_crtc *crtc,
+			     struct drm_framebuffer *fb,
+			     int crtc_x, int crtc_y,
+			     unsigned int crtc_w, unsigned int crtc_h,
+			     uint32_t src_x, uint32_t src_y,
+			     uint32_t src_w, uint32_t src_h)
+{
+	struct mtk_drm_private *private = crtc->dev->dev_private;
+	struct mtk_drm_crtc *mtk_crtc = to_mtk_crtc(crtc);
+	struct drm_atomic_state *state;
+	struct drm_plane_state *plane_state;
+	struct mtk_atomic_state *mtk_state;
+	const struct drm_plane_helper_funcs *funcs;
+	struct mtk_drm_private *priv = mtk_crtc->base.dev->dev_private;
+	struct device *gce_dev = &priv->gce_pdev->dev;
+	struct mtk_crtc_state *mtk_crtc_state = to_mtk_crtc_state(crtc->state);
+	int ret;
+
+	state = drm_atomic_state_alloc(plane->dev);
+	mtk_state = to_mtk_state(state);
+	funcs = plane->helper_private;
+
+	if (private->needs_modeset || private->has_cursor_plane)
+		flush_work(&mtk_state->work);
+
+	plane_state = plane->funcs->atomic_duplicate_state(plane);
+
+	plane_state->crtc_x = crtc_x;
+	plane_state->crtc_y = crtc_y;
+	plane_state->crtc_h = crtc_h;
+	plane_state->crtc_w = crtc_w;
+	plane_state->src_x = src_x;
+	plane_state->src_y = src_y;
+	plane_state->src_h = src_h;
+	plane_state->src_w = src_w;
+
+	drm_atomic_set_fb_for_plane(plane_state, fb);
+
+	if (funcs && funcs->atomic_check) {
+		ret = funcs->atomic_check(plane, plane_state);
+		if (ret)
+			goto err_destroy;
+	}
+
+	swap(plane_state, plane->state);
+
+	if (mtk_crtc->enabled) {
+		mutex_lock(&private->hw_lock);
+		cmdq_rec_create(gce_dev, mtk_crtc->cmdq_engine_flag,
+				&mtk_crtc_state->cmdq_handle);
+		cmdq_rec_clear_event(mtk_crtc_state->cmdq_handle,
+				     mtk_crtc->cmdq_event);
+		cmdq_rec_wait(mtk_crtc_state->cmdq_handle,
+			      mtk_crtc->cmdq_event);
+		funcs->atomic_update(plane, plane_state);
+		cmdq_rec_flush_async(mtk_crtc_state->cmdq_handle);
+		cmdq_rec_destroy(mtk_crtc_state->cmdq_handle);
+		mutex_unlock(&private->hw_lock);
+	}
+
+err_destroy:
+	plane->funcs->atomic_destroy_state(plane, plane_state);
+	drm_atomic_state_free(state);
+	return ret;
+}
+
+static int mtk_plane_update(struct drm_plane *plane,
+			    struct drm_crtc *crtc,
+			    struct drm_framebuffer *fb,
+			    int crtc_x, int crtc_y,
+			    unsigned int crtc_w, unsigned int crtc_h,
+			    uint32_t src_x, uint32_t src_y,
+			    uint32_t src_w, uint32_t src_h)
+{
+	if (crtc && plane == crtc->cursor && plane->state->crtc == crtc)
+		return mtk_cursor_update(plane, crtc, fb,
+					 crtc_x, crtc_y, crtc_w, crtc_h,
+					 src_x, src_y, src_w, src_h);
+
+	return drm_atomic_helper_update_plane(plane, crtc, fb,
+					      crtc_x, crtc_y, crtc_w, crtc_h,
+					      src_x, src_y, src_w, src_h);
+}
+
 static const struct drm_plane_funcs mtk_plane_funcs = {
-	.update_plane = drm_atomic_helper_update_plane,
+	.update_plane = mtk_plane_update,
 	.disable_plane = drm_atomic_helper_disable_plane,
 	.destroy = drm_plane_cleanup,
 	.reset = drm_atomic_helper_plane_reset,
@@ -57,7 +143,11 @@ static int mtk_plane_atomic_check(struct drm_plane *plane,
 	if (!state->crtc)
 		return 0;
 
-	crtc_state = drm_atomic_get_crtc_state(state->state, state->crtc);
+	if (state->state)
+		crtc_state = drm_atomic_get_existing_crtc_state(state->state,
+								state->crtc);
+	else /* Special case for asynchronous cursor updates. */
+		crtc_state = plane->crtc->state;
 	if (IS_ERR(crtc_state))
 		return PTR_ERR(crtc_state);
 

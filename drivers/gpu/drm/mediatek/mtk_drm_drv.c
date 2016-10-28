@@ -39,14 +39,7 @@
 #define DRIVER_MAJOR 1
 #define DRIVER_MINOR 0
 
-struct mtk_atomic_state {
-	struct drm_atomic_state base;
-	struct list_head list;
-	struct kref kref;
-	struct work_struct work;
-};
-
-static inline struct mtk_atomic_state *to_mtk_state(struct drm_atomic_state *s)
+struct mtk_atomic_state *to_mtk_state(struct drm_atomic_state *s)
 {
 	return container_of(s, struct mtk_atomic_state, base);
 }
@@ -195,6 +188,7 @@ static void mtk_atomic_wait_for_fences(struct drm_atomic_state *state)
 static void mtk_atomic_complete(struct drm_device *drm,
 				struct drm_atomic_state *state)
 {
+	struct mtk_drm_private *private = drm->dev_private;
 	mtk_atomic_wait_for_fences(state);
 
 	/*
@@ -210,9 +204,11 @@ static void mtk_atomic_complete(struct drm_device *drm,
 	 *
 	 * See the kerneldoc entries for these three functions for more details.
 	 */
+	mutex_lock(&private->hw_lock);
 	drm_atomic_helper_commit_modeset_disables(drm, state);
 	drm_atomic_helper_commit_modeset_enables(drm, state);
 	drm_atomic_helper_commit_planes(drm, state, true);
+	mutex_unlock(&private->hw_lock);
 
 	drm_atomic_helper_wait_for_vblanks(drm, state);
 
@@ -237,11 +233,33 @@ static int mtk_atomic_commit(struct drm_device *drm,
 			     struct drm_atomic_state *state,
 			     bool async)
 {
+	struct drm_plane_state *plane_state;
+	struct drm_plane *plane;
+	struct drm_crtc_state *crtc_state;
+	struct drm_crtc *crtc;
+	struct mtk_drm_private *private = drm->dev_private;
 	int ret;
+	int i;
 
 	ret = drm_atomic_helper_prepare_planes(drm, state);
 	if (ret)
 		return ret;
+
+	private->needs_modeset = false;
+	for_each_crtc_in_state(state, crtc, crtc_state, i) {
+		if (!drm_atomic_crtc_needs_modeset(crtc_state)) {
+			private->needs_modeset = true;
+			break;
+		}
+	}
+
+	private->has_cursor_plane = false;
+	for_each_plane_in_state(state, plane, plane_state, i) {
+		if (plane->crtc && plane == plane->crtc->cursor) {
+			private->has_cursor_plane = true;
+			break;
+		}
+	}
 
 	ret = mtk_atomic_get_crtcs(drm, state);
 	if (ret) {
@@ -402,6 +420,7 @@ static int mtk_drm_kms_init(struct drm_device *drm)
 	INIT_LIST_HEAD(&private->unreference.list);
 	spin_lock_init(&private->unreference.lock);
 	init_waitqueue_head(&private->commit.crtcs_event);
+	mutex_init(&private->hw_lock);
 
 	ret = mtk_fbdev_init(drm);
 	if (ret)
