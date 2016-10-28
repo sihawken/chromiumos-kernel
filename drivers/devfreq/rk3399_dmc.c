@@ -228,6 +228,7 @@ static int rk3399_dmcfreq_probe(struct platform_device *pdev)
 	int ret;
 	struct devfreq_event_dev *edev;
 	struct dev_pm_opp *opp;
+	unsigned int suspend_freq;
 
 	data = devm_kzalloc(dev, sizeof(struct rk3399_dmcfreq), GFP_KERNEL);
 	if (!data)
@@ -310,6 +311,7 @@ static int rk3399_dmcfreq_probe(struct platform_device *pdev)
 			     &data->ondemand_data.upthreshold);
 	of_property_read_u32(np, "downdifferential",
 			     &data->ondemand_data.downdifferential);
+	of_property_read_u32(np, "suspend_freq", &suspend_freq);
 
 	rcu_read_lock();
 	opp = devfreq_recommended_opp(dev, &data->rate, 0);
@@ -321,6 +323,7 @@ static int rk3399_dmcfreq_probe(struct platform_device *pdev)
 	data->curr_opp = opp;
 
 	rk3399_devfreq_dmc_profile.initial_freq = data->rate;
+	rk3399_devfreq_dmc_profile.suspend_freq = suspend_freq;
 
 	data->devfreq = devfreq_add_device(dev,
 					   &rk3399_devfreq_dmc_profile,
