@@ -35,6 +35,8 @@
 #include <linux/pci_ids.h>
 #include <linux/phy/phy.h>
 #include <linux/platform_device.h>
+#include <linux/pm_runtime.h>
+#include <linux/pm_qos.h>
 #include <linux/reset.h>
 #include <linux/regmap.h>
 
@@ -56,6 +58,10 @@
 #define   PCIE_CLIENT_MODE_RC		  HIWORD_UPDATE_BIT(0x0040)
 #define   PCIE_CLIENT_GEN_SEL_1		  HIWORD_UPDATE(0x0080, 0)
 #define   PCIE_CLIENT_GEN_SEL_2		  HIWORD_UPDATE_BIT(0x0080)
+#define PCIE_CLIENT_DEBUG_OUT_0		(PCIE_CLIENT_BASE + 0x3c)
+#define   PCIE_CLIENT_DEBUG_LTSSM_MASK		GENMASK(5, 0)
+#define   PCIE_CLIENT_DEBUG_LTSSM_L1		0x18
+#define   PCIE_CLIENT_DEBUG_LTSSM_L2		0x19
 #define PCIE_CLIENT_BASIC_STATUS1	(PCIE_CLIENT_BASE + 0x48)
 #define   PCIE_CLIENT_LINK_STATUS_UP		0x00300000
 #define   PCIE_CLIENT_LINK_STATUS_MASK		0x00300000
@@ -97,6 +103,9 @@
 #define   PCIE_CORE_PL_CONF_SPEED_MASK		0x00000018
 #define   PCIE_CORE_PL_CONF_LANE_MASK		0x00000006
 #define   PCIE_CORE_PL_CONF_LANE_SHIFT		1
+#define PCIE_CORE_LANE_MAP		(PCIE_CORE_CTRL_MGMT_BASE + 0x200)
+#define   PCIE_CORE_LANE_MAP_MASK		0x0000000f
+#define   PCIE_CORE_LANE_MAP_REVERSE		BIT(16)
 #define PCIE_CORE_CTRL_PLC1		(PCIE_CORE_CTRL_MGMT_BASE + 0x004)
 #define   PCIE_CORE_CTRL_PLC1_FTS_MASK		GENMASK(23, 8)
 #define   PCIE_CORE_CTRL_PLC1_FTS_SHIFT		8
@@ -213,6 +222,13 @@ struct rockchip_pcie {
 	bool	enable_gen2;
 	struct	device *dev;
 	struct	irq_domain *irq_domain;
+	u32     io_size;
+	int     offset;
+	phys_addr_t io_bus_addr;
+	int     msg_region_nr;
+	u32     mem_size;
+	phys_addr_t mem_bus_addr;
+	int	pm_cap;
 };
 
 static u32 rockchip_pcie_read(struct rockchip_pcie *rockchip, u32 reg)
@@ -451,26 +467,6 @@ static int rockchip_pcie_init_port(struct rockchip_pcie *rockchip)
 		return err;
 	}
 
-	udelay(10);
-
-	err = reset_control_deassert(rockchip->pm_rst);
-	if (err) {
-		dev_err(dev, "deassert pm_rst err %d\n", err);
-		return err;
-	}
-
-	err = reset_control_deassert(rockchip->aclk_rst);
-	if (err) {
-		dev_err(dev, "deassert mgmt_sticky_rst err %d\n", err);
-		return err;
-	}
-
-	err = reset_control_deassert(rockchip->pclk_rst);
-	if (err) {
-		dev_err(dev, "deassert mgmt_sticky_rst err %d\n", err);
-		return err;
-	}
-
 	err = phy_init(rockchip->phy);
 	if (err < 0) {
 		dev_err(dev, "fail to init phy, err %d\n", err);
@@ -498,6 +494,26 @@ static int rockchip_pcie_init_port(struct rockchip_pcie *rockchip)
 	err = reset_control_assert(rockchip->pipe_rst);
 	if (err) {
 		dev_err(dev, "assert pipe_rst err %d\n", err);
+		return err;
+	}
+
+	udelay(10);
+
+	err = reset_control_deassert(rockchip->pm_rst);
+	if (err) {
+		dev_err(dev, "deassert pm_rst err %d\n", err);
+		return err;
+	}
+
+	err = reset_control_deassert(rockchip->aclk_rst);
+	if (err) {
+		dev_err(dev, "deassert mgmt_sticky_rst err %d\n", err);
+		return err;
+	}
+
+	err = reset_control_deassert(rockchip->pclk_rst);
+	if (err) {
+		dev_err(dev, "deassert mgmt_sticky_rst err %d\n", err);
 		return err;
 	}
 
@@ -1070,10 +1086,12 @@ static int rockchip_pcie_prog_ob_atu(struct rockchip_pcie *rockchip,
 
 	if (region_no >= MAX_AXI_WRAPPER_REGION_NUM)
 		return -EINVAL;
+	/*
 	if (num_pass_bits + 1 < 8)
 		return -EINVAL;
 	if (num_pass_bits > 63)
 		return -EINVAL;
+	*/
 	if (region_no == 0) {
 		if (AXI_REGION_0_SIZE < (2ULL << num_pass_bits))
 			return -EINVAL;
@@ -1128,6 +1146,161 @@ static int rockchip_pcie_prog_ib_atu(struct rockchip_pcie *rockchip,
 
 	return 0;
 }
+
+static int rockchip_pcie_wait_l2(struct rockchip_pcie *rockchip, int reg_no)
+{
+	u32 value;
+	u32 busdev;
+	void __iomem *msg_region;
+	unsigned long timeout;
+
+	/* HACK: get bdf(01:00:00) + pm_ctl(0x44) */
+	busdev = PCIE_ECAM_ADDR(1, 0, 0, 0x44);
+
+	/* set ep'pm */
+	writel(0x103, rockchip->reg_base + busdev);
+	timeout = jiffies + msecs_to_jiffies(5000);
+	while (1) {
+		value = rockchip_pcie_read(rockchip, PCIE_CLIENT_DEBUG_OUT_0);
+		/* read LTSSM and wait for falling into L1 link state */
+		if ((value & PCIE_CLIENT_DEBUG_LTSSM_MASK) ==
+		     PCIE_CLIENT_DEBUG_LTSSM_L1)
+			break;
+
+		if (time_after(jiffies, timeout)) {
+			dev_err(rockchip->dev, "PCIe link enter L1 timeout!\n");
+			return -ETIMEDOUT;
+		}
+	}
+
+	/* send PME_TURN_OFF message */
+	msg_region = ioremap(0xfa000000 + ((reg_no - 1) << 20), 0x100000);
+	writel(0x0, msg_region + 0x11960);
+
+	/*
+	 * we don't know how x86 handle this within ACPI-based firmware,
+	 * so we take 5s referring to the Windows OS?
+	 */
+	timeout = jiffies + msecs_to_jiffies(5000);
+	while (1) {
+		value = rockchip_pcie_read(rockchip, PCIE_CLIENT_DEBUG_OUT_0);
+		/* read LTSSM and wait for falling into L2 link state */
+		if ((value & PCIE_CLIENT_DEBUG_LTSSM_MASK) ==
+		    PCIE_CLIENT_DEBUG_LTSSM_L2)
+			break;
+
+		if (time_after(jiffies, timeout)) {
+			dev_err(rockchip->dev, "PCIe link enter L2 timeout!\n");
+			return -ETIMEDOUT;
+		}
+
+		msleep(20);
+	}
+
+	return 0;
+}
+
+#ifdef CONFIG_PM_SLEEP
+static int rockchip_pcie_suspend(struct device *dev)
+{
+	struct rockchip_pcie *rockchip = dev_get_drvdata(dev);
+	u32 val;
+
+	val = rockchip_pcie_read(rockchip, PCIE_RC_CONFIG_BASE + PCI_COMMAND);
+	val &= ~PCI_COMMAND_MEMORY;
+
+	rockchip_pcie_write(rockchip, val, PCIE_RC_CONFIG_BASE + PCI_COMMAND);
+	return 0;
+}
+
+static int rockchip_pcie_resume(struct device *dev)
+{
+	struct rockchip_pcie *rockchip = dev_get_drvdata(dev);
+	u32 val;
+
+	val = rockchip_pcie_read(rockchip, PCIE_RC_CONFIG_BASE + PCI_COMMAND);
+	val |= PCI_COMMAND_MEMORY;
+
+	rockchip_pcie_write(rockchip, val, PCIE_RC_CONFIG_BASE + PCI_COMMAND);
+	return 0;
+}
+
+static int rockchip_pcie_suspend_noirq(struct device *dev)
+{
+	struct rockchip_pcie *rockchip = dev_get_drvdata(dev);
+
+	/* disable core and cli int since we don't need to ack PME_ACK */
+	rockchip_pcie_write(rockchip, (PCIE_CLIENT_INT_CLI << 16) |
+		   PCIE_CLIENT_INT_CLI, PCIE_CLIENT_INT_MASK);
+	rockchip_pcie_write(rockchip, (u32)PCIE_CORE_INT, PCIE_CORE_INT_MASK);
+
+	/* wait for PME event..... never break out if we cannot into L2 */
+	if (rockchip_pcie_wait_l2(rockchip, rockchip->msg_region_nr))
+		return -ETIMEDOUT;
+
+	/* Disable all lanes to save power */
+	rockchip_pcie_phy_laneoff(rockchip->phy, 0);
+
+	clk_disable_unprepare(rockchip->clk_pcie_pm);
+	clk_disable_unprepare(rockchip->hclk_pcie);
+	clk_disable_unprepare(rockchip->aclk_perf_pcie);
+	clk_disable_unprepare(rockchip->aclk_pcie);
+
+	return 0;
+}
+
+static int rockchip_pcie_resume_noirq(struct device *dev)
+{
+	struct rockchip_pcie *rockchip = dev_get_drvdata(dev);
+	u32 busdev;
+	int reg_no;
+	int err;
+
+	clk_prepare_enable(rockchip->clk_pcie_pm);
+	clk_prepare_enable(rockchip->hclk_pcie);
+	clk_prepare_enable(rockchip->aclk_perf_pcie);
+	clk_prepare_enable(rockchip->aclk_pcie);
+
+	/* Re-enable all lanes */
+	rockchip_pcie_phy_laneoff(rockchip->phy, 0xF);
+	phy_power_off(rockchip->phy);
+	phy_exit(rockchip->phy);
+
+	err = rockchip_pcie_init_port(rockchip);
+	if (err)
+		return err;
+
+	rockchip_pcie_enable_interrupts(rockchip);
+	if (rockchip->mem_size)
+		for (reg_no = 0; reg_no < (rockchip->mem_size >> 20); reg_no++)
+			rockchip_pcie_prog_ob_atu(rockchip, reg_no + 1,
+							AXI_WRAPPER_MEM_WRITE,
+							20 - 1,
+							rockchip->mem_bus_addr +
+							(reg_no << 20),
+							0);
+	rockchip_pcie_prog_ib_atu(rockchip, 2, 32 - 1, 0x0, 0);
+	if (rockchip->io_size)
+		for (reg_no = 0; reg_no < (rockchip->io_size >> 20); reg_no++)
+			rockchip_pcie_prog_ob_atu(rockchip,
+						  reg_no + 1 + rockchip->offset,
+						  AXI_WRAPPER_IO_WRITE,
+						  20 - 1,
+						  rockchip->io_bus_addr +
+							(reg_no << 20),
+						  0);
+
+	rockchip_pcie_prog_ob_atu(rockchip, rockchip->msg_region_nr,
+				  0xc, 0, 0, 0);
+	/* Need this to enter L1 again */
+	rockchip_pcie_update_txcredit_mui(rockchip);
+	/* HACK: get bdf(01:00:00) + pm_ctl(0x44) */
+	busdev = PCIE_ECAM_ADDR(1, 0, 0, 0x44);
+	/* set ep's pm */
+	writel(0x100, rockchip->reg_base + busdev);
+	return 0;
+}
+#endif
 
 static int rockchip_pcie_probe(struct platform_device *pdev)
 {
@@ -1195,6 +1368,8 @@ static int rockchip_pcie_probe(struct platform_device *pdev)
 	if (err)
 		goto err_vpcie;
 
+	platform_set_drvdata(pdev, rockchip);
+
 	rockchip_pcie_enable_interrupts(rockchip);
 
 	err = rockchip_pcie_init_irq_domain(rockchip);
@@ -1238,7 +1413,8 @@ static int rockchip_pcie_probe(struct platform_device *pdev)
 			continue;
 		}
 	}
-
+	rockchip->mem_size = mem_size;
+	rockchip->mem_bus_addr = mem_bus_addr;
 	if (mem_size) {
 		for (reg_no = 0; reg_no < (mem_size >> 20); reg_no++) {
 			err = rockchip_pcie_prog_ob_atu(rockchip, reg_no + 1,
@@ -1261,7 +1437,9 @@ static int rockchip_pcie_probe(struct platform_device *pdev)
 	}
 
 	offset = mem_size >> 20;
-
+	rockchip->io_size = io_size;
+	rockchip->offset = offset;
+	rockchip->io_bus_addr = io_bus_addr;
 	if (io_size) {
 		for (reg_no = 0; reg_no < (io_size >> 20); reg_no++) {
 			err = rockchip_pcie_prog_ob_atu(rockchip,
@@ -1277,6 +1455,10 @@ static int rockchip_pcie_probe(struct platform_device *pdev)
 			}
 		}
 	}
+
+	/* assigen message regions */
+	rockchip->msg_region_nr = reg_no + 1 + offset;
+	rockchip_pcie_prog_ob_atu(rockchip, reg_no + 1 + offset, 0xc, 0, 0, 0);
 
 	bus = pci_scan_root_bus(&pdev->dev, 0, &rockchip_pcie_ops, rockchip, &res);
 	if (!bus) {
@@ -1314,6 +1496,12 @@ err_aclk_pcie:
 	return err;
 }
 
+static const struct dev_pm_ops rockchip_pcie_pm_ops = {
+	SET_SYSTEM_SLEEP_PM_OPS(rockchip_pcie_suspend, rockchip_pcie_resume)
+	SET_NOIRQ_SYSTEM_SLEEP_PM_OPS(rockchip_pcie_suspend_noirq,
+				      rockchip_pcie_resume_noirq)
+};
+
 static const struct of_device_id rockchip_pcie_of_match[] = {
 	{ .compatible = "rockchip,rk3399-pcie", },
 	{}
@@ -1323,6 +1511,7 @@ static struct platform_driver rockchip_pcie_driver = {
 	.driver = {
 		.name = "rockchip-pcie",
 		.of_match_table = rockchip_pcie_of_match,
+		.pm = &rockchip_pcie_pm_ops,
 	},
 	.probe = rockchip_pcie_probe,
 
