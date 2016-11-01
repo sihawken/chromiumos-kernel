@@ -200,6 +200,11 @@ ap_i2c_nfc: &i2c7 {
 	phy-supply = <&pp5000_usb_a_vbus>;
 };
 
+&mvl_wifi {
+	pinctrl-names = "default";
+	pinctrl-0 = <&wlan_host_wake_l>;
+};
+
 /* PINCTRL: always below everything else */
 
 &pinctrl {
@@ -230,6 +235,12 @@ ap_i2c_nfc: &i2c7 {
 		gps_reset_l: gps-reset-l {
 			rockchip,pins =
 				<RK_GPIO1 24 RK_FUNC_GPIO &pcfg_pull_up>;
+		};
+	};
+
+	wifi {
+		wlan_host_wake_l: wlan-host-wake-l {
+			rockchip,pins = <0 8 RK_FUNC_GPIO &pcfg_pull_up>;
 		};
 	};
 };

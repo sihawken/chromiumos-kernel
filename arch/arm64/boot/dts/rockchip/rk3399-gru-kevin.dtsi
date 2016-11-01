@@ -305,6 +305,8 @@ ap_i2c_dig: &i2c2 {
 };
 
 &mvl_wifi {
+	pinctrl-names = "default";
+	pinctrl-0 = <&wlan_host_wake_l>;
 	marvell,wakeup-pin = <14>; /* GPIO_14 on Marvell */
 	marvell,caldata_00_txpwrlimit_2g_cfg_set = /bits/ 8 <
 0x01 0x00 0x06 0x00 0x30 0x02 0x89 0x01
@@ -753,6 +755,12 @@ ap_i2c_dig: &i2c2 {
 	pen {
 		cpu1_pen_eject: cpu1-pen-eject {
 			rockchip,pins = <0 13 RK_FUNC_GPIO &pcfg_pull_up>;
+		};
+	};
+
+	wifi {
+		wlan_host_wake_l: wlan-host-wake-l {
+			rockchip,pins = <0 8 RK_FUNC_GPIO &pcfg_pull_none>;
 		};
 	};
 };
