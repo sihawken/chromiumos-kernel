@@ -459,6 +459,8 @@ struct mxt_data {
 
 	u8 T100_ctrl;
 	bool T100_ctrl_valid;
+	/* Need to enable/disable report on T100 */
+	bool T100_ctrl_report;
 
 	u8 T101_ctrl;
 	bool T101_ctrl_valid;
@@ -3273,7 +3275,7 @@ static void mxt_save_all_regs(struct mxt_data *data)
 			data->T9_ctrl = current_T9_ctrl;
 		}
 	}
-	if (data->has_T100) {
+	if (data->has_T100 && data->T100_ctrl_report) {
 		/* Save 1 byte T100 Ctrl config */
 		ret = mxt_save_regs(data, MXT_TOUCH_MULTITOUCHSCREEN_T100, 0, 0,
 				    &current_T100_ctrl, 1);
@@ -3321,7 +3323,7 @@ static void mxt_restore_all_regs(struct mxt_data *data)
 	}
 	data->T9_ctrl_valid = false;
 
-	if (data->has_T100 && data->T100_ctrl_valid) {
+	if (data->has_T100 && data->T100_ctrl_valid && data->T100_ctrl_report ) {
 		ret = mxt_set_regs(data, MXT_TOUCH_MULTITOUCHSCREEN_T100, 0, 0,
 				   &data->T100_ctrl, 1);
 		if (ret)
@@ -3376,7 +3378,7 @@ static void mxt_start(struct mxt_data *data)
 	if (data->has_T9)
 		mxt_write_object(data, MXT_TOUCH_MULTI_T9, MXT_TOUCH_CTRL,
 				 MXT_TOUCH_CTRL_OPERATIONAL);
-	else
+	else if(data->T100_ctrl_report)
 		mxt_write_object(data, MXT_TOUCH_MULTITOUCHSCREEN_T100,
 				 MXT_T100_CTRL, MXT_TOUCH_CTRL_OPERATIONAL);
 }
@@ -3387,7 +3389,7 @@ static void mxt_stop(struct mxt_data *data)
 	if (data->has_T9)
 		mxt_write_object(data, MXT_TOUCH_MULTI_T9, MXT_TOUCH_CTRL,
 				 MXT_TOUCH_CTRL_OFF);
-	else
+	else if(data->T100_ctrl_report)
 		mxt_write_object(data, MXT_TOUCH_MULTITOUCHSCREEN_T100,
 				 MXT_T100_CTRL, MXT_TOUCH_CTRL_OFF);
 }
@@ -3699,6 +3701,16 @@ static int mxt_probe(struct i2c_client *client,
 	struct mxt_data *data;
 	unsigned long irqflags;
 	int error;
+	static const struct dmi_system_id dmi_need_deep_sleep[] = {
+		{
+			.ident = "ChromeOS Celes",
+			.matches = {
+				DMI_MATCH(DMI_SYS_VENDOR, "GOOGLE"),
+				DMI_MATCH(DMI_PRODUCT_NAME, "Celes"),
+			},
+		},
+		{ }
+	};
 
 	data = devm_kzalloc(&client->dev, sizeof(struct mxt_data), GFP_KERNEL);
 	if (!data) {
@@ -3782,6 +3794,11 @@ static int mxt_probe(struct i2c_client *client,
 			return error;
 		}
 	}
+
+	if (dmi_check_system(dmi_need_deep_sleep))
+		data->T100_ctrl_report = false;
+	else
+		data->T100_ctrl_report = true;
 
 	error = mxt_power_on(data);
 	if (error)
