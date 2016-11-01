@@ -460,6 +460,9 @@ struct mxt_data {
 	u8 T100_ctrl;
 	bool T100_ctrl_valid;
 
+	/* T15 Touch Key Array is enabled or not */
+	bool T15_enable;
+
 	u8 T101_ctrl;
 	bool T101_ctrl_valid;
 
@@ -506,6 +509,7 @@ static struct dentry *mxt_debugfs_root;
 
 static int mxt_calc_resolution_T9(struct mxt_data *data);
 static int mxt_calc_resolution_T100(struct mxt_data *data);
+static int mxt_check_T15(struct mxt_data *data);
 static void mxt_free_object_table(struct mxt_data *data);
 static int mxt_initialize(struct mxt_data *data);
 static int mxt_input_dev_create(struct mxt_data *data);
@@ -2044,6 +2048,33 @@ static int mxt_calc_resolution_T9(struct mxt_data *data)
 	return 0;
 }
 
+static int mxt_check_T15(struct mxt_data *data)
+{
+	struct i2c_client *client = data->client;
+	u8 T15_data;
+	int ret;
+
+	struct mxt_object *T15 = mxt_get_object(data, MXT_TOUCH_KEYARRAY_T15);
+	if (T15 == NULL)
+		return -EINVAL;
+
+	ret = __mxt_read_reg(client, T15->start_address, 1, &T15_data);
+	if (ret)
+		return ret;
+
+	if( T15_data & 0x01 )
+	{
+		data->T15_enable = true;
+	} else  {
+		data->T15_enable = false;
+	}
+
+	dev_dbg(&client->dev, "Touch Key Array is %s.\n",
+		 data->T15_enable ? "eanbled" : "disabled" );
+
+	return 0;
+}
+
 /*
  * Atmel Raw Config File Format
  *
@@ -3273,7 +3304,7 @@ static void mxt_save_all_regs(struct mxt_data *data)
 			data->T9_ctrl = current_T9_ctrl;
 		}
 	}
-	if (data->has_T100) {
+	if (data->has_T100 && data->T15_enable) {
 		/* Save 1 byte T100 Ctrl config */
 		ret = mxt_save_regs(data, MXT_TOUCH_MULTITOUCHSCREEN_T100, 0, 0,
 				    &current_T100_ctrl, 1);
@@ -3376,7 +3407,7 @@ static void mxt_start(struct mxt_data *data)
 	if (data->has_T9)
 		mxt_write_object(data, MXT_TOUCH_MULTI_T9, MXT_TOUCH_CTRL,
 				 MXT_TOUCH_CTRL_OPERATIONAL);
-	else
+	else if(data->T15_enable)
 		mxt_write_object(data, MXT_TOUCH_MULTITOUCHSCREEN_T100,
 				 MXT_T100_CTRL, MXT_TOUCH_CTRL_OPERATIONAL);
 }
@@ -3387,7 +3418,7 @@ static void mxt_stop(struct mxt_data *data)
 	if (data->has_T9)
 		mxt_write_object(data, MXT_TOUCH_MULTI_T9, MXT_TOUCH_CTRL,
 				 MXT_TOUCH_CTRL_OFF);
-	else
+	else if(data->T15_enable)
 		mxt_write_object(data, MXT_TOUCH_MULTITOUCHSCREEN_T100,
 				 MXT_T100_CTRL, MXT_TOUCH_CTRL_OFF);
 }
@@ -3498,6 +3529,11 @@ static int mxt_input_dev_create(struct mxt_data *data)
 		if (error)
 			return error;
 	}
+
+	/* Update T15 Config */
+	error = mxt_check_T15(data);
+	if (error)
+		return error;
 
 	/* Clear the existing one if it exists */
 	if (data->input_dev) {
@@ -3782,6 +3818,8 @@ static int mxt_probe(struct i2c_client *client,
 			return error;
 		}
 	}
+
+	data->T15_enable = false;
 
 	error = mxt_power_on(data);
 	if (error)
