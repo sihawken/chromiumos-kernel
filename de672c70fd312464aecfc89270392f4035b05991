@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e6dd565f_91d17c0d",
+        "filename": "drivers/gpu/drm/rockchip/analogix_dp-rockchip.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1001880
+      },
+      "writtenOn": "2016-11-01T08:38:39Z",
+      "side": 1,
+      "message": "Do we need to wait here for the disable case? If not, please put an if statement around this to on wait on enable.\n\nIf we do need to wait here, it might be best to have this all done on a high priority work queue. When the completion is waited on in rockchip_drm_wait_line_flag, it takes some time to reschedule this task. If you put this on the high priority work queue, it will take less time to be rescheduled.",
+      "range": {
+        "startLine": 90,
+        "startChar": 7,
+        "endLine": 90,
+        "endChar": 36
+      },
+      "revId": "de672c70fd312464aecfc89270392f4035b05991",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
