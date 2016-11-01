@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e6dd565f_b49906b7",
+        "filename": "drivers/mfd/cros_ec_spi.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 432,
+      "author": {
+        "id": 1165921
+      },
+      "writtenOn": "2016-11-01T16:59:43Z",
+      "side": 1,
+      "message": "Do you think this is the best return value? How about adding a new one like EC_RES_RESEND?",
+      "revId": "c0b6ebdb392f79444c030371accbeff8d81cc61f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e6dd565f_f4b8ae20",
+        "filename": "drivers/platform/chrome/cros_ec_proto.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1165921
+      },
+      "writtenOn": "2016-11-01T16:59:43Z",
+      "side": 1,
+      "message": "Can you add a comment to this function? It is getting more complicated.\n\nE.g. return value, retries.",
+      "revId": "c0b6ebdb392f79444c030371accbeff8d81cc61f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
