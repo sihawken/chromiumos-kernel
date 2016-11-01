@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "e6dd565f_34251672",
+        "filename": "drivers/mfd/cros_ec_spi.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 432,
+      "author": {
+        "id": 1001696
+      },
+      "writtenOn": "2016-11-01T17:22:31Z",
+      "side": 1,
+      "message": "Ok, I will add that return code and check for it.",
+      "parentUuid": "e6dd565f_b49906b7",
+      "revId": "c0b6ebdb392f79444c030371accbeff8d81cc61f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e6dd565f_f4b8ae20",
         "filename": "drivers/platform/chrome/cros_ec_proto.c",
         "patchSetId": 2
@@ -30,6 +48,29 @@
       "writtenOn": "2016-11-01T16:59:43Z",
       "side": 1,
       "message": "Can you add a comment to this function? It is getting more complicated.\n\nE.g. return value, retries.",
+      "revId": "c0b6ebdb392f79444c030371accbeff8d81cc61f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e6dd565f_1439fa93",
+        "filename": "drivers/platform/chrome/cros_ec_proto.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1001696
+      },
+      "writtenOn": "2016-11-01T17:22:31Z",
+      "side": 1,
+      "message": "I will retry on condition \u0027ret \u003d\u003d EAGAIN \u0026\u0026 msg-\u003eresult \u003d\u003d EC_RES_RESEND\u0027, after adding EC_RES_RESEND.",
+      "range": {
+        "startLine": 73,
+        "startChar": 6,
+        "endLine": 73,
+        "endChar": 57
+      },
       "revId": "c0b6ebdb392f79444c030371accbeff8d81cc61f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
