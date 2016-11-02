@@ -46,6 +46,53 @@
       "revId": "f70667c68c9f02cc0f8af00f4745098f7b853105",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "46cc62f9_ccca8302",
+        "filename": "drivers/gpu/drm/evdi/evdi_ioc32.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2016-11-02T14:04:01Z",
+      "side": 1,
+      "message": "FYI: img-rogue is not upstream-able, so isn\u0027t a good precedent.\n\nSo, yeah, I think const would be better.\nMaybe you can send a patch to fix i915_ioc32.c, too.",
+      "parentUuid": "46cc62f9_49be85b5",
+      "range": {
+        "startLine": 93,
+        "startChar": 0,
+        "endLine": 93,
+        "endChar": 6
+      },
+      "revId": "f70667c68c9f02cc0f8af00f4745098f7b853105",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "46cc62f9_ecc5bff2",
+        "filename": "drivers/gpu/drm/evdi/evdi_ioc32.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2016-11-02T14:04:01Z",
+      "side": 1,
+      "message": "Hmm, how about this instead:\n\nlong evdi_compat_ioctl(struct file *filp, unsigned int cmd, unsigned long arg)\n{\n\tunsigned int nr \u003d DRM_IOCTL_NR(cmd);\n\tdrm_ioctl_compat_t *fn;\n\n\tif (nr \u003c DRM_COMMAND_BASE || nr \u003e\u003d DRM_COMMAND_END)\n\t\tfn \u003d drm_compat_ioctl;\n\telse if (nr \u003c DRM_COMMAND_BASE + ARRAY_SIZE(evdi_compat_ioctls))\n\t\tfn \u003d evdi_compat_ioctls[nr - DRM_COMMAND_BASE];\n\telse\n\t\tfn \u003d drm_ioctl;\n\n\treturn (*fn) (filp, cmd, arg);\n}",
+      "range": {
+        "startLine": 107,
+        "startChar": 0,
+        "endLine": 125,
+        "endChar": 1
+      },
+      "revId": "f70667c68c9f02cc0f8af00f4745098f7b853105",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
