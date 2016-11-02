@@ -73,6 +73,30 @@
     },
     {
       "key": {
+        "uuid": "46cc62f9_6c3c2f85",
+        "filename": "drivers/gpu/drm/evdi/evdi_ioc32.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1001537
+      },
+      "writtenOn": "2016-11-02T17:07:55Z",
+      "side": 1,
+      "message": "Ok I tried to add the const, but unfortunately for this particular case, \"const\" won\u0027t work. The GNU C compiler complains that\n\nerror: initialization makes \u0027__attribute__((const))\u0027 qualified function pointer from unqualified [-Werror]\n\nIn order to add the \"const\" we will need to declare __attribute__((const)) for each of the function pointers involved. See also this article on Stack Overflow:  \n\nhttp://stackoverflow.com/questions/9441262/function-pointer-to-attribute-const-function",
+      "parentUuid": "46cc62f9_ccca8302",
+      "range": {
+        "startLine": 93,
+        "startChar": 0,
+        "endLine": 93,
+        "endChar": 6
+      },
+      "revId": "f70667c68c9f02cc0f8af00f4745098f7b853105",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "46cc62f9_ecc5bff2",
         "filename": "drivers/gpu/drm/evdi/evdi_ioc32.c",
         "patchSetId": 1
@@ -84,6 +108,30 @@
       "writtenOn": "2016-11-02T14:04:01Z",
       "side": 1,
       "message": "Hmm, how about this instead:\n\nlong evdi_compat_ioctl(struct file *filp, unsigned int cmd, unsigned long arg)\n{\n\tunsigned int nr \u003d DRM_IOCTL_NR(cmd);\n\tdrm_ioctl_compat_t *fn;\n\n\tif (nr \u003c DRM_COMMAND_BASE || nr \u003e\u003d DRM_COMMAND_END)\n\t\tfn \u003d drm_compat_ioctl;\n\telse if (nr \u003c DRM_COMMAND_BASE + ARRAY_SIZE(evdi_compat_ioctls))\n\t\tfn \u003d evdi_compat_ioctls[nr - DRM_COMMAND_BASE];\n\telse\n\t\tfn \u003d drm_ioctl;\n\n\treturn (*fn) (filp, cmd, arg);\n}",
+      "range": {
+        "startLine": 107,
+        "startChar": 0,
+        "endLine": 125,
+        "endChar": 1
+      },
+      "revId": "f70667c68c9f02cc0f8af00f4745098f7b853105",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "46cc62f9_4c397393",
+        "filename": "drivers/gpu/drm/evdi/evdi_ioc32.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1001537
+      },
+      "writtenOn": "2016-11-02T17:07:55Z",
+      "side": 1,
+      "message": "Thanks for the suggestion, but very unfortunately it would not work. The GNU C compiler would complain about incompatible pointer types.\n\nThe reason is that in drmP.h defines drm_ioctl_compat_t to return an int:\n\ntypedef int drm_ioctl_compat_t(struct file *filp, unsigned int cmd, unsigned long arg);\n\nHowever drm_ioctl is defined to return a long:\n\nlong drm_ioctl(struct file *filp, unsigned int cmd, unsigned long arg)\n\nOh well...",
+      "parentUuid": "46cc62f9_ecc5bff2",
       "range": {
         "startLine": 107,
         "startChar": 0,
