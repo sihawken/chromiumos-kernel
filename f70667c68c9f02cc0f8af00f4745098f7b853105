@@ -22,6 +22,30 @@
       "revId": "f70667c68c9f02cc0f8af00f4745098f7b853105",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "46cc62f9_49be85b5",
+        "filename": "drivers/gpu/drm/evdi/evdi_ioc32.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1001537
+      },
+      "writtenOn": "2016-11-02T05:23:36Z",
+      "side": 1,
+      "message": "I\u0027m fine with that if you insist, but I\u0027m just following the existing style in i915/i915_ioc32.c, raedon/raedon_ioc32.c and img-rogue/pvr_drm.c here...",
+      "parentUuid": "46cc62f9_89f6bddf",
+      "range": {
+        "startLine": 93,
+        "startChar": 0,
+        "endLine": 93,
+        "endChar": 6
+      },
+      "revId": "f70667c68c9f02cc0f8af00f4745098f7b853105",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
