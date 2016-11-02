@@ -455,12 +455,12 @@ static int cdn_dp_disable_phy(struct cdn_dp_device *dp,
 {
 	int ret;
 
-	WARN_ON(!port->phy_enabled);
-
-	ret = phy_power_off(port->phy);
-	if (ret) {
-		DRM_DEV_ERROR(dp->dev, "phy power off failed: %d", ret);
-		return ret;
+	if (port->phy_enabled) {
+		ret = phy_power_off(port->phy);
+		if (ret) {
+			DRM_DEV_ERROR(dp->dev, "phy power off failed: %d", ret);
+			return ret;
+		}
 	}
 
 	port->phy_enabled = false;
@@ -476,8 +476,7 @@ static int cdn_dp_disable(struct cdn_dp_device *dp)
 		return 0;
 
 	for (i = 0; i < dp->ports; i++) {
-		if (cdn_dp_get_port_lanes(dp->port[i]))
-			cdn_dp_disable_phy(dp, dp->port[i]);
+		cdn_dp_disable_phy(dp, dp->port[i]);
 	}
 
 	ret = cdn_dp_grf_write(dp, GRF_SOC_CON26,
@@ -493,6 +492,11 @@ static int cdn_dp_disable(struct cdn_dp_device *dp)
 	dp->active = false;
 	dp->link.rate = 0;
 	dp->link.num_lanes = 0;
+	if (dp->connected == false) {
+		kfree(dp->edid);
+		dp->edid = NULL;
+	}
+
 	return 0;
 }
 
@@ -912,8 +916,7 @@ static void cdn_dp_pd_event_work(struct work_struct *work)
 {
 	struct cdn_dp_device *dp = container_of(work, struct cdn_dp_device,
 						event_work);
-	struct cdn_dp_port *port;
-	int ret, i, lanes;
+	int ret;
 	u8 sink_count;
 
 	mutex_lock(&dp->lock);
@@ -925,23 +928,10 @@ static void cdn_dp_pd_event_work(struct work_struct *work)
 	if (ret)
 		goto out;
 
-	/* Disable any ports that have just become inactive */
-	for (i = 0; i < dp->ports; i++) {
-		port = dp->port[i];
-		lanes = cdn_dp_get_port_lanes(port);
-		if (!lanes && port->lanes)
-			cdn_dp_disable_phy(dp, port);
-	}
-
 	/* Not connected, disable the block */
 	if (!cdn_dp_connected_port(dp)) {
 		DRM_DEV_INFO(dp->dev, "Not connected. Disabling cdn\n");
-		ret = cdn_dp_disable(dp);
-		if (ret)
-			DRM_DEV_ERROR(dp->dev, "Disable dp failed %d\n", ret);
 		dp->connected = false;
-		kfree(dp->edid);
-		dp->edid = NULL;
 		goto out;
 
 	/* Connected but not enabled, enable the block */
@@ -958,8 +948,6 @@ static void cdn_dp_pd_event_work(struct work_struct *work)
 	} else if (cdn_dp_get_sink_count(dp, &sink_count) || !sink_count) {
 		DRM_DEV_INFO(dp->dev, "Connected without sink. Assert hpd\n");
 		dp->connected = false;
-		kfree(dp->edid);
-		dp->edid = NULL;
 		goto out;
 
 	/* Enabled and connected with a sink, re-train if requested */
@@ -986,7 +974,10 @@ static void cdn_dp_pd_event_work(struct work_struct *work)
 		}
 
 		dp->connected = true;
+	} else {
+		dp->connected = true;
 	}
+
 out:
 	mutex_unlock(&dp->lock);
 	drm_helper_hpd_irq_event(dp->drm_dev);
