@@ -172,6 +172,12 @@ static const struct dw_hdmi_mpll_config rockchip_mpll_cfg[] = {
 			{ 0x4064, 0x0003 },
 		},
 	},  {
+		241500000, {
+			{ 0x0051, 0x0002 },
+			{ 0x214c, 0x0003 },
+			{ 0x5a64, 0x0003 },
+		},
+	},  {
 		272000000, {
 			{ 0x0040, 0x0003 },
 			{ 0x214c, 0x0003 },
