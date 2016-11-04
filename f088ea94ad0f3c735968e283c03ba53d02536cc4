@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ebf51f92_eb71b18d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000256
+      },
+      "writtenOn": "2016-11-04T16:20:53Z",
+      "side": 1,
+      "message": "CHROMIUM: prefix then if its not FROMLIST:/UPSTREAM:",
+      "revId": "f088ea94ad0f3c735968e283c03ba53d02536cc4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ebf51f92_4b7c455f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1000256
+      },
+      "writtenOn": "2016-11-04T16:20:53Z",
+      "side": 1,
+      "message": "To Benson\u0027s point ...\n\nI would still include the \u0027from list\u0027 link and something like\n\nPulled from:\n\nhttps://lkml.org/lkml/2013/7/9/452\n\n\u003e 4. slot is non empty before suspend, no action during suspend.\n\u003e         We should do nothing in pciehp_resume, but we call\n\u003e pciehp_enable_slot(), so some uncomfortable messages show like above.\n\u003e In this case, we can improve it a little by add a guard\n\u003e if (!list_empty(bus-\u003edevices)).",
+      "revId": "f088ea94ad0f3c735968e283c03ba53d02536cc4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
