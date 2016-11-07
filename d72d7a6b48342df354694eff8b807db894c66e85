@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4bb0ebbe_80542ac7",
+        "filename": "drivers/mfd/cros_ec.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1003000
+      },
+      "writtenOn": "2016-11-07T07:04:00Z",
+      "side": 1,
+      "message": "Considering that you are returning -ENXIO in failure case, shouldn\u0027t this be int?",
+      "range": {
+        "startLine": 53,
+        "startChar": 7,
+        "endLine": 53,
+        "endChar": 10
+      },
+      "revId": "d72d7a6b48342df354694eff8b807db894c66e85",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4bb0ebbe_2049b62d",
+        "filename": "drivers/mfd/cros_ec.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1003000
+      },
+      "writtenOn": "2016-11-07T07:04:00Z",
+      "side": 1,
+      "message": "If ACPI device is not found, wouldn\u0027t it be better to indicate error here as well?",
+      "range": {
+        "startLine": 80,
+        "startChar": 8,
+        "endLine": 80,
+        "endChar": 9
+      },
+      "revId": "d72d7a6b48342df354694eff8b807db894c66e85",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4bb0ebbe_e042be08",
+        "filename": "drivers/mfd/cros_ec.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1003000
+      },
+      "writtenOn": "2016-11-07T07:04:00Z",
+      "side": 1,
+      "message": "Check for return value to ensure function did not return error.",
+      "range": {
+        "startLine": 87,
+        "startChar": 15,
+        "endLine": 87,
+        "endChar": 38
+      },
+      "revId": "d72d7a6b48342df354694eff8b807db894c66e85",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
