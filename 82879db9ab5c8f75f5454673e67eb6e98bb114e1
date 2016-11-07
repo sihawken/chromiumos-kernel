@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2bf0179f_2d4f4d36",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000016
+      },
+      "writtenOn": "2016-11-07T09:58:14Z",
+      "side": 1,
+      "message": "You haven\u0027t put any prefix.\nWhat is your plan ? you can probably send this upstream.",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 44
+      },
+      "revId": "82879db9ab5c8f75f5454673e67eb6e98bb114e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2bf0179f_0d5411c5",
+        "filename": "drivers/net/phy/realtek.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1000016
+      },
+      "writtenOn": "2016-11-07T09:58:14Z",
+      "side": 1,
+      "message": "is this command useful just before setting PAGSEL again ?",
+      "range": {
+        "startLine": 101,
+        "startChar": 0,
+        "endLine": 102,
+        "endChar": 56
+      },
+      "revId": "82879db9ab5c8f75f5454673e67eb6e98bb114e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
