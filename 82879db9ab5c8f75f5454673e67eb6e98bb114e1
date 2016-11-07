@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "8bd90310_53e7f6d1",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1111429
+      },
+      "writtenOn": "2016-11-07T10:07:43Z",
+      "side": 1,
+      "message": "I would like to set this to CHROMIUM.\nI\u0027m not sure this LED behaviour is common or just particular for Tiger/Fievel",
+      "parentUuid": "2bf0179f_2d4f4d36",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 44
+      },
+      "revId": "82879db9ab5c8f75f5454673e67eb6e98bb114e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2bf0179f_0d5411c5",
         "filename": "drivers/net/phy/realtek.c",
         "patchSetId": 1
@@ -36,6 +60,30 @@
       "writtenOn": "2016-11-07T09:58:14Z",
       "side": 1,
       "message": "is this command useful just before setting PAGSEL again ?",
+      "range": {
+        "startLine": 101,
+        "startChar": 0,
+        "endLine": 102,
+        "endChar": 56
+      },
+      "revId": "82879db9ab5c8f75f5454673e67eb6e98bb114e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8bd90310_f3ae2a67",
+        "filename": "drivers/net/phy/realtek.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1111429
+      },
+      "writtenOn": "2016-11-07T10:07:43Z",
+      "side": 1,
+      "message": "Follow the vendor\u0027s guide, but seems like this is not needed.",
+      "parentUuid": "2bf0179f_0d5411c5",
       "range": {
         "startLine": 101,
         "startChar": 0,
