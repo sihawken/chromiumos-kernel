@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "8bd90310_5354d6de",
+        "filename": "drivers/mfd/cros_ec.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1123350
+      },
+      "writtenOn": "2016-11-08T09:32:55Z",
+      "side": 1,
+      "message": "changed it to int.",
+      "parentUuid": "4bb0ebbe_80542ac7",
+      "range": {
+        "startLine": 53,
+        "startChar": 7,
+        "endLine": 53,
+        "endChar": 10
+      },
+      "revId": "d72d7a6b48342df354694eff8b807db894c66e85",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4bb0ebbe_2049b62d",
         "filename": "drivers/mfd/cros_ec.c",
         "patchSetId": 2
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "8bd90310_7359da13",
+        "filename": "drivers/mfd/cros_ec.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1123350
+      },
+      "writtenOn": "2016-11-08T09:32:55Z",
+      "side": 1,
+      "message": "added error if acpi device not found.",
+      "parentUuid": "4bb0ebbe_2049b62d",
+      "range": {
+        "startLine": 80,
+        "startChar": 8,
+        "endLine": 80,
+        "endChar": 9
+      },
+      "revId": "d72d7a6b48342df354694eff8b807db894c66e85",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4bb0ebbe_e042be08",
         "filename": "drivers/mfd/cros_ec.c",
         "patchSetId": 2
@@ -59,6 +107,30 @@
       "writtenOn": "2016-11-07T07:04:00Z",
       "side": 1,
       "message": "Check for return value to ensure function did not return error.",
+      "range": {
+        "startLine": 87,
+        "startChar": 15,
+        "endLine": 87,
+        "endChar": 38
+      },
+      "revId": "d72d7a6b48342df354694eff8b807db894c66e85",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8bd90310_135e4efd",
+        "filename": "drivers/mfd/cros_ec.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1123350
+      },
+      "writtenOn": "2016-11-08T09:32:55Z",
+      "side": 1,
+      "message": "added code to install handler only if it is able to fetch ec wake gpe.",
+      "parentUuid": "4bb0ebbe_e042be08",
       "range": {
         "startLine": 87,
         "startChar": 15,
