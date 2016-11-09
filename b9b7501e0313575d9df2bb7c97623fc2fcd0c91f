@@ -45,6 +45,30 @@
       "revId": "b9b7501e0313575d9df2bb7c97623fc2fcd0c91f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "eb799f3f_b4d00609",
+        "filename": "drivers/net/wireless/marvell/mwifiex/util.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 845,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2016-11-09T22:43:58Z",
+      "side": 1,
+      "message": "I guess the way forward is probably:\n\nDon\u0027t disable the IRQ in the handler, and just disable it unconditionally here. The IRQ should already be pending (if not already in-flight), and disable_irq() will flush out any pending ones first.",
+      "parentUuid": "eb799f3f_14e1da16",
+      "range": {
+        "startLine": 844,
+        "startChar": 0,
+        "endLine": 845,
+        "endChar": 35
+      },
+      "revId": "b9b7501e0313575d9df2bb7c97623fc2fcd0c91f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
