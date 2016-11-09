@@ -69,6 +69,24 @@
       "revId": "b9b7501e0313575d9df2bb7c97623fc2fcd0c91f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "eb799f3f_1affc141",
+        "filename": "drivers/net/wireless/marvell/mwifiex/util.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 845,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2016-11-09T23:55:07Z",
+      "side": 1,
+      "message": "Why do we need irq handler at all? We should be using dev_pm_set_dedicated_wake_irq() (and backport it if it is not in 4.4).",
+      "parentUuid": "eb799f3f_b4d00609",
+      "revId": "b9b7501e0313575d9df2bb7c97623fc2fcd0c91f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
