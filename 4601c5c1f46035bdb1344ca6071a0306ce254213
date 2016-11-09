@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "eb799f3f_bf43ff5d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2016-11-09T23:28:34Z",
+      "side": 1,
+      "message": "Normally, we like a line to show where you got it from. e.g.:\n\n(am from https://patchwork.kernel.org/patch/9418433/)",
+      "range": {
+        "startLine": 34,
+        "startChar": 49,
+        "endLine": 34,
+        "endChar": 49
+      },
+      "revId": "4601c5c1f46035bdb1344ca6071a0306ce254213",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
