@@ -1116,6 +1116,7 @@ static void analogix_dp_bridge_disable(struct drm_bridge *bridge)
 	if (ret)
 		DRM_ERROR("failed to setup the panel ret = %d\n", ret);
 
+	dp->psr_support = false;
 	dp->dpms_mode = DRM_MODE_DPMS_OFF;
 }
 
