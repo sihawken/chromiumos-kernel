@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "eb799f3f_f4a52ef0",
+        "filename": "drivers/net/wireless/marvell/mwifiex/pcie.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2016-11-09T22:31:18Z",
+      "side": 1,
+      "message": "The bug\u0027s already there in SDIO, but doesn\u0027t this mean we\u0027re leaving the wakeup enabled on failure here? Is that a problem?",
+      "range": {
+        "startLine": 131,
+        "startChar": 2,
+        "endLine": 131,
+        "endChar": 17
+      },
+      "revId": "b9b7501e0313575d9df2bb7c97623fc2fcd0c91f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "eb799f3f_14e1da16",
+        "filename": "drivers/net/wireless/marvell/mwifiex/util.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 845,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2016-11-09T22:31:18Z",
+      "side": 1,
+      "message": "I\u0027m kind of confused by this code. I realize it\u0027s existing code, but it doesn\u0027t make much sense to me...\n\nOh, I see. It\u0027s yet another Race Condition (TM)! The wake interrupt might get disabled twice, if we\u0027re starting to service the interrupt while the resume() routine is calling this function! Beautiful!",
+      "range": {
+        "startLine": 844,
+        "startChar": 0,
+        "endLine": 845,
+        "endChar": 35
+      },
+      "revId": "b9b7501e0313575d9df2bb7c97623fc2fcd0c91f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
