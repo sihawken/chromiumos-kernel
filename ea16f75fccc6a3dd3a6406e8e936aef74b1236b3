@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8bd90310_9636ac14",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 7
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-11-09T05:41:34Z",
+      "side": 1,
+      "message": "Please upload VPU firmware CL and add CQ-DEPEND.",
+      "revId": "ea16f75fccc6a3dd3a6406e8e936aef74b1236b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8bd90310_f6393805",
+        "filename": "drivers/media/platform/mtk-vpu/mtk_vpu.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 374,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-11-09T05:41:34Z",
+      "side": 1,
+      "message": "Do we need to call this while holding vpu_mutex?",
+      "revId": "ea16f75fccc6a3dd3a6406e8e936aef74b1236b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8bd90310_b65ad061",
+        "filename": "drivers/media/platform/mtk-vpu/mtk_vpu.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 1068,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-11-09T05:41:34Z",
+      "side": 1,
+      "message": "Do we need to call clk_unprepare here?",
+      "revId": "ea16f75fccc6a3dd3a6406e8e936aef74b1236b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8bd90310_362820b4",
+        "filename": "drivers/media/platform/mtk-vpu/mtk_vpu.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 1092,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-11-09T05:41:34Z",
+      "side": 1,
+      "message": "Why do we need to lock vpu_mutex here? Do we need to lock vpu_mutex whenever we call vpu_cfg_writel and vpu_cfg_readl? vpu_cfg_writel in line 859 is not protected by vpu_mutex. vpu_running (vpu_cfg_readl) in line 338 is not protected by vpu_mutex.\n\nDo we use vpu_mutex to ensure vpu_cfg_writel and vpu_cfg_readl are atomic here?",
+      "revId": "ea16f75fccc6a3dd3a6406e8e936aef74b1236b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
