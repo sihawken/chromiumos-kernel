@@ -141,6 +141,24 @@
       "revId": "b9b7501e0313575d9df2bb7c97623fc2fcd0c91f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "eb799f3f_743db9f0",
+        "filename": "drivers/net/wireless/marvell/mwifiex/util.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 845,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2016-11-10T04:07:42Z",
+      "side": 1,
+      "message": "So even more than not signaling a wakeup event... the IRQ is handled in a threaded interrupt, and then the disable path doesn\u0027t synchronize with it: it uses disable_irq_nosync(). So there\u0027s no way to guarantee that the wake IRQ will get reported before we finish resuming! We\u0027d have to patch the API to use disable_irq() instead, in addition to calling pm_wakeup_event().\n\nI\u0027ll look at doing that, but IMO, we should just fix this driver as I suggested in the first place. The APIs Dmitry suggested are not ready for our use yet.\n\nRajat, I\u0027ll bikeshed upstream over the \"dedicated wake IRQ\" APIs. Feel free to just patch up the bugfixes on top of this (i.e., unconditionally disable_irq() here, and handle the error case in suspend()).",
+      "parentUuid": "eb799f3f_80b26431",
+      "revId": "b9b7501e0313575d9df2bb7c97623fc2fcd0c91f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
