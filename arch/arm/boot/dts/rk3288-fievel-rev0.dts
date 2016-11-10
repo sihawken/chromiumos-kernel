@@ -147,6 +147,7 @@
 };
 
 &hdmi {
+	rockchip,has_hdmi_1_4_4k;
 	rockchip,hdmi-phy-config = /bits/ 16 <0x8009 0x0004 0x0272
 					      0x801b 0x0004 0x0209
 					      0x8019 0x0005 0x024d>;
