@@ -123,6 +123,24 @@
       "revId": "b9b7501e0313575d9df2bb7c97623fc2fcd0c91f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "eb799f3f_80b26431",
+        "filename": "drivers/net/wireless/marvell/mwifiex/util.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 845,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2016-11-10T02:12:43Z",
+      "side": 1,
+      "message": "\u003e I wasn\u0027t aware of that one. It\u0027s available in 4.4. Seems much\n \u003e simpler -- would remove the need for mwifiex_wake_irq_wifi(),\n \u003e mwifiex_disable_wake() and mwifiex_enable_wake() entirely, if it\n\n\nNever mind, we\u0027d still need to call dev_pm_enable_wake_irq() and dev_pm_disable_wake_irq(). And it doesn\u0027t even notify us of the wake event at all. What\u0027s the use then?",
+      "parentUuid": "eb799f3f_258aa2ff",
+      "revId": "b9b7501e0313575d9df2bb7c97623fc2fcd0c91f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
