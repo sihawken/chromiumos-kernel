@@ -24,15 +24,20 @@
 #include <sound/pcm.h>
 #include <sound/pcm_params.h>
 #include <sound/soc.h>
+#include "../skylake/skl.h"
 #include "../../codecs/hdac_hdmi.h"
 #include "../../codecs/da7219.h"
 #include "../../codecs/da7219-aad.h"
 
 #define BXT_DIALOG_CODEC_DAI	"da7219-hifi"
 #define BXT_MAXIM_CODEC_DAI	"HiFi"
+#define MONO_CHANNEL		1
 #define DUAL_CHANNEL		2
+#define QUAD_CHANNEL		4
 
 static struct snd_soc_jack broxton_headset;
+static struct snd_pcm_hw_constraint_list *dmic_constraints;
+static int dmic_num;
 
 enum {
 	BXT_DPCM_AUDIO_PB = 0,
@@ -180,13 +185,34 @@ static struct snd_pcm_hw_constraint_list constraints_rates = {
 	.mask = 0,
 };
 
-static unsigned int channels[] = {
+static unsigned int channels_mono[] = {
+	MONO_CHANNEL,
+};
+
+static struct snd_pcm_hw_constraint_list constraints_channels_mono = {
+	.count = ARRAY_SIZE(channels_mono),
+	.list = channels_mono,
+	.mask = 0,
+};
+
+
+static unsigned int channels_stereo[] = {
 	DUAL_CHANNEL,
 };
 
-static struct snd_pcm_hw_constraint_list constraints_channels = {
-	.count = ARRAY_SIZE(channels),
-	.list = channels,
+static struct snd_pcm_hw_constraint_list constraints_channels_stereo = {
+	.count = ARRAY_SIZE(channels_stereo),
+	.list = channels_stereo,
+	.mask = 0,
+};
+
+static unsigned int channels_quad[] = {
+	QUAD_CHANNEL,
+};
+
+static struct snd_pcm_hw_constraint_list constraints_channels_quad = {
+	.count = ARRAY_SIZE(channels_quad),
+	.list = channels_quad,
 	.mask = 0,
 };
 
@@ -203,7 +229,7 @@ static int bxt_fe_startup(struct snd_pcm_substream *substream)
 
 	runtime->hw.channels_max = DUAL_CHANNEL;
 	snd_pcm_hw_constraint_list(runtime, 0, SNDRV_PCM_HW_PARAM_CHANNELS,
-					   &constraints_channels);
+					   &constraints_channels_stereo);
 
 	runtime->hw.formats = SNDRV_PCM_FMTBIT_S16_LE;
 	snd_pcm_hw_constraint_msbits(runtime, 0, 16, 16);
@@ -508,6 +534,26 @@ static struct snd_soc_card broxton_audio_card = {
 
 static int broxton_audio_probe(struct platform_device *pdev)
 {
+	struct skl_machine_pdata *pdata;
+
+	pdata = dev_get_drvdata(&pdev->dev);
+	if (pdata) {
+		switch(pdata->dmic_num) {
+		case MIC_ARRAY_VENDOR_SPECIFIC:
+			dmic_num = MONO_CHANNEL;
+			dmic_constraints = &constraints_channels_mono;
+			break;
+		case 2:
+			dmic_num = DUAL_CHANNEL;
+			dmic_constraints = &constraints_channels_stereo;
+			break;
+		default:
+			dmic_num = QUAD_CHANNEL;
+			dmic_constraints = &constraints_channels_quad;
+			break;
+		}
+	}
+
 	broxton_audio_card.dev = &pdev->dev;
 	return devm_snd_soc_register_card(&pdev->dev, &broxton_audio_card);
 }
