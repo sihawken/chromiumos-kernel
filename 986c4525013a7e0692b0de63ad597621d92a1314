@@ -1,0 +1,165 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "eb799f3f_9f25e3c8",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1111839
+      },
+      "writtenOn": "2016-11-10T00:27:05Z",
+      "side": 1,
+      "message": "Do you mean if there are multiple instances, there will be only 1 active instance advertising after the advertising interval is set?",
+      "range": {
+        "startLine": 11,
+        "startChar": 2,
+        "endLine": 11,
+        "endChar": 40
+      },
+      "revId": "986c4525013a7e0692b0de63ad597621d92a1314",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "eb799f3f_3f82af4f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1111839
+      },
+      "writtenOn": "2016-11-10T00:27:05Z",
+      "side": 1,
+      "message": "nit: rephrase the sentence to \"instead of the original public address, a random address will be used.\"\nqq: What will happen if a random address is used in this case?",
+      "range": {
+        "startLine": 12,
+        "startChar": 2,
+        "endLine": 13,
+        "endChar": 17
+      },
+      "revId": "986c4525013a7e0692b0de63ad597621d92a1314",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "eb799f3f_3f34ef0a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1111839
+      },
+      "writtenOn": "2016-11-10T00:27:05Z",
+      "side": 1,
+      "message": "nit: rephrase the sentence to \"only modifying the duration if the duration of a instance was specified during the registration\"?",
+      "range": {
+        "startLine": 17,
+        "startChar": 2,
+        "endLine": 18,
+        "endChar": 37
+      },
+      "revId": "986c4525013a7e0692b0de63ad597621d92a1314",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "eb799f3f_9f48832b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1111839
+      },
+      "writtenOn": "2016-11-10T00:27:05Z",
+      "side": 1,
+      "message": "removing the re-enabling advertising code which is unnecessary. Since a new instance will be registered with advertising intervals through the regular procedure which makes the configuration of advertising simper and robust.",
+      "range": {
+        "startLine": 19,
+        "startChar": 0,
+        "endLine": 22,
+        "endChar": 54
+      },
+      "revId": "986c4525013a7e0692b0de63ad597621d92a1314",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "eb799f3f_1f5ed358",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1111839
+      },
+      "writtenOn": "2016-11-10T00:27:05Z",
+      "side": 1,
+      "message": "I didn\u0027t see much discussion on the problems at issue 655251. Is this patch a follow-up fix for previous CLs of advertising?",
+      "range": {
+        "startLine": 24,
+        "startChar": 0,
+        "endLine": 24,
+        "endChar": 19
+      },
+      "revId": "986c4525013a7e0692b0de63ad597621d92a1314",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "eb799f3f_9fd2c318",
+        "filename": "include/net/bluetooth/hci_core.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 1111839
+      },
+      "writtenOn": "2016-11-10T00:27:05Z",
+      "side": 1,
+      "message": "nit: perhaps describe this flag a bit in the commit message?\nThis adds a flag to mark the advertising instances whose advertising duration were provided during registration.",
+      "range": {
+        "startLine": 168,
+        "startChar": 6,
+        "endLine": 168,
+        "endChar": 30
+      },
+      "revId": "986c4525013a7e0692b0de63ad597621d92a1314",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "eb799f3f_3a963d31",
+        "filename": "net/bluetooth/mgmt.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 4156,
+      "author": {
+        "id": 1111839
+      },
+      "writtenOn": "2016-11-10T00:27:05Z",
+      "side": 1,
+      "message": "qq: Does this mean the new parameters will be used for configuring new advertising instances without making a real-time change to the active advertising session?",
+      "range": {
+        "startLine": 4156,
+        "startChar": 3,
+        "endLine": 4156,
+        "endChar": 39
+      },
+      "revId": "986c4525013a7e0692b0de63ad597621d92a1314",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
