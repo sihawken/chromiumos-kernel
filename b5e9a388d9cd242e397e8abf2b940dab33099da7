@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "ab3967ba_09302902",
+        "filename": "drivers/mfd/cros_ec.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1123350
+      },
+      "writtenOn": "2016-11-11T11:52:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8baca39c_13d6fb51",
+      "revId": "b5e9a388d9cd242e397e8abf2b940dab33099da7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8baca39c_b37d4f95",
         "filename": "drivers/mfd/cros_ec.c",
         "patchSetId": 4
@@ -36,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "ab3967ba_493a21e2",
+        "filename": "drivers/mfd/cros_ec.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1123350
+      },
+      "writtenOn": "2016-11-11T11:52:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8baca39c_b37d4f95",
+      "revId": "b5e9a388d9cd242e397e8abf2b940dab33099da7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8baca39c_d3b48321",
         "filename": "drivers/mfd/cros_ec.c",
         "patchSetId": 4
@@ -47,6 +83,24 @@
       "writtenOn": "2016-11-08T19:19:33Z",
       "side": 1,
       "message": "ec_wake_gpe  is unsigned, but you also return negative numbers in from cros_ec_get_ec_wake_gpe() on error. You\u0027ll still be taking this path in those cases.",
+      "revId": "b5e9a388d9cd242e397e8abf2b940dab33099da7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ab3967ba_6937e5f8",
+        "filename": "drivers/mfd/cros_ec.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1123350
+      },
+      "writtenOn": "2016-11-11T11:52:52Z",
+      "side": 1,
+      "message": "Ec_wake_gpe is now signed. An additional condition was also added to signal an error when PRW is missing.",
+      "parentUuid": "8baca39c_d3b48321",
       "revId": "b5e9a388d9cd242e397e8abf2b940dab33099da7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
