@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ab3967ba_e9ef5593",
+        "filename": "drivers/net/phy/realtek.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1111429
+      },
+      "writtenOn": "2016-11-11T01:26:00Z",
+      "side": 1,
+      "message": "Ah. Seems like we can discard this hack if revert this,\nhttps://chromium-review.googlesource.com/#/c/348855/\n  CHROMIUM: HACK: net: stmmac: reset PHY after WoL\n\nCL 348855 would reset phy after resume, properly that\u0027s why the LED status lost.\n\nWith this series patches and revert cl:348855 and discard this LED hack, it\u0027s can pass tests:\n  - LED status is right before and after suspend\n  - WoL still work, that is can wakeup by `wakeonlan da:14:9b:ff:04:b2\u0027, and `ping www.google.com\u0027 return normally.\n\nI\u0027m gonna update CLs with CL 348855 reverted.",
+      "range": {
+        "startLine": 99,
+        "startChar": 0,
+        "endLine": 102,
+        "endChar": 28
+      },
+      "revId": "11531e5b3fbe3772291440bc9bc1fe91e9b26e87",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ab3967ba_895979a8",
+        "filename": "drivers/net/phy/realtek.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 175,
+      "author": {
+        "id": 1111429
+      },
+      "writtenOn": "2016-11-11T01:26:00Z",
+      "side": 1,
+      "message": "Is that possible this fixs bug #53191, and we can revert cl:348855?",
+      "range": {
+        "startLine": 175,
+        "startChar": 1,
+        "endLine": 175,
+        "endChar": 48
+      },
+      "revId": "11531e5b3fbe3772291440bc9bc1fe91e9b26e87",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
