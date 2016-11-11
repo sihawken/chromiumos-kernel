@@ -1,0 +1,89 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4b7aab69_7dbce89b",
+        "filename": "drivers/mfd/cros_ec.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1002124
+      },
+      "writtenOn": "2016-11-11T15:11:25Z",
+      "side": 1,
+      "message": "curly on its own line for functions",
+      "revId": "501bce7c61ce27e6ff26258eb3ae012fe4d23333",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4b7aab69_9db9c4ad",
+        "filename": "drivers/mfd/cros_ec.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1002124
+      },
+      "writtenOn": "2016-11-11T15:11:25Z",
+      "side": 1,
+      "message": "0 is a valid gpe. \u003e\u003d 0 is likely the correct condition.",
+      "revId": "501bce7c61ce27e6ff26258eb3ae012fe4d23333",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4b7aab69_5daf2c63",
+        "filename": "drivers/mfd/cros_ec.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1002124
+      },
+      "writtenOn": "2016-11-11T15:11:25Z",
+      "side": 1,
+      "message": "space after \u0027)\u0027 and before \u0027{\u0027",
+      "revId": "501bce7c61ce27e6ff26258eb3ae012fe4d23333",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4b7aab69_bde680d3",
+        "filename": "drivers/mfd/cros_ec.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1002124
+      },
+      "writtenOn": "2016-11-11T15:11:25Z",
+      "side": 1,
+      "message": "This line is over 80 cols. wrap \u0027ec_wake_gpe);\u0027",
+      "revId": "501bce7c61ce27e6ff26258eb3ae012fe4d23333",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4b7aab69_3db270cc",
+        "filename": "drivers/mfd/cros_ec.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1002124
+      },
+      "writtenOn": "2016-11-11T15:11:25Z",
+      "side": 1,
+      "message": "line up the else:\n\n} else {",
+      "revId": "501bce7c61ce27e6ff26258eb3ae012fe4d23333",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
