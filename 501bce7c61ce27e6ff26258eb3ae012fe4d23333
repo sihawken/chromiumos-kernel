@@ -84,6 +84,46 @@
       "revId": "501bce7c61ce27e6ff26258eb3ae012fe4d23333",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4b7aab69_fde0f8b8",
+        "filename": "drivers/mfd/cros_ec.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 366,
+      "author": {
+        "id": 1002124
+      },
+      "writtenOn": "2016-11-11T15:13:48Z",
+      "side": 1,
+      "message": "This should be conditional on ec_wake_gpe being valid, right?",
+      "revId": "501bce7c61ce27e6ff26258eb3ae012fe4d23333",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4b7aab69_3ddb5004",
+        "filename": "drivers/platform/chrome/cros_ec_lpc.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 394,
+      "author": {
+        "id": 1002124
+      },
+      "writtenOn": "2016-11-11T15:13:48Z",
+      "side": 1,
+      "message": "errant tab. other fields aren\u0027t using tabs.",
+      "range": {
+        "startLine": 394,
+        "startChar": 5,
+        "endLine": 394,
+        "endChar": 6
+      },
+      "revId": "501bce7c61ce27e6ff26258eb3ae012fe4d23333",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
