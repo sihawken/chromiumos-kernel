@@ -199,7 +199,8 @@ static int edma_alloc_rx_buf(struct edma_common_info
 			skb = sw_desc->skb;
 		} else {
 			/* alloc skb */
-			skb = netdev_alloc_skb(edma_netdev[0], length);
+			skb = netdev_alloc_skb_from_slab(edma_netdev[0],
+							 length);
 			if (!skb) {
 				/* Better luck next round */
 				break;
