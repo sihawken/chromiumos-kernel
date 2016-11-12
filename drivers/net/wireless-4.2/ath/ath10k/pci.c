@@ -766,7 +766,7 @@ static int __ath10k_pci_rx_post_buf(struct ath10k_pci_pipe *pipe)
 	dma_addr_t paddr;
 	int ret;
 
-	skb = dev_alloc_skb(pipe->buf_sz);
+	skb = netdev_alloc_skb_from_slab(NULL, pipe->buf_sz);
 	if (!skb)
 		return -ENOMEM;
 

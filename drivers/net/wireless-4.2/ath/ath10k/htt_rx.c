@@ -103,7 +103,8 @@ static int __ath10k_htt_rx_ring_fill_n(struct ath10k_htt *htt, int num)
 
 	idx = __le32_to_cpu(*htt->rx_ring.alloc_idx.vaddr);
 	while (num > 0) {
-		skb = dev_alloc_skb(HTT_RX_BUF_SIZE + HTT_RX_DESC_ALIGN);
+		skb = netdev_alloc_skb_from_slab(NULL, HTT_RX_BUF_SIZE +
+						 HTT_RX_DESC_ALIGN);
 		if (!skb) {
 			ret = -ENOMEM;
 			goto fail;

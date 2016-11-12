@@ -34,7 +34,7 @@ static struct sk_buff *ath10k_htc_build_tx_ctrl_skb(void *ar)
 	struct sk_buff *skb;
 	struct ath10k_skb_cb *skb_cb;
 
-	skb = dev_alloc_skb(ATH10K_HTC_CONTROL_BUFFER_SIZE);
+	skb = netdev_alloc_skb_from_slab(NULL, ATH10K_HTC_CONTROL_BUFFER_SIZE);
 	if (!skb)
 		return NULL;
 
@@ -762,7 +762,8 @@ struct sk_buff *ath10k_htc_alloc_skb(struct ath10k *ar, int size)
 {
 	struct sk_buff *skb;
 
-	skb = dev_alloc_skb(size + sizeof(struct ath10k_htc_hdr));
+	skb = netdev_alloc_skb_from_slab(NULL,
+					 size + sizeof(struct ath10k_htc_hdr));
 	if (!skb)
 		return NULL;
 
