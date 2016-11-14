@@ -16,6 +16,7 @@
 #include <linux/shrinker.h>
 #include <linux/module.h>
 #include <linux/rbtree.h>
+#include <linux/ktime.h>
 
 #define DM_MSG_PREFIX "bufio"
 
@@ -85,6 +86,7 @@
  */
 struct dm_bufio_client {
 	struct mutex lock;
+	ktime_t lock_time;
 
 	struct list_head lru[LIST_SIZE];
 	unsigned long n_buffers[LIST_SIZE];
@@ -173,15 +175,29 @@ static inline int dm_bufio_cache_index(struct dm_bufio_client *c)
 static void dm_bufio_lock(struct dm_bufio_client *c)
 {
 	mutex_lock_nested(&c->lock, dm_bufio_in_request());
+	c->lock_time = ktime_get();
 }
 
 static int dm_bufio_trylock(struct dm_bufio_client *c)
 {
-	return mutex_trylock(&c->lock);
+	int ret;
+	ret = mutex_trylock(&c->lock);
+	if (ret)
+		c->lock_time = ktime_get();
+	return ret;
 }
 
 static void dm_bufio_unlock(struct dm_bufio_client *c)
 {
+	ktime_t end = ktime_get();
+	int us;
+
+	us = ktime_to_us(ktime_sub(end, c->lock_time));
+	if (us > 1000000) {
+		pr_info("DOUG: long bufio %d ms\n", us / 1000);
+		dump_stack();
+	}
+
 	mutex_unlock(&c->lock);
 }
 
