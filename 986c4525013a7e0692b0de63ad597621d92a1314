@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "ab3967ba_2c341b3d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1000337
+      },
+      "writtenOn": "2016-11-14T11:42:13Z",
+      "side": 1,
+      "message": "Yes, that\u0027s what I mean. That\u0027s a bug. I did not have a test case to find the bug before. A few new test cases  have been added in the bluetooth_AdapterLEAdvertising autotest for this issue.",
+      "parentUuid": "eb799f3f_9f25e3c8",
+      "range": {
+        "startLine": 11,
+        "startChar": 2,
+        "endLine": 11,
+        "endChar": 40
+      },
+      "revId": "986c4525013a7e0692b0de63ad597621d92a1314",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "eb799f3f_3f82af4f",
         "filename": "/COMMIT_MSG",
         "patchSetId": 1
@@ -36,6 +60,30 @@
       "writtenOn": "2016-11-10T00:27:05Z",
       "side": 1,
       "message": "nit: rephrase the sentence to \"instead of the original public address, a random address will be used.\"\nqq: What will happen if a random address is used in this case?",
+      "range": {
+        "startLine": 12,
+        "startChar": 2,
+        "endLine": 13,
+        "endChar": 17
+      },
+      "revId": "986c4525013a7e0692b0de63ad597621d92a1314",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ab3967ba_4c314f4c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1000337
+      },
+      "writtenOn": "2016-11-14T11:42:13Z",
+      "side": 1,
+      "message": "Done.\n\nA random address is used for privacy reason so that a user would NOT be traced by the same fixed public BD_ADDR assigned to the bluetooth adapter.\n\nIf a public address has been used, we would not like to surprise the user that a random address is used suddenly.\n\nThis patch just lets the original mechanism to update parameters in its own way. So it would not update the address in a wrong way. (I had traced the code to some extent. That looks to me somewhat like a bug in an underlying function. Or maybe I just did not implement the mechanism completely correct in my previous patch. It is rather complicated. Hence, I would like to avoid updating parameters with my code.)",
+      "parentUuid": "eb799f3f_3f82af4f",
       "range": {
         "startLine": 12,
         "startChar": 2,
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "ab3967ba_6cd8d3d3",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1000337
+      },
+      "writtenOn": "2016-11-14T11:42:13Z",
+      "side": 1,
+      "message": "I add \"NOT\" to the sentence.\n\n\"only modifying the duration if the duration of an instance was\n  NOT specified during the registration\"",
+      "parentUuid": "eb799f3f_3f34ef0a",
+      "range": {
+        "startLine": 17,
+        "startChar": 2,
+        "endLine": 18,
+        "endChar": 37
+      },
+      "revId": "986c4525013a7e0692b0de63ad597621d92a1314",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "eb799f3f_9f48832b",
         "filename": "/COMMIT_MSG",
         "patchSetId": 1
@@ -82,6 +154,30 @@
       "writtenOn": "2016-11-10T00:27:05Z",
       "side": 1,
       "message": "removing the re-enabling advertising code which is unnecessary. Since a new instance will be registered with advertising intervals through the regular procedure which makes the configuration of advertising simper and robust.",
+      "range": {
+        "startLine": 19,
+        "startChar": 0,
+        "endLine": 22,
+        "endChar": 54
+      },
+      "revId": "986c4525013a7e0692b0de63ad597621d92a1314",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ab3967ba_8c7507f1",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1000337
+      },
+      "writtenOn": "2016-11-14T11:42:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "eb799f3f_9f48832b",
       "range": {
         "startLine": 19,
         "startChar": 0,
@@ -117,6 +213,30 @@
     },
     {
       "key": {
+        "uuid": "ab3967ba_ac7acbdb",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1000337
+      },
+      "writtenOn": "2016-11-14T11:42:13Z",
+      "side": 1,
+      "message": "Yes, this is a follow-up fix. \n\nI did not have a test case about setting advertising intervals  during advertising (i.e., after some advertisements have been registered). This is a patch to fix the bug.",
+      "parentUuid": "eb799f3f_1f5ed358",
+      "range": {
+        "startLine": 24,
+        "startChar": 0,
+        "endLine": 24,
+        "endChar": 19
+      },
+      "revId": "986c4525013a7e0692b0de63ad597621d92a1314",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "eb799f3f_9fd2c318",
         "filename": "include/net/bluetooth/hci_core.h",
         "patchSetId": 1
@@ -140,6 +260,30 @@
     },
     {
       "key": {
+        "uuid": "ab3967ba_cc637f5a",
+        "filename": "include/net/bluetooth/hci_core.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 1000337
+      },
+      "writtenOn": "2016-11-14T11:42:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "eb799f3f_9fd2c318",
+      "range": {
+        "startLine": 168,
+        "startChar": 6,
+        "endLine": 168,
+        "endChar": 30
+      },
+      "revId": "986c4525013a7e0692b0de63ad597621d92a1314",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "eb799f3f_3a963d31",
         "filename": "net/bluetooth/mgmt.c",
         "patchSetId": 1
@@ -151,6 +295,30 @@
       "writtenOn": "2016-11-10T00:27:05Z",
       "side": 1,
       "message": "qq: Does this mean the new parameters will be used for configuring new advertising instances without making a real-time change to the active advertising session?",
+      "range": {
+        "startLine": 4156,
+        "startChar": 3,
+        "endLine": 4156,
+        "endChar": 39
+      },
+      "revId": "986c4525013a7e0692b0de63ad597621d92a1314",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ab3967ba_ec684337",
+        "filename": "net/bluetooth/mgmt.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 4156,
+      "author": {
+        "id": 1000337
+      },
+      "writtenOn": "2016-11-14T11:42:13Z",
+      "side": 1,
+      "message": "Yes, this is the simplest way to do the job. And it is also easier to maintain since it utilizes current mechanism of updating advertising parameters and data.\n\nThe drawback is that if the existing interval/duration is very large (up to 10.240 seconds), the user will be aware of the lag. \n\nIn our use cases, the default is 1.28 seconds, and will be set to around 200 ms or even shorter for kiosk mode. In that way, users will not be aware of the lag.\n\nHence, I think simpleness and correctness is more important at this time.",
+      "parentUuid": "eb799f3f_3a963d31",
       "range": {
         "startLine": 4156,
         "startChar": 3,
