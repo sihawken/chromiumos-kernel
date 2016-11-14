@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "ab3967ba_acd1ebb7",
+        "filename": "drivers/mfd/cros_ec.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1123350
+      },
+      "writtenOn": "2016-11-14T12:07:11Z",
+      "side": 1,
+      "message": "Fixed",
+      "parentUuid": "4b7aab69_7dbce89b",
+      "revId": "501bce7c61ce27e6ff26258eb3ae012fe4d23333",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4b7aab69_9db9c4ad",
         "filename": "drivers/mfd/cros_ec.c",
         "patchSetId": 5
@@ -30,6 +48,24 @@
       "writtenOn": "2016-11-11T15:11:25Z",
       "side": 1,
       "message": "0 is a valid gpe. \u003e\u003d 0 is likely the correct condition.",
+      "revId": "501bce7c61ce27e6ff26258eb3ae012fe4d23333",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ab3967ba_ccc61fff",
+        "filename": "drivers/mfd/cros_ec.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1123350
+      },
+      "writtenOn": "2016-11-14T12:07:11Z",
+      "side": 1,
+      "message": "changed the condition to ec_wake_gpe \u003e\u003d 0.",
+      "parentUuid": "4b7aab69_9db9c4ad",
       "revId": "501bce7c61ce27e6ff26258eb3ae012fe4d23333",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "ab3967ba_eccbe303",
+        "filename": "drivers/mfd/cros_ec.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1123350
+      },
+      "writtenOn": "2016-11-14T12:07:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4b7aab69_5daf2c63",
+      "revId": "501bce7c61ce27e6ff26258eb3ae012fe4d23333",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4b7aab69_bde680d3",
         "filename": "drivers/mfd/cros_ec.c",
         "patchSetId": 5
@@ -64,6 +118,24 @@
       "writtenOn": "2016-11-11T15:11:25Z",
       "side": 1,
       "message": "This line is over 80 cols. wrap \u0027ec_wake_gpe);\u0027",
+      "revId": "501bce7c61ce27e6ff26258eb3ae012fe4d23333",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ab3967ba_2cdedbc1",
+        "filename": "drivers/mfd/cros_ec.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1123350
+      },
+      "writtenOn": "2016-11-14T12:07:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4b7aab69_bde680d3",
       "revId": "501bce7c61ce27e6ff26258eb3ae012fe4d23333",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -87,6 +159,24 @@
     },
     {
       "key": {
+        "uuid": "ab3967ba_0ce11789",
+        "filename": "drivers/mfd/cros_ec.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1123350
+      },
+      "writtenOn": "2016-11-14T12:07:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4b7aab69_3db270cc",
+      "revId": "501bce7c61ce27e6ff26258eb3ae012fe4d23333",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4b7aab69_fde0f8b8",
         "filename": "drivers/mfd/cros_ec.c",
         "patchSetId": 5
@@ -104,6 +194,24 @@
     },
     {
       "key": {
+        "uuid": "ab3967ba_4cdb0fd1",
+        "filename": "drivers/mfd/cros_ec.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 366,
+      "author": {
+        "id": 1123350
+      },
+      "writtenOn": "2016-11-14T12:07:11Z",
+      "side": 1,
+      "message": "Yes. It should clear only when ec_wake_gpe is valid. Fixed it.",
+      "parentUuid": "4b7aab69_fde0f8b8",
+      "revId": "501bce7c61ce27e6ff26258eb3ae012fe4d23333",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4b7aab69_3ddb5004",
         "filename": "drivers/platform/chrome/cros_ec_lpc.c",
         "patchSetId": 5
@@ -115,6 +223,30 @@
       "writtenOn": "2016-11-11T15:13:48Z",
       "side": 1,
       "message": "errant tab. other fields aren\u0027t using tabs.",
+      "range": {
+        "startLine": 394,
+        "startChar": 5,
+        "endLine": 394,
+        "endChar": 6
+      },
+      "revId": "501bce7c61ce27e6ff26258eb3ae012fe4d23333",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ab3967ba_aca3ab3b",
+        "filename": "drivers/platform/chrome/cros_ec_lpc.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 394,
+      "author": {
+        "id": 1123350
+      },
+      "writtenOn": "2016-11-14T12:07:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4b7aab69_3ddb5004",
       "range": {
         "startLine": 394,
         "startChar": 5,
