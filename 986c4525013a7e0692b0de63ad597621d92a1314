@@ -96,6 +96,30 @@
     },
     {
       "key": {
+        "uuid": "1042a47e_37f948d0",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1111839
+      },
+      "writtenOn": "2016-11-15T02:37:41Z",
+      "side": 1,
+      "message": "We can have a follow-up on this.:)",
+      "parentUuid": "ab3967ba_4c314f4c",
+      "range": {
+        "startLine": 12,
+        "startChar": 2,
+        "endLine": 13,
+        "endChar": 17
+      },
+      "revId": "986c4525013a7e0692b0de63ad597621d92a1314",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "eb799f3f_3f34ef0a",
         "filename": "/COMMIT_MSG",
         "patchSetId": 1
@@ -319,6 +343,30 @@
       "side": 1,
       "message": "Yes, this is the simplest way to do the job. And it is also easier to maintain since it utilizes current mechanism of updating advertising parameters and data.\n\nThe drawback is that if the existing interval/duration is very large (up to 10.240 seconds), the user will be aware of the lag. \n\nIn our use cases, the default is 1.28 seconds, and will be set to around 200 ms or even shorter for kiosk mode. In that way, users will not be aware of the lag.\n\nHence, I think simpleness and correctness is more important at this time.",
       "parentUuid": "eb799f3f_3a963d31",
+      "range": {
+        "startLine": 4156,
+        "startChar": 3,
+        "endLine": 4156,
+        "endChar": 39
+      },
+      "revId": "986c4525013a7e0692b0de63ad597621d92a1314",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1042a47e_17b40c19",
+        "filename": "net/bluetooth/mgmt.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 4156,
+      "author": {
+        "id": 1111839
+      },
+      "writtenOn": "2016-11-15T02:37:41Z",
+      "side": 1,
+      "message": "Thanks for the info.",
+      "parentUuid": "ab3967ba_ec684337",
       "range": {
         "startLine": 4156,
         "startChar": 3,
