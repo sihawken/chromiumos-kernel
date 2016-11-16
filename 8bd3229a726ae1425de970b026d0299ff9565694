@@ -22,6 +22,24 @@
       "revId": "8bd3229a726ae1425de970b026d0299ff9565694",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1042a47e_3ecbca35",
+        "filename": "net/core/skbuff.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 427,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2016-11-16T19:49:53Z",
+      "side": 1,
+      "message": "We use it in \"if\" below. I think that was the point of making IS_ENABLED work in both preprocessor and conditional statements, so that there are no \"unused\" warnings.",
+      "parentUuid": "1042a47e_63b49b1a",
+      "revId": "8bd3229a726ae1425de970b026d0299ff9565694",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
