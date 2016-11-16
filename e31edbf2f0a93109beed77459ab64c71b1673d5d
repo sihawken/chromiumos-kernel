@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1042a47e_7fc5594d",
+        "filename": "net/core/skbuff.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 431,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2016-11-16T00:59:52Z",
+      "side": 1,
+      "message": "Instead of ifdef just do:\n\nif (!IS_ENABLED(CONFIG_NETDEV_ALLOC_SKB_FROM_SLAB) \u0026\u0026\\\n    fragsz \u003c\u003d PAGE_SIZE \u0026\u0026 !(gfp_mask \u0026 (__GFP_WAIT | GFP_DMA))) {\n        ...\n} else {",
+      "revId": "e31edbf2f0a93109beed77459ab64c71b1673d5d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
