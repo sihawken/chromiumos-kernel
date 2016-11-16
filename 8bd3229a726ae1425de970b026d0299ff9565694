@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1042a47e_63b49b1a",
+        "filename": "net/core/skbuff.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 427,
+      "author": {
+        "id": 1122584
+      },
+      "writtenOn": "2016-11-16T19:40:50Z",
+      "side": 1,
+      "message": "Some compilers (or additional flags) could throw a warning if fragsz is set but not used.",
+      "range": {
+        "startLine": 426,
+        "startChar": 1,
+        "endLine": 427,
+        "endChar": 56
+      },
+      "revId": "8bd3229a726ae1425de970b026d0299ff9565694",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
