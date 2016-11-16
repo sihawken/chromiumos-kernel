@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1042a47e_2adb7f0c",
+        "filename": "arch/arm64/boot/dts/rockchip/rk3399-gru.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 833,
+      "author": {
+        "id": 1001880
+      },
+      "writtenOn": "2016-11-16T22:52:19Z",
+      "side": 1,
+      "message": "nit: Add _ns to the end of the names and get rid of the comment.",
+      "revId": "95266793157689e72b4577394208d0091518f130",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
