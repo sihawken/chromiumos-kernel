@@ -16,6 +16,57 @@
       "revId": "95266793157689e72b4577394208d0091518f130",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1042a47e_504e7edf",
+        "filename": "drivers/devfreq/rk3399_dmc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1001880
+      },
+      "writtenOn": "2016-11-17T00:08:02Z",
+      "side": 1,
+      "message": "nit: Use NSEC_PER_USEC",
+      "revId": "95266793157689e72b4577394208d0091518f130",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1042a47e_b02d4207",
+        "filename": "drivers/devfreq/rk3399_dmc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1001880
+      },
+      "writtenOn": "2016-11-17T00:08:02Z",
+      "side": 1,
+      "message": "This is DIV_ROUND_UP. Use that instead.",
+      "revId": "95266793157689e72b4577394208d0091518f130",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1042a47e_55395092",
+        "filename": "drivers/devfreq/rk3399_dmc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1001880
+      },
+      "writtenOn": "2016-11-17T00:08:02Z",
+      "side": 1,
+      "message": "nit: I would also use USEC_PER_SEC instead of 1000 / 1000.",
+      "revId": "95266793157689e72b4577394208d0091518f130",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
