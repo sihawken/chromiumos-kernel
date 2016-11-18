@@ -364,6 +364,12 @@ static int cdn_dp_get_sink_capability(struct cdn_dp_device *dp,
 		if (!extcon_get_state(port->extcon, EXTCON_DISP_DP))
 			return -ENODEV;
 
+		ret = cdn_dp_dpcd_write(dp, DP_SET_POWER, DP_SET_POWER_D0);
+		if (ret) {
+			DRM_DEV_ERROR(dp->dev, "Failed to wakeup: %d\n", ret);
+			return ret;
+		}
+
 		if (cdn_dp_get_sink_count(dp, sink_count)) {
 			usleep_range(5000, 10000);
 			continue;
