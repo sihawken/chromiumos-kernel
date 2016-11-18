@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b0355864_16fb0c5a",
+        "filename": "drivers/input/touchscreen/atmel_mxt_ts.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 3326,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2016-11-18T23:07:27Z",
+      "side": 1,
+      "message": "My issue here is that we skipping not only the enable bit, but restoring the rest of control bits in T100. It would be better if we did update T100, but did it while the controller is in deep sleep.",
+      "revId": "2f9ade2c2e941fd030b9ef5ba95cd34b0a12aa4c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b0355864_760a988d",
+        "filename": "drivers/input/touchscreen/atmel_mxt_ts.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 3802,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2016-11-18T23:07:27Z",
+      "side": 1,
+      "message": "It sounds Atmel recommends not to touch T100 enable bit on all devices without T15, not only on Celes, so please rmeove this DMI check.",
+      "range": {
+        "startLine": 3798,
+        "startChar": 0,
+        "endLine": 3802,
+        "endChar": 0
+      },
+      "revId": "2f9ade2c2e941fd030b9ef5ba95cd34b0a12aa4c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
