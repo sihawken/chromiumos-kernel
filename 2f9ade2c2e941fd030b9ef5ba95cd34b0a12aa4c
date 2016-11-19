@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "b0355864_e9f246e9",
+        "filename": "drivers/input/touchscreen/atmel_mxt_ts.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 3326,
+      "author": {
+        "id": 1000439
+      },
+      "writtenOn": "2016-11-19T06:15:20Z",
+      "side": 1,
+      "message": "Okay, I got it. Here is T100 report enabled command. So, I think it is not harm.",
+      "parentUuid": "b0355864_16fb0c5a",
+      "revId": "2f9ade2c2e941fd030b9ef5ba95cd34b0a12aa4c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b0355864_760a988d",
         "filename": "drivers/input/touchscreen/atmel_mxt_ts.c",
         "patchSetId": 1
@@ -30,6 +48,30 @@
       "writtenOn": "2016-11-18T23:07:27Z",
       "side": 1,
       "message": "It sounds Atmel recommends not to touch T100 enable bit on all devices without T15, not only on Celes, so please rmeove this DMI check.",
+      "range": {
+        "startLine": 3798,
+        "startChar": 0,
+        "endLine": 3802,
+        "endChar": 0
+      },
+      "revId": "2f9ade2c2e941fd030b9ef5ba95cd34b0a12aa4c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b0355864_89e85af8",
+        "filename": "drivers/input/touchscreen/atmel_mxt_ts.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 3802,
+      "author": {
+        "id": 1000439
+      },
+      "writtenOn": "2016-11-19T06:15:20Z",
+      "side": 1,
+      "message": "I agree. We don\u0027t need to control T100 report enable/disable. But I just add function to check if T15 is enabled or not.\nIf T15 is eanbled, I think we need to enable/disable T100 report in operational mode.",
+      "parentUuid": "b0355864_760a988d",
       "range": {
         "startLine": 3798,
         "startChar": 0,
