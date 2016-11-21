@@ -2290,7 +2290,7 @@ static int __init clk_debug_init(void)
 
 	return 0;
 }
-late_initcall(clk_debug_init);
+subsys_initcall(clk_debug_init);
 #else
 static inline int clk_debug_register(struct clk_core *core) { return 0; }
 static inline void clk_debug_reparent(struct clk_core *core,
