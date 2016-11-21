@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b0355864_2e626c52",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_vop.c",
+        "patchSetId": 15
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2016-11-21T19:11:13Z",
+      "side": 1,
+      "message": "s/is_standby/in_standby or standby",
+      "range": {
+        "startLine": 107,
+        "startChar": 6,
+        "endLine": 107,
+        "endChar": 16
+      },
+      "revId": "cfb37cb327971cb8f35375cd74a5de298aec5fb9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b0355864_4e325050",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_vop.c",
+        "patchSetId": 15
+      },
+      "lineNbr": 1164,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2016-11-21T19:11:13Z",
+      "side": 1,
+      "message": "All of the instances of VOP_CTRL_SET(vop, standby, X) should call rockchip_drm_vop_set_standby now that we have it.",
+      "range": {
+        "startLine": 1164,
+        "startChar": 1,
+        "endLine": 1164,
+        "endChar": 31
+      },
+      "revId": "cfb37cb327971cb8f35375cd74a5de298aec5fb9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b0355864_eef48466",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_vop.c",
+        "patchSetId": 15
+      },
+      "lineNbr": 1669,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2016-11-21T19:11:13Z",
+      "side": 1,
+      "message": "enabled is not a good name for this. bool standby would be better.",
+      "range": {
+        "startLine": 1669,
+        "startChar": 62,
+        "endLine": 1669,
+        "endChar": 69
+      },
+      "revId": "cfb37cb327971cb8f35375cd74a5de298aec5fb9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
