@@ -96,6 +96,30 @@
     },
     {
       "key": {
+        "uuid": "b0355864_17cf756e",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_vop.c",
+        "patchSetId": 15
+      },
+      "lineNbr": 1164,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2016-11-22T15:36:15Z",
+      "side": 1,
+      "message": "Why are only some of them under spinlock and not others? Doesn\u0027t that defeat the purpose of using a lock in the first place?",
+      "parentUuid": "50409cd3_1f67a3fd",
+      "range": {
+        "startLine": 1164,
+        "startChar": 1,
+        "endLine": 1164,
+        "endChar": 31
+      },
+      "revId": "cfb37cb327971cb8f35375cd74a5de298aec5fb9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b0355864_eef48466",
         "filename": "drivers/gpu/drm/rockchip/rockchip_drm_vop.c",
         "patchSetId": 15
