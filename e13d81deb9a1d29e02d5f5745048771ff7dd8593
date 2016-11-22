@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b0355864_d7deedc8",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2016-11-22T08:25:38Z",
+      "side": 1,
+      "message": "Dmitry is correct: gale (dakota chipset) uses chromeos-3.18 + wireless42 stack.",
+      "revId": "e13d81deb9a1d29e02d5f5745048771ff7dd8593",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
