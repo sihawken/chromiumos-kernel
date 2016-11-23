@@ -1214,6 +1214,19 @@ static int rockchip_pcie_wait_l2(struct rockchip_pcie *rockchip)
 	u32 value;
 	int err;
 
+	value = rockchip_pcie_read(rockchip, PCIE_CLIENT_DEBUG_OUT_0);
+	if ((value & PCIE_CLIENT_DEBUG_LTSSM_MASK) !=
+	     PCIE_CLIENT_DEBUG_LTSSM_L1) {
+		dev_info(rockchip->dev, "PCIe link not in L1\n");
+
+		/*
+		 * Some EP doesn't like to enter L2 when it cannot make to
+		 * L1(for example mrvl 8997), so just return error here to
+		 * avoid that.
+		 */
+		return -ENOTSUPP;
+	}
+
 	/* send PME_TURN_OFF message */
 	writel(0x0, rockchip->msg_region + PCIE_RC_SEND_PME_OFF);
 
