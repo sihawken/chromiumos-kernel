@@ -16,6 +16,24 @@
       "revId": "51ac9182324eaa8d09a834d59d01f3987e63c137",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7083e087_a0701afd",
+        "filename": "drivers/devfreq/rk3399_dmc.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1001880
+      },
+      "writtenOn": "2016-11-23T06:10:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7083e087_a0c9fa14",
+      "revId": "51ac9182324eaa8d09a834d59d01f3987e63c137",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
