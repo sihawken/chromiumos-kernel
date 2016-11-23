@@ -120,6 +120,30 @@
     },
     {
       "key": {
+        "uuid": "f013500f_b4916036",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_vop.c",
+        "patchSetId": 15
+      },
+      "lineNbr": 1164,
+      "author": {
+        "id": 1142890
+      },
+      "writtenOn": "2016-11-23T00:58:38Z",
+      "side": 1,
+      "message": "All right, all of them can be replaced, I will done it.\nI originally thought vop would do something others in spin_lock area since I ignored spin_unlock run after VOP_CTRL_SET.",
+      "parentUuid": "b0355864_17cf756e",
+      "range": {
+        "startLine": 1164,
+        "startChar": 1,
+        "endLine": 1164,
+        "endChar": 31
+      },
+      "revId": "cfb37cb327971cb8f35375cd74a5de298aec5fb9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b0355864_eef48466",
         "filename": "drivers/gpu/drm/rockchip/rockchip_drm_vop.c",
         "patchSetId": 15
