@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "ed1b7768_b42be0ef",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_vop.c",
+        "patchSetId": 17
+      },
+      "lineNbr": 1722,
+      "author": {
+        "id": 1142890
+      },
+      "writtenOn": "2016-11-24T01:44:04Z",
+      "side": 1,
+      "message": "rockchip_drm_vop_set_standby() would be called by analogix_dp_psr_set() without vop_lock.\nSo WARN_ON should not be added here.",
+      "parentUuid": "d01acc56_63b462b1",
+      "revId": "09a99b0a97341aedd87aa185651bd9156e4fe009",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d01acc56_43b766b6",
         "filename": "drivers/gpu/drm/rockchip/rockchip_drm_vop.c",
         "patchSetId": 17
@@ -30,6 +48,30 @@
       "writtenOn": "2016-11-23T18:46:07Z",
       "side": 1,
       "message": "If you add || vop-\u003ein_standby \u003d\u003d standby here, you can remove the check on line 609 and avoid setting this bit unnecessarily",
+      "range": {
+        "startLine": 1723,
+        "startChar": 30,
+        "endLine": 1723,
+        "endChar": 31
+      },
+      "revId": "09a99b0a97341aedd87aa185651bd9156e4fe009",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ed1b7768_d41e5cd7",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_vop.c",
+        "patchSetId": 17
+      },
+      "lineNbr": 1723,
+      "author": {
+        "id": 1142890
+      },
+      "writtenOn": "2016-11-24T01:44:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d01acc56_43b766b6",
       "range": {
         "startLine": 1723,
         "startChar": 30,
