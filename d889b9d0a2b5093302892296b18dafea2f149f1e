@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4d0d632b_392ea2bc",
+        "filename": "drivers/input/touchscreen/atmel_mxt_ts.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 3410,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2016-11-28T19:48:33Z",
+      "side": 1,
+      "message": "I do not believe that this what Atmel meant. They said that if we have T15 that it is allowed to disable T100, but we do not have to.\n\nAnyway, it seems that the driver code has divered between 3.14 and 3.18 (and 4.4) and we need to reconcile it. I\u0027ll bring it forward and take care of T100 handling as well.",
+      "revId": "d889b9d0a2b5093302892296b18dafea2f149f1e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
