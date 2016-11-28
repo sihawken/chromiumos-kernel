@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "d01acc56_1723e41b",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_vop.c",
+        "patchSetId": 17
+      },
+      "lineNbr": 1722,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2016-11-28T21:37:16Z",
+      "side": 1,
+      "message": "Shouldn\u0027t we always hold vop_lock when calling this function? If not, in_standby might be incorrect.",
+      "parentUuid": "ed1b7768_b42be0ef",
+      "revId": "09a99b0a97341aedd87aa185651bd9156e4fe009",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d01acc56_43b766b6",
         "filename": "drivers/gpu/drm/rockchip/rockchip_drm_vop.c",
         "patchSetId": 17
