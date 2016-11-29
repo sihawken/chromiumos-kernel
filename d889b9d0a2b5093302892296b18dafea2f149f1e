@@ -16,6 +16,24 @@
       "revId": "d889b9d0a2b5093302892296b18dafea2f149f1e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d01acc56_32b70e21",
+        "filename": "drivers/input/touchscreen/atmel_mxt_ts.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 3410,
+      "author": {
+        "id": 1000439
+      },
+      "writtenOn": "2016-11-29T01:18:45Z",
+      "side": 1,
+      "message": "From https://chromium-review.googlesource.com/#/c/414933/,\nI think it is okay. We don\u0027t want to turn off T100 report at any case. And we don\u0027t have application to use T15 config.",
+      "parentUuid": "4d0d632b_392ea2bc",
+      "revId": "d889b9d0a2b5093302892296b18dafea2f149f1e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
