@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d01acc56_dbdfa9f7",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2016-11-30T00:29:56Z",
+      "side": 1,
+      "message": "CHROMIUM: net: wireless: Remove unused wireless-3.8 stack",
+      "revId": "f8a88801d8f6d58dc9aca44d686ddc3a8a92ae88",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
