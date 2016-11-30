@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d01acc56_541c6351",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2016-11-30T19:39:17Z",
+      "side": 1,
+      "message": "Would be nice if you used the same Change-Id on all 4 CLs so gerrit would group them together.",
+      "revId": "8e04bf19bb8f2de1ad6947a3e0d597d45f225d7d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
