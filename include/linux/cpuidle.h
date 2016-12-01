@@ -106,6 +106,7 @@ static inline int cpuidle_get_last_residency(struct cpuidle_device *dev)
  * CPUIDLE DRIVER INTERFACE *
  ****************************/
 
+extern long freeze_ms;
 struct cpuidle_driver {
 	const char		*name;
 	struct module 		*owner;

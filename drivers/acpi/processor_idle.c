@@ -59,10 +59,16 @@ module_param(bm_check_disable, uint, 0000);
 static unsigned int latency_factor __read_mostly = 2;
 module_param(latency_factor, uint, 0644);
 
+static DEFINE_SPINLOCK(freeze_check_lock);
+static unsigned int freeze_num_cpus;
+static bool freeze_check_inprogress;
+static bool freeze_timer_event_expired;
+static struct timer_list freeze_timer;
 static DEFINE_PER_CPU(struct cpuidle_device *, acpi_cpuidle_device);
 
 static DEFINE_PER_CPU(struct acpi_processor_cx * [CPUIDLE_STATE_MAX],
 								acpi_cstate);
+static int (*freeze_residency_counter)(u64 *);
 
 static int disabled_by_idle_boot_param(void)
 {
@@ -846,6 +852,58 @@ static int acpi_idle_enter_freeze(struct cpuidle_device *dev,
 	return 0;
 }
 
+static void freeze_timer_callback(unsigned long data)
+{
+	freeze_timer_event_expired = true;
+}
+
+static int acpi_idle_enter_timed_freeze(struct cpuidle_device *dev,
+					struct cpuidle_driver *drv,
+					int index) {
+	bool check_on_this_cpu = false;
+	unsigned long flags;
+	int ret = 0;
+	u64 freeze_saved_count, freeze_new_count;
+
+	if (!freeze_residency_counter)
+		return acpi_idle_enter_freeze(dev, drv, index);
+
+	spin_lock_irqsave(&freeze_check_lock, flags);
+	if (freeze_ms &&
+	    ++freeze_num_cpus == num_online_cpus() &&
+	    !freeze_check_inprogress) {
+		check_on_this_cpu = true;
+		freeze_check_inprogress = true;
+	}
+	spin_unlock_irqrestore(&freeze_check_lock, flags);
+	if (!check_on_this_cpu ||
+	    freeze_residency_counter(&freeze_saved_count))
+		goto freeze_no_check;
+	init_timer(&freeze_timer);
+	freeze_timer.expires = jiffies + msecs_to_jiffies(freeze_ms);
+	freeze_timer.function = freeze_timer_callback;
+	add_timer(&freeze_timer);
+	ret = acpi_idle_enter_freeze(dev, drv, index);
+	if (ret)
+		goto out;
+	if (freeze_timer_event_expired &&
+	    !freeze_residency_counter(&freeze_new_count)) {
+		if (freeze_new_count == freeze_saved_count)
+			ret = -EIO;
+	}
+	del_timer(&freeze_timer);
+
+freeze_no_check:
+	ret = acpi_idle_enter_freeze(dev, drv, index);
+out:
+	spin_lock_irqsave(&freeze_check_lock, flags);
+	freeze_num_cpus--;
+	if (check_on_this_cpu)
+		freeze_check_inprogress = false;
+	spin_unlock_irqrestore(&freeze_check_lock, flags);
+	return ret;
+}
+
 struct cpuidle_driver acpi_idle_driver = {
 	.name =		"acpi_idle",
 	.owner =	THIS_MODULE,
@@ -952,7 +1010,7 @@ static int acpi_processor_setup_cpuidle_states(struct acpi_processor *pr)
 		 * to it altogether.
 		 */
 		if (cx->type != ACPI_STATE_C1 && !acpi_idle_fallback_to_c1(pr))
-			state->enter_freeze = acpi_idle_enter_freeze;
+			state->enter_freeze = acpi_idle_enter_timed_freeze;
 
 		count++;
 		if (count == CPUIDLE_STATE_MAX)
@@ -1054,6 +1112,11 @@ int acpi_processor_cst_has_changed(struct acpi_processor *pr)
 }
 
 static int acpi_processor_registered;
+
+void register_freeze_residency_counter(int (*residency_counter)(u64 *))
+{
+	freeze_residency_counter = residency_counter;
+}
 
 int acpi_processor_power_init(struct acpi_processor *pr)
 {

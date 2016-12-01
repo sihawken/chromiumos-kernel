@@ -115,12 +115,30 @@ static ssize_t store_current_governor(struct device *dev,
 		return count;
 }
 
+static ssize_t show_freeze_ms(struct device *dev,
+		struct device_attribute *attr, char *buf)
+{
+	return sprintf(buf, "%ld\n", freeze_ms);
+}
+
+static ssize_t store_freeze_ms(struct device *dev,
+		struct device_attribute *attr, const char *buf, size_t count)
+{
+
+	if (kstrtol(buf, 10, &freeze_ms) != 0 || freeze_ms != (int)freeze_ms)
+		return -EINVAL;
+
+	return count;
+}
+
 static DEVICE_ATTR(current_driver, 0444, show_current_driver, NULL);
 static DEVICE_ATTR(current_governor_ro, 0444, show_current_governor, NULL);
+static DEVICE_ATTR(freeze_ms, 0644, show_freeze_ms, store_freeze_ms);
 
 static struct attribute *cpuidle_default_attrs[] = {
 	&dev_attr_current_driver.attr,
 	&dev_attr_current_governor_ro.attr,
+	&dev_attr_freeze_ms.attr,
 	NULL
 };
 
@@ -132,6 +150,7 @@ static struct attribute *cpuidle_switch_attrs[] = {
 	&dev_attr_available_governors.attr,
 	&dev_attr_current_driver.attr,
 	&dev_attr_current_governor.attr,
+	&dev_attr_freeze_ms.attr,
 	NULL
 };
 
