@@ -35,6 +35,7 @@ static int enabled_devices;
 static int off __read_mostly;
 static int initialized __read_mostly;
 static int cpuidle_freeze_error;
+long freeze_ms;
 
 int cpuidle_disabled(void)
 {
