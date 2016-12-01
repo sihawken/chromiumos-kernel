@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "cd60731e_f26241eb",
+        "filename": "chromeos/config/x86_64/common.config",
+        "patchSetId": 1
+      },
+      "lineNbr": 794,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2016-12-01T22:49:14Z",
+      "side": 1,
+      "message": "We still need this one, though?",
+      "range": {
+        "startLine": 794,
+        "startChar": 0,
+        "endLine": 794,
+        "endChar": 18
+      },
+      "revId": "e2b749587a732e0b7cbc42e6faee9cc3a60b34b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
