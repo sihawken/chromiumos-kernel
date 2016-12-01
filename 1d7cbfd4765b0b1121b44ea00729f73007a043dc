@@ -1,0 +1,165 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "cd60731e_ffd5eaa2",
+        "filename": "arch/arm64/boot/dts/rockchip/rk3399-gru-kevin.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 225,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2016-12-01T21:36:45Z",
+      "side": 0,
+      "message": "I figured for all these, we\u0027re not likely to be remeasuring.",
+      "range": {
+        "startLine": 225,
+        "startChar": 47,
+        "endLine": 225,
+        "endChar": 60
+      },
+      "revId": "1d7cbfd4765b0b1121b44ea00729f73007a043dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "cd60731e_bf89b2b6",
+        "filename": "arch/arm64/boot/dts/rockchip/rk3399-gru.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 476,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2016-12-01T21:36:45Z",
+      "side": 0,
+      "message": "Above regulator_ena_gpio_request():\n\n\"Same GPIO pin can be shared among regulators\"",
+      "range": {
+        "startLine": 475,
+        "startChar": 5,
+        "endLine": 476,
+        "endChar": 32
+      },
+      "revId": "1d7cbfd4765b0b1121b44ea00729f73007a043dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "cd60731e_ff832a92",
+        "filename": "arch/arm64/boot/dts/rockchip/rk3399-gru.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 649,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2016-12-01T21:36:45Z",
+      "side": 0,
+      "message": "I\u0027m told we never did the resistor changes to make this happen.",
+      "range": {
+        "startLine": 648,
+        "startChar": 1,
+        "endLine": 649,
+        "endChar": 30
+      },
+      "revId": "1d7cbfd4765b0b1121b44ea00729f73007a043dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "cd60731e_9f503650",
+        "filename": "arch/arm64/boot/dts/rockchip/rk3399-gru.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 709,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2016-12-01T21:36:45Z",
+      "side": 0,
+      "message": "Already done. obsolete.",
+      "range": {
+        "startLine": 709,
+        "startChar": 1,
+        "endLine": 709,
+        "endChar": 29
+      },
+      "revId": "1d7cbfd4765b0b1121b44ea00729f73007a043dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "cd60731e_7f555a3d",
+        "filename": "arch/arm64/boot/dts/rockchip/rk3399-gru.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 724,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2016-12-01T21:36:45Z",
+      "side": 0,
+      "message": "Must be? Any reason to think this would be wrong?",
+      "range": {
+        "startLine": 724,
+        "startChar": 2,
+        "endLine": 724,
+        "endChar": 60
+      },
+      "revId": "1d7cbfd4765b0b1121b44ea00729f73007a043dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "cd60731e_bf56d246",
+        "filename": "arch/arm64/boot/dts/rockchip/rk3399-gru.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 728,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2016-12-01T21:36:45Z",
+      "side": 0,
+      "message": "I have no idea about this one. Stephen?",
+      "range": {
+        "startLine": 728,
+        "startChar": 0,
+        "endLine": 728,
+        "endChar": 65
+      },
+      "revId": "1d7cbfd4765b0b1121b44ea00729f73007a043dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "cd60731e_bf3ff2e6",
+        "filename": "arch/arm64/boot/dts/rockchip/rk3399-gru.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 1137,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2016-12-01T21:36:45Z",
+      "side": 0,
+      "message": "Must be correct, right? Stephen?\n\nI double checked the schematic; no external pull.",
+      "range": {
+        "startLine": 1137,
+        "startChar": 2,
+        "endLine": 1137,
+        "endChar": 60
+      },
+      "revId": "1d7cbfd4765b0b1121b44ea00729f73007a043dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

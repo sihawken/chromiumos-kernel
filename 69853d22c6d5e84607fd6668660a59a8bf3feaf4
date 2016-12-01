@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "cd60731e_1f642628",
+        "filename": "arch/arm64/boot/dts/rockchip/rk3399-gru.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 856,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2016-12-01T21:36:45Z",
+      "side": 1,
+      "message": "Not critical, AIUI, though it would be nice...\n\nI thought I had problems last time I turned this up though.",
+      "range": {
+        "startLine": 856,
+        "startChar": 2,
+        "endLine": 856,
+        "endChar": 37
+      },
+      "revId": "69853d22c6d5e84607fd6668660a59a8bf3feaf4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
