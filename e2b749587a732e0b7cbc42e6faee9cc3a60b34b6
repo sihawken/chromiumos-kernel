@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "cd60731e_32c3199c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2016-12-01T22:52:53Z",
+      "side": 1,
+      "message": "Meant to say \"amd64-generic\" here.",
+      "revId": "e2b749587a732e0b7cbc42e6faee9cc3a60b34b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "cd60731e_f26241eb",
         "filename": "chromeos/config/x86_64/common.config",
         "patchSetId": 1
@@ -19,6 +36,24 @@
         "endLine": 794,
         "endChar": 18
       },
+      "revId": "e2b749587a732e0b7cbc42e6faee9cc3a60b34b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "cd60731e_52be9509",
+        "filename": "chromeos/config/x86_64/common.config",
+        "patchSetId": 1
+      },
+      "lineNbr": 794,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2016-12-01T22:52:53Z",
+      "side": 1,
+      "message": "Well, it should be small and make touchpad/mouse useful on generic x86 boxes (or under QEMU/VMware). It gives bare PS/2 and Intellimouse PS/2 protocol support, so I left it in.",
+      "parentUuid": "cd60731e_f26241eb",
       "revId": "e2b749587a732e0b7cbc42e6faee9cc3a60b34b6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
