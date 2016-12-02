@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "cd60731e_259e303e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2016-12-02T16:50:46Z",
+      "side": 1,
+      "message": "From what I can tell akpm just has a directory of patches that sit there.  In linuxnext it looks like Stephen Rothwell has some sort of script that pulls the akpm directory each day and applies them, so in linuxnext this commit looked like:\n\n commit 4284cb9a20e1f1c75f7b173b3f8ba6fea781cf77\n Author:     Minchan Kim \u003cminchan@kernel.org\u003e\n AuthorDate: Thu Nov 24 08:03:20 2016 +1100\n Commit:     Stephen Rothwell \u003csfr@canb.auug.org.au\u003e\n CommitDate: Thu Nov 24 08:03:20 2016 +1100\n\nThat\u0027s why I put \"akpm via linuxnext\".  I debated a bit about exactly how to tag these and I decided that the git hash still had some value, even though it wasn\u0027t really a stable githash.\n\nIf you look in linuxnext this appears to be the only non-git \"type\" that feeds into linuxnext.  It is of type \"mmotm\".",
+      "parentUuid": "cd60731e_c681474f",
+      "range": {
+        "startLine": 165,
+        "startChar": 13,
+        "endLine": 165,
+        "endChar": 53
+      },
+      "revId": "8a4f7d8e17823443463b329057c7a13ab8f62d76",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "cd60731e_552f9fba",
         "filename": "mm/page_alloc.c",
         "patchSetId": 1
