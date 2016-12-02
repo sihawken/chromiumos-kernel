@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "cd60731e_c681474f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2016-12-02T04:14:53Z",
+      "side": 1,
+      "message": "He does; patches are added and removed all the time. Which is good, since mm patches are often not baked well and would otherwise result in lots of bisect failures.",
+      "parentUuid": "cd60731e_2b1e0427",
+      "range": {
+        "startLine": 165,
+        "startChar": 13,
+        "endLine": 165,
+        "endChar": 53
+      },
+      "revId": "8a4f7d8e17823443463b329057c7a13ab8f62d76",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "cd60731e_552f9fba",
         "filename": "mm/page_alloc.c",
         "patchSetId": 1
