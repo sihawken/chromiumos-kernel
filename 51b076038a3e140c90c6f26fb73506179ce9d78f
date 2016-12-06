@@ -16,6 +16,24 @@
       "revId": "51b076038a3e140c90c6f26fb73506179ce9d78f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ed27f748_483a4ff7",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2016-12-06T22:26:35Z",
+      "side": 1,
+      "message": "Yes, plus TEST\u003d....\nThis is already fixed in my latest version. I just wanted to reduce the noise and declined to resubmit immediately :-)",
+      "parentUuid": "ed27f748_a8abe323",
+      "revId": "51b076038a3e140c90c6f26fb73506179ce9d78f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
