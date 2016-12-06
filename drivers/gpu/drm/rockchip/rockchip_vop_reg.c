@@ -310,6 +310,7 @@ static const struct vop_ctrl rk3399_ctrl_data = {
 	.line_flag_num[0] = VOP_REG(RK3399_LINE_FLAG, 0xffff, 0),
 	.line_flag_num[1] = VOP_REG(RK3399_LINE_FLAG, 0xffff, 16),
 	.cfg_done = VOP_REG_MASK(RK3399_REG_CFG_DONE, 0x1, 0),
+	.dma_en = VOP_REG(RK3399_SYS_CTRL, 0X01, 21),
 };
 
 static const int rk3399_vop_intrs[] = {

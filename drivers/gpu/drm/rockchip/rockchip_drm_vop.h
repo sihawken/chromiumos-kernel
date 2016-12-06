@@ -60,6 +60,7 @@ struct vop_ctrl {
 	struct vop_reg edp_pin_pol;
 	struct vop_reg mipi_pin_pol;
 	struct vop_reg dp_pin_pol;
+	struct vop_reg dma_en;
 
 	struct vop_reg htotal_pw;
 	struct vop_reg hact_st_end;

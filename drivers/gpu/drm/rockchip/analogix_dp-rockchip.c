@@ -38,6 +38,8 @@
 #define PSR_WAIT_LINE_FLAG_TIMEOUT_MS	100
 
 #define to_dp(nm)	container_of(nm, struct rockchip_dp_device, nm)
+static u8 debug_flag;
+static u8 debug_tmp;
 
 /**
  * struct rockchip_dp_chip_data - splite the grf setting of kind of chips
@@ -68,6 +70,32 @@ struct rockchip_dp_device {
 	struct analogix_dp_plat_data plat_data;
 };
 
+extern void vop_disable_win(struct drm_crtc * crtc, bool enabled);
+
+static void rockchip_drm_psr_vop_set(struct drm_crtc *crtc, u8 set, bool status)
+{
+	switch (set) {
+	case 0x00:
+		rockchip_drm_vop_set_standby(crtc, status);
+		break;
+	case 0x01:
+		rockchip_drm_vop_stop_dma(crtc, status);
+		break;
+	case 0x02:
+		vop_disable_win(crtc, !status);
+		break;
+	case 0x03:
+		if (status) {
+			vop_disable_win(crtc, !status);
+			rockchip_drm_vop_stop_dma(crtc, status);
+		} else {
+			rockchip_drm_vop_stop_dma(crtc, status);
+			vop_disable_win(crtc, !status);
+		}
+		break;
+	}
+}
+
 static void analogix_dp_psr_set(struct drm_encoder *encoder, bool enabled)
 {
 	struct rockchip_dp_device *dp = to_dp(encoder);
@@ -96,9 +124,14 @@ static void analogix_dp_psr_set(struct drm_encoder *encoder, bool enabled)
 			dev_err(dp->dev, "failed to enable psr %d\n", ret);
 			return;
 		}
-		rockchip_drm_vop_set_standby(crtc, true);
+		rockchip_drm_psr_vop_set(crtc, debug_flag, true);
+		debug_tmp = debug_flag;
 	} else {
-		rockchip_drm_vop_set_standby(crtc, false);
+		if (debug_flag == debug_tmp) {
+			rockchip_drm_psr_vop_set(crtc, debug_flag, false);
+		} else {
+			rockchip_drm_psr_vop_set(crtc, debug_tmp, false);
+		}
 		ret = analogix_dp_disable_psr(dp->dev);
 		if (ret) {
 			dev_err(dp->dev, "failed to disable psr %d\n", ret);
@@ -342,6 +375,39 @@ static int rockchip_dp_drm_create_encoder(struct rockchip_dp_device *dp)
 	return 0;
 }
 
+static ssize_t psr_debug_store(struct device *dev, struct device_attribute *attr,
+				const char *buf, size_t count)
+{
+	int ret;
+
+	ret = hex2bin(&debug_flag, buf, 1);
+	if (ret) {
+		dev_err(dev, "failed to parse debug_flag\n");
+		return -EINVAL;
+	}
+
+	switch (debug_flag) {
+	case 0x00:
+		dev_info(dev, "vop : set standby in PSR\n");
+		break;
+	case 0x01:
+		dev_info(dev, "vop : set dma stopped in PSR\n");
+		break;
+	case 0x02:
+		dev_info(dev, "vop : set win disable in psr\n");
+		break;
+	case 0x03:
+		dev_info(dev, "vop : set win disable and dma in psr\n");
+		break;
+	case 0x04:
+		dev_info(dev, "vop : do nothing in PSR\n");
+		break;
+	}
+
+	return count;
+}
+static DEVICE_ATTR_WO(psr_debug);
+
 static int rockchip_dp_bind(struct device *dev, struct device *master,
 			    void *data)
 {
@@ -383,6 +449,7 @@ static int rockchip_dp_bind(struct device *dev, struct device *master,
 	dp->plat_data.get_modes = rockchip_dp_get_modes;
 
 	rockchip_drm_psr_register(&dp->encoder, analogix_dp_psr_set);
+	device_create_file(dev, &dev_attr_psr_debug);
 
 	return analogix_dp_bind(dev, dp->drm_dev, &dp->plat_data);
 }
