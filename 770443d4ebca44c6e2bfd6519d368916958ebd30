@@ -116,6 +116,24 @@
       "revId": "770443d4ebca44c6e2bfd6519d368916958ebd30",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ed27f748_e02247c8",
+        "filename": "drivers/input/misc/drv260x.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 702,
+      "author": {
+        "id": 1121995
+      },
+      "writtenOn": "2016-12-07T23:39:22Z",
+      "side": 1,
+      "message": "Sorry, that should have been PRP0001. Please see https://www.kernel.org/doc/Documentation/acpi/enumeration.txt section \"Device Tree namespace link device ID\".\n\nFor example of usage see:\n (cr) ((d5be096...)) dtor@dtor-ws ~/trunk/src/third_party/coreboot $ git grep PRP0001 | more\nsrc/mainboard/pcengines/apu1/acpi/buttons.asl:          Name (_HID, \"PRP0001\")\nsrc/mainboard/pcengines/apu1/acpi/buttons.asl:                  Name (_HID, \"PRP0001\")\nsrc/mainboard/pcengines/apu1/acpi/gpio.asl:             Name (_HID, \"PRP0001\")\nsrc/mainboard/pcengines/apu1/acpi/leds.asl:             Name (_HID, \"PRP0001\")\nsrc/mainboard/pcengines/apu1/acpi/leds.asl:                     Name (_HID, \"PRP0001\")\nsrc/mainboard/pcengines/apu1/acpi/leds.asl:                     Name (_HID, \"PRP0001\")\nsrc/mainboard/pcengines/apu1/acpi/leds.asl:                     Name (_HID, \"PRP0001\")",
+      "parentUuid": "ed27f748_20a7df5b",
+      "revId": "770443d4ebca44c6e2bfd6519d368916958ebd30",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
