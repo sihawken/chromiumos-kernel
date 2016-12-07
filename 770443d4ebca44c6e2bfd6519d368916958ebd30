@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "ed27f748_80b6f38b",
+        "filename": "drivers/input/misc/drv260x.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 1167942
+      },
+      "writtenOn": "2016-12-07T23:27:37Z",
+      "side": 1,
+      "message": "Sure.",
+      "parentUuid": "ed27f748_c55b9d11",
+      "revId": "770443d4ebca44c6e2bfd6519d368916958ebd30",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ed27f748_6534099a",
         "filename": "drivers/input/misc/drv260x.c",
         "patchSetId": 1
@@ -42,6 +60,30 @@
     },
     {
       "key": {
+        "uuid": "ed27f748_00cbc30b",
+        "filename": "drivers/input/misc/drv260x.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 527,
+      "author": {
+        "id": 1167942
+      },
+      "writtenOn": "2016-12-07T23:27:37Z",
+      "side": 1,
+      "message": "Sure.",
+      "parentUuid": "ed27f748_6534099a",
+      "range": {
+        "startLine": 516,
+        "startChar": 0,
+        "endLine": 527,
+        "endChar": 2
+      },
+      "revId": "770443d4ebca44c6e2bfd6519d368916958ebd30",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ed27f748_a50781c9",
         "filename": "drivers/input/misc/drv260x.c",
         "patchSetId": 1
@@ -53,6 +95,24 @@
       "writtenOn": "2016-12-07T23:06:40Z",
       "side": 1,
       "message": "Do we have to use new ACPI ID? Can we do \"PRPR001\" and then rely on device-tree compatible matching?",
+      "revId": "770443d4ebca44c6e2bfd6519d368916958ebd30",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ed27f748_20a7df5b",
+        "filename": "drivers/input/misc/drv260x.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 702,
+      "author": {
+        "id": 1167942
+      },
+      "writtenOn": "2016-12-07T23:27:37Z",
+      "side": 1,
+      "message": "OK, but I don\u0027t really understand how \"PRPR001\" and device-tre compatible matching works. I am doing this according to the firmware update given here : https://code.google.com/p/chrome-os-partner/issues/detail?id\u003d59068.\n\nI am assuming we should change the firmware. Can you hint on how to change the firmware under the bug?",
+      "parentUuid": "ed27f748_a50781c9",
       "revId": "770443d4ebca44c6e2bfd6519d368916958ebd30",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
