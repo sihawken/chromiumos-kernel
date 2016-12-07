@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "ed27f748_14b229e5",
+        "filename": "drivers/gpu/drm/panel/panel-simple.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 570,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2016-12-07T19:29:27Z",
+      "side": 1,
+      "message": "We also need to make sure that this clock rate is achievable via an integral divide of 594 MHz or 800 MHz due to the fact that we want to save VPLL for the external display.\n\nBetween 65.3 and 75 MHz, that gives;\n* 594 / 8.  \u003d 74.25      MHz\n* 594 / 9.  \u003d 66.00      MHz\n* 800 / 11. \u003d 72.7272... MHz\n* 800 / 12. \u003d 66.6666... MHz\n\nThen you\u0027d need to adjust the blanking to fall within the actual bounds of the panel and still make 60 Hz refresh rate.",
+      "parentUuid": "ed27f748_343885e5",
+      "range": {
+        "startLine": 570,
+        "startChar": 10,
+        "endLine": 570,
+        "endChar": 15
+      },
+      "revId": "d46ae09fc830baa2ae688391fb7630b3d6073417",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ed27f748_74859d59",
         "filename": "drivers/gpu/drm/panel/panel-simple.c",
         "patchSetId": 1
