@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ed27f748_343885e5",
+        "filename": "drivers/gpu/drm/panel/panel-simple.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 570,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2016-12-07T19:19:08Z",
+      "side": 1,
+      "message": "FWIW, the datasheet I found says:\n\nMin/Typ/Max \u003d 65.3/72.5/75 MHz\n\nSo would that be .clock \u003d 72500?",
+      "range": {
+        "startLine": 570,
+        "startChar": 10,
+        "endLine": 570,
+        "endChar": 15
+      },
+      "revId": "d46ae09fc830baa2ae688391fb7630b3d6073417",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ed27f748_74859d59",
+        "filename": "drivers/gpu/drm/panel/panel-simple.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 591,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2016-12-07T19:19:08Z",
+      "side": 1,
+      "message": "IIUC, this should be T1 + T3 \u003d 210 ms",
+      "range": {
+        "startLine": 591,
+        "startChar": 3,
+        "endLine": 591,
+        "endChar": 15
+      },
+      "revId": "d46ae09fc830baa2ae688391fb7630b3d6073417",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ed27f748_94fdd9c0",
+        "filename": "drivers/gpu/drm/panel/panel-simple.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 592,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2016-12-07T19:19:08Z",
+      "side": 1,
+      "message": "Do we need to include the \"time before next enable\" here? i.e., T12? That\u0027s what some previous additions did, so it would be:\n\n.unprepare \u003d 10 + 150\n\nAlso, do we need a .enable entry? I think this should be T7, or \u0027.enable \u003d 50\u0027.",
+      "range": {
+        "startLine": 592,
+        "startChar": 3,
+        "endLine": 592,
+        "endChar": 17
+      },
+      "revId": "d46ae09fc830baa2ae688391fb7630b3d6073417",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
