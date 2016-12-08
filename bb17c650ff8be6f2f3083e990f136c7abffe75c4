@@ -2,6 +2,75 @@
   "comments": [
     {
       "key": {
+        "uuid": "ed27f748_6ca15178",
+        "filename": "drivers/bluetooth/btusb.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 310,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2016-12-08T02:32:38Z",
+      "side": 1,
+      "message": "This has the side effect of assigning -\u003eset_bdaddr callback too. Presumably that\u0027s a good thing?",
+      "range": {
+        "startLine": 310,
+        "startChar": 1,
+        "endLine": 310,
+        "endChar": 62
+      },
+      "revId": "bb17c650ff8be6f2f3083e990f136c7abffe75c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ed27f748_e9ff9388",
+        "filename": "drivers/bluetooth/btusb.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 2731,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2016-12-08T02:32:38Z",
+      "side": 1,
+      "message": "Rather than (just) comments, could you do this with macro definitions?",
+      "range": {
+        "startLine": 2731,
+        "startChar": 17,
+        "endLine": 2731,
+        "endChar": 65
+      },
+      "revId": "bb17c650ff8be6f2f3083e990f136c7abffe75c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ed27f748_6914e3f6",
+        "filename": "drivers/bluetooth/btusb.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 2738,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2016-12-08T02:32:38Z",
+      "side": 1,
+      "message": "Is this actually specific only to this one device? Or is this a generic Marvell command set? Perhaps Amit could comment on how they\u0027d want to do this, in the event it\u0027s needed for other chips.\n\nIf you really are going to list specific compatible properties, seems like of_match_device() would be a more extensible approach anyway.",
+      "range": {
+        "startLine": 2738,
+        "startChar": 44,
+        "endLine": 2738,
+        "endChar": 58
+      },
+      "revId": "bb17c650ff8be6f2f3083e990f136c7abffe75c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ed27f748_8c85cdf1",
         "filename": "drivers/bluetooth/btusb.c",
         "patchSetId": 1
@@ -18,6 +87,75 @@
         "startChar": 11,
         "endLine": 2742,
         "endChar": 13
+      },
+      "revId": "bb17c650ff8be6f2f3083e990f136c7abffe75c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ed27f748_89ea9fba",
+        "filename": "drivers/bluetooth/btusb.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 2742,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2016-12-08T02:32:38Z",
+      "side": 1,
+      "message": "I\u0027m a n00b: where\u0027d this come from?",
+      "range": {
+        "startLine": 2742,
+        "startChar": 11,
+        "endLine": 2742,
+        "endChar": 13
+      },
+      "revId": "bb17c650ff8be6f2f3083e990f136c7abffe75c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ed27f748_29ad8b81",
+        "filename": "drivers/bluetooth/btusb.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 2743,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2016-12-08T02:32:38Z",
+      "side": 1,
+      "message": "Print the value of \u0027pin\u0027?",
+      "range": {
+        "startLine": 2743,
+        "startChar": 39,
+        "endLine": 2743,
+        "endChar": 58
+      },
+      "revId": "bb17c650ff8be6f2f3083e990f136c7abffe75c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ed27f748_2c93593f",
+        "filename": "drivers/bluetooth/btusb.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 2760,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2016-12-08T02:32:38Z",
+      "side": 1,
+      "message": "also print value of \u0027ret\u0027?",
+      "range": {
+        "startLine": 2760,
+        "startChar": 39,
+        "endLine": 2760,
+        "endChar": 59
       },
       "revId": "bb17c650ff8be6f2f3083e990f136c7abffe75c4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
