@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ed27f748_50e17fb5",
+        "filename": "drivers/bluetooth/btusb.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 2720,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2016-12-08T20:44:25Z",
+      "side": 1,
+      "message": "This should probably be placed next to the btusb_set_bdaddr_marvell() definition, for logical grouping.",
+      "range": {
+        "startLine": 2720,
+        "startChar": 12,
+        "endLine": 2720,
+        "endChar": 35
+      },
+      "revId": "f4dd30544ca4b379221fd2983c34e6a61a2acc90",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ed27f748_90b637ba",
+        "filename": "drivers/bluetooth/btusb.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 2763,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2016-12-08T20:44:25Z",
+      "side": 1,
+      "message": "Return here? You don\u0027t want to print the next \"success\" message in event of failure.",
+      "range": {
+        "startLine": 2763,
+        "startChar": 1,
+        "endLine": 2763,
+        "endChar": 2
+      },
+      "revId": "f4dd30544ca4b379221fd2983c34e6a61a2acc90",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
