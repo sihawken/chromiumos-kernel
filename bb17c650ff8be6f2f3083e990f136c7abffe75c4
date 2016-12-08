@@ -119,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "ed27f748_ecab2123",
+        "filename": "drivers/bluetooth/btusb.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 2738,
+      "author": {
+        "id": 1111839
+      },
+      "writtenOn": "2016-12-08T02:53:46Z",
+      "side": 1,
+      "message": "I see. Thanks for the explanation.",
+      "parentUuid": "ed27f748_ac50c97d",
+      "range": {
+        "startLine": 2738,
+        "startChar": 44,
+        "endLine": 2738,
+        "endChar": 58
+      },
+      "revId": "bb17c650ff8be6f2f3083e990f136c7abffe75c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ed27f748_8c85cdf1",
         "filename": "drivers/bluetooth/btusb.c",
         "patchSetId": 1
