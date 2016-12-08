@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "ed27f748_fa1aef54",
+        "filename": "drivers/bluetooth/btusb.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 310,
+      "author": {
+        "id": 1150214
+      },
+      "writtenOn": "2016-12-08T20:11:19Z",
+      "side": 1,
+      "message": "Amit can confirm since he added this assignment for other marvell products, but I\u0027d think it should be consistent with this product as well:\n\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\ncommit ae8df494e9ec9d5c2bd907a0b7de712e050cb533\nAuthor: Amitkumar Karwar \u003cakarwar@marvell.com\u003e\nDate:   Fri Jul 18 14:47:06 2014 -0700\n\nBluetooth: add public address configuration for Marvell USB devices\n\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d",
+      "parentUuid": "ed27f748_6ca15178",
+      "range": {
+        "startLine": 310,
+        "startChar": 1,
+        "endLine": 310,
+        "endChar": 62
+      },
+      "revId": "bb17c650ff8be6f2f3083e990f136c7abffe75c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ed27f748_e9ff9388",
         "filename": "drivers/bluetooth/btusb.c",
         "patchSetId": 1
@@ -36,6 +60,30 @@
       "writtenOn": "2016-12-08T02:32:38Z",
       "side": 1,
       "message": "Rather than (just) comments, could you do this with macro definitions?",
+      "range": {
+        "startLine": 2731,
+        "startChar": 17,
+        "endLine": 2731,
+        "endChar": 65
+      },
+      "revId": "bb17c650ff8be6f2f3083e990f136c7abffe75c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ed27f748_b52b2891",
+        "filename": "drivers/bluetooth/btusb.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 2731,
+      "author": {
+        "id": 1150214
+      },
+      "writtenOn": "2016-12-08T20:11:19Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "ed27f748_e9ff9388",
       "range": {
         "startLine": 2731,
         "startChar": 17,
@@ -143,6 +191,30 @@
     },
     {
       "key": {
+        "uuid": "ed27f748_1568dcd0",
+        "filename": "drivers/bluetooth/btusb.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 2738,
+      "author": {
+        "id": 1150214
+      },
+      "writtenOn": "2016-12-08T20:11:19Z",
+      "side": 1,
+      "message": "I\u0027ll ask Amit if this is generic command set. If yes, I\u0027ll change it to of_match_device(). If specific to this one device, then of_device_is_compatible() seems more compact and suited.",
+      "parentUuid": "ed27f748_6914e3f6",
+      "range": {
+        "startLine": 2738,
+        "startChar": 44,
+        "endLine": 2738,
+        "endChar": 58
+      },
+      "revId": "bb17c650ff8be6f2f3083e990f136c7abffe75c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ed27f748_8c85cdf1",
         "filename": "drivers/bluetooth/btusb.c",
         "patchSetId": 1
@@ -189,6 +261,30 @@
     },
     {
       "key": {
+        "uuid": "ed27f748_3596389d",
+        "filename": "drivers/bluetooth/btusb.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 2742,
+      "author": {
+        "id": 1150214
+      },
+      "writtenOn": "2016-12-08T20:11:19Z",
+      "side": 1,
+      "message": "The chip only has 28 GPIOs (0-27) as per its datasheet. I\u0027ll add a comment here about where this is coming from. But if this turns out to be a generic command set applying to many chips, then I think I\u0027ll just remove this check because different devices may have different number of GPIO pins.\n\nAlso, I can add a macro but where to the add the definition? This file does not seem to have any vendor / chip specific defines; since this is only being used in 1 place, may be the comment describing it is all it needs (just like we don\u0027t have a macro for vendor specific commands 0x3F etc).",
+      "parentUuid": "ed27f748_89ea9fba",
+      "range": {
+        "startLine": 2742,
+        "startChar": 11,
+        "endLine": 2742,
+        "endChar": 13
+      },
+      "revId": "bb17c650ff8be6f2f3083e990f136c7abffe75c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ed27f748_29ad8b81",
         "filename": "drivers/bluetooth/btusb.c",
         "patchSetId": 1
@@ -200,6 +296,30 @@
       "writtenOn": "2016-12-08T02:32:38Z",
       "side": 1,
       "message": "Print the value of \u0027pin\u0027?",
+      "range": {
+        "startLine": 2743,
+        "startChar": 39,
+        "endLine": 2743,
+        "endChar": 58
+      },
+      "revId": "bb17c650ff8be6f2f3083e990f136c7abffe75c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ed27f748_150c5c20",
+        "filename": "drivers/bluetooth/btusb.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 2743,
+      "author": {
+        "id": 1150214
+      },
+      "writtenOn": "2016-12-08T20:11:19Z",
+      "side": 1,
+      "message": "done",
+      "parentUuid": "ed27f748_29ad8b81",
       "range": {
         "startLine": 2743,
         "startChar": 39,
