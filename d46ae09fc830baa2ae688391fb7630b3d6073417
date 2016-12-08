@@ -145,6 +145,47 @@
     },
     {
       "key": {
+        "uuid": "ed27f748_49024728",
+        "filename": "drivers/gpu/drm/panel/panel-simple.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 570,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2016-12-08T01:27:30Z",
+      "side": 1,
+      "message": "yes we should be able to use a 66.666MHz clock (or even better 72.72 which is closer to the recommended 72.5 clock) and adjust blankings to reach 60Hz.",
+      "parentUuid": "ed27f748_86112c08",
+      "range": {
+        "startLine": 570,
+        "startChar": 10,
+        "endLine": 570,
+        "endChar": 15
+      },
+      "revId": "d46ae09fc830baa2ae688391fb7630b3d6073417",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ed27f748_494b27a2",
+        "filename": "drivers/gpu/drm/panel/panel-simple.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 585,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2016-12-08T01:27:30Z",
+      "side": 1,
+      "message": "the spec says this is a 8bpp panel",
+      "revId": "d46ae09fc830baa2ae688391fb7630b3d6073417",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ed27f748_74859d59",
         "filename": "drivers/gpu/drm/panel/panel-simple.c",
         "patchSetId": 1
@@ -227,6 +268,54 @@
       "side": 1,
       "message": "\u003e In actual,\n \u003e \n \u003e 0.5ms \u003c\u003d T1+T2 \u003c\u003d210ms, 0 \u003c\u003d T7 \u003c\u003d50ms\n\nThe first calculation (210ms) is for .prepare and the second (50ms) is for .enable, IIUC. Those are two separate steps. What are you asking again?",
       "parentUuid": "8db4bb48_31f1f025",
+      "range": {
+        "startLine": 592,
+        "startChar": 3,
+        "endLine": 592,
+        "endChar": 17
+      },
+      "revId": "d46ae09fc830baa2ae688391fb7630b3d6073417",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ed27f748_496d67df",
+        "filename": "drivers/gpu/drm/panel/panel-simple.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 592,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2016-12-08T01:27:30Z",
+      "side": 1,
+      "message": "\u003e Do we need to include the \"time before next enable\" here? i.e.,\n \u003e T12?\n\nYes.\n\n \u003e That\u0027s what some previous additions did, so it would be:\n \u003e \n \u003e .unprepare \u003d 10 + 150\n \u003e \n \u003e Also, do we need a .enable entry? I think this should be T7, or\n \u003e \u0027.enable \u003d 50\u0027.",
+      "parentUuid": "ed27f748_94fdd9c0",
+      "range": {
+        "startLine": 592,
+        "startChar": 3,
+        "endLine": 592,
+        "endChar": 17
+      },
+      "revId": "d46ae09fc830baa2ae688391fb7630b3d6073417",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ed27f748_a95c3b38",
+        "filename": "drivers/gpu/drm/panel/panel-simple.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 592,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2016-12-08T01:27:30Z",
+      "side": 1,
+      "message": "\u003e \u003e In actual,\n \u003e \u003e\n \u003e \u003e 0.5ms \u003c\u003d T1+T2 \u003c\u003d210ms, 0 \u003c\u003d T7 \u003c\u003d50ms\n \u003e \n \u003e The first calculation (210ms) is for .prepare and the second (50ms)\n \u003e is for .enable, IIUC. Those are two separate steps. What are you\n \u003e asking again?\n\nHe\u0027s asking if we should stay below some thresholds for T1/T2/T3/T7/T10/T11, which the spec seems to imply.",
+      "parentUuid": "ed27f748_a6bb080c",
       "range": {
         "startLine": 592,
         "startChar": 3,
