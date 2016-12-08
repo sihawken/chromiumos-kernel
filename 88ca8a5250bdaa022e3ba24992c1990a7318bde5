@@ -46,6 +46,30 @@
       "revId": "88ca8a5250bdaa022e3ba24992c1990a7318bde5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ed27f748_fa474f1a",
+        "filename": "drivers/gpu/drm/panel/panel-simple.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 570,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2016-12-08T17:41:45Z",
+      "side": 1,
+      "message": "\u003e That seems like a pretty harsh constraint. Do we have no other way\n \u003e to handle the VOP/PLL constraints for Rockchip SoCs? (I\u0027m sure\n \u003e we\u0027ve discussed this before.)\n\nNo other way at the moment.  I\u0027ve spent a bunch of time thinking about this earlier in the project and also in previous projects, but I\u0027ve never had time to really hash through everything.  I\u0027ve also never managed to convince anyone else to take up the torch.\n\nIt turns out that for _this_ panel we _might_ be able to achieve this clock without using the VPLL.  There is a fractional clock that\u0027s available but needs to be at least divide by 20.  So if we have a PLL \u003e\u003d 20 * 71.9 (1.438 GHz) then we could (in theory) make this clock.  Presumably we could double the rate of our 800 MHz PLL to 1.6 GHz and the only downside would be power consumption.  Then we could solve all the difficult problems about getting the fractional clock configured properly but make sure that we don\u0027t accidentally use it on other boards.  Finally, we\u0027d be able to achieve 71.9.  ...or, we could just use a different clock rate, which is also fine.\n\nNote that for other boards we can\u0027t use the fractional clock since we need ~267 MHz pixel clock and 267 * 20 \u003d 5.33 GHz.\n\n \u003e So what if some other SoC has different clock constraints but wants\n \u003e to use this panel? Then we (or they) are SoL, or have to hack these\n \u003e entries to use \"close enough\" values that work?\n\nIn CL:354165 I proposed that we could have more than one mode in this list and then we could have the DRM driver pick the appropriate mode.  That seems like it would solve the problem nicely.  I guess it was deemed too complicated, though, since CL:374960 just hacked the clock.\n\nNOTE: if we\u0027re \"close enough\" then we\u0027ll end up with a refresh rate that\u0027s not 60 Hz and we might end up violating the panel blanking.  ...in general, it seems to work (and we actually shipped veyron that way) but then users notice jankiness in youtube videos.",
+      "parentUuid": "ed27f748_9a641b3c",
+      "range": {
+        "startLine": 570,
+        "startChar": 1,
+        "endLine": 570,
+        "endChar": 16
+      },
+      "revId": "88ca8a5250bdaa022e3ba24992c1990a7318bde5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
