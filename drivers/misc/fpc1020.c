@@ -10,6 +10,7 @@
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
  * GNU General Public License for more details.
  */
+#include <linux/acpi.h>
 #include <linux/cdev.h>
 #include <linux/delay.h>
 #include <linux/gpio.h>
@@ -513,11 +514,20 @@ static const struct of_device_id fpc_of_match[] = {
 MODULE_DEVICE_TABLE(of, fpc_of_match);
 #endif
 
+#ifdef CONFIG_ACPI
+static const struct acpi_device_id fpc_acpi_match[] = {
+	{ "FPC1020", 0 },
+	{ }
+};
+MODULE_DEVICE_TABLE(acpi, fpc_acpi_match);
+#endif
+
 static struct spi_driver fpc1020_spi_driver = {
 	.driver = {
 		.name = "fpc1020",
 		.pm = &fpc1020_pm_ops,
 		.of_match_table = of_match_ptr(fpc_of_match),
+		.acpi_match_table = ACPI_PTR(fpc_acpi_match),
 	},
 	.probe =	fpc1020_spi_probe,
 	.remove =	fpc1020_spi_remove,
