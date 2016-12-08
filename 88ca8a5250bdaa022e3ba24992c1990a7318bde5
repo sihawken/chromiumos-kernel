@@ -22,6 +22,30 @@
       "revId": "88ca8a5250bdaa022e3ba24992c1990a7318bde5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ed27f748_9a641b3c",
+        "filename": "drivers/gpu/drm/panel/panel-simple.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 570,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2016-12-08T16:59:07Z",
+      "side": 1,
+      "message": "That seems like a pretty harsh constraint. Do we have no other way to handle the VOP/PLL constraints for Rockchip SoCs? (I\u0027m sure we\u0027ve discussed this before.)\n\nSo what if some other SoC has different clock constraints but wants to use this panel? Then we (or they) are SoL, or have to hack these entries to use \"close enough\" values that work?",
+      "parentUuid": "ed27f748_1acb2b0c",
+      "range": {
+        "startLine": 570,
+        "startChar": 1,
+        "endLine": 570,
+        "endChar": 16
+      },
+      "revId": "88ca8a5250bdaa022e3ba24992c1990a7318bde5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
