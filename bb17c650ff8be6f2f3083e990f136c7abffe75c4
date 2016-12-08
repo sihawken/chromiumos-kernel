@@ -71,6 +71,30 @@
     },
     {
       "key": {
+        "uuid": "ed27f748_0c1d3ddc",
+        "filename": "drivers/bluetooth/btusb.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 2738,
+      "author": {
+        "id": 1111839
+      },
+      "writtenOn": "2016-12-08T02:39:02Z",
+      "side": 1,
+      "message": "In our last discussion, there is currently no 4.2 dongle in the market, but there will be in the future, so is there other piece of info we can used to distinguish the on-board controller with the external dongle?",
+      "parentUuid": "ed27f748_6914e3f6",
+      "range": {
+        "startLine": 2738,
+        "startChar": 44,
+        "endLine": 2738,
+        "endChar": 58
+      },
+      "revId": "bb17c650ff8be6f2f3083e990f136c7abffe75c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ed27f748_8c85cdf1",
         "filename": "drivers/bluetooth/btusb.c",
         "patchSetId": 1
