@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ed27f748_a3d9af86",
+        "filename": "drivers/net/wireless/marvell/mwifiex/sta_cmd.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1887,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2016-12-08T23:15:55Z",
+      "side": 1,
+      "message": "The naming really sounds backwards... \"is supported\" returns non-zero for \"not supported\"? Normally non-zero means \"true\" in these scenarios.",
+      "range": {
+        "startLine": 1887,
+        "startChar": 5,
+        "endLine": 1887,
+        "endChar": 29
+      },
+      "revId": "f4205cabcb50c2274c155ccc67f6c8f1bf06838f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ed27f748_c385cb5b",
+        "filename": "drivers/net/wireless/marvell/mwifiex/sta_cmd.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1891,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2016-12-08T23:15:55Z",
+      "side": 1,
+      "message": "Why did Marvell even bother using proper error codes in mwifiex_is_cmd_supported() if you were just going to do this?",
+      "range": {
+        "startLine": 1891,
+        "startChar": 3,
+        "endLine": 1891,
+        "endChar": 21
+      },
+      "revId": "f4205cabcb50c2274c155ccc67f6c8f1bf06838f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
