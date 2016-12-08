@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8db4bb48_91241c77",
+        "filename": "drivers/gpu/drm/panel/panel-simple.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 577,
+      "author": {
+        "id": 1121105
+      },
+      "writtenOn": "2016-12-08T07:12:39Z",
+      "side": 1,
+      "message": "Sorry, that\u0027s 5, not 20.\n\nEDID MODE DETAILS\n                name \u003d \u003cNULL\u003e\n                pixel_clock \u003d 71900\n                lvds_dual_channel \u003d 0\n                refresh \u003d 0\n                ha \u003d 1280\n                hbl \u003d 160\n                hso \u003d 48\n                hspw \u003d 32\n                hborder \u003d 0\n                va \u003d 800\n                vbl \u003d 32\n                vso \u003d 3\n                vspw \u003d 5\n                vborder \u003d 0\n                phsync \u003d +\n                pvsync \u003d -\n                x_mm \u003d 0\n                y_mm \u003d 0\ndrm_display_mode\n                .hdisplay \u003d 1280\n                .hsync_start \u003d 1328\n                .hsync_end \u003d 1360\n                .htotal \u003d 1440\n                .vdisplay \u003d 800\n                .vsync_start \u003d 803\n                .vsync_end \u003d 808\n                .vtotal \u003d 832",
+      "range": {
+        "startLine": 577,
+        "startChar": 24,
+        "endLine": 577,
+        "endChar": 27
+      },
+      "revId": "5db6852450ed4739a6fa97cb96fb7b2a3a63918d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
