@@ -95,6 +95,30 @@
     },
     {
       "key": {
+        "uuid": "ed27f748_ac50c97d",
+        "filename": "drivers/bluetooth/btusb.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 2738,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2016-12-08T02:47:58Z",
+      "side": 1,
+      "message": "The device tree makes sure that all these OF_* properties are only present on the on-board one, because the description is placed underneath the (internal) EHCI/OHCI controller nodes, with a particular port number. Any external USB device(s) will be latched onto a different controller/port.\n\nSee CL:417773",
+      "parentUuid": "ed27f748_0c1d3ddc",
+      "range": {
+        "startLine": 2738,
+        "startChar": 44,
+        "endLine": 2738,
+        "endChar": 58
+      },
+      "revId": "bb17c650ff8be6f2f3083e990f136c7abffe75c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ed27f748_8c85cdf1",
         "filename": "drivers/bluetooth/btusb.c",
         "patchSetId": 1
