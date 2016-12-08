@@ -193,6 +193,30 @@
     },
     {
       "key": {
+        "uuid": "8db4bb48_f115a827",
+        "filename": "drivers/gpu/drm/panel/panel-simple.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 570,
+      "author": {
+        "id": 1121105
+      },
+      "writtenOn": "2016-12-08T03:23:41Z",
+      "side": 1,
+      "message": "As the above discuss, didn\u0027t we need set the the actual clock and blank for reach 60HZ?\n\nFor the rockchip platform, that\u0027s a great value.",
+      "parentUuid": "ed27f748_acd529d6",
+      "range": {
+        "startLine": 570,
+        "startChar": 10,
+        "endLine": 570,
+        "endChar": 15
+      },
+      "revId": "d46ae09fc830baa2ae688391fb7630b3d6073417",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ed27f748_494b27a2",
         "filename": "drivers/gpu/drm/panel/panel-simple.c",
         "patchSetId": 1
