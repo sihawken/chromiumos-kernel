@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "8db4bb48_f1f6481e",
+        "filename": "drivers/gpu/drm/panel/panel-simple.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 570,
+      "author": {
+        "id": 1121105
+      },
+      "writtenOn": "2016-12-08T00:27:33Z",
+      "side": 1,
+      "message": "From panel spec said that actual edid data is 71900. As DougIn rea world, the actual clock is 66.666..MHZ. \n\nAnyway, do we should set this actual clock, and adjust the blanking for 60 refresh rate?",
+      "parentUuid": "ed27f748_14b229e5",
+      "range": {
+        "startLine": 570,
+        "startChar": 10,
+        "endLine": 570,
+        "endChar": 15
+      },
+      "revId": "d46ae09fc830baa2ae688391fb7630b3d6073417",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ed27f748_74859d59",
         "filename": "drivers/gpu/drm/panel/panel-simple.c",
         "patchSetId": 1
@@ -83,6 +107,30 @@
       "writtenOn": "2016-12-07T19:19:08Z",
       "side": 1,
       "message": "Do we need to include the \"time before next enable\" here? i.e., T12? That\u0027s what some previous additions did, so it would be:\n\n.unprepare \u003d 10 + 150\n\nAlso, do we need a .enable entry? I think this should be T7, or \u0027.enable \u003d 50\u0027.",
+      "range": {
+        "startLine": 592,
+        "startChar": 3,
+        "endLine": 592,
+        "endChar": 17
+      },
+      "revId": "d46ae09fc830baa2ae688391fb7630b3d6073417",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8db4bb48_31f1f025",
+        "filename": "drivers/gpu/drm/panel/panel-simple.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 592,
+      "author": {
+        "id": 1121105
+      },
+      "writtenOn": "2016-12-08T00:27:33Z",
+      "side": 1,
+      "message": "Okay, you are right.\n\nI re-check the simple-panel code, it said: \n\n\t/**\n\t * @prepare: the time (in milliseconds) that it takes for the panel to\n\t *           become ready and start receiving video data\n\t * @enable: the time (in milliseconds) that it takes for the panel to\n\t *          display the first valid frame after starting to receive\n\t *          video data\n\t * @disable: the time (in milliseconds) that it takes for the panel to\n\t *           turn the display off (no content is visible)\n\t * @unprepare: the time (in milliseconds) that it takes for the panel\n\t *             to power itself down completely\n\n\t */\n\n------------\n\nDo we should keep the largest the margin for delay?\n\nIn actual,\n\n0.5ms \u003c\u003d T1+T2 \u003c\u003d210ms, 0 \u003c\u003d T7 \u003c\u003d50ms",
+      "parentUuid": "ed27f748_94fdd9c0",
       "range": {
         "startLine": 592,
         "startChar": 3,
