@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ed27f748_cc61852b",
+        "filename": "kernel/events/core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 7597,
+      "author": {
+        "id": 1000868
+      },
+      "writtenOn": "2016-12-08T03:26:33Z",
+      "side": 1,
+      "message": "Not sure if this qualifies as BACKPORT: or UPSTREAM:, the only conflict was this, and it appears innocuous from what I can tell.",
+      "range": {
+        "startLine": 7597,
+        "startChar": 45,
+        "endLine": 7597,
+        "endChar": 55
+      },
+      "revId": "ee1297aa29187bb8f195e760b3016778d7fbf12b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
