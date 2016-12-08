@@ -285,6 +285,30 @@
     },
     {
       "key": {
+        "uuid": "ed27f748_adbf60ac",
+        "filename": "drivers/bluetooth/btusb.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 2742,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2016-12-08T20:44:25Z",
+      "side": 1,
+      "message": "Above any Marvell functions? Like above btusb_set_bdaddr_marvell()? There are some QCA_* macros grouped above QCA functions.\n\nBTW, might want to move this all up next to btusb_set_bdaddr_marvell(), to keep things logically sorted.",
+      "parentUuid": "ed27f748_3596389d",
+      "range": {
+        "startLine": 2742,
+        "startChar": 11,
+        "endLine": 2742,
+        "endChar": 13
+      },
+      "revId": "bb17c650ff8be6f2f3083e990f136c7abffe75c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ed27f748_29ad8b81",
         "filename": "drivers/bluetooth/btusb.c",
         "patchSetId": 1
