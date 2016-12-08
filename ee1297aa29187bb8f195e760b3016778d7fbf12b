@@ -22,6 +22,30 @@
       "revId": "ee1297aa29187bb8f195e760b3016778d7fbf12b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ed27f748_afd51bd6",
+        "filename": "kernel/events/core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 7597,
+      "author": {
+        "id": 1000994
+      },
+      "writtenOn": "2016-12-08T06:48:49Z",
+      "side": 1,
+      "message": "Either is OK here, it\u0027s a judgement call.  I wouldn\u0027t bother changing it.",
+      "parentUuid": "ed27f748_cc61852b",
+      "range": {
+        "startLine": 7597,
+        "startChar": 45,
+        "endLine": 7597,
+        "endChar": 55
+      },
+      "revId": "ee1297aa29187bb8f195e760b3016778d7fbf12b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
