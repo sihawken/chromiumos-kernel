@@ -117,6 +117,30 @@
     },
     {
       "key": {
+        "uuid": "ed27f748_c6df19c3",
+        "filename": "arch/arm64/boot/dts/rockchip/rk3399-gru.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 724,
+      "author": {
+        "id": 1003129
+      },
+      "writtenOn": "2016-12-09T00:34:08Z",
+      "side": 0,
+      "message": "This should be correct.",
+      "parentUuid": "cd60731e_7f555a3d",
+      "range": {
+        "startLine": 724,
+        "startChar": 2,
+        "endLine": 724,
+        "endChar": 60
+      },
+      "revId": "1d7cbfd4765b0b1121b44ea00729f73007a043dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "cd60731e_bf56d246",
         "filename": "arch/arm64/boot/dts/rockchip/rk3399-gru.dtsi",
         "patchSetId": 1
@@ -140,6 +164,75 @@
     },
     {
       "key": {
+        "uuid": "ed27f748_866e0117",
+        "filename": "arch/arm64/boot/dts/rockchip/rk3399-gru.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 729,
+      "author": {
+        "id": 1003129
+      },
+      "writtenOn": "2016-12-09T00:34:08Z",
+      "side": 0,
+      "message": "This appears to be deprecated so we can just remove it.",
+      "range": {
+        "startLine": 729,
+        "startChar": 0,
+        "endLine": 729,
+        "endChar": 23
+      },
+      "revId": "1d7cbfd4765b0b1121b44ea00729f73007a043dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1a280382_ad681dcf",
+        "filename": "arch/arm64/boot/dts/rockchip/rk3399-gru.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 730,
+      "author": {
+        "id": 1003129
+      },
+      "writtenOn": "2016-12-09T00:34:08Z",
+      "side": 0,
+      "message": "Should be okay, we want to operate in the range specified by https://source.android.com/devices/accessories/headset/specification.html which is 1.8V-2.9V",
+      "range": {
+        "startLine": 730,
+        "startChar": 0,
+        "endLine": 730,
+        "endChar": 27
+      },
+      "revId": "1d7cbfd4765b0b1121b44ea00729f73007a043dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1a280382_cd880946",
+        "filename": "arch/arm64/boot/dts/rockchip/rk3399-gru.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 731,
+      "author": {
+        "id": 1003129
+      },
+      "writtenOn": "2016-12-09T00:34:08Z",
+      "side": 0,
+      "message": "This is correct.",
+      "range": {
+        "startLine": 731,
+        "startChar": 0,
+        "endLine": 731,
+        "endChar": 30
+      },
+      "revId": "1d7cbfd4765b0b1121b44ea00729f73007a043dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "cd60731e_bf3ff2e6",
         "filename": "arch/arm64/boot/dts/rockchip/rk3399-gru.dtsi",
         "patchSetId": 1
@@ -151,6 +244,30 @@
       "writtenOn": "2016-12-01T21:36:45Z",
       "side": 0,
       "message": "Must be correct, right? Stephen?\n\nI double checked the schematic; no external pull.",
+      "range": {
+        "startLine": 1137,
+        "startChar": 2,
+        "endLine": 1137,
+        "endChar": 60
+      },
+      "revId": "1d7cbfd4765b0b1121b44ea00729f73007a043dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1a280382_6d78f56a",
+        "filename": "arch/arm64/boot/dts/rockchip/rk3399-gru.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 1137,
+      "author": {
+        "id": 1003129
+      },
+      "writtenOn": "2016-12-09T00:34:08Z",
+      "side": 0,
+      "message": "Yep this is right.",
+      "parentUuid": "cd60731e_bf3ff2e6",
       "range": {
         "startLine": 1137,
         "startChar": 2,
