@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1a280382_5ca60961",
+        "filename": "drivers/gpu/drm/panel/panel-simple.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 594,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2016-12-09T18:18:54Z",
+      "side": 1,
+      "message": "I didn\u0027t review this part, but it sounds as if you guys already picked it to death.",
+      "range": {
+        "startLine": 590,
+        "startChar": 1,
+        "endLine": 594,
+        "endChar": 3
+      },
+      "revId": "626fb6657d44c9750b9b59665d5f7c1abd0107a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
