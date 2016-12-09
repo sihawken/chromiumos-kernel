@@ -64,6 +64,7 @@ struct mtk_drm_private {
 		spinlock_t		lock;
 	} unreference;
 
+	struct mutex hw_lock;
 	bool dma_parms_allocated;
 };
 
