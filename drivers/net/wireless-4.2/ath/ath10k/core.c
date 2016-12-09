@@ -1007,7 +1007,13 @@ out:
 static int ath10k_core_fetch_board_file(struct ath10k *ar)
 {
 	char boardname[100];
-	int ret;
+	int ret, cc_len;
+	struct device_node *node;
+	void *cc;
+
+	node = ar->dev->of_node;
+	if (!node)
+		return -ENOENT;
 
 	ret = ath10k_core_create_board_name(ar, boardname, sizeof(boardname));
 	if (ret) {
@@ -1015,9 +1021,25 @@ static int ath10k_core_fetch_board_file(struct ath10k *ar)
 		return ret;
 	}
 
+	if (!of_get_property(node, "cc", &cc_len))
+		return -ENOENT;
+
+	cc = kmalloc(cc_len, GFP_KERNEL);
+	if (!cc)
+		return -ENOMEM;
+
 	ar->bd_api = 2;
-	ret = ath10k_core_fetch_board_data_api_n(ar, boardname,
-						 ATH10K_BOARD_API2_FILE);
+
+	ret = of_property_read_u8_array(node, "cc", cc, cc_len);
+	if (ret)
+		return -ENOENT;
+
+	if (!strcmp(cc, "ca"))
+		ret = ath10k_core_fetch_board_data_api_n(ar, boardname,
+							 ATH10K_BOARD_API_CA_FILE);
+	else
+		ret = ath10k_core_fetch_board_data_api_n(ar, boardname,
+							 ATH10K_BOARD_API2_FILE);
 	if (!ret)
 		goto success;
 

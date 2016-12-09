@@ -131,6 +131,7 @@ enum qca9377_chip_id_rev {
 #define ATH10K_BOARD_MAGIC                  "QCA-ATH10K-BOARD"
 
 #define ATH10K_BOARD_API2_FILE         "board-2.bin"
+#define ATH10K_BOARD_API_CA_FILE       "board-2-ca.bin"
 
 #define REG_DUMP_COUNT_QCA988X 60
 
