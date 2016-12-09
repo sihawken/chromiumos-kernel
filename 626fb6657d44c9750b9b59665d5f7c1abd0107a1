@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "1a280382_367a3999",
+        "filename": "drivers/gpu/drm/panel/panel-simple.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 579,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2016-12-09T21:47:28Z",
+      "side": 1,
+      "message": "there are two modes in the edid:\n\nDetailed mode: Clock 71.900 MHz, 216 mm x 135 mm\n               1280 1328 1360 1440 hborder 0\n                800  803  808  832 vborder 0\n               +hsync -vsync\nDetailed mode: Clock 57.500 MHz, 216 mm x 135 mm\n               1280 1328 1360 1440 hborder 0\n                800  803  808  832 vborder 0\n               +hsync -vsync\n\nyou should add both.",
+      "revId": "626fb6657d44c9750b9b59665d5f7c1abd0107a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1a280382_5ca60961",
         "filename": "drivers/gpu/drm/panel/panel-simple.c",
         "patchSetId": 4
