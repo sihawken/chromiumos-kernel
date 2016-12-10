@@ -55,6 +55,24 @@
     },
     {
       "key": {
+        "uuid": "cd6cf3ba_33b8e80e",
+        "filename": "drivers/gpu/drm/panel/panel-simple.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 579,
+      "author": {
+        "id": 1121105
+      },
+      "writtenOn": "2016-12-10T03:42:19Z",
+      "side": 1,
+      "message": "Okay. Look likes, the setting as the following, the vrefresh is 48fps.\n\n        .clock \u003d 57500,\n\t.hdisplay \u003d 1280,\n\t.hsync_start \u003d 1280 + 48,\n\t.hsync_end \u003d 1280 + 48 + 32,\n\t.htotal \u003d 1280 + 48 + 32 + 80,\n\t.vdisplay \u003d 800,\n\t.vsync_start \u003d 800 + 3,\n\t.vsync_end \u003d 800 + 3 + 5,\n\t.vtotal \u003d 800 + 3 + 5 + 24,\n\t.vrefresh \u003d 48,",
+      "parentUuid": "1a280382_e5be3161",
+      "revId": "626fb6657d44c9750b9b59665d5f7c1abd0107a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1a280382_5ca60961",
         "filename": "drivers/gpu/drm/panel/panel-simple.c",
         "patchSetId": 4
