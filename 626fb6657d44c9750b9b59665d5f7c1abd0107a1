@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "cd6cf3ba_93a61cf6",
+        "filename": "drivers/gpu/drm/panel/panel-simple.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 579,
+      "author": {
+        "id": 1121105
+      },
+      "writtenOn": "2016-12-10T02:40:18Z",
+      "side": 1,
+      "message": "Min/Typ/Max \u003d 65.3/72.5/75 MHz, that\u0027s weird. 57.5 is over the range.\n\nAlso, nobody panel have register the more clock in the simple panel drivel.",
+      "parentUuid": "1a280382_367a3999",
+      "revId": "626fb6657d44c9750b9b59665d5f7c1abd0107a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1a280382_5ca60961",
         "filename": "drivers/gpu/drm/panel/panel-simple.c",
         "patchSetId": 4
