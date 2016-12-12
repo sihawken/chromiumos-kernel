@@ -28,6 +28,7 @@
 #include <linux/slab.h>
 #include <linux/of.h>
 #include <linux/of_gpio.h>
+#include <linux/regulator/acpi_regulator.h>
 #include <linux/regulator/of_regulator.h>
 #include <linux/regulator/machine.h>
 #include <linux/acpi.h>
@@ -121,17 +122,22 @@ acpi_get_fixed_voltage_config(struct device *dev,
 			      const struct regulator_desc *desc)
 {
 	struct fixed_voltage_config *config;
-	const char *supply_name;
 	struct gpio_desc *gpiod;
-	int ret;
+	struct regulator_init_data *init_data;
 
 	config = devm_kzalloc(dev, sizeof(*config), GFP_KERNEL);
 	if (!config)
 		return ERR_PTR(-ENOMEM);
 
-	ret = device_property_read_string(dev, "supply-name", &supply_name);
-	if (!ret)
-		config->supply_name = supply_name;
+	config->init_data = acpi_get_regulator_init_data(dev, desc);
+	if (!config->init_data)
+		return ERR_PTR(-EINVAL);
+
+	init_data = config->init_data;
+	config->supply_name = init_data->constraints.name;
+
+	if (init_data->constraints.boot_on)
+		config->enabled_at_boot = true;
 
 	gpiod = gpiod_get(dev, "gpio", GPIOD_ASIS);
 	if (IS_ERR(gpiod))
@@ -208,7 +214,7 @@ static int reg_fixed_voltage_probe(struct platform_device *pdev)
 
 	if (gpio_is_valid(config->gpio)) {
 		cfg.ena_gpio = config->gpio;
-		if (pdev->dev.of_node)
+		if (pdev->dev.of_node || ACPI_HANDLE(&pdev->dev))
 			cfg.ena_gpio_initialized = true;
 	}
 	cfg.ena_gpio_invert = !config->enable_high;
