@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ed1d374e_aa954b91",
+        "filename": "drivers/gpu/drm/bridge/analogix/analogix_dp_core.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 970,
+      "author": {
+        "id": 1000225
+      },
+      "writtenOn": "2016-12-12T15:35:20Z",
+      "side": 1,
+      "message": "Per Archit upstream, please remove this log and re-send to the list + re-upload here.",
+      "range": {
+        "startLine": 969,
+        "startChar": 1,
+        "endLine": 970,
+        "endChar": 46
+      },
+      "revId": "8b82e45b365cbf7602d862d2dd5870257c58c5b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
