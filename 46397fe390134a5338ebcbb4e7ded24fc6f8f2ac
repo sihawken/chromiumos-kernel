@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1a280382_bdc27495",
+        "filename": "kernel/timer.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1703,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2016-12-13T19:06:25Z",
+      "side": 1,
+      "message": "technically unsigned long, like in 3.18.",
+      "range": {
+        "startLine": 1703,
+        "startChar": 1,
+        "endLine": 1703,
+        "endChar": 4
+      },
+      "revId": "46397fe390134a5338ebcbb4e7ded24fc6f8f2ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
