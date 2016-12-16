@@ -134,6 +134,10 @@ extern int cpuidle_enter(struct cpuidle_driver *drv,
 extern void cpuidle_reflect(struct cpuidle_device *dev, int index);
 
 extern int cpuidle_register_driver(struct cpuidle_driver *drv);
+#ifdef CONFIG_FREEZE_VALIDATION
+extern void register_freeze_residency_reader(
+		int (*freeze_residency_counter)(u64 *data));
+#endif
 extern struct cpuidle_driver *cpuidle_get_driver(void);
 extern struct cpuidle_driver *cpuidle_driver_ref(void);
 extern void cpuidle_driver_unref(void);

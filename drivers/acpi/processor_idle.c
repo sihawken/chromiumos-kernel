@@ -27,10 +27,12 @@
 #include <linux/module.h>
 #include <linux/acpi.h>
 #include <linux/dmi.h>
+#include <linux/debugfs.h>
 #include <linux/sched.h>       /* need_resched() */
 #include <linux/tick.h>
 #include <linux/cpuidle.h>
 #include <linux/syscore_ops.h>
+#include <linux/suspend.h>
 #include <acpi/processor.h>
 
 /*
@@ -41,6 +43,18 @@
  */
 #ifdef CONFIG_X86
 #include <asm/apic.h>
+#endif
+
+/*
+ * Default chosen to have <= 1% power increase while allowing fast detection of
+ * freeze entry errors. Waking up 10 times a second shows ~30% increase in
+ * system power on Skylake Y. Waking up once every 10 seconds is
+ * indistinguishable from not waking up at all (as ~0.3% power increase would
+ * be). Any reasonable power increases above this will not be visible to the
+ * user.
+ */
+#ifdef CONFIG_FREEZE_VALIDATION
+#define DEFAULT_FREEZE_SECONDS 10
 #endif
 
 #define PREFIX "ACPI: "
@@ -69,6 +83,26 @@ static int disabled_by_idle_boot_param(void)
 	return boot_option_idle_override == IDLE_POLL ||
 		boot_option_idle_override == IDLE_HALT;
 }
+
+#ifdef CONFIG_FREEZE_VALIDATION
+
+static int (*freeze_residency_reader)(u64 *data);
+
+struct timed_freeze_data {
+	u64 freeze_saved_count;
+	struct cpuidle_device *dev;
+	struct cpuidle_driver *drv;
+	int index;
+};
+
+static struct dentry *debugfs_dir;
+static struct dentry *freeze_seconds_file;
+static unsigned int freeze_seconds = DEFAULT_FREEZE_SECONDS;
+
+static DEFINE_SPINLOCK(freeze_check_lock);
+static unsigned int freeze_num_cpus;
+static bool freeze_check_inprogress;
+#endif /*CONFIG_FREEZE_VALIDATION*/
 
 /*
  * IBM ThinkPad R40e crashes mysteriously when going into C2 or C3.
@@ -846,6 +880,125 @@ static int acpi_idle_enter_freeze(struct cpuidle_device *dev,
 	return 0;
 }
 
+#ifdef CONFIG_FREEZE_VALIDATION
+static int acpi_idle_enter_freeze_wrapper(void *data)
+{
+	struct timed_freeze_data *tfd = data;
+
+	return acpi_idle_enter_freeze(tfd->dev,
+				      tfd->drv, tfd->index);
+}
+
+static int check_freeze(void *data)
+{
+	struct timed_freeze_data *tfd = data;
+	u64 freeze_new_count;
+
+	if (freeze_residency_reader(&freeze_new_count)) {
+		pr_warn("Unable to read freeze residency counter\n");
+		return -EIO;
+	}
+
+	if (tfd->freeze_saved_count == freeze_new_count) {
+		pr_warn("CPU did not enter freeze for suspend-to-idle.\n");
+		return -EIO;
+	}
+
+	return 0;
+}
+
+
+/**
+ * acpi_idle_enter_freeze_and_check - enters suspend-to-idle and validates
+ * the power state. This function enters suspend-to-idle with
+ * acpi_idle_enter_freeze, but also sets up a timer to check that S0ix
+ * (low power state for suspend-to-idle on Intel CPUs) is properly entered.
+ *
+ * @dev: cpuidle_device
+ * @drv: cpuidle_driver
+ * @index: state index
+ * @return 0 for success, -ERROR if S0ix was not entered.
+ */
+static int acpi_idle_enter_freeze_and_check(struct cpuidle_device *dev,
+				       struct cpuidle_driver *drv, int index)
+{
+	bool check_on_this_cpu = false;
+	struct timed_freeze_ops ops;
+	struct timed_freeze_data tfd;
+	unsigned long flags;
+	int ret = 0;
+
+	/* The last CPU to freeze sets up checking freeze assertion. */
+	spin_lock_irqsave(&freeze_check_lock, flags);
+	if (freeze_seconds &&
+	    ++freeze_num_cpus == num_online_cpus() &&
+	    !freeze_check_inprogress &&
+	    freeze_residency_reader &&
+	    !freeze_residency_reader(&tfd.freeze_saved_count)) {
+		tfd.dev = dev;
+		tfd.drv = drv;
+		tfd.index = index;
+		ops.enter_freeze = acpi_idle_enter_freeze_wrapper;
+		ops.callback = check_freeze;
+		check_on_this_cpu = true;
+		/*
+		 * Make sure check_freeze isn't scheduled on another CPU if it
+		 * were to leave freeze and enter it again before this CPU
+		 * leaves freeze.
+		 */
+		freeze_check_inprogress = true;
+	}
+	spin_unlock_irqrestore(&freeze_check_lock, flags);
+
+	if (check_on_this_cpu)
+		ret = timed_freeze(&ops, &tfd, ktime_set(freeze_seconds, 0));
+	else
+		ret = acpi_idle_enter_freeze(dev, drv, index);
+
+	spin_lock_irqsave(&freeze_check_lock, flags);
+	freeze_num_cpus--;
+	if (check_on_this_cpu)
+		freeze_check_inprogress = false;
+
+	spin_unlock_irqrestore(&freeze_check_lock, flags);
+	return ret;
+}
+
+
+static ssize_t freeze_seconds_read(struct file *fp, char __user *ubuf,
+				   size_t count, loff_t *ppos)
+{
+	char buf[10];
+	int len;
+
+	len = snprintf(buf, 10, "%u\n", freeze_seconds);
+	return simple_read_from_buffer(ubuf, count, ppos, buf, len);
+}
+
+static ssize_t freeze_seconds_write(struct file *fp,
+				    const char __user *user_buf, size_t count,
+				    loff_t *ppos)
+{
+	unsigned int value;
+	int ret;
+
+	ret = kstrtouint_from_user(user_buf, count, 10, &value);
+	if (ret < 0)
+		return -EINVAL;
+
+	freeze_seconds = value;
+	if (!freeze_seconds)
+		pr_info("SLP S0 validation disabled by userspace\n");
+	return count;
+}
+
+static const struct file_operations slp_freeze_fops = {
+	.open = simple_open,
+	.read = freeze_seconds_read,
+	.write = freeze_seconds_write,
+};
+#endif /*CONFIG_FREEZE_VALIDATION*/
+
 struct cpuidle_driver acpi_idle_driver = {
 	.name =		"acpi_idle",
 	.owner =	THIS_MODULE,
@@ -952,7 +1105,11 @@ static int acpi_processor_setup_cpuidle_states(struct acpi_processor *pr)
 		 * to it altogether.
 		 */
 		if (cx->type != ACPI_STATE_C1 && !acpi_idle_fallback_to_c1(pr))
+#ifdef CONFIG_FREEZE_VALIDATION
+			state->enter_freeze = acpi_idle_enter_freeze_and_check;
+#else
 			state->enter_freeze = acpi_idle_enter_freeze;
+#endif
 
 		count++;
 		if (count == CPUIDLE_STATE_MAX)
@@ -966,6 +1123,13 @@ static int acpi_processor_setup_cpuidle_states(struct acpi_processor *pr)
 
 	return 0;
 }
+
+#ifdef CONFIG_FREEZE_VALIDATION
+void register_freeze_residency_reader(int (*residency_reader)(u64 *data))
+{
+	freeze_residency_reader = residency_reader;
+}
+#endif
 
 int acpi_processor_hotplug(struct acpi_processor *pr)
 {
@@ -1053,10 +1217,26 @@ int acpi_processor_cst_has_changed(struct acpi_processor *pr)
 	return 0;
 }
 
+#ifdef CONFIG_FREEZE_VALIDATION
+static void create_debugfs_dir(void)
+{
+	debugfs_dir = debugfs_create_dir("acpi_idle", NULL);
+	if (!debugfs_dir)
+		pr_warn("acpi_idle failed to create debugfs directory\n");
+
+	freeze_seconds_file = debugfs_create_file(
+				"freeze_seconds", S_IRUSR | S_IWUSR,
+				debugfs_dir, NULL, &slp_freeze_fops);
+	if (!freeze_seconds_file)
+		pr_warn("acpi_idle failed to create debugfs file\n");
+}
+#endif
+
 static int acpi_processor_registered;
 
 int acpi_processor_power_init(struct acpi_processor *pr)
 {
+
 	acpi_status status;
 	int retval;
 	struct cpuidle_device *dev;
@@ -1072,6 +1252,9 @@ int acpi_processor_power_init(struct acpi_processor *pr)
 			printk(KERN_NOTICE
 			       "ACPI: processor limited to max C-state %d\n",
 			       max_cstate);
+#ifdef CONFIG_FREEZE_VALIDATION
+			create_debugfs_dir();
+#endif
 		first_run++;
 	}
 
@@ -1134,8 +1317,13 @@ int acpi_processor_power_exit(struct acpi_processor *pr)
 	if (pr->flags.power) {
 		cpuidle_unregister_device(dev);
 		acpi_processor_registered--;
-		if (acpi_processor_registered == 0)
+		if (acpi_processor_registered == 0) {
 			cpuidle_unregister_driver(&acpi_idle_driver);
+#ifdef CONFIG_FREEZE_VALIDATION
+			debugfs_remove(freeze_seconds_file);
+			debugfs_remove(debugfs_dir);
+#endif
+		}
 	}
 
 	pr->flags.power_setup_done = 0;
