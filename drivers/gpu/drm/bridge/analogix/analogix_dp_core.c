@@ -582,8 +582,8 @@ static int analogix_dp_process_equalizer_training(struct analogix_dp_device *dp)
 			dp->fast_train_support = false;
 		} else {
 			dp->fast_train_support =
-				(spread & DP_NO_AUX_HANDSHAKE_LINK_TRAINING) ?
-					true : false;
+				(spread & DP_NO_AUX_HANDSHAKE_LINK_TRAINING
+				 && false) ? true : false;
 		}
 		dev_dbg(dp->dev, "fast link training %s\n",
 			dp->fast_train_support ? "supported" : "unsupported");
