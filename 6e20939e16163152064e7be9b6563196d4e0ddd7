@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b73712da_d24e64df",
+        "filename": "arch/arm/mm/mmap.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1135824
+      },
+      "writtenOn": "2016-12-19T12:37:14Z",
+      "side": 1,
+      "message": "Excess closing parenthesis.",
+      "range": {
+        "startLine": 176,
+        "startChar": 55,
+        "endLine": 176,
+        "endChar": 56
+      },
+      "revId": "6e20939e16163152064e7be9b6563196d4e0ddd7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
