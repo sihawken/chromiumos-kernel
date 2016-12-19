@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b731d218_65c8400d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2016-12-19T23:22:55Z",
+      "side": 1,
+      "message": "Did you check that this link actually works? I don\u0027t see your mail on the marc.info archive. I see it on spinics, Patchwork, and others though, so this would work:\n\nhttps://patchwork.kernel.org/patch/9478411/",
+      "range": {
+        "startLine": 12,
+        "startChar": 0,
+        "endLine": 12,
+        "endChar": 79
+      },
+      "revId": "279e3853ef5a59de8aa0d39f3020eb49f545a49f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
