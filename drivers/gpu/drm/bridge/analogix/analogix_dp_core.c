@@ -273,10 +273,12 @@ static int analogix_dp_link_start(struct analogix_dp_device *dp)
 	/* Setup RX configuration */
 	buf[0] = dp->link_train.link_rate;
 	buf[1] = dp->link_train.lane_count;
+	printk("=====%s, %d\n", __func__, __LINE__);
 	retval = drm_dp_dpcd_write(&dp->aux, DP_LINK_BW_SET, buf, 2);
 	if (retval < 0)
 		return retval;
 
+	printk("=====%s, %d\n", __func__, __LINE__);
 	/* Set TX pre-emphasis to minimum */
 	for (lane = 0; lane < lane_count; lane++)
 		analogix_dp_set_lane_lane_pre_emphasis(dp,
@@ -294,6 +296,7 @@ static int analogix_dp_link_start(struct analogix_dp_device *dp)
 		usleep_range(90, 120);
 	}
 
+	printk("=====%s, %d\n", __func__, __LINE__);
 	/* Set training pattern 1 */
 	analogix_dp_set_training_pattern(dp, TRAINING_PTN1);
 
@@ -304,6 +307,7 @@ static int analogix_dp_link_start(struct analogix_dp_device *dp)
 	if (retval < 0)
 		return retval;
 
+	printk("=====%s, %d\n", __func__, __LINE__);
 	for (lane = 0; lane < lane_count; lane++)
 		buf[lane] = DP_TRAIN_PRE_EMPH_LEVEL_0 |
 			    DP_TRAIN_VOLTAGE_SWING_LEVEL_0;
@@ -313,6 +317,7 @@ static int analogix_dp_link_start(struct analogix_dp_device *dp)
 	if (retval < 0)
 		return retval;
 
+	printk("=====%s, %d\n", __func__, __LINE__);
 	return 0;
 }
 
@@ -465,15 +470,18 @@ static int analogix_dp_process_clock_recovery(struct analogix_dp_device *dp)
 
 	lane_count = dp->link_train.lane_count;
 
+	printk("=====%s, %d\n", __func__, __LINE__);
 	retval = drm_dp_dpcd_read(&dp->aux, DP_LANE0_1_STATUS, link_status, 2);
 	if (retval < 0)
 		return retval;
 
+	printk("=====%s, %d\n", __func__, __LINE__);
 	retval = drm_dp_dpcd_read(&dp->aux, DP_ADJUST_REQUEST_LANE0_1,
 				  adjust_request, 2);
 	if (retval < 0)
 		return retval;
 
+	printk("=====%s, %d\n", __func__, __LINE__);
 	if (analogix_dp_clock_recovery_ok(link_status, lane_count) == 0) {
 		/* set training pattern 2 for EQ */
 		analogix_dp_set_training_pattern(dp, TRAINING_PTN2);
@@ -487,6 +495,7 @@ static int analogix_dp_process_clock_recovery(struct analogix_dp_device *dp)
 		dev_info(dp->dev, "Link Training Clock Recovery success\n");
 		dp->link_train.lt_state = EQUALIZER_TRAINING;
 	} else {
+	printk("=====%s, %d\n", __func__, __LINE__);
 		for (lane = 0; lane < lane_count; lane++) {
 			training_lane = analogix_dp_get_lane_link_training(
 							dp, lane);
@@ -521,9 +530,11 @@ static int analogix_dp_process_clock_recovery(struct analogix_dp_device *dp)
 
 	retval = drm_dp_dpcd_write(&dp->aux, DP_TRAINING_LANE0_SET,
 				   dp->link_train.training_lane, lane_count);
+	printk("=====%s, %d\n", __func__, __LINE__);
 	if (retval < 0)
 		return retval;
 
+	printk("=====%s, %d\n", __func__, __LINE__);
 	return 0;
 }
 
@@ -537,10 +548,12 @@ static int analogix_dp_process_equalizer_training(struct analogix_dp_device *dp)
 
 	lane_count = dp->link_train.lane_count;
 
+	printk("=====%s, %d\n", __func__, __LINE__);
 	retval = drm_dp_dpcd_read(&dp->aux, DP_LANE0_1_STATUS, link_status, 2);
 	if (retval < 0)
 		return retval;
 
+	printk("=====%s, %d\n", __func__, __LINE__);
 	if (analogix_dp_clock_recovery_ok(link_status, lane_count)) {
 		analogix_dp_reduce_link_rate(dp);
 		return -EIO;
@@ -551,11 +564,13 @@ static int analogix_dp_process_equalizer_training(struct analogix_dp_device *dp)
 	if (retval < 0)
 		return retval;
 
+	printk("=====%s, %d\n", __func__, __LINE__);
 	retval = drm_dp_dpcd_readb(&dp->aux, DP_LANE_ALIGN_STATUS_UPDATED,
 				   &link_align);
 	if (retval < 0)
 		return retval;
 
+	printk("=====%s, %d\n", __func__, __LINE__);
 	analogix_dp_get_adjust_training_lane(dp, adjust_request);
 
 	if (!analogix_dp_channel_eq_ok(link_status, link_align, lane_count)) {
@@ -592,6 +607,7 @@ static int analogix_dp_process_equalizer_training(struct analogix_dp_device *dp)
 		analogix_dp_set_enhanced_mode(dp);
 		dp->link_train.lt_state = FINISHED;
 
+	printk("=====%s, %d\n", __func__, __LINE__);
 		return 0;
 	}
 
@@ -604,6 +620,7 @@ static int analogix_dp_process_equalizer_training(struct analogix_dp_device *dp)
 		return -EIO;
 	}
 
+	printk("=====%s, %d\n", __func__, __LINE__);
 	for (lane = 0; lane < lane_count; lane++)
 		analogix_dp_set_lane_link_training(dp,
 			dp->link_train.training_lane[lane], lane);
@@ -613,6 +630,7 @@ static int analogix_dp_process_equalizer_training(struct analogix_dp_device *dp)
 	if (retval < 0)
 		return retval;
 
+	printk("=====%s, %d\n", __func__, __LINE__);
 	return 0;
 }
 
@@ -1221,10 +1239,12 @@ static void analogix_dp_bridge_enable(struct drm_bridge *bridge)
 			dp->dpms_mode = DRM_MODE_DPMS_ON;
 			return;
 		}
+		analogix_dp_prepare_panel(dp, false, false);	
+		usleep_range(1000, 1001);
+		analogix_dp_prepare_panel(dp, true, false);
 		dev_err(dp->dev, "failed to set bridge, retry: %d\n",
 			timeout_loop);
 		timeout_loop++;
-		usleep_range(10, 11);
 	}
 	dev_err(dp->dev, "too many times retry set bridge, give it up\n");
 }
