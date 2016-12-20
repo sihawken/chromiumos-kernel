@@ -22,6 +22,30 @@
       "revId": "279e3853ef5a59de8aa0d39f3020eb49f545a49f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b731d218_ab05f97d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1150214
+      },
+      "writtenOn": "2016-12-20T01:42:40Z",
+      "side": 1,
+      "message": "I think it was working when I sent it. I don\u0027t know why it doesn\u0027t work now. The message ID is still correct.\n\nAnyway, how did you dig up the patchwork link? There is no option to search on patchwork.kernel.org and google search only gave me the patchwork.ozlabs.org link.\n\nI\u0027ll be sending a v3 patchset soon (no changes in this patch though)...",
+      "parentUuid": "b731d218_65c8400d",
+      "range": {
+        "startLine": 12,
+        "startChar": 0,
+        "endLine": 12,
+        "endChar": 79
+      },
+      "revId": "279e3853ef5a59de8aa0d39f3020eb49f545a49f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
