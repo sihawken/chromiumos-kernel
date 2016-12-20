@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b731d218_29356e35",
+        "filename": "security/chromiumos/alt-syscall.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 654,
+      "author": {
+        "id": 1000212
+      },
+      "writtenOn": "2016-12-20T19:40:39Z",
+      "side": 1,
+      "message": "perf_event_open has been exploited previously (CVE-2013-2094), so I wonder if there is a better way to restrict access to this syscall to certain SELinux domains (e.g. shell and app in Android)",
+      "range": {
+        "startLine": 654,
+        "startChar": 15,
+        "endLine": 654,
+        "endChar": 30
+      },
+      "revId": "44abb0df81a0ca12fa120f04d48d55b627f285b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
