@@ -53,4 +53,24 @@
 		     "google,bob-rev5", "google,bob-rev4",
 		     "google,bob-rev3", "google,bob-rev2",
 		     "google,bob", "google,gru", "rockchip,rk3399";
+
+	/delete-node/ dmc_opp_table;
+
+	dmc_opp_table: dmc_opp_table {
+		compatible = "operating-points-v2";
+
+		opp00 {
+			opp-hz = /bits/ 64 <400000000>;
+			opp-microvolt = <900000>;
+		};
+		opp01 {
+			opp-hz = /bits/ 64 <666000000>;
+			opp-microvolt = <900000>;
+		};
+		opp02 {
+			opp-hz = /bits/ 64 <800000000>;
+			opp-microvolt = <900000>;
+			opp-suspend;
+		};
+	};
 };
