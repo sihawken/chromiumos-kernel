@@ -850,13 +850,31 @@ static int analogix_dp_fast_link_train(struct analogix_dp_device *dp)
 	return 0;
 }
 
+
 static int analogix_dp_train_link(struct analogix_dp_device *dp)
 {
+	unsigned long timeout = 0;
+	int ret;
+
 	if (dp->fast_train_support)
 		return analogix_dp_fast_link_train(dp);
 
-	return analogix_dp_full_link_train(dp, dp->video_info.max_lane_count,
-					   dp->video_info.max_link_rate);
+	if (0)
+	analogix_dp_full_link_train(dp, dp->video_info.max_lane_count,
+				    dp->video_info.max_link_rate);
+
+	analogix_dp_hw_link_training_en(dp);
+	timeout = jiffies + msecs_to_jiffies(50);
+	while (analogix_dp_wait_hw_lt_done(dp)) {
+		if (time_after(jiffies, timeout)) {
+			dev_err(dp->dev, "not get hw lt done\n");
+			return -ETIMEDOUT;
+		}
+	}
+	ret = analogix_dp_get_hw_lt_status(dp);
+	if (ret)
+		dev_err(dp->dev, "hw lt err:%d\n", ret);
+	return  ret;
 }
 
 static int analogix_dp_config_video(struct analogix_dp_device *dp)

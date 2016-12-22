@@ -438,6 +438,36 @@ enum dp_irq_type analogix_dp_get_irq_type(struct analogix_dp_device *dp)
 	}
 }
 
+void analogix_dp_hw_link_training_en(struct analogix_dp_device *dp)
+{
+	u32 reg;
+
+	reg = HW_LT_EN;
+	writel(reg, dp->reg_base + ANALOGIX_DP_HW_LT_CTL);
+}
+
+int analogix_dp_wait_hw_lt_done(struct analogix_dp_device *dp)
+{
+	u32 reg;
+
+	reg = readl(dp->reg_base + ANALOGIX_DP_INT_STA);
+	if (reg & HW_TRAINING_FINISH) {
+		writel(reg, dp->reg_base + ANALOGIX_DP_INT_STA);
+		return 0;
+	}
+
+	return 1;
+}
+
+int analogix_dp_get_hw_lt_status(struct analogix_dp_device *dp)
+{
+	u32 reg;
+
+	reg = readl(dp->reg_base + ANALOGIX_DP_HW_LT_CTL);
+
+	return (reg & HW_LT_ERR_CODE_MASK) >> 4;
+}
+
 void analogix_dp_reset_aux(struct analogix_dp_device *dp)
 {
 	u32 reg;
