@@ -1233,7 +1233,7 @@ static int cpufreq_svs_notifier(struct notifier_block *nb, unsigned long event,
 	return NOTIFY_OK;
 }
 
-static bool skip_svs_init;
+static bool skip_svs_init = true;
 
 static struct notifier_block svs_cpufreq_notifier_block = {
 	.notifier_call = cpufreq_svs_notifier,
@@ -1336,6 +1336,8 @@ static int mtk_svs_probe(struct platform_device *pdev)
 		pr_err("Failed to get SVS IRQ\n");
 		goto out_skip_svs_init;
 	}
+
+	skip_svs_init = false;
 
 	return 0;
 
