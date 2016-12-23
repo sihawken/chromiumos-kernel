@@ -25,6 +25,24 @@
     },
     {
       "key": {
+        "uuid": "d79ba631_3ec8e50b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1001646
+      },
+      "writtenOn": "2016-12-23T07:32:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d79ba631_feb03d8f",
+      "revId": "1ba3850ed1f0691f99c58951fc476838e6814ef9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d79ba631_3eaf8533",
         "filename": "/COMMIT_MSG",
         "patchSetId": 1
@@ -36,6 +54,24 @@
       "writtenOn": "2016-12-23T06:54:05Z",
       "side": 1,
       "message": "This too, I believe:\n\necho \"CONFIG_VIDEO_MEDIATEK_JPEG\u003dy\" \\\n  \u003e\u003e chromeos/config/arm64/chromiumos-arm64.flavour.config",
+      "revId": "1ba3850ed1f0691f99c58951fc476838e6814ef9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d79ba631_9ed6d9ac",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1001646
+      },
+      "writtenOn": "2016-12-23T07:32:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d79ba631_3eaf8533",
       "revId": "1ba3850ed1f0691f99c58951fc476838e6814ef9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -59,6 +95,24 @@
         "endLine": 11,
         "endChar": 8
       },
+      "revId": "1ba3850ed1f0691f99c58951fc476838e6814ef9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d79ba631_fed91ddd",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1001646
+      },
+      "writtenOn": "2016-12-23T07:32:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d79ba631_deb3019a",
       "revId": "1ba3850ed1f0691f99c58951fc476838e6814ef9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
