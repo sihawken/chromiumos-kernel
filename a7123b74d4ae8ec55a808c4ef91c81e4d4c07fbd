@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "77059a49_d66454fc",
+        "filename": "chromeos/config/arm64/chromiumos-arm64.flavour.config",
+        "patchSetId": 2
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2016-12-26T06:35:06Z",
+      "side": 1,
+      "message": "Just out of curiosity: Do we need to build Mediatek drivers on all ARM64 flavours by default?",
+      "range": {
+        "startLine": 131,
+        "startChar": 0,
+        "endLine": 134,
+        "endChar": 27
+      },
+      "revId": "a7123b74d4ae8ec55a808c4ef91c81e4d4c07fbd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
