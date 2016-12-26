@@ -860,7 +860,7 @@ static int analogix_dp_fast_link_train(struct analogix_dp_device *dp)
 	 * Useful for debugging issues with fast link training, disable for more
 	 * speed
 	 */
-	if (verify_fast_training) {
+	if (1) {
 		ret = drm_dp_dpcd_readb(&dp->aux, DP_LANE_ALIGN_STATUS_UPDATED,
 					&link_align);
 		if (ret < 0) {
@@ -1589,6 +1589,106 @@ static ssize_t analogix_dpaux_transfer(struct drm_dp_aux *aux,
 	return analogix_dp_transfer(dp, msg);
 }
 
+static ssize_t debug_store(struct device *dev,
+		struct device_attribute *attr, const char *buf, size_t count)
+{
+	struct analogix_dp_device *dp = dev_get_drvdata(dev);
+	u8 cmp_1[0x200];
+	u8 val;
+	int ret;
+	int cnt;
+
+	ret = hex2bin(&val, buf, 1);
+	if (ret) {
+		dev_err(dev, "failed to parse val\n");
+		return -EINVAL;
+	}
+
+	switch (val) {
+	case 0x00:
+		drm_dp_dpcd_readb(&dp->aux, DP_SET_POWER, &val);
+		dev_info(dev, "DP_SET_POWER = %x\n", val);
+		break;
+	case 1:
+		/* re-training with fast trainig */
+		dev_info(dev, "force to re-training with fast trainig\n");
+		ret = drm_dp_dpcd_readb(&dp->aux, DP_SET_POWER, &val);
+		if (ret < 0) {
+			dev_err(dev, "failed to read DP_SET_POWER\n");
+			goto out;
+		}
+
+		val &= ~DP_SET_POWER_MASK;
+		val |= DP_SET_POWER_D3;
+
+		ret = drm_dp_dpcd_writeb(&dp->aux, DP_SET_POWER, val);
+		if (ret < 0) {
+			dev_err(dev, "failed to write DP_SET_POWER to D3 state\n");
+			goto out;
+		}
+
+		analogix_dp_set_analog_power_down(dp, POWER_ALL, 1);
+		usleep_range(1000, 1050);
+
+		analogix_dp_set_analog_power_down(dp, POWER_ALL, 0);
+		dp_link_power_up(dp);
+		ret = analogix_dp_fast_link_train(dp);
+		if (ret) {
+			dev_err(dev, "failed to fast training\n");
+			goto out;
+		}
+		break;
+	case 2:
+		/* reset config video */
+		dev_info(dev, "force to reset config video\n");
+		ret = analogix_dp_enable_scramble(dp, 1);
+		if (ret < 0) {
+			dev_err(dp->dev, "can not enable scramble\n");
+			return ret;
+		}
+
+		/* set enhanced mode if available */
+		ret = analogix_dp_set_enhanced_mode(dp);
+		if (ret < 0) {
+			dev_err(dp->dev, "enhance mode error\n");
+			return ret;
+		}
+
+		analogix_dp_init_video(dp);
+
+		ret = analogix_dp_config_video(dp);
+		if (ret) {
+			dev_err(dp->dev, "unable to config video\n");
+			return ret;
+		}
+		break;
+	case 3:
+		for (cnt = 0; cnt < 32; cnt++) {
+			drm_dp_dpcd_read(&dp->aux, 16 * cnt + DP_LINK_BW_SET,
+					 &cmp_1[cnt * 16], 16);
+		}
+
+		pr_info("====================================100 - 2ff\n");
+		print_hex_dump(KERN_CONT, "", DUMP_PREFIX_OFFSET,
+				16, 1,
+				cmp_1, 0x200, false);
+
+		for (cnt = 0; cnt < 32; cnt++) {
+			drm_dp_dpcd_read(&dp->aux, 16 * cnt + 0x2000,
+					 &cmp_1[cnt * 16], 16);
+		}
+		pr_info("====================================2000 - 21ff\n");
+		print_hex_dump(KERN_CONT, "", DUMP_PREFIX_OFFSET,
+				16, 1,
+				cmp_1, 0x200, false);
+
+		break;
+	}
+out:
+	return count;
+}
+static DEVICE_ATTR_WO(debug);
+
 int analogix_dp_bind(struct device *dev, struct drm_device *drm_dev,
 		     struct analogix_dp_plat_data *plat_data)
 {
@@ -1726,6 +1826,8 @@ int analogix_dp_bind(struct device *dev, struct drm_device *drm_dev,
 		drm_encoder_cleanup(dp->encoder);
 		goto err_disable_pm_runtime;
 	}
+
+	device_create_file(dev, &dev_attr_debug);
 
 	return 0;
 
