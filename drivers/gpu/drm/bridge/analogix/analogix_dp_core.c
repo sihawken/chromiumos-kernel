@@ -43,18 +43,49 @@ struct bridge_init {
 	struct device_node *node;
 };
 
-static int analogix_dp_dpcd_write(struct drm_dp_aux *aux, unsigned int offset,
-			       u8 *buffer, int size)
+static int analogix_dp_dpcd_writeb(struct drm_dp_aux *aux, unsigned int offset,
+				   u8 buffer)
 {
-	int i;
 	int retval;
+	u8 val;
 
-	for (i = 0; i < size; i++) {
-		retval = drm_dp_dpcd_writeb(aux, offset + i, buffer[i]);
-		if (retval < 0)
-			return retval;
+	retval = drm_dp_dpcd_writeb(aux, offset, buffer);
+	if (retval < 1)
+		return retval;
+
+	retval = drm_dp_dpcd_readb(aux, offset, &val);
+	if (retval < 1)
+		return retval;
+
+	if (buffer != val) {
+		pr_info("dpcd(write) can't match -> [0] = %x, [1] = %x, offset = %x\n",
+			buffer, val, offset);
+		return -EINVAL;
 	}
-	return size;
+	return 1;
+}
+
+static int analogix_dp_dpcd_readb(struct drm_dp_aux *aux, unsigned int offset,
+				  u8 *valuep)
+{
+	int retval;
+	u8 val;
+
+	retval = drm_dp_dpcd_readb(aux, offset, valuep);
+	if (retval < 1)
+		return retval;
+
+	usleep_range(1000, 1001);
+	retval = drm_dp_dpcd_readb(aux, offset, &val);
+	if (retval < 1)
+		return retval;
+
+	if (valuep[0] != val) {
+		pr_info("dpcd(read) can't match -> [0] = %x, [1] = %x, offset = %x\n",
+			valuep[0], val, offset);
+		return -EINVAL;
+	}
+	return 1;
 }
 
 static int analogix_dp_dpcd_read(struct drm_dp_aux *aux, unsigned int offset,
@@ -64,7 +95,21 @@ static int analogix_dp_dpcd_read(struct drm_dp_aux *aux, unsigned int offset,
 	int retval;
 
 	for (i = 0; i < size; i++) {
-		retval = drm_dp_dpcd_readb(aux, offset + i, &valuep[i]);
+		retval = analogix_dp_dpcd_readb(aux, offset + i, &valuep[i]);
+		if (retval < 0)
+			return retval;
+	}
+	return size;
+}
+
+static int analogix_dp_dpcd_write(struct drm_dp_aux *aux, unsigned int offset,
+			       u8 *buffer, int size)
+{
+	int i;
+	int retval;
+
+	for (i = 0; i < size; i++) {
+		retval = analogix_dp_dpcd_writeb(aux, offset + i, buffer[i]);
 		if (retval < 0)
 			return retval;
 	}
@@ -175,7 +220,7 @@ int analogix_dp_disable_psr(struct device *dev)
 	psr_vsc.DB0 = 0;
 	psr_vsc.DB1 = 0;
 
-	ret = drm_dp_dpcd_writeb(&dp->aux, DP_SET_POWER, DP_SET_POWER_D0);
+	ret = analogix_dp_dpcd_writeb(&dp->aux, DP_SET_POWER, DP_SET_POWER_D0);
 	if (ret != 1)
 		dev_err(dp->dev, "Failed to set DP Power0 %d\n", ret);
 
@@ -187,7 +232,7 @@ static bool analogix_dp_detect_sink_psr(struct analogix_dp_device *dp)
 {
 	unsigned char psr_version;
 
-	drm_dp_dpcd_readb(&dp->aux, DP_PSR_SUPPORT, &psr_version);
+	analogix_dp_dpcd_readb(&dp->aux, DP_PSR_SUPPORT, &psr_version);
 	dev_dbg(dp->dev, "Panel PSR version : %x\n", psr_version);
 
 	return (psr_version & DP_PSR_IS_SUPPORTED) ? true : false;
@@ -198,18 +243,18 @@ static void analogix_dp_enable_sink_psr(struct analogix_dp_device *dp)
 	unsigned char psr_en;
 
 	/* Disable psr function */
-	drm_dp_dpcd_readb(&dp->aux, DP_PSR_EN_CFG, &psr_en);
+	analogix_dp_dpcd_readb(&dp->aux, DP_PSR_EN_CFG, &psr_en);
 	psr_en &= ~DP_PSR_ENABLE;
-	drm_dp_dpcd_writeb(&dp->aux, DP_PSR_EN_CFG, psr_en);
+	analogix_dp_dpcd_writeb(&dp->aux, DP_PSR_EN_CFG, psr_en);
 
 	/* Main-Link transmitter remains active during PSR active states */
 	psr_en = DP_PSR_MAIN_LINK_ACTIVE | DP_PSR_CRC_VERIFICATION;
-	drm_dp_dpcd_writeb(&dp->aux, DP_PSR_EN_CFG, psr_en);
+	analogix_dp_dpcd_writeb(&dp->aux, DP_PSR_EN_CFG, psr_en);
 
 	/* Enable psr function */
 	psr_en = DP_PSR_ENABLE | DP_PSR_MAIN_LINK_ACTIVE |
 		 DP_PSR_CRC_VERIFICATION;
-	drm_dp_dpcd_writeb(&dp->aux, DP_PSR_EN_CFG, psr_en);
+	analogix_dp_dpcd_writeb(&dp->aux, DP_PSR_EN_CFG, psr_en);
 
 	analogix_dp_enable_psr_crc(dp);
 }
@@ -221,17 +266,17 @@ analogix_dp_enable_rx_to_enhanced_mode(struct analogix_dp_device *dp,
 	u8 data;
 	int ret;
 
-	ret = drm_dp_dpcd_readb(&dp->aux, DP_LANE_COUNT_SET, &data);
+	ret = analogix_dp_dpcd_readb(&dp->aux, DP_LANE_COUNT_SET, &data);
 	if (ret < 0)
 		return ret;
 
 	if (enable) {
-		ret = drm_dp_dpcd_writeb(&dp->aux, DP_LANE_COUNT_SET,
+		ret = analogix_dp_dpcd_writeb(&dp->aux, DP_LANE_COUNT_SET,
 					 DP_LANE_COUNT_ENHANCED_FRAME_EN |
 					 DPCD_LANE_COUNT_SET(data));
 		return ret;
 	} else {
-		ret = drm_dp_dpcd_writeb(&dp->aux, DP_LANE_COUNT_SET,
+		ret = analogix_dp_dpcd_writeb(&dp->aux, DP_LANE_COUNT_SET,
 					 DPCD_LANE_COUNT_SET(data));
 		return ret;
 	}
@@ -243,7 +288,7 @@ static int analogix_dp_is_enhanced_mode_available(struct analogix_dp_device *dp,
 	u8 data;
 	int ret;
 
-	ret = drm_dp_dpcd_readb(&dp->aux, DP_MAX_LANE_COUNT, &data);
+	ret = analogix_dp_dpcd_readb(&dp->aux, DP_MAX_LANE_COUNT, &data);
 	if (ret < 0)
 		return ret;
 
@@ -276,7 +321,7 @@ static int analogix_dp_training_pattern_dis(struct analogix_dp_device *dp)
 
 	analogix_dp_set_training_pattern(dp, DP_NONE);
 
-	retval = drm_dp_dpcd_writeb(&dp->aux, DP_TRAINING_PATTERN_SET,
+	retval = analogix_dp_dpcd_writeb(&dp->aux, DP_TRAINING_PATTERN_SET,
 			   	    DP_TRAINING_PATTERN_DISABLE);
 
 	return retval;
@@ -349,7 +394,7 @@ static int analogix_dp_link_start(struct analogix_dp_device *dp)
 	analogix_dp_set_training_pattern(dp, TRAINING_PTN1);
 
 	/* Set RX training pattern */
-	retval = drm_dp_dpcd_writeb(&dp->aux, DP_TRAINING_PATTERN_SET,
+	retval = analogix_dp_dpcd_writeb(&dp->aux, DP_TRAINING_PATTERN_SET,
 				    DP_LINK_SCRAMBLING_DISABLE |
 					DP_TRAINING_PATTERN_1);
 	if (retval < 0)
@@ -529,7 +574,7 @@ static int analogix_dp_process_clock_recovery(struct analogix_dp_device *dp)
 		/* set training pattern 2 for EQ */
 		analogix_dp_set_training_pattern(dp, TRAINING_PTN2);
 
-		retval = drm_dp_dpcd_writeb(&dp->aux, DP_TRAINING_PATTERN_SET,
+		retval = analogix_dp_dpcd_writeb(&dp->aux, DP_TRAINING_PATTERN_SET,
 					    DP_LINK_SCRAMBLING_DISABLE |
 						DP_TRAINING_PATTERN_2);
 		if (retval < 0)
@@ -626,7 +671,7 @@ static int analogix_dp_process_equalizer_training(struct analogix_dp_device *dp)
 		dev_info(dp->dev, "final lane count = %.2x\n",
 			dp->link_train.lane_count);
 
-		retval = drm_dp_dpcd_readb(&dp->aux, DP_MAX_DOWNSPREAD,
+		retval = analogix_dp_dpcd_readb(&dp->aux, DP_MAX_DOWNSPREAD,
 					   &spread);
 		if (retval != 1) {
 			dev_err(dp->dev, "failed to read downspread %d\n",
@@ -678,7 +723,7 @@ static int analogix_dp_get_max_rx_bandwidth(struct analogix_dp_device *dp,
 	 * For DP rev.1.2, Maximum link rate of Main Link lanes
 	 * 0x06 = 1.62 Gbps, 0x0a = 2.7 Gbps, 0x14 = 5.4Gbps
 	 */
-	ret = drm_dp_dpcd_readb(&dp->aux, DP_MAX_LINK_RATE, &data);
+	ret = analogix_dp_dpcd_readb(&dp->aux, DP_MAX_LINK_RATE, &data);
 	if (ret == 1) {
 		*bandwidth = data;
 		return 0;
@@ -696,7 +741,7 @@ static int analogix_dp_get_max_rx_lane_count(struct analogix_dp_device *dp,
 	 * For DP rev.1.1, Maximum number of Main Link lanes
 	 * 0x01 = 1 lane, 0x02 = 2 lanes, 0x04 = 4 lanes
 	 */
-	ret = drm_dp_dpcd_readb(&dp->aux, DP_MAX_LANE_COUNT, &data);
+	ret = analogix_dp_dpcd_readb(&dp->aux, DP_MAX_LANE_COUNT, &data);
 	if (ret == 1) {
 		*lane_count = DPCD_MAX_LANE_COUNT(data);
 		return 0;
@@ -710,20 +755,20 @@ int dp_link_power_down(struct analogix_dp_device *dp)
 	int err;
 	u8 version;
 
-	drm_dp_dpcd_readb(&dp->aux, DP_DPCD_REV, &version);
+	analogix_dp_dpcd_readb(&dp->aux, DP_DPCD_REV, &version);
 
 	/* DP_SET_POWER register is only available on DPCD v1.1 and later */
 	if (version < 0x11)
 		return 0;
 
-	err = drm_dp_dpcd_readb(&dp->aux, DP_SET_POWER, &value);
+	err = analogix_dp_dpcd_readb(&dp->aux, DP_SET_POWER, &value);
 	if (err < 0)
 		return err;
 
 	value &= ~DP_SET_POWER_MASK;
 	value |= DP_SET_POWER_D3;
 
-	err = drm_dp_dpcd_writeb(&dp->aux, DP_SET_POWER, value);
+	err = analogix_dp_dpcd_writeb(&dp->aux, DP_SET_POWER, value);
 	if (err < 0)
 		return err;
 
@@ -736,20 +781,20 @@ static int dp_link_power_up(struct analogix_dp_device *dp)
 	int err;
 	u8 version;
 
-	drm_dp_dpcd_readb(&dp->aux, DP_DPCD_REV, &version);
+	analogix_dp_dpcd_readb(&dp->aux, DP_DPCD_REV, &version);
 
 	/* DP_SET_POWER register is only available on DPCD v1.1 and later */
 	if (version < 0x11)
 		return 0;
 
-	err = drm_dp_dpcd_readb(&dp->aux, DP_SET_POWER, &value);
+	err = analogix_dp_dpcd_readb(&dp->aux, DP_SET_POWER, &value);
 	if (err < 0)
 		return err;
 
 	value &= ~DP_SET_POWER_MASK;
 	value |= DP_SET_POWER_D0;
 
-	err = drm_dp_dpcd_writeb(&dp->aux, DP_SET_POWER, value);
+	err = analogix_dp_dpcd_writeb(&dp->aux, DP_SET_POWER, value);
 	if (err < 0)
 		return err;
 
@@ -1026,18 +1071,18 @@ static int analogix_dp_enable_scramble(struct analogix_dp_device *dp,
 	if (enable) {
 		analogix_dp_enable_scrambling(dp);
 
-		ret = drm_dp_dpcd_readb(&dp->aux, DP_TRAINING_PATTERN_SET, &data);
+		ret = analogix_dp_dpcd_readb(&dp->aux, DP_TRAINING_PATTERN_SET, &data);
 		if (ret)
 			return ret;
-		ret = drm_dp_dpcd_writeb(&dp->aux, DP_TRAINING_PATTERN_SET,
+		ret = analogix_dp_dpcd_writeb(&dp->aux, DP_TRAINING_PATTERN_SET,
 				   (u8)(data & ~DP_LINK_SCRAMBLING_DISABLE));
 	} else {
 		analogix_dp_disable_scrambling(dp);
 
-		ret = drm_dp_dpcd_readb(&dp->aux, DP_TRAINING_PATTERN_SET, &data);
+		ret = analogix_dp_dpcd_readb(&dp->aux, DP_TRAINING_PATTERN_SET, &data);
 		if (ret)
 			return ret;
-		ret = drm_dp_dpcd_writeb(&dp->aux, DP_TRAINING_PATTERN_SET,
+		ret = analogix_dp_dpcd_writeb(&dp->aux, DP_TRAINING_PATTERN_SET,
 				   (u8)(data | DP_LINK_SCRAMBLING_DISABLE));
 	}
 	return ret;
@@ -1634,13 +1679,13 @@ static ssize_t debug_store(struct device *dev,
 
 	switch (val) {
 	case 0x00:
-		drm_dp_dpcd_readb(&dp->aux, DP_SET_POWER, &val);
+		analogix_dp_dpcd_readb(&dp->aux, DP_SET_POWER, &val);
 		dev_info(dev, "DP_SET_POWER = %x\n", val);
 		break;
 	case 1:
 		/* re-training with fast trainig */
 		dev_info(dev, "force to re-training with fast trainig\n");
-		ret = drm_dp_dpcd_readb(&dp->aux, DP_SET_POWER, &val);
+		ret = analogix_dp_dpcd_readb(&dp->aux, DP_SET_POWER, &val);
 		if (ret < 0) {
 			dev_err(dev, "failed to read DP_SET_POWER\n");
 			goto out;
@@ -1649,7 +1694,7 @@ static ssize_t debug_store(struct device *dev,
 		val &= ~DP_SET_POWER_MASK;
 		val |= DP_SET_POWER_D3;
 
-		ret = drm_dp_dpcd_writeb(&dp->aux, DP_SET_POWER, val);
+		ret = analogix_dp_dpcd_writeb(&dp->aux, DP_SET_POWER, val);
 		if (ret < 0) {
 			dev_err(dev, "failed to write DP_SET_POWER to D3 state\n");
 			goto out;
