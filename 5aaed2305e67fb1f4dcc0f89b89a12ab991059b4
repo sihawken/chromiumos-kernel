@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f74a6a97_fbb83da5",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2017-01-03T21:27:51Z",
+      "side": 1,
+      "message": "Only the littles? Did you test out the bigs too? What about GPU and centerlogic? Did you test them?",
+      "range": {
+        "startLine": 9,
+        "startChar": 23,
+        "endLine": 9,
+        "endChar": 38
+      },
+      "revId": "5aaed2305e67fb1f4dcc0f89b89a12ab991059b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f74a6a97_9ba2d97e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2017-01-03T21:27:51Z",
+      "side": 1,
+      "message": "Did you mean registers, or resistors? I\u0027m thinking the latter, but then, it might be worth checking that the PWM register settings are accurate too. We\u0027ve had small rounding issues before, but I guess I wouldn\u0027t expect this large of an error from that.",
+      "range": {
+        "startLine": 23,
+        "startChar": 12,
+        "endLine": 23,
+        "endChar": 21
+      },
+      "revId": "5aaed2305e67fb1f4dcc0f89b89a12ab991059b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f74a6a97_5b1cd1de",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2017-01-03T21:27:51Z",
+      "side": 1,
+      "message": "I\u0027d personally prefer we understand this a little better than \"maybe.\"",
+      "range": {
+        "startLine": 23,
+        "startChar": 0,
+        "endLine": 23,
+        "endChar": 5
+      },
+      "revId": "5aaed2305e67fb1f4dcc0f89b89a12ab991059b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f74a6a97_db9c6145",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2017-01-03T21:27:51Z",
+      "side": 1,
+      "message": "Please file a new bug.",
+      "range": {
+        "startLine": 26,
+        "startChar": 4,
+        "endLine": 26,
+        "endChar": 27
+      },
+      "revId": "5aaed2305e67fb1f4dcc0f89b89a12ab991059b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f74a6a97_9b1db9db",
+        "filename": "arch/arm64/boot/dts/rockchip/rk3399-gru-bob.dtsi",
+        "patchSetId": 2
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2017-01-03T21:27:51Z",
+      "side": 1,
+      "message": "I\u0027m not sure if it\u0027s appropriate in this case, but if we\u0027re really trying to bump up the voltage, then maybe we could look at regulator-microvolt-offset instead?",
+      "range": {
+        "startLine": 121,
+        "startChar": 1,
+        "endLine": 122,
+        "endChar": 37
+      },
+      "revId": "5aaed2305e67fb1f4dcc0f89b89a12ab991059b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
