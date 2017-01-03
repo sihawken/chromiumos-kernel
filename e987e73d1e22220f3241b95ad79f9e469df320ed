@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "77acba9b_d8ecad4c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2017-01-03T23:28:10Z",
+      "side": 1,
+      "message": "Huh? That\u0027s correct I guess, but there\u0027s an external pull down, and we\u0027re reconfiguring this to \"none\" right now, so the default shouldn\u0027t really be relevant.\n\nAre you seeing some real problem here?",
+      "range": {
+        "startLine": 9,
+        "startChar": 12,
+        "endLine": 9,
+        "endChar": 37
+      },
+      "revId": "e987e73d1e22220f3241b95ad79f9e469df320ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
