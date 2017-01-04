@@ -282,6 +282,30 @@
       "revId": "5aaed2305e67fb1f4dcc0f89b89a12ab991059b4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "77acba9b_bbb613d9",
+        "filename": "arch/arm64/boot/dts/rockchip/rk3399-gru-bob.dtsi",
+        "patchSetId": 2
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2017-01-04T01:41:55Z",
+      "side": 1,
+      "message": "I didn\u0027t notice the IC\u0027s were completely different. This sort of change is probably appropriate then.\n\nI\u0027d also like to be sure this passed review by our EE folks.",
+      "parentUuid": "77059a49_c4093e51",
+      "range": {
+        "startLine": 121,
+        "startChar": 1,
+        "endLine": 122,
+        "endChar": 37
+      },
+      "revId": "5aaed2305e67fb1f4dcc0f89b89a12ab991059b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
