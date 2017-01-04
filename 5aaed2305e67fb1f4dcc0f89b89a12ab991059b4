@@ -210,6 +210,30 @@
       "revId": "5aaed2305e67fb1f4dcc0f89b89a12ab991059b4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "77059a49_c4093e51",
+        "filename": "arch/arm64/boot/dts/rockchip/rk3399-gru-bob.dtsi",
+        "patchSetId": 2
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1121105
+      },
+      "writtenOn": "2017-01-04T01:27:19Z",
+      "side": 1,
+      "message": "But, the {min, max} regulator is incorrect for bob borad.",
+      "parentUuid": "f74a6a97_9b1db9db",
+      "range": {
+        "startLine": 121,
+        "startChar": 1,
+        "endLine": 122,
+        "endChar": 37
+      },
+      "revId": "5aaed2305e67fb1f4dcc0f89b89a12ab991059b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
