@@ -22,6 +22,30 @@
       "revId": "e987e73d1e22220f3241b95ad79f9e469df320ed",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "77059a49_84457619",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1142890
+      },
+      "writtenOn": "2017-01-04T09:09:35Z",
+      "side": 1,
+      "message": "You are right, the \"none\" would be better than \"pull_down\". remove this patch.",
+      "parentUuid": "77acba9b_d8ecad4c",
+      "range": {
+        "startLine": 9,
+        "startChar": 12,
+        "endLine": 9,
+        "endChar": 37
+      },
+      "revId": "e987e73d1e22220f3241b95ad79f9e469df320ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
