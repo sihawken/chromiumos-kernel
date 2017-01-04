@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "77acba9b_1b0e1f1d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2017-01-04T01:31:25Z",
+      "side": 1,
+      "message": "\u003e I can get information from the Sch.\n \u003e Little-cpu: BUCK MP8864\n \u003e gpu \u0026 big cpu: BUCK MP8865\n \u003e Center-logic: The other BUCK IC\n\nAh, OK I didn\u0027t even notice the difference on the schematic. If there are actually different IC\u0027s for big vs. little, then I suppose it might make sense. We should probably make sure some EEs are looking into this though, as I\u0027m not sure if this difference is actually expected.",
+      "parentUuid": "77059a49_44442e95",
+      "range": {
+        "startLine": 9,
+        "startChar": 23,
+        "endLine": 9,
+        "endChar": 38
+      },
+      "revId": "5aaed2305e67fb1f4dcc0f89b89a12ab991059b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f74a6a97_9ba2d97e",
         "filename": "/COMMIT_MSG",
         "patchSetId": 2
@@ -131,6 +155,30 @@
       "side": 1,
       "message": "resistors,\nFrankly, do we can ensure the {min, max} pwm regulator is fixed value? (different boards?)",
       "parentUuid": "f74a6a97_9ba2d97e",
+      "range": {
+        "startLine": 23,
+        "startChar": 12,
+        "endLine": 23,
+        "endChar": 21
+      },
+      "revId": "5aaed2305e67fb1f4dcc0f89b89a12ab991059b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "77acba9b_fbe16b12",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2017-01-04T01:31:25Z",
+      "side": 1,
+      "message": "No, I suppose not necessarily. But if we\u0027re blaming this on resistor inaccuracy, then that\u0027s not really acceptable.\n\nBut if there are actual design changes (e.g., the buck IC differences mentioned above), then we should understand and accept them. I have little or no understanding.",
+      "parentUuid": "77059a49_844e16b1",
       "range": {
         "startLine": 23,
         "startChar": 12,
