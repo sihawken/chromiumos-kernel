@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "77acba9b_731bb799",
+        "filename": "drivers/gpu/drm/bridge/analogix/analogix_dp_reg.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 347,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2017-01-05T03:30:15Z",
+      "side": 1,
+      "message": "so... may I ask what those DP_PHY_PD writes are for? Since it\u0027s the same value as RK_AUX_PD, these are surely wrong?",
+      "revId": "a2477899a77ae369f8322d8b74b52b230c4e9543",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
