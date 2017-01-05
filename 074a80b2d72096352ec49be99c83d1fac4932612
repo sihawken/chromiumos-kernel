@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "77acba9b_15b0a322",
+        "filename": "drivers/gpu/drm/bridge/analogix/analogix_dp_core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1191,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2017-01-05T01:03:22Z",
+      "side": 1,
+      "message": "you should test the return value here and print an error otherwise it could fail later and would be hard to explain.\n\nIn particular, this can happen if the cable gets unplugged before you enable the display.",
+      "revId": "074a80b2d72096352ec49be99c83d1fac4932612",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
