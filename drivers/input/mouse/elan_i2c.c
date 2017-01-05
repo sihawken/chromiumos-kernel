@@ -1971,10 +1971,12 @@ static int elan_remove(struct i2c_client *client)
 {
 	struct elan_tp_data *data = i2c_get_clientdata(client);
 
-	sysfs_remove_group(&client->dev.kobj, &elan_sysfs_group);
-	free_irq(data->irq, data);
-	input_unregister_device(data->input);
-	kfree(data);
+	if (data) {
+		sysfs_remove_group(&client->dev.kobj, &elan_sysfs_group);
+		free_irq(data->irq, data);
+		input_unregister_device(data->input);
+		kfree(data);
+	}
 	return 0;
 }
 
@@ -1985,7 +1987,7 @@ static int elan_suspend(struct device *dev)
 	struct elan_tp_data *data = dev_get_drvdata(dev);
 
 	/* Skip the step if it was turned off before. */
-	if (!data->active)
+	if (!data || !data->active)
 		return 0;
 
 	disable_irq(data->irq);
@@ -2028,6 +2030,9 @@ static int elan_reactivate(struct elan_tp_data *data)
 static int elan_resume(struct device *dev)
 {
 	struct elan_tp_data *data = dev_get_drvdata(dev);
+
+	if (!data)
+		return 0;
 
 	if (device_may_wakeup(dev) && data->irq_wake) {
 		disable_irq_wake(data->irq);
