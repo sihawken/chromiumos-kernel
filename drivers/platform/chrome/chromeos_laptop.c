@@ -29,6 +29,8 @@
 #include <linux/interrupt.h>
 #include <linux/module.h>
 #include <linux/platform_device.h>
+#include <linux/gpio_keys.h>
+#include <uapi/linux/input.h>
 
 #define ATMEL_TP_I2C_ADDR	0x4b
 #define ATMEL_TP_I2C_BL_ADDR	0x25
@@ -341,6 +343,44 @@ static int __init chromeos_laptop_dmi_matched(const struct dmi_system_id *id)
 	return 1;
 }
 
+
+struct gpio_keys_button caroline_buttons[] = {
+	{
+		.code = SW_PEN_INSERTED,
+		.gpio = 403, /* TBD */
+		.active_low = 1,
+		.desc = "Pen Eject",
+		.type = EV_SW,
+		/*.wakeup = 1,*/
+	},
+};
+
+static struct gpio_keys_platform_data caroline_gpio_keys_data = {
+	.buttons = caroline_buttons,
+	.nbuttons = 1,
+};
+
+static struct platform_device caroline_gpio_keys_dev = {
+	.name = "gpio-keys",
+	.dev = {
+		.platform_data = &caroline_gpio_keys_data,
+	},
+};
+
+static int __init caroline_dmi_matched(const struct dmi_system_id *id)
+{
+	int err;
+
+	pr_err("DMI Matched %s.\n", id->ident);
+
+	err = platform_device_register(&caroline_gpio_keys_dev);
+	pr_err("%s: platform_device_register returns = %d\n", __func__, err);
+	if (err)
+		return err;
+
+	return chromeos_laptop_dmi_matched(id);
+}
+
 static int chromeos_laptop_probe(struct platform_device *pdev)
 {
 	int i;
@@ -508,6 +548,8 @@ static struct chromeos_laptop bolt = {
 	.has_keyboard_backlight = true,
 };
 
+static struct chromeos_laptop caroline;
+
 #define _CBDD(board_) \
 	.callback = chromeos_laptop_dmi_matched, \
 	.driver_data = (void *)&board_
@@ -618,6 +660,14 @@ static struct dmi_system_id chromeos_laptop_dmi_table[] __initdata = {
 			DMI_MATCH(DMI_PRODUCT_NAME, "Bolt"),
 		},
 		_CBDD(bolt),
+	},
+	{
+		.ident = "Caroline",
+		.matches = {
+			DMI_MATCH(DMI_PRODUCT_NAME, "Caroline"),
+		},
+		.callback = caroline_dmi_matched,
+		.driver_data = (void *)&caroline,
 	},
 	{ }
 };
