@@ -16,6 +16,24 @@
       "revId": "a2477899a77ae369f8322d8b74b52b230c4e9543",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d7f646e5_2303aa79",
+        "filename": "drivers/gpu/drm/bridge/analogix/analogix_dp_reg.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 347,
+      "author": {
+        "id": 1142890
+      },
+      "writtenOn": "2017-01-05T13:37:39Z",
+      "side": 1,
+      "message": "as you know, this driver is also compatible with other devices except our rockchip. But there is some different in this PD register.",
+      "parentUuid": "77acba9b_731bb799",
+      "revId": "a2477899a77ae369f8322d8b74b52b230c4e9543",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
