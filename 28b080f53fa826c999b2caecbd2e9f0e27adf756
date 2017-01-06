@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "77acba9b_91f59965",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2017-01-06T17:24:13Z",
+      "side": 1,
+      "message": "(am from ... ) ?",
+      "revId": "28b080f53fa826c999b2caecbd2e9f0e27adf756",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "77acba9b_71272527",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2017-01-06T17:24:13Z",
+      "side": 1,
+      "message": "4.4 ?",
+      "revId": "28b080f53fa826c999b2caecbd2e9f0e27adf756",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "77acba9b_b111bdcb",
+        "filename": "drivers/mmc/core/mmc.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 354,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2017-01-06T17:24:13Z",
+      "side": 1,
+      "message": "rescanned",
+      "revId": "28b080f53fa826c999b2caecbd2e9f0e27adf756",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "77acba9b_71ce4547",
+        "filename": "drivers/mmc/core/mmc.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1598,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2017-01-06T17:24:13Z",
+      "side": 1,
+      "message": "From the subject line: \"... and possibly other changes\". Is it guaranteed that the block address and the erase size do not change ? What are the other changes mentioned in the subject line ?",
+      "revId": "28b080f53fa826c999b2caecbd2e9f0e27adf756",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
