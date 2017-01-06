@@ -53,6 +53,24 @@
     },
     {
       "key": {
+        "uuid": "77acba9b_f446c3c1",
+        "filename": "drivers/mmc/core/mmc.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 354,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2017-01-06T18:22:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "77acba9b_b111bdcb",
+      "revId": "28b080f53fa826c999b2caecbd2e9f0e27adf756",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "77acba9b_71ce4547",
         "filename": "drivers/mmc/core/mmc.c",
         "patchSetId": 2
@@ -64,6 +82,24 @@
       "writtenOn": "2017-01-06T17:24:13Z",
       "side": 1,
       "message": "From the subject line: \"... and possibly other changes\". Is it guaranteed that the block address and the erase size do not change ? What are the other changes mentioned in the subject line ?",
+      "revId": "28b080f53fa826c999b2caecbd2e9f0e27adf756",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "77acba9b_748393ee",
+        "filename": "drivers/mmc/core/mmc.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1598,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2017-01-06T18:22:26Z",
+      "side": 1,
+      "message": "\u003e Is it guaranteed that the block address and the erase size do not change ? \nNo, I don\u0027t see anything in the spec that specifically says the data is not touched (contrary to ATA spec). However, if a device is changing the user data after an upgrade, we would not have booted from that device and reboot and reinstall right after the upgrade.\n\u003e  What are the other changes mentioned in the subject line ?\nAfter the firmware is upgraded, there could be other changes in EXT_CSD beside the firmware version: how firmware is upgraded for example.\nThere is a risk the FW changes require a reboot [and even a reinstall]: in such case, we would have to the firmware upgrade in coreboot or through a factory/recovery image.",
+      "parentUuid": "77acba9b_71ce4547",
       "revId": "28b080f53fa826c999b2caecbd2e9f0e27adf756",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
