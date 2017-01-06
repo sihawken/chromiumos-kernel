@@ -52,6 +52,24 @@
       "revId": "a2477899a77ae369f8322d8b74b52b230c4e9543",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d7f646e5_63f1a2b2",
+        "filename": "drivers/gpu/drm/bridge/analogix/analogix_dp_reg.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 347,
+      "author": {
+        "id": 1142890
+      },
+      "writtenOn": "2017-01-06T06:31:12Z",
+      "side": 1,
+      "message": "Oh, I get it.\nI should fix incorrect bit in ANALOG_TOTAL.\nThanks.",
+      "parentUuid": "77acba9b_c4cbd4af",
+      "revId": "a2477899a77ae369f8322d8b74b52b230c4e9543",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
