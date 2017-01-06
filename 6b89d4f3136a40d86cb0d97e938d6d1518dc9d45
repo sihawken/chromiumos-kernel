@@ -52,6 +52,24 @@
       "revId": "6b89d4f3136a40d86cb0d97e938d6d1518dc9d45",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d7f646e5_a3d67a0f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1142890
+      },
+      "writtenOn": "2017-01-06T06:29:20Z",
+      "side": 1,
+      "message": "Thanks for your comment.",
+      "parentUuid": "77acba9b_447ee480",
+      "revId": "6b89d4f3136a40d86cb0d97e938d6d1518dc9d45",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
