@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "77acba9b_566daf1b",
+        "filename": "drivers/mmc/core/mmc.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 355,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2017-01-07T00:51:56Z",
+      "side": 1,
+      "message": "What happens if the number of partitions or their size changes ? Seems to me this code is really highly vulnerable :-(.",
+      "revId": "85e68cb942e2ef44ad43bbba0e1afdd4ce722c02",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "77acba9b_362afbee",
+        "filename": "drivers/mmc/core/mmc.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 725,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2017-01-07T00:51:56Z",
+      "side": 1,
+      "message": "Unnecessary whitespace change",
+      "revId": "85e68cb942e2ef44ad43bbba0e1afdd4ce722c02",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
