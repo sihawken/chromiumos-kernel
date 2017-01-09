@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "77acba9b_8812c307",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_drv.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2017-01-09T16:39:55Z",
+      "side": 1,
+      "message": "Ah, that makes sense actually.  The system doesn\u0027t know that there is no driver for this so it guesses EPROBE_DEFER.\n\nI think just wrapping this whole function in the #ifdef and having an alternate (no-op) version of the function will keep things cleanest.",
+      "parentUuid": "77acba9b_283297b8",
+      "range": {
+        "startLine": 119,
+        "startChar": 2,
+        "endLine": 122,
+        "endChar": 3
+      },
+      "revId": "20634b1476c3e80bf75ced7f6ccaf7e1e953da15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "77acba9b_c8a59bee",
         "filename": "drivers/gpu/drm/rockchip/rockchip_drm_drv.c",
         "patchSetId": 1
