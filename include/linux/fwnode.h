@@ -36,4 +36,5 @@ struct fwnode_handle *fwnode_get_next_child_node(struct fwnode_handle *node,
 struct fwnode_handle *fwnode_get_named_child_node(struct fwnode_handle *node,
 						  const char *childname);
 
+
 #endif
