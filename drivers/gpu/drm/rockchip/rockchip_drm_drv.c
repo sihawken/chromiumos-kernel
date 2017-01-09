@@ -494,6 +494,30 @@ static const struct dev_pm_ops rockchip_drm_pm_ops = {
 				rockchip_drm_sys_resume)
 };
 
+static int rockchip_drm_of_match_driver(struct device_driver *drv, void *data)
+{
+	struct device_node *node = data;
+
+	if (!drv->of_match_table || !node)
+		return 0;
+
+	if (!of_match_node(drv->of_match_table, node))
+		return 0;
+
+	pr_debug("found driver for node:%s\n", node->full_name);
+	return 1;
+}
+
+static int rockchip_drm_of_find_driver(struct device_node *device)
+{
+	int ret;
+
+	ret = bus_for_each_drv(&platform_bus_type, NULL, device,
+			       rockchip_drm_of_match_driver);
+
+	return ret > 0;
+}
+
 static int compare_of(struct device *dev, void *data)
 {
 	struct device_node *np = data;
@@ -519,7 +543,8 @@ static void rockchip_add_endpoints(struct device *dev,
 			continue;
 		}
 
-		component_match_add(dev, match, compare_of, remote);
+		if (rockchip_drm_of_find_driver(remote))
+			component_match_add(dev, match, compare_of, remote);
 		of_node_put(remote);
 	}
 }
@@ -598,7 +623,9 @@ static int rockchip_drm_platform_probe(struct platform_device *pdev)
 			is_support_iommu = false;
 		}
 
-		component_match_add(dev, &match, compare_of, port->parent);
+		if (rockchip_drm_of_find_driver(port->parent))
+			component_match_add(dev, &match, compare_of,
+					    port->parent);
 		of_node_put(port);
 	}
 
@@ -655,7 +682,27 @@ static struct platform_driver rockchip_drm_platform_driver = {
 	},
 };
 
-module_platform_driver(rockchip_drm_platform_driver);
+static int __init rockchip_drm_init(void)
+{
+	int ret;
+
+	ret = platform_driver_register(&rockchip_drm_platform_driver);
+	if (ret) {
+		pr_err("failed to register rockchip_drm driver!\n");
+		return ret;
+	}
+
+	return 0;
+}
+
+static void __exit rockchip_drm_fini(void)
+{
+	platform_driver_unregister(&rockchip_drm_platform_driver);
+}
+
+/* Use late_initcall() to register it after component drivers */
+late_initcall(rockchip_drm_init);
+module_exit(rockchip_drm_fini);
 
 MODULE_AUTHOR("Mark Yao <mark.yao@rock-chips.com>");
 MODULE_DESCRIPTION("ROCKCHIP DRM Driver");
