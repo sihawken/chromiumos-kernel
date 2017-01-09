@@ -252,9 +252,11 @@ static int rockchip_drm_load(struct drm_device *drm_dev, unsigned long flags)
 	if (!private)
 		return -ENOMEM;
 
+#ifdef CONFIG_ARM_RK3399_DMC_DEVFREQ
 	ret = rockchip_initialize_devfreq(dev, private);
 	if (ret)
 		return ret;
+#endif
 
 	ret = rockchip_initialize_kthread(&private->commit);
 	if (ret)
