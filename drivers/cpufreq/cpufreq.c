@@ -108,7 +108,7 @@ static DEFINE_RWLOCK(cpufreq_driver_lock);
 DEFINE_MUTEX(cpufreq_governor_lock);
 
 /* Flag to suspend/resume CPUFreq governors */
-static bool cpufreq_suspended;
+bool cpufreq_suspended;
 
 static inline bool has_target(void)
 {
@@ -1627,11 +1627,14 @@ int cpufreq_generic_suspend(struct cpufreq_policy *policy)
 	pr_debug("%s: Setting suspend-freq: %u\n", __func__,
 			policy->suspend_freq);
 
+	pr_info("DOUG: %s: setting target at %u\n", __func__, (unsigned int)policy->suspend_freq);
 	ret = __cpufreq_driver_target(policy, policy->suspend_freq,
 			CPUFREQ_RELATION_H);
 	if (ret)
 		pr_err("%s: unable to set suspend-freq: %u. err: %d\n",
 				__func__, policy->suspend_freq, ret);
+
+	pr_info("DOUG: %s: now at %u\n", __func__, __cpufreq_get(policy));
 
 	return ret;
 }

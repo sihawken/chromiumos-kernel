@@ -42,6 +42,9 @@ static struct freq_attr *cpufreq_dt_attr[] = {
 	NULL,
 };
 
+#include <linux/kgdb.h>
+extern bool cpufreq_suspended;
+
 static int set_target(struct cpufreq_policy *policy, unsigned int index)
 {
 	struct dev_pm_opp *opp;
@@ -62,6 +65,11 @@ static int set_target(struct cpufreq_policy *policy, unsigned int index)
 	freq_exact = freq_Hz;
 	new_freq = freq_Hz / 1000;
 	old_freq = clk_get_rate(cpu_clk) / 1000;
+
+	pr_info("DOUG: %s: %u => %u\n", __func__, old_freq, new_freq);
+	if (cpufreq_suspended) {
+		kgdb_breakpoint();
+	}
 
 	if (!IS_ERR(cpu_reg)) {
 		unsigned long opp_freq;

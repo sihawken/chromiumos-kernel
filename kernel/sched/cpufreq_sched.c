@@ -84,6 +84,8 @@ static void cpufreq_sched_try_driver_target(struct cpufreq_policy *policy,
 					       gd->up_throttle_nsec);
 		gd->down_throttle = ktime_add_ns(ktime_get(),
 						 gd->down_throttle_nsec);
+	} else {
+		pr_info("DOUG: skipping target (%u) due to stopped\n", freq);
 	}
 
 	mutex_unlock(&gd->started_mutex);
