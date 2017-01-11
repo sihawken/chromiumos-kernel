@@ -107,6 +107,7 @@ struct vop {
 	struct device *dev;
 	struct drm_device *drm_dev;
 	bool is_enabled;
+	bool in_standby;
 
 	struct vop_win *afbdc_win;
 
@@ -577,11 +578,7 @@ static int vop_enable(struct drm_crtc *crtc)
 	 */
 	vop->is_enabled = true;
 
-	spin_lock(&vop->reg_lock);
-
-	VOP_CTRL_SET(vop, standby, 0);
-
-	spin_unlock(&vop->reg_lock);
+	rockchip_drm_vop_set_standby(crtc, false);
 
 	enable_irq(vop->irq);
 
@@ -609,6 +606,8 @@ static void vop_crtc_disable(struct drm_crtc *crtc)
 		return;
 
 	mutex_lock(&vop->vop_lock);
+	rockchip_drm_vop_set_standby(crtc, false);
+
 	/*
 	 * We need to make sure that all windows are disabled before we
 	 * disable that crtc. Otherwise we might try to scan from a destroyed
@@ -640,11 +639,7 @@ static void vop_crtc_disable(struct drm_crtc *crtc)
 	reinit_completion(&vop->dsp_hold_completion);
 	vop_dsp_hold_valid_irq_enable(vop);
 
-	spin_lock(&vop->reg_lock);
-
-	VOP_CTRL_SET(vop, standby, 1);
-
-	spin_unlock(&vop->reg_lock);
+	rockchip_drm_vop_set_standby(crtc, true);
 
 	wait_for_completion(&vop->dsp_hold_completion);
 
@@ -1159,11 +1154,7 @@ static void vop_crtc_enable(struct drm_crtc *crtc)
 		reinit_completion(&vop->dsp_hold_completion);
 		vop_dsp_hold_valid_irq_enable(vop);
 
-		spin_lock(&vop->reg_lock);
-
-		VOP_CTRL_SET(vop, standby, 1);
-
-		spin_unlock(&vop->reg_lock);
+		rockchip_drm_vop_set_standby(crtc, true);
 
 		wait_for_completion(&vop->dsp_hold_completion);
 
@@ -1223,7 +1214,7 @@ static void vop_crtc_enable(struct drm_crtc *crtc)
 
 	clk_set_rate(vop->dclk, adjusted_mode->clock * 1000);
 
-	VOP_CTRL_SET(vop, standby, 0);
+	rockchip_drm_vop_set_standby(crtc, false);
 	mutex_unlock(&vop->vop_lock);
 }
 
@@ -1731,6 +1722,28 @@ out:
 	return ret;
 }
 EXPORT_SYMBOL(rockchip_drm_wait_line_flag);
+
+void rockchip_drm_vop_set_standby(struct drm_crtc *crtc, bool standby)
+{
+	struct vop *vop = to_vop(crtc);
+
+	WARN_ON(!mutex_is_locked(&vop->vop_lock));
+
+	if (!crtc || !vop->is_enabled || vop->in_standby == standby)
+		return;
+
+	spin_lock(&vop->reg_lock);
+
+	vop->in_standby = standby;
+	if (standby)
+		VOP_CTRL_SET(vop, standby, 1);
+	else
+		VOP_CTRL_SET(vop, standby, 0);
+
+	spin_unlock(&vop->reg_lock);
+
+}
+EXPORT_SYMBOL(rockchip_drm_vop_set_standby);
 
 static int vop_bind(struct device *dev, struct device *master, void *data)
 {

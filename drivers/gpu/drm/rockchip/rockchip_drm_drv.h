@@ -101,6 +101,7 @@ void rockchip_drm_dma_detach_device(struct drm_device *drm_dev,
 				    struct device *dev);
 int rockchip_drm_wait_line_flag(struct drm_crtc *crtc, unsigned int line_num,
 				unsigned int mstimeout);
+void rockchip_drm_vop_set_standby(struct drm_crtc *crtc, bool enabled);
 
 void rockchip_drm_enable_dmc(struct rockchip_drm_private *priv);
 void rockchip_drm_disable_dmc(struct rockchip_drm_private *priv);
