@@ -607,6 +607,28 @@ err_put_pm_runtime:
 	return ret;
 }
 
+void rockchip_drm_set_win_enabled(struct drm_crtc *crtc, bool enabled)
+{
+	struct vop *vop = to_vop(crtc);
+	int i;
+
+	spin_lock(&vop->reg_lock);
+
+	for (i = 0; i < vop->data->win_size; i++) {
+		struct vop_win *vop_win = &vop->win[i];
+		const struct vop_win_data *win = vop_win->data;
+
+		VOP_WIN_SET(vop, win, enable,
+			    enabled && vop_win->base.crtc == crtc);
+	}
+
+	VOP_AFBDC_SET(vop, enable, enabled && vop->afbdc_win != NULL);
+
+	vop_cfg_done(vop);
+
+	spin_unlock(&vop->reg_lock);
+}
+
 static void vop_crtc_disable(struct drm_crtc *crtc)
 {
 	struct vop *vop = to_vop(crtc);
