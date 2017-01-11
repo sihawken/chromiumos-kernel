@@ -122,6 +122,7 @@ struct vop {
 	struct completion line_flag_completion;
 
 	const struct vop_data *data;
+	u8 win_store;
 
 	uint32_t *regsbak;
 	void __iomem *regs;
@@ -595,6 +596,34 @@ err_disable_hclk:
 err_put_pm_runtime:
 	pm_runtime_put_sync(vop->dev);
 	return ret;
+}
+
+void vop_disable_win(struct drm_crtc * crtc, bool enabled)
+{
+	struct vop *vop = to_vop(crtc);
+	int i;
+
+	for (i = 0; i < vop->data->win_size; i++) {
+		struct vop_win *vop_win = &vop->win[i];
+		const struct vop_win_data *win = vop_win->data;
+
+		spin_lock(&vop->reg_lock);
+		if (enabled) {
+			vop->win_store |= VOP_WIN_GET(vop, win, enable) << i;
+			VOP_WIN_SET(vop, win, enable, false);
+		} else {
+			VOP_WIN_SET(vop, win, enable,
+				    (vop->win_store >> i) & 0x01);
+		}
+		spin_unlock(&vop->reg_lock);
+	}
+
+	if (!enabled)
+		vop->win_store = 0;
+
+	if (vop->data->afbdc)
+		VOP_AFBDC_SET(vop, enable, enabled);
+	vop_cfg_done(vop);
 }
 
 static void vop_crtc_disable(struct drm_crtc *crtc)
@@ -1214,6 +1243,7 @@ static void vop_crtc_enable(struct drm_crtc *crtc)
 
 	clk_set_rate(vop->dclk, adjusted_mode->clock * 1000);
 
+	vop->win_store = 0;
 	rockchip_drm_vop_set_standby(crtc, false);
 	mutex_unlock(&vop->vop_lock);
 }

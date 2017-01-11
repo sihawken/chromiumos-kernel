@@ -105,5 +105,6 @@ void rockchip_drm_vop_set_standby(struct drm_crtc *crtc, bool enabled);
 
 void rockchip_drm_enable_dmc(struct rockchip_drm_private *priv);
 void rockchip_drm_disable_dmc(struct rockchip_drm_private *priv);
+void vop_disable_win(struct drm_crtc * crtc, bool enabled);
 
 #endif /* _ROCKCHIP_DRM_DRV_H_ */
