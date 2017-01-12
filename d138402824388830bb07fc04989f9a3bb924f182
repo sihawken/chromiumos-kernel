@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "83de51f5_ca9f99a3",
+        "filename": "net/mac80211-4.2/mesh_hwmp.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 300,
+      "author": {
+        "id": 1124994
+      },
+      "writtenOn": "2017-01-12T19:03:15Z",
+      "side": 1,
+      "message": "could you convert jiffies to msec instead of assuming 1jiffie \u003d\u003d 10msec",
+      "revId": "d138402824388830bb07fc04989f9a3bb924f182",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "83de51f5_ca06b905",
+        "filename": "net/mac80211-4.2/mesh_hwmp.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 301,
+      "author": {
+        "id": 1124994
+      },
+      "writtenOn": "2017-01-12T19:03:15Z",
+      "side": 1,
+      "message": "could you make these macro names more descriptive ?",
+      "revId": "d138402824388830bb07fc04989f9a3bb924f182",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "83de51f5_aae815f7",
+        "filename": "net/mac80211-4.2/mesh_hwmp.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 311,
+      "author": {
+        "id": 1124994
+      },
+      "writtenOn": "2017-01-12T19:03:15Z",
+      "side": 1,
+      "message": "could you use long to  match with  last_tx ?",
+      "revId": "d138402824388830bb07fc04989f9a3bb924f182",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "83de51f5_2af505d4",
+        "filename": "net/mac80211-4.2/mesh_hwmp.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 338,
+      "author": {
+        "id": 1124994
+      },
+      "writtenOn": "2017-01-12T19:03:15Z",
+      "side": 1,
+      "message": "could you describe the mathematical formula in a comment ?",
+      "revId": "d138402824388830bb07fc04989f9a3bb924f182",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
