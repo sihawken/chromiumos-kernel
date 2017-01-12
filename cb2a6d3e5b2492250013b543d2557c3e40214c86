@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c365a9f6_6cd6b3aa",
+        "filename": "drivers/net/phy/realtek.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1000016
+      },
+      "writtenOn": "2017-01-12T13:17:58Z",
+      "side": 1,
+      "message": "hijacking the parent node is not terribly great\nand at least you need to document your new binding",
+      "range": {
+        "startLine": 144,
+        "startChar": 28,
+        "endLine": 144,
+        "endChar": 61
+      },
+      "revId": "cb2a6d3e5b2492250013b543d2557c3e40214c86",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
