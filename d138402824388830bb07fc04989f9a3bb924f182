@@ -67,6 +67,29 @@
       "revId": "d138402824388830bb07fc04989f9a3bb924f182",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "83de51f5_b5439654",
+        "filename": "net/mac80211-4.2/sta_info.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 450,
+      "author": {
+        "id": 1148838
+      },
+      "writtenOn": "2017-01-12T19:55:32Z",
+      "side": 1,
+      "message": "these variable names seem too general to wrapped inside CONFIG_MAC80211_MESH. For example like line#476 the last_rx. Since this is only for HWMP can we add a prefix of \"mesh_\" or \"hwmp_\"?",
+      "range": {
+        "startLine": 448,
+        "startChar": 15,
+        "endLine": 450,
+        "endChar": 16
+      },
+      "revId": "d138402824388830bb07fc04989f9a3bb924f182",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
