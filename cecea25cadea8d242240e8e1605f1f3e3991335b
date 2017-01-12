@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "83de51f5_d6ef40c8",
+        "filename": "net/mac80211-4.2/mesh_hwmp.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 353,
+      "author": {
+        "id": 1148838
+      },
+      "writtenOn": "2017-01-12T23:53:41Z",
+      "side": 1,
+      "message": "ARITH_SHIFT is used to keep precision during calculation. In this statement the ARITH_SHIFT is not \u003c\u003c-ed and by \u003e\u003e it will drop the valur to 0 quickly. Imagine the extreme case that delta is 0, it will become: bitrate_avg \u003d bitrate_avg * 64 \u003e\u003e (6 + 8) \u003d bitrate_avg \u003e\u003e 8.",
+      "range": {
+        "startLine": 353,
+        "startChar": 28,
+        "endLine": 353,
+        "endChar": 39
+      },
+      "revId": "cecea25cadea8d242240e8e1605f1f3e3991335b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "83de51f5_d6c66048",
+        "filename": "net/mac80211-4.2/mesh_hwmp.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 353,
+      "author": {
+        "id": 1148838
+      },
+      "writtenOn": "2017-01-12T23:53:41Z",
+      "side": 1,
+      "message": "this is the only place using TIME_CONST_SHIFT which is 6 for 64. If TIME_CONST is not 64, ex. 640, then this will not match. Consider LOG2 is hard to be defined, can we scale, or normalize,  \"delta\" and \"TIME_CONST 0 delta\" to 10ms jiffies?",
+      "range": {
+        "startLine": 353,
+        "startChar": 9,
+        "endLine": 353,
+        "endChar": 25
+      },
+      "revId": "cecea25cadea8d242240e8e1605f1f3e3991335b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
