@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "83de51f5_16a94866",
+        "filename": "net/mac80211-4.2/mesh_hwmp.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 300,
+      "author": {
+        "id": 1136209
+      },
+      "writtenOn": "2017-01-12T23:11:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "83de51f5_ca9f99a3",
+      "revId": "d138402824388830bb07fc04989f9a3bb924f182",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "83de51f5_ca06b905",
         "filename": "net/mac80211-4.2/mesh_hwmp.c",
         "patchSetId": 3
@@ -30,6 +48,24 @@
       "writtenOn": "2017-01-12T19:03:15Z",
       "side": 1,
       "message": "could you make these macro names more descriptive ?",
+      "revId": "d138402824388830bb07fc04989f9a3bb924f182",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "83de51f5_96dc58fa",
+        "filename": "net/mac80211-4.2/mesh_hwmp.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 301,
+      "author": {
+        "id": 1136209
+      },
+      "writtenOn": "2017-01-12T23:11:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "83de51f5_ca06b905",
       "revId": "d138402824388830bb07fc04989f9a3bb924f182",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "83de51f5_b6e15cb2",
+        "filename": "net/mac80211-4.2/mesh_hwmp.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 311,
+      "author": {
+        "id": 1136209
+      },
+      "writtenOn": "2017-01-12T23:11:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "83de51f5_aae815f7",
+      "revId": "d138402824388830bb07fc04989f9a3bb924f182",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "83de51f5_2af505d4",
         "filename": "net/mac80211-4.2/mesh_hwmp.c",
         "patchSetId": 3
@@ -70,6 +124,24 @@
     },
     {
       "key": {
+        "uuid": "83de51f5_56d6f0d7",
+        "filename": "net/mac80211-4.2/mesh_hwmp.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 338,
+      "author": {
+        "id": 1136209
+      },
+      "writtenOn": "2017-01-12T23:11:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "83de51f5_2af505d4",
+      "revId": "d138402824388830bb07fc04989f9a3bb924f182",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "83de51f5_b5439654",
         "filename": "net/mac80211-4.2/sta_info.h",
         "patchSetId": 3
@@ -81,6 +153,30 @@
       "writtenOn": "2017-01-12T19:55:32Z",
       "side": 1,
       "message": "these variable names seem too general to wrapped inside CONFIG_MAC80211_MESH. For example like line#476 the last_rx. Since this is only for HWMP can we add a prefix of \"mesh_\" or \"hwmp_\"?",
+      "range": {
+        "startLine": 448,
+        "startChar": 15,
+        "endLine": 450,
+        "endChar": 16
+      },
+      "revId": "d138402824388830bb07fc04989f9a3bb924f182",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "83de51f5_b6087ca2",
+        "filename": "net/mac80211-4.2/sta_info.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 450,
+      "author": {
+        "id": 1136209
+      },
+      "writtenOn": "2017-01-12T23:11:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "83de51f5_b5439654",
       "range": {
         "startLine": 448,
         "startChar": 15,
