@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c3a049a8_97f4acd9",
+        "filename": "net/mac80211-4.2/mesh_hwmp.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 308,
+      "author": {
+        "id": 1148838
+      },
+      "writtenOn": "2017-01-13T19:11:15Z",
+      "side": 1,
+      "message": "1. From http://lxr.free-electrons.com/source/include/linux/log2.h?v\u003d3.18#L85, log2() expands to 64 comparisons at runtime which is not optimal.\n\nMy suggest is keep SHIFT as 6 (log2(64)) and normalize the TIME_CONST to 64, that is, make TIME_CONST and delta both in unit of (jiffies(x) / jiffies(10)) \u003c\u003c ARITH_SHIFT, and optimized to (jiffies(x) \u003c\u003c ARITH_SHIFT) / jiffies(10).\n\n2. Since you incorporate \"\u003c\u003c ARITH_SHIFT\" into TIME_CONST, so suggest also incorporate \"\u003e\u003e ARITH_SHIFT\" into TIME_CONST_SHIFT.\n\n3. And suggest to take the MESH_TIME_CONST back here since do not need log2 check if adopt (1).",
+      "revId": "930d47bde16a30bdf4c4622eeb623e67bb6ef73d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c3a049a8_371ea091",
+        "filename": "net/mac80211-4.2/mesh_hwmp.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 345,
+      "author": {
+        "id": 1148838
+      },
+      "writtenOn": "2017-01-13T19:11:15Z",
+      "side": 1,
+      "message": "suggest to change the order of these two statements because unsigned long \u003c\u003c 8 may overflow.",
+      "range": {
+        "startLine": 343,
+        "startChar": 0,
+        "endLine": 345,
+        "endChar": 21
+      },
+      "revId": "930d47bde16a30bdf4c4622eeb623e67bb6ef73d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
