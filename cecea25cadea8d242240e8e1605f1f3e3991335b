@@ -45,6 +45,54 @@
       "revId": "cecea25cadea8d242240e8e1605f1f3e3991335b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "83de51f5_e36ac3c5",
+        "filename": "net/mac80211-4.2/mesh_hwmp.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 353,
+      "author": {
+        "id": 1136209
+      },
+      "writtenOn": "2017-01-13T07:16:41Z",
+      "side": 1,
+      "message": "ARITH_SHIFT is \u003c\u003ced in delta and TIME_CONST already.",
+      "parentUuid": "83de51f5_d6ef40c8",
+      "range": {
+        "startLine": 353,
+        "startChar": 28,
+        "endLine": 353,
+        "endChar": 39
+      },
+      "revId": "cecea25cadea8d242240e8e1605f1f3e3991335b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "83de51f5_83941787",
+        "filename": "net/mac80211-4.2/mesh_hwmp.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 353,
+      "author": {
+        "id": 1136209
+      },
+      "writtenOn": "2017-01-13T07:16:41Z",
+      "side": 1,
+      "message": "Not sure if I understand. This is just a computation optimization so that instead of doing \"divided by TIME_CONST\" it does \"bit shifting by TIME_CONST_SHIFT\". TIME_CONST and delta are in jiffies already. If you mean to say maintaining them in \"10ms\" fixed unit, we\u0027d have to do jiffies_to_msecs conversion for every packet, which is not something I want to do. Also this is independent of the \"divided by TIME_CONST\" operation.\n\nwhat I can do is include ilog2.h for the TIME_CONST_SHIFT macro and find a place to add a WARN_ON if TIME_CONST is not a power of 2, similar to the ewma_init() implementation of average.c\nhttp://lxr.free-electrons.com/source/lib/average.c?v\u003d3.14",
+      "parentUuid": "83de51f5_d6c66048",
+      "range": {
+        "startLine": 353,
+        "startChar": 9,
+        "endLine": 353,
+        "endChar": 25
+      },
+      "revId": "cecea25cadea8d242240e8e1605f1f3e3991335b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
