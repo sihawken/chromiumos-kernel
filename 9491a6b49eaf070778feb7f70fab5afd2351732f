@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c3a049a8_3d03da87",
+        "filename": "drivers/gpu/drm/evdi/evdi_connector.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1150560
+      },
+      "writtenOn": "2017-01-14T02:49:20Z",
+      "side": 1,
+      "message": "shouldnt it be htotal * vtotal?",
+      "revId": "9491a6b49eaf070778feb7f70fab5afd2351732f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c3a049a8_1d23760c",
+        "filename": "drivers/gpu/drm/evdi/evdi_ioc32.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1150560
+      },
+      "writtenOn": "2017-01-14T02:49:20Z",
+      "side": 1,
+      "message": "there already is a way in DRM/KMS for user to try to set any mode, no need to inject them here.",
+      "revId": "9491a6b49eaf070778feb7f70fab5afd2351732f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c3a049a8_bd2b4ae6",
+        "filename": "drivers/gpu/drm/evdi/evdi_painter.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1150560
+      },
+      "writtenOn": "2017-01-14T02:49:20Z",
+      "side": 1,
+      "message": "there is max pixel clock supported by the monitor in EDID.\nsee mode_in_range() and https://en.wikipedia.org/wiki/Extended_Display_Identification_Data EDID Monitor Range Limits Descriptor section\n\ninferring it from some userspace modes is not a good idea.\n\nyou could also try to limit it if you know type of connector (single/dual link DVI is 165Mhz (*2 for dual)) or DP (number of lanes * lane bandwidth) or HDMI (different rates depending on supported HDMI version).",
+      "revId": "9491a6b49eaf070778feb7f70fab5afd2351732f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
