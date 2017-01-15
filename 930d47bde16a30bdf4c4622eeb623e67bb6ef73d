@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "c3a049a8_53932f3f",
+        "filename": "net/mac80211-4.2/mesh_hwmp.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 308,
+      "author": {
+        "id": 1136209
+      },
+      "writtenOn": "2017-01-15T00:32:44Z",
+      "side": 1,
+      "message": "1. as discussed, I changed the macros to variables and initialize once. This way we don\u0027t have extra runtime computations.\n2. done\n3. done",
+      "parentUuid": "c3a049a8_97f4acd9",
+      "revId": "930d47bde16a30bdf4c4622eeb623e67bb6ef73d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c3a049a8_371ea091",
         "filename": "net/mac80211-4.2/mesh_hwmp.c",
         "patchSetId": 5
@@ -30,6 +48,30 @@
       "writtenOn": "2017-01-13T19:11:15Z",
       "side": 1,
       "message": "suggest to change the order of these two statements because unsigned long \u003c\u003c 8 may overflow.",
+      "range": {
+        "startLine": 343,
+        "startChar": 0,
+        "endLine": 345,
+        "endChar": 21
+      },
+      "revId": "930d47bde16a30bdf4c4622eeb623e67bb6ef73d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c3a049a8_73883309",
+        "filename": "net/mac80211-4.2/mesh_hwmp.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 345,
+      "author": {
+        "id": 1136209
+      },
+      "writtenOn": "2017-01-15T00:32:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c3a049a8_371ea091",
       "range": {
         "startLine": 343,
         "startChar": 0,
