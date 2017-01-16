@@ -14,12 +14,18 @@
 #include <drm/drm_panel.h>
 #include "drm.h"
 
+extern void panel_simple_powerwash(struct drm_panel *panel);
 static int tegra_connector_get_modes(struct drm_connector *connector)
 {
 	struct tegra_output *output = connector_to_output(connector);
 	struct edid *edid = NULL;
 	int err = 0;
+	static bool power_washed = false;
 
+	if (!power_washed) {
+		panel_simple_powerwash(output->panel);
+		power_washed = true;
+	}
 
 	if (output->edid) {
 		edid = kmemdup(output->edid, sizeof(*edid), GFP_KERNEL);

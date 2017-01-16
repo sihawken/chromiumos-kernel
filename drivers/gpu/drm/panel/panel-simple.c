@@ -243,8 +243,9 @@ static const struct drm_panel_funcs panel_simple_funcs = {
 	.get_modes = panel_simple_get_modes,
 };
 
-static void panel_simple_powerwash(struct panel_simple *p)
+void panel_simple_powerwash(struct drm_panel *panel)
 {
+	struct panel_simple *p = to_panel_simple(panel);
 	int err;
 
 	if (p->backlight) {
@@ -263,6 +264,7 @@ static void panel_simple_powerwash(struct panel_simple *p)
 	if (p->desc->delay.unprepare)
 		msleep(p->desc->delay.unprepare);
 }
+EXPORT_SYMBOL(panel_simple_powerwash);
 
 static int panel_simple_probe(struct device *dev, const struct panel_desc *desc)
 {
@@ -339,8 +341,6 @@ static int panel_simple_probe(struct device *dev, const struct panel_desc *desc)
 	if (err < 0)
 		goto free_ddc;
 	dev_set_drvdata(dev, panel);
-
-	panel_simple_powerwash(panel);
 	return 0;
 
 free_ddc:
