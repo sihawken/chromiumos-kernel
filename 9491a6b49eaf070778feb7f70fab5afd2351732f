@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "631cfdaf_c9cdd5b5",
+        "filename": "drivers/gpu/drm/evdi/evdi_connector.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1144694
+      },
+      "writtenOn": "2017-01-16T14:10:32Z",
+      "side": 1,
+      "message": "I have changed the naming in next commit.\nThe problem is more about screen area that particular USB3 device can handle rather than capabilities of the connected monitor.",
+      "parentUuid": "c3a049a8_3d03da87",
+      "revId": "9491a6b49eaf070778feb7f70fab5afd2351732f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c3a049a8_1d23760c",
         "filename": "drivers/gpu/drm/evdi/evdi_ioc32.c",
         "patchSetId": 1
@@ -36,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "c365a9f6_afeffdc8",
+        "filename": "drivers/gpu/drm/evdi/evdi_ioc32.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1144694
+      },
+      "writtenOn": "2017-01-16T14:10:32Z",
+      "side": 1,
+      "message": "In the next commit we do not send any mode list.\nJust the maximum area that connected device can handle.",
+      "parentUuid": "c3a049a8_1d23760c",
+      "revId": "9491a6b49eaf070778feb7f70fab5afd2351732f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c3a049a8_bd2b4ae6",
         "filename": "drivers/gpu/drm/evdi/evdi_painter.c",
         "patchSetId": 1
@@ -47,6 +83,24 @@
       "writtenOn": "2017-01-14T02:49:20Z",
       "side": 1,
       "message": "there is max pixel clock supported by the monitor in EDID.\nsee mode_in_range() and https://en.wikipedia.org/wiki/Extended_Display_Identification_Data EDID Monitor Range Limits Descriptor section\n\ninferring it from some userspace modes is not a good idea.\n\nyou could also try to limit it if you know type of connector (single/dual link DVI is 165Mhz (*2 for dual)) or DP (number of lanes * lane bandwidth) or HDMI (different rates depending on supported HDMI version).",
+      "revId": "9491a6b49eaf070778feb7f70fab5afd2351732f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "835bb13e_2d86796d",
+        "filename": "drivers/gpu/drm/evdi/evdi_painter.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1144694
+      },
+      "writtenOn": "2017-01-16T14:10:32Z",
+      "side": 1,
+      "message": "In next update pixel_clock_limit was renamed to sku_area_limit. Which seems to show intentions better. Change was also simplified. \n\nThe max pixel clock value in EDID is the limit of the monitor but there are older devices that does not support big resolutions. From userspace user we are supplying sku_area_limit value that is taking into consideration maximum area that can be displayed on connected device and monitor. The Connector type is also taken into consideration.",
+      "parentUuid": "c3a049a8_bd2b4ae6",
       "revId": "9491a6b49eaf070778feb7f70fab5afd2351732f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
