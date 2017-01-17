@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c3a049a8_622db666",
+        "filename": "Documentation/devicetree/bindings/mfd/cros-ec.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2017-01-17T18:25:41Z",
+      "side": 1,
+      "message": "The way you have this implemented is actually with a subnode, not with a property directly in cros ec.  ...so this needs to be elsewhere.\n\nIn general this file doesn\u0027t talk about subnodes for all of the subdevices, which is weird.  It probably should...  AKA:\n\nThe Chrome OS EC can be thought of as providing several distinct sub-devices.  These sub-devices are separated into sub-nodes.  See elsewhere for bindings for these sub-devices.  Namely, these devices might optionally be under cros-ec:\n- google,cros-ec-i2c-tunnel\n- google,cros-ec-pd-update\n- google,cros-ec-pwm\n- google,extcon-cros-ec",
+      "range": {
+        "startLine": 41,
+        "startChar": 0,
+        "endLine": 44,
+        "endChar": 65
+      },
+      "revId": "2066b7f9758fab6408fbab9a15ee85e78a5bb711",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
