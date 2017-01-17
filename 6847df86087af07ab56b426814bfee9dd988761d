@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "236e8540_cdb221d2",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 24
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2017-01-17T21:25:02Z",
+      "side": 1,
+      "message": "This is a really old patch from October and doesn\u0027t apply cleanly to our tree.  Not sure there\u0027s a huge benefit to picking FROMLIST at this point...",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 15,
+        "endChar": 53
+      },
+      "revId": "6847df86087af07ab56b426814bfee9dd988761d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
