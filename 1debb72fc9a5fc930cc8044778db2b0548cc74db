@@ -22,6 +22,30 @@
       "revId": "1debb72fc9a5fc930cc8044778db2b0548cc74db",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "438c594a_70ff4eef",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8173-hana-rev7.dts",
+        "patchSetId": 3
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1126240
+      },
+      "writtenOn": "2017-01-17T08:23:31Z",
+      "side": 1,
+      "message": "Yes, if we need to use birch as a compatible string we need a firmware change as well. Keep the compatible as hana-rev7 makes this easier and Birch actually reuses Hana\u0027s mother board.",
+      "parentUuid": "438c594a_b0a5368b",
+      "range": {
+        "startLine": 19,
+        "startChar": 19,
+        "endLine": 19,
+        "endChar": 28
+      },
+      "revId": "1debb72fc9a5fc930cc8044778db2b0548cc74db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
