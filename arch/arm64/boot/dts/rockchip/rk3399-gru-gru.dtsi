@@ -198,6 +198,7 @@ ap_i2c_nfc: &i2c7 {
 
 		reg = <0>;
 		spi-max-frequency = <800000>; // TODO: review later
+		google,has-u2f;
 	};
 };
 

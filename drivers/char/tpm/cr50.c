@@ -17,6 +17,7 @@
  */
 
 #include <linux/suspend.h>
+#include <linux/u2f.h>
 #include "cr50.h"
 
 /* Command code for Cr50 vendor-specific extensions (vendor bit set). */
@@ -24,6 +25,7 @@
 
 /* Subcommand codes for Cr50 vendor commands. */
 #define CR50_CC_CONTROL_DEEP_SLEEP 22
+#define CR50_CC_U2F 25
 
 struct cr50_command_header {
 	struct tpm_input_header common;
@@ -105,3 +107,54 @@ int cr50_suspend(struct device *dev)
 }
 EXPORT_SYMBOL(cr50_suspend);
 #endif /* CONFIG_PM_SLEEP */
+
+static int cr50_u2f_msg(void *data, size_t buf_size, void *buffer,
+			size_t tx_len)
+{
+	int rc;
+	u32 rlen;
+	struct tpm_chip *chip = data;
+	int osize = sizeof(struct cr50_command_header) + tx_len;
+	int isize = sizeof(struct cr50_command_header) + buf_size;
+	struct cr50_command_header *cmd = kmalloc(max(isize, osize),
+						  GFP_KERNEL);
+	if (!cmd)
+		return -ENOMEM;
+
+	/* build the vendor command header in front of the raw U2F data */
+	cmd->common.tag = cpu_to_be16(TPM2_ST_NO_SESSIONS);
+	cmd->common.ordinal = cpu_to_be32(TPM2_CC_VENDOR_CR50);
+	cmd->common.length = cpu_to_be32(osize);
+	cmd->sub_command = cpu_to_be16(CR50_CC_U2F);
+	memcpy(cmd+1, buffer, tx_len);
+
+	dev_dbg(&chip->dev, "U2F>>>%ld:[%*phC]\n", tx_len, (int)tx_len, buffer);
+	rc = tpm_transmit_cmd(chip, cmd, isize,
+			      0, "U2F APDU");
+	rlen = rc < 0 ? 0 : be32_to_cpu(cmd->common.length)
+		- sizeof(struct cr50_command_header);
+	rlen = min_t(size_t, rlen, buf_size);
+	memcpy(buffer, cmd+1, rlen);
+	dev_dbg(&chip->dev, "U2F<<<%u:[%*phC] =%d\n", rlen, (int)rlen,
+		buffer, rc);
+	kfree(cmd);
+
+	return rc < 0 ? rc : rlen;
+}
+
+static struct u2f_data cr50_u2f_data = {
+	/* TODO: Fake HotelGolf */
+	.vendor_id = 0x18d1,
+	.product_id = 0x5026,
+	.u2f_msg = cr50_u2f_msg,
+};
+
+void cr50_register_u2f(struct device *dev)
+{
+	void *pdev;
+
+	pdev = platform_device_register_data(dev, "u2f-hid",
+				0, &cr50_u2f_data, sizeof(cr50_u2f_data));
+	if (IS_ERR(pdev))
+		dev_warn(dev, "Failed to register cr50 U2F\n");
+}

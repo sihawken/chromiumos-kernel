@@ -30,4 +30,7 @@ int cr50_resume(struct device *dev);
 int cr50_suspend(struct device *dev);
 #endif /* CONFIG_PM_SLEEP */
 
+/* add integrated U2F support */
+void cr50_register_u2f(struct device *dev);
+
 #endif /* __CR50_H__ */

@@ -37,6 +37,7 @@
 #include <linux/pm.h>
 #include <linux/slab.h>
 #include <linux/interrupt.h>
+#include <linux/u2f.h>
 #include <linux/wait.h>
 #include "cr50.h"
 
@@ -641,6 +642,9 @@ static int cr50_i2c_init(struct i2c_client *client)
 
 	/* Disable deep-sleep, ignore if command failed. */
 	cr50_control_deep_sleep(chip, 0);
+
+	/* try integrated U2F support */
+	cr50_register_u2f(dev);
 
 	return 0;
 }
