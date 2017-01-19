@@ -48,6 +48,24 @@
     },
     {
       "key": {
+        "uuid": "e8852ac9_73753f35",
+        "filename": "drivers/gpu/drm/bridge/analogix/analogix_dp_reg.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 321,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2017-01-19T21:57:28Z",
+      "side": 1,
+      "message": "Ah.  I see.  I found the bits.\n\n...so looks like you don\u0027t have \"PHY_PD\", so you basically changed this to power off everything.  Please document that with a comment.  Also note that it looks like there are some rules where you\u0027re supposed to wait 10-15 us after clearing this bit?  ...at least looking at POWER_ALL.",
+      "parentUuid": "e8852ac9_f8ccceb8",
+      "revId": "52c4bc3b428771080419b4ce4d199c0790491f5b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e8852ac9_78599e6b",
         "filename": "drivers/gpu/drm/bridge/analogix/analogix_dp_reg.c",
         "patchSetId": 14
@@ -71,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "e8852ac9_d383ebef",
+        "filename": "drivers/gpu/drm/bridge/analogix/analogix_dp_reg.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 333,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2017-01-19T21:57:28Z",
+      "side": 1,
+      "message": "This is still unrelated to your change.  If you think this is important please put it in a different CL and justify.",
+      "parentUuid": "e8852ac9_78599e6b",
+      "revId": "52c4bc3b428771080419b4ce4d199c0790491f5b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e8852ac9_18473281",
         "filename": "drivers/gpu/drm/bridge/analogix/analogix_dp_reg.c",
         "patchSetId": 14
@@ -88,6 +124,24 @@
         "endLine": 342,
         "endChar": 21
       },
+      "revId": "52c4bc3b428771080419b4ce4d199c0790491f5b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e8852ac9_137ab324",
+        "filename": "drivers/gpu/drm/bridge/analogix/analogix_dp_reg.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 342,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2017-01-19T21:57:28Z",
+      "side": 1,
+      "message": "Nevermind.  Found the docs now.",
+      "parentUuid": "e8852ac9_18473281",
       "revId": "52c4bc3b428771080419b4ce4d199c0790491f5b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
