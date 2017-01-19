@@ -16,6 +16,24 @@
       "revId": "4a6385bc407952bbf618e4000d4ec012b8caf00f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e8852ac9_91380610",
+        "filename": "drivers/devfreq/rk3399_dmc.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 1001880
+      },
+      "writtenOn": "2017-01-19T02:00:56Z",
+      "side": 1,
+      "message": "We use the variable for undoing voltage changes. If we can\u0027t set the corresponding voltage for an opp, we\u0027re kind of screwed anyways. I guess you only keep the higher old voltage if it doesn\u0027t successfully set the voltage, though, which isn\u0027t a problem. I\u0027ll add an else statement.",
+      "parentUuid": "e8852ac9_7139c242",
+      "revId": "4a6385bc407952bbf618e4000d4ec012b8caf00f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
