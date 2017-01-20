@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "68b05abf_4916656b",
+        "filename": "Documentation/devicetree/bindings/mmc/mtk-sd.txt",
+        "patchSetId": 5
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2017-01-20T07:36:55Z",
+      "side": 1,
+      "message": "I think Rob meant that you should add a vendor prefix like this:\n\n  mediatek,hs200-cmd-int-delay\n\nhttp://lxr.free-electrons.com/source/Documentation/devicetree/bindings/vendor-prefixes.txt",
+      "range": {
+        "startLine": 24,
+        "startChar": 2,
+        "endLine": 24,
+        "endChar": 6
+      },
+      "revId": "0ddb01b37de063dcce03e334f9949306016bd7a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
