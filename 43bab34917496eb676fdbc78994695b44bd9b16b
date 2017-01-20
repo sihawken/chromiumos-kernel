@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "e8852ac9_9efc7948",
+        "filename": "drivers/mfd/cros_ec_tbmc.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2017-01-20T22:18:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e8852ac9_fa6358c0",
+      "revId": "43bab34917496eb676fdbc78994695b44bd9b16b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e8852ac9_ba6dd0ac",
         "filename": "drivers/mfd/cros_ec_tbmc.c",
         "patchSetId": 2
@@ -30,6 +48,24 @@
       "writtenOn": "2017-01-20T18:18:30Z",
       "side": 1,
       "message": "BUS_HOST",
+      "revId": "43bab34917496eb676fdbc78994695b44bd9b16b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e8852ac9_3ef9ad55",
+        "filename": "drivers/mfd/cros_ec_tbmc.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2017-01-20T22:18:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e8852ac9_ba6dd0ac",
       "revId": "43bab34917496eb676fdbc78994695b44bd9b16b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "e8852ac9_5ef6f167",
+        "filename": "drivers/mfd/cros_ec_tbmc.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2017-01-20T22:18:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e8852ac9_1a7cfc5c",
+      "revId": "43bab34917496eb676fdbc78994695b44bd9b16b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e8852ac9_3a79c06c",
         "filename": "drivers/mfd/cros_ec_tbmc.c",
         "patchSetId": 2
@@ -64,6 +118,24 @@
       "writtenOn": "2017-01-20T18:18:30Z",
       "side": 1,
       "message": "Why do we need to do this twice?",
+      "revId": "43bab34917496eb676fdbc78994695b44bd9b16b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e8852ac9_fe502576",
+        "filename": "drivers/mfd/cros_ec_tbmc.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2017-01-20T22:18:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e8852ac9_3a79c06c",
       "revId": "43bab34917496eb676fdbc78994695b44bd9b16b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -87,6 +159,24 @@
     },
     {
       "key": {
+        "uuid": "e8852ac9_fea58547",
+        "filename": "drivers/mfd/cros_ec_tbmc.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2017-01-20T22:18:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e8852ac9_5a9b6494",
+      "revId": "43bab34917496eb676fdbc78994695b44bd9b16b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e8852ac9_7a98a896",
         "filename": "drivers/mfd/cros_ec_tbmc.c",
         "patchSetId": 2
@@ -98,6 +188,24 @@
       "writtenOn": "2017-01-20T18:18:30Z",
       "side": 1,
       "message": "As Duncan said, there is no need to check DMI. and so all this boilerplate code can be reduced to:\n\nmodule_acpi_driver(cros_ec_tbmc_driver);",
+      "revId": "43bab34917496eb676fdbc78994695b44bd9b16b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e8852ac9_1eab891a",
+        "filename": "drivers/mfd/cros_ec_tbmc.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2017-01-20T22:18:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e8852ac9_7a98a896",
       "revId": "43bab34917496eb676fdbc78994695b44bd9b16b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
