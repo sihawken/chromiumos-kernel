@@ -430,6 +430,9 @@ static int dwc3_rockchip_remove(struct platform_device *pdev)
 {
 	struct dwc3_rockchip	*rockchip = platform_get_drvdata(pdev);
 	struct device		*dev = &pdev->dev;
+	struct dwc3		*dwc = rockchip->dwc;
+	struct usb_hcd		*hcd = dev_get_drvdata(&dwc->xhci->dev);
+	struct xhci_hcd		*xhci = hcd_to_xhci(hcd);
 	int			i;
 
 	dwc3_rockchip_extcon_unregister(rockchip);
@@ -438,7 +441,7 @@ static int dwc3_rockchip_remove(struct platform_device *pdev)
 	if (rockchip->edev && !rockchip->connected) {
 		struct usb_hcd *hcd = dev_get_drvdata(&rockchip->dwc->xhci->dev);
 
-		pm_runtime_get_sync(dev);
+		pm_runtime_get_sync(dwc->dev);
 
 		/*
 		 * The xhci code does not expect that HCDs have been removed.
@@ -455,9 +458,14 @@ static int dwc3_rockchip_remove(struct platform_device *pdev)
 		}
 	}
 
+	xhci->xhc_state |= XHCI_STATE_REMOVING;
 	of_platform_depopulate(dev);
 
-	pm_runtime_put_sync(dev);
+	if (rockchip->edev)
+		pm_runtime_put_sync(dwc->dev);
+	else
+		pm_runtime_put_sync(dev);
+
 	pm_runtime_disable(dev);
 
 	for (i = 0; i < rockchip->num_clocks; i++) {
