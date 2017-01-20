@@ -52,6 +52,24 @@
       "revId": "d9471983780f871904dcca67c73310a7f05c07ce",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "68b05abf_e96cf11e",
+        "filename": "drivers/gpu/drm/rockchip/cdn-dp-core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 209,
+      "author": {
+        "id": 1114394
+      },
+      "writtenOn": "2017-01-20T03:27:43Z",
+      "side": 1,
+      "message": "Agree, I also dislike it.\nbut we have done a cdn_dp_connected_port() check in cdn_dp_enable(), and found a port with sink, then enable the phy. what we need here is the working port.\nmaybe record the id in somewhere is better. and then we can use it directly here.",
+      "parentUuid": "e8852ac9_c4631cc1",
+      "revId": "d9471983780f871904dcca67c73310a7f05c07ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
