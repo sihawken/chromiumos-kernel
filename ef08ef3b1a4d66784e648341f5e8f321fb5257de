@@ -1,0 +1,165 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e8852ac9_9fb24148",
+        "filename": "drivers/mfd/cros_ec_tbmc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1000423
+      },
+      "writtenOn": "2017-01-20T04:15:33Z",
+      "side": 1,
+      "message": "This needs updated",
+      "range": {
+        "startLine": 2,
+        "startChar": 18,
+        "endLine": 2,
+        "endChar": 28
+      },
+      "revId": "ef08ef3b1a4d66784e648341f5e8f321fb5257de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e8852ac9_7fc17d82",
+        "filename": "drivers/mfd/cros_ec_tbmc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1000423
+      },
+      "writtenOn": "2017-01-20T04:15:33Z",
+      "side": 1,
+      "message": "yay 2017 now!",
+      "range": {
+        "startLine": 4,
+        "startChar": 22,
+        "endLine": 4,
+        "endChar": 26
+      },
+      "revId": "ef08ef3b1a4d66784e648341f5e8f321fb5257de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e8852ac9_3fc3f58b",
+        "filename": "drivers/mfd/cros_ec_tbmc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1000423
+      },
+      "writtenOn": "2017-01-20T04:15:33Z",
+      "side": 1,
+      "message": "this needs updated",
+      "range": {
+        "startLine": 15,
+        "startChar": 3,
+        "endLine": 21,
+        "endChar": 13
+      },
+      "revId": "ef08ef3b1a4d66784e648341f5e8f321fb5257de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e8852ac9_1faf11d4",
+        "filename": "drivers/mfd/cros_ec_tbmc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1000423
+      },
+      "writtenOn": "2017-01-20T04:15:33Z",
+      "side": 1,
+      "message": "we could in theory use _LID for this, but that doesn\u0027t seem quite right.  I guess something like TBMC would be consistent with the driver name here.",
+      "range": {
+        "startLine": 40,
+        "startChar": 47,
+        "endLine": 40,
+        "endChar": 51
+      },
+      "revId": "ef08ef3b1a4d66784e648341f5e8f321fb5257de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e8852ac9_ffa58df0",
+        "filename": "drivers/mfd/cros_ec_tbmc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1000423
+      },
+      "writtenOn": "2017-01-20T04:15:33Z",
+      "side": 1,
+      "message": "Should check that event\u003d\u003d0x80 just in case other events get added in the future.  (not sure what those would be exactly but it could happen)",
+      "range": {
+        "startLine": 53,
+        "startChar": 1,
+        "endLine": 53,
+        "endChar": 27
+      },
+      "revId": "ef08ef3b1a4d66784e648341f5e8f321fb5257de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e8852ac9_1ff4f1d7",
+        "filename": "drivers/mfd/cros_ec_tbmc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1000423
+      },
+      "writtenOn": "2017-01-20T04:15:33Z",
+      "side": 1,
+      "message": "Does this need to be called again after init?  I guess calling it before the input device is registered means it would not necessarily get the input_report_switch event.  So maybe the question is does it need to be called before the input device is registered?",
+      "range": {
+        "startLine": 88,
+        "startChar": 1,
+        "endLine": 88,
+        "endChar": 26
+      },
+      "revId": "ef08ef3b1a4d66784e648341f5e8f321fb5257de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e8852ac9_bf6945d2",
+        "filename": "drivers/mfd/cros_ec_tbmc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1000423
+      },
+      "writtenOn": "2017-01-20T04:15:33Z",
+      "side": 1,
+      "message": "Shouldn\u0027t need a DMI check in the driver, the GOOG0006 HID is a unique match id.",
+      "range": {
+        "startLine": 98,
+        "startChar": 28,
+        "endLine": 98,
+        "endChar": 50
+      },
+      "revId": "ef08ef3b1a4d66784e648341f5e8f321fb5257de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
