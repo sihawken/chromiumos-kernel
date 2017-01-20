@@ -16,6 +16,24 @@
       "revId": "d9471983780f871904dcca67c73310a7f05c07ce",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "68b05abf_89f8dd52",
+        "filename": "drivers/gpu/drm/rockchip/cdn-dp-core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 209,
+      "author": {
+        "id": 1114394
+      },
+      "writtenOn": "2017-01-20T00:20:11Z",
+      "side": 1,
+      "message": "actually, this function always call after cdn_dp_enable, so someone phy must be enabled.\ncdn_dp_connected_port(). can not make sure this phy has been ready to DPCD communication。\n\nhow about add a \"if (i \u003e\u003d dp-\u003eports) return false\"",
+      "parentUuid": "e8852ac9_89ae9a41",
+      "revId": "d9471983780f871904dcca67c73310a7f05c07ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
