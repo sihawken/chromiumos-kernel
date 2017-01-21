@@ -134,6 +134,8 @@ int desc_to_gpio(const struct gpio_desc *desc);
 /* Child properties interface */
 struct fwnode_handle;
 
+struct gpio_desc *fwnode_gpiod_lookup_by_name(struct fwnode_handle *fwnode,
+					const char *propname);
 struct gpio_desc *fwnode_get_named_gpiod(struct fwnode_handle *fwnode,
 					 const char *propname);
 struct gpio_desc *devm_get_gpiod_from_child(struct device *dev,
@@ -410,6 +412,12 @@ static inline int desc_to_gpio(const struct gpio_desc *desc)
 
 /* Child properties interface */
 struct fwnode_handle;
+
+static inline struct gpio_desc *
+fwnode_gpiod_lookup_by_name(struct fwnode_handle *fwnode, const char *propname)
+{
+	return ERR_PTR(-ENOSYS);
+}
 
 static inline struct gpio_desc *fwnode_get_named_gpiod(
 	struct fwnode_handle *fwnode, const char *propname)
