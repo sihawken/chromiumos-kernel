@@ -16,6 +16,24 @@
       "revId": "6355c08515f26bfa9cc704e5db026d88b839e264",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e8852ac9_99bfa86b",
+        "filename": "drivers/platform/chrome/chromeos_tbmc.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2017-01-23T20:15:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e8852ac9_be25b2cd",
+      "revId": "6355c08515f26bfa9cc704e5db026d88b839e264",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
