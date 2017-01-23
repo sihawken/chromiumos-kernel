@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "68b05abf_0fbced18",
+        "filename": "Documentation/devicetree/bindings/mmc/mtk-sd.txt",
+        "patchSetId": 6
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2017-01-23T07:17:30Z",
+      "side": 1,
+      "message": "One space too many.",
+      "range": {
+        "startLine": 30,
+        "startChar": 38,
+        "endLine": 30,
+        "endChar": 39
+      },
+      "revId": "f6a543219d8bc9f0705a53c872ddfedfca863f1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "68b05abf_2fc1a983",
+        "filename": "Documentation/devicetree/bindings/mmc/mtk-sd.txt",
+        "patchSetId": 6
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2017-01-23T07:17:30Z",
+      "side": 1,
+      "message": "80-col limit.",
+      "range": {
+        "startLine": 31,
+        "startChar": 51,
+        "endLine": 31,
+        "endChar": 68
+      },
+      "revId": "f6a543219d8bc9f0705a53c872ddfedfca863f1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "68b05abf_4fb2e54a",
+        "filename": "Documentation/devicetree/bindings/mmc/mtk-sd.txt",
+        "patchSetId": 6
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2017-01-23T07:17:30Z",
+      "side": 1,
+      "message": "Use tabs, not spaces.",
+      "range": {
+        "startLine": 32,
+        "startChar": 0,
+        "endLine": 32,
+        "endChar": 38
+      },
+      "revId": "f6a543219d8bc9f0705a53c872ddfedfca863f1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
