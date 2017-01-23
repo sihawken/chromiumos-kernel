@@ -639,6 +639,8 @@ static int mtk_mdp_m2m_querycap(struct file *file, void *fh,
 	strlcpy(cap->driver, MTK_MDP_MODULE_NAME, sizeof(cap->driver));
 	strlcpy(cap->card, mdp->pdev->name, sizeof(cap->card));
 	strlcpy(cap->bus_info, "platform:mt8173", sizeof(cap->bus_info));
+	cap->device_caps = V4L2_CAP_STREAMING | V4L2_CAP_VIDEO_M2M_MPLANE;
+	cap->capabilities = cap->device_caps | V4L2_CAP_DEVICE_CAPS;
 
 	return 0;
 }
@@ -772,6 +774,14 @@ static int mtk_mdp_m2m_reqbufs(struct file *file, void *fh,
 			       struct v4l2_requestbuffers *reqbufs)
 {
 	struct mtk_mdp_ctx *ctx = fh_to_ctx(fh);
+	struct mtk_mdp_dev *mdp = ctx->mdp_dev;
+
+	if (reqbufs->type != V4L2_BUF_TYPE_VIDEO_OUTPUT_MPLANE &&
+	    reqbufs->type != V4L2_BUF_TYPE_VIDEO_CAPTURE_MPLANE) {
+		dev_err(&mdp->pdev->dev, "Wrong buffer type %d",
+			reqbufs->type);
+		return -EINVAL;
+	}
 
 	if (reqbufs->count == 0) {
 		if (reqbufs->type == V4L2_BUF_TYPE_VIDEO_OUTPUT_MPLANE)
@@ -787,7 +797,6 @@ static int mtk_mdp_m2m_streamon(struct file *file, void *fh,
 				enum v4l2_buf_type type)
 {
 	struct mtk_mdp_ctx *ctx = fh_to_ctx(fh);
-	int ret;
 
 	/* The source and target color format need to be set */
 	if (V4L2_TYPE_IS_OUTPUT(type)) {
@@ -797,36 +806,25 @@ static int mtk_mdp_m2m_streamon(struct file *file, void *fh,
 		return -EINVAL;
 	}
 
-	if (!mtk_mdp_ctx_state_is_set(ctx, MTK_MDP_VPU_INIT)) {
-		ret = mtk_mdp_vpu_init(&ctx->vpu);
-		if (ret < 0) {
-			dev_err(&ctx->mdp_dev->pdev->dev,
-				"vpu init failed %d\n",
-				ret);
-			return -EINVAL;
-		}
-		mtk_mdp_ctx_state_lock_set(ctx, MTK_MDP_VPU_INIT);
-	}
-
 	return v4l2_m2m_streamon(file, ctx->m2m_ctx, type);
 }
 
-static inline bool mtk_mdp_is_target_compose(u32 target)
+/*
+ * Return true if rectangle a is enclosed in rectangle b, or false otherwise.
+ */
+static bool mtk_mdp_m2m_is_rectangle_enclosed(struct v4l2_rect *a,
+					     struct v4l2_rect *b)
 {
-	if (target == V4L2_SEL_TGT_COMPOSE_DEFAULT
-	    || target == V4L2_SEL_TGT_COMPOSE_BOUNDS
-	    || target == V4L2_SEL_TGT_COMPOSE)
-		return true;
-	return false;
-}
+	if (a->left < b->left || a->top < b->top)
+		return false;
 
-static inline bool mtk_mdp_is_target_crop(u32 target)
-{
-	if (target == V4L2_SEL_TGT_CROP_DEFAULT
-	    || target == V4L2_SEL_TGT_CROP_BOUNDS
-	    || target == V4L2_SEL_TGT_CROP)
-		return true;
-	return false;
+	if (a->left + a->width > b->left + b->width)
+		return false;
+
+	if (a->top + a->height > b->top + b->height)
+		return false;
+
+	return true;
 }
 
 static int mtk_mdp_m2m_g_selection(struct file *file, void *fh,
@@ -834,20 +832,6 @@ static int mtk_mdp_m2m_g_selection(struct file *file, void *fh,
 {
 	struct mtk_mdp_frame *frame;
 	struct mtk_mdp_ctx *ctx = fh_to_ctx(fh);
-	bool valid = false;
-
-	if (s->type == V4L2_BUF_TYPE_VIDEO_CAPTURE) {
-		if (mtk_mdp_is_target_compose(s->target))
-			valid = true;
-	} else if (s->type == V4L2_BUF_TYPE_VIDEO_OUTPUT) {
-		if (mtk_mdp_is_target_crop(s->target))
-			valid = true;
-	}
-	if (!valid) {
-		mtk_mdp_dbg(1, "[%d] invalid type:%d,%u", ctx->id, s->type,
-			    s->target);
-		return -EINVAL;
-	}
 
 	frame = mtk_mdp_ctx_get_frame(ctx, s->type);
 
@@ -904,30 +888,36 @@ static int mtk_mdp_m2m_s_selection(struct file *file, void *fh,
 	struct v4l2_rect new_r;
 	struct mtk_mdp_variant *variant = ctx->mdp_dev->variant;
 	int ret;
-	bool valid = false;
-
-	if (s->type == V4L2_BUF_TYPE_VIDEO_CAPTURE) {
-		if (s->target == V4L2_SEL_TGT_COMPOSE)
-			valid = true;
-	} else if (s->type == V4L2_BUF_TYPE_VIDEO_OUTPUT) {
-		if (s->target == V4L2_SEL_TGT_CROP)
-			valid = true;
-	}
-	if (!valid) {
-		mtk_mdp_dbg(1, "[%d] invalid type:%d,%u", ctx->id, s->type,
-			    s->target);
-		return -EINVAL;
-	}
 
 	new_r = s->r;
 	ret = mtk_mdp_try_crop(ctx, s->type, &new_r);
 	if (ret)
 		return ret;
 
-	if (mtk_mdp_is_target_crop(s->target))
+	if (s->flags & V4L2_SEL_FLAG_LE &&
+	    !mtk_mdp_m2m_is_rectangle_enclosed(&new_r, &s->r))
+		return -ERANGE;
+
+	if (s->flags & V4L2_SEL_FLAG_GE &&
+	    !mtk_mdp_m2m_is_rectangle_enclosed(&s->r, &new_r))
+		return -ERANGE;
+
+	switch (s->target) {
+	case V4L2_SEL_TGT_COMPOSE_BOUNDS:
+	case V4L2_SEL_TGT_COMPOSE_DEFAULT:
+	case V4L2_SEL_TGT_COMPOSE:
 		frame = &ctx->s_frame;
-	else
+		break;
+
+	case V4L2_SEL_TGT_CROP_BOUNDS:
+	case V4L2_SEL_TGT_CROP:
+	case V4L2_SEL_TGT_CROP_DEFAULT:
 		frame = &ctx->d_frame;
+		break;
+
+	default:
+		return -EINVAL;
+	}
 
 	/* Check to see if scaling ratio is within supported range */
 	if (mtk_mdp_ctx_state_is_set(ctx, MTK_MDP_DST_FMT | MTK_MDP_SRC_FMT)) {
@@ -988,7 +978,7 @@ static int mtk_mdp_m2m_queue_init(void *priv, struct vb2_queue *src_vq,
 
 	memset(src_vq, 0, sizeof(*src_vq));
 	src_vq->type = V4L2_BUF_TYPE_VIDEO_OUTPUT_MPLANE;
-	src_vq->io_modes = VB2_MMAP | VB2_DMABUF;
+	src_vq->io_modes = VB2_MMAP | VB2_USERPTR | VB2_DMABUF;
 	src_vq->drv_priv = ctx;
 	src_vq->ops = &mtk_mdp_m2m_qops;
 	src_vq->mem_ops = &vb2_dma_contig_memops;
@@ -1001,7 +991,7 @@ static int mtk_mdp_m2m_queue_init(void *priv, struct vb2_queue *src_vq,
 
 	memset(dst_vq, 0, sizeof(*dst_vq));
 	dst_vq->type = V4L2_BUF_TYPE_VIDEO_CAPTURE_MPLANE;
-	dst_vq->io_modes = VB2_MMAP | VB2_DMABUF;
+	dst_vq->io_modes = VB2_MMAP | VB2_USERPTR | VB2_DMABUF;
 	dst_vq->drv_priv = ctx;
 	dst_vq->ops = &mtk_mdp_m2m_qops;
 	dst_vq->mem_ops = &vb2_dma_contig_memops;
@@ -1088,29 +1078,6 @@ static int mtk_mdp_ctrls_create(struct mtk_mdp_ctx *ctx)
 	return 0;
 }
 
-static void mtk_mdp_set_default_params(struct mtk_mdp_ctx *ctx)
-{
-	struct mtk_mdp_dev *mdp = ctx->mdp_dev;
-	struct mtk_mdp_frame *frame;
-
-	frame = mtk_mdp_ctx_get_frame(ctx, V4L2_BUF_TYPE_VIDEO_OUTPUT_MPLANE);
-	frame->fmt = mtk_mdp_find_fmt_by_index(0,
-					V4L2_BUF_TYPE_VIDEO_OUTPUT_MPLANE);
-	frame->width = mdp->variant->pix_min->org_w;
-	frame->height = mdp->variant->pix_min->org_h;
-	frame->payload[0] = frame->width * frame->height;
-	frame->payload[1] = frame->payload[0] / 2;
-
-	frame = mtk_mdp_ctx_get_frame(ctx, V4L2_BUF_TYPE_VIDEO_CAPTURE_MPLANE);
-	frame->fmt = mtk_mdp_find_fmt_by_index(0,
-					V4L2_BUF_TYPE_VIDEO_CAPTURE_MPLANE);
-	frame->width = mdp->variant->pix_min->target_rot_dis_w;
-	frame->height = mdp->variant->pix_min->target_rot_dis_h;
-	frame->payload[0] = frame->width * frame->height;
-	frame->payload[1] = frame->payload[0] / 2;
-
-}
-
 static int mtk_mdp_m2m_open(struct file *file)
 {
 	struct mtk_mdp_dev *mdp = video_drvdata(file);
@@ -1141,7 +1108,11 @@ static int mtk_mdp_m2m_open(struct file *file)
 	INIT_LIST_HEAD(&ctx->list);
 
 	ctx->mdp_dev = mdp;
-	mtk_mdp_set_default_params(ctx);
+	/* Default color format */
+	ctx->s_frame.fmt = mtk_mdp_find_fmt_by_index(0,
+					V4L2_BUF_TYPE_VIDEO_OUTPUT_MPLANE);
+	ctx->d_frame.fmt = mtk_mdp_find_fmt_by_index(0,
+					V4L2_BUF_TYPE_VIDEO_CAPTURE_MPLANE);
 
 	INIT_WORK(&ctx->work, mtk_mdp_m2m_worker);
 	ctx->m2m_ctx = v4l2_m2m_ctx_init(mdp->m2m_dev, ctx,
@@ -1168,6 +1139,12 @@ static int mtk_mdp_m2m_open(struct file *file)
 		}
 	}
 
+	ret = mtk_mdp_vpu_init(&ctx->vpu);
+	if (ret < 0) {
+		dev_err(&mdp->pdev->dev, "Initialize vpu failed %d\n", ret);
+		ret = -EINVAL;
+		goto err_load_vpu;
+	}
 	list_add(&ctx->list, &mdp->ctx_list);
 	mutex_unlock(&mdp->lock);
 
