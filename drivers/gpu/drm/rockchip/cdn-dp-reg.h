@@ -453,6 +453,32 @@
 /* Refernce cycles when using lane clock as refernce */
 #define LANE_REF_CYC				0x8000
 
+/* register CM_VID_CTRL */
+#define F_LANE_VID_REF_CYC(x)			(((x) & (BIT(24) - 1)) << 0)
+#define F_NMVID_MEAS_TOLERANCE(x)		(((x) & 0xf) << 24)
+
+/* register DP_TX_PHY_CONFIG_REG */
+#define F_DP_TX_PHY_TRAINING_ENABLE(x)		((x) & 1)
+#define F_DP_TX_PHY_TRAINING_TYPE(x)		(((x) & 0xf) << 1)
+#define F_DP_TX_PHY_SCRAMBLER_BYPASS(x)		(((x) & 1) << 5)
+#define F_DP_TX_PHY_ENCODER_BYPASS(x)		(((x) & 1) << 6)
+#define F_DP_TX_PHY_SKEW_BYPASS(x)		(((x) & 1) << 7)
+#define F_DP_TX_PHY_DISPARITY_RST(x)		(((x) & 1) << 8)
+#define F_DP_TX_PHY_LANE0_SKEW(x)		(((x) & 7) << 9)
+#define F_DP_TX_PHY_LANE1_SKEW(x)		(((x) & 7) << 12)
+#define F_DP_TX_PHY_LANE2_SKEW(x)		(((x) & 7) << 15)
+#define F_DP_TX_PHY_LANE3_SKEW(x)		(((x) & 7) << 18)
+#define F_DP_TX_PHY_10BIT_ENABLE(x)		(((x) & 1) << 21)
+
+/* register DP_FRAMER_GLOBAL_CONFIG */
+#define F_NUM_LANES(x)		((x) & 3)
+#define F_MST_SST(x)		(((x) & 1) << 2)
+#define F_GLOBAL_EN(x)		(((x) & 1) << 3)
+#define F_RG_EN(x)		(((x) & 1) << 4)
+#define F_NO_VIDEO(x)		(((x) & 1) << 5)
+#define F_ENC_RST_DIS(x)	(((x) & 1) << 6)
+#define F_WR_VHSYNC_FALL(x)	(((x) & 1) << 7)
+
 enum voltage_swing_level {
 	VOLTAGE_LEVEL_0,
 	VOLTAGE_LEVEL_1,
