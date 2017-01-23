@@ -108,5 +108,6 @@ struct cdn_dp_device {
 
 	u8 dpcd[DP_RECEIVER_CAP_SIZE];
 	bool sink_has_audio;
+	bool auto_test_mode;
 };
 #endif  /* _CDN_DP_CORE_H */
