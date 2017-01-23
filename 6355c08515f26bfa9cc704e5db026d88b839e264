@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e8852ac9_be25b2cd",
+        "filename": "drivers/platform/chrome/chromeos_tbmc.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2017-01-23T19:37:14Z",
+      "side": 1,
+      "message": "\"GPL v2\" to match the license notice in the header.",
+      "revId": "6355c08515f26bfa9cc704e5db026d88b839e264",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
