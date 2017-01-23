@@ -126,7 +126,8 @@
 struct mtk_mipi_tx {
 	struct device *dev;
 	void __iomem *regs;
-	unsigned int data_rate;
+	void __iomem *regs_tx1;
+	u32 data_rate;
 	struct clk_hw pll_hw;
 	struct clk *pll;
 };
@@ -142,6 +143,7 @@ static void mtk_mipi_tx_clear_bits(struct mtk_mipi_tx *mipi_tx, u32 offset,
 	u32 temp = readl(mipi_tx->regs + offset);
 
 	writel(temp & ~bits, mipi_tx->regs + offset);
+	writel(temp & ~bits, mipi_tx->regs_tx1 + offset);
 }
 
 static void mtk_mipi_tx_set_bits(struct mtk_mipi_tx *mipi_tx, u32 offset,
@@ -150,6 +152,7 @@ static void mtk_mipi_tx_set_bits(struct mtk_mipi_tx *mipi_tx, u32 offset,
 	u32 temp = readl(mipi_tx->regs + offset);
 
 	writel(temp | bits, mipi_tx->regs + offset);
+	writel(temp | bits, mipi_tx->regs_tx1 + offset);
 }
 
 static void mtk_mipi_tx_update_bits(struct mtk_mipi_tx *mipi_tx, u32 offset,
@@ -158,15 +161,18 @@ static void mtk_mipi_tx_update_bits(struct mtk_mipi_tx *mipi_tx, u32 offset,
 	u32 temp = readl(mipi_tx->regs + offset);
 
 	writel((temp & ~mask) | (data & mask), mipi_tx->regs + offset);
+	writel((temp & ~mask) | (data & mask), mipi_tx->regs_tx1 + offset);
 }
 
 static int mtk_mipi_tx_pll_prepare(struct clk_hw *hw)
 {
 	struct mtk_mipi_tx *mipi_tx = mtk_mipi_tx_from_clk_hw(hw);
-	unsigned int txdiv, txdiv0, txdiv1;
+	u8 txdiv, txdiv0, txdiv1;
 	u64 pcw;
 
-	dev_dbg(mipi_tx->dev, "prepare: %u Hz\n", mipi_tx->data_rate);
+	dev_info(mipi_tx->dev, "prepare: %u Hz\n", mipi_tx->data_rate);
+
+	mipi_tx->data_rate = mipi_tx->data_rate / 2;
 
 	if (mipi_tx->data_rate >= 500000000) {
 		txdiv = 1;
@@ -232,6 +238,7 @@ static int mtk_mipi_tx_pll_prepare(struct clk_hw *hw)
 	pcw = div_u64(((u64)mipi_tx->data_rate * 2 * txdiv) << 24,
 		      26000000);
 	writel(pcw, mipi_tx->regs + MIPITX_DSI_PLL_CON2);
+	writel(pcw, mipi_tx->regs_tx1 + MIPITX_DSI_PLL_CON2);
 
 	mtk_mipi_tx_set_bits(mipi_tx, MIPITX_DSI_PLL_CON1,
 			     RG_DSI_MPPLL_SDM_FRA_EN);
@@ -242,6 +249,8 @@ static int mtk_mipi_tx_pll_prepare(struct clk_hw *hw)
 
 	mtk_mipi_tx_clear_bits(mipi_tx, MIPITX_DSI_PLL_CON1,
 			       RG_DSI_MPPLL_SDM_SSC_EN);
+
+	dev_info(mipi_tx->dev, "mtk_mipi_tx_pll_prepare probe done\n");
 
 	return 0;
 }
@@ -284,7 +293,7 @@ static int mtk_mipi_tx_pll_set_rate(struct clk_hw *hw, unsigned long rate,
 {
 	struct mtk_mipi_tx *mipi_tx = mtk_mipi_tx_from_clk_hw(hw);
 
-	dev_dbg(mipi_tx->dev, "set rate: %lu Hz\n", rate);
+	dev_info(mipi_tx->dev, "set rate: %lu Hz\n", rate);
 
 	mipi_tx->data_rate = rate;
 
@@ -310,7 +319,7 @@ static const struct clk_ops mtk_mipi_tx_pll_ops = {
 static int mtk_mipi_tx_power_on_signal(struct phy *phy)
 {
 	struct mtk_mipi_tx *mipi_tx = phy_get_drvdata(phy);
-	unsigned int reg;
+	u32 reg;
 
 	for (reg = MIPITX_DSI_CLOCK_LANE;
 	     reg <= MIPITX_DSI_DATA_LANE3; reg += 4)
@@ -341,7 +350,7 @@ static int mtk_mipi_tx_power_on(struct phy *phy)
 static void mtk_mipi_tx_power_off_signal(struct phy *phy)
 {
 	struct mtk_mipi_tx *mipi_tx = phy_get_drvdata(phy);
-	unsigned int reg;
+	u32 reg;
 
 	mtk_mipi_tx_set_bits(mipi_tx, MIPITX_DSI_TOP_CON,
 			     RG_DSI_PAD_TIE_LOW_EN);
@@ -399,6 +408,14 @@ static int mtk_mipi_tx_probe(struct platform_device *pdev)
 		return ret;
 	}
 
+	mem = platform_get_resource(pdev, IORESOURCE_MEM, 1);
+	mipi_tx->regs_tx1 = devm_ioremap_resource(dev, mem);
+	if (IS_ERR(mipi_tx->regs_tx1)) {
+		ret = PTR_ERR(mipi_tx->regs_tx1);
+		dev_err(dev, "Failed to get memory resource: %d\n", ret);
+		return ret;
+	}
+
 	ref_clk = devm_clk_get(dev, NULL);
 	if (IS_ERR(ref_clk)) {
 		ret = PTR_ERR(ref_clk);
@@ -437,6 +454,8 @@ static int mtk_mipi_tx_probe(struct platform_device *pdev)
 	}
 
 	mipi_tx->dev = dev;
+
+	dev_info(mipi_tx->dev, "mipi tx probe done\n");
 
 	return of_clk_add_provider(dev->of_node, of_clk_src_simple_get,
 				   mipi_tx->pll);

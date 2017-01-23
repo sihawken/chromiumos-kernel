@@ -206,6 +206,7 @@
 		 <&mmsys CLK_MM_DSI0_DIGITAL>, <&mmsys CLK_MM_DSI1_DIGITAL>,
 		 <&mipi_tx0>;
 	clock-names = "engine", "engine1", "digital", "digital1", "hs";
+	mediatek,syscon-dsi = <&mmsys 0x144>;
 
 	#address-cells = <1>;
 	#size-cells = <0>;
