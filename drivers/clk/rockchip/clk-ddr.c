@@ -19,7 +19,6 @@
 #include <linux/io.h>
 #include <linux/ktime.h>
 #include <linux/slab.h>
-#include <soc/rockchip/rk3399_dmc.h>
 #include <soc/rockchip/rockchip_sip.h>
 #include "clk.h"
 
@@ -40,6 +39,7 @@ struct rockchip_ddrclk {
 
 #define to_rockchip_ddrclk_hw(hw) container_of(hw, struct rockchip_ddrclk, hw)
 #define DMC_DEFAULT_TIMEOUT_NS		NSEC_PER_SEC
+#define DMC_MIN_VBLANK_NS		(300 * NSEC_PER_USEC)
 #define DDRCLK_SET_RATE_MAX_RETRIES	3
 
 static void rockchip_ddrclk_set_rate_func(struct work_struct *work)
