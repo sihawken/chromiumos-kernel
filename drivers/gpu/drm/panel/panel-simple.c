@@ -262,6 +262,9 @@ static void panel_simple_powerwash(struct panel_simple *p)
 
 	if (p->desc->delay.unprepare)
 		msleep(p->desc->delay.unprepare);
+
+	/* Add 1s additional delay to not break Kitty's touch firmware */
+	msleep(1000);
 }
 
 static int panel_simple_probe(struct device *dev, const struct panel_desc *desc)
