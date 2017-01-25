@@ -64,8 +64,7 @@ extern const char driver_version[];
 
 struct mwifiex_adapter;
 struct mwifiex_private;
-extern bool mfg_mode;
-extern char mfg_firmware[32];
+extern unsigned int mfg_mode;
 
 enum {
 	MWIFIEX_ASYNC_CMD,

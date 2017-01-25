@@ -28,6 +28,10 @@ static unsigned int debug_mask = MWIFIEX_DEFAULT_DEBUG_MASK;
 module_param(debug_mask, uint, 0);
 MODULE_PARM_DESC(debug_mask, "bitmap for debug flags");
 
+unsigned int mfg_mode = 0;
+module_param(mfg_mode, uint, 0);
+MODULE_PARM_DESC(mfg_mode, "1 = MFG mode, 0 = Normal mode, defualt = 0");
+
 const char driver_version[] = "mwifiex " VERSION " (%s) ";
 static char *cal_data_cfg;
 module_param(cal_data_cfg, charp, 0);
@@ -37,6 +41,7 @@ module_param(driver_mode, ushort, 0);
 MODULE_PARM_DESC(driver_mode,
 		 "station=0x1(default), ap-sta=0x3, station-p2p=0x5, ap-sta-p2p=0x7");
 
+static char mfg_firmware[] = "mrvl/mwifiex_mfg.bin";
 /*
  * This function registers the device and performs all the necessary
  * initializations.
@@ -581,7 +586,7 @@ static void mwifiex_fw_dpc(const struct firmware *firmware, void *context)
 
 	rtnl_lock();
 	/* Create station interface by default */
-	wdev = mwifiex_add_virtual_intf(adapter->wiphy, "mlan%d", NET_NAME_ENUM,
+	wdev = mwifiex_add_virtual_intf(adapter->wiphy, "wlan1", NET_NAME_ENUM,
 					NL80211_IFTYPE_STATION, NULL, NULL);
 	if (IS_ERR(wdev)) {
 		mwifiex_dbg(adapter, ERROR,
