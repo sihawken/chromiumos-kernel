@@ -33,4 +33,10 @@ config DRM_PANEL_JDI_LPM102A188A
 	help
 	  DRM panel driver for JDI lpm102a188a
 
+config DRM_PANEL_BOE_TV097QXM_NU0
+	tristate "support for boe tv097qxm nu0"
+	depends on OF
+	help
+	  DRM panel driver for boe tv097qxm nu0
+
 endmenu
