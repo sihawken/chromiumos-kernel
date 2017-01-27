@@ -1,6 +1,4 @@
 /*
- * coreboot_table-acpi.c
- *
  * Coreboot table access through open firmware.
  *
  * Copyright 2016 Google Inc.
@@ -19,18 +17,15 @@
 #include <linux/io.h>
 #include <linux/module.h>
 #include <linux/of_address.h>
+#include <linux/of_platform.h>
 #include <linux/platform_device.h>
 
 #include "coreboot_table.h"
 
 static int coreboot_table_of_probe(struct platform_device *pdev)
 {
-	struct device_node *fw_dn;
+	struct device_node *fw_dn = pdev->dev.of_node;
 	void __iomem *ptr;
-
-	fw_dn = of_find_compatible_node(NULL, NULL, "coreboot");
-	if (!fw_dn)
-		return -ENODEV;
 
 	ptr = of_iomap(fw_dn, 0);
 	of_node_put(fw_dn);
@@ -44,22 +39,28 @@ static int coreboot_table_of_remove(struct platform_device *pdev)
 	return coreboot_table_exit();
 }
 
+static const struct of_device_id coreboot_of_table[] = {
+	{ .compatible = "coreboot" },
+	{},
+};
+MODULE_DEVICE_TABLE(of, coreboot_of_table);
+
 static struct platform_driver coreboot_table_of_driver = {
 	.probe = coreboot_table_of_probe,
 	.remove = coreboot_table_of_remove,
 	.driver = {
 		.name = "coreboot_table_of",
+		.of_match_table = coreboot_of_table,
 	},
 };
 
 static int __init platform_coreboot_table_of_init(void)
 {
-	struct platform_device *pdev;
+	struct device_node *fw_node;
 
-	pdev = platform_device_register_simple("coreboot_table_of", -1,
-					       NULL, 0);
-	if (pdev == NULL)
-		return -ENODEV;
+	fw_node = of_find_node_by_path("/firmware");
+	if (fw_node)
+		of_platform_populate(fw_node, coreboot_of_table, NULL, NULL);
 
 	platform_driver_register(&coreboot_table_of_driver);
 
