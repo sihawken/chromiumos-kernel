@@ -505,6 +505,8 @@ static ssize_t mpath_path_stats_read(struct file *file,
 			pstats.path_change_count);
 	p += scnprintf(p, sizeof(buf)+buf-p, "path change per min: %d\n",
 			pstats.path_change_count * 60 / pstats.sample_size);
+	p += scnprintf(p, sizeof(buf) + buf - p, "path expired count: %d\n",
+			pstats.path_expire_count);
 	p += scnprintf(p, sizeof(buf)+buf-p, "sample size: %d\n",
 			pstats.sample_size);
 	p += scnprintf(p, sizeof(buf)+buf-p, "is root: %s\n",

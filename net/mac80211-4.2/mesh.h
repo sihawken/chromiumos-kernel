@@ -77,6 +77,7 @@ struct mpath_stats {
 	u32 nz_qlen_count;
 	u32 aggr_hop_count;
 	u32 path_change_count;
+	u32 path_expire_count;
 	u32 sample_size;
 };
 

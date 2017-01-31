@@ -459,7 +459,7 @@ static u32 hwmp_route_info_get(struct ieee80211_sub_if_data *sdata,
 	struct ieee80211_local *local = sdata->local;
 	struct mesh_path *mpath;
 	struct sta_info *sta;
-	bool fresh_info;
+	bool fresh_info, path_expired;
 	const u8 *orig_addr, *ta;
 	u32 orig_sn, orig_metric;
 	unsigned long orig_lifetime, exp_time;
@@ -479,6 +479,7 @@ static u32 hwmp_route_info_get(struct ieee80211_sub_if_data *sdata,
 	last_hop_metric = airtime_link_metric_get(local, sta);
 	/* Update and check originator routing info */
 	fresh_info = true;
+	path_expired = false;
 
 	switch (action) {
 	case MPATH_PREQ:
@@ -549,10 +550,12 @@ static u32 hwmp_route_info_get(struct ieee80211_sub_if_data *sdata,
 				if (!have_sn || newer_sn) {
 					/* if SN is newer than what we had
 					 * then we can take it */;
+					path_expired = true;
 				} else if (bounced) {
 					/* if SN is way different than what
 					 * we had then assume the other side
 					 * rebooted or restarted */;
+					path_expired = true;
 				} else {
 					process = false;
 					fresh_info = false;
@@ -572,6 +575,8 @@ static u32 hwmp_route_info_get(struct ieee80211_sub_if_data *sdata,
 						  "MESH MPU dst %pM next hop %pM metric %d ft 0x%x\n",
 						  mpath->dst,sta->addr, new_metric,action );
 				mpath->pstats.path_change_count++;
+				if (path_expired)
+					mpath->pstats.path_expire_count++;
 				mpath_table_updated=1;
 				memcpy(dest, mpath->dst, ETH_ALEN);
 			} else if (MP_DIFF(new_metric,mpath->metric) > (mpath->metric*LOG_PERCENT_DIFF)/100)  {
@@ -613,6 +618,9 @@ static u32 hwmp_route_info_get(struct ieee80211_sub_if_data *sdata,
 					sdata->u.mesh.path_switch_threshold) >
 					mpath->metric * 100)))
 				fresh_info = false;
+			else if (!(mpath->flags & MESH_PATH_ACTIVE)) {
+				path_expired = true;
+			}
 		} else {
 			mpath = mesh_path_add(sdata, ta);
 			if (IS_ERR(mpath)) {
@@ -628,6 +636,8 @@ static u32 hwmp_route_info_get(struct ieee80211_sub_if_data *sdata,
 						  "MESH MPU DIRECT dst %pM next hop %pM metric %d ft 0x%x\n",
 						  mpath->dst,sta->addr,last_hop_metric,action );
 				mpath->pstats.path_change_count++;
+				if (path_expired)
+					mpath->pstats.path_expire_count++;
 				mpath_table_updated=1;
 				memcpy(dest, mpath->dst, ETH_ALEN);
 			} else if (MP_DIFF(last_hop_metric,mpath->metric) > (mpath->metric*LOG_PERCENT_DIFF)/100)  {
