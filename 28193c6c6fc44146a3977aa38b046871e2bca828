@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d0ab243c_72e86ab1",
+        "filename": "drivers/net/wireless-4.2/ath/ath10k/debugfs_sta.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 692,
+      "author": {
+        "id": 1174932
+      },
+      "writtenOn": "2017-02-01T00:01:17Z",
+      "side": 1,
+      "message": "Shouldn\u0027t it be succ_bytes_gi[1]?",
+      "revId": "28193c6c6fc44146a3977aa38b046871e2bca828",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "81288424_71f8fd98",
+        "filename": "drivers/net/wireless-4.2/ath/ath10k/debugfs_sta.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 694,
+      "author": {
+        "id": 1174932
+      },
+      "writtenOn": "2017-02-01T00:01:17Z",
+      "side": 1,
+      "message": "IMHO accounting both succ_bytes_mcs \u0026 succ_bytes_legacy_rates are enough. no?",
+      "revId": "28193c6c6fc44146a3977aa38b046871e2bca828",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
