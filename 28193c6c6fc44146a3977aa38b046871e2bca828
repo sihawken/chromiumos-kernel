@@ -19,6 +19,23 @@
     },
     {
       "key": {
+        "uuid": "39f7fc62_593b9d3d",
+        "filename": "drivers/net/wireless-4.2/ath/ath10k/debugfs_sta.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 692,
+      "author": {
+        "id": 1124994
+      },
+      "writtenOn": "2017-02-01T23:05:00Z",
+      "side": 1,
+      "message": "Done",
+      "revId": "28193c6c6fc44146a3977aa38b046871e2bca828",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "81288424_71f8fd98",
         "filename": "drivers/net/wireless-4.2/ath/ath10k/debugfs_sta.c",
         "patchSetId": 1
@@ -30,6 +47,23 @@
       "writtenOn": "2017-02-01T00:01:17Z",
       "side": 1,
       "message": "IMHO accounting both succ_bytes_mcs \u0026 succ_bytes_legacy_rates are enough. no?",
+      "revId": "28193c6c6fc44146a3977aa38b046871e2bca828",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6efeb96a_e5c04c54",
+        "filename": "drivers/net/wireless-4.2/ath/ath10k/debugfs_sta.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 694,
+      "author": {
+        "id": 1124994
+      },
+      "writtenOn": "2017-02-01T23:05:00Z",
+      "side": 1,
+      "message": "I think adding sgi + lgi is less computation and should give the same result as adding success_mcs_bytes. \nlet me know if they give different results .",
       "revId": "28193c6c6fc44146a3977aa38b046871e2bca828",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
