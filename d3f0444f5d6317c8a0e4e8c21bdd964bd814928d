@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "31621793_31271e59",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_psr.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1161469
+      },
+      "writtenOn": "2017-02-03T06:12:30Z",
+      "side": 1,
+      "message": "Yes, you\u0027re right and it\u0027s also opposite from the convention KMS uses. I mostly just kept the convention in the current code - any suggestions?",
+      "parentUuid": "61aa8b87_cf600b55",
+      "revId": "d3f0444f5d6317c8a0e4e8c21bdd964bd814928d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "00c63687_62af2b9e",
         "filename": "drivers/gpu/drm/rockchip/rockchip_drm_psr.c",
         "patchSetId": 4
@@ -42,6 +60,24 @@
     },
     {
       "key": {
+        "uuid": "80c92e32_865a0bdb",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_psr.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1161469
+      },
+      "writtenOn": "2017-02-03T06:12:30Z",
+      "side": 1,
+      "message": "Ah yes, sure. emacs disagrees, it likes to put a space there :)",
+      "parentUuid": "00c63687_62af2b9e",
+      "revId": "d3f0444f5d6317c8a0e4e8c21bdd964bd814928d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "004d50c1_1c1be2a9",
         "filename": "drivers/gpu/drm/rockchip/rockchip_drm_psr.c",
         "patchSetId": 4
@@ -53,6 +89,24 @@
       "writtenOn": "2017-02-03T05:53:57Z",
       "side": 1,
       "message": "Shouldn\u0027t we actually kick the PSR somehow here? Maybe by requesting a flush so that the PSR activates after the flush timeout elapses?",
+      "revId": "d3f0444f5d6317c8a0e4e8c21bdd964bd814928d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "579ff4a9_d97456c7",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_psr.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1161469
+      },
+      "writtenOn": "2017-02-03T06:12:30Z",
+      "side": 1,
+      "message": "We didn\u0027t activate the timer until first pageflip/modeset/dirtyfb call before and I just kept it that way. We could go either way, but I doubt it will make a difference - something else will kick off the delayed work.",
+      "parentUuid": "004d50c1_1c1be2a9",
       "revId": "d3f0444f5d6317c8a0e4e8c21bdd964bd814928d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -76,6 +130,24 @@
     },
     {
       "key": {
+        "uuid": "5c0842fe_3cc4436b",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_psr.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1161469
+      },
+      "writtenOn": "2017-02-03T06:12:30Z",
+      "side": 1,
+      "message": "Don\u0027t we disable PSR and power everything down when an encoder is disconnected?",
+      "parentUuid": "4f3abe6d_92bfc158",
+      "revId": "d3f0444f5d6317c8a0e4e8c21bdd964bd814928d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "08862350_70d2f27c",
         "filename": "drivers/gpu/drm/rockchip/rockchip_drm_psr.c",
         "patchSetId": 4
@@ -87,6 +159,24 @@
       "writtenOn": "2017-02-03T05:53:57Z",
       "side": 1,
       "message": "We should also avoid scheduling this work if psr_set_state() didn\u0027t really change the state. Maybe it could return an error if a state change is attempted, but fails?",
+      "revId": "d3f0444f5d6317c8a0e4e8c21bdd964bd814928d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "398efcb4_fff1813d",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_psr.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1161469
+      },
+      "writtenOn": "2017-02-03T06:12:30Z",
+      "side": 1,
+      "message": "That doesn\u0027t sound right - we always need to reschedule the work to push the work out when there\u0027s activity, whether or not we change the state.",
+      "parentUuid": "08862350_70d2f27c",
       "revId": "d3f0444f5d6317c8a0e4e8c21bdd964bd814928d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
