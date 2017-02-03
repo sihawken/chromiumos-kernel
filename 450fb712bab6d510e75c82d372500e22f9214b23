@@ -58,6 +58,24 @@
       "revId": "450fb712bab6d510e75c82d372500e22f9214b23",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f13acf79_aa886646",
+        "filename": "drivers/block/zram/zram_drv.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1118,
+      "author": {
+        "id": 1002188
+      },
+      "writtenOn": "2017-02-03T19:00:37Z",
+      "side": 1,
+      "message": "Ah I see. Both are fine then.",
+      "parentUuid": "6b8bfb49_8d01b03a",
+      "revId": "450fb712bab6d510e75c82d372500e22f9214b23",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
