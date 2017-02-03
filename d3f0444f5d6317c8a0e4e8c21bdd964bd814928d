@@ -1,0 +1,95 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "61aa8b87_cf600b55",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_psr.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-02-03T05:53:57Z",
+      "side": 1,
+      "message": "At the risk of starting a bikeshed, it might be just me, but \"enable\" sounds to me like a global switch, while \"active\" like current hardware state, which is the opposite to how they are used in the code.",
+      "revId": "d3f0444f5d6317c8a0e4e8c21bdd964bd814928d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "00c63687_62af2b9e",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_psr.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-02-03T05:53:57Z",
+      "side": 1,
+      "message": "nit: Stray white-space.",
+      "range": {
+        "startLine": 87,
+        "startChar": 0,
+        "endLine": 87,
+        "endChar": 1
+      },
+      "revId": "d3f0444f5d6317c8a0e4e8c21bdd964bd814928d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "004d50c1_1c1be2a9",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_psr.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-02-03T05:53:57Z",
+      "side": 1,
+      "message": "Shouldn\u0027t we actually kick the PSR somehow here? Maybe by requesting a flush so that the PSR activates after the flush timeout elapses?",
+      "revId": "d3f0444f5d6317c8a0e4e8c21bdd964bd814928d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4f3abe6d_92bfc158",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_psr.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-02-03T05:53:57Z",
+      "side": 1,
+      "message": "Hmm, this function doesn\u0027t call psr-\u003eset() to disable the PSR in hardware, so is setting psr-\u003eenable to false here really right? Maybe we should actually call the hardware here if necessary?",
+      "revId": "d3f0444f5d6317c8a0e4e8c21bdd964bd814928d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "08862350_70d2f27c",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_psr.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-02-03T05:53:57Z",
+      "side": 1,
+      "message": "We should also avoid scheduling this work if psr_set_state() didn\u0027t really change the state. Maybe it could return an error if a state change is attempted, but fails?",
+      "revId": "d3f0444f5d6317c8a0e4e8c21bdd964bd814928d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
