@@ -22,6 +22,24 @@
       "revId": "450fb712bab6d510e75c82d372500e22f9214b23",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "51251dce_8a565859",
+        "filename": "drivers/block/zram/zram_drv.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1118,
+      "author": {
+        "id": 1000153
+      },
+      "writtenOn": "2017-02-03T01:41:05Z",
+      "side": 1,
+      "message": "well it\u0027s just a warning so won\u0027t stop there if it\u0027s not locked, but I can adjust it to dereference the point after the warning",
+      "parentUuid": "52d019a4_4cb30a21",
+      "revId": "450fb712bab6d510e75c82d372500e22f9214b23",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
