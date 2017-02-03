@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "9097bf01_d070a129",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_psr.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-02-03T14:59:19Z",
+      "side": 1,
+      "message": "I think swapping both names, even from the same CL, would do the thing.",
+      "parentUuid": "31621793_31271e59",
+      "revId": "d3f0444f5d6317c8a0e4e8c21bdd964bd814928d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "00c63687_62af2b9e",
         "filename": "drivers/gpu/drm/rockchip/rockchip_drm_psr.c",
         "patchSetId": 4
@@ -113,6 +131,24 @@
     },
     {
       "key": {
+        "uuid": "887d6909_ee4ae29c",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_psr.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-02-03T14:59:19Z",
+      "side": 1,
+      "message": "If the only way to activate or deactivate PSR is by connecting or disconnecting the encoder then it\u0027s fine  indeed, although it\u0027s a bit counter-intuitive - first modeset will kick the timer, which will race with the modeset itself calling this function later to set psr-\u003eactive to true. Obviously this function will win the race, as the timeout is quite long, but still it doesn\u0027t really look elegant.",
+      "parentUuid": "579ff4a9_d97456c7",
+      "revId": "d3f0444f5d6317c8a0e4e8c21bdd964bd814928d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "4f3abe6d_92bfc158",
         "filename": "drivers/gpu/drm/rockchip/rockchip_drm_psr.c",
         "patchSetId": 4
@@ -148,6 +184,24 @@
     },
     {
       "key": {
+        "uuid": "2629398d_c0ad216e",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_psr.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-02-03T14:59:19Z",
+      "side": 1,
+      "message": "If this function can be really called only when the encoder is disconnected then it\u0027s fine indeed.",
+      "parentUuid": "5c0842fe_3cc4436b",
+      "revId": "d3f0444f5d6317c8a0e4e8c21bdd964bd814928d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "08862350_70d2f27c",
         "filename": "drivers/gpu/drm/rockchip/rockchip_drm_psr.c",
         "patchSetId": 4
@@ -177,6 +231,24 @@
       "side": 1,
       "message": "That doesn\u0027t sound right - we always need to reschedule the work to push the work out when there\u0027s activity, whether or not we change the state.",
       "parentUuid": "08862350_70d2f27c",
+      "revId": "d3f0444f5d6317c8a0e4e8c21bdd964bd814928d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a91fdb14_44cfe0c9",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_psr.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-02-03T14:59:19Z",
+      "side": 1,
+      "message": "If we really want the timer ticking when PSR is \"inactive\" (\u003d\u003d\u003d psr-\u003eactive \u003d\u003d false).\n\nHow about following case, though?\n\nrockchip_drm_psr_deactivate()\n// ...\npsr_input_event()\n|-\u003e rockchip_drm_do_flush()\n     |-\u003e mod_delayed_work()\n// some delay lower than PSR flush timeout\nrockchip_drm_psr_activate()\n// ...\npsr_flush_handler\n|-\u003e enables PSR in hardware, even though the time from activate was shorter than flush timeout",
+      "parentUuid": "398efcb4_fff1813d",
       "revId": "d3f0444f5d6317c8a0e4e8c21bdd964bd814928d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
