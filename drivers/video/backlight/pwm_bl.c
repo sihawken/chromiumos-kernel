@@ -43,14 +43,22 @@ struct pwm_bl_data {
 					int brightness);
 	int			(*check_fb)(struct device *, struct fb_info *);
 	void			(*exit)(struct device *);
+	unsigned long next_toggle_jiffies;
 };
 
 static void pwm_backlight_power_on(struct pwm_bl_data *pb, int brightness)
 {
 	int err;
+	unsigned long now;
 
 	if (pb->enabled)
 		return;
+
+	now = jiffies;
+	if (!time_after(now, pb->next_toggle_jiffies)) {
+		pr_info("DOUG: delay %d ms\n", (int)jiffies_to_msecs(pb->next_toggle_jiffies - now));
+		msleep(jiffies_to_msecs(pb->next_toggle_jiffies - now));
+	}
 
 	err = regulator_enable(pb->power_supply);
 	if (err < 0)
@@ -64,13 +72,23 @@ static void pwm_backlight_power_on(struct pwm_bl_data *pb, int brightness)
 	if (pb->enable_gpio)
 		gpiod_set_value(pb->enable_gpio, 1);
 
+	pb->next_toggle_jiffies = jiffies + msecs_to_jiffies(300); // TODO: device tree
+
 	pb->enabled = true;
 }
 
 static void pwm_backlight_power_off(struct pwm_bl_data *pb)
 {
+	unsigned long now;
+
 	if (!pb->enabled)
 		return;
+
+	now = jiffies;
+	if (!time_after(now, pb->next_toggle_jiffies)) {
+		pr_info("DOUG: delay %d ms\n", (int)jiffies_to_msecs(pb->next_toggle_jiffies - now));
+		msleep(jiffies_to_msecs(pb->next_toggle_jiffies - now));
+	}
 
 	if (pb->enable_gpio)
 		gpiod_set_value(pb->enable_gpio, 0);
@@ -82,6 +100,8 @@ static void pwm_backlight_power_off(struct pwm_bl_data *pb)
 	pwm_disable(pb->pwm);
 
 	regulator_disable(pb->power_supply);
+	pb->next_toggle_jiffies = jiffies + msecs_to_jiffies(300); // TODO: device tree
+
 	pb->enabled = false;
 }
 
