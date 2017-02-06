@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "15d962cd_39b19d17",
+        "filename": "net/netfilter/xt_qtaguid.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 877,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2017-02-06T23:01:00Z",
+      "side": 1,
+      "message": "As far as I can tell this is totally freed in qtaguid_net_exit() and that function may be called before your work get scheduled (indeed, when I add a mdelay(2000) at the beginning of this function I can confirm that it was freed).",
+      "range": {
+        "startLine": 877,
+        "startChar": 33,
+        "endLine": 877,
+        "endChar": 49
+      },
+      "revId": "b6ca0b73ffae07911d77e6c6f931457a669c057a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "47d2c3a0_cf8271dc",
+        "filename": "net/netfilter/xt_qtaguid.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 3238,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2017-02-06T23:01:00Z",
+      "side": 1,
+      "message": "Probably need cancel_work_sync() here.\n\n...though then you need to hold onto the work and also make sure it\u0027s freed appropriately.",
+      "revId": "b6ca0b73ffae07911d77e6c6f931457a669c057a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
