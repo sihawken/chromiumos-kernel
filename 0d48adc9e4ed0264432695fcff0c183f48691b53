@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ecfb3af1_dc0ee8ed",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_psr.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1161469
+      },
+      "writtenOn": "2017-02-06T19:57:40Z",
+      "side": 1,
+      "message": "Since we cancel the work just aboves we know it won\u0027t run until at least 100ms later, and thus this won\u0027t race and deadlock with psr_flush_handler(). Even so, it would be nicer to do only\n\n  ret \u003d psr_set_active_locked(psr, false);\n\nunder the lock and move\n\n  if (!ret)\n    mod_delayed_work()\n\nout from under the lock.",
+      "range": {
+        "startLine": 156,
+        "startChar": 2,
+        "endLine": 156,
+        "endChar": 18
+      },
+      "revId": "0d48adc9e4ed0264432695fcff0c183f48691b53",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
