@@ -22,6 +22,30 @@
       "revId": "9d302eab4252fa945d4bff3de30d4022bdc2ea80",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3e2a1481_ef06578b",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_dec.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1052,
+      "author": {
+        "id": 1130085
+      },
+      "writtenOn": "2017-02-07T08:38:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f6df5be2_1d4cd010",
+      "range": {
+        "startLine": 1052,
+        "startChar": 19,
+        "endLine": 1052,
+        "endChar": 20
+      },
+      "revId": "9d302eab4252fa945d4bff3de30d4022bdc2ea80",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
