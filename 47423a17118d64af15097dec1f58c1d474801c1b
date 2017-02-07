@@ -1,0 +1,344 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "90111172_e7def482",
+        "filename": "arch/x86/configs/tatl_defconfig",
+        "patchSetId": 2
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2017-02-07T22:38:12Z",
+      "side": 1,
+      "message": "prob can disable swap support",
+      "revId": "47423a17118d64af15097dec1f58c1d474801c1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "be681678_9c180a0a",
+        "filename": "arch/x86/configs/tatl_defconfig",
+        "patchSetId": 2
+      },
+      "lineNbr": 173,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2017-02-07T22:38:12Z",
+      "side": 1,
+      "message": "if we don\u0027t need relayfs, let\u0027s punt this",
+      "revId": "47423a17118d64af15097dec1f58c1d474801c1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5f30133a_9e042896",
+        "filename": "arch/x86/configs/tatl_defconfig",
+        "patchSetId": 2
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2017-02-07T22:38:12Z",
+      "side": 1,
+      "message": "i don\u0027t think we\u0027ll have an initramfs, so let\u0027s disable this (and the RD options below)",
+      "revId": "47423a17118d64af15097dec1f58c1d474801c1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bc4573d5_35534e1d",
+        "filename": "arch/x86/configs/tatl_defconfig",
+        "patchSetId": 2
+      },
+      "lineNbr": 190,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2017-02-07T22:38:12Z",
+      "side": 1,
+      "message": "disable this",
+      "revId": "47423a17118d64af15097dec1f58c1d474801c1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9bbc98da_7197afea",
+        "filename": "arch/x86/configs/tatl_defconfig",
+        "patchSetId": 2
+      },
+      "lineNbr": 230,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2017-02-07T22:38:12Z",
+      "side": 1,
+      "message": "i suspect we want to turn off profiling \u0026 tracepoints, at least to start with",
+      "revId": "47423a17118d64af15097dec1f58c1d474801c1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3248f697_4ae97c9e",
+        "filename": "arch/x86/configs/tatl_defconfig",
+        "patchSetId": 2
+      },
+      "lineNbr": 315,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2017-02-07T22:38:12Z",
+      "side": 1,
+      "message": "turn this off",
+      "revId": "47423a17118d64af15097dec1f58c1d474801c1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bbec5a7a_ca081984",
+        "filename": "arch/x86/configs/tatl_defconfig",
+        "patchSetId": 2
+      },
+      "lineNbr": 524,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2017-02-07T22:38:12Z",
+      "side": 1,
+      "message": "are we providing any ACPI stuff to the kernel ?  i didn\u0027t think we were ...",
+      "revId": "47423a17118d64af15097dec1f58c1d474801c1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f3548938_8d995ab0",
+        "filename": "arch/x86/configs/tatl_defconfig",
+        "patchSetId": 2
+      },
+      "lineNbr": 696,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2017-02-07T22:38:12Z",
+      "side": 1,
+      "message": "i\u0027m sure you can turn off a lot of these net options like these router ones",
+      "revId": "47423a17118d64af15097dec1f58c1d474801c1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9484e2a6_d8d9896c",
+        "filename": "arch/x86/configs/tatl_defconfig",
+        "patchSetId": 2
+      },
+      "lineNbr": 1324,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2017-02-07T22:38:12Z",
+      "side": 1,
+      "message": "i don\u0027t think this is needed if you\u0027re using scsi-virtio ?",
+      "revId": "47423a17118d64af15097dec1f58c1d474801c1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "49fbdeac_f25f350a",
+        "filename": "arch/x86/configs/tatl_defconfig",
+        "patchSetId": 2
+      },
+      "lineNbr": 1455,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2017-02-07T22:38:12Z",
+      "side": 1,
+      "message": "i think you can turn this off and keep virtio-net ?",
+      "revId": "47423a17118d64af15097dec1f58c1d474801c1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ab758bae_f47d0a63",
+        "filename": "arch/x86/configs/tatl_defconfig",
+        "patchSetId": 2
+      },
+      "lineNbr": 1614,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2017-02-07T22:38:12Z",
+      "side": 1,
+      "message": "is this used ?",
+      "revId": "47423a17118d64af15097dec1f58c1d474801c1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c4eb8351_0b606b37",
+        "filename": "arch/x86/configs/tatl_defconfig",
+        "patchSetId": 2
+      },
+      "lineNbr": 1645,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2017-02-07T22:38:12Z",
+      "side": 1,
+      "message": "i suspect all the 8250 drivers aren\u0027t needed in a virtio-only setup",
+      "revId": "47423a17118d64af15097dec1f58c1d474801c1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dd417346_813ad18f",
+        "filename": "arch/x86/configs/tatl_defconfig",
+        "patchSetId": 2
+      },
+      "lineNbr": 1729,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2017-02-07T22:38:12Z",
+      "side": 1,
+      "message": "you can prob turn off all the pinmux/gpio stuff",
+      "revId": "47423a17118d64af15097dec1f58c1d474801c1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cc0991f8_4edadb18",
+        "filename": "arch/x86/configs/tatl_defconfig",
+        "patchSetId": 2
+      },
+      "lineNbr": 1787,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2017-02-07T22:38:12Z",
+      "side": 1,
+      "message": "turn off power supply/thermal stuff",
+      "revId": "47423a17118d64af15097dec1f58c1d474801c1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ce04a160_43f18bc0",
+        "filename": "arch/x86/configs/tatl_defconfig",
+        "patchSetId": 2
+      },
+      "lineNbr": 1844,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2017-02-07T22:38:12Z",
+      "side": 1,
+      "message": "we won\u0027t have a itco watchdog for sure",
+      "revId": "47423a17118d64af15097dec1f58c1d474801c1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4ced4a14_4f767a56",
+        "filename": "arch/x86/configs/tatl_defconfig",
+        "patchSetId": 2
+      },
+      "lineNbr": 1886,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2017-02-07T22:38:12Z",
+      "side": 1,
+      "message": "i don\u0027t think we\u0027ll have any mfd\u0027s, so turn all this off",
+      "revId": "47423a17118d64af15097dec1f58c1d474801c1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6f4db399_596c86c8",
+        "filename": "arch/x86/configs/tatl_defconfig",
+        "patchSetId": 2
+      },
+      "lineNbr": 2064,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2017-02-07T22:38:12Z",
+      "side": 1,
+      "message": "i don\u0027t think we\u0027ll have any of these clock sources",
+      "revId": "47423a17118d64af15097dec1f58c1d474801c1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5623ca8a_086b8033",
+        "filename": "arch/x86/configs/tatl_defconfig",
+        "patchSetId": 2
+      },
+      "lineNbr": 2232,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2017-02-07T22:38:12Z",
+      "side": 1,
+      "message": "we can prob turn off ecryptfs",
+      "revId": "47423a17118d64af15097dec1f58c1d474801c1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "eb652ddd_f674bca1",
+        "filename": "arch/x86/configs/tatl_defconfig",
+        "patchSetId": 2
+      },
+      "lineNbr": 2327,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2017-02-07T22:38:12Z",
+      "side": 1,
+      "message": "should this be turned on ?  we set it as the default ...",
+      "revId": "47423a17118d64af15097dec1f58c1d474801c1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "24f957ed_485dbab6",
+        "filename": "arch/x86/configs/tatl_defconfig",
+        "patchSetId": 2
+      },
+      "lineNbr": 2474,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2017-02-07T22:38:12Z",
+      "side": 1,
+      "message": "i\u0027d lean towards turning off ftracer everywhere by default",
+      "revId": "47423a17118d64af15097dec1f58c1d474801c1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
