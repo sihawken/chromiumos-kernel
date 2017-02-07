@@ -758,6 +758,13 @@ static int vop_plane_atomic_check(struct drm_plane *plane,
 
 	if (fb->modifier[0] == DRM_FORMAT_MOD_CHROMEOS_ROCKCHIP_AFBC) {
 		struct vop *vop = to_vop(crtc);
+		const unsigned int max_afbc_width = 2560;
+
+		if (fb->width > max_afbc_width) {
+			DRM_ERROR("framebuffer too wide for AFBC (%d, max is %d)\n",
+				  fb->width, max_afbc_width);
+			return -EINVAL;
+		}
 
 		if (!vop->data->afbdc) {
 			DRM_ERROR("vop does not support AFBDC\n");
