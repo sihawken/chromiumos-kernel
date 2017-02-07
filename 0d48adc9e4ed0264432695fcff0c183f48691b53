@@ -22,6 +22,24 @@
       "revId": "0d48adc9e4ed0264432695fcff0c183f48691b53",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4e18cdd7_f438cb77",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_psr.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-02-07T02:37:05Z",
+      "side": 1,
+      "message": "It\u0027s more about being atomic with respect to psr-\u003eallowed. If our call to psr_set_active_locked() succeeds, but we release the mutex and other thread calls rockchip_drm_psr_disallow(), we would end up scheduling the work even though it\u0027s not valid. (see that rockchip_drm_psr_disallow() cancels the work, so it expects it not being scheduled any more until a subsequent allow).",
+      "parentUuid": "ecfb3af1_dc0ee8ed",
+      "revId": "0d48adc9e4ed0264432695fcff0c183f48691b53",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
