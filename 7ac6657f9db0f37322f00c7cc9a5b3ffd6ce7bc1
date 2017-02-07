@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "485c2f0e_edfad64f",
+        "filename": "drivers/base/firmware_class.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1010,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2017-02-07T23:56:56Z",
+      "side": 1,
+      "message": "You\u0027re reintroducing the WARN_ON() that Sonny dropped a few years back.\n\nNotably, (dropping) this was ported forward at least to 3.18, but I think we dropped that patch in the 4.4 rebase. Not sure if we really need it...\n\nAt any rate, I think I\u0027ve actually hit this warning when forcing reboots while firmware is loading (on 4.4). So maybe this really doesn\u0027t belong as a WARN_ON().\n\n(And, if this is really so harmless...should we try to downgrade the WARN_ON() upstream?)",
+      "range": {
+        "startLine": 1010,
+        "startChar": 6,
+        "endLine": 1010,
+        "endChar": 13
+      },
+      "revId": "7ac6657f9db0f37322f00c7cc9a5b3ffd6ce7bc1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
