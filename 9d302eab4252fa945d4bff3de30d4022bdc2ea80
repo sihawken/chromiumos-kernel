@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f6df5be2_1d4cd010",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_dec.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1052,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2017-02-07T03:36:45Z",
+      "side": 1,
+      "message": "ret ? 0 : 1",
+      "range": {
+        "startLine": 1052,
+        "startChar": 19,
+        "endLine": 1052,
+        "endChar": 20
+      },
+      "revId": "9d302eab4252fa945d4bff3de30d4022bdc2ea80",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
