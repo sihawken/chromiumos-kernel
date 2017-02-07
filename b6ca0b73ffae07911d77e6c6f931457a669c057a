@@ -49,6 +49,24 @@
     },
     {
       "key": {
+        "uuid": "fd45d426_e586eed1",
+        "filename": "net/netfilter/xt_qtaguid.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 877,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2017-02-07T00:47:08Z",
+      "side": 1,
+      "message": "I ran a test without your patch since I didn\u0027t realize that the get_net() would keep the qtaguid_net_exit() from getting called.\n\nI\u0027ll give it another try...",
+      "parentUuid": "3fe7df46_24a01e3e",
+      "revId": "b6ca0b73ffae07911d77e6c6f931457a669c057a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "47d2c3a0_cf8271dc",
         "filename": "net/netfilter/xt_qtaguid.c",
         "patchSetId": 1
