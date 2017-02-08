@@ -22,6 +22,30 @@
       "revId": "7ac6657f9db0f37322f00c7cc9a5b3ffd6ce7bc1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8e45b7d7_3ed3b90a",
+        "filename": "drivers/base/firmware_class.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1010,
+      "author": {
+        "id": 1112825
+      },
+      "writtenOn": "2017-02-08T00:51:23Z",
+      "side": 1,
+      "message": "Thanks for the context.\n\nRemoved the WARN_ON(). Independently on whether it is desired or not I think it is preferable not to mix the reintroduction with a backport/cherry-pick.",
+      "parentUuid": "485c2f0e_edfad64f",
+      "range": {
+        "startLine": 1010,
+        "startChar": 6,
+        "endLine": 1010,
+        "endChar": 13
+      },
+      "revId": "7ac6657f9db0f37322f00c7cc9a5b3ffd6ce7bc1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
