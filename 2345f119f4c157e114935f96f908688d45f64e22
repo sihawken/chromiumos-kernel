@@ -16,6 +16,24 @@
       "revId": "2345f119f4c157e114935f96f908688d45f64e22",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d3f6e2b6_a60f97c6",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2017-02-08T20:48:10Z",
+      "side": 1,
+      "message": "This is from the Android msm repository. I don\u0027t see the code upstream (and afaics it doesn\u0027t apply there). We only use UPSTREAM for patches originating from kernel.org.",
+      "parentUuid": "59b02adc_36eb41c9",
+      "revId": "2345f119f4c157e114935f96f908688d45f64e22",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
