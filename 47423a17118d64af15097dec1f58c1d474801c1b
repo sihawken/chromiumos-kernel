@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "1621a6aa_572c4a30",
+        "filename": "arch/x86/configs/tatl_defconfig",
+        "patchSetId": 2
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1003129
+      },
+      "writtenOn": "2017-02-08T01:31:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "90111172_e7def482",
+      "revId": "47423a17118d64af15097dec1f58c1d474801c1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "be681678_9c180a0a",
         "filename": "arch/x86/configs/tatl_defconfig",
         "patchSetId": 2
@@ -30,6 +48,24 @@
       "writtenOn": "2017-02-07T22:38:12Z",
       "side": 1,
       "message": "if we don\u0027t need relayfs, let\u0027s punt this",
+      "revId": "47423a17118d64af15097dec1f58c1d474801c1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f505b9c2_4c53c5cb",
+        "filename": "arch/x86/configs/tatl_defconfig",
+        "patchSetId": 2
+      },
+      "lineNbr": 173,
+      "author": {
+        "id": 1003129
+      },
+      "writtenOn": "2017-02-08T01:31:49Z",
+      "side": 1,
+      "message": "Disabled all the tracing stuff (which selected this).",
+      "parentUuid": "be681678_9c180a0a",
       "revId": "47423a17118d64af15097dec1f58c1d474801c1b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "6ba00a54_70ba7af2",
+        "filename": "arch/x86/configs/tatl_defconfig",
+        "patchSetId": 2
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1003129
+      },
+      "writtenOn": "2017-02-08T01:31:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5f30133a_9e042896",
+      "revId": "47423a17118d64af15097dec1f58c1d474801c1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "bc4573d5_35534e1d",
         "filename": "arch/x86/configs/tatl_defconfig",
         "patchSetId": 2
@@ -67,6 +121,24 @@
       "revId": "47423a17118d64af15097dec1f58c1d474801c1b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "db5e6115_6661b763",
+        "filename": "arch/x86/configs/tatl_defconfig",
+        "patchSetId": 2
+      },
+      "lineNbr": 190,
+      "author": {
+        "id": 1003129
+      },
+      "writtenOn": "2017-02-08T01:31:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bc4573d5_35534e1d",
+      "revId": "47423a17118d64af15097dec1f58c1d474801c1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -87,6 +159,24 @@
     },
     {
       "key": {
+        "uuid": "29e8ae0b_70e0a4c2",
+        "filename": "arch/x86/configs/tatl_defconfig",
+        "patchSetId": 2
+      },
+      "lineNbr": 230,
+      "author": {
+        "id": 1003129
+      },
+      "writtenOn": "2017-02-08T01:31:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9bbc98da_7197afea",
+      "revId": "47423a17118d64af15097dec1f58c1d474801c1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3248f697_4ae97c9e",
         "filename": "arch/x86/configs/tatl_defconfig",
         "patchSetId": 2
@@ -104,6 +194,24 @@
     },
     {
       "key": {
+        "uuid": "c0366e29_9cc13bba",
+        "filename": "arch/x86/configs/tatl_defconfig",
+        "patchSetId": 2
+      },
+      "lineNbr": 315,
+      "author": {
+        "id": 1003129
+      },
+      "writtenOn": "2017-02-08T01:31:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3248f697_4ae97c9e",
+      "revId": "47423a17118d64af15097dec1f58c1d474801c1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "bbec5a7a_ca081984",
         "filename": "arch/x86/configs/tatl_defconfig",
         "patchSetId": 2
@@ -115,6 +223,24 @@
       "writtenOn": "2017-02-07T22:38:12Z",
       "side": 1,
       "message": "are we providing any ACPI stuff to the kernel ?  i didn\u0027t think we were ...",
+      "revId": "47423a17118d64af15097dec1f58c1d474801c1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "baeb7bf1_f071c32a",
+        "filename": "arch/x86/configs/tatl_defconfig",
+        "patchSetId": 2
+      },
+      "lineNbr": 524,
+      "author": {
+        "id": 1003129
+      },
+      "writtenOn": "2017-02-08T01:31:49Z",
+      "side": 1,
+      "message": "kvmtool is passing \"noacpi\" so I\u0027ll take that as a no. Disabled.",
+      "parentUuid": "bbec5a7a_ca081984",
       "revId": "47423a17118d64af15097dec1f58c1d474801c1b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -138,6 +264,24 @@
     },
     {
       "key": {
+        "uuid": "23c50779_527d880a",
+        "filename": "arch/x86/configs/tatl_defconfig",
+        "patchSetId": 2
+      },
+      "lineNbr": 696,
+      "author": {
+        "id": 1003129
+      },
+      "writtenOn": "2017-02-08T01:31:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f3548938_8d995ab0",
+      "revId": "47423a17118d64af15097dec1f58c1d474801c1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9484e2a6_d8d9896c",
         "filename": "arch/x86/configs/tatl_defconfig",
         "patchSetId": 2
@@ -152,6 +296,24 @@
       "revId": "47423a17118d64af15097dec1f58c1d474801c1b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "97c42dd3_656a3bfe",
+        "filename": "arch/x86/configs/tatl_defconfig",
+        "patchSetId": 2
+      },
+      "lineNbr": 1324,
+      "author": {
+        "id": 1003129
+      },
+      "writtenOn": "2017-02-08T01:31:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9484e2a6_d8d9896c",
+      "revId": "47423a17118d64af15097dec1f58c1d474801c1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -172,6 +334,24 @@
     },
     {
       "key": {
+        "uuid": "c46597fe_7299e85f",
+        "filename": "arch/x86/configs/tatl_defconfig",
+        "patchSetId": 2
+      },
+      "lineNbr": 1455,
+      "author": {
+        "id": 1003129
+      },
+      "writtenOn": "2017-02-08T01:31:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "49fbdeac_f25f350a",
+      "revId": "47423a17118d64af15097dec1f58c1d474801c1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ab758bae_f47d0a63",
         "filename": "arch/x86/configs/tatl_defconfig",
         "patchSetId": 2
@@ -183,6 +363,24 @@
       "writtenOn": "2017-02-07T22:38:12Z",
       "side": 1,
       "message": "is this used ?",
+      "revId": "47423a17118d64af15097dec1f58c1d474801c1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "70c22d49_abf56c88",
+        "filename": "arch/x86/configs/tatl_defconfig",
+        "patchSetId": 2
+      },
+      "lineNbr": 1614,
+      "author": {
+        "id": 1003129
+      },
+      "writtenOn": "2017-02-08T01:31:49Z",
+      "side": 1,
+      "message": "kvmtool used it for GUI frontends but that\u0027s not really necessary for us. Removed.",
+      "parentUuid": "ab758bae_f47d0a63",
       "revId": "47423a17118d64af15097dec1f58c1d474801c1b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -206,6 +404,24 @@
     },
     {
       "key": {
+        "uuid": "7c0a6b65_0040699b",
+        "filename": "arch/x86/configs/tatl_defconfig",
+        "patchSetId": 2
+      },
+      "lineNbr": 1645,
+      "author": {
+        "id": 1003129
+      },
+      "writtenOn": "2017-02-08T01:31:49Z",
+      "side": 1,
+      "message": "They\u0027re used for the serial console.",
+      "parentUuid": "c4eb8351_0b606b37",
+      "revId": "47423a17118d64af15097dec1f58c1d474801c1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "dd417346_813ad18f",
         "filename": "arch/x86/configs/tatl_defconfig",
         "patchSetId": 2
@@ -220,6 +436,24 @@
       "revId": "47423a17118d64af15097dec1f58c1d474801c1b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3b86284d_bb0c973b",
+        "filename": "arch/x86/configs/tatl_defconfig",
+        "patchSetId": 2
+      },
+      "lineNbr": 1729,
+      "author": {
+        "id": 1003129
+      },
+      "writtenOn": "2017-02-08T01:31:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dd417346_813ad18f",
+      "revId": "47423a17118d64af15097dec1f58c1d474801c1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -240,6 +474,24 @@
     },
     {
       "key": {
+        "uuid": "d3af6b8c_41719706",
+        "filename": "arch/x86/configs/tatl_defconfig",
+        "patchSetId": 2
+      },
+      "lineNbr": 1787,
+      "author": {
+        "id": 1003129
+      },
+      "writtenOn": "2017-02-08T01:31:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cc0991f8_4edadb18",
+      "revId": "47423a17118d64af15097dec1f58c1d474801c1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ce04a160_43f18bc0",
         "filename": "arch/x86/configs/tatl_defconfig",
         "patchSetId": 2
@@ -254,6 +506,24 @@
       "revId": "47423a17118d64af15097dec1f58c1d474801c1b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8c61d020_3d6418ff",
+        "filename": "arch/x86/configs/tatl_defconfig",
+        "patchSetId": 2
+      },
+      "lineNbr": 1844,
+      "author": {
+        "id": 1003129
+      },
+      "writtenOn": "2017-02-08T01:31:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ce04a160_43f18bc0",
+      "revId": "47423a17118d64af15097dec1f58c1d474801c1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -274,6 +544,24 @@
     },
     {
       "key": {
+        "uuid": "c8b850ef_f3e120c1",
+        "filename": "arch/x86/configs/tatl_defconfig",
+        "patchSetId": 2
+      },
+      "lineNbr": 1886,
+      "author": {
+        "id": 1003129
+      },
+      "writtenOn": "2017-02-08T01:31:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4ced4a14_4f767a56",
+      "revId": "47423a17118d64af15097dec1f58c1d474801c1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6f4db399_596c86c8",
         "filename": "arch/x86/configs/tatl_defconfig",
         "patchSetId": 2
@@ -285,6 +573,24 @@
       "writtenOn": "2017-02-07T22:38:12Z",
       "side": 1,
       "message": "i don\u0027t think we\u0027ll have any of these clock sources",
+      "revId": "47423a17118d64af15097dec1f58c1d474801c1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "95b0b6cb_f0cbee2e",
+        "filename": "arch/x86/configs/tatl_defconfig",
+        "patchSetId": 2
+      },
+      "lineNbr": 2064,
+      "author": {
+        "id": 1003129
+      },
+      "writtenOn": "2017-02-08T01:31:49Z",
+      "side": 1,
+      "message": "Selected by: X86",
+      "parentUuid": "6f4db399_596c86c8",
       "revId": "47423a17118d64af15097dec1f58c1d474801c1b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -308,6 +614,24 @@
     },
     {
       "key": {
+        "uuid": "396d3b0f_ce7d2dc6",
+        "filename": "arch/x86/configs/tatl_defconfig",
+        "patchSetId": 2
+      },
+      "lineNbr": 2232,
+      "author": {
+        "id": 1003129
+      },
+      "writtenOn": "2017-02-08T01:31:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5623ca8a_086b8033",
+      "revId": "47423a17118d64af15097dec1f58c1d474801c1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "eb652ddd_f674bca1",
         "filename": "arch/x86/configs/tatl_defconfig",
         "patchSetId": 2
@@ -325,6 +649,24 @@
     },
     {
       "key": {
+        "uuid": "7861df50_73f0cb1d",
+        "filename": "arch/x86/configs/tatl_defconfig",
+        "patchSetId": 2
+      },
+      "lineNbr": 2327,
+      "author": {
+        "id": 1003129
+      },
+      "writtenOn": "2017-02-08T01:31:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "eb652ddd_f674bca1",
+      "revId": "47423a17118d64af15097dec1f58c1d474801c1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "24f957ed_485dbab6",
         "filename": "arch/x86/configs/tatl_defconfig",
         "patchSetId": 2
@@ -339,6 +681,24 @@
       "revId": "47423a17118d64af15097dec1f58c1d474801c1b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "da945bef_e2da5815",
+        "filename": "arch/x86/configs/tatl_defconfig",
+        "patchSetId": 2
+      },
+      "lineNbr": 2474,
+      "author": {
+        "id": 1003129
+      },
+      "writtenOn": "2017-02-08T01:31:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "24f957ed_485dbab6",
+      "revId": "47423a17118d64af15097dec1f58c1d474801c1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
