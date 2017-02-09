@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5e517d2c_7666a4f4",
+        "filename": "arch/x86/configs/chromiumos-container-vm-x86_64_defconfig",
+        "patchSetId": 4
+      },
+      "lineNbr": 2071,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2017-02-09T03:02:08Z",
+      "side": 1,
+      "message": "i don\u0027t think we\u0027ll be utilizing this either",
+      "revId": "51708c989f021703e49ea5769e1e4e4c858a5a7f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
