@@ -42,6 +42,24 @@
     },
     {
       "key": {
+        "uuid": "e49ac7ea_006f4a8c",
+        "filename": "drivers/mfd/cros_ec.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 281,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2017-02-10T23:00:48Z",
+      "side": 1,
+      "message": "Packed is to be sure the EC and AP (ARM, intel) use the same alignment.",
+      "parentUuid": "8ce2aea6_23e8f354",
+      "revId": "2ebb0f7ace066ae8bf942b1efdcde075571884ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "3fcee501_f2558848",
         "filename": "drivers/mfd/cros_ec.c",
         "patchSetId": 3
@@ -53,6 +71,30 @@
       "writtenOn": "2017-02-10T22:29:13Z",
       "side": 1,
       "message": "Will this fill the longs up with errors on platforms that don\u0027t implement the command, or will we get a 0 return code in that case?",
+      "range": {
+        "startLine": 528,
+        "startChar": 8,
+        "endLine": 528,
+        "endChar": 0
+      },
+      "revId": "2ebb0f7ace066ae8bf942b1efdcde075571884ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "07bd7bd6_c0644e27",
+        "filename": "drivers/mfd/cros_ec.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 528,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2017-02-10T23:00:48Z",
+      "side": 1,
+      "message": "It is debug only, not in vlm by default.",
+      "parentUuid": "3fcee501_f2558848",
       "range": {
         "startLine": 528,
         "startChar": 8,
@@ -82,6 +124,24 @@
     },
     {
       "key": {
+        "uuid": "023f9804_c32b975a",
+        "filename": "drivers/mfd/cros_ec.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 551,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2017-02-10T23:00:48Z",
+      "side": 1,
+      "message": "It is debug only, not in vlm by default.",
+      "parentUuid": "54b33989_b81ce03c",
+      "revId": "2ebb0f7ace066ae8bf942b1efdcde075571884ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "bcdbfa1a_098b9018",
         "filename": "include/linux/mfd/cros_ec_commands.h",
         "patchSetId": 3
@@ -99,6 +159,42 @@
     },
     {
       "key": {
+        "uuid": "dc94c6d2_a151e630",
+        "filename": "include/linux/mfd/cros_ec_commands.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 2712,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2017-02-10T23:00:48Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "bcdbfa1a_098b9018",
+      "revId": "2ebb0f7ace066ae8bf942b1efdcde075571884ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "971b1fcf_9d160fe3",
+        "filename": "include/linux/mfd/cros_ec_commands.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 2712,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2017-02-10T23:00:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dc94c6d2_a151e630",
+      "revId": "2ebb0f7ace066ae8bf942b1efdcde075571884ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3ba5341e_02859387",
         "filename": "include/linux/mfd/cros_ec_commands.h",
         "patchSetId": 3
@@ -110,6 +206,24 @@
       "writtenOn": "2017-02-10T22:29:13Z",
       "side": 1,
       "message": "Surely __packed isn\u0027t needed for a u8 value?",
+      "revId": "2ebb0f7ace066ae8bf942b1efdcde075571884ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "05499973_b88d10bd",
+        "filename": "include/linux/mfd/cros_ec_commands.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 2723,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2017-02-10T23:00:48Z",
+      "side": 1,
+      "message": "I think the norm has been to __packed everything. Randall has come with a smarter implementation since (https://chromium-review.googlesource.com/387126)",
+      "parentUuid": "3ba5341e_02859387",
       "revId": "2ebb0f7ace066ae8bf942b1efdcde075571884ec",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
