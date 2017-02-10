@@ -1,0 +1,118 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "482cdde2_90db138d",
+        "filename": "drivers/mfd/cros_ec.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 276,
+      "author": {
+        "id": 1165921
+      },
+      "writtenOn": "2017-02-10T22:29:13Z",
+      "side": 1,
+      "message": "nit: u8 parameters can bloat code on ARM - try unsigned int?",
+      "range": {
+        "startLine": 276,
+        "startChar": 62,
+        "endLine": 276,
+        "endChar": 64
+      },
+      "revId": "2ebb0f7ace066ae8bf942b1efdcde075571884ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8ce2aea6_23e8f354",
+        "filename": "drivers/mfd/cros_ec.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 281,
+      "author": {
+        "id": 1165921
+      },
+      "writtenOn": "2017-02-10T22:29:13Z",
+      "side": 1,
+      "message": "Do you need __packed? It doesn\u0027t look like it, and the side effect is typically to bloat the code since it cannot assume alignment.\n\nHowever in this case, the compiler might be smart enough to know that it is aligned, since it is on the stack.\n\nI\u0027m not 100% sure what it means to have a non-packed pointer into a __packed struct. I\u0027m sure it works though :-)",
+      "revId": "2ebb0f7ace066ae8bf942b1efdcde075571884ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3fcee501_f2558848",
+        "filename": "drivers/mfd/cros_ec.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 528,
+      "author": {
+        "id": 1165921
+      },
+      "writtenOn": "2017-02-10T22:29:13Z",
+      "side": 1,
+      "message": "Will this fill the longs up with errors on platforms that don\u0027t implement the command, or will we get a 0 return code in that case?",
+      "range": {
+        "startLine": 528,
+        "startChar": 8,
+        "endLine": 528,
+        "endChar": 0
+      },
+      "revId": "2ebb0f7ace066ae8bf942b1efdcde075571884ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "54b33989_b81ce03c",
+        "filename": "drivers/mfd/cros_ec.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 551,
+      "author": {
+        "id": 1165921
+      },
+      "writtenOn": "2017-02-10T22:29:13Z",
+      "side": 1,
+      "message": "Will this spam the logs on machines which don\u0027t support this command?",
+      "revId": "2ebb0f7ace066ae8bf942b1efdcde075571884ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bcdbfa1a_098b9018",
+        "filename": "include/linux/mfd/cros_ec_commands.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 2712,
+      "author": {
+        "id": 1165921
+      },
+      "writtenOn": "2017-02-10T22:29:13Z",
+      "side": 1,
+      "message": "nit: This file seems to use lower-case hex",
+      "revId": "2ebb0f7ace066ae8bf942b1efdcde075571884ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3ba5341e_02859387",
+        "filename": "include/linux/mfd/cros_ec_commands.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 2723,
+      "author": {
+        "id": 1165921
+      },
+      "writtenOn": "2017-02-10T22:29:13Z",
+      "side": 1,
+      "message": "Surely __packed isn\u0027t needed for a u8 value?",
+      "revId": "2ebb0f7ace066ae8bf942b1efdcde075571884ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
