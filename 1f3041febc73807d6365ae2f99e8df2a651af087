@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9c9a0029_dc9f2da3",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2017-02-10T19:16:26Z",
+      "side": 1,
+      "message": "CQ-DEPEND\u003dCL:440561",
+      "revId": "1f3041febc73807d6365ae2f99e8df2a651af087",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
