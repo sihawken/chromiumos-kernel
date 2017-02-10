@@ -60,6 +60,24 @@
     },
     {
       "key": {
+        "uuid": "5d5d6fd5_860c3a96",
+        "filename": "drivers/mfd/cros_ec.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 281,
+      "author": {
+        "id": 1165921
+      },
+      "writtenOn": "2017-02-10T23:07:36Z",
+      "side": 1,
+      "message": "OK, I see it is 5x uint32_t. That\u0027s a shame. It would probably save code to make it 6.",
+      "parentUuid": "e49ac7ea_006f4a8c",
+      "revId": "2ebb0f7ace066ae8bf942b1efdcde075571884ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "3fcee501_f2558848",
         "filename": "drivers/mfd/cros_ec.c",
         "patchSetId": 3
