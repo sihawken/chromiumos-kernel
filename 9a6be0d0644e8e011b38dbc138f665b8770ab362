@@ -59,6 +59,24 @@
     },
     {
       "key": {
+        "uuid": "06d63fae_54689872",
+        "filename": "drivers/mfd/cros_ec.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 316,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2017-02-10T22:42:39Z",
+      "side": 1,
+      "message": "removed.",
+      "parentUuid": "5594b831_8fc0353b",
+      "revId": "9a6be0d0644e8e011b38dbc138f665b8770ab362",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "ae14192d_921327dc",
         "filename": "drivers/mfd/cros_ec.c",
         "patchSetId": 2
@@ -70,6 +88,30 @@
       "writtenOn": "2017-02-10T19:44:40Z",
       "side": 1,
       "message": "This comment wasn\u0027t in the original commit and probably doesn\u0027t belong here.\n\nSpecifically the commit that added it in 4.4 also added an \"else\" where it does:\n\n +       } else {\n +               cros_ec_drain_events(ec_dev);\n\n...that is described in your comment but not present in the code.",
+      "range": {
+        "startLine": 574,
+        "startChar": 1,
+        "endLine": 581,
+        "endChar": 4
+      },
+      "revId": "9a6be0d0644e8e011b38dbc138f665b8770ab362",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fc0c94ea_f9273e60",
+        "filename": "drivers/mfd/cros_ec.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 581,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2017-02-10T22:42:39Z",
+      "side": 1,
+      "message": "removed comment.",
+      "parentUuid": "ae14192d_921327dc",
       "range": {
         "startLine": 574,
         "startChar": 1,
