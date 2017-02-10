@@ -30,8 +30,13 @@
 #include "../skylake/skl.h"
 
 #define KBL_REALTEK_CODEC_DAI	"rt5663-aif"
-#define KBL_REALTEK_DSP_CODEC_DAI "rt5514-aif"
+#define KBL_REALTEK_DSP_CODEC_DAI "rt5514-aif1"
 #define KBL_MAXIM_CODEC_DAI "max98927-aif1"
+#define MAXIM_DEV0_NAME "i2c-MX98927:00"
+#define MAXIM_DEV1_NAME "i2c-MX98927:01"
+#define MAXIM_CARD_NAME "MX98927"
+#define RT5514_DEV_NAME "i2c-10EC5514:00"
+
 #define DMIC_CH(p)     p->list[p->count-1]
 
 static struct snd_soc_jack kabylake_headset;
@@ -77,6 +82,8 @@ static const struct snd_kcontrol_new kabylake_controls[] = {
 	SOC_DAPM_PIN_SWITCH("Headset Mic"),
 	SOC_DAPM_PIN_SWITCH("Left Spk"),
 	SOC_DAPM_PIN_SWITCH("Right Spk"),
+	/* creating a pin switch for codec dmic */
+	SOC_DAPM_PIN_SWITCH("DMIC"),
 };
 
 static const struct snd_soc_dapm_widget kabylake_widgets[] = {
@@ -84,7 +91,8 @@ static const struct snd_soc_dapm_widget kabylake_widgets[] = {
 	SND_SOC_DAPM_MIC("Headset Mic", NULL),
 	SND_SOC_DAPM_SPK("Left Spk", NULL),
 	SND_SOC_DAPM_SPK("Right Spk", NULL),
-	SND_SOC_DAPM_MIC("SoC DMIC", NULL),
+	/* creating a widget for codec dmic */
+	SND_SOC_DAPM_MIC("DMIC", NULL),
 	SND_SOC_DAPM_SPK("DP", NULL),
 	SND_SOC_DAPM_SPK("HDMI", NULL),
 
@@ -102,13 +110,14 @@ static const struct snd_soc_dapm_route kabylake_map[] = {
 	/* other jacks */
 	{ "IN1P", NULL, "Headset Mic" },
 	{ "IN1N", NULL, "Headset Mic" },
-	{ "DMic", NULL, "SoC DMIC" },
 
 	{"HDMI", NULL, "hif5 Output"},
 	{"DP", NULL, "hif6 Output"},
 
 	/* CODEC BE connections */
-	{ "HiFi Playback", NULL, "ssp0 Tx" },
+	/* adding left and Right prefix here to fix the dapm path errors in the boot log */
+	{ "Left HiFi Playback", NULL, "ssp0 Tx" },
+	{ "Right HiFi Playback", NULL, "ssp0 Tx" },
 	{ "ssp0 Tx", NULL, "codec0_out" },
 
 	{ "AIF Playback", NULL, "ssp1 Tx" },
@@ -117,9 +126,18 @@ static const struct snd_soc_dapm_route kabylake_map[] = {
 	{ "codec0_in", NULL, "ssp1 Rx" },
 	{ "ssp1 Rx", NULL, "AIF Capture" },
 
+	/* dfw is modified to capture dmic from codec1_in control*/
+	/* thus adding the path here */
+	{"codec1_in", NULL, "ssp0 Rx"},
+	{"ssp0 Rx", NULL, "AIF1 Capture"},
+
 	/* DMIC */
-	{ "dmic01_hifi", NULL, "DMIC01 Rx" },
-	{ "DMIC01 Rx", NULL, "DMIC AIF" },
+	/* conneting to the in points of codec
+	DMIC 1/2 L/R are defined in codec driver*/
+	{"DMIC", NULL, "DMIC1L"},
+	{"DMIC", NULL, "DMIC1R"},
+	{"DMIC", NULL, "DMIC2L"},
+	{"DMIC", NULL, "DMIC2R"},
 
 	{ "hifi3", NULL, "iDisp3 Tx"},
 	{ "iDisp3 Tx", NULL, "iDisp3_out"},
@@ -131,23 +149,27 @@ static const struct snd_soc_dapm_route kabylake_map[] = {
 
 static struct snd_soc_codec_conf max98927_codec_conf[] = {
 	{
-		.dev_name = "i2c-MX98927:00",
+		.dev_name = MAXIM_DEV0_NAME,
 		.name_prefix = "Right",
 	},
 	{
-		.dev_name = "i2c-MX98927:01",
+		.dev_name = MAXIM_DEV1_NAME,
 		.name_prefix = "Left",
 	},
 };
 
-static struct snd_soc_dai_link_component max98927_codec_components[] = {
+static struct snd_soc_dai_link_component ssp0_codec_components[] = {
 	{ /* Left */
-		.name = "i2c-MX98927:00",
+		.name = MAXIM_DEV0_NAME,
 		.dai_name = KBL_MAXIM_CODEC_DAI,
 	},
 	{ /* Right */
-		.name = "i2c-MX98927:01",
+		.name = MAXIM_DEV1_NAME,
 		.dai_name = KBL_MAXIM_CODEC_DAI,
+	},
+	{ /*dmic */
+		.name = RT5514_DEV_NAME,
+		.dai_name = KBL_REALTEK_DSP_CODEC_DAI, 
 	},
 };
 
@@ -182,7 +204,7 @@ static int kabylake_rt5663_codec_init(struct snd_soc_pcm_runtime *rtd)
 
 	rt5663_set_jack_detect(codec, &kabylake_headset);
 
-	snd_soc_dapm_ignore_suspend(&rtd->card->dapm, "SoC DMIC");
+	snd_soc_dapm_ignore_suspend(&rtd->card->dapm, "DMIC");
 
 	return ret;
 }
@@ -291,7 +313,7 @@ static const struct snd_soc_ops kabylake_rt5663_fe_ops = {
 	.startup = kbl_fe_startup,
 };
 
-static int kabylake_ssp_fixup(struct snd_soc_pcm_runtime *rtd,
+static int kabylake_ssp_dmic_fixup(struct snd_soc_pcm_runtime *rtd,
         struct snd_pcm_hw_params *params)
 {
 	struct snd_interval *rate = hw_param_interval(params,
@@ -301,11 +323,20 @@ static int kabylake_ssp_fixup(struct snd_soc_pcm_runtime *rtd,
 	struct snd_mask *fmt = hw_param_mask(params, SNDRV_PCM_HW_PARAM_FORMAT);
 
 	/* The ADSP will covert the FE rate to 48k, stereo */
-	rate->min = rate->max = 48000;
-	channels->min = channels->max = 2;
-	/* set SSP1 to 24 bit */
-        snd_mask_none(fmt);
-        snd_mask_set(fmt, SNDRV_PCM_FORMAT_S24_LE);
+	if (strstr(rtd->codec->component.name, MAXIM_CARD_NAME) != NULL)
+	{
+		rate->min = rate->max = 48000;
+		channels->min = channels->max = 2;
+		/* set SSP1 to 24 bit */
+		snd_mask_none(fmt);
+		snd_mask_set(fmt, SNDRV_PCM_FORMAT_S24_LE);
+	}
+	else if (!strcmp(rtd->codec->component.name, RT5514_DEV_NAME)) {
+		if (params_channels(params) == 2 || DMIC_CH(dmic_constraints) == 2)
+			channels->min = channels->max = 2;
+		else
+			channels->min = channels->max = 4;
+	}
 
         return 0;
 }
@@ -334,43 +365,26 @@ static struct snd_soc_ops kabylake_rt5663_ops = {
 	.hw_params = kabylake_rt5663_hw_params,
 };
 
-#ifdef RT5514_WORKS
 static int kabylake_rt5514_hw_params(struct snd_pcm_substream *substream,
 	struct snd_pcm_hw_params *params)
 {
 	struct snd_soc_pcm_runtime *rtd = substream->private_data;
 	struct snd_soc_dai *codec_dai = rtd->codec_dai;
-	int ret;
+	int ret = 0;
 
-	/* expected value is (rate << 8) * 2 */
-	ret = snd_soc_dai_set_sysclk(codec_dai,
-			RT5514_SCLK_S_MCLK, 12288000*2, SND_SOC_CLOCK_IN);
-
-	if (ret < 0) {
-		dev_err(rtd->dev, "snd_soc_dai_set_sysclk err = %d\n", ret);
+	if (!strcmp(rtd->codec->component.name, RT5514_DEV_NAME)) {
+		ret = snd_soc_dai_set_sysclk(codec_dai,
+				RT5514_SCLK_S_MCLK, 12288000*2, SND_SOC_CLOCK_IN);
+		if (ret < 0) {
+			dev_err(rtd->dev, "snd_soc_dai_set_sysclk err = %d\n", ret);
+		}
 	}
-
 	return ret;
 }
 
 static struct snd_soc_ops kabylake_rt5514_ops = {
 	.hw_params = kabylake_rt5514_hw_params,
 };
-#endif
-
-static int kabylake_dmic_fixup(struct snd_soc_pcm_runtime *rtd,
-		struct snd_pcm_hw_params *params)
-{
-	struct snd_interval *channels = hw_param_interval(params,
-				SNDRV_PCM_HW_PARAM_CHANNELS);
-
-	if (params_channels(params) == 2 || DMIC_CH(dmic_constraints) == 2)
-		channels->min = channels->max = 2;
-	else
-		channels->min = channels->max = 4;
-
-	return 0;
-}
 
 static unsigned int channels_dmic[] = {
 	2, 4,
@@ -403,7 +417,6 @@ static int kabylake_dmic_startup(struct snd_pcm_substream *substream)
 	return snd_pcm_hw_constraint_list(substream->runtime, 0,
 			SNDRV_PCM_HW_PARAM_RATE, &constraints_rates);
 }
-
 static struct snd_soc_ops kabylake_dmic_ops = {
 	.startup = kabylake_dmic_startup,
 };
@@ -544,6 +557,7 @@ static struct snd_soc_dai_link kabylake_dais[] = {
 	},
 
 	/* Back End DAI links */
+	/* single Back end dai for both max speakers and dmic */
 	{
 		/* SSP0 - Codec */
 		.name = "SSP0-Codec",
@@ -551,17 +565,18 @@ static struct snd_soc_dai_link kabylake_dais[] = {
 		.cpu_dai_name = "SSP0 Pin",
 		.platform_name = "0000:00:1f.3",
 		.no_pcm = 1,
-		.codecs = max98927_codec_components,
-		.num_codecs = ARRAY_SIZE(max98927_codec_components),
+		.codecs = ssp0_codec_components,
+		.num_codecs = ARRAY_SIZE(ssp0_codec_components),
 		.dai_fmt = SND_SOC_DAIFMT_I2S |
 			SND_SOC_DAIFMT_NB_NF |
 			SND_SOC_DAIFMT_CBS_CFS,
 		.ignore_pmdown_time = 1,
-		.be_hw_params_fixup = kabylake_ssp_fixup,
+		.be_hw_params_fixup = kabylake_ssp_dmic_fixup,
 		.dpcm_playback = 1,
+		.dpcm_capture = 1,
+		.ops = &kabylake_rt5514_ops,
 	},
 	{
-		/* SSP1 - Codec */
 		.name = "SSP1-Codec",
 		.id = 1,
 		.cpu_dai_name = "SSP1 Pin",
@@ -573,45 +588,14 @@ static struct snd_soc_dai_link kabylake_dais[] = {
 		.dai_fmt = SND_SOC_DAIFMT_I2S | SND_SOC_DAIFMT_NB_NF |
 			SND_SOC_DAIFMT_CBS_CFS,
 		.ignore_pmdown_time = 1,
-		.be_hw_params_fixup = kabylake_ssp_fixup,
+		.be_hw_params_fixup = kabylake_ssp_dmic_fixup,
 		.ops = &kabylake_rt5663_ops,
 		.dpcm_playback = 1,
 		.dpcm_capture = 1,
 	},
-#ifdef RT5514_WORKS
-	{
-		/* SSP2 - Codec */
-		.name = "SSP2-Codec",
-		.id = 2,
-		.cpu_dai_name = "SSP2 Pin",
-		.platform_name = "0000:00:1f.3",
-		.no_pcm = 1,
-		.codec_name = "i2c-10EC5514:00",
-		.codec_dai_name = KBL_REALTEK_DSP_CODEC_DAI,
-		.dai_fmt = SND_SOC_DAIFMT_I2S | SND_SOC_DAIFMT_NB_NF |
-			SND_SOC_DAIFMT_CBS_CFS,
-		.ignore_pmdown_time = 1,
-		.be_hw_params_fixup = kabylake_ssp_fixup,
-		.ops = &kabylake_rt5514_ops,
-		.dpcm_playback = 1,
-		.dpcm_capture = 1,
-	},
-#endif
-	{
-		.name = "dmic01",
-		.id = 3,
-		.cpu_dai_name = "DMIC01 Pin",
-		.codec_name = "dmic-codec",
-		.codec_dai_name = "dmic-hifi",
-		.platform_name = "0000:00:1f.3",
-		.be_hw_params_fixup = kabylake_dmic_fixup,
-		.ignore_suspend = 1,
-		.dpcm_capture = 1,
-		.no_pcm = 1,
-	},
 	{
 		.name = "iDisp1",
-		.id = 4,
+		.id = 3,
 		.cpu_dai_name = "iDisp1 Pin",
 		.codec_name = "ehdaudio0D2",
 		.codec_dai_name = "intel-hdmi-hifi1",
@@ -622,7 +606,7 @@ static struct snd_soc_dai_link kabylake_dais[] = {
 	},
 	{
 		.name = "iDisp2",
-		.id = 5,
+		.id = 4,
 		.cpu_dai_name = "iDisp2 Pin",
 		.codec_name = "ehdaudio0D2",
 		.codec_dai_name = "intel-hdmi-hifi2",
@@ -633,7 +617,7 @@ static struct snd_soc_dai_link kabylake_dais[] = {
 	},
 	{
 		.name = "iDisp3",
-		.id = 6,
+		.id = 5,
 		.cpu_dai_name = "iDisp3 Pin",
 		.codec_name = "ehdaudio0D2",
 		.codec_dai_name = "intel-hdmi-hifi3",
