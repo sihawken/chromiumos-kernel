@@ -32,9 +32,9 @@ struct mtk_drm_debugfs_table {
 /* ------------------------------------------------------------------------- */
 /* External variable declarations */
 /* ------------------------------------------------------------------------- */
-void __iomem *gdrm_disp_base[9];
+void __iomem *gdrm_disp_base[10];
 void __iomem *gdrm_hdmi_base[7];
-struct mtk_drm_debugfs_table gdrm_disp_table[9] = {
+struct mtk_drm_debugfs_table gdrm_disp_table[10] = {
 	{ DDP_COMPONENT_OVL0, "OVL0 ", {0, 0xf40}, {0x260, 0x80} },
 	{ DDP_COMPONENT_COLOR0, "COLOR0 ", {0x400, 0xc00}, {0x100, 0x100} },
 	{ DDP_COMPONENT_AAL, "AAL ", {0, 0}, {0x100, 0} },
@@ -42,6 +42,7 @@ struct mtk_drm_debugfs_table gdrm_disp_table[9] = {
 	{ DDP_COMPONENT_RDMA0, "RDMA0 ", {0, 0}, {0x100, 0} },
 	{ DDP_COMPONENT_UFOE, "UFOE ", {0, 0}, {0x100, 0} },
 	{ DDP_COMPONENT_SPLIT1, "SPLIT ", {0, 0}, {0x10, 0} },
+	{ DDP_COMPONENT_DSI0, "DSI0 ", {0, 0}, {0x100, 0} },
 	{ -1, "CONFIG ", {0, 0}, {0x120, 0} },
 	{ -1, "MUTEX ", {0, 0}, {0x100, 0} }
 };
