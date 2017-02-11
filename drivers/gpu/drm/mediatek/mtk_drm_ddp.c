@@ -67,7 +67,7 @@
 #define GAMMA_MOUT_EN_RDMA1		0x1
 #define RDMA1_MOUT_DPI0			0x2
 #define DPI0_SEL_IN_RDMA1		0x1
-#define DSI0_SEL_IN_SPLIT		0x2
+#define DSI0_SEL_IN_SPLIT		0x1
 #define COLOR1_SEL_IN_OVL1		0x1
 
 struct mtk_disp_mutex {

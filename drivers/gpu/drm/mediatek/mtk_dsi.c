@@ -47,7 +47,7 @@
 #define DSI_CON_CTRL		0x10
 #define DSI_RESET			BIT(0)
 #define DSI_EN				BIT(1)
-
+#define DSI_DUAL			BIT(4)
 #define DSI_MODE_CTRL		0x14
 #define MODE				(3)
 #define CMD_MODE			0
@@ -154,7 +154,6 @@
 	(type == MIPI_DSI_GENERIC_READ_REQUEST_1_PARAM) || \
 	(type == MIPI_DSI_GENERIC_READ_REQUEST_2_PARAM) || \
 	(type == MIPI_DSI_DCS_READ))
-
 void write_dsi0(struct mtk_dsi *dsi)
 {
 	writel(0x00000012, dsi->regs + 0x010);
@@ -208,7 +207,7 @@ void write_dsi0(struct mtk_dsi *dsi)
 	writel(0x00000000, dsi->regs + 0x170);
 	writel(0xfff00000, dsi->regs + 0x174);
 	writel(0x0000ff00, dsi->regs + 0x178);
-	writel(0x00200040, dsi->regs + 0x17c);
+	writel(0x00000000, dsi->regs + 0x17c);
 	writel(0x00000000, dsi->regs + 0x180);
 	writel(0x00000000, dsi->regs + 0x184);
 	writel(0x00000000, dsi->regs + 0x188);
@@ -270,7 +269,7 @@ void write_dsi1(struct mtk_dsi *dsi)
 	writel(0x00000000, dsi->regs_tx1 + 0x170);
 	writel(0xfff00000, dsi->regs_tx1 + 0x174);
 	writel(0x00ffff00, dsi->regs_tx1 + 0x178);
-	writel(0x00200040, dsi->regs_tx1 + 0x17c);
+	writel(0x00000000, dsi->regs_tx1 + 0x17c);
 	writel(0x00000000, dsi->regs_tx1 + 0x180);
 	writel(0x00000000, dsi->regs_tx1 + 0x184);
 	writel(0x00000000, dsi->regs_tx1 + 0x188);
@@ -359,10 +358,10 @@ static int mtk_dsi_poweron(struct mtk_dsi *dsi)
 	 * we set mipi_ratio is 1.05.
 	 */
 	dsi->data_rate = dsi->vm.pixelclock * 12 * 21;
-	dsi->data_rate /= (dsi->lanes * 1000 * 10) / 2;
+	dsi->data_rate /= (dsi->lanes * 1000 * 10);
 	DRM_INFO("set mipitx's data rate: %dMHz\n", dsi->data_rate);
 
-	ret = clk_set_rate(dsi->hs_clk, dsi->data_rate * 1000000);
+	ret = clk_set_rate(dsi->hs_clk, dsi->data_rate * 1000000 / 2);
 	if (ret < 0) {
 		dev_err(dev, "Failed to set data rate: %d\n", ret);
 		goto err_refcount;
@@ -621,9 +620,9 @@ static void mtk_dsi_config_vdo_timing(struct mtk_dsi *dsi)
 static void mtk_dsi_start(struct mtk_dsi *dsi)
 {
 	writel(0, dsi->regs + DSI_START);
-	writel(1, dsi->regs + DSI_START);
 	writel(0, dsi->regs_tx1 + DSI_START);
-	writel(1, dsi->regs_tx1 + DSI_START);}
+	writel(1, dsi->regs + DSI_START);
+}
 
 static void mtk_dsi_stop(struct mtk_dsi *dsi)
 {
@@ -726,6 +725,7 @@ static void mtk_dsi_poweroff(struct mtk_dsi *dsi)
 static void mtk_output_dsi_enable(struct mtk_dsi *dsi)
 {
 	int ret;
+	u32 counter = 0;
 
 	DRM_INFO("run mtk_output_dsi_enable start\n");
 
@@ -748,8 +748,6 @@ static void mtk_output_dsi_enable(struct mtk_dsi *dsi)
 	mtk_dsi_lane0_ulp_mode_leave(dsi);
 	mtk_dsi_clk_hs_mode(dsi, 0);
 
-	mtk_dsi_switch_to_cmd_mode(dsi, VM_DONE_INT_FLAG, 500);
-
 	if (dsi->panel) {
 		if (drm_panel_prepare(dsi->panel)) {
 			DRM_ERROR("failed to prepare the panel\n");
@@ -762,6 +760,82 @@ static void mtk_output_dsi_enable(struct mtk_dsi *dsi)
 
 	write_dsi0(dsi);
 	write_dsi1(dsi);
+
+
+	writel(0, dsi->regs + 0x0);
+	writel(0, dsi->regs_tx1 + 0x0);
+	/* disable dual_dsi for send cmd */
+	writel(2, dsi->regs + 0x10);
+	writel(2, dsi->regs_tx1 + 0x10);
+
+	writel(0x09, dsi->regs + 0x08);
+	writel(0x09, dsi->regs_tx1 + 0x08);
+
+	writel(0, dsi->regs + 0x14);
+	writel(0, dsi->regs_tx1 + 0x14);
+	writel(1, dsi->regs + 0x00);
+	writel(1, dsi->regs_tx1 + 0x00);
+
+	writel(0, dsi->regs + 0x0);
+	writel(0, dsi->regs_tx1 + 0x0);
+	writel(0x00110500, dsi->regs + 0x200);
+	writel(0x00110500, dsi->regs_tx1 + 0x200);
+	writel(0x01, dsi->regs + 0x60);
+	writel(0x01, dsi->regs_tx1 + 0x60);
+
+	writel(0, dsi->regs + 0x0c);
+	writel(0, dsi->regs_tx1 + 0x0c);
+
+	writel(1, dsi->regs + 0x00);
+	writel(1, dsi->regs_tx1 + 0x00);
+
+	for (counter = 0; counter < 100; counter ++) {
+		msleep(20);
+		if ((readl(dsi->regs + 0x0c) & 0x2) == 0x2)
+			break;
+	}
+	DRM_INFO("dsi0 11 counter = %d\n", counter);
+	for (counter = 0; counter < 100; counter ++) {
+		msleep(20);
+		if ((readl(dsi->regs_tx1 + 0x0c) & 0x2) == 0x2)
+			break;
+	}
+	DRM_INFO("dsi1 11 counter = %d\n", counter);
+
+	writel(0, dsi->regs + 0x00);
+	writel(0, dsi->regs_tx1 + 0x00);
+
+	writel(0x00290500, dsi->regs + 0x200);
+	writel(0x00290500, dsi->regs_tx1 + 0x200);
+
+	writel(0, dsi->regs + 0x0c);
+	writel(0, dsi->regs_tx1 + 0x0c);
+
+	writel(1, dsi->regs + 0x00);
+	writel(1, dsi->regs_tx1 + 0x00);
+
+	for (counter = 0; counter < 100; counter ++) {
+		msleep(20);
+		if ((readl(dsi->regs + 0x0c) & 0x2) == 0x2)
+			break;
+	}
+	DRM_INFO("dsi0 29 counter = %d\n", counter);
+
+	for (counter = 0; counter < 100; counter ++) {
+		msleep(20);
+		if ((readl(dsi->regs_tx1 + 0x0c) & 0x2) == 0x2)
+			break;
+	}
+	DRM_INFO("dsi1 29 counter = %d\n", counter);
+
+	writel(0, dsi->regs + 0x00);
+	writel(0, dsi->regs_tx1 + 0x00);
+
+	writel(0x12, dsi->regs + 0x10);
+	writel(0x12, dsi->regs_tx1 + 0x10);
+
+	writel(0x03, dsi->regs + 0x14);
+	writel(0x03, dsi->regs_tx1 + 0x14);
 
 	mtk_dsi_start(dsi);
 

@@ -126,8 +126,8 @@ static void boe_dcs_write(struct boe *ctx, const void *data, size_t len)
 
 static void boe_panel_init(struct boe *ctx)
 {
-	boe_dcs_write_seq_static(ctx, 0x35, 0x00);
-	boe_dcs_write_seq_static(ctx, 0x29);
+//	boe_dcs_write_seq_static(ctx, 0x11);
+//	boe_dcs_write_seq_static(ctx, 0x29);
 	mdelay(20);
 }
 
