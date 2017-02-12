@@ -207,7 +207,7 @@
 	sound: sound {
 		compatible = "mediatek,mt8173-rt5650";
 		mediatek,mclk = <1>;
-		mediatek,audio-codec = <&rt5650 &hdmi0>;
+		mediatek,audio-codec = <&rt5650>;
 		mediatek,platform = <&afe>;
 		pinctrl-names = "default";
 		pinctrl-0 = <&aud_i2s2>;
@@ -460,7 +460,7 @@
 	pinctrl-0 = <&mmc3_pins_default>;
 	pinctrl-1 = <&mmc3_pins_uhs>;
 	bus-width = <4>;
-	max-frequency = <200000000>;
+	max-frequency = <100000000>;
 	cap-sd-highspeed;
 	sd-uhs-sdr50;
 	sd-uhs-sdr104;
