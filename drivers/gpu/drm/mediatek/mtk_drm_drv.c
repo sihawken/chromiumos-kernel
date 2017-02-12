@@ -593,6 +593,7 @@ static const struct of_device_id mtk_ddp_comp_dt_ids[] = {
 	{ .compatible = "mediatek,mt8173-disp-pwm",   .data = (void *)MTK_DISP_PWM },
 	{ .compatible = "mediatek,mt8173-disp-od",    .data = (void *)MTK_DISP_OD },
 	{ .compatible = "mediatek,mt8173-disp-split", .data = (void *)MTK_DISP_SPLIT },
+	{ .compatible = "mediatek,mt8173-disp-mmsys", .data = (void *)MTK_DISP_MMSYS },
 	{ }
 };
 

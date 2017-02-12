@@ -180,6 +180,7 @@ static const char * const mtk_ddp_comp_stem[MTK_DDP_COMP_TYPE_MAX] = {
 	[MTK_DISP_MUTEX] = "mutex",
 	[MTK_DISP_OD] = "od",
 	[MTK_DISP_SPLIT] = "split",
+	[MTK_DISP_MMSYS] = "mmsys",
 };
 
 struct mtk_ddp_comp_match {
@@ -208,6 +209,7 @@ static const struct mtk_ddp_comp_match mtk_ddp_matches[DDP_COMPONENT_ID_MAX] = {
 	[DDP_COMPONENT_WDMA1]	= { MTK_DISP_WDMA,	1, NULL },
 	[DDP_COMPONENT_SPLIT0]	= { MTK_DISP_SPLIT,	0, &ddp_split },
 	[DDP_COMPONENT_SPLIT1]	= { MTK_DISP_SPLIT,	1, &ddp_split },
+	[DDP_COMPONENT_MMSYS]	= { MTK_DISP_MMSYS,	0, NULL },
 };
 
 int mtk_ddp_comp_get_id(struct device_node *node,
