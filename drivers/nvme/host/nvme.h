@@ -19,8 +19,12 @@
 #include <linux/kref.h>
 #include <linux/blk-mq.h>
 
+#include "dbbuf.h"
+
 extern unsigned char nvme_io_timeout;
 #define NVME_IO_TIMEOUT	(nvme_io_timeout * HZ)
+
+#define NVME_ID_OACS_DBBUF_MASK 0x80
 
 enum {
 	NVME_NS_LBA		= 0,
@@ -71,6 +75,8 @@ struct nvme_dev {
 	u16 abort_limit;
 	u8 event_limit;
 	u8 vwc;
+	bool support_dbbuf;
+	struct nvme_dbbuf_dev dbbuf_d;
 };
 
 /*
