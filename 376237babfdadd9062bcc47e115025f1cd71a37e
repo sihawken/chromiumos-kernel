@@ -48,6 +48,30 @@
     },
     {
       "key": {
+        "uuid": "e4b79f83_19fde394",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1133324
+      },
+      "writtenOn": "2017-02-15T09:54:11Z",
+      "side": 1,
+      "message": "This is  IC specific patches. We will choose the right value according to the IC when we upstream this patch.",
+      "parentUuid": "c0550bea_db4837d5",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 60
+      },
+      "revId": "376237babfdadd9062bcc47e115025f1cd71a37e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3a754b45_74050ef1",
         "filename": "/COMMIT_MSG",
         "patchSetId": 1
@@ -59,6 +83,30 @@
       "writtenOn": "2017-02-10T06:58:46Z",
       "side": 1,
       "message": "How should this patch be tested exactly?",
+      "range": {
+        "startLine": 17,
+        "startChar": 0,
+        "endLine": 17,
+        "endChar": 25
+      },
+      "revId": "376237babfdadd9062bcc47e115025f1cd71a37e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2bea44b8_2d372297",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1133324
+      },
+      "writtenOn": "2017-02-15T09:54:11Z",
+      "side": 1,
+      "message": "We can let function mmc_select_hs400(in drivers/mmc/core/mmc.c) always return error. \nThis issue will occur when retrying to re-initialize the card.",
+      "parentUuid": "3a754b45_74050ef1",
       "range": {
         "startLine": 17,
         "startChar": 0,
