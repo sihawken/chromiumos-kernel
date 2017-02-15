@@ -1,0 +1,8 @@
+#
+# Support Intel SGX enclaves
+#
+
+config INTEL_SGX
+	tristate "Intel SGX support"
+	help
+	  Say Y here to enable Intel Software Guard Extensions.
