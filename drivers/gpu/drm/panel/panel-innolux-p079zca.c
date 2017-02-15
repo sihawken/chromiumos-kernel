@@ -148,16 +148,17 @@ static int innolux_panel_enable(struct drm_panel *panel)
 }
 
 static const struct drm_display_mode default_mode = {
-	.clock = 56900,
-	.hdisplay = 768,
-	.hsync_start = 768 + 40,
-	.hsync_end = 768 + 40 + 40,
-	.htotal = 768 + 40 + 40 + 40,
-	.vdisplay = 1024,
-	.vsync_start = 1024 + 20,
-	.vsync_end = 1024 + 20 + 4,
-	.vtotal = 1024 + 20 + 4 + 20,
+	.clock = 139000,
+	.hdisplay = 1200,
+	.hsync_start = 1200 + 32,
+	.hsync_end = 1200 + 32 + 1,
+	.htotal = 1200 + 32 + 1 + 60,
+	.vdisplay = 1920,
+	.vsync_start = 1920 + 25,
+	.vsync_end = 1920 + 25 + 1,
+	.vtotal = 1920 + 25 + 1 + 35,
 	.vrefresh = 60,
+	.flags = MIPI_DSI_MODE_VIDEO_BURST,
 };
 
 static int innolux_panel_get_modes(struct drm_panel *panel)
