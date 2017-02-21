@@ -20,6 +20,7 @@
 
 #include <linux/firmware.h>
 #include <linux/slab.h>
+#include <linux/suspend.h>
 
 #include <linux/mmc/sdio_ids.h>
 #include <linux/mmc/sdio_func.h>
@@ -66,6 +67,8 @@ static irqreturn_t btmrvl_wake_irq_bt(int irq, void *priv)
 		pr_info("%s: wake by bt", __func__);
 		cfg->wake_by_bt = true;
 		disable_irq_nosync(irq);
+
+		pm_system_wakeup();
 	}
 
 	return IRQ_HANDLED;
