@@ -1,5 +1,5 @@
 /*
- * coreboot_table.c: Internal header for coreboot table access.
+ * coreboot_table.h: Internal header for coreboot table access.
  *
  * Copyright 2015 Google Inc.
  *

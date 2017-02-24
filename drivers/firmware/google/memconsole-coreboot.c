@@ -33,29 +33,28 @@ struct cbmem_cons {
 
 static struct cbmem_cons __iomem *cbmem_console;
 
-int memconsole_coreboot_init(phys_addr_t physaddr)
+static int memconsole_coreboot_init(phys_addr_t physaddr)
 {
 	struct cbmem_cons __iomem *tmp_cbmc;
 
 	tmp_cbmc = memremap(physaddr, sizeof(*tmp_cbmc), MEMREMAP_WB);
 
-	if (tmp_cbmc == NULL)
+	if (!tmp_cbmc)
 		return -ENOMEM;
 
-	cbmem_console = memremap(physaddr, tmp_cbmc->buffer_size +
-		sizeof(*cbmem_console), /* Don't forget counting the header. */
-		MEMREMAP_WB);
-
+	cbmem_console = memremap(physaddr,
+				 tmp_cbmc->buffer_size + sizeof(*cbmem_console),
+				 MEMREMAP_WB);
 	memunmap(tmp_cbmc);
 
-	if (cbmem_console == NULL)
+	if (!cbmem_console)
 		return -ENOMEM;
 
 	memconsole_setup(cbmem_console->buffer_body,
 		min(cbmem_console->buffer_cursor, cbmem_console->buffer_size));
+
 	return 0;
 }
-
 
 static int memconsole_probe(struct platform_device *pdev)
 {
@@ -76,8 +75,10 @@ static int memconsole_probe(struct platform_device *pdev)
 static int memconsole_remove(struct platform_device *pdev)
 {
 	memconsole_exit();
+
 	if (cbmem_console)
 		memunmap(cbmem_console);
+
 	return 0;
 }
 

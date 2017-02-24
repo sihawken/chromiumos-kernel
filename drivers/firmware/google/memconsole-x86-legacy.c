@@ -53,8 +53,7 @@ static void found_v1_header(struct biosmemcon_ebda *hdr)
 {
 	pr_info("memconsole: BIOS console v1 EBDA structure found at %p\n",
 		hdr);
-	pr_info("memconsole: BIOS console buffer at 0x%.8x, "
-		"start = %d, end = %d, num = %d\n",
+	pr_info("memconsole: BIOS console buffer at 0x%.8x, start = %d, end = %d, num = %d\n",
 		hdr->v1.buffer_addr, hdr->v1.start,
 		hdr->v1.end, hdr->v1.num_chars);
 
@@ -65,8 +64,7 @@ static void found_v2_header(struct biosmemcon_ebda *hdr)
 {
 	pr_info("memconsole: BIOS console v2 EBDA structure found at %p\n",
 		hdr);
-	pr_info("memconsole: BIOS console buffer at 0x%.8x, "
-		"start = %d, end = %d, num_bytes = %d\n",
+	pr_info("memconsole: BIOS console buffer at 0x%.8x, start = %d, end = %d, num_bytes = %d\n",
 		hdr->v2.buffer_addr, hdr->v2.start,
 		hdr->v2.end, hdr->v2.num_bytes);
 

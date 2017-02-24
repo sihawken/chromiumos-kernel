@@ -1,5 +1,5 @@
 /*
- * coreboot_table-acpi.c
+ * coreboot_table-of.c
  *
  * Coreboot table access through open firmware.
  *
@@ -25,17 +25,14 @@
 
 static int coreboot_table_of_probe(struct platform_device *pdev)
 {
-	struct device_node *fw_dn;
+	struct device_node *fw_dn = pdev->dev.of_node;
 	void __iomem *ptr;
-
-	fw_dn = of_find_compatible_node(NULL, NULL, "coreboot");
-	if (!fw_dn)
-		return -ENODEV;
 
 	ptr = of_iomap(fw_dn, 0);
 	of_node_put(fw_dn);
 	if (!ptr)
 		return -ENOMEM;
+
 	return coreboot_table_init(ptr);
 }
 
@@ -55,10 +52,16 @@ static struct platform_driver coreboot_table_of_driver = {
 static int __init platform_coreboot_table_of_init(void)
 {
 	struct platform_device *pdev;
+	struct device_node *fw_node;
+
+	/* Limit device creation to the presence of /firmware node */
+	fw_node = of_find_node_by_path("/firmware");
+	if (!fw_node)
+		return -ENODEV;
 
 	pdev = platform_device_register_simple("coreboot_table_of", -1,
 					       NULL, 0);
-	if (pdev == NULL)
+	if (!pdev)
 		return -ENODEV;
 
 	platform_driver_register(&coreboot_table_of_driver);
