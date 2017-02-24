@@ -68,7 +68,7 @@
  * operating point everywhere.
  */
 &ppvar_centerlogic {
-	regulator-microvolt-offset = <50000>;
+	regulator-microvolt-offset = <70000>;
 };
 
 &ppvar_litcpu {
