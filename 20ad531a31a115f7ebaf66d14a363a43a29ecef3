@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4edd5e16_8ec0befd",
+        "filename": "drivers/gpu/drm/i915/intel_dp.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 4797,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2017-02-24T22:13:40Z",
+      "side": 0,
+      "message": "shouldn\u0027t you remove that?",
+      "revId": "20ad531a31a115f7ebaf66d14a363a43a29ecef3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
