@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2ed60367_64c73c22",
+        "filename": "drivers/gpu/drm/panel/panel-boe-tv097qxm-nu0.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2017-03-01T11:23:53Z",
+      "side": 1,
+      "message": "Please remove this",
+      "range": {
+        "startLine": 32,
+        "startChar": 0,
+        "endLine": 32,
+        "endChar": 90
+      },
+      "revId": "26b85e1105c20ab930f30dd609e9bf767247ce6a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2c39c86a_67c4932c",
+        "filename": "drivers/gpu/drm/panel/panel-boe-tv097qxm-nu0.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2017-03-01T11:23:53Z",
+      "side": 1,
+      "message": "Don\u0027t use big mdelay().  Use msleep() if necessary.",
+      "range": {
+        "startLine": 131,
+        "startChar": 0,
+        "endLine": 131,
+        "endChar": 12
+      },
+      "revId": "26b85e1105c20ab930f30dd609e9bf767247ce6a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5092f0fc_07d16a6f",
+        "filename": "drivers/gpu/drm/panel/panel-boe-tv097qxm-nu0.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2017-03-01T11:23:53Z",
+      "side": 1,
+      "message": "Don\u0027t use big mdelay().  Use msleep() if necessary.",
+      "range": {
+        "startLine": 142,
+        "startChar": 0,
+        "endLine": 142,
+        "endChar": 13
+      },
+      "revId": "26b85e1105c20ab930f30dd609e9bf767247ce6a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fee39205_b6b93c20",
+        "filename": "drivers/gpu/drm/panel/panel-boe-tv097qxm-nu0.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 212,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2017-03-01T11:23:53Z",
+      "side": 1,
+      "message": "Don\u0027t even use udelay().  Use usleep_range().",
+      "range": {
+        "startLine": 212,
+        "startChar": 0,
+        "endLine": 212,
+        "endChar": 12
+      },
+      "revId": "26b85e1105c20ab930f30dd609e9bf767247ce6a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
