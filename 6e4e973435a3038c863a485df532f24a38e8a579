@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "59be91dd_66caaa1d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2017-03-01T21:55:21Z",
+      "side": 1,
+      "message": "missing signed off by.",
+      "revId": "6e4e973435a3038c863a485df532f24a38e8a579",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "04df7096_6a88a1a0",
+        "filename": "drivers/gpu/drm/rockchip/analogix_dp-rockchip.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2017-03-01T21:55:21Z",
+      "side": 1,
+      "message": "For symmetry, seems like you should avoid this too?",
+      "range": {
+        "startLine": 153,
+        "startChar": 1,
+        "endLine": 155,
+        "endChar": 13
+      },
+      "revId": "6e4e973435a3038c863a485df532f24a38e8a579",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
