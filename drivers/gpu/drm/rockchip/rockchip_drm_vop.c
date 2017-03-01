@@ -23,6 +23,7 @@
 #include <linux/kernel.h>
 #include <linux/module.h>
 #include <linux/platform_device.h>
+#include <linux/reboot.h>
 #include <linux/clk.h>
 #include <linux/iopoll.h>
 #include <linux/of.h>
@@ -127,6 +128,8 @@ struct vop {
 	ktime_t line_flag_timestamp;
 	struct completion line_flag_completion;
 	struct notifier_block dmc_nb;
+
+	struct notifier_block reboot_nb;
 
 	const struct vop_data *data;
 
@@ -1815,6 +1818,19 @@ out:
 }
 EXPORT_SYMBOL(rockchip_drm_wait_line_flag);
 
+
+static int vop_reboot_notify(struct notifier_block *nb,
+			     unsigned long action, void *data)
+{
+	struct vop *vop = container_of(nb, struct vop, reboot_nb);
+	struct rockchip_drm_private *priv = vop->drm_dev->dev_private;
+
+	if (vop->is_enabled)
+		rockchip_dmcfreq_unregister_clk_sync_nb(priv->devfreq,
+							&vop->dmc_nb);
+	return NOTIFY_DONE;
+}
+
 static int vop_bind(struct device *dev, struct device *master, void *data)
 {
 	struct platform_device *pdev = to_platform_device(dev);
@@ -1882,6 +1898,9 @@ static int vop_bind(struct device *dev, struct device *master, void *data)
 	if (ret)
 		goto err_enable_irq;
 
+	vop->reboot_nb.notifier_call = vop_reboot_notify;
+	register_reboot_notifier(&vop->reboot_nb);
+
 	pm_runtime_enable(&pdev->dev);
 
 	return 0;
@@ -1895,6 +1914,7 @@ static void vop_unbind(struct device *dev, struct device *master, void *data)
 {
 	struct vop *vop = dev_get_drvdata(dev);
 
+	unregister_reboot_notifier(&vop->reboot_nb);
 	pm_runtime_disable(dev);
 	vop_destroy_crtc(vop);
 }
