@@ -350,4 +350,6 @@ static inline int scl_vop_cal_lb_mode(int width, bool is_yuv)
 enum vop_id vop_get_crtc_vop_id(struct drm_crtc *crtc);
 
 extern const struct component_ops vop_component_ops;
+
+void rockchip_vop_shutdown(struct platform_device *pdev)
 #endif /* _ROCKCHIP_DRM_VOP_H */

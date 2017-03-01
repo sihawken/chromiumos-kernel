@@ -1904,3 +1904,12 @@ const struct component_ops vop_component_ops = {
 	.unbind = vop_unbind,
 };
 EXPORT_SYMBOL_GPL(vop_component_ops);
+
+void rockchip_vop_shutdown(struct platform_device *pdev)
+{
+	struct vop *vop = platform_get_drvdata(pdev);
+
+	if (vop->is_enabled)
+		vop_crtc_disable(&vop->crtc);
+}
+EXPORT_SYMBOL_GPL(rockchip_vop_shutdown);
