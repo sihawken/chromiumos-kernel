@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "62e1df97_0231ec4f",
+        "filename": "drivers/devfreq/event/rockchip-dfi.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 207,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2017-03-03T21:49:38Z",
+      "side": 1,
+      "message": "Wouldn\u0027t it make sense to turn off the controller before doing all this?  Certainly you don\u0027t originally turn the controller on until after you set all this up, so it seems like you should turn it off before clearing them...",
+      "range": {
+        "startLine": 204,
+        "startChar": 0,
+        "endLine": 207,
+        "endChar": 58
+      },
+      "revId": "e249e59862d3c73c8f09c1c4d0c2220f4a4b33ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
