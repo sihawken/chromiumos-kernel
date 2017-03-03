@@ -16,6 +16,24 @@
       "revId": "20ad531a31a115f7ebaf66d14a363a43a29ecef3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a21ca707_0c85bf03",
+        "filename": "drivers/gpu/drm/i915/intel_dp.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 4797,
+      "author": {
+        "id": 1113034
+      },
+      "writtenOn": "2017-03-03T01:34:55Z",
+      "side": 0,
+      "message": "Yes. I am sorry, I missed that. Will fix it in the new version that I upload. I need to rebase the code on top of ToT. Will do it once the Watermarks code gets merged.",
+      "parentUuid": "4edd5e16_8ec0befd",
+      "revId": "20ad531a31a115f7ebaf66d14a363a43a29ecef3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
