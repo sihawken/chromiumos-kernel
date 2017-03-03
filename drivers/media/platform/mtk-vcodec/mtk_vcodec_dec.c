@@ -1054,6 +1054,11 @@ static void vb2ops_vdec_buf_queue(struct vb2_buffer *vb)
 						"[%d] vdec_if_decode() src_buf=%d, size=%zu, fail=%d, res_chg=%d",
 						ctx->id, src_buf->index,
 						src_mem.size, ret, res_chg);
+				if (ret == -EIO) {
+					mtk_v4l2_err("[%d] Unrecoverable error in vdec_if_decode.",
+							ctx->id);
+					ctx->state = MTK_STATE_ABORT;
+				}
 				return;
 			}
 

@@ -826,6 +826,12 @@ static int vdec_vp9_decode(unsigned long h_vdec, struct mtk_vcodec_mem *bs,
 			}
 		}
 		ret = vpu_dec_start(&inst->vpu, data, 3);
+		if (vsi->new_fb_idx >= VP9_MAX_FRM_BUF_NUM) {
+			mtk_vcodec_err(inst, "Invalid vsi->new_fb_idx=%u from VPU.",
+					vsi->new_fb_idx);
+			ret = -EIO;
+			goto DECODE_ERROR;
+		}
 		if (ret) {
 			mtk_vcodec_err(inst, "vpu_dec_start failed");
 			goto DECODE_ERROR;
