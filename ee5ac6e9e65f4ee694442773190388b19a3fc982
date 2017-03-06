@@ -46,6 +46,30 @@
       "revId": "ee5ac6e9e65f4ee694442773190388b19a3fc982",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "56570c74_3a0b5154",
+        "filename": "drivers/mfd/cros_ec.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 294,
+      "author": {
+        "id": 1165921
+      },
+      "writtenOn": "2017-03-06T22:33:19Z",
+      "side": 1,
+      "message": "I must be missing something, but since req is a pointer this will be size of 8, wouldn\u0027t it? How come it shouldn\u0027t be sizeof (*req) ?",
+      "parentUuid": "121372eb_4974c489",
+      "range": {
+        "startLine": 294,
+        "startChar": 16,
+        "endLine": 294,
+        "endChar": 28
+      },
+      "revId": "ee5ac6e9e65f4ee694442773190388b19a3fc982",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
