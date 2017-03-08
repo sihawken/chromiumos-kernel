@@ -16,6 +16,24 @@
       "revId": "ce5214b2c863a221f9c03acc0a813e07e097f43a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "754f8c01_a8d31862",
+        "filename": "drivers/clk/rockchip/clk-ddr.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 235,
+      "author": {
+        "id": 1185290
+      },
+      "writtenOn": "2017-03-08T11:19:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "201e7dde_a98ff3f2",
+      "revId": "ce5214b2c863a221f9c03acc0a813e07e097f43a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
