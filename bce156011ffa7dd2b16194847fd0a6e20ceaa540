@@ -46,6 +46,30 @@
       "revId": "bce156011ffa7dd2b16194847fd0a6e20ceaa540",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c49fb3b5_2eb50b46",
+        "filename": "drivers/usb/host/xhci.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2017-03-09T18:33:28Z",
+      "side": 1,
+      "message": "Yeah, I still haven\u0027t figured out whether that\u0027s really a \"standard\" or a \"de facto standard\" for PCI. In conversations with the PM maintainer (who didn\u0027t declare himself to be an expert, though he was familiar) that\u0027s only specified for things like PCI config space reads (so you can tell \"vendor ID \u003d\u003d ~0\" means \"no device present\"). MMIO is less clear.\n\nBTW I\u0027m also not sure RK\u0027s PCIe controller is completely compliant anyway though; I still haven\u0027t convinced myself that the completion timeout mechanism actually works right, for one. And with a completion timeout, it\u0027s possible that the reads would then return a default value like ~0.\n\nThat\u0027s all a sidetrack though; we\u0027re not doing PCI. So as long as ~0 isn\u0027t a potentially *legal* value for any of these registers, I don\u0027t see a problem with this.",
+      "parentUuid": "dfd95dfe_fc4b7c39",
+      "range": {
+        "startLine": 171,
+        "startChar": 1,
+        "endLine": 171,
+        "endChar": 24
+      },
+      "revId": "bce156011ffa7dd2b16194847fd0a6e20ceaa540",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
