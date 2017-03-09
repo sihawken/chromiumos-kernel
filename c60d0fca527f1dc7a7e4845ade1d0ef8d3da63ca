@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "47032388_e94cd263",
+        "filename": "drivers/clk/rockchip/clk-ddr.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 237,
+      "author": {
+        "id": 1001880
+      },
+      "writtenOn": "2017-03-09T01:47:39Z",
+      "side": 1,
+      "message": "Instead of adding another variable. You could actually prevent the common clk code from trying to change the rate by calling clk_unprepare. You would then have to call flush_work on set_rate_work. This would complete any set_rate in progress instead of bailing in the middle of it.",
+      "revId": "c60d0fca527f1dc7a7e4845ade1d0ef8d3da63ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
