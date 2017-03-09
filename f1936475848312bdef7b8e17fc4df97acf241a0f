@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3110ae8a_c4ad98cb",
+        "filename": "drivers/clk/rockchip/clk-ddr.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 232,
+      "author": {
+        "id": 1001880
+      },
+      "writtenOn": "2017-03-09T02:24:10Z",
+      "side": 1,
+      "message": "To avoid a race condition, you will need to call clk_unregister then rockchip_ddrclk_wait_set_rate. This is because the set_rate work can run after the set_rate function completes.",
+      "revId": "f1936475848312bdef7b8e17fc4df97acf241a0f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
