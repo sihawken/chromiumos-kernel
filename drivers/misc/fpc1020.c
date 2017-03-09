@@ -16,6 +16,8 @@
 #include <linux/gpio/consumer.h>
 #include <linux/idr.h>
 #include <linux/interrupt.h>
+#include <linux/mfd/cros_ec.h>
+#include <linux/mfd/cros_ec_commands.h>
 #include <linux/mm.h>
 #include <linux/module.h>
 #include <linux/of.h>
@@ -82,6 +84,17 @@ struct fpc_data {
 	struct fpc_setup_data *setup_data;
 
 	u8 scratch_buf[4] ____cacheline_aligned;
+
+#ifdef CONFIG_FPC1020_PASSTHRU_HACK
+	/* For FP MCU passthrough */
+	s64 last_transfer_ns;
+	unsigned int start_of_msg_delay;
+	unsigned int end_of_msg_delay;
+	u8 *din;
+	u8 *dout;
+	int din_size;
+	int dout_size;
+#endif
 };
 
 static struct class *fpc_class;
@@ -97,7 +110,487 @@ static irqreturn_t fpc1020_irq_handler(int irq, void *_dev)
 	return IRQ_HANDLED;
 }
 
-static int fpc1020_spi_writeread(struct spi_device *spi, u8 *buf, int len)
+#ifdef CONFIG_FPC1020_PASSTHRU_HACK
+
+/* The header byte, which follows the preamble */
+#define EC_MSG_HEADER			0xec
+
+/*
+ * Number of EC preamble bytes we read at a time. Since it takes
+ * about 400-500us for the EC to respond there is not a lot of
+ * point in tuning this. If the EC could respond faster then
+ * we could increase this so that might expect the preamble and
+ * message to occur in a single transaction. However, the maximum
+ * SPI transfer size is 256 bytes, so at 5MHz we need a response
+ * time of perhaps <320us (200 bytes / 1600 bits).
+ */
+#define EC_MSG_PREAMBLE_COUNT		32
+
+/*
+ * Allow for a long time for the EC to respond.  We support i2c
+ * tunneling and support fairly long messages for the tunnel (249
+ * bytes long at the moment).  If we're talking to a 100 kHz device
+ * on the other end and need to transfer ~256 bytes, then we need:
+ *  10 us/bit * ~10 bits/byte * ~256 bytes = ~25ms
+ *
+ * We'll wait 8 times that to handle clock stretching and other
+ * paranoia.  Note that some battery gas gauge ICs claim to have a
+ * clock stretch of 144ms in rare situations.  That's incentive for
+ * not directly passing i2c through, but it's too late for that for
+ * existing hardware.
+ *
+ * It's pretty unlikely that we'll really see a 249 byte tunnel in
+ * anything other than testing.  If this was more common we might
+ * consider having slow commands like this require a GET_STATUS
+ * wait loop.  The 'flash write' command would be another candidate
+ * for this, clocking in at 2-3ms.
+ */
+#define EC_MSG_DEADLINE_MS		200
+
+/*
+  * Time between raising the SPI chip select (for the end of a
+  * transaction) and dropping it again (for the next transaction).
+  * If we go too fast, the EC will miss the transaction. We know that we
+  * need at least 70 us with the 16 MHz STM32 EC, so go with 200 us to be
+  * safe.
+  */
+#define EC_SPI_RECOVERY_TIME_NS	(200 * 1000)
+
+static int terminate_request(struct fpc_data *fpc)
+{
+	struct spi_message msg;
+	struct spi_transfer trans;
+	int ret;
+
+	/*
+	 * Turn off CS, possibly adding a delay to ensure the rising edge
+	 * doesn't come too soon after the end of the data.
+	 */
+	spi_message_init(&msg);
+	memset(&trans, 0, sizeof(trans));
+	trans.delay_usecs = fpc->end_of_msg_delay;
+	spi_message_add_tail(&trans, &msg);
+
+	ret = spi_sync_locked(fpc->spi, &msg);
+
+	/* Reset end-of-response timer */
+	fpc->last_transfer_ns = ktime_get_ns();
+	if (ret < 0) {
+		dev_err(&fpc->dev, "cs-deassert spi transfer failed: %d\n",
+			ret);
+	}
+
+	return ret;
+}
+
+/**
+ * receive_n_bytes - receive n bytes from the EC.
+ *
+ * Assumes buf is a pointer into the fpc->din buffer
+ */
+static int receive_n_bytes(struct fpc_data *fpc, u8 *buf, int n)
+{
+	struct spi_transfer trans;
+	struct spi_message msg;
+	int ret;
+
+	BUG_ON(buf - fpc->din + n > fpc->din_size);
+
+	memset(&trans, 0, sizeof(trans));
+	trans.cs_change = 1;
+	trans.rx_buf = buf;
+	trans.len = n;
+
+	spi_message_init(&msg);
+	spi_message_add_tail(&trans, &msg);
+	ret = spi_sync_locked(fpc->spi, &msg);
+	if (ret < 0)
+		dev_err(&fpc->dev, "spi transfer failed: %d\n", ret);
+
+	return ret;
+}
+
+/**
+ * cros_ec_spi_receive_packet - Receive a packet from the EC.
+ *
+ * This function has two phases: reading the preamble bytes (since if we read
+ * data from the EC before it is ready to send, we just get preamble) and
+ * reading the actual message.
+ *
+ * The received data is placed into fpc->din.
+ *
+ * @fpc: FP MCU device
+ * @need_len: Number of message bytes we need to read
+ */
+static int cros_ec_spi_receive_packet(struct fpc_data *fpc,
+				      int need_len)
+{
+	struct ec_host_response *response;
+	u8 *ptr, *end;
+	int ret;
+	unsigned long deadline;
+	int todo;
+
+	BUG_ON(EC_MSG_PREAMBLE_COUNT > fpc->din_size);
+
+	/* Receive data until we see the header byte */
+	deadline = jiffies + msecs_to_jiffies(EC_MSG_DEADLINE_MS);
+	while (true) {
+		unsigned long start_jiffies = jiffies;
+
+		ret = receive_n_bytes(fpc, fpc->din, EC_MSG_PREAMBLE_COUNT);
+		if (ret < 0)
+			return ret;
+
+		ptr = fpc->din;
+		for (end = ptr + EC_MSG_PREAMBLE_COUNT; ptr != end; ptr++) {
+			if (*ptr == EC_SPI_FRAME_START) {
+				dev_dbg(&fpc->dev, "msg found at %zd\n",
+					ptr - fpc->din);
+				break;
+			}
+		}
+		if (ptr != end)
+			break;
+
+		/*
+		 * Use the time at the start of the loop as a timeout.  This
+		 * gives us one last shot at getting the transfer and is useful
+		 * in case we got context switched out for a while.
+		 */
+		if (time_after(start_jiffies, deadline)) {
+			dev_warn(&fpc->dev, "EC failed to respond in time\n");
+			return -ETIMEDOUT;
+		}
+	}
+
+	/*
+	 * ptr now points to the header byte. Copy any valid data to the
+	 * start of our buffer
+	 */
+	todo = end - ++ptr;
+	BUG_ON(todo < 0 || todo > fpc->din_size);
+	todo = min(todo, need_len);
+	memmove(fpc->din, ptr, todo);
+	ptr = fpc->din + todo;
+	dev_dbg(&fpc->dev, "need %d, got %d bytes from preamble\n",
+		need_len, todo);
+	need_len -= todo;
+
+	/* If the entire response struct wasn't read, get the rest of it. */
+	if (todo < sizeof(*response)) {
+		ret = receive_n_bytes(fpc, ptr, sizeof(*response) - todo);
+		if (ret < 0)
+			return -EBADMSG;
+		ptr += (sizeof(*response) - todo);
+		todo = sizeof(*response);
+	}
+
+	response = (struct ec_host_response *)fpc->din;
+
+	/* Abort if data_len is too large. */
+	if (response->data_len > fpc->din_size)
+		return -EMSGSIZE;
+
+	/* Receive data until we have it all */
+	while (need_len > 0) {
+		/*
+		 * We can't support transfers larger than the SPI FIFO size
+		 * unless we have DMA. We don't have DMA on the ISP SPI ports
+		 * for Exynos. We need a way of asking SPI driver for
+		 * maximum-supported transfer size.
+		 */
+		todo = min(need_len, 256);
+		dev_dbg(&fpc->dev, "loop, todo=%d, need_len=%d, ptr=%zd\n",
+			todo, need_len, ptr - fpc->din);
+
+		ret = receive_n_bytes(fpc, ptr, todo);
+		if (ret < 0)
+			return ret;
+
+		ptr += todo;
+		need_len -= todo;
+	}
+
+	dev_dbg(&fpc->dev, "loop done, ptr=%zd\n", ptr - fpc->din);
+
+	return 0;
+}
+
+static int prepare_packet(struct fpc_data *fpc,
+			  struct cros_ec_command *msg)
+{
+	struct ec_host_request *request;
+	u8 *out;
+	int i;
+	u8 csum = 0;
+
+	BUG_ON(msg->outsize + sizeof(*request) > fpc->dout_size);
+
+	out = fpc->dout;
+	request = (struct ec_host_request *)out;
+	request->struct_version = EC_HOST_REQUEST_VERSION;
+	request->checksum = 0;
+	request->command = msg->command;
+	request->command_version = msg->version;
+	request->reserved = 0;
+	request->data_len = msg->outsize;
+
+	for (i = 0; i < sizeof(*request); i++)
+		csum += out[i];
+
+	/* Copy data and update checksum */
+	memcpy(out + sizeof(*request), msg->data, msg->outsize);
+	for (i = 0; i < msg->outsize; i++)
+		csum += msg->data[i];
+
+	request->checksum = -csum;
+
+	return sizeof(*request) + msg->outsize;
+}
+
+/**
+ * cros_ec_pkt_xfer_spi - Transfer a packet over SPI and receive the reply
+ *
+ * @fpc: FP MCU device
+ * @ec_msg: Message to transfer
+ */
+static int cros_ec_pkt_xfer_spi(struct fpc_data *fpc,
+				struct cros_ec_command *ec_msg)
+{
+	struct ec_host_request *request;
+	struct ec_host_response *response;
+	struct spi_transfer trans, trans_delay;
+	struct spi_message msg;
+	int i, len;
+	u8 *ptr;
+	u8 *rx_buf;
+	u8 sum;
+	int ret = 0, final_ret;
+
+	len = prepare_packet(fpc, ec_msg);
+
+	request = (struct ec_host_request *)fpc->dout;
+	dev_dbg(&fpc->dev, "prepared, len=%d\n", len);
+
+	/* If it's too soon to do another transaction, wait */
+	if (fpc->last_transfer_ns) {
+		unsigned long delay;	/* The delay completed so far */
+
+		delay = ktime_get_ns() - fpc->last_transfer_ns;
+		if (delay < EC_SPI_RECOVERY_TIME_NS)
+			ndelay(EC_SPI_RECOVERY_TIME_NS - delay);
+	}
+
+	rx_buf = kzalloc(len, GFP_KERNEL);
+	if (!rx_buf)
+		return -ENOMEM;
+
+	spi_bus_lock(fpc->spi->master);
+
+	/*
+	 * Leave a gap between CS assertion and clocking of data to allow the
+	 * EC time to wakeup.
+	 */
+	spi_message_init(&msg);
+	if (fpc->start_of_msg_delay) {
+		memset(&trans_delay, 0, sizeof(trans_delay));
+		trans_delay.delay_usecs = fpc->start_of_msg_delay;
+		spi_message_add_tail(&trans_delay, &msg);
+	}
+
+	/* Transmit phase - send our message */
+	memset(&trans, 0, sizeof(trans));
+	trans.tx_buf = fpc->dout;
+	trans.rx_buf = rx_buf;
+	trans.len = len;
+	trans.cs_change = 1;
+	spi_message_add_tail(&trans, &msg);
+	ret = spi_sync_locked(fpc->spi, &msg);
+
+	/* Get the response */
+	if (!ret) {
+		/* Verify that EC can process command */
+		for (i = 0; i < len; i++) {
+			switch (rx_buf[i]) {
+			case EC_SPI_PAST_END:
+			case EC_SPI_RX_BAD_DATA:
+			case EC_SPI_NOT_READY:
+				ret = -EAGAIN;
+				ec_msg->result = EC_RES_IN_PROGRESS;
+			default:
+				break;
+			}
+			if (ret)
+				break;
+		}
+		if (!ret)
+			ret = cros_ec_spi_receive_packet(fpc,
+					ec_msg->insize + sizeof(*response));
+	} else {
+		dev_err(&fpc->dev, "spi transfer failed: %d\n", ret);
+	}
+
+	final_ret = terminate_request(fpc);
+
+	spi_bus_unlock(fpc->spi->master);
+
+	if (!ret)
+		ret = final_ret;
+	if (ret < 0)
+		goto exit;
+
+	ptr = fpc->din;
+
+	/* check response error code */
+	response = (struct ec_host_response *)ptr;
+	ec_msg->result = response->result;
+	if (ec_msg->result) {
+		dev_dbg(&fpc->dev, "command 0x%02x returned %d\n",
+			ec_msg->command, ec_msg->result);
+		ret = ec_msg->result;
+		goto exit;
+	}
+
+	len = response->data_len;
+	sum = 0;
+	if (len > ec_msg->insize) {
+		dev_err(&fpc->dev, "packet too long (%d bytes, expected %d)",
+			len, ec_msg->insize);
+		ret = -EMSGSIZE;
+		goto exit;
+	}
+
+	for (i = 0; i < sizeof(*response); i++)
+		sum += ptr[i];
+
+	/* copy response packet payload and compute checksum */
+	memcpy(ec_msg->data, ptr + sizeof(*response), len);
+	for (i = 0; i < len; i++)
+		sum += ec_msg->data[i];
+
+	if (sum) {
+		dev_err(&fpc->dev,
+			"bad packet checksum, calculated %x\n",
+			sum);
+		ret = -EBADMSG;
+		goto exit;
+	}
+
+	ret = len;
+exit:
+	kfree(rx_buf);
+	if (ec_msg->command == EC_CMD_REBOOT_EC)
+		msleep(EC_REBOOT_DELAY_MS);
+
+	return ret;
+}
+
+static int cros_ec_protocol_init(struct fpc_data *fpc)
+{
+	struct {
+		struct cros_ec_command msg;
+		struct ec_response_get_protocol_info info;
+	} proto;
+	u16 max_request;
+	u16 max_response;
+	u16 proto_version;
+	int ret;
+
+	fpc->start_of_msg_delay = 30;
+	fpc->end_of_msg_delay = 500;
+	max_request = sizeof(struct ec_params_hello);
+	max_response = sizeof(struct ec_response_get_protocol_info);
+	fpc->din_size = EC_MSG_PREAMBLE_COUNT +
+			   sizeof(struct ec_host_response) +
+			   sizeof(struct ec_response_get_protocol_info);
+	fpc->dout_size = sizeof(struct ec_host_request);
+	fpc->din = devm_kzalloc(&fpc->dev, fpc->din_size, GFP_KERNEL);
+	if (!fpc->din)
+		return -ENOMEM;
+
+	fpc->dout = devm_kzalloc(&fpc->dev, fpc->dout_size, GFP_KERNEL);
+	if (!fpc->dout)
+		return -ENOMEM;
+
+	memset(&proto, 0, sizeof(proto));
+	proto.msg.command = EC_CMD_GET_PROTOCOL_INFO;
+	proto.msg.insize = sizeof(struct ec_response_get_protocol_info);
+
+	ret = cros_ec_pkt_xfer_spi(fpc, &proto.msg);
+	if (ret < 0) {
+		dev_err(&fpc->dev, "cannot use EC protocol V3: %d\n", ret);
+		return ret;
+	}
+	if (proto.msg.result != EC_RES_SUCCESS) {
+		dev_err(&fpc->dev, "incorrect EC protocol V3: %d\n",
+			proto.msg.result);
+		return -EINVAL;
+	}
+	max_request = proto.info.max_request_packet_size -
+		sizeof(struct ec_host_request);
+	max_response = proto.info.max_response_packet_size -
+		sizeof(struct ec_host_response);
+	proto_version = min(EC_HOST_REQUEST_VERSION,
+				fls(proto.info.protocol_versions) - 1);
+	dev_info(&fpc->dev, "FP MCU using proto v%u\n", proto_version);
+
+	fpc->din_size = max_response + sizeof(struct ec_host_response) +
+		EC_MAX_RESPONSE_OVERHEAD;
+	fpc->dout_size = max_request + sizeof(struct ec_host_request) +
+		EC_MAX_REQUEST_OVERHEAD;
+
+	return 0;
+}
+
+#define EC_CMD_FP_PASSTHRU 0x0400
+struct ec_params_fp_passthru {
+	uint16_t wlen; /* Number of bytes to write */
+	uint16_t rlen; /* Number of bytes to read */
+	uint8_t data[0]; /* Data to send */
+};
+
+static int fpc1020_spi_writeread(struct fpc_data *fpc, u8 *buf, int len,
+				 int write_len)
+{
+	int ret;
+	struct cros_ec_command *msg;
+	struct ec_params_fp_passthru *params;
+	int read_len;
+
+	/* Stupid HACK: write_len is just a hint when present, else guess... */
+	if (write_len < 0)
+		for (write_len = 0; write_len < len; write_len++)
+			if (buf[write_len] == 0x00)
+				break;
+	read_len = len - write_len;
+
+	msg = kzalloc(sizeof(*msg) + sizeof(*params), GFP_KERNEL);
+	msg->version = 0;
+	msg->command = EC_CMD_FP_PASSTHRU;
+	msg->outsize = sizeof(*params) + write_len;
+	msg->insize = read_len;
+	params = (void *)&msg->data[0];
+	params->wlen = write_len;
+	params->rlen = read_len;
+	memcpy(&params->data[0], buf, write_len);
+
+	ret = cros_ec_pkt_xfer_spi(fpc, msg);
+	dev_dbg(&fpc->dev, "%d:%d/FP [%d/%*phC]>>[%d/%*phC]\n",
+		ret, msg->result, write_len, write_len, buf,
+		read_len, read_len, &msg->data[0]);
+	if (ret < 0 || msg->result) {
+		kfree(msg);
+		return -EIO;
+	}
+
+	memcpy(buf + write_len, &msg->data[0], read_len);
+	kfree(msg);
+	return 0;
+}
+#else /* CONFIG_FPC1020_PASSTHRU_HACK */
+static int fpc1020_spi_writeread(struct fpc_data *fpc, u8 *buf, int len,
+				 int write_len)
 {
 	struct spi_transfer transfer = {
 		.rx_buf = buf,
@@ -105,15 +598,16 @@ static int fpc1020_spi_writeread(struct spi_device *spi, u8 *buf, int len)
 		.len = len,
 	};
 
-	return spi_sync_transfer(spi, &transfer, 1);
+	return spi_sync_transfer(fpc->spi, &transfer, 1);
 }
+#endif /* CONFIG_FPC1020_PASSTHRU_HACK */
 
 static int fpc1020_read_status(struct fpc_data *fpc, u8 *status)
 {
 	int error;
 
 	fpc->scratch_buf[0] = FPC_REG_STATUS;
-	error = fpc1020_spi_writeread(fpc->spi, fpc->scratch_buf, 3);
+	error = fpc1020_spi_writeread(fpc, fpc->scratch_buf, 3, 1);
 	if (error) {
 		dev_err(&fpc->spi->dev,
 			"%s: SPI failed: %d\n", __func__, error);
@@ -129,7 +623,7 @@ static int fpc1020_clear_irq(struct fpc_data *fpc)
 	int error;
 
 	fpc->scratch_buf[0] = FPC_CMD_CLEAR_IRQ;
-	error = fpc1020_spi_writeread(fpc->spi, fpc->scratch_buf, 2);
+	error = fpc1020_spi_writeread(fpc, fpc->scratch_buf, 2, 1);
 	if (error) {
 		dev_err(&fpc->spi->dev, "%s: SPI failed: %d\n",
 			__func__, error);
@@ -175,7 +669,7 @@ static int fpc1020_reset(struct fpc_data *fpc)
 	int error;
 
 	fpc->scratch_buf[0] = FPC_CMD_RESET;
-	error = fpc1020_spi_writeread(fpc->spi, fpc->scratch_buf, 1);
+	error = fpc1020_spi_writeread(fpc, fpc->scratch_buf, 1, 1);
 	if (error) {
 		dev_err(&fpc->spi->dev,
 			"%s: Reset cmd failed: %d\n", __func__, error);
@@ -222,8 +716,8 @@ static int fpc1020_sensor_setup(struct fpc_data *fpc)
 
 		memcpy(access_bytes, fpc->setup_data->xfers[i].xfer_buf,
 			fpc->setup_data->xfers[i].xfer_size);
-		status = fpc1020_spi_writeread(fpc->spi, access_bytes,
-			fpc->setup_data->xfers[i].xfer_size);
+		status = fpc1020_spi_writeread(fpc, access_bytes,
+			fpc->setup_data->xfers[i].xfer_size, -1);
 		if (status) {
 			dev_err(&fpc->spi->dev, "%s: SPI transfer setup data failed: %d\n",
 				__func__, status);
@@ -240,7 +734,7 @@ static int fpc1020_sleep(struct fpc_data *fpc)
 	int error;
 
 	fpc->scratch_buf[0] = FPC_CMD_SLEEP;
-	error = fpc1020_spi_writeread(fpc->spi, fpc->scratch_buf, 1);
+	error = fpc1020_spi_writeread(fpc, fpc->scratch_buf, 1, 1);
 	if (error) {
 		dev_err(&fpc->spi->dev, "%s: SPI transfer failed: %d\n",
 			__func__, error);
@@ -259,7 +753,7 @@ static int fpc1020_get_finger_present(struct fpc_data *fpc,
 
 	fpc->scratch_buf[0] = FPC_REG_IRQ;
 
-	error = fpc1020_spi_writeread(fpc->spi, fpc->scratch_buf, 2);
+	error = fpc1020_spi_writeread(fpc, fpc->scratch_buf, 2, 1);
 	if (error) {
 		dev_err(&fpc->spi->dev,
 			"Failed to read finger status: %d\n", error);
@@ -420,7 +914,7 @@ static ssize_t fpc1020_write(struct file *filp, const char *buf, size_t count,
 		goto out;
 	}
 
-	error = fpc1020_spi_writeread(fpc->spi, fpc->xfer_buf, fpc->xfer_size);
+	error = fpc1020_spi_writeread(fpc, fpc->xfer_buf, fpc->xfer_size, -1);
 	if (error) {
 		kfree(fpc->xfer_buf);
 		fpc->xfer_buf = NULL;
@@ -517,7 +1011,7 @@ static int fpc1020_get_hwid(struct fpc_data *fpc)
 	fpc->scratch_buf[1] = 0;
 	fpc->scratch_buf[2] = 0;
 
-	error = fpc1020_spi_writeread(fpc->spi, fpc->scratch_buf, 3);
+	error = fpc1020_spi_writeread(fpc, fpc->scratch_buf, 3, 1);
 	if (error) {
 		dev_err(&fpc->spi->dev, "%s: SPI transfer failed: %d\n",
 			__func__, error);
@@ -590,11 +1084,18 @@ static int fpc1020_spi_probe(struct spi_device *spi)
 
 	spi->mode = SPI_MODE_0;
 	spi->bits_per_word = 8;
+	spi->max_speed_hz = 4000000;
 	error = spi_setup(spi);
 	if (error) {
 		dev_err(&spi->dev, "failed to set up SPI device: %d\n", error);
 		goto err_power_off;
 	}
+
+#ifdef CONFIG_FPC1020_PASSTHRU_HACK
+	error = cros_ec_protocol_init(fpc);
+	if (error)
+		goto err_power_off;
+#endif
 
 	error = fpc1020_get_hwid(fpc);
 	if (error)

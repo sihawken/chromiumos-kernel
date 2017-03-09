@@ -538,6 +538,14 @@ config FPC1020
 	  Driver for FPC1020 series fingerprint sensor, providing low-level
 	  support to the sensor functionality.
 
+config FPC1020_PASSTHRU_HACK
+	bool "Fingerprint sensor goes through the FP MCU "
+	depends on FPC1020
+	default y
+	help
+	  Configure the FPC1020 series fingerprint sensor driver to send
+	  its commands using the FP MCU experimental pass-thru feature.
+
 source "drivers/misc/c2port/Kconfig"
 source "drivers/misc/eeprom/Kconfig"
 source "drivers/misc/cb710/Kconfig"
