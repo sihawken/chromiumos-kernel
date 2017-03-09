@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "cb883dfd_7f81c509",
+        "filename": "drivers/usb/host/xhci.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2017-03-09T17:39:02Z",
+      "side": 1,
+      "message": "Does this really ever happen to us?  I got the impression from Brian that some Intel PCI controllers give back 0xffffffff for memory mapped reads when things are shut off, but:\n* We\u0027re not a PCI-connected XHCI controller.\n* Our PCI controller doesn\u0027t seem to have this behavior.",
+      "range": {
+        "startLine": 171,
+        "startChar": 1,
+        "endLine": 171,
+        "endChar": 24
+      },
+      "revId": "bce156011ffa7dd2b16194847fd0a6e20ceaa540",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
