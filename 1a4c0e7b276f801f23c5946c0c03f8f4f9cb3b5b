@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "cf5c31d2_703e6250",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 10
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2017-03-13T05:04:15Z",
+      "side": 1,
+      "message": "This is an abandoned CL.  ...and I\u0027m not sure why you\u0027d need to depend on it here.  You should be able to land these device tree entries without breaking anything...",
+      "range": {
+        "startLine": 12,
+        "startChar": 0,
+        "endLine": 12,
+        "endChar": 19
+      },
+      "revId": "1a4c0e7b276f801f23c5946c0c03f8f4f9cb3b5b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
