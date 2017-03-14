@@ -33,6 +33,24 @@
       "revId": "c57f7baf4f06617fb137c2a88a74b1246ca395ac",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f94b4208_ba2f0161",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_vop_reg.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 498,
+      "author": {
+        "id": 1114236
+      },
+      "writtenOn": "2017-03-14T08:34:12Z",
+      "side": 1,
+      "message": "we need to disable dmc_notify(or other callbacks?) before vop shutdown, i\u0027m not sure would drm driver shutdown before vop driver...\n\nmaybe https://chromium-review.googlesource.com/c/449599/ could make sure the sequence?(then unregister sub drivers in drm driver\u0027s shutdown?)",
+      "parentUuid": "669880d8_dfb2e22d",
+      "revId": "c57f7baf4f06617fb137c2a88a74b1246ca395ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
