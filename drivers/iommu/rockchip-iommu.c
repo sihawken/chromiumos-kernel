@@ -104,6 +104,8 @@ struct rk_iommu {
 	bool is_powered; /* power domain is on */
 };
 
+static atomic_t rk_iommu_probes_pending = ATOMIC_INIT(0);
+
 static inline void rk_table_flush(struct rk_iommu_domain *dom, dma_addr_t dma,
 				  unsigned int count)
 {
@@ -1388,6 +1390,9 @@ static int rk_iommu_probe(struct platform_device *pdev)
 	iommu->genpd_nb.notifier_call = rk_iommu_genpd_notify;
 	pm_genpd_register_notifier(dev, &iommu->genpd_nb);
 
+	if (atomic_dec_and_test(&rk_iommu_probes_pending))
+		bus_set_iommu(&platform_bus_type, &rk_iommu_ops);
+
 	return 0;
 }
 
@@ -1395,6 +1400,8 @@ static int rk_iommu_remove(struct platform_device *pdev)
 {
 	struct rk_iommu *iommu = platform_get_drvdata(pdev);
 
+	atomic_inc(&rk_iommu_probes_pending);
+	bus_set_iommu(&platform_bus_type, NULL);
 	pm_genpd_unregister_notifier(iommu->dev, &iommu->genpd_nb);
 	pm_runtime_disable(&pdev->dev);
 	rk_iommu_put_clocks(iommu);
@@ -1428,8 +1435,7 @@ static int __init rk_iommu_of_setup(struct device_node *np)
 {
 	struct platform_device *pdev;
 
-	if (!platform_bus_type.iommu_ops)
-		bus_set_iommu(&platform_bus_type, &rk_iommu_ops);
+	atomic_inc(&rk_iommu_probes_pending);
 
 	pdev = of_platform_device_create(np, NULL, platform_bus_type.dev_root);
 	if (IS_ERR(pdev)) {
