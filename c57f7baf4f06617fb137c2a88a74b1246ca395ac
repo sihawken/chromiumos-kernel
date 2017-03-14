@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ee300c59_cabefac2",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_vop.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 1614,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-03-14T06:12:14Z",
+      "side": 1,
+      "message": "This isn\u0027t really correct. Normally vop_unbind() would be called by component master after disabling the whole pipeline, so vop_destroy_crtc() would be called with VOP already disabled. Please see my comment in rockchip_vop_reg.c for a way I think this should be done (if really needed).",
+      "revId": "c57f7baf4f06617fb137c2a88a74b1246ca395ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "669880d8_dfb2e22d",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_vop_reg.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 498,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-03-14T06:12:14Z",
+      "side": 1,
+      "message": "Shouldn\u0027t we rather call\n\n  component_del(\u0026pdev-\u003edev, \u0026vop_component_ops);\n\nto properly bring down the whole driver? I\u0027m not convinced that stopping VOP alone without taking care of rest of the pipeline is really safe.\n\nAnd actually, given the above, we probably should have the .shutdown callback in the topmost Rockchip DRM platform driver, not in any subdriver.",
+      "revId": "c57f7baf4f06617fb137c2a88a74b1246ca395ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
