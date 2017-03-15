@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "cbfcf771_a33a89d8",
+        "filename": "drivers/usb/dwc3/dwc3-rockchip.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2017-03-15T18:02:34Z",
+      "side": 1,
+      "message": "Why do we need to do this? If I am reading driver core code correctly we should runtime resume parent before probing child.",
+      "revId": "0951236e7330a3f2396d539d670d6608697ce619",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
