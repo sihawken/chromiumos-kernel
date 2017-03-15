@@ -87,6 +87,24 @@
       "revId": "0951236e7330a3f2396d539d670d6608697ce619",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e369fd65_3cadc43c",
+        "filename": "drivers/usb/dwc3/dwc3-rockchip.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 289,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2017-03-15T21:31:43Z",
+      "side": 1,
+      "message": "I _think_ it is. Runtime PM rules are extremely confusing; it would be better if you verified (with printk) that we actually suspend the device (disable clocks) after probe is done, if nothing is connected.",
+      "parentUuid": "6640491e_212c4b8b",
+      "revId": "0951236e7330a3f2396d539d670d6608697ce619",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
