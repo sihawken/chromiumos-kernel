@@ -52,6 +52,41 @@
       "revId": "0951236e7330a3f2396d539d670d6608697ce619",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "89af92dc_7a04cd8c",
+        "filename": "drivers/usb/dwc3/dwc3-rockchip.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2017-03-15T19:25:14Z",
+      "side": 1,
+      "message": "dwc3_core_init() reported \"this is not a DesignWare USB3 DRD Core\". Trying to reproduce the problem, though, I don\u0027t see it anymore. No idea why; maybe I had some other code in the probe function when I ran into the problem. I\u0027ll drop the calls and do more testing.\n\nThanks!",
+      "parentUuid": "8cf1df60_3e63c3f9",
+      "revId": "0951236e7330a3f2396d539d670d6608697ce619",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6640491e_212c4b8b",
+        "filename": "drivers/usb/dwc3/dwc3-rockchip.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 289,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2017-03-15T19:25:14Z",
+      "side": 1,
+      "message": "Is this code sequence correct ?",
+      "revId": "0951236e7330a3f2396d539d670d6608697ce619",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
