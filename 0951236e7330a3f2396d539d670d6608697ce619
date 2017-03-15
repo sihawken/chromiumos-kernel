@@ -34,6 +34,24 @@
       "revId": "0951236e7330a3f2396d539d670d6608697ce619",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8cf1df60_3e63c3f9",
+        "filename": "drivers/usb/dwc3/dwc3-rockchip.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2017-03-15T18:58:56Z",
+      "side": 1,
+      "message": "Can you trace where exactly in of_platform_populate() we fail? Because that\u0027s where we\u0027d need to wake up the parent.",
+      "parentUuid": "783f65d3_4fa953e5",
+      "revId": "0951236e7330a3f2396d539d670d6608697ce619",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
