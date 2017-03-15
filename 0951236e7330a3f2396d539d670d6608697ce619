@@ -73,6 +73,24 @@
     },
     {
       "key": {
+        "uuid": "6eef5abc_3cb91882",
+        "filename": "drivers/usb/dwc3/dwc3-rockchip.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2017-03-15T21:53:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "89af92dc_7a04cd8c",
+      "revId": "0951236e7330a3f2396d539d670d6608697ce619",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6640491e_212c4b8b",
         "filename": "drivers/usb/dwc3/dwc3-rockchip.c",
         "patchSetId": 1
@@ -102,6 +120,24 @@
       "side": 1,
       "message": "I _think_ it is. Runtime PM rules are extremely confusing; it would be better if you verified (with printk) that we actually suspend the device (disable clocks) after probe is done, if nothing is connected.",
       "parentUuid": "6640491e_212c4b8b",
+      "revId": "0951236e7330a3f2396d539d670d6608697ce619",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c95c1b94_c6a345fe",
+        "filename": "drivers/usb/dwc3/dwc3-rockchip.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 289,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2017-03-15T21:53:57Z",
+      "side": 1,
+      "message": "It is confirmed working; the runtime suspend/resume functions are called. That printk was the reason for finding the problem in the first place ;-).",
+      "parentUuid": "e369fd65_3cadc43c",
       "revId": "0951236e7330a3f2396d539d670d6608697ce619",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
