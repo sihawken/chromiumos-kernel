@@ -1605,7 +1605,8 @@ int rt5663_set_jack_detect(struct snd_soc_codec *codec,
 
 	rt5663->hs_jack = hs_jack;
 
-	rt5663_irq(0, rt5663);
+	queue_delayed_work(system_wq, &rt5663->jack_detect_work,
+		msecs_to_jiffies(500));
 
 	return 0;
 }
