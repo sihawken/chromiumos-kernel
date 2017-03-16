@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "673e07b3_10706a52",
+        "filename": "arch/arm64/boot/dts/rockchip/rk3399-gru.dtsi",
+        "patchSetId": 10
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 1121105
+      },
+      "writtenOn": "2017-03-16T03:01:13Z",
+      "side": 1,
+      "message": "The min volt is larger than 800000. That will limit the cpu frequency.\n\n\nYes, so the bob was abnormal for big cluster-opp, not 400M and 600M\n\n$cat scaling_available_frequencies\n816000 1008000 1200000 1416000 1608000 1800000 2016000",
+      "range": {
+        "startLine": 188,
+        "startChar": 35,
+        "endLine": 188,
+        "endChar": 37
+      },
+      "revId": "20d2676fecf62cdaaa127fa556bbf9f8597be196",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
