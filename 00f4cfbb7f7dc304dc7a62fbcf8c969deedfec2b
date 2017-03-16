@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5c355b23_5b2ac57b",
+        "filename": "arch/arm64/boot/dts/rockchip/rk3399.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 1629,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2017-03-16T23:58:57Z",
+      "side": 1,
+      "message": "Huh? Why\u0027d you rename this? I now see this:\n\n[    3.086493] dw-mipi-dsi ff960000.mipi: Unable to get pll reference clock: -2\n[    3.086500] rockchip-drm display-subsystem: failed to bind ff960000.mipi (ops dw_mipi_dsi_ops): -2\n[    3.086769] rockchip-drm display-subsystem: master bind failed: -2\n[    3.086807] cdn-dp: probe of fec00000.dp failed with error -2",
+      "range": {
+        "startLine": 1629,
+        "startChar": 17,
+        "endLine": 1629,
+        "endChar": 25
+      },
+      "revId": "00f4cfbb7f7dc304dc7a62fbcf8c969deedfec2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
