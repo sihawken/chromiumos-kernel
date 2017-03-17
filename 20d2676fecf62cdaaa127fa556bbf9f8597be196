@@ -46,6 +46,30 @@
       "revId": "20d2676fecf62cdaaa127fa556bbf9f8597be196",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "85c562f1_9cbaab12",
+        "filename": "arch/arm64/boot/dts/rockchip/rk3399-gru.dtsi",
+        "patchSetId": 10
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 1121105
+      },
+      "writtenOn": "2017-03-17T02:01:55Z",
+      "side": 1,
+      "message": "Okay, the one is similar with CL:456876",
+      "parentUuid": "2f3cba00_556dc478",
+      "range": {
+        "startLine": 188,
+        "startChar": 35,
+        "endLine": 188,
+        "endChar": 37
+      },
+      "revId": "20d2676fecf62cdaaa127fa556bbf9f8597be196",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
