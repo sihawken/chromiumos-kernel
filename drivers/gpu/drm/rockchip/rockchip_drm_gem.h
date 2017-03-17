@@ -76,4 +76,5 @@ int rockchip_gem_create_ioctl(struct drm_device *dev, void *data,
 int rockchip_gem_map_offset_ioctl(struct drm_device *dev, void *data,
 				  struct drm_file *file_priv);
 
+void rockchip_gem_close_vma(struct vm_area_struct *vma);
 #endif /* _ROCKCHIP_DRM_GEM_H */

@@ -398,7 +398,7 @@ static const struct file_operations rockchip_drm_driver_fops = {
 
 const struct vm_operations_struct rockchip_drm_vm_ops = {
 	.open = drm_gem_vm_open,
-	.close = drm_gem_vm_close,
+	.close = rockchip_gem_close_vma,
 };
 
 static struct drm_driver rockchip_drm_driver = {
