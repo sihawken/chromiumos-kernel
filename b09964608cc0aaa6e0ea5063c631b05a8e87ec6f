@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "abd59071_41fc55a5",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_gem.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1149774
+      },
+      "writtenOn": "2017-03-17T22:54:33Z",
+      "side": 1,
+      "message": "it seems other drivers (i915, udl, evdi) get away with not including drm/drm_cache.h though still compiling, but rockchip complains",
+      "range": {
+        "startLine": 17,
+        "startChar": 0,
+        "endLine": 17,
+        "endChar": 26
+      },
+      "revId": "b09964608cc0aaa6e0ea5063c631b05a8e87ec6f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
