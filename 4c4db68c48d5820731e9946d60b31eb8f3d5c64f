@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "bdeb91b7_669d745f",
+        "filename": "arch/arm64/boot/dts/rockchip/rk3399.dtsi",
+        "patchSetId": 3
+      },
+      "lineNbr": 1629,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2017-03-17T00:17:40Z",
+      "side": 1,
+      "message": "You\u0027ve got the whitespace wrong now...",
+      "range": {
+        "startLine": 1629,
+        "startChar": 0,
+        "endLine": 1629,
+        "endChar": 16
+      },
+      "revId": "4c4db68c48d5820731e9946d60b31eb8f3d5c64f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
