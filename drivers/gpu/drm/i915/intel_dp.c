@@ -2330,6 +2330,12 @@ static void intel_disable_dp(struct intel_encoder *encoder)
 	struct drm_device *dev = encoder->base.dev;
 	struct intel_crtc *crtc = to_intel_crtc(encoder->base.crtc);
 
+	/* These fields were added for bug:425804, they need to be set to false
+	 * after disconnect, or will persist, through multiple connections */
+
+	intel_dp->has_hdmi_sink = false;
+	intel_dp->has_dvi_sink = false;
+
 	if (crtc->config->has_audio)
 		intel_audio_codec_disable(encoder);
 
