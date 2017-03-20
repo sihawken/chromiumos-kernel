@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2bffbe4e_8ba72087",
+        "filename": "drivers/platform/chrome/cros_ec_sysfs.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 265,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2017-03-20T17:28:15Z",
+      "side": 0,
+      "message": "The error handling in cros_ec_cmd_xfer_status() isn\u0027t exactly equivalent to this; in the original code, we\u0027d dump error code information to user space, but then return \u00270\u0027 (success). Now we\u0027ll be dumping -EPROTO back to user space, and logging the EC status only via dev_dbg().\n\nI\u0027m not saying that\u0027s definitely wrong, but it *is* a change in behavior.\n\nThere\u0027s similar behavior throughout this file currently; in many cases we just log \u0027ERROR: EC returned...\u0027 to user space, although in some cases (I guess when we\u0027re writing to the EC, instead of reading?) we do return proper errors.",
+      "range": {
+        "startLine": 264,
+        "startChar": 2,
+        "endLine": 265,
+        "endChar": 44
+      },
+      "revId": "f037ad04dcdb18c14fe55ac2db6d9bce81be41f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4850f271_8ae5f301",
+        "filename": "drivers/platform/chrome/cros_ec_sysfs.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 298,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2017-03-20T17:28:15Z",
+      "side": 1,
+      "message": "Sort of similar comment; this doesn\u0027t match the behavior of the other sysfs files, where reads don\u0027t return errors. Personally, I like the behavior you give here (do we really expect user space to parse \u0027ERROR: ...\u0027 text?), but it\u0027s something to note about our (lack of) consistency.",
+      "range": {
+        "startLine": 298,
+        "startChar": 7,
+        "endLine": 298,
+        "endChar": 30
+      },
+      "revId": "d74d4dd6c838804953934a7368758bfb78ae05a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
