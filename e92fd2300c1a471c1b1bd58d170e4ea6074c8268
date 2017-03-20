@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6e0a4721_e63a360d",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dsi.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 406,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2017-03-20T08:30:13Z",
+      "side": 1,
+      "message": "I\u0027ll squash this fix into CL:441452.",
+      "range": {
+        "startLine": 388,
+        "startChar": 0,
+        "endLine": 406,
+        "endChar": 41
+      },
+      "revId": "e92fd2300c1a471c1b1bd58d170e4ea6074c8268",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7f7216b9_b30e62dd",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dsi.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 727,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2017-03-20T08:30:13Z",
+      "side": 1,
+      "message": "This, too.",
+      "range": {
+        "startLine": 726,
+        "startChar": 0,
+        "endLine": 727,
+        "endChar": 42
+      },
+      "revId": "e92fd2300c1a471c1b1bd58d170e4ea6074c8268",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "41e14504_5ac2f698",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dsi.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 868,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2017-03-20T08:30:13Z",
+      "side": 1,
+      "message": "Does this break the non-dual-DSI case (ie elm?)?\n\nIf so, please provide a patches that work for both cases.",
+      "range": {
+        "startLine": 867,
+        "startChar": 0,
+        "endLine": 868,
+        "endChar": 9
+      },
+      "revId": "e92fd2300c1a471c1b1bd58d170e4ea6074c8268",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
