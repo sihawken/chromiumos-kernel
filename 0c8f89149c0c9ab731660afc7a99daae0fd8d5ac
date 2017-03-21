@@ -62,6 +62,47 @@
       "revId": "0c8f89149c0c9ab731660afc7a99daae0fd8d5ac",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b04ba3a0_46b1051c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1120930
+      },
+      "writtenOn": "2017-03-21T14:40:15Z",
+      "side": 1,
+      "message": "Kaby Lake http://ark.intel.com/#@ProductsByCodeName",
+      "parentUuid": "d0c07dcb_f468b82a",
+      "range": {
+        "startLine": 12,
+        "startChar": 3,
+        "endLine": 12,
+        "endChar": 13
+      },
+      "revId": "0c8f89149c0c9ab731660afc7a99daae0fd8d5ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ff860047_3c01df1d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1120930
+      },
+      "writtenOn": "2017-03-21T14:40:15Z",
+      "side": 1,
+      "message": "Why a new CL and not just amend the previous CL:439105?",
+      "revId": "0c8f89149c0c9ab731660afc7a99daae0fd8d5ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
