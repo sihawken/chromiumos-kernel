@@ -68,6 +68,29 @@
       "revId": "e92fd2300c1a471c1b1bd58d170e4ea6074c8268",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ca20d98f_9b67e662",
+        "filename": "drivers/gpu/drm/mediatek/mtk_mipi_tx.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 167,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2017-03-22T04:19:30Z",
+      "side": 1,
+      "message": "I think the problem is this.\n\nWe shouldn\u0027t be modifying the pll\u0027s stored rate behind the CCF\u0027s back here in prepare.\n\nOn each prepare/unprepare, the CCF will just treat calls to set_rate() as a NO-OP, since it thinks the clock hasn\u0027t changed, but this rate will keep getting halved.",
+      "range": {
+        "startLine": 167,
+        "startChar": 1,
+        "endLine": 167,
+        "endChar": 45
+      },
+      "revId": "e92fd2300c1a471c1b1bd58d170e4ea6074c8268",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
