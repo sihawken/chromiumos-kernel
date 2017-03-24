@@ -45,6 +45,30 @@
       "revId": "ced04c673e55e6f86d09624fcad7d5094313669e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "68cce362_321c2f47",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1120930
+      },
+      "writtenOn": "2017-03-24T05:18:08Z",
+      "side": 1,
+      "message": "The new syntax doesn\u0027t work yet, links to a private server. The old syntax still works and will have to keep working for a long time.",
+      "parentUuid": "48b8ba47_f7ee5993",
+      "range": {
+        "startLine": 28,
+        "startChar": 22,
+        "endLine": 28,
+        "endChar": 27
+      },
+      "revId": "ced04c673e55e6f86d09624fcad7d5094313669e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
