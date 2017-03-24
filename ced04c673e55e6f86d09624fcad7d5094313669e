@@ -69,6 +69,30 @@
       "revId": "ced04c673e55e6f86d09624fcad7d5094313669e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "932bbb48_29c600ab",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1148694
+      },
+      "writtenOn": "2017-03-24T05:42:59Z",
+      "side": 1,
+      "message": "The old syntax does not work for me.\nAnd with the new syntax till the time it does not work, you can still replace the bug number on this link https://partnerissuetracker.corp.google.com/issues/XXXXXXX#",
+      "parentUuid": "68cce362_321c2f47",
+      "range": {
+        "startLine": 28,
+        "startChar": 22,
+        "endLine": 28,
+        "endChar": 27
+      },
+      "revId": "ced04c673e55e6f86d09624fcad7d5094313669e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
