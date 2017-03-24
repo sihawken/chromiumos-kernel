@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "92ed5dc4_d49e23db",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1148694
+      },
+      "writtenOn": "2017-03-24T03:10:49Z",
+      "side": 1,
+      "message": "UPSTREAM: intel_pstate....\n\nAdd the keyword \u0027UPSTREAM\u0027 for remaining CLs too",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 7
+      },
+      "revId": "ced04c673e55e6f86d09624fcad7d5094313669e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "48b8ba47_f7ee5993",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1148694
+      },
+      "writtenOn": "2017-03-24T03:10:49Z",
+      "side": 1,
+      "message": "Update the partner tracker issue in format\nb:35585357 for all.",
+      "range": {
+        "startLine": 28,
+        "startChar": 22,
+        "endLine": 28,
+        "endChar": 27
+      },
+      "revId": "ced04c673e55e6f86d09624fcad7d5094313669e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
