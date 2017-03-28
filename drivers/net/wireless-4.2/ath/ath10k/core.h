@@ -501,6 +501,14 @@ struct ath10k_fw_crash_data {
 	__le32 registers[REG_DUMP_COUNT_QCA988X];
 };
 
+#define ATH10K_DELAY_STATS_MAX_BIN 99
+struct ath10k_tx_delay_stats {
+	/* histogram of tx delay with 100 bins, 10ms each. Each bin is a counter
+	 * of tx packet with delay in that range
+	 */
+	u32 counts[ATH10K_DELAY_STATS_MAX_BIN + 1];
+};
+
 struct ath10k_debug {
 	struct dentry *debugfs_phy;
 
@@ -529,6 +537,7 @@ struct ath10k_debug {
 
 	struct ath10k_fw_crash_data *fw_crash_data;
 	struct dentry *debugfs_smartant;
+	struct ath10k_tx_delay_stats *tx_delay_stats[IEEE80211_NUM_ACS];
 };
 
 enum ath10k_state {

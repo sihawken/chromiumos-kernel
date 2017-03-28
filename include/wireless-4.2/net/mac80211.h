@@ -906,8 +906,17 @@ struct ieee80211_tx_info {
 	};
 #ifdef CONFIG_MAC80211_WIFI_DIAG
 	u32 wifi_diag_cookie;
+	u32 tx_start_time;
 #endif
 };
+
+#define IEEE_TX_DELAY_SHIFT	10
+static inline u32 ieee80211_txdely_get_time(void)
+{
+	u64 ns = ktime_get_ns();
+
+	return ns >> IEEE_TX_DELAY_SHIFT;
+}
 
 /**
  * struct ieee80211_scan_ies - descriptors for different blocks of IEs
