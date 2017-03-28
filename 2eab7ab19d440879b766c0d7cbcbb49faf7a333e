@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1ccb7f4d_efbbfaa8",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1123084
+      },
+      "writtenOn": "2017-03-28T23:34:51Z",
+      "side": 1,
+      "message": "Is this UPSTREAM?",
+      "revId": "2eab7ab19d440879b766c0d7cbcbb49faf7a333e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "95b71856_b07cdc29",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1123084
+      },
+      "writtenOn": "2017-03-28T23:34:51Z",
+      "side": 1,
+      "message": "BUG, TEST",
+      "revId": "2eab7ab19d440879b766c0d7cbcbb49faf7a333e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
