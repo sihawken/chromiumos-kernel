@@ -100,14 +100,6 @@
 	};
 };
 
-&dmc_opp_table {
-	opp02 {
-		opp-suspend;
-	};
-
-	/delete-node/ opp03;
-};
-
 /*
  * HACK: Disabling the ddr auto power down on bob board, since that's unstable
  * during enabling the dmc, that's still need to figure out the root cause.

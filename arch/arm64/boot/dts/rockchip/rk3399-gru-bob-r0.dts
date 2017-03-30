@@ -51,6 +51,14 @@
 		     "google,bob", "google,gru", "rockchip,rk3399";
 };
 
+&dmc_opp_table {
+	opp02 {
+		opp-suspend;
+	};
+
+	/delete-node/ opp03;
+};
+
 &pp3000_sd_slot {
 	/delete-property/ enable-active-high;
 	gpio = <&gpio4 29 GPIO_ACTIVE_LOW>;
