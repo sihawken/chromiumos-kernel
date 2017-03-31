@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d5906ea7_847a6858",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2017-03-31T17:32:48Z",
+      "side": 1,
+      "message": "Sorry, this is not in linus\u0027 tree. Please mark this as wireless-drivers-next. Same with the previous 2 CLs.",
+      "range": {
+        "startLine": 32,
+        "startChar": 27,
+        "endLine": 32,
+        "endChar": 67
+      },
+      "revId": "3e1adc11103d2a96890a697293c17c6e9299b375",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
