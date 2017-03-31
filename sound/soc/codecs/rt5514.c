@@ -1105,7 +1105,8 @@ static int rt5514_i2c_probe(struct i2c_client *i2c,
 		return ret;
 	}
 
-	regmap_read(rt5514->regmap, RT5514_VENDOR_ID2, &val);
+	while (val != RT5514_DEVICE_ID)
+		regmap_read(rt5514->regmap, RT5514_VENDOR_ID2, &val);
 	if (val != RT5514_DEVICE_ID) {
 		dev_err(&i2c->dev,
 			"Device with ID register %x is not rt5514\n", val);
