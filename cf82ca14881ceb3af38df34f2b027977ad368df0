@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9ff31849_30711f76",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1120930
+      },
+      "writtenOn": "2017-03-31T21:46:25Z",
+      "side": 1,
+      "message": "The text of the error message is just the visible tip of the conflict iceberg.  This is the complete iceberg: https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/commit/?id\u003dc29536e85b5f7cf42b\n\"mmc: core: Make runtime resume default behavior\"\n\nPlease explain why/how that iceberg is unrelated/independent from this ENOMEDIUM cherry-pick. Since the two previous commits in this short series do carry some AGGRESSIVE change the independence is not immediately obvious.",
+      "revId": "cf82ca14881ceb3af38df34f2b027977ad368df0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
