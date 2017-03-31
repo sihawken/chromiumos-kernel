@@ -16,6 +16,24 @@
       "revId": "cf82ca14881ceb3af38df34f2b027977ad368df0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "92ed1848_57e6bbd0",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1148694
+      },
+      "writtenOn": "2017-03-31T21:58:02Z",
+      "side": 1,
+      "message": "This change is added to avoid any confusions with the error message printed.\n\nThe change which you pointed out changes the behavior of MMC and SD both which is not intended in this case. Which will need more regressive testing. The issue here is only the sdcard not being runtime suspended. Let\u0027s not touch the MMC.\n\nAlso on other note, this patch can be completely dropped too. It does not have any functional impact. But would be good to keep it as i mentioned earlier to avoid any confusions.",
+      "parentUuid": "9ff31849_30711f76",
+      "revId": "cf82ca14881ceb3af38df34f2b027977ad368df0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
