@@ -34,6 +34,24 @@
       "revId": "cf82ca14881ceb3af38df34f2b027977ad368df0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "06755823_f558522d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1120930
+      },
+      "writtenOn": "2017-03-31T22:07:45Z",
+      "side": 1,
+      "message": "OK, now I get it. One thing that confused me is the git dependency on top of the two other, AGGRESSIVE CLs. Now I understand this error message should be fixed independently no matter what. I suggest submitting independently.",
+      "parentUuid": "92ed1848_57e6bbd0",
+      "revId": "cf82ca14881ceb3af38df34f2b027977ad368df0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
