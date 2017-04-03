@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "376fc0aa_5e55c936",
+        "filename": "fs/ext4/symlink.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2017-04-03T16:36:36Z",
+      "side": 1,
+      "message": "should probably be if (caddr), and then the if() is unnecessary. Same below.",
+      "revId": "bff67ae2b2f8ce977193be2cdea85f1c1db4fc6d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
