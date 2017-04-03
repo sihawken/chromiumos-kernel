@@ -1,0 +1,732 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7ada37cc_985c136d",
+        "filename": "arch/arm64/boot/dts/rockchip/rk3399-gru-scarlet.dts",
+        "patchSetId": 2
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-04-03T08:51:45Z",
+      "side": 1,
+      "message": "Should move this to a separate TESTONLY CL as it\u0027s not really relevant to the camera driver.",
+      "range": {
+        "startLine": 68,
+        "startChar": 0,
+        "endLine": 80,
+        "endChar": 3
+      },
+      "revId": "a9abea352662357214c17132f24f45c1c742973c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b088d6bf_278b362c",
+        "filename": "arch/arm64/boot/dts/rockchip/rk3399-gru-scarlet.dts",
+        "patchSetId": 2
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-04-03T08:51:45Z",
+      "side": 1,
+      "message": "2 ms sounds quite high here. Does it really match the regulator spec (+ board routing quirks)?",
+      "revId": "a9abea352662357214c17132f24f45c1c742973c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "45bf9706_bb77904a",
+        "filename": "arch/arm64/boot/dts/rockchip/rk3399-gru-scarlet.dts",
+        "patchSetId": 2
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-04-03T08:51:45Z",
+      "side": 1,
+      "message": "I understand this is WiP, but it would be nice to have a short comment that explains what\u0027s going on here in case someone else gets to play with this.",
+      "range": {
+        "startLine": 128,
+        "startChar": 0,
+        "endLine": 129,
+        "endChar": 22
+      },
+      "revId": "a9abea352662357214c17132f24f45c1c742973c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c082e65c_2cea83d4",
+        "filename": "arch/arm64/boot/dts/rockchip/rk3399-gru-scarlet.dts",
+        "patchSetId": 2
+      },
+      "lineNbr": 190,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-04-03T08:51:45Z",
+      "side": 1,
+      "message": "This suffix is against DT binding design principles. DT contents should avoid describing software details as much as possible.",
+      "range": {
+        "startLine": 190,
+        "startChar": 33,
+        "endLine": 190,
+        "endChar": 49
+      },
+      "revId": "a9abea352662357214c17132f24f45c1c742973c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0b9044df_6dca422f",
+        "filename": "arch/arm64/boot/dts/rockchip/rk3399-gru-scarlet.dts",
+        "patchSetId": 2
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-04-03T08:51:45Z",
+      "side": 1,
+      "message": "What is this property for?",
+      "range": {
+        "startLine": 192,
+        "startChar": 0,
+        "endLine": 192,
+        "endChar": 34
+      },
+      "revId": "a9abea352662357214c17132f24f45c1c742973c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2f5e42df_ddbba207",
+        "filename": "arch/arm64/boot/dts/rockchip/rk3399-gru-scarlet.dts",
+        "patchSetId": 2
+      },
+      "lineNbr": 204,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-04-03T08:51:45Z",
+      "side": 1,
+      "message": "What is this property for?\n\nFYI, you should define one or more entries in clock-names to always represent camera module mclk. Perhaps instead of \"clk_cif_out\", there should be simply an entry called \"mclk\"? The clock-names are from this device point of view, not system clock controller, so if the clock is always used as mclk, then it should be called so.",
+      "range": {
+        "startLine": 204,
+        "startChar": 0,
+        "endLine": 204,
+        "endChar": 51
+      },
+      "revId": "a9abea352662357214c17132f24f45c1c742973c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a668c053_dc20c5f0",
+        "filename": "arch/arm64/boot/dts/rockchip/rk3399-gru-scarlet.dts",
+        "patchSetId": 2
+      },
+      "lineNbr": 205,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-04-03T08:51:45Z",
+      "side": 1,
+      "message": "Wouldn\u0027t it be easier to parse if it was an integer with values from 0, 1, ..., n, defined to mean possible facings?",
+      "range": {
+        "startLine": 205,
+        "startChar": 0,
+        "endLine": 205,
+        "endChar": 41
+      },
+      "revId": "a9abea352662357214c17132f24f45c1c742973c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f29934c5_bb7eb125",
+        "filename": "arch/arm64/boot/dts/rockchip/rk3399-gru-scarlet.dts",
+        "patchSetId": 2
+      },
+      "lineNbr": 207,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-04-03T08:51:45Z",
+      "side": 1,
+      "message": "How are these used? If for matching with some hardware-specific code, then perhaps there should be subnodes inside this node with proper \"compatible\" properties.",
+      "range": {
+        "startLine": 206,
+        "startChar": 0,
+        "endLine": 207,
+        "endChar": 47
+      },
+      "revId": "a9abea352662357214c17132f24f45c1c742973c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e8b9198f_b389c1a7",
+        "filename": "arch/arm64/boot/dts/rockchip/rk3399-gru-scarlet.dts",
+        "patchSetId": 2
+      },
+      "lineNbr": 209,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-04-03T08:51:45Z",
+      "side": 1,
+      "message": "It\u0027s not a good idea to represent numerals as strings. If you really need fractions then you should use one or two integers and store the value as fixed point.",
+      "range": {
+        "startLine": 208,
+        "startChar": 0,
+        "endLine": 209,
+        "endChar": 40
+      },
+      "revId": "a9abea352662357214c17132f24f45c1c742973c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "98d2e591_9354baa2",
+        "filename": "arch/arm64/boot/dts/rockchip/rk3399-gru-scarlet.dts",
+        "patchSetId": 2
+      },
+      "lineNbr": 214,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-04-03T08:51:45Z",
+      "side": 1,
+      "message": "What is the difference between iq-flip/mirror and normal flip/mirror?",
+      "range": {
+        "startLine": 211,
+        "startChar": 0,
+        "endLine": 214,
+        "endChar": 38
+      },
+      "revId": "a9abea352662357214c17132f24f45c1c742973c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2c0ba6c1_6055c03d",
+        "filename": "arch/arm64/boot/dts/rockchip/rk3399-gru-scarlet.dts",
+        "patchSetId": 2
+      },
+      "lineNbr": 217,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-04-03T08:51:45Z",
+      "side": 1,
+      "message": "IMHO it would make more sense to have two separate properties, one for resolution and one for crop.  By the way, is the \"0\" in \"defrect0\" intentional? If yes, what\u0027s the meaning?",
+      "range": {
+        "startLine": 216,
+        "startChar": 0,
+        "endLine": 217,
+        "endChar": 62
+      },
+      "revId": "a9abea352662357214c17132f24f45c1c742973c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9a40f684_56d756f3",
+        "filename": "arch/arm64/boot/dts/rockchip/rk3399-gru-scarlet.dts",
+        "patchSetId": 2
+      },
+      "lineNbr": 218,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-04-03T08:51:45Z",
+      "side": 1,
+      "message": "What values can this have? If only 0 or 1, then it would make more sense to have a boolean property without value that means that flash is supported, as in following example:\n\nrockchip,camera-module-has-flash;",
+      "range": {
+        "startLine": 218,
+        "startChar": 0,
+        "endLine": 218,
+        "endChar": 45
+      },
+      "revId": "a9abea352662357214c17132f24f45c1c742973c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "924fed62_e384fc06",
+        "filename": "arch/arm64/boot/dts/rockchip/rk3399-gru-scarlet.dts",
+        "patchSetId": 2
+      },
+      "lineNbr": 219,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-04-03T08:51:45Z",
+      "side": 1,
+      "message": "We should use the endpoint bindings here to point to a proper endpoint within the Rockchip MIPI DPHY  DT node.",
+      "range": {
+        "startLine": 219,
+        "startChar": 0,
+        "endLine": 219,
+        "endChar": 47
+      },
+      "revId": "a9abea352662357214c17132f24f45c1c742973c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "157cf459_3386da32",
+        "filename": "arch/arm64/boot/dts/rockchip/rk3399-gru-scarlet.dts",
+        "patchSetId": 2
+      },
+      "lineNbr": 271,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-04-03T08:51:45Z",
+      "side": 1,
+      "message": "We should use standard bindings here. Please see Documentation/devicetree/bindings/media/video-interfaces.txt and Documentation/devicetree/bindings/media/samsung-fimc.txt for more information.",
+      "range": {
+        "startLine": 271,
+        "startChar": 0,
+        "endLine": 271,
+        "endChar": 47
+      },
+      "revId": "a9abea352662357214c17132f24f45c1c742973c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d1452ea2_11d2ca63",
+        "filename": "chromeos/config/arm64/chromiumos-rockchip64.flavour.config",
+        "patchSetId": 2
+      },
+      "lineNbr": 554,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-04-03T08:51:45Z",
+      "side": 1,
+      "message": "Hmm, should it be CONFIG_ION_DUMMY? Anyway, please move all the ion stuff to a separate TESTONLY CL.",
+      "revId": "a9abea352662357214c17132f24f45c1c742973c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4625a5bb_d4e17708",
+        "filename": "drivers/clk/clk.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 248,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-04-03T08:51:45Z",
+      "side": 1,
+      "message": "I know it\u0027s a WiP, but it would be really much more helpful if there was a comment explaining why the change was made.",
+      "range": {
+        "startLine": 248,
+        "startChar": 0,
+        "endLine": 248,
+        "endChar": 33
+      },
+      "revId": "a9abea352662357214c17132f24f45c1c742973c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "05b384b9_9c36a7b6",
+        "filename": "drivers/clk/rockchip/clk-rk3399.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1073,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-04-03T08:51:45Z",
+      "side": 1,
+      "message": "Please move to a separate CL and explain why this change is needed.",
+      "revId": "a9abea352662357214c17132f24f45c1c742973c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7281e443_68591799",
+        "filename": "drivers/media/i2c/soc_camera/rockchip/ov_camera_module.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-04-03T08:51:45Z",
+      "side": 1,
+      "message": "nit: No need to wrap lines here.",
+      "revId": "a9abea352662357214c17132f24f45c1c742973c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c4b1be0e_c48982d8",
+        "filename": "drivers/media/i2c/soc_camera/rockchip/ov_camera_module.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-04-03T08:51:45Z",
+      "side": 1,
+      "message": "Using IS_ERR_OR_NULL() is discouraged. Please define the API to either return NULL or an error pointer, never both.\n\nThis applies to all the instances of IS_ERR_OR_NULL() in this CL. In places it\u0027s really necessary to use it for some reason (in 99.9% cases it isn\u0027t), please add a comment.",
+      "range": {
+        "startLine": 70,
+        "startChar": 0,
+        "endLine": 70,
+        "endChar": 34
+      },
+      "revId": "a9abea352662357214c17132f24f45c1c742973c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f1d84688_d159a15f",
+        "filename": "drivers/media/i2c/soc_camera/rockchip/ov_camera_module.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-04-03T08:51:45Z",
+      "side": 1,
+      "message": "Kernel coding style prefers early returns and avoiding if/else blocks if possible.",
+      "range": {
+        "startLine": 73,
+        "startChar": 0,
+        "endLine": 74,
+        "endChar": 9
+      },
+      "revId": "a9abea352662357214c17132f24f45c1c742973c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1d41a5f8_d2007298",
+        "filename": "drivers/media/i2c/soc_camera/rockchip/ov_camera_module.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-04-03T08:51:45Z",
+      "side": 1,
+      "message": "Shouldn\u0027t this be\n\n\t\tcam_mod-\u003ectrl_updt \u0026\u003d ~(OV_CAMERA_MODULE_CTRL_UPDT_AUTO_EXP |\n\t\t\tOV_CAMERA_MODULE_CTRL_UPDT_AUTO_GAIN |\n\t\t\tOV_CAMERA_MODULE_CTRL_UPDT_AUTO_WB);\n\ninstead?",
+      "range": {
+        "startLine": 75,
+        "startChar": 0,
+        "endLine": 77,
+        "endChar": 38
+      },
+      "revId": "a9abea352662357214c17132f24f45c1c742973c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7252de13_29510e1d",
+        "filename": "drivers/media/i2c/soc_camera/rockchip/ov_camera_module.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-04-03T08:51:45Z",
+      "side": 1,
+      "message": "Could you give me an example of case when fmt or frm_intrvl would be ERR_PTR or NULL?",
+      "revId": "a9abea352662357214c17132f24f45c1c742973c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "49db4615_8af991df",
+        "filename": "drivers/media/i2c/soc_camera/rockchip/ov_camera_module.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 175,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-04-03T08:51:45Z",
+      "side": 1,
+      "message": "No need to initialize to 0. It actually masks problems in other code, e.g. forgotten assignments before goto. The compiler will detect cases of using an uninitialized variables.",
+      "revId": "a9abea352662357214c17132f24f45c1c742973c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c1af3741_10802473",
+        "filename": "drivers/media/i2c/soc_camera/rockchip/ov_camera_module.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-04-03T08:51:45Z",
+      "side": 1,
+      "message": "Can we design the code in a way that there is always an active_config? There should be some reasonable defaults that the driver could start with.",
+      "revId": "a9abea352662357214c17132f24f45c1c742973c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "79a71019_1a5ba8ea",
+        "filename": "drivers/media/i2c/soc_camera/rockchip/ov_camera_module.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 195,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-04-03T08:51:45Z",
+      "side": 1,
+      "message": "This is the same as lines 207-213.",
+      "range": {
+        "startLine": 189,
+        "startChar": 0,
+        "endLine": 195,
+        "endChar": 34
+      },
+      "revId": "a9abea352662357214c17132f24f45c1c742973c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d280be00_2474eab2",
+        "filename": "drivers/media/i2c/soc_camera/rockchip/ov_camera_module.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 213,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-04-03T08:51:45Z",
+      "side": 1,
+      "message": "This is the same as lines 189-194.",
+      "range": {
+        "startLine": 207,
+        "startChar": 0,
+        "endLine": 213,
+        "endChar": 34
+      },
+      "revId": "a9abea352662357214c17132f24f45c1c742973c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b7e6d46f_b941e3e1",
+        "filename": "drivers/media/i2c/soc_camera/rockchip/ov_camera_module.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 223,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-04-03T08:51:45Z",
+      "side": 1,
+      "message": "This macro is only to be used for pointers. With integer error codes all you need to do is to check for \u003c 0. Please also change other instances of this in this CL.",
+      "range": {
+        "startLine": 223,
+        "startChar": 5,
+        "endLine": 223,
+        "endChar": 17
+      },
+      "revId": "a9abea352662357214c17132f24f45c1c742973c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3468f780_e3492a5d",
+        "filename": "drivers/media/i2c/soc_camera/rockchip/ov_camera_module.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 364,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-04-03T08:51:45Z",
+      "side": 1,
+      "message": "What is this calculation?",
+      "range": {
+        "startLine": 362,
+        "startChar": 2,
+        "endLine": 364,
+        "endChar": 30
+      },
+      "revId": "a9abea352662357214c17132f24f45c1c742973c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5c171bb4_eb40760d",
+        "filename": "drivers/media/i2c/soc_camera/rockchip/ov_camera_module.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-04-03T08:51:45Z",
+      "side": 1,
+      "message": "nit: Please use BIT() macro for single bits.\nnit: In gerrit it looks like the values are not aligned between rows. Please make sure that with proper kernel indentation settings (only tabs, tab size \u003d 8), they are aligned.",
+      "range": {
+        "startLine": 36,
+        "startChar": 0,
+        "endLine": 43,
+        "endChar": 50
+      },
+      "revId": "a9abea352662357214c17132f24f45c1c742973c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a576d3ae_a353ffb5",
+        "filename": "drivers/media/i2c/soc_camera/rockchip/ov_camera_module.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-04-03T08:51:45Z",
+      "side": 1,
+      "message": "nit: If these are not values written to hardware (or some other ABI), then the values shouldn\u0027t be explicitly specified.",
+      "revId": "a9abea352662357214c17132f24f45c1c742973c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "57c27ab2_074f0389",
+        "filename": "drivers/media/i2c/soc_camera/rockchip/ov_camera_module.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-04-03T08:51:45Z",
+      "side": 1,
+      "message": "This is not a correct kerneldoc syntax. Please see Documentation/kernel-doc-nano-HOWTO.txt and fully document all structs and enums in this file using the format described there.",
+      "range": {
+        "startLine": 128,
+        "startChar": 0,
+        "endLine": 148,
+        "endChar": 3
+      },
+      "revId": "a9abea352662357214c17132f24f45c1c742973c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a99ee22d_5c23114a",
+        "filename": "drivers/media/i2c/soc_camera/rockchip/ov_camera_module.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-04-03T08:51:45Z",
+      "side": 1,
+      "message": "This struct sounds like something that shouldn\u0027t be exposed in a header.",
+      "range": {
+        "startLine": 172,
+        "startChar": 0,
+        "endLine": 176,
+        "endChar": 2
+      },
+      "revId": "a9abea352662357214c17132f24f45c1c742973c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0bc10dec_fe97c60f",
+        "filename": "drivers/media/i2c/soc_camera/rockchip/ov_camera_module.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 215,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-04-03T08:51:45Z",
+      "side": 1,
+      "message": "nit: Line over 80 characters.",
+      "revId": "a9abea352662357214c17132f24f45c1c742973c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "22dbdd47_9ae9735c",
+        "filename": "drivers/media/i2c/soc_camera/rockchip/ov_camera_module.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 287,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-04-03T08:51:45Z",
+      "side": 1,
+      "message": "nit: This doesn\u0027t match kernel line wrapping style. Please use each line as much as possible and only wrap when necessary.",
+      "range": {
+        "startLine": 217,
+        "startChar": 0,
+        "endLine": 287,
+        "endChar": 35
+      },
+      "revId": "a9abea352662357214c17132f24f45c1c742973c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
