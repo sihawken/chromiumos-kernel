@@ -16,6 +16,24 @@
       "revId": "be20aedddbc7ed694caa4f12be45a7efe7441cf4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8417ae21_95094dd2",
+        "filename": "drivers/char/tpm/cr50_spi.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 325,
+      "author": {
+        "id": 1152319
+      },
+      "writtenOn": "2017-04-04T20:28:25Z",
+      "side": 1,
+      "message": "yeah, I spent some time thinking about that also :) I believe it\u0027s still an error - we should be able to connect to IRQ if everything is as expected. failure to register the handler here is an indication of something bad going on (dtsi errors?). Shouldn\u0027t happen.\nWe can recover from that, yes, and continue with a less-efficient scheme, but that\u0027s still a serious error imo.\nBut I\u0027m open to dev_warn, if that\u0027s not a good enough justification for dev_err. let me know please.",
+      "parentUuid": "fa9eb0f1_dea1d17e",
+      "revId": "be20aedddbc7ed694caa4f12be45a7efe7441cf4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
