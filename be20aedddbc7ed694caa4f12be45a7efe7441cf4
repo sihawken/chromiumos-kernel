@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fa9eb0f1_dea1d17e",
+        "filename": "drivers/char/tpm/cr50_spi.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 325,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2017-04-04T20:19:54Z",
+      "side": 1,
+      "message": "If it is not an error, this should not be dev_err(). I would suggest dev_notice() or dev_warn().",
+      "revId": "be20aedddbc7ed694caa4f12be45a7efe7441cf4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
