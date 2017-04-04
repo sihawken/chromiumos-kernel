@@ -34,6 +34,24 @@
       "revId": "be20aedddbc7ed694caa4f12be45a7efe7441cf4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "679bc53d_90c74c47",
+        "filename": "drivers/char/tpm/cr50_spi.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 325,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2017-04-04T20:39:44Z",
+      "side": 1,
+      "message": "Maybe others have a different opinion, but for my part I don\u0027t accept upstream submissions with dev_err() if the result is not an error abort.\nOn a side note, I think the interrupt is routed through a gpio pin. If so, the function may possibly return -EPROBE_DEFER. Are you sure this doesn\u0027t need to be handled ?",
+      "parentUuid": "8417ae21_95094dd2",
+      "revId": "be20aedddbc7ed694caa4f12be45a7efe7441cf4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
