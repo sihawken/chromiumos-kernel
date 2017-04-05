@@ -1,0 +1,78 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2e061080_00643331",
+        "filename": "fs/ext4/symlink.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2017-04-05T21:33:09Z",
+      "side": 1,
+      "message": "This looks like kmemdup(). Except that we allocate 1 more byte, why?",
+      "range": {
+        "startLine": 54,
+        "startChar": 0,
+        "endLine": 59,
+        "endChar": 35
+      },
+      "revId": "48e9cfaae21dec55a571f354a4edfc52f77073bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b579f93e_479bed19",
+        "filename": "fs/ext4/symlink.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2017-04-05T21:33:09Z",
+      "side": 1,
+      "message": "We call kmap(cpage) twice, but unmap only once?",
+      "revId": "48e9cfaae21dec55a571f354a4edfc52f77073bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ba29a224_7d40891c",
+        "filename": "fs/ext4/symlink.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2017-04-05T21:33:09Z",
+      "side": 1,
+      "message": "You sure you want to free data if we are dealing with \"fast symlink\"?",
+      "revId": "48e9cfaae21dec55a571f354a4edfc52f77073bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e5443098_d06a92cd",
+        "filename": "fs/ext4/symlink.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2017-04-05T21:33:09Z",
+      "side": 1,
+      "message": "You sure you want to free data if we are dealing with \"fast symlink\"?",
+      "revId": "48e9cfaae21dec55a571f354a4edfc52f77073bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
