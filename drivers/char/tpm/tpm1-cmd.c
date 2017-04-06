@@ -761,6 +761,8 @@ int tpm1_pm_suspend(struct tpm_chip *chip, u32 tpm_suspend_pcr)
 	else if (try > 0)
 		dev_warn(&chip->dev, "TPM savestate took %dms\n",
 			 try * TPM_TIMEOUT_RETRY);
+	if (!rc)
+		set_bit(0, &chip->is_suspended);
 
 	tpm_buf_destroy(&buf);
 
