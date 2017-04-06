@@ -54,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "7ec743c3_e1f2b31a",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_vop.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 923,
+      "author": {
+        "id": 1161469
+      },
+      "writtenOn": "2017-04-06T23:38:57Z",
+      "side": 1,
+      "message": "You could also argue that we should just do the simplest thing for now and make it more complicated when we need to. Either way works...",
+      "parentUuid": "ee830f65_f5d836d3",
+      "revId": "acba47276fc0efea7bc3b09189f1aaa856a60abc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "ea57d5e6_0e904f42",
         "filename": "drivers/gpu/drm/rockchip/rockchip_vop_reg.c",
         "patchSetId": 1
