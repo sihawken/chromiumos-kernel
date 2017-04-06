@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9eb8d3c4_35b2f107",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_vop.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 923,
+      "author": {
+        "id": 1161469
+      },
+      "writtenOn": "2017-04-06T23:25:30Z",
+      "side": 1,
+      "message": "I think we can just program these once at initialization by adding them to rk3399_init_reg_table.",
+      "revId": "acba47276fc0efea7bc3b09189f1aaa856a60abc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ea57d5e6_0e904f42",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_vop_reg.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 384,
+      "author": {
+        "id": 1161469
+      },
+      "writtenOn": "2017-04-06T23:25:30Z",
+      "side": 1,
+      "message": "We don\u0027t use this one, right? Maybe leave out.",
+      "range": {
+        "startLine": 384,
+        "startChar": 0,
+        "endLine": 384,
+        "endChar": 52
+      },
+      "revId": "acba47276fc0efea7bc3b09189f1aaa856a60abc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "69864983_6ce932d3",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_vop_reg.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 416,
+      "author": {
+        "id": 1161469
+      },
+      "writtenOn": "2017-04-06T23:25:30Z",
+      "side": 1,
+      "message": "The win1 y2r_en bit and the win1 coefficient registers aren\u0027t in my copy of the docs. I see they\u0027re in the header files... and what about win2? We should be able to use YUV for wins 0-2, right? (win 3 being the cursor).",
+      "range": {
+        "startLine": 416,
+        "startChar": 3,
+        "endLine": 416,
+        "endChar": 0
+      },
+      "revId": "acba47276fc0efea7bc3b09189f1aaa856a60abc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
