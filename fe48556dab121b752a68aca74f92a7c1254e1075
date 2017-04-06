@@ -128,6 +128,30 @@
       "revId": "fe48556dab121b752a68aca74f92a7c1254e1075",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "790554f2_dd39917d",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_vop.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1602,
+      "author": {
+        "id": 1123405
+      },
+      "writtenOn": "2017-04-06T23:04:13Z",
+      "side": 1,
+      "message": "Done.\nI had to indent the previous parameter too otherwise just aligning this line would make it more than 80 characters.",
+      "parentUuid": "bb72901e_cd4f14e9",
+      "range": {
+        "startLine": 1602,
+        "startChar": 0,
+        "endLine": 1602,
+        "endChar": 46
+      },
+      "revId": "fe48556dab121b752a68aca74f92a7c1254e1075",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
