@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "20ab49bb_cd87c4b4",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_vop.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 759,
+      "author": {
+        "id": 1123405
+      },
+      "writtenOn": "2017-04-06T22:50:45Z",
+      "side": 1,
+      "message": "I don\u0027t know if YUV with reflect-y is supported, we could try if it\u0027s as simple as adjusting uv_mst. I don\u0027t know any place in Chrome where we\u0027d use that though.\n\nI thought this would be executed when we test the commit with DRM_MODE_ATOMIC_TEST_ONLY and it\u0027d return -EINVAL. The application would just know that a configuration of overlays is not possible. Is that not what would happen?",
+      "parentUuid": "2350ac10_2730cb84",
+      "range": {
+        "startLine": 759,
+        "startChar": 0,
+        "endLine": 759,
+        "endChar": 57
+      },
+      "revId": "fe48556dab121b752a68aca74f92a7c1254e1075",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "9d8580a3_2cf2f78e",
         "filename": "drivers/gpu/drm/rockchip/rockchip_drm_vop.c",
         "patchSetId": 2
