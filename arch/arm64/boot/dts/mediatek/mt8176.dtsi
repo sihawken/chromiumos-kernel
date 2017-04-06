@@ -172,3 +172,7 @@
 		};
 	};
 };
+
+&thermal {
+	compatible = "mediatek,mt8176-thermal";
+};
