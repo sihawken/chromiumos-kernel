@@ -60,6 +60,11 @@ static const struct file_operations evdi_driver_fops = {
 	.llseek = noop_llseek,
 };
 
+static int evdi_enable_vblank(struct drm_device *dev, unsigned int pipe)
+{
+	return 1;
+}
+
 static struct drm_driver driver = {
 	.driver_features = DRIVER_MODESET | DRIVER_GEM | DRIVER_PRIME,
 	.load = evdi_driver_load,
@@ -83,6 +88,8 @@ static struct drm_driver driver = {
 	.gem_prime_import = evdi_gem_prime_import,
 	.prime_handle_to_fd = drm_gem_prime_handle_to_fd,
 	.gem_prime_export = evdi_gem_prime_export,
+
+	.enable_vblank = evdi_enable_vblank,
 
 	.name = DRIVER_NAME,
 	.desc = DRIVER_DESC,

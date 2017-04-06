@@ -312,12 +312,19 @@ void evdi_painter_mark_dirty(struct evdi_device *evdi,
 	memcpy(&painter->dirty_rects[painter->num_dirts], &rect, sizeof(rect));
 	painter->num_dirts++;
 
+unlock:
+	painter_unlock(evdi->painter);
+}
+
+void evdi_painter_send_update_ready_if_needed(struct evdi_device *evdi)
+{
+	struct evdi_painter *painter = evdi->painter;
+
+	painter_lock(evdi->painter);
 	if (painter->was_update_requested) {
 		evdi_painter_send_update_ready(painter);
 		painter->was_update_requested = false;
 	}
-
-unlock:
 	painter_unlock(evdi->painter);
 }
 
@@ -348,24 +355,23 @@ void evdi_painter_crtc_state_notify(struct evdi_device *evdi, int state)
 }
 
 void evdi_painter_mode_changed_notify(struct evdi_device *evdi,
-				      struct drm_framebuffer *fb,
 				      struct drm_display_mode *new_mode)
 {
 	struct evdi_painter *painter = evdi->painter;
+	struct drm_framebuffer *fb = &painter->scanout_fb->base;
 
-	int bits_per_pixel = fb->bits_per_pixel;
-	uint32_t pixel_format = fb->pixel_format;
+	if (fb == NULL)
+		return;
 
-	EVDI_DEBUG(
-		"(dev=%d) Notifying mode changed: %dx%d@%d; bpp %d; ",
-		evdi->dev_index, new_mode->hdisplay, new_mode->vdisplay,
-		drm_mode_vrefresh(new_mode), bits_per_pixel);
-	EVDI_DEBUG("pixel format %d\n", pixel_format);
+	EVDI_DEBUG("(dev=%d) Notifying mode changed: %dx%d@%d; bpp %d; ",
+		   evdi->dev_index, new_mode->hdisplay, new_mode->vdisplay,
+		   drm_mode_vrefresh(new_mode), fb->bits_per_pixel);
+	EVDI_DEBUG("pixel format %d\n", fb->pixel_format);
 
 	evdi_painter_send_mode_changed(painter,
 				       new_mode,
-				       bits_per_pixel,
-				       pixel_format);
+				       fb->bits_per_pixel,
+				       fb->pixel_format);
 }
 
 static int
