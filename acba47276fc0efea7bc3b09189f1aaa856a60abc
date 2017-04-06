@@ -72,6 +72,24 @@
     },
     {
       "key": {
+        "uuid": "9149aecd_0257aaba",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_vop.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 923,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2017-04-06T23:42:24Z",
+      "side": 1,
+      "message": "This code, as it is, is incorrect: we shouldn\u0027t we using BT601 by default. So it will have to be updated (hopefully soon, depending on how fast Chrome/GL driver can catch up) for BT709. Then there is BT2020 coming, and it\u0027s the same deal. So we are sure we need to do it, and the code is already in the right place. The simplest thing here is the status quo :)",
+      "parentUuid": "7ec743c3_e1f2b31a",
+      "revId": "acba47276fc0efea7bc3b09189f1aaa856a60abc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "ea57d5e6_0e904f42",
         "filename": "drivers/gpu/drm/rockchip/rockchip_vop_reg.c",
         "patchSetId": 1
