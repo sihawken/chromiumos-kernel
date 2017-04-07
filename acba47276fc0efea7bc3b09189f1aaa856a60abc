@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "e454a519_b88587c6",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_vop.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1123405
+      },
+      "writtenOn": "2017-04-07T00:13:42Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "e4e73c34_0cb3a8df",
+      "revId": "acba47276fc0efea7bc3b09189f1aaa856a60abc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9eb8d3c4_35b2f107",
         "filename": "drivers/gpu/drm/rockchip/rockchip_drm_vop.c",
         "patchSetId": 1
@@ -90,6 +108,24 @@
     },
     {
       "key": {
+        "uuid": "2689baf5_2b8505bf",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_vop.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 923,
+      "author": {
+        "id": 1123405
+      },
+      "writtenOn": "2017-04-07T00:13:42Z",
+      "side": 1,
+      "message": "I\u0027m OK with both the approaches.\nWe need to check if the coefficients are reset when we disable y2r, but I doubt it since they\u0027re all cached and not written all the times.",
+      "parentUuid": "9149aecd_0257aaba",
+      "revId": "acba47276fc0efea7bc3b09189f1aaa856a60abc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "ea57d5e6_0e904f42",
         "filename": "drivers/gpu/drm/rockchip/rockchip_vop_reg.c",
         "patchSetId": 1
@@ -113,6 +149,30 @@
     },
     {
       "key": {
+        "uuid": "1c9a7a5c_8d7108f7",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_vop_reg.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 384,
+      "author": {
+        "id": 1123405
+      },
+      "writtenOn": "2017-04-07T00:13:42Z",
+      "side": 1,
+      "message": "Sure. This bit was also confusing, because while it\u0027s called \"enable\" in the doc, and I thought it would enable the YUV2YUV pipeline, this bit is actually about enabling the r2r (red to red) conversion matrix. So you get all black if you turn it on without setting the red 2 red coefficients.\n\nRemoved.",
+      "parentUuid": "ea57d5e6_0e904f42",
+      "range": {
+        "startLine": 384,
+        "startChar": 0,
+        "endLine": 384,
+        "endChar": 52
+      },
+      "revId": "acba47276fc0efea7bc3b09189f1aaa856a60abc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "69864983_6ce932d3",
         "filename": "drivers/gpu/drm/rockchip/rockchip_vop_reg.c",
         "patchSetId": 1
@@ -124,6 +184,30 @@
       "writtenOn": "2017-04-06T23:25:30Z",
       "side": 1,
       "message": "The win1 y2r_en bit and the win1 coefficient registers aren\u0027t in my copy of the docs. I see they\u0027re in the header files... and what about win2? We should be able to use YUV for wins 0-2, right? (win 3 being the cursor).",
+      "range": {
+        "startLine": 416,
+        "startChar": 3,
+        "endLine": 416,
+        "endChar": 0
+      },
+      "revId": "acba47276fc0efea7bc3b09189f1aaa856a60abc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6c2e4f02_36db8d46",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_vop_reg.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 416,
+      "author": {
+        "id": 1123405
+      },
+      "writtenOn": "2017-04-07T00:13:42Z",
+      "side": 1,
+      "message": "The win1_yuv2yuv_y2r_en is not missing from my pdf, but the doc says: \"•\"\nThe pdf mentions the coefficient registers though. Calling it documentation would be a little bit excessive, but the addresses with a register name are there. We must be looking at different pdfs.\n\nThe YUV conversion of this pipeline seems to be available only for win0-1. The documentation manages to be contradictory in one sentence though: \"The CSC module in win2/win1 is the same as win2/win3 , except it don’t have Y2R module .\"\n\nI think what they meant is win0/win1 has the Y2R module, while win2/win3 doesn\u0027t. I might be wrong though.",
+      "parentUuid": "69864983_6ce932d3",
       "range": {
         "startLine": 416,
         "startChar": 3,
