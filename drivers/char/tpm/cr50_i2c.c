@@ -686,7 +686,28 @@ static int cr50_i2c_remove(struct i2c_client *client)
 	return 0;
 }
 
+#if 0
 static SIMPLE_DEV_PM_OPS(cr50_i2c_pm, cr50_suspend, cr50_resume);
+#else
+
+static int dbg_resume_early(struct device *dev)
+{
+	struct tpm_chip *chip = dev_get_drvdata(dev);
+	u32 value;
+
+	dev_err(dev, "DBGDBG RESUME EARLY\n");
+	tpm2_get_tpm_pt(chip, TPM2_PT_PERMANENT, &value, "reading perm flags");
+	dev_err(dev, "DBGDBG RESUME EARLY DONE: flags = 0x%08x\n", value);
+	return 0;
+}
+
+static const struct dev_pm_ops cr50_i2c_pm = {
+	SET_SYSTEM_SLEEP_PM_OPS(cr50_suspend, cr50_resume)
+	.resume_early = dbg_resume_early,
+	.thaw_early = dbg_resume_early,
+	.restore_early = dbg_resume_early,
+};
+#endif
 
 static struct i2c_driver cr50_i2c_driver = {
 	.id_table = cr50_i2c_table,
