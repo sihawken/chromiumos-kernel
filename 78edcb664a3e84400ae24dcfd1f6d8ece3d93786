@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d67a3ba2_15f65da3",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_vop.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 1583,
+      "author": {
+        "id": 1161469
+      },
+      "writtenOn": "2017-04-07T21:10:41Z",
+      "side": 1,
+      "message": "Ok, one last nitpick: since this is the same rotation property we use in drm_object_attach_property() above, I though we were going to use the local var there as well. That makes it a bit clearer that it\u0027s the same property, the slightly different ways we attach the same property is a little bit confusing.",
+      "range": {
+        "startLine": 1583,
+        "startChar": 0,
+        "endLine": 1583,
+        "endChar": 42
+      },
+      "revId": "78edcb664a3e84400ae24dcfd1f6d8ece3d93786",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
