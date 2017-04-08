@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6b1d151f_ca621eec",
+        "filename": "drivers/gpu/drm/evdi/evdi_modeset.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 408,
+      "author": {
+        "id": 1150560
+      },
+      "writtenOn": "2017-04-08T01:53:44Z",
+      "side": 1,
+      "message": "this looks like it can only allow one commit in work queue and another has to wait for it to finishe before it is queued. wouldnt it be better to alloc struct evdi_atomic_commit at the beginning of this fn and free it at the end of the work (from evdi_commit_tail)? then the lock wouldn not be needed and you could queue multiple commits. if you need to throttle them add atomic_t  to keep count of outstanding commits?",
+      "revId": "87330ca94c200017c2ccbba1526a96b59b8aed21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
