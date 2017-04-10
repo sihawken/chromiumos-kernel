@@ -329,6 +329,10 @@
 &i2c2 {
 	status = "okay";
 
+	cr50@50 {
+		compatible = "google,cr50";
+		reg = <0x50>;
+	};
 };
 
 &i2c3 {
