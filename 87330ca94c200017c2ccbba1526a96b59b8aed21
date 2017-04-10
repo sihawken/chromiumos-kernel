@@ -16,6 +16,24 @@
       "revId": "87330ca94c200017c2ccbba1526a96b59b8aed21",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d0bb5b1a_bf537e92",
+        "filename": "drivers/gpu/drm/evdi/evdi_modeset.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 408,
+      "author": {
+        "id": 1144674
+      },
+      "writtenOn": "2017-04-10T11:00:56Z",
+      "side": 1,
+      "message": "I like the idea of non-blocking work, it also cleans code a little bit.\n\nI have pull out workqueue_struct  to evdi device (newest kernel uses some \nglobal queue for it)  and allocating simpler work struct. Thanks :)",
+      "parentUuid": "6b1d151f_ca621eec",
+      "revId": "87330ca94c200017c2ccbba1526a96b59b8aed21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
