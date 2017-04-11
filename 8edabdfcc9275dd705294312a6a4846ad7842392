@@ -16,6 +16,24 @@
       "revId": "8edabdfcc9275dd705294312a6a4846ad7842392",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c2af8bd6_f0c90795",
+        "filename": "include/linux/clocksource.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1112825
+      },
+      "writtenOn": "2017-04-11T00:48:47Z",
+      "side": 1,
+      "message": "That should indeed do. It doesn\u0027t return -1 for bits \u003e 64, but I doubt this is checked anywhere.\n\nThanks!",
+      "parentUuid": "d59879dd_46073b70",
+      "revId": "8edabdfcc9275dd705294312a6a4846ad7842392",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
