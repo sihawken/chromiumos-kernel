@@ -34,6 +34,24 @@
       "revId": "8edabdfcc9275dd705294312a6a4846ad7842392",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2d83cfaf_091224ab",
+        "filename": "include/linux/clocksource.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1112825
+      },
+      "writtenOn": "2017-04-11T01:26:36Z",
+      "side": 1,
+      "message": "Correcting myself: -1 doesn\u0027t indicate an error but is used to represent a bitmask with all 64 bits set.",
+      "parentUuid": "c2af8bd6_f0c90795",
+      "revId": "8edabdfcc9275dd705294312a6a4846ad7842392",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
