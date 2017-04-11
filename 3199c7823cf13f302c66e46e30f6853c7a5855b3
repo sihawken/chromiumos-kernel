@@ -1,0 +1,84 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "27c8ddcf_3714f4eb",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1120930
+      },
+      "writtenOn": "2017-04-11T19:41:06Z",
+      "side": 1,
+      "message": "This has been UPSTREAM for a long time https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/log/drivers/thermal?id\u003d43720df96023b7",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 8
+      },
+      "revId": "3199c7823cf13f302c66e46e30f6853c7a5855b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "addde50d_f7077a9a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1120930
+      },
+      "writtenOn": "2017-04-11T19:41:06Z",
+      "side": 1,
+      "message": "How did Vedang\u0027s name land here?",
+      "revId": "3199c7823cf13f302c66e46e30f6853c7a5855b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8738583a_1645f064",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1120930
+      },
+      "writtenOn": "2017-04-11T19:41:06Z",
+      "side": 1,
+      "message": "Use new syntax and numbers, it works now.",
+      "revId": "3199c7823cf13f302c66e46e30f6853c7a5855b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "94366ff6_9d6e0764",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1120930
+      },
+      "writtenOn": "2017-04-11T19:41:06Z",
+      "side": 1,
+      "message": "when?",
+      "range": {
+        "startLine": 19,
+        "startChar": 59,
+        "endLine": 19,
+        "endChar": 63
+      },
+      "revId": "3199c7823cf13f302c66e46e30f6853c7a5855b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
