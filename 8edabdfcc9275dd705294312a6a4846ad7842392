@@ -52,6 +52,24 @@
       "revId": "8edabdfcc9275dd705294312a6a4846ad7842392",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bafc88ba_2e6d3597",
+        "filename": "include/linux/clocksource.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2017-04-11T02:47:11Z",
+      "side": 1,
+      "message": "We\u0027d probably want to see a warning for bits \u003e 64 anyways as that would not be a valid mask.",
+      "parentUuid": "2d83cfaf_091224ab",
+      "revId": "8edabdfcc9275dd705294312a6a4846ad7842392",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
