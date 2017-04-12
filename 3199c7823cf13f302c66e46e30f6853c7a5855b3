@@ -79,6 +79,23 @@
       "revId": "3199c7823cf13f302c66e46e30f6853c7a5855b3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e4b3b5c7_9e51f94a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1120930
+      },
+      "writtenOn": "2017-04-12T04:04:47Z",
+      "side": 1,
+      "message": "BTW thanks for preserving the same Change-Ids, it\u0027s useful.",
+      "revId": "3199c7823cf13f302c66e46e30f6853c7a5855b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
