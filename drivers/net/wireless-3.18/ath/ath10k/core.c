@@ -39,6 +39,7 @@ bool ath10k_enable_smart_antenna = 1;
 #endif
 u32 ath10k_default_antenna_2g = ATH10K_DEFAULT_ANTENNA_2G;
 u32 ath10k_default_antenna_5g = ATH10K_DEFAULT_ANTENNA_5G;
+bool board_type;
 
 module_param_named(debug_mask, ath10k_debug_mask, uint, 0644);
 module_param(uart_print, bool, 0644);
@@ -49,6 +50,7 @@ module_param_named(enable_smart_antenna, ath10k_enable_smart_antenna,
 #endif
 module_param_named(default_antenna_2g, ath10k_default_antenna_2g, uint, 0644);
 module_param_named(default_antenna_5g, ath10k_default_antenna_5g, uint, 0644);
+module_param(board_type, bool, 0644);
 
 MODULE_PARM_DESC(debug_mask, "Debugging mask");
 MODULE_PARM_DESC(uart_print, "Uart target debugging");
@@ -58,6 +60,7 @@ MODULE_PARM_DESC(enable_smart_antenna, "Enable smart antenna supprot in fw");
 #endif
 MODULE_PARM_DESC(default_antenna_2g, "Default antenna config for 2G");
 MODULE_PARM_DESC(default_antenna_5g, "Default antenna config for 5G");
+MODULE_PARM_DESC(board_type, "Set board type");
 
 static const struct ath10k_hw_params ath10k_hw_params_list[] = {
 	{

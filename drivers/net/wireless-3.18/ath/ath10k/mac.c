@@ -3007,6 +3007,13 @@ static int ath10k_start(struct ieee80211_hw *hw)
 		}
 	}
 
+	param = ar->wmi.pdev_param->set_board_type;
+	ret = ath10k_wmi_pdev_set_param(ar, param, board_type);
+	if (ret) {
+		ath10k_warn(ar, "failed to set board type: %d\n", ret);
+		goto err_core_stop;
+	}
+
 	ar->num_started_vdevs = 0;
 	ath10k_regd_update(ar);
 
