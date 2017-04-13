@@ -379,6 +379,16 @@ static int cros_ec_probe_all(struct cros_ec_device *ec_dev)
 	else
 		ec_dev->mkbp_event_supported = 1;
 
+	/* Store off motionsense_cmd version mask */
+	ver_mask = 0;
+	ret = cros_ec_get_host_command_version_mask(ec_dev,
+						    EC_CMD_MOTION_SENSE_CMD,
+						    &ver_mask);
+	if (ret < 0 || ver_mask == 0)
+		ec_dev->motionsense_cmd_version_mask = 0;
+	else
+		ec_dev->motionsense_cmd_version_mask = ver_mask;
+
 	return 0;
 }
 
