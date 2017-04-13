@@ -89,6 +89,12 @@ int cros_ec_sensors_core_init(struct platform_device *pdev,
 		}
 		state->type = state->resp->info.type;
 		state->loc = state->resp->info.location;
+		state->min_sampl_freq =
+			state->resp->info.min_sampling_frequency;
+		state->max_sampl_freq =
+			state->resp->info.max_sampling_frequency;
+		state->fifo_max_event_count =
+			state->resp->info.fifo_max_event_count;
 	}
 	return 0;
 }
@@ -192,6 +198,33 @@ static ssize_t cros_ec_sensors_loc(struct iio_dev *indio_dev,
 	return sprintf(buf, "%s\n", cros_ec_loc[st->loc]);
 }
 
+static ssize_t cros_ec_sensors_min_sampling_freq(struct iio_dev *indio_dev,
+		uintptr_t private, const struct iio_chan_spec *chan,
+		char *buf)
+{
+	struct cros_ec_sensors_core_state *st = iio_priv(indio_dev);
+
+	return sprintf(buf, "%d\n", st->min_sampl_freq);
+}
+
+static ssize_t cros_ec_sensors_max_sampling_freq(struct iio_dev *indio_dev,
+		uintptr_t private, const struct iio_chan_spec *chan,
+		char *buf)
+{
+	struct cros_ec_sensors_core_state *st = iio_priv(indio_dev);
+
+	return sprintf(buf, "%d\n", st->max_sampl_freq);
+}
+
+static ssize_t cros_ec_sensors_event_fifo_size(struct iio_dev *indio_dev,
+		uintptr_t private, const struct iio_chan_spec *chan,
+		char *buf)
+{
+	struct cros_ec_sensors_core_state *st = iio_priv(indio_dev);
+
+	return sprintf(buf, "%d\n", st->fifo_max_event_count);
+}
+
 const struct iio_chan_spec_ext_info cros_ec_sensors_ext_info[] = {
 #if IS_ENABLED(CONFIG_IIO_CROS_EC_SENSORS_RING)
 	{
@@ -214,6 +247,21 @@ const struct iio_chan_spec_ext_info cros_ec_sensors_ext_info[] = {
 		.name = "location",
 		.shared = IIO_SHARED_BY_ALL,
 		.read = cros_ec_sensors_loc
+	},
+	{
+		.name = "min_sampling_freq",
+		.shared = IIO_SHARED_BY_ALL,
+		.read = cros_ec_sensors_min_sampling_freq
+	},
+	{
+		.name = "max_sampling_freq",
+		.shared = IIO_SHARED_BY_ALL,
+		.read = cros_ec_sensors_max_sampling_freq
+	},
+	{
+		.name = "max_events",
+		.shared = IIO_SHARED_BY_ALL,
+		.read = cros_ec_sensors_event_fifo_size
 	},
 	{ },
 };
