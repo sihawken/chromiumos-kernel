@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a5ef3929_ba5fc973",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1111002
+      },
+      "writtenOn": "2017-04-17T19:17:26Z",
+      "side": 1,
+      "message": "This is a bit too generic, not telling you if the feature still works or not. \nPerhaps something like this would be useful:\n\n\"TEST\u003decho freeze \u003e /sys/power/state; wake the system and check for:\n  cat /sys/kernel/debug/pmc_core/slp_s0_residency_usec\nTEST\u003dAbove sysfs will provide the S0ix count which will be incremented\n  everytime platform enters S0ix.\"",
+      "range": {
+        "startLine": 33,
+        "startChar": 5,
+        "endLine": 34,
+        "endChar": 21
+      },
+      "revId": "74c0788318b007f7c2951d889cb7851489b7e81d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
