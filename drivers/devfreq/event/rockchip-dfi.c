@@ -103,6 +103,7 @@ struct rockchip_dfi {
 	struct clk *clk;
 	unsigned int top;
 	unsigned int floor;
+	unsigned long last_updated_jiffy;
 	bool enabled;
 };
 
@@ -284,11 +285,19 @@ static irqreturn_t ddrmon_thread_isr(int irq, void *data)
 	struct rockchip_dfi *info = data;
 	struct rk3399_dmcfreq *dmcfreq = dev_get_drvdata(&info->edev->dev);
 	struct devfreq *devfreq = dmcfreq->devfreq;
+	unsigned long intended;
+
+	/* Avoid busy retrying update_devfreq */
+	intended = info->last_updated_jiffy + msecs_to_jiffies(10);
+        if (time_before(jiffies, intended))
+		return IRQ_HANDLED;
 
 	mutex_lock(&devfreq->lock);
 	if (info->enabled)
 		update_devfreq(devfreq);
 	mutex_unlock(&devfreq->lock);
+
+	info->last_updated_jiffy = jiffies;
 
 	return IRQ_HANDLED;
 }
