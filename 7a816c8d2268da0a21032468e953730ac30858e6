@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e052fb58_6f245ecb",
+        "filename": "drivers/devfreq/event/rockchip-dfi.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 295,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2017-04-18T04:38:05Z",
+      "side": 1,
+      "message": "Not that I know anything about this code, but a 10-millisecond hot loop in an interrupt handler seems odd.",
+      "revId": "7a816c8d2268da0a21032468e953730ac30858e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
