@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7ffdf794_06ebd803",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2017-04-18T18:21:22Z",
+      "side": 1,
+      "message": "I\u0027m slightly worried about the unbounded nature of this.  If we get a failure we\u0027ll keep retrying every 10 ms forever.  Is that really what we want?",
+      "range": {
+        "startLine": 12,
+        "startChar": 0,
+        "endLine": 13,
+        "endChar": 9
+      },
+      "revId": "a80fd74e3aee9154bca2e5338b402adcf569e586",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "827bf130_68316cd1",
+        "filename": "drivers/devfreq/event/rockchip-dfi.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 296,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2017-04-18T18:21:22Z",
+      "side": 1,
+      "message": "Compiler really didn\u0027t tell you about an uninitialized variable here?  \"ret\" will be uninitted if !info-\u003eenabled.",
+      "range": {
+        "startLine": 296,
+        "startChar": 5,
+        "endLine": 296,
+        "endChar": 12
+      },
+      "revId": "a80fd74e3aee9154bca2e5338b402adcf569e586",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
