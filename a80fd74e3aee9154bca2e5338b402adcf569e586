@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "baaf841f_304d1157",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1114236
+      },
+      "writtenOn": "2017-04-19T01:57:31Z",
+      "side": 1,
+      "message": "the update_devfreq would cause pm_domain operation blocked, so we need to avoid busy triggering it without any interval.\n\nin the original case, the retry will success once dp\u0027s pm_domain operation get the chance to run.",
+      "parentUuid": "7ffdf794_06ebd803",
+      "range": {
+        "startLine": 12,
+        "startChar": 0,
+        "endLine": 13,
+        "endChar": 9
+      },
+      "revId": "a80fd74e3aee9154bca2e5338b402adcf569e586",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "827bf130_68316cd1",
         "filename": "drivers/devfreq/event/rockchip-dfi.c",
         "patchSetId": 2
@@ -45,6 +69,30 @@
       "revId": "a80fd74e3aee9154bca2e5338b402adcf569e586",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a7591573_a1110a6a",
+        "filename": "drivers/devfreq/event/rockchip-dfi.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 296,
+      "author": {
+        "id": 1114236
+      },
+      "writtenOn": "2017-04-19T01:57:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "827bf130_68316cd1",
+      "range": {
+        "startLine": 296,
+        "startChar": 5,
+        "endLine": 296,
+        "endChar": 12
+      },
+      "revId": "a80fd74e3aee9154bca2e5338b402adcf569e586",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
