@@ -97,11 +97,11 @@ static inline void decode_ctrl_reg(u32 reg,
 
 /* Accessor macros for the debug registers. */
 #define AARCH64_DBG_READ(N, REG, VAL) do {\
-	asm volatile("mrs %0, dbg" REG #N "_el1" : "=r" (VAL));\
+	asm volatile("mrs %x0, dbg" REG #N "_el1" : "=r" (VAL));\
 } while (0)
 
 #define AARCH64_DBG_WRITE(N, REG, VAL) do {\
-	asm volatile("msr dbg" REG #N "_el1, %0" :: "r" (VAL));\
+	asm volatile("msr dbg" REG #N "_el1, %x0" :: "r" (VAL));\
 } while (0)
 
 struct task_struct;

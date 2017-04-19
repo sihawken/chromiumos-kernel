@@ -68,7 +68,7 @@ static u32 get_ccsidr(u32 csselr)
 	asm volatile("msr csselr_el1, %x0" : : "r" (csselr));
 	isb();
 	/* Read result out of CCSIDR */
-	asm volatile("mrs %0, ccsidr_el1" : "=r" (ccsidr));
+	asm volatile("mrs %x0, ccsidr_el1" : "=r" (ccsidr));
 	local_irq_enable();
 
 	return ccsidr;
@@ -161,7 +161,7 @@ static bool trap_dbgauthstatus_el1(struct kvm_vcpu *vcpu,
 		return ignore_write(vcpu, p);
 	} else {
 		u32 val;
-		asm volatile("mrs %0, dbgauthstatus_el1" : "=r" (val));
+		asm volatile("mrs %x0, dbgauthstatus_el1" : "=r" (val));
 		p->regval = val;
 		return true;
 	}
@@ -417,7 +417,7 @@ static void reset_amair_el1(struct kvm_vcpu *vcpu, const struct sys_reg_desc *r)
 {
 	u64 amair;
 
-	asm volatile("mrs %0, amair_el1\n" : "=r" (amair));
+	asm volatile("mrs %x0, amair_el1\n" : "=r" (amair));
 	vcpu_sys_reg(vcpu, AMAIR_EL1) = amair;
 }
 
@@ -1317,7 +1317,7 @@ static const struct sys_reg_desc *index_to_sys_reg_desc(struct kvm_vcpu *vcpu,
 	{								\
 		u64 val;						\
 									\
-		asm volatile("mrs %0, " __stringify(reg) "\n"		\
+		asm volatile("mrs %x0, " __stringify(reg) "\n"		\
 			     : "=r" (val));				\
 		((struct sys_reg_desc *)r)->val = val;			\
 	}
