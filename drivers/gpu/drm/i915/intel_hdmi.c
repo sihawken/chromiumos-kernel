@@ -1117,7 +1117,7 @@ static void intel_disable_hdmi(struct intel_encoder *encoder)
 		 * doing the workaround. Sweep them under the rug.
 		 */
 		intel_set_cpu_fifo_underrun_reporting(dev_priv, PIPE_A, false);
-		intel_set_pch_fifo_underrun_reporting(dev_priv, PIPE_A, false);
+		intel_set_pch_fifo_underrun_reporting(dev_priv, TRANSCODER_A, false);
 
 		temp &= ~SDVO_PIPE_B_SELECT;
 		temp |= SDVO_ENABLE;
@@ -1136,7 +1136,7 @@ static void intel_disable_hdmi(struct intel_encoder *encoder)
 
 		intel_wait_for_vblank_if_active(dev_priv->dev, PIPE_A);
 		intel_set_cpu_fifo_underrun_reporting(dev_priv, PIPE_A, true);
-		intel_set_pch_fifo_underrun_reporting(dev_priv, PIPE_A, true);
+		intel_set_pch_fifo_underrun_reporting(dev_priv, TRANSCODER_A, true);
 	}
 
 	intel_hdmi->set_infoframes(&encoder->base, false, NULL);
