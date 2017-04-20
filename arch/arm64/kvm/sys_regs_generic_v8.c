@@ -45,7 +45,7 @@ static void reset_actlr(struct kvm_vcpu *vcpu, const struct sys_reg_desc *r)
 {
 	u64 actlr;
 
-	asm volatile("mrs %x0, actlr_el1\n" : "=r" (actlr));
+	asm volatile("mrs %0, actlr_el1\n" : "=r" (actlr));
 	vcpu_sys_reg(vcpu, ACTLR_EL1) = actlr;
 }
 

@@ -26,7 +26,7 @@ static inline u32 __dcc_getstatus(void)
 {
 	u32 ret;
 
-	asm volatile("mrs %x0, mdccsr_el0" : "=r" (ret));
+	asm volatile("mrs %0, mdccsr_el0" : "=r" (ret));
 
 	return ret;
 }
@@ -35,7 +35,7 @@ static inline char __dcc_getchar(void)
 {
 	char c;
 
-	asm volatile("mrs %x0, dbgdtrrx_el0" : "=r" (c));
+	asm volatile("mrs %0, dbgdtrrx_el0" : "=r" (c));
 	isb();
 
 	return c;
@@ -47,7 +47,7 @@ static inline void __dcc_putchar(char c)
 	 * The typecast is to make absolutely certain that 'c' is
 	 * zero-extended.
 	 */
-	asm volatile("msr dbgdtrtx_el0, %x0"
+	asm volatile("msr dbgdtrtx_el0, %0"
 			: : "r" ((unsigned long)(unsigned char)c));
 	isb();
 }
