@@ -141,10 +141,12 @@ static int cr50_spi_flow_control(struct cr50_spi_phy *phy)
 	struct spi_message m;
 	int ret;
 	struct spi_transfer spi_xfer = {
+		.tx_buf = phy->tx_buf,
 		.rx_buf = phy->rx_buf,
 		.len = 1,
 		.cs_change = 1,
 	};
+	phy->tx_buf[0] = 0;
 
 	do {
 		spi_message_init(&m);
@@ -195,9 +197,11 @@ static int cr50_spi_xfer_bytes(struct tpm_tis_data *data, u32 addr,
 	if (ret < 0)
 		goto exit;
 
-	ret = cr50_spi_flow_control(phy);
-	if (ret < 0)
-		goto exit;
+	if ((phy->rx_buf[3] & 0x01) == 0) {
+		ret = cr50_spi_flow_control(phy);
+		if (ret < 0)
+			goto exit;
+	}
 
 	spi_xfer.cs_change = 0;
 	spi_xfer.len = len;
