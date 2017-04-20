@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "56f2edae_33afb617",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1112825
+      },
+      "writtenOn": "2017-04-20T23:45:05Z",
+      "side": 1,
+      "message": "I think this should be BACKPORT",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 8
+      },
+      "revId": "58d2cc2d914feacfe6b5ed98611035dacc3a33b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8c278d0f_892b9e11",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1112825
+      },
+      "writtenOn": "2017-04-20T23:45:05Z",
+      "side": 1,
+      "message": "Please add BUG\u003dchromium:702741",
+      "revId": "58d2cc2d914feacfe6b5ed98611035dacc3a33b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
