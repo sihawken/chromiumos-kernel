@@ -26,12 +26,56 @@
 
 /* CBMEM firmware console log descriptor. */
 struct cbmem_cons {
-	u32 buffer_size;
-	u32 buffer_cursor;
-	u8  buffer_body[0];
+	u32 size;
+	u32 cursor;
+	u8  body[0];
 } __packed;
 
+#define CURSOR_MASK ((1 << 28) - 1)
+#define OVERFLOW (1 << 31)
+
 static struct cbmem_cons __iomem *cbmem_console;
+
+/*
+ * The cbmem_console structure is read again on every access because it may
+ * change at any time if runtime firmware logs new messages. This may rarely
+ * lead to race conditions where the firmware overwrites the beginning of the
+ * ring buffer with more lines after we have already read |cursor|. It should be
+ * rare and harmless enough that we don't spend extra effort working around it.
+ */
+static ssize_t memconsole_coreboot_read(char *buf, loff_t pos, size_t count)
+{
+	u32 cursor = cbmem_console->cursor & CURSOR_MASK;
+	u32 flags = cbmem_console->cursor & ~CURSOR_MASK;
+	u32 size = cbmem_console->size;
+
+	if (!(flags & OVERFLOW) && cursor < size)
+		size = cursor;
+
+	if (pos < 0)
+		return -EINVAL;
+	if (pos >= size)
+		return 0;
+	count = min_t(size_t, count, size - pos);
+
+	if (flags & OVERFLOW) {
+		size_t done = 0;
+		if (cursor > size)	/* Shouldn't really happen, but... */
+			cursor = 0;
+		if (size - cursor > pos) {
+			done = min_t(size_t, size - (cursor + pos), count);
+			memcpy(buf, cbmem_console->body + (cursor + pos), done);
+			count -= done;
+			pos += done;
+		}
+		pos -= size - cursor;
+		memcpy(buf + done, cbmem_console->body + pos, count);
+		return done + count;
+	} else {
+		memcpy(buf, cbmem_console->body + pos, count);
+		return count;
+	}
+}
 
 static int memconsole_coreboot_init(phys_addr_t physaddr)
 {
@@ -43,16 +87,14 @@ static int memconsole_coreboot_init(phys_addr_t physaddr)
 		return -ENOMEM;
 
 	cbmem_console = memremap(physaddr,
-				 tmp_cbmc->buffer_size + sizeof(*cbmem_console),
+				 tmp_cbmc->size + sizeof(*cbmem_console),
 				 MEMREMAP_WB);
 	memunmap(tmp_cbmc);
 
 	if (!cbmem_console)
 		return -ENOMEM;
 
-	memconsole_setup(cbmem_console->buffer_body,
-		min(cbmem_console->buffer_cursor, cbmem_console->buffer_size));
-
+	memconsole_setup(memconsole_coreboot_read);
 	return 0;
 }
 
