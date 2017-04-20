@@ -96,9 +96,6 @@ retry:
 			return 0;
 
 		if (have_drawable_releases && sc > 300) {
-			FENCE_WARN(fence, "failed to wait on release %d "
-					  "after spincount %d\n",
-					  fence->context & ~0xf0000000, sc);
 			goto signaled;
 		}
 		goto retry;
