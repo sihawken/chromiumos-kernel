@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "f54a1ace_ed5b5c1a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1002133
+      },
+      "writtenOn": "2017-04-21T22:49:59Z",
+      "side": 1,
+      "message": "Done (although I may want to submit it upstream right away after I get a +2 here)",
+      "parentUuid": "68226d59_c02c5ae8",
+      "revId": "613d351de7b942f7fb6d4dce589ff3e40cdb081c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "806224c9_6a81b89b",
         "filename": "drivers/firmware/google/memconsole.c",
         "patchSetId": 2
@@ -30,6 +48,24 @@
       "writtenOn": "2017-04-21T21:09:01Z",
       "side": 1,
       "message": "You only create sysfs files if memconsole successfully initialized, so having this pointer being NULL seems very wrong, if impossible. I\u0027d say either remove the check ot replace with:\n\nif (WARN_ON_ONCE(!memconsole_read_func))\n    return -ENODEV;",
+      "revId": "613d351de7b942f7fb6d4dce589ff3e40cdb081c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fa31fbbd_bafb4e25",
+        "filename": "drivers/firmware/google/memconsole.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1002133
+      },
+      "writtenOn": "2017-04-21T22:49:59Z",
+      "side": 1,
+      "message": "Added the WARN_ON_ONCE(). Also changed to EIO since that seems to be more common in sysfs for \"read function not implemented\".",
+      "parentUuid": "806224c9_6a81b89b",
       "revId": "613d351de7b942f7fb6d4dce589ff3e40cdb081c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "cc2174a9_c0a6b62e",
+        "filename": "drivers/firmware/google/memconsole.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1002133
+      },
+      "writtenOn": "2017-04-21T22:49:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a806558b_289aa42a",
+      "revId": "613d351de7b942f7fb6d4dce589ff3e40cdb081c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "6b762635_5a8dbb4d",
         "filename": "drivers/firmware/google/memconsole.c",
         "patchSetId": 2
@@ -64,6 +118,24 @@
       "writtenOn": "2017-04-21T21:09:01Z",
       "side": 1,
       "message": "Why is this a binary file if we \"escaping\" nonprintable characters. Maybe convert to standard attribute and print as %pE to generate properly escaped string?",
+      "revId": "613d351de7b942f7fb6d4dce589ff3e40cdb081c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e7f537f7_43bf0f19",
+        "filename": "drivers/firmware/google/memconsole.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1002133
+      },
+      "writtenOn": "2017-04-21T22:49:59Z",
+      "side": 1,
+      "message": "Sorry, I\u0027m not very familiar with sysfs details... I just kept this as it was. But from looking at it, it seems that normal sysfs attributes are something very different, right? It seems that they always allocate a 4K page that they expect you to fill on show(), and don\u0027t have the whole \"buffer, position, count\" scheme of a normal file read. These firmware logs can be way larger than a page (128K by default right now, but that\u0027s under firmware control) so it seems that binary file would still be the right facility for this?",
+      "parentUuid": "6b762635_5a8dbb4d",
       "revId": "613d351de7b942f7fb6d4dce589ff3e40cdb081c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
