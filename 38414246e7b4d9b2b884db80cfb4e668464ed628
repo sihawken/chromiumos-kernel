@@ -118,6 +118,30 @@
       "revId": "38414246e7b4d9b2b884db80cfb4e668464ed628",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "76c351a5_21388159",
+        "filename": "drivers/devfreq/event/rockchip-dfi.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 295,
+      "author": {
+        "id": 1114236
+      },
+      "writtenOn": "2017-04-21T09:08:02Z",
+      "side": 1,
+      "message": "hmm... i think the first part would be more like:\n\n                     \u003cirq kthread\u003e\n\nirq handle(a)\n                     irq_thread_fn\n                     call update_devfreq\nirq handle(b)\n...\nirq handle(n)\n                     update_devfreq failed after 300ms timeout\n                     mask irq\nno more irq handle\n                     irq_thread_fn(for irq handle(a)~(n))\n                     call update_devfreq\n                     update_devfreq failed after 300ms timeout\n                     mask irq\n\nbut that should work too.\n\n\nand maybe we can some timestamps check in this irq_thread_fn, record the update_devfreq\u0027s end time, and return further irq_thread_fn when it been called too close to the recorded one?",
+      "parentUuid": "038bfa01_53feb6b4",
+      "range": {
+        "startLine": 293,
+        "startChar": 0,
+        "endLine": 295,
+        "endChar": 14
+      },
+      "revId": "38414246e7b4d9b2b884db80cfb4e668464ed628",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
