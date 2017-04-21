@@ -714,6 +714,7 @@ KBUILD_CFLAGS += $(call cc-disable-warning, duplicate-decl-specifier)
 KBUILD_CFLAGS += $(call cc-disable-warning, unused-function)
 KBUILD_CFLAGS += $(call cc-disable-warning, constant-conversion)
 KBUILD_CFLAGS += $(call cc-disable-warning, gcc-compat)
+KBUILD_CFLAGS += $(call cc-disable-warning, asm-operand-widths)
 # Quiet clang warning: comparison of unsigned expression < 0 is always false
 KBUILD_CFLAGS += $(call cc-disable-warning, tautological-compare)
 # CLANG uses a _MergedGlobals as optimization, but this breaks modpost, as the
