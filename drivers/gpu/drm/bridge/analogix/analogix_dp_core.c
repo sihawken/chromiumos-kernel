@@ -1292,7 +1292,9 @@ static int analogix_dp_set_bridge(struct analogix_dp_device *dp)
 {
 	int ret;
 
+	printk("%s, %d\n", __func__, __LINE__);
 	pm_runtime_get_sync(dp->dev);
+	printk("%s, %d\n", __func__, __LINE__);
 
 	ret = clk_prepare_enable(dp->clock);
 	if (ret < 0) {
@@ -1310,6 +1312,7 @@ static int analogix_dp_set_bridge(struct analogix_dp_device *dp)
 	ret = analogix_dp_init_dp(dp);
 	if (ret)
 		goto out_dp_init;
+	printk("%s, %d\n", __func__, __LINE__);
 
 	/* According to DP spec v1.3 chap 3.5.1.2 Link Training,
 	 * We should first make sure the HPD signal is asserted high by device
@@ -1330,6 +1333,7 @@ static int analogix_dp_set_bridge(struct analogix_dp_device *dp)
 		dp->plat_data->power_on_end(dp->plat_data);
 
 	enable_irq(dp->irq);
+	printk("%s, %d\n", __func__, __LINE__);
 	return 0;
 
 out_dp_init:

@@ -253,7 +253,9 @@ static int rockchip_pd_power(struct rockchip_pm_domain *pd, bool power_on)
 {
 	int i;
 
+	printk("lock %s\n", pd->genpd.name);
 	mutex_lock(&pd->pmu->mutex);
+	printk("%s locked\n", pd->genpd.name);
 
 	if (rockchip_pmu_domain_is_on(pd) != power_on) {
 		for (i = 0; i < pd->num_clks; i++)
@@ -491,7 +493,9 @@ static void rockchip_pm_remove_one_domain(struct rockchip_pm_domain *pd)
 	}
 
 	/* protect the zeroing of pm->num_clks */
+	printk("lock %s\n", pd->genpd.name);
 	mutex_lock(&pd->pmu->mutex);
+	printk("%s locked\n", pd->genpd.name);
 	pd->num_clks = 0;
 	mutex_unlock(&pd->pmu->mutex);
 
@@ -587,6 +591,8 @@ static int dmc_notify(struct notifier_block *nb, unsigned long event,
 		mutex_lock(&dmc_pmu->mutex);
 	else if (event == DEVFREQ_POSTCHANGE)
 		mutex_unlock(&dmc_pmu->mutex);
+	printk("%s: %s\n", __func__,
+		event == DEVFREQ_PRECHANGE? "locked" : "unlocked");
 
 	return NOTIFY_OK;
 }

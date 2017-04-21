@@ -121,11 +121,13 @@ static int cdn_dp_clk_enable(struct cdn_dp_device *dp)
 		goto err_core_clk;
 	}
 
+	printk("%s, %d\n", __func__, __LINE__);
 	ret = pm_runtime_get_sync(dp->dev);
 	if (ret < 0) {
 		DRM_DEV_ERROR(dp->dev, "cannot get pm runtime %d\n", ret);
 		goto err_pm_runtime_get;
 	}
+	printk("%s, %d\n", __func__, __LINE__);
 
 	reset_control_assert(dp->core_rst);
 	reset_control_assert(dp->dptx_rst);
@@ -631,6 +633,7 @@ static int cdn_dp_enable(struct cdn_dp_device *dp)
 	int ret, i, lanes;
 	struct cdn_dp_port *port;
 
+	printk("%s, %d\n", __func__, __LINE__);
 	port = cdn_dp_connected_port(dp);
 	if (!port) {
 		DRM_DEV_ERROR(dp->dev,
@@ -651,6 +654,7 @@ static int cdn_dp_enable(struct cdn_dp_device *dp)
 		goto err_clk_disable;
 	}
 
+	printk("%s, %d\n", __func__, __LINE__);
 	/* only enable the port that connected with downstream device */
 	for (i = port->id; i < dp->ports; i++) {
 		port = dp->port[i];
