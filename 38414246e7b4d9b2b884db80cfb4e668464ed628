@@ -94,6 +94,30 @@
       "revId": "38414246e7b4d9b2b884db80cfb4e668464ed628",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "038bfa01_53feb6b4",
+        "filename": "drivers/devfreq/event/rockchip-dfi.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 295,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-04-21T08:35:12Z",
+      "side": 1,
+      "message": "I still don\u0027t understand. What I\u0027m suggesting is something like this:\n\n- got irq\n- irq thread fn\n- update_devfreq(failed after 300ms timeout)\n- mask irq\n- nothing happening anymore\n\nSome timer later\n\n- update_devfreq(succeeded)\n- unmask irq",
+      "parentUuid": "428a7d3e_b2f07d9c",
+      "range": {
+        "startLine": 293,
+        "startChar": 0,
+        "endLine": 295,
+        "endChar": 14
+      },
+      "revId": "38414246e7b4d9b2b884db80cfb4e668464ed628",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
