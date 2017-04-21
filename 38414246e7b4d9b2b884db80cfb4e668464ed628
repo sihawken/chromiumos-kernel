@@ -22,6 +22,30 @@
       "revId": "38414246e7b4d9b2b884db80cfb4e668464ed628",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "059313fb_b49917bf",
+        "filename": "drivers/devfreq/event/rockchip-dfi.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 295,
+      "author": {
+        "id": 1114236
+      },
+      "writtenOn": "2017-04-21T06:16:24Z",
+      "side": 1,
+      "message": "Hi tomasz, actually the irq is already triggered here in this case.\n\nthe irq\u0027s interval is about 50ms(i think), and update_devfreq would take 300ms in the timeout case",
+      "parentUuid": "0b6dde20_562ebbb1",
+      "range": {
+        "startLine": 293,
+        "startChar": 0,
+        "endLine": 295,
+        "endChar": 14
+      },
+      "revId": "38414246e7b4d9b2b884db80cfb4e668464ed628",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
