@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0b6dde20_562ebbb1",
+        "filename": "drivers/devfreq/event/rockchip-dfi.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 295,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-04-21T05:57:23Z",
+      "side": 1,
+      "message": "Couldn\u0027t we mask the interrupt here (on hardware level, not disable_irq()) and then unmask it whenever it\u0027s applicable?",
+      "range": {
+        "startLine": 293,
+        "startChar": 0,
+        "endLine": 295,
+        "endChar": 14
+      },
+      "revId": "38414246e7b4d9b2b884db80cfb4e668464ed628",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
