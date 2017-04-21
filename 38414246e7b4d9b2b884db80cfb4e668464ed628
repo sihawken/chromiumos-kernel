@@ -70,6 +70,30 @@
       "revId": "38414246e7b4d9b2b884db80cfb4e668464ed628",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "428a7d3e_b2f07d9c",
+        "filename": "drivers/devfreq/event/rockchip-dfi.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 295,
+      "author": {
+        "id": 1114236
+      },
+      "writtenOn": "2017-04-21T08:19:27Z",
+      "side": 1,
+      "message": "Hi tomasz,\nthe thing is update_devfreq would block pm_domains(by locking the mutex).\nso it would be much more like:\ngot irq\nirq thread fn\nupdate_devfreq(failed after 300ms timeout)\ngot irq\nirq thread fn\nupdate_devfreq(failed after 300ms timeout)\n...\n\nso if every irq triggered right after(or during) previous update_devfreq, the busy update_devfreq might block pm_domains for a long time.",
+      "parentUuid": "1e5e386f_31f2cb27",
+      "range": {
+        "startLine": 293,
+        "startChar": 0,
+        "endLine": 295,
+        "endChar": 14
+      },
+      "revId": "38414246e7b4d9b2b884db80cfb4e668464ed628",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
