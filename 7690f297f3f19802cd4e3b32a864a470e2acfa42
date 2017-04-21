@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "671c56b4_726a3fc0",
+        "filename": "drivers/iio/accel/cros_ec_accel_legacy.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2017-04-21T04:52:45Z",
+      "side": 1,
+      "message": "Removed.",
+      "parentUuid": "57695f4e_db367aa0",
+      "revId": "7690f297f3f19802cd4e3b32a864a470e2acfa42",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3665c2e8_1e526d9e",
         "filename": "drivers/iio/accel/cros_ec_accel_legacy.c",
         "patchSetId": 1
@@ -30,6 +48,24 @@
       "writtenOn": "2017-04-21T01:44:59Z",
       "side": 1,
       "message": "Last initializer should have comma as well.",
+      "revId": "7690f297f3f19802cd4e3b32a864a470e2acfa42",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "03e69ca0_76621151",
+        "filename": "drivers/iio/accel/cros_ec_accel_legacy.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2017-04-21T04:52:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3665c2e8_1e526d9e",
       "revId": "7690f297f3f19802cd4e3b32a864a470e2acfa42",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "7962ea28_7ab436da",
+        "filename": "drivers/iio/accel/cros_ec_accel_legacy.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2017-04-21T04:52:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "02399d25_88139da8",
+      "revId": "7690f297f3f19802cd4e3b32a864a470e2acfa42",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "18dde928_6812ba11",
         "filename": "drivers/iio/accel/cros_ec_accel_legacy.c",
         "patchSetId": 1
@@ -64,6 +118,24 @@
       "writtenOn": "2017-04-21T01:44:59Z",
       "side": 1,
       "message": "Add a tab here - it is not a new argument but continuation of expression.",
+      "revId": "7690f297f3f19802cd4e3b32a864a470e2acfa42",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6958d2c0_d4e9c1ad",
+        "filename": "drivers/iio/accel/cros_ec_accel_legacy.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2017-04-21T04:52:45Z",
+      "side": 1,
+      "message": "Done, hard to fit in 80 columns while still be readable.",
+      "parentUuid": "18dde928_6812ba11",
       "revId": "7690f297f3f19802cd4e3b32a864a470e2acfa42",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -87,6 +159,24 @@
     },
     {
       "key": {
+        "uuid": "2b160a51_af24f9c7",
+        "filename": "drivers/iio/accel/cros_ec_accel_legacy.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 252,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2017-04-21T04:52:45Z",
+      "side": 1,
+      "message": "given the switch is small, remove the break and put return instead.",
+      "parentUuid": "54b00cc9_9f0aa78a",
+      "revId": "7690f297f3f19802cd4e3b32a864a470e2acfa42",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0c889482_1e1b6365",
         "filename": "drivers/iio/accel/cros_ec_accel_legacy.c",
         "patchSetId": 1
@@ -98,6 +188,24 @@
       "writtenOn": "2017-04-21T01:44:59Z",
       "side": 1,
       "message": "data is already s16, why do you need to cast?\n\nShould you even assign it if read fails?",
+      "revId": "7690f297f3f19802cd4e3b32a864a470e2acfa42",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "cb6a6f2b_43be285e",
+        "filename": "drivers/iio/accel/cros_ec_accel_legacy.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 253,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2017-04-21T04:52:45Z",
+      "side": 1,
+      "message": "there was a mix of u16/s16 in the code before I cleaned up.\nNot assigned anymore.",
+      "parentUuid": "0c889482_1e1b6365",
       "revId": "7690f297f3f19802cd4e3b32a864a470e2acfa42",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -121,6 +229,24 @@
     },
     {
       "key": {
+        "uuid": "4e7d234c_9e1c6f48",
+        "filename": "drivers/iio/accel/cros_ec_accel_legacy.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 376,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2017-04-21T04:52:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "79bbb93f_ee20bff8",
+      "revId": "7690f297f3f19802cd4e3b32a864a470e2acfa42",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e2f02ba0_01721a97",
         "filename": "drivers/platform/chrome/cros_ec_dev.c",
         "patchSetId": 1
@@ -132,6 +258,24 @@
       "writtenOn": "2017-04-21T01:44:59Z",
       "side": 1,
       "message": "Nit: \"} else {\"",
+      "revId": "7690f297f3f19802cd4e3b32a864a470e2acfa42",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "98ad9ca4_cb585e92",
+        "filename": "drivers/platform/chrome/cros_ec_dev.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 550,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2017-04-21T04:52:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e2f02ba0_01721a97",
       "revId": "7690f297f3f19802cd4e3b32a864a470e2acfa42",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
