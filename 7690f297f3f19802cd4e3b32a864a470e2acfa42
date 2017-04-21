@@ -1,0 +1,140 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "57695f4e_db367aa0",
+        "filename": "drivers/iio/accel/cros_ec_accel_legacy.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2017-04-21T01:44:59Z",
+      "side": 1,
+      "message": "I generally dislike putting file names in comments as they tend to get stale.",
+      "revId": "7690f297f3f19802cd4e3b32a864a470e2acfa42",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3665c2e8_1e526d9e",
+        "filename": "drivers/iio/accel/cros_ec_accel_legacy.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2017-04-21T01:44:59Z",
+      "side": 1,
+      "message": "Last initializer should have comma as well.",
+      "revId": "7690f297f3f19802cd4e3b32a864a470e2acfa42",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "02399d25_88139da8",
+        "filename": "drivers/iio/accel/cros_ec_accel_legacy.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2017-04-21T01:44:59Z",
+      "side": 1,
+      "message": "But not here, as we will never add another element past empty guard.",
+      "revId": "7690f297f3f19802cd4e3b32a864a470e2acfa42",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "18dde928_6812ba11",
+        "filename": "drivers/iio/accel/cros_ec_accel_legacy.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2017-04-21T01:44:59Z",
+      "side": 1,
+      "message": "Add a tab here - it is not a new argument but continuation of expression.",
+      "revId": "7690f297f3f19802cd4e3b32a864a470e2acfa42",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "54b00cc9_9f0aa78a",
+        "filename": "drivers/iio/accel/cros_ec_accel_legacy.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 252,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2017-04-21T01:44:59Z",
+      "side": 1,
+      "message": "Why not return what read_ec_acceL_data() returned instead of clobbering with -EIO?",
+      "revId": "7690f297f3f19802cd4e3b32a864a470e2acfa42",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0c889482_1e1b6365",
+        "filename": "drivers/iio/accel/cros_ec_accel_legacy.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 253,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2017-04-21T01:44:59Z",
+      "side": 1,
+      "message": "data is already s16, why do you need to cast?\n\nShould you even assign it if read fails?",
+      "revId": "7690f297f3f19802cd4e3b32a864a470e2acfa42",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "79bbb93f_ee20bff8",
+        "filename": "drivers/iio/accel/cros_ec_accel_legacy.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 376,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2017-04-21T01:44:59Z",
+      "side": 1,
+      "message": "Add an empty line please.",
+      "revId": "7690f297f3f19802cd4e3b32a864a470e2acfa42",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e2f02ba0_01721a97",
+        "filename": "drivers/platform/chrome/cros_ec_dev.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 550,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2017-04-21T01:44:59Z",
+      "side": 1,
+      "message": "Nit: \"} else {\"",
+      "revId": "7690f297f3f19802cd4e3b32a864a470e2acfa42",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
