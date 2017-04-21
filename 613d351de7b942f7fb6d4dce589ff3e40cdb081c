@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "68226d59_c02c5ae8",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2017-04-21T21:09:01Z",
+      "side": 1,
+      "message": "CHROMIUM:",
+      "revId": "613d351de7b942f7fb6d4dce589ff3e40cdb081c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "806224c9_6a81b89b",
+        "filename": "drivers/firmware/google/memconsole.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2017-04-21T21:09:01Z",
+      "side": 1,
+      "message": "You only create sysfs files if memconsole successfully initialized, so having this pointer being NULL seems very wrong, if impossible. I\u0027d say either remove the check ot replace with:\n\nif (WARN_ON_ONCE(!memconsole_read_func))\n    return -ENODEV;",
+      "revId": "613d351de7b942f7fb6d4dce589ff3e40cdb081c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a806558b_289aa42a",
+        "filename": "drivers/firmware/google/memconsole.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2017-04-21T21:09:01Z",
+      "side": 1,
+      "message": "Empty line please.",
+      "revId": "613d351de7b942f7fb6d4dce589ff3e40cdb081c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6b762635_5a8dbb4d",
+        "filename": "drivers/firmware/google/memconsole.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2017-04-21T21:09:01Z",
+      "side": 1,
+      "message": "Why is this a binary file if we \"escaping\" nonprintable characters. Maybe convert to standard attribute and print as %pE to generate properly escaped string?",
+      "revId": "613d351de7b942f7fb6d4dce589ff3e40cdb081c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
