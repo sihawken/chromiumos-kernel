@@ -558,12 +558,6 @@
 	};
 };
 
-&dmc_opp_table {
-	opp03 {
-		opp-suspend;
-	};
-};
-
 /*
  * 1. Set some suspend operating points to avoid OVP in suspend
  *
@@ -650,7 +644,6 @@
 
 &display_subsystem {
 	status = "okay";
-	devfreq = <&dmc>;
 };
 
 &emmc_phy {
@@ -810,26 +803,6 @@ ap_i2c_audio: &i2c8 {
 
 &pwm3 {
 	status = "okay";
-};
-
-&dfi {
-	status = "okay";
-};
-
-&dmc {
-	status = "okay";
-	center-supply = <&ppvar_centerlogic>;
-	rockchip,odt_dis_freq = <666000000>;
-	rockchip,pd_idle_ns = <160>;
-	rockchip,sr_idle_ns = <10240>;
-	rockchip,sr_mc_gate_idle_ns = <40960>;
-	rockchip,srpd_lite_idle_ns = <61440>;
-	rockchip,standby_idle_ns = <81920>;
-	rockchip,pd_idle_dis_freq = <1000000000>;
-	rockchip,sr_idle_dis_freq = <1000000000>;
-	rockchip,sr_mc_gate_idle_dis_freq = <1000000000>;
-	rockchip,srpd_lite_idle_dis_freq = <0>;
-	rockchip,standby_idle_dis_freq = <928000000>;
 };
 
 &sdhci {
