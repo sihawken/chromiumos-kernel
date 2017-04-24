@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c42e038c_96bcd063",
+        "filename": "drivers/soc/rockchip/Makefile",
+        "patchSetId": 1
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2017-04-24T17:52:43Z",
+      "side": 1,
+      "message": "Also, normally this has a space after the comma.",
+      "range": {
+        "startLine": 5,
+        "startChar": 45,
+        "endLine": 5,
+        "endChar": 46
+      },
+      "revId": "51bfd63deb1afd8b260125697a51f762b03d81fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
