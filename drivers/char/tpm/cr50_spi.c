@@ -26,7 +26,7 @@
  * - needs up to CR50_WAKE_START_DELAY_MSEC to wake after sleep
  * - requires at least CR50_ACCESS_DELAY_MSEC between transactions
  */
-#define CR50_SLEEP_DELAY_MSEC			1000
+#define CR50_SLEEP_DELAY_MSEC			900
 #define CR50_WAKE_START_DELAY_MSEC		1
 #define CR50_ACCESS_DELAY_MSEC			2
 
