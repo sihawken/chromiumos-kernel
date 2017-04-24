@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f65ba0e4_b1dd6544",
+        "filename": "drivers/platform/chrome/cros_ec_sysfs.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 308,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2017-04-24T21:37:56Z",
+      "side": 1,
+      "message": "I would have been just as happy to make things consistent by eliminating this weird error behavior that returns a successful status code, throughout this file. But this is also fine for now I guess.",
+      "range": {
+        "startLine": 307,
+        "startChar": 0,
+        "endLine": 308,
+        "endChar": 18
+      },
+      "revId": "f297c16c8b6db20e21534b8d3a8357ebaf60362b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
