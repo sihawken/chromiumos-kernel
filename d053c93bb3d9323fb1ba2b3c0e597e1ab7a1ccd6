@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "cc80629e_91c85866",
+        "filename": "drivers/soc/rockchip/Makefile",
+        "patchSetId": 2
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2017-04-24T19:33:19Z",
+      "side": 1,
+      "message": "superfluous",
+      "range": {
+        "startLine": 5,
+        "startChar": 47,
+        "endLine": 5,
+        "endChar": 48
+      },
+      "revId": "d053c93bb3d9323fb1ba2b3c0e597e1ab7a1ccd6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
