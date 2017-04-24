@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "a3ca8eb5_764ac1e8",
+        "filename": "drivers/platform/chrome/cros_ec_dev.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 498,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2017-04-24T22:10:36Z",
+      "side": 1,
+      "message": "An error message, but the error itself is now ignored ?\nNot really sure I understand why this call had to be moved in the first place.",
+      "revId": "f297c16c8b6db20e21534b8d3a8357ebaf60362b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f65ba0e4_b1dd6544",
         "filename": "drivers/platform/chrome/cros_ec_sysfs.c",
         "patchSetId": 2
@@ -22,6 +39,40 @@
       "revId": "f297c16c8b6db20e21534b8d3a8357ebaf60362b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "70d2de25_3b15059b",
+        "filename": "drivers/platform/chrome/cros_ec_sysfs.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 375,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2017-04-24T22:10:36Z",
+      "side": 1,
+      "message": "else after return is unnecessary and discouraged.",
+      "revId": "f297c16c8b6db20e21534b8d3a8357ebaf60362b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "47acd263_8562346d",
+        "filename": "drivers/platform/chrome/cros_ec_sysfs.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 377,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2017-04-24T22:10:36Z",
+      "side": 1,
+      "message": "same here.",
+      "revId": "f297c16c8b6db20e21534b8d3a8357ebaf60362b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

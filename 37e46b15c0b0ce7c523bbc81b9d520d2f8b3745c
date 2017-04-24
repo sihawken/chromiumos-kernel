@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "bb2f59e7_d5ba71ff",
+        "filename": "drivers/platform/chrome/cros_ec_dev.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 388,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2017-04-24T22:10:36Z",
+      "side": 0,
+      "message": "Is that driver being dropped ?",
+      "revId": "37e46b15c0b0ce7c523bbc81b9d520d2f8b3745c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
