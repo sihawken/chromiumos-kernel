@@ -16,6 +16,24 @@
       "revId": "b08cba93c450789c951186d90c78a444731b28ea",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "787d383b_0888ad39",
+        "filename": "drivers/firmware/google/memconsole-coreboot.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1002133
+      },
+      "writtenOn": "2017-04-25T23:23:38Z",
+      "side": 1,
+      "message": "Well... I tried. I\u0027ll let you decide whether it\u0027s actually easier to understand that the old version. It looks simple but it really depends on the details of how memory_read_from_buffer() works (e.g. the source pointer I pass may actually point at an invalid address before the buffer, relying on the fact that pos will still get added to it inside memory_read_from_buffer()).",
+      "parentUuid": "e53a3e28_03c12fc1",
+      "revId": "b08cba93c450789c951186d90c78a444731b28ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
