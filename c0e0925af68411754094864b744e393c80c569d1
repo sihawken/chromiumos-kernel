@@ -54,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "c833306d_2b65db6e",
+        "filename": "include/linux/mfd/cros_ec_commands.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 214,
+      "author": {
+        "id": 1125984
+      },
+      "writtenOn": "2017-04-25T18:30:47Z",
+      "side": 1,
+      "message": "There is now a config option in the EC code base. CONFIG_HOSTCMD_SECTION_SORTED.\n\n    /*\n     * The host commands are sorted in the .rodata.hcmds section so use the binary\n     * search algorithm to match a command to its handler\n     */\n    #undef CONFIG_HOSTCMD_SECTION_SORTED\n\nThis was introduced by: https://chromium-review.googlesource.com/c/405528/. Making sure that all host commands are 4 hex digits and uppercase is now a requirement in order for that config option to work.",
+      "parentUuid": "87693b19_7ace1039",
+      "revId": "c0e0925af68411754094864b744e393c80c569d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0dadcf5b_8e3df045",
         "filename": "include/linux/mfd/cros_ec_commands.h",
         "patchSetId": 2
@@ -65,6 +83,30 @@
       "writtenOn": "2017-04-25T06:56:45Z",
       "side": 1,
       "message": "This defines hardware interface, and thus is immutable. Why would we provide different compile/Kconfig options.",
+      "range": {
+        "startLine": 387,
+        "startChar": 0,
+        "endLine": 440,
+        "endChar": 37
+      },
+      "revId": "c0e0925af68411754094864b744e393c80c569d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2190a8b0_13f06260",
+        "filename": "include/linux/mfd/cros_ec_commands.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 440,
+      "author": {
+        "id": 1125984
+      },
+      "writtenOn": "2017-04-25T18:30:47Z",
+      "side": 1,
+      "message": "rspangler@ knows more in detail, but the gist of it was the toolchain was generating inefficient code with the __packed attribute when accessing members of the structs.\n\nWhat do you mean by \"defines hardware interface\"?",
+      "parentUuid": "0dadcf5b_8e3df045",
       "range": {
         "startLine": 387,
         "startChar": 0,
