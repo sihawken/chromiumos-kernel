@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e53a3e28_03c12fc1",
+        "filename": "drivers/firmware/google/memconsole-coreboot.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1002124
+      },
+      "writtenOn": "2017-04-25T20:05:44Z",
+      "side": 1,
+      "message": "Maybe it\u0027s just me, but I think it might be easier to just have 2 entry array which has:\n\n{ logical offset, size, offset in buffer }\n\nWhen overflow you loop over both entries memcpy()\u0027ing and in the non-overflow you loop over both entries.\n\nInitial entries when overflow:\n0, size - cursor, cursor\nsize - cursor, cursor, 0\n\nAnd !overflow:\n0, cursor, 0\n\nThoughts? I feel like it\u0027s clearer, but maybe a few comments in the OVERFLOW path would help make things clearer.  You could also just use memory_read_from_buffer() for those cases as well.",
+      "revId": "b08cba93c450789c951186d90c78a444731b28ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
