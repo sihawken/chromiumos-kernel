@@ -139,6 +139,24 @@
       "revId": "613d351de7b942f7fb6d4dce589ff3e40cdb081c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f5332538_14552488",
+        "filename": "drivers/firmware/google/memconsole.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2017-04-25T23:51:42Z",
+      "side": 1,
+      "message": "Ah, I see. Yes, normal attributes are limited to 4K. If you could drop a comment to that effect that would be awesome.",
+      "parentUuid": "e7f537f7_43bf0f19",
+      "revId": "613d351de7b942f7fb6d4dce589ff3e40cdb081c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
