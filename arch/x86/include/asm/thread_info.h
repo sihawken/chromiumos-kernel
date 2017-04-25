@@ -54,7 +54,6 @@ struct thread_info {
 
 #ifdef CONFIG_ALT_SYSCALL
 # ifdef CONFIG_IA32_EMULATION
-extern ti_sys_call_ptr_t ia32_sys_call_table[];
 #  define INIT_THREAD_INFO_SYSCALL_COMPAT			\
 	.ia32_nr_syscalls	= IA32_NR_syscalls,		\
 	.ia32_sys_call_table	= ia32_sys_call_table,
