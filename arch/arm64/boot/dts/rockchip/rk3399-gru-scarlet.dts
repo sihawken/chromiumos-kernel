@@ -102,6 +102,18 @@
 		pwm-delay-us = <10000>;
 	};
 
+	pp1800_rcam: pp1800-rcam {
+		compatible = "regulator-fixed";
+		regulator-name = "pp1800_rcam";
+		pinctrl-names = "default";
+		pinctrl-0 = <&en_rcam_pwr>;
+		enable-active-high;
+		gpio = <&gpio4 4 GPIO_ACTIVE_HIGH>;
+		startup-delay-us = <200>; //TODO: check delay
+		vin-supply = <&pp1800>;
+		regulator-always-on; //TODO: for debug
+		regulator-boot-on;
+	};
 };
 
 ap_i2c_cam: &i2c2 {
@@ -114,6 +126,33 @@ ap_i2c_cam: &i2c2 {
 	i2c-scl-rising-time-ns = <300>;
 
 	// TODO: add MIPI camera node
+};
+
+&i2c7 {
+	status = "okay";
+	clock-frequency = <100000>;
+
+	/* These are relatively safe rise/fall times; TODO: measure */
+	i2c-scl-falling-time-ns = <50>;
+	i2c-scl-rising-time-ns = <300>;
+
+	camera: ov5695@36 {
+		compatible = "ov5695";
+		reg = <0x36>;
+		clocks = <&cru SCLK_TESTCLKOUT1>;
+		clock-names = "mclk";
+		pinctrl-names = "default";
+		pinctrl-0 = <&mclk_24m &reset_rcam>;
+		power-supply = <&pp1800_rcam>;
+		reset-gpios = <&gpio2 5 GPIO_ACTIVE_LOW>;
+		status = "okay";
+
+		port {
+			camera_out: endpoint {
+				remote-endpoint = <&isp_in>;
+			};
+		};
+	};
 };
 
 &ap_i2c_tp {
@@ -148,6 +187,21 @@ ap_i2c_cam: &i2c2 {
 		backlight = <&backlight>;
 		power-supply = <&pp3300_disp>;
 		status = "okay";
+	};
+};
+
+&mipi_phy_rx0 {
+	status = "okay";
+};
+
+&isp0 {
+	status = "okay";
+
+	port {
+		isp_in: endpoint {
+			remote-endpoint = <&camera_out>;
+		};
+
 	};
 };
 
@@ -200,6 +254,20 @@ ap_i2c_cam: &i2c2 {
 /* PINCTRL: always below everything else */
 
 &pinctrl {
+	camera {
+		en_rcam_pwr: en-rcam-pwr {
+			rockchip,pins = <RK_GPIO4 4 RK_FUNC_GPIO
+					 &pcfg_pull_down>;
+		};
+		reset_rcam: reset-rcam {
+			rockchip,pins = <RK_GPIO2 5 RK_FUNC_GPIO
+					 &pcfg_pull_down>;
+		};
+		mclk_24m: mclk-24m {
+			rockchip,pins = <RK_GPIO2 25 RK_FUNC_2 &pcfg_pull_none>;
+		};
+	};
+
 	fingerprint {
 		fp_int: fp-int {
 			rockchip,pins = <RK_GPIO1 0 RK_FUNC_GPIO
