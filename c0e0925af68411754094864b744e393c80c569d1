@@ -116,6 +116,30 @@
       "revId": "c0e0925af68411754094864b744e393c80c569d1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8838da85_0f3ee3c4",
+        "filename": "include/linux/mfd/cros_ec_commands.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 440,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2017-04-25T18:58:06Z",
+      "side": 1,
+      "message": "From the kernel POV the EC is a piece of hardware with predefined API. On its face, the CL appears to be changing the structure layouts, and thus is not suitable for kernel that should run on all hardware.\n\nWe did have discussion with rspangler@ and I understand the reasoning for the change. We will need to state clearly that the new  alignment is not meant to change the existing layout, but rather document it/make it explicit, otherwise we will get similar pushback when we try to send this CL to the upstream kernel.",
+      "parentUuid": "2190a8b0_13f06260",
+      "range": {
+        "startLine": 387,
+        "startChar": 0,
+        "endLine": 440,
+        "endChar": 37
+      },
+      "revId": "c0e0925af68411754094864b744e393c80c569d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
