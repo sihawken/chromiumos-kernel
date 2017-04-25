@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "1d5a7c58_b8e09ab6",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1186109
+      },
+      "writtenOn": "2017-04-25T16:05:58Z",
+      "side": 1,
+      "message": "Being new to the group, I looked at the previous checkin message of the cros_ec_commands.h file and copied the checkin comment format.\nI\u0027ll look to add more details to this checkin message.",
+      "parentUuid": "615c628f_3d773bf6",
+      "revId": "c0e0925af68411754094864b744e393c80c569d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "87693b19_7ace1039",
         "filename": "include/linux/mfd/cros_ec_commands.h",
         "patchSetId": 2
