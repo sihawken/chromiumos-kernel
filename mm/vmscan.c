@@ -1900,6 +1900,9 @@ static int inactive_list_is_low(struct lruvec *lruvec, enum lru_list lru)
 		return inactive_anon_is_low(lruvec);
 }
 
+
+static int skip_low_count;
+module_param(skip_low_count, int, 0600);
 /*
  * Check low watermark used to prevent fscache thrashing during low memory.
  */
@@ -1923,8 +1926,10 @@ static unsigned long shrink_list(enum lru_list lru, unsigned long nr_to_scan,
 {
 	int file = is_file_lru(lru);
 
-	if (file && file_is_low(lruvec))
+	if (file && file_is_low(lruvec)) {
+		++skip_low_count;
 		return 0;
+	}
 
 	if (is_active_lru(lru)) {
 		if (inactive_list_is_low(lruvec, lru))
@@ -1997,6 +2002,11 @@ static void get_scan_count(struct lruvec *lruvec, int swappiness,
 	 */
 	if (!global_reclaim(sc) && !swappiness) {
 		scan_balance = SCAN_FILE;
+		goto out;
+	}
+
+	if (file_is_low(lruvec)) {
+		scan_balance = SCAN_ANON;
 		goto out;
 	}
 
