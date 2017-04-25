@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "2515e04b_f1d5262b",
+        "filename": "drivers/platform/chrome/cros_ec_dev.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 498,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2017-04-25T16:08:42Z",
+      "side": 1,
+      "message": "\u003e An error message, but the error itself is now ignored ?\nYes, so that we can still try to load the debug hooks.\nIt is identical to not bailing out when the sensors or the rtc drivers are not loading properly: we don\u0027t want to fail everything else.\n\n\u003e Not really sure I understand why this call had to be moved in the first place.\nBecause sysfs code needs to know if there is need to add a kb_wake_angle sysfs entry, which we knows only after probing the sensors.",
+      "parentUuid": "a3ca8eb5_764ac1e8",
+      "revId": "f297c16c8b6db20e21534b8d3a8357ebaf60362b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f65ba0e4_b1dd6544",
         "filename": "drivers/platform/chrome/cros_ec_sysfs.c",
         "patchSetId": 2
@@ -30,6 +48,30 @@
       "writtenOn": "2017-04-24T21:37:56Z",
       "side": 1,
       "message": "I would have been just as happy to make things consistent by eliminating this weird error behavior that returns a successful status code, throughout this file. But this is also fine for now I guess.",
+      "range": {
+        "startLine": 307,
+        "startChar": 0,
+        "endLine": 308,
+        "endChar": 18
+      },
+      "revId": "f297c16c8b6db20e21534b8d3a8357ebaf60362b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fa1bae51_d040e52f",
+        "filename": "drivers/platform/chrome/cros_ec_sysfs.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 308,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2017-04-25T16:08:42Z",
+      "side": 1,
+      "message": "misread your comment, introducing a behavior change was not my intent. Will send another CL focused on that change.",
+      "parentUuid": "f65ba0e4_b1dd6544",
       "range": {
         "startLine": 307,
         "startChar": 0,
@@ -59,6 +101,24 @@
     },
     {
       "key": {
+        "uuid": "c4d4adbf_43bd0134",
+        "filename": "drivers/platform/chrome/cros_ec_sysfs.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 375,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2017-04-25T16:08:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "70d2de25_3b15059b",
+      "revId": "f297c16c8b6db20e21534b8d3a8357ebaf60362b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "47acd263_8562346d",
         "filename": "drivers/platform/chrome/cros_ec_sysfs.c",
         "patchSetId": 2
@@ -70,6 +130,24 @@
       "writtenOn": "2017-04-24T22:10:36Z",
       "side": 1,
       "message": "same here.",
+      "revId": "f297c16c8b6db20e21534b8d3a8357ebaf60362b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a12f9ad5_f7ae835d",
+        "filename": "drivers/platform/chrome/cros_ec_sysfs.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 377,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2017-04-25T16:08:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "47acd263_8562346d",
       "revId": "f297c16c8b6db20e21534b8d3a8357ebaf60362b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

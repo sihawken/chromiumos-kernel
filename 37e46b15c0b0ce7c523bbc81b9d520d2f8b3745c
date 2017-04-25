@@ -16,6 +16,24 @@
       "revId": "37e46b15c0b0ce7c523bbc81b9d520d2f8b3745c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7ba4c4d6_0d7c2d6e",
+        "filename": "drivers/platform/chrome/cros_ec_dev.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 388,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2017-04-25T16:08:42Z",
+      "side": 0,
+      "message": "It never existed.\nI removed that code in 3.18.\nI plan to reintroduce it as an inclinometer with on-change only events.",
+      "parentUuid": "bb2f59e7_d5ba71ff",
+      "revId": "37e46b15c0b0ce7c523bbc81b9d520d2f8b3745c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
