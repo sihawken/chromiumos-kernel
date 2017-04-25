@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "615c628f_3d773bf6",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2017-04-25T06:56:45Z",
+      "side": 1,
+      "message": "What is the latest version? Is it going to stay the latest forever? Are we freezing the interface?\n\nPlease take care to write proper commit descriptions.\n\nAlso all kernel changes require Signed-off-by.",
+      "revId": "c0e0925af68411754094864b744e393c80c569d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "87693b19_7ace1039",
+        "filename": "include/linux/mfd/cros_ec_commands.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 214,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2017-04-25T06:56:45Z",
+      "side": 1,
+      "message": "This looks like a gratuitous change. Why do we need to do this?",
+      "revId": "c0e0925af68411754094864b744e393c80c569d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0dadcf5b_8e3df045",
+        "filename": "include/linux/mfd/cros_ec_commands.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 440,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2017-04-25T06:56:45Z",
+      "side": 1,
+      "message": "This defines hardware interface, and thus is immutable. Why would we provide different compile/Kconfig options.",
+      "range": {
+        "startLine": 387,
+        "startChar": 0,
+        "endLine": 440,
+        "endChar": 37
+      },
+      "revId": "c0e0925af68411754094864b744e393c80c569d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
