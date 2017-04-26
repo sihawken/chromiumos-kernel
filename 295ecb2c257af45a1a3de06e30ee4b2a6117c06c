@@ -1,0 +1,78 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "45a89e1c_a7039ea8",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2017-04-26T00:01:15Z",
+      "side": 1,
+      "message": "Description seems stale.",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 12,
+        "endChar": 0
+      },
+      "revId": "295ecb2c257af45a1a3de06e30ee4b2a6117c06c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4410078e_73acd0c6",
+        "filename": "include/linux/low-mem-notify.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2017-04-26T00:01:15Z",
+      "side": 1,
+      "message": "Is this still needed?",
+      "revId": "295ecb2c257af45a1a3de06e30ee4b2a6117c06c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a9026fd3_2efc60a1",
+        "filename": "mm/low-mem-notify.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2017-04-26T00:01:15Z",
+      "side": 1,
+      "message": "Still needed?",
+      "revId": "295ecb2c257af45a1a3de06e30ee4b2a6117c06c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e4f9b6fe_3ef45f55",
+        "filename": "mm/low-mem-notify.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 175,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2017-04-26T00:01:15Z",
+      "side": 1,
+      "message": "Seems unused.",
+      "revId": "295ecb2c257af45a1a3de06e30ee4b2a6117c06c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
