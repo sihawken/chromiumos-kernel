@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "283f2da8_ec7debde",
+        "filename": "mm/vmscan.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1000028
+      },
+      "writtenOn": "2017-04-26T16:18:21Z",
+      "side": 1,
+      "message": "Interesting, you want to make this number decrease gradually rather than abruptly.  What will this do to the MM (theoretically and practically)?  If it reduces the length of scans, it may add extra overhead.  It will also tilt the balance towards swapping.",
+      "range": {
+        "startLine": 171,
+        "startChar": 1,
+        "endLine": 172,
+        "endChar": 37
+      },
+      "revId": "dcb06318191a175ca874519739c962cd91e21a44",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
