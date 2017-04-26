@@ -186,7 +186,7 @@ static int cros_ec_sleep_event(struct cros_ec_device *ec_dev,
 	return cros_ec_cmd_xfer(ec_dev, &msg);
 }
 
-static int cros_ec_get_host_command_version_mask(struct cros_ec_device *ec_dev,
+int cros_ec_get_host_command_version_mask(struct cros_ec_device *ec_dev,
 	u16 cmd, u32 *mask)
 {
 	struct ec_params_get_cmd_versions pver;
@@ -211,6 +211,7 @@ static int cros_ec_get_host_command_version_mask(struct cros_ec_device *ec_dev,
 	}
 	return ret;
 }
+EXPORT_SYMBOL(cros_ec_get_host_command_version_mask);
 
 static int cros_ec_host_command_proto_probe(struct cros_ec_device *ec_dev,
 	int devidx,
