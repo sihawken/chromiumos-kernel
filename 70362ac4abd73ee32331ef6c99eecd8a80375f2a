@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "41f390fe_3e700e88",
+        "filename": "drivers/firmware/google/memconsole-coreboot.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1002124
+      },
+      "writtenOn": "2017-04-26T15:54:15Z",
+      "side": 1,
+      "message": "I was thinking you\u0027d just manipulate pos to be relative to within the seg.log and seg.len, but I guess that\u0027s not as straight forward? If you think the previous way is clearer I\u0027m fine with that too. I was just thinking we could use the already existing logic in memory_read_from_buffer() to our advantage.\n\nJust to attempt to prove out what I was thinking:\n\nfor (...) {\n   ssize_t rv;\n\n  pos -\u003d seg[i].log;\n  rv \u003d memory_read_from_buffer(buf + done, count - done, \u0026pos, cbmem_console-\u003ebody + seg[i].phys, seg[i].len);\n  if (rv \u003c 0)\n    return rv;\n\n  done +\u003d rv;\n\n  /* Full request completed. */\n  if (count \u003d\u003d done)\n    break;\n}\n\nreturn done;",
+      "revId": "70362ac4abd73ee32331ef6c99eecd8a80375f2a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
