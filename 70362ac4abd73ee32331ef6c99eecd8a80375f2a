@@ -16,6 +16,24 @@
       "revId": "70362ac4abd73ee32331ef6c99eecd8a80375f2a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fb24ae5a_b2df7af8",
+        "filename": "drivers/firmware/google/memconsole-coreboot.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1002133
+      },
+      "writtenOn": "2017-04-26T22:31:33Z",
+      "side": 1,
+      "message": "That\u0027s a little ugly because it only really works for up to two segments. You really want to adjust pos by the relative logical offset from the last segment, not the absolute offset.\n\n...however, we already have the relative offset, because that\u0027s just the size of the last segment. In fact, I could get rid off the explicit logical offset. Yeah, let me just do that.",
+      "parentUuid": "41f390fe_3e700e88",
+      "revId": "70362ac4abd73ee32331ef6c99eecd8a80375f2a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
