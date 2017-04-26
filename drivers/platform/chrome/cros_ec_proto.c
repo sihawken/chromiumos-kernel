@@ -166,7 +166,7 @@ EXPORT_SYMBOL(cros_ec_check_result);
  * the caller has ec_dev->lock mutex, or the caller knows there is
  * no other command in progress.
  */
-static int cros_ec_get_host_command_version_mask(struct cros_ec_device *ec_dev,
+int cros_ec_get_host_command_version_mask(struct cros_ec_device *ec_dev,
 						 struct cros_ec_command *msg,
 						 uint16_t cmd, uint32_t *mask)
 {
@@ -187,6 +187,7 @@ static int cros_ec_get_host_command_version_mask(struct cros_ec_device *ec_dev,
 		*mask = rver->version_mask;
 	return ret;
 }
+EXPORT_SYMBOL(cros_ec_get_host_command_version_mask);
 
 /*
  * cros_ec_get_host_event_wake_mask
