@@ -346,4 +346,15 @@ int cros_ec_get_next_event(struct cros_ec_device *ec_dev);
  */
 uint32_t cros_ec_get_host_event(struct cros_ec_device *ec_dev);
 
+/**
+ * cros_ec_get_host_command_version_mask - Return a mask of versions supported
+ * by the specified EC command.
+ *
+ * The versions mask will be returned in a format such that (fls(mask) - 1) will
+ * equal the current (newest) version number of the command.
+ */
+int cros_ec_get_host_command_version_mask(struct cros_ec_device *ec_dev,
+					  struct cros_ec_command *msg,
+					  u16 cmd, u32 *mask);
+
 #endif  /* __LINUX_MFD_CROS_EC_H */
