@@ -157,6 +157,24 @@
       "revId": "613d351de7b942f7fb6d4dce589ff3e40cdb081c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ed42e4a3_e9ebe66f",
+        "filename": "drivers/firmware/google/memconsole.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1002133
+      },
+      "writtenOn": "2017-04-26T00:08:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f5332538_14552488",
+      "revId": "613d351de7b942f7fb6d4dce589ff3e40cdb081c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
