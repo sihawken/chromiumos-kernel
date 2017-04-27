@@ -52,6 +52,24 @@
       "revId": "bfca40dd0f3781b1693759e752a11925e8a942bc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dbc157c2_15b0afb9",
+        "filename": "drivers/firmware/google/memconsole-coreboot.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1002124
+      },
+      "writtenOn": "2017-04-27T21:07:31Z",
+      "side": 1,
+      "message": "I must have misunderstood your comment about the check in the loop condition. I was waiting for the next patchset. I need some sleep.",
+      "parentUuid": "8aa74539_aedc024d",
+      "revId": "bfca40dd0f3781b1693759e752a11925e8a942bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
