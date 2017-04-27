@@ -744,14 +744,14 @@ void pstore_unregister(struct pstore_info *psi)
 EXPORT_SYMBOL_GPL(pstore_unregister);
 
 /*
- * Read all the records from the persistent store. Create
+ * Read all the records from one persistent store backend. Create
  * files in our filesystem.  Don't warn about -EEXIST errors
  * when we are re-scanning the backing store looking to add new
  * error records.
  */
-void pstore_get_records(int quiet)
+void pstore_get_backend_records(struct pstore_info *psi,
+				struct dentry *root, int quiet)
 {
-	struct pstore_info *psi = psinfo;
 	char			*buf = NULL;
 	ssize_t			size;
 	u64			id;
@@ -763,7 +763,7 @@ void pstore_get_records(int quiet)
 	int			unzipped_len = -1;
 	ssize_t			ecc_notice_size = 0;
 
-	if (!psi)
+	if (!psi || !root)
 		return;
 
 	mutex_lock(&psi->read_mutex);
@@ -792,7 +792,7 @@ void pstore_get_records(int quiet)
 				compressed = true;
 			}
 		}
-		rc = pstore_mkfile(type, psi->name, id, count, buf,
+		rc = pstore_mkfile(root, type, psi->name, id, count, buf,
 				   compressed, size + ecc_notice_size,
 				   time, psi);
 		if (unzipped_len < 0) {
