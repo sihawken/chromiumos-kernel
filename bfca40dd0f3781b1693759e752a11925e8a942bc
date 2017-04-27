@@ -34,6 +34,24 @@
       "revId": "bfca40dd0f3781b1693759e752a11925e8a942bc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8aa74539_aedc024d",
+        "filename": "drivers/firmware/google/memconsole-coreboot.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1002124
+      },
+      "writtenOn": "2017-04-27T03:23:56Z",
+      "side": 1,
+      "message": "Ya. I didn\u0027t really check if one can pass in a negative loff_t from binary sysfs file. If you looked into it I trust you. :)",
+      "parentUuid": "6187a058_f2df4168",
+      "revId": "bfca40dd0f3781b1693759e752a11925e8a942bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
