@@ -16,6 +16,24 @@
       "revId": "bfca40dd0f3781b1693759e752a11925e8a942bc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6187a058_f2df4168",
+        "filename": "drivers/firmware/google/memconsole-coreboot.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1002133
+      },
+      "writtenOn": "2017-04-27T03:01:29Z",
+      "side": 1,
+      "message": "I just put your done \u003d\u003d count check in the loop condition. (I could also do pos \u003c 0 instead, that would be equivalent and can also catch if a negative pos was passed into this function. I\u0027m pretty sure that\u0027s not possible, though.)",
+      "parentUuid": "1b19f4b9_7b3d7f1d",
+      "revId": "bfca40dd0f3781b1693759e752a11925e8a942bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
