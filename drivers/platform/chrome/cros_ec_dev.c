@@ -569,8 +569,11 @@ static int ec_device_probe(struct platform_device *pdev)
 	/* Take control of the lightbar from the EC. */
 	lb_manual_suspend_ctrl(ec, 1);
 
-	if (cros_ec_debugfs_init(ec))
-		dev_warn(dev, "failed to create debugfs directory\n");
+	/* Create debugfs for normal EC but not trackpad */
+	if (!cros_ec_check_features(ec, EC_FEATURE_TOUCHPAD)) {
+		if (cros_ec_debugfs_init(ec))
+			dev_warn(dev, "failed to create debugfs directory\n");
+	}
 
 	dev_dark_resume_add_consumer(dev);
 
