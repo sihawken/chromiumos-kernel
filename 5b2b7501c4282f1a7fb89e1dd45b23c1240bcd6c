@@ -16,6 +16,24 @@
       "revId": "5b2b7501c4282f1a7fb89e1dd45b23c1240bcd6c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "68390231_120ee6d8",
+        "filename": "drivers/char/tpm/cr50_spi.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 362,
+      "author": {
+        "id": 1114236
+      },
+      "writtenOn": "2017-04-27T02:05:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6889a5e1_fee9d232",
+      "revId": "5b2b7501c4282f1a7fb89e1dd45b23c1240bcd6c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
