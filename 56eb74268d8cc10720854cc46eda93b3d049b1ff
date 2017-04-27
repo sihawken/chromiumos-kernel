@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f5e008d2_5bdc424f",
+        "filename": "mm/vmscan.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 1916,
+      "author": {
+        "id": 1179424
+      },
+      "writtenOn": "2017-04-27T01:08:09Z",
+      "side": 1,
+      "message": "the type shall be explicitly 64-bit to avoid overflow on 32-bit kernel.\nref: https://cs.corp.google.com/chromeos_public/src/third_party/kernel/v3.18/mm/page_alloc.c?rcl\u003d56eb74268d8cc10720854cc46eda93b3d049b1ff\u0026l\u003d5699",
+      "revId": "56eb74268d8cc10720854cc46eda93b3d049b1ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
