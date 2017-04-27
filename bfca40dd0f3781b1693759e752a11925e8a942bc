@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1b19f4b9_7b3d7f1d",
+        "filename": "drivers/firmware/google/memconsole-coreboot.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1002124
+      },
+      "writtenOn": "2017-04-27T02:45:10Z",
+      "side": 1,
+      "message": "What happens if a small read is performed from the first segment? Won\u0027t we underflow pos? That was what I was trying to avoid with the done \u003d\u003d count check and bail early. And also deal with such a situation when pos \u003c 0.",
+      "revId": "bfca40dd0f3781b1693759e752a11925e8a942bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
