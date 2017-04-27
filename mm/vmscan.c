@@ -1925,11 +1925,6 @@ static int file_is_low(struct lruvec *lruvec)
 static unsigned long shrink_list(enum lru_list lru, unsigned long nr_to_scan,
 				 struct lruvec *lruvec, struct scan_control *sc)
 {
-	int file = is_file_lru(lru);
-
-	if (file && file_is_low(lruvec))
-		return 0;
-
 	if (is_active_lru(lru)) {
 		if (inactive_list_is_low(lruvec, lru))
 			shrink_active_list(nr_to_scan, lruvec, sc, lru);
@@ -2035,6 +2030,12 @@ static void get_scan_count(struct lruvec *lruvec, int swappiness,
 			scan_balance = SCAN_ANON;
 			goto out;
 		}
+	}
+
+	/* do not scan file pages when file page count is low */
+	if (file_is_low(lruvec)) {
+		scan_balance = SCAN_ANON;
+		goto out;
 	}
 
 	/*
