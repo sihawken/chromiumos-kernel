@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b7e81b28_e65a70bf",
+        "filename": "mm/vmscan.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2017-04-28T17:54:41Z",
+      "side": 1,
+      "message": "Bikeshed time.\n\nu64 pages_min \u003d min_filelist_kbytes \u003e\u003e (PAGE_SHIFT - 10);\n\n...\n\n/* scale to curent zone */\npages_min *\u003d zone-\u003emanaged_pages;\ndo_div(pages_min, totalram_pages);\n\n\ni.e. I\u0027d get rid of \"min\" temporary.",
+      "range": {
+        "startLine": 169,
+        "startChar": 0,
+        "endLine": 170,
+        "endChar": 52
+      },
+      "revId": "7882c647453a3986e9ffea2ccc2aa17ac7342cc7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
