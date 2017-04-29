@@ -36,6 +36,8 @@
 #define MAXIM_DEV1_NAME "i2c-MX98927:01"
 #define MAXIM_CARD_NAME "MX98927"
 #define RT5514_DEV_NAME "i2c-10EC5514:00"
+#define RT5514_AIF1_BCLK_FREQ       (48000 * 8 * 16)
+#define RT5514_AIF1_SYSCLK_FREQ   12288000
 
 #define DMIC_CH(p)     p->list[p->count-1]
 
@@ -325,6 +327,7 @@ static int kabylake_ssp_dmic_fixup(struct snd_soc_pcm_runtime *rtd,
 	struct snd_soc_dpcm *dpcm = container_of(
 			params, struct snd_soc_dpcm, hw_params);
 	struct snd_soc_dai_link *fe_dai_link = dpcm->fe->dai_link;
+	struct snd_soc_dai_link *be_dai_link = dpcm->be->dai_link;
 
 	/* The ADSP will covert the FE rate to 48k, stereo */
 	if (!strcmp(fe_dai_link->name, "Kbl Audio Port") ||
@@ -342,9 +345,14 @@ static int kabylake_ssp_dmic_fixup(struct snd_soc_pcm_runtime *rtd,
 		else
 			channels->min = channels->max = 4;
 	}
+	printk(KERN_ERR" be link = %s\n", be_dai_link->name);
+	if (!strcmp(be_dai_link->name, "SSP0-Codec")) {
+		snd_mask_set(fmt, SNDRV_PCM_FORMAT_S16_LE);
+	}
 
         return 0;
 }
+
 static int kabylake_rt5663_hw_params(struct snd_pcm_substream *substream,
 	struct snd_pcm_hw_params *params)
 {
@@ -368,7 +376,7 @@ static int kabylake_rt5663_hw_params(struct snd_pcm_substream *substream,
 static struct snd_soc_ops kabylake_rt5663_ops = {
 	.hw_params = kabylake_rt5663_hw_params,
 };
-static int kabylake_rt5514_hw_params(struct snd_pcm_substream *substream,
+static int kabylake_ssp0_hw_params(struct snd_pcm_substream *substream,
 	struct snd_pcm_hw_params *params)
 {
 	struct snd_soc_pcm_runtime *rtd = substream->private_data;
@@ -376,19 +384,43 @@ static int kabylake_rt5514_hw_params(struct snd_pcm_substream *substream,
 
        for (j = 0; j < rtd->num_codecs; j++) {
                struct snd_soc_dai *this_dai = rtd->codec_dais[j];
-               if (strcmp(this_dai->component->name, RT5514_DEV_NAME))
-                       continue;
-               ret = snd_soc_dai_set_sysclk(this_dai,
-				RT5514_SCLK_S_MCLK, 12288000*2, SND_SOC_CLOCK_IN);
-		if (ret < 0) {
-			dev_err(rtd->dev, "snd_soc_dai_set_sysclk err = %d\n", ret);
+
+               if (!strcmp(this_dai->component->name, RT5514_DEV_NAME)) {
+			ret = snd_soc_dai_set_tdm_slot(this_dai, 0xF, 0, 8, 16);
+			if (ret < 0) {
+				dev_err(rtd->dev, "set TDM slot: %d\n", ret);
+				return ret;
+			}
+
+			ret = snd_soc_dai_set_pll(this_dai, 0,
+				RT5514_PLL1_S_BCLK, RT5514_AIF1_BCLK_FREQ,
+						RT5514_AIF1_SYSCLK_FREQ);
+			if (ret < 0) {
+				dev_err(rtd->dev, "set bclk err: %d\n", ret);
+				return ret;
+			}
+			ret = snd_soc_dai_set_sysclk(this_dai,
+				RT5514_SCLK_S_PLL1, RT5514_AIF1_SYSCLK_FREQ,
+							SND_SOC_CLOCK_IN);
+
+			if (ret < 0) {
+				dev_err(rtd->dev, "set sclk err: %d\n", ret);
+				return ret;
+			}
+		} else if (!strcmp(this_dai->component->name, MAXIM_DEV0_NAME) ||
+				!strcmp(this_dai->component->name, MAXIM_DEV1_NAME)) {
+			ret = snd_soc_dai_set_tdm_slot(this_dai, 3, 3, 8, 16);
+			if (ret < 0) {
+				dev_err(rtd->dev, "set TDM slot: %d\n", ret);
+				return ret;
+			}
 		}
 	}
 	return ret;
 }
 
-static struct snd_soc_ops kabylake_rt5514_ops = {
-	.hw_params = kabylake_rt5514_hw_params,
+static struct snd_soc_ops kabylake_ssp0_ops = {
+	.hw_params = kabylake_ssp0_hw_params,
 };
 
 static unsigned int channels_dmic[] = {
@@ -572,14 +604,14 @@ static struct snd_soc_dai_link kabylake_dais[] = {
 		.no_pcm = 1,
 		.codecs = ssp0_codec_components,
 		.num_codecs = ARRAY_SIZE(ssp0_codec_components),
-		.dai_fmt = SND_SOC_DAIFMT_I2S |
+		.dai_fmt = SND_SOC_DAIFMT_DSP_B |
 			SND_SOC_DAIFMT_NB_NF |
 			SND_SOC_DAIFMT_CBS_CFS,
 		.ignore_pmdown_time = 1,
 		.be_hw_params_fixup = kabylake_ssp_dmic_fixup,
 		.dpcm_playback = 1,
 		.dpcm_capture = 1,
-		.ops = &kabylake_rt5514_ops,
+		.ops = &kabylake_ssp0_ops,
 	},
 	{
 		.name = "SSP1-Codec",
