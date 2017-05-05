@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "e4ec5aac_a1cbb3a2",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2017-05-05T18:34:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7e9c89e4_8ca039ca",
+      "revId": "545bf94c29f8a129ba2bda494dbeafbddedcafc0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "854c55ad_c7fd2183",
         "filename": "drivers/staging/android/binder.c",
         "patchSetId": 1
@@ -30,6 +48,30 @@
       "writtenOn": "2017-05-04T20:16:43Z",
       "side": 1,
       "message": "No way this line could be useful after your patch.  Remove it.",
+      "range": {
+        "startLine": 2620,
+        "startChar": 0,
+        "endLine": 2620,
+        "endChar": 52
+      },
+      "revId": "545bf94c29f8a129ba2bda494dbeafbddedcafc0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6ea43968_efbfc2f5",
+        "filename": "drivers/staging/android/binder.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 2620,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2017-05-05T18:34:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "854c55ad_c7fd2183",
       "range": {
         "startLine": 2620,
         "startChar": 0,
