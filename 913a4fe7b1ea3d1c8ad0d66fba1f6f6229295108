@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ee7878fb_d595ef8f",
+        "filename": "include/drm/drm_crtc.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 2840,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2017-05-05T20:38:50Z",
+      "side": 1,
+      "message": "You didn\u0027t take the patch that introduces this function, yet you kept the declaration.",
+      "range": {
+        "startLine": 2839,
+        "startChar": 0,
+        "endLine": 2840,
+        "endChar": 38
+      },
+      "revId": "913a4fe7b1ea3d1c8ad0d66fba1f6f6229295108",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
