@@ -52,6 +52,24 @@
       "revId": "f057ae545416b7f6a3181fa62c2048796af85916",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9806c965_66081dbd",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_vop.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 705,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-05-09T12:17:22Z",
+      "side": 1,
+      "message": "1) Yes, the whole PSR framework code was redesigned and it is now ensured that PSR callbacks cannot be called during an atomic commit. Atomic commit is the only way in which is_enabled can change, as I pointed in my previous comment. (This happened in February, as a part of bug 35587377, which was few months after 35581652.)\n\n2) I believe we already prevent it, as I investigated in my previous 2 comments.\n\n3) I think it\u0027s not okay. However since 1) and 2) should already hold true, we should be safe with removing this lock.\n\nOf course I might be missing something.",
+      "parentUuid": "fad2aa3e_c4c67278",
+      "revId": "f057ae545416b7f6a3181fa62c2048796af85916",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
