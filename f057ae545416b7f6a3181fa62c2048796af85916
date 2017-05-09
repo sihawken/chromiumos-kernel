@@ -34,6 +34,24 @@
       "revId": "f057ae545416b7f6a3181fa62c2048796af85916",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fad2aa3e_c4c67278",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_vop.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 705,
+      "author": {
+        "id": 1114236
+      },
+      "writtenOn": "2017-05-09T11:21:51Z",
+      "side": 1,
+      "message": "Hi tomasz,\naccording to the original issue(which fixed by add vop_lock):https://partnerissuetracker.corp.google.com/issues/35581652\n\nthere might be a warning in wait line flag when checking is_enabled flag.\n\nso i think:\n1/ can we confirm some thing changed after that, which avoid the race?\n2/ to avoid the is_enabled check warning, we can prevent is_enabled change when running wait line flag\n3/ it\u0027s ok for rockchip_drm_wait_vact_end() to proceed with disable_irq, since it would only hit 100ms timeout and return a err(not break S3 test or crash the system)",
+      "parentUuid": "41488e20_ad0369f7",
+      "revId": "f057ae545416b7f6a3181fa62c2048796af85916",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
