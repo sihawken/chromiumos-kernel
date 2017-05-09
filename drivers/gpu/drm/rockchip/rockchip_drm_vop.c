@@ -156,7 +156,7 @@ struct vop {
 	spinlock_t reg_lock;
 	/* lock vop irq reg */
 	spinlock_t irq_lock;
-	struct mutex vop_lock;
+	struct mutex status_lock;
 
 	unsigned int irq;
 
@@ -598,7 +598,9 @@ static int vop_enable(struct drm_crtc *crtc)
 	/*
 	 * At here, vop clock & iommu is enable, R/W vop regs would be safe.
 	 */
+	mutex_lock(&vop->status_lock);
 	vop->is_enabled = true;
+	mutex_unlock(&vop->status_lock);
 
 	spin_lock(&vop->reg_lock);
 
@@ -656,7 +658,6 @@ static void vop_crtc_disable(struct drm_crtc *crtc)
 		return;
 
 	rockchip_dmcfreq_unregister_clk_sync_nb(priv->devfreq, &vop->dmc_nb);
-	mutex_lock(&vop->vop_lock);
 	/*
 	 * We need to make sure that all windows are disabled before we
 	 * disable that crtc. Otherwise we might try to scan from a destroyed
@@ -701,7 +702,9 @@ static void vop_crtc_disable(struct drm_crtc *crtc)
 
 	disable_irq(vop->irq);
 
+	mutex_lock(&vop->status_lock);
 	vop->is_enabled = false;
+	mutex_unlock(&vop->status_lock);
 
 	/*
 	 * vop standby complete, so iommu detach is safe.
@@ -712,7 +715,6 @@ static void vop_crtc_disable(struct drm_crtc *crtc)
 	clk_disable(vop->aclk);
 	clk_disable(vop->hclk);
 	pm_runtime_put(vop->dev);
-	mutex_unlock(&vop->vop_lock);
 }
 
 static void vop_plane_destroy(struct drm_plane *plane)
@@ -1224,10 +1226,8 @@ static void vop_crtc_enable(struct drm_crtc *crtc)
 	uint32_t pin_pol, val;
 	int ret;
 
-	mutex_lock(&vop->vop_lock);
 	ret = vop_enable(crtc);
 	if (ret) {
-		mutex_unlock(&vop->vop_lock);
 		DRM_DEV_ERROR(vop->dev, "Failed to enable vop (%d)\n", ret);
 		return;
 	}
@@ -1324,7 +1324,6 @@ static void vop_crtc_enable(struct drm_crtc *crtc)
 	clk_set_rate(vop->dclk, adjusted_mode->clock * 1000);
 
 	VOP_CTRL_SET(vop, standby, 0);
-	mutex_unlock(&vop->vop_lock);
 	rockchip_dmcfreq_register_clk_sync_nb(priv->devfreq, &vop->dmc_nb);
 }
 
@@ -1839,10 +1838,12 @@ int rockchip_drm_wait_vact_end(struct drm_crtc *crtc, unsigned int mstimeout)
 	unsigned long jiffies_left;
 	int ret = 0;
 
-	if (!crtc || !vop->is_enabled)
-		return -ENODEV;
+	mutex_lock(&vop->status_lock);
 
-	mutex_lock(&vop->vop_lock);
+	if (!crtc || !vop->is_enabled) {
+		ret = -ENODEV;
+		goto out;
+	}
 
 	if (mstimeout <= 0) {
 		ret = -EINVAL;
@@ -1868,7 +1869,7 @@ int rockchip_drm_wait_vact_end(struct drm_crtc *crtc, unsigned int mstimeout)
 	}
 
 out:
-	mutex_unlock(&vop->vop_lock);
+	mutex_unlock(&vop->status_lock);
 	return ret;
 }
 EXPORT_SYMBOL(rockchip_drm_wait_vact_end);
@@ -1925,7 +1926,7 @@ static int vop_bind(struct device *dev, struct device *master, void *data)
 
 	spin_lock_init(&vop->reg_lock);
 	spin_lock_init(&vop->irq_lock);
-	mutex_init(&vop->vop_lock);
+	mutex_init(&vop->status_lock);
 	vop->dmc_nb.notifier_call = dmc_notify;
 
 	ret = devm_request_irq(dev, vop->irq, vop_isr,
