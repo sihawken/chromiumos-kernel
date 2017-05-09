@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9441c353_6e10f8d1",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2017-05-09T15:59:18Z",
+      "side": 1,
+      "message": "I don\u0027t see how the patch relates to this bug.",
+      "revId": "2843ef6718995f2e4eefc06f57b58ebc2df83a1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
