@@ -87,6 +87,24 @@
       "revId": "f057ae545416b7f6a3181fa62c2048796af85916",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dd5c7157_783d6fb2",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_vop.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 705,
+      "author": {
+        "id": 1114236
+      },
+      "writtenOn": "2017-05-10T02:44:20Z",
+      "side": 1,
+      "message": "ok, sounds good to me, i\u0027m agree that we can remove this vop_lock(no race with psr, and ddrclk lock protects the register/unregister/notify)",
+      "parentUuid": "9806c965_66081dbd",
+      "revId": "f057ae545416b7f6a3181fa62c2048796af85916",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
