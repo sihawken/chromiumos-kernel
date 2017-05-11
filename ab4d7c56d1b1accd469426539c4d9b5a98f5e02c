@@ -34,6 +34,24 @@
       "revId": "ab4d7c56d1b1accd469426539c4d9b5a98f5e02c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4ac45e4b_3edfd630",
+        "filename": "drivers/dma-buf/dma-buf.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1112153
+      },
+      "writtenOn": "2017-05-11T20:42:54Z",
+      "side": 1,
+      "message": "I test it on only IA. I found only i915 implements those 3 callbacks by static code reading.",
+      "parentUuid": "80006957_9c8c401a",
+      "revId": "ab4d7c56d1b1accd469426539c4d9b5a98f5e02c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
