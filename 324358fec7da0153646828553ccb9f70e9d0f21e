@@ -19,6 +19,29 @@
     },
     {
       "key": {
+        "uuid": "3e4251c1_7d803ae1",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_vop.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 1515,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2017-05-11T07:16:07Z",
+      "side": 1,
+      "message": "Hmm. Why do we need to switch to a waitqueue instead of just using \"complete_all()\" here?",
+      "range": {
+        "startLine": 1515,
+        "startChar": 0,
+        "endLine": 1515,
+        "endChar": 34
+      },
+      "revId": "324358fec7da0153646828553ccb9f70e9d0f21e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "440f7291_efa9f553",
         "filename": "drivers/gpu/drm/rockchip/rockchip_drm_vop.c",
         "patchSetId": 4
