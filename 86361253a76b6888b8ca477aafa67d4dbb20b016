@@ -34,6 +34,24 @@
       "revId": "86361253a76b6888b8ca477aafa67d4dbb20b016",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b59916ad_75b75436",
+        "filename": "drivers/dma-buf/dma-buf.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1112153
+      },
+      "writtenOn": "2017-05-11T02:56:03Z",
+      "side": 0,
+      "message": "\u003e This is true if we\u0027re using i915, it might create problems on other platforms where dmabuf-\u003eops-\u003emmap is not \u003e i915_gem_dmabuf_mmap  though. Stephane, do you think this could be an issue?\n\nThat\u0027s true, but currently only IA come to this routine as far as I know, because --enable-native-gpu-memory-buffers is enabled in only IA.\nAfter getting info, let me revert it.\n\n\u003e Also, this check is similar but not the same as the one in i915_gem_dmabuf_mmap, there we\u0027re not taking into account vm_pgoff nor dividing by page size. Any issue with that?\n\nI think the check in i915_gem_dmabuf_mmap is incomplete. I\u0027ll remove it in upstream. by the way, currently pgoff is always 0.",
+      "parentUuid": "5d971300_4babc41a",
+      "revId": "86361253a76b6888b8ca477aafa67d4dbb20b016",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
