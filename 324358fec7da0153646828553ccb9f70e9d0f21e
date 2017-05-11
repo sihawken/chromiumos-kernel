@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "440f7291_efa9f553",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_vop.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 1835,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2017-05-11T07:08:21Z",
+      "side": 1,
+      "message": "Move atomic_inc_return() / atomic_dec_and_test() inside vop_line_flag_irq_enable/disable(), and maybe rename them:\n\n  vop_line_flag_irq_get()/put()",
+      "range": {
+        "startLine": 1834,
+        "startChar": 0,
+        "endLine": 1835,
+        "endChar": 32
+      },
+      "revId": "324358fec7da0153646828553ccb9f70e9d0f21e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
