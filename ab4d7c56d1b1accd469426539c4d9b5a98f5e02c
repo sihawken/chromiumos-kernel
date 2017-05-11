@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ef0008a7_da183740",
+        "filename": "drivers/dma-buf/dma-buf.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1112153
+      },
+      "writtenOn": "2017-05-11T04:00:24Z",
+      "side": 1,
+      "message": "now skip this return for only i915",
+      "revId": "ab4d7c56d1b1accd469426539c4d9b5a98f5e02c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
