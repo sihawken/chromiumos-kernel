@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "efbedea8_c2b60b07",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2017-05-11T07:09:51Z",
+      "side": 1,
+      "message": "Since you squashed this with a revert, perhaps Add a \"Fixes: line\" instead?",
+      "revId": "324358fec7da0153646828553ccb9f70e9d0f21e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "440f7291_efa9f553",
         "filename": "drivers/gpu/drm/rockchip/rockchip_drm_vop.c",
         "patchSetId": 4
