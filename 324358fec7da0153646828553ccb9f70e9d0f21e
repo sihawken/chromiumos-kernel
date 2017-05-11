@@ -42,6 +42,30 @@
     },
     {
       "key": {
+        "uuid": "e171a374_f836fb59",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_vop.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 1515,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-05-11T07:55:40Z",
+      "side": 1,
+      "message": "I guess we could be able to use completion, however since complete_all() just permanently marks the completion as complete, we would have to somehow reinit it, but given that the waiters could be coming and going, it woud be quite tricky. I believe the waitqueue allows us to solve the problem more easily.t",
+      "parentUuid": "3e4251c1_7d803ae1",
+      "range": {
+        "startLine": 1515,
+        "startChar": 0,
+        "endLine": 1515,
+        "endChar": 34
+      },
+      "revId": "324358fec7da0153646828553ccb9f70e9d0f21e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "440f7291_efa9f553",
         "filename": "drivers/gpu/drm/rockchip/rockchip_drm_vop.c",
         "patchSetId": 4
