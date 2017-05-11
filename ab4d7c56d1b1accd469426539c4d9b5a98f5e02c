@@ -16,6 +16,24 @@
       "revId": "ab4d7c56d1b1accd469426539c4d9b5a98f5e02c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "80006957_9c8c401a",
+        "filename": "drivers/dma-buf/dma-buf.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1123405
+      },
+      "writtenOn": "2017-05-11T17:47:06Z",
+      "side": 1,
+      "message": "Great.\nWhen you say this is verified, what do you mean? Did you test it on a intel and on a non-intel device?",
+      "parentUuid": "ef0008a7_da183740",
+      "revId": "ab4d7c56d1b1accd469426539c4d9b5a98f5e02c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
