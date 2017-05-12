@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "fcbf6a70_ad0e7205",
+        "filename": "drivers/input/touchscreen/atmel_mxt_ts.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 510,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2017-05-12T19:25:38Z",
+      "side": 1,
+      "message": "This allows us to keep initial communication with the chip happen before we register interrupt.",
+      "parentUuid": "d10749d6_659b86c1",
+      "range": {
+        "startLine": 510,
+        "startChar": 0,
+        "endLine": 510,
+        "endChar": 59
+      },
+      "revId": "a2f67e1c8b4aba9de9bfb47078d17d1a9214091c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "f040ab5a_fbf6f31d",
         "filename": "drivers/input/touchscreen/atmel_mxt_ts.c",
         "patchSetId": 1
@@ -36,6 +60,30 @@
       "writtenOn": "2017-05-12T04:56:56Z",
       "side": 1,
       "message": "This is not a small function.  Are you sure we don\u0027t need _any_ of this before the interrupt handler could?  For instance, does the interrupt handler actually handle \"data-\u003einput_dev\" being NULL?\n\nIf it were me, I would have left the call where it was and renamed it to \"mxt_input_dev_prepare()\", then removed input_register_device() from it.  Then I\u0027d call input_register_device() after I requested the interrupt.  Is there some reason we don\u0027t want to do that?",
+      "range": {
+        "startLine": 3973,
+        "startChar": 2,
+        "endLine": 3973,
+        "endChar": 37
+      },
+      "revId": "a2f67e1c8b4aba9de9bfb47078d17d1a9214091c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a444c741_05963603",
+        "filename": "drivers/input/touchscreen/atmel_mxt_ts.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 3973,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2017-05-12T19:25:38Z",
+      "side": 1,
+      "message": "After the changes the only thing this function does is creating, initializing, and registering input device. As far as I can see we are OK with with interrupt handler running before it completes. The interrupt handler does have a check for data-\u003einput being  not NULL and we protect it transition to NULL with disable_irq(), so the check is not racy.\n\nI considered doing what you proposed, but that would mean we need to change more places compared to splitting communication with the chip into a separate function and calling it from mxt_initialize() and when loading a new config.",
+      "parentUuid": "f040ab5a_fbf6f31d",
       "range": {
         "startLine": 3973,
         "startChar": 2,
