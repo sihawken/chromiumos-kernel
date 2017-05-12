@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d10749d6_659b86c1",
+        "filename": "drivers/input/touchscreen/atmel_mxt_ts.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 510,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2017-05-12T04:56:56Z",
+      "side": 1,
+      "message": "Maybe it will make more sense in the morning, but I don\u0027t see what this change (splitting out mxt_get_config_from_chip and calling it in different places) has to do with you describe in the commit message.",
+      "range": {
+        "startLine": 510,
+        "startChar": 0,
+        "endLine": 510,
+        "endChar": 59
+      },
+      "revId": "a2f67e1c8b4aba9de9bfb47078d17d1a9214091c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f040ab5a_fbf6f31d",
+        "filename": "drivers/input/touchscreen/atmel_mxt_ts.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 3973,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2017-05-12T04:56:56Z",
+      "side": 1,
+      "message": "This is not a small function.  Are you sure we don\u0027t need _any_ of this before the interrupt handler could?  For instance, does the interrupt handler actually handle \"data-\u003einput_dev\" being NULL?\n\nIf it were me, I would have left the call where it was and renamed it to \"mxt_input_dev_prepare()\", then removed input_register_device() from it.  Then I\u0027d call input_register_device() after I requested the interrupt.  Is there some reason we don\u0027t want to do that?",
+      "range": {
+        "startLine": 3973,
+        "startChar": 2,
+        "endLine": 3973,
+        "endChar": 37
+      },
+      "revId": "a2f67e1c8b4aba9de9bfb47078d17d1a9214091c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
