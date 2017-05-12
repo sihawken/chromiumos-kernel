@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "99b1dda4_0012fed7",
+        "filename": "drivers/iio/accel/cros_ec_accel_legacy.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 406,
+      "author": {
+        "id": 1186109
+      },
+      "writtenOn": "2017-05-12T19:54:20Z",
+      "side": 1,
+      "message": "Are you missing breaks here?  If fall-thru behavior was intentional, IIRC, I think you can save some cycles by setting those three axes mapping indexes (minus the switch statement) prior to entering the for loop.",
+      "range": {
+        "startLine": 401,
+        "startChar": 0,
+        "endLine": 406,
+        "endChar": 0
+      },
+      "revId": "3bf98755f9c670c5c10ca05cba22848d65117cb2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
