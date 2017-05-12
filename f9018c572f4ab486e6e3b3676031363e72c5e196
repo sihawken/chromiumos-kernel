@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "397732c7_a290338c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2017-05-12T23:10:32Z",
+      "side": 1,
+      "message": "I\u0027d prefer if subject and body said why we are doing this. I.e:\n\nCHROMIUM: mfd: cros-ec: bring in \u003cwhatever\u003e command definitions\n\nWe are adding support for \u003cwhatever\u003e so we need to bring in new command definitions. To do that we are fetching \u003cidentify version\u003e of cros_ec_command.h file from the EC repository, that contains canonical version of the file.",
+      "revId": "f9018c572f4ab486e6e3b3676031363e72c5e196",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fc661796_6f059cb9",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2017-05-12T23:10:32Z",
+      "side": 1,
+      "message": "s/cononical/canonical",
+      "revId": "f9018c572f4ab486e6e3b3676031363e72c5e196",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c5348579_a06c0260",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2017-05-12T23:10:32Z",
+      "side": 1,
+      "message": "Empty line after this please.",
+      "revId": "f9018c572f4ab486e6e3b3676031363e72c5e196",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7330889c_2ad1cfb7",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2017-05-12T23:10:32Z",
+      "side": 1,
+      "message": "Signed-off-by: Nick Vaccaro \u003cnvaccaro@chromium.org\u003e",
+      "revId": "f9018c572f4ab486e6e3b3676031363e72c5e196",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
