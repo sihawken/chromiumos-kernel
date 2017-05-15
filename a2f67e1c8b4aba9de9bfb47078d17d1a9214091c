@@ -96,6 +96,30 @@
     },
     {
       "key": {
+        "uuid": "02bd1101_4af5550a",
+        "filename": "drivers/input/touchscreen/atmel_mxt_ts.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 3615,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2017-05-15T17:04:21Z",
+      "side": 1,
+      "message": "Moved into mxt_handle_pdata() which is called from mxt_initialize().",
+      "parentUuid": "9f0fa3c5_391ae7d7",
+      "range": {
+        "startLine": 3614,
+        "startChar": 0,
+        "endLine": 3615,
+        "endChar": 21
+      },
+      "revId": "a2f67e1c8b4aba9de9bfb47078d17d1a9214091c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "f040ab5a_fbf6f31d",
         "filename": "drivers/input/touchscreen/atmel_mxt_ts.c",
         "patchSetId": 1
