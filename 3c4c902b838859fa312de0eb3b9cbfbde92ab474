@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "69f213e0_6f24dddc",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000153
+      },
+      "writtenOn": "2017-05-16T22:23:44Z",
+      "side": 1,
+      "message": "nit: put the subsystem in the  title for consistency with previous CLs -- so it would be\nCHROMIUM: low-mem: Add ....",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 13
+      },
+      "revId": "3c4c902b838859fa312de0eb3b9cbfbde92ab474",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6aa19a62_7ef578b0",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1000153
+      },
+      "writtenOn": "2017-05-16T22:23:44Z",
+      "side": 1,
+      "message": "nit: put a blank line after TEST\u003d and add a line with your DCO -- i.e. Signed-off-by: Justin TerAvest \u003cteravest@chromium.org\u003e\nfollowed by the Change-Id",
+      "range": {
+        "startLine": 20,
+        "startChar": 0,
+        "endLine": 20,
+        "endChar": 52
+      },
+      "revId": "3c4c902b838859fa312de0eb3b9cbfbde92ab474",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e7e6eba8_5f5a4028",
+        "filename": "include/linux/low-mem-notify.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1000153
+      },
+      "writtenOn": "2017-05-16T22:23:44Z",
+      "side": 1,
+      "message": "it looks like we end up calling get_nr_swap_pages() twice now instead of once.  That function does an atomic_long_read -- which is just a load on all platforms that we care about, so that means one extra load but I think it\u0027s not a problem.  You could move  that into the if around the printk since it\u0027s only used for the printout, if you wanted to remove that extra load from the common path.",
+      "range": {
+        "startLine": 60,
+        "startChar": 23,
+        "endLine": 60,
+        "endChar": 40
+      },
+      "revId": "3c4c902b838859fa312de0eb3b9cbfbde92ab474",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fb8c88e3_776cdf62",
+        "filename": "mm/low-mem-notify.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1000153
+      },
+      "writtenOn": "2017-05-16T22:23:44Z",
+      "side": 1,
+      "message": "nit: consider doing kB?  Maybe doesn\u0027t matter but extra precision probably doesn\u0027t hurt and that\u0027s what you\u0027d get from /proc/meminfo",
+      "range": {
+        "startLine": 164,
+        "startChar": 0,
+        "endLine": 166,
+        "endChar": 44
+      },
+      "revId": "3c4c902b838859fa312de0eb3b9cbfbde92ab474",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8fcb1246_d6e5352d",
+        "filename": "mm/low-mem-notify.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 173,
+      "author": {
+        "id": 1000153
+      },
+      "writtenOn": "2017-05-16T22:23:44Z",
+      "side": 1,
+      "message": "nit: -1 probably isn\u0027t the correct error code -- i guess either -EPERM or -EINVAL",
+      "range": {
+        "startLine": 173,
+        "startChar": 8,
+        "endLine": 173,
+        "endChar": 10
+      },
+      "revId": "3c4c902b838859fa312de0eb3b9cbfbde92ab474",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
