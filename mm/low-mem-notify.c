@@ -99,9 +99,9 @@ EXPORT_SYMBOL(low_mem_notify_fops);
 
 #ifdef CONFIG_SYSFS
 
-#define LOW_MEM_ATTR(_name)				      \
+#define LOW_MEM_ATTR(_name, perm)			      \
 	static struct kobj_attribute low_mem_##_name##_attr = \
-		__ATTR(_name, 0644, low_mem_##_name##_show,   \
+		__ATTR(_name, perm, low_mem_##_name##_show,   \
 		       low_mem_##_name##_store)
 
 static ssize_t low_mem_margin_show(struct kobject *kobj,
@@ -155,10 +155,28 @@ static ssize_t low_mem_margin_store(struct kobject *kobj,
 	       low_mem_minfree * (PAGE_SIZE / 1024));
 	return count;
 }
-LOW_MEM_ATTR(margin);
+LOW_MEM_ATTR(margin, 0644);
+
+static ssize_t low_mem_available_show(struct kobject *kobj,
+				  struct kobj_attribute *attr, char *buf)
+{
+	const int lru_base = NR_LRU_BASE - LRU_BASE;
+	unsigned long available_mb =
+		get_available_mem(lru_base) * PAGE_SIZE / 1024 / 1024;
+	return sprintf(buf, "%lu\n", available_mb);
+}
+
+static ssize_t low_mem_available_store(struct kobject *kobj,
+				    struct kobj_attribute *attr,
+				    const char *buf, size_t count)
+{
+	return -1;
+}
+LOW_MEM_ATTR(available, 0444);
 
 static struct attribute *low_mem_attrs[] = {
 	&low_mem_margin_attr.attr,
+	&low_mem_available_attr.attr,
 	NULL,
 };
 
