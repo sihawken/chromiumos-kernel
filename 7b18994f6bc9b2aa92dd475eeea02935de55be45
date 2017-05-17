@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e4c10f01_7e091d28",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2017-05-17T18:20:35Z",
+      "side": 1,
+      "message": "I can\u0027t find any other sdhci patches that were introduced in 4.5 that would have caused a regression that this is fixing.  As far as I can tell this patch and others patches apply equally well to other kernels.  Did I miss something?",
+      "range": {
+        "startLine": 21,
+        "startChar": 0,
+        "endLine": 21,
+        "endChar": 34
+      },
+      "revId": "7b18994f6bc9b2aa92dd475eeea02935de55be45",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
