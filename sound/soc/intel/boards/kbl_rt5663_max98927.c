@@ -409,7 +409,7 @@ static int kabylake_ssp0_hw_params(struct snd_pcm_substream *substream,
 			}
 		} else if (!strcmp(this_dai->component->name, MAXIM_DEV0_NAME) ||
 				!strcmp(this_dai->component->name, MAXIM_DEV1_NAME)) {
-			ret = snd_soc_dai_set_tdm_slot(this_dai, 3, 3, 8, 16);
+			ret = snd_soc_dai_set_tdm_slot(this_dai, 0x30, 3, 8, 16);
 			if (ret < 0) {
 				dev_err(rtd->dev, "set TDM slot: %d\n", ret);
 				return ret;
