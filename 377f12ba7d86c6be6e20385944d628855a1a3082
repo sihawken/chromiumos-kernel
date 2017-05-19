@@ -34,6 +34,24 @@
       "revId": "377f12ba7d86c6be6e20385944d628855a1a3082",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c43313f5_76a8334b",
+        "filename": "drivers/media/v4l2-core/v4l2-ioctl.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 2405,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-05-19T04:58:41Z",
+      "side": 1,
+      "message": "Alright, given that has_array_args can be true only for a number of IOCTLs explicitly listed in check_array_args() and all those IOCTLs have argument sizes less than 128 bytes (size of sbuf), it\u0027s impossible to have mbuf non-NULL before line 2362.\n\nStill, nobody would lose anything by adding a WARN_ON(mbuf !\u003d NULL) there. That\u0027s a topic for a further patch, though.",
+      "parentUuid": "28f94c78_186d43be",
+      "revId": "377f12ba7d86c6be6e20385944d628855a1a3082",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
