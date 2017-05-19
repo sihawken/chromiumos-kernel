@@ -117,6 +117,10 @@
 	};
 };
 
+&soc_thermal {
+	sustainable-power = <1000>; /* milliwatts */
+};
+
 &spi0 {
 	status = "okay";
 
@@ -135,7 +139,7 @@
 };
 
 &target {
-	temperature = <80000>;
+	temperature = <70000>;
 };
 
 &threshold {
