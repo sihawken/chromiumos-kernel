@@ -474,6 +474,7 @@ static int __elan_update_firmware(struct elan_tp_data *data,
 	u16 iap_start_addr;
 	u16 boot_page_count;
 	u16 sw_checksum = 0, fw_checksum = 0;
+	int repeat;
 
 	error = data->ops->prepare_fw_update(client);
 	if (error)
@@ -501,7 +502,16 @@ static int __elan_update_firmware(struct elan_tp_data *data,
 	/* Wait WDT reset and power on reset */
 	msleep(600);
 
-	error = data->ops->finish_fw_update(client, &data->fw_completion);
+	repeat = ETP_RETRY_COUNT;
+	do {
+		error = data->ops->finish_fw_update(client,
+			&data->fw_completion);
+		if (!error) {
+			dev_info(dev, "finish_fw_update pass\n");
+			break;
+		}
+	} while (--repeat > 0);
+
 	if (error)
 		return error;
 
