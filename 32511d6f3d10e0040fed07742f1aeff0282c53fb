@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b8cefd96_aa0bc323",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2017-05-19T22:06:45Z",
+      "side": 1,
+      "message": "can you do a cherry-pick -x so we have the hash of the original commit?",
+      "revId": "32511d6f3d10e0040fed07742f1aeff0282c53fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
