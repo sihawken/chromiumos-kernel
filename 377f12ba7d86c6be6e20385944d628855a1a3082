@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "d17d3d18_84b62a2f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2017-05-22T22:28:10Z",
+      "side": 1,
+      "message": "s/memor/memory",
+      "range": {
+        "startLine": 22,
+        "startChar": 10,
+        "endLine": 22,
+        "endChar": 15
+      },
+      "revId": "377f12ba7d86c6be6e20385944d628855a1a3082",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "ad52af51_7d887e7f",
         "filename": "drivers/media/v4l2-core/v4l2-ioctl.c",
         "patchSetId": 1
