@@ -46,6 +46,30 @@
       "revId": "4d8ad1fc0eaa15a70cdac80dee8e61173a1594f3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "167741e8_c368fa38",
+        "filename": "drivers/gpu/drm/i915/intel_pm.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 4860,
+      "author": {
+        "id": 1116895
+      },
+      "writtenOn": "2017-05-23T03:18:12Z",
+      "side": 1,
+      "message": "\u003e missed defendant commit of this call of \"intel_set_rps\"\n\n          ^^^^^^^^^dependent",
+      "parentUuid": "c1fea8ab_14cfc864",
+      "range": {
+        "startLine": 4860,
+        "startChar": 2,
+        "endLine": 4860,
+        "endChar": 15
+      },
+      "revId": "4d8ad1fc0eaa15a70cdac80dee8e61173a1594f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
