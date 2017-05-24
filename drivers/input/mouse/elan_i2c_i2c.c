@@ -557,7 +557,7 @@ static int elan_i2c_finish_fw_update(struct i2c_client *client,
 	long ret;
 	int error;
 	int len;
-	u8 buffer[ETP_I2C_INF_LENGTH];
+	u8 buffer[ETP_I2C_REPORT_LEN];
 
 	/*Use I2C read command to reset interrupt status for old FW*/
 	len = i2c_master_recv(client, buffer, ETP_I2C_REPORT_LEN);
