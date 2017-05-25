@@ -221,6 +221,65 @@ static int cros_ec_sleep_event(struct cros_ec_device *ec_dev, u8 sleep_event)
 	return cros_ec_cmd_xfer(ec_dev, msg);
 }
 
+static int cros_ec_clear_event(struct cros_ec_device *ec_dev, u32 mask)
+{
+	struct {
+		struct cros_ec_command msg;
+		struct ec_response_host_event_mask data;
+	} __packed buf;
+	struct cros_ec_command *msg = &buf.msg;
+	struct ec_response_host_event_mask *req = &buf.data;
+
+	memset(&buf, 0, sizeof(buf));
+	req->mask = mask;
+	msg->command = EC_CMD_HOST_EVENT_CLEAR;
+	msg->version = 0;
+	msg->outsize = sizeof(*req);
+
+	return cros_ec_cmd_xfer(ec_dev, msg);
+}
+
+static int cros_ec_set_wake_mask(struct cros_ec_device *ec_dev,
+					    uint32_t mask)
+{
+	struct {
+		struct cros_ec_command msg;
+		struct ec_response_host_event_mask data;
+	} __packed buf;
+	struct cros_ec_command *msg = &buf.msg;
+	struct ec_response_host_event_mask *req = &buf.data;
+
+	memset(&buf, 0, sizeof(buf));
+	req->mask = mask;
+	msg->command = EC_CMD_HOST_EVENT_SET_WAKE_MASK;
+	msg->version = 0;
+	msg->outsize = sizeof(*req);
+
+	return cros_ec_cmd_xfer(ec_dev, msg);
+}
+
+static int cros_ec_get_wake_mask(struct cros_ec_device *ec_dev, uint32_t *mask)
+{
+	struct {
+		struct cros_ec_command msg;
+		struct ec_response_host_event_mask data;
+	} __packed buf;
+	struct ec_response_host_event_mask *data = &buf.data;
+	struct cros_ec_command *msg = &buf.msg;
+	int ret;
+
+	memset(&buf, 0, sizeof(buf));
+
+	msg->version = 0;
+	msg->command = EC_CMD_HOST_EVENT_GET_WAKE_MASK;
+	msg->insize = sizeof(*data);
+
+	ret = cros_ec_cmd_xfer(ec_dev, msg);
+	if (ret > 0)
+		*mask = data->mask;
+
+	return ret;
+}
 static struct cros_ec_dev_platform pd_p = {
 	.ec_name = CROS_EC_DEV_PD_NAME,
 	.cmd_offset = EC_CMD_PASSTHRU_OFFSET(CROS_EC_DEV_PD_INDEX),
@@ -368,8 +427,16 @@ int cros_ec_suspend(struct cros_ec_device *ec_dev)
 	struct device *dev = ec_dev->dev;
 	int ret;
 	u8 sleep_event;
+	u32 mask ;
 
 	if (!acpi_disabled && !pm_suspend_via_firmware()) {
+		ret = cros_ec_get_wake_mask(ec_dev, &mask);
+		if (ret > 0) {
+			mask = mask | EC_HOST_EVENT_MASK(EC_HOST_EVENT_LID_OPEN)
+					| EC_HOST_EVENT_MASK(EC_HOST_EVENT_MODE_CHANGE);
+			cros_ec_set_wake_mask(ec_dev, mask);
+		}
+
 		sleep_event = HOST_SLEEP_EVENT_S0IX_SUSPEND;
 		cros_ec_clear_gpe();
 	} else
@@ -402,8 +469,22 @@ int cros_ec_resume(struct cros_ec_device *ec_dev)
 {
 	int ret;
 	u8 sleep_event;
+	u32 mask ;
 
 	if (!acpi_disabled && !pm_suspend_via_firmware()) {
+		ret = cros_ec_get_wake_mask(ec_dev, &mask);
+		if (ret > 0) {
+			mask = mask & ~EC_HOST_EVENT_MASK(EC_HOST_EVENT_LID_OPEN)
+				& ~EC_HOST_EVENT_MASK(EC_HOST_EVENT_LID_CLOSED)
+				& ~EC_HOST_EVENT_MASK(EC_HOST_EVENT_MODE_CHANGE);
+			cros_ec_set_wake_mask(ec_dev, mask);
+		}
+
+		cros_ec_clear_event(ec_dev,
+			EC_HOST_EVENT_MASK(EC_HOST_EVENT_LID_CLOSED |
+					EC_HOST_EVENT_LID_OPEN |
+					EC_HOST_EVENT_MODE_CHANGE));
+
 		sleep_event = HOST_SLEEP_EVENT_S0IX_RESUME;
 		cros_ec_clear_gpe();
 	} else
