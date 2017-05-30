@@ -440,6 +440,8 @@ static int pcie_pme_resume(struct pcie_device *srv)
 		pcie_clear_root_pme_status(port);
 		pcie_pme_interrupt_enable(port, true);
 	} else {
+		struct pci_dev *port = srv->port;
+		pcie_pme_interrupt_enable(port, true);
 		disable_irq_wake(srv->irq);
 	}
 	data->suspend_level = PME_SUSPEND_NONE;
