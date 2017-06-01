@@ -46,6 +46,30 @@
       "revId": "affbc11367eaf8523691fa48d6b161713d42906c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ceed36fa_38b7ad22",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_vop.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 793,
+      "author": {
+        "id": 1161469
+      },
+      "writtenOn": "2017-06-01T18:57:20Z",
+      "side": 1,
+      "message": "Ok, maybe allowing both 0 and DRM_ROTATE_0 is fine. I\u0027d argue that userspace is wrong here, but also that using a bit mask for a rotation enum is a weird API.\n\n  ¯\\_(ツ)_/¯",
+      "parentUuid": "8f82cabc_8004ad7e",
+      "range": {
+        "startLine": 793,
+        "startChar": 25,
+        "endLine": 793,
+        "endChar": 30
+      },
+      "revId": "affbc11367eaf8523691fa48d6b161713d42906c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
