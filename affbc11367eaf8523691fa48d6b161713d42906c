@@ -22,6 +22,30 @@
       "revId": "affbc11367eaf8523691fa48d6b161713d42906c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8f82cabc_8004ad7e",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_vop.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 793,
+      "author": {
+        "id": 1114236
+      },
+      "writtenOn": "2017-06-01T18:41:56Z",
+      "side": 1,
+      "message": "hi kristian,\n\nthe userspace can override it by zero, and the browser would try to do so after this cl:https://chromium.googlesource.com/chromium/src/+/0877ce62e907e9a76083121c29ce4c7d31f2949f\n\nthe browser didn\u0027t use rotate_0, but a transform_none:\nuint32_t OverlayTransformToDrmRotationPropertyValue(\n    gfx::OverlayTransform transform) {\n  switch (transform) {\n    case gfx::OVERLAY_TRANSFORM_NONE:\n      return 0;\n    case gfx::OVERLAY_TRANSFORM_FLIP_HORIZONTAL:\n      return 1 \u003c\u003c DRM_REFLECT_X;\n    case gfx::OVERLAY_TRANSFORM_FLIP_VERTICAL:\n      return 1 \u003c\u003c DRM_REFLECT_Y;\n    case gfx::OVERLAY_TRANSFORM_ROTATE_90:\n      return 1 \u003c\u003c DRM_ROTATE_90;\n    case gfx::OVERLAY_TRANSFORM_ROTATE_180:\n      return 1 \u003c\u003c DRM_ROTATE_180;\n    case gfx::OVERLAY_TRANSFORM_ROTATE_270:\n      return 1 \u003c\u003c DRM_ROTATE_270;\n    default:\n      NOTREACHED();\n  }\n  return 0;\n}.",
+      "parentUuid": "90b037e7_7a40e417",
+      "range": {
+        "startLine": 793,
+        "startChar": 25,
+        "endLine": 793,
+        "endChar": 30
+      },
+      "revId": "affbc11367eaf8523691fa48d6b161713d42906c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
