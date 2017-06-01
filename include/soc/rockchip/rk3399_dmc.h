@@ -57,6 +57,12 @@ struct rk3399_dmcfreq {
 	struct notifier_block cpufreq_trans_nb;
 	struct notifier_block cpu_hotplug_nb;
 	bool was_boosted;
+
+	struct notifier_block thermal_change_nb;
+	unsigned long *freq_table;
+	unsigned long num_levels;
+	unsigned int thermal_throttling_level;
+	struct thermal_cooling_device *cdev;
 };
 
 #if IS_ENABLED(CONFIG_ARM_RK3399_DMC_DEVFREQ)
