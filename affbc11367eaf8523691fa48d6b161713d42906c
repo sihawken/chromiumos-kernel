@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "90b037e7_7a40e417",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_vop.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 793,
+      "author": {
+        "id": 1161469
+      },
+      "writtenOn": "2017-06-01T17:10:56Z",
+      "side": 1,
+      "message": "If the rotation values are now a bit mask, we should never see state-\u003erotation \u003d\u003d 0. Can we just say\n\n  if (state-\u003erotation !\u003d DRM_ROTATE_0)\n\n?",
+      "range": {
+        "startLine": 793,
+        "startChar": 25,
+        "endLine": 793,
+        "endChar": 30
+      },
+      "revId": "affbc11367eaf8523691fa48d6b161713d42906c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
