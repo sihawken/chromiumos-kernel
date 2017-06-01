@@ -90,6 +90,10 @@ static int cros_ec_read_event_config(struct iio_dev *indio_dev,
 			ret = !!(st->core.resp->list_activities.enabled &
 				 (1 << MOTIONSENSE_ACTIVITY_DOUBLE_TAP));
 			break;
+		case IIO_MOD_ORIENTATION:
+			ret = !!(st->core.resp->list_activities.enabled &
+				 (1 << MOTIONSENSE_ACTIVITY_ORIENTATION));
+			break;
 		default:
 			dev_warn(&indio_dev->dev, "Unknown activity: %d\n",
 				 chan->channel2);
@@ -123,6 +127,10 @@ static int cros_ec_write_event_config(struct iio_dev *indio_dev,
 	case IIO_MOD_DOUBLE_TAP:
 		st->core.param.set_activity.activity =
 			MOTIONSENSE_ACTIVITY_DOUBLE_TAP;
+		break;
+	case IIO_MOD_ORIENTATION:
+		st->core.param.set_activity.activity =
+			MOTIONSENSE_ACTIVITY_ORIENTATION;
 		break;
 	default:
 		dev_warn(&indio_dev->dev, "Unknown activity: %d\n",
@@ -237,6 +245,9 @@ static int cros_ec_sensors_probe(struct platform_device *pdev)
 			break;
 		case MOTIONSENSE_ACTIVITY_DOUBLE_TAP:
 			channel->channel2 = IIO_MOD_DOUBLE_TAP;
+			break;
+		case MOTIONSENSE_ACTIVITY_ORIENTATION:
+			channel->channel2 = IIO_MOD_ORIENTATION;
 			break;
 		default:
 			dev_warn(&pdev->dev, "Unknown activity: %d\n", i);
