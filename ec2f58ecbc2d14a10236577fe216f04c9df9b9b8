@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "61578864_161fcb96",
+        "filename": "mm/oom_kill.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 568,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2017-06-02T16:45:02Z",
+      "side": 1,
+      "message": "Slight nit is that I tried to keep this as close to the setting of TIF_MEMDIE as possible.  In 4.4 TIF_MEMDIE is set in a helper function and this moves with it.",
+      "range": {
+        "startLine": 568,
+        "startChar": 1,
+        "endLine": 568,
+        "endChar": 23
+      },
+      "revId": "ec2f58ecbc2d14a10236577fe216f04c9df9b9b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
