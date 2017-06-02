@@ -46,6 +46,30 @@
       "revId": "c2177c6a8886784bf9ef05cf6ab4d364a48dc9ce",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "509368ab_f73f94b1",
+        "filename": "arch/arm64/boot/dts/rockchip/rk3399-gru-bob.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2017-06-02T16:52:58Z",
+      "side": 1,
+      "message": "From the lowest level (the Rockchip GPIO controller), there\u0027s a difference between \"disabled\" and \"masked\".  When the IRQ is disabled we totally stop looking for edges.  When it is masked we still keep track of edges and will replay when unmasked.  The way everything integrates into Linux is a bit confusing though, so I could totally believe there\u0027s some sort of bug there.",
+      "parentUuid": "16207617_d3135801",
+      "range": {
+        "startLine": 82,
+        "startChar": 19,
+        "endLine": 82,
+        "endChar": 40
+      },
+      "revId": "c2177c6a8886784bf9ef05cf6ab4d364a48dc9ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
