@@ -22,6 +22,30 @@
       "revId": "c2177c6a8886784bf9ef05cf6ab4d364a48dc9ce",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "16207617_d3135801",
+        "filename": "arch/arm64/boot/dts/rockchip/rk3399-gru-bob.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2017-06-02T16:43:24Z",
+      "side": 1,
+      "message": "We really should be using level interrupts as we do not have a way to tell the hardware to stop generating them and thus might miss an edge.\n\nI believe enable_irq() is supposed to replay the interrupt if edge arrived while the interrupt was disabled, but it does not seem to work reliably on 4.4, aat least on some devices.",
+      "parentUuid": "d6fd2d03_3d9e0ba7",
+      "range": {
+        "startLine": 82,
+        "startChar": 19,
+        "endLine": 82,
+        "endChar": 40
+      },
+      "revId": "c2177c6a8886784bf9ef05cf6ab4d364a48dc9ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
