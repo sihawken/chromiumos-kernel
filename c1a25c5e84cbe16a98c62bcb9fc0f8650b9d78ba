@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "401b43b0_930ade00",
+        "filename": "drivers/gpu/drm/tegra/sor.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 411,
+      "author": {
+        "id": 1150560
+      },
+      "writtenOn": "2017-06-03T00:48:50Z",
+      "side": 1,
+      "message": "reorder those and this file will not be changed at all.",
+      "revId": "c1a25c5e84cbe16a98c62bcb9fc0f8650b9d78ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0349703a_d2df3036",
+        "filename": "include/drm/drm_dp_helper.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 585,
+      "author": {
+        "id": 1150560
+      },
+      "writtenOn": "2017-06-03T00:48:50Z",
+      "side": 1,
+      "message": "move these up where they were?",
+      "revId": "c1a25c5e84cbe16a98c62bcb9fc0f8650b9d78ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
