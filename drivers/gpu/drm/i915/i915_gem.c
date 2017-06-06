@@ -2195,6 +2195,9 @@ i915_gem_object_invalidate(struct drm_i915_gem_object *obj)
 	invalidate_mapping_pages(mapping, 0, (loff_t)-1);
 }
 
+extern void mlock_vma_page(struct page *page);
+extern unsigned int munlock_vma_page(struct page *page);
+
 static void
 i915_gem_object_put_pages_gtt(struct drm_i915_gem_object *obj)
 {
@@ -2229,6 +2232,10 @@ i915_gem_object_put_pages_gtt(struct drm_i915_gem_object *obj)
 
 		if (obj->madv == I915_MADV_WILLNEED)
 			mark_page_accessed(page);
+
+		lock_page(page);
+		munlock_vma_page(page);
+		unlock_page(page);
 
 		page_cache_release(page);
 	}
@@ -2346,6 +2353,10 @@ i915_gem_object_get_pages_gtt(struct drm_i915_gem_object *obj)
 		}
 		last_pfn = page_to_pfn(page);
 
+		lock_page(page);
+		mlock_vma_page(page);
+		unlock_page(page);
+
 		/* Check that the i965g/gm workaround works. */
 		WARN_ON((gfp & __GFP_DMA32) && (last_pfn >= 0x00100000UL));
 	}
@@ -2370,8 +2381,12 @@ i915_gem_object_get_pages_gtt(struct drm_i915_gem_object *obj)
 
 err_pages:
 	sg_mark_end(sg);
-	for_each_sg_page(st->sgl, &sg_iter, st->nents, 0)
+	for_each_sg_page(st->sgl, &sg_iter, st->nents, 0) {
+		lock_page(page);
+		munlock_vma_page(page);
+		unlock_page(page);
 		page_cache_release(sg_page_iter_page(&sg_iter));
+	}
 	sg_free_table(st);
 	kfree(st);
 
