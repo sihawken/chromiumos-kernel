@@ -1,0 +1,165 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1faa02c7_06c3cf31",
+        "filename": "mm/vmscan.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 231,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2017-06-06T23:46:47Z",
+      "side": 1,
+      "message": "The upstream linux code is saying: if the total number of pages scanned is less than 6 times the reclaimable pages then the zone is reclaimable.\n\nI have no idea where the \"* 6\" comes from.",
+      "range": {
+        "startLine": 227,
+        "startChar": 0,
+        "endLine": 231,
+        "endChar": 1
+      },
+      "revId": "390fe053af05dc9f5944d0ab1d9f5ddd2014dbd2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c8ecd549_04f00cbd",
+        "filename": "mm/vmscan.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1970,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2017-06-06T23:46:47Z",
+      "side": 1,
+      "message": "This function is functionally identical to the old one.",
+      "range": {
+        "startLine": 1962,
+        "startChar": 0,
+        "endLine": 1970,
+        "endChar": 1
+      },
+      "revId": "390fe053af05dc9f5944d0ab1d9f5ddd2014dbd2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "68f49d7b_eb1bb761",
+        "filename": "mm/vmscan.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 2083,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2017-06-06T23:46:47Z",
+      "side": 1,
+      "message": "This will now have 200MB fewer pages in it for many cases.",
+      "range": {
+        "startLine": 2083,
+        "startChar": 13,
+        "endLine": 2083,
+        "endChar": 51
+      },
+      "revId": "390fe053af05dc9f5944d0ab1d9f5ddd2014dbd2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a20c636f_ecf7e83a",
+        "filename": "mm/vmscan.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 2088,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2017-06-06T23:46:47Z",
+      "side": 1,
+      "message": "Looking on my kevin, I see that \"high_wmark_pages\" is 2956.  That\u0027s ~12 MB.\n\nSo previously if we had no free memory and had 201 \"file\" pages, we\u0027d see that:\n\n 0 + 201 \u003c 12: no\n\n...so we wouldn\u0027t force things over to ANON.\n\nNow if we have 201 \"file\" pages, we have:\n\n 0 + 1 \u003c 12: yes\n\n...so we _will_ force things over to ANON.",
+      "range": {
+        "startLine": 2085,
+        "startChar": 2,
+        "endLine": 2088,
+        "endChar": 3
+      },
+      "revId": "390fe053af05dc9f5944d0ab1d9f5ddd2014dbd2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f52f6357_c38e6dde",
+        "filename": "mm/vmscan.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 2124,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2017-06-06T23:46:47Z",
+      "side": 1,
+      "message": "I think we might need to also think about how our numbers apply to the LRU numbers",
+      "range": {
+        "startLine": 2123,
+        "startChar": 1,
+        "endLine": 2124,
+        "endChar": 42
+      },
+      "revId": "390fe053af05dc9f5944d0ab1d9f5ddd2014dbd2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b0a6c84b_bdeac925",
+        "filename": "mm/vmscan.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 2251,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2017-06-06T23:46:47Z",
+      "side": 1,
+      "message": "I worry that we might be churning here.  If we\u0027re at or below the \"filelist kbytes\" we\u0027ll keep calling shrink_list(), but there will be nothing to actually do.  Then we\u0027ll hit the \"nr_reclaimed \u003c nr_to_reclaim\" and go right back to where we were.  \n\nI think we need to fully break out of the while loop above if the file pages are below \"filelist kbytes\".",
+      "range": {
+        "startLine": 2250,
+        "startChar": 4,
+        "endLine": 2251,
+        "endChar": 23
+      },
+      "revId": "390fe053af05dc9f5944d0ab1d9f5ddd2014dbd2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bdef24d1_a11b1207",
+        "filename": "mm/vmscan.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 3733,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2017-06-06T23:46:47Z",
+      "side": 1,
+      "message": "Maybe also need to subtract here?",
+      "range": {
+        "startLine": 3733,
+        "startChar": 2,
+        "endLine": 3733,
+        "endChar": 66
+      },
+      "revId": "390fe053af05dc9f5944d0ab1d9f5ddd2014dbd2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
