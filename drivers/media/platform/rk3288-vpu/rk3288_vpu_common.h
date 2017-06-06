@@ -325,6 +325,7 @@ struct rk3288_vpu_ctx {
 	struct rk3288_vpu_run run;
 	const struct rk3288_vpu_run_ops *run_ops;
 	struct rk3288_vpu_hw_ctx hw;
+	int frmidx;
 };
 
 /**
@@ -515,5 +516,7 @@ static inline u32 vdpu_read(struct rk3288_vpu_dev *vpu, u32 reg)
 	vpu_debug(6, "MARK: get reg[%03d]: %08x\n", reg / 4, val);
 	return val;
 }
+
+int rockchip_vpu_write(const char *file, void *buf, size_t size);
 
 #endif /* RK3288_VPU_COMMON_H_ */

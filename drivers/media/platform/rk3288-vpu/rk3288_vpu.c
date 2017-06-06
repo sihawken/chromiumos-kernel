@@ -40,6 +40,36 @@ module_param(debug, int, S_IRUGO | S_IWUSR);
 MODULE_PARM_DESC(debug,
 		 "Debug level - higher value produces more verbose messages");
 
+#define DUMP_FILE "/tmp/vpu.out"
+
+int rockchip_vpu_write(const char *file, void *buf, size_t size)
+{
+	const char __user *p = (__force const char __user *)buf;
+	struct file *filp = filp_open(file ? file : DUMP_FILE,
+			O_CREAT | O_RDWR | O_APPEND, 0644);
+	mm_segment_t fs;
+	int ret;
+
+	if (IS_ERR_OR_NULL(filp)) {
+		printk("open(%s) failed\n", file ? file : DUMP_FILE);
+		return -ENODEV;
+	}
+
+	fs = get_fs();
+	set_fs(KERNEL_DS);
+
+	vpu_debug(0, "%s size %d, %02x %02x %02x %02x\n",
+		  file ? file : DUMP_FILE, (int)size, p[0], p[1], p[2], p[3]);
+
+	filp->f_pos = 0;
+	vfs_write(filp, p, size, &filp->f_pos);
+
+	filp_close(filp, NULL);
+	set_fs(fs);
+
+	return ret;
+}
+
 /*
  * DMA coherent helpers.
  */
@@ -151,6 +181,7 @@ out:
 	if (ctx) {
 		rk3288_vpu_prepare_run(ctx);
 		rk3288_vpu_run(ctx);
+		ctx->frmidx++;
 	}
 
 	vpu_debug_leave();
@@ -354,6 +385,8 @@ static int rk3288_vpu_open(struct file *filp)
 		ret = -ENOMEM;
 		goto err_leave;
 	}
+
+	ctx->frmidx = 0;
 
 	v4l2_fh_init(&ctx->fh, video_devdata(filp));
 	filp->private_data = &ctx->fh;
@@ -618,7 +651,7 @@ static int rk3288_vpu_probe(struct platform_device *pdev)
 	 */
 	dma_set_attr(DMA_ATTR_ALLOC_SINGLE_PAGES, &attrs_novm);
 
-	dma_set_attr(DMA_ATTR_NO_KERNEL_MAPPING, &attrs_novm);
+	//dma_set_attr(DMA_ATTR_NO_KERNEL_MAPPING, &attrs_novm);
 	vpu->alloc_ctx = vb2_dma_contig_init_ctx_attrs(&pdev->dev,
 								&attrs_novm);
 	if (IS_ERR(vpu->alloc_ctx)) {

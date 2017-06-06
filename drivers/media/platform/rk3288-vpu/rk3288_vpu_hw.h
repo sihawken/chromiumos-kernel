@@ -158,6 +158,8 @@ void rk3288_vpu_run(struct rk3288_vpu_ctx *ctx);
 int rk3288_vpu_h264d_init(struct rk3288_vpu_ctx *ctx);
 void rk3288_vpu_h264d_exit(struct rk3288_vpu_ctx *ctx);
 void rk3288_vpu_h264d_run(struct rk3288_vpu_ctx *ctx);
+void rk3288_vpu_h264d_done(struct rk3288_vpu_ctx *ctx,
+			   enum vb2_buffer_state result);
 void rk3288_vpu_power_on(struct rk3288_vpu_dev *vpu);
 
 /* Run ops for VP8 decoder */

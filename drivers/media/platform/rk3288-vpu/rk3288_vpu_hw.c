@@ -388,7 +388,7 @@ static const struct rk3288_vpu_codec_ops mode_ops[] = {
 		.init = rk3288_vpu_h264d_init,
 		.exit = rk3288_vpu_h264d_exit,
 		.run = rk3288_vpu_h264d_run,
-		.done = rk3288_vpu_run_done,
+		.done = rk3288_vpu_h264d_done,
 		.reset = rk3288_vpu_dec_reset,
 	},
 };

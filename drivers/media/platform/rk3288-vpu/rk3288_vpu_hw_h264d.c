@@ -308,7 +308,7 @@ static void rk3288_vpu_h264d_set_params(struct rk3288_vpu_ctx *ctx)
 {
 	const struct v4l2_ctrl_h264_decode_param *dec_param =
 						ctx->run.h264d.decode_param;
-	const struct v4l2_ctrl_h264_slice_param *slice =
+	struct v4l2_ctrl_h264_slice_param *slice =
 						ctx->run.h264d.slice_param;
 	const struct v4l2_ctrl_h264_sps *sps = ctx->run.h264d.sps;
 	const struct v4l2_ctrl_h264_pps *pps = ctx->run.h264d.pps;
@@ -387,6 +387,9 @@ static void rk3288_vpu_h264d_set_params(struct rk3288_vpu_ctx *ctx)
 		reg |= VDPU_REG_DEC_CTRL5_IDR_PIC_E;
 	vdpu_write_relaxed(vpu, reg, VDPU_REG_DEC_CTRL5);
 
+	if (ctx->frmidx == 374) {
+		slice->pic_order_cnt_bit_size = 0x10;
+	}
 	/* Decoder control register 6. */
 	reg = VDPU_REG_DEC_CTRL6_PPS_ID(slice->pic_parameter_set_id)
 		| VDPU_REG_DEC_CTRL6_REFIDX0_ACTIVE(
@@ -592,6 +595,21 @@ void rk3288_vpu_h264d_run(struct rk3288_vpu_ctx *ctx)
 	rk3288_vpu_h264d_set_ref(ctx);
 	rk3288_vpu_h264d_set_buffers(ctx);
 
+	{
+		char url[128];
+		char reg[2048] = "\0";
+		char tmp[20];
+		int i;
+
+		sprintf(url, "/tmp/reg_%03d.bin", ctx->frmidx);
+		for (i = 0; i < 60; ++i) {
+			sprintf(tmp, "reg[%03d]=%08x\n", i, vdpu_read(vpu, i * 4));
+			strcat(reg, tmp);
+		}
+
+		rockchip_vpu_write(url, reg, strlen(reg));
+	}
+
 	schedule_delayed_work(&vpu->watchdog_work, msecs_to_jiffies(2000));
 
 	/* Start decoding! */
@@ -606,4 +624,25 @@ void rk3288_vpu_h264d_run(struct rk3288_vpu_ctx *ctx)
 				| VDPU_REG_CONFIG_DEC_CLK_GATE_E,
 				VDPU_REG_CONFIG);
 	vdpu_write(vpu, VDPU_REG_INTERRUPT_DEC_E, VDPU_REG_INTERRUPT);
+}
+
+void rk3288_vpu_h264d_done(struct rk3288_vpu_ctx *ctx,
+			   enum vb2_buffer_state result)
+{
+	{
+		char url[128];
+		void *dst;
+
+		printk("frm %d out\n", ctx->frmidx - 1);
+		sprintf(url, "/tmp/nv12_%03d.yuv", ctx->frmidx - 1);
+
+		dst = vb2_plane_vaddr(&ctx->run.dst->b, 0);
+
+		if (!IS_ERR_OR_NULL(dst) &&
+		    vb2_get_plane_payload(&ctx->run.dst->b, 0) > 0) {
+			rockchip_vpu_write(url, dst,
+					   vb2_get_plane_payload(&ctx->run.dst->b, 0));
+		}
+	}
+	rk3288_vpu_run_done(ctx, result);
 }
