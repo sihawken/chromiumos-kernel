@@ -71,6 +71,23 @@
     },
     {
       "key": {
+        "uuid": "65b69677_9d884167",
+        "filename": "mm/vmscan.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 2083,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2017-06-07T00:15:02Z",
+      "side": 1,
+      "message": "This change makes it even more unlikely to go into SCAN_ANON mode. Is this really what we want?",
+      "revId": "390fe053af05dc9f5944d0ab1d9f5ddd2014dbd2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a20c636f_ecf7e83a",
         "filename": "mm/vmscan.c",
         "patchSetId": 1
@@ -137,6 +154,23 @@
       "revId": "390fe053af05dc9f5944d0ab1d9f5ddd2014dbd2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8eca626e_5fb9d572",
+        "filename": "mm/vmscan.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 3710,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2017-06-07T00:15:02Z",
+      "side": 1,
+      "message": "This replacement does not sound right even if we end up with the right result at call site, as we change meaning of the function. I\u0027d prefer if we did the min_filelist calculation explicitly zone_pagecache_reclaimable(). Also, would not we want to adjust the numbers even when we are running in RECLAIM_UNMAP mode?",
+      "revId": "390fe053af05dc9f5944d0ab1d9f5ddd2014dbd2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
