@@ -36,7 +36,10 @@ static inline unsigned long get_available_mem_adj(int lru_base)
 			global_page_state(lru_base + LRU_INACTIVE_FILE);
 	unsigned long dirty_mem = global_page_state(NR_FILE_DIRTY);
 	unsigned long min_file_mem = min_filelist_kbytes >> (PAGE_SHIFT - 10);
-	unsigned long available_file_mem = file_mem - dirty_mem - min_file_mem;
+	unsigned long clean_file_mem = file_mem - dirty_mem;
+	/* Conservatively estimate the amount of available_file_mem */
+	unsigned long available_file_mem = (clean_file_mem > min_file_mem) ?
+	    (clean_file_mem - min_file_mem) : 0;
 	unsigned long available_mem = free_mem + available_file_mem;
 	long _nr_swap_pages = get_nr_swap_pages();
 	/*
