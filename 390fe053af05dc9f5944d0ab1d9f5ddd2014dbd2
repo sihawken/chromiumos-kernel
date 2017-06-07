@@ -264,6 +264,29 @@
     },
     {
       "key": {
+        "uuid": "6815ed60_42fd00fb",
+        "filename": "mm/vmscan.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 3721,
+      "author": {
+        "id": 1179424
+      },
+      "writtenOn": "2017-06-07T03:12:20Z",
+      "side": 1,
+      "message": "the result of zone_pagecache_reclaimable() is compared against zone-\u003emin_unmapped_pages.\nzone-\u003emin_unmapped_pages is always 0 on non-NUMA system, zone_pagecache_reclaimable() would not affect the logic of non-NUMA system.",
+      "range": {
+        "startLine": 3721,
+        "startChar": 21,
+        "endLine": 3721,
+        "endChar": 47
+      },
+      "revId": "390fe053af05dc9f5944d0ab1d9f5ddd2014dbd2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "bdef24d1_a11b1207",
         "filename": "mm/vmscan.c",
         "patchSetId": 1
