@@ -311,6 +311,30 @@
     },
     {
       "key": {
+        "uuid": "61130c4f_311ca6f4",
+        "filename": "mm/vmscan.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 3721,
+      "author": {
+        "id": 1179424
+      },
+      "writtenOn": "2017-06-07T03:48:48Z",
+      "side": 1,
+      "message": "Checked again. zone_pagecache_reclaimable() is only present when CONFIG_NUMA is set.",
+      "parentUuid": "859a83db_0791fd52",
+      "range": {
+        "startLine": 3721,
+        "startChar": 21,
+        "endLine": 3721,
+        "endChar": 47
+      },
+      "revId": "390fe053af05dc9f5944d0ab1d9f5ddd2014dbd2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "bdef24d1_a11b1207",
         "filename": "mm/vmscan.c",
         "patchSetId": 1
