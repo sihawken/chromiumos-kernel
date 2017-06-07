@@ -339,6 +339,18 @@ config VIDEO_ROCKCHIP_VPU
 	  To compile this driver as a module, choose M here: the module
 	  will be called rockchip-vpu.
 
+config VIDEO_RK_CIF_ISP10
+	tristate "Rockchip cif isp10 camera sensors"
+	depends on VIDEO_V4L2 && I2C
+	select VIDEOBUF2_DMA_CONTIG
+	select VIDEOBUF2_VMALLOC
+	select MEDIA_CONTROLLER
+	default n
+
+	---help---
+	  Say Y here to enable selecting the
+	  rockchip cif isp10 camera sensors
+
 config VIDEO_TI_VPE_DEBUG
 	bool "VPE debug messages"
 	depends on VIDEO_TI_VPE
