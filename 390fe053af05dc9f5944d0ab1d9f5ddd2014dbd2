@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "190f371c_da65c63e",
+        "filename": "mm/vmscan.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 231,
+      "author": {
+        "id": 1000028
+      },
+      "writtenOn": "2017-06-07T00:44:25Z",
+      "side": 1,
+      "message": "Neither do I.  This has been one of my favorite criticisms of this subsystem.  Lots of random tuning with no explanation.",
+      "parentUuid": "1faa02c7_06c3cf31",
+      "range": {
+        "startLine": 227,
+        "startChar": 0,
+        "endLine": 231,
+        "endChar": 1
+      },
+      "revId": "390fe053af05dc9f5944d0ab1d9f5ddd2014dbd2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "c8ecd549_04f00cbd",
         "filename": "mm/vmscan.c",
         "patchSetId": 1
@@ -36,6 +60,30 @@
       "writtenOn": "2017-06-06T23:46:47Z",
       "side": 1,
       "message": "This function is functionally identical to the old one.",
+      "range": {
+        "startLine": 1962,
+        "startChar": 0,
+        "endLine": 1970,
+        "endChar": 1
+      },
+      "revId": "390fe053af05dc9f5944d0ab1d9f5ddd2014dbd2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a6397d6c_843c6299",
+        "filename": "mm/vmscan.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1970,
+      "author": {
+        "id": 1000028
+      },
+      "writtenOn": "2017-06-07T00:44:25Z",
+      "side": 1,
+      "message": "Yes.",
+      "parentUuid": "c8ecd549_04f00cbd",
       "range": {
         "startLine": 1962,
         "startChar": 0,
@@ -82,6 +130,24 @@
       "writtenOn": "2017-06-07T00:15:02Z",
       "side": 1,
       "message": "This change makes it even more unlikely to go into SCAN_ANON mode. Is this really what we want?",
+      "revId": "390fe053af05dc9f5944d0ab1d9f5ddd2014dbd2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "23b9548d_7cab4ab5",
+        "filename": "mm/vmscan.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 2083,
+      "author": {
+        "id": 1000028
+      },
+      "writtenOn": "2017-06-07T00:44:25Z",
+      "side": 1,
+      "message": "Uh isn\u0027t this the opposite?  Based on the following IF statement.",
+      "parentUuid": "65b69677_9d884167",
       "revId": "390fe053af05dc9f5944d0ab1d9f5ddd2014dbd2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -145,6 +211,30 @@
       "writtenOn": "2017-06-06T23:46:47Z",
       "side": 1,
       "message": "I worry that we might be churning here.  If we\u0027re at or below the \"filelist kbytes\" we\u0027ll keep calling shrink_list(), but there will be nothing to actually do.  Then we\u0027ll hit the \"nr_reclaimed \u003c nr_to_reclaim\" and go right back to where we were.  \n\nI think we need to fully break out of the while loop above if the file pages are below \"filelist kbytes\".",
+      "range": {
+        "startLine": 2250,
+        "startChar": 4,
+        "endLine": 2251,
+        "endChar": 23
+      },
+      "revId": "390fe053af05dc9f5944d0ab1d9f5ddd2014dbd2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4ad79b0d_7b2aeedb",
+        "filename": "mm/vmscan.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 2251,
+      "author": {
+        "id": 1000028
+      },
+      "writtenOn": "2017-06-07T00:44:25Z",
+      "side": 1,
+      "message": "This is really hard to analyze.  I am not fully comfortable with my observations, however:\n\n- we are talking about being slightly above min_filelist_kbytes.  What you say here is correct, but applies to when we\u0027re slightly below min_filelist_kbytes, and isn\u0027t this what Vovo was trying to fix with https://chromium-review.googlesource.com/c/487686/?\n\n- when we\u0027re slightly above min_filelist_kbytes, it\u0027s still OK to scan FILE pages aggressively. We may overshoot a bit but so what.  Shrink_list() checks for file_is_low(), but in this case that returns false, so the actual delta makes no difference.\n\nThis discussion reminds me of many similar discussions I have seen in the linux-mm list.  It is very difficult to understand the consequences of any change in this code.  You may very well be right, but it\u0027s difficult to prove it.  And even if you can prove me wrong (quite possible if not even probable) that still doesn\u0027t prove you right.",
+      "parentUuid": "b0a6c84b_bdeac925",
       "range": {
         "startLine": 2250,
         "startChar": 4,
