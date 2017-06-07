@@ -2160,5 +2160,6 @@ void intel_lr_context_resume(struct drm_i915_private *dev_priv)
 
 		ce->ring->head = 0;
 		ce->ring->tail = 0;
+		ce->ring->last_retired_head = -1;
 	}
 }
