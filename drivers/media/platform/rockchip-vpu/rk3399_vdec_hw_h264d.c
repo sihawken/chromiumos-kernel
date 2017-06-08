@@ -26,16 +26,19 @@
 /* Size with u32 units. */
 #define RKV_CABAC_INIT_BUFFER_SIZE	(3680 + 128)
 #define RKV_RPS_SIZE			(128 + 128)
-#define RKV_SPSPPS_SIZE			(256 * 32 + 128)
 #define RKV_SCALING_LIST_SIZE		(6 * 16 + 6 * 64 + 128)
 #define RKV_ERROR_INFO_SIZE		(256 * 144 * 4)
+
+struct hw_pps_packet {
+	u8 info[32];
+};
 
 /* Data structure describing auxiliary buffer format. */
 struct rk3399_vdec_h264d_priv_tbl {
 	u8 cabac_table[RKV_CABAC_INIT_BUFFER_SIZE];
 	u8 scaling_list[RKV_SCALING_LIST_SIZE];
 	u8 rps[RKV_RPS_SIZE];
-	u8 pps[RKV_SPSPPS_SIZE];
+	struct hw_pps_packet pps[256];
 	u8 err_info[RKV_ERROR_INFO_SIZE];
 };
 
@@ -208,16 +211,20 @@ static void rk3399_vdec_h264d_assemble_hw_pps(struct rockchip_vpu_ctx *ctx)
 		ctx->hw.h264d.priv_tbl.cpu;
 	u32 scaling_distance;
 	dma_addr_t scaling_list_address;
-	u8 *hw_pps = priv_tbl->pps;
+	u8 *hw_pps;
 	u32 i;
 
-	memset(hw_pps, 0, RKV_SPSPPS_SIZE);
+	/*
+	 * HW read the SPS/PPS informantion from PPS packet index by PPS id.
+	 * offset from the base can be calculated by PPS_id * 32 (size per PPS
+	 * packet unit). so the driver copy SPS/PPS information to all the PPS
+	 * packet unit for HW accessing.
+	 */
+	hw_pps = priv_tbl->pps[pps->pic_parameter_set_id].info;
+	memset(hw_pps, 0, 32);
 
 #define WRITE_PPS(value, field)	WRITE_HEADER(value, (u32 *)hw_pps, field)
 	/* write sps */
-	WRITE_PPS(-1, SEQ_PARAMETER_SET_ID);
-	WRITE_PPS(-1, PROFILE_IDC);
-	WRITE_PPS(-1, CONSTRAINT_SET3_FLAG);
 	WRITE_PPS(sps->chroma_format_idc, CHROMA_FORMAT_IDC);
 	WRITE_PPS(sps->bit_depth_luma_minus8 + 8, BIT_DEPTH_LUMA);
 	WRITE_PPS(sps->bit_depth_chroma_minus8 + 8, BIT_DEPTH_CHROMA);
@@ -241,8 +248,6 @@ static void rk3399_vdec_h264d_assemble_hw_pps(struct rockchip_vpu_ctx *ctx)
 		  DIRECT_8X8_INFERENCE_FLAG);
 
 	/* write pps */
-	WRITE_PPS(-1, PIC_PARAMETER_SET_ID);
-	WRITE_PPS(-1, PPS_SEQ_PARAMETER_SET_ID);
 	WRITE_PPS(pps->flags & V4L2_H264_PPS_FLAG_ENTROPY_CODING_MODE,
 		  ENTROPY_CODING_MODE_FLAG);
 	WRITE_PPS((pps->flags &
