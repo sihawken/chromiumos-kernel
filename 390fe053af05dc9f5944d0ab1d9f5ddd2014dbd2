@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "e2f9782d_1accb759",
+        "filename": "mm/vmscan.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 231,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2017-06-08T23:05:04Z",
+      "side": 1,
+      "message": "Here is explanation for the 6. Whether it is clear enough I\u0027ll let you judge ;)\n\ncommit 4ff1ffb4870b007b86f21e5f27eeb11498c4c077\nAuthor: Nick Piggin \u003cnpiggin@suse.de\u003e\nDate:   Mon Sep 25 23:31:28 2006 -0700\n\n    [PATCH] oom: reclaim_mapped on oom\n    \n    Potentially it takes several scans of the lru lists before we can even start\n    reclaiming pages.\n    \n    mapped pages, with young ptes can take 2 passes on the active list + one on\n    the inactive list.  But reclaim_mapped may not always kick in instantly, so it\n    could take even more than that.\n    \n    Raise the threshold for marking a zone as all_unreclaimable from a factor of 4\n    time the pages in the zone to 6.  Introduce a mechanism to force\n    reclaim_mapped if we\u0027ve reached a factor 3 and still haven\u0027t made progress.\n    \n    Previously, a customer doing stress testing was able to easily OOM the box\n    after using only a small fraction of its swap (~100MB).  After the patches, it\n    would only OOM after having used up all swap (~800MB).",
+      "parentUuid": "190f371c_da65c63e",
+      "range": {
+        "startLine": 227,
+        "startChar": 0,
+        "endLine": 231,
+        "endChar": 1
+      },
+      "revId": "390fe053af05dc9f5944d0ab1d9f5ddd2014dbd2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "c8ecd549_04f00cbd",
         "filename": "mm/vmscan.c",
         "patchSetId": 1
