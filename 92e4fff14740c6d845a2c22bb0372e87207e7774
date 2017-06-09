@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "3fe994d0_26862ad2",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1128561
+      },
+      "writtenOn": "2017-06-09T04:45:06Z",
+      "side": 1,
+      "message": "I guess when the fb driver layers on top of the DRM driver, it isn\u0027t constrained by vsync and can become somewhat backlogged. But I didn\u0027t dig deeper into this assumption. After proving it was happening, I fixed the bug directly.",
+      "parentUuid": "c4c761c4_ec44801a",
+      "range": {
+        "startLine": 9,
+        "startChar": 13,
+        "endLine": 9,
+        "endChar": 68
+      },
+      "revId": "92e4fff14740c6d845a2c22bb0372e87207e7774",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1b27ce17_0299527d",
         "filename": "/COMMIT_MSG",
         "patchSetId": 1
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "5e20bf18_19a42555",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1128561
+      },
+      "writtenOn": "2017-06-09T04:45:06Z",
+      "side": 1,
+      "message": "It should not be required. We are using it for an internal prototype. I Am working on (but don\u0027t yet have) support in our composerhal+gralloc for a DRM display driver. I did try using the MTK DRM driver directly, but I would get strange hangs which looked like display MMU problems, most likely due to bugs in the DRM driver. After I investigate this more I will fix it and upload another review.",
+      "parentUuid": "1b27ce17_0299527d",
+      "range": {
+        "startLine": 18,
+        "startChar": 17,
+        "endLine": 18,
+        "endChar": 28
+      },
+      "revId": "92e4fff14740c6d845a2c22bb0372e87207e7774",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "126f1e59_9b924bfe",
         "filename": "/COMMIT_MSG",
         "patchSetId": 1
@@ -59,6 +107,30 @@
       "writtenOn": "2017-06-09T04:35:31Z",
       "side": 1,
       "message": "Patch needs a BUG\u003d ... in the new bug you can describe how to \"boot to android desktop on elm\", and also document the \u0027unreference list\u0027 corruption that you see (ie a backtrace).",
+      "range": {
+        "startLine": 31,
+        "startChar": 0,
+        "endLine": 31,
+        "endChar": 35
+      },
+      "revId": "92e4fff14740c6d845a2c22bb0372e87207e7774",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "eac69601_20ae4df3",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1128561
+      },
+      "writtenOn": "2017-06-09T04:45:06Z",
+      "side": 1,
+      "message": "Sure, I\u0027ll file a bug and update this review with the reference. Thanks for reviewing.",
+      "parentUuid": "126f1e59_9b924bfe",
       "range": {
         "startLine": 31,
         "startChar": 0,
