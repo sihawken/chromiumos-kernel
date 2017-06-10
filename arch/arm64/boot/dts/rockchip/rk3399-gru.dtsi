@@ -924,6 +924,8 @@ ap_i2c_audio: &i2c8 {
 		interrupts = <1 IRQ_TYPE_LEVEL_LOW>;
 		spi-max-frequency = <3000000>;
 
+		cs-gpios = <&gpio2 23 GPIO_ACTIVE_HIGH>;
+
 		i2c_tunnel: i2c-tunnel {
 			compatible = "google,cros-ec-i2c-tunnel";
 			google,remote-bus = <4>;
@@ -951,6 +953,10 @@ ap_i2c_audio: &i2c8 {
 		};
 
 	};
+};
+
+&spi5_cs0 {
+	rockchip,pins = <2 23 RK_FUNC_GPIO &pcfg_pull_up>;
 };
 
 &tsadc {

@@ -15,6 +15,7 @@
 
 #include <linux/clk.h>
 #include <linux/dmaengine.h>
+#include <linux/gpio.h>
 #include <linux/module.h>
 #include <linux/of.h>
 #include <linux/pinctrl/consumer.h>
@@ -295,6 +296,34 @@ static void rockchip_spi_set_cs(struct spi_device *spi, bool enable)
 	writel_relaxed(ser, rs->regs + ROCKCHIP_SPI_SER);
 
 	pm_runtime_put_sync(rs->dev);
+}
+
+static int rockchip_spi_setup(struct spi_device *spi)
+{
+	int ret = 0;
+
+	if (gpio_is_valid(spi->cs_gpio)) {
+		unsigned long flags;
+
+		flags = GPIOF_DIR_OUT;
+		if (spi->mode & SPI_CS_HIGH)
+			flags |= GPIOF_INIT_LOW;
+		else
+			flags |= GPIOF_INIT_HIGH;
+
+		ret = gpio_request_one(spi->cs_gpio, flags,
+				dev_name(&spi->dev));
+		if (ret < 0)
+			dev_err(&spi->dev, "failed to request cs gpio!\n");
+	}
+
+	return ret;
+}
+
+static void rockchip_spi_cleanup(struct spi_device *spi)
+{
+	if (gpio_is_valid(spi->cs_gpio))
+		gpio_free(spi->cs_gpio);
 }
 
 static int rockchip_spi_prepare_message(struct spi_master *master,
@@ -744,6 +773,8 @@ static int rockchip_spi_probe(struct platform_device *pdev)
 	master->bits_per_word_mask = SPI_BPW_MASK(16) | SPI_BPW_MASK(8);
 
 	master->set_cs = rockchip_spi_set_cs;
+	master->setup = rockchip_spi_setup;
+	master->cleanup = rockchip_spi_cleanup;
 	master->prepare_message = rockchip_spi_prepare_message;
 	master->unprepare_message = rockchip_spi_unprepare_message;
 	master->transfer_one = rockchip_spi_transfer_one;
