@@ -930,8 +930,8 @@ ap_i2c_audio: &i2c8 {
 	dr_mode = "host";
 };
 
-#include <arm/cros-ec-keyboard.dtsi>
-#include <arm/cros-ec-sbs.dtsi>
+#include <common/cros-ec-keyboard.dtsi>
+#include <common/cros-ec-sbs.dtsi>
 
 &pinctrl {
 	/*
