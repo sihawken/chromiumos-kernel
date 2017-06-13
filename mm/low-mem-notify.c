@@ -29,12 +29,23 @@
 #include <linux/poll.h>
 #include <linux/slab.h>
 #include <linux/mm.h>
+#include <linux/ctype.h>
+
+#define MB (1 << 20)
 
 static DECLARE_WAIT_QUEUE_HEAD(low_mem_wait);
 static atomic_t low_mem_state = ATOMIC_INIT(0);
-unsigned low_mem_margin_mb = 50;
+
+/* list of thresholds, 0 means not used, should be in ascending order */
+unsigned long low_mem_thold_mb[LOW_MEM_THOLD_CNT_MAX] = {50, 0, 0 };
+unsigned int low_mem_thold_count = 1;
+
+/* last observed threshold */
+unsigned int thold_last = UINT_MAX;
 bool low_mem_margin_enabled = true;
-unsigned long low_mem_minfree;
+
+/* threshold amounts in pages */
+unsigned long low_mem_tholds[LOW_MEM_THOLD_CNT_MAX];
 unsigned int low_mem_ram_vs_swap_weight = 4;
 
 /*
@@ -43,7 +54,7 @@ unsigned int low_mem_ram_vs_swap_weight = 4;
  * non-trivial steps.
  */
 unsigned long low_mem_lowest_seen_anon_mem;
-const unsigned long low_mem_anon_mem_delta = 10 * 1024 * 1024 / PAGE_SIZE;
+const unsigned long low_mem_anon_mem_delta = 10 * MB / PAGE_SIZE;
 
 struct low_mem_notify_file_info {
 	unsigned long unused;
@@ -109,23 +120,33 @@ EXPORT_SYMBOL(low_mem_notify_fops);
 static ssize_t low_mem_margin_show(struct kobject *kobj,
 				  struct kobj_attribute *attr, char *buf)
 {
-	if (low_mem_margin_enabled)
-		return sprintf(buf, "%u\n", low_mem_margin_mb);
-	else
+	if (low_mem_margin_enabled && low_mem_thold_count) {
+		int i;
+		ssize_t written = 0;
+
+		for (i = 0; i < low_mem_thold_count; i++)
+			written += sprintf(buf + written, "%lu ",
+					   low_mem_thold_mb[i]);
+		written += sprintf(buf + written, "\n");
+		return written;
+	} else
 		return sprintf(buf, "off\n");
 }
 
 static unsigned low_mem_margin_to_minfree(unsigned margin_mb)
 {
-	return margin_mb * (1024 * 1024 / PAGE_SIZE);
+	return margin_mb * (MB / PAGE_SIZE);
 }
 
 static ssize_t low_mem_margin_store(struct kobject *kobj,
 				    struct kobj_attribute *attr,
 				    const char *buf, size_t count)
 {
-	int err;
-	unsigned long margin;
+	int i;
+	const char *start = buf;
+	unsigned long tholds[LOW_MEM_THOLD_CNT_MAX];
+
+	memset(tholds, 0, sizeof(tholds));
 	/*
 	 * Even though the API does not say anything about this, the string in
 	 * buf is zero-terminated (as long as count < PAGE_SIZE) because buf is
@@ -143,18 +164,44 @@ static ssize_t low_mem_margin_store(struct kobject *kobj,
 		return count;
 	}
 
-	err = kstrtoul(buf, 10, &margin);
-	if (err)
-		return -EINVAL;
-	if (margin * ((1024 * 1024) / PAGE_SIZE) > totalram_pages)
-		return -EINVAL;
-	/* Notify when the "free" memory is below margin megabytes. */
-	low_mem_margin_enabled = true;
-	low_mem_margin_mb = (unsigned int) margin;
+	/* takes a space separated list of thresholds in ascending order */
+	for (i = 0; i < LOW_MEM_THOLD_CNT_MAX; i++) {
+		char *endp;
+
+		tholds[i] = simple_strtoul(start, &endp, 0);
+		if (!endp || endp == start)
+			break;
+
+		/* make sure each is larger than the last one*/
+		if (i && tholds[i] <= tholds[i - 1]) {
+			pr_warn("thresholds not in increasing order: %lu then %lu\n",
+				tholds[i - 1], tholds[i]);
+			return -EINVAL;
+		}
+
+		if (tholds[i] * (MB / PAGE_SIZE) > totalram_pages)
+			return -EINVAL;
+
+		/* assume one space between each value */
+		if (!(*endp == '\0' || isspace(*endp)))
+			return -EINVAL;
+
+		start = endp + 1;
+	}
+
+	low_mem_thold_count = i;
+	low_mem_margin_enabled = !!low_mem_thold_count;
+
+	memcpy(low_mem_thold_mb, tholds, sizeof(low_mem_thold_mb));
+
 	/* Convert to pages outside the allocator fast path. */
-	low_mem_minfree = low_mem_margin_to_minfree(low_mem_margin_mb);
-	pr_info("low_mem: setting minfree to %lu kB\n",
-		low_mem_minfree * (PAGE_SIZE / 1024));
+	for (i = 0; i < low_mem_thold_count; i++) {
+		low_mem_tholds[i] =
+			low_mem_margin_to_minfree(low_mem_thold_mb[i]);
+		pr_info("low_mem: threshold[%d] %lu MB\n", i,
+			low_mem_tholds[i] * PAGE_SIZE / MB);
+	}
+
 	return count;
 }
 LOW_MEM_ATTR(margin);
@@ -193,7 +240,7 @@ static ssize_t low_mem_available_show(struct kobject *kobj,
 	unsigned long available_mem = get_available_mem_adj(lru_base);
 
 	return sprintf(buf, "%lu\n",
-		       available_mem / (1024 * 1024 / PAGE_SIZE));
+		       available_mem / (MB / PAGE_SIZE));
 }
 
 static ssize_t low_mem_available_store(struct kobject *kobj,
@@ -216,12 +263,23 @@ static struct attribute_group low_mem_attr_group = {
 	.name = "chromeos-low_mem",
 };
 
+
+void low_mem_thold_notify(void)
+{
+	sysfs_notify(mm_kobj, low_mem_attr_group.name, "available");
+}
+
 static int __init low_mem_init(void)
 {
+	int i;
 	int err = sysfs_create_group(mm_kobj, &low_mem_attr_group);
 	if (err)
 		pr_err("low_mem: register sysfs failed\n");
-	low_mem_minfree = low_mem_margin_to_minfree(low_mem_margin_mb);
+
+	for (i = 0; i < low_mem_thold_count; i++)
+		low_mem_tholds[i] =
+			low_mem_margin_to_minfree(low_mem_thold_mb[i]);
+
 	low_mem_lowest_seen_anon_mem = totalram_pages;
 	return err;
 }
