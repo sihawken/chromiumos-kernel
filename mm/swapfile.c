@@ -2196,7 +2196,8 @@ static struct swap_info_struct *alloc_swap_info(void)
 }
 
 #ifdef CONFIG_DISK_BASED_SWAP
-int sysctl_disk_based_swap;
+/* TODO: This is unused and will be removed in future version. */
+int sysctl_disk_based_swap = 1;
 #endif
 
 static int claim_swapfile(struct swap_info_struct *p, struct inode *inode)
@@ -2224,7 +2225,7 @@ static int claim_swapfile(struct swap_info_struct *p, struct inode *inode)
 			return error;
 		p->flags |= SWP_BLKDEV;
 #ifdef CONFIG_DISK_BASED_SWAP
-	} else if (sysctl_disk_based_swap && S_ISREG(inode->i_mode)) {
+	} else if (S_ISREG(inode->i_mode)) {
 		p->bdev = inode->i_sb->s_bdev;
 		mutex_lock(&inode->i_mutex);
 		if (IS_SWAPFILE(inode))
@@ -2607,7 +2608,9 @@ bad_swap:
 	vfree(cluster_info);
 	if (swap_file) {
 		if (inode && S_ISREG(inode->i_mode)) {
+#ifdef CONFIG_DISK_BASED_SWAP
 			mutex_unlock(&inode->i_mutex);
+#endif
 			inode = NULL;
 		}
 		filp_close(swap_file, NULL);

@@ -1699,7 +1699,7 @@ static struct ctl_table vm_table[] = {
 		.maxlen		= sizeof(sysctl_disk_based_swap),
 		.mode		= 0644,
 		.proc_handler	= proc_dointvec_minmax,
-		.extra1		= &zero,
+		.extra1		= &one,
 		.extra2		= &one,
 	},
 #endif
