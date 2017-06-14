@@ -2195,9 +2195,6 @@ static struct swap_info_struct *alloc_swap_info(void)
 	return p;
 }
 
-/* This sysctl is only exposed when CONFIG_DISK_BASED_SWAP is enabled. */
-int sysctl_disk_based_swap;
-
 static int claim_swapfile(struct swap_info_struct *p, struct inode *inode,
 			  bool allow_disk_based_swap)
 {
@@ -2430,7 +2427,11 @@ SYSCALL_DEFINE2(swapon, const char __user *, specialfile, int, swap_flags)
 	unsigned long *frontswap_map = NULL;
 	struct page *page = NULL;
 	struct inode *inode = NULL;
-	bool allow_disk_based_swap = sysctl_disk_based_swap ? true : false;
+#ifdef CONFIG_DISK_BASED_SWAP
+	bool allow_disk_based_swap = true;
+#else
+	bool allow_disk_based_swap = false;
+#endif
 
 	if (swap_flags & ~SWAP_FLAGS_VALID)
 		return -EINVAL;
