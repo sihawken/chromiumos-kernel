@@ -105,6 +105,24 @@
       "revId": "d4a5ee84bde6476f98d4ab9b190c2654ef184718",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c576e6c5_c591220c",
+        "filename": "mm/swapfile.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 2433,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2017-06-15T18:04:44Z",
+      "side": 1,
+      "message": "I did not suggest to use #ifdef. I suggested to use IS_ENABLED(), which I personally find less intrusive than #ifdef, and which ensures compilability in both cases. I don\u0027t see how this should count as \"compiling out arbitrary sections of code\", or how it would result in any unaddressed corner cases. I would instead argue that this is a rare case where code similarity can be mathematically proven. While I do understand that the additional parameter made sense to resolve the earlier race condition, I don\u0027t really see how retaining it in the final code provides any benefits. On the other side, I do see that _you_ have strong feelings about retaining the #ifdefs, the variable, and the additional function parameter. I\u0027ll therefore approve this CL as-is, since I don\u0027t think it is worth arguing about it.",
+      "parentUuid": "b08e9092_1ec6816d",
+      "revId": "d4a5ee84bde6476f98d4ab9b190c2654ef184718",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
