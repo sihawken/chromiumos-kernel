@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "a8276101_b0b9c3e4",
+        "filename": "mm/swapfile.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 2199,
+      "author": {
+        "id": 1124769
+      },
+      "writtenOn": "2017-06-15T17:29:12Z",
+      "side": 1,
+      "message": "Ah. Forgot to remove this. Done now.",
+      "parentUuid": "eb06a152_f64257f4",
+      "revId": "d4a5ee84bde6476f98d4ab9b190c2654ef184718",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1191c279_4427271a",
         "filename": "mm/swapfile.c",
         "patchSetId": 2
@@ -66,6 +84,24 @@
       "side": 1,
       "message": "Upstream doesn\u0027t have the additional argument to claim_swapfile(). Using IS_ENABLED(CONFIG_DISK_BASED_SWAP) instead of the additional variable and function argument would limit the changes a bit further.",
       "parentUuid": "c49f454f_1146da85",
+      "revId": "d4a5ee84bde6476f98d4ab9b190c2654ef184718",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b08e9092_1ec6816d",
+        "filename": "mm/swapfile.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 2433,
+      "author": {
+        "id": 1124769
+      },
+      "writtenOn": "2017-06-15T17:29:12Z",
+      "side": 1,
+      "message": "Upstream doesn\u0027t have additional #ifdef in claim_swapfile() either :)\nIts arguable which is better - additional arg or a #ifdef.\nI personally find that compiling out arbitrary sections of the code based on #ifdef really disturbing. It results in lot of corner cases that does\u0027t get tested if the developer is not checking all permutations \u0026 combinations of config options (realistically no one does that).\nThis is much cleaner IMO. claim_swapfile() is called only from one place. Any changes as a result of rebase/merges from upstream will be identified at compilation time itself irrespective of what config you are building with. \n\nBut I guess its a personal preference. If I have not managed to convince you, I can add back the #ifdef instead of allow_disk_based_swap. (I might as well merge the two patches into one in that case). WDYT?",
+      "parentUuid": "8f2418f7_85bc48a4",
       "revId": "d4a5ee84bde6476f98d4ab9b190c2654ef184718",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
