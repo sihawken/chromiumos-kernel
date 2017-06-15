@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1191c279_4427271a",
+        "filename": "mm/swapfile.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 2433,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2017-06-15T03:08:11Z",
+      "side": 1,
+      "message": "this results in a lot of deviation vs. upstream.",
+      "revId": "d4a5ee84bde6476f98d4ab9b190c2654ef184718",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
