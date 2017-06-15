@@ -16,6 +16,24 @@
       "revId": "d4a5ee84bde6476f98d4ab9b190c2654ef184718",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c49f454f_1146da85",
+        "filename": "mm/swapfile.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 2433,
+      "author": {
+        "id": 1124769
+      },
+      "writtenOn": "2017-06-15T16:38:20Z",
+      "side": 1,
+      "message": "Why do you think so? Upstream has disk based swap enabled by default (this config option is chromiumos specific). So the entire behavior here is identical to upstream when CONFIG_DISK_BASED_SWAP is enabled.\nAm I missing something?",
+      "parentUuid": "1191c279_4427271a",
+      "revId": "d4a5ee84bde6476f98d4ab9b190c2654ef184718",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
