@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "eb06a152_f64257f4",
+        "filename": "mm/swapfile.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 2199,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2017-06-15T16:55:17Z",
+      "side": 1,
+      "message": "AFAICS this is now unused.",
+      "revId": "d4a5ee84bde6476f98d4ab9b190c2654ef184718",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1191c279_4427271a",
         "filename": "mm/swapfile.c",
         "patchSetId": 2
@@ -31,6 +48,24 @@
       "side": 1,
       "message": "Why do you think so? Upstream has disk based swap enabled by default (this config option is chromiumos specific). So the entire behavior here is identical to upstream when CONFIG_DISK_BASED_SWAP is enabled.\nAm I missing something?",
       "parentUuid": "1191c279_4427271a",
+      "revId": "d4a5ee84bde6476f98d4ab9b190c2654ef184718",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8f2418f7_85bc48a4",
+        "filename": "mm/swapfile.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 2433,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2017-06-15T16:55:17Z",
+      "side": 1,
+      "message": "Upstream doesn\u0027t have the additional argument to claim_swapfile(). Using IS_ENABLED(CONFIG_DISK_BASED_SWAP) instead of the additional variable and function argument would limit the changes a bit further.",
+      "parentUuid": "c49f454f_1146da85",
       "revId": "d4a5ee84bde6476f98d4ab9b190c2654ef184718",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
