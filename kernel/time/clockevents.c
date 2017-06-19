@@ -355,15 +355,14 @@ static int clockevents_program_freeze_event(struct clock_event_device *dev,
 		delta_ns = (int64_t) dev->max_delta_ns;
 	}
 
-	clockevents_set_mode(dev, CLOCK_EVT_MODE_RESUME);
-	clockevents_set_mode(dev, CLOCK_EVT_MODE_ONESHOT);
+	clockevents_switch_state(dev, CLOCK_EVT_STATE_ONESHOT);
 	delta_ns = max_t(int64_t, delta_ns, dev->min_delta_ns);
 	clc = ((unsigned long long) delta_ns * dev->mult) >> dev->shift;
 	ret = dev->set_next_event((unsigned long) clc, dev);
 	if (ret < 0) {
 		printk_deferred(KERN_WARNING
 				"Failed to program freeze event\n");
-		clockevents_set_mode(dev, CLOCK_EVT_MODE_SHUTDOWN);
+		clockevents_switch_state(dev, CLOCK_EVT_STATE_SHUTDOWN);
 	} else {
 		dev->freeze_event_programmed = true;
 	}
@@ -384,7 +383,7 @@ static void clockevents_cleanup_freeze_event(struct clock_event_device *dev)
 	if (!(dev->features & CLOCK_EVT_FEAT_FREEZE))
 		return;
 
-	clockevents_set_mode(dev, CLOCK_EVT_MODE_SHUTDOWN);
+	clockevents_switch_state(dev, CLOCK_EVT_STATE_SHUTDOWN);
 	dev->freeze_event_programmed = false;
 }
 
@@ -423,7 +422,7 @@ int timed_freeze(struct timed_freeze_ops *ops, void *data, ktime_t delta)
 	}
 
 	dev = td->evtdev;
-	if (dev->mode != CLOCK_EVT_MODE_SHUTDOWN) {
+	if (dev->state_use_accessors != CLOCK_EVT_STATE_SHUTDOWN) {
 		printk_deferred(KERN_WARNING
 				"[%s] called while clock event device in use\n",
 				__func__);
