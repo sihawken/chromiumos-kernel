@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a46df96b_fe1cac2c",
+        "filename": "drivers/gpu/arm/midgard/mali_kbase_sync_user.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2017-06-20T03:42:03Z",
+      "side": 1,
+      "message": "did you add this just to avoid a \"goto exit\" statement? Do you know that fget() will take the rcu lock and block everyone else, so it can be pretty heavy-handed, much more than a goto? :)",
+      "revId": "d054f9ef2650ead69e1e14a88cc494962ab4e393",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
