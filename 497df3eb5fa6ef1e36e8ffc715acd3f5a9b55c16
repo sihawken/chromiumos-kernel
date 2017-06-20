@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "64679440_f77b0f77",
+        "filename": "drivers/gpu/drm/img-rogue/module_common.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 178,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2017-06-20T08:40:53Z",
+      "side": 1,
+      "message": "I think we removed these symbols to avoid clash between 1.7 and 1.8 drivers.",
+      "revId": "497df3eb5fa6ef1e36e8ffc715acd3f5a9b55c16",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
