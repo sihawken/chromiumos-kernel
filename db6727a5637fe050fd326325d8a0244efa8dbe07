@@ -22,6 +22,30 @@
       "revId": "db6727a5637fe050fd326325d8a0244efa8dbe07",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "908e0812_6327f0e4",
+        "filename": "drivers/gpu/drm/i915/i915_gem_shrinker.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 267,
+      "author": {
+        "id": 1115020
+      },
+      "writtenOn": "2017-06-20T17:51:03Z",
+      "side": 1,
+      "message": "Hi Tarun, it looks like I fixed this up improperly in the revert, thanks for catching this! Do you want to fix it or should i?",
+      "parentUuid": "7d1ca6b5_3af2eb61",
+      "range": {
+        "startLine": 267,
+        "startChar": 6,
+        "endLine": 267,
+        "endChar": 36
+      },
+      "revId": "db6727a5637fe050fd326325d8a0244efa8dbe07",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
