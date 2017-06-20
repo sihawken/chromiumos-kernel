@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a0e54a08_112cae90",
+        "filename": "arch/arm/boot/dts/rk3288-fievel-rev0.dts",
+        "patchSetId": 1
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2017-06-20T01:29:15Z",
+      "side": 1,
+      "message": "This and vcc50_hdmi are fun. I suppose ASCII decides that \u00275\u0027 comes before \u0027_\u0027.",
+      "range": {
+        "startLine": 177,
+        "startChar": 1,
+        "endLine": 177,
+        "endChar": 7
+      },
+      "revId": "0ba99802ad7ec59524fb2d64b2a6f710db18467b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
