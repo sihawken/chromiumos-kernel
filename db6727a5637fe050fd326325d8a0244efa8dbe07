@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7d1ca6b5_3af2eb61",
+        "filename": "drivers/gpu/drm/i915/i915_gem_shrinker.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 267,
+      "author": {
+        "id": 1143264
+      },
+      "writtenOn": "2017-06-20T17:48:30Z",
+      "side": 1,
+      "message": "Hi Justin,\nWhile backporting some i915 patches, I hit a conflict and noticed that the _invert_ operator is missing here. Upstream says: \"if (!i915_gem_object_is_active(obj) \u0026\u0026 can_release_pages(obj))\" here.\n\nSo I was wondering if the change in this CL is as intended or not.\n\nThanks,\nTarun",
+      "range": {
+        "startLine": 267,
+        "startChar": 6,
+        "endLine": 267,
+        "endChar": 36
+      },
+      "revId": "db6727a5637fe050fd326325d8a0244efa8dbe07",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
