@@ -46,6 +46,30 @@
       "revId": "db6727a5637fe050fd326325d8a0244efa8dbe07",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1ae0503e_8c4f94a0",
+        "filename": "drivers/gpu/drm/i915/i915_gem_shrinker.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 267,
+      "author": {
+        "id": 1143264
+      },
+      "writtenOn": "2017-06-20T17:55:26Z",
+      "side": 1,
+      "message": "Hey Justin, \n\nI\u0027ll have around 200 patches (at least 1+ week) to merge before I get to this conflict, so if you think that this could cause bad bugs then you should make the change, otherwise I\u0027ll get it changed in my huge series.",
+      "parentUuid": "908e0812_6327f0e4",
+      "range": {
+        "startLine": 267,
+        "startChar": 6,
+        "endLine": 267,
+        "endChar": 36
+      },
+      "revId": "db6727a5637fe050fd326325d8a0244efa8dbe07",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
