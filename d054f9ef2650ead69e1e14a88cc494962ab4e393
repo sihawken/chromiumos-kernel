@@ -16,6 +16,24 @@
       "revId": "d054f9ef2650ead69e1e14a88cc494962ab4e393",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ce8e44a7_6ffc6b90",
+        "filename": "drivers/gpu/arm/midgard/mali_kbase_sync_user.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1150560
+      },
+      "writtenOn": "2017-06-21T23:00:38Z",
+      "side": 1,
+      "message": "No, this is to replace sync file fdget which is invoked by callee of kbase_stream_create_fence after fence is created.\nInstead we return sync_file and do fdget here.",
+      "parentUuid": "a46df96b_fe1cac2c",
+      "revId": "d054f9ef2650ead69e1e14a88cc494962ab4e393",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
