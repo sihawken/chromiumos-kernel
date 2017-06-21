@@ -22,6 +22,30 @@
       "revId": "651799fee1463edb8aafd3e212fcb0eb652f86f4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "23a7ff40_dfb867c3",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1148694
+      },
+      "writtenOn": "2017-06-21T18:36:48Z",
+      "side": 1,
+      "message": "If you see the upstream change ioremap()/iounmap() is done in tpm_tis_pnp_init()/tpm_tis_pnp_remove() respectively.",
+      "parentUuid": "05684655_9decbde5",
+      "range": {
+        "startLine": 17,
+        "startChar": 43,
+        "endLine": 19,
+        "endChar": 14
+      },
+      "revId": "651799fee1463edb8aafd3e212fcb0eb652f86f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
