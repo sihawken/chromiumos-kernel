@@ -46,6 +46,29 @@
       "revId": "651799fee1463edb8aafd3e212fcb0eb652f86f4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3eac6fcb_778902e0",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1202204
+      },
+      "writtenOn": "2017-06-21T18:39:11Z",
+      "side": 1,
+      "message": "Changing to \"explicitly defined INTEL_FAM6_ATOM_AIRMONT.\" would be more clear.  I had to compare the from list patch with the backport to see what \"it\" was.",
+      "range": {
+        "startLine": 23,
+        "startChar": 16,
+        "endLine": 23,
+        "endChar": 26
+      },
+      "revId": "651799fee1463edb8aafd3e212fcb0eb652f86f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
