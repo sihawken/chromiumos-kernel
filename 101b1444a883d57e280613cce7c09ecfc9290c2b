@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "af5070ce_f01ee650",
+        "filename": "drivers/gpu/drm/evdi/evdi_drv.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1150560
+      },
+      "writtenOn": "2017-06-21T19:24:31Z",
+      "side": 1,
+      "message": "Any reason this is set?\nI am not sure it is wise to pretend vblanks can be enabled. Can DRM layer and userspace now think that they can rely on vblank events, waiting for vblanks and so on?\n\nIt could be probably also good idea to point .get_vblank_counter to drm_vblank_no_hw_counter",
+      "revId": "101b1444a883d57e280613cce7c09ecfc9290c2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
