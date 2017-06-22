@@ -2044,7 +2044,7 @@ static int prctl_update_vma_anon_name(struct vm_area_struct *vma,
 		goto out;
 	}
 
-	pgoff = vma->vm_pgoff + ((start - vma->vm_start) >> PAGE_SHIFT);
+	pgoff = vma->vm_pgoff + ((start - vm_start_gap(vma)) >> PAGE_SHIFT);
 	*prev = vma_merge(mm, *prev, start, end, vma->vm_flags, vma->anon_vma,
 				vma->vm_file, pgoff, vma_policy(vma),
 				name_addr);
@@ -2055,7 +2055,7 @@ static int prctl_update_vma_anon_name(struct vm_area_struct *vma,
 
 	*prev = vma;
 
-	if (start != vma->vm_start) {
+	if (start != vm_start_gap(vma)) {
 		error = split_vma(mm, vma, start, 1);
 		if (error)
 			goto out;
@@ -2091,7 +2091,7 @@ static int prctl_set_vma_anon_name(unsigned long start, unsigned long end,
 	 * - this matches the handling in madvise.
 	 */
 	vma = find_vma_prev(current->mm, start, &prev);
-	if (vma && start > vma->vm_start)
+	if (vma && start > vm_start_gap(vma))
 		prev = vma;
 
 	for (;;) {
@@ -2101,19 +2101,19 @@ static int prctl_set_vma_anon_name(unsigned long start, unsigned long end,
 			return error;
 
 		/* Here start < (end|vma->vm_end). */
-		if (start < vma->vm_start) {
+		if (start < vm_start_gap(vma)) {
 			unmapped_error = -ENOMEM;
-			start = vma->vm_start;
+			start = vm_start_gap(vma);
 			if (start >= end)
 				return error;
 		}
 
-		/* Here vma->vm_start <= start < (end|vma->vm_end) */
+		/* Here vm_start_gap(vma) <= start < (end|vma->vm_end) */
 		tmp = vma->vm_end;
 		if (end < tmp)
 			tmp = end;
 
-		/* Here vma->vm_start <= start < tmp <= (end|vma->vm_end). */
+		/* Here vm_start_gap(vma) <= start < tmp <= (end|vma->vm_end). */
 		error = prctl_update_vma_anon_name(vma, &prev, start, tmp,
 				(const char __user *)arg);
 		if (error)
