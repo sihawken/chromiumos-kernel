@@ -141,7 +141,7 @@ intel_dp_max_link_bw(struct intel_dp  *intel_dp)
 {
 	int max_link_bw = intel_dp->dpcd[DP_MAX_LINK_RATE];
 
-	if (intel_dp->is_dellda200)
+	if (intel_dp->is_dellda200 && drm_dp_is_branch(intel_dp->dpcd))
 		max_link_bw = DP_LINK_BW_2_7;
 
 	switch (max_link_bw) {
