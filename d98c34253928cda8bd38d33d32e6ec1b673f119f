@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c5908429_4fe90227",
+        "filename": "arch/arm64/boot/dts/rockchip/rk3399-gru.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 927,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2017-06-23T16:16:33Z",
+      "side": 1,
+      "message": "There are several different problems here, I think:\n* The pinctrl stuff for keeping pin state during Runtime PM needs to be at the SPI level, not the Cros EC level.  No matter what\u0027s connected to the SPI part it\u0027s important that we don\u0027t change the pin state when we\u0027ve runtime PMed.\n* All support for Runtime PM needs to be in rk3399.dtsi, not here.\n\nBasically what we\u0027re trying to do here is to effectively freeze the state of the CS and CLK lines when we\u0027re in runtime PM.  That concept applies to all boards and all devices.\n\nDoing this 100% correctly isn\u0027t that important for most devices because on most devices you can always just let the \"chip select\" pull to an idle state whenever you\u0027ve runtime PMed.  Cros EC is \"special\" in that the chip select is _sometimes_ asserted when you runtime PM.  ...but if you take this into account in the general case and just think of the general case of preserving the state of all the pins then things will always work correct no matter what you have connected.",
+      "revId": "d98c34253928cda8bd38d33d32e6ec1b673f119f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7d758841_6050119d",
+        "filename": "arch/arm64/boot/dts/rockchip/rk3399.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 746,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2017-06-23T16:16:33Z",
+      "side": 1,
+      "message": "You need to refer to things here.  So:",
+      "range": {
+        "startLine": 745,
+        "startChar": 0,
+        "endLine": 746,
+        "endChar": 54
+      },
+      "revId": "d98c34253928cda8bd38d33d32e6ec1b673f119f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "49561ac2_a31f00d5",
+        "filename": "drivers/spi/spi-rockchip.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 847,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2017-06-23T16:16:33Z",
+      "side": 1,
+      "message": "This is probably not what you want.  This will set the pinctrl to the sleep state, which is a whole different concept than what we\u0027re doing here...\n\n...ugh, I think we might run into a disaster here between PM and Runtime PM\n\nBasically at sleep time when we\u0027re expecting to power off a lot of things and we want to make sure that all pins are driven low (even if that causes the chip select to be asserted).\n\nAt Runtime PM time we want to freeze the state of the pins, which is a different concept.\n\nI say we might run into disaster because I seem to remember some parts of the system (general PM domains?) don\u0027t call normal suspend if we\u0027ve already runtime suspended...\n\n\nOK: see my upstream \"PROPOSAL\".  I\u0027m suggesting that the easiest way to solve this is to just disable Runtime PM when the chip select is asserted...",
+      "range": {
+        "startLine": 847,
+        "startChar": 1,
+        "endLine": 847,
+        "endChar": 36
+      },
+      "revId": "d98c34253928cda8bd38d33d32e6ec1b673f119f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
