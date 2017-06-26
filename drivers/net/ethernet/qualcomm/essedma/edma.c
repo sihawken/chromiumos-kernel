@@ -185,11 +185,19 @@ static int edma_alloc_rx_buf(struct edma_common_info
 	unsigned int i;
 	u16 prod_idx, length;
 	u32 reg_data;
+	ulong	free_pages;
+	bool	low_memory = false;
 
 	if (cleaned_count > erdr->count)
 		cleaned_count = erdr->count - 1;
 
 	i = erdr->sw_next_to_fill;
+
+	free_pages = global_page_state(NR_FREE_PAGES);
+	if (free_pages < 2000) /* Memory is critically low, take a break */
+		return cleaned_count;
+	else if (free_pages < 4000)
+		low_memory = true;
 
 	while (cleaned_count) {
 		sw_desc = &erdr->sw_desc[i];
@@ -251,6 +259,11 @@ static int edma_alloc_rx_buf(struct edma_common_info
 		if (++i == erdr->count)
 			i = 0;
 		cleaned_count--;
+		/* System is low in memory, only refill one buffer and replenish
+		 * the rest of rx ring later when there is more memory.
+		 */
+		if (low_memory)
+			break;
 	}
 
 	erdr->sw_next_to_fill = i;
@@ -754,7 +767,7 @@ static u16 edma_rx_complete(struct edma_common_info *edma_cinfo,
 	erdr->sw_next_to_clean = sw_next_to_clean;
 
 	/* Refill here in case refill threshold wasn't reached */
-	if (likely(cleaned_count)) {
+	if (unlikely(cleaned_count)) {
 		ret_count = edma_alloc_rx_buf(edma_cinfo, erdr, cleaned_count, queue_id);
 		erdr->pending_fill = ret_count;
 		if (ret_count) {
