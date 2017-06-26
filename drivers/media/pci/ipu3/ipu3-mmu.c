@@ -166,6 +166,44 @@ static void ipu3_mmu_free_page_table(u32 *pt)
 	kfree(pt);
 }
 
+void ipu3_mmu_dump_page_table(struct ipu3_mmu *mmu)
+{
+	struct ipu3_mmu_domain *domain = mmu->domain;
+	unsigned l1pt_idx;
+	u32 *l1pt;
+
+	if (!domain) {
+		dev_dbg(mmu->dev, "No domain attached. Page table empty.\n");
+		return;
+	}
+
+	l1pt = mmu->l1pt;
+
+	dev_dbg(mmu->dev, "L1PT:\n");
+	print_hex_dump(KERN_DEBUG, "", DUMP_PREFIX_OFFSET, 32, 4,
+		       l1pt, IPU3_PT_PTES * sizeof(*l1pt), false);
+
+	for (l1pt_idx = 0; l1pt_idx < IPU3_PT_PTES; ++l1pt_idx) {
+		u32 l2pt_pteval = l1pt[l1pt_idx];
+		u32 *l2pt;
+
+		if (l2pt_pteval == domain->dummy_l2pt_pteval)
+			continue;
+
+		l2pt = phys_to_virt(IPU3_PTE2ADDR(l2pt_pteval));
+		if (!l2pt) {
+			dev_dbg(mmu->dev, "\nL2PT[%d] invalid: %04x\n",
+				l1pt_idx, l2pt_pteval);
+			continue;
+		}
+
+		dev_dbg(mmu->dev, "\nL2PT[%d]:\n", l1pt_idx);
+		print_hex_dump(KERN_DEBUG, "", DUMP_PREFIX_OFFSET, 32, 4,
+			       l2pt, IPU3_PT_PTES * sizeof(*l2pt), false);
+	}
+}
+EXPORT_SYMBOL_GPL(ipu3_mmu_dump_page_table);
+
 /**
  * address_to_pte_idx - split IOVA into L1 and L2 page table indices
  * @iova: IOVA to split.
@@ -406,8 +444,8 @@ static int ipu3_mmu_map(struct iommu_domain *domain, unsigned long iova,
 	if (WARN_ON(size != IPU3_PAGE_SIZE))
 		return -EINVAL;
 
-	dev_dbg(mmu_dom->mmu->dev, "%s: mapping %pa @ %lx\n",
-		__func__, &paddr, iova);
+	//dev_dbg(mmu_dom->mmu->dev, "%s: mapping %pa @ %lx\n",
+	//	__func__, &paddr, iova);
 
 	address_to_pte_idx(iova, &l1pt_idx, &l2pt_idx);
 
@@ -446,7 +484,7 @@ static size_t ipu3_mmu_unmap(struct iommu_domain *domain, unsigned long iova,
 	if (WARN_ON(size != IPU3_PAGE_SIZE))
 		return 0;
 
-	dev_dbg(mmu_dom->mmu->dev, "unmapping %lx\n", iova);
+	//dev_dbg(mmu_dom->mmu->dev, "unmapping %lx\n", iova);
 
 	address_to_pte_idx(iova, &l1pt_idx, &l2pt_idx);
 
