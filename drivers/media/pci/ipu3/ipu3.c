@@ -363,7 +363,7 @@ static int imgu_mem2mem2_s_stream(struct ipu3_mem2mem2_device *m2m2_dev,
 	r = ipu3_css_fmt_set(&imgu->css, fmts, rects);
 	if (r) {
 		dev_err(dev, "failed to set initial formats (%d)", r);
-		goto fail_fmt_set;
+		return r;
 	}
 
 	/* Set Power */
@@ -378,7 +378,7 @@ static int imgu_mem2mem2_s_stream(struct ipu3_mem2mem2_device *m2m2_dev,
 	r = ipu3_css_start_streaming(&imgu->css);
 	if (r) {
 		dev_err(dev, "failed to start css streaming (%d)", r);
-		goto fail_fmt_set;
+		goto fail_start_streaming;
 	}
 
 	/* Initialize dummy buffers */
@@ -401,7 +401,8 @@ fail_queueing:
 	imgu_dummybufs_cleanup(imgu);
 fail_dummybufs:
 	ipu3_css_stop_streaming(&imgu->css);
-fail_fmt_set:
+fail_start_streaming:
+	pm_runtime_put(dev);
 
 	return r;
 }
