@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "159b4be5_70c53333",
+        "filename": "drivers/net/ethernet/qualcomm/essedma/edma.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 190,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2017-06-28T23:09:45Z",
+      "side": 1,
+      "message": "I don\u0027t any reason to use free_pages or low_memory local variables. global_page_state() is inline accessor for indexing into an array and is a single atomic read. It\u0027s fast. Just test directly against global_page_state() where you need it.",
+      "range": {
+        "startLine": 188,
+        "startChar": 0,
+        "endLine": 190,
+        "endChar": 0
+      },
+      "revId": "2b1420449593154cca262aad83ed617f36d4841c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5bbbca34_bec9deac",
+        "filename": "drivers/net/ethernet/qualcomm/essedma/edma.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 200,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2017-06-28T23:09:45Z",
+      "side": 1,
+      "message": "LInes 199-200 can be removed if proposed changes to line 265 are adopted.",
+      "range": {
+        "startLine": 199,
+        "startChar": 0,
+        "endLine": 200,
+        "endChar": 20
+      },
+      "revId": "2b1420449593154cca262aad83ed617f36d4841c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3e852eba_5654295d",
+        "filename": "drivers/net/ethernet/qualcomm/essedma/edma.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 265,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2017-06-28T23:09:45Z",
+      "side": 1,
+      "message": "if (global_page_state(NR_FREE_PAGES) \u003c 4000)\n\nBTW, \"4000\" (16MB) could use more background.Is this the right value for 512MB system or is it also the right value for 1GB of RAM? When should other drivers (e.g. USB ethernet) do the same thing?",
+      "revId": "2b1420449593154cca262aad83ed617f36d4841c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
