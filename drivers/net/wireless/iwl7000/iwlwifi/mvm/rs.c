@@ -1309,7 +1309,7 @@ void iwl_mvm_rs_tx_status(struct iwl_mvm *mvm, struct ieee80211_sta *sta,
 		 * txp equal to the value from LQ and one with reduced txp 0).
 		 * We need to update counters for each txp level accordingly.
 		 */
-		if (info->status.ampdu_ack_len == 0)
+		if (info->status.ampdu_ack_len == 0 && reduced_txp)
 			info->status.ampdu_len = 1;
 
 		rs_collect_tlc_data(mvm, lq_sta, curr_tbl, lq_rate.index,
