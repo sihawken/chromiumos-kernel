@@ -16,6 +16,24 @@
       "revId": "101b1444a883d57e280613cce7c09ecfc9290c2b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "20f4c5f2_b454ad2b",
+        "filename": "drivers/gpu/drm/evdi/evdi_drv.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1144199
+      },
+      "writtenOn": "2017-06-28T09:03:48Z",
+      "side": 1,
+      "message": "No real reason. I did add it while working on the atomic_flush function and didn\u0027t actually check if it is REALLY needed (or correct). After reconsideration I did remove it.\n\nAlso added drm_vblank_no_hw_counter as callback. Thanks",
+      "parentUuid": "af5070ce_f01ee650",
+      "revId": "101b1444a883d57e280613cce7c09ecfc9290c2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
