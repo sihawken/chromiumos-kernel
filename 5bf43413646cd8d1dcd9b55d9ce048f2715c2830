@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2559866c_42cbbfca",
+        "filename": "drivers/gpu/drm/evdi/evdi_drv.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1150560
+      },
+      "writtenOn": "2017-06-29T02:24:33Z",
+      "side": 1,
+      "message": "its probably not necessary if we are not going into whole enabling vblank adventure but it is probably harmless.",
+      "revId": "5bf43413646cd8d1dcd9b55d9ce048f2715c2830",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
