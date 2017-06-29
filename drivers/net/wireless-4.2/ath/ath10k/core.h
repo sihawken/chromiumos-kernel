@@ -852,6 +852,8 @@ struct ath10k {
 		 * frames encrypted and expect software do decryption.
 		 */
 		bool sw_decrypt_mcast_mgmt;
+		/* Number of bytes to be discarded for each FFT sample */
+		int spectral_bin_discard;
 	} hw_params;
 
 	const struct firmware *board;
