@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "43250f40_1a608855",
+        "filename": "drivers/pinctrl/pinctrl-rockchip.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1400,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2017-06-29T21:17:28Z",
+      "side": 1,
+      "message": "I don\u0027t know why this was needed here, if it wasn\u0027t also used in get_shmitt()... I guess it\u0027s a good think we just killed the usage of this lock later anyway.",
+      "range": {
+        "startLine": 1400,
+        "startChar": 26,
+        "endLine": 1400,
+        "endChar": 31
+      },
+      "revId": "6ba8ae2d2134704c3431e5a3500d9a230c870aae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
