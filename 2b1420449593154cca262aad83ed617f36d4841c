@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "4554a545_4f86c6a1",
+        "filename": "drivers/net/ethernet/qualcomm/essedma/edma.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 190,
+      "author": {
+        "id": 1126395
+      },
+      "writtenOn": "2017-06-29T00:59:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "159b4be5_70c53333",
+      "range": {
+        "startLine": 188,
+        "startChar": 0,
+        "endLine": 190,
+        "endChar": 0
+      },
+      "revId": "2b1420449593154cca262aad83ed617f36d4841c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "5bbbca34_bec9deac",
         "filename": "drivers/net/ethernet/qualcomm/essedma/edma.c",
         "patchSetId": 2
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "ddf67755_21ab25f1",
+        "filename": "drivers/net/ethernet/qualcomm/essedma/edma.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 200,
+      "author": {
+        "id": 1126395
+      },
+      "writtenOn": "2017-06-29T00:59:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5bbbca34_bec9deac",
+      "range": {
+        "startLine": 199,
+        "startChar": 0,
+        "endLine": 200,
+        "endChar": 20
+      },
+      "revId": "2b1420449593154cca262aad83ed617f36d4841c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "3e852eba_5654295d",
         "filename": "drivers/net/ethernet/qualcomm/essedma/edma.c",
         "patchSetId": 2
@@ -59,6 +107,24 @@
       "writtenOn": "2017-06-28T23:09:45Z",
       "side": 1,
       "message": "if (global_page_state(NR_FREE_PAGES) \u003c 4000)\n\nBTW, \"4000\" (16MB) could use more background.Is this the right value for 512MB system or is it also the right value for 1GB of RAM? When should other drivers (e.g. USB ethernet) do the same thing?",
+      "revId": "2b1420449593154cca262aad83ed617f36d4841c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fe99335f_fdc7a926",
+        "filename": "drivers/net/ethernet/qualcomm/essedma/edma.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 265,
+      "author": {
+        "id": 1126395
+      },
+      "writtenOn": "2017-06-29T00:59:04Z",
+      "side": 1,
+      "message": "It is twice the amount of minimum(2000). The DRAM size doesn\u0027t matter much here. It just try to keep the free memory from going too low to prevent OOM panic.",
+      "parentUuid": "3e852eba_5654295d",
       "revId": "2b1420449593154cca262aad83ed617f36d4841c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
