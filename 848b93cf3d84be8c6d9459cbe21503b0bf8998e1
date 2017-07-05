@@ -22,6 +22,30 @@
       "revId": "848b93cf3d84be8c6d9459cbe21503b0bf8998e1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "96ea4aed_576d7679",
+        "filename": "drivers/gpu/drm/i915/intel_pm.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 6741,
+      "author": {
+        "id": 1103880
+      },
+      "writtenOn": "2017-07-05T19:38:47Z",
+      "side": 1,
+      "message": "I put \u003d\u003d 4 to make this a no-op when maxcpus\u003d3 is present, since there is no hang with 3 cores. The max freq workaround is only needed when all 4 cores are active.",
+      "parentUuid": "0792447d_71026e8c",
+      "range": {
+        "startLine": 6741,
+        "startChar": 32,
+        "endLine": 6741,
+        "endChar": 54
+      },
+      "revId": "848b93cf3d84be8c6d9459cbe21503b0bf8998e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
