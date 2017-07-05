@@ -115,8 +115,10 @@ static int __init amd_freq_sensitivity_init(void)
 	if (boot_cpu_data.x86_vendor != X86_VENDOR_AMD)
 		return -ENODEV;
 
+#if 0
 	if (!static_cpu_has(X86_FEATURE_PROC_FEEDBACK))
 		return -ENODEV;
+#endif
 
 	if (rdmsrl_safe(MSR_AMD64_FREQ_SENSITIVITY_ACTUAL, &val))
 		return -ENODEV;
