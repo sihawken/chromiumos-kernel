@@ -86,7 +86,7 @@ begin:
 		goto begin;
 	}
 
-	flow->deficit -= skb->len;
+	flow->deficit -= 1;
 	tin->tx_bytes += skb->len;
 	tin->tx_packets++;
 
