@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "93ce015e_cd6b04e8",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1111002
+      },
+      "writtenOn": "2017-07-07T21:55:52Z",
+      "side": 1,
+      "message": "This is already upstream so use UPSTREAM here instead.",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 8
+      },
+      "revId": "491fc7b61d4e449978af790bdd5f330662b6f77a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "83e5ce21_c3f1d3b0",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1111002
+      },
+      "writtenOn": "2017-07-07T21:55:52Z",
+      "side": 1,
+      "message": "Cherry-pick from Linus\u0027 tree instead.",
+      "range": {
+        "startLine": 14,
+        "startChar": 0,
+        "endLine": 14,
+        "endChar": 53
+      },
+      "revId": "491fc7b61d4e449978af790bdd5f330662b6f77a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
