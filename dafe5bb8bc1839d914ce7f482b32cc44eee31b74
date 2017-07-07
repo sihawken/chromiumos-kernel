@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7264803a_7d628be8",
+        "filename": "Documentation/devicetree/bindings/mfd/cros-ec.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2017-07-07T21:15:57Z",
+      "side": 1,
+      "message": "Don\u0027t know if you\u0027re trying to be exhaustive, but you\u0027re missing at least the RTC sub-device.",
+      "range": {
+        "startLine": 77,
+        "startChar": 38,
+        "endLine": 77,
+        "endChar": 45
+      },
+      "revId": "dafe5bb8bc1839d914ce7f482b32cc44eee31b74",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
