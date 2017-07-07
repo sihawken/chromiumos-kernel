@@ -2,6 +2,52 @@
   "comments": [
     {
       "key": {
+        "uuid": "1e7383a7_3b590a21",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2017-07-07T21:25:27Z",
+      "side": 1,
+      "message": "-ETIMEDOUT",
+      "range": {
+        "startLine": 9,
+        "startChar": 4,
+        "endLine": 9,
+        "endChar": 27
+      },
+      "revId": "dafe5bb8bc1839d914ce7f482b32cc44eee31b74",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6bbf892f_6220dd5a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2017-07-07T21:25:27Z",
+      "side": 1,
+      "message": "Not needed",
+      "range": {
+        "startLine": 10,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 11
+      },
+      "revId": "dafe5bb8bc1839d914ce7f482b32cc44eee31b74",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "7264803a_7d628be8",
         "filename": "Documentation/devicetree/bindings/mfd/cros-ec.txt",
         "patchSetId": 1
