@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3b603e7a_e3e8897e",
+        "filename": "Documentation/devicetree/bindings/mfd/cros-ec.txt",
+        "patchSetId": 2
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2017-07-07T21:34:00Z",
+      "side": 1,
+      "message": "Notably, there\u0027s no \"elsewhere\" for the pd-update stuff yet. But per the other discussion, we might undo that, so no worries in my book.",
+      "range": {
+        "startLine": 76,
+        "startChar": 48,
+        "endLine": 77,
+        "endChar": 22
+      },
+      "revId": "0a5d409a6ee885a906c7828a0169f3ea32ec9d71",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
