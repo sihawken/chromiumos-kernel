@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "cbc8c3e2_ab490c16",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1111002
+      },
+      "writtenOn": "2017-07-10T16:19:07Z",
+      "side": 1,
+      "message": "You use BACKPORT only if you have to resolve conflicts when cherry-picking this patch, but if the patch applies cleanly then use UPSTREAM",
+      "parentUuid": "d8b93c0a_afec087d",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 8
+      },
+      "revId": "491fc7b61d4e449978af790bdd5f330662b6f77a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "83e5ce21_c3f1d3b0",
         "filename": "/COMMIT_MSG",
         "patchSetId": 2
