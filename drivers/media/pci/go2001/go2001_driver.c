@@ -49,22 +49,6 @@ module_param(go2001_fw_debug_level, uint, 0644);
 MODULE_PARM_DESC(go2001_fw_debug_level,
 			" verbosity level for firmware debug messages.");
 
-static void go2001_cleanup_queue(struct go2001_ctx *ctx,
-					struct list_head *buf_list)
-{
-	struct go2001_buffer *buf, *buf_tmp;
-	int i;
-
-	assert_spin_locked(&ctx->qlock);
-
-	list_for_each_entry_safe(buf, buf_tmp, buf_list, list) {
-		list_del(&buf->list);
-		for (i = 0; i < buf->vb.num_planes; ++i)
-			vb2_set_plane_payload(&buf->vb, i, 0);
-		vb2_buffer_done(&buf->vb, VB2_BUF_STATE_ERROR);
-	}
-}
-
 static void go2001_ctx_error_locked(struct go2001_ctx *ctx)
 {
 	struct go2001_dev *gdev = ctx->gdev;
@@ -587,10 +571,13 @@ static void go2001_buf_queue(struct vb2_buffer *vb)
 	}
 
 	spin_lock_irqsave(&ctx->qlock, flags);
-	if (V4L2_TYPE_IS_OUTPUT(vq->type))
+	if (V4L2_TYPE_IS_OUTPUT(vq->type)) {
 		list_add_tail(&gbuf->list, &ctx->src_buf_q);
-	else
+		if (vb->v4l2_buf.index == GO2001_FAKE_FLUSH_BUF_INDEX)
+			go2001_dbg(ctx->gdev, 1, "Fake queue is inserted\n");
+	} else {
 		list_add_tail(&gbuf->list, &ctx->dst_buf_q);
+	}
 	spin_unlock_irqrestore(&ctx->qlock, flags);
 
 	go2001_schedule_frames(ctx);
@@ -743,6 +730,7 @@ static int go2001_init_ctx(struct go2001_dev *gdev, struct go2001_ctx *ctx,
 				struct file *file, struct video_device *vdev,
 				enum go2001_codec_mode mode)
 {
+	struct go2001_buffer *go2001_buf = NULL;
 	int ret;
 
 	ctx->gdev = gdev;
@@ -792,6 +780,20 @@ static int go2001_init_ctx(struct go2001_dev *gdev, struct go2001_ctx *ctx,
 	file->private_data = &ctx->v4l2_fh;
 	v4l2_fh_add(&ctx->v4l2_fh);
 
+	go2001_buf = kzalloc(sizeof(*go2001_buf), GFP_KERNEL);
+	if (!go2001_buf) {
+		return -ENOMEM;
+	}
+
+	mutex_lock(&gdev->lock);
+
+	ctx->empty_flush_buf = go2001_buf;
+	ctx->empty_flush_buf->vb.vb2_queue =
+	    go2001_get_vq(ctx, V4L2_BUF_TYPE_VIDEO_OUTPUT_MPLANE);
+	ctx->empty_flush_buf->vb.v4l2_buf.index = GO2001_FAKE_FLUSH_BUF_INDEX;
+	ctx->empty_flush_buf->vb.v4l2_buf.flags = V4L2_BUF_FLAG_LAST;
+	mutex_unlock(&gdev->lock);
+
 	return 0;
 }
 
@@ -839,7 +841,9 @@ static int go2001_open(struct file *file)
 
 	if (vdev->index == gdev->dec_vdev.index) {
 		mode = CODEC_MODE_DECODER;
+		go2001_dbg(gdev, 1, "CODEC_MODE_DECODER\n");
 	} else if (vdev->index == gdev->enc_vdev.index) {
+		go2001_dbg(gdev, 1, "CODEC_MODE_ENCODER\n");
 		mode = CODEC_MODE_ENCODER;
 	} else {
 		go2001_err(gdev, "Invalid video node\n");
@@ -860,6 +864,7 @@ static int go2001_open(struct file *file)
 	}
 
 	go2001_dbg(ctx->gdev, 1, "Opened ctx %p\n", ctx);
+
 	return 0;
 }
 
@@ -876,6 +881,7 @@ static int go2001_release(struct file *file)
 
 	go2001_wait_for_ctx_done(ctx);
 	go2001_release_ctx(ctx);
+	kfree(ctx->empty_flush_buf);
 	kfree(ctx);
 
 	return 0;
@@ -2218,6 +2224,63 @@ static int go2001_enum_framesizes(struct file *file, void *fh,
 	return 0;
 }
 
+static int go2001_try_decoder_cmd(struct file *file, void *priv,
+				struct v4l2_decoder_cmd *cmd)
+{
+	switch(cmd->cmd) {
+	case V4L2_DEC_CMD_STOP:
+	case V4L2_DEC_CMD_START:
+		if (cmd->flags != 0) {
+			struct go2001_ctx *ctx = fh_to_ctx(priv);
+			go2001_err(ctx->gdev, "cmd->flags=%u", cmd->flags);
+			return -EINVAL;
+		}
+		break;
+	default:
+		return -EINVAL;
+	}
+	return 0;
+}
+
+static int go2001_decoder_cmd(struct file *file, void *priv,
+			struct v4l2_decoder_cmd *cmd)
+{
+	struct go2001_ctx *ctx = fh_to_ctx(priv);
+	struct vb2_queue *src_vq, *dst_vq;
+	int ret;
+
+	ret = go2001_try_decoder_cmd(file, priv, cmd);
+	if (ret)
+		return ret;
+
+	go2001_dbg(ctx->gdev, 1, "decoder cmd=%u", cmd->cmd);
+	dst_vq = go2001_get_vq(ctx, V4L2_BUF_TYPE_VIDEO_CAPTURE_MPLANE);
+	switch(cmd->cmd) {
+	case V4L2_DEC_CMD_STOP:
+		src_vq = go2001_get_vq(ctx, V4L2_BUF_TYPE_VIDEO_OUTPUT_MPLANE);
+		if (!vb2_is_streaming(src_vq)) {
+			go2001_dbg(ctx->gdev, 1,
+				"Output stream is off. No need to flush.");
+		}
+		if (!vb2_is_streaming(dst_vq)) {
+			go2001_dbg(ctx->gdev, 1,
+				"Capture stream is off. No need to flush.");
+		}
+		go2001_buf_queue(&ctx->empty_flush_buf->vb);
+		// schedule_frames is called in buf_queue.
+		break;
+
+	case V4L2_DEC_CMD_START:
+		vb2_clear_last_buffer_dequeued(dst_vq);
+		break;
+
+	default:
+		return -EINVAL;
+	}
+
+	return 0;
+}
+
 static const struct v4l2_ioctl_ops go2001_ioctl_dec_ops = {
 	.vidioc_querycap = go2001_querycap,
 
@@ -2246,6 +2309,9 @@ static const struct v4l2_ioctl_ops go2001_ioctl_dec_ops = {
 	.vidioc_enum_framesizes = go2001_enum_framesizes,
 
 	.vidioc_subscribe_event = go2001_subscribe_event,
+
+	.vidioc_decoder_cmd = go2001_decoder_cmd,
+	.vidioc_try_decoder_cmd = go2001_try_decoder_cmd,
 };
 
 static const struct v4l2_ioctl_ops go2001_ioctl_enc_ops = {
@@ -2506,4 +2572,3 @@ MODULE_DESCRIPTION("GO2001 PCI-E codec driver");
 MODULE_AUTHOR("Pawel Osciak <posciak@chromium.org>");
 MODULE_LICENSE("GPL v2");
 MODULE_DEVICE_TABLE(pci, go2001_pci_tbl);
-

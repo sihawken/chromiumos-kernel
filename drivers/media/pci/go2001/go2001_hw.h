@@ -43,6 +43,7 @@ int go2001_unmap_buffers(struct go2001_ctx *ctx, bool unmap_src,
 int go2001_prepare_gbuf(struct go2001_ctx *ctx, struct go2001_buffer *gbuf,
 				bool is_src);
 void go2001_finish_gbuf(struct go2001_ctx *ctx, struct go2001_buffer *gbuf);
+void go2001_cleanup_queue(struct go2001_ctx *ctx, struct list_head *buf_list);
 int go2001_schedule_frames(struct go2001_ctx *ctx);
 void go2001_wait_for_ctx_done(struct go2001_ctx *ctx);
 void go2001_send_pending(struct go2001_dev *gdev);

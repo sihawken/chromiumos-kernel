@@ -1131,23 +1131,6 @@ static int go2001_build_enc_msg(struct go2001_ctx *ctx, struct go2001_msg *msg,
 	return 0;
 }
 
-static void go2001_flush(struct go2001_ctx *ctx, struct go2001_buffer *src_buf)
-{
-	assert_spin_locked(&ctx->qlock);
-
-	go2001_dbg(ctx->gdev, 4, "Flushing at src_buf ts=%ld.%06ld\n",
-			src_buf->vb.v4l2_buf.timestamp.tv_sec,
-			src_buf->vb.v4l2_buf.timestamp.tv_usec);
-
-	/*
-	 * Since VPX has no frame reordering and buffers are returned as
-	 * soon as they are decoded, there is no need trigger anything on the
-	 * destination queue. Just return the flush buffer to userspace.
-	 */
-	list_del(&src_buf->list);
-	vb2_buffer_done(&src_buf->vb, VB2_BUF_STATE_DONE);
-}
-
 int go2001_prepare_gbuf(struct go2001_ctx *ctx, struct go2001_buffer *gbuf,
 			bool is_src)
 {
@@ -1181,6 +1164,36 @@ void go2001_finish_gbuf(struct go2001_ctx *ctx, struct go2001_buffer *gbuf)
 	}
 }
 
+void go2001_cleanup_queue(struct go2001_ctx *ctx, struct list_head *buf_list)
+{
+	struct go2001_buffer *buf, *buf_tmp;
+	int i;
+
+	assert_spin_locked(&ctx->qlock);
+
+	list_for_each_entry_safe(buf, buf_tmp, buf_list, list) {
+		list_del(&buf->list);
+		for (i = 0; i < buf->vb.num_planes; ++i)
+			vb2_set_plane_payload(&buf->vb, i, 0);
+		vb2_buffer_done(&buf->vb, VB2_BUF_STATE_ERROR);
+	}
+}
+void go2001_cleanup_queue2(struct go2001_ctx *ctx, struct list_head *buf_list)
+{
+	struct go2001_buffer *buf, *buf_tmp;
+	int i;
+
+	assert_spin_locked(&ctx->qlock);
+
+	list_for_each_entry_safe(buf, buf_tmp, buf_list, list) {
+		list_del(&buf->list);
+		for (i = 0; i < buf->vb.num_planes; ++i)
+			vb2_set_plane_payload(&buf->vb, i, 0);
+		buf->vb.v4l2_buf.flags |= V4L2_BUF_FLAG_LAST;
+		vb2_buffer_done(&buf->vb, VB2_BUF_STATE_ERROR);
+	}
+}
+
 int go2001_schedule_frames(struct go2001_ctx *ctx)
 {
 	struct go2001_dev *gdev = ctx->gdev;
@@ -1199,7 +1212,6 @@ int go2001_schedule_frames(struct go2001_ctx *ctx)
 	BUG_ON(job->dst_buf);
 
 	go2001_dbg(gdev, 5, "State: %d\n", ctx->state);
-again:
 	src_buf = NULL;
 	dst_buf = NULL;
 
@@ -1213,6 +1225,7 @@ again:
 		break;
 
 	case RUNNING:
+		go2001_dbg(gdev, 1, "Running");
 		if (!list_empty(&ctx->src_buf_q)
 				&& !list_empty(&ctx->dst_buf_q)) {
 			src_buf = list_first_entry(&ctx->src_buf_q,
@@ -1226,22 +1239,30 @@ again:
 		break;
 	}
 
-	if (!src_buf)
+	if (!src_buf) {
+		go2001_dbg(gdev, 1, "src_buf is null\n");
 		goto out;
-
+	}
 	msg = src_buf->msg;
-	if (WARN_ON(!msg))
+	if (src_buf->vb.v4l2_buf.index != GO2001_FAKE_FLUSH_BUF_INDEX &&
+		WARN_ON(!msg)) {
+		go2001_dbg(gdev, 1, "msg is null\n");
 		goto out;
-
+	}
+	go2001_dbg(gdev, 1, "Fake buffer!!", src_buf->vb.v4l2_buf.index);
 	if (ctx->codec_mode == CODEC_MODE_DECODER) {
-		if (vb2_get_plane_payload(&src_buf->vb, 0) == 0) {
-			/* Flush buffer */
-			go2001_flush(ctx, src_buf);
-			goto again;
+		go2001_dbg(gdev, 1, "Top buffer (%d)", src_buf->vb.v4l2_buf.index);
+		if (src_buf->vb.v4l2_buf.index == GO2001_FAKE_FLUSH_BUF_INDEX) {
+			go2001_dbg(gdev, 1, "fake buffer is top!\n");
+			list_del(&src_buf->list);
+			go2001_cleanup_queue(ctx, &ctx->src_buf_q);
+			go2001_cleanup_queue2(ctx, &ctx->dst_buf_q);
+			goto out;
 		}
 
 		ret = go2001_build_dec_msg(ctx, msg, src_buf, dst_buf);
 	} else {
+		go2001_dbg(gdev, 1, "mode is not CODEC_MODE_DECODER\n");
 		ret = go2001_build_enc_msg(ctx, msg, src_buf, dst_buf);
 	}
 	if (ret)
