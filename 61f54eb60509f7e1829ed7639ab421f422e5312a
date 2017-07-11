@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2a661055_7b98a2ed",
+        "filename": "drivers/media/pci/intel/ipu3/Kconfig",
+        "patchSetId": 1
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-07-11T02:54:01Z",
+      "side": 1,
+      "message": "I think IA64 is melody of the past and the chance of ever needing this driver there is lower than 0. Also the DMA mapping implementation is rather X86 specific, so I think depending on X86 is enough.\n\nAnyway, thanks for the fixup and sorry for not catching this earlier myself.",
+      "range": {
+        "startLine": 28,
+        "startChar": 19,
+        "endLine": 28,
+        "endChar": 31
+      },
+      "revId": "61f54eb60509f7e1829ed7639ab421f422e5312a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
