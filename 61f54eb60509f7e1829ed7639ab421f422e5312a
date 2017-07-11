@@ -22,6 +22,30 @@
       "revId": "61f54eb60509f7e1829ed7639ab421f422e5312a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3cc19ea2_980ee254",
+        "filename": "drivers/media/pci/intel/ipu3/Kconfig",
+        "patchSetId": 1
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2017-07-11T03:18:19Z",
+      "side": 1,
+      "message": "I tend to avoid passing such judgement :-). I\u0027ll submit an updated version tomorrow.",
+      "parentUuid": "2a661055_7b98a2ed",
+      "range": {
+        "startLine": 28,
+        "startChar": 19,
+        "endLine": 28,
+        "endChar": 31
+      },
+      "revId": "61f54eb60509f7e1829ed7639ab421f422e5312a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
