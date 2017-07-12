@@ -933,13 +933,13 @@ static int mtk_mdp_m2m_s_selection(struct file *file, void *fh,
 	case V4L2_SEL_TGT_COMPOSE_BOUNDS:
 	case V4L2_SEL_TGT_COMPOSE_DEFAULT:
 	case V4L2_SEL_TGT_COMPOSE:
-		frame = &ctx->s_frame;
+		frame = &ctx->d_frame;
 		break;
 
 	case V4L2_SEL_TGT_CROP_BOUNDS:
 	case V4L2_SEL_TGT_CROP:
 	case V4L2_SEL_TGT_CROP_DEFAULT:
-		frame = &ctx->d_frame;
+		frame = &ctx->s_frame;
 		break;
 
 	default:
@@ -949,15 +949,15 @@ static int mtk_mdp_m2m_s_selection(struct file *file, void *fh,
 	/* Check to see if scaling ratio is within supported range */
 	if (mtk_mdp_ctx_state_is_set(ctx, MTK_MDP_DST_FMT | MTK_MDP_SRC_FMT)) {
 		if (V4L2_TYPE_IS_OUTPUT(s->type)) {
-			ret = mtk_mdp_check_scaler_ratio(variant, cr.c.width,
-				cr.c.height, ctx->d_frame.crop.width,
-				ctx->d_frame.crop.height,
-				ctx->ctrls.rotate->val);
-		} else {
 			ret = mtk_mdp_check_scaler_ratio(variant,
 				ctx->s_frame.crop.width,
 				ctx->s_frame.crop.height, cr.c.width,
 				cr.c.height, ctx->ctrls.rotate->val);
+		} else {
+			ret = mtk_mdp_check_scaler_ratio(variant, cr.c.width,
+				cr.c.height, ctx->d_frame.crop.width,
+				ctx->d_frame.crop.height,
+				ctx->ctrls.rotate->val);
 		}
 
 		if (ret) {
@@ -971,6 +971,33 @@ static int mtk_mdp_m2m_s_selection(struct file *file, void *fh,
 
 	return 0;
 }
+
+/*
+ * Provide vidioc_s_crop for temp solution.
+ * We want to make selection usage right. (Capture buffer with compose action,
+ * Output buffer with crop action.)
+ * The v4l_s_crop() in v4l2-ioctl.c is not suitable for mem2mem device.
+ * Sine the application use s_crop ioctl now, we need to provide this API to
+ * correct the usage for selection.
+ *
+ * This API will be removed after we use the selection API in the application.
+ */
+static int mtk_mdp_m2m_s_crop(struct file *file, void *fh,
+			      const struct v4l2_crop *cr)
+{
+	struct v4l2_selection s = {
+		.type = cr->type,
+		.r = cr->c,
+	};
+
+	if (V4L2_TYPE_IS_OUTPUT(cr->type))
+		s.target = V4L2_SEL_TGT_CROP_ACTIVE;
+	else
+		s.target = V4L2_SEL_TGT_COMPOSE_ACTIVE;
+
+	return mtk_mdp_m2m_s_selection(file, fh, &s);
+}
+
 
 static const struct v4l2_ioctl_ops mtk_mdp_m2m_ioctl_ops = {
 	.vidioc_querycap		= mtk_mdp_m2m_querycap,
@@ -990,7 +1017,8 @@ static const struct v4l2_ioctl_ops mtk_mdp_m2m_ioctl_ops = {
 	.vidioc_streamon		= mtk_mdp_m2m_streamon,
 	.vidioc_streamoff		= mtk_mdp_m2m_streamoff,
 	.vidioc_g_selection		= mtk_mdp_m2m_g_selection,
-	.vidioc_s_selection		= mtk_mdp_m2m_s_selection
+	.vidioc_s_selection		= mtk_mdp_m2m_s_selection,
+	.vidioc_s_crop			= mtk_mdp_m2m_s_crop
 };
 
 static int mtk_mdp_m2m_queue_init(void *priv, struct vb2_queue *src_vq,
