@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "04409267_196313f5",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000030
+      },
+      "writtenOn": "2017-07-12T21:43:27Z",
+      "side": 1,
+      "message": "Please add git-sha of the upstream commit in the patch description. We typically use git cherry-pick to pull in upstream commits and that adds the git-sha automatically. Same comment for the other patches in this series.",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 8
+      },
+      "revId": "1272558c868e74ac68e18ca35bff01e7cc3953c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
