@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "23fafd4b_b4636623",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1111002
+      },
+      "writtenOn": "2017-07-13T20:30:51Z",
+      "side": 1,
+      "message": "After this line add:\nfrom \u003ctag/branch\u003e\n\nyou can get that information by running git contains --describe \u003cupstream sha1\u003e \n\nFor example git contains --describe 43720df96023b762843e7ddcc319fc99989ba3c2\ngives you v4.9-rc1~36^2 so I would just keep the part before the ~ as\n\n\"from v4.9-rc1\"\n\nDo the same for all the other patches in this series and in the future backports as this will give Googlers (and anyone else in the ChromiumOS community) a way to track where these patches came from more easily.",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 15,
+        "endChar": 68
+      },
+      "revId": "b4b794eb14f3b812d300a490f2eb9fc8c1440117",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
