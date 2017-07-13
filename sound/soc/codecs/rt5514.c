@@ -31,6 +31,8 @@
 
 #include "rl6231.h"
 #include "rt5514.h"
+
+#define CONFIG_SND_SOC_RT5514_SPI
 #if defined(CONFIG_SND_SOC_RT5514_SPI)
 #include "rt5514-spi.h"
 #endif
