@@ -1,0 +1,183 @@
+/*
+ * Google Gru-Nefario board device tree source
+ *
+ * Copyright 2017 Google, Inc
+ *
+ * This file is dual-licensed: you can use it either under the terms
+ * of the GPL or the X11 license, at your option. Note that this dual
+ * licensing only applies to this file, and not this project as a
+ * whole.
+ *
+ *  a) This file is free software; you can redistribute it and/or
+ *     modify it under the terms of the GNU General Public License as
+ *     published by the Free Software Foundation; either version 2 of the
+ *     License, or (at your option) any later version.
+ *
+ *     This file is distributed in the hope that it will be useful,
+ *     but WITHOUT ANY WARRANTY; without even the implied warranty of
+ *     MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ *     GNU General Public License for more details.
+ *
+ *  Or, alternatively,
+ *
+ *  b) Permission is hereby granted, free of charge, to any person
+ *     obtaining a copy of this software and associated documentation
+ *     files (the "Software"), to deal in the Software without
+ *     restriction, including without limitation the rights to use,
+ *     copy, modify, merge, publish, distribute, sublicense, and/or
+ *     sell copies of the Software, and to permit persons to whom the
+ *     Software is furnished to do so, subject to the following
+ *     conditions:
+ *
+ *     The above copyright notice and this permission notice shall be
+ *     included in all copies or substantial portions of the Software.
+ *
+ *     THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+ *     EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES
+ *     OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND
+ *     NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT
+ *     HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+ *     WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+ *     FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR
+ *     OTHER DEALINGS IN THE SOFTWARE.
+ */
+
+/dts-v1/;
+
+#include "rk3399-gru.dtsi"
+
+/ {
+	model = "Google Nefario";
+	compatible = "google,nefario-rev15", "google,nefario-rev14",
+		     "google,nefario-rev13", "google,nefario-rev12",
+		     "google,nefario-rev11", "google,nefario-rev10",
+		     "google,nefario-rev9", "google,nefario-rev8",
+		     "google,nefario-rev7", "google,nefario-rev6",
+		     "google,nefario-rev5", "google,nefario-rev4",
+		     "google,nefario-rev3", "google,nefario-rev2",
+		     "google,nefario-rev1", "google,nefario-rev0",
+		     "google,nefario", "google,gru", "rockchip,rk3399";
+
+	/* Nefario doesn't have variable centerlogic; folded into pp900_s0 */
+	/delete-node/ ppvar_centerlogic;
+
+	/* No more "logic en" pin for turning this on; folded into pp900_s0 */
+	/delete-node/ ppvar_logic;
+
+	/*
+	 * TODO: for next rev we'll want to remove pp1800_audio and merge
+	 * with pp1800_s0, I think.  We have no rt5514, so we don't need it.
+	 */
+
+	backlight: backlight {
+		compatible = "pwm-backlight";
+		pwms = <&cros_ec_pwm 0>;
+		brightness-levels-scale = <0x10000>;
+		default-brightness-level = <0x828f>; /* arbitrary, ~51% */
+		enable-gpios = <&gpio1 17 GPIO_ACTIVE_HIGH>;
+		power-supply = <&pp3300_disp>;
+		pinctrl-names = "default";
+		pinctrl-0 = <&bl_en>;
+		pwm-delay-us = <10000>;
+	};
+
+	edp_panel: edp-panel {
+		compatible = "TODO TODO TODO TODO", "simple-panel";
+		backlight = <&backlight>;
+		power-supply = <&pp3300_disp>;
+
+		ports {
+			panel_in_edp: endpoint {
+				remote-endpoint = <&edp_out_panel>;
+			};
+		};
+	};
+};
+
+/* No hotword codec (rt5514) */
+&ap_i2c_mic {
+	status = "disabled";
+};
+
+&ap_i2c_tp {
+	trackpad: trackpad@15 {
+		compatible = "elan,ekth3000";
+		reg = <0x15>;
+
+		pinctrl-names = "default";
+		pinctrl-0 = <&trackpad_int_l>;
+
+		interrupt-parent = <&gpio1>;
+		interrupts = <4 IRQ_TYPE_EDGE_FALLING>;
+
+		wakeup-source;
+	};
+};
+
+/* No touchscreen */
+ap_i2c_ts: &i2c3 {
+	status = "disabled";
+};
+
+/* Nefario doesn't have variable centerlogic */
+&dmc {
+	/delete-node/ center-supply;
+};
+
+&edp {
+	status = "okay";
+
+	ports {
+		edp_out: port@1 {
+			reg = <1>;
+			#address-cells = <1>;
+			#size-cells = <0>;
+
+			edp_out_panel: endpoint@0 {
+				reg = <0>;
+				remote-endpoint = <&panel_in_edp>;
+			};
+		};
+	};
+};
+
+/* Nefario doesn't have variable centerlogic; pwm3 is unused */
+&pwm3 {
+	status = "disabled";
+};
+
+&spi0 {
+	status = "okay";
+
+	cr50@0 {
+		compatible = "google,cr50";
+
+		interrupt-parent = <&gpio0>;
+		interrupts = <5 IRQ_TYPE_EDGE_RISING>;
+
+		pinctrl-names = "default";
+		pinctrl-0 = <&h1_int_od_l>;
+
+		reg = <0>;
+		spi-max-frequency = <800000>; // TODO: review later
+	};
+};
+
+/* No hotword codec (rt5514) */
+&spi2 {
+	status = "disabled";
+};
+
+/* PINCTRL: always below everything else */
+
+&pinctrl {
+	wifi {
+		wlan_host_wake_l: wlan-host-wake-l {
+			rockchip,pins = <0 8 RK_FUNC_GPIO &pcfg_pull_up>;
+		};
+	};
+};
+
+/* DON'T PUT ANYTHING BELOW HERE.  PUT IT ABOVE PINCTRL */
+/* DON'T PUT ANYTHING BELOW HERE.  PUT IT ABOVE PINCTRL */
+/* DON'T PUT ANYTHING BELOW HERE.  PUT IT ABOVE PINCTRL */
