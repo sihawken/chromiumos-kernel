@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "631ae711_fb34e1ac",
+        "filename": "drivers/media/platform/rk-isp10/cif_isp10.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1114236
+      },
+      "writtenOn": "2017-07-19T07:39:35Z",
+      "side": 1,
+      "message": "patchset 4 moved these to header file, and separate the definition and caller code to different source files.",
+      "parentUuid": "1c66807f_25879468",
+      "range": {
+        "startLine": 24,
+        "startChar": 0,
+        "endLine": 30,
+        "endChar": 38
+      },
+      "revId": "ee2a1c618fcf75e3b98dfe5a54ff8a58311f52c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "939bab54_d4b24ec3",
         "filename": "drivers/media/platform/rk-isp10/cif_isp10.c",
         "patchSetId": 3
@@ -611,6 +635,30 @@
     },
     {
       "key": {
+        "uuid": "7f706040_b87cb05a",
+        "filename": "drivers/media/platform/rk-isp10/cif_isp10_v4l2.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 382,
+      "author": {
+        "id": 1114236
+      },
+      "writtenOn": "2017-07-19T07:39:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f0b9e654_9de6fd46",
+      "range": {
+        "startLine": 372,
+        "startChar": 0,
+        "endLine": 382,
+        "endChar": 12
+      },
+      "revId": "ee2a1c618fcf75e3b98dfe5a54ff8a58311f52c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a8324cfd_16eb5d57",
         "filename": "drivers/media/platform/rk-isp10/cif_isp10_v4l2.c",
         "patchSetId": 3
@@ -1047,6 +1095,30 @@
       "writtenOn": "2017-07-03T09:22:09Z",
       "side": 1,
       "message": "Implementing mmap with vb2 is as simple as calling vb2_mmap() with your queue and given vma.",
+      "range": {
+        "startLine": 822,
+        "startChar": 0,
+        "endLine": 865,
+        "endChar": 2
+      },
+      "revId": "ee2a1c618fcf75e3b98dfe5a54ff8a58311f52c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2de34ed6_1aefe7b9",
+        "filename": "drivers/media/platform/rk-isp10/cif_isp10_v4l2.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 865,
+      "author": {
+        "id": 1114236
+      },
+      "writtenOn": "2017-07-19T07:39:35Z",
+      "side": 1,
+      "message": "right, but this is not actually using for now.",
+      "parentUuid": "0434c2e9_9f9c4bf5",
       "range": {
         "startLine": 822,
         "startChar": 0,

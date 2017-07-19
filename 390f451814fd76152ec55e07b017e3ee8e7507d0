@@ -1,0 +1,1200 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b4b949d2_495fc1d8",
+        "filename": "drivers/media/platform/rk-isp10/cif_isp10.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1114236
+      },
+      "writtenOn": "2017-07-19T07:39:35Z",
+      "side": 1,
+      "message": "tomasz:const char *",
+      "range": {
+        "startLine": 28,
+        "startChar": 1,
+        "endLine": 28,
+        "endChar": 12
+      },
+      "revId": "390f451814fd76152ec55e07b017e3ee8e7507d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9ddaac20_b1049bb6",
+        "filename": "drivers/media/platform/rk-isp10/cif_isp10.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1114236
+      },
+      "writtenOn": "2017-07-19T07:39:35Z",
+      "side": 1,
+      "message": "tomasz:This is a standard kernel macro, please do not re-define it.",
+      "range": {
+        "startLine": 126,
+        "startChar": 0,
+        "endLine": 129,
+        "endChar": 6
+      },
+      "revId": "390f451814fd76152ec55e07b017e3ee8e7507d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "79d4ea1e_82ac5003",
+        "filename": "drivers/media/platform/rk-isp10/cif_isp10.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1114236
+      },
+      "writtenOn": "2017-07-19T07:39:35Z",
+      "side": 1,
+      "message": "tomasz:No need for parentheses around numerals or other macros.",
+      "range": {
+        "startLine": 131,
+        "startChar": 0,
+        "endLine": 143,
+        "endChar": 0
+      },
+      "revId": "390f451814fd76152ec55e07b017e3ee8e7507d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "befe5760_113bdd77",
+        "filename": "drivers/media/platform/rk-isp10/cif_isp10.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 146,
+      "author": {
+        "id": 1114236
+      },
+      "writtenOn": "2017-07-19T07:39:35Z",
+      "side": 1,
+      "message": "tomasz:I believe the reader can see that the functions are static, because they have the \"static\" keyword anyway. Generally such kind of comments is not very useful. Please remove.\n\n\nBTW, they are not actually static anymore.",
+      "range": {
+        "startLine": 144,
+        "startChar": 0,
+        "endLine": 146,
+        "endChar": 22
+      },
+      "revId": "390f451814fd76152ec55e07b017e3ee8e7507d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "559e1b14_ba5c4932",
+        "filename": "drivers/media/platform/rk-isp10/cif_isp10.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 428,
+      "author": {
+        "id": 1114236
+      },
+      "writtenOn": "2017-07-19T07:39:35Z",
+      "side": 1,
+      "message": "tomasz:I think you can avoid this by always using the v4l2 pixel format for printing.",
+      "range": {
+        "startLine": 313,
+        "startChar": 0,
+        "endLine": 428,
+        "endChar": 1
+      },
+      "revId": "390f451814fd76152ec55e07b017e3ee8e7507d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f211b1de_05e718dd",
+        "filename": "drivers/media/platform/rk-isp10/cif_isp10.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 465,
+      "author": {
+        "id": 1114236
+      },
+      "writtenOn": "2017-07-19T07:39:35Z",
+      "side": 1,
+      "message": "tomasz:This function and all the PM_STATE abstraction is not necessary. Please just call pm_runtime_get_sync() and pm_runtime_put() directly. By the way, there is no need to call pm_runtime_put_sync(), as it just makes your driver waste time for waiting for all the power down processes that could as well happen asynchronously.",
+      "range": {
+        "startLine": 429,
+        "startChar": 0,
+        "endLine": 465,
+        "endChar": 1
+      },
+      "revId": "390f451814fd76152ec55e07b017e3ee8e7507d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4dd3659e_17f6ad26",
+        "filename": "drivers/media/platform/rk-isp10/cif_isp10.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 482,
+      "author": {
+        "id": 1114236
+      },
+      "writtenOn": "2017-07-19T07:39:35Z",
+      "side": 1,
+      "message": "tomasz:Instead of using such checks, please just design the calls in a way that it\u0027s not possible to do the same operation twice. Generally, V4L2 and VB2 give you a lot of help on this and if you follow the API semantics properly you won\u0027t need such state tracking like in this function.",
+      "range": {
+        "startLine": 480,
+        "startChar": 0,
+        "endLine": 482,
+        "endChar": 11
+      },
+      "revId": "390f451814fd76152ec55e07b017e3ee8e7507d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "24efcbbb_5bab7d7a",
+        "filename": "drivers/media/platform/rk-isp10/cif_isp10.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 565,
+      "author": {
+        "id": 1114236
+      },
+      "writtenOn": "2017-07-19T07:39:35Z",
+      "side": 1,
+      "message": "tomasz:Yeah, please try to remove this format abstraction and use V4L2 enums directly as much as possible. If you need to convert a V4L2 format into some hardware-specific values, please create an array of structs, which maps from V4L2 format into your hardware data. Then you won\u0027t need such long switch-only functions, just one small helper that looks up the V4L2 format in the array and returns a pointer to the struct.",
+      "range": {
+        "startLine": 522,
+        "startChar": 0,
+        "endLine": 565,
+        "endChar": 1
+      },
+      "revId": "390f451814fd76152ec55e07b017e3ee8e7507d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d6c4608a_ddd06ca8",
+        "filename": "drivers/media/platform/rk-isp10/cif_isp10.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 287,
+      "author": {
+        "id": 1114236
+      },
+      "writtenOn": "2017-07-19T07:39:35Z",
+      "side": 1,
+      "message": "tomasz: Are these values that you program directly to the hardware or just use in the driver?",
+      "range": {
+        "startLine": 148,
+        "startChar": 0,
+        "endLine": 287,
+        "endChar": 2
+      },
+      "revId": "390f451814fd76152ec55e07b017e3ee8e7507d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "74ce7c9d_4b7914f5",
+        "filename": "drivers/media/platform/rk-isp10/cif_isp10.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 609,
+      "author": {
+        "id": 1114236
+      },
+      "writtenOn": "2017-07-19T07:39:35Z",
+      "side": 1,
+      "message": "tomasz:This is inconsistent with rest of the code. Also there is no point in using an unnamed enum over a #define, which is the standard in the kernel for such simple constants.",
+      "range": {
+        "startLine": 606,
+        "startChar": 6,
+        "endLine": 609,
+        "endChar": 2
+      },
+      "revId": "390f451814fd76152ec55e07b017e3ee8e7507d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e27934f9_acba561b",
+        "filename": "drivers/media/platform/rk-isp10/cif_isp10.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 612,
+      "author": {
+        "id": 1114236
+      },
+      "writtenOn": "2017-07-19T07:39:35Z",
+      "side": 1,
+      "message": "tomasz:What\u0027s this?",
+      "range": {
+        "startLine": 612,
+        "startChar": 0,
+        "endLine": 612,
+        "endChar": 49
+      },
+      "revId": "390f451814fd76152ec55e07b017e3ee8e7507d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d9d14ece_98daac43",
+        "filename": "drivers/media/platform/rk-isp10/cif_isp10.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 616,
+      "author": {
+        "id": 1114236
+      },
+      "writtenOn": "2017-07-19T07:39:35Z",
+      "side": 1,
+      "message": "tomasz:This actually makes the code less readable by hiding what\u0027s really happening from the reader. I can also see mi_config.mp_busy being checked separately too. So it would make more sense to just use shorter ways to access both mp.busy and sp.busy, for example, in the code one could just have a local variable pointing to mp and sp and refer to it directly:\n\nif (mp-\u003ebusy || sp-\u003ebusy)",
+      "range": {
+        "startLine": 614,
+        "startChar": 0,
+        "endLine": 616,
+        "endChar": 32
+      },
+      "revId": "390f451814fd76152ec55e07b017e3ee8e7507d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "22d35d0d_4093c020",
+        "filename": "drivers/media/platform/rk-isp10/cif_isp10_common.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1114236
+      },
+      "writtenOn": "2017-07-19T07:39:35Z",
+      "side": 1,
+      "message": "tomasz:I think this structure is not needed. Looking at the code, you can just add some fields to struct cif_isp10_v4l2_node to avoid the need for it.",
+      "range": {
+        "startLine": 94,
+        "startChar": 0,
+        "endLine": 98,
+        "endChar": 0
+      },
+      "revId": "390f451814fd76152ec55e07b017e3ee8e7507d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2a232ee4_a61b2765",
+        "filename": "drivers/media/platform/rk-isp10/cif_isp10_path.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1114236
+      },
+      "writtenOn": "2017-07-19T07:39:35Z",
+      "side": 1,
+      "message": "tomasz:This is just a normal division, no need for a macro...",
+      "range": {
+        "startLine": 48,
+        "startChar": 0,
+        "endLine": 51,
+        "endChar": 6
+      },
+      "revId": "390f451814fd76152ec55e07b017e3ee8e7507d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8bf97127_a00f924a",
+        "filename": "drivers/media/platform/rk-isp10/cif_isp10_path_video.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1114236
+      },
+      "writtenOn": "2017-07-19T07:39:35Z",
+      "side": 1,
+      "message": "tomasz: No mutable global variables, please. Ideally no global variables at all.",
+      "range": {
+        "startLine": 29,
+        "startChar": 0,
+        "endLine": 29,
+        "endChar": 51
+      },
+      "revId": "390f451814fd76152ec55e07b017e3ee8e7507d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "aa16fe02_2d7fb184",
+        "filename": "drivers/media/platform/rk-isp10/cif_isp10_path_video.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1114236
+      },
+      "writtenOn": "2017-07-19T07:39:35Z",
+      "side": 1,
+      "message": "tomasz:No need for per-driver format names. V4L2 already has a helper with names for all supported formats (v4l_fill_fmtdesc()).",
+      "range": {
+        "startLine": 48,
+        "startChar": 0,
+        "endLine": 48,
+        "endChar": 31
+      },
+      "revId": "390f451814fd76152ec55e07b017e3ee8e7507d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5b9f7d0b_480ee798",
+        "filename": "drivers/media/platform/rk-isp10/cif_isp10_path_video.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1114236
+      },
+      "writtenOn": "2017-07-19T07:39:35Z",
+      "side": 1,
+      "message": "tomasz:It seems to be 0 for all the formats. Do you need this field at all?",
+      "range": {
+        "startLine": 50,
+        "startChar": 0,
+        "endLine": 50,
+        "endChar": 12
+      },
+      "revId": "390f451814fd76152ec55e07b017e3ee8e7507d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e5c7dc58_41aca714",
+        "filename": "drivers/media/platform/rk-isp10/cif_isp10_path_video.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1114236
+      },
+      "writtenOn": "2017-07-19T07:39:35Z",
+      "side": 1,
+      "message": "tomasz:... or maybe this could be merged into a bit mask together with flags?",
+      "range": {
+        "startLine": 52,
+        "startChar": 0,
+        "endLine": 53,
+        "endChar": 18
+      },
+      "revId": "390f451814fd76152ec55e07b017e3ee8e7507d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b1be8955_8534d740",
+        "filename": "drivers/media/platform/rk-isp10/cif_isp10_path_video.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1114236
+      },
+      "writtenOn": "2017-07-19T07:39:35Z",
+      "side": 1,
+      "message": "tomasz:I don\u0027t think this is even possible. And if yes, the caller should be responsible for such checks.",
+      "range": {
+        "startLine": 175,
+        "startChar": 1,
+        "endLine": 177,
+        "endChar": 14
+      },
+      "revId": "390f451814fd76152ec55e07b017e3ee8e7507d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "320b91f3_90707715",
+        "filename": "drivers/media/platform/rk-isp10/cif_isp10_path_video.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 187,
+      "author": {
+        "id": 1114236
+      },
+      "writtenOn": "2017-07-19T07:39:35Z",
+      "side": 1,
+      "message": "tomasz:Same here. Please make sure the callers can\u0027t pass NULL as the argument.",
+      "range": {
+        "startLine": 183,
+        "startChar": 1,
+        "endLine": 187,
+        "endChar": 14
+      },
+      "revId": "390f451814fd76152ec55e07b017e3ee8e7507d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ccf2f41e_13edb1cf",
+        "filename": "drivers/media/platform/rk-isp10/cif_isp10_path_video.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 243,
+      "author": {
+        "id": 1114236
+      },
+      "writtenOn": "2017-07-19T07:39:35Z",
+      "side": 1,
+      "message": "tomasz:No need for helpers to just access struct members.",
+      "range": {
+        "startLine": 239,
+        "startChar": 0,
+        "endLine": 243,
+        "endChar": 1
+      },
+      "revId": "390f451814fd76152ec55e07b017e3ee8e7507d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8388c945_6b6775ea",
+        "filename": "drivers/media/platform/rk-isp10/cif_isp10_path_video.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 256,
+      "author": {
+        "id": 1114236
+      },
+      "writtenOn": "2017-07-19T07:39:35Z",
+      "side": 1,
+      "message": "tomasz:Why don\u0027t just have stream_id field in struct cif_isp10_v4l2_node? It could be accessed directly then, without a need to even have a helper function.",
+      "range": {
+        "startLine": 253,
+        "startChar": 0,
+        "endLine": 256,
+        "endChar": 29
+      },
+      "revId": "390f451814fd76152ec55e07b017e3ee8e7507d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c963f80c_ebd75372",
+        "filename": "drivers/media/platform/rk-isp10/cif_isp10_path_video.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 275,
+      "author": {
+        "id": 1114236
+      },
+      "writtenOn": "2017-07-19T07:39:35Z",
+      "side": 1,
+      "message": "tomasz:V4L2 does a lot of printing for you already, in its built-in debugging code. There is no need to do the same in the driver. Please just remove all functions returning strings for enums. If you need to print something, which is not printed by V4L2 core, please just print numbers. It\u0027s for engineers anyway and code is open, so it\u0027s easy to look up.",
+      "range": {
+        "startLine": 263,
+        "startChar": 0,
+        "endLine": 275,
+        "endChar": 1
+      },
+      "revId": "390f451814fd76152ec55e07b017e3ee8e7507d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b938f7a2_da9b9f87",
+        "filename": "drivers/media/platform/rk-isp10/cif_isp10_path_video.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 321,
+      "author": {
+        "id": 1114236
+      },
+      "writtenOn": "2017-07-19T07:39:35Z",
+      "side": 1,
+      "message": "tomasz:I can see the driver converting from V4L2 control ID to CIF_* here and then back to V4L2 in another file. Please just remove this CIF abstraction and use V4L2 enums alone.\n\n\n\nBTW, it\u0027s \"#if 0\" now",
+      "range": {
+        "startLine": 278,
+        "startChar": 0,
+        "endLine": 321,
+        "endChar": 0
+      },
+      "revId": "390f451814fd76152ec55e07b017e3ee8e7507d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "099d9098_40e1b57d",
+        "filename": "drivers/media/platform/rk-isp10/cif_isp10_path_video.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 1287,
+      "author": {
+        "id": 1114236
+      },
+      "writtenOn": "2017-07-19T07:39:35Z",
+      "side": 1,
+      "message": "tomasz:Yes, they should be put there. Although I\u0027m not sure what these counters are for. All you should need to do from streamon is calling vb2_streamon() on respective queue. Everything else, if necessary, should be done from vb2 .start_streaming callback.",
+      "range": {
+        "startLine": 1286,
+        "startChar": 0,
+        "endLine": 1287,
+        "endChar": 28
+      },
+      "revId": "390f451814fd76152ec55e07b017e3ee8e7507d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3b4c446c_5e3d0968",
+        "filename": "drivers/media/platform/rk-isp10/cif_isp10_path_video.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 1351,
+      "author": {
+        "id": 1114236
+      },
+      "writtenOn": "2017-07-19T07:39:35Z",
+      "side": 1,
+      "message": "tomasz:This should be done from vb2_ops .stop_streaming callback, if really necessary.",
+      "range": {
+        "startLine": 1343,
+        "startChar": 0,
+        "endLine": 1351,
+        "endChar": 16
+      },
+      "revId": "390f451814fd76152ec55e07b017e3ee8e7507d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a8028573_e5b6058a",
+        "filename": "drivers/media/platform/rk-isp10/cif_isp10_path_video.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 1359,
+      "author": {
+        "id": 1114236
+      },
+      "writtenOn": "2017-07-19T07:39:35Z",
+      "side": 1,
+      "message": "tomasz:This is incorrect. This is something that should be only called from .release callback of the video node.",
+      "range": {
+        "startLine": 1358,
+        "startChar": 0,
+        "endLine": 1359,
+        "endChar": 26
+      },
+      "revId": "390f451814fd76152ec55e07b017e3ee8e7507d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "23ea0fcb_17c911ce",
+        "filename": "drivers/media/platform/rk-isp10/cif_isp10_path_video.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 1390,
+      "author": {
+        "id": 1114236
+      },
+      "writtenOn": "2017-07-19T07:39:35Z",
+      "side": 1,
+      "message": "tomasz:Is this wrapper necessary? Why not just use cif_isp10_v4l2_do_streamoff() directly?",
+      "range": {
+        "startLine": 1376,
+        "startChar": 0,
+        "endLine": 1390,
+        "endChar": 0
+      },
+      "revId": "390f451814fd76152ec55e07b017e3ee8e7507d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1d2a2e9d_f24c75ad",
+        "filename": "drivers/media/platform/rk-isp10/cif_isp10_path_video.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 1457,
+      "author": {
+        "id": 1114236
+      },
+      "writtenOn": "2017-07-19T07:39:35Z",
+      "side": 1,
+      "message": "tomasz:Why do you need strm_fmt.frm_fmt? Couldn\u0027t f-\u003efmt be used directly?",
+      "range": {
+        "startLine": 1447,
+        "startChar": 0,
+        "endLine": 1457,
+        "endChar": 62
+      },
+      "revId": "390f451814fd76152ec55e07b017e3ee8e7507d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ce78c070_98641310",
+        "filename": "drivers/media/platform/rk-isp10/cif_isp10_path_video.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 1480,
+      "author": {
+        "id": 1114236
+      },
+      "writtenOn": "2017-07-19T07:39:35Z",
+      "side": 1,
+      "message": "tomasz:...and it needs to be implemented properly. :)\n\nHint: If you store a copy of struct v4l2_format *f you get in cif_isp10_v4l2_s_fmt() somewhere in your driver data, you can just return it here.",
+      "range": {
+        "startLine": 1472,
+        "startChar": 0,
+        "endLine": 1480,
+        "endChar": 1
+      },
+      "revId": "390f451814fd76152ec55e07b017e3ee8e7507d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5bca97ac_df041750",
+        "filename": "drivers/media/platform/rk-isp10/cif_isp10_path_video.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 1587,
+      "author": {
+        "id": 1114236
+      },
+      "writtenOn": "2017-07-19T07:39:35Z",
+      "side": 1,
+      "message": "tomasz:I believe the list might need locking. If you use it in interrupt handler, you might need to use spin_lock_irqsave().",
+      "range": {
+        "startLine": 1586,
+        "startChar": 0,
+        "endLine": 1587,
+        "endChar": 51
+      },
+      "revId": "390f451814fd76152ec55e07b017e3ee8e7507d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e898a7c9_b2a62b2f",
+        "filename": "drivers/media/platform/rk-isp10/cif_isp10_path_video.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 1589,
+      "author": {
+        "id": 1114236
+      },
+      "writtenOn": "2017-07-19T07:39:35Z",
+      "side": 1,
+      "message": "tomasz:This should be set when the buffer returns from the hardware, before calling vb2_buffer_done().",
+      "range": {
+        "startLine": 1588,
+        "startChar": 0,
+        "endLine": 1589,
+        "endChar": 44
+      },
+      "revId": "390f451814fd76152ec55e07b017e3ee8e7507d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "227c1f62_9416b8d6",
+        "filename": "drivers/media/platform/rk-isp10/cif_isp10_path_video.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 1610,
+      "author": {
+        "id": 1114236
+      },
+      "writtenOn": "2017-07-19T07:39:35Z",
+      "side": 1,
+      "message": "tomasz:vb2_buffer_done() shouldn\u0027t be called from an interrupt context, since it does potentially lenghty processing, e.g. cache flushing. You should consider assigning the buffers to local variables (you can also quickly move all list elements to a local list_head using list_splice()) under the spin_lock_irqsave() and then calling vb2_buffer_done() all the buffers outside the critical section.",
+      "range": {
+        "startLine": 1609,
+        "startChar": 24,
+        "endLine": 1610,
+        "endChar": 70
+      },
+      "revId": "390f451814fd76152ec55e07b017e3ee8e7507d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "53c8e373_b1831e89",
+        "filename": "drivers/media/platform/rk-isp10/cif_isp10_path_video.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 1725,
+      "author": {
+        "id": 1114236
+      },
+      "writtenOn": "2017-07-19T07:39:35Z",
+      "side": 1,
+      "message": "tomasz:Please use NULL here. Then vb2 will automatically use the same lock as video node, simplifying your locking.",
+      "range": {
+        "startLine": 1724,
+        "startChar": 11,
+        "endLine": 1725,
+        "endChar": 0
+      },
+      "revId": "390f451814fd76152ec55e07b017e3ee8e7507d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "30060631_65a6f613",
+        "filename": "drivers/media/platform/rk-isp10/cif_isp10_path_video.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 1892,
+      "author": {
+        "id": 1114236
+      },
+      "writtenOn": "2017-07-19T07:39:35Z",
+      "side": 1,
+      "message": "tomasz:I\u0027d advise for using shorter variable names, as otherwise your code will have too long lines. For example, v4l2_dev.",
+      "range": {
+        "startLine": 1892,
+        "startChar": 31,
+        "endLine": 1892,
+        "endChar": 49
+      },
+      "revId": "390f451814fd76152ec55e07b017e3ee8e7507d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "841bafe1_bfa31e29",
+        "filename": "drivers/media/platform/rk-isp10/cif_isp10_path_video.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 1899,
+      "author": {
+        "id": 1114236
+      },
+      "writtenOn": "2017-07-19T07:39:35Z",
+      "side": 1,
+      "message": "tomasz:You need to hold your vdev-\u003elock through this function to synchronize with other operations on this device node.",
+      "range": {
+        "startLine": 1898,
+        "startChar": 0,
+        "endLine": 1899,
+        "endChar": 66
+      },
+      "revId": "390f451814fd76152ec55e07b017e3ee8e7507d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "03d0ad05_78d254dc",
+        "filename": "drivers/media/platform/rk-isp10/cif_isp10_path_video.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 1903,
+      "author": {
+        "id": 1114236
+      },
+      "writtenOn": "2017-07-19T07:39:35Z",
+      "side": 1,
+      "message": "tomasz:Please use MPLANE buf types. The non-MPLANE ones are deprecated and shouldn\u0027t be used in new drivers.",
+      "range": {
+        "startLine": 1900,
+        "startChar": 0,
+        "endLine": 1903,
+        "endChar": 41
+      },
+      "revId": "390f451814fd76152ec55e07b017e3ee8e7507d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "51af13a7_52dca644",
+        "filename": "drivers/media/platform/rk-isp10/cif_isp10_path_video.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 1904,
+      "author": {
+        "id": 1114236
+      },
+      "writtenOn": "2017-07-19T07:39:35Z",
+      "side": 1,
+      "message": "tomasz:It looks like you have struct video_device embedded in struct cif_isp10_v4l2_node, so you can downcast to it from vdev. Why not just have stream_id field in cif_isp10_v4l2_node struct and read from it here?\n\nAlso, both nodes use the same buf_type, so no need to put it inside the if.",
+      "range": {
+        "startLine": 1904,
+        "startChar": 2,
+        "endLine": 1904,
+        "endChar": 34
+      },
+      "revId": "390f451814fd76152ec55e07b017e3ee8e7507d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "21f5dfe4_59f7b061",
+        "filename": "drivers/media/platform/rk-isp10/cif_isp10_path_video.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 1911,
+      "author": {
+        "id": 1114236
+      },
+      "writtenOn": "2017-07-19T07:39:35Z",
+      "side": 1,
+      "message": "tomasz:I think this can\u0027t happen.",
+      "range": {
+        "startLine": 1905,
+        "startChar": 0,
+        "endLine": 1911,
+        "endChar": 2
+      },
+      "revId": "390f451814fd76152ec55e07b017e3ee8e7507d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "695cf392_a423e72c",
+        "filename": "drivers/media/platform/rk-isp10/cif_isp10_path_video.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 1919,
+      "author": {
+        "id": 1114236
+      },
+      "writtenOn": "2017-07-19T07:39:35Z",
+      "side": 1,
+      "message": "tomasz:Shouldn\u0027t \"stream_id\" be a property of \"node\" rather than \"fh\"? Then, if necessary, \"fh\" should point to \"node\", so that other code can read \"stream_id\" from it.",
+      "range": {
+        "startLine": 1919,
+        "startChar": 5,
+        "endLine": 1919,
+        "endChar": 14
+      },
+      "revId": "390f451814fd76152ec55e07b017e3ee8e7507d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "364488cb_36befdba",
+        "filename": "drivers/media/platform/rk-isp10/cif_isp10_path_video.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 1926,
+      "author": {
+        "id": 1114236
+      },
+      "writtenOn": "2017-07-19T07:39:35Z",
+      "side": 1,
+      "message": "tomasz:You can use !v4l2_fh_is_singular_file(file) here instead.",
+      "range": {
+        "startLine": 1925,
+        "startChar": 23,
+        "endLine": 1926,
+        "endChar": 23
+      },
+      "revId": "390f451814fd76152ec55e07b017e3ee8e7507d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2570baac_630ee8c6",
+        "filename": "drivers/media/platform/rk-isp10/cif_isp10_path_video.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 1935,
+      "author": {
+        "id": 1114236
+      },
+      "writtenOn": "2017-07-19T07:39:35Z",
+      "side": 1,
+      "message": "tomasz:Does your device support multiple contexts? I.e. can two processes open the same video node at the same time and use it in parallel to do completely different processing? If not, you should set this at the time of registering your device nodes.",
+      "range": {
+        "startLine": 1931,
+        "startChar": 0,
+        "endLine": 1935,
+        "endChar": 0
+      },
+      "revId": "390f451814fd76152ec55e07b017e3ee8e7507d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4c814fec_8d2b036b",
+        "filename": "drivers/media/platform/rk-isp10/cif_isp10_path_video.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 1982,
+      "author": {
+        "id": 1114236
+      },
+      "writtenOn": "2017-07-19T07:39:35Z",
+      "side": 1,
+      "message": "tomasz:This should happen from vb2_ops stop_streaming callback.",
+      "range": {
+        "startLine": 1973,
+        "startChar": 0,
+        "endLine": 1982,
+        "endChar": 2
+      },
+      "revId": "390f451814fd76152ec55e07b017e3ee8e7507d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5df17b77_661dfd69",
+        "filename": "drivers/media/platform/rk-isp10/cif_isp10_path_video.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 1990,
+      "author": {
+        "id": 1114236
+      },
+      "writtenOn": "2017-07-19T07:39:35Z",
+      "side": 1,
+      "message": "tomasz:This will be done for you automatically if you call vb2_fop_release(file).",
+      "range": {
+        "startLine": 1983,
+        "startChar": 0,
+        "endLine": 1990,
+        "endChar": 0
+      },
+      "revId": "390f451814fd76152ec55e07b017e3ee8e7507d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "87ae483c_be8e85fe",
+        "filename": "drivers/media/platform/rk-isp10/cif_isp10_path_video.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 2026,
+      "author": {
+        "id": 1114236
+      },
+      "writtenOn": "2017-07-19T07:39:35Z",
+      "side": 1,
+      "message": "tomasz:Why the check? It looks like both branches have the same values.",
+      "range": {
+        "startLine": 2025,
+        "startChar": 0,
+        "endLine": 2026,
+        "endChar": 39
+      },
+      "revId": "390f451814fd76152ec55e07b017e3ee8e7507d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "08cea29f_2188d618",
+        "filename": "drivers/media/platform/rk-isp10/cif_isp10_path_video.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 2031,
+      "author": {
+        "id": 1114236
+      },
+      "writtenOn": "2017-07-19T07:39:35Z",
+      "side": 1,
+      "message": "tomasz:Please use CAPTURE_MPLANE.",
+      "range": {
+        "startLine": 2027,
+        "startChar": 0,
+        "endLine": 2031,
+        "endChar": 22
+      },
+      "revId": "390f451814fd76152ec55e07b017e3ee8e7507d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ea32c730_18902d6e",
+        "filename": "drivers/media/platform/rk-isp10/cif_isp10_path_video.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 2093,
+      "author": {
+        "id": 1114236
+      },
+      "writtenOn": "2017-07-19T07:39:35Z",
+      "side": 1,
+      "message": "tomasz:Why checking the same two times?",
+      "range": {
+        "startLine": 2091,
+        "startChar": 0,
+        "endLine": 2093,
+        "endChar": 49
+      },
+      "revId": "390f451814fd76152ec55e07b017e3ee8e7507d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8dfe92ec_5f823bc6",
+        "filename": "drivers/media/platform/rk-isp10/cif_isp10_path_video.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 2352,
+      "author": {
+        "id": 1114236
+      },
+      "writtenOn": "2017-07-19T07:39:35Z",
+      "side": 1,
+      "message": "tomasz:Could you group all register_ functions in one place and all unregister_ functions in second place of the file and put them in order of being called, to make reading easier?",
+      "range": {
+        "startLine": 2345,
+        "startChar": 40,
+        "endLine": 2352,
+        "endChar": 66
+      },
+      "revId": "390f451814fd76152ec55e07b017e3ee8e7507d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c86e9496_8b7d928f",
+        "filename": "drivers/media/platform/rk-isp10/cif_isp10_v4l2.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1114236
+      },
+      "writtenOn": "2017-07-19T07:39:35Z",
+      "side": 1,
+      "message": "check this",
+      "range": {
+        "startLine": 40,
+        "startChar": 25,
+        "endLine": 40,
+        "endChar": 26
+      },
+      "revId": "390f451814fd76152ec55e07b017e3ee8e7507d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6f7b9329_f0b07e87",
+        "filename": "drivers/media/platform/rk-isp10/cif_isp10_v4l2.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1114236
+      },
+      "writtenOn": "2017-07-19T07:39:35Z",
+      "side": 1,
+      "message": "check this and a few more tabs in the rest part of this file.",
+      "range": {
+        "startLine": 45,
+        "startChar": 0,
+        "endLine": 45,
+        "endChar": 1
+      },
+      "revId": "390f451814fd76152ec55e07b017e3ee8e7507d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b8a124e1_5e2978f9",
+        "filename": "drivers/media/platform/rk-isp10/cif_isp10_v4l2.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 881,
+      "author": {
+        "id": 1114236
+      },
+      "writtenOn": "2017-07-19T07:39:35Z",
+      "side": 1,
+      "message": "tomasz:suspend and resume are also included in dev_pm_ops and should be specified there. The fields in platform_driver are for legacy compatibility.",
+      "range": {
+        "startLine": 879,
+        "startChar": 37,
+        "endLine": 881,
+        "endChar": 37
+      },
+      "revId": "390f451814fd76152ec55e07b017e3ee8e7507d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e8d786e1_7195bda2",
+        "filename": "drivers/media/platform/rk-isp10/cif_isp10_v4l2.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 904,
+      "author": {
+        "id": 1114236
+      },
+      "writtenOn": "2017-07-19T07:39:35Z",
+      "side": 1,
+      "message": "tomasz:All of this can be replaced with a single line:\n\nmodule_platform_driver(cif_isp10_v4l2_plat_drv);",
+      "range": {
+        "startLine": 883,
+        "startChar": 0,
+        "endLine": 904,
+        "endChar": 1
+      },
+      "revId": "390f451814fd76152ec55e07b017e3ee8e7507d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
