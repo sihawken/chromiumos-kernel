@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f463abe1_43bd57ac",
+        "filename": "drivers/net/wireless/ar10k/ath/ath10k/hw.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2017-07-19T19:45:44Z",
+      "side": 1,
+      "message": "Isn\u0027t this getting a bit silly? Why not just loop starting at some \"#define PREFERRED_API_VERS 6\" until a usable version is discovered?",
+      "range": {
+        "startLine": 117,
+        "startChar": 0,
+        "endLine": 127,
+        "endChar": 45
+      },
+      "revId": "7f40996ad19db4e51c2c97cf059f8beb286caa77",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
