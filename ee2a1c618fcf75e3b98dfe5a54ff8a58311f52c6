@@ -405,6 +405,52 @@
     },
     {
       "key": {
+        "uuid": "1110f120_95fc5ebf",
+        "filename": "drivers/media/platform/rk-isp10/cif_isp10.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1114236
+      },
+      "writtenOn": "2017-07-19T08:50:47Z",
+      "side": 1,
+      "message": "maybe use 2017 here(and for other files)",
+      "range": {
+        "startLine": 7,
+        "startChar": 17,
+        "endLine": 7,
+        "endChar": 21
+      },
+      "revId": "ee2a1c618fcf75e3b98dfe5a54ff8a58311f52c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a175fcc4_e6d16dc2",
+        "filename": "drivers/media/platform/rk-isp10/cif_isp10.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1114236
+      },
+      "writtenOn": "2017-07-19T08:50:47Z",
+      "side": 1,
+      "message": "wrong order",
+      "range": {
+        "startLine": 20,
+        "startChar": 0,
+        "endLine": 20,
+        "endChar": 34
+      },
+      "revId": "ee2a1c618fcf75e3b98dfe5a54ff8a58311f52c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "0d01f300_7052aeea",
         "filename": "drivers/media/platform/rk-isp10/cif_isp10.h",
         "patchSetId": 3
@@ -421,6 +467,29 @@
         "startChar": 0,
         "endLine": 287,
         "endChar": 2
+      },
+      "revId": "ee2a1c618fcf75e3b98dfe5a54ff8a58311f52c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "06a99545_1ee69dcf",
+        "filename": "drivers/media/platform/rk-isp10/cif_isp10.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 740,
+      "author": {
+        "id": 1114236
+      },
+      "writtenOn": "2017-07-19T08:50:47Z",
+      "side": 1,
+      "message": "add a blank line, and \"#endif /* _CIF_ISP10_H */\"",
+      "range": {
+        "startLine": 740,
+        "startChar": 0,
+        "endLine": 740,
+        "endChar": 6
       },
       "revId": "ee2a1c618fcf75e3b98dfe5a54ff8a58311f52c6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",

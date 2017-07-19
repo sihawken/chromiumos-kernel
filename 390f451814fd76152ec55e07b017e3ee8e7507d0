@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "8fcae25b_7892367b",
+        "filename": "drivers/media/platform/rk-isp10/cif_isp10.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1114236
+      },
+      "writtenOn": "2017-07-19T08:50:47Z",
+      "side": 1,
+      "message": "wrong order",
+      "range": {
+        "startLine": 16,
+        "startChar": 0,
+        "endLine": 18,
+        "endChar": 39
+      },
+      "revId": "390f451814fd76152ec55e07b017e3ee8e7507d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "b4b949d2_495fc1d8",
         "filename": "drivers/media/platform/rk-isp10/cif_isp10.c",
         "patchSetId": 5
@@ -18,6 +41,29 @@
         "startChar": 1,
         "endLine": 28,
         "endChar": 12
+      },
+      "revId": "390f451814fd76152ec55e07b017e3ee8e7507d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bf2377fd_1b0bbc85",
+        "filename": "drivers/media/platform/rk-isp10/cif_isp10.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1114236
+      },
+      "writtenOn": "2017-07-19T08:50:47Z",
+      "side": 1,
+      "message": "maybe use enum?",
+      "range": {
+        "startLine": 31,
+        "startChar": 1,
+        "endLine": 31,
+        "endChar": 13
       },
       "revId": "390f451814fd76152ec55e07b017e3ee8e7507d0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
@@ -186,6 +232,374 @@
     },
     {
       "key": {
+        "uuid": "935fa57e_a5873b53",
+        "filename": "drivers/media/platform/rk-isp10/cif_isp10.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 580,
+      "author": {
+        "id": 1114236
+      },
+      "writtenOn": "2017-07-19T08:50:47Z",
+      "side": 1,
+      "message": "why not just print your msg and return error here?",
+      "range": {
+        "startLine": 580,
+        "startChar": 2,
+        "endLine": 580,
+        "endChar": 11
+      },
+      "revId": "390f451814fd76152ec55e07b017e3ee8e7507d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b768081d_514b846e",
+        "filename": "drivers/media/platform/rk-isp10/cif_isp10.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 1052,
+      "author": {
+        "id": 1114236
+      },
+      "writtenOn": "2017-07-19T08:50:47Z",
+      "side": 1,
+      "message": "just 0",
+      "range": {
+        "startLine": 1052,
+        "startChar": 18,
+        "endLine": 1052,
+        "endChar": 22
+      },
+      "revId": "390f451814fd76152ec55e07b017e3ee8e7507d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a295cd03_79f5aadb",
+        "filename": "drivers/media/platform/rk-isp10/cif_isp10.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 1206,
+      "author": {
+        "id": 1114236
+      },
+      "writtenOn": "2017-07-19T08:50:47Z",
+      "side": 1,
+      "message": "use macro",
+      "range": {
+        "startLine": 1206,
+        "startChar": 15,
+        "endLine": 1206,
+        "endChar": 25
+      },
+      "revId": "390f451814fd76152ec55e07b017e3ee8e7507d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6f5f1cad_ec2c33f0",
+        "filename": "drivers/media/platform/rk-isp10/cif_isp10.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 1263,
+      "author": {
+        "id": 1114236
+      },
+      "writtenOn": "2017-07-19T08:50:47Z",
+      "side": 1,
+      "message": "normally we would just check for \"ret \u003c 0\" for all these cases",
+      "range": {
+        "startLine": 1263,
+        "startChar": 6,
+        "endLine": 1263,
+        "endChar": 18
+      },
+      "revId": "390f451814fd76152ec55e07b017e3ee8e7507d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ce0a728f_dac3dbe4",
+        "filename": "drivers/media/platform/rk-isp10/cif_isp10.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 1306,
+      "author": {
+        "id": 1114236
+      },
+      "writtenOn": "2017-07-19T08:50:47Z",
+      "side": 1,
+      "message": "please remove all these unused codes.",
+      "range": {
+        "startLine": 1302,
+        "startChar": 0,
+        "endLine": 1306,
+        "endChar": 1
+      },
+      "revId": "390f451814fd76152ec55e07b017e3ee8e7507d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "27d80272_6e94a715",
+        "filename": "drivers/media/platform/rk-isp10/cif_isp10.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 1371,
+      "author": {
+        "id": 1114236
+      },
+      "writtenOn": "2017-07-19T08:50:47Z",
+      "side": 1,
+      "message": "maybe use readx_poll_timeout",
+      "range": {
+        "startLine": 1365,
+        "startChar": 0,
+        "endLine": 1371,
+        "endChar": 4
+      },
+      "revId": "390f451814fd76152ec55e07b017e3ee8e7507d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "088f5290_e285b55a",
+        "filename": "drivers/media/platform/rk-isp10/cif_isp10.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 1499,
+      "author": {
+        "id": 1114236
+      },
+      "writtenOn": "2017-07-19T08:50:47Z",
+      "side": 1,
+      "message": "is this just dev-\u003eisp_dev.cif_ism_cropping \u003d dev-\u003econfig.isp_config.ism_config.ism_en?",
+      "range": {
+        "startLine": 1492,
+        "startChar": 59,
+        "endLine": 1499,
+        "endChar": 3
+      },
+      "revId": "390f451814fd76152ec55e07b017e3ee8e7507d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dbc68bf8_9a653b2a",
+        "filename": "drivers/media/platform/rk-isp10/cif_isp10.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 1546,
+      "author": {
+        "id": 1114236
+      },
+      "writtenOn": "2017-07-19T08:50:47Z",
+      "side": 1,
+      "message": "*data \u003d new_data-\u003edata?",
+      "range": {
+        "startLine": 1544,
+        "startChar": 2,
+        "endLine": 1546,
+        "endChar": 53
+      },
+      "revId": "390f451814fd76152ec55e07b017e3ee8e7507d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1575468f_223747b3",
+        "filename": "drivers/media/platform/rk-isp10/cif_isp10.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 1550,
+      "author": {
+        "id": 1114236
+      },
+      "writtenOn": "2017-07-19T08:50:47Z",
+      "side": 1,
+      "message": "ditto",
+      "range": {
+        "startLine": 1548,
+        "startChar": 2,
+        "endLine": 1550,
+        "endChar": 53
+      },
+      "revId": "390f451814fd76152ec55e07b017e3ee8e7507d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8256e24e_896e8362",
+        "filename": "drivers/media/platform/rk-isp10/cif_isp10.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 1555,
+      "author": {
+        "id": 1114236
+      },
+      "writtenOn": "2017-07-19T08:50:47Z",
+      "side": 1,
+      "message": "we are naming \"cif_isp10_output_format\" in cif_isp10_path_video.c, maybe add a \u0027s\u0027 there, or remove \u0027s\u0027 here",
+      "range": {
+        "startLine": 1555,
+        "startChar": 28,
+        "endLine": 1555,
+        "endChar": 53
+      },
+      "revId": "390f451814fd76152ec55e07b017e3ee8e7507d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "499cb5e2_f2312908",
+        "filename": "drivers/media/platform/rk-isp10/cif_isp10.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 1555,
+      "author": {
+        "id": 1114236
+      },
+      "writtenOn": "2017-07-19T08:50:47Z",
+      "side": 1,
+      "message": "static const",
+      "range": {
+        "startLine": 1555,
+        "startChar": 0,
+        "endLine": 1555,
+        "endChar": 6
+      },
+      "revId": "390f451814fd76152ec55e07b017e3ee8e7507d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "29eb74b7_ccfbd152",
+        "filename": "drivers/media/platform/rk-isp10/cif_isp10.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 1557,
+      "author": {
+        "id": 1114236
+      },
+      "writtenOn": "2017-07-19T08:50:47Z",
+      "side": 1,
+      "message": "tomasz:No need for per-driver format names. V4L2 already has a helper with names for all supported formats (v4l_fill_fmtdesc()).",
+      "range": {
+        "startLine": 1556,
+        "startChar": 2,
+        "endLine": 1557,
+        "endChar": 36
+      },
+      "revId": "390f451814fd76152ec55e07b017e3ee8e7507d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "67e08ecc_1f45b223",
+        "filename": "drivers/media/platform/rk-isp10/cif_isp10.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 1561,
+      "author": {
+        "id": 1114236
+      },
+      "writtenOn": "2017-07-19T08:50:47Z",
+      "side": 1,
+      "message": "tomasz:It seems to be 0 for all the formats. Do you need this field at all?",
+      "range": {
+        "startLine": 1560,
+        "startChar": 27,
+        "endLine": 1561,
+        "endChar": 16
+      },
+      "revId": "390f451814fd76152ec55e07b017e3ee8e7507d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "591ab823_0887650e",
+        "filename": "drivers/media/platform/rk-isp10/cif_isp10.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 1564,
+      "author": {
+        "id": 1114236
+      },
+      "writtenOn": "2017-07-19T08:50:47Z",
+      "side": 1,
+      "message": "tomasz:... or maybe this could be merged into a bit mask together with flags?",
+      "range": {
+        "startLine": 1562,
+        "startChar": 17,
+        "endLine": 1564,
+        "endChar": 21
+      },
+      "revId": "390f451814fd76152ec55e07b017e3ee8e7507d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "85d6f159_78fdee21",
+        "filename": "drivers/media/platform/rk-isp10/cif_isp10.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 1590,
+      "author": {
+        "id": 1114236
+      },
+      "writtenOn": "2017-07-19T08:50:47Z",
+      "side": 1,
+      "message": "ditto",
+      "range": {
+        "startLine": 1577,
+        "startChar": 0,
+        "endLine": 1590,
+        "endChar": 2
+      },
+      "revId": "390f451814fd76152ec55e07b017e3ee8e7507d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9157113f_ba7ae7ed",
+        "filename": "drivers/media/platform/rk-isp10/cif_isp10.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 1644,
+      "author": {
+        "id": 1114236
+      },
+      "writtenOn": "2017-07-19T08:50:47Z",
+      "side": 1,
+      "message": "why not just use i here, and remove cur_id",
+      "range": {
+        "startLine": 1644,
+        "startChar": 15,
+        "endLine": 1644,
+        "endChar": 21
+      },
+      "revId": "390f451814fd76152ec55e07b017e3ee8e7507d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "d6c4608a_ddd06ca8",
         "filename": "drivers/media/platform/rk-isp10/cif_isp10.h",
         "patchSetId": 5
@@ -340,6 +754,29 @@
         "startChar": 0,
         "endLine": 29,
         "endChar": 51
+      },
+      "revId": "390f451814fd76152ec55e07b017e3ee8e7507d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "611dec6a_1c2c8646",
+        "filename": "drivers/media/platform/rk-isp10/cif_isp10_path_video.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1114236
+      },
+      "writtenOn": "2017-07-19T08:50:47Z",
+      "side": 1,
+      "message": "add const",
+      "range": {
+        "startLine": 45,
+        "startChar": 0,
+        "endLine": 45,
+        "endChar": 6
       },
       "revId": "390f451814fd76152ec55e07b017e3ee8e7507d0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
@@ -1099,6 +1536,52 @@
         "startChar": 40,
         "endLine": 2352,
         "endChar": 66
+      },
+      "revId": "390f451814fd76152ec55e07b017e3ee8e7507d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ba458e8e_c768a12b",
+        "filename": "drivers/media/platform/rk-isp10/cif_isp10_pltfrm.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1114236
+      },
+      "writtenOn": "2017-07-19T08:50:47Z",
+      "side": 1,
+      "message": "why need this wrapper? couldn\u0027t we just use iowrite32 instead?",
+      "range": {
+        "startLine": 112,
+        "startChar": 0,
+        "endLine": 120,
+        "endChar": 0
+      },
+      "revId": "390f451814fd76152ec55e07b017e3ee8e7507d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1e86a0ae_9231e894",
+        "filename": "drivers/media/platform/rk-isp10/cif_isp10_pltfrm.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1114236
+      },
+      "writtenOn": "2017-07-19T08:50:47Z",
+      "side": 1,
+      "message": "why need this wrapper? couldn\u0027t we just use ioread32 instead?",
+      "range": {
+        "startLine": 138,
+        "startChar": 0,
+        "endLine": 144,
+        "endChar": 1
       },
       "revId": "390f451814fd76152ec55e07b017e3ee8e7507d0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
