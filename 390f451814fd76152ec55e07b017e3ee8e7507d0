@@ -1060,6 +1060,121 @@
     },
     {
       "key": {
+        "uuid": "3d88954f_e280378d",
+        "filename": "drivers/media/platform/rk-isp10/cif_isp10_isp.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 3334,
+      "author": {
+        "id": 1114236
+      },
+      "writtenOn": "2017-07-19T10:21:22Z",
+      "side": 1,
+      "message": "we called vb2_queue_init, so need vb2_queue_release in the error handling.",
+      "range": {
+        "startLine": 3331,
+        "startChar": 10,
+        "endLine": 3334,
+        "endChar": 16
+      },
+      "revId": "390f451814fd76152ec55e07b017e3ee8e7507d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "68401c1a_132be86f",
+        "filename": "drivers/media/platform/rk-isp10/cif_isp10_mipiphy.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1114236
+      },
+      "writtenOn": "2017-07-19T10:21:22Z",
+      "side": 1,
+      "message": "the MODULE_LICENSE said it\u0027s a GPL v2?",
+      "range": {
+        "startLine": 7,
+        "startChar": 25,
+        "endLine": 8,
+        "endChar": 31
+      },
+      "revId": "390f451814fd76152ec55e07b017e3ee8e7507d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e2d1308c_c936fe74",
+        "filename": "drivers/media/platform/rk-isp10/cif_isp10_mipiphy.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1114236
+      },
+      "writtenOn": "2017-07-19T10:21:22Z",
+      "side": 1,
+      "message": "static const",
+      "range": {
+        "startLine": 46,
+        "startChar": 0,
+        "endLine": 46,
+        "endChar": 6
+      },
+      "revId": "390f451814fd76152ec55e07b017e3ee8e7507d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dff98b9b_0e31df92",
+        "filename": "drivers/media/platform/rk-isp10/cif_isp10_mipiphy.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1114236
+      },
+      "writtenOn": "2017-07-19T10:21:22Z",
+      "side": 1,
+      "message": "const",
+      "range": {
+        "startLine": 105,
+        "startChar": 0,
+        "endLine": 105,
+        "endChar": 6
+      },
+      "revId": "390f451814fd76152ec55e07b017e3ee8e7507d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0f7400ea_2a61f036",
+        "filename": "drivers/media/platform/rk-isp10/cif_isp10_mipiphy.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 216,
+      "author": {
+        "id": 1114236
+      },
+      "writtenOn": "2017-07-19T10:21:22Z",
+      "side": 1,
+      "message": "use macro",
+      "range": {
+        "startLine": 208,
+        "startChar": 0,
+        "endLine": 216,
+        "endChar": 30
+      },
+      "revId": "390f451814fd76152ec55e07b017e3ee8e7507d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "2a232ee4_a61b2765",
         "filename": "drivers/media/platform/rk-isp10/cif_isp10_path.c",
         "patchSetId": 5
@@ -1076,6 +1191,144 @@
         "startChar": 0,
         "endLine": 51,
         "endChar": 6
+      },
+      "revId": "390f451814fd76152ec55e07b017e3ee8e7507d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b5636f2f_65678bef",
+        "filename": "drivers/media/platform/rk-isp10/cif_isp10_path.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1114236
+      },
+      "writtenOn": "2017-07-19T10:21:22Z",
+      "side": 1,
+      "message": "static const",
+      "range": {
+        "startLine": 54,
+        "startChar": 0,
+        "endLine": 54,
+        "endChar": 6
+      },
+      "revId": "390f451814fd76152ec55e07b017e3ee8e7507d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6f53e24f_5c709ad4",
+        "filename": "drivers/media/platform/rk-isp10/cif_isp10_path.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1114236
+      },
+      "writtenOn": "2017-07-19T10:21:22Z",
+      "side": 1,
+      "message": "ditto",
+      "range": {
+        "startLine": 78,
+        "startChar": 0,
+        "endLine": 78,
+        "endChar": 6
+      },
+      "revId": "390f451814fd76152ec55e07b017e3ee8e7507d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a7771ef7_0ac105fa",
+        "filename": "drivers/media/platform/rk-isp10/cif_isp10_path.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1114236
+      },
+      "writtenOn": "2017-07-19T10:21:22Z",
+      "side": 1,
+      "message": "ditto",
+      "range": {
+        "startLine": 92,
+        "startChar": 0,
+        "endLine": 92,
+        "endChar": 6
+      },
+      "revId": "390f451814fd76152ec55e07b017e3ee8e7507d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "01697cbe_c516f045",
+        "filename": "drivers/media/platform/rk-isp10/cif_isp10_path.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 223,
+      "author": {
+        "id": 1114236
+      },
+      "writtenOn": "2017-07-19T10:21:22Z",
+      "side": 1,
+      "message": "ditto",
+      "range": {
+        "startLine": 223,
+        "startChar": 0,
+        "endLine": 223,
+        "endChar": 6
+      },
+      "revId": "390f451814fd76152ec55e07b017e3ee8e7507d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ba6543b9_4fa3e9d9",
+        "filename": "drivers/media/platform/rk-isp10/cif_isp10_path.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 1299,
+      "author": {
+        "id": 1114236
+      },
+      "writtenOn": "2017-07-19T10:21:22Z",
+      "side": 1,
+      "message": "const",
+      "range": {
+        "startLine": 1299,
+        "startChar": 0,
+        "endLine": 1299,
+        "endChar": 6
+      },
+      "revId": "390f451814fd76152ec55e07b017e3ee8e7507d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "728975ec_73781233",
+        "filename": "drivers/media/platform/rk-isp10/cif_isp10_path.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 1411,
+      "author": {
+        "id": 1114236
+      },
+      "writtenOn": "2017-07-19T10:21:22Z",
+      "side": 1,
+      "message": "EINVAL?",
+      "range": {
+        "startLine": 1411,
+        "startChar": 10,
+        "endLine": 1411,
+        "endChar": 16
       },
       "revId": "390f451814fd76152ec55e07b017e3ee8e7507d0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
@@ -1973,6 +2226,98 @@
         "startChar": 0,
         "endLine": 45,
         "endChar": 1
+      },
+      "revId": "390f451814fd76152ec55e07b017e3ee8e7507d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "130e9c9c_4a29494e",
+        "filename": "drivers/media/platform/rk-isp10/cif_isp10_v4l2.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1114236
+      },
+      "writtenOn": "2017-07-19T10:21:22Z",
+      "side": 1,
+      "message": "memset and sizeof?",
+      "range": {
+        "startLine": 46,
+        "startChar": 1,
+        "endLine": 47,
+        "endChar": 23
+      },
+      "revId": "390f451814fd76152ec55e07b017e3ee8e7507d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "381329ff_28fd5fb2",
+        "filename": "drivers/media/platform/rk-isp10/cif_isp10_v4l2.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 545,
+      "author": {
+        "id": 1114236
+      },
+      "writtenOn": "2017-07-19T10:21:22Z",
+      "side": 1,
+      "message": "ret \u003d ?",
+      "range": {
+        "startLine": 537,
+        "startChar": 0,
+        "endLine": 545,
+        "endChar": 76
+      },
+      "revId": "390f451814fd76152ec55e07b017e3ee8e7507d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "38b55fc5_f8497a23",
+        "filename": "drivers/media/platform/rk-isp10/cif_isp10_v4l2.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 551,
+      "author": {
+        "id": 1114236
+      },
+      "writtenOn": "2017-07-19T10:21:22Z",
+      "side": 1,
+      "message": "ditto",
+      "range": {
+        "startLine": 547,
+        "startChar": 0,
+        "endLine": 551,
+        "endChar": 7
+      },
+      "revId": "390f451814fd76152ec55e07b017e3ee8e7507d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "678dda89_1aafdba3",
+        "filename": "drivers/media/platform/rk-isp10/cif_isp10_v4l2.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 561,
+      "author": {
+        "id": 1114236
+      },
+      "writtenOn": "2017-07-19T10:21:22Z",
+      "side": 1,
+      "message": "just \"ret \u003c 0\" for all of these",
+      "range": {
+        "startLine": 561,
+        "startChar": 5,
+        "endLine": 561,
+        "endChar": 17
       },
       "revId": "390f451814fd76152ec55e07b017e3ee8e7507d0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
