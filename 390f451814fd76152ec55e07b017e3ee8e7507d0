@@ -2187,6 +2187,144 @@
     },
     {
       "key": {
+        "uuid": "88f3b12d_6c67391b",
+        "filename": "drivers/media/platform/rk-isp10/cif_isp10_pltfrm.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 184,
+      "author": {
+        "id": 1114236
+      },
+      "writtenOn": "2017-07-19T10:38:25Z",
+      "side": 1,
+      "message": "goto err?",
+      "range": {
+        "startLine": 179,
+        "startChar": 0,
+        "endLine": 184,
+        "endChar": 17
+      },
+      "revId": "390f451814fd76152ec55e07b017e3ee8e7507d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2092878f_a2989091",
+        "filename": "drivers/media/platform/rk-isp10/cif_isp10_pltfrm.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 232,
+      "author": {
+        "id": 1114236
+      },
+      "writtenOn": "2017-07-19T10:38:25Z",
+      "side": 1,
+      "message": "wouldn\u0027t default pin state been selected by default?",
+      "range": {
+        "startLine": 229,
+        "startChar": 0,
+        "endLine": 232,
+        "endChar": 25
+      },
+      "revId": "390f451814fd76152ec55e07b017e3ee8e7507d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "03f9b5bb_06334208",
+        "filename": "drivers/media/platform/rk-isp10/cif_isp10_pltfrm.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 262,
+      "author": {
+        "id": 1114236
+      },
+      "writtenOn": "2017-07-19T10:38:25Z",
+      "side": 1,
+      "message": "use name based devm_clk_get instead of assuming",
+      "range": {
+        "startLine": 261,
+        "startChar": 2,
+        "endLine": 262,
+        "endChar": 48
+      },
+      "revId": "390f451814fd76152ec55e07b017e3ee8e7507d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8e7b1ca2_73121966",
+        "filename": "drivers/media/platform/rk-isp10/cif_isp10_pltfrm.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 271,
+      "author": {
+        "id": 1114236
+      },
+      "writtenOn": "2017-07-19T10:38:25Z",
+      "side": 1,
+      "message": "why not just:\ncif_isp10_dev-\u003ebus_clk[i] \u003d *_clk_get(...)?\n\nand should we return err(ret \u003d PTR_ERR(...)) when something wrong happens?\n\nand if some clks are optional, maybe just check and ignore -ENOENT?",
+      "range": {
+        "startLine": 264,
+        "startChar": 18,
+        "endLine": 271,
+        "endChar": 3
+      },
+      "revId": "390f451814fd76152ec55e07b017e3ee8e7507d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0ef5b9d6_7573212f",
+        "filename": "drivers/media/platform/rk-isp10/cif_isp10_pltfrm.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 325,
+      "author": {
+        "id": 1114236
+      },
+      "writtenOn": "2017-07-19T10:38:25Z",
+      "side": 1,
+      "message": "in the error handling, we should only disable the clks enabled before error happens.",
+      "range": {
+        "startLine": 310,
+        "startChar": 0,
+        "endLine": 325,
+        "endChar": 42
+      },
+      "revId": "390f451814fd76152ec55e07b017e3ee8e7507d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "320fbdce_06aa6315",
+        "filename": "drivers/media/platform/rk-isp10/cif_isp10_pltfrm.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 497,
+      "author": {
+        "id": 1114236
+      },
+      "writtenOn": "2017-07-19T10:38:25Z",
+      "side": 1,
+      "message": "not very useful, and nowhere to use them.",
+      "range": {
+        "startLine": 486,
+        "startChar": 0,
+        "endLine": 497,
+        "endChar": 1
+      },
+      "revId": "390f451814fd76152ec55e07b017e3ee8e7507d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "c86e9496_8b7d928f",
         "filename": "drivers/media/platform/rk-isp10/cif_isp10_v4l2.c",
         "patchSetId": 5
