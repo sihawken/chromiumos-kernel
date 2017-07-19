@@ -22,6 +22,70 @@
       "revId": "1272558c868e74ac68e18ca35bff01e7cc3953c7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f63f6a6c_05425449",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2017-07-19T21:33:41Z",
+      "side": 1,
+      "message": "More specifically \"git cherry-pick -x\" will add the SHA1 to the commit message.",
+      "parentUuid": "04409267_196313f5",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 8
+      },
+      "revId": "1272558c868e74ac68e18ca35bff01e7cc3953c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9fb59475_715cb4bd",
+        "filename": "drivers/net/wireless/ar10k/ath/ath10k/mac.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 6854,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2017-07-19T21:33:41Z",
+      "side": 1,
+      "message": "why isn\u0027t the function called \"ath10k_wow_op_set_wakeup\"?\nConsistency in naming conventions makes it easier for other people to navigate your code.",
+      "range": {
+        "startLine": 6854,
+        "startChar": 35,
+        "endLine": 6854,
+        "endChar": 67
+      },
+      "revId": "1272558c868e74ac68e18ca35bff01e7cc3953c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "72de5184_047f752f",
+        "filename": "drivers/net/wireless/ar10k/ath/ath10k/wow.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 280,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2017-07-19T21:33:41Z",
+      "side": 1,
+      "message": "If you are trying to be consistent with subsystem function names, this function should not end with \u0027d\u0027. See line 287.",
+      "revId": "1272558c868e74ac68e18ca35bff01e7cc3953c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
