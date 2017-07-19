@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0831ea26_ef5b45c1",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1000298
+      },
+      "writtenOn": "2017-07-19T20:25:34Z",
+      "side": 1,
+      "message": "Please cherry-pick the following commit before this one, and the conflict here goes away:\n918f4cbd4340d mmc: sdhci: restore behavior when setting VDD via external regulator",
+      "range": {
+        "startLine": 78,
+        "startChar": 0,
+        "endLine": 93,
+        "endChar": 2
+      },
+      "revId": "183b2f4422ac791a4364b422be8b0fb93d83f581",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
