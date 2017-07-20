@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b9c7556b_ca578509",
+        "filename": "drivers/media/pci/intel/ipu3/ipu3-abi.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 379,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-07-20T05:40:44Z",
+      "side": 1,
+      "message": "I believe we intentionally removed it from here, because it was already defiend in uapi/linux/intel-ipu3.h. Please don\u0027t re-add it.",
+      "revId": "bb45b351de9f80ae51b7b47f4210bc7147f353fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a17d306c_fb75f680",
+        "filename": "drivers/media/pci/intel/ipu3/ipu3-mmu.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-07-20T05:40:44Z",
+      "side": 1,
+      "message": "This is incorrect. We explicitly want to allocate one entry of IPU3_PT_PTES * sizeof(*pt), to guarantee proper alignment.",
+      "range": {
+        "startLine": 148,
+        "startChar": 0,
+        "endLine": 148,
+        "endChar": 59
+      },
+      "revId": "bb45b351de9f80ae51b7b47f4210bc7147f353fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
