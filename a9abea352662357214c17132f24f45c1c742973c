@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "1faf3789_17b67635",
+        "filename": "arch/arm64/boot/dts/rockchip/rk3399-gru-scarlet.dts",
+        "patchSetId": 2
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1114236
+      },
+      "writtenOn": "2017-07-20T10:13:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7ada37cc_985c136d",
+      "range": {
+        "startLine": 68,
+        "startChar": 0,
+        "endLine": 80,
+        "endChar": 3
+      },
+      "revId": "a9abea352662357214c17132f24f45c1c742973c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b088d6bf_278b362c",
         "filename": "arch/arm64/boot/dts/rockchip/rk3399-gru-scarlet.dts",
         "patchSetId": 2
@@ -39,6 +63,24 @@
       "revId": "a9abea352662357214c17132f24f45c1c742973c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "108aa608_7c9831ea",
+        "filename": "arch/arm64/boot/dts/rockchip/rk3399-gru-scarlet.dts",
+        "patchSetId": 2
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1114236
+      },
+      "writtenOn": "2017-07-20T10:13:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b088d6bf_278b362c",
+      "revId": "a9abea352662357214c17132f24f45c1c742973c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -65,6 +107,30 @@
     },
     {
       "key": {
+        "uuid": "980d519b_ff1e108c",
+        "filename": "arch/arm64/boot/dts/rockchip/rk3399-gru-scarlet.dts",
+        "patchSetId": 2
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1114236
+      },
+      "writtenOn": "2017-07-20T10:13:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "45bf9706_bb77904a",
+      "range": {
+        "startLine": 128,
+        "startChar": 0,
+        "endLine": 129,
+        "endChar": 22
+      },
+      "revId": "a9abea352662357214c17132f24f45c1c742973c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c082e65c_2cea83d4",
         "filename": "arch/arm64/boot/dts/rockchip/rk3399-gru-scarlet.dts",
         "patchSetId": 2
@@ -85,6 +151,30 @@
       "revId": "a9abea352662357214c17132f24f45c1c742973c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d01fdc9d_0909e0be",
+        "filename": "arch/arm64/boot/dts/rockchip/rk3399-gru-scarlet.dts",
+        "patchSetId": 2
+      },
+      "lineNbr": 190,
+      "author": {
+        "id": 1114236
+      },
+      "writtenOn": "2017-07-20T10:13:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c082e65c_2cea83d4",
+      "range": {
+        "startLine": 190,
+        "startChar": 33,
+        "endLine": 190,
+        "endChar": 49
+      },
+      "revId": "a9abea352662357214c17132f24f45c1c742973c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -111,6 +201,30 @@
     },
     {
       "key": {
+        "uuid": "d8b59047_9e4aac34",
+        "filename": "arch/arm64/boot/dts/rockchip/rk3399-gru-scarlet.dts",
+        "patchSetId": 2
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 1114236
+      },
+      "writtenOn": "2017-07-20T10:13:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0b9044df_6dca422f",
+      "range": {
+        "startLine": 192,
+        "startChar": 0,
+        "endLine": 192,
+        "endChar": 34
+      },
+      "revId": "a9abea352662357214c17132f24f45c1c742973c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2f5e42df_ddbba207",
         "filename": "arch/arm64/boot/dts/rockchip/rk3399-gru-scarlet.dts",
         "patchSetId": 2
@@ -131,6 +245,30 @@
       "revId": "a9abea352662357214c17132f24f45c1c742973c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cfcccefa_86958f61",
+        "filename": "arch/arm64/boot/dts/rockchip/rk3399-gru-scarlet.dts",
+        "patchSetId": 2
+      },
+      "lineNbr": 204,
+      "author": {
+        "id": 1114236
+      },
+      "writtenOn": "2017-07-20T10:13:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2f5e42df_ddbba207",
+      "range": {
+        "startLine": 204,
+        "startChar": 0,
+        "endLine": 204,
+        "endChar": 51
+      },
+      "revId": "a9abea352662357214c17132f24f45c1c742973c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -157,6 +295,30 @@
     },
     {
       "key": {
+        "uuid": "447f20b5_151c09e6",
+        "filename": "arch/arm64/boot/dts/rockchip/rk3399-gru-scarlet.dts",
+        "patchSetId": 2
+      },
+      "lineNbr": 205,
+      "author": {
+        "id": 1114236
+      },
+      "writtenOn": "2017-07-20T10:13:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a668c053_dc20c5f0",
+      "range": {
+        "startLine": 205,
+        "startChar": 0,
+        "endLine": 205,
+        "endChar": 41
+      },
+      "revId": "a9abea352662357214c17132f24f45c1c742973c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f29934c5_bb7eb125",
         "filename": "arch/arm64/boot/dts/rockchip/rk3399-gru-scarlet.dts",
         "patchSetId": 2
@@ -177,6 +339,30 @@
       "revId": "a9abea352662357214c17132f24f45c1c742973c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "301ca859_47e84f30",
+        "filename": "arch/arm64/boot/dts/rockchip/rk3399-gru-scarlet.dts",
+        "patchSetId": 2
+      },
+      "lineNbr": 207,
+      "author": {
+        "id": 1114236
+      },
+      "writtenOn": "2017-07-20T10:13:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f29934c5_bb7eb125",
+      "range": {
+        "startLine": 206,
+        "startChar": 0,
+        "endLine": 207,
+        "endChar": 47
+      },
+      "revId": "a9abea352662357214c17132f24f45c1c742973c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -203,6 +389,30 @@
     },
     {
       "key": {
+        "uuid": "279de6ba_d2036307",
+        "filename": "arch/arm64/boot/dts/rockchip/rk3399-gru-scarlet.dts",
+        "patchSetId": 2
+      },
+      "lineNbr": 209,
+      "author": {
+        "id": 1114236
+      },
+      "writtenOn": "2017-07-20T10:13:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e8b9198f_b389c1a7",
+      "range": {
+        "startLine": 208,
+        "startChar": 0,
+        "endLine": 209,
+        "endChar": 40
+      },
+      "revId": "a9abea352662357214c17132f24f45c1c742973c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "98d2e591_9354baa2",
         "filename": "arch/arm64/boot/dts/rockchip/rk3399-gru-scarlet.dts",
         "patchSetId": 2
@@ -223,6 +433,30 @@
       "revId": "a9abea352662357214c17132f24f45c1c742973c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "22f9bad1_291d00e1",
+        "filename": "arch/arm64/boot/dts/rockchip/rk3399-gru-scarlet.dts",
+        "patchSetId": 2
+      },
+      "lineNbr": 214,
+      "author": {
+        "id": 1114236
+      },
+      "writtenOn": "2017-07-20T10:13:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "98d2e591_9354baa2",
+      "range": {
+        "startLine": 211,
+        "startChar": 0,
+        "endLine": 214,
+        "endChar": 38
+      },
+      "revId": "a9abea352662357214c17132f24f45c1c742973c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -249,6 +483,30 @@
     },
     {
       "key": {
+        "uuid": "f5fb57bb_16574b81",
+        "filename": "arch/arm64/boot/dts/rockchip/rk3399-gru-scarlet.dts",
+        "patchSetId": 2
+      },
+      "lineNbr": 217,
+      "author": {
+        "id": 1114236
+      },
+      "writtenOn": "2017-07-20T10:13:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2c0ba6c1_6055c03d",
+      "range": {
+        "startLine": 216,
+        "startChar": 0,
+        "endLine": 217,
+        "endChar": 62
+      },
+      "revId": "a9abea352662357214c17132f24f45c1c742973c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9a40f684_56d756f3",
         "filename": "arch/arm64/boot/dts/rockchip/rk3399-gru-scarlet.dts",
         "patchSetId": 2
@@ -269,6 +527,30 @@
       "revId": "a9abea352662357214c17132f24f45c1c742973c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ea2c6a73_e83e3d73",
+        "filename": "arch/arm64/boot/dts/rockchip/rk3399-gru-scarlet.dts",
+        "patchSetId": 2
+      },
+      "lineNbr": 218,
+      "author": {
+        "id": 1114236
+      },
+      "writtenOn": "2017-07-20T10:13:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9a40f684_56d756f3",
+      "range": {
+        "startLine": 218,
+        "startChar": 0,
+        "endLine": 218,
+        "endChar": 45
+      },
+      "revId": "a9abea352662357214c17132f24f45c1c742973c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -295,6 +577,30 @@
     },
     {
       "key": {
+        "uuid": "81364843_fd0b66ef",
+        "filename": "arch/arm64/boot/dts/rockchip/rk3399-gru-scarlet.dts",
+        "patchSetId": 2
+      },
+      "lineNbr": 219,
+      "author": {
+        "id": 1114236
+      },
+      "writtenOn": "2017-07-20T10:13:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "924fed62_e384fc06",
+      "range": {
+        "startLine": 219,
+        "startChar": 0,
+        "endLine": 219,
+        "endChar": 47
+      },
+      "revId": "a9abea352662357214c17132f24f45c1c742973c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "157cf459_3386da32",
         "filename": "arch/arm64/boot/dts/rockchip/rk3399-gru-scarlet.dts",
         "patchSetId": 2
@@ -318,6 +624,30 @@
     },
     {
       "key": {
+        "uuid": "2ce3a451_bbee4c7e",
+        "filename": "arch/arm64/boot/dts/rockchip/rk3399-gru-scarlet.dts",
+        "patchSetId": 2
+      },
+      "lineNbr": 271,
+      "author": {
+        "id": 1114236
+      },
+      "writtenOn": "2017-07-20T10:13:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "157cf459_3386da32",
+      "range": {
+        "startLine": 271,
+        "startChar": 0,
+        "endLine": 271,
+        "endChar": 47
+      },
+      "revId": "a9abea352662357214c17132f24f45c1c742973c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d1452ea2_11d2ca63",
         "filename": "chromeos/config/arm64/chromiumos-rockchip64.flavour.config",
         "patchSetId": 2
@@ -332,6 +662,24 @@
       "revId": "a9abea352662357214c17132f24f45c1c742973c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "84c04a7a_046f19c1",
+        "filename": "chromeos/config/arm64/chromiumos-rockchip64.flavour.config",
+        "patchSetId": 2
+      },
+      "lineNbr": 554,
+      "author": {
+        "id": 1114236
+      },
+      "writtenOn": "2017-07-20T10:13:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d1452ea2_11d2ca63",
+      "revId": "a9abea352662357214c17132f24f45c1c742973c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -358,6 +706,30 @@
     },
     {
       "key": {
+        "uuid": "8a33dad2_40153142",
+        "filename": "drivers/clk/clk.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 248,
+      "author": {
+        "id": 1114236
+      },
+      "writtenOn": "2017-07-20T10:13:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4625a5bb_d4e17708",
+      "range": {
+        "startLine": 248,
+        "startChar": 0,
+        "endLine": 248,
+        "endChar": 33
+      },
+      "revId": "a9abea352662357214c17132f24f45c1c742973c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "05b384b9_9c36a7b6",
         "filename": "drivers/clk/rockchip/clk-rk3399.c",
         "patchSetId": 2
@@ -375,6 +747,24 @@
     },
     {
       "key": {
+        "uuid": "85e1b4ec_ec16ab20",
+        "filename": "drivers/clk/rockchip/clk-rk3399.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1073,
+      "author": {
+        "id": 1114236
+      },
+      "writtenOn": "2017-07-20T10:13:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "05b384b9_9c36a7b6",
+      "revId": "a9abea352662357214c17132f24f45c1c742973c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7281e443_68591799",
         "filename": "drivers/media/i2c/soc_camera/rockchip/ov_camera_module.c",
         "patchSetId": 2
@@ -389,6 +779,24 @@
       "revId": "a9abea352662357214c17132f24f45c1c742973c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0d01d314_3aa01299",
+        "filename": "drivers/media/i2c/soc_camera/rockchip/ov_camera_module.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1114236
+      },
+      "writtenOn": "2017-07-20T10:13:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7281e443_68591799",
+      "revId": "a9abea352662357214c17132f24f45c1c742973c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -415,6 +823,30 @@
     },
     {
       "key": {
+        "uuid": "7c5a8bc0_fbbe91a8",
+        "filename": "drivers/media/i2c/soc_camera/rockchip/ov_camera_module.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1114236
+      },
+      "writtenOn": "2017-07-20T10:13:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c4b1be0e_c48982d8",
+      "range": {
+        "startLine": 70,
+        "startChar": 0,
+        "endLine": 70,
+        "endChar": 34
+      },
+      "revId": "a9abea352662357214c17132f24f45c1c742973c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f1d84688_d159a15f",
         "filename": "drivers/media/i2c/soc_camera/rockchip/ov_camera_module.c",
         "patchSetId": 2
@@ -435,6 +867,30 @@
       "revId": "a9abea352662357214c17132f24f45c1c742973c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "08064649_c2c688ce",
+        "filename": "drivers/media/i2c/soc_camera/rockchip/ov_camera_module.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1114236
+      },
+      "writtenOn": "2017-07-20T10:13:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f1d84688_d159a15f",
+      "range": {
+        "startLine": 73,
+        "startChar": 0,
+        "endLine": 74,
+        "endChar": 9
+      },
+      "revId": "a9abea352662357214c17132f24f45c1c742973c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -461,6 +917,30 @@
     },
     {
       "key": {
+        "uuid": "205e480f_ad6b8081",
+        "filename": "drivers/media/i2c/soc_camera/rockchip/ov_camera_module.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1114236
+      },
+      "writtenOn": "2017-07-20T10:13:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1d41a5f8_d2007298",
+      "range": {
+        "startLine": 75,
+        "startChar": 0,
+        "endLine": 77,
+        "endChar": 38
+      },
+      "revId": "a9abea352662357214c17132f24f45c1c742973c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7252de13_29510e1d",
         "filename": "drivers/media/i2c/soc_camera/rockchip/ov_camera_module.c",
         "patchSetId": 2
@@ -475,6 +955,24 @@
       "revId": "a9abea352662357214c17132f24f45c1c742973c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9d4d8798_f656e308",
+        "filename": "drivers/media/i2c/soc_camera/rockchip/ov_camera_module.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1114236
+      },
+      "writtenOn": "2017-07-20T10:13:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7252de13_29510e1d",
+      "revId": "a9abea352662357214c17132f24f45c1c742973c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -495,6 +993,24 @@
     },
     {
       "key": {
+        "uuid": "40ae2d15_f3c45606",
+        "filename": "drivers/media/i2c/soc_camera/rockchip/ov_camera_module.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 175,
+      "author": {
+        "id": 1114236
+      },
+      "writtenOn": "2017-07-20T10:13:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "49db4615_8af991df",
+      "revId": "a9abea352662357214c17132f24f45c1c742973c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c1af3741_10802473",
         "filename": "drivers/media/i2c/soc_camera/rockchip/ov_camera_module.c",
         "patchSetId": 2
@@ -509,6 +1025,24 @@
       "revId": "a9abea352662357214c17132f24f45c1c742973c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bdfcf80f_8b5b1bef",
+        "filename": "drivers/media/i2c/soc_camera/rockchip/ov_camera_module.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 1114236
+      },
+      "writtenOn": "2017-07-20T10:13:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c1af3741_10802473",
+      "revId": "a9abea352662357214c17132f24f45c1c742973c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -535,6 +1069,30 @@
     },
     {
       "key": {
+        "uuid": "b9a7e965_25dd7f63",
+        "filename": "drivers/media/i2c/soc_camera/rockchip/ov_camera_module.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 195,
+      "author": {
+        "id": 1114236
+      },
+      "writtenOn": "2017-07-20T10:13:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "79a71019_1a5ba8ea",
+      "range": {
+        "startLine": 189,
+        "startChar": 0,
+        "endLine": 195,
+        "endChar": 34
+      },
+      "revId": "a9abea352662357214c17132f24f45c1c742973c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d280be00_2474eab2",
         "filename": "drivers/media/i2c/soc_camera/rockchip/ov_camera_module.c",
         "patchSetId": 2
@@ -555,6 +1113,30 @@
       "revId": "a9abea352662357214c17132f24f45c1c742973c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "89c106e0_fa9b80ed",
+        "filename": "drivers/media/i2c/soc_camera/rockchip/ov_camera_module.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 213,
+      "author": {
+        "id": 1114236
+      },
+      "writtenOn": "2017-07-20T10:13:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d280be00_2474eab2",
+      "range": {
+        "startLine": 207,
+        "startChar": 0,
+        "endLine": 213,
+        "endChar": 34
+      },
+      "revId": "a9abea352662357214c17132f24f45c1c742973c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -581,6 +1163,30 @@
     },
     {
       "key": {
+        "uuid": "c65714b3_77413618",
+        "filename": "drivers/media/i2c/soc_camera/rockchip/ov_camera_module.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 223,
+      "author": {
+        "id": 1114236
+      },
+      "writtenOn": "2017-07-20T10:13:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b7e6d46f_b941e3e1",
+      "range": {
+        "startLine": 223,
+        "startChar": 5,
+        "endLine": 223,
+        "endChar": 17
+      },
+      "revId": "a9abea352662357214c17132f24f45c1c742973c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3468f780_e3492a5d",
         "filename": "drivers/media/i2c/soc_camera/rockchip/ov_camera_module.c",
         "patchSetId": 2
@@ -601,6 +1207,30 @@
       "revId": "a9abea352662357214c17132f24f45c1c742973c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a1038956_1146ca15",
+        "filename": "drivers/media/i2c/soc_camera/rockchip/ov_camera_module.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 364,
+      "author": {
+        "id": 1114236
+      },
+      "writtenOn": "2017-07-20T10:13:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3468f780_e3492a5d",
+      "range": {
+        "startLine": 362,
+        "startChar": 2,
+        "endLine": 364,
+        "endChar": 30
+      },
+      "revId": "a9abea352662357214c17132f24f45c1c742973c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -627,6 +1257,30 @@
     },
     {
       "key": {
+        "uuid": "61518578_6f843b75",
+        "filename": "drivers/media/i2c/soc_camera/rockchip/ov_camera_module.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1114236
+      },
+      "writtenOn": "2017-07-20T10:13:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5c171bb4_eb40760d",
+      "range": {
+        "startLine": 36,
+        "startChar": 0,
+        "endLine": 43,
+        "endChar": 50
+      },
+      "revId": "a9abea352662357214c17132f24f45c1c742973c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a576d3ae_a353ffb5",
         "filename": "drivers/media/i2c/soc_camera/rockchip/ov_camera_module.h",
         "patchSetId": 2
@@ -641,6 +1295,24 @@
       "revId": "a9abea352662357214c17132f24f45c1c742973c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "21f08614_87020adc",
+        "filename": "drivers/media/i2c/soc_camera/rockchip/ov_camera_module.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1114236
+      },
+      "writtenOn": "2017-07-20T10:13:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a576d3ae_a353ffb5",
+      "revId": "a9abea352662357214c17132f24f45c1c742973c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -667,6 +1339,30 @@
     },
     {
       "key": {
+        "uuid": "117c928d_21a93798",
+        "filename": "drivers/media/i2c/soc_camera/rockchip/ov_camera_module.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1114236
+      },
+      "writtenOn": "2017-07-20T10:13:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "57c27ab2_074f0389",
+      "range": {
+        "startLine": 128,
+        "startChar": 0,
+        "endLine": 148,
+        "endChar": 3
+      },
+      "revId": "a9abea352662357214c17132f24f45c1c742973c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a99ee22d_5c23114a",
         "filename": "drivers/media/i2c/soc_camera/rockchip/ov_camera_module.h",
         "patchSetId": 2
@@ -690,6 +1386,30 @@
     },
     {
       "key": {
+        "uuid": "ee7fbbc3_daade372",
+        "filename": "drivers/media/i2c/soc_camera/rockchip/ov_camera_module.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1114236
+      },
+      "writtenOn": "2017-07-20T10:13:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a99ee22d_5c23114a",
+      "range": {
+        "startLine": 172,
+        "startChar": 0,
+        "endLine": 176,
+        "endChar": 2
+      },
+      "revId": "a9abea352662357214c17132f24f45c1c742973c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0bc10dec_fe97c60f",
         "filename": "drivers/media/i2c/soc_camera/rockchip/ov_camera_module.h",
         "patchSetId": 2
@@ -704,6 +1424,24 @@
       "revId": "a9abea352662357214c17132f24f45c1c742973c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c629d3d5_ad0f7b78",
+        "filename": "drivers/media/i2c/soc_camera/rockchip/ov_camera_module.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 215,
+      "author": {
+        "id": 1114236
+      },
+      "writtenOn": "2017-07-20T10:13:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0bc10dec_fe97c60f",
+      "revId": "a9abea352662357214c17132f24f45c1c742973c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -727,6 +1465,30 @@
       "revId": "a9abea352662357214c17132f24f45c1c742973c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "95880fb7_c3ef8a64",
+        "filename": "drivers/media/i2c/soc_camera/rockchip/ov_camera_module.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 287,
+      "author": {
+        "id": 1114236
+      },
+      "writtenOn": "2017-07-20T10:13:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "22dbdd47_9ae9735c",
+      "range": {
+        "startLine": 217,
+        "startChar": 0,
+        "endLine": 287,
+        "endChar": 35
+      },
+      "revId": "a9abea352662357214c17132f24f45c1c742973c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
