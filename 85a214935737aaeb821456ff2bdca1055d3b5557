@@ -46,6 +46,328 @@
       "revId": "85a214935737aaeb821456ff2bdca1055d3b5557",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c61700d1_4b68ba48",
+        "filename": "drivers/media/platform/rk-isp10/cif_isp10_pltfrm.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1114236
+      },
+      "writtenOn": "2017-07-21T02:35:13Z",
+      "side": 1,
+      "message": "this could just be a \"depends on OF\" in the Kconfig",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 17,
+        "endChar": 6
+      },
+      "revId": "85a214935737aaeb821456ff2bdca1055d3b5557",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4c430f54_48a94e3e",
+        "filename": "drivers/media/platform/rk-isp10/cif_isp10_pltfrm.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1114236
+      },
+      "writtenOn": "2017-07-21T02:35:13Z",
+      "side": 1,
+      "message": "sort these in the right order.",
+      "range": {
+        "startLine": 142,
+        "startChar": 0,
+        "endLine": 149,
+        "endChar": 21
+      },
+      "revId": "85a214935737aaeb821456ff2bdca1055d3b5557",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a9107b1e_17517f30",
+        "filename": "drivers/media/platform/rk-isp10/cif_isp10_pltfrm.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 221,
+      "author": {
+        "id": 1114236
+      },
+      "writtenOn": "2017-07-21T02:35:13Z",
+      "side": 1,
+      "message": "why using platform_data? drvdata should be enough. maybe merge struct cif_isp10_pltfrm_data into struct cif_isp10_device(or reverse), then set it as drvdata.",
+      "range": {
+        "startLine": 219,
+        "startChar": 0,
+        "endLine": 221,
+        "endChar": 0
+      },
+      "revId": "85a214935737aaeb821456ff2bdca1055d3b5557",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8ea0e0bd_fef69dd5",
+        "filename": "drivers/media/platform/rk-isp10/cif_isp10_pltfrm.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 342,
+      "author": {
+        "id": 1114236
+      },
+      "writtenOn": "2017-07-21T02:35:13Z",
+      "side": 1,
+      "message": "this whole helper function is not needed, since we are only calling it in cif_isp10_runtime_suspend/cif_isp10_runtime_resume\n\njust set clks there directly",
+      "range": {
+        "startLine": 305,
+        "startChar": 0,
+        "endLine": 342,
+        "endChar": 0
+      },
+      "revId": "85a214935737aaeb821456ff2bdca1055d3b5557",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "202da199_196cfd09",
+        "filename": "drivers/media/platform/rk-isp10/cif_isp10_pltfrm.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 392,
+      "author": {
+        "id": 1114236
+      },
+      "writtenOn": "2017-07-21T02:35:13Z",
+      "side": 1,
+      "message": "ditto",
+      "range": {
+        "startLine": 343,
+        "startChar": 0,
+        "endLine": 392,
+        "endChar": 0
+      },
+      "revId": "85a214935737aaeb821456ff2bdca1055d3b5557",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c81de54b_6ac17ebe",
+        "filename": "drivers/media/platform/rk-isp10/cif_isp10_pltfrm.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 442,
+      "author": {
+        "id": 1114236
+      },
+      "writtenOn": "2017-07-21T02:35:13Z",
+      "side": 1,
+      "message": "return isr ? -EINVAL : 0;",
+      "range": {
+        "startLine": 435,
+        "startChar": 16,
+        "endLine": 442,
+        "endChar": 11
+      },
+      "revId": "85a214935737aaeb821456ff2bdca1055d3b5557",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0633878f_72d62d67",
+        "filename": "drivers/media/platform/rk-isp10/cif_isp10_pltfrm.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 450,
+      "author": {
+        "id": 1114236
+      },
+      "writtenOn": "2017-07-21T02:35:13Z",
+      "side": 1,
+      "message": "we are not doing much error handling here, so just return err when it needed instead of using goto",
+      "range": {
+        "startLine": 447,
+        "startChar": 10,
+        "endLine": 450,
+        "endChar": 12
+      },
+      "revId": "85a214935737aaeb821456ff2bdca1055d3b5557",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bd4880b5_c2e2d9b3",
+        "filename": "drivers/media/platform/rk-isp10/cif_isp10_pltfrm.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 451,
+      "author": {
+        "id": 1114236
+      },
+      "writtenOn": "2017-07-21T02:35:13Z",
+      "side": 1,
+      "message": "we are only calling this in cif_isp10_register_isrs for 3 irqs, this whole helper function does too much things for that.",
+      "range": {
+        "startLine": 393,
+        "startChar": 0,
+        "endLine": 451,
+        "endChar": 1
+      },
+      "revId": "85a214935737aaeb821456ff2bdca1055d3b5557",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "20009a2d_5da22b5b",
+        "filename": "drivers/media/platform/rk-isp10/cif_isp10_pltfrm.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1114236
+      },
+      "writtenOn": "2017-07-21T02:35:13Z",
+      "side": 1,
+      "message": "these are not really needed, just use struct device */ void __iomem */ wait_queue_head_t would be better.",
+      "range": {
+        "startLine": 31,
+        "startChar": 0,
+        "endLine": 34,
+        "endChar": 48
+      },
+      "revId": "85a214935737aaeb821456ff2bdca1055d3b5557",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "06911939_1efa0127",
+        "filename": "drivers/media/platform/rk-isp10/cif_isp10_pltfrm.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1114236
+      },
+      "writtenOn": "2017-07-21T02:35:13Z",
+      "side": 1,
+      "message": "why print twice here?",
+      "range": {
+        "startLine": 46,
+        "startChar": 0,
+        "endLine": 74,
+        "endChar": 12
+      },
+      "revId": "85a214935737aaeb821456ff2bdca1055d3b5557",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "938dee10_d5039624",
+        "filename": "drivers/media/platform/rk-isp10/cif_isp10_pltfrm.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1114236
+      },
+      "writtenOn": "2017-07-21T02:35:13Z",
+      "side": 1,
+      "message": "we can just use ioread32 iowrite32 directly instead of all these helpers, since the dev arg here are not used by anywhere",
+      "range": {
+        "startLine": 75,
+        "startChar": 0,
+        "endLine": 96,
+        "endChar": 50
+      },
+      "revId": "85a214935737aaeb821456ff2bdca1055d3b5557",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "493c9b1c_d5025a53",
+        "filename": "drivers/media/platform/rk-isp10/cif_isp10_pltfrm.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1114236
+      },
+      "writtenOn": "2017-07-21T02:35:13Z",
+      "side": 1,
+      "message": "if a write needs a read before it, why not just:\niowrite32(ioread32(reg) | ((val) \u0026 mask), reg)\n\nor would it even fail in this case? and need 50 retries?",
+      "range": {
+        "startLine": 97,
+        "startChar": 0,
+        "endLine": 115,
+        "endChar": 58
+      },
+      "revId": "85a214935737aaeb821456ff2bdca1055d3b5557",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cff60518_f549f7ce",
+        "filename": "drivers/media/platform/rk-isp10/cif_isp10_pltfrm.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1114236
+      },
+      "writtenOn": "2017-07-21T02:35:13Z",
+      "side": 1,
+      "message": "this helper function is a little weird, and looking into where it been used:\ncif_iowrite32AND_verify(~(CIF_MI_SP_FRAME | CIF_MI_MP_FRAME),\n                          dev-\u003econfig.base_addr + CIF_MI_IMSC,\n                          ~0);\n\nlooks like we are doing clear bits here? normally we would just do:\niowrite32(ioread32(reg) \u0026 ~(val), reg)",
+      "range": {
+        "startLine": 116,
+        "startChar": 1,
+        "endLine": 117,
+        "endChar": 58
+      },
+      "revId": "85a214935737aaeb821456ff2bdca1055d3b5557",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "713aa9a1_6bee3046",
+        "filename": "drivers/media/platform/rk-isp10/cif_isp10_pltfrm.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1114236
+      },
+      "writtenOn": "2017-07-21T02:35:13Z",
+      "side": 1,
+      "message": "not needed, use init_waitqueue_head/ wake_up_interruptible/ ... directly would be better.",
+      "range": {
+        "startLine": 118,
+        "startChar": 0,
+        "endLine": 131,
+        "endChar": 0
+      },
+      "revId": "85a214935737aaeb821456ff2bdca1055d3b5557",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
