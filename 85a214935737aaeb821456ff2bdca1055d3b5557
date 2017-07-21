@@ -260,6 +260,30 @@
     },
     {
       "key": {
+        "uuid": "a04fadb5_e7fc6bdb",
+        "filename": "drivers/media/platform/rk-isp10/cif_isp10_path.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 619,
+      "author": {
+        "id": 1114236
+      },
+      "writtenOn": "2017-07-21T08:51:36Z",
+      "side": 1,
+      "message": "typo,\n\u003c it looks like cif_isp10_frm_fmt-\u003edefrect\u0027s w/h are always the same,\nit looks like cif_isp10_frm_fmt-\u003edefrect\u0027s w/h are always the same with cif_isp10_frm_fmt\u0027s w/h",
+      "parentUuid": "8920c898_4c1ba813",
+      "range": {
+        "startLine": 611,
+        "startChar": 35,
+        "endLine": 619,
+        "endChar": 40
+      },
+      "revId": "85a214935737aaeb821456ff2bdca1055d3b5557",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "443161d6_77bf282e",
         "filename": "drivers/media/platform/rk-isp10/cif_isp10_path.c",
         "patchSetId": 13
