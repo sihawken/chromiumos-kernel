@@ -1713,8 +1713,12 @@ static const char * const ov5670_test_pattern_menu[] = {
 #define OV5670_LINK_FREQ_420MHZ_INDEX	0
 static const struct ov5670_link_freq_config link_freq_configs[] = {
 	{
-		/* pixel_rate = link_freq * 2 * nr_of_lanes / bits_per_sample */
-		.pixel_rate = (OV5670_LINK_FREQ_420MHZ * 2 * 2) / 10,
+		/*
+		 * pixel_rate = link_freq * 2 * nr_of_lanes / bits_per_sample
+		 * However, in case of OV5670, pixel-rate is limited by internal
+		 * pixel-array scanning clock SCLK.
+		 */
+		.pixel_rate = 208457142,
 		.reg_list = {
 			.num_of_regs = ARRAY_SIZE(mipi_data_rate_840mbps),
 			.regs = mipi_data_rate_840mbps,
