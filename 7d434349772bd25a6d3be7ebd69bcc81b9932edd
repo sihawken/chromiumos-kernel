@@ -183,6 +183,98 @@
       "revId": "7d434349772bd25a6d3be7ebd69bcc81b9932edd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "01243105_d93c0bba",
+        "filename": "include/linux/platform_data/rk_isp10_platform.h",
+        "patchSetId": 18
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1114236
+      },
+      "writtenOn": "2017-07-24T10:42:50Z",
+      "side": 1,
+      "message": "any reason not putting all of these into cif_isp10.h?",
+      "range": {
+        "startLine": 13,
+        "startChar": 3,
+        "endLine": 16,
+        "endChar": 0
+      },
+      "revId": "7d434349772bd25a6d3be7ebd69bcc81b9932edd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e76c7079_8171fd77",
+        "filename": "include/linux/platform_data/rk_isp10_platform.h",
+        "patchSetId": 18
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1114236
+      },
+      "writtenOn": "2017-07-24T10:42:50Z",
+      "side": 1,
+      "message": "not using anywhere, remove?",
+      "range": {
+        "startLine": 17,
+        "startChar": 28,
+        "endLine": 21,
+        "endChar": 34
+      },
+      "revId": "7d434349772bd25a6d3be7ebd69bcc81b9932edd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "85857c60_d83360c2",
+        "filename": "include/media/rk-isp10-config.h",
+        "patchSetId": 18
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1114236
+      },
+      "writtenOn": "2017-07-24T10:42:50Z",
+      "side": 1,
+      "message": "ISP11?\n\nand any reason not putting this under drivers/media/platform/rk-isp10?",
+      "range": {
+        "startLine": 15,
+        "startChar": 3,
+        "endLine": 17,
+        "endChar": 26
+      },
+      "revId": "7d434349772bd25a6d3be7ebd69bcc81b9932edd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "48a6982e_4038c222",
+        "filename": "include/media/rk-isp10-config.h",
+        "patchSetId": 18
+      },
+      "lineNbr": 549,
+      "author": {
+        "id": 1114236
+      },
+      "writtenOn": "2017-07-24T10:42:50Z",
+      "side": 1,
+      "message": "not used anywhere",
+      "range": {
+        "startLine": 544,
+        "startChar": 0,
+        "endLine": 549,
+        "endChar": 2
+      },
+      "revId": "7d434349772bd25a6d3be7ebd69bcc81b9932edd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
