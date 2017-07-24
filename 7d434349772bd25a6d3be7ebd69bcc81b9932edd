@@ -160,6 +160,29 @@
       "revId": "7d434349772bd25a6d3be7ebd69bcc81b9932edd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5445739c_2b1f606a",
+        "filename": "drivers/media/platform/rk-isp10/cif_isp10_version.h",
+        "patchSetId": 18
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1114236
+      },
+      "writtenOn": "2017-07-24T10:30:44Z",
+      "side": 1,
+      "message": "use CIFISP10_DRIVER_VERSION instead of CONFIG_CIFISP10_DRIVER_VERSION.\n\nand i think it would be much easier if we start version things after first release",
+      "range": {
+        "startLine": 17,
+        "startChar": 26,
+        "endLine": 62,
+        "endChar": 0
+      },
+      "revId": "7d434349772bd25a6d3be7ebd69bcc81b9932edd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
