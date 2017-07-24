@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "550026ca_0c1f6482",
+        "filename": "drivers/media/platform/rk-isp10/cif_isp10_common.h",
+        "patchSetId": 18
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1114236
+      },
+      "writtenOn": "2017-07-24T10:15:47Z",
+      "side": 1,
+      "message": "for grp_id, the v4l2 header said:\"/* can be used to group similar subdevs, value is driver-specific */\"\n\nso why starts with (1 \u003c\u003c 8) but not (1 \u003c\u003c 0) ?",
+      "range": {
+        "startLine": 29,
+        "startChar": 0,
+        "endLine": 34,
+        "endChar": 32
+      },
+      "revId": "7d434349772bd25a6d3be7ebd69bcc81b9932edd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dd4eaa74_db3649d3",
+        "filename": "drivers/media/platform/rk-isp10/cif_isp10_common.h",
+        "patchSetId": 18
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1114236
+      },
+      "writtenOn": "2017-07-24T10:15:47Z",
+      "side": 1,
+      "message": "no one use this now, remove?",
+      "range": {
+        "startLine": 54,
+        "startChar": 24,
+        "endLine": 55,
+        "endChar": 24
+      },
+      "revId": "7d434349772bd25a6d3be7ebd69bcc81b9932edd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "59b2084b_f94e1c3c",
+        "filename": "drivers/media/platform/rk-isp10/cif_isp10_common.h",
+        "patchSetId": 18
+      },
+      "lineNbr": 178,
+      "author": {
+        "id": 1114236
+      },
+      "writtenOn": "2017-07-24T10:15:47Z",
+      "side": 1,
+      "message": "i don\u0027t see stride and std_id been used anywhere, can we remove them?",
+      "range": {
+        "startLine": 176,
+        "startChar": 12,
+        "endLine": 178,
+        "endChar": 12
+      },
+      "revId": "7d434349772bd25a6d3be7ebd69bcc81b9932edd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "71e40d6f_8fedb658",
+        "filename": "drivers/media/platform/rk-isp10/cif_isp10_common.h",
+        "patchSetId": 18
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 1114236
+      },
+      "writtenOn": "2017-07-24T10:15:47Z",
+      "side": 1,
+      "message": "for the quantization, if i read the code right, we are only using CIF_ISP10_QUANTIZATION_DEFAULT now?",
+      "range": {
+        "startLine": 167,
+        "startChar": 0,
+        "endLine": 182,
+        "endChar": 2
+      },
+      "revId": "7d434349772bd25a6d3be7ebd69bcc81b9932edd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
