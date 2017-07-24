@@ -22,6 +22,52 @@
       "revId": "83345fa157da15b85760533bee0d9d92c866b5bd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "076f8a34_2af3996c",
+        "filename": "drivers/media/platform/rk-isp10/cif_isp10_mipiphy.c",
+        "patchSetId": 17
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1114236
+      },
+      "writtenOn": "2017-07-24T07:56:28Z",
+      "side": 1,
+      "message": "it\u0027s a little weird to use enum for name, and it looks like the you\u0027re using it as a array index for regs, that means the name should be the same with array index.\n\nwhy not just:\nenum mipiphy_regs {\n\tLANES_ENALBE \u003d 0,\n...\n\nstruct phy_reg {\n\tu32 reg;\t\t/* reg offset addr */\n\tu32 bitmask;\n\tu32 shift;\n};\n\nstatic const struct phy_reg rk3399_rx0_regs[] \u003d {\n[LANES_ENALBE] \u003d {\n\t\t.reg \u003d 0x6254,\t\t/* SOC_CON21 */\n\t\t.bitmask \u003d GENMASK(3, 0),\n\t\t.shift \u003d 0,\n}\n\n\nor maybe just have a regs.h header to define those shift/mask(like what we do in rockchip-vpu)?",
+      "range": {
+        "startLine": 26,
+        "startChar": 0,
+        "endLine": 45,
+        "endChar": 0
+      },
+      "revId": "83345fa157da15b85760533bee0d9d92c866b5bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cdad8767_68616157",
+        "filename": "drivers/media/platform/rk-isp10/cif_isp10_mipiphy.c",
+        "patchSetId": 17
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1114236
+      },
+      "writtenOn": "2017-07-24T07:56:28Z",
+      "side": 1,
+      "message": "maybe use HIWORD_UPDATE for this:\n\n#define HIWORD_UPDATE(val, mask, shift) \\\n                ((val) \u003c\u003c (shift) | (mask) \u003c\u003c ((shift) + 16))",
+      "range": {
+        "startLine": 145,
+        "startChar": 0,
+        "endLine": 150,
+        "endChar": 0
+      },
+      "revId": "83345fa157da15b85760533bee0d9d92c866b5bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
