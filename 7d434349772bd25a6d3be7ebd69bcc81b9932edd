@@ -2,6 +2,52 @@
   "comments": [
     {
       "key": {
+        "uuid": "080f5438_ff1cd8eb",
+        "filename": "drivers/media/platform/rk-isp10/cif_isp10.c",
+        "patchSetId": 18
+      },
+      "lineNbr": 438,
+      "author": {
+        "id": 1114236
+      },
+      "writtenOn": "2017-07-24T10:26:25Z",
+      "side": 1,
+      "message": "why not call pm_runtime_put/pm_runtime_put_sync directly where it needed?\n\nand the pm_state is not very useful, please remove it",
+      "range": {
+        "startLine": 402,
+        "startChar": 0,
+        "endLine": 438,
+        "endChar": 1
+      },
+      "revId": "7d434349772bd25a6d3be7ebd69bcc81b9932edd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "54629987_0b7bdba0",
+        "filename": "drivers/media/platform/rk-isp10/cif_isp10.c",
+        "patchSetId": 18
+      },
+      "lineNbr": 1600,
+      "author": {
+        "id": 1114236
+      },
+      "writtenOn": "2017-07-24T10:26:25Z",
+      "side": 1,
+      "message": "why need this check? i don\u0027t think this could happen...\nbut if you really want to protect it, maybe just check cif_streamon_cnt",
+      "range": {
+        "startLine": 1598,
+        "startChar": 0,
+        "endLine": 1600,
+        "endChar": 17
+      },
+      "revId": "7d434349772bd25a6d3be7ebd69bcc81b9932edd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "550026ca_0c1f6482",
         "filename": "drivers/media/platform/rk-isp10/cif_isp10_common.h",
         "patchSetId": 18
@@ -87,6 +133,29 @@
         "startChar": 0,
         "endLine": 182,
         "endChar": 2
+      },
+      "revId": "7d434349772bd25a6d3be7ebd69bcc81b9932edd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "587e5912_58df87d7",
+        "filename": "drivers/media/platform/rk-isp10/cif_isp10_dev.c",
+        "patchSetId": 18
+      },
+      "lineNbr": 726,
+      "author": {
+        "id": 1114236
+      },
+      "writtenOn": "2017-07-24T10:26:25Z",
+      "side": 1,
+      "message": "maybe just:\nif (pm_runtime_suspended(dev))",
+      "range": {
+        "startLine": 722,
+        "startChar": 0,
+        "endLine": 726,
+        "endChar": 0
       },
       "revId": "7d434349772bd25a6d3be7ebd69bcc81b9932edd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
