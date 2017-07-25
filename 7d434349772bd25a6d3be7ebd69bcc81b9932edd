@@ -48,6 +48,167 @@
     },
     {
       "key": {
+        "uuid": "07f85e39_b02069bb",
+        "filename": "drivers/media/platform/rk-isp10/cif_isp10.h",
+        "patchSetId": 18
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1114236
+      },
+      "writtenOn": "2017-07-25T06:38:46Z",
+      "side": 1,
+      "message": "no need to assign values to these",
+      "range": {
+        "startLine": 99,
+        "startChar": 17,
+        "endLine": 117,
+        "endChar": 33
+      },
+      "revId": "7d434349772bd25a6d3be7ebd69bcc81b9932edd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "99b019ad_4fee2c7f",
+        "filename": "drivers/media/platform/rk-isp10/cif_isp10.h",
+        "patchSetId": 18
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1114236
+      },
+      "writtenOn": "2017-07-25T06:38:46Z",
+      "side": 1,
+      "message": "if it a bit field, maybe just use macro with BIT(x)",
+      "range": {
+        "startLine": 120,
+        "startChar": 0,
+        "endLine": 129,
+        "endChar": 43
+      },
+      "revId": "7d434349772bd25a6d3be7ebd69bcc81b9932edd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e68aa3b5_697edfc0",
+        "filename": "drivers/media/platform/rk-isp10/cif_isp10.h",
+        "patchSetId": 18
+      },
+      "lineNbr": 203,
+      "author": {
+        "id": 1114236
+      },
+      "writtenOn": "2017-07-25T06:38:46Z",
+      "side": 1,
+      "message": "it\u0027s not the right way to use enum, use macro instead",
+      "range": {
+        "startLine": 196,
+        "startChar": 22,
+        "endLine": 203,
+        "endChar": 26
+      },
+      "revId": "7d434349772bd25a6d3be7ebd69bcc81b9932edd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5e33f763_38daffe4",
+        "filename": "drivers/media/platform/rk-isp10/cif_isp10.h",
+        "patchSetId": 18
+      },
+      "lineNbr": 334,
+      "author": {
+        "id": 1114236
+      },
+      "writtenOn": "2017-07-25T06:38:46Z",
+      "side": 1,
+      "message": "not used?",
+      "range": {
+        "startLine": 324,
+        "startChar": 0,
+        "endLine": 334,
+        "endChar": 0
+      },
+      "revId": "7d434349772bd25a6d3be7ebd69bcc81b9932edd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4929db88_630cd670",
+        "filename": "drivers/media/platform/rk-isp10/cif_isp10.h",
+        "patchSetId": 18
+      },
+      "lineNbr": 366,
+      "author": {
+        "id": 1114236
+      },
+      "writtenOn": "2017-07-25T06:38:46Z",
+      "side": 1,
+      "message": "not used, remove?",
+      "range": {
+        "startLine": 364,
+        "startChar": 21,
+        "endLine": 366,
+        "endChar": 33
+      },
+      "revId": "7d434349772bd25a6d3be7ebd69bcc81b9932edd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8a30343a_2acfede0",
+        "filename": "drivers/media/platform/rk-isp10/cif_isp10.h",
+        "patchSetId": 18
+      },
+      "lineNbr": 373,
+      "author": {
+        "id": 1114236
+      },
+      "writtenOn": "2017-07-25T06:38:46Z",
+      "side": 1,
+      "message": "use 1 \u003c\u003c 0 and 1 \u003c\u003c 1 to make things clear",
+      "range": {
+        "startLine": 368,
+        "startChar": 0,
+        "endLine": 373,
+        "endChar": 2
+      },
+      "revId": "7d434349772bd25a6d3be7ebd69bcc81b9932edd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "42f31d25_e14a5085",
+        "filename": "drivers/media/platform/rk-isp10/cif_isp10.h",
+        "patchSetId": 18
+      },
+      "lineNbr": 376,
+      "author": {
+        "id": 1114236
+      },
+      "writtenOn": "2017-07-25T06:38:46Z",
+      "side": 1,
+      "message": "it\u0027s ok to use 0",
+      "range": {
+        "startLine": 376,
+        "startChar": 39,
+        "endLine": 376,
+        "endChar": 46
+      },
+      "revId": "7d434349772bd25a6d3be7ebd69bcc81b9932edd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "550026ca_0c1f6482",
         "filename": "drivers/media/platform/rk-isp10/cif_isp10_common.h",
         "patchSetId": 18
@@ -64,6 +225,29 @@
         "startChar": 0,
         "endLine": 34,
         "endChar": 32
+      },
+      "revId": "7d434349772bd25a6d3be7ebd69bcc81b9932edd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fc91eb94_33978666",
+        "filename": "drivers/media/platform/rk-isp10/cif_isp10_common.h",
+        "patchSetId": 18
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1114236
+      },
+      "writtenOn": "2017-07-25T06:38:46Z",
+      "side": 1,
+      "message": "use 1 \u003c\u003c 0 and 1 \u003c\u003c 1 to make things clear",
+      "range": {
+        "startLine": 52,
+        "startChar": 26,
+        "endLine": 54,
+        "endChar": 24
       },
       "revId": "7d434349772bd25a6d3be7ebd69bcc81b9932edd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
@@ -133,6 +317,29 @@
         "startChar": 0,
         "endLine": 182,
         "endChar": 2
+      },
+      "revId": "7d434349772bd25a6d3be7ebd69bcc81b9932edd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "baef2dc9_690c4735",
+        "filename": "drivers/media/platform/rk-isp10/cif_isp10_common.h",
+        "patchSetId": 18
+      },
+      "lineNbr": 203,
+      "author": {
+        "id": 1114236
+      },
+      "writtenOn": "2017-07-25T06:38:46Z",
+      "side": 1,
+      "message": "no need to assign values to these",
+      "range": {
+        "startLine": 195,
+        "startChar": 22,
+        "endLine": 203,
+        "endChar": 27
       },
       "revId": "7d434349772bd25a6d3be7ebd69bcc81b9932edd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
@@ -485,6 +692,29 @@
     },
     {
       "key": {
+        "uuid": "8110f46d_8f4da9da",
+        "filename": "drivers/media/platform/rk-isp10/cif_isp10_isp.h",
+        "patchSetId": 18
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1114236
+      },
+      "writtenOn": "2017-07-25T06:38:46Z",
+      "side": 1,
+      "message": "no need to assign values to these",
+      "range": {
+        "startLine": 100,
+        "startChar": 32,
+        "endLine": 103,
+        "endChar": 29
+      },
+      "revId": "7d434349772bd25a6d3be7ebd69bcc81b9932edd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "8dc01722_78d83d8d",
         "filename": "drivers/media/platform/rk-isp10/cif_isp10_path_video.c",
         "patchSetId": 18
@@ -577,6 +807,75 @@
     },
     {
       "key": {
+        "uuid": "f7275b70_32012e5c",
+        "filename": "include/linux/platform_data/rk_isp10_platform.h",
+        "patchSetId": 18
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1114236
+      },
+      "writtenOn": "2017-07-25T06:38:46Z",
+      "side": 1,
+      "message": "no need to assign values to these",
+      "range": {
+        "startLine": 29,
+        "startChar": 33,
+        "endLine": 31,
+        "endChar": 33
+      },
+      "revId": "7d434349772bd25a6d3be7ebd69bcc81b9932edd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0198001b_bfa16d05",
+        "filename": "include/linux/platform_data/rk_isp10_platform.h",
+        "patchSetId": 18
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1114236
+      },
+      "writtenOn": "2017-07-25T06:38:46Z",
+      "side": 1,
+      "message": "remove?",
+      "range": {
+        "startLine": 66,
+        "startChar": 0,
+        "endLine": 78,
+        "endChar": 2
+      },
+      "revId": "7d434349772bd25a6d3be7ebd69bcc81b9932edd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3099349e_1e77247e",
+        "filename": "include/linux/platform_data/rk_isp10_platform.h",
+        "patchSetId": 18
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1114236
+      },
+      "writtenOn": "2017-07-25T06:38:46Z",
+      "side": 1,
+      "message": "remove?",
+      "range": {
+        "startLine": 89,
+        "startChar": 0,
+        "endLine": 101,
+        "endChar": 2
+      },
+      "revId": "7d434349772bd25a6d3be7ebd69bcc81b9932edd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "85857c60_d83360c2",
         "filename": "include/media/rk-isp10-config.h",
         "patchSetId": 18
@@ -600,6 +899,75 @@
     },
     {
       "key": {
+        "uuid": "dc90ffa1_e9bb09d8",
+        "filename": "include/media/rk-isp10-config.h",
+        "patchSetId": 18
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1114236
+      },
+      "writtenOn": "2017-07-25T06:38:46Z",
+      "side": 1,
+      "message": "remove?",
+      "range": {
+        "startLine": 131,
+        "startChar": 28,
+        "endLine": 135,
+        "endChar": 33
+      },
+      "revId": "7d434349772bd25a6d3be7ebd69bcc81b9932edd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cd6f4c94_7e142525",
+        "filename": "include/media/rk-isp10-config.h",
+        "patchSetId": 18
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1114236
+      },
+      "writtenOn": "2017-07-25T06:38:46Z",
+      "side": 1,
+      "message": "no need to assign values to these, since they are exactly the same with default values",
+      "range": {
+        "startLine": 96,
+        "startChar": 0,
+        "endLine": 136,
+        "endChar": 2
+      },
+      "revId": "7d434349772bd25a6d3be7ebd69bcc81b9932edd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f4ba4d57_66d687e4",
+        "filename": "include/media/rk-isp10-config.h",
+        "patchSetId": 18
+      },
+      "lineNbr": 461,
+      "author": {
+        "id": 1114236
+      },
+      "writtenOn": "2017-07-25T06:38:46Z",
+      "side": 1,
+      "message": "ditto",
+      "range": {
+        "startLine": 430,
+        "startChar": 0,
+        "endLine": 461,
+        "endChar": 0
+      },
+      "revId": "7d434349772bd25a6d3be7ebd69bcc81b9932edd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "48a6982e_4038c222",
         "filename": "include/media/rk-isp10-config.h",
         "patchSetId": 18
@@ -616,6 +984,29 @@
         "startChar": 0,
         "endLine": 549,
         "endChar": 2
+      },
+      "revId": "7d434349772bd25a6d3be7ebd69bcc81b9932edd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2e3217a6_0e2a3347",
+        "filename": "include/media/v4l2-config_rockchip.h",
+        "patchSetId": 18
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1114236
+      },
+      "writtenOn": "2017-07-25T06:38:46Z",
+      "side": 1,
+      "message": "not used, remove?",
+      "range": {
+        "startLine": 66,
+        "startChar": 0,
+        "endLine": 93,
+        "endChar": 0
       },
       "revId": "7d434349772bd25a6d3be7ebd69bcc81b9932edd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
