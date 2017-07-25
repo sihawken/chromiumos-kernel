@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8ba0ccd5_024d8438",
+        "filename": "drivers/media/platform/rk-isp10/cif_isp10_path_video.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 1384,
+      "author": {
+        "id": 1186555
+      },
+      "writtenOn": "2017-07-25T01:30:12Z",
+      "side": 1,
+      "message": "shoud fill f-\u003efmt.pix.sizeimage",
+      "revId": "435acacc9dee70fc6c6012b9a3a6c29f2b1300d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
