@@ -163,6 +163,259 @@
     },
     {
       "key": {
+        "uuid": "0f1b4499_e72741ba",
+        "filename": "drivers/media/platform/rk-isp10/cif_isp10_isp.c",
+        "patchSetId": 18
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1114236
+      },
+      "writtenOn": "2017-07-25T04:20:58Z",
+      "side": 1,
+      "message": "() not needed",
+      "range": {
+        "startLine": 47,
+        "startChar": 34,
+        "endLine": 53,
+        "endChar": 46
+      },
+      "revId": "7d434349772bd25a6d3be7ebd69bcc81b9932edd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4a26bbc0_f72932ac",
+        "filename": "drivers/media/platform/rk-isp10/cif_isp10_isp.c",
+        "patchSetId": 18
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1114236
+      },
+      "writtenOn": "2017-07-25T04:20:58Z",
+      "side": 1,
+      "message": "only need macro for enable, and use 0 directly for disable",
+      "range": {
+        "startLine": 160,
+        "startChar": 9,
+        "endLine": 162,
+        "endChar": 41
+      },
+      "revId": "7d434349772bd25a6d3be7ebd69bcc81b9932edd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "df53e295_1914b50d",
+        "filename": "drivers/media/platform/rk-isp10/cif_isp10_isp.c",
+        "patchSetId": 18
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1114236
+      },
+      "writtenOn": "2017-07-25T04:20:58Z",
+      "side": 1,
+      "message": "use same arg name as others(val) or just change all of them to \u0027x\u0027",
+      "range": {
+        "startLine": 179,
+        "startChar": 49,
+        "endLine": 183,
+        "endChar": 61
+      },
+      "revId": "7d434349772bd25a6d3be7ebd69bcc81b9932edd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "94069bbb_5e976abd",
+        "filename": "drivers/media/platform/rk-isp10/cif_isp10_isp.c",
+        "patchSetId": 18
+      },
+      "lineNbr": 205,
+      "author": {
+        "id": 1114236
+      },
+      "writtenOn": "2017-07-25T04:20:58Z",
+      "side": 1,
+      "message": "only need macro for enable, and use 0 directly for disable",
+      "range": {
+        "startLine": 203,
+        "startChar": 45,
+        "endLine": 205,
+        "endChar": 41
+      },
+      "revId": "7d434349772bd25a6d3be7ebd69bcc81b9932edd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2883fdc7_1655bfb7",
+        "filename": "drivers/media/platform/rk-isp10/cif_isp10_isp.c",
+        "patchSetId": 18
+      },
+      "lineNbr": 223,
+      "author": {
+        "id": 1114236
+      },
+      "writtenOn": "2017-07-25T04:20:58Z",
+      "side": 1,
+      "message": "ditto",
+      "range": {
+        "startLine": 214,
+        "startChar": 56,
+        "endLine": 223,
+        "endChar": 52
+      },
+      "revId": "7d434349772bd25a6d3be7ebd69bcc81b9932edd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d4e8898e_0be917aa",
+        "filename": "drivers/media/platform/rk-isp10/cif_isp10_isp.c",
+        "patchSetId": 18
+      },
+      "lineNbr": 406,
+      "author": {
+        "id": 1114236
+      },
+      "writtenOn": "2017-07-25T04:20:58Z",
+      "side": 1,
+      "message": "return ret directly, and remove useless \u0027goto\u0027s\n\nso does all the other functions in this file",
+      "range": {
+        "startLine": 362,
+        "startChar": 0,
+        "endLine": 406,
+        "endChar": 12
+      },
+      "revId": "7d434349772bd25a6d3be7ebd69bcc81b9932edd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d0e31de1_f95a2120",
+        "filename": "drivers/media/platform/rk-isp10/cif_isp10_isp.c",
+        "patchSetId": 18
+      },
+      "lineNbr": 1381,
+      "author": {
+        "id": 1114236
+      },
+      "writtenOn": "2017-07-25T04:20:58Z",
+      "side": 1,
+      "message": "remove all useless wrappers, and call iowrite32 directly where it needed",
+      "range": {
+        "startLine": 1365,
+        "startChar": 0,
+        "endLine": 1381,
+        "endChar": 1
+      },
+      "revId": "7d434349772bd25a6d3be7ebd69bcc81b9932edd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e6dc6f20_b73a85e0",
+        "filename": "drivers/media/platform/rk-isp10/cif_isp10_isp.c",
+        "patchSetId": 18
+      },
+      "lineNbr": 1392,
+      "author": {
+        "id": 1114236
+      },
+      "writtenOn": "2017-07-25T04:20:58Z",
+      "side": 1,
+      "message": "use macro instead of magic values",
+      "range": {
+        "startLine": 1392,
+        "startChar": 1,
+        "endLine": 1392,
+        "endChar": 49
+      },
+      "revId": "7d434349772bd25a6d3be7ebd69bcc81b9932edd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "459a0f14_e67ed189",
+        "filename": "drivers/media/platform/rk-isp10/cif_isp10_isp.c",
+        "patchSetId": 18
+      },
+      "lineNbr": 1403,
+      "author": {
+        "id": 1114236
+      },
+      "writtenOn": "2017-07-25T04:20:58Z",
+      "side": 1,
+      "message": "maybe:\n\tfor (i \u003d 0; i \u003c CIFISP_LSC_SECTORS_MAX + 1; i++) {\n               n \u003d i * (CIFISP_LSC_SECTORS_MAX + 1);\n\nand change below i to j",
+      "range": {
+        "startLine": 1399,
+        "startChar": 55,
+        "endLine": 1403,
+        "endChar": 4
+      },
+      "revId": "7d434349772bd25a6d3be7ebd69bcc81b9932edd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e0ca95e0_699ac34d",
+        "filename": "drivers/media/platform/rk-isp10/cif_isp10_isp.c",
+        "patchSetId": 18
+      },
+      "lineNbr": 1534,
+      "author": {
+        "id": 1114236
+      },
+      "writtenOn": "2017-07-25T04:20:58Z",
+      "side": 1,
+      "message": "remove all things like this",
+      "range": {
+        "startLine": 1528,
+        "startChar": 0,
+        "endLine": 1534,
+        "endChar": 6
+      },
+      "revId": "7d434349772bd25a6d3be7ebd69bcc81b9932edd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6d31ac5c_109f7d62",
+        "filename": "drivers/media/platform/rk-isp10/cif_isp10_isp.c",
+        "patchSetId": 18
+      },
+      "lineNbr": 2853,
+      "author": {
+        "id": 1114236
+      },
+      "writtenOn": "2017-07-25T04:20:58Z",
+      "side": 1,
+      "message": "should it return a err here?",
+      "range": {
+        "startLine": 2852,
+        "startChar": 4,
+        "endLine": 2853,
+        "endChar": 10
+      },
+      "revId": "7d434349772bd25a6d3be7ebd69bcc81b9932edd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "c4427051_0daae61c",
         "filename": "drivers/media/platform/rk-isp10/cif_isp10_isp.c",
         "patchSetId": 18
@@ -179,6 +432,52 @@
         "startChar": 1,
         "endLine": 2962,
         "endChar": 21
+      },
+      "revId": "7d434349772bd25a6d3be7ebd69bcc81b9932edd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b6b5373f_22d93734",
+        "filename": "drivers/media/platform/rk-isp10/cif_isp10_isp.c",
+        "patchSetId": 18
+      },
+      "lineNbr": 3030,
+      "author": {
+        "id": 1114236
+      },
+      "writtenOn": "2017-07-25T04:20:58Z",
+      "side": 1,
+      "message": "hmm, another Lindent format error, also \"const\"",
+      "range": {
+        "startLine": 3023,
+        "startChar": 43,
+        "endLine": 3030,
+        "endChar": 2
+      },
+      "revId": "7d434349772bd25a6d3be7ebd69bcc81b9932edd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "542f34c4_09c44adb",
+        "filename": "drivers/media/platform/rk-isp10/cif_isp10_isp.c",
+        "patchSetId": 18
+      },
+      "lineNbr": 3582,
+      "author": {
+        "id": 1114236
+      },
+      "writtenOn": "2017-07-25T04:20:58Z",
+      "side": 1,
+      "message": "kfree work?",
+      "range": {
+        "startLine": 3580,
+        "startChar": 0,
+        "endLine": 3582,
+        "endChar": 9
       },
       "revId": "7d434349772bd25a6d3be7ebd69bcc81b9932edd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
