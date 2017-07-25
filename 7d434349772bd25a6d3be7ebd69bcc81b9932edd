@@ -1165,6 +1165,30 @@
     },
     {
       "key": {
+        "uuid": "9fa25986_cd29aa9f",
+        "filename": "include/linux/platform_data/rk_isp10_platform.h",
+        "patchSetId": 18
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1114236
+      },
+      "writtenOn": "2017-07-25T08:28:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "12321b89_c5ee74ee",
+      "range": {
+        "startLine": 66,
+        "startChar": 0,
+        "endLine": 78,
+        "endChar": 2
+      },
+      "revId": "7d434349772bd25a6d3be7ebd69bcc81b9932edd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3099349e_1e77247e",
         "filename": "include/linux/platform_data/rk_isp10_platform.h",
         "patchSetId": 18
