@@ -163,6 +163,52 @@
     },
     {
       "key": {
+        "uuid": "c4427051_0daae61c",
+        "filename": "drivers/media/platform/rk-isp10/cif_isp10_isp.c",
+        "patchSetId": 18
+      },
+      "lineNbr": 2962,
+      "author": {
+        "id": 1111429
+      },
+      "writtenOn": "2017-07-25T02:44:03Z",
+      "side": 1,
+      "message": "As document[1] said, \u0027video_device_release_empty() function that does nothing (is empty) and should be used if the struct is embedded and there is nothing to do when it is released.\u0027\n\nvdev is embedded, and this should be \"video_device_release_empty()\" instead. \n\n[1]: https://www.linuxtv.org/downloads/v4l-dvb-apis-new/kapi/v4l2-dev.html?highlight\u003dvideo_device_release_empty",
+      "range": {
+        "startLine": 2962,
+        "startChar": 1,
+        "endLine": 2962,
+        "endChar": 21
+      },
+      "revId": "7d434349772bd25a6d3be7ebd69bcc81b9932edd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8dc01722_78d83d8d",
+        "filename": "drivers/media/platform/rk-isp10/cif_isp10_path_video.c",
+        "patchSetId": 18
+      },
+      "lineNbr": 1790,
+      "author": {
+        "id": 1111429
+      },
+      "writtenOn": "2017-07-25T02:44:03Z",
+      "side": 1,
+      "message": "video_device_release_empty(). Don\u0027t need to free is vdev is embedded.",
+      "range": {
+        "startLine": 1790,
+        "startChar": 17,
+        "endLine": 1790,
+        "endChar": 37
+      },
+      "revId": "7d434349772bd25a6d3be7ebd69bcc81b9932edd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "5445739c_2b1f606a",
         "filename": "drivers/media/platform/rk-isp10/cif_isp10_version.h",
         "patchSetId": 18
