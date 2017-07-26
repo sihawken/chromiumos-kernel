@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "64a3c099_1a2d5107",
+        "filename": "drivers/media/platform/rk-isp10/cif_isp10.c",
+        "patchSetId": 35
+      },
+      "lineNbr": 1299,
+      "author": {
+        "id": 1114236
+      },
+      "writtenOn": "2017-07-26T11:36:35Z",
+      "side": 1,
+      "message": "we should make sure the pm runtime get/put(or s_power) are paired",
+      "range": {
+        "startLine": 1281,
+        "startChar": 0,
+        "endLine": 1299,
+        "endChar": 34
+      },
+      "revId": "b2b881115cddd5e92b99214557516c28252d79ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
