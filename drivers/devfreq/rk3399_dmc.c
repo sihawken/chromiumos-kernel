@@ -499,13 +499,15 @@ static int rk3399_dmcfreq_target(struct device *dev, unsigned long *freq,
 	 * If frequency scaling from low to high, adjust voltage first.
 	 * If frequency scaling from high to low, adjust frequency first.
 	 */
-	if (old_clk_rate < target_rate) {
-		err = regulator_set_voltage(dmcfreq->vdd_center, target_volt,
-					    target_volt);
-		if (err) {
-			dev_err(dev, "Cannot set voltage %lu uV\n",
-				target_volt);
-			goto out;
+	if (dmcfreq->vdd_center) {
+		if (old_clk_rate < target_rate) {
+			err = regulator_set_voltage(dmcfreq->vdd_center,
+						    target_volt, target_volt);
+			if (err) {
+				dev_err(dev, "Cannot set voltage %lu uV\n",
+					target_volt);
+				goto out;
+			}
 		}
 	}
 
@@ -513,8 +515,10 @@ static int rk3399_dmcfreq_target(struct device *dev, unsigned long *freq,
 	if (err) {
 		dev_err(dev, "Cannot set frequency %lu (%d)\n", target_rate,
 			err);
-		regulator_set_voltage(dmcfreq->vdd_center, dmcfreq->volt,
-				      dmcfreq->volt);
+		if (dmcfreq->vdd_center) {
+			regulator_set_voltage(dmcfreq->vdd_center,
+					      dmcfreq->volt, dmcfreq->volt);
+		}
 		goto out;
 	}
 
@@ -534,20 +538,24 @@ static int rk3399_dmcfreq_target(struct device *dev, unsigned long *freq,
 	 */
 	dmcfreq->rate = clk_get_rate(dmcfreq->dmc_clk);
 
-	/* If get the incorrect rate, set voltage to old value. */
-	if (dmcfreq->rate != target_rate) {
-		dev_dbg(dev, "Got wrong frequency, Request %lu, Current %lu\n",
+	if (dmcfreq->vdd_center) {
+		/* If get the incorrect rate, set voltage to old value. */
+		if (dmcfreq->rate != target_rate) {
+			dev_dbg(dev,
+			"Got wrong frequency, Request %lu, Current %lu\n",
 			target_rate, dmcfreq->rate);
-		regulator_set_voltage(dmcfreq->vdd_center, dmcfreq->volt,
-				      dmcfreq->volt);
-		goto out;
-	} else if (old_clk_rate > target_rate)
-		err = regulator_set_voltage(dmcfreq->vdd_center, target_volt,
-					    target_volt);
-	if (err)
-		dev_err(dev, "Cannot set voltage %lu uV\n", target_volt);
-	else
-		dmcfreq->volt = target_volt;
+			regulator_set_voltage(dmcfreq->vdd_center,
+					      dmcfreq->volt, dmcfreq->volt);
+			goto out;
+		} else if (old_clk_rate > target_rate)
+			err = regulator_set_voltage(dmcfreq->vdd_center,
+						    target_volt, target_volt);
+		if (err)
+			dev_err(dev, "Cannot set voltage %lu uV\n",
+				target_volt);
+		else
+			dmcfreq->volt = target_volt;
+	}
 
 	edev = dmcfreq->edev;
 	if (old_clk_rate < target_rate) {
@@ -770,10 +778,10 @@ static int rk3399_dmcfreq_probe(struct platform_device *pdev)
 	mutex_init(&data->lock);
 	mutex_init(&data->en_lock);
 
-	data->vdd_center = devm_regulator_get(dev, "center");
+	data->vdd_center = regulator_get_exclusive(dev, "center");
 	if (IS_ERR(data->vdd_center)) {
-		dev_err(dev, "Cannot get the regulator \"center\"\n");
-		return PTR_ERR(data->vdd_center);
+		data->vdd_center = NULL;
+		dev_warn(dev, "Cannot get the regulator \"center\"\n");
 	}
 
 	data->dmc_clk = devm_clk_get(dev, "dmc_clk");
