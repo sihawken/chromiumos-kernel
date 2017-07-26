@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "809bf6f3_bef02afb",
+        "filename": "drivers/media/platform/rk-isp10/cif_isp10_dev.c",
+        "patchSetId": 17
+      },
+      "lineNbr": 386,
+      "author": {
+        "id": 1201836
+      },
+      "writtenOn": "2017-07-26T03:25:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3110c87a_c91eff32",
+      "range": {
+        "startLine": 385,
+        "startChar": 1,
+        "endLine": 386,
+        "endChar": 13
+      },
+      "revId": "83345fa157da15b85760533bee0d9d92c866b5bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "076f8a34_2af3996c",
         "filename": "drivers/media/platform/rk-isp10/cif_isp10_mipiphy.c",
         "patchSetId": 17
