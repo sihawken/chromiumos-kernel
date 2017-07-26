@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "19895fb3_b96775da",
+        "filename": "drivers/media/platform/rk-isp10/cif_isp10_mipiphy.c",
+        "patchSetId": 29
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1114236
+      },
+      "writtenOn": "2017-07-26T07:04:13Z",
+      "side": 1,
+      "message": "/*\n * Create a contiguous bitmask starting at bit position @l and ending at\n * position @h. For example\n * GENMASK_ULL(39, 21) gives us the 64bit vector 0x000000ffffe00000.\n */\n#define GENMASK(h, l) \\\n        (((~0UL) \u003c\u003c (l)) \u0026 (~0UL \u003e\u003e (BITS_PER_LONG - 1 - (h))))\n\nh should be larger than l(so does the rest of this file)",
+      "range": {
+        "startLine": 75,
+        "startChar": 13,
+        "endLine": 75,
+        "endChar": 27
+      },
+      "revId": "78fd6500fc43b2d4d6db79e8df78d7c6ac84cec4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
