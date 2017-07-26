@@ -111,3 +111,4 @@ obj-$(CONFIG_USB_MOUSE)		+= usbhid/
 obj-$(CONFIG_USB_KBD)		+= usbhid/
 
 obj-$(CONFIG_I2C_HID)		+= i2c-hid/
+obj-$(CONFIG_HID_GOOGLE_HAMMER)	+= hid-google-hammer.o
