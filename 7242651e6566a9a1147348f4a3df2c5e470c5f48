@@ -22,6 +22,54 @@
       "revId": "7242651e6566a9a1147348f4a3df2c5e470c5f48",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cf077385_ce47a4a8",
+        "filename": "chromeos/config/arm64/chromiumos-rockchip64.flavour.config",
+        "patchSetId": 1
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1158909
+      },
+      "writtenOn": "2017-07-27T20:02:52Z",
+      "side": 1,
+      "message": "Last I tested on Reef, I only needed CONFIG_AR10K\u003dm.\nI dont know what this is..",
+      "parentUuid": "b204852d_9048a447",
+      "range": {
+        "startLine": 33,
+        "startChar": 0,
+        "endLine": 33,
+        "endChar": 17
+      },
+      "revId": "7242651e6566a9a1147348f4a3df2c5e470c5f48",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c854c45f_ef744d27",
+        "filename": "chromeos/config/arm64/chromiumos-rockchip64.flavour.config",
+        "patchSetId": 1
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1158909
+      },
+      "writtenOn": "2017-07-27T20:02:52Z",
+      "side": 1,
+      "message": "The last I tested on Reef, I only needed CONFIG_AR10K\u003dm to get the driver in.\nI am not sure what this is..",
+      "parentUuid": "b204852d_9048a447",
+      "range": {
+        "startLine": 33,
+        "startChar": 0,
+        "endLine": 33,
+        "endChar": 17
+      },
+      "revId": "7242651e6566a9a1147348f4a3df2c5e470c5f48",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
