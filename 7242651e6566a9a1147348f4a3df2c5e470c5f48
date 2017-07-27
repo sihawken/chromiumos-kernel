@@ -94,6 +94,30 @@
       "revId": "7242651e6566a9a1147348f4a3df2c5e470c5f48",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dc82714f_b8a69428",
+        "filename": "chromeos/config/arm64/chromiumos-rockchip64.flavour.config",
+        "patchSetId": 1
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2017-07-27T21:47:05Z",
+      "side": 1,
+      "message": "\u003e Yes.  See drivers/net/wireless/ath/ath10k/Kconfig\n\u003e \n\u003e config ATH10K\n\u003e         tristate \"Atheros 802.11ac wireless cards support\"\n\u003e         depends on MAC80211 \u0026\u0026 HAS_DMA\n\u003e         select ATH_COMMON\n\nYou\u0027re looking at ATH10K. We\u0027re trying to use AR10K.\n\n\u003e Seems like we should enable this for all ARM64 platforms though. no?\n\u003e \n\u003e And once this lands on the AVL, apparently several partners want to use this part...so shouldn\u0027t CONFIG_AR10K be enabled in both arm64 and x86_64?\n\u003e    chromeos/config/arm64/common.config\n\u003e    chromeos/config/x86_64/common.config\n\nMaybe, but I\u0027m not worrying about Intel platforms in this $BUG.\n\nAlso, historically we enable only the drivers we actually want to use, on (e.g.) MTK vs. RK arm64.",
+      "parentUuid": "8ac71bda_1577d5b3",
+      "range": {
+        "startLine": 33,
+        "startChar": 0,
+        "endLine": 33,
+        "endChar": 17
+      },
+      "revId": "7242651e6566a9a1147348f4a3df2c5e470c5f48",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
