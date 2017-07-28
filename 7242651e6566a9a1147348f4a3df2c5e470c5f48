@@ -142,6 +142,30 @@
       "revId": "7242651e6566a9a1147348f4a3df2c5e470c5f48",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "34933376_22f0160d",
+        "filename": "chromeos/config/arm64/chromiumos-rockchip64.flavour.config",
+        "patchSetId": 1
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2017-07-28T01:47:37Z",
+      "side": 1,
+      "message": "\u003e Doh. But same thing in v4.4/drivers/net/wireless/ar10k/Kconfig\n\nRight, but is that intentional? I thought the \"ar10k\" approach was supposed to keep everything isolated to the non-ath10k code.\n\nAnyway, it works fine for now, and we can fix things up later if needed.\n\n@kirtika: yes, you only *need* AR10K; it will \u0027select\u0027 ATH_COMMON for you.",
+      "parentUuid": "2acbb291_df78814f",
+      "range": {
+        "startLine": 33,
+        "startChar": 0,
+        "endLine": 33,
+        "endChar": 17
+      },
+      "revId": "7242651e6566a9a1147348f4a3df2c5e470c5f48",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
