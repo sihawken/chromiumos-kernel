@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8d2db8bc_92cad197",
+        "filename": "drivers/net/wireless/ar10k/ath/ath10k/wow.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 282,
+      "author": {
+        "id": 1164534
+      },
+      "writtenOn": "2017-07-28T08:18:07Z",
+      "side": 1,
+      "message": "Remove \u00273D\u0027",
+      "range": {
+        "startLine": 282,
+        "startChar": 0,
+        "endLine": 282,
+        "endChar": 32
+      },
+      "revId": "bc4b0ed0cc560db535c6f87f945903e54de28025",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
