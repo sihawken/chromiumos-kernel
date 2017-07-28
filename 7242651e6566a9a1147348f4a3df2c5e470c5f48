@@ -118,6 +118,30 @@
       "revId": "7242651e6566a9a1147348f4a3df2c5e470c5f48",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2acbb291_df78814f",
+        "filename": "chromeos/config/arm64/chromiumos-rockchip64.flavour.config",
+        "patchSetId": 1
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2017-07-28T00:57:38Z",
+      "side": 1,
+      "message": "\u003e You\u0027re looking at ATH10K. We\u0027re trying to use AR10K.\n\nDoh. But same thing in v4.4/drivers/net/wireless/ar10k/Kconfig\n\nconfig AR10K\n        tristate \"Atheros 802.11ac wireless PCI cards support\"\n\n        depends on PCI\n        depends on HAS_DMA\n        # competing implementations; only one must be enabled to avoid conflicts\n        depends on !ATH10K\n        select FW_LOADER\n        select NEW_LEDS\n        select LEDS_CLASS\n        select LEDS_TRIGGERS\n        select ATH_COMMON\n\nIt\u0027s fine to just submit for this board now. I can fix this up later as necessary.",
+      "parentUuid": "dc82714f_b8a69428",
+      "range": {
+        "startLine": 33,
+        "startChar": 0,
+        "endLine": 33,
+        "endChar": 17
+      },
+      "revId": "7242651e6566a9a1147348f4a3df2c5e470c5f48",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
