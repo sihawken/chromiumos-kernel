@@ -1741,6 +1741,30 @@
     },
     {
       "key": {
+        "uuid": "8f449362_ceaf645f",
+        "filename": "drivers/media/platform/rk-isp10/cif_isp10.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 612,
+      "author": {
+        "id": 1232254
+      },
+      "writtenOn": "2017-07-28T10:21:06Z",
+      "side": 1,
+      "message": "sorry, havn\u0027t done.\nthis define means whether the MI sub module stop processing frames when there is no queued buffer. if this is false, MI will hold one buffer when out of buffer occurs.",
+      "parentUuid": "33d09fee_ed2618ac",
+      "range": {
+        "startLine": 612,
+        "startChar": 0,
+        "endLine": 612,
+        "endChar": 49
+      },
+      "revId": "390f451814fd76152ec55e07b017e3ee8e7507d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "d9d14ece_98daac43",
         "filename": "drivers/media/platform/rk-isp10/cif_isp10.h",
         "patchSetId": 5
