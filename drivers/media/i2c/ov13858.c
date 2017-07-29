@@ -61,6 +61,7 @@
 
 /* V_TIMING internal */
 #define OV13858_REG_VTS			0x380e
+#define OV13858_VTS_20FPS		0x11ef /* 20 fps */
 #define OV13858_VTS_30FPS		0x0c8e /* 30 fps */
 #define OV13858_VTS_60FPS		0x0648 /* 60 fps */
 #define OV13858_VTS_MAX			0x7fff
@@ -257,8 +258,8 @@ static const struct ov13858_reg mode_4224x3136_regs[] = {
 	{0x380b, 0x40},
 	{0x380c, 0x04},
 	{0x380d, 0x62},
-	{0x380e, 0x0c},
-	{0x380f, 0x8e},
+	{0x380e, 0x11},
+	{0x380f, 0xef},
 	{0x3811, 0x04},
 	{0x3813, 0x05},
 	{0x3814, 0x01},
@@ -988,7 +989,7 @@ static const struct ov13858_mode supported_modes[] = {
 	{
 		.width = 4224,
 		.height = 3136,
-		.vts = OV13858_VTS_30FPS,
+		.vts = OV13858_VTS_20FPS,
 		.reg_list = {
 			.num_of_regs = ARRAY_SIZE(mode_4224x3136_regs),
 			.regs = mode_4224x3136_regs,
