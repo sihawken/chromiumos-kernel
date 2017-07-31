@@ -16,6 +16,24 @@
       "revId": "d0dce0fad287bee86df6732da78f3e53561a1f6d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b64da5c8_46161d55",
+        "filename": "drivers/media/platform/rk-isp10/cif_isp10_path_video.c",
+        "patchSetId": 40
+      },
+      "lineNbr": 1995,
+      "author": {
+        "id": 1232254
+      },
+      "writtenOn": "2017-07-31T01:31:17Z",
+      "side": 1,
+      "message": "ok, we can add this.",
+      "parentUuid": "8423a67c_3bfe9ab1",
+      "revId": "d0dce0fad287bee86df6732da78f3e53561a1f6d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
