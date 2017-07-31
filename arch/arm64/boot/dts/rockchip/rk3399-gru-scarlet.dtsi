@@ -80,6 +80,10 @@
 		gpio = <&gpio4 28 GPIO_ACTIVE_HIGH>;
 		vin-supply = <&ppvar_sys>;
 	};
+
+	/* EC turns on pp1800_s3_en */
+	pp1800_s3: pp1800 {
+	};
 };
 
 /* REGULATOR OVERRIDES (node deletions first) */
@@ -89,6 +93,8 @@
 /delete-node/ &pp1800_audio;
 /delete-node/ &pp1500_ap_io;
 /delete-node/ &pp3300_disp;
+/delete-node/ &pp1800_pcie;
+/delete-node/ &wlan_pd_n;
 
 &ppvar_bigcpu {
 	pwms = <&pwm3 0 3337 0>;
@@ -178,6 +184,9 @@
 
 &pcie0 {
 	ep-gpios = <&gpio0 3 GPIO_ACTIVE_HIGH>;
+
+	vpcie3v3-supply = <&pp3300_wifi_bt>;
+	vpcie1v8-supply = <&pp1800>;
 };
 
 &sdmmc {
@@ -234,8 +243,11 @@
 	gpios = <&gpio1 2 GPIO_ACTIVE_LOW>;
 };
 
-&wlan_pd_n {
+&pp3300_wifi_bt {
+	pinctrl-names = "default";
+	pinctrl-0 = <&wl_en>;
 	gpio = <&gpio0 4 GPIO_ACTIVE_HIGH>;
+	vin-supply = <&pp1800_s3>;
 };
 
 /* PINCTRL OVERRIDES */
@@ -292,6 +304,7 @@
 /delete-node/ &pp1500_en;
 /delete-node/ &pp3300_disp_en;
 /delete-node/ &pp3000_en;
+/delete-node/ &wlan_module_pd_l;
 
 &pinctrl {
 	pinctrl-0 = <
@@ -304,5 +317,9 @@
 
 	ppvarn_lcd_en: ppvarn-lcd-en {
 		rockchip,pins = <4 28 RK_FUNC_GPIO &pcfg_pull_none>;
+	};
+
+	wl_en: wl-en {
+		rockchip,pins = <0 4 RK_FUNC_GPIO &pcfg_pull_none>;
 	};
 };
