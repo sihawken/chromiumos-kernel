@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b4832495_359d9bf2",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1111002
+      },
+      "writtenOn": "2017-07-31T16:47:11Z",
+      "side": 1,
+      "message": "As discussed these changes need coreboot support so add a \nCQ-DEPEND:CL:465966,CL:465967",
+      "revId": "d756233816c720d353c0c857ca7493f4efdf2f59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
