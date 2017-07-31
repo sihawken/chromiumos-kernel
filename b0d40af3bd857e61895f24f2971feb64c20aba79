@@ -232,6 +232,30 @@
     },
     {
       "key": {
+        "uuid": "87f583f0_0aa4c0f1",
+        "filename": "drivers/media/platform/rk-isp10/cif_isp10_path.c",
+        "patchSetId": 41
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1232254
+      },
+      "writtenOn": "2017-07-31T02:18:33Z",
+      "side": 1,
+      "message": "i think the formats grouped in an array are more clearly than separated.",
+      "parentUuid": "1f7ed302_7c89a068",
+      "range": {
+        "startLine": 70,
+        "startChar": 0,
+        "endLine": 76,
+        "endChar": 23
+      },
+      "revId": "b0d40af3bd857e61895f24f2971feb64c20aba79",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "ecbb079b_3a7a5cc5",
         "filename": "drivers/media/platform/rk-isp10/cif_isp10_path.c",
         "patchSetId": 41
@@ -252,6 +276,30 @@
       "revId": "b0d40af3bd857e61895f24f2971feb64c20aba79",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "43b0bd31_edeed6bd",
+        "filename": "drivers/media/platform/rk-isp10/cif_isp10_path.c",
+        "patchSetId": 41
+      },
+      "lineNbr": 651,
+      "author": {
+        "id": 1232254
+      },
+      "writtenOn": "2017-07-31T02:18:33Z",
+      "side": 1,
+      "message": "use \u0027switch\u0027 can\u0027t reduce code lines here, so not necessary.",
+      "parentUuid": "ecbb079b_3a7a5cc5",
+      "range": {
+        "startLine": 646,
+        "startChar": 0,
+        "endLine": 651,
+        "endChar": 17
+      },
+      "revId": "b0d40af3bd857e61895f24f2971feb64c20aba79",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
