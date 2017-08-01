@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "7f96071c_b15c4f0b",
+        "filename": "drivers/media/platform/rk-isp10/cif_isp10.c",
+        "patchSetId": 18
+      },
+      "lineNbr": 438,
+      "author": {
+        "id": 1111429
+      },
+      "writtenOn": "2017-08-01T09:31:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "080f5438_ff1cd8eb",
+      "range": {
+        "startLine": 402,
+        "startChar": 0,
+        "endLine": 438,
+        "endChar": 1
+      },
+      "revId": "7d434349772bd25a6d3be7ebd69bcc81b9932edd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "54629987_0b7bdba0",
         "filename": "drivers/media/platform/rk-isp10/cif_isp10.c",
         "patchSetId": 18
@@ -45,6 +69,30 @@
       "revId": "7d434349772bd25a6d3be7ebd69bcc81b9932edd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b583f16e_1363e46b",
+        "filename": "drivers/media/platform/rk-isp10/cif_isp10.c",
+        "patchSetId": 18
+      },
+      "lineNbr": 1600,
+      "author": {
+        "id": 1111429
+      },
+      "writtenOn": "2017-08-01T09:31:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "54629987_0b7bdba0",
+      "range": {
+        "startLine": 1598,
+        "startChar": 0,
+        "endLine": 1600,
+        "endChar": 17
+      },
+      "revId": "7d434349772bd25a6d3be7ebd69bcc81b9932edd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -528,6 +576,30 @@
       "writtenOn": "2017-07-24T10:15:47Z",
       "side": 1,
       "message": "for the quantization, if i read the code right, we are only using CIF_ISP10_QUANTIZATION_DEFAULT now?",
+      "range": {
+        "startLine": 167,
+        "startChar": 0,
+        "endLine": 182,
+        "endChar": 2
+      },
+      "revId": "7d434349772bd25a6d3be7ebd69bcc81b9932edd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "02e9d300_0aaa393e",
+        "filename": "drivers/media/platform/rk-isp10/cif_isp10_common.h",
+        "patchSetId": 18
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 1111429
+      },
+      "writtenOn": "2017-08-01T09:31:41Z",
+      "side": 1,
+      "message": "Only CIF_ISP10_QUANTIZATION_DEFAULT is active. And hence use v4l2_quantization instead.\n\nDone",
+      "parentUuid": "71e40d6f_8fedb658",
       "range": {
         "startLine": 167,
         "startChar": 0,
