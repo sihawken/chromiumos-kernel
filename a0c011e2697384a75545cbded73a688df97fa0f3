@@ -16,6 +16,24 @@
       "revId": "a0c011e2697384a75545cbded73a688df97fa0f3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c687fb43_65ecbaec",
+        "filename": "drivers/media/platform/rockchip-isp1/path_video.c",
+        "patchSetId": 48
+      },
+      "lineNbr": 1353,
+      "author": {
+        "id": 1132822
+      },
+      "writtenOn": "2017-08-01T06:24:22Z",
+      "side": 1,
+      "message": "we don\u0027t need these log. should remove it.",
+      "parentUuid": "9de689c5_e5c06ea1",
+      "revId": "a0c011e2697384a75545cbded73a688df97fa0f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
