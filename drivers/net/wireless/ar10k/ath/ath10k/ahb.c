@@ -29,6 +29,8 @@ static const struct of_device_id ath10k_ahb_of_match[] = {
 	 * { .compatible = "qcom,ipq4019-wifi",
 	 *   .data = (void *)ATH10K_HW_QCA4019 },
 	 */
+	{ .compatible = "qcom,qca6174-wifi",
+	  .data = (void *)ATH10K_HW_QCA4019 },
 	{ }
 };
 
