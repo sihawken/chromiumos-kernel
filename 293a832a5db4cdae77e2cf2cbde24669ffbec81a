@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f488e192_598d6e77",
+        "filename": "drivers/net/wireless/ar10k/ath/ath10k/ahb.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 923,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2017-08-01T16:57:18Z",
+      "side": 1,
+      "message": "Upstream this was removed by:\n\n 280e762e9c72 ath10k: enable ipq4019 device probe in ahb module",
+      "range": {
+        "startLine": 923,
+        "startChar": 1,
+        "endLine": 923,
+        "endChar": 60
+      },
+      "revId": "293a832a5db4cdae77e2cf2cbde24669ffbec81a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
