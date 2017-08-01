@@ -2005,6 +2005,30 @@
     },
     {
       "key": {
+        "uuid": "d4f65d4d_b2477bec",
+        "filename": "drivers/media/platform/rk-isp10/cif_isp10.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 612,
+      "author": {
+        "id": 1232254
+      },
+      "writtenOn": "2017-08-01T08:29:44Z",
+      "side": 1,
+      "message": "retain this define now.",
+      "parentUuid": "8f449362_ceaf645f",
+      "range": {
+        "startLine": 612,
+        "startChar": 0,
+        "endLine": 612,
+        "endChar": 49
+      },
+      "revId": "390f451814fd76152ec55e07b017e3ee8e7507d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d9d14ece_98daac43",
         "filename": "drivers/media/platform/rk-isp10/cif_isp10.h",
         "patchSetId": 5
@@ -2064,6 +2088,30 @@
       "side": 1,
       "message": "when ISP are working in async mode, ISP registers should only be updated when sub module mi is idle",
       "parentUuid": "9361cac6_0ae0a416",
+      "range": {
+        "startLine": 614,
+        "startChar": 0,
+        "endLine": 616,
+        "endChar": 32
+      },
+      "revId": "390f451814fd76152ec55e07b017e3ee8e7507d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "12fdf3e4_6c5a1e11",
+        "filename": "drivers/media/platform/rk-isp10/cif_isp10.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 616,
+      "author": {
+        "id": 1232254
+      },
+      "writtenOn": "2017-08-01T08:29:44Z",
+      "side": 1,
+      "message": "retain now.",
+      "parentUuid": "29c4045e_98770af8",
       "range": {
         "startLine": 614,
         "startChar": 0,
