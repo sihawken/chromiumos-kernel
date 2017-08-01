@@ -5808,6 +5808,30 @@
     },
     {
       "key": {
+        "uuid": "252b78cc_eba49b19",
+        "filename": "drivers/media/platform/rk-isp10/cif_isp10_pltfrm.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 262,
+      "author": {
+        "id": 1132822
+      },
+      "writtenOn": "2017-08-01T01:32:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "03f9b5bb_06334208",
+      "range": {
+        "startLine": 261,
+        "startChar": 2,
+        "endLine": 262,
+        "endChar": 48
+      },
+      "revId": "390f451814fd76152ec55e07b017e3ee8e7507d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8e7b1ca2_73121966",
         "filename": "drivers/media/platform/rk-isp10/cif_isp10_pltfrm.c",
         "patchSetId": 5
@@ -5831,6 +5855,30 @@
     },
     {
       "key": {
+        "uuid": "2eafdf3d_008781f0",
+        "filename": "drivers/media/platform/rk-isp10/cif_isp10_pltfrm.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 271,
+      "author": {
+        "id": 1132822
+      },
+      "writtenOn": "2017-08-01T01:32:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8e7b1ca2_73121966",
+      "range": {
+        "startLine": 264,
+        "startChar": 18,
+        "endLine": 271,
+        "endChar": 3
+      },
+      "revId": "390f451814fd76152ec55e07b017e3ee8e7507d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0ef5b9d6_7573212f",
         "filename": "drivers/media/platform/rk-isp10/cif_isp10_pltfrm.c",
         "patchSetId": 5
@@ -5851,6 +5899,30 @@
       "revId": "390f451814fd76152ec55e07b017e3ee8e7507d0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "05b2f233_877d0287",
+        "filename": "drivers/media/platform/rk-isp10/cif_isp10_pltfrm.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 325,
+      "author": {
+        "id": 1132822
+      },
+      "writtenOn": "2017-08-01T01:32:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0ef5b9d6_7573212f",
+      "range": {
+        "startLine": 310,
+        "startChar": 0,
+        "endLine": 325,
+        "endChar": 42
+      },
+      "revId": "390f451814fd76152ec55e07b017e3ee8e7507d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
