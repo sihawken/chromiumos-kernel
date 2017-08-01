@@ -331,6 +331,30 @@
     },
     {
       "key": {
+        "uuid": "f108a37e_2da5cfa8",
+        "filename": "drivers/media/platform/rk-isp10/cif_isp10_dev.c",
+        "patchSetId": 28
+      },
+      "lineNbr": 566,
+      "author": {
+        "id": 1132822
+      },
+      "writtenOn": "2017-08-01T02:58:52Z",
+      "side": 1,
+      "message": "Done, merged to probe",
+      "parentUuid": "076ca4db_f57c4d58",
+      "range": {
+        "startLine": 561,
+        "startChar": 66,
+        "endLine": 566,
+        "endChar": 25
+      },
+      "revId": "a6f98ebe7d47e02e175b992fd112d807eaeee3cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "0628b056_27624c73",
         "filename": "drivers/media/platform/rk-isp10/cif_isp10_dev.c",
         "patchSetId": 28
@@ -483,6 +507,30 @@
       "writtenOn": "2017-07-26T04:25:36Z",
       "side": 1,
       "message": "who is this? any mail address?",
+      "range": {
+        "startLine": 822,
+        "startChar": 0,
+        "endLine": 822,
+        "endChar": 24
+      },
+      "revId": "a6f98ebe7d47e02e175b992fd112d807eaeee3cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5aa33148_79c7a29a",
+        "filename": "drivers/media/platform/rk-isp10/cif_isp10_dev.c",
+        "patchSetId": 28
+      },
+      "lineNbr": 822,
+      "author": {
+        "id": 1132822
+      },
+      "writtenOn": "2017-08-01T02:58:52Z",
+      "side": 1,
+      "message": "Done, removed",
+      "parentUuid": "3aca6e2c_bb421cf0",
       "range": {
         "startLine": 822,
         "startChar": 0,

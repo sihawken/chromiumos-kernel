@@ -436,6 +436,30 @@
       "revId": "a067dc66dca8b92003d2e8f45812c4b2e3b4201c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2dca1fa5_7f8e1fb3",
+        "filename": "drivers/media/platform/rk-isp10/cif_isp10_common.h",
+        "patchSetId": 39
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1132822
+      },
+      "writtenOn": "2017-08-01T02:58:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7e72408d_ae9cda40",
+      "range": {
+        "startLine": 38,
+        "startChar": 0,
+        "endLine": 41,
+        "endChar": 40
+      },
+      "revId": "a067dc66dca8b92003d2e8f45812c4b2e3b4201c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
