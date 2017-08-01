@@ -34,6 +34,23 @@
       "revId": "a0c011e2697384a75545cbded73a688df97fa0f3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c92d8287_19eb3a1f",
+        "filename": "drivers/media/platform/rockchip-isp1/path_video.c",
+        "patchSetId": 48
+      },
+      "lineNbr": 1965,
+      "author": {
+        "id": 1186555
+      },
+      "writtenOn": "2017-08-01T07:15:00Z",
+      "side": 1,
+      "message": "should support \"expbuf\"  to export dmabuf to userspace.",
+      "revId": "a0c011e2697384a75545cbded73a688df97fa0f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
