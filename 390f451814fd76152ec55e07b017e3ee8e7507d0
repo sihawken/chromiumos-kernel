@@ -143,6 +143,30 @@
     },
     {
       "key": {
+        "uuid": "18707b4c_57d8a797",
+        "filename": "drivers/media/platform/rk-isp10/cif_isp10.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1111429
+      },
+      "writtenOn": "2017-08-01T06:36:48Z",
+      "side": 1,
+      "message": "Done\n\nRemoved the whole struct cif_isp10_hw_error.",
+      "parentUuid": "bf2377fd_1b0bbc85",
+      "range": {
+        "startLine": 31,
+        "startChar": 1,
+        "endLine": 31,
+        "endChar": 13
+      },
+      "revId": "390f451814fd76152ec55e07b017e3ee8e7507d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9ddaac20_b1049bb6",
         "filename": "drivers/media/platform/rk-isp10/cif_isp10.c",
         "patchSetId": 5
@@ -968,6 +992,30 @@
     },
     {
       "key": {
+        "uuid": "cbd4cd4b_76836c9b",
+        "filename": "drivers/media/platform/rk-isp10/cif_isp10.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 1546,
+      "author": {
+        "id": 1111429
+      },
+      "writtenOn": "2017-08-01T06:36:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dbc68bf8_9a653b2a",
+      "range": {
+        "startLine": 1544,
+        "startChar": 2,
+        "endLine": 1546,
+        "endChar": 53
+      },
+      "revId": "390f451814fd76152ec55e07b017e3ee8e7507d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1575468f_223747b3",
         "filename": "drivers/media/platform/rk-isp10/cif_isp10.c",
         "patchSetId": 5
@@ -988,6 +1036,30 @@
       "revId": "390f451814fd76152ec55e07b017e3ee8e7507d0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fe01d13e_91935bf0",
+        "filename": "drivers/media/platform/rk-isp10/cif_isp10.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 1550,
+      "author": {
+        "id": 1111429
+      },
+      "writtenOn": "2017-08-01T06:36:48Z",
+      "side": 1,
+      "message": "Done\n\nRemoved the whole cif_isp10_sensor_mode_data_sync().",
+      "parentUuid": "1575468f_223747b3",
+      "range": {
+        "startLine": 1548,
+        "startChar": 2,
+        "endLine": 1550,
+        "endChar": 53
+      },
+      "revId": "390f451814fd76152ec55e07b017e3ee8e7507d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -1108,6 +1180,30 @@
     },
     {
       "key": {
+        "uuid": "5ec720cd_b01d6ff4",
+        "filename": "drivers/media/platform/rk-isp10/cif_isp10.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 1557,
+      "author": {
+        "id": 1111429
+      },
+      "writtenOn": "2017-08-01T06:36:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "29eb74b7_ccfbd152",
+      "range": {
+        "startLine": 1556,
+        "startChar": 2,
+        "endLine": 1557,
+        "endChar": 36
+      },
+      "revId": "390f451814fd76152ec55e07b017e3ee8e7507d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "67e08ecc_1f45b223",
         "filename": "drivers/media/platform/rk-isp10/cif_isp10.c",
         "patchSetId": 5
@@ -1131,6 +1227,30 @@
     },
     {
       "key": {
+        "uuid": "c5a3a77a_f1fa09a2",
+        "filename": "drivers/media/platform/rk-isp10/cif_isp10.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 1561,
+      "author": {
+        "id": 1111429
+      },
+      "writtenOn": "2017-08-01T06:36:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "67e08ecc_1f45b223",
+      "range": {
+        "startLine": 1560,
+        "startChar": 27,
+        "endLine": 1561,
+        "endChar": 16
+      },
+      "revId": "390f451814fd76152ec55e07b017e3ee8e7507d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "591ab823_0887650e",
         "filename": "drivers/media/platform/rk-isp10/cif_isp10.c",
         "patchSetId": 5
@@ -1151,6 +1271,30 @@
       "revId": "390f451814fd76152ec55e07b017e3ee8e7507d0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "db8108b9_7b159d51",
+        "filename": "drivers/media/platform/rk-isp10/cif_isp10.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 1564,
+      "author": {
+        "id": 1111429
+      },
+      "writtenOn": "2017-08-01T06:36:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "591ab823_0887650e",
+      "range": {
+        "startLine": 1562,
+        "startChar": 17,
+        "endLine": 1564,
+        "endChar": 21
+      },
+      "revId": "390f451814fd76152ec55e07b017e3ee8e7507d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -1412,6 +1556,30 @@
     },
     {
       "key": {
+        "uuid": "a69a8897_3f231e19",
+        "filename": "drivers/media/platform/rk-isp10/cif_isp10.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 2232,
+      "author": {
+        "id": 1111429
+      },
+      "writtenOn": "2017-08-01T06:36:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bd66763a_5e143ec7",
+      "range": {
+        "startLine": 2229,
+        "startChar": 29,
+        "endLine": 2232,
+        "endChar": 42
+      },
+      "revId": "390f451814fd76152ec55e07b017e3ee8e7507d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "fc3a0777_3159f656",
         "filename": "drivers/media/platform/rk-isp10/cif_isp10.c",
         "patchSetId": 5
@@ -1432,6 +1600,30 @@
       "revId": "390f451814fd76152ec55e07b017e3ee8e7507d0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "623d16a9_1298c908",
+        "filename": "drivers/media/platform/rk-isp10/cif_isp10.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 2239,
+      "author": {
+        "id": 1111429
+      },
+      "writtenOn": "2017-08-01T06:36:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fc3a0777_3159f656",
+      "range": {
+        "startLine": 2236,
+        "startChar": 18,
+        "endLine": 2239,
+        "endChar": 39
+      },
+      "revId": "390f451814fd76152ec55e07b017e3ee8e7507d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -1552,6 +1744,30 @@
     },
     {
       "key": {
+        "uuid": "196ca22f_1a05fc94",
+        "filename": "drivers/media/platform/rk-isp10/cif_isp10.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 2380,
+      "author": {
+        "id": 1111429
+      },
+      "writtenOn": "2017-08-01T06:36:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3eeb761b_acdcc08c",
+      "range": {
+        "startLine": 2380,
+        "startChar": 15,
+        "endLine": 2380,
+        "endChar": 25
+      },
+      "revId": "390f451814fd76152ec55e07b017e3ee8e7507d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d6c4608a_ddd06ca8",
         "filename": "drivers/media/platform/rk-isp10/cif_isp10.h",
         "patchSetId": 5
@@ -1596,6 +1812,30 @@
       "revId": "390f451814fd76152ec55e07b017e3ee8e7507d0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f2d63aa6_864eadff",
+        "filename": "drivers/media/platform/rk-isp10/cif_isp10.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 287,
+      "author": {
+        "id": 1111429
+      },
+      "writtenOn": "2017-08-01T06:36:48Z",
+      "side": 1,
+      "message": "Done\n\nRemoved these custom defined formats.",
+      "parentUuid": "254b66c0_7cf897dc",
+      "range": {
+        "startLine": 148,
+        "startChar": 0,
+        "endLine": 287,
+        "endChar": 2
+      },
+      "revId": "390f451814fd76152ec55e07b017e3ee8e7507d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
