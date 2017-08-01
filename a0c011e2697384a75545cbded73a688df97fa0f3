@@ -51,6 +51,282 @@
       "revId": "a0c011e2697384a75545cbded73a688df97fa0f3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a0da9e64_34df819e",
+        "filename": "drivers/media/platform/rockchip-isp1/rkisp1.c",
+        "patchSetId": 48
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1232254
+      },
+      "writtenOn": "2017-08-01T08:05:50Z",
+      "side": 1,
+      "message": "crop ability is part of the IS, and setting  CIF_ISP_IS_CTRL to 0 will disable the IS sub module. so the value of CIF_ISP_IS_CTRL should be set according to the crop requirement.",
+      "range": {
+        "startLine": 62,
+        "startChar": 0,
+        "endLine": 63,
+        "endChar": 38
+      },
+      "revId": "a0c011e2697384a75545cbded73a688df97fa0f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "75a4dfbe_7598531a",
+        "filename": "drivers/media/platform/rockchip-isp1/rkisp1.c",
+        "patchSetId": 48
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1232254
+      },
+      "writtenOn": "2017-08-01T08:05:50Z",
+      "side": 1,
+      "message": "i think \"yc_swap\" means the order \"yuv\" from parallel bus is UYVY or VYUY, and the normal(not) swapped order is YUYV or YVYU.",
+      "range": {
+        "startLine": 166,
+        "startChar": 0,
+        "endLine": 169,
+        "endChar": 58
+      },
+      "revId": "a0c011e2697384a75545cbded73a688df97fa0f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f4a6d26a_97015e99",
+        "filename": "drivers/media/platform/rockchip-isp1/rkisp1.c",
+        "patchSetId": 48
+      },
+      "lineNbr": 222,
+      "author": {
+        "id": 1232254
+      },
+      "writtenOn": "2017-08-01T08:05:50Z",
+      "side": 1,
+      "message": "i think we need another rect to represent ACQ_OUT window, and this rect could be set by user through subdev\u0027s s_fmt.",
+      "range": {
+        "startLine": 218,
+        "startChar": 0,
+        "endLine": 222,
+        "endChar": 56
+      },
+      "revId": "a0c011e2697384a75545cbded73a688df97fa0f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "eabb2a22_751c26fa",
+        "filename": "drivers/media/platform/rockchip-isp1/rkisp1.c",
+        "patchSetId": 48
+      },
+      "lineNbr": 233,
+      "author": {
+        "id": 1232254
+      },
+      "writtenOn": "2017-08-01T08:05:50Z",
+      "side": 1,
+      "message": "don\u0027t hard code here",
+      "range": {
+        "startLine": 233,
+        "startChar": 9,
+        "endLine": 233,
+        "endChar": 36
+      },
+      "revId": "a0c011e2697384a75545cbded73a688df97fa0f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "510e814b_76c71254",
+        "filename": "drivers/media/platform/rockchip-isp1/rkisp1.c",
+        "patchSetId": 48
+      },
+      "lineNbr": 349,
+      "author": {
+        "id": 1232254
+      },
+      "writtenOn": "2017-08-01T08:05:50Z",
+      "side": 1,
+      "message": "not proper to config mipi here. however path selection is related to mipi, but in ISP pipeline framework diagram, these are the two different sub module.",
+      "range": {
+        "startLine": 349,
+        "startChar": 0,
+        "endLine": 349,
+        "endChar": 32
+      },
+      "revId": "a0c011e2697384a75545cbded73a688df97fa0f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7318f8dd_dbc0979f",
+        "filename": "drivers/media/platform/rockchip-isp1/rkisp1.c",
+        "patchSetId": 48
+      },
+      "lineNbr": 513,
+      "author": {
+        "id": 1232254
+      },
+      "writtenOn": "2017-08-01T08:05:50Z",
+      "side": 1,
+      "message": "should add more types.",
+      "range": {
+        "startLine": 513,
+        "startChar": 0,
+        "endLine": 513,
+        "endChar": 3
+      },
+      "revId": "a0c011e2697384a75545cbded73a688df97fa0f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7c251c57_b0d2dfe2",
+        "filename": "drivers/media/platform/rockchip-isp1/rkisp1.c",
+        "patchSetId": 48
+      },
+      "lineNbr": 524,
+      "author": {
+        "id": 1232254
+      },
+      "writtenOn": "2017-08-01T08:05:50Z",
+      "side": 1,
+      "message": "MEDIA_BUS_FMT_YUYV8_1X16",
+      "range": {
+        "startLine": 524,
+        "startChar": 3,
+        "endLine": 524,
+        "endChar": 39
+      },
+      "revId": "a0c011e2697384a75545cbded73a688df97fa0f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "acab1175_12c4fca4",
+        "filename": "drivers/media/platform/rockchip-isp1/rkisp1.c",
+        "patchSetId": 48
+      },
+      "lineNbr": 533,
+      "author": {
+        "id": 1232254
+      },
+      "writtenOn": "2017-08-01T08:05:50Z",
+      "side": 1,
+      "message": "same as up.",
+      "range": {
+        "startLine": 533,
+        "startChar": 2,
+        "endLine": 533,
+        "endChar": 38
+      },
+      "revId": "a0c011e2697384a75545cbded73a688df97fa0f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0fa5d467_b9330e05",
+        "filename": "drivers/media/platform/rockchip-isp1/rkisp1.c",
+        "patchSetId": 48
+      },
+      "lineNbr": 541,
+      "author": {
+        "id": 1232254
+      },
+      "writtenOn": "2017-08-01T08:05:50Z",
+      "side": 1,
+      "message": "add more formats.",
+      "range": {
+        "startLine": 541,
+        "startChar": 0,
+        "endLine": 541,
+        "endChar": 4
+      },
+      "revId": "a0c011e2697384a75545cbded73a688df97fa0f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2b6bd033_b4ffe3a2",
+        "filename": "drivers/media/platform/rockchip-isp1/rkisp1.c",
+        "patchSetId": 48
+      },
+      "lineNbr": 656,
+      "author": {
+        "id": 1232254
+      },
+      "writtenOn": "2017-08-01T08:05:50Z",
+      "side": 1,
+      "message": "size of source pad should be not bigger than sink pad.",
+      "range": {
+        "startLine": 654,
+        "startChar": 0,
+        "endLine": 656,
+        "endChar": 39
+      },
+      "revId": "a0c011e2697384a75545cbded73a688df97fa0f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "68919229_a807d016",
+        "filename": "drivers/media/platform/rockchip-isp1/rkisp1.c",
+        "patchSetId": 48
+      },
+      "lineNbr": 695,
+      "author": {
+        "id": 1232254
+      },
+      "writtenOn": "2017-08-01T08:05:50Z",
+      "side": 1,
+      "message": "i think there will exist four sizes: input resolution, input crop window, output crop window, output resolution.",
+      "range": {
+        "startLine": 687,
+        "startChar": 0,
+        "endLine": 695,
+        "endChar": 41
+      },
+      "revId": "a0c011e2697384a75545cbded73a688df97fa0f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d73f71c8_e391f989",
+        "filename": "drivers/media/platform/rockchip-isp1/rkisp1.c",
+        "patchSetId": 48
+      },
+      "lineNbr": 760,
+      "author": {
+        "id": 1232254
+      },
+      "writtenOn": "2017-08-01T08:05:50Z",
+      "side": 1,
+      "message": "right, should implement both.",
+      "range": {
+        "startLine": 760,
+        "startChar": 1,
+        "endLine": 760,
+        "endChar": 65
+      },
+      "revId": "a0c011e2697384a75545cbded73a688df97fa0f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
