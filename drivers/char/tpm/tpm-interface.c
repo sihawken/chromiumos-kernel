@@ -443,6 +443,7 @@ static ssize_t transmit_cmd(struct tpm_chip *chip, struct tpm_cmd_t *cmd,
 			    int len, const char *desc)
 {
 	int err;
+	int cc = be32_to_cpu(cmd->header.in.ordinal);
 
 	tpm_resume_if_needed(chip);
 
@@ -452,7 +453,11 @@ static ssize_t transmit_cmd(struct tpm_chip *chip, struct tpm_cmd_t *cmd,
 	else if (len < TPM_HEADER_SIZE)
 		return -EFAULT;
 
-	err = be32_to_cpu(cmd->header.out.return_code);
+	// DBGDBG: return FAILEDSELFTEST except for Startup and GetCapability.
+	if (cc != 0x99 && cc != 0x65)
+		err = 28;
+	else
+		err = be32_to_cpu(cmd->header.out.return_code);
 	if (err != 0 && desc)
 		dev_err(chip->dev, "A TPM error (%d) occurred %s\n", err, desc);
 
