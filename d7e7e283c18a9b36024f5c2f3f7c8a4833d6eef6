@@ -143,6 +143,30 @@
     },
     {
       "key": {
+        "uuid": "e0a0a3ba_c2bb906a",
+        "filename": "drivers/media/platform/rockchip-isp1/dev.c",
+        "patchSetId": 49
+      },
+      "lineNbr": 587,
+      "author": {
+        "id": 1114236
+      },
+      "writtenOn": "2017-08-02T01:14:19Z",
+      "side": 1,
+      "message": "no, according to how we init this clks, IS_ERR means the last one, also see the enable path",
+      "parentUuid": "9219174e_793a268f",
+      "range": {
+        "startLine": 586,
+        "startChar": 18,
+        "endLine": 587,
+        "endChar": 12
+      },
+      "revId": "d7e7e283c18a9b36024f5c2f3f7c8a4833d6eef6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "9ce48ce7_0317531d",
         "filename": "drivers/media/platform/rockchip-isp1/dev.c",
         "patchSetId": 49
