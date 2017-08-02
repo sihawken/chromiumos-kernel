@@ -71,6 +71,448 @@
     },
     {
       "key": {
+        "uuid": "0db36b76_a60cd456",
+        "filename": "drivers/media/platform/rockchip-isp1/mipiphy.c",
+        "patchSetId": 54
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-08-02T11:20:22Z",
+      "side": 1,
+      "message": "No need for this.",
+      "range": {
+        "startLine": 79,
+        "startChar": 0,
+        "endLine": 79,
+        "endChar": 14
+      },
+      "revId": "eb73bede866f3914a6a30983db4f6fc5b5f909a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "49ae3552_0b67541d",
+        "filename": "drivers/media/platform/rockchip-isp1/mipiphy.c",
+        "patchSetId": 54
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-08-02T11:20:22Z",
+      "side": 1,
+      "message": "No need for this.",
+      "range": {
+        "startLine": 118,
+        "startChar": 0,
+        "endLine": 118,
+        "endChar": 21
+      },
+      "revId": "eb73bede866f3914a6a30983db4f6fc5b5f909a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3a41e030_c768973d",
+        "filename": "drivers/media/platform/rockchip-isp1/mipiphy.c",
+        "patchSetId": 54
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-08-02T11:20:22Z",
+      "side": 1,
+      "message": "No need for this.",
+      "range": {
+        "startLine": 149,
+        "startChar": 0,
+        "endLine": 149,
+        "endChar": 21
+      },
+      "revId": "eb73bede866f3914a6a30983db4f6fc5b5f909a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1b5f95b7_ce63107a",
+        "filename": "drivers/media/platform/rockchip-isp1/mipiphy.c",
+        "patchSetId": 54
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-08-02T11:20:22Z",
+      "side": 1,
+      "message": "The code below assumes this is sorted. Please add a comment in case someone changes this array.",
+      "revId": "eb73bede866f3914a6a30983db4f6fc5b5f909a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cb1108c3_90b4ecf0",
+        "filename": "drivers/media/platform/rockchip-isp1/mipiphy.c",
+        "patchSetId": 54
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-08-02T11:20:22Z",
+      "side": 1,
+      "message": "Please make this a static inline function for the benefit of compiler type checking.",
+      "revId": "eb73bede866f3914a6a30983db4f6fc5b5f909a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "38caa1a9_b3525d9c",
+        "filename": "drivers/media/platform/rockchip-isp1/mipiphy.c",
+        "patchSetId": 54
+      },
+      "lineNbr": 210,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-08-02T11:20:22Z",
+      "side": 1,
+      "message": "Instead of passing a pointer to particular element, could we just pass the index? i.e.\n\nwrite_reg(priv /*for regmap and grf_regs*/, GRF_DPHY_RX0_TESTCLK, 1);\n\nThis would make the write_reg() wrapper much more useful.",
+      "range": {
+        "startLine": 210,
+        "startChar": 16,
+        "endLine": 210,
+        "endChar": 47
+      },
+      "revId": "eb73bede866f3914a6a30983db4f6fc5b5f909a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e45ea1ae_4500ee16",
+        "filename": "drivers/media/platform/rockchip-isp1/mipiphy.c",
+        "patchSetId": 54
+      },
+      "lineNbr": 236,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-08-02T11:20:22Z",
+      "side": 1,
+      "message": "I think you can also have separate functions for stream stop and start.",
+      "range": {
+        "startLine": 229,
+        "startChar": 0,
+        "endLine": 236,
+        "endChar": 0
+      },
+      "revId": "eb73bede866f3914a6a30983db4f6fc5b5f909a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "30f17b78_876a2765",
+        "filename": "drivers/media/platform/rockchip-isp1/mipiphy.c",
+        "patchSetId": 54
+      },
+      "lineNbr": 246,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-08-02T11:20:22Z",
+      "side": 1,
+      "message": "This doesn\u0027t seem to be used in case of 3288. I guess we can move this under the if on the bottom of the function?",
+      "range": {
+        "startLine": 240,
+        "startChar": 0,
+        "endLine": 246,
+        "endChar": 2
+      },
+      "revId": "eb73bede866f3914a6a30983db4f6fc5b5f909a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2c98c082_647901f0",
+        "filename": "drivers/media/platform/rockchip-isp1/mipiphy.c",
+        "patchSetId": 54
+      },
+      "lineNbr": 288,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-08-02T11:20:22Z",
+      "side": 1,
+      "message": "The number of lanes is a physical property of the board, so should be described in your DT. You should already have the graph there using the DT graph bindings. Please see http://elixir.free-electrons.com/linux/v4.13-rc3/source/drivers/media/platform/exynos4-is/mipi-csis.c#L717 and DT bindings documentation for that driver for details.",
+      "range": {
+        "startLine": 288,
+        "startChar": 0,
+        "endLine": 288,
+        "endChar": 60
+      },
+      "revId": "eb73bede866f3914a6a30983db4f6fc5b5f909a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "01808be6_799cb860",
+        "filename": "drivers/media/platform/rockchip-isp1/mipiphy.c",
+        "patchSetId": 54
+      },
+      "lineNbr": 289,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-08-02T11:20:22Z",
+      "side": 1,
+      "message": "I\u0027m not exactly sure what this is. Is it MIPI bus link rate, sensor pixel rate? Generally the sensor reports both link rate in Hz and pixel rate in pixels per second as read only controls.",
+      "range": {
+        "startLine": 289,
+        "startChar": 0,
+        "endLine": 289,
+        "endChar": 67
+      },
+      "revId": "eb73bede866f3914a6a30983db4f6fc5b5f909a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "86a074b0_4847aa75",
+        "filename": "drivers/media/platform/rockchip-isp1/mipiphy.c",
+        "patchSetId": 54
+      },
+      "lineNbr": 331,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-08-02T11:20:22Z",
+      "side": 1,
+      "message": "Can you split this into separate functions? One for power on and one for power off?",
+      "range": {
+        "startLine": 291,
+        "startChar": 0,
+        "endLine": 331,
+        "endChar": 2
+      },
+      "revId": "eb73bede866f3914a6a30983db4f6fc5b5f909a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "94420826_1f19f2f0",
+        "filename": "drivers/media/platform/rockchip-isp1/mipiphy.c",
+        "patchSetId": 54
+      },
+      "lineNbr": 347,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-08-02T11:20:22Z",
+      "side": 1,
+      "message": "It should be possible to make all these const.",
+      "range": {
+        "startLine": 335,
+        "startChar": 0,
+        "endLine": 347,
+        "endChar": 2
+      },
+      "revId": "eb73bede866f3914a6a30983db4f6fc5b5f909a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "829ab680_48e8396f",
+        "filename": "drivers/media/platform/rockchip-isp1/mipiphy.c",
+        "patchSetId": 54
+      },
+      "lineNbr": 367,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-08-02T11:20:22Z",
+      "side": 1,
+      "message": "No need for this log.",
+      "range": {
+        "startLine": 367,
+        "startChar": 0,
+        "endLine": 367,
+        "endChar": 40
+      },
+      "revId": "eb73bede866f3914a6a30983db4f6fc5b5f909a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d73acac8_e203dae6",
+        "filename": "drivers/media/platform/rockchip-isp1/mipiphy.c",
+        "patchSetId": 54
+      },
+      "lineNbr": 372,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-08-02T11:20:22Z",
+      "side": 1,
+      "message": "CodingStyle: Single-line if bodies shouldn\u0027t have braces.",
+      "range": {
+        "startLine": 370,
+        "startChar": 0,
+        "endLine": 372,
+        "endChar": 2
+      },
+      "revId": "eb73bede866f3914a6a30983db4f6fc5b5f909a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ee4720f3_690fd5f8",
+        "filename": "drivers/media/platform/rockchip-isp1/mipiphy.c",
+        "patchSetId": 54
+      },
+      "lineNbr": 379,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-08-02T11:20:22Z",
+      "side": 1,
+      "message": "Removing const from types is bad.\n\nActually, isn\u0027t all you need to store in priv just of_id-\u003edata?",
+      "range": {
+        "startLine": 379,
+        "startChar": 15,
+        "endLine": 379,
+        "endChar": 38
+      },
+      "revId": "eb73bede866f3914a6a30983db4f6fc5b5f909a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "49e0ae0b_e7d328e9",
+        "filename": "drivers/media/platform/rockchip-isp1/mipiphy.c",
+        "patchSetId": 54
+      },
+      "lineNbr": 388,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-08-02T11:20:22Z",
+      "side": 1,
+      "message": "It\u0027s not very elegant to use compatible for matching all throughout the driver. of_id-\u003edata already points to some driver-specific data that should describe variant-specific differences. Please just add an array of clock names and number of clocks to the struct pointed to of_id-\u003edata and you can just operate on them in a loop everywhere in the driver.",
+      "range": {
+        "startLine": 388,
+        "startChar": 5,
+        "endLine": 388,
+        "endChar": 63
+      },
+      "revId": "eb73bede866f3914a6a30983db4f6fc5b5f909a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bd5bfd6a_38ace11f",
+        "filename": "drivers/media/platform/rockchip-isp1/mipiphy.c",
+        "patchSetId": 54
+      },
+      "lineNbr": 408,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-08-02T11:20:22Z",
+      "side": 1,
+      "message": "of_id-\u003edata is void * already, so there should be no need for casting.",
+      "range": {
+        "startLine": 408,
+        "startChar": 18,
+        "endLine": 408,
+        "endChar": 42
+      },
+      "revId": "eb73bede866f3914a6a30983db4f6fc5b5f909a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ed0cf12d_48df714c",
+        "filename": "drivers/media/platform/rockchip-isp1/mipiphy.c",
+        "patchSetId": 54
+      },
+      "lineNbr": 419,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-08-02T11:20:22Z",
+      "side": 1,
+      "message": "nit: No need for this blank line.",
+      "revId": "eb73bede866f3914a6a30983db4f6fc5b5f909a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6b2df271_986cebf8",
+        "filename": "drivers/media/platform/rockchip-isp1/mipiphy.c",
+        "patchSetId": 54
+      },
+      "lineNbr": 423,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-08-02T11:20:22Z",
+      "side": 1,
+      "message": "All the internal driver state should be already prepared before calling media_entity_init() as it makes it possible for your ops to be called from outside asynchronously.",
+      "range": {
+        "startLine": 423,
+        "startChar": 0,
+        "endLine": 423,
+        "endChar": 41
+      },
+      "revId": "eb73bede866f3914a6a30983db4f6fc5b5f909a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "53e12c3b_0c2a8f8c",
+        "filename": "drivers/media/platform/rockchip-isp1/mipiphy.c",
+        "patchSetId": 54
+      },
+      "lineNbr": 425,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-08-02T11:20:22Z",
+      "side": 1,
+      "message": "No need for this message.",
+      "range": {
+        "startLine": 425,
+        "startChar": 0,
+        "endLine": 425,
+        "endChar": 35
+      },
+      "revId": "eb73bede866f3914a6a30983db4f6fc5b5f909a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "fde6af3f_48e988bb",
         "filename": "drivers/media/platform/rockchip-isp1/path_video.c",
         "patchSetId": 54
