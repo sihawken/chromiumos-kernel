@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "778ac84c_afc44425",
+        "filename": "drivers/media/platform/rockchip-isp1/Makefile",
+        "patchSetId": 54
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1114236
+      },
+      "writtenOn": "2017-08-02T08:54:01Z",
+      "side": 1,
+      "message": "align",
+      "range": {
+        "startLine": 4,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 13
+      },
+      "revId": "eb73bede866f3914a6a30983db4f6fc5b5f909a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fde6af3f_48e988bb",
+        "filename": "drivers/media/platform/rockchip-isp1/path_video.c",
+        "patchSetId": 54
+      },
+      "lineNbr": 223,
+      "author": {
+        "id": 1114236
+      },
+      "writtenOn": "2017-08-02T08:54:01Z",
+      "side": 1,
+      "message": "should it be something like rkisp1(also all the other cif_isp* in this driver)?",
+      "range": {
+        "startLine": 223,
+        "startChar": 11,
+        "endLine": 223,
+        "endChar": 20
+      },
+      "revId": "eb73bede866f3914a6a30983db4f6fc5b5f909a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
