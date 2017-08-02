@@ -4652,6 +4652,30 @@
     },
     {
       "key": {
+        "uuid": "e9cf5528_1c2239cc",
+        "filename": "drivers/media/platform/rk-isp10/cif_isp10_path_video.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 1610,
+      "author": {
+        "id": 1232254
+      },
+      "writtenOn": "2017-08-02T01:20:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "227c1f62_9416b8d6",
+      "range": {
+        "startLine": 1609,
+        "startChar": 24,
+        "endLine": 1610,
+        "endChar": 70
+      },
+      "revId": "390f451814fd76152ec55e07b017e3ee8e7507d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "53c8e373_b1831e89",
         "filename": "drivers/media/platform/rk-isp10/cif_isp10_path_video.c",
         "patchSetId": 5
@@ -4696,6 +4720,30 @@
       "revId": "390f451814fd76152ec55e07b017e3ee8e7507d0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fcd15b4c_ac14619d",
+        "filename": "drivers/media/platform/rk-isp10/cif_isp10_path_video.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 1725,
+      "author": {
+        "id": 1232254
+      },
+      "writtenOn": "2017-08-02T01:20:29Z",
+      "side": 1,
+      "message": "assign this lock to video node instead",
+      "parentUuid": "83042217_9b362bb7",
+      "range": {
+        "startLine": 1724,
+        "startChar": 11,
+        "endLine": 1725,
+        "endChar": 0
+      },
+      "revId": "390f451814fd76152ec55e07b017e3ee8e7507d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
