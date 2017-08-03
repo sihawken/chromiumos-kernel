@@ -2059,6 +2059,30 @@
     },
     {
       "key": {
+        "uuid": "a2bc127e_da50bf43",
+        "filename": "drivers/media/platform/rockchip-isp1/path_video.c",
+        "patchSetId": 54
+      },
+      "lineNbr": 429,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-08-03T12:50:38Z",
+      "side": 1,
+      "message": "Thanks. Let me comment on the topology in email, since the text looks distorted in my browser, but in the notification email it is okay.",
+      "parentUuid": "65c9fb59_263c8fc1",
+      "range": {
+        "startLine": 429,
+        "startChar": 0,
+        "endLine": 429,
+        "endChar": 58
+      },
+      "revId": "eb73bede866f3914a6a30983db4f6fc5b5f909a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "af310517_00adbc46",
         "filename": "drivers/media/platform/rockchip-isp1/path_video.c",
         "patchSetId": 54
