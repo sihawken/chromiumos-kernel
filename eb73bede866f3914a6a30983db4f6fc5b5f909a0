@@ -72,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "46149ab5_9378ceea",
+        "filename": "drivers/media/platform/rockchip-isp1/common.h",
+        "patchSetId": 54
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1232254
+      },
+      "writtenOn": "2017-08-03T09:30:55Z",
+      "side": 1,
+      "message": "path subdev(path.c) has not cif_fmt_info struct, only has bus code info, maybe these two macros should be moved to path.c or path.h",
+      "parentUuid": "1e7f8008_adf8237c",
+      "range": {
+        "startLine": 24,
+        "startChar": 0,
+        "endLine": 33,
+        "endChar": 0
+      },
+      "revId": "eb73bede866f3914a6a30983db4f6fc5b5f909a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "5faecd05_288d4fd3",
         "filename": "drivers/media/platform/rockchip-isp1/common.h",
         "patchSetId": 54
@@ -198,6 +222,30 @@
       "writtenOn": "2017-08-03T07:16:03Z",
       "side": 1,
       "message": "Subsampling I guess?",
+      "range": {
+        "startLine": 125,
+        "startChar": 0,
+        "endLine": 126,
+        "endChar": 38
+      },
+      "revId": "eb73bede866f3914a6a30983db4f6fc5b5f909a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8e6c77a6_87c90690",
+        "filename": "drivers/media/platform/rockchip-isp1/common.h",
+        "patchSetId": 54
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1232254
+      },
+      "writtenOn": "2017-08-03T09:30:55Z",
+      "side": 1,
+      "message": "yeah",
+      "parentUuid": "0aa26945_13449bcf",
       "range": {
         "startLine": 125,
         "startChar": 0,
@@ -3034,6 +3082,30 @@
     },
     {
       "key": {
+        "uuid": "386b78b1_eb9c7fbe",
+        "filename": "include/media/rkisp1-ioctl.h",
+        "patchSetId": 54
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1232254
+      },
+      "writtenOn": "2017-08-03T09:30:55Z",
+      "side": 1,
+      "message": "used for configuring isp sub modules by 3A algorithm.",
+      "parentUuid": "4e0bb283_d02e6853",
+      "range": {
+        "startLine": 20,
+        "startChar": 0,
+        "endLine": 103,
+        "endChar": 71
+      },
+      "revId": "eb73bede866f3914a6a30983db4f6fc5b5f909a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "08851e1a_ab974fc1",
         "filename": "include/media/rkisp1-ioctl.h",
         "patchSetId": 54
@@ -3045,6 +3117,30 @@
       "writtenOn": "2017-08-03T07:16:03Z",
       "side": 1,
       "message": "I guess this should be in an uapi header, as controls are exposed to userspace.\n\nAnother question is whether we really want to use controls for this. The way we went for Intel ISP driver was having a separate metadata vb2 queue that would accept all necessary parameters in vb2 buffers (with defined structures for contents).",
+      "range": {
+        "startLine": 105,
+        "startChar": 0,
+        "endLine": 121,
+        "endChar": 59
+      },
+      "revId": "eb73bede866f3914a6a30983db4f6fc5b5f909a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "de86422c_c5257a11",
+        "filename": "include/media/rkisp1-ioctl.h",
+        "patchSetId": 54
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1232254
+      },
+      "writtenOn": "2017-08-03T09:30:55Z",
+      "side": 1,
+      "message": "Does metadata here mean capture parameters(set from user space) ? if using vb2 queue to set parameters, another queue different from image frame queue should be used, even one more metadata(parameters) video node should be added. could we use one ioctl to group all of these, just like hist_ioctl in drivers/media/platform/omap3isp ?",
+      "parentUuid": "08851e1a_ab974fc1",
       "range": {
         "startLine": 105,
         "startChar": 0,
