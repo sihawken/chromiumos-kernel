@@ -2033,6 +2033,30 @@
     },
     {
       "key": {
+        "uuid": "1a271743_2838ecbd",
+        "filename": "drivers/media/platform/rockchip-isp1/path_video.c",
+        "patchSetId": 54
+      },
+      "lineNbr": 478,
+      "author": {
+        "id": 1232254
+      },
+      "writtenOn": "2017-08-03T11:57:34Z",
+      "side": 1,
+      "message": "this refers to omap3isp driver too. i think media_entity_pipeline_start just checks the linked subdev\u0027s format except the video node\u0027s. This is to check the compatible between video node\u0027s output format and it\u0027s linked subdev\u0027s pad output format.",
+      "parentUuid": "fd23f4f1_b10cb7c9",
+      "range": {
+        "startLine": 476,
+        "startChar": 0,
+        "endLine": 478,
+        "endChar": 42
+      },
+      "revId": "eb73bede866f3914a6a30983db4f6fc5b5f909a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "b9bb559f_03153de0",
         "filename": "drivers/media/platform/rockchip-isp1/path_video.c",
         "patchSetId": 54
