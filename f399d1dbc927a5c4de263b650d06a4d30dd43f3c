@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "480d2c35_299089ad",
+        "filename": "drivers/media/platform/rockchip-isp1/isp.c",
+        "patchSetId": 55
+      },
+      "lineNbr": 338,
+      "author": {
+        "id": 1114236
+      },
+      "writtenOn": "2017-08-03T09:46:21Z",
+      "side": 1,
+      "message": "it would be better to have separate functions for get/put (see cifisp_module_enabled/cifisp_enable_module)",
+      "range": {
+        "startLine": 333,
+        "startChar": 0,
+        "endLine": 338,
+        "endChar": 2
+      },
+      "revId": "f399d1dbc927a5c4de263b650d06a4d30dd43f3c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
