@@ -2991,6 +2991,30 @@
     },
     {
       "key": {
+        "uuid": "474ec590_e9105f3d",
+        "filename": "drivers/media/platform/rockchip-isp1/regs.h",
+        "patchSetId": 54
+      },
+      "lineNbr": 285,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-08-03T10:58:37Z",
+      "side": 1,
+      "message": "I\u0027d argue that (0 \u003c\u003c 0), (1 \u003c\u003c 0), (2 \u003c\u003c 0) is actually better, because it makes it clearly visible that it\u0027s a longer bitfield starting at bit 0.\n\nAnyway, please make sure to read my comments above. I explained which one should be used when.",
+      "parentUuid": "f60ba54b_6ad906c1",
+      "range": {
+        "startLine": 282,
+        "startChar": 20,
+        "endLine": 285,
+        "endChar": 50
+      },
+      "revId": "eb73bede866f3914a6a30983db4f6fc5b5f909a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "468d9a33_5f5f4bc9",
         "filename": "drivers/media/platform/rockchip-isp1/regs.h",
         "patchSetId": 54
@@ -3002,6 +3026,30 @@
       "writtenOn": "2017-08-03T10:06:01Z",
       "side": 1,
       "message": "isn\u0027t it BIT(3)?",
+      "range": {
+        "startLine": 288,
+        "startChar": 42,
+        "endLine": 288,
+        "endChar": 50
+      },
+      "revId": "eb73bede866f3914a6a30983db4f6fc5b5f909a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "08479226_d8a93196",
+        "filename": "drivers/media/platform/rockchip-isp1/regs.h",
+        "patchSetId": 54
+      },
+      "lineNbr": 288,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-08-03T10:58:37Z",
+      "side": 1,
+      "message": "I\u0027d say CIF_DUAL_CROP_SP_MODE_BYPASS should be (0 \u003c\u003c 2), CIF_DUAL_CROP_SP_MODE_YUV (1 \u003c\u003c 2) and then CIF_DUAL_CROP_SP_MODE_RAW as is.",
+      "parentUuid": "468d9a33_5f5f4bc9",
       "range": {
         "startLine": 288,
         "startChar": 42,
