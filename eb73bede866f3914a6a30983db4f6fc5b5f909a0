@@ -3228,6 +3228,30 @@
     },
     {
       "key": {
+        "uuid": "a8eae24c_2a5d51bf",
+        "filename": "drivers/media/platform/rockchip-isp1/regs.h",
+        "patchSetId": 54
+      },
+      "lineNbr": 335,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-08-03T11:28:23Z",
+      "side": 1,
+      "message": "and 0 with (0 \u003c\u003c 0).\n\nTo clarify one more time:\n - BIT(x) should be used if register bit field size is 1-bit,\n - (N \u003c\u003c M) should be used if register bit field size is more than 1-bit,\n - (X) should be used if the value is not supposed to go to a register bit field directly, i.e. used as an argument for other macro or just some computation.",
+      "parentUuid": "b5ea1344_5aeca09e",
+      "range": {
+        "startLine": 331,
+        "startChar": 0,
+        "endLine": 335,
+        "endChar": 44
+      },
+      "revId": "eb73bede866f3914a6a30983db4f6fc5b5f909a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "b67b38be_5daf3c90",
         "filename": "drivers/media/platform/rockchip-isp1/regs.h",
         "patchSetId": 54
