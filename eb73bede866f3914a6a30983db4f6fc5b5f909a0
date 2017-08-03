@@ -2279,6 +2279,30 @@
     },
     {
       "key": {
+        "uuid": "2caccc3c_30a8b5e6",
+        "filename": "drivers/media/platform/rockchip-isp1/path_video.c",
+        "patchSetId": 54
+      },
+      "lineNbr": 950,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-08-03T11:21:09Z",
+      "side": 1,
+      "message": "Yeah, those upstream ISP drivers shouldn\u0027t be fully trusted as a good example, sorry for that. Anyway, I\u0027m here to help, so we can make a good driver together.",
+      "parentUuid": "d6e3a120_07ba1685",
+      "range": {
+        "startLine": 921,
+        "startChar": 0,
+        "endLine": 950,
+        "endChar": 2
+      },
+      "revId": "eb73bede866f3914a6a30983db4f6fc5b5f909a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "3cba176d_92cecf51",
         "filename": "drivers/media/platform/rockchip-isp1/path_video.c",
         "patchSetId": 54
