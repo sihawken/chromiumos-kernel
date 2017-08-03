@@ -2830,6 +2830,29 @@
     },
     {
       "key": {
+        "uuid": "d7e821a6_cd770119",
+        "filename": "drivers/media/platform/rockchip-isp1/regs.h",
+        "patchSetId": 54
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 1114236
+      },
+      "writtenOn": "2017-08-03T10:06:01Z",
+      "side": 1,
+      "message": "use \"(1 \u003c\u003c 22)\" instead(so does the others)",
+      "range": {
+        "startLine": 154,
+        "startChar": 43,
+        "endLine": 154,
+        "endChar": 50
+      },
+      "revId": "eb73bede866f3914a6a30983db4f6fc5b5f909a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "fca7bee7_fab43549",
         "filename": "drivers/media/platform/rockchip-isp1/regs.h",
         "patchSetId": 54
@@ -2945,6 +2968,98 @@
     },
     {
       "key": {
+        "uuid": "f60ba54b_6ad906c1",
+        "filename": "drivers/media/platform/rockchip-isp1/regs.h",
+        "patchSetId": 54
+      },
+      "lineNbr": 285,
+      "author": {
+        "id": 1114236
+      },
+      "writtenOn": "2017-08-03T10:06:01Z",
+      "side": 1,
+      "message": "0 1 2?",
+      "range": {
+        "startLine": 282,
+        "startChar": 20,
+        "endLine": 285,
+        "endChar": 50
+      },
+      "revId": "eb73bede866f3914a6a30983db4f6fc5b5f909a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "468d9a33_5f5f4bc9",
+        "filename": "drivers/media/platform/rockchip-isp1/regs.h",
+        "patchSetId": 54
+      },
+      "lineNbr": 288,
+      "author": {
+        "id": 1114236
+      },
+      "writtenOn": "2017-08-03T10:06:01Z",
+      "side": 1,
+      "message": "isn\u0027t it BIT(3)?",
+      "range": {
+        "startLine": 288,
+        "startChar": 42,
+        "endLine": 288,
+        "endChar": 50
+      },
+      "revId": "eb73bede866f3914a6a30983db4f6fc5b5f909a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5b68c329_f3cf3b29",
+        "filename": "drivers/media/platform/rockchip-isp1/regs.h",
+        "patchSetId": 54
+      },
+      "lineNbr": 296,
+      "author": {
+        "id": 1114236
+      },
+      "writtenOn": "2017-08-03T10:06:01Z",
+      "side": 1,
+      "message": "why not use 1 \u003c\u003c 1 as the other CIF_IMG_EFF_CTRL_MODE_*? (so does the others)",
+      "range": {
+        "startLine": 296,
+        "startChar": 42,
+        "endLine": 296,
+        "endChar": 48
+      },
+      "revId": "eb73bede866f3914a6a30983db4f6fc5b5f909a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3e6d9dbf_4acd7e49",
+        "filename": "drivers/media/platform/rockchip-isp1/regs.h",
+        "patchSetId": 54
+      },
+      "lineNbr": 335,
+      "author": {
+        "id": 1114236
+      },
+      "writtenOn": "2017-08-03T10:06:01Z",
+      "side": 1,
+      "message": "just 43 2 1 0 directly? (remove \"\u003c\u003c 0\" and BIT), and so does the others.",
+      "range": {
+        "startLine": 331,
+        "startChar": 0,
+        "endLine": 335,
+        "endChar": 44
+      },
+      "revId": "eb73bede866f3914a6a30983db4f6fc5b5f909a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "b67b38be_5daf3c90",
         "filename": "drivers/media/platform/rockchip-isp1/regs.h",
         "patchSetId": 54
@@ -2984,6 +3099,52 @@
         "startChar": 0,
         "endLine": 410,
         "endChar": 49
+      },
+      "revId": "eb73bede866f3914a6a30983db4f6fc5b5f909a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a7f18670_8f607130",
+        "filename": "drivers/media/platform/rockchip-isp1/regs.h",
+        "patchSetId": 54
+      },
+      "lineNbr": 494,
+      "author": {
+        "id": 1114236
+      },
+      "writtenOn": "2017-08-03T10:06:01Z",
+      "side": 1,
+      "message": "remove extra \u0027(\u0027 \u0026 \u0027)\u0027, and so does the others",
+      "range": {
+        "startLine": 494,
+        "startChar": 36,
+        "endLine": 494,
+        "endChar": 66
+      },
+      "revId": "eb73bede866f3914a6a30983db4f6fc5b5f909a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2c30053c_9eabdec8",
+        "filename": "drivers/media/platform/rockchip-isp1/regs.h",
+        "patchSetId": 54
+      },
+      "lineNbr": 690,
+      "author": {
+        "id": 1114236
+      },
+      "writtenOn": "2017-08-03T10:06:01Z",
+      "side": 1,
+      "message": "one line is enough",
+      "range": {
+        "startLine": 689,
+        "startChar": 0,
+        "endLine": 690,
+        "endChar": 34
       },
       "revId": "eb73bede866f3914a6a30983db4f6fc5b5f909a0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
