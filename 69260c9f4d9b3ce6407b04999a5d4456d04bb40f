@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "291e31c6_1e08ef0f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 50
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-08-03T06:02:49Z",
+      "side": 1,
+      "message": "Is the MMU the same type as VPU, VDEC and VOP have? If so, it should be really straightforward to bind it to the ISP.",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 33
+      },
+      "revId": "69260c9f4d9b3ce6407b04999a5d4456d04bb40f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
