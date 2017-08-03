@@ -2255,6 +2255,30 @@
     },
     {
       "key": {
+        "uuid": "d6e3a120_07ba1685",
+        "filename": "drivers/media/platform/rockchip-isp1/path_video.c",
+        "patchSetId": 54
+      },
+      "lineNbr": 950,
+      "author": {
+        "id": 1232254
+      },
+      "writtenOn": "2017-08-03T11:02:24Z",
+      "side": 1,
+      "message": "sorry, this implementation refers to isp_video_streamon in drivers/media/platform/omap3isp/ispvideo.c, i think that is \nnot good example,we\u0027ll move these to cif_isp10_v4l2_vb2_start_streaming.",
+      "parentUuid": "073fdae6_9e58c824",
+      "range": {
+        "startLine": 921,
+        "startChar": 0,
+        "endLine": 950,
+        "endChar": 2
+      },
+      "revId": "eb73bede866f3914a6a30983db4f6fc5b5f909a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "3cba176d_92cecf51",
         "filename": "drivers/media/platform/rockchip-isp1/path_video.c",
         "patchSetId": 54
