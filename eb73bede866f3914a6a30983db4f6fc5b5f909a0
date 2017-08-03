@@ -2035,6 +2035,30 @@
     },
     {
       "key": {
+        "uuid": "65c9fb59_263c8fc1",
+        "filename": "drivers/media/platform/rockchip-isp1/path_video.c",
+        "patchSetId": 54
+      },
+      "lineNbr": 429,
+      "author": {
+        "id": 1232254
+      },
+      "writtenOn": "2017-08-03T12:32:05Z",
+      "side": 1,
+      "message": "Device topology\n- entity 1: cif-isp10-subdev-isp (3 pads, 4 links)\n            type V4L2 subdev subtype Unknown flags 0\n            device node name /dev/v4l-subdev0\n        pad0: Sink\n                \u003c- \"rockchip-mipiphy\":0 [ENABLED,IMMUTABLE]\n        pad1: Source\n                -\u003e \"cif_isp10_subdev_sp\":0 [ENABLED,IMMUTABLE]\n                -\u003e \"cif_isp10_subdev_mp\":0 [ENABLED,IMMUTABLE]\n        pad2: Source\n                -\u003e \"rkisp10_ispdev\":0 [ENABLED,IMMUTABLE]\n\n- entity 2: cif_isp10_subdev_mp (2 pads, 2 links)\n            type V4L2 subdev subtype Unknown flags 0\n            device node name /dev/v4l-subdev1\n        pad0: Sink\n                [fmt:YUYV8_1X16/800x600\n                 crop.bounds:(0,0)/800x600\n                 crop:(0,0)/800x600\n                 compose.bounds:(0,0)/800x600\n                 compose:(0,0)/800x600]\n                \u003c- \"cif-isp10-subdev-isp\":1 [ENABLED,IMMUTABLE]\n        pad1: Source\n                [fmt:YUYV8_2X8/800x600]\n                -\u003e \"rkisp10_mainpath\":0 [ENABLED,IMMUTABLE]\n\n- entity 3: rkisp10_mainpath (1 pad, 1 link)\n            type Node subtype V4L flags 0\n            device node name /dev/video3\n        pad0: Sink\n                \u003c- \"cif_isp10_subdev_mp\":1 [ENABLED,IMMUTABLE]\n\n- entity 4: cif_isp10_subdev_sp (2 pads, 2 links)\n            type V4L2 subdev subtype Unknown flags 0\n            device node name /dev/v4l-subdev2\n        pad0: Sink\n                [fmt:YUYV8_1X16/800x600\n                 crop.bounds:(0,0)/800x600\n                 crop:(0,0)/800x600\n                 compose.bounds:(0,0)/800x600\n                 compose:(0,0)/800x600]\n                \u003c- \"cif-isp10-subdev-isp\":1 [ENABLED,IMMUTABLE]\n        pad1: Source\n                [fmt:YUYV8_2X8/800x600]\n                -\u003e \"rkisp10_selfpath\":0 [ENABLED,IMMUTABLE]\n\n- entity 5: rkisp10_selfpath (1 pad, 1 link)\n            type Node subtype V4L flags 0\n            device node name /dev/video4\n        pad0: Sink\n                \u003c- \"cif_isp10_subdev_sp\":1 [ENABLED,IMMUTABLE]\n\n- entity 6: rkisp10_ispdev (1 pad, 1 link)\n            type Node subtype V4L flags 0\n            device node name /dev/video5\n        pad0: Unknown\n                \u003c- \"cif-isp10-subdev-isp\":2 [ENABLED,IMMUTABLE]\n\n- entity 7: rockchip-mipiphy (2 pads, 2 links)\n            type V4L2 subdev subtype Unknown flags 0\n        pad0: Source\n                -\u003e \"cif-isp10-subdev-isp\":0 [ENABLED,IMMUTABLE]\n        pad1: Sink\n                \u003c- \"ov5695 7-0036\":0 [ENABLED,IMMUTABLE]\n\n- entity 8: ov5695 7-0036 (1 pad, 1 link)\n            type V4L2 subdev subtype Sensor flags 0\n        pad0: Source\n                -\u003e \"rockchip-mipiphy\":1 [ENABLED,IMMUTABLE]",
+      "parentUuid": "33f9f736_e47f1f5b",
+      "range": {
+        "startLine": 429,
+        "startChar": 0,
+        "endLine": 429,
+        "endChar": 58
+      },
+      "revId": "eb73bede866f3914a6a30983db4f6fc5b5f909a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "af310517_00adbc46",
         "filename": "drivers/media/platform/rockchip-isp1/path_video.c",
         "patchSetId": 54
