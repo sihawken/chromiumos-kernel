@@ -1182,6 +1182,213 @@
     },
     {
       "key": {
+        "uuid": "1ac2b46a_3183542d",
+        "filename": "drivers/media/platform/rockchip-isp1/path_video.c",
+        "patchSetId": 54
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-08-03T09:18:14Z",
+      "side": 1,
+      "message": "Huh?",
+      "range": {
+        "startLine": 26,
+        "startChar": 0,
+        "endLine": 41,
+        "endChar": 2
+      },
+      "revId": "eb73bede866f3914a6a30983db4f6fc5b5f909a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6f271945_68dbaebb",
+        "filename": "drivers/media/platform/rockchip-isp1/path_video.c",
+        "patchSetId": 54
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-08-03T09:18:14Z",
+      "side": 1,
+      "message": "What\u0027s the meaning of cplanes? It seems to be one less than the number of color planes in the array below. Wouldn\u0027t it be less confusing to do the same as other drivers and keep the number of all color planes?",
+      "range": {
+        "startLine": 74,
+        "startChar": 0,
+        "endLine": 74,
+        "endChar": 18
+      },
+      "revId": "eb73bede866f3914a6a30983db4f6fc5b5f909a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d2db06bd_2611a9d6",
+        "filename": "drivers/media/platform/rockchip-isp1/path_video.c",
+        "patchSetId": 54
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-08-03T09:18:14Z",
+      "side": 1,
+      "message": "Something strange is going on with indentation and line wrapping here.",
+      "range": {
+        "startLine": 117,
+        "startChar": 0,
+        "endLine": 121,
+        "endChar": 31
+      },
+      "revId": "eb73bede866f3914a6a30983db4f6fc5b5f909a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c508e08f_9fc9b22a",
+        "filename": "drivers/media/platform/rockchip-isp1/path_video.c",
+        "patchSetId": 54
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-08-03T09:18:14Z",
+      "side": 1,
+      "message": "Either make this int, or \"index\" unsigned, to avoid further casting.",
+      "range": {
+        "startLine": 123,
+        "startChar": 1,
+        "endLine": 123,
+        "endChar": 13
+      },
+      "revId": "eb73bede866f3914a6a30983db4f6fc5b5f909a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0d131dec_45a2d3a9",
+        "filename": "drivers/media/platform/rockchip-isp1/path_video.c",
+        "patchSetId": 54
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-08-03T09:18:14Z",
+      "side": 1,
+      "message": "I think we should return NULL by default if index\u0027th format is not found.",
+      "range": {
+        "startLine": 124,
+        "startChar": 43,
+        "endLine": 124,
+        "endChar": 73
+      },
+      "revId": "eb73bede866f3914a6a30983db4f6fc5b5f909a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "73d8e3b7_66e2635e",
+        "filename": "drivers/media/platform/rockchip-isp1/path_video.c",
+        "patchSetId": 54
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-08-03T09:18:14Z",
+      "side": 1,
+      "message": "Is this even possible?",
+      "range": {
+        "startLine": 126,
+        "startChar": 0,
+        "endLine": 127,
+        "endChar": 14
+      },
+      "revId": "eb73bede866f3914a6a30983db4f6fc5b5f909a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3189d098_e8424e83",
+        "filename": "drivers/media/platform/rockchip-isp1/path_video.c",
+        "patchSetId": 54
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-08-03T09:18:14Z",
+      "side": 1,
+      "message": "Given the loop below, we don\u0027t need this check. We can just return NULL if we don\u0027t find index\u0027th format in the array anymore. (And it can be further simplified if we have separate arrays for each stream.)",
+      "range": {
+        "startLine": 129,
+        "startChar": 0,
+        "endLine": 131,
+        "endChar": 14
+      },
+      "revId": "eb73bede866f3914a6a30983db4f6fc5b5f909a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fea72809_fcedc983",
+        "filename": "drivers/media/platform/rockchip-isp1/path_video.c",
+        "patchSetId": 54
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-08-03T09:18:14Z",
+      "side": 1,
+      "message": "Can\u0027t we just have separate arrays for both?",
+      "range": {
+        "startLine": 136,
+        "startChar": 0,
+        "endLine": 147,
+        "endChar": 4
+      },
+      "revId": "eb73bede866f3914a6a30983db4f6fc5b5f909a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "be0887f3_91b1e773",
+        "filename": "drivers/media/platform/rockchip-isp1/path_video.c",
+        "patchSetId": 54
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-08-03T09:18:14Z",
+      "side": 1,
+      "message": "Maybe to_rkisp1_buffer()?",
+      "range": {
+        "startLine": 159,
+        "startChar": 29,
+        "endLine": 159,
+        "endChar": 35
+      },
+      "revId": "eb73bede866f3914a6a30983db4f6fc5b5f909a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "fde6af3f_48e988bb",
         "filename": "drivers/media/platform/rockchip-isp1/path_video.c",
         "patchSetId": 54
@@ -1226,6 +1433,776 @@
       "revId": "eb73bede866f3914a6a30983db4f6fc5b5f909a0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1547b334_c84b487a",
+        "filename": "drivers/media/platform/rockchip-isp1/path_video.c",
+        "patchSetId": 54
+      },
+      "lineNbr": 228,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-08-03T09:18:14Z",
+      "side": 1,
+      "message": "Wouldn\u0027t it make more sense to just point to the format descriptor instead of copying it?",
+      "range": {
+        "startLine": 228,
+        "startChar": 21,
+        "endLine": 228,
+        "endChar": 29
+      },
+      "revId": "eb73bede866f3914a6a30983db4f6fc5b5f909a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "67b4c7fc_c896daca",
+        "filename": "drivers/media/platform/rockchip-isp1/path_video.c",
+        "patchSetId": 54
+      },
+      "lineNbr": 233,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-08-03T09:18:14Z",
+      "side": 1,
+      "message": "It\u0027s disputable whether the message should be printed here. The format might be just set up beforehand by the userspace, but it can disable RAW data output on MP before starting the streaming. I\u0027d suggest printing this when the userspace tries to start streaming in such invalid setup.",
+      "range": {
+        "startLine": 230,
+        "startChar": 0,
+        "endLine": 233,
+        "endChar": 55
+      },
+      "revId": "eb73bede866f3914a6a30983db4f6fc5b5f909a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3d10094a_7bc59fb0",
+        "filename": "drivers/media/platform/rockchip-isp1/path_video.c",
+        "patchSetId": 54
+      },
+      "lineNbr": 235,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-08-03T09:18:14Z",
+      "side": 1,
+      "message": "I guess having separate format arrays for SP and MP, as I suggested above, would solve this?",
+      "range": {
+        "startLine": 235,
+        "startChar": 0,
+        "endLine": 235,
+        "endChar": 71
+      },
+      "revId": "eb73bede866f3914a6a30983db4f6fc5b5f909a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7bbba9ca_07054090",
+        "filename": "drivers/media/platform/rockchip-isp1/path_video.c",
+        "patchSetId": 54
+      },
+      "lineNbr": 247,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-08-03T09:18:14Z",
+      "side": 1,
+      "message": "This is incorrect behavior.\n\nAccording to the spec, \"When the application calls the VIDIOC_S_FMT ioctl with a pointer to a struct v4l2_format structure the driver checks and adjusts the parameters against hardware abilities. Drivers should not return an error code unless the type field is invalid, this is a mechanism to fathom device capabilities and to approach parameters acceptable for both the application and driver. \". So if invalid values are given to VIDIOC_S_FMT by userspace, the driver should replace them with whatever it finds suitable (e.g. some default format).\n\nPlease see https://linuxtv.org/downloads/v4l-dvb-apis/uapi/v4l/vidioc-g-fmt.html for more details.",
+      "range": {
+        "startLine": 236,
+        "startChar": 0,
+        "endLine": 247,
+        "endChar": 2
+      },
+      "revId": "eb73bede866f3914a6a30983db4f6fc5b5f909a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "71d3afcc_c121eba7",
+        "filename": "drivers/media/platform/rockchip-isp1/path_video.c",
+        "patchSetId": 54
+      },
+      "lineNbr": 250,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-08-03T09:18:14Z",
+      "side": 1,
+      "message": "Shouldn\u0027t this be based on bytes per line requested by userspace in v4l2_plane_pix_format struct?",
+      "range": {
+        "startLine": 250,
+        "startChar": 0,
+        "endLine": 250,
+        "endChar": 60
+      },
+      "revId": "eb73bede866f3914a6a30983db4f6fc5b5f909a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d1c6e3ca_5b7eb139",
+        "filename": "drivers/media/platform/rockchip-isp1/path_video.c",
+        "patchSetId": 54
+      },
+      "lineNbr": 252,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-08-03T09:18:14Z",
+      "side": 1,
+      "message": "There should be no need to call S_FMT to enter ready state. In other words, the driver must be initialized with some reasonable defaults, which allow the userspace to just start streaming with default parameters.",
+      "range": {
+        "startLine": 252,
+        "startChar": 0,
+        "endLine": 252,
+        "endChar": 52
+      },
+      "revId": "eb73bede866f3914a6a30983db4f6fc5b5f909a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ce567a82_284d0805",
+        "filename": "drivers/media/platform/rockchip-isp1/path_video.c",
+        "patchSetId": 54
+      },
+      "lineNbr": 265,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-08-03T09:18:14Z",
+      "side": 1,
+      "message": "It looks like both functions can be unified if separate format arrays are used for both streams. Hint: Instead of taking stream_id as an argument, you could just pass respective rkisp1_stream struct pointer, which the function is asked to update.",
+      "range": {
+        "startLine": 262,
+        "startChar": 0,
+        "endLine": 265,
+        "endChar": 43
+      },
+      "revId": "eb73bede866f3914a6a30983db4f6fc5b5f909a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9a2025f5_b70a5e4a",
+        "filename": "drivers/media/platform/rockchip-isp1/path_video.c",
+        "patchSetId": 54
+      },
+      "lineNbr": 269,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-08-03T09:18:14Z",
+      "side": 1,
+      "message": "This shouldn\u0027t happen.",
+      "range": {
+        "startLine": 266,
+        "startChar": 0,
+        "endLine": 269,
+        "endChar": 17
+      },
+      "revId": "eb73bede866f3914a6a30983db4f6fc5b5f909a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "15a1630b_d286c0f8",
+        "filename": "drivers/media/platform/rockchip-isp1/path_video.c",
+        "patchSetId": 54
+      },
+      "lineNbr": 286,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-08-03T09:18:14Z",
+      "side": 1,
+      "message": "This never seems to be called with both bits set at the same time. This function can either be separated into 1 function for each stream or actually completely removed, as all it does is updating 1 register.",
+      "range": {
+        "startLine": 280,
+        "startChar": 0,
+        "endLine": 286,
+        "endChar": 2
+      },
+      "revId": "eb73bede866f3914a6a30983db4f6fc5b5f909a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "75962217_6102662c",
+        "filename": "drivers/media/platform/rockchip-isp1/path_video.c",
+        "patchSetId": 54
+      },
+      "lineNbr": 297,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-08-03T09:18:14Z",
+      "side": 1,
+      "message": "The only reason you need this local variable is because the structure of your driver data is not very well designed and you end up with very-\u003elong.hierarchy.of.fields.for.no.reason. ;)\n\nI think you can simplify a lot of code in this driver if you rethink the layout of driver data. I will suggest something later, when I finish reading through the whole driver to get better understanding how things are used.",
+      "range": {
+        "startLine": 297,
+        "startChar": 1,
+        "endLine": 297,
+        "endChar": 56
+      },
+      "revId": "eb73bede866f3914a6a30983db4f6fc5b5f909a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a18ffbe8_7f5afad8",
+        "filename": "drivers/media/platform/rockchip-isp1/path_video.c",
+        "patchSetId": 54
+      },
+      "lineNbr": 308,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-08-03T09:18:14Z",
+      "side": 1,
+      "message": "v4l2_dbg?",
+      "range": {
+        "startLine": 308,
+        "startChar": 1,
+        "endLine": 308,
+        "endChar": 10
+      },
+      "revId": "eb73bede866f3914a6a30983db4f6fc5b5f909a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "835a2712_08b17d92",
+        "filename": "drivers/media/platform/rockchip-isp1/path_video.c",
+        "patchSetId": 54
+      },
+      "lineNbr": 322,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-08-03T09:18:14Z",
+      "side": 1,
+      "message": "I believe you can include writeformat in cif_fmt_info struct and significantly simplify the logic here.",
+      "range": {
+        "startLine": 322,
+        "startChar": 3,
+        "endLine": 322,
+        "endChar": 45
+      },
+      "revId": "eb73bede866f3914a6a30983db4f6fc5b5f909a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "77ab5378_897e7e7e",
+        "filename": "drivers/media/platform/rockchip-isp1/path_video.c",
+        "patchSetId": 54
+      },
+      "lineNbr": 358,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-08-03T09:18:14Z",
+      "side": 1,
+      "message": "Typically one would calculate all the parameters in S_FMT and only program registers when the hardware is being started.\n\nAlso it should be possible to just calculate all the parameters in a generic way, without the need for the series of ifs. (Possibly some additions to cif_fmt_info struct might be needed to do so. See how other drivers deal with different formats.)",
+      "range": {
+        "startLine": 315,
+        "startChar": 0,
+        "endLine": 358,
+        "endChar": 0
+      },
+      "revId": "eb73bede866f3914a6a30983db4f6fc5b5f909a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b0b0131d_c563eeb4",
+        "filename": "drivers/media/platform/rockchip-isp1/path_video.c",
+        "patchSetId": 54
+      },
+      "lineNbr": 373,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-08-03T09:18:14Z",
+      "side": 1,
+      "message": "Can\u0027t you just use swap_cb_cr directly?",
+      "range": {
+        "startLine": 373,
+        "startChar": 2,
+        "endLine": 373,
+        "endChar": 19
+      },
+      "revId": "eb73bede866f3914a6a30983db4f6fc5b5f909a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f353a4a6_beb20dbd",
+        "filename": "drivers/media/platform/rockchip-isp1/path_video.c",
+        "patchSetId": 54
+      },
+      "lineNbr": 387,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-08-03T09:18:14Z",
+      "side": 1,
+      "message": "v4l2_dbg?",
+      "range": {
+        "startLine": 387,
+        "startChar": 1,
+        "endLine": 387,
+        "endChar": 10
+      },
+      "revId": "eb73bede866f3914a6a30983db4f6fc5b5f909a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3324b668_5009fe75",
+        "filename": "drivers/media/platform/rockchip-isp1/path_video.c",
+        "patchSetId": 54
+      },
+      "lineNbr": 399,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-08-03T09:18:14Z",
+      "side": 1,
+      "message": "This function seems to only return 0. Should it be made void?",
+      "revId": "eb73bede866f3914a6a30983db4f6fc5b5f909a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "208bfe5f_20ddd4d1",
+        "filename": "drivers/media/platform/rockchip-isp1/path_video.c",
+        "patchSetId": 54
+      },
+      "lineNbr": 403,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-08-03T09:18:14Z",
+      "side": 1,
+      "message": "Please don\u0027t separate type from name.",
+      "range": {
+        "startLine": 402,
+        "startChar": 51,
+        "endLine": 403,
+        "endChar": 15
+      },
+      "revId": "eb73bede866f3914a6a30983db4f6fc5b5f909a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "daa0ba6b_89ac6959",
+        "filename": "drivers/media/platform/rockchip-isp1/path_video.c",
+        "patchSetId": 54
+      },
+      "lineNbr": 425,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-08-03T09:18:14Z",
+      "side": 1,
+      "message": "Wouldn\u0027t it make more sense to just embed the whole struct v4l2_mbus_framefmt within struct cif_frm_fmt?",
+      "range": {
+        "startLine": 424,
+        "startChar": 0,
+        "endLine": 425,
+        "endChar": 30
+      },
+      "revId": "eb73bede866f3914a6a30983db4f6fc5b5f909a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "77ec7c6b_7440944b",
+        "filename": "drivers/media/platform/rockchip-isp1/path_video.c",
+        "patchSetId": 54
+      },
+      "lineNbr": 429,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-08-03T09:18:14Z",
+      "side": 1,
+      "message": "Does the hardware support same input and output formats? Shouldn\u0027t you rather have a separate array for input formats?",
+      "range": {
+        "startLine": 429,
+        "startChar": 0,
+        "endLine": 429,
+        "endChar": 58
+      },
+      "revId": "eb73bede866f3914a6a30983db4f6fc5b5f909a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "af310517_00adbc46",
+        "filename": "drivers/media/platform/rockchip-isp1/path_video.c",
+        "patchSetId": 54
+      },
+      "lineNbr": 434,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-08-03T09:18:14Z",
+      "side": 1,
+      "message": "Shouldn\u0027t this just return error instead of printing a warning and pretending it succeeded?",
+      "range": {
+        "startLine": 433,
+        "startChar": 0,
+        "endLine": 434,
+        "endChar": 11
+      },
+      "revId": "eb73bede866f3914a6a30983db4f6fc5b5f909a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fd23f4f1_b10cb7c9",
+        "filename": "drivers/media/platform/rockchip-isp1/path_video.c",
+        "patchSetId": 54
+      },
+      "lineNbr": 478,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-08-03T09:18:14Z",
+      "side": 1,
+      "message": "Why this requirement? Isn\u0027t output completely independent from input? AFAIR there is color conversion and scaling happening in the pipeline, so it should be allowed to have different parameters on input and output.",
+      "range": {
+        "startLine": 476,
+        "startChar": 0,
+        "endLine": 478,
+        "endChar": 42
+      },
+      "revId": "eb73bede866f3914a6a30983db4f6fc5b5f909a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b9bb559f_03153de0",
+        "filename": "drivers/media/platform/rockchip-isp1/path_video.c",
+        "patchSetId": 54
+      },
+      "lineNbr": 572,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-08-03T09:18:14Z",
+      "side": 1,
+      "message": "This code is almost identical to the one in rkisp1_config_mi_mp(). And it also can be greatly simplified by handling all formats in a generic way.\n\nHint: You already have much of these data calculated inside v4l2_pix_fmt_mp struct, i.e. number of planes, bytesperline and size for each plane. Typically the drivers iterate for 0 to num_planes and do further calculations for each plane if necessary, based on data already provided in standard structs.",
+      "range": {
+        "startLine": 525,
+        "startChar": 0,
+        "endLine": 572,
+        "endChar": 3
+      },
+      "revId": "eb73bede866f3914a6a30983db4f6fc5b5f909a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6efa5c17_485c0135",
+        "filename": "drivers/media/platform/rockchip-isp1/path_video.c",
+        "patchSetId": 54
+      },
+      "lineNbr": 662,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-08-03T09:18:14Z",
+      "side": 1,
+      "message": "v4l2_dbg?",
+      "revId": "eb73bede866f3914a6a30983db4f6fc5b5f909a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "926218c0_bd282e27",
+        "filename": "drivers/media/platform/rockchip-isp1/path_video.c",
+        "patchSetId": 54
+      },
+      "lineNbr": 697,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-08-03T09:18:14Z",
+      "side": 1,
+      "message": "This suggests the function should be separated.",
+      "range": {
+        "startLine": 692,
+        "startChar": 0,
+        "endLine": 697,
+        "endChar": 21
+      },
+      "revId": "eb73bede866f3914a6a30983db4f6fc5b5f909a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2b2f60e8_3e341d10",
+        "filename": "drivers/media/platform/rockchip-isp1/path_video.c",
+        "patchSetId": 54
+      },
+      "lineNbr": 717,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-08-03T09:18:14Z",
+      "side": 1,
+      "message": "I don\u0027t see this function called with both bools set to false. Should it be split into two functions?\n\nAlso, is there really a need to stop both MIs at the same time or they can be safely stopped one at a time? If it\u0027s fine, then it\u0027s even better to have this function separated.",
+      "range": {
+        "startLine": 702,
+        "startChar": 0,
+        "endLine": 717,
+        "endChar": 42
+      },
+      "revId": "eb73bede866f3914a6a30983db4f6fc5b5f909a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "62f142ab_d0508237",
+        "filename": "drivers/media/platform/rockchip-isp1/path_video.c",
+        "patchSetId": 54
+      },
+      "lineNbr": 739,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-08-03T09:18:14Z",
+      "side": 1,
+      "message": "Huh? On multiprocessor systems local_irq_save() doesn\u0027t really give you any useful guarantee. What was the intention here?",
+      "range": {
+        "startLine": 737,
+        "startChar": 0,
+        "endLine": 739,
+        "endChar": 27
+      },
+      "revId": "eb73bede866f3914a6a30983db4f6fc5b5f909a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0a82c824_904f9c4c",
+        "filename": "drivers/media/platform/rockchip-isp1/path_video.c",
+        "patchSetId": 54
+      },
+      "lineNbr": 746,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-08-03T09:18:14Z",
+      "side": 1,
+      "message": "Generally anything that is expected to change hardware state shouldn\u0027t be interruptible, unless we can restore hardware state without blocking in case we get interrupted (but it doesn\u0027t seem to be the case here).",
+      "range": {
+        "startLine": 746,
+        "startChar": 7,
+        "endLine": 746,
+        "endChar": 39
+      },
+      "revId": "eb73bede866f3914a6a30983db4f6fc5b5f909a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cdeab9d5_2f946205",
+        "filename": "drivers/media/platform/rockchip-isp1/path_video.c",
+        "patchSetId": 54
+      },
+      "lineNbr": 749,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-08-03T09:18:14Z",
+      "side": 1,
+      "message": "msecs_to_jiffies(1000)",
+      "range": {
+        "startLine": 749,
+        "startChar": 3,
+        "endLine": 749,
+        "endChar": 9
+      },
+      "revId": "eb73bede866f3914a6a30983db4f6fc5b5f909a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0ac36e25_b9f9e0fb",
+        "filename": "drivers/media/platform/rockchip-isp1/path_video.c",
+        "patchSetId": 54
+      },
+      "lineNbr": 756,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-08-03T09:18:14Z",
+      "side": 1,
+      "message": "Why in the wait_event above we are waiting for dev-\u003estrm_vdevs.sp_vdev.state to change, but here we\u0027re checking a completely different field?",
+      "range": {
+        "startLine": 756,
+        "startChar": 5,
+        "endLine": 756,
+        "endChar": 42
+      },
+      "revId": "eb73bede866f3914a6a30983db4f6fc5b5f909a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9255c736_64e588e3",
+        "filename": "drivers/media/platform/rockchip-isp1/path_video.c",
+        "patchSetId": 54
+      },
+      "lineNbr": 758,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-08-03T09:18:14Z",
+      "side": 1,
+      "message": "If we happily return here if the device isn\u0027t stopped, vb2 might free the buffers, while the hardware might be still accessing them, which is a nice recipe for a complete disaster (i.e. corrupted system memory). Is there a way to reset the hardware in case of such failure?",
+      "range": {
+        "startLine": 758,
+        "startChar": 0,
+        "endLine": 758,
+        "endChar": 49
+      },
+      "revId": "eb73bede866f3914a6a30983db4f6fc5b5f909a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e9282d4f_f78461a0",
+        "filename": "drivers/media/platform/rockchip-isp1/path_video.c",
+        "patchSetId": 54
+      },
+      "lineNbr": 794,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-08-03T09:18:14Z",
+      "side": 1,
+      "message": "You should be able to merge this together with rkisp1_stream_stop_sp(), as both functions seem to do almost exactly the same thing.\n\nHint: You can pass respective rkisp1_stream struct pointer to the function instead of hardcoding dev-\u003estrm_vdevs.mp_vdev/sp_vdev.",
+      "range": {
+        "startLine": 763,
+        "startChar": 0,
+        "endLine": 794,
+        "endChar": 0
+      },
+      "revId": "eb73bede866f3914a6a30983db4f6fc5b5f909a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "00de80fe_985a9241",
+        "filename": "drivers/media/platform/rockchip-isp1/path_video.c",
+        "patchSetId": 54
+      },
+      "lineNbr": 866,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-08-03T09:18:14Z",
+      "side": 1,
+      "message": "Looks like this function can be split into two, one for each stream. Similarly for rkisp1_streamoff() below too.",
+      "range": {
+        "startLine": 795,
+        "startChar": 0,
+        "endLine": 866,
+        "endChar": 1
+      },
+      "revId": "eb73bede866f3914a6a30983db4f6fc5b5f909a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "073fdae6_9e58c824",
+        "filename": "drivers/media/platform/rockchip-isp1/path_video.c",
+        "patchSetId": 54
+      },
+      "lineNbr": 950,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-08-03T09:18:14Z",
+      "side": 1,
+      "message": "I already mentioned this in my review long time ago: If you use vb2, for ioctls which call into vb2 helpers, things should be done within your vb2 ops, not directly in the ioctls. Please fix this. (As an additional benefit, it will give you a lot of error checking done by vb2 core code, such as avoiding duplicate streamon calls.)",
+      "range": {
+        "startLine": 921,
+        "startChar": 0,
+        "endLine": 950,
+        "endChar": 2
+      },
+      "revId": "eb73bede866f3914a6a30983db4f6fc5b5f909a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3cba176d_92cecf51",
+        "filename": "drivers/media/platform/rockchip-isp1/path_video.c",
+        "patchSetId": 54
+      },
+      "lineNbr": 981,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-08-03T09:18:14Z",
+      "side": 1,
+      "message": "Ditto.",
+      "range": {
+        "startLine": 974,
+        "startChar": 0,
+        "endLine": 981,
+        "endChar": 48
+      },
+      "revId": "eb73bede866f3914a6a30983db4f6fc5b5f909a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     },
     {
       "key": {
