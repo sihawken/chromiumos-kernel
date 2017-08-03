@@ -25,6 +25,213 @@
     },
     {
       "key": {
+        "uuid": "1e7f8008_adf8237c",
+        "filename": "drivers/media/platform/rockchip-isp1/common.h",
+        "patchSetId": 54
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-08-03T07:16:03Z",
+      "side": 1,
+      "message": "Given that we already have arrays of cif_fmt_info structs, I don\u0027t see a point of these macros, as we can just read this from cif_fmt_info::fmt_type.",
+      "range": {
+        "startLine": 24,
+        "startChar": 0,
+        "endLine": 33,
+        "endChar": 0
+      },
+      "revId": "eb73bede866f3914a6a30983db4f6fc5b5f909a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5faecd05_288d4fd3",
+        "filename": "drivers/media/platform/rockchip-isp1/common.h",
+        "patchSetId": 54
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-08-03T07:16:03Z",
+      "side": 1,
+      "message": "We shouldn\u0027t need to rely on major. Please change it to be autoassigned (i.e. call video_register_device() with -1).",
+      "range": {
+        "startLine": 35,
+        "startChar": 0,
+        "endLine": 37,
+        "endChar": 34
+      },
+      "revId": "eb73bede866f3914a6a30983db4f6fc5b5f909a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "99f754e9_c3773ae9",
+        "filename": "drivers/media/platform/rockchip-isp1/common.h",
+        "patchSetId": 54
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-08-03T07:16:03Z",
+      "side": 1,
+      "message": "nit: Should use BIT() macro for single bits.",
+      "range": {
+        "startLine": 39,
+        "startChar": 0,
+        "endLine": 43,
+        "endChar": 32
+      },
+      "revId": "eb73bede866f3914a6a30983db4f6fc5b5f909a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4c40318f_4b0d7188",
+        "filename": "drivers/media/platform/rockchip-isp1/common.h",
+        "patchSetId": 54
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-08-03T07:16:03Z",
+      "side": 1,
+      "message": "nit: Should use BIT(). Also since the value isn\u0027t autoassigned, there doesn\u0027t seem to be much value in using an enum and just #define is enough.",
+      "range": {
+        "startLine": 65,
+        "startChar": 0,
+        "endLine": 66,
+        "endChar": 27
+      },
+      "revId": "eb73bede866f3914a6a30983db4f6fc5b5f909a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b81bcd18_307403e1",
+        "filename": "drivers/media/platform/rockchip-isp1/common.h",
+        "patchSetId": 54
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-08-03T07:16:03Z",
+      "side": 1,
+      "message": "Missing description.",
+      "range": {
+        "startLine": 121,
+        "startChar": 0,
+        "endLine": 121,
+        "endChar": 15
+      },
+      "revId": "eb73bede866f3914a6a30983db4f6fc5b5f909a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "864a0951_d3ff9700",
+        "filename": "drivers/media/platform/rockchip-isp1/common.h",
+        "patchSetId": 54
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-08-03T07:16:03Z",
+      "side": 1,
+      "message": "nit: Wrong order of fields.",
+      "range": {
+        "startLine": 123,
+        "startChar": 0,
+        "endLine": 123,
+        "endChar": 26
+      },
+      "revId": "eb73bede866f3914a6a30983db4f6fc5b5f909a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0aa26945_13449bcf",
+        "filename": "drivers/media/platform/rockchip-isp1/common.h",
+        "patchSetId": 54
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-08-03T07:16:03Z",
+      "side": 1,
+      "message": "Subsampling I guess?",
+      "range": {
+        "startLine": 125,
+        "startChar": 0,
+        "endLine": 126,
+        "endChar": 38
+      },
+      "revId": "eb73bede866f3914a6a30983db4f6fc5b5f909a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dac6368d_b329b57a",
+        "filename": "drivers/media/platform/rockchip-isp1/common.h",
+        "patchSetId": 54
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-08-03T07:16:03Z",
+      "side": 1,
+      "message": "Undocumented.",
+      "range": {
+        "startLine": 141,
+        "startChar": 0,
+        "endLine": 142,
+        "endChar": 14
+      },
+      "revId": "eb73bede866f3914a6a30983db4f6fc5b5f909a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2ad98d80_19e278a9",
+        "filename": "drivers/media/platform/rockchip-isp1/common.h",
+        "patchSetId": 54
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-08-03T07:16:03Z",
+      "side": 1,
+      "message": "I don\u0027t see much value in these macros as they only shorted the expression by few characters. Instead, you could shorten names of your macros, e.g. CIF_FMT_BAYER_BGGR or CIF_FMT_TYPE_YUV.",
+      "range": {
+        "startLine": 148,
+        "startChar": 0,
+        "endLine": 159,
+        "endChar": 46
+      },
+      "revId": "eb73bede866f3914a6a30983db4f6fc5b5f909a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "710f5c8b_ff848346",
         "filename": "drivers/media/platform/rockchip-isp1/isp.c",
         "patchSetId": 54
@@ -529,6 +736,857 @@
         "startChar": 11,
         "endLine": 223,
         "endChar": 20
+      },
+      "revId": "eb73bede866f3914a6a30983db4f6fc5b5f909a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bf0fb12f_b5dc9d3a",
+        "filename": "drivers/media/platform/rockchip-isp1/regs.h",
+        "patchSetId": 54
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-08-03T07:16:03Z",
+      "side": 1,
+      "message": "(0 \u003c\u003c 1) for clarity",
+      "range": {
+        "startLine": 20,
+        "startChar": 47,
+        "endLine": 20,
+        "endChar": 48
+      },
+      "revId": "eb73bede866f3914a6a30983db4f6fc5b5f909a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "143e1293_6076954e",
+        "filename": "drivers/media/platform/rockchip-isp1/regs.h",
+        "patchSetId": 54
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-08-03T07:16:03Z",
+      "side": 1,
+      "message": "It looks like this is a value inside a wider bitfield, so BIT() is not the right thing to use for it.",
+      "range": {
+        "startLine": 21,
+        "startChar": 47,
+        "endLine": 21,
+        "endChar": 53
+      },
+      "revId": "eb73bede866f3914a6a30983db4f6fc5b5f909a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "425241f4_36c0eb97",
+        "filename": "drivers/media/platform/rockchip-isp1/regs.h",
+        "patchSetId": 54
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-08-03T07:16:03Z",
+      "side": 1,
+      "message": "No need for this and other similar disables with a value of 0.",
+      "range": {
+        "startLine": 29,
+        "startChar": 0,
+        "endLine": 29,
+        "endChar": 48
+      },
+      "revId": "eb73bede866f3914a6a30983db4f6fc5b5f909a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9a6befce_2b383620",
+        "filename": "drivers/media/platform/rockchip-isp1/regs.h",
+        "patchSetId": 54
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-08-03T07:16:03Z",
+      "side": 1,
+      "message": "Ditto.",
+      "range": {
+        "startLine": 31,
+        "startChar": 0,
+        "endLine": 31,
+        "endChar": 48
+      },
+      "revId": "eb73bede866f3914a6a30983db4f6fc5b5f909a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6753d9fd_64ab7e85",
+        "filename": "drivers/media/platform/rockchip-isp1/regs.h",
+        "patchSetId": 54
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-08-03T07:16:03Z",
+      "side": 1,
+      "message": "Ditto.",
+      "range": {
+        "startLine": 36,
+        "startChar": 0,
+        "endLine": 36,
+        "endChar": 48
+      },
+      "revId": "eb73bede866f3914a6a30983db4f6fc5b5f909a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d35e4607_73e01614",
+        "filename": "drivers/media/platform/rockchip-isp1/regs.h",
+        "patchSetId": 54
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-08-03T07:16:03Z",
+      "side": 1,
+      "message": "Ditto.",
+      "range": {
+        "startLine": 38,
+        "startChar": 0,
+        "endLine": 38,
+        "endChar": 48
+      },
+      "revId": "eb73bede866f3914a6a30983db4f6fc5b5f909a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "518b3546_03e6955a",
+        "filename": "drivers/media/platform/rockchip-isp1/regs.h",
+        "patchSetId": 54
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-08-03T07:16:03Z",
+      "side": 1,
+      "message": "Ditto.",
+      "range": {
+        "startLine": 43,
+        "startChar": 0,
+        "endLine": 43,
+        "endChar": 48
+      },
+      "revId": "eb73bede866f3914a6a30983db4f6fc5b5f909a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3f112452_6898750c",
+        "filename": "drivers/media/platform/rockchip-isp1/regs.h",
+        "patchSetId": 54
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-08-03T07:16:03Z",
+      "side": 1,
+      "message": "Ditto.",
+      "range": {
+        "startLine": 45,
+        "startChar": 0,
+        "endLine": 45,
+        "endChar": 48
+      },
+      "revId": "eb73bede866f3914a6a30983db4f6fc5b5f909a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b048951d_8f156c0e",
+        "filename": "drivers/media/platform/rockchip-isp1/regs.h",
+        "patchSetId": 54
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-08-03T07:16:03Z",
+      "side": 1,
+      "message": "Ditto.",
+      "range": {
+        "startLine": 47,
+        "startChar": 0,
+        "endLine": 47,
+        "endChar": 48
+      },
+      "revId": "eb73bede866f3914a6a30983db4f6fc5b5f909a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cbe81fcc_4d548838",
+        "filename": "drivers/media/platform/rockchip-isp1/regs.h",
+        "patchSetId": 54
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-08-03T07:16:03Z",
+      "side": 1,
+      "message": "(0 \u003c\u003c 3)",
+      "range": {
+        "startLine": 49,
+        "startChar": 47,
+        "endLine": 49,
+        "endChar": 48
+      },
+      "revId": "eb73bede866f3914a6a30983db4f6fc5b5f909a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5a151806_14979c49",
+        "filename": "drivers/media/platform/rockchip-isp1/regs.h",
+        "patchSetId": 54
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-08-03T07:16:03Z",
+      "side": 1,
+      "message": "(1 \u003c\u003c 3) because it\u0027s not a 1-bit field.",
+      "range": {
+        "startLine": 50,
+        "startChar": 47,
+        "endLine": 50,
+        "endChar": 53
+      },
+      "revId": "eb73bede866f3914a6a30983db4f6fc5b5f909a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1f968570_90f2e254",
+        "filename": "drivers/media/platform/rockchip-isp1/regs.h",
+        "patchSetId": 54
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-08-03T07:16:03Z",
+      "side": 1,
+      "message": "See above.",
+      "range": {
+        "startLine": 53,
+        "startChar": 0,
+        "endLine": 54,
+        "endChar": 53
+      },
+      "revId": "eb73bede866f3914a6a30983db4f6fc5b5f909a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "05edccf3_83610d13",
+        "filename": "drivers/media/platform/rockchip-isp1/regs.h",
+        "patchSetId": 54
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-08-03T07:16:03Z",
+      "side": 1,
+      "message": "Ditto.",
+      "range": {
+        "startLine": 57,
+        "startChar": 0,
+        "endLine": 58,
+        "endChar": 53
+      },
+      "revId": "eb73bede866f3914a6a30983db4f6fc5b5f909a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "33f897e3_db88a3e8",
+        "filename": "drivers/media/platform/rockchip-isp1/regs.h",
+        "patchSetId": 54
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-08-03T07:16:03Z",
+      "side": 1,
+      "message": "Ditto.",
+      "range": {
+        "startLine": 60,
+        "startChar": 0,
+        "endLine": 61,
+        "endChar": 54
+      },
+      "revId": "eb73bede866f3914a6a30983db4f6fc5b5f909a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f25b4fb0_a14a5423",
+        "filename": "drivers/media/platform/rockchip-isp1/regs.h",
+        "patchSetId": 54
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-08-03T07:16:03Z",
+      "side": 1,
+      "message": "Ditto.",
+      "range": {
+        "startLine": 67,
+        "startChar": 0,
+        "endLine": 68,
+        "endChar": 49
+      },
+      "revId": "eb73bede866f3914a6a30983db4f6fc5b5f909a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5065b459_13827f83",
+        "filename": "drivers/media/platform/rockchip-isp1/regs.h",
+        "patchSetId": 54
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-08-03T07:16:03Z",
+      "side": 1,
+      "message": "Ditto.",
+      "range": {
+        "startLine": 70,
+        "startChar": 0,
+        "endLine": 70,
+        "endChar": 49
+      },
+      "revId": "eb73bede866f3914a6a30983db4f6fc5b5f909a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bdcc26d3_0b436a96",
+        "filename": "drivers/media/platform/rockchip-isp1/regs.h",
+        "patchSetId": 54
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-08-03T07:16:03Z",
+      "side": 1,
+      "message": "Ditto.",
+      "range": {
+        "startLine": 73,
+        "startChar": 0,
+        "endLine": 74,
+        "endChar": 49
+      },
+      "revId": "eb73bede866f3914a6a30983db4f6fc5b5f909a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2862de9b_41900505",
+        "filename": "drivers/media/platform/rockchip-isp1/regs.h",
+        "patchSetId": 54
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-08-03T07:16:03Z",
+      "side": 1,
+      "message": "Ditto.",
+      "range": {
+        "startLine": 78,
+        "startChar": 0,
+        "endLine": 79,
+        "endChar": 49
+      },
+      "revId": "eb73bede866f3914a6a30983db4f6fc5b5f909a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bd588d2f_bfff476e",
+        "filename": "drivers/media/platform/rockchip-isp1/regs.h",
+        "patchSetId": 54
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-08-03T07:16:03Z",
+      "side": 1,
+      "message": "Remove.",
+      "range": {
+        "startLine": 81,
+        "startChar": 0,
+        "endLine": 81,
+        "endChar": 44
+      },
+      "revId": "eb73bede866f3914a6a30983db4f6fc5b5f909a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7e2facc3_3807ea9e",
+        "filename": "drivers/media/platform/rockchip-isp1/regs.h",
+        "patchSetId": 54
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-08-03T07:16:03Z",
+      "side": 1,
+      "message": "Remove.",
+      "range": {
+        "startLine": 83,
+        "startChar": 0,
+        "endLine": 83,
+        "endChar": 44
+      },
+      "revId": "eb73bede866f3914a6a30983db4f6fc5b5f909a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ddf96823_266f3fa2",
+        "filename": "drivers/media/platform/rockchip-isp1/regs.h",
+        "patchSetId": 54
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-08-03T07:16:03Z",
+      "side": 1,
+      "message": "Remove all the disables with the value of 0.",
+      "range": {
+        "startLine": 115,
+        "startChar": 0,
+        "endLine": 141,
+        "endChar": 44
+      },
+      "revId": "eb73bede866f3914a6a30983db4f6fc5b5f909a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "76bcb842_beeba21d",
+        "filename": "drivers/media/platform/rockchip-isp1/regs.h",
+        "patchSetId": 54
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-08-03T07:16:03Z",
+      "side": 1,
+      "message": "Not a 1-bit field.",
+      "range": {
+        "startLine": 141,
+        "startChar": 0,
+        "endLine": 143,
+        "endChar": 50
+      },
+      "revId": "eb73bede866f3914a6a30983db4f6fc5b5f909a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "24174f82_0ea1618e",
+        "filename": "drivers/media/platform/rockchip-isp1/regs.h",
+        "patchSetId": 54
+      },
+      "lineNbr": 146,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-08-03T07:16:03Z",
+      "side": 1,
+      "message": "Ditto.",
+      "range": {
+        "startLine": 145,
+        "startChar": 0,
+        "endLine": 146,
+        "endChar": 50
+      },
+      "revId": "eb73bede866f3914a6a30983db4f6fc5b5f909a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "19ae7d1f_3eb3a635",
+        "filename": "drivers/media/platform/rockchip-isp1/regs.h",
+        "patchSetId": 54
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-08-03T07:16:03Z",
+      "side": 1,
+      "message": "Remove disables.\n\n// Okay, tired of pointing all of them one by one. Please just find and fix all similar problems across the CL.",
+      "range": {
+        "startLine": 149,
+        "startChar": 0,
+        "endLine": 151,
+        "endChar": 44
+      },
+      "revId": "eb73bede866f3914a6a30983db4f6fc5b5f909a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fca7bee7_fab43549",
+        "filename": "drivers/media/platform/rockchip-isp1/regs.h",
+        "patchSetId": 54
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-08-03T07:16:03Z",
+      "side": 1,
+      "message": "I think you should need either CIF_MI_CTRL_MP_WRITE_FMT(x) + unshifted values to give as (x), or already shifted values and without CIF_MI_CTRL_MP_WRITE_FMT() at all. Similarly for other definitions like this elsewhere in this CL.",
+      "range": {
+        "startLine": 152,
+        "startChar": 0,
+        "endLine": 155,
+        "endChar": 52
+      },
+      "revId": "eb73bede866f3914a6a30983db4f6fc5b5f909a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "43a6c815_2830a076",
+        "filename": "drivers/media/platform/rockchip-isp1/regs.h",
+        "patchSetId": 54
+      },
+      "lineNbr": 173,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-08-03T07:16:03Z",
+      "side": 1,
+      "message": "These don\u0027t seem to be referenced anywhere.",
+      "range": {
+        "startLine": 171,
+        "startChar": 0,
+        "endLine": 173,
+        "endChar": 34
+      },
+      "revId": "eb73bede866f3914a6a30983db4f6fc5b5f909a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "63ad62f0_696959ba",
+        "filename": "drivers/media/platform/rockchip-isp1/regs.h",
+        "patchSetId": 54
+      },
+      "lineNbr": 193,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-08-03T07:16:03Z",
+      "side": 1,
+      "message": "Is this necessary?",
+      "range": {
+        "startLine": 193,
+        "startChar": 0,
+        "endLine": 193,
+        "endChar": 44
+      },
+      "revId": "eb73bede866f3914a6a30983db4f6fc5b5f909a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1434dde3_4df2ed71",
+        "filename": "drivers/media/platform/rockchip-isp1/regs.h",
+        "patchSetId": 54
+      },
+      "lineNbr": 239,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-08-03T07:16:03Z",
+      "side": 1,
+      "message": "Normally one would define necessary alignment (8) and then use ALIGN() macro to round things up, ROUND_DOWN() to round down or IS_ALIGNED() to just check.",
+      "range": {
+        "startLine": 239,
+        "startChar": 0,
+        "endLine": 239,
+        "endChar": 53
+      },
+      "revId": "eb73bede866f3914a6a30983db4f6fc5b5f909a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e346502a_bb787e54",
+        "filename": "drivers/media/platform/rockchip-isp1/regs.h",
+        "patchSetId": 54
+      },
+      "lineNbr": 258,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-08-03T07:16:03Z",
+      "side": 1,
+      "message": "This shouldn\u0027t be necessary.",
+      "range": {
+        "startLine": 257,
+        "startChar": 0,
+        "endLine": 258,
+        "endChar": 44
+      },
+      "revId": "eb73bede866f3914a6a30983db4f6fc5b5f909a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b67b38be_5daf3c90",
+        "filename": "drivers/media/platform/rockchip-isp1/regs.h",
+        "patchSetId": 54
+      },
+      "lineNbr": 397,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-08-03T07:16:03Z",
+      "side": 1,
+      "message": "Please mask (a) with proper bitfield mask. Otherwise you might end up overflowing to other fields. This also applies to similar macros elsewhere in this CL.\n\nAlso there is inconsistency in the code, as some enum-like macros like this are already shifted, while other are not shifted and have such helper that shifts particular value. It would be cleaner to use only one of the methods.",
+      "range": {
+        "startLine": 396,
+        "startChar": 0,
+        "endLine": 397,
+        "endChar": 44
+      },
+      "revId": "eb73bede866f3914a6a30983db4f6fc5b5f909a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5e73a1cf_bf264944",
+        "filename": "drivers/media/platform/rockchip-isp1/regs.h",
+        "patchSetId": 54
+      },
+      "lineNbr": 410,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-08-03T07:16:03Z",
+      "side": 1,
+      "message": "Shouldn\u0027t be necessary.",
+      "range": {
+        "startLine": 410,
+        "startChar": 0,
+        "endLine": 410,
+        "endChar": 49
+      },
+      "revId": "eb73bede866f3914a6a30983db4f6fc5b5f909a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "58d13a57_919650f8",
+        "filename": "drivers/media/platform/rockchip-isp1/rkisp1.c",
+        "patchSetId": 54
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-08-03T07:16:03Z",
+      "side": 1,
+      "message": "nit: Do we need to have base_addr under config? If we just made it dev-\u003ebase, we wouldn\u0027t need this local variable at all.",
+      "range": {
+        "startLine": 50,
+        "startChar": 22,
+        "endLine": 50,
+        "endChar": 43
+      },
+      "revId": "eb73bede866f3914a6a30983db4f6fc5b5f909a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "af50a1cf_a182dbe6",
+        "filename": "drivers/media/platform/rockchip-isp1/rkisp1.c",
+        "patchSetId": 54
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-08-03T07:16:03Z",
+      "side": 1,
+      "message": "I\u0027m not a big fan of such helpers. This looks like an atomic operation, but it actually is a separate read, modify and write. I believe it\u0027s preferred to open code this for clarity, even if it takes a bit more lines of code.",
+      "range": {
+        "startLine": 65,
+        "startChar": 0,
+        "endLine": 65,
+        "endChar": 58
+      },
+      "revId": "eb73bede866f3914a6a30983db4f6fc5b5f909a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a3e41f20_c3077211",
+        "filename": "drivers/media/platform/rockchip-isp1/rkisp1.c",
+        "patchSetId": 54
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-08-03T07:16:03Z",
+      "side": 1,
+      "message": "We have a local variable for cam_itf already.",
+      "range": {
+        "startLine": 92,
+        "startChar": 31,
+        "endLine": 92,
+        "endChar": 55
+      },
+      "revId": "eb73bede866f3914a6a30983db4f6fc5b5f909a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bd10c0bb_cd6ac15c",
+        "filename": "include/linux/platform_data/rkisp1-platform.h",
+        "patchSetId": 54
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-08-03T07:16:03Z",
+      "side": 1,
+      "message": "Why do we need platform data? The driver should only use DT. If the structures are also used inside the driver for storing  data parsed from DT, please move them to the driver.",
+      "range": {
+        "startLine": 25,
+        "startChar": 0,
+        "endLine": 83,
+        "endChar": 2
+      },
+      "revId": "eb73bede866f3914a6a30983db4f6fc5b5f909a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4e0bb283_d02e6853",
+        "filename": "include/media/rkisp1-ioctl.h",
+        "patchSetId": 54
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-08-03T07:16:03Z",
+      "side": 1,
+      "message": "What are these? We shouldn\u0027t need any private ioctls.",
+      "range": {
+        "startLine": 20,
+        "startChar": 0,
+        "endLine": 103,
+        "endChar": 71
+      },
+      "revId": "eb73bede866f3914a6a30983db4f6fc5b5f909a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "08851e1a_ab974fc1",
+        "filename": "include/media/rkisp1-ioctl.h",
+        "patchSetId": 54
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-08-03T07:16:03Z",
+      "side": 1,
+      "message": "I guess this should be in an uapi header, as controls are exposed to userspace.\n\nAnother question is whether we really want to use controls for this. The way we went for Intel ISP driver was having a separate metadata vb2 queue that would accept all necessary parameters in vb2 buffers (with defined structures for contents).",
+      "range": {
+        "startLine": 105,
+        "startChar": 0,
+        "endLine": 121,
+        "endChar": 59
       },
       "revId": "eb73bede866f3914a6a30983db4f6fc5b5f909a0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
