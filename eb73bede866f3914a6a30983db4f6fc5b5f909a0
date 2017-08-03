@@ -1300,6 +1300,30 @@
     },
     {
       "key": {
+        "uuid": "04a77c67_e18cdca1",
+        "filename": "drivers/media/platform/rockchip-isp1/path_video.c",
+        "patchSetId": 54
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1232254
+      },
+      "writtenOn": "2017-08-03T11:48:43Z",
+      "side": 1,
+      "message": "yes, cplanes here means the color planes except luminant(Y) plane. if counting on Y plane is more clearly for cplanes, we\u0027ll fix this.",
+      "parentUuid": "6f271945_68dbaebb",
+      "range": {
+        "startLine": 74,
+        "startChar": 0,
+        "endLine": 74,
+        "endChar": 18
+      },
+      "revId": "eb73bede866f3914a6a30983db4f6fc5b5f909a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "d2db06bd_2611a9d6",
         "filename": "drivers/media/platform/rockchip-isp1/path_video.c",
         "patchSetId": 54
@@ -1927,6 +1951,30 @@
       "writtenOn": "2017-08-03T09:18:14Z",
       "side": 1,
       "message": "Does the hardware support same input and output formats? Shouldn\u0027t you rather have a separate array for input formats?",
+      "range": {
+        "startLine": 429,
+        "startChar": 0,
+        "endLine": 429,
+        "endChar": 58
+      },
+      "revId": "eb73bede866f3914a6a30983db4f6fc5b5f909a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "26a208cb_d76913e0",
+        "filename": "drivers/media/platform/rockchip-isp1/path_video.c",
+        "patchSetId": 54
+      },
+      "lineNbr": 429,
+      "author": {
+        "id": 1232254
+      },
+      "writtenOn": "2017-08-03T11:48:43Z",
+      "side": 1,
+      "message": "i think video node\u0027s input format can be acquired from linked subdev\u0027s source pad.\nby the way, mbus code in cif_isp10_output_formats is just for the\npipeline check. \nand for SP video node, the MI_SP has the format conversion ability\n(yuv to rgb); for MP video node, MI_MP has not this ability, it only accepts the same\nformat as the output of it\u0027s linked remote subdev.",
+      "parentUuid": "77ec7c6b_7440944b",
       "range": {
         "startLine": 429,
         "startChar": 0,
