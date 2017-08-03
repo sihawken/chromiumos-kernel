@@ -96,6 +96,30 @@
     },
     {
       "key": {
+        "uuid": "be23cfcf_db5cdabb",
+        "filename": "drivers/media/platform/rockchip-isp1/common.h",
+        "patchSetId": 54
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-08-03T09:40:52Z",
+      "side": 1,
+      "message": "I\u0027d say that path.c should have access to cif_fmt_info then. Especially since I can see __rkisp1_get_yuv_fmt_subs() for getting subsampling ratios, which are also already stored in cif_fmt_info array.",
+      "parentUuid": "46149ab5_9378ceea",
+      "range": {
+        "startLine": 24,
+        "startChar": 0,
+        "endLine": 33,
+        "endChar": 0
+      },
+      "revId": "eb73bede866f3914a6a30983db4f6fc5b5f909a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "5faecd05_288d4fd3",
         "filename": "drivers/media/platform/rockchip-isp1/common.h",
         "patchSetId": 54
@@ -3106,6 +3130,30 @@
     },
     {
       "key": {
+        "uuid": "bec87096_edb00b8f",
+        "filename": "include/media/rkisp1-ioctl.h",
+        "patchSetId": 54
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-08-03T09:40:52Z",
+      "side": 1,
+      "message": "Please replace this with controls or metadata buffers. Custom ioctls are unacceptable.",
+      "parentUuid": "386b78b1_eb9c7fbe",
+      "range": {
+        "startLine": 20,
+        "startChar": 0,
+        "endLine": 103,
+        "endChar": 71
+      },
+      "revId": "eb73bede866f3914a6a30983db4f6fc5b5f909a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "08851e1a_ab974fc1",
         "filename": "include/media/rkisp1-ioctl.h",
         "patchSetId": 54
@@ -3141,6 +3189,30 @@
       "side": 1,
       "message": "Does metadata here mean capture parameters(set from user space) ? if using vb2 queue to set parameters, another queue different from image frame queue should be used, even one more metadata(parameters) video node should be added. could we use one ioctl to group all of these, just like hist_ioctl in drivers/media/platform/omap3isp ?",
       "parentUuid": "08851e1a_ab974fc1",
+      "range": {
+        "startLine": 105,
+        "startChar": 0,
+        "endLine": 121,
+        "endChar": 59
+      },
+      "revId": "eb73bede866f3914a6a30983db4f6fc5b5f909a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "83dbca59_d7a4f3a3",
+        "filename": "include/media/rkisp1-ioctl.h",
+        "patchSetId": 54
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-08-03T09:40:52Z",
+      "side": 1,
+      "message": "Vb2 queue is the design that we have agreed on with upstream. omap3isp isn\u0027t the best example of being V4L2 standard compliant unfortunately. Generally the advantage of vb2 queue over controls or ioctl is that it\u0027s a FIFO queue managed by generic code, which allows the driver to match the buffers related to particular frame from all different queues together.",
+      "parentUuid": "de86422c_c5257a11",
       "range": {
         "startLine": 105,
         "startChar": 0,
