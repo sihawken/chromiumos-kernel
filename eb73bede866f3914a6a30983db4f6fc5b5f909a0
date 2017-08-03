@@ -3039,6 +3039,30 @@
     },
     {
       "key": {
+        "uuid": "1a93f57e_83ba4e84",
+        "filename": "drivers/media/platform/rockchip-isp1/regs.h",
+        "patchSetId": 54
+      },
+      "lineNbr": 285,
+      "author": {
+        "id": 1114236
+      },
+      "writtenOn": "2017-08-03T11:15:34Z",
+      "side": 1,
+      "message": "ok, as long as they are in the same style :)",
+      "parentUuid": "474ec590_e9105f3d",
+      "range": {
+        "startLine": 282,
+        "startChar": 20,
+        "endLine": 285,
+        "endChar": 50
+      },
+      "revId": "eb73bede866f3914a6a30983db4f6fc5b5f909a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "468d9a33_5f5f4bc9",
         "filename": "drivers/media/platform/rockchip-isp1/regs.h",
         "patchSetId": 54
@@ -3086,6 +3110,30 @@
     },
     {
       "key": {
+        "uuid": "f222c85e_6b6e4d8d",
+        "filename": "drivers/media/platform/rockchip-isp1/regs.h",
+        "patchSetId": 54
+      },
+      "lineNbr": 288,
+      "author": {
+        "id": 1114236
+      },
+      "writtenOn": "2017-08-03T11:15:34Z",
+      "side": 1,
+      "message": "hmm, i was confused by the following BIT 4 5 6",
+      "parentUuid": "08479226_d8a93196",
+      "range": {
+        "startLine": 288,
+        "startChar": 42,
+        "endLine": 288,
+        "endChar": 50
+      },
+      "revId": "eb73bede866f3914a6a30983db4f6fc5b5f909a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "5b68c329_f3cf3b29",
         "filename": "drivers/media/platform/rockchip-isp1/regs.h",
         "patchSetId": 54
@@ -3120,6 +3168,30 @@
       "writtenOn": "2017-08-03T10:06:01Z",
       "side": 1,
       "message": "just 43 2 1 0 directly? (remove \"\u003c\u003c 0\" and BIT), and so does the others.",
+      "range": {
+        "startLine": 331,
+        "startChar": 0,
+        "endLine": 335,
+        "endChar": 44
+      },
+      "revId": "eb73bede866f3914a6a30983db4f6fc5b5f909a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b5ea1344_5aeca09e",
+        "filename": "drivers/media/platform/rockchip-isp1/regs.h",
+        "patchSetId": 54
+      },
+      "lineNbr": 335,
+      "author": {
+        "id": 1114236
+      },
+      "writtenOn": "2017-08-03T11:15:34Z",
+      "side": 1,
+      "message": "just replace BIT0 to 1 \u003c\u003c 0 as tomasz suggested",
+      "parentUuid": "3e6d9dbf_4acd7e49",
       "range": {
         "startLine": 331,
         "startChar": 0,
