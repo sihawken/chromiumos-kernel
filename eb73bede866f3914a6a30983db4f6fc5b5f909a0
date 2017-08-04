@@ -2239,6 +2239,30 @@
     },
     {
       "key": {
+        "uuid": "b86f1c51_01fdf894",
+        "filename": "drivers/media/platform/rockchip-isp1/path_video.c",
+        "patchSetId": 54
+      },
+      "lineNbr": 717,
+      "author": {
+        "id": 1232254
+      },
+      "writtenOn": "2017-08-04T07:30:39Z",
+      "side": 1,
+      "message": "maybe a IC bug, two paths can\u0027t be started streaming individually, but can be stopped individually. so if another path start to stream when one path is streaming, we should stop\nthe streaming path first(maybe stop the whole ISP pipeline).",
+      "parentUuid": "2b2f60e8_3e341d10",
+      "range": {
+        "startLine": 702,
+        "startChar": 0,
+        "endLine": 717,
+        "endChar": 42
+      },
+      "revId": "eb73bede866f3914a6a30983db4f6fc5b5f909a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "62f142ab_d0508237",
         "filename": "drivers/media/platform/rockchip-isp1/path_video.c",
         "patchSetId": 54
