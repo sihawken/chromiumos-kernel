@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e44fdcf8_9a75704e",
+        "filename": "drivers/media/platform/rockchip-isp1/mipiphy.c",
+        "patchSetId": 57
+      },
+      "lineNbr": 289,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-08-04T15:02:52Z",
+      "side": 1,
+      "message": "You can move state check and change to start/stop functions and simplify this to a single if:\n\n\tif (on)\n\t\treturn mipiphy_s_stream_start(sd);\n\telse\n\t\treturn mipiphy_s_stream_stop(sd);",
+      "range": {
+        "startLine": 279,
+        "startChar": 0,
+        "endLine": 289,
+        "endChar": 2
+      },
+      "revId": "3823ada624886969ff923cc1f9e5ada9dbb109ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a396f2c9_521e9fc5",
+        "filename": "drivers/media/platform/rockchip-isp1/mipiphy.c",
+        "patchSetId": 57
+      },
+      "lineNbr": 454,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-08-04T15:02:52Z",
+      "side": 1,
+      "message": "No need for casting void pointers.",
+      "range": {
+        "startLine": 454,
+        "startChar": 12,
+        "endLine": 454,
+        "endChar": 36
+      },
+      "revId": "3823ada624886969ff923cc1f9e5ada9dbb109ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

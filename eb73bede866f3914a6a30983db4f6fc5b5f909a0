@@ -550,6 +550,24 @@
     },
     {
       "key": {
+        "uuid": "7af7b7fc_272505a5",
+        "filename": "drivers/media/platform/rockchip-isp1/mipiphy.c",
+        "patchSetId": 54
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-08-04T15:02:52Z",
+      "side": 1,
+      "message": "The comment should say that the array must be sorted by range_h ascending. Saying \"don\u0027t change\" is not very useful, because if there is a need to change then someone will have to change anyway.",
+      "parentUuid": "1df80012_b14c1cc6",
+      "revId": "eb73bede866f3914a6a30983db4f6fc5b5f909a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "cb1108c3_90b4ecf0",
         "filename": "drivers/media/platform/rockchip-isp1/mipiphy.c",
         "patchSetId": 54
@@ -843,6 +861,30 @@
     },
     {
       "key": {
+        "uuid": "9afcf841_1246b785",
+        "filename": "drivers/media/platform/rockchip-isp1/mipiphy.c",
+        "patchSetId": 54
+      },
+      "lineNbr": 331,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-08-04T15:02:52Z",
+      "side": 1,
+      "message": "Actually, we should probably be using runtime PM for this.",
+      "parentUuid": "59cee335_6a136a23",
+      "range": {
+        "startLine": 291,
+        "startChar": 0,
+        "endLine": 331,
+        "endChar": 2
+      },
+      "revId": "eb73bede866f3914a6a30983db4f6fc5b5f909a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "94420826_1f19f2f0",
         "filename": "drivers/media/platform/rockchip-isp1/mipiphy.c",
         "patchSetId": 54
@@ -1031,6 +1073,30 @@
     },
     {
       "key": {
+        "uuid": "25bc4bf5_c19442c3",
+        "filename": "drivers/media/platform/rockchip-isp1/mipiphy.c",
+        "patchSetId": 54
+      },
+      "lineNbr": 379,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-08-04T15:02:52Z",
+      "side": 1,
+      "message": "It\u0027s still not exactly what I asked for. You shouldn\u0027t need to save of_id, only of_id-\u003edata.",
+      "parentUuid": "6814148c_a31e865e",
+      "range": {
+        "startLine": 379,
+        "startChar": 15,
+        "endLine": 379,
+        "endChar": 38
+      },
+      "revId": "eb73bede866f3914a6a30983db4f6fc5b5f909a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "49e0ae0b_e7d328e9",
         "filename": "drivers/media/platform/rockchip-isp1/mipiphy.c",
         "patchSetId": 54
@@ -1066,6 +1132,30 @@
       "side": 1,
       "message": "Done",
       "parentUuid": "49e0ae0b_e7d328e9",
+      "range": {
+        "startLine": 388,
+        "startChar": 5,
+        "endLine": 388,
+        "endChar": 63
+      },
+      "revId": "eb73bede866f3914a6a30983db4f6fc5b5f909a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "78279cb8_76a835c7",
+        "filename": "drivers/media/platform/rockchip-isp1/mipiphy.c",
+        "patchSetId": 54
+      },
+      "lineNbr": 388,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-08-04T15:02:52Z",
+      "side": 1,
+      "message": "I can still see such matching in mipiphy_s_stream_start(). Please use phy_drv_data for it.",
+      "parentUuid": "e9ffc35a_ac27c44e",
       "range": {
         "startLine": 388,
         "startChar": 5,
