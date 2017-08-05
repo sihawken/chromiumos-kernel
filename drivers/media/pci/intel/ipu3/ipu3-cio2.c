@@ -547,7 +547,7 @@ static void cio2_buffer_done(struct cio2_device *cio2, unsigned int dma_chan)
 
 		b = q->bufs[q->bufs_first];
 		if (b) {
-			u64 ns = entry[1].second_entry.timestamp * 100;
+			u64 ns = ktime_get_ns();
 			int bytes = entry[1].second_entry.num_of_bytes;
 
 			q->bufs[q->bufs_first] = NULL;
