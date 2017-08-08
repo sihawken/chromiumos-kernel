@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "83bea8d2_0fa3cb5d",
+        "filename": "drivers/media/pci/intel/ipu3/ipu3-css-params.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 768,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-08-08T12:04:51Z",
+      "side": 0,
+      "message": "Previous CL changed this and it\u0027s again changed here. Do we need that intermediate change in previous CL then?",
+      "range": {
+        "startLine": 767,
+        "startChar": 0,
+        "endLine": 768,
+        "endChar": 24
+      },
+      "revId": "3adddcd67f0a2665f1e02bc6f15047b9262280f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
