@@ -22,6 +22,30 @@
       "revId": "34214bd698656585e6c78bd059bd53fc4f040ff5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "662b5e16_65c28737",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1112825
+      },
+      "writtenOn": "2017-08-08T23:59:59Z",
+      "side": 1,
+      "message": "The CL does not prevent the switch to USB 1.1 for b:63782186. In this case the error code is -ETIMEDOUT, which is not the condition the CL intends to address.\n\nI think it\u0027s still fine to submit the CL without the reference to the bug (and TEST\u003dnone unless we have another test case?)",
+      "parentUuid": "f5626373_8e909251",
+      "range": {
+        "startLine": 31,
+        "startChar": 0,
+        "endLine": 31,
+        "endChar": 51
+      },
+      "revId": "34214bd698656585e6c78bd059bd53fc4f040ff5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
