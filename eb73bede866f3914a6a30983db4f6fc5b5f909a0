@@ -1461,6 +1461,30 @@
     },
     {
       "key": {
+        "uuid": "4266d902_6b7e1884",
+        "filename": "drivers/media/platform/rockchip-isp1/path_video.c",
+        "patchSetId": 54
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1132822
+      },
+      "writtenOn": "2017-08-09T16:09:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d2db06bd_2611a9d6",
+      "range": {
+        "startLine": 117,
+        "startChar": 0,
+        "endLine": 121,
+        "endChar": 31
+      },
+      "revId": "eb73bede866f3914a6a30983db4f6fc5b5f909a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c508e08f_9fc9b22a",
         "filename": "drivers/media/platform/rockchip-isp1/path_video.c",
         "patchSetId": 54
@@ -1481,6 +1505,30 @@
       "revId": "eb73bede866f3914a6a30983db4f6fc5b5f909a0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "aec7e645_dd388397",
+        "filename": "drivers/media/platform/rockchip-isp1/path_video.c",
+        "patchSetId": 54
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1132822
+      },
+      "writtenOn": "2017-08-09T16:09:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c508e08f_9fc9b22a",
+      "range": {
+        "startLine": 123,
+        "startChar": 1,
+        "endLine": 123,
+        "endChar": 13
+      },
+      "revId": "eb73bede866f3914a6a30983db4f6fc5b5f909a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -1507,6 +1555,30 @@
     },
     {
       "key": {
+        "uuid": "13341467_7f2fa9f1",
+        "filename": "drivers/media/platform/rockchip-isp1/path_video.c",
+        "patchSetId": 54
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1132822
+      },
+      "writtenOn": "2017-08-09T16:09:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0d131dec_45a2d3a9",
+      "range": {
+        "startLine": 124,
+        "startChar": 43,
+        "endLine": 124,
+        "endChar": 73
+      },
+      "revId": "eb73bede866f3914a6a30983db4f6fc5b5f909a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "73d8e3b7_66e2635e",
         "filename": "drivers/media/platform/rockchip-isp1/path_video.c",
         "patchSetId": 54
@@ -1527,6 +1599,30 @@
       "revId": "eb73bede866f3914a6a30983db4f6fc5b5f909a0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "59bc4035_318d79f4",
+        "filename": "drivers/media/platform/rockchip-isp1/path_video.c",
+        "patchSetId": 54
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1132822
+      },
+      "writtenOn": "2017-08-09T16:09:03Z",
+      "side": 1,
+      "message": "removed",
+      "parentUuid": "73d8e3b7_66e2635e",
+      "range": {
+        "startLine": 126,
+        "startChar": 0,
+        "endLine": 127,
+        "endChar": 14
+      },
+      "revId": "eb73bede866f3914a6a30983db4f6fc5b5f909a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -1553,6 +1649,30 @@
     },
     {
       "key": {
+        "uuid": "3d1f8419_3aca5c97",
+        "filename": "drivers/media/platform/rockchip-isp1/path_video.c",
+        "patchSetId": 54
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1132822
+      },
+      "writtenOn": "2017-08-09T16:09:03Z",
+      "side": 1,
+      "message": "removed",
+      "parentUuid": "3189d098_e8424e83",
+      "range": {
+        "startLine": 129,
+        "startChar": 0,
+        "endLine": 131,
+        "endChar": 14
+      },
+      "revId": "eb73bede866f3914a6a30983db4f6fc5b5f909a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "fea72809_fcedc983",
         "filename": "drivers/media/platform/rockchip-isp1/path_video.c",
         "patchSetId": 54
@@ -1576,6 +1696,30 @@
     },
     {
       "key": {
+        "uuid": "600f4bf5_71b4a009",
+        "filename": "drivers/media/platform/rockchip-isp1/path_video.c",
+        "patchSetId": 54
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1132822
+      },
+      "writtenOn": "2017-08-09T16:09:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fea72809_fcedc983",
+      "range": {
+        "startLine": 136,
+        "startChar": 0,
+        "endLine": 147,
+        "endChar": 4
+      },
+      "revId": "eb73bede866f3914a6a30983db4f6fc5b5f909a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "be0887f3_91b1e773",
         "filename": "drivers/media/platform/rockchip-isp1/path_video.c",
         "patchSetId": 54
@@ -1596,6 +1740,30 @@
       "revId": "eb73bede866f3914a6a30983db4f6fc5b5f909a0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "26854ede_a5e60142",
+        "filename": "drivers/media/platform/rockchip-isp1/path_video.c",
+        "patchSetId": 54
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1132822
+      },
+      "writtenOn": "2017-08-09T16:09:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "be0887f3_91b1e773",
+      "range": {
+        "startLine": 159,
+        "startChar": 29,
+        "endLine": 159,
+        "endChar": 35
+      },
+      "revId": "eb73bede866f3914a6a30983db4f6fc5b5f909a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -1669,6 +1837,30 @@
     },
     {
       "key": {
+        "uuid": "791d928a_e3d02f3d",
+        "filename": "drivers/media/platform/rockchip-isp1/path_video.c",
+        "patchSetId": 54
+      },
+      "lineNbr": 228,
+      "author": {
+        "id": 1132822
+      },
+      "writtenOn": "2017-08-09T16:09:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1547b334_c84b487a",
+      "range": {
+        "startLine": 228,
+        "startChar": 21,
+        "endLine": 228,
+        "endChar": 29
+      },
+      "revId": "eb73bede866f3914a6a30983db4f6fc5b5f909a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "67b4c7fc_c896daca",
         "filename": "drivers/media/platform/rockchip-isp1/path_video.c",
         "patchSetId": 54
@@ -1692,6 +1884,30 @@
     },
     {
       "key": {
+        "uuid": "4e6d9cce_23130ec9",
+        "filename": "drivers/media/platform/rockchip-isp1/path_video.c",
+        "patchSetId": 54
+      },
+      "lineNbr": 233,
+      "author": {
+        "id": 1132822
+      },
+      "writtenOn": "2017-08-09T16:09:03Z",
+      "side": 1,
+      "message": "moved to streamon",
+      "parentUuid": "67b4c7fc_c896daca",
+      "range": {
+        "startLine": 230,
+        "startChar": 0,
+        "endLine": 233,
+        "endChar": 55
+      },
+      "revId": "eb73bede866f3914a6a30983db4f6fc5b5f909a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3d10094a_7bc59fb0",
         "filename": "drivers/media/platform/rockchip-isp1/path_video.c",
         "patchSetId": 54
@@ -1712,6 +1928,30 @@
       "revId": "eb73bede866f3914a6a30983db4f6fc5b5f909a0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b0f7642f_ffee7252",
+        "filename": "drivers/media/platform/rockchip-isp1/path_video.c",
+        "patchSetId": 54
+      },
+      "lineNbr": 235,
+      "author": {
+        "id": 1132822
+      },
+      "writtenOn": "2017-08-09T16:09:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3d10094a_7bc59fb0",
+      "range": {
+        "startLine": 235,
+        "startChar": 0,
+        "endLine": 235,
+        "endChar": 71
+      },
+      "revId": "eb73bede866f3914a6a30983db4f6fc5b5f909a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -1807,6 +2047,30 @@
     },
     {
       "key": {
+        "uuid": "c3f31cc8_3f3e21fb",
+        "filename": "drivers/media/platform/rockchip-isp1/path_video.c",
+        "patchSetId": 54
+      },
+      "lineNbr": 265,
+      "author": {
+        "id": 1132822
+      },
+      "writtenOn": "2017-08-09T16:09:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ce567a82_284d0805",
+      "range": {
+        "startLine": 262,
+        "startChar": 0,
+        "endLine": 265,
+        "endChar": 43
+      },
+      "revId": "eb73bede866f3914a6a30983db4f6fc5b5f909a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9a2025f5_b70a5e4a",
         "filename": "drivers/media/platform/rockchip-isp1/path_video.c",
         "patchSetId": 54
@@ -1827,6 +2091,30 @@
       "revId": "eb73bede866f3914a6a30983db4f6fc5b5f909a0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7515c50a_71868923",
+        "filename": "drivers/media/platform/rockchip-isp1/path_video.c",
+        "patchSetId": 54
+      },
+      "lineNbr": 269,
+      "author": {
+        "id": 1132822
+      },
+      "writtenOn": "2017-08-09T16:09:03Z",
+      "side": 1,
+      "message": "removed",
+      "parentUuid": "9a2025f5_b70a5e4a",
+      "range": {
+        "startLine": 266,
+        "startChar": 0,
+        "endLine": 269,
+        "endChar": 17
+      },
+      "revId": "eb73bede866f3914a6a30983db4f6fc5b5f909a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -2028,6 +2316,30 @@
       "revId": "eb73bede866f3914a6a30983db4f6fc5b5f909a0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5b94cfc9_117c7b34",
+        "filename": "drivers/media/platform/rockchip-isp1/path_video.c",
+        "patchSetId": 54
+      },
+      "lineNbr": 403,
+      "author": {
+        "id": 1132822
+      },
+      "writtenOn": "2017-08-09T16:09:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "208bfe5f_20ddd4d1",
+      "range": {
+        "startLine": 402,
+        "startChar": 51,
+        "endLine": 403,
+        "endChar": 15
+      },
+      "revId": "eb73bede866f3914a6a30983db4f6fc5b5f909a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -2488,6 +2800,30 @@
       "revId": "eb73bede866f3914a6a30983db4f6fc5b5f909a0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ab1f51f7_3735db0b",
+        "filename": "drivers/media/platform/rockchip-isp1/path_video.c",
+        "patchSetId": 54
+      },
+      "lineNbr": 794,
+      "author": {
+        "id": 1132822
+      },
+      "writtenOn": "2017-08-09T16:09:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e9282d4f_f78461a0",
+      "range": {
+        "startLine": 763,
+        "startChar": 0,
+        "endLine": 794,
+        "endChar": 0
+      },
+      "revId": "eb73bede866f3914a6a30983db4f6fc5b5f909a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
