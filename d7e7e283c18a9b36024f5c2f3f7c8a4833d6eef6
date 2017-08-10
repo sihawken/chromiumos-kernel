@@ -167,6 +167,30 @@
     },
     {
       "key": {
+        "uuid": "51c90f0d_88780f29",
+        "filename": "drivers/media/platform/rockchip-isp1/dev.c",
+        "patchSetId": 49
+      },
+      "lineNbr": 587,
+      "author": {
+        "id": 1132822
+      },
+      "writtenOn": "2017-08-10T09:34:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e0a0a3ba_c2bb906a",
+      "range": {
+        "startLine": 586,
+        "startChar": 18,
+        "endLine": 587,
+        "endChar": 12
+      },
+      "revId": "d7e7e283c18a9b36024f5c2f3f7c8a4833d6eef6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9ce48ce7_0317531d",
         "filename": "drivers/media/platform/rockchip-isp1/dev.c",
         "patchSetId": 49
@@ -1580,6 +1604,30 @@
     },
     {
       "key": {
+        "uuid": "cd7cb831_f0d435d9",
+        "filename": "drivers/media/platform/rockchip-isp1/regs.h",
+        "patchSetId": 49
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1132822
+      },
+      "writtenOn": "2017-08-10T09:34:46Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "88414c6c_68dbc7c6",
+      "range": {
+        "startLine": 15,
+        "startChar": 8,
+        "endLine": 15,
+        "endChar": 22
+      },
+      "revId": "d7e7e283c18a9b36024f5c2f3f7c8a4833d6eef6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8919ff67_4d2555df",
         "filename": "drivers/media/platform/rockchip-isp1/rkisp1.c",
         "patchSetId": 49
@@ -2212,6 +2260,30 @@
       "revId": "d7e7e283c18a9b36024f5c2f3f7c8a4833d6eef6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "51b781c6_e5b1d354",
+        "filename": "drivers/media/platform/rockchip-isp1/rkisp1.c",
+        "patchSetId": 49
+      },
+      "lineNbr": 987,
+      "author": {
+        "id": 1132822
+      },
+      "writtenOn": "2017-08-10T09:34:46Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "1c3ab194_08318e75",
+      "range": {
+        "startLine": 986,
+        "startChar": 0,
+        "endLine": 987,
+        "endChar": 0
+      },
+      "revId": "d7e7e283c18a9b36024f5c2f3f7c8a4833d6eef6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {

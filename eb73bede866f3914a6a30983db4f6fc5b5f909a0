@@ -1367,6 +1367,30 @@
     },
     {
       "key": {
+        "uuid": "72a14a5f_824484b9",
+        "filename": "drivers/media/platform/rockchip-isp1/path_video.c",
+        "patchSetId": 54
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1132822
+      },
+      "writtenOn": "2017-08-10T09:34:46Z",
+      "side": 1,
+      "message": "removed",
+      "parentUuid": "1ac2b46a_3183542d",
+      "range": {
+        "startLine": 26,
+        "startChar": 0,
+        "endLine": 41,
+        "endChar": 2
+      },
+      "revId": "eb73bede866f3914a6a30983db4f6fc5b5f909a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6f271945_68dbaebb",
         "filename": "drivers/media/platform/rockchip-isp1/path_video.c",
         "patchSetId": 54
