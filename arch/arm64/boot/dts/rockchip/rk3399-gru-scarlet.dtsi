@@ -121,6 +121,17 @@
 		gpio = <&gpio4 27 GPIO_ACTIVE_HIGH>;
 		vin-supply = <&ppvar_sys>;
 	};
+
+	/* MISC */
+	dmic_codec: dmic@0 {
+		status = "okay";
+
+		pinctrl-names = "default";
+		pinctrl-0 = <&dmic_en>;
+
+		compatible = "dmic-codec";
+		dmicen-gpios = <&gpio4 3 GPIO_ACTIVE_HIGH>;
+	};
 };
 
 /* REGULATOR OVERRIDES (node deletions first) */
@@ -272,8 +283,8 @@ pp900_emmcpll: &pp900_s3 {
  * there's no rt5514.
  */
 &sound {
-	rockchip,codec = <&max98357a &codec &cdn_dp>;
-	rockchip,codec-names = "MAX98357A", "DA7219", "DP";
+	rockchip,codec = <&max98357a &codec &cdn_dp &dmic_codec>;
+	rockchip,codec-names = "MAX98357A", "DA7219", "DP", "DMIC";
 };
 
 &spi2 {
@@ -387,5 +398,9 @@ pp900_emmcpll: &pp900_s3 {
 
 	ppvarn_lcd_en: ppvarn-lcd-en {
 		rockchip,pins = <4 28 RK_FUNC_GPIO &pcfg_pull_none>;
+	};
+
+	dmic_en: dmic-en {
+		rockchip,pins = <4 3 RK_FUNC_GPIO &pcfg_pull_none>;
 	};
 };

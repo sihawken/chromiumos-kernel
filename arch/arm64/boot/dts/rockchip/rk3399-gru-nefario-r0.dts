@@ -118,6 +118,13 @@
 			};
 		};
 	};
+
+	/* MISC */
+	dmic_codec: dmic@0 {
+		compatible = "dmic-codec";
+		status = "okay";
+	};
+
 };
 
 /* REGULATOR OVERRIDES (node deletions first) */
@@ -244,8 +251,8 @@ ap_i2c_ts: &i2c3 {
  * there's no rt5514.
  */
 &sound {
-	rockchip,codec = <&max98357a &codec &cdn_dp>;
-	rockchip,codec-names = "MAX98357A", "DA7219", "DP";
+	rockchip,codec = <&max98357a &codec &cdn_dp &dmic_codec>;
+	rockchip,codec-names = "MAX98357A", "DA7219", "DP", "DMIC";
 };
 
 &spi0 {
