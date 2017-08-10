@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e5730e3f_b03b76eb",
+        "filename": "drivers/media/platform/rockchip-isp1/path_video.c",
+        "patchSetId": 61
+      },
+      "lineNbr": 1646,
+      "author": {
+        "id": 1186555
+      },
+      "writtenOn": "2017-08-10T09:42:34Z",
+      "side": 1,
+      "message": "sp_vdev?......",
+      "revId": "71038aface04eeb0344acaeaae916bb2236f21e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
