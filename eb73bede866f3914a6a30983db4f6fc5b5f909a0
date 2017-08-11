@@ -568,6 +568,24 @@
     },
     {
       "key": {
+        "uuid": "02293830_9b5a6a2d",
+        "filename": "drivers/media/platform/rockchip-isp1/mipiphy.c",
+        "patchSetId": 54
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 1114236
+      },
+      "writtenOn": "2017-08-11T12:27:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7af7b7fc_272505a5",
+      "revId": "eb73bede866f3914a6a30983db4f6fc5b5f909a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "cb1108c3_90b4ecf0",
         "filename": "drivers/media/platform/rockchip-isp1/mipiphy.c",
         "patchSetId": 54
@@ -811,6 +829,30 @@
       "revId": "eb73bede866f3914a6a30983db4f6fc5b5f909a0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7f5eb4ba_e72c1e82",
+        "filename": "drivers/media/platform/rockchip-isp1/mipiphy.c",
+        "patchSetId": 54
+      },
+      "lineNbr": 289,
+      "author": {
+        "id": 1114236
+      },
+      "writtenOn": "2017-08-11T12:27:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "01808be6_799cb860",
+      "range": {
+        "startLine": 289,
+        "startChar": 0,
+        "endLine": 289,
+        "endChar": 67
+      },
+      "revId": "eb73bede866f3914a6a30983db4f6fc5b5f909a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -1097,6 +1139,30 @@
     },
     {
       "key": {
+        "uuid": "d3ec86c7_56a9a07d",
+        "filename": "drivers/media/platform/rockchip-isp1/mipiphy.c",
+        "patchSetId": 54
+      },
+      "lineNbr": 379,
+      "author": {
+        "id": 1114236
+      },
+      "writtenOn": "2017-08-11T12:27:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "25bc4bf5_c19442c3",
+      "range": {
+        "startLine": 379,
+        "startChar": 15,
+        "endLine": 379,
+        "endChar": 38
+      },
+      "revId": "eb73bede866f3914a6a30983db4f6fc5b5f909a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "49e0ae0b_e7d328e9",
         "filename": "drivers/media/platform/rockchip-isp1/mipiphy.c",
         "patchSetId": 54
@@ -1156,6 +1222,30 @@
       "side": 1,
       "message": "I can still see such matching in mipiphy_s_stream_start(). Please use phy_drv_data for it.",
       "parentUuid": "e9ffc35a_ac27c44e",
+      "range": {
+        "startLine": 388,
+        "startChar": 5,
+        "endLine": 388,
+        "endChar": 63
+      },
+      "revId": "eb73bede866f3914a6a30983db4f6fc5b5f909a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "80d1aac5_aff27c9e",
+        "filename": "drivers/media/platform/rockchip-isp1/mipiphy.c",
+        "patchSetId": 54
+      },
+      "lineNbr": 388,
+      "author": {
+        "id": 1114236
+      },
+      "writtenOn": "2017-08-11T12:27:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "78279cb8_76a835c7",
       "range": {
         "startLine": 388,
         "startChar": 5,
