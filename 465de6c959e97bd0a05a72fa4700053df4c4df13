@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c67b24eb_7be98f61",
+        "filename": "chromeos/config/base.config",
+        "patchSetId": 1
+      },
+      "lineNbr": 537,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2017-08-11T17:38:30Z",
+      "side": 1,
+      "message": "I\u0027d kinda rather we pull this in first, which would just undo some (most?) of what your CL is doing:\n\ncommit a6b91770ded280067418aa9945441a95601f5935\nAuthor: Geert Uytterhoeven \u003cgeert+renesas@glider.be\u003e\nDate:   Wed Feb 24 09:13:45 2016 +0100\n\n    drm/amd: Do not make DRM_AMD_ACP default to y\n    \n    By default, not only this driver is enabled on all platforms, but also\n    generic PM Domains and Multi-Function Devices.\n    \n    Drop the \"default y\" to fix this.\n    \n    Signed-off-by: Geert Uytterhoeven \u003cgeert+renesas@glider.be\u003e\n    Signed-off-by: Alex Deucher \u003calexander.deucher@amd.com\u003e",
+      "range": {
+        "startLine": 537,
+        "startChar": 0,
+        "endLine": 537,
+        "endChar": 20
+      },
+      "revId": "465de6c959e97bd0a05a72fa4700053df4c4df13",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
