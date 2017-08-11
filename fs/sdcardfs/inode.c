@@ -593,7 +593,7 @@ static const char *sdcardfs_follow_link(struct dentry *dentry, void **cookie)
 static int sdcardfs_permission_wrn(struct inode *inode, int mask)
 {
 	WARN_RATELIMIT(1, "sdcardfs does not support permission. Use permission2.\n");
-	return -EINVAL;
+	return -EOPNOTSUPP;
 }
 
 void copy_attrs(struct inode *dest, const struct inode *src)
@@ -677,7 +677,7 @@ static int sdcardfs_permission(struct vfsmount *mnt, struct inode *inode, int ma
 static int sdcardfs_setattr_wrn(struct dentry *dentry, struct iattr *ia)
 {
 	WARN_RATELIMIT(1, "sdcardfs does not support setattr. User setattr2.\n");
-	return -EINVAL;
+	return -EOPNOTSUPP;
 }
 
 static int sdcardfs_setattr(struct vfsmount *mnt, struct dentry *dentry, struct iattr *ia)

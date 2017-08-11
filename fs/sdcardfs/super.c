@@ -82,7 +82,7 @@ static int sdcardfs_statfs(struct dentry *dentry, struct kstatfs *buf)
 		/* Invalid statfs informations. */
 		if (buf->f_bsize == 0) {
 			pr_err("Returned block size is zero.\n");
-			return -EINVAL;
+			return -EOPNOTSUPP;
 		}
 
 		min_blocks = ((sbi->options.reserved_mb * 1024 * 1024)/buf->f_bsize);
@@ -118,7 +118,7 @@ static int sdcardfs_remount_fs(struct super_block *sb, int *flags, char *options
 	 */
 	if ((*flags & ~(MS_RDONLY | MS_MANDLOCK | MS_SILENT)) != 0) {
 		pr_err("sdcardfs: remount flags 0x%x unsupported\n", *flags);
-		err = -EINVAL;
+		err = -EOPNOTSUPP;
 	}
 
 	return err;
@@ -142,7 +142,7 @@ static int sdcardfs_remount_fs2(struct vfsmount *mnt, struct super_block *sb,
 	 */
 	if ((*flags & ~(MS_RDONLY | MS_MANDLOCK | MS_SILENT | MS_REMOUNT)) != 0) {
 		pr_err("sdcardfs: remount flags 0x%x unsupported\n", *flags);
-		err = -EINVAL;
+		err = -EOPNOTSUPP;
 	}
 	pr_info("Remount options were %s for vfsmnt %p.\n", options, mnt);
 	err = parse_options_remount(sb, options, *flags & ~MS_SILENT, mnt->data);

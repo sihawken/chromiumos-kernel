@@ -405,7 +405,7 @@ static struct dentry *sdcardfs_mount_wrn(struct file_system_type *fs_type,
 		    int flags, const char *dev_name, void *raw_data)
 {
 	WARN(1, "sdcardfs does not support mount. Use mount2.\n");
-	return ERR_PTR(-EINVAL);
+	return ERR_PTR(-EOPNOTSUPP);
 }
 
 void *sdcardfs_alloc_mnt_data(void)
