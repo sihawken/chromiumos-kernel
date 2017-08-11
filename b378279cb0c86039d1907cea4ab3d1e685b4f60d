@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4c90e61c_461039d8",
+        "filename": "drivers/media/platform/rockchip-isp1/path_video.c",
+        "patchSetId": 63
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1186555
+      },
+      "writtenOn": "2017-08-11T02:47:29Z",
+      "side": 1,
+      "message": "xsubs? ysubs?",
+      "revId": "b378279cb0c86039d1907cea4ab3d1e685b4f60d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1f06e5ef_a9d16a45",
+        "filename": "drivers/media/platform/rockchip-isp1/path_video.c",
+        "patchSetId": 63
+      },
+      "lineNbr": 490,
+      "author": {
+        "id": 1186555
+      },
+      "writtenOn": "2017-08-11T02:47:29Z",
+      "side": 1,
+      "message": "should be removed",
+      "revId": "b378279cb0c86039d1907cea4ab3d1e685b4f60d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5c76a1ea_cbc4dc1e",
+        "filename": "drivers/media/platform/rockchip-isp1/path_video.c",
+        "patchSetId": 63
+      },
+      "lineNbr": 2560,
+      "author": {
+        "id": 1186555
+      },
+      "writtenOn": "2017-08-11T02:47:29Z",
+      "side": 1,
+      "message": "Formats like NV12 still need next_buff_addr_cb.",
+      "revId": "b378279cb0c86039d1907cea4ab3d1e685b4f60d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
