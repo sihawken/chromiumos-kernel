@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "d8926f6e_119a384d",
+        "filename": "drivers/media/platform/rockchip-isp1/path_video.c",
+        "patchSetId": 63
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1132822
+      },
+      "writtenOn": "2017-08-14T09:46:46Z",
+      "side": 1,
+      "message": "added",
+      "parentUuid": "4c90e61c_461039d8",
+      "revId": "b378279cb0c86039d1907cea4ab3d1e685b4f60d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1f06e5ef_a9d16a45",
         "filename": "drivers/media/platform/rockchip-isp1/path_video.c",
         "patchSetId": 63
@@ -36,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "df0d404b_fe53a231",
+        "filename": "drivers/media/platform/rockchip-isp1/path_video.c",
+        "patchSetId": 63
+      },
+      "lineNbr": 490,
+      "author": {
+        "id": 1132822
+      },
+      "writtenOn": "2017-08-14T09:46:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1f06e5ef_a9d16a45",
+      "revId": "b378279cb0c86039d1907cea4ab3d1e685b4f60d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5c76a1ea_cbc4dc1e",
         "filename": "drivers/media/platform/rockchip-isp1/path_video.c",
         "patchSetId": 63
@@ -50,6 +86,24 @@
       "revId": "b378279cb0c86039d1907cea4ab3d1e685b4f60d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "29dee90e_352db3ad",
+        "filename": "drivers/media/platform/rockchip-isp1/path_video.c",
+        "patchSetId": 63
+      },
+      "lineNbr": 2560,
+      "author": {
+        "id": 1132822
+      },
+      "writtenOn": "2017-08-14T09:46:46Z",
+      "side": 1,
+      "message": "only mplane \u003e 1 needs next_buff_addr_cb. mplane \u003d 1 means uv comes right after y plane.",
+      "parentUuid": "5c76a1ea_cbc4dc1e",
+      "revId": "b378279cb0c86039d1907cea4ab3d1e685b4f60d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
