@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0affdeb4_cea07d55",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2017-08-14T17:43:42Z",
+      "side": 1,
+      "message": "No, it\u0027s this:\n\nhttps://chromium-review.googlesource.com/607769\n\nSND_SOC_INTEL_KBL_RT5663_RT5514_MAX98927_MACH (which is already in the common x86_64) is \u0027select\u0027ing this symbol now.",
+      "range": {
+        "startLine": 17,
+        "startChar": 0,
+        "endLine": 18,
+        "endChar": 87
+      },
+      "revId": "b0b8c75899798e7da06351f3e657f88d6d3ecc5e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
