@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "40178556_9d9737ca",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1112825
+      },
+      "writtenOn": "2017-08-15T22:23:36Z",
+      "side": 1,
+      "message": "nit: ideally use the FROMGIT tag for cherry picks from maintainer trees. The cherry picked line would be:\n\n(cherry picked from git.kernel.org broonie/sound topic/dmic commit 29685e207b37ad7f415e4bf21320076c025f3df1)\n\nno need to respin the patch just for this.",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 8
+      },
+      "revId": "90e3e90391f8095ddbac594abf2ba91426c42cff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
