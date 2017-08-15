@@ -1384,6 +1384,30 @@
     },
     {
       "key": {
+        "uuid": "3ef4a32c_a6980c58",
+        "filename": "include/linux/platform_data/rk_isp10_platform.h",
+        "patchSetId": 18
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1132822
+      },
+      "writtenOn": "2017-08-15T10:54:08Z",
+      "side": 1,
+      "message": "removed",
+      "parentUuid": "01243105_d93c0bba",
+      "range": {
+        "startLine": 13,
+        "startChar": 3,
+        "endLine": 16,
+        "endChar": 0
+      },
+      "revId": "7d434349772bd25a6d3be7ebd69bcc81b9932edd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e76c7079_8171fd77",
         "filename": "include/linux/platform_data/rk_isp10_platform.h",
         "patchSetId": 18
@@ -1407,6 +1431,30 @@
     },
     {
       "key": {
+        "uuid": "61f6550a_ce5c697f",
+        "filename": "include/linux/platform_data/rk_isp10_platform.h",
+        "patchSetId": 18
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1132822
+      },
+      "writtenOn": "2017-08-15T10:54:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e76c7079_8171fd77",
+      "range": {
+        "startLine": 17,
+        "startChar": 28,
+        "endLine": 21,
+        "endChar": 34
+      },
+      "revId": "7d434349772bd25a6d3be7ebd69bcc81b9932edd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f7275b70_32012e5c",
         "filename": "include/linux/platform_data/rk_isp10_platform.h",
         "patchSetId": 18
@@ -1427,6 +1475,30 @@
       "revId": "7d434349772bd25a6d3be7ebd69bcc81b9932edd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "201cee77_8c7c29d4",
+        "filename": "include/linux/platform_data/rk_isp10_platform.h",
+        "patchSetId": 18
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1132822
+      },
+      "writtenOn": "2017-08-15T10:54:08Z",
+      "side": 1,
+      "message": "removed",
+      "parentUuid": "f7275b70_32012e5c",
+      "range": {
+        "startLine": 29,
+        "startChar": 33,
+        "endLine": 31,
+        "endChar": 33
+      },
+      "revId": "7d434349772bd25a6d3be7ebd69bcc81b9932edd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
