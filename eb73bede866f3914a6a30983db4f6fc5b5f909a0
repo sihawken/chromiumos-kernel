@@ -374,6 +374,78 @@
     },
     {
       "key": {
+        "uuid": "820bf095_7f405df9",
+        "filename": "drivers/media/platform/rockchip-isp1/isp.c",
+        "patchSetId": 54
+      },
+      "lineNbr": 3346,
+      "author": {
+        "id": 1232254
+      },
+      "writtenOn": "2017-08-15T13:18:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "710f5c8b_ff848346",
+      "range": {
+        "startLine": 3338,
+        "startChar": 1,
+        "endLine": 3346,
+        "endChar": 32
+      },
+      "revId": "eb73bede866f3914a6a30983db4f6fc5b5f909a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "cc1dd389_db524af7",
+        "filename": "drivers/media/platform/rockchip-isp1/isp.c",
+        "patchSetId": 54
+      },
+      "lineNbr": 3346,
+      "author": {
+        "id": 1232254
+      },
+      "writtenOn": "2017-08-15T13:18:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bf589247_391e2f26",
+      "range": {
+        "startLine": 3346,
+        "startChar": 23,
+        "endLine": 3346,
+        "endChar": 30
+      },
+      "revId": "eb73bede866f3914a6a30983db4f6fc5b5f909a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4c74fa9b_d9c3a6aa",
+        "filename": "drivers/media/platform/rockchip-isp1/isp.c",
+        "patchSetId": 54
+      },
+      "lineNbr": 3346,
+      "author": {
+        "id": 1232254
+      },
+      "writtenOn": "2017-08-15T13:18:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "710f5c8b_ff848346",
+      "range": {
+        "startLine": 3338,
+        "startChar": 1,
+        "endLine": 3346,
+        "endChar": 32
+      },
+      "revId": "eb73bede866f3914a6a30983db4f6fc5b5f909a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0db36b76_a60cd456",
         "filename": "drivers/media/platform/rockchip-isp1/mipiphy.c",
         "patchSetId": 54
