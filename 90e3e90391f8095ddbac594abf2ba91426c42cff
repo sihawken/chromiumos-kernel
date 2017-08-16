@@ -22,6 +22,30 @@
       "revId": "90e3e90391f8095ddbac594abf2ba91426c42cff",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b53dd21e_a2c57b29",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1113139
+      },
+      "writtenOn": "2017-08-16T00:40:47Z",
+      "side": 1,
+      "message": "From the document “http://www.chromium.org/chromium-os/how-tos-and-troubleshooting/kernel-faq#TOC-How-to-quickly-test-kernel-modifications-the-fast-way-” i got the:\n\nIn general, maintainers should not rebase their published branches. This practice is not universally followed, however, for assorted reasons. If you are in doubt about whether a maintainer branch will be rebased you can just use FROMLIST and point to the mailing list or you can use the tag FROMGIT to indicate that you got the patch from git but that you aren\u0027t 100% sure if the patch will end up in mainline linux and keep the exact same git hash.\n\nwill fix it next version.",
+      "parentUuid": "40178556_9d9737ca",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 8
+      },
+      "revId": "90e3e90391f8095ddbac594abf2ba91426c42cff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
