@@ -46,6 +46,30 @@
       "revId": "90e3e90391f8095ddbac594abf2ba91426c42cff",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "445a45cb_d5154fe3",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1112825
+      },
+      "writtenOn": "2017-08-16T01:06:52Z",
+      "side": 1,
+      "message": "Yeah, unfortunately even internally we aren\u0027t 100% consistent with the use of the tags. FROMGIT is a relatively recent addition, according to the folks who came up with it it should be used for any patch from a maintainer tree that isn\u0027t in upstream yet, regardless of whether the maintainer tree is rebasing or not. As of now most people are flexible in reviews and don\u0027t require to use it.",
+      "parentUuid": "b53dd21e_a2c57b29",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 8
+      },
+      "revId": "90e3e90391f8095ddbac594abf2ba91426c42cff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
