@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "5024c808_79b648f9",
+        "filename": "drivers/media/platform/rockchip-isp1/capture.h",
+        "patchSetId": 67
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1186555
+      },
+      "writtenOn": "2017-08-16T01:54:17Z",
+      "side": 1,
+      "message": "removed",
+      "parentUuid": "8c471182_692bfdba",
+      "range": {
+        "startLine": 42,
+        "startChar": 0,
+        "endLine": 50,
+        "endChar": 2
+      },
+      "revId": "cb31682fd97e4896ffb63862ec3d6a586a46070b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9331d8ac_4eb64bcc",
         "filename": "drivers/media/platform/rockchip-isp1/capture.h",
         "patchSetId": 67
@@ -131,6 +155,30 @@
       "side": 1,
       "message": "Done",
       "parentUuid": "65cd91f9_335fdace",
+      "range": {
+        "startLine": 91,
+        "startChar": 0,
+        "endLine": 96,
+        "endChar": 0
+      },
+      "revId": "cb31682fd97e4896ffb63862ec3d6a586a46070b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "417575a1_8cb8d31c",
+        "filename": "drivers/media/platform/rockchip-isp1/capture.h",
+        "patchSetId": 67
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1186555
+      },
+      "writtenOn": "2017-08-16T01:54:17Z",
+      "side": 1,
+      "message": "It seems those are not register values,\nso i move them back to capture.h, without specific value.",
+      "parentUuid": "3b27bed3_a962ce34",
       "range": {
         "startLine": 91,
         "startChar": 0,
