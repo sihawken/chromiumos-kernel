@@ -5107,6 +5107,30 @@
     },
     {
       "key": {
+        "uuid": "b76161d3_60d30600",
+        "filename": "drivers/media/platform/rockchip-isp1/rkisp1.c",
+        "patchSetId": 54
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1111429
+      },
+      "writtenOn": "2017-08-16T01:15:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "58d13a57_919650f8",
+      "range": {
+        "startLine": 50,
+        "startChar": 22,
+        "endLine": 50,
+        "endChar": 43
+      },
+      "revId": "eb73bede866f3914a6a30983db4f6fc5b5f909a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "af50a1cf_a182dbe6",
         "filename": "drivers/media/platform/rockchip-isp1/rkisp1.c",
         "patchSetId": 54
@@ -5153,6 +5177,30 @@
     },
     {
       "key": {
+        "uuid": "63ba6783_fffa15df",
+        "filename": "drivers/media/platform/rockchip-isp1/rkisp1.c",
+        "patchSetId": 54
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1111429
+      },
+      "writtenOn": "2017-08-16T01:15:40Z",
+      "side": 1,
+      "message": "Use the struct v4l2_of_endpoint instead of struct cam_itf.",
+      "parentUuid": "a3e41f20_c3077211",
+      "range": {
+        "startLine": 92,
+        "startChar": 31,
+        "endLine": 92,
+        "endChar": 55
+      },
+      "revId": "eb73bede866f3914a6a30983db4f6fc5b5f909a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "bd10c0bb_cd6ac15c",
         "filename": "include/linux/platform_data/rkisp1-platform.h",
         "patchSetId": 54
@@ -5173,6 +5221,30 @@
       "revId": "eb73bede866f3914a6a30983db4f6fc5b5f909a0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "80740685_64d83de7",
+        "filename": "include/linux/platform_data/rkisp1-platform.h",
+        "patchSetId": 54
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1111429
+      },
+      "writtenOn": "2017-08-16T01:15:40Z",
+      "side": 1,
+      "message": "Done\nAnd this file is deleted.",
+      "parentUuid": "bd10c0bb_cd6ac15c",
+      "range": {
+        "startLine": 25,
+        "startChar": 0,
+        "endLine": 83,
+        "endChar": 2
+      },
+      "revId": "eb73bede866f3914a6a30983db4f6fc5b5f909a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
