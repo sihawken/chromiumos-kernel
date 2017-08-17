@@ -16,6 +16,63 @@
 
 #include "util.h"
 
+static DEFINE_MUTEX(per_ipc_ops_mutex);
+static HLIST_HEAD(per_ipc_ops_list);
+static int ipc_priv_token_count;
+
+/*
+ * Call each registered ipc mechanism's function to initialize its
+ * private data.
+ */
+static int init_per_ipc_data(struct ipc_namespace *ns)
+{
+	int ret = 0;
+	struct ipc_priv_ops_entry *entry;
+	struct ipc_priv_data *priv_data;
+
+	mutex_lock(&per_ipc_ops_mutex);
+	INIT_HLIST_HEAD(&ns->ipc_priv_data_list);
+	hlist_for_each_entry(entry, &per_ipc_ops_list, hlist) {
+		priv_data = kzalloc(sizeof(*priv_data), GFP_KERNEL);
+		if (!priv_data) {
+			ret = -ENOMEM;
+			break;
+		}
+		priv_data->token = entry->token;
+		hlist_add_head(&priv_data->hlist, &ns->ipc_priv_data_list);
+		ret = entry->ops->init(ns, entry->token);
+		if (ret != 0)
+			break;
+	}
+	mutex_unlock(&per_ipc_ops_mutex);
+	return ret;
+}
+
+
+/*
+ * Call each registered ipc mechanism's function to destroy
+ * its private data.
+ */
+static void exit_per_ipc_data(struct ipc_namespace *ns)
+{
+	struct ipc_priv_ops_entry *entry;
+	struct ipc_priv_data *data;
+	struct hlist_node *tmp;
+
+	mutex_lock(&per_ipc_ops_mutex);
+	hlist_for_each_entry(entry, &per_ipc_ops_list, hlist) {
+		hlist_for_each_entry_safe(data, tmp,
+				&ns->ipc_priv_data_list, hlist) {
+			if (entry->token == data->token) {
+				entry->ops->exit(ns, entry->token);
+				hlist_del(&data->hlist);
+				kfree(data);
+			}
+		}
+	}
+	mutex_unlock(&per_ipc_ops_mutex);
+}
+
 static struct ipc_namespace *create_ipc_ns(struct user_namespace *user_ns,
 					   struct ipc_namespace *old_ns)
 {
@@ -34,9 +91,18 @@ static struct ipc_namespace *create_ipc_ns(struct user_namespace *user_ns,
 	ns->ns.ops = &ipcns_operations;
 
 	atomic_set(&ns->count, 1);
+
+	err = init_per_ipc_data(ns);
+	if (err) {
+		exit_per_ipc_data(ns);
+		kfree(ns);
+		return ERR_PTR(err);
+	}
+
 	err = mq_init_ns(ns);
 	if (err) {
 		ns_free_inum(&ns->ns);
+		exit_per_ipc_data(ns);
 		kfree(ns);
 		return ERR_PTR(err);
 	}
@@ -95,6 +161,7 @@ static void free_ipc_ns(struct ipc_namespace *ns)
 	sem_exit_ns(ns);
 	msg_exit_ns(ns);
 	shm_exit_ns(ns);
+	exit_per_ipc_data(ns);
 	atomic_dec(&nr_ipc_ns);
 
 	put_user_ns(ns->user_ns);
@@ -164,6 +231,132 @@ static int ipcns_install(struct nsproxy *nsproxy, struct ns_common *new)
 	put_ipc_ns(nsproxy->ipc_ns);
 	nsproxy->ipc_ns = get_ipc_ns(ns);
 	return 0;
+}
+
+int register_ipc_priv_ops(struct ipc_priv_ops *ops)
+{
+	int ret = -EBUSY;
+	struct ipc_priv_ops_entry *entry;
+	struct ipc_priv_data *priv_data;
+
+	/* The register is only allowed in the init IPC namespace */
+	if (&init_ipc_ns != current->nsproxy->ipc_ns)
+		return -EINVAL;
+
+	if (!ops)
+		return -EINVAL;
+
+	entry = kzalloc(sizeof(*entry), GFP_KERNEL);
+	if (!entry)
+		return -ENOMEM;
+
+	entry->ops = ops;
+	entry->token = ipc_priv_token_count;
+
+	mutex_lock(&per_ipc_ops_mutex);
+	hlist_add_head(&entry->hlist, &per_ipc_ops_list);
+
+	/* Create the ipc_priv_data for this IPC */
+	priv_data = kzalloc(sizeof(*priv_data), GFP_KERNEL);
+	if (!priv_data) {
+		ret = -ENOMEM;
+		goto priv_data_err;
+	}
+	priv_data->token = entry->token;
+	hlist_add_head(&priv_data->hlist, &init_ipc_ns.ipc_priv_data_list);
+
+	ret = entry->ops->init(&init_ipc_ns, ipc_priv_token_count);
+	if (ret < 0) {
+		goto init_err;
+	} else {
+		ret = ipc_priv_token_count++;
+		goto success;
+	}
+
+init_err:
+	hlist_del(&priv_data->hlist);
+	kfree(priv_data);
+priv_data_err:
+	hlist_del(&entry->hlist);
+	kfree(entry);
+success:
+	mutex_unlock(&per_ipc_ops_mutex);
+	return ret;
+}
+
+void unregister_per_ipc_ops(int token)
+{
+	struct ipc_priv_ops_entry *entry;
+	struct ipc_priv_data *data;
+	bool found = false;
+
+	/* TODO(pmalani): Need to ensure we are in init NS */
+
+	mutex_lock(&per_ipc_ops_mutex);
+
+	/* First, remove the operations from the per_ipc_ops_list. */
+	hlist_for_each_entry(entry, &per_ipc_ops_list, hlist) {
+		if (entry->token == token) {
+			found = true;
+			break;
+		}
+	}
+	if (found) {
+		entry->ops->exit(&init_ipc_ns, token);
+		hlist_del(&entry->hlist);
+		kfree(entry);
+	}
+
+	found = false;
+	hlist_for_each_entry(data, &init_ipc_ns.ipc_priv_data_list, hlist) {
+		if (data->token == token) {
+			found = true;
+			break;
+		}
+	}
+	if (found) {
+		hlist_del(&data->hlist);
+		kfree(data);
+	}
+
+	mutex_unlock(&per_ipc_ops_mutex);
+}
+
+void ipc_assign_generic_locked(struct ipc_namespace *ns, void *data, int token)
+{
+	struct ipc_priv_data *entry;
+
+	hlist_for_each_entry(entry, &ns->ipc_priv_data_list, hlist) {
+		if (entry->token == token) {
+			entry->gen = data;
+			break;
+		}
+	}
+}
+
+void *ipc_access_generic_locked(struct ipc_namespace *ns, int token)
+{
+	struct ipc_priv_data *entry;
+	void *ret = NULL;
+
+	hlist_for_each_entry(entry, &ns->ipc_priv_data_list, hlist) {
+		if (entry->token == token) {
+			ret = entry->gen;
+			break;
+		}
+	}
+	return ret;
+}
+
+void *ipc_access_generic(struct ipc_namespace *ns, int token)
+{
+	void *ret = NULL;
+
+	mutex_lock(&per_ipc_ops_mutex);
+	ret = ipc_access_generic_locked(ns, token);
+	mutex_unlock(&per_ipc_ops_mutex);
+
+	return ret;
 }
 
 const struct proc_ns_operations ipcns_operations = {
