@@ -76,6 +76,9 @@ static DEFINE_MUTEX(peripc_mutex);
 static struct peripc_operations *peripc_ops;
 
 /*
+ * TODO(pmalani): Make any number of IPC mechanism register per-ipc cookies/data
+ * not only binder.
+ *
  * peripc_operations is a simplified pernet_operations:
  * - allow only one entity to register
  * - allow to register only at boot time (no modules)
