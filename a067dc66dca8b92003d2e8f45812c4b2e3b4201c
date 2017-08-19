@@ -213,6 +213,30 @@
     },
     {
       "key": {
+        "uuid": "56fbc051_ea375d03",
+        "filename": "drivers/media/platform/rk-isp10/cif_isp10.c",
+        "patchSetId": 39
+      },
+      "lineNbr": 727,
+      "author": {
+        "id": 1132822
+      },
+      "writtenOn": "2017-08-19T05:22:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c4833639_f141e483",
+      "range": {
+        "startLine": 726,
+        "startChar": 0,
+        "endLine": 727,
+        "endChar": 36
+      },
+      "revId": "a067dc66dca8b92003d2e8f45812c4b2e3b4201c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ec0ab503_423de277",
         "filename": "drivers/media/platform/rk-isp10/cif_isp10.c",
         "patchSetId": 39
@@ -280,6 +304,30 @@
       "revId": "a067dc66dca8b92003d2e8f45812c4b2e3b4201c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0cf84065_52d0b7fe",
+        "filename": "drivers/media/platform/rk-isp10/cif_isp10.c",
+        "patchSetId": 39
+      },
+      "lineNbr": 1153,
+      "author": {
+        "id": 1132822
+      },
+      "writtenOn": "2017-08-19T05:22:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0a1dc5a0_303acbb0",
+      "range": {
+        "startLine": 1128,
+        "startChar": 0,
+        "endLine": 1153,
+        "endChar": 2
+      },
+      "revId": "a067dc66dca8b92003d2e8f45812c4b2e3b4201c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -400,6 +448,30 @@
     },
     {
       "key": {
+        "uuid": "6d454639_c0c9fb49",
+        "filename": "drivers/media/platform/rk-isp10/cif_isp10.c",
+        "patchSetId": 39
+      },
+      "lineNbr": 1268,
+      "author": {
+        "id": 1132822
+      },
+      "writtenOn": "2017-08-19T05:22:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9aae9a1e_da3d05c6",
+      "range": {
+        "startLine": 1254,
+        "startChar": 0,
+        "endLine": 1268,
+        "endChar": 0
+      },
+      "revId": "a067dc66dca8b92003d2e8f45812c4b2e3b4201c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "839acf51_0444a0df",
         "filename": "drivers/media/platform/rk-isp10/cif_isp10.c",
         "patchSetId": 39
@@ -494,6 +566,30 @@
     },
     {
       "key": {
+        "uuid": "a8609458_c07a13d2",
+        "filename": "drivers/media/platform/rk-isp10/cif_isp10.c",
+        "patchSetId": 39
+      },
+      "lineNbr": 1528,
+      "author": {
+        "id": 1132822
+      },
+      "writtenOn": "2017-08-19T05:22:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c13d80d3_587b7590",
+      "range": {
+        "startLine": 1506,
+        "startChar": 0,
+        "endLine": 1528,
+        "endChar": 43
+      },
+      "revId": "a067dc66dca8b92003d2e8f45812c4b2e3b4201c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "01f8636f_cf8de7a5",
         "filename": "drivers/media/platform/rk-isp10/cif_isp10.c",
         "patchSetId": 39
@@ -561,6 +657,30 @@
       "revId": "a067dc66dca8b92003d2e8f45812c4b2e3b4201c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0ce432bb_c5957fe2",
+        "filename": "drivers/media/platform/rk-isp10/cif_isp10.h",
+        "patchSetId": 39
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1132822
+      },
+      "writtenOn": "2017-08-19T05:22:29Z",
+      "side": 1,
+      "message": "removed",
+      "parentUuid": "967ed2b3_171646b0",
+      "range": {
+        "startLine": 47,
+        "startChar": 30,
+        "endLine": 49,
+        "endChar": 23
+      },
+      "revId": "a067dc66dca8b92003d2e8f45812c4b2e3b4201c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {

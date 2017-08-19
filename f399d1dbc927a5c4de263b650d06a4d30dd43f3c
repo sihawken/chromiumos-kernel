@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "c7a13db3_68d2d837",
+        "filename": "drivers/media/platform/rockchip-isp1/isp.c",
+        "patchSetId": 55
+      },
+      "lineNbr": 338,
+      "author": {
+        "id": 1132822
+      },
+      "writtenOn": "2017-08-19T05:22:29Z",
+      "side": 1,
+      "message": "removed",
+      "parentUuid": "480d2c35_299089ad",
+      "range": {
+        "startLine": 333,
+        "startChar": 0,
+        "endLine": 338,
+        "endChar": 2
+      },
+      "revId": "f399d1dbc927a5c4de263b650d06a4d30dd43f3c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "124c6d61_294bffd5",
         "filename": "drivers/media/platform/rockchip-isp1/mipiphy.c",
         "patchSetId": 55
