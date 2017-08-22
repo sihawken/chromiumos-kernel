@@ -31,8 +31,6 @@
 #define LINK_TRAINING_TIMEOUT_MS	20000
 #define LINK_TRAINING_TRIES		10
 
-#define DPCD_READ_TIMEOUT_MS		5000
-
 void cdn_dp_set_fw_clk(struct cdn_dp_device *dp, unsigned long clk)
 {
 	writel(clk / 1000000, dp->regs + SW_CLK_H);
@@ -288,10 +286,11 @@ int cdn_dp_dpcd_read(struct cdn_dp_device *dp, u32 addr, u8 *data, u16 len)
 {
 	u8 msg[5], reg[5];
 	int ret;
-	unsigned long timeout = jiffies + msecs_to_jiffies(DPCD_READ_TIMEOUT_MS);
-	int retries = 0;
+	int i;
+	int errs = 0;
 
-	while (true) {
+	pr_info("DOUG: %s: %d: starting 10000 reads (fail if 100 errors)\n", __func__, __LINE__);
+	for (i = 0; i < 10000; i++) {
 		msg[0] = (len >> 8) & 0xff;
 		msg[1] = len & 0xff;
 		msg[2] = (addr >> 16) & 0xff;
@@ -299,39 +298,44 @@ int cdn_dp_dpcd_read(struct cdn_dp_device *dp, u32 addr, u8 *data, u16 len)
 		msg[4] = addr & 0xff;
 		ret = cdn_dp_mailbox_send(dp, MB_MODULE_ID_DP_TX, DPTX_READ_DPCD,
 					sizeof(msg), msg);
-		if (ret)
-			return ret;
+		if (ret) {
+			pr_info("DOUG: %s: %d: ret=%d (i=%d)\n", __func__, __LINE__, ret, i);
+			errs++;
+			if (errs > 100)
+				break;
+			continue;
+		}
 
 		ret = cdn_dp_mailbox_validate_receive(dp, MB_MODULE_ID_DP_TX,
 						DPTX_READ_DPCD,
 						sizeof(reg) + len);
-		if (!ret)
-			break;
+		if (ret) {
+			pr_info("DOUG: %s: %d: ret=%d (i=%d)\n", __func__, __LINE__, ret, i);
+			errs++;
+			if (errs > 100)
+				break;
+			continue;
+		}
 
-		/*
-		 * If the the controller in the displayport IP block has
-		 * trouble talking DPCD then it will return a zero length
-		 * response and cdn_dp_mailbox_validate_receive() will report
-		 * -EINVAL.  If that happens, we'll retry.  For other errors
-		 * we fail right away.
-		 */
-		if (ret != -EINVAL)
-			return ret;
+		ret = cdn_dp_mailbox_read_receive(dp, reg, sizeof(reg));
+		if (ret) {
+			pr_info("DOUG: %s: %d: ret=%d (i=%d)\n", __func__, __LINE__, ret, i);
+			errs++;
+			if (errs > 100)
+				break;
+			continue;
+		}
 
-		if (time_after(jiffies, timeout))
-			return -ETIMEDOUT;
-
-		retries++;
+		ret = cdn_dp_mailbox_read_receive(dp, data, len);
+		if (ret) {
+			pr_info("DOUG: %s: %d: ret=%d (i=%d)\n", __func__, __LINE__, ret, i);
+			errs++;
+			if (errs > 100)
+				break;
+			continue;
+		}
 	}
-
-	if (retries)
-		dev_warn(dp->dev, "DPCD read needed %d retries\n", retries);
-
-	ret = cdn_dp_mailbox_read_receive(dp, reg, sizeof(reg));
-	if (ret)
-		return ret;
-
-	ret = cdn_dp_mailbox_read_receive(dp, data, len);
+	pr_info("DOUG: %s: %d: ...done %d reads\n", __func__, __LINE__, i);
 
 	return ret;
 }
