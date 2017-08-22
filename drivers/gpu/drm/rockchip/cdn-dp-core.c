@@ -1059,6 +1059,8 @@ out:
 	return ret;
 }
 
+static bool force_disconnect;
+
 static void cdn_dp_pd_event_work(struct work_struct *work)
 {
 	struct cdn_dp_device *dp = container_of(work, struct cdn_dp_device,
@@ -1080,7 +1082,7 @@ static void cdn_dp_pd_event_work(struct work_struct *work)
 	dp->connected = true;
 
 	/* Not connected, notify userspace to disable the block */
-	if (!cdn_dp_connected_port(dp)) {
+	if (force_disconnect || !cdn_dp_connected_port(dp)) {
 		DRM_DEV_INFO(dp->dev, "Not connected. Disabling cdn\n");
 		dp->connected = false;
 
@@ -1133,6 +1135,30 @@ out:
 	if (old_status != connector->status)
 		drm_kms_helper_hotplug_event(dp->drm_dev);
 }
+
+static ssize_t force_disconnect_store(struct device *dev,
+				      struct device_attribute *attr,
+				      const char *buf, size_t count)
+{
+	struct cdn_dp_device *dp = dev_get_drvdata(dev);
+
+	if ((count > 1) && (buf[0] =='1' || buf[0] == 'y' || buf[0] == 'Y')) {
+		force_disconnect = true;
+		dev_info(dev, "Forcing disconnect\n");
+	} else if ((count > 1) && (buf[0] =='0' || buf[0] == 'n' || buf[0] == 'N')) {
+		force_disconnect = false;
+		dev_info(dev, "Not forcing disconnect\n");
+	} else {
+		dev_info(dev, "Bad input: %s\n", buf);
+		return -EINVAL;
+	}
+
+	schedule_work(&dp->event_work);
+
+	return count;
+}
+static DEVICE_ATTR(force_disconnect, S_IWUSR, NULL, force_disconnect_store);
+
 
 static int cdn_dp_pd_event(struct notifier_block *nb,
 			   unsigned long event, void *priv)
@@ -1483,6 +1509,10 @@ static int cdn_dp_probe(struct platform_device *pdev)
 
 	mutex_init(&dp->lock);
 	dev_set_drvdata(dev, dp);
+
+	ret = device_create_file(dev, &dev_attr_force_disconnect);
+	if (ret)
+		return ret;
 
 	ret = device_create_file(dev, &dev_attr_hdcp_key);
 	if (ret)
