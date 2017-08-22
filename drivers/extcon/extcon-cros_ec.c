@@ -286,7 +286,7 @@ static int extcon_cros_ec_detect_cable(struct cros_ec_extcon_info *info,
 		dp = false;
 		mux = false;
 		hpd = false;
-		dev_dbg(dev, "disconnected\n");
+		dev_info(dev, "DOUG: disconnected\n");
 	} else {
 		int pd_mux_state;
 
@@ -299,8 +299,8 @@ static int extcon_cros_ec_detect_cable(struct cros_ec_extcon_info *info,
 		mux = pd_mux_state & USB_PD_MUX_USB_ENABLED;
 		hpd = pd_mux_state & USB_PD_MUX_HPD_IRQ;
 
-		dev_dbg(dev,
-			"connected role 0x%x pwr type %d dr %d pr %d pol %d mux %d dp %d hpd %d\n",
+		dev_info(dev,
+			"DOUG: connected role 0x%x pwr type %d dr %d pr %d pol %d mux %d dp %d hpd %d\n",
 			role, power_type, dr, pr, polarity, mux, dp, hpd);
 	}
 
@@ -316,7 +316,7 @@ static int extcon_cros_ec_detect_cable(struct cros_ec_extcon_info *info,
 	    info->mux != mux || info->power_type != power_type) {
 		bool host_connected = false, device_connected = false;
 
-		dev_dbg(dev, "Type/Role switch! type = %s role = %s\n",
+		dev_info(dev, "DOUG: Type/Role switch! type = %s role = %s\n",
 			cros_ec_usb_power_type_string(power_type),
 			cros_ec_usb_role_string(dr));
 		info->dr = dr;
@@ -387,9 +387,11 @@ static int extcon_cros_ec_event(struct notifier_block *nb,
 	host_event = cros_ec_get_host_event(ec);
 	if (host_event & (EC_HOST_EVENT_MASK(EC_HOST_EVENT_PD_MCU) |
 			  EC_HOST_EVENT_MASK(EC_HOST_EVENT_USB_MUX))) {
+		dev_info(info->dev, "DOUG: %s %d: OK\n", __func__, __LINE__);
 		extcon_cros_ec_detect_cable(info, false);
 		return NOTIFY_OK;
 	}
+	dev_info(info->dev, "DOUG: %s %d: DONE\n", __func__, __LINE__);
 	return NOTIFY_DONE;
 }
 
