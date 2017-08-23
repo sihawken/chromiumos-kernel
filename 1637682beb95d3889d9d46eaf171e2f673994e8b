@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1e6fd158_44fccbd5",
+        "filename": "drivers/gpu/drm/i915/intel_display.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 807,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-08-23T04:32:17Z",
+      "side": 1,
+      "message": "mdelay() is probably not a good idea, since it\u0027s a busy waiting loop.\n\nFirst of all, what\u0027s the reason to wait here?",
+      "range": {
+        "startLine": 807,
+        "startChar": 2,
+        "endLine": 807,
+        "endChar": 8
+      },
+      "revId": "1637682beb95d3889d9d46eaf171e2f673994e8b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
