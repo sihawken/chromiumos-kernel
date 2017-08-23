@@ -59,6 +59,7 @@ static struct dentry *binder_debugfs_dir_entry_root;
 static struct dentry *binder_debugfs_dir_entry_proc;
 static int binder_last_id;
 static int binder_device_count;
+static int binder_ipc_priv_token = -1;
 static struct workqueue_struct *binder_deferred_workqueue;
 
 #define BINDER_DEBUG_ENTRY(name) \
@@ -444,7 +445,7 @@ static void put_binder_ns(struct binder_namespace *binder_ns)
 
 static struct binder_namespace *current_binder_ns(void)
 {
-	return ipc_access_generic(current->nsproxy->ipc_ns);
+	return ipc_access_generic(current->nsproxy->ipc_ns, binder_ipc_priv_token);
 }
 
 static struct binder_context *create_ns_contexts(
@@ -491,30 +492,30 @@ static struct binder_namespace *create_binder_ns(void)
 	return binder_ns;
 }
 
-int binder_init_ns(struct ipc_namespace *ipcns)
+int binder_init_ns(struct ipc_namespace *ipcns, int token)
 {
 	struct binder_namespace *binder_ns;
 	int ret = -ENOMEM;
 
 	binder_ns = create_binder_ns();
 	if (binder_ns) {
-		ipc_assign_generic(ipcns, binder_ns);
+		ipc_assign_generic(ipcns, binder_ns, token);
 		ret = 0;
 	}
 
 	return ret;
 }
 
-void binder_exit_ns(struct ipc_namespace *ipcns)
+void binder_exit_ns(struct ipc_namespace *ipcns, int token)
 {
 	struct binder_namespace *binder_ns;
 
-	binder_ns = ipc_access_generic(ipcns);
+	binder_ns = ipc_access_generic(ipcns, token);
 	if (binder_ns)
 		put_binder_ns(binder_ns);
 }
 
-struct peripc_operations binder_peripc_ops = {
+struct ipc_priv_ops binder_per_ipc_ops = {
 	.init = binder_init_ns,
 	.exit = binder_exit_ns,
 };
@@ -4539,14 +4540,11 @@ static int __init binder_init(void)
 			goto err_init_binder_device_failed;
 	}
 
-	/*
-	 * Register the binder driver with the peripc ops for ipc namespaces.
-	 * Note that the first time this is called, a binder namespace will
-	 * get initialized with the registered devices.
-	 */
-	ret = register_peripc_ops(&binder_peripc_ops);
+	ret = register_ipc_priv_ops(&binder_per_ipc_ops);
 	if (ret < 0)
 		goto err_init_binder_device_failed;
+	binder_ipc_priv_token = ret;
+	ret = 0;
 
 	return ret;
 

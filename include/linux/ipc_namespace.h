@@ -18,6 +18,12 @@ struct ipc_ids {
 	int next_id;
 };
 
+struct ipc_priv_data {
+	struct hlist_node hlist;
+	int	token;
+	void	*gen;
+};
+
 struct ipc_namespace {
 	atomic_t	count;
 	struct ipc_ids	ids[3];
@@ -61,8 +67,14 @@ struct ipc_namespace {
 
 	struct ns_common ns;
 
-	/* allow others to piggyback on ipc_namesspaces */
-	void *gen;			/* for others' private stuff */
+	/*
+	 * Per-ipc data that a specific IPC mechanism
+	 * may want to store. This can only be accessed
+	 * through helper functions specified in
+	 * util.h.
+	 */
+	struct hlist_head ipc_priv_data_list;
+	struct mutex priv_data_lock;
 };
 
 /*
@@ -71,25 +83,33 @@ struct ipc_namespace {
  * 2. call ipc_assign_generic() to put private data on the ipc_namespace
  * 3. call ipc_access_generic() to access the private data
  * 4. do not change the pointer during the lifetime of ipc_namespace
- *
- * Modeled after generic net-ns pointers (commit dec827d), simplified for
- * a single user case for now:
- * 5. only one caller can register at a time
- * 6. caller must register at boot time (not to be used by modules)
  */
-struct peripc_operations {
-	int (*init)(struct ipc_namespace *);
-	void (*exit)(struct ipc_namespace *);
+struct ipc_priv_ops_entry {
+	struct hlist_node hlist;
+	int token;
+	struct ipc_priv_ops *ops;
 };
 
-static inline void ipc_assign_generic(struct ipc_namespace *ns, void *data)
-{ ns->gen = data; }
+/*
+ * Functions used to initialize and remove ipc-specific data.
+ */
+struct ipc_priv_ops {
+	int (*init)(struct ipc_namespace *, int token);
+	void (*exit)(struct ipc_namespace *, int token);
+};
 
-static inline void *ipc_access_generic(struct ipc_namespace *ns)
-{ return ns->gen; }
-
-extern int register_peripc_ops(struct peripc_operations *ops);
-extern void unregister_peripc_ops(struct peripc_operations *ops);
+/*
+ * Register an IPC mechanism's private operations to manage per-ipc data.
+ *
+ * Will also initialize the per-ipc data for this ipc in the
+ * init ipc namespace.
+ *
+ * Returns:
+ * 	integer token used to look-up IPC data and functions on success
+ * 	negative errno otherwise
+ */
+int register_ipc_priv_ops(struct ipc_priv_ops *ops);
+void unregister_per_ipc_ops(int token);
 
 extern struct ipc_namespace init_ipc_ns;
 extern atomic_t nr_ipc_ns;
@@ -186,4 +206,43 @@ static inline struct ctl_table_header *mq_register_sysctl_table(void)
 }
 
 #endif /* CONFIG_POSIX_MQUEUE_SYSCTL */
+
+static inline void ipc_assign_generic(struct ipc_namespace *ns, void *data, int token)
+{
+	struct ipc_priv_data *entry;
+	struct hlist_node *tmp;
+
+	pr_err("%s(): calling assign_generic with token=%d.\n", __func__, token);
+	mutex_lock(&ns->priv_data_lock);
+	hlist_for_each_entry_safe(entry, tmp, &ns->ipc_priv_data_list, hlist) {
+		pr_err("%s(): entry with token:%d\n", __func__, token);
+		if (entry->token == token) {
+			entry->gen = data;
+			goto success;
+		}
+	}
+	pr_err("%s(): priv data slot with token=%d not found.\n", __func__, token);
+success:
+	mutex_unlock(&ns->priv_data_lock);
+}
+
+static inline void *ipc_access_generic(struct ipc_namespace *ns, int token)
+{
+	struct ipc_priv_data *entry;
+	struct hlist_node *tmp;
+	void *ret = NULL;
+
+	mutex_lock(&ns->priv_data_lock);
+	hlist_for_each_entry_safe(entry, tmp, &ns->ipc_priv_data_list, hlist) {
+		if (entry->token == token) {
+			ret = entry->gen;
+			goto success;
+		}
+	}
+	pr_err("%s(): priv data with token=%d not found.\n", __func__, token);
+success:
+	mutex_unlock(&ns->priv_data_lock);
+	return ret;
+}
+
 #endif

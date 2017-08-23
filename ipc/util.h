@@ -47,8 +47,8 @@ static inline void msg_exit_ns(struct ipc_namespace *ns) { }
 static inline void shm_exit_ns(struct ipc_namespace *ns) { }
 #endif
 
-int init_peripc_ns(struct ipc_namespace *ns);
-void exit_peripc_ns(struct ipc_namespace *ns);
+int init_per_ipc_ns(struct ipc_namespace *ns);
+void exit_per_ipc_ns(struct ipc_namespace *ns);
 
 struct ipc_rcu {
 	struct rcu_head rcu;

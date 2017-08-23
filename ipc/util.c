@@ -71,68 +71,137 @@ struct ipc_proc_iface {
 	int (*show)(struct seq_file *, void *);
 };
 
-/* allow others to piggyback on ipc_namespace */
-static DEFINE_MUTEX(peripc_mutex);
-static struct peripc_operations *peripc_ops;
+static DEFINE_MUTEX(per_ipc_ops_mutex);
+static HLIST_HEAD(per_ipc_ops_list);
+static int ipc_priv_token_count;
 
-/*
- * TODO(pmalani): Make any number of IPC mechanism register per-ipc cookies/data
- * not only binder.
- *
- * peripc_operations is a simplified pernet_operations:
- * - allow only one entity to register
- * - allow to register only at boot time (no modules)
- * (these assumptions make the code much simpler)
- */
 
-static int init_peripc_count;
-
-/* caller hold peripc_mutex */
-int init_peripc_ns(struct ipc_namespace *ns)
+int init_per_ipc_ns(struct ipc_namespace *ns)
 {
 	int ret = 0;
+	struct ipc_priv_ops_entry *entry;
+	struct hlist_node *tmp;
+	struct ipc_priv_data *priv_data;
 
-	if (peripc_ops && peripc_ops->init)
-		ret = peripc_ops->init(ns);
-	if (ret == 0)
-		init_peripc_count++;
+	mutex_lock(&per_ipc_ops_mutex);
+	hlist_for_each_entry_safe(entry, tmp, &per_ipc_ops_list, hlist) {
+		priv_data = kzalloc(sizeof(*priv_data), GFP_KERNEL);
+		if (!priv_data) {
+			ret = -ENOMEM;
+			break;
+		}
+		priv_data->token = entry->token;
+		hlist_add_head(&priv_data->hlist,&ns->ipc_priv_data_list);
+		ret = entry->ops->init(ns, entry->token);
+	}
+	mutex_unlock(&per_ipc_ops_mutex);
 	return ret;
 }
 
-/* caller hold peripc_mutex */
-void exit_peripc_ns(struct ipc_namespace *ns)
+void exit_per_ipc_ns(struct ipc_namespace *ns)
 {
-	if (peripc_ops && peripc_ops->exit)
-		peripc_ops->exit(ns);
-	init_peripc_count--;
+	struct ipc_priv_ops_entry *entry;
+	struct hlist_node *tmp;
+
+	mutex_lock(&per_ipc_ops_mutex);
+	hlist_for_each_entry_safe(entry, tmp, &per_ipc_ops_list, hlist) {
+		entry->ops->exit(ns, entry->token);
+	}
+	mutex_unlock(&per_ipc_ops_mutex);
 }
 
-int register_peripc_ops(struct peripc_operations *ops)
+int register_ipc_priv_ops(struct ipc_priv_ops *ops)
 {
 	int ret = -EBUSY;
-
-	mutex_lock(&peripc_mutex);
-	/* must be first register, and only init ipc_namespace exists */
-	if (peripc_ops == NULL && init_peripc_count == 0) {
-		peripc_ops = ops;
-		ret = init_peripc_ns(&init_ipc_ns);
-		if (ret < 0)
-			peripc_ops = NULL;
+	struct ipc_priv_ops_entry *entry;
+	struct ipc_priv_data *priv_data;
+	if (!ops) {
+		return -EINVAL;
 	}
-	mutex_unlock(&peripc_mutex);
+
+	entry = kzalloc(sizeof(*entry), GFP_KERNEL);
+	if (!entry) {
+		return -ENOMEM;
+	}
+
+	entry->ops = ops;
+	entry->token = ipc_priv_token_count;
+
+	mutex_lock(&per_ipc_ops_mutex);
+	hlist_add_head(&entry->hlist, &per_ipc_ops_list);
+
+	/* Create the ipc_priv_data for this IPC */
+	priv_data = kzalloc(sizeof(*priv_data), GFP_KERNEL);
+	if (!priv_data) {
+		ret = -ENOMEM;
+		goto priv_data_err;
+	}
+	priv_data->token = entry->token;
+	hlist_add_head(&priv_data->hlist, &init_ipc_ns.ipc_priv_data_list);
+
+	/*
+	 * TODO(pmalani): Need to ensure we are in init_ipc_ns.
+	 * Maybe make this function only callable from init.
+	 */
+	ret = entry->ops->init(&init_ipc_ns, ipc_priv_token_count);
+	if (ret < 0) {
+		goto init_err;
+	} else {
+		ret = ipc_priv_token_count++;
+		goto success;
+	}
+
+init_err:
+	hlist_del(&priv_data->hlist);
+	kfree(priv_data);
+priv_data_err:
+	hlist_del(&entry->hlist);
+	kfree(entry);
+success:
+	mutex_unlock(&per_ipc_ops_mutex);
 	return ret;
 }
 
-void unregister_peripc_ops(struct peripc_operations *ops)
+void unregister_per_ipc_ops(int token)
 {
-	mutex_lock(&peripc_mutex);
-	/* sanity:  be same as registered, and no other ipc ns (beyond init) */
-	BUG_ON(peripc_ops != ops);
-	BUG_ON(init_peripc_count != 1);
-	if (ops->exit)
-		exit_peripc_ns(&init_ipc_ns);
-	peripc_ops = NULL;
-	mutex_unlock(&peripc_mutex);
+	struct ipc_priv_ops_entry *entry;
+	struct ipc_priv_data       *data;
+	struct hlist_node *tmp;
+	bool found = false;
+
+	/* TODO(pmalani): Need to ensure we are in init NS */
+
+	mutex_lock(&per_ipc_ops_mutex);
+
+	/* First, remove the operations from the per_ipc_ops_list. */
+	hlist_for_each_entry_safe(entry, tmp, &per_ipc_ops_list, hlist) {
+		if (entry->token == token) {
+			found = true;
+			break;
+		}
+	}
+
+	if (found) {
+		entry->ops->exit(&init_ipc_ns, token);
+		hlist_del(&entry->hlist);
+		kfree(entry);
+	}
+
+	found = false;
+
+	/* Then, remove the priv data entry from init_ns. */
+	hlist_for_each_entry_safe(data, tmp, &init_ipc_ns.ipc_priv_data_list, hlist) {
+		if (data->token == token) {
+			found = true;
+			break;
+		}
+	}
+
+	if (found) {
+		hlist_del(&data->hlist);
+		kfree(data);
+	}
+	mutex_unlock(&per_ipc_ops_mutex);
 }
 
 /**
