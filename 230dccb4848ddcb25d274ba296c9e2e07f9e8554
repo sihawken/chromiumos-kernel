@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "98f72084_f23eb5de",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1136209
+      },
+      "writtenOn": "2017-08-23T22:06:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d66b8992_3130c5b1",
+      "range": {
+        "startLine": 11,
+        "startChar": 18,
+        "endLine": 11,
+        "endChar": 42
+      },
+      "revId": "230dccb4848ddcb25d274ba296c9e2e07f9e8554",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7efc7854_ce686e91",
         "filename": "/COMMIT_MSG",
         "patchSetId": 1
@@ -36,6 +60,30 @@
       "writtenOn": "2017-08-22T16:47:51Z",
       "side": 1,
       "message": "nit: extra space.",
+      "range": {
+        "startLine": 15,
+        "startChar": 1,
+        "endLine": 15,
+        "endChar": 2
+      },
+      "revId": "230dccb4848ddcb25d274ba296c9e2e07f9e8554",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e9478b8d_81f9f499",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1136209
+      },
+      "writtenOn": "2017-08-23T22:06:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7efc7854_ce686e91",
       "range": {
         "startLine": 15,
         "startChar": 1,
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "2b99ae2b_6efde91c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1136209
+      },
+      "writtenOn": "2017-08-23T22:06:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cb38a74b_c9107836",
+      "range": {
+        "startLine": 17,
+        "startChar": 1,
+        "endLine": 17,
+        "endChar": 2
+      },
+      "revId": "230dccb4848ddcb25d274ba296c9e2e07f9e8554",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "354b1fd1_e3343221",
         "filename": "/COMMIT_MSG",
         "patchSetId": 1
@@ -82,6 +154,30 @@
       "writtenOn": "2017-08-22T16:47:51Z",
       "side": 1,
       "message": "nit: extra space.",
+      "range": {
+        "startLine": 20,
+        "startChar": 1,
+        "endLine": 20,
+        "endChar": 2
+      },
+      "revId": "230dccb4848ddcb25d274ba296c9e2e07f9e8554",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "51a194a3_16f688f2",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1136209
+      },
+      "writtenOn": "2017-08-23T22:06:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "354b1fd1_e3343221",
       "range": {
         "startLine": 20,
         "startChar": 1,
