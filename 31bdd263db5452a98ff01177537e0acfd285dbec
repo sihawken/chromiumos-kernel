@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fa2139ad_5ae8fc83",
+        "filename": "drivers/gpu/drm/rockchip/cdn-dp-core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 359,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2017-08-23T18:21:13Z",
+      "side": 1,
+      "message": "nit: I\u0027d probably put this after the definition of \"cdn_dp_atomic_connector_funcs\".  Right now you\u0027re splitting up two function that are used to fill in that structure.",
+      "range": {
+        "startLine": 349,
+        "startChar": 0,
+        "endLine": 359,
+        "endChar": 0
+      },
+      "revId": "31bdd263db5452a98ff01177537e0acfd285dbec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
