@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d5d4e093_da3a4733",
+        "filename": "drivers/media/v4l2-core/videobuf2-core.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1271,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-08-24T11:28:01Z",
+      "side": 0,
+      "message": "This is unrelated, shouldn\u0027t change it in this CL.",
+      "range": {
+        "startLine": 1270,
+        "startChar": 0,
+        "endLine": 1271,
+        "endChar": 1
+      },
+      "revId": "058a338fcb7720e1f3b82b9fd7d462a7b86fc5ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

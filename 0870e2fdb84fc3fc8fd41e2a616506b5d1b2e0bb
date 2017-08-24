@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "10a8aee9_22ddab07",
+        "filename": "drivers/media/v4l2-core/videobuf2-core.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1827,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-08-24T11:28:01Z",
+      "side": 1,
+      "message": "This was also not a part of original patch.",
+      "range": {
+        "startLine": 1823,
+        "startChar": 0,
+        "endLine": 1827,
+        "endChar": 0
+      },
+      "revId": "0870e2fdb84fc3fc8fd41e2a616506b5d1b2e0bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dd2fe5ee_0010bff7",
+        "filename": "drivers/media/v4l2-core/videobuf2-core.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 2181,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-08-24T11:28:01Z",
+      "side": 1,
+      "message": "Neither was this.",
+      "range": {
+        "startLine": 2181,
+        "startChar": 0,
+        "endLine": 2181,
+        "endChar": 56
+      },
+      "revId": "0870e2fdb84fc3fc8fd41e2a616506b5d1b2e0bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "09da3c28_b04cf888",
+        "filename": "include/media/videobuf2-core.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 381,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-08-24T11:28:01Z",
+      "side": 1,
+      "message": "Not a part of original patch.",
+      "range": {
+        "startLine": 378,
+        "startChar": 0,
+        "endLine": 381,
+        "endChar": 66
+      },
+      "revId": "0870e2fdb84fc3fc8fd41e2a616506b5d1b2e0bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8f5b6a44_d711d34f",
+        "filename": "include/media/videobuf2-core.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 427,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-08-24T11:28:01Z",
+      "side": 1,
+      "message": "Ditto.",
+      "range": {
+        "startLine": 426,
+        "startChar": 0,
+        "endLine": 427,
+        "endChar": 38
+      },
+      "revId": "0870e2fdb84fc3fc8fd41e2a616506b5d1b2e0bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "436d46fb_0881e500",
+        "filename": "include/media/videobuf2-core.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 577,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-08-24T11:28:01Z",
+      "side": 1,
+      "message": "Ditto.",
+      "range": {
+        "startLine": 568,
+        "startChar": 0,
+        "endLine": 577,
+        "endChar": 0
+      },
+      "revId": "0870e2fdb84fc3fc8fd41e2a616506b5d1b2e0bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
