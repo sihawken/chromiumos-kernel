@@ -2019,7 +2019,7 @@ static int xhci_reserve_host_resources(struct xhci_hcd *xhci,
 
 	added_eps = xhci_count_num_new_endpoints(xhci, ctrl_ctx);
 	if (xhci->num_active_eps + added_eps > xhci->limit_active_eps) {
-		xhci_dbg_trace(xhci, trace_xhci_dbg_quirks,
+		xhci_err(xhci,
 				"Not enough ep ctxs: "
 				"%u active, need to add %u, limit is %u.",
 				xhci->num_active_eps, added_eps,
@@ -2027,7 +2027,7 @@ static int xhci_reserve_host_resources(struct xhci_hcd *xhci,
 		return -ENOMEM;
 	}
 	xhci->num_active_eps += added_eps;
-	xhci_dbg_trace(xhci, trace_xhci_dbg_quirks,
+	xhci_err(xhci,
 			"Adding %u ep ctxs, %u now active.", added_eps,
 			xhci->num_active_eps);
 	return 0;
@@ -2046,7 +2046,7 @@ static void xhci_free_host_resources(struct xhci_hcd *xhci,
 
 	num_failed_eps = xhci_count_num_new_endpoints(xhci, ctrl_ctx);
 	xhci->num_active_eps -= num_failed_eps;
-	xhci_dbg_trace(xhci, trace_xhci_dbg_quirks,
+	xhci_err(xhci,
 			"Removing %u failed ep ctxs, %u now active.",
 			num_failed_eps,
 			xhci->num_active_eps);
@@ -2066,7 +2066,7 @@ static void xhci_finish_resource_reservation(struct xhci_hcd *xhci,
 	num_dropped_eps = xhci_count_num_dropped_endpoints(xhci, ctrl_ctx);
 	xhci->num_active_eps -= num_dropped_eps;
 	if (num_dropped_eps)
-		xhci_dbg_trace(xhci, trace_xhci_dbg_quirks,
+		xhci_err(xhci,
 				"Removing %u dropped ep ctxs, %u now active.",
 				num_dropped_eps,
 				xhci->num_active_eps);
@@ -2229,7 +2229,7 @@ static int xhci_check_bw_table(struct xhci_hcd *xhci,
 	 * that the HS bus has enough bandwidth if we are activing a new TT.
 	 */
 	if (virt_dev->tt_info) {
-		xhci_dbg_trace(xhci, trace_xhci_dbg_quirks,
+		xhci_err(xhci,
 				"Recalculating BW for rootport %u",
 				virt_dev->real_port);
 		if (xhci_check_tt_bw_table(xhci, virt_dev, old_active_eps)) {
@@ -2237,12 +2237,12 @@ static int xhci_check_bw_table(struct xhci_hcd *xhci,
 					"newly activated TT.\n");
 			return -ENOMEM;
 		}
-		xhci_dbg_trace(xhci, trace_xhci_dbg_quirks,
+		xhci_err(xhci,
 				"Recalculating BW for TT slot %u port %u",
 				virt_dev->tt_info->slot_id,
 				virt_dev->tt_info->ttport);
 	} else {
-		xhci_dbg_trace(xhci, trace_xhci_dbg_quirks,
+		xhci_err(xhci,
 				"Recalculating BW for rootport %u",
 				virt_dev->real_port);
 	}
@@ -2351,7 +2351,7 @@ static int xhci_check_bw_table(struct xhci_hcd *xhci,
 			xhci->rh_bw[port_index].num_active_tts;
 	}
 
-	xhci_dbg_trace(xhci, trace_xhci_dbg_quirks,
+	xhci_err(xhci,
 		"Final bandwidth: %u, Limit: %u, Reserved: %u, "
 		"Available: %u " "percent",
 		bw_used, max_bandwidth, bw_reserved,
@@ -2678,8 +2678,10 @@ static int xhci_configure_endpoint(struct xhci_hcd *xhci,
 				xhci->num_active_eps);
 		return -ENOMEM;
 	}
-	if ((xhci->quirks & XHCI_SW_BW_CHECKING) &&
-	    xhci_reserve_bandwidth(xhci, virt_dev, command->in_ctx)) {
+	xhci_err(xhci, "xhci_configure_endpoint: "
+					"active endpoint contexts = %u\n",
+					xhci->num_active_eps);
+	if (xhci_reserve_bandwidth(xhci, virt_dev, command->in_ctx)) {
 		if ((xhci->quirks & XHCI_EP_LIMIT_QUIRK))
 			xhci_free_host_resources(xhci, ctrl_ctx);
 		spin_unlock_irqrestore(&xhci->lock, flags);
@@ -3428,7 +3430,7 @@ void xhci_free_device_endpoint_resources(struct xhci_hcd *xhci,
 	}
 	xhci->num_active_eps -= num_dropped_eps;
 	if (num_dropped_eps)
-		xhci_dbg_trace(xhci, trace_xhci_dbg_quirks,
+		xhci_err(xhci,
 				"Dropped %u ep ctxs, flags = 0x%x, "
 				"%u now active.",
 				num_dropped_eps, drop_flags,
@@ -3691,14 +3693,14 @@ void xhci_free_dev(struct usb_hcd *hcd, struct usb_device *udev)
 static int xhci_reserve_host_control_ep_resources(struct xhci_hcd *xhci)
 {
 	if (xhci->num_active_eps + 1 > xhci->limit_active_eps) {
-		xhci_dbg_trace(xhci, trace_xhci_dbg_quirks,
+		xhci_err(xhci,
 				"Not enough ep ctxs: "
 				"%u active, need to add 1, limit is %u.",
 				xhci->num_active_eps, xhci->limit_active_eps);
 		return -ENOMEM;
 	}
 	xhci->num_active_eps += 1;
-	xhci_dbg_trace(xhci, trace_xhci_dbg_quirks,
+	xhci_err(xhci,
 			"Adding 1 ep ctx, %u now active.",
 			xhci->num_active_eps);
 	return 0;
