@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "04baec99_b2c55606",
+        "filename": "arch/arm64/boot/dts/rockchip/rk3399-gru-scarlet.dtsi",
+        "patchSetId": 5
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1112825
+      },
+      "writtenOn": "2017-08-24T23:34:04Z",
+      "side": 1,
+      "message": "nit: This comment is redundant, the misc section is opened a few entries above. Since it would be the only entry an AUDIO section probably doesn\u0027t make much sense, so I suggest to just drop the comment and leave the node in MISC.\n\nSame for nefario.",
+      "range": {
+        "startLine": 125,
+        "startChar": 1,
+        "endLine": 125,
+        "endChar": 11
+      },
+      "revId": "75f2e063b11812954eaedb1331604fadd95d16fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bb39f824_9fcb4e20",
+        "filename": "arch/arm64/boot/dts/rockchip/rk3399-gru-scarlet.dtsi",
+        "patchSetId": 5
+      },
+      "lineNbr": 287,
+      "author": {
+        "id": 1112825
+      },
+      "writtenOn": "2017-08-24T23:34:04Z",
+      "side": 1,
+      "message": "it seems like this will disappear soon ( https://patchwork.kernel.org/patch/9918995/), but if we want to merge this before it is needed.\n\nSame for nefario.",
+      "range": {
+        "startLine": 287,
+        "startChar": 1,
+        "endLine": 287,
+        "endChar": 60
+      },
+      "revId": "75f2e063b11812954eaedb1331604fadd95d16fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
