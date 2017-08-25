@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e2f11997_1dd55433",
+        "filename": "drivers/phy/phy-rockchip-typec.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 564,
+      "author": {
+        "id": 1114394
+      },
+      "writtenOn": "2017-08-25T01:46:47Z",
+      "side": 1,
+      "message": "Note that the most significant bit is the calibration code sign bit, and is always 1’b0 in this application.\nSo CMN_TXPUCAL_CTRL[6:0] is written to TX_DIG_CTRL_REG_2[5:0] make sense as well.",
+      "range": {
+        "startLine": 562,
+        "startChar": 2,
+        "endLine": 564,
+        "endChar": 10
+      },
+      "revId": "251f81296771ce2bf525abbdda3892300d3d8616",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
