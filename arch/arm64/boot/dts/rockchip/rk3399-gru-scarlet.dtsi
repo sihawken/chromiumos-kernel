@@ -98,6 +98,10 @@
 		pwm-delay-us = <10000>;
 	};
 
+	cdn_dp: dp@fec00000 {
+		phys = <&tcphy0_dp>;
+	};
+
 	ppvarn_lcd: ppvarn-lcd {
 		compatible = "regulator-fixed";
 		regulator-name = "ppvarn_lcd";
@@ -211,6 +215,10 @@ pp900_emmcpll: &pp900_s3 {
 
 		reset-gpios = <&gpio0 10 GPIO_ACTIVE_LOW>;
 	};
+};
+
+&cdn_dp {
+	extcon = <&usbc_extcon0>;
 };
 
 &cros_ec {
