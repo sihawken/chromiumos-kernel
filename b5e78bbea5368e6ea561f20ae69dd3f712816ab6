@@ -22,6 +22,98 @@
       "revId": "b5e78bbea5368e6ea561f20ae69dd3f712816ab6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a32a3eb3_c1dd914c",
+        "filename": "drivers/media/pci/intel/ipu3/ipu3-cio2.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1653,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-08-26T04:34:39Z",
+      "side": 1,
+      "message": "We\u0027re missing a call to vb2_dma_sg_cleanup_ctx() with this. Please add label on the error path for this.",
+      "range": {
+        "startLine": 1653,
+        "startChar": 7,
+        "endLine": 1653,
+        "endChar": 25
+      },
+      "revId": "b5e78bbea5368e6ea561f20ae69dd3f712816ab6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5f5b9228_3959ab3e",
+        "filename": "drivers/media/pci/intel/ipu3/ipu3-cio2.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1666,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-08-26T04:34:39Z",
+      "side": 1,
+      "message": "This is still not fully correct, because cio2_queue_init() might fail for i !\u003d 0. I\u0027d suggest moving the whole loop to a helper function cio2_init_queues(), which undoes initialization for earlier queues if one fails.",
+      "range": {
+        "startLine": 1666,
+        "startChar": 8,
+        "endLine": 1666,
+        "endChar": 35
+      },
+      "revId": "b5e78bbea5368e6ea561f20ae69dd3f712816ab6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "48abebe9_d9396d2e",
+        "filename": "drivers/media/pci/intel/ipu3/ipu3-cio2.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1696,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-08-26T04:34:39Z",
+      "side": 1,
+      "message": "As per my comment above, cio2_init_queues() would guarantee that either all or none queues are initialized, so you could just always iterate from 0 to CIO2_QUEUES. (Or have a helper function, cio2_exit_queues(), for symmetry.)",
+      "range": {
+        "startLine": 1695,
+        "startChar": 0,
+        "endLine": 1696,
+        "endChar": 41
+      },
+      "revId": "b5e78bbea5368e6ea561f20ae69dd3f712816ab6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "caeaea26_152ddb7b",
+        "filename": "drivers/media/pci/intel/ipu3/ipu3-cio2.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1701,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-08-26T04:34:39Z",
+      "side": 1,
+      "message": "This is still incorrect. There should be a label fail_cleanup_ctx here.",
+      "range": {
+        "startLine": 1701,
+        "startChar": 0,
+        "endLine": 1701,
+        "endChar": 57
+      },
+      "revId": "b5e78bbea5368e6ea561f20ae69dd3f712816ab6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
