@@ -22,6 +22,23 @@
       "revId": "251f81296771ce2bf525abbdda3892300d3d8616",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "645bc1f4_fcf8eb0c",
+        "filename": "drivers/phy/phy-rockchip-typec.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 639,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2017-08-27T14:19:56Z",
+      "side": 1,
+      "message": "Ah, that explains the non-use of BIT() before. Still think it might be better to use BIT() in the first patch to avoid the almost inevitable feedback that BIT should be used.",
+      "revId": "251f81296771ce2bf525abbdda3892300d3d8616",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
