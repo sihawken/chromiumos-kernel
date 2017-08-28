@@ -254,6 +254,28 @@ analogix_dp_set_lane_lane_pre_emphasis(struct analogix_dp_device *dp,
 	}
 }
 
+static int analogix_dp_set_pwm_passthru(struct analogix_dp_device *dp)
+{
+	uint8_t value;
+	int ret = 0;
+
+	ret = drm_dp_dpcd_readb(&dp->aux, DP_EDP_BACKLIGHT_MODE_SET_REGISTER,
+				&value);
+	if (ret != 1)
+		return ret;
+
+	value &= ~(DP_EDP_BACKLIGHT_CONTROL_MODE_MASK);
+	value |= DP_EDP_BACKLIGHT_CONTROL_MODE_PWM |
+		 DP_EDP_BACKLIGHT_FREQ_PWM_PIN_PASSTHRU_ENABLE;
+	dev_err(dp->dev, "amstan setting dpcd[%04x]=%02x\n",
+		DP_EDP_BACKLIGHT_MODE_SET_REGISTER, value);
+
+	ret = drm_dp_dpcd_writeb(&dp->aux, DP_EDP_BACKLIGHT_MODE_SET_REGISTER,
+				 value);
+
+	return ret;
+}
+
 static int analogix_dp_link_start(struct analogix_dp_device *dp)
 {
 	u8 buf[4];
@@ -317,6 +339,10 @@ static int analogix_dp_link_start(struct analogix_dp_device *dp)
 
 	retval = drm_dp_dpcd_write(&dp->aux, DP_TRAINING_LANE0_SET, buf,
 				   lane_count);
+	if (retval < 0)
+		return retval;
+
+	retval = analogix_dp_set_pwm_passthru(dp);
 	if (retval < 0)
 		return retval;
 
