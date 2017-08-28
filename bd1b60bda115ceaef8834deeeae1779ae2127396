@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6fda3f14_c445d9ce",
+        "filename": "drivers/gpu/drm/bridge/analogix/analogix_dp_core.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 261,
+      "author": {
+        "id": 1113904
+      },
+      "writtenOn": "2017-08-28T20:55:51Z",
+      "side": 1,
+      "message": "This kinda simplifies what\u0027s going on, not sure how deep we want to go with it though. There\u0027s a whole system of specifying backlight brightness/pwm, there\u0027s ways to even make its own brightness (without using an external pin).\n\nThe following things would need to be set for this to work:\nEDP_BACKLIGHT_ADJUSTMENT_CAPABILITY_REGISTER\n* BACKLIGHT_BRIGHTNESS_PWM_PIN_CAPABLE \u003d\u003d 1\n* BACKLIGHT_FREQ_PWM_PIN_PASS-THRU_CAPABLE \u003d\u003d 1\n\nThere might be more required, but I\u0027m not sure exactly what.\n\nThere\u0027s also a possibility that  drm_dp_dpcd_writeb fails if we try enabling this without the capabilities allowing it.\n\nAny suggestions on how deep we should go? I would like to avoid writing a whole EDP backlight control framework.",
+      "revId": "bd1b60bda115ceaef8834deeeae1779ae2127396",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "703773a9_15e9cadc",
+        "filename": "drivers/gpu/drm/bridge/analogix/analogix_dp_core.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 345,
+      "author": {
+        "id": 1113904
+      },
+      "writtenOn": "2017-08-28T20:55:51Z",
+      "side": 1,
+      "message": "The idea here would be to have a dts flag that enables this.",
+      "revId": "bd1b60bda115ceaef8834deeeae1779ae2127396",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
