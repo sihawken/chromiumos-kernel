@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "13fb0773_fb2f0b7a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1132794
+      },
+      "writtenOn": "2017-08-28T18:11:33Z",
+      "side": 1,
+      "message": "The fix will be included cio2 upstream v5.",
+      "parentUuid": "25401643_e3783c55",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 8
+      },
+      "revId": "b5e78bbea5368e6ea561f20ae69dd3f712816ab6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "a32a3eb3_c1dd914c",
         "filename": "drivers/media/pci/intel/ipu3/ipu3-cio2.c",
         "patchSetId": 1
@@ -45,6 +69,30 @@
       "revId": "b5e78bbea5368e6ea561f20ae69dd3f712816ab6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "75621630_8e15f948",
+        "filename": "drivers/media/pci/intel/ipu3/ipu3-cio2.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1653,
+      "author": {
+        "id": 1132794
+      },
+      "writtenOn": "2017-08-28T18:11:33Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "a32a3eb3_c1dd914c",
+      "range": {
+        "startLine": 1653,
+        "startChar": 7,
+        "endLine": 1653,
+        "endChar": 25
+      },
+      "revId": "b5e78bbea5368e6ea561f20ae69dd3f712816ab6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "2dceba24_52ed8794",
+        "filename": "drivers/media/pci/intel/ipu3/ipu3-cio2.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1666,
+      "author": {
+        "id": 1132794
+      },
+      "writtenOn": "2017-08-28T18:11:33Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "5f5b9228_3959ab3e",
+      "range": {
+        "startLine": 1666,
+        "startChar": 8,
+        "endLine": 1666,
+        "endChar": 35
+      },
+      "revId": "b5e78bbea5368e6ea561f20ae69dd3f712816ab6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "48abebe9_d9396d2e",
         "filename": "drivers/media/pci/intel/ipu3/ipu3-cio2.c",
         "patchSetId": 1
@@ -94,6 +166,30 @@
     },
     {
       "key": {
+        "uuid": "a78bdd79_5983d890",
+        "filename": "drivers/media/pci/intel/ipu3/ipu3-cio2.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1696,
+      "author": {
+        "id": 1132794
+      },
+      "writtenOn": "2017-08-28T18:11:33Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "48abebe9_d9396d2e",
+      "range": {
+        "startLine": 1695,
+        "startChar": 0,
+        "endLine": 1696,
+        "endChar": 41
+      },
+      "revId": "b5e78bbea5368e6ea561f20ae69dd3f712816ab6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "caeaea26_152ddb7b",
         "filename": "drivers/media/pci/intel/ipu3/ipu3-cio2.c",
         "patchSetId": 1
@@ -114,6 +210,30 @@
       "revId": "b5e78bbea5368e6ea561f20ae69dd3f712816ab6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "65ed284c_34673737",
+        "filename": "drivers/media/pci/intel/ipu3/ipu3-cio2.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1701,
+      "author": {
+        "id": 1132794
+      },
+      "writtenOn": "2017-08-28T18:11:33Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "caeaea26_152ddb7b",
+      "range": {
+        "startLine": 1701,
+        "startChar": 0,
+        "endLine": 1701,
+        "endChar": 57
+      },
+      "revId": "b5e78bbea5368e6ea561f20ae69dd3f712816ab6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
