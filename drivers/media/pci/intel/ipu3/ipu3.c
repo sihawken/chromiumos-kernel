@@ -465,7 +465,7 @@ static int imgu_mem2mem2_init(struct imgu_device *imgu)
 	imgu->mem2mem2.model = IMGU_NAME;
 	imgu->mem2mem2.num_nodes = IMGU_NODE_NUM;
 #if LINUX_VERSION_CODE < KERNEL_VERSION(4, 5, 0)
-	imgu->mem2mem2.vb2_alloc_ctx = vb2_dma_sg_init_ctx(&imgu->dma_dev);
+	imgu->mem2mem2.vb2_alloc_ctx = vb2_dma_sg_init_ctx(&imgu->pci_dev->dev);
 	if (IS_ERR(imgu->mem2mem2.vb2_alloc_ctx))
 		return PTR_ERR(imgu->mem2mem2.vb2_alloc_ctx);
 #else
