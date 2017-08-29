@@ -15,6 +15,7 @@
 #include <linux/dma-mapping.h>
 
 #include "ipu3-css-pool.h"
+#include "ipu3-dmamap.h"
 
 int ipu3_css_dma_alloc(struct device *dma_dev,
 		       struct ipu3_css_map *map, size_t size)
@@ -24,7 +25,8 @@ int ipu3_css_dma_alloc(struct device *dma_dev,
 		return 0;
 	}
 
-	map->vaddr = dma_alloc_coherent(dma_dev, size, &map->daddr, GFP_KERNEL);
+	map->vaddr = ipu3_dmamap_alloc(dma_dev, size, &map->daddr,
+					&map->vma, GFP_KERNEL);
 	if (!map->vaddr)
 		return -ENOMEM;
 	map->size = size;
@@ -35,7 +37,8 @@ int ipu3_css_dma_alloc(struct device *dma_dev,
 void ipu3_css_dma_free(struct device *dma_dev, struct ipu3_css_map *map)
 {
 	if (map->vaddr)
-		dma_free_coherent(dma_dev, map->size, map->vaddr, map->daddr);
+		ipu3_dmamap_free(dma_dev, map->size, map->vaddr, map->daddr,
+				 map->vma);
 	map->vaddr = NULL;
 }
 

@@ -29,6 +29,7 @@ struct ipu3_css_map {
 	size_t size;
 	void *vaddr;
 	dma_addr_t daddr;
+	struct vm_struct *vma;
 };
 
 struct ipu3_css_pool {
