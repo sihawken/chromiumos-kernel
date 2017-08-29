@@ -3290,6 +3290,30 @@
     },
     {
       "key": {
+        "uuid": "362620d6_4316162a",
+        "filename": "drivers/media/platform/rockchip-isp1/mipi_dphy_sy.c",
+        "patchSetId": 82
+      },
+      "lineNbr": 367,
+      "author": {
+        "id": 1186555
+      },
+      "writtenOn": "2017-08-29T06:48:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c6f644fb_3a22c85b",
+      "range": {
+        "startLine": 364,
+        "startChar": 0,
+        "endLine": 367,
+        "endChar": 11
+      },
+      "revId": "53bfa942aa7db3aa10fdc812f56f0b5dfbfed903",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "058c1741_cd03f411",
         "filename": "include/media/rkisp1-config.h",
         "patchSetId": 82
