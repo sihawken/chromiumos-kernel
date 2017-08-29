@@ -18,6 +18,7 @@
 #include <media/videobuf2-dma-sg.h>
 
 #include "ipu3.h"
+#include "ipu3-dmamap.h"
 
 /******************** v4l2_subdev_ops ********************/
 
@@ -113,6 +114,31 @@ static int ipu3_link_setup(struct media_entity *entity,
 }
 
 /******************** vb2_ops ********************/
+
+static int ipu3_vb2_buf_init(struct vb2_buffer *vb)
+{
+	struct sg_table *sg = vb2_dma_sg_plane_desc(vb, 0);
+	struct ipu3_mem2mem2_device *m2m2 = vb2_get_drv_priv(vb->vb2_queue);
+	struct imgu_device *imgu =
+		container_of(m2m2, struct imgu_device, mem2mem2);
+
+	if (ipu3_dmamap_map_sg(&imgu->dma_dev, sg->sgl, sg->nents,
+				vb->vb2_queue->dma_dir) != sg->nents)
+		return -ENOMEM;
+
+	return 0;
+}
+
+/* Called when each buffer is freed */
+static void ipu3_vb2_buf_cleanup(struct vb2_buffer *vb)
+{
+	struct sg_table *sg = vb2_dma_sg_plane_desc(vb, 0);
+	struct ipu3_mem2mem2_device *m2m2 = vb2_get_drv_priv(vb->vb2_queue);
+	struct imgu_device *imgu =
+		container_of(m2m2, struct imgu_device, mem2mem2);
+
+	ipu3_dmamap_unmap_sg(&imgu->dma_dev, sg->sgl, sg->nents);
+}
 
 /* Transfer buffer ownership to me */
 static void ipu3_vb2_buf_queue(struct vb2_buffer *vb)
@@ -548,6 +574,8 @@ static const struct media_entity_operations ipu3_media_ops = {
 /****************** vb2_ops of the Q ********************/
 
 static const struct vb2_ops ipu3_vb2_ops = {
+	.buf_init = ipu3_vb2_buf_init,
+	.buf_cleanup = ipu3_vb2_buf_cleanup,
 	.buf_queue = ipu3_vb2_buf_queue,
 	.queue_setup = ipu3_vb2_queue_setup,
 	.start_streaming = ipu3_vb2_start_streaming,
