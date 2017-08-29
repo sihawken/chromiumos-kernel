@@ -70,12 +70,9 @@ void imgu_dummybufs_cleanup(struct imgu_device *imgu)
 	unsigned int i;
 
 	for (i = 0; i < IPU3_CSS_QUEUES; i++) {
-		if (imgu->queues[i].dummybuf_vaddr)
-			dma_free_coherent(&imgu->dma_dev,
-					imgu->queues[i].dummybuf_size,
-					imgu->queues[i].dummybuf_vaddr,
-					imgu->queues[i].dummybuf_daddr);
-		imgu->queues[i].dummybuf_vaddr = NULL;
+		if (imgu->queues[i].dmap.vaddr)
+			ipu3_dmamap_free(&imgu->dma_dev, &imgu->queues[i].dmap);
+		imgu->queues[i].dmap.vaddr = NULL;
 	}
 }
 
@@ -93,7 +90,7 @@ int imgu_dummybufs_init(struct imgu_device *imgu)
 			 * always require that real buffers from user are
 			 * available.
 			 */
-			imgu->queues[i].dummybuf_vaddr = NULL;
+			imgu->queues[i].dmap.vaddr = NULL;
 			continue;
 		}
 
@@ -104,25 +101,23 @@ int imgu_dummybufs_init(struct imgu_device *imgu)
 			 * Do not enable dummy buffers for VF/PV if it is not
 			 * requested by the user.
 			 */
-			imgu->queues[i].dummybuf_vaddr = NULL;
+			imgu->queues[i].dmap.vaddr = NULL;
 			continue;
 		}
 
-		imgu->queues[i].dummybuf_size =
+		imgu->queues[i].dmap.size =
 			imgu->mem2mem2.nodes[node].vdev_fmt.fmt.pix.sizeimage;
-		imgu->queues[i].dummybuf_vaddr =
-			dma_alloc_coherent(&imgu->dma_dev,
-				imgu->queues[i].dummybuf_size,
-				&imgu->queues[i].dummybuf_daddr,
-				GFP_KERNEL);
-		if (!imgu->queues[i].dummybuf_vaddr) {
+		imgu->queues[i].dmap.vaddr =
+			ipu3_dmamap_alloc(&imgu->dma_dev,
+					&imgu->queues[i].dmap);
+		if (!imgu->queues[i].dmap.vaddr) {
 			imgu_dummybufs_cleanup(imgu);
 			return -ENOMEM;
 		}
 
 		for (j = 0; j < IMGU_MAX_QUEUE_DEPTH; j++)
 			ipu3_css_buf_init(&imgu->queues[i].dummybufs[j], i,
-					imgu->queues[i].dummybuf_daddr);
+					imgu->queues[i].dmap.daddr);
 	}
 
 	return 0;
@@ -138,7 +133,7 @@ static struct ipu3_css_buffer *imgu_dummybufs_get(
 	if (queue == IPU3_CSS_QUEUE_IN)
 		return NULL;
 
-	if (WARN_ON(!imgu->queues[queue].dummybuf_vaddr))
+	if (WARN_ON(!imgu->queues[queue].dmap.vaddr))
 		/* Buffer should not be allocated here */
 		return NULL;
 
@@ -151,7 +146,7 @@ static struct ipu3_css_buffer *imgu_dummybufs_get(
 		return NULL;
 
 	ipu3_css_buf_init(&imgu->queues[queue].dummybufs[b], queue,
-			imgu->queues[queue].dummybuf_daddr);
+			imgu->queues[queue].dmap.daddr);
 
 	return &imgu->queues[queue].dummybufs[b];
 }

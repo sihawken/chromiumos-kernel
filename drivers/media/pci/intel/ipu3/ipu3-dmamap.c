@@ -1,6 +1,5 @@
 /*
  * Copyright (c) 2017 Intel Corporation.
- * Copyright (C) 2017 Google, Inc.
  *
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public License version
@@ -12,14 +11,15 @@
  * GNU General Public License for more details.
  *
  */
+
 #include <linux/types.h>
-#include <linux/dma-iommu.h>
-#include <linux/dma-mapping.h>
 #include <linux/highmem.h>
+#include <linux/huge_mm.h>
 #include <linux/module.h>
 #include <linux/slab.h>
 #include <linux/version.h>
 #include <linux/vmalloc.h>
+#include "ipu3-css-pool.h"
 #include "ipu3-mmu.h"
 
 /*
@@ -27,215 +27,269 @@
  * to driver-specific character of this file.
  */
 
-static pgprot_t __get_dma_pgprot(struct dma_attrs *attrs, pgprot_t prot)
+static int dma_direction_to_prot(enum dma_data_direction dir, bool coherent)
 {
-	if (dma_get_attr(DMA_ATTR_NON_CONSISTENT, attrs))
-		return prot;
-	return pgprot_writecombine(prot);
+	int prot = coherent ? IOMMU_CACHE : 0;
+
+	switch (dir) {
+	case DMA_BIDIRECTIONAL:
+		return prot | IOMMU_READ | IOMMU_WRITE;
+	case DMA_TO_DEVICE:
+		return prot | IOMMU_READ;
+	case DMA_FROM_DEVICE:
+		return prot | IOMMU_WRITE;
+	default:
+		return 0;
+	}
 }
 
-static void flush_page(struct device *dev, const void *virt, phys_addr_t phys)
+/*
+ * Free a buffer allocated by ipu3_dmamap_alloc_buffer()
+ */
+static void ipu3_dmamap_free_buffer(struct page **pages,
+				   size_t size)
 {
-	/*
-	 * FIXME: Yes, casting to override the const specifier is ugly.
-	 * However, for some reason, this callback is intended to flush cache
-	 * for a page pointed to by a const pointer, even though the cach
-	 * flush operation by definition does not keep the affected memory
-	 * constant...
-	 */
-	clflush_cache_range((void *)virt, PAGE_SIZE);
+	int count = size >> PAGE_SHIFT;
+
+	while (count--)
+		__free_page(pages[count]);
+	kvfree(pages);
 }
 
-static void *ipu3_dmamap_alloc(struct device *dev, size_t size,
-			       dma_addr_t *handle, gfp_t gfp,
-			       struct dma_attrs *attrs)
+/*
+ * Based on the implementation of __iommu_dma_alloc_pages()
+ * defined in drivers/iommu/dma-iommu.c
+ */
+static struct page **ipu3_dmamap_alloc_buffer(size_t size,
+					      unsigned long order_mask,
+					      gfp_t gfp)
 {
-	int ioprot = dma_direction_to_prot(DMA_BIDIRECTIONAL, false);
-	size_t iosize = size;
 	struct page **pages;
-	pgprot_t prot;
-	void *addr;
+	unsigned int i = 0, count = size >> PAGE_SHIFT;
+	const gfp_t high_order_gfp = __GFP_NOWARN | __GFP_NORETRY;
 
-	if (WARN(!dev, "cannot create IOMMU mapping for unknown device\n"))
+	/* Allocate mem for array of page ptrs */
+	pages = kvmalloc_array(count, sizeof(struct page *), GFP_KERNEL);
+
+	if (!pages)
 		return NULL;
 
-	if (WARN(!gfpflags_allow_blocking(gfp),
-		 "atomic allocations not supported\n") ||
-	    WARN(dma_get_attr(DMA_ATTR_FORCE_CONTIGUOUS, attrs),
-	         "contiguous allocations not supported\n"))
+	order_mask &= (2U << MAX_ORDER) - 1;
+	if (!order_mask)
+		return NULL;
+
+	gfp |= __GFP_NOWARN | __GFP_HIGHMEM | __GFP_ZERO;
+
+	while (count) {
+		struct page *page = NULL;
+		unsigned int order_size;
+
+		for (order_mask &= (2U << __fls(count)) - 1;
+		     order_mask; order_mask &= ~order_size) {
+			unsigned int order = __fls(order_mask);
+
+			order_size = 1U << order;
+			page = alloc_pages((order_mask - order_size) ?
+					   gfp | high_order_gfp : gfp, order);
+			if (!page)
+				continue;
+			if (!order)
+				break;
+			if (!PageCompound(page)) {
+				split_page(page, order);
+				break;
+			} else if (!split_huge_page(page)) {
+				break;
+			}
+
+			__free_pages(page, order);
+		}
+		if (!page) {
+			ipu3_dmamap_free_buffer(pages, i << PAGE_SHIFT);
+			return NULL;
+		}
+		count -= order_size;
+		while (order_size--)
+			pages[i++] = page++;
+	}
+
+	return pages;
+}
+
+/**
+ * ipu3_dmamap_alloc - allocate and map a buffer into KVA
+ * @dev: struct device pointer
+ * @map: struct to store mapping variables
+ *
+ * Return KVA on success or NULL on failure
+ */
+
+void *ipu3_dmamap_alloc(struct device *dev, struct ipu3_css_map *map)
+{
+	struct ipu3_mmu *mmu = to_ipu3_mmu(dev);
+	unsigned int alloc_sizes = mmu->domain->domain.pgsize_bitmap;
+	size_t size = map->size;
+	struct page **pages;
+	struct iova *iova;
+	int i, rval;
+
+	if (WARN(!dev, "cannot create IOMMU mapping for unknown device\n"))
 		return NULL;
 
 	size = PAGE_ALIGN(size);
 
 	dev_dbg(dev, "%s: allocating %zu\n", __func__, size);
 
-	/*
-	 * Some drivers rely on this, and we probably don't want the
-	 * possibility of stale kernel data being read by devices anyway.
-	 */
-	gfp |= __GFP_ZERO;
-
-	/*
-	 * On x86, __GFP_DMA or __GFP_DMA32 might be added implicitly, based
-	 * on device DMA mask. However the mask does not apply to the IOMMU,
-	 * which is expected to be able to map any physical page.
-	 */
-	gfp &= ~(__GFP_DMA | __GFP_DMA32);
-
-	pages = iommu_dma_alloc(dev, iosize, gfp, attrs, ioprot,
-				handle, flush_page);
-	if (!pages)
+	iova = alloc_iova(&mmu->iova_domain, size >> PAGE_SHIFT,
+			dma_get_mask(dev) >> PAGE_SHIFT, 0);
+	if (!iova)
 		return NULL;
 
-	prot = __get_dma_pgprot(attrs, PAGE_KERNEL);
-	addr = dma_common_pages_remap(pages, size, VM_USERMAP, prot,
-				      __builtin_return_address(0));
-	if (!addr)
-		iommu_dma_free(dev, pages, iosize, handle);
+	pages = ipu3_dmamap_alloc_buffer(size, alloc_sizes >> PAGE_SHIFT,
+					 GFP_KERNEL);
+	if (!pages)
+		goto out_free_iova;
+
+	/* Call IOMMU driver to setup pgt */
+	for (i = 0; iova->pfn_lo + i <= iova->pfn_hi; i++) {
+		rval = iommu_map(&mmu->domain->domain,/* iommu domain */
+				 (iova->pfn_lo + i) << PAGE_SHIFT,
+				 page_to_phys(pages[i]), PAGE_SIZE, 0);
+		if (rval)
+			goto out_unmap;
+	}
+	/* Now grab a virtual region */
+	map->vma = __get_vm_area(size, VM_USERMAP, VMALLOC_START, VMALLOC_END);
+	if (!map->vma)
+		goto out_unmap;
+
+	map->vma->pages = pages;
+	/* And map it in KVA */
+	if (map_vm_area(map->vma, PAGE_KERNEL, pages))
+		goto out_vunmap;
+
+	map->daddr = iova->pfn_lo << PAGE_SHIFT;
 
 	dev_dbg(dev, "%s: allocated %zu @ IOVA %pad @ VA %p\n",
-		__func__, size, handle, addr);
+		__func__, size, &map->daddr, map->vma->addr);
 
-	return addr;
+	return map->vma->addr;
+
+out_vunmap:
+	vunmap(map->vma->addr);
+
+out_unmap:
+	ipu3_dmamap_free_buffer(pages, size);
+	for (i--; i >= 0; i--) {
+		iommu_unmap(&mmu->domain->domain,
+			    (iova->pfn_lo + i) << PAGE_SHIFT,
+			    PAGE_SIZE);
+	}
+	map->vma = NULL;
+
+out_free_iova:
+	__free_iova(&mmu->iova_domain, iova);
+
+	return NULL;
 }
+EXPORT_SYMBOL_GPL(ipu3_dmamap_alloc);
 
-static void ipu3_dmamap_free(struct device *dev, size_t size, void *cpu_addr,
-			     dma_addr_t handle, struct dma_attrs *attrs)
+/*
+ * Counterpart of ipu3_dmamap_alloc
+ */
+void ipu3_dmamap_free(struct device *dev, struct ipu3_css_map *map)
 {
-	struct page **pages;
-	size_t iosize = size;
+	struct ipu3_mmu *mmu = to_ipu3_mmu(dev);
+	struct iova *iova = find_iova(&mmu->iova_domain,
+				      map->daddr >> PAGE_SHIFT);
+	struct vm_struct *area = map->vma;
 
-	size = PAGE_ALIGN(size);
-
-	pages = dma_common_get_mapped_pages(cpu_addr, VM_USERMAP);
-	if (WARN_ON(!pages))
+	if (WARN_ON(!area) || WARN_ON(!iova))
 		return;
 
+	if (WARN_ON(!area->pages))
+		return;
+
+	map->size = PAGE_ALIGN(map->size);
+
 	dev_dbg(dev, "%s: freeing %zu @ IOVA %pad @ VA %p\n",
-		__func__, size, &handle, cpu_addr);
+		__func__, map->size, &map->daddr, map->vaddr);
 
-	iommu_dma_free(dev, pages, iosize, &handle);
+	iommu_unmap(&mmu->domain->domain, iova->pfn_lo << PAGE_SHIFT,
+		(iova->pfn_hi - iova->pfn_lo + 1) << PAGE_SHIFT);
 
-	dma_common_free_remap(cpu_addr, size, VM_USERMAP);
+	__free_iova(&mmu->iova_domain, iova);
+
+	ipu3_dmamap_free_buffer(area->pages, map->size);
+
+	vunmap(map->vaddr);
 }
+EXPORT_SYMBOL_GPL(ipu3_dmamap_free);
 
-static int ipu3_dmamap_mmap(struct device *dev, struct vm_area_struct *vma,
-			    void *cpu_addr, dma_addr_t dma_addr, size_t size,
-			    struct dma_attrs *attrs)
+void ipu3_dmamap_unmap_sg(struct device *dev, struct scatterlist *sglist,
+				 int nents)
 {
-	struct page **pages;
+	struct ipu3_mmu *mmu = to_ipu3_mmu(dev);
+	struct iova *iova = find_iova(&mmu->iova_domain,
+					sg_dma_address(sglist) >> PAGE_SHIFT);
 
-	vma->vm_page_prot = __get_dma_pgprot(attrs, vma->vm_page_prot);
+	if (!nents || WARN_ON(!iova))
+		return;
 
-	pages = dma_common_get_mapped_pages(cpu_addr, VM_USERMAP);
-	if (WARN_ON(!pages))
-		return -ENXIO;
+	iommu_unmap(&mmu->domain->domain, iova->pfn_lo << PAGE_SHIFT,
+			(iova->pfn_hi - iova->pfn_lo + 1) << PAGE_SHIFT);
 
-	return iommu_dma_mmap(pages, size, vma);
+	__free_iova(&mmu->iova_domain, iova);
 }
+EXPORT_SYMBOL_GPL(ipu3_dmamap_unmap_sg);
 
-static int ipu3_dmamap_get_sgtable(struct device *dev, struct sg_table *sgt,
-				   void *cpu_addr, dma_addr_t dma_addr,
-				   size_t size, struct dma_attrs *attrs)
+int ipu3_dmamap_map_sg(struct device *dev, struct scatterlist *sglist,
+			      int nents, enum dma_data_direction dir)
 {
-	unsigned int count = PAGE_ALIGN(size) >> PAGE_SHIFT;
-	struct page **pages;
+	struct ipu3_mmu *mmu = to_ipu3_mmu(dev);
+	struct scatterlist *sg;
+	struct iova *iova;
+	size_t size = 0;
+	uint32_t iova_addr;
+	int i;
 
-	pages = dma_common_get_mapped_pages(cpu_addr, VM_USERMAP);
-	if (WARN_ON(!pages))
-		return -ENXIO;
+	for_each_sg(sglist, sg, nents, i)
+		size += PAGE_ALIGN(sg->length) >> PAGE_SHIFT;
 
-	return sg_alloc_table_from_pages(sgt, pages, count, 0, size,
-					 GFP_KERNEL);
-}
+	dev_dbg(dev, "dmamap: mapping sg %d entries, %zu pages\n", nents, size);
 
-static dma_addr_t ipu3_dmamap_map_page(struct device *dev, struct page *page,
-				   unsigned long offset, size_t size,
-				   enum dma_data_direction dir,
-				   struct dma_attrs *attrs)
-{
-	int prot = dma_direction_to_prot(dir, false);
+	iova = alloc_iova(&mmu->iova_domain, size,
+			  dma_get_mask(dev) >> PAGE_SHIFT, 0);
+	if (!iova)
+		return -ENOMEM;
 
-	return iommu_dma_map_page(dev, page, offset, size, prot);
-}
+	dev_dbg(dev, "dmamap: iova low pfn %lu, high pfn %lu\n", iova->pfn_lo,
+		iova->pfn_hi);
 
-static void ipu3_dmamap_unmap_page(struct device *dev, dma_addr_t dev_addr,
-			       size_t size, enum dma_data_direction dir,
-			       struct dma_attrs *attrs)
-{
-	iommu_dma_unmap_page(dev, dev_addr, size, dir, attrs);
-}
+	iova_addr = iova->pfn_lo;
 
-static int ipu3_dmamap_map_sg(struct device *dev, struct scatterlist *sgl,
-			      int nents, enum dma_data_direction dir,
-			      struct dma_attrs *attrs)
-{
-	return iommu_dma_map_sg(dev, sgl, nents,
-				dma_direction_to_prot(dir, false));
-}
-
-static void ipu3_dmamap_unmap_sg(struct device *dev, struct scatterlist *sgl,
-				 int nents, enum dma_data_direction dir,
-				 struct dma_attrs *attrs)
-{
-	iommu_dma_unmap_sg(dev, sgl, nents, dir, attrs);
-}
-
-static struct dma_map_ops ipu3_dmamap_ops = {
-	.alloc = ipu3_dmamap_alloc,
-	.free = ipu3_dmamap_free,
-	.mmap = ipu3_dmamap_mmap,
-	.get_sgtable = ipu3_dmamap_get_sgtable,
-	.map_page = ipu3_dmamap_map_page,
-	.unmap_page = ipu3_dmamap_unmap_page,
-	.map_sg = ipu3_dmamap_map_sg,
-	.unmap_sg = ipu3_dmamap_unmap_sg,
-	.mapping_error = iommu_dma_mapping_error,
-};
-
-int ipu3_dmamap_init(struct device *dev, u64 dma_base, u64 size)
-{
-	struct iommu_domain *domain;
-	int ret;
-
-	ret = iommu_dma_init();
-	if (ret)
-		return ret;
-
-	/*
-	 * The IOMMU core code allocates the default DMA domain, which the
-	 * underlying IOMMU driver needs to support via the dma-iommu layer.
-	 */
-	domain = iommu_get_domain_for_dev(dev);
-	if (!domain) {
-		pr_warn("Failed to get IOMMU domain for device %s\n",
-			dev_name(dev));
-		return -ENODEV;
+	for_each_sg(sglist, sg, nents, i) {
+		sg_dma_address(sg) = iova_addr << PAGE_SHIFT;
+#ifdef CONFIG_NEED_SG_DMA_LENGTH
+		sg_dma_len(sg) = sg->length;
+#endif /* CONFIG_NEED_SG_DMA_LENGTH */
+		sg->length = PAGE_ALIGN(sg->length);
+		iova_addr += sg->length >> PAGE_SHIFT;
 	}
 
-	if (WARN(domain->type != IOMMU_DOMAIN_DMA, "device %s already managed?\n",
-		 dev_name(dev)))
-		return -EINVAL;
+	if (iommu_map_sg(&mmu->domain->domain,
+		iova_dma_addr(&mmu->iova_domain, iova),
+		sglist, nents, dma_direction_to_prot(dir, true)) < size)
+		goto out_fail;
 
-	ret = iommu_dma_init_domain(domain, dma_base, size);
-	if (ret) {
-		pr_warn("Failed to init IOMMU domain for device %s\n",
-			dev_name(dev));
-		return ret;
-	}
+	return nents;
 
-	dev->archdata.dma_ops = &ipu3_dmamap_ops;
+out_fail:
+	__free_iova(&mmu->iova_domain, iova);
+
 	return 0;
 }
-EXPORT_SYMBOL_GPL(ipu3_dmamap_init);
+EXPORT_SYMBOL_GPL(ipu3_dmamap_map_sg);
 
-void ipu3_dmamap_cleanup(struct device *dev)
-{
-	dev->archdata.dma_ops = &ipu3_dmamap_ops;
-	iommu_dma_cleanup();
-}
-EXPORT_SYMBOL_GPL(ipu3_dmamap_cleanup);
-
-MODULE_AUTHOR("Tomasz Figa <tfiga@chromium.org>");
 MODULE_LICENSE("GPL v2");
 MODULE_DESCRIPTION("IPU3 DMA mapping support");

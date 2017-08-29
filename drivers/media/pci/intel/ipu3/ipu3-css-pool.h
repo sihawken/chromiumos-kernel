@@ -15,6 +15,8 @@
 #define __IPU3_UTIL_H
 
 #include <linux/device.h>
+#include <linux/dma-direction.h>
+#include <linux/scatterlist.h>
 
 #define sqr(x)				((x) * (x))
 #define DIV_ROUND_CLOSEST_DOWN(a, b)	(((a) + (b / 2) - 1) / (b))
@@ -29,6 +31,7 @@ struct ipu3_css_map {
 	size_t size;
 	void *vaddr;
 	dma_addr_t daddr;
+	struct vm_struct *vma;
 };
 
 struct ipu3_css_pool {

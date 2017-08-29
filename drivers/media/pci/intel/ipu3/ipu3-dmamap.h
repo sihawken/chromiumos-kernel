@@ -16,7 +16,12 @@
 #ifndef __IPU3_DMAMAP_H
 #define __IPU3_DMAMAP_H
 
-int ipu3_dmamap_init(struct device *dev, u64 dma_base, u64 size);
-void ipu3_dmamap_cleanup(struct device *dev);
+void *ipu3_dmamap_alloc(struct device *dev, struct ipu3_css_map *map);
+void ipu3_dmamap_free(struct device *dev, struct ipu3_css_map *map);
+
+int ipu3_dmamap_map_sg(struct device *dev, struct scatterlist *sgl,
+		       int nents, enum dma_data_direction dir);
+void ipu3_dmamap_unmap_sg(struct device *dev, struct scatterlist *sgl,
+			  int nents);
 
 #endif
