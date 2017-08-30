@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "f469fb8c_ffb20e0e",
+        "filename": "drivers/phy/phy-rockchip-typec.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 564,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2017-08-30T23:34:04Z",
+      "side": 1,
+      "message": "Yup, agreed.  I debated a little bit about this since the docs are so weird.  Why even tell me that it\u0027s a 7-bit signed two\u0027s complement number if it\u0027s always positive.  :-/\n\nOK, I\u0027ve added a new CMN_CALIB_CODE_POS() for reading values like this one where it\u0027s at least documented and avoids the needless bit extension.",
+      "parentUuid": "e2f11997_1dd55433",
+      "range": {
+        "startLine": 562,
+        "startChar": 2,
+        "endLine": 564,
+        "endChar": 10
+      },
+      "revId": "251f81296771ce2bf525abbdda3892300d3d8616",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "645bc1f4_fcf8eb0c",
         "filename": "drivers/phy/phy-rockchip-typec.c",
         "patchSetId": 2
@@ -36,6 +60,24 @@
       "writtenOn": "2017-08-27T14:19:56Z",
       "side": 1,
       "message": "Ah, that explains the non-use of BIT() before. Still think it might be better to use BIT() in the first patch to avoid the almost inevitable feedback that BIT should be used.",
+      "revId": "251f81296771ce2bf525abbdda3892300d3d8616",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b495d1bb_b04eb24f",
+        "filename": "drivers/phy/phy-rockchip-typec.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 639,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2017-08-30T23:34:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "645bc1f4_fcf8eb0c",
       "revId": "251f81296771ce2bf525abbdda3892300d3d8616",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

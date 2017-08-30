@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9b38059d_4d19a01d",
+        "filename": "drivers/phy/phy-rockchip-typec.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 179,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2017-08-30T23:34:04Z",
+      "side": 1,
+      "message": "Added these mostly because I was poking at them and it seemed nice to add them to the bit definitions.",
+      "range": {
+        "startLine": 172,
+        "startChar": 0,
+        "endLine": 179,
+        "endChar": 62
+      },
+      "revId": "d215616554641be6f89e62523976ae1c11f04e8a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d5a7b197_fe3187bd",
+        "filename": "drivers/phy/phy-rockchip-typec.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 195,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2017-08-30T23:34:04Z",
+      "side": 1,
+      "message": "This is a little odd, but I sorta thought it was the cleanest way.  Passing this to something like TX_TXCC_MGNLS_MULT_000(n) finds the AUX ch version of that.  I thought it was cleaner since those registers have the exact same name for the AUX docs that they presumably do for the main docs...",
+      "range": {
+        "startLine": 194,
+        "startChar": 0,
+        "endLine": 195,
+        "endChar": 23
+      },
+      "revId": "d215616554641be6f89e62523976ae1c11f04e8a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
