@@ -213,6 +213,30 @@
     },
     {
       "key": {
+        "uuid": "1d7c98d0_5b81e86d",
+        "filename": "drivers/media/platform/rockchip-isp1/rkisp1.c",
+        "patchSetId": 94
+      },
+      "lineNbr": 378,
+      "author": {
+        "id": 1132822
+      },
+      "writtenOn": "2017-08-30T07:39:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "58ab4d93_71198fe4",
+      "range": {
+        "startLine": 378,
+        "startChar": 1,
+        "endLine": 378,
+        "endChar": 11
+      },
+      "revId": "b91d0769297814936fe99abb87286c51e5b77e24",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4b8585c4_e4c6c25c",
         "filename": "drivers/media/platform/rockchip-isp1/rkisp1.c",
         "patchSetId": 94
