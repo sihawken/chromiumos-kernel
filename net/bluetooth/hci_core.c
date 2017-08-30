@@ -702,6 +702,16 @@ static int hci_init3_req(struct hci_request *req, unsigned long opt)
 
 			/* Read LE Suggested Default Data Length */
 			hci_req_add(req, HCI_OP_LE_READ_DEF_DATA_LEN, 0, NULL);
+
+			/* HACK: limit it! */
+			{
+				struct hci_cp_le_write_def_data_len cp;
+
+				printk("DGV**: setting limits!\n");
+				cp.tx_len = cpu_to_le16(27);
+				cp.tx_time = cpu_to_le16(328);
+				hci_req_add(req, HCI_OP_LE_WRITE_DEF_DATA_LEN, sizeof(cp), &cp);
+			}
 		}
 
 		hci_set_le_support(req);
