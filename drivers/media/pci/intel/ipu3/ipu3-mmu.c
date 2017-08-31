@@ -13,9 +13,6 @@
  *
  */
 
-#include <linux/dma-iommu.h>
-#include <linux/iova.h>
-#include <linux/iommu.h>
 #include <linux/iopoll.h>
 #include <linux/module.h>
 #include <linux/pm_runtime.h>
@@ -51,39 +48,6 @@
 #define REG_L1_PHYS		(IMGU_REG_BASE + 0x304) /* 27-bit pfn */
 #define REG_GP_HALT		(IMGU_REG_BASE + 0x5dc)
 #define REG_GP_HALTED		(IMGU_REG_BASE + 0x5e0)
-
-struct ipu3_mmu_domain {
-	struct iommu_domain domain;
-
-	struct ipu3_mmu *mmu;
-	spinlock_t lock;
-
-	void *dummy_page;
-	u32 dummy_page_pteval;
-
-	u32 *dummy_l2pt;
-	u32 dummy_l2pt_pteval;
-
-	u32 **l2pts;
-};
-
-struct ipu3_mmu {
-	struct device *dev;
-	struct bus_type *bus;
-	void __iomem *base;
-	struct iommu_group *group;
-	struct iommu_ops ops;
-	struct ipu3_mmu_domain *domain;
-
-	u32 *l1pt;
-};
-
-static inline struct ipu3_mmu *to_ipu3_mmu(struct device *dev)
-{
-	const struct iommu_ops *iommu_ops = dev->bus->iommu_ops;
-
-	return container_of(iommu_ops, struct ipu3_mmu, ops);
-}
 
 static inline struct ipu3_mmu_domain *
 to_ipu3_mmu_domain(struct iommu_domain *domain)
@@ -199,9 +163,6 @@ static struct iommu_domain *ipu3_mmu_domain_alloc(unsigned int type)
 	if (!mmu_dom)
 		return NULL;
 
-	if (iommu_get_dma_cookie(&mmu_dom->domain))
-		goto fail_domain;
-
 	mmu_dom->domain.geometry.aperture_start = 0;
 	mmu_dom->domain.geometry.aperture_end =
 		DMA_BIT_MASK(IPU3_MMU_ADDRESS_BITS);
@@ -213,7 +174,7 @@ static struct iommu_domain *ipu3_mmu_domain_alloc(unsigned int type)
 	 */
 	mmu_dom->dummy_page = kzalloc(IPU3_PAGE_SIZE, GFP_KERNEL);
 	if (!mmu_dom->dummy_page)
-		goto fail_cookie;
+		goto fail_dummy;
 	pteval = IPU3_ADDR2PTE(virt_to_phys(mmu_dom->dummy_page));
 	mmu_dom->dummy_page_pteval = pteval;
 
@@ -242,9 +203,7 @@ fail_l2pt:
 	ipu3_mmu_free_page_table(mmu_dom->dummy_l2pt);
 fail_page:
 	kfree(mmu_dom->dummy_page);
-fail_cookie:
-	iommu_put_dma_cookie(&mmu_dom->domain);
-fail_domain:
+fail_dummy:
 	kfree(mmu_dom);
 	return NULL;
 }
@@ -263,7 +222,6 @@ static void ipu3_mmu_domain_free(struct iommu_domain *domain)
 
 	ipu3_mmu_free_page_table(mmu_dom->dummy_l2pt);
 	kfree(mmu_dom->dummy_page);
-	iommu_put_dma_cookie(domain);
 
 	kfree(mmu_dom);
 }
@@ -581,8 +539,18 @@ struct ipu3_mmu *ipu3_mmu_init(struct device *parent, void __iomem *base,
 
 	bus_set_iommu(bus, &mmu->ops);
 
+	/* 4K page granularity, start and end pfn */
+	init_iova_domain(&mmu->iova_domain, SZ_4K, 1,
+			dma_get_mask(parent) >> PAGE_SHIFT);
+
+	ret = iova_cache_get();
+	if (ret)
+		goto fail_cache;
+
 	return mmu;
 
+fail_cache:
+	put_iova_domain(&mmu->iova_domain);
 fail_l1pt:
 	ipu3_mmu_free_page_table(mmu->l1pt);
 fail_mmu:
