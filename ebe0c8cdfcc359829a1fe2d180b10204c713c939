@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f725ced4_2b7ffd65",
+        "filename": "arch/arm64/boot/dts/rockchip/rk3399-gru-scarlet.dtsi",
+        "patchSetId": 3
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1112825
+      },
+      "writtenOn": "2017-08-31T19:57:21Z",
+      "side": 1,
+      "message": "nit: just name it dmic, like for other codecs? Actually the DMIC isn\u0027t even a codec.\n\nIf you change it please do the same for nefario.",
+      "range": {
+        "startLine": 101,
+        "startChar": 1,
+        "endLine": 101,
+        "endChar": 23
+      },
+      "revId": "ebe0c8cdfcc359829a1fe2d180b10204c713c939",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
