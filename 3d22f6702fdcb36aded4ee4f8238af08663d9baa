@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "790782b8_44a3bbee",
+        "filename": "include/net/fq_impl.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2017-08-31T21:36:44Z",
+      "side": 1,
+      "message": "easier to read:\n\n  flow-\u003edeficit -\u003d (deficit_type \u003d\u003d FQ_DEFICIT_TYPE_BYTE) ? skb-\u003elen : 1;",
+      "range": {
+        "startLine": 92,
+        "startChar": 0,
+        "endLine": 95,
+        "endChar": 21
+      },
+      "revId": "3d22f6702fdcb36aded4ee4f8238af08663d9baa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ef00e5af_e0b5a8f2",
+        "filename": "include/net/fq_impl.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2017-08-31T21:36:44Z",
+      "side": 1,
+      "message": "Does this needs to be declared static like the original function was?",
+      "revId": "3d22f6702fdcb36aded4ee4f8238af08663d9baa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
