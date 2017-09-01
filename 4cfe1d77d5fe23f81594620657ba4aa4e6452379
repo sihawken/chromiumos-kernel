@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "47ff57e3_49b0305f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1112825
+      },
+      "writtenOn": "2017-09-01T01:39:58Z",
+      "side": 1,
+      "message": "What does this change have to do with bob or nefario?\n\nPlease change to an actual test that at least checks that the DMIC is enumerated at boot on scarlet.",
+      "range": {
+        "startLine": 12,
+        "startChar": 0,
+        "endLine": 12,
+        "endChar": 48
+      },
+      "revId": "4cfe1d77d5fe23f81594620657ba4aa4e6452379",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
