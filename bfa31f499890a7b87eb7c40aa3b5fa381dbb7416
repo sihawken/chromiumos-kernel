@@ -1,0 +1,836 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d21f935c_9c69b06e",
+        "filename": "drivers/media/platform/rockchip-isp1/dev.c",
+        "patchSetId": 105
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-09-01T07:22:25Z",
+      "side": 1,
+      "message": "No need for this. Please make sure unused headers are not included. From other candidates I can see: linux/list.h, linux/jiffies.h, linux/pagemap.h.",
+      "range": {
+        "startLine": 36,
+        "startChar": 0,
+        "endLine": 36,
+        "endChar": 22
+      },
+      "revId": "bfa31f499890a7b87eb7c40aa3b5fa381dbb7416",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "25435e42_58d3dac9",
+        "filename": "drivers/media/platform/rockchip-isp1/dev.c",
+        "patchSetId": 105
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-09-01T07:22:25Z",
+      "side": 1,
+      "message": "Let\u0027s make it int just in case we need more levels.",
+      "range": {
+        "startLine": 60,
+        "startChar": 0,
+        "endLine": 60,
+        "endChar": 4
+      },
+      "revId": "bfa31f499890a7b87eb7c40aa3b5fa381dbb7416",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b5e2bb62_67ee3da4",
+        "filename": "drivers/media/platform/rockchip-isp1/dev.c",
+        "patchSetId": 105
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-09-01T07:22:25Z",
+      "side": 1,
+      "message": "maybe should add S_IWUSR to make it actually writable?",
+      "range": {
+        "startLine": 61,
+        "startChar": 33,
+        "endLine": 61,
+        "endChar": 40
+      },
+      "revId": "bfa31f499890a7b87eb7c40aa3b5fa381dbb7416",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0fa3978e_dae5cd67",
+        "filename": "drivers/media/platform/rockchip-isp1/dev.c",
+        "patchSetId": 105
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-09-01T07:22:25Z",
+      "side": 1,
+      "message": "Let\u0027s use module_param_named() instead and call the parameter \"debug\" (while keeping the variable \"rkisp1_debug\" to avoid linking collisions). It should make it easier to find the way to enable debugging for people working with this driver.",
+      "range": {
+        "startLine": 61,
+        "startChar": 0,
+        "endLine": 61,
+        "endChar": 12
+      },
+      "revId": "bfa31f499890a7b87eb7c40aa3b5fa381dbb7416",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "149f1d50_8e98f578",
+        "filename": "drivers/media/platform/rockchip-isp1/dev.c",
+        "patchSetId": 105
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-09-01T07:22:25Z",
+      "side": 1,
+      "message": "nit: Unnecessary blank line.",
+      "revId": "bfa31f499890a7b87eb7c40aa3b5fa381dbb7416",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cb8f52c7_488229f9",
+        "filename": "drivers/media/platform/rockchip-isp1/dev.c",
+        "patchSetId": 105
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-09-01T07:22:25Z",
+      "side": 1,
+      "message": "nit: Could insert a blank line here.",
+      "revId": "bfa31f499890a7b87eb7c40aa3b5fa381dbb7416",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "58dc4778_205a080e",
+        "filename": "drivers/media/platform/rockchip-isp1/dev.c",
+        "patchSetId": 105
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-09-01T07:22:25Z",
+      "side": 1,
+      "message": "v4l2_dbg",
+      "range": {
+        "startLine": 165,
+        "startChar": 1,
+        "endLine": 165,
+        "endChar": 10
+      },
+      "revId": "bfa31f499890a7b87eb7c40aa3b5fa381dbb7416",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d6de4bb2_31142b8e",
+        "filename": "drivers/media/platform/rockchip-isp1/dev.c",
+        "patchSetId": 105
+      },
+      "lineNbr": 191,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-09-01T07:22:25Z",
+      "side": 1,
+      "message": "Shouldn\u0027t need to do such things. Maybe you need to change the order of operations?\n\nLooking at upstream exynos4-is driver [1], it indeed does v4l2_fwnode_endpoint_parse(node, ...) first, then of_graph_get_remote_port_parent(node) and then of_node_put(node).\n\n[1] http://elixir.free-electrons.com/linux/v4.13-rc7/source/drivers/media/platform/exynos4-is/media-dev.c#L385",
+      "range": {
+        "startLine": 189,
+        "startChar": 0,
+        "endLine": 191,
+        "endChar": 0
+      },
+      "revId": "bfa31f499890a7b87eb7c40aa3b5fa381dbb7416",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2c88f43b_f91f1bad",
+        "filename": "drivers/media/platform/rockchip-isp1/dev.c",
+        "patchSetId": 105
+      },
+      "lineNbr": 196,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-09-01T07:22:25Z",
+      "side": 1,
+      "message": "Why putting remote here? It is still referenced by asd. Maybe you intended to put node instead?",
+      "range": {
+        "startLine": 196,
+        "startChar": 0,
+        "endLine": 196,
+        "endChar": 22
+      },
+      "revId": "bfa31f499890a7b87eb7c40aa3b5fa381dbb7416",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d5c3a616_8a32afef",
+        "filename": "drivers/media/platform/rockchip-isp1/dev.c",
+        "patchSetId": 105
+      },
+      "lineNbr": 197,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-09-01T07:22:25Z",
+      "side": 1,
+      "message": "Should rather check remote directly after calling of_graph_get_remote_port_parent().",
+      "range": {
+        "startLine": 197,
+        "startChar": 7,
+        "endLine": 197,
+        "endChar": 31
+      },
+      "revId": "bfa31f499890a7b87eb7c40aa3b5fa381dbb7416",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "17da6504_2742f28a",
+        "filename": "drivers/media/platform/rockchip-isp1/dev.c",
+        "patchSetId": 105
+      },
+      "lineNbr": 202,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-09-01T07:22:25Z",
+      "side": 1,
+      "message": "v4l2_fwnode_endpoint_parse()",
+      "range": {
+        "startLine": 202,
+        "startChar": 6,
+        "endLine": 202,
+        "endChar": 28
+      },
+      "revId": "bfa31f499890a7b87eb7c40aa3b5fa381dbb7416",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e1382e7f_20c5b523",
+        "filename": "drivers/media/platform/rockchip-isp1/dev.c",
+        "patchSetId": 105
+      },
+      "lineNbr": 276,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-09-01T07:22:25Z",
+      "side": 1,
+      "message": "Please move the PHY node outside of the ISP node and use the same graph bindings (link between PHY and ISP) and the same subdev registration method as for sensors, instead of this custom solution, which suffers from many issues.",
+      "range": {
+        "startLine": 235,
+        "startChar": 0,
+        "endLine": 276,
+        "endChar": 22
+      },
+      "revId": "bfa31f499890a7b87eb7c40aa3b5fa381dbb7416",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2f61ba33_1294b364",
+        "filename": "drivers/media/platform/rockchip-isp1/dev.c",
+        "patchSetId": 105
+      },
+      "lineNbr": 292,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-09-01T07:22:25Z",
+      "side": 1,
+      "message": "This comment is exactly the same as name of the function being called. There is no need for it. Similarly for other such comments.",
+      "range": {
+        "startLine": 292,
+        "startChar": 0,
+        "endLine": 292,
+        "endChar": 31
+      },
+      "revId": "bfa31f499890a7b87eb7c40aa3b5fa381dbb7416",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "08fc815e_f4f4efcb",
+        "filename": "drivers/media/platform/rockchip-isp1/dev.c",
+        "patchSetId": 105
+      },
+      "lineNbr": 295,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-09-01T07:22:25Z",
+      "side": 1,
+      "message": "nit: Could insert a blank line below.",
+      "revId": "bfa31f499890a7b87eb7c40aa3b5fa381dbb7416",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6556e1d9_73787b27",
+        "filename": "drivers/media/platform/rockchip-isp1/dev.c",
+        "patchSetId": 105
+      },
+      "lineNbr": 298,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-09-01T07:22:25Z",
+      "side": 1,
+      "message": "nit: Could insert a blank line below.",
+      "revId": "bfa31f499890a7b87eb7c40aa3b5fa381dbb7416",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "51331e16_b38ff06a",
+        "filename": "drivers/media/platform/rockchip-isp1/dev.c",
+        "patchSetId": 105
+      },
+      "lineNbr": 343,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-09-01T07:22:25Z",
+      "side": 1,
+      "message": "Are these names of ISP IP block clock input signals? Note that according to DT guidelines, clock-names entries should not be named after SoC clock controller, but rather after the consumer IP block.",
+      "range": {
+        "startLine": 327,
+        "startChar": 0,
+        "endLine": 343,
+        "endChar": 2
+      },
+      "revId": "bfa31f499890a7b87eb7c40aa3b5fa381dbb7416",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "444d8583_03ba076a",
+        "filename": "drivers/media/platform/rockchip-isp1/dev.c",
+        "patchSetId": 105
+      },
+      "lineNbr": 345,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-09-01T07:22:25Z",
+      "side": 1,
+      "message": "nit: Rather than calling this isp_clk_data, let\u0027s just call it isp_match_data, so that it can be extended with any other SoC-specific data if necessary.",
+      "range": {
+        "startLine": 345,
+        "startChar": 13,
+        "endLine": 345,
+        "endChar": 25
+      },
+      "revId": "bfa31f499890a7b87eb7c40aa3b5fa381dbb7416",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e942de97_522bff0a",
+        "filename": "drivers/media/platform/rockchip-isp1/dev.c",
+        "patchSetId": 105
+      },
+      "lineNbr": 345,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-09-01T07:22:25Z",
+      "side": 1,
+      "message": "static?",
+      "revId": "bfa31f499890a7b87eb7c40aa3b5fa381dbb7416",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2dc82f87_84f07ea5",
+        "filename": "drivers/media/platform/rockchip-isp1/dev.c",
+        "patchSetId": 105
+      },
+      "lineNbr": 350,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-09-01T07:22:25Z",
+      "side": 1,
+      "message": "static?",
+      "revId": "bfa31f499890a7b87eb7c40aa3b5fa381dbb7416",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "90a457f6_39f0dccd",
+        "filename": "drivers/media/platform/rockchip-isp1/dev.c",
+        "patchSetId": 105
+      },
+      "lineNbr": 374,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-09-01T07:22:25Z",
+      "side": 1,
+      "message": "Why is this needed?",
+      "range": {
+        "startLine": 373,
+        "startChar": 0,
+        "endLine": 374,
+        "endChar": 18
+      },
+      "revId": "bfa31f499890a7b87eb7c40aa3b5fa381dbb7416",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "66549cb8_018634a4",
+        "filename": "drivers/media/platform/rockchip-isp1/dev.c",
+        "patchSetId": 105
+      },
+      "lineNbr": 379,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-09-01T07:22:25Z",
+      "side": 1,
+      "message": "Is it okay to just return here? No need to clear the main interrupt flag or handle any other interrupts?",
+      "range": {
+        "startLine": 379,
+        "startChar": 0,
+        "endLine": 379,
+        "endChar": 21
+      },
+      "revId": "bfa31f499890a7b87eb7c40aa3b5fa381dbb7416",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "90637f1b_6716bd75",
+        "filename": "drivers/media/platform/rockchip-isp1/dev.c",
+        "patchSetId": 105
+      },
+      "lineNbr": 403,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-09-01T07:22:25Z",
+      "side": 1,
+      "message": "static void?",
+      "revId": "bfa31f499890a7b87eb7c40aa3b5fa381dbb7416",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1842ff32_8aa9adf9",
+        "filename": "drivers/media/platform/rockchip-isp1/dev.c",
+        "patchSetId": 105
+      },
+      "lineNbr": 408,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-09-01T07:22:25Z",
+      "side": 1,
+      "message": "Shouldn\u0027t this be clk_data-\u003esize?",
+      "range": {
+        "startLine": 408,
+        "startChar": 10,
+        "endLine": 408,
+        "endChar": 28
+      },
+      "revId": "bfa31f499890a7b87eb7c40aa3b5fa381dbb7416",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e375de08_95505aaf",
+        "filename": "drivers/media/platform/rockchip-isp1/dev.c",
+        "patchSetId": 105
+      },
+      "lineNbr": 412,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-09-01T07:22:25Z",
+      "side": 1,
+      "message": "See below.",
+      "range": {
+        "startLine": 410,
+        "startChar": 0,
+        "endLine": 412,
+        "endChar": 9
+      },
+      "revId": "bfa31f499890a7b87eb7c40aa3b5fa381dbb7416",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d72da69b_de9fe17c",
+        "filename": "drivers/media/platform/rockchip-isp1/dev.c",
+        "patchSetId": 105
+      },
+      "lineNbr": 417,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-09-01T07:22:25Z",
+      "side": 1,
+      "message": "static int?",
+      "range": {
+        "startLine": 417,
+        "startChar": 0,
+        "endLine": 417,
+        "endChar": 3
+      },
+      "revId": "bfa31f499890a7b87eb7c40aa3b5fa381dbb7416",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4587d07c_593c595b",
+        "filename": "drivers/media/platform/rockchip-isp1/dev.c",
+        "patchSetId": 105
+      },
+      "lineNbr": 422,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-09-01T07:22:25Z",
+      "side": 1,
+      "message": "Shouldn\u0027t this be clk_data-\u003esize?",
+      "range": {
+        "startLine": 422,
+        "startChar": 17,
+        "endLine": 422,
+        "endChar": 35
+      },
+      "revId": "bfa31f499890a7b87eb7c40aa3b5fa381dbb7416",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8f46a21c_8604cdd7",
+        "filename": "drivers/media/platform/rockchip-isp1/dev.c",
+        "patchSetId": 105
+      },
+      "lineNbr": 425,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-09-01T07:22:25Z",
+      "side": 1,
+      "message": "Can this really happen? Probe seems to return error if it fails to get one of the clocks.",
+      "range": {
+        "startLine": 424,
+        "startChar": 0,
+        "endLine": 425,
+        "endChar": 12
+      },
+      "revId": "bfa31f499890a7b87eb7c40aa3b5fa381dbb7416",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9eb4f94b_f6086a82",
+        "filename": "drivers/media/platform/rockchip-isp1/dev.c",
+        "patchSetId": 105
+      },
+      "lineNbr": 433,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-09-01T07:22:25Z",
+      "side": 1,
+      "message": "Shouldn\u0027t this be\n\n    for (--i; i \u003e\u003d 0; --i)\n\ninstead? Otherwise we would call clk_disable_unprepare() on the clock on which clk_prepare_enable() failed above.",
+      "range": {
+        "startLine": 433,
+        "startChar": 1,
+        "endLine": 433,
+        "endChar": 12
+      },
+      "revId": "bfa31f499890a7b87eb7c40aa3b5fa381dbb7416",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3df4443d_da301fed",
+        "filename": "drivers/media/platform/rockchip-isp1/dev.c",
+        "patchSetId": 105
+      },
+      "lineNbr": 438,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-09-01T07:22:25Z",
+      "side": 1,
+      "message": "static void?",
+      "range": {
+        "startLine": 438,
+        "startChar": 0,
+        "endLine": 438,
+        "endChar": 4
+      },
+      "revId": "bfa31f499890a7b87eb7c40aa3b5fa381dbb7416",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "29fd30cf_983ae0c2",
+        "filename": "drivers/media/platform/rockchip-isp1/dev.c",
+        "patchSetId": 105
+      },
+      "lineNbr": 463,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-09-01T07:22:25Z",
+      "side": 1,
+      "message": "Do you need to make this a callback? Can\u0027t just call v4l2_event_queue() directly from wherever it is necessary?",
+      "range": {
+        "startLine": 463,
+        "startChar": 0,
+        "endLine": 463,
+        "endChar": 40
+      },
+      "revId": "bfa31f499890a7b87eb7c40aa3b5fa381dbb7416",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fbe4d318_162bde5b",
+        "filename": "drivers/media/platform/rockchip-isp1/dev.c",
+        "patchSetId": 105
+      },
+      "lineNbr": 471,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-09-01T07:22:25Z",
+      "side": 1,
+      "message": "If config.base_addr is equal to base_addr, is there even a need for one of them?",
+      "range": {
+        "startLine": 471,
+        "startChar": 1,
+        "endLine": 471,
+        "endChar": 48
+      },
+      "revId": "bfa31f499890a7b87eb7c40aa3b5fa381dbb7416",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "902c2ae3_46f8436d",
+        "filename": "drivers/media/platform/rockchip-isp1/dev.c",
+        "patchSetId": 105
+      },
+      "lineNbr": 476,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-09-01T07:22:25Z",
+      "side": 1,
+      "message": "If you don\u0027t provide a thread function, do you even need a threaded IRQ? If no, devm_request_irq() should be better, as it doesn\u0027t confuse the reader.",
+      "range": {
+        "startLine": 476,
+        "startChar": 5,
+        "endLine": 476,
+        "endChar": 9
+      },
+      "revId": "bfa31f499890a7b87eb7c40aa3b5fa381dbb7416",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cabee0e0_c23a35f8",
+        "filename": "drivers/media/platform/rockchip-isp1/dev.c",
+        "patchSetId": 105
+      },
+      "lineNbr": 482,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-09-01T07:22:25Z",
+      "side": 1,
+      "message": "Please _always_ think twice (or any necessary number of times) when you try to use a type cast. Typically the need to cast means a problem somewhere else in the code. In this case \"clk_data\" lacks the const qualifier in its declaration.",
+      "range": {
+        "startLine": 482,
+        "startChar": 12,
+        "endLine": 482,
+        "endChar": 35
+      },
+      "revId": "bfa31f499890a7b87eb7c40aa3b5fa381dbb7416",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1e0fa7ec_7c92c63d",
+        "filename": "drivers/media/platform/rockchip-isp1/dev.c",
+        "patchSetId": 105
+      },
+      "lineNbr": 504,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-09-01T07:22:25Z",
+      "side": 1,
+      "message": "If we move the initialization to rkisp1_stream_init() we can avoid the duplication.",
+      "range": {
+        "startLine": 493,
+        "startChar": 0,
+        "endLine": 504,
+        "endChar": 46
+      },
+      "revId": "bfa31f499890a7b87eb7c40aa3b5fa381dbb7416",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9653a868_96741227",
+        "filename": "drivers/media/platform/rockchip-isp1/dev.c",
+        "patchSetId": 105
+      },
+      "lineNbr": 513,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-09-01T07:22:25Z",
+      "side": 1,
+      "message": "nit: two spaces",
+      "range": {
+        "startLine": 513,
+        "startChar": 6,
+        "endLine": 513,
+        "endChar": 8
+      },
+      "revId": "bfa31f499890a7b87eb7c40aa3b5fa381dbb7416",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "13c1f5b0_6c846f57",
+        "filename": "drivers/media/platform/rockchip-isp1/dev.c",
+        "patchSetId": 105
+      },
+      "lineNbr": 550,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-09-01T07:22:25Z",
+      "side": 1,
+      "message": "I think the order here is backwards. We need to first unregister things visible from userspace, i.e. media device, v4l2 device, platform subdevs and only then proceed to internal cleanup.",
+      "range": {
+        "startLine": 543,
+        "startChar": 0,
+        "endLine": 550,
+        "endChar": 44
+      },
+      "revId": "bfa31f499890a7b87eb7c40aa3b5fa381dbb7416",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ddaa1a16_dff56bf6",
+        "filename": "drivers/media/platform/rockchip-isp1/dev.c",
+        "patchSetId": 105
+      },
+      "lineNbr": 559,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-09-01T07:22:25Z",
+      "side": 1,
+      "message": "rkisp1_runtime_suspend() doesn\u0027t seem to call pinctrl_pm_select_sleep_state(), are we really okay returning here without calling it?",
+      "range": {
+        "startLine": 558,
+        "startChar": 0,
+        "endLine": 559,
+        "endChar": 11
+      },
+      "revId": "bfa31f499890a7b87eb7c40aa3b5fa381dbb7416",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "41fd8cdc_0afeba61",
+        "filename": "drivers/media/platform/rockchip-isp1/dev.c",
+        "patchSetId": 105
+      },
+      "lineNbr": 571,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-09-01T07:22:25Z",
+      "side": 1,
+      "message": "What\u0027s the reason for this check? I think we should restore the state here anyway, since we changed it in rkisp1_pm_suspend() which doesn\u0027t have such check.",
+      "range": {
+        "startLine": 568,
+        "startChar": 0,
+        "endLine": 571,
+        "endChar": 2
+      },
+      "revId": "bfa31f499890a7b87eb7c40aa3b5fa381dbb7416",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
