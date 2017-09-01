@@ -176,7 +176,8 @@ void imgu_buffer_done(struct imgu_device *imgu,
 			struct vb2_buffer *vb, enum vb2_buffer_state state)
 {
 	mutex_lock(&imgu->lock);
-	ipu3_v4l2_buffer_done(vb, state);
+	if (imgu->mem2mem2.streaming)
+		ipu3_v4l2_buffer_done(vb, state);
 	mutex_unlock(&imgu->lock);
 }
 
@@ -313,6 +314,7 @@ static int imgu_mem2mem2_s_stream(struct ipu3_mem2mem2_device *m2m2_dev,
 		dev_dbg(dev, "stream off\n");
 		mutex_lock(&imgu->lock);
 		ipu3_css_stop_streaming(&imgu->css);
+		m2m2_dev->streaming = false;
 		mutex_unlock(&imgu->lock);
 		imgu_dummybufs_cleanup(imgu);
 		pm_runtime_put(&imgu->pci_dev->dev);
@@ -397,6 +399,8 @@ static int imgu_mem2mem2_s_stream(struct ipu3_mem2mem2_device *m2m2_dev,
 		dev_err(dev, "failed to queue initial buffers (%d)", r);
 		goto fail_queueing;
 	}
+
+	m2m2_dev->streaming = true;
 
 	return 0;
 

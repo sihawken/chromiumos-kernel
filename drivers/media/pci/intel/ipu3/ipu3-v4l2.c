@@ -30,9 +30,6 @@ static int ipu3_subdev_s_stream(struct v4l2_subdev *sd, int enable)
 	if (m2m2->ops && m2m2->ops->s_stream)
 		r = m2m2->ops->s_stream(m2m2, enable);
 
-	if (!r)
-		m2m2->streaming = enable;
-
 	return r;
 }
 
