@@ -113,6 +113,30 @@
     },
     {
       "key": {
+        "uuid": "033241a5_cb9b347d",
+        "filename": "drivers/media/platform/rockchip-isp1/rkisp1.c",
+        "patchSetId": 48
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1186555
+      },
+      "writtenOn": "2017-09-01T09:50:23Z",
+      "side": 1,
+      "message": "I have add in_crop/out_crop interface to sink/source pad,\nbut i still have some problems in desgin.\n\nhttps://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/455596/105..106/drivers/media/platform/rockchip-isp1/rkisp1.c#57",
+      "parentUuid": "a0da9e64_34df819e",
+      "range": {
+        "startLine": 62,
+        "startChar": 0,
+        "endLine": 63,
+        "endChar": 38
+      },
+      "revId": "a0c011e2697384a75545cbded73a688df97fa0f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "75a4dfbe_7598531a",
         "filename": "drivers/media/platform/rockchip-isp1/rkisp1.c",
         "patchSetId": 48
@@ -512,6 +536,30 @@
     },
     {
       "key": {
+        "uuid": "a154cd00_b3fb3aab",
+        "filename": "drivers/media/platform/rockchip-isp1/rkisp1.c",
+        "patchSetId": 48
+      },
+      "lineNbr": 656,
+      "author": {
+        "id": 1186555
+      },
+      "writtenOn": "2017-09-01T09:50:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2b6bd033_b4ffe3a2",
+      "range": {
+        "startLine": 654,
+        "startChar": 0,
+        "endLine": 656,
+        "endChar": 39
+      },
+      "revId": "a0c011e2697384a75545cbded73a688df97fa0f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "68919229_a807d016",
         "filename": "drivers/media/platform/rockchip-isp1/rkisp1.c",
         "patchSetId": 48
@@ -535,6 +583,30 @@
     },
     {
       "key": {
+        "uuid": "60b6bed9_55d9d16f",
+        "filename": "drivers/media/platform/rockchip-isp1/rkisp1.c",
+        "patchSetId": 48
+      },
+      "lineNbr": 695,
+      "author": {
+        "id": 1186555
+      },
+      "writtenOn": "2017-09-01T09:50:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "68919229_a807d016",
+      "range": {
+        "startLine": 687,
+        "startChar": 0,
+        "endLine": 695,
+        "endChar": 41
+      },
+      "revId": "a0c011e2697384a75545cbded73a688df97fa0f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d73f71c8_e391f989",
         "filename": "drivers/media/platform/rockchip-isp1/rkisp1.c",
         "patchSetId": 48
@@ -555,6 +627,30 @@
       "revId": "a0c011e2697384a75545cbded73a688df97fa0f3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f43edbe2_370b373b",
+        "filename": "drivers/media/platform/rockchip-isp1/rkisp1.c",
+        "patchSetId": 48
+      },
+      "lineNbr": 760,
+      "author": {
+        "id": 1186555
+      },
+      "writtenOn": "2017-09-01T09:50:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d73f71c8_e391f989",
+      "range": {
+        "startLine": 760,
+        "startChar": 1,
+        "endLine": 760,
+        "endChar": 65
+      },
+      "revId": "a0c011e2697384a75545cbded73a688df97fa0f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
