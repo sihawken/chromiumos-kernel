@@ -19,6 +19,64 @@
     },
     {
       "key": {
+        "uuid": "3bdb333d_913d166f",
+        "filename": "drivers/gpu/drm/bridge/analogix/analogix_dp_core.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 261,
+      "author": {
+        "id": 1000225
+      },
+      "writtenOn": "2017-09-01T19:12:08Z",
+      "side": 1,
+      "message": "\u003e Any suggestions on how deep we should go?\n\nDo as much as you need (and can test).\n\nIt\u0027s possible (likely?) that once this is sent upstream, someone will suggest refactoring the i915 implementation out into a helper that all drivers can make use of.",
+      "parentUuid": "6fda3f14_c445d9ce",
+      "revId": "bd1b60bda115ceaef8834deeeae1779ae2127396",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f7824287_de9639ac",
+        "filename": "drivers/gpu/drm/bridge/analogix/analogix_dp_core.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 265,
+      "author": {
+        "id": 1000225
+      },
+      "writtenOn": "2017-09-01T19:12:08Z",
+      "side": 1,
+      "message": "it\u0027d be nice to log something in this case.",
+      "revId": "bd1b60bda115ceaef8834deeeae1779ae2127396",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "169a6a60_b3a79871",
+        "filename": "drivers/gpu/drm/bridge/analogix/analogix_dp_core.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 273,
+      "author": {
+        "id": 1000225
+      },
+      "writtenOn": "2017-09-01T19:12:08Z",
+      "side": 1,
+      "message": "Can you check this and log an error if it fails?",
+      "range": {
+        "startLine": 273,
+        "startChar": 1,
+        "endLine": 273,
+        "endChar": 4
+      },
+      "revId": "bd1b60bda115ceaef8834deeeae1779ae2127396",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "703773a9_15e9cadc",
         "filename": "drivers/gpu/drm/bridge/analogix/analogix_dp_core.c",
         "patchSetId": 2
@@ -30,6 +88,24 @@
       "writtenOn": "2017-08-28T20:55:51Z",
       "side": 1,
       "message": "The idea here would be to have a dts flag that enables this.",
+      "revId": "bd1b60bda115ceaef8834deeeae1779ae2127396",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "499732f5_c12abbb5",
+        "filename": "drivers/gpu/drm/bridge/analogix/analogix_dp_core.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 345,
+      "author": {
+        "id": 1000225
+      },
+      "writtenOn": "2017-09-01T19:12:08Z",
+      "side": 1,
+      "message": "Instead of sticking this in dt, how about something like Opal did in:\nhttps://lists.freedesktop.org/archives/dri-devel/2017-June/143450.html",
+      "parentUuid": "703773a9_15e9cadc",
       "revId": "bd1b60bda115ceaef8834deeeae1779ae2127396",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
