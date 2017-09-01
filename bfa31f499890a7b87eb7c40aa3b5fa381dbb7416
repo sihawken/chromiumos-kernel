@@ -834,6 +834,259 @@
     },
     {
       "key": {
+        "uuid": "fcbf5aba_be71baed",
+        "filename": "drivers/media/platform/rockchip-isp1/isp_stats.c",
+        "patchSetId": 105
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-09-01T09:23:36Z",
+      "side": 1,
+      "message": "Looks like unused code.",
+      "range": {
+        "startLine": 60,
+        "startChar": 0,
+        "endLine": 78,
+        "endChar": 1
+      },
+      "revId": "bfa31f499890a7b87eb7c40aa3b5fa381dbb7416",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "79ed12f0_06f28747",
+        "filename": "drivers/media/platform/rockchip-isp1/isp_stats.c",
+        "patchSetId": 105
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-09-01T09:23:36Z",
+      "side": 1,
+      "message": "vb2 already takes care of this.",
+      "range": {
+        "startLine": 90,
+        "startChar": 0,
+        "endLine": 95,
+        "endChar": 54
+      },
+      "revId": "bfa31f499890a7b87eb7c40aa3b5fa381dbb7416",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3fd2a05f_e20bd2ac",
+        "filename": "drivers/media/platform/rockchip-isp1/isp_stats.c",
+        "patchSetId": 105
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-09-01T09:23:36Z",
+      "side": 1,
+      "message": "Just remove this and similar logs, because you can enable generic V4L2 ioctl debug logs instead.",
+      "range": {
+        "startLine": 97,
+        "startChar": 1,
+        "endLine": 97,
+        "endChar": 10
+      },
+      "revId": "bfa31f499890a7b87eb7c40aa3b5fa381dbb7416",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "75315638_3940c019",
+        "filename": "drivers/media/platform/rockchip-isp1/isp_stats.c",
+        "patchSetId": 105
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-09-01T09:23:36Z",
+      "side": 1,
+      "message": "See above.",
+      "range": {
+        "startLine": 112,
+        "startChar": 0,
+        "endLine": 121,
+        "endChar": 42
+      },
+      "revId": "bfa31f499890a7b87eb7c40aa3b5fa381dbb7416",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "27c02974_85836dc6",
+        "filename": "drivers/media/platform/rockchip-isp1/isp_stats.c",
+        "patchSetId": 105
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-09-01T09:23:36Z",
+      "side": 1,
+      "message": "Yes. Please do it.",
+      "range": {
+        "startLine": 126,
+        "startChar": 0,
+        "endLine": 126,
+        "endChar": 73
+      },
+      "revId": "bfa31f499890a7b87eb7c40aa3b5fa381dbb7416",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8105d96b_39be8b18",
+        "filename": "drivers/media/platform/rockchip-isp1/isp_stats.c",
+        "patchSetId": 105
+      },
+      "lineNbr": 167,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-09-01T09:23:36Z",
+      "side": 1,
+      "message": "V4L2_CAP_META_CAPTURE",
+      "range": {
+        "startLine": 167,
+        "startChar": 40,
+        "endLine": 167,
+        "endChar": 62
+      },
+      "revId": "bfa31f499890a7b87eb7c40aa3b5fa381dbb7416",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7a744981_91c274a3",
+        "filename": "drivers/media/platform/rockchip-isp1/isp_stats.c",
+        "patchSetId": 105
+      },
+      "lineNbr": 184,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-09-01T09:23:36Z",
+      "side": 1,
+      "message": "_meta_cap ops should be used.",
+      "range": {
+        "startLine": 182,
+        "startChar": 0,
+        "endLine": 184,
+        "endChar": 56
+      },
+      "revId": "bfa31f499890a7b87eb7c40aa3b5fa381dbb7416",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "035a51e7_5d18bd7c",
+        "filename": "drivers/media/platform/rockchip-isp1/isp_stats.c",
+        "patchSetId": 105
+      },
+      "lineNbr": 193,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-09-01T09:23:36Z",
+      "side": 1,
+      "message": "This is not only unnecessary, but also wrong. video_ioctl2() is not correct for 32-bit compat ioctl. Please just leave it out and by default correct function is used.",
+      "range": {
+        "startLine": 191,
+        "startChar": 0,
+        "endLine": 193,
+        "endChar": 6
+      },
+      "revId": "bfa31f499890a7b87eb7c40aa3b5fa381dbb7416",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9f353ce8_e871e89a",
+        "filename": "drivers/media/platform/rockchip-isp1/isp_stats.c",
+        "patchSetId": 105
+      },
+      "lineNbr": 288,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-09-01T09:23:36Z",
+      "side": 1,
+      "message": "V4L2_BUF_TYPE_META_CAPTURE",
+      "range": {
+        "startLine": 288,
+        "startChar": 11,
+        "endLine": 288,
+        "endChar": 38
+      },
+      "revId": "bfa31f499890a7b87eb7c40aa3b5fa381dbb7416",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "09426035_12e251e3",
+        "filename": "drivers/media/platform/rockchip-isp1/isp_stats.c",
+        "patchSetId": 105
+      },
+      "lineNbr": 628,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-09-01T09:23:36Z",
+      "side": 1,
+      "message": "Just put the string here directly.",
+      "range": {
+        "startLine": 628,
+        "startChar": 21,
+        "endLine": 628,
+        "endChar": 47
+      },
+      "revId": "bfa31f499890a7b87eb7c40aa3b5fa381dbb7416",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "60da6b0a_b0ccc821",
+        "filename": "drivers/media/platform/rockchip-isp1/isp_stats.c",
+        "patchSetId": 105
+      },
+      "lineNbr": 636,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-09-01T09:23:36Z",
+      "side": 1,
+      "message": "Might not be going to happen in normal usage, but ability to remove old module and load a new version is a crucial feature for future development of the code. Please fix.",
+      "range": {
+        "startLine": 636,
+        "startChar": 0,
+        "endLine": 636,
+        "endChar": 52
+      },
+      "revId": "bfa31f499890a7b87eb7c40aa3b5fa381dbb7416",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "b96e13f9_d2a74e9d",
         "filename": "drivers/media/platform/rockchip-isp1/regs.c",
         "patchSetId": 105
