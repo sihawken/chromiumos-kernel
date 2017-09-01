@@ -831,6 +831,144 @@
       "revId": "bfa31f499890a7b87eb7c40aa3b5fa381dbb7416",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b96e13f9_d2a74e9d",
+        "filename": "drivers/media/platform/rockchip-isp1/regs.c",
+        "patchSetId": 105
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-09-01T08:35:49Z",
+      "side": 1,
+      "message": "Could we pass rkisp1_stream struct as an argument here? We could also join mp_disable_crop() and sp_disable_crop() by putting the stream-specific values within the stream-description struct, the same as I mentioned at line 254.",
+      "range": {
+        "startLine": 38,
+        "startChar": 22,
+        "endLine": 38,
+        "endChar": 40
+      },
+      "revId": "bfa31f499890a7b87eb7c40aa3b5fa381dbb7416",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2e1a0ce6_078f9588",
+        "filename": "drivers/media/platform/rockchip-isp1/regs.c",
+        "patchSetId": 105
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-09-01T08:35:49Z",
+      "side": 1,
+      "message": "I don\u0027t understand what\u0027s the intention here. You clear some bits in dc_ctrl at line 43, but then you read the same value as before the clearing and OR it with dc_ctrl.",
+      "range": {
+        "startLine": 48,
+        "startChar": 8,
+        "endLine": 48,
+        "endChar": 37
+      },
+      "revId": "bfa31f499890a7b87eb7c40aa3b5fa381dbb7416",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "98040dec_41118fec",
+        "filename": "drivers/media/platform/rockchip-isp1/regs.c",
+        "patchSetId": 105
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-09-01T08:35:49Z",
+      "side": 1,
+      "message": "What is \"scaler bypass\"? To me it looks like just multiplying by (1 \u003c\u003c 16) for a 16.16 fixed point result. From what I see in other kernel drivers, the typical way is to just open code \"\u003c\u003c 16\", e.g. \n\n    scale_hy \u003d ((in_y-\u003ew - 1) \u003c\u003c 16) / (out_y-\u003ew - 1)\n\nAlso: Why is 1 subtracted from both widths?",
+      "range": {
+        "startLine": 176,
+        "startChar": 30,
+        "endLine": 176,
+        "endChar": 51
+      },
+      "revId": "bfa31f499890a7b87eb7c40aa3b5fa381dbb7416",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ce3359ef_aa312966",
+        "filename": "drivers/media/platform/rockchip-isp1/regs.c",
+        "patchSetId": 105
+      },
+      "lineNbr": 198,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-09-01T08:35:49Z",
+      "side": 1,
+      "message": "Is a case when we need to scale Y but don\u0027t need to scale C actually possible? I think Y size is always expected to be at least a multiple of 2, so it\u0027s physically impossible to have such case.\n\nCould we just use Y size to determine scaling enable and mode? Also given the Y size alignment mentioned above, Y scaling factor should be exactly the same as C scaling factor.",
+      "range": {
+        "startLine": 185,
+        "startChar": 0,
+        "endLine": 198,
+        "endChar": 2
+      },
+      "revId": "bfa31f499890a7b87eb7c40aa3b5fa381dbb7416",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "75be7439_24e6315b",
+        "filename": "drivers/media/platform/rockchip-isp1/regs.c",
+        "patchSetId": 105
+      },
+      "lineNbr": 224,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-09-01T08:35:49Z",
+      "side": 1,
+      "message": "Same comments as for width scale calculation.",
+      "range": {
+        "startLine": 200,
+        "startChar": 0,
+        "endLine": 224,
+        "endChar": 2
+      },
+      "revId": "bfa31f499890a7b87eb7c40aa3b5fa381dbb7416",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "83fdea9b_1bc26aac",
+        "filename": "drivers/media/platform/rockchip-isp1/regs.c",
+        "patchSetId": 105
+      },
+      "lineNbr": 254,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-09-01T08:35:49Z",
+      "side": 1,
+      "message": "You could put this in a structure and have rkisp1_stream point to it. That would allow you to remove mp_set_scale() and sp_set_scale() and just call set_scale() with rkisp1_stream pointer as an argument.",
+      "range": {
+        "startLine": 249,
+        "startChar": 0,
+        "endLine": 254,
+        "endChar": 52
+      },
+      "revId": "bfa31f499890a7b87eb7c40aa3b5fa381dbb7416",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
