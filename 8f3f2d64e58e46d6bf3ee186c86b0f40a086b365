@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2f858acd_234fb085",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-09-04T03:54:27Z",
+      "side": 1,
+      "message": "Please remove this and add a pointer to a mailing list, if this is included in some already sent patch.",
+      "range": {
+        "startLine": 14,
+        "startChar": 0,
+        "endLine": 17,
+        "endChar": 44
+      },
+      "revId": "8f3f2d64e58e46d6bf3ee186c86b0f40a086b365",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
