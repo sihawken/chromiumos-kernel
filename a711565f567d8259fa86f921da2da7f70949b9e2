@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "a45943ac_5f0d5f25",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1177999
+      },
+      "writtenOn": "2017-09-04T04:04:28Z",
+      "side": 1,
+      "message": "This is to protect the internal buffer list in imgu driver. The list is modified in multiple places including interrupt handler when calling imgu_buffer_done(). We use imgu-\u003elock to protect this link list. The node mutex only protects the infrastructures inside v4l2.",
+      "parentUuid": "70f31b5d_6f1f79d9",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 33
+      },
+      "revId": "a711565f567d8259fa86f921da2da7f70949b9e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "2e339c8a_8ad90663",
         "filename": "/COMMIT_MSG",
         "patchSetId": 1
