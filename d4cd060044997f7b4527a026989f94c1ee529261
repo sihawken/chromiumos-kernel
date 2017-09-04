@@ -894,6 +894,30 @@
     },
     {
       "key": {
+        "uuid": "c5ee106d_3b2a4567",
+        "filename": "drivers/media/platform/rockchip-isp1/capture.c",
+        "patchSetId": 95
+      },
+      "lineNbr": 351,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-09-04T04:30:24Z",
+      "side": 1,
+      "message": "try_fmt seems to convert from v4l2_pix_format_mplane to cif_frm_fmt first and then call this function to convert back to v4l2_pix_format_mplane. You could just use v4l2_pix_format_mplane directly for all the fields it has that are useful for this driver and remove the double conversion and this function too.",
+      "parentUuid": "3349523f_0475f304",
+      "range": {
+        "startLine": 332,
+        "startChar": 0,
+        "endLine": 351,
+        "endChar": 1
+      },
+      "revId": "d4cd060044997f7b4527a026989f94c1ee529261",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8e583a40_64a8c5aa",
         "filename": "drivers/media/platform/rockchip-isp1/capture.c",
         "patchSetId": 95
