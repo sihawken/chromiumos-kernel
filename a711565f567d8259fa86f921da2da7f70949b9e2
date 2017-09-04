@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "02738380_6c24f955",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-09-04T04:24:33Z",
+      "side": 1,
+      "message": "Fair enough, thanks. My point is, this should be mentioned in commit message.",
+      "parentUuid": "a45943ac_5f0d5f25",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 33
+      },
+      "revId": "a711565f567d8259fa86f921da2da7f70949b9e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "2e339c8a_8ad90663",
         "filename": "/COMMIT_MSG",
         "patchSetId": 1
