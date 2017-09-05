@@ -1110,6 +1110,30 @@
     },
     {
       "key": {
+        "uuid": "e307fc58_dd60a5b4",
+        "filename": "drivers/media/platform/rockchip-isp1/regs.c",
+        "patchSetId": 105
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1132822
+      },
+      "writtenOn": "2017-09-05T09:58:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b96e13f9_d2a74e9d",
+      "range": {
+        "startLine": 38,
+        "startChar": 22,
+        "endLine": 38,
+        "endChar": 40
+      },
+      "revId": "bfa31f499890a7b87eb7c40aa3b5fa381dbb7416",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2e1a0ce6_078f9588",
         "filename": "drivers/media/platform/rockchip-isp1/regs.c",
         "patchSetId": 105
@@ -1130,6 +1154,30 @@
       "revId": "bfa31f499890a7b87eb7c40aa3b5fa381dbb7416",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fc7c45d0_0763222c",
+        "filename": "drivers/media/platform/rockchip-isp1/regs.c",
+        "patchSetId": 105
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1132822
+      },
+      "writtenOn": "2017-09-05T09:58:02Z",
+      "side": 1,
+      "message": "removed",
+      "parentUuid": "2e1a0ce6_078f9588",
+      "range": {
+        "startLine": 48,
+        "startChar": 8,
+        "endLine": 48,
+        "endChar": 37
+      },
+      "revId": "bfa31f499890a7b87eb7c40aa3b5fa381dbb7416",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -1156,6 +1204,30 @@
     },
     {
       "key": {
+        "uuid": "7fa54a8d_c5544d48",
+        "filename": "drivers/media/platform/rockchip-isp1/regs.c",
+        "patchSetId": 105
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1132822
+      },
+      "writtenOn": "2017-09-05T09:58:02Z",
+      "side": 1,
+      "message": "The name is a little confused. It should be called RSZ_SCALER_FACTOR",
+      "parentUuid": "98040dec_41118fec",
+      "range": {
+        "startLine": 176,
+        "startChar": 30,
+        "endLine": 176,
+        "endChar": 51
+      },
+      "revId": "bfa31f499890a7b87eb7c40aa3b5fa381dbb7416",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ce3359ef_aa312966",
         "filename": "drivers/media/platform/rockchip-isp1/regs.c",
         "patchSetId": 105
@@ -1179,6 +1251,30 @@
     },
     {
       "key": {
+        "uuid": "7c38286e_b45cc085",
+        "filename": "drivers/media/platform/rockchip-isp1/regs.c",
+        "patchSetId": 105
+      },
+      "lineNbr": 198,
+      "author": {
+        "id": 1132822
+      },
+      "writtenOn": "2017-09-05T09:58:02Z",
+      "side": 1,
+      "message": "we can support yuv422 to yuv420 convert through this function. that means we only scale C",
+      "parentUuid": "ce3359ef_aa312966",
+      "range": {
+        "startLine": 185,
+        "startChar": 0,
+        "endLine": 198,
+        "endChar": 2
+      },
+      "revId": "bfa31f499890a7b87eb7c40aa3b5fa381dbb7416",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "75be7439_24e6315b",
         "filename": "drivers/media/platform/rockchip-isp1/regs.c",
         "patchSetId": 105
@@ -1199,6 +1295,30 @@
       "revId": "bfa31f499890a7b87eb7c40aa3b5fa381dbb7416",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e9ba5e6d_12ba6033",
+        "filename": "drivers/media/platform/rockchip-isp1/regs.c",
+        "patchSetId": 105
+      },
+      "lineNbr": 224,
+      "author": {
+        "id": 1132822
+      },
+      "writtenOn": "2017-09-05T09:58:02Z",
+      "side": 1,
+      "message": "ditto",
+      "parentUuid": "75be7439_24e6315b",
+      "range": {
+        "startLine": 200,
+        "startChar": 0,
+        "endLine": 224,
+        "endChar": 2
+      },
+      "revId": "bfa31f499890a7b87eb7c40aa3b5fa381dbb7416",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
