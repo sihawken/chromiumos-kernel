@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3c7a4b1c_9c1cf429",
+        "filename": "drivers/phy/phy-rockchip-typec.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 197,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2017-09-06T21:08:48Z",
+      "side": 1,
+      "message": "Added empty line ?",
+      "revId": "983dbca1e7927185129ee3f53828d4643bee2dee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
