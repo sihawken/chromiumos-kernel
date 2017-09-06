@@ -16,6 +16,24 @@
       "revId": "983dbca1e7927185129ee3f53828d4643bee2dee",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2a0ab69f_633308b2",
+        "filename": "drivers/phy/phy-rockchip-typec.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 197,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2017-09-06T21:25:47Z",
+      "side": 1,
+      "message": "Doh, not sure how I missed that.  Oh, and I also missed CCing you upstream.  Sigh.  :(  I responded upstream pointing this out.  For now I\u0027ll wait to see how they want to proceed.",
+      "parentUuid": "3c7a4b1c_9c1cf429",
+      "revId": "983dbca1e7927185129ee3f53828d4643bee2dee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
