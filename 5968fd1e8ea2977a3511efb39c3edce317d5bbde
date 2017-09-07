@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "95b0e6ab_29b1ffd1",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-09-07T03:20:30Z",
+      "side": 1,
+      "message": "Isn\u0027t this FROMLIST? I\u0027ll fix it, but please be careful.",
+      "revId": "5968fd1e8ea2977a3511efb39c3edce317d5bbde",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
