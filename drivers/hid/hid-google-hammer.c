@@ -78,8 +78,14 @@ static int hammer_input_configured(struct hid_device *hdev,
 {
 	struct usb_interface *intf = to_usb_interface(hdev->dev.parent);
 
+	/*
+	 * Keyboard backlight control is done through the OUT endpoint. So
+	 * only enable backlight interface if we have more than one endpoints
+	 * (IN + OUT).
+	 */
 	if (intf->cur_altsetting->desc.bInterfaceProtocol ==
-	    USB_INTERFACE_PROTOCOL_KEYBOARD) {
+	    USB_INTERFACE_PROTOCOL_KEYBOARD &&
+	    intf->cur_altsetting->desc.bNumEndpoints == 2) {
 		int err = hammer_register_leds(hdev);
 
 		if (err)
