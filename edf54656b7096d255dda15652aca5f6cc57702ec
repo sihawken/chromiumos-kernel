@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "1c24a4f4_d34ec316",
+        "filename": "drivers/gpu/drm/img-rogue/1.7/power.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 622,
+      "author": {
+        "id": 1219727
+      },
+      "writtenOn": "2017-09-08T09:47:39Z",
+      "side": 1,
+      "message": "Only PVRSRV_ERROR_DEVICE_IDLE_REQUEST_DENIED and PVRSRV_OK are able to be here. The others should be handled in the ErrorExit section (goto in line#618).",
+      "parentUuid": "3ee10ebd_a21b7d25",
+      "range": {
+        "startLine": 622,
+        "startChar": 2,
+        "endLine": 622,
+        "endChar": 56
+      },
+      "revId": "edf54656b7096d255dda15652aca5f6cc57702ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "091f7038_b9ab13bb",
         "filename": "drivers/gpu/drm/img-rogue/1.7/power.c",
         "patchSetId": 1
@@ -36,6 +60,30 @@
       "writtenOn": "2017-08-16T01:14:42Z",
       "side": 1,
       "message": "What about other errors?",
+      "range": {
+        "startLine": 874,
+        "startChar": 3,
+        "endLine": 874,
+        "endChar": 57
+      },
+      "revId": "edf54656b7096d255dda15652aca5f6cc57702ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b7533072_f517822b",
+        "filename": "drivers/gpu/drm/img-rogue/1.7/power.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 874,
+      "author": {
+        "id": 1219727
+      },
+      "writtenOn": "2017-09-08T09:47:39Z",
+      "side": 1,
+      "message": "Only PVRSRV_ERROR_DEVICE_IDLE_REQUEST_DENIED and PVRSRV_OK are able to be here. The others should be handled in line#870 and return eError.",
+      "parentUuid": "091f7038_b9ab13bb",
       "range": {
         "startLine": 874,
         "startChar": 3,
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "7c067b87_42516c99",
+        "filename": "drivers/gpu/drm/img-rogue/1.7/power.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1031,
+      "author": {
+        "id": 1219727
+      },
+      "writtenOn": "2017-09-08T09:47:39Z",
+      "side": 1,
+      "message": "Only ERROR_DEVICE_IDLE_REQUEST_DENIED and OK are able to be here (the others should be handled in ErrorExit section as line #1023).\n\nThe modification here does not change the logic; only change to express explicitly we should print the debug message for the case ERROR_DEVICE_IDLE_REQUEST_DENIED.\n\nThis kind of loop, which is used in a few places, is a bit convoluted and we might probably do some refactoring in later branches.",
+      "parentUuid": "5a892e93_f747f5d2",
+      "range": {
+        "startLine": 1027,
+        "startChar": 0,
+        "endLine": 1031,
+        "endChar": 4
+      },
+      "revId": "edf54656b7096d255dda15652aca5f6cc57702ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3f92c47d_1c3edc96",
         "filename": "drivers/gpu/drm/img-rogue/power.c",
         "patchSetId": 1
@@ -82,6 +154,30 @@
       "writtenOn": "2017-08-16T01:14:42Z",
       "side": 1,
       "message": "How can it be anything else?\n - please fix in your repo.",
+      "range": {
+        "startLine": 593,
+        "startChar": 0,
+        "endLine": 595,
+        "endChar": 2
+      },
+      "revId": "edf54656b7096d255dda15652aca5f6cc57702ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8431f28f_c6073c95",
+        "filename": "drivers/gpu/drm/img-rogue/power.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 595,
+      "author": {
+        "id": 1219727
+      },
+      "writtenOn": "2017-09-08T09:47:39Z",
+      "side": 1,
+      "message": "Have been refined",
+      "parentUuid": "3f92c47d_1c3edc96",
       "range": {
         "startLine": 593,
         "startChar": 0,
@@ -117,6 +213,30 @@
     },
     {
       "key": {
+        "uuid": "37e2a879_9dcfb299",
+        "filename": "drivers/gpu/drm/img-rogue/power.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 612,
+      "author": {
+        "id": 1219727
+      },
+      "writtenOn": "2017-09-08T09:47:39Z",
+      "side": 1,
+      "message": "From the internal review, we can\u0027t see a practical case where two tasks will try to power off the GPU at the same time. Technically this could misuse the API and for that it\u0027s probably worth making sure it\u0027s robust, but that\u0027s not the expected usage anyway.\n\nAssuming this scenario is possible, then there shouldn\u0027t be any issue anyway:\n\n- About (6): Calling PVRSRVDeviceIdleRequestKM() (RGXForcedIdleRequest()) while the GPU is off shouldn\u0027t be a problem, because the function returns OK or REQUEST_DENIED depending on its third argument bDeviceOffPermitted (it returns OK in this case).\n\n- Both tasks pass PVRSRV_DEV_POWER_STATE_OFF to PVRSRVSetDevicePowerStateKM(). The second call won\u0027t do anything, because in PVRSRVSetDevicePowerStateKM there is a check \"if (psPowerDevice-\u003eeCurrentPowerState !\u003d eNewPowerState)\", and psPowerDevice-\u003eeCurrentPowerState is updated as part of the first call to PVRSRVSetDevicePowerStateKM() (one of the subcalls).",
+      "parentUuid": "ff325a16_4a15cdc6",
+      "range": {
+        "startLine": 612,
+        "startChar": 4,
+        "endLine": 612,
+        "endChar": 44
+      },
+      "revId": "edf54656b7096d255dda15652aca5f6cc57702ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b6cee3d9_6b13b837",
         "filename": "drivers/gpu/drm/img-rogue/power.c",
         "patchSetId": 1
@@ -128,6 +248,30 @@
       "writtenOn": "2017-08-16T01:14:42Z",
       "side": 1,
       "message": "%u - please fix in your repo.",
+      "range": {
+        "startLine": 648,
+        "startChar": 56,
+        "endLine": 648,
+        "endChar": 57
+      },
+      "revId": "edf54656b7096d255dda15652aca5f6cc57702ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a3221429_3a5c193f",
+        "filename": "drivers/gpu/drm/img-rogue/power.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 648,
+      "author": {
+        "id": 1219727
+      },
+      "writtenOn": "2017-09-08T09:47:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b6cee3d9_6b13b837",
       "range": {
         "startLine": 648,
         "startChar": 56,
@@ -163,6 +307,30 @@
     },
     {
       "key": {
+        "uuid": "4e4f483a_9c13e7b4",
+        "filename": "drivers/gpu/drm/img-rogue/power.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 821,
+      "author": {
+        "id": 1219727
+      },
+      "writtenOn": "2017-09-08T09:47:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e58fd99c_7271ae56",
+      "range": {
+        "startLine": 821,
+        "startChar": 0,
+        "endLine": 821,
+        "endChar": 44
+      },
+      "revId": "edf54656b7096d255dda15652aca5f6cc57702ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5f752862_0b76e697",
         "filename": "drivers/gpu/drm/img-rogue/power.c",
         "patchSetId": 1
@@ -186,6 +354,30 @@
     },
     {
       "key": {
+        "uuid": "8988e979_70a3374d",
+        "filename": "drivers/gpu/drm/img-rogue/power.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 825,
+      "author": {
+        "id": 1219727
+      },
+      "writtenOn": "2017-09-08T09:47:39Z",
+      "side": 1,
+      "message": "Done; Using macro PVRSRV_PROCESS_STATS_GET_TIME_NS instead.",
+      "parentUuid": "5f752862_0b76e697",
+      "range": {
+        "startLine": 825,
+        "startChar": 0,
+        "endLine": 825,
+        "endChar": 30
+      },
+      "revId": "edf54656b7096d255dda15652aca5f6cc57702ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b73bb772_1ef289cc",
         "filename": "drivers/gpu/drm/img-rogue/power.c",
         "patchSetId": 1
@@ -197,6 +389,30 @@
       "writtenOn": "2017-08-16T01:14:42Z",
       "side": 1,
       "message": "this should be under #if defined(PVRSRV_ENABLE_PROCESS_STATS)...\n\nor always define InsertPowerTimeStatisticExtraPre(), but implemented as a no-op if !defined(PVRSRV_ENABLE_PROCESS_STATS)",
+      "range": {
+        "startLine": 886,
+        "startChar": 0,
+        "endLine": 886,
+        "endChar": 29
+      },
+      "revId": "edf54656b7096d255dda15652aca5f6cc57702ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a402373f_455dec8a",
+        "filename": "drivers/gpu/drm/img-rogue/power.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 886,
+      "author": {
+        "id": 1219727
+      },
+      "writtenOn": "2017-09-08T09:47:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b73bb772_1ef289cc",
       "range": {
         "startLine": 886,
         "startChar": 0,
