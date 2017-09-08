@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4b8c67d1_39e2513b",
+        "filename": "drivers/gpu/drm/drm_sysfs.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 282,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2017-09-08T20:18:55Z",
+      "side": 1,
+      "message": "optional nit: should this be an error code?",
+      "range": {
+        "startLine": 282,
+        "startChar": 2,
+        "endLine": 282,
+        "endChar": 15
+      },
+      "revId": "1e99bef9ff92350ee8feda56b753bfe28041485b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
