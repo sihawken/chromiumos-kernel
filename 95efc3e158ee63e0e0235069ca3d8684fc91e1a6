@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "73e83536_46b09afa",
+        "filename": "drivers/gpu/drm/img-rogue/1.7/power.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2017-09-08T16:59:31Z",
+      "side": 1,
+      "message": "Please do this cleanup in a separate patch; do not combine with the logic change.",
+      "range": {
+        "startLine": 55,
+        "startChar": 0,
+        "endLine": 69,
+        "endChar": 6
+      },
+      "revId": "95efc3e158ee63e0e0235069ca3d8684fc91e1a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "00b9d9bb_d3f0f04d",
+        "filename": "drivers/gpu/drm/img-rogue/power.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2017-09-08T16:59:31Z",
+      "side": 1,
+      "message": "Don\u0027t define a function-like macro that returns a value in what looks like a passed-in-by-value variable.  Use a static inline function instead.  Perhaps something like this:\n\nstatic inline IMG_UINT64 PVRSRVProcessStatsGetTimeNs()\n{\n#if defined(PVRSRV_ENABLE_PROCESS_STATS)\n   return OSClockns64();\n#else\n   return 0;\n#endif\n}",
+      "range": {
+        "startLine": 56,
+        "startChar": 0,
+        "endLine": 59,
+        "endChar": 12
+      },
+      "revId": "95efc3e158ee63e0e0235069ca3d8684fc91e1a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "aaad0077_ad56ec95",
+        "filename": "drivers/gpu/drm/img-rogue/power.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 416,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2017-09-08T16:59:31Z",
+      "side": 1,
+      "message": "The request was to make this a no-op in the !PVRSRV_ENABLE_PROCESS_STATS case.\n\nSo, in drivers/gpu/drm/img-rogue/process_stats.h do this:\n\n#ifdef PVRSRV_ENABLE_PROCESS_STATS\nvoid InsertPowerTimeStatistic(IMG_UINT64 ui64SysStartTime, IMG_UINT64 ui64SysEndTime,\n                              IMG_UINT64 ui64DevStartTime, IMG_UINT64 ui64DevEndTime,\n                              IMG_BOOL bForced, IMG_BOOL bPowerOn, IMG_BOOL bPrePower);\n#else\nstatic inline void InsertPowerTimeStatistic(IMG_UINT64 ui64SysStartTime, IMG_UINT64 ui64SysEndTime,\n                              IMG_UINT64 ui64DevStartTime, IMG_UINT64 ui64DevEndTime,\n                              IMG_BOOL bForced, IMG_BOOL bPowerOn, IMG_BOOL bPrePower)\n{\n}\n#endif\n\nThen, you don\u0027t need to #ifdef the local variables - the compiler will do the right thing.",
+      "range": {
+        "startLine": 410,
+        "startChar": 0,
+        "endLine": 416,
+        "endChar": 6
+      },
+      "revId": "95efc3e158ee63e0e0235069ca3d8684fc91e1a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
