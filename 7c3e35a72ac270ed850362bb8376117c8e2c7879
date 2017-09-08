@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5457e4dc_b52addb7",
+        "filename": "sound/soc/codecs/rt5645.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 3671,
+      "author": {
+        "id": 1196209
+      },
+      "writtenOn": "2017-09-08T20:09:40Z",
+      "side": 0,
+      "message": "No more general fall-through?",
+      "range": {
+        "startLine": 3671,
+        "startChar": 1,
+        "endLine": 3671,
+        "endChar": 5
+      },
+      "revId": "7c3e35a72ac270ed850362bb8376117c8e2c7879",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
