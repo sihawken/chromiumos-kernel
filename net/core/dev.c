@@ -2551,7 +2551,11 @@ static inline bool skb_needs_check(struct sk_buff *skb, bool tx_path)
 {
 	if (tx_path)
 		return skb->ip_summed != CHECKSUM_PARTIAL &&
+<<<<<<< HEAD   (d825a6 CHROMIUM: ipu3-imgu: Remove cache synchronization)
 		       skb->ip_summed != CHECKSUM_NONE;
+=======
+		       skb->ip_summed != CHECKSUM_UNNECESSARY;
+>>>>>>> BRANCH (ae5328 Revert "tpm: Replace device number bitmap with IDR")
 
 	return skb->ip_summed == CHECKSUM_NONE;
 }

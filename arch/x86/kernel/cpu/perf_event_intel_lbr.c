@@ -160,7 +160,11 @@ static void __intel_pmu_lbr_enable(bool pmi)
 	 * did not change.
 	 */
 	if (cpuc->lbr_sel)
+<<<<<<< HEAD   (d825a6 CHROMIUM: ipu3-imgu: Remove cache synchronization)
 		lbr_select = cpuc->lbr_sel->config & x86_pmu.lbr_sel_mask;
+=======
+		lbr_select = cpuc->lbr_sel->config;
+>>>>>>> BRANCH (ae5328 Revert "tpm: Replace device number bitmap with IDR")
 	if (!pmi && cpuc->lbr_sel)
 		wrmsrl(MSR_LBR_SELECT, lbr_select);
 
@@ -442,7 +446,10 @@ static void intel_pmu_lbr_read_64(struct cpu_hw_events *cpuc)
 	int num = x86_pmu.lbr_nr;
 
 	if (cpuc->lbr_sel) {
+<<<<<<< HEAD   (d825a6 CHROMIUM: ipu3-imgu: Remove cache synchronization)
 		need_info = !(cpuc->lbr_sel->config & LBR_NO_INFO);
+=======
+>>>>>>> BRANCH (ae5328 Revert "tpm: Replace device number bitmap with IDR")
 		if (cpuc->lbr_sel->config & LBR_CALL_STACK)
 			num = tos;
 	}

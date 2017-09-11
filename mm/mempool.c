@@ -131,7 +131,11 @@ static void *remove_element(mempool_t *pool, gfp_t flags)
 	void *element = pool->elements[--pool->curr_nr];
 
 	BUG_ON(pool->curr_nr < 0);
+<<<<<<< HEAD   (d825a6 CHROMIUM: ipu3-imgu: Remove cache synchronization)
 	kasan_unpoison_element(pool, element, flags);
+=======
+	kasan_unpoison_element(pool, element);
+>>>>>>> BRANCH (ae5328 Revert "tpm: Replace device number bitmap with IDR")
 	check_element(pool, element);
 	return element;
 }

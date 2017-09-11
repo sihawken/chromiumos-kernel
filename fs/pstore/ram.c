@@ -597,12 +597,20 @@ static int ramoops_init_przs(const char *name,
 	for (i = 0; i < *cnt; i++) {
 		prz_ar[i] = persistent_ram_new(*paddr, zone_sz, sig,
 						  &cxt->ecc_info,
+<<<<<<< HEAD   (d825a6 CHROMIUM: ipu3-imgu: Remove cache synchronization)
 						  cxt->memtype, flags);
 		if (IS_ERR(prz_ar[i])) {
 			err = PTR_ERR(prz_ar[i]);
 			dev_err(dev, "failed to request %s mem region (0x%zx@0x%llx): %d\n",
 				name, record_size,
 				(unsigned long long)*paddr, err);
+=======
+						  cxt->memtype, 0);
+		if (IS_ERR(cxt->przs[i])) {
+			err = PTR_ERR(cxt->przs[i]);
+			dev_err(dev, "failed to request mem region (0x%zx@0x%llx): %d\n",
+				cxt->record_size, (unsigned long long)*paddr, err);
+>>>>>>> BRANCH (ae5328 Revert "tpm: Replace device number bitmap with IDR")
 
 			while (i > 0) {
 				i--;
