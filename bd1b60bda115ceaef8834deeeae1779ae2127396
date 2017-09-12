@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "1171c775_ab6385af",
+        "filename": "drivers/gpu/drm/bridge/analogix/analogix_dp_core.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 261,
+      "author": {
+        "id": 1113904
+      },
+      "writtenOn": "2017-09-12T02:40:58Z",
+      "side": 1,
+      "message": "\u003e\u003eAny suggestions on how deep we should go?\n\u003e\n\u003eDo as much as you need (and can test).\n\nDone, added expected_cap.\n\n\u003e It\u0027s possible (likely?) that once this is sent upstream, someone will suggest refactoring the i915 implementation out into a helper that all drivers can make use of.\n\nMaybe, but none of the stuff in i915 does anything that I want. See main comment.",
+      "parentUuid": "3bdb333d_913d166f",
+      "revId": "bd1b60bda115ceaef8834deeeae1779ae2127396",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "f7824287_de9639ac",
         "filename": "drivers/gpu/drm/bridge/analogix/analogix_dp_core.c",
         "patchSetId": 2
@@ -54,6 +72,24 @@
     },
     {
       "key": {
+        "uuid": "a9c43a50_d8116ad1",
+        "filename": "drivers/gpu/drm/bridge/analogix/analogix_dp_core.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 265,
+      "author": {
+        "id": 1113904
+      },
+      "writtenOn": "2017-09-12T02:40:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f7824287_de9639ac",
+      "revId": "bd1b60bda115ceaef8834deeeae1779ae2127396",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "169a6a60_b3a79871",
         "filename": "drivers/gpu/drm/bridge/analogix/analogix_dp_core.c",
         "patchSetId": 2
@@ -65,6 +101,30 @@
       "writtenOn": "2017-09-01T19:12:08Z",
       "side": 1,
       "message": "Can you check this and log an error if it fails?",
+      "range": {
+        "startLine": 273,
+        "startChar": 1,
+        "endLine": 273,
+        "endChar": 4
+      },
+      "revId": "bd1b60bda115ceaef8834deeeae1779ae2127396",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "90933808_afab4ae8",
+        "filename": "drivers/gpu/drm/bridge/analogix/analogix_dp_core.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 273,
+      "author": {
+        "id": 1113904
+      },
+      "writtenOn": "2017-09-12T02:40:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "169a6a60_b3a79871",
       "range": {
         "startLine": 273,
         "startChar": 1,
@@ -106,6 +166,24 @@
       "side": 1,
       "message": "Instead of sticking this in dt, how about something like Opal did in:\nhttps://lists.freedesktop.org/archives/dri-devel/2017-June/143450.html",
       "parentUuid": "703773a9_15e9cadc",
+      "revId": "bd1b60bda115ceaef8834deeeae1779ae2127396",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c0272176_6de2d246",
+        "filename": "drivers/gpu/drm/bridge/analogix/analogix_dp_core.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 345,
+      "author": {
+        "id": 1113904
+      },
+      "writtenOn": "2017-09-12T02:40:58Z",
+      "side": 1,
+      "message": "Please see main comment.",
+      "parentUuid": "499732f5_c12abbb5",
       "revId": "bd1b60bda115ceaef8834deeeae1779ae2127396",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
