@@ -173,6 +173,19 @@
 
 		dmicen-gpios = <&gpio4 3 GPIO_ACTIVE_HIGH>;
 	};
+
+	wowlan-keys {
+		compatible = "gpio-keys";
+		pinctrl-names = "default";
+		pinctrl-0 = <&wlan_host_wake_l>;
+
+		wake_on_wlan: wake-on-wlan {
+			label = "Wake-on-WLAN";
+			gpios = <&gpio1 3 GPIO_ACTIVE_LOW>;
+			linux,code = <KEY_WAKEUP>;
+			wakeup-source;
+		};
+	};
 };
 
 /* REGULATOR OVERRIDES (node deletions first) */
