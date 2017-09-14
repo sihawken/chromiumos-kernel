@@ -81,6 +81,10 @@
 /* Initial number of frames to skip to avoid possible garbage */
 #define OV5670_NUM_OF_SKIP_FRAMES	2
 
+/* OTP access for vendor Id */
+#define OV5670_OTP_SRAM			0x7000
+#define OV5670_VENDOR_ID_OFFSET		0x50
+
 struct ov5670_reg {
 	u16 address;
 	u8 val;
@@ -1846,6 +1850,9 @@ struct ov5670 {
 
 	/* Streaming on/off */
 	bool streaming;
+
+	/* Vendor Id from OTP */
+	u32 vendor_id;
 };
 
 #define to_ov5670(_sd)	container_of(_sd, struct ov5670, sd)
@@ -2480,6 +2487,18 @@ static const struct v4l2_subdev_internal_ops ov5670_internal_ops = {
 	.open = ov5670_open,
 };
 
+static ssize_t vendor_id_read(struct device *dev, struct device_attribute *attr,
+			      char *buf)
+{
+	struct i2c_client *client = to_i2c_client(dev);
+	struct v4l2_subdev *sd = i2c_get_clientdata(client);
+	struct ov5670 *ov5670 = to_ov5670(sd);
+
+	return scnprintf(buf, PAGE_SIZE, "%u\n", ov5670->vendor_id);
+}
+
+static DEVICE_ATTR(vendor_id, S_IRUGO, vendor_id_read, NULL);
+
 static int ov5670_probe(struct i2c_client *client)
 {
 	struct ov5670 *ov5670;
@@ -2539,6 +2558,17 @@ static int ov5670_probe(struct i2c_client *client)
 		goto error_entity_cleanup;
 	}
 
+	ret = ov5670_read_reg(ov5670, OV5670_OTP_SRAM + OV5670_VENDOR_ID_OFFSET,
+			      OV5670_REG_VALUE_08BIT, &ov5670->vendor_id);
+	if (ret)
+		goto error_unregister;
+
+	ret = device_create_file(&client->dev, &dev_attr_vendor_id);
+	if (ret) {
+		dev_err(&client->dev, "sysfs vendor_id creation failed\n");
+		goto error_unregister;
+	}
+
 	ov5670->streaming = false;
 
 	/*
@@ -2551,6 +2581,9 @@ static int ov5670_probe(struct i2c_client *client)
 	pm_runtime_put(&client->dev);
 
 	return 0;
+
+error_unregister:
+	v4l2_async_unregister_subdev(&ov5670->sd);
 
 error_entity_cleanup:
 	media_entity_cleanup(&ov5670->sd.entity);
@@ -2572,6 +2605,7 @@ static int ov5670_remove(struct i2c_client *client)
 	struct v4l2_subdev *sd = i2c_get_clientdata(client);
 	struct ov5670 *ov5670 = to_ov5670(sd);
 
+	device_remove_file(&client->dev, &dev_attr_vendor_id);
 	v4l2_async_unregister_subdev(sd);
 	media_entity_cleanup(&sd->entity);
 	v4l2_ctrl_handler_free(sd->ctrl_handler);
