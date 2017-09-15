@@ -18,11 +18,13 @@
  *
  */
 
+#include <linux/acpi.h>
 #include <linux/debugfs.h>
 #include <linux/delay.h>
 #include <linux/device.h>
 #include <linux/init.h>
 #include <linux/io.h>
+#include <linux/module.h>
 #include <linux/pci.h>
 #include <linux/uaccess.h>
 
@@ -32,6 +34,18 @@
 #include <asm/msr.h>
 
 #include "intel_pmc_core.h"
+
+/*
+ * Module parameter - Enable or disable S0ix in active & idle case
+ *  0 = BIOS default
+ *  1 = Enable S0ix for active-idle case
+ *  2 = Enable S0ix for suspend-to-idle case
+ *  3 = Enable S0ix for both cases
+ * -1 = Disable S0ix for both cases
+ */
+static int s0ix_enable;
+module_param(s0ix_enable, int, 0644);
+MODULE_PARM_DESC(s0ix_enable, "s0ix_enable (0 = BIOS default, 1 = Active-idle, 2 = Suspend-to-idle, 3 = Enable both, -1 = Disable both");
 
 static struct pmc_dev pmc;
 
@@ -569,6 +583,85 @@ static inline void pmc_core_dbgfs_unregister(struct pmc_dev *pmcdev)
 }
 #endif /* CONFIG_DEBUG_FS */
 
+static bool is_s0ix_enabled(void)
+{
+	struct pmc_dev *pmcdev = &pmc;
+	u32 value = pmc_core_reg_read(pmcdev, SPT_PMC_PM_CTRL_OFFSET);
+
+	return value & BIT(15) ? true : false;
+}
+
+static void pmc_s0ix_enable(bool enable)
+{
+	struct pmc_dev *pmcdev = &pmc;
+	u32 value = pmc_core_reg_read(pmcdev, SPT_PMC_PM_CTRL_OFFSET);
+
+	if (enable)
+		value |= BIT(15);
+	else
+		value &= ~BIT(15);
+	pmc_core_reg_write(pmcdev, SPT_PMC_PM_CTRL_OFFSET, value);
+}
+
+/* Enable or disable S0ix in active-idle case based on boot parameter */
+static void pmc_s0ix_in_active_idle(void)
+{
+	switch (s0ix_enable) {
+	case 0: /* S0ix leave at BIOS default */
+		break;
+	case 1:
+	case 3: /* S0ix enable in active-idle or both */
+		pmc_s0ix_enable(true);
+		break;
+	case -1:
+	case 2: /* S0ix disable in active-idle or both */
+		pmc_s0ix_enable(false);
+		break;
+	}
+}
+
+/* Enable or disable S0ix in suspend-to-idle case based on boot parameter */
+static void pmc_s0ix_in_s2i(void)
+{
+	switch (s0ix_enable) {
+	case 0: /* S0ix leave at BIOS default */
+		break;
+	case 2:
+	case 3: /* S0ix enable in suspend-to-idle or both */
+		pmc_s0ix_enable(true);
+		break;
+	case -1:
+	case 1: /* S0ix disable in suspend-to-idle or both */
+		pmc_s0ix_enable(false);
+		break;
+	}
+}
+
+static int pmc_acpi_s2i_event(struct notifier_block *this,
+	unsigned long event, void *ptr)
+{
+	switch (event) {
+	case ACPI_FREEZE_PREPARE:
+		/* Configure S0ix for suspend-to-idle case */
+		pmc_s0ix_in_s2i();
+		break;
+	case ACPI_FREEZE_RESTORE:
+		/* Configure S0ix for active-idle */
+		pmc_s0ix_in_active_idle();
+		break;
+	}
+	return NOTIFY_DONE;
+}
+
+static struct notifier_block acpi_s2i_notifier = {
+	.notifier_call = pmc_acpi_s2i_event,
+};
+
+static void pmc_core_s2i_register(void)
+{
+	register_acpi_s2i_notifier(&acpi_s2i_notifier);
+}
+
 static const struct x86_cpu_id intel_pmc_core_ids[] = {
 	{ X86_VENDOR_INTEL, 6, INTEL_FAM6_SKYLAKE_MOBILE, X86_FEATURE_MWAIT,
 		(kernel_ulong_t)NULL},
@@ -628,6 +721,17 @@ static int pmc_core_probe(struct pci_dev *dev, const struct pci_device_id *id)
 		dev_warn(&dev->dev, "PMC Core: debugfs register failed.\n");
 
 	pmc.has_slp_s0_res = true;
+
+	/* Read & save the BIOS default configuration for later */
+	pmc.s0ix_enabled_in_bios = is_s0ix_enabled();
+	dev_dbg(&dev->dev, "PMC Core: s0ix_enabled_in_bios=%d s0ix_enable (boot param)=%d\n",
+		pmc.s0ix_enabled_in_bios, s0ix_enable);
+
+	/* Configure S0ix for active-idle case at boot */
+	pmc_s0ix_in_active_idle();
+
+	pmc_core_s2i_register();
+
 	return 0;
 }
 
