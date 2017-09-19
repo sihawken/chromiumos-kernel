@@ -2,6 +2,172 @@
   "comments": [
     {
       "key": {
+        "uuid": "fbf6fecf_931fd7a2",
+        "filename": "drivers/media/platform/Kconfig",
+        "patchSetId": 124
+      },
+      "lineNbr": 356,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-09-19T11:02:35Z",
+      "side": 1,
+      "message": "Please move this to other camera drivers, for example line 103.\n\nAlso, replace \"select MEDIA_CONTROLLER\" with \"depends on VIDEO_V4L2_SUBDEV_API\", which is what other drivers do.",
+      "range": {
+        "startLine": 343,
+        "startChar": 0,
+        "endLine": 356,
+        "endChar": 0
+      },
+      "revId": "6c11c963dc23004f9efda8fd68b0467cbb6cf5ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "abfdf76b_598f6914",
+        "filename": "drivers/media/platform/rockchip-isp1/capture.c",
+        "patchSetId": 124
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-09-19T11:02:35Z",
+      "side": 1,
+      "message": "Please remove this and the need for this. There should be no assumptions made about bus address values.",
+      "range": {
+        "startLine": 46,
+        "startChar": 8,
+        "endLine": 46,
+        "endChar": 32
+      },
+      "revId": "6c11c963dc23004f9efda8fd68b0467cbb6cf5ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3fd3dcf8_cc4a1f9d",
+        "filename": "drivers/media/platform/rockchip-isp1/capture.c",
+        "patchSetId": 124
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-09-19T11:02:35Z",
+      "side": 1,
+      "message": "nit: No need for this blank line.",
+      "revId": "6c11c963dc23004f9efda8fd68b0467cbb6cf5ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "258878fa_64b90135",
+        "filename": "drivers/media/platform/rockchip-isp1/capture.c",
+        "patchSetId": 124
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-09-19T11:02:35Z",
+      "side": 1,
+      "message": "nit: Indentation of this comment looks strange. Normally it would be one tab less.",
+      "revId": "6c11c963dc23004f9efda8fd68b0467cbb6cf5ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "efe1a11f_a97cd01f",
+        "filename": "drivers/media/platform/rockchip-isp1/capture.c",
+        "patchSetId": 124
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-09-19T11:02:35Z",
+      "side": 1,
+      "message": "As talked with zyc@ on hangouts, real bus format is actually only relevant for RAW input to MP (ISP bypass). We can leave this field out for YUV formats and make the mbus_code of ISP 0 if it\u0027s YUV for simplicity.",
+      "range": {
+        "startLine": 89,
+        "startChar": 15,
+        "endLine": 89,
+        "endChar": 38
+      },
+      "revId": "6c11c963dc23004f9efda8fd68b0467cbb6cf5ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7b6d6438_99b8147e",
+        "filename": "drivers/media/platform/rockchip-isp1/capture.c",
+        "patchSetId": 124
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-09-19T11:02:35Z",
+      "side": 1,
+      "message": "Don\u0027t need to initialize if it\u0027s not used. Static/global data are zeroed by default.",
+      "range": {
+        "startLine": 99,
+        "startChar": 0,
+        "endLine": 100,
+        "endChar": 21
+      },
+      "revId": "6c11c963dc23004f9efda8fd68b0467cbb6cf5ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7df17902_0aeeaa0b",
+        "filename": "drivers/media/platform/rockchip-isp1/capture.c",
+        "patchSetId": 124
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-09-19T11:02:35Z",
+      "side": 1,
+      "message": "I think that\u0027s not the only mbus code that could work for this fourcc.",
+      "range": {
+        "startLine": 131,
+        "startChar": 0,
+        "endLine": 131,
+        "endChar": 39
+      },
+      "revId": "6c11c963dc23004f9efda8fd68b0467cbb6cf5ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "62452308_a0d7e526",
+        "filename": "drivers/media/platform/rockchip-isp1/capture.c",
+        "patchSetId": 124
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-09-19T11:02:35Z",
+      "side": 1,
+      "message": "Could we support NV16M instead? FYI there is no value in supporting NV16, if NV16M can be supported by hardware, because userspace can use NV16 buffers with NV16M format by providing offsets of planes into the same buffer.\n\nSimilarly, for other formats which have both M and non-M variants.",
+      "revId": "6c11c963dc23004f9efda8fd68b0467cbb6cf5ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "817b665d_39e5cb7b",
         "filename": "drivers/media/platform/rockchip-isp1/capture.c",
         "patchSetId": 124
@@ -18,6 +184,29 @@
         "startChar": 8,
         "endLine": 697,
         "endChar": 9
+      },
+      "revId": "6c11c963dc23004f9efda8fd68b0467cbb6cf5ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7a323fc9_e8038f2d",
+        "filename": "drivers/media/platform/rockchip-isp1/capture.c",
+        "patchSetId": 124
+      },
+      "lineNbr": 736,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-09-19T11:02:35Z",
+      "side": 1,
+      "message": "Do we need to use this indirection? After all, the ISP driver owns all its video nodes, subdevs and related data, so you could just use rkisp1_device to get the necessary data directly.\n\nThis applies to any other similar case in this driver. Generally the subdev/media APIs should be necessary only for external devices.",
+      "range": {
+        "startLine": 727,
+        "startChar": 0,
+        "endLine": 736,
+        "endChar": 13
       },
       "revId": "6c11c963dc23004f9efda8fd68b0467cbb6cf5ee",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
@@ -157,6 +346,201 @@
         "endLine": 1536,
         "endChar": 12
       },
+      "revId": "6c11c963dc23004f9efda8fd68b0467cbb6cf5ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dc829fb8_bf6141c1",
+        "filename": "drivers/media/platform/rockchip-isp1/capture.c",
+        "patchSetId": 124
+      },
+      "lineNbr": 1646,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-09-19T11:02:35Z",
+      "side": 1,
+      "message": "rkisp1_set_fmt() calls find_fmt() too. Maybe it would make more sense to pass fourcc to it and remove the call to find_fmt() from callers?",
+      "range": {
+        "startLine": 1645,
+        "startChar": 0,
+        "endLine": 1646,
+        "endChar": 22
+      },
+      "revId": "6c11c963dc23004f9efda8fd68b0467cbb6cf5ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "de5ff1b6_ff5f62f6",
+        "filename": "drivers/media/platform/rockchip-isp1/capture.c",
+        "patchSetId": 124
+      },
+      "lineNbr": 1815,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-09-19T11:02:35Z",
+      "side": 1,
+      "message": "Same here. rkisp1_set_fmt() already calls find_fmt().",
+      "range": {
+        "startLine": 1814,
+        "startChar": 0,
+        "endLine": 1815,
+        "endChar": 30
+      },
+      "revId": "6c11c963dc23004f9efda8fd68b0467cbb6cf5ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2d487c8d_ef2335ce",
+        "filename": "drivers/media/platform/rockchip-isp1/capture.c",
+        "patchSetId": 124
+      },
+      "lineNbr": 1897,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-09-19T11:02:35Z",
+      "side": 1,
+      "message": "The code below doesn\u0027t seem to support compose yet.",
+      "range": {
+        "startLine": 1897,
+        "startChar": 0,
+        "endLine": 1897,
+        "endChar": 41
+      },
+      "revId": "6c11c963dc23004f9efda8fd68b0467cbb6cf5ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "53605eaf_24936266",
+        "filename": "drivers/media/platform/rockchip-isp1/capture.c",
+        "patchSetId": 124
+      },
+      "lineNbr": 1903,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-09-19T11:02:35Z",
+      "side": 1,
+      "message": "The driver doesn\u0027t seem to handle any sel-\u003eflags, so should return -EINVAL if non-zero is given.",
+      "revId": "6c11c963dc23004f9efda8fd68b0467cbb6cf5ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f607bb88_1251358b",
+        "filename": "drivers/media/platform/rockchip-isp1/capture.c",
+        "patchSetId": 124
+      },
+      "lineNbr": 1908,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-09-19T11:02:35Z",
+      "side": 1,
+      "message": "Returning -EINVAL is not a correct behavior.\n\nFor this case, you should check if requested crop is equal to full frame and if not, set sel-\u003er to full frame and return 0.\n\nPlease see https://linuxtv.org/downloads/v4l-dvb-apis/uapi/v4l/vidioc-g-selection.html for the full description of selection API.",
+      "range": {
+        "startLine": 1904,
+        "startChar": 0,
+        "endLine": 1908,
+        "endChar": 2
+      },
+      "revId": "6c11c963dc23004f9efda8fd68b0467cbb6cf5ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f993f1c6_304162cf",
+        "filename": "drivers/media/platform/rockchip-isp1/capture.c",
+        "patchSetId": 124
+      },
+      "lineNbr": 1930,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-09-19T11:02:35Z",
+      "side": 1,
+      "message": "Just *dcrop \u003d sel-\u003er",
+      "range": {
+        "startLine": 1927,
+        "startChar": 0,
+        "endLine": 1930,
+        "endChar": 32
+      },
+      "revId": "6c11c963dc23004f9efda8fd68b0467cbb6cf5ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "94eaca4f_9e7600dd",
+        "filename": "drivers/media/platform/rockchip-isp1/capture.c",
+        "patchSetId": 124
+      },
+      "lineNbr": 1962,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-09-19T11:02:35Z",
+      "side": 1,
+      "message": "This is not the right entity for selecting the sensor.\n\nAs far as I understand the hardware, SP can input from memory (not implemented yet) or ISP, while MP can only input from ISP. The sensor seems to be the input for ISP, so ISP subdev should provide the sensor selection (by configuring the media links with MEDIA_IOC_SETUP_LINK).",
+      "range": {
+        "startLine": 1962,
+        "startChar": 0,
+        "endLine": 1962,
+        "endChar": 40
+      },
+      "revId": "6c11c963dc23004f9efda8fd68b0467cbb6cf5ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d637fece_71f61bc0",
+        "filename": "drivers/media/platform/rockchip-isp1/capture.c",
+        "patchSetId": 124
+      },
+      "lineNbr": 1988,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-09-19T11:02:35Z",
+      "side": 1,
+      "message": "I don\u0027t see any differences between this and sp_v4l2_ioctl_ops. Should the same set of ops be used for both?",
+      "range": {
+        "startLine": 1972,
+        "startChar": 0,
+        "endLine": 1988,
+        "endChar": 2
+      },
+      "revId": "6c11c963dc23004f9efda8fd68b0467cbb6cf5ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c34dc1f1_c5e15b33",
+        "filename": "drivers/media/platform/rockchip-isp1/capture.h",
+        "patchSetId": 124
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-09-19T11:02:35Z",
+      "side": 1,
+      "message": "Do you need to include it here? I think you could just add forward declarations for mentioned structs, i.e.\n\n    struct rkisp1_device;\n    struct rkisp1_stream;",
       "revId": "6c11c963dc23004f9efda8fd68b0467cbb6cf5ee",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
