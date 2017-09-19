@@ -16,6 +16,24 @@
       "revId": "fcc4dff79eaa61eb1b2e184494fa52f45151bde8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5c324182_d062de94",
+        "filename": "drivers/gpu/drm/evdi/evdi_modeset.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1144199
+      },
+      "writtenOn": "2017-09-19T12:20:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6e38b6aa_df71fbb4",
+      "revId": "fcc4dff79eaa61eb1b2e184494fa52f45151bde8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
