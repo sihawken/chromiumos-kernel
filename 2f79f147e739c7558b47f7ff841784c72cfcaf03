@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fdd6fc3f_167d4095",
+        "filename": "drivers/net/wireless-3.8/brcm80211/brcmfmac/fwil_types.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2017-09-19T21:37:57Z",
+      "side": 1,
+      "message": "Where are these types documented? Can add a comment answering this question? (Even if the document is not public - just naming it here would be sufficient.)\n\nAre there any firmware versions which do NOT support SCANTYPE_PASSIVE?\n\n_DEFAULT type isn\u0027t used - normally I would ask this not be included but also don\u0027t see any harm in including it now.",
+      "range": {
+        "startLine": 45,
+        "startChar": 0,
+        "endLine": 47,
+        "endChar": 33
+      },
+      "revId": "2f79f147e739c7558b47f7ff841784c72cfcaf03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
