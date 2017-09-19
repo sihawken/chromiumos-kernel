@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "da335aff_3039923d",
+        "filename": "chromeos/config/base.config",
+        "patchSetId": 118
+      },
+      "lineNbr": 778,
+      "author": {
+        "id": 1114236
+      },
+      "writtenOn": "2017-09-19T07:21:44Z",
+      "side": 1,
+      "message": "better to have a clean renormalize CL before enable our configs, for example:\nhttps://chromium-review.googlesource.com/643032",
+      "range": {
+        "startLine": 777,
+        "startChar": 28,
+        "endLine": 778,
+        "endChar": 37
+      },
+      "revId": "2ad8a6a9b073ddca020051c247e19d800512057d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
