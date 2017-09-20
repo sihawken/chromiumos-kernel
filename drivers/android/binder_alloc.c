@@ -932,9 +932,11 @@ enum lru_status binder_alloc_free_page(struct list_head *item,
 
 		trace_binder_unmap_user_start(alloc, index);
 
+		spin_unlock(lock);
 		zap_page_range(alloc->vma,
 			       page_addr + alloc->user_buffer_offset,
 			       PAGE_SIZE);
+		spin_lock(lock);
 
 		trace_binder_unmap_user_end(alloc, index);
 
