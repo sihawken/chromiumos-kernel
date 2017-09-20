@@ -1,0 +1,349 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f19810d0_72520ae0",
+        "filename": "drivers/media/platform/rockchip-isp1/common.h",
+        "patchSetId": 127
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-09-20T11:50:27Z",
+      "side": 1,
+      "message": "Perhaps rkisp1?",
+      "range": {
+        "startLine": 75,
+        "startChar": 5,
+        "endLine": 75,
+        "endChar": 14
+      },
+      "revId": "92698ecdc3e9ec43f71ae68d6999b81e38409b0b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b4200767_7fc647b3",
+        "filename": "drivers/media/platform/rockchip-isp1/common.h",
+        "patchSetId": 127
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-09-20T11:50:27Z",
+      "side": 1,
+      "message": "Do we need these typedefs?",
+      "range": {
+        "startLine": 85,
+        "startChar": 0,
+        "endLine": 91,
+        "endChar": 20
+      },
+      "revId": "92698ecdc3e9ec43f71ae68d6999b81e38409b0b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ad1a6eaf_8a3c3241",
+        "filename": "drivers/media/platform/rockchip-isp1/common.h",
+        "patchSetId": 127
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-09-20T11:50:27Z",
+      "side": 1,
+      "message": "rkisp1_pix_fmt_type?",
+      "range": {
+        "startLine": 114,
+        "startChar": 5,
+        "endLine": 114,
+        "endChar": 21
+      },
+      "revId": "92698ecdc3e9ec43f71ae68d6999b81e38409b0b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "da4b9cd7_cad3c856",
+        "filename": "drivers/media/platform/rockchip-isp1/rkisp1.c",
+        "patchSetId": 127
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-09-20T11:50:27Z",
+      "side": 1,
+      "message": "Couldn\u0027t container_of be used here? sd seems to be embedded inside rkisp1_sensor_info.",
+      "range": {
+        "startLine": 87,
+        "startChar": 0,
+        "endLine": 89,
+        "endChar": 27
+      },
+      "revId": "92698ecdc3e9ec43f71ae68d6999b81e38409b0b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7ee57fa3_f8bb0cbf",
+        "filename": "drivers/media/platform/rockchip-isp1/rkisp1.c",
+        "patchSetId": 127
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-09-20T11:50:27Z",
+      "side": 1,
+      "message": "Instead of storing register pointer, it would be cleaner to store the read value, i.e.\n\nval \u003d readl(dev-\u003ebase_addr + CIF_ISP_CTRL);\nval |\u003d CIF_ISP_CTRL_ISP_CFG_UPD;\nwritel(val, dev-\u003ebase_addr + CIF_ISP_CTRL);\n\nPlease apply the same transformation to other such cases in the driver.",
+      "range": {
+        "startLine": 115,
+        "startChar": 0,
+        "endLine": 116,
+        "endChar": 56
+      },
+      "revId": "92698ecdc3e9ec43f71ae68d6999b81e38409b0b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c0ad9207_435b0ef3",
+        "filename": "drivers/media/platform/rockchip-isp1/rkisp1.c",
+        "patchSetId": 127
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-09-20T11:50:27Z",
+      "side": 1,
+      "message": "Is this initialization necessary? If the code is expected to change these values on all code paths, the variable should be left uninitialized to allow the compiler detect a case when one code path misses to initialize it.",
+      "range": {
+        "startLine": 121,
+        "startChar": 0,
+        "endLine": 126,
+        "endChar": 16
+      },
+      "revId": "92698ecdc3e9ec43f71ae68d6999b81e38409b0b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "298bcf48_2c0f651c",
+        "filename": "drivers/media/platform/rockchip-isp1/rkisp1.c",
+        "patchSetId": 127
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-09-20T11:50:27Z",
+      "side": 1,
+      "message": "With my suggestion to use different struct for format array in this file, we could just put CIF_ISP_ACQ_PROP_IN_SEL_* values in in_fmt directly.",
+      "range": {
+        "startLine": 157,
+        "startChar": 0,
+        "endLine": 171,
+        "endChar": 3
+      },
+      "revId": "92698ecdc3e9ec43f71ae68d6999b81e38409b0b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "061a789c_7c19781c",
+        "filename": "drivers/media/platform/rockchip-isp1/rkisp1.c",
+        "patchSetId": 127
+      },
+      "lineNbr": 186,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-09-20T11:50:27Z",
+      "side": 1,
+      "message": "Are these intermediate values necessary? Couldn\u0027t in_fmt-\u003ebayer_pat already have CIF_ISP_ACQ_PROP_BAYER_PAT* value?\n\nSince capture.c has its own arrays, could we just use a different struct for the format arrays in rkisp1.c, designed for the needs of this module?",
+      "range": {
+        "startLine": 173,
+        "startChar": 0,
+        "endLine": 186,
+        "endChar": 3
+      },
+      "revId": "92698ecdc3e9ec43f71ae68d6999b81e38409b0b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d75e199d_d735f634",
+        "filename": "drivers/media/platform/rockchip-isp1/rkisp1.c",
+        "patchSetId": 127
+      },
+      "lineNbr": 221,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-09-20T11:50:27Z",
+      "side": 1,
+      "message": "Could in_fmt have a yuv_seq field instead, pointing to a CIF_ISP_ACQ_PROP_* value already?",
+      "range": {
+        "startLine": 216,
+        "startChar": 0,
+        "endLine": 221,
+        "endChar": 37
+      },
+      "revId": "92698ecdc3e9ec43f71ae68d6999b81e38409b0b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0205c4ee_caeba11d",
+        "filename": "drivers/media/platform/rockchip-isp1/rkisp1.c",
+        "patchSetId": 127
+      },
+      "lineNbr": 239,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-09-20T11:50:27Z",
+      "side": 1,
+      "message": "Can we move this outside of this if block? There is no need to check the condition two times.",
+      "range": {
+        "startLine": 231,
+        "startChar": 0,
+        "endLine": 239,
+        "endChar": 3
+      },
+      "revId": "92698ecdc3e9ec43f71ae68d6999b81e38409b0b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "de3e9e9a_31fa54fe",
+        "filename": "drivers/media/platform/rockchip-isp1/rkisp1.c",
+        "patchSetId": 127
+      },
+      "lineNbr": 285,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-09-20T11:50:27Z",
+      "side": 1,
+      "message": "I think we should be able to check this at sensor registration time.",
+      "range": {
+        "startLine": 281,
+        "startChar": 0,
+        "endLine": 285,
+        "endChar": 2
+      },
+      "revId": "92698ecdc3e9ec43f71ae68d6999b81e38409b0b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fa04c552_dcb5bf4e",
+        "filename": "drivers/media/platform/rockchip-isp1/rkisp1.c",
+        "patchSetId": 127
+      },
+      "lineNbr": 288,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-09-20T11:50:27Z",
+      "side": 1,
+      "message": "nit: No need for braces for only 1 statement.",
+      "range": {
+        "startLine": 288,
+        "startChar": 45,
+        "endLine": 288,
+        "endChar": 46
+      },
+      "revId": "92698ecdc3e9ec43f71ae68d6999b81e38409b0b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0022684d_acb571b9",
+        "filename": "drivers/media/platform/rockchip-isp1/rkisp1.c",
+        "patchSetId": 127
+      },
+      "lineNbr": 294,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-09-20T11:50:27Z",
+      "side": 1,
+      "message": "What\u0027s the point of this loop? Isn\u0027t this the same as\n\n    shutdown_lanes \u003d BIT(lanes) - 1?\n\nAlso, the variable seems to be unused anyway.",
+      "range": {
+        "startLine": 293,
+        "startChar": 0,
+        "endLine": 294,
+        "endChar": 29
+      },
+      "revId": "92698ecdc3e9ec43f71ae68d6999b81e38409b0b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2e2832b4_40e3976a",
+        "filename": "drivers/media/platform/rockchip-isp1/rkisp1.c",
+        "patchSetId": 127
+      },
+      "lineNbr": 331,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-09-20T11:50:27Z",
+      "side": 1,
+      "message": "We should just have data_type in in_fmt.",
+      "range": {
+        "startLine": 312,
+        "startChar": 0,
+        "endLine": 331,
+        "endChar": 33
+      },
+      "revId": "92698ecdc3e9ec43f71ae68d6999b81e38409b0b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "303cf95f_e9111193",
+        "filename": "drivers/media/platform/rockchip-isp1/rkisp1.c",
+        "patchSetId": 127
+      },
+      "lineNbr": 338,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-09-20T11:50:27Z",
+      "side": 1,
+      "message": "How do we support RGB input? Looking at the code in rkisp1_config_isp(), the ISP supports only YUV and BAYER.",
+      "range": {
+        "startLine": 332,
+        "startChar": 0,
+        "endLine": 338,
+        "endChar": 2
+      },
+      "revId": "92698ecdc3e9ec43f71ae68d6999b81e38409b0b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
